@@ -499,6 +499,7 @@ fn graph4_dag_base(
     columns: usize,
     root_count: usize,
     signed_edges: bool,
+    power_anchors: bool,
 ) -> std::result::Result<(FactorBase<31>, Vec<MultiRelation>), String> {
     if root_count < 4 || root_count >= columns {
         return Err("graph4 DAG roots must be between four and columns minus one".into());
@@ -527,6 +528,34 @@ fn graph4_dag_base(
         (state as usize) % bound
     };
     let mut witnesses = Vec::with_capacity(columns - root_count);
+    if power_anchors {
+        // The repeated-parent row P+P+P-3P=0 costs one column while giving
+        // later random triples a wider range of unknown-root coefficients.
+        for root in 0..root_count {
+            let mut parent = root;
+            for _ in 0..3 {
+                if points.len() == columns {
+                    break;
+                }
+                let twice = curve
+                    .add(Some(points[parent]), Some(points[parent]))
+                    .map_err(|e| e.to_string())?;
+                let Some(sum) = curve
+                    .add(twice, Some(points[parent]))
+                    .map_err(|e| e.to_string())?
+                else {
+                    break;
+                };
+                if !seen_x.insert(sum.x()) {
+                    break;
+                }
+                roots.push(sum.x());
+                points.push(sum);
+                witnesses.push(([parent; 3], [false; 3], sum));
+                parent = points.len() - 1;
+            }
+        }
+    }
     for _ in 0..columns * 100 {
         if points.len() == columns {
             break;
@@ -651,7 +680,7 @@ fn certificate(c: &MultiCertificate) -> String {
 }
 fn main() -> std::process::ExitCode {
     if std::env::args().any(|a| a == "--help" || a == "-h") {
-        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus|grouped|graph3|graph4|graph4shift|graph4double|graph4dag|graph4dag-signed --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --group-size 2|4|8|16|32|64|96|128|192|384 --graph-roots N --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
+        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus|grouped|graph3|graph4|graph4shift|graph4double|graph4dag|graph4dag-signed|graph4powerdag|graph4powerdag-signed --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --group-size 2|4|8|16|32|64|96|128|192|384 --graph-roots N --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
         return std::process::ExitCode::SUCCESS;
     }
     match run() {
@@ -740,11 +769,13 @@ fn run() -> std::result::Result<bool, String> {
         "graph4double",
         "graph4dag",
         "graph4dag-signed",
+        "graph4powerdag",
+        "graph4powerdag-signed",
     ]
     .contains(&base_kind)
     {
         return Err(
-            "base must be interval, random, torus, grouped, graph3, graph4, graph4shift, graph4double, graph4dag or graph4dag-signed".into(),
+            "base must be interval, random, torus, grouped, graph3, graph4, graph4shift, graph4double, graph4dag, graph4dag-signed, graph4powerdag or graph4powerdag-signed".into(),
         );
     }
     if base_kind == "grouped" && (method != "indexed" || summands != 2 || profile) {
@@ -759,6 +790,8 @@ fn run() -> std::result::Result<bool, String> {
         "graph4double",
         "graph4dag",
         "graph4dag-signed",
+        "graph4powerdag",
+        "graph4powerdag-signed",
     ]
     .contains(&base_kind)
         && (method != "indexed" || summands != 4 || profile)
@@ -833,12 +866,22 @@ fn run() -> std::result::Result<bool, String> {
             base
         }
         "graph4dag" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false)?;
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, false)?;
             seed_rows = rows;
             base
         }
         "graph4dag-signed" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true)?;
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, false)?;
+            seed_rows = rows;
+            base
+        }
+        "graph4powerdag" => {
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, true)?;
+            seed_rows = rows;
+            base
+        }
+        "graph4powerdag-signed" => {
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, true)?;
             seed_rows = rows;
             base
         }
