@@ -34,17 +34,29 @@
 use std::time::{Duration, Instant};
 
 use super::stages::{
-    BooleanSystem, DecompositionOracle, FactorBaseBuilder, InstanceCtx, Params, SolverCost,
-    SolverTotals, SolverVerdict, SystemShape, SystemSolver,
+    BooleanSystem, DecompositionOracle, FactorBaseBuilder, InstanceCtx, OracleDelta, Params,
+    SolverCost, SolverTotals, SolverVerdict, SystemShape, SystemSolver,
 };
 use crate::cryptanalysis::ic_boundary::{
     binary_subspace_factor_base, decompose_mitm, decompose_mitm_frobenius, koblitz_factor_base,
     prime_factor_base, BinaryGroup, BinaryInstance, ColumnFold, CountedGroup, FactorBase,
-    FrobeniusPairTable, GroupOps, OracleCounters, PairTable, PrimeCurve, PrimeInstance, PrimePoint,
+    FrobeniusPairTable, DEFAULT_MAX_TABLE_BYTES, GroupOps, OracleCounters, PairTable, PrimeCurve, PrimeInstance, PrimePoint,
 };
 use crate::cryptanalysis::koblitz_fast::FastPoint;
-use crate::cryptanalysis::koblitz_index_calculus::build_frobenius_factor_base_from_divisor;
-use crate::cryptanalysis::pq_descent_symbolic::{descend, max_n_prime, SymbolicDescent};
+use crate::cryptanalysis::koblitz_index_calculus::{
+    build_frobenius_factor_base_from_divisor, build_subgroup_orbit_factor_base_with_cost,
+    subspace_basis_for_factors,
+};
+use crate::cryptanalysis::pq_descent_symbolic::{
+    descend, descend_chain_edge, max_n_prime, ChainEdgeDescent, ChainEdgeLift, SymbolicDescent,
+};
+
+/// The bytes `span_f2` allocates for a subspace of this dimension: one
+/// field element per abscissa (saturating; the dimension is at most n).
+fn divisor_span_bytes(dim: usize) -> u128 {
+    let elems = if dim >= 127 { u128::MAX } else { 1u128 << dim };
+    elems.saturating_mul(std::mem::size_of::<crate::binary_ecc::F2mElement>() as u128)
+}
 
 // ── Factor bases ───────────────────────────────────────────────────
 
@@ -139,6 +151,17 @@ impl<'a> FactorBaseBuilder<BinaryGroup<'a>> for KoblitzOrbitBase<'_> {
     }
 
     fn describe(&self, params: &Params) -> String {
+        if let Some(points) = params.get("points") {
+            return format!(
+                "Frobenius orbits of {points} subgroup points sampled from seed {}, {}",
+                params.get("seed").unwrap_or("1"),
+                if params.flag("no_fold") {
+                    "one column per abscissa (the unfolded control)"
+                } else {
+                    "each signed Frobenius orbit folded onto one column"
+                }
+            );
+        }
         format!(
             "the Frobenius-invariant subspace spanned by divisor factors {}, {}",
             params.get("divisor").unwrap_or("?"),
@@ -159,6 +182,21 @@ impl<'a> FactorBaseBuilder<BinaryGroup<'a>> for KoblitzOrbitBase<'_> {
                  the knob that chooses the base, so sweeping it sweeps factor bases",
             ),
             (
+                "points",
+                "instead of a divisor: sample Frobenius orbits of prime-order-subgroup points until \
+                 the base holds at least this many signed points (n < 64). The recipe of the \
+                 BASELINES n = 41 to 61 rows (6560 points at n = 41); a divisor base at n = 41 \
+                 has 2^20 points or more, because the order of 2 mod 41 is 20",
+            ),
+            ("seed", "with `points`: the sampling seed, default 1"),
+            (
+                "max_subspace_gib",
+                "with `divisor`: the most memory, in GiB, the invariant subspace may take before it \
+                 is built (default 4). Building it materialises 2^dimension abscissae, so a \
+                 divisor of dimension 29 asks for 44 GiB; past the limit the base is refused with \
+                 the size it needs",
+            ),
+            (
                 "no_fold",
                 "1 to give every abscissa its own column: the control that shows what the fold buys",
             ),
@@ -169,13 +207,47 @@ impl<'a> FactorBaseBuilder<BinaryGroup<'a>> for KoblitzOrbitBase<'_> {
         &self,
         _ctx: &InstanceCtx<BinaryGroup<'a>>,
         params: &Params,
-        _ops: &mut GroupOps,
+        ops: &mut GroupOps,
     ) -> Result<FactorBase<FastPoint>, String> {
         let kc = self
             .instance
             .koblitz
             .as_ref()
             .ok_or("this instance is not a Koblitz curve, so it has no Frobenius to fold by")?;
+        let fold = if params.flag("no_fold") {
+            ColumnFold::Abscissa
+        } else {
+            ColumnFold::SignedFrobeniusOrbit
+        };
+        if params.get("points").is_some() {
+            let points = params.u64_or("points", 0)? as usize;
+            let seed = params.u64_or("seed", 1)?;
+            let (frob, sel) = build_subgroup_orbit_factor_base_with_cost(kc, seed, points)?;
+            let mut fb = koblitz_factor_base(
+                self.instance,
+                &frob,
+                fold,
+                format!("{points} subgroup points, seed {seed}, {} signed points", frob.points.len()),
+            )
+            .ok_or("the sampled orbits produced no usable factor base")?;
+            // Selection is a phase like any other: one quadratic solve per
+            // draw, one cofactor multiplication per lift (charged as the
+            // cofactor's doublings and additions) and one squaring per
+            // orbit member.  `koblitz_factor_base` counted the subspace
+            // scan it does not do here, so replace those counts.
+            let h = self.instance.cofactor.max(1);
+            let bits = 63 - h.leading_zeros() as u64;
+            ops.doubles += sel.cofactor_multiplications * bits;
+            ops.adds += sel.cofactor_multiplications * (u64::from(h.count_ones()).saturating_sub(1));
+            fb.cost.native.insert("abscissae_scanned".into(), sel.abscissae_drawn);
+            fb.cost.native.insert("as_solves".into(), sel.abscissae_drawn);
+            fb.cost.native.insert(
+                "frobenius_maps".into(),
+                sel.frobenius_squarings + frob.points.len() as u64,
+            );
+            fb.cost.count("selection_rebuilds", u64::from(sel.rebuilds));
+            return Ok(fb);
+        }
         let raw = params
             .get("divisor")
             .ok_or("missing parameter `divisor`; try 0 or 0,1")?;
@@ -192,13 +264,29 @@ impl<'a> FactorBaseBuilder<BinaryGroup<'a>> for KoblitzOrbitBase<'_> {
         if idx.is_empty() {
             return Err("parameter `divisor` selected no factors".into());
         }
+        // Building the base spans every abscissa of the invariant subspace
+        // (`span_f2`), 2^dimension of them, before one point is lifted: at
+        // n = 43 the divisor `0;1;2` has dimension 1 + 14 + 14 = 29 and asks
+        // the allocator for 44 GiB, which aborts the process.  Refuse it with
+        // the size it needs, as the Frobenius pair table refuses its plan.
+        let max_gib = params.u64_or("max_subspace_gib", DEFAULT_MAX_TABLE_BYTES >> 30)?;
+        if let Some((basis, _)) = subspace_basis_for_factors(kc, &idx) {
+            let need = divisor_span_bytes(basis.len());
+            if need > u128::from(max_gib) << 30 {
+                return Err(format!(
+                    "divisor {idx:?} spans an invariant subspace of dimension {}: building it \
+                     materialises 2^{} abscissae, at least {:.1} GiB before any point is lifted; \
+                     the limit is {max_gib} GiB (max_subspace_gib). Choose a smaller divisor, \
+                     sample orbits with points=N instead, or raise max_subspace_gib on a host \
+                     that holds it",
+                    basis.len(),
+                    basis.len(),
+                    need as f64 / f64::from(1u32 << 30),
+                ));
+            }
+        }
         let frob = build_frobenius_factor_base_from_divisor(kc, &idx)
             .ok_or_else(|| format!("no invariant subspace for divisor {idx:?} on this curve"))?;
-        let fold = if params.flag("no_fold") {
-            ColumnFold::Abscissa
-        } else {
-            ColumnFold::SignedFrobeniusOrbit
-        };
         koblitz_factor_base(
             self.instance,
             &frob,
@@ -230,6 +318,10 @@ impl<G: CountedGroup> DecompositionOracle<G> for SubtractOracle {
 
     fn describe(&self, _params: &Params) -> String {
         "for each signed base point P, test whether R − P is in the base".into()
+    }
+
+    fn fork(&self) -> Option<Box<dyn DecompositionOracle<G> + Send + '_>> {
+        Some(Box::new(SubtractOracle))
     }
 
     fn decompose(
@@ -349,7 +441,7 @@ fn read_coset_flag(params: &Params) -> Result<bool, String> {
 /// that makes a two-summand search `O(1)` a target instead of `O(|F|)`.
 pub struct MitmOracle {
     m: u32,
-    table: Option<PairTable>,
+    table: Option<std::sync::Arc<PairTable>>,
     native_setup_ns: u64,
     pub coset: CosetFilter,
 }
@@ -433,7 +525,7 @@ impl<G: CountedGroup> DecompositionOracle<G> for MitmOracle {
         if native == 0 {
             ops.merge(table.build_ops);
         }
-        self.table = Some(table);
+        self.table = Some(std::sync::Arc::new(table));
         self.native_setup_ns = if native == 1 {
             started.elapsed().as_nanos() as u64
         } else {
@@ -479,6 +571,15 @@ impl<G: CountedGroup> DecompositionOracle<G> for MitmOracle {
         let table = self.table.as_ref()?;
         decompose_mitm(ctx.group, fb, table, self.m, ops, counters, point)
     }
+
+    fn fork(&self) -> Option<Box<dyn DecompositionOracle<G> + Send + '_>> {
+        Some(Box::new(MitmOracle {
+            m: self.m,
+            table: self.table.clone(),
+            native_setup_ns: 0,
+            coset: self.coset.clone(),
+        }))
+    }
 }
 
 /// Meet in the middle on a table folded by the signed Frobenius: the
@@ -486,7 +587,7 @@ impl<G: CountedGroup> DecompositionOracle<G> for MitmOracle {
 pub struct FrobeniusMitmOracle<'i> {
     m: u32,
     instance: &'i BinaryInstance,
-    table: Option<FrobeniusPairTable>,
+    table: Option<std::sync::Arc<FrobeniusPairTable>>,
     pub coset: CosetFilter,
 }
 
@@ -522,7 +623,8 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for FrobeniusMitmOracle<'_> {
     }
 
     fn parameters(&self) -> &[(&str, &str)] {
-        &[("coset_filter", "1 to build only the representative-point pairs whose coset classes in E/<G> cancel (the Frobenius preserves the class); m = 2 only, no-op at m = 3 and with cofactor 1")]
+        &[("coset_filter", "1 to build only the representative-point pairs whose coset classes in E/<G> cancel (the Frobenius preserves the class); m = 2 only, no-op at m = 3 and with cofactor 1"),
+          ("max_table_gib", "refuse the build, before allocating, when the planned table (member index plus entries) exceeds this many GiB; default 4")]
     }
 
     fn setup_native(&self) -> std::collections::BTreeMap<String, u64> {
@@ -558,11 +660,16 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for FrobeniusMitmOracle<'_> {
             .map(|c| move |i: usize, j: usize| c[i].0 == c[j].1);
         let keep_ref: Option<&dyn Fn(usize, usize) -> bool> =
             keep.as_ref().map(|k| k as &dyn Fn(usize, usize) -> bool);
-        let table = FrobeniusPairTable::build_filtered(self.instance, fb, keep_ref)
-            .ok_or("this instance has no Koblitz structure to fold by")?;
+        let max_gib = params.u64_or("max_table_gib", DEFAULT_MAX_TABLE_BYTES >> 30)?;
+        let table = FrobeniusPairTable::try_build_filtered(
+            self.instance,
+            fb,
+            keep_ref,
+            max_gib.saturating_mul(1 << 30),
+        )?;
         ops.merge(label_ops);
         ops.merge(table.build_ops);
-        self.table = Some(table);
+        self.table = Some(std::sync::Arc::new(table));
         Ok(())
     }
 
@@ -576,6 +683,15 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for FrobeniusMitmOracle<'_> {
     ) -> Option<Vec<usize>> {
         let table = self.table.as_ref()?;
         decompose_mitm_frobenius(ctx.group, fb, table, self.m, ops, counters, point)
+    }
+
+    fn fork(&self) -> Option<Box<dyn DecompositionOracle<BinaryGroup<'a>> + Send + '_>> {
+        Some(Box::new(FrobeniusMitmOracle {
+            m: self.m,
+            instance: self.instance,
+            table: self.table.clone(),
+            coset: self.coset.clone(),
+        }))
     }
 }
 
@@ -641,6 +757,21 @@ impl SolverHarness {
 
 // ── The algebraic oracle ───────────────────────────────────────────
 
+#[derive(Clone, Copy, Debug)]
+enum AlgebraicPresentation {
+    Direct,
+    ChainEdge(ChainEdgeLift),
+}
+
+impl AlgebraicPresentation {
+    fn name(self) -> &'static str {
+        match self {
+            Self::Direct => "direct",
+            Self::ChainEdge(edge) => edge.name(),
+        }
+    }
+}
+
 /// Descend the Semaev polynomial over the base's abscissa subspace and
 /// hand the boolean system to the chosen [`SystemSolver`].
 ///
@@ -667,9 +798,14 @@ impl SolverHarness {
 /// `n' ≤ 32` at two summands and `n' ≤ 21` at three.  What limits a
 /// row above that is the engine, which says so through `accepts`.
 pub struct DescentAlgebraicOracle<'i> {
+    oracle_name: &'static str,
     summands: u32,
+    presentation: AlgebraicPresentation,
     instance: &'i BinaryInstance,
     v_basis: Vec<u64>,
+    /// `m = 4` only: basis of the subspace the two intermediates of the
+    /// balanced split are restricted to (the representation filter).
+    inter_basis: Vec<u64>,
     harness: SolverHarness,
     totals: SolverTotals,
     descent_setup_ns: u64,
@@ -698,9 +834,12 @@ impl<'i> DescentAlgebraicOracle<'i> {
             ..Default::default()
         };
         Self {
+            oracle_name: "descent-algebraic",
             summands,
+            presentation: AlgebraicPresentation::Direct,
             instance,
             v_basis: Vec::new(),
+            inter_basis: Vec::new(),
             harness: SolverHarness::new(solver, solver_params, budget),
             totals,
             descent_setup_ns: 0,
@@ -709,13 +848,47 @@ impl<'i> DescentAlgebraicOracle<'i> {
         }
     }
 
+    pub fn new_edge_chain(
+        summands: u32,
+        instance: &'i BinaryInstance,
+        solver: Box<dyn SystemSolver>,
+        solver_params: Params,
+        budget: Option<Duration>,
+    ) -> Self {
+        let mut out = Self::new(summands, instance, solver, solver_params, budget);
+        out.oracle_name = "descent-edge-chain";
+        out.presentation = AlgebraicPresentation::ChainEdge(ChainEdgeLift::Ac);
+        out
+    }
+
     pub fn solver_name(&self) -> &str {
         self.harness.solver.name()
     }
 
     /// The descended system for a target abscissa; its `lift` maps a
     /// solution back to abscissae.  `prepare` must have run.
-    fn descend(&self, x_r: u64) -> SymbolicDescent {
+    fn descend(&self, x_r: u64) -> Result<Descended, String> {
+        if let AlgebraicPresentation::ChainEdge(edge) = self.presentation {
+            return descend_chain_edge(
+                &self.instance.gf,
+                self.instance.b,
+                x_r,
+                &self.v_basis,
+                self.summands,
+                edge,
+            )
+            .map(Descended::ChainEdge);
+        }
+        if self.summands == 4 {
+            return crate::cryptanalysis::pq_descent_symbolic::descend_split4(
+                &self.instance.gf,
+                self.instance.b,
+                x_r,
+                &self.v_basis,
+                &self.inter_basis,
+            )
+            .map(Descended::Split);
+        }
         descend(
             &self.instance.gf,
             self.instance.b,
@@ -723,20 +896,43 @@ impl<'i> DescentAlgebraicOracle<'i> {
             &self.v_basis,
             self.summands,
         )
-        .expect("prepare checked the dimension")
+        .map(Descended::Plain)
     }
 }
 
-fn system_of(sys: &SymbolicDescent) -> BooleanSystem {
+/// A direct `S_{m+1}` descent, the balanced `S_5` split, or the matched
+/// edge-lifted chain of `S_3` links.
+enum Descended {
+    Plain(SymbolicDescent),
+    Split(crate::cryptanalysis::pq_descent_symbolic::SplitDescent),
+    ChainEdge(ChainEdgeDescent),
+}
+
+impl Descended {
+    fn lift(&self, v: u64) -> Vec<u64> {
+        match self {
+            Descended::Plain(s) => s.lift(v),
+            Descended::Split(s) => s.lift(v),
+            Descended::ChainEdge(s) => s.lift(v),
+        }
+    }
+}
+
+fn system_of(sys: &Descended) -> BooleanSystem {
+    let (equations, n_vars) = match sys {
+        Descended::Plain(s) => (&s.equations, s.n_vars),
+        Descended::Split(s) => (&s.equations, s.n_vars),
+        Descended::ChainEdge(s) => (&s.equations, s.n_vars),
+    };
     BooleanSystem {
-        equations: sys.equations.clone(),
-        n_vars: sys.n_vars,
+        equations: equations.clone(),
+        n_vars,
     }
 }
 
 impl<'a> DecompositionOracle<BinaryGroup<'a>> for DescentAlgebraicOracle<'_> {
     fn name(&self) -> &str {
-        "descent-algebraic"
+        self.oracle_name
     }
 
     fn summands(&self) -> u32 {
@@ -745,14 +941,31 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for DescentAlgebraicOracle<'_> {
 
     fn describe(&self, _params: &Params) -> String {
         format!(
-            "Weil-descend S_{} over the base's abscissa subspace and solve with {}",
+            "Weil-descend S_{} over the base's abscissa subspace with presentation {} and solve with {}",
             self.summands + 1,
+            self.presentation.name(),
             self.harness.solver.name()
         )
     }
 
     fn parameters(&self) -> &[(&str, &str)] {
-        &[("m", "summands, 2 (descends S3) or 3 (descends S4)")]
+        if self.oracle_name == "descent-edge-chain" {
+            &[
+                ("m", "summands, exactly 3 (one cubic S3 link)"),
+                (
+                    "presentation",
+                    "edge-ab (full-width control), edge-ab-compressed (leaf-product space), edge-ac (default mixed edge) or edge-bc (matched alternative)",
+                ),
+            ]
+        } else {
+            &[
+                ("m", "summands, 2 (descends S3), 3 (descends S4) or 4 (balanced split of S5)"),
+                (
+                    "inter_dim",
+                    "m = 4 only: dimension l' of the subspace span(1, z, ..., z^(l'-1)) the two intermediates are restricted to; default n (unrestricted chain)",
+                ),
+            ]
+        }
     }
 
     fn setup_native(&self) -> std::collections::BTreeMap<String, u64> {
@@ -767,26 +980,64 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for DescentAlgebraicOracle<'_> {
         &mut self,
         _ctx: &InstanceCtx<BinaryGroup<'a>>,
         fb: &FactorBase<FastPoint>,
-        _params: &Params,
+        params: &Params,
         _ops: &mut GroupOps,
     ) -> Result<(), String> {
-        if !(2..=3).contains(&self.summands) {
+        if self.oracle_name == "descent-edge-chain" {
+            if self.summands != 3 {
+                return Err(format!(
+                    "descent-edge-chain takes m = 3, got {}",
+                    self.summands
+                ));
+            }
+        } else if !(2..=4).contains(&self.summands) {
             return Err(format!(
-                "descent-algebraic takes m = 2 or 3, got {}",
+                "descent-algebraic takes m = 2, 3 or 4, got {}",
                 self.summands
             ));
         }
-        let basis = fb.subspace_basis.as_ref().ok_or(
-            "descent-algebraic needs a factor base whose abscissae form an F_2-subspace; \
+        let basis = fb.subspace_basis.as_ref().ok_or_else(|| {
+            format!(
+                "{} needs a factor base whose abscissae form an F_2-subspace; \
              use binary-subspace or koblitz-orbit",
-        )?;
-        let cap = max_n_prime(self.summands);
-        if basis.len() as u32 > cap {
-            return Err(format!(
-                "the descent's monomial mask holds n' ≤ {cap} at m = {}; this base has n' = {}",
-                self.summands,
-                basis.len()
-            ));
+                self.oracle_name
+            )
+        })?;
+        self.presentation = if self.oracle_name == "descent-edge-chain" {
+            AlgebraicPresentation::ChainEdge(ChainEdgeLift::parse(
+                params.get("presentation").unwrap_or("edge-ac"),
+            )?)
+        } else {
+            AlgebraicPresentation::Direct
+        };
+        if self.summands == 4 && matches!(self.presentation, AlgebraicPresentation::Direct) {
+            let n = self.instance.n;
+            let l = params.u64_or("inter_dim", n as u64)? as u32;
+            if l == 0 || l > n {
+                return Err(format!("inter_dim must be 1..={n}, got {l}"));
+            }
+            let vars = 4 * basis.len() as u32 + 2 * l;
+            if vars > 64 {
+                return Err(format!(
+                    "the split descent needs 4·{} + 2·{l} = {vars} boolean variables; the mask holds 64",
+                    basis.len()
+                ));
+            }
+            self.inter_basis = (0..l).map(|k| 1u64 << k).collect();
+        }
+        if matches!(self.presentation, AlgebraicPresentation::Direct) {
+            let cap = if self.summands == 4 {
+                16
+            } else {
+                max_n_prime(self.summands)
+            };
+            if basis.len() as u32 > cap {
+                return Err(format!(
+                    "the descent's monomial mask holds n' ≤ {cap} at m = {}; this base has n' = {}",
+                    self.summands,
+                    basis.len()
+                ));
+            }
         }
         self.v_basis = basis.clone();
         // Every system on one base has the same shape, so descend one
@@ -794,7 +1045,7 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for DescentAlgebraicOracle<'_> {
         // with a reason a sweep can report — rather than target by
         // target, which would run the whole relation phase for nothing.
         let started = Instant::now();
-        let shape = system_of(&self.descend(self.instance.generator.x)).shape();
+        let shape = system_of(&self.descend(self.instance.generator.x)?).shape();
         self.descent_setup_ns = self
             .descent_setup_ns
             .saturating_add(started.elapsed().as_nanos() as u64);
@@ -824,7 +1075,9 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for DescentAlgebraicOracle<'_> {
         // Charge descent, system packing and shape construction separately
         // from the solver interval, so failed queries pay the same work too.
         let started = Instant::now();
-        let sys = self.descend(point.x);
+        let sys = self
+            .descend(point.x)
+            .expect("prepare checked the presentation dimensions");
         let system = system_of(&sys);
         let shape = system.shape();
         self.descent_relation_ns = self
@@ -856,6 +1109,173 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for DescentAlgebraicOracle<'_> {
 
     fn solver_totals(&self) -> Option<SolverTotals> {
         Some(self.totals.clone())
+    }
+
+    /// A fork solves with a fresh engine of the same name and
+    /// parameters; an engine the registry cannot build again (a test
+    /// double) keeps the oracle serial.
+    fn fork(&self) -> Option<Box<dyn DecompositionOracle<BinaryGroup<'a>> + Send + '_>> {
+        let solver = super::solvers::solver_by_name(self.harness.solver.name()).ok()?;
+        let mut fork = if self.oracle_name == "descent-edge-chain" {
+            DescentAlgebraicOracle::new_edge_chain(
+                self.summands,
+                self.instance,
+                solver,
+                self.harness.params.clone(),
+                self.harness.budget,
+            )
+        } else {
+            DescentAlgebraicOracle::new(
+                self.summands,
+                self.instance,
+                solver,
+                self.harness.params.clone(),
+                self.harness.budget,
+            )
+        };
+        fork.v_basis = self.v_basis.clone();
+        fork.inter_basis = self.inter_basis.clone();
+        fork.presentation = self.presentation;
+        Some(Box::new(fork))
+    }
+
+    fn take_delta(&mut self) -> OracleDelta {
+        let fresh = SolverTotals {
+            solver: self.totals.solver.clone(),
+            ..Default::default()
+        };
+        OracleDelta {
+            solver: Some(std::mem::replace(&mut self.totals, fresh)),
+            native: std::collections::BTreeMap::from([(
+                "symbolic_descent_ns".into(),
+                std::mem::take(&mut self.descent_relation_ns),
+            )]),
+            unliftable: std::mem::take(&mut self.unliftable),
+        }
+    }
+
+    fn absorb_delta(&mut self, delta: &OracleDelta) {
+        if let Some(t) = &delta.solver {
+            self.totals.merge(t);
+        }
+        if let Some(ns) = delta.native.get("symbolic_descent_ns") {
+            self.descent_relation_ns = self.descent_relation_ns.saturating_add(*ns);
+        }
+        self.unliftable += delta.unliftable;
+    }
+}
+
+#[cfg(test)]
+mod edge_presentation_tests {
+    use super::*;
+    use crate::cryptanalysis::ic_boundary::{binary_subspace_factor_base, random_binary_instance};
+
+    fn context<'a>(
+        inst: &'a BinaryInstance,
+        group: &'a BinaryGroup<'a>,
+    ) -> InstanceCtx<'a, BinaryGroup<'a>> {
+        InstanceCtx {
+            group,
+            generator: inst.generator,
+            target: inst.generator,
+            r: inst.r,
+            cofactor: inst.cofactor,
+            group_order: inst.group_order,
+            name: inst.name.clone(),
+            field_degree: Some(inst.n),
+        }
+    }
+
+    #[test]
+    fn mixed_edge_oracle_builds_the_matched_quadratic_shape() {
+        let inst = (1..100)
+            .find_map(|seed| random_binary_instance(11, seed, 8))
+            .expect("an n=11 binary instance");
+        let group = BinaryGroup(&inst.fast);
+        let ctx = context(&inst, &group);
+        let fb = binary_subspace_factor_base(&inst, &[1, 2, 4]);
+        let mut shapes = Vec::new();
+        for presentation in ["edge-ab", "edge-ac", "edge-bc"] {
+            let mut oracle = DescentAlgebraicOracle::new_edge_chain(
+                3,
+                &inst,
+                super::super::solvers::solver_by_name("matrix-f4").unwrap(),
+                Params::default(),
+                None,
+            );
+            let mut params = Params::default();
+            params.set("presentation", presentation);
+            oracle
+                .prepare(&ctx, &fb, &params, &mut GroupOps::default())
+                .unwrap();
+            let descended = oracle.descend(inst.generator.x).unwrap();
+            let Descended::ChainEdge(chain) = &descended else {
+                panic!("{presentation} did not select the chained presentation")
+            };
+            assert_eq!(chain.n_vars, 3 * 3 + 2 * 11);
+            assert_eq!(chain.equations.len(), 3 * 11);
+            let shape = system_of(&descended).shape();
+            assert!(shape.degrees.iter().all(|&degree| degree <= 2));
+            assert!(oracle.describe(&params).contains(presentation));
+            shapes.push((
+                shape.n_vars,
+                shape.n_equations,
+                shape.degrees.iter().copied().max(),
+            ));
+        }
+        assert!(shapes.windows(2).all(|pair| pair[0] == pair[1]));
+
+        let mut compressed = DescentAlgebraicOracle::new_edge_chain(
+            3,
+            &inst,
+            super::super::solvers::solver_by_name("matrix-f4").unwrap(),
+            Params::default(),
+            None,
+        );
+        let mut compressed_params = Params::default();
+        compressed_params.set("presentation", "edge-ab-compressed");
+        compressed
+            .prepare(&ctx, &fb, &compressed_params, &mut GroupOps::default())
+            .unwrap();
+        let compressed_system = compressed.descend(inst.generator.x).unwrap();
+        let Descended::ChainEdge(compressed_chain) = &compressed_system else {
+            panic!("compressed product did not select the chained presentation")
+        };
+        assert_eq!(compressed_chain.lift_bases[0].len(), 5);
+        assert_eq!(compressed_chain.n_vars, 3 * 3 + 11 + 5);
+        assert_eq!(compressed_chain.equations.len(), 2 * 11 + 5);
+        let compressed_shape = system_of(&compressed_system).shape();
+        assert!(compressed_shape.degrees.iter().all(|&degree| degree <= 2));
+        assert!(compressed_chain.n_vars < shapes[0].0);
+        assert!(compressed
+            .describe(&compressed_params)
+            .contains("edge-ab-compressed"));
+
+        let mut invalid = DescentAlgebraicOracle::new_edge_chain(
+            3,
+            &inst,
+            super::super::solvers::solver_by_name("matrix-f4").unwrap(),
+            Params::default(),
+            None,
+        );
+        let mut params = Params::default();
+        params.set("presentation", "edge-ad");
+        assert!(invalid
+            .prepare(&ctx, &fb, &params, &mut GroupOps::default())
+            .unwrap_err()
+            .contains("unknown chained S3 presentation"));
+
+        let mut no_cubic_link = DescentAlgebraicOracle::new_edge_chain(
+            2,
+            &inst,
+            super::super::solvers::solver_by_name("matrix-f4").unwrap(),
+            Params::default(),
+            None,
+        );
+        assert!(no_cubic_link
+            .prepare(&ctx, &fb, &Params::default(), &mut GroupOps::default())
+            .unwrap_err()
+            .contains("takes m = 3"));
     }
 }
 
@@ -1020,5 +1440,174 @@ mod coset_filter_tests {
         assert_ne!(two.coset.mode, "off");
         params.set("coset_filter", "2");
         assert!(MitmOracle::new(2).prepare(&ctx, &fb, &params, &mut GroupOps::default()).is_err());
+    }
+
+    /// The byte estimate reproduces, to the byte, the two allocations the
+    /// old `f²/(4n)` capacity hint asked the allocator for at Koblitz
+    /// n = 41 (`oom_alloc`, PR #1892): 146,028,888,080 bytes for divisor 1
+    /// (1,048,371 base points) and 584,115,552,272 for divisor `0;1`
+    /// (2,096,989 base points).
+    #[test]
+    fn table_byte_estimate_reproduces_the_n41_failures() {
+        use crate::cryptanalysis::ic_boundary::hash_table_bytes;
+        let entry = std::mem::size_of::<(u64, (u32, u32))>() as u64;
+        let hint = |f: u64| f * f / (4 * 41) + 1;
+        assert_eq!(hash_table_bytes(hint(1_048_371), entry), 146_028_888_080);
+        assert_eq!(hash_table_bytes(hint(2_096_989), entry), 584_115_552_272);
+    }
+
+    fn koblitz_orbit_base(inst: &BinaryInstance, params: &[(&str, &str)]) -> FactorBase<FastPoint> {
+        let g = BinaryGroup(&inst.fast);
+        let ctx = ctx_for(inst, &g);
+        let p = Params(params.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect());
+        KoblitzOrbitBase { instance: inst }
+            .build(&ctx, &p, &mut GroupOps::default())
+            .expect("base builds")
+    }
+
+    /// **The plan counts exactly the additions a build performs**, filtered
+    /// or not, so the capacity it reserves is an upper bound on the entries
+    /// and the filtered reservation is the survivors, not the full table's.
+    #[test]
+    fn frobenius_table_plan_counts_the_build_additions() {
+        use crate::cryptanalysis::ic_boundary::koblitz_instance;
+        let inst = koblitz_instance(0, 13).expect("K_0 / GF(2^13), cofactor 4");
+        assert!(inst.cofactor > 1);
+        let g = BinaryGroup(&inst.fast);
+        let ctx = ctx_for(&inst, &g);
+        // A divisor base mixes cofactor classes; a subgroup-orbit base lies
+        // wholly in <G> (every point is [h]P), so the filter keeps all pairs there.
+        let fb = koblitz_orbit_base(&inst, &[("divisor", "1")]);
+        let mut report = CosetFilter::default();
+        let classes = coset_classes(&ctx, &fb, &mut GroupOps::default(), &mut report).unwrap();
+        let keep = |i: usize, j: usize| classes[i].0 == classes[j].1;
+        let full_plan = FrobeniusPairTable::plan(inst.n, &fb, None);
+        let kept_plan = FrobeniusPairTable::plan(inst.n, &fb, Some(&keep));
+        let full = FrobeniusPairTable::build(&inst, &fb).unwrap();
+        let kept = FrobeniusPairTable::build_filtered(&inst, &fb, Some(&keep)).unwrap();
+        assert_eq!(full_plan.pairs, full.build_ops.adds);
+        assert_eq!(kept_plan.pairs, kept.build_ops.adds);
+        assert!(kept_plan.pairs < full_plan.pairs, "{kept_plan:?} vs {full_plan:?}");
+        assert!(full.entries <= full_plan.pairs && kept.entries <= kept_plan.pairs);
+        assert!(kept_plan.table_bytes <= full_plan.table_bytes);
+    }
+
+    /// **A table over the memory limit is refused with a reason, before
+    /// anything is allocated**; at the default limit the same base builds.
+    #[test]
+    fn oversized_frobenius_table_is_refused_not_allocated() {
+        use crate::cryptanalysis::ic_boundary::{koblitz_instance, DEFAULT_MAX_TABLE_BYTES};
+        let inst = koblitz_instance(0, 19).expect("K_0 / GF(2^19), cofactor 4");
+        let fb = koblitz_orbit_base(&inst, &[("points", "300")]);
+        let plan = FrobeniusPairTable::plan(inst.n, &fb, None);
+        let err = match FrobeniusPairTable::try_build_filtered(&inst, &fb, None, plan.bytes() - 1) {
+            Ok(_) => panic!("a build one byte over the limit must be refused"),
+            Err(e) => e,
+        };
+        assert!(err.contains("needs about") && err.contains("limit"), "{err}");
+        assert!(FrobeniusPairTable::build_filtered(&inst, &fb, None).is_some());
+        assert!(FrobeniusPairTable::try_build_filtered(&inst, &fb, None, plan.bytes()).is_ok());
+        assert!(plan.bytes() < DEFAULT_MAX_TABLE_BYTES);
+    }
+
+    /// **A divisor base too large to span is refused with its size, before
+    /// anything is allocated.** At n = 43 the divisor `0;1;2` spans dimension
+    /// 29 (2^29 abscissae, 44 GiB), which used to abort the process in
+    /// `span_f2`; the registry's `1` (dimension 14) still builds.  A limit of
+    /// 0 GiB refuses any span, and the default builds the same small base.
+    #[test]
+    fn oversized_divisor_subspace_is_refused_not_allocated() {
+        use crate::cryptanalysis::ic_boundary::koblitz_instance;
+        let big = koblitz_instance(0, 43)
+            .or_else(|| koblitz_instance(1, 43))
+            .expect("a Koblitz curve over GF(2^43)");
+        let g = BinaryGroup(&big.fast);
+        let ctx = ctx_for(&big, &g);
+        let params = |kv: &[(&str, &str)]| {
+            Params(
+                kv.iter()
+                    .map(|(k, v)| (k.to_string(), v.to_string()))
+                    .collect(),
+            )
+        };
+        let base = KoblitzOrbitBase { instance: &big };
+        let err = match base.build(
+            &ctx,
+            &params(&[("divisor", "0;1;2")]),
+            &mut GroupOps::default(),
+        ) {
+            Ok(_) => panic!("a 2^29-abscissa subspace must be refused, not built"),
+            Err(e) => e,
+        };
+        assert!(
+            err.contains("dimension 29") && err.contains("max_subspace_gib"),
+            "{err}"
+        );
+        assert!(divisor_span_bytes(29) > (4u128 << 30));
+        assert!(base
+            .build(&ctx, &params(&[("divisor", "1")]), &mut GroupOps::default())
+            .is_ok());
+
+        let small = koblitz_instance(0, 13).expect("K_0 / GF(2^13), cofactor 4");
+        let g = BinaryGroup(&small.fast);
+        let ctx = ctx_for(&small, &g);
+        let base = KoblitzOrbitBase { instance: &small };
+        let refused = base.build(
+            &ctx,
+            &params(&[("divisor", "1"), ("max_subspace_gib", "0")]),
+            &mut GroupOps::default(),
+        );
+        assert!(
+            matches!(&refused, Err(e) if e.contains("the limit is 0 GiB")),
+            "{:?}",
+            refused.err()
+        );
+        assert!(base
+            .build(&ctx, &params(&[("divisor", "1")]), &mut GroupOps::default())
+            .is_ok());
+    }
+
+    /// **`koblitz-orbit:points=` samples subgroup orbits**: reproducible from
+    /// `(points, seed)`, closed under the Frobenius and negation, every point
+    /// in the prime-order subgroup, at least `points` of them, and the
+    /// Frobenius table builds on it where a divisor base at this degree
+    /// would be too large.
+    #[test]
+    fn koblitz_orbit_points_samples_a_subgroup_base() {
+        use crate::cryptanalysis::ic_boundary::koblitz_instance;
+        let inst = koblitz_instance(0, 19).expect("K_0 / GF(2^19), cofactor 4");
+        let g = BinaryGroup(&inst.fast);
+        let a = koblitz_orbit_base(&inst, &[("points", "300"), ("seed", "3")]);
+        let b = koblitz_orbit_base(&inst, &[("points", "300"), ("seed", "3")]);
+        let c = koblitz_orbit_base(&inst, &[("points", "300"), ("seed", "4")]);
+        let key = |fb: &FactorBase<FastPoint>| fb.points.iter().map(|p| p.pack()).collect::<Vec<_>>();
+        assert_eq!(key(&a), key(&b));
+        assert_ne!(key(&a), key(&c));
+        assert!(a.points.len() >= 300 && a.columns > 1);
+        let mut ops = GroupOps::default();
+        for &p in &a.points {
+            assert!(g.is_identity(&g.mul(&mut ops, p, inst.r)), "x = {:#x}", p.x);
+            assert!(a.point_index.contains_key(&inst.fast.frobenius_k(p, 1).pack()));
+            assert!(a.point_index.contains_key(&inst.fast.neg(p).pack()));
+        }
+        assert!(FrobeniusPairTable::build(&inst, &a).is_some());
+        // Every such point is in <G>, so all share one coset class and the
+        // coset filter keeps every pair (it is inert on this base).
+        let mut report = CosetFilter::default();
+        let ctx = ctx_for(&inst, &g);
+        let _ = coset_classes(&ctx, &a, &mut GroupOps::default(), &mut report);
+        assert_eq!(report.classes, 1, "{report:?}");
+        assert_eq!(report.in_subgroup, a.points.len() as u64);
+        // The no_fold control gives one column per abscissa.
+        let nf = koblitz_orbit_base(&inst, &[("points", "300"), ("seed", "3"), ("no_fold", "1")]);
+        assert_eq!(nf.points.len(), a.points.len());
+        assert!(nf.columns > a.columns);
+        // Selection is charged: one quadratic solve per draw, doublings on `ops`.
+        let p = Params([("points", "300")].iter().map(|(k, v)| (k.to_string(), v.to_string())).collect());
+        let mut sel_ops = GroupOps::default();
+        let ctx = ctx_for(&inst, &g);
+        let fb = KoblitzOrbitBase { instance: &inst }.build(&ctx, &p, &mut sel_ops).unwrap();
+        assert!(fb.cost.get("as_solves") >= fb.columns as u64);
+        assert!(sel_ops.doubles > 0);
     }
 }

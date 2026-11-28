@@ -59,6 +59,10 @@ enum Cmd {
         /// Max number of trails to render.
         #[arg(long, default_value_t = 5)]
         trail_top_k: usize,
+        /// Emit one JSON object per (technique, primitive) cell (JSON
+        /// Lines) instead of the Markdown report.
+        #[arg(long)]
+        json: bool,
     },
     /// Run just the boomerang distinguisher against a registered cipher.
     Boomerang {
@@ -488,6 +492,7 @@ fn run(op: Cmd) {
             rectangle_pool,
             trail_threshold_neg_log2,
             trail_top_k,
+            json,
         } => {
             let opts = AutoAttackOptions {
                 boomerang_pairs,
@@ -497,7 +502,11 @@ fn run(op: Cmd) {
             };
             match auto_attack_with(&cipher, opts) {
                 Ok(r) => {
-                    println!("{}", r.markdown);
+                    if json {
+                        println!("{}", crate::cryptanalysis::auto_attack::rows_jsonl(&r));
+                    } else {
+                        println!("{}", r.markdown);
+                    }
                     eprintln!(
                         "[auto-attack] {} sections in {} ms",
                         r.sections_run, r.elapsed_ms,
@@ -523,6 +532,14 @@ fn run(op: Cmd) {
                     std::process::exit(1);
                 }
             };
+            if !c.keyed().is_invertible() {
+                eprintln!(
+                    "error: `{}` has no decryption (feed-forward or non-invertible primitive); \
+                     the boomerang distinguisher needs a decryption oracle",
+                    cipher
+                );
+                std::process::exit(1);
+            }
             let entry = c.entry();
             let alpha_bytes = match alpha {
                 Some(h) => from_hex(&h).expect("bad alpha hex"),
@@ -1485,7 +1502,8 @@ fn cmd_isogeny(op: IsogenyOp) {
         class_group::{class_above_prime, class_number, enumerate_reduced_forms, ClassGroup},
         cm::{cm_discriminant, fundamental_discriminant_and_conductor},
         experiment::{
-            run_experiment, run_experiment_checkpointed_remote, to_json, ExperimentConfig,
+            check_experiment_bits, run_experiment, run_experiment_checkpointed_remote, to_json,
+            ExperimentConfig,
         },
         graph::build_graph,
         secp256k1_analysis::{
@@ -1578,7 +1596,7 @@ fn cmd_isogeny(op: IsogenyOp) {
                 std::process::exit(1);
             }
             let d = BigInt::from(discriminant);
-            let (fund, cond) = fundamental_discriminant_and_conductor(discriminant);
+            let (fund, cond) = fundamental_discriminant_and_conductor(discriminant.into());
             let h = class_number(&d);
             println!("# CM data for D = {}", discriminant);
             println!();
@@ -1623,6 +1641,10 @@ fn cmd_isogeny(op: IsogenyOp) {
             max_new_curves,
             s3_uri,
         } => {
+            if let Err(e) = check_experiment_bits(bits) {
+                eprintln!("error: {e}");
+                std::process::exit(1);
+            }
             let mut cfg = ExperimentConfig::default_for_bits(bits);
             cfg.num_curves = trials.max(1);
             cfg.primes = parse_ell_list(&ell_list);

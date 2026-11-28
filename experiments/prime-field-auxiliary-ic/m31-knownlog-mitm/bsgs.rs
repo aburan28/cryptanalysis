@@ -1,0 +1,60 @@
+use prime_field_auxiliary_ic::{BatchScratch, Curve, Point};
+use std::{collections::HashMap, time::Instant};
+
+const ORDER: u64 = 2_147_505_293;
+const WIDTH: usize = 64;
+const M: usize = 46_342; // ceil(sqrt(ORDER))
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    assert_eq!(args.len(), 3, "usage: bsgs qx qy");
+    let qx: u64 = args[1].parse().unwrap();
+    let qy: u64 = args[2].parse().unwrap();
+    let started = Instant::now();
+    let c = Curve::<31>::new(2, 14).unwrap();
+    let g = c.point(1, 814_455_902).unwrap();
+    let q = c.point(qx, qy).unwrap();
+    assert!((M as u64 - 1).pow(2) < ORDER && (M as u64).pow(2) >= ORDER);
+
+    let mut baby: HashMap<Option<Point>, u32> = HashMap::with_capacity(M * 2);
+    let mut lanes: Vec<Option<Point>> = (0..WIDTH)
+        .map(|j| c.mul(Some(g), j as u64).unwrap()).collect();
+    let stride = c.mul(Some(g), WIDTH as u64).unwrap();
+    let steps = vec![stride; WIDTH];
+    let mut scratch = BatchScratch::default();
+    for block in 0..M.div_ceil(WIDTH) {
+        for (lane, point) in lanes.iter().enumerate() {
+            let j = block * WIDTH + lane;
+            if j < M { baby.entry(*point).or_insert(j as u32); }
+        }
+        if (block + 1) * WIDTH < M {
+            c.batch_add_assume_valid(&mut lanes, &steps, &mut scratch).unwrap();
+        }
+    }
+    assert_eq!(baby.len(), M);
+    let baby_ns = started.elapsed().as_nanos();
+
+    let negative_m = c.negate(c.mul(Some(g), M as u64).unwrap().unwrap()).unwrap();
+    let mut giants: Vec<Option<Point>> = (0..WIDTH).map(|lane| {
+        let offset = c.mul(Some(negative_m), lane as u64).unwrap();
+        c.add(Some(q), offset).unwrap()
+    }).collect();
+    let giant_stride = c.mul(Some(negative_m), WIDTH as u64).unwrap();
+    let giant_steps = vec![giant_stride; WIDTH];
+    for block in 0..M.div_ceil(WIDTH) {
+        for (lane, point) in giants.iter().enumerate() {
+            let i = block * WIDTH + lane;
+            if i >= M { break; }
+            if let Some(&j) = baby.get(point) {
+                let scalar = ((i as u64) * (M as u64) + u64::from(j)) % ORDER;
+                assert_eq!(c.mul(Some(g), scalar).unwrap(), Some(q));
+                println!("{{\"schema\":\"m31-bsgs-batch64/v1\",\"status\":\"solved\",\"Q\":[{qx},{qy}],\"scalar\":{scalar},\"giant_index\":{i},\"baby_index\":{j},\"baby_ns\":{baby_ns},\"total_ns\":{}}}", started.elapsed().as_nanos());
+                return;
+            }
+        }
+        if (block + 1) * WIDTH < M {
+            c.batch_add_assume_valid(&mut giants, &giant_steps, &mut scratch).unwrap();
+        }
+    }
+    panic!("BSGS bound must cover every scalar in the claimed group");
+}

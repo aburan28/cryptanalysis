@@ -1,5 +1,49 @@
 # Changelog
 
+## [0.1.19](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.18...cryptanalysis-v0.1.19) (2026-11-28)
+
+
+### Features
+
+* add mixed-edge S3 descent presentation ([306d7b2](https://github.com/isogeny-labs/cryptanalysis/commit/306d7b23503a801ba16d9a8b10d0cab639dc9943))
+* compress leaf-product S3 lift ([3a5f084](https://github.com/isogeny-labs/cryptanalysis/commit/3a5f084622b4cd2a973ffcb6b912d1b90a78a53a))
+
+
+### Bug Fixes
+
+* restore shared PCC parity ([c7ea77b](https://github.com/isogeny-labs/cryptanalysis/commit/c7ea77b4017cc39701001174bf6503797beb79d1))
+
+## [0.1.18](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.17...cryptanalysis-v0.1.18) (2026-11-23)
+
+
+### Bug Fixes
+
+* **build:** repair main C/Rust merge artifacts so cryptanalysis-sys and ca-ic build ([24de683](https://github.com/isogeny-labs/cryptanalysis/commit/24de6836afbae8fb1adc8cc42a096a7f45694fbb))
+* **build:** repair the C and Rust merge artifacts on main ([4b9ebd1](https://github.com/isogeny-labs/cryptanalysis/commit/4b9ebd163648dbf1b3112e196e7cbdcd7edfc96f))
+
+## [0.1.17](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.16...cryptanalysis-v0.1.17) (2026-11-23)
+
+
+### Features
+
+* **research:** compose CT315 cost and CT317 group replay on same raw panel ([a740f85](https://github.com/isogeny-labs/cryptanalysis/commit/a740f8560cd6c34fcb759bc1c02fc8390e8c89a2))
+
+
+### Bug Fixes
+
+* **ct319:** bind every cold wall/RSS and invocation to CT304 capture bytes ([284c8c5](https://github.com/isogeny-labs/cryptanalysis/commit/284c8c5addbd86a5f134a761b0a447bb4d57064e))
+* **ct321:** match existing CT318 synthetic source curve identity ([c088ec9](https://github.com/isogeny-labs/cryptanalysis/commit/c088ec986b7c3240b7ae6ef3fcc70a9fa465cf4a))
+* **ct321:** preserve random-range callback signature in publish fixture ([049e84c](https://github.com/isogeny-labs/cryptanalysis/commit/049e84ce60bd7aea6263e4d4030cc9856afffa87))
+* **ct324:** derive Hash for canonical distinguished-point table keys ([57d04c0](https://github.com/isogeny-labs/cryptanalysis/commit/57d04c03017a070092cba48874cea27f47f3fad2))
+* **ct324:** omit private post-reveal scalars from public cold-panel evidence ([adec294](https://github.com/isogeny-labs/cryptanalysis/commit/adec2949a8c8de82118ac0a77327ef54a41cd7b4))
+
+## [0.1.16](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.15...cryptanalysis-v0.1.16) (2026-11-22)
+
+
+### Features
+
+* **prime-orbit-ic:** Aut-equivariant signed multi-orbit box (wsum) collector on Generic/J1728/J0 ([851f544](https://github.com/isogeny-labs/cryptanalysis/commit/851f54459eb2268f697881c5f24a2763652ac14f))
+
 ## [0.1.15](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.14...cryptanalysis-v0.1.15) (2026-11-22)
 
 

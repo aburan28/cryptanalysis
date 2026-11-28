@@ -22,7 +22,7 @@ ROUTES = ("direct_composite", "literal_sequential_Jacobian_maps",
 # not a trust assertion about an unauthenticated native transcript.
 SOURCE_SCOPE = ("actual selected source entries only; all setup/primitive work "
                 "unpriced and complete primitive census still open; no measured speed advantage")
-SCALARS = (0, 1, 2, 17, 12345, 2773072)  # ELL=2773073 in pinned original source
+SCALARS = (0, 1, 2, 17, 12345, 2771710)  # ELL=2771711, pinned fixed-chain source and actual 48-vector fixture
 PIC_KEY_WORDS = 19  # PicClass.key().0: [u32;19]
 CALL_FIELDS = (
     "external_packet_parse", "external_norm_and_geometry", "external_full_order",
@@ -87,7 +87,7 @@ def expected_slots(from_side, to_side, arm):
         counts[6] = 1
     elif arm == 1:
         for slot in direction:
-            counts[slot] = 2
+            counts[slot] = 1  # CT125 optimized literal: one gamma per hop, not two
         counts[6] = 2
     else:
         for slot in direction:
@@ -336,6 +336,16 @@ def self_test():
     mutation(lambda a,b,c: b["all48"][0][ROUTES[0]].update(quadratic_source_phi=0))
     mutation(lambda a,b,c: b["all48"][0][ROUTES[0]].update(external_full_order=False))
     mutation(lambda a,b,c: b["all48"][0][ROUTES[0]].update(unexpected_counter=1))
+    # CT300 amendment: an old pre-CT125 literal-four-C13 profile must not
+    # pass merely because the source and physical counters are forged alike.
+    def legacy_literal(a, b, c):
+        a[1]["calls"][0] = 2
+        a[1]["calls"][2] = 2
+        a[1]["source_C13"] = 4
+        b["all48"][0][ROUTES[1]]["degree13_elliptic_evaluation"] = 4
+        c["calls"][0] += 1
+        c["calls"][2] += 1
+    mutation(legacy_literal)
     for i, test in enumerate(tests):
         try:
             audit(test)
@@ -350,11 +360,23 @@ def main():
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--self-test", action="store_true")
     g.add_argument("--log", type=Path)
+    p.add_argument("--fixture", type=Path,
+                   help="required for --log: exact immutable 48-vector source fixture")
     args = p.parse_args()
     if args.self_test:
+        if args.fixture is not None:
+            p.error("--fixture is for native --log admission only")
         self_test()
     else:
-        print(json.dumps(audit(args.log.read_text(encoding="utf8")), sort_keys=True))
+        if args.fixture is None:
+            p.error("CT301 requires --fixture for all native --log admissions")
+        raw = args.log.read_text(encoding="utf8")
+        result = audit(raw)
+        # CT300's source-only mock-clock test alone does not bind an actual
+        # native transcript. Require immutable full-value parity here too.
+        from ct300_authentic_fixture_guard import bind_transcript_to_frozen
+        bind_transcript_to_frozen(raw, args.fixture.read_bytes())
+        print(json.dumps(result, sort_keys=True))
 
 
 if __name__ == "__main__":

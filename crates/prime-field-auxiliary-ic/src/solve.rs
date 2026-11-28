@@ -2,11 +2,14 @@ use crate::field::{add_mod, is_prime, mul_mod, sub_mod};
 use crate::graph::{GainGraph, SparseSystem};
 use crate::phases::{Phase, Profiler, Recorder};
 use crate::{
-    Backend, BatchScratch, Error, FactorBase, MultiSignedRelation, Point, Result, SearchPhases,
-    SignedRelation,
+    Backend, BatchScratch, Error, FactorBase, MultiSignedRelation, PairIndex, PairIndexStats,
+    Point, Result, SearchPhases, SignedRelation,
 };
 use std::collections::BTreeSet;
 use std::time::{Duration, Instant};
+
+type BatchDecompose<'a> =
+    dyn FnMut(u8, &[Option<Point>]) -> Result<Vec<Option<MultiSignedRelation>>> + 'a;
 
 /// Resource envelope and deterministic public-coefficient sampler.
 #[derive(Clone, Debug)]
@@ -369,6 +372,180 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         let outcome = self.search_multi(summands, target, config, false, &mut recorder)?;
         Ok((outcome, recorder.finish()))
     }
+    /// End-to-end recovery with a target-independent signed pair index.
+    /// Setup of `index` is external and must be charged by the caller.
+    /// The original sampler, sparse elimination and complete certificate
+    /// verification are shared with the direct/algebraic search.
+    pub fn solve_multi_indexed(
+        &self,
+        summands: u8,
+        target: Point,
+        config: &Config,
+        index: &PairIndex<B>,
+    ) -> Result<(MultiSolveOutcome, PairIndexStats)> {
+        if !index.matches(self.base) {
+            return Err(Error::Invalid("pair index does not match solver base"));
+        }
+        let mut workspace = index.workspace();
+        let outcome = self.search_multi_with(
+            summands,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |m, q| index.decompose(m, q, &mut workspace),
+            None,
+        )?;
+        Ok((outcome, workspace.stats().clone()))
+    }
+    /// Batch the lane-round decomposition interface while retaining the same
+    /// walk, row checks, elimination and certificate path. This scalar adapter
+    /// is the correctness control for an optional accelerator backend.
+    pub fn solve_multi_indexed_batched(
+        &self,
+        summands: u8,
+        target: Point,
+        config: &Config,
+        index: &PairIndex<B>,
+    ) -> Result<(MultiSolveOutcome, PairIndexStats)> {
+        if !index.matches(self.base) {
+            return Err(Error::Invalid("pair index does not match solver base"));
+        }
+        let mut workspace = index.workspace();
+        let mut batch =
+            |m: u8, points: &[Option<Point>]| -> Result<Vec<Option<MultiSignedRelation>>> {
+                points
+                    .iter()
+                    .map(|point| {
+                        point.map_or(Ok(None), |point| index.decompose(m, point, &mut workspace))
+                    })
+                    .collect()
+            };
+        let outcome = self.search_multi_with(
+            summands,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |_, _| unreachable!("batch adapter handles every lane"),
+            Some(&mut batch),
+        )?;
+        Ok((outcome, workspace.stats().clone()))
+    }
+    /// Recover with a caller-supplied batch decomposition oracle. The shared
+    /// collector checks each accepted row by point addition and replays the
+    /// complete recovery certificate before returning a scalar. Preparation
+    /// of the oracle is external and must be charged by the caller.
+    pub fn solve_multi_with_batch_decomposer<F>(
+        &self,
+        summands: u8,
+        target: Point,
+        config: &Config,
+        mut batch: F,
+    ) -> Result<MultiSolveOutcome>
+    where
+        F: FnMut(u8, &[Option<Point>]) -> Result<Vec<Option<MultiSignedRelation>>>,
+    {
+        self.search_multi_with(
+            summands,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |_, _| unreachable!("batch adapter handles every lane"),
+            Some(&mut batch),
+        )
+    }
+    /// Run the indexed collector with a caller-supplied lane-round candidate
+    /// screen. Each target receives two flags per canonical pair entry, in
+    /// the order exposed by `PairIndex::screen_points`. The screen may skip
+    /// work but never supplies accepted relations: exact CPU lookup and
+    /// complete certificate replay remain mandatory.
+    pub fn solve_multi_indexed_screened<F>(
+        &self,
+        target: Point,
+        config: &Config,
+        index: &PairIndex<B>,
+        mut screen: F,
+    ) -> Result<(MultiSolveOutcome, PairIndexStats)>
+    where
+        F: FnMut(&[Option<Point>]) -> Result<Vec<u8>>,
+    {
+        if !index.matches(self.base) || index.screen_bitmap().is_empty() {
+            return Err(Error::Invalid("screened pair index or bitmap"));
+        }
+        let mut workspace = index.workspace();
+        let width = index
+            .stats()
+            .entries
+            .checked_mul(2)
+            .ok_or(Error::ResourceLimit("screen width"))?;
+        let mut batch =
+            |_: u8, points: &[Option<Point>]| -> Result<Vec<Option<MultiSignedRelation>>> {
+                let flags = screen(points)?;
+                if flags.len() != width * points.len() {
+                    return Err(Error::Invalid("screened lane mask length"));
+                }
+                points
+                    .iter()
+                    .enumerate()
+                    .map(|(i, point)| {
+                        point.map_or(Ok(None), |point| {
+                            index.decompose_masked(
+                                point,
+                                &mut workspace,
+                                &flags[i * width..(i + 1) * width],
+                            )
+                        })
+                    })
+                    .collect()
+            };
+        let outcome = self.search_multi_with(
+            4,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |_, _| unreachable!("screened batch handles every lane"),
+            Some(&mut batch),
+        )?;
+        Ok((outcome, workspace.stats().clone()))
+    }
+    /// Indexed recovery with exclusive native search phases. These phases
+    /// include instrumentation overhead and are for diagnosis, not speed claims.
+    pub fn solve_multi_indexed_profiled(
+        &self,
+        summands: u8,
+        target: Point,
+        config: &Config,
+        index: &PairIndex<B>,
+    ) -> Result<(MultiSolveOutcome, PairIndexStats, SearchPhases)> {
+        if !index.matches(self.base) {
+            return Err(Error::Invalid("pair index does not match solver base"));
+        }
+        let mut workspace = index.workspace();
+        let mut recorder = Recorder::start();
+        let outcome = self.search_multi_with(
+            summands,
+            target,
+            config,
+            false,
+            &mut recorder,
+            Backend::Scalar,
+            false,
+            |m, q| index.decompose(m, q, &mut workspace),
+            None,
+        )?;
+        Ok((outcome, workspace.stats().clone(), recorder.finish()))
+    }
     /// Measure `2..=4`-summand relation counts on an identical public query prefix.
     pub fn relation_yield_multi(
         &self,
@@ -408,6 +585,39 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         yield_only: bool,
         profiler: &mut P,
     ) -> Result<MultiSolveOutcome> {
+        let mut workspace = self.base.workspace();
+        self.search_multi_with(
+            summands,
+            target,
+            config,
+            yield_only,
+            profiler,
+            if summands == 2 {
+                self.base.backend()
+            } else {
+                Backend::Scalar
+            },
+            summands == 2 && self.base.uses_circuit(),
+            |m, q| self.base.decompose_multi_inner(m, q, &mut workspace),
+            None,
+        )
+    }
+    #[allow(clippy::too_many_arguments)]
+    fn search_multi_with<
+        P: Profiler,
+        D: FnMut(u8, Point) -> Result<Option<MultiSignedRelation>>,
+    >(
+        &self,
+        summands: u8,
+        target: Point,
+        config: &Config,
+        yield_only: bool,
+        profiler: &mut P,
+        backend: Backend,
+        circuit_oracle: bool,
+        mut decompose: D,
+        mut batch_decompose: Option<&mut BatchDecompose<'_>>,
+    ) -> Result<MultiSolveOutcome> {
         if !(2..=4).contains(&summands) {
             return Err(Error::Invalid("summand count must be 2, 3, or 4"));
         }
@@ -427,7 +637,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
                 .is_some_and(|(start, limit)| start.elapsed() >= limit)
         };
         let mut stats = SearchStats {
-            backend: self.base.backend(),
+            backend,
             ..SearchStats::default()
         };
         if config.max_queries == 0 {
@@ -480,7 +690,6 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         let mut relations = Vec::new();
         let mut seen = BTreeSet::new();
         let mut batch = BatchScratch::default();
-        let mut workspace = self.base.workspace();
         profiler.enter(Phase::Bookkeeping);
         while stats.queries < config.max_queries {
             if expired() {
@@ -503,6 +712,15 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             }
             stats.generated_targets += lanes as u64;
             stats.lane_rounds += 1;
+            let mut batch_rows = if let Some(ref mut batch) = batch_decompose {
+                let rows = batch(summands, &points)?;
+                if rows.len() != lanes {
+                    return Err(Error::Invalid("batch decomposition result length"));
+                }
+                Some(rows)
+            } else {
+                None
+            };
             profiler.enter(Phase::Bookkeeping);
             for i in 0..lanes {
                 if stats.queries == config.max_queries {
@@ -512,11 +730,13 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
                 let Some(query) = points[i] else {
                     continue;
                 };
-                stats.circuit_queries += u64::from(self.base.uses_circuit());
+                stats.circuit_queries += u64::from(circuit_oracle);
                 profiler.enter(Phase::Decomposition);
-                let decomposition =
-                    self.base
-                        .decompose_multi_inner(summands, query, &mut workspace)?;
+                let decomposition = if let Some(ref mut rows) = batch_rows {
+                    rows[i].take()
+                } else {
+                    decompose(summands, query)?
+                };
                 profiler.enter(Phase::Bookkeeping);
                 let Some(decomposition) = decomposition else {
                     continue;
