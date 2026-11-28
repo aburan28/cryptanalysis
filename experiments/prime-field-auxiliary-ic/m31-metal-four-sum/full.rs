@@ -24,10 +24,12 @@ fn main() {
     let seed=args.get(4).map_or(2_911_332_506_172_719_186,|x|x.parse().unwrap());
     let bitmap_bits:usize=args.get(5).map_or(20,|x|x.parse().unwrap());
     let use_coarse:i32=args.get(6).map_or(0,|x|x.parse().unwrap());
+    let columns:usize=args.get(7).map_or(195,|x|x.parse().unwrap());
     assert!(bitmap_bits==20 || bitmap_bits==22);
     assert!(use_coarse==0 || ((1..=5).contains(&use_coarse) && bitmap_bits==22));
+    assert!((1..=256).contains(&columns));
     let q=c.point(qx,qy).unwrap();
-    let roots:Vec<_>=(0..c.modulus()).filter(|&x| c.lift_x(x).unwrap().is_some()).take(195).collect();
+    let roots:Vec<_>=(0..c.modulus()).filter(|&x| c.lift_x(x).unwrap().is_some()).take(columns).collect();
     let base=FactorBase::without_maps(c,&roots).unwrap();
     let prepared=PreparedSolver::new(&base,2_147_505_293,g).unwrap();
     let index=PairIndex::new_with_bitmap_bits(&base,4_194_304,16_384,bitmap_bits).unwrap();
@@ -109,5 +111,5 @@ fn main() {
         digest=(digest^weight).wrapping_mul(1_099_511_628_211);
     }
     let total_ns=started.elapsed().as_nanos();
-    println!("{{\"schema\":\"m31-metal-full-rust/v2\",\"mode\":\"{mode}\",\"bitmap_bits\":{bitmap_bits},\"use_coarse\":{use_coarse},\"Q\":[{qx},{qy}],\"seed\":{seed},\"status\":\"solved\",\"scalar\":{},\"certificate_digest\":{digest},\"flag_digest\":{flag_digest},\"queries\":{},\"relations\":{},\"rank\":{},\"generated_candidates\":{},\"lookups\":{},\"gpu_screens\":{screens},\"screen_ns\":{screen_ns},\"positive_flags\":{positive_flags},\"setup_ns\":{setup_ns},\"metal_init_ns\":{metal_init_ns},\"online_ns\":{online_ns},\"total_ns\":{total_ns}}}",certificate.scalar,stats.queries,stats.relations,stats.matrix_rank,probe.generated_candidates,probe.lookups);
+    println!("{{\"schema\":\"m31-metal-full-rust/v2\",\"mode\":\"{mode}\",\"bitmap_bits\":{bitmap_bits},\"use_coarse\":{use_coarse},\"columns\":{columns},\"Q\":[{qx},{qy}],\"seed\":{seed},\"status\":\"solved\",\"scalar\":{},\"certificate_digest\":{digest},\"flag_digest\":{flag_digest},\"queries\":{},\"relations\":{},\"rank\":{},\"generated_candidates\":{},\"lookups\":{},\"gpu_screens\":{screens},\"screen_ns\":{screen_ns},\"positive_flags\":{positive_flags},\"setup_ns\":{setup_ns},\"metal_init_ns\":{metal_init_ns},\"online_ns\":{online_ns},\"total_ns\":{total_ns}}}",certificate.scalar,stats.queries,stats.relations,stats.matrix_rank,probe.generated_candidates,probe.lookups);
 }
