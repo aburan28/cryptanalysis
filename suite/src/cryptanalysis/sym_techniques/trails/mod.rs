@@ -54,6 +54,8 @@ pub mod differential;
 pub mod linear;
 pub mod milp;
 pub mod sat;
+pub mod sbox_cnf;
+pub mod weighted;
 
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_ir::{Gf2Matrix, Layer, Primitive};

@@ -467,6 +467,122 @@ impl Technique for SolverTrailTechnique {
     }
 }
 
+/// Rounds tried by [`BestTrailProbabilityTechnique`].
+pub const BEST_TRAIL_MAX_ROUNDS: usize = 3;
+
+/// Best differential and linear trail *probability* (weight-carrying SAT,
+/// [`trails::weighted`]) for 1 to [`BEST_TRAIL_MAX_ROUNDS`] rounds, with a
+/// small total conflict budget per round count (60 000 conflicts); linear is skipped for S-boxes wider than 4 bits. A round count that does not
+/// finish ends that direction's list; the proven weight lower bound at that
+/// point is reported.
+pub struct BestTrailProbabilityTechnique;
+
+impl Technique for BestTrailProbabilityTechnique {
+    fn id(&self) -> TechniqueId {
+        TechniqueId::BestTrailProbability
+    }
+    fn title(&self) -> String {
+        "Best trail probability (SAT with weight counter)".into()
+    }
+    fn run(&self, p: &Primitive, budget: &Budget) -> TechniqueResult {
+        let id = self.id();
+        guarded(id, p, || {
+            let mut out = serde_json::Map::new();
+            let mut any_exhausted = false;
+            for (name, dir) in [
+                ("differential", Direction::Differential),
+                ("linear", Direction::Linear),
+            ] {
+                let mut rows = Vec::new();
+                let mut status = "ok";
+                let wide = p.sboxes.iter().any(|s| s.n_in() > 4);
+                if dir == Direction::Linear && wide {
+                    // The linear weights of wide S-boxes need scaled
+                    // rounding and a very large counter; not run in the panel.
+                    out.insert(
+                        name.into(),
+                        json!({"status": "skipped_wide_sbox", "rounds": rows}),
+                    );
+                    continue;
+                }
+                for rounds in 1..=p.num_rounds().min(BEST_TRAIL_MAX_ROUNDS) {
+                    if budget.wall_expired() {
+                        status = "budget_exhausted";
+                        break;
+                    }
+                    let left = budget.max_wall.saturating_sub(budget.started.elapsed());
+                    let tb = trails::weighted::TrailBudget {
+                        max_conflicts: 60_000,
+                        max_wall: Some(left),
+                        max_clauses: 5_000_000,
+                        ..Default::default()
+                    };
+                    let model = match trails::TrailModel::from_primitive(p, rounds, dir) {
+                        Ok(m) => m,
+                        Err(e) => {
+                            status = "unsupported";
+                            rows.push(json!({"rounds": rounds, "error": e.to_string()}));
+                            break;
+                        }
+                    };
+                    match trails::weighted::search_best_trail(&model, &tb) {
+                        Err(e) => {
+                            status = "unsupported";
+                            rows.push(json!({"rounds": rounds, "error": e.to_string()}));
+                            break;
+                        }
+                        Ok(o) if o.finished => {
+                            let b = o.best.expect("finished search has a trail");
+                            rows.push(json!({
+                                "rounds": rounds,
+                                "weight": b.trail.weight,
+                                "scaled_weight": b.scaled_weight,
+                                "scale": b.scale,
+                                "exact_scaling": b.exact_scaling,
+                                "active_sboxes": b.active_sboxes,
+                                "conflicts": o.stats.conflicts,
+                            }));
+                        }
+                        Ok(o) => {
+                            status = "budget_exhausted";
+                            rows.push(json!({
+                                "rounds": rounds,
+                                "weight_lower_bound": f64::from(o.lower_bound_scaled)
+                                    / f64::from(o.scale),
+                                "best_found_weight": o.best.as_ref().map(|b| b.trail.weight),
+                                "conflicts": o.stats.conflicts,
+                            }));
+                            break;
+                        }
+                    }
+                }
+                any_exhausted |= status == "budget_exhausted";
+                out.insert(name.into(), json!({"status": status, "rounds": rows}));
+            }
+            let ok = out.values().any(|v| {
+                v["rounds"]
+                    .as_array()
+                    .is_some_and(|r| r.iter().any(|x| x["weight"].is_number()))
+            });
+            let status = if ok {
+                "ok"
+            } else if any_exhausted {
+                "budget_exhausted"
+            } else {
+                "unsupported"
+            };
+            result(
+                id,
+                p,
+                Cost::default(),
+                json!({"status": status, "directions": Value::Object(out),
+                       "note": "weight = -log2 probability (differential) or -log2 |correlation| (linear) of one characteristic; no clustering"}),
+                status == "budget_exhausted",
+            )
+        })
+    }
+}
+
 // ── Integral ────────────────────────────────────────────────────────────
 
 /// SAT conflict budget of each bit-level division-property query (the
@@ -1301,6 +1417,7 @@ pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
         Box::new(TrailSearchTechnique::linear()),
         Box::new(SolverTrailTechnique::milp()),
         Box::new(SolverTrailTechnique::sat()),
+        Box::new(BestTrailProbabilityTechnique),
         Box::new(DivisionPropertyTechnique),
         Box::new(MissInTheMiddleTechnique::impossible()),
         Box::new(MissInTheMiddleTechnique::zero_correlation()),
