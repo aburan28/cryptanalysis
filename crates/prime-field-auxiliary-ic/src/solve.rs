@@ -8,6 +8,9 @@ use crate::{
 use std::collections::BTreeSet;
 use std::time::{Duration, Instant};
 
+type BatchDecompose<'a> =
+    dyn FnMut(u8, &[Option<Point>]) -> Result<Vec<Option<MultiSignedRelation>>> + 'a;
+
 /// Resource envelope and deterministic public-coefficient sampler.
 #[derive(Clone, Debug)]
 pub struct Config {
@@ -613,9 +616,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         backend: Backend,
         circuit_oracle: bool,
         mut decompose: D,
-        mut batch_decompose: Option<
-            &mut dyn FnMut(u8, &[Option<Point>]) -> Result<Vec<Option<MultiSignedRelation>>>,
-        >,
+        mut batch_decompose: Option<&mut BatchDecompose<'_>>,
     ) -> Result<MultiSolveOutcome> {
         if !(2..=4).contains(&summands) {
             return Err(Error::Invalid("summand count must be 2, 3, or 4"));

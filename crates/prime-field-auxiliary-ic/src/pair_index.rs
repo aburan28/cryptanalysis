@@ -346,9 +346,10 @@ impl<const B: u32> PairIndex<B> {
     ) -> Result<Option<MultiSignedRelation>> {
         if paired_x_filter {
             debug_assert_eq!(workspace.right.len() % 2, 0);
-            debug_assert!(workspace.right.chunks_exact(2).all(|pair| {
-                pair[0].map(Point::x) == pair[1].map(Point::x)
-            }));
+            debug_assert!(workspace
+                .right
+                .chunks_exact(2)
+                .all(|pair| { pair[0].map(Point::x) == pair[1].map(Point::x) }));
             self.curve.batch_add_paired_x_filtered_assume_valid(
                 Some(target),
                 &workspace.right,
