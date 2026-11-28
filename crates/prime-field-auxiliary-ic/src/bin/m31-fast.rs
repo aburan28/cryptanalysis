@@ -500,6 +500,7 @@ fn graph4_dag_base(
     root_count: usize,
     signed_edges: bool,
     power_anchors: bool,
+    torus_roots: bool,
 ) -> std::result::Result<(FactorBase<31>, Vec<MultiRelation>), String> {
     if root_count < 4 || root_count >= columns {
         return Err("graph4 DAG roots must be between four and columns minus one".into());
@@ -507,15 +508,33 @@ fn graph4_dag_base(
     let mut roots = Vec::with_capacity(columns);
     let mut points = Vec::with_capacity(columns);
     let mut seen_x = BTreeSet::new();
-    let mut x = 1000u64;
-    while points.len() < root_count && x < 1_000_000 {
-        if let Some(point) = curve.lift_x(x).map_err(|e| e.to_string())? {
-            if seen_x.insert(x) {
-                roots.push(x);
-                points.push(point);
+    if torus_roots {
+        let mut selected = None;
+        for depth in 1..=15 {
+            let fiber = FactorBase::torus(curve, depth, None, Backend::Scalar)
+                .map_err(|e| e.to_string())?;
+            if fiber.representatives().len() >= root_count {
+                selected = Some(fiber);
+                break;
             }
         }
-        x += 1;
+        let fiber = selected.ok_or("torus fiber did not supply enough graph roots")?;
+        for point in fiber.representatives().iter().take(root_count) {
+            roots.push(point.x());
+            points.push(*point);
+            seen_x.insert(point.x());
+        }
+    } else {
+        let mut x = 1000u64;
+        while points.len() < root_count && x < 1_000_000 {
+            if let Some(point) = curve.lift_x(x).map_err(|e| e.to_string())? {
+                if seen_x.insert(x) {
+                    roots.push(x);
+                    points.push(point);
+                }
+            }
+            x += 1;
+        }
     }
     if points.len() != root_count {
         return Err("graph4 DAG root construction exhausted x search".into());
@@ -680,7 +699,7 @@ fn certificate(c: &MultiCertificate) -> String {
 }
 fn main() -> std::process::ExitCode {
     if std::env::args().any(|a| a == "--help" || a == "-h") {
-        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus|grouped|graph3|graph4|graph4shift|graph4double|graph4dag|graph4dag-signed|graph4powerdag|graph4powerdag-signed --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --group-size 2|4|8|16|32|64|96|128|192|384 --graph-roots N --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
+        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus|grouped|graph3|graph4|graph4shift|graph4double|graph4dag|graph4dag-signed|graph4powerdag|graph4powerdag-signed|graph4powerdag-torus|graph4powerdag-torus-signed --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --group-size 2|4|8|16|32|64|96|128|192|384 --graph-roots N --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
         return std::process::ExitCode::SUCCESS;
     }
     match run() {
@@ -771,11 +790,13 @@ fn run() -> std::result::Result<bool, String> {
         "graph4dag-signed",
         "graph4powerdag",
         "graph4powerdag-signed",
+        "graph4powerdag-torus",
+        "graph4powerdag-torus-signed",
     ]
     .contains(&base_kind)
     {
         return Err(
-            "base must be interval, random, torus, grouped, graph3, graph4, graph4shift, graph4double, graph4dag, graph4dag-signed, graph4powerdag or graph4powerdag-signed".into(),
+            "base must be interval, random, torus, grouped, graph3, graph4, graph4shift, graph4double, graph4dag, graph4dag-signed, graph4powerdag, graph4powerdag-signed, graph4powerdag-torus or graph4powerdag-torus-signed".into(),
         );
     }
     if base_kind == "grouped" && (method != "indexed" || summands != 2 || profile) {
@@ -792,6 +813,8 @@ fn run() -> std::result::Result<bool, String> {
         "graph4dag-signed",
         "graph4powerdag",
         "graph4powerdag-signed",
+        "graph4powerdag-torus",
+        "graph4powerdag-torus-signed",
     ]
     .contains(&base_kind)
         && (method != "indexed" || summands != 4 || profile)
@@ -866,22 +889,32 @@ fn run() -> std::result::Result<bool, String> {
             base
         }
         "graph4dag" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, false)?;
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, false, false)?;
             seed_rows = rows;
             base
         }
         "graph4dag-signed" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, false)?;
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, false, false)?;
             seed_rows = rows;
             base
         }
         "graph4powerdag" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, true)?;
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, true, false)?;
             seed_rows = rows;
             base
         }
         "graph4powerdag-signed" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, true)?;
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, true, false)?;
+            seed_rows = rows;
+            base
+        }
+        "graph4powerdag-torus" => {
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, true, true)?;
+            seed_rows = rows;
+            base
+        }
+        "graph4powerdag-torus-signed" => {
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, true, true)?;
             seed_rows = rows;
             base
         }
