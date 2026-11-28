@@ -2,9 +2,104 @@
 // No target scalar, planted decomposition, or rho fallback is accepted.
 use prime_field_auxiliary_ic::*;
 use std::{
+    collections::{BTreeMap, BTreeSet},
     fmt::Write as _,
     time::{Duration, Instant},
 };
+
+fn grouped_base(
+    curve: Curve<31>,
+    generator: Point,
+    order: u64,
+    columns: usize,
+    group_size: usize,
+) -> std::result::Result<(FactorBase<31>, Vec<MultiRelation>), String> {
+    if ![2, 4, 8, 16, 32, 64, 96, 128, 192, 384].contains(&group_size) || columns % group_size != 0
+    {
+        return Err("unsupported group size or group size does not divide columns".into());
+    }
+    let mut shifts = Vec::with_capacity(group_size - 1);
+    let mut scalar = 1u64;
+    let mut point = generator;
+    for _ in 1..group_size {
+        shifts.push((scalar, point));
+        scalar = (scalar * 2) % order;
+        point = curve
+            .add(Some(point), Some(point))
+            .map_err(|e| e.to_string())?
+            .ok_or("group shift is infinity")?;
+    }
+    let mut roots = Vec::with_capacity(columns);
+    let mut seen = BTreeSet::new();
+    let mut witnesses = Vec::with_capacity(columns - columns / group_size);
+    let mut x = 1000u64;
+    while roots.len() < columns && x < 1_000_000 {
+        let root = curve.lift_x(x).map_err(|e| e.to_string())?;
+        x += 1;
+        let Some(first) = root else { continue };
+        let opposite = curve.negate(first).map_err(|e| e.to_string())?;
+        let mut points = vec![first];
+        for &(_, shift_point) in &shifts {
+            let point = curve
+                .add(Some(shift_point), Some(opposite))
+                .map_err(|e| e.to_string())?;
+            let Some(point) = point else { break };
+            points.push(point);
+        }
+        if points.len() != group_size {
+            continue;
+        }
+        let mut local = BTreeSet::new();
+        if points
+            .iter()
+            .any(|point| seen.contains(&point.x()) || !local.insert(point.x()))
+        {
+            continue;
+        }
+        let first_index = roots.len();
+        for point in &points {
+            seen.insert(point.x());
+            roots.push(point.x());
+        }
+        for (j, &(scalar, _)) in shifts.iter().enumerate() {
+            witnesses.push((first_index, first_index + j + 1, points[j + 1], scalar));
+        }
+    }
+    if roots.len() != columns {
+        return Err("grouped base construction exhausted x search".into());
+    }
+    let base = FactorBase::without_maps(curve, &roots).map_err(|e| e.to_string())?;
+    if base.representatives().len() != columns {
+        return Err("grouped base lost a representative".into());
+    }
+    let positions: BTreeMap<u64, usize> = base
+        .representatives()
+        .iter()
+        .enumerate()
+        .map(|(index, point)| (point.x(), index))
+        .collect();
+    let mut rows = Vec::with_capacity(witnesses.len());
+    for (old_i, old_j, actual, scalar) in witnesses {
+        let i = positions[&roots[old_i]];
+        let j = positions[&roots[old_j]];
+        let canonical = base.representatives()[j];
+        let negative = canonical != actual;
+        if negative && curve.negate(canonical).map_err(|e| e.to_string())? != actual {
+            return Err("grouped base orientation mismatch".into());
+        }
+        rows.push(MultiRelation {
+            a: scalar,
+            b: 0,
+            decomposition: MultiSignedRelation::from_pair(SignedRelation {
+                i,
+                j,
+                negative_i: false,
+                negative_j: negative,
+            }),
+        });
+    }
+    Ok((base, rows))
+}
 
 fn phases(p: &SearchPhases) -> String {
     format!("{{\"initialization\":{},\"target_walk\":{},\"decomposition\":{},\"row_validation\":{},\"elimination\":{},\"certificate_replay\":{},\"bookkeeping\":{},\"total\":{},\"clock_reads\":{}}}",p.initialization.as_nanos(),p.target_walk.as_nanos(),p.decomposition.as_nanos(),p.row_validation.as_nanos(),p.graph_recovery.as_nanos(),p.certificate_replay.as_nanos(),p.bookkeeping.as_nanos(),p.total.as_nanos(),p.clock_reads)
@@ -41,7 +136,7 @@ fn certificate(c: &MultiCertificate) -> String {
 }
 fn main() -> std::process::ExitCode {
     if std::env::args().any(|a| a == "--help" || a == "-h") {
-        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
+        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus|grouped --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --group-size 2|4|8|16|32|64|96|128|192|384 --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
         return std::process::ExitCode::SUCCESS;
     }
     match run() {
@@ -72,6 +167,7 @@ fn run() -> std::result::Result<bool, String> {
     let mut lanes = 64usize;
     let mut chunk = 64usize;
     let mut bitmap_bits = 20usize;
+    let mut group_size = 4usize;
     let mut method = "indexed";
     let mut base_kind = "interval";
     let mut profile = false;
@@ -97,6 +193,7 @@ fn run() -> std::result::Result<bool, String> {
             "--lanes" => lanes = parse(&args[i], value)?,
             "--chunk" => chunk = parse(&args[i], value)?,
             "--bitmap-bits" => bitmap_bits = parse(&args[i], value)?,
+            "--group-size" => group_size = parse(&args[i], value)?,
             "--method" => method = value,
             "--base" => base_kind = value,
             _ => return Err(format!("unknown flag {}", args[i])),
@@ -115,8 +212,11 @@ fn run() -> std::result::Result<bool, String> {
     if method != "indexed" && method != "direct" {
         return Err("method must be indexed or direct".into());
     }
-    if !["interval", "random", "torus"].contains(&base_kind) {
-        return Err("base must be interval, random or torus".into());
+    if !["interval", "random", "torus", "grouped"].contains(&base_kind) {
+        return Err("base must be interval, random, torus or grouped".into());
+    }
+    if base_kind == "grouped" && (method != "indexed" || summands != 2 || profile) {
+        return Err("grouped base needs indexed m2 without profiling".into());
     }
     let c = Curve::<31>::new(2, 14).unwrap();
     let n = 2147505293;
@@ -129,6 +229,7 @@ fn run() -> std::result::Result<bool, String> {
         .map_err(|e| e.to_string())?;
     let prep = Instant::now();
     let mut torus_depth = None;
+    let mut seed_rows = Vec::new();
     let base = match base_kind {
         "interval" => {
             let roots: Vec<_> = (0..c.modulus())
@@ -158,6 +259,11 @@ fn run() -> std::result::Result<bool, String> {
                 }
             }
             found.ok_or("requested torus subset is unattainable")?
+        }
+        "grouped" => {
+            let (base, rows) = grouped_base(c, g, n, columns, group_size)?;
+            seed_rows = rows;
+            base
         }
         _ => unreachable!("base validated above"),
     };
@@ -193,9 +299,12 @@ fn run() -> std::result::Result<bool, String> {
                 .map_err(|e| e.to_string())?;
             (o, pair_stats(&s), phases(&p))
         } else {
-            let (o, s) = prepared
-                .solve_multi_indexed(summands, q, &config, index)
-                .map_err(|e| e.to_string())?;
+            let (o, s) = if seed_rows.is_empty() {
+                prepared.solve_multi_indexed(summands, q, &config, index)
+            } else {
+                prepared.solve_multi_indexed_seeded(summands, q, &config, index, &seed_rows)
+            }
+            .map_err(|e| e.to_string())?;
             (o, pair_stats(&s), "null".into())
         }
     } else if profile {
@@ -243,6 +352,6 @@ fn run() -> std::result::Result<bool, String> {
     drop(index);
     drop(base);
     let cold_ns = start.elapsed().as_nanos();
-    println!("{{\"schema\":\"m31-e2e-native/v1\",\"p\":2147483647,\"a\":2,\"b\":14,\"n\":{n},\"G\":[1,814455902],\"Q\":[{},{}],\"method\":\"{method}\",\"base_kind\":\"{base_kind}\",\"torus_subset_depth\":{},\"columns\":{columns},\"summands\":{summands},\"seed\":{seed},\"base_seed\":{base_seed},\"max_ms\":{max_ms},\"max_queries\":{max_queries},\"lanes\":{lanes},\"chunk\":{chunk},\"bitmap_bits\":{bitmap_bits},\"status\":\"{status}\",\"scalar\":{scalar},\"stop_reason\":{reason},\"base_construction_ns\":{base_ns},\"group_preparation_ns\":{preparation_ns},\"pair_index_ns\":{index_ns},\"online_ns\":{online_ns},\"extra_certificate_replay_ns\":{extra_replay_ns},\"cold_to_report_ns\":{cold_ns},\"cold_scope\":\"main-entry through result serialization preparation and math teardown; final stdout emission and runtime startup excluded\",\"setup_pair_counts\":{setup_stats},\"online_pair_counts\":{probe_stats},\"phase_profile_ns\":{phase},\"work\":{stats},\"base_points\":{points:?},\"certificate\":{proof},\"producer_only\":true}}",q.x(),q.y(),torus_depth.map_or("null".into(),|d|d.to_string()));
+    println!("{{\"schema\":\"m31-e2e-native/v1\",\"p\":2147483647,\"a\":2,\"b\":14,\"n\":{n},\"G\":[1,814455902],\"Q\":[{},{}],\"method\":\"{method}\",\"base_kind\":\"{base_kind}\",\"torus_subset_depth\":{},\"columns\":{columns},\"summands\":{summands},\"seed\":{seed},\"base_seed\":{base_seed},\"group_size\":{group_size},\"seed_relations\":{},\"max_ms\":{max_ms},\"max_queries\":{max_queries},\"lanes\":{lanes},\"chunk\":{chunk},\"bitmap_bits\":{bitmap_bits},\"status\":\"{status}\",\"scalar\":{scalar},\"stop_reason\":{reason},\"base_construction_ns\":{base_ns},\"group_preparation_ns\":{preparation_ns},\"pair_index_ns\":{index_ns},\"online_ns\":{online_ns},\"extra_certificate_replay_ns\":{extra_replay_ns},\"cold_to_report_ns\":{cold_ns},\"cold_scope\":\"main-entry through result serialization preparation and math teardown; final stdout emission and runtime startup excluded\",\"setup_pair_counts\":{setup_stats},\"online_pair_counts\":{probe_stats},\"phase_profile_ns\":{phase},\"work\":{stats},\"base_points\":{points:?},\"certificate\":{proof},\"producer_only\":true}}",q.x(),q.y(),torus_depth.map_or("null".into(),|d|d.to_string()),seed_rows.len());
     Ok(status == "solved")
 }
