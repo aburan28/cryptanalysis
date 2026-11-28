@@ -31,7 +31,7 @@ uchar screen_x(ulong x, bool finite, device const ulong *bitmap,
   }
   ulong bit=hash>>(64-bitmapBits);
   if(((bitmap[bit>>6]>>(bit&63))&1ul)==0) return 0;
-  if(screenMode==2 || screenMode==3) {
+  if(screenMode>=2) {
     uint slot=uint(hash>>47);
     for(uint probes=0; probes<(1u<<17); ++probes) {
       uint key=xhash[slot];
@@ -83,4 +83,62 @@ kernel void compact_screen_paired(device const P *targets [[buffer(0)]],
   ulong plusX=fsub(fsub(times(plusSlope,plusSlope),q.x),b.x);
   flags[2*id]=screen_x(minusX,true,bitmap,bitmapBits,coarse,screenMode,xhash);
   flags[2*id+1]=screen_x(plusX,true,bitmap,bitmapBits,coarse,screenMode,xhash);
+}
+
+// One thread handles a short consecutive run of entries.  Zero or exceptional
+// denominators contribute the neutral factor; those entries use candidate().
+kernel void compact_screen_batch(device const P *targets [[buffer(0)]],
+                                 device const P *entries [[buffer(1)]],
+                                 device const ulong *bitmap [[buffer(2)]],
+                                 device uchar *flags [[buffer(3)]],
+                                 constant uint &entryCount [[buffer(4)]],
+                                 constant uint &bitmapBits [[buffer(5)]],
+                                 device const ulong *coarse [[buffer(6)]],
+                                 constant uint &screenMode [[buffer(7)]],
+                                 device const uint *xhash [[buffer(8)]],
+                                 uint id [[thread_position_in_grid]]) {
+  uint batchWidth=screenMode==4 ? 4u : 8u;
+  uint groups=(entryCount+batchWidth-1)/batchWidth;
+  uint target=id/groups;
+  uint start=(id%groups)*batchWidth;
+  P q=targets[target];
+  ulong prefix[8], denominator[8];
+  ulong product=1;
+  for(uint k=0;k<batchWidth;++k) {
+    prefix[k]=product;
+    ulong d=1;
+    if(start+k<entryCount) {
+      P b=entries[start+k];
+      if(q.finite && b.finite && q.x!=b.x) d=fsub(b.x,q.x);
+    }
+    denominator[k]=d;
+    product=times(product,d);
+  }
+  ulong inverse=power(product,MOD-2);
+  for(uint remaining=batchWidth;remaining>0;--remaining) {
+    uint k=remaining-1;
+    ulong reciprocal=times(prefix[k],inverse);
+    inverse=times(inverse,denominator[k]);
+    uint entry=start+k;
+    if(entry>=entryCount) continue;
+    P b=entries[entry];
+    ulong minusX,plusX;
+    bool minusFinite=true,plusFinite=true;
+    if(!q.finite || !b.finite || q.x==b.x) {
+      P negb=b;
+      if(negb.finite && negb.y!=0) negb.y=MOD-negb.y;
+      P minus=candidate(q,negb),plus=candidate(q,b);
+      minusX=minus.x; plusX=plus.x;
+      minusFinite=minus.finite!=0; plusFinite=plus.finite!=0;
+    } else {
+      ulong negy=b.y==0 ? 0 : MOD-b.y;
+      ulong minusSlope=times(fsub(negy,q.y),reciprocal);
+      ulong plusSlope=times(fsub(b.y,q.y),reciprocal);
+      minusX=fsub(fsub(times(minusSlope,minusSlope),q.x),b.x);
+      plusX=fsub(fsub(times(plusSlope,plusSlope),q.x),b.x);
+    }
+    uint output=2*(target*entryCount+entry);
+    flags[output]=screen_x(minusX,minusFinite,bitmap,bitmapBits,coarse,screenMode,xhash);
+    flags[output+1]=screen_x(plusX,plusFinite,bitmap,bitmapBits,coarse,screenMode,xhash);
+  }
 }
