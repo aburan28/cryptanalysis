@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent affine replay of the public x-only BSGS panel."""
 import json
+import sys
 from pathlib import Path
 
 P = 2_147_483_647
@@ -52,14 +53,17 @@ def check(row):
 
 
 def main():
-    rows = [json.loads(line) for line in (HERE / 'RAW.jsonl').read_text().splitlines()]
-    assert len(rows) == 40
+    confirming = len(sys.argv) == 2 and sys.argv[1] == 'confirm'
+    source = 'CONFIRM_RAW.jsonl' if confirming else 'RAW.jsonl'
+    rows = [json.loads(line) for line in (HERE / source).read_text().splitlines()]
+    assert len(rows) == (90 if confirming else 40)
     blocks = {}
     for row in rows:
         scalar = check(row)
         blocks.setdefault((row['target'], row['repeat']), {})[row['arm']] = scalar
-    assert len(blocks) == 20
-    assert all(set(v) == {'control', 'xonly'} and len(set(v.values())) == 1
+    assert len(blocks) == (30 if confirming else 20)
+    expected = {'control_a', 'control_b', 'xonly'} if confirming else {'control', 'xonly'}
+    assert all(set(v) == expected and len(set(v.values())) == 1
                for v in blocks.values())
     print(json.dumps({'status': 'pass', 'arms': len(rows), 'matched_blocks': len(blocks)}))
 

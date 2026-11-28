@@ -1,0 +1,43 @@
+{
+  "schema": "m31-xonly-bsgs-manifest/v1",
+  "commit": "6a2d23977e86bc162da2c3987ed5bd5032e7df04",
+  "targets": [
+    [
+      1767503692,
+      244402461
+    ],
+    [
+      686106551,
+      2137700595
+    ],
+    [
+      949616523,
+      2050168716
+    ],
+    [
+      1568678311,
+      615355077
+    ],
+    [
+      2146214436,
+      1536824028
+    ]
+  ],
+  "prng": null,
+  "order": "target 0..4, repeat 0..3, alternate AB/BA",
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.1",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+  "source_sha256": {
+    "experiments/prime-field-auxiliary-ic/m31-xonly-bsgs/xonly.rs": "5662b4dd50c7fa6eeada29ac2a60d71ef4368ce3e8b0762140cbce6aea37aff3",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/bsgs.rs": "86d95155326188626fcfb98ddc6fc4e90bdb827a0b7b586eb4d2d78d224105b1",
+    "experiments/prime-field-auxiliary-ic/m31-xonly-bsgs/PROTOCOL.md": "988a40ce101665e726afce52f7278934a24f3c57620f48eaaca538c8a2ff7d05",
+    "experiments/prime-field-auxiliary-ic/m31-xonly-bsgs/run.py": "7db7899276acd328a587d3d5076c1fba34f0628d60e6d6dc4a3360e85b215931",
+    "experiments/prime-field-auxiliary-ic/m31-xonly-bsgs/replay.py": "337349e1345bcb4c16a2fefc9d9e1240173d17c80e1f08e7e8c8e603b91d62f2",
+    "crates/prime-field-auxiliary-ic/src/field.rs": "a7ed21f1a3cd689cf12b1732dec53f2e4397f2d0dda4521b3f7a55902df7f7a2"
+  },
+  "binary_sha256": {
+    "control": "c63e97d5daa85a01170c51f6859be459d250358440a3ed3c645a59e6504ccf78",
+    "xonly": "f13ce16bfbc57927b2861530d7591af337dd480a0f54b62fbf4cd41976fef474"
+  }
+}
