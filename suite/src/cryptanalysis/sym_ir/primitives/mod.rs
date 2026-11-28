@@ -7,16 +7,25 @@
 //! description, not separate code.
 
 pub mod aes128;
+pub mod ascon;
 pub mod blake2b;
 pub mod chacha;
+pub mod gift;
+pub mod keccak;
 pub mod md5_compress;
 pub mod present80;
 pub mod salsa20;
+pub mod serpent;
 pub mod sha256_compress;
 pub mod sha512_compress;
 pub mod simon;
+pub mod skinny;
+pub mod sm4;
 pub mod speck;
 pub mod toyspn;
+
+#[cfg(test)]
+pub(crate) mod testutil;
 
 use super::{Layer, Round};
 use crate::cryptanalysis::sbox::Sbox;
