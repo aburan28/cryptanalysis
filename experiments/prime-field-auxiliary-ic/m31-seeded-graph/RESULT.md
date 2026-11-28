@@ -50,10 +50,14 @@ duplicate row. Local release test and all-target Clippy passed. These checks
 support the row contract; they do not turn this empirical result into a
 formal performance theorem.
 
-The clocks charged fresh processes, basis construction, pair index, seed-row
-validation and elimination, target relation search, certificate replay,
-output parse and independent scalar verification; rho input construction
-was also charged. Compilation and fixture loading were outside the clocks.
+The wall clock charged fresh processes, basis construction, pair index,
+seed-row validation and elimination, target relation search, certificate
+replay, output parse and independent scalar verification; rho input
+construction was also charged. The reported CPU value is child CPU from
+`RUSAGE_CHILDREN`: it charges worker setup through exit, but excludes parent
+Python parsing and answer-check CPU. This clarifies the frozen protocol's
+"child CPU clock" wording without changing its timing boundary or data.
+Compilation and fixture loading were outside the clocks.
 The 383 Python seed-row audits per grouped384 arm ran after its timing
 record was closed. All runs used one shared Apple M4 Pro host with
 uncontrolled scheduling and OS caches. BSGS is deterministic for a fixed Q,
