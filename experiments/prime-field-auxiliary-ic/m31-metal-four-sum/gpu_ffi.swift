@@ -21,7 +21,8 @@ private final class ScreenContext {
         }
         let source=try String(contentsOfFile:path,encoding:.utf8)
         let library=try device.makeLibrary(source:source,options:nil)
-        let kernelName=useCoarse == 3 ? "compact_screen_paired" : "compact_screen"
+        let kernelName=useCoarse >= 4 ? "compact_screen_batch" :
+                       (useCoarse == 3 ? "compact_screen_paired" : "compact_screen")
         guard let function=library.makeFunction(name:kernelName),
               let entries=device.makeBuffer(bytes:points,length:count*24),
               let bitmap=device.makeBuffer(bytes:bits,length:words*8) else {
@@ -42,7 +43,7 @@ private final class ScreenContext {
             }
             coarse=buffer
         } else { coarse=bitmap }
-        if useCoarse == 2 || useCoarse == 3 {
+        if useCoarse >= 2 {
             var keys=[UInt32](repeating:UInt32.max,count:1 << 17)
             let coordinates=points.assumingMemoryBound(to:WirePoint.self)
             for i in 0..<count where coordinates[i].finite != 0 {
@@ -69,7 +70,13 @@ private final class ScreenContext {
     }
     func run(_ targets: UnsafeRawPointer, _ count: Int, _ output: UnsafeMutableRawPointer) -> Int32 {
         let total=count*entryCount*2
-        let threads=useCoarse == 3 ? count*entryCount : total
+        let threads: Int
+        if useCoarse >= 4 {
+            let batchWidth=useCoarse == 4 ? 4 : 8
+            threads=count*((entryCount+batchWidth-1)/batchWidth)
+        } else {
+            threads=useCoarse == 3 ? count*entryCount : total
+        }
         guard let targetBuffer=device.makeBuffer(bytes:targets,length:count*24),
               let flags=device.makeBuffer(length:total),
               let command=queue.makeCommandBuffer(),
@@ -106,9 +113,9 @@ public func m31MetalInit(_ points: UnsafeRawPointer?, _ count: Int32,
                          _ shaderPath: UnsafePointer<CChar>?) -> Int32 {
     guard let points, let bits, let shaderPath,
           count>0, (bitmapBits==20 || bitmapBits==22),
-          (useCoarse==0 || ((useCoarse==1 || useCoarse==2 || useCoarse==3) && bitmapBits==22)),
+          (useCoarse==0 || ((1...5).contains(Int(useCoarse)) && bitmapBits==22)),
           words==(1 << (bitmapBits-6)), count<=262_144,
-          ((useCoarse != 2 && useCoarse != 3) || count < (1 << 17)) else { return 1 }
+          (useCoarse < 2 || count < (1 << 17)) else { return 1 }
     do {
         screenContext=try ScreenContext(points,Int(count),bits,Int(words),Int(bitmapBits),Int(useCoarse),String(cString:shaderPath))
         return 0
