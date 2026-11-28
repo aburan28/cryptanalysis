@@ -378,6 +378,244 @@ fn graph4_base(
     Ok((base, rows))
 }
 
+// Four-term seed rows with unknown-log roots only: +/-2P_i +/-P_j - R = 0.
+fn graph4_doubled_base(
+    curve: Curve<31>,
+    columns: usize,
+    root_count: usize,
+) -> std::result::Result<(FactorBase<31>, Vec<MultiRelation>), String> {
+    if root_count < 3 || root_count >= columns {
+        return Err("doubled graph roots must be between three and columns minus one".into());
+    }
+    let mut roots = Vec::with_capacity(columns);
+    let mut root_points = Vec::with_capacity(root_count);
+    let mut seen_x = BTreeSet::new();
+    let mut x = 1000u64;
+    while root_points.len() < root_count && x < 1_000_000 {
+        if let Some(point) = curve.lift_x(x).map_err(|e| e.to_string())? {
+            if seen_x.insert(x) {
+                roots.push(x);
+                root_points.push(point);
+            }
+        }
+        x += 1;
+    }
+    if root_points.len() != root_count {
+        return Err("doubled graph root construction exhausted x search".into());
+    }
+    let doubles: Vec<_> = root_points
+        .iter()
+        .map(|&point| {
+            curve
+                .add(Some(point), Some(point))
+                .map_err(|e| e.to_string())?
+                .ok_or("doubled graph root has order two".to_string())
+        })
+        .collect::<std::result::Result<_, _>>()?;
+    let mut witnesses = Vec::with_capacity(columns - root_count);
+    'pairs: for (i, &double_i) in doubles.iter().enumerate() {
+        for (j, &point_j) in root_points.iter().enumerate() {
+            if i == j {
+                continue;
+            }
+            for negative_i in [false, true] {
+                for negative_j in [false, true] {
+                    let twice = if negative_i {
+                        curve.negate(double_i).map_err(|e| e.to_string())?
+                    } else {
+                        double_i
+                    };
+                    let once = if negative_j {
+                        curve.negate(point_j).map_err(|e| e.to_string())?
+                    } else {
+                        point_j
+                    };
+                    let Some(sum) = curve
+                        .add(Some(twice), Some(once))
+                        .map_err(|e| e.to_string())?
+                    else {
+                        continue;
+                    };
+                    if seen_x.insert(sum.x()) {
+                        roots.push(sum.x());
+                        witnesses.push((i, j, negative_i, negative_j, sum));
+                        if roots.len() == columns {
+                            break 'pairs;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if roots.len() != columns {
+        return Err("doubled graph exhausted distinct signed sums".into());
+    }
+    let base = FactorBase::without_maps(curve, &roots).map_err(|e| e.to_string())?;
+    if base.representatives().len() != columns {
+        return Err("doubled graph base lost a representative".into());
+    }
+    let positions: BTreeMap<u64, usize> = base
+        .representatives()
+        .iter()
+        .enumerate()
+        .map(|(index, point)| (point.x(), index))
+        .collect();
+    let signed = |point: Point, negated: bool| -> std::result::Result<SignedTerm, String> {
+        let index = positions[&point.x()];
+        let canonical = base.representatives()[index];
+        let negative = if canonical == point {
+            false
+        } else if curve.negate(canonical).map_err(|e| e.to_string())? == point {
+            true
+        } else {
+            return Err("doubled graph base orientation mismatch".into());
+        };
+        Ok(SignedTerm {
+            index,
+            negative: negative ^ negated,
+        })
+    };
+    let mut rows = Vec::with_capacity(witnesses.len());
+    for (i, j, negative_i, negative_j, sum) in witnesses {
+        rows.push(MultiRelation {
+            a: 0,
+            b: 0,
+            decomposition: MultiSignedRelation::new(&[
+                signed(root_points[i], negative_i)?,
+                signed(root_points[i], negative_i)?,
+                signed(root_points[j], negative_j)?,
+                signed(sum, true)?,
+            ])
+            .map_err(|e| e.to_string())?,
+        });
+    }
+    Ok((base, rows))
+}
+
+// A sparse addition DAG spreads parent use across the growing unknown-log
+// basis. Every new point contributes a checked A+B+C-R=0 four-term row.
+fn graph4_dag_base(
+    curve: Curve<31>,
+    columns: usize,
+    root_count: usize,
+    signed_edges: bool,
+) -> std::result::Result<(FactorBase<31>, Vec<MultiRelation>), String> {
+    if root_count < 4 || root_count >= columns {
+        return Err("graph4 DAG roots must be between four and columns minus one".into());
+    }
+    let mut roots = Vec::with_capacity(columns);
+    let mut points = Vec::with_capacity(columns);
+    let mut seen_x = BTreeSet::new();
+    let mut x = 1000u64;
+    while points.len() < root_count && x < 1_000_000 {
+        if let Some(point) = curve.lift_x(x).map_err(|e| e.to_string())? {
+            if seen_x.insert(x) {
+                roots.push(x);
+                points.push(point);
+            }
+        }
+        x += 1;
+    }
+    if points.len() != root_count {
+        return Err("graph4 DAG root construction exhausted x search".into());
+    }
+    let mut state = 0x243f_6a88_85a3_08d3u64;
+    let mut next = |bound: usize| {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        (state as usize) % bound
+    };
+    let mut witnesses = Vec::with_capacity(columns - root_count);
+    for _ in 0..columns * 100 {
+        if points.len() == columns {
+            break;
+        }
+        let count = points.len();
+        let i = next(count);
+        let mut j = next(count);
+        while j == i {
+            j = next(count);
+        }
+        let mut k = next(count);
+        while k == i || k == j {
+            k = next(count);
+        }
+        let negative = if signed_edges {
+            [next(2) != 0, next(2) != 0, next(2) != 0]
+        } else {
+            [false; 3]
+        };
+        let signed_point = |index: usize, negate: bool| -> std::result::Result<Point, String> {
+            if negate {
+                curve.negate(points[index]).map_err(|e| e.to_string())
+            } else {
+                Ok(points[index])
+            }
+        };
+        let pair = curve
+            .add(
+                Some(signed_point(i, negative[0])?),
+                Some(signed_point(j, negative[1])?),
+            )
+            .map_err(|e| e.to_string())?;
+        let Some(sum) = curve
+            .add(pair, Some(signed_point(k, negative[2])?))
+            .map_err(|e| e.to_string())?
+        else {
+            continue;
+        };
+        if seen_x.insert(sum.x()) {
+            roots.push(sum.x());
+            points.push(sum);
+            witnesses.push(([i, j, k], negative, sum));
+        }
+    }
+    if points.len() != columns {
+        return Err("graph4 DAG exhausted distinct derived points".into());
+    }
+    let base = FactorBase::without_maps(curve, &roots).map_err(|e| e.to_string())?;
+    if base.representatives().len() != columns {
+        return Err("graph4 DAG base lost a representative".into());
+    }
+    let positions: BTreeMap<u64, usize> = base
+        .representatives()
+        .iter()
+        .enumerate()
+        .map(|(index, point)| (point.x(), index))
+        .collect();
+    let signed = |point: Point, negated: bool| -> std::result::Result<SignedTerm, String> {
+        let index = positions[&point.x()];
+        let canonical = base.representatives()[index];
+        let negative = if canonical == point {
+            false
+        } else if curve.negate(canonical).map_err(|e| e.to_string())? == point {
+            true
+        } else {
+            return Err("graph4 DAG base orientation mismatch".into());
+        };
+        Ok(SignedTerm {
+            index,
+            negative: negative ^ negated,
+        })
+    };
+    let mut rows = Vec::with_capacity(witnesses.len());
+    for (parents, negative, sum) in witnesses {
+        rows.push(MultiRelation {
+            a: 0,
+            b: 0,
+            decomposition: MultiSignedRelation::new(&[
+                signed(points[parents[0]], negative[0])?,
+                signed(points[parents[1]], negative[1])?,
+                signed(points[parents[2]], negative[2])?,
+                signed(sum, true)?,
+            ])
+            .map_err(|e| e.to_string())?,
+        });
+    }
+    Ok((base, rows))
+}
+
 fn phases(p: &SearchPhases) -> String {
     format!("{{\"initialization\":{},\"target_walk\":{},\"decomposition\":{},\"row_validation\":{},\"elimination\":{},\"certificate_replay\":{},\"bookkeeping\":{},\"total\":{},\"clock_reads\":{}}}",p.initialization.as_nanos(),p.target_walk.as_nanos(),p.decomposition.as_nanos(),p.row_validation.as_nanos(),p.graph_recovery.as_nanos(),p.certificate_replay.as_nanos(),p.bookkeeping.as_nanos(),p.total.as_nanos(),p.clock_reads)
 }
@@ -413,7 +651,7 @@ fn certificate(c: &MultiCertificate) -> String {
 }
 fn main() -> std::process::ExitCode {
     if std::env::args().any(|a| a == "--help" || a == "-h") {
-        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus|grouped|graph3|graph4|graph4shift --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --group-size 2|4|8|16|32|64|96|128|192|384 --graph-roots N --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
+        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus|grouped|graph3|graph4|graph4shift|graph4double|graph4dag|graph4dag-signed --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --group-size 2|4|8|16|32|64|96|128|192|384 --graph-roots N --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
         return std::process::ExitCode::SUCCESS;
     }
     match run() {
@@ -499,11 +737,14 @@ fn run() -> std::result::Result<bool, String> {
         "graph3",
         "graph4",
         "graph4shift",
+        "graph4double",
+        "graph4dag",
+        "graph4dag-signed",
     ]
     .contains(&base_kind)
     {
         return Err(
-            "base must be interval, random, torus, grouped, graph3, graph4 or graph4shift".into(),
+            "base must be interval, random, torus, grouped, graph3, graph4, graph4shift, graph4double, graph4dag or graph4dag-signed".into(),
         );
     }
     if base_kind == "grouped" && (method != "indexed" || summands != 2 || profile) {
@@ -512,7 +753,14 @@ fn run() -> std::result::Result<bool, String> {
     if base_kind == "graph3" && (method != "indexed" || summands != 3 || profile) {
         return Err("graph3 base needs indexed m3 without profiling".into());
     }
-    if ["graph4", "graph4shift"].contains(&base_kind)
+    if [
+        "graph4",
+        "graph4shift",
+        "graph4double",
+        "graph4dag",
+        "graph4dag-signed",
+    ]
+    .contains(&base_kind)
         && (method != "indexed" || summands != 4 || profile)
     {
         return Err("graph4 bases need indexed m4 without profiling".into());
@@ -576,6 +824,21 @@ fn run() -> std::result::Result<bool, String> {
         }
         "graph4shift" => {
             let (base, rows) = graph4_base(c, g, n, columns, graph_roots, true)?;
+            seed_rows = rows;
+            base
+        }
+        "graph4double" => {
+            let (base, rows) = graph4_doubled_base(c, columns, graph_roots)?;
+            seed_rows = rows;
+            base
+        }
+        "graph4dag" => {
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false)?;
+            seed_rows = rows;
+            base
+        }
+        "graph4dag-signed" => {
+            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true)?;
             seed_rows = rows;
             base
         }
