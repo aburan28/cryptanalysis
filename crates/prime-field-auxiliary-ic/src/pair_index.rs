@@ -342,12 +342,37 @@ impl<const B: u32> PairIndex<B> {
         m: u8,
         target: Point,
         workspace: &mut PairWorkspace,
+        paired_x_filter: bool,
     ) -> Result<Option<MultiSignedRelation>> {
-        self.curve
-            .batch_add_inner(&mut workspace.left, &workspace.right, &mut workspace.batch);
+        if paired_x_filter {
+            debug_assert_eq!(workspace.right.len() % 2, 0);
+            debug_assert!(workspace.right.chunks_exact(2).all(|pair| {
+                pair[0].map(Point::x) == pair[1].map(Point::x)
+            }));
+            self.curve.batch_add_paired_x_filtered_assume_valid(
+                Some(target),
+                &workspace.right,
+                &mut workspace.left,
+                &mut workspace.batch,
+                |x| {
+                    if self.x_bitmap.is_empty() {
+                        true
+                    } else {
+                        let bit = x_bitmap_bit(x, self.x_bitmap_bits);
+                        self.x_bitmap[bit >> 6] & (1u64 << (bit & 63)) != 0
+                    }
+                },
+            )?;
+        } else {
+            self.curve
+                .batch_add_inner(&mut workspace.left, &workspace.right, &mut workspace.batch);
+        }
         workspace.stats.generated_candidates += workspace.left.len() as u64;
         for i in 0..workspace.left.len() {
             workspace.stats.lookups += 1;
+            if paired_x_filter && workspace.left[i].is_none() {
+                continue;
+            }
             let Some((inner, negative)) = self.find(workspace.left[i]) else {
                 continue;
             };
@@ -451,6 +476,10 @@ impl<const B: u32> PairIndex<B> {
         } else {
             self.entries.len()
         };
+        let paired_x_filter = m == 4
+            && flags.is_none()
+            && self.identity.is_none()
+            && option_env!("M31_PAIRED_FILTER").is_some();
         for outer in 0..count {
             for negative in [false, true] {
                 if flags.is_some_and(|flags| flags[2 * outer + usize::from(negative)] == 0) {
@@ -470,7 +499,7 @@ impl<const B: u32> PairIndex<B> {
                 workspace.right.push(step);
                 workspace.meta.push((outer, negative));
                 if workspace.left.len() == self.chunk {
-                    if let Some(row) = self.probe(m, target, workspace)? {
+                    if let Some(row) = self.probe(m, target, workspace, paired_x_filter)? {
                         return Ok(Some(row));
                     }
                     workspace.left.clear();
@@ -480,7 +509,7 @@ impl<const B: u32> PairIndex<B> {
             }
         }
         if !workspace.left.is_empty() {
-            return self.probe(m, target, workspace);
+            return self.probe(m, target, workspace, paired_x_filter);
         }
         Ok(None)
     }
