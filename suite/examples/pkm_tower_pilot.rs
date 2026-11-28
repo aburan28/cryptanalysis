@@ -1116,7 +1116,8 @@ enum Control {
     /// The symmetrised presentation: unknowns are the elementary symmetric
     /// functions `e_k` of each tower level, `S̃_{m+1}(e; x_R)` replaces the
     /// `S₃` chain, and each Dickson level is the Graeffe-type map of the
-    /// `e`'s (quadratic). Dickson-step towers with `scale = 1` only.
+    /// `e`'s (quadratic); a degree-2 Velu level is cleared by a resultant
+    /// with one saturation variable. Dickson/Velu steps, `scale = 1`.
     Sym,
 }
 
@@ -1498,17 +1499,104 @@ fn binom_u64(n: usize, k: usize) -> u64 {
     r
 }
 
-/// The symmetrised system: variables `E^{(j)}_k` at `j·m + (k − 1)`,
-/// `j < t`; `S̃(E^{(0)}; x_R) = 0`, `G(E^{(j)}) = E^{(j+1)}`,
-/// `G(E^{(t−1)}) = (C(m,k) c^k)_k`.
+/// Set by `--sym-no-saturation`: omit the per-level saturation variables of
+/// the Velu levels of the symmetrised presentation (a diagnostic, to show what
+/// the saturation does; without it pole components survive).
+static SYM_NO_SATURATION: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+fn pz_add(a: &[Pol], b: &[Pol], n: usize, p: u64) -> Vec<Pol> {
+    (0..a.len().max(b.len()))
+        .map(|i| match (a.get(i), b.get(i)) {
+            (Some(x), Some(y)) => x.add(y, p),
+            (Some(x), None) | (None, Some(x)) => x.clone(),
+            (None, None) => Pol::zero(n),
+        })
+        .collect()
+}
+
+fn pz_mul(a: &[Pol], b: &[Pol], n: usize, p: u64) -> Vec<Pol> {
+    let mut r = vec![Pol::zero(n); (a.len() + b.len()).saturating_sub(1)];
+    for (i, x) in a.iter().enumerate() {
+        for (j, y) in b.iter().enumerate() {
+            r[i + j] = r[i + j].add(&x.mul(y, p), p);
+        }
+    }
+    r
+}
+
+/// One degree-2 Velu level `y' = y + tau/(y - xi)` of the symmetrised
+/// presentation, cleared of denominators.  With `P(z) = prod (z - y_i)` the
+/// level's polynomial and `R(z) = prod_i [(y_i - xi)(z - y_i) - tau]`,
+/// `R(z) = L * P'(z)` where `L = prod (y_i - xi)` and `P'` is the next level's.
+/// Returns `L` (degree 1 in the `e`'s) and the coefficients `r_0 .. r_m` of
+/// `R` at `z^{m-k}` (each of degree at most 2 in the `e`'s; `r_0 = L`).
+/// `R = (-1)^m Res_y(P, y^2 - s y + q)` with `s = z + xi`, `q = z xi + tau`
+/// and `Res = a^2 q + a b s + b^2`, `P = a y + b` modulo the quadratic.
+fn velu_resultant_level(e: &[Pol], xi: u64, tau: u64, p: u64) -> (Pol, Vec<Pol>) {
+    let m = e.len();
+    let n = e[0].n;
+    let cz = |c: u64| Pol::constant(n, c, p);
+    let s = vec![cz(xi), cz(1)];
+    let q = vec![cz(tau), cz(xi)];
+    let (mut al, mut be) = (vec![Pol::zero(n)], vec![Pol::zero(n)]);
+    let mut lval = Pol::zero(n);
+    for k in 0..=m {
+        // coefficient of y^{m-k}: (-1)^k e_k, e_0 = 1
+        let c = if k == 0 {
+            cz(1)
+        } else if k % 2 == 0 {
+            e[k - 1].clone()
+        } else {
+            e[k - 1].scale(p - 1, p)
+        };
+        let nal = pz_add(&pz_mul(&al, &s, n, p), &be, n, p);
+        let aq = pz_mul(&al, &q, n, p);
+        let nbe: Vec<Pol> = pz_add(&aq.iter().map(|x| x.scale(p - 1, p)).collect::<Vec<_>>(), &[c.clone()], n, p);
+        al = nal;
+        be = nbe;
+        lval = lval.mul(&cz(xi), p).add(&c, p);
+    }
+    let sign = if m % 2 == 0 { 1 } else { p - 1 };
+    let aa = pz_mul(&al, &al, n, p);
+    let ab = pz_mul(&al, &be, n, p);
+    let bb = pz_mul(&be, &be, n, p);
+    let r = pz_add(&pz_add(&pz_mul(&aa, &q, n, p), &pz_mul(&ab, &s, n, p), n, p), &bb, n, p);
+    let mut rk = Vec::with_capacity(m + 1);
+    for k in 0..=m {
+        let c = r.get(m - k).cloned().unwrap_or_else(|| Pol::zero(n));
+        rk.push(c.scale(sign, p));
+    }
+    (lval.scale(sign, p), rk)
+}
+
+/// The symmetrised system: variables `E^{(j)}_k` at `j*m + (k - 1)`,
+/// `j < t`; `S~(E^{(0)}; x_R) = 0`; a Dickson level is `G(E^{(j)}) = E^{(j+1)}`;
+/// the top level is matched to `(C(m,k) c^k)_k`.  A Velu level is rational,
+/// so its equations are cleared by the resultant: `(-1)^k E^{(j+1)}_k L_j = r_k`
+/// (`velu_resultant_level`), plus one saturation variable per Velu level,
+/// `w_j L_j = 1`, at index `m*t + (Velu levels before j)`, which removes
+/// the pole components (some `y_i = xi`).
 fn sym_system(tower: &Tower, curve: &PrimeCurve, m: usize, target: &Target) -> (Vec<Pol>, usize, Option<Vec<u64>>) {
     let p = curve.p;
     let t = tower.t;
     assert!(
-        tower.scale == 1 && tower.steps.iter().all(|s| matches!(s, Step::Dickson)),
-        "the sym presentation needs a Dickson-step tower with scale 1"
+        tower.steps.iter().all(|s| !matches!(s, Step::VeluOdd { .. })),
+        "the sym presentation does not support odd-degree Velu levels (VeluOdd): use the raw presentation"
     );
-    let n = m * t;
+    assert!(
+        tower.scale == 1 && tower.steps.iter().all(|s| matches!(s, Step::Dickson | Step::Velu { .. })),
+        "the sym presentation needs a Dickson or degree-2 Velu tower with scale 1"
+    );
+    let saturate = !SYM_NO_SATURATION.load(std::sync::atomic::Ordering::Relaxed);
+    let mut wix: Vec<Option<usize>> = vec![None; t];
+    let mut nw = 0;
+    for j in 0..t {
+        if saturate && matches!(tower.steps[j], Step::Velu { .. }) {
+            wix[j] = Some(m * t + nw);
+            nw += 1;
+        }
+    }
+    let n = m * t + nw;
     let var = |j: usize, k: usize| Pol::var(n, j * m + k);
     let mut eqs = Vec::new();
     let mut s = Pol::zero(n);
@@ -1520,14 +1608,28 @@ fn sym_system(tower: &Tower, curve: &PrimeCurve, m: usize, target: &Target) -> (
     eqs.push(s);
     for j in 0..t {
         let lvl: Vec<Pol> = (0..m).map(|k| var(j, k)).collect();
-        let next = graeffe_dickson(&lvl, p);
-        for k in 0..m {
-            let rhs = if j + 1 < t {
+        let next_e = |k: usize| -> Pol {
+            if j + 1 < t {
                 var(j + 1, k)
             } else {
                 Pol::constant(n, mulm(binom_u64(m, k + 1) % p, powm(tower.c, (k + 1) as u64, p), p), p)
-            };
-            eqs.push(next[k].sub(&rhs, p));
+            }
+        };
+        if let Step::Velu { xi, tau } = tower.steps[j] {
+            let (l, r) = velu_resultant_level(&lvl, xi, tau, p);
+            for k in 1..=m {
+                let lhs = next_e(k - 1).mul(&l, p);
+                let lhs = if k % 2 == 1 { lhs.scale(p - 1, p) } else { lhs };
+                eqs.push(lhs.sub(&r[k], p));
+            }
+            if let Some(wi) = wix[j] {
+                eqs.push(Pol::var(n, wi).mul(&l, p).sub(&Pol::constant(n, 1, p), p));
+            }
+        } else {
+            let next = graeffe_dickson(&lvl, p);
+            for k in 0..m {
+                eqs.push(next[k].sub(&next_e(k), p));
+            }
         }
     }
     let sol = target.solution.as_ref().map(|raw| {
@@ -1535,6 +1637,10 @@ fn sym_system(tower: &Tower, curve: &PrimeCurve, m: usize, target: &Target) -> (
         for j in 0..t {
             let ys: Vec<u64> = (0..m).map(|i| raw[i * t + j]).collect();
             v[j * m..(j + 1) * m].copy_from_slice(&elementary(&ys, p));
+            if let (Some(wi), Step::Velu { xi, .. }) = (wix[j], &tower.steps[j]) {
+                let l = ys.iter().fold(1u64, |a, &y| mulm(a, subm(y, *xi, p), p));
+                v[wi] = invm(l, p);
+            }
         }
         v
     });
@@ -1947,6 +2053,11 @@ fn parse_args() -> Args {
     while i < args.len() {
         if args[i] == "--trace" {
             a.trace = true;
+            i += 1;
+            continue;
+        }
+        if args[i] == "--sym-no-saturation" {
+            SYM_NO_SATURATION.store(true, std::sync::atomic::Ordering::Relaxed);
             i += 1;
             continue;
         }
@@ -2684,6 +2795,135 @@ mod tests {
         }
         assert!(!expected.is_empty());
         assert_eq!(actual, expected);
+    }
+
+    /// The symbolic resultant `R(z)` of a degree-2 Velu level equals the
+    /// product `prod_i [(y_i - xi)(z - y_i) - tau]` at `e = elementary(y)`,
+    /// `r_0 = prod (y_i - xi)`, and every `r_k` has degree at most 2 in `e`.
+    #[test]
+    fn velu_resultant_level_identity() {
+        let mut rng = StdRng::seed_from_u64(0x56454c55);
+        for &p in &[10007u64, 65537] {
+            for m in 2..=4usize {
+                let e: Vec<Pol> = (0..m).map(|k| Pol::var(m, k)).collect();
+                for _ in 0..5 {
+                    let xi = rng.gen_range(0..p);
+                    let tau = rng.gen_range(1..p);
+                    let (l, r) = velu_resultant_level(&e, xi, tau, p);
+                    assert_eq!(r.len(), m + 1);
+                    assert!(l.degree() <= 1, "L has degree {}", l.degree());
+                    for (k, rk) in r.iter().enumerate() {
+                        assert!(rk.degree() <= 2, "r_{k} has degree {} (p={p}, m={m})", rk.degree());
+                    }
+                    let ys: Vec<u64> = (0..m).map(|_| rng.gen_range(0..p)).collect();
+                    let ev = elementary(&ys, p);
+                    let z = rng.gen_range(0..p);
+                    let mut lhs = 0u64;
+                    for k in 0..=m {
+                        // r_k is the coefficient of z^{m-k}
+                        lhs = addm(lhs, mulm(r[k].eval(&ev, p), powm(z, (m - k) as u64, p), p), p);
+                    }
+                    let rhs = ys.iter().fold(1u64, |acc, &y| {
+                        let f = subm(mulm(subm(y, xi, p), subm(z, y, p), p), tau, p);
+                        mulm(acc, f, p)
+                    });
+                    assert_eq!(lhs, rhs, "R(z) mismatch at p={p}, m={m}");
+                    let lprod = ys.iter().fold(1u64, |acc, &y| mulm(acc, subm(y, xi, p), p));
+                    assert_eq!(r[0].eval(&ev, p), lprod, "r_0 != prod (y_i - xi)");
+                    assert_eq!(l.eval(&ev, p), lprod, "L != prod (y_i - xi)");
+                }
+            }
+        }
+    }
+
+    /// Every equation of the sym system of a Velu tower vanishes at the
+    /// planted e-solution (with the saturation variables).
+    #[test]
+    fn sym_isogeny_planted_solution_satisfies_system() {
+        let mut rng = StdRng::seed_from_u64(0x53594d49);
+        let mut checked = 0;
+        for &(p, aux) in &[(10007u64, true), (10007u64, false), (4079u64, true)] {
+            for t in 2..=3usize {
+                if aux && !(p + 1).is_multiple_of(1u64 << t) {
+                    continue;
+                }
+                for m in 2..=3usize {
+                    let tower = if aux {
+                        isogeny_with_auxiliary(p, t, &mut rng, true)
+                    } else {
+                        isogeny(p, t, &mut rng)
+                    };
+                    tower.check(p);
+                    assert!(tower.steps.iter().all(|s| matches!(s, Step::Velu { .. })));
+                    let (curve, on) = target_curve(p, &tower, m, &mut rng);
+                    let target = loop {
+                        if let Some(target) = plant(&curve, &tower, m, &on, &mut rng) {
+                            break target;
+                        }
+                    };
+                    let (eqs, n, sol, _) = system(Control::Sym, &tower, &curve, m, &target, 1, &mut rng);
+                    let sol = sol.expect("planted");
+                    assert_eq!(n, m * t + t, "e-variables plus one saturation variable per level");
+                    assert_eq!(sol.len(), n);
+                    assert_eq!(eqs.len(), 1 + m * t + t);
+                    for (k, eq) in eqs.iter().enumerate() {
+                        assert_eq!(eq.eval(&sol, p), 0, "p={p} aux={aux} t={t} m={m}: equation {k}");
+                    }
+                    checked += 1;
+                }
+            }
+        }
+        assert!(checked >= 8, "checked only {checked} systems");
+    }
+
+    /// At tiny parameters the sym system of a Velu tower is zero-dimensional
+    /// and its E^(0) solutions are the elementary symmetric pairs of the raw
+    /// solutions' first-level values.
+    #[test]
+    fn sym_isogeny_f4_solutions_match_raw() {
+        let p = 127u64;
+        let m = 2usize;
+        let t = 2usize;
+        let mut rng = StdRng::seed_from_u64(0x504b4d);
+        let tower = isogeny_with_auxiliary(p, t, &mut rng, true);
+        tower.check(p);
+        assert_eq!(tower.scale, 1);
+        let (curve, on) = target_curve(p, &tower, m, &mut rng);
+        let target = loop {
+            if let Some(target) = plant(&curve, &tower, m, &on, &mut rng) {
+                break target;
+            }
+        };
+        let solve = |control: Control, rng: &mut StdRng| {
+            let (eqs, n, _, _) = system(control, &tower, &curve, m, &target, 1, rng);
+            let input: Vec<_> = eqs.iter().map(|eq| eq.to_poly(p)).collect();
+            let options = F4Options::new(Ordering::Grevlex, 24).with_budget(Duration::from_secs(20));
+            let solved = f4_fp::solve(&input, n, p, &options);
+            assert!(!solved.timed_out);
+            let f4_fp::Verdict::Solutions(sols) = solved.verdict else {
+                panic!("{control:?}: no solutions");
+            };
+            for s in &sols {
+                assert!(eqs.iter().all(|e| e.eval(s, p) == 0));
+            }
+            (eqs, n, sols)
+        };
+        let (raw_eqs, _, raw_sols) = solve(Control::Tower, &mut rng);
+        let raw_set: std::collections::BTreeSet<(u64, u64)> = raw_sols
+            .iter()
+            .map(|s| {
+                let (x1, x2) = (s[0], s[t]);
+                (addm(x1, x2, p), mulm(x1, x2, p))
+            })
+            .collect();
+        let _ = raw_eqs;
+        let (sym_eqs, n, sym_sols) = solve(Control::Sym, &mut rng);
+        let sym_set: std::collections::BTreeSet<(u64, u64)> =
+            sym_sols.iter().map(|s| (s[0], s[1])).collect();
+        assert!(!raw_set.is_empty());
+        assert_eq!(sym_set, raw_set);
+        let measured = measure(&sym_eqs, n, p, None, 24, Duration::from_secs(20), None);
+        assert!(measured.zero_dim, "sym system with saturation is not zero-dimensional");
     }
 
     #[test]
