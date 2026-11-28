@@ -65,6 +65,15 @@ pub struct StructuredSpec {
     pub seed: u64,
     /// Which variables the solver decides first.
     pub branching: Branching,
+    /// State-centric encoding of the first 16 steps: the register `A_t`
+    /// after each step `t < 16` is a free variable and the message word
+    /// `W_t` is *derived* from it (`T1 = A_t - T2`, `W_t = T1 - h - Sigma1(e)
+    /// - Ch - K_t`, `E_t = d + T1`), so the solver decides the state
+    /// trajectory the conditions live on and the adders propagate forward
+    /// into the message words and the expansion. Steps `t >= 16` stay
+    /// message-centric (`W_t` from the expansion). `false`: every step is
+    /// message-centric (`W_t` free, registers derived).
+    pub state_centric: bool,
 }
 
 /// Branching order for the structured search.
@@ -148,6 +157,38 @@ impl Circuit<'_> {
     fn add(&mut self, x: &Word, y: &Word) -> Word {
         self.b.add_word(x, y)
     }
+    /// `x - y` modulo `2^w`: `x + NOT y + 1` (ripple carry with carry-in 1).
+    fn sub(&mut self, x: &Word, y: &Word) -> Word {
+        let mut carry = TRUE;
+        let mut out = Vec::with_capacity(x.len());
+        for (&p, &q) in x.iter().zip(y) {
+            let nq = -q;
+            out.push(self.b.xor3(p, nq, carry));
+            carry = self.b.maj(p, nq, carry);
+        }
+        out
+    }
+    /// One step with the new `A` register given (`na`) and the message word
+    /// derived: returns `(new registers, W_t)`.
+    fn step_from_a(&mut self, regs: &[Word; 8], na: &Word, t: usize) -> ([Word; 8], Word) {
+        let [a, b, c, d, e, f, g, h] = regs;
+        let big1 = self.big_sigma(e, self.p.big1);
+        let ch = self.ch(e, f, g);
+        let k = self.konst(self.p.k[t]);
+        let big0 = self.big_sigma(a, self.p.big0);
+        let maj = self.maj(a, b, c);
+        let t2 = self.add(&big0, &maj);
+        let t1 = self.sub(na, &t2);
+        let ne = self.add(d, &t1);
+        let s = self.add(h, &big1);
+        let s = self.add(&s, &ch);
+        let s = self.add(&s, &k);
+        let wt = self.sub(&t1, &s);
+        (
+            [na.clone(), a.clone(), b.clone(), c.clone(), ne, e.clone(), f.clone(), g.clone()],
+            wt,
+        )
+    }
     fn konst(&self, v: u64) -> Word {
         self.b.constant(v, self.p.w)
     }
@@ -227,21 +268,67 @@ pub fn encode(p: &Sha2Params, spec: &StructuredSpec, with_diff_vars: bool) -> En
         })
         .collect();
 
-    // Message 1: 16 free words. Message 2: fresh words where allowed, else
-    // the same literals.
-    let m1: Vec<Word> = (0..16).map(|_| b.fresh_vec(w)).collect();
+    let init: [Word; 8] = std::array::from_fn(|i| h[i].clone());
+    let mut r1 = init.clone();
+    let mut r2 = init;
+    let mut a_lits: Vec<(Word, Word)> = Vec::with_capacity(n);
+    let mut e_lits: Vec<(Word, Word)> = Vec::with_capacity(n);
+    let a_free = |t: usize| spec.a_diff_steps.as_ref().is_none_or(|s| s.contains(&t));
+    let e_free = |t: usize| spec.e_diff_steps.as_ref().is_none_or(|s| s.contains(&t));
+
+    // Message words W_0..W_15 of both messages, and (state-centric) the
+    // steps that derive them.
+    let m1: Vec<Word>;
     let mut m2: Vec<Word> = Vec::with_capacity(16);
     let mut diff_bits = Vec::new();
-    for t in 0..16 {
-        if t < n && spec.diff_words.contains(&t) {
-            let fresh = b.fresh_vec(w);
-            for i in 0..w {
-                let x = b.xor(m1[t][i], fresh[i]);
-                diff_bits.push(x);
+    if spec.state_centric {
+        let mut c = Circuit { b: &mut b, p };
+        let mut m1v = Vec::with_capacity(16);
+        for t in 0..16.min(n) {
+            let na1 = c.b.fresh_vec(w);
+            let (s1, wt1) = c.step_from_a(&r1, &na1, t);
+            // Message 2: a fresh A where it may differ, else the same.
+            let na2 = if a_free(t) { c.b.fresh_vec(w) } else { na1.clone() };
+            let (mut s2, wt2) = c.step_from_a(&r2, &na2, t);
+            if !e_free(t) {
+                assert_word_eq(c.b, &s1[4], &s2[4]);
+                s2[4] = s1[4].clone();
             }
+            if spec.diff_words.contains(&t) {
+                for i in 0..w {
+                    let x = c.b.xor(wt1[i], wt2[i]);
+                    diff_bits.push(x);
+                }
+            } else {
+                assert_word_eq(c.b, &wt1, &wt2);
+            }
+            a_lits.push((s1[0].clone(), s2[0].clone()));
+            e_lits.push((s1[4].clone(), s2[4].clone()));
+            r1 = s1;
+            r2 = s2;
+            m1v.push(wt1);
+            m2.push(wt2);
+        }
+        // Words the steps never read (n < 16): free and equal.
+        for _ in n.min(16)..16 {
+            let fresh = c.b.fresh_vec(w);
+            m1v.push(fresh.clone());
             m2.push(fresh);
-        } else {
-            m2.push(m1[t].clone());
+        }
+        m1 = m1v;
+    } else {
+        m1 = (0..16).map(|_| b.fresh_vec(w)).collect();
+        for t in 0..16 {
+            if t < n && spec.diff_words.contains(&t) {
+                let fresh = b.fresh_vec(w);
+                for i in 0..w {
+                    let x = b.xor(m1[t][i], fresh[i]);
+                    diff_bits.push(x);
+                }
+                m2.push(fresh);
+            } else {
+                m2.push(m1[t].clone());
+            }
         }
     }
     assert!(!diff_bits.is_empty(), "no message word in 0..16 may differ");
@@ -280,26 +367,18 @@ pub fn encode(p: &Sha2Params, spec: &StructuredSpec, with_diff_vars: bool) -> En
         }
     }
 
-    // Steps.
-    let init: [Word; 8] = std::array::from_fn(|i| h[i].clone());
-    let mut r1 = init.clone();
-    let mut r2 = init;
-    let mut a_lits: Vec<(Word, Word)> = Vec::with_capacity(n);
-    let mut e_lits: Vec<(Word, Word)> = Vec::with_capacity(n);
-    for t in 0..n {
+    // Steps (message-centric: all of them; state-centric: those from 16 on).
+    let first_step = if spec.state_centric { 16.min(n) } else { 0 };
+    for t in first_step..n {
         let s1 = c.step(&r1, &w1[t], t);
         let mut s2 = c.step(&r2, &w2[t], t);
-        if let Some(set) = &spec.a_diff_steps {
-            if !set.contains(&t) {
-                assert_word_eq(c.b, &s1[0], &s2[0]);
-                s2[0] = s1[0].clone();
-            }
+        if !a_free(t) {
+            assert_word_eq(c.b, &s1[0], &s2[0]);
+            s2[0] = s1[0].clone();
         }
-        if let Some(set) = &spec.e_diff_steps {
-            if !set.contains(&t) {
-                assert_word_eq(c.b, &s1[4], &s2[4]);
-                s2[4] = s1[4].clone();
-            }
+        if !e_free(t) {
+            assert_word_eq(c.b, &s1[4], &s2[4]);
+            s2[4] = s1[4].clone();
         }
         a_lits.push((s1[0].clone(), s2[0].clone()));
         e_lits.push((s1[4].clone(), s2[4].clone()));
@@ -721,10 +800,12 @@ mod tests {
         let m1 = hex::decode("9d398f9979b05b38c500dd9433d3a8dd6003da5ff81dfbe7978a5ded2e4e51c5cb776cf0ed7ca500dbce7a43aaf3823cdc4d646d41dc754bb69878179a10130e").unwrap();
         let m2 = hex::decode("9d398f9979b05b38c500dd9433d3a8dd6003da5ff81dfbe829f6df778acf3a3fcb776cefed7ca500dbce7a43aaf3823cdc4d646d41dc754ab69878179a10130e").unwrap();
         let be = |b: &[u8], i: usize| u32::from_be_bytes(b[4 * i..4 * i + 4].try_into().unwrap());
-        for (label, a_steps, e_steps, pin) in [
-            ("no windows, no pin", None, None, None),
-            ("windows, no pin", Some(vec![5usize]), Some((5..=9).collect::<Vec<_>>()), None),
-            ("windows and pin", Some(vec![5usize]), Some((5..=9).collect::<Vec<_>>()), Some((5usize, 0usize, true))),
+        for (label, a_steps, e_steps, pin, state_centric) in [
+            ("no windows, no pin", None, None, None, false),
+            ("windows, no pin", Some(vec![5usize]), Some((5..=9).collect::<Vec<_>>()), None, false),
+            ("windows and pin", Some(vec![5usize]), Some((5..=9).collect::<Vec<_>>()), Some((5usize, 0usize, true)), false),
+            ("state-centric, no windows", None, None, None, true),
+            ("state-centric, windows and pin", Some(vec![5usize]), Some((5..=9).collect::<Vec<_>>()), Some((5usize, 0usize, true)), true),
         ] {
             let spec = StructuredSpec {
                 steps: 20,
@@ -736,6 +817,7 @@ mod tests {
                 conflict_budget: 10_000,
                 seed: 1,
                 branching: Branching::Activity,
+                state_centric,
             };
             let mut enc = encode(&p, &spec, false);
             for i in 0..8 {
@@ -795,6 +877,7 @@ mod tests {
             conflict_budget: 2_000_000,
             seed: 1,
             branching: Branching::DifferencesFirst,
+            state_centric: true,
         };
         let r = structured_sfs(&p, &spec);
         eprintln!(

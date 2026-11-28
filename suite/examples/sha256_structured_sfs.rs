@@ -54,6 +54,10 @@ struct Args {
     /// Structured arm branching order: `activity`, `inputs` or `diffs`.
     #[arg(long, default_value = "diffs")]
     branch: String,
+    /// Structured arm: state-centric encoding of steps 0..15 (free A registers,
+    /// derived message words).
+    #[arg(long, default_value_t = false)]
+    state_centric: bool,
     /// Structured arm: guess-and-determine over the difference variables with
     /// bounded SAT lookahead instead of one CDCL run.
     #[arg(long, default_value_t = false)]
@@ -89,6 +93,7 @@ struct Record {
     e_steps: Option<Vec<usize>>,
     first_diff: Option<String>,
     branching: String,
+    state_centric: bool,
     seed: u64,
     budget: u64,
     status: String,
@@ -181,6 +186,7 @@ fn main() {
                 e_steps: None,
                 first_diff: args.first_diff.clone(),
                 branching: "activity".into(),
+                state_centric: false,
                 seed,
                 budget: args.budget,
                 status: status_name(r.status),
@@ -209,6 +215,7 @@ fn main() {
                 chaining: None,
                 conflict_budget: args.budget,
                 seed,
+                state_centric: args.state_centric,
                 branching: match args.branch.as_str() {
                     "activity" => Branching::Activity,
                     "inputs" => Branching::InputsFirst,
@@ -250,6 +257,7 @@ fn main() {
                 e_steps: spec.e_diff_steps.clone(),
                 first_diff: args.first_diff.clone(),
                 branching: format!("{:?}", spec.branching),
+                state_centric: spec.state_centric,
                 seed,
                 budget: args.budget,
                 status: status_name(r.status),
