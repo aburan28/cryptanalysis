@@ -1,4 +1,4 @@
-//! Keccak-f[1600] and a one-block SHA3-256 wrapper as [`Primitive`]s
+//! Keccak-f\[1600\] and a one-block SHA3-256 wrapper as [`Primitive`]s
 //! (Bertoni et al.; FIPS 202), matching `hash::sha3::keccak_f` and
 //! `hash::sha3::sha3_256`.
 //!
@@ -136,12 +136,12 @@ fn build(name: String, block_bits: usize, n: usize) -> Primitive {
     }
 }
 
-/// Keccak-f[1600] reduced to its first `n` rounds (`1..=24`).
+/// Keccak-f\[1600\] reduced to its first `n` rounds (`1..=24`).
 pub fn reduced(n: usize) -> Primitive {
     build(format!("Keccak-f1600-{n}r"), N, n)
 }
 
-/// The full 24-round Keccak-f[1600] (`hash::sha3::keccak_f`).
+/// The full 24-round Keccak-f\[1600\] (`hash::sha3::keccak_f`).
 pub fn keccak_f1600() -> Primitive {
     reduced(24)
 }

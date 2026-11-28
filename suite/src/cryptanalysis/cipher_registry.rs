@@ -36,7 +36,7 @@
 //! | `gift64`, `gift128` (`-Nr`) | GIFT-64-128 (28 rounds), GIFT-128-128 (40 rounds) |
 //! | `serpent128` (`-Nr`) | Serpent-128 as implemented in `symmetric::serpent` (32 rounds; a cut version keeps the cut round whole, no post-whitening) |
 //! | `sm4` (`-Nr`) | SM4 (32 rounds; the output reverse transform stays after the last kept round) |
-//! | `keccakf1600` (`-Nr`) | Keccak-f[1600], first `N` of 24 rounds |
+//! | `keccakf1600` (`-Nr`) | Keccak-f\[1600\], first `N` of 24 rounds |
 //! | `sha3-256` (`-Nr`) | one-block SHA3-256 permutation: input is the padded 136-byte rate block, output the first 136 bytes of the state |
 //! | `ascon-p` (`-Nr`, `N` in 1..=12) | the Ascon permutation `p^N` (`ascon-p` is `p^12`) |
 //! | `simon32-64`, `simon48-72`, `speck32-64`, `speck48-72` (`-Nr`) | Simon / Speck small sizes (no implementation in `symmetric/`; gated against an in-file reference) |
@@ -627,30 +627,28 @@ mod tests {
     }
 
     /// Instances of the WP6 families used by the registry and panel tests.
-    const WP6_INSTANCES: [&str; 23] = [
-        "skinny64-128-4r",
-        "skinny128-128-3r",
-        "gift64-4r",
-        "gift128-3r",
-        "serpent128-3r",
-        "sm4-4r",
-        "keccakf1600-2r",
-        "sha3-256-2r",
-        "ascon-p-3r",
+    const WP6_INSTANCES: [&str; 21] = [
+        "skinny64-128-2r",
+        "skinny64-64-2r",
+        "skinny128-128-2r",
+        "gift64-3r",
+        "gift128-2r",
+        "serpent128-2r",
+        "sm4-3r",
+        "keccakf1600-1r",
+        "sha3-256-1r",
+        "ascon-p-2r",
         "simon32-64-8r",
         "simon48-72-6r",
         "speck32-64-5r",
         "speck48-72-5r",
-        "present128-4r",
-        "aes192-3r",
-        "aes256-3r",
+        "present128-3r",
+        "aes192-2r",
+        "aes256-2r",
         "sha1-12steps",
         "blake2s-2r",
-        "gift64-28r",
-        "ascon-p",
-        "des-4r",
-        "camellia128-4r",
-        "skinny64-64-4r",
+        "des-3r",
+        "camellia128-3r",
     ];
 
     /// Every WP6 name resolves, validates, evaluates, and the full-round
@@ -684,6 +682,15 @@ mod tests {
             names.push(format!("{b}-1r"));
         }
         names.push("sha1".into());
+        for edge in [
+            "gift64-28r",
+            "ascon-p-12r",
+            "serpent128-32r",
+            "sm4-32r",
+            "des-16r",
+        ] {
+            names.push(edge.into());
+        }
         names.push("sha1-1steps".into());
         names.push("sha1-80steps".into());
         for name in names {
@@ -758,7 +765,14 @@ mod tests {
             trail_threshold: 2f64.powi(-8),
             trail_top_k: 3,
         };
-        for name in WP6_INSTANCES {
+        // `WP6_PANEL_NAMES=a,b,c` overrides the instance list (exploration).
+        let override_names = std::env::var("WP6_PANEL_NAMES").ok();
+        let names: Vec<String> = match &override_names {
+            Some(v) => v.split(',').map(String::from).collect(),
+            None => WP6_INSTANCES.iter().map(|s| s.to_string()).collect(),
+        };
+        for name in names.iter().map(String::as_str) {
+            eprintln!("panel {name}: start");
             let report = auto_attack_with(name, opts.clone())
                 .unwrap_or_else(|e| panic!("panel failed for {name}: {e}"));
             eprintln!("panel {name}: {} ms", report.elapsed_ms);

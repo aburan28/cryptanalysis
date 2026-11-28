@@ -219,7 +219,7 @@ pub fn reduced(n: usize) -> Primitive {
         if j == n {
             // The swap-free form holds the reference's (L, R) swapped after
             // an odd number of rounds, which cancels the output swap.
-            if n % 2 == 0 {
+            if n.is_multiple_of(2) {
                 layers.push(Layer::Permute { perm: swap.clone() });
             }
             layers.push(Layer::AddRoundKey {

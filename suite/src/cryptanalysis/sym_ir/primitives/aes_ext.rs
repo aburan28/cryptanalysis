@@ -71,7 +71,7 @@ fn build(nk: usize, nr: usize, last_round_mix_columns: bool) -> Primitive {
             for t in 0..4 {
                 let i = j + nk + t;
                 let prev = if t == 0 { nk - 1 } else { nk + t - 1 };
-                let rot = i % nk == 0;
+                let rot = i.is_multiple_of(nk);
                 if rot || (nk == 8 && i % 8 == 4) {
                     ops.push(ArxOp::Copy {
                         dst: scratch,
