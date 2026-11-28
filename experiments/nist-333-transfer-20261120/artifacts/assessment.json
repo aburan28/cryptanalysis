@@ -16,7 +16,7 @@
       "object_uid": "quotient-p-224-cube-by-lambda",
       "representation_uid": "p224-descended-plane-quartic-v1",
       "equations": "artifacts/p224_descended_quartic.json",
-      "field": "F_p, p=0xffffffffffffffffffffffffffffffff000000000000000000000001; direct Frobenius/Hilbert-90 descent verified",
+      "field": "F_p, p=0xffffffffffffffffffffffffffffffff000000000000000000000001; direct Frobenius/Hilbert-90 descent verified locally",
       "dimension": 3,
       "ambient_group_order": null
     },
@@ -51,7 +51,7 @@
           "artifacts/p224_magma_validation.txt: Frobenius-rational moduli and direct Hilbert-90 descent pass",
           "artifacts/p224_descended_quartic.json: explicit nonsingular 15-term F_p quartic"
         ],
-        "scope": "P-224 quotient plane-quartic construction and descent; signed point map remains open"
+        "scope": "quotient plane-quartic construction and descent; destination Weil-basis bridge and signed point map remain open"
       },
       "map_correctness": {
         "state": "partial",
@@ -134,6 +134,8 @@
       "P-224 exact Kummer sign collision: the test point and its negative have identical 64-coordinate digests",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
+      "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
+      "P-224/P-256 symmetric-lift diagonal restriction has rank 112 and nullity eight",
       "Q1/Q2 symplectic-pair relabeling changes candidate moduli (failed invariance control)",
       "constant-free and displayed two-Weil-constant candidates have equal moduli (positive scaling control)",
       "all 64 squared theta nulls are invariant under Q1/Q2 relabeling after characteristic permutation"
@@ -151,7 +153,7 @@
         "sympy": "1.14.0",
         "timestamp_utc": "2026-11-19T16:46:55Z"
       },
-      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; python src/export_quartic_descent.py; python tests/test_nist_333.py -v; python tests/test_complex_theta_diagnostic.py -v; python tests/test_finite_field_theta.py -v"
+      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python -m unittest discover -s tests -p 'test_*.py' -v"
     },
     "exploration_boundary": {
       "families": [
@@ -159,8 +161,8 @@
         "Tian normal-Weil-set reconstruction"
       ],
       "parameters": "ell=3 on NIST P-224/P-256",
-      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent, Kummer point map, kernel-fiber controls, preservation proof, and asymptotic cost substitution",
-      "completeness_claim": "P-224 plane-quartic construction/descent and Kummer map only; none for the signed divisor map or new destination solvers"
+      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent, Kummer point map, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution",
+      "completeness_claim": "P-224 plane-quartic construction/descent, Kummer map, and eight-function lift space only; none for the signed divisor map or new destination solvers"
     },
     "composition": {
       "edge_ids": [
@@ -171,7 +173,7 @@
         "signed-divisor-map-unconstructed"
       ],
       "junction_compatibility": "P-224 quotient curve/descent and Kummer representation are explicit; signed divisor representation is missing",
-      "weakest_open_obligation": "signed source-to-Jacobian divisor map and executable dual composition"
+      "weakest_open_obligation": "destination normalized level-2 Weil-basis bridge, signed source-to-Jacobian divisor map, and executable dual composition"
     },
     "sources": [
       "https://doi.org/10.1007/s00145-023-09474-2",
@@ -185,7 +187,7 @@
       "check pi^dagger o pi=[3] in the executable representation",
       "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed"
     ],
-    "recommended_next_action": "implement Tian's zeta/Groebner signed-divisor recovery, then verify pi^dagger o pi=[3]",
+    "recommended_next_action": "express the eight symmetric lift functions in the destination normalized level-2 Weil basis, run Tian's divisor lift, then verify pi^dagger o pi=[3]",
     "official_status_change": "none"
   },
   {
@@ -203,9 +205,9 @@
     },
     "destination": {
       "object_uid": "quotient-p-256-cube-by-lambda",
-      "representation_uid": "p256-cubic-quartic-candidate-v1",
-      "equations": "artifacts/p256_finite_field_theta.json",
-      "field": "F_(p^3) candidate, p=0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff; F_p descent unverified",
+      "representation_uid": "p256-descended-plane-quartic-v1",
+      "equations": "artifacts/p256_full_bitangents.json",
+      "field": "F_p, p=0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff; direct Frobenius/Hilbert-90 descent verified locally",
       "dimension": 3,
       "ambient_group_order": null
     },
@@ -213,11 +215,11 @@
       "kind": "principally-polarized quotient isogeny candidate",
       "family": "(3,3,3)-isogeny / Tian normal-Weil-set reconstruction",
       "degree": 27,
-      "field_of_definition": "kernel is F_p-rational; candidate quartic is over F_(p^3); F_p descent unverified",
+      "field_of_definition": "kernel and descended plane quartic are F_p-rational",
       "formulas": null,
       "exceptional_cases": [
         "scalar diagonal subgroups of repeated E^3 are audited, but non-scalar End(E)-linear elliptic subvarieties remain",
-        "Frobenius/Hilbert-90 descent and Serre twist remain unverified",
+        "the local Frobenius/Hilbert-90 descent needs independent replay; signed divisor-map twist compatibility remains unverified",
         "point-map exceptional divisors not available before reconstruction"
       ],
       "normalization": "product principal polarization; standard symplectic E[3] basis"
@@ -230,22 +232,23 @@
           "factor intersections all have cardinality one",
           "artifacts/complex_theta_diagnostic.json: 36 nonzero even theta constants on three sampled complex fibers"
         ],
-        "scope": "an exact F_(p^3) plane quartic candidate exists; F_p descent remains open"
+        "scope": "an explicit nonsingular P-256 plane quartic over F_p closes the local ppav-to-Jacobian existence/descent gate; independent replay remains open"
       },
       "explicit_construction": {
-        "state": "partial",
+        "state": "supported",
         "evidence": [
           "artifacts/p256_finite_field_theta.json: exact 28/36 theta pattern, 15-term quartic, and seven bitangent checks",
-          "artifacts/p256_descent_status.json: coefficients are exactly in F_(p^3), not fixed in the displayed coordinates by p-Frobenius",
-          "artifacts/p256_aronhold_frobenius.json: one fixed odd characteristic and nine 3-cycles; only one known Aronhold line stays in the selected system",
-          "handoff/p256_descent_diagnostic.m: preserved independent descent diagnostic"
+          "artifacts/p256_full_bitangents.json: all 28 bitangents, their Frobenius permutation, an exact projective cocycle, matrix Hilbert 90, and a smooth 15-term F_p quartic",
+          "artifacts/p256_descent_status.json: exact coordinate round trip and local descent checks pass",
+          "artifacts/p256_jacobian_prerequisites.json: the rational bitangent splits at two distinct smooth F_p contacts and supplies canonical base data"
         ],
-        "scope": "P-256 extension-field quotient candidate; F_p descent remains open"
+        "scope": "quotient plane-quartic construction and descent; destination Weil-basis bridge and signed point map remain open"
       },
       "map_correctness": {
-        "state": "unknown",
+        "state": "partial",
         "evidence": [
-          "no executable P-256 source-to-Jacobian map exists"
+          "artifacts/symmetric_lift_space.json: exact rank-112/nullity-8 diagonal kernel supplies eight signed-lift candidate functions",
+          "no executable P-256 source-to-Jacobian divisor map exists"
         ],
         "scope": "signed divisor recovery, homomorphism, exceptional points, and dual composition remain untested"
       },
@@ -301,7 +304,7 @@
       "transfer": "unmeasured",
       "destination": "soft-O(p) after substituting q=p for a prime-field NIST destination",
       "recovery": "unmeasured",
-      "verification": "kernel and finite-field theta checks measured; extension-field quartic exists; base-field descent unverified",
+      "verification": "kernel and finite-field theta checks measured; all 28 bitangents, Frobenius correspondence, projective cocycle, Hilbert-90 descent, exact coordinate round trip, and smoothness checks pass locally",
       "failed_attempts_and_duplicates": "see attempts.md",
       "memory_and_data": "unmeasured for quotient and destination solver",
       "setup_reuse": "not credited",
@@ -322,6 +325,8 @@
       "P-224 exact Kummer sign collision: the test point and its negative have identical 64-coordinate digests",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
+      "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
+      "P-224/P-256 symmetric-lift diagonal restriction has rank 112 and nullity eight",
       "Q1/Q2 symplectic-pair relabeling changes candidate moduli (failed invariance control)",
       "constant-free and displayed two-Weil-constant candidates have equal moduli (positive scaling control)",
       "all 64 squared theta nulls are invariant under Q1/Q2 relabeling after characteristic permutation"
@@ -339,7 +344,7 @@
         "sympy": "1.14.0",
         "timestamp_utc": "2026-11-19T16:46:55Z"
       },
-      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; python src/export_quartic_descent.py; python tests/test_nist_333.py -v; python tests/test_complex_theta_diagnostic.py -v; python tests/test_finite_field_theta.py -v"
+      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python -m unittest discover -s tests -p 'test_*.py' -v"
     },
     "exploration_boundary": {
       "families": [
@@ -347,18 +352,19 @@
         "Tian normal-Weil-set reconstruction"
       ],
       "parameters": "ell=3 on NIST P-224/P-256",
-      "completed_scope": "torsion fields, exact kernel, scalar-diagonal census, exact F_(p^3) quartic candidate, preservation proof, and asymptotic cost substitution",
-      "completeness_claim": "P-256 extension-field quartic candidate only; none for F_p descent, signed point map, or new destination solvers"
+      "completed_scope": "torsion fields, exact kernel, scalar-diagonal census, all 28 bitangents, exact F_p quartic descent, rational Jacobian base data, symmetric lift space, preservation proof, and asymptotic cost substitution",
+      "completeness_claim": "P-256 plane-quartic construction/descent, rational base data, and eight-function lift space only; none for the signed divisor map or new destination solvers"
     },
     "composition": {
       "edge_ids": [
         "diagonal-embedding",
         "quotient-by-lambda",
-        "p256-cubic-quartic-candidate",
-        "fp-descent-unverified"
+        "p256-ppav-to-jacobian-descended",
+        "signed-lift-space",
+        "signed-divisor-map-unconstructed"
       ],
-      "junction_compatibility": "P-256 exact F_(p^3) quartic exists; F_p descent and point map are missing",
-      "weakest_open_obligation": "F_p descent followed by a signed source-to-Jacobian map"
+      "junction_compatibility": "P-256 quotient curve/descent and the eight-function lift space are explicit; the destination Weil-basis bridge and signed divisor representation are missing",
+      "weakest_open_obligation": "destination normalized level-2 Weil-basis bridge, signed source-to-Jacobian divisor map, and executable dual composition"
     },
     "sources": [
       "https://doi.org/10.1007/s00145-023-09474-2",
@@ -367,12 +373,12 @@
       "https://www.secg.org/sec2-v2.pdf"
     ],
     "open_obligations": [
-      "finish indecomposability testing against elliptic subvarieties defined by non-scalar elements of End(E)",
+      "independently replay the P-256 quartic/descent certificate",
       "recover and verify a signed source-to-Jacobian divisor map",
       "check pi^dagger o pi=[3] in the executable representation",
       "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed"
     ],
-    "recommended_next_action": "run handoff/p256_descent_diagnostic.m in Magma and complete Hilbert-90 descent if the cocycle passes",
+    "recommended_next_action": "express the eight symmetric lift functions in the destination normalized level-2 Weil basis, run Tian's divisor lift, then verify pi^dagger o pi=[3]",
     "official_status_change": "none"
   }
 ]

@@ -19,7 +19,9 @@ and construction gates. [pcc:unverified]
 ## Active items (top = next)
 - [ ] CT201–CT203: complete cold ECDLP source adjudication (matched five-arm rho/BSGS/IC, Williams order, distinct-Q per-block prospective gate; automation, started 2026-11-18, branch research/ct201-complete-single-target-gate-20261118, PR #1766; source CI 44/44 normal and -O at 36807d15; native/PCC blocked) [pcc:unverified]
 
-- [ ] Complete or obstruct the P-256 full-bitangent Frobenius/Hilbert-90 descent, with all 28 lines, cocycle verification, and exact base-field round-trip checks (Codex, started 2026-11-20, branch codex/nist-333-transfer-evidence-20261120, PR #1876) [pcc:unverified]
+- [ ] Express the eight exact symmetric lift functions in the destination level-2 Weil basis, then construct the signed degree-three divisor lift and executable polarized dual (Codex, started 2026-11-28, branch codex/nist-333-transfer-evidence-20261120, PR #1876) [pcc:unverified]
+
+- [x] Complete P-256 full-bitangent Frobenius/Hilbert-90 descent, rational divisor-base data, and the rank-112/eight-dimensional symmetric lift-function space on P-224 and P-256 (Codex, completed 2026-11-28, branch codex/nist-333-transfer-evidence-20261120, PR #1876) [pcc:unverified]
 
 - [x] Integrate the NIST P-224/P-256 genus-3 (3,3,3)-isogeny reconstruction and the bounded genus-3 HECDLP cover-reduction evidence, preserving quartic/Kummer maps, empirical controls, and open transfer obligations (Codex, completed 2026-11-20, branch codex/nist-333-transfer-evidence-20261120, PR #1876) [pcc:unverified]
 

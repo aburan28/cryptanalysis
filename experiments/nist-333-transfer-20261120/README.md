@@ -28,8 +28,14 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   L-polynomial and independent-evidence boundary;
 - `artifacts/p256_finite_field_theta.json` — the exact P-256 `F_(p^3)` quartic
   candidate with its theta and bitangent checks;
-- `artifacts/p256_descent_status.json` — exact field audit and external descent
-  obstruction certificate;
+- `artifacts/p256_full_bitangents.json` — all 28 lines and labels, Frobenius
+  cocycle, Hilbert-90 matrices, smooth `F_p` quartic, and coordinate round trip;
+- `artifacts/p256_jacobian_prerequisites.json` — rational contact points,
+  canonical divisor, and degree-three divisor encoding;
+- `artifacts/symmetric_lift_space.json` — the rank-112 diagonal restrictions
+  and eight exact good symmetric lift functions for P-224 and P-256;
+- `artifacts/p256_descent_status.json` — completed local descent ledger and
+  independent-replay/signed-map boundary;
 - `artifacts/p256_aronhold_frobenius.json` — all 28 odd-characteristic
   Frobenius orbits and the exact obstruction to a seven-bitangent descent;
 - `artifacts/follow_on_status.json` — aggregate status of requested items 1–6;
@@ -58,6 +64,9 @@ python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequi
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p256_aronhold_frobenius.py --out artifacts/p256_aronhold_frobenius.json
+SYMPY_GROUND_TYPES=python python src/p256_full_bitangents.py --out artifacts/p256_full_bitangents.json
+python src/p256_jacobian_prerequisites.py --out artifacts/p256_jacobian_prerequisites.json
+python src/symmetric_lift_space.py --out artifacts/symmetric_lift_space.json
 python src/p256_descent_status.py --out artifacts/p256_descent_status.json
 python src/build_follow_on_status.py
 python src/export_quartic_descent.py

@@ -19,16 +19,16 @@ prereq = read("p224_jacobian_prerequisites.json")
 p256 = read("p256_descent_status.json")
 frobenius = read("p224_frobenius_certificate.json")
 complexity = json.loads(
-    (ROOT.parent / "hecdlp-cover-reduction" / "artifacts" / "complexity_gate.json").read_text()
+    (ROOT.parent / "genus3-hecdlp-cover-reduction-20261120" / "artifacts" / "complexity_gate.json").read_text()
 )
 empirical = json.loads(
-    (ROOT.parent / "hecdlp-cover-reduction" / "artifacts" / "empirical_benchmark.json").read_text()
+    (ROOT.parent / "genus3-hecdlp-cover-reduction-20261120" / "artifacts" / "empirical_benchmark.json").read_text()
 )
 end_to_end = json.loads(
-    (ROOT.parent / "hecdlp-cover-reduction" / "artifacts" / "end_to_end_hecdlp.json").read_text()
+    (ROOT.parent / "genus3-hecdlp-cover-reduction-20261120" / "artifacts" / "end_to_end_hecdlp.json").read_text()
 )
 signed_control = json.loads(
-    (ROOT.parent / "hecdlp-cover-reduction" / "artifacts" / "signed_transfer_benchmark.json").read_text()
+    (ROOT.parent / "genus3-hecdlp-cover-reduction-20261120" / "artifacts" / "signed_transfer_benchmark.json").read_text()
 )
 
 result = {
@@ -59,16 +59,19 @@ result = {
             "open": prereq["scope_boundary"]["not_completed"],
         },
         "4_p256_reconstruction_and_descent": {
-            "status": "partial_with_obstruction_certificate",
-            "completed": "exact F_(p^3) quartic candidate with 28/36 theta pattern and seven bitangent checks",
+            "status": "curve_descent_complete_signed_map_open",
+            "completed": "all 28 bitangents and labels; exact Frobenius cocycle, smooth F_p quartic, rational divisor base, and rank-112 symmetric lift space",
             "evidence": [
                 "artifacts/p256_finite_field_theta.json",
+                "artifacts/p256_full_bitangents.json",
+                "artifacts/p256_jacobian_prerequisites.json",
+                "artifacts/symmetric_lift_space.json",
                 "artifacts/p256_descent_status.json",
                 "artifacts/p256_aronhold_frobenius.json",
                 "handoff/p256_descent_diagnostic.m",
             ],
-            "open": p256["obstruction_certificate"]["precise_missing_capability"],
-            "obstruction_type": p256["obstruction_certificate"]["type"],
+            "open": p256["remaining_transfer_obligation"],
+            "all_local_descent_checks_pass": all(p256["descent_diagnostic"]["local_python_checks"].values()),
         },
         "5_complexity_changing_mechanisms": {
             "status": "complete_for_standard_cover_isogeny_routes",

@@ -92,6 +92,18 @@
     selected system; the other six require equations for the remaining 21
     bitangents. This rules out the simple seven-line descent shortcut without
     ruling out descent itself.
+20. The missing 21 P-256 lines were constructed by exact binary-quartic
+    square conditions and a degree-44 Sylvester resultant. Together with the
+    two infinity-chart lines, all 28 reverify and receive unique contact-conic
+    syzygy fingerprints. [pcc:unverified]
+21. The resulting 28-line Frobenius matrix satisfies the quartic pullback and
+    projective cocycle. Matrix Hilbert 90 produces a smooth 15-term `F_p`
+    quartic with an exact coordinate round trip; the fixed bitangent supplies
+    two rational contacts and a canonical divisor. [pcc:unverified]
+22. Tian's 120 symmetric products were constructed symbolically for P-224 and
+    P-256. Both diagonal-restriction matrices have rank 112 and exported
+    eight-dimensional kernels. The remaining blocker is the destination
+    level-2 Weil-basis change, not the symmetric-function space.
 
 ## Reconstruction work that remains
 

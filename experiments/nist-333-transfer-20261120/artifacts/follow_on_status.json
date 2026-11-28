@@ -26,16 +26,19 @@
       "status": "partial"
     },
     "4_p256_reconstruction_and_descent": {
-      "completed": "exact F_(p^3) quartic candidate with 28/36 theta pattern and seven bitangent checks",
+      "all_local_descent_checks_pass": true,
+      "completed": "all 28 bitangents and labels; exact Frobenius cocycle, smooth F_p quartic, rational divisor base, and rank-112 symmetric lift space",
       "evidence": [
         "artifacts/p256_finite_field_theta.json",
+        "artifacts/p256_full_bitangents.json",
+        "artifacts/p256_jacobian_prerequisites.json",
+        "artifacts/symmetric_lift_space.json",
         "artifacts/p256_descent_status.json",
         "artifacts/p256_aronhold_frobenius.json",
         "handoff/p256_descent_diagnostic.m"
       ],
-      "obstruction_type": "computational validation obstruction, not a proven mathematical non-descent",
-      "open": "equations for the remaining 21 bitangents or a ternary-quartic isomorphism/Galois-descent computation over a 256-bit finite field",
-      "status": "partial_with_obstruction_certificate"
+      "open": "destination Weil basis, signed divisor lift, executable polarized dual",
+      "status": "curve_descent_complete_signed_map_open"
     },
     "5_complexity_changing_mechanisms": {
       "complete_toy_hecdlp": {

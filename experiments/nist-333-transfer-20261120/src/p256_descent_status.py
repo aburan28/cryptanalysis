@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact field-of-definition audit and external descent obstruction ledger."""
+"""Exact field-of-definition and completed local descent ledger."""
 
 from __future__ import annotations
 
@@ -22,6 +22,8 @@ SPEC.loader.exec_module(nist)
 def build_status():
     artifact = json.loads((ROOT / "artifacts" / "p256_finite_field_theta.json").read_text())
     aronhold = json.loads((ROOT / "artifacts" / "p256_aronhold_frobenius.json").read_text())
+    full = json.loads((ROOT / "artifacts" / "p256_full_bitangents.json").read_text())
+    prereq = json.loads((ROOT / "artifacts" / "p256_jacobian_prerequisites.json").read_text())
     bundle = nist.build_p256()
     field = bundle["basis_points"][0][0].ctx
     fp3 = field.base
@@ -37,7 +39,7 @@ def build_status():
     all_fixed_by_p3 = all(value ** (p**3) == value for value in coefficients)
     all_fixed_by_p = all(value**p == value for value in coefficients)
     return {
-        "format": "nist-p256-descent-status-v1",
+        "format": "nist-p256-descent-status-v2",
         "reconstruction": {
             "candidate_artifact": "artifacts/p256_finite_field_theta.json",
             "theta_pattern": {
@@ -60,16 +62,19 @@ def build_status():
         },
         "descent_diagnostic": {
             "magma_input": "handoff/p256_descent_diagnostic.m",
-            "required_checks": [
-                "Dixmier-Ohno moduli are Frobenius-rational",
-                "the quartic is isomorphic to its p-Frobenius conjugate",
-                "an isomorphism satisfies the order-three projective cocycle",
-                "Hilbert 90 yields a nonsingular F_p quartic with matching moduli",
-            ],
+            "local_exact_certificate": "artifacts/p256_full_bitangents.json",
             "local_magma_available": shutil.which("magma") is not None,
             "local_sage_available": shutil.which("sage") is not None,
-            "public_calculator_http_status": 401,
-            "browser_surface_status": "unavailable: gaas-browser sandbox could not be initialized",
+            "local_python_checks": {
+                "all_28_bitangents": full["distinct_projective_line_count"] == 28,
+                "all_28_labels": full["all_28_theta_characteristics_assigned"],
+                "all_28_correspondences": full["frobenius_descent"]["all_28_labeled_line_correspondences"],
+                "quartic_pullback": full["frobenius_descent"]["quartic_pullback_proportional"],
+                "projective_cocycle": full["frobenius_descent"]["projective_cocycle_scalar_identity"],
+                "hilbert_90": full["frobenius_descent"]["hilbert_90_descent"]["hilbert_90_equation_verified"],
+                "round_trip": full["frobenius_descent"]["hilbert_90_descent"]["exact_coordinate_round_trip_verified"],
+                "smooth": full["frobenius_descent"]["hilbert_90_descent"]["projectively_smooth_over_algebraic_closure"],
+            },
             "external_validation_completed": False,
         },
         "local_frobenius_bitangent_audit": {
@@ -79,16 +84,17 @@ def build_status():
             "rational_bitangents_predicted": aronhold["rational_bitangent_count_predicted"],
             "known_aronhold_lines_preserved": aronhold["images_remaining_in_selected_aronhold_system"],
             "seven_line_shortcut_available": aronhold["selected_aronhold_stable"],
-            "consequence": aronhold["descent_consequence"],
+            "seven_line_audit_consequence_at_that_stage": aronhold["descent_consequence"],
+            "full_line_equations_now_constructed": 28,
         },
-        "obstruction_certificate": {
-            "type": "computational validation obstruction, not a proven mathematical non-descent",
-            "precise_missing_capability": "equations for the remaining 21 bitangents or a ternary-quartic isomorphism/Galois-descent computation over a 256-bit finite field",
-            "preserved_reproducer": "run handoff/p256_descent_diagnostic.m in Magma 2.29 with the quartic package",
-            "safe_claim": "P-256 reconstruction reaches an exact F_(p^3) candidate; F_p descent remains unverified",
-            "forbidden_claim": "the P-256 quotient has been constructed over the NIST base field",
+        "resolved_obstruction": {
+            "previous_gap": "remaining 21 bitangents and Frobenius/Hilbert-90 descent",
+            "resolution": "exact elimination, contact-conic labeling, and matrix Hilbert 90",
+            "independent_external_validation_completed": False,
         },
-        "status": "extension-field quotient candidate complete; base-field descent blocked on independent ternary-quartic tooling",
+        "jacobian_prerequisites": {"artifact":"artifacts/p256_jacobian_prerequisites.json","all_checks_pass":prereq["verification"]["all_checks_pass"],"canonical_divisor":prereq["jacobian_representation"]["rational_canonical_divisor"]},
+        "remaining_transfer_obligation": "destination Weil basis, signed divisor lift, executable polarized dual",
+        "status": "smooth P-256 quotient quartic over F_p constructed locally; independent replay and signed transfer remain open",
     }
 
 

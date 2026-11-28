@@ -1,7 +1,7 @@
 # NIST genus-3 `(3,3,3)` transfer assessment
 
-Date: 2026-11-19
-Status: `PARTIAL — P-224 KUMMER MAP PRODUCER-CHECKED; P-256 F_(p^3) QUARTIC CONSTRUCTED; SIGNED MAP/DESCENTS OPEN` [pcc:unverified]
+Date: 2026-11-28
+Status: `PARTIAL — P-224/P-256 CURVES DESCENDED; EIGHT SIGNED-LIFT FUNCTIONS CONSTRUCTED; WEIL-BASIS BRIDGE OPEN` [pcc:unverified]
 Evidence scope: public curve structure and cost assessment; no discrete-logarithm solving
 
 ## Result
@@ -56,11 +56,14 @@ The previously suspected NIST signal is now explicit and reproducible.
   `c(Y-y1 Z)^2(Y-y2 Z)^2`. Its two contact points are rational and smooth,
   giving a concrete basepoint, the canonical divisor `2P1+2P2`, and the
   generic encoding `[D3-3P1]` for future divisor arithmetic.
-- P-256 now reaches the exact `28/36` theta pattern, a 15-term quartic, and
-  seven Aronhold bitangent checks. Every coefficient lies in `F_(p^3)`.
-  Base-field descent is not claimed: the preserved Magma diagnostic could not
-  be run because no local Magma/Sage is installed and the public service
-  returned HTTP 401.
+- P-256 now has all 28 exact bitangent equations and theta-characteristic
+  labels. Their Frobenius correspondences determine a projective cocycle;
+  matrix Hilbert 90 yields a smooth 15-term quartic over `F_p`, with an exact
+  coordinate round trip. [pcc:unverified]
+- Its fixed bitangent descends to `X=0` and has two rational smooth contacts,
+  providing `K=2P1+2P2` and `[D3-3P1]`. On both P-224 and P-256, Tian's 120
+  symmetric triple products restrict with rank 112, leaving the predicted
+  eight-dimensional signed-lift function space. [pcc:unverified]
 - The exact expected P-224 L-polynomial `(1-t*T+p*T^2)^3` is recorded
   coefficient by coefficient. It follows from the source isogeny class; an
   independent full point count of the quartic is still open.
@@ -73,14 +76,13 @@ divisor, transporting it through the descent, and implementing the polarized
 dual on that representation. Kummer coordinates identify `Q` and `-Q`, so
 they cannot support the missing homomorphism and dual-composition tests.
 
-For P-256 an exact nonhyperelliptic quartic candidate now exists over
-`F_(p^3)`. There remains an additional mathematical gate specific to the NIST specialization:
-the source is the repeated product `E^3`, not three generically distinct
-conjugate factors.  The new scalar-diagonal census and complex controls narrow
-this gate, but do not close it.  Elliptic subvarieties involving non-scalar
-elements of `End(E)` and the Frobenius/Hilbert-90 descent must still be
-checked.  For the selected P-224 kernel, the explicit smooth descended quartic
-closes the indecomposability and Jacobian-descent gate.
+For P-256 the exact smooth descended plane quartic now closes the local
+ppav-to-Jacobian construction/descent gate for the selected kernel. The
+repeated-product scalar-diagonal census remains useful structural context, but
+the transfer is blocked later: the eight symmetric functions still need a
+change to the destination normalized level-2 Weil basis, followed by signed
+divisor recovery and executable dual-composition tests. Independent replay of
+the new P-256 certificate also remains open. [pcc:unverified]
 
 ## Typed correspondence
 
@@ -96,19 +98,20 @@ E(F_p)[n] --diagonal--> E^3(F_p)
                          v
                     A=(E^3/Lambda)(F_p)
                          |
-                         | ppav-to-Jacobian reconstruction/descent [P-224 DONE]
+                         | ppav-to-Jacobian reconstruction/descent [P-224/P-256 DONE LOCALLY]
                          v
                      J_C(F_p), genus(C)=3
                          |
                          | level-2 quotient functions
                          v
-                    Kum(J_C), sign-blind [DONE]
+                    Kum(J_C), sign-blind [P-224 DONE]
 ```
 
 The first edge is an injective group homomorphism. The second is a candidate
 polarized `(3,3,3)`-isogeny with an explicit rational maximal-isotropic kernel.
-For P-224 the final curve, descent, and Kummer-level point map are available;
-the signed divisor-class point map is not.
+For both curves the final curve and descent are available locally. For P-224
+the Kummer-level point map is also available; the signed divisor-class point
+map is not available for either curve. [pcc:unverified]
 
 `handoff/nist_333_kernel_input.m` carries the exact field, point, and kernel
 data into Magma and contains the same cardinality, intersection, and rationality
@@ -152,6 +155,36 @@ flips `alpha_32` and `alpha_33`.  This corrected source control passes; the
 failed alternatives and exact sign audit remain in
 `artifacts/theta_structure_diagnostic.txt`.
 
+## P-256 descent and signed-lift progress
+
+For an affine line `a*x+b*y+z=0`, the binary-quartic square conditions were
+eliminated exactly. The degree-44 resultant yields 26 affine bitangents and
+the infinity chart yields two more; all 28 lines independently reverify by
+restriction and repeated-factor computation. Contact-conic syzygy
+fingerprints assign all 28 odd theta-characteristic labels. [pcc:unverified]
+
+The labeled correspondences determine a projective Frobenius matrix matching
+all 28 lines. Direct substitution verifies the conjugate-quartic pullback and
+the order-three projective cocycle. After scalar normalization, additive
+matrix Hilbert 90 gives an invertible coordinate change and a 15-term
+`F_p` quartic. Substitution by the inverse recovers the original model, and
+all three affine-chart singularity ideals have unit Gröbner bases.
+[pcc:unverified]
+
+The fixed bitangent becomes `X=0`; its contact quadratic splits into two
+distinct `F_p` roots, giving two rational smooth contact points and a rational
+canonical divisor. After moving this bitangent to `Z=0`, the basis
+`{1,x,x^2,y,y^2,xy,(x-r2*y)^2*x,(x-r2*y)^2*y}` has the required pole bounds.
+For both P-224 and P-256, symbolic restriction of the 120 symmetric triple
+products to a pairwise diagonal has rank 112. The eight exported nullspace
+vectors all restrict to zero. [pcc:unverified]
+
+This closes the curve/descent and symmetric-function-space gates, not the
+transfer. The next exact bridge is to express these eight functions in the
+destination normalized level-2 Weil basis; only then can Tian's 11-polynomial
+system recover a signed effective degree-three divisor and support executable
+dual-composition tests. [pcc:unverified]
+
 ## Six follow-on workstreams
 
 The exact aggregate ledger is `artifacts/follow_on_status.json`.
@@ -161,7 +194,7 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 | 1 | P-224 source map | 64-coordinate Kummer map complete; signed degree-three divisor recovery open |
 | 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate complete; executable signed dual open |
 | 3 | Jacobian representation | rational `P1`, `P2`, canonical divisor, and `[D3-3P1]` encoding complete; general group law/reduction open |
-| 4 | P-256 quotient | exact `F_(p^3)` quartic candidate complete; `F_p` descent has a computational obstruction certificate and Magma reproducer |
+| 4 | P-256 quotient | all 28 bitangents, their Frobenius action, projective cocycle, matrix Hilbert 90, and a smooth 15-term `F_p` quartic are exact locally; independent replay remains open |
 | 5 | Complexity-changing search | standard same-field route closed negatively: `F_p` has no proper subfield and soft-`O(p)` loses to rho `O(sqrt(p))` |
 | 6 | P-224 Frobenius | exact expected `E^3` polynomial complete; independent full quartic point count open |
 
@@ -173,15 +206,13 @@ The base and negative test points also have the identical digest
 `b2920c811eb77e9e5a1eb5acc355ebaae894e35ce067e42f1e58c414b5365705`,
 so the sign loss is directly reproduced rather than merely inferred.
 
-The P-256 obstruction is computational, not a proof of non-descent. The input
-`handoff/p256_descent_diagnostic.m` performs the missing invariant,
-Frobenius-isomorphism, and order-three cocycle checks in Magma 2.29.
-The local characteristic audit now labels all 28 bitangents abstractly:
-Frobenius has one fixed odd characteristic and nine 3-cycles. Only one of the
-seven reconstructed Aronhold lines stays in that selected seven-line system;
-the other six land among the 21 lines whose equations have not been
-constructed. Thus a projective descent matrix cannot be recovered from the
-known seven lines alone.
+The earlier P-256 seven-line obstruction has now been passed locally. Exact
+resultants construct the remaining 21 bitangents; contact-conic syzygies label
+all 28; and their Frobenius action determines a projective cocycle. Matrix
+Hilbert 90 then gives a 15-term quartic over `F_p`. Exact coordinate round-trip
+and affine-chart Gröbner checks verify the descent and smoothness. These are
+reproducible local certificates, not independent validation and not yet a
+signed source-to-Jacobian transfer. [pcc:unverified]
 
 ## Repeated-product audit
 
@@ -363,7 +394,7 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | 64 theta-null vanishing pattern | Implemented and internally verified | exact 28 odd zeros / 36 even nonzeros for P-224 and Tian control |
 | P-224 plane quartic quotient/descent | Verified construction | Tian source control passes; nonsingular 15-term `F_p` quartic with Frobenius/Hilbert-90 and moduli certificates |
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
-| P-256 plane quartic quotient/descent | Partial with obstruction certificate | exact `F_(p^3)` quartic has 28/36 pattern and 7/7 bitangents; `F_p` descent diagnostic preserved but externally blocked |
+| P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
 | Explicit point map | Partial | exact 64-coordinate Kummer map and kernel/control checks pass; signed divisor recovery remains open |
 | Polarized-dual composition | Partial | exact theorem-level `[3]`/`[9]` recovery; executable signed composition open |
 | P-224 expected L-polynomial | Exact expected polynomial | independent point-count certification remains open |
@@ -381,15 +412,16 @@ python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequi
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p256_aronhold_frobenius.py --out artifacts/p256_aronhold_frobenius.json
+python src/p256_full_bitangents.py --out artifacts/p256_full_bitangents.json
+python src/p256_jacobian_prerequisites.py --out artifacts/p256_jacobian_prerequisites.json
+python src/symmetric_lift_space.py --out artifacts/symmetric_lift_space.json
 python src/p256_descent_status.py --out artifacts/p256_descent_status.json
 python src/build_follow_on_status.py
 python src/build_assessment.py
 python src/export_magma_input.py
 python src/export_quartic_descent.py
 python src/export_p256_descent_diagnostic.py
-python tests/test_nist_333.py -v
-python tests/test_complex_theta_diagnostic.py -v
-python tests/test_finite_field_theta.py -v
+python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 The run requires Python 3.12 and SymPy 1.14. Exact environment information is
