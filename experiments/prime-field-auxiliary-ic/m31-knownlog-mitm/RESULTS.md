@@ -80,3 +80,38 @@ The theorem does not prove that the compiled Rust program always emits a
 valid witness, that the M31 curve has the stated group order, or any timing
 inequality. Independent Python payload replay and Rust final multiplication
 checks cover these tested public arms, with local producer standing.
+
+## Cold batched BSGS control
+
+The later `BSGS_PROTOCOL.md` froze a direct classical meet-in-the-middle
+comparison before its outcomes. The BSGS control builds an exact 46,342-point
+baby table and advances both baby and giant sequences in 64-lane affine
+batches using the same M31 field library. Its table, lookup, final scalar
+check and process exit are charged. B256 and archived rho were run on the
+same five targets and three newly derived seeds; the BSGS repetition at a
+fixed Q is deterministic and is not an independent new problem sample.
+[pcc:unverified]
+
+All 45 arms completed. `bsgs_verify.py` independently checked every public
+answer, every B256 basis and signed payload, and BSGS's `i*46342+j` scalar
+equation. All target/seed blocks agreed on the scalar. There were no failures,
+timeouts or censored arms. `BSGS_MANIFEST.json`, `BSGS_RAW.jsonl` and
+`BSGS_SUMMARY.json` preserve the exact source/binary hashes and all outcomes.
+[pcc:unverified]
+
+| Strong-control metric | B256 known-log | Batched BSGS | Archived rho |
+| --- | ---: | ---: | ---: |
+| Median charged wall | 5.783 ms | 5.173 ms | 16.630 ms |
+| Median child CPU | 4.228 ms | 3.605 ms | 14.299 ms |
+| Median internal full solve | 2.282 ms | 1.606 ms | — |
+| Median internal table/index build | 1.484 ms | 1.263 ms | — |
+
+Median paired BSGS/B256 ratios were **0.895 wall** and **0.860 child CPU**;
+B256 won only 5/15 wall and 2/15 CPU blocks. It failed the frozen 1.20 and
+12/15 strong-control gate. The earlier two rho panels remain valid local
+comparisons against that archived rho binary, but this matched BSGS control
+shows that they do **not** establish a novel ECDLP algorithmic improvement.
+The BSGS implementation itself is a bounded control, not a universal optimum.
+The practical result is that a classical, batched meet-in-the-middle route
+outperformed both the known-log pair index and the archived rho control on
+these public M31 workloads. [pcc:unverified]
