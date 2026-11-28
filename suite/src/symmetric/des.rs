@@ -37,33 +37,33 @@
 
 /// Initial permutation: bit `i` of the output gets bit `IP[i]` of the
 /// input.  1-indexed in FIPS, 0-indexed here (subtract 1).
-const IP: [u8; 64] = [
+pub(crate) const IP: [u8; 64] = [
     58, 50, 42, 34, 26, 18, 10, 2, 60, 52, 44, 36, 28, 20, 12, 4, 62, 54, 46, 38, 30, 22, 14, 6,
     64, 56, 48, 40, 32, 24, 16, 8, 57, 49, 41, 33, 25, 17, 9, 1, 59, 51, 43, 35, 27, 19, 11, 3, 61,
     53, 45, 37, 29, 21, 13, 5, 63, 55, 47, 39, 31, 23, 15, 7,
 ];
 
 /// Final permutation = inverse of `IP`.
-const IP_INV: [u8; 64] = [
+pub(crate) const IP_INV: [u8; 64] = [
     40, 8, 48, 16, 56, 24, 64, 32, 39, 7, 47, 15, 55, 23, 63, 31, 38, 6, 46, 14, 54, 22, 62, 30,
     37, 5, 45, 13, 53, 21, 61, 29, 36, 4, 44, 12, 52, 20, 60, 28, 35, 3, 43, 11, 51, 19, 59, 27,
     34, 2, 42, 10, 50, 18, 58, 26, 33, 1, 41, 9, 49, 17, 57, 25,
 ];
 
 /// Expansion E: 32 → 48 bits.
-const E: [u8; 48] = [
+pub(crate) const E: [u8; 48] = [
     32, 1, 2, 3, 4, 5, 4, 5, 6, 7, 8, 9, 8, 9, 10, 11, 12, 13, 12, 13, 14, 15, 16, 17, 16, 17, 18,
     19, 20, 21, 20, 21, 22, 23, 24, 25, 24, 25, 26, 27, 28, 29, 28, 29, 30, 31, 32, 1,
 ];
 
 /// Permutation P: 32-bit permutation applied after the S-boxes.
-const P: [u8; 32] = [
+pub(crate) const P: [u8; 32] = [
     16, 7, 20, 21, 29, 12, 28, 17, 1, 15, 23, 26, 5, 18, 31, 10, 2, 8, 24, 14, 32, 27, 3, 9, 19,
     13, 30, 6, 22, 11, 4, 25,
 ];
 
 /// Permuted Choice 1: 64 → 56 bits (drops 8 parity bits, permutes).
-const PC1: [u8; 56] = [
+pub(crate) const PC1: [u8; 56] = [
     57, 49, 41, 33, 25, 17, 9, 1, 58, 50, 42, 34, 26, 18, 10, 2, 59, 51, 43, 35, 27, 19, 11, 3, 60,
     52, 44, 36, 63, 55, 47, 39, 31, 23, 15, 7, 62, 54, 46, 38, 30, 22, 14, 6, 61, 53, 45, 37, 29,
     21, 13, 5, 28, 20, 12, 4,
@@ -71,19 +71,19 @@ const PC1: [u8; 56] = [
 
 /// Permuted Choice 2: 56 → 48 bits.  Selects 48 bits of the CD
 /// register to form the round key.
-const PC2: [u8; 48] = [
+pub(crate) const PC2: [u8; 48] = [
     14, 17, 11, 24, 1, 5, 3, 28, 15, 6, 21, 10, 23, 19, 12, 4, 26, 8, 16, 7, 27, 20, 13, 2, 41, 52,
     31, 37, 47, 55, 30, 40, 51, 45, 33, 48, 44, 49, 39, 56, 34, 53, 46, 42, 50, 36, 29, 32,
 ];
 
 /// Per-round left-rotation amount for the CD halves.
-const SHIFTS: [u8; 16] = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1];
+pub(crate) const SHIFTS: [u8; 16] = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1];
 
 /// The 8 DES S-boxes.  Each maps a 6-bit input `b1 b2 b3 b4 b5 b6` to
 /// 4 bits via `SBOX[i][row][col]` where `row = (b1 << 1) | b6` and
 /// `col = (b2 << 3) | (b3 << 2) | (b4 << 1) | b5`.
 #[rustfmt::skip]
-const SBOX: [[[u8; 16]; 4]; 8] = [
+pub(crate) const SBOX: [[[u8; 16]; 4]; 8] = [
     // S1
     [[14, 4, 13, 1, 2, 15, 11, 8, 3, 10, 6, 12, 5, 9, 0, 7],
      [0, 15, 7, 4, 14, 2, 13, 1, 10, 6, 12, 11, 9, 5, 3, 8],
@@ -131,7 +131,7 @@ const SBOX: [[[u8; 16]; 4]; 8] = [
 /// Apply a 1-indexed permutation table to a bit-string of length
 /// `input_bits`.  Returns the permuted bit-string of length
 /// `table.len()`.  Bits are MSB-first.
-fn permute(input: u64, input_bits: u8, table: &[u8]) -> u64 {
+pub(crate) fn permute(input: u64, input_bits: u8, table: &[u8]) -> u64 {
     let mut out: u64 = 0;
     for (i, &src) in table.iter().enumerate() {
         let bit = (input >> (input_bits - src)) & 1;
@@ -140,7 +140,7 @@ fn permute(input: u64, input_bits: u8, table: &[u8]) -> u64 {
     out
 }
 
-fn block_to_u64(block: &[u8; 8]) -> u64 {
+pub(crate) fn block_to_u64(block: &[u8; 8]) -> u64 {
     let mut v: u64 = 0;
     for i in 0..8 {
         v = (v << 8) | (block[i] as u64);
@@ -148,7 +148,7 @@ fn block_to_u64(block: &[u8; 8]) -> u64 {
     v
 }
 
-fn u64_to_block(v: u64) -> [u8; 8] {
+pub(crate) fn u64_to_block(v: u64) -> [u8; 8] {
     let mut out = [0u8; 8];
     for i in 0..8 {
         out[i] = ((v >> (56 - 8 * i)) & 0xFF) as u8;
@@ -179,7 +179,7 @@ pub fn key_schedule(key: &[u8; 8]) -> [u64; 16] {
 
 /// `f(R, K)` — the DES round function.  `R` is 32 bits, `K` is 48
 /// bits; returns 32 bits.
-fn feistel_f(r: u32, k: u64) -> u32 {
+pub(crate) fn feistel_f(r: u32, k: u64) -> u32 {
     let er = permute(r as u64, 32, &E); // 48 bits
     let x = er ^ k;
     let mut out: u32 = 0;
