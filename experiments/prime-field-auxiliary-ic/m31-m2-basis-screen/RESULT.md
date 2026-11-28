@@ -43,3 +43,13 @@ width. The archived same-target m2 control was around 30 ms CPU versus about
 11 ms matched rho; this new panel does not contain a rho arm and cannot
 establish a crossover. The remaining performance gap is predominantly online
 relation search, not factor-base construction. [pcc:unverified]
+
+The pair-key capacity gives a sharper structural check. At B384 the index
+can retain at most B² = 147,456 negation classes of signed pair sums;
+`m31-four-coverage/PairSupportBound.lean` proves the corresponding generic
+point-support bound. Interval already retained 147,450 classes, torus 147,453
+and random 147,444. The torus adds only three classes over interval, about
+0.002% of the interval support. Under a uniform target-query model this
+cannot explain a 20% relation-probability increase at fixed B. The model is
+not a proof that the actual deterministic walk is uniform, but it rules out
+pair-key capacity as a plausible large gain for these three bases.
