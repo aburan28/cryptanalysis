@@ -397,6 +397,36 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             false,
             |m, q| index.decompose(m, q, &mut workspace),
             None,
+            &[],
+        )?;
+        Ok((outcome, workspace.stats().clone()))
+    }
+    /// Recover with checked, target-independent relations already known for
+    /// the factor base. These rows are included in the final certificate and
+    /// their validation and elimination are charged inside the search call.
+    pub fn solve_multi_indexed_seeded(
+        &self,
+        summands: u8,
+        target: Point,
+        config: &Config,
+        index: &PairIndex<B>,
+        seed_rows: &[MultiRelation],
+    ) -> Result<(MultiSolveOutcome, PairIndexStats)> {
+        if !index.matches(self.base) {
+            return Err(Error::Invalid("pair index does not match solver base"));
+        }
+        let mut workspace = index.workspace();
+        let outcome = self.search_multi_with(
+            summands,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |m, q| index.decompose(m, q, &mut workspace),
+            None,
+            seed_rows,
         )?;
         Ok((outcome, workspace.stats().clone()))
     }
@@ -433,6 +463,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             false,
             |_, _| unreachable!("batch adapter handles every lane"),
             Some(&mut batch),
+            &[],
         )?;
         Ok((outcome, workspace.stats().clone()))
     }
@@ -460,6 +491,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             false,
             |_, _| unreachable!("batch adapter handles every lane"),
             Some(&mut batch),
+            &[],
         )
     }
     /// Run the indexed collector with a caller-supplied lane-round candidate
@@ -516,6 +548,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             false,
             |_, _| unreachable!("screened batch handles every lane"),
             Some(&mut batch),
+            &[],
         )?;
         Ok((outcome, workspace.stats().clone()))
     }
@@ -543,6 +576,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             false,
             |m, q| index.decompose(m, q, &mut workspace),
             None,
+            &[],
         )?;
         Ok((outcome, workspace.stats().clone(), recorder.finish()))
     }
@@ -600,6 +634,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             summands == 2 && self.base.uses_circuit(),
             |m, q| self.base.decompose_multi_inner(m, q, &mut workspace),
             None,
+            &[],
         )
     }
     #[allow(clippy::too_many_arguments)]
@@ -617,6 +652,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         circuit_oracle: bool,
         mut decompose: D,
         mut batch_decompose: Option<&mut BatchDecompose<'_>>,
+        seed_rows: &[MultiRelation],
     ) -> Result<MultiSolveOutcome> {
         if !(2..=4).contains(&summands) {
             return Err(Error::Invalid("summand count must be 2, 3, or 4"));
@@ -689,6 +725,37 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         stats.proof_nodes = system.as_ref().map_or(0, SparseSystem::proof_nodes);
         let mut relations = Vec::new();
         let mut seen = BTreeSet::new();
+        let mut seed_seen = BTreeSet::new();
+        for row in seed_rows.iter().copied() {
+            if row.b != 0 || !self.check_multi_row(summands, target, row) {
+                return Err(Error::InvalidCertificate(
+                    "seed relation is not target independent",
+                ));
+            }
+            let key = row
+                .decomposition
+                .key()
+                .ok_or(Error::InvalidCertificate("zero seed relation"))?;
+            if !seed_seen.insert(key) {
+                return Err(Error::InvalidCertificate("duplicate seed relation"));
+            }
+            if stats.relations == row_limit {
+                return Err(Error::ResourceLimit("seed relation budget"));
+            }
+            relations.push(row);
+            stats.relations += 1;
+            let Some(system) = system.as_mut() else {
+                return Err(Error::Invalid("seed relations require elimination"));
+            };
+            if system
+                .insert(row.decomposition, row.a, row.b, relations.len() - 1)?
+                .is_some()
+            {
+                return Err(Error::InvalidCertificate("seed relation depends on target"));
+            }
+            stats.matrix_rank = system.rank();
+            stats.proof_nodes = system.proof_nodes();
+        }
         let mut batch = BatchScratch::default();
         profiler.enter(Phase::Bookkeeping);
         while stats.queries < config.max_queries {
