@@ -79,3 +79,19 @@ factor base with large-prime recombination, arbitrary full-Jacobian
 target decomposition, extension-field descent, catalog promotion and
 matched performance evaluation remain unimplemented. See the frozen
 [protocol](PROTOCOL.md) for the acceptance and accounting boundary.
+
+## Prime-field signed-lift and direct-parabola control
+
+The shared native `Cover::line_norm_parabola` method exposes the direct
+elliptic control for a nonvertical quartic line. A line `v=m*x+t` has norm
+`y-(m*x+t)^2` on `E`, so its projected four-point row can also be generated
+by intersecting `E` with that parabola. The new small-field test enumerates
+a `p=103`, `a=-3` prime-order fixture (`p=3 mod 4`), checks that exactly one
+sign of each nonzero elliptic point has a rational quartic lift, and compares
+completely split quartic sections with direct parabola intersections.
+This is the residue class of P-192, but the test remains within the native
+`p<=257` correctness boundary; it does not measure a production-size attack.
+
+```sh
+cargo test --manifest-path suite/Cargo.toml p3_mod4_signed_lifts_and_parabola_norm_match
+```
