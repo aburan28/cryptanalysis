@@ -9,7 +9,7 @@ Median fresh-process times in milliseconds. Wall includes process startup, setup
 | Shifted graph4 B160, 4 roots | 9.002 | 7.466 | 11 | 156 |
 | Shifted graph4 B192, 4 roots | 8.476 | 5.719 | 5 | 188 |
 | Shifted graph4 B224, 4 roots | 8.251 | 6.188 | 4 | 220 |
-| Grouped m2 B384 | 8.761 | 6.399 | 13,269 | 383 |
+| Grouped m2 B384 | 8.761 | 6.399 | 4,247 | 383 |
 | Archived C++ rho | 12.401 | 10.450 | — | — |
 | Batched BSGS | 5.010 | 3.358 | — | — |
 
