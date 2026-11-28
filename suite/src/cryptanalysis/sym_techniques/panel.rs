@@ -475,7 +475,11 @@ impl Technique for SolverTrailTechnique {
 pub const DIVISION_CONFLICTS: u64 = 1_000;
 
 /// `integral::division_property::longest_integral_distinguisher` over all
-/// rounds, with [`DIVISION_CONFLICTS`] conflicts per bit-level query.
+/// rounds, with [`DIVISION_CONFLICTS`] conflicts per bit-level query. ARX
+/// primitives are covered through the carry-recurrence model of modular
+/// addition (and feed-forward); the exact three-subset variant is
+/// `integral::three_subset` and is not part of the panel (its trail
+/// enumeration has no bounded cost).
 pub struct DivisionPropertyTechnique;
 
 impl Technique for DivisionPropertyTechnique {
