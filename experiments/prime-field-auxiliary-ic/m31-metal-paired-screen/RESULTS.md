@@ -39,3 +39,24 @@ The prespecified ≥1.20 median and ≥12/15 win gates passed locally. The one w
 ## Matched rho distance
 
 `RHO_PROTOCOL.md` was frozen before outcomes. All 15 archived C++ rho arms completed on the same public targets and walk seeds, with every scalar checked by independent affine multiplication. Median charged rho wall and child CPU were 12.900 and 10.028 ms. Median paired paired-IC/rho ratios were **8.598× wall** and **6.035× child CPU**. `RHO_MANIFEST.json` fixes the source and binary hashes and `RHO_RAW.jsonl` preserves all outcomes. The rho control remains substantially faster for one target; the IC-vs-IC gain does not close that distance. [pcc:unverified]
+
+## Fresh-seed direct confirmation
+
+`CONFIRM_PROTOCOL.md` froze three new walk seeds and the same ≥1.20 paired wall/CPU and ≥12/15 win gates before outcomes. The source files matched their hashes from the first direct panel. All 30 fresh-process arms completed; `verify_confirm.py` checked each public answer by affine multiplication and all 15 matched pairs agreed on complete certificate digest, queries, relation count and rank. No arms failed or were censored. `CONFIRM_MANIFEST.json` and `CONFIRM_RAW.jsonl` preserve the schedule, source and binary hashes, process output and phase measurements. [pcc:unverified]
+
+| Metric | Merged 20-bit control | Paired exact-x candidate |
+| --- | ---: | ---: |
+| Median charged wall, 15 arms each | 172.415 ms | 132.381 ms |
+| Median charged child CPU, 15 arms each | 90.162 ms | 61.167 ms |
+| Median accumulated GPU screen | 60.213 ms | 53.254 ms |
+| Median GPU-positive candidates | 1,561,812 | 1,506 |
+| Median Rust exact lookups | 1,167,821 | 203 |
+| Median paired control/candidate wall ratio | — | **1.237×** |
+| Median paired control/candidate CPU ratio | — | **1.518×** |
+| Candidate wins, wall / CPU | — | **15/15 / 15/15** |
+
+The independent-seed panel passed the unchanged local selection gates and confirms a measured end-to-end gain over the merged Metal IC control on these public M31 targets. The absolute screen-phase gain was smaller than in the first panel, so the full-process result should be read from paired measurements rather than component extrapolation. Independent PCC standing, compiled GPU refinement and a broader workload claim remain open. [pcc:unverified]
+
+## Confirmation-seed rho distance
+
+`CONFIRM_RHO_PROTOCOL.md` was frozen before outcomes. All 15 archived C++ rho arms completed on exactly the confirmation targets and seeds; `verify_confirm_rho.py` checked every scalar by independent affine multiplication and matched it to the paired IC answer. Median rho charged wall and child CPU were 16.709 and 12.803 ms. Median paired candidate-IC/rho ratios were **8.374× wall** and **4.563× child CPU**. `CONFIRM_RHO_MANIFEST.json` retains source and binary hashes; `CONFIRM_RHO_RAW.jsonl` preserves all process records. This remains an IC improvement over the merged Metal control, with a large single-target gap to the archived rho implementation. [pcc:unverified]
