@@ -23,10 +23,11 @@ class P256DescentStatusTests(unittest.TestCase):
         self.assertTrue(audit["all_coefficients_fixed_by_p_cubed"])
         self.assertFalse(audit["all_coefficients_fixed_by_p"])
 
-    def test_base_field_descent_is_not_overclaimed(self):
+    def test_base_field_descent_is_locally_complete_not_externally_replayed(self):
         self.assertTrue(self.result["reconstruction"]["candidate_constructed"])
         self.assertFalse(self.result["descent_diagnostic"]["external_validation_completed"])
-        self.assertIn("unverified", self.result["obstruction_certificate"]["safe_claim"])
+        self.assertTrue(all(self.result["descent_diagnostic"]["local_python_checks"].values()))
+        self.assertIn("signed", self.result["remaining_transfer_obligation"])
 
     def test_seven_known_bitangents_do_not_close_under_frobenius(self):
         audit = self.result["local_frobenius_bitangent_audit"]

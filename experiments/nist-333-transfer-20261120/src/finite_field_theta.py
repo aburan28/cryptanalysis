@@ -1030,6 +1030,7 @@ class P224ThetaEngine:
             raise AssertionError("Riemann reconstruction failed an Aronhold bitangent check")
         return {
             "alphas": alphas,
+            "aronhold_lines": lines,
             "u": u,
             "k": k,
             "xi": xi,
@@ -1210,6 +1211,10 @@ def main():
         "quartic_term_count": len(reconstruction["quartic"]),
         "quartic_coefficients_in_prime_field": reconstruction["prime_field_coefficients"],
         "aronhold_bitangent_checks": reconstruction["aronhold_bitangent_checks"],
+        "aronhold_lines": [
+            [field_value_json(coefficient) for coefficient in line]
+            for line in reconstruction["aronhold_lines"]
+        ],
         "quartic": quartic_json(reconstruction["quartic"]),
         "elapsed_seconds": time.time() - started,
     }

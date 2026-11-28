@@ -51,7 +51,7 @@
 
 - [ ] CT302 bind primitive pricing to dual full 695-record native logs (ChatGPT, started 2026-11-21, branch research/ct302-full-native-log-admission-20261121, PR #1912): reuse existing whole-population comparator and CT301 frozen-vector gate; source-only controls first; no native timing/PCC claim.
 
-- [ ] CT311 direction/sector-resolved CT248 C169/C13/D physical-cost frontier (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): 48 paired exact-source rows, 24+24 directions and six per sector; CT304-admitted full 695 logs required for production, synthetic positive/negative and sector-reversal source-only controls. No native provenance, measured speedup or PCC from tests; owner-approved six-S3-object custody and physical hardware remain blocked.
+- [ ] CT311 direction/sector-resolved CT248 C169/C13/D physical-cost frontier (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): 48 paired exact-source rows, 24+24 directions and six per sector; CT304-admitted full 695 logs required for production, synthetic positive/negative and sector-reversal source-only controls. No native provenance, measured speedup or PCC from tests; owner-approved six-S3-object custody and physical hardware remain blocked. [pcc:unverified]
 
 - [ ] CT304/CT309/CT310 full-native evidence gate on existing draft PR #1912 (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121): dual-695 audited receipts, seven-slot clock nesting and new plan-only bounded full-native pair producer with exact retained binaries; source-only CI #45029620704 passed (mock/benign children only). Approved original S3 six-object custody, actual physical C169/C13a/C13b/D/N2_actual, complete cold single-target ECDLP cost, independent PCC, per-process RSS and protected merge gates remain open; no paid compute.
 
@@ -59,7 +59,7 @@
 
 - [ ] CT300 authentic 48-vector norm-pricing admission fix (ChatGPT, started 2026-11-21, branch research/ct300-authentic-scalar-fixture-20261121, PR #1904): correct the real fixed-chain scalar and literal C13 counts; freeze genuine fixture source gates; retain draft until inherited CI/review/PCC gates are satisfied.
 
-- [ ] CT312 source-admission clock/byte fix (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): reject every called but zero-ns direct/retained C169/C13/D primitive and preserve exact receipt-bound stdout bytes for SHA256 even with CRLF; only source mocks, no native measurement or speedup.
+- [ ] CT312 source-admission clock/byte fix (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): reject every called but zero-ns direct/retained C169/C13/D primitive and preserve exact receipt-bound stdout bytes for SHA256 even with CRLF; only source mocks, no native measurement or speedup. [pcc:unverified]
 
 - [x] CT313 retain bounded failed-native capture bytes and separate SHA-bound refusal receipts (ChatGPT, started 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): four nonzero/timeout/overflow/spawn mocks, independent source-only failure receipt checker and four SHA tamper refusals; [source CI #45045972591](https://github.com/isogeny-labs/cryptanalysis/actions/runs/45045972591) passed at d1a31e2b. No native model execution, complete solver, authenticated S3 or PCC.
 
@@ -69,7 +69,7 @@
 
 ## Priority
 
-- Complete cold single-target source-curve ECDLP improvement against retained-lift, optimized rho, BSGS and frontier IC, with C169/C13a/C13b/D/N2_actual, setup, linear algebra, memory and independently signed PCC all charged.
+- Complete cold single-target source-curve ECDLP improvement against retained-lift, optimized rho, BSGS and frontier IC, with C169/C13a/C13b/D/N2_actual, setup, linear algebra, memory and independently signed PCC all charged. [pcc:unverified]
 # Active goal and items
 
 Owner-pinned work queue. `tools/goal_brief.py` prints this file at the start
@@ -95,6 +95,10 @@ and construction gates. [pcc:unverified]
 - [ ] PKM torus (p+1-side Dickson) tower kind for M31 in pkm_tower_pilot (claude, started 2026-11-25, branch claude/pkm-torus-tower-m31; tracking workspace#130)
 - [ ] CT201–CT203: complete cold ECDLP source adjudication (matched five-arm rho/BSGS/IC, Williams order, distinct-Q per-block prospective gate; automation, started 2026-11-18, branch research/ct201-complete-single-target-gate-20261118, PR #1766; source CI 44/44 normal and -O at 36807d15; native/PCC blocked) [pcc:unverified]
 
+- [ ] Express the eight exact symmetric lift functions in the destination level-2 Weil basis, then construct the signed degree-three divisor lift and executable polarized dual (Codex, started 2026-11-28, branch codex/nist-333-transfer-evidence-20261120, PR #2060) [pcc:unverified]
+
+- [x] Complete P-256 full-bitangent Frobenius/Hilbert-90 descent, rational divisor-base data, and the rank-112/eight-dimensional symmetric lift-function space on P-224 and P-256 (Codex, completed 2026-11-28, branch codex/nist-333-transfer-evidence-20261120, PR #2060) [pcc:unverified]
+
 - [x] gaudry_cubic: gain-forest cycle harvester with k = 3 large primes and a threshold stop beside `LargePrimeEliminator`, paired against the six-seed §11.11 protocol; k = 4 follow-on if it passes — k=3 harvester PASS (S 0.31-0.57x, exponent 0.428 -> 0.332, paired 6 seeds x 4 sizes); k=4 r 0.532 -> 0.279 (LA phase only) (Claude Code, completed 2026-11-22; started 2026-11-22, branch claude/gaudry-gain-forest-harvester) [pcc:unverified]
 - [x] WP0 symmetric cipher IR (sym_ir): types, eval, GF(2) matrices, primitive descriptions and bit-exact regression tests against symmetric/* and hash/* (Claude Code, started 2026-11-21, completed 2026-11-22 with WP1–WP5 via #1909, branch claude/sym-ir-wp0, plan docs/plans/2026-11-21-generic-symmetric-cryptanalysis.md in workspace PR #62, PR #1890) [pcc:unverified]
 
@@ -111,8 +115,6 @@ and construction gates. [pcc:unverified]
 - [x] Massively parallel `ic` relation collection: speculative multi-core decomposition with in-order commit (bit-identical `S`, relations and logarithm to the serial run), forkable oracles, `--threads`; strong-scaling curve and exact-dlog parity checks (Claude Code, completed 2026-11-20, branch claude/ic-parallel-relations, PR #1878; O(q^1/4) instance search 35-254x per phase-3 cell, --threads 3.22x subtract / 2.75x descent+f4 at 4 threads, counts identical; records 20261120T1852Z-ic-*, 20261120T1913Z-ic-threads-gate) [pcc:unverified]
 
 - [x] Representation technique (Delaplace–May 2019 / DFKM 2020) in `ic bench`: (a) `descent-algebraic` m = 4 balanced split with intermediates restricted to a subspace V' (sweep ℓ'), (b) generic filtered m-list join oracle `rep-join` (m = 2..9, filter density), (c) an F_{p^2} regime with the subfield abscissa base; each through the trunk lead-sweep protocol against the fixed baseline (Claude Code, completed 2026-11-20, branch claude/representation-join-ic-20261120, PR #1877; (b) both leads FAIL phase 1, (a) no cheaper relation at l'=4..13, (c) fp2-weil 7x-284x over table mitm but S/rho 13->61; results, report and bench records in crypto PR #4840, research/representation_join_ic_20261120) [pcc:unverified]
-
-- [ ] Complete or obstruct the P-256 full-bitangent Frobenius/Hilbert-90 descent, with all 28 lines, cocycle verification, and exact base-field round-trip checks (Codex, started 2026-11-20, branch codex/nist-333-transfer-evidence-20261120, PR #1876) [pcc:unverified]
 
 - [x] Integrate the NIST P-224/P-256 genus-3 (3,3,3)-isogeny reconstruction and the bounded genus-3 HECDLP cover-reduction evidence, preserving quartic/Kummer maps, empirical controls, and open transfer obligations (Codex, completed 2026-11-20, branch codex/nist-333-transfer-evidence-20261120, PR #1876) [pcc:unverified]
 

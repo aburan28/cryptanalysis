@@ -154,7 +154,30 @@ class FFE:
     def inverse(self):
         if not self:
             raise ZeroDivisionError
-        return self ** (self.ctx.order - 2)
+        degree, prime = self.ctx.degree, self.ctx.p
+        columns = []
+        for column in range(degree):
+            basis = self.ctx.e([int(index == column) for index in range(degree)])
+            columns.append((self * basis).coeffs)
+        augmented = [
+            [columns[column][row] for column in range(degree)] + [int(row == 0)]
+            for row in range(degree)
+        ]
+        for column in range(degree):
+            pivot = next(row for row in range(column, degree) if augmented[row][column] % prime)
+            augmented[column], augmented[pivot] = augmented[pivot], augmented[column]
+            inverse = pow(augmented[column][column] % prime, -1, prime)
+            augmented[column] = [(value * inverse) % prime for value in augmented[column]]
+            for row in range(degree):
+                if row == column:
+                    continue
+                scale = augmented[row][column] % prime
+                if scale:
+                    augmented[row] = [
+                        (left - scale * right) % prime
+                        for left, right in zip(augmented[row], augmented[column])
+                    ]
+        return self.ctx.e([augmented[row][-1] for row in range(degree)])
 
     def __truediv__(self, other):
         return self * self._coerce(other).inverse()

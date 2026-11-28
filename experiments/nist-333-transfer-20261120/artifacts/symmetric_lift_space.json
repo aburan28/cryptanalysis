@@ -1,0 +1,5187 @@
+{
+  "all_kernel_dimension_8": true,
+  "all_rank_112": true,
+  "curves": {
+    "P-224": {
+      "all_kernel_vectors_vanish_on_pairwise_diagonal": true,
+      "column_labels_zero_based_basis_indices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          1,
+          6
+        ],
+        [
+          0,
+          1,
+          7
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          2,
+          6
+        ],
+        [
+          0,
+          2,
+          7
+        ],
+        [
+          0,
+          3,
+          3
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          3,
+          6
+        ],
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          0,
+          5,
+          5
+        ],
+        [
+          0,
+          5,
+          6
+        ],
+        [
+          0,
+          5,
+          7
+        ],
+        [
+          0,
+          6,
+          6
+        ],
+        [
+          0,
+          6,
+          7
+        ],
+        [
+          0,
+          7,
+          7
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          1,
+          5
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          1,
+          1,
+          7
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          1,
+          2,
+          6
+        ],
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          3,
+          6
+        ],
+        [
+          1,
+          3,
+          7
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          1,
+          4,
+          7
+        ],
+        [
+          1,
+          5,
+          5
+        ],
+        [
+          1,
+          5,
+          6
+        ],
+        [
+          1,
+          5,
+          7
+        ],
+        [
+          1,
+          6,
+          6
+        ],
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          1,
+          7,
+          7
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          2,
+          2,
+          7
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          6
+        ],
+        [
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          4,
+          4
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          2,
+          4,
+          7
+        ],
+        [
+          2,
+          5,
+          5
+        ],
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          2,
+          5,
+          7
+        ],
+        [
+          2,
+          6,
+          6
+        ],
+        [
+          2,
+          6,
+          7
+        ],
+        [
+          2,
+          7,
+          7
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          4
+        ],
+        [
+          3,
+          3,
+          5
+        ],
+        [
+          3,
+          3,
+          6
+        ],
+        [
+          3,
+          3,
+          7
+        ],
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          6
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          3,
+          5,
+          5
+        ],
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          3,
+          6,
+          6
+        ],
+        [
+          3,
+          6,
+          7
+        ],
+        [
+          3,
+          7,
+          7
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          5
+        ],
+        [
+          4,
+          4,
+          6
+        ],
+        [
+          4,
+          4,
+          7
+        ],
+        [
+          4,
+          5,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          7
+        ],
+        [
+          4,
+          6,
+          6
+        ],
+        [
+          4,
+          6,
+          7
+        ],
+        [
+          4,
+          7,
+          7
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          6
+        ],
+        [
+          5,
+          5,
+          7
+        ],
+        [
+          5,
+          6,
+          6
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          7,
+          7
+        ],
+        [
+          6,
+          6,
+          6
+        ],
+        [
+          6,
+          6,
+          7
+        ],
+        [
+          6,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "coordinate_change": "(X,Y,Z)=(old_Y,old_Z,old_X); canonical bitangent Z=0",
+      "cubic_pole_cancellation": {
+        "pole_bound_at_infinity_1_infinity_2": [
+          6,
+          4
+        ],
+        "r2": "0x8085e9c7645a26cab10b6f2e4e6ab88ae905ed29efd27f57a1cdef5e",
+        "u_and_v_numerators_divisible_by": "(X-r2*Y)^2"
+      },
+      "curve": "P-224",
+      "diagonal_restriction_rank": 112,
+      "diagonal_restriction_rows": 220,
+      "field_prime": "0xffffffffffffffffffffffffffffffff000000000000000000000001",
+      "infinity_contacts_x_over_y": [
+        "0xd8608d0e6940cb75401d1e8b478f8e03dc850753b7c54a7fe01b6e96",
+        "0x8085e9c7645a26cab10b6f2e4e6ab88ae905ed29efd27f57a1cdef5e"
+      ],
+      "kernel_basis_sparse": [
+        [
+          {
+            "coefficient": "0xffffffffffffffffffffffffffffffff000000000000000000000000",
+            "column": 17
+          },
+          {
+            "coefficient": "0x1",
+            "column": 30
+          },
+          {
+            "coefficient": "0x1",
+            "column": 39
+          },
+          {
+            "coefficient": "0xfffffffffffffffffffffffffffffffeffffffffffffffffffffffff",
+            "column": 51
+          },
+          {
+            "coefficient": "0x1",
+            "column": 70
+          }
+        ],
+        [
+          {
+            "coefficient": "0x462311d3e41aaa844fc7715a0f30697814b440d789ef4ab2f2bf9664",
+            "column": 20
+          },
+          {
+            "coefficient": "0xb9dcee2c1be5557bb0388ea5f0cf9686eb4bbf287610b54d0d40699d",
+            "column": 31
+          },
+          {
+            "coefficient": "0xb9dcee2c1be5557bb0388ea5f0cf9686eb4bbf287610b54d0d40699d",
+            "column": 42
+          },
+          {
+            "coefficient": "0x462311d3e41aaa844fc7715a0f30697814b440d789ef4ab2f2bf9664",
+            "column": 46
+          },
+          {
+            "coefficient": "0x462311d3e41aaa844fc7715a0f30697814b440d789ef4ab2f2bf9664",
+            "column": 52
+          },
+          {
+            "coefficient": "0x4042f4e3b22d13655885b79727355c457482f694f7e93fabd0e6f7af",
+            "column": 55
+          },
+          {
+            "coefficient": "0xffffffffffffffffffffffffffffffff000000000000000000000000",
+            "column": 58
+          },
+          {
+            "coefficient": "0xb9dcee2c1be5557bb0388ea5f0cf9686eb4bbf287610b54d0d40699d",
+            "column": 65
+          },
+          {
+            "coefficient": "0xbfbd0b1c4dd2ec9aa77a4868d8caa3b98b7d096b0816c0542f190852",
+            "column": 71
+          },
+          {
+            "coefficient": "0x1",
+            "column": 72
+          }
+        ],
+        [
+          {
+            "coefficient": "0xa314c8221e630e8c3e6ba4929d112b4cfdc11a015b6133c1aed887db",
+            "column": 20
+          },
+          {
+            "coefficient": "0xb9dcee2c1be5557bb0388ea5f0cf9686eb4bbf287610b54d0d40699d",
+            "column": 28
+          },
+          {
+            "coefficient": "0x5ceb37dde19cf173c1945b6d62eed4b2023ee5fea49ecc3e51277826",
+            "column": 31
+          },
+          {
+            "coefficient": "0x462311d3e41aaa844fc7715a0f30697814b440d789ef4ab2f2bf9664",
+            "column": 32
+          },
+          {
+            "coefficient": "0x5ceb37dde19cf173c1945b6d62eed4b2023ee5fea49ecc3e51277826",
+            "column": 42
+          },
+          {
+            "coefficient": "0x462311d3e41aaa844fc7715a0f30697814b440d789ef4ab2f2bf9664",
+            "column": 45
+          },
+          {
+            "coefficient": "0xa314c8221e630e8c3e6ba4929d112b4cfdc11a015b6133c1aed887db",
+            "column": 46
+          },
+          {
+            "coefficient": "0xa314c8221e630e8c3e6ba4929d112b4cfdc11a015b6133c1aed887db",
+            "column": 52
+          },
+          {
+            "coefficient": "0xb9dcee2c1be5557bb0388ea5f0cf9686eb4bbf287610b54d0d40699d",
+            "column": 53
+          },
+          {
+            "coefficient": "0x4042f4e3b22d13655885b79727355c457482f694f7e93fabd0e6f7af",
+            "column": 54
+          },
+          {
+            "coefficient": "0xbfffffffffffffffffffffffffffffff400000000000000000000000",
+            "column": 55
+          },
+          {
+            "coefficient": "0xb9dcee2c1be5557bb0388ea5f0cf9686eb4bbf287610b54d0d40699d",
+            "column": 58
+          },
+          {
+            "coefficient": "0x5ceb37dde19cf173c1945b6d62eed4b2023ee5fea49ecc3e51277826",
+            "column": 65
+          },
+          {
+            "coefficient": "0x3fffffffffffffffffffffffffffffffc00000000000000000000000",
+            "column": 71
+          },
+          {
+            "coefficient": "0x462311d3e41aaa844fc7715a0f30697814b440d789ef4ab2f2bf9664",
+            "column": 88
+          },
+          {
+            "coefficient": "0xbfbd0b1c4dd2ec9aa77a4868d8caa3b98b7d096b0816c0542f190852",
+            "column": 91
+          },
+          {
+            "coefficient": "0x1",
+            "column": 94
+          }
+        ],
+        [
+          {
+            "coefficient": "0xfbe0fb6fd5219e0b20bdf24b4d3c3fb1d8061e96c13a5e5172cc5365",
+            "column": 2
+          },
+          {
+            "coefficient": "0x66d9e875e7bef53c08f343e9a5431f2cf606728b6000e77ee1e47727",
+            "column": 4
+          },
+          {
+            "coefficient": "0xe86e542c5434f6004ab899cacd027e15e9948da92821bad1a091e759",
+            "column": 5
+          },
+          {
+            "coefficient": "0x41f04902ade61f4df420db4b2c3c04d27f9e1693ec5a1ae8d33ac9c",
+            "column": 8
+          },
+          {
+            "coefficient": "0x65a9db68ec331dae8f7bd98d4d7d5a72feed3e754f8f2a3b8126723",
+            "column": 9
+          },
+          {
+            "coefficient": "0x1791abd3abcb09ffb547663532fd81e9166b7256d7de452e5f6e18a8",
+            "column": 10
+          },
+          {
+            "coefficient": "0x6f17df6dba1b05b19f9dd205e085e4be11157c9e51ff21f8d32ab87",
+            "column": 11
+          },
+          {
+            "coefficient": "0x3f495ca34df7c6e656a64ffd0b491bb5b318260ee329573b2fcb6223",
+            "column": 12
+          },
+          {
+            "coefficient": "0x3bb38e810ce4b33c70e4b3abc36520a19c273de36fcf1b4190ee8776",
+            "column": 15
+          },
+          {
+            "coefficient": "0x3a61c84fa4e5e7f64a1400772d016f01d03665521275b4b6864417d",
+            "column": 16
+          },
+          {
+            "coefficient": "0x853982c872fc490066da94011dba45f251743465bcfdd6b23b4ea708",
+            "column": 17
+          },
+          {
+            "coefficient": "0x4e10192322c251cdc8e8e112db7c1aa2c65ff52d77026f8aa0202554",
+            "column": 18
+          },
+          {
+            "coefficient": "0x3ca2ca14f2a203a075d19bc9b8c902120fab8f741aa0afe816fdb8a0",
+            "column": 19
+          },
+          {
+            "coefficient": "0xcfb756db0e9b4f1a581693e2e9bd122be4a944295335a6f4071c972b",
+            "column": 20
+          },
+          {
+            "coefficient": "0x9926178a18410ac3f70cbc165abce0d209f98d749fff18811e1b88da",
+            "column": 21
+          },
+          {
+            "coefficient": "0x22ecbc8158d32a3cbeeb9a91ca9e1d4e6ca346bd44660be2ebffd609",
+            "column": 22
+          },
+          {
+            "coefficient": "0x9f8b91c80940262972552867014338bb679ddc3215718ffdfe1b9e31",
+            "column": 23
+          },
+          {
+            "coefficient": "0xc476d9b22358e10f181768a396c5d00d62671e37b318e3705431885d",
+            "column": 26
+          },
+          {
+            "coefficient": "0xecb9b876554ed65ec10e5e6c86ec28039b4ed0e682d9c95598542f90",
+            "column": 27
+          },
+          {
+            "coefficient": "0x9e9fa1604b382985f7a4f454a381f8d327a9054bc00490a9b09cdaf9",
+            "column": 28
+          },
+          {
+            "coefficient": "0x7b4cb619b00e5bb535e8f1169c2df3d58cf506580602e271c8e13414",
+            "column": 29
+          },
+          {
+            "coefficient": "0xa422369e39ada0ecf65c672102726542c38624435d9fd249738218d0",
+            "column": 30
+          },
+          {
+            "coefficient": "0xa32e562594b72c4d9514762b63b2bc06e29ce47f39995cb89698795e",
+            "column": 31
+          },
+          {
+            "coefficient": "0x127239646f0b8965d7b6f9e074dd8cc11dccd76bc2b7134ee27d3433",
+            "column": 32
+          },
+          {
+            "coefficient": "0x49ed47d0567bf7de29136bb430b0409252d7e8a08d6334bada0bafd8",
+            "column": 33
+          },
+          {
+            "coefficient": "0x69325e16b5f325cc5c33cdeb0a7c11ae3454a7c78eb40b2f2e102280",
+            "column": 34
+          },
+          {
+            "coefficient": "0xce267a90899eef6768265df9ae841eae19091d9d1039edde12121fd9",
+            "column": 35
+          },
+          {
+            "coefficient": "0xf9a56249713cce25170842672b282a57d0112c18ab070d5c47ed98de",
+            "column": 36
+          },
+          {
+            "coefficient": "0xc44c717ef31b4cc38f1b4c543c9adf5d63d8c21c9030e4be6f11788b",
+            "column": 37
+          },
+          {
+            "coefficient": "0xbd1086d7b7b9da9a44b86ffb81e6cd592fe4739bfbaf4d7967d05c61",
+            "column": 38
+          },
+          {
+            "coefficient": "0xe8bd9da8c1dbb3c3fdcf6861ae3a82a156d1309e06a59ab4cd4c67e7",
+            "column": 39
+          },
+          {
+            "coefficient": "0x836fa8b3c9df508988c2f73a751b8c06fba2ad9c9f62206e97e460ea",
+            "column": 40
+          },
+          {
+            "coefficient": "0xc35d35eb0d5dfc5f8a2e64364736fdecf054708be55f5017e9024761",
+            "column": 41
+          },
+          {
+            "coefficient": "0x3048a924f164b0e5a7e96c1d1642edd31b56bbd6acca590bf8e368d6",
+            "column": 42
+          },
+          {
+            "coefficient": "0x2e803e29135e5da8ae5427b2af6859553dfd5d35e99b7006c7fb79c3",
+            "column": 44
+          },
+          {
+            "coefficient": "0xd129627bc03c52318ee39dd6db9410126da2b513d9028b580ee9646",
+            "column": 45
+          },
+          {
+            "coefficient": "0xc2d3b7f5faf73bb7132d7e16fdc77cc623c99723ea34d692c3825841",
+            "column": 46
+          },
+          {
+            "coefficient": "0x6c25705f53081043add928979e9f7eda5a502ebee539968a4be8a051",
+            "column": 47
+          },
+          {
+            "coefficient": "0x96cda1e94a0cda33a3cc3214f583ee50cbab5838714bf4d0d1efdd81",
+            "column": 48
+          },
+          {
+            "coefficient": "0x5982f0411b1e297b73b0fa78a0b468f7b750cc04056e7de274b1b649",
+            "column": 49
+          },
+          {
+            "coefficient": "0x4d3a5991bbd15d83cccfc401252176ef23a51cb04598acd642cf9c09",
+            "column": 50
+          },
+          {
+            "coefficient": "0xede6a8f0917a624ea4f99c7c3198d226943476b8debcbc4f83e2d844",
+            "column": 51
+          },
+          {
+            "coefficient": "0x5cd1a9da6b48d3b26aeb89d49c4d43f81d631b80c666a347696786a3",
+            "column": 52
+          },
+          {
+            "coefficient": "0xed8dc69b90f4769a2849061f8b22733de23328943d48ecb11d82cbce",
+            "column": 53
+          },
+          {
+            "coefficient": "0x2bc0983b63654889542df2e28b783a0f7b9f755deca9e4b9bd4ead4f",
+            "column": 54
+          },
+          {
+            "coefficient": "0x8f56165ad629952327d28ad068fed1f13ed34ae35ed6e7f3cccf2fa5",
+            "column": 55
+          },
+          {
+            "coefficient": "0x70be62e798b9e1fa156a72c1670004552e590100663aed9f4349a330",
+            "column": 56
+          },
+          {
+            "coefficient": "0x8a85c76d3218ef2e90b9246718576086ff913a2993ed192b6ca46f4",
+            "column": 57
+          },
+          {
+            "coefficient": "0xf2ed69d843fc3adce711c6229246befdd925d4aec26fd74a7f1169bb",
+            "column": 58
+          },
+          {
+            "coefficient": "0x9dd5a1afd8038354f8d1d8fa62d936a89679f1dddce71f2600d23ac1",
+            "column": 59
+          },
+          {
+            "coefficient": "0x9f3b71b100f7c2a3c133b6e781c38bd10cb4d2344cb41f1625787d18",
+            "column": 60
+          },
+          {
+            "coefficient": "0x49ed47d0567bf7de29136bb430b0409252d7e8a08d6334bada0bafd8",
+            "column": 64
+          },
+          {
+            "coefficient": "0x3d2c480a0508c448ecd281e902388338dc3668dc15cb296d3c7da7c0",
+            "column": 65
+          },
+          {
+            "coefficient": "0xfca38959f1dcd01113efa21fc947a629f764eed0f6b31f54f440f9c1",
+            "column": 66
+          },
+          {
+            "coefficient": "0x5b225e899a05d389b22880202fd180fe9eb7747cb77db684d04b6800",
+            "column": 67
+          },
+          {
+            "coefficient": "0x70a9e9a529d66adcd82d752f97012e0dc12cb51ca129180c3330d05c",
+            "column": 71
+          },
+          {
+            "coefficient": "0x707ffc68df6a9215505a6e56d554857cace99a56b9b2a552ee25d40",
+            "column": 73
+          },
+          {
+            "coefficient": "0x70be62e798b9e1fa156a72c1670004552e590100663aed9f4349a330",
+            "column": 74
+          },
+          {
+            "coefficient": "0xc22234ff8ac36421423f41786db899c4bc0cf3ed88d06045026dc9b5",
+            "column": 75
+          },
+          {
+            "coefficient": "0x3d70df5b51e7134c9d9a78e3c4568a0edf4d3fd28ecc7fbb25124d5f",
+            "column": 76
+          },
+          {
+            "coefficient": "0x940e74c7d6b44bffe7d6de87b52dc7d29d7b0d6a0554b5f514413c7",
+            "column": 79
+          },
+          {
+            "coefficient": "0xdd13437ea72cd5c34114656e3561e2b0935cb942bb99f41d140029f8",
+            "column": 85
+          },
+          {
+            "coefficient": "0x3b89264ddca71ef0e7e8975c693a2ff19d98e1c84ce71c8fabce77a4",
+            "column": 86
+          },
+          {
+            "coefficient": "0xc60bedf7eedfcc1d7221dd9253f2610b410c1269378d89d424dc3469",
+            "column": 87
+          },
+          {
+            "coefficient": "0x61605e9fb4c7d67a085b0bab5c7e072bd856fab43ffb6f564f632508",
+            "column": 88
+          },
+          {
+            "coefficient": "0x84b349e64ff1a44aca170ee963d20c29730af9a7f9fd1d8e371ecbed",
+            "column": 89
+          },
+          {
+            "coefficient": "0xd43f67c49c9ab776abd20d1d7487c5ef84608aa213561b4642b152b2",
+            "column": 91
+          },
+          {
+            "coefficient": "0x3d7ab55d10f91b9166bbdf139daaf36fa4bb2d34f0b079203bf54f70",
+            "column": 92
+          },
+          {
+            "coefficient": "0xe09b767287a8cdfc500996431aed3677d481d823a02e65d760442d74",
+            "column": 93
+          },
+          {
+            "coefficient": "0x60c48e4eff083d5c3ecc49187e3c742df34b2dcbb34be0e9da8782e9",
+            "column": 95
+          },
+          {
+            "coefficient": "0x462311d3e41aaa844fc7715a0f30697814b440d789ef4ab2f2bf9664",
+            "column": 96
+          },
+          {
+            "coefficient": "0x5389fb245180609e251dec97754c886ea5ea6a091926adce22c1d199",
+            "column": 100
+          },
+          {
+            "coefficient": "0x5e144e556594bac285340623692c325d3224c27df7247a16c401eb9",
+            "column": 101
+          },
+          {
+            "coefficient": "0x1",
+            "column": 104
+          }
+        ],
+        [
+          {
+            "coefficient": "0x5e46af4eaf2c27fed51d98d4cbf607a459adc95b5f7914b97db862a",
+            "column": 2
+          },
+          {
+            "coefficient": "0xca3d83b8d1fed8e6a2895d1f3aacad59ea63f3c9162c9c57564b41b0",
+            "column": 4
+          },
+          {
+            "coefficient": "0x9926178a18410ac3f70cbc165abce0d209f98d749fff18811e1b88da",
+            "column": 5
+          },
+          {
+            "coefficient": "0xfa1b950b150d3d8012ae2672b3409f84ba65236a4a086eb4682479d7",
+            "column": 8
+          },
+          {
+            "coefficient": "0xb02da8d72c820e466a566c00bd2db911d339f67c4735aa31340d2778",
+            "column": 9
+          },
+          {
+            "coefficient": "0x66d9e875e7bef53c08f343e9a5431f2cf606728b6000e77ee1e47727",
+            "column": 10
+          },
+          {
+            "coefficient": "0x1d348b383e7aab198dd5cbd8fc7eb16794f2a64369baa72cb1a497fd",
+            "column": 11
+          },
+          {
+            "coefficient": "0xf90e8209245e4fa4e60622dfa1f7a1b31eeea8361ae00de072cd547a",
+            "column": 12
+          },
+          {
+            "coefficient": "0x4ba00f8a44d7976a2b9509ecabda16550f7f574d7a66dc01b1fede71",
+            "column": 15
+          },
+          {
+            "coefficient": "0x181d1b8dfdaff675a36ab5e63faf31d0e61888f37aa39c0080791874",
+            "column": 16
+          },
+          {
+            "coefficient": "0xd34e96646ef45760f333f10049485dbb08e9472c11662b3590b3e703",
+            "column": 17
+          },
+          {
+            "coefficient": "0x47e1a0389f29a3176e968eda66bd03f50ea6b2c55dd76605cab2e9a",
+            "column": 18
+          },
+          {
+            "coefficient": "0x667f7c791c1465fed5ef82ef67a171cbfe666117370c732d29794b99",
+            "column": 19
+          },
+          {
+            "coefficient": "0xc1ecbcbac23f003816895e7699a53d4f8bf9dfcdae1a4f8707d7fe17",
+            "column": 20
+          },
+          {
+            "coefficient": "0x35c27c472e0127195d76a2e0c55352a5159c0c36e9d363a8a9b4be51",
+            "column": 21
+          },
+          {
+            "coefficient": "0x31a16156bba188c90388bad272ded3df610d66b76dcf0dd11bef3bef",
+            "column": 22
+          },
+          {
+            "coefficient": "0xdd13437ea72cd5c34114656e3561e2b0935cb942bb99f41d140029f8",
+            "column": 23
+          },
+          {
+            "coefficient": "0x6b9f445f2a2ab0ed9d1f57e55458cdf57420be57a35e6a2978170348",
+            "column": 26
+          },
+          {
+            "coefficient": "0xa61bb186d50c8bc415b080936b2306831d0b2fdb3823b7abe2e6107f",
+            "column": 27
+          },
+          {
+            "coefficient": "0x812fe6b3b6f7d687e9e141f351e81fddcd426248ac0c2c191b6e98f4",
+            "column": 28
+          },
+          {
+            "coefficient": "0x4fdcfd227486554235003917678f8db4a62d3d3c44bbc0b76d3ec2f4",
+            "column": 29
+          },
+          {
+            "coefficient": "0x8cf8f16d7569eb1d826ce85dea80ce1b7090b31c73b6e0320a2d62cc",
+            "column": 30
+          },
+          {
+            "coefficient": "0xb258f7b60b144f805564d99f0b8d1f83c9786c0544a50fe70fe4a38",
+            "column": 31
+          },
+          {
+            "coefficient": "0xd5a91f19d968302143b6d0cb6d6b57e45a2d0fd6e902b64cd68c337b",
+            "column": 32
+          },
+          {
+            "coefficient": "0x1c1fff1a37daa48554169b95b555215f2b3a6695ae6ca954bb89750",
+            "column": 33
+          },
+          {
+            "coefficient": "0x2b11b26e6b3be0db29bab9671172f3611b48039bb4d8ba1c633997fe",
+            "column": 34
+          },
+          {
+            "coefficient": "0x22a171db4c863bcba42e4919c615d821bfe44e8a64fb464adb291bd",
+            "column": 35
+          },
+          {
+            "coefficient": "0x4fd25728d37df1b995a993ff42d246ed2cc60983b8ca55cecbf2d889",
+            "column": 36
+          },
+          {
+            "coefficient": "0xb45ff075bb286895d46af6135425e9a9f080a8b2859923fe4e012190",
+            "column": 37
+          },
+          {
+            "coefficient": "0xeed46268ddf1b9e5768f273a1e592c79faf8ced66a7c561f0cb99314",
+            "column": 38
+          },
+          {
+            "coefficient": "0xf39e6d111795c79f1d1719cb4d460f53269b59872ac32b28549d4762",
+            "column": 39
+          },
+          {
+            "coefficient": "0x8d8ac58b4135690a246c9aaf8d9f672b06d02fcfe67f18389ab9c279",
+            "column": 40
+          },
+          {
+            "coefficient": "0x99808386e3eb9a012a107d10985e8e3301999ee8c8f38cd2d686b468",
+            "column": 41
+          },
+          {
+            "coefficient": "0x3e1343453dc0ffc7e976a189665ac2af7406203251e5b078f82801ea",
+            "column": 42
+          },
+          {
+            "coefficient": "0x6df7207134d7fcc464a9fc62cbf4c894a8456503c3a37167089b0eee",
+            "column": 44
+          },
+          {
+            "coefficient": "0xf025f5c72fd0107cd0b92659394c0ed592fab08926ee4059361e4b9a",
+            "column": 45
+          },
+          {
+            "coefficient": "0x492838fc9812cc5eea168433fe0bf43274e548a2ae20f5a25d76448a",
+            "column": 46
+          },
+          {
+            "coefficient": "0xfc7c001cb904ab6f557d2c8d49555bd31a98b32d4a326ad5688ed161",
+            "column": 47
+          },
+          {
+            "coefficient": "0xd4ee4d9194c41f24d6454698ee8d0c9de4b7fc644b2745e39cc66803",
+            "column": 48
+          },
+          {
+            "coefficient": "0x5b831491a587f233115ceb8ce1f6be6d7b0a079daab64b63a5b3e0c",
+            "column": 49
+          },
+          {
+            "coefficient": "0xc476d9b22358e10f181768a396c5d00d62671e37b318e3705431885d",
+            "column": 50
+          },
+          {
+            "coefficient": "0xac1a0b1d040bf5e26d480cd67ef0c4d35feaac30501fc97010816ed2",
+            "column": 51
+          },
+          {
+            "coefficient": "0xf4da70849f4ebb07faa9b2660f472e06c368793fabb5af018f01b5c9",
+            "column": 52
+          },
+          {
+            "coefficient": "0x2a56e0e62697cfdebc492f349294a81aa5d2f02916fd49b32973cc86",
+            "column": 53
+          },
+          {
+            "coefficient": "0x45cfb11b45b9f60b79a5898ba926f4b3e97e289ce26bbef26134b7",
+            "column": 54
+          },
+          {
+            "coefficient": "0xa8c89940abf5c0fc65aaf35216d47aa8c293e4fe7ba6db089798b824",
+            "column": 55
+          },
+          {
+            "coefficient": "0xd22c5cc041e3f100ea3ce5fd81efaaecbe069bd58bbe26fc62e55f6d",
+            "column": 56
+          },
+          {
+            "coefficient": "0x8fb244c6bc2b9901d7fb34de728964c315bf13ee2fe8cd144fdde947",
+            "column": 57
+          },
+          {
+            "coefficient": "0xfda0a38d02fef832f46d9a6c6b3f1296d054f76d911bfa6c9e1b467",
+            "column": 58
+          },
+          {
+            "coefficient": "0x425039d31f5ad12fff9f5b7a1ed4b71f0a75ec35a81552d7d45104f2",
+            "column": 59
+          },
+          {
+            "coefficient": "0xec04bfa743922bf43a8171cba7a2a69d6541ad2436f1f71a05c02dab",
+            "column": 60
+          },
+          {
+            "coefficient": "0x1c1fff1a37daa48554169b95b555215f2b3a6695ae6ca954bb89750",
+            "column": 64
+          },
+          {
+            "coefficient": "0xb6d7c70367ed33a115e97bcc01f40bcc8b1ab75d51df0a5da289bb77",
+            "column": 65
+          },
+          {
+            "coefficient": "0xd5df6830d25bf42bbabfff05b2e3efb9ae85155fc79439cf5dcdc998",
+            "column": 66
+          },
+          {
+            "coefficient": "0x504dd9eb560e7cc4d7068fa4b0e39e5fcfcc23f8fafca033f4245e1f",
+            "column": 67
+          },
+          {
+            "coefficient": "0x573766bf540a3f039a550cade92b85563d6c1b01845924f7686747dd",
+            "column": 71
+          },
+          {
+            "coefficient": "0x6d61ec418a96b20b295a14e13047aa8025bdefd15cee0cf4378a9cf0",
+            "column": 73
+          },
+          {
+            "coefficient": "0xd22c5cc041e3f100ea3ce5fd81efaaecbe069bd58bbe26fc62e55f6d",
+            "column": 74
+          },
+          {
+            "coefficient": "0xa05998be62f16d07cf1f11ed1c47c73b300574b4e0538369d9f5bf7",
+            "column": 75
+          },
+          {
+            "coefficient": "0xfbbb9600ea7937bd7b817d0f248ecc7407e61824ee5f3f75fb246c98",
+            "column": 76
+          },
+          {
+            "coefficient": "0x9786b74d7dde05bfaae801c661c8f4974235b132b40ab19c4c025d1a",
+            "column": 79
+          },
+          {
+            "coefficient": "0xce5e9ea9445e7736fc77452d8d212c1f9ef299489230f22ee410c412",
+            "column": 85
+          },
+          {
+            "coefficient": "0x9460bba0d5d54f1262e0a81aaba732098bdf41a85ca195d687e8fcb9",
+            "column": 86
+          },
+          {
+            "coefficient": "0x956d74c7079a932cd23816c8fe17296d808db1ed14c364e3c8e86726",
+            "column": 87
+          },
+          {
+            "coefficient": "0x7ed0194c49082978161ebe0cae17e02132bd9db753f3d3e6e491670d",
+            "column": 88
+          },
+          {
+            "coefficient": "0xb02302dd8b79aabdcaffc6e89870724a59d2c2c3bb443f4892c13d0d",
+            "column": 89
+          },
+          {
+            "coefficient": "0xffba304ee4ba4609f4865a767456d90a4c1681d7631d94410d9ecb4a",
+            "column": 91
+          },
+          {
+            "coefficient": "0x304dbb3943d466fe2804cb218d769b3c2a40ec11d01732ebb02216ba",
+            "column": 92
+          },
+          {
+            "coefficient": "0x23121ce484432f88c06c7bfcaee40fb5a3d2a15e6badc3a69e938b34",
+            "column": 93
+          },
+          {
+            "coefficient": "0xa041640084a32914650d70e876be2c51c426d48adcec9e4bdfbeff1e",
+            "column": 95
+          },
+          {
+            "coefficient": "0xbfffffffffffffffffffffffffffffff400000000000000000000001",
+            "column": 96
+          },
+          {
+            "coefficient": "0x11dbbb5bb820fcab48b5461a27c249ceef8b54251eb3df5ccb6f3e41",
+            "column": 100
+          },
+          {
+            "coefficient": "0x83927df8228b8d923865f64730e3a0756f538760ef1a34bf00de3701",
+            "column": 101
+          },
+          {
+            "coefficient": "0x1",
+            "column": 110
+          }
+        ],
+        [
+          {
+            "coefficient": "0x9d052396cd3f0ac402b4cff68ca2340638c250d8fa18943d1de0517f",
+            "column": 2
+          },
+          {
+            "coefficient": "0x649dd62bd1f5f3f8218ecf36bacb514d2dde4e20a7bb31dface18ba7",
+            "column": 4
+          },
+          {
+            "coefficient": "0xa23966f27186bd60f0a4daff4b8b94b545dfb100586b110128ca8156",
+            "column": 5
+          },
+          {
+            "coefficient": "0xd025257750952389ad5d35c454a056f16bd016c8847d3f99456f5511",
+            "column": 6
+          },
+          {
+            "coefficient": "0xdee4e18ade93e6d2c9396f87737f90cdffda49ff2684a34e52ad4746",
+            "column": 7
+          },
+          {
+            "coefficient": "0x62fadc6932c0f53bfd4b3009735dcbf8c73daf2705e76bc2e21fae82",
+            "column": 8
+          },
+          {
+            "coefficient": "0x492b5c73e863558429ddd78675b8debe9d3bb4d68f930d7317585bd2",
+            "column": 9
+          },
+          {
+            "coefficient": "0x5dc6990d8e79429f0f5b2500b4746b49ba204effa794eefed7357eab",
+            "column": 10
+          },
+          {
+            "coefficient": "0x5c564cb4e4430da792d66fad064d206d8625d2e5db690cc6695cf868",
+            "column": 11
+          },
+          {
+            "coefficient": "0x9452dffe4041abbb79bca8c7b30653df8ef6a4c37c4a2d29bab523ef",
+            "column": 12
+          },
+          {
+            "coefficient": "0xd209fcc903de40139e0cd6f535d142fd16e2148371a48fb9536b9efb",
+            "column": 13
+          },
+          {
+            "coefficient": "0x5837fff16e9733795e15c6c8c4d3836f06e18f708900425ef2e35a16",
+            "column": 14
+          },
+          {
+            "coefficient": "0xa17e8870c93ff97f2b908af92a349532e0e33578606626792f94713e",
+            "column": 15
+          },
+          {
+            "coefficient": "0x967961364cbfbc9e125e7f421927a51550c55b647dc76e37aef91976",
+            "column": 16
+          },
+          {
+            "coefficient": "0x4eae509d69c4266797ae631bc48b13577a0d5121f8b120b20aebafc1",
+            "column": 17
+          },
+          {
+            "coefficient": "0x4043c345bdf59f4ea29eaf75f80d2885bf9ff6d43cf0239fd3803a74",
+            "column": 18
+          },
+          {
+            "coefficient": "0xecfad6ec138f08690313c469085d226b87ecd4aa8cc310b64de07ccd",
+            "column": 19
+          },
+          {
+            "coefficient": "0xcef3ad5356361d1999b8f253a7081eba9fa520e8ab2901cb1cbbf6ae",
+            "column": 20
+          },
+          {
+            "coefficient": "0x9b6229d42e0a0c07de7130c94534aeb1d221b1df5844ce20531e745a",
+            "column": 21
+          },
+          {
+            "coefficient": "0x8b25ecd12d07972fbe233e266187f05972cd145279acb305a07cf8e0",
+            "column": 22
+          },
+          {
+            "coefficient": "0x1292d37bdf81d0d46d8038c370f64f5b62bcc6d3bd12a67785ded18d",
+            "column": 23
+          },
+          {
+            "coefficient": "0xe397f8554d9bc20660d3fc90b4ebc8013105355bd0ce460e33882688",
+            "column": 24
+          },
+          {
+            "coefficient": "0x38029cfa0609af5b7e007f022ad65f12db600fe87c74c17a71d9c5da",
+            "column": 25
+          },
+          {
+            "coefficient": "0x5353762afee095be5fbff28f4e3189452ba389f019840ab26ea2a4bb",
+            "column": 26
+          },
+          {
+            "coefficient": "0xdb3c3d1f557ae2c2cafb425cf937114ae95720925070124480959898",
+            "column": 27
+          },
+          {
+            "coefficient": "0xaaaa1624229bf5e39cba05c61896b4acf699579966461a881b4f665e",
+            "column": 28
+          },
+          {
+            "coefficient": "0x2592fb924f49172b4b280f2e58c2528c8e15acde1941516f3da571d0",
+            "column": 29
+          },
+          {
+            "coefficient": "0xa123e296876cd9569580b2ac4dbf6de2ee0cd8592e57bbbc4e5b52b",
+            "column": 30
+          },
+          {
+            "coefficient": "0x19ba37981e2f15bcf15fc9a5694dbc6e2dfa94e5a2f265edd49c0598",
+            "column": 31
+          },
+          {
+            "coefficient": "0x7e00980d3fec2fc14fb6342edf95c6c0b8be800c0c0ba92038aa9f30",
+            "column": 32
+          },
+          {
+            "coefficient": "0xf3e788f022d47e18d7c3633adb6d511133f3bfb209b023c31698a46a",
+            "column": 33
+          },
+          {
+            "coefficient": "0xcbf1ea4f37d1cfd913fe54a74bb898e6177dc6c4eb80ce6d6939fb9c",
+            "column": 34
+          },
+          {
+            "coefficient": "0xa224f24a8402e93d0112e18496bc7190593c19e86d8d8631cbcb8531",
+            "column": 35
+          },
+          {
+            "coefficient": "0xe6af7e14c70786f228c4f2b535a6ca4df6f43460ebefb2f3a3384f1f",
+            "column": 36
+          },
+          {
+            "coefficient": "0x8c777ac632e1c66d36629e119ffa27ce083ab6042df549cd7cffefc9",
+            "column": 37
+          },
+          {
+            "coefficient": "0x45899bfd29485cbc96d604ae0078dd83d5961b86966bafffe4197cb7",
+            "column": 38
+          },
+          {
+            "coefficient": "0xb6e9ec38d02e739e27c71749d2722986958c1c1be978e2f77ff0171d",
+            "column": 39
+          },
+          {
+            "coefficient": "0xa2777e71919ff8d0aaf1ecc679cb8537fcda8c2aca6e46fd3178b46c",
+            "column": 40
+          },
+          {
+            "coefficient": "0x59d77277265e2600582dc6abefe71230c348f2a0b38316fe020b263e",
+            "column": 41
+          },
+          {
+            "coefficient": "0x6939ffc0af273220e17ddefe02ac885cd23319f1e81451d1b7e5a865",
+            "column": 42
+          },
+          {
+            "coefficient": "0xb92db69cc612d196a4be74eb07bbcb61b4ca38b4bfb9d84bb0145cf7",
+            "column": 43
+          },
+          {
+            "coefficient": "0x518fe3e2111ad48c607c0235b21e617bacb80c818de6984e70da2838",
+            "column": 44
+          },
+          {
+            "coefficient": "0xe215de4f9bcea943dc9f508062fd2d7d947e6c895a489b3f66b11ab4",
+            "column": 45
+          },
+          {
+            "coefficient": "0x1d8b2733117189bdff3f71b5d5632ae9d81f531746d26b15c89b2b3f",
+            "column": 46
+          },
+          {
+            "coefficient": "0x565d27186f03f6c38ab80cb5a04f6ef5674272b888bde49e7e9f4643",
+            "column": 47
+          },
+          {
+            "coefficient": "0x51845aaddd31ac16e84d3062e76c0125ce93d3af64a909ff29536252",
+            "column": 48
+          },
+          {
+            "coefficient": "0x90463cdd2db06f767dc251818e5abd1149edcc7625d98bba0a681d26",
+            "column": 49
+          },
+          {
+            "coefficient": "0x89fb255352b0223e988188cc9e98aa5bb66085c5b7c414ec8bfe348f",
+            "column": 50
+          },
+          {
+            "coefficient": "0x32a039404004cd38c4e063e04928882c399b5f75645e5980c374103",
+            "column": 51
+          },
+          {
+            "coefficient": "0x72ca309455dc402c80646ad177772886a1db447dea5f7f976a5de282",
+            "column": 52
+          },
+          {
+            "coefficient": "0xf20003e4669df872ed128fc083dfa05d23cebe2a7aa8d9abd079b087",
+            "column": 53
+          },
+          {
+            "coefficient": "0xd4514f303cd72e9da1af617ce8465ee5f788fb8dfee4c1c11c5b4288",
+            "column": 54
+          },
+          {
+            "coefficient": "0xcc4213b6d91718ca85faeed02f4c5e4a471a4d29b411cbb8fa231736",
+            "column": 55
+          },
+          {
+            "coefficient": "0x77f33c08b6562b565d40cb2ad7134806ef2e3391f2eb132a79a98d3d",
+            "column": 56
+          },
+          {
+            "coefficient": "0xe8dfa6340cd699d6096bc12f5e6648d912b49c852ac6f7c1de416e5b",
+            "column": 57
+          },
+          {
+            "coefficient": "0xf502ea3644df407abcaa43dc3551608cb7fda53d82d179db7e452f82",
+            "column": 58
+          },
+          {
+            "coefficient": "0xbc8d63e925aeeeb8158bb091eb8cb24800d7b0175b6e42f4698303a",
+            "column": 59
+          },
+          {
+            "coefficient": "0xc9cb756efdc7f020b005c9aff3b63fe4b1efda9a99337c99a769aba2",
+            "column": 60
+          },
+          {
+            "coefficient": "0x90377c9ccc23e7e0458bc292d357358e0a3ca1f9ec1a4370aa71c767",
+            "column": 61
+          },
+          {
+            "coefficient": "0xf971ce69af0ab695d186820aea30821be4946c79d2af381fdd692163",
+            "column": 62
+          },
+          {
+            "coefficient": "0xe14c26bf0c459d7967e5ba62b573ec0c06c6629442c0874b6406635b",
+            "column": 63
+          },
+          {
+            "coefficient": "0xb5bb4ff76e278b239d84900f84433ff764c9cd956d91f79e6ac81555",
+            "column": 64
+          },
+          {
+            "coefficient": "0x25708b99c87f58da861961ad9bc31c6d60b587ab1d91824795a6a167",
+            "column": 65
+          },
+          {
+            "coefficient": "0x5938237c7165af4bbfc48e6651bf3b8b4e523790e0329494c01c8bc9",
+            "column": 66
+          },
+          {
+            "coefficient": "0x6b1d8a3ba296eeb8baa393be2e7132dba28f54b4ae8c551faacb5273",
+            "column": 67
+          },
+          {
+            "coefficient": "0x6fc8836333dc181fba743d6d2ca8ca70f5c35e0613e5bc8f558e389a",
+            "column": 68
+          },
+          {
+            "coefficient": "0x2caafed7ffda6b2e41dd144ee2543ccd25d88fba633fb0e4337ddc85",
+            "column": 69
+          },
+          {
+            "coefficient": "0xe6657cca50f89769a5af95c641dcfc671aafe817b7d0ae9a95106064",
+            "column": 71
+          },
+          {
+            "coefficient": "0xacd6abd54caeea97626cba6b89d8d18ca195b53a32a797588b69d7eb",
+            "column": 73
+          },
+          {
+            "coefficient": "0x18c2614f3bfb488e70016266ef3322cb856478fe0f7816cf447f44d1",
+            "column": 74
+          },
+          {
+            "coefficient": "0xf8485d2874368076d3c4adef3d7750bffedb8839aeed7262dde875f3",
+            "column": 75
+          },
+          {
+            "coefficient": "0x54b8eafc91909036c75f464091af45373615df8ad66032ee29df0f03",
+            "column": 76
+          },
+          {
+            "coefficient": "0xef2620ceadd9f16ebb53c558cae26464b1961ae7d201991d7a0306d",
+            "column": 77
+          },
+          {
+            "coefficient": "0xd7bbbc3dd46cad014a0eb0f86117cf5ffe8725a10a15ed19db549656",
+            "column": 78
+          },
+          {
+            "coefficient": "0x4ecd7139bad031fdff4bc5ec4b17f3107455fe4c9914788fdeb17a00",
+            "column": 79
+          },
+          {
+            "coefficient": "0x5cdcf6a56adb1eacba512e5a382d2df79d58d71ad66cb567548f9cad",
+            "column": 80
+          },
+          {
+            "coefficient": "0x706742b65a8846acdebcd338531000a5a0891f365306133cb0919c71",
+            "column": 81
+          },
+          {
+            "coefficient": "0x8fe92687eab1b48d2a1207f7f863fcdb9faf7732a993b8e64106272a",
+            "column": 85
+          },
+          {
+            "coefficient": "0x7f4f32257f3bd16ce5438b5c612f17b54b500d5118c777d80b5a2f07",
+            "column": 86
+          },
+          {
+            "coefficient": "0x609c665b2d2033ebdc3cac6a102f00a6a15d5ae17b07973bc96222f5",
+            "column": 87
+          },
+          {
+            "coefficient": "0x53ae635c19be6ad63b2826d87979e6ff36e05ba9eee8dcfccb269d6e",
+            "column": 88
+          },
+          {
+            "coefficient": "0x47911d60787f2e0f8dcd45b619ea7fcbab9a18d1c2309177fbeaf2d4",
+            "column": 89
+          },
+          {
+            "coefficient": "0xc4693803b42b12b886c6d46f545ece8999726388b9827e4abf2d4cb6",
+            "column": 90
+          },
+          {
+            "coefficient": "0xda8be99beec138c1acdd1e5729e0fb4d8e2914ed490dcd82ee4ff5a8",
+            "column": 91
+          },
+          {
+            "coefficient": "0x23671a8a1b876d696e019a5e67809310b0277f0d11c9ca4f8f8c66ff",
+            "column": 92
+          },
+          {
+            "coefficient": "0xfa0f0447e9a4072e85cbbde75980d9fc7e9acae16002dd93122918f5",
+            "column": 93
+          },
+          {
+            "coefficient": "0xfb20f1156776dc26a8493b72a3348cee9ad3f0ddc0b5221ee23fbb01",
+            "column": 95
+          },
+          {
+            "coefficient": "0x659bd741561eb8f6224db378e4d758cca9919d813b698742a1335b5c",
+            "column": 96
+          },
+          {
+            "coefficient": "0x261ccd41aee521c413639659cc84beea0a6cfc3435eee90410e6fde7",
+            "column": 97
+          },
+          {
+            "coefficient": "0x32ff90347313819fae8847fdbdf7d8bfae15e45ed88721d3789e6325",
+            "column": 98
+          },
+          {
+            "coefficient": "0x2d8c2773c560b42ea23a7e1d9e59d7e09570bb2274493dfe6fa8436",
+            "column": 99
+          },
+          {
+            "coefficient": "0x96fe5a885969b65553941a867ddb438fbd369fe9cc049c4144f9cfb",
+            "column": 100
+          },
+          {
+            "coefficient": "0x31e05e6daa7f7ce9e935af47f372c28203289afb97941af878b40b84",
+            "column": 101
+          },
+          {
+            "coefficient": "0x408b38071926421730970e5368a29a9be7dc7965f4c7eda962ce2b",
+            "column": 102
+          },
+          {
+            "coefficient": "0x8be54795292da8aef154aab553b73fd8e689cbd1b8caa148eee8f8",
+            "column": 103
+          },
+          {
+            "coefficient": "0x5f1796f8e872621091005e9640f466f7515107a9ff4f750fdbd92555",
+            "column": 105
+          },
+          {
+            "coefficient": "0x35b3d437e3691137a236fd7397c5d99aa5c2eecfaedcffddff239bef",
+            "column": 106
+          },
+          {
+            "coefficient": "0x1",
+            "column": 111
+          }
+        ],
+        [
+          {
+            "coefficient": "0xff2dea598cc88fb60b6659e53dd02249090e455b8751f2e87ac112c2",
+            "column": 2
+          },
+          {
+            "coefficient": "0xbd04c97a01e69d04df09d36619349ae162929646ddfc0dabccdf3eba",
+            "column": 4
+          },
+          {
+            "coefficient": "0xd2f1b49c08e9d32f90fb2cbdfab8aa416993e760d8226f95e42704de",
+            "column": 5
+          },
+          {
+            "coefficient": "0x4fb3d40829ac3cb6b2c5236a4594c6e4ed9e63674cb3e7bbd966fd71",
+            "column": 6
+          },
+          {
+            "coefficient": "0x2fdada88af6adc7652a2ca3bab5fa90d942fe9377b82c066ba90aaf0",
+            "column": 7
+          },
+          {
+            "coefficient": "0xd215a673377049f499a61ac22fddb5f6f1baa478ae0d17853eed3f",
+            "column": 8
+          },
+          {
+            "coefficient": "0x93a9d3c8bb51947684fcf0c5a2501296f8eb5b339c59027451d98cd2",
+            "column": 9
+          },
+          {
+            "coefficient": "0x2d0e4b63f7162cd06f04d342054755bd966c189f27dd906a1bd8fb23",
+            "column": 10
+          },
+          {
+            "coefficient": "0xaa5f64a40bac6a35416121d3b3f5597c05ba88b91c501a655d08c6b1",
+            "column": 11
+          },
+          {
+            "coefficient": "0x58b98a5865e6b6cf91195736e5d5f2bacbc3278ff4a96873dbe443b7",
+            "column": 12
+          },
+          {
+            "coefficient": "0x978c621f7319a9366b56ba4bf95f29ef102be15d090dd8afba7a5c20",
+            "column": 13
+          },
+          {
+            "coefficient": "0x2df60336fc21bfec61f3290aca2ebd01e91deb7c8e5b7046ac946106",
+            "column": 14
+          },
+          {
+            "coefficient": "0xf66581bcae3a1cd0269d1c05560c1a4f025d1ad1625ac43b8397072f",
+            "column": 15
+          },
+          {
+            "coefficient": "0x3e4daa51897209f037ac7605bcce6580a7160f98e474db52a6cdd6e5",
+            "column": 16
+          },
+          {
+            "coefficient": "0x8ff672d2b4b272e16c217a63c252e79ec7c7ed5091b47249d0cdb75b",
+            "column": 17
+          },
+          {
+            "coefficient": "0xdf369424dedc8fe38341ee87da7e900ee038049b6733330cd87f8624",
+            "column": 18
+          },
+          {
+            "coefficient": "0x80954ce9a7c054cf6cbed3e871650c470b4bd0fbd172a70b8feef6da",
+            "column": 19
+          },
+          {
+            "coefficient": "0xf6c47fd91b31d78752334248fdaa06fba38c755df40e7ff94e3fb104",
+            "column": 20
+          },
+          {
+            "coefficient": "0x42fb3685fe1962fb20f62c99e6cb651d9d6d69b92203f2543320c147",
+            "column": 21
+          },
+          {
+            "coefficient": "0xa9e4f730022c0705bd218c6af7481e6f2ed650f4099b570b8d04a05",
+            "column": 22
+          },
+          {
+            "coefficient": "0xd2c024ae9bf36d3ceac153650a66604af3fdb13cf2a97b95a4cefeac",
+            "column": 23
+          },
+          {
+            "coefficient": "0xe2bae05412bf6977bfd6b06b440692f0a8b333c90130562c567f7089",
+            "column": 24
+          },
+          {
+            "coefficient": "0x1c6807aab2643df99f2c036f4b1437fdcefacaa42f31b9f1cc77d979",
+            "column": 25
+          },
+          {
+            "coefficient": "0xc0e9f674b2454a1e2dd334707f0f0349ff7984cb685a87065559b411",
+            "column": 26
+          },
+          {
+            "coefficient": "0x3980a637ea4ed049d3397303b61d4c12b33d38674e1a7695723dc415",
+            "column": 27
+          },
+          {
+            "coefficient": "0x9891b54d01c2c7eaed8db5b913e5b9281922dde02320f8ce5a6a02a7",
+            "column": 28
+          },
+          {
+            "coefficient": "0x2f25520e479c1fcfb421408e9adbeff622aee46364b3e28cfa7fe432",
+            "column": 29
+          },
+          {
+            "coefficient": "0x2da72aacd896f889e121ad633c16e04647b948cb3ad5466155b044ce",
+            "column": 30
+          },
+          {
+            "coefficient": "0x715fdbcd74dcd9fc44fd83adf329154009ab2dc4094eaf173f97d7e8",
+            "column": 31
+          },
+          {
+            "coefficient": "0x13b59babea7407e923bb65d1ad3737eaa152e2dbc885b7d3d14293fe",
+            "column": 32
+          },
+          {
+            "coefficient": "0x2ee3eab82fb757ea2936c02408a21bdc94a9411f42c5393da301bb4b",
+            "column": 33
+          },
+          {
+            "coefficient": "0x48d68048c6e7582e0f65f1f2c35b09ab9e3dd3e6d04629bc2ab4f32a",
+            "column": 34
+          },
+          {
+            "coefficient": "0xd8c4f7b3b7c74a50e98652d64e6c460e75870eaf0703991a94f82a53",
+            "column": 35
+          },
+          {
+            "coefficient": "0x1ca2582f1b022ed2c83debd0181b26831976416516f315cfd4bf75be",
+            "column": 36
+          },
+          {
+            "coefficient": "0x720e1c23deac39f96e0c29aeb094bbbfed7703d194976314c1ee9cb3",
+            "column": 37
+          },
+          {
+            "coefficient": "0xc7c10ce049ac0c10287e82516650e0ff9cd7113b8dac9fa46f81d7cf",
+            "column": 38
+          },
+          {
+            "coefficient": "0xb30af14085a31098e52402eac2aa0caff1696c8c9184ca81fb8faf3f",
+            "column": 39
+          },
+          {
+            "coefficient": "0x2964b468a6616f3d2507f5521610b9106cabe743179bd6d66f9bc385",
+            "column": 40
+          },
+          {
+            "coefficient": "0x6716bb99b9997db1c4c9b3463e5f0af30d3ddb9b18b4843188cc7ae9",
+            "column": 41
+          },
+          {
+            "coefficient": "0xc26936c3aae0fa0f528b32a20a11c465113dc356cbab585261d4abf4",
+            "column": 42
+          },
+          {
+            "coefficient": "0x1853f77c9ea62d7ece7778d1503be8c4e776536915d8d4c2e7448e3e",
+            "column": 43
+          },
+          {
+            "coefficient": "0xc709ff0287f48c5502cec017cc632dd3cda301847dada52dda96a7f6",
+            "column": 44
+          },
+          {
+            "coefficient": "0x11f47b745d62b1338ced285b7ab7ffbe6609deccab0d3dcbad6c5fce",
+            "column": 45
+          },
+          {
+            "coefficient": "0x4b0b30e03ae80207951a3adacb0e118601f693ba94d0990f284672fd",
+            "column": 46
+          },
+          {
+            "coefficient": "0x140290339578a73b47198994540cbf3c1fd6fd4d1be66185732cdf6f",
+            "column": 47
+          },
+          {
+            "coefficient": "0x78fd46be846bb4dcb65b3ae1e57ae539929839fc939baa1f297a7dc2",
+            "column": 48
+          },
+          {
+            "coefficient": "0xa3fb952279cc41bb0aa41b3fce24b568066d7c0aca81c6b6ab7af360",
+            "column": 49
+          },
+          {
+            "coefficient": "0xb9cc085a011b829fa4a8a98e576ce548d7d0b8be1755eb2a14b8d236",
+            "column": 50
+          },
+          {
+            "coefficient": "0xd668d344a52f396cd59570f0fab1de8570a4394ea56d23ce134704b1",
+            "column": 51
+          },
+          {
+            "coefficient": "0xa57e2175de676e07ed269bc234bc6768d490b83765a4b8ed6ed8457e",
+            "column": 52
+          },
+          {
+            "coefficient": "0x5fc5fc27a180a22d6a8065b77203e31f8ed743c0aa2862a6efc383e9",
+            "column": 53
+          },
+          {
+            "coefficient": "0x24bfb96eca2f0fdc519d491789f9978ba102f61f2a99d5d10316b53f",
+            "column": 54
+          },
+          {
+            "coefficient": "0x96d39eee15e9f0ff66feb430f68696f003be108e45ef3091ccd2bfc",
+            "column": 55
+          },
+          {
+            "coefficient": "0xcfb2a18e6b989eb46f0810fb49469be0bf74d9e2292ebb117246572b",
+            "column": 56
+          },
+          {
+            "coefficient": "0x7fbf880957dd695851d8fe565d1aa7efef12ae0ca55f14cbb6bc8db5",
+            "column": 57
+          },
+          {
+            "coefficient": "0xaef95498f669d56a6d1195cbc519fd062633911cb6efb7a87515f413",
+            "column": 58
+          },
+          {
+            "coefficient": "0x2e8c7b42f17ba35ba9b9f7a4000c495206dd828dcca4737d96de297d",
+            "column": 59
+          },
+          {
+            "coefficient": "0x1fbbeb711ca0b0cd8a302bb1dee3a6ca5775e465ca3356cee04382ae",
+            "column": 60
+          },
+          {
+            "coefficient": "0x7c2dfea732a9833ec5fe55f666628e4bf1895fb6bd67b7141beb00b4",
+            "column": 61
+          },
+          {
+            "coefficient": "0x8e56ad6616ee75b49f9b49c49e45c9603a2922f9d2b3bc1a9b525104",
+            "column": 62
+          },
+          {
+            "coefficient": "0x2caafed7ffda6b2e41dd144ee2543ccd25d88fba633fb0e4337ddc85",
+            "column": 63
+          },
+          {
+            "coefficient": "0xbd1985143ad000da8fafb647a35124e64b7fc193a154653ce9d16547",
+            "column": 64
+          },
+          {
+            "coefficient": "0x3ccb9e63f64f99664257993c98e09842246ac289f3ef4d3d7c99be2b",
+            "column": 65
+          },
+          {
+            "coefficient": "0x9dc5085cdd72957802d2371c301ffd01e315e8eb39f134425188680",
+            "column": 66
+          },
+          {
+            "coefficient": "0x693948b29594d17b12dda9d9c98e7b44291ff9f7634083e410520622",
+            "column": 67
+          },
+          {
+            "coefficient": "0x83d20158cd567cc13a01aa09999d71b30e76a049429848ebe414ff4d",
+            "column": 68
+          },
+          {
+            "coefficient": "0xe171d5fd1ceda26b1ad8f3a88e63010fbb9a3b0c41320074ba3be797",
+            "column": 69
+          },
+          {
+            "coefficient": "0x5c16adf3af9f4b86baaaa723febce87451a7771713a891b25e0d95b9",
+            "column": 71
+          },
+          {
+            "coefficient": "0x60e17abb90dd09a7ddf81682da6915a1eed2a4c8f5c028824eeee27c",
+            "column": 73
+          },
+          {
+            "coefficient": "0x739bc98cd4450e5585098785e789424fea0126fdf862841c78c1ab5a",
+            "column": 74
+          },
+          {
+            "coefficient": "0xbb1ec8c5637c7f2b7c0343b7c449c5189de3e93b1ec70925df7a9bdb",
+            "column": 75
+          },
+          {
+            "coefficient": "0xafb34dade31e68f99e6042644f2b500ac05926d15e595d47c187bac0",
+            "column": 76
+          },
+          {
+            "coefficient": "0x56e96ed7375a9dcb1ee7a4f22ec954334dcd307cbdb5789089a26786",
+            "column": 77
+          },
+          {
+            "coefficient": "0xcd006fcb8cec7e605177b8024208273f51ea1ba12778de2c87619cdc",
+            "column": 78
+          },
+          {
+            "coefficient": "0x70411275f71c84e805864eee22b2f5ad7c77720c5f9aa003ee52e09b",
+            "column": 79
+          },
+          {
+            "coefficient": "0x513a596050c9ba8ad54d3115bb0bcb81b15d99125517bd040fca2030",
+            "column": 80
+          },
+          {
+            "coefficient": "0xb74d5e720d5c04c80fcfd908da7b36883ccdbf3da40f8196cbc5e7d6",
+            "column": 81
+          },
+          {
+            "coefficient": "0x6ad7eed4079817d4d191fd7cde0b2aad6b27c2180b223ab3e49ee39c",
+            "column": 85
+          },
+          {
+            "coefficient": "0x70d26de504573364316f1a438931b0d069f96b7d0d524193a9bdcff4",
+            "column": 86
+          },
+          {
+            "coefficient": "0x968695db3c5e2f40636cdefb527f296839d56b9e2e63ca7c9c8bea93",
+            "column": 87
+          },
+          {
+            "coefficient": "0xc8f9076660ee10bce23e785ff4844fd37a998231b51f9c3af64eb8ec",
+            "column": 88
+          },
+          {
+            "coefficient": "0xd28234717c097f7673fc92d2d313745bafd76859461d25ee1f0a1804",
+            "column": 89
+          },
+          {
+            "coefficient": "0xdcb9db98a6a1df5be4365f7e3770657a4ff49340bb8d52261cfac71b",
+            "column": 90
+          },
+          {
+            "coefficient": "0xd731ba452fc354303925625a8e22d11b9ef6a0531657d9dab4bf80c4",
+            "column": 91
+          },
+          {
+            "coefficient": "0xb9882bc53f510950c8a01fa5888f9b6f946e9e94192624448ca4c6d9",
+            "column": 92
+          },
+          {
+            "coefficient": "0xe874b5abb96cce7d5ea111c70939d40bfd5ba3ea8be9afa143e0c632",
+            "column": 93
+          },
+          {
+            "coefficient": "0x9bc15416ec072d0049694c0a4edc284f32af5218d0759a30bcc0aaf7",
+            "column": 95
+          },
+          {
+            "coefficient": "0x80117493e46dde06c88d3e666685638ba7ec5d941323d709e6f271db",
+            "column": 96
+          },
+          {
+            "coefficient": "0x6fc8836333dc181fba743d6d2ca8ca70f5c35e0613e5bc8f558e389a",
+            "column": 97
+          },
+          {
+            "coefficient": "0x68e319650f5496a2e797df515cf7de31b6b93862d50c7e02296de9e",
+            "column": 98
+          },
+          {
+            "coefficient": "0x1eb3d940f3ba6286981a459d4a8c13f2f9399d6bbd3f78b49bf99ca6",
+            "column": 99
+          },
+          {
+            "coefficient": "0x4437bc29a8a8f7876133554442b4e1b69a9c9183faae6c9dd28a997f",
+            "column": 100
+          },
+          {
+            "coefficient": "0x4769cb856e160ea3d5e24bafdb4aa85a90e2dbdae2206741448ff36a",
+            "column": 101
+          },
+          {
+            "coefficient": "0x8e5c49f1d1bdbbf3d24e8a65bd5e4898c2741d3840f0015f0d1d466a",
+            "column": 102
+          },
+          {
+            "coefficient": "0x357348ffdc4feaf58b066665445d370009db125648e837f055c0cdc4",
+            "column": 103
+          },
+          {
+            "coefficient": "0x6b8b8f221d41d6ca5e70211f7ba64cdffc7a5e195192e481ae7030d6",
+            "column": 105
+          },
+          {
+            "coefficient": "0xd20a374f5bc0967b75c76134ad4c9463ebd90e3cbb8cc55a0d5f8dea",
+            "column": 106
+          },
+          {
+            "coefficient": "0x1",
+            "column": 112
+          }
+        ],
+        [
+          {
+            "coefficient": "0x8f39a1886044fe474b8cc9213febff2d0682405c0c18ad0d78c8fbea",
+            "column": 0
+          },
+          {
+            "coefficient": "0x2f8f0b79d28074a94f294aae60e22be37efea4abaadbe832183f1b3a",
+            "column": 1
+          },
+          {
+            "coefficient": "0x726815fd6d29175c2d991183c39be8326afef70e324b6985f80f0b30",
+            "column": 2
+          },
+          {
+            "coefficient": "0xed3dba880586700952b36230877a46792d47cdc53e0785d7df5e0022",
+            "column": 3
+          },
+          {
+            "coefficient": "0x3c4402da204b4a91788d04ad03685450d06e7f612f402e0945e63bc1",
+            "column": 4
+          },
+          {
+            "coefficient": "0x67a794f5a995a14f4a93cbc06d644ee8c3f99a1cc2f56bd4d5f95b51",
+            "column": 5
+          },
+          {
+            "coefficient": "0x87d2e17bd4d398bd108513083001226a7d726a1ad82ae6056b1e3cc6",
+            "column": 6
+          },
+          {
+            "coefficient": "0x31b3b535e8606a317b0819b401ef760d73c932ac4fda96b0298f8b29",
+            "column": 7
+          },
+          {
+            "coefficient": "0x85fbca616fb5d0ca9abe30a8eb7a543d5be62279f8132cb35387840c",
+            "column": 8
+          },
+          {
+            "coefficient": "0xf0d7f54a74c987b979a190b7bf6840fb0cec74a8e8a300b8ea05a045",
+            "column": 9
+          },
+          {
+            "coefficient": "0xa025845531e421df5f06d55ec69b7b2d89502e7acff41fcc690c2109",
+            "column": 10
+          },
+          {
+            "coefficient": "0x54fb28284046f3ff3aa564ab32995b2bc1ace5562efceef4e98e1cdf",
+            "column": 11
+          },
+          {
+            "coefficient": "0x5c557c62a9f9f6b0bd8d4ef01d66c228bfbb470fa4e2fe0100b058bd",
+            "column": 12
+          },
+          {
+            "coefficient": "0xfa9bc110b73a2f252984bbe1dc3c80556ce9dacefd80128b5debd98f",
+            "column": 13
+          },
+          {
+            "coefficient": "0x474bcfa2a4e19af8ced430c011adb997d61172f3b253a1748c549f46",
+            "column": 14
+          },
+          {
+            "coefficient": "0x59c06ad9f4c4cfe963b093aa72374fd6512276f69d3d3e33d08b4f5d",
+            "column": 15
+          },
+          {
+            "coefficient": "0x1b765add79f29095fde98a244a1801326bac1ca8933929e71d3dc0c",
+            "column": 16
+          },
+          {
+            "coefficient": "0x62c23b1c49efea3d72e82ec0c67893c95ec8bf12b54c3f1ae8da346a",
+            "column": 17
+          },
+          {
+            "coefficient": "0x62465a597a7bb125d8fda1fcb1d92be50a13ca96213bafd3481b5461",
+            "column": 18
+          },
+          {
+            "coefficient": "0x4bd9f6616055051961663ad931679362b389037402b8d3b296aff825",
+            "column": 19
+          },
+          {
+            "coefficient": "0xc82dcdc773277b582e3f586833571005f6936b825cd411f03cf596ef",
+            "column": 20
+          },
+          {
+            "coefficient": "0x109c2b8e7c09425a9719f891bfeacf6efe963a12f777116120f54189",
+            "column": 21
+          },
+          {
+            "coefficient": "0xde983ffc7c39d45e8c9858072813353670fca782748e9b2cd13b2716",
+            "column": 22
+          },
+          {
+            "coefficient": "0x3a07aa9e00ee6b29028ec29a395f941a95033bc3ad42efe2dcb28cb5",
+            "column": 23
+          },
+          {
+            "coefficient": "0xa33132873497b85324b70409f25a981a58b0aa075e79536a5dde5b56",
+            "column": 24
+          },
+          {
+            "coefficient": "0x370f75414a2884a6c450a96061b31d02c9504058a9ca161e7d68d7ec",
+            "column": 25
+          },
+          {
+            "coefficient": "0x7440f4d5913b58d8d0f0d8a63479732b1d3e0bdab1e21f1c9a640116",
+            "column": 26
+          },
+          {
+            "coefficient": "0xc13894d52bd5d5b001b3caab5ffb4185648155967713aabbd158fb24",
+            "column": 27
+          },
+          {
+            "coefficient": "0x20c8e3ce84d778f24803f9698aad3a7cb2da1b83fb67ea5a7b4dc4d6",
+            "column": 28
+          },
+          {
+            "coefficient": "0x8686655fd76406703b8bd7473d9b9817bc4bb565c6e4ab2852e7be7",
+            "column": 29
+          },
+          {
+            "coefficient": "0x837d46bc8e756ea70cb6289d040c4466db7287d8bb7dc5e202f7df1",
+            "column": 30
+          },
+          {
+            "coefficient": "0x7efa80a0065954ce6dd49c68dd29d3e7965d67cba67b05e17f3d2b8c",
+            "column": 31
+          },
+          {
+            "coefficient": "0x3efd2922121efacc285538d1cbeaf233c6ef4f1eb7f16ad2b99174f0",
+            "column": 32
+          },
+          {
+            "coefficient": "0xee90e33bec80bd880a6d5fd86d4c76e1c6a5f9cf5c3ce7ec42c9c0c9",
+            "column": 33
+          },
+          {
+            "coefficient": "0x54b04fe15c7a0fe1fda63ea61d2a725cc9b5ad656461881bd683f6f6",
+            "column": 34
+          },
+          {
+            "coefficient": "0xe3729a504981d1d0d5afc534b7b7c6451d5b47f09efd48ef7eca3703",
+            "column": 35
+          },
+          {
+            "coefficient": "0xc4b884a3eccd02c6df194b46c9cf8784718872ac9ac930919a0a8206",
+            "column": 36
+          },
+          {
+            "coefficient": "0x47545e2ab67eab66aa111c049083e75eed06acd8229f31302adb0072",
+            "column": 37
+          },
+          {
+            "coefficient": "0xeaf3ac6af85540b3dc2ce4b9912659be110aac6b5b504f40f1c3e69b",
+            "column": 38
+          },
+          {
+            "coefficient": "0x50d8178508c0984aa344dcba780c458e89b264b0806a58673dd972aa",
+            "column": 39
+          },
+          {
+            "coefficient": "0x802a02fc6fb3879fefa7dca433f6730b2e58317f3e110da562668bb6",
+            "column": 40
+          },
+          {
+            "coefficient": "0xfe694750f1ab27d282672b6077ee6a088a85211c3e4d87ac26b43bad",
+            "column": 41
+          },
+          {
+            "coefficient": "0xf24f11570698b3d3ed3cbcc2d588386b9dd7b9d13494d73f5e19d15e",
+            "column": 42
+          },
+          {
+            "coefficient": "0xa5d194b6b4fc5c889697633e6b5bda4f5eac889ff707f8e2cd95b900",
+            "column": 43
+          },
+          {
+            "coefficient": "0x3cb83279a26e32136c39e62a0ac385b33a4afb2fc732f71e11ac1055",
+            "column": 44
+          },
+          {
+            "coefficient": "0x9e6e65f8da50a2f2f90711e6f880271e939504f63943bdf224d1a122",
+            "column": 45
+          },
+          {
+            "coefficient": "0xa5e59d0cb98c58b87ee2e6b9760ecd0f1fa5419c00a9372adfb39850",
+            "column": 46
+          },
+          {
+            "coefficient": "0x4d446dea5d088925a4383f8a120d5114ee377d4204977d63d27d9cff",
+            "column": 47
+          },
+          {
+            "coefficient": "0xe0ce711bdf3b8cea446e74ddccb46835abe01564cef747d4ed259c1d",
+            "column": 48
+          },
+          {
+            "coefficient": "0xd8b0c89a85f83ab6dc9087f3f3928bde119541d314446c1f577ae8cf",
+            "column": 49
+          },
+          {
+            "coefficient": "0x1780849d98d76959d37d01002fbf29f7b143e8c4ecd95b4299bff8a0",
+            "column": 50
+          },
+          {
+            "coefficient": "0x8358f7183209eab0f437a2c0e336ba61787cd59a210dcdfdd4144ea",
+            "column": 51
+          },
+          {
+            "coefficient": "0x54c137f30eaf0682bc886f4e24f2eed7c62f380fcd9b7224446ec501",
+            "column": 52
+          },
+          {
+            "coefficient": "0xed4f7e5cc79f28fbb8ab06e3c8e9d524593702c43fe61270a62cb628",
+            "column": 53
+          },
+          {
+            "coefficient": "0x9e039d6c013f1fe1e4690d01335775cba78c2d0cdeca6ba040b56c60",
+            "column": 54
+          },
+          {
+            "coefficient": "0x3cf2b2c6978b93f4af8934b9022e8d9017807c98bffad651e0437b8a",
+            "column": 55
+          },
+          {
+            "coefficient": "0xe31b278ddb629fd4a76da8d726c05d39aacd8d01498bc98960844e01",
+            "column": 56
+          },
+          {
+            "coefficient": "0x918a73e3d12352cf846ac4b94d76d58ebc478da501bfd19e68834695",
+            "column": 57
+          },
+          {
+            "coefficient": "0xcba4d6c63907da848a0efce2367d39a21bea54712aa65934867df144",
+            "column": 58
+          },
+          {
+            "coefficient": "0x358030c9ff750b9325b727361ed75c8b9207624b4fc4873da8e2e273",
+            "column": 59
+          },
+          {
+            "coefficient": "0x5555593e6ccbc22e74c247a8528a1d27b0e216d71aedc431a776088f",
+            "column": 60
+          },
+          {
+            "coefficient": "0x3cc3b36e9a02d785fefd180aced1323a896be6512955d7b5a46ad0b1",
+            "column": 61
+          },
+          {
+            "coefficient": "0xda823485b229cd088dec222d9946b62d891cc29060096c441967725a",
+            "column": 62
+          },
+          {
+            "coefficient": "0xc879c09684d030d8fd6523b0274bf83c2db703a018dadd4aa88c51d7",
+            "column": 63
+          },
+          {
+            "coefficient": "0x3f466920180185640977105609f6214c2443730bc9d458b5c6059793",
+            "column": 64
+          },
+          {
+            "coefficient": "0xd690f3f7cb58166cab686331b4ff531d7f82bec9ffe2b046b9c2f4b4",
+            "column": 65
+          },
+          {
+            "coefficient": "0x7166540ce35c4aac204333fe03dc88e0b8e3c42d26fcda83e63d658e",
+            "column": 66
+          },
+          {
+            "coefficient": "0x47ac55b979f3704b5e7239ec9cc7be2193fb3fb6907015c3a88250de",
+            "column": 67
+          },
+          {
+            "coefficient": "0x8328dd8d153c95eb90dd01b3830968d863193bd3101f177ade231c88",
+            "column": 68
+          },
+          {
+            "coefficient": "0x66c058f368ade9b0e5c18a26d82e0e8495d36ab6f5ca1af917863d3c",
+            "column": 69
+          },
+          {
+            "coefficient": "0xfa1b8ab5811ab4787782c821c51b6c2a0cdeb55b5bf6d8abfb3a07c",
+            "column": 71
+          },
+          {
+            "coefficient": "0xf79b5ffc4dbe40ccb6077752595732cb69205c10312e58edad8d3507",
+            "column": 73
+          },
+          {
+            "coefficient": "0x7067652239b484c3af366b56cf716e77958743a79c686f9602dbe41",
+            "column": 74
+          },
+          {
+            "coefficient": "0x3dbe7f572dfcfd8f30e4710c9c9a28fedfa14664f96c0baf3030d15e",
+            "column": 75
+          },
+          {
+            "coefficient": "0x3c4f9e1e276b4c42632bdb5bf64cda22d5905f398575749fe644ed3f",
+            "column": 76
+          },
+          {
+            "coefficient": "0x48f12686708cf73d6de97e3282562454cd22925d1afb7ecdbe8a26e4",
+            "column": 77
+          },
+          {
+            "coefficient": "0xb5a9771654a700937f2a86a8d2fc7da8237278b2645379a82e149dc9",
+            "column": 78
+          },
+          {
+            "coefficient": "0x1a87df70fc297319b3b2a83b23af09ac9a852771a32511f6e2da44bb",
+            "column": 80
+          },
+          {
+            "coefficient": "0xa1364a4c2cc68726ea3a7186a6ba2e56590bfdd8ed06f53b25fbba64",
+            "column": 81
+          },
+          {
+            "coefficient": "0xdbc5e7e3c9a1daf51bd4c5b77a7c7f21f04f87e832f3032d2db64927",
+            "column": 82
+          },
+          {
+            "coefficient": "0x803fb9db99c8648fdedc26821727a5575d19914eacb45e8e9dd8efd0",
+            "column": 83
+          },
+          {
+            "coefficient": "0x225636de9e074fbc05508cdf8f06a1efa9160df5c20603b0c13e0c83",
+            "column": 84
+          },
+          {
+            "coefficient": "0x74a036e23fcd301fb5b79483bf26eb64823a5e54be273878f2b8597e",
+            "column": 85
+          },
+          {
+            "coefficient": "0x2f1a12e23e92be88674942009de543916dd2bbb32734fdcb3f5ece7f",
+            "column": 86
+          },
+          {
+            "coefficient": "0x3b92d1772ad8ea4ec3f88d99d727b879d4787033935580f76b1f1cd9",
+            "column": 87
+          },
+          {
+            "coefficient": "0xb647ebf5e7344c971bdb954375b29fecb6b2d888b52488b4aacfbf98",
+            "column": 88
+          },
+          {
+            "coefficient": "0xdb44577d548fe9b74b3fccea84ea13795b18f8d351373610b29fc3ba",
+            "column": 89
+          },
+          {
+            "coefficient": "0x33acfc2a7a9d2b90310e51249fa808bba93082cfe141aeedadbd5278",
+            "column": 90
+          },
+          {
+            "coefficient": "0x43f2a03ff1297110d8a239ea1b4fb3f7fe9304a76592780ae447164d",
+            "column": 91
+          },
+          {
+            "coefficient": "0x1fba93ff97f335a31601307f7e8e8f796a3a1e071c9d747177d17262",
+            "column": 92
+          },
+          {
+            "coefficient": "0x5b63a1ce777564e183c24930524958603d3b02c09eb1a1cdde2d2ae4",
+            "column": 93
+          },
+          {
+            "coefficient": "0xaeecdab6fe7539e9856a0743f14c60c3680e9c351bbaf66b449a59db",
+            "column": 95
+          },
+          {
+            "coefficient": "0x3a9aa5819508ce827d64946cdad129f34b019cac3a6fa3888bd8b3e7",
+            "column": 96
+          },
+          {
+            "coefficient": "0x920038129897f2e8113398330ee7ab5c97571953638ed1bf0ef0f721",
+            "column": 97
+          },
+          {
+            "coefficient": "0xc30c1765cbe78d21e569d0785314ffd6ee3b9a0e17673d2b3be8afce",
+            "column": 98
+          },
+          {
+            "coefficient": "0xacb3633e4c95608ee6f958198d024c109581b99f1402807777355132",
+            "column": 99
+          },
+          {
+            "coefficient": "0x9b9e110ff899b08428e7a8f6b3d711ed9a5b799edf4486d001dd5d19",
+            "column": 100
+          },
+          {
+            "coefficient": "0x321411c9d5a5c65041716439c41cdfbf0d667ea6e44d51bb31ab7174",
+            "column": 101
+          },
+          {
+            "coefficient": "0xb3024807faf8e6d940aa3826498ec47c01614763964ed2a2cfa948a2",
+            "column": 102
+          },
+          {
+            "coefficient": "0x412348debbec0124751857c90990f2461384016c662bd9ec93c24b89",
+            "column": 103
+          },
+          {
+            "coefficient": "0x685526a653ef150de3d59919a998117f2fc1150d32cdd0e279797f96",
+            "column": 105
+          },
+          {
+            "coefficient": "0xe7f69a98296e877e609bff671b19c8f1ae8bb1559850283828e044d3",
+            "column": 106
+          },
+          {
+            "coefficient": "0x225636de9e074fbc05508cdf8f06a1efa9160df5c20603b0c13e0c83",
+            "column": 107
+          },
+          {
+            "coefficient": "0x1",
+            "column": 108
+          },
+          {
+            "coefficient": "0x93cfb978cb5f9a455ff170ba5c3838fd11bd7c56241d5ac00ff248b6",
+            "column": 109
+          },
+          {
+            "coefficient": "0x803fb9db99c8648fdedc26821727a5575d19914eacb45e8e9dd8efd0",
+            "column": 113
+          },
+          {
+            "coefficient": "0x8958db7a781d3ef01542337e3c1a87bea45837d708180ec304f8320c",
+            "column": 114
+          },
+          {
+            "coefficient": "0x1",
+            "column": 115
+          }
+        ]
+      ],
+      "kernel_dimension": 8,
+      "riemann_roch_basis": [
+        "1",
+        "x",
+        "x^2",
+        "y",
+        "y^2",
+        "x*y",
+        "(x-r2*y)^2*x",
+        "(x-r2*y)^2*y"
+      ],
+      "scope": "eight good symmetric functions; destination Weil-basis bridge remains open",
+      "symmetric_product_columns": 120
+    },
+    "P-256": {
+      "all_kernel_vectors_vanish_on_pairwise_diagonal": true,
+      "column_labels_zero_based_basis_indices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          1,
+          6
+        ],
+        [
+          0,
+          1,
+          7
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          2,
+          6
+        ],
+        [
+          0,
+          2,
+          7
+        ],
+        [
+          0,
+          3,
+          3
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          3,
+          6
+        ],
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          0,
+          5,
+          5
+        ],
+        [
+          0,
+          5,
+          6
+        ],
+        [
+          0,
+          5,
+          7
+        ],
+        [
+          0,
+          6,
+          6
+        ],
+        [
+          0,
+          6,
+          7
+        ],
+        [
+          0,
+          7,
+          7
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          1,
+          5
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          1,
+          1,
+          7
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          1,
+          2,
+          6
+        ],
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          3,
+          6
+        ],
+        [
+          1,
+          3,
+          7
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          1,
+          4,
+          7
+        ],
+        [
+          1,
+          5,
+          5
+        ],
+        [
+          1,
+          5,
+          6
+        ],
+        [
+          1,
+          5,
+          7
+        ],
+        [
+          1,
+          6,
+          6
+        ],
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          1,
+          7,
+          7
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          2,
+          2,
+          7
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          6
+        ],
+        [
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          4,
+          4
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          2,
+          4,
+          7
+        ],
+        [
+          2,
+          5,
+          5
+        ],
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          2,
+          5,
+          7
+        ],
+        [
+          2,
+          6,
+          6
+        ],
+        [
+          2,
+          6,
+          7
+        ],
+        [
+          2,
+          7,
+          7
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          4
+        ],
+        [
+          3,
+          3,
+          5
+        ],
+        [
+          3,
+          3,
+          6
+        ],
+        [
+          3,
+          3,
+          7
+        ],
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          6
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          3,
+          5,
+          5
+        ],
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          3,
+          6,
+          6
+        ],
+        [
+          3,
+          6,
+          7
+        ],
+        [
+          3,
+          7,
+          7
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          5
+        ],
+        [
+          4,
+          4,
+          6
+        ],
+        [
+          4,
+          4,
+          7
+        ],
+        [
+          4,
+          5,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          7
+        ],
+        [
+          4,
+          6,
+          6
+        ],
+        [
+          4,
+          6,
+          7
+        ],
+        [
+          4,
+          7,
+          7
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          6
+        ],
+        [
+          5,
+          5,
+          7
+        ],
+        [
+          5,
+          6,
+          6
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          7,
+          7
+        ],
+        [
+          6,
+          6,
+          6
+        ],
+        [
+          6,
+          6,
+          7
+        ],
+        [
+          6,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "coordinate_change": "(X,Y,Z)=(old_Y,old_Z,old_X); canonical bitangent Z=0",
+      "cubic_pole_cancellation": {
+        "pole_bound_at_infinity_1_infinity_2": [
+          6,
+          4
+        ],
+        "r2": "0xceba74a6646f4e1cdfaf5f13dcf94660fe8fe071108e903da706e7c20b1097c8",
+        "u_and_v_numerators_divisible_by": "(X-r2*Y)^2"
+      },
+      "curve": "P-256",
+      "diagonal_restriction_rank": 112,
+      "diagonal_restriction_rows": 220,
+      "field_prime": "0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff",
+      "infinity_contacts_x_over_y": [
+        "0x1888d0ffccc4c38901f847dba302a6274f5eb62690d8bde799455d9e227592a5",
+        "0xceba74a6646f4e1cdfaf5f13dcf94660fe8fe071108e903da706e7c20b1097c8"
+      ],
+      "kernel_basis_sparse": [
+        [
+          {
+            "coefficient": "0xffffffff00000001000000000000000000000000fffffffffffffffffffffffe",
+            "column": 17
+          },
+          {
+            "coefficient": "0x1",
+            "column": 30
+          },
+          {
+            "coefficient": "0x1",
+            "column": 39
+          },
+          {
+            "coefficient": "0xffffffff00000001000000000000000000000000fffffffffffffffffffffffd",
+            "column": 51
+          },
+          {
+            "coefficient": "0x1",
+            "column": 70
+          }
+        ],
+        [
+          {
+            "coefficient": "0x1cea0f9f4ab83bce0799558ea2445274454afdff2d447fd8b66ab173db5f4efb",
+            "column": 20
+          },
+          {
+            "coefficient": "0xe315f05fb547c432f866aa715dbbad8bbab50201d2bb802749954e8c24a0b104",
+            "column": 31
+          },
+          {
+            "coefficient": "0xe315f05fb547c432f866aa715dbbad8bbab50201d2bb802749954e8c24a0b104",
+            "column": 42
+          },
+          {
+            "coefficient": "0x1cea0f9f4ab83bce0799558ea2445274454afdff2d447fd8b66ab173db5f4efb",
+            "column": 46
+          },
+          {
+            "coefficient": "0x1cea0f9f4ab83bce0799558ea2445274454afdff2d447fd8b66ab173db5f4efb",
+            "column": 52
+          },
+          {
+            "coefficient": "0x675d3a533237a70e6fd7af89ee7ca3307f47f0388847481ed38373e105884be4",
+            "column": 55
+          },
+          {
+            "coefficient": "0xffffffff00000001000000000000000000000000fffffffffffffffffffffffe",
+            "column": 58
+          },
+          {
+            "coefficient": "0xe315f05fb547c432f866aa715dbbad8bbab50201d2bb802749954e8c24a0b104",
+            "column": 65
+          },
+          {
+            "coefficient": "0x98a2c5abcdc858f29028507611835ccf80b80fc877b8b7e12c7c8c1efa77b41b",
+            "column": 71
+          },
+          {
+            "coefficient": "0x1",
+            "column": 72
+          }
+        ],
+        [
+          {
+            "coefficient": "0xe8ccaf02777ec2719ed231e54774236f827320977fa03cecdb2dfbac0f196d00",
+            "column": 20
+          },
+          {
+            "coefficient": "0xe315f05fb547c432f866aa715dbbad8bbab50201d2bb802749954e8c24a0b104",
+            "column": 28
+          },
+          {
+            "coefficient": "0x173350fc88813d8f612dce1ab88bdc907d8cdf69805fc31324d20453f0e692ff",
+            "column": 31
+          },
+          {
+            "coefficient": "0x1cea0f9f4ab83bce0799558ea2445274454afdff2d447fd8b66ab173db5f4efb",
+            "column": 32
+          },
+          {
+            "coefficient": "0x173350fc88813d8f612dce1ab88bdc907d8cdf69805fc31324d20453f0e692ff",
+            "column": 42
+          },
+          {
+            "coefficient": "0x1cea0f9f4ab83bce0799558ea2445274454afdff2d447fd8b66ab173db5f4efb",
+            "column": 45
+          },
+          {
+            "coefficient": "0xe8ccaf02777ec2719ed231e54774236f827320977fa03cecdb2dfbac0f196d00",
+            "column": 46
+          },
+          {
+            "coefficient": "0xe8ccaf02777ec2719ed231e54774236f827320977fa03cecdb2dfbac0f196d00",
+            "column": 52
+          },
+          {
+            "coefficient": "0xe315f05fb547c432f866aa715dbbad8bbab50201d2bb802749954e8c24a0b104",
+            "column": 53
+          },
+          {
+            "coefficient": "0x675d3a533237a70e6fd7af89ee7ca3307f47f0388847481ed38373e105884be4",
+            "column": 54
+          },
+          {
+            "coefficient": "0x3fffffffc00000004000000000000000000000003fffffffffffffffffffffff",
+            "column": 55
+          },
+          {
+            "coefficient": "0xe315f05fb547c432f866aa715dbbad8bbab50201d2bb802749954e8c24a0b104",
+            "column": 58
+          },
+          {
+            "coefficient": "0x173350fc88813d8f612dce1ab88bdc907d8cdf69805fc31324d20453f0e692ff",
+            "column": 65
+          },
+          {
+            "coefficient": "0xbfffffff40000000c00000000000000000000000bfffffffffffffffffffffff",
+            "column": 71
+          },
+          {
+            "coefficient": "0x1cea0f9f4ab83bce0799558ea2445274454afdff2d447fd8b66ab173db5f4efb",
+            "column": 88
+          },
+          {
+            "coefficient": "0x98a2c5abcdc858f29028507611835ccf80b80fc877b8b7e12c7c8c1efa77b41b",
+            "column": 91
+          },
+          {
+            "coefficient": "0x1",
+            "column": 94
+          }
+        ],
+        [
+          {
+            "coefficient": "0xe15c1fd8c0557ecbf130bed54119ba0f31b3de8be26f5ba4b620ccf3464ae8bd",
+            "column": 2
+          },
+          {
+            "coefficient": "0x1f18ddbad88f168f1062212c9a2791dd843e7a044cfd001b4765a8f19f03a466",
+            "column": 4
+          },
+          {
+            "coefficient": "0xcff4b7b7d4ba616d821f305b5f74a325e7b840098d80d1f62517fb0bf1d32a83",
+            "column": 5
+          },
+          {
+            "coefficient": "0x1ea3e0263faa81350ecf412abee645f0ce4c21751d90a45b49df330cb9b51742",
+            "column": 8
+          },
+          {
+            "coefficient": "0xbf60f17dea05ad4b4a3a3a674c4181e826d814ed900b877559478d42c18dbee8",
+            "column": 9
+          },
+          {
+            "coefficient": "0x300b48472b459e937de0cfa4a08b5cda1847bff7727f2e09dae804f40e2cd57c",
+            "column": 10
+          },
+          {
+            "coefficient": "0x854b47c7e72d04e8ff5680393326f10c5ab198fe6a12bd6a754d690fec14faf9",
+            "column": 11
+          },
+          {
+            "coefficient": "0xf072e966bef955f2bd47418b5269ce3fc28ed0a4a3d56d1afd10aaee3da5e51a",
+            "column": 12
+          },
+          {
+            "coefficient": "0xe4c4c5a9c118ee6d09d02fa54605ab8e9e77ddbced9426843528e0735c2c3f7a",
+            "column": 15
+          },
+          {
+            "coefficient": "0x7dff2c11d23635066b98052ab2b9ce184610cff19d195a4fab7c6de04dc6deaa",
+            "column": 16
+          },
+          {
+            "coefficient": "0x8ead64300d69185694381778e2ce3b1ec5bcf8c1fdd012c9599a106d45332885",
+            "column": 17
+          },
+          {
+            "coefficient": "0x854bffec8abcac2a2db282a414832b4071ea148f4159f6a3dc6fc4109e8439c9",
+            "column": 18
+          },
+          {
+            "coefficient": "0x3f63ed38d136974007cb731c40c09ebf61b8c33f98073c2640469060da5b7f68",
+            "column": 19
+          },
+          {
+            "coefficient": "0x70951556df6007f8b3b859b6947b820e5e1b73274be09ee3490d8bc8d3dc800d",
+            "column": 20
+          },
+          {
+            "coefficient": "0xe0e722442770e971ef9dded365d86e227bc185fcb302ffe4b89a570e60fc5b99",
+            "column": 21
+          },
+          {
+            "coefficient": "0x3b3272ce973279c9b3963a7f64eec50780b385291c82b42e8d0a91b50c0bb891",
+            "column": 22
+          },
+          {
+            "coefficient": "0x6502eac47b5dc2f7a71e14eab9b37436ad86ea2e5d947eef92b031b7c3f8dc0c",
+            "column": 23
+          },
+          {
+            "coefficient": "0x429fa883d63e62bd8d02eded9c01db196bfdfc73ea63860794739488df3e952a",
+            "column": 26
+          },
+          {
+            "coefficient": "0xc38417f58df86303f64ee8eaac4421cf58f378d1b9fb19b0d31581350ad69919",
+            "column": 27
+          },
+          {
+            "coefficient": "0xddfd152743261f48c12ffcc7370cb398b2956f117ee6b054eec5660a43246ded",
+            "column": 28
+          },
+          {
+            "coefficient": "0x5d687723f63b0a4d7f7ea5e49f2973293fecb5265500af2bedfef362a0faa7c",
+            "column": 29
+          },
+          {
+            "coefficient": "0x3ef00149f6f6d48bb11cc1655732c96a2664945294cc2039a1bc2fa4685e6d5b",
+            "column": 30
+          },
+          {
+            "coefficient": "0x94d61e272a1f8aa6adbdf9cdc1a03f5833fe4c1764f2ba3b29bdd4864ed74cba",
+            "column": 31
+          },
+          {
+            "coefficient": "0x392ff2713b0583e335502231f3fd6880d307b3491892ce866975c3ad738fee33",
+            "column": 32
+          },
+          {
+            "coefficient": "0xbe30a745572318e85273fe2091fb29ae089372dd147d69d99dfd58d5d06b058b",
+            "column": 33
+          },
+          {
+            "coefficient": "0x7afcf8464082a6acba708ec485897443101a96b4ea4ef7fbab19302f3968057a",
+            "column": 34
+          },
+          {
+            "coefficient": "0xb7bf8a24b53bac67a85b7095d56bc8207735f8a350bcd16f84f5e3d3919740b8",
+            "column": 35
+          },
+          {
+            "coefficient": "0x409f0e8115fa52b5b5c5c598b3be7e17d927eb136ff4788aa6b872bd3e724117",
+            "column": 36
+          },
+          {
+            "coefficient": "0x1b3b3a553ee71193f62fd05ab9fa547161882244126bd97bcad71f8ca3d3c085",
+            "column": 37
+          },
+          {
+            "coefficient": "0x918dea856ed07508d720b949fadc63a7f7605f6bbf1138955772e73174933c3a",
+            "column": 38
+          },
+          {
+            "coefficient": "0x57a770638e21853ab27275dbf7b28903af2559d4a8fa4adb07ced28222d2ee26",
+            "column": 39
+          },
+          {
+            "coefficient": "0xece360ed084d27dff8b6e794286a305948e7e61024aad91d64f840193e100898",
+            "column": 40
+          },
+          {
+            "coefficient": "0xc09c12c62ec968c0f8348ce3bf3f61409e473cc167f8c3d9bfb96f9f25a48097",
+            "column": 41
+          },
+          {
+            "coefficient": "0x8f6aeaa8209ff8084c47a6496b847df1a1e48cd9b41f611cb6f274372c237ff2",
+            "column": 42
+          },
+          {
+            "coefficient": "0x8dd09f246cf62bf7d99695c7c312a466452e056299fb303ebe97fbd6236bbd9d",
+            "column": 44
+          },
+          {
+            "coefficient": "0x934613481856caa96c55d346723768a5bf12e436ae48d12cdfcb59851668e0a3",
+            "column": 45
+          },
+          {
+            "coefficient": "0x371728a4ed28a4e214021a40541d38e7bfef0f5b03c182d919ff35b3603963ca",
+            "column": 46
+          },
+          {
+            "coefficient": "0x839eb17351b9ce315b1803bedc09aca3eed91a47d7052c4cc4054e545f29f4e8",
+            "column": 47
+          },
+          {
+            "coefficient": "0x850307b8bf7d5954458f713b7a768bbcefe5694c15b1080454e6cfd0c697fa85",
+            "column": 48
+          },
+          {
+            "coefficient": "0x15b1cd729d753820598b6adc13259abcf7c77cd43858c3a5f80265384ff228fa",
+            "column": 49
+          },
+          {
+            "coefficient": "0x21751edb5f84f4d4535f61387728761d95b9ab2c1359929e75b58e9374cfdb36",
+            "column": 50
+          },
+          {
+            "coefficient": "0xdabb2a206d7e8de50838b145ce4c727364b91918c4698221fcdaed6c2f9b7bf8",
+            "column": 51
+          },
+          {
+            "coefficient": "0x6b29e1d7d5e0755a524206323e5fc0a7cc01b3e99b0d45c4d6422b79b128b345",
+            "column": 52
+          },
+          {
+            "coefficient": "0xc6d00d8dc4fa7c1dcaafddce0c02977f2cf84cb7e76d3179968a3c528c7011cc",
+            "column": 53
+          },
+          {
+            "coefficient": "0x4c3dd06b741af25ab4f0635609e4a857037221f7a941553d78b3408dcf4db04",
+            "column": 54
+          },
+          {
+            "coefficient": "0xcbe9e928792d4b0e95d56ffe7ea930295e227693bc923820483ce2d75c890b89",
+            "column": 55
+          },
+          {
+            "coefficient": "0xdde3aecb40e6bda2805e4e11aaca0b83d1624354f3711e9776e8f60df8d9348",
+            "column": 56
+          },
+          {
+            "coefficient": "0x5e388ee929f74f169a2ccb3250fb44778c22b9080a25a32b4a2a33c62add9704",
+            "column": 57
+          },
+          {
+            "coefficient": "0x6cb9ecb6e7a9355793aa2cb98dc8975a40ed1bca51b72ed32034a67ae9971f5c",
+            "column": 58
+          },
+          {
+            "coefficient": "0x5bbc8affb047f555842a8bcc91de2cbaca5692065860e926d52b0d1dc3ed94d4",
+            "column": 59
+          },
+          {
+            "coefficient": "0xbe6e1d4fd86de331ad6834b5725a61caa7894ab653c19d4225c54996073b3a25",
+            "column": 60
+          },
+          {
+            "coefficient": "0xbe30a745572318e85273fe2091fb29ae089372dd147d69d99dfd58d5d06b058b",
+            "column": 64
+          },
+          {
+            "coefficient": "0xc8e8d75a12d75b1eebfde5bfabe2c7184010f0a5fc3e7d26e600ca4c9fc69c35",
+            "column": 65
+          },
+          {
+            "coefficient": "0x684f6c88d99b23be2dbdc06a2d198932e1a91f2355475cc8334c9e08b944e796",
+            "column": 66
+          },
+          {
+            "coefficient": "0xcd89f1b85eed6eaa3d3a59a256ba32475b38454064ef35b6aa90b5953ebcd0dc",
+            "column": 67
+          },
+          {
+            "coefficient": "0x341616d686d2b4f26a2a90018156cfd6a1dd896d436dc7dfb7c31d28a376f476",
+            "column": 71
+          },
+          {
+            "coefficient": "0xd6b98345f0ca9c023e9b1a911767a0fdda7128bb42afe12280443d4cfd559a4e",
+            "column": 73
+          },
+          {
+            "coefficient": "0xdde3aecb40e6bda2805e4e11aaca0b83d1624354f3711e9776e8f60df8d9348",
+            "column": 74
+          },
+          {
+            "coefficient": "0xc8aa78dca01090eed57122806c09bedced60af813530953c471c859788a55f03",
+            "column": 75
+          },
+          {
+            "coefficient": "0x8acc7595e9da1b4d5107e5db802856722a218b34171b2bb4299b83ce7a632b38",
+            "column": 76
+          },
+          {
+            "coefficient": "0x9ceb314f3fb2968730e99a6ae73a14e8a7f1ad314d8768bc03cd150859529c9a",
+            "column": 79
+          },
+          {
+            "coefficient": "0xc4cd8d3068cd86374c69c5809b113af87f4c7ad7e37d4bd172f56e4af3f4476e",
+            "column": 85
+          },
+          {
+            "coefficient": "0xbd60577b29c19d4372fd121263fe24e69402038d159c79f86b8c6b7720c16ad5",
+            "column": 86
+          },
+          {
+            "coefficient": "0x1b06c92e1282a828b651b5dcdc9368131152dc0332ab53b0b734f03780598bb0",
+            "column": 87
+          },
+          {
+            "coefficient": "0x2202ead7bcd9e0b83ed00338c8f34c674d6a90ef81194fab113a99f5bcdb9212",
+            "column": 88
+          },
+          {
+            "coefficient": "0xfa29788cc09c4f5c280815a1b60d68cd6c0134ae9aaff50d412010c9d5f05583",
+            "column": 89
+          },
+          {
+            "coefficient": "0xfb3c22f848be50db54b0f9ca9f61b57a8fc8dde1856beaac2874cbf7230b24fb",
+            "column": 91
+          },
+          {
+            "coefficient": "0xbeb180b520c0ecb86d6c8a5c51490dfcb92844f8231edcad6c407dadb081b7f6",
+            "column": 92
+          },
+          {
+            "coefficient": "0x10dbde2716433e1a1eee7a0c4eb37af893c7c98fc32b47ad7082d126ae781bae",
+            "column": 93
+          },
+          {
+            "coefficient": "0x4191e2af27921ccf5297cb4a8da59e355876b54aac3e62bdda3ab669f8c4c5da",
+            "column": 95
+          },
+          {
+            "coefficient": "0x1cea0f9f4ab83bce0799558ea2445274454afdff2d447fd8b66ab173db5f4efb",
+            "column": 96
+          },
+          {
+            "coefficient": "0x1f5b8cbf64b202faa9e37f2a97b1d9390021436eca824e8bbdb46fa5866f015c",
+            "column": 100
+          },
+          {
+            "coefficient": "0xa14ddf527599f3be6ee1bd570c4975ef5572960a1ac879e4c67bbf96f022513a",
+            "column": 101
+          },
+          {
+            "coefficient": "0x1",
+            "column": 104
+          }
+        ],
+        [
+          {
+            "coefficient": "0xc02d211cad167a4df7833e92822d7368611effddc9fcb8276ba013d038b355f",
+            "column": 2
+          },
+          {
+            "coefficient": "0x264bae41c7285cc4368a2cc99e1da8741b14851d0d3dc7fcaef55fbfa46ceb7a",
+            "column": 4
+          },
+          {
+            "coefficient": "0xe0e722442770e971ef9dded365d86e227bc185fcb302ffe4b89a570e60fc5b99",
+            "column": 5
+          },
+          {
+            "coefficient": "0xf3fd2ded352e985c2087cc16d7dd28c979ee10032360347d8945fec2fc74caa0",
+            "column": 8
+          },
+          {
+            "coefficient": "0x43e345a5d041aa83d0ae2f9d2b658c700f5c4bd7570aa4b940bbd544709686b9",
+            "column": 9
+          },
+          {
+            "coefficient": "0x1f18ddbad88f168f1062212c9a2791dd843e7a044cfd001b4765a8f19f03a466",
+            "column": 10
+          },
+          {
+            "coefficient": "0xf0ee9049f20e364654385d1c660849d10a3aa9dddbedbe8d494c1a1db096f442",
+            "column": 11
+          },
+          {
+            "coefficient": "0x7ab4b83718d2fb1800a97fc6ccd90ef3a54e670295ed42958ab296f013eb0506",
+            "column": 12
+          },
+          {
+            "coefficient": "0x637427c8db3d8afe3665a571f0c4a919914b8158e67ecc0fafa5fef588daef67",
+            "column": 15
+          },
+          {
+            "coefficient": "0xe6bf454de1288f4316387ac5519322f2549e4575689ae0441b53f3920f01c8fc",
+            "column": 16
+          },
+          {
+            "coefficient": "0x885d47b657e13d3594d7d84e1dca1d87656e6acb84d664a79d6d63a4dd33f6cd",
+            "column": 17
+          },
+          {
+            "coefficient": "0x4384603dcd9a54b11eb8e5a70652ba8b9ebd1cfb5db531b64e8249e357e3d3a8",
+            "column": 18
+          },
+          {
+            "coefficient": "0xcd04ae4bfa2df41ecf8ffafc7a90a1f00304a92465d2f0baef10bd71943bd3de",
+            "column": 19
+          },
+          {
+            "coefficient": "0xfb570d06fd6a045ca8d6e116bc1c5a32aac78549d0ffb4f4d5883bd72e5074c4",
+            "column": 20
+          },
+          {
+            "coefficient": "0xd9b451bd38d7a33cc975d33661e2578be4eb7ae3f2c23803510aa0405b931485",
+            "column": 21
+          },
+          {
+            "coefficient": "0xcd99e84370c2aae4b0b7d076a0b7b8e321c50732465987c24f3731ef6d22805",
+            "column": 22
+          },
+          {
+            "coefficient": "0xc4cd8d3068cd86374c69c5809b113af87f4c7ad7e37d4bd172f56e4af3f4476e",
+            "column": 23
+          },
+          {
+            "coefficient": "0x76afc4e78246602e3160bbe79fdfdedabd0e037f781141d34af62a5dfcc63d5a",
+            "column": 26
+          },
+          {
+            "coefficient": "0xedb3065d364ea630958f928ddddef2f32efac17aa169ba45d009eeb6b4bb121",
+            "column": 27
+          },
+          {
+            "coefficient": "0xb476297755e7f71d61f7f9782483f7c4961675f1b7f57a68ebbbc157f17d1390",
+            "column": 28
+          },
+          {
+            "coefficient": "0x37c827595d8bee8107cdaf012186217d6df72f7c0d8058411cb20517c87af513",
+            "column": 29
+          },
+          {
+            "coefficient": "0x9eb6fe374cdb6224c9d54986adbec9eb31a35c050915faed9a02b43e0dc76be9",
+            "column": 30
+          },
+          {
+            "coefficient": "0x5d48cba42124dee85bd1c766d4fbe299f23449be385fd532fac9c679df987af4",
+            "column": 31
+          },
+          {
+            "coefficient": "0xb5d53e10e8c0b7f0149b79e4233941f432a4624f2a63b33e2890d36fbb5ec317",
+            "column": 32
+          },
+          {
+            "coefficient": "0xb5ae60d0fc32a7010fa6c6a445d9e83f769c4a2f50abf848a0110f533f556693",
+            "column": 33
+          },
+          {
+            "coefficient": "0xcef2db213dbce9f709893eb08df7a4b0f4c2d80cd11c9482a9c7e827827dd3b7",
+            "column": 34
+          },
+          {
+            "coefficient": "0x178e23ba4a7dd3c5a68b32cc943ed11de308ae42028968cad28a8cf18ab765c1",
+            "column": 35
+          },
+          {
+            "coefficient": "0xbc1cba592fbe557d2f51d062d49a738ff0a3b429a8f55b46bf442abb8f697946",
+            "column": 36
+          },
+          {
+            "coefficient": "0x9c8bd83624c27502c99a5a8e0f3b56e66eb47ea8198133f0505a010a77251098",
+            "column": 37
+          },
+          {
+            "coefficient": "0x9e8c0279060475a6e91e0573e193ce1a0613538a0177dd2659f9757ddd1331fc",
+            "column": 38
+          },
+          {
+            "coefficient": "0xfb52ed51e2777cc77eabbb5bb3614450bae215375194429545606061b039e96b",
+            "column": 39
+          },
+          {
+            "coefficient": "0xd626cb2c96db0dbf9a9c8d041f2c8151ec60906ffb8070a55014d32d401615ab",
+            "column": 40
+          },
+          {
+            "coefficient": "0x32fb51b305d20be230700503856f5e0ffcfb56dc9a2d0f4510ef428e6bc42c21",
+            "column": 41
+          },
+          {
+            "coefficient": "0x4a8f2f80295fba457291ee943e3a5cd55387ab72f004b0b2a77c428d1af8b3b",
+            "column": 42
+          },
+          {
+            "coefficient": "0xe654d4939b8a9d9146aa8d54da80c42274e25296a6ca5da46168e2ef680616ab",
+            "column": 44
+          },
+          {
+            "coefficient": "0xc3cad755d0a8d9d1c1346a2075ea84a81262d21aa622fb2897d6d2bea0fbbc8e",
+            "column": 45
+          },
+          {
+            "coefficient": "0x31740bea835e372776a8688b81c001279c2362fb9a70a94b36a579f6c6da367a",
+            "column": 46
+          },
+          {
+            "coefficient": "0x94a33e5c079ab1ffe0b272b7744c2f8112c76ba35ea80f6ebfdde159815532d8",
+            "column": 47
+          },
+          {
+            "coefficient": "0x310d24ddc2431609f676c14f72085b4f0b3d27f42ee36b7d563817d87d822c48",
+            "column": 48
+          },
+          {
+            "coefficient": "0x4a43e283a52443845f5ddd62fee67b367678db4c4094f5a143be77975b74c44e",
+            "column": 49
+          },
+          {
+            "coefficient": "0x429fa883d63e62bd8d02eded9c01db196bfdfc73ea63860794739488df3e952a",
+            "column": 50
+          },
+          {
+            "coefficient": "0xdd98ccbd78cbe3e122a722cf8115d43cae0c23fb207f5dd5832f87bb64cab3dc",
+            "column": 51
+          },
+          {
+            "coefficient": "0xa2b7345adedb2118a42e38992b041d660dcbb642c7a02acd053639862067850b",
+            "column": 52
+          },
+          {
+            "coefficient": "0x4a2ac1ee173f4810eb64861bdcc6be0bcd5b9db1d59c4cc1d76f2c9044a13ce8",
+            "column": 53
+          },
+          {
+            "coefficient": "0x9161b12786878e5ec747796622d0a9b887fa57681c38a6b1729f0a95beff5bf5",
+            "column": 54
+          },
+          {
+            "coefficient": "0x72c9e1ccde769179f319a1348d83642cd24a0f66512338a85dc02024aae5314f",
+            "column": 55
+          },
+          {
+            "coefficient": "0x44c31ee5aa52cc6e072c8495b96e74dad1af2229ccd72e7273b89f9a87cca86e",
+            "column": 56
+          },
+          {
+            "coefficient": "0xf79210eb74de60f3f088c2f9d8a64283b61c1b391e6a5c2947be976ca8c3f228",
+            "column": 57
+          },
+          {
+            "coefficient": "0x3c3528a92f57262f3ecb95df8a157b57ed9d2de659dd04d768292d415f044371",
+            "column": 58
+          },
+          {
+            "coefficient": "0xa73acc534feca5a24c3a669ab9ce853a29fc6b4cd361da2f00f345421654a726",
+            "column": 59
+          },
+          {
+            "coefficient": "0xcd6f18ee9ff09f503e508b74cccadaecaf173c5c0af7234a7af1c8d4b242d418",
+            "column": 60
+          },
+          {
+            "coefficient": "0xb5ae60d0fc32a7010fa6c6a445d9e83f769c4a2f50abf848a0110f533f556693",
+            "column": 64
+          },
+          {
+            "coefficient": "0xce8bf4147ca1c8d9895797747e3ffed863dc9d05658f56b4c95a86093925c985",
+            "column": 65
+          },
+          {
+            "coefficient": "0x83500e23f5636ad9d615e41d0556e4bb7b25ca751364ddca235904b7d9ce4270",
+            "column": 66
+          },
+          {
+            "coefficient": "0xe2978c352269cac75e01f419fe6b50dab744515c881fb71f54518d5450d8ddfa",
+            "column": 67
+          },
+          {
+            "coefficient": "0x8d361e3221896e870ce65ecb727c9bd32db5f09aaedcc757a23fdfdb551aceb0",
+            "column": 71
+          },
+          {
+            "coefficient": "0x762da7758da98f9855c3a54b47c629eb1ebf4358a47e6eb1aabb2d6998d27ade",
+            "column": 73
+          },
+          {
+            "coefficient": "0x44c31ee5aa52cc6e072c8495b96e74dad1af2229ccd72e7273b89f9a87cca86e",
+            "column": 74
+          },
+          {
+            "coefficient": "0x7b8dafb26b533cc3fb5dda64d85f90902d72bf58e696dd37959129ed1a0cfd3d",
+            "column": 75
+          },
+          {
+            "coefficient": "0xeeab0e443fdede24d51dbaff27ec8246253ea100159ed58771c6f4d0eeb541f7",
+            "column": 76
+          },
+          {
+            "coefficient": "0xc214253f54e18e06dadcd798aa1a21e1a730f97176ca8dc7121c5d835b8e1476",
+            "column": 79
+          },
+          {
+            "coefficient": "0xf326617ac8f3d552b4f482f895f48471cde3af8ddb9a6783db0c8ce1092dd7fa",
+            "column": 85
+          },
+          {
+            "coefficient": "0x89503b177db99fd2ce9f44186020212542f1fc8187eebe2cb509d5a20339c2a5",
+            "column": 86
+          },
+          {
+            "coefficient": "0xae852715565cb2e069a418e9862035b7611257756b85de540e8bcc8bb575b9b4",
+            "column": 87
+          },
+          {
+            "coefficient": "0x4b89d687aa1808e39e080687db7c083b69e98a0f480a859714443ea80e82ec6f",
+            "column": 88
+          },
+          {
+            "coefficient": "0xc837d8a5a274117ff83250fede79de829208d084f27fa7bee34dfae837850aec",
+            "column": 89
+          },
+          {
+            "coefficient": "0x6e9e4ed7797871a238b88699dd2f56477805a898e3c7594e8d60f56a4100a40a",
+            "column": 91
+          },
+          {
+            "coefficient": "0x486def134b219f0d4f773d062759bd7c49e3e4c82195a3d6b8416893573c0dd7",
+            "column": 92
+          },
+          {
+            "coefficient": "0x84558cd2d3e8cd666f5cb6707d630c8fea5d43215187e101ccff99bbfad54e8f",
+            "column": 93
+          },
+          {
+            "coefficient": "0x6c65064ef57fd84cd0e21fa877bdc9fbdb7ebfa34f91dc66f1e39a13047bc9dd",
+            "column": 95
+          },
+          {
+            "coefficient": "0x3fffffffc0000000400000000000000000000000400000000000000000000000",
+            "column": 96
+          },
+          {
+            "coefficient": "0x82c82e98a380b6f80ade2951d4fb8d7e1b88ae3519a8a50fb8a2775f479753c5",
+            "column": 100
+          },
+          {
+            "coefficient": "0xf392bcf56a4df1e584b40aa42635f0e3e0a4778cd200a3cc0e797e272d558e3f",
+            "column": 101
+          },
+          {
+            "coefficient": "0x1",
+            "column": 110
+          }
+        ],
+        [
+          {
+            "coefficient": "0x24087f999424d647d2913af3caa9bb3cb2d181d8fec1b65d930c3ff34e84fade",
+            "column": 2
+          },
+          {
+            "coefficient": "0x657be8611128d759e49ef3ebe35ac5019d851292bc475957ca5d5db4c4622dbf",
+            "column": 4
+          },
+          {
+            "coefficient": "0x7320b105edb024f8c834dcb0a04b431a17da64009631e26c64a036cfe91e4a0e",
+            "column": 5
+          },
+          {
+            "coefficient": "0xa987120e97a8afafb03158dd51c482c88249521e8efe70dc6eb39f2ff892497",
+            "column": 6
+          },
+          {
+            "coefficient": "0xf46715d94de2e262ccb96ec897c402e6c3fad7033d60d570797282186f0a148",
+            "column": 7
+          },
+          {
+            "coefficient": "0xdbf780656bdb29b92d6ec50c355644c34d2e7e28013e49a26cf3c00cb17b0521",
+            "column": 8
+          },
+          {
+            "coefficient": "0xad78945b3adc146080112e3103b8ffa66de6f522c57e625c3c9265023469e471",
+            "column": 9
+          },
+          {
+            "coefficient": "0x8cdf4ef9124fdb0837cb234f5fb4bce5e8259c0069ce1d939b5fc93016e1b5f1",
+            "column": 10
+          },
+          {
+            "coefficient": "0x2f25432904ae21d49ac07f0ef82f6a2a8378a3d8b9aaaf28df0f125d2c50c036",
+            "column": 11
+          },
+          {
+            "coefficient": "0x5416ffe82a77a19c269130218433fed4ef61f087e62a3dc73825f1415fecd832",
+            "column": 12
+          },
+          {
+            "coefficient": "0x4e05a738ef79d4b1c35d24ee067bebbd0091900ee785cad32caba404ce20a9e0",
+            "column": 13
+          },
+          {
+            "coefficient": "0x28a47e85a70d62e25e1acbf851ad98fbac3149cb676d538a125907b7b7481072",
+            "column": 14
+          },
+          {
+            "coefficient": "0x4ded4502c4c002f7e8b593f16a554d470f1c56fa813c229b387d78d5b0fb2433",
+            "column": 15
+          },
+          {
+            "coefficient": "0x5a1f8a55193e63e77754271ee7cbcc505c02a1fc9126a874b7d1c3eb408ae1fe",
+            "column": 16
+          },
+          {
+            "coefficient": "0x303e0f1f693036e5fe6a00485ce593ff3d34833f14d1a01bb88bc6909f61af85",
+            "column": 17
+          },
+          {
+            "coefficient": "0x3fab1f0ee260988e84ee2218c55d5c7e4a732abf813336692c8332581cb0f1a1",
+            "column": 18
+          },
+          {
+            "coefficient": "0x746702d9c4bb181e313c38fda1fc298b1b3bd9e77046414d7dc6ee69045e4d20",
+            "column": 19
+          },
+          {
+            "coefficient": "0x6977d9e17a61af1b564433931120019f3f04be8b1424bfb4a0df128e507793ce",
+            "column": 20
+          },
+          {
+            "coefficient": "0x9a84179deed728a71b610c141ca53afe627aed6e43b8a6a835a2a24b3b9dd240",
+            "column": 21
+          },
+          {
+            "coefficient": "0x51653f411344f7cd8bbf8636127583eedc41dba1e0d698e3544c57bae048e179",
+            "column": 22
+          },
+          {
+            "coefficient": "0x3a928280e98084554848b3926cb3d9ee86336ba28fa3569d9b10835fe8af2a76",
+            "column": 23
+          },
+          {
+            "coefficient": "0xd2b3f6793e172ed52c6f87826eac0187f55e0d830ec1dcdae5478e903fb4446f",
+            "column": 24
+          },
+          {
+            "coefficient": "0x69afe5148ea82225dc583ea42bd8d802f23706c1e67b142c74ec5e1608b4c6d",
+            "column": 25
+          },
+          {
+            "coefficient": "0x53a90328389bb94e215328f03c73a00fc11613a7c65297ad5b56c5ea2d3a4a61",
+            "column": 26
+          },
+          {
+            "coefficient": "0x7e7c37fe146f7e03c92076a4bcbf3dde0e17415155e7853ae9544968db5cb567",
+            "column": 27
+          },
+          {
+            "coefficient": "0xa7e6e2465e80de622d160808f604196d2166178c657799f4cff1ba9d5ebfaa3f",
+            "column": 28
+          },
+          {
+            "coefficient": "0x9b941756e1cf18d6fabd10afe4b064a00d8eaa8af018454ab938548cf766ac30",
+            "column": 29
+          },
+          {
+            "coefficient": "0xbbe6cf887b37d2b8de428ae08c157a5ef51afb1184a7d2332e40bdc550e743f8",
+            "column": 30
+          },
+          {
+            "coefficient": "0xeed70d0b4946a36d20db7064f4b78daa0738beb9b016cc96cff6d15ef5e100b7",
+            "column": 31
+          },
+          {
+            "coefficient": "0x4418429833343850d9d88b73d63f9d89fc0b0a73601cca7f3ed7ba63cc78ee70",
+            "column": 32
+          },
+          {
+            "coefficient": "0x1004dbf8a4a7efcb788a21d9ee8bb9975db05ebb2490e022b7d2cdb34a8ce0a8",
+            "column": 33
+          },
+          {
+            "coefficient": "0xb5263c22d7e2b035e271557f09ac8f5bac8d6fab415f47f5765a69dbcf096fbd",
+            "column": 34
+          },
+          {
+            "coefficient": "0x667c0c3845ac44fa9d90049d5e6abb17672d932b4204368919dc54e6c87b83ef",
+            "column": 35
+          },
+          {
+            "coefficient": "0x47eefa82dba960a584ebbc41272ab82d09f475bc5191b695fc82610acc0cf6f7",
+            "column": 36
+          },
+          {
+            "coefficient": "0x640d13c34bc6285753ed47208f2ec6fbf05218f7973e12919ad6e32580e431ec",
+            "column": 37
+          },
+          {
+            "coefficient": "0x420a6d2b86c73b41a3d9d1db6609060d3c33bd78412a670dba24bbed62a0f4f1",
+            "column": 38
+          },
+          {
+            "coefficient": "0xb852227d4b227968e55d28053a0a5c895769f1658bb82b0ec8c11449de71eac3",
+            "column": 39
+          },
+          {
+            "coefficient": "0x9064b9a9fee5f3dfc9edb16d3d7ded6ba2466620c30d1b59bdf3eef581c9c97c",
+            "column": 40
+          },
+          {
+            "coefficient": "0xb3ebbae6afb8868af36426569384357a26a9749f00f4a6eccfc4544a1fab8a20",
+            "column": 41
+          },
+          {
+            "coefficient": "0xf273141c9affcec51c91b1777f2d22bd24b03b3f7dadefb4e6cced6c22a8dfb9",
+            "column": 42
+          },
+          {
+            "coefficient": "0xd7ad423d8b8c6158db5fa0abca7fa0fabe1ab17b8ec517c5b274bd4cdbf628be",
+            "column": 43
+          },
+          {
+            "coefficient": "0xee0c2f0a01f075262afc01d1277291c3ca5e7800e3674ea5b35335103d96050",
+            "column": 44
+          },
+          {
+            "coefficient": "0x75262ddc4cd93e5c6743840d924075ba9774ca36856b133842e2a01ce724ee0a",
+            "column": 45
+          },
+          {
+            "coefficient": "0x669b8ca47194b41c5c31320d5f7e972f4031d9240b082e12173ba3e835f078da",
+            "column": 46
+          },
+          {
+            "coefficient": "0x44e89d8997788511bd0cb161fadc839217205209b849ea3784023f1e2a8fe84c",
+            "column": 47
+          },
+          {
+            "coefficient": "0x50af7408eeb9568937a5f8ac04b27b7ce041cf32a411f5e942f16db00f405ad3",
+            "column": 48
+          },
+          {
+            "coefficient": "0xf7a7f05225f81660a83194ba528b5fdfe5de91ccfd94387c709240b6c145a2b4",
+            "column": 49
+          },
+          {
+            "coefficient": "0xaf7585bdc7e46c5375f7162d78cb5a038c7043c1fb9142e969a652fa8fad9515",
+            "column": 50
+          },
+          {
+            "coefficient": "0xe0e2e0411c4a26bfa035410a139b05a4ac88e21286c88453a1e338877a593a75",
+            "column": 51
+          },
+          {
+            "coefficient": "0xf805745632f109361ea07fa72d41d6dabbb2c59360ed433b09f63512edad29da",
+            "column": 52
+          },
+          {
+            "coefficient": "0xc242bbcb0ecec9fbd4b7522daf7e0f8196458f76fb0b2190f45a2b3dd0d769fe",
+            "column": 53
+          },
+          {
+            "coefficient": "0x1ea1e75882edfb2764f3b4b0e31b81fb78f76f40a8d504dc48b5be05b62105a7",
+            "column": 54
+          },
+          {
+            "coefficient": "0xfc630dbb983ffb5684c9eee5e9686487c38b67370994373724de1e05604dc58c",
+            "column": 55
+          },
+          {
+            "coefficient": "0x73fc0bf5cc60127cbc21188b16041a50e97a3974bfc55111aef12967cb4cdcb",
+            "column": 56
+          },
+          {
+            "coefficient": "0x716dcfc073215da78e9df411b3ee1636b9ad799ef2bd2deabcc23f803e3bc3ab",
+            "column": 57
+          },
+          {
+            "coefficient": "0x278fb048b33cf78fe098f901e19543fb9e9c66364c0542d1c7f2af79146ab54c",
+            "column": 58
+          },
+          {
+            "coefficient": "0x7787613a7b13683e6bfcf1945e80ca9ddb7a0bbb47f2de5f840a06a67fc813f8",
+            "column": 59
+          },
+          {
+            "coefficient": "0xd9585385e2a430f225f257eaabb7bddd3bb9d242b1a2f7872b2a2a822e3aa84a",
+            "column": 60
+          },
+          {
+            "coefficient": "0xe127f3224150ca193041bd20a4be7247ee7bafe954642a56170907a14a1e6830",
+            "column": 61
+          },
+          {
+            "coefficient": "0xb5abf7bc8240a4a999ca5ea41dc10a0e41ee910de8c91b09d08b90239705b7a1",
+            "column": 62
+          },
+          {
+            "coefficient": "0x9e41841363bd25f0eabc6ab27517dbf5274115c37c5f4d28752b5d53703633b1",
+            "column": 63
+          },
+          {
+            "coefficient": "0xab12867cc3df8b23ca692cc41697c2d68b2f4f3c232535a5c42af32e8ae3370b",
+            "column": 64
+          },
+          {
+            "coefficient": "0xed8163b91fc7ad533a677c7e171bf37fb01fe74c2571f921a56f77a3ea4b80ae",
+            "column": 65
+          },
+          {
+            "coefficient": "0x8374de1972d3e3e91f22034b3a55a0d9e307d5514e375f32575df0879fa3d9b3",
+            "column": 66
+          },
+          {
+            "coefficient": "0x6472f732fd13db5068d2d08cea2d9a2f06915499dfd8ed6a5ad8fcfa297be41f",
+            "column": 67
+          },
+          {
+            "coefficient": "0x1ed80cdcbeaf35e7cfbe42df5b418db811845017ab9bd5a9e8f6f85eb5e197cf",
+            "column": 68
+          },
+          {
+            "coefficient": "0xbab8f39c9079aed3c0af8e278e8918170a9c5b9b6c103e9376d9ef6129aefe80",
+            "column": 69
+          },
+          {
+            "coefficient": "0xb08db7b996c91efc6a375355b3b99a663f4d4674d5142b172980ba9cfe9cca5a",
+            "column": 71
+          },
+          {
+            "coefficient": "0xe6b06537dc96249821ac460665dc3a56bc96ee6cbcf4eb9ac364d0447f306978",
+            "column": 73
+          },
+          {
+            "coefficient": "0x212a2f8516836bb500c2a24e0eaaef117dda626a534b82997f9be0ec3284b0bf",
+            "column": 74
+          },
+          {
+            "coefficient": "0x39e896e5afc80e513b9b264d89419d5236fc575836e3fdfc58bb78541dc03f52",
+            "column": 75
+          },
+          {
+            "coefficient": "0xa5f73deb6cf8cc378dc1bc0a85e45290bd874668d1a941483ef5b9f73f9e9d5c",
+            "column": 76
+          },
+          {
+            "coefficient": "0xb2026bcca782ff73bb6cca08137426b2bd328c43f917511d095d11b8fde4c256",
+            "column": 77
+          },
+          {
+            "coefficient": "0x3cff497a9b6fa47a969c2ee1ed455b27f6cdbfc5e4d1aff909e8517979f13736",
+            "column": 78
+          },
+          {
+            "coefficient": "0x6973017dfbb82b76cf9ed73c95e8edc11e966f3fedb52ec26cf3815913dbe523",
+            "column": 79
+          },
+          {
+            "coefficient": "0x3057dc2020304f7065775181f5af024972863465346e257b0d3d782f285cd4c8",
+            "column": 80
+          },
+          {
+            "coefficient": "0x541f719f30b636cbf477ec5734f56cd9aefa39beb33ba6bd365ef56d30686821",
+            "column": 81
+          },
+          {
+            "coefficient": "0xb251e826e764b497f17c7a8036af15e035ab1cbb627b399ac0a2d4f93a4777c0",
+            "column": 85
+          },
+          {
+            "coefficient": "0x2be767ba153a05ceda3209dd8f96ad6f312b248dca6f47bf3c6ad0b5a739743",
+            "column": 86
+          },
+          {
+            "coefficient": "0xca320818e40e1fc76f5b292fdfd676dc47db137d9d47929664e65f3539f5f802",
+            "column": 87
+          },
+          {
+            "coefficient": "0x3c9897b236f6eccd8d51c1901aaaaa9cfd6ea4eab5830c0ccf3d3a8e183d4f33",
+            "column": 88
+          },
+          {
+            "coefficient": "0x513938b3b4f95df26e4b8c8c96594008cdbb8c9a9a3aa0dcb626ab867f87c234",
+            "column": 89
+          },
+          {
+            "coefficient": "0xd68bd64d6f5496ac9e288aa43c5e08dc099dfc933993651d3f18fabdc53f3ac7",
+            "column": 90
+          },
+          {
+            "coefficient": "0xf34b0960d848edf4e80ad0d8ecfddb52aa590c633b7bba23169ce436c4b90b76",
+            "column": 91
+          },
+          {
+            "coefficient": "0xf3b65c8f518a3002622591e76755c11d0eb359479c879a2dd42435ce072b724",
+            "column": 92
+          },
+          {
+            "coefficient": "0x9cffc54c303c1b4b7b2a7b3170a838dca9e9f6406e1995c451b0d490a5b22278",
+            "column": 93
+          },
+          {
+            "coefficient": "0xa814cf050942a9eef55845baf59be81f5e3e900147dc7e6b529c69f15caf80a6",
+            "column": 95
+          },
+          {
+            "coefficient": "0xdf01f1899f6a9ef7d20497271c231a5e2e79531fb38a064cd246c2d6a16b22b",
+            "column": 96
+          },
+          {
+            "coefficient": "0x7064eb5a12ba537c5a79eccbac4a22254c8aeca854d9599d47657f84c0b4b622",
+            "column": 97
+          },
+          {
+            "coefficient": "0x90a279c6f83082acc9f0c1bc1f2524c3fd7c6544abfa410e20b5b01410d4cf84",
+            "column": 98
+          },
+          {
+            "coefficient": "0x5ffd2957ffa74fac808f767ea4444e0dad8a2fa70fed5fbfcd479deee64a498",
+            "column": 99
+          },
+          {
+            "coefficient": "0xaa320c4d4440576d8bb435c2f9b16df17541f7be27d68e17ff3ba69b06cf0bfd",
+            "column": 100
+          },
+          {
+            "coefficient": "0x829a926241da6e071939c74a30c04f11a3ac402aca6cabfa1588947f670a2eb0",
+            "column": 101
+          },
+          {
+            "coefficient": "0xa79841864edad08bca9ec08da2c4cacbdf26795e4cacc8438873af3f09b999fc",
+            "column": 102
+          },
+          {
+            "coefficient": "0x512348c4d5b9fe88d576d8f97f678dcaf19a1b9b700b9e4ee6c2c8130b9125a2",
+            "column": 103
+          },
+          {
+            "coefficient": "0x145928e5a3121bd9ef4126f5bd73f79864b7b83c15aa0c1bbfba3e04102cfaf2",
+            "column": 105
+          },
+          {
+            "coefficient": "0x45bdcae5562391222c315aa0deddb2754786ccd25dd86b2d1162ce192351d43d",
+            "column": 106
+          },
+          {
+            "coefficient": "0x1",
+            "column": 111
+          }
+        ],
+        [
+          {
+            "coefficient": "0x20f297eef16b2e321a91c98531533e125270ab38393ab1375d95c5d1cd8ae7ca",
+            "column": 2
+          },
+          {
+            "coefficient": "0x38c411ba6855f6b50ffec5863fc32282b262f9b22ee386ba1b7738a8bf716d8d",
+            "column": 4
+          },
+          {
+            "coefficient": "0x35f481fb7e93c7149439759a2d2618cb9e04e5a072814aaa74e76caa70ba5289",
+            "column": 5
+          },
+          {
+            "coefficient": "0x8fb068714099320277042126de37f8e7dceb5abc72f2143ca9e463eeb4fbf29f",
+            "column": 6
+          },
+          {
+            "coefficient": "0xf5678ede1685750604fcea722ae3b7d377db6adf171018f23914c60d0076db68",
+            "column": 7
+          },
+          {
+            "coefficient": "0xdf0d68100e94d1cee56e367aceacc1edad8f54c8c6c54ec8a26a3a2e32751835",
+            "column": 8
+          },
+          {
+            "coefficient": "0x84ee78111635bd82309e782dc866616740b68eb0fbec4a196f617c2f8b223f2d",
+            "column": 9
+          },
+          {
+            "coefficient": "0xca0b7e03816c38ec6bc68a65d2d9e73461fb1a608d7eb5558b1893558f45ad76",
+            "column": 10
+          },
+          {
+            "coefficient": "0x863c1157e22bc443959c78fdde2b9b87b1090404c7ca3f5f9165d650b422ffb1",
+            "column": 11
+          },
+          {
+            "coefficient": "0x963816f9aa7a7e7d2eb2dc3eb9d0aa1663e94f608d925823787bc881154f5d0e",
+            "column": 12
+          },
+          {
+            "coefficient": "0xa7483d1395cae326beec33932f5f3cc814315deb98c1e072ae5e143c00c70424",
+            "column": 13
+          },
+          {
+            "coefficient": "0xb1fa58c610862b4f3ca2db11f9841442ff6e6ff2187a352cd3545bfb31df561f",
+            "column": 14
+          },
+          {
+            "coefficient": "0x5270b3bdaccbfbc5032c3579c71797ad1741463e377be10daf0a9cf3e54a828f",
+            "column": 15
+          },
+          {
+            "coefficient": "0x58d873bc8d09ccce48bd6c387b2e363e7893bf2126f4f513d27946c77d5e5ee7",
+            "column": 16
+          },
+          {
+            "coefficient": "0xbf0524a276648f5c6da5baf3854845e07b150ef7a9a425862a2531274ebeba1c",
+            "column": 17
+          },
+          {
+            "coefficient": "0x635a03cc96e93b5eaa3db02b283c6337fb96d17b9099e3b3ddfd8ddb404263f3",
+            "column": 18
+          },
+          {
+            "coefficient": "0xcfad706c226caa65b333c04bf6f3ffd340096011062a2cb17a53db712336542e",
+            "column": 19
+          },
+          {
+            "coefficient": "0x4946fc1d19d5baba4b81d59fda36d8627a65f4a5ebd5ba0713a78e253d511fd2",
+            "column": 20
+          },
+          {
+            "coefficient": "0xc73bee4497aa094bf0013a79c03cdd7d4d9d064ed11c7945e488c757408e9272",
+            "column": 21
+          },
+          {
+            "coefficient": "0x9703276b561346617eaea855998792c6f41c5f9cd7de85d4f9d6eec79576d06b",
+            "column": 22
+          },
+          {
+            "coefficient": "0x63ffd4f01af01df75a1031b24b73ba1c2af6ca211284db3cc42274b31a9de873",
+            "column": 23
+          },
+          {
+            "coefficient": "0xcbfa3ac427e228abd3816e832dff545c27cd6ba373c72c155bc3d3eb23589eb9",
+            "column": 24
+          },
+          {
+            "coefficient": "0x2d4c0985c1e8d12bd390787d9153fe780aa1f27df13e23251ab8716fc04bbb90",
+            "column": 25
+          },
+          {
+            "coefficient": "0x1105a99fa5d5e1f555de28a20f6f294074012547634301c7197fadf3995f12f0",
+            "column": 26
+          },
+          {
+            "coefficient": "0xa3f8614fe9c7ffc2a30f99be6835f7f46dd45c3a1ab7ebe2cc48028e58b6b212",
+            "column": 27
+          },
+          {
+            "coefficient": "0x7366576652b831935b7f06bc2c1a055431a631cabcb8723f9845666fce4a1221",
+            "column": 28
+          },
+          {
+            "coefficient": "0x40a166fc5244e485b05f8236b570cf413deb2c486819e5703d530126facad191",
+            "column": 29
+          },
+          {
+            "coefficient": "0x3d8beab23fedae6eb8f75887fee0274da21893d39061d370ea3fd7a6fa7ea2d5",
+            "column": 30
+          },
+          {
+            "coefficient": "0x8ed4335485c580e2df37d7a677726921d64e0336ceb4c01517054119295fd681",
+            "column": 31
+          },
+          {
+            "coefficient": "0x60be035e2bd57583134f8534a52fe77fc28058e8db81ba2af351b76302c164ff",
+            "column": 32
+          },
+          {
+            "coefficient": "0x9861f3a2d64afa3f30d0bd2f9f4aa245f6a7057f80dc1dbaea1b7543c624969e",
+            "column": 33
+          },
+          {
+            "coefficient": "0xe8bba0e94517dd2506d530f4f6b226989478f2dae8fc7cdecc35af3657521764",
+            "column": 34
+          },
+          {
+            "coefficient": "0x644fb5f3140c4d99f76a4e70da5007db6d36429ed3fe7d29989f60f3c99d9669",
+            "column": 35
+          },
+          {
+            "coefficient": "0xeb611f7ba931107d585d66ab5961a5b0e25e16949121a1a9e6ba1fe1bfe1ce32",
+            "column": 36
+          },
+          {
+            "coefficient": "0x6470f2dbd6921153de796f309892b8ad48d5bd72fc23e7fa2974ed019ee794c",
+            "column": 37
+          },
+          {
+            "coefficient": "0xc950cba8c0a85ecdb0f5ec24f21087ccb2a5d5529cf538d2fc67e934b23d7733",
+            "column": 38
+          },
+          {
+            "coefficient": "0x2bb3de6d51eb63edb646572e2a73dc752b46699e3ef672cf9c6550fadabce0ba",
+            "column": 39
+          },
+          {
+            "coefficient": "0x103794a37f87f99c422143fd1c78003e15773c134497eafd1bb55dc710a346a2",
+            "column": 40
+          },
+          {
+            "coefficient": "0x3fa0db5ec52db737e1374c9b5239ccd4cbe510b50a8158049a86a172889afd2e",
+            "column": 41
+          },
+          {
+            "coefficient": "0x8e66462071b6a69e8fddcb0bf048c89843b4bcd5a2ef5dbe9ecd2f279ea508ec",
+            "column": 42
+          },
+          {
+            "coefficient": "0xf0b1b43318659e646b94f318b6d23357f4118f3bef547b49eb25831c542eaea2",
+            "column": 43
+          },
+          {
+            "coefficient": "0xaccb8476f8279a14b5e1693ce215952d015be5f876a9d10b7fa20d7927508d54",
+            "column": 44
+          },
+          {
+            "coefficient": "0x1469b3778c004e8728faf79bc8e89f696bf188b215d14e8c5616ba0c026c50d2",
+            "column": 45
+          },
+          {
+            "coefficient": "0x5d9e27a044f9f8ae3c1696c4ef320cfcdd153fcb0b2b23c379ebbcb71614a54a",
+            "column": 46
+          },
+          {
+            "coefficient": "0xbee8b0d0ac5468d5f682d3e0b0cf0fc88fce0fd8f9513d87edfc72af09d40d91",
+            "column": 47
+          },
+          {
+            "coefficient": "0xb2520999da1fbe344b09d9f53159e2a69905fda71597d8a440227644e9043efe",
+            "column": 48
+          },
+          {
+            "coefficient": "0x67da8596e05ef9fe387be634ce46a2db7c0846af1dad80ca2e08cdaaa4e7693",
+            "column": 49
+          },
+          {
+            "coefficient": "0xaa4f1f7550621deeefd23f4da8c360e3b66145ceed586b70e36917671534eb71",
+            "column": 50
+          },
+          {
+            "coefficient": "0x70c095d3c264bf4902742cd8763a1df5a273d12b320cbcb2860ac6c5e89eb957",
+            "column": 51
+          },
+          {
+            "coefficient": "0x9903b73655237939eb2ca95398b03725d32f2c923902003507e141293fe1dd7",
+            "column": 52
+          },
+          {
+            "coefficient": "0xb8657b3d57f2dddcad348abf38d6b3fb7a9422cd137a360332c1422b19b0706d",
+            "column": 53
+          },
+          {
+            "coefficient": "0x5eb71ba6e19d7c66c80d7451242b8fbb2aa7eb9e1c68d2c478a37cbc1bbe8df5",
+            "column": 54
+          },
+          {
+            "coefficient": "0x294de407df41ff260b4e27db328980891f455501bcdfe4d8f43c7d620951257c",
+            "column": 55
+          },
+          {
+            "coefficient": "0xe6824308b0305b6cd1f1ff3fba2f931184fd929bba433595e6667286657d0691",
+            "column": 56
+          },
+          {
+            "coefficient": "0x73f0a707ff492b0c7f42203d2e807fa79a8e3b18a94f10d6988ac66c4ce4b078",
+            "column": 57
+          },
+          {
+            "coefficient": "0xc286b0b7f5721920483449682c7083d92513327513e321f03eca8a66db97f0f6",
+            "column": 58
+          },
+          {
+            "coefficient": "0x4f0730cc51e7e46362aec44605595f69cae7a7380084f1ddb8fa06c556b581e7",
+            "column": 59
+          },
+          {
+            "coefficient": "0x708fe246198bb6ee66b346bd7e9d6108746fd2175284bbaa1c2766cbb9cc81ab",
+            "column": 60
+          },
+          {
+            "coefficient": "0x6a9267ed2a2b15e5b58309345b77b3dea367babe8be30356607384bb2a18886e",
+            "column": 61
+          },
+          {
+            "coefficient": "0xa00d5bcf8be9771bbb12f4e568449b332fdd19c36de657bba1df1949931650df",
+            "column": 62
+          },
+          {
+            "coefficient": "0xbab8f39c9079aed3c0af8e278e8918170a9c5b9b6c103e9376d9ef6129aefe80",
+            "column": 63
+          },
+          {
+            "coefficient": "0xa8b55b8a7d609cecd8ac6eefafe64df1798aeaa985d2a4bd27e8180d30075bcf",
+            "column": 64
+          },
+          {
+            "coefficient": "0x752960fbda6dd61678051047c836549cb07f50033e066b3c63687dd8bf420d71",
+            "column": 65
+          },
+          {
+            "coefficient": "0xd84bdc336743e83a40d28332edb29846cae1dd0c1990f8f5c14e50e81c888aee",
+            "column": 66
+          },
+          {
+            "coefficient": "0xfaa7d6ec5d9bc9f03514eca54525107798a912f362b59ae46c536585b3c107b7",
+            "column": 67
+          },
+          {
+            "coefficient": "0x956d9811d5d4ea1b4a7cf6cba4884c215c984542741cfca99f8c7b44d5e77791",
+            "column": 68
+          },
+          {
+            "coefficient": "0x7ecab10c32c5becd14ab4df9f2fcf284e1a736553db57dee4717df1522cb46ef",
+            "column": 69
+          },
+          {
+            "coefficient": "0x1798b1b3637afcc7d5663d649bfbedae40ca343bae5eba858ec0dc597db42717",
+            "column": 71
+          },
+          {
+            "coefficient": "0xcb36da945f11a4a9c8e307009497b2ac4af0600e8ab5dac99dece58172099a32",
+            "column": 73
+          },
+          {
+            "coefficient": "0xd0c2a62bba52e01a63b9af6bf0b5a0eb9d07c9f4bd98b15b961d90eec7626998",
+            "column": 74
+          },
+          {
+            "coefficient": "0x1c415bc31db373ae3f662b3888d25f257248bc07d341bfd68ad66d55895b8a83",
+            "column": 75
+          },
+          {
+            "coefficient": "0xca5f9fdd618848f98d5125109df797e6388af197018637f1f946cc7a02e68b14",
+            "column": 76
+          },
+          {
+            "coefficient": "0xeede4d29ba5b0998e594d4e6b1bcb96bf463f24c21df274a63f788c75639bef2",
+            "column": 77
+          },
+          {
+            "coefficient": "0x6f5d863807cf7d54360f3e43e0dadb3c02839abc5405bef1df4a4febef2b307b",
+            "column": 78
+          },
+          {
+            "coefficient": "0x98212133ff6ec9428dfc510594c5d5b16f9a0f0c26eb659282abaa1df9f98b08",
+            "column": 79
+          },
+          {
+            "coefficient": "0x9da2bde8f174f4b4e46990d94e3e803cf32b866ce9515398300ed773d8acdebe",
+            "column": 80
+          },
+          {
+            "coefficient": "0xda1c1e2fd9c84ad32f245b9b80088dd0c437a3e0b29af51990be9a6353956b81",
+            "column": 81
+          },
+          {
+            "coefficient": "0xc35950efca4a395c9017f708d6a95a0681913c7d4c599b60f62fc369f0dbd95b",
+            "column": 85
+          },
+          {
+            "coefficient": "0xa42d7b4dc4e7f425d3f2671de231790a3f19f77cc9d7fd182384583a898cf9d9",
+            "column": 86
+          },
+          {
+            "coefficient": "0x56abcaaebc9da69a16e41c970bd762696faa121dae4693e3f7a884694f66af6e",
+            "column": 87
+          },
+          {
+            "coefficient": "0x831ef44aeaffd5ed6f1218b4ad282f21774381c717985fdabba2c590713f564d",
+            "column": 88
+          },
+          {
+            "coefficient": "0xdadf1f091843504c9538b43039e06cb4a34017427ceb748e237e09ad8e3834fb",
+            "column": 89
+          },
+          {
+            "coefficient": "0x56d5dd112a41048dff711ae5ad9840e5b79e2bd2956de4c06ab28a91f0c8cf7a",
+            "column": 90
+          },
+          {
+            "coefficient": "0x34361bf7fccfd2d3076701ca5d3a3d568ccfd964738acbe19dad594fa47f13d4",
+            "column": 91
+          },
+          {
+            "coefficient": "0x6593ef9360d3550192055f919d6905e706dbef4c17be4c792d3dd41e1512aa7b",
+            "column": 92
+          },
+          {
+            "coefficient": "0x8dce24a780d4418ef96c95e58196913ba1bbd6ef0cad3cfb8023fd7d77af44f3",
+            "column": 93
+          },
+          {
+            "coefficient": "0x2a923409dc08ed100ed8321469a5c616583a5ccdbe756e5f46d54af43b803339",
+            "column": 95
+          },
+          {
+            "coefficient": "0xba5094a57c5ae222af3e835be94344aee87946f54d91267b053f988284818a2",
+            "column": 96
+          },
+          {
+            "coefficient": "0x1ed80cdcbeaf35e7cfbe42df5b418db811845017ab9bd5a9e8f6f85eb5e197cf",
+            "column": 97
+          },
+          {
+            "coefficient": "0x4a5408427dbf5b576635a15be23ef5f1be116ef31736e4f62f746fdc68fa485e",
+            "column": 98
+          },
+          {
+            "coefficient": "0x61be7beb9c42da101543954d8ae8240ad8beea3d83a0b2d78ad4a2ac8fc9cc4e",
+            "column": 99
+          },
+          {
+            "coefficient": "0x7b617519bca5b4d3bda5ec5fc0cceceb03606dcfd293b9aeecf4e935094af121",
+            "column": 100
+          },
+          {
+            "coefficient": "0x38457226969b19481facb22bfebd61e194ef2686908d9bfd5e3e3ddc5ea6ae74",
+            "column": 101
+          },
+          {
+            "coefficient": "0x4552b49a17a97ed55a37c40830a5832e0a277d95ea67d5efb5566776520a0c28",
+            "column": 102
+          },
+          {
+            "coefficient": "0x9e25895e0748c09761929a133c18e7a968605375112ba2e988ef1eda19983a40",
+            "column": 103
+          },
+          {
+            "coefficient": "0xcd4080657e9c45fbfd041bf4bf59951510bbed4199e16951b2486c37bca78aae",
+            "column": 105
+          },
+          {
+            "coefficient": "0x30ffa44f9b7aba85068a401218bcd166411c79d102d40401103f5dbb9d27ee06",
+            "column": 106
+          },
+          {
+            "coefficient": "0x1",
+            "column": 112
+          }
+        ],
+        [
+          {
+            "coefficient": "0x76abfeb549781b87ffb9073c42696295ca0cc9011beded21c43c3eefb0c8a824",
+            "column": 0
+          },
+          {
+            "coefficient": "0xdf33380f22eacd562b472b689479bb10edc2655a68881133e96ba64625010adc",
+            "column": 1
+          },
+          {
+            "coefficient": "0x53789cb58a71de4e18a98d6828484a9a275f43802f08439fac94994e89439a99",
+            "column": 2
+          },
+          {
+            "coefficient": "0x28635aa37865ce536fcb93f7e952a26be39f615b4c827bcbe0d3f280611c297b",
+            "column": 3
+          },
+          {
+            "coefficient": "0x37681bba8ef5f5f69256f6b3135f2af00b987935496855e86e12a0efa4b5fa7d",
+            "column": 4
+          },
+          {
+            "coefficient": "0x86ef3c0cd39efa53256f3582102ea5c4636960de3b8a179af2af3996af344db1",
+            "column": 5
+          },
+          {
+            "coefficient": "0xff5e5c86e863f97a537b27c4c6ea9ef359b9566598701743e0f41218ae3e84f6",
+            "column": 6
+          },
+          {
+            "coefficient": "0x54b08518397606169f57a8607f6dd7d2b9e4752792019269844e8cc116aa13f1",
+            "column": 7
+          },
+          {
+            "coefficient": "0xa66027cba78704cf5d2f8bd53856b576b91eb5aa45112c26fe9c287683a4bf46",
+            "column": 8
+          },
+          {
+            "coefficient": "0xe94fb11c67199f48babdc69b94204ea90a3cec167c72588fe96249ced3c037b1",
+            "column": 9
+          },
+          {
+            "coefficient": "0x9196d0f08324b5ddb30fc667cfb4f98a0a5cbefc2ecd2965dfb72779abde4959",
+            "column": 10
+          },
+          {
+            "coefficient": "0xeacf8053b7cf4e6ebd3033e4d9b67e23ef35952f5065f7ec08614a0f4cba35a8",
+            "column": 11
+          },
+          {
+            "coefficient": "0xb798b0b16ea0e48e03e4a685bb99af8086f9782a359b1ab445f9fdd9a50504e4",
+            "column": 12
+          },
+          {
+            "coefficient": "0x321954e4ab3ee9c0fd779f7e5da8589478f49ee40b53b098f0f8cc5d064bd442",
+            "column": 13
+          },
+          {
+            "coefficient": "0x77f47c1b1b23b19ea0226b871b82b2fe58889ae8b9a05ebe971b670732bd79b7",
+            "column": 14
+          },
+          {
+            "coefficient": "0xe2c7522597fa4ee8d931cf6ff178e10469134d54e438658ef9e4fe4d62b87ea5",
+            "column": 15
+          },
+          {
+            "coefficient": "0x964a7704dce5b9d71223ff3f2f9e79001114065d6211b788fa2b3dbc6d9e8cea",
+            "column": 16
+          },
+          {
+            "coefficient": "0xbcf15e2b47b501466fc8ffc53c071492506d36c119b220e5602a453de801846f",
+            "column": 17
+          },
+          {
+            "coefficient": "0x34f587e074cca3253fc44e090b2149bf9eb16600d814f70076bb613f808507eb",
+            "column": 18
+          },
+          {
+            "coefficient": "0xf609bcd762273df4f1d7978e36f0c3a9caa21bcb1aef923e8f5958bb8f6e2090",
+            "column": 19
+          },
+          {
+            "coefficient": "0x77ccd2b84afcdfaed54b519467493ea2791743944d68fd755a47a85a9f869746",
+            "column": 20
+          },
+          {
+            "coefficient": "0x41a9a9b57a3c2f641a966484584ecd6d72b53248259bce4e4056b40254cc3c3b",
+            "column": 21
+          },
+          {
+            "coefficient": "0x678ebaa37638c1aa0433aadfd7b1732e554c8b2a581c2754fafb8e5791a11b80",
+            "column": 22
+          },
+          {
+            "coefficient": "0x769bbeaeae72031f93830e36476c2c344836272a38bb3c88acb259877ae85ddf",
+            "column": 23
+          },
+          {
+            "coefficient": "0xf8bebbe5b6a713d906ca36388f1c3e234e20f0d32249be12d13c9ae1d1197783",
+            "column": 24
+          },
+          {
+            "coefficient": "0xd2176f15fef025e9a497ada9fc584c98e1182841732e6a5df2429d21cc6d1df3",
+            "column": 25
+          },
+          {
+            "coefficient": "0x9a359a1e25a3458619b22aef90e5e5222b7a3e2198bab4d43c4dde7a3654c444",
+            "column": 26
+          },
+          {
+            "coefficient": "0xee3901c770f269ef8f697fa08476a5fcd688961295dbfd8a13e705915af91dee",
+            "column": 27
+          },
+          {
+            "coefficient": "0xc85598ead575381edd3754d4b65ead04ad7c2b30dac05247e531899651b46df7",
+            "column": 28
+          },
+          {
+            "coefficient": "0xe36a4048fc8dd4e7772b6a2079489d576856f74ffc6d55338aa74409594e0d1e",
+            "column": 29
+          },
+          {
+            "coefficient": "0x164cb404329dd54ace27cfbe4c0a41e85ac02236c26f0bb25ec89c0cee01cad0",
+            "column": 30
+          },
+          {
+            "coefficient": "0xd4858bd43086aeb77b4e43ee0b33f801e398c6cc52260b0600812f195ba1434",
+            "column": 31
+          },
+          {
+            "coefficient": "0x3e5473e7242387f8b945fc8701776ec80f65975592493f8c5e5287e0ac91a392",
+            "column": 32
+          },
+          {
+            "coefficient": "0x4306564f866c92c3a9d3ec8e57c77ca6ac5148f6e5b582e2d68c5b1f9fdf47c",
+            "column": 33
+          },
+          {
+            "coefficient": "0x1b6845d38d57b2f56375c786900a3111ec377be760a82a56f7ca7aba5b79cc03",
+            "column": 34
+          },
+          {
+            "coefficient": "0x7c3218c50fdded46c4c8451a64a3d28c40f39d03c23b4519ac62129b236894db",
+            "column": 35
+          },
+          {
+            "coefficient": "0xdcae1aca6d94f6960b6459f9cadedd968fa9948f8de9ce6459ee815938a3500b",
+            "column": 36
+          },
+          {
+            "coefficient": "0xaae260fb085389c0cc841df8c69bd5490ec21dd752170a712bed398b05ad2393",
+            "column": 37
+          },
+          {
+            "coefficient": "0xed1588d867fe0e64f856443e8c7163d671e765b002fc918d0d353b1d4af05e3e",
+            "column": 38
+          },
+          {
+            "coefficient": "0x9ae333e34c17cb8ba56f2255d3e476f143a8a2f7f8aa91e6047a3e26f1fea5a8",
+            "column": 39
+          },
+          {
+            "coefficient": "0x8af3f663454764014d589224c688c7ba1028f6529d693b6a5bec8da87db7d26",
+            "column": 40
+          },
+          {
+            "coefficient": "0x8a9d8533755fe627fb388afe0ca3f00aa1a0eec9963ddafd8b643adafb62c852",
+            "column": 41
+          },
+          {
+            "coefficient": "0x7663979b02c1e09d46a2d8b0c0b644624573e63788f2fad6150064d2066608a4",
+            "column": 42
+          },
+          {
+            "coefficient": "0x25c47272ca878f6b550a18679363a9bd05a5c37551881e5087bbdaf1f5145ff8",
+            "column": 43
+          },
+          {
+            "coefficient": "0xc8e769b4a6ee22d0e249f5d43a5cbf40622583e78a8b010143ce9b2f76c31951",
+            "column": 44
+          },
+          {
+            "coefficient": "0x98678f081783b6cb340d2e79659158be4654dc3aa7208dad3b86538df3f5fb2e",
+            "column": 45
+          },
+          {
+            "coefficient": "0x258814166c9603d170fe45c933c2e4ddb8c6fa79db8e00047f19ce586983cc15",
+            "column": 46
+          },
+          {
+            "coefficient": "0x78b2b2d6c91b25c43a39395450cca68307984a7ac25660ec91be862b7d3ebfa2",
+            "column": 47
+          },
+          {
+            "coefficient": "0xc7c405526f9ee5aa643e2bb5fd618bc1635bedc7c3d51273a32d1e8f5a1f1122",
+            "column": 48
+          },
+          {
+            "coefficient": "0x14b9dc7b72168de3be8f0357b807ab436562f1b995e2683e5e781893827efe19",
+            "column": 49
+          },
+          {
+            "coefficient": "0xa8dfa9406a28a0759491fc23b83fac389f61cda521177a63f82fd3c40fdaa63c",
+            "column": 50
+          },
+          {
+            "coefficient": "0x8a16d6b4a63250261c77ffd735e2f4fc89a5007a0831f2def9bffb8ffda15524",
+            "column": 51
+          },
+          {
+            "coefficient": "0x1661aa5880c837e5929cc441b90613f7dc8d2bb048053e37ba52d4e01ba9224",
+            "column": 52
+          },
+          {
+            "coefficient": "0xecab514ab5c9cd2bdc8d40b2654ed09e2fc2bdf17c3742ce4848c923d067b5f1",
+            "column": 53
+          },
+          {
+            "coefficient": "0x967155467ea28a348dd7fe54bc972059ef7318a640d39fed2339deace9cbdfd4",
+            "column": 54
+          },
+          {
+            "coefficient": "0x85bfc83a447183e6a4aefdcf263e7c5c6ffeb581aad6c3203178677f6bd65749",
+            "column": 55
+          },
+          {
+            "coefficient": "0xb902d4cba0b9c0d7bc05d4c766af19c5a3c41f50fe6a8bd290c52aedacf54b68",
+            "column": 56
+          },
+          {
+            "coefficient": "0x7fa4c50fc25dd8071950c10ba1194d54b08b7a8ffa7234248b952a137cc96f2f",
+            "column": 57
+          },
+          {
+            "coefficient": "0x31fae21d40fad2b46e7a21a322e64923336f6478bf5c88aa9d765534cf6658f3",
+            "column": 58
+          },
+          {
+            "coefficient": "0x79708ba848457f79d67100c1441abe735a6116872c02c34d1b41d49a168d056",
+            "column": 59
+          },
+          {
+            "coefficient": "0x3e87d131e26ebf7d80fe772532427eb0da6459b47d81e3c289706852f4f49c58",
+            "column": 60
+          },
+          {
+            "coefficient": "0xee2cc6b61742f57bb448f0bb3ebca971936cc0fb87a24d1f80004baded66634c",
+            "column": 61
+          },
+          {
+            "coefficient": "0x2f9d7e92576a4b7e0b8ff67bd78b2ab5033217f158573240f0b60f3a9ec25d28",
+            "column": 62
+          },
+          {
+            "coefficient": "0xc6cc0df7c54459b5a7e9434c456af1959d9819a0a0599555886aff39320f8d23",
+            "column": 63
+          },
+          {
+            "coefficient": "0x9b6d438c15219530abcc7a526db53b0ad4dc5cde7babeadb89bd5f059a09ba78",
+            "column": 64
+          },
+          {
+            "coefficient": "0xc2683205503ac47a3f05e41eaf1f7ed183410f7f40320ac357fcb0291e7b8d67",
+            "column": 65
+          },
+          {
+            "coefficient": "0x2ea412c7ac27faca2fbe544d156bb087c12250b979ecbb5a72cda15fd28cec22",
+            "column": 66
+          },
+          {
+            "coefficient": "0x952f5ff8782341ae7345cae44107aee760162cd434080911086356b081d7569d",
+            "column": 67
+          },
+          {
+            "coefficient": "0x66b0d610f9e3c9de65d22aa61ec1bc15dea921c8d421ef88b1a72d7014f8da21",
+            "column": 68
+          },
+          {
+            "coefficient": "0x59996b5de51101774dd64f4e489b7d5e79c04907f0a651b1d3066d6774a06017",
+            "column": 69
+          },
+          {
+            "coefficient": "0x595e294b949b4614a96ceb2887de3163c0ffa606cf5c67639b4c60fe6345e2b",
+            "column": 71
+          },
+          {
+            "coefficient": "0x247fbb6b1005ddb52680396ad40e76933d2f50e8b8741ae169b524b335749ec5",
+            "column": 73
+          },
+          {
+            "coefficient": "0xc52c0b1ee3c0704bb8980b861588cc6e721084da030494fe83821d074a39b55d",
+            "column": 74
+          },
+          {
+            "coefficient": "0xfe960cf2db3fd61d95b12ee1aa9bc61cd0b25d0db7f77ccbeb18ec797a28a8cf",
+            "column": 75
+          },
+          {
+            "coefficient": "0x86e2bc549f7952f2b8a2be496702ebb197894232f8674b3e72e0765c699e6ea8",
+            "column": 76
+          },
+          {
+            "coefficient": "0x99d4b16cfa342449bcb763edde16d2414d9f6f974bd0bdba3f07d97060854635",
+            "column": 77
+          },
+          {
+            "coefficient": "0x1254434910965f8dee76674a1887fa328511915ab42d0eed33eea5d1e7b9b217",
+            "column": 78
+          },
+          {
+            "coefficient": "0x2b35d582f1c076ba7f8174152e48876b72b798db581b86411e3e7223c44a2df0",
+            "column": 80
+          },
+          {
+            "coefficient": "0x20123e45e78ec048f9d3f51ed4c3a48888f9c642aadd55ea7866f58f4cbcc2d3",
+            "column": 81
+          },
+          {
+            "coefficient": "0x55dfb05793dc4abb69e22d1dc1359a6c364afd1459fc1c331c0ebe13b2891294",
+            "column": 82
+          },
+          {
+            "coefficient": "0x5116d3f3b5fa03b6a859c3b401a339cd18dc5f283cef53d50968bbee5beed424",
+            "column": 83
+          },
+          {
+            "coefficient": "0x2101cb206066362c1d89d2d8b3a18baa138408905bf0f2603778f108c9129c8e",
+            "column": 84
+          },
+          {
+            "coefficient": "0xa8b79ee0acf400833e3cb8c762c2c4618d0ed7722d12c276ca17051c41ed1012",
+            "column": 85
+          },
+          {
+            "coefficient": "0x5d0c9ab2c69bf7a295d388f9aeb2594898984f164ec74a81c6d3abeec2ecc5f8",
+            "column": 86
+          },
+          {
+            "coefficient": "0x950477e9d7af9339d182591a2b36cf26f81a273f3c2a8104aea3d4acb629ab0",
+            "column": 87
+          },
+          {
+            "coefficient": "0xbba41d9dddb540e25b4fd39e24e32e8084b91c904fde59f8033ca994e12ef1db",
+            "column": 88
+          },
+          {
+            "coefficient": "0x4a8f8ed2f692e64a6377bb178ccbbc302ae25212d3d20f93fee3b7b1666faa3b",
+            "column": 89
+          },
+          {
+            "coefficient": "0x71efa3f6e97fc01cb5f1f04af1e62201eda7cbaa0941893639250b249d229c7f",
+            "column": 90
+          },
+          {
+            "coefficient": "0xc6798bb1e1ffc7ea8fe94b51ad8eb27aedc933007a5bd0b3346830856fe0294a",
+            "column": 91
+          },
+          {
+            "coefficient": "0xf154f783d846250bcc8609870e13a3690495ed3f63027e6b8829da5f9a6e4674",
+            "column": 92
+          },
+          {
+            "coefficient": "0xfab6ba0dfd06d8306384d8e345863838e70a366e9c07c1dc5801705981074724",
+            "column": 93
+          },
+          {
+            "coefficient": "0x6edfd97baafed9243fb4b9665a14e787a0f7967bd8c286be4ff5a4a11df409f5",
+            "column": 95
+          },
+          {
+            "coefficient": "0x739ab426e5a39686fb210b03ee9b586707623c835d7bedeff976e5771a155166",
+            "column": 96
+          },
+          {
+            "coefficient": "0x3ab3e22525ed510af440c29554339dc3bdacf5d718542fc2196020a4d750139e",
+            "column": 97
+          },
+          {
+            "coefficient": "0xf5d66acec1c47c6366d99107c8e86fccb1bb82620be94338d9c4c843e3cb1677",
+            "column": 98
+          },
+          {
+            "coefficient": "0xcd2a526185a4d6f31d7868fb5b9aa506fcfb50dc8dfaaba613988e82c40ea105",
+            "column": 99
+          },
+          {
+            "coefficient": "0xc5390f25e9608f12fa32140299ff78c40f82633dccfe361aec84b060b174c5e1",
+            "column": 100
+          },
+          {
+            "coefficient": "0xf69e16817b8a1f41c20526b5b40bf5d83919bf9b5b6ebbfd9a91548e6b9a8782",
+            "column": 101
+          },
+          {
+            "coefficient": "0xfa410eb9843593307251861e6de0702ef06731fa4322854b5d7080da5c2f5819",
+            "column": 102
+          },
+          {
+            "coefficient": "0x6736baa5cdf8371d429b83827e43ef659f84dcf0aa1c3f2f94d858b281fdd720",
+            "column": 103
+          },
+          {
+            "coefficient": "0x1699b666d11fbf6f0c9df4e025032c7ada33444e79a6b61016c612b0b3f046f8",
+            "column": 105
+          },
+          {
+            "coefficient": "0x289ef02bc96eed0ab52d5f7faad2bff81fbe2f5d1d51e80090317df98844a8ba",
+            "column": 106
+          },
+          {
+            "coefficient": "0x2101cb206066362c1d89d2d8b3a18baa138408905bf0f2603778f108c9129c8e",
+            "column": 107
+          },
+          {
+            "coefficient": "0x1",
+            "column": 108
+          },
+          {
+            "coefficient": "0x73bb977f999d9e3bff03dc122e7eacec5850a4ed3793a10c335d5130eec536ad",
+            "column": 109
+          },
+          {
+            "coefficient": "0x5116d3f3b5fa03b6a859c3b401a339cd18dc5f283cef53d50968bbee5beed424",
+            "column": 113
+          },
+          {
+            "coefficient": "0x84072c818198d8b076274b62ce862ea84e1022416fc3c980dde3c423244a7238",
+            "column": 114
+          },
+          {
+            "coefficient": "0x1",
+            "column": 115
+          }
+        ]
+      ],
+      "kernel_dimension": 8,
+      "riemann_roch_basis": [
+        "1",
+        "x",
+        "x^2",
+        "y",
+        "y^2",
+        "x*y",
+        "(x-r2*y)^2*x",
+        "(x-r2*y)^2*y"
+      ],
+      "scope": "eight good symmetric functions; destination Weil-basis bridge remains open",
+      "symmetric_product_columns": 120
+    }
+  },
+  "format": "nist-333-symmetric-lift-space-v1",
+  "method": "symbolic restriction of 120 symmetric triple products to a pairwise diagonal",
+  "scope": "function-space gate only; no signed map"
+}
