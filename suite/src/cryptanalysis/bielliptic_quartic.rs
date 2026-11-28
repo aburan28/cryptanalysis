@@ -1034,7 +1034,9 @@ mod tests {
                     continue;
                 };
                 if certificate.terms.len() != 4
-                    || certificate.terms.iter().any(|&(_, multiplicity)| multiplicity != 1)
+                    || certificate.terms.iter().any(|&(point, multiplicity)| {
+                        point == QuarticPoint::Infinity || multiplicity != 1
+                    })
                 {
                     continue;
                 }
