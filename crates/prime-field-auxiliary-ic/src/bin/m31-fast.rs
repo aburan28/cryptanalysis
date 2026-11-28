@@ -498,6 +498,7 @@ fn graph4_dag_base(
     curve: Curve<31>,
     columns: usize,
     root_count: usize,
+    base_seed: u64,
     signed_edges: bool,
     power_anchors: bool,
     torus_roots: bool,
@@ -539,12 +540,26 @@ fn graph4_dag_base(
     if points.len() != root_count {
         return Err("graph4 DAG root construction exhausted x search".into());
     }
-    let mut state = 0x243f_6a88_85a3_08d3u64;
+    // Seed 1 retains the previously published graph exactly. Other seeds use
+    // a separate SplitMix64 stream so even the zero seed is nondegenerate.
+    let mut state = if base_seed == 1 {
+        0x243f_6a88_85a3_08d3u64
+    } else {
+        base_seed
+    };
     let mut next = |bound: usize| {
-        state ^= state << 13;
-        state ^= state >> 7;
-        state ^= state << 17;
-        (state as usize) % bound
+        if base_seed == 1 {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            (state as usize) % bound
+        } else {
+            state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+            let mut value = state;
+            value = (value ^ (value >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+            value = (value ^ (value >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+            ((value ^ (value >> 31)) as usize) % bound
+        }
     };
     let mut witnesses = Vec::with_capacity(columns - root_count);
     if power_anchors {
@@ -889,32 +904,38 @@ fn run() -> std::result::Result<bool, String> {
             base
         }
         "graph4dag" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, false, false)?;
+            let (base, rows) =
+                graph4_dag_base(c, columns, graph_roots, base_seed, false, false, false)?;
             seed_rows = rows;
             base
         }
         "graph4dag-signed" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, false, false)?;
+            let (base, rows) =
+                graph4_dag_base(c, columns, graph_roots, base_seed, true, false, false)?;
             seed_rows = rows;
             base
         }
         "graph4powerdag" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, true, false)?;
+            let (base, rows) =
+                graph4_dag_base(c, columns, graph_roots, base_seed, false, true, false)?;
             seed_rows = rows;
             base
         }
         "graph4powerdag-signed" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, true, false)?;
+            let (base, rows) =
+                graph4_dag_base(c, columns, graph_roots, base_seed, true, true, false)?;
             seed_rows = rows;
             base
         }
         "graph4powerdag-torus" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, false, true, true)?;
+            let (base, rows) =
+                graph4_dag_base(c, columns, graph_roots, base_seed, false, true, true)?;
             seed_rows = rows;
             base
         }
         "graph4powerdag-torus-signed" => {
-            let (base, rows) = graph4_dag_base(c, columns, graph_roots, true, true, true)?;
+            let (base, rows) =
+                graph4_dag_base(c, columns, graph_roots, base_seed, true, true, true)?;
             seed_rows = rows;
             base
         }
@@ -1007,4 +1028,59 @@ fn run() -> std::result::Result<bool, String> {
     let cold_ns = start.elapsed().as_nanos();
     println!("{{\"schema\":\"m31-e2e-native/v1\",\"p\":2147483647,\"a\":2,\"b\":14,\"n\":{n},\"G\":[1,814455902],\"Q\":[{},{}],\"method\":\"{method}\",\"base_kind\":\"{base_kind}\",\"torus_subset_depth\":{},\"columns\":{columns},\"summands\":{summands},\"seed\":{seed},\"base_seed\":{base_seed},\"group_size\":{group_size},\"graph_roots\":{graph_roots},\"seed_relations\":{},\"max_ms\":{max_ms},\"max_queries\":{max_queries},\"lanes\":{lanes},\"chunk\":{chunk},\"bitmap_bits\":{bitmap_bits},\"status\":\"{status}\",\"scalar\":{scalar},\"stop_reason\":{reason},\"base_construction_ns\":{base_ns},\"group_preparation_ns\":{preparation_ns},\"pair_index_ns\":{index_ns},\"online_ns\":{online_ns},\"extra_certificate_replay_ns\":{extra_replay_ns},\"cold_to_report_ns\":{cold_ns},\"cold_scope\":\"main-entry through result serialization preparation and math teardown; final stdout emission and runtime startup excluded\",\"setup_pair_counts\":{setup_stats},\"online_pair_counts\":{probe_stats},\"phase_profile_ns\":{phase},\"work\":{stats},\"base_points\":{points:?},\"certificate\":{proof},\"producer_only\":true}}",q.x(),q.y(),torus_depth.map_or("null".into(),|d|d.to_string()),seed_rows.len());
     Ok(status == "solved")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dag_base_seed_changes_exact_zero_rows() {
+        let curve = Curve::<31>::new(2, 14).unwrap();
+        for (signed, power, torus) in [
+            (false, false, false),
+            (true, false, false),
+            (false, true, false),
+            (true, true, false),
+            (false, true, true),
+            (true, true, true),
+        ] {
+            let mut bases = Vec::new();
+            for seed in [0, 1, 2] {
+                let (base, rows) =
+                    graph4_dag_base(curve, 32, 5, seed, signed, power, torus).unwrap();
+                assert_eq!(rows.len(), 27);
+                for row in &rows {
+                    assert_eq!((row.a, row.b), (0, 0));
+                    let mut sum = None;
+                    for term in row.decomposition.summands() {
+                        let mut point = base.representatives()[term.index];
+                        if term.negative {
+                            point = curve.negate(point).unwrap();
+                        }
+                        sum = curve.add(sum, Some(point)).unwrap();
+                    }
+                    assert_eq!(sum, None);
+                }
+                let (repeat, repeat_rows) =
+                    graph4_dag_base(curve, 32, 5, seed, signed, power, torus).unwrap();
+                assert_eq!(base.representatives(), repeat.representatives());
+                assert_eq!(rows, repeat_rows);
+                bases.push(base.representatives().to_vec());
+            }
+            assert_ne!(bases[0], bases[1]);
+            assert_ne!(bases[1], bases[2]);
+        }
+    }
+
+    #[test]
+    fn default_seed_retains_legacy_graph_fixture() {
+        let curve = Curve::<31>::new(2, 14).unwrap();
+        let (base, _) = graph4_dag_base(curve, 32, 5, 1, true, true, false).unwrap();
+        let points = base.representatives();
+        assert_eq!(
+            [0, 5, 10, 15, 20, 25, 31].map(|i| points[i].x()),
+            [1002, 27782015, 409157343, 888217651, 1310519455, 1529532863, 1878230383]
+        );
+    }
 }
