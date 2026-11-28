@@ -200,6 +200,20 @@ pub fn reduced_128_128(n: usize) -> Primitive {
     build("SKINNY-128/128", 8, 1, 40, n)
 }
 
+/// SKINNY-64/64 (TK1 only, 32 rounds) reduced to its first `n` rounds
+/// (`1..=32`). `symmetric::skinny` has no 64/64 variant; the description is
+/// gated against a reference derived from that module's cell helpers (TK1
+/// schedule only), and its outputs are self-generated, not the paper's
+/// SKINNY-64-64 vector (which is not readable from this repository).
+pub fn reduced_64_64(n: usize) -> Primitive {
+    build("SKINNY-64/64", 4, 1, 32, n)
+}
+
+/// Full SKINNY-64/64 (32 rounds), see [`reduced_64_64`].
+pub fn skinny64_64() -> Primitive {
+    reduced_64_64(32)
+}
+
 /// Full SKINNY-64/128 (`symmetric::skinny::Skinny64_128`).
 pub fn skinny64_128() -> Primitive {
     reduced_64_128(36)
@@ -286,6 +300,44 @@ mod tests {
             r::mix_columns(&mut st);
         }
         st.to_vec()
+    }
+
+    /// SKINNY-64/64: the TK1-only round function with the reference
+    /// module's helpers, `n` rounds (no 64/64 vector is readable from the
+    /// repository, so these outputs are self-generated).
+    fn ref64_64(key: &[u8], pt: &[u8], n: usize) -> Vec<u8> {
+        let mut st = r::bytes_to_nibbles(pt.try_into().unwrap());
+        let mut tk = r::bytes_to_nibbles(key.try_into().unwrap());
+        let mut rc = 0u8;
+        for _ in 0..n {
+            for c in st.iter_mut() {
+                *c = r::S4[*c as usize];
+            }
+            rc = r::next_rc(rc);
+            st[0] ^= rc & 0xF;
+            st[4] ^= (rc >> 4) & 3;
+            st[8] ^= 2;
+            for i in 0..8 {
+                st[i] ^= tk[i];
+            }
+            tk = r::permute_tk(&tk);
+            r::shift_rows(&mut st);
+            r::mix_columns(&mut st);
+        }
+        r::nibbles_to_bytes(&st).to_vec()
+    }
+
+    #[test]
+    fn skinny64_64_matches_derived_reference() {
+        let mut g = rng(0x5103);
+        for n in [1usize, 2, 3, 8, 31, 32] {
+            let p = reduced_64_64(n);
+            p.validate().unwrap();
+            for _ in 0..300 {
+                let (k, pt) = (rand_vec(&mut g, 8), rand_vec(&mut g, 8));
+                assert_eq!(eval(&p, &k, &pt), ref64_64(&k, &pt, n), "n={n}");
+            }
+        }
     }
 
     #[test]

@@ -11,6 +11,7 @@ pub mod aes_ext;
 pub mod ascon;
 pub mod blake2b;
 pub mod blake2s;
+pub mod camellia;
 pub mod chacha;
 pub mod des;
 pub mod gift;

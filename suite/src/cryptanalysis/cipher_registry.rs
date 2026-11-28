@@ -31,6 +31,8 @@
 //! | name | primitive |
 //! |---|---|
 //! | `skinny64-128`, `skinny128-128` (`-Nr`) | SKINNY with the 128-bit key-only tweakey of `symmetric::skinny` (36 / 40 rounds) |
+//! | `skinny64-64` (`-Nr`) | SKINNY-64/64, 32 rounds (not in `symmetric::skinny`; gated against a derived reference) |
+//! | `camellia128` (`-Nr`) | Camellia-128 (18 rounds; post-whitening follows the last kept round) |
 //! | `gift64`, `gift128` (`-Nr`) | GIFT-64-128 (28 rounds), GIFT-128-128 (40 rounds) |
 //! | `serpent128` (`-Nr`) | Serpent-128 as implemented in `symmetric::serpent` (32 rounds; a cut version keeps the cut round whole, no post-whitening) |
 //! | `sm4` (`-Nr`) | SM4 (32 rounds; the output reverse transform stays after the last kept round) |
@@ -55,8 +57,8 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-    aes128, aes_ext, ascon, blake2s, chacha, des, gift, keccak, present128, present80, serpent,
-    sha1_compress, sha256_compress, simon, skinny, sm4, speck, toyspn,
+    aes128, aes_ext, ascon, blake2s, camellia, chacha, des, gift, keccak, present128, present80,
+    serpent, sha1_compress, sha256_compress, simon, skinny, sm4, speck, toyspn,
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -230,6 +232,8 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "aes256" => return Some((aes_ext::aes256(), default_key_bytes(32))),
         "sha1" => return with_default(sha1_compress::sha1_compress()),
         "des" => return with_default(des::des()),
+        "camellia128" => return with_default(camellia::camellia128()),
+        "skinny64-64" => return with_default(skinny::skinny64_64()),
         "blake2s" => return with_default(blake2s::blake2s_compress()),
         _ => {}
     }
@@ -282,6 +286,8 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "present128" if n <= 31 => with_default(present128::reduced(n)),
         "aes192" if n <= 12 => Some((aes_ext::reduced_192(n, true), default_key_bytes(24))),
         "aes256" if n <= 14 => Some((aes_ext::reduced_256(n, true), default_key_bytes(32))),
+        "camellia128" if n <= 18 => with_default(camellia::reduced(n)),
+        "skinny64-64" if n <= 32 => with_default(skinny::reduced_64_64(n)),
         "des" if n <= 16 => with_default(des::reduced(n)),
         "blake2s" if n <= 10 => with_default(blake2s::rounds(n)),
         "chacha-w8" | "chacha-w16" | "chacha-w32" if n >= 1 => {
@@ -621,7 +627,7 @@ mod tests {
     }
 
     /// Instances of the WP6 families used by the registry and panel tests.
-    const WP6_INSTANCES: [&str; 21] = [
+    const WP6_INSTANCES: [&str; 23] = [
         "skinny64-128-4r",
         "skinny128-128-3r",
         "gift64-4r",
@@ -643,6 +649,8 @@ mod tests {
         "gift64-28r",
         "ascon-p",
         "des-4r",
+        "camellia128-4r",
+        "skinny64-64-4r",
     ];
 
     /// Every WP6 name resolves, validates, evaluates, and the full-round
@@ -653,6 +661,8 @@ mod tests {
         for b in [
             "skinny64-128",
             "skinny128-128",
+            "skinny64-64",
+            "camellia128",
             "gift64",
             "gift128",
             "serpent128",
@@ -728,7 +738,8 @@ mod tests {
             "sha1-81steps",
             "blake2s-11r",
             "des-17r",
-            "skinny64-64",
+            "camellia128-19r",
+            "skinny64-64-33r",
             "sha1-0steps",
         ] {
             assert!(RegisteredCipher::from_name(n).is_none(), "{n}");
@@ -750,6 +761,7 @@ mod tests {
         for name in WP6_INSTANCES {
             let report = auto_attack_with(name, opts.clone())
                 .unwrap_or_else(|e| panic!("panel failed for {name}: {e}"));
+            eprintln!("panel {name}: {} ms", report.elapsed_ms);
             assert!(
                 report.elapsed_ms < 60_000,
                 "{name}: {} ms",
