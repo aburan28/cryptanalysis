@@ -41,7 +41,7 @@ fn certificate(c: &MultiCertificate) -> String {
 }
 fn main() -> std::process::ExitCode {
     if std::env::args().any(|a| a == "--help" || a == "-h") {
-        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
+        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
         return std::process::ExitCode::SUCCESS;
     }
     match run() {
@@ -71,6 +71,7 @@ fn run() -> std::result::Result<bool, String> {
     let mut max_queries = 4_000_000;
     let mut lanes = 64usize;
     let mut chunk = 64usize;
+    let mut bitmap_bits = 20usize;
     let mut method = "indexed";
     let mut base_kind = "interval";
     let mut profile = false;
@@ -95,6 +96,7 @@ fn run() -> std::result::Result<bool, String> {
             "--max-queries" => max_queries = parse(&args[i], value)?,
             "--lanes" => lanes = parse(&args[i], value)?,
             "--chunk" => chunk = parse(&args[i], value)?,
+            "--bitmap-bits" => bitmap_bits = parse(&args[i], value)?,
             "--method" => method = value,
             "--base" => base_kind = value,
             _ => return Err(format!("unknown flag {}", args[i])),
@@ -106,6 +108,9 @@ fn run() -> std::result::Result<bool, String> {
     }
     if !(1..=1024).contains(&lanes) || !(1..=16384).contains(&chunk) {
         return Err("lanes must be 1..=1024 and chunk 1..=16384".into());
+    }
+    if bitmap_bits != 20 && bitmap_bits != 22 {
+        return Err("bitmap bits must be 20 or 22".into());
     }
     if method != "indexed" && method != "direct" {
         return Err("method must be indexed or direct".into());
@@ -162,7 +167,10 @@ fn run() -> std::result::Result<bool, String> {
     let preparation_ns = prepared_at.elapsed().as_nanos();
     let build = Instant::now();
     let index = if method == "indexed" {
-        Some(PairIndex::new(&base, 4_194_304, chunk).map_err(|e| e.to_string())?)
+        Some(
+            PairIndex::new_with_bitmap_bits(&base, 4_194_304, chunk, bitmap_bits)
+                .map_err(|e| e.to_string())?,
+        )
     } else {
         None
     };
@@ -235,6 +243,6 @@ fn run() -> std::result::Result<bool, String> {
     drop(index);
     drop(base);
     let cold_ns = start.elapsed().as_nanos();
-    println!("{{\"schema\":\"m31-e2e-native/v1\",\"p\":2147483647,\"a\":2,\"b\":14,\"n\":{n},\"G\":[1,814455902],\"Q\":[{},{}],\"method\":\"{method}\",\"base_kind\":\"{base_kind}\",\"torus_subset_depth\":{},\"columns\":{columns},\"summands\":{summands},\"seed\":{seed},\"base_seed\":{base_seed},\"max_ms\":{max_ms},\"max_queries\":{max_queries},\"lanes\":{lanes},\"chunk\":{chunk},\"status\":\"{status}\",\"scalar\":{scalar},\"stop_reason\":{reason},\"base_construction_ns\":{base_ns},\"group_preparation_ns\":{preparation_ns},\"pair_index_ns\":{index_ns},\"online_ns\":{online_ns},\"extra_certificate_replay_ns\":{extra_replay_ns},\"cold_to_report_ns\":{cold_ns},\"cold_scope\":\"main-entry through result serialization preparation and math teardown; final stdout emission and runtime startup excluded\",\"setup_pair_counts\":{setup_stats},\"online_pair_counts\":{probe_stats},\"phase_profile_ns\":{phase},\"work\":{stats},\"base_points\":{points:?},\"certificate\":{proof},\"producer_only\":true}}",q.x(),q.y(),torus_depth.map_or("null".into(),|d|d.to_string()));
+    println!("{{\"schema\":\"m31-e2e-native/v1\",\"p\":2147483647,\"a\":2,\"b\":14,\"n\":{n},\"G\":[1,814455902],\"Q\":[{},{}],\"method\":\"{method}\",\"base_kind\":\"{base_kind}\",\"torus_subset_depth\":{},\"columns\":{columns},\"summands\":{summands},\"seed\":{seed},\"base_seed\":{base_seed},\"max_ms\":{max_ms},\"max_queries\":{max_queries},\"lanes\":{lanes},\"chunk\":{chunk},\"bitmap_bits\":{bitmap_bits},\"status\":\"{status}\",\"scalar\":{scalar},\"stop_reason\":{reason},\"base_construction_ns\":{base_ns},\"group_preparation_ns\":{preparation_ns},\"pair_index_ns\":{index_ns},\"online_ns\":{online_ns},\"extra_certificate_replay_ns\":{extra_replay_ns},\"cold_to_report_ns\":{cold_ns},\"cold_scope\":\"main-entry through result serialization preparation and math teardown; final stdout emission and runtime startup excluded\",\"setup_pair_counts\":{setup_stats},\"online_pair_counts\":{probe_stats},\"phase_profile_ns\":{phase},\"work\":{stats},\"base_points\":{points:?},\"certificate\":{proof},\"producer_only\":true}}",q.x(),q.y(),torus_depth.map_or("null".into(),|d|d.to_string()));
     Ok(status == "solved")
 }
