@@ -1,0 +1,27 @@
+{
+  "schema": "m31-seeded-graph-manifest/v1",
+  "commit": "e246597edc008df9880d9803d33bfe547090cafa",
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "public_sha256": "dc724fc613d9c2b824b90d59c876f1f7f84b3273d8d607c648e1ba3fbc089252",
+  "bsgs_source_sha256": "86d95155326188626fcfb98ddc6fc4e90bdb827a0b7b586eb4d2d78d224105b1",
+  "rho_source_sha256": {
+    "common.hpp": "7f54ac2b36ebb0bf569a7a5ae2a376706e336582a74e822d9e04c3f7fab3414e",
+    "compare_rho.cpp": "430b7f5e022314f3a2f2fabac66bd0a6a1deee93cd91395520a48ad831a47de2"
+  },
+  "source_sha256": {
+    "experiments/prime-field-auxiliary-ic/m31-seeded-graph/PROTOCOL.md": "d51dedb7d52fa28e988af776186db7810d3ba66bb801d04cf3fd0424586a9810",
+    "experiments/prime-field-auxiliary-ic/m31-seeded-graph/run.py": "a9d3d2f69a52fee554819569a158f1e28a34863840b63104d694fa861970ebf8",
+    "experiments/prime-field-auxiliary-ic/m31-m2-basis-screen/run.py": "d66e9f06312ff9b9ad8918b5bdf149b31b255651455245f4653d8c0d79f5ae99",
+    "crates/prime-field-auxiliary-ic/src/bin/m31-fast.rs": "74173c49f9b1fd21d2fa33a7ebdb4cf62e6210a562444d6e9c91eaf7c762d39d",
+    "crates/prime-field-auxiliary-ic/src/field.rs": "a7ed21f1a3cd689cf12b1732dec53f2e4397f2d0dda4521b3f7a55902df7f7a2",
+    "crates/prime-field-auxiliary-ic/src/pair_index.rs": "581eed68787dff28a29f76dc0eba2551860dcc5c26c99b6e63873d38be63b318",
+    "crates/prime-field-auxiliary-ic/src/solve.rs": "66921d39713dcf8a64c08f26dc86e1a6fd8a8b07092ed605e88ed2754422c4b9",
+    "crates/prime-field-auxiliary-ic/src/circuit.rs": "b90f8120d7032f6793528be0ea7625c42d461cf8690b0b25c52c0b94e09848bc",
+    "crates/prime-field-auxiliary-ic/src/graph.rs": "2c4e90857662ec1fea3504a35c9e22fff5ed39d80a8397434b68048d13fe90e3"
+  },
+  "binary_sha256": {
+    "ic": "4b75b8a07de0011a83a775baffa9af9714e50aceb1fd0aa0e3a21e640c7be8e0",
+    "bsgs": "c98774ebd61118bb67b94750529b605d2e0f447644da5e824b06a2e68fc42b01",
+    "rho": "2e36712c92ba750df934da5e95afef0b869332c1d01324339724c7689a63fe31"
+  }
+}
