@@ -1,0 +1,72 @@
+[
+  {
+    "returncode": 0,
+    "stdout": "{\"mode\":\"control\",\"status\":\"solved\",\"Q\":[1767503692,244402461],\"seed\":9839525299909398863,\"scalar\":264620306,\"queries\":493,\"relations\":193,\"rank\":192,\"entries\":38025,\"setup_ns\":891917,\"lookups\":0,\"hits\":0,\"total_ns\":530349958}",
+    "stderr": "",
+    "timeout": false,
+    "target": 0,
+    "replicate": 0,
+    "mode": "control",
+    "q": [
+      1767503692,
+      244402461
+    ],
+    "seed": 9839525299909398863,
+    "wall_ns": 646744333,
+    "cpu_ns": 279824000,
+    "result": {
+      "mode": "control",
+      "status": "solved",
+      "Q": [
+        1767503692,
+        244402461
+      ],
+      "seed": 9839525299909398863,
+      "scalar": 264620306,
+      "queries": 493,
+      "relations": 193,
+      "rank": 192,
+      "entries": 38025,
+      "setup_ns": 891917,
+      "lookups": 0,
+      "hits": 0,
+      "total_ns": 530349958
+    },
+    "independent_answer_valid": true
+  },
+  {
+    "returncode": 0,
+    "stdout": "{\"mode\":\"three_one\",\"status\":\"solved\",\"Q\":[1767503692,244402461],\"seed\":9839525299909398863,\"scalar\":264620306,\"queries\":493,\"relations\":193,\"rank\":192,\"entries\":4932383,\"setup_ns\":293291000,\"lookups\":136016,\"hits\":201,\"total_ns\":300584208}",
+    "stderr": "",
+    "timeout": false,
+    "target": 0,
+    "replicate": 0,
+    "mode": "three_one",
+    "q": [
+      1767503692,
+      244402461
+    ],
+    "seed": 9839525299909398863,
+    "wall_ns": 316082042,
+    "cpu_ns": 154544000,
+    "result": {
+      "mode": "three_one",
+      "status": "solved",
+      "Q": [
+        1767503692,
+        244402461
+      ],
+      "seed": 9839525299909398863,
+      "scalar": 264620306,
+      "queries": 493,
+      "relations": 193,
+      "rank": 192,
+      "entries": 4932383,
+      "setup_ns": 293291000,
+      "lookups": 136016,
+      "hits": 201,
+      "total_ns": 300584208
+    },
+    "independent_answer_valid": true
+  }
+]

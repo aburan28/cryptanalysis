@@ -433,6 +433,32 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         )?;
         Ok((outcome, workspace.stats().clone()))
     }
+    /// Recover with a caller-supplied batch decomposition oracle. The shared
+    /// collector checks each accepted row by point addition and replays the
+    /// complete recovery certificate before returning a scalar. Preparation
+    /// of the oracle is external and must be charged by the caller.
+    pub fn solve_multi_with_batch_decomposer<F>(
+        &self,
+        summands: u8,
+        target: Point,
+        config: &Config,
+        mut batch: F,
+    ) -> Result<MultiSolveOutcome>
+    where
+        F: FnMut(u8, &[Option<Point>]) -> Result<Vec<Option<MultiSignedRelation>>>,
+    {
+        self.search_multi_with(
+            summands,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |_, _| unreachable!("batch adapter handles every lane"),
+            Some(&mut batch),
+        )
+    }
     /// Run the indexed collector with a caller-supplied lane-round candidate
     /// screen. Each target receives two flags per canonical pair entry, in
     /// the order exposed by `PairIndex::screen_points`. The screen may skip
