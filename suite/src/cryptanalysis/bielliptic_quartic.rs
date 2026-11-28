@@ -308,6 +308,23 @@ impl Cover {
         )
     }
 
+    /// For a nonvertical line on `C`, return the elliptic parabola cut out by
+    /// its norm: `y = (m*x+t)^2`. A vertical line has norm `(x-x0)^2` instead.
+    /// The returned coefficients describe a direct elliptic relation control.
+    pub fn line_norm_parabola(&self, line: Line) -> Result<Option<(u64, u64)>, Error> {
+        if self.line(line.a, line.b, line.c)? != line {
+            return Err(Error::InvalidLine);
+        }
+        if line.b == 0 {
+            return Ok(None);
+        }
+        let inv = pow(line.b, self.p - 2, self.p);
+        Ok(Some((
+            sub(0, line.a * inv % self.p, self.p),
+            sub(0, line.c * inv % self.p, self.p),
+        )))
+    }
+
     fn on_line(&self, line: Line, point: QuarticPoint) -> bool {
         match point {
             QuarticPoint::Infinity => line.a == 0,
@@ -980,6 +997,76 @@ mod tests {
         assert_eq!(sum, EcPoint::Infinity);
         assert_eq!(cover.group_order(), 59);
         assert_eq!(cover.rational_points().len(), 45);
+    }
+
+    #[test]
+    fn p3_mod4_signed_lifts_and_parabola_norm_match() {
+        // This residue class also contains P-192. The fixture itself is tiny.
+        let cover = Cover::new(103, 100, 15).unwrap(); // a = -3 (mod 103)
+        assert_eq!(cover.group_order(), 113);
+        let points = cover.rational_points();
+        assert_eq!(points.len(), 113);
+        let image: BTreeSet<_> = points
+            .iter()
+            .copied()
+            .map(|point| cover.image(point).unwrap())
+            .collect();
+        assert_eq!(image.len(), 57); // O and one point of each +/- pair.
+        for x in 0..cover.p {
+            for &y in &cover.square_roots[cover.rhs(x) as usize] {
+                let point = EcPoint::Affine { x, y };
+                assert_ne!(
+                    image.contains(&point),
+                    image.contains(&cover.neg(point).unwrap())
+                );
+            }
+        }
+
+        // Compare a complete quartic line section with the direct elliptic
+        // parabola, including all four roots over the original base field.
+        let mut checked = 0;
+        for &left in points.iter().skip(1).take(20) {
+            for &right in points.iter().skip(1).take(20) {
+                if left >= right {
+                    continue;
+                }
+                let Some(certificate) = cover.line_relation(left, right).unwrap() else {
+                    continue;
+                };
+                let Some((m, t)) = cover.line_norm_parabola(certificate.line).unwrap() else {
+                    continue;
+                };
+                if certificate.terms.len() != 4
+                    || certificate.terms.iter().any(|&(point, multiplicity)| {
+                        point == QuarticPoint::Infinity || multiplicity != 1
+                    })
+                {
+                    continue;
+                }
+                let direct: BTreeSet<_> = (0..cover.p)
+                    .filter(|&x| {
+                        let h = (m * x + t) % cover.p;
+                        pow(h, 4, cover.p) == cover.rhs(x)
+                    })
+                    .map(|x| {
+                        let h = (m * x + t) % cover.p;
+                        EcPoint::Affine {
+                            x,
+                            y: h * h % cover.p,
+                        }
+                    })
+                    .collect();
+                let projected: BTreeSet<_> = certificate
+                    .terms
+                    .iter()
+                    .map(|&(point, _)| cover.image(point).unwrap())
+                    .collect();
+                assert_eq!(direct, projected);
+                cover.verify_relation(&certificate).unwrap();
+                checked += 1;
+            }
+        }
+        assert!(checked > 0);
     }
 
     #[test]
