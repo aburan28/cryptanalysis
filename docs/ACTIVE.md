@@ -51,7 +51,7 @@
 
 - [ ] CT302 bind primitive pricing to dual full 695-record native logs (ChatGPT, started 2026-11-21, branch research/ct302-full-native-log-admission-20261121, PR #1912): reuse existing whole-population comparator and CT301 frozen-vector gate; source-only controls first; no native timing/PCC claim.
 
-- [ ] CT311 direction/sector-resolved CT248 C169/C13/D physical-cost frontier (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): 48 paired exact-source rows, 24+24 directions and six per sector; CT304-admitted full 695 logs required for production, synthetic positive/negative and sector-reversal source-only controls. No native provenance, measured speedup or PCC from tests; owner-approved six-S3-object custody and physical hardware remain blocked.
+- [ ] CT311 direction/sector-resolved CT248 C169/C13/D physical-cost frontier (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): 48 paired exact-source rows, 24+24 directions and six per sector; CT304-admitted full 695 logs required for production, synthetic positive/negative and sector-reversal source-only controls. No native provenance, measured speedup or PCC from tests; owner-approved six-S3-object custody and physical hardware remain blocked. [pcc:unverified]
 
 - [ ] CT304/CT309/CT310 full-native evidence gate on existing draft PR #1912 (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121): dual-695 audited receipts, seven-slot clock nesting and new plan-only bounded full-native pair producer with exact retained binaries; source-only CI #45029620704 passed (mock/benign children only). Approved original S3 six-object custody, actual physical C169/C13a/C13b/D/N2_actual, complete cold single-target ECDLP cost, independent PCC, per-process RSS and protected merge gates remain open; no paid compute.
 
@@ -59,7 +59,7 @@
 
 - [ ] CT300 authentic 48-vector norm-pricing admission fix (ChatGPT, started 2026-11-21, branch research/ct300-authentic-scalar-fixture-20261121, PR #1904): correct the real fixed-chain scalar and literal C13 counts; freeze genuine fixture source gates; retain draft until inherited CI/review/PCC gates are satisfied.
 
-- [ ] CT312 source-admission clock/byte fix (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): reject every called but zero-ns direct/retained C169/C13/D primitive and preserve exact receipt-bound stdout bytes for SHA256 even with CRLF; only source mocks, no native measurement or speedup.
+- [ ] CT312 source-admission clock/byte fix (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): reject every called but zero-ns direct/retained C169/C13/D primitive and preserve exact receipt-bound stdout bytes for SHA256 even with CRLF; only source mocks, no native measurement or speedup. [pcc:unverified]
 
 - [x] CT313 retain bounded failed-native capture bytes and separate SHA-bound refusal receipts (ChatGPT, started 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): four nonzero/timeout/overflow/spawn mocks, independent source-only failure receipt checker and four SHA tamper refusals; [source CI #45045972591](https://github.com/isogeny-labs/cryptanalysis/actions/runs/45045972591) passed at d1a31e2b. No native model execution, complete solver, authenticated S3 or PCC.
 
@@ -69,7 +69,7 @@
 
 ## Priority
 
-- Complete cold single-target source-curve ECDLP improvement against retained-lift, optimized rho, BSGS and frontier IC, with C169/C13a/C13b/D/N2_actual, setup, linear algebra, memory and independently signed PCC all charged.
+- Complete cold single-target source-curve ECDLP improvement against retained-lift, optimized rho, BSGS and frontier IC, with C169/C13a/C13b/D/N2_actual, setup, linear algebra, memory and independently signed PCC all charged. [pcc:unverified]
 # Active goal and items
 
 Owner-pinned work queue. `tools/goal_brief.py` prints this file at the start
