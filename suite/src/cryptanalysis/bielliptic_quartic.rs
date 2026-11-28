@@ -1015,7 +1015,10 @@ mod tests {
         for x in 0..cover.p {
             for &y in &cover.square_roots[cover.rhs(x) as usize] {
                 let point = EcPoint::Affine { x, y };
-                assert_ne!(image.contains(&point), image.contains(&cover.neg(point).unwrap()));
+                assert_ne!(
+                    image.contains(&point),
+                    image.contains(&cover.neg(point).unwrap())
+                );
             }
         }
 
