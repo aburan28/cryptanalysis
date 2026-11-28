@@ -45,7 +45,15 @@ factor improvement of this specific collector if replicated. [pcc:unverified]
 The triple table's first payload for an x value can cancel an outer term and
 hide an alternative. The observed panel still reached the same row counts and
 rank for every matched seed. That empirical equality does not prove complete
-four-sum coverage. The next decisive work is a separately frozen confirmation
-with matched rho, peak memory and a Lean group-law statement about the
-three-plus-one witness construction; a Lean timing inequality would add no
-algorithmic evidence.
+four-sum coverage.
+
+`Witness.lean` kernel-checks the generic additive-group orientation rule:
+given that an x match is the stored triple or its negation, and given the
+outer subtraction, the reconstructed four signed terms sum to the target.
+It compiled with Lean 4.28.0 and Mathlib using `lake env lean` in the local
+`ecdlp-lean-check` environment. This is not a Rust refinement, coverage proof,
+or timing theorem.
+
+The next decisive work is a separately frozen confirmation with matched rho
+and memory across all arms. A Lean timing inequality would add no algorithmic
+evidence.
