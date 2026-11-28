@@ -42,3 +42,41 @@ comparator, not a lower bound or a strongest-known reference. The result has
 local producer standing only and requires fresh-seed confirmation plus a
 Lean proof of the payload identity before a broader performance claim.
 [pcc:unverified]
+
+## Fresh-seed confirmation
+
+`CONFIRM_PROTOCOL.md` froze three new basis seeds, the same five public
+targets and unchanged 2.0 paired wall/CPU plus 12/15 win gates before the
+confirmation ran. `knownlog.rs` matched the first panel's source hash
+byte-for-byte. All 30 fresh-process B256/rho arms completed. The independent
+`confirm_verify.py` replayed all 15 B256 bases and exact signed witnesses and
+checked all 30 public answers; each matched pair recovered the same scalar.
+There were no failures, timeouts or bounded-unknown outcomes. [pcc:unverified]
+
+| Confirmation metric | B256 | Archived rho |
+| --- | ---: | ---: |
+| Median charged wall | 5.681 ms | 12.722 ms |
+| Median child CPU | 4.346 ms | 10.429 ms |
+| Median internal B256 full solve | 2.552 ms | — |
+| Median / maximum shift j | 0 / 2 | — |
+| Median paired rho/B256 wall | 2.075 | 1.000 |
+| Median paired rho/B256 CPU | 2.338 | 1.000 |
+| B256 wins, wall / CPU | 14/15 / 15/15 | — |
+
+The independent-seed panel passed the unchanged local gate, narrowly on the
+wall median. One wall loss, rho/B256 ratio 0.418, remains in the 15-pair
+median. `CONFIRM_MANIFEST.json`, `CONFIRM_RAW.jsonl` and
+`CONFIRM_SUMMARY.json` preserve the exact source/binary hashes and every arm.
+These two panels compare against one archived rho implementation on this
+Apple M4 Pro, not against the best possible meet-in-the-middle implementation
+or a general ECDLP complexity bound. [pcc:unverified]
+
+`KnownLog.lean` kernel-checks `recover` in the Mathlib environment. Given a
+valid signed witness, a recorded scalar for each basis point, and a
+`ZMod n` action on the group, it proves that subtracting the known shift
+from the signed scalar sum yields Q. Its printed axioms are Lean's standard
+`propext`, `Classical.choice` and `Quot.sound`; there is no `sorryAx`.
+The theorem does not prove that the compiled Rust program always emits a
+valid witness, that the M31 curve has the stated group order, or any timing
+inequality. Independent Python payload replay and Rust final multiplication
+checks cover these tested public arms, with local producer standing.
