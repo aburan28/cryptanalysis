@@ -38,7 +38,7 @@ def mul(k, p):
 def check(row):
     assert row['returncode'] == 0 and not row['timeout'], row
     out = json.loads(row['stdout'])
-    assert out['Q'] == row['Q'] and out['status'] == 'solved'
+    assert tuple(out['Q']) == tuple(row['Q']) and out['status'] == 'solved'
     i, j = out['giant_index'], out['baby_index']
     assert 0 <= i < M and 0 <= j < M
     sign = out.get('baby_sign', 1)
