@@ -1,0 +1,8 @@
+{
+  "returncode": 0,
+  "timeout": false,
+  "stdout": "{\"schema\":\"m31-three-one-pilot/v1\",\"attempted\":5019560,\"entries\":4932383,\"build_ns\":153298333,\"probe_ns\":1370416,\"queries\":320,\"hits\":94,\"witness_digest\":9936978229445995850,\"total_ns\":154684250}",
+  "stderr": "0.28 real         0.12 user         0.01 sys\n           145948672  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                9093  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 159  involuntary context switches\n          1359021003  instructions retired\n           497731844  cycles elapsed\n           145277432  peak memory footprint",
+  "wall_ns": 286901917,
+  "cpu_ns": 142259000
+}
