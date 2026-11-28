@@ -38,3 +38,11 @@ and its 121 ms B512 median CPU does not establish a cold crossover. The next
 structural test should ask whether collecting several independent rows from
 one residual reduces paid probe work enough to offset the same rank and
 certificate obligations; a component-only lookup count is insufficient.
+
+**Arity boundary.** The earlier `m31-fused-pair-build` full panel measured a
+roughly 30 ms CPU B384 control, but it used **two-summand** indexed relations
+and a different source, target set and seed panel. This screen uses
+**four-summand** indexed relations. Its B384 median of 138.815 ms is not a
+regression against that earlier control and its B512 optimum is not the best
+known M31 pipeline. A breakthrough comparison must include the two-summand
+path on the same targets and clocks before promoting this width result.
