@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Integrate P-192-residue quartic projection controls into the shared bielliptic IC diagnostic (Codex, started 2026-11-28, branch codex/quartic-prime-projection-20261128, draft PR #2071)
 - [x] Test a public-coordinate known-log signed-pair meet-in-the-middle solver on M31, charging basis and index construction against same-target archived rho and batched BSGS (Codex, started 2026-11-28, branch codex/m31-knownlog-mitm-20261128, PR #2050; two frozen B256 panels beat archived rho with independently replayed payloads, but the stronger same-target BSGS control beat B256 at median charged wall 5.173 versus 5.783 ms and CPU 3.605 versus 4.228 ms; the frozen strong-control gate failed, so this is a negative algorithmic result; Lean proves only the conditional scalar recovery identity). [pcc:unverified]
 - [x] Feed collected cubic affine-line rows into a genus-5 source-checked DLP solve (Codex, started 2026-11-28, branch codex/trigonal-cubic-collector-dlp-20261128, draft PR #2046; order-577 target scalar 36 recovered and source-checked; 17 trigonal tests passed; depends on PR #2045). [pcc:unverified]
 - [x] Collect bounded cubic affine-line relations for genus-4/5 trigonal charts (Codex, started 2026-11-28, branch codex/trigonal-cubic-line-collector-v2-20261128, draft PR #2045; PR #2044 merged tracking-only; fixed two-genus rows and 16 trigonal tests passed). [pcc:unverified]
