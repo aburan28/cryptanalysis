@@ -197,6 +197,187 @@ fn graph3_base(
     Ok((base, rows))
 }
 
+// Each derived representative is the sum of three unknown-log roots.
+// The solver checks P_i+P_j+P_k-R_ijk=0 before accepting the row.
+fn graph4_base(
+    curve: Curve<31>,
+    generator: Point,
+    order: u64,
+    columns: usize,
+    root_count: usize,
+    shifted: bool,
+) -> std::result::Result<(FactorBase<31>, Vec<MultiRelation>), String> {
+    if root_count < 4 || root_count >= columns {
+        return Err("graph4 roots must be between four and columns minus one".into());
+    }
+    let mut roots = Vec::with_capacity(columns);
+    let mut root_points = Vec::with_capacity(root_count);
+    let mut seen_x = BTreeSet::new();
+    let mut x = 1000u64;
+    while root_points.len() < root_count && x < 1_000_000 {
+        if let Some(point) = curve.lift_x(x).map_err(|e| e.to_string())? {
+            if seen_x.insert(x) {
+                roots.push(x);
+                root_points.push(point);
+            }
+        }
+        x += 1;
+    }
+    if root_points.len() != root_count {
+        return Err("graph4 root construction exhausted x search".into());
+    }
+    let mut witnesses = Vec::with_capacity(columns - root_count);
+    let mut triples = BTreeSet::new();
+    let mut state = 0x9e37_79b9_7f4a_7c15u64;
+    let mut apply_shift = |sum: Point| -> std::result::Result<Option<(Point, u64)>, String> {
+        if !shifted {
+            return Ok(Some((sum, 0)));
+        }
+        state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut value = state;
+        value = (value ^ (value >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        value = (value ^ (value >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        value ^= value >> 31;
+        let shift_scalar = 1 + value % (order - 1);
+        let shift_point = curve
+            .mul(Some(generator), shift_scalar)
+            .map_err(|e| e.to_string())?;
+        Ok(curve
+            .add(Some(sum), shift_point)
+            .map_err(|e| e.to_string())?
+            .map(|point| (point, shift_scalar)))
+    };
+    'offsets: for offset in 2..root_count {
+        for i in 0..root_count {
+            let mut triple = [i, (i + 1) % root_count, (i + offset) % root_count];
+            triple.sort_unstable();
+            if !triples.insert(triple) {
+                continue;
+            }
+            let pair = curve
+                .add(Some(root_points[triple[0]]), Some(root_points[triple[1]]))
+                .map_err(|e| e.to_string())?;
+            let Some(sum) = curve
+                .add(pair, Some(root_points[triple[2]]))
+                .map_err(|e| e.to_string())?
+            else {
+                continue;
+            };
+            let Some((derived, scalar)) = apply_shift(sum)? else {
+                continue;
+            };
+            if seen_x.insert(derived.x()) {
+                roots.push(derived.x());
+                witnesses.push((triple, derived, scalar));
+                if roots.len() == columns {
+                    break 'offsets;
+                }
+            }
+        }
+    }
+    // The cyclic pass balances roots, but covers only triples containing
+    // neighboring vertices. Fill the remaining capacity from all triples.
+    if roots.len() < columns {
+        'complete: for i in 0..root_count {
+            for j in i + 1..root_count {
+                for k in j + 1..root_count {
+                    let triple = [i, j, k];
+                    if !triples.insert(triple) {
+                        continue;
+                    }
+                    let pair = curve
+                        .add(Some(root_points[i]), Some(root_points[j]))
+                        .map_err(|e| e.to_string())?;
+                    let Some(sum) = curve
+                        .add(pair, Some(root_points[k]))
+                        .map_err(|e| e.to_string())?
+                    else {
+                        continue;
+                    };
+                    let Some((derived, scalar)) = apply_shift(sum)? else {
+                        continue;
+                    };
+                    if seen_x.insert(derived.x()) {
+                        roots.push(derived.x());
+                        witnesses.push((triple, derived, scalar));
+                        if roots.len() == columns {
+                            break 'complete;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // A shifted basis can reuse one triple with different known shifts.
+    // This is a useful cost control, though it approaches a known-log
+    // meet-in-the-middle construction as the number of roots decreases.
+    if shifted && roots.len() < columns {
+        let triple = [0, 1, 2];
+        let pair = curve
+            .add(Some(root_points[0]), Some(root_points[1]))
+            .map_err(|e| e.to_string())?;
+        let sum = curve
+            .add(pair, Some(root_points[2]))
+            .map_err(|e| e.to_string())?
+            .ok_or("graph4 repeated triple is infinity")?;
+        for _ in 0..columns * 10 {
+            let Some((derived, scalar)) = apply_shift(sum)? else {
+                continue;
+            };
+            if seen_x.insert(derived.x()) {
+                roots.push(derived.x());
+                witnesses.push((triple, derived, scalar));
+                if roots.len() == columns {
+                    break;
+                }
+            }
+        }
+    }
+    if roots.len() != columns {
+        return Err("graph4 construction exhausted distinct triple sums".into());
+    }
+    let base = FactorBase::without_maps(curve, &roots).map_err(|e| e.to_string())?;
+    if base.representatives().len() != columns {
+        return Err("graph4 base lost a representative".into());
+    }
+    let positions: BTreeMap<u64, usize> = base
+        .representatives()
+        .iter()
+        .enumerate()
+        .map(|(index, point)| (point.x(), index))
+        .collect();
+    let signed = |point: Point, negated: bool| -> std::result::Result<SignedTerm, String> {
+        let index = positions[&point.x()];
+        let canonical = base.representatives()[index];
+        let negative = if canonical == point {
+            false
+        } else if curve.negate(canonical).map_err(|e| e.to_string())? == point {
+            true
+        } else {
+            return Err("graph4 base orientation mismatch".into());
+        };
+        Ok(SignedTerm {
+            index,
+            negative: negative ^ negated,
+        })
+    };
+    let mut rows = Vec::with_capacity(witnesses.len());
+    for (triple, sum, scalar) in witnesses {
+        rows.push(MultiRelation {
+            a: (order - scalar) % order,
+            b: 0,
+            decomposition: MultiSignedRelation::new(&[
+                signed(root_points[triple[0]], false)?,
+                signed(root_points[triple[1]], false)?,
+                signed(root_points[triple[2]], false)?,
+                signed(sum, true)?,
+            ])
+            .map_err(|e| e.to_string())?,
+        });
+    }
+    Ok((base, rows))
+}
+
 fn phases(p: &SearchPhases) -> String {
     format!("{{\"initialization\":{},\"target_walk\":{},\"decomposition\":{},\"row_validation\":{},\"elimination\":{},\"certificate_replay\":{},\"bookkeeping\":{},\"total\":{},\"clock_reads\":{}}}",p.initialization.as_nanos(),p.target_walk.as_nanos(),p.decomposition.as_nanos(),p.row_validation.as_nanos(),p.graph_recovery.as_nanos(),p.certificate_replay.as_nanos(),p.bookkeeping.as_nanos(),p.total.as_nanos(),p.clock_reads)
 }
@@ -232,7 +413,7 @@ fn certificate(c: &MultiCertificate) -> String {
 }
 fn main() -> std::process::ExitCode {
     if std::env::args().any(|a| a == "--help" || a == "-h") {
-        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus|grouped|graph3 --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --group-size 2|4|8|16|32|64|96|128|192|384 --graph-roots N --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
+        println!("Usage: m31-fast --qx X --qy Y [--seed N] [--columns B] [--summands 2|3|4]\nFixed E/Fp: p=2147483647, a=2, b=14, N=2147505293, G=(1,814455902).\nDefaults: B256, m2, interval base, signed pair index, 4M queries, 5s online.\nOptions: --base interval|random|torus|grouped|graph3|graph4|graph4shift --base-seed N --method indexed|direct\n         --max-queries N --max-ms N --lanes 1..1024 --chunk 1..16384 --bitmap-bits 20|22 --group-size 2|4|8|16|32|64|96|128|192|384 --graph-roots N --profile\nExit: 0 solved and replayed; 1 bounded incomplete; 2 invalid input/error.\nJSON stdout includes the full certificate; no target scalar or rho fallback.");
         return std::process::ExitCode::SUCCESS;
     }
     match run() {
@@ -310,14 +491,31 @@ fn run() -> std::result::Result<bool, String> {
     if method != "indexed" && method != "direct" {
         return Err("method must be indexed or direct".into());
     }
-    if !["interval", "random", "torus", "grouped", "graph3"].contains(&base_kind) {
-        return Err("base must be interval, random, torus, grouped or graph3".into());
+    if ![
+        "interval",
+        "random",
+        "torus",
+        "grouped",
+        "graph3",
+        "graph4",
+        "graph4shift",
+    ]
+    .contains(&base_kind)
+    {
+        return Err(
+            "base must be interval, random, torus, grouped, graph3, graph4 or graph4shift".into(),
+        );
     }
     if base_kind == "grouped" && (method != "indexed" || summands != 2 || profile) {
         return Err("grouped base needs indexed m2 without profiling".into());
     }
     if base_kind == "graph3" && (method != "indexed" || summands != 3 || profile) {
         return Err("graph3 base needs indexed m3 without profiling".into());
+    }
+    if ["graph4", "graph4shift"].contains(&base_kind)
+        && (method != "indexed" || summands != 4 || profile)
+    {
+        return Err("graph4 bases need indexed m4 without profiling".into());
     }
     let c = Curve::<31>::new(2, 14).unwrap();
     let n = 2147505293;
@@ -368,6 +566,16 @@ fn run() -> std::result::Result<bool, String> {
         }
         "graph3" => {
             let (base, rows) = graph3_base(c, columns, graph_roots)?;
+            seed_rows = rows;
+            base
+        }
+        "graph4" => {
+            let (base, rows) = graph4_base(c, g, n, columns, graph_roots, false)?;
+            seed_rows = rows;
+            base
+        }
+        "graph4shift" => {
+            let (base, rows) = graph4_base(c, g, n, columns, graph_roots, true)?;
             seed_rows = rows;
             base
         }
