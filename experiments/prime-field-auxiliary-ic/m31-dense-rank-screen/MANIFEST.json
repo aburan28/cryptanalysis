@@ -1,0 +1,16 @@
+{
+  "commit": "d8b119680b1b04a7405da40576c981fc8392f1ff",
+  "source_sha256": {
+    "experiments/prime-field-auxiliary-ic/m31-dense-rank-screen/PROTOCOL.md": "cad4e7b05bba30b8fdabeca953d8403dc230c081b3a72e096db11725ce5323c1",
+    "experiments/prime-field-auxiliary-ic/m31-dense-rank-screen/dense.rs": "7b49e2a6bac859e5ab2e7c9e8408b8ac0dd5a439efcabe793c4b1e2454747417",
+    "experiments/prime-field-auxiliary-ic/m31-dense-rank-screen/run.py": "87bceab58d57f41ecfb8b9635eeb2dbe5bed3d1ef6309c93cd6d169ec74057ed",
+    "crates/prime-field-auxiliary-ic/src/field.rs": "a7ed21f1a3cd689cf12b1732dec53f2e4397f2d0dda4521b3f7a55902df7f7a2",
+    "crates/prime-field-auxiliary-ic/src/pair_index.rs": "3b6f02840297a6e0a36e65bd60db636335dfa102b78a92fb1706903819a1fedd",
+    "crates/prime-field-auxiliary-ic/src/solve.rs": "1187905dae67ebb295749d90433167b49db8f70188b0a0b3e5de9ab4bbc7267a"
+  },
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+  "compile_env": {
+    "M31_PAIRED_FILTER": "1"
+  },
+  "binary_sha256": "f765197deb1d4856658369b3208256935f719f28e2a373ada4d1c6d7b791c9e9"
+}
