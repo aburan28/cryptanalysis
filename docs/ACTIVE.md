@@ -138,7 +138,7 @@ and construction gates. [pcc:unverified]
 - [ ] PKM torus (p+1-side Dickson) tower kind for M31 in pkm_tower_pilot (claude, started 2026-11-25, branch claude/pkm-torus-tower-m31; tracking workspace#130)
 - [ ] CT201–CT203: complete cold ECDLP source adjudication (matched five-arm rho/BSGS/IC, Williams order, distinct-Q per-block prospective gate; automation, started 2026-11-18, branch research/ct201-complete-single-target-gate-20261118, PR #1766; source CI 44/44 normal and -O at 36807d15; native/PCC blocked) [pcc:unverified]
 
-- [ ] Complete the six NIST P-224/P-256 `(3,3,3)` obligations: retained marking and signed point map, executable dual, practical quartic-Jacobian arithmetic/retraction, separate P-256 path, exponent-changing mechanisms only, and independent Frobenius certification (Codex, continued 2026-11-29, branch codex/nist-p224-transfer-interfaces-20261129; tracker PR #2173 merged before implementation; exact NIST root/correspondence/counts still open) [pcc:unverified]
+- [ ] Complete the six NIST P-224/P-256 `(3,3,3)` obligations: retained marking and signed point map, executable dual, practical quartic-Jacobian arithmetic/retraction, separate P-256 path, exponent-changing mechanisms only, and independent Frobenius certification (Codex, continued 2026-11-29, branch codex/nist-p224-transfer-interfaces-20261129, draft PR #2176; tracker PR #2173 merged before implementation; exact NIST root/correspondence/counts still open) [pcc:unverified]
 
 - [x] Complete P-256 full-bitangent Frobenius/Hilbert-90 descent, rational divisor-base data, and the rank-112/eight-dimensional symmetric lift-function space on P-224 and P-256 (Codex, completed 2026-11-28, branch codex/nist-333-transfer-evidence-20261120, PR #2060) [pcc:unverified]
 
