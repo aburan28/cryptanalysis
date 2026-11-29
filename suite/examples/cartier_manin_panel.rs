@@ -258,7 +258,86 @@ fn run_g2_panel() {
     );
 }
 
+fn run_g3_panel() {
+    let mut rows = Vec::new();
+    for p in [7u64, 11, 13, 17, 19, 23] {
+        let field = Fp::new(p).unwrap();
+        let mut accepted: Vec<(u64, Poly)> = Vec::new();
+        for candidate in 0..10000u64 {
+            let mut coeffs = Vec::new();
+            for j in 0..7 {
+                let tag = format!("EXP-HUS-HE-003-g3-panel-v1|g=3|p={p}|c={candidate}|j={j}");
+                let digest = Sha256::digest(tag.as_bytes());
+                let mut bytes = [0u8; 8];
+                bytes.copy_from_slice(&digest[..8]);
+                coeffs.push(u64::from_le_bytes(bytes) % p);
+            }
+            coeffs.push(1);
+            let f = Poly::from_coeffs(coeffs, &field);
+            if f.is_squarefree(&field) && !accepted.iter().any(|(_, x)| x.c == f.c) {
+                accepted.push((candidate, f));
+            }
+            if accepted.len() == 50 {
+                break;
+            }
+        }
+        assert_eq!(accepted.len(), 50, "g3 panel candidate cap");
+        for (index, (candidate, f)) in accepted.iter().enumerate() {
+            let profile = cartier_manin_profile(f, &field).unwrap();
+            let counts: Vec<i64> = (1..=3).map(|n| count_points(f, p, n)).collect();
+            let sums: Vec<i64> = (1..=3)
+                .map(|n| counts[n - 1] - p.pow(n as u32) as i64 - 1)
+                .collect();
+            let mut a = vec![1i64];
+            for n in 1..=3 {
+                let value: i64 = (1..=n).map(|k| sums[k - 1] * a[n - k]).sum();
+                assert_eq!(value % n as i64, 0, "Newton integrality");
+                a.push(value / n as i64);
+            }
+            let reference: Vec<u64> = a.iter().map(|&v| v.rem_euclid(p as i64) as u64).collect();
+            let reference_p_rank = reference.iter().rposition(|&x| x != 0).unwrap_or(0);
+            assert_eq!(
+                profile.l_mod_p, reference,
+                "L mod p: g=3 p={p} c={candidate}"
+            );
+            assert_eq!(
+                profile.p_rank, reference_p_rank,
+                "p-rank: g=3 p={p} c={candidate}"
+            );
+            rows.push(json!({"genus":3,"p":p,"index":index,"candidate":candidate,
+                "f":f.c,"counts":counts,"one_step_rank":profile.one_step_rank,
+                "p_rank":profile.p_rank,"l_mod_p":profile.l_mod_p,
+                "reference_l_mod_p":reference,"pass":true}));
+        }
+    }
+    let field = Fp::new(3).unwrap();
+    let nilpotent =
+        cartier_manin_profile(&Poly::from_coeffs(vec![1, 0, 0, 0, 0, 1], &field), &field).unwrap();
+    let ordinary =
+        cartier_manin_profile(&Poly::from_coeffs(vec![0, 1, 0, 0, 0, 1], &field), &field).unwrap();
+    assert_eq!((nilpotent.one_step_rank, nilpotent.p_rank), (1, 0));
+    assert_eq!((ordinary.one_step_rank, ordinary.p_rank), (2, 2));
+    let genus1_rejected =
+        cartier_manin_profile(&Poly::from_coeffs(vec![1, 0, 0, 1], &field), &field).is_err();
+    let singular_rejected =
+        cartier_manin_profile(&Poly::from_coeffs(vec![0, 0, 0, 0, 0, 1], &field), &field).is_err();
+    assert!(genus1_rejected && singular_rejected);
+    assert_eq!(rows.len(), 300);
+    println!(
+        "{}",
+        json!({"schema":"cartier-manin-g3-panel/v1",
+        "protocol":"EXP-HUS-HE-003-g3-panel","rows":rows,
+        "controls":{"nilpotent":true,"ordinary":true,
+        "genus1_rejected":genus1_rejected,"singular_rejected":singular_rejected},
+        "verdict":"PASS_G3_SLICE"})
+    );
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--g3-panel") {
+        run_g3_panel();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--g2-panel") {
         run_g2_panel();
         return;
