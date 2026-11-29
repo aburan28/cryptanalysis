@@ -8,6 +8,9 @@
 //!   SHA-2 local collision.
 //! * [`semi_free_start`]: reduced-step semi-free-start collisions for
 //!   SHA-256, by local-collision placement and by SAT.
+//! * [`dense_lc`]: a 25-step SHA-256 semi-free-start pair from one
+//!   dense-difference local collision at step 8, and the schedule bound (25)
+//!   for any single 9-step local collision.
 //! * [`structured_sfs`]: SAT search with a prescribed message-difference
 //!   word set spanning the message expansion and a register-difference
 //!   window (the shape of the published 27- to 39-step attacks), on a
@@ -26,6 +29,7 @@
 
 pub mod characteristic_search;
 pub mod cnf;
+pub mod dense_lc;
 pub mod keccak_trails;
 pub mod local_collision;
 pub mod md_adaptor;
