@@ -1,0 +1,23 @@
+{
+  "schema": "lead-testing.lead/v1",
+  "id": "LEAD-pkm-sym-isogeny-resultant-20261128",
+  "title": "PKM towers in the symmetrised presentation: degree-2 Velu levels cleared by a resultant (unsaturated, no pole components), Kummer scale absorbed, on plain f4_fp",
+  "hypothesis": "On the frozen lead-sweep registry cells, isogeny (Vélu) towers in the unsaturated symmetrised presentation with resultant-cleared level equations (E^{(j+1)}_k · L_j = ± r_k; no saturation variable, because the unsaturated system has no solution with L_j = 0) have a narrower widest F4 matrix (max_cols) than the raw presentation on the same engine (f4_fp), the same p, m, t and targets: the geometric mean of raw/sym max_cols over the isogeny cells is expected in 1.3-2.6 (development smoke at p = 786433 and 786431: 1.70 over ten cells, range 1.14-3.66), compatible with the 1.5-3.2 band the Kummer/Dickson towers showed in the merged pkm-sym note; the lead arm also completes larger N in the same budget. The growth of the solving degree D with tower height is not expected to change.",
+  "prior_art": [
+    "workspace docs/notes/pkm-sym-presentation-20261127/REPORT.md (isogeny towers ran raw in both arms; per-kind isogeny ratio 1.00)",
+    "workspace docs/lead-testing/leads/pkm-sym-presentation.json: \"Velu (isogeny) levels are rational maps with no polynomial map on the e's: those towers run the raw presentation in the lead arm too\"",
+    "crypto research/pkm_supersingular_aux_20261015 (supersingular tower D equals ordinary isogeny tower D in 14/14 cells)",
+    "research-kb: no MCP server and no local binary in this session; lead-atlas bodies encrypted; recorded as a gap, not as absence of prior art"
+  ],
+  "kind": "pkm",
+  "pkm": {
+    "args": [
+      "--controls",
+      "sym"
+    ],
+    "m_max": 4
+  },
+  "pkm_m_max_why": "The symmetrised summation polynomial S~_{m+1} is built by a dense linear fit over symmetric monomials. Probe 2026-11-27 (p = 786433, Dickson, t = 3): m = 4 builds and solves; m = 5 had not finished building S~_6 after 300 s; m = 6 was OOM-killed at 13.4 GiB anon RSS while building S~_7. m >= 5 is recorded unsupported, not failed.",
+  "notes": "The lead spec is written against main's `--controls sym`: the pilot on main has no `--presentation` flag, and `git merge-base --is-ancestor 22ba3bf57eec origin/main` fails (object unknown), so the `--presentation` code of the merged pkm-sym note is not what main carries. The lead arm is `--controls sym` (it follows the arm's own `--controls tower`; later flags win). lead_sweep pins `--kinds kummer,dickson,isogeny`; the sym presentation takes all three (Kummer scale absorbed into S~, squaring Graeffe map), so no cell is lost to an assertion. `--aux-supersingular` is not used: the registry prime 786433 is 1 mod 4. `--sym-saturation` is an opt-in control, not part of the lead arm.",
+  "kill": "The lead is killed by any of: the paired interval of raw/sym max_cols at m = 2 (isogeny cells) contains 1; a planted solution is missed by the sym arm; any cell that the raw arm completed is lost by the sym arm (timeout, memory or crash)."
+}
