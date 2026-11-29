@@ -26,7 +26,7 @@
     "debian9-openssl110": {
       "image": "debian:9",
       "python": "3.12",
-      "apt_note": "OpenSSL 1.1.0l, libgcrypt 1.7.6, gnupg 2.1.18, go 1.7 (archive.debian.org; git 2.11)",
+      "apt_note": "OpenSSL 1.1.0l, libgcrypt 1.7.6, gnupg 2.1.18, go 1.7 (archive.debian.org; git 2.11) \u2014 gpg 2.1.18 hung in batch key generation (09:47Z onward, no output for 90 min); pod deleted with its finished cells unreachable; rerun as debian9-openssl110-b without gpg",
       "cells": [
         {
           "g": "openssl-genpkey",
@@ -512,6 +512,48 @@
           ],
           "tags": [
             "run3"
+          ]
+        }
+      ]
+    },
+    "debian9-openssl110-b": {
+      "image": "debian:9",
+      "python": "3.12",
+      "apt_note": "Debian 9 rerun: OpenSSL 1.1.0l and Go 1.7 (fixed driver); gpg left out (2.1.18 hangs on key generation in a container)",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384"
+          ]
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384"
+          ]
+        }
+      ]
+    },
+    "debian10-go111": {
+      "image": "debian:10",
+      "python": "3.12",
+      "apt_note": "Debian 10 Go 1.11 cells, rerun with the driver that no longer sets GOFLAGS=-mod=mod",
+      "cells": [
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384"
           ]
         }
       ]

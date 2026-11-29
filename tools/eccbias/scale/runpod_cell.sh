@@ -115,7 +115,9 @@ PYEOF
   extra=()
   [ "$g" = gpg ] && extra=(--shard-size 500 --sample 1000)
   # $opts is intentionally unquoted: zero or more -Okey=value words
-  eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" ${extra[@]+"${extra[@]}"} $opts 2>&1 | tail -1
+  # a hung cell (e.g. gpg 2.1 blocking on /dev/random for key generation) must not hold back the plan's results
+  timeout "${ECCBIAS_CELL_TIMEOUT:-5400}" eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" ${extra[@]+"${extra[@]}"} $opts 2>&1 | tail -1
+  [ "${PIPESTATUS[0]}" = 124 ] && echo "cell timed out after ${ECCBIAS_CELL_TIMEOUT:-5400} s: $g $c $tag"
 done
 if python -c "import json,sys;sys.exit(0 if json.load(open('$OUT/plan.json')).get('synthetic') else 1)"; then
   for v in uniform+k_uniform:1 uniform+k_uniform:2 modred64+k_uniform:1 topbit+k_uniform:1 clamp+k_uniform:1 short+k_uniform:1 uniform+k_top8zero:1 uniform+k_rfc6979:1; do
