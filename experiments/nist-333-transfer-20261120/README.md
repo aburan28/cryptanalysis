@@ -155,5 +155,8 @@ python src/destination_weil_bridge.py \
 ```
 
 The verifier recomputes labels from syzygetic fingerprints, checks both
-quartics and all line round trips, records Frobenius orbits, and rejects a
-changed coordinate matrix. It does not discover the missing receipt.
+quartics and all line round trips, records Frobenius orbits, enumerates every
+completion of the first four Aronhold anchors, and rejects a changed
+coordinate matrix. The P-256 control has two such completions, so four lines
+do not uniquely recover the retained seven-line marking. The verifier does
+not discover the missing P-224 receipt. [pcc:unverified]

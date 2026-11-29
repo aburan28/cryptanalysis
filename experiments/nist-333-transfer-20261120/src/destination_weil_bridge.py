@@ -630,6 +630,7 @@ def load_p224(marking_path=None):
     setup = ft.p224_setup()
     field = setup["field"]
     marking = json.loads(marking_path.read_text())
+    completion_audit = marking.get("aronhold_completion_audit", {})
     if (
         marking.get("format") != "nist-marking-descent-verification-v1"
         or marking.get("curve") != "P-224"
@@ -637,6 +638,8 @@ def load_p224(marking_path=None):
         or not marking.get("labels_recomputed_from_syzygetic_fingerprints")
         or not marking.get("descended_lines_closed_under_frobenius")
         or marking.get("coordinate_round_trip_checks") != 28
+        or completion_audit.get("fixed_anchor_count") != 4
+        or not completion_audit.get("supplied_completion_is_enumerated")
         or not marking.get("mutation_controls", {}).get("changed_coordinate_matrix_rejected")
     ):
         raise ValueError("unqualified P-224 marking verification artifact")

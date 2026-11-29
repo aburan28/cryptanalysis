@@ -229,6 +229,17 @@ lengths `1,3,3,3,3,3,3,3,3,3`; this qualifies the verifier and exposes no new
 P-224 value. The missing P-224 receipt still requires an admitted recovery.
 [pcc:unverified]
 
+The completion census gives a sharper negative result. Among the retained
+P-256 curve's 28 bitangents, six lines can extend the first four ordered
+anchors, and they form exactly two unordered three-line completions. The
+retained final triple is one; the other has characteristics
+`010111`, `100100`, and `110011`. Therefore a quartic plus the first four
+canonical lines does not, in this control, uniquely recover the original
+seven-line theta marking. The receipt must bind the final three anchors or a
+separate theta-derived discriminator; choosing either completion is not
+admissible P-224 recovery evidence. No P-224 completion census was run.
+[pcc:unverified]
+
 The destination bridge now has a P-224 loader behind that boundary. It binds
 the verification artifact, rotates the retained rational bitangent from
 `X=0` to the bridge's `Z=0` chart, loads the P-224 symmetric-function kernel,
