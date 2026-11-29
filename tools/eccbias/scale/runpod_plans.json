@@ -690,7 +690,8 @@
         }
       ]
     },
-    "debian9-gpg21": {
+    "debian9-gpg21-probe": {"image": "debian:9", "python": "3.12", "debug": true, "cell_timeout": 300, "apt_note": "diagnostic: 200 gpg 2.1.18 keys in shards of 500 (one shard), faulthandler stack dump on SIGABRT at 300 s, process table after the cell", "cells": [{"g": "gpg", "c": ["P-256"], "tags": ["run1"]}]},
+  "debian9-gpg21": {
       "image": "debian:9",
       "python": "3.12",
       "apt_extra": [

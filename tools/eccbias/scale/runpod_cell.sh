@@ -110,6 +110,8 @@ fi
 JOBS=$(nproc)
 N=$(python -c "import json;print(json.load(open('$OUT/plan.json')).get('n',100000))")
 COMMON=(--dist-only --jobs "$JOBS" --shard-size 5000 --sample 5000 --verify-every 20)
+DEBUG=$(python -c "import json;print('1' if json.load(open('$OUT/plan.json')).get('debug') else '')")
+CELL_TIMEOUT=$(python -c "import json;print(json.load(open('$OUT/plan.json')).get('cell_timeout', ${ECCBIAS_CELL_TIMEOUT:-5400}))")
 python - <<'PYEOF' "$OUT/plan.json" | while read -r g c tag ngen opts; do
 import json,sys
 d=json.load(open(sys.argv[1])); n=d.get('n',100000)
@@ -124,8 +126,16 @@ PYEOF
   [ "$g" = gpg ] && extra=(--shard-size 500 --sample 1000)
   # $opts is intentionally unquoted: zero or more -Okey=value words
   # a hung cell (e.g. gpg 2.1 blocking on /dev/random for key generation) must not hold back the plan's results
-  timeout "${ECCBIAS_CELL_TIMEOUT:-5400}" eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" ${extra[@]+"${extra[@]}"} $opts 2>&1 | tail -1
-  [ "${PIPESTATUS[0]}" = 124 ] && echo "cell timed out after ${ECCBIAS_CELL_TIMEOUT:-5400} s: $g $c $tag"
+  if [ -n "$DEBUG" ]; then
+    # debug plans: full output, every process of the cell dumps its Python stack on SIGABRT at the timeout,
+    # and the process table shows what was left running
+    PYTHONFAULTHANDLER=1 timeout -s ABRT "$CELL_TIMEOUT" eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" ${extra[@]+"${extra[@]}"} $opts 2>&1
+    echo "cell exit status $? after $(date -u +%T)"
+    ps -eo pid,ppid,stat,etime,args 2>/dev/null | grep -v ' ps -eo' | head -60
+  else
+    timeout "$CELL_TIMEOUT" eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" ${extra[@]+"${extra[@]}"} $opts 2>&1 | tail -1
+    [ "${PIPESTATUS[0]}" = 124 ] && echo "cell timed out after $CELL_TIMEOUT s: $g $c $tag"
+  fi
 done
 if python -c "import json,sys;sys.exit(0 if json.load(open('$OUT/plan.json')).get('synthetic') else 1)"; then
   for v in uniform+k_uniform:1 uniform+k_uniform:2 modred64+k_uniform:1 topbit+k_uniform:1 clamp+k_uniform:1 short+k_uniform:1 uniform+k_top8zero:1 uniform+k_rfc6979:1; do
