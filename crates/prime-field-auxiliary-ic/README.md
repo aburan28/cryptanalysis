@@ -89,6 +89,35 @@ The implementation includes these optimization choices:
   split forms with the native `m=3`/`m=4` index over every affine target.
   These are deterministic development controls, not a timing or attack-cost
   advantage. `[pcc:unverified]`
+- `PairIndex::decompose_targets_with_fixed_prefixes` precomputes public
+  `FixedPrefix` bridge points once, reuses one pair index and workspace across
+  a target panel, forms residuals in bounded affine batches, and applies the
+  existing no-false-negative x bitmap before exact hash lookup.
+  `PrefixBatchStats` separates pair-index and prefix setup from residual
+  batches, bitmap positives, exact lookups, suffix witnesses and full replay.
+  Toy auxiliary-map, multiplicative-fiber, torus-fiber and equal-column random
+  controls compare the batch path with native `m=3`/`m=4` decomposition; a
+  Mersenne-31 control checks that bitmap pruning loses no native relation. No
+  wall-time or end-to-end advantage follows from these correctness checks.
+  `[pcc:unverified]`
+
+The deterministic development diagnostic
+
+```sh
+cargo run --manifest-path crates/prime-field-auxiliary-ic/Cargo.toml \
+  --example prefix_batch_diagnostic
+```
+
+uses all 108 affine targets on the `p=127` curve. On matched five-column bases,
+the multiplicative, torus and seed-701 random controls respectively required
+379, 325 and 307 exact lookups for `m=3`, returning relations for 86, 94 and
+100 targets. For `m=4` they required 703, 504 and 460 exact lookups, returning
+relations for 106, 108 and 108 targets. The separate Mersenne-31 bitmap control
+materialized 9,728 residuals and admitted 42 to exact lookup; native and batch
+search both returned no relation on those 64 deterministic random targets.
+The diagnostic records no time. Different factor-base points can change
+coverage and lookup order, so these toy counts do not rank the encodings or
+establish an attack-cost advantage. `[pcc:unverified]`
 
 Rust 1.78 supports the portable/AVX2 paths. AVX-512 is compiled on Rust 1.89
 or later, with a fallback on older toolchains. Explicit requests for an
