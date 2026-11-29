@@ -119,6 +119,39 @@ def fn_deterministic(value, ctx, p):
     return all(len(set(v)) == 1 for v in pairs)
 
 
+def naf_weight(v):
+    """Number of nonzero digits of the non-adjacent form of v."""
+    w = 0
+    while v:
+        if v & 1:
+            w += 1
+            v -= 2 - (v & 3)  # digit +1 when v = 1 mod 4, -1 when v = 3 mod 4
+        v >>= 1
+    return w
+
+
+def _weight_z(weight, mean, sd, cap):
+    z = int(math.floor((weight - mean) / sd + 0.5))
+    return max(-cap, min(cap, z))
+
+
+def fn_naf_z(value, ctx, p):
+    """NAF weight of d as a rounded z-score (uniform W-bit: mean W/3, variance 2W/27), clipped at +-cap."""
+    w = _width(ctx)
+    return _weight_z(naf_weight(value), w / 3.0, math.sqrt(2.0 * w / 27.0), int(p.get('cap', 4)))
+
+
+def fn_naf_low(value, ctx, p):
+    """NAF weight below W/4: the scalars Bouncy Castle's ECKeyPairGenerator rejects (minWeight = bitLength >>> 2)."""
+    return naf_weight(value) < (_width(ctx) >> 2)
+
+
+def fn_hamming_z(value, ctx, p):
+    """Hamming weight of d as a rounded z-score (uniform W-bit: mean W/2, variance W/4), clipped at +-cap."""
+    w = _width(ctx)
+    return _weight_z(bin(value).count('1'), w / 2.0, math.sqrt(w / 4.0), int(p.get('cap', 4)))
+
+
 FUNCTIONS = {
     'msb': (fn_msb, lambda p, c: list(range(1 << int(p.get('bits', 5)))) + ['over']),
     'lsb': (fn_lsb, lambda p, c: list(range(1 << int(p.get('bits', 3))))),
@@ -133,6 +166,9 @@ FUNCTIONS = {
     'bool': (fn_bool, lambda p, c: [False, True]),
     'identity': (fn_identity, lambda p, c: p.get('values')),
     'deterministic': (fn_deterministic, lambda p, c: [None, False, True]),
+    'naf_z': (fn_naf_z, lambda p, c: list(range(-int(p.get('cap', 4)), int(p.get('cap', 4)) + 1))),
+    'naf_low': (fn_naf_low, lambda p, c: [False, True]),
+    'hamming_z': (fn_hamming_z, lambda p, c: list(range(-int(p.get('cap', 4)), int(p.get('cap', 4)) + 1))),
 }
 
 

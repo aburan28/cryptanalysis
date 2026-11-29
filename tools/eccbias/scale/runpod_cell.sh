@@ -45,6 +45,14 @@ fi
 # have no python3 to parse the plan with before uv is installed
 PY=${ECCBIAS_PYTHON:-3.12}
 
+# --- plan extras: packages and a setup command (JDK, Bouncy Castle, library headers, entropy daemon) ---
+APT_EXTRA=${ECCBIAS_APT_EXTRA:-}
+if [ -n "$APT_EXTRA" ]; then
+  if [ -f /etc/debian_version ]; then apt-get install -y -qq --no-install-recommends $APT_EXTRA >/dev/null || echo "apt extra failed: $APT_EXTRA"
+  elif [ -f /etc/alpine-release ]; then apk add --no-cache $APT_EXTRA >/dev/null || echo "apk extra failed: $APT_EXTRA"; fi
+fi
+if [ -n "${ECCBIAS_PRE:-}" ]; then echo "pre: $ECCBIAS_PRE"; sh -c "$ECCBIAS_PRE" || echo "pre command failed"; fi
+
 # --- python via uv (independent of the distro's python) ---------------------------------------
 curl -LsSf https://astral.sh/uv/install.sh -o /tmp/uv-install.sh && sh /tmp/uv-install.sh >/dev/null 2>&1
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"

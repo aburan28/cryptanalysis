@@ -92,7 +92,7 @@ def run_shard(spec):
 
 
 def run_source(generator, curve, count, out_root, options=None, trans=('scalar_v1', 'nonce_v1', 'encoding_v1',
-                                                                        'control_mod3'),
+                                                                        'control_mod3', 'weight_v1'),
                sign=True, shard_size=5000, jobs=None, sample=5000, verify_every=20, tag=None, log=print):
     """Generate `count` keys of one source in shards and write the merged dataset directory."""
     from eccbias import harness

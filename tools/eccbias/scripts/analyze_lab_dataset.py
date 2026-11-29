@@ -24,6 +24,8 @@ import sys
 from eccbias.core import dataset, features, table as tbl, classifier, curves
 
 TRANS = ['scalar_v1', 'nonce_v1', 'encoding_v1', 'control_mod3']
+# weight_v1 (NAF/Hamming weight) is analysed when every source in the batch carries it
+OPTIONAL_TRANS = ['weight_v1']
 
 
 def run(*args):
@@ -60,8 +62,9 @@ def main(root, out, threshold=None):
     for ds in precomputed:
         out_dir = os.path.join(dist_dir, os.path.relpath(ds.path, root))
         os.makedirs(out_dir, exist_ok=True)
-        for t in TRANS:
-            shutil.copy2(ds.dist_path(t), os.path.join(out_dir, 'dist.{}.json'.format(t)))
+        for t in TRANS + OPTIONAL_TRANS:
+            if os.path.exists(ds.dist_path(t)):
+                shutil.copy2(ds.dist_path(t), os.path.join(out_dir, 'dist.{}.json'.format(t)))
         for extra in ('provenance.json',):
             if os.path.exists(os.path.join(ds.path, extra)):
                 shutil.copy2(os.path.join(ds.path, extra), os.path.join(out_dir, extra))
@@ -93,7 +96,9 @@ def main(root, out, threshold=None):
     #    the smallest source in the batch (two samples of its size from one distribution), per transformation;
     #    never below 0.05, and the fixed 1.0 of the 2026-11-29 demonstration when --threshold is given.
     summary = {'sources': {}, 'groups': {}, 'aa_pairs': {}, 'evaluation': {}, 'thresholds': {}}
-    for t in TRANS:
+    found = dataset.DataSet.find(dist_dir)
+    present = [t for t in OPTIONAL_TRANS if found and all(os.path.exists(ds.dist_path(t)) for ds in found)]
+    for t in TRANS + present:
         dists = [features.Distribution.load(ds.dist_path(t)) for ds in dataset.DataSet.find(dist_dir)
                  if os.path.exists(ds.dist_path(t))]
         dists = [d for d in dists if d.total > 0]

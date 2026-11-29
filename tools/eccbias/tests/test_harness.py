@@ -66,3 +66,21 @@ def test_deterministic_generators_repeat_r():
 def test_unknown_generator():
     with pytest.raises(KeyError):
         harness.get_generator('nope')
+
+
+@slow
+@pytest.mark.parametrize('name,curve', [
+    ('java-sunec', 'P-256'), ('java-sunec', 'X25519'), ('java-bc', 'secp256k1'), ('java-bc', 'X25519'),
+    ('rust-crypto', 'secp256k1'), ('rust-crypto', 'Ed25519'), ('mbedtls', 'P-256'), ('mbedtls', 'X25519'),
+    ('wolfssl', 'P-384'), ('wolfssl', 'X25519'),
+])
+def test_program_generators(name, curve):
+    gen = harness.get_generator(name)
+    try:
+        gen.version()
+    except Exception as exc:  # toolchain or library not installed here
+        pytest.skip('{} unavailable: {}'.format(name, exc))
+    keys = list(gen.generate(curve, 3, sign=True))
+    assert len(keys) == 3 and all(harness.verify_key(k) for k in keys)
+    if curve not in ('X25519', 'Ed25519'):
+        assert all(len(k['sigs']) == 3 and all('kc' in s for s in k['sigs']) for k in keys)
