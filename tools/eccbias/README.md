@@ -32,7 +32,7 @@ What is different, because ECC is different (the full comparison is in
 Python 3.11+. From this directory:
 
 ```bash
-pip install -e '.[analysis]'  # cryptography, numpy + scipy, matplotlib for clustering, tests and figures
+pip install -e '.[analysis]'  # cryptography + numpy, scipy, matplotlib for clustering, tests and figures
 pip install -e '.[harness]'   # also python-ecdsa, pycryptodome, PyNaCl, coincurve for the harness
 pytest -q                   # 38 tests; -m "not slow" skips the external generators
 ```
