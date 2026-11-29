@@ -1459,7 +1459,11 @@ fn semaev_eval(xs: &[u64], x_r: u64, a: u64, b: u64, p: u64) -> u64 {
     let k = xs.len();
     let s3 = s3_in_u(xs[0], xs[1], a, b, p);
     if k == 2 {
-        return addm(addm(s3[0], mulm(s3[1], x_r, p), p), mulm(s3[2], mulm(x_r, x_r, p), p), p);
+        return addm(
+            addm(s3[0], mulm(s3[1], x_r, p), p),
+            mulm(s3[2], mulm(x_r, x_r, p), p),
+            p,
+        );
     }
     let deg = 1usize << (k - 2);
     let us: Vec<u64> = (1..=deg as u64 + 1).collect();
@@ -1556,7 +1560,12 @@ fn semaev_symmetric(m: usize, x_r: u64, a: u64, b: u64, p: u64) -> Vec<(Vec<u32>
         piv_row += 1;
     }
     for r in piv_row..rows {
-        assert_eq!(mat[r][nm], 0, "S̃ fit inconsistent: S_{} is not symmetric of this degree", m + 1);
+        assert_eq!(
+            mat[r][nm],
+            0,
+            "S̃ fit inconsistent: S_{} is not symmetric of this degree",
+            m + 1
+        );
     }
     mons.into_iter()
         .zip(pivots)
@@ -1582,12 +1591,22 @@ fn graeffe_map(e: &[Pol], shift: u64, p: u64) -> Vec<Pol> {
     let mut f = vec![Pol::zero(n); m + 1];
     f[m] = Pol::constant(n, 1, p);
     for k in 1..=m {
-        f[m - k] = if k % 2 == 0 { e[k - 1].clone() } else { e[k - 1].scale(p - 1, p) };
+        f[m - k] = if k % 2 == 0 {
+            e[k - 1].clone()
+        } else {
+            e[k - 1].scale(p - 1, p)
+        };
     }
     let fneg: Vec<Pol> = f
         .iter()
         .enumerate()
-        .map(|(i, c)| if i % 2 == 0 { c.clone() } else { c.scale(p - 1, p) })
+        .map(|(i, c)| {
+            if i % 2 == 0 {
+                c.clone()
+            } else {
+                c.scale(p - 1, p)
+            }
+        })
         .collect();
     let mut prod = vec![Pol::zero(n); 2 * m + 1];
     for i in 0..=m {
@@ -1611,7 +1630,13 @@ fn graeffe_map(e: &[Pol], shift: u64, p: u64) -> Vec<Pol> {
         }
     }
     (1..=m)
-        .map(|k| if k % 2 == 0 { g[m - k].clone() } else { g[m - k].scale(p - 1, p) })
+        .map(|k| {
+            if k % 2 == 0 {
+                g[m - k].clone()
+            } else {
+                g[m - k].scale(p - 1, p)
+            }
+        })
         .collect()
 }
 
@@ -1690,7 +1715,12 @@ fn velu_resultant_level(e: &[Pol], xi: u64, tau: u64, p: u64) -> (Pol, Vec<Pol>)
         };
         let nal = pz_add(&pz_mul(&al, &s, n, p), &be, n, p);
         let aq = pz_mul(&al, &q, n, p);
-        let nbe: Vec<Pol> = pz_add(&aq.iter().map(|x| x.scale(p - 1, p)).collect::<Vec<_>>(), &[c.clone()], n, p);
+        let nbe: Vec<Pol> = pz_add(
+            &aq.iter().map(|x| x.scale(p - 1, p)).collect::<Vec<_>>(),
+            &[c.clone()],
+            n,
+            p,
+        );
         al = nal;
         be = nbe;
         lval = lval.mul(&cz(xi), p).add(&c, p);
@@ -1699,7 +1729,12 @@ fn velu_resultant_level(e: &[Pol], xi: u64, tau: u64, p: u64) -> (Pol, Vec<Pol>)
     let aa = pz_mul(&al, &al, n, p);
     let ab = pz_mul(&al, &be, n, p);
     let bb = pz_mul(&be, &be, n, p);
-    let r = pz_add(&pz_add(&pz_mul(&aa, &q, n, p), &pz_mul(&ab, &s, n, p), n, p), &bb, n, p);
+    let r = pz_add(
+        &pz_add(&pz_mul(&aa, &q, n, p), &pz_mul(&ab, &s, n, p), n, p),
+        &bb,
+        n,
+        p,
+    );
     let mut rk = Vec::with_capacity(m + 1);
     for k in 0..=m {
         let c = r.get(m - k).cloned().unwrap_or_else(|| Pol::zero(n));
@@ -1745,8 +1780,16 @@ fn sym_system(
     let mut s = Pol::zero(n);
     for (al, c) in semaev_symmetric(m, target.x_r, curve.a, curve.b, p) {
         // `e_k(x) = scale^k e_k(y)`: the monomial `e^alpha` gets `scale^{sum k alpha_k}`.
-        let w: u64 = al.iter().enumerate().map(|(k, &a)| (k as u64 + 1) * a as u64).sum();
-        let c = if tower.scale == 1 { c } else { mulm(c, powm(tower.scale, w, p), p) };
+        let w: u64 = al
+            .iter()
+            .enumerate()
+            .map(|(k, &a)| (k as u64 + 1) * a as u64)
+            .sum();
+        let c = if tower.scale == 1 {
+            c
+        } else {
+            mulm(c, powm(tower.scale, w, p), p)
+        };
         let mut e = al.clone();
         e.resize(n, 0);
         s.terms.insert(e, c);
@@ -1758,7 +1801,11 @@ fn sym_system(
             if j + 1 < t {
                 var(j + 1, k)
             } else {
-                Pol::constant(n, mulm(binom_u64(m, k + 1) % p, powm(tower.c, (k + 1) as u64, p), p), p)
+                Pol::constant(
+                    n,
+                    mulm(binom_u64(m, k + 1) % p, powm(tower.c, (k + 1) as u64, p), p),
+                    p,
+                )
             }
         };
         if let Step::Velu { xi, tau } = tower.steps[j] {
@@ -1772,7 +1819,11 @@ fn sym_system(
                 eqs.push(Pol::var(n, wi).mul(&l, p).sub(&Pol::constant(n, 1, p), p));
             }
         } else {
-            let shift = if matches!(tower.steps[j], Step::Square) { 0 } else { 2 };
+            let shift = if matches!(tower.steps[j], Step::Square) {
+                0
+            } else {
+                2
+            };
             let next = graeffe_map(&lvl, shift, p);
             for k in 0..m {
                 eqs.push(next[k].sub(&next_e(k), p));
@@ -1958,6 +2009,48 @@ fn tower_capacity_refusal(engine: Engine, ms: &[usize]) -> Option<String> {
     ))
 }
 
+/// A pre-construction mathematical ceiling for the kinds whose relevant
+/// group order is fixed by p. Random-auxiliary isogenies have no such ceiling
+/// until their auxiliary curve and order are chosen.
+fn height_ceiling(kind: Kind, p: u64, aux_supersingular: bool) -> Option<usize> {
+    match kind {
+        Kind::Kummer | Kind::Dickson => Some((p - 1).trailing_zeros() as usize),
+        Kind::Torus => Some((p + 1).trailing_zeros() as usize),
+        Kind::Isogeny if aux_supersingular => {
+            let order = p + 1;
+            let coset_cap = (order / 4).ilog2() as usize;
+            Some((order.trailing_zeros() as usize).min(coset_cap))
+        }
+        Kind::Isogeny => None,
+    }
+}
+
+fn height_refusal(a: &Args) -> Option<String> {
+    for &kind in &a.kinds {
+        let Some(ceiling) = height_ceiling(kind, a.p, a.aux_supersingular) else {
+            continue;
+        };
+        for &m in &a.ms {
+            let max_t = match m {
+                2 => a.max_t,
+                3 => a.max_t_m3,
+                _ => a.max_t_m4,
+            };
+            let t_min = if m >= 3 { a.t_min.max(2) } else { a.t_min };
+            for t in t_min..=max_t {
+                if t > ceiling {
+                    return Some(format!(
+                        "{} tower of height {t} exceeds the ceiling {ceiling} for p = {}",
+                        kind.name(),
+                        a.p
+                    ));
+                }
+            }
+        }
+    }
+    None
+}
+
 fn raw_terms(e: &Pol) -> Vec<(Vec<u32>, u64)> {
     e.terms.iter().map(|(k, v)| (k.clone(), *v)).collect()
 }
@@ -2135,6 +2228,8 @@ struct Args {
     degrees: Vec<u64>,
     /// Opt in to the known-order auxiliary y²=x³+x at p=3 mod 4.
     aux_supersingular: bool,
+    /// Construct and check one admitted tower without target or F4 work.
+    construct_only: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -2188,6 +2283,7 @@ fn parse_args() -> Args {
         export: None,
         degrees: vec![2],
         aux_supersingular: false,
+        construct_only: false,
     };
     let args: Vec<String> = std::env::args().skip(1).collect();
     let list = |s: &str| -> Vec<usize> {
@@ -2210,6 +2306,11 @@ fn parse_args() -> Args {
         }
         if args[i] == "--aux-supersingular" {
             a.aux_supersingular = true;
+            i += 1;
+            continue;
+        }
+        if args[i] == "--construct-only" {
+            a.construct_only = true;
             i += 1;
             continue;
         }
@@ -2639,12 +2740,76 @@ fn dump_basis(basis: &[Poly], cell: &Cell, k: u32) {
     }
 }
 
+fn construct_only(a: &Args) {
+    assert_eq!(a.kinds.len(), 1, "--construct-only needs one kind");
+    assert_eq!(a.ms, [2], "--construct-only needs --m 2");
+    assert_eq!(
+        a.controls,
+        [Control::Tower],
+        "--construct-only needs --controls tower"
+    );
+    assert_eq!(a.planted, 0, "--construct-only needs --planted 0");
+    assert_eq!(a.random, 0, "--construct-only needs --random 0");
+    assert!(
+        a.ladder_ts.is_empty(),
+        "--construct-only needs --ladder-t none"
+    );
+    assert!(
+        a.out.is_none(),
+        "--construct-only writes its receipt to stdout"
+    );
+    assert_eq!(a.t_min, a.max_t, "--construct-only needs one height");
+    let kind = a.kinds[0];
+    let t = a.t_min;
+    let size = tower_size(kind, t, &a.degrees);
+    if size > a.p / 16 {
+        eprintln!(
+            "pkm_tower_pilot: unsupported: {kind:?} tower size {size} exceeds resource admission p/16 = {}",
+            a.p / 16
+        );
+        std::process::exit(EXIT_UNSUPPORTED);
+    }
+    let cell_seed = a.seed ^ ((kind as u64) << 40) ^ (2u64 << 32) ^ ((t as u64) << 16) ^ 1;
+    let mut rng = StdRng::seed_from_u64(cell_seed);
+    let tower = if a.aux_supersingular {
+        let tower = isogeny_with_auxiliary(a.p, t, &mut rng, true);
+        tower.check(a.p);
+        tower
+    } else {
+        build_tower(kind, a.p, t, &a.degrees, &mut rng)
+    };
+    let output = std::process::Command::new("git")
+        .args(["-C", env!("CARGO_MANIFEST_DIR"), "rev-parse", "HEAD"])
+        .output()
+        .expect("read source commit");
+    assert!(output.status.success(), "source commit lookup failed");
+    let source_commit = String::from_utf8(output.stdout).expect("source commit is utf-8");
+    println!(
+        "{}",
+        json!({
+            "schema": "pkm-tower-construction/v1",
+            "kind": kind.name(), "p": a.p, "t": t, "size": tower.size,
+            "seed": a.seed, "source_commit": source_commit.trim(),
+            "tower_checked": true, "status": "built",
+        })
+    );
+}
+
 fn main() {
     let a = parse_args();
     if let Some(why) = tower_capacity_refusal(a.engine, &a.ms) {
         // Before the --out file is created or any system built.
         eprintln!("pkm_tower_pilot: unsupported: {why}");
         std::process::exit(EXIT_UNSUPPORTED);
+    }
+    if let Some(why) = height_refusal(&a) {
+        // Mathematical refusals take precedence over resource admission.
+        eprintln!("pkm_tower_pilot: unsupported: {why}");
+        std::process::exit(EXIT_UNSUPPORTED);
+    }
+    if a.construct_only {
+        construct_only(&a);
+        return;
     }
     let started = Instant::now();
     let mut sink = Sink {
@@ -2897,6 +3062,18 @@ mod tests {
         println!("det planted: 0/{checked} violations");
     }
 
+    #[test]
+    fn kt032_height_ceilings_distinguish_group_and_coset_limits() {
+        assert_eq!(height_ceiling(Kind::Kummer, 1009, false), Some(4));
+        assert_eq!(height_ceiling(Kind::Dickson, 1009, false), Some(4));
+        assert_eq!(height_ceiling(Kind::Torus, 1019, false), Some(2));
+        assert_eq!(height_ceiling(Kind::Isogeny, 1019, true), Some(2));
+        assert_eq!(height_ceiling(Kind::Isogeny, 786_431, true), Some(17));
+        assert_eq!(height_ceiling(Kind::Isogeny, 1019, false), None);
+        assert!(1u64 << 4 <= 1009 / 16 && 1u64 << 5 <= 1009 / 16);
+        assert!(1u64 << 2 <= 1019 / 16 && 1u64 << 3 <= 1019 / 16);
+    }
+
     /// **An m the tower engine cannot hold is refused up front**, naming the
     /// limit (it used to panic with an index out of bounds at m >= 7); the
     /// raw engine takes every m.
@@ -3110,7 +3287,11 @@ mod tests {
                     assert_eq!(r.len(), m + 1);
                     assert!(l.degree() <= 1, "L has degree {}", l.degree());
                     for (k, rk) in r.iter().enumerate() {
-                        assert!(rk.degree() <= 2, "r_{k} has degree {} (p={p}, m={m})", rk.degree());
+                        assert!(
+                            rk.degree() <= 2,
+                            "r_{k} has degree {} (p={p}, m={m})",
+                            rk.degree()
+                        );
                     }
                     let ys: Vec<u64> = (0..m).map(|_| rng.gen_range(0..p)).collect();
                     let ev = elementary(&ys, p);
@@ -3118,7 +3299,11 @@ mod tests {
                     let mut lhs = 0u64;
                     for k in 0..=m {
                         // r_k is the coefficient of z^{m-k}
-                        lhs = addm(lhs, mulm(r[k].eval(&ev, p), powm(z, (m - k) as u64, p), p), p);
+                        lhs = addm(
+                            lhs,
+                            mulm(r[k].eval(&ev, p), powm(z, (m - k) as u64, p), p),
+                            p,
+                        );
                     }
                     let rhs = ys.iter().fold(1u64, |acc, &y| {
                         let f = subm(mulm(subm(y, xi, p), subm(z, y, p), p), tau, p);
@@ -3167,7 +3352,11 @@ mod tests {
                         assert_eq!(sol.len(), n);
                         assert_eq!(eqs.len(), 1 + m * t + nw);
                         for (k, eq) in eqs.iter().enumerate() {
-                            assert_eq!(eq.eval(&sol, p), 0, "p={p} aux={aux} t={t} m={m} sat={saturate}: equation {k}");
+                            assert_eq!(
+                                eq.eval(&sol, p),
+                                0,
+                                "p={p} aux={aux} t={t} m={m} sat={saturate}: equation {k}"
+                            );
                         }
                     }
                     checked += 1;
@@ -3255,7 +3444,12 @@ mod tests {
     }
 
     /// `e(x)` of the raw solutions' first-level values.
-    fn raw_e0(sols: &[Vec<u64>], m: usize, t: usize, p: u64) -> std::collections::BTreeSet<Vec<u64>> {
+    fn raw_e0(
+        sols: &[Vec<u64>],
+        m: usize,
+        t: usize,
+        p: u64,
+    ) -> std::collections::BTreeSet<Vec<u64>> {
         sols.iter()
             .map(|s| elementary(&(0..m).map(|i| s[i * t]).collect::<Vec<_>>(), p))
             .collect()
@@ -3280,7 +3474,8 @@ mod tests {
                         break target;
                     }
                 };
-                let (raw_eqs, rn, _, _) = system(Control::Tower, &tower, &curve, m, &target, 1, &mut rng);
+                let (raw_eqs, rn, _, _) =
+                    system(Control::Tower, &tower, &curve, m, &target, 1, &mut rng);
                 let raw_sols = f4_solutions(&raw_eqs, rn, p).expect("raw solutions");
                 let raw_set = raw_e0(&raw_sols, m, t, p);
                 assert!(!raw_set.is_empty());
@@ -3294,12 +3489,17 @@ mod tests {
                         sols.iter().map(|s| s[..m].to_vec()).collect();
                     assert_eq!(set, raw_set, "p={p} m={m} saturate={saturate}");
                     let measured = measure(&eqs, n, p, None, 30, Duration::from_secs(60), None);
-                    assert!(measured.zero_dim, "p={p} m={m} saturate={saturate}: not zero-dimensional");
+                    assert!(
+                        measured.zero_dim,
+                        "p={p} m={m} saturate={saturate}: not zero-dimensional"
+                    );
                 }
                 // Appending L_j = 0 to the unsaturated system: no solution.
                 let (eqs, n, _) = sym_system(&tower, &curve, m, &target, false);
                 for j in 0..t {
-                    let Step::Velu { xi, tau } = tower.steps[j] else { panic!() };
+                    let Step::Velu { xi, tau } = tower.steps[j] else {
+                        panic!()
+                    };
                     let lvl: Vec<Pol> = (0..m).map(|k| Pol::var(n, j * m + k)).collect();
                     let (l, _) = velu_resultant_level(&lvl, xi, tau, p);
                     let mut with = eqs.clone();
@@ -3331,14 +3531,16 @@ mod tests {
                         break target;
                     }
                 };
-                let (eqs, n, sol, _) = system(Control::Sym, &tower, &curve, m, &target, 1, &mut rng);
+                let (eqs, n, sol, _) =
+                    system(Control::Sym, &tower, &curve, m, &target, 1, &mut rng);
                 let sol = sol.expect("planted");
                 assert_eq!(n, m * t);
                 for (k, eq) in eqs.iter().enumerate() {
                     assert_eq!(eq.eval(&sol, p), 0, "t={t} m={m}: equation {k}");
                 }
                 if t == 2 {
-                    let (raw_eqs, rn, _, _) = system(Control::Tower, &tower, &curve, m, &target, 1, &mut rng);
+                    let (raw_eqs, rn, _, _) =
+                        system(Control::Tower, &tower, &curve, m, &target, 1, &mut rng);
                     let raw_set = raw_e0(&f4_solutions(&raw_eqs, rn, p).expect("raw"), m, t, p);
                     let sym: std::collections::BTreeSet<Vec<u64>> = f4_solutions(&eqs, n, p)
                         .expect("sym")
