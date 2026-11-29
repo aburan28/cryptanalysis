@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Try batched fixed-prefix residual screening, multi-target pair-table amortization, and matched multiplicative/torus auxiliary-fiber controls for prime-field summation index calculus, with exact setup/online accounting and replay before any speed claim (Codex, started 2026-11-29, branch codex/ic-prefix-batch-frontier-20261129; draft cryptanalysis PR #2165 paired with crypto PR #5660). [pcc:unverified]
 - [x] Add executable one- and two-variable fixed-prefix splits over the retained pair index, with exact auxiliary-bridge branch counters and exhaustive toy-field parity/replay controls (Codex, completed 2026-11-29, branch codex/ic-aux-split-result-20261129; tracking PR #2157 merged before implementation, result draft PR #2162 paired with crypto result PR #5634; full crate tests and strict Clippy pass, no performance claim). [pcc:unverified]
 - [ ] Freeze the complete public synthetic A3 raw m=5 Kummer/isogeny input panel with the merged solver-free exporter, planted checks, stable hashes, and no F4 invocation (Codex, started 2026-11-29, branch codex/a3-m5-input-freeze-result-20261129; tracking PR #2154, result draft PR #2156). [pcc:unverified]
 - [x] Add an export-only PKM pilot mode that freezes paired raw m=5 Kummer/isogeny systems without invoking F4 (Codex, completed 2026-11-29, branch codex/pkm-export-only-20261129; tracking PR #2147 merged before implementation, implementation PR #2150; focused release test and two-kind m=5 smoke pass, no high-memory solve). [pcc:unverified]
