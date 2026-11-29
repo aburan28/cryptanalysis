@@ -1,0 +1,85 @@
+02:48:48 wrote /home/user/cryptanalysis/research/rsa_classical_leads_20261129/rsaorc/seeds.json (105 streams) before any server start
+02:48:48 start leaky n1 rep0 n=10000
+02:48:51   leaky_n1 rep0: 200/10000 rounds
+02:49:45 done  leaky n1 rep0: wall 55.8s client cpu 20.9s failures 0 leaky:distinguishable(15)
+02:49:45 start correct n1 rep0 n=10000
+02:49:50   correct_n1 rep0: 200/10000 rounds
+02:50:54   correct_n1 rep0: 6700/10000 rounds
+02:51:25 done  correct n1 rep0: wall 98.1s client cpu 25.4s failures 0 A:not_distinguishable(0) B:not_distinguishable(0) A/A:not_distinguishable(0)
+02:51:25 start correct n1 rep1 n=10000
+02:51:31   correct_n1 rep1: 200/10000 rounds
+02:52:34   correct_n1 rep1: 7200/10000 rounds
+02:52:59 done  correct n1 rep1: wall 91.7s client cpu 23.7s failures 0 A:not_distinguishable(0) B:not_distinguishable(0) A/A:not_distinguishable(0)
+02:52:59 start correct n1 rep2 n=10000
+02:53:05   correct_n1 rep2: 200/10000 rounds
+02:54:06   correct_n1 rep2: 7200/10000 rounds
+02:54:31 done  correct n1 rep2: wall 89.4s client cpu 22.9s failures 0 A:not_distinguishable(0) B:not_distinguishable(0) A/A:not_distinguishable(0)
+02:54:31 start planted1000 n1 rep0 n=10000
+02:54:37   planted1000_n1 rep0: 200/10000 rounds
+02:55:40   planted1000_n1 rep0: 6700/10000 rounds
+02:56:13 done  planted1000 n1 rep0: wall 100.9s client cpu 22.4s failures 0 planted:distinguishable(12)
+02:56:13 start planted100 n1 rep0 n=10000
+02:56:17   planted100_n1 rep0: 200/10000 rounds
+02:57:16 done  planted100 n1 rep0: wall 62.0s client cpu 21.2s failures 0 planted:distinguishable(12)
+02:57:16 start planted10 n1 rep0 n=10000
+02:57:20   planted10_n1 rep0: 200/10000 rounds
+02:58:15 done  planted10 n1 rep0: wall 57.5s client cpu 21.4s failures 0 planted:distinguishable(12)
+02:58:15 start planted3 n1 rep0 n=10000
+02:58:18   planted3_n1 rep0: 200/10000 rounds
+02:59:14 done  planted3 n1 rep0: wall 57.1s client cpu 21.1s failures 0 planted:distinguishable(12)
+02:59:14 start planted1 n1 rep0 n=10000
+02:59:17   planted1_n1 rep0: 200/10000 rounds
+03:00:13 done  planted1 n1 rep0: wall 57.8s client cpu 21.6s failures 0 planted:distinguishable(2)
+03:00:13 start correct n2 rep10 n=100000
+03:00:18   correct_n2 rep10: 200/100000 rounds
+03:01:21   correct_n2 rep10: 7200/100000 rounds
+03:02:25   correct_n2 rep10: 14200/100000 rounds
+03:03:25   correct_n2 rep10: 20700/100000 rounds
+03:04:26   correct_n2 rep10: 26200/100000 rounds
+03:05:26   correct_n2 rep10: 31700/100000 rounds
+03:06:30   correct_n2 rep10: 38200/100000 rounds
+03:07:30   correct_n2 rep10: 44700/100000 rounds
+03:08:34   correct_n2 rep10: 51200/100000 rounds
+03:09:36   correct_n2 rep10: 57200/100000 rounds
+03:10:36   correct_n2 rep10: 62700/100000 rounds
+03:11:37   correct_n2 rep10: 69200/100000 rounds
+03:12:41   correct_n2 rep10: 75700/100000 rounds
+03:13:41   correct_n2 rep10: 81700/100000 rounds
+03:14:43   correct_n2 rep10: 87700/100000 rounds
+03:15:45   correct_n2 rep10: 94700/100000 rounds
+03:16:46 done  correct n2 rep10: wall 977.9s client cpu 245.9s failures 0 A:not_distinguishable(0) B:not_distinguishable(0) A/A:not_distinguishable(0)
+03:16:46 start planted10 n2 rep10 n=100000
+03:16:50   planted10_n2 rep10: 200/100000 rounds
+03:17:52   planted10_n2 rep10: 11700/100000 rounds
+03:18:53   planted10_n2 rep10: 21700/100000 rounds
+03:19:54   planted10_n2 rep10: 31700/100000 rounds
+03:20:54   planted10_n2 rep10: 42700/100000 rounds
+03:21:54   planted10_n2 rep10: 54200/100000 rounds
+03:22:56   planted10_n2 rep10: 65700/100000 rounds
+03:23:57   planted10_n2 rep10: 77200/100000 rounds
+03:24:59   planted10_n2 rep10: 88700/100000 rounds
+03:25:59   planted10_n2 rep10: 100000/100000 rounds
+03:26:05 done  planted10 n2 rep10: wall 552.1s client cpu 199.0s failures 0 planted:distinguishable(12)
+03:26:05 start planted3 n2 rep10 n=100000
+03:26:09   planted3_n2 rep10: 200/100000 rounds
+03:27:09   planted3_n2 rep10: 11700/100000 rounds
+03:28:10   planted3_n2 rep10: 23200/100000 rounds
+03:29:11   planted3_n2 rep10: 34700/100000 rounds
+03:30:11   planted3_n2 rep10: 46200/100000 rounds
+03:31:12   planted3_n2 rep10: 57700/100000 rounds
+03:32:12   planted3_n2 rep10: 69200/100000 rounds
+03:33:12   planted3_n2 rep10: 80700/100000 rounds
+03:34:13   planted3_n2 rep10: 92200/100000 rounds
+03:35:00 done  planted3 n2 rep10: wall 528.3s client cpu 196.2s failures 0 planted:distinguishable(12)
+03:35:00 start planted1 n2 rep10 n=100000
+03:35:03   planted1_n2 rep10: 200/100000 rounds
+03:36:05   planted1_n2 rep10: 11700/100000 rounds
+03:37:06   planted1_n2 rep10: 23200/100000 rounds
+03:38:08   planted1_n2 rep10: 34700/100000 rounds
+03:39:08   planted1_n2 rep10: 46200/100000 rounds
+03:40:09   planted1_n2 rep10: 57700/100000 rounds
+03:41:11   planted1_n2 rep10: 69700/100000 rounds
+03:42:13   planted1_n2 rep10: 81200/100000 rounds
+03:43:15   planted1_n2 rep10: 92700/100000 rounds
+03:44:00 done  planted1 n2 rep10: wall 532.8s client cpu 198.0s failures 0 planted:distinguishable(12)
+03:44:00 wrote results.json and RESULTS.md; total wall 3312s
