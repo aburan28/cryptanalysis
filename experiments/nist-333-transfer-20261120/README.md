@@ -50,10 +50,13 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   root.
 - `POLARIZED_DUAL_PROTOCOL.md` — acceptance contract for an actual NIST
   forward/transpose correspondence and both multiplier-three compositions.
-- `src/destination_weil_bridge.py` and `src/signed_divisor_lift.py` —
-  fail-closed producer implementations. Their NIST invocations remain unrun
-  until the checkpoint gate succeeds; small-field developer tests do not
-  establish a NIST certificate.
+- `src/destination_weil_bridge.py`, `src/signed_divisor_lift.py`, and
+  `src/polarized_dual_verifier.py` — fail-closed producer/verifier
+  implementations. The signed-lift tool can independently verify a supplied
+  root against all eleven equations and destination Kummer re-encoding; the
+  dual tool requires a hash-bound actual-group-law correspondence backend.
+  Their NIST invocations remain unrun until the checkpoint gate succeeds;
+  small-field developer tests do not establish a NIST certificate.
 - `handoff/nist_333_kernel_input.m` — generated Magma input that reconstructs
   and checks both exact kernels; it does not include the missing corrected
   theta reconstruction.
@@ -95,6 +98,16 @@ python src/destination_weil_bridge.py --curve P-256 --out artifacts/p256_destina
 python src/signed_divisor_lift.py \
   --bridge artifacts/p256_destination_weil_bridge.json \
   --out artifacts/p256_signed_lift_system.json
+# After an external solver returns a bound seven-value root:
+python src/signed_divisor_lift.py \
+  --bridge artifacts/p256_destination_weil_bridge.json \
+  --verify-source-root ROOT.json \
+  --out ROOT.verification.json
+# After a global NIST correspondence backend exists:
+python src/polarized_dual_verifier.py \
+  --certificate DUAL.json \
+  --backend-module NIST_BACKEND.py \
+  --out DUAL.verification.json
 ```
 
 The first command is intentionally refused for P-224 until the exact labeled
