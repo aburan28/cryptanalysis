@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Extend the prime-field auxiliary-IC lane with matched explicit variable splitting and smoother chained-S3 auxiliary formulations, paired to crypto PR #5620 with frozen seeds, exact branch/setup accounting, solver-shape diagnostics, and correctness replay (Codex, started 2026-11-29, branch codex/ic-aux-split-continuation-20261129, draft PR #2157). [pcc:unverified]
+- [ ] Freeze the complete public synthetic A3 raw m=5 Kummer/isogeny input panel with the merged solver-free exporter, planted checks, stable hashes, and no F4 invocation (Codex, started 2026-11-29, branch codex/a3-m5-input-freeze-result-20261129; tracking PR #2154, result draft PR #2156). [pcc:unverified]
 - [x] Add an export-only PKM pilot mode that freezes paired raw m=5 Kummer/isogeny systems without invoking F4 (Codex, completed 2026-11-29, branch codex/pkm-export-only-20261129; tracking PR #2147 merged before implementation, implementation PR #2150; focused release test and two-kind m=5 smoke pass, no high-memory solve). [pcc:unverified]
 - [x] Test a horizontal-fiber-complete P-192 quartic factor base and cross-fiber secant closure at fixed size (Codex, completed 2026-11-29, tracking PR #2130, result PR #2132; closed rank 1,648 on 4,944 columns; artifact run 46239939557). [pcc:unverified]
 - [x] Cost-gate coordinate-selected P-192 factor bases for structured chord closure (Codex, completed 2026-11-29, PR #2126; exact subgroup-closure constraint and conditional uniform-sum yield 9.64e-48 for the 4,946-point base). [pcc:unverified]
@@ -135,7 +135,7 @@ and construction gates. [pcc:unverified]
 - [ ] PKM torus (p+1-side Dickson) tower kind for M31 in pkm_tower_pilot (claude, started 2026-11-25, branch claude/pkm-torus-tower-m31; tracking workspace#130)
 - [ ] CT201–CT203: complete cold ECDLP source adjudication (matched five-arm rho/BSGS/IC, Williams order, distinct-Q per-block prospective gate; automation, started 2026-11-18, branch research/ct201-complete-single-target-gate-20261118, PR #1766; source CI 44/44 normal and -O at 36807d15; native/PCC blocked) [pcc:unverified]
 
-- [ ] Test the Prym/gluing route for NIST P-224/P-256, express the eight exact symmetric lift functions in the destination level-2 Weil basis, construct Tian's signed degree-three divisor lift, and verify the executable polarized dual (Codex, continued 2026-11-29, branch codex/nist-prym-gluing-weil-bridge-20261129, PR #2145) [pcc:unverified]
+- [ ] Test the Prym/gluing route for NIST P-224/P-256, express the eight exact symmetric lift functions in the destination level-2 Weil basis, construct Tian's signed degree-three divisor lift, and verify the executable polarized dual (Codex, continued 2026-11-29, branch codex/nist-signed-root-dual-verifier-20261129, draft PR #2159; PRs #2145 and #2155 merged; follow-up adds independent supplied-root verification and fail-closed dual-composition certificates) [pcc:unverified]
 
 - [x] Complete P-256 full-bitangent Frobenius/Hilbert-90 descent, rational divisor-base data, and the rank-112/eight-dimensional symmetric lift-function space on P-224 and P-256 (Codex, completed 2026-11-28, branch codex/nist-333-transfer-evidence-20261120, PR #2060) [pcc:unverified]
 
@@ -237,6 +237,8 @@ and construction gates. [pcc:unverified]
 - [x] Licence files and SECURITY.md (disclosure, acceptable use, dual-use) per business action plan F3/F4/F5 (Claude Code, completed 2026-11-22; started 2026-11-22, branch claude/licence-security-policy-20261122, PR #1916)
 
 ## Blocked / questions for the owner
+
+- NIST `(3,3,3)` destination bridge PR #2155: P-256 even-Weil and Tian lift-system code is committed, but the exact NIST invocation cannot start because checkpoint upload has no AWS profile, `CHECKPOINT_UPLOAD_TOKEN`, or token file. P-224 also needs its exact descended coordinate matrix and all 28 labeled bitangents restored before the same bridge can bind its theta marking. Signed source-image roots and the NIST global forward/transpose correspondence remain open. [pcc:unverified]
 
 - PR #1883: registered PKM phase-1 measurement cannot start until checkpoint S3 upload access is restored; token HTTP 403; refresh agent exits 1 on S3 listing; configured AWS profiles return InvalidAccessKeyId or AllAccessDisabled. See `research/pkm_tower_registered_m5m6_20261121/PREPARATION.md`. [pcc:unverified]
 

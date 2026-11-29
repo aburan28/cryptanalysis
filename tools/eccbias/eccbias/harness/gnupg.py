@@ -110,9 +110,21 @@ class GnuPG(Generator):
         return list(_ALGO)
 
     def _gpg(self, home, *args, input=None):
+        # A frozen clock ('!') keeps key metadata fixed, but gpg 2.1 hangs in key generation with it (a Debian 9
+        # probe pod: 2.1.18 made a key in ~1 s with an advancing faked clock and never with a frozen one), so
+        # 2.1 gets the advancing faked clock. The scalar comes from libgcrypt either way.
+        faked = '1700000000' if self._version_tuple() < (2, 2) else '1700000000!'
         cmd = [self.binary, '--homedir', home, '--batch', '--yes', '--pinentry-mode', 'loopback', '--passphrase', '',
-               '--no-tty', '--quiet', '--faked-system-time', '1700000000!'] + list(args)
-        return subprocess.run(cmd, check=True, capture_output=True, input=input).stdout
+               '--no-tty', '--quiet', '--faked-system-time', faked] + list(args)
+        # a hang must fail the cell, not hold it until the runner's cell timeout
+        return subprocess.run(cmd, check=True, capture_output=True, input=input, timeout=300).stdout
+
+    def _version_tuple(self):
+        if not hasattr(self, '_vt'):
+            out = subprocess.run([self.binary, '--version'], check=True, capture_output=True, text=True).stdout
+            ver = out.splitlines()[0].split()[-1]
+            self._vt = tuple(int(''.join(c for c in x if c.isdigit()) or 0) for x in ver.split('.')[:2])
+        return self._vt
 
     def generate(self, curve, count, sign=True):
         algo = _ALGO[curve]
