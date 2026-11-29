@@ -8,10 +8,10 @@
 //! sha512_compress}`; every result is checked by running both messages
 //! through that IR description ([`verify`]).
 //!
-//! The best known step-reduced SHA-256 results (Mendel, Nad and Schlaeffer,
-//! "Improving local collisions: new attacks on reduced SHA-256",
-//! EUROCRYPT 2013) are 31 steps for collisions and 38 for SFS; nothing here
-//! approaches that. The routes are:
+//! The published step-reduced SHA-256 attacks in the literature (for example
+//! Mendel, Nad and Schlaeffer, "Improving local collisions: new attacks on
+//! reduced SHA-256", EUROCRYPT 2013) reach well beyond what is done here; no
+//! figure from them is claimed in this crate. The routes are:
 //!
 //! 1. **Condition propagation and placement**
 //!    ([`sfs_by_local_collision`]). A [`local_collision`](super::local_collision)
@@ -65,7 +65,8 @@
 //!    `{4, 5, 6, 7, 8, 12, 13}` (starts 4 and 5 superposed, no path pinned
 //!    beyond the start-5 register values) was `Unknown` at `n = 14` and
 //!    `n = 21` after 500k conflicts.
-//! 4. **Why 21 is out of reach for one local collision.** A local collision
+//! 4. **Why 21 is out of reach for one local collision with `delta = +-2^j`
+//!    (round 2).** A local collision
 //!    at start `s` has `Delta W_s = delta` and `Delta W_{s+8} = -delta`. The
 //!    second is forced, not just observed: before step `s + 8` only
 //!    `h = e_{s+5}` carries a difference (`delta`), so `Delta e_{s+9} = 0`
@@ -84,7 +85,8 @@
 //!    start 4. For general (dense) `delta` the equation does have solutions
 //!    (for example `x = 0xdeadbeef`, `delta = 0xc9634ea2`, and `x = 0`,
 //!    `delta = 0x27f42515` from a fixed point of `sigma0`), so dense-`delta`
-//!    local collisions are not ruled out, only impractical. The argument also
+//!    local collisions were not ruled out; round 3b showed them practical (25
+//!    steps, see item 5). The argument also
 //!    covers only paths whose state is fully equal after step `s + 9`; a path
 //!    that collides at 21 steps without colliding at 20 (`Delta e_17` absorbing
 //!    `Delta W_20`) lies outside it. This is a statement about the family
@@ -123,10 +125,18 @@
 //!    a word `t >= 16` outside `S` with exactly one input
 //!    (`t-2, t-7, t-15, t-16`) in `S` must differ, because `sigma0` and
 //!    `sigma1` are bijections ([`dense_lc::schedule_reach`](super::dense_lc::schedule_reach)).
-//!    Over all starts `0..20` and all 128 inner subsets
+//!    The model of a single local collision: the states are equal before
+//!    step `s` and after step `s + 8`, the message differences are confined
+//!    to `W_s..W_{s+8}`, and `s + 8` is in the support `S` (forced, because
+//!    `Delta E_{s+4} = Delta A_s = delta`). Over all starts 0 to 19 and all
+//!    128 inner subsets
 //!    ([`dense_lc::single_lc_bound`](super::dense_lc::single_lc_bound),
 //!    tested): the bound is **25**, attained e.g. by `{8, 9, 11, 16}` (used)
-//!    and `{6, 7, 8, 9, 14}`. So no single 9-step local collision, for any
+//!    and `{6, 7, 8, 9, 14}`. An independent review checked a stronger,
+//!    support-only statement (no test in the crate): the schedule-reach bound
+//!    is 25 for ANY support of span at most 9, at any start 0 to 39 and any
+//!    subset, endpoints not required, so it does not depend on the state
+//!    path. So no single 9-step local collision, for any
 //!    `delta` and any register values, gives an SFS pair on 26 or more
 //!    steps; 25 is reached, so the bound is tight for the family. For the
 //!    round-2 support `{5, 6, 7, 8, 13}` the bound is 24, but its `t = 20`
@@ -1125,13 +1135,14 @@ pub(crate) mod tests {
         assert_eq!(differing, vec![5, 6, 7, 8, 13]);
     }
 
-    /// Why one local collision stops at 20 steps: with `Delta W_5 = +1` and
+    /// Why one local collision stops at 20 steps with `Delta W_5 = +1` on
+    /// support `{5, 6, 7, 8, 13}`: with `Delta W_5 = +1` and
     /// `Delta W_13 = -1` (as in every pair above), `W_20` can only be equal
     /// in both messages if `sigma0(x + 1) - sigma0(x) = 1` for `x = W_5`, and
     /// no 32-bit `x` satisfies that (exhaustive enumeration). The enumeration
     /// is sound: the same function returns solutions for a different target.
     #[test]
-    fn single_local_collision_cannot_cancel_w20() {
+    fn single_pm2j_local_collision_cannot_cancel_w20() {
         assert_eq!(sigma0_diff_solutions(1, 1), 0);
         // control: the function does count solutions when they exist
         let s0 = |x: u32| x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3);
