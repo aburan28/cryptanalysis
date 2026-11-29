@@ -17,8 +17,10 @@
 //! block bit `32 w + j`), in which the S-box layer is an ordinary
 //! [`Layer::SboxParallel`] of 32 four-bit S-boxes. A [`Layer::Permute`] at the
 //! start of the first round moves the block into this layout and one at the
-//! end of the last round moves it back (trail searches ignore both: they sit
-//! before the first and after the last S-box layer); the linear transform is
+//! end of the last round moves it back (the trails engine ignores both: they
+//! sit before the first and after the last S-box layer; the
+//! impossible-differential prefix skips only the exit one, so that
+//! `DropTrailingLinear` still reaches the last linear transform); the linear transform is
 //! the matrix `FP * LT * IP` of the word formulas in the nibble layout, and
 //! round keys are produced in that layout. (The matrix is the same one the
 //! old description used; only the entry and exit permutations are new.)
