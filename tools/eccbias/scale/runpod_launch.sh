@@ -20,7 +20,7 @@ PY
   # the plan travels as an environment variable; the start command fetches the pinned runner and runs it
   pyver=$(python3 -c "import json,sys;print(json.loads(sys.argv[1]).get('python','3.12'))" "$planjson")
   branch=$(git -C "$HERE" rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
-  files=$(git -C "$HERE" ls-tree -r --name-only "$COMMIT" -- "$HERE/.." | sed 's#^tools/eccbias/##' | grep -v '^datasets/' | tr '\n' ' ')
+  files=$(git -C "$HERE/../../.." ls-tree -r --name-only "$COMMIT" -- tools/eccbias | sed 's#^tools/eccbias/##' | grep -v '^datasets/' | tr '\n' ' ')
   env=$(python3 -c "import json,sys;print(json.dumps({'ECCBIAS_PLAN': sys.argv[1], 'ECCBIAS_COMMIT': sys.argv[2], 'ECCBIAS_PYTHON': sys.argv[3], 'ECCBIAS_BRANCH': sys.argv[4], 'ECCBIAS_FILES': sys.argv[5]}))" "$planjson" "$COMMIT" "$pyver" "$branch" "$files")
   # pre-step: get curl on the image (EOL Debian releases need the archive mirror first), fetch the pinned runner, run it
   fix='if [ -f /etc/os-release ]; then . /etc/os-release; [ -z "$VERSION_CODENAME" ] && VERSION_CODENAME=$(echo "$VERSION" | sed -n "s/.*(\\([a-z]*\\)).*/\\1/p"); case "$VERSION_CODENAME" in jessie|stretch|buster|bullseye) s="$VERSION_CODENAME/updates"; [ "$VERSION_CODENAME" = bullseye ] && s=bullseye-security; printf "deb http://archive.debian.org/debian %s main\ndeb http://archive.debian.org/debian-security %s main\n" "$VERSION_CODENAME" "$s" > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*; echo "Acquire::Check-Valid-Until \"false\";" > /etc/apt/apt.conf.d/99archive;; esac; fi'
