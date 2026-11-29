@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Launch one Runpod CPU pod per plan in runpod_plans.json, running runpod_cell.sh from a pinned commit.
+#   scale/runpod_launch.sh <commit> <n> [plan ...]      (no plan names = all plans)
+# Prints "<plan> <pod id>" lines and appends them to runpod_pods.txt. Pods bill until deleted:
+# fetch results with runpod_fetch.sh, then `runpodctl pod delete <id>`.
+set -euo pipefail
+COMMIT=${1:?commit}; N=${2:?n}; shift 2
+HERE=$(cd "$(dirname "$0")" && pwd)
+RAW="https://raw.githubusercontent.com/isogeny-labs/cryptanalysis/$COMMIT/tools/eccbias/scale/runpod_cell.sh"
+PLANS=("$@"); [ ${#PLANS[@]} -eq 0 ] && mapfile -t PLANS < <(python3 -c "import json;print('\n'.join(json.load(open('$HERE/runpod_plans.json'))['plans']))")
+for plan in "${PLANS[@]}"; do
+  spec=$(python3 - "$HERE/runpod_plans.json" "$plan" "$N" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1])); p=d['plans'][sys.argv[2]]; p['n']=int(sys.argv[3]); p['name']=sys.argv[2]
+print(json.dumps({'image': p['image'], 'plan': json.dumps({k: v for k, v in p.items() if k not in ('image','apt_note')})}))
+PY
+)
+  image=$(python3 -c "import json,sys;print(json.loads(sys.argv[1])['image'])" "$spec")
+  planjson=$(python3 -c "import json,sys;print(json.loads(sys.argv[1])['plan'])" "$spec")
+  # the plan travels as an environment variable; the start command fetches the pinned runner and runs it
+  env=$(python3 -c "import json,sys;print(json.dumps({'ECCBIAS_PLAN': sys.argv[1], 'ECCBIAS_COMMIT': sys.argv[2]}))" "$planjson" "$COMMIT")
+  cmd="sh -c 'cd /tmp && (command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates) || apk add --no-cache curl ca-certificates bash) && curl -fsSL $RAW -o cell.sh && bash cell.sh \"\$ECCBIAS_COMMIT\" \"\$ECCBIAS_PLAN\"'"
+  out=$(runpodctl pod create --compute-type cpu --image "$image" --name "eccbias-$plan" --ports "8000/http" \
+        --container-disk-in-gb 15 --env "$env" --docker-args "$cmd" --wait-for running --wait-timeout 8m 2>&1) || true
+  id=$(echo "$out" | python3 -c "import json,sys;t=sys.stdin.read();i=t.find('{');print(json.loads(t[i:]).get('id','?')) if i>=0 else print('?')" 2>/dev/null || echo '?')
+  echo "$plan $id $image"
+  echo "$(date -u +%FT%TZ) $plan $id $image $COMMIT" >> "$HERE/runpod_pods.txt"
+done

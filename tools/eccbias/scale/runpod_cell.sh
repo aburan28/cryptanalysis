@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# Runpod CPU-pod cell runner: bootstraps a stock distro image, installs eccbias from a pinned commit of
+# the public cryptanalysis repository, runs the cells of one plan, then serves /out over HTTP so the
+# controller can fetch results.tar.gz from the pod's proxy URL. Everything it needs is in arguments and
+# environment variables; it carries no secrets.
+#
+#   runpod_cell.sh <commit> <plan json string or path>
+#
+# Plan: {"n": 100000, "python": "3.12", "pip": ["ecdsa==0.19.2"], "apt": ["openssl","gnupg","golang-go"],
+#        "cells": [{"g": "openssl-genpkey", "c": ["P-256","secp256k1"], "tags": ["run1","run2"]}, ...],
+#        "synthetic": true}
+set -uo pipefail
+COMMIT=${1:?commit}
+PLAN=${2:?plan}
+OUT=/out; mkdir -p $OUT; LOG=$OUT/cell.log
+exec > >(tee -a "$LOG") 2>&1
+echo "start $(date -u +%FT%TZ) host=$(hostname) nproc=$(nproc) commit=$COMMIT"
+cat /etc/os-release | head -3
+
+# --- package manager (EOL releases need archive mirrors) -------------------------------------
+. /etc/os-release
+if [ -f /etc/debian_version ]; then
+  case "${VERSION_CODENAME:-}" in
+    stretch) printf 'deb http://archive.debian.org/debian stretch main\ndeb http://archive.debian.org/debian-security stretch/updates main\n' > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*;
+             echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive;;
+    buster)  printf 'deb http://archive.debian.org/debian buster main\ndeb http://archive.debian.org/debian-security buster/updates main\n' > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*;
+             echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive;;
+    bionic)  sed -i 's/archive.ubuntu.com/old-releases.ubuntu.com/;s/security.ubuntu.com/old-releases.ubuntu.com/' /etc/apt/sources.list;;
+  esac
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update -qq
+  apt-get install -y -qq --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev pkg-config xz-utils >/dev/null || \
+  apt-get install -y -qq --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev >/dev/null
+elif [ -f /etc/alpine-release ]; then
+  apk add --no-cache bash ca-certificates curl git openssl gnupg go build-base libffi-dev python3 >/dev/null
+fi
+PY=$(python3 - <<'PYEOF' "$PLAN"
+import json,sys,os
+p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p)
+print(d.get("python","3.12"))
+PYEOF
+) || PY=3.12
+
+# --- python via uv (independent of the distro's python) ---------------------------------------
+curl -LsSf https://astral.sh/uv/install.sh -o /tmp/uv-install.sh && sh /tmp/uv-install.sh >/dev/null 2>&1
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+uv venv --python "$PY" /venv >/dev/null 2>&1 || { echo "uv python $PY failed"; uv venv /venv; }
+export PATH="/venv/bin:$PATH"
+
+# --- eccbias from the pinned commit (sparse, blobless clone of the public repository) ----------
+git clone --filter=blob:none --no-checkout --quiet https://github.com/isogeny-labs/cryptanalysis /src
+git -C /src sparse-checkout set tools/eccbias
+git -C /src checkout --quiet "$COMMIT"
+PIPS=$(python3 - <<'PYEOF' "$PLAN"
+import json,sys,os
+p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p)
+print(" ".join(d.get("pip", [])))
+PYEOF
+)
+uv pip install --quiet "/src/tools/eccbias[harness]" $PIPS || uv pip install --quiet "/src/tools/eccbias" $PIPS
+python -c "import eccbias, sys; print('eccbias', eccbias.__version__, 'python', sys.version.split()[0])"
+openssl version; gpg --version | head -1; go version 2>/dev/null || true
+python - <<'PYEOF' "$PLAN" > $OUT/plan.json
+import json,sys,os
+p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p); print(json.dumps(d, indent=1))
+PYEOF
+
+# --- cells -------------------------------------------------------------------------------------
+JOBS=$(nproc)
+N=$(python -c "import json;print(json.load(open('$OUT/plan.json')).get('n',100000))")
+COMMON=(--dist-only --jobs "$JOBS" --shard-size 5000 --sample 5000 --verify-every 20)
+python - <<'PYEOF' "$OUT/plan.json" | while read -r g c tag ngen; do
+import json,sys
+d=json.load(open(sys.argv[1])); n=d.get('n',100000)
+for cell in d['cells']:
+    for c in cell['c']:
+        for tag in cell.get('tags',['run1','run2']):
+            print(cell['g'], c, tag, cell.get('n', n // 10 if cell['g']=='gpg' else n))
+PYEOF
+  echo "== $g $c $tag n=$ngen $(date -u +%T)"
+  extra=()
+  [ "$g" = gpg ] && extra=(--shard-size 500 --sample 1000)
+  eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" "${extra[@]}" 2>&1 | tail -1
+done
+if python -c "import json,sys;sys.exit(0 if json.load(open('$OUT/plan.json')).get('synthetic') else 1)"; then
+  for v in uniform+k_uniform:1 uniform+k_uniform:2 modred64+k_uniform:1 topbit+k_uniform:1 clamp+k_uniform:1 short+k_uniform:1 uniform+k_top8zero:1 uniform+k_rfc6979:1; do
+    echo "== synthetic ${v%:*} seed${v#*:} $(date -u +%T)"
+    eccbias gen -g synthetic -c P-256 -n "$N" -o "$OUT/ds" -O variant="${v%:*}" -O seed="${v#*:}" --tag "seed${v#*:}" "${COMMON[@]}" 2>&1 | tail -1
+  done
+fi
+echo "end $(date -u +%FT%TZ)"
+# --- results: strip shards (they are the per-shard copies of the merged distributions) --------
+find $OUT/ds -type d -name shards -prune -exec rm -rf {} +
+( cd $OUT && tar czf results.tar.gz ds plan.json cell.log && sha256sum results.tar.gz > results.sha256 && echo done > DONE )
+echo "serving $OUT on :8000"
+cd $OUT && exec python -m http.server 8000
