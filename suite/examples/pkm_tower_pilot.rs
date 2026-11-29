@@ -3664,4 +3664,113 @@ mod tests {
             }
         }
     }
+
+    /// Scoped KT-007 instrument: Φ_l(j,Y) has an F_p root iff gcd with Y^p-Y
+    /// has positive degree. This does not run the full tower candidate loop.
+    fn kt007_phi_has_root(
+        phi: &cryptanalysis_suite::cryptanalysis::modular_polynomial::ModularPolynomial,
+        j: u64,
+        p: u64,
+    ) -> bool {
+        use num_bigint::BigInt;
+        use num_traits::ToPrimitive;
+        fn trim(f: &mut Vec<u64>) { while f.last() == Some(&0) { f.pop(); } }
+        fn rem(mut a: Vec<u64>, b: &[u64], p: u64) -> Vec<u64> {
+            assert!(!b.is_empty());
+            trim(&mut a);
+            let inv = invm(*b.last().unwrap(), p);
+            while a.len() >= b.len() {
+                let shift = a.len() - b.len();
+                let c = mulm(*a.last().unwrap(), inv, p);
+                for (k, &bk) in b.iter().enumerate() {
+                    a[shift + k] = subm(a[shift + k], mulm(c, bk, p), p);
+                }
+                trim(&mut a);
+            }
+            a
+        }
+        fn product(a: &[u64], b: &[u64], modulus: &[u64], p: u64) -> Vec<u64> {
+            if a.is_empty() || b.is_empty() { return Vec::new(); }
+            let mut out = vec![0; a.len() + b.len() - 1];
+            for (i, &ai) in a.iter().enumerate() {
+                for (k, &bk) in b.iter().enumerate() {
+                    out[i + k] = addm(out[i + k], mulm(ai, bk, p), p);
+                }
+            }
+            rem(out, modulus, p)
+        }
+        let d = (phi.l + 1) as usize;
+        let modulus = BigInt::from(p);
+        let mut f = vec![0u64; d + 1];
+        for ypow in 0..=d {
+            for xpow in 0..=d {
+                let c = phi.coeff(xpow as u32, ypow as u32);
+                let c = ((c % &modulus + &modulus) % &modulus).to_u64().unwrap();
+                f[ypow] = addm(f[ypow], mulm(c, powm(j, xpow as u64, p), p), p);
+            }
+        }
+        trim(&mut f);
+        assert!(!f.is_empty() && f.len() == d + 1, "modular polynomial lost degree");
+        let mut e = p;
+        let mut base = vec![0, 1]; // Y
+        let mut xp = vec![1];
+        while e > 0 {
+            if e & 1 == 1 { xp = product(&xp, &base, &f, p); }
+            e >>= 1;
+            if e > 0 { base = product(&base, &base, &f, p); }
+        }
+        if xp.len() < 2 { xp.resize(2, 0); }
+        xp[1] = subm(xp[1], 1, p);
+        trim(&mut xp);
+        let mut a = f;
+        let mut b = xp;
+        while !b.is_empty() {
+            let r = rem(a, &b, p);
+            a = b;
+            b = r;
+        }
+        a.len() > 1
+    }
+
+    #[test]
+    #[ignore]
+    fn kt007_phi3_scoped_paired_count() {
+        use cryptanalysis_suite::cryptanalysis::modular_polynomial::{phi_2, phi_3};
+        let phi3 = phi_3();
+        let phi2 = phi_2();
+        let atkin = PrimeCurve { p: 127, a: 1, b: 0 };
+        assert!(!kt007_phi_has_root(&phi3, 1728 % 127, 127));
+        assert!(!atkin.point_count().is_multiple_of(3));
+        let two_torsion = PrimeCurve { p: 127, a: 126, b: 0 };
+        assert!(kt007_phi_has_root(&phi2, 1728 % 127, 127));
+        assert_eq!(two_torsion.rhs(0), 0);
+        println!("KT007 CONTROL atkin_no_phi3_root=true atkin_order_mod3={} two_torsion_phi2_root=true", atkin.point_count() % 3);
+        let p = 786_433u64;
+        let mut violations = 0usize;
+        for rep in 1u64..=2 {
+            let mut candidate_rng = StdRng::seed_from_u64(0x4b54_3030_3700_0000 ^ rep);
+            let mut rows = Vec::with_capacity(128);
+            while rows.len() < 128 {
+                let a = candidate_rng.gen_range(0..p);
+                let b = candidate_rng.gen_range(1..p);
+                if !nonsingular(a, b, p) { continue; }
+                let idx = rows.len() as u64;
+                let curve = PrimeCurve { p, a, b };
+                let a3 = powm(a, 3, p);
+                let denom = addm(mulm(4, a3, p), mulm(27, mulm(b, b, p), p), p);
+                let j = mulm(mulm(1728, mulm(4, a3, p), p), invm(denom, p), p);
+                let root = kt007_phi_has_root(&phi3, j, p);
+                let mut order_rng = StdRng::seed_from_u64(0x4b54_3030_3750_0000 ^ (rep << 32) ^ idx);
+                let n = point_count_bsgs(&curve, &mut order_rng);
+                if n.is_multiple_of(3) && !root { violations += 1; }
+                println!("KT007 ROW rep={rep} index={idx} a={a} b={b} j={j} phi3_root={root} order={n} order_mod3={} order_mod27={}", n % 3, n % 27);
+                rows.push((root, n));
+            }
+            let stop = rows.iter().position(|(_, n)| n.is_multiple_of(27)).unwrap_or(rows.len() - 1);
+            let censored = !rows[stop].1.is_multiple_of(27);
+            let lead_calls = rows[..=stop].iter().filter(|(root, _)| *root).count();
+            println!("KT007 SUMMARY rep={rep} rows={} censored={censored} curves_tried={} baseline_order_calls={} lead_order_calls={} phi3_rejected={} violations={violations}", rows.len(), stop + 1, stop + 1, lead_calls, stop + 1 - lead_calls);
+        }
+        assert_eq!(violations, 0);
+    }
 }
