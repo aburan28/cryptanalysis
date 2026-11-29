@@ -73,3 +73,14 @@ counts; a paper's own tables do not.
 NFS constant-factor work (relation collection, filtering, block Wiedemann,
 descent). Those are transfers from the IC program and are charged under the
 IC success criterion, not here.
+
+## Deviations and amendments (2026-11-29, after the first local test)
+
+Local development check, not a benchmark record, [pcc:unverified]. Disclosed in `factexp/RESULTS.md` and `factexp/VERIFY.md` (non-blocking note 4); red-team finding numbers in `RED_TEAM.md`. **None of these changes a preregistered threshold retroactively; they are amendments for the next frozen manifest.** The text above is left as written, and no claim was screened (P1, P2, S1-S4 not run).
+
+- **4 replicates, not 8**, and no `<claim-id>` component in the stream names (no claim existed).
+- **Mirrored order A1..A16 B16..B1, not ABBA per cell** (ABBA per cell would need 4 passes).
+- **Analyst not masked** to arm labels (no claim arm existed).
+- **RSA-100, -110, -120, -129 were not run.** `crax qs` refuses sizes above its practical limit (RSA-100 is 330 bits) without `--force`; only synthetic 60-120 bit semiprimes ran.
+- **Control slope unusable.** Measured slope 0.025 log2(s)/bit at 60-120 bits against an L[1/2, 1] local slope of about 0.141 near 120 bits (verifier's arithmetic): the control is startup and parameter dominated. The S3 size panel must move to sizes where the control slope is within 20 % of the L[1/2] slope (red-team finding 8); the control, `crax qs --force` and `crax gnfs`, must be able to finish within the budget at those sizes, which is not established.
+- Three hypothesis labels (control slope usable, A/A no drift, `qs` accepts all sizes) are post hoc and are not in the card.

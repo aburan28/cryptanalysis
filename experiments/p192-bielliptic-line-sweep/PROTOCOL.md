@@ -111,3 +111,53 @@ the JSONL, verifies the source and output SHA-256 values, and stores
 both plus `SHA256SUMS` as a GitHub Actions artifact. Its retention
 request is 90 days; record the actual artifact ID, run URL, expiration,
 and downloaded hashes in the report. The workflow does not use S3.
+
+## Horizontal residual-completion pilot (frozen 2026-11-29)
+
+Question: can a second, deliberately chosen quartic line through each
+private residual of the fixed P-192 secant panel make that residual recur
+and yield closed relations? This pilot tests a concrete construction,
+not a full P-192 DLP. The original 10,000-by-10,000 secant schedule,
+projected-row deduplication and P-192 group checks remain unchanged.
+[pcc:unverified]
+
+For every off-base quartic intersection `(x,v)` in every unique split
+secant, take the horizontal line `v=c` with `c=v`. Its affine
+intersection polynomial is `X^3+aX+b-c^4`. Divide by `(X-x)` to get
+`X^2+xX+(x^2+a)`. Attempt the two other rational roots only when
+`Delta=-3x^2-4a` is a nonzero quadratic residue; for P-192 `a=-3`,
+this is `3(4-x^2)`. Reject repeated roots. Form the projected
+three-point row and verify its sum independently with elliptic point
+addition. Deduplicate horizontal rows by sorted projected points.
+The two companions of every accepted horizontal row enter an
+*expanded* projected factor base; charge both even when a row does not
+help close a secant. Also report the smaller support of rows that
+actually close. [pcc:unverified]
+
+For a secant with residual points R and U, if both horizontal rows
+exist, subtract those rows from the secant row and require exact
+cancellation of R and U modulo the P-192 subgroup order. Count the
+nonzero resulting rows, deduplicate, and compute their sparse rank.
+For completeness, eliminate all residual columns from the combined
+secant and horizontal matrix and replay every witness against full
+rows; report its closed-row rank as the primary outcome. The necessary
+rank gate is `closed_rank+1 >= expanded_base_size`; report the same
+comparison for the active support. No scalar recovery claim follows
+from positive closure alone. [pcc:unverified]
+
+Frozen budget: `x_limit=10000`, `pair_limit=10000`, at most one
+horizontal attempt per distinct residual image, one deterministic run.
+Record original split/unique counts, horizontal attempts and accepts,
+new base columns, rows with both residuals completed, exact residual
+nullity and closed rank, wall time and peak RSS as local resource
+observations. The unchanged original panel with zero closed rank is
+the negative control; the F103 geometric control in this directory is
+the positive cancellation/solve control. Use the same source and report
+bytes in crypto and cryptanalysis. [pcc:unverified]
+
+Sources checked: the existing `FACTOR_BASE_ANALYSIS.md` and
+`REPORT.md` for the cover and fixed panel, and Claus Diem,
+[On the discrete logarithm problem for plane curves](https://www.numdam.org/article/JTNB_2012__24_3_639_0.pdf),
+Sections 3.2–3.3 on stagewise large-prime trees and factor-base
+expansion. The repository research-kb MCP and wrapper are unavailable
+in this workspace; no novelty claim is based on their absence.

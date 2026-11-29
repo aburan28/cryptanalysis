@@ -24,6 +24,7 @@ Nonce variants (feature in nonce_v1 that sees it), signatures made with python-e
 Scalar variant and nonce variant are combined as "<scalar>+<nonce>", e.g. "uniform+k_top8zero".
 """
 
+import hashlib
 import random
 
 from eccbias.core import curves
@@ -40,10 +41,11 @@ def _ecdsa_curves():
     global _ECDSA_CURVES
     if _ECDSA_CURVES is None:
         import ecdsa
-        _ECDSA_CURVES = {'P-256': ecdsa.NIST256p, 'P-384': ecdsa.NIST384p, 'P-521': ecdsa.NIST521p,
-                         'P-224': ecdsa.NIST224p, 'secp256k1': ecdsa.SECP256k1,
-                         'brainpoolP256r1': ecdsa.BRAINPOOLP256r1, 'brainpoolP384r1': ecdsa.BRAINPOOLP384r1,
-                         'brainpoolP512r1': ecdsa.BRAINPOOLP512r1}
+        # older python-ecdsa (before 0.14) has no Brainpool curves: keep what the installed version has
+        names = {'P-256': 'NIST256p', 'P-384': 'NIST384p', 'P-521': 'NIST521p', 'P-224': 'NIST224p',
+                 'secp256k1': 'SECP256k1', 'brainpoolP256r1': 'BRAINPOOLP256r1',
+                 'brainpoolP384r1': 'BRAINPOOLP384r1', 'brainpoolP512r1': 'BRAINPOOLP512r1'}
+        _ECDSA_CURVES = {k: getattr(ecdsa, v) for k, v in names.items() if hasattr(ecdsa, v)}
     return _ECDSA_CURVES
 
 
@@ -159,7 +161,7 @@ class Synthetic(Generator):
         for msg_id, _ in SIGN_PLAN:
             dg = digest(msg_id)
             if self.nonce_variant == 'k_rfc6979':
-                sig = sk.sign_digest_deterministic(dg, sigencode=sigencode_der)
+                sig = sk.sign_digest_deterministic(dg, hashfunc=hashlib.sha256, sigencode=sigencode_der)
             else:
                 k = draw_nonce(rng, curve, self.nonce_variant)
                 sig = sk.sign_digest(dg, sigencode=sigencode_der, k=k)

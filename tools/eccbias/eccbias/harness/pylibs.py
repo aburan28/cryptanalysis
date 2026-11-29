@@ -70,7 +70,8 @@ class PythonEcdsa(Generator):
         return ecdsa.__version__
 
     def curves(self):
-        return _WEIERSTRASS
+        from eccbias.harness.synthetic import _ecdsa_curves
+        return [c for c in _WEIERSTRASS if c in _ecdsa_curves()]
 
     def generate(self, curve, count, sign=True):
         import ecdsa
@@ -79,14 +80,17 @@ class PythonEcdsa(Generator):
         c = _ecdsa_curves()[curve]
         for i in range(count):
             sk = ecdsa.SigningKey.generate(curve=c)
-            pem = sk.to_pem(format='pkcs8' if self.options.get('format', 'sec1') == 'pkcs8' else 'ssleay')
+            try:
+                pem = sk.to_pem(format='pkcs8' if self.options.get('format', 'sec1') == 'pkcs8' else 'ssleay')
+            except TypeError:  # python-ecdsa before 0.15: SEC1 only
+                pem = sk.to_pem()
             key = ECKey.import_standard_format(pem)
             key['id'] = i
             if sign:
                 for msg_id, _ in SIGN_PLAN:
                     dg = digest(msg_id)
                     if self.deterministic:
-                        sig = sk.sign_digest_deterministic(dg, sigencode=sigencode_der)
+                        sig = sk.sign_digest_deterministic(dg, hashfunc=hashlib.sha256, sigencode=sigencode_der)
                     else:
                         sig = sk.sign_digest(dg, sigencode=sigencode_der)
                     key.add_signature(sig, dg, 'sha256', msg_id=msg_id)
@@ -111,7 +115,7 @@ class PyCryptodome(Generator):
 
     def generate(self, curve, count, sign=True):
         from Crypto.PublicKey import ECC
-        from Crypto.Signature import DSS, eddsa
+        from Crypto.Signature import DSS
         from Crypto.Hash import SHA256
         name = {'P-224': 'p224', 'P-256': 'p256', 'P-384': 'p384', 'P-521': 'p521',
                 'Ed25519': 'ed25519', 'Ed448': 'ed448'}[curve]
@@ -168,7 +172,11 @@ class Coincurve(Generator):
 
     def version(self):
         import coincurve
-        return coincurve.__version__
+        try:
+            return coincurve.__version__
+        except AttributeError:  # old coincurve has no __version__
+            from importlib.metadata import version
+            return version('coincurve')
 
     def curves(self):
         return ['secp256k1']

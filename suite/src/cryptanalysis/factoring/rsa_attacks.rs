@@ -10,6 +10,7 @@
 //! | [`small_e_root`] | `mᵉ < n` (or `mᵉ < k·n` for tiny `k`), no padding | integer roots |
 //! | [`batch_gcd`] | moduli sharing a prime (bad RNG) | product + remainder trees, quasi-linear |
 //! | [`factor_from_private_exponent`] | a leaked `d` | expected ≤ 2 random bases |
+//! | [`coppersmith_partial_p`] | high bits of `p` known (Howgrave-Graham lattice) | LLL on a `2m+1`-dimensional lattice; reach `≈ n^{1/4}` unknown part |
 //!
 //! **Wiener (1990).**  `e·d − k·φ(n) = 1` with `φ(n) ≈ n` means `k/d` is an
 //! unusually good rational approximation of `e/n`; when
@@ -48,6 +49,7 @@ use std::time::Instant;
 
 use super::arith::{exact_root, ext_gcd, isqrt_exact, secs};
 use super::serde_big;
+use crate::cryptanalysis::lattice::{lll_compress, lll_reduce, lll_reduce_hp};
 use crate::utils::mod_inverse;
 
 /// Two verified prime-candidate factors `p ≤ q` of `n`, if `p·q = n`.
@@ -521,6 +523,285 @@ pub fn factor_from_private_exponent(
     res
 }
 
+// ── Coppersmith / Howgrave-Graham: partial knowledge of a prime factor ───────
+//
+// `f(x) = p̃ + x` with `p̃ = p_high·2^u`, unknown low part `x₀ < X = 2^u`:
+// `f(x₀) = p ≡ 0 (mod p)`, `p ≥ N^β` with `β ≈ 1/2`.  Howgrave-Graham (1997)
+// lattice, spanned by the coefficient vectors (column `k` scaled by `X^k`) of
+//
+//   g_i(x) = N^{m-i} f(x)^i     i = 0..m
+//   h_j(x) = x^j f(x)^m         j = 1..t       (here t = m)
+//
+// of dimension `D = m + t + 1 = 2m + 1`.  Any root `x₀` of `f` modulo `p`
+// is a root modulo `p^m` of every lattice polynomial; a reduced vector with
+// `‖v‖ < p^m / √D` gives `h(x₀) = 0` over `Z`, and the integer roots of `h`
+// are found exactly.  Asymptotically `X < N^{1/4}` (half the bits of `p`)
+// is reached; at finite `m, t` the determinant bound is
+// [`coppersmith_partial_p_reach_bits`].  Coppersmith, J. Cryptology 10
+// (1997); Howgrave-Graham, IMA CC 1997; May, "Using LLL-reduction for
+// solving RSA and factorization problems" (2009).
+
+/// Which lattice reducer [`coppersmith_partial_p`] runs (compare
+/// `HnpReduction` in `hnp_ecdsa`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum LatticeReduction {
+    /// [`crate::cryptanalysis::lattice::lll_reduce`]: f64 Gram–Schmidt
+    /// (documented for ≤ 30 dimensions and ≤ 256-bit entries).
+    #[default]
+    Lll,
+    /// [`crate::cryptanalysis::lattice::lll_reduce_hp`]: 2048-bit
+    /// fixed-point Gram–Schmidt.
+    LllHp,
+    /// [`crate::cryptanalysis::lattice::lll_compress`]: iterated compression
+    /// with an exact final check.
+    Compress,
+}
+
+/// Lovász parameter used for the Coppersmith lattices.
+pub const COPPERSMITH_DELTA: f64 = 0.99;
+
+impl LatticeReduction {
+    /// Reduce `basis` in place with this routine at [`COPPERSMITH_DELTA`].
+    pub fn reduce(self, basis: &mut [Vec<BigInt>]) -> Result<(), &'static str> {
+        match self {
+            LatticeReduction::Lll => lll_reduce(basis, COPPERSMITH_DELTA),
+            LatticeReduction::LllHp => lll_reduce_hp(basis, COPPERSMITH_DELTA),
+            LatticeReduction::Compress => lll_compress(basis, COPPERSMITH_DELTA),
+        }
+    }
+}
+
+/// Coefficients (low degree first) of `(a + x)^e`.
+fn linear_power(a: &BigInt, e: u32) -> Vec<BigInt> {
+    let mut poly = vec![BigInt::one()];
+    for _ in 0..e {
+        let mut next = vec![BigInt::zero(); poly.len() + 1];
+        for (k, c) in poly.iter().enumerate() {
+            next[k] += c * a;
+            next[k + 1] += c;
+        }
+        poly = next;
+    }
+    poly
+}
+
+/// The Howgrave-Graham lattice (rows are basis vectors, dimension `2m+1`)
+/// for `f(x) = p_high·2^unknown_bits + x`, `X = 2^unknown_bits`, `t = m`.
+pub fn coppersmith_partial_p_lattice(
+    n: &BigUint,
+    p_high: &BigUint,
+    unknown_bits: u32,
+    m: u32,
+) -> Vec<Vec<BigInt>> {
+    let t = m;
+    let dim = (m + t + 1) as usize;
+    let n_i = BigInt::from(n.clone());
+    let a = BigInt::from(p_high.clone()) << unknown_bits;
+    let x_pows: Vec<BigInt> = (0..dim as u32)
+        .map(|k| BigInt::one() << (unknown_bits * k))
+        .collect();
+    let scaled = |poly: &[BigInt], shift: usize| -> Vec<BigInt> {
+        let mut row = vec![BigInt::zero(); dim];
+        for (k, c) in poly.iter().enumerate() {
+            row[k + shift] = c * &x_pows[k + shift];
+        }
+        row
+    };
+    let mut rows = Vec::with_capacity(dim);
+    for i in 0..=m {
+        let nm = num_traits::pow::pow(n_i.clone(), (m - i) as usize);
+        let poly: Vec<BigInt> = linear_power(&a, i).into_iter().map(|c| c * &nm).collect();
+        rows.push(scaled(&poly, 0));
+    }
+    let fm = linear_power(&a, m);
+    for j in 1..=t {
+        rows.push(scaled(&fm, j as usize));
+    }
+    rows
+}
+
+fn poly_eval(c: &[BigInt], x: &BigInt) -> BigInt {
+    c.iter().rev().fold(BigInt::zero(), |acc, k| acc * x + k)
+}
+
+/// Integers `f` such that a real root of `c` lies in `[f, f+1]`, for the
+/// real roots of `c` in `[lo, hi]` (`c` of degree ≥ 1, highest coefficient
+/// non-zero).  Recurses on the derivative: between consecutive critical
+/// points the polynomial is monotone, so a sign change is bisected.
+fn real_root_floors(c: &[BigInt], lo: &BigInt, hi: &BigInt) -> Vec<BigInt> {
+    let deg = c.len() - 1;
+    if deg == 1 {
+        let f = (-&c[0]).div_floor(&c[1]);
+        return vec![f];
+    }
+    let dc: Vec<BigInt> = (1..=deg).map(|k| &c[k] * BigInt::from(k)).collect();
+    let mut cuts: Vec<BigInt> = vec![lo.clone(), hi.clone()];
+    for f in real_root_floors(&dc, lo, hi) {
+        for g in [f.clone(), f + 1] {
+            if &g >= lo && &g <= hi {
+                cuts.push(g);
+            }
+        }
+    }
+    cuts.sort();
+    cuts.dedup();
+    let mut out: Vec<BigInt> = Vec::new();
+    let vals: Vec<BigInt> = cuts.iter().map(|x| poly_eval(c, x)).collect();
+    for (idx, v) in vals.iter().enumerate() {
+        if v.is_zero() {
+            out.push(cuts[idx].clone());
+        }
+    }
+    for w in 0..cuts.len().saturating_sub(1) {
+        let (va, vb) = (&vals[w], &vals[w + 1]);
+        if va.is_zero() || vb.is_zero() || va.is_positive() == vb.is_positive() {
+            continue;
+        }
+        let (mut l, mut h) = (cuts[w].clone(), cuts[w + 1].clone());
+        while &h - &l > BigInt::one() {
+            let mid: BigInt = (&l + &h) >> 1;
+            let vm = poly_eval(c, &mid);
+            if vm.is_zero() {
+                l = mid;
+                break;
+            }
+            if vm.is_positive() == va.is_positive() {
+                l = mid;
+            } else {
+                h = mid;
+            }
+        }
+        out.push(l);
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// All integer roots of `coeffs` (low degree first) in `[0, hi]`, exactly.
+/// An identically-zero polynomial has no enumerable roots and yields none.
+fn integer_roots_in_range(coeffs: &[BigInt], hi: &BigInt) -> Vec<BigInt> {
+    let mut c: Vec<BigInt> = coeffs.to_vec();
+    while c.last().is_some_and(|x| x.is_zero()) {
+        c.pop();
+    }
+    let mut roots = Vec::new();
+    if c.is_empty() {
+        return roots;
+    }
+    if c[0].is_zero() {
+        roots.push(BigInt::zero());
+        while c.first().is_some_and(|x| x.is_zero()) {
+            c.remove(0);
+        }
+    }
+    if c.len() >= 2 {
+        let zero = BigInt::zero();
+        let mut cand: Vec<BigInt> = vec![zero.clone(), hi.clone()];
+        for f in real_root_floors(&c, &zero, hi) {
+            cand.push(f.clone());
+            cand.push(f + 1);
+        }
+        for x in cand {
+            if x >= zero && &x <= hi && poly_eval(&c, &x).is_zero() {
+                roots.push(x);
+            }
+        }
+    }
+    roots.sort();
+    roots.dedup();
+    roots
+}
+
+/// From a reduced Howgrave-Graham basis: read the first vector as a
+/// polynomial over `Z`, find its integer roots below `X = 2^unknown_bits`,
+/// and return the factor pair for the first root with `p·q = n`.
+pub fn coppersmith_recover_from_reduced(
+    n: &BigUint,
+    p_high: &BigUint,
+    unknown_bits: u32,
+    reduced: &[Vec<BigInt>],
+) -> FactorAttackResult {
+    let t0 = Instant::now();
+    let mut res = FactorAttackResult::new("coppersmith-partial-p", n);
+    res.iterations = reduced.len() as u64;
+    if let Some(v) = reduced.first() {
+        let mut coeffs = Vec::with_capacity(v.len());
+        let mut exact = true;
+        for (k, e) in v.iter().enumerate() {
+            let xk = BigInt::one() << (unknown_bits as usize * k);
+            let (q, r) = e.div_rem(&xk);
+            exact &= r.is_zero();
+            coeffs.push(q);
+        }
+        if exact {
+            let hi = (BigInt::one() << unknown_bits) - 1;
+            let base = p_high << unknown_bits;
+            for r in integer_roots_in_range(&coeffs, &hi) {
+                if let Some(r) = r.to_biguint() {
+                    if res.set_factor(&base + r) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    res.seconds = secs(t0);
+    res
+}
+
+/// **Howgrave-Graham partial-`p` recovery**: given `n = p·q` (`p ≈ √n`) and
+/// the high bits `p_high` of `p` (`p = p_high·2^unknown_bits + x₀`,
+/// `0 ≤ x₀ < 2^unknown_bits`), build the lattice of order `m` (`t = m`),
+/// reduce it with `reduce`, and recover `x₀` from the first vector.
+///
+/// Never reports a factor unless `n mod p = 0` and `p·q = n` hold; the
+/// function sees only `n` and `p_high`.  Reach: `unknown_bits` up to about
+/// `⌊log₂ n / 4⌋` as `m` grows ([`coppersmith_partial_p_reach_bits`] at
+/// finite `m`); beyond it the result is a failure, not a guess.
+pub fn coppersmith_partial_p(
+    n: &BigUint,
+    p_high: &BigUint,
+    unknown_bits: u32,
+    m: u32,
+    reduce: LatticeReduction,
+) -> FactorAttackResult {
+    let t0 = Instant::now();
+    let mut res = FactorAttackResult::new("coppersmith-partial-p", n);
+    if m == 0 || unknown_bits > 8192 || n < &BigUint::from(4u32) {
+        res.seconds = secs(t0);
+        return res;
+    }
+    let mut basis = coppersmith_partial_p_lattice(n, p_high, unknown_bits, m);
+    let dim = basis.len() as u64;
+    if reduce.reduce(&mut basis).is_ok() {
+        res = coppersmith_recover_from_reduced(n, p_high, unknown_bits, &basis);
+    }
+    res.iterations = dim;
+    res.seconds = secs(t0);
+    res
+}
+
+/// Largest `log₂ X` (unknown bits, real-valued) for which the
+/// Howgrave-Graham lattice of order `m`, `t` guarantees a short vector,
+/// given `log₂ n`, `log₂ p` and the LLL parameter `delta`:
+/// `(D-1)/4·log₂(4/(4δ-1)) + log₂(det)/D < m·log₂ p − ½ log₂ D` with
+/// `log₂ det = m(m+1)/2·log₂ n + (D-1)D/2·log₂ X`, `D = m + t + 1`.
+pub fn coppersmith_partial_p_reach_bits(
+    log2_n: f64,
+    log2_p: f64,
+    m: u32,
+    t: u32,
+    delta: f64,
+) -> f64 {
+    let d = (m + t + 1) as f64;
+    let mf = m as f64;
+    let c = (4.0 / (4.0 * delta - 1.0)).log2();
+    let slack =
+        mf * log2_p - 0.5 * d.log2() - (d - 1.0) / 4.0 * c - log2_n * mf * (mf + 1.0) / (2.0 * d);
+    2.0 * slack / (d - 1.0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -625,5 +906,151 @@ mod tests {
         let r = factor_from_private_exponent(&n, &e, &d, 1);
         assert!(r.verified);
         assert_eq!(r.p.unwrap(), q);
+    }
+}
+
+#[cfg(test)]
+mod coppersmith_tests {
+    use super::*;
+    use crate::cryptanalysis::lattice::gram_determinant;
+    use rand::rngs::StdRng;
+
+    /// Deterministic probable prime with exactly `bits` bits (fixed MR bases).
+    fn seeded_prime(rng: &mut StdRng, bits: u64) -> BigUint {
+        let bases = [2u32, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+        loop {
+            let mut c = rng.gen_biguint(bits);
+            c |= BigUint::one() << (bits - 1);
+            c |= BigUint::one();
+            let nm1 = &c - 1u32;
+            let s = nm1.trailing_zeros().unwrap();
+            let d = &nm1 >> s;
+            let composite = bases.iter().any(|&a| {
+                let a = BigUint::from(a);
+                if (&c % &a).is_zero() {
+                    return c != a;
+                }
+                let mut x = a.modpow(&d, &c);
+                if x.is_one() || x == nm1 {
+                    return false;
+                }
+                for _ in 1..s {
+                    x = (&x * &x) % &c;
+                    if x == nm1 {
+                        return false;
+                    }
+                }
+                true
+            });
+            if !composite {
+                return c;
+            }
+        }
+    }
+
+    /// (n, p, q) with p < q, both 128-bit, from a frozen seed.
+    fn seeded_256_bit_modulus() -> (BigUint, BigUint, BigUint) {
+        let mut rng = StdRng::seed_from_u64(0xC0DE_C0DE_2026_1129);
+        let a = seeded_prime(&mut rng, 128);
+        let b = seeded_prime(&mut rng, 128);
+        let (p, q) = if a < b { (a, b) } else { (b, a) };
+        (&p * &q, p, q)
+    }
+
+    #[test]
+    fn partial_p_recovers_seeded_256_bit_modulus() {
+        let (n, p, q) = seeded_256_bit_modulus();
+        // finite-m bound for m = 3 at 256-bit n is about 54 unknown bits.
+        let bound = coppersmith_partial_p_reach_bits(256.0, 128.0, 3, 3, COPPERSMITH_DELTA);
+        assert!(bound > 48.0 && bound < 64.0, "{bound}");
+        let u = 40u32;
+        let p_high = &p >> u as usize;
+        let r = coppersmith_partial_p(&n, &p_high, u, 3, LatticeReduction::Compress);
+        assert!(r.verified, "{r:?}");
+        assert_eq!(&r.p.clone().unwrap() * &r.q.clone().unwrap(), n);
+        assert_eq!(r.p.unwrap(), p);
+        assert_eq!(r.q.unwrap(), q);
+        // The other reducers must never claim a factor they did not verify.
+        for red in [LatticeReduction::Lll, LatticeReduction::LllHp] {
+            let r = coppersmith_partial_p(&n, &p_high, u, 3, red);
+            if r.verified {
+                assert_eq!(&r.p.unwrap() * &r.q.unwrap(), n);
+            }
+        }
+    }
+
+    #[test]
+    fn partial_p_fails_beyond_reach_and_never_leaks() {
+        let (n, p, _q) = seeded_256_bit_modulus();
+        // 100 unknown bits of a 128-bit p: far beyond N^{1/4} = 64 bits.
+        let u = 100u32;
+        let p_high = &p >> u as usize;
+        for red in [LatticeReduction::Compress, LatticeReduction::LllHp] {
+            let r = coppersmith_partial_p(&n, &p_high, u, 3, red);
+            assert!(
+                !r.verified && r.p.is_none() && r.q.is_none(),
+                "{red:?}: {r:?}"
+            );
+        }
+        // Garbage high bits: no factor, no panic.
+        let r = coppersmith_partial_p(
+            &n,
+            &BigUint::from(12345u32),
+            40,
+            3,
+            LatticeReduction::Compress,
+        );
+        assert!(!r.verified);
+    }
+
+    #[test]
+    fn partial_p_lattice_has_the_expected_shape_and_volume() {
+        let (n, p, _q) = seeded_256_bit_modulus();
+        let (m, u) = (2u32, 20u32);
+        let basis = coppersmith_partial_p_lattice(&n, &(&p >> u as usize), u, m);
+        let d = (2 * m + 1) as usize;
+        assert_eq!(basis.len(), d);
+        assert!(basis.iter().all(|r| r.len() == d));
+        // Triangular: det = N^{m(m+1)/2} · X^{(D-1)D/2}.
+        let det = num_traits::pow::pow(BigInt::from(n.clone()), (m * (m + 1) / 2) as usize)
+            << (u as usize * (d - 1) * d / 2);
+        assert_eq!(gram_determinant(&basis).unwrap(), &det * &det);
+    }
+
+    #[test]
+    fn integer_root_finder_is_exact() {
+        let b = |x: i64| BigInt::from(x);
+        // (x-5)(x-1000)(x+3)(x-2^70)
+        let mut poly = vec![b(1)];
+        for r in [b(-5), b(-1000), b(3), -(BigInt::one() << 70usize)] {
+            let mut next = vec![BigInt::zero(); poly.len() + 1];
+            for (k, c) in poly.iter().enumerate() {
+                next[k] += c * &r;
+                next[k + 1] += c;
+            }
+            poly = next;
+        }
+        let hi = (BigInt::one() << 71) - 1;
+        let roots = integer_roots_in_range(&poly, &hi);
+        assert_eq!(roots, vec![b(5), b(1000), BigInt::one() << 70]);
+        // x^2 (x - 7): root 0 and 7.
+        assert_eq!(
+            integer_roots_in_range(&[b(0), b(0), b(-7), b(1)], &hi),
+            vec![b(0), b(7)]
+        );
+        // x^2 - 2: no integer root.  (x-9)^2 (x-100): 9 and 100.
+        assert!(integer_roots_in_range(&[b(-2), b(0), b(1)], &hi).is_empty());
+        // (x^2 - 18x + 81)(x - 100) = x^3 - 118x^2 + 1881x - 8100
+        let dbl = [b(-8100), b(1881), b(-118), b(1)];
+        assert_eq!(integer_roots_in_range(&dbl, &hi), vec![b(9), b(100)]);
+        // Zero polynomial and constants.
+        assert!(integer_roots_in_range(&[b(0), b(0)], &hi).is_empty());
+        assert!(integer_roots_in_range(&[b(5)], &hi).is_empty());
+    }
+
+    #[test]
+    fn reach_bound_grows_with_m_and_stays_below_the_asymptote() {
+        let r = |m| coppersmith_partial_p_reach_bits(511.7, 255.8, m, m, COPPERSMITH_DELTA);
+        assert!(r(3) < r(4) && r(4) < r(5) && r(5) < 511.7 / 4.0);
     }
 }

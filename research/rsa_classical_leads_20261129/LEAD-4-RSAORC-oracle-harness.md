@@ -96,3 +96,14 @@ the lab's test servers. No claim about any deployed system.
 Any host not operated by the lab; the Bleichenbacher-on-TLS (ROBOT-style)
 scan of public servers; signature forgery via the same oracle (Bleichenbacher
 2006 e = 3 forgery is a separate, parser-side lead).
+
+## Deviations and amendments (2026-11-29, after the first local test)
+
+Local development check, not a benchmark record, [pcc:unverified]. Disclosed in `rsaorc/RESULTS.md` and `rsaorc/VERIFY.md` (rounds 1 and 2); red-team finding numbers in `RED_TEAM.md`. **None of these changes a preregistered threshold retroactively; they are amendments for the next frozen manifest.** The text above is left as written.
+
+- **rustls and Go targets were not built.** H2 is `not_tested`; the only correct-arm server run was cryptography/OpenSSL, which does not decide H2. H1 (Bleichenbacher driver) is also `not_tested`.
+- **A/A arm replaced** by planted expected-same pairs (and a cross-server same-class pair set on OpenSSL), in place of the card's two rustls servers.
+- **Frozen after the v1 data:** the stage-2 skip list, the 120 s rule, the D ladder, the resolution rule and the D = 0 pass rule. They are a post-hoc design, not the card's.
+- **The D axis is nominal (red-team finding 7).** The realised shift at D = 1 us was about 0.7 us (710 ns at n = 10^5); the server-side cost of the planted delay was not measured.
+- **The pairwise Bonferroni rule understates resolution (finding 6)** against the pooled delayed-versus-not test: at n = 10^4, D = 1 us is 0/36 flagged pairwise while the secondary Friedman test rejects in all three replicates. Preregister a pooled primary test for H3.
+- **The H3 control was not load-matched (finding 5):** the D = 0 and D = 1 arms at n = 10^5 ran sequentially, one run each, under a changing host load from the concurrent COPRSA/FACTEXP lanes and their verifiers of the same workflow.

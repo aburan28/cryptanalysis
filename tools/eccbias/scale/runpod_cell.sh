@@ -19,18 +19,25 @@ cat /etc/os-release | head -3
 
 # --- package manager (EOL releases need archive mirrors) -------------------------------------
 . /etc/os-release
+# Debian 8 has no VERSION_CODENAME; take it from VERSION="8 (jessie)"
+[ -z "${VERSION_CODENAME:-}" ] && VERSION_CODENAME=$(echo "${VERSION:-}" | sed -n 's/.*(\([a-z]*\)).*/\1/p')
 if [ -f /etc/debian_version ]; then
+  # EOL Debian releases live on archive.debian.org (the launcher pre-step applies the same rule)
   case "${VERSION_CODENAME:-}" in
-    stretch) printf 'deb http://archive.debian.org/debian stretch main\ndeb http://archive.debian.org/debian-security stretch/updates main\n' > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*;
-             echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive;;
-    buster)  printf 'deb http://archive.debian.org/debian buster main\ndeb http://archive.debian.org/debian-security buster/updates main\n' > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*;
-             echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive;;
-    bionic)  sed -i 's/archive.ubuntu.com/old-releases.ubuntu.com/;s/security.ubuntu.com/old-releases.ubuntu.com/' /etc/apt/sources.list;;
+    jessie|stretch|buster|bullseye)
+      cn=${VERSION_CODENAME}; sec="$cn/updates"; [ "$cn" = bullseye ] && sec="bullseye-security"
+      printf 'deb http://archive.debian.org/debian %s main\ndeb http://archive.debian.org/debian-security %s main\n' "$cn" "$sec" > /etc/apt/sources.list
+      rm -f /etc/apt/sources.list.d/*
+      # the archive's Release signatures are expired for the oldest releases: accept them (public, pinned images)
+      printf 'Acquire::Check-Valid-Until "false";\nAcquire::AllowInsecureRepositories "true";\nAcquire::AllowDowngradeToInsecureRepositories "true";\nAPT::Get::AllowUnauthenticated "true";\n' > /etc/apt/apt.conf.d/99archive;;
+    xenial|bionic)  sed -i 's/archive.ubuntu.com/old-releases.ubuntu.com/;s/security.ubuntu.com/old-releases.ubuntu.com/' /etc/apt/sources.list;;
   esac
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -qq
-  apt-get install -y -qq --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev pkg-config xz-utils >/dev/null || \
-  apt-get install -y -qq --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev >/dev/null
+  FORCE=""; [ "${VERSION_CODENAME:-}" = jessie ] && FORCE="--force-yes"
+  apt-get install -y -qq $FORCE --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev pkg-config xz-utils >/dev/null || \
+  apt-get install -y -qq $FORCE --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev >/dev/null || \
+  apt-get install -y -qq $FORCE --no-install-recommends ca-certificates curl openssl gnupg >/dev/null
 elif [ -f /etc/alpine-release ]; then
   apk add --no-cache bash ca-certificates curl git openssl gnupg go build-base libffi-dev python3 >/dev/null
 fi
@@ -45,16 +52,31 @@ uv venv --python "$PY" /venv >/dev/null 2>&1 || { echo "uv python $PY failed"; u
 export PATH="/venv/bin:$PATH"
 
 # --- eccbias from the pinned commit (sparse, blobless clone of the public repository) ----------
-git clone --filter=blob:none --no-checkout --quiet https://github.com/isogeny-labs/cryptanalysis /src
-git -C /src sparse-checkout set tools/eccbias
-git -C /src checkout --quiet "$COMMIT"
+if git clone --filter=blob:none --no-checkout --quiet https://github.com/isogeny-labs/cryptanalysis /src 2>/dev/null \
+   && git -C /src sparse-checkout set tools/eccbias && git -C /src checkout --quiet "$COMMIT"; then
+  :
+else
+  # old git (Debian 8-10) has no partial clone, and the repository tip is 5 GB: download only the
+  # tools/eccbias subtree (about 50 files, 3 MB) through the GitHub trees API plus raw file URLs
+  # the file list comes from the launcher (ECCBIAS_FILES, from `git ls-tree` at the commit): the GitHub API
+  # is rate-limited per IP and answers 403 from shared cloud egress, raw.githubusercontent.com is not
+  rm -rf /src; mkdir -p /src/tools/eccbias
+  printf '%s\n' ${ECCBIAS_FILES:?file list from the launcher} > /tmp/files.txt
+  while read -r f; do mkdir -p "/src/tools/eccbias/$(dirname "$f")"; echo "$f"; done < /tmp/files.txt | \
+    xargs -P 8 -I{} sh -c 'curl -fsSL "https://raw.githubusercontent.com/isogeny-labs/cryptanalysis/'"$COMMIT"'/tools/eccbias/{}" -o "/src/tools/eccbias/{}"'
+  echo "subtree download: $(wc -l < /tmp/files.txt) files"
+fi
 PIPS=$(python3 - <<'PYEOF' "$PLAN"
 import json,sys,os
 p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p)
 print(" ".join(d.get("pip", [])))
 PYEOF
 )
-uv pip install --quiet "/src/tools/eccbias[harness]" $PIPS || uv pip install --quiet "/src/tools/eccbias" $PIPS
+# core first (cryptography, numpy, scipy, matplotlib), then the plan's pinned library versions one by one
+# (an old pin that fails to build must not take the others down), then whatever harness extras remain
+uv pip install --quiet "/src/tools/eccbias"
+for pin in $PIPS; do uv pip install --quiet "$pin" || echo "pin failed: $pin"; done
+[ -z "$PIPS" ] && { uv pip install --quiet "/src/tools/eccbias[harness]" || true; }
 python -c "import eccbias, sys; print('eccbias', eccbias.__version__, 'python', sys.version.split()[0])"
 openssl version; gpg --version | head -1; go version 2>/dev/null || true
 python - <<'PYEOF' "$PLAN" > $OUT/plan.json
@@ -62,22 +84,38 @@ import json,sys,os
 p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p); print(json.dumps(d, indent=1))
 PYEOF
 
+# --- optional OpenSSL source build (versions no distro image carries, e.g. 1.0.2u) ---------------
+OSSL_SRC=$(python -c "import json;print(json.load(open('$OUT/plan.json')).get('openssl_source',''))")
+if [ -n "$OSSL_SRC" ]; then
+  major=$(echo "$OSSL_SRC" | cut -d. -f1-3 | sed 's/[a-z]$//')
+  url="https://www.openssl.org/source/old/$major/openssl-$OSSL_SRC.tar.gz"
+  [ "${OSSL_SRC%%.*}" -ge 3 ] 2>/dev/null && url="https://github.com/openssl/openssl/releases/download/openssl-$OSSL_SRC/openssl-$OSSL_SRC.tar.gz"
+  echo "building OpenSSL $OSSL_SRC from $url"
+  (cd /tmp && curl -fsSL "$url" -o ossl.tgz && sha256sum ossl.tgz && tar xzf ossl.tgz && cd "openssl-$OSSL_SRC" \
+    && ./config --prefix=/opt/openssl-$OSSL_SRC --openssldir=/opt/openssl-$OSSL_SRC/ssl shared >/dev/null 2>&1 \
+    && make -j"$(nproc)" >/dev/null 2>&1 && make install_sw >/dev/null 2>&1) && echo "built /opt/openssl-$OSSL_SRC" || echo "OpenSSL source build FAILED"
+  export LD_LIBRARY_PATH=/opt/openssl-$OSSL_SRC/lib
+  /opt/openssl-$OSSL_SRC/bin/openssl version
+fi
+
 # --- cells -------------------------------------------------------------------------------------
 JOBS=$(nproc)
 N=$(python -c "import json;print(json.load(open('$OUT/plan.json')).get('n',100000))")
 COMMON=(--dist-only --jobs "$JOBS" --shard-size 5000 --sample 5000 --verify-every 20)
-python - <<'PYEOF' "$OUT/plan.json" | while read -r g c tag ngen; do
+python - <<'PYEOF' "$OUT/plan.json" | while read -r g c tag ngen opts; do
 import json,sys
 d=json.load(open(sys.argv[1])); n=d.get('n',100000)
 for cell in d['cells']:
     for c in cell['c']:
         for tag in cell.get('tags',['run1','run2']):
-            print(cell['g'], c, tag, cell.get('n', n // 10 if cell['g']=='gpg' else n))
+            opts=' '.join('-O{}={}'.format(k, v) for k, v in cell.get('opts', {}).items())
+            print(cell['g'], c, tag, cell.get('n', n // 10 if cell['g']=='gpg' else n), opts)
 PYEOF
-  echo "== $g $c $tag n=$ngen $(date -u +%T)"
+  echo "== $g $c $tag n=$ngen $opts $(date -u +%T)"
   extra=()
   [ "$g" = gpg ] && extra=(--shard-size 500 --sample 1000)
-  eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" "${extra[@]}" 2>&1 | tail -1
+  # $opts is intentionally unquoted: zero or more -Okey=value words
+  eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" ${extra[@]+"${extra[@]}"} $opts 2>&1 | tail -1
 done
 if python -c "import json,sys;sys.exit(0 if json.load(open('$OUT/plan.json')).get('synthetic') else 1)"; then
   for v in uniform+k_uniform:1 uniform+k_uniform:2 modred64+k_uniform:1 topbit+k_uniform:1 clamp+k_uniform:1 short+k_uniform:1 uniform+k_top8zero:1 uniform+k_rfc6979:1; do
