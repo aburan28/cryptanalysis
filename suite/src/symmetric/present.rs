@@ -56,7 +56,7 @@ const SBOX_INV: [u8; 16] = {
 
 /// Apply the S-box to all 16 nibbles of a 64-bit state.
 #[inline]
-fn s_layer(state: u64) -> u64 {
+pub(crate) fn s_layer(state: u64) -> u64 {
     let mut out = 0u64;
     for i in 0..16 {
         let nibble = ((state >> (4 * i)) & 0xF) as usize;
@@ -87,7 +87,7 @@ const fn p_perm(i: u32) -> u32 {
 
 /// Apply the bit permutation `P` to a 64-bit state.
 #[inline]
-fn p_layer(state: u64) -> u64 {
+pub(crate) fn p_layer(state: u64) -> u64 {
     let mut out = 0u64;
     let mut i = 0;
     while i < 64 {
@@ -187,7 +187,7 @@ impl Present80 {
 /// PRESENT with a 128-bit key (31 rounds).
 #[derive(Clone, Debug)]
 pub struct Present128 {
-    round_keys: [u64; ROUNDS + 1],
+    pub(crate) round_keys: [u64; ROUNDS + 1],
 }
 
 impl Present128 {

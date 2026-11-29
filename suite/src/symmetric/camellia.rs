@@ -75,19 +75,19 @@ const SBOX1: [u8; 256] = [
 ];
 
 #[inline]
-fn s1(x: u8) -> u8 {
+pub(crate) fn s1(x: u8) -> u8 {
     SBOX1[x as usize]
 }
 #[inline]
-fn s2(x: u8) -> u8 {
+pub(crate) fn s2(x: u8) -> u8 {
     s1(x).rotate_left(1)
 }
 #[inline]
-fn s3(x: u8) -> u8 {
+pub(crate) fn s3(x: u8) -> u8 {
     s1(x).rotate_right(1)
 }
 #[inline]
-fn s4(x: u8) -> u8 {
+pub(crate) fn s4(x: u8) -> u8 {
     s1(x.rotate_left(1))
 }
 
@@ -103,7 +103,7 @@ const SIGMA6: u64 = 0xB05688C2B3E6C1FD;
 // ── F function ───────────────────────────────────────────────────────
 
 #[inline]
-fn f(x: u64, k: u64) -> u64 {
+pub(crate) fn f(x: u64, k: u64) -> u64 {
     let t = x ^ k;
     let t0 = s1((t >> 56) as u8);
     let t1 = s2((t >> 48) as u8);
@@ -137,7 +137,7 @@ fn f(x: u64, k: u64) -> u64 {
 // ── FL / FL⁻¹ ────────────────────────────────────────────────────────
 
 #[inline]
-fn fl(x: u64, k: u64) -> u64 {
+pub(crate) fn fl(x: u64, k: u64) -> u64 {
     let mut xl = (x >> 32) as u32;
     let mut xr = x as u32;
     let kl = (k >> 32) as u32;
@@ -148,7 +148,7 @@ fn fl(x: u64, k: u64) -> u64 {
 }
 
 #[inline]
-fn fl_inv(y: u64, k: u64) -> u64 {
+pub(crate) fn fl_inv(y: u64, k: u64) -> u64 {
     let mut yl = (y >> 32) as u32;
     let mut yr = y as u32;
     let kl = (k >> 32) as u32;
@@ -221,11 +221,11 @@ fn derive_ka_kb(
 #[derive(Clone, Debug)]
 pub struct Camellia128 {
     /// Whitening keys: `kw[0..2]` pre-whitening, `kw[2..4]` post-whitening.
-    kw: [u64; 4],
+    pub(crate) kw: [u64; 4],
     /// 18 round subkeys.
-    k: [u64; 18],
+    pub(crate) k: [u64; 18],
     /// 4 FL/FL⁻¹ subkeys (2 layers × 2 halves).
-    ke: [u64; 4],
+    pub(crate) ke: [u64; 4],
 }
 
 impl Camellia128 {

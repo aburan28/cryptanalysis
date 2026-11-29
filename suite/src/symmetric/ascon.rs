@@ -52,7 +52,7 @@ const ROUNDS_A: usize = 12;
 const ROUNDS_B: usize = 6;
 
 /// Round constants for `p^12`; `p^r` uses the *last* `r` of these.
-const RC: [u64; 12] = [
+pub(crate) const RC: [u64; 12] = [
     0xf0, 0xe1, 0xd2, 0xc3, 0xb4, 0xa5, 0x96, 0x87, 0x78, 0x69, 0x5a, 0x4b,
 ];
 
@@ -97,7 +97,7 @@ fn round(s: &mut [u64; 5], c: u64) {
 }
 
 #[inline]
-fn permutation(s: &mut [u64; 5], rounds: usize) {
+pub(crate) fn permutation(s: &mut [u64; 5], rounds: usize) {
     let start = 12 - rounds;
     for i in start..12 {
         round(s, RC[i]);

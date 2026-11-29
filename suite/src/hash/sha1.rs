@@ -20,20 +20,20 @@
 //! of 2, 3, 5, 10 scaled by 2³⁰).
 
 /// SHA-1 initial hash values (FIPS 180-4 §5.3.1).
-const H0: [u32; 5] = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
+pub(crate) const H0: [u32; 5] = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
 
 // ── Round functions ──────────────────────────────────────────────────────────
 
 #[inline]
-fn ch(x: u32, y: u32, z: u32) -> u32 {
+pub(crate) fn ch(x: u32, y: u32, z: u32) -> u32 {
     (x & y) ^ (!x & z)
 }
 #[inline]
-fn parity(x: u32, y: u32, z: u32) -> u32 {
+pub(crate) fn parity(x: u32, y: u32, z: u32) -> u32 {
     x ^ y ^ z
 }
 #[inline]
-fn maj(x: u32, y: u32, z: u32) -> u32 {
+pub(crate) fn maj(x: u32, y: u32, z: u32) -> u32 {
     (x & y) ^ (x & z) ^ (y & z)
 }
 
@@ -41,7 +41,7 @@ fn maj(x: u32, y: u32, z: u32) -> u32 {
 
 /// Pad to a multiple of 64 bytes: append `0x80`, zeros, then the 64-bit
 /// big-endian message length in bits.
-fn sha1_pad(msg: &[u8]) -> Vec<u8> {
+pub(crate) fn sha1_pad(msg: &[u8]) -> Vec<u8> {
     let bit_len = (msg.len() as u64).wrapping_mul(8);
     let mut out = msg.to_vec();
     out.push(0x80);
@@ -54,7 +54,7 @@ fn sha1_pad(msg: &[u8]) -> Vec<u8> {
 
 // ── Compression ──────────────────────────────────────────────────────────────
 
-fn sha1_compress(state: &mut [u32; 5], block: &[u8]) {
+pub(crate) fn sha1_compress(state: &mut [u32; 5], block: &[u8]) {
     let mut w = [0u32; 80];
     for i in 0..16 {
         w[i] = u32::from_be_bytes(block[i * 4..i * 4 + 4].try_into().unwrap());
