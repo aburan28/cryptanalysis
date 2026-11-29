@@ -469,6 +469,52 @@
           }
         }
       ]
+    },
+    "tier1-rest-ubuntu2404": {
+      "image": "ubuntu:24.04",
+      "python": "3.12",
+      "apt_note": "Depth tier 1 remainder moved off the session container (it restarts when the session idles): same OpenSSL 3.0.13 and gnupg 2.4.4/libgcrypt 1.10.3 as the original host",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "Ed25519"
+          ],
+          "tags": [
+            "run2"
+          ]
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519",
+            "X25519"
+          ]
+        }
+      ]
+    },
+    "rerun-debian12-p256": {
+      "image": "debian:12",
+      "python": "3.12",
+      "apt_note": "Protocol \u00a74.1 re-run: OpenSSL 3.0.22 openssl-genpkey P-256 had control_mod3 A/A ratio 2.20 (> 2); third replicate",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256"
+          ],
+          "tags": [
+            "run3"
+          ]
+        }
+      ]
     }
   }
 }
