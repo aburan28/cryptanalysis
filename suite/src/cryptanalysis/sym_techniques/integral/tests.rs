@@ -257,10 +257,17 @@ fn aes_longest_integral_distinguisher_is_three_rounds() {
 
 /// SIMON32-structured primitive, conventional bit-based division property,
 /// input "all 32 bits active except bit 16". This conventional model reaches
-/// 13 rounds. Two published sources give 14 for SIMON32 (Todo-Morii FSE 2016;
-/// Xiang et al. ASIACRYPT 2016) and their exact sets could not be looked up
-/// here, so nothing is cited from memory. WP7 round 2 investigated the
-/// difference: a 14-round integral property on this input shape does exist
+/// 13 rounds. Todo-Morii (FSE 2016, ePrint text, see
+/// `docs/symmetric-source-check.md`) state 14 rounds for the conventional
+/// model, but their count includes one free prepended round: in the analysis
+/// frame (output of the 13th round function) they have 13, which is this
+/// test's figure, so the "shortfall" in the test name is a frame difference
+/// of one round, not a gap. Their constant bit is the MSB of the half that
+/// enters `f` (block bit 31 here); ours, bit 16, is the same pattern rotated
+/// by +1 in each half (an inference, not stated in the paper). Xiang et al.
+/// (ASIACRYPT 2016) were not read. WP7 round 2 investigated the 14-round
+/// question in the analysis frame (Todo-Morii's three-subset headline of 15
+/// is 14 here): a 14-round integral property on this input shape does exist
 /// (exhaustive summation over 2^31 inputs and 10 random keys, and an exact
 /// proof by the three-subset model in `three_subset`), but it hinges on trails
 /// cancelling in pairs, which no conventional (two-subset) model can express.

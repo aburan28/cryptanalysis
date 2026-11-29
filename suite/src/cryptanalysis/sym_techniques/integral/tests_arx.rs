@@ -2,7 +2,11 @@
 //! the three-subset division property without unknown subset (WP7).
 //!
 //! The controls are internal cross-checks (exhaustive summation on reduced
-//! instances), not published figures.
+//! instances), not published figures. The SIMON32 section (c) states round
+//! counts in the analysis frame (output of the `N`-th round function); the
+//! Todo-Morii headlines of 14 (conventional) and 15 (three-subset) include
+//! one free prepended round and are 13 and 14 here, see
+//! `docs/symmetric-source-check.md`.
 
 use super::division_property::*;
 use super::three_subset::*;
@@ -821,6 +825,13 @@ fn sha256_longest_integral() {
 /// `y` (bits 0..16, the register that is XORed with `f`) and word 1 = `x`
 /// (bits 16..32, the register that enters `f`). After a round the old `x`
 /// becomes word 0.
+///
+/// Against Todo-Morii (FSE 2016): their `L` (enters `f`) is our `x` and their
+/// `R` is our `y`; their constant bit is the MSB of `L` (our block bit 31)
+/// and their balanced bits after 14 rounds are bits {14, 7, 0} of `R`. Our
+/// constant bit 16 with balanced {1, 8, 15} is that pattern rotated by +1 in
+/// both halves, an inference and not a statement in the paper. Round counts
+/// here are analysis-frame (paper headline minus the one free round).
 fn simon32() -> Primitive {
     simon_keyed(16, (1, 8, 2), 16)
 }
@@ -830,7 +841,10 @@ fn all_but(block: usize, c: usize) -> Vec<usize> {
 }
 
 /// Conventional bit-based DP, every single-constant-bit input set, rounds
-/// 12, 13 and 14. Reports where 13 is reached and whether 14 is.
+/// 12, 13 and 14. Reports where 13 is reached and whether 14 is. Trying all
+/// 32 constant positions is this crate's own sweep; Todo-Morii test only
+/// the MSB of the half that enters `f` (block bit 31 here), which is among
+/// the positions reaching 13.
 #[test]
 #[ignore = "heavy: SIMON32, 32 positions"]
 fn simon32_conventional_all_constant_positions() {
@@ -953,7 +967,9 @@ fn simon_gate_model_versus_joint_round_table() {
 
 /// 3SDP-wo-U on SIMON32 (this crate's exact monomial-trail counting), with
 /// a small enumeration cap so that the run is bounded: bits whose trail
-/// count exceeds the cap are reported unknown.
+/// count exceeds the cap are reported unknown. The 14-round figure is
+/// consistent with Todo-Morii's three-subset headline of 15 (analysis frame
+/// 14); Hao et al. (EUROCRYPT 2020) report no SIMON32 result of their own.
 #[test]
 #[ignore = "heavy: SIMON32 three-subset"]
 fn simon32_three_subset() {
