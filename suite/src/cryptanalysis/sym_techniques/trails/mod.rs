@@ -1161,4 +1161,6 @@ pub fn min_active_sboxes(
 }
 
 #[cfg(test)]
+mod skinny_gift_tests;
+#[cfg(test)]
 mod tests;

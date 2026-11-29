@@ -912,7 +912,8 @@ impl Technique for ArxDiffLinearTechnique {
             }
             // Published control (Aumasson et al., FSE 2008): ChaCha, 3
             // rounds, input difference at bit 13 of word 13, output mask bit
-            // 0 of word 11, |eps| about 0.027. Measured on 2^22 pairs when
+            // 0 of word 11, |eps| about 0.027 (the paper prints a median
+            // 0.026). Measured on 2^22 pairs when
             // the primitive is 32-bit ChaCha with at least 3 rounds.
             let control = (chacha_word_bits(p) == Some(32) && p.num_rounds() >= 3).then(|| {
                 let n = 1u64 << 22;
@@ -922,7 +923,7 @@ impl Technique for ArxDiffLinearTechnique {
                 evals += 2 * n;
                 json!({"rounds": 3, "in_bit": 13 * 32 + 13, "out_bit": 11 * 32,
                        "eps": e.eps, "std_err": e.eps_std_err(), "samples": e.samples,
-                       "published_abs_eps": 0.027})
+                       "published_abs_eps": 0.026})
             });
             let cost = Cost {
                 data: evals,

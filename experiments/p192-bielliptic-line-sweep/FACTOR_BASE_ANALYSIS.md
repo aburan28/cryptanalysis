@@ -86,3 +86,55 @@ when the residual pool is small and rows overlap. It does not change the
 P-192 panel's zero residual nullity. Its deterministic JSONL and source
 are generated and stored by the dedicated GitHub Actions artifact
 workflow described in [PROTOCOL.md](PROTOCOL.md).
+
+## Coordinate-selected base and chord-closure cost (P-192)
+
+The horizontal and antipodal constructions above reduce after projection
+to ordinary elliptic equations `A+B=T`. If a fixed projected base
+`F` is to supply a closed row, all three points must belong to `F`
+(up to explicitly charged, previously resolved large-prime columns).
+There are two different limits on trying to make this automatic.
+[pcc:unverified]
+
+**Exact closure constraint.** Let `F` contain a nonidentity point and
+suppose `F ∪ {O}` is closed under every elliptic sum of its members.
+Because it is a finite additive subsemigroup, it is a subgroup. P-192
+has prime group order `r`, so that subgroup is all of `E(F_p)`.
+The same conclusion holds for a factor base of sign classes if its
+signed union is closed under every sum. Thus a small base cannot be
+universally closed under the chord operation. This statement does not
+exclude selective closure or a special coordinate-dependent family.
+[pcc:unverified]
+
+**Uniform-sum null estimate.** For a coordinate-selected base of size
+`B` with pair sums behaving uniformly over the `r` group elements,
+`M` distinct pair trials produce `M·B/r` expected direct chord hits
+in the base. This is a model assumption, not a theorem about the
+specific small-`x` base. At the measured `B=4,946`, trying *every*
+`C(B,2)=12,228,985` distinct unordered pair would give
+`C(B,2)·B/r = 9.635746298171801×10^-48` expected hits.
+A hypothetical 10,000 independent chord-sum tests give
+`7.879432592461109×10^-51`; those are not the original quartic
+secant trials. To obtain order `B` direct rows under this model needs
+`B` of order `sqrt(r)≈7.922816251426434×10^28≈2^96`, with order
+`r≈6.277101735386681×10^57` pair tests before matrix work or target
+descent. Row count alone would still not certify rank. [pcc:unverified]
+
+The exact P-192 pilots are consistent with this bottleneck: 3,647
+antipodal rows forced their first two endpoints to recur, yet all
+7,294 new intersections were private and fixed-base closed rank stayed
+zero. This is a measured result for the frozen schedule, not a
+validation of the uniform-sum model. A factor base built from known
+scalar multiples can have deliberate additive relations, but their
+logs are already supplied by construction; an arbitrary target still
+needs a coordinate-input descent. The next candidate must specify a
+coordinate-dependent concentration of *new* intersections and measure
+its residual nullity, closed rank, and complete cost. [pcc:unverified]
+
+[Diem's plane-curve construction](https://www.numdam.org/article/JTNB_2012__24_3_639_0.pdf)
+uses a staged large-prime tree and an expanding factor base, with
+`O~(p)` expected time for a genus-three quartic Jacobian. The
+[generic-group lower bound of Shoup](https://www.shoup.net/papers/dlbounds1.pdf)
+concerns algorithms that ignore coordinate encodings; it is context
+for group-only chord sampling, not a proof against cover methods that
+use field coordinates. [pcc:unverified]
