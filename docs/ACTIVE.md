@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] RSA leads 2–4 follow-up batch, items 1–10 of the 2026-11-29 close-out (Claude Code + Sonnet workflow, started 2026-11-29, branch claude/rsa-cryptanalysis-breakthroughs-snocmm): (1) xedni affine-coset receipt re-pin; (2) store-push card for the 32 raw files (credential still missing); (3) COPRSA dim-41 test, m = 20, both arms, 2 h cap; (4) `is_lll_reduced` postcondition in `lll_reduce_hp`/`lll_reduce` with P-521 HNP fixtures and caller audit; (5) COPRSA card re-freeze (negative control at finite bound + 4, p/b0 per record, manifest-stream N, H3 runner source); (6) RSAORC round-3 verification; (7) load-matched interleaved D = 0/1 pairs, pooled primary test, server-side realised delay; (8) 32-byte-message discriminator for the OpenSSL Friedman signal; (9) FACTEXP S3 size panel at 150/180/210 bits; (10) research-kb receipt attempt, lessons entries. All local development checks, not benchmark records. [pcc:unverified]
 - [x] Test P-192 horizontal residual completion as a structured factor-base closure source; measured 936 closed rank against 12,268 expanded columns (Codex, completed 2026-11-29, tracking PR #2108, result PR #2109; artifact run 46229160860). [pcc:unverified]
 - [x] Store and verify F103 quartic factor-base GitHub artifacts (Codex, completed 2026-11-29, source/workflow PR #2101, receipt PR #2102; B=12 closed rank 11, B=20 closed rank 19 and toy target log 20). [pcc:unverified]
 
