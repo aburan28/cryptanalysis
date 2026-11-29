@@ -18,7 +18,8 @@ PY
   image=$(python3 -c "import json,sys;print(json.loads(sys.argv[1])['image'])" "$spec")
   planjson=$(python3 -c "import json,sys;print(json.loads(sys.argv[1])['plan'])" "$spec")
   # the plan travels as an environment variable; the start command fetches the pinned runner and runs it
-  env=$(python3 -c "import json,sys;print(json.dumps({'ECCBIAS_PLAN': sys.argv[1], 'ECCBIAS_COMMIT': sys.argv[2]}))" "$planjson" "$COMMIT")
+  pyver=$(python3 -c "import json,sys;print(json.loads(sys.argv[1]).get('python','3.12'))" "$planjson")
+  env=$(python3 -c "import json,sys;print(json.dumps({'ECCBIAS_PLAN': sys.argv[1], 'ECCBIAS_COMMIT': sys.argv[2], 'ECCBIAS_PYTHON': sys.argv[3]}))" "$planjson" "$COMMIT" "$pyver")
   cmd="sh -c 'cd /tmp && (command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates) || apk add --no-cache curl ca-certificates bash) && curl -fsSL $RAW -o cell.sh && bash cell.sh \"\$ECCBIAS_COMMIT\" \"\$ECCBIAS_PLAN\"'"
   out=$(runpodctl pod create --compute-type cpu --image "$image" --name "eccbias-$plan" --ports "8000/http" \
         --container-disk-in-gb 15 --env "$env" --docker-args "$cmd" --wait-for running --wait-timeout 8m 2>&1) || true

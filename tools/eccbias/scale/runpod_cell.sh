@@ -34,12 +34,9 @@ if [ -f /etc/debian_version ]; then
 elif [ -f /etc/alpine-release ]; then
   apk add --no-cache bash ca-certificates curl git openssl gnupg go build-base libffi-dev python3 >/dev/null
 fi
-PY=$(python3 - <<'PYEOF' "$PLAN"
-import json,sys,os
-p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p)
-print(d.get("python","3.12"))
-PYEOF
-) || PY=3.12
+# the Python version comes from the environment (the launcher copies it from the plan): minimal images
+# have no python3 to parse the plan with before uv is installed
+PY=${ECCBIAS_PYTHON:-3.12}
 
 # --- python via uv (independent of the distro's python) ---------------------------------------
 curl -LsSf https://astral.sh/uv/install.sh -o /tmp/uv-install.sh && sh /tmp/uv-install.sh >/dev/null 2>&1
