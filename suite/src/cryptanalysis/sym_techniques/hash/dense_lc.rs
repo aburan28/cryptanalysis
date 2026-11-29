@@ -9,9 +9,10 @@
 //!
 //! # Which supports the message schedule allows ([`schedule_reach`])
 //!
-//! For `t >= 16`, `d_t = Delta sigma1(W_{t-2}) + d_{t-7} + Delta sigma0(W_{t-15})
-//! + d_{t-16}`. `sigma0` and `sigma1` are bijections, so `Delta sigma(W_i) != 0`
-//! exactly when `d_i != 0`. If the words that differ are a set `S`, a word
+//! For `t >= 16`,
+//! `d_t = Delta sigma1(W_{t-2}) + d_{t-7} + Delta sigma0(W_{t-15}) + d_{t-16}`.
+//! `sigma0` and `sigma1` are bijections, so `Delta sigma(W_i) != 0` exactly
+//! when `d_i != 0`. If the words that differ are a set `S`, a word
 //! `t >= 16` outside `S` whose four inputs contain exactly one member of `S`
 //! is forced to differ, and a word in `S` with no input in `S` cannot differ.
 //! [`schedule_reach`] returns the first forced `t`, an upper bound for the
@@ -95,12 +96,60 @@
 //! (`construct_25_step_pair`): 96 s in all; 15,127 samples for `eps1`,
 //! 2^22 samples of `E_{s+4}`, 2^26 samples of `alpha` for the 4096
 //! `E_{s+2}` candidates, bitmap 30.5 s, phase 4 13.6 s (2.17e8 pairs),
-//! `W_16` scan 51.4 s. Peak memory is the 512 MiB bitmap. The pair is
+//! `W_16` scan 51.4 s; a second run reproduced the same pair (asserted) in
+//! 60 s (bitmap 30.0 s, phase 4 6.1 s, scan 24.1 s). Peak memory is the
+//! 512 MiB bitmap. The pair is
 //! pinned in `pinned_dense_pair_collides_at_25_not_26`: it collides after
 //! 25 steps (IR, crate `u32` reference and a standalone SHA-256 with its own
 //! constants) and differs after 26 (`d_25 = -delta`). An earlier C
 //! prototype of the same construction (scratch, not in the crate) also
 //! produced 25-step pairs for seeds 1 and 2.
+
+//! # Path-pinned SAT (direction 3), measured
+//!
+//! `sat_path_pinned_25` (ignored): the 25-step path given to
+//! [`sfs_by_sat_path`](super::semi_free_start::sfs_by_sat_path) with the
+//! exact differences `d_8, d_9, d_11` and every register equality, chaining
+//! value and words free, seed 1, 1M-conflict budget, one run each: with the
+//! nine register values of the pinned pair forced, **Sat** after 212,649
+//! conflicts (13.9 s; the pair passed the three-way check, so the solver
+//! found its own `W_8, W_9` with the `sigma0` cancellations and `W_16` with
+//! the `sigma1` one); without them, `Unknown` after 1M conflicts (101 s).
+//! As in round 2, the solver needs the register values.
+//!
+//! # Beyond 25: a 27-step path that was derived but not constructed
+//!
+//! The 25 bound assumes a single 9-step local collision. Letting the state
+//! difference span ten steps (screened over all spans 8..15 and all supports
+//! with the elimination check described in `semi_free_start`; scratch
+//! script) gives the support `{4, 12, 13}` with schedule bound **27** and
+//! only two schedule conditions, `d_13 = -d_4` and `Delta sigma0(W_4) =
+//! -d_12` (`W_4` enters only step 4, so the second is met by choosing `W_4`
+//! from the image of `x -> sigma0(x + delta) - sigma0(x)` and absorbing it in
+//! `h`; no `sigma0` fixed point is needed). Requiring all registers equal
+//! after step 13 forces `Delta A_t = 0` for `t >= 6` and, from `d_13 = -d_4`,
+//! `Delta A_4 = Delta A_5 = delta` (a double perturbation). With `tau5 =
+//! Delta T2_5`, `tau6 = Delta T2_6`, `tau7 = Delta Maj(A_6, A_5, A_4)`,
+//! `tau8 = Delta Maj(A_7, A_6, A_5)`, the register differences are
+//! `Delta E = (delta, delta - tau5, -tau6, -tau7, delta - tau8, delta)` on
+//! `E_4..E_9`. The choice `tau5 = delta, tau6 = tau7 = 0, tau8 = -delta`
+//! leaves only `E_4 (delta), E_8 (2 delta), E_9 (delta)` and turns
+//! `d_5..d_11 = 0` into mask equations of the kind solved above (scratch C
+//! implementation). It stopped on the `A` side: for `delta = 0x27f42515`,
+//! sampled rates were about `2^-17` for `tau8 = -delta` alone, `2^-15..2^-18`
+//! for `tau6 = 0` and `2^-7` for `tau7 = 0` (random `A_5`, one `A_4`), but
+//! among `2^20` and `2^24` pairs drawn from lists of `A_4` meeting `tau5`
+//! and `A_5` meeting `tau8`, neither `tau6` nor `tau7` held once, so the
+//! conditions are strongly dependent and this target choice may be
+//! infeasible; for the 33 of 60 random `delta` (weights 1..29) where an
+//! `A_4` meeting `tau5` turned up in `2^16` samples, no `A_5` out of `2^18`
+//! met `tau6, tau7, tau8` together. SAT with the same register
+//! equalities (`sat_path_27_double_perturbation`, 27 steps, and
+//! `sat_local_27`, the 14-step local part) returned `Unknown` after 1M
+//! conflicts in every run (27 steps: 117 s free `delta`, 105 s pinned; 14
+//! steps: pinned/free `delta`, seeds 1 and 2: 106, 138, 133, 131 s). Other `tau`
+//! targets (non-zero `Delta E_5..E_7`) were not tried. Recorded in
+//! `problems/sha256-sfs-beyond-25-steps.md`.
 
 use super::local_collision::Sha2Params;
 use super::semi_free_start::{verify, SfsCollision};
@@ -551,7 +600,10 @@ mod tests {
             let mut v = Vec::new();
             let mut p = 2u128;
             while v.len() < n {
-                if (2..p).take_while(|d| d * d <= p).all(|d| p % d != 0) {
+                if (2..p)
+                    .take_while(|d| d * d <= p)
+                    .all(|d| !p.is_multiple_of(d))
+                {
                     v.push(p);
                 }
                 p += 1;
@@ -714,6 +766,101 @@ mod tests {
         assert_eq!(schedule_reach(&[8, 9, 11, 16]), Some(25));
         // round-2 support: the bound is 24, the sigma0 condition stops it at 20
         assert_eq!(schedule_reach(&[5, 6, 7, 8, 13]), Some(24));
+    }
+
+    /// Exploratory, 27 steps: support `{4, 12, 13}` (schedule bound 27, two
+    /// schedule conditions: `d_13 = -d_4` and `d_12 = -Delta sigma0(W_4)`),
+    /// state path with `Delta A` only at `A_4, A_5` and `Delta E` only at
+    /// `E_4, E_8, E_9` (every other register forced equal), chaining value
+    /// and words free. Variant `pinned`: `d_4 = 0x27f42515`, `d_13 = -d_4`;
+    /// variant `free`: no difference pinned. Not an assertion. Run manually:
+    /// `SAT27_BUDGET=... cargo test -j 2 --release --lib sat_path_27 -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn sat_path_27_double_perturbation() {
+        use crate::cryptanalysis::sym_techniques::hash::semi_free_start::{
+            sfs_by_sat_path, PathSatOptions,
+        };
+        let budget: u64 = std::env::var("SAT27_BUDGET")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(1_000_000);
+        for pinned in [false, true] {
+            let o = PathSatOptions {
+                support: vec![4, 12, 13],
+                pinned_diffs: if pinned {
+                    vec![(4, DELTA), (13, DELTA.wrapping_neg())]
+                } else {
+                    vec![]
+                },
+                a_equal: (1..=27).filter(|t| ![5, 6].contains(t)).collect(),
+                e_equal: (1..=27).filter(|t| ![5, 9, 10].contains(t)).collect(),
+                reg_values: vec![],
+                conflict_budget: budget,
+                seed: 1,
+            };
+            let r = sfs_by_sat_path(27, &o);
+            eprintln!(
+                "27 steps, pinned = {pinned}: {:?}, {} conflicts, {:.1} s",
+                r.status, r.conflicts, r.seconds
+            );
+            if let Some(c) = &r.collision {
+                eprintln!(
+                    "H={} M1={} M2={}",
+                    hex::encode(&c.chaining),
+                    hex::encode(&c.m1),
+                    hex::encode(&c.m2)
+                );
+                assert!(collides_three_ways(c));
+            }
+        }
+    }
+
+    /// Exploratory, the local part of the 27-step path: the same support and
+    /// register equalities as `sat_path_27_double_perturbation` but only 14
+    /// steps (no schedule word beyond `W_15` is involved, so this is the
+    /// state path alone; the two schedule conditions are handled afterwards:
+    /// `W_4` only enters step 4 and is absorbed by `h` before it). Prints
+    /// the pairs. Not an assertion. Run manually:
+    /// `SAT14_BUDGET=... cargo test -j 2 --release --lib sat_local_27 -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn sat_local_27() {
+        use crate::cryptanalysis::sym_techniques::hash::semi_free_start::{
+            sfs_by_sat_path, PathSatOptions,
+        };
+        let budget: u64 = std::env::var("SAT14_BUDGET")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(1_000_000);
+        for (pinned, seed) in [(true, 1u64), (false, 1), (true, 2), (false, 2)] {
+            let o = PathSatOptions {
+                support: vec![4, 12, 13],
+                pinned_diffs: if pinned {
+                    vec![(4, DELTA), (13, DELTA.wrapping_neg())]
+                } else {
+                    vec![]
+                },
+                a_equal: (1..=14).filter(|t| ![5, 6].contains(t)).collect(),
+                e_equal: (1..=14).filter(|t| ![5, 9, 10].contains(t)).collect(),
+                reg_values: vec![],
+                conflict_budget: budget,
+                seed,
+            };
+            let r = sfs_by_sat_path(14, &o);
+            eprintln!(
+                "14 steps, pinned = {pinned}, seed {seed}: {:?}, {} conflicts, {:.1} s",
+                r.status, r.conflicts, r.seconds
+            );
+            if let Some(c) = &r.collision {
+                eprintln!(
+                    "H={} M1={} M2={}",
+                    hex::encode(&c.chaining),
+                    hex::encode(&c.m1),
+                    hex::encode(&c.m2)
+                );
+            }
+        }
     }
 
     /// Heavy: 512 MiB bitmap, two parallel passes over 2^32 and the phase-4

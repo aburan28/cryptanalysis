@@ -131,8 +131,10 @@
 //!    steps; 25 is reached, so the bound is tight for the family. For the
 //!    round-2 support `{5, 6, 7, 8, 13}` the bound is 24, but its `t = 20`
 //!    condition is the `sigma0` equation, unsolvable for `delta = +-2^j`
-//!    (all 64 values, `sigma0_power_of_two_deltas_have_no_solution`).
-//!    Beyond 25 needs two (or more) local collisions. A scratch screen
+//!    (all 64 values, `sigma0_power_of_two_deltas_have_no_solution`: 64
+//!    exhaustive scans, every count 0, 498 s with two threads).
+//!    Beyond 25 needs two (or more) local collisions, or a state difference
+//!    spanning more than nine steps. A scratch screen
 //!    (Python, not in the crate) over pairs of non-overlapping local
 //!    collisions, with the schedule conditions reduced by linear elimination
 //!    over the `d_t` and `Delta sigma` atoms (rejecting systems that force a
@@ -148,8 +150,14 @@
 //!    free word left to absorb it; this was not attempted further. It is a
 //!    method limit of this construction, not a statement about 26-step pairs.
 //! 7. **Path-pinned SAT.** `sat_path_pinned_25` (in `dense_lc`, ignored)
-//!    gives the 25-step path to [`sfs_by_sat_path`]; results in its doc
-//!    comment. The literature word sets of
+//!    gives the 25-step path to [`sfs_by_sat_path`]: with the nine chosen
+//!    register values forced it is satisfiable after 212,649 conflicts
+//!    (13.9 s, pair checked three ways); without them `Unknown` after 1M
+//!    conflicts. A 27-step path with support `{4, 12, 13}` (state
+//!    difference spanning ten steps, `Delta A_4 = Delta A_5 = delta`) was
+//!    derived and attempted by hand and by SAT and is `Unknown`/unconstructed;
+//!    see the [`dense_lc`](super::dense_lc) docs and
+//!    `problems/sha256-sfs-beyond-25-steps.md`. The literature word sets of
 //!    [`structured_sfs`](super::structured_sfs) were not re-run: the
 //!    structured search does not reach its own lc9 control at 20 steps
 //!    within its recorded budget (round 2).
@@ -1142,8 +1150,8 @@ pub(crate) mod tests {
     /// (64 values), no 32-bit `x` has `sigma0(x + delta) - sigma0(x) =
     /// delta`. 64 exhaustive scans of `2^32` values (`2^38` evaluations).
     /// Measured (round 3b, release, `RAYON_NUM_THREADS=2` on the shared
-    /// 4-core host, one run): all 64 counts were 0; wall time is recorded in
-    /// the module docs ("Beyond 25 steps"). Run manually:
+    /// 4-core host shared with other jobs, one run): all 64 counts were 0,
+    /// 498 s wall time. Run manually:
     /// `RAYON_NUM_THREADS=2 cargo test -j 2 --release --lib sigma0_power_of_two -- --ignored --nocapture`.
     #[test]
     #[ignore]
