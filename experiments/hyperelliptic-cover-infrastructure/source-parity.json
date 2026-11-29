@@ -1,18 +1,30 @@
 {
   "schema_version": "hyperelliptic-cover-source-parity/v3",
   "source_repository": "https://github.com/isogeny-labs/crypto",
-  "source_branch": "codex/curve-transfer-implementation-20261118",
-  "source_implementation_commit": "5c6e43a6f0cffe0afc4c962ff54056716cf6437e",
+  "source_branch": "codex/projective-edwards-runtime-result-20261128",
+  "source_implementation_commit": "0ef48efe0ae9593e2420f3b3795e6b5530684606",
   "source_baseline_commit": "5874ce8b393dccc4c735cc7ca5a47de7fe196c59",
-  "captured_at": "2026-11-19T10:18:51Z",
+  "captured_at": "2026-11-29T00:09:13Z",
   "files": [
     {
       "source_commit": "333c0f0a2390c57f245730ab9294e7ee905d9cd3",
       "source_path": "src/binary_ecc/hyperelliptic.rs",
       "mirror_path": "suite/src/binary_ecc/hyperelliptic.rs",
       "source_sha256": "816d2316e80b74220b912ff0c3cfc8d1173d67aacc945fff4a2e63c5afa59c15",
-      "mirror_sha256": "816d2316e80b74220b912ff0c3cfc8d1173d67aacc945fff4a2e63c5afa59c15",
-      "mode": "exact"
+      "mirror_sha256": "c213ae9a4a21e7b7af064ce4ba054dda11d0d2899486739a0a11ec8ce6d46b3f",
+      "mode": "binary_hcdlp_wide_order_successor",
+      "adapter_version": "wide-order-rho-custody/v1",
+      "source_required_fragments": [
+        "let a0 = BigUint::from(hcdlp_splitmix64(&mut rng)) % order;",
+        "let max_steps: u64 = 1 << 24;"
+      ],
+      "mirror_required_fragments": [
+        "fn hcdlp_start_scalar(state: &mut u64, order: &BigUint) -> BigUint",
+        "pub fn hcdlp_rho_default_max_steps(order: &BigUint) -> u64",
+        "pub fn hcdlp_pollard_rho_with_max_steps(",
+        "let a0 = hcdlp_start_scalar(&mut rng, order);",
+        "fn rho_start_scalars_cover_wide_orders()"
+      ]
     },
     {
       "source_commit": "6cb5ab1edb141b48b9a9767fc63fe95ba1aac217",
@@ -27,9 +39,9 @@
       "source_path": "src/binary_ecc/mod.rs",
       "mirror_path": "suite/src/binary_ecc/mod.rs",
       "source_sha256": "22668e7636d35b175c80505307d40cae32f1a1b1e8bec9b1c0239bebb11b3d51",
-      "mirror_sha256": "dcf9aa0c6dee67aebf5cc8624288ceb4d6a5eabff67ebf7aecae274f741a0382",
+      "mirror_sha256": "6132f6c2b287e86a03116d332d468f3d99aa0161a97e99caa243c95bd8b67ef1",
       "mode": "binary_module_rustdoc_adapter",
-      "adapter_version": "unlinked-private-field-helper-and-unrelated-module-omission/v2"
+      "adapter_version": "unlinked-private-field-helper-unrelated-module-omission-and-wide-order-rho-exports/v3"
     },
     {
       "source_commit": "153ac585d3b1ece0ebb0d49312b13267f651c94b",
@@ -64,27 +76,27 @@
       "mode": "exact"
     },
     {
-      "source_commit": "e0ae0fe5d09c0492a8b50600e88d0b9da68afef1",
+      "source_commit": "0ef48efe0ae9593e2420f3b3795e6b5530684606",
       "source_path": "src/prime_hyperelliptic/model_transfer.rs",
       "mirror_path": "suite/src/prime_hyperelliptic/model_transfer.rs",
-      "source_sha256": "cf8d723a0aadd9a4bbdcd2dd56e581ee4bdc0253513d6da9deba95fc5f67ec50",
-      "mirror_sha256": "cf8d723a0aadd9a4bbdcd2dd56e581ee4bdc0253513d6da9deba95fc5f67ec50",
+      "source_sha256": "91b188548d085232530ddb55e3c9e2b9cdef8521e615bd293b4790d004fbccd2",
+      "mirror_sha256": "91b188548d085232530ddb55e3c9e2b9cdef8521e615bd293b4790d004fbccd2",
       "mode": "exact"
     },
     {
-      "source_commit": "5c6e43a6f0cffe0afc4c962ff54056716cf6437e",
+      "source_commit": "0ef48efe0ae9593e2420f3b3795e6b5530684606",
       "source_path": "src/prime_hyperelliptic/normalized_cover_transfer.rs",
       "mirror_path": "suite/src/prime_hyperelliptic/normalized_cover_transfer.rs",
-      "source_sha256": "35f81b57d72b4f12e1c14a2392e2510982ca9225843117798c0f1e80d16a571a",
-      "mirror_sha256": "35f81b57d72b4f12e1c14a2392e2510982ca9225843117798c0f1e80d16a571a",
+      "source_sha256": "34d01715cdb20c7956a308039fe62f09ed75ff9acc51287bf15c9b97510412b7",
+      "mirror_sha256": "34d01715cdb20c7956a308039fe62f09ed75ff9acc51287bf15c9b97510412b7",
       "mode": "exact"
     },
     {
-      "source_commit": "5c6e43a6f0cffe0afc4c962ff54056716cf6437e",
+      "source_commit": "0ef48efe0ae9593e2420f3b3795e6b5530684606",
       "source_path": "src/prime_hyperelliptic/mod.rs",
       "mirror_path": "suite/src/prime_hyperelliptic/mod.rs",
-      "source_sha256": "e199bbc9bd33e6df119f4f71a153737f7bdf6e1da3303fc702f6347a4a8e6766",
-      "mirror_sha256": "32b996fe614230480c11edd695cd778018fac0d7443d6a1f3907d4bf79c78bed",
+      "source_sha256": "7d7523b33adbd20c68ee50d04b004a8949a6fd94b9dc2db4dbc9b1234b840780",
+      "mirror_sha256": "907d016881f8dbd558229f632b50caa39a13ffb99d76163643869d20b6b43b19",
       "mode": "prime_module_operation_pricing_omission",
       "adapter_version": "operation-pricing-module-omission/v1"
     },

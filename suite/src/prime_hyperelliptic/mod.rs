@@ -19,10 +19,12 @@
 //!   branches and must not be interchanged with the one-infinity pair. This
 //!   backend accepts only primes proved by the complete word-sized test or
 //!   the strict Sorenson--Webster `psi_13` bound.
-//! - [`normalized_cover_transfer::PrimeMontgomeryQuadraticCoverP`] — the
-//!   checked composition of the split-sextic cover with an everywhere-defined
-//!   projective short-Weierstrass/Montgomery isomorphism. Edwards birational
-//!   charts remain separate and unsupported.
+//! - [`normalized_cover_transfer::PrimeMontgomeryQuadraticCoverP`] and
+//!   [`normalized_cover_transfer::PrimeEdwardsQuadraticCoverP`] — checked
+//!   compositions of the split-sextic cover with degree-one target-model
+//!   isomorphisms.  Edwards targets use the four-coordinate `P^3` graph
+//!   completion, retaining both affine exceptional points and both `Z=0`
+//!   boundary charts.
 //! - **Cantor's algorithm**, char-`p` form: composition `gcd(u_1,
 //!   u_2) → d_1`, `gcd(d_1, v_1 + v_2) → d`, combine; reduce by
 //!   `u_new = (f − v²)/u` until `deg u ≤ g`.  The "no `h(x)`"
@@ -49,6 +51,10 @@
 //!   of genus two over checked odd prime fields.  Extension fields,
 //!   non-split infinity, and higher-genus even-degree models remain
 //!   unsupported.
+//! - Projective Edwards transfer is limited to deterministically proved prime
+//!   `p > 3`, canonical twisted or scaled parameters, and the explicit `P^3`
+//!   graph completion.  It does not infer extension-field models, square
+//!   roots, or subgroup preservation from catalog metadata.
 //! - The checked Mumford arithmetic is genus-generic; exhaustive order
 //!   enumeration and the `L`-polynomial counters remain genus-2 utilities.
 //! - Counting and enumeration routines are toy-only (`O(p^c)` for small
@@ -81,10 +87,13 @@ pub use curve::{
 pub use fp2::{enumerate_fp2, Fp2, Fp2ContextError, Fp2Ctx, MAX_FP2_MODULUS};
 pub use fp_poly::FpPoly;
 pub use model_transfer::{
-    PrimeMontgomeryAdapterError, PrimeMontgomeryAdapterP, PrimeMontgomeryPointP,
-    PrimeProjectivePointP,
+    PrimeEdwardsAdapterError, PrimeEdwardsAdapterP, PrimeEdwardsModelP,
+    PrimeEdwardsProjectivePointP, PrimeMontgomeryAdapterError, PrimeMontgomeryAdapterP,
+    PrimeMontgomeryPointP, PrimeProjectivePointP,
 };
 pub use normalized_cover_transfer::{
+    PrimeEdwardsPullPushCertificate, PrimeEdwardsPushPullCertificate,
+    PrimeEdwardsQuadraticCoverError, PrimeEdwardsQuadraticCoverP,
     PrimeMontgomeryPullPushCertificate, PrimeMontgomeryPushPullCertificate,
     PrimeMontgomeryQuadraticCoverError, PrimeMontgomeryQuadraticCoverP,
 };
