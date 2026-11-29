@@ -43,6 +43,157 @@ pub struct Instance<G: JacobianGroup> {
     pub description: String,
 }
 
+/// Hasse–Witt data for an odd-degree hyperelliptic model over a prime field.
+///
+/// `matrix[i][j]` is `c_(p(i+1)-(j+1))` for `f^((p-1)/2) = Σ c_k x^k`.
+/// The p-rank is the *stable* rank of the Frobenius-semilinear operator,
+/// which over `F_p` is `rank(matrix^g)`; a one-step rank can be larger.
+/// `l_mod_p` is the ascending coefficient vector of `det(I - T matrix)`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CartierManinProfile {
+    pub matrix: Vec<Vec<u64>>,
+    pub one_step_rank: usize,
+    pub p_rank: usize,
+    pub l_mod_p: Vec<u64>,
+}
+
+fn mat_mul(a: &[Vec<u64>], b: &[Vec<u64>], field: &Fp) -> Vec<Vec<u64>> {
+    let n = a.len();
+    let mut out = vec![vec![0; n]; n];
+    for i in 0..n {
+        for k in 0..n {
+            for j in 0..n {
+                out[i][j] = field.add(out[i][j], field.mul(a[i][k], b[k][j]));
+            }
+        }
+    }
+    out
+}
+
+fn matrix_rank(a: &[Vec<u64>], field: &Fp) -> usize {
+    let n = a.len();
+    let mut m = a.to_vec();
+    let mut rank = 0;
+    for col in 0..n {
+        let Some(pivot) = (rank..n).find(|&r| m[r][col] != 0) else {
+            continue;
+        };
+        m.swap(rank, pivot);
+        let inv = field.inv(m[rank][col]).expect("nonzero pivot in a field");
+        for j in col..n {
+            m[rank][j] = field.mul(m[rank][j], inv);
+        }
+        for r in 0..n {
+            if r == rank {
+                continue;
+            }
+            let factor = m[r][col];
+            for j in col..n {
+                m[r][j] = field.sub(m[r][j], field.mul(factor, m[rank][j]));
+            }
+        }
+        rank += 1;
+    }
+    rank
+}
+
+fn determinant(a: &[Vec<u64>], field: &Fp) -> u64 {
+    if a.is_empty() {
+        return 1;
+    }
+    if a.len() == 1 {
+        return a[0][0];
+    }
+    let mut acc = 0;
+    for j in 0..a.len() {
+        let minor: Vec<Vec<u64>> = a[1..]
+            .iter()
+            .map(|row| {
+                row.iter()
+                    .enumerate()
+                    .filter_map(|(k, &x)| (k != j).then_some(x))
+                    .collect()
+            })
+            .collect();
+        let term = field.mul(a[0][j], determinant(&minor, field));
+        acc = if j % 2 == 0 {
+            field.add(acc, term)
+        } else {
+            field.sub(acc, term)
+        };
+    }
+    acc
+}
+
+/// Compute a small-genus prime-field Cartier–Manin instance filter.
+///
+/// The current dense polynomial-power implementation is intentionally bounded
+/// to p <= 101 and g = 2..4. A production-size counter needs a different
+/// coefficient-extraction algorithm; this function makes no timing claim.
+pub fn cartier_manin_profile(f: &Poly, field: &Fp) -> Result<CartierManinProfile, HgError> {
+    let degree = f
+        .degree()
+        .ok_or(HgError::BadCurve("zero defining polynomial"))?;
+    if degree < 5 || degree > 9 || degree % 2 == 0 {
+        return Err(HgError::Unsupported("odd-degree genus 2..4 model required"));
+    }
+    if field.p() > 101 {
+        return Err(HgError::Unsupported(
+            "dense Cartier–Manin filter is limited to p <= 101",
+        ));
+    }
+    if !f.is_squarefree(field) {
+        return Err(HgError::BadCurve("defining polynomial is not squarefree"));
+    }
+    let g = (degree - 1) / 2;
+    let mut power = Poly::one();
+    let mut base = f.clone();
+    let mut e = (field.p() - 1) / 2;
+    while e > 0 {
+        if e & 1 == 1 {
+            power = power.mul(&base, field);
+        }
+        e >>= 1;
+        if e > 0 {
+            base = base.sqr(field);
+        }
+    }
+    let mut matrix = vec![vec![0; g]; g];
+    for i in 1..=g {
+        for j in 1..=g {
+            matrix[i - 1][j - 1] = power.coeff(i * field.p() as usize - j);
+        }
+    }
+    let one_step_rank = matrix_rank(&matrix, field);
+    let mut stable = matrix.clone();
+    for _ in 1..g {
+        stable = mat_mul(&stable, &matrix, field);
+    }
+    let p_rank = matrix_rank(&stable, field);
+    let mut l_mod_p = vec![0; g + 1];
+    l_mod_p[0] = 1;
+    for mask in 1usize..(1usize << g) {
+        let indices: Vec<usize> = (0..g).filter(|&i| mask & (1 << i) != 0).collect();
+        let sub: Vec<Vec<u64>> = indices
+            .iter()
+            .map(|&i| indices.iter().map(|&j| matrix[i][j]).collect())
+            .collect();
+        let k = indices.len();
+        let det = determinant(&sub, field);
+        l_mod_p[k] = if k % 2 == 0 {
+            field.add(l_mod_p[k], det)
+        } else {
+            field.sub(l_mod_p[k], det)
+        };
+    }
+    Ok(CartierManinProfile {
+        matrix,
+        one_step_rank,
+        p_rank,
+        l_mod_p,
+    })
+}
+
 fn pick_subgroup(
     order: &BigUint,
     norms: &[BigUint],
