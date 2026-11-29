@@ -123,6 +123,29 @@
     still unavailable. Even a successful line census would still require a
     theta-derived discriminator because the P-256 four-anchor control has two
     Aronhold completions. [pcc:unverified]
+26. The owner approved a Git-backed checkpoint because this workspace has no
+    S3. The transport was tested with two fast-forward snapshots and exact
+    restore, committed at `5069a6c0281076895c1ba39ca0338a782e54d632`, and
+    pushed before execution. The first admitted process exited 1 before
+    factorization because the base Python lacked `flint`; an isolated
+    Python 3.12.14 environment was created with workflow-pinned
+    `python-flint==0.9.0` (FLINT 3.6.0). The second process exited 1 during
+    import because the isolated environment lacked `sympy`; the pinned
+    `sympy==1.14.0` and resolved `mpmath==1.3.0` were added. The third process
+    ran from `2026-11-29T23:35:32Z` to `23:35:34Z` and exited 0. It recovered
+    27 affine lines and one infinity-chart line from a degree-59 resultant
+    with 27 distinct roots. A separate artifact replay parsed 28 distinct
+    projective lines, rechecked all 28 bitangent restrictions, confirmed
+    Frobenius closure and exactly one fixed line, and bound the accepted
+    quartic hash. The 16,778-byte result has SHA-256
+    `95f9bb8b111b9a9ac9ce0457e3b04f5116bd2b5af82d027226eec859bbc5bf21`.
+    The first isolated-environment full-suite attempt was invalid because it
+    omitted NumPy and the workflow's `SYMPY_GROUND_TYPES=python`; after adding
+    NumPy 2.3.5 and the declared ground-type setting, all 56 tests passed in
+    74.298 seconds.
+    This closes only unlabelled line recovery; theta labels, the seven ordered
+    anchors, the marking receipt, signed divisor lift, and correspondence are
+    still open. [pcc:unverified]
 
 ## Reconstruction work that remains
 

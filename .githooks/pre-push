@@ -1,4 +1,7 @@
 #!/bin/sh
 set -eu
 root=$(git rev-parse --show-toplevel)
-exec python3 "$root/tools/prepush_research_gate.py" "$@"
+# Git supplies <remote-name> and <remote-url> as positional hook arguments.
+# The research gate reads the repository and stdin-independent policy state;
+# forwarding those arguments makes argparse reject every ordinary push.
+exec python3 "$root/tools/prepush_research_gate.py"

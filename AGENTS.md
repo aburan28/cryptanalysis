@@ -381,12 +381,13 @@ before reading data under a path, and never delete remote objects. The
 overrides). Details: [docs/artifacts.md](docs/artifacts.md).
 
 
-## Resume checkpoints in S3 before every run
+## Resume checkpoints in remote storage before every run
 
 A session can end at any moment (token or usage limits, a crash, a reclaimed
 container), and a worktree that only it knew about is then lost. So **before
 any experiment run starts, the leads, the spec and everything needed to
-resume the effort are checked into S3**, and kept current while it runs.
+resume the effort are checked into durable remote storage**, and kept current
+while it runs.
 
 - `scripts/checkpoint.sh init` writes `.resume/RESUME.md` (gitignored). Fill
   every section for a reader who has none of this conversation: goal, the
@@ -396,13 +397,15 @@ resume the effort are checked into S3**, and kept current while it runs.
   instance id or pid, log and output paths, how to collect it), and the stop
   and success conditions. The gate rejects missing or empty sections and
   leftover `TODO(checkpoint)` markers.
-- `scripts/checkpoint.sh push` uploads one checkpoint to
-  `s3://setec-astronomy-artifacts/checkpoints/<repo>/<branch>/<stamp>/`:
+- `scripts/checkpoint.sh push` uploads one checkpoint either to
+  `s3://setec-astronomy-artifacts/checkpoints/<repo>/<branch>/<stamp>/` or to
+  the fast-forward-only Git ref
+  `refs/heads/checkpoints/<repo>/<branch>` under `snapshots/<stamp>/`:
   `RESUME.md`, the spec, leads, protocol and plan files the branch changed, a
   git bundle of unpushed commits, a patch of uncommitted changes, untracked
   files (large ones listed, not copied) and `meta.json`. Earlier checkpoints
-  are never overwritten. Push again whenever a run starts or finishes,
-  results arrive, or the plan changes.
+  remain in timestamped paths and the Git transport never force-pushes. Push
+  again whenever a run starts or finishes, results arrive, or the plan changes.
 - **Claude Code enforces this** (`.claude/hooks/checkpoint-hook.sh`): writing
   a spec, leads, protocol or plan file, or `RESUME.md`, pushes a checkpoint,
   and run launchers (`scripts/run_*`, sweeps, benchmarks, `nohup`, background
@@ -411,8 +414,13 @@ resume the effort are checked into S3**, and kept current while it runs.
   that is not an experiment run may opt out with `CHECKPOINT_SKIP=<reason>`.
   **Other runtimes (Codex)** run `scripts/checkpoint.sh gate` before
   launching and do not launch if it fails.
-- Claude Code sessions have no AWS credentials, so the script works from a
-  token (tried first; an AWS profile is only a fallback). The token is a
+- `CHECKPOINT_TRANSPORT=auto` (the default) tries S3 and then the Git remote;
+  set it to `s3` or `git` to require one route. The Git route uses `origin` by
+  default and can be changed with `CHECKPOINT_GIT_REMOTE`; each push is a
+  fast-forward commit containing the new archive and the complete preceding
+  checkpoint tree. This is the supported route when the workspace has no S3.
+- Claude Code sessions with S3 access can use a token (tried first; an AWS
+  profile is only a fallback). The token is a
   presigned POST policy that can only write under `checkpoints/`, plus a
   presigned link to an index of recent checkpoints, so push, `list`, `share`
   and `restore` all work without credentials. A job on the owner's Mac
@@ -421,11 +429,14 @@ resume the effort are checked into S3**, and kept current while it runs.
   elsewhere is given it as `CHECKPOINT_UPLOAD_TOKEN`. The bucket host is in
   this repo's sandbox network allowlist (`.claude/settings.json`). It is a bearer credential: never
   commit it or put it in a PR, report or task card.
-- To resume: `scripts/checkpoint.sh list` shows the latest checkpoint per
+- To resume from S3: `scripts/checkpoint.sh list` shows the latest checkpoint per
   branch (from the index, up to 15 minutes behind);
   `scripts/checkpoint.sh restore <repo>/<branch>[/<stamp>]` rebuilds the
   worktree next to this checkout and puts `RESUME.md` in it. `share` prints a
-  presigned URL that `restore <url>` accepts anywhere.
+  presigned URL that `restore <url>` accepts anywhere. To resume from Git, use
+  `CHECKPOINT_TRANSPORT=git scripts/checkpoint.sh restore
+  git:<repo>/<encoded-branch>[/<stamp>]`; the exact command is also recorded
+  in every checkpoint's `meta.json`.
 
 A checkpoint is a safety net, not the record: the spec, protocol and results
 still land in a PR under the rules above.
