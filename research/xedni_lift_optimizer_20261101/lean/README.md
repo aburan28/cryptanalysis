@@ -54,3 +54,25 @@ obligations. The frozen p=67 diagnostic in the parent report
 still has no run rows because its checkpoint upload gate failed; this proof
 does not turn that unexecuted comparison into a measured result.
 [pcc:unverified]
+
+## Re-pin 2026-11-29 (source hashes only; Lean source, toolchain and axioms unchanged)
+
+Owner-approved re-pin (session 2026-11-29, PR tracking the RSA leads 2–4 follow-up batch).
+
+- `rust_sha256` `7b9ed94f…` → `fa3b7382…`. The `proof-and-source-binding` check
+  had been red on `main` since run #50 (2026-11-22, the merge of PR #1779):
+  `suite/src/cryptanalysis/xedni_lift.rs` on `main` no longer matched the
+  receipt. Against the last green `main` commit (`6c89b38f`, run #47) the file
+  differs by +1,136 lines and one removed doc-comment line, all in the additive
+  chord-origin and panel helpers described above; the affine-coset optimizer and
+  its three `lll_reduce_hp` call sites are unchanged.
+- `lattice_sha256` `0687b6c0…` → `7a1d81e1…`. PR #2111 parameterised the
+  fixed-point Gram–Schmidt by precision and added an optional unimodular
+  transform tracker, `lll_compress`, `is_lll_reduced` and `gram_determinant`;
+  `lll_reduce_hp` keeps its signature, its 2048-bit default precision and its
+  algorithm, and the P-384/P-521 HNP fixtures pass. `direction_span_closed` and
+  `candidate_preserves` quantify over every integral combination of validated
+  directions, so they do not depend on which reduced basis LLL returns. Known
+  caveat recorded separately: `problems/lll-reduce-hp-silent-ok.md`.
+- `source_commit` → the `main` commit holding both files at these hashes.
+  CI re-runs Lean and the axiom audit on the PR. [pcc:unverified]
