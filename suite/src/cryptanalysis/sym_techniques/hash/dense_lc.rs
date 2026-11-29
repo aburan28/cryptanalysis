@@ -19,10 +19,16 @@
 //! number of steps; it is a necessary condition only (two or more nonzero
 //! inputs must still cancel).
 //!
-//! A single 9-step local collision at `s` has `S` inside `{s..s+8}` with
-//! `s, s+8` in `S`. [`single_lc_bound`] checks every start `0..20` and every
-//! subset of the seven inner words: the largest bound is **25** (attained
-//! for instance by `S = {8, 9, 11, 16}` and `S = {6, 7, 8, 9, 14}`). So no
+//! A single 9-step local collision at `s` means: the states are equal before
+//! step `s` and after step `s + 8`, the message differences are confined to
+//! `W_s..W_{s+8}`, and `s + 8` is in `S` (forced, because `Delta E_{s+4} =
+//! Delta A_s = delta`), as is `s`. [`single_lc_bound`] checks every start 0
+//! to 19 and every subset of the seven inner words: the largest bound is
+//! **25** (attained for instance by `S = {8, 9, 11, 16}` and
+//! `S = {6, 7, 8, 9, 14}`). An independent review checked a stronger,
+//! support-only statement (no test in the crate): the schedule-reach bound is
+//! 25 for ANY support of span at most 9, at any start 0 to 39 and any subset,
+//! endpoints not required; it does not depend on the state path. So no
 //! single local collision of this kind (any `delta`, any register values)
 //! gives a semi-free-start collision on 26 or more steps; that is a limit of
 //! the family, not of SHA-256.
@@ -43,7 +49,9 @@
 //! The `sigma0` conditions have no solution for `delta = +-2^j`
 //! ([`super::semi_free_start::sigma0_diff_solutions`]). `delta = 0x27f42515`
 //! is the unique nonzero fixed point of `sigma0` (a 2^32 scan over `delta`
-//! with `x = 0` found one solution), so `x = 0` solves `Delta sigma0(x) =
+//! with `x = 0` found one nonzero solution; `rank(sigma0 + I) = 31` over
+//! GF(2), so the fixed-point space is 1-dimensional and has exactly one
+//! nonzero point), so `x = 0` solves `Delta sigma0(x) =
 //! delta`; the full scan over `x` for this `delta` finds 434 solutions. We
 //! take `W_8 = 0` and `W_9 = delta` (so `W_9' = 0`).
 //!
@@ -122,9 +130,14 @@
 //! The 25 bound assumes a single 9-step local collision. Letting the state
 //! difference span ten steps (screened over all spans 8..15 and all supports
 //! with the elimination check described in `semi_free_start`; scratch
-//! script) gives the support `{4, 12, 13}` with schedule bound **27** and
-//! only two schedule conditions, `d_13 = -d_4` and `Delta sigma0(W_4) =
-//! -d_12` (`W_4` enters only step 4, so the second is met by choosing `W_4`
+//! script) gives the support `{4, 12, 13}` with schedule bound **27**. It was
+//! chosen by an elimination screen because it has only two schedule
+//! conditions; a support-only bound reaches 28 at span 10 (for example
+//! `{8, 9, 10, 11, 12, 16, 17}`), so 27 is not the best support-only bound at
+//! span 10. The two conditions are `d_13 = -d_4` and `Delta sigma0(W_4) =
+//! -d_12` (`W_4` also feeds `W_19` and `W_20`, which are the two schedule
+//! conditions, but no register condition after step 13 depends on it, so the
+//! second is met by choosing `W_4`
 //! from the image of `x -> sigma0(x + delta) - sigma0(x)` and absorbing it in
 //! `h`; no `sigma0` fixed point is needed). Requiring all registers equal
 //! after step 13 forces `Delta A_t = 0` for `t >= 6` and, from `d_13 = -d_4`,
