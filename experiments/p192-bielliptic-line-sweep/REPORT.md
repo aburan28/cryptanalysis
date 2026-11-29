@@ -127,8 +127,15 @@ witness against the full rows. Its deterministic source SHA-256 is
 its deterministic JSON result SHA-256 is
 `3e0743d74ea828699b48ce84a66a1f5b6fe4d4a3ea1fd87d4f8e6f25f76fbbcd`.
 The GitHub Actions upload workflow stores the source, result, and local
-resource receipt; run IDs will be recorded after the workflow passes.
-[pcc:unverified]
+resource receipt. The [crypto run](https://github.com/isogeny-labs/crypto/actions/runs/46229156408)
+passed with artifact `p192-horizontal-residual-46229156408` (ID
+`15297626101`); the [cryptanalysis run](https://github.com/isogeny-labs/cryptanalysis/actions/runs/46229160860)
+passed with artifact `p192-horizontal-residual-46229160860` (ID
+`15296982314`). GitHub reports expiry on 2027-02-27. Both downloaded
+ZIPs passed every entry in their `SHA256SUMS`; their source and
+`results.json` bytes matched across repositories. Runner resource receipts
+were 2.536 seconds / 36,776 KiB (crypto) and 2.524 seconds / 36,800 KiB
+(cryptanalysis), measured on their respective runners. [pcc:unverified]
 
 | Pilot count | Value |
 |---|---:|
