@@ -100,6 +100,76 @@ pub struct PrefixSplitStats {
     pub full_group_replays: u64,
 }
 
+/// One public fixed prefix for batched `1+2` or `2+2` decomposition.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FixedPrefix {
+    terms: [SignedTerm; 2],
+    len: u8,
+}
+
+impl FixedPrefix {
+    /// Construct a one-term prefix for a three-summand relation.
+    pub fn one(term: SignedTerm) -> Self {
+        Self {
+            terms: [term, SignedTerm::default()],
+            len: 1,
+        }
+    }
+
+    /// Construct a two-term prefix for a four-summand relation.
+    pub fn two(first: SignedTerm, second: SignedTerm) -> Self {
+        Self {
+            terms: [first, second],
+            len: 2,
+        }
+    }
+
+    /// Signed factor-base terms in this prefix.
+    pub fn terms(&self) -> &[SignedTerm] {
+        &self.terms[..usize::from(self.len)]
+    }
+}
+
+/// Exact setup and online counters for a fixed-prefix target panel.
+///
+/// Prefix bridge points and the pair index are target independent. Prefixes
+/// are summed once, while every target/prefix residual is formed in a batched
+/// affine-addition chunk and screened by the retained no-false-negative x
+/// bitmap before an exact hash lookup. Counts are deterministic diagnostics,
+/// not timing or performance evidence.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PrefixBatchStats {
+    /// Public targets supplied to the panel.
+    pub targets: usize,
+    /// Public fixed prefixes supplied to every target.
+    pub prefixes: usize,
+    /// Signed pair sums constructed once by the reused pair index.
+    pub pair_index_constructed_pairs: u64,
+    /// Distinct finite/identity pair classes in the reused pair index.
+    pub pair_index_entries: usize,
+    /// Group additions used once to construct all prefix bridge points.
+    pub prefix_setup_group_additions: u64,
+    /// Nonempty affine batches used once to construct two-term prefixes.
+    pub prefix_setup_batches: u64,
+    /// Nonempty residual batches submitted to the affine batch adder.
+    pub residual_batches: u64,
+    /// Target-minus-bridge group additions materialized by those batches.
+    pub residual_group_additions: u64,
+    /// Residual candidates materialized, including candidates after an earlier
+    /// hit within the same already-constructed batch.
+    pub residual_candidates: u64,
+    /// Residuals passing the no-false-negative x bitmap or identity check.
+    pub bitmap_positive_candidates: u64,
+    /// Exact pair-index hash lookups attempted before each target's first hit.
+    pub exact_index_lookups: u64,
+    /// Retained pair witnesses considered after exact lookup hits.
+    pub suffix_witnesses_considered: u64,
+    /// Complete three- or four-term group equations replayed.
+    pub full_group_replays: u64,
+    /// Targets for which a replayed relation was returned.
+    pub hits: u64,
+}
+
 /// Reusable pair table, independent of the target and its unknown scalar.
 ///
 /// Every negation class retains all pair witnesses, so overlapping pair
@@ -317,11 +387,8 @@ impl<const B: u32> PairIndex<B> {
         let index = match p {
             None => self.identity?,
             Some(p) => {
-                if !self.x_bitmap.is_empty() {
-                    let bit = x_bitmap_bit(p.x(), self.x_bitmap_bits);
-                    if self.x_bitmap[bit >> 6] & (1u64 << (bit & 63)) == 0 {
-                        return None;
-                    }
+                if !self.bitmap_may_contain(Some(p)) {
+                    return None;
                 }
                 *self.lookup.get(&p.x())?
             }
@@ -330,6 +397,34 @@ impl<const B: u32> PairIndex<B> {
             index,
             p.is_some_and(|p| Some(p) != self.entries[index].point),
         ))
+    }
+    fn bitmap_may_contain(&self, point: Option<Point>) -> bool {
+        match point {
+            None => self.identity.is_some(),
+            Some(_) if self.x_bitmap.is_empty() => true,
+            Some(point) => {
+                let bit = x_bitmap_bit(point.x(), self.x_bitmap_bits);
+                self.x_bitmap[bit >> 6] & (1u64 << (bit & 63)) != 0
+            }
+        }
+    }
+    fn flush_fixed_prefix_setup(
+        &self,
+        prefix_sums: &mut [Option<Point>],
+        workspace: &mut PairWorkspace,
+    ) -> bool {
+        if workspace.left.is_empty() {
+            return false;
+        }
+        self.curve
+            .batch_add_inner(&mut workspace.left, &workspace.right, &mut workspace.batch);
+        for (&sum, &(prefix_index, _)) in workspace.left.iter().zip(&workspace.meta) {
+            prefix_sums[prefix_index] = sum;
+        }
+        workspace.left.clear();
+        workspace.right.clear();
+        workspace.meta.clear();
+        true
     }
     fn accepted(
         &self,
@@ -512,6 +607,166 @@ impl<const B: u32> PairIndex<B> {
             }
         }
         Ok((None, stats))
+    }
+    /// Batch fixed-prefix residuals for a public target panel while reusing
+    /// one pair index, prefix setup, affine scratch, and no-false-negative x
+    /// bitmap.
+    ///
+    /// Prefix order is deterministic and the first replayed relation for each
+    /// target is returned. A completed residual batch is fully charged even
+    /// when an early relation in that batch ends the target search.
+    pub fn decompose_targets_with_fixed_prefixes(
+        &self,
+        targets: &[Point],
+        prefixes: &[FixedPrefix],
+        workspace: &mut PairWorkspace,
+    ) -> Result<(Vec<Option<MultiSignedRelation>>, PrefixBatchStats)> {
+        if workspace.owner != self.id {
+            return Err(Error::Invalid("pair workspace belongs to another index"));
+        }
+        if targets.is_empty() || prefixes.is_empty() {
+            return Err(Error::Invalid("fixed-prefix target panel is empty"));
+        }
+        if targets
+            .iter()
+            .any(|&target| !self.curve.contains(Some(target)))
+        {
+            return Err(Error::Invalid("fixed-prefix target panel target"));
+        }
+        for prefix in prefixes {
+            let terms = prefix.terms();
+            if terms.iter().any(|term| term.index >= self.base.len()) {
+                return Err(Error::Invalid("fixed-prefix factor-base index"));
+            }
+            if !noncancelling(terms) {
+                return Err(Error::Invalid(
+                    "fixed prefix contains explicit cancellation",
+                ));
+            }
+        }
+        let target_count = u64::try_from(targets.len())
+            .map_err(|_| Error::ResourceLimit("fixed-prefix target count"))?;
+        let prefix_count = u64::try_from(prefixes.len())
+            .map_err(|_| Error::ResourceLimit("fixed-prefix branch count"))?;
+        target_count
+            .checked_mul(prefix_count)
+            .ok_or(Error::ResourceLimit("fixed-prefix panel size"))?;
+
+        let mut prefix_sums = Vec::new();
+        prefix_sums
+            .try_reserve_exact(prefixes.len())
+            .map_err(|_| Error::ResourceLimit("fixed-prefix bridge storage"))?;
+        prefix_sums.resize(prefixes.len(), None);
+        let mut prefix_setup_group_additions = 0u64;
+        let mut prefix_setup_batches = 0u64;
+        workspace.left.clear();
+        workspace.right.clear();
+        workspace.meta.clear();
+        for (prefix_index, prefix) in prefixes.iter().enumerate() {
+            let terms = prefix.terms();
+            let first = if terms[0].negative {
+                self.curve.neg_inner(self.base[terms[0].index])
+            } else {
+                self.base[terms[0].index]
+            };
+            if terms.len() == 1 {
+                prefix_sums[prefix_index] = Some(first);
+                continue;
+            }
+            let second = if terms[1].negative {
+                self.curve.neg_inner(self.base[terms[1].index])
+            } else {
+                self.base[terms[1].index]
+            };
+            workspace.left.push(Some(first));
+            workspace.right.push(Some(second));
+            workspace.meta.push((prefix_index, false));
+            prefix_setup_group_additions += 1;
+            if workspace.left.len() == self.chunk
+                && self.flush_fixed_prefix_setup(&mut prefix_sums, workspace)
+            {
+                prefix_setup_batches += 1;
+            }
+        }
+        if self.flush_fixed_prefix_setup(&mut prefix_sums, workspace) {
+            prefix_setup_batches += 1;
+        }
+
+        let mut results = Vec::new();
+        results
+            .try_reserve_exact(targets.len())
+            .map_err(|_| Error::ResourceLimit("fixed-prefix result storage"))?;
+        results.resize(targets.len(), None);
+        let mut stats = PrefixBatchStats {
+            targets: targets.len(),
+            prefixes: prefixes.len(),
+            pair_index_constructed_pairs: self.stats.constructed_pairs,
+            pair_index_entries: self.stats.entries,
+            prefix_setup_group_additions,
+            prefix_setup_batches,
+            ..PrefixBatchStats::default()
+        };
+
+        for (target_index, &target) in targets.iter().enumerate() {
+            'prefix_chunks: for start in (0..prefixes.len()).step_by(self.chunk) {
+                let end = (start + self.chunk).min(prefixes.len());
+                workspace.left.clear();
+                workspace.right.clear();
+                workspace.left.resize(end - start, Some(target));
+                workspace.right.extend(
+                    prefix_sums[start..end]
+                        .iter()
+                        .map(|&sum| sum.map(|point| self.curve.neg_inner(point))),
+                );
+                self.curve.batch_add_inner(
+                    &mut workspace.left,
+                    &workspace.right,
+                    &mut workspace.batch,
+                );
+                let candidates = u64::try_from(end - start)
+                    .map_err(|_| Error::ResourceLimit("fixed-prefix batch size"))?;
+                stats.residual_batches += 1;
+                stats.residual_group_additions += candidates;
+                stats.residual_candidates += candidates;
+                workspace.stats.generated_candidates += candidates;
+                stats.bitmap_positive_candidates += workspace
+                    .left
+                    .iter()
+                    .filter(|&&candidate| self.bitmap_may_contain(candidate))
+                    .count() as u64;
+
+                for offset in 0..end - start {
+                    let residual = workspace.left[offset];
+                    if !self.bitmap_may_contain(residual) {
+                        continue;
+                    }
+                    stats.exact_index_lookups += 1;
+                    workspace.stats.lookups += 1;
+                    let Some((entry, negative)) = self.find(residual) else {
+                        continue;
+                    };
+                    let prefix = prefixes[start + offset];
+                    for pair in self.entries[entry].witnesses() {
+                        stats.suffix_witnesses_considered += 1;
+                        let suffix = flip(*pair, negative);
+                        let mut terms = [SignedTerm::default(); 4];
+                        let prefix_len = prefix.terms().len();
+                        terms[..prefix_len].copy_from_slice(prefix.terms());
+                        terms[prefix_len..prefix_len + 2].copy_from_slice(&suffix);
+                        let before = workspace.stats.group_replays;
+                        let relation =
+                            self.accepted(target, &terms[..prefix_len + 2], workspace)?;
+                        stats.full_group_replays += workspace.stats.group_replays - before;
+                        if let Some(relation) = relation {
+                            results[target_index] = Some(relation);
+                            stats.hits += 1;
+                            break 'prefix_chunks;
+                        }
+                    }
+                }
+            }
+        }
+        Ok((results, stats))
     }
     /// Probe only bitmap-positive candidate slots emitted by a batch screen.
     /// A zero flag can suppress a relation, so callers must validate the
