@@ -103,7 +103,7 @@ Two consequences for the design, both different from RSA:
 - **Standard curves leave little room for scalar bias.** For P-256, secp256k1, P-384 and P-521,
   2^W − n < 2^−30·n, so even naive modular reduction is invisible at any practical sample size; a
   uniform-looking scalar distribution is the expected outcome for a correct implementation, and the
-  tool's job is as much to confirm that (with controls that prove it would see a bias) as to find
+  tool's job is as much to confirm that (with controls that show it would see a bias) as to find
   differences. Clamped curves (X25519) and nonces are where real structure appears.
 - **The private-key analogue is the nonce, not the scalar.** RSABias needs p and q; eccbias needs d
   to recover nonces, which is where ECDSA implementations differ most and where the known attacks
