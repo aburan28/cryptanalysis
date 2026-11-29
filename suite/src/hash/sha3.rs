@@ -12,7 +12,7 @@
 //!   ι — XOR the (0,0) lane with a round constant to break symmetry.
 
 /// Round constants (ι step), derived from an LFSR over GF(2).
-const RC: [u64; 24] = [
+pub(crate) const RC: [u64; 24] = [
     0x0000000000000001,
     0x0000000000008082,
     0x800000000000808a,
@@ -40,7 +40,7 @@ const RC: [u64; 24] = [
 ];
 
 /// Lane rotation offsets for the ρ step (indexed by [x][y] with x,y in 0..5).
-const RHO_OFFSETS: [[u32; 5]; 5] = [
+pub(crate) const RHO_OFFSETS: [[u32; 5]; 5] = [
     [0, 36, 3, 41, 18],
     [1, 44, 10, 45, 2],
     [62, 6, 43, 15, 61],

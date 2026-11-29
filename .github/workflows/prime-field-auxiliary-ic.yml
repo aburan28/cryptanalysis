@@ -40,6 +40,9 @@ jobs:
           printf 'RUSTUP_TOOLCHAIN=%s\n' "$AUXILIARY_IC_TOOLCHAIN" >> "$GITHUB_ENV"
       - name: Check complete IC pipeline and scalar/SIMD parity
         run: cargo test --release
+      - name: Check opt-in paired-x collector and odd chunks
+        if: matrix.rust == 'stable'
+        run: M31_PAIRED_FILTER=1 CARGO_TARGET_DIR="$RUNNER_TEMP/auxiliary-ic-paired" cargo test --release
       - name: Formatting and lints
         if: matrix.rust == 'stable'
         run: |

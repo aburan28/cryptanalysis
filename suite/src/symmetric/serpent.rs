@@ -64,12 +64,12 @@ use subtle::{ConditionallySelectable, ConstantTimeEq};
 
 /// Golden-ratio fractional constant `(√5 − 1)/2 · 2^32`, used in the prekey
 /// recurrence as a "nothing-up-my-sleeve" mixing value.
-const PHI: u32 = 0x9e37_79b9;
+pub(crate) const PHI: u32 = 0x9e37_79b9;
 
 /// The eight Serpent 4-bit S-boxes (S0..S7), as nibble-permutation tables.
 /// Values are taken verbatim from Anderson–Biham–Shamir 1998, Appendix A.
 #[rustfmt::skip]
-const SBOX: [[u8; 16]; 8] = [
+pub(crate) const SBOX: [[u8; 16]; 8] = [
     [ 3,  8, 15,  1, 10,  6,  5, 11, 14, 13,  4,  2,  7,  0,  9, 12], // S0
     [15, 12,  2,  7,  9,  0,  5, 10,  1, 11, 14,  8,  6, 13,  3,  4], // S1
     [ 8,  6,  7,  9,  3, 12, 10, 15, 13,  1, 14,  4,  0, 11,  5,  2], // S2
@@ -193,12 +193,12 @@ fn apply_perm(perm: &[u8; 128], words: &[u32; 4]) -> [u32; 4] {
 }
 
 #[inline]
-fn ip(block: &[u8; 16]) -> [u32; 4] {
+pub(crate) fn ip(block: &[u8; 16]) -> [u32; 4] {
     apply_perm(&IP, &block_to_words(block))
 }
 
 #[inline]
-fn fp(words: [u32; 4]) -> [u8; 16] {
+pub(crate) fn fp(words: [u32; 4]) -> [u8; 16] {
     words_to_block(&apply_perm(&FP, &words))
 }
 
@@ -221,7 +221,7 @@ fn apply_sbox_bitslice(table: &[u8; 16], state: &mut [u32; 4]) {
 }
 
 #[inline]
-fn sbox(round: usize, state: &mut [u32; 4]) {
+pub(crate) fn sbox(round: usize, state: &mut [u32; 4]) {
     apply_sbox_bitslice(&SBOX[round % 8], state);
 }
 
@@ -235,7 +235,7 @@ fn sbox_inv(round: usize, state: &mut [u32; 4]) {
 // Verbatim from Anderson–Biham–Shamir §3 — the bit-rotation and shift
 // constants are the published values; no operand-dependent branching.
 
-fn lt(state: &mut [u32; 4]) {
+pub(crate) fn lt(state: &mut [u32; 4]) {
     state[0] = state[0].rotate_left(13);
     state[2] = state[2].rotate_left(3);
     state[1] ^= state[0] ^ state[2];
@@ -270,7 +270,7 @@ fn lt_inv(state: &mut [u32; 4]) {
 /// `RsaPrivateKey` policy elsewhere in the crate.
 #[derive(Clone)]
 pub struct SerpentKey {
-    round_keys: [[u32; 4]; 33],
+    pub(crate) round_keys: [[u32; 4]; 33],
 }
 
 impl Drop for SerpentKey {
@@ -343,7 +343,7 @@ impl SerpentKey {
 // ── Block encryption / decryption ────────────────────────────────────────────
 
 #[inline(always)]
-fn xor_round_key(state: &mut [u32; 4], rk: &[u32; 4]) {
+pub(crate) fn xor_round_key(state: &mut [u32; 4], rk: &[u32; 4]) {
     state[0] ^= rk[0];
     state[1] ^= rk[1];
     state[2] ^= rk[2];

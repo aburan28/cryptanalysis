@@ -49,6 +49,8 @@ pub enum TechniqueId {
     MilpTrails,
     /// `trails::sat`: trail bounds through a SAT model.
     SatTrails,
+    /// `trails::weighted`: best trail probability (weight-carrying SAT).
+    BestTrailProbability,
     /// `integral::division_property`.
     DivisionProperty,
     /// `impossible`: impossible-differential (miss-in-the-middle) search.
@@ -77,12 +79,13 @@ pub enum TechniqueId {
 
 impl TechniqueId {
     /// Every identifier, in declaration order.
-    pub const ALL: [TechniqueId; 17] = [
+    pub const ALL: [TechniqueId; 18] = [
         TechniqueId::SboxAnalysis,
         TechniqueId::DifferentialTrails,
         TechniqueId::LinearTrails,
         TechniqueId::MilpTrails,
         TechniqueId::SatTrails,
+        TechniqueId::BestTrailProbability,
         TechniqueId::DivisionProperty,
         TechniqueId::ImpossibleDifferential,
         TechniqueId::ZeroCorrelation,
@@ -105,6 +108,7 @@ impl TechniqueId {
             TechniqueId::LinearTrails => "linear_trails",
             TechniqueId::MilpTrails => "milp_trails",
             TechniqueId::SatTrails => "sat_trails",
+            TechniqueId::BestTrailProbability => "best_trail_probability",
             TechniqueId::DivisionProperty => "division_property",
             TechniqueId::ImpossibleDifferential => "impossible_differential",
             TechniqueId::ZeroCorrelation => "zero_correlation",
@@ -206,7 +210,12 @@ pub fn applicable_techniques(p: &Primitive) -> Vec<TechniqueId> {
     }
     if small_sboxes {
         if panel::trail_model_ok(p, Direction::Differential) {
-            out.extend([DifferentialTrails, MilpTrails, SatTrails]);
+            out.extend([
+                DifferentialTrails,
+                MilpTrails,
+                SatTrails,
+                BestTrailProbability,
+            ]);
         }
         if panel::trail_model_ok(p, Direction::Linear) {
             out.push(LinearTrails);
