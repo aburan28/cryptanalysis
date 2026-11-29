@@ -111,7 +111,9 @@ public class EccbiasGen {
         if (mode.equals("version")) {
             System.out.println(System.getProperty("java.version"));
             try { Object p = Class.forName("org.bouncycastle.jce.provider.BouncyCastleProvider").getConstructor().newInstance();
-                  System.out.println(((java.security.Provider) p).getVersionStr()); } catch (Throwable t) { System.out.println("none"); }
+                  // the provider's version is a double (1.80 prints as "1.8"); prefer the jar manifest's version
+                  String v = p.getClass().getPackage().getImplementationVersion();
+                  System.out.println(v != null ? v : ((java.security.Provider) p).getVersionStr()); } catch (Throwable t) { System.out.println("none"); }
             return;
         }
         if (mode.equals("sunec")) sunec(curve, count, msgs); else bc(curve, count, msgs);
