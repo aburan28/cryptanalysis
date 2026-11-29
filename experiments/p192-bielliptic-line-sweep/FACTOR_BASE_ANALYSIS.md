@@ -64,3 +64,25 @@ gets its advantage from elliptic curves over proper extension
 fields and transfer to a genus-three Jacobian over a *smaller*
 ground field. P-192 is already over a prime field, so this
 particular descent in field size is unavailable.
+
+## Geometric closure control over F103
+
+The paired `toy_quartic_factor_base_graph.py` enumerates lines on
+`v^4=x^3-3x+15` over F103 and verifies their projected sums on the
+prime-order (113) elliptic quotient. With the first 12 liftable x values
+as the fixed base, 56 unique projected rows include one directly closed
+row and seven one-residual rows. Exact residual elimination has rank 42
+and nullity 14; the 14 recombined closed rows have rank 11, satisfying
+the 12-column base rank gate. With a base of 20 projected points, the
+residual nullity is 87 and closed rank is 19. The full relation matrix
+has rank 55 on all 56 signed elliptic representatives, and the log of
+`(102,29)` is 20 relative to anchor `(0,18)`. Every recovered log is
+checked by scalar multiplication. An independent incidence-graph rank
+formula agrees with exact modular elimination for all eight fixed base
+sizes. [pcc:unverified]
+
+This positive control shows the recombination and solve gates can open
+when the residual pool is small and rows overlap. It does not change the
+P-192 panel's zero residual nullity. Its deterministic JSONL and source
+are generated and stored by the dedicated GitHub Actions artifact
+workflow described in [PROTOCOL.md](PROTOCOL.md).

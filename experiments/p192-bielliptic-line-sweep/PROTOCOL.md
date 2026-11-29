@@ -85,3 +85,29 @@ Wall time and peak RSS are local resource observations, not performance
 comparisons. The P-192 arithmetic checks and rank are producer-side
 evidence; no separately implemented checker or signed PCC verdict is
 claimed. [pcc:unverified]
+
+## F103 geometric positive control and GitHub artifact
+
+The separate toy control `toy_quartic_factor_base_graph.py` uses
+`C: v^4=x^3-3x+15` and `E: y^2=x^3-3x+15` over F103, with
+`#E(F103)=113` prime and a nonsingular cubic. It enumerates every
+quartic and elliptic point, then takes the first B liftable x values
+for B in `8,12,16,20,24,28,36,44` as the fixed projected base.
+All nonvertical lines through two base lifts are enumerated; accepted
+lines have four distinct rational intersections. Elliptic point
+addition checks every projected row before deduplication. Exact
+mod-113 residual elimination, independent unsigned-incidence graph
+rank, closed-row rank and a fully anchored logarithm solve are
+checked at each B. At B=12 the acceptance control is 14 nonzero
+recombinations of closed rank 11; at B=20 it is closed rank 19,
+full rank 55 on 56 signed points, and target `(102,29)` has log 20
+against anchor `(0,18)`. Every recovered point is checked by scalar
+multiplication. This is a small-field positive control and does not
+change the P-192 candidate schedule or its zero-closure result.
+[pcc:unverified]
+
+The paired `p192-quartic-factor-base-artifact.yml` workflow regenerates
+the JSONL, verifies the source and output SHA-256 values, and stores
+both plus `SHA256SUMS` as a GitHub Actions artifact. Its retention
+request is 90 days; record the actual artifact ID, run URL, expiration,
+and downloaded hashes in the report. The workflow does not use S3.
