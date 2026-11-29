@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="17" font-weight="bold">RSA classical leads 2–4 — lanes, gates, order (preregistered 2026-11-29; nothing run)</text>
+
+  <!-- Lane 3 -->
+  <rect x="30" y="60" width="270" height="300" rx="8" fill="#eef5ff" stroke="#3b6fb6" stroke-width="2"/>
+  <text x="165" y="85" text-anchor="middle" font-weight="bold">① COPRSA — Coppersmith at scale</text>
+  <text x="45" y="110">gap: lattice.rs ≤30 dim, ≤256-bit entries</text>
+  <text x="45" y="128">rsa_attacks.rs: no small-root attack</text>
+  <rect x="45" y="145" width="240" height="46" rx="5" fill="#ffffff" stroke="#3b6fb6"/>
+  <text x="165" y="163" text-anchor="middle">first test: RSA-155 partial-p, m=3..5</text>
+  <text x="165" y="181" text-anchor="middle">k = 272 → 248 bits, 3 arms, 8 seeds</text>
+  <text x="45" y="215">H1 old LLL fails / new finishes</text>
+  <text x="45" y="233">H2 reach edge at 256 ± ε bits</text>
+  <text x="45" y="251">H3 wall vs fplll (distance remaining)</text>
+  <text x="45" y="285" fill="#1a5e20">controls: k below bound (neg), HP-LLL</text>
+  <text x="45" y="303" fill="#1a5e20">at 512-bit (pos), fplll×2 (A/A)</text>
+  <text x="45" y="340" font-weight="bold">success: bench.record, p·q = N replay</text>
+
+  <!-- Lane 4 -->
+  <rect x="315" y="60" width="270" height="300" rx="8" fill="#f3fff0" stroke="#4a8f3a" stroke-width="2"/>
+  <text x="450" y="85" text-anchor="middle" font-weight="bold">② RSAORC — oracle harness</text>
+  <text x="330" y="110">prior: 2026-11-21 audit found JWE oracles</text>
+  <text x="330" y="128">by hand (josekit N-2, python-jose N-3)</text>
+  <rect x="330" y="145" width="240" height="46" rx="5" fill="#ffffff" stroke="#4a8f3a"/>
+  <text x="450" y="163" text-anchor="middle">first test: Marvin detector, loopback</text>
+  <text x="450" y="181" text-anchor="middle">leaky / rustls / A/A twin, 10⁵ per class</text>
+  <text x="330" y="215">H1 leaky server: ≤1.5× Bardou queries</text>
+  <text x="330" y="233">H2 rustls, Go: no class at n = 10⁵</text>
+  <text x="330" y="251">H3 resolution Δ at n (instrument)</text>
+  <text x="330" y="285" fill="#1a5e20">scope: lab servers, test keys only;</text>
+  <text x="330" y="303" fill="#1a5e20">findings disclosed before written</text>
+  <text x="330" y="340" font-weight="bold">success: Δ, A/A false-positive rate</text>
+
+  <!-- Lane 2 -->
+  <rect x="600" y="60" width="270" height="300" rx="8" fill="#fff4ee" stroke="#b65a2a" stroke-width="2"/>
+  <text x="735" y="85" text-anchor="middle" font-weight="bold">③ FACTEXP — exponent-claim screen</text>
+  <text x="615" y="110">standing red-team screen; no run</text>
+  <text x="615" y="128">until a sub-L(1/3) claim appears</text>
+  <rect x="615" y="145" width="240" height="46" rx="5" fill="#ffffff" stroke="#b65a2a"/>
+  <text x="735" y="163" text-anchor="middle">S1 named step  S2 hidden-exponential</text>
+  <text x="735" y="181" text-anchor="middle">S3 slope fit vs crax qs  S4 sealed bound</text>
+  <text x="615" y="215">P1: nothing passes in 24 months (&lt;5 %)</text>
+  <text x="615" y="233">calibration: Schnorr 2021, Yan 2022,</text>
+  <text x="615" y="251">“classical Regev” — all must fail S1–S2</text>
+  <text x="615" y="285" fill="#1a5e20">budget cap 1 CPU-day; RSA-100…129</text>
+  <text x="615" y="303" fill="#1a5e20">+ seeded 60–120-bit semiprimes</text>
+  <text x="615" y="340" font-weight="bold">pass ⇒ red-team-breakthrough</text>
+
+  <text x="450" y="385" text-anchor="middle" fill="#555">Quantum lane (Regev / RV / CFS / Gidney) ranked first overall but out of the lab's reach; not a card.</text>
+  <text x="450" y="405" text-anchor="middle" fill="#555">research-kb unreachable this session — prior art by local grep over crypto, cryptanalysis, workspace.</text>
+</svg>
