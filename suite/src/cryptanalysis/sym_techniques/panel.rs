@@ -48,7 +48,7 @@ use crate::cryptanalysis::sym_techniques::hash::semi_free_start::{
     best_placement, sfs_by_local_collision, verify as verify_sfs,
 };
 use crate::cryptanalysis::sym_techniques::integral::division_property::{
-    longest_integral_distinguisher, IntegralError,
+    longest_integral_distinguisher_until, IntegralError,
 };
 use crate::cryptanalysis::sym_techniques::trails::{
     self, Direction, Engine, SearchOptions, TrailError,
@@ -532,10 +532,19 @@ impl Technique for BestTrailProbabilityTechnique {
                             break;
                         }
                         Ok(o) if o.finished => {
+                            let lower_bound = o.lower_bound_real();
                             let b = o.best.expect("finished search has a trail");
+                            // Optimal only for exact encodings. Otherwise the
+                            // weight is the re-scored optimum of the ROUNDED
+                            // problem: a valid trail (upper bound), unproven
+                            // optimal.
+                            let exact = b.exact_scaling;
                             rows.push(json!({
                                 "rounds": rounds,
                                 "weight": b.trail.weight,
+                                "optimal": exact && o.finished,
+                                "weight_is_upper_bound": !exact,
+                                "weight_lower_bound": lower_bound,
                                 "scaled_weight": b.scaled_weight,
                                 "scale": b.scale,
                                 "exact_scaling": b.exact_scaling,
@@ -547,8 +556,9 @@ impl Technique for BestTrailProbabilityTechnique {
                             status = "budget_exhausted";
                             rows.push(json!({
                                 "rounds": rounds,
-                                "weight_lower_bound": f64::from(o.lower_bound_scaled)
-                                    / f64::from(o.scale),
+                                "weight_lower_bound": o.lower_bound_real(),
+                                "optimal": false,
+                                "exact_scaling": o.exact,
                                 "best_found_weight": o.best.as_ref().map(|b| b.trail.weight),
                                 "conflicts": o.stats.conflicts,
                             }));
@@ -590,8 +600,16 @@ impl Technique for BestTrailProbabilityTechnique {
 /// any small budget and are skipped and flagged).
 pub const DIVISION_CONFLICTS: u64 = 1_000;
 
-/// `integral::division_property::longest_integral_distinguisher` over all
-/// rounds, with [`DIVISION_CONFLICTS`] conflicts per bit-level query.
+/// Wall-clock limit of the bit-level search of [`DivisionPropertyTechnique`]
+/// (checked between queries; the cell reports a budget note when it is hit).
+pub const DIVISION_WALL: std::time::Duration = std::time::Duration::from_secs(10);
+
+/// `integral::division_property::longest_integral_distinguisher_until` over all
+/// rounds, with [`DIVISION_CONFLICTS`] conflicts per bit-level query. ARX
+/// primitives are covered through the carry-recurrence model of modular
+/// addition (and feed-forward); the exact three-subset variant is
+/// `integral::three_subset` and is not part of the panel (its trail
+/// enumeration has no bounded cost).
 pub struct DivisionPropertyTechnique;
 
 impl Technique for DivisionPropertyTechnique {
@@ -607,7 +625,13 @@ impl Technique for DivisionPropertyTechnique {
             if budget.wall_expired() {
                 return exhausted(id, p, "wall clock expired before start");
             }
-            match longest_integral_distinguisher(p, p.num_rounds(), DIVISION_CONFLICTS) {
+            let deadline = std::time::Instant::now() + DIVISION_WALL;
+            match longest_integral_distinguisher_until(
+                p,
+                p.num_rounds(),
+                DIVISION_CONFLICTS,
+                Some(deadline),
+            ) {
                 Err(IntegralError::Unsupported(s)) => unsupported(id, p, s),
                 Err(IntegralError::BudgetExceeded) => exhausted(id, p, "conflict budget"),
                 Ok(s) => {

@@ -50,41 +50,46 @@ pub(crate) const RHO_OFFSETS: [[u32; 5]; 5] = [
 
 /// Apply `Keccak-p[1600,24]` permutation in-place on a 25-lane (200-byte) state.
 pub fn keccak_f(state: &mut [u64; 25]) {
-    for rc in &RC {
-        // θ: XOR with column parities
-        let mut c = [0u64; 5];
-        for x in 0..5 {
-            c[x] = state[x] ^ state[x + 5] ^ state[x + 10] ^ state[x + 15] ^ state[x + 20];
-        }
-        let mut d = [0u64; 5];
-        for x in 0..5 {
-            d[x] = c[(x + 4) % 5] ^ c[(x + 1) % 5].rotate_left(1);
-        }
-        for i in 0..25 {
-            state[i] ^= d[i % 5];
-        }
-
-        // ρ and π combined: rotate then permute
-        let mut b = [0u64; 25];
-        for x in 0..5usize {
-            for y in 0..5usize {
-                let src = x + 5 * y;
-                let dst = y + 5 * ((2 * x + 3 * y) % 5);
-                b[dst] = state[src].rotate_left(RHO_OFFSETS[x][y]);
-            }
-        }
-
-        // χ: non-linear row mixing
-        for x in 0..5usize {
-            for y in 0..5usize {
-                state[x + 5 * y] =
-                    b[x + 5 * y] ^ ((!b[(x + 1) % 5 + 5 * y]) & b[(x + 2) % 5 + 5 * y]);
-            }
-        }
-
-        // ι: add round constant to lane (0,0)
-        state[0] ^= rc;
+    for &rc in &RC {
+        keccak_round(state, rc);
     }
+}
+
+/// One Keccak-f\[1600\] round (θ, ρ, π, χ, then ι with round constant `rc`)
+/// in place. [`keccak_f`] is 24 of these with the constants `RC[0..24]`.
+pub fn keccak_round(state: &mut [u64; 25], rc: u64) {
+    // θ: XOR with column parities
+    let mut c = [0u64; 5];
+    for x in 0..5 {
+        c[x] = state[x] ^ state[x + 5] ^ state[x + 10] ^ state[x + 15] ^ state[x + 20];
+    }
+    let mut d = [0u64; 5];
+    for x in 0..5 {
+        d[x] = c[(x + 4) % 5] ^ c[(x + 1) % 5].rotate_left(1);
+    }
+    for i in 0..25 {
+        state[i] ^= d[i % 5];
+    }
+
+    // ρ and π combined: rotate then permute
+    let mut b = [0u64; 25];
+    for x in 0..5usize {
+        for y in 0..5usize {
+            let src = x + 5 * y;
+            let dst = y + 5 * ((2 * x + 3 * y) % 5);
+            b[dst] = state[src].rotate_left(RHO_OFFSETS[x][y]);
+        }
+    }
+
+    // χ: non-linear row mixing
+    for x in 0..5usize {
+        for y in 0..5usize {
+            state[x + 5 * y] = b[x + 5 * y] ^ ((!b[(x + 1) % 5 + 5 * y]) & b[(x + 2) % 5 + 5 * y]);
+        }
+    }
+
+    // ι: add round constant to lane (0,0)
+    state[0] ^= rc;
 }
 
 /// Generic Keccak sponge. `rate` is in bytes; `capacity = 200 - rate`.

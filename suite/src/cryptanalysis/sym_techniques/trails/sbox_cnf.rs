@@ -26,8 +26,10 @@
 //! weights; [`SboxCnf::max_rounding_error`] is the largest `|w_q/scale - w|`,
 //! and callers re-evaluate returned trails with the exact weights. A linear
 //! S-box weight is irrational as soon as `|LAT|` is not a power of two (for
-//! example `log2(8/6)` for the 4-bit AES S-box), so linear encodings are
-//! rounded unless every entry is a power of two.
+//! example `|LAT| = 6` out of 16, giving `log2(8/6)`), so linear encodings are
+//! rounded unless every entry is a power of two. (The 4-bit AES-SR S-box is
+//! not such a case: its `|LAT|` values are all 2 or 4, so it is exact at
+//! `scale = 1`.)
 //!
 //! # Clauses
 //!
@@ -370,6 +372,18 @@ impl SboxCnf {
     /// none).
     pub fn min_class(&self) -> Option<u32> {
         self.classes.first().copied()
+    }
+
+    /// Smallest scaled weight (possibly 0, if a weight rounds to 0) of any
+    /// feasible transition with a nonzero input (`None` if there is none).
+    pub fn min_active_weight(&self) -> Option<u32> {
+        let mask = (1usize << self.width) - 1;
+        self.weight
+            .iter()
+            .enumerate()
+            .filter(|&(p, &w)| p & mask != 0 && w != INFEASIBLE)
+            .map(|(_, &w)| w)
+            .min()
     }
 
     /// Number of clauses of one S-box instance: support, class cubes and the
