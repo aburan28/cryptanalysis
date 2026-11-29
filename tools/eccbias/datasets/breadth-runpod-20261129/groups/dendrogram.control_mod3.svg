@@ -1,0 +1,1882 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="4492.8pt" viewBox="0 0 720 4492.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T10:07:25.147198</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 4492.8 
+L 720 4492.8 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 10.8 4446.800781 
+L 454.311875 4446.800781 
+L 454.311875 28.425 
+L 10.8 28.425 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m4c36caefc4" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m4c36caefc4" x="454.311875" y="4446.800781" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="454.311875" y="4463.488281" transform="rotate(-0 454.311875 4463.488281)">0.00</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m4c36caefc4" x="374.186324" y="4446.800781" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="374.186324" y="4463.488281" transform="rotate(-0 374.186324 4463.488281)">0.01</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m4c36caefc4" x="294.060773" y="4446.800781" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="294.060773" y="4463.488281" transform="rotate(-0 294.060773 4463.488281)">0.02</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m4c36caefc4" x="213.935223" y="4446.800781" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="213.935223" y="4463.488281" transform="rotate(-0 213.935223 4463.488281)">0.03</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m4c36caefc4" x="133.809672" y="4446.800781" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="133.809672" y="4463.488281" transform="rotate(-0 133.809672 4463.488281)">0.04</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m4c36caefc4" x="53.684121" y="4446.800781" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="53.684121" y="4463.488281" transform="rotate(-0 53.684121 4463.488281)">0.05</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="232.555937" y="4479.587891" transform="rotate(-0 232.555937 4479.587891)">distance between sources (sum over features of L1 of marginals, 2 x TVD each)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="text_8">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4436.526174" transform="rotate(-0 461.311875 4436.526174)">Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg X25519</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="text_9">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4411.13321" transform="rotate(-0 461.311875 4411.13321)">Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg X25519</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="text_10">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4385.740246" transform="rotate(-0 461.311875 4385.740246)">Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg X25519</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="text_11">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4360.347281" transform="rotate(-0 461.311875 4360.347281)">Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg X25519</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="text_12">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4334.954317" transform="rotate(-0 461.311875 4334.954317)">Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg P-256</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="text_13">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4309.561353" transform="rotate(-0 461.311875 4309.561353)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg X25519</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="text_14">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4284.168389" transform="rotate(-0 461.311875 4284.168389)">Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg P-256</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="text_15">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4258.775424" transform="rotate(-0 461.311875 4258.775424)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg P-256</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="text_16">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4233.38246" transform="rotate(-0 461.311875 4233.38246)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg X25519</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="text_17">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4207.989496" transform="rotate(-0 461.311875 4207.989496)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg X25519</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="text_18">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4182.596532" transform="rotate(-0 461.311875 4182.596532)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg P-256</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="text_19">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4157.203567" transform="rotate(-0 461.311875 4157.203567)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg P-256</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="text_20">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4131.810603" transform="rotate(-0 461.311875 4131.810603)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg X25519</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="text_21">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4106.417639" transform="rotate(-0 461.311875 4106.417639)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="text_22">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4081.024674" transform="rotate(-0 461.311875 4081.024674)">Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="text_23">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4055.63171" transform="rotate(-0 461.311875 4055.63171)">Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="text_24">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4030.238746" transform="rotate(-0 461.311875 4030.238746)">Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="text_25">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="4004.845782" transform="rotate(-0 461.311875 4004.845782)">Library Go 1.19.13 run1 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="text_26">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3979.452817" transform="rotate(-0 461.311875 3979.452817)">Library OpenSSL 1.1.1n run1 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="text_27">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3954.059853" transform="rotate(-0 461.311875 3954.059853)">Library OpenSSL 3.3.7 run1 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_21">
+     <g id="text_28">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3928.666889" transform="rotate(-0 461.311875 3928.666889)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="text_29">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3903.273925" transform="rotate(-0 461.311875 3903.273925)">Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_23">
+     <g id="text_30">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3877.88096" transform="rotate(-0 461.311875 3877.88096)">Library Go 1.17.13 run2 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="text_31">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3852.487996" transform="rotate(-0 461.311875 3852.487996)">Library python-ecdsa 0.19.2 run2 python-ecdsa-rfc6979 P-256</text>
+     </g>
+    </g>
+    <g id="ytick_25">
+     <g id="text_32">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3827.095032" transform="rotate(-0 461.311875 3827.095032)">Library Go 1.20.14 run1 go X25519</text>
+     </g>
+    </g>
+    <g id="ytick_26">
+     <g id="text_33">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3801.702068" transform="rotate(-0 461.311875 3801.702068)">Library Go 1.18.1 run1 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="text_34">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3776.309103" transform="rotate(-0 461.311875 3776.309103)">Library Go 1.23.9 run2 go X25519</text>
+     </g>
+    </g>
+    <g id="ytick_28">
+     <g id="text_35">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3750.916139" transform="rotate(-0 461.311875 3750.916139)">Library OpenSSL 1.1.1w run2 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_29">
+     <g id="text_36">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3725.523175" transform="rotate(-0 461.311875 3725.523175)">Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_30">
+     <g id="text_37">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3700.130211" transform="rotate(-0 461.311875 3700.130211)">Library OpenSSL 1.1.1w run2 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_31">
+     <g id="text_38">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3674.737246" transform="rotate(-0 461.311875 3674.737246)">Library python-ecdsa 0.16.1 run1 python-ecdsa P-256</text>
+     </g>
+    </g>
+    <g id="ytick_32">
+     <g id="text_39">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3649.344282" transform="rotate(-0 461.311875 3649.344282)">Library OpenSSL 1.1.1w run2 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_33">
+     <g id="text_40">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3623.951318" transform="rotate(-0 461.311875 3623.951318)">Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography X25519</text>
+     </g>
+    </g>
+    <g id="ytick_34">
+     <g id="text_41">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3598.558354" transform="rotate(-0 461.311875 3598.558354)">Library OpenSSL 1.1.1w run1 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_35">
+     <g id="text_42">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3573.165389" transform="rotate(-0 461.311875 3573.165389)">Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_36">
+     <g id="text_43">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3547.772425" transform="rotate(-0 461.311875 3547.772425)">Library OpenSSL 3.0.22 run3 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_37">
+     <g id="text_44">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3522.379461" transform="rotate(-0 461.311875 3522.379461)">Library OpenSSL 3.0.22 run1 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_38">
+     <g id="text_45">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3496.986496" transform="rotate(-0 461.311875 3496.986496)">Library OpenSSL 3.0.2 run1 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_39">
+     <g id="text_46">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3471.593532" transform="rotate(-0 461.311875 3471.593532)">Library Go 1.19.13 run2 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_40">
+     <g id="text_47">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3446.200568" transform="rotate(-0 461.311875 3446.200568)">Library OpenSSL 1.0.2u run1 openssl-ecparam P-256</text>
+     </g>
+    </g>
+    <g id="ytick_41">
+     <g id="text_48">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3420.807604" transform="rotate(-0 461.311875 3420.807604)">Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_42">
+     <g id="text_49">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3395.414639" transform="rotate(-0 461.311875 3395.414639)">Library Go 1.20.14 run2 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_43">
+     <g id="text_50">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3370.021675" transform="rotate(-0 461.311875 3370.021675)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_44">
+     <g id="text_51">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3344.628711" transform="rotate(-0 461.311875 3344.628711)">Library Go 1.23.9 run1 go X25519</text>
+     </g>
+    </g>
+    <g id="ytick_45">
+     <g id="text_52">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3319.235747" transform="rotate(-0 461.311875 3319.235747)">Library OpenSSL 1.1.1n run1 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_46">
+     <g id="text_53">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3293.842782" transform="rotate(-0 461.311875 3293.842782)">Library OpenSSL 1.1.1n run1 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_47">
+     <g id="text_54">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3268.449818" transform="rotate(-0 461.311875 3268.449818)">Library OpenSSL 3.0.2 run1 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_48">
+     <g id="text_55">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3243.056854" transform="rotate(-0 461.311875 3243.056854)">Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256</text>
+     </g>
+    </g>
+    <g id="ytick_49">
+     <g id="text_56">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3217.66389" transform="rotate(-0 461.311875 3217.66389)">Library Go 1.18.1 run2 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_50">
+     <g id="text_57">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3192.270925" transform="rotate(-0 461.311875 3192.270925)">Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_51">
+     <g id="text_58">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3166.877961" transform="rotate(-0 461.311875 3166.877961)">Library OpenSSL 3.0.2 run2 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_52">
+     <g id="text_59">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3141.484997" transform="rotate(-0 461.311875 3141.484997)">Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256</text>
+     </g>
+    </g>
+    <g id="ytick_53">
+     <g id="text_60">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3116.092033" transform="rotate(-0 461.311875 3116.092033)">Library Go 1.18.1 run2 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_54">
+     <g id="text_61">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3090.699068" transform="rotate(-0 461.311875 3090.699068)">Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519</text>
+     </g>
+    </g>
+    <g id="ytick_55">
+     <g id="text_62">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3065.306104" transform="rotate(-0 461.311875 3065.306104)">Library OpenSSL 3.0.2 run2 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_56">
+     <g id="text_63">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3039.91314" transform="rotate(-0 461.311875 3039.91314)">Library Go 1.18.1 run1 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_57">
+     <g id="text_64">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="3014.520176" transform="rotate(-0 461.311875 3014.520176)">Library Go 1.18.1 run2 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_58">
+     <g id="text_65">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2989.127211" transform="rotate(-0 461.311875 2989.127211)">Library Go 1.23.9 run1 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_59">
+     <g id="text_66">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2963.734247" transform="rotate(-0 461.311875 2963.734247)">Library Go 1.19.13 run2 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_60">
+     <g id="text_67">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2938.341283" transform="rotate(-0 461.311875 2938.341283)">Library python-ecdsa 0.16.1 run2 python-ecdsa P-256</text>
+     </g>
+    </g>
+    <g id="ytick_61">
+     <g id="text_68">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2912.948319" transform="rotate(-0 461.311875 2912.948319)">Library Go 1.20.14 run1 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_62">
+     <g id="text_69">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2887.555354" transform="rotate(-0 461.311875 2887.555354)">Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography X25519</text>
+     </g>
+    </g>
+    <g id="ytick_63">
+     <g id="text_70">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2862.16239" transform="rotate(-0 461.311875 2862.16239)">Library OpenSSL 1.1.1n run2 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_64">
+     <g id="text_71">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2836.769426" transform="rotate(-0 461.311875 2836.769426)">Library OpenSSL 1.1.1w run1 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_65">
+     <g id="text_72">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2811.376461" transform="rotate(-0 461.311875 2811.376461)">Library OpenSSL 1.1.1n run2 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_66">
+     <g id="text_73">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2785.983497" transform="rotate(-0 461.311875 2785.983497)">Library Go 1.15.15 run1 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_67">
+     <g id="text_74">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2760.590533" transform="rotate(-0 461.311875 2760.590533)">Library Go 1.23.9 run2 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_68">
+     <g id="text_75">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2735.197569" transform="rotate(-0 461.311875 2735.197569)">Library libsecp256k1 (coincurve) 21.0.0 run2 coincurve secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_69">
+     <g id="text_76">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2709.804604" transform="rotate(-0 461.311875 2709.804604)">Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_70">
+     <g id="text_77">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2684.41164" transform="rotate(-0 461.311875 2684.41164)">Synthetic synthetic uniform+k_uniform seed1 synthetic P-256</text>
+     </g>
+    </g>
+    <g id="ytick_71">
+     <g id="text_78">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2659.018676" transform="rotate(-0 461.311875 2659.018676)">Library OpenSSL 3.3.7 run1 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_72">
+     <g id="text_79">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2633.625712" transform="rotate(-0 461.311875 2633.625712)">Library OpenSSL 3.0.22 run1 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_73">
+     <g id="text_80">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2608.232747" transform="rotate(-0 461.311875 2608.232747)">Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_74">
+     <g id="text_81">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2582.839783" transform="rotate(-0 461.311875 2582.839783)">Library Go 1.20.14 run2 go X25519</text>
+     </g>
+    </g>
+    <g id="ytick_75">
+     <g id="text_82">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2557.446819" transform="rotate(-0 461.311875 2557.446819)">Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_76">
+     <g id="text_83">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2532.053855" transform="rotate(-0 461.311875 2532.053855)">Library OpenSSL 3.3.7 run2 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_77">
+     <g id="text_84">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2506.66089" transform="rotate(-0 461.311875 2506.66089)">Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_78">
+     <g id="text_85">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2481.267926" transform="rotate(-0 461.311875 2481.267926)">Synthetic synthetic clamp+k_uniform seed1 synthetic P-256</text>
+     </g>
+    </g>
+    <g id="ytick_79">
+     <g id="text_86">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2455.874962" transform="rotate(-0 461.311875 2455.874962)">Library Go 1.17.13 run1 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_80">
+     <g id="text_87">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2430.481998" transform="rotate(-0 461.311875 2430.481998)">Library OpenSSL 3.0.22 run2 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_81">
+     <g id="text_88">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2405.089033" transform="rotate(-0 461.311875 2405.089033)">Library OpenSSL 3.0.2 run2 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_82">
+     <g id="text_89">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2379.696069" transform="rotate(-0 461.311875 2379.696069)">Library OpenSSL 1.1.1n run2 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_83">
+     <g id="text_90">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2354.303105" transform="rotate(-0 461.311875 2354.303105)">Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography P-256</text>
+     </g>
+    </g>
+    <g id="ytick_84">
+     <g id="text_91">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2328.910141" transform="rotate(-0 461.311875 2328.910141)">Library OpenSSL 3.0.22 run1 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_85">
+     <g id="text_92">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2303.517176" transform="rotate(-0 461.311875 2303.517176)">Library OpenSSL 3.0.2 run2 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_86">
+     <g id="text_93">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2278.124212" transform="rotate(-0 461.311875 2278.124212)">Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography X25519</text>
+     </g>
+    </g>
+    <g id="ytick_87">
+     <g id="text_94">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2252.731248" transform="rotate(-0 461.311875 2252.731248)">Library OpenSSL 1.0.2u run2 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_88">
+     <g id="text_95">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2227.338283" transform="rotate(-0 461.311875 2227.338283)">Library Go 1.18.1 run1 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_89">
+     <g id="text_96">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2201.945319" transform="rotate(-0 461.311875 2201.945319)">Library Go 1.23.9 run2 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_90">
+     <g id="text_97">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2176.552355" transform="rotate(-0 461.311875 2176.552355)">Library Go 1.19.13 run2 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_91">
+     <g id="text_98">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2151.159391" transform="rotate(-0 461.311875 2151.159391)">Library OpenSSL 3.0.2 run2 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_92">
+     <g id="text_99">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2125.766426" transform="rotate(-0 461.311875 2125.766426)">Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_93">
+     <g id="text_100">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2100.373462" transform="rotate(-0 461.311875 2100.373462)">Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography P-256</text>
+     </g>
+    </g>
+    <g id="ytick_94">
+     <g id="text_101">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2074.980498" transform="rotate(-0 461.311875 2074.980498)">Library python-ecdsa 0.19.2 run2 python-ecdsa P-256</text>
+     </g>
+    </g>
+    <g id="ytick_95">
+     <g id="text_102">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2049.587534" transform="rotate(-0 461.311875 2049.587534)">Synthetic synthetic uniform+k_uniform seed2 synthetic P-256</text>
+     </g>
+    </g>
+    <g id="ytick_96">
+     <g id="text_103">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="2024.194569" transform="rotate(-0 461.311875 2024.194569)">Library OpenSSL 3.3.7 run2 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_97">
+     <g id="text_104">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1998.801605" transform="rotate(-0 461.311875 1998.801605)">Library Go 1.19.13 run1 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_98">
+     <g id="text_105">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1973.408641" transform="rotate(-0 461.311875 1973.408641)">Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_99">
+     <g id="text_106">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1948.015677" transform="rotate(-0 461.311875 1948.015677)">Library OpenSSL 3.0.22 run2 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_100">
+     <g id="text_107">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1922.622712" transform="rotate(-0 461.311875 1922.622712)">Library OpenSSL 3.3.7 run1 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_101">
+     <g id="text_108">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1897.229748" transform="rotate(-0 461.311875 1897.229748)">Library Go 1.15.15 run2 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_102">
+     <g id="text_109">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1871.836784" transform="rotate(-0 461.311875 1871.836784)">Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg P-256</text>
+     </g>
+    </g>
+    <g id="ytick_103">
+     <g id="text_110">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1846.44382" transform="rotate(-0 461.311875 1846.44382)">Library Go 1.17.13 run1 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_104">
+     <g id="text_111">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1821.050855" transform="rotate(-0 461.311875 1821.050855)">Library OpenSSL 1.1.1n run2 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_105">
+     <g id="text_112">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1795.657891" transform="rotate(-0 461.311875 1795.657891)">Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_106">
+     <g id="text_113">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1770.264927" transform="rotate(-0 461.311875 1770.264927)">Library Go 1.15.15 run1 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_107">
+     <g id="text_114">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1744.871963" transform="rotate(-0 461.311875 1744.871963)">Library OpenSSL 3.0.22 run2 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_108">
+     <g id="text_115">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1719.478998" transform="rotate(-0 461.311875 1719.478998)">Library OpenSSL 1.1.1n run1 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_109">
+     <g id="text_116">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1694.086034" transform="rotate(-0 461.311875 1694.086034)">Library OpenSSL 1.1.1w run2 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_110">
+     <g id="text_117">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1668.69307" transform="rotate(-0 461.311875 1668.69307)">Library Go 1.19.8 run2 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_111">
+     <g id="text_118">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1643.300106" transform="rotate(-0 461.311875 1643.300106)">Library OpenSSL 1.0.2u run1 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_112">
+     <g id="text_119">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1617.907141" transform="rotate(-0 461.311875 1617.907141)">Library OpenSSL 3.0.22 run2 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_113">
+     <g id="text_120">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1592.514177" transform="rotate(-0 461.311875 1592.514177)">Library Go 1.17.13 run1 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_114">
+     <g id="text_121">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1567.121213" transform="rotate(-0 461.311875 1567.121213)">Library OpenSSL 1.1.1w run2 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_115">
+     <g id="text_122">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1541.728248" transform="rotate(-0 461.311875 1541.728248)">Library OpenSSL 3.0.22 run1 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_116">
+     <g id="text_123">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1516.335284" transform="rotate(-0 461.311875 1516.335284)">Library Go 1.17.13 run2 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_117">
+     <g id="text_124">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1490.94232" transform="rotate(-0 461.311875 1490.94232)">Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_118">
+     <g id="text_125">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1465.549356" transform="rotate(-0 461.311875 1465.549356)">Library OpenSSL 1.0.2u run2 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_119">
+     <g id="text_126">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1440.156391" transform="rotate(-0 461.311875 1440.156391)">Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl X25519</text>
+     </g>
+    </g>
+    <g id="ytick_120">
+     <g id="text_127">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1414.763427" transform="rotate(-0 461.311875 1414.763427)">Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography X25519</text>
+     </g>
+    </g>
+    <g id="ytick_121">
+     <g id="text_128">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1389.370463" transform="rotate(-0 461.311875 1389.370463)">Library OpenSSL 1.1.1w run2 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_122">
+     <g id="text_129">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1363.977499" transform="rotate(-0 461.311875 1363.977499)">Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_123">
+     <g id="text_130">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1338.584534" transform="rotate(-0 461.311875 1338.584534)">Library OpenSSL 1.1.1n run1 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_124">
+     <g id="text_131">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1313.19157" transform="rotate(-0 461.311875 1313.19157)">Library Go 1.23.9 run1 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_125">
+     <g id="text_132">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1287.798606" transform="rotate(-0 461.311875 1287.798606)">Library Go 1.19.8 run1 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_126">
+     <g id="text_133">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1262.405642" transform="rotate(-0 461.311875 1262.405642)">Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_127">
+     <g id="text_134">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1237.012677" transform="rotate(-0 461.311875 1237.012677)">Library Go 1.19.8 run2 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_128">
+     <g id="text_135">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1211.619713" transform="rotate(-0 461.311875 1211.619713)">Library OpenSSL 1.1.1w run1 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_129">
+     <g id="text_136">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1186.226749" transform="rotate(-0 461.311875 1186.226749)">Library pycryptodome 4.6.0 run1 pycryptodome P-256</text>
+     </g>
+    </g>
+    <g id="ytick_130">
+     <g id="text_137">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1160.833785" transform="rotate(-0 461.311875 1160.833785)">Library OpenSSL 3.3.7 run1 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_131">
+     <g id="text_138">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1135.44082" transform="rotate(-0 461.311875 1135.44082)">Library OpenSSL 1.1.1w run1 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_132">
+     <g id="text_139">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1110.047856" transform="rotate(-0 461.311875 1110.047856)">Library OpenSSL 3.0.2 run1 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_133">
+     <g id="text_140">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1084.654892" transform="rotate(-0 461.311875 1084.654892)">Library OpenSSL 1.1.1w run1 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_134">
+     <g id="text_141">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1059.261928" transform="rotate(-0 461.311875 1059.261928)">Library python-ecdsa 0.19.2 run1 python-ecdsa P-256</text>
+     </g>
+    </g>
+    <g id="ytick_135">
+     <g id="text_142">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1033.868963" transform="rotate(-0 461.311875 1033.868963)">Library Go 1.20.14 run2 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_136">
+     <g id="text_143">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="1008.475999" transform="rotate(-0 461.311875 1008.475999)">Library OpenSSL 1.1.1n run2 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_137">
+     <g id="text_144">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="983.083035" transform="rotate(-0 461.311875 983.083035)">Library OpenSSL 1.0.2u run2 openssl-ecparam P-256</text>
+     </g>
+    </g>
+    <g id="ytick_138">
+     <g id="text_145">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="957.69007" transform="rotate(-0 461.311875 957.69007)">Library pycryptodome 4.6.0 run2 pycryptodome P-256</text>
+     </g>
+    </g>
+    <g id="ytick_139">
+     <g id="text_146">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="932.297106" transform="rotate(-0 461.311875 932.297106)">Library OpenSSL 3.0.2 run1 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_140">
+     <g id="text_147">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="906.904142" transform="rotate(-0 461.311875 906.904142)">Library Go 1.19.13 run1 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_141">
+     <g id="text_148">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="881.511178" transform="rotate(-0 461.311875 881.511178)">Library OpenSSL 3.0.2 run1 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_142">
+     <g id="text_149">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="856.118213" transform="rotate(-0 461.311875 856.118213)">Library Go 1.15.15 run1 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_143">
+     <g id="text_150">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="830.725249" transform="rotate(-0 461.311875 830.725249)">Library OpenSSL 1.0.2u run1 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_144">
+     <g id="text_151">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="805.332285" transform="rotate(-0 461.311875 805.332285)">Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography P-256</text>
+     </g>
+    </g>
+    <g id="ytick_145">
+     <g id="text_152">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="779.939321" transform="rotate(-0 461.311875 779.939321)">Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_146">
+     <g id="text_153">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="754.546356" transform="rotate(-0 461.311875 754.546356)">Library OpenSSL 1.1.1w run2 openssl-genpkey X25519</text>
+     </g>
+    </g>
+    <g id="ytick_147">
+     <g id="text_154">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="729.153392" transform="rotate(-0 461.311875 729.153392)">Library OpenSSL 1.0.2u run2 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_148">
+     <g id="text_155">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="703.760428" transform="rotate(-0 461.311875 703.760428)">Synthetic synthetic short+k_uniform seed1 synthetic P-256</text>
+     </g>
+    </g>
+    <g id="ytick_149">
+     <g id="text_156">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="678.367464" transform="rotate(-0 461.311875 678.367464)">Library Go 1.19.8 run1 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_150">
+     <g id="text_157">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="652.974499" transform="rotate(-0 461.311875 652.974499)">Library Go 1.20.14 run1 go P-256</text>
+     </g>
+    </g>
+    <g id="ytick_151">
+     <g id="text_158">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="627.581535" transform="rotate(-0 461.311875 627.581535)">Library Go 1.17.13 run2 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_152">
+     <g id="text_159">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="602.188571" transform="rotate(-0 461.311875 602.188571)">Library Go 1.20.14 run1 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_153">
+     <g id="text_160">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="576.795607" transform="rotate(-0 461.311875 576.795607)">Library Go 1.15.15 run2 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_154">
+     <g id="text_161">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="551.402642" transform="rotate(-0 461.311875 551.402642)">Library Go 1.20.14 run2 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_155">
+     <g id="text_162">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="526.009678" transform="rotate(-0 461.311875 526.009678)">Library OpenSSL 3.3.7 run2 openssl-genpkey P-384</text>
+     </g>
+    </g>
+    <g id="ytick_156">
+     <g id="text_163">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="500.616714" transform="rotate(-0 461.311875 500.616714)">Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_157">
+     <g id="text_164">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="475.22375" transform="rotate(-0 461.311875 475.22375)">Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_158">
+     <g id="text_165">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="449.830785" transform="rotate(-0 461.311875 449.830785)">Library OpenSSL 1.1.1w run1 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_159">
+     <g id="text_166">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="424.437821" transform="rotate(-0 461.311875 424.437821)">Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography P-256</text>
+     </g>
+    </g>
+    <g id="ytick_160">
+     <g id="text_167">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="399.044857" transform="rotate(-0 461.311875 399.044857)">Library OpenSSL 3.0.22 run2 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_161">
+     <g id="text_168">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="373.651893" transform="rotate(-0 461.311875 373.651893)">Library OpenSSL 3.0.22 run1 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_162">
+     <g id="text_169">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="348.258928" transform="rotate(-0 461.311875 348.258928)">Synthetic synthetic modred64+k_uniform seed1 synthetic P-256</text>
+     </g>
+    </g>
+    <g id="ytick_163">
+     <g id="text_170">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="322.865964" transform="rotate(-0 461.311875 322.865964)">Library OpenSSL 3.3.7 run2 openssl-genpkey Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_164">
+     <g id="text_171">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="297.473" transform="rotate(-0 461.311875 297.473)">Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_165">
+     <g id="text_172">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="272.080035" transform="rotate(-0 461.311875 272.080035)">Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_166">
+     <g id="text_173">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="246.687071" transform="rotate(-0 461.311875 246.687071)">Library Go 1.15.15 run2 go P-384</text>
+     </g>
+    </g>
+    <g id="ytick_167">
+     <g id="text_174">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="221.294107" transform="rotate(-0 461.311875 221.294107)">Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1</text>
+     </g>
+    </g>
+    <g id="ytick_168">
+     <g id="text_175">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="195.901143" transform="rotate(-0 461.311875 195.901143)">Synthetic synthetic topbit+k_uniform seed1 synthetic P-256</text>
+     </g>
+    </g>
+    <g id="ytick_169">
+     <g id="text_176">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="170.508178" transform="rotate(-0 461.311875 170.508178)">Library Go 1.19.8 run1 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_170">
+     <g id="text_177">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="145.115214" transform="rotate(-0 461.311875 145.115214)">Library Go 1.19.8 run2 go Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_171">
+     <g id="text_178">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="119.72225" transform="rotate(-0 461.311875 119.72225)">Library OpenSSL 1.1.1w run2 openssl-genpkey P-256</text>
+     </g>
+    </g>
+    <g id="ytick_172">
+     <g id="text_179">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="94.329286" transform="rotate(-0 461.311875 94.329286)">Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_173">
+     <g id="text_180">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="68.936321" transform="rotate(-0 461.311875 68.936321)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg Ed25519</text>
+     </g>
+    </g>
+    <g id="ytick_174">
+     <g id="text_181">
+      <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="461.311875" y="43.543357" transform="rotate(-0 461.311875 43.543357)">Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg P-256</text>
+     </g>
+    </g>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 454.311875 4281.746514 
+L 305.278351 4281.746514 
+L 305.278351 4256.353549 
+L 454.311875 4256.353549 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4205.567621 
+L 324.508483 4205.567621 
+L 324.508483 4180.174657 
+L 454.311875 4180.174657 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4230.960585 
+L 294.862029 4230.960585 
+L 294.862029 4192.871139 
+L 324.508483 4192.871139 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4103.995764 
+L 323.546976 4103.995764 
+L 323.546976 4078.602799 
+L 454.311875 4078.602799 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3951.637978 
+L 399.345747 3951.637978 
+L 399.345747 3926.245014 
+L 454.311875 3926.245014 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3977.030942 
+L 368.257033 3977.030942 
+L 368.257033 3938.941496 
+L 399.345747 3938.941496 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4002.423907 
+L 347.638058 4002.423907 
+L 347.638058 3957.986219 
+L 368.257033 3957.986219 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4027.816871 
+L 339.812463 4027.816871 
+L 339.812463 3980.205063 
+L 347.638058 3980.205063 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3824.673157 
+L 420.659144 3824.673157 
+L 420.659144 3799.280193 
+L 454.311875 3799.280193 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3850.066121 
+L 410.483199 3850.066121 
+L 410.483199 3811.976675 
+L 420.659144 3811.976675 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3875.459085 
+L 395.766806 3875.459085 
+L 395.766806 3831.021398 
+L 410.483199 3831.021398 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3773.887228 
+L 402.230267 3773.887228 
+L 402.230267 3748.494264 
+L 454.311875 3748.494264 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3697.708336 
+L 417.934875 3697.708336 
+L 417.934875 3672.315371 
+L 454.311875 3672.315371 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3723.1013 
+L 400.788007 3723.1013 
+L 400.788007 3685.011853 
+L 417.934875 3685.011853 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 402.230267 3761.190746 
+L 380.249158 3761.190746 
+L 380.249158 3704.056577 
+L 400.788007 3704.056577 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 395.766806 3853.240242 
+L 375.917036 3853.240242 
+L 375.917036 3732.623661 
+L 380.249158 3732.623661 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3646.922407 
+L 405.916042 3646.922407 
+L 405.916042 3621.529443 
+L 454.311875 3621.529443 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3570.743514 
+L 428.83195 3570.743514 
+L 428.83195 3545.35055 
+L 454.311875 3545.35055 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3596.136479 
+L 423.463538 3596.136479 
+L 423.463538 3558.047032 
+L 428.83195 3558.047032 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3519.957586 
+L 416.492615 3519.957586 
+L 416.492615 3494.564621 
+L 454.311875 3494.564621 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 423.463538 3577.091755 
+L 397.369317 3577.091755 
+L 397.369317 3507.261104 
+L 416.492615 3507.261104 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 405.916042 3634.225925 
+L 384.202018 3634.225925 
+L 384.202018 3542.176429 
+L 397.369317 3542.176429 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3443.778693 
+L 424.665421 3443.778693 
+L 424.665421 3418.385729 
+L 454.311875 3418.385729 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3469.171657 
+L 410.963952 3469.171657 
+L 410.963952 3431.082211 
+L 424.665421 3431.082211 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3392.992764 
+L 403.832778 3392.992764 
+L 403.832778 3367.5998 
+L 454.311875 3367.5998 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 410.963952 3450.126934 
+L 383.534305 3450.126934 
+L 383.534305 3380.296282 
+L 403.832778 3380.296282 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 384.202018 3588.201177 
+L 373.462905 3588.201177 
+L 373.462905 3415.211608 
+L 383.534305 3415.211608 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 375.917036 3792.931952 
+L 363.213575 3792.931952 
+L 363.213575 3501.706393 
+L 373.462905 3501.706393 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3342.206836 
+L 433.639483 3342.206836 
+L 433.639483 3316.813872 
+L 454.311875 3316.813872 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3291.420907 
+L 428.190945 3291.420907 
+L 428.190945 3266.027943 
+L 454.311875 3266.027943 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 433.639483 3329.510354 
+L 421.420336 3329.510354 
+L 421.420336 3278.724425 
+L 428.190945 3278.724425 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3240.634979 
+L 426.428183 3240.634979 
+L 426.428183 3215.242015 
+L 454.311875 3215.242015 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3189.84905 
+L 428.190945 3189.84905 
+L 428.190945 3164.456086 
+L 454.311875 3164.456086 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3139.063122 
+L 426.748686 3139.063122 
+L 426.748686 3113.670158 
+L 454.311875 3113.670158 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 428.190945 3177.152568 
+L 416.212176 3177.152568 
+L 416.212176 3126.36664 
+L 426.748686 3126.36664 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 426.428183 3227.938497 
+L 412.686651 3227.938497 
+L 412.686651 3151.759604 
+L 416.212176 3151.759604 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 421.420336 3304.11739 
+L 405.729083 3304.11739 
+L 405.729083 3189.84905 
+L 412.686651 3189.84905 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3037.491265 
+L 437.165007 3037.491265 
+L 437.165007 3012.098301 
+L 454.311875 3012.098301 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3062.884229 
+L 418.175252 3062.884229 
+L 418.175252 3024.794783 
+L 437.165007 3024.794783 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2986.705336 
+L 416.172113 2986.705336 
+L 416.172113 2961.312372 
+L 454.311875 2961.312372 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 418.175252 3043.839506 
+L 399.372456 3043.839506 
+L 399.372456 2974.008854 
+L 416.172113 2974.008854 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3088.277193 
+L 395.43562 3088.277193 
+L 395.43562 3008.92418 
+L 399.372456 3008.92418 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 405.729083 3246.98322 
+L 388.737124 3246.98322 
+L 388.737124 3048.600687 
+L 395.43562 3048.600687 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2910.526444 
+L 418.095126 2910.526444 
+L 418.095126 2885.133479 
+L 454.311875 2885.133479 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2935.919408 
+L 409.281315 2935.919408 
+L 409.281315 2897.829961 
+L 418.095126 2897.829961 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2859.740515 
+L 432.197223 2859.740515 
+L 432.197223 2834.347551 
+L 454.311875 2834.347551 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2808.954586 
+L 423.703915 2808.954586 
+L 423.703915 2783.561622 
+L 454.311875 2783.561622 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2758.168658 
+L 424.825672 2758.168658 
+L 424.825672 2732.775694 
+L 454.311875 2732.775694 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2707.382729 
+L 422.902659 2707.382729 
+L 422.902659 2681.989765 
+L 454.311875 2681.989765 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 424.825672 2745.472176 
+L 413.447844 2745.472176 
+L 413.447844 2694.686247 
+L 422.902659 2694.686247 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 423.703915 2796.258104 
+L 410.383042 2796.258104 
+L 410.383042 2720.079212 
+L 413.447844 2720.079212 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 432.197223 2847.044033 
+L 398.357532 2847.044033 
+L 398.357532 2758.168658 
+L 410.383042 2758.168658 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 409.281315 2916.874685 
+L 394.377963 2916.874685 
+L 394.377963 2802.606345 
+L 398.357532 2802.606345 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2656.596801 
+L 414.409351 2656.596801 
+L 414.409351 2631.203837 
+L 454.311875 2631.203837 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2580.417908 
+L 433.639483 2580.417908 
+L 433.639483 2555.024944 
+L 454.311875 2555.024944 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2605.810872 
+L 424.104542 2605.810872 
+L 424.104542 2567.721426 
+L 433.639483 2567.721426 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2529.63198 
+L 422.421906 2529.63198 
+L 422.421906 2504.239015 
+L 454.311875 2504.239015 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 424.104542 2586.766149 
+L 405.381872 2586.766149 
+L 405.381872 2516.935497 
+L 422.421906 2516.935497 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2428.060123 
+L 434.761241 2428.060123 
+L 434.761241 2402.667158 
+L 454.311875 2402.667158 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2453.453087 
+L 421.941152 2453.453087 
+L 421.941152 2415.36364 
+L 434.761241 2415.36364 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2377.274194 
+L 430.27421 2377.274194 
+L 430.27421 2351.88123 
+L 454.311875 2351.88123 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2326.488266 
+L 426.588434 2326.488266 
+L 426.588434 2301.095301 
+L 454.311875 2301.095301 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 430.27421 2364.577712 
+L 418.175252 2364.577712 
+L 418.175252 2313.791783 
+L 426.588434 2313.791783 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 421.941152 2434.408364 
+L 412.299378 2434.408364 
+L 412.299378 2339.184748 
+L 418.175252 2339.184748 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2478.846051 
+L 399.803607 2478.846051 
+L 399.803607 2386.796556 
+L 412.299378 2386.796556 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 405.381872 2551.850823 
+L 394.145599 2551.850823 
+L 394.145599 2432.821303 
+L 399.803607 2432.821303 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 414.409351 2643.900319 
+L 385.440882 2643.900319 
+L 385.440882 2492.336063 
+L 394.145599 2492.336063 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 394.377963 2859.740515 
+L 381.100431 2859.740515 
+L 381.100431 2568.118191 
+L 385.440882 2568.118191 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 388.737124 3147.791953 
+L 379.40296 3147.791953 
+L 379.40296 2713.929353 
+L 381.100431 2713.929353 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2250.309373 
+L 412.005584 2250.309373 
+L 412.005584 2224.916408 
+L 454.311875 2224.916408 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2174.13048 
+L 434.440738 2174.13048 
+L 434.440738 2148.737516 
+L 454.311875 2148.737516 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2123.344551 
+L 428.671699 2123.344551 
+L 428.671699 2097.951587 
+L 454.311875 2097.951587 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 434.440738 2161.433998 
+L 423.623789 2161.433998 
+L 423.623789 2110.648069 
+L 428.671699 2110.648069 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2199.523444 
+L 420.338641 2199.523444 
+L 420.338641 2136.041034 
+L 423.623789 2136.041034 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2072.558623 
+L 417.454122 2072.558623 
+L 417.454122 2047.165659 
+L 454.311875 2047.165659 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 420.338641 2167.782239 
+L 411.316504 2167.782239 
+L 411.316504 2059.862141 
+L 417.454122 2059.862141 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 412.005584 2237.612891 
+L 398.246882 2237.612891 
+L 398.246882 2113.82219 
+L 411.316504 2113.82219 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1996.37973 
+L 420.819395 1996.37973 
+L 420.819395 1970.986766 
+L 454.311875 1970.986766 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2021.772694 
+L 417.053494 2021.772694 
+L 417.053494 1983.683248 
+L 420.819395 1983.683248 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1920.200837 
+L 426.748686 1920.200837 
+L 426.748686 1894.807873 
+L 454.311875 1894.807873 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1945.593802 
+L 416.091987 1945.593802 
+L 416.091987 1907.504355 
+L 426.748686 1907.504355 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 417.053494 2002.727971 
+L 406.539241 2002.727971 
+L 406.539241 1926.549078 
+L 416.091987 1926.549078 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1818.62898 
+L 423.06291 1818.62898 
+L 423.06291 1793.236016 
+L 454.311875 1793.236016 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1844.021945 
+L 414.809978 1844.021945 
+L 414.809978 1805.932498 
+L 423.06291 1805.932498 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1869.414909 
+L 402.764437 1869.414909 
+L 402.764437 1824.977221 
+L 414.809978 1824.977221 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 406.539241 1964.638525 
+L 389.897609 1964.638525 
+L 389.897609 1847.196065 
+L 402.764437 1847.196065 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 398.246882 2175.71754 
+L 385.245431 2175.71754 
+L 385.245431 1905.917295 
+L 389.897609 1905.917295 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 2275.702337 
+L 380.208392 2275.702337 
+L 380.208392 2040.817418 
+L 385.245431 2040.817418 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1767.843052 
+L 405.275038 1767.843052 
+L 405.275038 1742.450088 
+L 454.311875 1742.450088 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1717.057123 
+L 410.242822 1717.057123 
+L 410.242822 1691.664159 
+L 454.311875 1691.664159 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1564.699338 
+L 429.793456 1564.699338 
+L 429.793456 1539.306373 
+L 454.311875 1539.306373 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1590.092302 
+L 418.095126 1590.092302 
+L 418.095126 1552.002856 
+L 429.793456 1552.002856 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1615.485266 
+L 412.326086 1615.485266 
+L 412.326086 1571.047579 
+L 418.095126 1571.047579 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1640.878231 
+L 401.348886 1640.878231 
+L 401.348886 1593.266423 
+L 412.326086 1593.266423 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1666.271195 
+L 397.486834 1666.271195 
+L 397.486834 1617.072327 
+L 401.348886 1617.072327 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 410.242822 1704.360641 
+L 393.590062 1704.360641 
+L 393.590062 1641.671761 
+L 397.486834 1641.671761 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 405.275038 1755.14657 
+L 390.271529 1755.14657 
+L 390.271529 1673.016201 
+L 393.590062 1673.016201 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1463.127481 
+L 421.300148 1463.127481 
+L 421.300148 1437.734516 
+L 454.311875 1437.734516 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1386.948588 
+L 423.06291 1386.948588 
+L 423.06291 1361.555624 
+L 454.311875 1361.555624 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1412.341552 
+L 412.245961 1412.341552 
+L 412.245961 1374.252106 
+L 423.06291 1374.252106 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 421.300148 1450.430999 
+L 410.296239 1450.430999 
+L 410.296239 1393.296829 
+L 412.245961 1393.296829 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1488.520445 
+L 403.063573 1488.520445 
+L 403.063573 1421.863914 
+L 410.296239 1421.863914 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1285.376731 
+L 421.780901 1285.376731 
+L 421.780901 1259.983767 
+L 454.311875 1259.983767 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1310.769695 
+L 406.396796 1310.769695 
+L 406.396796 1272.680249 
+L 421.780901 1272.680249 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1336.162659 
+L 399.132079 1336.162659 
+L 399.132079 1291.724972 
+L 406.396796 1291.724972 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 403.063573 1455.192179 
+L 389.436887 1455.192179 
+L 389.436887 1313.943816 
+L 399.132079 1313.943816 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1513.913409 
+L 376.349714 1513.913409 
+L 376.349714 1384.567998 
+L 389.436887 1384.567998 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 390.271529 1714.081385 
+L 373.647298 1714.081385 
+L 373.647298 1449.240703 
+L 376.349714 1449.240703 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 380.208392 2158.259877 
+L 372.029421 2158.259877 
+L 372.029421 1581.661044 
+L 373.647298 1581.661044 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 379.40296 2930.860653 
+L 370.667407 2930.860653 
+L 370.667407 1869.960461 
+L 372.029421 1869.960461 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1209.197838 
+L 419.216884 1209.197838 
+L 419.216884 1183.804874 
+L 454.311875 1183.804874 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1234.590802 
+L 413.52797 1234.590802 
+L 413.52797 1196.501356 
+L 419.216884 1196.501356 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1158.41191 
+L 412.486337 1158.41191 
+L 412.486337 1133.018945 
+L 454.311875 1133.018945 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 413.52797 1215.546079 
+L 402.630895 1215.546079 
+L 402.630895 1145.715427 
+L 412.486337 1145.715427 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1082.233017 
+L 422.261655 1082.233017 
+L 422.261655 1056.840053 
+L 454.311875 1056.840053 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1006.054124 
+L 421.139897 1006.054124 
+L 421.139897 980.66116 
+L 454.311875 980.66116 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1031.447088 
+L 413.928597 1031.447088 
+L 413.928597 993.357642 
+L 421.139897 993.357642 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 904.482267 
+L 435.241994 904.482267 
+L 435.241994 879.089303 
+L 454.311875 879.089303 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 929.875231 
+L 430.835089 929.875231 
+L 430.835089 891.785785 
+L 435.241994 891.785785 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 853.696338 
+L 430.434461 853.696338 
+L 430.434461 828.303374 
+L 454.311875 828.303374 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 430.835089 910.830508 
+L 420.632435 910.830508 
+L 420.632435 840.999856 
+L 430.434461 840.999856 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 802.91041 
+L 417.934875 802.91041 
+L 417.934875 777.517446 
+L 454.311875 777.517446 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 420.632435 875.915182 
+L 409.441567 875.915182 
+L 409.441567 790.213928 
+L 417.934875 790.213928 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 955.268195 
+L 405.755791 955.268195 
+L 405.755791 833.064555 
+L 409.441567 833.064555 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 413.928597 1012.402365 
+L 401.742837 1012.402365 
+L 401.742837 894.166375 
+L 405.755791 894.166375 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 422.261655 1069.536535 
+L 393.533003 1069.536535 
+L 393.533003 953.28437 
+L 401.742837 953.28437 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 1107.625981 
+L 385.49019 1107.625981 
+L 385.49019 1011.410452 
+L 393.533003 1011.410452 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 402.630895 1180.630753 
+L 380.745173 1180.630753 
+L 380.745173 1059.518217 
+L 385.49019 1059.518217 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 726.731517 
+L 402.070016 726.731517 
+L 402.070016 701.338553 
+L 454.311875 701.338553 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 752.124481 
+L 391.092815 752.124481 
+L 391.092815 714.035035 
+L 402.070016 714.035035 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 675.945589 
+L 420.338641 675.945589 
+L 420.338641 650.552624 
+L 454.311875 650.552624 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 625.15966 
+L 430.754963 625.15966 
+L 430.754963 599.766696 
+L 454.311875 599.766696 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 574.373732 
+L 425.466677 574.373732 
+L 425.466677 548.980767 
+L 454.311875 548.980767 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 430.754963 612.463178 
+L 414.209037 612.463178 
+L 414.209037 561.677249 
+L 425.466677 561.677249 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 420.338641 663.249107 
+L 396.220851 663.249107 
+L 396.220851 587.070214 
+L 414.209037 587.070214 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 498.194839 
+L 413.287593 498.194839 
+L 413.287593 472.801875 
+L 454.311875 472.801875 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 523.587803 
+L 404.233406 523.587803 
+L 404.233406 485.498357 
+L 413.287593 485.498357 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 447.40891 
+L 403.031522 447.40891 
+L 403.031522 422.015946 
+L 454.311875 422.015946 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 404.233406 504.54308 
+L 384.976565 504.54308 
+L 384.976565 434.712428 
+L 403.031522 434.712428 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 396.220851 625.15966 
+L 382.711683 625.15966 
+L 382.711683 469.627754 
+L 384.976565 469.627754 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 391.092815 733.079758 
+L 369.383647 733.079758 
+L 369.383647 547.393707 
+L 382.711683 547.393707 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 380.745173 1120.074485 
+L 367.782907 1120.074485 
+L 367.782907 640.236733 
+L 369.383647 640.236733 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 370.667407 2400.410557 
+L 358.289813 2400.410557 
+L 358.289813 880.155609 
+L 367.782907 880.155609 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 363.213575 3647.319172 
+L 350.438242 3647.319172 
+L 350.438242 1640.283083 
+L 358.289813 1640.283083 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 371.230018 
+L 403.672527 371.230018 
+L 403.672527 345.837053 
+L 454.311875 345.837053 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 396.622982 
+L 394.377963 396.622982 
+L 394.377963 358.533535 
+L 403.672527 358.533535 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 142.693339 
+L 427.229439 142.693339 
+L 427.229439 117.300375 
+L 454.311875 117.300375 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 168.086303 
+L 424.665421 168.086303 
+L 424.665421 129.996857 
+L 427.229439 129.996857 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 193.479268 
+L 408.533477 193.479268 
+L 408.533477 149.04158 
+L 424.665421 149.04158 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 218.872232 
+L 406.276607 218.872232 
+L 406.276607 171.260424 
+L 408.533477 171.260424 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 244.265196 
+L 400.467505 244.265196 
+L 400.467505 195.066328 
+L 406.276607 195.066328 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 269.65816 
+L 399.051953 269.65816 
+L 399.051953 219.665762 
+L 400.467505 219.665762 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 295.051125 
+L 378.192602 295.051125 
+L 378.192602 244.661961 
+L 399.051953 244.661961 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 320.444089 
+L 362.528057 320.444089 
+L 362.528057 269.856543 
+L 378.192602 269.856543 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 394.377963 377.578259 
+L 345.287709 377.578259 
+L 345.287709 295.150316 
+L 362.528057 295.150316 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 350.438242 2643.801128 
+L 340.171761 2643.801128 
+L 340.171761 336.364287 
+L 345.287709 336.364287 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 3900.85205 
+L 334.074075 3900.85205 
+L 334.074075 1490.082707 
+L 340.171761 1490.082707 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 339.812463 4004.010967 
+L 316.928178 4004.010967 
+L 316.928178 2695.467379 
+L 334.074075 2695.467379 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4053.209835 
+L 289.535489 4053.209835 
+L 289.535489 3349.739173 
+L 316.928178 3349.739173 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 323.546976 4091.299282 
+L 279.980762 4091.299282 
+L 279.980762 3701.474504 
+L 289.535489 3701.474504 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 66.514446 
+L 334.123549 66.514446 
+L 334.123549 41.121482 
+L 454.311875 41.121482 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 91.907411 
+L 266.016831 91.907411 
+L 266.016831 53.817964 
+L 334.123549 53.817964 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 279.980762 3896.386893 
+L 252.056728 3896.386893 
+L 252.056728 72.862687 
+L 266.016831 72.862687 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4129.388728 
+L 236.969577 4129.388728 
+L 236.969577 1984.62479 
+L 252.056728 1984.62479 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4154.781692 
+L 233.564993 4154.781692 
+L 233.564993 3057.006759 
+L 236.969577 3057.006759 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 294.862029 4211.915862 
+L 227.754177 4211.915862 
+L 227.754177 3605.894226 
+L 233.564993 3605.894226 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 305.278351 4269.050031 
+L 221.211685 4269.050031 
+L 221.211685 3908.905044 
+L 227.754177 3908.905044 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4307.139478 
+L 204.344957 4307.139478 
+L 204.344957 4088.977538 
+L 221.211685 4088.977538 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4332.532442 
+L 174.559915 4332.532442 
+L 174.559915 4198.058508 
+L 204.344957 4198.058508 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4357.925406 
+L 165.148189 4357.925406 
+L 165.148189 4265.295475 
+L 174.559915 4265.295475 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4383.318371 
+L 149.541457 4383.318371 
+L 149.541457 4311.610441 
+L 165.148189 4311.610441 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4408.711335 
+L 63.820003 4408.711335 
+L 63.820003 4347.464406 
+L 149.541457 4347.464406 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+    <path d="M 454.311875 4434.104299 
+L 31.919613 4434.104299 
+L 31.919613 4378.08787 
+L 63.820003 4378.08787 
+" clip-path="url(#pea1bb93b42)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_7">
+    <path clip-path="url(#pea1bb93b42)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #ff0000"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 10.8 4446.800781 
+L 10.8 28.425 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 454.311875 4446.800781 
+L 454.311875 28.425 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 10.8 4446.800781 
+L 454.311875 4446.800781 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 10.8 28.425 
+L 454.311875 28.425 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_182">
+    <text style="font-size: 12px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="232.555937" y="22.425" transform="rotate(-0 232.555937 22.425)">control_mod3 (marginal distance, threshold 0.11556796630233337)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pea1bb93b42">
+   <rect x="10.8" y="28.425" width="443.511875" height="4418.375781"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -158,10 +158,15 @@ class Go(Generator):
             with open(src, 'w') as f:
                 f.write(self.go_source())
             msgs = [MESSAGES[m].hex() for m, _ in SIGN_PLAN] if sign else []
-            env = dict(os.environ, GOFLAGS='-mod=mod', GO111MODULE='off', GOCACHE=os.path.join(tmp, 'cache'),
+            # a standard-library-only program: GOPATH mode, no module flags (GOFLAGS=-mod=mod needs Go 1.14,
+            # and Go before 1.11 has no modules at all)
+            env = dict(os.environ, GO111MODULE='off', GOCACHE=os.path.join(tmp, 'cache'),
                        GOPATH=os.path.join(tmp, 'gopath'))
-            proc = subprocess.run([self.binary, 'run', src, curve, str(count)] + msgs, check=True,
-                                  capture_output=True, text=True, env=env)
+            env.pop('GOFLAGS', None)
+            proc = subprocess.run([self.binary, 'run', src, curve, str(count)] + msgs, capture_output=True, text=True,
+                                  env=env)
+            if proc.returncode != 0:
+                raise RuntimeError('go run failed ({}): {}'.format(self.version(), proc.stderr.strip()[-2000:]))
             for i, line in enumerate(proc.stdout.splitlines()):
                 r = json.loads(line)
                 key = ECKey(curve=curve, id=i)

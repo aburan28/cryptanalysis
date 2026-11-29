@@ -69,7 +69,7 @@ class DataSet:
         out = []
         if os.path.isfile(os.path.join(root, 'meta.json')):
             return [DataSet.load(root)]
-        for dirpath, dirnames, filenames in os.walk(root):
+        for dirpath, dirnames, filenames in os.walk(root, followlinks=True):  # roots assembled from symlinks
             dirnames.sort()
             if 'meta.json' in filenames:
                 out.append(DataSet.load(dirpath))
