@@ -697,7 +697,7 @@
         "haveged"
       ],
       "pre": "haveged -w 1024 || true",
-      "apt_note": "gnupg 2.1.18 / libgcrypt 1.7.6 retried with an entropy daemon (the first attempt hung on batch key generation); per-cell timeout as the backstop",
+      "apt_note": "gnupg 2.1.18 / libgcrypt 1.7.6. The first two attempts hung in batch key generation; a probe pod traced it to the frozen faked clock ('!'), which the driver now drops for gpg < 2.2. haveged kept; per-cell timeout as the backstop",
       "cells": [
         {
           "g": "gpg",
