@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Resume checkpoints in S3: before an experiment runs, everything needed to
-# resume it from a fresh session (handoff note, specs and leads, unpushed
-# commits, uncommitted changes, untracked files) is uploaded to S3, so a
-# session that dies (token exhaustion, crash, reclaimed container) loses
-# nothing that was only in its worktree.
+# Resume checkpoints in remote storage: before an experiment runs, everything
+# needed to resume it from a fresh session (handoff note, specs and leads,
+# unpushed commits, uncommitted changes, untracked files) is uploaded to S3 or
+# an append-only Git remote ref, so a session that dies (token exhaustion,
+# crash, reclaimed container) loses nothing that was only in its worktree.
 #
 #   scripts/checkpoint.sh init                 write .resume/RESUME.md from the template
 #   scripts/checkpoint.sh push [--force]       upload a checkpoint of this worktree (skips if unchanged)
@@ -36,6 +36,10 @@
 #   CHECKPOINT_TOKEN_FILE   default ~/.config/checkpoint/upload-token
 #   CHECKPOINT_MAX_FILE_MB  untracked files above this are listed, not uploaded (default 25)
 #   CHECKPOINT_MAX_TOTAL_MB cap on the untracked tarball input (default 300)
+#   CHECKPOINT_TRANSPORT    auto (default), s3, or git. auto tries S3, then Git.
+#   CHECKPOINT_GIT_REMOTE   Git remote used for checkpoint refs (default origin)
+#   CHECKPOINT_GIT_REF_PREFIX remote ref prefix (default refs/heads/checkpoints)
+#   CHECKPOINT_GIT_MAX_MB   maximum packed checkpoint size for Git (default 95)
 #
 # Layout: s3://$BUCKET/$PREFIX/<repo>/<branch>/<UTC stamp>-<sha>/
 #   checkpoint.tar.gz  (meta.json RESUME.md relay/<HANDOFF.md handoff.json relay.jsonl>
@@ -45,6 +49,9 @@
 #   RESUME.md  meta.json  (copies, for reading without unpacking)
 # plus s3://$BUCKET/$PREFIX/<repo>/<branch>/LATEST naming the newest stamp.
 # Checkpoint directories are never overwritten; LATEST is only a pointer.
+# Git layout: refs/heads/checkpoints/<repo>/<branch> contains LATEST and
+# snapshots/<stamp>/{checkpoint.tar.gz,RESUME.md,meta.json}. Each publication
+# is a normal fast-forward commit retaining the preceding tree.
 set -euo pipefail
 
 BUCKET="${CHECKPOINT_BUCKET:-setec-astronomy-artifacts}"
@@ -55,6 +62,10 @@ TOKEN_FILE="${CHECKPOINT_TOKEN_FILE:-$HOME/.config/checkpoint/upload-token}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MAX_FILE_MB="${CHECKPOINT_MAX_FILE_MB:-25}"
 MAX_TOTAL_MB="${CHECKPOINT_MAX_TOTAL_MB:-300}"
+TRANSPORT_MODE="${CHECKPOINT_TRANSPORT:-auto}"
+GIT_REMOTE="${CHECKPOINT_GIT_REMOTE:-origin}"
+GIT_REF_PREFIX="${CHECKPOINT_GIT_REF_PREFIX:-refs/heads/checkpoints}"
+GIT_MAX_MB="${CHECKPOINT_GIT_MAX_MB:-95}"
 
 # Repo-relative paths that count as specs, leads or protocols. Matched
 # case-insensitively against the path; build output is excluded separately.
@@ -102,6 +113,45 @@ transport() {
   return 1
 }
 
+git_transport() {
+  git remote get-url "$GIT_REMOTE" >/dev/null 2>&1 || {
+    echo "checkpoint: Git remote '$GIT_REMOTE' does not exist" >&2
+    return 1
+  }
+  git ls-remote "$GIT_REMOTE" HEAD >/dev/null 2>&1 || {
+    echo "checkpoint: Git remote '$GIT_REMOTE' is not reachable" >&2
+    return 1
+  }
+  echo git
+}
+
+# Select a durable remote transport. S3 remains preferred in auto mode for
+# compatibility; Git is a credential-free fallback when the checkout can push
+# to its origin. The result is git, s3:token, or s3:aws.
+checkpoint_transport() {
+  local how
+  case "$TRANSPORT_MODE" in
+    auto)
+      if how="$(transport 2>/dev/null)"; then
+        echo "s3:$how"
+      else
+        git_transport
+      fi
+      ;;
+    s3)
+      how="$(transport)" || return 1
+      echo "s3:$how"
+      ;;
+    git)
+      git_transport
+      ;;
+    *)
+      echo "checkpoint: CHECKPOINT_TRANSPORT must be auto, s3, or git (got '$TRANSPORT_MODE')" >&2
+      return 1
+      ;;
+  esac
+}
+
 # put <local file> <key>
 put() {
   local how="$1" src="$2" key="$3"
@@ -142,6 +192,61 @@ branch_key() {
   local b
   b="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || echo "detached-$(git rev-parse --short HEAD)")"
   printf '%s' "$b" | sed 's#/#__#g; s#[^A-Za-z0-9._=-]#-#g'
+}
+
+checkpoint_git_ref() {
+  local repo="$1" branch="$2"
+  printf '%s/%s/%s' "${GIT_REF_PREFIX%/}" "$repo" "$branch"
+}
+
+# Publish one complete packed checkpoint to a fast-forward-only Git ref.
+# Each commit retains the preceding tree, so every earlier timestamp remains
+# directly recoverable. No force option is used or accepted.
+git_publish_checkpoint() {
+  local pack="$1" stage="$2" repo="$3" branch="$4" stamp="$5" state="$6"
+  local ref parent="" advertised="" index blob tree commit bytes max_bytes path
+  ref="$(checkpoint_git_ref "$repo" "$branch")"
+  bytes="$(wc -c < "$pack" | tr -d '[:space:]')"
+  max_bytes=$((GIT_MAX_MB * 1024 * 1024))
+  [ "$bytes" -le "$max_bytes" ] || die "packed checkpoint is $bytes bytes; Git limit is $max_bytes bytes (use S3 or reduce the checkpoint)"
+
+  advertised="$(git ls-remote --heads "$GIT_REMOTE" "$ref" | awk 'NR == 1 {print $1}')"
+  if [ -n "$advertised" ]; then
+    git fetch -q "$GIT_REMOTE" "$ref"
+    parent="$(git rev-parse FETCH_HEAD)"
+    [ "$parent" = "$advertised" ] || die "Git checkpoint ref changed while fetching; retry"
+  fi
+
+  index="$stage/git-index"
+  rm -f "$index"
+  if [ -n "$parent" ]; then
+    GIT_INDEX_FILE="$index" git read-tree "$parent"
+  else
+    GIT_INDEX_FILE="$index" git read-tree --empty
+  fi
+
+  for path in checkpoint.tar.gz RESUME.md meta.json; do
+    [ -f "$stage/$path" ] || continue
+    blob="$(git hash-object -w "$stage/$path")"
+    GIT_INDEX_FILE="$index" git update-index --add --cacheinfo 100644 "$blob" "snapshots/$stamp/$path"
+  done
+  blob="$(git hash-object -w "$stage/LATEST")"
+  GIT_INDEX_FILE="$index" git update-index --add --cacheinfo 100644 "$blob" LATEST
+  tree="$(GIT_INDEX_FILE="$index" git write-tree)"
+  if [ -n "$parent" ]; then
+    commit="$(printf 'checkpoint: %s/%s %s\n\nstate-sha256: %s\n' "$repo" "$branch" "$stamp" "$state" |
+      GIT_AUTHOR_NAME="Checkpoint Gate" GIT_AUTHOR_EMAIL="checkpoint@invalid" \
+      GIT_COMMITTER_NAME="Checkpoint Gate" GIT_COMMITTER_EMAIL="checkpoint@invalid" \
+      git commit-tree "$tree" -p "$parent")"
+  else
+    commit="$(printf 'checkpoint: %s/%s %s\n\nstate-sha256: %s\n' "$repo" "$branch" "$stamp" "$state" |
+      GIT_AUTHOR_NAME="Checkpoint Gate" GIT_AUTHOR_EMAIL="checkpoint@invalid" \
+      GIT_COMMITTER_NAME="Checkpoint Gate" GIT_COMMITTER_EMAIL="checkpoint@invalid" \
+      git commit-tree "$tree")"
+  fi
+  git push --porcelain "$GIT_REMOTE" "$commit:$ref" >&2 ||
+    die "Git checkpoint push was rejected (the remote may have advanced; retry without force)"
+  printf '%s\n' "$commit"
 }
 
 # Files that differ from what any remote already has: changed in unpushed
@@ -239,7 +344,11 @@ EOF
 
 cmd_status() {
   cd "$(top)"
-  echo "s3 target : s3://$BUCKET/$PREFIX/$(repo_name)/$(branch_key)/"
+  case "$TRANSPORT_MODE" in
+    git) echo "git target: $GIT_REMOTE $(checkpoint_git_ref "$(repo_name)" "$(branch_key)")" ;;
+    s3) echo "s3 target : s3://$BUCKET/$PREFIX/$(repo_name)/$(branch_key)/" ;;
+    auto) echo "target    : auto (S3, then $GIT_REMOTE $(checkpoint_git_ref "$(repo_name)" "$(branch_key)"))" ;;
+  esac
   echo "unpushed  : $(git rev-list --count HEAD --not --remotes 2>/dev/null || echo 0) commit(s)"
   echo "spec files:"; spec_files | sed 's/^/  /'
   local p; p="$(resume_problems)"
@@ -261,11 +370,25 @@ cmd_push() {
     echo "checkpoint: unchanged since $(cut -d' ' -f2- .resume/.last-push)"; return 0
   fi
 
-  local repo branch sha stamp key stage
+  local repo branch sha stamp key stage how checkpoint_uri restore_cmd share_cmd origin_url
   repo="$(repo_name)"; branch="$(branch_key)"
   sha="$(git rev-parse --short=12 HEAD 2>/dev/null || echo nohead)"
   stamp="$(date -u +%Y%m%dT%H%M%SZ)-$sha"
   key="$PREFIX/$repo/$branch/$stamp"
+  how="$(checkpoint_transport)" || die "cannot upload, so nothing was checkpointed"
+  origin_url="$(git remote get-url "$GIT_REMOTE" 2>/dev/null || git config --get remote.origin.url || true)"
+  case "$how" in
+    git)
+      checkpoint_uri="git+$origin_url#$(checkpoint_git_ref "$repo" "$branch"):snapshots/$stamp/"
+      restore_cmd="CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=$GIT_REMOTE scripts/checkpoint.sh restore git:$repo/$branch/$stamp"
+      share_cmd="$checkpoint_uri"
+      ;;
+    s3:*)
+      checkpoint_uri="s3://$BUCKET/$key/"
+      restore_cmd="scripts/checkpoint.sh restore $repo/$branch/$stamp"
+      share_cmd="scripts/checkpoint.sh share $repo/$branch/$stamp"
+      ;;
+  esac
   stage="$(mktemp -d "${TMPDIR:-/tmp}/checkpoint.XXXXXX")"
   trap 'rm -rf -- "$stage"; trap - RETURN' RETURN
 
@@ -307,37 +430,65 @@ cmd_push() {
   rm -f "$stage/untracked.list"
 
   local upstream; upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)"
-  python3 - "$stage/meta.json" <<PY
+  python3 - "$stage/meta.json" "$repo" "$origin_url" \
+    "$(git symbolic-ref --quiet --short HEAD || true)" "$(git rev-parse HEAD 2>/dev/null || true)" \
+    "$upstream" "$unpushed" "$(pwd)" "$(hostname)" "$(id -un)" "$stamp" "$session" \
+    "$how" "$branch" "$checkpoint_uri" "$restore_cmd" "$share_cmd" <<'PY'
 import json, sys
-json.dump({
-  "repo": "$repo",
-  "origin": "$(git config --get remote.origin.url || true)",
-  "branch": "$(git symbolic-ref --quiet --short HEAD || true)",
-  "head": "$(git rev-parse HEAD 2>/dev/null || true)",
-  "upstream": "$upstream",
-  "unpushed_commits": int("$unpushed"),
-  "worktree": "$(pwd)",
-  "host": "$(hostname)",
-  "user": "$(id -un)",
-  "created_utc": "$stamp".split("-")[0],
-  "session": "$session",
-  "s3": "s3://$BUCKET/$key/",
-  "restore": "scripts/checkpoint.sh restore $repo/$branch/$stamp",
-  "share": "scripts/checkpoint.sh share $repo/$branch/$stamp   # presigned URL, then: restore <url>",
-}, open(sys.argv[1], "w"), indent=2)
+(
+    out, repo, origin, branch, head, upstream, unpushed, worktree, host,
+    user, stamp, session, transport, branch_key, checkpoint_uri, restore,
+    share,
+) = sys.argv[1:]
+meta = {
+    "repo": repo,
+    "origin": origin,
+    "branch": branch,
+    "branch_key": branch_key,
+    "head": head,
+    "upstream": upstream,
+    "unpushed_commits": int(unpushed),
+    "worktree": worktree,
+    "host": host,
+    "user": user,
+    "created_utc": stamp.split("-")[0],
+    "stamp": stamp,
+    "session": session,
+    "transport": transport,
+    "checkpoint_uri": checkpoint_uri,
+    "restore": restore,
+    "share": share,
+}
+if transport.startswith("s3:"):
+    meta["s3"] = checkpoint_uri
+else:
+    meta["git"] = {"remote": origin, "ref": checkpoint_uri.split("#", 1)[1].split(":", 1)[0]}
+json.dump(meta, open(out, "w"), indent=2)
 PY
 
-  local how; how="$(transport)" || die "cannot upload, so nothing was checkpointed"
   local pack; pack="$(mktemp "${TMPDIR:-/tmp}/checkpoint-pack.XXXXXX")"
   tar -czf "$pack" -C "$stage" .
-  put "$how" "$pack" "$key/checkpoint.tar.gz" || { rm -f "$pack"; die "upload to s3://$BUCKET/$key/ failed ($how)"; }
-  rm -f "$pack"
-  [ -f "$stage/RESUME.md" ] && put "$how" "$stage/RESUME.md" "$key/RESUME.md"
-  put "$how" "$stage/meta.json" "$key/meta.json"
   printf '%s\n' "$stamp" > "$stage/LATEST"
-  put "$how" "$stage/LATEST" "$PREFIX/$repo/$branch/LATEST" || die "uploaded, but updating LATEST failed"
-  printf '%s %s s3://%s/%s/\n' "$hash" "$stamp" "$BUCKET" "$key" > .resume/.last-push
-  echo "checkpoint: s3://$BUCKET/$key/ ($unpushed unpushed commit(s), $(spec_files | wc -l | tr -d ' ') spec file(s))"
+  case "$how" in
+    git)
+      cp "$pack" "$stage/checkpoint.tar.gz"
+      local checkpoint_commit
+      checkpoint_commit="$(git_publish_checkpoint "$pack" "$stage" "$repo" "$branch" "$stamp" "$hash")" ||
+        die "Git checkpoint publication failed"
+      rm -f "$pack"
+      printf '%s %s %s@%s\n' "$hash" "$stamp" "$checkpoint_uri" "$checkpoint_commit" > .resume/.last-push
+      ;;
+    s3:*)
+      local s3_how="${how#s3:}"
+      put "$s3_how" "$pack" "$key/checkpoint.tar.gz" || { rm -f "$pack"; die "upload to s3://$BUCKET/$key/ failed ($s3_how)"; }
+      rm -f "$pack"
+      [ -f "$stage/RESUME.md" ] && put "$s3_how" "$stage/RESUME.md" "$key/RESUME.md"
+      put "$s3_how" "$stage/meta.json" "$key/meta.json"
+      put "$s3_how" "$stage/LATEST" "$PREFIX/$repo/$branch/LATEST" || die "uploaded, but updating LATEST failed"
+      printf '%s %s %s\n' "$hash" "$stamp" "$checkpoint_uri" > .resume/.last-push
+      ;;
+  esac
+  echo "checkpoint: $checkpoint_uri ($unpushed unpushed commit(s), $(spec_files | wc -l | tr -d ' ') spec file(s))"
 }
 
 cmd_gate() {
@@ -345,7 +496,7 @@ cmd_gate() {
   local p; p="$(resume_problems)"
   if [ -n "$p" ]; then
     {
-      echo "checkpoint gate: a resume checkpoint must be in S3 before an experiment runs."
+      echo "checkpoint gate: a resume checkpoint must be in durable remote storage before an experiment runs."
       printf '%s\n' "$p" | sed 's/^/  - /'
       echo "Fill in .resume/RESUME.md (scripts/checkpoint.sh init writes the template) so a fresh"
       echo "session could resume from it alone, then re-run. The checkpoint is pushed automatically."
@@ -445,10 +596,21 @@ cmd_restore() {
   local hit
   local -a ref_parts
   IFS=/ read -r -a ref_parts <<< "$ref"
-  if [[ "$ref" != https://* ]] && hit="$(index_lookup "${ref_parts[@]}" 2>/dev/null)"; then
+  if [[ "$ref" != https://* ]] && [[ "$ref" != git:* ]] && hit="$(index_lookup "${ref_parts[@]}" 2>/dev/null)"; then
     ref="${hit#* }"
   fi
-  if [[ "$ref" == https://* ]]; then
+  if [[ "$ref" == git:* ]]; then
+    local git_spec="${ref#git:}" extra="" git_ref checkpoint_commit
+    IFS=/ read -r repo branch stamp extra <<< "$git_spec"
+    [ -n "$repo" ] && [ -n "$branch" ] && [ -z "$extra" ] || die "usage: restore git:<repo>/<branch>[/<stamp>] [dir]"
+    git_ref="$(checkpoint_git_ref "$repo" "$branch")"
+    git fetch -q "$GIT_REMOTE" "$git_ref" || die "cannot fetch Git checkpoint ref $git_ref from $GIT_REMOTE"
+    checkpoint_commit="$(git rev-parse FETCH_HEAD)"
+    [ -n "$stamp" ] || stamp="$(git show "$checkpoint_commit:LATEST" | tr -d '[:space:]')"
+    src="git:$GIT_REMOTE/$git_ref/$stamp"
+    git show "$checkpoint_commit:snapshots/$stamp/checkpoint.tar.gz" > "$dl/checkpoint.tar.gz" ||
+      die "Git checkpoint $repo/$branch/$stamp is not present"
+  elif [[ "$ref" == https://* ]]; then
     src="${ref%%\?*}"
     curl -fsS -o "$dl/checkpoint.tar.gz" "$ref" || die "download of $src failed (expired URL?)"
   else
@@ -459,8 +621,13 @@ cmd_restore() {
   tar -xzf "$dl/checkpoint.tar.gz" -C "$dl"
   read -r repo branch stamp < <(python3 -c '
 import json, sys
-m = json.load(open(sys.argv[1])); s = m["s3"].rstrip("/").split("/")
-print(m["repo"], s[-2], s[-1])' "$dl/meta.json")
+m = json.load(open(sys.argv[1]))
+branch = m.get("branch_key")
+stamp = m.get("stamp")
+if not branch or not stamp:
+    s = m["s3"].rstrip("/").split("/")
+    branch, stamp = s[-2], s[-1]
+print(m["repo"], branch, stamp)' "$dl/meta.json")
 
   cd "$(top)"
   [ "$(repo_name)" = "$repo" ] || echo "warning: restoring $repo into a checkout of $(repo_name)" >&2
