@@ -10,6 +10,9 @@ finite_theta = json.loads((ROOT / "artifacts" / "p224_finite_field_theta.json").
 p256_theta = json.loads((ROOT / "artifacts" / "p256_finite_field_theta.json").read_text())
 point_map = json.loads((ROOT / "artifacts" / "p224_point_map_status.json").read_text())
 p256_status = json.loads((ROOT / "artifacts" / "p256_descent_status.json").read_text())
+complexity_status = json.loads(
+    (ROOT / "artifacts" / "complexity_mechanism_status.json").read_text()
+)
 
 
 def assessment(label):
@@ -80,6 +83,8 @@ def assessment(label):
                 "evidence": ([
                     "artifacts/p224_point_map_status.json: exact 64-coordinate Kummer map",
                     "all three kernel generators collapse and a transverse 3-torsion control is distinguished",
+                    "handoff/p224_jacobian_km.sage: actual-group-law arithmetic handoff implemented but unexecuted",
+                    "src/signed_divisor_lift.py: eleven-polynomial supplied-root verifier exists but no P-224 source-image root exists",
                 ] if is_p224 else [
                     "artifacts/symmetric_lift_space.json: exact rank-112/nullity-8 diagonal kernel supplies eight signed-lift candidate functions",
                     "no executable P-256 source-to-Jacobian divisor map exists",
@@ -98,7 +103,8 @@ def assessment(label):
             "computational_advantage": {
                 "state": "refuted",
                 "evidence": [
-                    f"published Tian destination substitution is 2^{curve['cost_model']['destination_minus_rho_log2']:.6f} above the rho operation scale before polylogs and transfer costs"
+                    f"published Tian destination substitution is 2^{curve['cost_model']['destination_minus_rho_log2']:.6f} above the rho operation scale before polylogs and transfer costs",
+                    f"artifacts/complexity_mechanism_status.json: full-stage exponent gate rejects the accepted same-field route at exponent {complexity_status['accepted_route']['complete_exponent_in_p']:g} in p",
                 ],
                 "scope": "only the published genus-3 index-calculus route with q=p; new relation mechanisms remain unknown",
             },
@@ -161,6 +167,8 @@ def assessment(label):
             "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
             "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
             "P-224/P-256 symmetric-lift diagonal restriction has rank 112 and nullity eight",
+            "independent Frobenius verifier reconstructs all seven coefficients from supplied degree-1/2/3 curve counts; actual NIST counts remain absent",
+            "P-224 Sage Khuri-Makdisi handoff generator has developer controls; actual Sage receipt remains absent",
             "Q1/Q2 symplectic-pair relabeling changes candidate moduli (failed invariance control)",
             "constant-free and displayed two-Weil-constant candidates have equal moduli (positive scaling control)",
             "all 64 squared theta nulls are invariant under Q1/Q2 relabeling after characteristic permutation",
@@ -171,7 +179,7 @@ def assessment(label):
             "stopping_rules": "construction is complete only after a quartic, map, and dual-composition certificate exist",
             "invalidation_rules": "non-rational kernel, nontrivial factor intersection, singular/non-descending quartic, failed homomorphism, or lost subgroup invalidates the path",
             "hardware_manifest": evidence["environment"],
-            "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python -m unittest discover -s tests -p 'test_*.py' -v",
+            "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v",
         },
         "exploration_boundary": {
             "families": ["direct E^3 (3,3,3) gluing", "Tian normal-Weil-set reconstruction"],
@@ -181,22 +189,26 @@ def assessment(label):
         },
         "composition": {
             "edge_ids": (["diagonal-embedding", "quotient-by-lambda", "p224-ppav-to-jacobian-descended", "source-to-kummer-map", "signed-divisor-map-unconstructed"] if is_p224 else ["diagonal-embedding", "quotient-by-lambda", "p256-ppav-to-jacobian-descended", "signed-lift-space", "signed-divisor-map-unconstructed"]),
-            "junction_compatibility": ("P-224 quotient curve/descent and Kummer representation are explicit; signed divisor representation is missing" if is_p224 else "P-256 quotient curve/descent and the eight-function lift space are explicit; the destination Weil-basis bridge and signed divisor representation are missing"),
-            "weakest_open_obligation": "destination normalized level-2 Weil-basis bridge, signed source-to-Jacobian divisor map, and executable dual composition",
+            "junction_compatibility": ("P-224 quotient curve/descent and Kummer representation are explicit; the frozen artifact lacks descended marking coordinates and the signed divisor representation is missing" if is_p224 else "P-256 quotient curve/descent and the eight-function lift space are explicit; the exact bridge run and signed divisor representation are missing"),
+            "weakest_open_obligation": ("retain the P-224 descended marking, recover a source-image signed divisor, and implement forward/transpose actual-group-law correspondences" if is_p224 else "run the P-256 destination bridge, recover a source-image signed divisor, and implement forward/transpose actual-group-law correspondences"),
         },
         "sources": [
             "https://doi.org/10.1007/s00145-023-09474-2",
             "https://arxiv.org/abs/2012.07173",
             "https://csrc.nist.gov/pubs/fips/186-5/final",
             "https://www.secg.org/sec2-v2.pdf",
+            "https://doc.sagemath.org/html/en/reference/function_fields/sage/rings/function_field/jacobian_khuri_makdisi.html",
+            "https://eprint.iacr.org/2005/119",
+            "https://eprint.iacr.org/2014/346",
         ],
         "open_obligations": [
             ("preserve the accepted P-224 quartic/descent certificate" if is_p224 else "independently replay the P-256 quartic/descent certificate"),
             "recover and verify a signed source-to-Jacobian divisor map",
             "check pi^dagger o pi=[3] in the executable representation",
+            "supply independent degree-1/2/3 point counts and verify the descended quartic L-polynomial coefficientwise",
             "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed",
         ],
-        "recommended_next_action": "express the eight symmetric lift functions in the destination normalized level-2 Weil basis, run Tian's divisor lift, then verify pi^dagger o pi=[3]",
+        "recommended_next_action": ("after checkpoint admission, rerun the P-224 theta/descent producers retaining the marked lines and Hilbert-90 matrices; then build the destination bridge, solve the source-image signed lift, and attach the Sage actual-group-law forward/transpose backend" if is_p224 else "after checkpoint admission, run the retained P-256 destination bridge, solve and verify a source-image signed lift, then attach the actual-group-law forward/transpose backend"),
         "official_status_change": "none",
     }
 

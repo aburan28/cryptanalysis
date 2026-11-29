@@ -1,5 +1,5 @@
 digraph nist333 {
-  graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", pad="0.12", nodesep="0.35", ranksep="0.5", size="7,5!"];
+  graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", pad="0.12", nodesep="0.28", ranksep="0.48", size="7,7!"];
   node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#334155", fillcolor="#f8fafc", margin="0.12,0.08"];
   edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.75];
 
@@ -14,11 +14,13 @@ digraph nist333 {
   lift [label="Tian 11-polynomial lift\nsupplied-root verifier ready; root OPEN", fillcolor="#ffedd5", color="#c2410c"];
   signed [label="Signed J_C divisor class\nNOT CONSTRUCTED", fillcolor="#fee2e2", color="#b91c1c"];
   dual [label="NIST forward + transpose correspondence\nbackend verifier ready; NIST maps ABSENT", fillcolor="#fee2e2", color="#b91c1c"];
+  km [label="P-224 Khuri-Makdisi arithmetic\nSage handoff ready; receipt UNRUN", fillcolor="#ffedd5", color="#c2410c"];
+  count [label="Independent #C(F_p^k), k=1,2,3\nverifier ready; counts OPEN", fillcolor="#ffedd5", color="#c2410c"];
+  exponent [label="Complexity admission\nmax stage exponent < 1/2\nno candidate found", fillcolor="#f1f5f9", color="#475569"];
 
-  { rank=same; e; cube; quotient; }
-  { rank=same; p224; p256; kummer; }
-  { rank=same; p224mark; weil; lift; }
-  { rank=same; signed; dual; }
+  { rank=same; p224; p256; }
+  { rank=same; p224mark; kummer; weil; }
+  { rank=same; km; lift; count; exponent; }
 
   e -> cube [label="Δ; injective"];
   cube -> quotient [label="quotient by Λ\n3-primary kernel"];
@@ -32,4 +34,8 @@ digraph nist333 {
   kummer -> lift [label="source image", style=dashed, color="#c2410c"];
   lift -> signed [label="exact root + orientation", style=dashed, color="#b91c1c"];
   signed -> dual [label="homomorphism + recovery", style=dashed, color="#b91c1c"];
+  p224 -> km [label="7P1 base divisor"];
+  km -> dual [label="actual J_C group law", style=dashed, color="#c2410c"];
+  p224 -> count [label="direct point counts", style=dashed, color="#c2410c"];
+  quotient -> exponent [label="q=p gives exponent 1", color="#475569"];
 }

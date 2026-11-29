@@ -1,0 +1,26 @@
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+
+MODULE = Path(__file__).parents[1] / "src" / "build_follow_on_status.py"
+SPEC = importlib.util.spec_from_file_location("build_follow_on_status", MODULE)
+status = importlib.util.module_from_spec(SPEC)
+assert SPEC.loader is not None
+sys.modules["build_follow_on_status"] = status
+SPEC.loader.exec_module(status)
+
+
+class FollowOnStatusTests(unittest.TestCase):
+    def test_no_owner_obligation_is_overclaimed(self):
+        result = status.build_status()
+        self.assertEqual(result["summary"]["fully_closed_items"], [])
+        self.assertFalse(result["items"]["1_p224_source_to_jacobian_map"]["retained_p224_marking_available"])
+        self.assertFalse(result["items"]["2_end_to_end_correspondence"]["executable_signed_dual_composition_complete"])
+        self.assertFalse(result["items"]["5_complexity_changing_mechanisms"]["same_field_route_admitted"])
+        self.assertFalse(result["items"]["6_independent_quotient_certification"]["full_independent_certification"])
+
+
+if __name__ == "__main__":
+    unittest.main()

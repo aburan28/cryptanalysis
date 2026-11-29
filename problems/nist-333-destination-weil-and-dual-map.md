@@ -2,7 +2,7 @@
 
 - **Status:** `investigating` [pcc:unverified]
 - **Kind:** implementation gap; proof/certificate gap; access/tool limit
-- **Affected work:** [NIST transfer report](../experiments/nist-333-transfer-20261120/report.md), [destination bridge protocol](../experiments/nist-333-transfer-20261120/DESTINATION_WEIL_BRIDGE_PROTOCOL.md), [signed lift protocol](../experiments/nist-333-transfer-20261120/SIGNED_LIFT_PROTOCOL.md), [polarized dual protocol](../experiments/nist-333-transfer-20261120/POLARIZED_DUAL_PROTOCOL.md), merged PRs #2145/#2155 and follow-up draft PR #2159
+- **Affected work:** [NIST transfer report](../experiments/nist-333-transfer-20261120/report.md), [destination bridge protocol](../experiments/nist-333-transfer-20261120/DESTINATION_WEIL_BRIDGE_PROTOCOL.md), [signed lift protocol](../experiments/nist-333-transfer-20261120/SIGNED_LIFT_PROTOCOL.md), [polarized dual protocol](../experiments/nist-333-transfer-20261120/POLARIZED_DUAL_PROTOCOL.md), merged PRs #2145/#2155/#2160 and follow-up draft PR #2173
 - **Next action owner:** Codex / NIST transfer task
 - **Last updated:** 2026-11-29
 
@@ -31,7 +31,13 @@ an exact signed group map in both directions on the retained NIST instances.
   `CHECKPOINT_UPLOAD_TOKEN`, or token file; no new scientific run started.
   The supplied-root and backend-driven dual verifiers pass eleven focused
   developer tests, including both compositions on a toy order-27 kernel; no
-  NIST root or NIST correspondence backend was supplied. [pcc:unverified]
+  NIST root or NIST correspondence backend was supplied. The P-224 descent
+  exporter now prints `M`, `B`, and `B^-1` on its next run and conditionally
+  descends the seven marked lines, but the frozen theta artifact contains only
+  seven pass booleans and no line coordinates, so it correctly reports the
+  marking input unavailable. A generated Sage Khuri–Makdisi handoff pins the
+  accepted quartic and `7P1` base divisor; Sage is absent, so no arithmetic
+  receipt exists. [pcc:unverified]
 - **Derived or proved:** conditional on the stated principal polarizations and
   quotient, the polarized dual has multiplier three. This implication does
   not construct an executable correspondence. The fixed P-192 control in the
@@ -64,11 +70,15 @@ an exact signed group map in both directions on the retained NIST instances.
 - [ ] Construct the NIST global correspondence and its transpose, then check
   both multiplier-three compositions in the new hash-bound actual-group-law
   verifier.
+- [ ] Execute `handoff/p224_jacobian_km.sage` and bind its successful
+  arithmetic receipt before registering it as the destination group-law
+  component of a correspondence backend.
 
 These conditions are necessary for the requested executable transfer. Meeting
 them would not by itself demonstrate an ECDLP speedup; subgroup preservation,
 complete cost accounting, comparison with rho, and independent replay remain
 separate obligations.
+[pcc:unverified]
 
 ## Next discriminating step
 
@@ -100,3 +110,8 @@ the P-224/P-256 artifacts and freezing the three new protocols. Unresolved.
 2026-11-29: added supplied-root and polarized-dual verification boundaries.
 The former still needs an exact source-image root; the latter intentionally has
 no NIST backend until the global correspondence and transpose exist.
+
+2026-11-29: added a fail-closed P-224 descent exporter that retains all three
+coordinate matrices and marked lines when present, plus an exact
+Khuri–Makdisi arithmetic handoff. The frozen marking and executable Sage
+receipt remain missing, so the problem is unresolved.
