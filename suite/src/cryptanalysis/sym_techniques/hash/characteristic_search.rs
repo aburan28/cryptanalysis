@@ -118,6 +118,94 @@
 //! pair for each of seeds 1..10 in 0.2..14 s (one run each, development
 //! host; see the tests and the driver `examples/sha2_characteristic_search.rs`).
 //!
+//! # Staged search
+//!
+//! Following the published SHA-2 tools (Mendel, Nad and Schläffer 2011,
+//! 2013), which first fix a starting point and then search the dense part
+//! of the state, the search can run in two stages (all off by default;
+//! [`search`] with default options behaves exactly as before):
+//!
+//! * **Message stage** ([`message_search`]): from [`message_start`] (`W_t`
+//!   `?` for `t` in the word set, `-` otherwise, expanded words included;
+//!   one difference group) only the schedule constraints are propagated
+//!   ([`PropConfig::schedule_only`]). A depth-first search decides the
+//!   differences (`-` first) and signs (first sign by seed) of the `W`
+//!   bits in word-index order, least significant bit first, and never
+//!   decides values. Backtracking from a solution enumerates further ones,
+//!   each differing from the earlier ones in at least one signed bit (in
+//!   practice the next solutions usually differ only in a few signs, often
+//!   of bit 31). The message stage also turns on
+//!   [`PropConfig::xor_linear`]: per `sigma`/`Sigma` constraint, Gaussian
+//!   elimination on the XOR-difference system (exact for that system; test
+//!   `xor_linear_is_exact_projection`). Without it the word set
+//!   {7,8,12,15,17} at 21 steps ran out of a 600 s budget (7.66M
+//!   decisions) although it has solutions: `W_12` and `W_19` equal force
+//!   `sigma1(W_17)` equal, and only a linear solve sees that this forces
+//!   `W_17` equal. With it the same case gives a solution in 0.01 s.
+//! * **Staged start** ([`staged_start`], [`staged_start_propagated`]):
+//!   `W` fixed to the signed message differences (values unknown), chaining
+//!   equal and free, `A_t`/`E_t` `?` inside optional step windows and `-`
+//!   outside (the last four steps always `-`).
+//! * **Dense part first** ([`DecisionOrder::StepOrder`]): phase 1 decides
+//!   `A`/`E` bits in step order, `E_t` before `A_t`, LSB first, then `W`.
+//!
+//! Measured (single runs, development host, SHA-256; decision budgets):
+//!
+//! * At 20 steps the schedule does not constrain {5,6,7,8,13}; the message
+//!   stage returns weight-1 patterns (a single bit of `W_13`), which admit
+//!   no local collision. The message stage cannot pick a state-feasible
+//!   pattern when the schedule says nothing.
+//! * State stage from the signed message differences of pairs found by
+//!   the plain search (all-`?` start, seeds 1..3): with step order it
+//!   found pairs on the seed-2 pattern for state seeds 1, 2, 3 (96,250,
+//!   770, 12,541 decisions), on the seed-3 pattern for seeds 2, 3 (67,215,
+//!   21,985) and on the seed-1 pattern for none of 3 within 100,000
+//!   decisions. The default order on the same starts: seed-1 pattern 2 of
+//!   3 (43,257, 14,824 decisions), seed-2 pattern 3 of 3 (3,571, 558,
+//!   78,806). Step order was not better than the default order here. The
+//!   windows `A 5..=5`, `E 5..=9` changed nothing: propagation of the fixed
+//!   message differences already forces the state outside them to `-` (the
+//!   propagated templates are identical). `E` before or `A` before within
+//!   a step gave identical decision counts. Fixing the message differences
+//!   made the state stage slower than the plain search, which found the
+//!   same pairs in 828..8,091 decisions.
+//! * Route-1 pairs (`semi_free_start::sfs_by_local_collision`) have dense
+//!   signed `W_6`, `W_7` and all 32 bits of `A_5`, `E_5`, `E_6`, `E_9`
+//!   flipping (difference `+-1` with a full carry chain); the state stage
+//!   from their message differences did not finish in 60 s (about 110,000
+//!   decisions), as expected for a phase 1 that tries `-` first.
+//! * Message stage, seed 1, up to 3 solutions, 2M decisions:
+//!   {7,8,12,15,17} has solutions at 21 steps (weight 27: `W_12` 1,
+//!   `W_15` 7, `W_17` 19 bits), 23 (weight 1, one bit of `W_8`) and 24
+//!   (weight 49), and ran out of budget at 27; {8,9,13,16,18} ran out of
+//!   budget at 24 and 27 and is refuted at 30 by propagation alone (`W_20`
+//!   equal forces `W_18` equal, then `W_25`, `W_16`, `W_24`, `W_29` force
+//!   `W_9`, `W_16`, `W_8`, `W_13` equal). A likely cause of the budget
+//!   cases (not tested): the word-index order decides words that are
+//!   determined by later words (e.g. `W_8` through `sigma0(W_8) = -W_16`
+//!   at 24 steps) before those words, and the chronological depth-first
+//!   search without learning does not recover. The first solution is the
+//!   lowest in that order, not of lowest weight: at 21 steps a single bit
+//!   in `W_7` (read by no expanded word before `W_22`) is a solution of
+//!   weight 1.
+//! * Staged, {7,8,12,15,17}, 21 steps, step order, 2M decisions: with
+//!   one difference group (as specified) every message solution found
+//!   (seeds 1, 2; up to 3 solutions) has `W_7`, `W_8` equal, so the state
+//!   may differ only from step 12 and must be equal again after step 17;
+//!   propagation of the staged start refutes it at once (no windows: at
+//!   `A_18`; windows `A 7..9`, `E 7..13`: at `A_12`). With
+//!   [`MessageOptions::every_word`] (one group per word; weight 29: one
+//!   bit 31 in each of `W_7`, `W_8`, `W_12`, plus `W_15` 7 and `W_17` 19
+//!   bits) the template is consistent and the state stage ran to the
+//!   decision budget in phase 2 for seeds 1 and 2 (about 1,000 s each;
+//!   118 and 71 `?` left, last contradictions in `A_12` and `E_9`);
+//!   with windows `A 7..9`, `E 7..13` (seed 1) the counts were identical
+//!   to the run without windows (propagation forces the same template).
+//!   The open bits at the budget were in `A_8` and `E_8..E_12`. No pair
+//!   at 21 steps or more.
+//!   Budget-limited runs repeat bit for bit (two concurrent runs of the
+//!   same 30,000-decision case: identical counts and final characteristic).
+//!
 //! # What is and is not claimed
 //!
 //! * Propagation is *sound*: it never removes a pair that occurs in a
@@ -236,6 +324,9 @@ struct Model {
     cons: Vec<Con>,
     adj: Vec<Vec<usize>>,
     kinds: Vec<(WordKind, isize)>,
+    /// Index of the first message-schedule constraint (all constraints
+    /// from here on belong to the expansion `W_t`, `t >= 16`).
+    first_sched: usize,
 }
 
 impl Model {
@@ -300,6 +391,7 @@ impl Model {
                 out: a(0),
             });
         }
+        let first_sched = cons.len();
         for t in 16..n {
             let ss0 = Self::sched(n, t, 0);
             let ss1 = Self::sched(n, t, 1);
@@ -319,7 +411,7 @@ impl Model {
                 }
             }
         }
-        Model { n, w, nwords, cons, adj, kinds }
+        Model { n, w, nwords, cons, adj, kinds, first_sched }
     }
 
     fn name(&self, id: usize) -> String {
@@ -537,11 +629,25 @@ impl Stats {
 pub struct PropConfig {
     /// Extract and use two-bit conditions.
     pub two_bit: bool,
+    /// Only the message-schedule constraints (`sigma0`, `sigma1` and the
+    /// expansion sums for `t >= 16`) are active; the step constraints are
+    /// skipped (used by [`message_search`]). A subset of sound revisions is
+    /// sound.
+    pub schedule_only: bool,
+    /// XOR-difference linear propagation of the `Sigma`/`sigma`
+    /// constraints: the XOR difference of the output is the same linear map
+    /// of the XOR difference of the input, so the bits whose difference is
+    /// known (`-` or `x` subsets) give a linear system over GF(2) per
+    /// constraint; Gaussian elimination finds every difference it implies
+    /// and every inconsistency (exact projection of that system). Off by
+    /// default (the search's behaviour is unchanged); on in
+    /// [`message_search`].
+    pub xor_linear: bool,
 }
 
 impl Default for PropConfig {
     fn default() -> Self {
-        PropConfig { two_bit: true }
+        PropConfig { two_bit: true, schedule_only: false, xor_linear: false }
     }
 }
 
@@ -946,6 +1052,88 @@ impl Characteristic {
         Ok(())
     }
 
+    /// See [`PropConfig::xor_linear`]. Variables `0..w` are the input
+    /// difference bits, `w..2w` the output difference bits; one equation per
+    /// output bit (a `shr` input beyond the word has difference 0).
+    fn revise_xor_linear(&mut self, ci: usize, dirty: &mut Vec<usize>, st: &mut Stats) -> Result<(), Contradiction> {
+        let model = self.model.clone();
+        let Con::Xor3 { src, sh, out } = &model.cons[ci] else { return Ok(()) };
+        let (src, out) = (*src, *out);
+        let w = model.w;
+        let node = |v: usize| if v < w { src * w + v } else { out * w + v - w };
+        let known = |me: &Self, v: usize| {
+            let g = me.bits[node(v)];
+            if g.subset_of(Gc::EQ) {
+                Some(false)
+            } else if g.subset_of(Gc::DIFF) {
+                Some(true)
+            } else {
+                None
+            }
+        };
+        let kv: Vec<Option<bool>> = (0..2 * w).map(|v| known(self, v)).collect();
+        if kv.iter().all(|k| k.is_some()) {
+            // Fully known: the bitslice revision already checked each row.
+            return Ok(());
+        }
+        let mut rows: Vec<(u128, bool)> = Vec::with_capacity(w);
+        for i in 0..w {
+            let mut vars: Vec<usize> = vec![w + i];
+            for s in sh {
+                match *s {
+                    Shift::Rot(r) => vars.push((i + r) % w),
+                    Shift::Shr(r) => {
+                        if i + r < w {
+                            vars.push(i + r)
+                        }
+                    }
+                }
+            }
+            let (mut m, mut rhs) = (0u128, false);
+            for v in vars {
+                match kv[v] {
+                    Some(d) => rhs ^= d,
+                    None => m ^= 1u128 << v,
+                }
+            }
+            if m == 0 {
+                if rhs {
+                    return Err(self.contra(out, i, "XOR-difference system inconsistent"));
+                }
+                continue;
+            }
+            rows.push((m, rhs));
+        }
+        // Reduced row echelon form.
+        let mut r = 0;
+        for col in 0..2 * w {
+            let bit = 1u128 << col;
+            let Some(p) = (r..rows.len()).find(|&k| rows[k].0 & bit != 0) else { continue };
+            rows.swap(r, p);
+            let (pm, pr) = rows[r];
+            for k in 0..rows.len() {
+                if k != r && rows[k].0 & bit != 0 {
+                    rows[k].0 ^= pm;
+                    rows[k].1 ^= pr;
+                }
+            }
+            r += 1;
+        }
+        for &(m, rhs) in &rows {
+            if m == 0 && rhs {
+                return Err(self.contra(out, 0, "XOR-difference system inconsistent"));
+            }
+            if m != 0 && m & (m - 1) == 0 {
+                let v = m.trailing_zeros() as usize;
+                let nd = node(v);
+                if self.narrow(nd, if rhs { Gc::DIFF } else { Gc::EQ }, st)? && !dirty.contains(&(nd / w)) {
+                    dirty.push(nd / w);
+                }
+            }
+        }
+        Ok(())
+    }
+
     fn check_groups(&mut self, dirty: &mut Vec<usize>, st: &mut Stats) -> Result<(), Contradiction> {
         let w = self.model.w;
         let groups = self.differ.clone();
@@ -1000,11 +1188,12 @@ impl Characteristic {
         Ok(())
     }
 
-    fn extract_edges(&mut self, st: &mut Stats) -> Result<(), Contradiction> {
+    fn extract_edges(&mut self, st: &mut Stats, schedule_only: bool) -> Result<(), Contradiction> {
         let model = self.model.clone();
         let w = model.w;
         let mut found: Vec<(usize, usize, bool)> = Vec::new();
-        for c in &model.cons {
+        let skip = if schedule_only { model.first_sched } else { 0 };
+        for c in &model.cons[skip..] {
             if matches!(c, Con::Add { .. }) {
                 continue;
             }
@@ -1134,11 +1323,14 @@ impl Characteristic {
         let model = self.model.clone();
         let nc = model.cons.len();
         let mut st = Stats::default();
-        let mut inq = vec![false; nc];
+        // Constraints below `lo` are never queued (schedule-only mode): they
+        // start and stay marked as queued.
+        let lo = if cfg.schedule_only { model.first_sched } else { 0 };
+        let mut inq: Vec<bool> = (0..nc).map(|c| c < lo).collect();
         let mut q: VecDeque<usize> = VecDeque::new();
         match start_words {
             None => {
-                for c in 0..nc {
+                for c in lo..nc {
                     inq[c] = true;
                     q.push_back(c);
                 }
@@ -1161,6 +1353,9 @@ impl Characteristic {
                 inq[c] = false;
                 dirty.clear();
                 self.revise(c, &mut dirty, &mut st)?;
+                if cfg.xor_linear {
+                    self.revise_xor_linear(c, &mut dirty, &mut st)?;
+                }
                 for &wd in &dirty {
                     for &c2 in &model.adj[wd] {
                         if !inq[c2] {
@@ -1173,7 +1368,7 @@ impl Characteristic {
             dirty.clear();
             self.check_groups(&mut dirty, &mut st)?;
             if cfg.two_bit && dirty.is_empty() {
-                self.extract_edges(&mut st)?;
+                self.extract_edges(&mut st, cfg.schedule_only)?;
                 self.apply_parity(&mut dirty, &mut st)?;
             }
             if dirty.is_empty() {
@@ -1467,6 +1662,22 @@ pub fn sfs_start(p: &Sha2Params, n: usize, words: &[usize], chaining: &Chaining)
 
 // ── Search ───────────────────────────────────────────────────────────────
 
+/// Order of the phase-1 (difference) decisions of [`search`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum DecisionOrder {
+    /// State words before message words, random order within each (by
+    /// seed, re-drawn at every restart).
+    #[default]
+    Default,
+    /// Dense part first: undetermined bits of `A`, `E` in increasing step
+    /// order (within a step `E_t` before `A_t`, since `A_t` is computed
+    /// from `E_t`; least significant bit first), then the remaining `W`
+    /// bits in step order. Critical bits from earlier restarts still go
+    /// first (otherwise every restart would retrace the same phase-1
+    /// path). Signs and values are decided as in `Default`.
+    StepOrder,
+}
+
 /// Budget and policy of [`search`].
 #[derive(Clone, Debug)]
 pub struct SearchOptions {
@@ -1502,6 +1713,8 @@ pub struct SearchOptions {
     pub probe_leaf: bool,
     /// Propagation options.
     pub prop: PropConfig,
+    /// Phase-1 decision order.
+    pub order: DecisionOrder,
 }
 
 impl Default for SearchOptions {
@@ -1519,6 +1732,7 @@ impl Default for SearchOptions {
             eager_signs: true,
             probe_leaf: true,
             prop: PropConfig::default(),
+            order: DecisionOrder::Default,
         }
     }
 }
@@ -1623,9 +1837,23 @@ struct Order {
     first: Vec<bool>,
 }
 
-fn choose(ch: &Characteristic, ord: &Order, critical: &[usize], eager: bool) -> Option<(usize, u8)> {
+fn choose(ch: &Characteristic, ord: &Order, critical: &[usize], eager: bool, order: DecisionOrder) -> Option<(usize, u8)> {
     let m = &ch.model;
     let w = m.w;
+    // Phase-1 preference: `better(a, b)` when `a` goes before `b`.
+    let step_key = |nd: usize| {
+        let (kind, t) = m.kinds[nd / w];
+        let rank = match kind {
+            WordKind::E => 0usize,
+            WordKind::A => 1,
+            _ => 2,
+        };
+        ((t + 4) as usize, rank, nd % w)
+    };
+    let better = |a: usize, b: usize| match order {
+        DecisionOrder::Default => ord.prio[a] < ord.prio[b],
+        DecisionOrder::StepOrder => step_key(a) < step_key(b),
+    };
     let crit_of = |cls: Class| critical.iter().copied().find(|&nd| classify(ch.bits[nd]) == cls && m.is_primary(nd / w));
     // Phase 1.
     let mut best_state: Option<usize> = None;
@@ -1651,7 +1879,7 @@ fn choose(ch: &Characteristic, ord: &Order, critical: &[usize], eager: bool) -> 
             match cls {
                 Class::Open => {
                     let slot = if kind == WordKind::W { &mut best_w } else { &mut best_state };
-                    if slot.map_or(true, |o| ord.prio[nd] < ord.prio[o]) {
+                    if slot.map_or(true, |o| better(nd, o)) {
                         *slot = Some(nd);
                     }
                 }
@@ -1851,7 +2079,7 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
             if stats.decisions >= opts.max_decisions || t0.elapsed().as_secs_f64() >= opts.wall_seconds {
                 return finish(Outcome::Budget, stats, cur, None, last_contra, false);
             }
-            let Some((node, phase)) = choose(&cur, &ord, &critical, opts.eager_signs) else {
+            let Some((node, phase)) = choose(&cur, &ord, &critical, opts.eager_signs, opts.order) else {
                 let pair = cur.extract_pair(start);
                 if pair.is_none() {
                     // Cannot happen when every bit is a single pair; report
@@ -1969,6 +2197,292 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
     }
 }
 
+// ── Staged search: message stage, then state stage ──────────────────────
+
+/// The message-stage start: `W_t` is `?` for `t in words` (`t < n`) and
+/// `-` otherwise (both for `t < 16` and for expanded words); one difference
+/// group over `words`. `A`, `E` and the step auxiliaries are `?` and play no
+/// role (they are not touched by schedule-only propagation).
+pub fn message_start(p: &Sha2Params, n: usize, words: &[usize]) -> Characteristic {
+    let mut ch = Characteristic::new(p, n);
+    for t in 0..n {
+        let g = if words.contains(&t) { GcWord::any(p.w) } else { GcWord::equal(p.w) };
+        ch.set_word(ch.id_w(t), &g);
+    }
+    ch.differ = vec![words.iter().filter(|&&t| t < n).map(|&t| ch.id_w(t)).collect()];
+    ch
+}
+
+/// Budget and policy of [`message_search`].
+#[derive(Clone, Debug)]
+pub struct MessageOptions {
+    /// Seed: chooses the first sign of every `x` bit (nothing else; the
+    /// bit order is fixed).
+    pub seed: u64,
+    /// Decisions over the whole enumeration.
+    pub max_decisions: u64,
+    /// Wall-clock limit in seconds.
+    pub wall_seconds: f64,
+    /// Stop after this many distinct solutions (at least 1).
+    pub solutions: usize,
+    /// Use two-bit conditions in the schedule-only propagation.
+    pub two_bit: bool,
+    /// Use XOR-difference linear propagation ([`PropConfig::xor_linear`]).
+    pub xor_linear: bool,
+    /// One difference group per word of the set (every word differs)
+    /// instead of one group over the set.
+    pub every_word: bool,
+}
+
+impl Default for MessageOptions {
+    fn default() -> Self {
+        MessageOptions {
+            seed: 1,
+            max_decisions: 10_000_000,
+            wall_seconds: 60.0,
+            solutions: 1,
+            two_bit: true,
+            xor_linear: true,
+            every_word: false,
+        }
+    }
+}
+
+/// How a message-stage search ended.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MessageOutcome {
+    /// At least one solution was found.
+    Solution,
+    /// No solution exists (start refuted by propagation, or the search
+    /// space was exhausted without a solution).
+    Contradiction,
+    /// A budget ran out before the first solution.
+    Budget,
+}
+
+/// One signed message characteristic.
+#[derive(Clone, Debug)]
+pub struct MessageSolution {
+    /// Conditions of `W_0..W_{n-1}` after schedule-only propagation: every
+    /// bit `-`, `u` or `n` (or `0`/`1` where the propagation fixed a value).
+    pub w: Vec<GcWord>,
+    /// Hamming weight (number of differing bits) of each `W_t`.
+    pub weights: Vec<usize>,
+    /// Sum of `weights`.
+    pub total_weight: usize,
+    /// The full schedule-only characteristic (`W`, `s0`, `s1` words and
+    /// two-bit edges; state words `?`).
+    pub characteristic: Characteristic,
+}
+
+impl MessageSolution {
+    /// Signed difference string of `W_t` (MSB first): `-` for equal bits,
+    /// `u`/`n` for signed differences, `x` for an unsigned difference, `?`
+    /// otherwise; values are dropped.
+    pub fn diff_string(&self, t: usize) -> String {
+        signed_diff(&self.w[t]).render()
+    }
+}
+
+/// Result of [`message_search`].
+#[derive(Clone, Debug)]
+pub struct MessageResult {
+    /// How it ended.
+    pub outcome: MessageOutcome,
+    /// Distinct solutions in the order found (at most `solutions`).
+    pub solutions: Vec<MessageSolution>,
+    /// Counters (`phase_decisions[0]` differences, `[1]` signs).
+    pub stats: SearchStats,
+    /// The refuting contradiction on `Contradiction`, else the last one.
+    pub contradiction: Option<Contradiction>,
+    /// The whole search space was enumerated: there are no solutions
+    /// beyond `solutions`.
+    pub exhausted: bool,
+}
+
+/// Every bit mapped to its difference class with the sign kept: subsets of
+/// `-` become `-`, `u`/`n` stay, other subsets of `x` become `x`, the rest
+/// `?`. Used to fix the message differences without fixing values.
+pub fn signed_diff(g: &GcWord) -> GcWord {
+    GcWord {
+        bits: g
+            .bits
+            .iter()
+            .map(|&b| {
+                if b.subset_of(Gc::EQ) {
+                    Gc::EQ
+                } else if b == Gc::UP || b == Gc::DOWN {
+                    b
+                } else if b.subset_of(Gc::DIFF) {
+                    Gc::DIFF
+                } else {
+                    Gc::ANY
+                }
+            })
+            .collect(),
+    }
+}
+
+/// Message stage of the staged search: a depth-first search over the
+/// differences and signs of the `W` bits of [`message_start`] with only
+/// the schedule constraints active ([`PropConfig::schedule_only`]). Bits
+/// are decided in word-index order, least significant bit first; a `?`
+/// bit is tried as `-` first, then `x`; an `x` bit's sign is decided at
+/// once, first sign by seed. Values are never decided. After a solution
+/// the search backtracks from it, so later solutions differ from earlier
+/// ones in at least one signed bit (an `x` where there was a `-`, or the
+/// opposite sign). `Contradiction` with no solution is a proof that no
+/// signed pattern passes the schedule constraints (complete branching);
+/// it is not a proof about the state.
+pub fn message_search(p: &Sha2Params, n: usize, words: &[usize], opts: &MessageOptions) -> MessageResult {
+    let t0 = Instant::now();
+    let cfg = PropConfig { two_bit: opts.two_bit, schedule_only: true, xor_linear: opts.xor_linear };
+    let mut stats = SearchStats::default();
+    let mut cur = message_start(p, n, words);
+    if opts.every_word {
+        cur.differ = words.iter().filter(|&&t| t < n).map(|&t| vec![cur.id_w(t)]).collect();
+    }
+    let w = p.w;
+    let mut sols: Vec<MessageSolution> = Vec::new();
+    let finish = |outcome: MessageOutcome,
+                  mut stats: SearchStats,
+                  sols: Vec<MessageSolution>,
+                  contra: Option<Contradiction>,
+                  exhausted: bool| {
+        stats.seconds = t0.elapsed().as_secs_f64();
+        let outcome = if sols.is_empty() { outcome } else { MessageOutcome::Solution };
+        MessageResult { outcome, solutions: sols, stats, contradiction: contra, exhausted }
+    };
+    stats.propagations += 1;
+    match cur.fixpoint(None, &cfg) {
+        Err(c) => return finish(MessageOutcome::Contradiction, stats, sols, Some(c), true),
+        Ok(s) => stats.revisions += s.revisions,
+    }
+    let mut rng = StdRng::seed_from_u64(opts.seed);
+    let first_up: Vec<bool> = (0..n * w).map(|_| rng.gen::<bool>()).collect();
+    let w_lo = cur.id_w(0) * w;
+    let next = |ch: &Characteristic| -> Option<usize> {
+        (w_lo..w_lo + n * w).find(|&nd| matches!(classify(ch.bits[nd]), Class::Open | Class::Cross))
+    };
+    let mut trail: Vec<Frame> = Vec::new();
+    let mut last_contra: Option<Contradiction> = None;
+    loop {
+        if stats.decisions >= opts.max_decisions || t0.elapsed().as_secs_f64() >= opts.wall_seconds {
+            return finish(MessageOutcome::Budget, stats, sols, last_contra, false);
+        }
+        let mut res = match next(&cur) {
+            None => {
+                let wv: Vec<GcWord> = (0..n).map(|t| cur.word(cur.id_w(t))).collect();
+                let weights: Vec<usize> =
+                    wv.iter().map(|g| g.bits.iter().filter(|b| b.subset_of(Gc::DIFF)).count()).collect();
+                let total_weight = weights.iter().sum();
+                sols.push(MessageSolution { w: wv, weights, total_weight, characteristic: cur.clone() });
+                if sols.len() >= opts.solutions.max(1) {
+                    return finish(MessageOutcome::Solution, stats, sols, last_contra, false);
+                }
+                // Backtrack from the leaf to enumerate the next solution.
+                Err(None)
+            }
+            Some(nd) => {
+                let g = cur.bits[nd];
+                let (v1, v2, phase) = match classify(g) {
+                    Class::Open => (g.intersect(Gc::EQ), g.intersect(Gc::DIFF), 1u8),
+                    _ => {
+                        let up = g.intersect(Gc::UP);
+                        let dn = g.intersect(Gc::DOWN);
+                        if first_up[nd - w_lo] {
+                            (up, dn, 2)
+                        } else {
+                            (dn, up, 2)
+                        }
+                    }
+                };
+                stats.phase_reached = stats.phase_reached.max(phase);
+                stats.phase_decisions[(phase - 1) as usize] += 1;
+                let (snap, el) = cur.snapshot();
+                trail.push(Frame { bits: snap, edges_len: el, node: nd, alt: v2, alt_tried: false, phase });
+                stats.max_depth = stats.max_depth.max(trail.len());
+                stats.decisions += 1;
+                cur.decide(nd, v1, &cfg, &mut stats).map_err(Some)
+            }
+        };
+        while let Err(c) = res {
+            if let Some(c) = c {
+                stats.contradictions += 1;
+                last_contra = Some(c);
+            }
+            loop {
+                let Some(fr) = trail.last_mut() else {
+                    let contra = if sols.is_empty() { last_contra } else { None };
+                    return finish(MessageOutcome::Contradiction, stats, sols, contra, true);
+                };
+                cur.restore(&fr.bits, fr.edges_len);
+                if !fr.alt_tried {
+                    fr.alt_tried = true;
+                    let (nd, alt) = (fr.node, fr.alt);
+                    stats.decisions += 1;
+                    res = cur.decide(nd, alt, &cfg, &mut stats).map_err(Some);
+                    break;
+                }
+                trail.pop();
+            }
+        }
+    }
+}
+
+/// Inclusive step window `lo..=hi` of a state template.
+pub type StepWindow = std::ops::RangeInclusive<isize>;
+
+/// Start characteristic of the state stage: `W_t` fixed to the signed
+/// differences of `msg` ([`signed_diff`]: `-`, `u`, `n`, values unknown);
+/// chaining value per `chaining`; `A_t` (`E_t`) is `?` for `t` in
+/// `a_window` (`e_window`) and `-` elsewhere, or, with no window, `?` for
+/// `t = 0..n-5` as in [`sfs_start`]; `A_t`, `E_t` for `t = n-4..n-1` are
+/// always `-` (equal state after the last step). One difference group over
+/// `words`. Not propagated (see [`staged_start_propagated`]).
+pub fn staged_start(
+    p: &Sha2Params,
+    n: usize,
+    words: &[usize],
+    msg: &[GcWord],
+    a_window: Option<&StepWindow>,
+    e_window: Option<&StepWindow>,
+    chaining: &Chaining,
+) -> Characteristic {
+    assert_eq!(msg.len(), n, "one message word per step");
+    let mut ch = sfs_start(p, n, words, chaining);
+    for (t, g) in msg.iter().enumerate() {
+        ch.set_word(ch.id_w(t), &signed_diff(g));
+    }
+    for t in 0..n as isize {
+        let tail = t >= n as isize - 4;
+        if let Some(win) = a_window {
+            let g = if win.contains(&t) && !tail { GcWord::any(p.w) } else { GcWord::equal(p.w) };
+            ch.set_word(ch.id_a(t), &g);
+        }
+        if let Some(win) = e_window {
+            let g = if win.contains(&t) && !tail { GcWord::any(p.w) } else { GcWord::equal(p.w) };
+            ch.set_word(ch.id_e(t), &g);
+        }
+    }
+    ch
+}
+
+/// [`staged_start`] followed by one full propagation; a contradiction
+/// means the template is infeasible for this message solution.
+pub fn staged_start_propagated(
+    p: &Sha2Params,
+    n: usize,
+    words: &[usize],
+    msg: &[GcWord],
+    a_window: Option<&StepWindow>,
+    e_window: Option<&StepWindow>,
+    chaining: &Chaining,
+) -> Result<Characteristic, Contradiction> {
+    let mut ch = staged_start(p, n, words, msg, a_window, e_window, chaining);
+    propagate(&mut ch)?;
+    Ok(ch)
+}
 
 #[cfg(test)]
 mod tests {
@@ -2326,7 +2840,7 @@ mod tests {
             for (o, v) in outs.iter().zip(out_vals) {
                 ch.set_bit(s1, *o, if v { Gc::ONE } else { Gc::ZERO });
             }
-            let without = propagate_with(&mut ch.clone(), &PropConfig { two_bit: false });
+            let without = propagate_with(&mut ch.clone(), &PropConfig { two_bit: false, ..PropConfig::default() });
             assert!(without.is_ok(), "bitslices alone must not see it");
             let with = propagate(&mut ch);
             if odd {
@@ -2428,5 +2942,275 @@ mod tests {
         eprintln!("C3: outcome {:?} {:?} {:?}", res.outcome, res.stats, res.contradiction);
         assert_ne!(res.outcome, Outcome::Pair);
         assert!(res.pair.is_none());
+    }
+
+    /// Signed message differences (`W_0..W_{n-1}`) of a concrete pair.
+    fn pair_msg_diffs(p: &Sha2Params, n: usize, h: &[u64; 8], m1: &[u64; 16], m2: &[u64; 16]) -> Vec<GcWord> {
+        let ch = from_pair(p, n, h, m1, m2);
+        (0..n).map(|t| signed_diff(&ch.word(ch.id_w(t)))).collect()
+    }
+
+    /// Message-stage soundness: schedule-only propagation of the signed
+    /// message differences of concrete pairs (route-1 20-step pairs, and
+    /// random multi-word differences over 24 and 30 steps, expansion
+    /// active) finds no contradiction and keeps the pair; a fully
+    /// determined pair is unchanged by it.
+    #[test]
+    fn s0_schedule_only_propagation_sound_on_concrete_pairs() {
+        let p = Sha2Params::sha256();
+        let cfg = PropConfig { schedule_only: true, xor_linear: true, ..PropConfig::default() };
+        let check = |n: usize, h: [u64; 8], m1: [u64; 16], m2: [u64; 16]| {
+            let mut full = from_pair(&p, n, &h, &m1, &m2);
+            assert_eq!(propagate_with(&mut full, &cfg).expect("full pair").bits_changed, 0);
+            let diffs = pair_msg_diffs(&p, n, &h, &m1, &m2);
+            let words: Vec<usize> = (0..n).filter(|&t| diffs[t].bits.iter().any(|b| *b != Gc::EQ)).collect();
+            let mut ch = message_start(&p, n, &words);
+            for t in 0..n {
+                ch.set_word(ch.id_w(t), &diffs[t]);
+            }
+            assert!(satisfies(&ch, &h, &m1, &m2));
+            propagate_with(&mut ch, &cfg).unwrap_or_else(|e| panic!("n={n}: schedule-only contradicted: {e}"));
+            assert!(satisfies(&ch, &h, &m1, &m2), "n={n}: schedule-only propagation removed the pair");
+            // The same with only the words' positions known (`?` inside).
+            let mut ch = message_start(&p, n, &words);
+            propagate_with(&mut ch, &cfg).expect("message_start of a real pair");
+            assert!(satisfies(&ch, &h, &m1, &m2));
+        };
+        for seed in 1..=3u64 {
+            let c = sfs_by_local_collision(&p, 20, seed).expect("route-1 pair");
+            check(20, be8(&c.chaining, 32), be16(&c.m1, 32), be16(&c.m2, 32));
+        }
+        let mut rng = StdRng::seed_from_u64(5);
+        for n in [24usize, 30] {
+            for _ in 0..3 {
+                let h: [u64; 8] = std::array::from_fn(|_| rng.gen::<u32>() as u64);
+                let m1: [u64; 16] = std::array::from_fn(|_| rng.gen::<u32>() as u64);
+                let mut m2 = m1;
+                for _ in 0..3 {
+                    m2[rng.gen_range(0..16)] ^= rng.gen::<u32>() as u64 & rng.gen::<u32>() as u64;
+                }
+                check(n, h, m1, m2);
+            }
+        }
+        // The XOR-linear rule on the full model (all constraints) keeps
+        // route-1 pairs in their difference-only characteristic.
+        let full = PropConfig { xor_linear: true, ..PropConfig::default() };
+        for seed in 1..=2u64 {
+            let c = sfs_by_local_collision(&p, 20, seed).unwrap();
+            let (h, m1, m2) = (be8(&c.chaining, 32), be16(&c.m1, 32), be16(&c.m2, 32));
+            let mut loose = differences_only(&from_pair(&p, 20, &h, &m1, &m2));
+            propagate_with(&mut loose, &full).expect("xor_linear on a real pair");
+            assert!(satisfies(&loose, &h, &m1, &m2));
+        }
+    }
+
+    /// The XOR-difference linear rule is the exact projection of the
+    /// per-constraint difference system: brute force over all input XOR
+    /// differences on 8-bit toy words, for `Sigma0` (rotations) and the
+    /// schedule `sigma0` (with a shift).
+    #[test]
+    fn xor_linear_is_exact_projection() {
+        let p = toy(8);
+        let base = Characteristic::new(&p, 17);
+        let model = base.model.clone();
+        let picks = [0usize, model.first_sched];
+        let mut rng = StdRng::seed_from_u64(13);
+        for ci in picks {
+            let Con::Xor3 { src, sh, out } = model.cons[ci].clone() else { panic!("not xor") };
+            let lin = |d: u64| {
+                sh.iter().fold(0u64, |acc, s| {
+                    acc ^ match *s {
+                        Shift::Rot(r) => ((d >> r) | (d << (8 - r))) & 255,
+                        Shift::Shr(r) => d >> r,
+                    }
+                })
+            };
+            for _ in 0..500 {
+                let mut ch = base.clone();
+                let cls = |rng: &mut StdRng| match rng.gen_range(0..4) {
+                    0 => Gc::EQ,
+                    1 => Gc::DIFF,
+                    _ => Gc::ANY,
+                };
+                for b in 0..8 {
+                    ch.set_bit(src, b, cls(&mut rng));
+                    ch.set_bit(out, b, cls(&mut rng));
+                }
+                let ok_bit = |g: Gc, d: bool| if d { !g.intersect(Gc::DIFF).is_empty() } else { !g.intersect(Gc::EQ).is_empty() };
+                let mut seen = [[false; 2]; 16];
+                for d in 0..256u64 {
+                    let o = lin(d);
+                    let fits = (0..8).all(|b| ok_bit(ch.bit(src, b), d >> b & 1 == 1) && ok_bit(ch.bit(out, b), o >> b & 1 == 1));
+                    if fits {
+                        for b in 0..8 {
+                            seen[b][(d >> b & 1) as usize] = true;
+                            seen[8 + b][(o >> b & 1) as usize] = true;
+                        }
+                    }
+                }
+                let any = seen.iter().any(|s| s[0] || s[1]);
+                let before = ch.clone();
+                let r = ch.revise_xor_linear(ci, &mut Vec::new(), &mut Stats::default());
+                assert_eq!(r.is_ok(), any, "constraint {ci}: satisfiable mismatch");
+                if !any {
+                    continue;
+                }
+                for v in 0..16 {
+                    let (id, b) = if v < 8 { (src, v) } else { (out, v - 8) };
+                    let expect = match seen[v] {
+                        [true, false] => before.bit(id, b).intersect(Gc::EQ),
+                        [false, true] => before.bit(id, b).intersect(Gc::DIFF),
+                        _ => before.bit(id, b),
+                    };
+                    assert_eq!(ch.bit(id, b), expect, "constraint {ci} var {v}");
+                }
+            }
+        }
+    }
+
+    /// Message stage on {5,6,7,8,13}, n = 20: solutions exist (the schedule
+    /// does not constrain these words at 20 steps), three distinct ones are
+    /// enumerated, and the signed message differences of route-1 pairs pass
+    /// the message-only propagation. On {3,11}: refuted (`W_19` equal forces
+    /// `W_3` equal, then `W_18` equal forces `W_11` equal).
+    #[test]
+    fn s1_message_stage_positive_and_negative() {
+        let p = Sha2Params::sha256();
+        let words = [5usize, 6, 7, 8, 13];
+        let opts = MessageOptions { solutions: 3, ..MessageOptions::default() };
+        let r = message_search(&p, 20, &words, &opts);
+        assert_eq!(r.outcome, MessageOutcome::Solution);
+        assert_eq!(r.solutions.len(), 3);
+        for (i, s) in r.solutions.iter().enumerate() {
+            assert!(s.total_weight >= 1);
+            for t in 0..20 {
+                if !words.contains(&t) {
+                    assert_eq!(s.weights[t], 0);
+                }
+                assert!(s.w[t].bits.iter().all(|b| b.subset_of(Gc::EQ) || *b == Gc::UP || *b == Gc::DOWN));
+            }
+            for j in 0..i {
+                let differs = (0..20).any(|t| s.diff_string(t) != r.solutions[j].diff_string(t));
+                assert!(differs, "solutions {j} and {i} have the same signed pattern");
+            }
+            eprintln!(
+                "S1 solution {i}: weight {} {:?}",
+                s.total_weight,
+                words.iter().map(|&t| s.diff_string(t)).collect::<Vec<_>>()
+            );
+        }
+        let cfg = PropConfig { schedule_only: true, ..PropConfig::default() };
+        for seed in 1..=2u64 {
+            let c = sfs_by_local_collision(&p, 20, seed).expect("route-1 pair");
+            let (h, m1, m2) = (be8(&c.chaining, 32), be16(&c.m1, 32), be16(&c.m2, 32));
+            let diffs = pair_msg_diffs(&p, 20, &h, &m1, &m2);
+            let mut ch = message_start(&p, 20, &words);
+            for t in 0..20 {
+                ch.set_word(ch.id_w(t), &diffs[t]);
+            }
+            propagate_with(&mut ch, &cfg).expect("route-1 message differences are schedule-consistent");
+        }
+        let r = message_search(&p, 20, &[3, 11], &MessageOptions::default());
+        eprintln!("S1 {{3,11}}: {:?} {:?}", r.outcome, r.contradiction);
+        assert_eq!(r.outcome, MessageOutcome::Contradiction);
+        assert!(r.exhausted && r.solutions.is_empty());
+    }
+
+    /// Signed message differences of the 20-step pair that the plain
+    /// search finds from `sfs_start(.., {5,6,7,8,13}, ..)` with `seed`
+    /// (0.5..6 s per seed on the development host).
+    fn plain_search_msg_diffs(seed: u64) -> Vec<GcWord> {
+        let p = Sha2Params::sha256();
+        let start = sfs_start(&p, 20, &[5, 6, 7, 8, 13], &Chaining::Free);
+        let res = search(&start, &SearchOptions { seed, wall_seconds: 120.0, ..SearchOptions::default() });
+        let fp = assert_pair_ok(&res, 20);
+        pair_msg_diffs(&p, 20, &fp.chaining1, &fp.m1, &fp.m2)
+    }
+
+    fn staged_from(diffs: &[GcWord], a: Option<&StepWindow>, e: Option<&StepWindow>) -> Characteristic {
+        let p = Sha2Params::sha256();
+        staged_start_propagated(&p, 20, &[5, 6, 7, 8, 13], diffs, a, e, &Chaining::Free)
+            .expect("template of a known pair must be consistent")
+    }
+
+    /// Staged positive control: the state stage, started from the signed
+    /// message differences (values unknown) of the pair the plain search
+    /// finds with seed 2, with state windows `A 5..=5`, `E 5..=9` and step
+    /// order, finds a pair that is verified at 20 steps and not at 21.
+    /// State-search seeds 2 and 3 (770 and 12,541 decisions on the
+    /// development host); seed 1 also finds one but needs 96,250 decisions
+    /// (about 60 s), so it is left out to keep the test fast. The message
+    /// differences do not come from [`message_search`]: at 20 steps the
+    /// schedule leaves {5,6,7,8,13} unconstrained, so the message stage
+    /// alone returns weight-1 patterns that admit no local collision (see
+    /// the module docs).
+    #[test]
+    fn s2_staged_positive_control_with_windows() {
+        let diffs = plain_search_msg_diffs(2);
+        let start = staged_from(&diffs, Some(&(5..=5)), Some(&(5..=9)));
+        for seed in [2u64, 3] {
+            let opts = SearchOptions {
+                seed,
+                order: DecisionOrder::StepOrder,
+                max_decisions: 40_000,
+                wall_seconds: 300.0,
+                ..SearchOptions::default()
+            };
+            let res = search(&start, &opts);
+            eprintln!("S2 seed {seed}: {:?} in {:.2} s: {:?}", res.outcome, res.stats.seconds, res.stats);
+            let fp = assert_pair_ok(&res, 20);
+            assert_eq!(fp.verified_ir_at_n_plus_1, Some(false));
+            assert!(satisfies(&start, &fp.chaining1, &fp.m1, &fp.m2));
+            let got = pair_msg_diffs(&start.params, 20, &fp.chaining1, &fp.m1, &fp.m2);
+            assert_eq!(got, diffs, "the pair must have exactly the fixed signed message differences");
+        }
+    }
+
+    /// Staged without windows (state `?` on steps 0..15, as `sfs_start`):
+    /// same message differences, seed 2. On this start the propagated
+    /// template with windows and without are compared and printed.
+    #[test]
+    fn s3_staged_without_windows() {
+        let diffs = plain_search_msg_diffs(2);
+        let start = staged_from(&diffs, None, None);
+        let win = staged_from(&diffs, Some(&(5..=5)), Some(&(5..=9)));
+        eprintln!(
+            "S3: propagated census without windows {:?}, with windows {:?}, identical: {}",
+            start.bit_census(),
+            win.bit_census(),
+            start.render() == win.render()
+        );
+        let opts = SearchOptions {
+            seed: 2,
+            order: DecisionOrder::StepOrder,
+            max_decisions: 40_000,
+            wall_seconds: 300.0,
+            ..SearchOptions::default()
+        };
+        let res = search(&start, &opts);
+        eprintln!("S3: {:?} in {:.2} s: {:?}", res.outcome, res.stats.seconds, res.stats);
+        let fp = assert_pair_ok(&res, 20);
+        assert_eq!(fp.verified_ir_at_n_plus_1, Some(false));
+    }
+
+    /// `StepOrder` and `Default` give the same result on a fully determined
+    /// characteristic (no decision is made by either).
+    #[test]
+    fn s4_orders_agree_on_determined_characteristic() {
+        let p = Sha2Params::sha256();
+        let c = sfs_by_local_collision(&p, 20, 1).unwrap();
+        let (h, m1, m2) = (be8(&c.chaining, 32), be16(&c.m1, 32), be16(&c.m2, 32));
+        let mut ch = from_pair(&p, 20, &h, &m1, &m2);
+        ch.differ = sfs_start(&p, 20, &[5, 6, 7, 8, 13], &Chaining::Free).differ;
+        let mut out = Vec::new();
+        for order in [DecisionOrder::Default, DecisionOrder::StepOrder] {
+            let res = search(&ch, &SearchOptions { order, ..SearchOptions::default() });
+            assert_eq!(res.outcome, Outcome::Pair);
+            assert_eq!(res.stats.decisions, 0);
+            let fp = res.pair.unwrap();
+            assert_eq!((fp.chaining1, fp.m1, fp.m2), (h, m1, m2));
+            out.push(res.final_char.render_full());
+        }
+        assert_eq!(out[0], out[1]);
     }
 }
