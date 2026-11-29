@@ -160,9 +160,13 @@ fn machine_matches_ir_and_inverts() {
 
 /// Aumasson et al. (FSE 2008): ID = bit 13 of state word 13 (our block bit
 /// `13*32 + 13`, RFC 8439 word order, bit `k` = value `2^k`), OD = bit 0 of
-/// word 11 after 3 rounds. The bias is usually quoted as `|ε_d| ≈ 0.0272`
-/// (a commonly quoted value; this was not checked against the paper or the
-/// research-kb, and it is given to three digits without an error bar).
+/// word 11 after 3 rounds. The paper (Section 3.5, ePrint text read through
+/// the Wayback Machine, see `docs/symmetric-source-check.md`) prints
+/// `|ε*_d| = 0.026`, a median over keys, for both ChaCha6 and ChaCha7, and
+/// does not give the sign. The value `0.0272` quoted elsewhere is not in
+/// that text. Our measurement below (about 0.0275 in magnitude) is about 6%
+/// above the paper's printed figure; it differs, and the paper gives two
+/// digits and no error bar.
 /// Measured at full 32-bit width with 2^24 pairs (random key and
 /// counter/nonce, constants fixed, state before the feed-forward). The
 /// assertion is that `ε` is negative with `|ε|` in `[0.0262, 0.0282]`, a
@@ -360,9 +364,16 @@ fn explore_speck_table() {
 /// 2^248 (ChaCha7, Aumasson et al. 2008); the gap comes from a measured
 /// `ε_a` about twice the value implied by the paper. WP9 measured the
 /// variants of the `ε_a` procedure (`pnb_variant_table`, `pnb` module docs):
-/// fixing the PNB guess to 0 gives 2^138.5 / 2^247.3, within one bit of the
-/// published values, so that variant is selectable ([`PnbFill::Zero`]) and
-/// the default stays as it is. The ChaCha6 `γ = 0.5` row (about 2^129) sits at a cliff
+/// fixing the PNB guess to 0, which is the paper's described method ("a
+/// fixed value (e.g. all zero)", Section 3.3; random fill is not in the
+/// paper), gives 2^138.5 / 2^247.3, consistent within about 1 bit with the
+/// published values, not a reproduction: the paper's printed `ε*_a` is 0.018
+/// / 0.023 against our 0.0214 / 0.0307, and the paper takes the median over
+/// keys where our table reports the mean (a candidate cause, untested). The
+/// variant is selectable ([`PnbFill::Zero`]) and the default stays as it is.
+/// Naming: the `m` of these rows (147 and 35) is the paper's `n`, the number
+/// of PNBs. With `r = 3` the backward pass inverts `R − r` rounds, 3 for
+/// ChaCha6 and 4 for ChaCha7, as in the paper. The ChaCha6 `γ = 0.5` row (about 2^129) sits at a cliff
 /// edge (its direct `ε*` is only about 2.7σ even at 2^30 draws in an
 /// independent run) and is not asserted; the asserted windows use the
 /// robust rows (`γ >= 0.6` for ChaCha6, `γ >= 0.4` for ChaCha7), and the
@@ -697,7 +708,10 @@ fn variant_row(
 /// `ε_a` measurement is run on ChaCha6 (`γ = 0.6`, ID (13,13), OD (11,0),
 /// `r = 3`) and ChaCha7 (`γ = 0.5`) with the same seed (so the same keys),
 /// 2^26 pairs per cell as 4096 keys × 2^14 draws, and printed with the
-/// implied `log2 T`. Published: 2^139 / 2^248 (Aumasson et al., FSE 2008).
+/// implied `log2 T`. Published: 2^139 / 2^248 (Aumasson et al., FSE 2008;
+/// the paper's printed `ε*_a` are 0.018 / 0.023 and `|ε*_d| = 0.026`, medians
+/// over keys, against our means). `PnbFill::Zero` is the paper's described
+/// fill ("a fixed value (e.g. all zero)"); `Random` is not in the paper.
 /// Run once: `cargo test --release --lib pnb_variant_table -- --ignored
 /// --nocapture`.
 #[test]
