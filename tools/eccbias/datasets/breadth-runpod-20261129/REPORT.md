@@ -37,11 +37,11 @@ joins Go ≥ 1.20 (rejection sampling).
 | pycryptodome, PyNaCl (libsodium), coincurve (libsecp256k1) | 4.6.0, 1.6.2, 21.0.0 |
 | synthetic controls (P-256, 10^5) | uniform, modred64, topbit, clamp, short, k_top8zero, k_rfc6979 |
 
-- Not measured, and why: gnupg 2.1.18 / libgcrypt 1.7.6 (Debian 9) hung on its first batch key
-  generation (no output for 90 minutes; GnuPG 2.1 reads the blocking `/dev/random` in a container), which
-  also trapped that pod's finished cells; the runner now caps each cell, and Debian 9 was rerun without
-  gpg. `pylibs-old` (python-ecdsa 0.13.3, pycryptodome 3.9.9, PyNaCl 1.4, coincurve 13) is pure Python
-  and still running; it is added when it ends. Debian 8 and Ubuntu 16.04 images were not reachable (EOL
+- Not measured in this analysis, and since added: gnupg 2.1.18 / libgcrypt 1.7.6 (Debian 9) and
+  `pylibs-old` (python-ecdsa 0.13.3, pycryptodome 3.9.9, PyNaCl 1.4, coincurve 13). Both are in the
+  [addendum](#addendum-230-sources-gnupg-21-and-old-python-pins) below. The gnupg 2.1 cells first looked
+  hung. They were in fact slow: about 1 s per key, so a 10^4-key cell needs about 85 min and printed
+  nothing until it ended. The `/dev/random` explanation first given here was never shown. Debian 8 and Ubuntu 16.04 images were not reachable (EOL
   mirrors). Planted arms `halfrange`, `lsbzero`, `k_lsbzero` and `k_highs` ran at 10^3 in the
   demonstration and in the tests, not at 10^5 here.
 - Control for the source-build arm: OpenSSL 1.1.1w from the Debian 11 package and from the openssl.org
@@ -124,8 +124,8 @@ versions; within a group the versions are indistinguishable.
 - Origin attribution of EC keys from correct modern implementations therefore rests on how keys and
   signatures are stored and encoded (stored clamp, PKCS#8 vs SEC1, low-s, deterministic nonces), not
   on the scalar or nonce values: the opposite of RSA, where RSABias reads the primes.
-- Not covered: gnupg 2.1 / libgcrypt 1.7 and the old Python library pins (see above), other implementations (BoringSSL, mbedTLS,
-  wolfSSL, Rust, Java, .NET, hardware), and implementations with known historical nonce flaws, which
+- Not covered here: other implementations (BoringSSL, .NET, hardware; Java, Bouncy Castle, Rust, Mbed TLS
+  and wolfSSL are in [breadth-runpod-20261129-more](../breadth-runpod-20261129-more/REPORT.md)), and implementations with known historical nonce flaws, which
   is where the nonce features would earn their place.
 
 ## Reproduce
@@ -141,3 +141,35 @@ against the expected A/A distance; synthetic arms reproduce exactly.
 2026-11-29 demonstration report for the standards consulted. Go source behaviour (`randFieldElement`
 before 1.20, nistec after) is stated from the Go standard library; RFC 7748 for the X25519 clamp;
 RFC 9580 §5.5.5.6 for OpenPGP Curve25519 secret byte order.
+
+## Addendum: 230 sources (gnupg 2.1 and old Python pins)
+
+Re-analysis of the 214 sources above plus 16 more, under the same protocol. Files: [addendum-230/](addendum-230/),
+with tables in [addendum-230/TABLES.md](addendum-230/TABLES.md). All results are `[pcc:unverified]`.
+
+- **Added sources.**
+  - gnupg 2.1.18 / libgcrypt 1.7.6 (Debian 9, P-256 and Ed25519, 5000 keys × 2 replicates). The pod ran
+    at the `claude/eccbias-gpg21-clock` head (#2167): gpg 2.1 on the real clock. Each cell took about
+    47 min.
+  - python-ecdsa 0.13.3 (P-256, secp256k1), pycryptodome 3.9.9 (P-256), PyNaCl 1.4.0 (X25519, Ed25519) and
+    coincurve 13.0.0 (secp256k1), all on Python 3.8, 10^5 keys × 2 replicates.
+  - In total, 230 sources and 2.00 × 10^7 keys. d·G = Q was checked on every 20th key, with no failure.
+- **Admission.** All §4.5 controls pass, and every run1/run2 pair falls in the same group. The
+  `scalar_v1` cut rises from 0.365 to 0.518, because the 5000-key gnupg 2.1 sources are now the smallest.
+- **Uniform model.** 1062 scalar tests (level 9.4 × 10^-7) and 426 nonce tests (2.3 × 10^-6) give no
+  finding beyond the known structure: the stored X25519 clamp, and OpenPGP signatures carrying no
+  recoverable nonce. The smallest scalar p among the added sources is 0.0024 (gnupg 2.1 P-256 run2,
+  `clamped`).
+- **Groups.** Every added source joins the group of a later version of the same library:
+  - gnupg 2.1 with gnupg 2.2/2.4, on `scalar_v1`, `nonce_v1` and `encoding_v1` alike;
+  - python-ecdsa 0.13.3 with 0.16/0.19;
+  - pycryptodome 3.9.9 with 4.6;
+  - PyNaCl 1.4 with 1.6;
+  - coincurve 13 with 21 (low-s and RFC 6979 group).
+
+  So libgcrypt 1.7.6 draws scalars like 1.8–1.11, and the 2018–2020 Python pins draw like the current
+  ones.
+- **Still open.** The gnupg 2.1 plan had no X25519 cell, so whether libgcrypt 1.7 already stored the
+  clamped X25519 scalar is not measured.
+- **Attribution** (joint, α = 0, one key or signature, top-1): `scalar_v1` 61.6%, `nonce_v1` 52.9%,
+  `encoding_v1` 100%, close to the 214-source figures.
