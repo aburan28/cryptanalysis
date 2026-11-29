@@ -453,6 +453,113 @@ pub fn encode_rounds(
     state[..p.block_bits].to_vec()
 }
 
+/// A SHA-256 compression trajectory in CNF with every intermediate register
+/// and schedule word exposed ([`encode_sha256_trace`]); unlike
+/// [`encode_rounds`] this lets a caller constrain the *differential path*
+/// (register differences between two compressions).
+///
+/// `a[t + 3]` and `e[t + 3]` are the registers `a_t`, `e_t` after `t` steps
+/// (`t = -3..=n`; `a_0..a_{-3}` are the chaining words `A, B, C, D` and
+/// `e_0..e_{-3}` are `E, F, G, H`), so the state after `t` steps is
+/// `(a_t, a_{t-1}, a_{t-2}, a_{t-3}, e_t, e_{t-1}, e_{t-2}, e_{t-3})`.
+/// `w[t]` is the schedule word `W_t`. All words are 32 literals, LSB first.
+#[derive(Clone, Debug)]
+pub struct Sha256Trace {
+    /// `a_t` for `t = -3..=n`, at index `t + 3`.
+    pub a: Vec<Vec<Lit>>,
+    /// `e_t` for `t = -3..=n`, at index `t + 3`.
+    pub e: Vec<Vec<Lit>>,
+    /// `W_0..W_{n-1}`.
+    pub w: Vec<Vec<Lit>>,
+}
+
+impl Sha256Trace {
+    /// `a_t` (register after `t` steps), `t >= -3`.
+    pub fn a_at(&self, t: isize) -> &[Lit] {
+        &self.a[(t + 3) as usize]
+    }
+
+    /// `e_t` (register after `t` steps), `t >= -3`.
+    pub fn e_at(&self, t: isize) -> &[Lit] {
+        &self.e[(t + 3) as usize]
+    }
+}
+
+fn rotr_word(x: &[Lit], r: usize) -> Vec<Lit> {
+    let w = x.len();
+    (0..w).map(|i| x[(i + r) % w]).collect()
+}
+
+fn shr_word(x: &[Lit], r: usize) -> Vec<Lit> {
+    let w = x.len();
+    (0..w)
+        .map(|i| if i + r < w { x[i + r] } else { FALSE })
+        .collect()
+}
+
+fn xor3_word(b: &mut CnfBuilder, x: Vec<Lit>, y: Vec<Lit>, z: Vec<Lit>) -> Vec<Lit> {
+    let t = b.xor_word(&x, &y);
+    b.xor_word(&t, &z)
+}
+
+/// `W_t` for `t >= 16` from `W_{t-2}, W_{t-7}, W_{t-15}, W_{t-16}`
+/// (FIPS 180-4 section 6.2.2).
+fn schedule_word(b: &mut CnfBuilder, w: &[Vec<Lit>], t: usize) -> Vec<Lit> {
+    let x = &w[t - 2];
+    let s1 = xor3_word(b, rotr_word(x, 17), rotr_word(x, 19), shr_word(x, 10));
+    let y = &w[t - 15];
+    let s0 = xor3_word(b, rotr_word(y, 7), rotr_word(y, 18), shr_word(y, 3));
+    let u = b.add_word(&s1, &w[t - 7]);
+    let v = b.add_word(&s0, &w[t - 16]);
+    b.add_word(&u, &v)
+}
+
+/// Encode the first `n` steps of SHA-256 (no feed-forward) from the chaining
+/// words `h` (8 words, `A..H`) and the 16 message words `m`, exposing the
+/// whole trajectory. Gate caching makes two traces that share literals share
+/// the corresponding gates, so a pair of compressions with an equal prefix
+/// costs nothing for the prefix.
+pub fn encode_sha256_trace(
+    b: &mut CnfBuilder,
+    n: usize,
+    h: &[Vec<Lit>],
+    m: &[Vec<Lit>],
+) -> Sha256Trace {
+    use crate::hash::sha256::K;
+    assert_eq!(h.len(), 8);
+    assert_eq!(m.len(), 16);
+    let mut w: Vec<Vec<Lit>> = m.to_vec();
+    for t in 16..n {
+        let x = schedule_word(b, &w, t);
+        w.push(x);
+    }
+    w.truncate(n.max(16));
+    // a_{-3}, a_{-2}, a_{-1}, a_0 = D, C, B, A; e likewise = H, G, F, E
+    let mut a = vec![h[3].clone(), h[2].clone(), h[1].clone(), h[0].clone()];
+    let mut e = vec![h[7].clone(), h[6].clone(), h[5].clone(), h[4].clone()];
+    for t in 0..n {
+        let (at, a1, a2, a3) = (&a[t + 3], &a[t + 2], &a[t + 1], &a[t]);
+        let (et, e1, e2, e3) = (&e[t + 3], &e[t + 2], &e[t + 1], &e[t]);
+        // T1 = h + Sigma1(e) + Ch(e, f, g) + K_t + W_t
+        let s1 = xor3_word(b, rotr_word(et, 6), rotr_word(et, 11), rotr_word(et, 25));
+        let ch: Vec<Lit> = (0..32).map(|i| b.mux(et[i], e1[i], e2[i])).collect();
+        let kc = b.constant(K[t] as u64, 32);
+        let t1 = b.add_word(e3, &s1);
+        let t1 = b.add_word(&t1, &ch);
+        let t1 = b.add_word(&t1, &kc);
+        let t1 = b.add_word(&t1, &w[t]);
+        // T2 = Sigma0(a) + Maj(a, b, c)
+        let s0 = xor3_word(b, rotr_word(at, 2), rotr_word(at, 13), rotr_word(at, 22));
+        let maj: Vec<Lit> = (0..32).map(|i| b.maj(at[i], a1[i], a2[i])).collect();
+        let t2 = b.add_word(&s0, &maj);
+        let e_new = b.add_word(a3, &t1);
+        let a_new = b.add_word(&t1, &t2);
+        a.push(a_new);
+        e.push(e_new);
+    }
+    Sha256Trace { a, e, w }
+}
+
 /// Pack a bit-vector of values (IR bit order) into `u64` words.
 pub fn bits_to_words(bits: &[bool]) -> Vec<u64> {
     let mut out = vec![0u64; bits.len().div_ceil(64)];
@@ -553,5 +660,64 @@ mod tests {
         assert_eq!(v1, b.n_vars(), "second copy must add no variables");
         // sanity: eval is deterministic
         let _ = eval(&p, &[0u8; 64], &[0u8; 32]);
+    }
+
+    /// The exposed-trajectory SHA-256 encoder agrees with the IR on random
+    /// inputs: `a_n..e_{n-3}` plus the chaining value (feed-forward) give
+    /// the IR output, and `W_t` match the IR schedule through the reference
+    /// `compress` at 64 steps.
+    #[test]
+    fn sha256_trace_matches_ir() {
+        for (n, seed) in [(5usize, 11u64), (20, 12), (24, 13), (64, 14)] {
+            let mut r = SmallRng::seed_from_u64(seed);
+            let mut msg = [0u8; 64];
+            let mut hv = [0u8; 32];
+            r.fill(&mut msg[..]);
+            r.fill(&mut hv[..]);
+            let mut b = CnfBuilder::new();
+            let hw: Vec<Vec<Lit>> = (0..8).map(|_| b.fresh_vec(32)).collect();
+            let mw: Vec<Vec<Lit>> = (0..16).map(|_| b.fresh_vec(32)).collect();
+            let tr = encode_sha256_trace(&mut b, n, &hw, &mw);
+            for j in 0..8 {
+                let v = u32::from_be_bytes(hv[4 * j..4 * j + 4].try_into().unwrap());
+                for i in 0..32 {
+                    b.assert_const(hw[j][i], (v >> i) & 1 == 1);
+                }
+            }
+            for j in 0..16 {
+                let v = u32::from_be_bytes(msg[4 * j..4 * j + 4].try_into().unwrap());
+                for i in 0..32 {
+                    b.assert_const(mw[j][i], (v >> i) & 1 == 1);
+                }
+            }
+            let mut s = b.into_solver().unwrap();
+            assert_eq!(s.solve(), SolveResult::Sat);
+            let model = s.model();
+            let val = |l: &[Lit]| -> u32 {
+                model_bits(&model, l)
+                    .iter()
+                    .enumerate()
+                    .fold(0, |x, (i, &v)| x | ((v as u32) << i))
+            };
+            let st = [
+                val(tr.a_at(n as isize)),
+                val(tr.a_at(n as isize - 1)),
+                val(tr.a_at(n as isize - 2)),
+                val(tr.a_at(n as isize - 3)),
+                val(tr.e_at(n as isize)),
+                val(tr.e_at(n as isize - 1)),
+                val(tr.e_at(n as isize - 2)),
+                val(tr.e_at(n as isize - 3)),
+            ];
+            let out: Vec<u8> = st
+                .iter()
+                .enumerate()
+                .flat_map(|(j, x)| {
+                    let h0 = u32::from_be_bytes(hv[4 * j..4 * j + 4].try_into().unwrap());
+                    x.wrapping_add(h0).to_be_bytes()
+                })
+                .collect();
+            assert_eq!(out, eval(&sha256_compress::steps(n), &msg, &hv), "n={n}");
+        }
     }
 }
