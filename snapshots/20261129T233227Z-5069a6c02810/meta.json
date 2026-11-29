@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/nist-bitangent-recovery-20261129",
+  "branch_key": "codex__nist-bitangent-recovery-20261129",
+  "head": "5069a6c0281076895c1ba39ca0338a782e54d632",
+  "upstream": "",
+  "unpushed_commits": 6,
+  "worktree": "/workspace/workspace-root/repos/cryptanalysis",
+  "host": "7697cf10c531",
+  "user": "agent",
+  "created_utc": "20261129T233227Z",
+  "stamp": "20261129T233227Z-5069a6c02810",
+  "session": "nist-333-p224-20261129",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-bitangent-recovery-20261129:snapshots/20261129T233227Z-5069a6c02810/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__nist-bitangent-recovery-20261129/20261129T233227Z-5069a6c02810",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-bitangent-recovery-20261129:snapshots/20261129T233227Z-5069a6c02810/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__nist-bitangent-recovery-20261129"
+  }
+}
