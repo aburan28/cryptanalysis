@@ -48,7 +48,7 @@ use crate::cryptanalysis::sym_techniques::hash::semi_free_start::{
     best_placement, sfs_by_local_collision, verify as verify_sfs,
 };
 use crate::cryptanalysis::sym_techniques::integral::division_property::{
-    longest_integral_distinguisher, IntegralError,
+    longest_integral_distinguisher_until, IntegralError,
 };
 use crate::cryptanalysis::sym_techniques::trails::{
     self, Direction, Engine, SearchOptions, TrailError,
@@ -474,7 +474,11 @@ impl Technique for SolverTrailTechnique {
 /// any small budget and are skipped and flagged).
 pub const DIVISION_CONFLICTS: u64 = 1_000;
 
-/// `integral::division_property::longest_integral_distinguisher` over all
+/// Wall-clock limit of the bit-level search of [`DivisionPropertyTechnique`]
+/// (checked between queries; the cell reports a budget note when it is hit).
+pub const DIVISION_WALL: std::time::Duration = std::time::Duration::from_secs(10);
+
+/// `integral::division_property::longest_integral_distinguisher_until` over all
 /// rounds, with [`DIVISION_CONFLICTS`] conflicts per bit-level query. ARX
 /// primitives are covered through the carry-recurrence model of modular
 /// addition (and feed-forward); the exact three-subset variant is
@@ -495,7 +499,13 @@ impl Technique for DivisionPropertyTechnique {
             if budget.wall_expired() {
                 return exhausted(id, p, "wall clock expired before start");
             }
-            match longest_integral_distinguisher(p, p.num_rounds(), DIVISION_CONFLICTS) {
+            let deadline = std::time::Instant::now() + DIVISION_WALL;
+            match longest_integral_distinguisher_until(
+                p,
+                p.num_rounds(),
+                DIVISION_CONFLICTS,
+                Some(deadline),
+            ) {
                 Err(IntegralError::Unsupported(s)) => unsupported(id, p, s),
                 Err(IntegralError::BudgetExceeded) => exhausted(id, p, "conflict budget"),
                 Ok(s) => {

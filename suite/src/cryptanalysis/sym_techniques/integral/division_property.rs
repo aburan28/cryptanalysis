@@ -1174,6 +1174,19 @@ pub fn longest_integral_distinguisher(
     max_rounds: usize,
     budget: u64,
 ) -> Result<IntegralSearch, IntegralError> {
+    longest_integral_distinguisher_until(p, max_rounds, budget, None)
+}
+
+/// [`longest_integral_distinguisher`] with a wall-clock `deadline`, checked
+/// between bit-level queries (not preemptive); when it passes the search
+/// stops and [`IntegralSearch::budget_exhausted`] is set.
+pub fn longest_integral_distinguisher_until(
+    p: &Primitive,
+    max_rounds: usize,
+    budget: u64,
+    deadline: Option<std::time::Instant>,
+) -> Result<IntegralSearch, IntegralError> {
+    let expired = || deadline.is_some_and(|d| std::time::Instant::now() >= d);
     let max_rounds = max_rounds.min(p.num_rounds());
     let mut out = IntegralSearch::default();
     // Word level.
@@ -1246,9 +1259,17 @@ pub fn longest_integral_distinguisher(
     }
     families.truncate(MAX_BIT_FAMILIES);
     for fam in families {
+        if expired() {
+            out.budget_exhausted = true;
+            break;
+        }
         out.bit_candidates_tried += 1;
         let mut r = out.best.as_ref().map_or(1, |b| b.rounds + 1);
         while r <= max_rounds {
+            if expired() {
+                out.budget_exhausted = true;
+                break;
+            }
             match bit_division_property(p, r, &fam, budget) {
                 Ok(res) if !res.balanced.is_empty() => {
                     let d = IntegralDistinguisher {
