@@ -1,0 +1,10 @@
+dim=41 cols=41 max_entry_bits=10235
+run 0: fplll_lll_reduce wall 3.276 s
+run 1: fplll_lll_reduce wall 3.624 s
+run 2: fplll_lll_reduce wall 2.896 s
+exact check (delta=0.99, eta=1/2) = true; (delta=0.99, eta=0.51) = true; check wall 62.996 s
+negative control (input basis exact-reduced?) = false
+Gram determinant preserved = true
+first-vector coefficients exact=true, degree=40
+recovered p == known p: true; p*q == N: true
+exit=0

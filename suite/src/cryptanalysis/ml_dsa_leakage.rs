@@ -48,7 +48,7 @@
 //! * Howgrave-Graham and Smart, *Lattice attacks on digital signature schemes*,
 //!   2001 — the HNP-from-signatures pattern the partial-bit attack follows.
 
-use crate::cryptanalysis::lattice::lll_reduce;
+use crate::cryptanalysis::lattice::{lll_compress, lll_reduce};
 use crate::pqc::ml_dsa::{
     ml_dsa_65_forge_from_s1, ml_dsa_65_keygen, ml_dsa_65_secret_vectors, ml_dsa_65_sign_traced,
     ml_dsa_65_signature_parts, ml_dsa_65_verify, MlDsaPublicKey, MlDsaSecretKey, ML_DSA_65_ETA,
@@ -437,6 +437,31 @@ pub struct HnpInstance {
     pub n: usize,
 }
 
+/// Reduce an HNP embedding basis, never silently returning an unreduced one.
+///
+/// `lll_reduce` (f64) returns `Err` when its output fails the exact
+/// `is_lll_reduced` check. The solver reads short rows off the reduced basis,
+/// so an unreduced basis would make "no row has tail ±E" mean "reduction
+/// failed" rather than "no solution". On `Err` this falls back to
+/// `lll_compress`, which is reduced by construction (exact integer check) and
+/// handles entries the f64 routine cannot. `None` only if both fail, so the
+/// caller's `None` still means "no key found", never "unreduced basis used".
+/// `primary` is injectable so the fallback path is testable.
+fn reduce_embedding(
+    basis: &mut Vec<Vec<BigInt>>,
+    delta: f64,
+    primary: impl FnOnce(&mut [Vec<BigInt>], f64) -> Result<(), &'static str>,
+) -> Option<()> {
+    let original = basis.clone();
+    if primary(basis, delta).is_ok() {
+        return Some(());
+    }
+    // The failed pass left a unimodular image of the input; restart from the
+    // input so the fallback result does not depend on the failed attempt.
+    *basis = original;
+    lll_compress(basis, delta).ok()
+}
+
 /// Solve a hidden-number problem by lattice reduction.
 ///
 /// The embedding is the standard one: the lattice spanned by
@@ -499,7 +524,7 @@ pub fn solve_hnp(inst: &HnpInstance) -> Option<Vec<i64>> {
     last[dim - 1] = BigInt::from(e);
     basis.push(last);
 
-    lll_reduce(&mut basis, 0.99).ok()?;
+    reduce_embedding(&mut basis, 0.99, lll_reduce)?;
 
     // Look for a reduced row whose last entry is ±E: that is the embedding
     // coordinate, and the secret block sits next to it.
@@ -694,6 +719,52 @@ mod tests {
         }
         assert!(inv_mod_q(0).is_none());
         assert!(inv_mod_q(Q).is_none());
+    }
+
+    /// F4: an `Err` from the primary reducer is handled by the
+    /// `lll_compress` fallback, which yields an exactly reduced basis of the
+    /// same lattice (here the primary is the real `lll_reduce` on a
+    /// large-entry lattice where it fails, plus an injected `Err`).
+    #[test]
+    fn reduce_embedding_falls_back_when_lll_reduce_errs() {
+        use crate::cryptanalysis::lattice::{gram_determinant, is_lll_reduced};
+        // q-ary lattice with 3000-bit entries: the f64 routine returns Err.
+        let q: BigInt = (BigInt::from(1) << 3000usize) + BigInt::from(1357);
+        let n = 6;
+        let mut rows = vec![vec![BigInt::from(0); n]; n];
+        rows[0][0] = q.clone();
+        for i in 1..n {
+            rows[i][0] = (&q * BigInt::from(7 * i as i64 + 3) / BigInt::from(11))
+                + BigInt::from(i as i64 * 99991);
+            rows[i][i] = BigInt::from(1);
+        }
+        let vol = gram_determinant(&rows).unwrap();
+        let mut probe = rows.clone();
+        let primary_errs = lll_reduce(&mut probe, 0.99).is_err();
+
+        let mut b = rows.clone();
+        assert!(reduce_embedding(&mut b, 0.99, lll_reduce).is_some());
+        assert!(is_lll_reduced(&b, 0.99));
+        assert_eq!(gram_determinant(&b).unwrap(), vol);
+        assert!(primary_errs, "input must make lll_reduce return Err");
+
+        // Injected Err: fallback must still deliver a reduced basis,
+        // and must start from the original input, not the failed image.
+        let mut b2 = rows.clone();
+        let r = reduce_embedding(&mut b2, 0.99, |bb, _| {
+            bb.reverse();
+            Err("basis not LLL-reduced at this precision")
+        });
+        assert!(r.is_some());
+        assert!(is_lll_reduced(&b2, 0.99));
+        assert_eq!(gram_determinant(&b2).unwrap(), vol);
+
+        // Both fail -> None, not an unreduced basis.
+        let mut dep = vec![
+            vec![BigInt::from(1), BigInt::from(2)],
+            vec![BigInt::from(2), BigInt::from(4)],
+        ];
+        assert!(reduce_embedding(&mut dep, 0.99, |_, _| Err("x")).is_none());
     }
 
     #[test]
