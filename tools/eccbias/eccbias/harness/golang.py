@@ -89,8 +89,8 @@ func main() {
 			r.Y = k.Y.Text(16)
 			s1, _ := x509.MarshalECPrivateKey(k)
 			r.Sec1 = hex.EncodeToString(s1)
-			p8, _ := x509.MarshalPKCS8PrivateKey(k)
-			r.Pkcs8 = hex.EncodeToString(p8)
+			//PKCS8// p8, _ := x509.MarshalPKCS8PrivateKey(k)
+			//PKCS8// r.Pkcs8 = hex.EncodeToString(p8)
 			for _, m := range msgs {
 				h := sha256.Sum256(m)
 				//NEWSIG// sig, err := ecdsa.SignASN1(rand.Reader, k, h[:])
@@ -135,11 +135,12 @@ class Go(Generator):
 
     def go_source(self):
         """Specialise the program for the installed Go: crypto/ecdh needs 1.20, crypto/ed25519 1.13,
-        ecdsa.SignASN1 1.15 (older Go signs with ecdsa.Sign and DER-encodes r, s itself)."""
+        ecdsa.SignASN1 1.15 (older Go signs with ecdsa.Sign and DER-encodes r, s itself), MarshalPKCS8PrivateKey 1.10."""
         v = self.version_tuple()
         text = _GO_SOURCE
         for marker, keep in (('//ECDH// ', v >= (1, 20)), ('//ED25519// ', v >= (1, 13)),
-                             ('//NEWSIG// ', v >= (1, 15)), ('//OLDSIG// ', v < (1, 15))):
+                             ('//NEWSIG// ', v >= (1, 15)), ('//OLDSIG// ', v < (1, 15)),
+                             ('//PKCS8// ', v >= (1, 10))):
             lines = []
             for line in text.splitlines():
                 stripped = line.lstrip('\t ')

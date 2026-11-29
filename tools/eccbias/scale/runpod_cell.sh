@@ -46,9 +46,25 @@ uv venv --python "$PY" /venv >/dev/null 2>&1 || { echo "uv python $PY failed"; u
 export PATH="/venv/bin:$PATH"
 
 # --- eccbias from the pinned commit (sparse, blobless clone of the public repository) ----------
-git clone --filter=blob:none --no-checkout --quiet https://github.com/isogeny-labs/cryptanalysis /src
-git -C /src sparse-checkout set tools/eccbias
-git -C /src checkout --quiet "$COMMIT"
+if git clone --filter=blob:none --no-checkout --quiet https://github.com/isogeny-labs/cryptanalysis /src 2>/dev/null \
+   && git -C /src sparse-checkout set tools/eccbias && git -C /src checkout --quiet "$COMMIT"; then
+  :
+else
+  # old git (Debian 8-10) has no partial clone, and the repository tip is 5 GB: download only the
+  # tools/eccbias subtree (about 50 files, 3 MB) through the GitHub trees API plus raw file URLs
+  rm -rf /src; mkdir -p /src/tools/eccbias
+  curl -fsSL "https://api.github.com/repos/isogeny-labs/cryptanalysis/git/trees/$COMMIT:tools/eccbias?recursive=1" -o /tmp/tree.json
+  python - "$COMMIT" <<'PYEOF' > /tmp/files.txt
+import json, sys
+d = json.load(open('/tmp/tree.json'))
+for t in d['tree']:
+    if t['type'] == 'blob' and not t['path'].startswith('datasets/'):
+        print(t['path'])
+PYEOF
+  while read -r f; do mkdir -p "/src/tools/eccbias/$(dirname "$f")"; echo "$f"; done < /tmp/files.txt | \
+    xargs -P 8 -I{} sh -c 'curl -fsSL "https://raw.githubusercontent.com/isogeny-labs/cryptanalysis/'"$COMMIT"'/tools/eccbias/{}" -o "/src/tools/eccbias/{}"'
+  echo "subtree download: $(wc -l < /tmp/files.txt) files"
+fi
 PIPS=$(python3 - <<'PYEOF' "$PLAN"
 import json,sys,os
 p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p)

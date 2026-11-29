@@ -19,7 +19,8 @@ PY
   planjson=$(python3 -c "import json,sys;print(json.loads(sys.argv[1])['plan'])" "$spec")
   # the plan travels as an environment variable; the start command fetches the pinned runner and runs it
   pyver=$(python3 -c "import json,sys;print(json.loads(sys.argv[1]).get('python','3.12'))" "$planjson")
-  env=$(python3 -c "import json,sys;print(json.dumps({'ECCBIAS_PLAN': sys.argv[1], 'ECCBIAS_COMMIT': sys.argv[2], 'ECCBIAS_PYTHON': sys.argv[3]}))" "$planjson" "$COMMIT" "$pyver")
+  branch=$(git -C "$HERE" rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
+  env=$(python3 -c "import json,sys;print(json.dumps({'ECCBIAS_PLAN': sys.argv[1], 'ECCBIAS_COMMIT': sys.argv[2], 'ECCBIAS_PYTHON': sys.argv[3], 'ECCBIAS_BRANCH': sys.argv[4]}))" "$planjson" "$COMMIT" "$pyver" "$branch")
   # pre-step: get curl on the image (EOL Debian releases need the archive mirror first), fetch the pinned runner, run it
   fix='if [ -f /etc/os-release ]; then . /etc/os-release; case "$VERSION_CODENAME" in stretch|buster|bullseye) s="$VERSION_CODENAME/updates"; [ "$VERSION_CODENAME" = bullseye ] && s=bullseye-security; printf "deb http://archive.debian.org/debian %s main\ndeb http://archive.debian.org/debian-security %s main\n" "$VERSION_CODENAME" "$s" > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*; echo "Acquire::Check-Valid-Until \"false\";" > /etc/apt/apt.conf.d/99archive;; esac; fi'
   cmd="sh -c '$fix; cd /tmp && (command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates) || apk add --no-cache curl ca-certificates bash) && curl -fsSL $RAW -o cell.sh && bash cell.sh \"\$ECCBIAS_COMMIT\" \"\$ECCBIAS_PLAN\"'"
