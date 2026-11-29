@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Implement Control::Det for the frozen workspace KT-002 presentation panel (Codex, started 2026-11-29, branch codex/kt002-det-presentation-20261129; draft PR pending). [pcc:unverified]
 - [ ] Implement Cartier–Manin instance filter with corrected p-rank and L-polynomial mod p semantics; finite-field controls only (Codex, started 2026-11-29, branch codex/cartier-manin-instance-filter-20261129; tracking PR pending). [pcc:unverified]
 - [x] Test P-192 horizontal residual completion as a structured factor-base closure source; measured 936 closed rank against 12,268 expanded columns (Codex, completed 2026-11-29, tracking PR #2108, result PR #2109; artifact run 46229160860). [pcc:unverified]
 - [x] Store and verify F103 quartic factor-base GitHub artifacts (Codex, completed 2026-11-29, source/workflow PR #2101, receipt PR #2102; B=12 closed rank 11, B=20 closed rank 19 and toy target log 20). [pcc:unverified]
