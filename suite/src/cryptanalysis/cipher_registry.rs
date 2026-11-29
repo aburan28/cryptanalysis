@@ -32,9 +32,9 @@
 //! |---|---|
 //! | `skinny64-128`, `skinny128-128` (`-Nr`) | SKINNY with the 128-bit key-only tweakey of `symmetric::skinny` (36 / 40 rounds) |
 //! | `skinny64-64` (`-Nr`) | SKINNY-64/64, 32 rounds (not in `symmetric::skinny`; gated against a derived reference) |
-//! | `camellia128` (`-Nr`) | Camellia-128 (18 rounds; post-whitening follows the last kept round) |
+//! | `camellia128` (`-Nr`) | Camellia-128 (18 rounds; post-whitening follows the last kept round). The FL/FL^-1 layers sit after rounds 6 and 12, so a cut with `N` >= 6 (resp. >= 12) includes the first (resp. both) FL/FL^-1 layer: `camellia128-6r` and `-12r` end with FL/FL^-1 and then post-whitening |
 //! | `gift64`, `gift128` (`-Nr`) | GIFT-64-128 (28 rounds), GIFT-128-128 (40 rounds) |
-//! | `serpent128` (`-Nr`) | Serpent-128 as implemented in `symmetric::serpent` (32 rounds; a cut version keeps the cut round whole, no post-whitening) |
+//! | `serpent128-repo` (`-Nr`) | **Not standard Serpent.** The repository's `symmetric::serpent`, which fails NESSIE (key `80000000000000000000000000000000`, pt 0 gives `722730aadcdbeae3e0e12dcd698e8812` here, standard Serpent-128 gives `264E5481EFF42A4606ABDA06C0BFDA3D`); do not use it in cross-paper comparisons. 32 rounds; a cut version keeps the cut round whole, no post-whitening |
 //! | `sm4` (`-Nr`) | SM4 (32 rounds; the output reverse transform stays after the last kept round) |
 //! | `keccakf1600` (`-Nr`) | Keccak-f\[1600\], first `N` of 24 rounds |
 //! | `sha3-256` (`-Nr`) | one-block SHA3-256 permutation: input is the padded 136-byte rate block, output the first 136 bytes of the state |
@@ -48,7 +48,10 @@
 //!
 //! A name followed by `-Nr` cuts the primitive's round list to its first `N`
 //! rounds when it has more than `N`; for the fixed-round names above the
-//! suffix is the only way to ask for a reduced version.
+//! suffix is the only way to ask for a reduced version. Cuts keep whole
+//! round groups: `camellia128-6r` and `-12r` include the FL/FL^-1 layer that
+//! follows round 6 / 12, and `des-Nr` / `serpent128-repo-Nr` / `aes*-Nr` keep
+//! the round-specific tails described in the table.
 //!
 //! Keys are [`default_key`] except where noted (AES: zero key; ToySpn:
 //! `0xC0FFEE`), so repeated runs see the same instance.
@@ -218,7 +221,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skinny128-128" => return with_default(skinny::skinny128_128()),
         "gift64" => return with_default(gift::gift64()),
         "gift128" => return with_default(gift::gift128()),
-        "serpent128" => return with_default(serpent::serpent128()),
+        "serpent128-repo" => return with_default(serpent::serpent128()),
         "sm4" => return with_default(sm4::sm4()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "sha3-256" => return with_default(keccak::sha3_256_block()),
@@ -273,8 +276,8 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skinny128-128" if n <= 40 => with_default(skinny::reduced_128_128(n)),
         "gift64" if n <= 28 => with_default(gift::reduced_64(n)),
         "gift128" if n <= 40 => with_default(gift::reduced_128(n)),
-        "serpent128" if n < 32 => with_default(serpent::reduced(n, true)),
-        "serpent128" if n == 32 => with_default(serpent::serpent128()),
+        "serpent128-repo" if n < 32 => with_default(serpent::reduced(n, true)),
+        "serpent128-repo" if n == 32 => with_default(serpent::serpent128()),
         "sm4" if n <= 32 => with_default(sm4::reduced(n)),
         "keccakf1600" if n <= 24 => with_default(keccak::reduced(n)),
         "sha3-256" if n <= 24 => with_default(keccak::sha3_256_block_reduced(n)),
@@ -633,7 +636,7 @@ mod tests {
         "skinny128-128-2r",
         "gift64-3r",
         "gift128-2r",
-        "serpent128-2r",
+        "serpent128-repo-2r",
         "sm4-3r",
         "keccakf1600-1r",
         "sha3-256-1r",
@@ -663,7 +666,7 @@ mod tests {
             "camellia128",
             "gift64",
             "gift128",
-            "serpent128",
+            "serpent128-repo",
             "sm4",
             "keccakf1600",
             "sha3-256",
@@ -685,7 +688,7 @@ mod tests {
         for edge in [
             "gift64-28r",
             "ascon-p-12r",
-            "serpent128-32r",
+            "serpent128-repo-32r",
             "sm4-32r",
             "des-16r",
         ] {
@@ -732,7 +735,7 @@ mod tests {
             "skinny128-128-41r",
             "gift64-29r",
             "gift128-41r",
-            "serpent128-33r",
+            "serpent128-repo-33r",
             "sm4-33r",
             "keccakf1600-25r",
             "sha3-256-25r",

@@ -130,7 +130,7 @@ pub fn speck48_72() -> Primitive {
 mod tests {
     use super::*;
     use crate::cryptanalysis::sym_ir::eval;
-    use crate::cryptanalysis::sym_ir::primitives::testutil::{rand_vec, rng, RANDOM_PAIRS};
+    use crate::cryptanalysis::sym_ir::primitives::testutil::{rand_vec, rev, rng, RANDOM_PAIRS};
     use crate::symmetric::speck as r;
 
     /// Size-generic Speck written from the algorithm (words are `n`-bit,
@@ -184,9 +184,9 @@ mod tests {
 
     /// Speck32/64 and Speck48/72 against the generic reference: 1,000
     /// seeded random pairs and every reduced round count. The parameters
-    /// (`n, m, T, alpha, beta`) are the Speck paper's; no paper test
-    /// vectors are readable from this repository, so the reference
-    /// outputs are self-generated, not paper vectors.
+    /// (`n, m, T, alpha, beta`) are the Speck paper's. The generic
+    /// reference outputs are self-generated; the published vectors are pinned
+    /// separately in `paper_vectors_small_sizes`.
     #[test]
     fn small_sizes_match_generic_reference() {
         let mut g = rng(0xB102);
@@ -214,5 +214,26 @@ mod tests {
                 );
             }
         }
+    }
+
+    /// Published vectors of Beaulieu et al., "The SIMON and SPECK families
+    /// of lightweight block ciphers", ePrint 2013/404 (appendix), as
+    /// transcribed in inmcm/Simon_Speck_Ciphers `test_simonspeck.py`. The
+    /// paper writes big-endian integers; the whole byte string reversed is the
+    /// little-endian word layout of this description (`y` first).
+    #[test]
+    fn paper_vectors_small_sizes() {
+        assert_eq!(
+            eval(&speck32_64(), &rev("1918111009080100"), &rev("6574694c")),
+            rev("a86842f2")
+        );
+        assert_eq!(
+            eval(
+                &speck48_72(),
+                &rev("1211100a0908020100"),
+                &rev("20796c6c6172")
+            ),
+            rev("c049a5385adc")
+        );
     }
 }

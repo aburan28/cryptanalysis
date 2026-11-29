@@ -18,6 +18,15 @@ pub(crate) fn rand_vec(r: &mut SmallRng, n: usize) -> Vec<u8> {
     v
 }
 
+/// Decode a hex string written in the papers' big-endian integer notation
+/// and reverse the whole byte string, giving the little-endian byte layout
+/// of the Simon/Speck descriptions (words little-endian, `y` first).
+pub(crate) fn rev(s: &str) -> Vec<u8> {
+    let mut v = hex::decode(s).unwrap();
+    v.reverse();
+    v
+}
+
 /// Decode a hex string.
 pub(crate) fn h(s: &str) -> Vec<u8> {
     hex::decode(s).unwrap()

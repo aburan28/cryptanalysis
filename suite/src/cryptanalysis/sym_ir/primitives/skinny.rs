@@ -1,7 +1,8 @@
 //! SKINNY-64/128 and SKINNY-128/128 as [`Primitive`]s (Beierle et al.,
 //! CRYPTO 2016, eprint 2016/660), in the "key-only" usage of
-//! `symmetric::skinny`: the supplied 128-bit tweakey is TK2 (`TK1 || TK2`)
-//! for the 64-bit block and TK1 for the 128-bit block.
+//! `symmetric::skinny`: for the 64-bit block (SKINNY-64/128) the supplied
+//! 128-bit key is `TK1 || TK2` with TK1 = key bytes 0..8 and TK2 = bytes
+//! 8..16; for the 128-bit block the 128-bit key is TK1 alone.
 //!
 //! The 16 cells of the state are indexed `j = 4*row + col`. For 8-bit cells
 //! cell `j` is state bits `8j..8j+8` and the codec is [`Codec::BYTES`]. For
@@ -203,8 +204,8 @@ pub fn reduced_128_128(n: usize) -> Primitive {
 /// SKINNY-64/64 (TK1 only, 32 rounds) reduced to its first `n` rounds
 /// (`1..=32`). `symmetric::skinny` has no 64/64 variant; the description is
 /// gated against a reference derived from that module's cell helpers (TK1
-/// schedule only), and its outputs are self-generated, not the paper's
-/// SKINNY-64-64 vector (which is not readable from this repository).
+/// schedule only); the paper's SKINNY-64/64 vector is pinned in the tests
+/// (`paper_vector_skinny64_64`).
 pub fn reduced_64_64(n: usize) -> Primitive {
     build("SKINNY-64/64", 4, 1, 32, n)
 }
@@ -303,8 +304,8 @@ mod tests {
     }
 
     /// SKINNY-64/64: the TK1-only round function with the reference
-    /// module's helpers, `n` rounds (no 64/64 vector is readable from the
-    /// repository, so these outputs are self-generated).
+    /// module's helpers, `n` rounds (these outputs are self-generated; the
+    /// paper vector is pinned in `paper_vector_skinny64_64`).
     fn ref64_64(key: &[u8], pt: &[u8], n: usize) -> Vec<u8> {
         let mut st = r::bytes_to_nibbles(pt.try_into().unwrap());
         let mut tk = r::bytes_to_nibbles(key.try_into().unwrap());
@@ -382,6 +383,20 @@ mod tests {
         assert_eq!(
             eval_rounds(&skinny64_128(), &k, &pt, 7),
             eval(&reduced_64_128(7), &k, &pt)
+        );
+    }
+
+    /// SKINNY-64/64 test vector of the SKINNY paper (Beierle et al., ePrint
+    /// 2016/660), as transcribed in rweather/skinny-c `test/test-skinny.c`.
+    #[test]
+    fn paper_vector_skinny64_64() {
+        assert_eq!(
+            eval(
+                &skinny64_64(),
+                &h("f5269826fc681238"),
+                &h("06034f957724d19d")
+            ),
+            h("bb39dfb2429b8ac7")
         );
     }
 }

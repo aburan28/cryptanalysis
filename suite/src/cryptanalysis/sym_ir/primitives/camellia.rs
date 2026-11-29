@@ -16,6 +16,14 @@
 //! description ends with the post-whitening, preceded by the output swap
 //! when the round count is even.
 //!
+//! **Cut semantics (FL layers).** The FL/FL^-1 layers are part of the
+//! round group that ends at round 6 (resp. 12), so `reduced(6)` and
+//! `reduced(12)` (registry `camellia128-6r`, `-12r`) *include* the
+//! corresponding FL/FL^-1 layer before the post-whitening, and every cut
+//! with `n >= 6` (resp. `n >= 12`) includes the first (resp. both) layers.
+//! A cut that stops "just before FL" is not expressible; `-5r` and `-11r` are
+//! the closest. Behaviour is deliberate and unchanged.
+//!
 //! **Round keys.** Each 128-bit round key is a pair of 64-bit subkeys
 //! (word 0 first): index 0 = `kw1,kw2`, 1 = `k1,k2`, 2 = `k3,k4`, 3 =
 //! `k5,k6`, 4 = `ke1,ke2`, 5 = `k7,k8`, 6 = `k9,k10`, 7 = `k11,k12`, 8 =

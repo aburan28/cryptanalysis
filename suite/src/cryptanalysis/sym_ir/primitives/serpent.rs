@@ -1,6 +1,15 @@
 //! Serpent-128 (128-bit key, 32 rounds) as a [`Primitive`], matching the
 //! repository's `symmetric::serpent` implementation bit for bit.
 //!
+//! **WARNING: this is not standard Serpent.** `symmetric::serpent` fails
+//! NESSIE, and so does this description. Key
+//! `80000000000000000000000000000000`, plaintext 0 gives
+//! `722730aadcdbeae3e0e12dcd698e8812` here (and in `symmetric::serpent`), but
+//! standard Serpent-128 gives `264E5481EFF42A4606ABDA06C0BFDA3D`
+//! (NESSIE set 1, vector 0). The registry therefore names it
+//! `serpent128-repo`; never use its results in cross-paper comparisons. The
+//! Serpent implementation itself is deliberately not fixed here.
+//!
 //! **Fidelity target.** `symmetric::serpent` documents that its output does
 //! not equal the Cambridge reference KATs (a bit-order convention
 //! difference, see its module docs). This description reproduces that
