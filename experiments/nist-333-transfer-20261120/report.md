@@ -240,6 +240,18 @@ separate theta-derived discriminator; choosing either completion is not
 admissible P-224 recovery evidence. No P-224 completion census was run.
 [pcc:unverified]
 
+The exact P-256 bitangent solver has now been separated from the P-256
+labelling/descent logic. The reusable engine constructs the binary-quartic
+square equations, computes the Sylvester resultant, extracts roots over a
+declared prime extension, handles both projective line charts, and directly
+rechecks every recovered line. The retained P-256 certificate remains the
+end-to-end positive control. A P-224 entry point loads the accepted 15-term
+quartic directly over its cubic 2-division field and passes a cheap preflight,
+including the retained rational bitangent `X=0`. Its exact factorization path
+runs the repository checkpoint gate before root extraction. That path has not
+run in this environment, so no new P-224 line, label, or marking is claimed.
+[pcc:unverified]
+
 The destination bridge now has a P-224 loader behind that boundary. It binds
 the verification artifact, rotates the retained rational bitangent from
 `X=0` to the bridge's `Z=0` chart, loads the P-224 symmetric-function kernel,
@@ -278,7 +290,7 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 64-coordinate Kummer map, signed-root verifier, and hash-bound marking/descent receipt verifier exist; the frozen P-224 artifact lacks the receipt, and source-image recovery/Groebner/interpolation remain open |
+| 1 | P-224 source map | 64-coordinate Kummer map, reusable exact bitangent recovery, signed-root verifier, and hash-bound marking/descent receipt verifier exist; the safe P-224 field/quartic preflight passes, but exact line factorization is checkpoint-gated and unrun, the frozen artifact lacks a theta discriminator/receipt, and source-image recovery/Groebner/interpolation remain open |
 | 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate complete; actual-group-law verifier ready, NIST correspondence backend open |
 | 3 | Jacobian representation | rational `P1`, `P2`, canonical divisor, `[D3-3P1]`, and exact Sage `km_large` handoff complete; Sage receipt, map evaluation, and retraction open |
 | 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |

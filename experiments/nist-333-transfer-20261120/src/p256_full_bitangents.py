@@ -1,79 +1,15 @@
 #!/usr/bin/env python3
 """Exact P-256 28-bitangent construction and Frobenius/Hilbert-90 descent."""
 from __future__ import annotations
-import argparse, importlib.util, itertools, json, math, sys
+import argparse, importlib.util, itertools, json, sys
 from pathlib import Path
 
 ROOT=Path(__file__).parents[1]
 S=importlib.util.spec_from_file_location("finite_field_theta",ROOT/"src"/"finite_field_theta.py")
 ft=importlib.util.module_from_spec(S); sys.modules["finite_field_theta"]=ft; S.loader.exec_module(ft)
-
-def badd(a,b):
- o=dict(a)
- for m,c in b.items():
-  o[m]=o.get(m,0)+c
-  if not o[m]: del o[m]
- return o
-def bscale(a,c): return {m:c*v for m,v in a.items() if c*v}
-def bmul(a,b):
- o={}
- for (i,j),x in a.items():
-  for (k,l),y in b.items(): o[(i+k,j+l)]=o.get((i+k,j+l),0)+x*y
- return {m:c for m,c in o.items() if c}
-
-def square_equations(q,F):
- # coefficients of F(x,y,-a*x-b*y), indexed by y-degree
- C=[{} for _ in range(5)]
- for (i,j,k),c in q.items():
-  for t in range(k+1):
-   m=(t,k-t); d=j+k-t
-   C[d][m]=C[d].get(m,F.zero)+c*((-1)**k)*math.comb(k,t)
- A,B,Cc,D,E=C; T=badd(bscale(bmul(A,Cc),4),bscale(bmul(B,B),-1))
- return badd(bmul(B,T),bscale(bmul(bmul(A,A),D),-8)), badd(bmul(T,T),bscale(bmul(bmul(bmul(A,A),A),E),-64))
-
-def by_b(p,F):
- d=max(j for i,j in p); out=[[F.zero] for _ in range(d+1)]
- for (i,j),c in p.items():
-  out[j]+=[F.zero]*max(0,i+1-len(out[j])); out[j][i]+=c
- return [ft.univariate_trim(x) for x in out]
-def det(M,F):
- n=len(M); st={0:[F.one]}
- for r in range(n):
-  ns={}
-  for mask,v in st.items():
-   for c in range(n):
-    if mask>>c&1 or not M[r][c]: continue
-    t=ft.univariate_mul(v,M[r][c])
-    if (mask>>(c+1)).bit_count()%2:t=[-x for x in t]
-    nm=mask|1<<c; ns[nm]=ft.univariate_add(ns.get(nm,[]),t)
-  st=ns
- return ft.univariate_trim(st[(1<<n)-1])
-def resultant(f,g,F):
- f,g=by_b(f,F),by_b(g,F); m,n=len(f)-1,len(g)-1; N=m+n; cols=[]
- for s in range(n): cols.append([[]]*s+f+[[]]*(N-s-len(f)))
- for s in range(m): cols.append([[]]*s+g+[[]]*(N-s-len(g)))
- return det([[cols[c][r] for c in range(N)] for r in range(N)],F)
-
-_FC={}
-def roots(p,F):
- import flint
- key=id(F)
- if key not in _FC:
-  Z=flint.fmpz_mod_poly_ctx(F.p); K=flint.fq_default_ctx(modulus=Z(list(F.modulus)),var="z",fq_type="FQ",check_prime=False,check_modulus=False)
-  _FC[key]=(K,flint.fq_default_poly_ctx(K))
- K,R=_FC[key]; P=R([K(list(c.coeffs)) for c in p]); out=[]
- for r,_ in P.roots():
-  v=[int(x) for x in r.to_list()]; out.append(F.e(v+[0]*(F.degree-len(v))))
- return out
-def eval_first(p,a,F):
- d=max(j for i,j in p); out=[F.zero]*(d+1)
- for (i,j),c in p.items(): out[j]+=c*a**i
- return ft.univariate_trim(out)
-def normline(l,F):
- for c in reversed(l):
-  if c:
-   z=c.inverse(); return tuple(x*z for x in l)
- raise ValueError
+BR=importlib.util.spec_from_file_location("bitangent_recovery",ROOT/"src"/"bitangent_recovery.py")
+br=importlib.util.module_from_spec(BR); sys.modules["bitangent_recovery"]=br; BR.loader.exec_module(br)
+normline=br.normalize_line
 
 def load():
  ext=ft.nist.build_p256()["basis_points"][0][0].ctx; F=ext.base
@@ -87,28 +23,10 @@ def load():
  return F,q,ar
 
 def affine_lines(q,F):
- f,g=square_equations(q,F); R=resultant(f,g,F); out=set(); aa=roots(R,F)
- for a in aa:
-  h=ft.univariate_gcd(eval_first(f,a,F),eval_first(g,a,F))
-  for b in roots(h,F):
-   l=normline((a,b,F.one),F)
-   if ft.line_is_bitangent(q,l,F): out.add(l)
- return out,{"resultant_degree":len(R)-1,"distinct_resultant_roots_in_f_p3":len(aa)}
+ out,metadata=br.recover_affine_lines(q,F)
+ return out,{"resultant_degree":metadata["resultant_degree"],"distinct_resultant_roots_in_f_p3":metadata["distinct_resultant_roots"]}
 def infinite_lines(q,F):
- out=set(); x=(F.one,F.zero,F.zero)
- if ft.line_is_bitangent(q,x,F):out.add(x)
- # F(s,-a*s,t): binary coefficient by t-degree, polynomial in a
- C=[[] for _ in range(5)]
- for (i,j,k),c in q.items():
-  if len(C[k])<=j:C[k]+=[F.zero]*(j+1-len(C[k]))
-  C[k][j]+=c*((-1)**j)
- A,B,Cc,D,E=C; T=ft.univariate_add([4*x for x in ft.univariate_mul(A,Cc)],[-x for x in ft.univariate_mul(B,B)])
- f=ft.univariate_add(ft.univariate_mul(B,T),[-8*x for x in ft.univariate_mul(ft.univariate_mul(A,A),D)])
- g=ft.univariate_add(ft.univariate_mul(T,T),[-64*x for x in ft.univariate_mul(ft.univariate_mul(ft.univariate_mul(A,A),A),E)])
- for a in roots(ft.univariate_gcd(f,g),F):
-  l=normline((a,F.one,F.zero),F)
-  if ft.line_is_bitangent(q,l,F):out.add(l)
- return out
+ return br.recover_infinite_lines(q,F)
 
 def contact(q,l,F):
  a,b,c=l; z,o=F.zero,F.one

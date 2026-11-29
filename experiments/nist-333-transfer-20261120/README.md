@@ -61,6 +61,14 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   dual tool requires a hash-bound actual-group-law correspondence backend.
   Their NIST invocations remain unrun until the checkpoint gate succeeds;
   small-field developer tests do not establish a NIST certificate.
+- `src/bitangent_recovery.py` — reusable exact binary-quartic square-equation,
+  Sylvester-resultant, finite-field-root, and direct line-verification engine.
+  The retained P-256 certificate now consumes this module.
+- `src/p224_bitangent_recovery.py` — cheap accepted-quartic and cubic-field
+  preflight by default; `--execute` first runs `scripts/checkpoint.sh gate`
+  and only then attempts the exact unlabelled 28-line recovery. The P-224
+  factorization has not run, and unlabelled lines would not choose a theta
+  marking.
 - `handoff/nist_333_kernel_input.m` — generated Magma input that reconstructs
   and checks both exact kernels; it does not include the missing corrected
   theta reconstruction.
@@ -87,6 +95,7 @@ python src/finite_field_theta.py --curve P-256 --out artifacts/p256_finite_field
 python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequisites.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
+python src/p224_bitangent_recovery.py --out /tmp/p224-bitangent-preflight.json
 python src/p256_aronhold_frobenius.py --out artifacts/p256_aronhold_frobenius.json
 SYMPY_GROUND_TYPES=python python src/p256_full_bitangents.py --out artifacts/p256_full_bitangents.json
 python src/p256_jacobian_prerequisites.py --out artifacts/p256_jacobian_prerequisites.json
@@ -145,6 +154,12 @@ ordered seven-line Aronhold anchors, and all 28 labelled source bitangents,
 the hash-bound receipt is checked before the destination bridge consumes it:
 
 ```bash
+# Exact factorization stage; this command runs the checkpoint gate first.
+python src/p224_bitangent_recovery.py \
+  --execute \
+  --out artifacts/p224_unlabelled_bitangents.json
+# A theta-derived discriminator or admitted theta rerun must label/select the
+# recovered lines before constructing P224_MARKING_RECEIPT.json.
 python src/marking_descent_receipt.py \
   --receipt P224_MARKING_RECEIPT.json \
   --out artifacts/p224_marking_descent_verification.json
