@@ -1,5 +1,5 @@
 digraph nist333 {
-  graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", pad="0.15", nodesep="0.45", ranksep="0.7"];
+  graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", pad="0.12", nodesep="0.35", ranksep="0.5", size="7,5!"];
   node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#334155", fillcolor="#f8fafc", margin="0.12,0.08"];
   edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.75];
 
@@ -9,15 +9,27 @@ digraph nist333 {
   p224 [label="P-224 plane quartic / F_p\n15 terms; Hilbert-90 descent", fillcolor="#dcfce7"];
   p256 [label="P-256 plane quartic / F_p\n28 lines; Hilbert-90 descent", fillcolor="#dcfce7"];
   kummer [label="Kum(J_C)\n64 coordinates; Q ~ -Q", fillcolor="#fef3c7"];
+  p224mark [label="P-224 descended theta marking\n28 labeled lines + matrix MISSING", fillcolor="#fee2e2", color="#b91c1c"];
+  weil [label="Destination even Weil basis\nP-256 implementation ready; run gated", fillcolor="#ffedd5", color="#c2410c"];
+  lift [label="Tian 11-polynomial lift\nsupplied-root verifier ready; root OPEN", fillcolor="#ffedd5", color="#c2410c"];
   signed [label="Signed J_C divisor class\nNOT CONSTRUCTED", fillcolor="#fee2e2", color="#b91c1c"];
-  dual [label="Executable π†π = [3]\nNOT CHECKED", fillcolor="#fee2e2", color="#b91c1c"];
+  dual [label="NIST forward + transpose correspondence\nbackend verifier ready; NIST maps ABSENT", fillcolor="#fee2e2", color="#b91c1c"];
+
+  { rank=same; e; cube; quotient; }
+  { rank=same; p224; p256; kummer; }
+  { rank=same; p224mark; weil; lift; }
+  { rank=same; signed; dual; }
 
   e -> cube [label="Δ; injective"];
   cube -> quotient [label="quotient by Λ\n3-primary kernel"];
   quotient -> p224 [label="P-224 reconstruction"];
   quotient -> p256 [label="P-256 reconstruction"];
   p224 -> kummer [label="producer-checked"];
-  p256 -> signed [label="Weil-basis bridge", style=dashed, color="#b91c1c"];
-  kummer -> signed [label="recover sign / divisor", style=dashed, color="#b91c1c"];
+  p224 -> p224mark [label="descent artifact"];
+  p224mark -> weil [label="restore marking", style=dashed, color="#b91c1c"];
+  p256 -> weil [label="labeled bitangents"];
+  weil -> lift [label="8×8 bridge", style=dashed, color="#c2410c"];
+  kummer -> lift [label="source image", style=dashed, color="#c2410c"];
+  lift -> signed [label="exact root + orientation", style=dashed, color="#b91c1c"];
   signed -> dual [label="homomorphism + recovery", style=dashed, color="#b91c1c"];
 }

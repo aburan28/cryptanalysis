@@ -43,6 +43,20 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   identify and close the two-sign reduced-characteristic defect;
 - `requirements.md` — the requested scope and acceptance evidence;
 - `attempts.md` — unsuccessful checks and the explicit reconstruction blocker.
+- `DESTINATION_WEIL_BRIDGE_PROTOCOL.md` — frozen P-256 even-Weil and exact
+  8-by-8 bridge contract, including the P-224 marking input gap.
+- `SIGNED_LIFT_PROTOCOL.md` — Tian's saturated eleven-polynomial signed-lift
+  contract and the distinction between known target roots and a source-image
+  root.
+- `POLARIZED_DUAL_PROTOCOL.md` — acceptance contract for an actual NIST
+  forward/transpose correspondence and both multiplier-three compositions.
+- `src/destination_weil_bridge.py`, `src/signed_divisor_lift.py`, and
+  `src/polarized_dual_verifier.py` — fail-closed producer/verifier
+  implementations. The signed-lift tool can independently verify a supplied
+  root against all eleven equations and destination Kummer re-encoding; the
+  dual tool requires a hash-bound actual-group-law correspondence backend.
+  Their NIST invocations remain unrun until the checkpoint gate succeeds;
+  small-field developer tests do not establish a NIST certificate.
 - `handoff/nist_333_kernel_input.m` — generated Magma input that reconstructs
   and checks both exact kernels; it does not include the missing corrected
   theta reconstruction.
@@ -74,4 +88,27 @@ python src/export_p256_descent_diagnostic.py
 python tests/test_nist_333.py -v
 python tests/test_complex_theta_diagnostic.py -v
 python tests/test_finite_field_theta.py -v
+python tests/test_destination_weil_bridge.py -v
 ```
+
+After checkpoint admission, the new stages run in order:
+
+```bash
+python src/destination_weil_bridge.py --curve P-256 --out artifacts/p256_destination_weil_bridge.json
+python src/signed_divisor_lift.py \
+  --bridge artifacts/p256_destination_weil_bridge.json \
+  --out artifacts/p256_signed_lift_system.json
+# After an external solver returns a bound seven-value root:
+python src/signed_divisor_lift.py \
+  --bridge artifacts/p256_destination_weil_bridge.json \
+  --verify-source-root ROOT.json \
+  --out ROOT.verification.json
+# After a global NIST correspondence backend exists:
+python src/polarized_dual_verifier.py \
+  --certificate DUAL.json \
+  --backend-module NIST_BACKEND.py \
+  --out DUAL.verification.json
+```
+
+The first command is intentionally refused for P-224 until the exact labeled
+descent marking required by the protocol is retained.

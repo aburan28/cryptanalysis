@@ -78,6 +78,28 @@ pub struct PairIndexStats {
     pub group_replays: u64,
 }
 
+/// Exact work counters for one fixed-prefix hybrid decomposition branch.
+///
+/// The caller fixes one or two signed factor-base variables. Their sum is an
+/// auxiliary bridge point, and the retained pair index solves the remaining
+/// two-variable equation against `target - bridge`. These are deterministic
+/// operation counts, not timing or performance evidence.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PrefixSplitStats {
+    /// Number of signed variables fixed by the caller (`1` or `2`).
+    pub fixed_terms: usize,
+    /// Group additions needed to form the prefix and subtract it from target.
+    pub prefix_group_additions: u64,
+    /// Residual bridge candidates produced by this branch (always one).
+    pub residual_candidates: u64,
+    /// Exact pair-index lookups performed by this branch (always one).
+    pub index_lookups: u64,
+    /// Retained suffix witnesses considered before success or exhaustion.
+    pub suffix_witnesses_considered: u64,
+    /// Complete signed point sums replayed before accepting a full relation.
+    pub full_group_replays: u64,
+}
+
 /// Reusable pair table, independent of the target and its unknown scalar.
 ///
 /// Every negation class retains all pair witnesses, so overlapping pair
@@ -417,6 +439,79 @@ impl<const B: u32> PairIndex<B> {
         workspace: &mut PairWorkspace,
     ) -> Result<Option<MultiSignedRelation>> {
         self.decompose_inner(m, target, workspace, None)
+    }
+    /// Solve one explicit fixed-variable branch of a three- or four-summand
+    /// decomposition.
+    ///
+    /// A one-term prefix represents a `1 + 2` split and a two-term prefix a
+    /// `2 + 2` split. The prefix is supplied by public factor-base indices and
+    /// signs; no target scalar or known-log label is accepted. The method
+    /// forms the auxiliary bridge point, performs one exact pair-index lookup,
+    /// and replays the complete three- or four-term group equation before
+    /// returning a relation.
+    pub fn decompose_with_fixed_prefix(
+        &self,
+        target: Point,
+        prefix: &[SignedTerm],
+        workspace: &mut PairWorkspace,
+    ) -> Result<(Option<MultiSignedRelation>, PrefixSplitStats)> {
+        if workspace.owner != self.id {
+            return Err(Error::Invalid("pair workspace belongs to another index"));
+        }
+        if !(1..=2).contains(&prefix.len()) || !self.curve.contains(Some(target)) {
+            return Err(Error::Invalid("fixed-prefix decomposition input"));
+        }
+        if prefix.iter().any(|term| term.index >= self.base.len()) {
+            return Err(Error::Invalid("fixed-prefix factor-base index"));
+        }
+        if !noncancelling(prefix) {
+            return Err(Error::Invalid(
+                "fixed prefix contains explicit cancellation",
+            ));
+        }
+
+        let mut prefix_sum = None;
+        for term in prefix {
+            let point = if term.negative {
+                self.curve.neg_inner(self.base[term.index])
+            } else {
+                self.base[term.index]
+            };
+            prefix_sum = self.curve.add_inner(prefix_sum, Some(point));
+        }
+        let residual = self.curve.add_inner(
+            Some(target),
+            prefix_sum.map(|point| self.curve.neg_inner(point)),
+        );
+        let mut stats = PrefixSplitStats {
+            fixed_terms: prefix.len(),
+            // The first prefix point needs no addition; the residual
+            // subtraction contributes the missing operation.
+            prefix_group_additions: prefix.len() as u64,
+            residual_candidates: 1,
+            index_lookups: 1,
+            ..PrefixSplitStats::default()
+        };
+        workspace.stats.generated_candidates += 1;
+        workspace.stats.lookups += 1;
+
+        let Some((entry, negative)) = self.find(residual) else {
+            return Ok((None, stats));
+        };
+        for pair in self.entries[entry].witnesses() {
+            stats.suffix_witnesses_considered += 1;
+            let suffix = flip(*pair, negative);
+            let mut terms = [SignedTerm::default(); 4];
+            terms[..prefix.len()].copy_from_slice(prefix);
+            terms[prefix.len()..prefix.len() + 2].copy_from_slice(&suffix);
+            let before = workspace.stats.group_replays;
+            let relation = self.accepted(target, &terms[..prefix.len() + 2], workspace)?;
+            stats.full_group_replays += workspace.stats.group_replays - before;
+            if relation.is_some() {
+                return Ok((relation, stats));
+            }
+        }
+        Ok((None, stats))
     }
     /// Probe only bitmap-positive candidate slots emitted by a batch screen.
     /// A zero flag can suppress a relation, so callers must validate the
