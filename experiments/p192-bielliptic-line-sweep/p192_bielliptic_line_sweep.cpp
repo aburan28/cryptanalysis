@@ -236,14 +236,18 @@ int main(int argc, char** argv) {
                 if (!columns.count(key))
                     columns.emplace(key, static_cast<int>(columns.size()));
         std::vector<Sparse> rows;
+        std::vector<Sparse> fixed_base_rows;
         std::vector<size_t> frequency(columns.size());
         for (const Row& row : relations) {
             Sparse sparse;
+            bool fixed_base_closed = true;
             for (const std::string& key : row.keys) {
                 int column = columns.at(key);
                 sparse[column] += 1;
                 ++frequency[column];
+                if (!seed_columns.count(key)) fixed_base_closed = false;
             }
+            if (fixed_base_closed) fixed_base_rows.push_back(sparse);
             rows.push_back(std::move(sparse));
         }
         size_t private_columns = 0, rows_with_private = 0;
@@ -264,6 +268,12 @@ int main(int argc, char** argv) {
         }
         size_t dependencies = 0;
         const size_t rank = sparse_rank(rows,dependencies);
+        size_t fixed_base_dependencies = 0;
+        const size_t fixed_base_rank = sparse_rank(fixed_base_rows,fixed_base_dependencies);
+        // One independently known factor-base logarithm can anchor at most
+        // one column. This is only a necessary rank gate for a full IC solve.
+        const bool fixed_base_rank_gate =
+            fixed_base_rank + 1 >= seed_columns.size();
         const auto elapsed = std::chrono::duration<double>(
             std::chrono::steady_clock::now()-started).count();
         rusage usage{};
@@ -285,9 +295,15 @@ int main(int argc, char** argv) {
                   << ",\"private_residual_columns\":" << private_residual_columns
                   << ",\"rows_with_private\":" << rows_with_private
                   << ",\"rank\":" << rank << ",\"dependencies\":" << dependencies
+                  << ",\"fixed_base_closed_rows\":" << fixed_base_rows.size()
+                  << ",\"fixed_base_closed_rank\":" << fixed_base_rank
+                  << ",\"fixed_base_dependencies\":" << fixed_base_dependencies
+                  << ",\"fixed_base_rank_gate\":"
+                  << (fixed_base_rank_gate ? "true" : "false")
                   << ",\"elapsed_seconds\":" << elapsed << ",\"max_rss_kib\":" << usage.ru_maxrss
                   << "}\n";
         if (rank + dependencies != rows.size() ||
+            fixed_base_rank + fixed_base_dependencies != fixed_base_rows.size() ||
             split != relations.size() + duplicate_projected_rows ||
             trials != pair_limit)
             throw std::runtime_error("incomplete sweep or rank accounting");
