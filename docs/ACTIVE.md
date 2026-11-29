@@ -1,7 +1,8 @@
 # Active research tasks
 
 ## Active items
-- [ ] Record the GitHub artifact receipts and verified F103 closed-row ranks after merged PR #2101 (Codex, started 2026-11-29, branch codex/quartic-factor-base-artifact-receipt-20261129, PR #2102). [pcc:unverified]
+- [x] Test P-192 horizontal residual completion as a structured factor-base closure source; measured 936 closed rank against 12,268 expanded columns (Codex, completed 2026-11-29, tracking PR #2108, result PR #2109; artifact run 46229160860). [pcc:unverified]
+- [x] Store and verify F103 quartic factor-base GitHub artifacts (Codex, completed 2026-11-29, source/workflow PR #2101, receipt PR #2102; B=12 closed rank 11, B=20 closed rank 19 and toy target log 20). [pcc:unverified]
 
 - [x] Test factor-base embedding and exact large-prime recombination for the P-192 bielliptic cover (Codex, completed 2026-11-29, PR #2094; residual rank 3,664, zero closed rows, no P-192 solve). [pcc:unverified]
 - [ ] COPRSA first panel (LEAD-3): iterated-compression LLL `lll_compress` in `suite/src/cryptanalysis/lattice.rs` and Howgrave-Graham partial-p in `factoring/rsa_attacks.rs`; local development check on RSA-155 public factors (m = 3..5, k = 272 → 248 bits, 8 seeds; negative control below the bound); `fplll` reference arm only if installable (Claude Code workflow, started 2026-11-29, branch claude/rsa-cryptanalysis-breakthroughs-snocmm, PR #2090). Local check, not a benchmark record. [pcc:unverified]
