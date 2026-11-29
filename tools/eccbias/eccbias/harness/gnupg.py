@@ -110,10 +110,13 @@ class GnuPG(Generator):
         return list(_ALGO)
 
     def _gpg(self, home, *args, input=None):
-        # A frozen clock ('!') keeps key metadata fixed; gpg 2.1 gets an advancing faked clock instead.
-        faked = '1700000000' if self._version_tuple() < (2, 2) else '1700000000!'
+        # gpg >= 2.2 runs on a frozen faked clock ('!') so key metadata is fixed. gpg 2.1 runs on the real clock: an
+        # advancing faked clock restarts at the same second in every invocation, so a key created a second "later"
+        # can be refused at signing as created in the future (seen as exit status 2 from --detach-sign on Debian 9).
+        # --ignore-time-conflict is the backstop. Timestamps are metadata; the scalar comes from libgcrypt.
+        clock = ['--faked-system-time', '1700000000!'] if self._version_tuple() >= (2, 2) else ['--ignore-time-conflict']
         cmd = [self.binary, '--homedir', home, '--batch', '--yes', '--pinentry-mode', 'loopback', '--passphrase', '',
-               '--no-tty', '--quiet', '--faked-system-time', faked] + list(args)
+               '--no-tty', '--quiet'] + clock + list(args)
         # Output goes through files, not pipes, so that a daemonized gpg-agent holding an inherited pipe can never
         # block the read. This was suspected when gpg 2.1 cells went silent on Debian 9 pods, but a diagnostic pod
         # showed no hang: gpg 2.1.18 just takes about 1 s per key (200 keys in 209 s).
@@ -122,7 +125,9 @@ class GnuPG(Generator):
             out.seek(0)
             if proc.returncode != 0:
                 err.seek(0)
-                raise subprocess.CalledProcessError(proc.returncode, cmd, out.read(), err.read())
+                stderr = err.read()
+                raise RuntimeError('gpg exit {} for {}: {}'.format(proc.returncode, ' '.join(args[:1]) or 'gpg',
+                                                                    stderr.decode(errors='replace').strip()[-500:]))
             return out.read()
 
     def _kill_agent(self, home):
