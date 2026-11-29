@@ -312,7 +312,11 @@ fn encode(model: &TrailModel, budget: &TrailBudget) -> Result<Enc, TrailError> {
 /// Weighted sequential counter for `sum <= k`; returns the extra clauses,
 /// the variables used (starting after `first_var - 1`) and the outputs
 /// `s_j` for `j = 1..=cap` ("sum at least `j`", implied).
-fn counter(lits: &[(u32, u32)], k: u32, first_var: u32) -> (Vec<Vec<i32>>, u32, Vec<u32>) {
+pub(super) fn counter(
+    lits: &[(u32, u32)],
+    k: u32,
+    first_var: u32,
+) -> (Vec<Vec<i32>>, u32, Vec<u32>) {
     let mut clauses: Vec<Vec<i32>> = Vec::new();
     let mut next = first_var;
     let mut prev: Vec<u32> = Vec::new(); // prev[j-1] = s[i-1][j]
@@ -609,4 +613,4 @@ pub fn best_trail_probability(
 
 #[cfg(test)]
 #[path = "weighted_tests.rs"]
-mod tests;
+pub(super) mod tests;
