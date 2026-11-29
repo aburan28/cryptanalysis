@@ -30,6 +30,7 @@ F :=
     (((K2!(6877521312618375752823008525806213259109056163992809101929164172595) + K2!(0)*u) + ((K2!(12577860798202779667847808169079034236172246550523524034800649682796) + K2!(0)*u))*w + ((K2!(24400587907709279217538807605300822462442488190764714068518946233640) + K2!(0)*u))*w^2))*y^2*z^2 +
     (((K2!(8576851201244137568227824513202247827041916797759642913504185784563) + K2!(0)*u) + ((K2!(24130223073527018263653033718630116798391151241993720214579750454098) + K2!(0)*u))*w + ((K2!(10441859642945617552803146105669703983108464550023914950259010393220) + K2!(0)*u))*w^2))*y*z^3 +
     (((K2!(25669235759157959196458184065045172530757184678353302966114202072957) + K2!(0)*u) + ((K2!(3814012973304612818224234086484919693871763937814521381376118700794) + K2!(0)*u))*w + ((K2!(1026513771322997094164003142246707301747316393034807211241202861908) + K2!(0)*u))*w^2))*z^4;
+// MARKING_INPUT_UNAVAILABLE: retained artifact has checks but no lines.
 
 C := Curve(ProjectiveSpace(K6,2), F);
 assert IsNonsingular(C);
@@ -69,6 +70,11 @@ if moduli_rational and &and[ c^p eq c : c in DOn ] then
         : i in [1..3]
     ];
     descended := Evaluate(F, substitutions);
+    // If x=A*X then a marked line l*x=0 becomes (l*A)*X=0.  Retain the
+    // coordinate matrices and all seven labeled Aronhold lines so a later
+    // destination-Weil bridge can replay the marking instead of borrowing it
+    // from P-256.
+
     descended_coefficients := [ MonomialCoefficient(descended, monomial) : monomial in mons ];
     first_nonzero := Min([ i : i in [1..#descended_coefficients] | descended_coefficients[i] ne 0 ]);
     descended /:= descended_coefficients[first_nonzero];
@@ -80,6 +86,11 @@ if moduli_rational and &and[ c^p eq c : c in DOn ] then
     assert DixmierOhnoInvariantsEqual([ K6!c : c in DOCheck ], DO);
     print "FROBENIUS_ISOMORPHISM_UNIQUE", true;
     print "HILBERT_90_COCYCLE_VALID", true;
+    print "FROBENIUS_ISOMORPHISM_M_ENTRIES", Eltseq(M);
+    print "HILBERT_90_B_ENTRIES", Eltseq(B);
+    print "HILBERT_90_A_ENTRIES", Eltseq(A);
+    print "DESCENDED_ARONHOLD_LINES_UNAVAILABLE", true;
+
     print "DESCENDED_QUARTIC", CFp;
 else
     print "MODULI_VALIDATION_FAILED_OR_REPRESENTATIVE_NOT_RATIONAL";

@@ -15,3 +15,21 @@ review of the NIST genus-three `(3,3,3)` isogeny lead.
 
 No production key-recovery or discrete-logarithm campaign is in scope. Public
 curve structure, bounded algebraic checks, and cost modeling are in scope.
+
+## Owner continuation, 2026-11-29
+
+The following six requirements are additive and are not discharged by the
+existing Kummer-level or theorem-level evidence.
+
+| # | Requested deliverable | Acceptance evidence | Starting state |
+|---:|---|---|---|
+| 1 | Construct the P-224 map `E^3 -> J_C` on the accepted quartic | Exact Tian theta-function basis match; source-image roots; signed effective divisors; interpolated global formulas; held-out and mutation checks | `partial`: 64-coordinate Kummer map and eight symmetric functions only |
+| 2 | Verify the correspondence end to end | Actual-group-law homomorphism checks; exceptional/projective/closed-point cases; exact selected 27-element kernel; executable `pi^dagger pi=[3]` and `pi pi^dagger=[3]` | `partial`: kernel fibers at Kummer level and conditional polarization theorem only |
+| 3 | Build practical quartic-Jacobian arithmetic and NIST-subgroup retraction | Rational reference divisor; signed divisor encoding; addition/negation/scalar multiplication; map evaluation; inverse/retraction on fixed NIST-subgroup fixtures | `partial`: rational contacts and `[D3-3P1]` encoding are fixed; no general group law or retraction |
+| 4 | Reconstruct P-256 separately | Independent non-scalar-Frobenius theta reconstruction, descent, marking, bridge, signed roots, and map checks; no P-224 marking reuse | `partial`: local quartic/28-bitangent descent exists; bridge code is P-256-specific but exact admitted run and signed map are open |
+| 5 | Search only complexity-changing mechanisms | Either a rigorously typed smaller-base-field transfer preserving the NIST subgroup, or a genus-3 relation algorithm with complete modeled exponent `<1/2`; matched full-cost controls before any performance claim | `open`: standard same-field Tian/Diem route is already refuted against rho |
+| 6 | Independently certify the quotient | Frobenius polynomial of the descended quartic's Jacobian computed independently of theta reconstruction and matched coefficientwise to the polynomial of `E^3` | `partial`: expected polynomial is recorded; independent quartic point counts are open |
+
+Every row remains [pcc:unverified]. A developer test, generated polynomial
+system, local descent, or merged PR advances only its named interface; it does
+not by itself satisfy the corresponding row.

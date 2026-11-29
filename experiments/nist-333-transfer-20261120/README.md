@@ -39,6 +39,9 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
 - `artifacts/p256_aronhold_frobenius.json` — all 28 odd-characteristic
   Frobenius orbits and the exact obstruction to a seven-bitangent descent;
 - `artifacts/follow_on_status.json` — aggregate status of requested items 1–6;
+- `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
+  rule and bounded primary-source screen; the accepted same-field route is
+  rejected at exponent one in `p`;
 - `artifacts/theta_structure_diagnostic.txt` — exact Tian source controls that
   identify and close the two-sign reduced-characteristic defect;
 - `requirements.md` — the requested scope and acceptance evidence;
@@ -62,7 +65,13 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   theta reconstruction.
 - `handoff/p224_quartic_descent.m` — generated input for the maintained
   Dixmier–Ohno checks and direct Frobenius/Hilbert-90 descent bundled with
-  Magma.
+  Magma; its next run prints the Frobenius and Hilbert-90 matrices, while the
+  frozen theta artifact still lacks the seven line coordinates needed to
+  emit a descended marking.
+- `handoff/p224_jacobian_km.sage` — exact accepted-quartic Khuri–Makdisi
+  arithmetic handoff. It exercises divisor encoding, addition, negation,
+  scalar multiplication, add-flip, and divisor round-trip and emits a receipt
+  when Sage is available; no such receipt exists in this environment.
 - `handoff/p256_descent_diagnostic.m` — generated P-256 moduli,
   Frobenius-isomorphism, and order-three cocycle diagnostic.
 
@@ -82,6 +91,8 @@ SYMPY_GROUND_TYPES=python python src/p256_full_bitangents.py --out artifacts/p25
 python src/p256_jacobian_prerequisites.py --out artifacts/p256_jacobian_prerequisites.json
 python src/symmetric_lift_space.py --out artifacts/symmetric_lift_space.json
 python src/p256_descent_status.py --out artifacts/p256_descent_status.json
+python src/complexity_mechanism_status.py
+python src/export_p224_sage_jacobian.py
 python src/build_follow_on_status.py
 python src/export_quartic_descent.py
 python src/export_p256_descent_diagnostic.py
@@ -90,6 +101,19 @@ python tests/test_complex_theta_diagnostic.py -v
 python tests/test_finite_field_theta.py -v
 python tests/test_destination_weil_bridge.py -v
 ```
+
+Independent quotient certification consumes externally produced direct curve
+counts and never consumes theta reconstruction data:
+
+```bash
+python src/independent_frobenius_verifier.py \
+  --counts p224-independent-counts.json \
+  --out artifacts/p224-independent-frobenius-verification.json
+```
+
+The required count certificate binds `#C(F_p)`, `#C(F_(p^2))`, and
+`#C(F_(p^3))`, the accepted curve hash, counter program, and raw output. No
+count certificate has been produced yet.
 
 After checkpoint admission, the new stages run in order:
 

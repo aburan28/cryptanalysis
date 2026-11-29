@@ -67,6 +67,16 @@ The previously suspected NIST signal is now explicit and reproducible.
 - The exact expected P-224 L-polynomial `(1-t*T+p*T^2)^3` is recorded
   coefficient by coefficient. It follows from the source isogeny class; an
   independent full point count of the quartic is still open.
+- An independent-count verifier now reconstructs a genus-three L-polynomial
+  from direct counts over `F_p`, `F_(p^2)`, and `F_(p^3)` using Newton
+  identities and checks every coefficient against the expected polynomial.
+  The verifier and mutation controls pass; the three P-224 counts have not
+  been run. [pcc:unverified]
+- The accepted P-224 quartic now has a generated Sage Khuri–Makdisi handoff
+  using the rational degree-seven base divisor `7P1`. It exercises the actual
+  group-law API and emits a hash-bound receipt, but Sage is unavailable here,
+  so this is implemented and unexecuted rather than empirical arithmetic
+  evidence. [pcc:unverified]
 
 The P-224 plane-quartic and descent stages are complete.  All `729` kernel
 normal-Weil multiplication identities and all `4,096` quotient normal-Weil
@@ -220,6 +230,7 @@ saturation variable must reject. The report deliberately leaves
 `D` from `-D`, so the declared orientation is not promoted to a verified sign.
 The emitted system now includes the complete `F_p -> F_(p^3) -> F_(p^6)` tower
 metadata, removing hidden field state from an external exact-solver handoff.
+[pcc:unverified]
 
 The polarized-dual verifier requires a separately hash-bound backend with the
 global correspondence, its transpose, both actual group laws, exceptional
@@ -238,12 +249,17 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 64-coordinate Kummer map complete; signed degree-three divisor recovery open |
+| 1 | P-224 source map | 64-coordinate Kummer map and signed-root verifier exist; the frozen P-224 artifact lacks its seven line coordinates, and source-image recovery/Groebner/interpolation remain open |
 | 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate complete; actual-group-law verifier ready, NIST correspondence backend open |
-| 3 | Jacobian representation | rational `P1`, `P2`, canonical divisor, and `[D3-3P1]` encoding complete; general group law/reduction open |
-| 4 | P-256 quotient | all 28 bitangents, their Frobenius action, projective cocycle, matrix Hilbert 90, and a smooth 15-term `F_p` quartic are exact locally; independent replay remains open |
-| 5 | Complexity-changing search | standard same-field route closed negatively: `F_p` has no proper subfield and soft-`O(p)` loses to rho `O(sqrt(p))` |
-| 6 | P-224 Frobenius | exact expected `E^3` polynomial complete; independent full quartic point count open |
+| 3 | Jacobian representation | rational `P1`, `P2`, canonical divisor, `[D3-3P1]`, and exact Sage `km_large` handoff complete; Sage receipt, map evaluation, and retraction open |
+| 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction and all 28-bitangent descent exist; exact bridge run, signed root, and correspondence backend remain open |
+| 5 | Complexity-changing search | bounded primary-source screen found no qualifying mechanism; same-field soft-`O(p)` is rejected, and only a smaller field or complete exponent below `1/2` is admitted |
+| 6 | P-224 Frobenius | expected `E^3` polynomial and independent-count verifier complete; direct counts at degrees one, two, and three remain open |
+
+No row currently meets its full owner acceptance evidence. The machine ledger
+therefore has `fully_closed_items=[]`; interface code, generated handoffs, and
+bounded searches are not promoted to completed mathematics or measurement.
+[pcc:unverified]
 
 The point-map artifact hashes all 64 exact projective coordinates. The three
 kernel-generator images have the same SHA-256 digest, while translation by
@@ -406,6 +422,16 @@ published destination term soft-`O(p)`, already above rho's `O(sqrt(p))` before
 any transfer cost. This refutes that specific advantage claim. It does not
 refute a future relation mechanism with a different cost model.
 
+The bounded primary-source screen checked Diem's plane-quartic method, its
+time-memory variants, the rigorous generic fixed-genus bound, and the
+low-degree growing-genus `L(1/3+epsilon)` family. None supplies a fixed
+genus-three, same-field complete exponent below `1/2`; the last result applies
+in a different growing-genus regime. `src/complexity_mechanism_status.py`
+admits a candidate only after construction, transfer, destination, and
+recovery exponents are all included and their maximum is below `1/2`. This is
+a bounded negative search result, not a proof of literature-wide absence.
+[pcc:unverified]
+
 A separate toy empirical run now supports the two operation-count exponents:
 producer-checked Pollard-rho logarithms fit slope `0.5128`, while real split-line [pcc:unverified]
 relation collection on a smooth plane quartic fits slope `0.9990`. See
@@ -441,10 +467,12 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | 64 theta-null vanishing pattern | Implemented and internally verified | exact 28 odd zeros / 36 even nonzeros for P-224 and Tian control |
 | P-224 plane quartic quotient/descent | Verified construction | Tian source control passes; nonsingular 15-term `F_p` quartic with Frobenius/Hilbert-90 and moduli certificates |
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
+| P-224 practical Jacobian arithmetic | Handoff implemented, unexecuted | exact Sage `km_large` program with `7P1`; no Sage receipt in this environment |
 | P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
 | Explicit point map | Partial | exact 64-coordinate Kummer map and kernel/control checks pass; signed divisor recovery remains open |
 | Polarized-dual composition | Partial | exact theorem-level `[3]`/`[9]` recovery; executable signed composition open |
 | P-224 expected L-polynomial | Exact expected polynomial | independent point-count certification remains open |
+| Independent Frobenius verifier | Implemented and developer-tested | accepts hash-bound direct counts at degrees 1, 2, 3; no P-224 count receipt |
 | Standard Tian speedup on NIST subgroup | Refuted for the published model | 112.175/128.175-bit adverse modeled gaps |
 | Novel genus-3 relation engine | Open, not implemented | no claimed substitute for the published destination solver |
 
@@ -463,6 +491,8 @@ python src/p256_full_bitangents.py --out artifacts/p256_full_bitangents.json
 python src/p256_jacobian_prerequisites.py --out artifacts/p256_jacobian_prerequisites.json
 python src/symmetric_lift_space.py --out artifacts/symmetric_lift_space.json
 python src/p256_descent_status.py --out artifacts/p256_descent_status.json
+python src/complexity_mechanism_status.py
+python src/export_p224_sage_jacobian.py
 python src/build_follow_on_status.py
 python src/build_assessment.py
 python src/export_magma_input.py
@@ -477,6 +507,9 @@ embedded in `artifacts/evidence.json`.
 ## Sources
 
 - Song Tian, [Cover Attacks for Elliptic Curves over Cubic Extension Fields](https://doi.org/10.1007/s00145-023-09474-2), Journal of Cryptology 36 (2023); [arXiv source](https://arxiv.org/abs/2012.07173).
+- Claus Diem, [Index Calculus in Class Groups of Plane Curves of Small Degree](https://eprint.iacr.org/2005/119), including the heuristic soft-`O(q)` plane-quartic result.
+- Andrew V. Sutherland et al., [Time-Memory Trade-offs for Index Calculus in Genus 3](https://eprint.iacr.org/2014/346), a constant-factor/time-memory refinement retaining approximately linear time in `q`.
+- SageMath, [Jacobians in the Khuri–Makdisi model](https://doc.sagemath.org/html/en/reference/function_fields/sage/rings/function_field/jacobian_khuri_makdisi.html), maintained plane-curve divisor arithmetic used by the generated P-224 handoff.
 - J.R. Sijsling et al., [quartic](https://github.com/JRSijsling/quartic), maintained Magma package for Dixmier–Ohno invariants, quartic reconstruction, and finite-field isomorphisms.
 - NIST, [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final).
 - SECG, [SEC 2 version 2](https://www.secg.org/sec2-v2.pdf).

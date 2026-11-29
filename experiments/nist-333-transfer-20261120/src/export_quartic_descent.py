@@ -45,6 +45,32 @@ terms = [
     for row in theta["quartic"]
 ]
 quartic_expression = " +\n    ".join(terms)
+if "aronhold_lines" in theta:
+    aronhold_lines = [
+        "[" + ", ".join(cubic_coefficient(coefficient) for coefficient in line) + "]"
+        for line in theta["aronhold_lines"]
+    ]
+    aronhold_declaration = (
+        "aronholdLines := [\n    " + ",\n    ".join(aronhold_lines) + "\n];\n"
+        "assert #aronholdLines eq 7;"
+    )
+    aronhold_descent = """
+    descendedAronholdLines := [ Eltseq(Vector(K6, line)*A) : line in aronholdLines ];
+    assert &and[
+        Eltseq(Vector(K6, descendedAronholdLines[i])*B) eq aronholdLines[i]
+        : i in [1..#aronholdLines]
+    ];
+"""
+    aronhold_print = """
+    print \"DESCENDED_ARONHOLD_LINES\", descendedAronholdLines;
+    print \"ARONHOLD_COORDINATE_ROUND_TRIP\", true;
+"""
+else:
+    # The frozen 2026-11-19 artifact predates retention of the actual lines.
+    # Do not reconstruct them implicitly or borrow the P-256 marking.
+    aronhold_declaration = "// MARKING_INPUT_UNAVAILABLE: retained artifact has checks but no lines."
+    aronhold_descent = ""
+    aronhold_print = '    print "DESCENDED_ARONHOLD_LINES_UNAVAILABLE", true;\n'
 
 p = integer(curve["parameters"]["p"])
 a = integer(curve["parameters"]["a"])
@@ -69,6 +95,7 @@ K6<w> := ext<K2 | t6^3 + K2!({a})*t6 + K2!({b})>;
 P3<x,y,z> := PolynomialRing(K6,3);
 F :=
     {quartic_expression};
+{aronhold_declaration}
 
 C := Curve(ProjectiveSpace(K6,2), F);
 assert IsNonsingular(C);
@@ -108,6 +135,11 @@ if moduli_rational and &and[ c^p eq c : c in DOn ] then
         : i in [1..3]
     ];
     descended := Evaluate(F, substitutions);
+    // If x=A*X then a marked line l*x=0 becomes (l*A)*X=0.  Retain the
+    // coordinate matrices and all seven labeled Aronhold lines so a later
+    // destination-Weil bridge can replay the marking instead of borrowing it
+    // from P-256.
+{aronhold_descent}
     descended_coefficients := [ MonomialCoefficient(descended, monomial) : monomial in mons ];
     first_nonzero := Min([ i : i in [1..#descended_coefficients] | descended_coefficients[i] ne 0 ]);
     descended /:= descended_coefficients[first_nonzero];
@@ -119,6 +151,10 @@ if moduli_rational and &and[ c^p eq c : c in DOn ] then
     assert DixmierOhnoInvariantsEqual([ K6!c : c in DOCheck ], DO);
     print "FROBENIUS_ISOMORPHISM_UNIQUE", true;
     print "HILBERT_90_COCYCLE_VALID", true;
+    print "FROBENIUS_ISOMORPHISM_M_ENTRIES", Eltseq(M);
+    print "HILBERT_90_B_ENTRIES", Eltseq(B);
+    print "HILBERT_90_A_ENTRIES", Eltseq(A);
+{aronhold_print}
     print "DESCENDED_QUARTIC", CFp;
 else
     print "MODULI_VALIDATION_FAILED_OR_REPRESENTATIVE_NOT_RATIONAL";

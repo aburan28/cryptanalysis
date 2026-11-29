@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Aggregate the six requested follow-on workstreams without overclaiming."""
+"""Aggregate the six owner obligations without promoting interface work."""
 
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 
@@ -14,110 +15,146 @@ def read(name):
     return json.loads((ROOT / "artifacts" / name).read_text())
 
 
-point_map = read("p224_point_map_status.json")
-prereq = read("p224_jacobian_prerequisites.json")
-p256 = read("p256_descent_status.json")
-frobenius = read("p224_frobenius_certificate.json")
-complexity = json.loads(
-    (ROOT.parent / "genus3-hecdlp-cover-reduction-20261120" / "artifacts" / "complexity_gate.json").read_text()
-)
-empirical = json.loads(
-    (ROOT.parent / "genus3-hecdlp-cover-reduction-20261120" / "artifacts" / "empirical_benchmark.json").read_text()
-)
-end_to_end = json.loads(
-    (ROOT.parent / "genus3-hecdlp-cover-reduction-20261120" / "artifacts" / "end_to_end_hecdlp.json").read_text()
-)
-signed_control = json.loads(
-    (ROOT.parent / "genus3-hecdlp-cover-reduction-20261120" / "artifacts" / "signed_transfer_benchmark.json").read_text()
-)
-
-result = {
-    "format": "nist-333-six-follow-ons-v1",
-    "items": {
-        "1_p224_source_to_jacobian_map": {
-            "status": "partial",
-            "completed": "exact 64-coordinate source-to-quotient Kummer map",
-            "evidence": "artifacts/p224_point_map_status.json",
-            "exact_sign_pair_collision": point_map["implemented_map"]["exact_sign_pair_collision"],
-            "open": point_map["remaining_obstruction"]["missing_stage"],
-        },
-        "2_kernel_and_dual_composition": {
-            "status": "partial",
-            "completed": "all three selected kernel generators collapse exactly; a transverse 3-torsion control does not; theorem-level [3]/[9] recovery scalars are exact",
-            "evidence": [
-                "artifacts/p224_point_map_status.json",
-                "../hecdlp-cover-reduction/artifacts/signed_transfer_benchmark.json",
-            ],
-            "signed_dual_analogue_checks_pass": signed_control["all_checks_pass"],
-            "open": "signed divisor map and executable polarized dual are required for an end-to-end composition test",
-        },
-        "3_practical_jacobian_representation": {
-            "status": "partial",
-            "completed": "two rational smooth contact points, rational canonical divisor, and degree-zero/basepoint encoding",
-            "evidence": "artifacts/p224_jacobian_prerequisites.json",
-            "checks_pass": prereq["verification"]["all_checks_pass"],
-            "open": prereq["scope_boundary"]["not_completed"],
-        },
-        "4_p256_reconstruction_and_descent": {
-            "status": "curve_descent_complete_signed_map_open",
-            "completed": "all 28 bitangents and labels; exact Frobenius cocycle, smooth F_p quartic, rational divisor base, and rank-112 symmetric lift space",
-            "evidence": [
-                "artifacts/p256_finite_field_theta.json",
-                "artifacts/p256_full_bitangents.json",
-                "artifacts/p256_jacobian_prerequisites.json",
-                "artifacts/symmetric_lift_space.json",
-                "artifacts/p256_descent_status.json",
-                "artifacts/p256_aronhold_frobenius.json",
-                "handoff/p256_descent_diagnostic.m",
-            ],
-            "open": p256["remaining_transfer_obligation"],
-            "all_local_descent_checks_pass": all(p256["descent_diagnostic"]["local_python_checks"].values()),
-        },
-        "5_complexity_changing_mechanisms": {
-            "status": "complete_for_standard_cover_isogeny_routes",
-            "completed": "prime-field subfield obstruction and same-field exponent comparison",
-            "evidence": [
-                "../hecdlp-cover-reduction/artifacts/complexity_gate.json",
-                "../hecdlp-cover-reduction/artifacts/empirical_benchmark.json",
-                "../hecdlp-cover-reduction/artifacts/end_to_end_hecdlp.json",
-                "../hecdlp-cover-reduction/artifacts/signed_transfer_benchmark.json",
-            ],
-            "same_field_route_passes": all(
-                row["complexity_changing_gate"]["same_field_cover_or_isogeny_passes"]
-                for row in complexity["curves"].values()
-            ),
-            "conclusion": "no standard same-field cover/isogeny route changes the NIST ECDLP exponent; only the explicit pass conditions merit further search",
-            "toy_measured_slopes": {
-                "rho_group_multiplications_vs_order": empirical["rho"]["fitted_exponent_group_multiplications_vs_order"],
-                "quartic_candidate_lines_vs_q": empirical["plane_quartic_relation_collection"]["fitted_exponent_candidate_lines_vs_q"],
-                "scope": "measured primitives only; not an end-to-end NIST DLP solve",
-            },
-            "complete_toy_hecdlp": {
-                "curves_solved": len(end_to_end["rows"]),
-                "all_target_logs_recovered": all(
-                    row["all_target_logs_recovered"] for row in end_to_end["rows"]
+def build_status():
+    point_map = read("p224_point_map_status.json")
+    prerequisites = read("p224_jacobian_prerequisites.json")
+    p256 = read("p256_descent_status.json")
+    frobenius = read("p224_frobenius_certificate.json")
+    complexity = read("complexity_mechanism_status.json")
+    retained_theta = read("p224_finite_field_theta.json")
+    return {
+        "format": "nist-333-six-owner-obligations-v2",
+        "standing": "producer audit; every item remains [pcc:unverified]",
+        "items": {
+            "1_p224_source_to_jacobian_map": {
+                "status": "partial",
+                "completed": [
+                    "exact 64-coordinate source-to-quotient Kummer map",
+                    "eleven-polynomial signed-root verifier and destination re-encoding boundary",
+                    "theta producer now serializes its seven Aronhold lines on a future admitted rerun",
+                ],
+                "evidence": [
+                    "artifacts/p224_point_map_status.json",
+                    "src/signed_divisor_lift.py",
+                    "src/finite_field_theta.py",
+                ],
+                "retained_p224_marking_available": "aronhold_lines" in retained_theta,
+                "open": (
+                    "the frozen theta artifact has no retained line coordinates; source-image roots, "
+                    "signed effective divisors, Groebner solve, interpolation, and held-out map checks are open"
                 ),
-                "relation_candidates_vs_q_slope": end_to_end["fitted_slopes"]["relation_candidates_vs_q"],
-                "rho_additions_vs_group_order_slope": end_to_end["fitted_slopes"]["rho_jacobian_additions_vs_group_order"],
-                "scope": "complete toy genus-3 HECDLPs; not the unresolved P-224 signed transfer",
+            },
+            "2_end_to_end_correspondence": {
+                "status": "partial",
+                "completed": [
+                    "selected kernel has order 27 in the exact source construction",
+                    "three generators collapse at Kummer level and a transverse control is distinguished",
+                    "hash-bound actual-group-law dual verifier interface exists",
+                ],
+                "evidence": [
+                    "artifacts/evidence.json",
+                    "artifacts/p224_point_map_status.json",
+                    "src/polarized_dual_verifier.py",
+                ],
+                "executable_signed_dual_composition_complete": point_map[
+                    "polarized_dual_certificate"
+                ]["executable_signed_dual_composition_complete"],
+                "open": (
+                    "global signed correspondence, exceptional charts, actual-group homomorphism fixtures, "
+                    "exact kernel equality in that backend, and both multiplier-three compositions"
+                ),
+            },
+            "3_practical_jacobian_arithmetic": {
+                "status": "backend_handoff_implemented_not_executed",
+                "completed": [
+                    "two rational smooth contacts and [D3-3P1] encoding",
+                    "exact accepted-quartic Sage Khuri-Makdisi handoff",
+                    "receipt assertions for zero, addition, negation, scalar multiplication, addflip, and divisor round trip",
+                ],
+                "evidence": [
+                    "artifacts/p224_jacobian_prerequisites.json",
+                    "src/export_p224_sage_jacobian.py",
+                    "handoff/p224_jacobian_km.sage",
+                ],
+                "rational_base_checks_pass": prerequisites["verification"]["all_checks_pass"],
+                "sage_available_in_current_environment": shutil.which("sage") is not None,
+                "open": "execute and bind the Sage receipt; connect map evaluation and pi-dagger retraction",
+            },
+            "4_p256_separate_reconstruction": {
+                "status": "partial",
+                "completed": [
+                    "P-256-specific non-scalar-Frobenius theta reconstruction",
+                    "all 28 labeled bitangents, projective cocycle, Hilbert-90 descent, and smooth F_p quartic",
+                    "P-256 destination bridge/root/dual verifier implementations",
+                ],
+                "evidence": [
+                    "artifacts/p256_finite_field_theta.json",
+                    "artifacts/p256_full_bitangents.json",
+                    "artifacts/p256_descent_status.json",
+                    "src/destination_weil_bridge.py",
+                    "src/signed_divisor_lift.py",
+                    "src/polarized_dual_verifier.py",
+                ],
+                "all_local_descent_checks_pass": all(
+                    p256["descent_diagnostic"]["local_python_checks"].values()
+                ),
+                "open": "checkpoint-admitted exact bridge run, source-image signed root, and P-256 correspondence backend",
+            },
+            "5_complexity_changing_mechanisms": {
+                "status": "bounded_screen_complete_no_qualifying_mechanism",
+                "completed": "primary-source exponent screen and executable full-stage exponent admission function",
+                "evidence": [
+                    "artifacts/complexity_mechanism_status.json",
+                    "src/complexity_mechanism_status.py",
+                ],
+                "same_field_route_admitted": complexity["accepted_route"]["admitted"],
+                "same_field_complete_exponent_in_p": complexity["accepted_route"][
+                    "complete_exponent_in_p"
+                ],
+                "open": (
+                    "no smaller-field subgroup-preserving transfer and no fixed-genus-three complete "
+                    "relation algorithm below exponent 1/2 was identified"
+                ),
+                "nonclaim": complexity["nonclaim"],
+            },
+            "6_independent_quotient_certification": {
+                "status": "verifier_ready_counts_missing",
+                "completed": [
+                    "exact expected (1-t*T+p*T^2)^3 polynomial",
+                    "independent-count verifier reconstructing c1,c2,c3 by Newton identities and c4,c5,c6 by the functional equation",
+                    "hash-bound degree-1/2/3 count certificate schema and mutation controls",
+                ],
+                "evidence": [
+                    "artifacts/p224_frobenius_certificate.json",
+                    "src/independent_frobenius_verifier.py",
+                ],
+                "full_independent_certification": frobenius["certification_status"][
+                    "full_independent_certification"
+                ],
+                "open": "produce independent #C(F_p), #C(F_(p^2)), and #C(F_(p^3)) receipts",
             },
         },
-        "6_p224_frobenius_l_polynomial": {
-            "status": "partial",
-            "completed": "exact expected (1-t*T+p*T^2)^3 polynomial and functional-equation checks; one explicit rational bitangent",
-            "evidence": "artifacts/p224_frobenius_certificate.json",
-            "open": frobenius["certification_status"]["open_obligation"],
-            "full_independent_certification": frobenius["certification_status"]["full_independent_certification"],
+        "summary": {
+            "fully_closed_items": [],
+            "interface_or_evidence_advanced_items": [1, 2, 3, 4, 5, 6],
+            "weakest_open_obligation": (
+                "signed P-224 source-to-Jacobian correspondence: retained destination marking, "
+                "source-image root recovery, and an actual-group-law forward/transpose backend"
+            ),
+            "scientific_execution_blocker": (
+                "checkpoint upload unavailable: no ecc-challenges-new AWS profile, "
+                "CHECKPOINT_UPLOAD_TOKEN, or local upload token"
+            ),
         },
-    },
-    "summary": {
-        "fully_closed_items": [5],
-        "materially_advanced_items": [1, 2, 3, 4, 6],
-        "honest_terminal_state": "all six addressed; unavailable end-to-end stages carry executable reproducers or explicit obstruction certificates",
-    },
-}
+    }
 
-(ROOT / "artifacts" / "follow_on_status.json").write_text(
-    json.dumps(result, indent=2, sort_keys=True) + "\n"
-)
-print(ROOT / "artifacts" / "follow_on_status.json")
+
+def main():
+    result = build_status()
+    output = ROOT / "artifacts" / "follow_on_status.json"
+    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    print(output)
+
+
+if __name__ == "__main__":
+    main()

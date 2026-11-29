@@ -1,88 +1,109 @@
 {
-  "format": "nist-333-six-follow-ons-v1",
+  "format": "nist-333-six-owner-obligations-v2",
   "items": {
     "1_p224_source_to_jacobian_map": {
-      "completed": "exact 64-coordinate source-to-quotient Kummer map",
-      "evidence": "artifacts/p224_point_map_status.json",
-      "exact_sign_pair_collision": true,
-      "open": "recover a signed degree-three divisor on the descended quartic from the Kummer coordinates",
-      "status": "partial"
-    },
-    "2_kernel_and_dual_composition": {
-      "completed": "all three selected kernel generators collapse exactly; a transverse 3-torsion control does not; theorem-level [3]/[9] recovery scalars are exact",
+      "completed": [
+        "exact 64-coordinate source-to-quotient Kummer map",
+        "eleven-polynomial signed-root verifier and destination re-encoding boundary",
+        "theta producer now serializes its seven Aronhold lines on a future admitted rerun"
+      ],
       "evidence": [
         "artifacts/p224_point_map_status.json",
-        "../hecdlp-cover-reduction/artifacts/signed_transfer_benchmark.json"
+        "src/signed_divisor_lift.py",
+        "src/finite_field_theta.py"
       ],
-      "open": "signed divisor map and executable polarized dual are required for an end-to-end composition test",
-      "signed_dual_analogue_checks_pass": true,
+      "open": "the frozen theta artifact has no retained line coordinates; source-image roots, signed effective divisors, Groebner solve, interpolation, and held-out map checks are open",
+      "retained_p224_marking_available": false,
       "status": "partial"
     },
-    "3_practical_jacobian_representation": {
-      "checks_pass": true,
-      "completed": "two rational smooth contact points, rational canonical divisor, and degree-zero/basepoint encoding",
-      "evidence": "artifacts/p224_jacobian_prerequisites.json",
-      "open": "general plane-quartic Jacobian addition/reduction and the source isogeny point map",
+    "2_end_to_end_correspondence": {
+      "completed": [
+        "selected kernel has order 27 in the exact source construction",
+        "three generators collapse at Kummer level and a transverse control is distinguished",
+        "hash-bound actual-group-law dual verifier interface exists"
+      ],
+      "evidence": [
+        "artifacts/evidence.json",
+        "artifacts/p224_point_map_status.json",
+        "src/polarized_dual_verifier.py"
+      ],
+      "executable_signed_dual_composition_complete": false,
+      "open": "global signed correspondence, exceptional charts, actual-group homomorphism fixtures, exact kernel equality in that backend, and both multiplier-three compositions",
       "status": "partial"
     },
-    "4_p256_reconstruction_and_descent": {
+    "3_practical_jacobian_arithmetic": {
+      "completed": [
+        "two rational smooth contacts and [D3-3P1] encoding",
+        "exact accepted-quartic Sage Khuri-Makdisi handoff",
+        "receipt assertions for zero, addition, negation, scalar multiplication, addflip, and divisor round trip"
+      ],
+      "evidence": [
+        "artifacts/p224_jacobian_prerequisites.json",
+        "src/export_p224_sage_jacobian.py",
+        "handoff/p224_jacobian_km.sage"
+      ],
+      "open": "execute and bind the Sage receipt; connect map evaluation and pi-dagger retraction",
+      "rational_base_checks_pass": true,
+      "sage_available_in_current_environment": false,
+      "status": "backend_handoff_implemented_not_executed"
+    },
+    "4_p256_separate_reconstruction": {
       "all_local_descent_checks_pass": true,
-      "completed": "all 28 bitangents and labels; exact Frobenius cocycle, smooth F_p quartic, rational divisor base, and rank-112 symmetric lift space",
+      "completed": [
+        "P-256-specific non-scalar-Frobenius theta reconstruction",
+        "all 28 labeled bitangents, projective cocycle, Hilbert-90 descent, and smooth F_p quartic",
+        "P-256 destination bridge/root/dual verifier implementations"
+      ],
       "evidence": [
         "artifacts/p256_finite_field_theta.json",
         "artifacts/p256_full_bitangents.json",
-        "artifacts/p256_jacobian_prerequisites.json",
-        "artifacts/symmetric_lift_space.json",
         "artifacts/p256_descent_status.json",
-        "artifacts/p256_aronhold_frobenius.json",
-        "handoff/p256_descent_diagnostic.m"
+        "src/destination_weil_bridge.py",
+        "src/signed_divisor_lift.py",
+        "src/polarized_dual_verifier.py"
       ],
-      "open": "destination Weil basis, signed divisor lift, executable polarized dual",
-      "status": "curve_descent_complete_signed_map_open"
+      "open": "checkpoint-admitted exact bridge run, source-image signed root, and P-256 correspondence backend",
+      "status": "partial"
     },
     "5_complexity_changing_mechanisms": {
-      "complete_toy_hecdlp": {
-        "all_target_logs_recovered": true,
-        "curves_solved": 7,
-        "relation_candidates_vs_q_slope": 1.1216171563600468,
-        "rho_additions_vs_group_order_slope": 0.5046907263591482,
-        "scope": "complete toy genus-3 HECDLPs; not the unresolved P-224 signed transfer"
-      },
-      "completed": "prime-field subfield obstruction and same-field exponent comparison",
-      "conclusion": "no standard same-field cover/isogeny route changes the NIST ECDLP exponent; only the explicit pass conditions merit further search",
+      "completed": "primary-source exponent screen and executable full-stage exponent admission function",
       "evidence": [
-        "../hecdlp-cover-reduction/artifacts/complexity_gate.json",
-        "../hecdlp-cover-reduction/artifacts/empirical_benchmark.json",
-        "../hecdlp-cover-reduction/artifacts/end_to_end_hecdlp.json",
-        "../hecdlp-cover-reduction/artifacts/signed_transfer_benchmark.json"
+        "artifacts/complexity_mechanism_status.json",
+        "src/complexity_mechanism_status.py"
       ],
-      "same_field_route_passes": false,
-      "status": "complete_for_standard_cover_isogeny_routes",
-      "toy_measured_slopes": {
-        "quartic_candidate_lines_vs_q": 0.9990193403777372,
-        "rho_group_multiplications_vs_order": 0.5127775735308033,
-        "scope": "measured primitives only; not an end-to-end NIST DLP solve"
-      }
+      "nonclaim": "absence from this bounded screen is not a proof that no such algorithm exists",
+      "open": "no smaller-field subgroup-preserving transfer and no fixed-genus-three complete relation algorithm below exponent 1/2 was identified",
+      "same_field_complete_exponent_in_p": 1.0,
+      "same_field_route_admitted": false,
+      "status": "bounded_screen_complete_no_qualifying_mechanism"
     },
-    "6_p224_frobenius_l_polynomial": {
-      "completed": "exact expected (1-t*T+p*T^2)^3 polynomial and functional-equation checks; one explicit rational bitangent",
-      "evidence": "artifacts/p224_frobenius_certificate.json",
+    "6_independent_quotient_certification": {
+      "completed": [
+        "exact expected (1-t*T+p*T^2)^3 polynomial",
+        "independent-count verifier reconstructing c1,c2,c3 by Newton identities and c4,c5,c6 by the functional equation",
+        "hash-bound degree-1/2/3 count certificate schema and mutation controls"
+      ],
+      "evidence": [
+        "artifacts/p224_frobenius_certificate.json",
+        "src/independent_frobenius_verifier.py"
+      ],
       "full_independent_certification": false,
-      "open": "compute the quartic L-polynomial independently of the quotient construction (or certify it on enough prime-power torsion) and compare every coefficient",
-      "status": "partial"
+      "open": "produce independent #C(F_p), #C(F_(p^2)), and #C(F_(p^3)) receipts",
+      "status": "verifier_ready_counts_missing"
     }
   },
+  "standing": "producer audit; every item remains [pcc:unverified]",
   "summary": {
-    "fully_closed_items": [
-      5
-    ],
-    "honest_terminal_state": "all six addressed; unavailable end-to-end stages carry executable reproducers or explicit obstruction certificates",
-    "materially_advanced_items": [
+    "fully_closed_items": [],
+    "interface_or_evidence_advanced_items": [
       1,
       2,
       3,
       4,
+      5,
       6
-    ]
+    ],
+    "scientific_execution_blocker": "checkpoint upload unavailable: no ecc-challenges-new AWS profile, CHECKPOINT_UPLOAD_TOKEN, or local upload token",
+    "weakest_open_obligation": "signed P-224 source-to-Jacobian correspondence: retained destination marking, source-image root recovery, and an actual-group-law forward/transpose backend"
   }
 }
