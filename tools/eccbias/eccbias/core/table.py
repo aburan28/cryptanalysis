@@ -146,6 +146,7 @@ def cluster(labels, dists, threshold=1.0, metric='marginal', norm=1, out_path=No
 def draw_dendrogram(linkage, labels, threshold, out_path, title=None):
     import matplotlib
     matplotlib.use('Agg')
+    matplotlib.rcParams['svg.fonttype'] = 'none'  # text as text: a 70-label SVG is 30 KB, not 400 KB
     import matplotlib.pyplot as plt
     from scipy.cluster import hierarchy
     height = max(3.0, 0.35 * len(labels) + 1.5)
@@ -165,12 +166,14 @@ def marginal_plot(dists, labels, feature_index, out_path, title=None):
     """Bar chart of one feature's marginal across sources (one row per source)."""
     import matplotlib
     matplotlib.use('Agg')
+    matplotlib.rcParams['svg.fonttype'] = 'none'
     import matplotlib.pyplot as plt
     values = sorted({k[0] for d in dists for k in d.marginal(feature_index).counts},
                     key=lambda v: (v is None, str(type(v)), v if v is not None else 0))
     fig, ax = plt.subplots(figsize=(10, max(2.5, 0.3 * len(labels) + 1.5)))
     data = np.array([[d.marginal(feature_index).normalized().get((v,), 0.0) for v in values] for d in dists])
-    im = ax.imshow(data, aspect='auto', cmap='viridis', vmin=0, vmax=max(data.max(), 1e-9))
+    # clip the colour scale at the 98th percentile so one concentrated source does not flatten the rest
+    im = ax.imshow(data, aspect='auto', cmap='viridis', vmin=0, vmax=max(float(np.percentile(data, 98)), 1e-9))
     ax.set_yticks(range(len(labels)))
     ax.set_yticklabels(labels, fontsize=7)
     ax.set_xticks(range(len(values)))
@@ -190,9 +193,19 @@ def uniform_expectation(trans, curve):
     Exact for msb/lsb/bitlen_deficit/below_wrap/half/clamped/mod by counting integers in [1, n) with
     each value (closed forms via integer arithmetic). Used as the reference arm in reports.
     """
-    n, w = curve.order, curve.width
+    w = curve.width
+    # Montgomery/Edwards keys are stored as raw W-bit strings (a seed, or a scalar clamped at use), so the
+    # null model there is uniform over [0, 2^W), not over [1, n): the wrap feature then carries nothing.
+    raw_bytes = curve.kind in ('montgomery', 'edwards')
+    n = (1 << w) if raw_bytes else curve.order
+    n_curve = n
     out = {}
     for f in trans.features:
+        if raw_bytes and f.fn_name in ('below_wrap', 'half'):
+            out[f.name] = {}
+            continue
+        # the canonical nonce kc = min(k, n - k) of a uniform k is uniform on [1, n/2)
+        n = n_curve // 2 if f.input == 'kc' else n_curve
         if f.fn_name == 'msb':
             bits = int(f.params.get('bits', 5))
             shift = w - bits
@@ -220,7 +233,7 @@ def uniform_expectation(trans, curve):
             out[f.name] = {v: 1.0 / (1 << bits) for v in range(1 << bits)}
         elif f.fn_name == 'below_wrap':
             p = max(0, min(curve.wrap_bound, n) - 1) / (n - 1)
-            out[f.name] = {False: 1 - p, True: p}
+            out[f.name] = {False: 1 - p, True: p} if p > 0 else {False: 1.0}
         elif f.fn_name == 'half':
             out[f.name] = {True: (n // 2 - 1) / (n - 1), False: 1 - (n // 2 - 1) / (n - 1)}
         elif f.fn_name == 'clamped':

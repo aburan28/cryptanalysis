@@ -145,9 +145,9 @@ def cmd_compare(args):
 
 
 def cmd_group(args):
-    pairs = _load_dists(args.inp, args.trans)
+    pairs = [(ds, d) for ds, d in _load_dists(args.inp, args.trans) if d.total > 0]
     if not pairs:
-        raise SystemExit('No distributions found')
+        raise SystemExit('No non-empty distributions found')
     labels = [ds.source.full_name() for ds, _ in pairs]
     dists = [d for _, d in pairs]
     os.makedirs(args.out, exist_ok=True)
@@ -159,8 +159,9 @@ def cmd_group(args):
     with open(os.path.join(args.out, 'groups.{}.json'.format(args.trans)), 'w') as f:
         json.dump(groups, f, indent=2)
     with open(os.path.join(args.out, 'distances.{}.json'.format(args.trans)), 'w') as f:
-        json.dump({'labels': labels, 'metric': args.metric, 'distance': dm.tolist(),
-                   'expected_aa_distance': noise}, f)
+        json.dump({'labels': labels, 'metric': args.metric,
+                   'distance': [[round(x, 4) for x in row] for row in dm.tolist()],
+                   'expected_aa_distance': [[round(x, 4) for x in row] for row in noise]}, f)
     if args.plots:
         for i in range(len(dists[0].feature_names)):
             tbl.marginal_plot(dists, labels, i, os.path.join(args.out, 'marginal.{}.{}.svg'.format(
@@ -235,6 +236,8 @@ def cmd_report(args):
     lines = ['| source | keys | ' + ' | '.join(trans.feature_names) + ' |',
              '|---|---:|' + '---|' * len(trans.feature_names)]
     for ds, d in _load_dists(args.inp, trans.name):
+        if d.total == 0:
+            continue
         curve = ds.source.curve
         from eccbias.core import curves
         try:
