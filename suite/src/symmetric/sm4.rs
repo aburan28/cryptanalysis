@@ -24,7 +24,7 @@
 
 // ── S-box (256 bytes, specified in GB/T 32907-2016) ───────────────
 
-const SBOX: [u8; 256] = [
+pub(crate) const SBOX: [u8; 256] = [
     0xd6, 0x90, 0xe9, 0xfe, 0xcc, 0xe1, 0x3d, 0xb7, 0x16, 0xb6, 0x14, 0xc2, 0x28, 0xfb, 0x2c, 0x05,
     0x2b, 0x67, 0x9a, 0x76, 0x2a, 0xbe, 0x04, 0xc3, 0xaa, 0x44, 0x13, 0x26, 0x49, 0x86, 0x06, 0x99,
     0x9c, 0x42, 0x50, 0xf4, 0x91, 0xef, 0x98, 0x7a, 0x33, 0x54, 0x0b, 0x43, 0xed, 0xcf, 0xac, 0x62,
@@ -45,9 +45,9 @@ const SBOX: [u8; 256] = [
 
 // ── System parameter FK and round constants CK ────────────────────
 
-const FK: [u32; 4] = [0xa3b1bac6, 0x56aa3350, 0x677d9197, 0xb27022dc];
+pub(crate) const FK: [u32; 4] = [0xa3b1bac6, 0x56aa3350, 0x677d9197, 0xb27022dc];
 
-const CK: [u32; 32] = {
+pub(crate) const CK: [u32; 32] = {
     let mut ck = [0u32; 32];
     let mut i = 0;
     while i < 32 {
@@ -93,13 +93,13 @@ fn l_prime(b: u32) -> u32 {
 
 /// T(.) = L(τ(.)).
 #[inline]
-fn t(x: u32) -> u32 {
+pub(crate) fn t(x: u32) -> u32 {
     l(tau(x))
 }
 
 /// T'(.) = L'(τ(.)).
 #[inline]
-fn t_prime(x: u32) -> u32 {
+pub(crate) fn t_prime(x: u32) -> u32 {
     l_prime(tau(x))
 }
 

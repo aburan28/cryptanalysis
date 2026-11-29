@@ -46,7 +46,7 @@
 
 // ── 4-bit S-box ──────────────────────────────────────────────────────
 
-const GS: [u8; 16] = [
+pub(crate) const GS: [u8; 16] = [
     0x1, 0xa, 0x4, 0xc, 0x6, 0xf, 0x3, 0x9, 0x2, 0xd, 0xb, 0x7, 0x5, 0x0, 0x8, 0xe,
 ];
 
@@ -59,13 +59,13 @@ const GS_INV: [u8; 16] = [
 // `new_bit[P[i]] = old_bit[i]`, i.e. PermBits sends bit `i` to
 // position `P[i]`.
 
-const P64: [u8; 64] = [
+pub(crate) const P64: [u8; 64] = [
     0, 17, 34, 51, 48, 1, 18, 35, 32, 49, 2, 19, 16, 33, 50, 3, 4, 21, 38, 55, 52, 5, 22, 39, 36,
     53, 6, 23, 20, 37, 54, 7, 8, 25, 42, 59, 56, 9, 26, 43, 40, 57, 10, 27, 24, 41, 58, 11, 12, 29,
     46, 63, 60, 13, 30, 47, 44, 61, 14, 31, 28, 45, 62, 15,
 ];
 
-const P128: [u8; 128] = [
+pub(crate) const P128: [u8; 128] = [
     0, 33, 66, 99, 96, 1, 34, 67, 64, 97, 2, 35, 32, 65, 98, 3, 4, 37, 70, 103, 100, 5, 38, 71, 68,
     101, 6, 39, 36, 69, 102, 7, 8, 41, 74, 107, 104, 9, 42, 75, 72, 105, 10, 43, 40, 73, 106, 11,
     12, 45, 78, 111, 108, 13, 46, 79, 76, 109, 14, 47, 44, 77, 110, 15, 16, 49, 82, 115, 112, 17,
@@ -79,7 +79,7 @@ const P128: [u8; 128] = [
 // Same 6-bit LFSR as SKINNY: `rc ← (rc<<1) ⊕ (rc>>5) ⊕ (rc>>4) ⊕ 1`
 // from `rc = 0`.  GIFT-128 needs 40 constants, GIFT-64 needs 28.
 
-const RC: [u8; 40] = [
+pub(crate) const RC: [u8; 40] = [
     0x01, 0x03, 0x07, 0x0f, 0x1f, 0x3e, 0x3d, 0x3b, 0x37, 0x2f, 0x1e, 0x3c, 0x39, 0x33, 0x27, 0x0e,
     0x1d, 0x3a, 0x35, 0x2b, 0x16, 0x2c, 0x18, 0x30, 0x21, 0x02, 0x05, 0x0b, 0x17, 0x2e, 0x1c, 0x38,
     0x31, 0x23, 0x06, 0x0d, 0x1b, 0x36, 0x2d, 0x1a,
@@ -87,7 +87,7 @@ const RC: [u8; 40] = [
 
 // ── Helpers — bit/state packing ──────────────────────────────────────
 
-fn bytes_to_bits<const N: usize, const NB: usize>(bytes: &[u8; NB]) -> [u8; N] {
+pub(crate) fn bytes_to_bits<const N: usize, const NB: usize>(bytes: &[u8; NB]) -> [u8; N] {
     debug_assert!(N == NB * 8);
     let mut bits = [0u8; N];
     for i in 0..N {
@@ -97,7 +97,7 @@ fn bytes_to_bits<const N: usize, const NB: usize>(bytes: &[u8; NB]) -> [u8; N] {
     bits
 }
 
-fn bits_to_bytes<const N: usize, const NB: usize>(bits: &[u8; N]) -> [u8; NB] {
+pub(crate) fn bits_to_bytes<const N: usize, const NB: usize>(bits: &[u8; N]) -> [u8; NB] {
     debug_assert!(N == NB * 8);
     let mut out = [0u8; NB];
     for i in 0..N {
@@ -110,7 +110,7 @@ fn bits_to_bytes<const N: usize, const NB: usize>(bits: &[u8; N]) -> [u8; NB] {
 }
 
 #[inline]
-fn sub_cells<const N: usize>(state: &mut [u8; N], sbox: &[u8; 16]) {
+pub(crate) fn sub_cells<const N: usize>(state: &mut [u8; N], sbox: &[u8; 16]) {
     let nibbles = N / 4;
     for i in 0..nibbles {
         let n = (state[4 * i + 3] << 3)
@@ -126,7 +126,7 @@ fn sub_cells<const N: usize>(state: &mut [u8; N], sbox: &[u8; 16]) {
 }
 
 #[inline]
-fn perm_bits<const N: usize>(state: &mut [u8; N], perm: &[u8]) {
+pub(crate) fn perm_bits<const N: usize>(state: &mut [u8; N], perm: &[u8]) {
     let mut new_state = [0u8; N];
     for i in 0..N {
         new_state[perm[i] as usize] = state[i];
@@ -144,7 +144,7 @@ fn inv_perm_bits<const N: usize>(state: &mut [u8; N], perm: &[u8]) {
 }
 
 #[inline]
-fn key_to_words(key: &[u8; 16]) -> [u16; 8] {
+pub(crate) fn key_to_words(key: &[u8; 16]) -> [u16; 8] {
     // Master key bytes are MSB-first; word j = k_j = bits k_{16j+15}..k_{16j}.
     // Byte 0 of the key holds K_127..K_120 = high byte of word 7.
     let mut w = [0u16; 8];
@@ -158,7 +158,7 @@ fn key_to_words(key: &[u8; 16]) -> [u16; 8] {
 }
 
 #[inline]
-fn update_key(w: &mut [u16; 8]) {
+pub(crate) fn update_key(w: &mut [u16; 8]) {
     // K' = (k_1 ⋙ 2) || (k_0 ⋙ 12) || k_7 || ... || k_2
     let new7 = w[1].rotate_right(2);
     let new6 = w[0].rotate_right(12);
