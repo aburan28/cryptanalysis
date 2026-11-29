@@ -173,4 +173,4 @@ Paths are under `suite/src/cryptanalysis/sym_techniques/`. Items refer to the nu
 | 11 Hao et al. have no SIMON32 result | `integral/three_subset.rs`; `integral/tests_arx.rs` (`simon32_three_subset`) |
 | 12 extra round-13 bits 17, 24, 31 are derived | already stated as derived from the Feistel swap in `integral/tests_arx.rs` (`simon32_three_subset_targeted`) |
 
-Not touched: the function name `simon32_structure_bit_based_reaches_13_rounds_shortfall_vs_published_14` (renaming is a code change; its doc now says the difference is a one-round frame difference), and the string `"published_abs_eps": 0.027` in the panel output (behaviour).
+Follow-up (orchestrator): the test is renamed `simon32_structure_bit_based_reaches_13_rounds_analysis_frame`, and the panel output field `published_abs_eps` is now 0.026 (the paper's printed median |ε*_d|, §3.5, pdf p10 of the ePrint version) instead of 0.027.

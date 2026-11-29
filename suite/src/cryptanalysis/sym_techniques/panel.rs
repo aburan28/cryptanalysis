@@ -923,7 +923,7 @@ impl Technique for ArxDiffLinearTechnique {
                 evals += 2 * n;
                 json!({"rounds": 3, "in_bit": 13 * 32 + 13, "out_bit": 11 * 32,
                        "eps": e.eps, "std_err": e.eps_std_err(), "samples": e.samples,
-                       "published_abs_eps": 0.027})
+                       "published_abs_eps": 0.026})
             });
             let cost = Cost {
                 data: evals,

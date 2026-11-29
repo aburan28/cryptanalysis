@@ -274,7 +274,7 @@ fn aes_longest_integral_distinguisher_is_three_rounds() {
 /// See `tests_arx` (`simon32_true_cube_sums`, `simon32_three_subset_targeted`)
 /// and the module docs of `three_subset`.
 #[test]
-fn simon32_structure_bit_based_reaches_13_rounds_shortfall_vs_published_14() {
+fn simon32_structure_bit_based_reaches_13_rounds_analysis_frame() {
     let p = simon_structure(16, 16);
     let act: Vec<usize> = (0..32).filter(|&b| b != 16).collect();
     let t = std::time::Instant::now();
