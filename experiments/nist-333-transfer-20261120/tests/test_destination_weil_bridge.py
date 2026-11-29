@@ -174,6 +174,14 @@ class DestinationWeilBridgeUnitTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "equation 6"):
             lift.require_exact_root(equations, changed)
 
+    def test_signed_lift_field_metadata_is_self_contained(self):
+        fp3 = bridge.ft.nist.FFContext(5, [2, 0, 0, 1])
+        field = bridge.ft.nist.QuadContext(fp3, fp3.e([1, 1, 0]))
+        metadata = lift.field_metadata(field)
+        self.assertEqual(metadata["prime"], "0x5")
+        self.assertEqual(metadata["cubic_modulus_low_to_high"], ["0x2", "0x0", "0x0", "0x1"])
+        self.assertEqual(metadata["quadratic_radicand_fp3"], ["0x1", "0x1", "0x0"])
+
     def test_polarized_dual_checker_uses_both_group_laws(self):
         result = dual.verify_certificate(toy_dual_payload(), ToyDualBackend(), "toy-module")
         self.assertEqual(result["kernel_elements"], 27)

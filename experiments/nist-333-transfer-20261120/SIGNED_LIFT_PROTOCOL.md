@@ -44,8 +44,10 @@ the SHA-256 digest of the bridge's canonical reference divisor, and
 curve incidence, distinct/noncollinear support, the effective divisor, the
 eight good-function coordinates, and the destination Kummer coordinates. A
 changed saturation variable is the mandatory local mutation control.
-The `--emit-source-system` output carries all four binding fields so an
-external solver can return a root without reconstructing certificate metadata.
+The `--emit-source-system` output carries all four binding fields plus the
+prime, cubic modulus, quadratic radicand, and coefficient encoding of the
+degree-six field. An external exact solver can therefore reconstruct the
+system and return a root without consulting implicit Python field state.
 
 ```json
 {

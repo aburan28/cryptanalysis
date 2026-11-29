@@ -200,6 +200,21 @@ def json_digest(value):
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
+def field_metadata(field):
+    base = getattr(field, "base", None)
+    radicand = getattr(field, "r", None)
+    if base is None or radicand is None or getattr(base, "degree", None) != 3:
+        raise TypeError("signed-lift field must be a quadratic extension of a cubic prime field")
+    return {
+        "format": "fp3-quadratic-tower-v1",
+        "prime": hex(base.p),
+        "cubic_modulus_low_to_high": [hex(value) for value in base.modulus],
+        "quadratic_relation": "u^2=radicand",
+        "quadratic_radicand_fp3": radicand.as_json(),
+        "element_encoding": {"a": "fp3-low-to-high", "b": "u-times-fp3-low-to-high"},
+    }
+
+
 def require_exact_root(equations, values):
     if len(values) != MPoly.variables:
         raise ValueError(f"root has {len(values)} values, expected {MPoly.variables}")
@@ -273,6 +288,7 @@ def build_certificate(bridge_path, include_context=False):
         "standing": "producer-unverified",
         "bridge_sha256": hashlib.sha256(bridge_path.read_bytes()).hexdigest(),
         "input_sha256": hashes,
+        "field": field_metadata(target.field),
         "heldout_triples": len(bridge_json["heldout"]),
         "positive_equation_and_value_checks": checks,
         "perturbed_image_rejections": rejections,
@@ -425,6 +441,7 @@ def main():
             "sha256": result["source_fixture"]["system_sha256"],
             "bridge_sha256": result["bridge_sha256"],
             "root_format": "nist-p256-tian-signed-root-v1",
+            "field": result["field"],
             "reference_divisor_sha256": result["source_fixture"]["reference_divisor_sha256"],
             "orientation": result["source_fixture"]["orientation"],
             "standing": "producer-unverified",

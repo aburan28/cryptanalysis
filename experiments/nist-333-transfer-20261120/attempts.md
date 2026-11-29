@@ -109,7 +109,7 @@
     required checkpoint push/gate has no configured AWS profile, upload token,
     or token file in this environment. Small-field developer tests are not a
     substitute for that certificate. [pcc:unverified]
-24. Supplied-root and polarized-dual verifiers now pass ten focused developer
+24. Supplied-root and polarized-dual verifiers now pass eleven focused developer
     tests, including a 27-element toy kernel and both multiplier-three
     compositions. No source-image root or NIST global correspondence backend
     was supplied, so neither verifier produced a NIST certificate.

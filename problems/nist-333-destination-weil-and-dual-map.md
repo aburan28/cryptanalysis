@@ -29,7 +29,7 @@ an exact signed group map in both directions on the retained NIST instances.
   bitangents. The checkpoint helper's 2026-11-29 push and gate both failed
   because this environment has no `ecc-challenges-new` AWS profile,
   `CHECKPOINT_UPLOAD_TOKEN`, or token file; no new scientific run started.
-  The supplied-root and backend-driven dual verifiers pass ten focused
+  The supplied-root and backend-driven dual verifiers pass eleven focused
   developer tests, including both compositions on a toy order-27 kernel; no
   NIST root or NIST correspondence backend was supplied. [pcc:unverified]
 - **Derived or proved:** conditional on the stated principal polarizations and

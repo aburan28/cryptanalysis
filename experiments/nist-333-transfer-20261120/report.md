@@ -218,6 +218,8 @@ effective divisor, and the destination Kummer coordinates. A changed
 saturation variable must reject. The report deliberately leaves
 `signed_orientation_verified=false`: Kummer coordinates cannot distinguish
 `D` from `-D`, so the declared orientation is not promoted to a verified sign.
+The emitted system now includes the complete `F_p -> F_(p^3) -> F_(p^6)` tower
+metadata, removing hidden field state from an external exact-solver handoff.
 
 The polarized-dual verifier requires a separately hash-bound backend with the
 global correspondence, its transpose, both actual group laws, exceptional
