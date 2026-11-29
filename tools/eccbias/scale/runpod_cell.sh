@@ -99,7 +99,7 @@ PYEOF
   echo "== $g $c $tag n=$ngen $(date -u +%T)"
   extra=()
   [ "$g" = gpg ] && extra=(--shard-size 500 --sample 1000)
-  eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" "${extra[@]}" 2>&1 | tail -1
+  eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" ${extra[@]+"${extra[@]}"} 2>&1 | tail -1
 done
 if python -c "import json,sys;sys.exit(0 if json.load(open('$OUT/plan.json')).get('synthetic') else 1)"; then
   for v in uniform+k_uniform:1 uniform+k_uniform:2 modred64+k_uniform:1 topbit+k_uniform:1 clamp+k_uniform:1 short+k_uniform:1 uniform+k_top8zero:1 uniform+k_rfc6979:1; do
