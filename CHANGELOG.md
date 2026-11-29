@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.23](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.22...cryptanalysis-v0.1.23) (2026-11-29)
+
+
+### Features
+
+* verify P-224 marking descent receipts ([1aa2180](https://github.com/isogeny-labs/cryptanalysis/commit/1aa21804db9f95ada11bf7bb99f9234be9edfc67))
+
 ## [0.1.22](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.21...cryptanalysis-v0.1.22) (2026-11-29)
 
 
