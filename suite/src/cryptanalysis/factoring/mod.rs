@@ -46,6 +46,7 @@ pub use nfs::{NfsParams, NfsReport};
 pub use pm1::{pm1, pp1, Pm1Params, Pm1Result, Pp1Params};
 pub use qs::{qs, QsParams, QsReport};
 pub use rho_factor::{rho, RhoParams, RhoResult};
+pub use rsa_attacks::{coppersmith_partial_p, LatticeReduction};
 
 /// A progress notification from a long-running sieve.
 #[derive(Clone, Debug, serde::Serialize)]

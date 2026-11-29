@@ -34,14 +34,36 @@
 //! this module is an independent implementation of the counting by SAT
 //! enumeration over the netlist of [`super::division_property`] using the
 //! in-crate CDCL solver, and does not claim to reproduce any published
-//! implementation.
+//! implementation. Hao et al. report no SIMON32 result of their own: they
+//! cite Todo and Morii for the 15-round SIMON32 distinguisher (ePrint text,
+//! see `docs/symmetric-source-check.md`), so no "3SDP-wo-U reaches 14 on
+//! SIMON32" figure is attributed to that paper.
 //!
 //!
 //! # SIMON32: 13 versus 14 rounds
 //!
+//! **Round frames.** Todo and Morii (FSE 2016, ePrint text) analyse the
+//! division property of the output of the `N`-th round function and then
+//! prepend one free round (plaintexts `(L0, F(L0) ⊕ R0)`), so their headlines
+//! are 14 rounds (conventional) and 15 (three-subset with unknown subset).
+//! In the analysis frame, which is the one used here, these are 13 and 14,
+//! the numbers of this crate. Every "13" and "14" in this module is an
+//! analysis-frame count.
+//!
+//! **Bit labels.** The paper's constant bit is the MSB of the half that enters
+//! `f` (its `L`; our word 1 = `x`), and its balanced bits after 14 rounds are
+//! bits {14, 7, 0} of the right half (our word 0 = `y`). Ours (constant at
+//! block bit 16, balanced {1, 8, 15}) is the same pattern with both halves
+//! rotated by +1. That the two are equivalent is an inference from the round
+//! function commuting with an equal rotation of both words, not a statement
+//! in the paper; the crate's own result being exactly the rotated pattern
+//! supports it. "Best over all 32 constant positions" and the key counts
+//! below are this crate's own runs: the paper tests only the first bit.
+//!
 //! The conventional model reaches 13 rounds on SIMON32 (state word 1 holds
 //! the register that enters `f`; one constant bit in word 1, the other 31
-//! bits active) and 12 when the constant bit is in word 0. Exhaustive
+//! bits active) and 12 when the constant bit is in word 0 (the paper does
+//! not mention the word 0 case). Exhaustive
 //! summation over the 2^31 inputs (`tests_arx::simon32_true_cube_sums`, 10 random
 //! independent round keys, both constant values) shows bits 1, 8, 15 of word
 //! 0 after 14 rounds (equivalently bits 1, 8, 15 of word 1 after 13) balanced

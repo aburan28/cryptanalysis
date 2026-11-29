@@ -617,7 +617,12 @@ fn prefix_layers(p: &Primitive, rounds: usize, fr: FinalRound) -> (Vec<&Layer>, 
     if fr == FinalRound::DropTrailingLinear {
         loop {
             match layers.last() {
-                Some(Layer::AddRoundKey { .. }) | Some(Layer::AddConst { .. }) => {
+                // A trailing bit permutation (e.g. Serpent's exit layout
+                // change) only relabels output bits; it preserves
+                // impossibility, so it is skipped like a key addition.
+                Some(Layer::AddRoundKey { .. })
+                | Some(Layer::AddConst { .. })
+                | Some(Layer::Permute { .. }) => {
                     layers.pop();
                 }
                 Some(Layer::LinearGf2 { matrix }) if matrix.as_permutation().is_none() => {
@@ -1560,6 +1565,28 @@ mod tests {
         .unwrap()
         .expect("found");
         assert!(d.final_linear_dropped);
+    }
+
+    /// Regression: `serpent128-Nr` ends in `[.., LT, Permute]`; the exit
+    /// Permute must not stop `DropTrailingLinear` from dropping the LT.
+    #[test]
+    fn serpent_drop_trailing_linear_drops_lt() {
+        use crate::cryptanalysis::sym_ir::primitives::serpent;
+        for n in [2usize, 3] {
+            let p = serpent::reduced(n, true);
+            let (asg, d0) = prefix_layers(&p, n, FinalRound::AsGiven);
+            let (drp, d1) = prefix_layers(&p, n, FinalRound::DropTrailingLinear);
+            eprintln!(
+                "serpent128-{n}r AsGiven layers={} DropTrailingLinear layers={} dropped={d1}",
+                asg.len(),
+                drp.len()
+            );
+            assert!(!d0);
+            assert!(d1, "LT must be dropped");
+            assert!(drp.len() < asg.len());
+            assert!(matches!(drp.last(), Some(Layer::SboxParallel { .. })));
+            assert!(matches!(asg.last(), Some(Layer::Permute { .. })));
+        }
     }
 
     /// The longest search on full AES-128 stops at 4 rounds.

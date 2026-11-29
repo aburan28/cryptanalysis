@@ -1,30 +1,29 @@
-//! Serpent-128 (128-bit key, 32 rounds) as a [`Primitive`], matching the
-//! repository's `symmetric::serpent` implementation bit for bit.
+//! Serpent-128 (128-bit key, 32 rounds) as a [`Primitive`]: the standard
+//! cipher, bit-exact with the fixed `symmetric::serpent` and with the
+//! published vectors (NESSIE set 1 vector 0: key
+//! `80000000000000000000000000000000`, plaintext 0, ciphertext
+//! `264E5481EFF42A4606ABDA06C0BFDA3D`; the other pinned vectors and their
+//! source are in `symmetric::serpent`'s tests).
 //!
-//! **WARNING: this is not standard Serpent.** `symmetric::serpent` fails
-//! NESSIE, and so does this description. Key
-//! `80000000000000000000000000000000`, plaintext 0 gives
-//! `722730aadcdbeae3e0e12dcd698e8812` here (and in `symmetric::serpent`), but
-//! standard Serpent-128 gives `264E5481EFF42A4606ABDA06C0BFDA3D`
-//! (NESSIE set 1, vector 0). The registry therefore names it
-//! `serpent128-repo`; never use its results in cross-paper comparisons. The
-//! Serpent implementation itself is deliberately not fixed here.
+//! History: until 2026-11-29 `symmetric::serpent` applied the IP/FP
+//! permutations on top of the bitsliced round, which is not Serpent (it gave
+//! `722730aadcdbeae3e0e12dcd698e8812` for that vector), and this description
+//! was named `serpent128-repo`. Both were fixed together; the registry keeps
+//! `serpent128-repo` only as a documented alias of `serpent128`.
 //!
-//! **Fidelity target.** `symmetric::serpent` documents that its output does
-//! not equal the Cambridge reference KATs (a bit-order convention
-//! difference, see its module docs). This description reproduces that
-//! implementation, so it is *not* a claim of interoperability with other
-//! Serpent libraries either; it shares the structure (S-boxes S0..S7,
-//! linear transform, 33 round keys) and is gated against the in-repo code.
-//!
-//! **Layout.** The reference runs the bitsliced S-boxes on the
-//! initial-permutation (IP) domain, where nibble `j` is bit `j` of the four
-//! words. Here the state stays in the *nibble layout* (state bit `i` is
-//! block bit `i`; block and key are little-endian 32-bit words), in which
-//! the S-box layer is an ordinary [`Layer::SboxParallel`] of 32 four-bit
-//! S-boxes, the IP/FP permutations disappear, and the linear transform is
-//! the matrix `FP * LT * IP` (derived here from the rotate/shift
-//! formulas). Round keys are stored in the same layout.
+//! **Layout.** The S-box layer of the bitslice description reads nibble `j`
+//! as bit `j` of each of the four little-endian words. Here the state is held
+//! in the *nibble layout* (state bit `4 j + w` is bit `j` of word `w`, i.e.
+//! block bit `32 w + j`), in which the S-box layer is an ordinary
+//! [`Layer::SboxParallel`] of 32 four-bit S-boxes. A [`Layer::Permute`] at the
+//! start of the first round moves the block into this layout and one at the
+//! end of the last round moves it back (the trails engine ignores both: they
+//! sit before the first and after the last S-box layer; the
+//! impossible-differential prefix skips only the exit one, so that
+//! `DropTrailingLinear` still reaches the last linear transform); the linear transform is
+//! the matrix `FP * LT * IP` of the word formulas in the nibble layout, and
+//! round keys are produced in that layout. (The matrix is the same one the
+//! old description used; only the entry and exit permutations are new.)
 //!
 //! **Rounds.** Round `r` (0-based) is `[AddRoundKey(r+1), S_{r mod 8}, LT]`;
 //! the full cipher's last round is `[AddRoundKey(32), S7, AddRoundKey(33)]`.
@@ -66,6 +65,26 @@ fn lt_words(mut x: [u32; 4]) -> [u32; 4] {
     x
 }
 
+/// Block bit `b = 32 w + j` sits at nibble-layout bit `4 j + w`, so output
+/// block bit `i` reads nibble-layout bit `4 (i % 32) + i / 32`.
+fn fp(i: usize) -> usize {
+    4 * (i % 32) + i / 32
+}
+
+/// Permutation layer moving the block into the nibble layout.
+fn to_nibble_layer() -> Layer {
+    Layer::Permute {
+        perm: (0..128).map(ip).collect(),
+    }
+}
+
+/// Permutation layer moving the nibble layout back to the block.
+fn to_block_layer() -> Layer {
+    Layer::Permute {
+        perm: (0..128).map(fp).collect(),
+    }
+}
+
 /// `FP * LT * IP` as a 128 x 128 matrix in the nibble layout.
 fn lt_matrix() -> Gf2Matrix {
     let mut m = Gf2Matrix::zero(128, 128);
@@ -100,7 +119,11 @@ pub fn reduced(n: usize, final_lt: bool) -> Primitive {
     let lt = lt_matrix();
     let rounds = (0..n)
         .map(|r| {
-            let mut l = vec![
+            let mut l = Vec::new();
+            if r == 0 {
+                l.push(to_nibble_layer());
+            }
+            l.extend([
                 Layer::AddRoundKey {
                     round_key: r + 1,
                     bit_offset: 0,
@@ -111,7 +134,7 @@ pub fn reduced(n: usize, final_lt: bool) -> Primitive {
                     count: 32,
                     bit_offset: 0,
                 },
-            ];
+            ]);
             if final_lt || r + 1 < n {
                 l.push(Layer::LinearGf2 { matrix: lt.clone() });
             } else {
@@ -119,6 +142,9 @@ pub fn reduced(n: usize, final_lt: bool) -> Primitive {
                     round_key: r + 2,
                     bit_offset: 0,
                 });
+            }
+            if r + 1 == n {
+                l.push(to_block_layer());
             }
             round(l)
         })
@@ -209,7 +235,7 @@ pub fn reduced(n: usize, final_lt: bool) -> Primitive {
     }
 }
 
-/// Full Serpent-128 (`symmetric::serpent`, 32 rounds, 128-bit key).
+/// Full standard Serpent-128 (`symmetric::serpent`, 32 rounds, 128-bit key).
 pub fn serpent128() -> Primitive {
     reduced(32, false)
 }
@@ -222,10 +248,11 @@ mod tests {
     use crate::symmetric::serpent as r;
 
     /// Reduced-round reference with a round parameter, from the reference
-    /// module's own round helpers.
+    /// module's own round helpers (bitslice form, no IP/FP).
     fn reference(key: &[u8], pt: &[u8], n: usize, final_lt: bool) -> Vec<u8> {
         let k = r::SerpentKey::new(key).unwrap();
-        let mut st = r::ip(pt.try_into().unwrap());
+        let mut st: [u32; 4] =
+            std::array::from_fn(|i| u32::from_le_bytes(pt[4 * i..4 * i + 4].try_into().unwrap()));
         for i in 0..n {
             r::xor_round_key(&mut st, &k.round_keys[i]);
             r::sbox(i, &mut st);
@@ -235,7 +262,7 @@ mod tests {
                 r::xor_round_key(&mut st, &k.round_keys[i + 1]);
             }
         }
-        r::fp(st).to_vec()
+        st.iter().flat_map(|w| w.to_le_bytes()).collect()
     }
 
     #[test]
@@ -243,8 +270,6 @@ mod tests {
         let p = serpent128();
         p.validate().unwrap();
         let mut g = rng(0x7101);
-        // Zero key / zero block (the in-repo KAT inputs, which that module
-        // documents as not matching the Cambridge KAT).
         let k0 = [0u8; 16];
         let want = r::serpent_encrypt(&r::SerpentKey::new(&k0).unwrap(), &[0u8; 16]);
         assert_eq!(eval(&p, &k0, &[0u8; 16]), want.to_vec());
@@ -256,6 +281,32 @@ mod tests {
             );
             assert_eq!(eval(&p, &k, &pt), want.to_vec());
         }
+    }
+
+    /// The IR equals the published vectors with a 128-bit key (five lines
+    /// of the Crypto++ `serpentv.dat`, see `symmetric::serpent` tests),
+    /// including NESSIE set 1 vector 0.
+    #[test]
+    fn full_matches_published_128_bit_vectors() {
+        let p = serpent128();
+        let mut n = 0;
+        for line in r::tests::PUBLISHED.lines() {
+            let f: Vec<&str> = line.split_whitespace().collect();
+            let key = hex::decode(f[0]).unwrap();
+            if key.len() != 16 {
+                continue;
+            }
+            let (pt, ct) = (hex::decode(f[1]).unwrap(), hex::decode(f[2]).unwrap());
+            assert_eq!(eval(&p, &key, &pt), ct, "key {}", f[0]);
+            n += 1;
+        }
+        assert_eq!(n, 5);
+        let mut k = [0u8; 16];
+        k[0] = 0x80;
+        assert_eq!(
+            hex::encode_upper(eval(&p, &k, &[0u8; 16])),
+            "264E5481EFF42A4606ABDA06C0BFDA3D"
+        );
     }
 
     #[test]

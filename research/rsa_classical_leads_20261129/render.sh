@@ -10,7 +10,7 @@ DIR="$PWD"
 TMP="$(mktemp -d)"
 pandoc -s --metadata title="RSA classical cryptanalysis leads 2–4 (preregistered 2026-11-29)" \
   README.md LEAD-2-FACTEXP-exponent-claim-screen.md LEAD-3-COPRSA-coppersmith-at-scale.md \
-  LEAD-4-RSAORC-oracle-harness.md -o "$TMP/leads.html"
+  LEAD-4-RSAORC-oracle-harness.md REPORT.md RED_TEAM.md -o "$TMP/leads.html"
 cat > "$TMP/render.js" <<JS
 const { chromium } = require('playwright');
 (async () => {

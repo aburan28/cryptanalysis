@@ -9,6 +9,7 @@ explain the gap and what would let the work move past it.
 
 | Problem | Status | What it blocks | What would unblock it |
 | --- | --- | --- | --- |
+| [`lll_reduce_hp` / `lll_reduce` return `Ok` on unreduced bases](lll-reduce-hp-silent-ok.md) | open [pcc:unverified] | Trusting any LLL result from `lattice.rs` outside the ≤30-dim / ≤256-bit envelope (`hnp_ecdsa` callers, Coppersmith lattices) | `is_lll_reduced` postcondition returning `Err` on failure, P-521 HNP fixtures confirmed, callers audited |
 | [CM point-to-ideal scalar bridge](cm-point-to-ideal-scalar-bridge.md) | investigating [pcc:unverified] | Turning smooth horizontal-isogeny relations into a point-dependent equation in the ECDLP scalar and a charged same-target gain | Replayable target-coefficient relation, controlled mechanism gain, then full cold cost comparison |
 | [Distributed-rho coordinator peers are not authenticated](coord-unauthenticated-peer-identity.md) | open; impossible reports now refused | Progress figures (steps, units completed) that hold against a token holder writing under another peer's name | Per-peer authenticator on each check-in line, verified in `ca_coord_apply`, with forged-name tests |
 | [NIST base-point generation provenance](nist-base-point-generation-provenance.md) | investigating; six older `Gx` sources recovered, 14 origins open | Complete generator/seed/root-rule provenance for later NIST prime, binary and Koblitz sample points; retained bounded search | Checkpoint access for the frozen run, plus historical source or an exact full-point reconstruction |

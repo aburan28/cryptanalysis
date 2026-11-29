@@ -136,7 +136,7 @@ fn transitions(dir: Direction, scale: u32) -> Vec<Vec<(usize, u16)>> {
 /// Minimum over all characteristics of the sum of scaled S-box weights over
 /// `nr` S-box layers with a non-zero first-layer input, by dynamic
 /// programming over all 2^16 states.
-fn dp_small_scale(nr: usize, dir: Direction, scale: u32) -> u32 {
+pub(crate) fn dp_small_scale(nr: usize, dir: Direction, scale: u32) -> u32 {
     let tr = transitions(dir, scale);
     // Map from S-box-layer output (difference or mask) to next layer input.
     let next: Vec<u16> = match dir {
