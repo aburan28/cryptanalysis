@@ -329,3 +329,20 @@ def test_compare_report_formats():
     assert deficit['chi2_p'] < 1e-12
     txt = table.format_compare(rep)
     assert 'deficit' in txt and 'total variation' in txt
+
+
+def test_naf_weight_and_weight_features():
+    from eccbias.core.features import naf_weight
+    assert naf_weight(0) == 0 and naf_weight(1) == 1 and naf_weight(3) == 2 and naf_weight(7) == 2  # 7 = 8 - 1
+    assert naf_weight((1 << 255) - 1) == 2          # 2^255 - 1 = 2^255 - 2^0
+    t = trans('weight_v1')
+    c = curves.get_curve('P-256')
+    rng = random.Random(9)
+    vecs = [t.apply(ECKey(curve='P-256', d=rng.randrange(1, c.order))) for _ in range(3000)]
+    d = features.Distribution.tally(t, vecs)
+    # Bouncy Castle's rejection region (NAF weight < W/4) is about 5e-7 of uniform scalars
+    assert d.marginal(1).counts.get((True,), 0) == 0
+    zs = d.marginal(0).normalized()
+    assert 0.25 < zs.get((0,), 0) < 0.50                   # most mass within half a standard deviation
+    low = ECKey(curve='P-256', d=(1 << 255) + 1)           # NAF weight 2
+    assert dict(zip(t.feature_names, t.apply(low)))['naf_low'] is True

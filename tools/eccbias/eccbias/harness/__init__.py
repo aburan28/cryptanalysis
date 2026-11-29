@@ -38,6 +38,11 @@ GENERATORS = {
     'coincurve': ('eccbias.harness.pylibs', 'Coincurve'),
     'go': ('eccbias.harness.golang', 'Go'),
     'gpg': ('eccbias.harness.gnupg', 'GnuPG'),
+    'java-sunec': ('eccbias.harness.programs', 'JavaSunEC'),
+    'java-bc': ('eccbias.harness.programs', 'JavaBC'),
+    'rust-crypto': ('eccbias.harness.programs', 'RustCrypto'),
+    'mbedtls': ('eccbias.harness.programs', 'MbedTLS'),
+    'wolfssl': ('eccbias.harness.programs', 'WolfSSL'),
 }
 
 

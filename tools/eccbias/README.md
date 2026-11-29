@@ -77,7 +77,10 @@ eccbias gen -g gpg -c Ed25519 -n 60 -o work/ds
 
 Generators: `openssl-genpkey`, `openssl-ecparam`, `python-cryptography`, `python-ecdsa`,
 `python-ecdsa-rfc6979`, `pycryptodome`, `pycryptodome-rfc6979`, `pynacl`, `coincurve`, `go`, `gpg`,
-`synthetic` (variants in [eccbias/harness/synthetic.py](eccbias/harness/synthetic.py)). Every key is
+`java-sunec`, `java-bc` (Bouncy Castle), `rust-crypto` (RustCrypto p256/k256, dalek ed25519/x25519),
+`mbedtls`, `wolfssl`, `synthetic`. The Go, JVM, Rust and C drivers run a small native program per
+implementation (`eccbias/harness/programs/`) that prints one JSON record per key; it is built once
+into `~/.cache/eccbias` (variants in [eccbias/harness/synthetic.py](eccbias/harness/synthetic.py)). Every key is
 checked independently (d·G = Q with python-ecdsa or `cryptography`) before it is recorded. The whole
 demonstration run is [scripts/generate_lab_dataset.sh](scripts/generate_lab_dataset.sh).
 

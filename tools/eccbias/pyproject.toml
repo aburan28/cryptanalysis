@@ -30,6 +30,7 @@ namespaces = false
 
 [tool.setuptools.package-data]
 "eccbias.model" = ["**/*.json"]
+"eccbias.harness" = ["programs/*.java", "programs/*.c", "programs/rust/Cargo.toml", "programs/rust/Cargo.lock", "programs/rust/src/*.rs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
