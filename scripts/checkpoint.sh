@@ -289,11 +289,11 @@ state_hash() {
     git rev-parse HEAD 2>/dev/null || true
     git diff --binary HEAD 2>/dev/null || true
     [ -f .resume/RESUME.md ] && cat .resume/RESUME.md
-    git ls-files --others --exclude-standard | grep -Ev "$EXCLUDE_RE" | grep -v '^\.resume/' | while IFS= read -r f; do
+    while IFS= read -r f; do
       if [ -f "$f" ]; then
         python3 -c 'import os,sys; p=sys.argv[1]; s=os.stat(p); print(p, s.st_size, int(s.st_mtime))' "$f"
       fi
-    done
+    done < <(git ls-files --others --exclude-standard | grep -Ev "$EXCLUDE_RE" | grep -v '^\.resume/' || true)
   } | shasum -a 256 | cut -d' ' -f1
 }
 
