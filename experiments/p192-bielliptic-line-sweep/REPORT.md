@@ -7,6 +7,13 @@ After collapsing 1,246 duplicate projected rows, 3,664 unique elliptic
 rows remained. Their sparse rank was 3,664, with no dependency.
 [pcc:unverified]
 
+For the full index-calculus interpretation, the fixed factor base has
+4,946 projected seed columns. **Zero** of the 3,664 unique rows lies
+entirely in that base, so usable closed-row yield and closed rank are
+both zero. One known anchor would raise the available rank by at most
+one, far short of 4,946 columns. The 49.1% split-section yield is
+therefore not a 49.1% usable-relation yield. [pcc:unverified]
+
 ## Why the raw yield did not close the matrix
 
 The 4,910/10,000 raw split-section rate is 49.1%, as expected from solving
@@ -29,6 +36,8 @@ linear dependency suitable for log recovery was found. [pcc:unverified]
 | Fully split sections | 4,910 |
 | Duplicate projected rows / unique rows | 1,246 / 3,664 |
 | Sparse rank / left nullity after deduplication | 3,664 / 0 |
+| Fixed-base closed rows / closed rank | 0 / 0 |
+| Fixed-base rank gate | failed |
 | New residual columns / private residual columns | 7,328 / 7,328 |
 | Unique rows with a private column | 3,664 / 3,664 |
 
@@ -36,8 +45,9 @@ The source pulls the standard curve parameters from OpenSSL and checks
 the P-192 prime and subgroup order. GMP computes roots and line sections;
 OpenSSL separately evaluates each projected elliptic point and group sum.
 The program recomputes sparse rank modulo the subgroup order and verifies
-any dependency against the original rows. The optimized local run exited
-zero in 0.275 seconds with 21,368 KiB peak RSS; these are local resource
+any dependency against the original rows. It also computes the closed-row
+rank using only the fixed projected seed base. The updated optimized
+local run exited zero in 0.297 seconds with 21,368 KiB peak RSS; these are local resource
 observations, not a comparison with another algorithm. An AddressSanitizer
 and UndefinedBehaviorSanitizer replay produced the same integer counts
 and exited zero, with leak detection disabled because the workspace's
