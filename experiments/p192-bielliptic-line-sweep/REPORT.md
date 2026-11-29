@@ -87,3 +87,30 @@ does not establish a speedup or recover a P-192 scalar. [pcc:unverified]
 The [factor-base analysis](FACTOR_BASE_ANALYSIS.md) gives the precise
 embedding through the quartic Jacobian and the scale that a new
 structured relation family would need to overcome.
+
+## GitHub Actions artifact: exact F103 closure control
+
+The [crypto workflow run](https://github.com/isogeny-labs/crypto/actions/runs/46227066017)
+produced artifact `quartic-factor-base-f103-46227066017` (ID
+`15296387762`); the [cryptanalysis workflow run](https://github.com/isogeny-labs/cryptanalysis/actions/runs/46227071533)
+produced `quartic-factor-base-f103-46227071533` (ID `15295753716`).
+Both runs passed. GitHub reports expiry on 2027-02-27 under the requested
+90-day retention. The workflow runs the fixed F103 source, checks its
+SHA-256 `4d75757819552eae93fd1e0f3139da767d24913dc709f57a11424412e340eea1`,
+checks JSONL SHA-256
+`8c1dc0f07a48a20bec9443bff8823df490c77f4006c608e053c7a61b3fd1acfa`,
+and uploads those two files plus `SHA256SUMS`. Both downloaded ZIPs
+contained all three files; independent local rehashing matched both
+expected values, and the uncompressed files were byte-identical
+across repositories. [pcc:unverified]
+
+The eight-base sweep shows an exact geometric positive control. At
+B=12, one line is directly closed, while residual cancellation gives
+14 nonzero closed rows of rank 11. At B=20, four lines are directly
+closed and 87 recombinations give closed rank 19. The full relation
+matrix has rank 55 on the 56 signed elliptic representatives. With
+anchor `(0,18)` assigned log 1, target `(102,29)` has recovered log
+20; the source checks every recovered point by scalar multiplication.
+The independently computed residual graph rank equals modular
+elimination at every base size. These are F103 results; the P-192
+panel above remains at zero closed rank. [pcc:unverified]

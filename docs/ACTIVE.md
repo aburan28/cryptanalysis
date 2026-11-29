@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Store the quartic factor-base toy control as a GitHub Actions artifact and verify its closed-row rank (Codex, started 2026-11-29, branch codex/quartic-factor-base-github-artifact-20261129, PR #2101). [pcc:unverified]
+- [ ] Record the GitHub artifact receipts and verified F103 closed-row ranks after merged PR #2101 (Codex, started 2026-11-29, branch codex/quartic-factor-base-artifact-receipt-20261129, PR #2102). [pcc:unverified]
 
 - [x] Test factor-base embedding and exact large-prime recombination for the P-192 bielliptic cover (Codex, completed 2026-11-29, PR #2094; residual rank 3,664, zero closed rows, no P-192 solve). [pcc:unverified]
 - [ ] COPRSA first panel (LEAD-3): iterated-compression LLL `lll_compress` in `suite/src/cryptanalysis/lattice.rs` and Howgrave-Graham partial-p in `factoring/rsa_attacks.rs`; local development check on RSA-155 public factors (m = 3..5, k = 272 → 248 bits, 8 seeds; negative control below the bound); `fplll` reference arm only if installable (Claude Code workflow, started 2026-11-29, branch claude/rsa-cryptanalysis-breakthroughs-snocmm, PR #2090). Local check, not a benchmark record. [pcc:unverified]
