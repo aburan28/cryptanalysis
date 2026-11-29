@@ -231,3 +231,53 @@ shared or confine them to a predeclared small residual pool. Diem's
 stagewise large-prime tree is the published reference for controlled
 factor-base growth; its `sqrt(p)`-scale base at P-192 remains a major
 cost boundary for this cover route. [pcc:unverified]
+
+## Horizontal-fiber-complete factor base (P-192 pilot)
+
+The [frozen protocol](PROTOCOL.md) chooses the first 1,648 disjoint
+rational horizontal triples while scanning `x=0,...,9999`. They were
+found by `x=6739`, giving 4,944 distinct projected base points and
+1,648 verified horizontal three-point rows. Each row is independent
+because the selected fibers have disjoint projected supports. The
+producer then tested 10,000 eligible cross-fiber quartic secants in
+fixed gap-major order, verifying all accepted quartic intersections and
+projected elliptic zero sums. [pcc:unverified]
+
+| Frozen P-192 measure | Result |
+|---|---:|
+| Selected horizontal fibers / projected base columns | 1,648 / 4,944 |
+| Horizontal-only closed rows / rank | 1,648 / 1,648 |
+| Cross-fiber pair trials / complete sections | 10,000 / 5,091 |
+| Duplicate projected rows / unique secant rows | 1,701 / 3,390 |
+| Direct closed secants / one-residual secants | 0 / 0 |
+| Off-base residual columns / private columns | 6,780 / 6,780 |
+| Combined rows / residual rank / left nullity | 5,038 / 3,390 / 1,648 |
+| Combined nonzero closed rows / rank | 1,648 / 1,648 |
+| Secant-added closed rank | 0 |
+| Necessary gate `closed_rank+1 >= 4,944` | false |
+
+The complete-fiber base creates 1,648 closed rows at the cost of three
+base columns per row. Every one of the 3,390 unique secant rows has two
+private off-base residuals. Exact modular elimination therefore finds
+no new dependency beyond the horizontal rows. The closed-row digest is
+`2fe685c9a53ac628ce62284eb6ec642d210785b77c0c5cef832f940d5fb58bd5`.
+This structured base changes the direct closure count relative to the
+previous 4,946-column small-`x` base, but its rank deficit remains
+3,296 columns before an anchor. [pcc:unverified]
+
+The deterministic producer source SHA-256 is
+`d3afd6ff3c21292f404562867ba1c6a16c5256bc3de28e8ef4e006eadc8276cf`;
+result JSON SHA-256 is
+`b233f284d82fcc08929d49659ecb25e053e45750905cbbae91e3ce6a2c75b1f9`.
+Two complete local executions gave byte-identical JSON, with process
+observations of 1.746 s / 19,856 KiB and 1.845 s / 19,852 KiB.
+These include base construction, 10,000 pair trials, checks and rank,
+and are not matched solver benchmarks. The paired GitHub Actions
+workflows upload the producer, its arithmetic dependency, JSON,
+resource receipt and checksums; run IDs and downloaded-byte validation
+will be recorded after completion. [pcc:unverified]
+
+A useful next factor-base design must cause *cross-fiber* residuals to
+repeat or land in a predeclared small pool. Whole-fiber closure alone
+cannot supply enough independent equations on this bounded panel.
+[pcc:unverified]
