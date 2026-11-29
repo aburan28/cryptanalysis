@@ -1,5 +1,9 @@
 //! Hash-function techniques over IR-described compression functions (WP5).
 //!
+//! * [`characteristic_search`]: generalized-condition propagation in all
+//!   directions (bitsliced Boolean functions, carry-pair modular sums,
+//!   two-bit conditions) and a three-phase guess-and-determine search for
+//!   SHA-2 differential characteristics and conforming pairs.
 //! * [`local_collision`]: generalized-condition machinery and the 9-step
 //!   SHA-2 local collision.
 //! * [`semi_free_start`]: reduced-step semi-free-start collisions for
@@ -20,6 +24,7 @@
 //! Nothing here is a claim about full-round security; results are
 //! reduced-step demonstrations, each checked by evaluating the IR.
 
+pub mod characteristic_search;
 pub mod cnf;
 pub mod keccak_trails;
 pub mod local_collision;
