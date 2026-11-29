@@ -27,13 +27,17 @@ if [ -f /etc/debian_version ]; then
     jessie|stretch|buster|bullseye)
       cn=${VERSION_CODENAME}; sec="$cn/updates"; [ "$cn" = bullseye ] && sec="bullseye-security"
       printf 'deb http://archive.debian.org/debian %s main\ndeb http://archive.debian.org/debian-security %s main\n' "$cn" "$sec" > /etc/apt/sources.list
-      rm -f /etc/apt/sources.list.d/*; echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive;;
+      rm -f /etc/apt/sources.list.d/*
+      # the archive's Release signatures are expired for the oldest releases: accept them (public, pinned images)
+      printf 'Acquire::Check-Valid-Until "false";\nAcquire::AllowInsecureRepositories "true";\nAcquire::AllowDowngradeToInsecureRepositories "true";\nAPT::Get::AllowUnauthenticated "true";\n' > /etc/apt/apt.conf.d/99archive;;
     bionic)  sed -i 's/archive.ubuntu.com/old-releases.ubuntu.com/;s/security.ubuntu.com/old-releases.ubuntu.com/' /etc/apt/sources.list;;
   esac
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -qq
-  apt-get install -y -qq --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev pkg-config xz-utils >/dev/null || \
-  apt-get install -y -qq --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev >/dev/null
+  FORCE=""; [ "${VERSION_CODENAME:-}" = jessie ] && FORCE="--force-yes"
+  apt-get install -y -qq $FORCE --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev pkg-config xz-utils >/dev/null || \
+  apt-get install -y -qq $FORCE --no-install-recommends ca-certificates curl git openssl gnupg golang-go build-essential libffi-dev >/dev/null || \
+  apt-get install -y -qq $FORCE --no-install-recommends ca-certificates curl openssl gnupg >/dev/null
 elif [ -f /etc/alpine-release ]; then
   apk add --no-cache bash ca-certificates curl git openssl gnupg go build-base libffi-dev python3 >/dev/null
 fi
