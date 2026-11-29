@@ -1,6 +1,8 @@
 # Active research tasks
 
 ## Active items
+
+- [x] Test factor-base embedding and exact large-prime recombination for the P-192 bielliptic cover (Codex, completed 2026-11-29, PR #2094; residual rank 3,664, zero closed rows, no P-192 solve). [pcc:unverified]
 - [ ] COPRSA first panel (LEAD-3): iterated-compression LLL `lll_compress` in `suite/src/cryptanalysis/lattice.rs` and Howgrave-Graham partial-p in `factoring/rsa_attacks.rs`; local development check on RSA-155 public factors (m = 3..5, k = 272 → 248 bits, 8 seeds; negative control below the bound); `fplll` reference arm only if installable (Claude Code workflow, started 2026-11-29, branch claude/rsa-cryptanalysis-breakthroughs-snocmm, PR #2090). Local check, not a benchmark record. [pcc:unverified]
 - [ ] RSAORC first test (LEAD-4): loopback timing-oracle detector under `tools/rsa_oracle/` with a deliberately leaky PKCS#1 v1.5 server (positive control), a correct server (negative control) and an A/A twin; reports resolution Δ at n and the A/A false-positive rate; lab test keys only (Claude Code workflow, started 2026-11-29, same branch/PR). [pcc:unverified]
 - [ ] FACTEXP S3 control arm (LEAD-2): slope of `crax qs` wall vs bits on seeded 60/80/100/120-bit semiprimes, 4 replicates, so the screen has its control curve before any claim arrives (Claude Code workflow, started 2026-11-29, same branch/PR). Local check, not a benchmark record. [pcc:unverified]

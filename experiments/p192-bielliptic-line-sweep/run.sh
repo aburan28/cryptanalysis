@@ -27,5 +27,9 @@ if actual["rank"] != actual["unique_projected_rows"] or actual["dependencies"] !
     raise SystemExit("deduplicated relation matrix did not replay")
 if actual["fixed_base_rank_gate"] or actual["fixed_base_closed_rows"] != 0:
     raise SystemExit("fixed-base closure result did not replay")
+if (actual["residual_kernel_dimension"] != 0
+        or actual["recombined_closed_rows"] != 0
+        or actual["recombined_rank_gate"]):
+    raise SystemExit("large-prime recombination result did not replay")
 print(json.dumps(actual, sort_keys=True))
 PY

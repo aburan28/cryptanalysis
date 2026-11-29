@@ -146,6 +146,89 @@ static size_t sparse_rank(const std::vector<Sparse>& rows, size_t& dependencies)
     }
     return basis.size();
 }
+struct Recombination {
+    size_t residual_rank = 0;
+    size_t zero_combinations = 0;
+    std::vector<Sparse> closed_rows;
+};
+// Eliminate only off-base columns. A left-kernel witness becomes a verified
+// relation over the fixed base after replay against the original full rows.
+static Recombination recombine_residuals(
+    const std::vector<Sparse>& rows, const std::set<int>& residual_columns) {
+    Recombination result;
+    std::map<int, BasisRow> basis;
+    for (size_t index = 0; index < rows.size(); ++index) {
+        BasisRow current;
+        current.witness.emplace(static_cast<int>(index), 1);
+        for (const auto& [column, value] : rows[index])
+            if (residual_columns.count(column))
+                current.values.emplace(column, value);
+        bool inserted = false;
+        while (!current.values.empty()) {
+            const int pivot = current.values.begin()->first;
+            auto found = basis.find(pivot);
+            if (found == basis.end()) {
+                Z scale;
+                if (mpz_invert(scale.get_mpz_t(),
+                               current.values.begin()->second.get_mpz_t(),
+                               order.get_mpz_t()) == 0)
+                    throw std::runtime_error("noninvertible residual pivot");
+                for (auto& [_, value] : current.values) value = (value*scale) % order;
+                for (auto& [_, value] : current.witness) value = (value*scale) % order;
+                basis.emplace(pivot, std::move(current));
+                inserted = true;
+                break;
+            }
+            const Z scale = order - current.values.begin()->second;
+            add_scaled(current.values, found->second.values, scale);
+            add_scaled(current.witness, found->second.witness, scale);
+        }
+        if (!inserted && current.values.empty()) {
+            Sparse closed;
+            for (const auto& [row_index, multiplier] : current.witness)
+                add_scaled(closed, rows.at(static_cast<size_t>(row_index)), multiplier);
+            for (const auto& [column, _] : closed)
+                if (residual_columns.count(column))
+                    throw std::runtime_error("large-prime witness left a residual column");
+            if (closed.empty()) ++result.zero_combinations;
+            else result.closed_rows.push_back(std::move(closed));
+        }
+    }
+    result.residual_rank = basis.size();
+    if (result.residual_rank + result.zero_combinations +
+        result.closed_rows.size() != rows.size())
+        throw std::runtime_error("large-prime rank accounting failed");
+    return result;
+}
+static void check_recombination_controls() {
+    {
+        const std::vector<Sparse> rows{
+            {{0, 1}, {2, 1}}, {{1, 1}, {2, 1}}};
+        const auto result = recombine_residuals(rows, {2});
+        size_t dependencies = 0;
+        if (result.residual_rank != 1 || result.closed_rows.size() != 1 ||
+            sparse_rank(result.closed_rows, dependencies) != 1 || dependencies != 0)
+            throw std::runtime_error("single large-prime control failed");
+    }
+    {
+        // An odd cycle of +/+ edges has no nonzero cancellation over odd order.
+        const std::vector<Sparse> rows{
+            {{2, 1}, {3, 1}}, {{3, 1}, {4, 1}}, {{2, 1}, {4, 1}}};
+        const auto result = recombine_residuals(rows, {2, 3, 4});
+        if (result.residual_rank != 3 || !result.closed_rows.empty())
+            throw std::runtime_error("odd-cycle control failed");
+    }
+    {
+        const std::vector<Sparse> rows{
+            {{0, 1}, {2, 1}, {3, 1}}, {{3, 1}, {4, 1}},
+            {{4, 1}, {5, 1}}, {{2, 1}, {5, 1}}};
+        const auto result = recombine_residuals(rows, {2, 3, 4, 5});
+        size_t dependencies = 0;
+        if (result.residual_rank != 3 || result.closed_rows.size() != 1 ||
+            sparse_rank(result.closed_rows, dependencies) != 1 || dependencies != 0)
+            throw std::runtime_error("even-cycle control failed");
+    }
+}
 int main(int argc, char** argv) {
     try {
         if (argc != 3) throw std::runtime_error("usage: p192-bielliptic-line-sweep X_LIMIT PAIR_LIMIT");
@@ -171,6 +254,7 @@ int main(int argc, char** argv) {
             p != Z("6277101735386680763835789423207666416083908700390324961279") ||
             order != Z("6277101735386680763835789423176059013767194773182842284081"))
             throw std::runtime_error("unexpected P-192 parameters");
+        check_recombination_controls();
         std::vector<Point> lifts;
         unsigned long quartic_x = 0;
         for (unsigned long i = 0; i < x_limit; ++i) {
@@ -270,10 +354,19 @@ int main(int argc, char** argv) {
         const size_t rank = sparse_rank(rows,dependencies);
         size_t fixed_base_dependencies = 0;
         const size_t fixed_base_rank = sparse_rank(fixed_base_rows,fixed_base_dependencies);
+        std::set<int> residual_columns;
+        for (const auto& [key, column] : columns)
+            if (!seed_columns.count(key)) residual_columns.insert(column);
+        const Recombination recombined = recombine_residuals(rows, residual_columns);
+        size_t recombined_dependencies = 0;
+        const size_t recombined_rank =
+            sparse_rank(recombined.closed_rows, recombined_dependencies);
         // One independently known factor-base logarithm can anchor at most
         // one column. This is only a necessary rank gate for a full IC solve.
         const bool fixed_base_rank_gate =
             fixed_base_rank + 1 >= seed_columns.size();
+        const bool recombined_rank_gate =
+            recombined_rank + 1 >= seed_columns.size();
         const auto elapsed = std::chrono::duration<double>(
             std::chrono::steady_clock::now()-started).count();
         rusage usage{};
@@ -300,10 +393,20 @@ int main(int argc, char** argv) {
                   << ",\"fixed_base_dependencies\":" << fixed_base_dependencies
                   << ",\"fixed_base_rank_gate\":"
                   << (fixed_base_rank_gate ? "true" : "false")
+                  << ",\"residual_matrix_rank\":" << recombined.residual_rank
+                  << ",\"residual_kernel_dimension\":"
+                  << (rows.size() - recombined.residual_rank)
+                  << ",\"recombined_closed_rows\":" << recombined.closed_rows.size()
+                  << ",\"recombined_closed_rank\":" << recombined_rank
+                  << ",\"recombined_dependencies\":" << recombined_dependencies
+                  << ",\"zero_recombinations\":" << recombined.zero_combinations
+                  << ",\"recombined_rank_gate\":"
+                  << (recombined_rank_gate ? "true" : "false")
                   << ",\"elapsed_seconds\":" << elapsed << ",\"max_rss_kib\":" << usage.ru_maxrss
                   << "}\n";
         if (rank + dependencies != rows.size() ||
             fixed_base_rank + fixed_base_dependencies != fixed_base_rows.size() ||
+            recombined_rank + recombined_dependencies != recombined.closed_rows.size() ||
             split != relations.size() + duplicate_projected_rows ||
             trials != pair_limit)
             throw std::runtime_error("incomplete sweep or rank accounting");

@@ -14,6 +14,25 @@ both zero. One known anchor would raise the available rank by at most
 one, far short of 4,946 columns. The 49.1% split-section yield is
 therefore not a 49.1% usable-relation yield. [pcc:unverified]
 
+## Large-prime recombination
+
+Treat the 7,328 off-base residual points as large-prime columns.
+Exact modular elimination of their submatrix gives rank 3,664 on
+3,664 unique rows: its left kernel has dimension zero. Replaying
+left-kernel witnesses against the full rows therefore produces no
+additional closed relation and leaves the full-IC rank gate false.
+The source includes shared-large-prime and even-cycle controls that
+produce closed rows, plus an odd-cycle control that does not cancel
+with the observed all-positive residual coefficients. [pcc:unverified]
+
+The double-large-prime graph approach in
+[Diem's plane-curve index-calculus analysis](https://www.math.uni-leipzig.de/MI/diem/preprints/small-degree-exact.pdf)
+motivates this test. In the measured panel, every residual column is
+private, so the two-residual edges form a matching and have no
+recombination opportunity. This is a property of this fixed schedule,
+not a general impossibility result for other line families.
+[pcc:unverified]
+
 ## Why the raw yield did not close the matrix
 
 The 4,910/10,000 raw split-section rate is 49.1%, as expected from solving
@@ -38,6 +57,8 @@ linear dependency suitable for log recovery was found. [pcc:unverified]
 | Sparse rank / left nullity after deduplication | 3,664 / 0 |
 | Fixed-base closed rows / closed rank | 0 / 0 |
 | Fixed-base rank gate | failed |
+| Residual submatrix rank / left nullity | 3,664 / 0 |
+| Recombined closed rows / rank | 0 / 0 |
 | New residual columns / private residual columns | 7,328 / 7,328 |
 | Unique rows with a private column | 3,664 / 3,664 |
 
@@ -47,7 +68,7 @@ OpenSSL separately evaluates each projected elliptic point and group sum.
 The program recomputes sparse rank modulo the subgroup order and verifies
 any dependency against the original rows. It also computes the closed-row
 rank using only the fixed projected seed base. The updated optimized
-local run exited zero in 0.297 seconds with 21,368 KiB peak RSS; these are local resource
+local run exited zero in 0.281 seconds with 21,368 KiB peak RSS; these are local resource
 observations, not a comparison with another algorithm. An AddressSanitizer
 and UndefinedBehaviorSanitizer replay produced the same integer counts
 and exited zero, with leak detection disabled because the workspace's
@@ -62,3 +83,7 @@ inputs and the local run record.
 This evidence covers one deterministic relation family and pair schedule.
 It does not rule out other factor-base or large-prime strategies, and it
 does not establish a speedup or recover a P-192 scalar. [pcc:unverified]
+
+The [factor-base analysis](FACTOR_BASE_ANALYSIS.md) gives the precise
+embedding through the quartic Jacobian and the scale that a new
+structured relation family would need to overcome.

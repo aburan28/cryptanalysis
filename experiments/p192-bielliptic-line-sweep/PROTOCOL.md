@@ -49,6 +49,17 @@ logs is `closed_rank + 1 >= fixed_base_columns`. Report this gate as a
 necessary condition only; target decomposition and final log replay
 are separate obligations.
 
+Also treat every off-base projected point as a large-prime column.
+Eliminate the residual-only submatrix over the P-192 subgroup order.
+For each left-kernel witness, replay its combination against the
+original complete rows and require every residual column to cancel.
+Count nonzero resulting fixed-base relations and their rank separately
+from direct closed rows, then apply the same necessary rank gate.
+Built-in controls cover a shared single large prime, a cancelling
+even cycle, and an odd all-positive cycle that does not cancel over
+odd order. This is exact modular recombination; graph cycles alone
+are not counted as relations.
+
 The first execution of the frozen 10,000-by-10,000 candidate schedule
 showed that raw sections were being counted as if all projected rows were
 distinct. The row-accounting correction above retains the exact same
