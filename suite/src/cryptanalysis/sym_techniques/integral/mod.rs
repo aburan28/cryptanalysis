@@ -8,6 +8,10 @@
 //! longest distinguisher it can within a budget.
 
 pub mod division_property;
+pub mod three_subset;
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod tests_arx;

@@ -8,10 +8,10 @@
 //! sha512_compress}`; every result is checked by running both messages
 //! through that IR description ([`verify`]).
 //!
-//! The best known step-reduced SHA-256 results (Mendel, Nad and Schlaeffer,
-//! "Improving local collisions: new attacks on reduced SHA-256",
-//! EUROCRYPT 2013) are 31 steps for collisions and 38 for SFS; nothing here
-//! approaches that. The routes are:
+//! The published step-reduced SHA-256 attacks in the literature (for example
+//! Mendel, Nad and Schlaeffer, "Improving local collisions: new attacks on
+//! reduced SHA-256", EUROCRYPT 2013) reach well beyond what is done here; no
+//! figure from them is claimed in this crate. The routes are:
 //!
 //! 1. **Condition propagation and placement**
 //!    ([`sfs_by_local_collision`]). A [`local_collision`](super::local_collision)
@@ -47,6 +47,131 @@
 //! `{i, i+1, i+2, i+3, i+5, i+8}` (what uniformly sampled register values
 //! give) and stopped at 18.
 //!
+//! # Beyond 20 steps (WP9, round 2)
+//!
+//! 3. **Differential-path guided SAT** ([`sfs_by_sat_path`]). A dedicated
+//!    CNF encoding of SHA-256 ([`cnf::encode_sha256_trace`](super::cnf::encode_sha256_trace),
+//!    gate-tested against the IR) exposes every register and schedule word,
+//!    so the local-collision path can be pinned: support `{s, s+1, s+2, s+3,
+//!    s+8}`, `Delta a_t = 0` for `t in s+2..=s+9`, `Delta e_t = 0` for `t in
+//!    s+6..=s+9`, `Delta W_s = +1`, and (the decisive part) the register
+//!    values of [`NB_CONDITIONS`] in compression 1. Start 5, one run each,
+//!    seed 1, chaining value and message free: `n = 14..=20` are satisfiable
+//!    (14: 1.4k conflicts, 0.4 s; 18: 2.5k, 2.9 s; 19: 15k, 5.6 s; 20: 14.7k,
+//!    6.0 s), each pair checked through the IR and the independent reference
+//!    (the 20-step pair is pinned in the tests). Without the register values
+//!    the same encoding is `Unknown` at `n = 14` after 2M conflicts (382 s).
+//!    `n = 21` returned `Unknown` after 3M conflicts (952 s). The support
+//!    `{4, 5, 6, 7, 8, 12, 13}` (starts 4 and 5 superposed, no path pinned
+//!    beyond the start-5 register values) was `Unknown` at `n = 14` and
+//!    `n = 21` after 500k conflicts.
+//! 4. **Why 21 is out of reach for one local collision with `delta = +-2^j`
+//!    (round 2).** A local collision
+//!    at start `s` has `Delta W_s = delta` and `Delta W_{s+8} = -delta`. The
+//!    second is forced, not just observed: before step `s + 8` only
+//!    `h = e_{s+5}` carries a difference (`delta`), so `Delta e_{s+9} = 0`
+//!    needs `Delta T1 = 0`, i.e. `Delta W_{s+8} = -delta`. `W_18` (and the
+//!    `W_16` it depends on) involves no word of the support, so at `s = 5`
+//!    the schedule word `W_20` differs by
+//!    `-delta + (sigma0(W_5 + delta) - sigma0(W_5))`, so a 21-step collision
+//!    needs a 32-bit `x = W_5` with `sigma0(x + delta) - sigma0(x) = delta`.
+//!    [`sigma0_diff_solutions`] enumerates all `2^32` values of `x`: for
+//!    every `delta = +-2^j`, `j = 0..31` (64 values; `delta = +1` is a
+//!    default test, all 64 are the ignored test
+//!    `sigma0_power_of_two_deltas_have_no_solution`, added in round 3b)
+//!    there is no solution. So, for `delta = +-2^j`, no choice of message words, by
+//!    message modification or by SAT, extends a single local collision of
+//!    this shape beyond 20 steps; the same equation appears at `W_19` for
+//!    start 4. For general (dense) `delta` the equation does have solutions
+//!    (for example `x = 0xdeadbeef`, `delta = 0xc9634ea2`, and `x = 0`,
+//!    `delta = 0x27f42515` from a fixed point of `sigma0`), so dense-`delta`
+//!    local collisions were not ruled out; round 3b showed them practical (25
+//!    steps, see item 5). The argument also
+//!    covers only paths whose state is fully equal after step `s + 9`; a path
+//!    that collides at 21 steps without colliding at 20 (`Delta e_17` absorbing
+//!    `Delta W_20`) lies outside it. This is a statement about the family
+//!    (one local collision, `delta = +-2^j`, state equal from step `s + 9`),
+//!    not about the existence of longer pairs. The independent structured
+//!    search in [`structured_sfs`](super::structured_sfs) targets longer
+//!    shapes (expanded words carrying a difference); it does not reach 20
+//!    steps on its lc9 control within its recorded budget, while the pinned
+//!    register values here do (6 s).
+//!
+//! Longest `n` reached with a checked pair in round 2: **20**, by both
+//! route 1 and route 3 (superseded below: 25 in round 3b).
+//!
+//! # Beyond 20 steps (WP9, round 3b) `[pcc:unverified]`
+//!
+//! Longest `n` reached with a checked pair: **25**
+//! ([`dense_lc`](super::dense_lc)). Per direction:
+//!
+//! 5. **Dense-`delta` local collision (solved, 25 steps).** One local
+//!    collision at start 8 with `delta = 0x27f42515`, the unique nonzero
+//!    fixed point of `sigma0` (so `sigma0(0 + delta) - sigma0(0) = delta`;
+//!    434 values of `x` solve that equation for this `delta`, by a 2^32
+//!    scan). Message differences in `W_8 (+delta)`, `W_9 (-delta)` and
+//!    `W_11`; through the schedule only `W_16 (-delta)` differs among
+//!    `W_12..W_24`, and `W_25` is the first expanded word to differ again.
+//!    The register conditions (Sigma/Ch/Maj difference equations) are
+//!    derived in the [`dense_lc`](super::dense_lc) module docs and solved by
+//!    signed-digit masks plus sampling; the only 2^32 work is a 512 MiB
+//!    bitmap of the image of `w -> sigma1(w - delta) - sigma1(w)` and one
+//!    scan for `W_16`. 96 s for seed 1. The pair collides after 25 steps
+//!    and differs after 26, checked through the IR, the crate `u32`
+//!    reference and a standalone SHA-256 whose constants are derived from
+//!    prime roots in the test (checked against `SHA-256("abc")`).
+//! 6. **Later placement / schedule cancellation (solved exactly; this is
+//!    where the single-local-collision family stops).** For a support `S`,
+//!    a word `t >= 16` outside `S` with exactly one input
+//!    (`t-2, t-7, t-15, t-16`) in `S` must differ, because `sigma0` and
+//!    `sigma1` are bijections ([`dense_lc::schedule_reach`](super::dense_lc::schedule_reach)).
+//!    The model of a single local collision: the states are equal before
+//!    step `s` and after step `s + 8`, the message differences are confined
+//!    to `W_s..W_{s+8}`, and `s + 8` is in the support `S` (forced, because
+//!    `Delta E_{s+4} = Delta A_s = delta`). Over all starts 0 to 19 and all
+//!    128 inner subsets
+//!    ([`dense_lc::single_lc_bound`](super::dense_lc::single_lc_bound),
+//!    tested): the bound is **25**, attained e.g. by `{8, 9, 11, 16}` (used)
+//!    and `{6, 7, 8, 9, 14}`. An independent review checked a stronger,
+//!    support-only statement (no test in the crate): the schedule-reach bound
+//!    is 25 for ANY support of span at most 9, at any start 0 to 39 and any
+//!    subset, endpoints not required, so it does not depend on the state
+//!    path. So no single 9-step local collision, for any
+//!    `delta` and any register values, gives an SFS pair on 26 or more
+//!    steps; 25 is reached, so the bound is tight for the family. For the
+//!    round-2 support `{5, 6, 7, 8, 13}` the bound is 24, but its `t = 20`
+//!    condition is the `sigma0` equation, unsolvable for `delta = +-2^j`
+//!    (all 64 values, `sigma0_power_of_two_deltas_have_no_solution`: 64
+//!    exhaustive scans, every count 0, 498 s with two threads).
+//!    Beyond 25 needs two (or more) local collisions, or a state difference
+//!    spanning more than nine steps. A scratch screen
+//!    (Python, not in the crate) over pairs of non-overlapping local
+//!    collisions, with the schedule conditions reduced by linear elimination
+//!    over the `d_t` and `Delta sigma` atoms (rejecting systems that force a
+//!    single `Delta sigma` or `d_t` to zero), leaves candidates such as
+//!    `{4, 6, 7, 12, 13, 21}` (bound 27, five schedule equations, forces
+//!    `delta_2 = -delta_1`, `Delta sigma0(W_4) = delta_1`,
+//!    `Delta sigma0(W_6) = delta_1`, `Delta sigma0(W_7) = -d_6`,
+//!    `Delta sigma1(W_21) = -d_7`) and `{0, 6, 7, 8, 14, 22}` (bound 30, six
+//!    equations). Their second local collision needs all seven inner
+//!    corrections zero and its register conditions fall on steps whose
+//!    message words are already fixed by the first one and by the `sigma0`
+//!    equations, so each extra coincidence costs a 32-bit condition with no
+//!    free word left to absorb it; this was not attempted further. It is a
+//!    method limit of this construction, not a statement about 26-step pairs.
+//! 7. **Path-pinned SAT.** `sat_path_pinned_25` (in `dense_lc`, ignored)
+//!    gives the 25-step path to [`sfs_by_sat_path`]: with the nine chosen
+//!    register values forced it is satisfiable after 212,649 conflicts
+//!    (13.9 s, pair checked three ways); without them `Unknown` after 1M
+//!    conflicts. A 27-step path with support `{4, 12, 13}` (state
+//!    difference spanning ten steps, `Delta A_4 = Delta A_5 = delta`) was
+//!    derived and attempted by hand and by SAT and is `Unknown`/unconstructed;
+//!    see the [`dense_lc`](super::dense_lc) docs and
+//!    `problems/sha256-sfs-beyond-25-steps.md`. The literature word sets of
+//!    [`structured_sfs`](super::structured_sfs) were not re-run: the
+//!    structured search does not reach its own lc9 control at 20 steps
+//!    within its recorded budget (round 2).
+//!
 //! Unguided SAT (chaining value free, messages differing only in the words
 //! the `n` steps read; seed 1, 1.5M-conflict budget; one run each) returned:
 //! `n = 5` unsatisfiable (745k conflicts, 48 s), `n = 6` unsatisfiable (1.10M,
@@ -58,7 +183,7 @@
 //! superseded. SAT guided by the route-1 word support plus a pinned `Delta W`
 //! returned `Unknown` at `n = 9` (100k conflicts).
 
-use super::cnf::{bits_to_words, encode_rounds, model_bits, CnfBuilder};
+use super::cnf::{bits_to_words, encode_rounds, encode_sha256_trace, model_bits, CnfBuilder};
 use super::local_collision::{
     embed, find_local_collision_conditioned, gc_expand, Gc, GcWord, LocalCollisionSpec, Sha2Params,
     LOCAL_COLLISION_STEPS, MIN_SUPPORT, NB_CONDITIONS,
@@ -293,6 +418,233 @@ pub fn sfs_by_sat(p: &Sha2Params, n: usize, opts: &SatOptions) -> SatReport {
     }
 }
 
+/// Options for the differential-path guided SAT search
+/// ([`sfs_by_sat_path`], SHA-256 only).
+///
+/// The two messages differ only in `support`; chaining value and message are
+/// otherwise free. Optional constraints describe a *differential path*
+/// between the two compressions, which turns the CDCL search into message
+/// modification: the solver finds register and message values (including the
+/// chaining value) for which the pinned path is followed *and* the message
+/// schedule differences beyond the local collision cancel.
+#[derive(Clone, Debug)]
+pub struct PathSatOptions {
+    /// Message words (`0..16`) that may differ between the two blocks.
+    pub support: Vec<usize>,
+    /// `(word, d)`: `m2[word] = m1[word] + d (mod 2^32)`.
+    pub pinned_diffs: Vec<(usize, u32)>,
+    /// Counts `t` for which `a_t` (register after `t` steps) is forced
+    /// equal in the two compressions (ignored above `n`).
+    pub a_equal: Vec<usize>,
+    /// Counts `t` for which `e_t` is forced equal (ignored above `n`).
+    pub e_equal: Vec<usize>,
+    /// Register values forced in compression 1: `(is_e, t, value)` with `t`
+    /// the number of steps done (`t >= -3`, ignored above `n`).
+    pub reg_values: Vec<(bool, isize, u32)>,
+    /// Conflict budget (`0` is replaced by no limit).
+    pub conflict_budget: u64,
+    /// Seed for the solver's initial phases.
+    pub seed: u64,
+}
+
+impl PathSatOptions {
+    /// The 9-step local collision at `start` with perturbation `+-2^bit` in
+    /// `W_start`: support `{s, s+1, s+2, s+3, s+8}` (the five-word
+    /// [`MIN_SUPPORT`]), `Delta a_t = 0` for `t in s+2..=s+9` and
+    /// `Delta e_t = 0` for `t in s+6..=s+9` (every register equal again after
+    /// step `s+8`). With `nb_values`, the register values of
+    /// [`NB_CONDITIONS`] are forced in compression 1 as well (they are
+    /// specific to `bit = 0`, `positive`).
+    pub fn local_collision(start: usize, bit: usize, positive: bool, nb_values: bool) -> Self {
+        let d = if positive {
+            1u32 << bit
+        } else {
+            (1u32 << bit).wrapping_neg()
+        };
+        let support: Vec<usize> = (0..LOCAL_COLLISION_STEPS)
+            .filter(|&k| MIN_SUPPORT[k])
+            .map(|k| start + k)
+            .collect();
+        let mut reg_values = Vec::new();
+        if nb_values {
+            use super::local_collision::RegValue;
+            let val = |c: RegValue| match c {
+                RegValue::Zero => 0u32,
+                RegValue::Ones => u32::MAX,
+            };
+            for (k, c) in NB_CONDITIONS.a.iter().enumerate() {
+                if let Some(c) = c {
+                    reg_values.push((false, start as isize - 3 + k as isize, val(*c)));
+                }
+            }
+            for (k, c) in NB_CONDITIONS.e.iter().enumerate() {
+                if let Some(c) = c {
+                    reg_values.push((true, (start + k) as isize, val(*c)));
+                }
+            }
+        }
+        PathSatOptions {
+            support,
+            pinned_diffs: vec![(start, d)],
+            a_equal: (start + 2..=start + 9).collect(),
+            e_equal: (start + 6..=start + 9).collect(),
+            reg_values,
+            conflict_budget: 0,
+            seed: 1,
+        }
+    }
+}
+
+/// SAT search for a SHA-256 semi-free-start collision on `n` steps with the
+/// differential path of `opts` (see [`PathSatOptions`]). The encoding is
+/// [`encode_sha256_trace`]; the chaining value is free and the final
+/// condition is equality of all eight registers after `n` steps (equivalent
+/// to equal outputs under the common feed-forward). The returned collision
+/// is *not* trusted: callers check it through the IR and an independent
+/// reference.
+pub fn sfs_by_sat_path(n: usize, opts: &PathSatOptions) -> SatReport {
+    let t0 = Instant::now();
+    let mut b = CnfBuilder::new();
+    let h: Vec<Vec<i32>> = (0..8).map(|_| b.fresh_vec(32)).collect();
+    let m1: Vec<Vec<i32>> = (0..16).map(|_| b.fresh_vec(32)).collect();
+    let mut m2 = m1.clone();
+    let mut diff_bits = Vec::new();
+    for &word in &opts.support {
+        assert!(
+            word < 16 && word < n.min(16),
+            "support word {word} not read"
+        );
+        if let Some(&(_, d)) = opts.pinned_diffs.iter().find(|x| x.0 == word) {
+            let dc = b.constant(d as u64, 32);
+            m2[word] = b.add_word(&m1[word], &dc);
+        } else {
+            m2[word] = b.fresh_vec(32);
+            for i in 0..32 {
+                let x = b.xor(m1[word][i], m2[word][i]);
+                diff_bits.push(x);
+            }
+        }
+    }
+    for &(word, d) in &opts.pinned_diffs {
+        assert!(opts.support.contains(&word) && d != 0);
+    }
+    if opts.pinned_diffs.is_empty() {
+        b.clause(diff_bits);
+    }
+    let t1 = encode_sha256_trace(&mut b, n, &h, &m1);
+    let t2 = encode_sha256_trace(&mut b, n, &h, &m2);
+    let tmax = n as isize;
+    for &t in &opts.a_equal {
+        if (t as isize) <= tmax {
+            for i in 0..32 {
+                b.assert_eq(t1.a_at(t as isize)[i], t2.a_at(t as isize)[i]);
+            }
+        }
+    }
+    for &t in &opts.e_equal {
+        if (t as isize) <= tmax {
+            for i in 0..32 {
+                b.assert_eq(t1.e_at(t as isize)[i], t2.e_at(t as isize)[i]);
+            }
+        }
+    }
+    for &(is_e, t, v) in &opts.reg_values {
+        if t <= tmax {
+            let lits = if is_e { t1.e_at(t) } else { t1.a_at(t) };
+            for (i, &l) in lits.iter().enumerate() {
+                b.assert_const(l, (v >> i) & 1 == 1);
+            }
+        }
+    }
+    for k in 0..4isize {
+        for i in 0..32 {
+            b.assert_eq(t1.a_at(tmax - k)[i], t2.a_at(tmax - k)[i]);
+            b.assert_eq(t1.e_at(tmax - k)[i], t2.e_at(tmax - k)[i]);
+        }
+    }
+    let vars = b.n_vars();
+    let clauses = b.clauses.len();
+    let Some(mut solver) = b.into_solver() else {
+        return SatReport {
+            steps: n,
+            status: SolveResult::Unsat,
+            vars,
+            clauses,
+            conflicts: 0,
+            seconds: t0.elapsed().as_secs_f64(),
+            collision: None,
+        };
+    };
+    if opts.conflict_budget > 0 {
+        solver.conflict_budget = opts.conflict_budget;
+    }
+    solver.scramble_saved_phases(opts.seed);
+    let status = solver.solve();
+    let collision = (status == SolveResult::Sat).then(|| {
+        let model = solver.model();
+        let bytes = |words: &[Vec<i32>]| -> Vec<u8> {
+            words
+                .iter()
+                .flat_map(|wd| {
+                    let v = model_bits(&model, wd)
+                        .iter()
+                        .enumerate()
+                        .fold(0u32, |x, (i, &bit)| x | ((bit as u32) << i));
+                    v.to_be_bytes()
+                })
+                .collect()
+        };
+        SfsCollision {
+            steps: n,
+            chaining: bytes(&h),
+            m1: bytes(&m1),
+            m2: bytes(&m2),
+            method: "SAT, differential-path guided (SHA-256 trace encoding)",
+        }
+    });
+    SatReport {
+        steps: n,
+        status,
+        vars,
+        clauses,
+        conflicts: solver.conflicts(),
+        seconds: t0.elapsed().as_secs_f64(),
+        collision,
+    }
+}
+
+/// Number of `x` in `0..2^32` with `sigma0(x + delta) - sigma0(x) = target`
+/// (mod `2^32`), `sigma0` the SHA-256 message-schedule function, by
+/// exhaustive enumeration.
+///
+/// A single local collision at start `s` has `Delta W_s = delta` and
+/// `Delta W_{s+8} = -delta` (the perturbation re-enters and is cancelled
+/// there). For `s = 5` the schedule word `W_20 = sigma1(W_18) + W_13 +
+/// sigma0(W_5) + W_4` then differs by `-delta + (sigma0(W_5 + delta) -
+/// sigma0(W_5))`, so a 21-step collision needs an `x = W_5` for which this
+/// function returns `delta` (`target = delta`); for `s = 4` the same
+/// equation arises at `W_19`. Zero solutions means that no value of the
+/// message word, however it is chosen (message modification or SAT), makes
+/// the schedule difference vanish. The exhaustive scan finds zero solutions
+/// for every `delta = +-2^j` (`j = 0..31`), but not for general `delta`:
+/// `x = 0xdeadbeef`, `delta = 0xc9634ea2` is a solution, so the conclusion is
+/// limited to single-bit-power differences.
+pub fn sigma0_diff_solutions(delta: u32, target: u32) -> u64 {
+    use rayon::prelude::*;
+    let s0 = |x: u32| x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3);
+    (0..(1u64 << 16))
+        .into_par_iter()
+        .map(|hi| {
+            let mut c = 0u64;
+            for lo in 0..(1u64 << 16) {
+                let x = ((hi << 16) | lo) as u32;
+                c += (s0(x.wrapping_add(delta)).wrapping_sub(s0(x)) == target) as u64;
+            }
+            c
+        })
+        .sum()
+}
+
 /// The message words that may differ for a local collision at `start`
 /// (absolute indices); every other word of `W_0..W_15` can be forced equal
 /// for [`SatOptions::equal_words`].
@@ -303,14 +655,14 @@ pub fn equal_words_for_placement(start: usize) -> Vec<usize> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     /// Independent reduced-step SHA-256 with feed-forward: its own FIPS 180-4
     /// message schedule, `Sigma`, `sigma`, `Ch`, `Maj` and step on `u32`.
     /// Shares nothing with the attack code or the IR except the round-constant
     /// table `K`.
-    fn sha256_steps_reference(n: usize, h: &[u8], block: &[u8]) -> Vec<u8> {
+    pub(crate) fn sha256_steps_reference(n: usize, h: &[u8], block: &[u8]) -> Vec<u8> {
         use crate::hash::sha256::K;
         let h0: [u32; 8] =
             std::array::from_fn(|i| u32::from_be_bytes(h[4 * i..4 * i + 4].try_into().unwrap()));
@@ -687,5 +1039,163 @@ mod tests {
     fn sat_guided_exploratory_n9() {
         let r = sat_run(9, equal_words_for_placement(0), Some((0, 0, true)), 100_000);
         eprintln!("guided n=9 status {:?}", r.status);
+    }
+
+    fn path_run(n: usize, opts: &PathSatOptions) -> SatReport {
+        let r = sfs_by_sat_path(n, opts);
+        eprintln!(
+            "PATH-SAT n={n} support {:?} nb_values {}: {:?} vars={} clauses={} conflicts={} {:.2}s",
+            opts.support,
+            !opts.reg_values.is_empty(),
+            r.status,
+            r.vars,
+            r.clauses,
+            r.conflicts,
+            r.seconds
+        );
+        if let Some(c) = &r.collision {
+            check_both(c);
+            // differences only in the declared support
+            for wd in 0..16 {
+                let same = c.m1[4 * wd..4 * wd + 4] == c.m2[4 * wd..4 * wd + 4];
+                if !opts.support.contains(&wd) {
+                    assert!(same, "word {wd} must be shared");
+                }
+            }
+        }
+        r
+    }
+
+    /// Differential-path guided SAT (local collision at start 5, `+1` on
+    /// `W_5`, support `{5, 6, 7, 8, 13}`) recovers a checked 14-step pair.
+    #[test]
+    fn sat_path_guided_n14_through_the_ir() {
+        let mut o = PathSatOptions::local_collision(5, 0, true, true);
+        o.conflict_budget = 300_000;
+        let r = path_run(14, &o);
+        assert_eq!(r.status, SolveResult::Sat);
+    }
+
+    /// WP9 part B frontier: path-guided SAT with the register values of
+    /// [`NB_CONDITIONS`] pinned, local collision at `start`, for
+    /// `n = 14..=26`. Every `Sat` result is checked through the IR and the
+    /// independent reference. Heavy; run manually:
+    /// `cargo test --release --lib sat_path_frontier -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn sat_path_frontier() {
+        for start in [5usize, 4, 3] {
+            for n in 14usize..=26 {
+                if start + 9 > n {
+                    continue;
+                }
+                let mut o = PathSatOptions::local_collision(start, 0, true, true);
+                o.conflict_budget = 3_000_000;
+                let r = path_run(n, &o);
+                if r.status != SolveResult::Sat {
+                    eprintln!("start {start}: stop at n={n} ({:?})", r.status);
+                    break;
+                }
+                let c = r.collision.unwrap();
+                eprintln!(
+                    "PAIR start {start} n={n}\n  chaining {}\n  m1 {}\n  m2 {}",
+                    hex::encode(&c.chaining),
+                    hex::encode(&c.m1),
+                    hex::encode(&c.m2)
+                );
+            }
+        }
+    }
+
+    /// 20-step pair found by the path-guided SAT run (start 5, NB register
+    /// values pinned, 14.7k conflicts, 6 s): checked through the IR and the
+    /// independent reference, differences only in `W_5..W_8, W_13`.
+    const SAT_20_CHAINING: &str =
+        "81bee3a46bcfa8a1f174bc0a8bca13feb58d9afeae609cea0b666f47ee2bcde6";
+    const SAT_20_M1: &str = "3043021ebe0813d2168243083b043481a2000000f3fd6c14e7afd07dd324bd860c0a8fa8ed7ca500dbce7a43aaf3823c1a05fac9dd8912acb125b435cf18bbc3";
+    const SAT_20_M2: &str = "3043021ebe0813d2168243083b043481a2000000f3fd6c159dcc7858ef1283480c0a8fa7ed7ca500dbce7a43aaf3823c1a05fac9dd8912abb125b435cf18bbc3";
+
+    #[test]
+    fn pinned_path_sat_pair_collides_at_20_not_21() {
+        let p = Sha2Params::sha256();
+        for n in [14usize, 17, 20] {
+            check_both(&pair(n, SAT_20_CHAINING, SAT_20_M1, SAT_20_M2));
+        }
+        assert!(!verify(
+            &p,
+            &pair(21, SAT_20_CHAINING, SAT_20_M1, SAT_20_M2)
+        ));
+        let (m1, m2) = (
+            hex::decode(SAT_20_M1).unwrap(),
+            hex::decode(SAT_20_M2).unwrap(),
+        );
+        let differing: Vec<usize> = (0..16)
+            .filter(|&t| m1[4 * t..4 * t + 4] != m2[4 * t..4 * t + 4])
+            .collect();
+        assert_eq!(differing, vec![5, 6, 7, 8, 13]);
+    }
+
+    /// Why one local collision stops at 20 steps with `Delta W_5 = +1` on
+    /// support `{5, 6, 7, 8, 13}`: with `Delta W_5 = +1` and
+    /// `Delta W_13 = -1` (as in every pair above), `W_20` can only be equal
+    /// in both messages if `sigma0(x + 1) - sigma0(x) = 1` for `x = W_5`, and
+    /// no 32-bit `x` satisfies that (exhaustive enumeration). The enumeration
+    /// is sound: the same function returns solutions for a different target.
+    #[test]
+    fn single_pm2j_local_collision_cannot_cancel_w20() {
+        assert_eq!(sigma0_diff_solutions(1, 1), 0);
+        // control: the function does count solutions when they exist
+        let s0 = |x: u32| x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3);
+        let t = s0(0x4aa6_8227).wrapping_sub(s0(0x4aa6_8226));
+        assert!(sigma0_diff_solutions(1, t) >= 1);
+        // the reviewer pair has Delta W_13 + Delta sigma0(W_5) != 0
+        let c = hex::decode(REVIEWER_20_M1).unwrap();
+        let c2 = hex::decode(REVIEWER_20_M2).unwrap();
+        let w = |m: &[u8], i: usize| u32::from_be_bytes(m[4 * i..4 * i + 4].try_into().unwrap());
+        let dw13 = w(&c2, 13).wrapping_sub(w(&c, 13));
+        assert_eq!(dw13, u32::MAX);
+        assert_eq!(w(&c2, 5).wrapping_sub(w(&c, 5)), 1);
+    }
+
+    /// The round-2 claim in full: for every `delta = +-2^j`, `j = 0..31`
+    /// (64 values), no 32-bit `x` has `sigma0(x + delta) - sigma0(x) =
+    /// delta`. 64 exhaustive scans of `2^32` values (`2^38` evaluations).
+    /// Measured (round 3b, release, `RAYON_NUM_THREADS=2` on the shared
+    /// 4-core host shared with other jobs, one run): all 64 counts were 0,
+    /// 498 s wall time. Run manually:
+    /// `RAYON_NUM_THREADS=2 cargo test -j 2 --release --lib sigma0_power_of_two -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn sigma0_power_of_two_deltas_have_no_solution() {
+        let t0 = std::time::Instant::now();
+        for j in 0..32 {
+            for delta in [1u32 << j, (1u32 << j).wrapping_neg()] {
+                let n = sigma0_diff_solutions(delta, delta);
+                eprintln!("delta = {delta:#010x}: {n} solutions");
+                assert_eq!(n, 0, "delta = {delta:#010x}");
+            }
+        }
+        eprintln!("64 scans in {:.1} s", t0.elapsed().as_secs_f64());
+    }
+
+    /// Exploratory (approach (i), second perturbation): the support of local
+    /// collisions at starts 5 and 4 together, `{4, 5, 6, 7, 8, 12, 13}`, with
+    /// the register values of the start-5 collision pinned in compression 1,
+    /// no pinned differences and no path constraints, `n = 21`, 500k
+    /// conflicts. Not an assertion. Run manually:
+    /// `cargo test --release --lib sat_second_perturbation -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn sat_second_perturbation_n21() {
+        let mut o = PathSatOptions::local_collision(5, 0, true, true);
+        o.support = vec![4, 5, 6, 7, 8, 12, 13];
+        o.pinned_diffs = vec![];
+        o.a_equal = vec![];
+        o.e_equal = vec![];
+        o.conflict_budget = 500_000;
+        for n in [14usize, 21] {
+            let r = path_run(n, &o);
+            eprintln!("second perturbation n={n}: {:?}", r.status);
+        }
     }
 }

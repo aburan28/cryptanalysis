@@ -35,7 +35,7 @@ fn gmul(mut a: u8, mut b: u8) -> u8 {
 
 /// ShiftRows as a bit permutation: new byte `(c, r)` is old byte
 /// `((c + r) mod 4, r)`.
-fn shift_rows_perm() -> Vec<usize> {
+pub(super) fn shift_rows_perm() -> Vec<usize> {
     let mut perm = vec![0usize; 128];
     for c in 0..4 {
         for r in 0..4 {
@@ -50,7 +50,7 @@ fn shift_rows_perm() -> Vec<usize> {
 }
 
 /// MixColumns as a 128 x 128 GF(2) matrix (circulant `[2 3 1 1]` per column).
-fn mix_columns_matrix() -> Gf2Matrix {
+pub(super) fn mix_columns_matrix() -> Gf2Matrix {
     let coef = [2u8, 3, 1, 1];
     let mut m = Gf2Matrix::zero(128, 128);
     for c in 0..4 {

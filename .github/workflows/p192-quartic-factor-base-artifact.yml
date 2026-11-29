@@ -1,0 +1,55 @@
+name: P-192 quartic factor-base toy artifact
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/p192-quartic-factor-base-artifact.yml
+      - research/p192_bielliptic_line_sweep_20261128/toy_quartic_factor_base_graph.py
+      - experiments/p192-bielliptic-line-sweep/toy_quartic_factor_base_graph.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  toy-control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Replay and hash the fixed F103 control
+        shell: bash
+        run: |
+          set -euo pipefail
+          crypto_src=research/p192_bielliptic_line_sweep_20261128/toy_quartic_factor_base_graph.py
+          cryptanalysis_src=experiments/p192-bielliptic-line-sweep/toy_quartic_factor_base_graph.py
+          if [ -f "$crypto_src" ]; then
+            source_path="$crypto_src"
+          else
+            source_path="$cryptanalysis_src"
+          fi
+          test -f "$source_path"
+          output_dir="$RUNNER_TEMP/quartic-factor-base-f103"
+          mkdir -p "$output_dir"
+          cp "$source_path" "$output_dir/toy_quartic_factor_base_graph.py"
+          python3 "$source_path" > "$output_dir/results.jsonl"
+          (
+            cd "$output_dir"
+            sha256sum toy_quartic_factor_base_graph.py results.jsonl > SHA256SUMS
+            printf '%s  %s\n' \
+              '4d75757819552eae93fd1e0f3139da767d24913dc709f57a11424412e340eea1' \
+              'toy_quartic_factor_base_graph.py' | sha256sum -c -
+            printf '%s  %s\n' \
+              '8c1dc0f07a48a20bec9443bff8823df490c77f4006c608e053c7a61b3fd1acfa' \
+              'results.jsonl' | sha256sum -c -
+          )
+      - name: Store source and replay in GitHub Actions
+        uses: actions/upload-artifact@v7
+        with:
+          name: quartic-factor-base-f103-${{ github.run_id }}
+          path: ${{ runner.temp }}/quartic-factor-base-f103/
+          if-no-files-found: error
+          retention-days: 90

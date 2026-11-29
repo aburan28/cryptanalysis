@@ -45,6 +45,9 @@
 //! Encodings of the same model for MILP (A. Mouha, Q. Wang, D. Gu, B.
 //! Preneel, "Differential and linear cryptanalysis using mixed-integer linear
 //! programming", Inscrypt 2011) and SAT are in [`milp`] and [`sat`].
+//! Best trail *weights* (probability, correlation) are in [`weighted`]
+//! (one SAT instance) and [`pattern_split`] (one small SAT instance per
+//! word-level activity pattern class).
 //!
 //! Restrictions: every S-box layer must cover the whole state starting at bit
 //! 0, S-boxes must be bijective, and linear layers must be invertible.
@@ -53,7 +56,10 @@
 pub mod differential;
 pub mod linear;
 pub mod milp;
+pub mod pattern_split;
 pub mod sat;
+pub mod sbox_cnf;
+pub mod weighted;
 
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_ir::{Gf2Matrix, Layer, Primitive};
@@ -1154,5 +1160,7 @@ pub fn min_active_sboxes(
     }
 }
 
+#[cfg(test)]
+mod skinny_gift_tests;
 #[cfg(test)]
 mod tests;

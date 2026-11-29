@@ -1,0 +1,15 @@
+Sun Nov 29 10:01:39 UTC 2026
+0.86 1.90 2.15 1/149 15267
+=== P-521 HP LLL m=16 (§10.5 efficiency check, incremental GS) ===
+P-521      k_bits=384 m=16 reduction=LLL-HP   d_seed=0x00C0FFEE  →  ✓ RECOVERED                               (907 ms)
+P-521      k_bits=384 m=16 reduction=LLL-HP   d_seed=0xDEADBEEF  →  ✓ RECOVERED                               (1197 ms)
+P-521      k_bits=384 m=16 reduction=LLL-HP   d_seed=0x12345678  →  ✓ RECOVERED                               (1126 ms)
+P-521 HP LLL m=16: 3/3 recovered in 3230 ms total
+✓ §10.5 CLOSED: HP LLL scales to m=16 on P-521.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 9.45s
+
+real	0m9.457s
+user	0m9.338s
+sys	0m0.000s
+exit 0
+0.88 1.87 2.14 1/148 15272

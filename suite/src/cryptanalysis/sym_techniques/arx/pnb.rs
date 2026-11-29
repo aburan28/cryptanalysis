@@ -7,6 +7,16 @@
 //! distinguisher `(ΔX⁰ = Δ, OD)` on the first `r` rounds of an `R`-round
 //! primitive with bias `ε_d`:
 //!
+//! **Naming against the paper.** Our `m` (`|PNB|`, the number of
+//! probabilistic neutral bits, e.g. 147 and 35) is the paper's `n`. The
+//! paper's `m` is the size of the significant subkey, `m = 256 − n` (109 for
+//! ChaCha6 `γ = 0.6`, 221 for ChaCha7 `γ = 0.5`), so our `2^{n−m}` with `n`
+//! the key size is the paper's `2^m`. The paper's `ε*_d`, `ε*_a` and `ε*` are
+//! **medians over keys**; the tables of this crate report the mean over keys
+//! (per-key values are kept in [`BackwardStats`]). Sources and the
+//! figure-by-figure comparison (Wayback Machine copies of the ePrint
+//! version, not the proceedings text): `docs/symmetric-source-check.md`.
+//!
 //! 1. the **neutrality measure** `γ_i = 2·p_i − 1` of key bit `i` is the
 //!    probability `p_i` (over random key, nonce, counter, with the pair
 //!    `X, X ⊕ Δ`) that flipping key bit `i` in the *guessed input state*
@@ -19,16 +29,52 @@
 //!    `½(1 + ε_a)`; the attack bias is `ε* ≈ ε_d · ε_a`
 //!    ([`PnbTarget::backward_bias`]; the product is the paper's
 //!    approximation, the directly measured `ε*` is reported next to it);
-//! 4. the complexity ([`attack_complexity`]) uses the paper's formula
-//!    `N = ( √(α ln 4) + 3 √(1 − ε*²) )² / ε*²` pairs and time
-//!    `2^{n−m} · N + 2^{n−α}`, where `n` is the key size, `m = |PNB|` and
-//!    `2^{-α}` the false-alarm probability; `α` is chosen to minimise the
-//!    time (integer grid). The task statement writes the second term as
-//!    `2^m`; the paper's second term is `2^{m} · 2^{n−m} · 2^{-α} = 2^{n−α}`
-//!    (every surviving candidate costs a `2^m` search of the PNBs), which is
-//!    what is implemented. Time is counted in the paper's unit (one
-//!    candidate-key test of one pair is one unit, regardless of the number
-//!    of rounds inverted).
+//! 4. the complexity ([`attack_complexity`]) uses the paper's Eq. (9),
+//!    `N = ( √(α ln 4) + 3 √(1 − ε*²) )² / ε*²` pairs (the paper writes
+//!    `log 4` and does not state the base; recomputing its printed inputs
+//!    `ε* = 0.00048`, `α = 123` and `ε* = 0.00059`, `α = 11` gives
+//!    `2^139.08` and `2^248.2` with `ln`, `2^139.51` and `2^248.48` with
+//!    `log₂`, so `ln` fits better; that is an inference), and time
+//!    `2^{n−m} · N + 2^{n−α}`, where `n` is the key size, `m = |PNB|` (the
+//!    paper's `n`, see above) and `2^{-α}` the false-alarm probability; `α`
+//!    is chosen to minimise the time (integer grid). The task statement
+//!    writes the second term as `2^m`; the paper's second term is
+//!    `2^{256−α}` (a search of the non-significant bits for each of the
+//!    `2^m · 2^{-α}` surviving significant-subkey candidates), i.e.
+//!    `2^{m} · 2^{n−m} · 2^{-α} = 2^{n−α}` in our naming, which is what is
+//!    implemented. Time is
+//!    counted in one candidate-key test of one pair per unit, regardless of
+//!    the number of rounds inverted. The paper's footnote 4 scales its time
+//!    by about `2(R − r)/R` keystream-block computations and its success
+//!    probability is 1/2; neither factor is applied here.
+//!
+//! ## Measurement protocols (WP9, round 2)
+//!
+//! [`PnbTarget::backward_stats`] measures `ε_a` under an explicit
+//! [`PnbProtocol`]: how the PNB bits of the guess are set ([`PnbFill`]),
+//! whether the partner state sees the same guess ([`PartnerPnb`]), which
+//! members subtract the guessed feed-forward ([`FeedForwardGuess`]), and the
+//! counter/nonce policy ([`IvMode`]); neutrality can be measured on the OD
+//! bit or on the whole round-`r` difference
+//! ([`PnbTarget::neutrality_measures_with`]). Per-key values are reported
+//! next to the pooled mean, so signed and absolute-value averages over keys
+//! can be compared. The default ([`PnbProtocol::new`], used by
+//! [`PnbTarget::backward_bias`] and [`PnbTarget::sweep`]) is unchanged:
+//! fresh uniform PNB guesses, one shared guess for the pair. Measured for
+//! ChaCha6 `γ = 0.6` (`m = 147`) and ChaCha7 `γ = 0.5` (`m = 35`), 2^26
+//! pairs per cell (the test `pnb_variant_table` in `arx/tests.rs`): the
+//! only variant whose time is within about 1 bit of the published
+//! 2^139 / 2^248 is [`PnbFill::Zero`] (2^138.5 / 2^247.3, against
+//! 2^136.2 / 2^246.3 for the default random fill). The paper (Section 3.3)
+//! sets the non-significant key bits "to a fixed value (e.g. all zero)", so
+//! zero-fill is the paper's described method; random fill is not in the
+//! paper. Zero-fill is nevertheless **consistent within about 1 bit, not a
+//! reproduction**: our `ε_a` (0.0214 / 0.0307, mean over keys) is above the
+//! paper's printed `ε*_a` (0.018 / 0.023), and our `ε_d` (0.02748) is above
+//! its `ε*_d = 0.026`, so the printed inputs differ even where the times
+//! are close. The paper takes the median over keys, ours is the mean; this
+//! is a candidate cause, not a tested one. The paper does not say which
+//! fixed value its experiments used.
 //!
 //! `ε_a` is a sampled quantity (standard error `1/√samples`). A threshold
 //! row whose `ε̂_a` is not at least 3 standard errors from zero is noise and
@@ -49,9 +95,15 @@
 //!   [`diff_linear`](super::diff_linear). The input difference must lie in
 //!   the counter/nonce words.
 //! * `r` counts single rounds (one ChaCha round is a column or a diagonal
-//!   round); the distinguisher is observed *before* the feed-forward; the
-//!   attacker obtains the pre-feed-forward state at round `R` as
-//!   `Z − X̃` (word-wise) from the keystream `Z` and the guessed input `X̃`.
+//!   round) and is the length of the **forward** differential. The backward
+//!   pass inverts the remaining `R − r` rounds (`backward(.., num_rounds(),
+//!   r)` in `PnbTarget::backward_pair`): 3 for ChaCha6 and 4 for ChaCha7
+//!   with `r = 3`, which is what the paper does ("three rounds backward from
+//!   a 6-round keystream block", "four rounds backward from a 7-round
+//!   keystream block"). The distinguisher is observed *before* the
+//!   feed-forward; the attacker obtains the pre-feed-forward state at round
+//!   `R` as `Z − X̃` (word-wise) from the keystream `Z` and the guessed input
+//!   `X̃`.
 //! * Time is not the wall-clock time of this crate: it is the formula above.
 
 use crate::cryptanalysis::sym_ir::gf2::{get_bits, words_for};
@@ -91,7 +143,7 @@ pub struct Distinguisher {
 pub struct PnbRow {
     /// Threshold `γ`.
     pub gamma: f64,
-    /// Number of PNBs `m`.
+    /// Number of PNBs `m` (the paper's `n`; the paper's `m` is `256 − n`).
     pub m: usize,
     /// Backward-agreement and direct estimates.
     pub backward: BackwardEstimate,
@@ -138,12 +190,179 @@ pub struct BackwardEstimate {
     pub eps_star_direct: BiasEstimate,
 }
 
+/// How the PNB bits of the attacker's guess are chosen
+/// ([`PnbTarget::backward_stats`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PnbFill {
+    /// A fresh uniform value per draw.
+    Random,
+    /// Every PNB guessed 0: the paper's "fixed value (e.g. all zero)"
+    /// (Section 3.3). Our `ε_a` under this fill is above the paper's printed
+    /// `ε*_a`, so it is consistent within about 1 bit in time, not a
+    /// reproduction.
+    Zero,
+    /// One uniform value per key, reused for all of that key's draws.
+    ConstPerKey,
+}
+
+/// Whether the two members of the pair see the same PNB guess.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PartnerPnb {
+    /// The partner's guessed state is the main one XOR Δ (one attacker key
+    /// guess, as in a real attack).
+    Shared,
+    /// The partner's PNB values are drawn independently of the main
+    /// state's (two unrelated errors).
+    Independent,
+}
+
+/// Which members of the pair subtract the *guessed* feed-forward.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FeedForwardGuess {
+    /// Both members subtract the guessed state (a real attack).
+    BothGuessed,
+    /// Only the main member subtracts the guess; the partner subtracts its
+    /// true input (an oracle: the common PNB error no longer cancels in the
+    /// difference, so the agreement drops).
+    MainOnly,
+}
+
+/// Counter/nonce policy.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IvMode {
+    /// Fresh uniform counter/nonce per draw.
+    Random,
+    /// One counter/nonce fixed for the whole run.
+    Fixed,
+}
+
+/// What the neutrality test compares
+/// ([`PnbTarget::neutrality_measures_with`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NeutralityOutput {
+    /// The single OD bit (the paper's definition).
+    OdBit,
+    /// The whole round-`r` state difference.
+    FullDifference,
+}
+
+/// Measurement protocol for [`PnbTarget::backward_stats`]. The
+/// [`PnbProtocol::new`] policies (`Random`, `Shared`, `BothGuessed`,
+/// `Random`) are those of [`PnbTarget::backward_bias`].
+#[derive(Clone, Copy, Debug)]
+pub struct PnbProtocol {
+    /// PNB guess policy.
+    pub fill: PnbFill,
+    /// Shared or independent PNB guess for the partner state.
+    pub partner: PartnerPnb,
+    /// Feed-forward subtracted with the guess on one or both members.
+    pub feed_forward: FeedForwardGuess,
+    /// Counter/nonce policy.
+    pub iv: IvMode,
+    /// Number of keys.
+    pub keys: u64,
+    /// Counter/nonce draws per key.
+    pub per_key: u64,
+}
+
+impl PnbProtocol {
+    /// The default policies with `keys · per_key` pairs in all.
+    pub fn new(keys: u64, per_key: u64) -> Self {
+        Self {
+            fill: PnbFill::Random,
+            partner: PartnerPnb::Shared,
+            feed_forward: FeedForwardGuess::BothGuessed,
+            iv: IvMode::Random,
+            keys,
+            per_key,
+        }
+    }
+}
+
+/// Per-key and pooled backward statistics ([`PnbTarget::backward_stats`]).
+/// Per-key values are `ε̂(k) = 2·p̂ − 1` over `per_key` draws of key `k`;
+/// `sigma_*` is the standard error of the key-mean, `sd/√keys` (it includes
+/// the key-to-key spread).
+#[derive(Clone, Copy, Debug)]
+pub struct BackwardStats {
+    /// `|PNB|` (the paper's `n`).
+    pub m: usize,
+    /// Keys.
+    pub keys: u64,
+    /// Draws per key.
+    pub per_key: u64,
+    /// Mean over keys of the signed `ε̂_a(k)` (agreement of recomputed and
+    /// true OD bit).
+    pub eps_a: f64,
+    /// Standard error of [`eps_a`](Self::eps_a).
+    pub sigma_a: f64,
+    /// Mean over keys of `|ε̂_a(k)|`: biased up by sampling noise
+    /// (`≈ √(2/(π·per_key))` for a key with `ε_a = 0`).
+    pub abs_eps_a: f64,
+    /// Noise-corrected RMS of the true per-key `ε_a`:
+    /// `√((mean ε̂² − 1/per_key)/(1 − 1/per_key))`.
+    pub rms_eps_a: f64,
+    /// Mean signed bias of the recomputed OD bit (direct `ε*`).
+    pub eps_star: f64,
+    /// Standard error of [`eps_star`](Self::eps_star).
+    pub sigma_star: f64,
+    /// Noise-corrected RMS of the per-key `ε*(k)`.
+    pub rms_eps_star: f64,
+    /// Mean signed `ε_d` of the true OD bit under this protocol's counter/
+    /// nonce policy (same draws).
+    pub eps_d: f64,
+    /// Standard error of [`eps_d`](Self::eps_d).
+    pub sigma_d: f64,
+    /// Noise-corrected RMS of the per-key `ε_d(k)`.
+    pub rms_eps_d: f64,
+}
+
+impl BackwardStats {
+    /// Complexity from the paper's formula with `ε* = ε_d · ε_a` (both the
+    /// key-means measured under the same protocol) for an `n`-bit key.
+    pub fn complexity(&self, n: usize) -> PnbComplexity {
+        attack_complexity(n, self.m, self.eps_d * self.eps_a)
+    }
+
+    fn from_rows(m: usize, proto: &PnbProtocol, rows: &[[f64; 3]]) -> Self {
+        let n = rows.len() as f64;
+        let pk = proto.per_key as f64;
+        // (mean, standard error of the mean, mean |.|, noise-corrected RMS)
+        let col = |c: usize| -> (f64, f64, f64, f64) {
+            let mean = rows.iter().map(|r| r[c]).sum::<f64>() / n;
+            let var = rows.iter().map(|r| (r[c] - mean).powi(2)).sum::<f64>() / (n - 1.0).max(1.0);
+            let abs = rows.iter().map(|r| r[c].abs()).sum::<f64>() / n;
+            let m2 = rows.iter().map(|r| r[c] * r[c]).sum::<f64>() / n;
+            let rms = ((m2 - 1.0 / pk) / (1.0 - 1.0 / pk)).max(0.0).sqrt();
+            (mean, (var / n).sqrt(), abs, rms)
+        };
+        let a = col(0);
+        let s = col(1);
+        let d = col(2);
+        BackwardStats {
+            m,
+            keys: proto.keys,
+            per_key: proto.per_key,
+            eps_a: a.0,
+            sigma_a: a.1,
+            abs_eps_a: a.2,
+            rms_eps_a: a.3,
+            eps_star: s.0,
+            sigma_star: s.1,
+            rms_eps_star: s.3,
+            eps_d: d.0,
+            sigma_d: d.1,
+            rms_eps_d: d.3,
+        }
+    }
+}
+
 /// Attack complexity from the paper's formula; see the [module docs](self).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct PnbComplexity {
     /// Key bits `n`.
     pub n: usize,
-    /// PNBs `m`.
+    /// PNBs `m` (the paper's `n`; the paper's `m` is `256 − n`).
     pub m: usize,
     /// `ε*` used (absolute value).
     pub eps_star: f64,
@@ -163,7 +382,9 @@ pub struct PnbComplexity {
     pub beats_brute_force: bool,
 }
 
-/// `N = (√(α ln 4) + 3 √(1 − ε²))² / ε²` (FSE 2008, Section 3).
+/// `N = (√(α ln 4) + 3 √(1 − ε²))² / ε²` (FSE 2008, Section 3, Eq. (9),
+/// called with the median bias `ε*` in place of `ε`; the paper does not
+/// state the base of its `log 4`, `ln` reproduces its printed values best).
 pub fn required_pairs(eps_star: f64, alpha: f64) -> f64 {
     let e = eps_star.abs().min(1.0 - 1e-12);
     let a = (alpha * 4f64.ln()).sqrt() + 3.0 * (1.0 - e * e).sqrt();
@@ -175,7 +396,8 @@ fn log2_add(a: f64, b: f64) -> f64 {
     hi + (1.0 + (lo - hi).exp2()).log2()
 }
 
-/// Complexity of a PNB attack on an `n`-bit key with `m` PNBs and attack
+/// Complexity of a PNB attack on an `n`-bit key with `m` PNBs (the paper's
+/// `n`; its `m` is the significant-subkey size `n_key − m`) and attack
 /// bias `eps_star`, minimising over the false-alarm exponent `α` on the
 /// integer grid `1..=n`. Returns `log2_time = ∞` for `eps_star == 0`.
 pub fn attack_complexity(n: usize, m: usize, eps_star: f64) -> PnbComplexity {
@@ -451,42 +673,93 @@ impl<'a> PnbTarget<'a> {
         (a, b, od)
     }
 
-    /// Recomputed OD bit from keystream `(z, zp)` and guessed base state
-    /// `xg` (the guessed `X̃`; the partner is `X̃ ⊕ Δ`).
-    fn backward_od(&self, d: &RegDist, r: usize, z: &Regs, zp: &Regs, xg: &Regs) -> u64 {
+    /// Recomputed round-`r` states of the pair from keystream `(z, zp)`,
+    /// subtracting the feed-forward `xg` from the first word and `xgp` from
+    /// the second (the guessed input states).
+    fn backward_pair(&self, r: usize, z: &Regs, zp: &Regs, xg: &Regs, xgp: &Regs) -> (Regs, Regs) {
         let nr = self.machine.regs;
         let mut a = *z;
         let mut b = *zp;
-        let mut xgp = *xg;
-        xgp.iter_mut().zip(&d.diff).for_each(|(a, b)| *a ^= b);
         self.machine.sub_feed_forward(&mut a[..nr], &xg[..nr]);
         self.machine.sub_feed_forward(&mut b[..nr], &xgp[..nr]);
         self.machine
             .backward(&mut a[..nr], self.machine.num_rounds(), r);
         self.machine
             .backward(&mut b[..nr], self.machine.num_rounds(), r);
+        (a, b)
+    }
+
+    /// Recomputed OD bit from keystream `(z, zp)` and guessed base state
+    /// `xg` (the guessed `X̃`; the partner is `X̃ ⊕ Δ`).
+    fn backward_od(&self, d: &RegDist, r: usize, z: &Regs, zp: &Regs, xg: &Regs) -> u64 {
+        let mut xgp = *xg;
+        xgp.iter_mut().zip(&d.diff).for_each(|(a, b)| *a ^= b);
+        let (a, b) = self.backward_pair(r, z, zp, xg, &xgp);
         self.od(d, &a, &b)
     }
 
+    /// Word-wise XOR of the two states over the block words.
+    fn full_diff(&self, a: &Regs, b: &Regs) -> Regs {
+        let mut o = [0u64; MAXREGS];
+        for j in 0..self.machine.block_regs {
+            o[j] = a[j] ^ b[j];
+        }
+        o
+    }
+
     /// Neutrality measure `γ_i` of every key bit (see the module docs) from
-    /// `samples` random (key, counter/nonce, pair) draws.
+    /// `samples` random (key, counter/nonce, pair) draws; OD-bit neutrality,
+    /// fresh counter/nonce per draw ([`NeutralityOutput::OdBit`],
+    /// [`IvMode::Random`]).
     pub fn neutrality_measures(&self, dist: &Distinguisher, samples: u64, seed: u64) -> Vec<f64> {
+        self.neutrality_measures_with(dist, samples, seed, NeutralityOutput::OdBit, IvMode::Random)
+    }
+
+    /// [`neutrality_measures`](Self::neutrality_measures) with the observed
+    /// quantity and the counter/nonce policy selectable. With
+    /// [`NeutralityOutput::FullDifference`] the draw counts as "neutral" only
+    /// if the recomputed round-`r` difference equals the true one on every
+    /// state bit (so each `γ_i` is at most the OD-bit value on the same
+    /// draws).
+    pub fn neutrality_measures_with(
+        &self,
+        dist: &Distinguisher,
+        samples: u64,
+        seed: u64,
+        out: NeutralityOutput,
+        iv: IvMode,
+    ) -> Vec<f64> {
         let d = RegDist::new(self, dist);
         let n = self.key_bits();
         let chunk = 1u64 << 10;
+        let fixed_nn = self.fixed_nonce(seed);
+        let nb = self.machine.block_regs;
         let agree: Vec<u64> = (0..samples.div_ceil(chunk))
             .into_par_iter()
             .map(|c| {
                 let mut rng = SmallRng::seed_from_u64(seed ^ c.wrapping_mul(0x9E37_79B9_7F4A_7C15));
                 let mut cnt = vec![0u64; n];
                 for _ in 0..chunk.min(samples - c * chunk) {
-                    let (k, nn) = self.random_key_nonce(&mut rng);
+                    let (k, mut nn) = self.random_key_nonce(&mut rng);
+                    if iv == IvMode::Fixed {
+                        nn = fixed_nn;
+                    }
                     let x = self.assemble(&k, &nn);
-                    let (z, zp, od) = self.keystream_pair(&d, dist.r, &x);
+                    let (z, zp, od, ta, tb) = self.keystream_pair_full(&d, dist.r, &x);
+                    let true_diff = self.full_diff(&ta, &tb);
                     for (i, c) in cnt.iter_mut().enumerate() {
                         let mut xg = x;
                         self.flip_key_bit(&mut xg, i);
-                        *c += (self.backward_od(&d, dist.r, &z, &zp, &xg) == od) as u64;
+                        let mut xgp = xg;
+                        xgp.iter_mut().zip(&d.diff).for_each(|(a, b)| *a ^= b);
+                        let (a, b) = self.backward_pair(dist.r, &z, &zp, &xg, &xgp);
+                        let same = match out {
+                            NeutralityOutput::OdBit => self.od(&d, &a, &b) == od,
+                            NeutralityOutput::FullDifference => {
+                                self.full_diff(&a, &b)[..nb] == true_diff[..nb]
+                            }
+                        };
+                        *c += same as u64;
                     }
                 }
                 cnt
@@ -504,8 +777,121 @@ impl<'a> PnbTarget<'a> {
             .collect()
     }
 
+    /// A counter/nonce vector fixed by `seed` (for [`IvMode::Fixed`]).
+    fn fixed_nonce(&self, seed: u64) -> [u64; 4] {
+        let mut rng = SmallRng::seed_from_u64(seed ^ 0xF1ED_1F00_CAFE_0001);
+        let m = self.mask();
+        [(); 4].map(|_| rng.gen::<u64>() & m)
+    }
+
+    /// [`keystream_pair`](Self::keystream_pair) plus the true round-`r`
+    /// states of both members.
+    fn keystream_pair_full(
+        &self,
+        d: &RegDist,
+        r: usize,
+        x: &Regs,
+    ) -> (Regs, Regs, u64, Regs, Regs) {
+        let big_r = self.machine.num_rounds();
+        let mut xp = *x;
+        xp.iter_mut().zip(&d.diff).for_each(|(a, b)| *a ^= b);
+        let (mut a, mut b) = (*x, xp);
+        let nr = self.machine.regs;
+        self.machine.forward(&mut a[..nr], 0, r);
+        self.machine.forward(&mut b[..nr], 0, r);
+        let od = self.od(d, &a, &b);
+        let (ta, tb) = (a, b);
+        self.machine.forward(&mut a[..nr], r, big_r);
+        self.machine.forward(&mut b[..nr], r, big_r);
+        self.machine.add_feed_forward(&mut a[..nr], &x[..nr]);
+        self.machine.add_feed_forward(&mut b[..nr], &xp[..nr]);
+        (a, b, od, ta, tb)
+    }
+
+    /// Measure the backward agreement `ε_a`, the direct `ε*` and `ε_d` for
+    /// the PNB set `pnb` under an explicit [`PnbProtocol`], per key and
+    /// pooled: `proto.keys` keys with `proto.per_key` counter/nonce draws
+    /// each (`keys · per_key` pairs in all). Deterministic given `seed` and
+    /// independent of the thread count; the key and counter/nonce stream
+    /// does not depend on the protocol, so different protocols at the same
+    /// seed see the same keys.
+    pub fn backward_stats(
+        &self,
+        dist: &Distinguisher,
+        pnb: &[usize],
+        proto: &PnbProtocol,
+        seed: u64,
+    ) -> BackwardStats {
+        let d = RegDist::new(self, dist);
+        let fixed_nn = self.fixed_nonce(seed);
+        let per_key = proto.per_key;
+        let rows: Vec<[f64; 3]> = (0..proto.keys)
+            .into_par_iter()
+            .map(|kidx| {
+                let mix = kidx.wrapping_add(1).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+                let mut rng = SmallRng::seed_from_u64(seed ^ mix);
+                let mut grng = SmallRng::seed_from_u64(seed ^ mix ^ 0x6A09_E667_F3BC_C908);
+                let m = self.mask();
+                let mut key = [0u64; 8];
+                key.iter_mut().for_each(|x| *x = rng.gen::<u64>() & m);
+                let draw = |g: &mut SmallRng| -> Vec<bool> {
+                    pnb.iter().map(|_| g.gen::<bool>()).collect()
+                };
+                let const_main = draw(&mut grng);
+                let const_partner = draw(&mut grng);
+                let apply = |x: &mut Regs, vals: &[bool]| {
+                    for (&i, &v) in pnb.iter().zip(vals) {
+                        let (wd, bt) = (self.key_word0 + i / self.word_bits, i % self.word_bits);
+                        x[wd] = (x[wd] & !(1u64 << bt)) | ((v as u64) << bt);
+                    }
+                };
+                let (mut ag, mut gs, mut ods) = (0u64, 0u64, 0u64);
+                for _ in 0..per_key {
+                    let mut nn = [(); 4].map(|_| rng.gen::<u64>() & m);
+                    if proto.iv == IvMode::Fixed {
+                        nn = fixed_nn;
+                    }
+                    let x = self.assemble(&key, &nn);
+                    let (z, zp, od) = self.keystream_pair(&d, dist.r, &x);
+                    let vals_main: Vec<bool> = match proto.fill {
+                        PnbFill::Zero => vec![false; pnb.len()],
+                        PnbFill::Random => draw(&mut grng),
+                        PnbFill::ConstPerKey => const_main.clone(),
+                    };
+                    let vals_partner: Vec<bool> = match (proto.partner, proto.fill) {
+                        (PartnerPnb::Shared, _) => vals_main.clone(),
+                        (PartnerPnb::Independent, PnbFill::Zero) => vec![false; pnb.len()],
+                        (PartnerPnb::Independent, PnbFill::Random) => draw(&mut grng),
+                        (PartnerPnb::Independent, PnbFill::ConstPerKey) => const_partner.clone(),
+                    };
+                    let mut xg = x;
+                    apply(&mut xg, &vals_main);
+                    let mut xgp = x;
+                    if proto.feed_forward == FeedForwardGuess::BothGuessed {
+                        apply(&mut xgp, &vals_partner);
+                    }
+                    xgp.iter_mut().zip(&d.diff).for_each(|(a, b)| *a ^= b);
+                    let (a, b) = self.backward_pair(dist.r, &z, &zp, &xg, &xgp);
+                    let g = self.od(&d, &a, &b);
+                    ag += (g == od) as u64;
+                    gs += g;
+                    ods += od;
+                }
+                let n = per_key as f64;
+                [
+                    2.0 * ag as f64 / n - 1.0,
+                    2.0 * gs as f64 / n - 1.0,
+                    2.0 * ods as f64 / n - 1.0,
+                ]
+            })
+            .collect();
+        BackwardStats::from_rows(pnb.len(), proto, &rows)
+    }
+
     /// Estimate `ε_a` (and the direct `ε*`) for the PNB set `pnb`: all other
-    /// key bits right, PNBs replaced by uniformly random values.
+    /// key bits right, PNBs replaced by uniformly random values (a variant
+    /// that is not in the paper, which fixes the PNBs to one value, e.g. all
+    /// zero; see [`PnbFill::Zero`]).
     pub fn backward_bias(
         &self,
         dist: &Distinguisher,

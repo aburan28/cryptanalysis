@@ -48,7 +48,7 @@ use crate::cryptanalysis::sym_techniques::hash::semi_free_start::{
     best_placement, sfs_by_local_collision, verify as verify_sfs,
 };
 use crate::cryptanalysis::sym_techniques::integral::division_property::{
-    longest_integral_distinguisher, IntegralError,
+    longest_integral_distinguisher_until, IntegralError,
 };
 use crate::cryptanalysis::sym_techniques::trails::{
     self, Direction, Engine, SearchOptions, TrailError,
@@ -467,6 +467,132 @@ impl Technique for SolverTrailTechnique {
     }
 }
 
+/// Rounds tried by [`BestTrailProbabilityTechnique`].
+pub const BEST_TRAIL_MAX_ROUNDS: usize = 3;
+
+/// Best differential and linear trail *probability* (weight-carrying SAT,
+/// [`trails::weighted`]) for 1 to [`BEST_TRAIL_MAX_ROUNDS`] rounds, with a
+/// small total conflict budget per round count (60 000 conflicts); linear is skipped for S-boxes wider than 4 bits. A round count that does not
+/// finish ends that direction's list; the proven weight lower bound at that
+/// point is reported.
+pub struct BestTrailProbabilityTechnique;
+
+impl Technique for BestTrailProbabilityTechnique {
+    fn id(&self) -> TechniqueId {
+        TechniqueId::BestTrailProbability
+    }
+    fn title(&self) -> String {
+        "Best trail probability (SAT with weight counter)".into()
+    }
+    fn run(&self, p: &Primitive, budget: &Budget) -> TechniqueResult {
+        let id = self.id();
+        guarded(id, p, || {
+            let mut out = serde_json::Map::new();
+            let mut any_exhausted = false;
+            for (name, dir) in [
+                ("differential", Direction::Differential),
+                ("linear", Direction::Linear),
+            ] {
+                let mut rows = Vec::new();
+                let mut status = "ok";
+                let wide = p.sboxes.iter().any(|s| s.n_in() > 4);
+                if dir == Direction::Linear && wide {
+                    // The linear weights of wide S-boxes need scaled
+                    // rounding and a very large counter; not run in the panel.
+                    out.insert(
+                        name.into(),
+                        json!({"status": "skipped_wide_sbox", "rounds": rows}),
+                    );
+                    continue;
+                }
+                for rounds in 1..=p.num_rounds().min(BEST_TRAIL_MAX_ROUNDS) {
+                    if budget.wall_expired() {
+                        status = "budget_exhausted";
+                        break;
+                    }
+                    let left = budget.max_wall.saturating_sub(budget.started.elapsed());
+                    let tb = trails::weighted::TrailBudget {
+                        max_conflicts: 60_000,
+                        max_wall: Some(left),
+                        max_clauses: 5_000_000,
+                        ..Default::default()
+                    };
+                    let model = match trails::TrailModel::from_primitive(p, rounds, dir) {
+                        Ok(m) => m,
+                        Err(e) => {
+                            status = "unsupported";
+                            rows.push(json!({"rounds": rounds, "error": e.to_string()}));
+                            break;
+                        }
+                    };
+                    match trails::weighted::search_best_trail(&model, &tb) {
+                        Err(e) => {
+                            status = "unsupported";
+                            rows.push(json!({"rounds": rounds, "error": e.to_string()}));
+                            break;
+                        }
+                        Ok(o) if o.finished => {
+                            let lower_bound = o.lower_bound_real();
+                            let b = o.best.expect("finished search has a trail");
+                            // Optimal only for exact encodings. Otherwise the
+                            // weight is the re-scored optimum of the ROUNDED
+                            // problem: a valid trail (upper bound), unproven
+                            // optimal.
+                            let exact = b.exact_scaling;
+                            rows.push(json!({
+                                "rounds": rounds,
+                                "weight": b.trail.weight,
+                                "optimal": exact && o.finished,
+                                "weight_is_upper_bound": !exact,
+                                "weight_lower_bound": lower_bound,
+                                "scaled_weight": b.scaled_weight,
+                                "scale": b.scale,
+                                "exact_scaling": b.exact_scaling,
+                                "active_sboxes": b.active_sboxes,
+                                "conflicts": o.stats.conflicts,
+                            }));
+                        }
+                        Ok(o) => {
+                            status = "budget_exhausted";
+                            rows.push(json!({
+                                "rounds": rounds,
+                                "weight_lower_bound": o.lower_bound_real(),
+                                "optimal": false,
+                                "exact_scaling": o.exact,
+                                "best_found_weight": o.best.as_ref().map(|b| b.trail.weight),
+                                "conflicts": o.stats.conflicts,
+                            }));
+                            break;
+                        }
+                    }
+                }
+                any_exhausted |= status == "budget_exhausted";
+                out.insert(name.into(), json!({"status": status, "rounds": rows}));
+            }
+            let ok = out.values().any(|v| {
+                v["rounds"]
+                    .as_array()
+                    .is_some_and(|r| r.iter().any(|x| x["weight"].is_number()))
+            });
+            let status = if ok {
+                "ok"
+            } else if any_exhausted {
+                "budget_exhausted"
+            } else {
+                "unsupported"
+            };
+            result(
+                id,
+                p,
+                Cost::default(),
+                json!({"status": status, "directions": Value::Object(out),
+                       "note": "weight = -log2 probability (differential) or -log2 |correlation| (linear) of one characteristic; no clustering"}),
+                status == "budget_exhausted",
+            )
+        })
+    }
+}
+
 // ── Integral ────────────────────────────────────────────────────────────
 
 /// SAT conflict budget of each bit-level division-property query (the
@@ -474,8 +600,19 @@ impl Technique for SolverTrailTechnique {
 /// any small budget and are skipped and flagged).
 pub const DIVISION_CONFLICTS: u64 = 1_000;
 
-/// `integral::division_property::longest_integral_distinguisher` over all
-/// rounds, with [`DIVISION_CONFLICTS`] conflicts per bit-level query.
+/// Wall-clock cap of the bit-level search of [`DivisionPropertyTechnique`]:
+/// the search stops at `min(DIVISION_WALL, remaining panel wall budget)`
+/// (checked between queries). When the deadline is hit the cell sets
+/// `budget_exhausted` and a `note`, and its status is `"budget_exhausted"`
+/// (not `"not_found"`) if nothing was found before it.
+pub const DIVISION_WALL: std::time::Duration = std::time::Duration::from_secs(10);
+
+/// `integral::division_property::longest_integral_distinguisher_until` over all
+/// rounds, with [`DIVISION_CONFLICTS`] conflicts per bit-level query. ARX
+/// primitives are covered through the carry-recurrence model of modular
+/// addition (and feed-forward); the exact three-subset variant is
+/// `integral::three_subset` and is not part of the panel (its trail
+/// enumeration has no bounded cost).
 pub struct DivisionPropertyTechnique;
 
 impl Technique for DivisionPropertyTechnique {
@@ -488,10 +625,14 @@ impl Technique for DivisionPropertyTechnique {
     fn run(&self, p: &Primitive, budget: &Budget) -> TechniqueResult {
         let id = self.id();
         guarded(id, p, || {
-            if budget.wall_expired() {
-                return exhausted(id, p, "wall clock expired before start");
-            }
-            match longest_integral_distinguisher(p, p.num_rounds(), DIVISION_CONFLICTS) {
+            let remaining = budget.max_wall.saturating_sub(budget.started.elapsed());
+            let deadline = std::time::Instant::now() + DIVISION_WALL.min(remaining);
+            match longest_integral_distinguisher_until(
+                p,
+                p.num_rounds(),
+                DIVISION_CONFLICTS,
+                Some(deadline),
+            ) {
                 Err(IntegralError::Unsupported(s)) => unsupported(id, p, s),
                 Err(IntegralError::BudgetExceeded) => exhausted(id, p, "conflict budget"),
                 Ok(s) => {
@@ -504,19 +645,23 @@ impl Technique for DivisionPropertyTechnique {
                             "balanced_bits": d.balanced_bits.len(),
                         })
                     });
-                    let status = if best.is_some() { "ok" } else { "not_found" };
-                    let r = result(
-                        id,
-                        p,
-                        Cost::default(),
-                        json!({
-                            "status": status,
-                            "best": best,
-                            "best_word_rounds": s.best_word.as_ref().map(|d| d.rounds),
-                            "bit_candidates_tried": s.bit_candidates_tried,
-                        }),
-                        s.budget_exhausted,
-                    );
+                    let status = if best.is_some() {
+                        "ok"
+                    } else if s.budget_exhausted {
+                        "budget_exhausted"
+                    } else {
+                        "not_found"
+                    };
+                    let mut outcome = json!({
+                        "status": status,
+                        "best": best,
+                        "best_word_rounds": s.best_word.as_ref().map(|d| d.rounds),
+                        "bit_candidates_tried": s.bit_candidates_tried,
+                    });
+                    if s.budget_exhausted {
+                        outcome["note"] = json!("bit-level search stopped at deadline");
+                    }
+                    let r = result(id, p, Cost::default(), outcome, s.budget_exhausted);
                     if p.name.to_ascii_lowercase().starts_with("present") {
                         with_budget_note(
                             r,
@@ -767,7 +912,8 @@ impl Technique for ArxDiffLinearTechnique {
             }
             // Published control (Aumasson et al., FSE 2008): ChaCha, 3
             // rounds, input difference at bit 13 of word 13, output mask bit
-            // 0 of word 11, |eps| about 0.027. Measured on 2^22 pairs when
+            // 0 of word 11, |eps| about 0.027 (the paper prints a median
+            // 0.026). Measured on 2^22 pairs when
             // the primitive is 32-bit ChaCha with at least 3 rounds.
             let control = (chacha_word_bits(p) == Some(32) && p.num_rounds() >= 3).then(|| {
                 let n = 1u64 << 22;
@@ -777,7 +923,7 @@ impl Technique for ArxDiffLinearTechnique {
                 evals += 2 * n;
                 json!({"rounds": 3, "in_bit": 13 * 32 + 13, "out_bit": 11 * 32,
                        "eps": e.eps, "std_err": e.eps_std_err(), "samples": e.samples,
-                       "published_abs_eps": 0.027})
+                       "published_abs_eps": 0.026})
             });
             let cost = Cost {
                 data: evals,
@@ -1301,6 +1447,7 @@ pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
         Box::new(TrailSearchTechnique::linear()),
         Box::new(SolverTrailTechnique::milp()),
         Box::new(SolverTrailTechnique::sat()),
+        Box::new(BestTrailProbabilityTechnique),
         Box::new(DivisionPropertyTechnique),
         Box::new(MissInTheMiddleTechnique::impossible()),
         Box::new(MissInTheMiddleTechnique::zero_correlation()),
@@ -1312,4 +1459,34 @@ pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
         Box::new(HashLocalCollisionTechnique),
         Box::new(HashMdGenericTechnique),
     ]
+}
+
+#[cfg(test)]
+mod division_deadline_tests {
+    use super::*;
+    use crate::cryptanalysis::sym_ir::primitives::chacha::chacha;
+    use crate::cryptanalysis::sym_ir::primitives::present80::present80;
+
+    /// A zero wall budget stops the bit-level search at its deadline: the
+    /// cell is `budget_exhausted` with a note, not a `not_found` negative.
+    #[test]
+    fn division_property_deadline_is_budget_exhausted_with_note() {
+        // ChaCha has no word-level result, so nothing is found before the
+        // deadline: status budget_exhausted, not a not_found negative.
+        let p = chacha(4);
+        let budget = Budget {
+            max_wall: std::time::Duration::ZERO,
+            ..Budget::default()
+        };
+        let r = DivisionPropertyTechnique.run(&p, &budget);
+        assert!(r.budget_exhausted);
+        assert_eq!(r.outcome["status"], "budget_exhausted", "{}", r.outcome);
+        assert_eq!(r.outcome["note"], "bit-level search stopped at deadline");
+        // PRESENT keeps its word-level result: status ok, but the note and
+        // the exhausted flag are still reported.
+        let r = DivisionPropertyTechnique.run(&present80(), &budget);
+        assert!(r.budget_exhausted);
+        assert_eq!(r.outcome["status"], "ok");
+        assert_eq!(r.outcome["note"], "bit-level search stopped at deadline");
+    }
 }

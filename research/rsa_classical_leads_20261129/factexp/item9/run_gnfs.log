@@ -1,0 +1,49 @@
+provenance {"binary_sha256": "abb4eab7da132e78fc109d46fa52b6579ac58e047bfd531d890ac1b35160c4bd", "git_head": "bb3c2220f06a4dd77596d4250fa1693865e4d9e0", "suite_diff_vs_head_sha256": "0613147c8b2746fa4d557680a5b27bc7c3a74c64963537f0b138b2e12d20e450", "suite_dirty": true}
+ 1 gnfs p1 factexp/item9/150/7      ok        wall=2.153s cpu=2.118s load=0.81->0.83 elapsed=736s
+ 2 gnfs p1 factexp/item9/180/7      ok        wall=16.475s cpu=16.243s load=0.83->0.87 elapsed=753s
+ 3 gnfs p1 factexp/item9/210/7      ok        wall=266.534s cpu=263.814s load=0.87->1.0 elapsed=1019s
+ 4 gnfs p1 factexp/item9/210/6      ok        wall=198.865s cpu=196.716s load=1.0->1.04 elapsed=1218s
+ 5 gnfs p1 factexp/item9/180/6      ok        wall=11.125s cpu=11.040s load=1.04->1.03 elapsed=1229s
+ 6 gnfs p1 factexp/item9/150/6      ok        wall=2.783s cpu=2.725s load=1.03->1.03 elapsed=1232s
+ 7 gnfs p1 factexp/item9/150/2      ok        wall=2.433s cpu=2.399s load=1.03->1.03 elapsed=1235s
+ 8 gnfs p1 factexp/item9/180/2      ok        wall=12.176s cpu=11.978s load=1.03->1.02 elapsed=1247s
+ 9 gnfs p1 factexp/item9/210/2      ok        wall=179.011s cpu=176.791s load=1.02->1.0 elapsed=1426s
+10 gnfs p1 factexp/item9/210/0      ok        wall=166.885s cpu=165.186s load=1.0->1.0 elapsed=1593s
+11 gnfs p1 factexp/item9/180/0      ok        wall=26.161s cpu=25.806s load=1.0->1.0 elapsed=1619s
+12 gnfs p1 factexp/item9/150/0      ok        wall=2.473s cpu=2.441s load=1.0->1.0 elapsed=1622s
+13 gnfs p1 factexp/item9/150/1      ok        wall=2.183s cpu=2.167s load=1.0->1.0 elapsed=1624s
+14 gnfs p1 factexp/item9/180/1      ok        wall=17.305s cpu=17.160s load=1.0->1.0 elapsed=1641s
+15 gnfs p1 factexp/item9/210/1      ok        wall=204.346s cpu=202.569s load=1.0->1.0 elapsed=1846s
+16 gnfs p1 factexp/item9/210/5      ok        wall=334.743s cpu=331.212s load=1.0->0.94 elapsed=2181s
+17 gnfs p1 factexp/item9/180/5      ok        wall=20.694s cpu=20.450s load=0.94->0.96 elapsed=2201s
+18 gnfs p1 factexp/item9/150/5      ok        wall=2.457s cpu=2.409s load=0.96->0.96 elapsed=2204s
+19 gnfs p1 factexp/item9/150/3      ok        wall=2.448s cpu=2.428s load=0.96->0.96 elapsed=2206s
+20 gnfs p1 factexp/item9/180/3      ok        wall=13.120s cpu=13.028s load=0.96->0.97 elapsed=2220s
+21 gnfs p1 factexp/item9/210/3      ok        wall=153.289s cpu=151.869s load=0.97->0.97 elapsed=2373s
+22 gnfs p1 factexp/item9/210/4      ok        wall=193.667s cpu=191.355s load=0.97->1.0 elapsed=2567s
+23 gnfs p1 factexp/item9/180/4      ok        wall=15.279s cpu=15.183s load=1.0->1.0 elapsed=2582s
+24 gnfs p1 factexp/item9/150/4      ok        wall=2.187s cpu=2.155s load=1.0->1.0 elapsed=2584s
+25 gnfs p2 factexp/item9/150/4      ok        wall=2.312s cpu=2.289s load=1.0->1.0 elapsed=2587s
+26 gnfs p2 factexp/item9/180/4      ok        wall=14.306s cpu=14.179s load=1.0->1.0 elapsed=2601s
+27 gnfs p2 factexp/item9/210/4      ok        wall=190.328s cpu=188.831s load=1.0->1.0 elapsed=2791s
+28 gnfs p2 factexp/item9/210/3      ok        wall=155.138s cpu=153.617s load=1.0->1.05 elapsed=2947s
+29 gnfs p2 factexp/item9/180/3      ok        wall=13.825s cpu=13.635s load=1.05->0.97 elapsed=2961s
+30 gnfs p2 factexp/item9/150/3      ok        wall=2.565s cpu=2.500s load=0.97->0.97 elapsed=2963s
+31 gnfs p2 factexp/item9/150/5      ok        wall=2.461s cpu=2.416s load=0.97->0.97 elapsed=2966s
+32 gnfs p2 factexp/item9/180/5      ok        wall=20.937s cpu=20.681s load=0.97->0.98 elapsed=2987s
+33 gnfs p2 factexp/item9/210/5      ok        wall=352.905s cpu=349.551s load=0.98->1.01 elapsed=3340s
+34 gnfs p2 factexp/item9/210/1      ok        wall=212.530s cpu=210.384s load=1.01->1.0 elapsed=3552s
+35 gnfs p2 factexp/item9/180/1      ok        wall=16.653s cpu=16.331s load=1.0->1.0 elapsed=3569s
+36 gnfs p2 factexp/item9/150/1      ok        wall=2.087s cpu=2.065s load=1.0->1.0 elapsed=3571s
+37 gnfs p2 factexp/item9/150/0      ok        wall=2.340s cpu=2.310s load=1.0->1.0 elapsed=3574s
+38 gnfs p2 factexp/item9/180/0      ok        wall=25.203s cpu=24.912s load=1.0->1.0 elapsed=3599s
+39 gnfs p2 factexp/item9/210/0      ok        wall=180.977s cpu=179.070s load=1.0->1.0 elapsed=3780s
+40 gnfs p2 factexp/item9/210/2      ok        wall=191.687s cpu=189.944s load=1.0->1.06 elapsed=3972s
+41 gnfs p2 factexp/item9/180/2      ok        wall=12.368s cpu=12.233s load=1.06->1.04 elapsed=3984s
+42 gnfs p2 factexp/item9/150/2      ok        wall=2.587s cpu=2.509s load=1.04->1.04 elapsed=3987s
+43 gnfs p2 factexp/item9/150/6      ok        wall=2.906s cpu=2.834s load=1.04->0.96 elapsed=3990s
+44 gnfs p2 factexp/item9/180/6      ok        wall=11.797s cpu=11.577s load=0.96->0.97 elapsed=4002s
+45 gnfs p2 factexp/item9/210/6      ok        wall=212.909s cpu=211.021s load=0.97->1.0 elapsed=4215s
+46 gnfs p2 factexp/item9/210/7      ok        wall=272.627s cpu=270.139s load=1.0->1.0 elapsed=4487s
+47 gnfs p2 factexp/item9/180/7      ok        wall=15.375s cpu=15.226s load=1.0->1.0 elapsed=4503s
+48 gnfs p2 factexp/item9/150/7      ok        wall=2.238s cpu=2.191s load=1.0->1.0 elapsed=4505s

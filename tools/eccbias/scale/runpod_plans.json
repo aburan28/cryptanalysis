@@ -1,0 +1,712 @@
+{
+  "description": "Breadth tier on Runpod CPU pods with stock distro images (no image builds): each plan is one pod. The distro supplies OpenSSL, libgcrypt/gnupg and Go at the versions it ships; uv supplies the Python the harness needs; Python library versions are pinned with pip. n keys per cell (gpg n/10), two replicates per cell. Costs: default CPU pod is 2 vCPU / 4 GB at $0.06 per hour.",
+  "n": 100000,
+  "plans": {
+    "debian8-openssl102": {
+      "image": "debian:8",
+      "python": "3.12",
+      "apt_note": "OpenSSL 1.0.2 (jessie: 1.0.1t base, 1.0.2 via jessie-backports is not on the archive; expect 1.0.1t), libgcrypt 1.6.3, gnupg 1.4/2.0, go 1.3 (archive.debian.org; git 2.1) \u2014 NOT REACHED: eccbias.core import fails after install on jessie (uv Python 3.12 on glibc 2.19); OpenSSL 1.0.1t only, dropped in favour of ubuntu1604-openssl102",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384"
+          ]
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ]
+        }
+      ]
+    },
+    "debian9-openssl110": {
+      "image": "debian:9",
+      "python": "3.12",
+      "apt_note": "OpenSSL 1.1.0l, libgcrypt 1.7.6, gnupg 2.1.18, go 1.7 (archive.debian.org; git 2.11) \u2014 gpg 2.1.18 hung in batch key generation (09:47Z onward, no output for 90 min); pod deleted with its finished cells unreachable; rerun as debian9-openssl110-b without gpg",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384"
+          ]
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "debian10-openssl111n": {
+      "image": "debian:10",
+      "python": "3.12",
+      "apt_note": "OpenSSL 1.1.1n, libgcrypt 1.8.4, gnupg 2.2.12, go 1.11",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519",
+            "X25519"
+          ]
+        },
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384"
+          ]
+        }
+      ]
+    },
+    "debian11-openssl111w": {
+      "image": "debian:11",
+      "python": "3.12",
+      "apt_note": "OpenSSL 1.1.1w, libgcrypt 1.8.7, gnupg 2.2.27, go 1.15",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519",
+            "X25519"
+          ]
+        },
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "ubuntu2204-openssl302": {
+      "image": "ubuntu:22.04",
+      "python": "3.12",
+      "apt_note": "OpenSSL 3.0.2, libgcrypt 1.9.4, gnupg 2.2.27, go 1.18",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519",
+            "X25519"
+          ]
+        },
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "debian12-openssl30": {
+      "image": "debian:12",
+      "python": "3.12",
+      "apt_note": "OpenSSL 3.0.x, libgcrypt 1.10.1, gnupg 2.2.40, go 1.19",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519",
+            "X25519"
+          ]
+        },
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "debian13-openssl35": {
+      "image": "debian:13",
+      "python": "3.12",
+      "apt_note": "OpenSSL 3.5, libgcrypt 1.11, gnupg 2.4, go 1.24",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519",
+            "X25519"
+          ]
+        },
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "alpine321-openssl33": {
+      "image": "alpine:3.21",
+      "python": "3.12",
+      "apt_note": "OpenSSL 3.3, libgcrypt 1.10, gnupg 2.4, go 1.23 (musl)",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "X25519",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "go117": {
+      "image": "golang:1.17",
+      "python": "3.12",
+      "apt_note": "Go 1.17 (N+8-byte reduction path)",
+      "cells": [
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "go119": {
+      "image": "golang:1.19",
+      "python": "3.12",
+      "apt_note": "Go 1.19 (last pre-nistec)",
+      "cells": [
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "go120": {
+      "image": "golang:1.20",
+      "python": "3.12",
+      "apt_note": "Go 1.20 (nistec rejection sampling, crypto/ecdh)",
+      "cells": [
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "pylibs-old": {
+      "image": "python:3.8-slim-bookworm",
+      "python": "3.8",
+      "pip": [
+        "ecdsa==0.13.3",
+        "pycryptodome==3.9.9",
+        "pynacl==1.4.0",
+        "coincurve==13.0.0"
+      ],
+      "apt_note": "python-ecdsa 0.13.3 (pre-2019 randrange), pycryptodome 3.9.9, PyNaCl 1.4 (libsodium 1.0.18), coincurve 13 (libsecp256k1 2020)",
+      "cells": [
+        {
+          "g": "python-ecdsa",
+          "c": [
+            "P-256",
+            "secp256k1"
+          ]
+        },
+        {
+          "g": "pycryptodome",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "pynacl",
+          "c": [
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "coincurve",
+          "c": [
+            "secp256k1"
+          ]
+        }
+      ]
+    },
+    "pylibs-cryptography-old": {
+      "image": "python:3.9-slim-bullseye",
+      "python": "3.9",
+      "pip": [
+        "cryptography==3.4.8",
+        "ecdsa==0.16.1"
+      ],
+      "apt_note": "cryptography 3.4.8 (bundled OpenSSL 1.1.1), python-ecdsa 0.16.1; eccbias needs >= 3.11 so this plan is expected to fail until the package relaxes its floor",
+      "cells": [
+        {
+          "g": "python-cryptography",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "python-ecdsa",
+          "c": [
+            "P-256"
+          ]
+        }
+      ]
+    },
+    "pylibs-current-synthetic": {
+      "image": "python:3.12-slim-bookworm",
+      "python": "3.12",
+      "synthetic": true,
+      "apt_note": "current python libraries (A/A with this host) plus the synthetic controls at n on a second host",
+      "cells": [
+        {
+          "g": "python-cryptography",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "python-ecdsa",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "python-ecdsa-rfc6979",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "pycryptodome",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "pynacl",
+          "c": [
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "coincurve",
+          "c": [
+            "secp256k1"
+          ]
+        }
+      ]
+    },
+    "ubuntu1604-openssl102": {
+      "image": "ubuntu:16.04",
+      "python": "3.12",
+      "apt_note": "OpenSSL 1.0.2g, libgcrypt 1.6.5, gnupg 1.4.20, go 1.6 (old-releases.ubuntu.com; glibc 2.23, bash 4.3) \u2014 NOT REACHED: xenial is not on old-releases.ubuntu.com (404); replaced by openssl-src-102u",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384"
+          ]
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ]
+        }
+      ]
+    },
+    "openssl-src-102u": {
+      "image": "debian:12",
+      "python": "3.12",
+      "openssl_source": "1.0.2u",
+      "apt_note": "OpenSSL 1.0.2u built from the openssl.org source tarball on debian:12 (same host and distro as debian12-openssl30, so the pair isolates the OpenSSL version)",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384"
+          ],
+          "opts": {
+            "binary": "/opt/openssl-1.0.2u/bin/openssl"
+          }
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ],
+          "opts": {
+            "binary": "/opt/openssl-1.0.2u/bin/openssl"
+          }
+        }
+      ]
+    },
+    "openssl-src-111w": {
+      "image": "debian:12",
+      "python": "3.12",
+      "openssl_source": "1.1.1w",
+      "apt_note": "OpenSSL 1.1.1w from source on debian:12 (control for the source-build arm against debian11-openssl111w from the distro package)",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ],
+          "opts": {
+            "binary": "/opt/openssl-1.1.1w/bin/openssl"
+          }
+        }
+      ]
+    },
+    "tier1-rest-ubuntu2404": {
+      "image": "ubuntu:24.04",
+      "python": "3.12",
+      "apt_note": "Depth tier 1 remainder moved off the session container (it restarts when the session idles): same OpenSSL 3.0.13 and gnupg 2.4.4/libgcrypt 1.10.3 as the original host",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "Ed25519"
+          ],
+          "tags": [
+            "run2"
+          ]
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519",
+            "X25519"
+          ]
+        }
+      ]
+    },
+    "rerun-debian12-p256": {
+      "image": "debian:12",
+      "python": "3.12",
+      "apt_note": "Protocol \u00a74.1 re-run: OpenSSL 3.0.22 openssl-genpkey P-256 had control_mod3 A/A ratio 2.20 (> 2); third replicate",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256"
+          ],
+          "tags": [
+            "run3"
+          ]
+        }
+      ]
+    },
+    "debian9-openssl110-b": {
+      "image": "debian:9",
+      "python": "3.12",
+      "apt_note": "Debian 9 rerun: OpenSSL 1.1.0l and Go 1.7 (fixed driver); gpg left out (2.1.18 hangs on key generation in a container)",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384"
+          ]
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384"
+          ]
+        }
+      ]
+    },
+    "debian10-go111": {
+      "image": "debian:10",
+      "python": "3.12",
+      "apt_note": "Debian 10 Go 1.11 cells, rerun with the driver that no longer sets GOFLAGS=-mod=mod",
+      "cells": [
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384"
+          ]
+        }
+      ]
+    },
+    "java21-sunec-bc": {
+      "image": "eclipse-temurin:21-jdk",
+      "python": "3.12",
+      "apt_extra": [
+        "libbcprov-java"
+      ],
+      "synthetic": true,
+      "apt_note": "JDK 21 SunEC and Bouncy Castle (Ubuntu 24.04 libbcprov-java 1.77); synthetic controls carry weight_v1 for the Bouncy Castle NAF-weight test",
+      "cells": [
+        {
+          "g": "java-sunec",
+          "c": [
+            "P-256",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "java-bc",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "java11-sunec-bc": {
+      "image": "eclipse-temurin:11-jdk",
+      "python": "3.12",
+      "apt_extra": [
+        "libbcprov-java"
+      ],
+      "apt_note": "JDK 11 SunEC (still has secp256k1) and Bouncy Castle from Ubuntu 22.04 (libbcprov-java 1.70)",
+      "cells": [
+        {
+          "g": "java-sunec",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519"
+          ]
+        },
+        {
+          "g": "java-bc",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "X25519",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "rust-crypto": {
+      "image": "rust:1-bookworm",
+      "python": "3.12",
+      "apt_note": "RustCrypto p256 0.13.2 / k256 0.13.4 and dalek ed25519 2.1.1 / x25519 2.0.1 (pinned in programs/rust/Cargo.toml), built on the pod from crates.io",
+      "cells": [
+        {
+          "g": "rust-crypto",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "X25519",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "debian12-mbedtls-wolfssl": {
+      "image": "debian:12",
+      "python": "3.12",
+      "apt_extra": [
+        "libmbedtls-dev",
+        "libwolfssl-dev"
+      ],
+      "apt_note": "Mbed TLS 2.28 and wolfSSL 5.5 from Debian 12 packages",
+      "cells": [
+        {
+          "g": "mbedtls",
+          "c": [
+            "P-256",
+            "P-384",
+            "secp256k1",
+            "X25519"
+          ]
+        },
+        {
+          "g": "wolfssl",
+          "c": [
+            "P-256",
+            "P-384",
+            "secp256k1",
+            "X25519"
+          ]
+        }
+      ]
+    },
+    "debian13-mbedtls-wolfssl": {
+      "image": "debian:13",
+      "python": "3.12",
+      "apt_extra": [
+        "libmbedtls-dev",
+        "libwolfssl-dev"
+      ],
+      "apt_note": "Mbed TLS 3.6 and wolfSSL 5.7 from Debian 13 packages",
+      "cells": [
+        {
+          "g": "mbedtls",
+          "c": [
+            "P-256",
+            "P-384",
+            "secp256k1",
+            "X25519"
+          ]
+        },
+        {
+          "g": "wolfssl",
+          "c": [
+            "P-256",
+            "P-384",
+            "secp256k1",
+            "X25519"
+          ]
+        }
+      ]
+    },
+    "debian9-gpg21": {
+      "image": "debian:9",
+      "python": "3.12",
+      "apt_extra": [
+        "haveged"
+      ],
+      "pre": "haveged -w 1024 || true",
+      "apt_note": "gnupg 2.1.18 / libgcrypt 1.7.6 retried with an entropy daemon (the first attempt hung on batch key generation); per-cell timeout as the backstop",
+      "cells": [
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519"
+          ]
+        }
+      ]
+    }
+  }
+}

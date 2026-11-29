@@ -16,9 +16,11 @@ static void check_remove(uint64_t v, uint32_t q, const ca_ic_divisor *d)
 
 static void test_fixed_divisors(void)
 {
-    uint32_t primes[1600];
+    uint32_t primes[1601]; /* sieve capacity 1600, plus one slot for the extra prime below */
     size_t n = ca_sieve_primes(13000, primes, 1600);
     CHECK(n <= 1600);
+    if (n > 1600)
+        return; /* CHECK records the failure but continues: never write past primes[1600] */
     /* Include the largest 32-bit prime, beyond the normal IC base. */
     primes[n++] = UINT32_C(4294967291);
     ca_rng rng;

@@ -1,0 +1,33 @@
+Sun Nov 29 10:21:21 UTC 2026
+test cryptanalysis::hnp_ecdsa::tests::bkz_recovers_at_thinner_margin_than_lll ... ignored, slow: BKZ-12 on dim-7 lattice; --ignored to opt in
+test cryptanalysis::hnp_ecdsa::tests::bkz_recovery_at_thin_margin ... ignored, slow: 6× BKZ-12 on dim-7 lattice ~3 min total; --ignored to opt in
+test cryptanalysis::hnp_ecdsa::tests::recover_key_from_16_bit_bias ... ignored, slow: LLL on 32-dim lattice (~30s); run with --ignored
+test cryptanalysis::hnp_ecdsa::tests::_exercise_helpers ... ok
+test cryptanalysis::hnp_ecdsa::tests::rejects_no_bias ... ok
+test cryptanalysis::lattice::bkz_tests::bkz_at_least_as_good_as_lll ... ok
+test cryptanalysis::lattice::bkz_tests::bkz_beta_2_equals_lll ... ok
+test cryptanalysis::lattice::bkz_tests::bkz_preserves_lattice_volume ... ok
+test cryptanalysis::lattice::bkz_tests::bkz_rejects_tiny_beta ... ok
+test cryptanalysis::hnp_ecdsa::tests::rejects_too_few_signatures ... ok
+test cryptanalysis::lattice::compress_tests::compress_handles_4000_bit_entries_dim_12 ... ignored, 13 s in release, minutes in debug: cargo test --release --lib -- --ignored compress_handles
+test cryptanalysis::lattice::compress_tests::compress_noop_on_reduced_and_rejects_dependent ... ok
+test cryptanalysis::lattice::compress_tests::compress_agrees_with_lll_reduce_on_small_bases ... ok
+test cryptanalysis::lattice::postcondition_probe::item4_f64_failure_diagnostic ... ignored, diagnostic; needs ITEM4_SEEDS, prints to stderr
+test cryptanalysis::lattice::postcondition_probe::item4_postcondition_probe ... ignored, measurement probe; needs ITEM4_SEEDS and ITEM4_OUT
+test cryptanalysis::lattice::postcondition_tests::dependent_generating_set_gives_zero_row_and_ok ... ok
+test cryptanalysis::hnp_ecdsa::tests::recover_key_from_strongly_biased_p256 ... ok
+test cryptanalysis::lattice::compress_tests::compress_preserves_volume_and_lattice ... ok
+test cryptanalysis::hnp_ecdsa::tests::cannot_recover_from_unbiased_nonces ... ok
+test cryptanalysis::lattice::tests::identity_basis_is_already_reduced ... ok
+test cryptanalysis::lattice::tests::lll_hp_incremental_swap_matches_lll_on_4dim ... ok
+test cryptanalysis::lattice::tests::lll_hp_matches_lll_on_small_basis ... ok
+test cryptanalysis::lattice::postcondition_tests::hp_still_ok_inside_the_coppersmith_envelope ... ok
+test cryptanalysis::lattice::tests::lll_two_dim_obvious_reduction ... ok
+test cryptanalysis::lattice::tests::long_short_basis_swaps ... ok
+test cryptanalysis::lattice::tests::reduced_basis_satisfies_size_reduction ... ok
+test cryptanalysis::lattice::tests::rejects_invalid_delta ... ok
+test cryptanalysis::lattice::postcondition_tests::hp_still_ok_on_p384_hnp_lattice ... ok
+test cryptanalysis::lattice::tests::lll_hp_recovers_p384_key ... ok
+test cryptanalysis::lattice::postcondition_tests::hp_rejects_unreduced_384bit_m4_coppersmith_lattice ... ok
+test result: ok. 24 passed; 0 failed; 6 ignored; 0 measured; 3670 filtered out; finished in 0.67s
+exit 0

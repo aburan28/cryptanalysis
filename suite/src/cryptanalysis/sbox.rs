@@ -97,13 +97,41 @@ impl Sbox {
         true
     }
 
-    /// True if every output bit position is balanced — i.e. for each
-    /// `j ∈ [0, n_out)`, `bit_j(S(x))` is `0` for exactly half the
-    /// inputs.  Bijective S-boxes are always balanced; the converse
-    /// is not true.
+    /// Mask of the output bits that are not constant over all inputs (the
+    /// *effective* output width).
+    ///
+    /// A table such as the DES S-boxes embedded as 6-in / 6-out with two zero
+    /// high bits has constant output bits; every output mask touching such a
+    /// bit only repeats the mask without it (or, for the mask on the constant
+    /// bit alone, a trivial deterministic relation), so the linear,
+    /// differential-linear, nonlinearity and balancedness metrics are taken
+    /// over this mask only.  Every output bit of a bijective S-box varies, so
+    /// there the mask is all ones and nothing changes.  If every output bit is
+    /// constant the mask falls back to all bits.
+    fn effective_out_mask(&self) -> u32 {
+        let full: u32 = if self.n_out == 32 {
+            u32::MAX
+        } else {
+            (1u32 << self.n_out) - 1
+        };
+        let first = self.table[0];
+        let varying = self.table.iter().fold(0u32, |m, &v| m | (v ^ first));
+        if varying == 0 {
+            full
+        } else {
+            varying
+        }
+    }
+
+    /// True if every *effective* output bit position is balanced — i.e. for
+    /// each non-constant `j ∈ [0, n_out)` (see
+    /// [`effective_out_mask`](Self::effective_out_mask)), `bit_j(S(x))` is
+    /// `0` for exactly half the inputs.  Bijective S-boxes are always
+    /// balanced; the converse is not true.
     pub fn is_balanced(&self) -> bool {
         let half = (1u64 << self.n_in) / 2;
-        for j in 0..self.n_out {
+        let eff = self.effective_out_mask();
+        for j in (0..self.n_out).filter(|j| (eff >> j) & 1 == 1) {
             let mut ones = 0u64;
             for &v in &self.table {
                 ones += ((v >> j) & 1) as u64;
@@ -193,15 +221,18 @@ impl Sbox {
         t
     }
 
-    /// Maximum linear bias = `max_{(a,b)≠(0,0)} |LAT[a][b]| / 2^n_in`.
+    /// Maximum linear bias = `max_{(a,b)≠(0,0)} |LAT[a][b]| / 2^n_in`, over
+    /// output masks `b` inside the effective output width (see
+    /// [`effective_out_mask`](Self::effective_out_mask)).
     /// A linear approximation with bias `ε` can be exploited with
     /// `O(ε^-2)` known plaintexts (Matsui's piling-up).
     pub fn max_linear_bias(&self) -> f64 {
         let lat = self.lat();
+        let eff = self.effective_out_mask() as usize;
         let mut max_abs = 0i32;
         for (a, row) in lat.iter().enumerate() {
             for (b, &v) in row.iter().enumerate() {
-                if a == 0 && b == 0 {
+                if (a == 0 && b == 0) || b & !eff != 0 {
                     continue;
                 }
                 let av = v.abs();
@@ -213,16 +244,18 @@ impl Sbox {
         max_abs as f64 / (1u64 << self.n_in) as f64
     }
 
-    /// Nonlinearity (over all non-zero output masks):
+    /// Nonlinearity (over all non-zero output masks inside the effective
+    /// output width, see [`effective_out_mask`](Self::effective_out_mask)):
     /// `NL(S) = 2^(n-1) - max_{a, b≠0} |LAT[a][b]|`.
     /// AES's S-box has NL = 112 (out of max 120 for an 8-bit balanced
     /// function).  Affine functions have NL = 0.
     pub fn nonlinearity(&self) -> u32 {
         let lat = self.lat();
+        let eff = self.effective_out_mask() as usize;
         let mut max_abs = 0i32;
         for row in lat.iter() {
             for (b, &v) in row.iter().enumerate() {
-                if b == 0 {
+                if b == 0 || b & !eff != 0 {
                     continue;
                 }
                 let av = v.abs();
@@ -349,13 +382,19 @@ impl Sbox {
         t
     }
 
-    /// Maximum |DLCT entry| over `(Δ ≠ 0, λ ≠ 0)`, normalised to a
+    /// Maximum |DLCT entry| over `(Δ ≠ 0, λ ≠ 0)` with `λ` inside the
+    /// effective output width (see
+    /// [`effective_out_mask`](Self::effective_out_mask)), normalised to a
     /// probability bias on `[0, 0.5]`.  Lower is better.
     pub fn max_dlct_bias(&self) -> f64 {
         let dlct = self.dlct();
+        let eff = self.effective_out_mask() as usize;
         let mut max_abs = 0i32;
         for (a, row) in dlct.iter().enumerate().skip(1) {
-            for &v in row.iter().skip(1) {
+            for (l, &v) in row.iter().enumerate().skip(1) {
+                if l & !eff != 0 {
+                    continue;
+                }
                 let av = v.abs();
                 if av > max_abs {
                     max_abs = av;
@@ -606,6 +645,28 @@ mod tests {
         assert!(Sbox::new(4, 4, vec![0; 15]).is_err());
         // Output value out of range.
         assert!(Sbox::new(4, 4, vec![16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).is_err());
+    }
+
+    /// Constant output bits (an embedding of a 6-to-4 S-box as 6-to-6) must
+    /// not change any metric versus the native table.
+    #[test]
+    fn constant_output_bits_are_ignored() {
+        let t4: Vec<u32> = (0..64u32).map(|x| (x * 7 + (x >> 2)) & 0xF).collect();
+        // make it balanced-ish and nonlinear enough to be non-trivial
+        let t4: Vec<u32> = t4
+            .iter()
+            .enumerate()
+            .map(|(i, v)| v ^ ((i as u32 * i as u32) >> 3 & 0xF))
+            .collect();
+        let s4 = Sbox::new(6, 4, t4.clone()).unwrap();
+        let s6 = Sbox::new(6, 6, t4).unwrap();
+        assert_eq!(s6.max_linear_bias(), s4.max_linear_bias());
+        assert_eq!(s6.nonlinearity(), s4.nonlinearity());
+        assert_eq!(s6.max_dlct_bias(), s4.max_dlct_bias());
+        assert_eq!(s6.is_balanced(), s4.is_balanced());
+        // a fully constant S-box falls back to all masks
+        let s = Sbox::new(2, 2, vec![0b10, 0b10, 0b10, 0b10]).unwrap();
+        assert_eq!(s.nonlinearity(), 0); // all bits constant: old behaviour
     }
 
     #[test]

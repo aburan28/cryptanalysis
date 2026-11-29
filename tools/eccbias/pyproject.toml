@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eccbias"
+version = "0.1.0"
+description = "Bias analysis and origin attribution of elliptic-curve keys and signatures (the ECC analogue of RSABias)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+# Generation needs only cryptography (manylinux_2_17 wheels, so old distros work); clustering, chi-square
+# tests and figures need the `analysis` extra (numpy wheels need glibc 2.28), imported lazily where used.
+dependencies = [
+    "cryptography>=3.4",
+]
+
+[project.optional-dependencies]
+analysis = ["numpy>=1.20", "scipy>=1.6", "matplotlib>=3.3"]
+# extra implementations the harness can drive
+harness = ["ecdsa>=0.13", "pycryptodome>=3.9", "pynacl>=1.4", "coincurve>=13"]
+dev = ["pytest>=8", "numpy>=1.20", "scipy>=1.6", "matplotlib>=3.3"]
+
+[project.scripts]
+eccbias = "eccbias.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["eccbias*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"eccbias.model" = ["**/*.json"]
+"eccbias.harness" = ["programs/*.java", "programs/*.c", "programs/rust/Cargo.toml", "programs/rust/Cargo.lock", "programs/rust/src/*.rs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ['slow: runs external key generators (seconds to minutes)']

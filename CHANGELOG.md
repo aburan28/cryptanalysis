@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.20](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.19...cryptanalysis-v0.1.20) (2026-11-29)
+
+
+### Features
+
+* refuse unsupported PKM heights before construction ([98dd158](https://github.com/isogeny-labs/cryptanalysis/commit/98dd1580501913131eb8f604baaf6fc8d9b7fcb6))
+
 ## [0.1.19](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.18...cryptanalysis-v0.1.19) (2026-11-28)
 
 

@@ -1,0 +1,60 @@
+name: P-192 horizontal-fiber factor-base artifact
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/p192-horizontal-fiber-base-artifact.yml
+      - research/p192_bielliptic_line_sweep_20261128/p192_horizontal_fiber_base.py
+      - experiments/p192-bielliptic-line-sweep/p192_horizontal_fiber_base.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fiber-base-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Replay fixed P-192 horizontal-fiber base panel
+        shell: bash
+        run: |
+          set -euo pipefail
+          crypto_dir=research/p192_bielliptic_line_sweep_20261128
+          cryptanalysis_dir=experiments/p192-bielliptic-line-sweep
+          if [ -f "$crypto_dir/p192_horizontal_fiber_base.py" ]; then
+            source_dir="$crypto_dir"
+          else
+            source_dir="$cryptanalysis_dir"
+          fi
+          test -f "$source_dir/p192_horizontal_fiber_base.py"
+          test -f "$source_dir/p192_horizontal_residual_completion.py"
+          output_dir="$RUNNER_TEMP/p192-horizontal-fiber-base"
+          mkdir -p "$output_dir"
+          cp "$source_dir/p192_horizontal_fiber_base.py" "$output_dir/"
+          cp "$source_dir/p192_horizontal_residual_completion.py" "$output_dir/"
+          (cd "$output_dir" && python3 p192_horizontal_fiber_base.py > results.json 2> resource.json)
+          (
+            cd "$output_dir"
+            sha256sum p192_horizontal_fiber_base.py p192_horizontal_residual_completion.py results.json resource.json > SHA256SUMS
+            printf '%s  %s\n' \
+              'd3afd6ff3c21292f404562867ba1c6a16c5256bc3de28e8ef4e006eadc8276cf' \
+              'p192_horizontal_fiber_base.py' | sha256sum -c -
+            printf '%s  %s\n' \
+              '2069d691d2195d7663eae8add2dbc0bee6741abf50ec5651f1a4efd205451ee4' \
+              'p192_horizontal_residual_completion.py' | sha256sum -c -
+            printf '%s  %s\n' \
+              'b233f284d82fcc08929d49659ecb25e053e45750905cbbae91e3ce6a2c75b1f9' \
+              'results.json' | sha256sum -c -
+          )
+      - name: Store replay and resource receipt in GitHub Actions
+        uses: actions/upload-artifact@v7
+        with:
+          name: p192-horizontal-fiber-base-${{ github.run_id }}
+          path: ${{ runner.temp }}/p192-horizontal-fiber-base/
+          if-no-files-found: error
+          retention-days: 90

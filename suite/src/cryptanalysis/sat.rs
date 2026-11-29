@@ -1648,8 +1648,16 @@ impl Solver {
     /// Intended for multi-shot search: after a conflict-budget timeout,
     /// [`Self::reset_search`] then scramble phases so the next shot explores
     /// a different decision polarity trajectory while keeping learnt clauses.
+    ///
+    /// The seed is first mixed (splitmix64 finalizer) so that distinct seeds
+    /// give distinct streams: the earlier `seed | 1` start made every even
+    /// seed `2k` identical to `2k + 1` (found 2026-11-29 when seeds 2 and 3
+    /// of an experiment arm returned the same conflict count).
     pub fn scramble_saved_phases(&mut self, seed: u64) {
-        let mut state = seed | 1;
+        let mut z = seed.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        let mut state = (z ^ (z >> 31)) | 1;
         for phase in &mut self.saved_phase {
             state ^= state << 13;
             state ^= state >> 7;
@@ -1949,6 +1957,23 @@ pub fn check_model(clauses: &[Vec<Lit>], model: &[bool]) -> bool {
 mod tests {
     use super::*;
     use std::collections::HashSet;
+
+    /// Distinct seeds must scramble to distinct phase vectors; in particular
+    /// `2k` and `2k + 1` (the pair the old `seed | 1` start collapsed).
+    #[test]
+    fn scrambled_phases_differ_between_adjacent_seeds() {
+        let phases = |seed: u64| {
+            let mut s = Solver::new(256);
+            s.scramble_saved_phases(seed);
+            s.saved_phase.clone()
+        };
+        let p1 = phases(1);
+        assert_eq!(p1, phases(1), "same seed must be deterministic");
+        for seed in [2u64, 4, 100] {
+            assert_ne!(phases(seed), phases(seed + 1), "seeds {seed} and {}", seed + 1);
+        }
+        assert_ne!(p1, phases(2));
+    }
 
     // ── native XOR reasoning ────────────────────────────────────────
 

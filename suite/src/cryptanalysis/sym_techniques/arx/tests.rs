@@ -160,9 +160,13 @@ fn machine_matches_ir_and_inverts() {
 
 /// Aumasson et al. (FSE 2008): ID = bit 13 of state word 13 (our block bit
 /// `13*32 + 13`, RFC 8439 word order, bit `k` = value `2^k`), OD = bit 0 of
-/// word 11 after 3 rounds. The bias is usually quoted as `|ε_d| ≈ 0.0272`
-/// (a commonly quoted value; this was not checked against the paper or the
-/// research-kb, and it is given to three digits without an error bar).
+/// word 11 after 3 rounds. The paper (Section 3.5, ePrint text read through
+/// the Wayback Machine, see `docs/symmetric-source-check.md`) prints
+/// `|ε*_d| = 0.026`, a median over keys, for both ChaCha6 and ChaCha7, and
+/// does not give the sign. The value `0.0272` quoted elsewhere is not in
+/// that text. Our measurement below (about 0.0275 in magnitude) is about 6%
+/// above the paper's printed figure; it differs, and the paper gives two
+/// digits and no error bar.
 /// Measured at full 32-bit width with 2^24 pairs (random key and
 /// counter/nonce, constants fixed, state before the feed-forward). The
 /// assertion is that `ε` is negative with `|ε|` in `[0.0262, 0.0282]`, a
@@ -358,8 +362,18 @@ fn explore_speck_table() {
 /// These are **estimates under the 2008 method**, not a reproduction: the
 /// best rows come out 3 to 4 bits below the published 2^139 (ChaCha6) and
 /// 2^248 (ChaCha7, Aumasson et al. 2008); the gap comes from a measured
-/// `ε_a` about twice the value implied by the paper, and its cause has not
-/// been identified. The ChaCha6 `γ = 0.5` row (about 2^129) sits at a cliff
+/// `ε_a` about twice the value implied by the paper. WP9 measured the
+/// variants of the `ε_a` procedure (`pnb_variant_table`, `pnb` module docs):
+/// fixing the PNB guess to 0, which is the paper's described method ("a
+/// fixed value (e.g. all zero)", Section 3.3; random fill is not in the
+/// paper), gives 2^138.5 / 2^247.3, consistent within about 1 bit with the
+/// published values, not a reproduction: the paper's printed `ε*_a` is 0.018
+/// / 0.023 against our 0.0214 / 0.0307, and the paper takes the median over
+/// keys where our table reports the mean (a candidate cause, untested). The
+/// variant is selectable ([`PnbFill::Zero`]) and the default stays as it is.
+/// Naming: the `m` of these rows (147 and 35) is the paper's `n`, the number
+/// of PNBs. With `r = 3` the backward pass inverts `R − r` rounds, 3 for
+/// ChaCha6 and 4 for ChaCha7, as in the paper. The ChaCha6 `γ = 0.5` row (about 2^129) sits at a cliff
 /// edge (its direct `ε*` is only about 2.7σ even at 2^30 draws in an
 /// independent run) and is not asserted; the asserted windows use the
 /// robust rows (`γ >= 0.6` for ChaCha6, `γ >= 0.4` for ChaCha7), and the
@@ -656,4 +670,277 @@ fn chacha_4round_single_bit_masks_have_no_resolvable_bias() {
         );
         assert!(x.confirm.z.abs() < 6.0);
     }
+}
+
+// ---- PNB protocol variants (WP9 part A) ------------------------------------
+
+fn top_m(gammas: &[f64], m: usize) -> Vec<usize> {
+    let mut idx: Vec<usize> = (0..gammas.len()).collect();
+    idx.sort_by(|&a, &b| gammas[b].total_cmp(&gammas[a]).then(a.cmp(&b)));
+    idx.truncate(m);
+    idx.sort_unstable();
+    idx
+}
+
+fn variant_row(
+    label: &str,
+    big_r: usize,
+    t: &PnbTarget<'_>,
+    d: &Distinguisher,
+    pnb: &[usize],
+    proto: &PnbProtocol,
+    seed: u64,
+) -> BackwardStats {
+    let s = t.backward_stats(d, pnb, proto, seed);
+    let n = t.key_bits();
+    let t_prod = attack_complexity(n, s.m, s.eps_d * s.eps_a).log2_time;
+    let t_rms = attack_complexity(n, s.m, s.rms_eps_star).log2_time;
+    let t_dir = attack_complexity(n, s.m, s.eps_star).log2_time;
+    println!(
+        "ChaCha{big_r} | {label:<34} | m {:3} | eps_a {:+.4} +- {:.4} | |eps_a| {:.4} rms {:.4} | eps_d {:+.4} +- {:.4} rms {:.4} | eps*dir {:+.2e} +- {:.1e} rms {:.2e} | log2T prod {:.1} rms* {:.1} dir {:.1}",
+        s.m, s.eps_a, s.sigma_a, s.abs_eps_a, s.rms_eps_a, s.eps_d, s.sigma_d, s.rms_eps_d,
+        s.eps_star, s.sigma_star, s.rms_eps_star, t_prod, t_rms, t_dir
+    );
+    s
+}
+
+/// WP9 part A: the PNB discrepancy table. Every variant of the
+/// `ε_a` measurement is run on ChaCha6 (`γ = 0.6`, ID (13,13), OD (11,0),
+/// `r = 3`) and ChaCha7 (`γ = 0.5`) with the same seed (so the same keys),
+/// 2^26 pairs per cell as 4096 keys × 2^14 draws, and printed with the
+/// implied `log2 T`. Published: 2^139 / 2^248 (Aumasson et al., FSE 2008;
+/// the paper's printed `ε*_a` are 0.018 / 0.023 and `|ε*_d| = 0.026`, medians
+/// over keys, against our means). `PnbFill::Zero` is the paper's described
+/// fill ("a fixed value (e.g. all zero)"); `Random` is not in the paper.
+/// Run once: `cargo test --release --lib pnb_variant_table -- --ignored
+/// --nocapture`.
+#[test]
+#[ignore = "long measurement; numbers reported in the PR"]
+fn pnb_variant_table() {
+    let nb = 512;
+    let id = bit_vector(nb, &[13 * 32 + 13]);
+    let od = bit_vector(nb, &[11 * 32]);
+    let seed = 0x5057_4E42;
+    let (keys, per_key) = (1u64 << 12, 1u64 << 14);
+    for (big_r, gamma, m_paper) in [(6usize, 0.6f64, 147usize), (7, 0.5, 35)] {
+        let p = chacha::chacha(big_r);
+        let t = PnbTarget::chacha(&p);
+        let (d, e) = t.distinguisher(3, id.clone(), od.clone(), 1 << 24, 41);
+        println!(
+            "ChaCha{big_r}: eps_d (2^24 pairs, random key and IV) {:+.5} +- {:.5}",
+            e.eps,
+            e.eps_std_err()
+        );
+        let neu = 1u64 << 20;
+        let g_od = t.neutrality_measures(&d, neu, 42);
+        let g_full = t.neutrality_measures_with(
+            &d,
+            neu,
+            42,
+            NeutralityOutput::FullDifference,
+            IvMode::Random,
+        );
+        let g_fix = t.neutrality_measures_with(&d, neu, 42, NeutralityOutput::OdBit, IvMode::Fixed);
+        let base = PnbProtocol::new(keys, per_key);
+        let pnb0 = select_pnb(&g_od, gamma);
+        println!(
+            "ChaCha{big_r}: m(gamma {gamma}) OD-bit {} (paper {m_paper}); full-difference {}; fixed IV {}; gamma-as-Pr (p >= {gamma}) {}",
+            pnb0.len(),
+            select_pnb(&g_full, gamma).len(),
+            select_pnb(&g_fix, gamma).len(),
+            select_pnb(&g_od, 2.0 * gamma - 1.0).len()
+        );
+        let row = |l: &str, pnb: &[usize], pr: &PnbProtocol| {
+            variant_row(l, big_r, &t, &d, pnb, pr, seed);
+        };
+        // sanity: no PNBs means the backward word is exact
+        row("control: no PNB", &[], &base);
+        row("V0 baseline (random, shared)", &pnb0, &base);
+        // (1) how the PNBs are fixed
+        row(
+            "V1a PNB := 0",
+            &pnb0,
+            &PnbProtocol {
+                fill: PnbFill::Zero,
+                ..base
+            },
+        );
+        row(
+            "V1b PNB := random const per key",
+            &pnb0,
+            &PnbProtocol {
+                fill: PnbFill::ConstPerKey,
+                ..base
+            },
+        );
+        // (2) partner's PNB values
+        row(
+            "V2a partner independent (random)",
+            &pnb0,
+            &PnbProtocol {
+                partner: PartnerPnb::Independent,
+                ..base
+            },
+        );
+        row(
+            "V2b partner independent (const/key)",
+            &pnb0,
+            &PnbProtocol {
+                fill: PnbFill::ConstPerKey,
+                partner: PartnerPnb::Independent,
+                ..base
+            },
+        );
+        // (3) feed-forward subtraction
+        row(
+            "V3 partner subtracts true input",
+            &pnb0,
+            &PnbProtocol {
+                feed_forward: FeedForwardGuess::MainOnly,
+                ..base
+            },
+        );
+        // (4) neutrality on the full difference
+        let pnb4 = select_pnb(&g_full, gamma);
+        row("V4a full-diff neutrality, gamma", &pnb4, &base);
+        row(
+            "V4b full-diff neutrality, top m_paper",
+            &top_m(&g_full, m_paper),
+            &base,
+        );
+        // (5) gamma = Pr instead of 2 Pr - 1
+        row(
+            "V5a gamma := Pr (p >= gamma)",
+            &select_pnb(&g_od, 2.0 * gamma - 1.0),
+            &base,
+        );
+        row(
+            "V5b top m_paper by OD neutrality",
+            &top_m(&g_od, m_paper),
+            &base,
+        );
+        // (6) fixed IV/counter
+        let fixed = PnbProtocol {
+            iv: IvMode::Fixed,
+            ..base
+        };
+        row("V6a fixed IV, PNB from random-IV", &pnb0, &fixed);
+        row(
+            "V6b fixed IV, PNB from fixed-IV",
+            &select_pnb(&g_fix, gamma),
+            &fixed,
+        );
+        // (7) is in every row: |eps_a| (mean of absolute per-key values), rms
+    }
+}
+
+fn w16_target() -> (Primitive, Distinguisher) {
+    let p = chacha::reduced_width(16, 4);
+    let d = {
+        let t = PnbTarget::chacha(&p);
+        let ins: Vec<usize> = (12 * 16..14 * 16).collect();
+        t.find_distinguisher(2, &ins, 1 << 16, 8, 1 << 20, 13).0
+    };
+    (p, d)
+}
+
+/// The protocol machinery on a small instance (16-bit words, 4 rounds):
+/// the default protocol agrees with [`PnbTarget::backward_bias`] within
+/// 4σ, no PNBs gives `ε_a = 1`, a partner subtracting its true input has strictly
+/// less agreement than the shared one (the common error no longer cancels
+/// in the difference), independent partner values give strictly
+/// less, a random constant per key agrees with random fill within 4σ,
+/// `PNB := 0` is within 0.05 of it, and the full-difference
+/// neutrality is bounded by the OD-bit one on the same draws.
+#[test]
+fn pnb_protocol_variants_consistent_on_w16() {
+    let (p, d) = w16_target();
+    let t = PnbTarget::chacha(&p);
+    let g = t.neutrality_measures(&d, 1 << 13, 5);
+    let pnb = select_pnb(&g, 0.9);
+    assert!(pnb.len() >= 8, "m = {}", pnb.len());
+    let base = PnbProtocol::new(256, 1 << 10);
+    let seed = 99;
+    let s0 = t.backward_stats(&d, &pnb, &base, seed);
+    let old = t.backward_bias(&d, &pnb, 1 << 18, 7);
+    let tol = 4.0 * (s0.sigma_a.powi(2) + 1.0 / (1u64 << 18) as f64).sqrt();
+    assert!((s0.eps_a - old.eps_a.eps).abs() < tol, "{s0:?} {old:?}");
+    assert!(s0.eps_a > 0.1 && s0.eps_a < 0.99, "{s0:?}");
+    // determinism
+    assert_eq!(t.backward_stats(&d, &pnb, &base, seed).eps_a, s0.eps_a);
+    let none = t.backward_stats(&d, &[], &base, seed);
+    assert_eq!(none.eps_a, 1.0);
+    let main_only = t.backward_stats(
+        &d,
+        &pnb,
+        &PnbProtocol {
+            feed_forward: FeedForwardGuess::MainOnly,
+            ..base
+        },
+        seed,
+    );
+    assert!(
+        main_only.eps_a < s0.eps_a - 4.0 * s0.sigma_a,
+        "{main_only:?} {s0:?}"
+    );
+    let indep = t.backward_stats(
+        &d,
+        &pnb,
+        &PnbProtocol {
+            partner: PartnerPnb::Independent,
+            ..base
+        },
+        seed,
+    );
+    assert!(
+        indep.eps_a < s0.eps_a - 4.0 * s0.sigma_a,
+        "{indep:?} {s0:?}"
+    );
+    // a random constant per key has the same (key bit, guess) distribution
+    // as random fill; PNB := 0 has the same error mask but a different value
+    // distribution (the guess is always 0), which carries can feel: it is
+    // only required to be close (measured 0.916 vs 0.932 here)
+    let sc = t.backward_stats(
+        &d,
+        &pnb,
+        &PnbProtocol {
+            fill: PnbFill::ConstPerKey,
+            ..base
+        },
+        seed,
+    );
+    let tol = 4.0 * (sc.sigma_a.powi(2) + s0.sigma_a.powi(2)).sqrt();
+    assert!((sc.eps_a - s0.eps_a).abs() < tol, "{sc:?} {s0:?}");
+    let sz = t.backward_stats(
+        &d,
+        &pnb,
+        &PnbProtocol {
+            fill: PnbFill::Zero,
+            ..base
+        },
+        seed,
+    );
+    assert!((sz.eps_a - s0.eps_a).abs() < 0.05, "{sz:?} {s0:?}");
+    // neutrality on the full difference is a refinement of the OD-bit one
+    let g_full = t.neutrality_measures_with(
+        &d,
+        1 << 13,
+        5,
+        NeutralityOutput::FullDifference,
+        IvMode::Random,
+    );
+    for (a, b) in g_full.iter().zip(&g) {
+        assert!(a <= b, "{a} {b}");
+    }
+    // fixed IV: all draws of a run use one counter/nonce
+    let fixed = t.backward_stats(
+        &d,
+        &pnb,
+        &PnbProtocol {
+            iv: IvMode::Fixed,
+            ..base
+        },
+        seed,
+    );
+    assert!(fixed.eps_a.is_finite());
 }
