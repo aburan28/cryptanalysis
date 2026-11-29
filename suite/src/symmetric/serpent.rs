@@ -674,7 +674,12 @@ ffeeddccbbaa99887766554433221100  145f0b8b663176b95dcab7e9dcd5cc24  1032547698ba
     #[test]
     fn reference_matches_published_vectors() {
         for (k, pt, ct) in published() {
-            assert_eq!(ref_encrypt(&k, &pt), ct, "reference, key {}", hex::encode(&k));
+            assert_eq!(
+                ref_encrypt(&k, &pt),
+                ct,
+                "reference, key {}",
+                hex::encode(&k)
+            );
         }
     }
 
