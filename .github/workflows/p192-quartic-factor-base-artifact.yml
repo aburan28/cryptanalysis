@@ -43,7 +43,7 @@ jobs:
               '4d75757819552eae93fd1e0f3139da767d24913dc709f57a11424412e340eea1' \
               'toy_quartic_factor_base_graph.py' | sha256sum -c -
             printf '%s  %s\n' \
-              '8c1dc0f07a48a20bec9443bff8823df490c77f4006c608e053c7a61b3' \
+              '8c1dc0f07a48a20bec9443bff8823df490c77f4006c608e053c7a61b3fd1acfa' \
               'results.jsonl' | sha256sum -c -
           )
       - name: Store source and replay in GitHub Actions
