@@ -120,9 +120,18 @@ pub struct BestTrail {
 /// What a search established: a proven lower bound and, if found, a trail.
 #[derive(Clone, Debug)]
 pub struct TrailOutcome {
-    /// No characteristic of scaled weight below this exists (model and
-    /// scaling as in [`BestTrail`]).
+    /// Proven for the ROUNDED problem only: no characteristic whose summed
+    /// per-S-box scaled (rounded) weights are below this exists. When
+    /// `!exact` this is NOT a lower bound on `scaled_weight / scale` of the
+    /// real problem (round-to-nearest can push it above the true optimum);
+    /// use [`TrailOutcome::lower_bound_real`] for a sound real bound.
     pub lower_bound_scaled: u32,
+    /// True when every S-box weight is a multiple of `1/scale`.
+    pub exact: bool,
+    /// Largest rounding error `|w_q/scale - w|` of any S-box weight.
+    pub max_rounding_error: f64,
+    /// Number of S-box instances in the trail model (all stages).
+    pub n_sbox_instances: usize,
     /// Best trail found (optimal iff `finished`).
     pub best: Option<BestTrail>,
     /// True when the search ended with a proof of optimality.
@@ -131,6 +140,22 @@ pub struct TrailOutcome {
     pub scale: u32,
     /// Encoding and effort counters.
     pub stats: WeightedStats,
+}
+
+impl TrailOutcome {
+    /// Sound lower bound on the real trail weight (`-log2` probability or
+    /// `-log2 |correlation|`) of every characteristic of the model. Exact
+    /// encodings: `lower_bound_scaled / scale`. Otherwise each of the
+    /// `n_sbox_instances` transitions contributes a rounding error of at most
+    /// `max_rounding_error`, so that total is subtracted (clamped at 0).
+    pub fn lower_bound_real(&self) -> f64 {
+        let q = f64::from(self.lower_bound_scaled) / f64::from(self.scale.max(1));
+        if self.exact {
+            q
+        } else {
+            (q - self.n_sbox_instances as f64 * self.max_rounding_error).max(0.0)
+        }
+    }
 }
 
 struct Enc {
@@ -441,12 +466,14 @@ pub fn search_best_trail(
         ..Default::default()
     };
     // Lower bound from the active-S-box count.
+    // Smallest scaled weight of a feasible active transition; may be 0 when
+    // a weight rounds to 0 (such transitions are not in `classes`).
     let min_class = enc
         .sboxes
         .iter()
-        .filter_map(|s| s.min_class())
+        .filter_map(|s| s.min_active_weight())
         .min()
-        .unwrap_or(1);
+        .unwrap_or(0);
     let mut lb = match min_active_sboxes(model, &SearchOptions::default()) {
         Ok(a) => a.min_active.saturating_mul(min_class),
         Err(_) => 0,
@@ -465,8 +492,14 @@ pub fn search_best_trail(
         stats.max_counter_bound = stats.max_counter_bound.max(k);
         let Some(mut run) = build_solver(&enc, k) else {
             // Trivially unsatisfiable at this bound.
-            lb = k + 1;
-            k += step;
+            lb = k.saturating_add(1);
+            match k.checked_add(step) {
+                Some(nk) => k = nk,
+                None => {
+                    finished = false;
+                    break 'outer;
+                }
+            }
             step = step.saturating_mul(2);
             continue;
         };
@@ -476,8 +509,14 @@ pub fn search_best_trail(
                 break 'outer;
             }
             SolveResult::Unsat => {
-                lb = k + 1;
-                k += step;
+                lb = k.saturating_add(1);
+                match k.checked_add(step) {
+                    Some(nk) => k = nk,
+                    None => {
+                        finished = false;
+                        break 'outer;
+                    }
+                }
                 step = step.saturating_mul(2);
             }
             SolveResult::Sat => {
@@ -531,6 +570,9 @@ pub fn search_best_trail(
     });
     Ok(TrailOutcome {
         lower_bound_scaled: lb,
+        exact,
+        max_rounding_error: max_err,
+        n_sbox_instances: model.stages.iter().map(|st| st.count).sum(),
         best,
         finished,
         scale,

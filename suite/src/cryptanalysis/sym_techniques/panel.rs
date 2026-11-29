@@ -532,10 +532,19 @@ impl Technique for BestTrailProbabilityTechnique {
                             break;
                         }
                         Ok(o) if o.finished => {
+                            let lower_bound = o.lower_bound_real();
                             let b = o.best.expect("finished search has a trail");
+                            // Optimal only for exact encodings. Otherwise the
+                            // weight is the re-scored optimum of the ROUNDED
+                            // problem: a valid trail (upper bound), unproven
+                            // optimal.
+                            let exact = b.exact_scaling;
                             rows.push(json!({
                                 "rounds": rounds,
                                 "weight": b.trail.weight,
+                                "optimal": exact && o.finished,
+                                "weight_is_upper_bound": !exact,
+                                "weight_lower_bound": lower_bound,
                                 "scaled_weight": b.scaled_weight,
                                 "scale": b.scale,
                                 "exact_scaling": b.exact_scaling,
@@ -547,8 +556,9 @@ impl Technique for BestTrailProbabilityTechnique {
                             status = "budget_exhausted";
                             rows.push(json!({
                                 "rounds": rounds,
-                                "weight_lower_bound": f64::from(o.lower_bound_scaled)
-                                    / f64::from(o.scale),
+                                "weight_lower_bound": o.lower_bound_real(),
+                                "optimal": false,
+                                "exact_scaling": o.exact,
                                 "best_found_weight": o.best.as_ref().map(|b| b.trail.weight),
                                 "conflicts": o.stats.conflicts,
                             }));
