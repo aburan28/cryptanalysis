@@ -51,9 +51,18 @@ def bonferroni_findings(pkg, alpha=1e-3):
             for feat, cell in zip(header[2:], cells[2:]):
                 if 'unexpected' in cell or ('p=' in cell and cell.split('p=')[1].split()[0].strip('*') not in ('n/a',)
                                             and float(cell.split('p=')[1].split()[0].strip('*')) < level):
-                    rows.append((trans, short(src), feat.strip(), cell.replace('**', '')))
+                    rows.append((trans, short(src), feat.strip(), cell.replace('**', ''), known_structure(trans, src, feat.strip())))
         yield trans, tests, level, rows
         rows = []
+
+
+def known_structure(trans, src, feat):
+    """Explain flags that are documented behaviour rather than findings; None for a real finding."""
+    if trans == 'scalar_v1' and src.endswith(' X25519') and feat in ('msb5', 'deficit', 'lsb3', 'clamped'):
+        return 'stored clamped X25519 scalar (RFC 7748 clamp applied at generation)'
+    if trans == 'nonce_v1' and ' gpg ' in src:
+        return 'OpenPGP signature: hashes message plus metadata, so no nonce is recovered (values are null)'
+    return None
 
 
 def main():
@@ -101,10 +110,17 @@ def main():
         for gid, members in sorted(s['groups'][t].items(), key=lambda kv: -len(kv[1])):
             out.append('- **{}** ({}): {}'.format(gid, len(members), '; '.join(short(m) for m in sorted(members))))
     # uniform-model findings
-    out.append('\n### Uniform-model findings at the Bonferroni level (library sources)\n')
+    out.append('\n### Uniform-model flags at the Bonferroni level (library sources)\n')
     for trans, tests, level, rows in bonferroni_findings(a.pkg):
-        out.append('- `{}`: {} tests, level {:.1e}: {}'.format(trans, tests, level,
-                   'none' if not rows else '; '.join('{} {} ({})'.format(r[1], r[2], r[3]) for r in rows)))
+        real = [r for r in rows if r[4] is None]
+        known = {}
+        for r in rows:
+            if r[4] is not None:
+                known.setdefault(r[4], set()).add(r[1].rsplit(' ', 1)[0].replace(' run1', '').replace(' run2', ''))
+        out.append('- `{}`: {} tests, level {:.1e}. Findings: {}.'.format(
+            trans, tests, level, 'none' if not real else '; '.join('{} {} ({})'.format(r[1], r[2], r[3]) for r in real)))
+        for why, srcs in known.items():
+            out.append('  - known structure, {}: {}'.format(why, ', '.join(sorted(srcs))))
     # attribution
     out.append('\n### Attribution (tables from replicate 1, keys/signatures of replicate 2)\n')
     out.append('| transformation | table | n=1 top-1/2/3 | n=10 | n=100 | groups |')
