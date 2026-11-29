@@ -107,11 +107,12 @@ All 40 run1/run2 pairs fall in the same group on every transformation.
 
 ## Not measured
 
-- **gnupg 2.1.18 / libgcrypt 1.7.6 (Debian 9).** See Errors. A run with 5000-key cells was in progress
-  when this report was last revised; its result goes into an addendum.
+- **gnupg 2.1.18 / libgcrypt 1.7.6 (Debian 9).** Measured after this report, with 5000-key cells and gpg 2.1
+  on the real clock (#2167; the advancing faked clock from #2153 made signing fail). Results are in the
+  [breadth addendum](../breadth-runpod-20261129/REPORT.md#addendum-230-sources-gnupg-21-and-old-python-pins):
+  no finding, and it groups with gnupg 2.2/2.4.
 - **BoringSSL.** No distro package; it needs a source build (cmake + Go) and a driver.
-- **pylibs-old** (python-ecdsa 0.13.3 and friends on Python 3.8). Still generating at about 3.7 h per
-  10^5-key cell (pure Python); it is added when it finishes.
+- **pylibs-old** (python-ecdsa 0.13.3 and friends on Python 3.8): also measured since; same addendum.
 
 ## Errors
 
