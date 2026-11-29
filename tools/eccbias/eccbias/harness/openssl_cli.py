@@ -65,11 +65,22 @@ class OpenSSLGenpkey(Generator):
                     self._sign(key, key_path, msg_paths)
                 yield key
 
+    def major(self):
+        try:
+            return int(self.version().split('.')[0])
+        except ValueError:
+            return 0
+
     def _sign(self, key, key_path, msg_paths):
         import hashlib
         for msg_id, _ in SIGN_PLAN:
-            sig = subprocess.run([self.binary, 'pkeyutl', '-sign', '-inkey', key_path, '-rawin', '-digest', 'sha256',
-                                  '-in', msg_paths[msg_id]], check=True, capture_output=True).stdout
+            if self.major() >= 3:
+                cmd = [self.binary, 'pkeyutl', '-sign', '-inkey', key_path, '-rawin', '-digest', 'sha256',
+                       '-in', msg_paths[msg_id]]
+            else:
+                # OpenSSL 1.x: `pkeyutl -rawin` is EdDSA-only; `dgst -sign` hashes and calls ECDSA_do_sign
+                cmd = [self.binary, 'dgst', '-sha256', '-sign', key_path, msg_paths[msg_id]]
+            sig = subprocess.run(cmd, check=True, capture_output=True).stdout
             key.add_signature(sig, hashlib.sha256(MESSAGES[msg_id]).digest(), 'sha256', msg_id=msg_id)
 
 

@@ -102,3 +102,15 @@ It needs no cluster, no credentials and no target: public factored moduli
 carry their own answer. It fills the one tool the hygiene-audit offer lists
 as missing. And the baseline it must beat is in this repository, so the
 success criterion applies cleanly.
+
+## Deviations and amendments (2026-11-29, after the first local test)
+
+Local development check, not a benchmark record, [pcc:unverified]. Disclosed in `coprsa/RESULTS.md` ("Defects in the preregistered card") and `coprsa/VERIFY.md` (N1, N2, N3, N6); red-team finding numbers in `RED_TEAM.md`. **None of these changes a preregistered threshold retroactively; they are amendments for the next frozen manifest.** The text above is left as written.
+
+- **k panel re-centred.** RSA-155 has a 256-bit p and the Coppersmith bound is N^(1/4), about 128 known bits, so "k in {272..248}" is undefined above 256. The run kept the card's offsets and re-centred them on 128 known bits (k = 144..120, negative control k = 112).
+- **The literal k = 240 negative control is not a must-fail control.** It leaves 16 unknown bits, which is trivially recoverable (exhaustive search over 2^16, 0.045 s in the verifier's check; `lll_compress` recovered p 3/3).
+- **"8 seeds of which bits are revealed per k"** is empty for a high-bits-known attack. It became 8 repeated timings of the one public instance (RSA-155) plus 8 distinct seeded synthetic N per cell.
+- **Positive control and edge scan added post hoc.** The card's premise that `lll_reduce_hp` works on the 512-bit, dim <= 12 lattice is false, so the positive control became `lll_compress` inside its reach, plus a post-hoc small-modulus addendum (`seeds_addendum.json`); the edge scan is also not preregistered.
+- **H2 threshold amended.** "Within 4 bits of N^(1/4) at m = 5" is unreachable by the t = m determinant bound (115.7 unknown bits against 127.9 asymptotic). Amend to "within 4 bits of the finite (m, t) bound".
+- **Negative control placement (red-team finding 9).** The negative control should sit at the finite bound + 4 bits per m, not at k = 112 (28 bits past the bound at m = 5); add a per-cell garbage-`p_high` arm.
+- **H1 reading (red-team findings 2, 3).** H1 is classified as a capability added (see `README.md` "First local tests"), not as "supported"; the card's dim 40-200 setting was not measured (dim 9 and 11 only).

@@ -16,11 +16,10 @@ of the same implementation, which shows the noise floor.
 import json
 import math
 
-import numpy as np
-
 
 def _chi2_p(table):
     """p-value of a chi-square independence test on a 2 x k table (k >= 2 with positive totals)."""
+    import numpy as np  # analysis extra
     try:
         from scipy.stats import chi2_contingency
     except ImportError:
@@ -111,6 +110,7 @@ def expected_aa_distance(a, b, metric='marginal'):
 
 
 def distance_matrix(dists, metric='marginal', norm=1):
+    import numpy as np  # analysis extra
     n = len(dists)
     m = np.zeros((n, n))
     for i in range(n):
@@ -125,6 +125,7 @@ def cluster(labels, dists, threshold=1.0, metric='marginal', norm=1, out_path=No
 
     Returns (groups dict {str(id): [labels]}, linkage matrix, distance matrix).
     """
+    import numpy as np  # analysis extra
     from scipy.cluster import hierarchy
     from scipy.spatial.distance import squareform
     if len(dists) < 2:
@@ -164,6 +165,7 @@ def draw_dendrogram(linkage, labels, threshold, out_path, title=None):
 
 def marginal_plot(dists, labels, feature_index, out_path, title=None):
     """Bar chart of one feature's marginal across sources (one row per source)."""
+    import numpy as np  # analysis extra
     import matplotlib
     matplotlib.use('Agg')
     matplotlib.rcParams['svg.fonttype'] = 'none'
