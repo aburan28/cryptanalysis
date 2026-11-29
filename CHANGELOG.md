@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.25](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.24...cryptanalysis-v0.1.25) (2026-11-29)
+
+
+### Features
+
+* extract exact bitangent recovery ([4b2acf8](https://github.com/isogeny-labs/cryptanalysis/commit/4b2acf8b8bf365b4503551ae687e96bc2bda5445))
+
+
+### Bug Fixes
+
+* report checkpoint refusal cleanly ([115283f](https://github.com/isogeny-labs/cryptanalysis/commit/115283f09919267db90b47b1b5977cfbd15f5b9d))
+
 ## [0.1.24](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.23...cryptanalysis-v0.1.24) (2026-11-29)
 
 
