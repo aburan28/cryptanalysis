@@ -62,8 +62,9 @@
 //! A [`WordSymmetry`] is one word permutation `pi_s` per S-box layer `s`,
 //! lifted to bits by keeping the bit order inside each word. It is accepted
 //! by [`verify_symmetry`] only if, as GF(2) matrices on the full state,
-//! `L_s P_{s-1} = P_s L_s` for every inter-layer map `L_s` (and both layers
-//! use the same S-box, which holds within a [`Stage`] by construction). Then
+//! `L_s P_{s-1} = P_s L_s` for every inter-layer map `L_s` (and the
+//! S-boxes within each layer are equal, which holds within a [`Stage`] by
+//! construction; different layers may use different S-boxes). Then
 //! `(x_s, y_s) -> (P_s x_s, P_s y_s)` maps trails to trails bijectively and
 //! preserves every S-box transition, hence the weight, and maps the pattern
 //! `p_s` to `pi_s(p_s)`. Two patterns in one orbit thus have the same set of
@@ -115,10 +116,11 @@
 //!   (20 and 24), so two full UNSAT levels precede the SAT level.
 //! * Every AES trail returned is re-checked by an evaluator written from
 //!   FIPS 197 in the test file (own S-box construction from inversion and
-//!   the affine map, own DDT, own ShiftRows and MixColumns), and so are its
-//!   16 symmetry images.
+//!   the affine map, own DDT, own ShiftRows and MixColumns). The 16
+//!   symmetry images are checked for the 3-round trail only.
 //! * The pattern list equals an enumeration written directly from the
-//!   branch rule, for 1 to 4 rounds.
+//!   branch rule, for 1 to 3 rounds in the non-ignored test; round 4 is
+//!   only in the `#[ignore]`d report.
 //!
 //! AES-128, 4 rounds, differential (test
 //! `aes_four_round_pattern_split_report`, `#[ignore]`d, one thread, release
@@ -160,9 +162,10 @@
 //!
 //!   Why this pattern reaches the bound (argument, not a test): every
 //!   non-zero row of the AES DDT has exactly one entry 4 (asserted in the
-//!   tests), and so does every non-zero column, because the S-box is an
-//!   affine map after inversion and inversion is an involution, so its DDT
-//!   is symmetric. Fix the non-zero value `v` of the single active byte
+//!   tests), and so does every non-zero column. The AES S-box DDT is not
+//!   symmetric; the DDT of the inversion alone is (inversion is an
+//!   involution), and the affine map only relabels the output differences,
+//!   i.e. permutes the columns, so one 4 per column remains. Fix the non-zero value `v` of the single active byte
 //!   after the first MixColumns (255 choices): the 4 first-round outputs are
 //!   `MC^-1` of it and each takes the unique input with entry 4; each later
 //!   S-box input is fixed by the linear layer, and each takes its unique
@@ -178,8 +181,10 @@
 //!   classes not queried. The 14 SAT classes are exactly the 14 classes
 //!   with 5 interior S-boxes: `4,1,4,16` (1), `16,4,1,4` (1), `8,2,3,12`
 //!   (6), `12,3,2,8` (6). The census is incomplete and nothing is claimed
-//!   about the unqueried classes; a full census at this rate would take
-//!   about 59 hours on one core.
+//!   about the unqueried classes. A full census would take roughly 59 hours
+//!   on one core if the 559-class rate held, but the classes are sorted
+//!   easiest first, so that is extrapolated from the easiest classes and is
+//!   a rough lower estimate.
 //!
 //! The 4-round figure is the optimum of the trail (characteristic) weight
 //! only; it says nothing about differentials or about fixed-key behaviour.
@@ -887,10 +892,15 @@ pub struct SplitOutcome {
     pub lower_bound_scaled: u32,
     /// Best trail found, its scaled weight and its pattern.
     pub best: Option<(ConcreteTrail, u32, Pattern)>,
-    /// True iff `best` has scaled weight `lower_bound_scaled`.
+    /// True iff `best` has scaled weight `lower_bound_scaled`. This holds
+    /// when a staircase level answered SAT, and also when the staircase
+    /// stopped (Unknown answers, `max_level`) and the fallback upper-bound
+    /// pass found a trail whose weight reaches the proven lower bound; the
+    /// bound does not depend on any SAT answer, so both cases certify the
+    /// optimum. If the fallback ends above the bound, `optimal` is false.
     pub optimal: bool,
     /// Patterns left Unknown at the level where the staircase stopped (empty
-    /// when `optimal`), with their number of active S-boxes.
+    /// when `optimal`, also when the fallback reached the bound), with their number of active S-boxes.
     pub open: Vec<(Pattern, u32)>,
     /// Minimum number of active S-boxes of the word model.
     pub min_active: u32,
@@ -967,7 +977,7 @@ pub fn pattern_split_search(
     // (max_active, raw count, classes with base and active count)
     let mut listed: Option<(u32, usize, Vec<(Pattern, u32, u32)>)> = None;
     let mut level = min_active.saturating_mul(cmin);
-    let optimal = loop {
+    let mut optimal = loop {
         if budget.max_level.is_some_and(|m| level > m) {
             break false;
         }
@@ -1080,6 +1090,15 @@ pub fn pattern_split_search(
             if best.is_some() {
                 break;
             }
+        }
+        // `level` is a proven lower bound: it is only ever raised after every
+        // class of the level answered UNSAT (and starts at the word-level
+        // minimum), whatever the Unknown answers of the level it stopped at.
+        // A trail of exactly that weight is therefore optimal, and the
+        // patterns left Unknown cannot beat it.
+        if best.as_ref().is_some_and(|b| b.1 == level) {
+            optimal = true;
+            open.clear();
         }
     }
     Ok(SplitOutcome {

@@ -156,6 +156,11 @@ fn evaluator_rejects_wrong_trails() {
         assert!(row.iter().all(|&n| n == 0 || n == 2 || n == 4));
         assert_eq!(row.iter().filter(|&&n| n == 4).count(), 1);
     }
+    // One 4 per non-zero column as well, although the DDT is not symmetric.
+    for col in 1..256 {
+        assert_eq!(ddt.iter().filter(|row| row[col] == 4).count(), 1);
+    }
+    assert!((0..256).any(|a| (0..256).any(|b| ddt[a][b] != ddt[b][a])));
 }
 
 // ── Symmetries ──────────────────────────────────────────────────────────
@@ -445,6 +450,49 @@ fn unknown_answers_never_give_optimality() {
     assert!(!o.open.is_empty());
     assert!(o.best.is_none());
     assert_eq!(o.lower_bound_scaled, o.levels.last().unwrap().bound);
+}
+
+/// SR(5,2,2,4) differential has optimum 22 above the word-level bound 20, so
+/// the staircase proves levels 20 and 21 UNSAT. With `max_level = 21` it
+/// stops there with the proven bound 22 and no SAT answer from the staircase;
+/// the trail comes from the fallback upper-bound pass. Reaching the proven
+/// bound there is an optimality certificate.
+#[test]
+fn fallback_reaching_the_proven_bound_is_optimal() {
+    let m =
+        TrailModel::from_primitive(&aes128::small_scale(5), 5, Direction::Differential).unwrap();
+    let g = grid_symmetries(&m, 2, 2);
+    let run = |max_level| {
+        pattern_split_search(
+            &m,
+            &g,
+            &SplitBudget {
+                max_level: Some(max_level),
+                ..Default::default()
+            },
+        )
+        .unwrap()
+    };
+    let o = run(21);
+    report("SR(5,2,2,4) differential, max_level 21 (fallback)", &o);
+    // The staircase ran, answered only UNSAT, and was stopped by max_level.
+    assert_eq!(o.levels.len(), 2);
+    assert!(o
+        .levels
+        .iter()
+        .all(|l| l.sat == 0 && l.unknown == 0 && l.unsat > 0));
+    assert_eq!(o.lower_bound_scaled, 22);
+    // So `best` is from the fallback, at exactly the proven bound.
+    let (_, w, _) = o.best.as_ref().unwrap();
+    assert_eq!(*w, 22);
+    assert!(o.optimal);
+    assert!(o.open.is_empty());
+    // One level earlier the bound 21 is not reached by any trail: not optimal,
+    // and the fallback trail (if any) is above the bound.
+    let o = run(20);
+    assert_eq!(o.lower_bound_scaled, 21);
+    assert!(o.best.as_ref().is_none_or(|b| b.1 > 21));
+    assert!(!o.optimal);
 }
 
 // ── AES-128, 4 rounds ───────────────────────────────────────────────────
