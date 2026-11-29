@@ -6,8 +6,10 @@ use super::*;
 use crate::cryptanalysis::aes::reduced::SBOX;
 use crate::cryptanalysis::aes::small_scale::{gf16_mul, SBOX4};
 use crate::cryptanalysis::sbox::Sbox;
+use crate::cryptanalysis::sym_ir::gf2::Gf2Matrix;
 use crate::cryptanalysis::sym_ir::primitives::{aes128, present80, toyspn};
 use crate::cryptanalysis::sym_techniques::trails::sbox_cnf::SboxCnf;
+use crate::cryptanalysis::sym_techniques::trails::Stage;
 use crate::cryptanalysis::sym_techniques::trails::{best_concrete_trail, Direction};
 
 fn aes_sbox() -> Sbox {
@@ -361,4 +363,146 @@ fn panel_technique_runs_on_aes_and_present() {
         );
         assert_eq!(r.outcome["status"], "ok");
     }
+}
+
+fn splitmix(state: &mut u64) -> u64 {
+    *state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    let mut z = *state;
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
+}
+
+/// Random invertible 16x16 matrix over GF(2) from a fixed seed.
+fn random_invertible16(seed: u64) -> Gf2Matrix {
+    let mut st = seed;
+    loop {
+        let mut m = Gf2Matrix::zero(16, 16);
+        for i in 0..16 {
+            let r = splitmix(&mut st);
+            for j in 0..16 {
+                m.set(i, j, r >> j & 1 == 1);
+            }
+        }
+        if m.rank() == 16 {
+            return m;
+        }
+    }
+}
+
+/// Toy 16-bit SPN: two AES S-boxes per layer, `rounds` layers, random linear
+/// layer between layers. Returns the model.
+fn toy_aes_spn(seed: u64, rounds: usize, dir: Direction) -> TrailModel {
+    let stage = |lin: Option<Gf2Matrix>| Stage {
+        sbox: aes_sbox(),
+        width: 8,
+        count: 2,
+        lin,
+    };
+    let mut stages = vec![stage(None)];
+    for r in 1..rounds {
+        stages.push(stage(Some(random_invertible16(seed + r as u64))));
+    }
+    TrailModel {
+        name: "toy-2xAES".into(),
+        direction: dir,
+        state_bits: 16,
+        stages,
+    }
+}
+
+/// True optimum of the real-weight problem by dynamic programming over the
+/// 2^16 states of every layer (non-zero first-layer input).
+fn toy_true_optimum(model: &TrailModel) -> f64 {
+    let sc = SboxCnf::build(&aes_sbox(), model.direction, None).unwrap();
+    // feasible (b, w) per input a.
+    let tr: Vec<Vec<(usize, f64)>> = (0..256u32)
+        .map(|a| {
+            (0..256u32)
+                .filter_map(|b| {
+                    let w = sc.real_weight(a, b);
+                    w.is_finite().then_some((b as usize, w))
+                })
+                .collect()
+        })
+        .collect();
+    let n = model.stages.len();
+    // f[x] = min weight of layers s.. given the layer-s input x.
+    let mut f = vec![0.0f64; 1 << 16];
+    for s in (0..n).rev() {
+        // Linear map L_{s+1} applied to the layer-s output.
+        let apply: Vec<u16> = match model.stages.get(s + 1).and_then(|t| t.lin.as_ref()) {
+            Some(l) => {
+                let img = |y: u16| -> u16 {
+                    (0..16)
+                        .filter(|&i| {
+                            (0..16).filter(|&j| l.get(i, j) && y >> j & 1 == 1).count() % 2 == 1
+                        })
+                        .fold(0u16, |acc, i| acc | 1 << i)
+                };
+                let lo: Vec<u16> = (0..256u16).map(img).collect();
+                let hi: Vec<u16> = (0..256u16).map(|v| img(v << 8)).collect();
+                (0..1usize << 16)
+                    .map(|y| lo[y & 255] ^ hi[y >> 8])
+                    .collect()
+            }
+            None => vec![0; 1 << 16],
+        };
+        let last = s + 1 == n;
+        let mut g = vec![f64::INFINITY; 1 << 16];
+        for x in 0..1usize << 16 {
+            let (a1, a2) = (x & 255, x >> 8);
+            let mut best = f64::INFINITY;
+            for &(b1, w1) in &tr[a1] {
+                for &(b2, w2) in &tr[a2] {
+                    let tail = if last {
+                        0.0
+                    } else {
+                        f[apply[b1 | b2 << 8] as usize]
+                    };
+                    best = best.min(w1 + w2 + tail);
+                }
+            }
+            g[x] = best;
+        }
+        f = g;
+    }
+    (1..1usize << 16)
+        .map(|x| f[x])
+        .fold(f64::INFINITY, f64::min)
+}
+
+#[test]
+fn rounded_linear_lower_bound_is_sound_on_toy_spn() {
+    // Two AES S-boxes, 3 rounds, linear: weights are rounded at scale 8.
+    // Seed 1 reproduces the review counterexample: lb_scaled 74 / 8 = 9.25 is
+    // above the true optimum 9.1926, so the naive bound is unsound.
+    let seed: u64 = 1;
+    let model = toy_aes_spn(seed, 3, Direction::Linear);
+    let o = search_best_trail(
+        &model,
+        &TrailBudget {
+            max_conflicts: 5_000_000,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    assert!(o.finished);
+    assert!(!o.exact);
+    let b = o.best.as_ref().unwrap();
+    let naive = f64::from(o.lower_bound_scaled) / f64::from(o.scale);
+    let sound = o.lower_bound_real();
+    let truth = toy_true_optimum(&model);
+    eprintln!(
+        "toy SPN seed {seed}: scale {} lb_scaled {} naive {naive} sound {sound} \
+         rescored best {} true optimum {truth} n_sbox {} max_err {}",
+        o.scale, o.lower_bound_scaled, b.trail.weight, o.n_sbox_instances, o.max_rounding_error
+    );
+    assert_eq!(o.n_sbox_instances, 6);
+    // The unsound naive bound really exceeds the optimum on this instance.
+    assert!(naive > truth + 1e-9);
+    assert!(sound <= b.trail.weight + 1e-9);
+    assert!(sound <= truth + 1e-9);
+    // The re-scored rounded optimum is a valid trail, so never below truth.
+    assert!(b.trail.weight >= truth - 1e-9);
 }
