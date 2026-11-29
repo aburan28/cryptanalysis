@@ -148,7 +148,10 @@ def main():
     )
     parser.add_argument("--out", type=Path)
     arguments = parser.parse_args()
-    result = recover_p224_bitangents() if arguments.execute else build_preflight()
+    try:
+        result = recover_p224_bitangents() if arguments.execute else build_preflight()
+    except RuntimeError as error:
+        parser.exit(2, f"{error}\n")
     encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if arguments.out:
         arguments.out.parent.mkdir(parents=True, exist_ok=True)
