@@ -114,3 +114,50 @@ anchor `(0,18)` assigned log 1, target `(102,29)` has recovered log
 The independently computed residual graph rank equals modular
 elimination at every base size. These are F103 results; the P-192
 panel above remains at zero closed rank. [pcc:unverified]
+
+## Structured horizontal residual completion (P-192 pilot)
+
+The [frozen protocol](PROTOCOL.md) extends each distinct off-base residual
+of the original 10,000-pair secant panel by the horizontal quartic line
+through it. The independent Python producer verifies every secant and
+horizontal projected sum in the elliptic group, eliminates residual
+columns modulo the P-192 subgroup order, and replays every closed-row
+witness against the full rows. Its deterministic source SHA-256 is
+`2069d691d2195d7663eae8add2dbc0bee6741abf50ec5651f1a4efd205451ee4`;
+its deterministic JSON result SHA-256 is
+`3e0743d74ea828699b48ce84a66a1f5b6fe4d4a3ea1fd87d4f8e6f25f76fbbcd`.
+The GitHub Actions upload workflow stores the source, result, and local
+resource receipt; run IDs will be recorded after the workflow passes.
+[pcc:unverified]
+
+| Pilot count | Value |
+|---|---:|
+| Original unique secant rows / private residuals | 3,664 / 7,328 |
+| Horizontal attempts / rational three-point sections | 7,328 / 3,661 |
+| New companion base columns / overlap with original residuals | 7,322 / 0 |
+| Secants with both residuals horizontally completed | 936 |
+| Combined rows / residual-only rank / left nullity | 7,325 / 6,389 / 936 |
+| Recombined nonzero closed rows / closed rank | 936 / 936 |
+| Expanded base / active closed-row support | 12,268 / 5,347 |
+| Active support from original seeds / new companions | 1,603 / 3,744 |
+| Private active columns / closed rows with a private column | 5,094 / 936 |
+| Expanded-base and active-support necessary rank gates | false / false |
+
+The structured second line succeeds in *reusing* residuals and raising
+closed rank from zero to 936. It also adds two distinct off-base
+companions per accepted horizontal section. All 936 closed rows have a
+private active-base column, so they are independent but do not cover
+the 5,347 active columns, much less the 12,268-column expanded base.
+The horizontal projected row is the ordinary elliptic line at fixed
+`y=v^2`; this construction is a measured incidence mechanism, not a
+P-192 logarithm recovery or speedup. [pcc:unverified]
+
+The local producer completed in 2.125 seconds with 30,420 KiB peak RSS
+on this workspace. Those are local resource observations, not a matched
+algorithm benchmark. The deterministic JSON matched a second complete
+replay byte for byte; the wall/RSS receipt is emitted separately.
+The next discriminating construction must reuse the *companions* across
+rows, or close residuals while adding fewer new base columns. Diem's
+[stagewise large-prime tree](https://www.numdam.org/article/JTNB_2012__24_3_639_0.pdf)
+is the published reference for the former direction, with base size
+on the order of `sqrt(p)` for a plane quartic. [pcc:unverified]
