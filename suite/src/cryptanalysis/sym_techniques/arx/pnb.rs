@@ -7,6 +7,16 @@
 //! distinguisher `(ΔX⁰ = Δ, OD)` on the first `r` rounds of an `R`-round
 //! primitive with bias `ε_d`:
 //!
+//! **Naming against the paper.** Our `m` (`|PNB|`, the number of
+//! probabilistic neutral bits, e.g. 147 and 35) is the paper's `n`. The
+//! paper's `m` is the size of the significant subkey, `m = 256 − n` (109 for
+//! ChaCha6 `γ = 0.6`, 221 for ChaCha7 `γ = 0.5`), so our `2^{n−m}` with `n`
+//! the key size is the paper's `2^m`. The paper's `ε*_d`, `ε*_a` and `ε*` are
+//! **medians over keys**; the tables of this crate report the mean over keys
+//! (per-key values are kept in [`BackwardStats`]). Sources and the
+//! figure-by-figure comparison (Wayback Machine copies of the ePrint
+//! version, not the proceedings text): `docs/symmetric-source-check.md`.
+//!
 //! 1. the **neutrality measure** `γ_i = 2·p_i − 1` of key bit `i` is the
 //!    probability `p_i` (over random key, nonce, counter, with the pair
 //!    `X, X ⊕ Δ`) that flipping key bit `i` in the *guessed input state*
@@ -19,16 +29,24 @@
 //!    `½(1 + ε_a)`; the attack bias is `ε* ≈ ε_d · ε_a`
 //!    ([`PnbTarget::backward_bias`]; the product is the paper's
 //!    approximation, the directly measured `ε*` is reported next to it);
-//! 4. the complexity ([`attack_complexity`]) uses the paper's formula
-//!    `N = ( √(α ln 4) + 3 √(1 − ε*²) )² / ε*²` pairs and time
-//!    `2^{n−m} · N + 2^{n−α}`, where `n` is the key size, `m = |PNB|` and
-//!    `2^{-α}` the false-alarm probability; `α` is chosen to minimise the
-//!    time (integer grid). The task statement writes the second term as
-//!    `2^m`; the paper's second term is `2^{m} · 2^{n−m} · 2^{-α} = 2^{n−α}`
-//!    (every surviving candidate costs a `2^m` search of the PNBs), which is
-//!    what is implemented. Time is counted in the paper's unit (one
-//!    candidate-key test of one pair is one unit, regardless of the number
-//!    of rounds inverted).
+//! 4. the complexity ([`attack_complexity`]) uses the paper's Eq. (9),
+//!    `N = ( √(α ln 4) + 3 √(1 − ε*²) )² / ε*²` pairs (the paper writes
+//!    `log 4` and does not state the base; recomputing its printed inputs
+//!    `ε* = 0.00048`, `α = 123` and `ε* = 0.00059`, `α = 11` gives
+//!    `2^139.08` and `2^248.2` with `ln`, `2^139.51` and `2^248.48` with
+//!    `log₂`, so `ln` fits better; that is an inference), and time
+//!    `2^{n−m} · N + 2^{n−α}`, where `n` is the key size, `m = |PNB|` (the
+//!    paper's `n`, see above) and `2^{-α}` the false-alarm probability; `α`
+//!    is chosen to minimise the time (integer grid). The task statement
+//!    writes the second term as `2^m`; the paper's second term is
+//!    `2^{256−α}` (a search of the non-significant bits for each of the
+//!    `2^m · 2^{-α}` surviving significant-subkey candidates), i.e.
+//!    `2^{m} · 2^{n−m} · 2^{-α} = 2^{n−α}` in our naming, which is what is
+//!    implemented. Time is
+//!    counted in one candidate-key test of one pair per unit, regardless of
+//!    the number of rounds inverted. The paper's footnote 4 scales its time
+//!    by about `2(R − r)/R` keystream-block computations and its success
+//!    probability is 1/2; neither factor is applied here.
 //!
 //! ## Measurement protocols (WP9, round 2)
 //!
@@ -45,10 +63,18 @@
 //! fresh uniform PNB guesses, one shared guess for the pair. Measured for
 //! ChaCha6 `γ = 0.6` (`m = 147`) and ChaCha7 `γ = 0.5` (`m = 35`), 2^26
 //! pairs per cell (the test `pnb_variant_table` in `arx/tests.rs`): the
-//! only variant that lands within ±1 bit of the published 2^139 / 2^248 is
-//! [`PnbFill::Zero`] ("fix the PNBs to zero": 2^138.5 / 2^247.3, against
-//! 2^136.2 / 2^246.3 for the default). That is a measured agreement of one
-//! variant, not a statement that it is the procedure of the 2008 paper.
+//! only variant whose time is within about 1 bit of the published
+//! 2^139 / 2^248 is [`PnbFill::Zero`] (2^138.5 / 2^247.3, against
+//! 2^136.2 / 2^246.3 for the default random fill). The paper (Section 3.3)
+//! sets the non-significant key bits "to a fixed value (e.g. all zero)", so
+//! zero-fill is the paper's described method; random fill is not in the
+//! paper. Zero-fill is nevertheless **consistent within about 1 bit, not a
+//! reproduction**: our `ε_a` (0.0214 / 0.0307, mean over keys) is above the
+//! paper's printed `ε*_a` (0.018 / 0.023), and our `ε_d` (0.02748) is above
+//! its `ε*_d = 0.026`, so the printed inputs differ even where the times
+//! are close. The paper takes the median over keys, ours is the mean; this
+//! is a candidate cause, not a tested one. The paper does not say which
+//! fixed value its experiments used.
 //!
 //! `ε_a` is a sampled quantity (standard error `1/√samples`). A threshold
 //! row whose `ε̂_a` is not at least 3 standard errors from zero is noise and
@@ -69,9 +95,15 @@
 //!   [`diff_linear`](super::diff_linear). The input difference must lie in
 //!   the counter/nonce words.
 //! * `r` counts single rounds (one ChaCha round is a column or a diagonal
-//!   round); the distinguisher is observed *before* the feed-forward; the
-//!   attacker obtains the pre-feed-forward state at round `R` as
-//!   `Z − X̃` (word-wise) from the keystream `Z` and the guessed input `X̃`.
+//!   round) and is the length of the **forward** differential. The backward
+//!   pass inverts the remaining `R − r` rounds (`backward(.., num_rounds(),
+//!   r)` in `PnbTarget::backward_pair`): 3 for ChaCha6 and 4 for ChaCha7
+//!   with `r = 3`, which is what the paper does ("three rounds backward from
+//!   a 6-round keystream block", "four rounds backward from a 7-round
+//!   keystream block"). The distinguisher is observed *before* the
+//!   feed-forward; the attacker obtains the pre-feed-forward state at round
+//!   `R` as `Z − X̃` (word-wise) from the keystream `Z` and the guessed input
+//!   `X̃`.
 //! * Time is not the wall-clock time of this crate: it is the formula above.
 
 use crate::cryptanalysis::sym_ir::gf2::{get_bits, words_for};
@@ -111,7 +143,7 @@ pub struct Distinguisher {
 pub struct PnbRow {
     /// Threshold `γ`.
     pub gamma: f64,
-    /// Number of PNBs `m`.
+    /// Number of PNBs `m` (the paper's `n`; the paper's `m` is `256 − n`).
     pub m: usize,
     /// Backward-agreement and direct estimates.
     pub backward: BackwardEstimate,
@@ -164,7 +196,10 @@ pub struct BackwardEstimate {
 pub enum PnbFill {
     /// A fresh uniform value per draw.
     Random,
-    /// Every PNB guessed 0 (the "fix to zero" reading).
+    /// Every PNB guessed 0: the paper's "fixed value (e.g. all zero)"
+    /// (Section 3.3). Our `ε_a` under this fill is above the paper's printed
+    /// `ε*_a`, so it is consistent within about 1 bit in time, not a
+    /// reproduction.
     Zero,
     /// One uniform value per key, reused for all of that key's draws.
     ConstPerKey,
@@ -250,7 +285,7 @@ impl PnbProtocol {
 /// the key-to-key spread).
 #[derive(Clone, Copy, Debug)]
 pub struct BackwardStats {
-    /// `|PNB|`.
+    /// `|PNB|` (the paper's `n`).
     pub m: usize,
     /// Keys.
     pub keys: u64,
@@ -327,7 +362,7 @@ impl BackwardStats {
 pub struct PnbComplexity {
     /// Key bits `n`.
     pub n: usize,
-    /// PNBs `m`.
+    /// PNBs `m` (the paper's `n`; the paper's `m` is `256 − n`).
     pub m: usize,
     /// `ε*` used (absolute value).
     pub eps_star: f64,
@@ -347,7 +382,9 @@ pub struct PnbComplexity {
     pub beats_brute_force: bool,
 }
 
-/// `N = (√(α ln 4) + 3 √(1 − ε²))² / ε²` (FSE 2008, Section 3).
+/// `N = (√(α ln 4) + 3 √(1 − ε²))² / ε²` (FSE 2008, Section 3, Eq. (9),
+/// called with the median bias `ε*` in place of `ε`; the paper does not
+/// state the base of its `log 4`, `ln` reproduces its printed values best).
 pub fn required_pairs(eps_star: f64, alpha: f64) -> f64 {
     let e = eps_star.abs().min(1.0 - 1e-12);
     let a = (alpha * 4f64.ln()).sqrt() + 3.0 * (1.0 - e * e).sqrt();
@@ -359,7 +396,8 @@ fn log2_add(a: f64, b: f64) -> f64 {
     hi + (1.0 + (lo - hi).exp2()).log2()
 }
 
-/// Complexity of a PNB attack on an `n`-bit key with `m` PNBs and attack
+/// Complexity of a PNB attack on an `n`-bit key with `m` PNBs (the paper's
+/// `n`; its `m` is the significant-subkey size `n_key − m`) and attack
 /// bias `eps_star`, minimising over the false-alarm exponent `α` on the
 /// integer grid `1..=n`. Returns `log2_time = ∞` for `eps_star == 0`.
 pub fn attack_complexity(n: usize, m: usize, eps_star: f64) -> PnbComplexity {
@@ -851,7 +889,9 @@ impl<'a> PnbTarget<'a> {
     }
 
     /// Estimate `ε_a` (and the direct `ε*`) for the PNB set `pnb`: all other
-    /// key bits right, PNBs replaced by uniformly random values.
+    /// key bits right, PNBs replaced by uniformly random values (a variant
+    /// that is not in the paper, which fixes the PNBs to one value, e.g. all
+    /// zero; see [`PnbFill::Zero`]).
     pub fn backward_bias(
         &self,
         dist: &Distinguisher,

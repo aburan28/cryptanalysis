@@ -161,3 +161,96 @@ Sources checked: the existing `FACTOR_BASE_ANALYSIS.md` and
 Sections 3.2–3.3 on stagewise large-prime trees and factor-base
 expansion. The repository research-kb MCP and wrapper are unavailable
 in this workspace; no novelty claim is based on their absence.
+
+## Antipodal horizontal-fiber secant pilot (frozen 2026-11-29)
+
+Start from the unchanged 10,000-abscissa / 10,000-pair P-192 secant
+panel and its 7,328 distinct off-base residual quartic points. For each
+residual `R=(x,v)` whose horizontal fiber has two distinct rational
+companions `U=(u,v)` and `V=(w,v)`, try the two nonhorizontal lines
+through `R` and `tau(U)=(u,-v)`, and through `R` and `tau(V)=(w,-v)`.
+Divide the quartic line polynomial by the two chosen linear factors;
+accept only if the remaining quadratic has two distinct rational roots
+with four distinct abscissae. Verify every four-point projected elliptic
+sum, deduplicate rows by sorted elliptic points, and check that
+subtracting the horizontal three-point row gives the ordinary elliptic
+chord identity `A+B-V=O` (or `A+B-U=O`). This forces an original
+residual to recur; whether the two new intersections recur remains the
+question. [pcc:unverified]
+
+Predeclare two residual-elimination matrices: (1) the fixed 4,946-column
+seed base, and (2) the seed base expanded by *all* accepted horizontal
+companions, exactly as in the previous pilot. Each matrix includes the
+original unique secant rows, distinct horizontal rows, and new distinct
+antipodal rows. Eliminate every other elliptic column modulo the P-192
+subgroup order with witness replay. Report row counts, exact residual
+rank/nullity, nonzero closed-row rank, and the necessary gate
+`closed_rank+1 >= base_size` in each matrix. Count overlap of the new
+antipodal intersections with the original residuals, horizontal
+companions and with one another. Report wall time and RSS separately
+from deterministic output. Do not promote the new intersections into
+the base or infer a target solve from forced incidence alone.
+[pcc:unverified]
+
+Budget: at most two antipodal lines per distinct original residual with
+a split horizontal fiber, no adaptive resampling or changed original
+pair schedule, one deterministic run and one byte-for-byte replay.
+The previous original panel (zero fixed-base closure), horizontal pilot
+(936 expanded-base closed rank), and F103 exact solve are controls.
+Store the producer and deterministic JSON in a GitHub Actions artifact
+in both repositories. Sources checked: this directory's
+`FACTOR_BASE_ANALYSIS.md` and `REPORT.md`, the residual-flip screen's
+`REPORT.md` in crypto, and Diem's published
+[plane-curve article](https://www.numdam.org/article/JTNB_2012__24_3_639_0.pdf)
+on large-prime trees. The construction is an elliptic chord identity,
+not a claimed new algorithm. [pcc:unverified]
+
+## Horizontal-fiber-complete factor-base pilot (frozen 2026-11-29)
+
+Question: does choosing a P-192 projected factor base as whole rational
+horizontal fibers provide enough built-in closure and reuse to improve
+on the 4,946-column small-`x` base? This is a bounded incidence test,
+not a target-log attempt. Diem's published stagewise line/tree method
+is the source for charging base growth and checking residual recurrence;
+the prior P-192 horizontal and antipodal results and the F103 solve are
+controls. [pcc:unverified]
+
+Scan `x=0,...,9999` in order. For each `f(x)=x^3-3x+b` that is a
+fourth power, take the existing deterministic fourth root `v` and
+compute the horizontal companions from
+`X^2+xX+(x^2-3)=0`. Keep the first 1,648 rational,
+nondegenerate horizontal triples whose three projected elliptic points
+are all outside previously selected triples. If the scan supplies fewer,
+report the shortfall and use all available triples without changing
+limits. Add all three projected points of each accepted fiber to the
+factor base and its verified three-point row to the relation matrix.
+This charges three columns for every built-in row; no residual is
+promoted later. [pcc:unverified]
+
+For each selected quartic point include both deck signs `(x,v)` and
+`(x,-v)` in the lift list, ordered by fiber selection then abscissa.
+Consider pairs in the existing gap-major order, skipping equal-`x`
+and same-fiber pairs. Stop at exactly 10,000 eligible pair trials.
+For each, intersect the nonhorizontal quartic secant, accept only two
+distinct rational residual intersections and four distinct abscissae,
+verify every quartic point and projected elliptic zero sum, and
+deduplicate sorted projected rows. Do not adapt the base or pair order
+after observing results. [pcc:unverified]
+
+Eliminate all off-base columns from the combined horizontal and secant
+matrix modulo the P-192 subgroup order, replay every dependency on
+full rows, and compute nonzero closed-row rank. Report horizontal-only
+rank, secant-added closed rank, residual rank/nullity, direct closed
+secants, private off-base columns, base size, split and duplicate yields,
+and `closed_rank+1 >= base_size`. Record deterministic output separately
+from wall/RSS. Run a second byte-identical replay. Store source, JSON,
+resource receipt and checksums in paired GitHub Actions artifacts.
+[pcc:unverified]
+
+Sources checked before the protocol: this directory's
+`FACTOR_BASE_ANALYSIS.md` and `REPORT.md`, and Diem,
+[On the discrete logarithm problem for plane curves](https://www.numdam.org/article/JTNB_2012__24_3_639_0.pdf),
+Sections 3.1-3.2 on line relations, staged factor-base expansion and
+large-prime trees. The proposed 4,944-point base, if all 1,648 fibers
+exist, is a bounded structural comparison; it is far below the
+published `sqrt(p)` scale. [pcc:unverified]

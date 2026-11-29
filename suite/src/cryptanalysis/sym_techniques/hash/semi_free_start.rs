@@ -8,10 +8,10 @@
 //! sha512_compress}`; every result is checked by running both messages
 //! through that IR description ([`verify`]).
 //!
-//! The best known step-reduced SHA-256 results (Mendel, Nad and Schlaeffer,
-//! "Improving local collisions: new attacks on reduced SHA-256",
-//! EUROCRYPT 2013) are 31 steps for collisions and 38 for SFS; nothing here
-//! approaches that. The routes are:
+//! The published step-reduced SHA-256 attacks in the literature (for example
+//! Mendel, Nad and Schlaeffer, "Improving local collisions: new attacks on
+//! reduced SHA-256", EUROCRYPT 2013) reach well beyond what is done here; no
+//! figure from them is claimed in this crate. The routes are:
 //!
 //! 1. **Condition propagation and placement**
 //!    ([`sfs_by_local_collision`]). A [`local_collision`](super::local_collision)
@@ -65,7 +65,8 @@
 //!    `{4, 5, 6, 7, 8, 12, 13}` (starts 4 and 5 superposed, no path pinned
 //!    beyond the start-5 register values) was `Unknown` at `n = 14` and
 //!    `n = 21` after 500k conflicts.
-//! 4. **Why 21 is out of reach for one local collision.** A local collision
+//! 4. **Why 21 is out of reach for one local collision with `delta = +-2^j`
+//!    (round 2).** A local collision
 //!    at start `s` has `Delta W_s = delta` and `Delta W_{s+8} = -delta`. The
 //!    second is forced, not just observed: before step `s + 8` only
 //!    `h = e_{s+5}` carries a difference (`delta`), so `Delta e_{s+9} = 0`
@@ -75,15 +76,17 @@
 //!    `-delta + (sigma0(W_5 + delta) - sigma0(W_5))`, so a 21-step collision
 //!    needs a 32-bit `x = W_5` with `sigma0(x + delta) - sigma0(x) = delta`.
 //!    [`sigma0_diff_solutions`] enumerates all `2^32` values of `x`: for
-//!    every `delta = +-2^j`, `j = 0..31` (64 values, a one-off C scan with
-//!    the same function; `delta = +1` is asserted in the tests) there is no
-//!    solution. So, for `delta = +-2^j`, no choice of message words, by
+//!    every `delta = +-2^j`, `j = 0..31` (64 values; `delta = +1` is a
+//!    default test, all 64 are the ignored test
+//!    `sigma0_power_of_two_deltas_have_no_solution`, added in round 3b)
+//!    there is no solution. So, for `delta = +-2^j`, no choice of message words, by
 //!    message modification or by SAT, extends a single local collision of
 //!    this shape beyond 20 steps; the same equation appears at `W_19` for
 //!    start 4. For general (dense) `delta` the equation does have solutions
 //!    (for example `x = 0xdeadbeef`, `delta = 0xc9634ea2`, and `x = 0`,
 //!    `delta = 0x27f42515` from a fixed point of `sigma0`), so dense-`delta`
-//!    local collisions are not ruled out, only impractical. The argument also
+//!    local collisions were not ruled out; round 3b showed them practical (25
+//!    steps, see item 5). The argument also
 //!    covers only paths whose state is fully equal after step `s + 9`; a path
 //!    that collides at 21 steps without colliding at 20 (`Delta e_17` absorbing
 //!    `Delta W_20`) lies outside it. This is a statement about the family
@@ -94,8 +97,80 @@
 //!    steps on its lc9 control within its recorded budget, while the pinned
 //!    register values here do (6 s).
 //!
-//! Longest `n` reached with a checked pair: **20**, by both route 1 and
-//! route 3.
+//! Longest `n` reached with a checked pair in round 2: **20**, by both
+//! route 1 and route 3 (superseded below: 25 in round 3b).
+//!
+//! # Beyond 20 steps (WP9, round 3b) `[pcc:unverified]`
+//!
+//! Longest `n` reached with a checked pair: **25**
+//! ([`dense_lc`](super::dense_lc)). Per direction:
+//!
+//! 5. **Dense-`delta` local collision (solved, 25 steps).** One local
+//!    collision at start 8 with `delta = 0x27f42515`, the unique nonzero
+//!    fixed point of `sigma0` (so `sigma0(0 + delta) - sigma0(0) = delta`;
+//!    434 values of `x` solve that equation for this `delta`, by a 2^32
+//!    scan). Message differences in `W_8 (+delta)`, `W_9 (-delta)` and
+//!    `W_11`; through the schedule only `W_16 (-delta)` differs among
+//!    `W_12..W_24`, and `W_25` is the first expanded word to differ again.
+//!    The register conditions (Sigma/Ch/Maj difference equations) are
+//!    derived in the [`dense_lc`](super::dense_lc) module docs and solved by
+//!    signed-digit masks plus sampling; the only 2^32 work is a 512 MiB
+//!    bitmap of the image of `w -> sigma1(w - delta) - sigma1(w)` and one
+//!    scan for `W_16`. 96 s for seed 1. The pair collides after 25 steps
+//!    and differs after 26, checked through the IR, the crate `u32`
+//!    reference and a standalone SHA-256 whose constants are derived from
+//!    prime roots in the test (checked against `SHA-256("abc")`).
+//! 6. **Later placement / schedule cancellation (solved exactly; this is
+//!    where the single-local-collision family stops).** For a support `S`,
+//!    a word `t >= 16` outside `S` with exactly one input
+//!    (`t-2, t-7, t-15, t-16`) in `S` must differ, because `sigma0` and
+//!    `sigma1` are bijections ([`dense_lc::schedule_reach`](super::dense_lc::schedule_reach)).
+//!    The model of a single local collision: the states are equal before
+//!    step `s` and after step `s + 8`, the message differences are confined
+//!    to `W_s..W_{s+8}`, and `s + 8` is in the support `S` (forced, because
+//!    `Delta E_{s+4} = Delta A_s = delta`). Over all starts 0 to 19 and all
+//!    128 inner subsets
+//!    ([`dense_lc::single_lc_bound`](super::dense_lc::single_lc_bound),
+//!    tested): the bound is **25**, attained e.g. by `{8, 9, 11, 16}` (used)
+//!    and `{6, 7, 8, 9, 14}`. An independent review checked a stronger,
+//!    support-only statement (no test in the crate): the schedule-reach bound
+//!    is 25 for ANY support of span at most 9, at any start 0 to 39 and any
+//!    subset, endpoints not required, so it does not depend on the state
+//!    path. So no single 9-step local collision, for any
+//!    `delta` and any register values, gives an SFS pair on 26 or more
+//!    steps; 25 is reached, so the bound is tight for the family. For the
+//!    round-2 support `{5, 6, 7, 8, 13}` the bound is 24, but its `t = 20`
+//!    condition is the `sigma0` equation, unsolvable for `delta = +-2^j`
+//!    (all 64 values, `sigma0_power_of_two_deltas_have_no_solution`: 64
+//!    exhaustive scans, every count 0, 498 s with two threads).
+//!    Beyond 25 needs two (or more) local collisions, or a state difference
+//!    spanning more than nine steps. A scratch screen
+//!    (Python, not in the crate) over pairs of non-overlapping local
+//!    collisions, with the schedule conditions reduced by linear elimination
+//!    over the `d_t` and `Delta sigma` atoms (rejecting systems that force a
+//!    single `Delta sigma` or `d_t` to zero), leaves candidates such as
+//!    `{4, 6, 7, 12, 13, 21}` (bound 27, five schedule equations, forces
+//!    `delta_2 = -delta_1`, `Delta sigma0(W_4) = delta_1`,
+//!    `Delta sigma0(W_6) = delta_1`, `Delta sigma0(W_7) = -d_6`,
+//!    `Delta sigma1(W_21) = -d_7`) and `{0, 6, 7, 8, 14, 22}` (bound 30, six
+//!    equations). Their second local collision needs all seven inner
+//!    corrections zero and its register conditions fall on steps whose
+//!    message words are already fixed by the first one and by the `sigma0`
+//!    equations, so each extra coincidence costs a 32-bit condition with no
+//!    free word left to absorb it; this was not attempted further. It is a
+//!    method limit of this construction, not a statement about 26-step pairs.
+//! 7. **Path-pinned SAT.** `sat_path_pinned_25` (in `dense_lc`, ignored)
+//!    gives the 25-step path to [`sfs_by_sat_path`]: with the nine chosen
+//!    register values forced it is satisfiable after 212,649 conflicts
+//!    (13.9 s, pair checked three ways); without them `Unknown` after 1M
+//!    conflicts. A 27-step path with support `{4, 12, 13}` (state
+//!    difference spanning ten steps, `Delta A_4 = Delta A_5 = delta`) was
+//!    derived and attempted by hand and by SAT and is `Unknown`/unconstructed;
+//!    see the [`dense_lc`](super::dense_lc) docs and
+//!    `problems/sha256-sfs-beyond-25-steps.md`. The literature word sets of
+//!    [`structured_sfs`](super::structured_sfs) were not re-run: the
+//!    structured search does not reach its own lc9 control at 20 steps
+//!    within its recorded budget (round 2).
 //!
 //! Unguided SAT (chaining value free, messages differing only in the words
 //! the `n` steps read; seed 1, 1.5M-conflict budget; one run each) returned:
@@ -580,14 +655,14 @@ pub fn equal_words_for_placement(start: usize) -> Vec<usize> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     /// Independent reduced-step SHA-256 with feed-forward: its own FIPS 180-4
     /// message schedule, `Sigma`, `sigma`, `Ch`, `Maj` and step on `u32`.
     /// Shares nothing with the attack code or the IR except the round-constant
     /// table `K`.
-    fn sha256_steps_reference(n: usize, h: &[u8], block: &[u8]) -> Vec<u8> {
+    pub(crate) fn sha256_steps_reference(n: usize, h: &[u8], block: &[u8]) -> Vec<u8> {
         use crate::hash::sha256::K;
         let h0: [u32; 8] =
             std::array::from_fn(|i| u32::from_be_bytes(h[4 * i..4 * i + 4].try_into().unwrap()));
@@ -1060,13 +1135,14 @@ mod tests {
         assert_eq!(differing, vec![5, 6, 7, 8, 13]);
     }
 
-    /// Why one local collision stops at 20 steps: with `Delta W_5 = +1` and
+    /// Why one local collision stops at 20 steps with `Delta W_5 = +1` on
+    /// support `{5, 6, 7, 8, 13}`: with `Delta W_5 = +1` and
     /// `Delta W_13 = -1` (as in every pair above), `W_20` can only be equal
     /// in both messages if `sigma0(x + 1) - sigma0(x) = 1` for `x = W_5`, and
     /// no 32-bit `x` satisfies that (exhaustive enumeration). The enumeration
     /// is sound: the same function returns solutions for a different target.
     #[test]
-    fn single_local_collision_cannot_cancel_w20() {
+    fn single_pm2j_local_collision_cannot_cancel_w20() {
         assert_eq!(sigma0_diff_solutions(1, 1), 0);
         // control: the function does count solutions when they exist
         let s0 = |x: u32| x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3);
@@ -1079,6 +1155,27 @@ mod tests {
         let dw13 = w(&c2, 13).wrapping_sub(w(&c, 13));
         assert_eq!(dw13, u32::MAX);
         assert_eq!(w(&c2, 5).wrapping_sub(w(&c, 5)), 1);
+    }
+
+    /// The round-2 claim in full: for every `delta = +-2^j`, `j = 0..31`
+    /// (64 values), no 32-bit `x` has `sigma0(x + delta) - sigma0(x) =
+    /// delta`. 64 exhaustive scans of `2^32` values (`2^38` evaluations).
+    /// Measured (round 3b, release, `RAYON_NUM_THREADS=2` on the shared
+    /// 4-core host shared with other jobs, one run): all 64 counts were 0,
+    /// 498 s wall time. Run manually:
+    /// `RAYON_NUM_THREADS=2 cargo test -j 2 --release --lib sigma0_power_of_two -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn sigma0_power_of_two_deltas_have_no_solution() {
+        let t0 = std::time::Instant::now();
+        for j in 0..32 {
+            for delta in [1u32 << j, (1u32 << j).wrapping_neg()] {
+                let n = sigma0_diff_solutions(delta, delta);
+                eprintln!("delta = {delta:#010x}: {n} solutions");
+                assert_eq!(n, 0, "delta = {delta:#010x}");
+            }
+        }
+        eprintln!("64 scans in {:.1} s", t0.elapsed().as_secs_f64());
     }
 
     /// Exploratory (approach (i), second perturbation): the support of local

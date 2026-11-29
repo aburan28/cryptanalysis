@@ -26,7 +26,7 @@
     "debian9-openssl110": {
       "image": "debian:9",
       "python": "3.12",
-      "apt_note": "OpenSSL 1.1.0l, libgcrypt 1.7.6, gnupg 2.1.18, go 1.7 (archive.debian.org; git 2.11)",
+      "apt_note": "OpenSSL 1.1.0l, libgcrypt 1.7.6, gnupg 2.1.18, go 1.7 (archive.debian.org; git 2.11) \u2014 gpg 2.1.18 hung in batch key generation (09:47Z onward, no output for 90 min); pod deleted with its finished cells unreachable; rerun as debian9-openssl110-b without gpg",
       "cells": [
         {
           "g": "openssl-genpkey",
@@ -467,6 +467,244 @@
           "opts": {
             "binary": "/opt/openssl-1.1.1w/bin/openssl"
           }
+        }
+      ]
+    },
+    "tier1-rest-ubuntu2404": {
+      "image": "ubuntu:24.04",
+      "python": "3.12",
+      "apt_note": "Depth tier 1 remainder moved off the session container (it restarts when the session idles): same OpenSSL 3.0.13 and gnupg 2.4.4/libgcrypt 1.10.3 as the original host",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "Ed25519"
+          ],
+          "tags": [
+            "run2"
+          ]
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519",
+            "X25519"
+          ]
+        }
+      ]
+    },
+    "rerun-debian12-p256": {
+      "image": "debian:12",
+      "python": "3.12",
+      "apt_note": "Protocol \u00a74.1 re-run: OpenSSL 3.0.22 openssl-genpkey P-256 had control_mod3 A/A ratio 2.20 (> 2); third replicate",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256"
+          ],
+          "tags": [
+            "run3"
+          ]
+        }
+      ]
+    },
+    "debian9-openssl110-b": {
+      "image": "debian:9",
+      "python": "3.12",
+      "apt_note": "Debian 9 rerun: OpenSSL 1.1.0l and Go 1.7 (fixed driver); gpg left out (2.1.18 hangs on key generation in a container)",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384"
+          ]
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ]
+        },
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384"
+          ]
+        }
+      ]
+    },
+    "debian10-go111": {
+      "image": "debian:10",
+      "python": "3.12",
+      "apt_note": "Debian 10 Go 1.11 cells, rerun with the driver that no longer sets GOFLAGS=-mod=mod",
+      "cells": [
+        {
+          "g": "go",
+          "c": [
+            "P-256",
+            "P-384"
+          ]
+        }
+      ]
+    },
+    "java21-sunec-bc": {
+      "image": "eclipse-temurin:21-jdk",
+      "python": "3.12",
+      "apt_extra": [
+        "libbcprov-java"
+      ],
+      "synthetic": true,
+      "apt_note": "JDK 21 SunEC and Bouncy Castle (Ubuntu 24.04 libbcprov-java 1.77); synthetic controls carry weight_v1 for the Bouncy Castle NAF-weight test",
+      "cells": [
+        {
+          "g": "java-sunec",
+          "c": [
+            "P-256",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        },
+        {
+          "g": "java-bc",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "java11-sunec-bc": {
+      "image": "eclipse-temurin:11-jdk",
+      "python": "3.12",
+      "apt_extra": [
+        "libbcprov-java"
+      ],
+      "apt_note": "JDK 11 SunEC (still has secp256k1) and Bouncy Castle from Ubuntu 22.04 (libbcprov-java 1.70)",
+      "cells": [
+        {
+          "g": "java-sunec",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519"
+          ]
+        },
+        {
+          "g": "java-bc",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "X25519",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "rust-crypto": {
+      "image": "rust:1-bookworm",
+      "python": "3.12",
+      "apt_note": "RustCrypto p256 0.13.2 / k256 0.13.4 and dalek ed25519 2.1.1 / x25519 2.0.1 (pinned in programs/rust/Cargo.toml), built on the pod from crates.io",
+      "cells": [
+        {
+          "g": "rust-crypto",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "X25519",
+            "Ed25519"
+          ]
+        }
+      ]
+    },
+    "debian12-mbedtls-wolfssl": {
+      "image": "debian:12",
+      "python": "3.12",
+      "apt_extra": [
+        "libmbedtls-dev",
+        "libwolfssl-dev"
+      ],
+      "apt_note": "Mbed TLS 2.28 and wolfSSL 5.5 from Debian 12 packages",
+      "cells": [
+        {
+          "g": "mbedtls",
+          "c": [
+            "P-256",
+            "P-384",
+            "secp256k1",
+            "X25519"
+          ]
+        },
+        {
+          "g": "wolfssl",
+          "c": [
+            "P-256",
+            "P-384",
+            "secp256k1",
+            "X25519"
+          ]
+        }
+      ]
+    },
+    "debian13-mbedtls-wolfssl": {
+      "image": "debian:13",
+      "python": "3.12",
+      "apt_extra": [
+        "libmbedtls-dev",
+        "libwolfssl-dev"
+      ],
+      "apt_note": "Mbed TLS 3.6 and wolfSSL 5.7 from Debian 13 packages",
+      "cells": [
+        {
+          "g": "mbedtls",
+          "c": [
+            "P-256",
+            "P-384",
+            "secp256k1",
+            "X25519"
+          ]
+        },
+        {
+          "g": "wolfssl",
+          "c": [
+            "P-256",
+            "P-384",
+            "secp256k1",
+            "X25519"
+          ]
+        }
+      ]
+    },
+    "debian9-gpg21": {
+      "image": "debian:9",
+      "python": "3.12",
+      "apt_extra": [
+        "haveged"
+      ],
+      "pre": "haveged -w 1024 || true",
+      "apt_note": "gnupg 2.1.18 / libgcrypt 1.7.6 retried with an entropy daemon (the first attempt hung on batch key generation); per-cell timeout as the backstop",
+      "cells": [
+        {
+          "g": "gpg",
+          "c": [
+            "P-256",
+            "Ed25519"
+          ]
         }
       ]
     }

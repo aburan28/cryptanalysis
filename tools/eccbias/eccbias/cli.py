@@ -352,7 +352,7 @@ def main(argv=None):
 
     args = p.parse_args(argv)
     if args.cmd == 'dist' and not args.trans:
-        args.trans = ['scalar_v1', 'nonce_v1', 'encoding_v1', 'control_mod3']
+        args.trans = ['scalar_v1', 'nonce_v1', 'encoding_v1', 'control_mod3', 'weight_v1']
     if args.cmd == 'evaluate' and not args.batch:
         args.batch = [1, 10, 100]
     args.func(args)

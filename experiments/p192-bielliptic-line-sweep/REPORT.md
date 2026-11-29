@@ -168,3 +168,124 @@ rows, or close residuals while adding fewer new base columns. Diem's
 [stagewise large-prime tree](https://www.numdam.org/article/JTNB_2012__24_3_639_0.pdf)
 is the published reference for the former direction, with base size
 on the order of `sqrt(p)` for a plane quartic. [pcc:unverified]
+
+## Antipodal horizontal-fiber secant recurrence (P-192 pilot)
+
+The [frozen protocol](PROTOCOL.md) starts from the unchanged original
+10,000-pair panel. For an original residual `R=(x,v)` with horizontal
+companions `U=(u,v)` and `V=(w,v)`, it draws a quartic secant through
+`R` and the opposite-sign lift `tau(U)=(u,-v)`; it also tries `tau(V)`.
+If the first new line meets two further rational quartic points `A,B`,
+its elliptic row is `R+U+A+B=O`, while the horizontal row is
+`R+U+V=O`. Their difference is `A+B-V=O`. This is exactly an ordinary
+elliptic chord identity. The construction forces an original residual
+to recur, but it must also make `A,B` recur to improve closed rank.
+[pcc:unverified]
+
+| Frozen measure | Result |
+|---|---:|
+| Original unique secant rows / private residuals | 3,664 / 7,328 |
+| Horizontal rows / charged companion columns | 3,661 / 7,322 |
+| Antipodal attempts / accepted complete sections | 7,322 / 3,647 |
+| Distinct new rows / distinct new intersection columns | 3,647 / 7,294 |
+| New intersection columns private / overlap with existing columns | 7,294 / 0 |
+| Combined rows after antipodal lines | 10,972 |
+| Fixed-base residual rank / nullity / closed rank | 10,972 / 0 / 0 |
+| Expanded-base residual rank / nullity / closed rank | 10,036 / 936 / 936 |
+| Fixed-base size / expanded-base size | 4,946 / 12,268 |
+| Necessary rank gate, fixed / expanded | false / false |
+
+Every accepted antipodal row introduces two private projected points.
+The fixed-base residual matrix therefore still has full row rank.
+Charging all horizontal companions to the expanded base recovers the
+same 936 closed rows as before, with the same closed-row SHA-256
+`4cdd22870135875e1ec6e7edd1b8a7fea8ab5922283ce95d3e2eaf34dea07e0d`;
+the new rows add no closed dependency. This bounded construction gives
+explicit residual recurrence but no further factor-base closure.
+[pcc:unverified]
+
+The producer checks each quartic line intersection, projected elliptic
+zero sum, and induced chord identity before exact modular elimination
+with witness replay. Two runs gave byte-identical deterministic JSON.
+Source SHA-256 is
+`78e020167c6200287de17156a586212fbe20df958ed9d56aa828c580990ac534`;
+JSON SHA-256 is
+`2c3a10b99862d1ff2f71322d55c11cdf50664e02914dc2ae5f97d86c8823f97f`.
+The first local process observed 5.337 seconds wall and 38,148 KiB
+peak RSS, including panel replay and both eliminations; these are not
+matched solver costs. The paired GitHub Actions workflows store both
+source files, deterministic JSON, resource receipt and `SHA256SUMS`.
+The [crypto workflow run](https://github.com/isogeny-labs/crypto/actions/runs/46236338246)
+produced artifact `p192-antipodal-residual-46236338246` (ID
+`15300272363`); the [cryptanalysis run](https://github.com/isogeny-labs/cryptanalysis/actions/runs/46236331746)
+produced `p192-antipodal-residual-46236331746` (ID `15299579526`).
+Both passed, with GitHub reporting expiration on 2027-02-27. Both
+downloaded ZIPs passed every `SHA256SUMS` entry; the two source files
+and deterministic JSON were byte-identical across repositories and the
+JSON matched the local replay. Runner resource receipts were 3.048 s /
+44,860 KiB (crypto) and 3.561 s / 44,744 KiB (cryptanalysis).
+[pcc:unverified]
+
+The next useful family must make the *second-generation intersections*
+shared or confine them to a predeclared small residual pool. Diem's
+stagewise large-prime tree is the published reference for controlled
+factor-base growth; its `sqrt(p)`-scale base at P-192 remains a major
+cost boundary for this cover route. [pcc:unverified]
+
+## Horizontal-fiber-complete factor base (P-192 pilot)
+
+The [frozen protocol](PROTOCOL.md) chooses the first 1,648 disjoint
+rational horizontal triples while scanning `x=0,...,9999`. They were
+found by `x=6739`, giving 4,944 distinct projected base points and
+1,648 verified horizontal three-point rows. Each row is independent
+because the selected fibers have disjoint projected supports. The
+producer then tested 10,000 eligible cross-fiber quartic secants in
+fixed gap-major order, verifying all accepted quartic intersections and
+projected elliptic zero sums. [pcc:unverified]
+
+| Frozen P-192 measure | Result |
+|---|---:|
+| Selected horizontal fibers / projected base columns | 1,648 / 4,944 |
+| Horizontal-only closed rows / rank | 1,648 / 1,648 |
+| Cross-fiber pair trials / complete sections | 10,000 / 5,091 |
+| Duplicate projected rows / unique secant rows | 1,701 / 3,390 |
+| Direct closed secants / one-residual secants | 0 / 0 |
+| Off-base residual columns / private columns | 6,780 / 6,780 |
+| Combined rows / residual rank / left nullity | 5,038 / 3,390 / 1,648 |
+| Combined nonzero closed rows / rank | 1,648 / 1,648 |
+| Secant-added closed rank | 0 |
+| Necessary gate `closed_rank+1 >= 4,944` | false |
+
+The complete-fiber base creates 1,648 closed rows at the cost of three
+base columns per row. Every one of the 3,390 unique secant rows has two
+private off-base residuals. Exact modular elimination therefore finds
+no new dependency beyond the horizontal rows. The closed-row digest is
+`2fe685c9a53ac628ce62284eb6ec642d210785b77c0c5cef832f940d5fb58bd5`.
+This structured base changes the direct closure count relative to the
+previous 4,946-column small-`x` base, but its rank deficit remains
+3,296 columns before an anchor. [pcc:unverified]
+
+The deterministic producer source SHA-256 is
+`d3afd6ff3c21292f404562867ba1c6a16c5256bc3de28e8ef4e006eadc8276cf`;
+result JSON SHA-256 is
+`b233f284d82fcc08929d49659ecb25e053e45750905cbbae91e3ce6a2c75b1f9`.
+Two complete local executions gave byte-identical JSON, with process
+observations of 1.746 s / 19,856 KiB and 1.845 s / 19,852 KiB.
+These include base construction, 10,000 pair trials, checks and rank,
+and are not matched solver benchmarks. The paired GitHub Actions
+workflows upload the producer, its arithmetic dependency, JSON,
+resource receipt and checksums; the [crypto run](https://github.com/isogeny-labs/crypto/actions/runs/46239935142)
+produced artifact `p192-horizontal-fiber-base-46239935142` (ID
+`15301188518`); the [cryptanalysis run](https://github.com/isogeny-labs/cryptanalysis/actions/runs/46239939557)
+produced `p192-horizontal-fiber-base-46239939557` (ID `15301067414`).
+Both runs passed and GitHub reports expiry on 2027-02-27.
+Both downloaded ZIPs passed all `SHA256SUMS` entries; producer,
+arithmetic dependency and deterministic JSON bytes match across
+repositories and the local replay. Runner resource receipts were
+2.071 s / 26,828 KiB (crypto) and 2.120 s / 26,800 KiB
+(cryptanalysis). [pcc:unverified]
+
+A useful next factor-base design must cause *cross-fiber* residuals to
+repeat or land in a predeclared small pool. Whole-fiber closure alone
+cannot supply enough independent equations on this bounded panel.
+[pcc:unverified]

@@ -158,25 +158,14 @@ class Go(Generator):
             with open(src, 'w') as f:
                 f.write(self.go_source())
             msgs = [MESSAGES[m].hex() for m, _ in SIGN_PLAN] if sign else []
-            env = dict(os.environ, GOFLAGS='-mod=mod', GO111MODULE='off', GOCACHE=os.path.join(tmp, 'cache'),
+            # a standard-library-only program: GOPATH mode, no module flags (GOFLAGS=-mod=mod needs Go 1.14,
+            # and Go before 1.11 has no modules at all)
+            env = dict(os.environ, GO111MODULE='off', GOCACHE=os.path.join(tmp, 'cache'),
                        GOPATH=os.path.join(tmp, 'gopath'))
-            proc = subprocess.run([self.binary, 'run', src, curve, str(count)] + msgs, check=True,
-                                  capture_output=True, text=True, env=env)
-            for i, line in enumerate(proc.stdout.splitlines()):
-                r = json.loads(line)
-                key = ECKey(curve=curve, id=i)
-                pkcs8 = bytes.fromhex(r['pkcs8']) if r.get('pkcs8') else None
-                if curve in ('X25519', 'Ed25519'):
-                    key['d'] = int.from_bytes(bytes.fromhex(r['d']), 'little')
-                    key['pub'] = bytes.fromhex(r['pub'])
-                    key['enc'] = der.describe_private_key(pkcs8) if pkcs8 else {'container': 'raw'}
-                else:
-                    key['d'] = int(r['d'], 16)
-                    key['x'] = int(r['x'], 16)
-                    key['y'] = int(r['y'], 16)
-                    enc = der.describe_private_key(bytes.fromhex(r['sec1']))
-                    enc['pkcs8'] = der.describe_private_key(pkcs8) if pkcs8 else None
-                    key['enc'] = enc
-                    for (msg_id, _), sig in zip(SIGN_PLAN, r.get('sigs', [])):
-                        key.add_signature(bytes.fromhex(sig), digest(msg_id), 'sha256', msg_id=msg_id)
-                yield key
+            env.pop('GOFLAGS', None)
+            proc = subprocess.run([self.binary, 'run', src, curve, str(count)] + msgs, capture_output=True, text=True,
+                                  env=env)
+            if proc.returncode != 0:
+                raise RuntimeError('go run failed ({}): {}'.format(self.version(), proc.stderr.strip()[-2000:]))
+            from eccbias.harness.programs import parse_records
+            yield from parse_records(curve, proc.stdout.splitlines(), sign)
