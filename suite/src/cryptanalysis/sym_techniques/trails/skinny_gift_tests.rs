@@ -14,9 +14,14 @@
 //!   (exact).
 //!
 //! Independent control (no use of the trail module and none of the IR): the
-//! `indep` module below recomputes the 1-, 2- and 3-round minima from the
-//! cipher's own S-box and linear-layer tables with a hand-written DDT, LAT,
-//! GF(2) inverse-transpose and exhaustive enumeration.
+//! `indep` module below recomputes the 1-, 2- and 3-round minima with a
+//! hand-written DDT, LAT, GF(2) inverse-transpose and exhaustive
+//! enumeration. Its inputs are typed into this file from the specifications:
+//! the SKINNY-64 and GIFT S-boxes as nibble tables, SKINNY's ShiftRows and
+//! MixColumns by hand, and GIFT-64's bit permutation from the closed formula
+//! of the GIFT paper. A separate test asserts that these typed tables equal
+//! the crate constants the IR imports, so a wrong crate constant is caught
+//! instead of silently shared.
 //!
 //! No published figure is asserted here; every result is `[pcc:unverified]`.
 //! The long table is `table_skinny_gift_two_engines` (`#[ignore]`).
@@ -44,12 +49,13 @@
 //! engine gives r = 32: 106 (SKINNY diff), 111 (SKINNY lin) and exactly r
 //! for GIFT. Where value and SAT both finished they agree in every cell
 //! (GIFT r <= 9 diff, r <= 8 lin; SKINNY r = 4). They never disagree. The
-//! word engine is a relaxation: equal for SKINNY r <= 5 (diff) and r <= 5
-//! (lin), strictly below the exact minimum from r = 7 (SKINNY) and r = 4
-//! (GIFT), as expected from the model: it keeps only which cells are
-//! active, so it cannot see that a nonzero S-box input difference or mask of
-//! a 4-bit S-box has an output of weight >= 2, nor the value cancellations
-//! of MixColumns.
+//! word engine is a relaxation: equal to SAT for SKINNY differential through
+//! r = 6 (16 = 16) and strictly below it from r = 7 (19 < 26); for SKINNY
+//! linear it is equal through r = 5 and already below at r = 6 (18 < 19);
+//! for GIFT it is strictly below from r = 4. The reason is in the model: it
+//! keeps only which cells are active and ignores the DDT/LAT restrictions
+//! of the S-box and the value-level cancellations across rounds (in
+//! MixColumns and in the bit permutation).
 
 use super::*;
 use crate::cryptanalysis::sym_ir::primitives::{gift, skinny};
@@ -254,8 +260,40 @@ fn skinny_layer() -> indep::Cols {
     cols
 }
 
+/// SKINNY-64 S-box S4, typed from the specification (`c6901a2b385d4e7f`).
+const SKINNY_S4: [u8; 16] = [
+    0xc, 0x6, 0x9, 0x0, 0x1, 0xa, 0x2, 0xb, 0x3, 0x8, 0x5, 0xd, 0x4, 0xe, 0x7, 0xf,
+];
+
+/// GIFT S-box GS, typed from the specification (`1a4c6f392db7508e`).
+const GIFT_GS: [u8; 16] = [
+    0x1, 0xa, 0x4, 0xc, 0x6, 0xf, 0x3, 0x9, 0x2, 0xd, 0xb, 0x7, 0x5, 0x0, 0x8, 0xe,
+];
+
+/// GIFT-64 bit permutation from the closed formula of the GIFT paper:
+/// `P64(i) = 4 floor(i/16) + 16 ((3 floor((i mod 16)/4) + (i mod 4)) mod 4)
+/// + (i mod 4)`.
+fn gift64_perm(i: usize) -> usize {
+    4 * (i / 16) + 16 * ((3 * ((i % 16) / 4) + (i % 4)) % 4) + (i % 4)
+}
+
+/// The independent tables equal the crate constants (the only place this
+/// file reads them), so a wrong crate constant is caught, not shared.
+#[test]
+fn skinny_gift_typed_constants_match_crate() {
+    assert_eq!(SKINNY_S4, crate::symmetric::skinny::S4);
+    assert_eq!(GIFT_GS, crate::symmetric::gift::GS);
+    for i in 0..64 {
+        assert_eq!(
+            gift64_perm(i),
+            crate::symmetric::gift::P64[i] as usize,
+            "P64[{i}]"
+        );
+    }
+}
+
 fn gift_layer() -> indep::Cols {
-    std::array::from_fn(|i| 1u64 << crate::symmetric::gift::P64[i])
+    std::array::from_fn(|i| 1u64 << gift64_perm(i))
 }
 
 /// Linear map applied between S-box layers in direction `dir`: `L` for
@@ -367,9 +405,9 @@ fn skinny_gift_word_engine_is_a_lower_bound() {
 fn skinny_gift_small_rounds_match_independent_enumeration() {
     for (cipher, l) in [("skinny64", skinny_layer()), ("gift64", gift_layer())] {
         let s: [u8; 16] = if cipher == "skinny64" {
-            crate::symmetric::skinny::S4
+            SKINNY_S4
         } else {
-            crate::symmetric::gift::GS
+            GIFT_GS
         };
         for dir in [Direction::Differential, Direction::Linear] {
             let m = indep_map(&l, dir);
