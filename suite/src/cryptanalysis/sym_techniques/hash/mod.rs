@@ -10,6 +10,9 @@
 //!   direct 32-bit CNF of SHA-256.
 //! * [`cnf`]: a CNF encoder that interprets the ARX part of the IR, used as
 //!   the SAT backend.
+//! * [`keccak_trails`]: Keccak-f\[1600\] differential trails: the round on
+//!   differences, chi restriction weights, kernel trail-core searches over
+//!   two and three rounds, and sampled trail probabilities.
 //! * [`md_adaptor`]: lets the generic Merkle-Damgard attacks in
 //!   `cryptanalysis::hash_attacks` run against any IR-described compression
 //!   function.
@@ -18,6 +21,7 @@
 //! reduced-step demonstrations, each checked by evaluating the IR.
 
 pub mod cnf;
+pub mod keccak_trails;
 pub mod local_collision;
 pub mod md_adaptor;
 pub mod semi_free_start;
