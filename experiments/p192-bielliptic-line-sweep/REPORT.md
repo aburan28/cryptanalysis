@@ -215,8 +215,16 @@ The first local process observed 5.337 seconds wall and 38,148 KiB
 peak RSS, including panel replay and both eliminations; these are not
 matched solver costs. The paired GitHub Actions workflows store both
 source files, deterministic JSON, resource receipt and `SHA256SUMS`.
-Artifact IDs and downloaded-byte verification will be recorded after
-the runs finish. [pcc:unverified]
+The [crypto workflow run](https://github.com/isogeny-labs/crypto/actions/runs/46236338246)
+produced artifact `p192-antipodal-residual-46236338246` (ID
+`15300272363`); the [cryptanalysis run](https://github.com/isogeny-labs/cryptanalysis/actions/runs/46236331746)
+produced `p192-antipodal-residual-46236331746` (ID `15299579526`).
+Both passed, with GitHub reporting expiration on 2027-02-27. Both
+downloaded ZIPs passed every `SHA256SUMS` entry; the two source files
+and deterministic JSON were byte-identical across repositories and the
+JSON matched the local replay. Runner resource receipts were 3.048 s /
+44,860 KiB (crypto) and 3.561 s / 44,744 KiB (cryptanalysis).
+[pcc:unverified]
 
 The next useful family must make the *second-generation intersections*
 shared or confine them to a predeclared small residual pool. Diem's
