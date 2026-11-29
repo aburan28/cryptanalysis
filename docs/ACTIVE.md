@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Test P-192 horizontal residual completion as a structured factor-base closure source; measure closed rank against expanded-base size and collection cost (Codex, started 2026-11-29, branch codex/p192-horizontal-residual-closure-20261129). [pcc:unverified]
+- [ ] Test P-192 horizontal residual completion as a structured factor-base closure source; measure closed rank against expanded-base size and collection cost (Codex, started 2026-11-29, branch codex/p192-horizontal-residual-closure-20261129, PR #2108). [pcc:unverified]
 - [x] Store and verify F103 quartic factor-base GitHub artifacts (Codex, completed 2026-11-29, source/workflow PR #2101, receipt PR #2102; B=12 closed rank 11, B=20 closed rank 19 and toy target log 20). [pcc:unverified]
 
 - [x] Test factor-base embedding and exact large-prime recombination for the P-192 bielliptic cover (Codex, completed 2026-11-29, PR #2094; residual rank 3,664, zero closed rows, no P-192 solve). [pcc:unverified]
