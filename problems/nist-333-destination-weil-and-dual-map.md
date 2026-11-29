@@ -2,7 +2,7 @@
 
 - **Status:** `investigating` [pcc:unverified]
 - **Kind:** implementation gap; proof/certificate gap; access/tool limit
-- **Affected work:** [NIST transfer report](../experiments/nist-333-transfer-20261120/report.md), [destination bridge protocol](../experiments/nist-333-transfer-20261120/DESTINATION_WEIL_BRIDGE_PROTOCOL.md), [signed lift protocol](../experiments/nist-333-transfer-20261120/SIGNED_LIFT_PROTOCOL.md), [polarized dual protocol](../experiments/nist-333-transfer-20261120/POLARIZED_DUAL_PROTOCOL.md), draft PR #2145
+- **Affected work:** [NIST transfer report](../experiments/nist-333-transfer-20261120/report.md), [destination bridge protocol](../experiments/nist-333-transfer-20261120/DESTINATION_WEIL_BRIDGE_PROTOCOL.md), [signed lift protocol](../experiments/nist-333-transfer-20261120/SIGNED_LIFT_PROTOCOL.md), [polarized dual protocol](../experiments/nist-333-transfer-20261120/POLARIZED_DUAL_PROTOCOL.md), merged PRs #2145/#2155 and follow-up draft PR #2159
 - **Next action owner:** Codex / NIST transfer task
 - **Last updated:** 2026-11-29
 
@@ -29,6 +29,9 @@ an exact signed group map in both directions on the retained NIST instances.
   bitangents. The checkpoint helper's 2026-11-29 push and gate both failed
   because this environment has no `ecc-challenges-new` AWS profile,
   `CHECKPOINT_UPLOAD_TOKEN`, or token file; no new scientific run started.
+  The supplied-root and backend-driven dual verifiers pass ten focused
+  developer tests, including both compositions on a toy order-27 kernel; no
+  NIST root or NIST correspondence backend was supplied. [pcc:unverified]
 - **Derived or proved:** conditional on the stated principal polarizations and
   quotient, the polarized dual has multiplier three. This implication does
   not construct an executable correspondence. The fixed P-192 control in the
@@ -55,9 +58,12 @@ an exact signed group map in both directions on the retained NIST instances.
   change, or independently reconstruct the same marking against the retained
   base-field quartic.
 - [ ] Produce exact signed source-image roots of the eleven-polynomial system
-  and re-encode them as destination divisor classes with orientation controls.
+  and pass them through the new exact equation/Kummer re-encoder; then verify
+  the declared orientation with an actual destination group-law negation
+  control.
 - [ ] Construct the NIST global correspondence and its transpose, then check
-  both multiplier-three compositions in actual group-law backends.
+  both multiplier-three compositions in the new hash-bound actual-group-law
+  verifier.
 
 These conditions are necessary for the requested executable transfer. Meeting
 them would not by itself demonstrate an ECDLP speedup; subgroup preservation,
@@ -90,3 +96,7 @@ review, budget, and archival rules before acting on it.
 
 2026-11-29: problem opened after reconciling the P-192 positive control with
 the P-224/P-256 artifacts and freezing the three new protocols. Unresolved.
+
+2026-11-29: added supplied-root and polarized-dual verification boundaries.
+The former still needs an exact source-image root; the latter intentionally has
+no NIST backend until the global correspondence and transpose exist.

@@ -104,6 +104,16 @@
     P-256. Both diagonal-restriction matrices have rank 112 and exported
     eight-dimensional kernels. The remaining blocker is the destination
     level-2 Weil-basis change, not the symmetric-function space.
+23. The P-256 destination even-Weil bridge and Tian eleven-polynomial builder
+    are implemented, but their exact NIST invocation was not launched: the
+    required checkpoint push/gate has no configured AWS profile, upload token,
+    or token file in this environment. Small-field developer tests are not a
+    substitute for that certificate. [pcc:unverified]
+24. Supplied-root and polarized-dual verifiers now pass ten focused developer
+    tests, including a 27-element toy kernel and both multiplier-three
+    compositions. No source-image root or NIST global correspondence backend
+    was supplied, so neither verifier produced a NIST certificate.
+    [pcc:unverified]
 
 ## Reconstruction work that remains
 

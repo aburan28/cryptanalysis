@@ -36,6 +36,38 @@ equals the source image. The two lifts exchanged by negation must not be
 silently identified: the chosen orientation and a negation control are part of
 the certificate.
 
+`src/signed_divisor_lift.py --verify-source-root ROOT.json` accepts only the
+versioned `nist-p256-tian-signed-root-v1` form. It requires `values` in the
+declared seven-variable order, the exact bridge and system SHA-256 digests,
+the SHA-256 digest of the bridge's canonical reference divisor, and
+`orientation: D-minus-canonical-origin`. It recomputes all eleven residuals,
+curve incidence, distinct/noncollinear support, the effective divisor, the
+eight good-function coordinates, and the destination Kummer coordinates. A
+changed saturation variable is the mandatory local mutation control.
+The `--emit-source-system` output carries all four binding fields so an
+external solver can return a root without reconstructing certificate metadata.
+
+```json
+{
+  "format": "nist-p256-tian-signed-root-v1",
+  "bridge_sha256": "...",
+  "system_sha256": "...",
+  "reference_divisor_sha256": "...",
+  "orientation": "D-minus-canonical-origin",
+  "values": ["x1", "y1", "x2", "y2", "x3", "y3", "t"]
+}
+```
+
+Each placeholder in `values` is replaced by the existing exact field encoding
+used by the bridge certificate, not by a decimal approximation.
+
+This verifier deliberately reports `signed_orientation_verified: false`.
+Kummer re-encoding proves the unordered pair `{D,-D}`, not the chosen sign.
+The orientation field binds the intended representative but becomes verified
+only when the destination group-law/dual backend supplies the negation
+control. Thus an equation-solving root advances the construction without
+being promoted to a signed map prematurely.
+
 Emitting the eleven polynomials, or validating already-known target triples,
 does not by itself construct a source-to-destination signed map. The accepted
 stage is an executable root plus exact divisor-class re-encoding for at least

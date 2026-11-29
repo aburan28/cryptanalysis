@@ -11,9 +11,9 @@ digraph nist333 {
   kummer [label="Kum(J_C)\n64 coordinates; Q ~ -Q", fillcolor="#fef3c7"];
   p224mark [label="P-224 descended theta marking\n28 labeled lines + matrix MISSING", fillcolor="#fee2e2", color="#b91c1c"];
   weil [label="Destination even Weil basis\nP-256 implementation ready; run gated", fillcolor="#ffedd5", color="#c2410c"];
-  lift [label="Tian 11-polynomial lift\nimplementation ready; source roots OPEN", fillcolor="#ffedd5", color="#c2410c"];
+  lift [label="Tian 11-polynomial lift\nsupplied-root verifier ready; root OPEN", fillcolor="#ffedd5", color="#c2410c"];
   signed [label="Signed J_C divisor class\nNOT CONSTRUCTED", fillcolor="#fee2e2", color="#b91c1c"];
-  dual [label="NIST forward + transpose correspondence\nπ†π = [3] NOT EXECUTABLE", fillcolor="#fee2e2", color="#b91c1c"];
+  dual [label="NIST forward + transpose correspondence\nbackend verifier ready; NIST maps ABSENT", fillcolor="#fee2e2", color="#b91c1c"];
 
   { rank=same; e; cube; quotient; }
   { rank=same; p224; p256; kummer; }

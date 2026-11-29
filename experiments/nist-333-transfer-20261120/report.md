@@ -1,7 +1,7 @@
 # NIST genus-3 `(3,3,3)` transfer assessment
 
 Date: 2026-11-29
-Status: `PARTIAL — P-256 WEIL-BRIDGE/LIFT CODE READY BUT EXECUTION GATED; P-224 MARKING AND EXECUTABLE DUAL OPEN` [pcc:unverified]
+Status: `PARTIAL — P-256 BRIDGE/ROOT/DUAL VERIFIERS READY BUT NIST EXECUTION AND CORRESPONDENCE OPEN` [pcc:unverified]
 Evidence scope: public curve structure and cost assessment; no discrete-logarithm solving
 
 ## Result
@@ -78,11 +78,12 @@ they cannot support the missing homomorphism and dual-composition tests.
 
 For P-256 the exact smooth descended plane quartic now closes the local
 ppav-to-Jacobian construction/descent gate for the selected kernel. The
-repeated-product scalar-diagonal census remains useful structural context, but
-the transfer is blocked later: the eight symmetric functions still need a
-change to the destination normalized level-2 Weil basis, followed by signed
-divisor recovery and executable dual-composition tests. Independent replay of
-the new P-256 certificate also remains open. [pcc:unverified]
+destination normalized level-2 Weil-basis change, Tian system builder,
+supplied-root verifier, and backend-driven dual-composition verifier are
+implemented, but only their small-field/interface developer controls have
+run. The exact P-256 bridge invocation remains checkpoint-gated; no source
+root or NIST global correspondence backend exists. Independent replay is also
+open. [pcc:unverified]
 
 ## Typed correspondence
 
@@ -104,7 +105,7 @@ E(F_p)[n] --diagonal--> E^3(F_p)
                          |
                          | destination even Weil basis [P-256 CODE READY; RUN GATED]
                          v
-                    Tian 11-polynomial system [CODE READY; SOURCE ROOT OPEN]
+                    Tian 11-polynomial system [ROOT VERIFIER READY; ROOT OPEN]
                          |
                          v
                     signed J_C divisor [OPEN]
@@ -115,10 +116,11 @@ polarized `(3,3,3)`-isogeny with an explicit rational maximal-isotropic kernel.
 For both curves the final curve and descent are available locally. For P-224
 the Kummer-level point map is also available, but its retained descent artifact
 does not bind all 28 labeled destination bitangents. P-256 retains that marking
-and now has a fail-closed implementation of the even-Weil bridge and saturated
-lift-system builder. The new code has only passed small-field developer tests;
-the actual P-256 certificate was not run because the checkpoint gate failed.
-The signed source-image divisor-class map is not available for either curve.
+and now has fail-closed implementations of the even-Weil bridge, saturated
+lift-system builder, supplied-root checker, and actual-group-law dual checker.
+The new code has only passed small-field/interface developer tests; the actual
+P-256 certificate was not run because the checkpoint gate failed. The signed
+source-image divisor-class map is not available for either curve.
 [pcc:unverified]
 
 `handoff/nist_333_kernel_input.m` carries the exact field, point, and kernel
@@ -188,10 +190,11 @@ products to a pairwise diagonal has rank 112. The eight exported nullspace
 vectors all restrict to zero. [pcc:unverified]
 
 This closes the curve/descent and symmetric-function-space gates, not the
-transfer. The next exact bridge is to express these eight functions in the
-destination normalized level-2 Weil basis; only then can Tian's 11-polynomial
-system recover a signed effective degree-three divisor and support executable
-dual-composition tests. [pcc:unverified]
+transfer. Code now expresses these functions through a destination normalized
+level-2 Weil-basis fit and builds Tian's 11-polynomial system, but the exact
+NIST invocation has not passed checkpoint admission. Even after that run, an
+exact source-image root and a signed group-law backend remain required.
+[pcc:unverified]
 
 The continuation is now split into three frozen, independently checkable
 contracts: the [destination Weil-basis bridge](DESTINATION_WEIL_BRIDGE_PROTOCOL.md),
@@ -205,6 +208,28 @@ bridge target. No new bridge run has occurred: the 2026-11-29 checkpoint push
 and gate both failed because the environment has no upload transport.
 [pcc:unverified]
 
+## Executable verification boundary
+
+The signed-lift tool now accepts a versioned externally supplied seven-value
+root bound to the exact bridge, eleven-polynomial system, and canonical
+reference divisor. It recomputes all eleven residuals, three curve incidences,
+distinct and noncollinear support, the eight good-function coordinates, the
+effective divisor, and the destination Kummer coordinates. A changed
+saturation variable must reject. The report deliberately leaves
+`signed_orientation_verified=false`: Kummer coordinates cannot distinguish
+`D` from `-D`, so the declared orientation is not promoted to a verified sign.
+
+The polarized-dual verifier requires a separately hash-bound backend with the
+global correspondence, its transpose, both actual group laws, exceptional
+charts, saturation, closed-point trace, projective-boundary handling, and an
+exact kernel check. It recomputes closure of all 27 kernel elements and both
+multiplier-three compositions on six typed fixtures in each direction, then
+executes four mutation controls. It rejects Kummer-only backends. A small
+`(Z/7) x (Z/3)^3 -> Z/7` positive control passes both compositions and kernel
+order 27; this qualifies the verifier interface only. There is no registered
+NIST correspondence backend, so a NIST dual certificate still fails closed.
+[pcc:unverified]
+
 ## Six follow-on workstreams
 
 The exact aggregate ledger is `artifacts/follow_on_status.json`.
@@ -212,7 +237,7 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 | # | Workstream | Current result |
 |---:|---|---|
 | 1 | P-224 source map | 64-coordinate Kummer map complete; signed degree-three divisor recovery open |
-| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate complete; executable signed dual open |
+| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate complete; actual-group-law verifier ready, NIST correspondence backend open |
 | 3 | Jacobian representation | rational `P1`, `P2`, canonical divisor, and `[D3-3P1]` encoding complete; general group law/reduction open |
 | 4 | P-256 quotient | all 28 bitangents, their Frobenius action, projective cocycle, matrix Hilbert 90, and a smooth 15-term `F_p` quartic are exact locally; independent replay remains open |
 | 5 | Complexity-changing search | standard same-field route closed negatively: `F_p` has no proper subfield and soft-`O(p)` loses to rho `O(sqrt(p))` |

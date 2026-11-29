@@ -195,6 +195,21 @@ def canonical_digest(polynomials):
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
+def json_digest(value):
+    payload = json.dumps(value, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def require_exact_root(equations, values):
+    if len(values) != MPoly.variables:
+        raise ValueError(f"root has {len(values)} values, expected {MPoly.variables}")
+    residuals = [polynomial.evaluate(values) for polynomial in equations]
+    if any(residuals):
+        first = next(index for index, value in enumerate(residuals) if value)
+        raise ValueError(f"root fails equation {first}")
+    return residuals
+
+
 def source_kummer(engine, quotient, theta_null):
     values = engine.quotient_weil_values(engine.generic, quotient)[:8]
     return [
@@ -203,10 +218,13 @@ def source_kummer(engine, quotient, theta_null):
     ]
 
 
-def build_certificate(bridge_path):
+def build_certificate(bridge_path, include_context=False):
     bridge_json = json.loads(bridge_path.read_text())
     if bridge_json.get("format") != "nist-p256-destination-weil-bridge-v1" or bridge_json.get("fit_rank") != 8:
         raise ValueError("unqualified destination bridge")
+    reference = bridge_json.get("canonical_origin_divisor")
+    if not reference:
+        raise ValueError("bridge omits the canonical reference divisor")
     setup, target, labels, functions, r2, hashes = bridge.load_p256()
     system = LiftSystem(target, labels, functions, r2)
     checks, rejections = 0, 0
@@ -250,7 +268,7 @@ def build_certificate(bridge_path):
     source_image = bridge.apply_bridge(matrix, kummer, target.field)
     source_pivot, source_normalized, source_equations = system.equations(source_image)
     shared = system.h + [system.omega] + system.curves
-    return {
+    result = {
         "format": "nist-p256-tian-signed-lift-system-v1",
         "standing": "producer-unverified",
         "bridge_sha256": hashlib.sha256(bridge_path.read_bytes()).hexdigest(),
@@ -269,11 +287,111 @@ def build_certificate(bridge_path):
             "normalized_good_image": bridge.encode(source_normalized),
             "pivot": source_pivot,
             "system_sha256": canonical_digest(source_equations),
+            "reference_divisor_sha256": json_digest(reference),
+            "orientation": "D-minus-canonical-origin",
             "roots_computed": False,
             "signed_divisor_constructed": False,
         },
         "scope": "qualified eleven-polynomial system and known signed destination roots; source-image root remains open",
-    }, source_equations
+    }
+    if not include_context:
+        return result, source_equations
+    return result, source_equations, {
+        "bridge_json": bridge_json,
+        "setup": setup,
+        "target": target,
+        "labels": labels,
+        "functions": functions,
+        "r2": r2,
+        "system": system,
+        "engine": engine,
+        "quotient": quotient,
+        "theta_null": theta_null,
+        "matrix": matrix,
+        "source_kummer": kummer,
+        "source_image": source_image,
+    }
+
+
+def verify_source_root(bridge_path, root_path):
+    root = json.loads(root_path.read_text())
+    if root.get("format") != "nist-p256-tian-signed-root-v1":
+        raise ValueError("unsupported signed-root format")
+    result, equations, context = build_certificate(bridge_path, include_context=True)
+    bridge_sha256 = hashlib.sha256(bridge_path.read_bytes()).hexdigest()
+    if root.get("bridge_sha256") != bridge_sha256:
+        raise ValueError("signed root is not bound to this bridge")
+    system_sha256 = result["source_fixture"]["system_sha256"]
+    if root.get("system_sha256") != system_sha256:
+        raise ValueError("signed root is not bound to this eleven-polynomial system")
+    reference = context["bridge_json"]["canonical_origin_divisor"]
+    reference_sha256 = json_digest(reference)
+    if root.get("reference_divisor_sha256") != reference_sha256:
+        raise ValueError("signed root has the wrong reference divisor")
+    if root.get("orientation") != "D-minus-canonical-origin":
+        raise ValueError("signed root must declare D-minus-canonical-origin orientation")
+
+    target = context["target"]
+    values = decode_vector(root.get("values", []), target.field)
+    require_exact_root(equations, values)
+    points = [(values[2 * index], values[2 * index + 1], target.field.one) for index in range(3)]
+    if len({point[0] for point in points}) != 3:
+        raise ValueError("signed root has colliding x support")
+    if not context["system"].omega.evaluate(values):
+        raise ValueError("signed root is collinear")
+    divisor = bridge.divisor_from_points(points, target)
+
+    theta = [
+        context["quotient"]["factors"][context["engine"].char_from_index(code)]
+        for code in range(64)
+    ]
+    even = bridge.EvenKummer(target, theta)
+    destination_kummer = even.coordinates(even.values(divisor))
+    if not bridge.projective_equal(destination_kummer, context["source_kummer"]):
+        raise ValueError("signed root does not re-encode to the source Kummer image")
+    good = bridge.good_values(
+        points,
+        context["r2"],
+        context["labels"],
+        context["functions"],
+        target.field,
+    )
+    if not bridge.projective_equal(good, context["source_image"]):
+        raise ValueError("signed root does not reproduce the bridged good-function image")
+
+    changed = list(values)
+    changed[6] += target.field.one
+    try:
+        require_exact_root(equations, changed)
+    except ValueError:
+        mutation_rejected = True
+    else:
+        mutation_rejected = False
+    if not mutation_rejected:
+        raise AssertionError("changed saturation variable was accepted")
+
+    return {
+        "format": "nist-p256-tian-signed-root-verification-v1",
+        "standing": "producer-unverified",
+        "bridge_sha256": bridge_sha256,
+        "root_sha256": hashlib.sha256(root_path.read_bytes()).hexdigest(),
+        "system_sha256": system_sha256,
+        "reference_divisor_sha256": reference_sha256,
+        "orientation": root["orientation"],
+        "equation_checks": len(equations),
+        "curve_incidence_checks": 3,
+        "distinct_support": True,
+        "noncollinear_saturation": True,
+        "good_image_reencoded": True,
+        "destination_kummer_reencoded": True,
+        "changed_t_rejected": mutation_rejected,
+        "divisor": bridge.encode_divisor(divisor),
+        "signed_orientation_verified": False,
+        "scope": (
+            "exact effective divisor root and Kummer re-encoding; orientation remains a declaration "
+            "until an actual destination group-law/dual backend distinguishes D from -D"
+        ),
+    }
 
 
 def main():
@@ -281,7 +399,18 @@ def main():
     parser.add_argument("--bridge", type=Path, required=True)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--emit-source-system", type=Path)
+    parser.add_argument("--verify-source-root", type=Path)
     args = parser.parse_args()
+    if args.verify_source_root:
+        if args.emit_source_system:
+            parser.error("--emit-source-system cannot be combined with --verify-source-root")
+        result = verify_source_root(args.bridge, args.verify_source_root)
+        encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
+        if args.out:
+            args.out.write_text(encoded)
+        else:
+            print(encoded, end="")
+        return
     result, equations = build_certificate(args.bridge)
     encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.out:
@@ -294,6 +423,10 @@ def main():
             "variables": result["variables"],
             "equations": [polynomial.encoded_terms() for polynomial in equations],
             "sha256": result["source_fixture"]["system_sha256"],
+            "bridge_sha256": result["bridge_sha256"],
+            "root_format": "nist-p256-tian-signed-root-v1",
+            "reference_divisor_sha256": result["source_fixture"]["reference_divisor_sha256"],
+            "orientation": result["source_fixture"]["orientation"],
             "standing": "producer-unverified",
         }
         args.emit_source_system.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")

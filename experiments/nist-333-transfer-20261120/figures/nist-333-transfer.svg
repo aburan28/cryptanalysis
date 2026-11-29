@@ -5,10 +5,10 @@
  -->
 <!-- Title: nist333 Pages: 1 -->
 <svg width="504pt" height="110pt"
- viewBox="0.00 0.00 504.00 109.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ viewBox="0.00 0.00 504.00 110.24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(0.37 0.37) rotate(0) translate(8.64 290.64)">
 <title>nist333</title>
-<polygon fill="white" stroke="transparent" points="-8.64,8.64 -8.64,-290.64 1363.64,-290.64 1363.64,8.64 -8.64,8.64"/>
+<polygon fill="white" stroke="transparent" points="-8.64,8.64 -8.64,-290.64 1359.64,-290.64 1359.64,8.64 -8.64,8.64"/>
 <!-- e -->
 <g id="node1" class="node">
 <title>e</title>
@@ -118,16 +118,16 @@
 <!-- lift -->
 <g id="node9" class="node">
 <title>lift</title>
-<path fill="#ffedd5" stroke="#c2410c" d="M1015.5,-118C1015.5,-118 816.5,-118 816.5,-118 810.5,-118 804.5,-112 804.5,-106 804.5,-106 804.5,-94 804.5,-94 804.5,-88 810.5,-82 816.5,-82 816.5,-82 1015.5,-82 1015.5,-82 1021.5,-82 1027.5,-88 1027.5,-94 1027.5,-94 1027.5,-106 1027.5,-106 1027.5,-112 1021.5,-118 1015.5,-118"/>
-<text text-anchor="middle" x="916" y="-103" font-family="DejaVu Sans" font-size="10.00">Tian 11&#45;polynomial lift</text>
-<text text-anchor="middle" x="916" y="-92" font-family="DejaVu Sans" font-size="10.00">implementation ready; source roots OPEN</text>
+<path fill="#ffedd5" stroke="#c2410c" d="M999.5,-118C999.5,-118 816.5,-118 816.5,-118 810.5,-118 804.5,-112 804.5,-106 804.5,-106 804.5,-94 804.5,-94 804.5,-88 810.5,-82 816.5,-82 816.5,-82 999.5,-82 999.5,-82 1005.5,-82 1011.5,-88 1011.5,-94 1011.5,-94 1011.5,-106 1011.5,-106 1011.5,-112 1005.5,-118 999.5,-118"/>
+<text text-anchor="middle" x="908" y="-103" font-family="DejaVu Sans" font-size="10.00">Tian 11&#45;polynomial lift</text>
+<text text-anchor="middle" x="908" y="-92" font-family="DejaVu Sans" font-size="10.00">supplied&#45;root verifier ready; root OPEN</text>
 </g>
 <!-- kummer&#45;&gt;lift -->
 <g id="edge10" class="edge">
 <title>kummer&#45;&gt;lift</title>
-<path fill="none" stroke="#c2410c" stroke-dasharray="5,2" d="M856.49,-163.64C867.62,-151.92 882.42,-136.34 894.48,-123.65"/>
-<polygon fill="#c2410c" stroke="#c2410c" points="896.54,-125.3 899.8,-118.05 892.73,-121.68 896.54,-125.3"/>
-<text text-anchor="middle" x="912.5" y="-138.8" font-family="DejaVu Sans" font-size="9.00">source image</text>
+<path fill="none" stroke="#c2410c" stroke-dasharray="5,2" d="M854.75,-163.64C864.62,-152.03 877.72,-136.63 888.45,-124"/>
+<polygon fill="#c2410c" stroke="#c2410c" points="890.65,-125.46 893.51,-118.05 886.65,-122.06 890.65,-125.46"/>
+<text text-anchor="middle" x="908.5" y="-138.8" font-family="DejaVu Sans" font-size="9.00">source image</text>
 </g>
 <!-- p224mark&#45;&gt;weil -->
 <g id="edge7" class="edge">
@@ -139,37 +139,37 @@
 <!-- weil&#45;&gt;lift -->
 <g id="edge9" class="edge">
 <title>weil&#45;&gt;lift</title>
-<path fill="none" stroke="#c2410c" stroke-dasharray="5,2" d="M727.73,-100C750.06,-100 773.78,-100 796.57,-100"/>
-<polygon fill="#c2410c" stroke="#c2410c" points="796.77,-102.63 804.27,-100 796.77,-97.38 796.77,-102.63"/>
+<path fill="none" stroke="#c2410c" stroke-dasharray="5,2" d="M727.68,-100C750.13,-100 773.89,-100 796.54,-100"/>
+<polygon fill="#c2410c" stroke="#c2410c" points="796.68,-102.63 804.18,-100 796.68,-97.38 796.68,-102.63"/>
 <text text-anchor="middle" x="766" y="-105.8" font-family="DejaVu Sans" font-size="9.00">8×8 bridge</text>
 </g>
 <!-- signed -->
 <g id="node10" class="node">
 <title>signed</title>
-<path fill="#fee2e2" stroke="#b91c1c" d="M970.5,-36C970.5,-36 861.5,-36 861.5,-36 855.5,-36 849.5,-30 849.5,-24 849.5,-24 849.5,-12 849.5,-12 849.5,-6 855.5,0 861.5,0 861.5,0 970.5,0 970.5,0 976.5,0 982.5,-6 982.5,-12 982.5,-12 982.5,-24 982.5,-24 982.5,-30 976.5,-36 970.5,-36"/>
-<text text-anchor="middle" x="916" y="-21" font-family="DejaVu Sans" font-size="10.00">Signed J_C divisor class</text>
-<text text-anchor="middle" x="916" y="-10" font-family="DejaVu Sans" font-size="10.00">NOT CONSTRUCTED</text>
+<path fill="#fee2e2" stroke="#b91c1c" d="M962.5,-36C962.5,-36 853.5,-36 853.5,-36 847.5,-36 841.5,-30 841.5,-24 841.5,-24 841.5,-12 841.5,-12 841.5,-6 847.5,0 853.5,0 853.5,0 962.5,0 962.5,0 968.5,0 974.5,-6 974.5,-12 974.5,-12 974.5,-24 974.5,-24 974.5,-30 968.5,-36 962.5,-36"/>
+<text text-anchor="middle" x="908" y="-21" font-family="DejaVu Sans" font-size="10.00">Signed J_C divisor class</text>
+<text text-anchor="middle" x="908" y="-10" font-family="DejaVu Sans" font-size="10.00">NOT CONSTRUCTED</text>
 </g>
 <!-- lift&#45;&gt;signed -->
 <g id="edge11" class="edge">
 <title>lift&#45;&gt;signed</title>
-<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M916,-81.64C916,-70.56 916,-56.02 916,-43.74"/>
-<polygon fill="#b91c1c" stroke="#b91c1c" points="918.63,-43.55 916,-36.05 913.38,-43.55 918.63,-43.55"/>
-<text text-anchor="middle" x="970.5" y="-56.8" font-family="DejaVu Sans" font-size="9.00">exact root + orientation</text>
+<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M908,-81.64C908,-70.56 908,-56.02 908,-43.74"/>
+<polygon fill="#b91c1c" stroke="#b91c1c" points="910.63,-43.55 908,-36.05 905.38,-43.55 910.63,-43.55"/>
+<text text-anchor="middle" x="962.5" y="-56.8" font-family="DejaVu Sans" font-size="9.00">exact root + orientation</text>
 </g>
 <!-- dual -->
 <g id="node11" class="node">
 <title>dual</title>
-<path fill="#fee2e2" stroke="#b91c1c" d="M1343,-36C1343,-36 1143,-36 1143,-36 1137,-36 1131,-30 1131,-24 1131,-24 1131,-12 1131,-12 1131,-6 1137,0 1143,0 1143,0 1343,0 1343,0 1349,0 1355,-6 1355,-12 1355,-12 1355,-24 1355,-24 1355,-30 1349,-36 1343,-36"/>
-<text text-anchor="middle" x="1243" y="-21" font-family="DejaVu Sans" font-size="10.00">NIST forward + transpose correspondence</text>
-<text text-anchor="middle" x="1243" y="-10" font-family="DejaVu Sans" font-size="10.00">π†π = [3] NOT EXECUTABLE</text>
+<path fill="#fee2e2" stroke="#b91c1c" d="M1339,-36C1339,-36 1135,-36 1135,-36 1129,-36 1123,-30 1123,-24 1123,-24 1123,-12 1123,-12 1123,-6 1129,0 1135,0 1135,0 1339,0 1339,0 1345,0 1351,-6 1351,-12 1351,-12 1351,-24 1351,-24 1351,-30 1345,-36 1339,-36"/>
+<text text-anchor="middle" x="1237" y="-21" font-family="DejaVu Sans" font-size="10.00">NIST forward + transpose correspondence</text>
+<text text-anchor="middle" x="1237" y="-10" font-family="DejaVu Sans" font-size="10.00">backend verifier ready; NIST maps ABSENT</text>
 </g>
 <!-- signed&#45;&gt;dual -->
 <g id="edge12" class="edge">
 <title>signed&#45;&gt;dual</title>
-<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M982.57,-18C1022.98,-18 1075.76,-18 1123.23,-18"/>
-<polygon fill="#b91c1c" stroke="#b91c1c" points="1123.3,-20.63 1130.8,-18 1123.3,-15.38 1123.3,-20.63"/>
-<text text-anchor="middle" x="1056.75" y="-23.8" font-family="DejaVu Sans" font-size="9.00">homomorphism + recovery</text>
+<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M974.58,-18C1014.95,-18 1067.69,-18 1115.29,-18"/>
+<polygon fill="#b91c1c" stroke="#b91c1c" points="1115.38,-20.63 1122.88,-18 1115.38,-15.38 1115.38,-20.63"/>
+<text text-anchor="middle" x="1048.75" y="-23.8" font-family="DejaVu Sans" font-size="9.00">homomorphism + recovery</text>
 </g>
 </g>
 </svg>

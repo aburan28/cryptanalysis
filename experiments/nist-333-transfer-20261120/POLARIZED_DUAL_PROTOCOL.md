@@ -32,6 +32,36 @@ backends, not by comparing Kummer coordinates where signs are lost. A finite
 list of successful fixtures qualifies those fixtures and interfaces; it does
 not prove universal termination of a moving or line-search schedule.
 
+`src/polarized_dual_verifier.py` is the executable admission boundary. Its
+`nist-polarized-dual-composition-v1` certificate contains the 27 declared
+kernel elements, the six required fixture classes in each composition
+direction, four mutation names, and SHA-256 bindings for the backend module
+and global correspondence. The separately supplied backend must expose both
+actual group laws, the forward and transposed global correspondences, an exact
+kernel check, exceptional charts, saturation, closed-point trace, and
+projective-boundary handling. The verifier recomputes kernel closure and both
+compositions; it rejects Kummer-only backends.
+
+For the three structural mutations the backend returns a mutated backend and
+the verifier itself requires a kernel or composition failure. For the scalar
+mutation the verifier replaces `[3]` by `[2]` directly. A backend cannot pass
+these controls by returning a `rejected: true` flag.
+
+There is intentionally no built-in NIST backend. A certificate cannot pass by
+setting booleans in JSON: the hash-bound module must execute every operation
+and mutation. The small `(Z/7) x (Z/3)^3 -> Z/7` unit control exercises the
+verifier with kernel order 27 and both compositions equal to multiplication by
+three. That control qualifies the verifier interface, not a NIST map.
+
+The module exports `make_backend(certificate)`. Its returned object supplies
+`curve`, `correspondence_sha256`, `capabilities`, source/destination zero,
+decode, equality and addition methods, `forward`, `transpose`,
+`verify_kernel_exact`, and `mutated_backend`. All source objects returned by
+the decoder must also be accepted by each mutated backend. The verifier hashes
+the module bytes before loading it and requires that digest in the
+certificate; correspondence data loaded by the module is separately bound by
+`correspondence_sha256`.
+
 The P-192 implementation in
 `crypto/research/nist_cover_three_tests_20261116/` is the fixed positive
 architecture control. Its correspondence and map results do not transfer to a
