@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Add an export-only PKM pilot mode that freezes paired raw m=5 Kummer/isogeny systems without invoking F4 (Codex, started 2026-11-29, branch codex/pkm-export-only-20261129; draft PR pending). [pcc:unverified]
+- [x] Add an export-only PKM pilot mode that freezes paired raw m=5 Kummer/isogeny systems without invoking F4 (Codex, completed 2026-11-29, branch codex/pkm-export-only-20261129; tracking PR #2147 merged before implementation, implementation PR #2150; focused release test and two-kind m=5 smoke pass, no high-memory solve). [pcc:unverified]
 - [x] Test a horizontal-fiber-complete P-192 quartic factor base and cross-fiber secant closure at fixed size (Codex, completed 2026-11-29, tracking PR #2130, result PR #2132; closed rank 1,648 on 4,944 columns; artifact run 46239939557). [pcc:unverified]
 - [x] Cost-gate coordinate-selected P-192 factor bases for structured chord closure (Codex, completed 2026-11-29, PR #2126; exact subgroup-closure constraint and conditional uniform-sum yield 9.64e-48 for the 4,946-point base). [pcc:unverified]
 - [x] Test P-192 antipodal horizontal-fiber secants for recursive residual reuse and closed-rank growth (Codex, completed 2026-11-29, tracking PR #2120, result PR #2122; fixed closed rank 0, expanded closed rank 936; artifact run 46236331746). [pcc:unverified]
