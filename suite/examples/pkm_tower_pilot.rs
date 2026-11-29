@@ -174,6 +174,60 @@ impl Pol {
         f
     }
 
+    fn pow(&self, mut k: u32, p: u64) -> Pol {
+        let mut base = self.clone();
+        let mut out = Pol::constant(self.n, 1, p);
+        while k != 0 {
+            if k & 1 != 0 {
+                out = out.mul(&base, p);
+            }
+            k >>= 1;
+            if k != 0 {
+                base = base.mul(&base, p);
+            }
+        }
+        out
+    }
+
+    fn variable_degrees(&self) -> Vec<u32> {
+        let mut degrees = vec![0; self.n];
+        for e in self.terms.keys() {
+            for (d, &k) in degrees.iter_mut().zip(e) {
+                *d = (*d).max(k);
+            }
+        }
+        degrees
+    }
+
+    /// `prod_i denominator_i^d_i * f(numerator_i / denominator_i)`, where
+    /// `d_i` is this equation's degree in variable `i`. This is equivalent
+    /// to `f=0` only on the chart where all denominators are nonzero.
+    fn substitute_cleared(&self, numerators: &[Pol], denominators: &[Pol], p: u64) -> Pol {
+        assert_eq!(numerators.len(), self.n);
+        assert_eq!(denominators.len(), self.n);
+        let degrees = self.variable_degrees();
+        let num_powers: Vec<Vec<Pol>> = numerators
+            .iter()
+            .zip(&degrees)
+            .map(|(f, &d)| (0..=d).map(|k| f.pow(k, p)).collect())
+            .collect();
+        let den_powers: Vec<Vec<Pol>> = denominators
+            .iter()
+            .zip(&degrees)
+            .map(|(f, &d)| (0..=d).map(|k| f.pow(k, p)).collect())
+            .collect();
+        let mut out = Pol::zero(self.n);
+        for (e, &c) in &self.terms {
+            let mut term = Pol::constant(self.n, c, p);
+            for i in 0..self.n {
+                term = term.mul(&num_powers[i][e[i] as usize], p);
+                term = term.mul(&den_powers[i][(degrees[i] - e[i]) as usize], p);
+            }
+            out = out.add(&term, p);
+        }
+        out
+    }
+
     fn eval(&self, x: &[u64], p: u64) -> u64 {
         let mut acc = 0u64;
         for (e, c) in &self.terms {
@@ -2230,6 +2284,8 @@ struct Args {
     aux_supersingular: bool,
     /// Construct and check one admitted tower without target or F4 work.
     construct_only: bool,
+    /// Paired x / affine / Möbius presentations of one planted tower system.
+    presentation_panel: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -2284,6 +2340,7 @@ fn parse_args() -> Args {
         degrees: vec![2],
         aux_supersingular: false,
         construct_only: false,
+        presentation_panel: false,
     };
     let args: Vec<String> = std::env::args().skip(1).collect();
     let list = |s: &str| -> Vec<usize> {
@@ -2311,6 +2368,11 @@ fn parse_args() -> Args {
         }
         if args[i] == "--construct-only" {
             a.construct_only = true;
+            i += 1;
+            continue;
+        }
+        if args[i] == "--presentation-panel" {
+            a.presentation_panel = true;
             i += 1;
             continue;
         }
@@ -2390,6 +2452,14 @@ fn parse_args() -> Args {
             "--aux-supersingular requires --kinds isogeny"
         );
     }
+    if a.presentation_panel {
+        assert_eq!(a.engine, Engine::F4, "panel uses --engine f4");
+        assert_eq!(a.controls, [Control::Tower], "panel needs --controls tower");
+        assert_eq!(a.planted, 1, "panel needs --planted 1");
+        assert_eq!(a.random, 0, "panel needs --random 0");
+        assert!(a.ladder_ts.is_empty(), "panel needs --ladder-t none");
+        assert!(!a.construct_only, "panel does not use --construct-only");
+    }
     a
 }
 
@@ -2415,6 +2485,180 @@ fn target_curve(p: u64, tower: &Tower, need: usize, rng: &mut StdRng) -> (PrimeC
     }
 }
 
+/// Construct a nonsingular curve with three rational 2-torsion abscissae.
+/// Its cubic is (x-e1)(x-e2)(x-e3), with e1+e2+e3=0.
+fn target_curve_two_torsion(
+    p: u64,
+    tower: &Tower,
+    need: usize,
+    rng: &mut StdRng,
+) -> (PrimeCurve, Vec<u64>, (u64, u64)) {
+    loop {
+        let e1 = rng.gen_range(0..p);
+        let e2 = rng.gen_range(0..p);
+        let e3 = subm(0, addm(e1, e2, p), p);
+        if e1 == e2 || e1 == e3 || e2 == e3 {
+            continue;
+        }
+        let a = addm(addm(mulm(e1, e2, p), mulm(e1, e3, p), p), mulm(e2, e3, p), p);
+        let b = subm(0, mulm(mulm(e1, e2, p), e3, p), p);
+        assert!(nonsingular(a, b, p));
+        let curve = PrimeCurve { p, a, b };
+        let on: Vec<u64> = tower
+            .v
+            .iter()
+            .copied()
+            .filter(|&x| curve.legendre(curve.rhs(x)) == 1)
+            .collect();
+        if on.len() >= need {
+            let mut roots = [e1, e2, e3];
+            roots.sort_unstable();
+            return (curve, on, (roots[0], roots[1]));
+        }
+    }
+}
+
+fn mobius_u(x: u64, e1: u64, e2: u64, p: u64) -> Option<u64> {
+    let den = subm(x, e2, p);
+    (den != 0).then(|| mulm(subm(x, e1, p), invm(den, p), p))
+}
+
+/// A local three-arm diagnostic for KT-010. All presentations come from the
+/// same system; each equation is cleared by its own variable degrees.
+fn run_presentation_panel(
+    cell: &Cell,
+    a: &Args,
+    sink: &mut Sink,
+    tower: &Tower,
+    rng: &mut StdRng,
+) -> bool {
+    let p = a.p;
+    let (curve, on, (e1, e2)) = target_curve_two_torsion(p, tower, cell.m, rng);
+    let target = loop {
+        let Some(target) = plant(&curve, tower, cell.m, &on, rng) else {
+            continue;
+        };
+        let sol = target.solution.as_ref().expect("planted target has a solution");
+        if target.x_r != e2 && sol.iter().all(|&x| x != e2) {
+            break target;
+        }
+    };
+    let (raw, n, Some(sol), _) = system(Control::Tower, tower, &curve, cell.m, &target, 1, rng)
+    else {
+        unreachable!("the panel uses one planted tower target")
+    };
+    let degrees: Vec<Vec<u32>> = raw.iter().map(Pol::variable_degrees).collect();
+    let affine_num: Vec<Pol> = (0..n)
+        .map(|i| Pol::var(n, i).add(&Pol::constant(n, 1, p), p))
+        .collect();
+    let mobius_num: Vec<Pol> = (0..n)
+        .map(|i| {
+            Pol::var(n, i)
+                .scale(e2, p)
+                .sub(&Pol::constant(n, e1, p), p)
+        })
+        .collect();
+    let mobius_den: Vec<Pol> = (0..n)
+        .map(|i| Pol::var(n, i).sub(&Pol::constant(n, 1, p), p))
+        .collect();
+    let one: Vec<Pol> = (0..n).map(|_| Pol::constant(n, 1, p)).collect();
+    let affine: Vec<Pol> = raw
+        .iter()
+        .map(|f| f.substitute_cleared(&affine_num, &one, p))
+        .collect();
+    let mobius: Vec<Pol> = raw
+        .iter()
+        .map(|f| f.substitute_cleared(&mobius_num, &mobius_den, p))
+        .collect();
+    let affine_sol: Vec<u64> = sol.iter().map(|&x| subm(x, 1, p)).collect();
+    let mobius_sol: Vec<u64> = sol
+        .iter()
+        .map(|&x| mobius_u(x, e1, e2, p).expect("planted x avoids e2"))
+        .collect();
+    assert!(mobius_sol.iter().all(|&u| u != 1), "Möbius chart denominator is zero");
+    for (name, eqs, values) in [
+        ("x", &raw, &sol),
+        ("affine", &affine, &affine_sol),
+        ("mobius", &mobius, &mobius_sol),
+    ] {
+        for (j, f) in eqs.iter().enumerate() {
+            assert_eq!(f.eval(values, p), 0, "{name} equation {j} rejects the planted point");
+        }
+    }
+    let d_max = raw
+        .iter()
+        .chain(&affine)
+        .chain(&mobius)
+        .map(Pol::degree)
+        .max()
+        .unwrap_or(1);
+    let max_degree = a.cap.unwrap_or(n as u32 + d_max + 6);
+    let mut arms = vec![
+        ("x", raw, sol),
+        ("affine", affine, affine_sol),
+        ("mobius", mobius, mobius_sol),
+    ];
+    let rotation = (cell.m + 2 * cell.kind as usize) % arms.len();
+    arms.rotate_left(rotation);
+    let order: Vec<&str> = arms.iter().map(|(name, _, _)| *name).collect();
+    let target_u = mobius_u(target.x_r, e1, e2, p).expect("target x avoids e2");
+    let mut all_finished = true;
+    for (arm_index, (name, eqs, values)) in arms.iter().enumerate() {
+        let exported = a.export.as_ref().map(|dir| {
+            let id = format!(
+                "panel-{}-m{}-t{}-{}-p{}", cell.kind.name(), cell.m, cell.t, name, p
+            );
+            export_system(dir, &id, eqs, n, p, Some(values))
+        });
+        let started = Instant::now();
+        let measured = measure(
+            eqs,
+            n,
+            p,
+            Some(values),
+            max_degree,
+            Duration::from_secs(a.budget),
+            a.stop_below,
+        );
+        let r = Outcome::from_f4(&measured);
+        all_finished &= !r.timed_out;
+        let mut row = json!({
+            "schema": "pkm-presentation-panel/v1",
+            "kind": cell.kind.name(), "m": cell.m, "t": cell.t, "p": p,
+            "seed": a.seed, "presentation": name,
+            "arm_index": arm_index, "arm_order": order,
+            "curve": {"a": curve.a, "b": curve.b, "two_torsion_e1": e1, "two_torsion_e2": e2},
+            "target_x": target.x_r, "target_u": target_u,
+            "n_vars": n, "n_equations": eqs.len(),
+            "input_degrees": eqs.iter().map(Pol::degree).collect::<Vec<_>>(),
+            "original_variable_degrees": degrees,
+            "all_planted_denominators_nonzero": true,
+            "max_degree_bound": max_degree,
+            "solving_degree_max": r.solving_degree_max,
+            "last_productive_degree": r.last_productive_degree,
+            "degree_reached": r.degree_reached,
+            "max_cols_to_solution": r.max_cols_to_solution,
+            "max_cols": r.max_cols, "max_rows": r.max_rows,
+            "steps": r.steps, "ms": r.ms,
+            "wall_s": started.elapsed().as_secs_f64(),
+            "timed_out": r.timed_out,
+            "planted_ok": r.planted_ok,
+            "boundary_saturation": false,
+        });
+        if let (Some((id, sha)), Some(obj)) = (exported, row.as_object_mut()) {
+            obj.insert("export_id".into(), json!(id));
+            obj.insert("export_sha256".into(), json!(sha));
+        }
+        eprintln!(
+            "panel {} m={} t={} {}: D={} cols={} timeout={} planted={:?}",
+            cell.kind.name(), cell.m, cell.t, name,
+            r.solving_degree_max, r.max_cols, r.timed_out, r.planted_ok
+        );
+        sink.push(row);
+    }
+    all_finished
+}
+
 struct Cell {
     kind: Kind,
     m: usize,
@@ -2438,6 +2682,9 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
     } else {
         build_tower(cell.kind, p, cell.t, &a.degrees, &mut rng)
     };
+    if a.presentation_panel {
+        return run_presentation_panel(cell, a, sink, &tower, &mut rng);
+    }
     let (curve, on) = target_curve(p, &tower, cell.m.max(2), &mut rng);
     let mut targets = Vec::new();
     let planted = if cell.t > a.planted_max_t && cell.control != Control::Ladder {
@@ -2914,6 +3161,41 @@ fn main() {
 mod tests {
     use super::*;
     use sha2::{Digest, Sha256};
+
+    #[test]
+    fn mobius_clearing_agrees_with_rational_substitution_on_open_chart() {
+        let (p, e1, e2) = (101, 2, 7);
+        let (x0, x1) = (Pol::var(2, 0), Pol::var(2, 1));
+        let f = x0
+            .pow(2, p)
+            .mul(&x1, p)
+            .add(&x0.scale(3, p), p)
+            .add(&Pol::constant(2, 5, p), p);
+        assert_eq!(f.variable_degrees(), vec![2, 1]);
+        let numerators: Vec<Pol> = (0..2)
+            .map(|i| Pol::var(2, i).scale(e2, p).sub(&Pol::constant(2, e1, p), p))
+            .collect();
+        let denominators: Vec<Pol> = (0..2)
+            .map(|i| Pol::var(2, i).sub(&Pol::constant(2, 1, p), p))
+            .collect();
+        let cleared = f.substitute_cleared(&numerators, &denominators, p);
+        for a in [0, 1, 5, 9, 42, 100] {
+            for b in [0, 1, 5, 9, 42, 100] {
+                let xs = [a, b];
+                let us = xs.map(|x| mobius_u(x, e1, e2, p).unwrap());
+                assert!(us.iter().all(|&u| u != 1));
+                for i in 0..2 {
+                    assert_eq!(
+                        mulm(subm(mulm(e2, us[i], p), e1, p), invm(subm(us[i], 1, p), p), p),
+                        xs[i]
+                    );
+                }
+                let factor = mulm(powm(subm(us[0], 1, p), 2, p), subm(us[1], 1, p), p);
+                assert_eq!(cleared.eval(&us, p), mulm(f.eval(&xs, p), factor, p));
+            }
+        }
+        assert_eq!(mobius_u(e2, e1, e2, p), None);
+    }
 
     fn det_seed(replicate: usize, instance: &str, phase: &str, stream: &str) -> u64 {
         let key = format!(
