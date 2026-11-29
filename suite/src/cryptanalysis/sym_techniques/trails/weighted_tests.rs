@@ -345,3 +345,20 @@ fn aes_deeper_rounds_report() {
     let _ = aes_run(1, Direction::Linear, 5_000_000);
     let _ = aes_run(2, Direction::Linear, 3_000_000);
 }
+
+#[test]
+fn panel_technique_runs_on_aes_and_present() {
+    use crate::cryptanalysis::sym_techniques::panel::BestTrailProbabilityTechnique;
+    use crate::cryptanalysis::sym_techniques::{Budget, Technique};
+    for p in [aes128::reduced(4, false), present80::present80()] {
+        let t = std::time::Instant::now();
+        let r = BestTrailProbabilityTechnique.run(&p, &Budget::default());
+        eprintln!(
+            "panel BestTrailProbability on {}: {:?}: {}",
+            p.name,
+            t.elapsed(),
+            r.outcome
+        );
+        assert_eq!(r.outcome["status"], "ok");
+    }
+}
