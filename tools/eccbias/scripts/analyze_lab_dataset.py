@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a generated dataset tree into the committed demonstration package.
 
-    scripts/analyze_lab_dataset.py <dataset root with keys> <output package dir>
+    scripts/analyze_lab_dataset.py <dataset root with keys or scale-mode sources> <output package dir> [--threshold X]
 
 Steps (all through the eccbias CLI/API so the package is reproducible from the keys):
   1. dist: dist.<trans>.json + meta.json (without key files) per source, for the four transformations
@@ -39,7 +39,7 @@ def is_test(name):
     return ' run2 ' in name or ' seed2 ' in name
 
 
-def main(root, out):
+def main(root, out, threshold=None):
     os.makedirs(out, exist_ok=True)
     dist_dir = os.path.join(out, 'dist')
     groups_dir = os.path.join(out, 'groups')
@@ -47,8 +47,39 @@ def main(root, out):
     for d in (dist_dir, groups_dir, model_dir):
         os.makedirs(d, exist_ok=True)
 
-    # 1. distributions (compact JSON keeps every dist under the repository's 64 KiB data threshold)
-    run('eccbias', 'dist', '-i', root, '-o', dist_dir, *sum([['-t', t] for t in TRANS], []))
+    # 1. distributions. Sources written by `eccbias gen --dist-only` (scale mode) already carry their
+    #    dist.*.json over all keys and only a key sample; those are copied, never recomputed from the sample.
+    #    Sources with full key files get their distributions computed here.
+    precomputed = []
+    to_compute = []
+    for ds in dataset.DataSet.find(root):
+        if all(os.path.exists(ds.dist_path(t)) for t in TRANS):
+            precomputed.append(ds)
+        elif ds.has_keys():
+            to_compute.append(ds)
+    for ds in precomputed:
+        out_dir = os.path.join(dist_dir, os.path.relpath(ds.path, root))
+        os.makedirs(out_dir, exist_ok=True)
+        for t in TRANS:
+            shutil.copy2(ds.dist_path(t), os.path.join(out_dir, 'dist.{}.json'.format(t)))
+        for extra in ('provenance.json',):
+            if os.path.exists(os.path.join(ds.path, extra)):
+                shutil.copy2(os.path.join(ds.path, extra), os.path.join(out_dir, extra))
+        meta = dict(ds.meta)
+        meta['files'] = []
+        with open(os.path.join(out_dir, 'meta.json'), 'w') as fh:
+            json.dump(meta, fh, indent=2, sort_keys=True)
+    if to_compute:
+        # eccbias dist walks a root; give it a temporary tree of links to the sources that need computing
+        tmp_root = os.path.join(out, '_compute')
+        shutil.rmtree(tmp_root, ignore_errors=True)
+        for ds in to_compute:
+            link = os.path.join(tmp_root, os.path.relpath(ds.path, root))
+            os.makedirs(os.path.dirname(link), exist_ok=True)
+            os.symlink(os.path.abspath(ds.path), link)
+        run('eccbias', 'dist', '-i', tmp_root, '-o', dist_dir, *sum([['-t', t] for t in TRANS], []))
+        shutil.rmtree(tmp_root)
+    print('distributions: {} precomputed (scale mode), {} computed from keys'.format(len(precomputed), len(to_compute)))
     for dirpath, _, files in os.walk(dist_dir):
         for f in files:
             if f.startswith('dist.') and f.endswith('.json'):
@@ -58,11 +89,22 @@ def main(root, out):
                 with open(p, 'w') as fh:
                     json.dump(d, fh, separators=(',', ':'))
 
-    # 2. clustering
-    summary = {'sources': {}, 'groups': {}, 'aa_pairs': {}, 'evaluation': {}}
+    # 2. clustering. The cut follows docs/SCALE_PROTOCOL.md §4.3: three times the expected A/A distance of
+    #    the smallest source in the batch (two samples of its size from one distribution), per transformation;
+    #    never below 0.05, and the fixed 1.0 of the 2026-11-29 demonstration when --threshold is given.
+    summary = {'sources': {}, 'groups': {}, 'aa_pairs': {}, 'evaluation': {}, 'thresholds': {}}
     for t in TRANS:
+        dists = [features.Distribution.load(ds.dist_path(t)) for ds in dataset.DataSet.find(dist_dir)
+                 if os.path.exists(ds.dist_path(t))]
+        dists = [d for d in dists if d.total > 0]
+        if threshold is None and dists:
+            smallest = min(dists, key=lambda d: d.total)
+            cut = max(0.05, 3 * tbl.expected_aa_distance(smallest, smallest))
+        else:
+            cut = threshold if threshold is not None else 1.0
+        summary['thresholds'][t] = {'cut': cut, 'smallest_records': min((d.total for d in dists), default=0)}
         plots = ['--plots'] if t in ('scalar_v1', 'nonce_v1') else []
-        run('eccbias', 'group', '-i', dist_dir, '-o', groups_dir, '-t', t, *plots)
+        run('eccbias', 'group', '-i', dist_dir, '-o', groups_dir, '-t', t, '--threshold', str(cut), *plots)
         with open(os.path.join(groups_dir, 'groups.{}.json'.format(t))) as fh:
             summary['groups'][t] = json.load(fh)
         with open(os.path.join(groups_dir, 'distances.{}.json'.format(t))) as fh:
@@ -137,4 +179,11 @@ def main(root, out):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('root')
+    ap.add_argument('out')
+    ap.add_argument('--threshold', type=float, default=None,
+                    help='fixed clustering cut; default: 3 x expected A/A distance of the smallest source')
+    a = ap.parse_args()
+    main(a.root, a.out, a.threshold)

@@ -21,9 +21,9 @@ _GO_SOURCE = r'''
 package main
 
 import (
-	"crypto/ecdh"
+	//ECDH// "crypto/ecdh"
 	"crypto/ecdsa"
-	"crypto/ed25519"
+	//ED25519// "crypto/ed25519"
 	"crypto/elliptic"
 	"crypto/rand"
 	"crypto/sha256"
@@ -33,6 +33,8 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	//OLDSIG// "encoding/asn1"
+	//OLDSIG// "math/big"
 )
 
 type rec struct {
@@ -57,20 +59,20 @@ func main() {
 	for i := 0; i < count; i++ {
 		var r rec
 		switch curve {
-		case "X25519":
-			k, err := ecdh.X25519().GenerateKey(rand.Reader)
-			if err != nil { panic(err) }
-			r.D = hex.EncodeToString(k.Bytes())
-			r.Pub = hex.EncodeToString(k.PublicKey().Bytes())
-			p8, _ := x509.MarshalPKCS8PrivateKey(k)
-			r.Pkcs8 = hex.EncodeToString(p8)
-		case "Ed25519":
-			pub, priv, err := ed25519.GenerateKey(rand.Reader)
-			if err != nil { panic(err) }
-			r.D = hex.EncodeToString(priv.Seed())
-			r.Pub = hex.EncodeToString(pub)
-			p8, _ := x509.MarshalPKCS8PrivateKey(priv)
-			r.Pkcs8 = hex.EncodeToString(p8)
+		//ECDH// case "X25519":
+		//ECDH// 	k, err := ecdh.X25519().GenerateKey(rand.Reader)
+		//ECDH// 	if err != nil { panic(err) }
+		//ECDH// 	r.D = hex.EncodeToString(k.Bytes())
+		//ECDH// 	r.Pub = hex.EncodeToString(k.PublicKey().Bytes())
+		//ECDH// 	p8, _ := x509.MarshalPKCS8PrivateKey(k)
+		//ECDH// 	r.Pkcs8 = hex.EncodeToString(p8)
+		//ED25519// case "Ed25519":
+		//ED25519// 	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+		//ED25519// 	if err != nil { panic(err) }
+		//ED25519// 	r.D = hex.EncodeToString(priv.Seed())
+		//ED25519// 	r.Pub = hex.EncodeToString(pub)
+		//ED25519// 	p8, _ := x509.MarshalPKCS8PrivateKey(priv)
+		//ED25519// 	r.Pkcs8 = hex.EncodeToString(p8)
 		default:
 			var c elliptic.Curve
 			switch curve {
@@ -87,11 +89,14 @@ func main() {
 			r.Y = k.Y.Text(16)
 			s1, _ := x509.MarshalECPrivateKey(k)
 			r.Sec1 = hex.EncodeToString(s1)
-			p8, _ := x509.MarshalPKCS8PrivateKey(k)
-			r.Pkcs8 = hex.EncodeToString(p8)
+			//PKCS8// p8, _ := x509.MarshalPKCS8PrivateKey(k)
+			//PKCS8// r.Pkcs8 = hex.EncodeToString(p8)
 			for _, m := range msgs {
 				h := sha256.Sum256(m)
-				sig, err := ecdsa.SignASN1(rand.Reader, k, h[:])
+				//NEWSIG// sig, err := ecdsa.SignASN1(rand.Reader, k, h[:])
+				//OLDSIG// rr, ss, err := ecdsa.Sign(rand.Reader, k, h[:])
+				//OLDSIG// var sig []byte
+				//OLDSIG// if err == nil { sig, err = asn1.Marshal(struct{ R, S *big.Int }{rr, ss}) }
 				if err != nil { panic(err) }
 				r.Sigs = append(r.Sigs, hex.EncodeToString(sig))
 			}
@@ -115,14 +120,43 @@ class Go(Generator):
         out = subprocess.run([self.binary, 'version'], check=True, capture_output=True, text=True).stdout
         return out.split()[2].lstrip('go')
 
+    def version_tuple(self):
+        parts = self.version().split('.')
+        return tuple(int(''.join(ch for ch in p if ch.isdigit()) or 0) for p in parts[:2])
+
     def curves(self):
-        return ['P-224', 'P-256', 'P-384', 'P-521', 'X25519', 'Ed25519']
+        v = self.version_tuple()
+        out = ['P-224', 'P-256', 'P-384', 'P-521']
+        if v >= (1, 20):
+            out.append('X25519')   # crypto/ecdh
+        if v >= (1, 13):
+            out.append('Ed25519')  # crypto/ed25519 in the standard library
+        return out
+
+    def go_source(self):
+        """Specialise the program for the installed Go: crypto/ecdh needs 1.20, crypto/ed25519 1.13,
+        ecdsa.SignASN1 1.15 (older Go signs with ecdsa.Sign and DER-encodes r, s itself), MarshalPKCS8PrivateKey 1.10."""
+        v = self.version_tuple()
+        text = _GO_SOURCE
+        for marker, keep in (('//ECDH// ', v >= (1, 20)), ('//ED25519// ', v >= (1, 13)),
+                             ('//NEWSIG// ', v >= (1, 15)), ('//OLDSIG// ', v < (1, 15)),
+                             ('//PKCS8// ', v >= (1, 10))):
+            lines = []
+            for line in text.splitlines():
+                stripped = line.lstrip('\t ')
+                if stripped.startswith(marker):
+                    if keep:
+                        lines.append(line.replace(marker, '', 1))
+                else:
+                    lines.append(line)
+            text = '\n'.join(lines) + '\n'
+        return text
 
     def generate(self, curve, count, sign=True):
         with tempfile.TemporaryDirectory(prefix='eccbias-go-') as tmp:
             src = os.path.join(tmp, 'main.go')
             with open(src, 'w') as f:
-                f.write(_GO_SOURCE)
+                f.write(self.go_source())
             msgs = [MESSAGES[m].hex() for m, _ in SIGN_PLAN] if sign else []
             env = dict(os.environ, GOFLAGS='-mod=mod', GO111MODULE='off', GOCACHE=os.path.join(tmp, 'cache'),
                        GOPATH=os.path.join(tmp, 'gopath'))
