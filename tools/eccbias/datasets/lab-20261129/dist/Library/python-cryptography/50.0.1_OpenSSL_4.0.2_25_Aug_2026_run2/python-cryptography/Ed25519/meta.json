@@ -1,0 +1,12 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Library",
+    "curve": "Ed25519",
+    "generator": "python-cryptography",
+    "name": "python-cryptography",
+    "version": "50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2"
+  }
+}
