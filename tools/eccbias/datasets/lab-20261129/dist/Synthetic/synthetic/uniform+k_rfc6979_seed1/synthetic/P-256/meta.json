@@ -1,0 +1,13 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Synthetic",
+    "curve": "P-256",
+    "generator": "synthetic",
+    "name": "synthetic",
+    "seed": 1,
+    "version": "uniform+k_rfc6979 seed1"
+  }
+}

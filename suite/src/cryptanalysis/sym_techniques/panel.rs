@@ -600,8 +600,11 @@ impl Technique for BestTrailProbabilityTechnique {
 /// any small budget and are skipped and flagged).
 pub const DIVISION_CONFLICTS: u64 = 1_000;
 
-/// Wall-clock limit of the bit-level search of [`DivisionPropertyTechnique`]
-/// (checked between queries; the cell reports a budget note when it is hit).
+/// Wall-clock cap of the bit-level search of [`DivisionPropertyTechnique`]:
+/// the search stops at `min(DIVISION_WALL, remaining panel wall budget)`
+/// (checked between queries). When the deadline is hit the cell sets
+/// `budget_exhausted` and a `note`, and its status is `"budget_exhausted"`
+/// (not `"not_found"`) if nothing was found before it.
 pub const DIVISION_WALL: std::time::Duration = std::time::Duration::from_secs(10);
 
 /// `integral::division_property::longest_integral_distinguisher_until` over all
@@ -622,10 +625,8 @@ impl Technique for DivisionPropertyTechnique {
     fn run(&self, p: &Primitive, budget: &Budget) -> TechniqueResult {
         let id = self.id();
         guarded(id, p, || {
-            if budget.wall_expired() {
-                return exhausted(id, p, "wall clock expired before start");
-            }
-            let deadline = std::time::Instant::now() + DIVISION_WALL;
+            let remaining = budget.max_wall.saturating_sub(budget.started.elapsed());
+            let deadline = std::time::Instant::now() + DIVISION_WALL.min(remaining);
             match longest_integral_distinguisher_until(
                 p,
                 p.num_rounds(),
@@ -644,19 +645,23 @@ impl Technique for DivisionPropertyTechnique {
                             "balanced_bits": d.balanced_bits.len(),
                         })
                     });
-                    let status = if best.is_some() { "ok" } else { "not_found" };
-                    let r = result(
-                        id,
-                        p,
-                        Cost::default(),
-                        json!({
-                            "status": status,
-                            "best": best,
-                            "best_word_rounds": s.best_word.as_ref().map(|d| d.rounds),
-                            "bit_candidates_tried": s.bit_candidates_tried,
-                        }),
-                        s.budget_exhausted,
-                    );
+                    let status = if best.is_some() {
+                        "ok"
+                    } else if s.budget_exhausted {
+                        "budget_exhausted"
+                    } else {
+                        "not_found"
+                    };
+                    let mut outcome = json!({
+                        "status": status,
+                        "best": best,
+                        "best_word_rounds": s.best_word.as_ref().map(|d| d.rounds),
+                        "bit_candidates_tried": s.bit_candidates_tried,
+                    });
+                    if s.budget_exhausted {
+                        outcome["note"] = json!("bit-level search stopped at deadline");
+                    }
+                    let r = result(id, p, Cost::default(), outcome, s.budget_exhausted);
                     if p.name.to_ascii_lowercase().starts_with("present") {
                         with_budget_note(
                             r,
@@ -1453,4 +1458,34 @@ pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
         Box::new(HashLocalCollisionTechnique),
         Box::new(HashMdGenericTechnique),
     ]
+}
+
+#[cfg(test)]
+mod division_deadline_tests {
+    use super::*;
+    use crate::cryptanalysis::sym_ir::primitives::chacha::chacha;
+    use crate::cryptanalysis::sym_ir::primitives::present80::present80;
+
+    /// A zero wall budget stops the bit-level search at its deadline: the
+    /// cell is `budget_exhausted` with a note, not a `not_found` negative.
+    #[test]
+    fn division_property_deadline_is_budget_exhausted_with_note() {
+        // ChaCha has no word-level result, so nothing is found before the
+        // deadline: status budget_exhausted, not a not_found negative.
+        let p = chacha(4);
+        let budget = Budget {
+            max_wall: std::time::Duration::ZERO,
+            ..Budget::default()
+        };
+        let r = DivisionPropertyTechnique.run(&p, &budget);
+        assert!(r.budget_exhausted);
+        assert_eq!(r.outcome["status"], "budget_exhausted", "{}", r.outcome);
+        assert_eq!(r.outcome["note"], "bit-level search stopped at deadline");
+        // PRESENT keeps its word-level result: status ok, but the note and
+        // the exhausted flag are still reported.
+        let r = DivisionPropertyTechnique.run(&present80(), &budget);
+        assert!(r.budget_exhausted);
+        assert_eq!(r.outcome["status"], "ok");
+        assert_eq!(r.outcome["note"], "bit-level search stopped at deadline");
+    }
 }

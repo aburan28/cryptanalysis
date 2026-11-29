@@ -7,6 +7,32 @@ After collapsing 1,246 duplicate projected rows, 3,664 unique elliptic
 rows remained. Their sparse rank was 3,664, with no dependency.
 [pcc:unverified]
 
+For the full index-calculus interpretation, the fixed factor base has
+4,946 projected seed columns. **Zero** of the 3,664 unique rows lies
+entirely in that base, so usable closed-row yield and closed rank are
+both zero. One known anchor would raise the available rank by at most
+one, far short of 4,946 columns. The 49.1% split-section yield is
+therefore not a 49.1% usable-relation yield. [pcc:unverified]
+
+## Large-prime recombination
+
+Treat the 7,328 off-base residual points as large-prime columns.
+Exact modular elimination of their submatrix gives rank 3,664 on
+3,664 unique rows: its left kernel has dimension zero. Replaying
+left-kernel witnesses against the full rows therefore produces no
+additional closed relation and leaves the full-IC rank gate false.
+The source includes shared-large-prime and even-cycle controls that
+produce closed rows, plus an odd-cycle control that does not cancel
+with the observed all-positive residual coefficients. [pcc:unverified]
+
+The double-large-prime graph approach in
+[Diem's plane-curve index-calculus analysis](https://www.math.uni-leipzig.de/MI/diem/preprints/small-degree-exact.pdf)
+motivates this test. In the measured panel, every residual column is
+private, so the two-residual edges form a matching and have no
+recombination opportunity. This is a property of this fixed schedule,
+not a general impossibility result for other line families.
+[pcc:unverified]
+
 ## Why the raw yield did not close the matrix
 
 The 4,910/10,000 raw split-section rate is 49.1%, as expected from solving
@@ -29,6 +55,10 @@ linear dependency suitable for log recovery was found. [pcc:unverified]
 | Fully split sections | 4,910 |
 | Duplicate projected rows / unique rows | 1,246 / 3,664 |
 | Sparse rank / left nullity after deduplication | 3,664 / 0 |
+| Fixed-base closed rows / closed rank | 0 / 0 |
+| Fixed-base rank gate | failed |
+| Residual submatrix rank / left nullity | 3,664 / 0 |
+| Recombined closed rows / rank | 0 / 0 |
 | New residual columns / private residual columns | 7,328 / 7,328 |
 | Unique rows with a private column | 3,664 / 3,664 |
 
@@ -36,8 +66,9 @@ The source pulls the standard curve parameters from OpenSSL and checks
 the P-192 prime and subgroup order. GMP computes roots and line sections;
 OpenSSL separately evaluates each projected elliptic point and group sum.
 The program recomputes sparse rank modulo the subgroup order and verifies
-any dependency against the original rows. The optimized local run exited
-zero in 0.275 seconds with 21,368 KiB peak RSS; these are local resource
+any dependency against the original rows. It also computes the closed-row
+rank using only the fixed projected seed base. The updated optimized
+local run exited zero in 0.281 seconds with 21,368 KiB peak RSS; these are local resource
 observations, not a comparison with another algorithm. An AddressSanitizer
 and UndefinedBehaviorSanitizer replay produced the same integer counts
 and exited zero, with leak detection disabled because the workspace's
@@ -52,3 +83,88 @@ inputs and the local run record.
 This evidence covers one deterministic relation family and pair schedule.
 It does not rule out other factor-base or large-prime strategies, and it
 does not establish a speedup or recover a P-192 scalar. [pcc:unverified]
+
+The [factor-base analysis](FACTOR_BASE_ANALYSIS.md) gives the precise
+embedding through the quartic Jacobian and the scale that a new
+structured relation family would need to overcome.
+
+## GitHub Actions artifact: exact F103 closure control
+
+The [crypto workflow run](https://github.com/isogeny-labs/crypto/actions/runs/46227066017)
+produced artifact `quartic-factor-base-f103-46227066017` (ID
+`15296387762`); the [cryptanalysis workflow run](https://github.com/isogeny-labs/cryptanalysis/actions/runs/46227071533)
+produced `quartic-factor-base-f103-46227071533` (ID `15295753716`).
+Both runs passed. GitHub reports expiry on 2027-02-27 under the requested
+90-day retention. The workflow runs the fixed F103 source, checks its
+SHA-256 `4d75757819552eae93fd1e0f3139da767d24913dc709f57a11424412e340eea1`,
+checks JSONL SHA-256
+`8c1dc0f07a48a20bec9443bff8823df490c77f4006c608e053c7a61b3fd1acfa`,
+and uploads those two files plus `SHA256SUMS`. Both downloaded ZIPs
+contained all three files; independent local rehashing matched both
+expected values, and the uncompressed files were byte-identical
+across repositories. [pcc:unverified]
+
+The eight-base sweep shows an exact geometric positive control. At
+B=12, one line is directly closed, while residual cancellation gives
+14 nonzero closed rows of rank 11. At B=20, four lines are directly
+closed and 87 recombinations give closed rank 19. The full relation
+matrix has rank 55 on the 56 signed elliptic representatives. With
+anchor `(0,18)` assigned log 1, target `(102,29)` has recovered log
+20; the source checks every recovered point by scalar multiplication.
+The independently computed residual graph rank equals modular
+elimination at every base size. These are F103 results; the P-192
+panel above remains at zero closed rank. [pcc:unverified]
+
+## Structured horizontal residual completion (P-192 pilot)
+
+The [frozen protocol](PROTOCOL.md) extends each distinct off-base residual
+of the original 10,000-pair secant panel by the horizontal quartic line
+through it. The independent Python producer verifies every secant and
+horizontal projected sum in the elliptic group, eliminates residual
+columns modulo the P-192 subgroup order, and replays every closed-row
+witness against the full rows. Its deterministic source SHA-256 is
+`2069d691d2195d7663eae8add2dbc0bee6741abf50ec5651f1a4efd205451ee4`;
+its deterministic JSON result SHA-256 is
+`3e0743d74ea828699b48ce84a66a1f5b6fe4d4a3ea1fd87d4f8e6f25f76fbbcd`.
+The GitHub Actions upload workflow stores the source, result, and local
+resource receipt. The [crypto run](https://github.com/isogeny-labs/crypto/actions/runs/46229156408)
+passed with artifact `p192-horizontal-residual-46229156408` (ID
+`15297626101`); the [cryptanalysis run](https://github.com/isogeny-labs/cryptanalysis/actions/runs/46229160860)
+passed with artifact `p192-horizontal-residual-46229160860` (ID
+`15296982314`). GitHub reports expiry on 2027-02-27. Both downloaded
+ZIPs passed every entry in their `SHA256SUMS`; their source and
+`results.json` bytes matched across repositories. Runner resource receipts
+were 2.536 seconds / 36,776 KiB (crypto) and 2.524 seconds / 36,800 KiB
+(cryptanalysis), measured on their respective runners. [pcc:unverified]
+
+| Pilot count | Value |
+|---|---:|
+| Original unique secant rows / private residuals | 3,664 / 7,328 |
+| Horizontal attempts / rational three-point sections | 7,328 / 3,661 |
+| New companion base columns / overlap with original residuals | 7,322 / 0 |
+| Secants with both residuals horizontally completed | 936 |
+| Combined rows / residual-only rank / left nullity | 7,325 / 6,389 / 936 |
+| Recombined nonzero closed rows / closed rank | 936 / 936 |
+| Expanded base / active closed-row support | 12,268 / 5,347 |
+| Active support from original seeds / new companions | 1,603 / 3,744 |
+| Private active columns / closed rows with a private column | 5,094 / 936 |
+| Expanded-base and active-support necessary rank gates | false / false |
+
+The structured second line succeeds in *reusing* residuals and raising
+closed rank from zero to 936. It also adds two distinct off-base
+companions per accepted horizontal section. All 936 closed rows have a
+private active-base column, so they are independent but do not cover
+the 5,347 active columns, much less the 12,268-column expanded base.
+The horizontal projected row is the ordinary elliptic line at fixed
+`y=v^2`; this construction is a measured incidence mechanism, not a
+P-192 logarithm recovery or speedup. [pcc:unverified]
+
+The local producer completed in 2.125 seconds with 30,420 KiB peak RSS
+on this workspace. Those are local resource observations, not a matched
+algorithm benchmark. The deterministic JSON matched a second complete
+replay byte for byte; the wall/RSS receipt is emitted separately.
+The next discriminating construction must reuse the *companions* across
+rows, or close residuals while adding fewer new base columns. Diem's
+[stagewise large-prime tree](https://www.numdam.org/article/JTNB_2012__24_3_639_0.pdf)
+is the published reference for the former direction, with base size
+on the order of `sqrt(p)` for a plane quartic. [pcc:unverified]
