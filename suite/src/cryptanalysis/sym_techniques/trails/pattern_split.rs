@@ -36,7 +36,8 @@
 //! 2. **Bound per pattern.** A trail with pattern `p` weighs at least
 //!    `base(p)`, the sum over its active S-boxes of the smallest positive
 //!    S-box weight (`6 A` for AES differentials, whose DDT weights are 6
-//!    and 7).
+//!    and 7). The search refuses S-boxes with an active transition of scaled
+//!    weight 0, for which this bound would be wrong.
 //! 3. **Staircase.** The level `T` starts at the smallest `base` of any
 //!    pattern and rises by one scaled unit. At level `T` every pattern class
 //!    with `base <= T` is asked: is there a trail with exactly this pattern
@@ -101,7 +102,9 @@
 //!
 //! # Results (`[pcc:unverified]`)
 //!
-//! Controls (`pattern_split_tests.rs`), all passing:
+//! Controls (`pattern_split_tests.rs`), all passing, none ignored; release
+//! build, each test under 12 s wall (AES 1, 2, 3 rounds: 0.07 s, 0.2 s,
+//! 0.6 s):
 //!
 //! * AES-128 differential, 1, 2, 3 rounds: exactly 6, 30, 54 (1, 5, 9 active
 //!   S-boxes), asserted with equality in non-ignored tests.
@@ -119,7 +122,9 @@
 //!
 //! AES-128, 4 rounds, differential (test
 //! `aes_four_round_pattern_split_report`, `#[ignore]`d, one thread, release
-//! build, shared 4-core host, 2026-11-29):
+//! build, shared 4-core host, 2026-11-29; whole test 125.6 s wall, of which
+//! about 90 s is the independent direct-rule enumeration control, peak RSS
+//! 469 MB):
 //!
 //! * Word model: minimum 25 active S-boxes. There are 2 143 456 patterns
 //!   with at most 25 active S-boxes, all with exactly 25, in 133 966 orbits
@@ -129,12 +134,16 @@
 //!   `12,3,2,8` 96 / 6; `2,8,12,3`, `3,2,8,12`, `3,12,8,2`, `12,8,2,3`
 //!   24 576 / 1 536 each; `2,3,12,8`, `8,12,3,2` 124 416 / 7 776 each;
 //!   `6,4,6,9`, `9,6,4,6` 147 456 / 9 216 each; `4,6,9,6`, `6,9,6,4`
-//!   746 496 / 46 656 each. Enumeration and orbits: 17 to 21 s
-//!   over three runs.
+//!   746 496 / 46 656 each. Enumeration and orbits: 16.7 s. The list equals
+//!   the direct-rule enumeration of the test file (same 2 143 456 patterns
+//!   and 133 966 classes).
 //! * Staircase: the first level is `6 * 25 = 150`. The first class queried
-//!   (`4,1,4,16`) is SAT at 150 after 433 conflicts
-//!   (0.3 s; 1 query solved: SAT 1, UNSAT 0, Unknown 0; the
-//!   other 133 965 classes are not needed and not queried).
+//!   (`4,1,4,16`) is SAT at 150 after 433 conflicts (0.3 s; 1 solver call:
+//!   SAT 1, UNSAT 0, Unknown 0; search total 18.3 s with enumeration). That
+//!   gives the upper bound `UB = 150`. The patterns that would still need a
+//!   bounded query are those with `6 A < UB`: there are none, since every
+//!   pattern has `A >= 25`. The other 133 965 classes are therefore not
+//!   queried, and no pattern is open.
 //! * **Result: the best 4-round differential trail of AES-128 has weight
 //!   150 (probability `2^-150`), 25 active S-boxes each with DDT entry 4.**
 //!   It is optimal because every trail has at least 25 active S-boxes and
@@ -149,21 +158,28 @@
 //!   round 4  f0f00bfb11332211332211110b888883 -> efef486ce1a0f0e1a0f0e1e148a7a78f
 //!   ```
 //!
-//!   This class carries such a trail for each of the 255 values of its
-//!   first MixColumns column: the 4 first-round S-boxes have free inputs,
-//!   the single second-round S-box and the 4 third-round S-boxes take the
-//!   one output of DDT entry 4 for their input, and the 16 last-round
-//!   S-boxes have free outputs.
+//!   Why this pattern reaches the bound (argument, not a test): every
+//!   non-zero row of the AES DDT has exactly one entry 4 (asserted in the
+//!   tests), and so does every non-zero column, because the S-box is an
+//!   affine map after inversion and inversion is an involution, so its DDT
+//!   is symmetric. Fix the non-zero value `v` of the single active byte
+//!   after the first MixColumns (255 choices): the 4 first-round outputs are
+//!   `MC^-1` of it and each takes the unique input with entry 4; each later
+//!   S-box input is fixed by the linear layer, and each takes its unique
+//!   output with entry 4. Nothing constrains those outputs except that the
+//!   next pattern is reached, which holds for any non-zero values because a
+//!   single active byte into an MDS column activates the whole column.
 //! * Census at level 150 (optional, `R3C_CENSUS=1 R3C_WALL_S=900`; which
-//!   classes carry a weight-150 trail): stopped by the 900 s wall limit
-//!   after 576 of the 133 966 classes, in the order "fewest interior
-//!   S-boxes first": SAT 14, UNSAT 562, Unknown 0, 3 125 677 conflicts,
-//!   883 s; 133 390 classes not queried. The 14 SAT classes are the 14
-//!   classes with 5 interior S-boxes: `4,1,4,16` (1), `16,4,1,4` (1),
-//!   `8,2,3,12` (6), `12,3,2,8` (6). An earlier identical run on the busier
-//!   host reached 477 classes (SAT 14, UNSAT 463). The census is incomplete
-//!   and nothing is claimed about the unqueried classes; a full census at
-//!   this rate would take about 57 hours on one core.
+//!   classes carry a weight-150 trail; statistics only, the optimum does
+//!   not depend on it): stopped by the 900 s wall limit after 559 of the
+//!   133 966 classes, in the order "fewest interior S-boxes first": SAT 14,
+//!   UNSAT 545, Unknown 0, 559 solver calls, 3 042 705 conflicts, 883 s at
+//!   the level (1 011 s for the whole test, peak RSS 468 MB); 133 407
+//!   classes not queried. The 14 SAT classes are exactly the 14 classes
+//!   with 5 interior S-boxes: `4,1,4,16` (1), `16,4,1,4` (1), `8,2,3,12`
+//!   (6), `12,3,2,8` (6). The census is incomplete and nothing is claimed
+//!   about the unqueried classes; a full census at this rate would take
+//!   about 59 hours on one core.
 //!
 //! The 4-round figure is the optimum of the trail (characteristic) weight
 //! only; it says nothing about differentials or about fixed-key behaviour.
@@ -924,6 +940,18 @@ pub fn pattern_split_search(
     if cmin == 0 {
         return Err(TrailError::Unsupported(
             "an S-box has no positive weight class".into(),
+        ));
+    }
+    // `pattern_base` and the forced lowest class indicator charge every
+    // active S-box at least its lowest positive class. That is a valid lower
+    // bound only if no active transition (non-zero input) has scaled weight 0
+    // (a weight that rounds to 0, or a linear transition of correlation 1).
+    if sboxes
+        .iter()
+        .any(|s| s.min_active_weight() != s.classes.first().copied())
+    {
+        return Err(TrailError::Unsupported(
+            "an active S-box transition has scaled weight 0".into(),
         ));
     }
     let wm = WordModel::new(model)?;
