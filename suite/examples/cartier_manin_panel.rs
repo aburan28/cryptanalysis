@@ -2,8 +2,11 @@
 use cryptanalysis_suite::highgenus::ext::Fq;
 use cryptanalysis_suite::highgenus::fp::Fp;
 use cryptanalysis_suite::highgenus::instances::cartier_manin_profile;
+use cryptanalysis_suite::highgenus::jacobi::{jacobian_order, JacobiSumCurve};
 use cryptanalysis_suite::highgenus::poly::Poly;
+use num_traits::ToPrimitive;
 use serde_json::json;
+use sha2::{Digest, Sha256};
 
 fn count_points(f: &Poly, p: u64, degree: usize) -> i64 {
     let field = Fp::new(p).unwrap();
@@ -71,7 +74,118 @@ fn panel_curves(genus: usize, field: &Fp) -> Vec<Poly> {
     curves
 }
 
+fn seeded_curves(genus: usize, field: &Fp, existing: &[Poly]) -> Vec<(u64, Poly)> {
+    let p = field.p();
+    let mut out = Vec::new();
+    for candidate in 0..10000u64 {
+        let mut coeffs = Vec::new();
+        for j in 0..(2 * genus + 1) {
+            let tag = format!("EXP-HUS-HE-003-extension-v1|g={genus}|p={p}|c={candidate}|j={j}");
+            let digest = Sha256::digest(tag.as_bytes());
+            let mut bytes = [0u8; 8];
+            bytes.copy_from_slice(&digest[..8]);
+            coeffs.push(u64::from_le_bytes(bytes) % p);
+        }
+        coeffs.push(1);
+        let f = Poly::from_coeffs(coeffs, field);
+        if f.is_squarefree(field)
+            && !existing.iter().any(|x| x.c == f.c)
+            && !out.iter().any(|(_, x): &(u64, Poly)| x.c == f.c)
+        {
+            out.push((candidate, f));
+        }
+        if out.len() == 3 {
+            return out;
+        }
+    }
+    panic!("seeded panel exhausted candidate cap");
+}
+
+fn run_extension() {
+    let mut rows = Vec::new();
+    for (genus, p, seeded) in [
+        (4usize, 3u64, false),
+        (4, 5, false),
+        (4, 7, true),
+        (2, 11, true),
+    ] {
+        let field = Fp::new(p).unwrap();
+        let lexical = panel_curves(genus, &field);
+        for (index, f) in lexical.iter().enumerate() {
+            let profile = cartier_manin_profile(f, &field).unwrap();
+            let reference = l_mod_p_from_counts(f, p, genus);
+            let reference_p_rank = reference.iter().rposition(|&x| x != 0).unwrap_or(0);
+            assert_eq!(
+                profile.l_mod_p, reference,
+                "L mod p: g={genus} p={p} i={index}"
+            );
+            assert_eq!(
+                profile.p_rank, reference_p_rank,
+                "p-rank: g={genus} p={p} i={index}"
+            );
+            rows.push(json!({"kind":"lex","genus":genus,"p":p,"index":index,
+                "f":f.c,"one_step_rank":profile.one_step_rank,"p_rank":profile.p_rank,
+                "l_mod_p":profile.l_mod_p,"reference_l_mod_p":reference,"pass":true}));
+        }
+        if seeded {
+            for (index, (candidate, f)) in seeded_curves(genus, &field, &lexical).iter().enumerate()
+            {
+                let profile = cartier_manin_profile(f, &field).unwrap();
+                let reference = l_mod_p_from_counts(f, p, genus);
+                let reference_p_rank = reference.iter().rposition(|&x| x != 0).unwrap_or(0);
+                assert_eq!(
+                    profile.l_mod_p, reference,
+                    "L mod p: g={genus} p={p} c={candidate}"
+                );
+                assert_eq!(
+                    profile.p_rank, reference_p_rank,
+                    "p-rank: g={genus} p={p} c={candidate}"
+                );
+                rows.push(json!({"kind":"seeded","genus":genus,"p":p,"index":index,
+                    "candidate":candidate,"f":f.c,"one_step_rank":profile.one_step_rank,
+                    "p_rank":profile.p_rank,"l_mod_p":profile.l_mod_p,
+                    "reference_l_mod_p":reference,"pass":true}));
+            }
+        }
+    }
+    let field = Fp::new(19).unwrap();
+    let f = Poly::from_coeffs(vec![1, 0, 0, 0, 0, 0, 0, 0, 0, 1], &field);
+    let profile = cartier_manin_profile(&f, &field).unwrap();
+    let order = jacobian_order(&JacobiSumCurve::PowerSum { m: 2, n: 9, a: 1 }, 19).unwrap();
+    let order_mod_p = (&order % 19u64).to_u64().unwrap();
+    let l_at_one_mod_p = profile.l_mod_p.iter().sum::<u64>() % 19;
+    assert_eq!(l_at_one_mod_p, order_mod_p, "Jacobi L(1) mod 19");
+    rows.push(json!({"kind":"jacobi_l1_only","genus":4,"p":19,"f":f.c,
+        "one_step_rank":profile.one_step_rank,"p_rank":profile.p_rank,
+        "l_mod_p":profile.l_mod_p,"jacobian_order":order.to_string(),
+        "l_at_one_mod_p":l_at_one_mod_p,"order_mod_p":order_mod_p,"pass":true}));
+    let field = Fp::new(3).unwrap();
+    let nilpotent =
+        cartier_manin_profile(&Poly::from_coeffs(vec![1, 0, 0, 0, 0, 1], &field), &field).unwrap();
+    let ordinary =
+        cartier_manin_profile(&Poly::from_coeffs(vec![0, 1, 0, 0, 0, 1], &field), &field).unwrap();
+    assert_eq!((nilpotent.one_step_rank, nilpotent.p_rank), (1, 0));
+    assert_eq!((ordinary.one_step_rank, ordinary.p_rank), (2, 2));
+    let genus1_rejected =
+        cartier_manin_profile(&Poly::from_coeffs(vec![1, 0, 0, 1], &field), &field).is_err();
+    let singular_rejected =
+        cartier_manin_profile(&Poly::from_coeffs(vec![0, 0, 0, 0, 0, 1], &field), &field).is_err();
+    assert!(genus1_rejected && singular_rejected);
+    assert_eq!(rows.len(), 19);
+    println!(
+        "{}",
+        json!({"schema":"cartier-manin-extension/v1","protocol":"EXP-HUS-HE-003-extension",
+        "rows":rows,"controls":{"nilpotent":true,"ordinary":true,
+        "genus1_rejected":genus1_rejected,"singular_rejected":singular_rejected},
+        "verdict":"PASS_EXTENSION"})
+    );
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--extended") {
+        run_extension();
+        return;
+    }
     let mut rows = Vec::new();
     for genus in [2usize, 3] {
         for p in [3u64, 5, 7] {

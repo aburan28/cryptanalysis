@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Test P-192 antipodal horizontal-fiber secants for recursive residual reuse and closed-rank growth (Codex, started 2026-11-29, branch codex/p192-antipodal-secants-20261129, draft PR #2120). [pcc:unverified]
+- [ ] Implement Control::Det for the frozen workspace KT-002 presentation panel (Codex, started 2026-11-29, branch codex/kt002-det-presentation-20261129; draft PR pending). [pcc:unverified]
 - [ ] Implement Cartier–Manin instance filter with corrected p-rank and L-polynomial mod p semantics; finite-field controls only (Codex, started 2026-11-29, branch codex/cartier-manin-instance-filter-20261129; tracking PR pending). [pcc:unverified]
 - [x] Test P-192 horizontal residual completion as a structured factor-base closure source; measured 936 closed rank against 12,268 expanded columns (Codex, completed 2026-11-29, tracking PR #2108, result PR #2109; artifact run 46229160860). [pcc:unverified]
 - [x] Store and verify F103 quartic factor-base GitHub artifacts (Codex, completed 2026-11-29, source/workflow PR #2101, receipt PR #2102; B=12 closed rank 11, B=20 closed rank 19 and toy target log 20). [pcc:unverified]
@@ -111,6 +111,7 @@ prime-field lift pipeline, while continuing to track the binary/Koblitz source
 and construction gates. [pcc:unverified]
 
 ## Active items (top = next)
+- [ ] Add fail-closed KT-032 height refusals and a checked construction receipt to the PKM pilot (Codex, started 2026-11-29, branch codex/kt032-height-guard-20261129, draft PR #2119; tracking workspace draft PR #228).
 - [ ] eccbias breadth tier on Runpod: stock-distro CPU pods (OpenSSL 1.0.2 to 3.5, libgcrypt 1.7 to 1.11, Go 1.7 to 1.24, pinned Python library versions) running `scale/runpod_cell.sh` at 10^5 keys per cell with A/A replicates and synthetic controls; results fetched over the pod proxy and analysed with the preregistered protocol (Claude Code, started 2026-11-29, branch claude/eccbias-runpod-20261129)
 - [ ] eccbias at scale: streaming sharded generation (distributions only, sampled keys), implementation × version container matrix, preregistered depth/breadth protocol with A/A and synthetic controls per cell, and the first depth tier (10^5 keys per source) on the installed implementations (Claude Code, started 2026-11-29, branch claude/eccbias-scale-20261129; tracking PR #2097 merged into its stacked base before the implementation was pushed, implementation PR #2098)
 - [x] eccbias: ECC analogue of RSABias (origin attribution of EC keys/signatures from scalar, nonce and encoding biases) as a standalone package `tools/eccbias/`, with a library key-generation harness, positive/negative controls and a review of RSABias (Claude Code, started and completed 2026-11-29, branch claude/relaxed-gates-rmzl1r, tracking PR #2093 merged before the implementation was pushed, implementation PR #2096; demonstration run `tools/eccbias/datasets/lab-20261129/REPORT.md`: 71 sources, controls pass, every real scalar generator indistinguishable from uniform at 1000 keys, X25519 splits by stored clamp, held-out top-1 99.8% at 10 keys) [pcc:unverified]
