@@ -690,21 +690,20 @@
         }
       ]
     },
-    "debian9-gpg21": {
+    "debian9-gpg21-probe": {"image": "debian:9", "python": "3.12", "debug": true, "cell_timeout": 300, "apt_note": "diagnostic: 200 gpg 2.1.18 keys in shards of 500 (one shard), faulthandler stack dump on SIGABRT at 300 s, process table after the cell", "cells": [{"g": "gpg", "c": ["P-256"], "tags": ["run1"]}]},
+  "debian9-gpg21": {
       "image": "debian:9",
       "python": "3.12",
-      "apt_extra": [
-        "haveged"
-      ],
-      "pre": "haveged -w 1024 || true",
-      "apt_note": "gnupg 2.1.18 / libgcrypt 1.7.6. The first two attempts hung in batch key generation; a probe pod traced it to the frozen faked clock ('!'), which the driver now drops for gpg < 2.2. haveged kept; per-cell timeout as the backstop",
+      "cell_timeout": 7200,
+      "apt_note": "gnupg 2.1.18 / libgcrypt 1.7.6. Key generation takes about 1 s per key here (200 keys in 209 s on the debian9-gpg21-probe pod) against about 20 ms for gpg 2.2, so cells are 5000 keys with a 2 h timeout; the earlier attempts that looked hung were most likely this slowness",
       "cells": [
         {
           "g": "gpg",
           "c": [
             "P-256",
             "Ed25519"
-          ]
+          ],
+          "n": 5000
         }
       ]
     }
