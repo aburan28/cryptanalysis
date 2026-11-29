@@ -103,6 +103,16 @@ eccbias classify -T work/table.json key1.pem key2.pem      # keys of ONE source,
 eccbias evaluate -T work/table.json -i work/ds-test --batch 1 --batch 10
 ```
 
+## Scale
+
+`eccbias gen --dist-only` runs sharded parallel workers that tally the distributions on the fly, keep a
+5000-key sample, verify every 20th key and write atomic, resumable shards, so 10^5-10^6 keys per
+source cost CPU, not storage (measured here with 3 workers: python libraries about 1 ms/key, OpenSSL
+CLI 8 ms/key, gpg 36 ms/key). `eccbias merge` sums one source measured in several places. The
+preregistered depth/breadth protocol is [docs/SCALE_PROTOCOL.md](docs/SCALE_PROTOCOL.md); the
+implementation x version container matrix and job template are in [scale/](scale/);
+`scripts/depth_tier.sh` is depth tier 1.
+
 ## Datasets
 
 A dataset is a directory per source with `meta.json` and a gzipped JSON-lines file of records

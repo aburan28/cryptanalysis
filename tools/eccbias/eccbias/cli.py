@@ -57,6 +57,13 @@ def cmd_gen(args):
     if unsupported:
         raise SystemExit('{} does not generate {}; it has: {}'.format(args.generator, ', '.join(unsupported),
                                                                       ', '.join(gen.curves())))
+    if args.dist_only:
+        from eccbias import scale
+        for curve in curves_:
+            scale.run_source(args.generator, curve, args.count, args.out, options=opts, sign=not args.no_sign,
+                             shard_size=args.shard_size, jobs=args.jobs, sample=args.sample,
+                             verify_every=0 if args.no_verify else args.verify_every, tag=args.tag)
+        return
     for curve in curves_:
         src = gen.source(curve)
         if args.tag:
@@ -274,6 +281,12 @@ def main(argv=None):
     g.add_argument('--tag', help='appended to the source version, e.g. "run2" for an A/A replicate')
     g.add_argument('--no-sign', action='store_true')
     g.add_argument('--no-verify', action='store_true', help='skip the independent d*G == Q check of every key')
+    g.add_argument('--dist-only', action='store_true',
+                   help='scale mode: sharded parallel workers tally distributions on the fly and keep a key sample')
+    g.add_argument('--jobs', type=int, default=None, help='worker processes for --dist-only (default: cores - 1)')
+    g.add_argument('--shard-size', type=int, default=5000, help='keys per shard for --dist-only')
+    g.add_argument('--sample', type=int, default=5000, help='keys kept in sample.jsonl.gz for --dist-only')
+    g.add_argument('--verify-every', type=int, default=20, help='check d*G == Q on every n-th key for --dist-only')
     g.set_defaults(func=cmd_gen)
 
     i = sub.add_parser('inspect', help='features of one key file')
@@ -326,6 +339,11 @@ def main(argv=None):
     e.add_argument('--batch', type=int, action='append', default=None)
     e.add_argument('-o', '--out')
     e.set_defaults(func=cmd_evaluate)
+
+    m = sub.add_parser('merge', help='sum the distributions of one source measured in several directories')
+    m.add_argument('-o', '--out', required=True)
+    m.add_argument('dirs', nargs='+')
+    m.set_defaults(func=lambda a: __import__('eccbias.scale', fromlist=['merge_sources']).merge_sources(a.out, a.dirs))
 
     r = sub.add_parser('report', help='uniform-model check of each source (Markdown)')
     r.add_argument('-i', '--inp', required=True)

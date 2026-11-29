@@ -1,0 +1,35 @@
+# One breadth/depth cell as a Kubernetes Job (template; fill IMAGE, GENERATOR, CURVE, TAG, N).
+# Non-timing counting job: no CPU isolation or L2 admission is needed; a Spot interruption is
+# recovered by rerunning the same command (finished shards are skipped). Results are the source
+# directory under /out; the wrapper uploads it to the run's S3 prefix by SHA-256 as the lab's store does.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: eccbias-${GENERATOR}-${CURVE}-${TAG}
+  labels: {app: eccbias, tier: breadth}
+spec:
+  backoffLimit: 6            # Spot preemptions: each retry resumes at shard granularity
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: eccbias}
+    spec:
+      restartPolicy: OnFailure
+      nodeSelector: {karpenter.sh/capacity-type: spot}
+      containers:
+        - name: cell
+          image: ${IMAGE}@${DIGEST}
+          command: ["/bin/sh", "-c"]
+          args:
+            - >
+              eccbias gen -g ${GENERATOR} -c ${CURVE} -n ${N} -o /out --tag ${TAG}
+              --dist-only --jobs ${CPUS} --shard-size 5000 --sample 5000 --verify-every 20
+              && python3 -c "import json,sys;print(json.dumps({'image':'${IMAGE}@${DIGEST}'}))" > /out/image.json
+          resources:
+            requests: {cpu: "${CPUS}", memory: 2Gi}
+            limits: {cpu: "${CPUS}", memory: 4Gi}
+          volumeMounts:
+            - {name: out, mountPath: /out}
+      volumes:
+        - name: out
+          persistentVolumeClaim: {claimName: eccbias-${GENERATOR}-${CURVE}-${TAG}}
