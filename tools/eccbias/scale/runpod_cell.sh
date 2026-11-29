@@ -19,10 +19,12 @@ cat /etc/os-release | head -3
 
 # --- package manager (EOL releases need archive mirrors) -------------------------------------
 . /etc/os-release
+# Debian 8 has no VERSION_CODENAME; take it from VERSION="8 (jessie)"
+[ -z "${VERSION_CODENAME:-}" ] && VERSION_CODENAME=$(echo "${VERSION:-}" | sed -n 's/.*(\([a-z]*\)).*/\1/p')
 if [ -f /etc/debian_version ]; then
   # EOL Debian releases live on archive.debian.org (the launcher pre-step applies the same rule)
   case "${VERSION_CODENAME:-}" in
-    stretch|buster|bullseye)
+    jessie|stretch|buster|bullseye)
       cn=${VERSION_CODENAME}; sec="$cn/updates"; [ "$cn" = bullseye ] && sec="bullseye-security"
       printf 'deb http://archive.debian.org/debian %s main\ndeb http://archive.debian.org/debian-security %s main\n' "$cn" "$sec" > /etc/apt/sources.list
       rm -f /etc/apt/sources.list.d/*; echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive;;
@@ -52,15 +54,10 @@ if git clone --filter=blob:none --no-checkout --quiet https://github.com/isogeny
 else
   # old git (Debian 8-10) has no partial clone, and the repository tip is 5 GB: download only the
   # tools/eccbias subtree (about 50 files, 3 MB) through the GitHub trees API plus raw file URLs
+  # the file list comes from the launcher (ECCBIAS_FILES, from `git ls-tree` at the commit): the GitHub API
+  # is rate-limited per IP and answers 403 from shared cloud egress, raw.githubusercontent.com is not
   rm -rf /src; mkdir -p /src/tools/eccbias
-  curl -fsSL "https://api.github.com/repos/isogeny-labs/cryptanalysis/git/trees/$COMMIT:tools/eccbias?recursive=1" -o /tmp/tree.json
-  python - "$COMMIT" <<'PYEOF' > /tmp/files.txt
-import json, sys
-d = json.load(open('/tmp/tree.json'))
-for t in d['tree']:
-    if t['type'] == 'blob' and not t['path'].startswith('datasets/'):
-        print(t['path'])
-PYEOF
+  printf '%s\n' ${ECCBIAS_FILES:?file list from the launcher} > /tmp/files.txt
   while read -r f; do mkdir -p "/src/tools/eccbias/$(dirname "$f")"; echo "$f"; done < /tmp/files.txt | \
     xargs -P 8 -I{} sh -c 'curl -fsSL "https://raw.githubusercontent.com/isogeny-labs/cryptanalysis/'"$COMMIT"'/tools/eccbias/{}" -o "/src/tools/eccbias/{}"'
   echo "subtree download: $(wc -l < /tmp/files.txt) files"
