@@ -274,8 +274,16 @@ observations of 1.746 s / 19,856 KiB and 1.845 s / 19,852 KiB.
 These include base construction, 10,000 pair trials, checks and rank,
 and are not matched solver benchmarks. The paired GitHub Actions
 workflows upload the producer, its arithmetic dependency, JSON,
-resource receipt and checksums; run IDs and downloaded-byte validation
-will be recorded after completion. [pcc:unverified]
+resource receipt and checksums; the [crypto run](https://github.com/isogeny-labs/crypto/actions/runs/46239935142)
+produced artifact `p192-horizontal-fiber-base-46239935142` (ID
+`15301188518`); the [cryptanalysis run](https://github.com/isogeny-labs/cryptanalysis/actions/runs/46239939557)
+produced `p192-horizontal-fiber-base-46239939557` (ID `15301067414`).
+Both runs passed and GitHub reports expiry on 2027-02-27.
+Both downloaded ZIPs passed all `SHA256SUMS` entries; producer,
+arithmetic dependency and deterministic JSON bytes match across
+repositories and the local replay. Runner resource receipts were
+2.071 s / 26,828 KiB (crypto) and 2.120 s / 26,800 KiB
+(cryptanalysis). [pcc:unverified]
 
 A useful next factor-base design must cause *cross-fiber* residuals to
 repeat or land in a predeclared small pool. Whole-fiber closure alone
