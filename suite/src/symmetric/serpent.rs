@@ -8,20 +8,40 @@
 //! block-cipher designs from that era.
 //!
 //! # Structure
-//! - 128-bit blocks (4 × little-endian u32 words)
-//! - 256-bit master key (shorter keys are padded per the spec — append a
+//! - 128-bit blocks (4 x little-endian u32 words)
+//! - 256-bit master key (shorter keys are padded per the spec: append a
 //!   `0x01` bit, then zero-pad to 256 bits)
-//! - 32 rounds, each: `AddRoundKey → S-box → LinearTransform`, except the
+//! - 32 rounds, each: `AddRoundKey -> S-box -> LinearTransform`, except the
 //!   final round which replaces `LinearTransform` with one extra
 //!   `AddRoundKey`
 //! - 33 round keys derived via the prekey recurrence
-//!   `w_i = ((w_{i−8} ⊕ w_{i−5} ⊕ w_{i−3} ⊕ w_{i−1} ⊕ φ ⊕ i) <<< 11)`
-//!   where `φ = 0x9e3779b9` (the fractional part of the golden ratio).
-//! - The eight 4-bit S-boxes (S0..S7) are applied bit-sliced: a
-//!   "nibble at position j" is `(bit j of W0, bit j of W1, bit j of W2,
-//!   bit j of W3)`.  The cipher's IP / FP permutations rearrange bits
-//!   so that the 32 nibbles seen by the S-boxes are 32 consecutive
-//!   4-bit groups of the input.
+//!   `w_i = ((w_{i-8} ^ w_{i-5} ^ w_{i-3} ^ w_{i-1} ^ phi ^ i) <<< 11)`
+//!   where `phi = 0x9e3779b9` (the fractional part of the golden ratio).
+//! - The eight 4-bit S-boxes (S0..S7) are applied in the *bitslice* form of
+//!   the specification: nibble `j` is `(bit j of W0, bit j of W1, bit j of
+//!   W2, bit j of W3)`, the block is loaded as four little-endian words
+//!   and the round keys are used as computed, with **no** IP / FP.
+//!
+//! # Conformance and the earlier bug
+//!
+//! This implementation is the standard Serpent: it reproduces NESSIE set 1
+//! vector 0 (key `80000000000000000000000000000000`, plaintext 0, ciphertext
+//! `264E5481EFF42A4606ABDA06C0BFDA3D`) and the published vectors pinned in
+//! the tests (source: the Crypto++ `TestData/serpentv.dat`, see the test
+//! docs).
+//!
+//! Root cause of the earlier mismatch (it gave `722730aadcdbeae3e0e12dcd698e8812`
+//! for that vector): the block was passed through an initial permutation IP
+//! (and the result through FP) *and* the bitsliced S-boxes and linear
+//! transform were then run, while the round keys were left in bitslice form.
+//! In the specification the IP/FP permutations exist only to convert the
+//! plain description (contiguous-nibble S-boxes) to the bitslice one; the
+//! bitslice description applies neither. Applying IP to the data but not to
+//! the round keys is a different cipher. The S-boxes, linear transform, key
+//! schedule and round structure were already correct. The earlier KAT tests
+//! also compared against the Monte-Carlo file `ecb_e_m.txt`, which is the
+//! wrong kind of vector for a single-block check (its entries are the result
+//! of 10000 chained encryptions); they were never a fair test.
 //!
 //! # Side-channel posture
 //!
@@ -35,25 +55,10 @@
 //! The CT scan costs ~16× per S-box call but keeps the access
 //! pattern uniform.
 //!
-//! IP, FP, the linear transform, and the key schedule all operate
-//! over the full state with no input-dependent branching.
+//! The linear transform and the key schedule operate over the full state
+//! with no input-dependent branching.
 //!
 //! # Caveats
-//! - **KAT regression — Cambridge `floppy4/ecb_e_m.txt` does NOT
-//!   match.**  We added the `I=0` zero-key/zero-plaintext KATs from
-//!   the original Anderson/Biham/Knudsen submission tarball; all three
-//!   (128 / 192 / 256-bit key) currently fail.  The implementation
-//!   passes self-consistency (round-trip, S-box / permutation
-//!   inverses, avalanche) but the byte-exact output diverges from
-//!   the reference, almost certainly due to a byte/bit-ordering
-//!   convention mismatch (LE word loading vs the reference's MSB-
-//!   first bit numbering) or an IP/FP indexing-direction divergence.
-//!   **This Serpent is therefore NOT interop-compatible** with
-//!   reference implementations and should not be used to encrypt
-//!   data that any other Serpent library will need to decrypt.
-//!   The failing KATs are kept in the suite under `#[ignore]` so
-//!   `cargo test -- --ignored` will surface them; investigation is
-//!   tracked as a follow-up.
 //! - Serpent has no standardised AEAD construction in this crate;
 //!   pair it with an independent MAC (e.g. HMAC-SHA-256) if you
 //!   need authentication.
@@ -95,40 +100,6 @@ const fn compute_inv_sbox() -> [[u8; 16]; 8] {
         s += 1;
     }
     out
-}
-
-/// Initial Permutation (IP).  `IP[i] = j` means input bit `i` lands at
-/// output bit `j`.  Generated from the closed form `IP[i] = (i % 4) * 32
-/// + (i / 4)` — see the spec, but in practice we pre-populate the table
-///   for clarity and to make the inverse easy to read.
-const IP: [u8; 128] = compute_ip();
-
-/// Final Permutation (FP), inverse of `IP`.
-const FP: [u8; 128] = compute_fp();
-
-const fn compute_ip() -> [u8; 128] {
-    let mut t = [0u8; 128];
-    let mut i = 0;
-    while i < 128 {
-        // Bit i of the input lands at bit (i % 4) * 32 + (i / 4) of the
-        // permuted output.  After IP, "bit j of word w" was input bit
-        // 4*j + w — so adjacent-by-4 input bits form a nibble, ready
-        // for the bit-sliced S-box.
-        t[i] = ((i % 4) * 32 + (i / 4)) as u8;
-        i += 1;
-    }
-    t
-}
-
-const fn compute_fp() -> [u8; 128] {
-    let mut t = [0u8; 128];
-    let ip = compute_ip();
-    let mut i = 0;
-    while i < 128 {
-        t[ip[i] as usize] = i as u8;
-        i += 1;
-    }
-    t
 }
 
 // ── Constant-time 4-bit S-box lookup ─────────────────────────────────────────
@@ -176,30 +147,6 @@ fn words_to_block(words: &[u32; 4]) -> [u8; 16] {
     out[8..12].copy_from_slice(&words[2].to_le_bytes());
     out[12..16].copy_from_slice(&words[3].to_le_bytes());
     out
-}
-
-// ── IP / FP ──────────────────────────────────────────────────────────────────
-
-fn apply_perm(perm: &[u8; 128], words: &[u32; 4]) -> [u32; 4] {
-    let mut out = [0u32; 4];
-    // Bit i of input → bit perm[i] of output.  Always 128 iterations,
-    // independent of operand values.
-    for i in 0..128usize {
-        let bit = (words[i / 32] >> (i % 32)) & 1;
-        let p = perm[i] as usize;
-        out[p / 32] |= bit << (p % 32);
-    }
-    out
-}
-
-#[inline]
-pub(crate) fn ip(block: &[u8; 16]) -> [u32; 4] {
-    apply_perm(&IP, &block_to_words(block))
-}
-
-#[inline]
-pub(crate) fn fp(words: [u32; 4]) -> [u8; 16] {
-    words_to_block(&apply_perm(&FP, &words))
 }
 
 // ── S-box (bit-sliced) ───────────────────────────────────────────────────────
@@ -353,7 +300,7 @@ pub(crate) fn xor_round_key(state: &mut [u32; 4], rk: &[u32; 4]) {
 /// Encrypt one 16-byte block under `key`.  Pure block primitive — for
 /// streams of multiple blocks, wrap in a mode (CTR, etc.).
 pub fn serpent_encrypt(key: &SerpentKey, block: &[u8; 16]) -> [u8; 16] {
-    let mut state = ip(block);
+    let mut state = block_to_words(block);
 
     // Rounds 0..30: AddRoundKey → S → LT
     for i in 0..31 {
@@ -366,12 +313,12 @@ pub fn serpent_encrypt(key: &SerpentKey, block: &[u8; 16]) -> [u8; 16] {
     sbox(31, &mut state); // S_{31 mod 8} = S_7
     xor_round_key(&mut state, &key.round_keys[32]);
 
-    fp(state)
+    words_to_block(&state)
 }
 
 /// Decrypt one 16-byte block under `key`.  Inverse of `serpent_encrypt`.
 pub fn serpent_decrypt(key: &SerpentKey, block: &[u8; 16]) -> [u8; 16] {
-    let mut state = ip(block);
+    let mut state = block_to_words(block);
 
     // Reverse the final round.
     xor_round_key(&mut state, &key.round_keys[32]);
@@ -385,32 +332,16 @@ pub fn serpent_decrypt(key: &SerpentKey, block: &[u8; 16]) -> [u8; 16] {
         xor_round_key(&mut state, &key.round_keys[i]);
     }
 
-    fp(state)
+    words_to_block(&state)
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     fn hex_block(s: &str) -> [u8; 16] {
         let bytes = hex::decode(s).unwrap();
         bytes.try_into().unwrap()
-    }
-
-    #[test]
-    fn ip_fp_are_inverses() {
-        // Several inputs spanning low / high / mixed bits.
-        let cases = [
-            [0u8; 16],
-            [0xffu8; 16],
-            *b"sixteen-bytes!!!",
-            hex_block("0123456789abcdeffedcba9876543210"),
-        ];
-        for input in cases {
-            let after = ip(&input);
-            let back = fp(after);
-            assert_eq!(back, input, "FP(IP(x)) must equal x");
-        }
     }
 
     #[test]
@@ -523,51 +454,257 @@ mod tests {
         assert!(SerpentKey::new(&[]).is_ok()); // padding fills to 256 bits
     }
 
-    /// KAT: Cambridge Serpent submission tarball, `floppy4/ecb_e_m.txt`,
-    /// I=0 case for each key size (zero key, zero plaintext).  These
-    /// vectors are in the original Anderson/Biham/Knudsen "standard"
-    /// byte order.
-    /// Source: https://www.cl.cam.ac.uk/~rja14/Papers/serpent.tar.gz
-    ///
-    /// **Currently failing** — these tests are kept in the suite (gated
-    /// `#[ignore]`) as a tracked correctness regression.  The
-    /// implementation passes self-consistency (round-trip across many
-    /// keys, S-box / permutation inverse identities, avalanche) but
-    /// does NOT match the Cambridge KAT byte-for-byte.  Most likely
-    /// cause is a byte/bit-ordering convention mismatch between our
-    /// little-endian word loading and the reference's MSB-first bit
-    /// numbering, OR a divergence in IP/FP indexing direction.
-    /// **Do not treat this Serpent as interop-compatible** until these
-    /// tests pass.  Run with `cargo test -- --ignored` to confirm
-    /// status.
+    /// Published vectors, one `key  plaintext  ciphertext` line each (hex),
+    /// copied verbatim from the Crypto++ test data
+    /// <https://raw.githubusercontent.com/weidai11/cryptopp/master/TestData/serpentv.dat>
+    /// (fetched 2026-11-29, 12 lines). Line 5 (128-bit key
+    /// `8000...00`, plaintext 0, ciphertext `264E5481...BFDA3D`) is NESSIE
+    /// set 1 vector 0; lines 9 and 12 are the AES-submission key/plaintext
+    /// pair `000102...`/`00112233...`. 5 vectors have a 128-bit key, 4 a
+    /// 192-bit key, 3 a 256-bit key. (These are single-block known-answer
+    /// vectors, unlike the Monte-Carlo file `ecb_e_m.txt` that the previous
+    /// tests used.)
+    pub(crate) const PUBLISHED: &str = "\
+00000000000000000000000000000000  d29d576fcea3a3a7ed9099f29273d78e  b2288b968ae8b08648d1ce9606fd992d
+00000000000000000000000000000000  d29d576fcea3a3a7ed9099f26d8c2871  563a8403ff5309d62370b1dcf5a11edd
+ffeeddccbbaa99887766554433221100  1032547698badcfeefcdab8967452301  d5baa00a4bb9d8a7c981c8dc90d89d92
+ffeeddccbbaa99887766554433221100  145f0b8b663176b95dcab7e9dcd5cc24  1032547698badcfeefcdab8967452301
+80000000000000000000000000000000  00000000000000000000000000000000  264E5481EFF42A4606ABDA06C0BFDA3D
+000000000000000000000000000000000000000000000000  d29d576fceaba3a7ed9899f2927bd78e  130e353e1037c22405e8faefb2c3c3e9
+8899aabbccddeeffffeeddccbbaa99887766554433221100  1032547698badcfeefcdab8967452301  da860842b720802bf404a4c71034879a
+8899aabbccddeeffffeeddccbbaa99887766554433221100  b2696bd0d98c17953e4239225d27202c  1032547698badcfeefcdab8967452301
+000102030405060708090A0B0C0D0E0F1011121314151617  4528CACCB954D450655E8CFD71CBFAC7  00112233445566778899AABBCCDDEEFF
+0000000000000000000000000000000000000000000000000000000000000000  92074732d84e1841a013a0034c52bf50  81c4eb7b8ad9a8d0f2aa5d7bd626b560
+00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100  1032547698badcfeefcdab8967452301  93df9a3cafe387bd999eebe393a17fca
+000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F  3DA46FFA6F4D6F30CD258333E5A61369  00112233445566778899AABBCCDDEEFF
+";
+
+    fn published() -> Vec<(Vec<u8>, [u8; 16], [u8; 16])> {
+        PUBLISHED
+            .lines()
+            .map(|l| {
+                let f: Vec<&str> = l.split_whitespace().collect();
+                assert_eq!(f.len(), 3);
+                (hex::decode(f[0]).unwrap(), hex_block(f[1]), hex_block(f[2]))
+            })
+            .collect()
+    }
+
+    /// Every line, as `(key, column 2) -> column 3`; decryption inverts.
     #[test]
-    #[ignore = "Serpent output diverges from Cambridge floppy4/ecb_e_m.txt; investigation pending"]
-    fn kat_serpent_128_zero() {
-        let key = SerpentKey::new(&[0u8; 16]).unwrap();
+    fn published_vectors_all_key_sizes() {
+        let v = published();
+        let mut by_len = std::collections::BTreeMap::new();
+        for (k, pt, ct) in &v {
+            let key = SerpentKey::new(k).unwrap();
+            assert_eq!(&serpent_encrypt(&key, pt), ct, "key {}", hex::encode(k));
+            assert_eq!(&serpent_decrypt(&key, ct), pt, "key {}", hex::encode(k));
+            *by_len.entry(k.len() * 8).or_insert(0) += 1;
+        }
+        assert_eq!(by_len.get(&128), Some(&5));
+        assert_eq!(by_len.get(&192), Some(&4));
+        assert_eq!(by_len.get(&256), Some(&3));
+    }
+
+    /// NESSIE set 1 vector 0, the case the previous implementation failed
+    /// (it produced `722730aadcdbeae3e0e12dcd698e8812`).
+    #[test]
+    fn nessie_set1_vector0() {
+        let mut k = [0u8; 16];
+        k[0] = 0x80;
+        let key = SerpentKey::new(&k).unwrap();
         let ct = serpent_encrypt(&key, &[0u8; 16]);
-        let expect = hex_block("90e7a5ba9497fa1bfc00f7d1a3a86a1e");
-        assert_eq!(ct, expect, "Serpent-128 KAT mismatch");
-        assert_eq!(serpent_decrypt(&key, &ct), [0u8; 16]);
+        assert_eq!(ct, hex_block("264E5481EFF42A4606ABDA06C0BFDA3D"));
+        assert_ne!(ct, hex_block("722730aadcdbeae3e0e12dcd698e8812"));
+    }
+
+    // ── Independent reference ────────────────────────────────────────────
+    //
+    // Written from the specification and sharing no code with the
+    // implementation above: the *plain* (non-bitsliced) description. The
+    // state is a 128-bit integer; IP/FP are applied to data and to every
+    // round key; the S-boxes act on contiguous nibbles; the linear
+    // transform is derived by tracking, for each bit of the four words,
+    // which input bits it depends on.
+
+    /// Serpent S-boxes S0..S7 (Anderson-Biham-Shamir 1998, Appendix A,
+    /// restated here as a second copy for the reference).
+    #[rustfmt::skip]
+    const REF_S: [[u8; 16]; 8] = [
+        [3, 8,15, 1,10, 6, 5,11,14,13, 4, 2, 7, 0, 9,12],
+        [15,12, 2, 7, 9, 0, 5,10, 1,11,14, 8, 6,13, 3, 4],
+        [8, 6, 7, 9, 3,12,10,15,13, 1,14, 4, 0,11, 5, 2],
+        [0,15,11, 8,12, 9, 6, 3,13, 1, 2, 4,10, 7, 5,14],
+        [1,15, 8, 3,12, 0,11, 6, 2, 5, 4,10, 9,14, 7,13],
+        [15, 5, 2,11, 4,10, 9,12, 0, 3,14, 8,13, 6, 7, 1],
+        [7, 2,12, 5, 8, 4, 6,11,14, 9, 1,15,13, 3,10, 0],
+        [1,13,15, 0,14, 8, 2,11, 7, 4,12,10, 9, 3, 5, 6],
+    ];
+
+    fn bit(x: u128, i: usize) -> u128 {
+        (x >> i) & 1
+    }
+
+    /// IP: bit `32 w + j` of the little-endian block (word `w`, bit `j`)
+    /// goes to position `4 j + w`, so that the S-box `j` of the plain
+    /// description reads the bits `(j of W0, j of W1, j of W2, j of W3)`.
+    fn ref_ip(x: u128) -> u128 {
+        let mut o = 0u128;
+        for w in 0..4 {
+            for j in 0..32 {
+                o |= bit(x, 32 * w + j) << (4 * j + w);
+            }
+        }
+        o
+    }
+
+    fn ref_fp(x: u128) -> u128 {
+        let mut o = 0u128;
+        for w in 0..4 {
+            for j in 0..32 {
+                o |= bit(x, 4 * j + w) << (32 * w + j);
+            }
+        }
+        o
+    }
+
+    /// Row masks of the linear transform in the plain domain: output bit
+    /// `o` of `LT(x)` is the parity of `x & rows[o]`.
+    fn ref_lt_rows() -> Vec<u128> {
+        // words[w][j]: mask of plain-domain input bits that bit j of word w
+        // currently equals (word w, bit j is plain bit 4 j + w).
+        let mut x: Vec<Vec<u128>> = (0..4)
+            .map(|w| (0..32).map(|j| 1u128 << (4 * j + w)).collect())
+            .collect();
+        fn rotl(v: &[u128], n: usize) -> Vec<u128> {
+            (0..32).map(|j| v[(j + 32 - n) % 32]).collect()
+        }
+        fn shl(v: &[u128], n: usize) -> Vec<u128> {
+            (0..32).map(|j| if j >= n { v[j - n] } else { 0 }).collect()
+        }
+        fn xor(a: &[u128], b: &[u128]) -> Vec<u128> {
+            a.iter().zip(b).map(|(p, q)| p ^ q).collect()
+        }
+        x[0] = rotl(&x[0], 13);
+        x[2] = rotl(&x[2], 3);
+        x[1] = xor(&xor(&x[1], &x[0]), &x[2]);
+        x[3] = xor(&xor(&x[3], &x[2]), &shl(&x[0], 3));
+        x[1] = rotl(&x[1], 1);
+        x[3] = rotl(&x[3], 7);
+        x[0] = xor(&xor(&x[0], &x[1]), &x[3]);
+        x[2] = xor(&xor(&x[2], &x[3]), &shl(&x[1], 7));
+        x[0] = rotl(&x[0], 5);
+        x[2] = rotl(&x[2], 22);
+        let mut rows = vec![0u128; 128];
+        for w in 0..4 {
+            for j in 0..32 {
+                rows[4 * j + w] = x[w][j];
+            }
+        }
+        rows
+    }
+
+    fn ref_sub(x: u128, s: usize) -> u128 {
+        let mut o = 0u128;
+        for j in 0..32 {
+            let n = ((x >> (4 * j)) & 15) as usize;
+            o |= (REF_S[s][n] as u128) << (4 * j);
+        }
+        o
+    }
+
+    /// Round keys `K^_0..K^_32` (already in the plain domain).
+    fn ref_round_keys(key: &[u8]) -> Vec<u128> {
+        let mut pad = key.to_vec();
+        if pad.len() < 32 {
+            pad.push(0x01);
+            pad.resize(32, 0);
+        }
+        // w[0..8] are w_{-8}..w_{-1}; w[8 + i] is w_i.
+        let mut w: Vec<u32> = pad
+            .chunks(4)
+            .map(|c| u32::from_le_bytes(c.try_into().unwrap()))
+            .collect();
+        for i in 0..132u32 {
+            let n = w.len();
+            let v = w[n - 8] ^ w[n - 5] ^ w[n - 3] ^ w[n - 1] ^ 0x9e37_79b9 ^ i;
+            w.push(v.rotate_left(11));
+        }
+        let w = &w[8..];
+        (0..33)
+            .map(|i| {
+                // Key words K_i = S_{(3 - i) mod 8} applied across
+                // (w_{4i}, w_{4i+1}, w_{4i+2}, w_{4i+3}), bit by bit.
+                let s = (3 + 8 * 5 - i) % 8;
+                let mut k = 0u128;
+                for j in 0..32 {
+                    let mut nib = 0usize;
+                    for t in 0..4 {
+                        nib |= (((w[4 * i + t] >> j) & 1) as usize) << t;
+                    }
+                    let o = REF_S[s][nib] as u128;
+                    for t in 0..4 {
+                        k |= ((o >> t) & 1) << (32 * t + j);
+                    }
+                }
+                ref_ip(k)
+            })
+            .collect()
+    }
+
+    fn ref_encrypt(key: &[u8], pt: &[u8; 16]) -> [u8; 16] {
+        let ks = ref_round_keys(key);
+        let rows = ref_lt_rows();
+        let mut x = ref_ip(u128::from_le_bytes(*pt));
+        for r in 0..32 {
+            x = ref_sub(x ^ ks[r], r % 8);
+            if r < 31 {
+                let mut o = 0u128;
+                for (b, m) in rows.iter().enumerate() {
+                    o |= (((x & m).count_ones() & 1) as u128) << b;
+                }
+                x = o;
+            } else {
+                x ^= ks[32];
+            }
+        }
+        ref_fp(x).to_le_bytes()
     }
 
     #[test]
-    #[ignore = "Serpent output diverges from Cambridge floppy4/ecb_e_m.txt; investigation pending"]
-    fn kat_serpent_192_zero() {
-        let key = SerpentKey::new(&[0u8; 24]).unwrap();
-        let ct = serpent_encrypt(&key, &[0u8; 16]);
-        let expect = hex_block("2d8af7b79eb7f21fdb394c77c3fb8c3a");
-        assert_eq!(ct, expect, "Serpent-192 KAT mismatch");
-        assert_eq!(serpent_decrypt(&key, &ct), [0u8; 16]);
+    fn reference_matches_published_vectors() {
+        for (k, pt, ct) in published() {
+            assert_eq!(
+                ref_encrypt(&k, &pt),
+                ct,
+                "reference, key {}",
+                hex::encode(&k)
+            );
+        }
     }
 
+    /// 1000 seeded key/plaintext pairs (key length cycling 16, 24, 32
+    /// bytes): implementation == independent reference, and the decryption
+    /// inverts. Seed 0x5e29e47 (SplitMix64 stream).
     #[test]
-    #[ignore = "Serpent output diverges from Cambridge floppy4/ecb_e_m.txt; investigation pending"]
-    fn kat_serpent_256_zero() {
-        let key = SerpentKey::new(&[0u8; 32]).unwrap();
-        let ct = serpent_encrypt(&key, &[0u8; 16]);
-        let expect = hex_block("92efa3ca9477794d31f4df7bce23e60a");
-        assert_eq!(ct, expect, "Serpent-256 KAT mismatch");
-        assert_eq!(serpent_decrypt(&key, &ct), [0u8; 16]);
+    fn implementation_matches_independent_reference_1000() {
+        let mut st: u64 = 0x05e2_9e47;
+        let mut next = || {
+            st = st.wrapping_add(0x9e37_79b9_7f4a_7c15);
+            let mut z = st;
+            z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+            z ^ (z >> 31)
+        };
+        for n in 0..1000usize {
+            let klen = [16usize, 24, 32][n % 3];
+            let key: Vec<u8> = (0..klen).map(|_| next() as u8).collect();
+            let pt: [u8; 16] = std::array::from_fn(|_| next() as u8);
+            let k = SerpentKey::new(&key).unwrap();
+            let ct = serpent_encrypt(&k, &pt);
+            assert_eq!(ct, ref_encrypt(&key, &pt), "pair {n}");
+            assert_eq!(serpent_decrypt(&k, &ct), pt, "pair {n}");
+        }
     }
 
     #[test]
