@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.22](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.21...cryptanalysis-v0.1.22) (2026-11-29)
+
+
+### Features
+
+* add NIST transfer verification handoffs ([a7cff26](https://github.com/isogeny-labs/cryptanalysis/commit/a7cff26d5bdf5e8b4fcbd3cccb0c29c0e88c95ad))
+
 ## [0.1.21](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.20...cryptanalysis-v0.1.21) (2026-11-29)
 
 
