@@ -1,7 +1,7 @@
 # NIST genus-3 `(3,3,3)` transfer assessment
 
-Date: 2026-11-28
-Status: `PARTIAL — P-224/P-256 CURVES DESCENDED; EIGHT SIGNED-LIFT FUNCTIONS CONSTRUCTED; WEIL-BASIS BRIDGE OPEN` [pcc:unverified]
+Date: 2026-11-29
+Status: `PARTIAL — P-256 WEIL-BRIDGE/LIFT CODE READY BUT EXECUTION GATED; P-224 MARKING AND EXECUTABLE DUAL OPEN` [pcc:unverified]
 Evidence scope: public curve structure and cost assessment; no discrete-logarithm solving
 
 ## Result
@@ -102,16 +102,24 @@ E(F_p)[n] --diagonal--> E^3(F_p)
                          v
                      J_C(F_p), genus(C)=3
                          |
-                         | level-2 quotient functions
+                         | destination even Weil basis [P-256 CODE READY; RUN GATED]
                          v
-                    Kum(J_C), sign-blind [P-224 DONE]
+                    Tian 11-polynomial system [CODE READY; SOURCE ROOT OPEN]
+                         |
+                         v
+                    signed J_C divisor [OPEN]
 ```
 
 The first edge is an injective group homomorphism. The second is a candidate
 polarized `(3,3,3)`-isogeny with an explicit rational maximal-isotropic kernel.
 For both curves the final curve and descent are available locally. For P-224
-the Kummer-level point map is also available; the signed divisor-class point
-map is not available for either curve. [pcc:unverified]
+the Kummer-level point map is also available, but its retained descent artifact
+does not bind all 28 labeled destination bitangents. P-256 retains that marking
+and now has a fail-closed implementation of the even-Weil bridge and saturated
+lift-system builder. The new code has only passed small-field developer tests;
+the actual P-256 certificate was not run because the checkpoint gate failed.
+The signed source-image divisor-class map is not available for either curve.
+[pcc:unverified]
 
 `handoff/nist_333_kernel_input.m` carries the exact field, point, and kernel
 data into Magma and contains the same cardinality, intersection, and rationality
@@ -184,6 +192,18 @@ transfer. The next exact bridge is to express these eight functions in the
 destination normalized level-2 Weil basis; only then can Tian's 11-polynomial
 system recover a signed effective degree-three divisor and support executable
 dual-composition tests. [pcc:unverified]
+
+The continuation is now split into three frozen, independently checkable
+contracts: the [destination Weil-basis bridge](DESTINATION_WEIL_BRIDGE_PROTOCOL.md),
+the [saturated signed divisor lift](SIGNED_LIFT_PROTOCOL.md), and the
+[executable polarized dual](POLARIZED_DUAL_PROTOCOL.md). The corresponding
+[problem record](../../problems/nist-333-destination-weil-and-dual-map.md)
+also records a newly isolated P-224 input gap: the retained external descent
+does not include the coordinate matrix and all 28 labeled descended
+bitangents. P-256 retains those inputs and is therefore the first executable
+bridge target. No new bridge run has occurred: the 2026-11-29 checkpoint push
+and gate both failed because the environment has no upload transport.
+[pcc:unverified]
 
 ## Six follow-on workstreams
 
