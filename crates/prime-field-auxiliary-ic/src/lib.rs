@@ -20,7 +20,7 @@ pub use circuit::{
     RandomBaseStats, SignedRelation, SignedTerm,
 };
 pub use field::{BatchScratch, Curve, Point};
-pub use pair_index::{PairIndex, PairIndexStats, PairWorkspace};
+pub use pair_index::{PairIndex, PairIndexStats, PairWorkspace, PrefixSplitStats};
 pub use phases::SearchPhases;
 pub use solve::{
     solve, solve_multi, verify_certificate, verify_multi_certificate, Certificate, Config,

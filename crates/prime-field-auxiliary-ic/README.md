@@ -80,6 +80,15 @@ The implementation includes these optimization choices:
   `base.direct_control()` reuses exactly the same columns and raw-root count
   for any encoding. It shares target generation, distinct-row handling, recovery, and public
   certificate checks with the auxiliary path.
+- `PairIndex::decompose_with_fixed_prefix` exposes one explicit hybrid branch:
+  the caller fixes one signed factor-base variable for a `1+2` decomposition,
+  or two for a `2+2` decomposition; the method treats their group sum as an
+  auxiliary bridge, performs one residual pair-index lookup, and replays the
+  complete group equation. `PrefixSplitStats` reports exact branch, lookup,
+  retained-witness and replay counts. Exhaustive `p=127` tests compare both
+  split forms with the native `m=3`/`m=4` index over every affine target.
+  These are deterministic development controls, not a timing or attack-cost
+  advantage. `[pcc:unverified]`
 
 Rust 1.78 supports the portable/AVX2 paths. AVX-512 is compiled on Rust 1.89
 or later, with a fallback on older toolchains. Explicit requests for an
