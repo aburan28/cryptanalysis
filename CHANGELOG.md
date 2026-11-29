@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.24](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.23...cryptanalysis-v0.1.24) (2026-11-29)
+
+
+### Features
+
+* audit Aronhold completion ambiguity ([617db93](https://github.com/isogeny-labs/cryptanalysis/commit/617db93ed987fd8d84e138a6152881d7bd45844e))
+
 ## [0.1.23](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.22...cryptanalysis-v0.1.23) (2026-11-29)
 
 
