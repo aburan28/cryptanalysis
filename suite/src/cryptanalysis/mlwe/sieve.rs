@@ -713,6 +713,29 @@ pub struct ScalingRow {
     pub samples: usize,
 }
 
+/// LLL-preprocess a basis for the sieve; returns whether the basis is now
+/// exactly LLL-reduced.
+///
+/// Reduction here is a speed-up, not a correctness requirement (the sieve is
+/// valid on any basis of the lattice), so this is best effort, but it no
+/// longer ignores the result: if `primary` (the f64 `lll_reduce`) returns
+/// `Err` because its output failed the exact `is_lll_reduced` check, fall
+/// back to `lll_compress` (reduced by construction) from the original basis.
+/// If that also fails the original basis is kept and `false` is returned.
+fn reduce_for_sieve(
+    b: &mut Vec<Vec<num_bigint::BigInt>>,
+    delta: f64,
+    primary: impl FnOnce(&mut [Vec<num_bigint::BigInt>], f64) -> Result<(), &'static str>,
+) -> bool {
+    use crate::cryptanalysis::lattice::lll_compress;
+    let original = b.clone();
+    if primary(b, delta).is_ok() {
+        return true;
+    }
+    *b = original;
+    lll_compress(b, delta).is_ok()
+}
+
 /// Measure the Gauss sieve across a range of dimensions.
 ///
 /// The asymptotic prediction is `peak_list ≈ 2^{0.2075 d}`. Do not expect to
@@ -725,7 +748,7 @@ pub fn measure_gauss_scaling(dims: &[usize], q: i64, cfg: &SieveConfig) -> Vec<S
         .map(|&dim| {
             let basis = random_qary_lattice(dim, q, cfg.seed ^ dim as u64);
             let mut b = to_bigint_basis(&basis);
-            let _ = crate::cryptanalysis::lattice::lll_reduce(&mut b, 0.99);
+            reduce_for_sieve(&mut b, 0.99, crate::cryptanalysis::lattice::lll_reduce);
             let basis = from_bigint_basis(&b);
             let r = gauss_sieve(&basis, cfg);
             ScalingRow {
@@ -751,6 +774,50 @@ mod tests {
             seed,
             ..Default::default()
         }
+    }
+
+    /// F4: an `Err` from the primary reducer is not ignored: the basis is
+    /// still exactly reduced via the `lll_compress` fallback, and a failure
+    /// of both is reported as `false` with the input basis kept.
+    #[test]
+    fn reduce_for_sieve_handles_lll_reduce_err() {
+        use crate::cryptanalysis::lattice::{gram_determinant, is_lll_reduced, lll_reduce};
+        use num_bigint::BigInt;
+        let q: BigInt = (BigInt::from(1) << 3000usize) + BigInt::from(1357);
+        let n = 6;
+        let mut rows = vec![vec![BigInt::from(0); n]; n];
+        rows[0][0] = q.clone();
+        for i in 1..n {
+            rows[i][0] = (&q * BigInt::from(7 * i as i64 + 3) / BigInt::from(11))
+                + BigInt::from(i as i64 * 99991);
+            rows[i][i] = BigInt::from(1);
+        }
+        let vol = gram_determinant(&rows).unwrap();
+
+        // Real primary on a large-entry lattice: it must actually return Err.
+        assert!(lll_reduce(&mut rows.clone(), 0.99).is_err());
+        let mut b = rows.clone();
+        assert!(reduce_for_sieve(&mut b, 0.99, lll_reduce));
+        assert!(is_lll_reduced(&b, 0.99));
+        assert_eq!(gram_determinant(&b).unwrap(), vol);
+
+        // Injected Err: fallback runs from the original basis.
+        let mut b2 = rows.clone();
+        assert!(reduce_for_sieve(&mut b2, 0.99, |bb, _| {
+            bb.reverse();
+            Err("basis not LLL-reduced at this precision")
+        }));
+        assert!(is_lll_reduced(&b2, 0.99));
+        assert_eq!(gram_determinant(&b2).unwrap(), vol);
+
+        // Both fail (dependent rows): false, input kept.
+        let dep = vec![
+            vec![BigInt::from(1), BigInt::from(2)],
+            vec![BigInt::from(2), BigInt::from(4)],
+        ];
+        let mut d = dep.clone();
+        assert!(!reduce_for_sieve(&mut d, 0.99, |_, _| Err("x")));
+        assert_eq!(d, dep);
     }
 
     #[test]
