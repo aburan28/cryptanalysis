@@ -52,6 +52,10 @@
 //! # constructed and checked without asking F4 to solve that full system.
 //! cargo run --release --example pkm_tower_pilot -- --p 2147483647 --kinds isogeny \
 //!     --aux-supersingular --m 2 --t-min 2 --max-t 2 --ladder-t none --export systems
+//! # Freeze raw systems for an external solver without starting either F4 engine.
+//! cargo run --release --example pkm_tower_pilot -- --kinds kummer,isogeny --m 5 \
+//!     --t-min 3 --max-t-m4 5 --controls tower --planted 3 --random 3 \
+//!     --ladder-t none --export systems --export-only
 //! ```
 
 use std::collections::BTreeMap;
@@ -2276,6 +2280,11 @@ struct Args {
     /// `export_sha256`, so an external solver's run on the same bytes can be
     /// joined to the `f4_fp` row.
     export: Option<String>,
+    /// Construct, validate and export each requested system, then stop before
+    /// either F4 engine is initialized. Requires `--export` and the raw-engine
+    /// configuration so the files are external-solver inputs, not quotient-ring
+    /// measurements.
+    export_only: bool,
     /// Isogeny kind only: the prime degree of each level, repeated
     /// cyclically (`--iso-degrees 3`, `--iso-degrees 2,3`).  `[2]`, the
     /// default, is the original tower and its code path.
@@ -2312,8 +2321,8 @@ impl Sink {
     }
 }
 
-fn parse_args() -> Args {
-    let mut a = Args {
+fn default_args() -> Args {
+    Args {
         p: 786_433, // 3·2^18 + 1, so 2^t | p − 1 for every t ≤ 18
         kinds: vec![Kind::Kummer, Kind::Dickson, Kind::Isogeny],
         ms: vec![2, 3],
@@ -2337,11 +2346,16 @@ fn parse_args() -> Args {
         max_nnz: None,
         trace: false,
         export: None,
+        export_only: false,
         degrees: vec![2],
         aux_supersingular: false,
         construct_only: false,
         presentation_panel: false,
-    };
+    }
+}
+
+fn parse_args() -> Args {
+    let mut a = default_args();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let list = |s: &str| -> Vec<usize> {
         if s == "none" {
@@ -2368,6 +2382,11 @@ fn parse_args() -> Args {
         }
         if args[i] == "--construct-only" {
             a.construct_only = true;
+            i += 1;
+            continue;
+        }
+        if args[i] == "--export-only" {
+            a.export_only = true;
             i += 1;
             continue;
         }
@@ -2459,6 +2478,17 @@ fn parse_args() -> Args {
         assert_eq!(a.random, 0, "panel needs --random 0");
         assert!(a.ladder_ts.is_empty(), "panel needs --ladder-t none");
         assert!(!a.construct_only, "panel does not use --construct-only");
+    }
+    if a.export_only {
+        assert!(a.export.is_some(), "--export-only needs --export DIR");
+        assert_eq!(a.engine, Engine::F4,
+                   "--export-only writes raw systems; use --engine f4");
+        assert!(!a.construct_only,
+                "--export-only does not use --construct-only");
+        assert!(!a.presentation_panel,
+                "--export-only does not use --presentation-panel");
+        assert!(a.dump.is_none(),
+                "--export-only does not produce a basis for --dump");
     }
     a
 }
@@ -2732,6 +2762,41 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
             export_system(dir, &id, &eqs, n, p, sol.as_deref())
         });
         let d_in: Vec<u32> = eqs.iter().map(Pol::degree).collect();
+        if a.export_only {
+            let (export_id, export_sha256) = exported
+                .expect("--export-only was admitted only with an export directory");
+            let planted_ok = sol.as_ref().map(|values| {
+                eqs.iter().all(|equation| equation.eval(values, p) == 0)
+            });
+            assert_ne!(planted_ok, Some(false),
+                       "exported system rejects its planted solution");
+            sink.push(json!({
+                "schema": "pkm-system-export/v1",
+                "status": "exported",
+                "solver_invoked": false,
+                "kind": cell.kind.name(),
+                "m": cell.m,
+                "control": cell.control.name(),
+                "t": cell.t,
+                "N": cell.m * cell.t,
+                "V_size": tower.size,
+                "g": cell.g,
+                "n_vars": n,
+                "n_equations": eqs.len(),
+                "input_degrees": d_in,
+                "target": if target.planted { "planted" } else { "random" },
+                "target_index": k,
+                "x_r": target.x_r,
+                "p": p,
+                "curve": {"a": curve.a, "b": curve.b},
+                "tower": tower.info,
+                "planted_ok": planted_ok,
+                "export_id": export_id,
+                "export_sha256": export_sha256,
+            }));
+            any_finished = true;
+            continue;
+        }
         let d_max = d_in.iter().copied().max().unwrap_or(1);
         let max_degree = match (a.cap, cell.control) {
             (Some(cap), _) => cap,
@@ -3373,6 +3438,59 @@ mod tests {
             6,
             "the refusal text and the lead specs assume m_max = 6"
         );
+    }
+
+    #[test]
+    fn export_only_is_deterministic_and_emits_no_solver_fields() {
+        use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
+
+        static NEXT_DIR: AtomicU64 = AtomicU64::new(0);
+        let mut outputs = Vec::new();
+        for _ in 0..2 {
+            let serial = NEXT_DIR.fetch_add(1, AtomicOrdering::Relaxed);
+            let dir = std::env::temp_dir().join(format!(
+                "pkm-tower-export-only-{}-{serial}", std::process::id()
+            ));
+            std::fs::create_dir_all(&dir).unwrap();
+
+            let mut args = default_args();
+            args.kinds = vec![Kind::Kummer];
+            args.ms = vec![5];
+            args.controls = vec![Control::Tower];
+            args.t_min = 3;
+            args.max_t_m4 = 3;
+            args.planted = 1;
+            args.random = 0;
+            args.ladder_ts.clear();
+            args.export = Some(dir.to_string_lossy().into_owned());
+            args.export_only = true;
+
+            let mut sink = Sink { rows: Vec::new(), file: None };
+            let cell = Cell {
+                kind: Kind::Kummer,
+                m: 5,
+                control: Control::Tower,
+                t: 3,
+                g: 1,
+            };
+            assert!(run_cell(&cell, &args, &mut sink));
+            assert_eq!(sink.rows.len(), 1);
+            let row = &sink.rows[0];
+            assert_eq!(row["schema"], "pkm-system-export/v1");
+            assert_eq!(row["status"], "exported");
+            assert_eq!(row["solver_invoked"], false);
+            assert_eq!(row["planted_ok"], true);
+            assert!(row.get("solving_degree_max").is_none());
+            assert!(row.get("max_cols").is_none());
+
+            let id = row["export_id"].as_str().unwrap();
+            let ms = std::fs::read(dir.join(format!("{id}.ms"))).unwrap();
+            let sol = std::fs::read(dir.join(format!("{id}.sol.json"))).unwrap();
+            assert_eq!(hex::encode(Sha256::digest(&ms)), row["export_sha256"]);
+            outputs.push((ms, sol));
+            std::fs::remove_dir_all(dir).unwrap();
+        }
+        assert_eq!(outputs[0], outputs[1]);
     }
 
     /// Independent backward quadratic solve: unlike the forward coset
