@@ -84,3 +84,18 @@ def test_program_generators(name, curve):
     assert len(keys) == 3 and all(harness.verify_key(k) for k in keys)
     if curve not in ('X25519', 'Ed25519'):
         assert all(len(k['sigs']) == 3 and all('kc' in s for s in k['sigs']) for k in keys)
+
+
+@slow
+@pytest.mark.parametrize('name,curve', [('mbedtls', 'P-256'), ('wolfssl', 'X25519'), ('java-bc', 'P-256'),
+                                        ('rust-crypto', 'X25519')])
+def test_program_generators_through_scale(tmp_path, name, curve):
+    """The scale runner calls Generator.source(curve): a driver attribute must not shadow it."""
+    from eccbias import scale
+    gen = harness.get_generator(name)
+    try:
+        gen.version()
+    except Exception as exc:
+        pytest.skip('{} unavailable: {}'.format(name, exc))
+    out, prov = scale.run_source(name, curve, 40, str(tmp_path), shard_size=20, jobs=1, sample=5, verify_every=1)
+    assert prov['count'] == 40 and prov['verified'] == 40
