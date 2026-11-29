@@ -1,10 +1,10 @@
 {
   "schema": "cryptanalysis.xedni-affine-lean-receipt/v1",
-  "source_commit": "545de2e1c91a301b342b45317f402be4497647ba",
+  "source_commit": "92cdb30281e0ad36453338789273faa46ba45c15",
   "toolchain": "leanprover/lean4:v4.34.1",
   "toolchain_sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
-  "rust_sha256": "7b9ed94fbba41a31730dc1b8a1b4cb55fed0af258ac059efdd2337016268ce1e",
-  "lattice_sha256": "0687b6c0c20a61300023d96ac83de271adc0fc1e1a372114acd5ed7a83dd6c0b",
+  "rust_sha256": "fa3b7382fc530fd0831625a7f0e5f403d0392e78372735a0d10e93037a28d1da",
+  "lattice_sha256": "7a1d81e154a568ce71ebd7648dd5c00559d259a79d67db7dab1be7ab947bbb3f",
   "lean_sha256": "c39148eaf547acb4f8ea7c752413a83946b43557181ef55da86ac3f5f466e757",
   "axioms": {
     "XedniAffineCoset.candidate_preserves_divisibility": [

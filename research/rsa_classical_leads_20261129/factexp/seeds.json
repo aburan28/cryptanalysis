@@ -1,0 +1,153 @@
+{
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "label": "local development check, not a benchmark record, [pcc:unverified]",
+ "prng": "python random.Random (MT19937), seeded with int(sha256(f'{base}:{stream}')[:16], 16)",
+ "base_seed": 20261129,
+ "sizes_bits": [
+  60,
+  80,
+  100,
+  120
+ ],
+ "replicates": 4,
+ "frozen_before": "instances.json and results.jsonl",
+ "frozen_at_unix": 1795928187.9647818,
+ "streams": {
+  "factexp/60/0": {
+   "purpose": "instance generation",
+   "seed": 3052651879984697121
+  },
+  "factexp/60/0/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 11113606384109222527
+  },
+  "factexp/60/1": {
+   "purpose": "instance generation",
+   "seed": 12678848748600357029
+  },
+  "factexp/60/1/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 12581839176521937867
+  },
+  "factexp/60/2": {
+   "purpose": "instance generation",
+   "seed": 12387994796358127466
+  },
+  "factexp/60/2/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 10788831874028490760
+  },
+  "factexp/60/3": {
+   "purpose": "instance generation",
+   "seed": 16477306649587499208
+  },
+  "factexp/60/3/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 13220945354813855148
+  },
+  "factexp/80/0": {
+   "purpose": "instance generation",
+   "seed": 5474042731262009685
+  },
+  "factexp/80/0/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 4814746473107027643
+  },
+  "factexp/80/1": {
+   "purpose": "instance generation",
+   "seed": 9795871966186886569
+  },
+  "factexp/80/1/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 1975606852730806445
+  },
+  "factexp/80/2": {
+   "purpose": "instance generation",
+   "seed": 2329421145078105995
+  },
+  "factexp/80/2/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 1540607373335733688
+  },
+  "factexp/80/3": {
+   "purpose": "instance generation",
+   "seed": 1275461069596348473
+  },
+  "factexp/80/3/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 6002460278100496487
+  },
+  "factexp/100/0": {
+   "purpose": "instance generation",
+   "seed": 13870206828504685890
+  },
+  "factexp/100/0/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 12276207772818376579
+  },
+  "factexp/100/1": {
+   "purpose": "instance generation",
+   "seed": 16780783315919153372
+  },
+  "factexp/100/1/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 17721439853302181585
+  },
+  "factexp/100/2": {
+   "purpose": "instance generation",
+   "seed": 13100720272108208699
+  },
+  "factexp/100/2/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 16743497924692943639
+  },
+  "factexp/100/3": {
+   "purpose": "instance generation",
+   "seed": 10953518933790194982
+  },
+  "factexp/100/3/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 9448292865163610275
+  },
+  "factexp/120/0": {
+   "purpose": "instance generation",
+   "seed": 11350990454530735196
+  },
+  "factexp/120/0/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 11956971842051378414
+  },
+  "factexp/120/1": {
+   "purpose": "instance generation",
+   "seed": 10176618959629960007
+  },
+  "factexp/120/1/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 15299701869249546041
+  },
+  "factexp/120/2": {
+   "purpose": "instance generation",
+   "seed": 5693683783275921834
+  },
+  "factexp/120/2/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 6400395266034105238
+  },
+  "factexp/120/3": {
+   "purpose": "instance generation",
+   "seed": 8179201191477408978
+  },
+  "factexp/120/3/qs": {
+   "purpose": "crax qs --seed (same value in pass A and pass B)",
+   "seed": 17120386878096063524
+  },
+  "factexp/schedule": {
+   "purpose": "cell order shuffle for pass A (pass B is its mirror)",
+   "seed": 10720123499081898140
+  },
+  "factexp/bootstrap": {
+   "purpose": "bootstrap resampling",
+   "seed": 14367588932843315048
+  }
+ }
+}
