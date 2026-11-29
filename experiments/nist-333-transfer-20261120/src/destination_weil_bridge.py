@@ -600,6 +600,98 @@ def decode_fp3(value, fp3):
     return fp3.e([int(x, 16) if isinstance(x, str) else int(x) for x in value])
 
 
+def decode_p224(value, field):
+    if not isinstance(value, list) or len(value) != 3:
+        raise ValueError("P-224 F_(p^6) value must have three cubic coefficients")
+    coefficients = []
+    for coefficient in value:
+        if set(coefficient) != {"a", "b"}:
+            raise ValueError("invalid P-224 quadratic coefficient")
+        a = [
+            int(x, 16) if isinstance(x, str) else int(x)
+            for x in coefficient["a"]
+        ]
+        b = [
+            int(x, 16) if isinstance(x, str) else int(x)
+            for x in coefficient["b"]
+        ]
+        coefficients.append(field.base.e(a, b))
+    return field.e(coefficients)
+
+
+def load_p224(marking_path=None):
+    marking_path = marking_path or ROOT / "artifacts" / "p224_marking_descent_verification.json"
+    theta_path = ROOT / "artifacts" / "p224_finite_field_theta.json"
+    quartic_path = ROOT / "artifacts" / "p224_descended_quartic.json"
+    prereq_path = ROOT / "artifacts" / "p224_jacobian_prerequisites.json"
+    symmetric_path = ROOT / "artifacts" / "symmetric_lift_space.json"
+    if not marking_path.is_file():
+        raise ValueError("P-224 marking verification artifact is unavailable")
+    setup = ft.p224_setup()
+    field = setup["field"]
+    marking = json.loads(marking_path.read_text())
+    if (
+        marking.get("format") != "nist-marking-descent-verification-v1"
+        or marking.get("curve") != "P-224"
+        or marking.get("line_count") != 28
+        or not marking.get("labels_recomputed_from_syzygetic_fingerprints")
+        or not marking.get("descended_lines_closed_under_frobenius")
+        or marking.get("coordinate_round_trip_checks") != 28
+        or not marking.get("mutation_controls", {}).get("changed_coordinate_matrix_rejected")
+    ):
+        raise ValueError("unqualified P-224 marking verification artifact")
+    retained_hashes = {
+        theta_path.name: hashlib.sha256(theta_path.read_bytes()).hexdigest(),
+        quartic_path.name: hashlib.sha256(quartic_path.read_bytes()).hexdigest(),
+    }
+    if marking.get("input_sha256") != retained_hashes:
+        raise ValueError("P-224 marking verification is not bound to the retained quartics")
+    quartic_artifact = json.loads(quartic_path.read_text())
+    prereq = json.loads(prereq_path.read_text())
+    symmetric = json.loads(symmetric_path.read_text())["curves"]["P-224"]
+    lines = {}
+    for row in marking["descended_lines"]:
+        old = tuple(decode_p224(value, field) for value in row["coefficients"])
+        new = normalize_line((old[1], old[2], old[0]), field)
+        label = characteristic_code(row["characteristic"])
+        if label in lines:
+            raise ValueError("duplicate P-224 descended characteristic")
+        lines[label] = new
+    if len(lines) != 28:
+        raise ValueError("P-224 marking verification does not contain 28 lines")
+    quartic = {}
+    for row in quartic_artifact["terms"]:
+        i, j, k = row["exponents_xyz"]
+        quartic[(j, k, i)] = field.e(int(row["coefficient"]))
+    delta = characteristic_code(
+        marking["canonical_rational_bitangent"]["characteristic"]
+    )
+    if lines[delta] != (field.zero, field.zero, field.one):
+        raise AssertionError("canonical P-224 bitangent does not rotate to Z=0")
+    contacts = [field.e(int(row["projective_xyz"][1])) for row in prereq["points"]]
+    infinity = ((contacts[0], field.one, field.zero), (contacts[1], field.one, field.zero))
+    labels = [
+        tuple(value)
+        for value in symmetric["column_labels_zero_based_basis_indices"]
+    ]
+    functions = []
+    for sparse in symmetric["kernel_basis_sparse"]:
+        row = [field.zero] * 120
+        for term in sparse:
+            row[term["column"]] = field.e(int(term["coefficient"], 16))
+        functions.append(row)
+    paths = (marking_path, theta_path, quartic_path, prereq_path, symmetric_path)
+    hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+    return (
+        setup,
+        TargetWeil(field, quartic, lines, delta, infinity),
+        labels,
+        functions,
+        contacts[1],
+        hashes,
+    )
+
+
 def load_p256():
     setup = ft.p256_setup()
     field, fp3 = setup["field"], setup["field"].base
@@ -650,8 +742,13 @@ def encode_divisor(d):
     return {"u": encode(d.u), "v": encode(d.v)}
 
 
-def build_p256_certificate():
-    setup, target, labels, functions, r2, hashes = load_p256()
+def build_certificate(curve="P-256", marking_path=None):
+    if curve == "P-224":
+        setup, target, labels, functions, r2, hashes = load_p224(marking_path)
+    elif curve == "P-256":
+        setup, target, labels, functions, r2, hashes = load_p256()
+    else:
+        raise ValueError(f"unsupported curve: {curve}")
     engine = ft.P224ThetaEngine(setup)
     quotient = engine.quotient_theta_data()
     theta = [quotient["factors"][engine.char_from_index(code)] for code in range(64)]
@@ -752,7 +849,8 @@ def build_p256_certificate():
             for triple, divisor, kummer, good in rows
         ]
     return {
-        "format": "nist-p256-destination-weil-bridge-v1",
+        "format": f"nist-{curve.lower().replace('-', '')}-destination-weil-bridge-v1",
+        "curve": curve,
         "standing": "producer-unverified",
         "input_sha256": hashes,
         "field_degree": 6,
@@ -776,16 +874,21 @@ def build_p256_certificate():
     }
 
 
+def build_p256_certificate():
+    return build_certificate("P-256")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--curve", choices=("P-224", "P-256"), default="P-256")
+    parser.add_argument("--marking-verification", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    if args.curve == "P-224":
-        raise SystemExit(
-            "P-224 blocked: retained descent lacks the Hilbert-90 matrix and all 28 labelled descended bitangents"
-        )
-    result = build_p256_certificate()
+    if args.curve == "P-224" and args.marking_verification is None:
+        parser.error("P-224 requires --marking-verification")
+    if args.curve == "P-256" and args.marking_verification is not None:
+        parser.error("--marking-verification is only valid for P-224")
+    result = build_certificate(args.curve, args.marking_verification)
     encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.out:
         args.out.write_text(encoded)

@@ -155,6 +155,10 @@ class DestinationWeilBridgeUnitTests(unittest.TestCase):
         self.assertIn("P-224 therefore remains blocked", protocol)
         self.assertIn("not allowed to borrow P-256's bitangent marking", protocol)
 
+    def test_p224_loader_fails_closed_without_verification_artifact(self):
+        with self.assertRaisesRegex(ValueError, "marking verification artifact is unavailable"):
+            bridge.load_p224(ROOT / "artifacts" / "does-not-exist.json")
+
     def test_sparse_lift_polynomial_evaluation(self):
         f = self.field.e
         x = lift.MPoly.variable(self.field, 0)

@@ -26,6 +26,20 @@ labeled descended bitangents. P-224 therefore remains blocked at input
 provenance until those data are reconstructed and checked against the retained
 quartic. A projectively equivalent unmarked quartic is not a substitute.
 
+`src/marking_descent_receipt.py` is the fail-closed admission boundary for
+those reconstructed data. It independently checks the source and descended
+quartics under the supplied coordinate matrix, all 28 source and descended
+bitangents, the 28 coordinate round trips, Frobenius closure of the labelled
+line set, and the characteristic labels
+recomputed from contact-conic syzygetic
+fingerprints against the ordered seven-line Aronhold system. A changed matrix
+entry is a mandatory rejection control. The retained P-256 marking is the
+executable positive control; it does not supply any P-224 value.
+`src/destination_weil_bridge.py --curve P-224 --marking-verification ...`
+then consumes only a qualified receipt, rotates the retained rational
+bitangent from `X=0` to the bridge's `Z=0` chart, and binds the receipt hash in
+the bridge inputs. The command cannot run while the receipt is absent.
+
 ## Construction
 
 For P-256, pull every labeled bitangent through the retained Hilbert-90

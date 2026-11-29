@@ -53,8 +53,9 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   root.
 - `POLARIZED_DUAL_PROTOCOL.md` — acceptance contract for an actual NIST
   forward/transpose correspondence and both multiplier-three compositions.
-- `src/destination_weil_bridge.py`, `src/signed_divisor_lift.py`, and
-  `src/polarized_dual_verifier.py` — fail-closed producer/verifier
+- `src/marking_descent_receipt.py`, `src/destination_weil_bridge.py`,
+  `src/signed_divisor_lift.py`, and `src/polarized_dual_verifier.py` —
+  fail-closed producer/verifier
   implementations. The signed-lift tool can independently verify a supplied
   root against all eleven equations and destination Kummer re-encoding; the
   dual tool requires a hash-bound actual-group-law correspondence backend.
@@ -96,10 +97,12 @@ python src/export_p224_sage_jacobian.py
 python src/build_follow_on_status.py
 python src/export_quartic_descent.py
 python src/export_p256_descent_diagnostic.py
+python src/marking_descent_receipt.py --control-p256
 python tests/test_nist_333.py -v
 python tests/test_complex_theta_diagnostic.py -v
 python tests/test_finite_field_theta.py -v
 python tests/test_destination_weil_bridge.py -v
+python tests/test_marking_descent_receipt.py -v
 ```
 
 Independent quotient certification consumes externally produced direct curve
@@ -134,5 +137,23 @@ python src/polarized_dual_verifier.py \
   --out DUAL.verification.json
 ```
 
-The first command is intentionally refused for P-224 until the exact labeled
-descent marking required by the protocol is retained.
+The P-224 bridge path is intentionally refused until the exact labelled
+descent marking required by the protocol is supplied and verified.
+
+After an admitted recovery produces the missing P-224 coordinate matrix,
+ordered seven-line Aronhold anchors, and all 28 labelled source bitangents,
+the hash-bound receipt is checked before the destination bridge consumes it:
+
+```bash
+python src/marking_descent_receipt.py \
+  --receipt P224_MARKING_RECEIPT.json \
+  --out artifacts/p224_marking_descent_verification.json
+python src/destination_weil_bridge.py \
+  --curve P-224 \
+  --marking-verification artifacts/p224_marking_descent_verification.json \
+  --out artifacts/p224_destination_weil_bridge.json
+```
+
+The verifier recomputes labels from syzygetic fingerprints, checks both
+quartics and all line round trips, records Frobenius orbits, and rejects a
+changed coordinate matrix. It does not discover the missing receipt.

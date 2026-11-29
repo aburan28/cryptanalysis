@@ -218,6 +218,24 @@ bridge target. No new bridge run has occurred: the 2026-11-29 checkpoint push
 and gate both failed because the environment has no upload transport.
 [pcc:unverified]
 
+A new hash-bound marking/descent receipt verifier now defines the exact P-224
+admission boundary. It requires an invertible coordinate matrix, the ordered
+seven-line Aronhold anchors, and all 28 labelled source bitangents. It
+recomputes all labels from contact-conic syzygetic fingerprints, checks the
+source and retained base quartics, checks all 28 transformed bitangents and
+coordinate round trips, records the Frobenius permutation, and rejects a
+changed matrix. Replaying the already-retained P-256 data passes with orbit
+lengths `1,3,3,3,3,3,3,3,3,3`; this qualifies the verifier and exposes no new
+P-224 value. The missing P-224 receipt still requires an admitted recovery.
+[pcc:unverified]
+
+The destination bridge now has a P-224 loader behind that boundary. It binds
+the verification artifact, rotates the retained rational bitangent from
+`X=0` to the bridge's `Z=0` chart, loads the P-224 symmetric-function kernel,
+and otherwise uses the same exact contact-algebra and held-out bridge checks
+as P-256. With no P-224 receipt present, the loader rejects before curve setup;
+the target bridge has not been executed. [pcc:unverified]
+
 ## Executable verification boundary
 
 The signed-lift tool now accepts a versioned externally supplied seven-value
@@ -249,10 +267,10 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 64-coordinate Kummer map and signed-root verifier exist; the frozen P-224 artifact lacks its seven line coordinates, and source-image recovery/Groebner/interpolation remain open |
+| 1 | P-224 source map | 64-coordinate Kummer map, signed-root verifier, and hash-bound marking/descent receipt verifier exist; the frozen P-224 artifact lacks the receipt, and source-image recovery/Groebner/interpolation remain open |
 | 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate complete; actual-group-law verifier ready, NIST correspondence backend open |
 | 3 | Jacobian representation | rational `P1`, `P2`, canonical divisor, `[D3-3P1]`, and exact Sage `km_large` handoff complete; Sage receipt, map evaluation, and retraction open |
-| 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction and all 28-bitangent descent exist; exact bridge run, signed root, and correspondence backend remain open |
+| 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |
 | 5 | Complexity-changing search | bounded primary-source screen found no qualifying mechanism; same-field soft-`O(p)` is rejected, and only a smaller field or complete exponent below `1/2` is admitted |
 | 6 | P-224 Frobenius | expected `E^3` polynomial and independent-count verifier complete; direct counts at degrees one, two, and three remain open |
 
