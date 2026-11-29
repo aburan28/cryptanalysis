@@ -107,8 +107,8 @@ All 40 run1/run2 pairs fall in the same group on every transformation.
 
 ## Not measured
 
-- **gnupg 2.1.18 / libgcrypt 1.7.6 (Debian 9).** See Errors; a third pod with the driver fix was running
-  when this report was written. Its result goes to the session log and, if it finishes, an addendum.
+- **gnupg 2.1.18 / libgcrypt 1.7.6 (Debian 9).** See Errors. A run with 5000-key cells was in progress
+  when this report was last revised; its result goes into an addendum.
 - **BoringSSL.** No distro package; it needs a source build (cmake + Go) and a driver.
 - **pylibs-old** (python-ecdsa 0.13.3 and friends on Python 3.8). Still generating at about 3.7 h per
   10^5-key cell (pure Python); it is added when it finishes.
@@ -125,18 +125,20 @@ All 40 run1/run2 pairs fall in the same group on every transformation.
   keep that field as generated, so read Bouncy Castle's `priv_len` as meaningless. The parser now
   records no `priv_len` for hex-integer scalars. The Bouncy Castle encoding group is set by its raw
   container either way.
-- **gnupg 2.1 hung three times.**
-  - First attempt: hung on the first key.
-  - Second attempt, with haveged: hung again.
-  - A probe pod made keys in about a second with every command variant except the frozen faked clock
-    (`--faked-system-time …!`). The probe line for that variant itself was not captured. #2153
-    therefore removed the frozen clock for gpg < 2.2.
-  - Third attempt, with the advancing clock and a 300 s timeout per call: hung again. That rules out
-    the clock.
-  - The difference left between probe and driver: the probe wrote gpg's output to files, the driver to
-    pipes. gpg 2.1 daemonizes a gpg-agent that inherits those pipes, so reading to EOF never returns,
-    and the timeout cannot fire while `communicate` waits. The driver now writes to temporary files and
-    kills each key's agent.
+- **gnupg 2.1 looked hung three times; it is most likely just slow.**
+  - First attempt: no output on the first cell. Second attempt, with haveged: no output either.
+  - A probe pod generated keys with every command variant tried. The frozen-clock variant's own line was
+    not captured, so #2153 removed the frozen clock for gpg < 2.2 on that basis.
+  - Third attempt, with the advancing clock and a 300 s timeout per call: still no output after 30 min.
+    This report then attributed the hangs to gpg-agent inheriting the output pipes. The driver now
+    writes to temporary files.
+  - A diagnostic pod (`debian9-gpg21-probe`: faulthandler, SIGABRT at the timeout, process table)
+    finished without any hang. It made 200 keys in 209 s, about 1 s per key, against about 20 ms per key
+    for gpg 2.2 on the same pod type. A 10^4-key cell at that rate needs about 85 min on two workers.
+    The third attempt's silence is therefore explained by slowness: the runner prints only a cell's last
+    line. The first two attempts cannot be told apart from slowness either.
+  - Neither the frozen-clock nor the pipe explanation is supported by a captured hang. Both changes are
+    harmless and stay. gnupg 2.1 now runs with 5000-key cells and a 2 h timeout.
 - **#2146 and #2153 merged at earlier heads** than the work they carried; the commits that missed each
   merge went to the next PR.
 

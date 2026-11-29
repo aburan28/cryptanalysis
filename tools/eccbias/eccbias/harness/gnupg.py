@@ -114,9 +114,9 @@ class GnuPG(Generator):
         faked = '1700000000' if self._version_tuple() < (2, 2) else '1700000000!'
         cmd = [self.binary, '--homedir', home, '--batch', '--yes', '--pinentry-mode', 'loopback', '--passphrase', '',
                '--no-tty', '--quiet', '--faked-system-time', faked] + list(args)
-        # Output goes through files, not pipes: gpg 2.1 daemonizes a gpg-agent that inherits gpg's stdout and
-        # stderr, so reading pipes to EOF never returns (two Debian 9 pods hung this way, timeout included,
-        # while a probe writing to files made each key in well under a second).
+        # Output goes through files, not pipes, so that a daemonized gpg-agent holding an inherited pipe can never
+        # block the read. This was suspected when gpg 2.1 cells went silent on Debian 9 pods, but a diagnostic pod
+        # showed no hang: gpg 2.1.18 just takes about 1 s per key (200 keys in 209 s).
         with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
             proc = subprocess.run(cmd, stdout=out, stderr=err, input=input, timeout=300)
             out.seek(0)
