@@ -1663,6 +1663,17 @@ impl Solver {
         self.saved_phase.fill(value);
     }
 
+    /// Set the saved phase of the named variables (1-indexed) only, leaving
+    /// the rest as they are; a differential encoding uses it to try "no
+    /// difference" first on its difference variables after scrambling the
+    /// others.
+    pub fn set_saved_phases(&mut self, vars: &[u32], value: bool) {
+        for &v in vars {
+            debug_assert!(v >= 1 && v <= self.n_vars, "phase var {v} out of range");
+            self.saved_phase[(v - 1) as usize] = value;
+        }
+    }
+
     /// Cumulative conflicts across all calls to [`Self::solve`].
     ///
     /// A machine-independent measure of search effort: unlike wall

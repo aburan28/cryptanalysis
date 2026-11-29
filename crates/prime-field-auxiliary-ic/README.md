@@ -289,3 +289,10 @@ incomplete reports return1 and invalid worker inputs return2. The standalone
 `m31-fast` binary defaults to B256/m2 on the fixed public lab curve
 p=2147483647, a=2,b=14,N=2147505293,G=(1,814455902). These producer checks do
 not constitute a signed independent verdict. `[pcc:unverified]`
+
+For `graph4dag` and `graph4powerdag` variants, `--base-seed` selects the
+target-independent derived-point stream. Seed 1 retains the legacy graph; all
+other seeds use a documented SplitMix64 stream. `--seed` controls the solver
+walk separately. The earlier `m31-power-dag` timing panel varied only the walk
+seed and therefore reused one fixed graph per arm. Its timing record is
+unchanged and does not measure variation across graph bases. `[pcc:unverified]`
