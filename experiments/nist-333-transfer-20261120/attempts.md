@@ -114,6 +114,15 @@
     compositions. No source-image root or NIST global correspondence backend
     was supplied, so neither verifier produced a NIST certificate.
     [pcc:unverified]
+25. The P-256 binary-quartic/resultant/root solver was extracted into a
+    reusable unlabelled-bitangent engine. A P-224 preflight constructs the
+    cubic 2-division field, loads all 15 accepted quartic terms, verifies
+    Frobenius-fixed coefficients and the retained rational bitangent, and does
+    not factor the target. Exact P-224 recovery is wired only behind
+    `scripts/checkpoint.sh gate`; it was not run because upload transport is
+    still unavailable. Even a successful line census would still require a
+    theta-derived discriminator because the P-256 four-anchor control has two
+    Aronhold completions. [pcc:unverified]
 
 ## Reconstruction work that remains
 

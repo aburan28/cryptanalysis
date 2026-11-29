@@ -16,6 +16,7 @@ jobs:
       - run: python3 -m pip install sympy==1.14.0 python-flint==0.9.0 numpy
       - working-directory: experiments/nist-333-transfer-20261120
         run: |
+          python3 src/p224_bitangent_recovery.py --out "$RUNNER_TEMP/p224-bitangent-preflight.json"
           python3 src/finite_field_theta.py --curve P-256 --out "$RUNNER_TEMP/theta.json"
           python3 src/p256_full_bitangents.py --out "$RUNNER_TEMP/full.json"
           cmp artifacts/p256_full_bitangents.json "$RUNNER_TEMP/full.json"
