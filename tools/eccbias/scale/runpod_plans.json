@@ -403,7 +403,7 @@
     "ubuntu1604-openssl102": {
       "image": "ubuntu:16.04",
       "python": "3.12",
-      "apt_note": "OpenSSL 1.0.2g, libgcrypt 1.6.5, gnupg 1.4.20, go 1.6 (old-releases.ubuntu.com; glibc 2.23, bash 4.3)",
+      "apt_note": "OpenSSL 1.0.2g, libgcrypt 1.6.5, gnupg 1.4.20, go 1.6 (old-releases.ubuntu.com; glibc 2.23, bash 4.3) \u2014 NOT REACHED: xenial is not on old-releases.ubuntu.com (404); replaced by openssl-src-102u",
       "cells": [
         {
           "g": "openssl-genpkey",
@@ -418,6 +418,55 @@
           "c": [
             "P-256"
           ]
+        }
+      ]
+    },
+    "openssl-src-102u": {
+      "image": "debian:12",
+      "python": "3.12",
+      "openssl_source": "1.0.2u",
+      "apt_note": "OpenSSL 1.0.2u built from the openssl.org source tarball on debian:12 (same host and distro as debian12-openssl30, so the pair isolates the OpenSSL version)",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384"
+          ],
+          "opts": {
+            "binary": "/opt/openssl-1.0.2u/bin/openssl"
+          }
+        },
+        {
+          "g": "openssl-ecparam",
+          "c": [
+            "P-256"
+          ],
+          "opts": {
+            "binary": "/opt/openssl-1.0.2u/bin/openssl"
+          }
+        }
+      ]
+    },
+    "openssl-src-111w": {
+      "image": "debian:12",
+      "python": "3.12",
+      "openssl_source": "1.1.1w",
+      "apt_note": "OpenSSL 1.1.1w from source on debian:12 (control for the source-build arm against debian11-openssl111w from the distro package)",
+      "cells": [
+        {
+          "g": "openssl-genpkey",
+          "c": [
+            "P-256",
+            "secp256k1",
+            "P-384",
+            "X25519",
+            "Ed25519"
+          ],
+          "opts": {
+            "binary": "/opt/openssl-1.1.1w/bin/openssl"
+          }
         }
       ]
     }

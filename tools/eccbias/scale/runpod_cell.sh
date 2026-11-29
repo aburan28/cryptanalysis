@@ -84,22 +84,38 @@ import json,sys,os
 p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p); print(json.dumps(d, indent=1))
 PYEOF
 
+# --- optional OpenSSL source build (versions no distro image carries, e.g. 1.0.2u) ---------------
+OSSL_SRC=$(python -c "import json;print(json.load(open('$OUT/plan.json')).get('openssl_source',''))")
+if [ -n "$OSSL_SRC" ]; then
+  major=$(echo "$OSSL_SRC" | cut -d. -f1-3 | sed 's/[a-z]$//')
+  url="https://www.openssl.org/source/old/$major/openssl-$OSSL_SRC.tar.gz"
+  [ "${OSSL_SRC%%.*}" -ge 3 ] 2>/dev/null && url="https://github.com/openssl/openssl/releases/download/openssl-$OSSL_SRC/openssl-$OSSL_SRC.tar.gz"
+  echo "building OpenSSL $OSSL_SRC from $url"
+  (cd /tmp && curl -fsSL "$url" -o ossl.tgz && sha256sum ossl.tgz && tar xzf ossl.tgz && cd "openssl-$OSSL_SRC" \
+    && ./config --prefix=/opt/openssl-$OSSL_SRC --openssldir=/opt/openssl-$OSSL_SRC/ssl shared >/dev/null 2>&1 \
+    && make -j"$(nproc)" >/dev/null 2>&1 && make install_sw >/dev/null 2>&1) && echo "built /opt/openssl-$OSSL_SRC" || echo "OpenSSL source build FAILED"
+  export LD_LIBRARY_PATH=/opt/openssl-$OSSL_SRC/lib
+  /opt/openssl-$OSSL_SRC/bin/openssl version
+fi
+
 # --- cells -------------------------------------------------------------------------------------
 JOBS=$(nproc)
 N=$(python -c "import json;print(json.load(open('$OUT/plan.json')).get('n',100000))")
 COMMON=(--dist-only --jobs "$JOBS" --shard-size 5000 --sample 5000 --verify-every 20)
-python - <<'PYEOF' "$OUT/plan.json" | while read -r g c tag ngen; do
+python - <<'PYEOF' "$OUT/plan.json" | while read -r g c tag ngen opts; do
 import json,sys
 d=json.load(open(sys.argv[1])); n=d.get('n',100000)
 for cell in d['cells']:
     for c in cell['c']:
         for tag in cell.get('tags',['run1','run2']):
-            print(cell['g'], c, tag, cell.get('n', n // 10 if cell['g']=='gpg' else n))
+            opts=' '.join('-O{}={}'.format(k, v) for k, v in cell.get('opts', {}).items())
+            print(cell['g'], c, tag, cell.get('n', n // 10 if cell['g']=='gpg' else n), opts)
 PYEOF
-  echo "== $g $c $tag n=$ngen $(date -u +%T)"
+  echo "== $g $c $tag n=$ngen $opts $(date -u +%T)"
   extra=()
   [ "$g" = gpg ] && extra=(--shard-size 500 --sample 1000)
-  eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" ${extra[@]+"${extra[@]}"} 2>&1 | tail -1
+  # $opts is intentionally unquoted: zero or more -Okey=value words
+  eccbias gen -g "$g" -c "$c" -n "$ngen" -o "$OUT/ds" --tag "$tag" "${COMMON[@]}" ${extra[@]+"${extra[@]}"} $opts 2>&1 | tail -1
 done
 if python -c "import json,sys;sys.exit(0 if json.load(open('$OUT/plan.json')).get('synthetic') else 1)"; then
   for v in uniform+k_uniform:1 uniform+k_uniform:2 modred64+k_uniform:1 topbit+k_uniform:1 clamp+k_uniform:1 short+k_uniform:1 uniform+k_top8zero:1 uniform+k_rfc6979:1; do
