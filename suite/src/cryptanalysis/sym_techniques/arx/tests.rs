@@ -358,8 +358,11 @@ fn explore_speck_table() {
 /// These are **estimates under the 2008 method**, not a reproduction: the
 /// best rows come out 3 to 4 bits below the published 2^139 (ChaCha6) and
 /// 2^248 (ChaCha7, Aumasson et al. 2008); the gap comes from a measured
-/// `ε_a` about twice the value implied by the paper, and its cause has not
-/// been identified. The ChaCha6 `γ = 0.5` row (about 2^129) sits at a cliff
+/// `ε_a` about twice the value implied by the paper. WP9 measured the
+/// variants of the `ε_a` procedure (`pnb_variant_table`, `pnb` module docs):
+/// fixing the PNB guess to 0 gives 2^138.5 / 2^247.3, within one bit of the
+/// published values, so that variant is selectable ([`PnbFill::Zero`]) and
+/// the default stays as it is. The ChaCha6 `γ = 0.5` row (about 2^129) sits at a cliff
 /// edge (its direct `ε*` is only about 2.7σ even at 2^30 draws in an
 /// independent run) and is not asserted; the asserted windows use the
 /// robust rows (`γ >= 0.6` for ChaCha6, `γ >= 0.4` for ChaCha7), and the

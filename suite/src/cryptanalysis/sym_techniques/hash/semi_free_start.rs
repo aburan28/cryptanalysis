@@ -47,6 +47,45 @@
 //! `{i, i+1, i+2, i+3, i+5, i+8}` (what uniformly sampled register values
 //! give) and stopped at 18.
 //!
+//! # Beyond 20 steps (WP9, round 2)
+//!
+//! 3. **Differential-path guided SAT** ([`sfs_by_sat_path`]). A dedicated
+//!    CNF encoding of SHA-256 ([`cnf::encode_sha256_trace`](super::cnf::encode_sha256_trace),
+//!    gate-tested against the IR) exposes every register and schedule word,
+//!    so the local-collision path can be pinned: support `{s, s+1, s+2, s+3,
+//!    s+8}`, `Delta a_t = 0` for `t in s+2..=s+9`, `Delta e_t = 0` for `t in
+//!    s+6..=s+9`, `Delta W_s = +1`, and (the decisive part) the register
+//!    values of [`NB_CONDITIONS`] in compression 1. Start 5, one run each,
+//!    seed 1, chaining value and message free: `n = 14..=20` are satisfiable
+//!    (14: 1.4k conflicts, 0.4 s; 18: 2.5k, 2.9 s; 19: 15k, 5.6 s; 20: 14.7k,
+//!    6.0 s), each pair checked through the IR and the independent reference
+//!    (the 20-step pair is pinned in the tests). Without the register values
+//!    the same encoding is `Unknown` at `n = 14` after 2M conflicts (382 s).
+//!    `n = 21` returned `Unknown` after 3M conflicts (952 s). The support
+//!    `{4, 5, 6, 7, 8, 12, 13}` (starts 4 and 5 superposed, no path pinned
+//!    beyond the start-5 register values) was `Unknown` at `n = 14` and
+//!    `n = 21` after 500k conflicts.
+//! 4. **Why 21 is out of reach for one local collision.** A local collision
+//!    at start `s` has `Delta W_s = delta` and `Delta W_{s+8} = -delta` (seen
+//!    in every pair found). At `s = 5` the schedule word `W_20` differs by
+//!    `-delta + (sigma0(W_5 + delta) - sigma0(W_5))`, so a 21-step collision
+//!    needs a 32-bit `x = W_5` with `sigma0(x + delta) - sigma0(x) = delta`.
+//!    [`sigma0_diff_solutions`] enumerates all `2^32` values of `x`: for
+//!    every `delta = +-2^j`, `j = 0..31` (64 values, a one-off C scan with
+//!    the same function; `delta = +1` is asserted in the tests) there is no
+//!    solution. So no choice of message words, by message modification or by
+//!    SAT, extends a single local collision of this shape beyond 20 steps;
+//!    the same equation appears at `W_19` for start 4. This is a statement
+//!    about the family (one local collision, `Delta W_{s+8} = -delta`), not
+//!    about the existence of longer pairs. The independent structured
+//!    search in [`structured_sfs`](super::structured_sfs) targets longer
+//!    shapes (expanded words carrying a difference); it does not reach 20
+//!    steps on its lc9 control within its recorded budget, while the pinned
+//!    register values here do (6 s).
+//!
+//! Longest `n` reached with a checked pair: **20**, by both route 1 and
+//! route 3.
+//!
 //! Unguided SAT (chaining value free, messages differing only in the words
 //! the `n` steps read; seed 1, 1.5M-conflict budget; one run each) returned:
 //! `n = 5` unsatisfiable (745k conflicts, 48 s), `n = 6` unsatisfiable (1.10M,
