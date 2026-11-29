@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.21](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.20...cryptanalysis-v0.1.21) (2026-11-29)
+
+
+### Features
+
+* export PKM systems without solving ([c782856](https://github.com/isogeny-labs/cryptanalysis/commit/c7828569cef235c693df750c55f5e7632d8b66ab))
+
 ## [0.1.20](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.19...cryptanalysis-v0.1.20) (2026-11-29)
 
 

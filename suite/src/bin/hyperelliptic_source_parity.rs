@@ -11,7 +11,9 @@ use std::process::{Command, ExitCode};
 const SCHEMA_VERSION: &str = "hyperelliptic-cover-source-parity/v3";
 const BINARY_ADAPTER_MODE: &str = "binary_module_rustdoc_adapter";
 const BINARY_ADAPTER_VERSION: &str =
-    "unlinked-private-field-helper-and-unrelated-module-omission/v2";
+    "unlinked-private-field-helper-unrelated-module-omission-and-wide-order-rho-exports/v3";
+const BINARY_HCDLP_SUCCESSOR_MODE: &str = "binary_hcdlp_wide_order_successor";
+const BINARY_HCDLP_SUCCESSOR_VERSION: &str = "wide-order-rho-custody/v1";
 const PRIME_MODULE_ADAPTER_MODE: &str = "prime_module_operation_pricing_omission";
 const PRIME_MODULE_ADAPTER_VERSION: &str = "operation-pricing-module-omission/v1";
 const DOMAIN_BINDING_MODE: &str = "selected_domain_binding";
@@ -49,6 +51,10 @@ struct FileRecord {
     adapter_version: Option<String>,
     #[serde(default)]
     required_fragments: Vec<String>,
+    #[serde(default)]
+    source_required_fragments: Vec<String>,
+    #[serde(default)]
+    mirror_required_fragments: Vec<String>,
 }
 
 fn digest(data: &[u8]) -> String {
@@ -78,10 +84,15 @@ fn binary_module_adapter(data: &[u8]) -> Vec<u8> {
     let normalized = replace_all(&normalized, b"pub mod efd;\n", b"");
     let normalized = replace_all(&normalized, b"pub mod operation_tally;\n", b"");
     let normalized = replace_all(&normalized, b"pub mod trace_zero;\n", b"");
-    replace_all(
+    let normalized = replace_all(
         &normalized,
         b"pub use trace_zero::{\n    TraceZeroAffineMode, TraceZeroAffineSystem, TraceZeroCoordinates, TraceZeroError,\n    TraceZeroFactorBase, TraceZeroKummerMode, TraceZeroKummerSystem, TraceZeroSubspaceProfile,\n    TraceZeroVariety,\n};\n",
         b"",
+    );
+    replace_all(
+        &normalized,
+        b"    hcdlp_bsgs, hcdlp_bsgs_counted, hcdlp_pollard_rho, hcdlp_pollard_rho_counted, HcdlpGroupOps,\n    HcdlpSolveOutcome, HyperellipticCurve, HyperellipticError, MumfordDivisor,\n",
+        b"    hcdlp_bsgs, hcdlp_bsgs_counted, hcdlp_pollard_rho, hcdlp_pollard_rho_counted,\n    hcdlp_pollard_rho_with_max_steps, hcdlp_rho_default_max_steps, HcdlpGroupOps,\n    HcdlpSolveOutcome, HyperellipticCurve, HyperellipticError, MumfordDivisor,\n",
     )
 }
 
@@ -177,7 +188,11 @@ fn validate_manifest(manifest: &Manifest, errors: &mut Vec<String>) {
 
         match record.mode.as_str() {
             "exact" => {
-                if record.adapter_version.is_some() || !record.required_fragments.is_empty() {
+                if record.adapter_version.is_some()
+                    || !record.required_fragments.is_empty()
+                    || !record.source_required_fragments.is_empty()
+                    || !record.mirror_required_fragments.is_empty()
+                {
                     errors.push(format!(
                         "{mirror}: exact records cannot declare adapter metadata"
                     ));
@@ -193,9 +208,42 @@ fn validate_manifest(manifest: &Manifest, errors: &mut Vec<String>) {
                         record.adapter_version
                     ));
                 }
-                if !record.required_fragments.is_empty() {
+                if !record.required_fragments.is_empty()
+                    || !record.source_required_fragments.is_empty()
+                    || !record.mirror_required_fragments.is_empty()
+                {
                     errors.push(format!(
                         "{mirror}: binary-module adapter cannot declare required_fragments"
+                    ));
+                }
+            }
+            BINARY_HCDLP_SUCCESSOR_MODE => {
+                if record.adapter_version.as_deref() != Some(BINARY_HCDLP_SUCCESSOR_VERSION) {
+                    errors.push(format!(
+                        "{mirror}: unsupported binary-HCDLP successor version {:?}",
+                        record.adapter_version
+                    ));
+                }
+                if !record.required_fragments.is_empty() {
+                    errors.push(format!(
+                        "{mirror}: binary-HCDLP successor uses source/mirror-specific fragments"
+                    ));
+                }
+                if record.source_required_fragments.is_empty()
+                    || record.mirror_required_fragments.is_empty()
+                {
+                    errors.push(format!(
+                        "{mirror}: binary-HCDLP successor needs source and mirror fragments"
+                    ));
+                }
+                if record
+                    .source_required_fragments
+                    .iter()
+                    .chain(&record.mirror_required_fragments)
+                    .any(String::is_empty)
+                {
+                    errors.push(format!(
+                        "{mirror}: binary-HCDLP successor fragments must not be empty"
                     ));
                 }
             }
@@ -206,7 +254,10 @@ fn validate_manifest(manifest: &Manifest, errors: &mut Vec<String>) {
                         record.adapter_version
                     ));
                 }
-                if !record.required_fragments.is_empty() {
+                if !record.required_fragments.is_empty()
+                    || !record.source_required_fragments.is_empty()
+                    || !record.mirror_required_fragments.is_empty()
+                {
                     errors.push(format!(
                         "{mirror}: prime-module adapter cannot declare required_fragments"
                     ));
@@ -227,6 +278,13 @@ fn validate_manifest(manifest: &Manifest, errors: &mut Vec<String>) {
                 if record.required_fragments.iter().any(String::is_empty) {
                     errors.push(format!(
                         "{mirror}: selected-domain fragments must not be empty"
+                    ));
+                }
+                if !record.source_required_fragments.is_empty()
+                    || !record.mirror_required_fragments.is_empty()
+                {
+                    errors.push(format!(
+                        "{mirror}: selected-domain binding cannot declare source/mirror-specific fragments"
                     ));
                 }
             }
@@ -306,6 +364,22 @@ fn verify_pair(
         BINARY_ADAPTER_MODE => {
             if binary_module_adapter(source_data) != mirror_data {
                 errors.push(format!("{mirror}: unexpected adapter difference"));
+            }
+        }
+        BINARY_HCDLP_SUCCESSOR_MODE => {
+            for fragment in &record.source_required_fragments {
+                if !contains(source_data, fragment.as_bytes()) {
+                    errors.push(format!(
+                        "{mirror}: source is missing reviewed predecessor fragment {fragment:?}"
+                    ));
+                }
+            }
+            for fragment in &record.mirror_required_fragments {
+                if !contains(mirror_data, fragment.as_bytes()) {
+                    errors.push(format!(
+                        "{mirror}: mirror is missing reviewed wide-order successor fragment {fragment:?}"
+                    ));
+                }
             }
         }
         PRIME_MODULE_ADAPTER_MODE => {
@@ -439,6 +513,8 @@ mod tests {
             mode: mode.to_string(),
             adapter_version: None,
             required_fragments: Vec::new(),
+            source_required_fragments: Vec::new(),
+            mirror_required_fragments: Vec::new(),
         }
     }
 
@@ -448,6 +524,33 @@ mod tests {
         assert_eq!(
             binary_module_adapter(source),
             b"//! `f2m::karatsuba_mul` x `f2m::flt_inverse` [other]\npub mod retained;\n"
+        );
+    }
+
+    #[test]
+    fn binary_adapter_adds_only_the_reviewed_wide_order_exports() {
+        let source = b"pub use hyperelliptic::{\n    hcdlp_bsgs, hcdlp_bsgs_counted, hcdlp_pollard_rho, hcdlp_pollard_rho_counted, HcdlpGroupOps,\n    HcdlpSolveOutcome, HyperellipticCurve, HyperellipticError, MumfordDivisor,\n};\n";
+        assert_eq!(
+            binary_module_adapter(source),
+            b"pub use hyperelliptic::{\n    hcdlp_bsgs, hcdlp_bsgs_counted, hcdlp_pollard_rho, hcdlp_pollard_rho_counted,\n    hcdlp_pollard_rho_with_max_steps, hcdlp_rho_default_max_steps, HcdlpGroupOps,\n    HcdlpSolveOutcome, HyperellipticCurve, HyperellipticError, MumfordDivisor,\n};\n"
+        );
+    }
+
+    #[test]
+    fn binary_hcdlp_successor_checks_predecessor_and_successor_fragments() {
+        let mut successor = record(BINARY_HCDLP_SUCCESSOR_MODE);
+        successor.source_required_fragments = vec!["old bounded walk".into()];
+        successor.mirror_required_fragments = vec!["wide scalar".into(), "scaled budget".into()];
+        let mut errors = Vec::new();
+        verify_pair(
+            &successor,
+            b"old bounded walk",
+            b"wide scalar only",
+            &mut errors,
+        );
+        assert_eq!(
+            errors,
+            ["mirror.rs: mirror is missing reviewed wide-order successor fragment \"scaled budget\""]
         );
     }
 
