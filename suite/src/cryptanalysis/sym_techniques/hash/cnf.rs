@@ -664,8 +664,9 @@ mod tests {
 
     /// The exposed-trajectory SHA-256 encoder agrees with the IR on random
     /// inputs: `a_n..e_{n-3}` plus the chaining value (feed-forward) give
-    /// the IR output, and `W_t` match the IR schedule through the reference
-    /// `compress` at 64 steps.
+    /// the IR output. Only the final eight words are compared; the `W_t` and
+    /// intermediate `a_t`/`e_t` are covered implicitly through the recurrence
+    /// and the several step counts (5, 20, 24, 64), not compared directly.
     #[test]
     fn sha256_trace_matches_ir() {
         for (n, seed) in [(5usize, 11u64), (20, 12), (24, 13), (64, 14)] {
