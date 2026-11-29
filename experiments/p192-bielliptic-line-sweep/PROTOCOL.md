@@ -40,6 +40,15 @@ the P-192 subgroup order, verifies any dependency against the original
 rows, and reports private projected columns, especially newly generated
 residual columns.
 
+For a full index-calculus gate, freeze the factor base to the projected
+images of the rational lifts found at `x=0,...,9999`. A row is usable
+only if all four projected terms lie in that fixed base. Compute the
+rank of those closed rows separately. Even with one independently known
+anchor logarithm, a necessary condition for solving all factor-base
+logs is `closed_rank + 1 >= fixed_base_columns`. Report this gate as a
+necessary condition only; target decomposition and final log replay
+are separate obligations.
+
 The first execution of the frozen 10,000-by-10,000 candidate schedule
 showed that raw sections were being counted as if all projected rows were
 distinct. The row-accounting correction above retains the exact same
