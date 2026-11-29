@@ -32,16 +32,19 @@ def build_status():
                     "exact 64-coordinate source-to-quotient Kummer map",
                     "eleven-polynomial signed-root verifier and destination re-encoding boundary",
                     "theta producer now serializes its seven Aronhold lines on a future admitted rerun",
+                    "hash-bound 28-line marking/descent receipt verifier and P-224 destination-bridge loader",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
                     "src/signed_divisor_lift.py",
                     "src/finite_field_theta.py",
+                    "src/marking_descent_receipt.py",
                 ],
                 "retained_p224_marking_available": "aronhold_lines" in retained_theta,
                 "open": (
-                    "the frozen theta artifact has no retained line coordinates; source-image roots, "
-                    "signed effective divisors, Groebner solve, interpolation, and held-out map checks are open"
+                    "the frozen theta artifact has no retained line coordinates and no P-224 marking receipt; "
+                    "source-image roots, signed effective divisors, Groebner solve, interpolation, and held-out "
+                    "map checks are open"
                 ),
             },
             "2_end_to_end_correspondence": {
@@ -85,12 +88,14 @@ def build_status():
                 "completed": [
                     "P-256-specific non-scalar-Frobenius theta reconstruction",
                     "all 28 labeled bitangents, projective cocycle, Hilbert-90 descent, and smooth F_p quartic",
+                    "retained P-256 marking/descent replay through the portable receipt verifier",
                     "P-256 destination bridge/root/dual verifier implementations",
                 ],
                 "evidence": [
                     "artifacts/p256_finite_field_theta.json",
                     "artifacts/p256_full_bitangents.json",
                     "artifacts/p256_descent_status.json",
+                    "src/marking_descent_receipt.py",
                     "src/destination_weil_bridge.py",
                     "src/signed_divisor_lift.py",
                     "src/polarized_dual_verifier.py",
