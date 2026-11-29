@@ -161,3 +161,46 @@ Sources checked: the existing `FACTOR_BASE_ANALYSIS.md` and
 Sections 3.2–3.3 on stagewise large-prime trees and factor-base
 expansion. The repository research-kb MCP and wrapper are unavailable
 in this workspace; no novelty claim is based on their absence.
+
+## Antipodal horizontal-fiber secant pilot (frozen 2026-11-29)
+
+Start from the unchanged 10,000-abscissa / 10,000-pair P-192 secant
+panel and its 7,328 distinct off-base residual quartic points. For each
+residual `R=(x,v)` whose horizontal fiber has two distinct rational
+companions `U=(u,v)` and `V=(w,v)`, try the two nonhorizontal lines
+through `R` and `tau(U)=(u,-v)`, and through `R` and `tau(V)=(w,-v)`.
+Divide the quartic line polynomial by the two chosen linear factors;
+accept only if the remaining quadratic has two distinct rational roots
+with four distinct abscissae. Verify every four-point projected elliptic
+sum, deduplicate rows by sorted elliptic points, and check that
+subtracting the horizontal three-point row gives the ordinary elliptic
+chord identity `A+B-V=O` (or `A+B-U=O`). This forces an original
+residual to recur; whether the two new intersections recur remains the
+question. [pcc:unverified]
+
+Predeclare two residual-elimination matrices: (1) the fixed 4,946-column
+seed base, and (2) the seed base expanded by *all* accepted horizontal
+companions, exactly as in the previous pilot. Each matrix includes the
+original unique secant rows, distinct horizontal rows, and new distinct
+antipodal rows. Eliminate every other elliptic column modulo the P-192
+subgroup order with witness replay. Report row counts, exact residual
+rank/nullity, nonzero closed-row rank, and the necessary gate
+`closed_rank+1 >= base_size` in each matrix. Count overlap of the new
+antipodal intersections with the original residuals, horizontal
+companions and with one another. Report wall time and RSS separately
+from deterministic output. Do not promote the new intersections into
+the base or infer a target solve from forced incidence alone.
+[pcc:unverified]
+
+Budget: at most two antipodal lines per distinct original residual with
+a split horizontal fiber, no adaptive resampling or changed original
+pair schedule, one deterministic run and one byte-for-byte replay.
+The previous original panel (zero fixed-base closure), horizontal pilot
+(936 expanded-base closed rank), and F103 exact solve are controls.
+Store the producer and deterministic JSON in a GitHub Actions artifact
+in both repositories. Sources checked: this directory's
+`FACTOR_BASE_ANALYSIS.md` and `REPORT.md`, the residual-flip screen's
+`REPORT.md` in crypto, and Diem's published
+[plane-curve article](https://www.numdam.org/article/JTNB_2012__24_3_639_0.pdf)
+on large-prime trees. The construction is an elliptic chord identity,
+not a claimed new algorithm. [pcc:unverified]
