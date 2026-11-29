@@ -1,10 +1,10 @@
 # `lll_reduce_hp` and `lll_reduce` return `Ok(())` on bases that are not LLL-reduced
 
-- **Status:** `open`
+- **Status:** `fixed in branch, pending CI` (working tree, not yet committed; local development check, [pcc:unverified])
 - **Kind:** implementation gap (missing postcondition check); latent correctness hazard
 - **Affected work:** `suite/src/cryptanalysis/lattice.rs` (`lll_reduce`, `lll_reduce_hp`); callers in `hnp_ecdsa`; [COPRSA first local test](../research/rsa_classical_leads_20261129/coprsa/RESULTS.md) and its [verification](../research/rsa_classical_leads_20261129/coprsa/VERIFY.md) (b)6; red-team finding 11 in [RED_TEAM.md](../research/rsa_classical_leads_20261129/RED_TEAM.md)
-- **Next action owner:** unassigned
-- **Last updated:** 2026-11-29
+- **Next action owner:** main session (commit, CI, decide F2/F3 below)
+- **Last updated:** 2026-11-29 (item 4, [coprsa/item4/RESULTS.md](../research/rsa_classical_leads_20261129/coprsa/item4/RESULTS.md))
 
 ## Problem
 
@@ -23,9 +23,9 @@ Instance family: Howgrave-Graham partial-p lattices (t = m, delta 0.99, m = 3..5
 
 ## What would unblock it
 
-- [ ] `lll_reduce_hp` runs `is_lll_reduced` on exit and returns `Err("not reduced at this precision")` when it fails (one exact Gram-Schmidt; the cost is negligible at dim <= 30). Apply the same to `lll_reduce` or document it as unchecked.
-- [ ] The `hnp_ecdsa` P-521 HNP fixtures pass `is_lll_reduced` on the output of the routines they call, and the existing tests still pass with the new `Err` path.
-- [ ] A regression test: a 384-bit-N, m = 4 Howgrave-Graham lattice makes `lll_reduce_hp` return `Err`, and `lll_compress` on it returns `Ok` with an exactly reduced basis.
+- [x] `lll_reduce_hp` and `lll_reduce` run the exact `is_lll_reduced` on exit (all-zero rows skipped, because `bkz_reduce` feeds a dependent generating set) and return `Err("basis not LLL-reduced at this precision")` when it fails; the basis is left as computed. Measured postcondition cost on the HP path: 1.3 to 2.5 % of the reduction (P-521 HNP, m = 8, dim 10: 5.6 ms on 228 ms; 384-bit N, m = 4: 2.2 ms on 92 ms); local development check, not a benchmark record.
+- [x] The P-521 HNP fixtures (`tests/lll_degeneracy_probe.rs`, `#[ignore]`) and a seeded P-384/P-521/P-256 panel pass `is_lll_reduced` on the HP output (P-521: 3/3 fixtures, 3/3 panel; every checked HP result agreed with the exact test); all existing tests pass with the new `Err` path (full library run, `curve_audit`, `lll_degeneracy_probe`, ignored lattice/hnp tests). One existing test (`sieve::progressive_bkz_...`) failed on the first version of the check and led to the zero-row rule.
+- [x] A regression test: `lattice::postcondition_tests::hp_rejects_unreduced_384bit_m4_coppersmith_lattice` (three pinned 384-bit-N, m = 4 lattices from `seeds_addendum.json`): `lll_reduce_hp` returns `Err`, `lll_compress` returns `Ok` with an exactly reduced basis; controls inside the envelope and a P-384 HNP lattice stay `Ok`.
 
 ## Next discriminating step
 
@@ -36,4 +36,6 @@ Instance family: Howgrave-Graham partial-p lattices (t = m, delta 0.99, m = 3..5
 
 ## Resolution and history
 
-Unresolved. 2026-11-29: opened from the COPRSA first local test and red-team finding 11; no code changed.
+2026-11-29: opened from the COPRSA first local test and red-team finding 11; no code changed.
+
+2026-11-29 (item 4, working tree only): exit postcondition added to `lll_reduce` and `lll_reduce_hp` in `suite/src/cryptanalysis/lattice.rs`, tests and callers audit in [coprsa/item4](../research/rsa_classical_leads_20261129/coprsa/item4/RESULTS.md). Status: fixed in branch, pending CI; nothing committed. Open consequences, none resolved here: (F2) the f64 `lll_reduce` now returns `Err` where its unreduced output was still useful: `coprsa_panel` addendum re-run recovered p in 0/24 `lll_f64` reductions against 6/24 before, all six at 128-bit N, and `LatticeReduction::default()` is `Lll`; (F3) on a seeded P-384 HNP panel one instance of three has an f64 output with a single size-reduction violation (|mu| 0.516) from which the key is still recoverable, so `hnp_recover_key` (f64) now returns `Err` there; (F4) `ml_dsa_leakage.rs:502` maps the `Err` to `None` and `mlwe/sieve.rs:728` ignores it; (F5) `crates/xedni-phase2` has a separate `lll_reduce_hp` that was not audited. Coordinator decision 2026-11-29: keep the strict postcondition on both public functions (see coprsa/item4/RESULTS.md, "Coordinator decision on F2/F3"); F4 and F5 remain open.

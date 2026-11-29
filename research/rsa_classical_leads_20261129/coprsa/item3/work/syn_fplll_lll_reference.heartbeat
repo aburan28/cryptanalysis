@@ -1,0 +1,6 @@
+[2026-11-29T06:24:58Z] start syn_fplll_lll_reference cap=7200s loadavg=0.23 0.66 0.52 1/147 1802
+[2026-11-29T06:25:02Z] end syn_fplll_lll_reference status=ok wall=4.0s cpu=4.2s rss=49636kB loadavg=0.29 0.67 0.52 1/147 1816
+[2026-11-29T06:25:02Z] start syn_fplll_lll_reference cap=7200s loadavg=0.29 0.67 0.52 1/147 1817
+[2026-11-29T06:25:06Z] end syn_fplll_lll_reference status=ok wall=4.0s cpu=4.2s rss=49304kB loadavg=0.29 0.67 0.52 1/147 1823
+[2026-11-29T06:25:06Z] start syn_fplll_lll_reference cap=7200s loadavg=0.29 0.67 0.52 1/147 1824
+[2026-11-29T06:25:12Z] end syn_fplll_lll_reference status=ok wall=6.0s cpu=4.4s rss=49436kB loadavg=0.39 0.68 0.53 1/146 1833

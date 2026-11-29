@@ -145,6 +145,8 @@ extend the control to sieve-dominated sizes before any S3 comparison;
 RSAORC build the Bleichenbacher driver and the rustls/Go servers, add a
 sub-microsecond delay ladder with replicates at n = 10^5.
 
+**Follow-up batch, items 1-10 (2026-11-29).** The dim-41 COPRSA run, the `lll_reduce_hp` postcondition, the v2 COPRSA manifest, the RSAORC round-3 verification, load-matched pooled test and uniform-length discriminator, the FACTEXP control at 150/180/210 bits, the store-push card and the research-kb receipt are tabulated, with verifier verdicts (two FAIL: items 3 and 5) and exact next steps, in [REPORT.md](REPORT.md) section "Follow-up batch, items 1-10". Local development checks, not benchmark records, `[pcc:unverified]`; nothing in the batch is committed by its author.
+
 ## Rules applied
 
 - Success criterion: a measured improvement over the repository's current

@@ -208,3 +208,111 @@ Re-run pooled results at n = 1e4:
   can be written here. All of this is disclosed.
 - The wall time per run differs between the implementer's runs and mine by up to 13.5 s (66.1 s vs 52.6 s), which fits
   the load averages: 1.98 to 6.55 for theirs, 0.1 to 1.2 for mine.
+
+---
+
+# Round 3: verification of the regenerated RESULTS.md (drift sentence)
+
+**local development check, not a benchmark record, [pcc:unverified].** Separate adversarial verifier session,
+2026-11-29 06:31 to 06:40 UTC. Analysis only: no server, no timed run, no random draw, loopback not involved, no S3,
+no benchrec, no checkpoint, no git write. Frozen manifest before any script ran: `item6/seeds.json` (PRNG none,
+policy isogeny-labs/experiment-seeds/v1). Files written: this section, and `item6/` (`seeds.json`, `indep.py`,
+`check_round3.py`, `check_round3.json`, `check_round3.log`, `check_b.sh`, `check_b.log`, `check_extra.py`,
+`check_extra.log`). Scratch regenerations (not for commit) are under
+`/tmp/claude-0/-home-user/133cecb8-4534-518e-a915-a323fa08121d/scratchpad/item6_lane/`.
+
+**Verdict: PASS_WITH_NOTES.** The round-2 blocking item is fixed. The drift sentence now derives from the data and equals
+the raw range. Only that sentence and the Round 3 note changed. Every remaining headline reproduces from the raw files.
+
+## Raw files and the round-2 reading
+
+The raw `.bin.gz` files are present on disk (gitignored): 4 `raw/correct_*` and the planted files in `raw/` and
+`repair/raw/`, so (a) and (c) were checked against the raw bytes as well as `results.json`. sha256 of every raw file used
+matches its `results.json` entry (4 correct-arm files, 10 repair files).
+The round-2 `RESULTS.md` is not in Git (first committed in 58481891e, already regenerated). The reading used for (b)
+is the coordinator's copy `scratchpad/RESULTS.old` (made 05:36:37, sha256 e8aa62d0...). It is a proxy, supported two ways:
+the sentence it holds ("between -100 and -134 at n = 10^5 on the OpenSSL server") is the one the round-2 section above
+quotes, and running the pre-fix generator (`scratchpad/make_results.old`, `--skip-verify`, on a copy of the lane) reproduces
+`RESULTS.old` byte for byte.
+
+## (a) Drift sentence: PASS
+
+The sentence in RESULTS.md reads: log10 p between -0.1 and -22.6 at n = 10^4, and between -100.0 and -138.4 at n = 10^5,
+across both OpenSSL servers A and B.
+
+| source | n = 1e4 (42 cells) | n = 1e5 (14 cells) |
+|:--|:--|:--|
+| `results.json` `drift_first_vs_second_half`, correct arm, A and B | -0.085 to -22.606 | -99.975 to -138.386 |
+| raw files, my own first-half vs second-half Mann-Whitney (numpy average ranks, tie and continuity corrected, continued-fraction log erfc) | -0.085 to -22.606 | -99.975 to -138.386 |
+| sentence (1 decimal) | -0.1 to -22.6 | -100.0 to -138.4 |
+
+Per server at n = 1e5: A -100.0 to -133.6, B -112.3 to -138.4. The old text's -134 is A's minimum only. Max relative
+difference of my per-cell log10 p against the stored value: 2.5e-16 over all 56 correct-arm cells. The generator code
+(`make_results.py`, lines 380 to 388) computes the range from `results.json` for `arm == "correct"` over every server in the
+stored analysis, so no number is typed by hand any more. The superseded v1 planted arms are excluded by the filter
+(their n = 1e5 drift is -73.1 to -88.1, -0.5 to -2.4 and -0.2 to -1.6), as the sentence says "OpenSSL server".
+
+## (b) Nothing else changed: PASS
+
+`diff RESULTS.old RESULTS.md` has 6 changed lines in 2 hunks and nothing else:
+1. line 133, the Non-stationarity bullet (the sentence above; the n = 1e4 range and the rest of the bullet are unchanged
+   apart from the added words "across both OpenSSL servers (A and B)" replacing "on the OpenSSL server");
+2. lines 247 to 250, the appended "Round 3 (coordinator fix)" section (blank line, heading, blank line, one paragraph).
+
+Running the current `make_results.py --skip-verify` on a copy of the lane reproduces RESULTS.md exactly except for hunk 2
+(the Round 3 note is hand-appended and is not produced by the generator). `repair/summary.json` regenerates byte-identical.
+`git status` shows `RESULTS.md` and `make_results.py` unmodified against HEAD (both in 58481891e).
+The Round 3 paragraph's own claims (sentence is the only changed line; n = 1e4 range unchanged; summary.json
+byte-identical; `--skip-verify`) all hold.
+
+## (c) Remaining headlines: PASS
+
+Recomputed from the raw repair files with my own Mann-Whitney, Bonferroni x21 and adjusted p < 0.001 rule, and compared
+with the stored strings and with the text of RESULTS.md. D classes delayed: bad_header, zero_early, no_zero, short_pad.
+
+| headline | RESULTS.md | raw recomputation | stored |
+|:--|:--|:--|:--|
+| D = 0 control, n = 1e5, expected-differ flagged | 0/12 | 0/12 (shift -106.5 ns, max abs z 1.509) | 0/12 |
+| D = 0 control, n = 1e4, 3 replicates | 0/36 | 0, 0, 0 of 12 (shifts 216, -11, -187 ns) | 0/36 |
+| D = 1 us, n = 1e5, expected-differ flagged | 12/12 | 12/12, expected-same 0/9, mean abs z 6.592 | 12/12 |
+| D = 1 us, n = 1e5, realised shift | 710 ns (0.71 us) | 710.17 ns | 710 |
+| D = 1 us, n = 1e4, 3 replicates | 0/36, shift 635 ns | 0, 0, 0 of 12; shifts 1025, 333, 547 ns, mean 635.04 ns | 0/36, 635 |
+| D = 3 us, n = 1e4 | 11/12, 2988 ns | 11/12, 2988.0 ns | 11/12 |
+| n = 1e4 resolution | "between 1 and 3 us" | D = 1 unflagged in all 3 replicates, D = 3 flagged, D = 0 clean | agrees |
+
+My flag counts equal the stored strings for all 10 runs checked (expected-differ and expected-same). The D = 3 resolution rests on
+one replicate, as RESULTS.md says. The "0.64 to 0.71 us" at D = 1 is 635 ns (n = 1e4, pooled) and 710 ns (n = 1e5).
+
+## (d) Lane-root `results.json`: still mislabelled (non-blocking, same as round 2)
+
+`results.json` (mtime 05:03:34, unchanged since before round 2) still has:
+- `H2.outcome = "supported_partial"` with `outcome_text` "supported (partial): no class pair distinguishable ...". The repair
+  makes H2 `not_tested`; `repair/results.json` has `H2.outcome = "not_tested"`. The Friedman p at n = 1e5 in the same
+  file's H2 runs is 5.07e-4 (A) and 1.04e-4 (B).
+- `H3.resolution.n1` and `.n2` with `smallest_D_flagged_us = 1` and `resolution_bracket = "resolution <= 1 us (no smaller D
+  was run)"`, and `H3_falsification_check`, all from the superseded asymmetric planted server (its D = 1 rows carry 2450 and
+  2162 ns of realised shift; v1 D = 1 at n = 1e4 flagged only 2/12).
+- Its only correction is the `repair_note` key, which says these are superseded. No field was renamed.
+`grep` finds no script in the repository that reads `H2.outcome` or `H3.resolution`, so nothing consumes the stale labels today.
+RESULTS.md and REPORT.md state the correct outcomes.
+
+## Non-blocking notes
+
+1. The Round 3 section of RESULTS.md is hand-appended after the "Files" section. Re-running `make_results.py` drops it.
+   Either move it into `REPAIR_SECTION.md` or have the generator emit it.
+2. The Round 3 paragraph ends "Verdict stays FAIL until a round-3 verifier re-reads the regenerated file". This round-3
+   reading is PASS_WITH_NOTES, so that line is now stale and should be updated by the coordinator.
+3. One hand-typed number remains in `make_results.py`, unchanged since round 2 and outside the round-3 scope: "at D = 3 and
+   10 us it is within about 0.1 us of D". From `summary.json`: n = 1e4 D = 3: 12 ns off; n = 1e5 D = 3: 49 ns; n = 1e5
+   D = 10: 99 ns; but n = 1e4 D = 10: 10559 ns, 559 ns off. The sentence is wrong for that one cell (`item6/check_extra.log`).
+   No hypothesis outcome depends on it.
+4. `RESULTS.old` is not in Git, so the round-2 reading rests on the coordinator's copy plus the two supports listed above.
+5. Rounding: the sentence's "-0.1" is -0.085 and "-100.0" is -99.975; these are one-decimal roundings, as printed.
+6. Carried over from rounds 1 and 2 and not re-examined here: single replicate at n = 1e5 for every D, no D between 0 and
+   1 us, no frequency control, shared container, H1 and H2 targets not run, no bench.record.
+
+## Cost of this round (local development check, [pcc:unverified])
+
+`python3 -I item6/check_round3.py`: exit 0, wall 1.4 s, CPU 1.4 s, load average at start 3.58 3.01 1.89, at end 3.61 3.03 1.90
+(the run whose output is in `check_round3.log`; the first complete run took wall 3.6 s, CPU 1.7 s). `item6/check_b.sh`: exit 0, wall 0.29 s, load average 3.28 2.84 1.75
+at start and end. `item6/check_extra.py`: exit 0. No timed server run was made, so there are no timing results of this round.

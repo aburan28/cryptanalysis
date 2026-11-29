@@ -110,5 +110,34 @@ class TestFriedman(unittest.TestCase):
         self.assertEqual(r["p"], 1.0)
 
 
+class TestPooledPrimary(unittest.TestCase):
+    """item 7: detector.pooled_test (delayed classes vs the rest, one Mann-Whitney)."""
+
+    def _raw(self, shift):
+        import detector as det
+        rng = random.Random(5)
+        classes = det.CLASSES
+        n = 600
+        times = [[int(rng.gauss(30000, 1000) + (shift if c in det.PRIMARY_DELAYED else 0)) for c in classes]
+                 for _ in range(n)]
+        return {"n": n, "cells": [["planted", c] for c in classes], "times_ns": times}
+
+    def test_null_not_flagged(self):
+        import detector as det
+        r = det.pooled_test(self._raw(0), "planted")
+        self.assertFalse(r["flagged"])
+        self.assertEqual((r["n_delayed"], r["n_not"]), (4 * 600, 3 * 600))
+
+    def test_shift_flagged_with_sign(self):
+        import detector as det
+        r = det.pooled_test(self._raw(300), "planted")
+        self.assertTrue(r["flagged"])
+        self.assertGreater(r["z"], 0)
+        self.assertGreater(r["theta"], 0.5)
+        r2 = det.pooled_test(self._raw(-300), "planted")
+        self.assertTrue(r2["flagged"])
+        self.assertLess(r2["z"], 0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -152,3 +152,85 @@ Each finding: evidence path; the exact assumption or number at fault; class (**w
 ## What I did not do
 
 No experiment rerun, no file edited except this one, no `lessons` entry in this repository (the red-team ledger is in the sibling `crypto` checkout; an outcome record was written there). The crypto repo's AGENTS.md sections "Preserve scope and report evidence", "Name the obstruction", "The rule: boundary, table, ratio", "Compare against the fastest external implementations" and "Model tiers" were read before this review.
+
+---
+
+# Red team, follow-up batch (items 1-10), 2026-11-29
+
+- **Reviewer:** red-team subagent (Sonnet 5.5), reading only. This is the only file written. No experiment rerun, no status changed; Coordinator and Validator decide. `[pcc:unverified]` throughout.
+- **Frozen-evidence status: insufficient for durable citation.** Everything under review is working-tree only (`git status`: `lattice.rs`, `tools/rsa_oracle/*`, `tools/factexp/item9.py`, `suite/src/bin/coprsa_dim41.rs`, every `item*/` and `VERIFY-item*.md` untracked or modified). I reviewed it as a snapshot under the dispatch; nothing below can be cited as durable until committed at one SHA and the raw files are in the store. Reviewed: `REPORT.md` "Follow-up batch", `coprsa/item3,4,5`, `rsaorc/item6,7,8`, `factexp/item9`, `STORE_PUSH.md`, `KB_RECEIPT.md`, `coprsa/item4/lattice_item4.diff`, `git diff tools/rsa_oracle/{server,run_panel}.py`.
+- **What I re-did myself:** `sha256sum -c` on the 32 rows of `RAW_FILES.sha256` (converted as `STORE_PUSH.md` says): 0 failures, so that claim reproduces. Extrapolation of item 9's own fit (below). `find -size +64k` against the manifest (below). The rest is reading raw-derived tables against the verifiers' recomputes.
+- **Scope check:** public RSA-155, seeded synthetic N, loopback servers with seeded throwaway keys. No scope violation found. One scope expansion: item 4 edits the shared `lattice.rs` (callers: xedni, ml-dsa, mlwe, hnp) from an RSA lane whose earlier items recorded `lattice.rs` as unedited.
+
+## Ranked findings
+
+### R1. HIGH (unsupported, behaviour regression reported as neutral): item 4's hard `Err` discards recoveries that are self-certifying
+- **Evidence:** `coprsa/item4/RESULTS.md` F2/F3; `REPORT.md` item 4 row ("f64 arm recovered p 0/24 vs 6/24 before" with no verdict); `rsa_attacks.rs:567-569` (`if reduce.reduce(..).is_ok() { recover }`), `ml_dsa_leakage.rs:502` (`.ok()?` returns `None`).
+- **At fault:** the default `LatticeReduction::Lll` now recovers p on 0/24 where it recovered 6/24. In COPRSA the recovery is checked by `p*q = N`/`n mod f = 0` (verifier item 3 confirms `set_factor` re-checks), so an unreduced basis is harmless and the old "success" was a real factorisation; the new `Err` removes it. The same holds for HNP (P-384 instance, |mu| = 0.5156, d found in the unchecked output). The postcondition is the right thing to report, the wrong place to abort. `ml_dsa_leakage` now returns `None` indistinguishable from "no key", with no test.
+- **Test / fix:** make the attacks run root/key recovery on the `Err` basis (the basis is left as computed) and report `reduced=false` alongside; rerun the 72-reduction addendum panel and require 6/24 back. Add one `ml_dsa_leakage` test where `lll_reduce` returns `Err`.
+
+### R2. HIGH (unpriced, overclaimed): item 4's cost, "not weakened" and 192-trial claims
+- **Evidence:** `item4/RESULTS.md` sections 1, 2, D1; `REPORT.md` item 4 row ("check cost 1.3-2.5 % of HP reduction"); `problems/lll-reduce-hp-silent-ok.md` (three boxes ticked, status "fixed in branch").
+- **At fault:** (a) 1.3-2.5 % is HP-only at dim 7-10. The same file prices the f64 `lll_reduce` check at 3x-10x its reduction on Coppersmith lattices and 15 % on P-256/P-384; the REPORT omits this and the f64 routine is the library default. Item 3's own log prices the check at about 390 s on a 2469 s HP run at dim 41 (16 %, on a 120k-bit failed output). `bkz_reduce` now runs one exact Gram-Schmidt per insertion: unmeasured. (b) "the check was not weakened" (Findings header) contradicts D1: all-zero rows are skipped, a weakening forced by a failing test. (c) "192 trials" are 27 deterministic cells re-timed; "0/12 reduced" is 6 instances x 2, of which 3 were chosen because they had already failed; "checked result agrees with the exact test in 192 trials" is circular (same `is_lll_reduced`). The independent check is the verifier's 108-output Fraction/MPFR comparison, which is not in the repository (finding 12). (d) The producer ticked the problem record's boxes and set its status.
+- **Test / fix:** time `bkz_reduce` BKZ-20 on a dim-60 lattice before and after (`lll_reduce_unchecked` is a one-line switch); put f64 cost in the REPORT row; move the verifier's Fraction checker into `tools/` and call it from the regression test; revert the ticks until the main session decides F2/F3.
+
+### R3. HIGH (process): the batch edits `lattice.rs` again after the xedni receipt was re-pinned to it
+- **Evidence:** commit `43d7f8354` re-pinned `lattice_sha256` to `7a1d81e1...` in `research/xedni_lift_optimizer_20261101/lean/receipt.json` (item 1). Item 4's source is `622078bf...`. `git status` shows `lattice.rs` modified (+579).
+- **At fault:** landing item 4 turns `proof-and-source-binding` red again (the failure item 1 just fixed). Neither the REPORT item 4 next step nor `CALLERS.md` lists it. Item 9's binary also embeds the dirty `lattice.rs` (`suite_diff` `0613147c...`); GNFS/QS never call `lattice` (I grepped all `lll_reduce` callers: none in `factoring/qs.rs` or `nfs/`), so that is low risk but unstated as verified.
+- **Test / fix:** after committing, run the receipt check; re-pin in the same PR or split `lattice.rs` out of the receipt.
+
+### R4. HIGH (process, status authority): producer closed red-team findings and left a contradictory report
+- **Evidence:** `REPORT.md` "Red-team checklist": "Closed: 3, 4, 6, 7, 13". The top half of the same file still says "reviewer's extrapolation about 100 h at dim 41", "dim >= 40 unmeasured", "awaiting a round-3 verifier", "Fixed in this commit: 3, 13; partial: 4 ... Open: 1, 2, 5, 6, 7, ...".
+- **At fault:** finding 6 is closed although "the expectation that pooling resolves 1 us was not confirmed"; finding 7 is closed although the D axis is still 30 % off and the cause is "untested"; finding 4 is closed with notes open. "Executed" or "measured" is not "resolved", and closing is the Coordinator's/Validator's call. A reader of the top table gets pre-batch facts.
+- **Fix:** relabel "addressed, awaiting validator"; regenerate the top table from the follow-up table; one status line per finding.
+
+### R5. HIGH (unsupported, unpriced): item 9's control does not control the claim and its next step is predicted to fail
+- **Evidence:** `factexp/item9/RESULTS.md`, `VERIFY-item9.md` N-notes; `REPORT.md` item 9 row ("next step: `crax qs --force` and `crax gnfs` on RSA-100 under a 1 CPU-day cap").
+- **At fault:** (a) Panel is 46-64 digits (`crax gnfs` refuses above about 65 digits); the S1-S4 targets are RSA-100..129. A slope match at 150-210 bits is not evidence at 330-430 bits, where the sieve regime and `--force` code paths differ. (b) The +-20 % window contains both L[1/2,1] and L[1/3,1.923] (gnfs ratios 0.90 and 1.04); a control that accepts both exponent forms cannot screen an exponent claim. (c) qs passes only against the 180-bit reference (0.776 of the 150-bit local slope, outside the window); qs wall at 150 bits is 0.2 s, so fixed costs flatten the slope. (d) I extrapolated item 9's own fit to RSA-100 (330 bits): gnfs 205.8 s x 2^(0.1072 x 120) = 17.8 days (4.2 days even at a 0.09 L[1/3]-like slope); qs 0.6-1.6 days. The 1 CPU-day cap will be hit by gnfs and probably by qs, so the proposed step yields "capped", not a slope.
+- **Test / fix:** before running, fit RSA-100 time from a 240-270-bit extension (two sizes, 4 seeds, `--force`); state a window that separates L[1/2] from L[1/3] (about 10 % at this panel); set the RSA-100 cap from the fit, not 1 CPU-day.
+
+### R6. MEDIUM-HIGH (wrong design, outcome predetermined): item 8's decision rule had no power at n = 10^4
+- **Evidence:** `rsaorc/item8/RESULTS.md`, `PROTOCOL.md`; original signal Friedman p = 5.1e-4 / 1.0e-4 (Q about 21) at n = 10^5 (`RESULTS.md` separate observation).
+- **At fault:** rule O needs all three original runs at p < 0.001 with a tenth of the samples. A signal at Q about 21 on 6 df at n = 10^5 has non-centrality about a tenth of that at n = 10^4, i.e. an expected p of order 0.3-0.5. OPEN was close to certain before the first run, and the "original signal not reproduced" label compares a 10^4 run with a 10^5 observation. The batch also shows run-level non-stationarity (shared-class medians move +24 to +34 us, 5-6 %, between replicates; worst half-to-half drift log10 p = -90), so Friedman rounds are not exchangeable across the run. U ("all uniform p > 0.01") is unstable: verifier uniform p 0.0407 / 0.1041 / 0.0168, pooled Fisher p 0.0109. Neither "length explains it" nor "uniform is null" follows.
+- **Cheapest test:** offline, no new run: split the existing `x00_orig_rep10_n100000` raw file into ten disjoint 10^4-round blocks and count blocks with Friedman p < 0.001 and p < 0.05; if almost none, the rule cannot detect the signal it was built for. Then plant a known length-dependent delay (item 7's server) as a positive control for the discriminator.
+
+### R7. MEDIUM (unsupported labels): item 7's "resolution = 3 us" is a property of the rule, and the D axis is mislabelled
+- **Evidence:** `rsaorc/item7/RESULTS.md` tables 2 and 3; `VERIFY-item7.md` note.
+- **At fault:** (a) null pooled z sd 0.60 (16 values; its interval is wide) means the frozen alpha = 0.001 test is conservative; against that null every D = 1 run is 2.7-4.4 sd, all 4 positive, and the repair-run re-analysis adds z +4.03, +1.08, +2.85 (7/7 positive). "D = 1 not resolved" holds only under the all-4-runs rule. (b) The realised D at nominal 1 us is 0.45 us (paired handler), 0.55 us (client), 0.70 us (spin only), with run-to-run sd 0.5-0.8 us; calling it "1 us" or "0.7 us" is arbitrary. (c) The "constant deficit" hypothesis is contradicted by the same table: deficit 300 ns at D = 1 and 370 ns at D = 3 with spin ranges of 21 ns and 38 ns. (d) The D = 0 control bounds the false-positive rate only to about 17 % (0/16). (e) The Stouffer combination treats runs sharing ciphertexts as independent. (f) n = 10^5 was not repeated, so the earlier "12/12 at D = 1" one-run headline stands unreplicated.
+- **Test / fix:** report "resolution" as a power curve (flag rate per D per rule); fit realised D from `spin_ns` per request, not medians; state the rule dependence in the REPORT row (the verifier asked for this).
+
+### R8. MEDIUM (unpriced work, incomplete next step): item 2's store card misses most of the raw data
+- **Evidence:** `STORE_PUSH.md`, `RAW_FILES.sha256` (32 rows, 32.3 MB, reproduces), `.gitignore`.
+- **At fault:** over-64 KiB files not in the manifest or the `.gitignore`: `rsaorc/item7/raw/*.bin.gz` (24 files, about 15 MB), `rsaorc/item8/raw/*.bin.gz` (8 files, 2.6 MB x 2 at n = 10^5), `coprsa/item3/work/*.txt.gz` (14 files; two HP outputs of 15.6 and 15.2 MB), `coprsa/item3/*.bin`, `coprsa/item4/probe*.jsonl`, `factexp/item9/results.jsonl`, `rsaorc/item7/run_results.json`, `coprsa/item5/seeds_v2.json`, `coprsa/seeds.json`. The card names only the item 3 files. Committing as is repeats the CI `artifacts` failure (run 46216282468) with more files. All item-3/7/8 verifications rest on files that exist only in this working tree.
+- **Test / fix:** `python3 tools/artifacts/artifacts.py check origin/main HEAD` on the final tree, extend the manifest and `.gitignore` to the full list, then push.
+
+### R9. MEDIUM (control weakness): item 3 concurrency, checker and provenance
+- **Evidence:** `coprsa/item3/RESULTS.md` run plan; `VERIFY-item3.md`.
+- **At fault:** up to three timed arms plus other agents ran at loadavg 2-4 on 4 vCPUs, against fplll timed idle; this is the condition the batch's own lesson `L-de29c6409557` forbids. CPU ~ wall and the 1281x/921x margin make the direction safe, but the absolute walls and the one A/A (compress repeat, 1.4 %) are not clean. "Exactly reduced" for the fplll rows is fpylll `is_reduced`, the checker the batch shows is unreliable at these sizes; only the verifier's external Fraction check supports it. The compress/hp walls (58 and 36-41 min) were not re-run by the verifier; they rest on raw logs plus a dim-31 extrapolation. The executed cell is not in the frozen v2 manifest (undisclosed in `RESULTS.md`). The withdrawn text is still live: `item3/RESULTS.md` line 66 ("overstated", 38 h) and `make_results.py` line 66 regenerate it. The REPORT's "wrong by 100x" is an anchor error (the 2048-bit dim-11 point), not the exponent: the verifier's matched exponents 6.3-7.1 sit on the red team's 7.2.
+- **Test / fix:** run the Rust `is_lll_reduced` on the fplll outputs (cheap, same lattice files); edit `make_results.py` to emit the range; re-time one compress cell with nothing else running.
+
+### R10. MEDIUM (design gap, not yet run): item 5's manifest still lacks a decision rule and a voidable control
+- **Evidence:** `VERIFY-item5.md` B1, N1, N3; `item5/MANIFEST.md`.
+- **At fault:** besides the vacuous external reducedness check, no numeric H2 rule is frozen and no positive control can void a run, so any outcome can be labelled. The `must_fail` offset +4 comes from v1's post hoc edge scan; item 3's verifier saw recovery 0.05 bit past the bound at m = 20, so "past the bound fails" is an expectation at m <= 6 only. Instances are held out; the design is not. The REPORT row says "independent re-derivation" for the implementer's own check; the independent one is the verifier's.
+- **Fix:** freeze the H2 statistic and threshold, a must-pass positive cell, and the MPFR-precision checker with a self-test before v2 runs.
+
+### R11. LOW-MEDIUM: verifier independence and the KB rule
+- All verifiers are Sonnet 5.5 subagents of the same session lineage (finding 15 unchanged). Item 10: 0/16 queries, no `kb_status`; every "tooling gap" or "not tried" sentence in README/REPORT remains grep-level. Items 2 and 10 have no verifier. The two lessons live untracked in `docs/lessons/entries/`, and their evidence paths resolve against `crypto`, not here.
+
+### R12. LOW: item 6 notes and "no threshold moved"
+- `rsaorc/RESULTS.md` is a generated file with a hand-appended "Round 3" section (the next generator run deletes it); lane-root `results.json` mislabels remain. "No threshold moved" is true for the cards and for item 7/9 rules, but not for the postcondition (R2b), and item 8's U/O numbers were set by the implementer without a power argument (R6).
+
+## Cheapest falsification of each surviving claim (one line each)
+| claim | test |
+|:--|:--|
+| compress 921-1281x slower than fplll at dim 41 | Rust `is_lll_reduced` on fplll outputs; re-time one compress cell on an idle host (direction should survive) |
+| dim 81 about 75-113 h (verifier) | one dim-61 matched-u cell, 2 h cap |
+| postcondition costs 1-3 % | BKZ-20 dim-60 timing, checked vs unchecked |
+| f64 `Err` is acceptable | R1 panel rerun with recovery on the `Err` basis |
+| qs/gnfs control slope usable | 240-270-bit extension; window that separates L[1/2] and L[1/3] |
+| 1 us not resolved at n = 10^4 | power curve per rule; n = 10^5 pairs |
+| length hypothesis open | ten 10^4 blocks of the existing 10^5 orig run |
+| item 5 manifest ready | external MPFR check with self-test, then run v2 cell m = 3 only |
+
+## What I did not do
+No rerun of any experiment; no edit except this section; no `lessons.py` entry (the red-team ledger is in the sibling `crypto` checkout and `tools/lessons.py` is absent here); no research-kb query (unreachable per `KB_RECEIPT.md`).

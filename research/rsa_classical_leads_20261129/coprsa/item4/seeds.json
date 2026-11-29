@@ -1,0 +1,617 @@
+{
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "study_id": "coprsa-item4-lll-postcondition-local-dev-20261129",
+ "label": "local development check, not a benchmark record, [pcc:unverified]",
+ "frozen_at_utc": "2026-11-29T09:03:56Z",
+ "base_seed_hex": "97379ccb8b6f558c",
+ "prng": {
+  "name": "ChaCha12 via rand 0.8 rand::rngs::StdRng::from_seed (instances); StdRng::seed_from_u64 (HNP d and nonces)",
+  "derivation": "seed32 = SHA-256(utf8(policy|base_seed_hex|stream)); u64 seeds = first 8 bytes of seed32 of stream+'/d' or '/k' (big endian)",
+  "deterministic_primality": "Miller-Rabin, fixed bases = first 24 primes (same generator as coprsa_panel synthetic_instance, p,q = two bits/2-bit primes in order, p<q)"
+ },
+ "arms": {
+  "A": "unchecked reducer (pre-change behaviour: lll_reduce_hp_impl / lll_reduce_unchecked)",
+  "B": "public lll_reduce_hp / lll_reduce with the exit postcondition",
+  "C": "is_lll_reduced on A's output (the postcondition on its own)"
+ },
+ "order_rule": "ABBA per cell, first arm from parity of the stream's seed; cells run in file order; no re-seeding between trials",
+ "cells": [
+  {
+   "kind": "coppersmith",
+   "cell_id": "regress_unreduced_must_Err:coprsa/item4/384/4/116/0",
+   "role": "regress_unreduced_must_Err",
+   "expected": "Err",
+   "stream": "coprsa/item4/384/4/116/0",
+   "instance_stream": "coprsa/item4/384/inst/0",
+   "instance_seed_hex": "55909162cc0ed8206f519bfab40ecc2450d2a90a03c5d4602924692afdedb0ed",
+   "bits": 384,
+   "m": 4,
+   "k": 116,
+   "replicate": 0,
+   "delta": 0.99,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "regress_unreduced_must_Err:coprsa/item4/384/4/116/1",
+   "role": "regress_unreduced_must_Err",
+   "expected": "Err",
+   "stream": "coprsa/item4/384/4/116/1",
+   "instance_stream": "coprsa/item4/384/inst/1",
+   "instance_seed_hex": "e43cdb868e2f7ed2a520cebe5f2d6bcca74d6ab36d542e07188150dd7bc81444",
+   "bits": 384,
+   "m": 4,
+   "k": 116,
+   "replicate": 1,
+   "delta": 0.99,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "regress_unreduced_must_Err:coprsa/item4/384/4/116/2",
+   "role": "regress_unreduced_must_Err",
+   "expected": "Err",
+   "stream": "coprsa/item4/384/4/116/2",
+   "instance_stream": "coprsa/item4/384/inst/2",
+   "instance_seed_hex": "7449c1e6b01e0b2be9ba934aac138c0cecd4c225e28a40870ec769667a029900",
+   "bits": 384,
+   "m": 4,
+   "k": 116,
+   "replicate": 2,
+   "delta": 0.99,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok:coprsa/item4/384/3/119/0",
+   "role": "control_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/384/3/119/0",
+   "instance_stream": "coprsa/item4/384/inst/0",
+   "instance_seed_hex": "55909162cc0ed8206f519bfab40ecc2450d2a90a03c5d4602924692afdedb0ed",
+   "bits": 384,
+   "m": 3,
+   "k": 119,
+   "replicate": 0,
+   "delta": 0.99,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok:coprsa/item4/384/3/119/1",
+   "role": "control_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/384/3/119/1",
+   "instance_stream": "coprsa/item4/384/inst/1",
+   "instance_seed_hex": "e43cdb868e2f7ed2a520cebe5f2d6bcca74d6ab36d542e07188150dd7bc81444",
+   "bits": 384,
+   "m": 3,
+   "k": 119,
+   "replicate": 1,
+   "delta": 0.99,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok:coprsa/item4/384/3/119/2",
+   "role": "control_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/384/3/119/2",
+   "instance_stream": "coprsa/item4/384/inst/2",
+   "instance_seed_hex": "7449c1e6b01e0b2be9ba934aac138c0cecd4c225e28a40870ec769667a029900",
+   "bits": 384,
+   "m": 3,
+   "k": 119,
+   "replicate": 2,
+   "delta": 0.99,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok:coprsa/item4/256/4/80/0",
+   "role": "control_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/256/4/80/0",
+   "instance_stream": "coprsa/item4/256/inst/0",
+   "instance_seed_hex": "8485187af6e050745293da96930354ccdb5b46371e4f64251135e6dacac7a327",
+   "bits": 256,
+   "m": 4,
+   "k": 80,
+   "replicate": 0,
+   "delta": 0.99,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok:coprsa/item4/256/4/80/1",
+   "role": "control_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/256/4/80/1",
+   "instance_stream": "coprsa/item4/256/inst/1",
+   "instance_seed_hex": "4430d6b5855c6524b2c558bb278158802b5c446bae7d3062889169647f4a9f73",
+   "bits": 256,
+   "m": 4,
+   "k": 80,
+   "replicate": 1,
+   "delta": 0.99,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok:coprsa/item4/256/4/80/2",
+   "role": "control_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/256/4/80/2",
+   "instance_stream": "coprsa/item4/256/inst/2",
+   "instance_seed_hex": "66ac6de97e371c4228c32076703d362c4eb3baa5d730b811a6047a0502d875f2",
+   "bits": 256,
+   "m": 4,
+   "k": 80,
+   "replicate": 2,
+   "delta": 0.99,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok:coprsa/item4/256/3/82/0",
+   "role": "control_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/256/3/82/0",
+   "instance_stream": "coprsa/item4/256/inst/0",
+   "instance_seed_hex": "8485187af6e050745293da96930354ccdb5b46371e4f64251135e6dacac7a327",
+   "bits": 256,
+   "m": 3,
+   "k": 82,
+   "replicate": 0,
+   "delta": 0.99,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok:coprsa/item4/256/3/82/1",
+   "role": "control_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/256/3/82/1",
+   "instance_stream": "coprsa/item4/256/inst/1",
+   "instance_seed_hex": "4430d6b5855c6524b2c558bb278158802b5c446bae7d3062889169647f4a9f73",
+   "bits": 256,
+   "m": 3,
+   "k": 82,
+   "replicate": 1,
+   "delta": 0.99,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok:coprsa/item4/256/3/82/2",
+   "role": "control_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/256/3/82/2",
+   "instance_stream": "coprsa/item4/256/inst/2",
+   "instance_seed_hex": "66ac6de97e371c4228c32076703d362c4eb3baa5d730b811a6047a0502d875f2",
+   "bits": 256,
+   "m": 3,
+   "k": 82,
+   "replicate": 2,
+   "delta": 0.99,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ],
+   "instance_source": "item4 base seed"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "regress_unreduced_must_Err_pinned_addendum:coprsa/item4/pinned/384/4/116/0",
+   "role": "regress_unreduced_must_Err_pinned_addendum",
+   "expected": "Err",
+   "stream": "coprsa/item4/pinned/384/4/116/0",
+   "instance_stream": "addendum:coprsa/384/inst/0",
+   "instance_seed_hex": "0d582514e1940c1b0f394edf79129a6ef6dd73c41e3193a9803a7c85e16e176e",
+   "bits": 384,
+   "m": 4,
+   "k": 116,
+   "replicate": 0,
+   "delta": 0.99,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "instance_source": "coprsa/seeds_addendum.json (base 7a22e12366c44ae4)"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "regress_unreduced_must_Err_pinned_addendum:coprsa/item4/pinned/384/4/116/1",
+   "role": "regress_unreduced_must_Err_pinned_addendum",
+   "expected": "Err",
+   "stream": "coprsa/item4/pinned/384/4/116/1",
+   "instance_stream": "addendum:coprsa/384/inst/1",
+   "instance_seed_hex": "ecd0a3568fc473c10048869a2012e8c067f7c5d721b8d70e9c563f9a2c606834",
+   "bits": 384,
+   "m": 4,
+   "k": 116,
+   "replicate": 1,
+   "delta": 0.99,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ],
+   "instance_source": "coprsa/seeds_addendum.json (base 7a22e12366c44ae4)"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "regress_unreduced_must_Err_pinned_addendum:coprsa/item4/pinned/384/4/116/2",
+   "role": "regress_unreduced_must_Err_pinned_addendum",
+   "expected": "Err",
+   "stream": "coprsa/item4/pinned/384/4/116/2",
+   "instance_stream": "addendum:coprsa/384/inst/2",
+   "instance_seed_hex": "960d4426332ef4d0e1daa34770595a2c3db65dda7406e47e654ede8ae2dbeb76",
+   "bits": 384,
+   "m": 4,
+   "k": 116,
+   "replicate": 2,
+   "delta": 0.99,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "instance_source": "coprsa/seeds_addendum.json (base 7a22e12366c44ae4)"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok_pinned_addendum:coprsa/item4/pinned/384/3/119/0",
+   "role": "control_must_Ok_pinned_addendum",
+   "expected": "Ok",
+   "stream": "coprsa/item4/pinned/384/3/119/0",
+   "instance_stream": "addendum:coprsa/384/inst/0",
+   "instance_seed_hex": "0d582514e1940c1b0f394edf79129a6ef6dd73c41e3193a9803a7c85e16e176e",
+   "bits": 384,
+   "m": 3,
+   "k": 119,
+   "replicate": 0,
+   "delta": 0.99,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "instance_source": "coprsa/seeds_addendum.json (base 7a22e12366c44ae4)"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok_pinned_addendum:coprsa/item4/pinned/384/3/119/1",
+   "role": "control_must_Ok_pinned_addendum",
+   "expected": "Ok",
+   "stream": "coprsa/item4/pinned/384/3/119/1",
+   "instance_stream": "addendum:coprsa/384/inst/1",
+   "instance_seed_hex": "ecd0a3568fc473c10048869a2012e8c067f7c5d721b8d70e9c563f9a2c606834",
+   "bits": 384,
+   "m": 3,
+   "k": 119,
+   "replicate": 1,
+   "delta": 0.99,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ],
+   "instance_source": "coprsa/seeds_addendum.json (base 7a22e12366c44ae4)"
+  },
+  {
+   "kind": "coppersmith",
+   "cell_id": "control_must_Ok_pinned_addendum:coprsa/item4/pinned/384/3/119/2",
+   "role": "control_must_Ok_pinned_addendum",
+   "expected": "Ok",
+   "stream": "coprsa/item4/pinned/384/3/119/2",
+   "instance_stream": "addendum:coprsa/384/inst/2",
+   "instance_seed_hex": "960d4426332ef4d0e1daa34770595a2c3db65dda7406e47e654ede8ae2dbeb76",
+   "bits": 384,
+   "m": 3,
+   "k": 119,
+   "replicate": 2,
+   "delta": 0.99,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ],
+   "instance_source": "coprsa/seeds_addendum.json (base 7a22e12366c44ae4)"
+  },
+  {
+   "kind": "hnp",
+   "cell_id": "hnp_must_Ok:coprsa/item4/hnp/p384/288/8/0",
+   "role": "hnp_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/hnp/p384/288/8/0",
+   "curve": "p384",
+   "n_bits": 384,
+   "k_bits": 288,
+   "m": 8,
+   "d_seed_u64": 5278795806720241528,
+   "k_seed_u64": 10575377201721071069,
+   "delta_lll": 0.75,
+   "reductions": [
+    "Lll",
+    "LllHp"
+   ],
+   "replicate": 0,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "kind": "hnp",
+   "cell_id": "hnp_must_Ok:coprsa/item4/hnp/p384/288/8/1",
+   "role": "hnp_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/hnp/p384/288/8/1",
+   "curve": "p384",
+   "n_bits": 384,
+   "k_bits": 288,
+   "m": 8,
+   "d_seed_u64": 13198660608868776994,
+   "k_seed_u64": 12744320583275068871,
+   "delta_lll": 0.75,
+   "reductions": [
+    "Lll",
+    "LllHp"
+   ],
+   "replicate": 1,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "kind": "hnp",
+   "cell_id": "hnp_must_Ok:coprsa/item4/hnp/p384/288/8/2",
+   "role": "hnp_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/hnp/p384/288/8/2",
+   "curve": "p384",
+   "n_bits": 384,
+   "k_bits": 288,
+   "m": 8,
+   "d_seed_u64": 1861377927433190287,
+   "k_seed_u64": 2603850293580998764,
+   "delta_lll": 0.75,
+   "reductions": [
+    "Lll",
+    "LllHp"
+   ],
+   "replicate": 2,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "kind": "hnp",
+   "cell_id": "hnp_must_Ok:coprsa/item4/hnp/p521/384/8/0",
+   "role": "hnp_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/hnp/p521/384/8/0",
+   "curve": "p521",
+   "n_bits": 521,
+   "k_bits": 384,
+   "m": 8,
+   "d_seed_u64": 8353815970448273112,
+   "k_seed_u64": 10340250107255046446,
+   "delta_lll": 0.75,
+   "reductions": [
+    "LllHp"
+   ],
+   "replicate": 0,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "kind": "hnp",
+   "cell_id": "hnp_must_Ok:coprsa/item4/hnp/p521/384/8/1",
+   "role": "hnp_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/hnp/p521/384/8/1",
+   "curve": "p521",
+   "n_bits": 521,
+   "k_bits": 384,
+   "m": 8,
+   "d_seed_u64": 15796445642104727052,
+   "k_seed_u64": 10681464404147193034,
+   "delta_lll": 0.75,
+   "reductions": [
+    "LllHp"
+   ],
+   "replicate": 1,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ]
+  },
+  {
+   "kind": "hnp",
+   "cell_id": "hnp_must_Ok:coprsa/item4/hnp/p521/384/8/2",
+   "role": "hnp_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/hnp/p521/384/8/2",
+   "curve": "p521",
+   "n_bits": 521,
+   "k_bits": 384,
+   "m": 8,
+   "d_seed_u64": 7573608742239412378,
+   "k_seed_u64": 3287127988358456236,
+   "delta_lll": 0.75,
+   "reductions": [
+    "LllHp"
+   ],
+   "replicate": 2,
+   "arm_order": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ]
+  },
+  {
+   "kind": "hnp",
+   "cell_id": "hnp_must_Ok:coprsa/item4/hnp/p256/192/8/0",
+   "role": "hnp_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/hnp/p256/192/8/0",
+   "curve": "p256",
+   "n_bits": 256,
+   "k_bits": 192,
+   "m": 8,
+   "d_seed_u64": 8000861604343998956,
+   "k_seed_u64": 5659402553699201166,
+   "delta_lll": 0.75,
+   "reductions": [
+    "Lll"
+   ],
+   "replicate": 0,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "kind": "hnp",
+   "cell_id": "hnp_must_Ok:coprsa/item4/hnp/p256/192/8/1",
+   "role": "hnp_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/hnp/p256/192/8/1",
+   "curve": "p256",
+   "n_bits": 256,
+   "k_bits": 192,
+   "m": 8,
+   "d_seed_u64": 13148163063904499928,
+   "k_seed_u64": 1262516971661783490,
+   "delta_lll": 0.75,
+   "reductions": [
+    "Lll"
+   ],
+   "replicate": 1,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "kind": "hnp",
+   "cell_id": "hnp_must_Ok:coprsa/item4/hnp/p256/192/8/2",
+   "role": "hnp_must_Ok",
+   "expected": "Ok",
+   "stream": "coprsa/item4/hnp/p256/192/8/2",
+   "curve": "p256",
+   "n_bits": 256,
+   "k_bits": 192,
+   "m": 8,
+   "d_seed_u64": 10778872813490104408,
+   "k_seed_u64": 508368279116964001,
+   "delta_lll": 0.75,
+   "reductions": [
+    "Lll"
+   ],
+   "replicate": 2,
+   "arm_order": [
+    "B",
+    "A",
+    "A",
+    "B"
+   ]
+  }
+ ]
+}

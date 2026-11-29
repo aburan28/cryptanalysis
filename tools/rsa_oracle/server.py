@@ -30,6 +30,11 @@ Modes
 Protocol (one persistent connection, requests handled in order)
   b'P'            -> 2 bytes length (big endian) + modulus N, big endian
   b'C' + 256 B    -> 1 response byte
+  b'T'            -> 4 bytes count + count x (u32 handler_ns, u32 spin_ns), little endian: the server-side
+                     per-request handler times recorded since the last 'T' (only with --handler-timing, planted
+                     mode; count 0 otherwise); the log is then cleared.  handler_ns = perf_counter_ns from the
+                     moment the 257-byte request is fully received to just before the response is sent
+                     (decrypt + validity + spin); spin_ns = the spin_us call alone.  (item 7, 2026-11-29)
   b'X'            -> server exits
 """
 from __future__ import annotations
@@ -45,6 +50,7 @@ import random
 import socket
 import sys
 import time
+from array import array
 
 E = 65537
 K = 256  # modulus bytes
@@ -210,6 +216,8 @@ def main() -> int:
     ap.add_argument("--delay-us", type=int, default=0, help="planted mode: delay on the bad-padding path")
     ap.add_argument("--key-seed", type=int, required=True, help="seed for the throwaway key (frozen in seeds.json)")
     ap.add_argument("--cpu", type=int, default=None, help="pin this process to one CPU if allowed")
+    ap.add_argument("--handler-timing", action="store_true",
+                    help="planted mode: record server-side handler and spin time per request (fetch with op 'T')")
     args = ap.parse_args()
 
     if args.cpu is not None:
@@ -235,7 +243,8 @@ def main() -> int:
             "n_sha256": hashlib.sha256(n_bytes).hexdigest(), "key_seed": args.key_seed,
             "key_generation": "random.Random(seed) Miller-Rabin, throwaway, reproducible, not secret",
             "pid": os.getpid(), "cpu_affinity": sorted(os.sched_getaffinity(0)),
-            "raw_backend": raw.backend if args.mode != "correct" else None}
+            "raw_backend": raw.backend if args.mode != "correct" else None,
+            "handler_timing": bool(args.handler_timing and args.mode == "planted")}
     if args.mode == "correct":
         try:
             from cryptography.hazmat.backends.openssl.backend import backend
@@ -259,6 +268,9 @@ def main() -> int:
     print("READY " + json.dumps(info), flush=True)
 
     mode, delay = args.mode, args.delay_us
+    htime = bool(args.handler_timing and mode == "planted")
+    hlog, slog = array("I"), array("I")
+    pc = time.perf_counter_ns
     gc.collect()
     gc.freeze()
     gc.disable()
@@ -281,8 +293,17 @@ def main() -> int:
                     elif mode == "planted":
                         # identical calls on both paths (repair, 2026-11-29): the delay argument is the
                         # only thing that differs, so --delay-us 0 has no timing asymmetry by construction
-                        valid = constant_shape_valid(raw.decrypt_raw(ct))
-                        spin_us(delay * (1 - valid))
+                        if htime:
+                            t0 = pc()
+                            valid = constant_shape_valid(raw.decrypt_raw(ct))
+                            t1 = pc()
+                            spin_us(delay * (1 - valid))
+                            t2 = pc()
+                            hlog.append(t2 - t0)
+                            slog.append(t2 - t1)
+                        else:
+                            valid = constant_shape_valid(raw.decrypt_raw(ct))
+                            spin_us(delay * (1 - valid))
                         conn.sendall(r_const)
                     else:
                         try:
@@ -292,6 +313,15 @@ def main() -> int:
                         conn.sendall(r_const)
                 elif op == 0x50:  # 'P'
                     conn.sendall(len(n_bytes).to_bytes(2, "big") + n_bytes)
+                elif op == 0x54:  # 'T'
+                    cnt = len(hlog)
+                    body = bytearray(4 + 8 * cnt)
+                    body[:4] = cnt.to_bytes(4, "little")
+                    for j in range(cnt):
+                        body[4 + 8 * j:8 + 8 * j] = hlog[j].to_bytes(4, "little")
+                        body[8 + 8 * j:12 + 8 * j] = slog[j].to_bytes(4, "little")
+                    del hlog[:], slog[:]
+                    conn.sendall(bytes(body))
                 elif op == 0x58:  # 'X'
                     conn.close()
                     srv.close()

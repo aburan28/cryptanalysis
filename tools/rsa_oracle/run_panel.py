@@ -160,9 +160,11 @@ for _sig in (signal.SIGINT, signal.SIGTERM):
     signal.signal(_sig, lambda *_: (_kill_all(), sys.exit(130)))
 
 
-def start_server(mode: str, key_seed: int, delay_us: int = 0, cpu=SERVER_CPU):
+def start_server(mode: str, key_seed: int, delay_us: int = 0, cpu=SERVER_CPU, handler_timing: bool = False):
     cmd = [sys.executable, os.path.join(HERE, "server.py"), "--mode", mode, "--key-seed", str(key_seed),
            "--delay-us", str(delay_us), "--port", "0"]
+    if handler_timing:
+        cmd.append("--handler-timing")
     if cpu is not None:
         cmd += ["--cpu", str(cpu)]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
@@ -202,11 +204,13 @@ def save_raw(path: str, raw: dict) -> str:
     """gzip of: magic 'RSAORC1\\n', u32 n_rounds, u32 n_cells, then
     n_cells x (u8 len + utf8 'server/class'), then per round: n_cells x i32
     (round-trip ns, -1 = failure), n_cells x u8 response byte, n_cells x u8
-    (position of each cell in that round's visiting order)."""
+    (position of each cell in that round's visiting order).  RSAORC2 (item 7) appends, per round, n_cells x i32
+    server-side handler ns and n_cells x i32 server-side spin ns (-1 = not recorded)."""
     n, k = raw["n"], len(raw["cells"])
     names = ["/".join(c) for c in raw["cells"]]
+    v2 = "srv_handler_ns" in raw  # item 7: RSAORC2 = RSAORC1 + per round k x i32 server handler ns + k x i32 spin ns
     with gzip.open(path, "wb", compresslevel=6) as g:
-        g.write(b"RSAORC1\n" + struct.pack("<II", n, k))
+        g.write((b"RSAORC2\n" if v2 else b"RSAORC1\n") + struct.pack("<II", n, k))
         for nm in names:
             b = nm.encode()
             g.write(bytes([len(b)]) + b)
@@ -217,13 +221,17 @@ def save_raw(path: str, raw: dict) -> str:
             for p_, ci in enumerate(raw["orders"][r]):
                 pos[ci] = p_
             g.write(bytes(pos))
+            if v2:
+                g.write(struct.pack(f"<{k}i", *raw["srv_handler_ns"][r]))
+                g.write(struct.pack(f"<{k}i", *raw["srv_spin_ns"][r]))
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
 # --------------------------------------------------------------------------
 # one run
 # --------------------------------------------------------------------------
-def run_one(arm: str, stage: str, rep: int, n: int, manifest: dict, outdir: str, key_seed: int, log):
+def run_one(arm: str, stage: str, rep: int, n: int, manifest: dict, outdir: str, key_seed: int, log,
+            primary: bool = False):
     procs, infos, servers = [], {}, {}
     try:
         if arm == "leaky":
@@ -254,7 +262,7 @@ def run_one(arm: str, stage: str, rep: int, n: int, manifest: dict, outdir: str,
         expected = None
         if arm.startswith("planted"):
             expected = lambda a, b: (a in DELAYED) != (b in DELAYED)  # noqa: E731
-        ana = det.analyze(raw, expected)
+        ana = det.analyze(raw, expected, primary=primary)
         path = os.path.join(outdir, "raw", f"{arm_id}_rep{rep}.bin.gz")
         sha = save_raw(path, raw)
         return {
@@ -482,7 +490,16 @@ def main() -> int:
     ap.add_argument("--base-seed", type=int, default=BASE_SEED, help="base of the stream-seed derivation")
     ap.add_argument("--only", choices=("all", "planted"), default="all",
                     help="planted: run only the planted ladder (the 2026-11-29 repair)")
+    ap.add_argument("--primary", action="store_true",
+                    help="include the pooled delayed-vs-not Mann-Whitney (item 7 primary test) in every analysis")
+    ap.add_argument("--pairs", action="store_true",
+                    help="item 7: load-matched paired planted panel (D = 0/1/3 us; 4 blocks x 3 pairs), server-side "
+                         "handler timing, pooled primary test; writes seeds.json first, then run_results.json")
+    ap.add_argument("--seeds-only", action="store_true", help="with --pairs: write seeds.json and stop")
+    ap.add_argument("--blocks", type=int, default=4, help="with --pairs: number of blocks")
     a = ap.parse_args()
+    if a.pairs:
+        return pairs_main(a)
     outdir = a.outdir
     os.makedirs(os.path.join(outdir, "raw"), exist_ok=True)
     logf = open(os.path.join(outdir, "run.log"), "a")
@@ -519,7 +536,7 @@ def main() -> int:
 
     def go(arm, stage, rep, n):
         log(f"start {arm} {stage} rep{rep} n={n} loadavg {os.getloadavg()}")
-        r = run_one(arm, stage, rep, n, manifest, outdir, key_seed, log)
+        r = run_one(arm, stage, rep, n, manifest, outdir, key_seed, log, primary=a.primary)
         r["loadavg_at_end"] = os.getloadavg()
         runs.append(r)
         an = r["analysis"]
@@ -575,6 +592,231 @@ def main() -> int:
     with open(os.path.join(outdir, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
     log(f"wrote results.json; total wall {res['total_wall_s']:.0f}s")
+    return 0
+
+
+# --------------------------------------------------------------------------
+# item 7: load-matched paired planted panel (--pairs)
+# --------------------------------------------------------------------------
+ITEM7_BASE_SEED = 20261207
+ITEM7_DEFAULT_OUT = DEFAULT_OUT + "/item7"
+ITEM7_PAIR_TYPES = [("D0vD0", 0, 0), ("D0vD1", 0, 1), ("D0vD3", 0, 3)]  # (type, member-0 D, member-1 D)
+ITEM7_PRIMARY_RULE = (
+    "PRIMARY (one test per run): pooled Mann-Whitney U of all samples of the 4 bad-padding classes (bad_header, "
+    "zero_early, no_zero, short_pad) against all samples of the 3 other classes (valid, other_len, empty_msg), "
+    "two-sided, alpha = 0.001, no multiplicity correction inside a run. A run is 'primary-flagged' iff p < 0.001. "
+    "A D value is 'primary-flagged' iff ALL of its runs (4 at D = 1, 4 at D = 3) are primary-flagged AND the D = 0 "
+    "control passes. D = 0 control passes iff 0 of the 16 D = 0 runs is primary-flagged. If the control fails, no "
+    "resolution is claimed. Instrument resolution at n = 1e4 = the smallest D in {1, 3} us that is primary-flagged "
+    "(an upper bound when D = 1 is flagged, since no D in (0, 1) is run).")
+ITEM7_SECONDARY_RULE = (
+    "SECONDARY: the 21-pair Bonferroni rule of the earlier runs, unchanged: a run is 'secondary-flagged' iff any of "
+    "its 21 within-server class-pair Mann-Whitney tests has Bonferroni-adjusted p < 0.001 (the detector verdict "
+    "'distinguishable'). A D value is secondary-flagged iff all of its runs are, with the same D = 0 control rule "
+    "(0 of 16 secondary-flagged).")
+
+
+def build_manifest_pairs(n: int, base_seed: int, blocks: int, smoke: bool) -> dict:
+    import random as _random
+    streams = {"rsaorc/item7/key/0": det.derive_seed(base_seed, "rsaorc/item7/key/0")}
+    for b in range(blocks):
+        streams[f"rsaorc/item7/schedule/{b}"] = det.derive_seed(base_seed, f"rsaorc/item7/schedule/{b}")
+    runs = []
+    pair_defs = []
+    for b in range(blocks):
+        rng = _random.Random(streams[f"rsaorc/item7/schedule/{b}"])
+        order = list(ITEM7_PAIR_TYPES)
+        rng.shuffle(order)  # order of the three pairs inside the block
+        for ptype, d0, d1 in order:
+            pid = f"b{b}_{ptype}"
+            members = [d0, d1]
+            pair_defs.append({"pair": pid, "block": b, "type": ptype, "members_D_us": members})
+            for c in det.CLASSES:
+                s_ = f"rsaorc/item7/ct/{pid}/{c}/0"
+                streams[s_] = det.derive_seed(base_seed, s_)
+            exec_order = [0, 1]
+            rng.shuffle(exec_order)  # which member of the pair runs first
+            for pos, mi in enumerate(exec_order):
+                arm = f"planted{members[mi]}"
+                s_ = f"rsaorc/item7/{arm}/{pid}/{mi}"
+                streams[s_] = det.derive_seed(base_seed, s_)
+                runs.append({"seq": len(runs), "block": b, "pair": pid, "pair_type": ptype, "member": mi,
+                             "exec_pos_in_pair": pos, "arm": arm, "D_us": members[mi], "n_per_class": n})
+    src = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()
+           for f in ("server.py", "detector.py", "rsaorc_stats.py", "run_panel.py")}
+    return {
+        "policy": "isogeny-labs/experiment-seeds/v1", "label": LABEL, "item": "item 7, RSAORC load-matched timing rerun",
+        "frozen_before_any_run": True,
+        "prng": "Python random.Random (Mersenne Twister MT19937), seeded with the stream seed",
+        "base_seed": base_seed, "base_seed_note": "fresh: the earlier runs used 20261129 and 20261203",
+        "derivation": "seed = int.from_bytes(sha256(b'isogeny-labs/experiment-seeds/v1|<base>|<stream>')[:8], 'big')",
+        "stream_naming": {
+            "rsaorc/item7/key/0": "throwaway 2048-bit RSA key shared by every server of every run",
+            "rsaorc/item7/schedule/<block>": "block randomisation: order of the three pairs in a block and which member of "
+                                              "each pair runs first (shuffles drawn from this stream, results frozen in panel.runs)",
+            "rsaorc/item7/ct/<pair>/<class>/0": "ciphertext class stream, shared by both runs of a pair (paired public "
+                                                 "workload: byte-identical ciphertexts in the same round order)",
+            "rsaorc/item7/<arm>/<pair>/<member>": "visiting order of the 7 cells inside each round for that run "
+                                                  "(member 0 = first-listed D of the pair, member 1 = second)",
+        },
+        "key_note": "key material is seeded and reproducible by design; throwaway, not secret; loopback only",
+        "streams": streams,
+        "panel": {
+            "classes": det.CLASSES, "class_doc": det.CLASS_DOC, "n_per_class": n, "smoke": smoke, "blocks": blocks,
+            "D_ladder_us": [0, 1, 3], "pair_types": [{"type": t, "members_D_us": [a, b]} for t, a, b in ITEM7_PAIR_TYPES],
+            "delayed_classes": list(det.PRIMARY_DELAYED),
+            "not_delayed_classes": [c for c in det.CLASSES if c not in det.PRIMARY_DELAYED],
+            "design": "4 blocks x 3 pairs x 2 runs = 24 runs of n = 1e4 per class (7 classes); a pair = two runs with "
+                      "byte-identical ciphertexts; pair types D0vD0 (A/A-style null), D0vD1, D0vD3; per block the pair "
+                      "order and the member order inside each pair are randomised from the schedule stream; "
+                      "D = 0 appears in 16 runs, D = 1 and D = 3 in 4 runs each",
+            "pairs": pair_defs, "runs": runs,
+            "primary_test": ITEM7_PRIMARY_RULE, "secondary_test": ITEM7_SECONDARY_RULE,
+            "alpha": det.ALPHA, "warmup_rounds": 300, "client_cpu": CLIENT_CPU, "server_cpu": SERVER_CPU,
+            "server_timing": "server.py --handler-timing: per request perf_counter_ns handler time (request fully received "
+                             "to just before the response is sent: decrypt + validity + spin) and spin time, fetched with "
+                             "op 'T' after the run, aligned by arrival order, stored in the raw file (RSAORC2)",
+            "realised_D": "server-side realised D = median(handler_ns | delayed classes) - median(handler_ns | other "
+                          "classes), minus the same quantity of the pair's D = 0 member (paired); also reported minus the "
+                          "mean over all 16 D = 0 runs. Client-side realised D likewise from the pooled median difference.",
+            "load_record": "per run: /proc/loadavg before and after, per-CPU busy fraction from /proc/stat over the run, "
+                           "client wall and CPU, server CPU",
+            "load_precondition": "1-minute load average <= 1.0 before the first run; if above, wait up to 10 minutes and record",
+        },
+        "source_sha256": src,
+    }
+
+
+def read_loadavg() -> str:
+    try:
+        return open("/proc/loadavg").read().strip()
+    except OSError:
+        return ""
+
+
+def read_cpu_stat() -> dict:
+    """{cpuN: (busy_jiffies, total_jiffies)} from /proc/stat."""
+    out = {}
+    try:
+        for line in open("/proc/stat"):
+            if line.startswith("cpu") and line[3].isdigit():
+                f = line.split()
+                v = [int(x) for x in f[1:]]
+                idle = v[3] + (v[4] if len(v) > 4 else 0)
+                out[f[0]] = (sum(v) - idle, sum(v))
+    except OSError:
+        pass
+    return out
+
+
+def cpu_busy_fraction(a: dict, b: dict) -> dict:
+    return {k: ((b[k][0] - a[k][0]) / (b[k][1] - a[k][1]) if b[k][1] > a[k][1] else None) for k in a if k in b}
+
+
+def run_pair_member(run: dict, manifest: dict, outdir: str, key_seed: int, log, n: int) -> dict:
+    pid, mi, d, arm = run["pair"], run["member"], run["D_us"], run["arm"]
+    run_id = f"{run['seq']:02d}_{arm}_{pid}_m{mi}"
+    la0, cs0, t_wall0 = read_loadavg(), read_cpu_stat(), time.time()
+    log(f"start {run_id} n={n} loadavg {la0}")
+    p, info = start_server("planted", key_seed, d, handler_timing=True)
+    try:
+        cpu0 = proc_cpu_s(p.pid)
+        t0 = time.perf_counter()
+        last = [0.0]
+
+        def prog(i, tot):
+            if time.time() - last[0] > 60:
+                last[0] = time.time()
+                log(f"  {run_id}: {i}/{tot} rounds")
+
+        raw = det.collect({"planted": ("127.0.0.1", info["port"])}, n, manifest, f"{arm}_{pid}_m{mi}",
+                          f"item7/ct/{pid}", 0, warmup_rounds=manifest["panel"]["warmup_rounds"], progress=prog,
+                          class_stream_fmt="rsaorc/{class_group}/{c}/{rep}",
+                          order_stream=f"rsaorc/item7/{arm}/{pid}/{mi}", server_timing=True)
+        wall = time.perf_counter() - t0
+        server_cpu = proc_cpu_s(p.pid) - cpu0
+    finally:
+        stop_server(p)
+    la1, cs1 = read_loadavg(), read_cpu_stat()
+    expected = lambda a, b: (a in DELAYED) != (b in DELAYED)  # noqa: E731
+    ana = det.analyze(raw, expected, primary=True)
+    path = os.path.join(outdir, "raw", f"{run_id}.bin.gz")
+    sha = save_raw(path, raw)
+    sv = ana["servers"]["planted"]
+    rec = {
+        **run, "run_id": run_id, "servers": {"planted": info}, "wall_s": wall, "client_cpu_s": raw["client_cpu_s"],
+        "server_cpu_s": server_cpu, "failures": raw["failures"],
+        "loadavg_before": la0, "loadavg_after": la1, "cpu_busy_fraction_over_run": cpu_busy_fraction(cs0, cs1),
+        "started_unix": t_wall0, "ended_unix": time.time(),
+        "srv_timing_status": raw.get("srv_timing_status"),
+        "pooled": sv["pooled"], "server_timing": sv.get("server_timing"),
+        "secondary_verdict": sv["verdict"], "secondary_n_flagged": sv["n_flagged"],
+        "friedman_p": sv["friedman"]["p"], "expected_differ_flagged": sv["expected_differ_flagged"],
+        "expected_same_flagged": sv["expected_same_flagged"],
+        "analysis": ana, "raw_file": os.path.relpath(path, outdir), "raw_sha256": sha,
+        "raw_bytes": os.path.getsize(path), "queries_total": n * len(raw["cells"]),
+    }
+    log(f"done  {run_id}: wall {wall:.1f}s client cpu {raw['client_cpu_s']:.1f}s server cpu {server_cpu:.1f}s "
+        f"failures {raw['failures']} pooled z {sv['pooled']['z']:.2f} p {sv['pooled']['p']:.2e} "
+        f"flag {sv['pooled']['flagged']} secondary {sv['verdict']}({sv['n_flagged']}) loadavg {la1}")
+    return rec
+
+
+def pairs_main(a) -> int:
+    outdir = a.outdir if a.outdir != DEFAULT_OUT else ITEM7_DEFAULT_OUT
+    base = a.base_seed if a.base_seed != BASE_SEED else ITEM7_BASE_SEED
+    os.makedirs(os.path.join(outdir, "raw"), exist_ok=True)
+    logf = open(os.path.join(outdir, "run.log"), "a")
+
+    def log(msg):
+        line = f"{time.strftime('%H:%M:%S')} {msg}"
+        print(line, flush=True)
+        logf.write(line + "\n")
+        logf.flush()
+
+    man = build_manifest_pairs(a.n1, base, a.blocks, a.smoke)
+    mpath = os.path.join(outdir, "seeds.json")
+    if os.path.exists(mpath) and not a.seeds_only:
+        old = json.load(open(mpath))
+        # a run must use the manifest frozen earlier; refuse if it would differ in anything but source hashes
+        for k in ("streams", "panel", "base_seed"):
+            if old.get(k) != man.get(k):
+                raise SystemExit(f"seeds.json already exists and differs in {k!r}; refusing to overwrite a frozen manifest")
+        if old.get("source_sha256") != man["source_sha256"]:
+            raise SystemExit("seeds.json source hashes differ from the files on disk; refusing to run")
+    else:
+        with open(mpath, "w") as f:
+            json.dump(man, f, indent=1)
+        log(f"wrote {mpath} ({len(man['streams'])} streams, base seed {base}, {len(man['panel']['runs'])} runs) before any server start")
+    if a.seeds_only:
+        return 0
+    manifest = json.load(open(mpath))
+    key_seed = det.seed_for(manifest, "rsaorc/item7/key/0")
+    try:
+        os.sched_setaffinity(0, {CLIENT_CPU})
+        pinned = True
+    except (AttributeError, OSError) as exc:
+        pinned = False
+        log(f"affinity not applied: {exc}")
+    env = environment()
+    env["client_affinity"] = sorted(os.sched_getaffinity(0))
+    env["client_pinned"] = pinned
+    env["server_cpu"] = SERVER_CPU
+    env["loadavg_at_start"] = read_loadavg()
+    t_start = time.time()
+    runs = []
+    for run in manifest["panel"]["runs"]:
+        runs.append(run_pair_member(run, manifest, outdir, key_seed, log, a.n1))
+        # incremental save so an interrupted panel keeps its records
+        with open(os.path.join(outdir, "run_results.partial.json"), "w") as f:
+            json.dump({"label": LABEL, "runs": runs}, f)
+    env["loadavg_at_end"] = read_loadavg()
+    res = {"label": LABEL, "policy": "isogeny-labs/experiment-seeds/v1", "environment": env, "base_seed": base,
+           "panel": manifest["panel"], "seeds_manifest": "seeds.json", "runs": runs,
+           "total_wall_s": time.time() - t_start}
+    with open(os.path.join(outdir, "run_results.json"), "w") as f:
+        json.dump(res, f, indent=1)
+    log(f"wrote run_results.json; total wall {res['total_wall_s']:.0f}s")
     return 0
 
 
