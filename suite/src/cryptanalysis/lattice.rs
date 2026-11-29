@@ -26,96 +26,102 @@ use num_traits::{One, Signed, ToPrimitive, Zero};
 
 // ── High-precision fixed-point arithmetic for GS ─────────────────────────────
 //
-// Represent each value as a BigInt where the implicit scale is 2^HP_PREC:
-//   stored_int = actual_value × 2^HP_PREC
+// Represent each value as a BigInt where the implicit scale is 2^prec:
+//   stored_int = actual_value × 2^prec
 //
-// This gives HP_PREC bits of mantissa precision, enough to avoid the
-// catastrophic cancellation that f64 suffers on P-521 HNP lattices
-// (entries spanning 2^384 to 2^1042 → 658-bit dynamic range > f64's 53 bits).
+// `lll_reduce_hp` uses prec = HP_PREC = 2048 bits of mantissa precision,
+// enough to avoid the catastrophic cancellation that f64 suffers on P-521
+// HNP lattices (entries spanning 2^384 to 2^1042 → 658-bit dynamic range >
+// f64's 53 bits).  [`lll_compress`] runs the same reducer on
+// precision-truncated copies with a smaller `prec`.
 
 const HP_PREC: usize = 2048;
 
-/// Convert BigInt x to HP fixed-point: result = x × 2^HP_PREC.
+/// Convert BigInt x to fixed point: result = x × 2^prec.
 #[inline]
-fn hp_from_bigint(x: &BigInt) -> BigInt {
-    x << HP_PREC
+fn hp_from_bigint(x: &BigInt, prec: usize) -> BigInt {
+    x << prec
 }
 
-/// Multiply two HP values: hp(a) × hp(b) → hp(a×b).
+/// Multiply two fixed-point values: hp(a) × hp(b) → hp(a×b).
 /// (A × 2^P) × (B × 2^P) / 2^P = (A×B) × 2^P.
 #[inline]
-fn hp_mul(a: &BigInt, b: &BigInt) -> BigInt {
-    (a * b) >> HP_PREC
+fn hp_mul(a: &BigInt, b: &BigInt, prec: usize) -> BigInt {
+    (a * b) >> prec
 }
 
-/// Divide two HP values: hp(a) / hp(b) → hp(a/b).
-/// (A × 2^P) / (B × 2^P) = A/B; to return as HP: (A × 2^P × 2^P) / (B × 2^P) = (A/B) × 2^P.
+/// Divide two fixed-point values: hp(a) / hp(b) → hp(a/b).
+/// (A × 2^P) / (B × 2^P) = A/B; to return as fixed point: (A × 2^P × 2^P) / (B × 2^P) = (A/B) × 2^P.
 #[inline]
-fn hp_div(a: &BigInt, b: &BigInt) -> BigInt {
+fn hp_div(a: &BigInt, b: &BigInt, prec: usize) -> BigInt {
     if b.is_zero() {
         return BigInt::zero();
     }
-    (a << HP_PREC) / b
+    (a << prec) / b
 }
 
-/// Round HP value to nearest integer (as plain BigInt, not HP).
-fn hp_round(a: &BigInt) -> BigInt {
+/// Round a fixed-point value to the nearest integer (as plain BigInt).
+fn hp_round(a: &BigInt, prec: usize) -> BigInt {
     // Add or subtract half (2^(P-1)) then arithmetic shift right by P.
-    let half: BigInt = BigInt::one() << (HP_PREC - 1);
+    let half: BigInt = BigInt::one() << (prec - 1);
     if a.is_negative() {
         let neg_a = -a.clone();
-        -((&neg_a + &half) >> HP_PREC)
+        -((&neg_a + &half) >> prec)
     } else {
-        (a + &half) >> HP_PREC
+        (a + &half) >> prec
     }
 }
 
-/// High-precision Gram–Schmidt orthogonalization using 2048-bit fixed-point.
+/// High-precision Gram–Schmidt orthogonalization using `prec`-bit fixed-point.
 ///
 /// Returns `(bstar_sq, mu)` where:
-/// - `bstar_sq[i]` = ||b*_i||² as an HP fixed-point BigInt (= actual_norm² × 2^P)
-/// - `mu[i][j]`    = μ_{i,j} as an HP fixed-point BigInt (= actual_μ × 2^P)
+/// - `bstar_sq[i]` = ||b*_i||² as a fixed-point BigInt (= actual_norm² × 2^P)
+/// - `mu[i][j]`    = μ_{i,j} as a fixed-point BigInt (= actual_μ × 2^P)
 ///
 /// Unlike the f64 `gram_schmidt`, this function avoids the catastrophic
 /// cancellation that occurs on the P-521 HNP lattice, where the GS
 /// subtraction of nearly-equal ~2^1042 terms should yield exactly 0 but
 /// f64 leaves a ~2^446 residual that buries the true ~2^384 GS component.
-fn gram_schmidt_hp(basis: &[Vec<BigInt>]) -> (Vec<BigInt>, Vec<Vec<BigInt>>) {
+fn gram_schmidt_hp(basis: &[Vec<BigInt>], prec: usize) -> (Vec<BigInt>, Vec<Vec<BigInt>>) {
     let n = basis.len();
     let dim = if n > 0 { basis[0].len() } else { 0 };
 
-    // bstar[i][k] = b*_i[k] in HP fixed-point
+    // bstar[i][k] = b*_i[k] in fixed point
     let mut bstar: Vec<Vec<BigInt>> = vec![vec![BigInt::zero(); dim]; n];
-    // bstar_sq[i] = ||b*_i||² in HP fixed-point
+    // bstar_sq[i] = ||b*_i||² in fixed point
     let mut bstar_sq: Vec<BigInt> = vec![BigInt::zero(); n];
-    // mu[i][j] = μ_{i,j} in HP fixed-point
+    // mu[i][j] = μ_{i,j} in fixed point
     let mut mu: Vec<Vec<BigInt>> = vec![vec![BigInt::zero(); n]; n];
 
     for i in 0..n {
-        // Initialise b*_i ← b_i (converted to HP)
+        // Initialise b*_i ← b_i (converted to fixed point)
         for k in 0..dim {
-            bstar[i][k] = hp_from_bigint(&basis[i][k]);
+            bstar[i][k] = hp_from_bigint(&basis[i][k], prec);
         }
 
         for j in 0..i {
             if bstar_sq[j].is_zero() {
                 continue;
             }
-            // dot = b_i · b*_j  (HP scale)
-            let dot: BigInt = (0..dim).map(|k| hp_mul(&bstar[i][k], &bstar[j][k])).sum();
-            // μ_{i,j} = dot / ||b*_j||²  (HP ÷ HP → HP)
-            mu[i][j] = hp_div(&dot, &bstar_sq[j]);
+            // dot = b_i · b*_j  (fixed-point scale)
+            let dot: BigInt = (0..dim)
+                .map(|k| hp_mul(&bstar[i][k], &bstar[j][k], prec))
+                .sum();
+            // μ_{i,j} = dot / ||b*_j||²  (fixed ÷ fixed → fixed)
+            mu[i][j] = hp_div(&dot, &bstar_sq[j], prec);
 
             // b*_i -= μ_{i,j} × b*_j
             let mu_ij = mu[i][j].clone();
             for k in 0..dim {
-                let sub = hp_mul(&mu_ij, &bstar[j][k]);
+                let sub = hp_mul(&mu_ij, &bstar[j][k], prec);
                 bstar[i][k] -= sub;
             }
         }
 
-        // ||b*_i||² = Σ_k (b*_i[k])² in HP scale
-        bstar_sq[i] = (0..dim).map(|k| hp_mul(&bstar[i][k], &bstar[i][k])).sum();
+        // ||b*_i||² = Σ_k (b*_i[k])² in fixed-point scale
+        bstar_sq[i] = (0..dim)
+            .map(|k| hp_mul(&bstar[i][k], &bstar[i][k], prec))
+            .sum();
     }
 
     (bstar_sq, mu)
@@ -133,6 +139,20 @@ fn gram_schmidt_hp(basis: &[Vec<BigInt>]) -> (Vec<BigInt>, Vec<Vec<BigInt>>) {
 /// BigInt arithmetic), but for cryptanalytic dimensions (≤ 30) this
 /// is still milliseconds to seconds.
 pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'static str> {
+    lll_reduce_hp_impl(basis, delta, HP_PREC, None)
+}
+
+/// The fixed-point LLL behind [`lll_reduce_hp`], with a selectable
+/// fixed-point precision `prec` (bits) and an optional unimodular
+/// `transform` (an `n × n` integer matrix) that receives every row swap
+/// and row addition applied to `basis`.  With `transform = I` on entry,
+/// on exit `basis_out = transform · basis_in`.
+fn lll_reduce_hp_impl(
+    basis: &mut [Vec<BigInt>],
+    delta: f64,
+    prec: usize,
+    mut transform: Option<&mut Vec<Vec<BigInt>>>,
+) -> Result<(), &'static str> {
     if !(0.25 < delta && delta < 1.0) {
         return Err("delta must be in (1/4, 1)");
     }
@@ -147,22 +167,25 @@ pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'stat
     if basis.iter().any(|v| v.len() != dim) {
         return Err("basis vectors must all have the same length");
     }
+    if prec < 8 {
+        return Err("fixed-point precision too small");
+    }
 
     let max_iter = 500 * n * n * 8 + 10_000;
     let mut iter = 0;
 
-    // delta as HP fixed-point: floor(delta × 2^HP_PREC)
-    // delta is in (0.25, 1.0); represent as ratio × 2^HP_PREC.
+    // delta as fixed point: floor(delta × 2^prec)
+    // delta is in (0.25, 1.0); represent as ratio × 2^prec.
     let delta_hp: BigInt = {
-        // Compute delta × 2^HP_PREC via integer arithmetic to avoid f64 issues.
+        // Compute delta × 2^prec via integer arithmetic to avoid f64 issues.
         // delta = p/q where p = (delta × 2^53) as u64, q = 2^53.
         let p = (delta * (1u64 << 53) as f64) as u64;
         let q = 1u64 << 53;
-        (BigInt::from(p) << HP_PREC) / BigInt::from(q)
+        (BigInt::from(p) << prec) / BigInt::from(q)
     };
-    let half_hp: BigInt = BigInt::one() << (HP_PREC - 1);
+    let half_hp: BigInt = BigInt::one() << (prec - 1);
 
-    let (mut bstar_sq, mut mu) = gram_schmidt_hp(basis);
+    let (mut bstar_sq, mut mu) = gram_schmidt_hp(basis, prec);
     let mut k = 1usize;
 
     while k < n {
@@ -173,14 +196,14 @@ pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'stat
 
         // ── Size reduction ───────────────────────────────────────────
         for j in (0..k).rev() {
-            // Check |μ_{k,j}| > 1/2 using HP arithmetic
+            // Check |μ_{k,j}| > 1/2 using fixed-point arithmetic
             let mu_abs = if mu[k][j].is_negative() {
                 -mu[k][j].clone()
             } else {
                 mu[k][j].clone()
             };
             if mu_abs > half_hp {
-                let q_bi = hp_round(&mu[k][j]);
+                let q_bi = hp_round(&mu[k][j], prec);
                 if q_bi.is_zero() {
                     continue;
                 }
@@ -189,11 +212,17 @@ pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'stat
                     let bji = basis[j][i].clone();
                     basis[k][i] -= &q_bi * &bji;
                 }
-                // Update μ: μ_{k,j} -= q (in HP)
-                let q_hp = hp_from_bigint(&q_bi);
+                if let Some(tr) = transform.as_deref_mut() {
+                    let rowj = tr[j].clone();
+                    for (x, y) in tr[k].iter_mut().zip(rowj.iter()) {
+                        *x -= &q_bi * y;
+                    }
+                }
+                // Update μ: μ_{k,j} -= q (in fixed point)
+                let q_hp = hp_from_bigint(&q_bi, prec);
                 mu[k][j] -= &q_hp;
                 for i in 0..j {
-                    let qmu = hp_mul(&q_hp, &mu[j][i]);
+                    let qmu = hp_mul(&q_hp, &mu[j][i], prec);
                     mu[k][i] -= qmu;
                 }
             }
@@ -201,10 +230,10 @@ pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'stat
 
         // ── Lovász condition ─────────────────────────────────────────
         // Check: ||b*_k||² ≥ (δ − μ_{k,k-1}²) · ||b*_{k-1}||²
-        let mu_sq = hp_mul(&mu[k][k - 1], &mu[k][k - 1]);
-        // rhs = (delta_hp - mu_sq) × bstar_sq[k-1] / 2^HP_PREC
+        let mu_sq = hp_mul(&mu[k][k - 1], &mu[k][k - 1], prec);
+        // rhs = (delta_hp - mu_sq) × bstar_sq[k-1] / 2^prec
         let factor = &delta_hp - &mu_sq;
-        let rhs = hp_mul(&factor, &bstar_sq[k - 1]);
+        let rhs = hp_mul(&factor, &bstar_sq[k - 1], prec);
 
         if bstar_sq[k] >= rhs {
             k += 1;
@@ -221,19 +250,22 @@ pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'stat
             //   new μ_{i,k-1}     = (μ_{i,k}×B_k + μ_{i,k-1}×μ̂×B_{k-1}) / B̃   for i > k
             //   new μ_{i,k}       = μ_{i,k-1} − μ̂×μ_{i,k}                        for i > k
             //
-            // All division/multiplication in HP fixed-point.
+            // All division/multiplication in fixed point.
             let mu_hat = mu[k][k - 1].clone();
             let old_bkm1 = bstar_sq[k - 1].clone();
             let old_bk = bstar_sq[k].clone();
 
             basis.swap(k, k - 1);
+            if let Some(tr) = transform.as_deref_mut() {
+                tr.swap(k, k - 1);
+            }
 
-            let mu_hat_sq = hp_mul(&mu_hat, &mu_hat);
-            let b_tilde = &old_bk + &hp_mul(&mu_hat_sq, &old_bkm1);
+            let mu_hat_sq = hp_mul(&mu_hat, &mu_hat, prec);
+            let b_tilde = &old_bk + &hp_mul(&mu_hat_sq, &old_bkm1, prec);
 
             if b_tilde.is_zero() {
                 // Degenerate basis — fall back to full recompute.
-                let (new_bstar_sq, new_mu) = gram_schmidt_hp(basis);
+                let (new_bstar_sq, new_mu) = gram_schmidt_hp(basis, prec);
                 bstar_sq = new_bstar_sq;
                 mu = new_mu;
             } else {
@@ -255,11 +287,11 @@ pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'stat
                 for i in k + 1..n {
                     let old_mu_i_k = mu[i][k].clone();
                     let old_mu_i_km1 = mu[i][k - 1].clone();
-                    let term1 = hp_mul(&old_mu_i_k, &old_bk);
-                    let term2 = hp_mul(&hp_mul(&old_mu_i_km1, &mu_hat), &old_bkm1);
+                    let term1 = hp_mul(&old_mu_i_k, &old_bk, prec);
+                    let term2 = hp_mul(&hp_mul(&old_mu_i_km1, &mu_hat, prec), &old_bkm1, prec);
                     let num = &term1 + &term2;
-                    mu[i][k - 1] = hp_div(&num, &b_tilde);
-                    mu[i][k] = old_mu_i_km1 - hp_mul(&mu_hat, &old_mu_i_k);
+                    mu[i][k - 1] = hp_div(&num, &b_tilde, prec);
+                    mu[i][k] = old_mu_i_km1 - hp_mul(&mu_hat, &old_mu_i_k, prec);
                 }
             }
 
@@ -267,6 +299,299 @@ pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'stat
         }
     }
     Ok(())
+}
+
+// ── Iterated-compression LLL ─────────────────────────────────────────────────
+//
+// In the spirit of Ryan–Heninger, "Fast practical lattice reduction through
+// iterated compression" (CRYPTO 2023; the `flatter` tool).  Instead of
+// running a high-precision LLL on the full-width basis, repeatedly
+//   (a) take the exact bit-size profile of the current basis,
+//   (b) round away the common low bits, so the working copy keeps a bounded
+//       number of bits (a precision-truncated copy; dimension unchanged),
+//   (c) reduce the copy with the fixed-point LLL while recording the
+//       unimodular transform U,
+//   (d) apply U to the full-precision basis,
+// and stop when the exact (rational, no floating point) check of
+// size-reduction and the Lovász condition passes.  The truncated copy only
+// *guides* the choice of U: any unimodular U keeps the lattice, so
+// soundness never depends on the truncation, and the exact potential
+// ∏ d_i (a positive integer) must strictly drop for a pass to be kept,
+// which also bounds the number of passes.
+//
+// This is an own implementation of the idea, not a port of `flatter`: it
+// has no recursive slicing of the profile and no fast matrix multiplication.
+
+/// Exact integral Gram–Schmidt data (Cohen, *A Course in Computational
+/// Algebraic Number Theory*, Alg. 2.6.7): `d[i]` is the Gram determinant
+/// of the first `i` rows (`d[0] = 1`) and `lambda[i][j] = d[j+1]·μ_{i,j}`.
+struct IntGs {
+    d: Vec<BigInt>,
+    lambda: Vec<Vec<BigInt>>,
+}
+
+/// Exact integral Gram–Schmidt; `None` if the rows are linearly dependent.
+fn int_gs(basis: &[Vec<BigInt>]) -> Option<IntGs> {
+    let n = basis.len();
+    let mut d = vec![BigInt::one(); n + 1];
+    let mut lambda = vec![vec![BigInt::zero(); n]; n];
+    for i in 0..n {
+        for j in 0..=i {
+            let mut u: BigInt = basis[i].iter().zip(&basis[j]).map(|(a, b)| a * b).sum();
+            for k in 0..j {
+                let num = &d[k + 1] * &u - &lambda[i][k] * &lambda[j][k];
+                u = num / &d[k];
+            }
+            if j < i {
+                lambda[i][j] = u;
+            } else {
+                if !u.is_positive() {
+                    return None;
+                }
+                d[i + 1] = u;
+            }
+        }
+    }
+    Some(IntGs { d, lambda })
+}
+
+/// Exact check that the basis behind `gs` is size-reduced (|μ| ≤ 1/2) and
+/// satisfies the Lovász condition for δ = `delta_num / delta_den`:
+/// `δ·d_k² ≤ d_{k+1}·d_{k-1} + λ_{k,k-1}²` (0-based, `d` as in [`IntGs`]).
+fn int_gs_is_reduced(gs: &IntGs, delta_num: &BigInt, delta_den: &BigInt) -> bool {
+    let n = gs.d.len() - 1;
+    for i in 1..n {
+        for j in 0..i {
+            let twice: BigInt = &gs.lambda[i][j] * 2;
+            if twice.abs() > gs.d[j + 1] {
+                return false;
+            }
+        }
+    }
+    for k in 1..n {
+        let lhs =
+            delta_den * (&gs.d[k + 1] * &gs.d[k - 1] + &gs.lambda[k][k - 1] * &gs.lambda[k][k - 1]);
+        let rhs = delta_num * &gs.d[k] * &gs.d[k];
+        if lhs < rhs {
+            return false;
+        }
+    }
+    true
+}
+
+/// The LLL potential ∏ d_i (a positive integer; each swap lowers it).
+fn int_gs_potential(gs: &IntGs) -> BigInt {
+    gs.d[1..].iter().product()
+}
+
+/// log2 of a positive BigInt as f64.
+fn log2_big(x: &BigInt) -> f64 {
+    let b = x.bits();
+    if b <= 1000 {
+        x.to_f64().unwrap_or(f64::MAX).log2()
+    } else {
+        let sh = (b - 64) as usize;
+        (x >> sh).to_f64().unwrap_or(f64::MAX).log2() + sh as f64
+    }
+}
+
+/// Round-to-nearest `x / 2^s` (half away from zero), the precision
+/// truncation of one entry.
+fn truncate_round(x: &BigInt, s: usize) -> BigInt {
+    if s == 0 {
+        return x.clone();
+    }
+    let half: BigInt = BigInt::one() << (s - 1);
+    if x.is_negative() {
+        -((-x + &half) >> s)
+    } else {
+        (x + &half) >> s
+    }
+}
+
+/// `u · basis` for an integer matrix `u` (`n × n`) and `n` basis rows.
+fn apply_transform(u: &[Vec<BigInt>], basis: &[Vec<BigInt>]) -> Vec<Vec<BigInt>> {
+    let n = basis.len();
+    let dim = basis[0].len();
+    let mut out = vec![vec![BigInt::zero(); dim]; n];
+    for i in 0..n {
+        for j in 0..n {
+            if u[i][j].is_zero() {
+                continue;
+            }
+            for c in 0..dim {
+                if !basis[j][c].is_zero() {
+                    out[i][c] += &u[i][j] * &basis[j][c];
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Exact test (integer Gram determinants, no floating point) that the rows
+/// of `basis` are linearly independent, size-reduced (`|μ_{i,j}| ≤ ½`) and
+/// Lovász-reduced for `delta` (read as `⌊δ·2^53⌋ / 2^53`).  Use it to
+/// certify the output of [`lll_reduce`], [`lll_reduce_hp`] or
+/// [`lll_compress`], none of which reports a floating-point failure it did
+/// not notice.
+pub fn is_lll_reduced(basis: &[Vec<BigInt>], delta: f64) -> bool {
+    if !(0.25 < delta && delta < 1.0) {
+        return false;
+    }
+    let num = BigInt::from((delta * (1u64 << 53) as f64) as u64);
+    let den = BigInt::from(1u64 << 53);
+    int_gs(basis).is_some_and(|gs| int_gs_is_reduced(&gs, &num, &den))
+}
+
+/// Gram determinant `det(B·Bᵀ)` of the rows (the squared lattice volume),
+/// `None` if the rows are linearly dependent.
+pub fn gram_determinant(basis: &[Vec<BigInt>]) -> Option<BigInt> {
+    int_gs(basis).map(|gs| gs.d[basis.len()].clone())
+}
+
+/// Fixed-point precision for a working copy whose entries have `t` bits:
+/// the entry width plus a margin.  Not capped at `HP_PREC` (2048 bits is not
+/// enough for entries of several thousand bits); a full-width pass that
+/// fails to lower the exact potential is retried at double precision.
+fn compress_prec(t: usize, dim: usize) -> usize {
+    (t + 2 * dim + 64).max(256)
+}
+
+/// LLL-reduce `basis` in place by iterated compression (see the section
+/// comment above); `delta ∈ (1/4, 1)` as for [`lll_reduce`].
+///
+/// Returns `Ok` only when an **exact** check (integer Gram determinants,
+/// no floating point) shows the final basis size-reduced (`|μ_{i,j}| ≤ ½`)
+/// and Lovász-reduced for `delta` (`delta` is read as `⌊δ·2^53⌋ / 2^53`).
+/// The rows must be linearly independent (`n ≤ dim`); otherwise `Err`.
+/// Terminates on every input: the number of passes is capped, and each kept
+/// pass strictly lowers the positive-integer LLL potential; `Err` is
+/// returned when the cap is hit or a full-width pass changes nothing.
+pub fn lll_compress(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'static str> {
+    if !(0.25 < delta && delta < 1.0) {
+        return Err("delta must be in (1/4, 1)");
+    }
+    let n = basis.len();
+    if n == 0 {
+        return Ok(());
+    }
+    let dim = basis[0].len();
+    if dim == 0 {
+        return Err("basis vectors must be non-empty");
+    }
+    if basis.iter().any(|v| v.len() != dim) {
+        return Err("basis vectors must all have the same length");
+    }
+    if n > dim {
+        return Err("more basis vectors than coordinates");
+    }
+    let delta_num = BigInt::from((delta * (1u64 << 53) as f64) as u64);
+    let delta_den = BigInt::from(1u64 << 53);
+
+    let guard = 2 * dim + 64; // precision margin, in bits
+    let max_bits = |b: &[Vec<BigInt>]| {
+        b.iter()
+            .flatten()
+            .map(|x| x.bits() as usize)
+            .max()
+            .unwrap_or(0)
+    };
+    let max_passes = 200 + max_bits(basis) / dim.max(1);
+    // Working-copy width: starts small, doubles whenever a pass makes no progress.
+    let mut t_cur = 2 * guard;
+    let mut full_next = false;
+
+    for _pass in 0..max_passes {
+        let gs = int_gs(basis).ok_or("basis vectors are linearly dependent")?;
+        if int_gs_is_reduced(&gs, &delta_num, &delta_den) {
+            return Ok(());
+        }
+        let mb = max_bits(basis);
+        // (a) profile: ℓ_i = log2 ||b*_i||; spread = (largest entry) − min ℓ_i.
+        let l_min = (0..n)
+            .map(|i| 0.5 * (log2_big(&gs.d[i + 1]) - log2_big(&gs.d[i])))
+            .fold(f64::INFINITY, f64::min)
+            .max(0.0);
+        let spread = (mb as f64 - l_min).max(0.0).ceil() as usize;
+        // (b) the copy keeps spread + 2·dim + 64 bits at most (that is, the
+        // common low bits below the smallest Gram–Schmidt norm, less the
+        // margin, are dropped), and no more than the current width t_cur.
+        let t_spread = spread + guard;
+        let t = if full_next { mb } else { t_cur.min(t_spread) };
+        if t >= mb {
+            full_next = false;
+            // Lossless copy: reduce the full-precision basis in place, at a
+            // precision that doubles on every attempt that does not lower
+            // the exact potential (the result is reverted in that case).
+            let before = basis.to_vec();
+            let pot_before = int_gs_potential(&gs);
+            let mut improved = false;
+            for attempt in 0..8 {
+                basis.clone_from_slice(&before);
+                let prec = (compress_prec(mb, dim) << attempt).min(1 << 16);
+                if lll_reduce_hp_impl(basis, delta, prec, None).is_err() {
+                    continue;
+                }
+                // Size reduction alone leaves the potential unchanged, so an
+                // equal potential counts when the basis did change.
+                let ok = int_gs(basis).is_some_and(|g| {
+                    let pot = int_gs_potential(&g);
+                    pot < pot_before || (pot == pot_before && *basis != before[..])
+                });
+                if ok {
+                    improved = true;
+                    break;
+                }
+            }
+            if !improved {
+                basis.clone_from_slice(&before);
+                return Err("no progress at full precision");
+            }
+            continue;
+        }
+        let s = mb - t;
+        let mut copy: Vec<Vec<BigInt>> = basis
+            .iter()
+            .map(|r| r.iter().map(|x| truncate_round(x, s)).collect())
+            .collect();
+        // (c) reduce the copy, recording the unimodular transform.
+        let mut u: Vec<Vec<BigInt>> = (0..n)
+            .map(|i| {
+                (0..n)
+                    .map(|j| {
+                        if i == j {
+                            BigInt::one()
+                        } else {
+                            BigInt::zero()
+                        }
+                    })
+                    .collect()
+            })
+            .collect();
+        let reduced = lll_reduce_hp_impl(&mut copy, delta, compress_prec(t, dim), Some(&mut u));
+        // (d) lift: apply U to the full-precision basis; keep it only if the
+        // exact potential drops (otherwise widen the copy).
+        let mut kept = false;
+        if reduced.is_ok() {
+            let cand = apply_transform(&u, basis);
+            if let Some(gs_new) = int_gs(&cand) {
+                if int_gs_potential(&gs_new) < int_gs_potential(&gs) {
+                    basis.clone_from_slice(&cand);
+                    kept = true;
+                }
+            }
+        }
+        if !kept {
+            if t >= t_spread {
+                // The copy already covers the whole profile: only the exact
+                // full-width basis can make further progress.
+                full_next = true;
+            }
+            t_cur = t.saturating_mul(2);
+        }
+    }
+    Err("iterated compression exceeded its pass cap")
 }
 
 /// LLL-reduce `basis` in place using Lovász parameter `delta`.
@@ -982,6 +1307,214 @@ mod bkz_tests {
     fn bkz_rejects_tiny_beta() {
         let mut basis = vec![vec_bigint(&[1, 0]), vec_bigint(&[0, 1])];
         assert!(bkz_reduce(&mut basis, 1, 0.75).is_err());
+    }
+}
+
+#[cfg(test)]
+mod compress_tests {
+    use super::*;
+    use num_bigint::RandBigInt;
+    use num_rational::BigRational;
+    use rand::rngs::StdRng;
+    use rand::{Rng, SeedableRng};
+
+    fn norm_sq(v: &[BigInt]) -> BigInt {
+        v.iter().map(|x| x * x).sum()
+    }
+
+    fn exact_reduced(basis: &[Vec<BigInt>], delta: f64) -> bool {
+        let num = BigInt::from((delta * (1u64 << 53) as f64) as u64);
+        let den = BigInt::from(1u64 << 53);
+        int_gs(basis).is_some_and(|gs| int_gs_is_reduced(&gs, &num, &den))
+    }
+
+    fn gram_det(basis: &[Vec<BigInt>]) -> BigInt {
+        int_gs(basis).expect("independent rows").d[basis.len()].clone()
+    }
+
+    fn rand_basis(rng: &mut StdRng, n: usize, bits: u64) -> Vec<Vec<BigInt>> {
+        loop {
+            let b: Vec<Vec<BigInt>> = (0..n)
+                .map(|_| (0..n).map(|_| rng.gen_bigint(bits)).collect())
+                .collect();
+            if int_gs(&b).is_some() {
+                return b;
+            }
+        }
+    }
+
+    /// `U · B0` for a random unimodular `U` built from row additions until
+    /// the entries reach `target_bits`: a very bad basis of a nice lattice.
+    fn bad_basis(
+        rng: &mut StdRng,
+        n: usize,
+        small_bits: u64,
+        target_bits: usize,
+    ) -> (Vec<Vec<BigInt>>, Vec<Vec<BigInt>>) {
+        let b0 = rand_basis(rng, n, small_bits);
+        let mut b = b0.clone();
+        let mut guard = 0;
+        while b.iter().flatten().map(|x| x.bits() as usize).max().unwrap() < target_bits {
+            let i = rng.gen_range(0..n);
+            let mut j = rng.gen_range(0..n);
+            if j == i {
+                j = (j + 1) % n;
+            }
+            let q = rng.gen_bigint(120);
+            let rj = b[j].clone();
+            for (x, y) in b[i].iter_mut().zip(rj.iter()) {
+                *x += &q * y;
+            }
+            guard += 1;
+            assert!(guard < 100_000);
+        }
+        (b0, b)
+    }
+
+    /// Is every row of `new` an integer combination of the rows of `old`
+    /// (square, invertible)?  Exact rational Gauss–Jordan.
+    fn same_lattice(new: &[Vec<BigInt>], old: &[Vec<BigInt>]) -> bool {
+        let n = old.len();
+        let mut a: Vec<Vec<BigRational>> = (0..n)
+            .map(|i| {
+                let mut row: Vec<BigRational> = old[i]
+                    .iter()
+                    .map(|x| BigRational::from(x.clone()))
+                    .collect();
+                row.extend((0..n).map(|j| BigRational::from(BigInt::from((i == j) as u8))));
+                row
+            })
+            .collect();
+        for c in 0..n {
+            let piv = (c..n).find(|&r| !a[r][c].is_zero()).expect("invertible");
+            a.swap(c, piv);
+            let inv = a[c][c].recip();
+            for x in a[c].iter_mut() {
+                *x = &*x * &inv;
+            }
+            for r in 0..n {
+                if r != c && !a[r][c].is_zero() {
+                    let f = a[r][c].clone();
+                    let rowc = a[c].clone();
+                    for (x, y) in a[r].iter_mut().zip(rowc.iter()) {
+                        *x = &*x - &f * y;
+                    }
+                }
+            }
+        }
+        // old^{-1} is the right half; U = new · old^{-1} must be integral.
+        for row in new {
+            for c in 0..n {
+                let mut acc = BigRational::from(BigInt::zero());
+                for k in 0..n {
+                    acc += BigRational::from(row[k].clone()) * &a[k][n + c];
+                }
+                if !acc.is_integer() {
+                    return false;
+                }
+            }
+        }
+        true
+    }
+
+    #[test]
+    fn compress_agrees_with_lll_reduce_on_small_bases() {
+        let mut rng = StdRng::seed_from_u64(0xC0DE_0001);
+        let delta = 0.99;
+        let alpha: f64 = 1.0 / (delta - 0.25);
+        for n in 2..=6usize {
+            for _ in 0..3 {
+                let b = rand_basis(&mut rng, n, 20);
+                let mut a = b.clone();
+                let mut c = b.clone();
+                lll_reduce(&mut a, delta).unwrap();
+                lll_compress(&mut c, delta).unwrap();
+                assert!(
+                    exact_reduced(&c, delta),
+                    "compress output must be exactly reduced"
+                );
+                assert_eq!(gram_det(&a), gram_det(&c), "same lattice volume");
+                assert_eq!(gram_det(&b), gram_det(&c), "volume preserved");
+                assert!(same_lattice(&c, &b));
+                let (na, nc) = (
+                    norm_sq(&a[0]).to_f64().unwrap(),
+                    norm_sq(&c[0]).to_f64().unwrap(),
+                );
+                let bound = alpha.powi(n as i32 - 1);
+                assert!(
+                    nc <= bound * na && na <= bound * nc,
+                    "first vectors comparable: {na} vs {nc}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn compress_noop_on_reduced_and_rejects_dependent() {
+        let mut b = vec![
+            vec![BigInt::from(1), BigInt::from(0)],
+            vec![BigInt::from(0), BigInt::from(1)],
+        ];
+        let before = b.clone();
+        lll_compress(&mut b, 0.75).unwrap();
+        assert_eq!(b, before);
+        let mut dep = vec![
+            vec![BigInt::from(1), BigInt::from(2)],
+            vec![BigInt::from(2), BigInt::from(4)],
+        ];
+        assert!(lll_compress(&mut dep, 0.75).is_err());
+        let mut bad_delta = before.clone();
+        assert!(lll_compress(&mut bad_delta, 1.0).is_err());
+    }
+
+    #[test]
+    fn compress_preserves_volume_and_lattice() {
+        let mut rng = StdRng::seed_from_u64(0xC0DE_0002);
+        let (_b0, b) = bad_basis(&mut rng, 8, 16, 600);
+        let mut c = b.clone();
+        lll_compress(&mut c, 0.99).unwrap();
+        assert!(exact_reduced(&c, 0.99));
+        assert_eq!(gram_det(&b), gram_det(&c), "|det| is invariant");
+        assert!(
+            same_lattice(&c, &b),
+            "output rows are an integer (unimodular) image of the input"
+        );
+        let mut hp = b.clone();
+        lll_reduce_hp(&mut hp, 0.99).unwrap();
+        assert_eq!(gram_det(&b), gram_det(&hp));
+    }
+
+    /// A basis with 4000-bit entries in dimension 12 (a unimodular scramble
+    /// of a lattice with ~16-bit entries).
+    #[test]
+    #[ignore = "13 s in release, minutes in debug: cargo test --release --lib -- --ignored compress_handles"]
+    fn compress_handles_4000_bit_entries_dim_12() {
+        let mut rng = StdRng::seed_from_u64(0xC0DE_0003);
+        let (b0, b) = bad_basis(&mut rng, 12, 16, 4000);
+        assert!(b.iter().flatten().map(|x| x.bits()).max().unwrap() >= 4000);
+        let det = gram_det(&b);
+        let mut c = b.clone();
+        let t0 = std::time::Instant::now();
+        lll_compress(&mut c, 0.99).unwrap();
+        let wall = t0.elapsed();
+        assert!(
+            exact_reduced(&c, 0.99),
+            "exact LLL conditions hold at full precision"
+        );
+        assert_eq!(det, gram_det(&c), "volume preserved");
+        // First vector within the LLL factor of the shortest known vector.
+        let shortest = b0
+            .iter()
+            .map(|r| norm_sq(r).to_f64().unwrap())
+            .fold(f64::INFINITY, f64::min);
+        let alpha: f64 = 1.0 / (0.99 - 0.25);
+        let n0 = norm_sq(&c[0]).to_f64().unwrap();
+        assert!(
+            n0 <= alpha.powi(11) * shortest,
+            "‖b0‖² = {n0:e} vs λ₁² ≤ {shortest:e}"
+        );
+        assert!(c.iter().flatten().map(|x| x.bits()).max().unwrap() < 100);
+        eprintln!("lll_compress dim 12, 4000-bit entries: {wall:?}");
     }
 }
 

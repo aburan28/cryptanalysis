@@ -1,0 +1,306 @@
+{
+ "h2": {
+  "runs": [
+   {
+    "stage": "n1",
+    "rep": 0,
+    "n_per_class": 10000,
+    "A_verdict": "not_distinguishable",
+    "A_flagged": 0,
+    "A_friedman_p": 0.2861788578059805,
+    "B_verdict": "not_distinguishable",
+    "B_flagged": 0,
+    "B_friedman_p": 0.4945189936644224,
+    "AA_verdict": "not_distinguishable",
+    "AA_flagged": 0,
+    "resp_codes": [
+     "0"
+    ]
+   },
+   {
+    "stage": "n1",
+    "rep": 1,
+    "n_per_class": 10000,
+    "A_verdict": "not_distinguishable",
+    "A_flagged": 0,
+    "A_friedman_p": 0.03902814937811824,
+    "B_verdict": "not_distinguishable",
+    "B_flagged": 0,
+    "B_friedman_p": 0.7427039001585083,
+    "AA_verdict": "not_distinguishable",
+    "AA_flagged": 0,
+    "resp_codes": [
+     "0"
+    ]
+   },
+   {
+    "stage": "n1",
+    "rep": 2,
+    "n_per_class": 10000,
+    "A_verdict": "not_distinguishable",
+    "A_flagged": 0,
+    "A_friedman_p": 0.5371408995133777,
+    "B_verdict": "not_distinguishable",
+    "B_flagged": 0,
+    "B_friedman_p": 0.7673130332433005,
+    "AA_verdict": "not_distinguishable",
+    "AA_flagged": 0,
+    "resp_codes": [
+     "0"
+    ]
+   },
+   {
+    "stage": "n2",
+    "rep": 10,
+    "n_per_class": 100000,
+    "A_verdict": "not_distinguishable",
+    "A_flagged": 0,
+    "A_friedman_p": 0.0005073959911966418,
+    "B_verdict": "not_distinguishable",
+    "B_flagged": 0,
+    "B_friedman_p": 0.00010383776771434553,
+    "AA_verdict": "not_distinguishable",
+    "AA_flagged": 0,
+    "resp_codes": [
+     "0"
+    ]
+   }
+  ],
+  "reached_card_n_1e5": true,
+  "outcome": "not_tested",
+  "outcome_text": "the card's targets (rustls 0.23.x, Go crypto/rsa, and an A/A pair of rustls servers) were not built or run",
+  "targets_run": [],
+  "substitute_observation": {
+   "server": "cryptography 50.0.1 with bundled OpenSSL 4.0.2 (implicit rejection), loopback, one shared container",
+   "separate_from_H2": true,
+   "pairwise_result": "no class pair distinguishable (adjusted p < 0.001) on A, B or A/A in any run",
+   "friedman_below_alpha_at_card_n": true,
+   "friedman_p_at_card_n": [
+    {
+     "A": 0.0005073959911966418,
+     "B": 0.00010383776771434553
+    }
+   ],
+   "status": "unresolved: pairwise null, Friedman p < 0.001 on both servers at n = 1e5; not a finding and not a negative-control pass; needs fresh seeds and a replicate"
+  },
+  "caveat": "not the card's targets; the OpenSSL observation does not stand in for H2"
+ },
+ "h3_repair": {
+  "n1": {
+   "n_per_class": 10000,
+   "D_run_us": [
+    0,
+    1,
+    3,
+    10,
+    100,
+    1000
+   ],
+   "by_D": {
+    "0": {
+     "reps": [
+      0,
+      1,
+      2
+     ],
+     "expected_differ_flagged": 0,
+     "expected_differ_pairs": 36,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 27,
+     "replicates_with_a_flag": 0,
+     "all_replicates_flagged": false,
+     "mean_abs_median_diff_ns": 269.2083333333333,
+     "mean_signed_median_diff_ns": 6.291666666666667,
+     "mean_abs_z": 0.45083466736055483,
+     "max_abs_z_expected_differ": 1.4938280666509451,
+     "max_abs_z_expected_same": 1.4294362651692223
+    },
+    "1": {
+     "reps": [
+      0,
+      1,
+      2
+     ],
+     "expected_differ_flagged": 0,
+     "expected_differ_pairs": 36,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 27,
+     "replicates_with_a_flag": 0,
+     "all_replicates_flagged": false,
+     "mean_abs_median_diff_ns": 785.9305555555555,
+     "mean_signed_median_diff_ns": 635.0416666666666,
+     "mean_abs_z": 1.5930487679076364,
+     "max_abs_z_expected_differ": 3.580590516258009,
+     "max_abs_z_expected_same": 1.988392176539647
+    },
+    "3": {
+     "reps": [
+      0
+     ],
+     "expected_differ_flagged": 11,
+     "expected_differ_pairs": 12,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 9,
+     "replicates_with_a_flag": 1,
+     "all_replicates_flagged": true,
+     "mean_abs_median_diff_ns": 2988.0,
+     "mean_signed_median_diff_ns": 2988.0,
+     "mean_abs_z": 5.553396366659697,
+     "max_abs_z_expected_differ": 7.347832383647989,
+     "max_abs_z_expected_same": 2.2170402041312816
+    },
+    "10": {
+     "reps": [
+      0
+     ],
+     "expected_differ_flagged": 12,
+     "expected_differ_pairs": 12,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 9,
+     "replicates_with_a_flag": 1,
+     "all_replicates_flagged": true,
+     "mean_abs_median_diff_ns": 10559.416666666666,
+     "mean_signed_median_diff_ns": 10559.416666666666,
+     "mean_abs_z": 17.669697993662833,
+     "max_abs_z_expected_differ": 19.580760895194423,
+     "max_abs_z_expected_same": 1.708050184656955
+    },
+    "100": {
+     "reps": [
+      0
+     ],
+     "expected_differ_flagged": 12,
+     "expected_differ_pairs": 12,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 9,
+     "replicates_with_a_flag": 1,
+     "all_replicates_flagged": true,
+     "mean_abs_median_diff_ns": 101589.83333333333,
+     "mean_signed_median_diff_ns": 101589.83333333333,
+     "mean_abs_z": 92.06787202244898,
+     "max_abs_z_expected_differ": 92.58791631352878,
+     "max_abs_z_expected_same": 0.8837391095926893
+    },
+    "1000": {
+     "reps": [
+      0
+     ],
+     "expected_differ_flagged": 12,
+     "expected_differ_pairs": 12,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 9,
+     "replicates_with_a_flag": 1,
+     "all_replicates_flagged": true,
+     "mean_abs_median_diff_ns": 1013846.375,
+     "mean_signed_median_diff_ns": 1013846.375,
+     "mean_abs_z": 122.17058855623696,
+     "max_abs_z_expected_differ": 122.25670729920256,
+     "max_abs_z_expected_same": 0.7387415148089679
+    }
+   },
+   "d0_control_present": true,
+   "d0_control_pass": true,
+   "d0_realised_signed_shift_ns": 6.291666666666667,
+   "smallest_D_flagged_us": 3,
+   "resolution_nominal_D_us": 3,
+   "resolution_bracket": "smallest D flagged in every replicate = 3 us; largest smaller D not flagged in every replicate = 1 us",
+   "realised_shift_at_smallest_flagged_ns": 2988.0,
+   "realised_shift_minus_d0_at_smallest_flagged_ns": 2981.7083333333335
+  },
+  "n2": {
+   "n_per_class": 100000,
+   "D_run_us": [
+    0,
+    1,
+    3,
+    10
+   ],
+   "by_D": {
+    "0": {
+     "reps": [
+      10
+     ],
+     "expected_differ_flagged": 0,
+     "expected_differ_pairs": 12,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 9,
+     "replicates_with_a_flag": 0,
+     "all_replicates_flagged": false,
+     "mean_abs_median_diff_ns": 130.75,
+     "mean_signed_median_diff_ns": -106.5,
+     "mean_abs_z": 0.7329319384319392,
+     "max_abs_z_expected_differ": 1.5085768055475948,
+     "max_abs_z_expected_same": 1.1820529024919468
+    },
+    "1": {
+     "reps": [
+      10
+     ],
+     "expected_differ_flagged": 12,
+     "expected_differ_pairs": 12,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 9,
+     "replicates_with_a_flag": 1,
+     "all_replicates_flagged": true,
+     "mean_abs_median_diff_ns": 710.1666666666666,
+     "mean_signed_median_diff_ns": 710.1666666666666,
+     "mean_abs_z": 6.5922770427518715,
+     "max_abs_z_expected_differ": 7.4126033903529525,
+     "max_abs_z_expected_same": 1.031163320243531
+    },
+    "3": {
+     "reps": [
+      10
+     ],
+     "expected_differ_flagged": 12,
+     "expected_differ_pairs": 12,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 9,
+     "replicates_with_a_flag": 1,
+     "all_replicates_flagged": true,
+     "mean_abs_median_diff_ns": 3049.4166666666665,
+     "mean_signed_median_diff_ns": 3049.4166666666665,
+     "mean_abs_z": 22.24294281571596,
+     "max_abs_z_expected_differ": 23.11826140661923,
+     "max_abs_z_expected_same": 1.746371307903517
+    },
+    "10": {
+     "reps": [
+      10
+     ],
+     "expected_differ_flagged": 12,
+     "expected_differ_pairs": 12,
+     "expected_same_flagged": 0,
+     "expected_same_pairs": 9,
+     "replicates_with_a_flag": 1,
+     "all_replicates_flagged": true,
+     "mean_abs_median_diff_ns": 10098.916666666666,
+     "mean_signed_median_diff_ns": 10098.916666666666,
+     "mean_abs_z": 79.43315441867124,
+     "max_abs_z_expected_differ": 80.72916337122994,
+     "max_abs_z_expected_same": 1.6458888265093423
+    }
+   },
+   "d0_control_present": true,
+   "d0_control_pass": true,
+   "d0_realised_signed_shift_ns": -106.5,
+   "smallest_D_flagged_us": 1,
+   "resolution_nominal_D_us": 1,
+   "resolution_bracket": "smallest D flagged in every replicate = 1 us; largest smaller D not flagged in every replicate = none run (D = 0 is the control) us",
+   "realised_shift_at_smallest_flagged_ns": 710.1666666666666,
+   "realised_shift_minus_d0_at_smallest_flagged_ns": 816.6666666666666
+  }
+ },
+ "aa": {
+  "n_pairs": 28,
+  "flagged_after_bonferroni": 0,
+  "raw_p_lt_0.05": 1,
+  "raw_p_lt_0.001": 0,
+  "expected_under_null": {
+   "raw_p_lt_0.05": 1.4000000000000001,
+   "raw_p_lt_0.001": 0.028,
+   "flagged_after_bonferroni": 0.004
+  },
+  "max_abs_median_diff_ns": 1418.5
+ }
+}

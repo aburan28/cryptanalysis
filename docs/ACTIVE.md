@@ -1,6 +1,9 @@
 # Active research tasks
 
 ## Active items
+- [ ] Implement Cartier–Manin instance filter with corrected p-rank and L-polynomial mod p semantics; finite-field controls only (Codex, started 2026-11-29, branch codex/cartier-manin-instance-filter-20261129; tracking PR pending). [pcc:unverified]
+- [x] Test P-192 horizontal residual completion as a structured factor-base closure source; measured 936 closed rank against 12,268 expanded columns (Codex, completed 2026-11-29, tracking PR #2108, result PR #2109; artifact run 46229160860). [pcc:unverified]
+- [x] Store and verify F103 quartic factor-base GitHub artifacts (Codex, completed 2026-11-29, source/workflow PR #2101, receipt PR #2102; B=12 closed rank 11, B=20 closed rank 19 and toy target log 20). [pcc:unverified]
 
 - [x] Test factor-base embedding and exact large-prime recombination for the P-192 bielliptic cover (Codex, completed 2026-11-29, PR #2094; residual rank 3,664, zero closed rows, no P-192 solve). [pcc:unverified]
 - [ ] COPRSA first panel (LEAD-3): iterated-compression LLL `lll_compress` in `suite/src/cryptanalysis/lattice.rs` and Howgrave-Graham partial-p in `factoring/rsa_attacks.rs`; local development check on RSA-155 public factors (m = 3..5, k = 272 → 248 bits, 8 seeds; negative control below the bound); `fplll` reference arm only if installable (Claude Code workflow, started 2026-11-29, branch claude/rsa-cryptanalysis-breakthroughs-snocmm, PR #2090). Local check, not a benchmark record. [pcc:unverified]
@@ -25,6 +28,7 @@
 - [x] WP9 follow-up: scope the SHA-256 "cannot pass 20" argument to delta = ±2^j and state-equal paths; encoder-gate doc (Claude Code, 2026-11-29, branch claude/sym-r2-wp9-docs) [pcc:unverified]
 - [x] WP7 division property: modular addition (ARX), three-subset DP, SIMON32 13-vs-14 root cause (Claude Code, started 2026-11-28, branch claude/sym-r2-wp7, workspace plan §8 / PR #217) [pcc:unverified]
 - [x] WP7 follow-up: panel deadline reported as budget_exhausted with note, 3SDP memory cap maps to Unknown (Claude Code, 2026-11-29, branch claude/sym-r2-wp7-fixes) [pcc:unverified]
+- [ ] R3a: SKINNY-64/GIFT-64 min-active per round from two engines (word B&B vs bit SAT); NESSIE-correct Serpent and standard serpent128 IR description (Claude Code, started 2026-11-29, branch claude/sym-r3a, workspace plan §9) [pcc:unverified]
 
 - [ ] Add bounded direct target descent to the genus-4/5 trigonal plane chart (Codex, started 2026-11-28, branch codex/trigonal-quadratic-line-descent-20261128, draft PR #2035; prior chart and plane-line rows merged in cryptanalysis #2024/#2026, tracking PR #2032 merged; direct target-support row and genus-four scalar-2 DLP replay passed, degree-two chart target support merged; quadratic-to-degree-one plane-line descent passed in genus four and five; quadratic exceptional-fiber correction and infinity pole-family checks passed; general descent and full local transfer open).
 - [ ] Confirm a paired Metal x-coordinate screen sharing one inverse across target-minus/plus pair probes on fresh public M31 seeds (Codex, 2026-11-27, branch codex/m31-metal-paired-screen-20261127; mode2/mode3 panel missed its 1.20× wall/CPU gates, while the direct setup-charged mode0/mode3 panel passed locally at 1.361× wall and 1.455× CPU with complete certificate parity; matched archived rho remained 8.598× faster by wall; independent standing and fresh-seed confirmation open). [pcc:unverified]
