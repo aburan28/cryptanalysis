@@ -66,18 +66,29 @@
 //!    beyond the start-5 register values) was `Unknown` at `n = 14` and
 //!    `n = 21` after 500k conflicts.
 //! 4. **Why 21 is out of reach for one local collision.** A local collision
-//!    at start `s` has `Delta W_s = delta` and `Delta W_{s+8} = -delta` (seen
-//!    in every pair found). At `s = 5` the schedule word `W_20` differs by
+//!    at start `s` has `Delta W_s = delta` and `Delta W_{s+8} = -delta`. The
+//!    second is forced, not just observed: before step `s + 8` only
+//!    `h = e_{s+5}` carries a difference (`delta`), so `Delta e_{s+9} = 0`
+//!    needs `Delta T1 = 0`, i.e. `Delta W_{s+8} = -delta`. `W_18` (and the
+//!    `W_16` it depends on) involves no word of the support, so at `s = 5`
+//!    the schedule word `W_20` differs by
 //!    `-delta + (sigma0(W_5 + delta) - sigma0(W_5))`, so a 21-step collision
 //!    needs a 32-bit `x = W_5` with `sigma0(x + delta) - sigma0(x) = delta`.
 //!    [`sigma0_diff_solutions`] enumerates all `2^32` values of `x`: for
 //!    every `delta = +-2^j`, `j = 0..31` (64 values, a one-off C scan with
 //!    the same function; `delta = +1` is asserted in the tests) there is no
-//!    solution. So no choice of message words, by message modification or by
-//!    SAT, extends a single local collision of this shape beyond 20 steps;
-//!    the same equation appears at `W_19` for start 4. This is a statement
-//!    about the family (one local collision, `Delta W_{s+8} = -delta`), not
-//!    about the existence of longer pairs. The independent structured
+//!    solution. So, for `delta = +-2^j`, no choice of message words, by
+//!    message modification or by SAT, extends a single local collision of
+//!    this shape beyond 20 steps; the same equation appears at `W_19` for
+//!    start 4. For general (dense) `delta` the equation does have solutions
+//!    (for example `x = 0xdeadbeef`, `delta = 0xc9634ea2`, and `x = 0`,
+//!    `delta = 0x27f42515` from a fixed point of `sigma0`), so dense-`delta`
+//!    local collisions are not ruled out, only impractical. The argument also
+//!    covers only paths whose state is fully equal after step `s + 9`; a path
+//!    that collides at 21 steps without colliding at 20 (`Delta e_17` absorbing
+//!    `Delta W_20`) lies outside it. This is a statement about the family
+//!    (one local collision, `delta = +-2^j`, state equal from step `s + 9`),
+//!    not about the existence of longer pairs. The independent structured
 //!    search in [`structured_sfs`](super::structured_sfs) targets longer
 //!    shapes (expanded words carrying a difference); it does not reach 20
 //!    steps on its lc9 control within its recorded budget, while the pinned
@@ -539,7 +550,10 @@ pub fn sfs_by_sat_path(n: usize, opts: &PathSatOptions) -> SatReport {
 /// function returns `delta` (`target = delta`); for `s = 4` the same
 /// equation arises at `W_19`. Zero solutions means that no value of the
 /// message word, however it is chosen (message modification or SAT), makes
-/// the schedule difference vanish.
+/// the schedule difference vanish. The exhaustive scan finds zero solutions
+/// for every `delta = +-2^j` (`j = 0..31`), but not for general `delta`:
+/// `x = 0xdeadbeef`, `delta = 0xc9634ea2` is a solution, so the conclusion is
+/// limited to single-bit-power differences.
 pub fn sigma0_diff_solutions(delta: u32, target: u32) -> u64 {
     use rayon::prelude::*;
     let s0 = |x: u32| x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3);
@@ -969,7 +983,6 @@ mod tests {
             // differences only in the declared support
             for wd in 0..16 {
                 let same = c.m1[4 * wd..4 * wd + 4] == c.m2[4 * wd..4 * wd + 4];
-                assert_eq!(same, !opts.support.contains(&wd) || same, "word {wd}");
                 if !opts.support.contains(&wd) {
                     assert!(same, "word {wd} must be shared");
                 }
