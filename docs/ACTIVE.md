@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Test a horizontal-fiber-complete P-192 quartic factor base and cross-fiber secant closure at fixed size (Codex, started 2026-11-29, branch codex/p192-horizontal-fiber-base-20261129, draft PR #2130, result PR #2132). [pcc:unverified]
+- [x] Test a horizontal-fiber-complete P-192 quartic factor base and cross-fiber secant closure at fixed size (Codex, completed 2026-11-29, tracking PR #2130, result PR #2132; closed rank 1,648 on 4,944 columns; artifact run 46239939557). [pcc:unverified]
 - [x] Cost-gate coordinate-selected P-192 factor bases for structured chord closure (Codex, completed 2026-11-29, PR #2126; exact subgroup-closure constraint and conditional uniform-sum yield 9.64e-48 for the 4,946-point base). [pcc:unverified]
 - [x] Test P-192 antipodal horizontal-fiber secants for recursive residual reuse and closed-rank growth (Codex, completed 2026-11-29, tracking PR #2120, result PR #2122; fixed closed rank 0, expanded closed rank 936; artifact run 46236331746). [pcc:unverified]
 - [ ] Implement Control::Det for the frozen workspace KT-002 presentation panel (Codex, started 2026-11-29, branch codex/kt002-det-presentation-20261129; draft PR pending). [pcc:unverified]
