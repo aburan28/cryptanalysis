@@ -403,8 +403,103 @@ fn try_lll_reduce_small_i128(basis: &mut [Vec<BigInt>], delta: f64) -> Option<()
     Some(())
 }
 
+/// Exact integral Gram-Schmidt data (Cohen, *A Course in Computational
+/// Algebraic Number Theory*, Alg. 2.6.7): `d[i]` is the Gram determinant of
+/// the first `i` rows (`d[0] = 1`), `lambda[i][j] = d[j+1] * mu_{i,j}`.
+struct IntGs {
+    d: Vec<BigInt>,
+    lambda: Vec<Vec<BigInt>>,
+}
+
+/// Exact integral Gram-Schmidt; `None` if the rows are linearly dependent.
+fn int_gs(basis: &[Vec<BigInt>]) -> Option<IntGs> {
+    let n = basis.len();
+    let mut d = vec![BigInt::one(); n + 1];
+    let mut lambda = vec![vec![BigInt::zero(); n]; n];
+    for i in 0..n {
+        for j in 0..=i {
+            let mut u: BigInt = basis[i].iter().zip(&basis[j]).map(|(a, b)| a * b).sum();
+            for k in 0..j {
+                let num = &d[k + 1] * &u - &lambda[i][k] * &lambda[j][k];
+                u = num / &d[k];
+            }
+            if j < i {
+                lambda[i][j] = u;
+            } else {
+                if !u.is_positive() {
+                    return None;
+                }
+                d[i + 1] = u;
+            }
+        }
+    }
+    Some(IntGs { d, lambda })
+}
+
+/// Exact test (integer Gram determinants, no floating point) that the rows
+/// of `basis` are linearly independent, size-reduced (`|mu| <= 1/2`) and
+/// Lovasz-reduced for `delta` (read as `floor(delta * 2^53) / 2^53`).
+/// Same test as the suite's `lattice::is_lll_reduced`.
+pub fn is_lll_reduced(basis: &[Vec<BigInt>], delta: f64) -> bool {
+    if !(0.25 < delta && delta < 1.0) {
+        return false;
+    }
+    let num = BigInt::from((delta * (1u64 << 53) as f64) as u64);
+    let den = BigInt::from(1u64 << 53);
+    let Some(gs) = int_gs(basis) else {
+        return false;
+    };
+    let n = basis.len();
+    for i in 1..n {
+        for j in 0..i {
+            let twice: BigInt = &gs.lambda[i][j] * 2;
+            if twice.abs() > gs.d[j + 1] {
+                return false;
+            }
+        }
+    }
+    for k in 1..n {
+        let lhs =
+            &den * (&gs.d[k + 1] * &gs.d[k - 1] + &gs.lambda[k][k - 1] * &gs.lambda[k][k - 1]);
+        let rhs = &num * &gs.d[k] * &gs.d[k];
+        if lhs < rhs {
+            return false;
+        }
+    }
+    true
+}
+
+/// Exit check of [`lll_reduce_hp`]: the exact [`is_lll_reduced`] test as an
+/// `Err`. All-zero rows are skipped (a zero row proves the input rows were
+/// a dependent generating set, since the row operations are exact integer
+/// swaps and additions); the non-zero rows must be independent and reduced.
+fn certify_reduced(basis: &[Vec<BigInt>], delta: f64) -> Result<(), &'static str> {
+    let is_zero = |r: &Vec<BigInt>| r.iter().all(|x| x.is_zero());
+    let ok = if basis.iter().any(is_zero) {
+        let nonzero: Vec<Vec<BigInt>> = basis.iter().filter(|r| !is_zero(r)).cloned().collect();
+        is_lll_reduced(&nonzero, delta)
+    } else {
+        is_lll_reduced(basis, delta)
+    };
+    if ok {
+        Ok(())
+    } else {
+        Err("basis not LLL-reduced at this precision")
+    }
+}
+
 /// Adaptive high-precision fixed-point LLL reduction (`0.25 < delta < 1.0`, up to `2048`-bit precision).
+///
+/// Returns `Ok` only when an exact integer check ([`is_lll_reduced`]) shows
+/// the final basis size-reduced and Lovasz-reduced for `delta`; otherwise
+/// `Err("basis not LLL-reduced at this precision")` and the basis is left as
+/// computed (a unimodular image of the input, not reduced).
 pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'static str> {
+    lll_reduce_hp_unchecked(basis, delta)?;
+    certify_reduced(basis, delta)
+}
+
+fn lll_reduce_hp_unchecked(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'static str> {
     if !(0.25 < delta && delta < 1.0) {
         return Err("delta must be in (1/4, 1)");
     }
@@ -762,4 +857,102 @@ pub fn subspace_congruence_sublattice(
         sublattice.push(vec);
     }
     Ok((sublattice, has_nonzero_mod_p))
+}
+
+#[cfg(test)]
+mod postcondition_tests {
+    use super::*;
+
+    /// Deterministic `bits`-bit pseudo-random integer (splitmix64 words).
+    fn rand_bits(state: &mut u64, bits: usize) -> BigInt {
+        let mut acc = BigInt::zero();
+        let mut have = 0usize;
+        while have < bits {
+            *state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+            let mut z = *state;
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            z ^= z >> 31;
+            acc = (acc << 64) + BigInt::from(z);
+            have += 64;
+        }
+        acc >> (have - bits)
+    }
+
+    /// q-ary lattice: first row `(q, 0, ..)`, row i `(a_i, 0, .., 1, .., 0)`.
+    #[allow(clippy::needless_range_loop)]
+    fn qary(seed: u64, n: usize, bits: usize) -> Vec<Vec<BigInt>> {
+        let mut st = seed;
+        let q = rand_bits(&mut st, bits) | BigInt::one();
+        let mut rows = vec![vec![BigInt::zero(); n]; n];
+        rows[0][0] = q.clone();
+        for i in 1..n {
+            rows[i][0] = rand_bits(&mut st, bits) % &q;
+            rows[i][i] = BigInt::one();
+        }
+        rows
+    }
+
+    #[test]
+    fn exact_check_accepts_reduced_and_rejects_unreduced() {
+        let id = vec![
+            vec![BigInt::from(1), BigInt::zero()],
+            vec![BigInt::zero(), BigInt::from(1)],
+        ];
+        assert!(is_lll_reduced(&id, 0.99));
+        let bad = vec![
+            vec![BigInt::from(10), BigInt::zero()],
+            vec![BigInt::from(1), BigInt::from(1)],
+        ];
+        assert!(!is_lll_reduced(&bad, 0.99));
+        let dep = vec![
+            vec![BigInt::from(1), BigInt::from(2)],
+            vec![BigInt::from(2), BigInt::from(4)],
+        ];
+        assert!(!is_lll_reduced(&dep, 0.99));
+    }
+
+    #[test]
+    fn small_entries_stay_ok_and_exactly_reduced() {
+        for seed in 0..4u64 {
+            let mut b = qary(seed, 6, 64);
+            lll_reduce_hp(&mut b, 0.99).unwrap();
+            assert!(is_lll_reduced(&b, 0.99));
+        }
+        let mut b = qary(9, 6, 300);
+        lll_reduce_hp(&mut b, 0.99).unwrap();
+        assert!(is_lll_reduced(&b, 0.99));
+    }
+
+    /// Every `Ok` is exactly reduced, and some large-entry inputs are `Err`
+    /// (before the postcondition they were `Ok` with an unreduced basis).
+    #[test]
+    fn large_entries_never_return_ok_on_an_unreduced_basis() {
+        let mut errs = 0;
+        for (seed, bits) in [(1u64, 3000usize), (2, 4000)] {
+            let input = qary(seed, 7, bits);
+            let mut b = input.clone();
+            match lll_reduce_hp(&mut b, 0.99) {
+                Ok(()) => assert!(is_lll_reduced(&b, 0.99), "Ok but unreduced (seed {seed})"),
+                Err(e) => {
+                    assert_eq!(e, "basis not LLL-reduced at this precision");
+                    assert!(!is_lll_reduced(&b, 0.99));
+                    errs += 1;
+                }
+            }
+        }
+        assert!(errs >= 1, "expected the defect to be reachable");
+    }
+
+    #[test]
+    fn dependent_generating_set_is_ok() {
+        let mut b = vec![
+            vec![BigInt::from(3), BigInt::from(1)],
+            vec![BigInt::from(1), BigInt::from(2)],
+            vec![BigInt::from(4), BigInt::from(3)],
+        ];
+        // 3 rows in Z^2: n > dim is allowed here; the dependent row cancels.
+        let r = lll_reduce_hp(&mut b, 0.99);
+        assert!(r.is_ok(), "{r:?}");
+    }
 }
