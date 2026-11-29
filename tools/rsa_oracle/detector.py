@@ -84,7 +84,9 @@ def _nonzero(rng: random.Random, n: int) -> bytes:
     return bytes(rng.randrange(1, 256) for _ in range(n))
 
 
-def build_block(rng: random.Random, cls: str, n_top_byte: int) -> bytes:
+def build_block(rng: random.Random, cls: str, n_top_byte: int, uniform_length: bool = False) -> bytes:
+    """uniform_length (item 8): every CONFORMANT class (valid, other_len, empty_msg) carries an L_MSG = 32-byte
+    message; the non-conformant classes are unchanged.  Default False reproduces the earlier classes byte for byte."""
     if cls == "valid":
         return b"\x00\x02" + _nonzero(rng, K - 3 - L_MSG) + b"\x00" + rng.randbytes(L_MSG)
     if cls == "bad_header":
@@ -98,8 +100,11 @@ def build_block(rng: random.Random, cls: str, n_top_byte: int) -> bytes:
     if cls == "short_pad":
         return b"\x00\x02" + _nonzero(rng, 7) + b"\x00" + rng.randbytes(K - 10)
     if cls == "other_len":
-        return b"\x00\x02" + _nonzero(rng, K - 3 - L_OTHER) + b"\x00" + rng.randbytes(L_OTHER)
+        l_other = L_MSG if uniform_length else L_OTHER
+        return b"\x00\x02" + _nonzero(rng, K - 3 - l_other) + b"\x00" + rng.randbytes(l_other)
     if cls == "empty_msg":
+        if uniform_length:
+            return b"\x00\x02" + _nonzero(rng, K - 3 - L_MSG) + b"\x00" + rng.randbytes(L_MSG)
         return b"\x00\x02" + _nonzero(rng, K - 3) + b"\x00"
     raise ValueError(cls)
 
@@ -136,6 +141,15 @@ class Conn:
         hdr = self._read(2)
         return int.from_bytes(self._read(int.from_bytes(hdr, "big")), "big")
 
+    def handler_log(self):
+        """op 'T': (handler_ns list, spin_ns list) recorded by a server started with --handler-timing."""
+        import struct
+        self.sock.sendall(b"T")
+        cnt = int.from_bytes(self._read(4), "little")
+        body = self._read(8 * cnt)
+        vals = struct.unpack(f"<{2 * cnt}I", body)
+        return list(vals[0::2]), list(vals[1::2])
+
     def _read(self, n: int) -> bytes:
         out = b""
         while len(out) < n:
@@ -169,7 +183,9 @@ class Conn:
 # collection
 # --------------------------------------------------------------------------
 def collect(servers: dict, n: int, manifest: dict, arm: str, class_group: str, rep: int,
-            classes=CLASSES, warmup_rounds: int = 300, chunk: int = 500, progress=None) -> dict:
+            classes=CLASSES, warmup_rounds: int = 300, chunk: int = 500, progress=None,
+            class_stream_fmt: str = "rsaorc/{class_group}/{c}/{rep}", order_stream: str = None,
+            server_timing: bool = False, uniform_length: bool = False) -> dict:
     """Run n rounds (n samples per cell).  `servers` maps name -> (host, port).
 
     The ciphertext for a class in a round is generated once from the stream
@@ -183,13 +199,14 @@ def collect(servers: dict, n: int, manifest: dict, arm: str, class_group: str, r
     if any(m != n_mod for m in mods.values()):
         raise SystemExit("servers in one arm must share the key (paired inputs)")
     top = n_mod >> (8 * (K - 1))
-    cls_rng = {c: random.Random(seed_for(manifest, f"rsaorc/{class_group}/{c}/{rep}")) for c in classes}
-    ord_rng = random.Random(seed_for(manifest, f"rsaorc/{arm}/order/{rep}"))
+    cls_rng = {c: random.Random(seed_for(manifest, class_stream_fmt.format(class_group=class_group, c=c, rep=rep)))
+               for c in classes}
+    ord_rng = random.Random(seed_for(manifest, order_stream or f"rsaorc/{arm}/order/{rep}"))
     cells = [(s, c) for s in servers for c in classes]
     cell_idx = {cell: i for i, cell in enumerate(cells)}
 
     def gen_round():
-        return {c: encrypt_block(build_block(cls_rng[c], c, top), n_mod) for c in classes}
+        return {c: encrypt_block(build_block(cls_rng[c], c, top, uniform_length), n_mod) for c in classes}
 
     times = [[0] * len(cells) for _ in range(n)]   # times[round][cell]
     resp = [[0] * len(cells) for _ in range(n)]
@@ -224,17 +241,58 @@ def collect(servers: dict, n: int, manifest: dict, arm: str, class_group: str, r
                 progress(r - warmup_rounds if r > warmup_rounds else 0, n)
     finally:
         gc.enable()
-        for c in conns.values():
-            try:
-                c.sock.close()
-            except OSError:
-                pass
-    return {
+        if not server_timing:  # with server_timing the sockets stay open until the handler logs are fetched
+            for c in conns.values():
+                try:
+                    c.sock.close()
+                except OSError:
+                    pass
+    out = {
         "arm": arm, "rep": rep, "n": n, "warmup_rounds": warmup_rounds, "cells": [list(c) for c in cells],
         "times_ns": times, "resp": resp, "orders": orders, "failures": failures,
         "client_cpu_s": time.process_time() - cpu0, "wall_s": time.perf_counter() - wall0,
         "n_sha256": hashlib.sha256(n_mod.to_bytes(K, "big")).hexdigest(),
     }
+    if server_timing:
+        out.update(_attach_server_timing(out, conns, warmup_rounds))
+    for c in conns.values():
+        try:
+            c.sock.close()
+        except OSError:
+            pass
+    return out
+
+
+def _attach_server_timing(raw: dict, conns: dict, warmup_rounds: int) -> dict:
+    """Fetch each server's handler log (op 'T') and align it with the recorded rounds.
+
+    The server logs requests in arrival order, which is the client's send order (one connection per
+    server, one request at a time), warm-up rounds first.  Entry j of a server's log after the warm-up
+    belongs to the j-th query the client made to that server in the recorded rounds; the client's own
+    `orders` say which cell that was.  Alignment is checked by count and is refused (all -1) when any
+    query failed or a count differs."""
+    cells = raw["cells"]
+    n = raw["n"]
+    handler = [[-1] * len(cells) for _ in range(n)]
+    spin = [[-1] * len(cells) for _ in range(n)]
+    status = {}
+    for srv, conn in conns.items():
+        h, sp = conn.handler_log()
+        per_round = sum(1 for c in cells if c[0] == srv)
+        expect = (warmup_rounds + n) * per_round
+        if raw["failures"] or len(h) != expect:
+            status[srv] = f"NOT ALIGNED: log {len(h)} entries, expected {expect}, client failures {raw['failures']}"
+            continue
+        j = warmup_rounds * per_round
+        for r in range(n):
+            for ci in raw["orders"][r]:
+                if cells[ci][0] != srv:
+                    continue
+                handler[r][ci] = h[j]
+                spin[r][ci] = sp[j]
+                j += 1
+        status[srv] = f"aligned: {len(h)} entries"
+    return {"srv_handler_ns": handler, "srv_spin_ns": spin, "srv_timing_status": status}
 
 
 # --------------------------------------------------------------------------
@@ -264,7 +322,57 @@ def _friedman_for(raw, server, classes):
     return r
 
 
-def analyze(raw: dict, expected_pairs=None) -> dict:
+PRIMARY_DELAYED = ("bad_header", "zero_early", "no_zero", "short_pad")  # bad-padding classes (planted mode)
+
+
+def pooled_test(raw: dict, server: str, delayed=PRIMARY_DELAYED) -> dict:
+    """PRIMARY test (item 7): one two-sided Mann-Whitney U of all samples of the `delayed` classes against all
+    samples of the other classes of one server, tested at alpha = ALPHA with no multiplicity correction (it is the
+    only primary test).  theta = P(delayed > not delayed) + 0.5 P(tie).  Samples within a round are not independent
+    across classes; the test treats them as independent, as preregistered."""
+    classes = []
+    for s_, c in raw["cells"]:
+        if s_ == server and c not in classes:
+            classes.append(c)
+    xs, ys = [], []
+    for c in classes:
+        col = _col(raw, raw["cells"].index([server, c]))
+        (xs if c in delayed else ys).extend(col)
+    r = st.mann_whitney(xs, ys)
+    return {"delayed_classes": [c for c in classes if c in delayed],
+            "not_delayed_classes": [c for c in classes if c not in delayed],
+            "n_delayed": r["n1"], "n_not": r["n2"], "z": r["z"], "theta": r["theta"], "p": r["p"],
+            "log10_p": r["log10_p"], "median_diff_ns": r["median_diff_ns"], "alpha": ALPHA,
+            "flagged": r["p"] < ALPHA}
+
+
+def server_timing_summary(raw: dict, server: str, delayed=PRIMARY_DELAYED) -> dict:
+    """Server-side handler and spin times (ns) pooled over delayed vs not-delayed classes, per class, and the
+    server-side realised shift = median(handler | delayed) - median(handler | not delayed)."""
+    if "srv_handler_ns" not in raw:
+        return None
+    cells = raw["cells"]
+    acc = {"handler": {True: [], False: []}, "spin": {True: [], False: []}}
+    per_class = {}
+    for i, (s_, c) in enumerate(cells):
+        if s_ != server:
+            continue
+        h = [row[i] for row in raw["srv_handler_ns"] if row[i] >= 0]
+        sp = [row[i] for row in raw["srv_spin_ns"] if row[i] >= 0]
+        acc["handler"][c in delayed].extend(h)
+        acc["spin"][c in delayed].extend(sp)
+        per_class[c] = {"n": len(h), "handler_median_ns": st.median(h) if h else None,
+                        "spin_median_ns": st.median(sp) if sp else None}
+    out = {"per_class": per_class}
+    for kind in ("handler", "spin"):
+        d, nd = acc[kind][True], acc[kind][False]
+        if d and nd:
+            out[kind] = {"delayed_median_ns": st.median(d), "not_delayed_median_ns": st.median(nd),
+                         "shift_ns": st.median(d) - st.median(nd), "n_delayed": len(d), "n_not": len(nd)}
+    return out
+
+
+def analyze(raw: dict, expected_pairs=None, primary: bool = False) -> dict:
     """expected_pairs: optional callable (cls_a, cls_b) -> bool giving the
     preregistered expectation that the pair differs (planted arms only)."""
     servers = []
@@ -312,6 +420,11 @@ def analyze(raw: dict, expected_pairs=None) -> dict:
             r = st.mann_whitney(x, y)
             drift.append({"cell": f"{s}/{c}", "median_diff_ns": r["median_diff_ns"], "p": r["p"], "log10_p": r["log10_p"]})
         out["servers"][s]["drift_first_vs_second_half"] = drift
+        if primary:
+            out["servers"][s]["pooled"] = pooled_test(raw, s)
+            tsum = server_timing_summary(raw, s)
+            if tsum:
+                out["servers"][s]["server_timing"] = tsum
         if expected_pairs:
             exp_true = [p for p in pairs if p["expected_flag"]]
             exp_false = [p for p in pairs if not p["expected_flag"]]
@@ -352,6 +465,12 @@ if __name__ == "__main__":
     ap.add_argument("--rep", type=int, default=0)
     ap.add_argument("--cpu", type=int, default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--primary", action="store_true",
+                    help="add the pooled delayed-vs-not Mann-Whitney (item 7 primary test) to the analysis; "
+                         "meaningful only against a planted-mode server")
+    ap.add_argument("--uniform-length", action="store_true",
+                    help="item 8: every conformant class (valid, other_len, empty_msg) carries a 32-byte message; "
+                         "non-conformant classes unchanged")
     a = ap.parse_args()
     if a.cpu is not None:
         os.sched_setaffinity(0, {a.cpu})
@@ -361,8 +480,8 @@ if __name__ == "__main__":
         name, hp = item.split("=")
         h, p = hp.rsplit(":", 1)
         srv[name] = (h, int(p))
-    raw = collect(srv, a.n, man, a.arm, a.class_group or a.arm, a.rep)
-    res = analyze(raw)
+    raw = collect(srv, a.n, man, a.arm, a.class_group or a.arm, a.rep, uniform_length=a.uniform_length)
+    res = analyze(raw, primary=a.primary)
     txt = json.dumps(res, indent=1)
     if a.out:
         open(a.out, "w").write(txt)

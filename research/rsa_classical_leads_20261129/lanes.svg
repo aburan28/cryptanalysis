@@ -3,7 +3,7 @@
   <text x="450" y="30" text-anchor="middle" font-size="17" font-weight="bold">RSA classical leads 2–4 — preregistered 2026-11-29; first local tests run [pcc:unverified]</text>
 
   <!-- Lane 3 -->
-  <rect x="30" y="60" width="270" height="300" rx="8" fill="#eef5ff" stroke="#3b6fb6" stroke-width="2"/>
+  <rect x="30" y="60" width="270" height="312" rx="8" fill="#eef5ff" stroke="#3b6fb6" stroke-width="2"/>
   <text x="165" y="85" text-anchor="middle" font-weight="bold">① COPRSA — Coppersmith at scale</text>
   <text x="45" y="110">gap: lattice.rs ≤30 dim, ≤256-bit entries</text>
   <text x="45" y="128">rsa_attacks.rs: no small-root attack</text>
@@ -16,10 +16,11 @@
   <text x="45" y="285" fill="#1a5e20">controls: k below bound (neg), HP-LLL</text>
   <text x="45" y="303" fill="#1a5e20">at 512-bit (pos), fplll×2 (A/A)</text>
   <text x="45" y="340" font-weight="bold">success: bench.record, p·q = N replay</text>
-  <text x="45" y="354" font-size="11" fill="#8a1c1c">status: H1 mixed, H2 no, H3 no; PASS+notes</text>
+  <text x="45" y="354" font-size="11" fill="#8a1c1c">status: dim 41 done, compress 1281x fplll;</text>
+  <text x="45" y="366" font-size="11" fill="#8a1c1c">item 3 FAIL, 4 PASS+notes, 5 FAIL</text>
 
   <!-- Lane 4 -->
-  <rect x="315" y="60" width="270" height="300" rx="8" fill="#f3fff0" stroke="#4a8f3a" stroke-width="2"/>
+  <rect x="315" y="60" width="270" height="312" rx="8" fill="#f3fff0" stroke="#4a8f3a" stroke-width="2"/>
   <text x="450" y="85" text-anchor="middle" font-weight="bold">② RSAORC — oracle harness</text>
   <text x="330" y="110">prior: 2026-11-21 audit found JWE oracles</text>
   <text x="330" y="128">by hand (josekit N-2, python-jose N-3)</text>
@@ -32,10 +33,11 @@
   <text x="330" y="285" fill="#1a5e20">scope: lab servers, test keys only;</text>
   <text x="330" y="303" fill="#1a5e20">findings disclosed before written</text>
   <text x="330" y="340" font-weight="bold">success: Δ, A/A false-positive rate</text>
-  <text x="330" y="354" font-size="11" fill="#8a1c1c">status: H1 n/t, H2 n/t, H3 yes; verifier FAIL</text>
+  <text x="330" y="354" font-size="11" fill="#8a1c1c">status: H1, H2 n/t; 1 us not flagged at 1e4;</text>
+  <text x="330" y="366" font-size="11" fill="#8a1c1c">items 6, 7, 8 PASS+notes; item 8 OPEN</text>
 
   <!-- Lane 2 -->
-  <rect x="600" y="60" width="270" height="300" rx="8" fill="#fff4ee" stroke="#b65a2a" stroke-width="2"/>
+  <rect x="600" y="60" width="270" height="312" rx="8" fill="#fff4ee" stroke="#b65a2a" stroke-width="2"/>
   <text x="735" y="85" text-anchor="middle" font-weight="bold">③ FACTEXP — exponent-claim screen</text>
   <text x="615" y="110">standing red-team screen; control arm run</text>
   <text x="615" y="128">until a sub-L(1/3) claim appears</text>
@@ -48,7 +50,8 @@
   <text x="615" y="285" fill="#1a5e20">budget cap 1 CPU-day; RSA-100…129</text>
   <text x="615" y="303" fill="#1a5e20">+ seeded 60–120-bit semiprimes</text>
   <text x="615" y="340" font-weight="bold">pass ⇒ red-team-breakthrough</text>
-  <text x="615" y="354" font-size="11" fill="#8a1c1c">status: control arm only, no claim; PASS+notes</text>
+  <text x="615" y="354" font-size="11" fill="#8a1c1c">status: control slope in window 150-210 bit;</text>
+  <text x="615" y="366" font-size="11" fill="#8a1c1c">no claim; item 9 PASS+notes; RSA-100 not run</text>
 
   <text x="450" y="385" text-anchor="middle" fill="#555">Quantum lane (Regev / RV / CFS / Gidney) ranked first overall but out of the lab's reach; not a card.</text>
   <text x="450" y="405" text-anchor="middle" fill="#555">research-kb unreachable this session — prior art by local grep over crypto, cryptanalysis, workspace.</text>

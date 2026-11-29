@@ -1,0 +1,4 @@
+{"arm":"lll_reduce_hp","construct_wall_ms":1.025307,"dim":41,"k_known":134,"lattice_sha256":"5b9803ee766ab642cc261189ccbde6b75eeaa1ff083deaafef917a706058f519","m":20,"max_entry_bits":10235,"stage":"constructed","t":20,"theory_asymptotic_bits":127.92669215328735,"theory_finite_bits":124.4280550699948,"u":122}
+{"arm":"lll_reduce_hp","max_entry_bits_after":120603,"reduce_cpu_s":2448.199966395,"reduce_wall_s":2469.390849319,"stage":"reduced","status":"ok"}
+{"arm":"lll_reduce_hp","certify_cpu_s":393.934703591,"certify_wall_s":397.354934229,"lll_reduced_exact":false,"reduced_sha256":"b4d3364b92c0a8630072457cc46bee459844c3426416362d76ada81a4cee4c5c","stage":"certified","volume_preserved":true}
+{"arm":"lll_reduce_hp","b0_log2":5238.521013174428,"child_total_cpu_s":2893.815089653,"matches_true_p":null,"pm_over_sqrt_d_log2":5113.842237172119,"recover_cpu_s":0.00031876,"recover_wall_s":0.00031803,"stage":"recovered","success":false,"verified_pq_eq_n":false}

@@ -68,3 +68,17 @@ path made two extra `perf_counter_ns` calls and was about 1.6 us slower (indepen
 mean |z| 2.45, Friedman p = 3.1e-15). The reported "resolution <= 1 us" therefore mixed a path offset with the planted
 delay. The server now makes the same calls on both paths, the panel has a D = 0 control arm, and the resolution
 rule requires the control to pass before any nominal-D resolution is stated.
+
+## Item 7 additions (2026-11-29): load-matched paired panel
+
+- `detector.py --primary` / `analyze(..., primary=True)`: adds the pooled delayed-versus-not Mann-Whitney (`pooled_test`,
+  the item-7 primary test: 4 bad-padding classes against the 3 others, one test, alpha 0.001) and the server-side timing
+  summary to the analysis. `collect(..., server_timing=True)` fetches the server's handler log (op `T`) and aligns it with
+  the recorded rounds (refused, all -1, if any query failed or a count differs).
+- `server.py --handler-timing` (planted mode): logs `perf_counter_ns` handler time and spin time per request on both paths.
+- `run_panel.py --pairs [--seeds-only] [--blocks 4] [--n1 10000]`: 4 blocks x 3 pairs (D0vD0, D0vD1, D0vD3) x 2 runs, one
+  throwaway key, ciphertexts shared inside a pair, schedule randomised from `rsaorc/item7/schedule/<block>`; writes
+  `seeds.json` first (and refuses to run if the file on disk differs from what the code would write), records loadavg and
+  per-CPU busy fraction per run, writes `run_results.json` and RSAORC2 raw files (RSAORC1 plus per-round server handler and
+  spin ns). Default output `research/rsa_classical_leads_20261129/rsaorc/item7/`. The aggregator is
+  `research/rsa_classical_leads_20261129/rsaorc/item7/make_item7_results.py`.
