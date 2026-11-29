@@ -1041,6 +1041,10 @@ struct Target {
     solution: Option<Vec<u64>>,
     /// The planted abscissae, for the naive control.
     xs: Vec<u64>,
+    /// Planted ordinates, in the same order as `xs`.
+    ys: Vec<u64>,
+    /// Ordinate of the target point (before the canonical sign choice).
+    y_r: u64,
 }
 
 /// Plant `R = P_1 + … + P_m` over distinct base abscissae with random
@@ -1092,16 +1096,21 @@ fn plant(
         x_r,
         solution: Some(sol),
         xs: pick,
+        ys: pts.iter().map(|pt| pt.y).collect(),
+        y_r: acc.y,
     })
 }
 
 fn random_target(curve: &PrimeCurve, rng: &mut StdRng) -> Target {
-    let x_r = random_point(curve, rng).x;
+    let point = random_point(curve, rng);
+    let x_r = point.x;
     Target {
         planted: false,
         x_r,
         solution: None,
         xs: Vec::new(),
+        ys: Vec::new(),
+        y_r: point.y,
     }
 }
 
@@ -1110,6 +1119,7 @@ fn random_target(curve: &PrimeCurve, rng: &mut StdRng) -> Target {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Control {
     Tower,
+    Det,
     Ladder,
     Naive,
     Null,
@@ -1125,6 +1135,7 @@ impl Control {
     fn name(self) -> &'static str {
         match self {
             Control::Tower => "tower",
+            Control::Det => "det",
             Control::Ladder => "ladder",
             Control::Naive => "naive",
             Control::Null => "null",
@@ -1173,6 +1184,108 @@ fn random_quadric(n: usize, at: &[u64], p: u64, rng: &mut StdRng) -> Pol {
     f.sub(&Pol::constant(n, c, p), p)
 }
 
+/// Monomials in pole order in L(n_points * O): 1, x, y, x², xy, ...
+fn riemann_roch_basis(n_points: usize) -> Vec<(u32, u32)> {
+    assert!(n_points >= 2);
+    let mut basis = vec![(0, 0)];
+    for pole in 2..=n_points {
+        if pole.is_multiple_of(2) {
+            basis.push(((pole / 2) as u32, 0));
+        } else {
+            basis.push((((pole - 3) / 2) as u32, 1));
+        }
+    }
+    assert_eq!(basis.len(), n_points);
+    basis
+}
+
+fn pol_power(a: &Pol, exponent: u32, p: u64) -> Pol {
+    let mut out = Pol::constant(a.n, 1, p);
+    for _ in 0..exponent {
+        out = out.mul(a, p);
+    }
+    out
+}
+
+fn eval_basis(basis: &[(u32, u32)], x: &Pol, y: &Pol, p: u64) -> Vec<Pol> {
+    basis
+        .iter()
+        .map(|&(xp, yp)| pol_power(x, xp, p).mul(&pol_power(y, yp, p), p))
+        .collect()
+}
+
+/// Laplace expansion along the last row. The known Q row is constant in
+/// the det system, so this avoids expanding products containing its entries.
+fn det_pol(rows: &[Vec<Pol>], p: u64) -> Pol {
+    let size = rows.len();
+    assert!(size > 0 && rows.iter().all(|row| row.len() == size));
+    if size == 1 {
+        return rows[0][0].clone();
+    }
+    let mut out = Pol::zero(rows[0][0].n);
+    for col in 0..size {
+        let minor: Vec<Vec<Pol>> = rows[..size - 1]
+            .iter()
+            .map(|row| row.iter().enumerate().filter(|(j, _)| *j != col).map(|(_, x)| x.clone()).collect())
+            .collect();
+        let term = rows[size - 1][col].mul(&det_pol(&minor, p), p);
+        out = if (size - 1 + col).is_multiple_of(2) {
+            out.add(&term, p)
+        } else {
+            out.sub(&term, p)
+        };
+    }
+    out
+}
+
+fn canonical_sqrt(curve: &PrimeCurve, x: u64) -> u64 {
+    let y = curve.sqrt(curve.rhs(x)).expect("target abscissa has a rational ordinate");
+    y.min(subm(0, y, curve.p))
+}
+
+fn det_system(
+    tower: &Tower,
+    curve: &PrimeCurve,
+    m: usize,
+    target: &Target,
+) -> (Vec<Pol>, usize, Option<Vec<u64>>) {
+    let p = curve.p;
+    let t = tower.t;
+    let n = m * t + m;
+    let basis = riemann_roch_basis(m + 1);
+    let yq = canonical_sqrt(curve, target.x_r);
+    let mut rows = Vec::with_capacity(m + 1);
+    let mut eqs = Vec::with_capacity(1 + m + m * t);
+    for i in 0..m {
+        let x = Pol::var(n, i * t).scale(tower.scale, p);
+        let y = Pol::var(n, m * t + i);
+        rows.push(eval_basis(&basis, &x, &y, p));
+        let curve_eq = y.mul(&y, p)
+            .sub(&pol_power(&x, 3, p), p)
+            .sub(&x.scale(curve.a, p), p)
+            .sub(&Pol::constant(n, curve.b, p), p);
+        eqs.push(curve_eq);
+    }
+    rows.push(eval_basis(
+        &basis,
+        &Pol::constant(n, target.x_r, p),
+        &Pol::constant(n, yq, p),
+        p,
+    ));
+    eqs.insert(0, det_pol(&rows, p));
+    for i in 0..m {
+        eqs.extend(tower.equations(n, i * t, p));
+    }
+    let sol = target.solution.as_ref().map(|raw| {
+        assert_eq!(target.ys.len(), m);
+        let mut values = raw[..m * t].to_vec();
+        let keep_signs = target.y_r == subm(0, yq, p);
+        values.extend(target.ys.iter().map(|&y| if keep_signs { y } else { subm(0, y, p) }));
+        values
+    });
+    (eqs, n, sol)
+}
+
 /// The system for one (control, target), with its number of variables
 /// and the planted solution in that system's variables.
 fn system(
@@ -1214,6 +1327,10 @@ fn system(
         let saturate = SYM_SATURATION.load(std::sync::atomic::Ordering::Relaxed);
         let (eqs, n, sol) = sym_system(tower, curve, m, target, saturate);
         return (eqs, n, sol, 0..0);
+    }
+    if control == Control::Det {
+        let (eqs, n, sol) = det_system(tower, curve, m, target);
+        return (eqs, n, sol, (1 + m)..(1 + m + m * t));
     }
     let n = m * t + (m - 2);
     let mut eqs = summation(tower, curve, m, n, target.x_r);
@@ -2120,6 +2237,7 @@ fn parse_args() -> Args {
                         "null" => Control::Null,
                         "naive" => Control::Naive,
                         "sym" => Control::Sym,
+                        "det" => Control::Det,
                         other => panic!("unknown control `{other}` (the ladder has its own flags)"),
                     })
                     .collect()
@@ -2247,7 +2365,7 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
             cell.g,
             &mut rng,
         );
-        if a.engine == Engine::Tower && matches!(cell.control, Control::Naive | Control::Sym) {
+        if a.engine == Engine::Tower && matches!(cell.control, Control::Naive | Control::Sym | Control::Det) {
             // The naive control has no tower to rewrite by.
             continue;
         }
@@ -2553,6 +2671,7 @@ fn main() {
                 .copied()
                 .filter(|c| match c {
                     Control::Tower => true,
+                    Control::Det => m >= 2,
                     Control::Null => m >= 2,
                     Control::Naive => m == 2 && kind == Kind::Kummer,
                     Control::Ladder => false,
@@ -2629,6 +2748,154 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use sha2::{Digest, Sha256};
+
+    fn det_seed(replicate: usize, instance: &str, phase: &str, stream: &str) -> u64 {
+        let key = format!(
+            "0x2f7ac4d19e6b8035|EXP-HUS-KT-002|{replicate}|{instance}|{phase}|{stream}"
+        );
+        let digest = Sha256::digest(key.as_bytes());
+        u64::from_be_bytes(digest[..8].try_into().unwrap())
+    }
+
+    fn det_numeric(basis: &[(u32, u32)], points: &[PrimePoint], p: u64) -> u64 {
+        det_mod(
+            points.iter().map(|pt| {
+                basis.iter().map(|&(xp, yp)| mulm(powm(pt.x, xp as u64, p), powm(pt.y, yp as u64, p), p)).collect()
+            }).collect(), p)
+    }
+
+    fn det_changed_basis(basis: &[(u32, u32)], points: &[PrimePoint], transform: &[Vec<u64>], p: u64) -> u64 {
+        let rows: Vec<Vec<u64>> = points.iter().map(|pt| {
+            let row: Vec<u64> = basis.iter().map(|&(xp, yp)| mulm(powm(pt.x, xp as u64, p), powm(pt.y, yp as u64, p), p)).collect();
+            (0..basis.len()).map(|j| (0..basis.len()).fold(0, |acc, k| addm(acc, mulm(row[k], transform[k][j], p), p))).collect()
+        }).collect();
+        det_mod(rows, p)
+    }
+
+    /// Frozen test (a): both directions, negative basis, and A/A basis.
+    #[test]
+    fn det_vanishes_iff_sum_is_target() {
+        let mut identity_failures = 0;
+        let mut aa_disagreements = 0;
+        let mut negative_fires = 0;
+        for p in [127u64, 4079, 10007] {
+            for m in 2..=4usize {
+                let n = m + 1;
+                let instance = format!("p{p}-m{m}");
+                let mut curve_rng = StdRng::seed_from_u64(det_seed(1, &instance, "identity", "curve"));
+                let mut point_rng = StdRng::seed_from_u64(det_seed(1, &instance, "identity", "points"));
+                let mut basis_rng = StdRng::seed_from_u64(det_seed(1, &instance, "identity", "basis-change"));
+                let curve = loop {
+                    let a = curve_rng.gen_range(0..p);
+                    let b = curve_rng.gen_range(0..p);
+                    if nonsingular(a, b, p) { break PrimeCurve { p, a, b }; }
+                };
+                let basis = riemann_roch_basis(n);
+                let mut negative_basis = riemann_roch_basis(n + 1);
+                negative_basis.remove(n - 1);
+                let mut transform = vec![vec![0u64; n]; n];
+                for i in 0..n {
+                    transform[i][i] = 1;
+                    for j in i + 1..n { transform[i][j] = basis_rng.gen_range(0..p); }
+                }
+                let mut cell_negative = 0;
+                for direction in 0..2 {
+                    for _ in 0..200 {
+                        let points = loop {
+                            let mut pts: Vec<PrimePoint> = (0..n - usize::from(direction == 0))
+                                .map(|_| random_point(&curve, &mut point_rng)).collect();
+                            if direction == 0 {
+                                let mut sum = PrimePoint::INFINITY;
+                                let mut ops = GroupOps::default();
+                                for &pt in &pts { sum = curve.add(&mut ops, sum, pt); }
+                                if sum.infinity { continue; }
+                                pts.push(curve.neg(sum));
+                            }
+                            let mut sum = PrimePoint::INFINITY;
+                            let mut ops = GroupOps::default();
+                            for &pt in &pts { sum = curve.add(&mut ops, sum, pt); }
+                            if pts.iter().any(|pt| pt.infinity) ||
+                               pts.iter().enumerate().any(|(i, pt)| pts[..i].contains(pt)) ||
+                               (sum.infinity != (direction == 0)) { continue; }
+                            break pts;
+                        };
+                        let zero = det_numeric(&basis, &points, p) == 0;
+                        if zero != (direction == 0) { identity_failures += 1; }
+                        if (det_changed_basis(&basis, &points, &transform, p) == 0) != zero { aa_disagreements += 1; }
+                        if direction == 0 && det_numeric(&negative_basis, &points, p) != 0 {
+                            cell_negative += 1;
+                        }
+                    }
+                }
+                assert!(cell_negative > 0, "negative basis did not fire at p={p} m={m}");
+                negative_fires += cell_negative;
+            }
+        }
+        assert_eq!(identity_failures, 0);
+        assert_eq!(aa_disagreements, 0);
+        println!("det identity: 0/3600 failures; A/A 0; negative fires {negative_fires}");
+    }
+
+    /// Frozen test (b): all 66 planted systems, with one F4 solve each.
+    #[test]
+    fn det_planted_solution_satisfies_system() {
+        let mut checked = 0;
+        for kind in [Kind::Kummer, Kind::Dickson, Kind::Isogeny] {
+            for t in [2usize, 3] {
+                for m in 2..=4usize {
+                    for rep in 1..=3usize {
+                        let p = 786_433u64;
+                        let instance = format!("{}-p{p}-t{t}-m{m}", kind.name());
+                        let mut tower_rng = StdRng::seed_from_u64(det_seed(rep, &instance, "solution-set", "tower"));
+                        let mut curve_rng = StdRng::seed_from_u64(det_seed(rep, &instance, "solution-set", "curve"));
+                        let mut plant_rng = StdRng::seed_from_u64(det_seed(rep, &instance, "solution-set", "planted-target"));
+                        let tower = build_tower(kind, p, t, &[2], &mut tower_rng);
+                        let (curve, on) = target_curve(p, &tower, m, &mut curve_rng);
+                        let target = loop {
+                            if let Some(tg) = plant(&curve, &tower, m, &on, &mut plant_rng) { break tg; }
+                        };
+                        let (eqs, n, sol, _) = system(Control::Det, &tower, &curve, m, &target, 1, &mut plant_rng);
+                        let sol = sol.expect("planted vector");
+                        assert_eq!(sol.len(), n);
+                        assert_eq!(eqs.len(), 1 + m + m * t);
+                        assert!(eqs.iter().all(|eq| eq.eval(&sol, p) == 0), "p={p} kind={} t={t} m={m} rep={rep}", kind.name());
+                        let d_max = eqs.iter().map(Pol::degree).max().unwrap_or(1);
+                        let measured = measure(&eqs, n, p, Some(&sol), n as u32 + d_max + 6, Duration::from_secs(60), None);
+                        assert_eq!(measured.planted_ok, Some(true), "p={p} kind={} t={t} m={m} rep={rep}", kind.name());
+                        assert!(!measured.report.timed_out, "F4 timed out at p={p} kind={} t={t} m={m} rep={rep}", kind.name());
+                        checked += 1;
+                    }
+                }
+            }
+        }
+        for p in [127u64, 4079] {
+            for m in 2..=3usize {
+                for rep in 1..=3usize {
+                    let t = 2usize;
+                    let instance = format!("isogeny-p{p}-t{t}-m{m}");
+                    let mut tower_rng = StdRng::seed_from_u64(det_seed(rep, &instance, "solution-set", "tower"));
+                    let mut curve_rng = StdRng::seed_from_u64(det_seed(rep, &instance, "solution-set", "curve"));
+                    let mut plant_rng = StdRng::seed_from_u64(det_seed(rep, &instance, "solution-set", "planted-target"));
+                    let tower = isogeny_with_auxiliary(p, t, &mut tower_rng, true);
+                    let (curve, on) = target_curve(p, &tower, m, &mut curve_rng);
+                    let target = loop {
+                        if let Some(tg) = plant(&curve, &tower, m, &on, &mut plant_rng) { break tg; }
+                    };
+                    let (eqs, n, sol, _) = system(Control::Det, &tower, &curve, m, &target, 1, &mut plant_rng);
+                    let sol = sol.expect("planted vector");
+                    assert!(eqs.iter().all(|eq| eq.eval(&sol, p) == 0));
+                    let d_max = eqs.iter().map(Pol::degree).max().unwrap_or(1);
+                    let measured = measure(&eqs, n, p, Some(&sol), n as u32 + d_max + 6, Duration::from_secs(60), None);
+                    assert_eq!(measured.planted_ok, Some(true));
+                    assert!(!measured.report.timed_out, "F4 timed out at p={p} m={m} rep={rep}");
+                    checked += 1;
+                }
+            }
+        }
+        assert_eq!(checked, 66);
+        println!("det planted: 0/{checked} violations");
+    }
 
     /// **An m the tower engine cannot hold is refused up front**, naming the
     /// limit (it used to panic with an index out of bounds at m >= 7); the
@@ -2921,6 +3188,70 @@ mod tests {
             f4_fp::Verdict::Inconsistent => None,
             f4_fp::Verdict::Undetermined => panic!("undetermined"),
         }
+    }
+
+    /// Frozen test (c): compare the ordered abscissa projections on X.
+    #[test]
+    fn det_abscissa_solution_set_equals_raw() {
+        use std::collections::BTreeSet;
+        fn admissible(xs: &[u64], x_r: u64) -> bool {
+            !xs.contains(&x_r) && xs.iter().collect::<BTreeSet<_>>().len() == xs.len()
+        }
+        fn permutations(xs: &[u64]) -> BTreeSet<Vec<u64>> {
+            fn visit(xs: &mut Vec<u64>, k: usize, out: &mut BTreeSet<Vec<u64>>) {
+                if k == xs.len() { out.insert(xs.clone()); return; }
+                for i in k..xs.len() { xs.swap(k, i); visit(xs, k + 1, out); xs.swap(k, i); }
+            }
+            let mut xs = xs.to_vec();
+            let mut out = BTreeSet::new();
+            visit(&mut xs, 0, &mut out);
+            out
+        }
+        let mut cells = 0;
+        for kind in [Kind::Isogeny, Kind::Kummer, Kind::Dickson] {
+            let panels: Vec<(u64, usize, usize)> = if kind == Kind::Isogeny {
+                [127u64, 4079].into_iter().flat_map(|p| [2usize, 3].map(move |m| (p, 2, m))).collect()
+            } else {
+                [137u64, 4073].into_iter().flat_map(|p| [(2usize, 2usize), (2, 3), (3, 4)].map(move |(t, m)| (p, t, m))).collect()
+            };
+            for (p, t, m) in panels {
+                let (tower, curve, on, target, mut rng) = if kind == Kind::Isogeny {
+                    let mut rng = StdRng::seed_from_u64(0x504b4d ^ p ^ m as u64);
+                    let tower = isogeny_with_auxiliary(p, t, &mut rng, true);
+                    let (curve, on) = target_curve(p, &tower, m, &mut rng);
+                    let target = loop { if let Some(target) = plant(&curve, &tower, m, &on, &mut rng) { break target; } };
+                    (tower, curve, on, target, rng)
+                } else {
+                    let instance = format!("{}-p{p}-t{t}-m{m}", kind.name());
+                    let mut tower_rng = StdRng::seed_from_u64(det_seed(1, &instance, "solution-set", "tower"));
+                    let mut curve_rng = StdRng::seed_from_u64(det_seed(1, &instance, "solution-set", "curve"));
+                    let mut rng = StdRng::seed_from_u64(det_seed(1, &instance, "solution-set", "planted-target"));
+                    let tower = build_tower(kind, p, t, &[2], &mut tower_rng);
+                    let (curve, on) = target_curve(p, &tower, m, &mut curve_rng);
+                    let target = loop { if let Some(target) = plant(&curve, &tower, m, &on, &mut rng) { break target; } };
+                    (tower, curve, on, target, rng)
+                };
+                let (raw_eqs, rn, _, _) = system(Control::Tower, &tower, &curve, m, &target, 1, &mut rng);
+                let raw_sols = f4_solutions(&raw_eqs, rn, p).expect("raw solutions");
+                let raw_set: BTreeSet<Vec<u64>> = raw_sols.iter().filter_map(|s| {
+                    let xs: Vec<u64> = (0..m).map(|i| mulm(s[i * t], tower.scale, p)).collect();
+                    (admissible(&xs, target.x_r) && xs.iter().all(|x| on.contains(x))).then_some(xs)
+                }).collect();
+                let (det_eqs, dn, _, _) = system(Control::Det, &tower, &curve, m, &target, 1, &mut rng);
+                let det_sols = f4_solutions(&det_eqs, dn, p).expect("det solutions");
+                let det_set: BTreeSet<Vec<u64>> = det_sols.iter().filter_map(|s| {
+                    let xs: Vec<u64> = (0..m).map(|i| mulm(s[i * t], tower.scale, p)).collect();
+                    admissible(&xs, target.x_r).then_some(xs)
+                }).collect();
+                assert_eq!(det_set, raw_set, "kind={} p={p} t={t} m={m}", kind.name());
+                let planted = permutations(&target.xs);
+                assert!(planted.is_subset(&raw_set), "planted permutations missing: kind={} p={p} t={t} m={m}", kind.name());
+                assert!(planted.is_subset(&det_set), "det planted permutations missing: kind={} p={p} t={t} m={m}", kind.name());
+                println!("det solution set kind={} p={p} t={t} m={m} raw={} det={} planted={}", kind.name(), raw_set.len(), det_set.len(), planted.len());
+                cells += 1;
+            }
+        }
+        assert_eq!(cells, 16);
     }
 
     /// `e(x)` of the raw solutions' first-level values.
