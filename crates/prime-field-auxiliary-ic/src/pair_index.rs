@@ -480,6 +480,8 @@ impl<const B: u32> PairIndex<B> {
         let paired_x_filter = m == 4
             && flags.is_none()
             && self.identity.is_none()
+            // An odd chunk would split an adjacent +/- pair at the flush.
+            && self.chunk % 2 == 0
             && option_env!("M31_PAIRED_FILTER").is_some();
         for outer in 0..count {
             for negative in [false, true] {

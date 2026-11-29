@@ -4,6 +4,10 @@
 //!   SHA-2 local collision.
 //! * [`semi_free_start`]: reduced-step semi-free-start collisions for
 //!   SHA-256, by local-collision placement and by SAT.
+//! * [`structured_sfs`]: SAT search with a prescribed message-difference
+//!   word set spanning the message expansion and a register-difference
+//!   window (the shape of the published 27- to 39-step attacks), on a
+//!   direct 32-bit CNF of SHA-256.
 //! * [`cnf`]: a CNF encoder that interprets the ARX part of the IR, used as
 //!   the SAT backend.
 //! * [`md_adaptor`]: lets the generic Merkle-Damgard attacks in
@@ -17,3 +21,4 @@ pub mod cnf;
 pub mod local_collision;
 pub mod md_adaptor;
 pub mod semi_free_start;
+pub mod structured_sfs;
