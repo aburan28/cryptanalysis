@@ -56,6 +56,31 @@
     "expected_aa": 0.0385,
     "same_group": true
    },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg Ed25519": {
+    "distance": 0.0326,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg P-256": {
+    "distance": 0.0396,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg X25519": {
+    "distance": 0.0436,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library Go 1.11.6 run1 go P-256": {
+    "distance": 0.0121,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Go 1.11.6 run1 go P-384": {
+    "distance": 0.0132,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
    "Library Go 1.15.15 run1 go Ed25519": {
     "distance": 0.0106,
     "expected_aa": 0.0122,
@@ -166,23 +191,73 @@
     "expected_aa": 0.0122,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-ecparam P-256": {
+   "Library Go 1.24.4 run1 go Ed25519": {
+    "distance": 0.0124,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Go 1.24.4 run1 go P-256": {
+    "distance": 0.0136,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Go 1.24.4 run1 go P-384": {
+    "distance": 0.0064,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Go 1.24.4 run1 go X25519": {
+    "distance": 0.009,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Go 1.7.4 run1 go P-256": {
+    "distance": 0.009,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Go 1.7.4 run1 go P-384": {
+    "distance": 0.0108,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.0.2u-src run1 openssl-ecparam P-256": {
     "distance": 0.0157,
     "expected_aa": 0.0122,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey P-256": {
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-256": {
     "distance": 0.0137,
     "expected_aa": 0.0122,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey P-384": {
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-384": {
     "distance": 0.0098,
     "expected_aa": 0.0122,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1": {
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey secp256k1": {
     "distance": 0.0151,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-ecparam P-256": {
+    "distance": 0.0201,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey P-256": {
+    "distance": 0.0114,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey P-384": {
+    "distance": 0.0104,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey secp256k1": {
+    "distance": 0.0132,
     "expected_aa": 0.0122,
     "same_group": true
    },
@@ -212,27 +287,52 @@
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519": {
-    "distance": 0.0132,
+    "distance": 0.0153,
     "expected_aa": 0.0122,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256": {
-    "distance": 0.0138,
+    "distance": 0.0088,
     "expected_aa": 0.0122,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384": {
-    "distance": 0.0078,
+    "distance": 0.0158,
     "expected_aa": 0.0122,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey X25519": {
-    "distance": 0.0134,
+    "distance": 0.0108,
     "expected_aa": 0.0122,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1": {
-    "distance": 0.0127,
+    "distance": 0.0052,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey Ed25519": {
+    "distance": 0.0056,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-256": {
+    "distance": 0.0097,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-384": {
+    "distance": 0.012,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey X25519": {
+    "distance": 0.0145,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey secp256k1": {
+    "distance": 0.0151,
     "expected_aa": 0.0122,
     "same_group": true
    },
@@ -308,6 +408,31 @@
    },
    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1": {
     "distance": 0.0096,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey Ed25519": {
+    "distance": 0.018,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey P-256": {
+    "distance": 0.0107,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey P-384": {
+    "distance": 0.0109,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey X25519": {
+    "distance": 0.0136,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey secp256k1": {
+    "distance": 0.0073,
     "expected_aa": 0.0122,
     "same_group": true
    },
@@ -448,6 +573,31 @@
     "expected_aa": 0.0,
     "same_group": true
    },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg P-256": {
+    "distance": 0.0004,
+    "expected_aa": 0.0013,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Go 1.11.6 run1 go P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Go 1.11.6 run1 go P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
    "Library Go 1.15.15 run1 go Ed25519": {
     "distance": 0.0,
     "expected_aa": 0.0,
@@ -558,22 +708,72 @@
     "expected_aa": 0.0,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-ecparam P-256": {
+   "Library Go 1.24.4 run1 go Ed25519": {
     "distance": 0.0,
     "expected_aa": 0.0,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey P-256": {
+   "Library Go 1.24.4 run1 go P-256": {
     "distance": 0.0,
     "expected_aa": 0.0,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey P-384": {
+   "Library Go 1.24.4 run1 go P-384": {
     "distance": 0.0,
     "expected_aa": 0.0,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1": {
+   "Library Go 1.24.4 run1 go X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Go 1.7.4 run1 go P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Go 1.7.4 run1 go P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.0.2u-src run1 openssl-ecparam P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-ecparam P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey secp256k1": {
     "distance": 0.0,
     "expected_aa": 0.0,
     "same_group": true
@@ -624,6 +824,31 @@
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey secp256k1": {
     "distance": 0.0,
     "expected_aa": 0.0,
     "same_group": true
@@ -699,6 +924,31 @@
     "same_group": true
    },
    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey secp256k1": {
     "distance": 0.0,
     "expected_aa": 0.0,
     "same_group": true
@@ -800,6 +1050,21 @@
     "expected_aa": 0.0082,
     "same_group": true
    },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg P-256": {
+    "distance": 0.008,
+    "expected_aa": 0.0081,
+    "same_group": true
+   },
+   "Library Go 1.11.6 run1 go P-256": {
+    "distance": 0.0199,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Go 1.11.6 run1 go P-384": {
+    "distance": 0.0166,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
    "Library Go 1.15.15 run1 go P-256": {
     "distance": 0.0211,
     "expected_aa": 0.0231,
@@ -865,23 +1130,63 @@
     "expected_aa": 0.0231,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-ecparam P-256": {
+   "Library Go 1.24.4 run1 go P-256": {
+    "distance": 0.0189,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Go 1.24.4 run1 go P-384": {
+    "distance": 0.0232,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Go 1.7.4 run1 go P-256": {
+    "distance": 0.0212,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Go 1.7.4 run1 go P-384": {
+    "distance": 0.0199,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 1.0.2u-src run1 openssl-ecparam P-256": {
     "distance": 0.0316,
     "expected_aa": 0.0231,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey P-256": {
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-256": {
     "distance": 0.0173,
     "expected_aa": 0.0231,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey P-384": {
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-384": {
     "distance": 0.0249,
     "expected_aa": 0.0231,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1": {
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey secp256k1": {
     "distance": 0.0329,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-ecparam P-256": {
+    "distance": 0.0265,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey P-256": {
+    "distance": 0.0195,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey P-384": {
+    "distance": 0.03,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey secp256k1": {
+    "distance": 0.0276,
     "expected_aa": 0.0231,
     "same_group": true
    },
@@ -901,17 +1206,32 @@
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256": {
-    "distance": 0.0237,
+    "distance": 0.0258,
     "expected_aa": 0.0231,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384": {
-    "distance": 0.0254,
+    "distance": 0.0108,
     "expected_aa": 0.0231,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1": {
-    "distance": 0.017,
+    "distance": 0.0185,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-256": {
+    "distance": 0.0257,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-384": {
+    "distance": 0.0284,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey secp256k1": {
+    "distance": 0.0209,
     "expected_aa": 0.0231,
     "same_group": true
    },
@@ -957,6 +1277,21 @@
    },
    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1": {
     "distance": 0.0225,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey P-256": {
+    "distance": 0.0207,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey P-384": {
+    "distance": 0.0212,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey secp256k1": {
+    "distance": 0.0234,
     "expected_aa": 0.0231,
     "same_group": true
    },
@@ -1065,6 +1400,31 @@
    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg X25519": {
     "distance": 0.0354,
     "expected_aa": 0.0299,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg Ed25519": {
+    "distance": 0.1086,
+    "expected_aa": 0.1219,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg P-256": {
+    "distance": 0.1122,
+    "expected_aa": 0.1163,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg X25519": {
+    "distance": 0.0312,
+    "expected_aa": 0.0299,
+    "same_group": true
+   },
+   "Library Go 1.11.6 run1 go P-256": {
+    "distance": 0.046,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Go 1.11.6 run1 go P-384": {
+    "distance": 0.031,
+    "expected_aa": 0.0368,
     "same_group": true
    },
    "Library Go 1.15.15 run1 go Ed25519": {
@@ -1177,23 +1537,73 @@
     "expected_aa": 0.0385,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-ecparam P-256": {
+   "Library Go 1.24.4 run1 go Ed25519": {
+    "distance": 0.0329,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library Go 1.24.4 run1 go P-256": {
+    "distance": 0.0323,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Go 1.24.4 run1 go P-384": {
+    "distance": 0.038,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Go 1.24.4 run1 go X25519": {
+    "distance": 0.0413,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library Go 1.7.4 run1 go P-256": {
+    "distance": 0.0371,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Go 1.7.4 run1 go P-384": {
+    "distance": 0.0397,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 1.0.2u-src run1 openssl-ecparam P-256": {
     "distance": 0.0375,
     "expected_aa": 0.0368,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey P-256": {
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-256": {
     "distance": 0.0494,
     "expected_aa": 0.0368,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey P-384": {
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-384": {
     "distance": 0.0369,
     "expected_aa": 0.0368,
     "same_group": true
    },
-   "Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1": {
+   "Library OpenSSL 1.0.2u-src run1 openssl-genpkey secp256k1": {
     "distance": 0.038,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-ecparam P-256": {
+    "distance": 0.0305,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey P-256": {
+    "distance": 0.032,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey P-384": {
+    "distance": 0.0321,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.0l run1 openssl-genpkey secp256k1": {
+    "distance": 0.0365,
     "expected_aa": 0.0368,
     "same_group": true
    },
@@ -1223,27 +1633,52 @@
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519": {
-    "distance": 0.0476,
+    "distance": 0.0429,
     "expected_aa": 0.0385,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256": {
-    "distance": 0.0374,
+    "distance": 0.0275,
     "expected_aa": 0.0368,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384": {
-    "distance": 0.0302,
+    "distance": 0.0333,
     "expected_aa": 0.0368,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey X25519": {
-    "distance": 0.0082,
+    "distance": 0.0099,
     "expected_aa": 0.0094,
     "same_group": true
    },
    "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1": {
     "distance": 0.0328,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey Ed25519": {
+    "distance": 0.0526,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-256": {
+    "distance": 0.0411,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-384": {
+    "distance": 0.0344,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey X25519": {
+    "distance": 0.0068,
+    "expected_aa": 0.0094,
+    "same_group": true
+   },
+   "Library OpenSSL 1.1.1w-src run1 openssl-genpkey secp256k1": {
+    "distance": 0.0432,
     "expected_aa": 0.0368,
     "same_group": true
    },
@@ -1319,6 +1754,31 @@
    },
    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1": {
     "distance": 0.04,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey Ed25519": {
+    "distance": 0.0446,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey P-256": {
+    "distance": 0.0396,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey P-384": {
+    "distance": 0.0467,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey X25519": {
+    "distance": 0.0104,
+    "expected_aa": 0.0094,
+    "same_group": true
+   },
+   "Library OpenSSL 3.5.9 run1 openssl-genpkey secp256k1": {
+    "distance": 0.0352,
     "expected_aa": 0.0368,
     "same_group": true
    },
@@ -1408,27 +1868,27 @@
   "encoding_v1": {
    "complex-a0.0": {
     "1": {
-     "n": 371000,
+     "n": 459000,
      "per_group": {
       "1": {
-       "correct": 125000,
-       "n": 125000
+       "correct": 10000,
+       "n": 10000
       },
       "2": {
-       "correct": 80000,
-       "n": 80000
+       "correct": 4000,
+       "n": 4000
       },
       "3": {
-       "correct": 130000,
-       "n": 130000
+       "correct": 115000,
+       "n": 115000
       },
       "4": {
-       "correct": 8000,
-       "n": 8000
+       "correct": 145000,
+       "n": 145000
       },
       "5": {
-       "correct": 3000,
-       "n": 3000
+       "correct": 160000,
+       "n": 160000
       },
       "6": {
        "correct": 5000,
@@ -1448,33 +1908,33 @@
       }
      },
      "top": {
-      "1": 371000,
-      "2": 371000,
-      "3": 371000
+      "1": 459000,
+      "2": 459000,
+      "3": 459000
      }
     },
     "10": {
-     "n": 37100,
+     "n": 45900,
      "per_group": {
       "1": {
-       "correct": 12500,
-       "n": 12500
+       "correct": 1000,
+       "n": 1000
       },
       "2": {
-       "correct": 8000,
-       "n": 8000
+       "correct": 400,
+       "n": 400
       },
       "3": {
-       "correct": 13000,
-       "n": 13000
+       "correct": 11500,
+       "n": 11500
       },
       "4": {
-       "correct": 800,
-       "n": 800
+       "correct": 14500,
+       "n": 14500
       },
       "5": {
-       "correct": 300,
-       "n": 300
+       "correct": 16000,
+       "n": 16000
       },
       "6": {
        "correct": 500,
@@ -1494,33 +1954,33 @@
       }
      },
      "top": {
-      "1": 37100,
-      "2": 37100,
-      "3": 37100
+      "1": 45900,
+      "2": 45900,
+      "3": 45900
      }
     },
     "100": {
-     "n": 3710,
+     "n": 4590,
      "per_group": {
       "1": {
-       "correct": 1250,
-       "n": 1250
+       "correct": 100,
+       "n": 100
       },
       "2": {
-       "correct": 800,
-       "n": 800
+       "correct": 40,
+       "n": 40
       },
       "3": {
-       "correct": 1300,
-       "n": 1300
+       "correct": 1150,
+       "n": 1150
       },
       "4": {
-       "correct": 80,
-       "n": 80
+       "correct": 1450,
+       "n": 1450
       },
       "5": {
-       "correct": 30,
-       "n": 30
+       "correct": 1600,
+       "n": 1600
       },
       "6": {
        "correct": 50,
@@ -1540,35 +2000,35 @@
       }
      },
      "top": {
-      "1": 3710,
-      "2": 3710,
-      "3": 3710
+      "1": 4590,
+      "2": 4590,
+      "3": 4590
      }
     }
    },
    "complex-a0.5": {
     "1": {
-     "n": 371000,
+     "n": 459000,
      "per_group": {
       "1": {
-       "correct": 125000,
-       "n": 125000
+       "correct": 0,
+       "n": 10000
       },
       "2": {
-       "correct": 80000,
-       "n": 80000
+       "correct": 4000,
+       "n": 4000
       },
       "3": {
-       "correct": 130000,
-       "n": 130000
+       "correct": 115000,
+       "n": 115000
       },
       "4": {
-       "correct": 0,
-       "n": 8000
+       "correct": 145000,
+       "n": 145000
       },
       "5": {
-       "correct": 3000,
-       "n": 3000
+       "correct": 160000,
+       "n": 160000
       },
       "6": {
        "correct": 0,
@@ -1588,33 +2048,33 @@
       }
      },
      "top": {
-      "1": 343000,
-      "2": 351000,
-      "3": 351000
+      "1": 429000,
+      "2": 439000,
+      "3": 439000
      }
     },
     "10": {
-     "n": 37100,
+     "n": 45900,
      "per_group": {
       "1": {
-       "correct": 12500,
-       "n": 12500
+       "correct": 0,
+       "n": 1000
       },
       "2": {
-       "correct": 8000,
-       "n": 8000
+       "correct": 400,
+       "n": 400
       },
       "3": {
-       "correct": 13000,
-       "n": 13000
+       "correct": 11500,
+       "n": 11500
       },
       "4": {
-       "correct": 0,
-       "n": 800
+       "correct": 14500,
+       "n": 14500
       },
       "5": {
-       "correct": 300,
-       "n": 300
+       "correct": 16000,
+       "n": 16000
       },
       "6": {
        "correct": 0,
@@ -1634,33 +2094,33 @@
       }
      },
      "top": {
-      "1": 34300,
-      "2": 35100,
-      "3": 35100
+      "1": 42900,
+      "2": 43900,
+      "3": 43900
      }
     },
     "100": {
-     "n": 3710,
+     "n": 4590,
      "per_group": {
       "1": {
-       "correct": 1250,
-       "n": 1250
+       "correct": 0,
+       "n": 100
       },
       "2": {
-       "correct": 800,
-       "n": 800
+       "correct": 40,
+       "n": 40
       },
       "3": {
-       "correct": 1300,
-       "n": 1300
+       "correct": 1150,
+       "n": 1150
       },
       "4": {
-       "correct": 0,
-       "n": 80
+       "correct": 1450,
+       "n": 1450
       },
       "5": {
-       "correct": 30,
-       "n": 30
+       "correct": 1600,
+       "n": 1600
       },
       "6": {
        "correct": 0,
@@ -1680,35 +2140,35 @@
       }
      },
      "top": {
-      "1": 3430,
-      "2": 3510,
-      "3": 3510
+      "1": 4290,
+      "2": 4390,
+      "3": 4390
      }
     }
    },
    "naive-a0.5": {
     "1": {
-     "n": 371000,
+     "n": 459000,
      "per_group": {
       "1": {
-       "correct": 125000,
-       "n": 125000
+       "correct": 10000,
+       "n": 10000
       },
       "2": {
-       "correct": 80000,
-       "n": 80000
+       "correct": 4000,
+       "n": 4000
       },
       "3": {
-       "correct": 130000,
-       "n": 130000
+       "correct": 115000,
+       "n": 115000
       },
       "4": {
-       "correct": 8000,
-       "n": 8000
+       "correct": 145000,
+       "n": 145000
       },
       "5": {
-       "correct": 3000,
-       "n": 3000
+       "correct": 160000,
+       "n": 160000
       },
       "6": {
        "correct": 5000,
@@ -1728,33 +2188,33 @@
       }
      },
      "top": {
-      "1": 371000,
-      "2": 371000,
-      "3": 371000
+      "1": 459000,
+      "2": 459000,
+      "3": 459000
      }
     },
     "10": {
-     "n": 37100,
+     "n": 45900,
      "per_group": {
       "1": {
-       "correct": 12500,
-       "n": 12500
+       "correct": 1000,
+       "n": 1000
       },
       "2": {
-       "correct": 8000,
-       "n": 8000
+       "correct": 400,
+       "n": 400
       },
       "3": {
-       "correct": 13000,
-       "n": 13000
+       "correct": 11500,
+       "n": 11500
       },
       "4": {
-       "correct": 800,
-       "n": 800
+       "correct": 14500,
+       "n": 14500
       },
       "5": {
-       "correct": 300,
-       "n": 300
+       "correct": 16000,
+       "n": 16000
       },
       "6": {
        "correct": 500,
@@ -1774,33 +2234,33 @@
       }
      },
      "top": {
-      "1": 37100,
-      "2": 37100,
-      "3": 37100
+      "1": 45900,
+      "2": 45900,
+      "3": 45900
      }
     },
     "100": {
-     "n": 3710,
+     "n": 4590,
      "per_group": {
       "1": {
-       "correct": 1250,
-       "n": 1250
+       "correct": 100,
+       "n": 100
       },
       "2": {
-       "correct": 800,
-       "n": 800
+       "correct": 40,
+       "n": 40
       },
       "3": {
-       "correct": 1300,
-       "n": 1300
+       "correct": 1150,
+       "n": 1150
       },
       "4": {
-       "correct": 80,
-       "n": 80
+       "correct": 1450,
+       "n": 1450
       },
       "5": {
-       "correct": 30,
-       "n": 30
+       "correct": 1600,
+       "n": 1600
       },
       "6": {
        "correct": 50,
@@ -1820,9 +2280,9 @@
       }
      },
      "top": {
-      "1": 3710,
-      "2": 3710,
-      "3": 3710
+      "1": 4590,
+      "2": 4590,
+      "3": 4590
      }
     }
    }
@@ -1830,15 +2290,15 @@
   "nonce_v1": {
    "complex-a0.0": {
     "1": {
-     "n": 684000,
+     "n": 882000,
      "per_group": {
       "1": {
-       "correct": 322886,
-       "n": 645000
+       "correct": 12000,
+       "n": 12000
       },
       "2": {
-       "correct": 9000,
-       "n": 9000
+       "correct": 420662,
+       "n": 840000
       },
       "3": {
        "correct": 28143,
@@ -1846,21 +2306,21 @@
       }
      },
      "top": {
-      "1": 360029,
-      "2": 663879,
-      "3": 684000
+      "1": 460805,
+      "2": 855710,
+      "3": 882000
      }
     },
     "10": {
-     "n": 68400,
+     "n": 88200,
      "per_group": {
       "1": {
-       "correct": 64426,
-       "n": 64500
+       "correct": 1200,
+       "n": 1200
       },
       "2": {
-       "correct": 900,
-       "n": 900
+       "correct": 83932,
+       "n": 84000
       },
       "3": {
        "correct": 2998,
@@ -1868,21 +2328,21 @@
       }
      },
      "top": {
-      "1": 68324,
-      "2": 68398,
-      "3": 68400
+      "1": 88130,
+      "2": 88198,
+      "3": 88200
      }
     },
     "100": {
-     "n": 6840,
+     "n": 8820,
      "per_group": {
       "1": {
-       "correct": 6450,
-       "n": 6450
+       "correct": 120,
+       "n": 120
       },
       "2": {
-       "correct": 90,
-       "n": 90
+       "correct": 8393,
+       "n": 8400
       },
       "3": {
        "correct": 298,
@@ -1890,23 +2350,23 @@
       }
      },
      "top": {
-      "1": 6838,
-      "2": 6838,
-      "3": 6840
+      "1": 8811,
+      "2": 8818,
+      "3": 8820
      }
     }
    },
    "complex-a0.5": {
     "1": {
-     "n": 684000,
+     "n": 882000,
      "per_group": {
       "1": {
-       "correct": 322877,
-       "n": 645000
+       "correct": 12000,
+       "n": 12000
       },
       "2": {
-       "correct": 9000,
-       "n": 9000
+       "correct": 420657,
+       "n": 840000
       },
       "3": {
        "correct": 28143,
@@ -1914,21 +2374,21 @@
       }
      },
      "top": {
-      "1": 360020,
-      "2": 663867,
-      "3": 683988
+      "1": 460800,
+      "2": 855699,
+      "3": 881987
      }
     },
     "10": {
-     "n": 68400,
+     "n": 88200,
      "per_group": {
       "1": {
-       "correct": 64426,
-       "n": 64500
+       "correct": 1200,
+       "n": 1200
       },
       "2": {
-       "correct": 900,
-       "n": 900
+       "correct": 83938,
+       "n": 84000
       },
       "3": {
        "correct": 3000,
@@ -1936,21 +2396,21 @@
       }
      },
      "top": {
-      "1": 68326,
-      "2": 68400,
-      "3": 68400
+      "1": 88138,
+      "2": 88200,
+      "3": 88200
      }
     },
     "100": {
-     "n": 6840,
+     "n": 8820,
      "per_group": {
       "1": {
-       "correct": 6450,
-       "n": 6450
+       "correct": 120,
+       "n": 120
       },
       "2": {
-       "correct": 90,
-       "n": 90
+       "correct": 8400,
+       "n": 8400
       },
       "3": {
        "correct": 300,
@@ -1958,23 +2418,23 @@
       }
      },
      "top": {
-      "1": 6840,
-      "2": 6840,
-      "3": 6840
+      "1": 8820,
+      "2": 8820,
+      "3": 8820
      }
     }
    },
    "naive-a0.5": {
     "1": {
-     "n": 684000,
+     "n": 882000,
      "per_group": {
       "1": {
-       "correct": 322873,
-       "n": 645000
+       "correct": 12000,
+       "n": 12000
       },
       "2": {
-       "correct": 9000,
-       "n": 9000
+       "correct": 420653,
+       "n": 840000
       },
       "3": {
        "correct": 28146,
@@ -1982,21 +2442,21 @@
       }
      },
      "top": {
-      "1": 360019,
-      "2": 663880,
-      "3": 684000
+      "1": 460799,
+      "2": 855713,
+      "3": 882000
      }
     },
     "10": {
-     "n": 68400,
+     "n": 88200,
      "per_group": {
       "1": {
-       "correct": 64426,
-       "n": 64500
+       "correct": 1200,
+       "n": 1200
       },
       "2": {
-       "correct": 900,
-       "n": 900
+       "correct": 83939,
+       "n": 84000
       },
       "3": {
        "correct": 3000,
@@ -2004,21 +2464,21 @@
       }
      },
      "top": {
-      "1": 68326,
-      "2": 68400,
-      "3": 68400
+      "1": 88139,
+      "2": 88200,
+      "3": 88200
      }
     },
     "100": {
-     "n": 6840,
+     "n": 8820,
      "per_group": {
       "1": {
-       "correct": 6450,
-       "n": 6450
+       "correct": 120,
+       "n": 120
       },
       "2": {
-       "correct": 90,
-       "n": 90
+       "correct": 8400,
+       "n": 8400
       },
       "3": {
        "correct": 300,
@@ -2026,9 +2486,9 @@
       }
      },
      "top": {
-      "1": 6840,
-      "2": 6840,
-      "3": 6840
+      "1": 8820,
+      "2": 8820,
+      "3": 8820
      }
     }
    }
@@ -2036,205 +2496,205 @@
   "scalar_v1": {
    "complex-a0.0": {
     "1": {
-     "n": 371000,
+     "n": 459000,
      "per_group": {
       "1": {
-       "correct": 89728,
-       "n": 99000
+       "correct": 104255,
+       "n": 115000
       },
       "2": {
-       "correct": 99933,
-       "n": 228000
+       "correct": 128781,
+       "n": 294000
       },
       "3": {
-       "correct": 44000,
-       "n": 44000
+       "correct": 50000,
+       "n": 50000
       }
      },
      "top": {
-      "1": 233661,
-      "2": 360345,
-      "3": 371000
+      "1": 283036,
+      "2": 445678,
+      "3": 459000
      }
     },
     "10": {
-     "n": 37100,
+     "n": 45900,
      "per_group": {
       "1": {
-       "correct": 9900,
-       "n": 9900
+       "correct": 11500,
+       "n": 11500
       },
       "2": {
-       "correct": 22777,
-       "n": 22800
+       "correct": 29371,
+       "n": 29400
       },
       "3": {
-       "correct": 4400,
-       "n": 4400
+       "correct": 5000,
+       "n": 5000
       }
      },
      "top": {
-      "1": 37077,
-      "2": 37100,
-      "3": 37100
+      "1": 45871,
+      "2": 45900,
+      "3": 45900
      }
     },
     "100": {
-     "n": 3710,
+     "n": 4590,
      "per_group": {
       "1": {
-       "correct": 990,
-       "n": 990
+       "correct": 1150,
+       "n": 1150
       },
       "2": {
-       "correct": 2280,
-       "n": 2280
+       "correct": 2940,
+       "n": 2940
       },
       "3": {
-       "correct": 440,
-       "n": 440
+       "correct": 500,
+       "n": 500
       }
      },
      "top": {
-      "1": 3710,
-      "2": 3710,
-      "3": 3710
+      "1": 4590,
+      "2": 4590,
+      "3": 4590
      }
     }
    },
    "complex-a0.5": {
     "1": {
-     "n": 371000,
+     "n": 459000,
      "per_group": {
       "1": {
-       "correct": 89728,
-       "n": 99000
+       "correct": 104255,
+       "n": 115000
       },
       "2": {
-       "correct": 99933,
-       "n": 228000
+       "correct": 128781,
+       "n": 294000
       },
       "3": {
-       "correct": 44000,
-       "n": 44000
+       "correct": 50000,
+       "n": 50000
       }
      },
      "top": {
-      "1": 233661,
-      "2": 360851,
-      "3": 371000
+      "1": 283036,
+      "2": 447088,
+      "3": 459000
      }
     },
     "10": {
-     "n": 37100,
+     "n": 45900,
      "per_group": {
       "1": {
-       "correct": 9900,
-       "n": 9900
+       "correct": 11500,
+       "n": 11500
       },
       "2": {
-       "correct": 22777,
-       "n": 22800
+       "correct": 29371,
+       "n": 29400
       },
       "3": {
-       "correct": 4400,
-       "n": 4400
+       "correct": 5000,
+       "n": 5000
       }
      },
      "top": {
-      "1": 37077,
-      "2": 37100,
-      "3": 37100
+      "1": 45871,
+      "2": 45900,
+      "3": 45900
      }
     },
     "100": {
-     "n": 3710,
+     "n": 4590,
      "per_group": {
       "1": {
-       "correct": 990,
-       "n": 990
+       "correct": 1150,
+       "n": 1150
       },
       "2": {
-       "correct": 2280,
-       "n": 2280
+       "correct": 2940,
+       "n": 2940
       },
       "3": {
-       "correct": 440,
-       "n": 440
+       "correct": 500,
+       "n": 500
       }
      },
      "top": {
-      "1": 3710,
-      "2": 3710,
-      "3": 3710
+      "1": 4590,
+      "2": 4590,
+      "3": 4590
      }
     }
    },
    "naive-a0.5": {
     "1": {
-     "n": 371000,
+     "n": 459000,
      "per_group": {
       "1": {
-       "correct": 89728,
-       "n": 99000
+       "correct": 104255,
+       "n": 115000
       },
       "2": {
-       "correct": 99933,
-       "n": 228000
+       "correct": 128781,
+       "n": 294000
       },
       "3": {
-       "correct": 44000,
-       "n": 44000
+       "correct": 50000,
+       "n": 50000
       }
      },
      "top": {
-      "1": 233661,
-      "2": 364867,
-      "3": 371000
+      "1": 283036,
+      "2": 451906,
+      "3": 459000
      }
     },
     "10": {
-     "n": 37100,
+     "n": 45900,
      "per_group": {
       "1": {
-       "correct": 9900,
-       "n": 9900
+       "correct": 11500,
+       "n": 11500
       },
       "2": {
-       "correct": 22777,
-       "n": 22800
+       "correct": 29371,
+       "n": 29400
       },
       "3": {
-       "correct": 4400,
-       "n": 4400
+       "correct": 5000,
+       "n": 5000
       }
      },
      "top": {
-      "1": 37077,
-      "2": 37100,
-      "3": 37100
+      "1": 45871,
+      "2": 45900,
+      "3": 45900
      }
     },
     "100": {
-     "n": 3710,
+     "n": 4590,
      "per_group": {
       "1": {
-       "correct": 990,
-       "n": 990
+       "correct": 1150,
+       "n": 1150
       },
       "2": {
-       "correct": 2280,
-       "n": 2280
+       "correct": 2940,
+       "n": 2940
       },
       "3": {
-       "correct": 440,
-       "n": 440
+       "correct": 500,
+       "n": 500
       }
      },
      "top": {
-      "1": 3710,
-      "2": 3710,
-      "3": 3710
+      "1": 4590,
+      "2": 4590,
+      "3": 4590
      }
     }
    }
@@ -2243,28 +2703,111 @@
  "groups": {
   "control_mod3": {
    "1": [
-    "Library Go 1.23.9 run1 go Ed25519",
-    "Library Go 1.23.9 run1 go P-256",
-    "Library Go 1.23.9 run1 go X25519",
-    "Library Go 1.23.9 run2 go Ed25519",
-    "Library Go 1.23.9 run2 go P-256",
-    "Library Go 1.23.9 run2 go X25519",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-256",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-384",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey X25519",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-256",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-384",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey X25519",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg Ed25519",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg P-256",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg X25519",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg Ed25519",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg P-256",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg X25519",
+    "Library Go 1.11.6 run1 go P-256",
+    "Library Go 1.11.6 run1 go P-384",
+    "Library Go 1.11.6 run2 go P-256",
+    "Library Go 1.11.6 run2 go P-384",
+    "Library Go 1.15.15 run1 go Ed25519",
+    "Library Go 1.15.15 run1 go P-256",
+    "Library Go 1.15.15 run1 go P-384",
+    "Library Go 1.15.15 run2 go Ed25519",
+    "Library Go 1.15.15 run2 go P-256",
+    "Library Go 1.15.15 run2 go P-384",
+    "Library Go 1.17.13 run1 go Ed25519",
+    "Library Go 1.17.13 run1 go P-256",
+    "Library Go 1.17.13 run1 go P-384",
+    "Library Go 1.17.13 run2 go Ed25519",
+    "Library Go 1.17.13 run2 go P-256",
+    "Library Go 1.17.13 run2 go P-384",
+    "Library Go 1.18.1 run1 go Ed25519",
+    "Library Go 1.18.1 run1 go P-256",
+    "Library Go 1.18.1 run1 go P-384",
+    "Library Go 1.18.1 run2 go Ed25519",
+    "Library Go 1.18.1 run2 go P-256",
+    "Library Go 1.18.1 run2 go P-384",
+    "Library Go 1.19.13 run1 go Ed25519",
+    "Library Go 1.19.13 run1 go P-256",
+    "Library Go 1.19.13 run1 go P-384",
+    "Library Go 1.19.13 run2 go Ed25519",
+    "Library Go 1.19.13 run2 go P-256",
+    "Library Go 1.19.13 run2 go P-384",
+    "Library Go 1.19.8 run1 go Ed25519",
+    "Library Go 1.19.8 run1 go P-256",
+    "Library Go 1.19.8 run1 go P-384",
+    "Library Go 1.19.8 run2 go Ed25519",
+    "Library Go 1.19.8 run2 go P-256",
+    "Library Go 1.19.8 run2 go P-384",
+    "Library Go 1.20.14 run1 go Ed25519",
+    "Library Go 1.20.14 run1 go P-256",
+    "Library Go 1.20.14 run1 go P-384",
+    "Library Go 1.20.14 run1 go X25519",
+    "Library Go 1.20.14 run2 go Ed25519",
+    "Library Go 1.20.14 run2 go P-256",
+    "Library Go 1.20.14 run2 go P-384",
+    "Library Go 1.20.14 run2 go X25519",
+    "Library Go 1.23.9 run1 go Ed25519",
+    "Library Go 1.23.9 run1 go P-256",
+    "Library Go 1.23.9 run1 go X25519",
+    "Library Go 1.23.9 run2 go Ed25519",
+    "Library Go 1.23.9 run2 go P-256",
+    "Library Go 1.23.9 run2 go X25519",
+    "Library Go 1.24.4 run1 go Ed25519",
+    "Library Go 1.24.4 run1 go P-256",
+    "Library Go 1.24.4 run1 go P-384",
+    "Library Go 1.24.4 run1 go X25519",
+    "Library Go 1.24.4 run2 go Ed25519",
+    "Library Go 1.24.4 run2 go P-256",
+    "Library Go 1.24.4 run2 go P-384",
+    "Library Go 1.24.4 run2 go X25519",
+    "Library Go 1.7.4 run1 go P-256",
+    "Library Go 1.7.4 run1 go P-384",
+    "Library Go 1.7.4 run2 go P-256",
+    "Library Go 1.7.4 run2 go P-384",
+    "Library OpenSSL 1.0.2u-src run1 openssl-ecparam P-256",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.0.2u-src run2 openssl-ecparam P-256",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.0l run1 openssl-ecparam P-256",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.0l run2 openssl-ecparam P-256",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey secp256k1",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey Ed25519",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey P-384",
@@ -2275,18 +2818,6 @@
     "Library OpenSSL 1.1.1n run2 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1n run2 openssl-genpkey X25519",
     "Library OpenSSL 1.1.1n run2 openssl-genpkey secp256k1",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg X25519",
-    "Library Go 1.15.15 run1 go Ed25519",
-    "Library Go 1.15.15 run1 go P-256",
-    "Library Go 1.15.15 run1 go P-384",
-    "Library Go 1.15.15 run2 go Ed25519",
-    "Library Go 1.15.15 run2 go P-256",
-    "Library Go 1.15.15 run2 go P-384",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384",
@@ -2297,17 +2828,6 @@
     "Library OpenSSL 1.1.1w run2 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey X25519",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg X25519",
-    "Library Go 1.19.8 run1 go Ed25519",
-    "Library Go 1.19.8 run1 go P-256",
-    "Library Go 1.19.8 run1 go P-384",
-    "Library Go 1.19.8 run2 go Ed25519",
-    "Library Go 1.19.8 run2 go P-256",
-    "Library Go 1.19.8 run2 go P-384",
     "Library OpenSSL 3.0.22 run1 openssl-genpkey Ed25519",
     "Library OpenSSL 3.0.22 run1 openssl-genpkey P-256",
     "Library OpenSSL 3.0.22 run1 openssl-genpkey P-384",
@@ -2318,54 +2838,37 @@
     "Library OpenSSL 3.0.22 run2 openssl-genpkey P-384",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey X25519",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey secp256k1",
-    "Library Go 1.17.13 run1 go Ed25519",
-    "Library Go 1.17.13 run1 go P-256",
-    "Library Go 1.17.13 run1 go P-384",
-    "Library Go 1.17.13 run2 go Ed25519",
-    "Library Go 1.17.13 run2 go P-256",
-    "Library Go 1.17.13 run2 go P-384",
-    "Library Go 1.19.13 run1 go Ed25519",
-    "Library Go 1.19.13 run1 go P-256",
-    "Library Go 1.19.13 run1 go P-384",
-    "Library Go 1.19.13 run2 go Ed25519",
-    "Library Go 1.19.13 run2 go P-256",
-    "Library Go 1.19.13 run2 go P-384",
-    "Library Go 1.20.14 run1 go Ed25519",
-    "Library Go 1.20.14 run1 go P-256",
-    "Library Go 1.20.14 run1 go P-384",
-    "Library Go 1.20.14 run1 go X25519",
-    "Library Go 1.20.14 run2 go Ed25519",
-    "Library Go 1.20.14 run2 go P-256",
-    "Library Go 1.20.14 run2 go P-384",
-    "Library Go 1.20.14 run2 go X25519",
-    "Library OpenSSL 1.0.2u run1 openssl-ecparam P-256",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey P-256",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey P-384",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.0.2u run2 openssl-ecparam P-256",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey P-256",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey P-384",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey X25519",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey Ed25519",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey P-256",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey P-384",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey X25519",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography Ed25519",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography P-256",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography X25519",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography secp256k1",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography Ed25519",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography P-256",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography X25519",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography secp256k1",
-    "Library python-ecdsa 0.16.1 run1 python-ecdsa P-256",
-    "Library python-ecdsa 0.16.1 run2 python-ecdsa P-256",
+    "Library OpenSSL 3.0.22 run3 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey secp256k1",
     "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1",
     "Library libsecp256k1 (coincurve) 21.0.0 run2 coincurve secp256k1",
     "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519",
@@ -2374,6 +2877,14 @@
     "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl X25519",
     "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
     "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography Ed25519",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography X25519",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography secp256k1",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography Ed25519",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography X25519",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography secp256k1",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography Ed25519",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography P-256",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography X25519",
@@ -2382,6 +2893,8 @@
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography P-256",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography X25519",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography secp256k1",
+    "Library python-ecdsa 0.16.1 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.16.1 run2 python-ecdsa P-256",
     "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
     "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256",
     "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
@@ -2394,69 +2907,150 @@
     "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
     "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
     "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256",
-    "Library OpenSSL 3.0.22 run3 openssl-genpkey P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg X25519",
-    "Library Go 1.18.1 run1 go Ed25519",
-    "Library Go 1.18.1 run1 go P-256",
-    "Library Go 1.18.1 run1 go P-384",
-    "Library Go 1.18.1 run2 go Ed25519",
-    "Library Go 1.18.1 run2 go P-256",
-    "Library Go 1.18.1 run2 go P-384",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey P-256",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey P-384",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey X25519",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey P-256",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey P-384",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey X25519",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey secp256k1"
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey X25519",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey X25519",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey secp256k1"
    ]
   },
   "encoding_v1": {
    "1": [
-    "Library Go 1.23.9 run1 go Ed25519",
-    "Library Go 1.23.9 run1 go X25519",
-    "Library Go 1.23.9 run2 go Ed25519",
-    "Library Go 1.23.9 run2 go X25519",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey X25519",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey X25519",
-    "Library OpenSSL 1.1.1n run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 1.1.1n run1 openssl-genpkey X25519",
-    "Library OpenSSL 1.1.1n run2 openssl-genpkey Ed25519",
-    "Library OpenSSL 1.1.1n run2 openssl-genpkey X25519",
+    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg X25519"
+   ],
+   "10": [
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256"
+   ],
+   "2": [
+    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg P-256"
+   ],
+   "3": [
+    "Library Go 1.11.6 run1 go P-256",
+    "Library Go 1.11.6 run1 go P-384",
+    "Library Go 1.11.6 run2 go P-256",
+    "Library Go 1.11.6 run2 go P-384",
+    "Library Go 1.15.15 run1 go P-256",
+    "Library Go 1.15.15 run1 go P-384",
+    "Library Go 1.15.15 run2 go P-256",
+    "Library Go 1.15.15 run2 go P-384",
+    "Library Go 1.17.13 run1 go P-256",
+    "Library Go 1.17.13 run1 go P-384",
+    "Library Go 1.17.13 run2 go P-256",
+    "Library Go 1.17.13 run2 go P-384",
+    "Library Go 1.18.1 run1 go P-256",
+    "Library Go 1.18.1 run1 go P-384",
+    "Library Go 1.18.1 run2 go P-256",
+    "Library Go 1.18.1 run2 go P-384",
+    "Library Go 1.19.13 run1 go P-256",
+    "Library Go 1.19.13 run1 go P-384",
+    "Library Go 1.19.13 run2 go P-256",
+    "Library Go 1.19.13 run2 go P-384",
+    "Library Go 1.19.8 run1 go P-256",
+    "Library Go 1.19.8 run1 go P-384",
+    "Library Go 1.19.8 run2 go P-256",
+    "Library Go 1.19.8 run2 go P-384",
+    "Library Go 1.20.14 run1 go P-256",
+    "Library Go 1.20.14 run1 go P-384",
+    "Library Go 1.20.14 run2 go P-256",
+    "Library Go 1.20.14 run2 go P-384",
+    "Library Go 1.23.9 run1 go P-256",
+    "Library Go 1.23.9 run2 go P-256",
+    "Library Go 1.24.4 run1 go P-256",
+    "Library Go 1.24.4 run1 go P-384",
+    "Library Go 1.24.4 run2 go P-256",
+    "Library Go 1.24.4 run2 go P-384",
+    "Library Go 1.7.4 run1 go P-256",
+    "Library Go 1.7.4 run1 go P-384",
+    "Library Go 1.7.4 run2 go P-256",
+    "Library Go 1.7.4 run2 go P-384",
+    "Library OpenSSL 1.0.2u-src run1 openssl-ecparam P-256",
+    "Library OpenSSL 1.0.2u-src run2 openssl-ecparam P-256",
+    "Library OpenSSL 1.1.0l run1 openssl-ecparam P-256",
+    "Library OpenSSL 1.1.0l run2 openssl-ecparam P-256",
+    "Library python-ecdsa 0.16.1 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.16.1 run2 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256"
+   ],
+   "4": [
     "Library Go 1.15.15 run1 go Ed25519",
     "Library Go 1.15.15 run2 go Ed25519",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey X25519",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey Ed25519",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey X25519",
-    "Library Go 1.19.8 run1 go Ed25519",
-    "Library Go 1.19.8 run2 go Ed25519",
-    "Library OpenSSL 3.0.22 run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.0.22 run1 openssl-genpkey X25519",
-    "Library OpenSSL 3.0.22 run2 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.0.22 run2 openssl-genpkey X25519",
     "Library Go 1.17.13 run1 go Ed25519",
     "Library Go 1.17.13 run2 go Ed25519",
+    "Library Go 1.18.1 run1 go Ed25519",
+    "Library Go 1.18.1 run2 go Ed25519",
     "Library Go 1.19.13 run1 go Ed25519",
     "Library Go 1.19.13 run2 go Ed25519",
+    "Library Go 1.19.8 run1 go Ed25519",
+    "Library Go 1.19.8 run2 go Ed25519",
     "Library Go 1.20.14 run1 go Ed25519",
     "Library Go 1.20.14 run1 go X25519",
     "Library Go 1.20.14 run2 go Ed25519",
     "Library Go 1.20.14 run2 go X25519",
+    "Library Go 1.23.9 run1 go Ed25519",
+    "Library Go 1.23.9 run1 go X25519",
+    "Library Go 1.23.9 run2 go Ed25519",
+    "Library Go 1.23.9 run2 go X25519",
+    "Library Go 1.24.4 run1 go Ed25519",
+    "Library Go 1.24.4 run1 go X25519",
+    "Library Go 1.24.4 run2 go Ed25519",
+    "Library Go 1.24.4 run2 go X25519",
+    "Library OpenSSL 1.1.1n run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 1.1.1n run1 openssl-genpkey X25519",
+    "Library OpenSSL 1.1.1n run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 1.1.1n run2 openssl-genpkey X25519",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey X25519",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey Ed25519",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.22 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.22 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.22 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.22 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey X25519",
     "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography Ed25519",
     "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography X25519",
     "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography Ed25519",
@@ -2465,57 +3059,24 @@
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography X25519",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography Ed25519",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography X25519",
-    "Library Go 1.18.1 run1 go Ed25519",
-    "Library Go 1.18.1 run2 go Ed25519",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey X25519",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey X25519"
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey X25519",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey X25519"
    ],
-   "10": [
-    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256"
-   ],
-   "2": [
-    "Library Go 1.23.9 run1 go P-256",
-    "Library Go 1.23.9 run2 go P-256",
-    "Library Go 1.15.15 run1 go P-256",
-    "Library Go 1.15.15 run1 go P-384",
-    "Library Go 1.15.15 run2 go P-256",
-    "Library Go 1.15.15 run2 go P-384",
-    "Library Go 1.19.8 run1 go P-256",
-    "Library Go 1.19.8 run1 go P-384",
-    "Library Go 1.19.8 run2 go P-256",
-    "Library Go 1.19.8 run2 go P-384",
-    "Library Go 1.17.13 run1 go P-256",
-    "Library Go 1.17.13 run1 go P-384",
-    "Library Go 1.17.13 run2 go P-256",
-    "Library Go 1.17.13 run2 go P-384",
-    "Library Go 1.19.13 run1 go P-256",
-    "Library Go 1.19.13 run1 go P-384",
-    "Library Go 1.19.13 run2 go P-256",
-    "Library Go 1.19.13 run2 go P-384",
-    "Library Go 1.20.14 run1 go P-256",
-    "Library Go 1.20.14 run1 go P-384",
-    "Library Go 1.20.14 run2 go P-256",
-    "Library Go 1.20.14 run2 go P-384",
-    "Library OpenSSL 1.0.2u run1 openssl-ecparam P-256",
-    "Library OpenSSL 1.0.2u run2 openssl-ecparam P-256",
-    "Library python-ecdsa 0.16.1 run1 python-ecdsa P-256",
-    "Library python-ecdsa 0.16.1 run2 python-ecdsa P-256",
-    "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
-    "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
-    "Library Go 1.18.1 run1 go P-256",
-    "Library Go 1.18.1 run1 go P-384",
-    "Library Go 1.18.1 run2 go P-256",
-    "Library Go 1.18.1 run2 go P-384"
-   ],
-   "3": [
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-256",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-384",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-256",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-384",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1",
+   "5": [
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey secp256k1",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey secp256k1",
@@ -2534,62 +3095,41 @@
     "Library OpenSSL 3.0.22 run2 openssl-genpkey P-256",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey P-384",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey P-256",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey P-384",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey P-256",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey P-384",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey P-256",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey P-384",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography P-256",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography secp256k1",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography P-256",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography secp256k1",
-    "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
-    "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
-    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography P-256",
-    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography secp256k1",
-    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography P-256",
-    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography secp256k1",
     "Library OpenSSL 3.0.22 run3 openssl-genpkey P-256",
     "Library OpenSSL 3.0.2 run1 openssl-genpkey P-256",
     "Library OpenSSL 3.0.2 run1 openssl-genpkey P-384",
     "Library OpenSSL 3.0.2 run1 openssl-genpkey secp256k1",
     "Library OpenSSL 3.0.2 run2 openssl-genpkey P-256",
     "Library OpenSSL 3.0.2 run2 openssl-genpkey P-384",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey secp256k1"
-   ],
-   "4": [
-    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg X25519"
-   ],
-   "5": [
-    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg P-256"
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey secp256k1",
+    "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography secp256k1",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography secp256k1",
+    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography P-256",
+    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography secp256k1",
+    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography P-256",
+    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography secp256k1",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey secp256k1"
    ],
    "6": [
     "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1",
@@ -2617,102 +3157,130 @@
   },
   "nonce_v1": {
    "1": [
+    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg P-256"
+   ],
+   "2": [
+    "Library Go 1.11.6 run1 go P-256",
+    "Library Go 1.11.6 run1 go P-384",
+    "Library Go 1.11.6 run2 go P-256",
+    "Library Go 1.11.6 run2 go P-384",
+    "Library Go 1.15.15 run1 go P-256",
+    "Library Go 1.15.15 run1 go P-384",
+    "Library Go 1.15.15 run2 go P-256",
+    "Library Go 1.15.15 run2 go P-384",
+    "Library Go 1.17.13 run1 go P-256",
+    "Library Go 1.17.13 run1 go P-384",
+    "Library Go 1.17.13 run2 go P-256",
+    "Library Go 1.17.13 run2 go P-384",
+    "Library Go 1.18.1 run1 go P-256",
+    "Library Go 1.18.1 run1 go P-384",
+    "Library Go 1.18.1 run2 go P-256",
+    "Library Go 1.18.1 run2 go P-384",
+    "Library Go 1.19.13 run1 go P-256",
+    "Library Go 1.19.13 run1 go P-384",
+    "Library Go 1.19.13 run2 go P-256",
+    "Library Go 1.19.13 run2 go P-384",
+    "Library Go 1.19.8 run1 go P-256",
+    "Library Go 1.19.8 run1 go P-384",
+    "Library Go 1.19.8 run2 go P-256",
+    "Library Go 1.19.8 run2 go P-384",
+    "Library Go 1.20.14 run1 go P-256",
+    "Library Go 1.20.14 run1 go P-384",
+    "Library Go 1.20.14 run2 go P-256",
+    "Library Go 1.20.14 run2 go P-384",
     "Library Go 1.23.9 run1 go P-256",
     "Library Go 1.23.9 run2 go P-256",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-256",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-384",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-256",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-384",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1",
+    "Library Go 1.24.4 run1 go P-256",
+    "Library Go 1.24.4 run1 go P-384",
+    "Library Go 1.24.4 run2 go P-256",
+    "Library Go 1.24.4 run2 go P-384",
+    "Library Go 1.7.4 run1 go P-256",
+    "Library Go 1.7.4 run1 go P-384",
+    "Library Go 1.7.4 run2 go P-256",
+    "Library Go 1.7.4 run2 go P-384",
+    "Library OpenSSL 1.0.2u-src run1 openssl-ecparam P-256",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.0.2u-src run2 openssl-ecparam P-256",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.0l run1 openssl-ecparam P-256",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.0l run2 openssl-ecparam P-256",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey secp256k1",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey secp256k1",
     "Library OpenSSL 1.1.1n run2 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1n run2 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1n run2 openssl-genpkey secp256k1",
-    "Library Go 1.15.15 run1 go P-256",
-    "Library Go 1.15.15 run1 go P-384",
-    "Library Go 1.15.15 run2 go P-256",
-    "Library Go 1.15.15 run2 go P-384",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1",
-    "Library Go 1.19.8 run1 go P-256",
-    "Library Go 1.19.8 run1 go P-384",
-    "Library Go 1.19.8 run2 go P-256",
-    "Library Go 1.19.8 run2 go P-384",
     "Library OpenSSL 3.0.22 run1 openssl-genpkey P-256",
     "Library OpenSSL 3.0.22 run1 openssl-genpkey P-384",
     "Library OpenSSL 3.0.22 run1 openssl-genpkey secp256k1",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey P-256",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey P-384",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey secp256k1",
-    "Library Go 1.17.13 run1 go P-256",
-    "Library Go 1.17.13 run1 go P-384",
-    "Library Go 1.17.13 run2 go P-256",
-    "Library Go 1.17.13 run2 go P-384",
-    "Library Go 1.19.13 run1 go P-256",
-    "Library Go 1.19.13 run1 go P-384",
-    "Library Go 1.19.13 run2 go P-256",
-    "Library Go 1.19.13 run2 go P-384",
-    "Library Go 1.20.14 run1 go P-256",
-    "Library Go 1.20.14 run1 go P-384",
-    "Library Go 1.20.14 run2 go P-256",
-    "Library Go 1.20.14 run2 go P-384",
-    "Library OpenSSL 1.0.2u run1 openssl-ecparam P-256",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey P-256",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey P-384",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.0.2u run2 openssl-ecparam P-256",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey P-256",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey P-384",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey P-256",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey P-384",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography P-256",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography secp256k1",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography P-256",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography secp256k1",
-    "Library python-ecdsa 0.16.1 run1 python-ecdsa P-256",
-    "Library python-ecdsa 0.16.1 run2 python-ecdsa P-256",
-    "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
-    "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
-    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography P-256",
-    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography secp256k1",
-    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography P-256",
-    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography secp256k1",
-    "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
-    "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256",
-    "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
-    "Library python-ecdsa 0.19.2 run2 python-ecdsa-rfc6979 P-256",
     "Library OpenSSL 3.0.22 run3 openssl-genpkey P-256",
-    "Library Go 1.18.1 run1 go P-256",
-    "Library Go 1.18.1 run1 go P-384",
-    "Library Go 1.18.1 run2 go P-256",
-    "Library Go 1.18.1 run2 go P-384",
     "Library OpenSSL 3.0.2 run1 openssl-genpkey P-256",
     "Library OpenSSL 3.0.2 run1 openssl-genpkey P-384",
     "Library OpenSSL 3.0.2 run1 openssl-genpkey secp256k1",
     "Library OpenSSL 3.0.2 run2 openssl-genpkey P-256",
     "Library OpenSSL 3.0.2 run2 openssl-genpkey P-384",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey secp256k1"
-   ],
-   "2": [
-    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg P-256"
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey secp256k1",
+    "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography secp256k1",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography secp256k1",
+    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography P-256",
+    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography secp256k1",
+    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography P-256",
+    "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography secp256k1",
+    "Library python-ecdsa 0.16.1 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.16.1 run2 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa-rfc6979 P-256",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey secp256k1"
    ],
    "3": [
     "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1",
@@ -2731,133 +3299,176 @@
   },
   "scalar_v1": {
    "1": [
-    "Library Go 1.23.9 run1 go Ed25519",
-    "Library Go 1.23.9 run1 go X25519",
-    "Library Go 1.23.9 run2 go Ed25519",
-    "Library Go 1.23.9 run2 go X25519",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey Ed25519",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg Ed25519",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg Ed25519",
-    "Library OpenSSL 1.1.1n run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 1.1.1n run2 openssl-genpkey Ed25519",
     "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg Ed25519",
     "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg Ed25519",
-    "Library Go 1.15.15 run1 go Ed25519",
-    "Library Go 1.15.15 run2 go Ed25519",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg Ed25519",
     "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg Ed25519",
     "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg Ed25519",
-    "Library Go 1.19.8 run1 go Ed25519",
-    "Library Go 1.19.8 run2 go Ed25519",
-    "Library OpenSSL 3.0.22 run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.0.22 run2 openssl-genpkey Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg Ed25519",
+    "Library Go 1.15.15 run1 go Ed25519",
+    "Library Go 1.15.15 run2 go Ed25519",
     "Library Go 1.17.13 run1 go Ed25519",
     "Library Go 1.17.13 run2 go Ed25519",
+    "Library Go 1.18.1 run1 go Ed25519",
+    "Library Go 1.18.1 run2 go Ed25519",
     "Library Go 1.19.13 run1 go Ed25519",
     "Library Go 1.19.13 run2 go Ed25519",
+    "Library Go 1.19.8 run1 go Ed25519",
+    "Library Go 1.19.8 run2 go Ed25519",
     "Library Go 1.20.14 run1 go Ed25519",
     "Library Go 1.20.14 run1 go X25519",
     "Library Go 1.20.14 run2 go Ed25519",
     "Library Go 1.20.14 run2 go X25519",
+    "Library Go 1.23.9 run1 go Ed25519",
+    "Library Go 1.23.9 run1 go X25519",
+    "Library Go 1.23.9 run2 go Ed25519",
+    "Library Go 1.23.9 run2 go X25519",
+    "Library Go 1.24.4 run1 go Ed25519",
+    "Library Go 1.24.4 run1 go X25519",
+    "Library Go 1.24.4 run2 go Ed25519",
+    "Library Go 1.24.4 run2 go X25519",
+    "Library OpenSSL 1.1.1n run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 1.1.1n run2 openssl-genpkey Ed25519",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey Ed25519",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey Ed25519",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography Ed25519",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography Ed25519",
+    "Library OpenSSL 3.0.22 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.22 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey Ed25519",
     "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519",
     "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519",
     "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl Ed25519",
     "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl X25519",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography Ed25519",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography Ed25519",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography Ed25519",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg Ed25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg Ed25519",
-    "Library Go 1.18.1 run1 go Ed25519",
-    "Library Go 1.18.1 run2 go Ed25519",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey Ed25519",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey Ed25519"
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey Ed25519"
    ],
    "2": [
-    "Library Go 1.23.9 run1 go P-256",
-    "Library Go 1.23.9 run2 go P-256",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-256",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-384",
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-256",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-384",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg P-256",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg P-256",
+    "Library Go 1.11.6 run1 go P-256",
+    "Library Go 1.11.6 run1 go P-384",
+    "Library Go 1.11.6 run2 go P-256",
+    "Library Go 1.11.6 run2 go P-384",
+    "Library Go 1.15.15 run1 go P-256",
+    "Library Go 1.15.15 run1 go P-384",
+    "Library Go 1.15.15 run2 go P-256",
+    "Library Go 1.15.15 run2 go P-384",
+    "Library Go 1.17.13 run1 go P-256",
+    "Library Go 1.17.13 run1 go P-384",
+    "Library Go 1.17.13 run2 go P-256",
+    "Library Go 1.17.13 run2 go P-384",
+    "Library Go 1.18.1 run1 go P-256",
+    "Library Go 1.18.1 run1 go P-384",
+    "Library Go 1.18.1 run2 go P-256",
+    "Library Go 1.18.1 run2 go P-384",
+    "Library Go 1.19.13 run1 go P-256",
+    "Library Go 1.19.13 run1 go P-384",
+    "Library Go 1.19.13 run2 go P-256",
+    "Library Go 1.19.13 run2 go P-384",
+    "Library Go 1.19.8 run1 go P-256",
+    "Library Go 1.19.8 run1 go P-384",
+    "Library Go 1.19.8 run2 go P-256",
+    "Library Go 1.19.8 run2 go P-384",
+    "Library Go 1.20.14 run1 go P-256",
+    "Library Go 1.20.14 run1 go P-384",
+    "Library Go 1.20.14 run2 go P-256",
+    "Library Go 1.20.14 run2 go P-384",
+    "Library Go 1.23.9 run1 go P-256",
+    "Library Go 1.23.9 run2 go P-256",
+    "Library Go 1.24.4 run1 go P-256",
+    "Library Go 1.24.4 run1 go P-384",
+    "Library Go 1.24.4 run2 go P-256",
+    "Library Go 1.24.4 run2 go P-384",
+    "Library Go 1.7.4 run1 go P-256",
+    "Library Go 1.7.4 run1 go P-384",
+    "Library Go 1.7.4 run2 go P-256",
+    "Library Go 1.7.4 run2 go P-384",
+    "Library OpenSSL 1.0.2u-src run1 openssl-ecparam P-256",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.0.2u-src run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.0.2u-src run2 openssl-ecparam P-256",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.0.2u-src run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.0l run1 openssl-ecparam P-256",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.0l run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.0l run2 openssl-ecparam P-256",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.0l run2 openssl-genpkey secp256k1",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1n run1 openssl-genpkey secp256k1",
     "Library OpenSSL 1.1.1n run2 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1n run2 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1n run2 openssl-genpkey secp256k1",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg P-256",
-    "Library Go 1.15.15 run1 go P-256",
-    "Library Go 1.15.15 run1 go P-384",
-    "Library Go 1.15.15 run2 go P-256",
-    "Library Go 1.15.15 run2 go P-384",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey P-256",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey P-384",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1",
-    "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg P-256",
-    "Library Go 1.19.8 run1 go P-256",
-    "Library Go 1.19.8 run1 go P-384",
-    "Library Go 1.19.8 run2 go P-256",
-    "Library Go 1.19.8 run2 go P-384",
     "Library OpenSSL 3.0.22 run1 openssl-genpkey P-256",
     "Library OpenSSL 3.0.22 run1 openssl-genpkey P-384",
     "Library OpenSSL 3.0.22 run1 openssl-genpkey secp256k1",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey P-256",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey P-384",
     "Library OpenSSL 3.0.22 run2 openssl-genpkey secp256k1",
-    "Library Go 1.17.13 run1 go P-256",
-    "Library Go 1.17.13 run1 go P-384",
-    "Library Go 1.17.13 run2 go P-256",
-    "Library Go 1.17.13 run2 go P-384",
-    "Library Go 1.19.13 run1 go P-256",
-    "Library Go 1.19.13 run1 go P-384",
-    "Library Go 1.19.13 run2 go P-256",
-    "Library Go 1.19.13 run2 go P-384",
-    "Library Go 1.20.14 run1 go P-256",
-    "Library Go 1.20.14 run1 go P-384",
-    "Library Go 1.20.14 run2 go P-256",
-    "Library Go 1.20.14 run2 go P-384",
-    "Library OpenSSL 1.0.2u run1 openssl-ecparam P-256",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey P-256",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey P-384",
-    "Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.0.2u run2 openssl-ecparam P-256",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey P-256",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey P-384",
-    "Library OpenSSL 1.0.2u run2 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-256",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey P-384",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey P-256",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey P-384",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography P-256",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography secp256k1",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography P-256",
-    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography secp256k1",
-    "Library python-ecdsa 0.16.1 run1 python-ecdsa P-256",
-    "Library python-ecdsa 0.16.1 run2 python-ecdsa P-256",
+    "Library OpenSSL 3.0.22 run3 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey secp256k1",
     "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1",
     "Library libsecp256k1 (coincurve) 21.0.0 run2 coincurve secp256k1",
     "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
     "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography secp256k1",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography P-256",
+    "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography secp256k1",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography P-256",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography secp256k1",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography P-256",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography secp256k1",
+    "Library python-ecdsa 0.16.1 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.16.1 run2 python-ecdsa P-256",
     "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
     "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256",
     "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
@@ -2867,45 +3478,42 @@
     "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
     "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
     "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256",
-    "Library OpenSSL 3.0.22 run3 openssl-genpkey P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg P-256",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg P-256",
-    "Library Go 1.18.1 run1 go P-256",
-    "Library Go 1.18.1 run1 go P-384",
-    "Library Go 1.18.1 run2 go P-256",
-    "Library Go 1.18.1 run2 go P-384",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey P-256",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey P-384",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey secp256k1",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey P-256",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey P-384",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey secp256k1"
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-256",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-384",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey secp256k1"
    ],
    "3": [
-    "Library OpenSSL 3.3.7 run1 openssl-genpkey X25519",
-    "Library OpenSSL 3.3.7 run2 openssl-genpkey X25519",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run1 gpg X25519",
     "Library GnuPG (libgcrypt) 2.2.12 libgcrypt-1.8.4 run2 gpg X25519",
-    "Library OpenSSL 1.1.1n run1 openssl-genpkey X25519",
-    "Library OpenSSL 1.1.1n run2 openssl-genpkey X25519",
     "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run1 gpg X25519",
     "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.8.8 run2 gpg X25519",
-    "Library OpenSSL 1.1.1w run1 openssl-genpkey X25519",
-    "Library OpenSSL 1.1.1w run2 openssl-genpkey X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg X25519",
     "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run1 gpg X25519",
     "Library GnuPG (libgcrypt) 2.2.40 libgcrypt-1.10.1 run2 gpg X25519",
-    "Library OpenSSL 3.0.22 run1 openssl-genpkey X25519",
-    "Library OpenSSL 3.0.22 run2 openssl-genpkey X25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg X25519",
+    "Library OpenSSL 1.1.1n run1 openssl-genpkey X25519",
+    "Library OpenSSL 1.1.1n run2 openssl-genpkey X25519",
     "Library OpenSSL 1.1.1w run1 openssl-genpkey X25519",
     "Library OpenSSL 1.1.1w run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.22 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.22 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.2 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.2 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.3.7 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.3.7 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.5.9 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.5.9 run2 openssl-genpkey X25519",
     "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run1 python-cryptography X25519",
     "Library python-cryptography 3.4.8 (OpenSSL 1.1.1l  24 Aug 2021) run2 python-cryptography X25519",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run1 python-cryptography X25519",
     "Library python-cryptography 50.0.2 (OpenSSL 4.0.3 29 Sep 2026) run2 python-cryptography X25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run1 gpg X25519",
-    "Library GnuPG (libgcrypt) 2.2.27 libgcrypt-1.9.4 run2 gpg X25519",
-    "Library OpenSSL 3.0.2 run1 openssl-genpkey X25519",
-    "Library OpenSSL 3.0.2 run2 openssl-genpkey X25519"
+    "Library OpenSSL 1.1.1w-src run1 openssl-genpkey X25519",
+    "Library OpenSSL 1.1.1w-src run2 openssl-genpkey X25519"
    ],
    "4": [
     "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256"
@@ -3056,6 +3664,66 @@
    "encoding_v1": 10000,
    "nonce_v1": 0,
    "scalar_v1": 10000
+  },
+  "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg Ed25519": {
+   "control_mod3": 10000,
+   "encoding_v1": 10000,
+   "nonce_v1": 0,
+   "scalar_v1": 10000
+  },
+  "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg P-256": {
+   "control_mod3": 10000,
+   "encoding_v1": 10000,
+   "nonce_v1": 30000,
+   "scalar_v1": 10000
+  },
+  "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run1 gpg X25519": {
+   "control_mod3": 10000,
+   "encoding_v1": 10000,
+   "nonce_v1": 0,
+   "scalar_v1": 10000
+  },
+  "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg Ed25519": {
+   "control_mod3": 10000,
+   "encoding_v1": 10000,
+   "nonce_v1": 0,
+   "scalar_v1": 10000
+  },
+  "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg P-256": {
+   "control_mod3": 10000,
+   "encoding_v1": 10000,
+   "nonce_v1": 30000,
+   "scalar_v1": 10000
+  },
+  "Library GnuPG (libgcrypt) 2.4.7 libgcrypt-1.11.0 run2 gpg X25519": {
+   "control_mod3": 10000,
+   "encoding_v1": 10000,
+   "nonce_v1": 0,
+   "scalar_v1": 10000
+  },
+  "Library Go 1.11.6 run1 go P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Go 1.11.6 run1 go P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Go 1.11.6 run2 go P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Go 1.11.6 run2 go P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
   },
   "Library Go 1.15.15 run1 go Ed25519": {
    "control_mod3": 100000,
@@ -3321,49 +3989,169 @@
    "nonce_v1": 0,
    "scalar_v1": 100000
   },
-  "Library OpenSSL 1.0.2u run1 openssl-ecparam P-256": {
+  "Library Go 1.24.4 run1 go Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Go 1.24.4 run1 go P-256": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
    "scalar_v1": 100000
   },
-  "Library OpenSSL 1.0.2u run1 openssl-genpkey P-256": {
+  "Library Go 1.24.4 run1 go P-384": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
    "scalar_v1": 100000
   },
-  "Library OpenSSL 1.0.2u run1 openssl-genpkey P-384": {
+  "Library Go 1.24.4 run1 go X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Go 1.24.4 run2 go Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Go 1.24.4 run2 go P-256": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
    "scalar_v1": 100000
   },
-  "Library OpenSSL 1.0.2u run1 openssl-genpkey secp256k1": {
+  "Library Go 1.24.4 run2 go P-384": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
    "scalar_v1": 100000
   },
-  "Library OpenSSL 1.0.2u run2 openssl-ecparam P-256": {
+  "Library Go 1.24.4 run2 go X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Go 1.7.4 run1 go P-256": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
    "scalar_v1": 100000
   },
-  "Library OpenSSL 1.0.2u run2 openssl-genpkey P-256": {
+  "Library Go 1.7.4 run1 go P-384": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
    "scalar_v1": 100000
   },
-  "Library OpenSSL 1.0.2u run2 openssl-genpkey P-384": {
+  "Library Go 1.7.4 run2 go P-256": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
    "scalar_v1": 100000
   },
-  "Library OpenSSL 1.0.2u run2 openssl-genpkey secp256k1": {
+  "Library Go 1.7.4 run2 go P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.0.2u-src run1 openssl-ecparam P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.0.2u-src run1 openssl-genpkey P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.0.2u-src run1 openssl-genpkey secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.0.2u-src run2 openssl-ecparam P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.0.2u-src run2 openssl-genpkey P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.0.2u-src run2 openssl-genpkey secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.0l run1 openssl-ecparam P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.0l run1 openssl-genpkey P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.0l run1 openssl-genpkey P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.0l run1 openssl-genpkey secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.0l run2 openssl-ecparam P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.0l run2 openssl-genpkey P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.0l run2 openssl-genpkey P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.0l run2 openssl-genpkey secp256k1": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
@@ -3484,6 +4272,66 @@
    "scalar_v1": 100000
   },
   "Library OpenSSL 1.1.1w run2 openssl-genpkey secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run1 openssl-genpkey Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run1 openssl-genpkey P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run1 openssl-genpkey X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run1 openssl-genpkey secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run2 openssl-genpkey Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run2 openssl-genpkey P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run2 openssl-genpkey X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 1.1.1w-src run2 openssl-genpkey secp256k1": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
@@ -3670,6 +4518,66 @@
    "scalar_v1": 100000
   },
   "Library OpenSSL 3.3.7 run2 openssl-genpkey secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run1 openssl-genpkey Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run1 openssl-genpkey P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run1 openssl-genpkey P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run1 openssl-genpkey X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run1 openssl-genpkey secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run2 openssl-genpkey Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run2 openssl-genpkey P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run2 openssl-genpkey P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run2 openssl-genpkey X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library OpenSSL 3.5.9 run2 openssl-genpkey secp256k1": {
    "control_mod3": 100000,
    "encoding_v1": 100000,
    "nonce_v1": 300000,
