@@ -58,7 +58,7 @@
 
 // ── 4-bit S-box (S4) and inverse ─────────────────────────────────────
 
-const S4: [u8; 16] = [
+pub(crate) const S4: [u8; 16] = [
     0xc, 0x6, 0x9, 0x0, 0x1, 0xa, 0x2, 0xb, 0x3, 0x8, 0x5, 0xd, 0x4, 0xe, 0x7, 0xf,
 ];
 const S4_INV: [u8; 16] = [
@@ -67,7 +67,7 @@ const S4_INV: [u8; 16] = [
 
 // ── 8-bit S-box (S8) and inverse — paper Appendix A ──────────────────
 
-const S8: [u8; 256] = [
+pub(crate) const S8: [u8; 256] = [
     0x65, 0x4c, 0x6a, 0x42, 0x4b, 0x63, 0x43, 0x6b, 0x55, 0x75, 0x5a, 0x7a, 0x53, 0x73, 0x5b, 0x7b,
     0x35, 0x8c, 0x3a, 0x81, 0x89, 0x33, 0x80, 0x3b, 0x95, 0x25, 0x98, 0x2a, 0x90, 0x23, 0x99, 0x2b,
     0xe5, 0xcc, 0xe8, 0xc1, 0xc9, 0xe0, 0xc0, 0xe9, 0xd5, 0xf5, 0xd8, 0xf8, 0xd0, 0xf0, 0xd9, 0xf9,
@@ -107,7 +107,7 @@ const S8_INV: [u8; 256] = [
 
 // ── Tweakey cell permutation P_T ─────────────────────────────────────
 
-const P_T: [usize; 16] = [9, 15, 8, 13, 10, 14, 12, 11, 0, 1, 2, 3, 4, 5, 6, 7];
+pub(crate) const P_T: [usize; 16] = [9, 15, 8, 13, 10, 14, 12, 11, 0, 1, 2, 3, 4, 5, 6, 7];
 
 // ── 6-bit LFSR for round constants ───────────────────────────────────
 //
@@ -116,7 +116,7 @@ const P_T: [usize; 16] = [9, 15, 8, 13, 10, 14, 12, 11, 0, 1, 2, 3, 4, 5, 6, 7];
 // starting from `rc = 0`.  Output sequence is `1, 3, 7, 0xF, …`.
 
 #[inline]
-fn next_rc(rc: u8) -> u8 {
+pub(crate) fn next_rc(rc: u8) -> u8 {
     ((rc << 1) ^ ((rc >> 5) & 1) ^ ((rc >> 4) & 1) ^ 1) & 0x3F
 }
 
@@ -127,7 +127,7 @@ fn next_rc(rc: u8) -> u8 {
 // LFSR3 (TK3) is unused here but defined for completeness in comments.
 
 #[inline]
-fn lfsr2_4(x: u8) -> u8 {
+pub(crate) fn lfsr2_4(x: u8) -> u8 {
     let top = (x >> 3) & 1;
     let next = (x >> 2) & 1;
     ((x << 1) & 0xF) | (top ^ next)
@@ -139,7 +139,7 @@ fn lfsr2_4(x: u8) -> u8 {
 // pack/unpack against the original byte buffer.
 
 #[inline]
-fn shift_rows(state: &mut [u8; 16]) {
+pub(crate) fn shift_rows(state: &mut [u8; 16]) {
     // row i rotated right by i cells: new[row, col] = old[row, (col - row) mod 4]
     let s = *state;
     // row 0 unchanged
@@ -175,7 +175,7 @@ fn inv_shift_rows(state: &mut [u8; 16]) {
 }
 
 #[inline]
-fn mix_columns(state: &mut [u8; 16]) {
+pub(crate) fn mix_columns(state: &mut [u8; 16]) {
     for col in 0..4 {
         let a = state[col];
         let b = state[4 + col];
@@ -212,7 +212,7 @@ fn inv_mix_columns(state: &mut [u8; 16]) {
 
 // ── 4-bit cell pack/unpack ───────────────────────────────────────────
 
-fn bytes_to_nibbles(bytes: &[u8; 8]) -> [u8; 16] {
+pub(crate) fn bytes_to_nibbles(bytes: &[u8; 8]) -> [u8; 16] {
     let mut s = [0u8; 16];
     for i in 0..8 {
         s[2 * i] = bytes[i] >> 4;
@@ -221,7 +221,7 @@ fn bytes_to_nibbles(bytes: &[u8; 8]) -> [u8; 16] {
     s
 }
 
-fn nibbles_to_bytes(s: &[u8; 16]) -> [u8; 8] {
+pub(crate) fn nibbles_to_bytes(s: &[u8; 16]) -> [u8; 8] {
     let mut out = [0u8; 8];
     for i in 0..8 {
         out[i] = (s[2 * i] << 4) | (s[2 * i + 1] & 0xF);
@@ -398,7 +398,7 @@ impl Skinny128_128 {
 // ── Tweakey permutation helper ───────────────────────────────────────
 
 #[inline]
-fn permute_tk(tk: &[u8; 16]) -> [u8; 16] {
+pub(crate) fn permute_tk(tk: &[u8; 16]) -> [u8; 16] {
     let mut out = [0u8; 16];
     for i in 0..16 {
         out[i] = tk[P_T[i]];

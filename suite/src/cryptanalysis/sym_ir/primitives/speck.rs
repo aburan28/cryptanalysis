@@ -12,10 +12,7 @@ use crate::cryptanalysis::sym_ir::{
     ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive,
 };
 
-const ALPHA: usize = 8;
-const BETA: usize = 3;
-
-fn build(name: &str, n: usize, m: usize, t: usize) -> Primitive {
+fn build(name: &str, n: usize, m: usize, t: usize, alpha: usize, beta: usize) -> Primitive {
     let rounds = (0..t)
         .map(|i| {
             round(vec![
@@ -25,7 +22,7 @@ fn build(name: &str, n: usize, m: usize, t: usize) -> Primitive {
                         ArxOp::Rotl {
                             dst: 1,
                             src: 1,
-                            k: n - ALPHA,
+                            k: n - alpha,
                         },
                         ArxOp::Add { dst: 1, a: 1, b: 0 },
                     ],
@@ -40,7 +37,7 @@ fn build(name: &str, n: usize, m: usize, t: usize) -> Primitive {
                         ArxOp::Rotl {
                             dst: 0,
                             src: 0,
-                            k: BETA,
+                            k: beta,
                         },
                         ArxOp::Xor { dst: 0, a: 0, b: 1 },
                     ],
@@ -55,7 +52,7 @@ fn build(name: &str, n: usize, m: usize, t: usize) -> Primitive {
                 ArxOp::Rotl {
                     dst: m,
                     src: 1,
-                    k: n - ALPHA,
+                    k: n - alpha,
                 },
                 ArxOp::Add { dst: m, a: 0, b: m },
                 ArxOp::XorConst {
@@ -65,7 +62,7 @@ fn build(name: &str, n: usize, m: usize, t: usize) -> Primitive {
                 ArxOp::Rotl {
                     dst: 0,
                     src: 0,
-                    k: BETA,
+                    k: beta,
                 },
                 ArxOp::Xor { dst: 0, a: 0, b: m },
             ];
@@ -99,17 +96,123 @@ fn build(name: &str, n: usize, m: usize, t: usize) -> Primitive {
 /// Speck64/128: 64-bit block, 128-bit key, 27 rounds
 /// (`symmetric::speck::Speck64_128`).
 pub fn speck64_128() -> Primitive {
-    build("SPECK64/128", 32, 4, 27)
+    build("SPECK64/128", 32, 4, 27, 8, 3)
 }
 
 /// Speck128/128: 128-bit block, 128-bit key, 32 rounds
 /// (`symmetric::speck::Speck128_128`).
 pub fn speck128_128() -> Primitive {
-    build("SPECK128/128", 64, 2, 32)
+    build("SPECK128/128", 64, 2, 32, 8, 3)
 }
 
 /// Speck128/256: 128-bit block, 256-bit key, 34 rounds
 /// (`symmetric::speck::Speck128_256`).
 pub fn speck128_256() -> Primitive {
-    build("SPECK128/256", 64, 4, 34)
+    build("SPECK128/256", 64, 4, 34, 8, 3)
+}
+
+/// Speck32/64: 32-bit block, 64-bit key (`m = 4` words), 22 rounds, rotation
+/// amounts `(alpha, beta) = (7, 2)`. There is no implementation of this size
+/// in `symmetric::speck`; the description is gated against an independent
+/// size-generic reference written in this file's tests (see there for the
+/// provenance of the parameters and vectors).
+pub fn speck32_64() -> Primitive {
+    build("SPECK32/64", 16, 4, 22, 7, 2)
+}
+
+/// Speck48/72: 48-bit block, 72-bit key (`m = 3`), 22 rounds,
+/// `(alpha, beta) = (8, 3)`; gated like [`speck32_64`].
+pub fn speck48_72() -> Primitive {
+    build("SPECK48/72", 24, 3, 22, 8, 3)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::cryptanalysis::sym_ir::eval;
+    use crate::cryptanalysis::sym_ir::primitives::testutil::{rand_vec, rng, RANDOM_PAIRS};
+    use crate::symmetric::speck as r;
+
+    /// Size-generic Speck written from the algorithm (words are `n`-bit,
+    /// bytes little-endian; block `(y, x)`, key `(k_0, l_0, .. l_{m-2})`),
+    /// with `t` rounds.
+    fn generic(n: usize, m: usize, t: usize, a: usize, b: usize, key: &[u8], pt: &[u8]) -> Vec<u8> {
+        let nb = n / 8;
+        let mask = if n == 64 { u64::MAX } else { (1u64 << n) - 1 };
+        let rd = |v: &[u8], i: usize| {
+            let mut w = [0u8; 8];
+            w[..nb].copy_from_slice(&v[i * nb..(i + 1) * nb]);
+            u64::from_le_bytes(w)
+        };
+        let ror = |x: u64, k: usize| ((x >> k) | (x << (n - k))) & mask;
+        let rol = |x: u64, k: usize| ((x << k) | (x >> (n - k))) & mask;
+        let mut ks = vec![rd(key, 0)];
+        let mut l: Vec<u64> = (1..m).map(|i| rd(key, i)).collect();
+        for i in 0..t - 1 {
+            let new_l = (ks[i].wrapping_add(ror(l[i], a)) & mask) ^ i as u64;
+            l.push(new_l);
+            ks.push(rol(ks[i], b) ^ new_l);
+        }
+        let (mut y, mut x) = (rd(pt, 0), rd(pt, 1));
+        for k in ks {
+            x = (ror(x, a).wrapping_add(y) & mask) ^ k;
+            y = rol(y, b) ^ x;
+        }
+        let mut out = Vec::new();
+        for w in [y, x] {
+            out.extend_from_slice(&w.to_le_bytes()[..nb]);
+        }
+        out
+    }
+
+    #[test]
+    fn generic_reference_reproduces_existing_speck() {
+        // The size-generic reference is itself checked against the in-repo
+        // 64/128 and 128/128 implementations before it gates new sizes.
+        let mut g = rng(0xB101);
+        for _ in 0..RANDOM_PAIRS {
+            let (k, pt) = (rand_vec(&mut g, 16), rand_vec(&mut g, 8));
+            let mut b: [u8; 8] = pt.clone().try_into().unwrap();
+            r::Speck64_128::new(k.as_slice().try_into().unwrap()).encrypt_block(&mut b);
+            assert_eq!(generic(32, 4, 27, 8, 3, &k, &pt), b.to_vec());
+            let pt = rand_vec(&mut g, 16);
+            let mut b: [u8; 16] = pt.clone().try_into().unwrap();
+            r::Speck128_128::new(k.as_slice().try_into().unwrap()).encrypt_block(&mut b);
+            assert_eq!(generic(64, 2, 32, 8, 3, &k, &pt), b.to_vec());
+        }
+    }
+
+    /// Speck32/64 and Speck48/72 against the generic reference: 1,000
+    /// seeded random pairs and every reduced round count. The parameters
+    /// (`n, m, T, alpha, beta`) are the Speck paper's; no paper test
+    /// vectors are readable from this repository, so the reference
+    /// outputs are self-generated, not paper vectors.
+    #[test]
+    fn small_sizes_match_generic_reference() {
+        let mut g = rng(0xB102);
+        for (p, n, m, t, a, b) in [
+            (speck32_64(), 16usize, 4usize, 22usize, 7usize, 2usize),
+            (speck48_72(), 24, 3, 22, 8, 3),
+        ] {
+            p.validate().unwrap();
+            assert_eq!(p.rounds.len(), t);
+            for _ in 0..RANDOM_PAIRS {
+                let (k, pt) = (rand_vec(&mut g, m * n / 8), rand_vec(&mut g, n / 4));
+                assert_eq!(
+                    eval(&p, &k, &pt),
+                    generic(n, m, t, a, b, &k, &pt),
+                    "{}",
+                    p.name
+                );
+            }
+            for rr in 1..t {
+                let (k, pt) = (rand_vec(&mut g, m * n / 8), rand_vec(&mut g, n / 4));
+                let want = generic(n, m, rr, a, b, &k, &pt);
+                assert_eq!(
+                    crate::cryptanalysis::sym_ir::eval_rounds(&p, &k, &pt, rr),
+                    want
+                );
+            }
+        }
+    }
 }

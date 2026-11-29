@@ -9,13 +9,13 @@
 //! 12, rotation amounts of 16/12/8/7, and a 64-bit byte counter (vs
 //! 128-bit).
 
-const IV: [u32; 8] = [
+pub(crate) const IV: [u32; 8] = [
     0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
 ];
 
 /// RFC 7693 §2.7 — same permutation table as BLAKE2b but only the
 /// first 10 rows are used.
-const SIGMA: [[usize; 16]; 10] = [
+pub(crate) const SIGMA: [[usize; 16]; 10] = [
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     [14, 10, 4, 8, 9, 15, 13, 6, 1, 12, 0, 2, 11, 7, 5, 3],
     [11, 8, 12, 0, 5, 2, 15, 13, 10, 14, 3, 6, 7, 1, 9, 4],
@@ -44,7 +44,7 @@ fn g(v: &mut [u32; 16], a: usize, b: usize, c: usize, d: usize, x: u32, y: u32) 
     v[b] = (v[b] ^ v[c]).rotate_right(7);
 }
 
-fn compress(h: &mut [u32; 8], block: &[u8; BLOCK_BYTES], t: u64, last: bool) {
+pub(crate) fn compress(h: &mut [u32; 8], block: &[u8; BLOCK_BYTES], t: u64, last: bool) {
     let mut m = [0u32; 16];
     for i in 0..16 {
         m[i] = u32::from_le_bytes(block[4 * i..4 * i + 4].try_into().unwrap());

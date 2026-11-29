@@ -15,7 +15,7 @@ use crate::symmetric::present::SBOX;
 
 /// The pLayer as a [`Layer::Permute`] permutation: input bit `i` moves to
 /// bit `16 i mod 63` (bit 63 is fixed).
-fn p_layer_perm() -> Vec<usize> {
+pub(super) fn p_layer_perm() -> Vec<usize> {
     let mut perm = vec![0usize; 64];
     for i in 0..64 {
         let to = if i == 63 { 63 } else { (16 * i) % 63 };

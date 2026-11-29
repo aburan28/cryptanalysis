@@ -26,6 +26,26 @@
 //! | `chacha-w8-Nr`, `chacha-w16-Nr`, `chacha-w32-Nr` | reduced-width ChaCha with `N` single rounds |
 //! | `sha256`, `sha256-Nsteps` (1..=64) | SHA-256 compression, first `N` steps; the "key" is the 512-bit message block |
 //!
+//! Round 2 (WP6) families, all with an optional `-Nr` suffix:
+//!
+//! | name | primitive |
+//! |---|---|
+//! | `skinny64-128`, `skinny128-128` (`-Nr`) | SKINNY with the 128-bit key-only tweakey of `symmetric::skinny` (36 / 40 rounds) |
+//! | `skinny64-64` (`-Nr`) | SKINNY-64/64, 32 rounds (not in `symmetric::skinny`; gated against a derived reference) |
+//! | `camellia128` (`-Nr`) | Camellia-128 (18 rounds; post-whitening follows the last kept round) |
+//! | `gift64`, `gift128` (`-Nr`) | GIFT-64-128 (28 rounds), GIFT-128-128 (40 rounds) |
+//! | `serpent128` (`-Nr`) | Serpent-128 as implemented in `symmetric::serpent` (32 rounds; a cut version keeps the cut round whole, no post-whitening) |
+//! | `sm4` (`-Nr`) | SM4 (32 rounds; the output reverse transform stays after the last kept round) |
+//! | `keccakf1600` (`-Nr`) | Keccak-f\[1600\], first `N` of 24 rounds |
+//! | `sha3-256` (`-Nr`) | one-block SHA3-256 permutation: input is the padded 136-byte rate block, output the first 136 bytes of the state |
+//! | `ascon-p` (`-Nr`, `N` in 1..=12) | the Ascon permutation `p^N` (`ascon-p` is `p^12`) |
+//! | `simon32-64`, `simon48-72`, `speck32-64`, `speck48-72` (`-Nr`) | Simon / Speck small sizes (no implementation in `symmetric/`; gated against an in-file reference) |
+//! | `present128` (`-Nr`) | PRESENT-128; a cut version adds post-whitening like `present80-Nr` |
+//! | `aes192`, `aes256` (`-Nr`) | FIPS 197; a cut version keeps MixColumns in the last round like `aes-Nr` |
+//! | `des` (`-Nr`) | DES (16 rounds; IP in round 1, swap and IP^-1 in the last kept round); the 6-to-4-bit S-boxes are embedded as 6-in 6-out tables with zero high bits |
+//! | `sha1`, `sha1-Nsteps` (1..=80) | SHA-1 compression; the "key" is the 512-bit message block |
+//! | `blake2s` (`-Nr`, `N` in 1..=10) | BLAKE2s compression (`t = 0`, not last); the "key" is the 64-byte message block |
+//!
 //! A name followed by `-Nr` cuts the primitive's round list to its first `N`
 //! rounds when it has more than `N`; for the fixed-round names above the
 //! suffix is the only way to ask for a reduced version.
@@ -37,7 +57,8 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-    aes128, chacha, present80, sha256_compress, simon, speck, toyspn,
+    aes128, aes_ext, ascon, blake2s, camellia, chacha, des, gift, keccak, present128, present80,
+    serpent, sha1_compress, sha256_compress, simon, skinny, sm4, speck, toyspn,
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -167,6 +188,11 @@ fn split_suffix(name: &str) -> Option<(&str, usize, &'static str)> {
     None
 }
 
+/// The all-zero key of `n` bytes (AES-192/256, like the zero AES-128 key).
+fn default_key_bytes(n: usize) -> Vec<u8> {
+    vec![0u8; n]
+}
+
 /// Build the [`Primitive`] and key registered under `name`, or `None`.
 /// See the [module docs](self) for the grammar.
 pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
@@ -188,6 +214,27 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "chacha12" => return with_default(chacha::chacha12()),
         "chacha20" => return with_default(chacha::chacha20()),
         "sha256" => return with_default(sha256_compress::sha256_compress()),
+        "skinny64-128" => return with_default(skinny::skinny64_128()),
+        "skinny128-128" => return with_default(skinny::skinny128_128()),
+        "gift64" => return with_default(gift::gift64()),
+        "gift128" => return with_default(gift::gift128()),
+        "serpent128" => return with_default(serpent::serpent128()),
+        "sm4" => return with_default(sm4::sm4()),
+        "keccakf1600" => return with_default(keccak::keccak_f1600()),
+        "sha3-256" => return with_default(keccak::sha3_256_block()),
+        "ascon-p" => return with_default(ascon::ascon_p12()),
+        "simon32-64" => return with_default(simon::simon32_64()),
+        "simon48-72" => return with_default(simon::simon48_72()),
+        "speck32-64" => return with_default(speck::speck32_64()),
+        "speck48-72" => return with_default(speck::speck48_72()),
+        "present128" => return with_default(present128::present128()),
+        "aes192" => return Some((aes_ext::aes192(), default_key_bytes(24))),
+        "aes256" => return Some((aes_ext::aes256(), default_key_bytes(32))),
+        "sha1" => return with_default(sha1_compress::sha1_compress()),
+        "des" => return with_default(des::des()),
+        "camellia128" => return with_default(camellia::camellia128()),
+        "skinny64-64" => return with_default(skinny::skinny64_64()),
+        "blake2s" => return with_default(blake2s::blake2s_compress()),
         _ => {}
     }
     let (base, n, unit) = split_suffix(name)?;
@@ -195,9 +242,11 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         return None;
     }
     if unit == "steps" {
-        return (base == "sha256" && n <= 64)
-            .then(|| sha256_compress::steps(n))
-            .and_then(with_default);
+        return match base {
+            "sha256" if n <= 64 => with_default(sha256_compress::steps(n)),
+            "sha1" if n <= 80 => with_default(sha1_compress::steps(n)),
+            _ => None,
+        };
     }
     let toy_key = || 0xC0FFEEu64.to_le_bytes().to_vec();
     match base {
@@ -220,6 +269,27 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
             };
             cut_rounds(full, n, false).and_then(with_default)
         }
+        "skinny64-128" if n <= 36 => with_default(skinny::reduced_64_128(n)),
+        "skinny128-128" if n <= 40 => with_default(skinny::reduced_128_128(n)),
+        "gift64" if n <= 28 => with_default(gift::reduced_64(n)),
+        "gift128" if n <= 40 => with_default(gift::reduced_128(n)),
+        "serpent128" if n < 32 => with_default(serpent::reduced(n, true)),
+        "serpent128" if n == 32 => with_default(serpent::serpent128()),
+        "sm4" if n <= 32 => with_default(sm4::reduced(n)),
+        "keccakf1600" if n <= 24 => with_default(keccak::reduced(n)),
+        "sha3-256" if n <= 24 => with_default(keccak::sha3_256_block_reduced(n)),
+        "ascon-p" if n <= 12 => with_default(ascon::p(n)),
+        "simon32-64" => cut_rounds(simon::simon32_64(), n, false).and_then(with_default),
+        "simon48-72" => cut_rounds(simon::simon48_72(), n, false).and_then(with_default),
+        "speck32-64" => cut_rounds(speck::speck32_64(), n, false).and_then(with_default),
+        "speck48-72" => cut_rounds(speck::speck48_72(), n, false).and_then(with_default),
+        "present128" if n <= 31 => with_default(present128::reduced(n)),
+        "aes192" if n <= 12 => Some((aes_ext::reduced_192(n, true), default_key_bytes(24))),
+        "aes256" if n <= 14 => Some((aes_ext::reduced_256(n, true), default_key_bytes(32))),
+        "camellia128" if n <= 18 => with_default(camellia::reduced(n)),
+        "skinny64-64" if n <= 32 => with_default(skinny::reduced_64_64(n)),
+        "des" if n <= 16 => with_default(des::reduced(n)),
+        "blake2s" if n <= 10 => with_default(blake2s::rounds(n)),
         "chacha-w8" | "chacha-w16" | "chacha-w32" if n >= 1 => {
             let w: usize = base["chacha-w".len()..].parse().ok()?;
             with_default(chacha::reduced_width(w, n))
@@ -554,5 +624,168 @@ mod tests {
                 .lookup(0x53),
             0xed
         );
+    }
+
+    /// Instances of the WP6 families used by the registry and panel tests.
+    const WP6_INSTANCES: [&str; 21] = [
+        "skinny64-128-2r",
+        "skinny64-64-2r",
+        "skinny128-128-2r",
+        "gift64-3r",
+        "gift128-2r",
+        "serpent128-2r",
+        "sm4-3r",
+        "keccakf1600-1r",
+        "sha3-256-1r",
+        "ascon-p-2r",
+        "simon32-64-8r",
+        "simon48-72-6r",
+        "speck32-64-5r",
+        "speck48-72-5r",
+        "present128-3r",
+        "aes192-2r",
+        "aes256-2r",
+        "sha1-12steps",
+        "blake2s-2r",
+        "des-3r",
+        "camellia128-3r",
+    ];
+
+    /// Every WP6 name resolves, validates, evaluates, and the full-round
+    /// names equal the existing implementations.
+    #[test]
+    fn registry_resolves_wp6_families() {
+        let mut names: Vec<String> = WP6_INSTANCES.iter().map(|s| s.to_string()).collect();
+        for b in [
+            "skinny64-128",
+            "skinny128-128",
+            "skinny64-64",
+            "camellia128",
+            "gift64",
+            "gift128",
+            "serpent128",
+            "sm4",
+            "keccakf1600",
+            "sha3-256",
+            "ascon-p",
+            "simon32-64",
+            "simon48-72",
+            "speck32-64",
+            "speck48-72",
+            "present128",
+            "aes192",
+            "aes256",
+            "des",
+            "blake2s",
+        ] {
+            names.push(b.to_string());
+            names.push(format!("{b}-1r"));
+        }
+        names.push("sha1".into());
+        for edge in [
+            "gift64-28r",
+            "ascon-p-12r",
+            "serpent128-32r",
+            "sm4-32r",
+            "des-16r",
+        ] {
+            names.push(edge.into());
+        }
+        names.push("sha1-1steps".into());
+        names.push("sha1-80steps".into());
+        for name in names {
+            let (p, key) = primitive_by_name(&name).unwrap_or_else(|| panic!("{name} unresolved"));
+            p.validate().unwrap_or_else(|e| panic!("{name}: {e}"));
+            let out = eval(&p, &key, &vec![0x42u8; p.block_bytes()]);
+            assert_eq!(out.len(), p.block_bytes(), "{name}");
+        }
+        // Full-round registry names against the existing implementations.
+        let run = |name: &str| {
+            let c = RegisteredCipher::from_name(name).unwrap();
+            let pt: Vec<u8> = (0..c.entry().block_bytes)
+                .map(|i| (i * 7 + 1) as u8)
+                .collect();
+            (c.encrypt(&pt), pt, c.keyed().key().to_vec())
+        };
+        let (ct, pt, k) = run("gift64");
+        let mut b: [u8; 8] = pt.clone().try_into().unwrap();
+        crate::symmetric::gift::Gift64::new(k.as_slice().try_into().unwrap()).encrypt_block(&mut b);
+        assert_eq!(ct, b.to_vec());
+        let (ct, pt, k) = run("sm4");
+        let want = crate::symmetric::sm4::encrypt_block(
+            &k.as_slice().try_into().unwrap(),
+            &pt.as_slice().try_into().unwrap(),
+        );
+        assert_eq!(ct, want.to_vec());
+        let (ct, pt, k) = run("aes256");
+        let want = crate::symmetric::aes::encrypt_block(
+            pt.as_slice().try_into().unwrap(),
+            &crate::symmetric::aes::AesKey::Aes256(k.try_into().unwrap()),
+        );
+        assert_eq!(ct, want.to_vec());
+    }
+
+    #[test]
+    fn wp6_out_of_range_names_return_none() {
+        for n in [
+            "skinny64-128-37r",
+            "skinny128-128-41r",
+            "gift64-29r",
+            "gift128-41r",
+            "serpent128-33r",
+            "sm4-33r",
+            "keccakf1600-25r",
+            "sha3-256-25r",
+            "ascon-p-13r",
+            "simon32-64-33r",
+            "speck32-64-23r",
+            "present128-32r",
+            "aes192-13r",
+            "aes256-15r",
+            "sha1-81steps",
+            "blake2s-11r",
+            "des-17r",
+            "camellia128-19r",
+            "skinny64-64-33r",
+            "sha1-0steps",
+        ] {
+            assert!(RegisteredCipher::from_name(n).is_none(), "{n}");
+        }
+    }
+
+    /// `ca-suite auto` (the default panel) runs on a reduced instance of each
+    /// WP6 family within 60 s and no technique cell reports an `error`
+    /// status.
+    #[test]
+    fn wp6_panel_runs_without_error_rows() {
+        use crate::cryptanalysis::auto_attack::{auto_attack_with, AutoAttackOptions};
+        let opts = AutoAttackOptions {
+            boomerang_pairs: 256,
+            rectangle_pool: 64,
+            trail_threshold: 2f64.powi(-8),
+            trail_top_k: 3,
+        };
+        // `WP6_PANEL_NAMES=a,b,c` overrides the instance list (exploration).
+        let override_names = std::env::var("WP6_PANEL_NAMES").ok();
+        let names: Vec<String> = match &override_names {
+            Some(v) => v.split(',').map(String::from).collect(),
+            None => WP6_INSTANCES.iter().map(|s| s.to_string()).collect(),
+        };
+        for name in names.iter().map(String::as_str) {
+            eprintln!("panel {name}: start");
+            let report = auto_attack_with(name, opts.clone())
+                .unwrap_or_else(|e| panic!("panel failed for {name}: {e}"));
+            eprintln!("panel {name}: {} ms", report.elapsed_ms);
+            assert!(
+                report.elapsed_ms < 60_000,
+                "{name}: {} ms",
+                report.elapsed_ms
+            );
+            assert!(report.sections_run >= 1, "{name}");
+            for row in &report.rows {
+                let status = row["result"]["outcome"]["status"].as_str();
+                assert_ne!(status, Some("error"), "{name}: error row {row}");
+            }
+        }
     }
 }
