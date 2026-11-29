@@ -5,7 +5,7 @@
   "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
   "openssl_version": "3.5.7",
   "gmp_version": "6.3.0",
-  "source_sha256": "1e3f8d48100fda57307af0c438ae02ac2ff09a7b360f1d409a60d04341e7bae0",
+  "source_sha256": "83e8ff364b328ab4f8a8681ee99356e6a0258b60354d30107993f62da9bce885",
   "exit_code": 0,
   "result": {
     "curve": "prime192v1",
@@ -34,7 +34,14 @@
     "fixed_base_closed_rank": 0,
     "fixed_base_dependencies": 0,
     "fixed_base_rank_gate": false,
-    "elapsed_seconds": 0.29722,
+    "residual_matrix_rank": 3664,
+    "residual_kernel_dimension": 0,
+    "recombined_closed_rows": 0,
+    "recombined_closed_rank": 0,
+    "recombined_dependencies": 0,
+    "zero_recombinations": 0,
+    "recombined_rank_gate": false,
+    "elapsed_seconds": 0.281067,
     "max_rss_kib": 21368
   },
   "sanitizer_replay": {
