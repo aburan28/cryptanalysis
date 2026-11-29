@@ -30,7 +30,7 @@ if [ -f /etc/debian_version ]; then
       rm -f /etc/apt/sources.list.d/*
       # the archive's Release signatures are expired for the oldest releases: accept them (public, pinned images)
       printf 'Acquire::Check-Valid-Until "false";\nAcquire::AllowInsecureRepositories "true";\nAcquire::AllowDowngradeToInsecureRepositories "true";\nAPT::Get::AllowUnauthenticated "true";\n' > /etc/apt/apt.conf.d/99archive;;
-    bionic)  sed -i 's/archive.ubuntu.com/old-releases.ubuntu.com/;s/security.ubuntu.com/old-releases.ubuntu.com/' /etc/apt/sources.list;;
+    xenial|bionic)  sed -i 's/archive.ubuntu.com/old-releases.ubuntu.com/;s/security.ubuntu.com/old-releases.ubuntu.com/' /etc/apt/sources.list;;
   esac
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -qq
