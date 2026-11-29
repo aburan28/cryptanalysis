@@ -920,6 +920,7 @@ fn simon32_three_subset_targeted() {
     let act = all_but(32, 16);
     let opts13 = ThreeSubsetOptions {
         max_trails: 2_000_000,
+        max_blocking_literals: u64::MAX,
         conflict_budget: 200_000_000,
         only_outputs: &[17, 24, 31],
         ..ThreeSubsetOptions::default()
@@ -1045,4 +1046,42 @@ fn simon32_true_cube_sums() {
             );
         }
     }
+}
+
+/// The memory cap maps to `Unknown`, never to `Balanced`, even when the
+/// uncapped run finds many trails (and is exact).
+#[test]
+fn three_subset_blocking_literal_cap_gives_unknown() {
+    let p = simon_keyed(8, (1, 4, 2), 8);
+    let act: Vec<usize> = (0..16).filter(|&b| b != 0).collect();
+    let full = three_subset_dp(&p, 8, &act, &[], &toy_opts()).unwrap();
+    assert!(full.trails > 1, "toy must need several trails");
+    let capped = three_subset_dp(
+        &p,
+        8,
+        &act,
+        &[],
+        &ThreeSubsetOptions {
+            max_blocking_literals: 1,
+            ..toy_opts()
+        },
+    )
+    .unwrap();
+    let mut seen_unknown = 0;
+    for (i, v) in capped.verdicts.iter().enumerate() {
+        match (&full.verdicts[i], v) {
+            (BitVerdict::Balanced { trails }, BitVerdict::Balanced { .. }) => {
+                assert_eq!(*trails, 0, "bit {i}: capped Balanced needs zero trails")
+            }
+            (_, BitVerdict::Unknown) => seen_unknown += 1,
+            (a, b) => assert_eq!(a, b, "bit {i}"),
+        }
+    }
+    assert!(seen_unknown > 0, "the cap must produce Unknown verdicts");
+}
+
+#[test]
+fn three_subset_rejects_empty_active_set() {
+    let p = simon_keyed(8, (1, 4, 2), 8);
+    assert!(three_subset_dp(&p, 2, &[], &[], &toy_opts()).is_err());
 }

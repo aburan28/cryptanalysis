@@ -74,6 +74,19 @@
 //! (exact, not an over-approximation). Enumeration stops at
 //! [`ThreeSubsetOptions::max_trails`] per output and L-vector and reports
 //! [`BitVerdict::Unknown`].
+//!
+//! # Memory
+//!
+//! `max_trails` bounds the **trail count**, not memory: every enumerated trail
+//! adds a blocking clause (one literal per decision variable) to the
+//! solver of the current output bit and L-vector, so memory grows linearly
+//! with the trails and a SIMON32 r = 14 run with `max_trails = 2_000_000`
+//! reached about 6.6 GB. [`ThreeSubsetOptions::max_blocking_literals`] bounds
+//! the memory: when the blocking clauses of one solver would exceed that many
+//! literals the enumeration stops and the verdict is
+//! [`BitVerdict::Unknown`] (never `Balanced`). The default keeps a solver at
+//! well under a gigabyte; raise it together with `max_trails` for the long
+//! targeted runs.
 
 use super::division_property::{
     build_netlist_with, dependent_outputs, encode, kv, DpOptions, IntegralError, KeyModel, KeyVar,
@@ -89,7 +102,17 @@ pub struct ThreeSubsetOptions {
     /// Netlist options; `keys` is overridden to [`KeyModel::Variables`].
     pub dp: DpOptions,
     /// Most trails enumerated per output bit and L-vector.
+    ///
+    /// This bounds the trail count only, **not memory**; see
+    /// [`max_blocking_literals`](Self::max_blocking_literals).
     pub max_trails: u64,
+    /// Memory cap: most literals of blocking clauses added to one solver
+    /// (one output bit and L-vector; the solver is dropped afterwards). When
+    /// the next blocking clause would exceed it the enumeration stops and
+    /// the verdict is [`BitVerdict::Unknown`], never `Balanced`. Each trail
+    /// costs one clause of `decision`-variable-count literals, so this is
+    /// roughly `max_trails x literals per clause` in memory terms.
+    pub max_blocking_literals: u64,
     /// SAT conflict budget per enumeration step.
     pub conflict_budget: u64,
     /// Restrict the computation to these output bits (empty: all); the
@@ -102,6 +125,7 @@ impl Default for ThreeSubsetOptions {
         ThreeSubsetOptions {
             dp: DpOptions::default(),
             max_trails: 20_000,
+            max_blocking_literals: 64_000_000,
             conflict_budget: 2_000_000,
             only_outputs: &[],
         }
@@ -189,6 +213,13 @@ pub fn three_subset_dp(
             ));
         }
     }
+    if active_bits.is_empty() {
+        // Without active bits the "sum" is a single evaluation, not a cube
+        // sum, and an output that depends on no active bit is not balanced.
+        return Err(IntegralError::Unsupported(
+            "active_bits is empty: three-subset DP needs a non-empty active set".into(),
+        ));
+    }
     let dep = dependent_outputs(&net, &act);
     // The L set: the active vector plus every subset of the one-constants.
     let mut lset: Vec<Vec<bool>> = Vec::new();
@@ -213,6 +244,9 @@ pub fn three_subset_dp(
             continue;
         };
         if !dep[i] {
+            // Correct because `active_bits` is non-empty (checked above): an
+            // output independent of every active bit is constant over the cube
+            // and the sum of 2^|active| >= 2 equal values is 0.
             verdicts.push(BitVerdict::Balanced { trails: 0 });
             continue;
         }
@@ -238,6 +272,7 @@ pub fn three_subset_dp(
                 continue;
             }
             let mut n = 0u64;
+            let mut blocked_lits = 0u64;
             loop {
                 match solver.solve() {
                     SolveResult::Unsat => break,
@@ -254,12 +289,22 @@ pub fn three_subset_dp(
                                 sig[q / 64] |= 1 << (q % 64);
                             }
                         }
+                        // Key wires are grouped by wire position, not by
+                        // `KeyVar` label: exact while every key use gets a
+                        // fresh wire; if one round-key bit appeared on two
+                        // wires the grouping is only conservative (a
+                        // spurious Unbalanced, never an unsound Balanced).
                         let e = parity.entry(sig).or_insert(false);
                         *e = !*e;
                         if n >= opts.max_trails {
                             unknown = true;
                             break;
                         }
+                        if blocked_lits + enc.decision.len() as u64 > opts.max_blocking_literals {
+                            unknown = true;
+                            break;
+                        }
+                        blocked_lits += enc.decision.len() as u64;
                         let block: Vec<i32> = enc
                             .decision
                             .iter()
