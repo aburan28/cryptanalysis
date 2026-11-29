@@ -639,20 +639,36 @@ fn conventional_balanced_is_never_exactly_unbalanced() {
 
 // ── Heavy runs (ignored; run manually, numbers reported) ───────────────
 
+/// Result of the longest-integral search: the best round count, the family
+/// that reached it and that family's balanced output bits.
+struct Longest {
+    rounds: usize,
+    family: String,
+    balanced: Vec<usize>,
+}
+
 fn longest_for(
     p: &Primitive,
     families: &[(String, Vec<usize>)],
     max_rounds: usize,
     budget: u64,
     opts: &DpOptions,
-) -> (usize, String) {
-    let mut best = (0usize, String::new());
+) -> Longest {
+    let mut best = Longest {
+        rounds: 0,
+        family: String::new(),
+        balanced: Vec::new(),
+    };
     for (name, act) in families {
-        let mut r = best.0 + 1;
+        let mut r = best.rounds + 1;
         while r <= max_rounds {
             match bit_division_property_with(p, r, act, budget, opts) {
                 Ok(d) if !d.balanced.is_empty() => {
-                    best = (r, format!("{name}: {} balanced bits", d.balanced.len()));
+                    best = Longest {
+                        rounds: r,
+                        family: name.clone(),
+                        balanced: d.balanced.clone(),
+                    };
                     r += 1;
                 }
                 Ok(_) => break,
@@ -666,8 +682,35 @@ fn longest_for(
     best
 }
 
+/// Negative check at `r`: runs every family at exactly `r` rounds with the
+/// same budget. Returns `(families with a balanced bit, families whose run
+/// exceeded the budget and are therefore undecided)`. The first count being
+/// 0 with the second also 0 means "no integral of `r` rounds in these
+/// families" is decided, not merely unfound.
+fn count_at(
+    p: &Primitive,
+    families: &[(String, Vec<usize>)],
+    r: usize,
+    budget: u64,
+    opts: &DpOptions,
+) -> (usize, usize) {
+    let (mut found, mut undecided) = (0, 0);
+    for (_, act) in families {
+        match bit_division_property_with(p, r, act, budget, opts) {
+            Ok(d) if !d.balanced.is_empty() => found += 1,
+            Ok(_) => {}
+            Err(_) => undecided += 1,
+        }
+    }
+    (found, undecided)
+}
+
+/// Speck32/64 longest integral. Not `#[ignore]`d: about 1.3 s in release.
+/// Asserted: 6 rounds, family "all but bit 5", balanced output set exactly
+/// {16} (state bit 16 = bit 0 of word x), under both carry models. The negative check is
+/// decided: at 7 rounds every one of the 34 families completes within the
+/// 2,000,000 budget and none has a balanced bit.
 #[test]
-#[ignore = "heavy: Speck32 bit-based DP"]
 fn speck32_longest_integral() {
     let p = speck_like(16, 7, 2, 12);
     let mut fams: Vec<(String, Vec<usize>)> = vec![
@@ -682,16 +725,26 @@ fn speck32_longest_integral() {
     }
     for carry in carry_models() {
         let t = std::time::Instant::now();
-        let (r, d) = longest_for(&p, &fams, 12, 2_000_000, &opts_for(carry));
+        let l = longest_for(&p, &fams, 12, 2_000_000, &opts_for(carry));
+        let neg = count_at(&p, &fams, l.rounds + 1, 2_000_000, &opts_for(carry));
         eprintln!(
-            "Speck32 {carry:?}: longest {r} rounds ({d}), {:?}",
+            "Speck32 {carry:?}: longest {} rounds ({}: balanced {:?}), r+1 (found, undecided) {neg:?}, {:?}",
+            l.rounds,
+            l.family,
+            l.balanced,
             t.elapsed()
         );
+        assert_eq!(l.rounds, 6, "{carry:?}");
+        assert_eq!(l.family, "all but bit 5", "{carry:?}");
+        assert_eq!(l.balanced, vec![16], "{carry:?}");
+        assert_eq!(neg, (0, 0), "{carry:?}: 7 rounds must be decided empty");
     }
 }
 
+/// ChaCha full width (word 12 active). Asserted: 2 rounds; 26 balanced bits
+/// without feed-forward and 13 with. Negative check at 3 rounds, same
+/// budget, on every family.
 #[test]
-#[ignore = "heavy: ChaCha full width"]
 fn chacha_longest_integral() {
     let p = chacha::chacha(8);
     let mut fams: Vec<(String, Vec<usize>)> = Vec::new();
@@ -699,20 +752,36 @@ fn chacha_longest_integral() {
         fams.push((format!("word {j} active"), (j * 32..(j + 1) * 32).collect()));
     }
     fams.push(("bit 12*32 only".into(), vec![12 * 32]));
-    for ff in [false, true] {
+    let low13: Vec<usize> = (0..13).collect();
+    let mut no_ff = low13.clone();
+    no_ff.extend(488..501);
+    for (ff, want) in [(false, no_ff), (true, low13)] {
         let o = DpOptions {
             feed_forward: ff,
             ..DpOptions::default()
         };
         let t = std::time::Instant::now();
-        let (r, d) = longest_for(&p, &fams, 8, 1_000_000, &o);
+        let l = longest_for(&p, &fams, 8, 1_000_000, &o);
+        let neg = count_at(&p, &fams, l.rounds + 1, 1_000_000, &o);
         eprintln!(
-            "ChaCha32 ff={ff}: longest {r} rounds ({d}), {:?}",
+            "ChaCha32 ff={ff}: longest {} rounds ({}: balanced {:?}), r+1 (found, undecided) {neg:?}, {:?}",
+            l.rounds,
+            l.family,
+            l.balanced,
             t.elapsed()
         );
+        assert_eq!(l.rounds, 2, "ff={ff}");
+        assert_eq!(l.family, "word 12 active", "ff={ff}");
+        assert_eq!(l.balanced, want, "ff={ff}");
+        assert_eq!(l.balanced.len(), if ff { 13 } else { 26 }, "ff={ff}");
+        assert_eq!(neg.0, 0, "ff={ff}: no family balanced at r+1");
     }
 }
 
+/// SHA-256 compression steps, one chaining word active. Asserted: 8 steps,
+/// word 0 active, 8 balanced bits (reported figure; run with feed-forward
+/// off and on). The negative check at 9 steps is decided: all 8 families
+/// complete within the budget and none has a balanced bit.
 #[test]
 #[ignore = "heavy: SHA-256 steps"]
 fn sha256_longest_integral() {
@@ -730,11 +799,19 @@ fn sha256_longest_integral() {
         };
         let p = sha256_compress::steps(12);
         let t = std::time::Instant::now();
-        let (r, d) = longest_for(&p, &fams, 12, 1_000_000, &o);
+        let l = longest_for(&p, &fams, 12, 1_000_000, &o);
+        let neg = count_at(&p, &fams, l.rounds + 1, 1_000_000, &o);
         eprintln!(
-            "SHA-256 ff={ff}: longest {r} steps ({d}), {:?}",
+            "SHA-256 ff={ff}: longest {} steps ({}: balanced {:?}), r+1 (found, undecided) {neg:?}, {:?}",
+            l.rounds,
+            l.family,
+            l.balanced,
             t.elapsed()
         );
+        assert_eq!(l.rounds, 8, "ff={ff}");
+        assert_eq!(l.family, "chaining word 0 active", "ff={ff}");
+        assert_eq!(l.balanced, (224..232).collect::<Vec<_>>(), "ff={ff}");
+        assert_eq!(neg.0, 0, "ff={ff}: no family balanced at r+1");
     }
 }
 
@@ -779,6 +856,15 @@ fn simon32_conventional_all_constant_positions() {
         );
     }
     eprintln!("SIMON32 conv longest per position: {best:?}");
+    // Reported figure: 13 rounds at best, over the 32 single-constant
+    // positions. Decided, not merely unfound: every run completes within the
+    // 50,000,000 budget (`unwrap`), and no position has a balanced bit at 14.
+    assert_eq!(best.iter().copied().max(), Some(13));
+    assert!(best.iter().all(|&b| b <= 13), "{best:?}");
+    // Per-position profile observed in this run: constant bits 0..16 (word
+    // y) reach 12, constant bits 16..32 (word x) reach 13.
+    let want: Vec<usize> = (0..32).map(|c| if c < 16 { 12 } else { 13 }).collect();
+    assert_eq!(best, want);
 }
 
 /// Joint (whole-round-function) conventional division trails versus the
@@ -904,6 +990,19 @@ fn simon32_three_subset() {
                 res.iter().map(|x| x.trails).collect::<Vec<_>>(),
                 t.elapsed()
             );
+            // Reported figure: constant bit 16, r = 14, the bits balanced for
+            // all constants are exactly {1, 8, 15}; at r = 15 none is proven
+            // (all 32 bits are Unknown under the trail cap, an undecided
+            // outcome, not a proof of imbalance).
+            if c == 16 && r == 14 {
+                assert_eq!(all, vec![1, 8, 15]);
+            }
+            if c == 16 && r == 15 {
+                assert!(all.is_empty());
+                for x in &res {
+                    assert!(x.verdicts.iter().all(|v| matches!(v, BitVerdict::Unknown)));
+                }
+            }
         }
     }
 }
@@ -932,6 +1031,21 @@ fn simon32_three_subset_targeted() {
     for (r, o) in [(13usize, opts13), (14, opts14)] {
         let t = std::time::Instant::now();
         let res = three_subset_all_constants(&p, r, &act, &o).unwrap();
+        assert_eq!(res.len(), 2, "constant bit 16 takes both values 0 and 1");
+        // Reported figure (r = 14: bits 1, 8, 15; r = 13: the same bits as
+        // state bits 17, 24, 31): Balanced with 16 trails each, for both
+        // values of the constant bit. Decided within budget: the run
+        // completes with 16 trails, far below `max_trails`.
+        let bits: [usize; 3] = if r == 14 { [1, 8, 15] } else { [17, 24, 31] };
+        for (ci, x) in res.iter().enumerate() {
+            for b in bits {
+                assert_eq!(
+                    x.verdicts[b],
+                    BitVerdict::Balanced { trails: 16 },
+                    "r={r} constant assignment {ci} bit {b}"
+                );
+            }
+        }
         for (ci, x) in res.iter().enumerate() {
             let sel: Vec<(usize, &BitVerdict)> = x
                 .verdicts
@@ -1044,6 +1158,17 @@ fn simon32_true_cube_sums() {
                 !union,
                 t.elapsed()
             );
+            // Reported figure (10 keys: evidence, not a proof): for constant
+            // bit 16, state bits 17, 24, 31 after 13 rounds and bits 1, 8,
+            // 15 after 14 rounds have a zero cube sum for every key.
+            if c == 16 && r == 13 {
+                let m = 1u32 << 17 | 1 << 24 | 1 << 31;
+                assert_eq!(!union & m, m, "r=13 mask {:08x}", !union);
+            }
+            if c == 16 && r == 14 {
+                let m = 1u32 << 1 | 1 << 8 | 1 << 15;
+                assert_eq!(!union & m, m, "r=14 mask {:08x}", !union);
+            }
         }
     }
 }
