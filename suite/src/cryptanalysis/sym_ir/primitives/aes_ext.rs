@@ -242,9 +242,10 @@ mod tests {
         }
     }
 
-    /// AES-192 has no in-repo implementation or vector; it is gated against
-    /// the generic reference (validated above for nk = 4 and 8). The
-    /// reference outputs are self-generated, not FIPS 197 C.2.
+    /// AES-192 has no in-repo implementation; it is gated against the
+    /// generic reference (validated above for nk = 4 and 8). The reference
+    /// outputs are self-generated; FIPS 197 C.2 is pinned in
+    /// `fips197_appendix_c2_aes192`.
     #[test]
     fn aes192_matches_generic_reference() {
         let p = aes192();
@@ -275,5 +276,16 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// AES-192 example vector of FIPS-197 (2001), Appendix C.2.
+    #[test]
+    fn fips197_appendix_c2_aes192() {
+        let k = h("000102030405060708090a0b0c0d0e0f1011121314151617");
+        let pt = h("00112233445566778899aabbccddeeff");
+        assert_eq!(
+            eval(&aes192(), &k, &pt),
+            h("dda97ca4864cdfe06eaf70a0ec0d7191")
+        );
     }
 }

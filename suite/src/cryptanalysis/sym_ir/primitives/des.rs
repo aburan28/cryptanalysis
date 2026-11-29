@@ -253,4 +253,85 @@ mod tests {
             }
         }
     }
+
+    /// The embedded 6-in/6-out DES S-boxes have two constant-zero output
+    /// bits; the analysis must report the metrics of the real 6-to-4-bit
+    /// S-boxes of `symmetric/des.rs`, computed here independently.
+    #[test]
+    fn embedded_sbox_metrics_equal_native_6_to_4() {
+        let p = des();
+        let mut seen_s5_s6 = 0;
+        for j in 0..8usize {
+            let f = |x: usize| -> i32 {
+                let row = ((x & 0b10_0000) >> 4) | (x & 1);
+                let col = (x >> 1) & 0xF;
+                r::SBOX[j][row][col] as i32
+            };
+            let par = |v: i32| (v.count_ones() & 1) as i32;
+            // LAT / DLCT over the 4 real output bits only.
+            let (mut lat_max, mut dlct_max) = (0i32, 0i32);
+            for a in 0..64i32 {
+                for b in 0..16i32 {
+                    let c: i32 = (0..64usize)
+                        .map(|x| (par(a & x as i32) == par(b & f(x))) as i32)
+                        .sum();
+                    if !(a == 0 && b == 0) {
+                        lat_max = lat_max.max((c - 32).abs());
+                    }
+                }
+            }
+            let mut nl_max = 0i32;
+            for a in 0..64i32 {
+                for b in 1..16i32 {
+                    let c: i32 = (0..64usize)
+                        .map(|x| (par(a & x as i32) == par(b & f(x))) as i32)
+                        .sum();
+                    nl_max = nl_max.max((c - 32).abs());
+                }
+            }
+            for d in 1..64usize {
+                for l in 1..16i32 {
+                    let c: i32 = (0..64usize)
+                        .map(|x| (par(l & f(x)) == par(l & f(x ^ d))) as i32)
+                        .sum();
+                    dlct_max = dlct_max.max((c - 32).abs());
+                }
+            }
+            let balanced =
+                (0..4).all(|bit| (0..64usize).filter(|&x| (f(x) >> bit) & 1 == 1).count() == 32);
+            assert!(balanced, "S{} natively balanced", j + 1);
+
+            let s = &p.sboxes[j];
+            assert_eq!(
+                s.max_linear_bias(),
+                lat_max as f64 / 64.0,
+                "S{} lin bias",
+                j + 1
+            );
+            assert_eq!(s.nonlinearity(), (32 - nl_max) as u32, "S{} NL", j + 1);
+            assert_eq!(s.max_dlct_bias(), dlct_max as f64 / 64.0, "S{} dlct", j + 1);
+            assert!(s.is_balanced(), "S{} balanced", j + 1);
+            let rep = s.report();
+            assert_eq!(rep.max_linear_bias, lat_max as f64 / 64.0);
+            assert_eq!(rep.nonlinearity, (32 - nl_max) as u32);
+            assert!(rep.balanced && !rep.bijective);
+            // Published figures: S5 bias 0.3125 / NL 12, S6 0.21875 / NL 18,
+            // the others 0.25-0.28 / NL 14-16.
+            match j {
+                4 => {
+                    assert_eq!((s.max_linear_bias(), s.nonlinearity()), (0.3125, 12));
+                    seen_s5_s6 += 1;
+                }
+                5 => {
+                    assert_eq!((s.max_linear_bias(), s.nonlinearity()), (0.21875, 18));
+                    seen_s5_s6 += 1;
+                }
+                _ => {
+                    assert!((0.25..=0.29).contains(&s.max_linear_bias()), "S{}", j + 1);
+                    assert!((14..=16).contains(&s.nonlinearity()), "S{}", j + 1);
+                }
+            }
+        }
+        assert_eq!(seen_s5_s6, 2);
+    }
 }

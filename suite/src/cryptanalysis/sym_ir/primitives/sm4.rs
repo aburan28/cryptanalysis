@@ -220,4 +220,18 @@ mod tests {
             }
         }
     }
+
+    /// draft-ribose-cfrg-sm4-10, A.2.1 ECB examples 1 and 2 (first block).
+    #[test]
+    fn draft_ribose_ecb_examples() {
+        let pt = h("aaaaaaaabbbbbbbbccccccccdddddddd");
+        assert_eq!(
+            eval(&sm4(), &h("0123456789abcdeffedcba9876543210"), &pt),
+            h("5ec8143de509cff7b5179f8f474b8619")
+        );
+        assert_eq!(
+            eval(&sm4(), &h("fedcba98765432100123456789abcdef"), &pt),
+            h("c5876897e4a59bbba72a10c83872245b")
+        );
+    }
 }
