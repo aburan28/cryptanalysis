@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Test P-192 antipodal horizontal-fiber secants for recursive residual reuse and closed-rank growth (Codex, completed 2026-11-29, tracking PR #2120, result PR #2122; fixed closed rank 0, expanded closed rank 936; artifact run 46236331746). [pcc:unverified]
 - [ ] Implement Control::Det for the frozen workspace KT-002 presentation panel (Codex, started 2026-11-29, branch codex/kt002-det-presentation-20261129; draft PR pending). [pcc:unverified]
 - [ ] Implement Cartier–Manin instance filter with corrected p-rank and L-polynomial mod p semantics; finite-field controls only (Codex, started 2026-11-29, branch codex/cartier-manin-instance-filter-20261129; tracking PR pending). [pcc:unverified]
 - [x] Test P-192 horizontal residual completion as a structured factor-base closure source; measured 936 closed rank against 12,268 expanded columns (Codex, completed 2026-11-29, tracking PR #2108, result PR #2109; artifact run 46229160860). [pcc:unverified]
