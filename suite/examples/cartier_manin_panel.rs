@@ -181,7 +181,88 @@ fn run_extension() {
     );
 }
 
+fn g2_seeded_panel(field: &Fp) -> Vec<(u64, Poly)> {
+    let p = field.p();
+    let mut out = Vec::new();
+    for candidate in 0..10000u64 {
+        let mut coeffs = Vec::new();
+        for j in 0..5 {
+            let tag = format!("EXP-HUS-HE-003-g2-panel-v1|g=2|p={p}|c={candidate}|j={j}");
+            let digest = Sha256::digest(tag.as_bytes());
+            let mut bytes = [0u8; 8];
+            bytes.copy_from_slice(&digest[..8]);
+            coeffs.push(u64::from_le_bytes(bytes) % p);
+        }
+        coeffs.push(1);
+        let f = Poly::from_coeffs(coeffs, field);
+        if f.is_squarefree(field) && !out.iter().any(|(_, x): &(u64, Poly)| x.c == f.c) {
+            out.push((candidate, f));
+        }
+        if out.len() == 50 {
+            return out;
+        }
+    }
+    panic!("g2 panel exhausted candidate cap");
+}
+
+fn run_g2_panel() {
+    let mut rows = Vec::new();
+    for p in [
+        7u64, 11, 13, 17, 19, 23, 29, 31, 37, 43, 47, 53, 61, 71, 83, 101,
+    ] {
+        let field = Fp::new(p).unwrap();
+        for (index, (candidate, f)) in g2_seeded_panel(&field).iter().enumerate() {
+            let profile = cartier_manin_profile(f, &field).unwrap();
+            let n1 = count_points(f, p, 1);
+            let n2 = count_points(f, p, 2);
+            let s1 = n1 - p as i64 - 1;
+            let s2 = n2 - (p * p) as i64 - 1;
+            assert_eq!((s1 * s1 + s2) % 2, 0, "Newton integrality");
+            let c2 = (s1 * s1 + s2) / 2;
+            let reference = vec![
+                1,
+                s1.rem_euclid(p as i64) as u64,
+                c2.rem_euclid(p as i64) as u64,
+            ];
+            let reference_p_rank = reference.iter().rposition(|&x| x != 0).unwrap_or(0);
+            assert_eq!(profile.l_mod_p, reference, "L mod p: p={p} c={candidate}");
+            assert_eq!(
+                profile.p_rank, reference_p_rank,
+                "p-rank: p={p} c={candidate}"
+            );
+            rows.push(json!({"genus":2,"p":p,"index":index,"candidate":candidate,
+                "f":f.c,"n1":n1,"n2":n2,"one_step_rank":profile.one_step_rank,
+                "p_rank":profile.p_rank,"l_mod_p":profile.l_mod_p,
+                "reference_l_mod_p":reference,"pass":true}));
+        }
+    }
+    let field = Fp::new(3).unwrap();
+    let nilpotent =
+        cartier_manin_profile(&Poly::from_coeffs(vec![1, 0, 0, 0, 0, 1], &field), &field).unwrap();
+    let ordinary =
+        cartier_manin_profile(&Poly::from_coeffs(vec![0, 1, 0, 0, 0, 1], &field), &field).unwrap();
+    assert_eq!((nilpotent.one_step_rank, nilpotent.p_rank), (1, 0));
+    assert_eq!((ordinary.one_step_rank, ordinary.p_rank), (2, 2));
+    let genus1_rejected =
+        cartier_manin_profile(&Poly::from_coeffs(vec![1, 0, 0, 1], &field), &field).is_err();
+    let singular_rejected =
+        cartier_manin_profile(&Poly::from_coeffs(vec![0, 0, 0, 0, 0, 1], &field), &field).is_err();
+    assert!(genus1_rejected && singular_rejected);
+    assert_eq!(rows.len(), 800);
+    println!(
+        "{}",
+        json!({"schema":"cartier-manin-g2-panel/v1",
+        "protocol":"EXP-HUS-HE-003-g2-panel","rows":rows,
+        "controls":{"nilpotent":true,"ordinary":true,"genus1_rejected":genus1_rejected,
+        "singular_rejected":singular_rejected},"verdict":"PASS_G2_SLICE"})
+    );
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--g2-panel") {
+        run_g2_panel();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--extended") {
         run_extension();
         return;
