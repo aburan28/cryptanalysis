@@ -20,6 +20,36 @@
 //!
 //! No published figure is asserted here; every result is `[pcc:unverified]`.
 //! The long table is `table_skinny_gift_two_engines` (`#[ignore]`).
+//!
+//! Measured table (this repository's engines, release build, one core, one
+//! cell per process with a 600 s limit; `[pcc:unverified]`, not compared
+//! with any published figure). Minimum active S-boxes; `-` = no result
+//! inside 600 s (SAT) or 600 s / the node budget (value):
+//!
+//! | r | SKINNY diff (value / word / SAT) | SKINNY lin | GIFT diff | GIFT lin |
+//! |---|---|---|---|---|
+//! | 1 | 1 | 1 | 1 | 1 |
+//! | 2 | 2 | 2 | 2 | 2 |
+//! | 3 | 5 | 5 | 3 | 3 |
+//! | 4 | 8 / 8 / 8 | 8 / 8 / 8 | 5 (word 4) | 5 (word 4) |
+//! | 5 | - / 12 / 12 | - / 13 / 13 | 7 (word 5) | 7 (word 5) |
+//! | 6 | - / 16 / 16 | - / 18 / 19 | 10 (word 6) | 9 (word 6) |
+//! | 7 | - / 19 / 26 | - / 21 / 25 | 13 | 12 |
+//! | 8 | - / 22 / 36 | - / 23 / 32 | 16 | 15 |
+//! | 9 | - / 26 / 41 | - / 26 / 38 | 18 | 18 (value; SAT -) |
+//! | 10 | - / 30 / - | - / 30 / 43 | 20 (value; SAT -) | 20 (value) |
+//!
+//! Beyond r = 10 only the value engine (GIFT) and the word engine finish:
+//! GIFT value grows by 2 per round (r = 28: 56 diff, 56 lin); the word
+//! engine gives r = 32: 106 (SKINNY diff), 111 (SKINNY lin) and exactly r
+//! for GIFT. Where value and SAT both finished they agree in every cell
+//! (GIFT r <= 9 diff, r <= 8 lin; SKINNY r = 4). They never disagree. The
+//! word engine is a relaxation: equal for SKINNY r <= 5 (diff) and r <= 5
+//! (lin), strictly below the exact minimum from r = 7 (SKINNY) and r = 4
+//! (GIFT), as expected from the model: it keeps only which cells are
+//! active, so it cannot see that a nonzero S-box input difference or mask of
+//! a 4-bit S-box has an output of weight >= 2, nor the value cancellations
+//! of MixColumns.
 
 use super::*;
 use crate::cryptanalysis::sym_ir::primitives::{gift, skinny};
@@ -360,6 +390,37 @@ fn skinny_gift_small_rounds_match_independent_enumeration() {
             let e3 = e3.expect("3-round minimum above the enumeration cap");
             assert_eq!(v3, Ok(e3), "{cipher} {dir:?} r=3 value vs enumeration");
             assert_eq!(s3, Ok(e3), "{cipher} {dir:?} r=3 SAT vs enumeration");
+        }
+    }
+}
+
+/// Measured values (see the module docs; not published figures): rounds 4..=6
+/// are cheap enough to pin. GIFT: value and SAT agree; SKINNY: SAT only
+/// (the value engine needs minutes), with the word relaxation never above.
+#[test]
+fn skinny_gift_rounds_4_to_6_pinned_measurements() {
+    let gift = [
+        (Direction::Differential, [5u32, 7, 10]),
+        (Direction::Linear, [5, 7, 9]),
+    ];
+    for (dir, want) in gift {
+        for (i, r) in (4..=6).enumerate() {
+            let (v, _) = run_cell("gift64", r, dir, Eng::Value, 1_000_000_000, 0);
+            let (s, _) = run_cell("gift64", r, dir, Eng::SatBit, 0, 20_000_000);
+            assert_eq!(v, Ok(want[i]), "gift64 {dir:?} r={r} value");
+            assert_eq!(s, Ok(want[i]), "gift64 {dir:?} r={r} SAT");
+        }
+    }
+    let skinny = [
+        (Direction::Differential, [8u32, 12, 16]),
+        (Direction::Linear, [8, 13, 19]),
+    ];
+    for (dir, want) in skinny {
+        for (i, r) in (4..=6).enumerate() {
+            let (s, _) = run_cell("skinny64", r, dir, Eng::SatBit, 0, 20_000_000);
+            let (w, _) = run_cell("skinny64", r, dir, Eng::Word, 1_000_000_000, 0);
+            assert_eq!(s, Ok(want[i]), "skinny64 {dir:?} r={r} SAT");
+            assert!(w.unwrap() <= want[i], "skinny64 {dir:?} r={r} word");
         }
     }
 }
