@@ -20,11 +20,12 @@ cat /etc/os-release | head -3
 # --- package manager (EOL releases need archive mirrors) -------------------------------------
 . /etc/os-release
 if [ -f /etc/debian_version ]; then
+  # EOL Debian releases live on archive.debian.org (the launcher pre-step applies the same rule)
   case "${VERSION_CODENAME:-}" in
-    stretch) printf 'deb http://archive.debian.org/debian stretch main\ndeb http://archive.debian.org/debian-security stretch/updates main\n' > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*;
-             echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive;;
-    buster)  printf 'deb http://archive.debian.org/debian buster main\ndeb http://archive.debian.org/debian-security buster/updates main\n' > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*;
-             echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive;;
+    stretch|buster|bullseye)
+      cn=${VERSION_CODENAME}; sec="$cn/updates"; [ "$cn" = bullseye ] && sec="bullseye-security"
+      printf 'deb http://archive.debian.org/debian %s main\ndeb http://archive.debian.org/debian-security %s main\n' "$cn" "$sec" > /etc/apt/sources.list
+      rm -f /etc/apt/sources.list.d/*; echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive;;
     bionic)  sed -i 's/archive.ubuntu.com/old-releases.ubuntu.com/;s/security.ubuntu.com/old-releases.ubuntu.com/' /etc/apt/sources.list;;
   esac
   export DEBIAN_FRONTEND=noninteractive
@@ -54,7 +55,11 @@ p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p)
 print(" ".join(d.get("pip", [])))
 PYEOF
 )
-uv pip install --quiet "/src/tools/eccbias[harness]" $PIPS || uv pip install --quiet "/src/tools/eccbias" $PIPS
+# core first (cryptography, numpy, scipy, matplotlib), then the plan's pinned library versions one by one
+# (an old pin that fails to build must not take the others down), then whatever harness extras remain
+uv pip install --quiet "/src/tools/eccbias"
+for pin in $PIPS; do uv pip install --quiet "$pin" || echo "pin failed: $pin"; done
+[ -z "$PIPS" ] && { uv pip install --quiet "/src/tools/eccbias[harness]" || true; }
 python -c "import eccbias, sys; print('eccbias', eccbias.__version__, 'python', sys.version.split()[0])"
 openssl version; gpg --version | head -1; go version 2>/dev/null || true
 python - <<'PYEOF' "$PLAN" > $OUT/plan.json

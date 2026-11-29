@@ -19,7 +19,7 @@
     "go117": {"image": "golang:1.17", "python": "3.12", "apt_note": "Go 1.17 (N+8-byte reduction path)", "cells": [{"g": "go", "c": ["P-256", "P-384", "Ed25519"]}]},
     "go119": {"image": "golang:1.19", "python": "3.12", "apt_note": "Go 1.19 (last pre-nistec)", "cells": [{"g": "go", "c": ["P-256", "P-384", "Ed25519"]}]},
     "go120": {"image": "golang:1.20", "python": "3.12", "apt_note": "Go 1.20 (nistec rejection sampling, crypto/ecdh)", "cells": [{"g": "go", "c": ["P-256", "P-384", "X25519", "Ed25519"]}]},
-    "pylibs-old": {"image": "python:3.11-slim-bookworm", "python": "3.11", "pip": ["ecdsa==0.13.3", "pycryptodome==3.9.9", "pynacl==1.4.0", "coincurve==13.0.0"],
+    "pylibs-old": {"image": "python:3.8-slim-bookworm", "python": "3.8", "pip": ["ecdsa==0.13.3", "pycryptodome==3.9.9", "pynacl==1.4.0", "coincurve==13.0.0"],
       "apt_note": "python-ecdsa 0.13.3 (pre-2019 randrange), pycryptodome 3.9.9, PyNaCl 1.4 (libsodium 1.0.18), coincurve 13 (libsecp256k1 2020)",
       "cells": [{"g": "python-ecdsa", "c": ["P-256", "secp256k1"]}, {"g": "pycryptodome", "c": ["P-256"]}, {"g": "pynacl", "c": ["X25519", "Ed25519"]}, {"g": "coincurve", "c": ["secp256k1"]}]},
     "pylibs-cryptography-old": {"image": "python:3.9-slim-bullseye", "python": "3.9", "pip": ["cryptography==3.4.8", "ecdsa==0.16.1"],

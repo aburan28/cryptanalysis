@@ -20,7 +20,9 @@ PY
   # the plan travels as an environment variable; the start command fetches the pinned runner and runs it
   pyver=$(python3 -c "import json,sys;print(json.loads(sys.argv[1]).get('python','3.12'))" "$planjson")
   env=$(python3 -c "import json,sys;print(json.dumps({'ECCBIAS_PLAN': sys.argv[1], 'ECCBIAS_COMMIT': sys.argv[2], 'ECCBIAS_PYTHON': sys.argv[3]}))" "$planjson" "$COMMIT" "$pyver")
-  cmd="sh -c 'cd /tmp && (command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates) || apk add --no-cache curl ca-certificates bash) && curl -fsSL $RAW -o cell.sh && bash cell.sh \"\$ECCBIAS_COMMIT\" \"\$ECCBIAS_PLAN\"'"
+  # pre-step: get curl on the image (EOL Debian releases need the archive mirror first), fetch the pinned runner, run it
+  fix='if [ -f /etc/os-release ]; then . /etc/os-release; case "$VERSION_CODENAME" in stretch|buster|bullseye) s="$VERSION_CODENAME/updates"; [ "$VERSION_CODENAME" = bullseye ] && s=bullseye-security; printf "deb http://archive.debian.org/debian %s main\ndeb http://archive.debian.org/debian-security %s main\n" "$VERSION_CODENAME" "$s" > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*; echo "Acquire::Check-Valid-Until \"false\";" > /etc/apt/apt.conf.d/99archive;; esac; fi'
+  cmd="sh -c '$fix; cd /tmp && (command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates) || apk add --no-cache curl ca-certificates bash) && curl -fsSL $RAW -o cell.sh && bash cell.sh \"\$ECCBIAS_COMMIT\" \"\$ECCBIAS_PLAN\"'"
   out=$(runpodctl pod create --compute-type cpu --image "$image" --name "eccbias-$plan" --ports "8000/http" \
         --container-disk-in-gb 15 --env "$env" --docker-args "$cmd" --wait-for running --wait-timeout 8m 2>&1) || true
   id=$(echo "$out" | python3 -c "import json,sys;t=sys.stdin.read();i=t.find('{');print(json.loads(t[i:]).get('id','?')) if i>=0 else print('?')" 2>/dev/null || echo '?')

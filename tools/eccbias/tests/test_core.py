@@ -49,10 +49,10 @@ def test_curve_orders_are_prime_and_sized():
 
 def test_curve_orders_match_python_ecdsa():
     ecdsa = pytest.importorskip('ecdsa')
-    for name, cv in (('P-256', ecdsa.NIST256p), ('P-384', ecdsa.NIST384p), ('P-521', ecdsa.NIST521p),
-                     ('P-224', ecdsa.NIST224p), ('secp256k1', ecdsa.SECP256k1),
-                     ('brainpoolP256r1', ecdsa.BRAINPOOLP256r1)):
-        assert curves.get_curve(name).order == cv.order
+    for name, attr in (('P-256', 'NIST256p'), ('P-384', 'NIST384p'), ('P-521', 'NIST521p'),
+                       ('P-224', 'NIST224p'), ('secp256k1', 'SECP256k1'), ('brainpoolP256r1', 'BRAINPOOLP256r1')):
+        if hasattr(ecdsa, attr):  # old python-ecdsa has no Brainpool curves
+            assert curves.get_curve(name).order == getattr(ecdsa, attr).order
 
 
 def test_wrap_bound_is_tiny_on_standard_curves():
