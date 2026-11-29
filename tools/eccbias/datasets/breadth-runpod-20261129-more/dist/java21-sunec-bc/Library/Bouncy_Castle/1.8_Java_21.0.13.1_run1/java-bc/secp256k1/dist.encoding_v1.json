@@ -1,0 +1,1 @@
+{"transformation":"encoding_v1","level":"key","features":["container","params","sec1_params","sec1_pubkey","point_prefix","priv_len","deterministic"],"records":100000,"counts":{"[\"raw\", null, null, null, 4, 0, false]":93807,"[\"raw\", null, null, null, 4, -1, false]":6169,"[\"raw\", null, null, null, 4, -2, false]":24}}

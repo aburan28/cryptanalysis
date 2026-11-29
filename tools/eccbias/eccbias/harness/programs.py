@@ -56,7 +56,9 @@ def parse_records(curve, lines, sign=True):
             elif pkcs8:
                 enc = der.describe_private_key(pkcs8)
             else:
-                enc = {'container': 'raw', 'priv_len': len(r['d']) // 2, 'point_prefix': 4}
+                # d arrives as a hex integer (Java's BigInteger.toString(16) drops leading zeros), so its length
+                # says nothing about how the library stores the scalar: no priv_len for this container
+                enc = {'container': 'raw', 'priv_len': None, 'point_prefix': 4}
             key['enc'] = enc
             if sign:
                 for (msg_id, _), sig in zip(SIGN_PLAN, r.get('sigs', [])):

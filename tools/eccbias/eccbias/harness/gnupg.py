@@ -110,14 +110,29 @@ class GnuPG(Generator):
         return list(_ALGO)
 
     def _gpg(self, home, *args, input=None):
-        # A frozen clock ('!') keeps key metadata fixed, but gpg 2.1 hangs in key generation with it (a Debian 9
-        # probe pod: 2.1.18 made a key in ~1 s with an advancing faked clock and never with a frozen one), so
-        # 2.1 gets the advancing faked clock. The scalar comes from libgcrypt either way.
+        # A frozen clock ('!') keeps key metadata fixed; gpg 2.1 gets an advancing faked clock instead.
         faked = '1700000000' if self._version_tuple() < (2, 2) else '1700000000!'
         cmd = [self.binary, '--homedir', home, '--batch', '--yes', '--pinentry-mode', 'loopback', '--passphrase', '',
                '--no-tty', '--quiet', '--faked-system-time', faked] + list(args)
-        # a hang must fail the cell, not hold it until the runner's cell timeout
-        return subprocess.run(cmd, check=True, capture_output=True, input=input, timeout=300).stdout
+        # Output goes through files, not pipes: gpg 2.1 daemonizes a gpg-agent that inherits gpg's stdout and
+        # stderr, so reading pipes to EOF never returns (two Debian 9 pods hung this way, timeout included,
+        # while a probe writing to files made each key in well under a second).
+        with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+            proc = subprocess.run(cmd, stdout=out, stderr=err, input=input, timeout=300)
+            out.seek(0)
+            if proc.returncode != 0:
+                err.seek(0)
+                raise subprocess.CalledProcessError(proc.returncode, cmd, out.read(), err.read())
+            return out.read()
+
+    def _kill_agent(self, home):
+        gpgconf = os.path.join(os.path.dirname(self.binary), 'gpgconf')
+        try:
+            subprocess.run([gpgconf if os.path.exists(gpgconf) else 'gpgconf', '--homedir', home, '--kill',
+                            'gpg-agent'], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
 
     def _version_tuple(self):
         if not hasattr(self, '_vt'):
@@ -168,6 +183,7 @@ class GnuPG(Generator):
                                                                'r_len': info['r_len'], 's_len': info['s_len'],
                                                                'format': 'openpgp', 'msg_id': msg_id,
                                                                'hash': 'sha256'})
+                self._kill_agent(home)  # one agent per throw-away home; do not leave thousands running
                 yield key
 
     def _fingerprint(self, home):
