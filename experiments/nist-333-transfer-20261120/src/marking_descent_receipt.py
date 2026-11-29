@@ -208,6 +208,35 @@ def parity(characteristic):
     return sum(characteristic[index] * characteristic[index + 3] for index in range(3)) & 1
 
 
+def enumerate_aronhold_completions(contacts, line_count, fixed_indices, field):
+    """Enumerate unordered three-line completions of four Aronhold anchors."""
+    if len(fixed_indices) != 4 or len(set(fixed_indices)) != 4:
+        raise ValueError("exactly four distinct fixed Aronhold anchors are required")
+    if any(
+        syzygetic(contacts, triple, field)
+        for triple in itertools.combinations(fixed_indices, 3)
+    ):
+        raise ValueError("the four fixed lines do not extend an Aronhold system")
+    candidates = [
+        index
+        for index in range(line_count)
+        if index not in fixed_indices
+        and not any(
+            syzygetic(contacts, (*pair, index), field)
+            for pair in itertools.combinations(fixed_indices, 2)
+        )
+    ]
+    completions = []
+    for completion in itertools.combinations(candidates, 3):
+        seven = tuple(fixed_indices) + completion
+        if not any(
+            syzygetic(contacts, triple, field)
+            for triple in itertools.combinations(seven, 3)
+        ):
+            completions.append(tuple(sorted(completion)))
+    return candidates, sorted(completions)
+
+
 def verify_characteristic_labels(
     quartic, labelled_lines, aronhold_lines, aronhold_characteristics, field
 ):
@@ -239,6 +268,12 @@ def verify_characteristic_labels(
         for triple in itertools.combinations(anchor_indices, 3)
     ):
         raise ValueError("ordered anchors are not an Aronhold system")
+    completion_candidates, completions = enumerate_aronhold_completions(
+        contacts, len(all_lines), anchor_indices[:4], field
+    )
+    supplied_completion = tuple(sorted(anchor_indices[4:]))
+    if supplied_completion not in completions:
+        raise ValueError("supplied final three anchors are not an enumerated completion")
     pairs = list(itertools.combinations(range(7), 2))
     theory = {}
     for characteristic in {xor(anchors[left], anchors[right]) for left, right in pairs}:
@@ -258,7 +293,22 @@ def verify_characteristic_labels(
         )
         if fingerprint not in theory or labels_by_line[line] != theory[fingerprint]:
             raise ValueError("syzygetic fingerprint does not match supplied characteristic")
-    return labels_by_line
+    completion_characteristics = sorted(
+        [
+            sorted(labels_by_line[all_lines[index]] for index in completion)
+            for completion in completions
+        ]
+    )
+    return labels_by_line, {
+        "fixed_anchor_count": 4,
+        "candidate_fifth_anchor_count": len(completion_candidates),
+        "completion_count": len(completions),
+        "completion_characteristics": [
+            [list(characteristic) for characteristic in completion]
+            for completion in completion_characteristics
+        ],
+        "supplied_completion_is_enumerated": True,
+    }
 
 
 def verify_marking_descent(
@@ -282,7 +332,7 @@ def verify_marking_descent(
     )
     if scalar is None:
         raise ValueError("coordinate change does not carry the source quartic to the retained base quartic")
-    labels_by_source = verify_characteristic_labels(
+    labels_by_source, completion_audit = verify_characteristic_labels(
         source_quartic,
         labelled_lines,
         aronhold_lines,
@@ -340,6 +390,7 @@ def verify_marking_descent(
         "source_bitangent_checks": 28,
         "descended_bitangent_checks": 28,
         "labels_recomputed_from_syzygetic_fingerprints": True,
+        "aronhold_completion_audit": completion_audit,
         "descended_lines_closed_under_frobenius": True,
         "frobenius_orbit_lengths": sorted(orbit_lengths),
         "coordinate_round_trip_checks": 28,

@@ -35,6 +35,13 @@ recomputed from contact-conic syzygetic
 fingerprints against the ordered seven-line Aronhold system. A changed matrix
 entry is a mandatory rejection control. The retained P-256 marking is the
 executable positive control; it does not supply any P-224 value.
+The verifier also enumerates every Aronhold completion of the first four
+ordered anchors among the supplied 28 lines. On the retained P-256 control,
+six lines can serve as a fifth anchor and they form exactly two unordered
+three-line completions. One is the retained completion and one is distinct.
+Thus the four canonical lines alone do not identify the original seven-line
+marking even in the control; a P-224 receipt must supply and bind the final
+three anchors rather than select one arbitrarily. [pcc:unverified]
 `src/destination_weil_bridge.py --curve P-224 --marking-verification ...`
 then consumes only a qualified receipt, rotates the retained rational
 bitangent from `X=0` to the bridge's `Z=0` chart, and binds the receipt hash in

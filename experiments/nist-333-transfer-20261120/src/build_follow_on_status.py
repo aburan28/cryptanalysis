@@ -33,6 +33,7 @@ def build_status():
                     "eleven-polynomial signed-root verifier and destination re-encoding boundary",
                     "theta producer now serializes its seven Aronhold lines on a future admitted rerun",
                     "hash-bound 28-line marking/descent receipt verifier and P-224 destination-bridge loader",
+                    "exact P-256 control census showing two Aronhold completions of the first four anchors",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -43,6 +44,7 @@ def build_status():
                 "retained_p224_marking_available": "aronhold_lines" in retained_theta,
                 "open": (
                     "the frozen theta artifact has no retained line coordinates and no P-224 marking receipt; "
+                    "the P-256 control shows the first four anchors do not uniquely select the final three; "
                     "source-image roots, signed effective divisors, Groebner solve, interpolation, and held-out "
                     "map checks are open"
                 ),
