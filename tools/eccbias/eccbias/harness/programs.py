@@ -193,7 +193,7 @@ class RustCrypto(ProgramGenerator):
 # ---------------------------------------------------------------------------- C libraries
 
 class _CProgram(ProgramGenerator):
-    source = None
+    program = None   # C source file in programs/ (not `source`: that is Generator.source(curve))
     libs = ()
 
     def __init__(self, name, **options):
@@ -202,12 +202,12 @@ class _CProgram(ProgramGenerator):
         self.cflags = options.get('cflags', '').split()
 
     def binary(self):
-        src = os.path.join(HERE, self.source)
+        src = os.path.join(HERE, self.program)
         tag = _source_hash(src) + '-' + hashlib.sha256(' '.join(self.cflags).encode()).hexdigest()[:6]
-        exe = os.path.join(CACHE, '{}-{}'.format(os.path.splitext(self.source)[0], tag))
+        exe = os.path.join(CACHE, '{}-{}'.format(os.path.splitext(self.program)[0], tag))
         if not os.path.exists(exe):
             os.makedirs(CACHE, exist_ok=True)
-            _run([self.cc, '-O2', '-o', exe, src] + self.cflags + list(self.libs), 'cc ' + self.source)
+            _run([self.cc, '-O2', '-o', exe, src] + self.cflags + list(self.libs), 'cc ' + self.program)
         return exe
 
     def version(self):
@@ -219,7 +219,7 @@ class _CProgram(ProgramGenerator):
 
 class MbedTLS(_CProgram):
     library = 'Mbed TLS'
-    source = 'mbedtls_gen.c'
+    program = 'mbedtls_gen.c'
     libs = ('-lmbedtls', '-lmbedx509', '-lmbedcrypto')
 
     def curves(self):
@@ -228,7 +228,7 @@ class MbedTLS(_CProgram):
 
 class WolfSSL(_CProgram):
     library = 'wolfSSL'
-    source = 'wolfssl_gen.c'
+    program = 'wolfssl_gen.c'
     libs = ('-lwolfssl',)
 
     def curves(self):
