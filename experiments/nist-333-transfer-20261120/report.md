@@ -247,10 +247,16 @@ declared prime extension, handles both projective line charts, and directly
 rechecks every recovered line. The retained P-256 certificate remains the
 end-to-end positive control. A P-224 entry point loads the accepted 15-term
 quartic directly over its cubic 2-division field and passes a cheap preflight,
-including the retained rational bitangent `X=0`. Its exact factorization path
-runs the repository checkpoint gate before root extraction. That path has not
-run in this environment, so no new P-224 line, label, or marking is claimed.
-[pcc:unverified]
+including the retained rational bitangent `X=0`. After the owner-authorized
+Git checkpoint transport admitted the run, exact factorization recovered 27
+affine lines and one infinity-chart line from a degree-59 resultant with 27
+distinct roots. All 28 projective lines are distinct, directly satisfy the
+bitangent restriction test, form a Frobenius-closed set, and contain exactly
+one base-field-fixed line. The artifact is
+`artifacts/p224_unlabelled_bitangents.json`, SHA-256
+`95f9bb8b111b9a9ac9ce0457e3b04f5116bd2b5af82d027226eec859bbc5bf21`.
+This is producer-checked unlabelled recovery; it supplies neither theta labels
+nor a marking receipt. [pcc:unverified]
 
 The destination bridge now has a P-224 loader behind that boundary. It binds
 the verification artifact, rotates the retained rational bitangent from
@@ -290,7 +296,7 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 64-coordinate Kummer map, reusable exact bitangent recovery, signed-root verifier, and hash-bound marking/descent receipt verifier exist; the safe P-224 field/quartic preflight passes, but exact line factorization is checkpoint-gated and unrun, the frozen artifact lacks a theta discriminator/receipt, and source-image recovery/Groebner/interpolation remain open |
+| 1 | P-224 source map | 64-coordinate Kummer map, all 28 exact unlabelled bitangents, signed-root verifier, and hash-bound marking/descent receipt verifier exist; the frozen artifact lacks theta labels/discriminator/receipt, and source-image recovery/Groebner/interpolation remain open |
 | 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate complete; actual-group-law verifier ready, NIST correspondence backend open |
 | 3 | Jacobian representation | rational `P1`, `P2`, canonical divisor, `[D3-3P1]`, and exact Sage `km_large` handoff complete; Sage receipt, map evaluation, and retraction open |
 | 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |
@@ -507,6 +513,7 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | Finite-field normal-Weil identities | Verified complete | 729 kernel and 4,096 quotient identities; zero failures |
 | 64 theta-null vanishing pattern | Implemented and internally verified | exact 28 odd zeros / 36 even nonzeros for P-224 and Tian control |
 | P-224 plane quartic quotient/descent | Verified construction | Tian source control passes; nonsingular 15-term `F_p` quartic with Frobenius/Hilbert-90 and moduli certificates |
+| P-224 complete unlabelled bitangent set | Implemented and producer-checked | 28 distinct lines over `F_(p^3)`; 27 affine plus one infinity-chart line; every restriction check passes and the set is Frobenius closed; theta labels remain open [pcc:unverified] |
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
 | P-224 practical Jacobian arithmetic | Handoff implemented, unexecuted | exact Sage `km_large` program with `7P1`; no Sage receipt in this environment |
 | P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
@@ -523,6 +530,7 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 python src/nist_333.py --out artifacts/evidence.json
 python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json
 python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json
+SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json
 python src/finite_field_theta.py --curve P-256 --out artifacts/p256_finite_field_theta.json
 python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequisites.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
@@ -542,8 +550,11 @@ python src/export_p256_descent_diagnostic.py
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-The run requires Python 3.12 and SymPy 1.14. Exact environment information is
-embedded in `artifacts/evidence.json`.
+The full replay requires Python 3.12, SymPy 1.14, python-flint 0.9.0, NumPy,
+and `SYMPY_GROUND_TYPES=python` as pinned by the workflow. Exact environment
+information for the original kernel run is embedded in
+`artifacts/evidence.json`; the P-224 recovery transcript records Python 3.12.14,
+FLINT 3.6.0, and the package versions above.
 
 ## Sources
 

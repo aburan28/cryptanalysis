@@ -1,4 +1,6 @@
 import importlib.util
+import hashlib
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -102,6 +104,49 @@ class BitangentRecoveryTests(unittest.TestCase):
                 p224.recover_p224_bitangents()
         checkpoint.assert_called_once_with()
         exact_recovery.assert_not_called()
+
+    def test_p224_recovered_artifact_directly_verifies(self):
+        artifact_path = ROOT / "artifacts" / "p224_unlabelled_bitangents.json"
+        artifact = json.loads(artifact_path.read_text())
+        _, curve, field, quartic = p224.load_accepted_quartic()
+        lines = {
+            recovery.normalize_line(
+                tuple(
+                    field.e([int(value, 16) for value in coefficient])
+                    for coefficient in row["coefficients"]
+                ),
+                field,
+            )
+            for row in artifact["lines"]
+        }
+        self.assertEqual(artifact["format"], "p224-unlabelled-bitangent-recovery-v1")
+        self.assertEqual(len(lines), 28)
+        self.assertEqual(artifact["affine_line_count"], 27)
+        self.assertEqual(artifact["infinite_line_count"], 1)
+        self.assertEqual(
+            artifact["quartic_sha256"],
+            hashlib.sha256(p224.QUARTIC_PATH.read_bytes()).hexdigest(),
+        )
+        self.assertTrue(
+            all(p224.ft.line_is_bitangent(quartic, line, field) for line in lines)
+        )
+        frobenius_lines = {
+            recovery.normalize_line(
+                tuple(coefficient ** curve["p"] for coefficient in line), field
+            )
+            for line in lines
+        }
+        self.assertEqual(frobenius_lines, lines)
+        self.assertEqual(
+            sum(
+                recovery.normalize_line(
+                    tuple(coefficient ** curve["p"] for coefficient in line), field
+                )
+                == line
+                for line in lines
+            ),
+            1,
+        )
 
 
 if __name__ == "__main__":

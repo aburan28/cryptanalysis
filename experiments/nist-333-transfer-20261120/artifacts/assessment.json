@@ -49,7 +49,8 @@
           "artifacts/p224_finite_field_theta.json: corrected quartic with exact 28/36 theta pattern and seven bitangents",
           "artifacts/tian_523_control_validation.txt: corrected implementation reproduces Tian's published control quartic",
           "artifacts/p224_magma_validation.txt: Frobenius-rational moduli and direct Hilbert-90 descent pass",
-          "artifacts/p224_descended_quartic.json: explicit nonsingular 15-term F_p quartic"
+          "artifacts/p224_descended_quartic.json: explicit nonsingular 15-term F_p quartic",
+          "artifacts/p224_unlabelled_bitangents.json: 28 distinct unlabelled F_(p^3) bitangents, all directly reverified"
         ],
         "scope": "quotient plane-quartic construction and descent; destination Weil-basis bridge and signed point map remain open"
       },
@@ -59,7 +60,8 @@
           "artifacts/p224_point_map_status.json: exact 64-coordinate Kummer map",
           "all three kernel generators collapse and a transverse 3-torsion control is distinguished",
           "handoff/p224_jacobian_km.sage: actual-group-law arithmetic handoff implemented but unexecuted",
-          "src/signed_divisor_lift.py: eleven-polynomial supplied-root verifier exists but no P-224 source-image root exists"
+          "src/signed_divisor_lift.py: eleven-polynomial supplied-root verifier exists but no P-224 source-image root exists",
+          "artifacts/p224_unlabelled_bitangents.json: 28 recovered lines; theta labels remain unavailable"
         ],
         "scope": "signed divisor recovery, homomorphism, exceptional points, and dual composition remain untested"
       },
@@ -135,6 +137,7 @@
       "Magma 2.29 Dixmier-Ohno Frobenius-moduli control (P-224 passes)",
       "P-224 exact Kummer images for three kernel generators and one transverse control",
       "P-224 exact Kummer sign collision: the test point and its negative have identical 64-coordinate digests",
+      "P-224 exact 28-line unlabelled bitangent recovery, direct restriction checks, and Frobenius-closure replay",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
       "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -158,7 +161,7 @@
         "sympy": "1.14.0",
         "timestamp_utc": "2026-11-19T16:46:55Z"
       },
-      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
+      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
     },
     "exploration_boundary": {
       "families": [
@@ -166,7 +169,7 @@
         "Tian normal-Weil-set reconstruction"
       ],
       "parameters": "ell=3 on NIST P-224/P-256",
-      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent, Kummer point map, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution",
+      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent, all 28 unlabelled bitangents, Kummer point map, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution",
       "completeness_claim": "P-224 plane-quartic construction/descent, Kummer map, and eight-function lift space only; none for the signed divisor map or new destination solvers"
     },
     "composition": {
@@ -177,7 +180,7 @@
         "source-to-kummer-map",
         "signed-divisor-map-unconstructed"
       ],
-      "junction_compatibility": "P-224 quotient curve/descent and Kummer representation are explicit; the frozen artifact lacks descended marking coordinates and the signed divisor representation is missing",
+      "junction_compatibility": "P-224 quotient curve/descent, Kummer representation, and the complete unlabelled 28-line set are explicit; the frozen artifact lacks theta labels for those lines and the signed divisor representation is missing",
       "weakest_open_obligation": "retain the P-224 descended marking, recover a source-image signed divisor, and implement forward/transpose actual-group-law correspondences"
     },
     "sources": [
@@ -190,13 +193,13 @@
       "https://eprint.iacr.org/2014/346"
     ],
     "open_obligations": [
-      "preserve the accepted P-224 quartic/descent certificate",
+      "bind the recovered P-224 28-line set to the original theta marking",
       "recover and verify a signed source-to-Jacobian divisor map",
       "check pi^dagger o pi=[3] in the executable representation",
       "supply independent degree-1/2/3 point counts and verify the descended quartic L-polynomial coefficientwise",
       "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed"
     ],
-    "recommended_next_action": "after checkpoint admission, rerun the P-224 theta/descent producers retaining the marked lines and Hilbert-90 matrices; then build the destination bridge, solve the source-image signed lift, and attach the Sage actual-group-law forward/transpose backend",
+    "recommended_next_action": "bind the recovered 28 P-224 lines to a retained or reconstructed theta marking, pass the marking/descent receipt, then build the destination bridge, solve the source-image signed lift, and attach the Sage actual-group-law forward/transpose backend",
     "official_status_change": "none"
   },
   {
@@ -333,6 +336,7 @@
       "Magma 2.29 Dixmier-Ohno Frobenius-moduli control (P-224 passes)",
       "P-224 exact Kummer images for three kernel generators and one transverse control",
       "P-224 exact Kummer sign collision: the test point and its negative have identical 64-coordinate digests",
+      "P-224 exact 28-line unlabelled bitangent recovery, direct restriction checks, and Frobenius-closure replay",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
       "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -356,7 +360,7 @@
         "sympy": "1.14.0",
         "timestamp_utc": "2026-11-19T16:46:55Z"
       },
-      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
+      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
     },
     "exploration_boundary": {
       "families": [

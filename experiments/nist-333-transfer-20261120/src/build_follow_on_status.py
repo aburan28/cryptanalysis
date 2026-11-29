@@ -22,6 +22,7 @@ def build_status():
     frobenius = read("p224_frobenius_certificate.json")
     complexity = read("complexity_mechanism_status.json")
     retained_theta = read("p224_finite_field_theta.json")
+    recovered_bitangents = read("p224_unlabelled_bitangents.json")
     return {
         "format": "nist-333-six-owner-obligations-v2",
         "standing": "producer audit; every item remains [pcc:unverified]",
@@ -34,7 +35,7 @@ def build_status():
                     "theta producer now serializes its seven Aronhold lines on a future admitted rerun",
                     "hash-bound 28-line marking/descent receipt verifier and P-224 destination-bridge loader",
                     "exact P-256 control census showing two Aronhold completions of the first four anchors",
-                    "reusable exact bitangent-recovery engine and safe P-224 accepted-quartic/Fp3 preflight",
+                    "all 28 unlabelled P-224 bitangents recovered exactly over F_(p^3) and directly reverified",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -43,11 +44,15 @@ def build_status():
                     "src/marking_descent_receipt.py",
                     "src/bitangent_recovery.py",
                     "src/p224_bitangent_recovery.py",
+                    "artifacts/p224_unlabelled_bitangents.json",
+                ],
+                "recovered_unlabelled_bitangent_count": recovered_bitangents[
+                    "distinct_projective_line_count"
                 ],
                 "retained_p224_marking_available": "aronhold_lines" in retained_theta,
                 "open": (
                     "the frozen theta artifact has no retained line coordinates and no P-224 marking receipt; "
-                    "exact unlabelled line recovery is checkpoint-gated and has not run; "
+                    "the recovered 28-line set is unlabelled and is not a theta marking; "
                     "the P-256 control shows the first four anchors do not uniquely select the final three; "
                     "source-image roots, signed effective divisors, Groebner solve, interpolation, and held-out "
                     "map checks are open"
@@ -153,8 +158,8 @@ def build_status():
                 "source-image root recovery, and an actual-group-law forward/transpose backend"
             ),
             "scientific_execution_blocker": (
-                "checkpoint upload unavailable: no ecc-challenges-new AWS profile, "
-                "CHECKPOINT_UPLOAD_TOKEN, or local upload token"
+                "the accepted P-224 theta artifact does not retain the labelled Aronhold marking or a "
+                "theta-derived discriminator needed to bind the recovered 28-line set"
             ),
         },
     }

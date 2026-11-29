@@ -8,7 +8,7 @@
         "theta producer now serializes its seven Aronhold lines on a future admitted rerun",
         "hash-bound 28-line marking/descent receipt verifier and P-224 destination-bridge loader",
         "exact P-256 control census showing two Aronhold completions of the first four anchors",
-        "reusable exact bitangent-recovery engine and safe P-224 accepted-quartic/Fp3 preflight"
+        "all 28 unlabelled P-224 bitangents recovered exactly over F_(p^3) and directly reverified"
       ],
       "evidence": [
         "artifacts/p224_point_map_status.json",
@@ -16,9 +16,11 @@
         "src/finite_field_theta.py",
         "src/marking_descent_receipt.py",
         "src/bitangent_recovery.py",
-        "src/p224_bitangent_recovery.py"
+        "src/p224_bitangent_recovery.py",
+        "artifacts/p224_unlabelled_bitangents.json"
       ],
-      "open": "the frozen theta artifact has no retained line coordinates and no P-224 marking receipt; exact unlabelled line recovery is checkpoint-gated and has not run; the P-256 control shows the first four anchors do not uniquely select the final three; source-image roots, signed effective divisors, Groebner solve, interpolation, and held-out map checks are open",
+      "open": "the frozen theta artifact has no retained line coordinates and no P-224 marking receipt; the recovered 28-line set is unlabelled and is not a theta marking; the P-256 control shows the first four anchors do not uniquely select the final three; source-image roots, signed effective divisors, Groebner solve, interpolation, and held-out map checks are open",
+      "recovered_unlabelled_bitangent_count": 28,
       "retained_p224_marking_available": false,
       "status": "partial"
     },
@@ -111,7 +113,7 @@
       5,
       6
     ],
-    "scientific_execution_blocker": "checkpoint upload unavailable: no ecc-challenges-new AWS profile, CHECKPOINT_UPLOAD_TOKEN, or local upload token",
+    "scientific_execution_blocker": "the accepted P-224 theta artifact does not retain the labelled Aronhold marking or a theta-derived discriminator needed to bind the recovered 28-line set",
     "weakest_open_obligation": "signed P-224 source-to-Jacobian correspondence: retained destination marking, source-image root recovery, and an actual-group-law forward/transpose backend"
   }
 }
