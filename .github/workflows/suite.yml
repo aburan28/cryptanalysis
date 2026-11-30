@@ -37,6 +37,9 @@ jobs:
         working-directory: suite
     steps:
       - uses: actions/checkout@v7
+      - name: Check companion-quotient sweep custody fixture
+        working-directory: .
+        run: node tools/check_companion_quotient_sweep_fixture.mjs
       - name: Pull store data this workflow reads (tools/artifacts)
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.ARTIFACTS_AWS_ACCESS_KEY_ID }}
