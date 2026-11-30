@@ -220,6 +220,7 @@ fn main() {
     let mut attempts: u128 = 0;
     let mut candidates: u128 = 0;
     let mut verified = 0usize;
+    let mut rows: Vec<(u128, Vec<u32>)> = Vec::new();
     let mut cur = Some(qq);
     let mut d = vec![0u128; npair];
     let mut pref = vec![0u128; npair + 1];
@@ -262,6 +263,9 @@ fn main() {
                         p,
                     );
                     if add_pt(pair, tri, p) == Some(r) {
+                        let mut idx = vec![ci, cj, cl];
+                        if single { idx.push(pidx[i].0) } else { idx.push(pidx[i].0); idx.push(pidx[i].1) }
+                        rows.push((attempts, idx));
                         rel += 1;
                         verified += 1;
                         if rel >= max_rel { break; }
@@ -290,6 +294,7 @@ fn main() {
         "triple_entries": ntri,
         "pair_entries": npair,
         "relations": rel,
+        "rows": rows.iter().map(|(s,i)| serde_json::json!([s, i])).collect::<Vec<_>>(),
         "verified": verified,
         "attempts": attempts as u64,
         "candidates": candidates as u64,

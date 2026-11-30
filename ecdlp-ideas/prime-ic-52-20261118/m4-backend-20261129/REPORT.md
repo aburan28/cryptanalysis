@@ -174,6 +174,33 @@ constant. It also means the balanced `b* = (c p)^{1/(a+1)}` grows only as
 `(a! p)^{1/(a+1)}`, so the memory requirement `b*^a` still explodes as
 `p^{a/(a+1)}` while the constant contributes only a factor `(a!)^{a/(a+1)}`.
 
+## End-to-end single-target solve (k=32)
+
+Relation finding alone does not recover a log. The pipeline now emits rows and
+solves `M x = s (mod N)` for `x = (log P_1..log P_B, log Q)`, then verifies by
+scalar multiplication.
+
+A first attempt returned rank 48 of 49 and `log Q = 0`. The cause is exact, not
+numerical: with all relations at the same summand count `t`, the vector
+`(1/t, ..., 1/t, -1)` is in the left null space, because
+`sum over t points of (1/t) - 1 = 0`. So shifting every base log by `d` and
+`log Q` by `t*d` leaves every equation invariant, and the absolute log is
+**not determined** by same-arity relations. Mixing arities kills the gauge:
+for a t=5 row the same vector gives `5/6 - 1 != 0`.
+
+With t=6 rows (a=5) and t=5 rows (t5) combined:
+
+| target | rows | rank | result |
+|---|---|---|---|
+| `Q = [12345]P` (known control) | 240 + 240 | 49/49 | `log Q = 12345`, verified |
+| `Q` from `raw/k32/.../request.json` | 240 + 240 | 49/49 | `log Q = 2984329246`, `[t]P == Q` |
+
+Both PASS. Single-target recovery at k=32:
+`cand/rel` 2250 (t=6) and 267,827 (t=5).
+
+This is the first end-to-end solve in this line of work: factor base, relation
+collection, log system, target recovery, scalar verification.
+
 ## Consequence: the whole MITM-IC family
 
 With a table of `a`-sums, `cand/rel = c p / b^a`. Collecting `b` relations for

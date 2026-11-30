@@ -189,6 +189,7 @@ fn main() {
     let mut attempts: u128 = 0;
     let mut candidates: u128 = 0;
     let mut verified = 0usize;
+    let mut rows: Vec<(u128, u32, [u32; 5])> = Vec::new();
     let mut cur = Some(qq);
     let t1 = Instant::now();
 
@@ -211,6 +212,7 @@ fn main() {
                     five = add_pt(five, Some(fb[*idx as usize]), p);
                 }
                 if add_pt(five, Some(s), p) == Some(r) {
+                    rows.push((attempts, i as u32, e.1));
                     rel += 1;
                     verified += 1;
                     if rel >= max_rel { break; }
@@ -235,6 +237,7 @@ fn main() {
         "p": p.to_string(), "B": b,
         "five_sums": ntab,
         "relations": rel, "verified": verified,
+        "rows": rows.iter().map(|(s,i,t)| serde_json::json!([s, i, t])).collect::<Vec<_>>(),
         "attempts": attempts as u64, "candidates": candidates as u64,
         "att_per_rel": attempts as f64 / rf,
         "cand_per_rel": candidates as f64 / rf,
