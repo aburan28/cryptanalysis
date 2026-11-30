@@ -1,0 +1,377 @@
+# Resume: six NIST (3,3,3) transfer obligations
+
+## Goal
+
+Complete the six owner-requested obligations: the signed P-224 point map,
+end-to-end forward/transpose checks, practical plane-quartic Jacobian
+arithmetic and NIST-subgroup retraction, separate P-256 reconstruction,
+complexity-changing mechanisms only, and an independent Frobenius-polynomial
+certificate. Keep every result `[pcc:unverified]` until independently replayed
+and signed.
+
+## Lead / hypothesis
+
+The P-224/P-256 study already has exact 27-element kernels, 64 quotient
+level-2 Weil values, descended smooth plane quartics, rational divisor bases,
+and an eight-dimensional kernel among Tian's 120 symmetric products. The
+remaining bridge should be obtainable by porting the already executed P-192
+control architecture in `crypto/research/nist_cover_three_tests_20261116/`:
+bitangent contact algebras, normalized even Weil functions, an 8-by-8
+good-function change of basis, the saturated 11-equation lift, and explicit
+forward/transpose correspondences. The P-192 result is a control and design
+source, not evidence for either NIST curve.
+
+## Spec
+
+The active acceptance statement is the queue entry in `docs/ACTIVE.md`, the
+six-row continuation table in `requirements.md`, and merged implementation PRs
+#2176, #2181, #2184, #2187, and #2191. Tracker/status PRs #2173, #2178,
+#2180, #2183, and #2186 and earlier PRs #2145, #2155, #2159, and #2160 are
+merged. Draft implementation PR #2192 owns the current theta/Weil bridge,
+signed-lift, and executable-composition continuation.
+The existing fixed inputs are under
+`experiments/nist-333-transfer-20261120/artifacts/`; the source report and
+failed/partial attempts are `report.md` and `attempts.md`. New code must retain
+the curve labels, theta marking, exact field arithmetic, held-out triples,
+perturbed-input rejections, and separate certificates for the basis bridge,
+signed lift, forward map, transpose map, and both compositions. No timing or
+ECDLP speedup claim is in scope for this run.
+
+## State
+
+- Repository: `/workspace/workspace-root/repos/cryptanalysis`
+- Branch: `codex/nist-p224-theta-bridge-20261129`
+- Active implementation PR: #2192 (draft)
+- Merged tracking PRs: #2180, #2183, #2186
+- Merged implementation PR: #2176 (`82c8f57f`)
+- Merged status PR: #2178 (`e3d529ba`)
+- Workspace-root pin PRs: #232, #233, #235; #235 merged as workspace
+  `96f628a2` and pins cryptanalysis release successor `44202557` through #2184
+- Research-control task: `T-NIST-333-TRANSFER-20261129`, blocked, revision 1
+- Current implementation head: `0ef94616c`
+- Resume tracking commits: `8e4f93e3e`, `c93233bcf`; implementation commits
+  `1aa21804d`, `12817cb06`. No scientific target run has started on this
+  branch.
+- P-224/P-256 symmetric product matrix: rank 112, nullity 8.
+- Destination basis bridge: P-256 producer code merged in #2155. P-224 now
+  has all 28 exact unlabelled lines from merged PR #2191, but still lacks the
+  retained theta labels and hash-bound marking/descent verification.
+- A hash-bound P-224 marking/descent receipt verifier now requires the
+  coordinate matrix, ordered seven-line Aronhold anchors, and all 28 labelled
+  source bitangents. It recomputes the labels from syzygetic fingerprints,
+  checks both quartics, all transformed bitangents and round trips, Frobenius
+  closure, the rational `X=0` bitangent, and a changed-matrix rejection. It
+  does not reconstruct the missing receipt. The destination bridge now has a
+  P-224 loader that accepts only this verification artifact, rotates `X=0` to
+  the bridge's `Z=0` chart, and binds the artifact hash.
+- The retained P-256 control now exhaustively audits completions of the first
+  four ordered Aronhold anchors among all 28 bitangents: six candidate fifth
+  lines form exactly two unordered three-line completions. The retained triple
+  is one and a distinct triple is the other. Therefore four anchors plus the
+  quartic do not uniquely recover the seven-line marking in this control; no
+  P-224 completion census has been run.
+- The exact P-256 binary-quartic square-equation, Sylvester-resultant,
+  finite-field-root, and direct line-verification engine is now reusable.
+  Its refactored P-256 invocation reproduces the retained full certificate
+  byte-for-byte (SHA-256 `a4b4acc2f93d32d1fd81d4b1cb230e1a1e15edb7d42aeb7d287ef87b130c3ec6`).
+  The admitted P-224 run recovered 27 affine lines plus the infinity-chart
+  line, all 28 direct bitangent checks passed, and the set is Frobenius closed
+  with one fixed line. This is unlabelled producer evidence only.
+- Tian 11-polynomial system: builder and lossless emitter merged in #2155,
+  exact P-256 invocation checkpoint-gated.
+- Signed destination root/divisor recovery: not yet executed.
+- NIST forward/transpose maps and `pi_dagger*pi=[3]`: not yet executed.
+- Merged follow-up #2160 adds a supplied-root verifier that requires exact binding,
+  eleven zero residuals, curve/noncollinearity checks, good-image and target
+  Kummer re-encoding, and a changed-saturation-variable rejection. It leaves
+  signed orientation false until a destination group backend distinguishes
+  `D` from `-D`.
+- Merged follow-up #2160 adds a hash-bound backend verifier for the 27-element kernel,
+  both `[3]` compositions, six typed fixtures per direction, and four computed
+  mutations. There is intentionally no NIST backend yet.
+- The pre-#2187 suite had 49 tests. On #2187, 54 full local tests pass with the
+  Flint-only root test skipped in the system interpreter; all six focused
+  tests pass in a pinned Flint environment, and hosted exact replay passes all
+  55 tests. The retained control still includes an exact
+  replay of the retained P-256 marking/descent with Frobenius orbit lengths
+  `1,3,3,3,3,3,3,3,3,3`. These are developer/interface checks, not a new
+  NIST certificate.
+- Hosted PR exact-replay passed on #2187's final head in 2m56s, including the
+  P-224 safe preflight, regenerated P-256 theta/full-descent controls, and all
+  55 tests. The PCC unit controls pass, but the required PCC gate stops
+  before claim verification because the repository Actions AWS credential is
+  invalid (`InvalidAccessKeyId`) while pulling storage-backed claim inputs.
+- P-224 has a fixed rational contact divisor, generic `[D3-3P1]` encoding, and
+  a generated exact Sage `km_large` handoff using `7P1`. Sage is absent, so no
+  arithmetic receipt, signed map, or retraction exists.
+- The P-224 descent exporter prints `M`, `B`, and `B^-1` and descends/round-trips
+  retained Aronhold lines when present. The current theta JSON predates
+  line-coordinate retention, while the merged producer now emits the seven
+  lines. The next experiment regenerates that deterministic theta artifact,
+  then reconstructs the projective coordinate change and full marking from
+  the regenerated seven anchors plus the recovered 28-line set.
+- The retained theta artifact was regenerated successfully with the seven
+  explicit lines at SHA-256
+  `6efda6ea41ce8e544a0c59a88b1f802889b96f131852cb07675d054f94256805`.
+  New uncommitted `src/p224_marking_recovery.py` enumerates compatible ordered
+  four-line projective frames, rejects candidates on exact quartic probes and
+  full pullback proportionality, transports all 28 lines, and assigns labels
+  by seven-anchor syzygetic fingerprints. Its three focused interface tests
+  pass. The exact P-224 recovery has not run yet.
+- The first exact recovery attempt was manually censored after 6m45s at
+  99.9% of one CPU and about 50 MiB RSS. The traceback showed it was still in
+  the 3,276 exact syzygetic rank tests because those base-field contacts had
+  been unnecessarily embedded into the degree-six theta field. It produced no
+  artifact and is a cost/implementation observation, not mathematical
+  evidence. The implementation now performs contact and syzygy enumeration in
+  the native cubic field `F_(p^3)`, embeds only candidate coordinate matrices
+  into the degree-six field, and emits deterministic stage counters.
+- The second exact attempt reached the new stage counter in 17.876s: 28
+  contacts, 1,260 syzygetic triples, and 5,040 compatible unordered frames
+  (120,960 ordered frames). It was manually censored before 10,000 frames
+  because candidate probes still embedded every matrix into the degree-six
+  field. Inspection confirmed every regenerated theta-quartic coefficient has
+  zero quadratic component, so the full source quartic, probes, and exact
+  pullback comparison now run natively in `F_(p^3)`; only the unique surviving
+  matrix is embedded for the fail-closed receipt verifier.
+- The third exact attempt exited 0. The search tested all 120,960 compatible
+  ordered frames; six passed the cheap probes and exactly one passed full
+  quartic pullback proportionality. The search stage reported 597.838s at
+  120,000 frames. It matched recovered line indices `[0,14,24,9]`, labelled
+  all 28 lines, obtained Frobenius orbit lengths
+  `[1,3,3,3,3,3,3,3,3,3]`, enumerated two completions of the first four
+  anchors, passed 28 coordinate round trips, and rejected the changed matrix.
+  Artifact `artifacts/p224_marking_recovery.json` is 61,388 bytes with SHA-256
+  `674a34c4e89d8780edafeb8b99329962fe6cb1f06cef5f685c9c1d4640321254`.
+  This remains producer-unverified marking recovery; the separate persisted
+  receipt verifier subsequently exited 0 and wrote
+  `artifacts/p224_marking_descent_verification.json`, 54,902 bytes, SHA-256
+  `36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7`.
+  It independently recomputed 28 source and 28 descended bitangent checks, 28
+  coordinate round trips, labels, two Aronhold completions, Frobenius orbit
+  lengths `[1,3,3,3,3,3,3,3,3,3]`, canonical rational characteristic
+  `111111`, and the changed-matrix rejection. Standing remains
+  producer-unverified. The next admitted command is the P-224 destination
+  Weil-basis bridge using this exact verification artifact.
+- The first P-224 bridge invocation exited 1 during origin torsion
+  normalization with `IndexError` in `EvenKummer.even_point`: the bridge had
+  retained paths only for basis codes `0..7`, while P-224's canonical
+  characteristic `111111` requires auxiliary even translations such as codes
+  8, 10, and 17. No bridge artifact was written. The implementation now builds
+  those deterministic auxiliary paths lazily while retaining the eight basis
+  paths in the certificate. A focused regression exercises an out-of-basis
+  even code for delta 63; all 13 destination-bridge unit tests pass. This is an
+  implementation defect/fix, not mathematical evidence.
+- The second bridge invocation passed auxiliary-path construction but exited 1
+  at the first theta-null signed-sum identity. Diagnosis found that the bridge
+  used `quotient["factors"]` as individual theta constants even though the
+  theta producer records six characteristic-dependent formal root squares in
+  `quotient["u"]`; only even-exponent products may omit explicit root choices.
+  The bridge now resolves one coherent exact square root for each basis value
+  and multiplies the corresponding roots into all 64 constants. The signed-root
+  replay uses the same helper. A finite-field regression checks all 64 squared
+  constants against their factor/root-square definition. This retry has not
+  run yet and may still reject if the deterministic root signs do not satisfy
+  the retained theta convention.
+- The third bridge invocation passed the theta-null identities, origin/torsion
+  normalization, and auxiliary paths, then exited 1 after about 12m38s on the
+  first training triple. `good_values` attempted to unpack each element of the
+  120-entry dense kernel rows as an `(index, coefficient)` pair. Both P-224 and
+  P-256 loaders intentionally return dense rows, and `LiftSystem` already uses
+  that representation correctly. `good_values` now enumerates the dense row
+  and skips zero coefficients; a focused exact finite-field regression binds
+  this interface. No bridge artifact was written, and the elapsed work is an
+  implementation-cost observation only.
+- The fourth bridge invocation exited 0 after approximately 17 minutes and
+  wrote `artifacts/p224_destination_weil_bridge.json`, 594,013 bytes, SHA-256
+  `b2623942e17089d0e3df19bb6f475ceebcfe55fcd079b920d1cdcaa0faec29bd`.
+  It reports rank 8, 64 torsion checks, four path-order checks, 64 normal-group
+  checks, eight Heisenberg checks, eight training triples, sixteen held-out
+  triples, and the changed-matrix rejection. Standing is producer-unverified.
+  Repository policy forbids committing this JSON because it exceeds 64 KiB;
+  the next code change replaces each verbose deterministic row with its support
+  indices and SHA-256 digest. The signed-lift verifier will reconstruct the
+  omitted row from the bound inputs and reject a digest mismatch. The raw file
+  remains local until that compact derivative is produced and checked.
+- The hash-bound compact derivative is now the retained bridge artifact:
+  50,703 bytes, SHA-256
+  `972c33b39cac3ced835ffdba10a47b97b7ebe986a183d4a16b599aa859c78a32`.
+  All non-row fields match the successful raw certificate; each of the 8
+  training and 16 held-out rows retains its support indices and the SHA-256 of
+  the canonical verbose points/divisor/Kummer/good row. New signed-lift code
+  supports P-224's cubic-over-quadratic tower, reconstructs every compact row
+  from the bound target, and rejects a row-digest mismatch before qualifying
+  Tian's eleven-polynomial system. Seventeen focused bridge/lift unit tests
+  pass. The exact signed-lift system replay has not yet run.
+- The exact signed-lift replay exited 0 after roughly 18 minutes and wrote
+  `artifacts/p224_signed_lift_system.json`, 11,037 bytes, SHA-256
+  `7f68d5a2d406b84dd2ccb62bc4ff00a49d86e4577a7c06f7f13c9a4e29f80034`.
+  It reconstructed and hash-checked the compact bridge rows, passed 304 exact
+  equation/value checks, 16 perturbed-image rejections, and three saturation
+  checks. The shared polynomial hash is
+  `aeb5ead16f8490c87f1368eeee3c7fd0a0ba11ad543e9b0f466419d1ed46603c`;
+  the source-image eleven-polynomial hash is
+  `4a4be8a85beb6ef6bfa16961bccb695fef75c9d474108a3262ed7f04e0697bb6`.
+  The source fixture explicitly has `roots_computed=false` and
+  `signed_divisor_constructed=false`. The next obligation is an exact root
+  solve over the bound degree-six field, followed by the supplied-root
+  verifier; system qualification alone does not construct the map.
+- P-256 has a separate non-scalar-Frobenius quartic/descent construction, but
+  no admitted exact bridge run or signed map.
+- The expected P-224 L-polynomial is recorded. A fail-closed verifier now
+  reconstructs it from hash-bound independent counts at degrees 1, 2, and 3,
+  but no independent quartic count or torsion certificate exists yet.
+- The bounded primary-source mechanism screen found no smaller-field transfer
+  or fixed-genus-three complete relation exponent below `1/2`; the executable
+  gate rejects the accepted same-field route at exponent 1. This is not an
+  absence proof.
+- P-192 control in `crypto`: exact forward and transpose fixtures with both
+  degree-three compositions, producer-unverified; it is not a NIST result.
+- Benchmark gate on base is failing because the repository's AWS Actions
+  security token is invalid. No benchmark or performance run is planned.
+- Research-KB wrapper has no executable. Primary repository records and the
+  connected research ledger were inspected; absence there is not treated as
+  evidence of novelty.
+- No scientific process is running.
+
+## Next steps
+
+1. Use the owner-authorized Git checkpoint transport before any exact NIST
+   generator or point-count run. The transport publishes timestamped archives
+   by fast-forward-only commits under
+   `refs/heads/checkpoints/cryptanalysis/codex__nist-p224-theta-bridge-20261129`
+   and records an executable restore command in `meta.json`.
+2. Regenerate `p224_finite_field_theta.json` with the merged producer so the
+   seven source Aronhold lines are retained. Preserve the old artifact hash and
+   compare every pre-existing mathematical field except elapsed time and the
+   newly retained line list.
+3. Reconstruct the unique projective source-to-descended coordinate change by
+   matching the canonical four source anchors against the recovered 28 lines,
+   rejecting candidates unless the full quartic pullback is proportional.
+   Enumerate all compatible Aronhold completions, label all 28 lines by
+   syzygetic fingerprints, and pass `marking_descent_receipt.py` including the
+   changed-matrix mutation.
+4. Build and check the P-224 destination Weil-basis certificate, then emit and
+   solve Tian's saturated eleven-polynomial source-image system. A Kummer-only
+   root does not verify its sign.
+5. Execute the Sage arithmetic handoff and attach the hash-bound NIST
+   forward/transpose correspondence backend; exercise exceptional and kernel
+   fixtures and both multiplier-three compositions.
+6. Run P-256's retained independent non-scalar-Frobenius destination bridge,
+   solve a source-image signed root, and attach its correspondence backend.
+7. Produce direct P-224 curve counts at degrees 1, 2, and 3 and pass the
+   independent Frobenius verifier.
+8. Continue complexity work only for smaller-field subgroup-preserving
+   transfers or complete relation exponents `<1/2`.
+
+Initial recheck commands after a successful checkpoint gate:
+
+```sh
+cd /workspace/workspace-root/repos/cryptanalysis
+python3 -m unittest discover -s experiments/nist-333-transfer-20261120/tests -v
+python3 tools/prepush_research_gate.py --base origin/main
+```
+
+Next exact recovery command after checkpoint admission:
+
+```sh
+SYMPY_GROUND_TYPES=python /tmp/nist-333-p224-20261129-2332/venv/bin/python experiments/nist-333-transfer-20261120/src/p224_marking_recovery.py --out experiments/nist-333-transfer-20261120/artifacts/p224_marking_recovery.json
+```
+
+## Runs in flight
+
+None. The first theta-regeneration attempt on 2026-11-30 used the pinned
+Python 3.12.14 environment without `SYMPY_GROUND_TYPES=python` and exited 1
+inside SymPy's FLINT conversion before theta construction. It wrote no output
+artifact. This is the already-documented ground-type environment mismatch,
+not mathematical evidence. The next admitted command adds the workflow-pinned
+`SYMPY_GROUND_TYPES=python` setting and writes only to
+`/tmp/p224-theta-bridge.Znlz5B/p224_finite_field_theta.json` before any retained
+artifact is changed.
+
+The corrected isolated retry exited 0 in 26.85 seconds and wrote
+`/tmp/p224-theta-bridge.Znlz5B/p224_finite_field_theta.json`, SHA-256
+`42969f9ca6455d7ddfc25902e3f578b511eef79f5d0f05992f23aaeb00b68eb0`.
+It retained seven explicit Aronhold lines, passed all seven direct bitangent
+checks, and reproduced every field of the prior artifact except elapsed time
+and the newly added `curve` and `aronhold_lines` fields. Counts remain 27
+kernel elements, 28 odd theta zeros, 36 nonzero even theta values, and 15
+quartic terms. This is producer-unverified deterministic regeneration. The
+next run writes the same producer output to the retained artifact path, after
+this result is checkpointed.
+
+None. The admitted exact run completed at head
+`5069a6c0281076895c1ba39ca0338a782e54d632` on host `7697cf10c531`:
+
+```sh
+SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git /tmp/nist-333-p224-20261129-2332/venv/bin/python experiments/nist-333-transfer-20261120/src/p224_bitangent_recovery.py --execute --out experiments/nist-333-transfer-20261120/artifacts/p224_unlabelled_bitangents.json
+```
+
+The environment is Python 3.12.14 with the workflow-pinned
+`python-flint==0.9.0` (FLINT 3.6.0), `sympy==1.14.0`, and its resolved
+`mpmath==1.3.0`, plus `numpy==2.3.5`; the test suite uses the workflow's
+`SYMPY_GROUND_TYPES=python`. The first admitted process ran from
+`2026-11-29T23:33:29Z` to `23:33:30Z` and exited 1 before factorization because
+the base runtime lacked `flint`; its exact transcript is
+`/tmp/nist-333-p224-20261129-2332/transcript.log`. A direct install into the
+read-only base runtime failed with permission denied, so the retry uses the
+isolated environment above. A second process at `23:34:45Z` exited 1 during
+module import because that new environment lacked the workflow-pinned SymPy;
+its transcript is `transcript-r2.log`. SymPy is now installed at the exact
+workflow version. These are environment failures, not mathematical evidence.
+
+The third process ran from `2026-11-29T23:35:32Z` to `23:35:34Z` and exited
+0. It produced the 16,778-byte
+`artifacts/p224_unlabelled_bitangents.json`, SHA-256
+`95f9bb8b111b9a9ac9ce0457e3b04f5116bd2b5af82d027226eec859bbc5bf21`:
+27 affine lines, one infinity-chart line, and 28 distinct projective lines.
+A separate replay re-evaluated every line on the accepted quartic, obtained
+28/28 bitangent checks, confirmed Frobenius closure with exactly one fixed
+line, and rebound the quartic hash. The final pinned-environment suite passed
+56 tests in 74.298 seconds. The earlier full-suite attempt without NumPy and
+without `SYMPY_GROUND_TYPES=python` failed at environment setup and is not
+scientific evidence. Exact process transcripts remain under
+`/tmp/nist-333-p224-20261129-2332/`.
+
+Capture combined process output, start/finish timestamps, and exit status in
+`/tmp/nist-333-p224-20261129-2332/`; collect the exact JSON output from
+`experiments/nist-333-transfer-20261120/artifacts/p224_unlabelled_bitangents.json`.
+The stop condition is any nonzero exit, checkpoint failure, factorization
+failure, count other than 28, or failed direct bitangent verification. After
+the process exits, hash and validate the JSON, update this section, and push a
+fresh checkpoint before making any claim.
+
+The earlier user-requested exact P-224 bitangent recovery attempt at
+`2026-11-29T23:08:57Z` used head `76af7e48ae81ae029055bbce5acaa05d978f1f79`
+and command
+`python3 experiments/nist-333-transfer-20261120/src/p224_bitangent_recovery.py --execute --out experiments/nist-333-transfer-20261120/artifacts/p224_unlabelled_bitangents.json`.
+It exited 2 at `2026-11-29T23:08:59Z` before factorization because checkpoint
+transport had no AWS profile, `CHECKPOINT_UPLOAD_TOKEN`, or token file. Raw
+stdout/stderr, timestamps, commit, and exit code are in
+`/tmp/tmp.H1iiSFj9RU/`; the target artifact is absent. An earlier wrapper-only
+attempt exited 127 before launching Python because `/usr/bin/time` is absent.
+Do not start the next exact certificate generator until a fresh checkpoint
+push and gate succeed. The next open stage is binding these 28 unlabelled lines
+to the original theta marking; no signed divisor or correspondence has been
+constructed by this run.
+
+At `2026-11-29T23:29Z`, the Git transport's gate, remote archive readback, and
+exact worktree restore passed against a disposable bare remote, including a
+second fast-forward checkpoint that retained both timestamped snapshots. The owner
+explicitly approved replacing the unavailable S3 route with this Git-backed
+checkpoint on 2026-11-29. Real checkpoints `39ea660ce` and `d0b6770bb` are on
+the remote checkpoint ref; the latter records the first admitted command.
+
+## Stop and success conditions
+
+Stop a stage on any field mismatch, theta-label mismatch, rank below eight,
+failed held-out triple, nonzero claimed lift equation, failed saturation
+control, exceptional divisor representation without a declared interface,
+kernel/subgroup mismatch, or failed composition. Do not infer a signed divisor
+from Kummer coordinates alone. Do not call the dual executable until actual
+divisor classes are evaluated in both directions and both compositions equal
+`[3]` on fixed exact fixtures. Success for the present goal requires committed
+reproducible certificates, mutation controls, tests, a source-linked report
+and diagram/PDF, and explicit producer-unverified standing. A performance or
+ECDLP reduction claim additionally requires a separately authorized measured
+comparison and is not part of this run.
