@@ -1,0 +1,8 @@
+{
+  "candidate_count": 4,
+  "claim_boundary": "construction and equation verification do not establish subgroup preservation, a Jacobian solver, or a DLP advantage",
+  "result_sha256": "815cf6cfe89be8955aafb5506b7179fa3e5e4c95a11b1d7e5001f67a98831c75",
+  "result_sha256_preimage": "compact sorted-key UTF-8 JSON of the complete result value; no trailing newline",
+  "schema_version": "curve-transfer-sweep-verification/v1",
+  "status": "verified"
+}
