@@ -141,6 +141,39 @@ reaches **p^0.50 — parity with rho — in relation-collection time**, at
 `p^0.75` memory. This is a stage improvement: relation collection only, no LA
 or descent is wired here.
 
+### a=5 (t=6), k=32 — measured
+
+5-sum table, probe single points, `C(b,5)` entries, 64 relations per point,
+all 64/64 verified, self-test PASS.
+
+| b | five-sums | cand/rel | c | table s |
+|---|---|---|---|---|
+| 32 | 201,376 | 23,154 | 181 | 0.06 |
+| 48 | 1,712,304 | 2,934 | 174 | 0.51 |
+| 64 | 7,624,512 | 547 | 137 | 2.21 |
+
+`b`-exponent ~5.4 over b=32..64 (predict 5.00; `c` drifts down with `b`, the
+same small-`b` additive artifact seen at a=3 and a=4). The balanced point for
+a=5 is `b* = (c p)^{1/6} ~ 94`, i.e. ~7.5e9 five-sums — out of reach on this
+host, so this rung measures the law only, not a balanced cost.
+
+### The constant is factorial in the table arity
+
+Collecting the four rungs:
+
+| a | t | c | c / a! |
+|---|---|---|---|
+| 2 | 4 | 4 | 2.0 |
+| 3 | 5 | 13 | 2.2 |
+| 4 | 5 | 45 | 1.9 |
+| 5 | 6 | 165 | 1.4 |
+
+`c_a ~ 1.9 a!` across all four, which is the shape of the counting factor
+`t!/(split)!` and is why higher arity buys exponent but pays a factorial
+constant. It also means the balanced `b* = (c p)^{1/(a+1)}` grows only as
+`(a! p)^{1/(a+1)}`, so the memory requirement `b*^a` still explodes as
+`p^{a/(a+1)}` while the constant contributes only a factor `(a!)^{a/(a+1)}`.
+
 ## Consequence: the whole MITM-IC family
 
 With a table of `a`-sums, `cand/rel = c p / b^a`. Collecting `b` relations for
@@ -161,7 +194,7 @@ time-optimal one; the table is indexed by `a`:
 | 2 | 3,4 | pairs | p^0.667 *(measured)* | p^0.667 | p^1.333 | worse |
 | **3** | 4,5 | triples | **p^0.500** *(measured)* | p^0.750 | p^1.250 | worse |
 | **4** | 5,6 | 4-sums | **p^0.400** *(measured law)* | p^0.800 | p^1.200 | worse |
-| 5 | 6,7 | 5-sums | p^0.333 | p^0.833 | p^1.167 | worse |
+| **5** | 6 | 5-sums | p^0.333 *(measured law)* | p^0.833 | p^1.167 | worse |
 
 Rows marked *measured* are the three configurations run here (a=2, a=3, a=4).
 
