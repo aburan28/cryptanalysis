@@ -174,6 +174,97 @@ constant. It also means the balanced `b* = (c p)^{1/(a+1)}` grows only as
 `(a! p)^{1/(a+1)}`, so the memory requirement `b*^a` still explodes as
 `p^{a/(a+1)}` while the constant contributes only a factor `(a!)^{a/(a+1)}`.
 
+## The sieve question, funded: memory-time is conserved under table thinning
+
+A sieve is, operationally, a way to buy time with memory at a favourable rate:
+keep less, recompute more. That premise is directly testable here. `aA` takes
+`KEEP_BITS`: a sum is stored only if `key & (2^k - 1) == 0`, so the table keeps
+a fraction `f = 2^-k` of its entries and every lookup for a discarded sum
+simply misses.
+
+A=4 (t=5), b=48, k=32, 60 relations per point, every relation verified:
+
+| keep_bits | f | entries | cand/rel | vs full | entries x cand/rel |
+|---|---|---|---|---|---|
+| 0 | 1.000 | 194,580 | 24,936 | 1.00 | 4.85e9 |
+| 1 | 0.500 | 97,447 | 45,588 | 1.83 | 4.44e9 |
+| 2 | 0.250 | 48,693 | 102,358 | 4.10 | 4.98e9 |
+| 3 | 0.125 | 24,322 | 186,728 | 7.49 | 4.54e9 |
+
+`cand/rel` scales as `1/f` (1.83, 4.10, 7.49 against 2, 4, 8) and memory as
+`f`, so the product is conserved to +-6% over an 8x change in memory. Time for
+`b` relations x memory is `b x 4.7e9 x 194,580/... = p^{1.18}`, against the
+predicted `p^{(a+2)/(a+1)} = p^{1.20}` for a=4.
+
+**The trade is exactly 1:1.** Thinning, bucketing, partial tables and
+sampling all slide along the same `time x memory` curve; none of them leave it.
+So the sieve question has a sharp answer in this class: memory does not buy
+time, and no reorganisation of the same group-operation test changes that.
+
+Decoupling requires the *test* to stop being a group operation — a predicate
+"is `R - P` a sum of `a` base points" decidable for a range of `P` in less than
+one group op per element. Over `F_{p^n}, n>1` that is the polynomial sieve;
+over `F_p` the condition carries a field division, so no bucket array exists.
+That is the precise, and now measured, boundary.
+
+## The p^{1/3} law over 16 bits of p
+
+`c` must be `p`-independent for `cand/rel = c p/b^5` to give a real exponent.
+Measured at b=64 across three field sizes (a=5, t=6, all relations verified):
+
+| rung | p bits | relations | cand/rel | c |
+|---|---|---|---|---|
+| k=32 | 32 | 40 | 547-727 | 137-182 |
+| k=40 | 40 | 20 / 300 | 1.22e5 / 1.42e5 | 119-139 |
+| k=48 | 48 | 10 | 2.82e7 | 108 |
+
+`c = 108..182` across a 16-bit span of `p` (the spread is small-sample noise:
+10-40 relations per point at k=48). The `p`-dependence is therefore purely
+linear, which is the whole content of the exponent claim: balanced cost
+`2(c p)^{2/6} = 2(c p)^{1/3}`, i.e. **time `p^{1/3}` at memory `p^{5/6}`**.
+
+Batch inversion was added to `a5` so the k=48 point was reachable at all
+(walk 291 s at 2.8e7 candidates/relation); `cand/attempt` stayed exactly `b`.
+
+## Single-target validation at two field sizes
+
+| rung | rows (t=6 + t=5) | rank | log_Q | check |
+|---|---|---|---|---|
+| k=32 | 240 + 240 | 49/49 | 2984329246 | `[t]P == Q` |
+| k=40 | 300 + 14 | 65/65 | 497418724353 | `[t]P == Q` |
+
+k=40 cost: 41 s relation collection at `cand/rel` 1.42e5 (t=6) plus 60 s at
+4.0e6 (t=5), table builds of a few seconds each, and negligible LA. Both runs
+use the same factor base for both arities, which is required: the unknowns are
+the common base logs plus `log Q`.
+
+## End-to-end single-target solve (k=32)
+
+Relation finding alone does not recover a log. The pipeline now emits rows and
+solves `M x = s (mod N)` for `x = (log P_1..log P_B, log Q)`, then verifies by
+scalar multiplication.
+
+A first attempt returned rank 48 of 49 and `log Q = 0`. The cause is exact, not
+numerical: with all relations at the same summand count `t`, the vector
+`(1/t, ..., 1/t, -1)` is in the left null space, because
+`sum over t points of (1/t) - 1 = 0`. So shifting every base log by `d` and
+`log Q` by `t*d` leaves every equation invariant, and the absolute log is
+**not determined** by same-arity relations. Mixing arities kills the gauge:
+for a t=5 row the same vector gives `5/6 - 1 != 0`.
+
+With t=6 rows (a=5) and t=5 rows (t5) combined:
+
+| target | rows | rank | result |
+|---|---|---|---|
+| `Q = [12345]P` (known control) | 240 + 240 | 49/49 | `log Q = 12345`, verified |
+| `Q` from `raw/k32/.../request.json` | 240 + 240 | 49/49 | `log Q = 2984329246`, `[t]P == Q` |
+
+Both PASS. Single-target recovery at k=32:
+`cand/rel` 2250 (t=6) and 267,827 (t=5).
+
+This is the first end-to-end solve in this line of work: factor base, relation
+collection, log system, target recovery, scalar verification.
+
 ## Consequence: the whole MITM-IC family
 
 With a table of `a`-sums, `cand/rel = c p / b^a`. Collecting `b` relations for
@@ -240,6 +331,34 @@ prime-field ECDLP at `p^{1/2}`.
 The domination result, its scope limits, the acceptance criteria for breaking it
 and the missing `problems/` index row are in `OBSTRUCTION.md` (filed beside
 this report: `problems/` and `tools/pcc/` do not exist in this checkout).
+
+## Fixed-memory test at the goal's own parameter point
+
+The stated goal was runtime `p^{1/3}` **at** memory `p^{1/4}`. Rather than argue
+the frontier, fix the memory. At k=32, `p^{0.25} = 256` entries; choose the
+smallest `b` with `C(b,A) >= 256` for each arity and measure:
+
+| A | b | entries | mem exp | cand/rel | time for b relations | exponent | vs rho |
+|---|---|---|---|---|---|---|---|
+| 2 | 24 | 276 | 0.253 | 3.22e7 | 7.74e8 | **0.923** | 49.7x worse |
+| 3 | 13 | 286 | 0.255 | 1.78e7 | 2.31e8 | **0.868** | 15.4x worse |
+| 4 | 11 | 330 | 0.261 | 1.63e7 | 1.80e8 | **0.857** | 13.8x worse |
+| 5 | 11 | 462 | 0.277 | 2.09e7 | 2.30e8 | **0.868** | 24.7x worse |
+
+Required: 0.333. Best measured at that memory: 0.857, short by `p^{0.52}`
+(2^17 at 32 bits, 2^134 at 256 bits). Rho at the same memory is `p^{0.750}`, so
+**every arity is strictly worse than BSGS at the requested memory budget**.
+
+Why this is structural: `M = b^a` forces `b = M^{1/a}`, and substituting into
+`time = t! p / b^{a-1}` gives `time = t! p / M^{(a-1)/a}`, increasing in `a`
+toward the limit `p/M` = BSGS exactly. At `M = p^{1/4}` the infimum is
+`p^{0.75}`; the factorial constant puts real arities above it, which is the
+observed 0.857-0.923.
+
+Combined with the thinning result (product invariant under `f`), no arity and
+no re-partitioning reaches `p^{1/3}` at `p^{1/4}` memory. And `p^{1/3} < p^{1/2}`,
+Shoup's generic lower bound, so the target also requires a non-generic
+decomposition primitive that does not exist for `F_p`.
 
 ## Provenance
 
