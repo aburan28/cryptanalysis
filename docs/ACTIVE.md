@@ -126,6 +126,8 @@ prime-field lift pipeline, while continuing to track the binary/Koblitz source
 and construction gates. [pcc:unverified]
 
 ## Active items (top = next)
+- [ ] Prime-field IC MITM ladder: table-arity arity a=2,3,4 relation finders, measured cand/rel = c*p/b^a, and the proof that time*memory > p dominates every rung (Codex, started 2026-11-29, branch ic-mitm-ladder)
+
 - [x] eccbias beyond distro OpenSSL/libgcrypt/Go: drivers for Java SunEC, Bouncy Castle, RustCrypto/dalek, Mbed TLS and wolfSSL, a NAF/Hamming weight transformation that tests Bouncy Castle's minimum-weight rejection, gnupg 2.1 retry, Runpod breadth run and report (Claude Code, started 2026-11-29, branch claude/eccbias-more-implementations)
 - [x] Fix the bounds check in tests/test_indexcalc.c test_fixed_divisors (CHECK(n <= 1600) admits the out-of-bounds append that cppcheck and clang-tidy flag on every PR) (Claude Code, started and completed 2026-11-29, branch claude/fix-test-indexcalc-bounds: one reserved array slot and an early return; cppcheck over tests/ clean with CI flags, test_indexcalc 859282 checks ok)
 - [x] eccbias breadth and depth reports: analyse the Runpod fleet (10^5 keys per cell, OpenSSL 1.0.2u to 3.5.9, libgcrypt, Go 1.17 to 1.24, Python libraries) and depth tier 1 under docs/SCALE_PROTOCOL.md, commit distributions and reports (Claude Code, started 2026-11-29, branch claude/eccbias-breadth-report-20261129; prep merged as #2138; breadth report on 16 plans / 214 sources and depth tier 1 report landed; pylibs-old still to add) [pcc:unverified]
