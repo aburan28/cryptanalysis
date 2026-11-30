@@ -225,6 +225,25 @@ def sign_pair(a, b):
     return -1 if (a & b).bit_count() & 1 else 1
 
 
+def normalized_theta_constants(engine, quotient):
+    """Resolve the six formal normalization roots in the theta constants.
+
+    ``quotient["factors"]`` omits the characteristic-dependent square-root
+    factors recorded in ``quotient["u"]``.  Products with even characteristic
+    exponents can use ``theta_product`` directly, but the destination Kummer
+    transform needs individual constants with one coherent root choice.
+    """
+    roots = ft.quotient_normalization_roots(quotient, engine.field)
+    constants = []
+    for code in range(64):
+        characteristic = engine.char_from_index(code)
+        value = quotient["factors"][characteristic] * ft.quotient_normalization_factor(
+            characteristic, roots, engine.field
+        )
+        constants.append(value)
+    return constants
+
+
 def normalize_line(line, field):
     for value in reversed(line):
         if value:
@@ -489,7 +508,12 @@ class EvenKummer:
         if code in self.cache:
             return self.cache[code]
         d = self.origin
-        for step in self.paths[code]:
+        # ``paths`` retains the eight basis translations used by the bridge,
+        # while torsion normalization can request any even code in 0..63.
+        # Build those auxiliary paths deterministically instead of indexing
+        # the eight-entry basis table.
+        path = self.paths[code] if code < len(self.paths) else self.path(code)
+        for step in path:
             if step:
                 d = self.target.translate(d, step ^ self.target.delta)
         self.cache[code] = d
@@ -556,6 +580,20 @@ def divisor_from_points(points, target):
     return d
 
 
+def contact_point_pool(target):
+    points = []
+    for label in sorted(target.lines):
+        if label == target.delta:
+            continue
+        try:
+            for point in target.contact_points(label):
+                if point not in points:
+                    points.append(point)
+        except (ArithmeticError, AssertionError, ValueError, ZeroDivisionError):
+            continue
+    return points
+
+
 def good_basis(point, r2, field):
     x, y, _ = point
     ell = x - r2 * y
@@ -578,7 +616,18 @@ def good_values(points, r2, labels, functions, field):
     if not omega:
         raise ValueError("collinear triple")
     symmetric = symmetric_values(points, r2, labels, field)
-    return [sum((coefficient * symmetric[index] for index, coefficient in row), field.zero) / (omega * omega) for row in functions]
+    return [
+        sum(
+            (
+                coefficient * symmetric[index]
+                for index, coefficient in enumerate(row)
+                if coefficient
+            ),
+            field.zero,
+        )
+        / (omega * omega)
+        for row in functions
+    ]
 
 
 def solve_bridge(kummers, goods):
@@ -617,6 +666,32 @@ def decode_p224(value, field):
         ]
         coefficients.append(field.base.e(a, b))
     return field.e(coefficients)
+
+
+def load_p224_generic_points(target, expected_hashes, artifact_path=None):
+    artifact_path = artifact_path or ROOT / "artifacts" / "p224_generic_quartic_points.json"
+    artifact = json.loads(artifact_path.read_text())
+    if (
+        artifact.get("format") != "nist-p224-generic-quartic-points-v1"
+        or artifact.get("curve") != "P-224"
+        or artifact.get("standing") != "producer-unverified"
+        or artifact.get("input_sha256") != expected_hashes
+        or artifact.get("point_count") != len(artifact.get("points", []))
+        or artifact.get("quartic_incidence_checks") != artifact.get("point_count")
+        or artifact.get("point_count", 0) < 16
+    ):
+        raise ValueError("unqualified P-224 generic-point artifact")
+    points = []
+    for encoded in artifact["points"]:
+        if not isinstance(encoded, list) or len(encoded) != 3:
+            raise ValueError("invalid P-224 generic projective point")
+        point = tuple(decode_p224(value, target.field) for value in encoded)
+        if point[2] != target.field.one or target.curve_value([point[0]], [point[1]]):
+            raise ValueError("P-224 generic point fails affine quartic incidence")
+        points.append(point)
+    if len(set(points)) != len(points):
+        raise ValueError("duplicate P-224 generic point")
+    return points, hashlib.sha256(artifact_path.read_bytes()).hexdigest()
 
 
 def load_p224(marking_path=None):
@@ -745,6 +820,36 @@ def encode_divisor(d):
     return {"u": encode(d.u), "v": encode(d.v)}
 
 
+def json_digest(value):
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def compact_row(row):
+    required = {"support_indices", "points", "divisor", "kummer", "good"}
+    if set(row) != required:
+        raise ValueError("verbose bridge row has an unexpected schema")
+    return {
+        "support_indices": list(row["support_indices"]),
+        "row_sha256": json_digest(row),
+    }
+
+
+def compact_existing_certificate(payload):
+    if payload.get("format") not in {
+        "nist-p224-destination-weil-bridge-v1",
+        "nist-p256-destination-weil-bridge-v1",
+    }:
+        raise ValueError("unsupported destination bridge certificate")
+    if payload.get("row_encoding"):
+        raise ValueError("destination bridge certificate is already compact")
+    result = dict(payload)
+    result["training"] = [compact_row(row) for row in payload.get("training", [])]
+    result["heldout"] = [compact_row(row) for row in payload.get("heldout", [])]
+    result["row_encoding"] = "support-indices-plus-canonical-row-sha256-v1"
+    return result
+
+
 def build_certificate(curve="P-256", marking_path=None):
     if curve == "P-224":
         setup, target, labels, functions, r2, hashes = load_p224(marking_path)
@@ -754,7 +859,7 @@ def build_certificate(curve="P-256", marking_path=None):
         raise ValueError(f"unsupported curve: {curve}")
     engine = ft.P224ThetaEngine(setup)
     quotient = engine.quotient_theta_data()
-    theta = [quotient["factors"][engine.char_from_index(code)] for code in range(64)]
+    theta = normalized_theta_constants(engine, quotient)
     even = EvenKummer(target, theta)
     torsion_checks = 0
     for s in range(8):
@@ -762,16 +867,15 @@ def build_certificate(curve="P-256", marking_path=None):
             if even.scales[s] * even.at_torsion_raw(s, t) != theta[s ^ t] / theta[t]:
                 raise AssertionError("even torsion normalization")
             torsion_checks += 1
-    points = []
-    for label in sorted(target.lines):
-        if label == target.delta:
-            continue
-        try:
-            for point in target.contact_points(label):
-                if point not in points:
-                    points.append(point)
-        except (ArithmeticError, AssertionError, ValueError, ZeroDivisionError):
-            continue
+    contact_points = contact_point_pool(target)
+    if curve == "P-224":
+        points, generic_points_sha256 = load_p224_generic_points(target, hashes)
+        hashes = dict(hashes)
+        hashes["p224_generic_quartic_points.json"] = generic_points_sha256
+        row_point_source = "generic-quartic-points-v1"
+    else:
+        points = contact_points
+        row_point_source = "bitangent-contact-points-v1"
     training = []
     count = len(points)
     for attempt in range(1, 1025):
@@ -841,16 +945,17 @@ def build_certificate(curve="P-256", marking_path=None):
     if not projective_equal(origin_coordinates, even.nulls):
         raise AssertionError("origin theta-null coordinates")
     def rows_json(rows):
-        return [
-            {
+        output = []
+        for triple, divisor, kummer, good in rows:
+            row = {
                 "support_indices": list(triple),
                 "points": encode([points[i] for i in triple]),
                 "divisor": encode_divisor(divisor),
                 "kummer": encode(kummer),
                 "good": encode(good),
             }
-            for triple, divisor, kummer, good in rows
-        ]
+            output.append(compact_row(row))
+        return output
     return {
         "format": f"nist-{curve.lower().replace('-', '')}-destination-weil-bridge-v1",
         "curve": curve,
@@ -860,7 +965,9 @@ def build_certificate(curve="P-256", marking_path=None):
         "canonical_bitangent_characteristic": list(engine.char_from_index(target.delta)),
         "canonical_origin_pair_codes": list(even.origin_pair),
         "canonical_origin_divisor": encode_divisor(even.origin),
-        "contact_point_pool": len(points),
+        "contact_point_pool": len(contact_points),
+        "fit_point_pool": len(points),
+        "row_point_source": row_point_source,
         "torsion_value_checks": torsion_checks,
         "path_order_commutator_checks": commutators,
         "normal_group_checks": 64,
@@ -870,6 +977,7 @@ def build_certificate(curve="P-256", marking_path=None):
         "scales": encode(even.scales),
         "paths": [list(x) for x in even.paths],
         "good_from_kummer": encode(matrix),
+        "row_encoding": "support-indices-plus-canonical-row-sha256-v1",
         "training": rows_json(training),
         "heldout": rows_json(heldout),
         "mutation_controls": {"changed_matrix_entry_rejected": True},
@@ -885,13 +993,19 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--curve", choices=("P-224", "P-256"), default="P-256")
     parser.add_argument("--marking-verification", type=Path)
+    parser.add_argument("--compact-existing", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    if args.curve == "P-224" and args.marking_verification is None:
+    if args.compact_existing:
+        result = compact_existing_certificate(
+            json.loads(args.compact_existing.read_text())
+        )
+    elif args.curve == "P-224" and args.marking_verification is None:
         parser.error("P-224 requires --marking-verification")
-    if args.curve == "P-256" and args.marking_verification is not None:
+    elif args.curve == "P-256" and args.marking_verification is not None:
         parser.error("--marking-verification is only valid for P-224")
-    result = build_certificate(args.curve, args.marking_verification)
+    else:
+        result = build_certificate(args.curve, args.marking_verification)
     encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.out:
         args.out.write_text(encoded)

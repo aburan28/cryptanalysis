@@ -16,8 +16,10 @@ class FollowOnStatusTests(unittest.TestCase):
     def test_no_owner_obligation_is_overclaimed(self):
         result = status.build_status()
         self.assertEqual(result["summary"]["fully_closed_items"], [])
-        self.assertFalse(result["items"]["1_p224_source_to_jacobian_map"]["retained_p224_marking_available"])
+        self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["retained_p224_marking_available"])
+        self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["source_image_effective_divisor_verified"])
         self.assertFalse(result["items"]["2_end_to_end_correspondence"]["executable_signed_dual_composition_complete"])
+        self.assertTrue(result["items"]["3_practical_jacobian_arithmetic"]["executed_generic_group_law_receipt"])
         self.assertFalse(result["items"]["5_complexity_changing_mechanisms"]["same_field_route_admitted"])
         self.assertFalse(result["items"]["6_independent_quotient_certification"]["full_independent_certification"])
 

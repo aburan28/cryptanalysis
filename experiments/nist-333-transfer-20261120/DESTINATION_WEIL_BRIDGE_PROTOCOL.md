@@ -14,17 +14,21 @@ has producer-unverified standing. [pcc:unverified]
   `artifacts/p256_full_bitangents.json`: the retained descended quartics.
 - `artifacts/p256_full_bitangents.json`: all 28 labeled P-256 bitangents and
   the exact Hilbert-90 coordinate change.
+- `artifacts/p224_marking_descent_verification.json`: all 28 recovered P-224
+  theta labels, the reconstructed coordinate change, and their independent
+  descent replay.
 - `artifacts/p224_jacobian_prerequisites.json` and
   `artifacts/p256_jacobian_prerequisites.json`: the rational canonical
   bitangent, its two contact points, and the degree-three divisor convention.
 - `artifacts/symmetric_lift_space.json`: the fixed eight-dimensional kernel
   among the 120 symmetric triple products.
 
-P-224 is not allowed to borrow P-256's bitangent marking. Its external
-descent artifact does not retain the Hilbert-90 coordinate matrix or the 28
-labeled descended bitangents. P-224 therefore remains blocked at input
-provenance until those data are reconstructed and checked against the retained
-quartic. A projectively equivalent unmarked quartic is not a substitute.
+P-224 is not allowed to borrow P-256's bitangent marking. Its original
+external descent artifact did not retain the Hilbert-90 coordinate matrix or
+the 28 labeled descended bitangents, so reconstruction and an independent
+receipt were mandatory. That provenance gate now passes through the retained
+P-224 marking/descent verification artifact. A projectively equivalent
+unmarked quartic remains insufficient.
 
 `src/marking_descent_receipt.py` is the fail-closed admission boundary for
 those reconstructed data. It independently checks the source and descended
@@ -34,7 +38,8 @@ line set, and the characteristic labels
 recomputed from contact-conic syzygetic
 fingerprints against the ordered seven-line Aronhold system. A changed matrix
 entry is a mandatory rejection control. The retained P-256 marking is the
-executable positive control; it does not supply any P-224 value.
+independent executable architecture control; it does not supply any P-224
+value. The retained P-224 receipt supplies its own 28 labels and coordinates.
 The verifier also enumerates every Aronhold completion of the first four
 ordered anchors among the supplied 28 lines. On the retained P-256 control,
 six lines can serve as a fifth anchor and they form exactly two unordered
@@ -43,9 +48,11 @@ Thus the four canonical lines alone do not identify the original seven-line
 marking even in the control; a P-224 receipt must supply and bind the final
 three anchors rather than select one arbitrarily. [pcc:unverified]
 `src/destination_weil_bridge.py --curve P-224 --marking-verification ...`
-then consumes only a qualified receipt, rotates the retained rational
+consumes only a qualified receipt, rotates the retained rational
 bitangent from `X=0` to the bridge's `Z=0` chart, and binds the receipt hash in
-the bridge inputs. The command cannot run while the receipt is absent.
+the bridge inputs. The retained generic P-224 run has rank eight on eight
+training triples and passes sixteen held-out triples; the historical
+special-contact fit is retained as a negative control. [pcc:unverified]
 
 ## Construction
 

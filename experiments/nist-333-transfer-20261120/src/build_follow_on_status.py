@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 
 
@@ -23,6 +22,10 @@ def build_status():
     complexity = read("complexity_mechanism_status.json")
     retained_theta = read("p224_finite_field_theta.json")
     recovered_bitangents = read("p224_unlabelled_bitangents.json")
+    marking = read("p224_marking_descent_verification.json")
+    destination_bridge = read("p224_destination_weil_bridge.json")
+    signed_root = read("p224_signed_root_verification.json")
+    jacobian = read("p224_jacobian_km.json")
     return {
         "format": "nist-333-six-owner-obligations-v2",
         "standing": "producer audit; every item remains [pcc:unverified]",
@@ -36,6 +39,10 @@ def build_status():
                     "hash-bound 28-line marking/descent receipt verifier and P-224 destination-bridge loader",
                     "exact P-256 control census showing two Aronhold completions of the first four anchors",
                     "all 28 unlabelled P-224 bitangents recovered exactly over F_(p^3) and directly reverified",
+                    "all 28 theta labels recovered and replayed through the marking/descent verifier",
+                    "rank-eight destination Weil bridge fitted on eight generic triples and checked on sixteen held-out triples",
+                    "twelve exact ordered Tian roots extracted in two six-permutation divisor orbits",
+                    "one descended effective degree-three source-image divisor passes all eleven equations and Kummer replay",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -45,17 +52,32 @@ def build_status():
                     "src/bitangent_recovery.py",
                     "src/p224_bitangent_recovery.py",
                     "artifacts/p224_unlabelled_bitangents.json",
+                    "artifacts/p224_marking_descent_verification.json",
+                    "artifacts/p224_destination_weil_bridge.json",
+                    "artifacts/p224_signed_root.json",
+                    "artifacts/p224_signed_root_verification.json",
                 ],
                 "recovered_unlabelled_bitangent_count": recovered_bitangents[
                     "distinct_projective_line_count"
                 ],
-                "retained_p224_marking_available": "aronhold_lines" in retained_theta,
+                "retained_p224_marking_available": (
+                    "aronhold_lines" in retained_theta
+                    and marking["line_count"] == 28
+                    and marking["labels_recomputed_from_syzygetic_fingerprints"]
+                ),
+                "destination_bridge_fit_rank": destination_bridge["fit_rank"],
+                "source_image_effective_divisor_verified": all(
+                    signed_root[key]
+                    for key in (
+                        "divisor_descended_to_coefficient_field",
+                        "good_image_reencoded",
+                        "destination_kummer_reencoded",
+                    )
+                ),
                 "open": (
-                    "the frozen theta artifact has no retained line coordinates and no P-224 marking receipt; "
-                    "the recovered 28-line set is unlabelled and is not a theta marking; "
-                    "the P-256 control shows the first four anchors do not uniquely select the final three; "
-                    "source-image roots, signed effective divisors, Groebner solve, interpolation, and held-out "
-                    "map checks are open"
+                    "the exact generic source fixture has two inverse Kummer lifts but no verified sign convention; "
+                    "global source-coordinate interpolation, exceptional/projective fibers, source homomorphism "
+                    "fixtures, and a transpose correspondence remain open"
                 ),
             },
             "2_end_to_end_correspondence": {
@@ -64,35 +86,50 @@ def build_status():
                     "selected kernel has order 27 in the exact source construction",
                     "three generators collapse at Kummer level and a transverse control is distinguished",
                     "hash-bound actual-group-law dual verifier interface exists",
+                    "one generic source-image divisor is encoded in the destination Jacobian and its inverse/identity laws pass",
                 ],
                 "evidence": [
                     "artifacts/evidence.json",
                     "artifacts/p224_point_map_status.json",
                     "src/polarized_dual_verifier.py",
+                    "artifacts/p224_jacobian_km.json",
                 ],
                 "executable_signed_dual_composition_complete": point_map[
                     "polarized_dual_certificate"
                 ]["executable_signed_dual_composition_complete"],
                 "open": (
-                    "global signed correspondence, exceptional charts, actual-group homomorphism fixtures, "
+                    "global signed correspondence, a source-side sign convention, exceptional charts, actual-group homomorphism fixtures, "
                     "exact kernel equality in that backend, and both multiplier-three compositions"
                 ),
             },
             "3_practical_jacobian_arithmetic": {
-                "status": "backend_handoff_implemented_not_executed",
+                "status": "generic_destination_arithmetic_executed",
                 "completed": [
                     "two rational smooth contacts and [D3-3P1] encoding",
                     "exact accepted-quartic Sage Khuri-Makdisi handoff",
                     "receipt assertions for zero, addition, negation, scalar multiplication, addflip, and divisor round trip",
+                    "local exact plane-quartic coordinate ring and Khuri-Makdisi large-model backend",
+                    "canonical-origin conic gives an explicit degree-eight base divisor and degree-five residual",
+                    "one generic source-image class passes nonzero, sign-distinction, identity, inverse-sum, and doubling-rank checks",
                 ],
                 "evidence": [
                     "artifacts/p224_jacobian_prerequisites.json",
                     "src/export_p224_sage_jacobian.py",
                     "handoff/p224_jacobian_km.sage",
+                    "src/p224_jacobian_km.py",
+                    "artifacts/p224_jacobian_km.json",
                 ],
                 "rational_base_checks_pass": prerequisites["verification"]["all_checks_pass"],
-                "sage_available_in_current_environment": shutil.which("sage") is not None,
-                "open": "execute and bind the Sage receipt; connect map evaluation and pi-dagger retraction",
+                "executed_generic_group_law_receipt": all(
+                    jacobian["group_law_checks"].values()
+                ),
+                "reference_backend_measured_wall_seconds": jacobian[
+                    "measured_wall_seconds"
+                ],
+                "open": (
+                    "verify the second lift orbit as the group inverse, extend divisor encoding across exceptional charts, "
+                    "interpolate the global forward map, and implement pi-dagger retraction"
+                ),
             },
             "4_p256_separate_reconstruction": {
                 "status": "partial",
@@ -154,12 +191,12 @@ def build_status():
             "fully_closed_items": [],
             "interface_or_evidence_advanced_items": [1, 2, 3, 4, 5, 6],
             "weakest_open_obligation": (
-                "signed P-224 source-to-Jacobian correspondence: retained destination marking, "
-                "source-image root recovery, and an actual-group-law forward/transpose backend"
+                "global signed P-224 correspondence and transpose: fix the source-side sign, cover exceptional fibers, "
+                "and verify pi-dagger*pi=[3] with actual group laws"
             ),
             "scientific_execution_blocker": (
-                "the accepted P-224 theta artifact does not retain the labelled Aronhold marking or a "
-                "theta-derived discriminator needed to bind the recovered 28-line set"
+                "the recovered generic effective divisor is only one Kummer lift; no global signed source formula "
+                "or executable transpose correspondence is available"
             ),
         },
     }

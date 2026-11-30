@@ -16,6 +16,18 @@ complexity_status = json.loads(
 p224_bitangents = json.loads(
     (ROOT / "artifacts" / "p224_unlabelled_bitangents.json").read_text()
 )
+p224_marking = json.loads(
+    (ROOT / "artifacts" / "p224_marking_descent_verification.json").read_text()
+)
+p224_bridge = json.loads(
+    (ROOT / "artifacts" / "p224_destination_weil_bridge.json").read_text()
+)
+p224_signed_root = json.loads(
+    (ROOT / "artifacts" / "p224_signed_root_verification.json").read_text()
+)
+p224_jacobian = json.loads(
+    (ROOT / "artifacts" / "p224_jacobian_km.json").read_text()
+)
 
 
 def assessment(label):
@@ -80,21 +92,33 @@ def assessment(label):
                     "artifacts/p256_descent_status.json: exact coordinate round trip and local descent checks pass",
                     "artifacts/p256_jacobian_prerequisites.json: the rational bitangent splits at two distinct smooth F_p contacts and supplies canonical base data",
                 ]),
-                "scope": "quotient plane-quartic construction and descent; destination Weil-basis bridge and signed point map remain open",
+                "scope": (
+                    "quotient plane-quartic construction, descent, and destination level-2 marking/bridge; "
+                    "a global signed source point map remains open"
+                    if is_p224
+                    else "quotient plane-quartic construction and descent; destination Weil-basis bridge and signed point map remain open"
+                ),
             },
             "map_correctness": {
                 "state": "partial",
                 "evidence": ([
                     "artifacts/p224_point_map_status.json: exact 64-coordinate Kummer map",
                     "all three kernel generators collapse and a transverse 3-torsion control is distinguished",
-                    "handoff/p224_jacobian_km.sage: actual-group-law arithmetic handoff implemented but unexecuted",
-                    "src/signed_divisor_lift.py: eleven-polynomial supplied-root verifier exists but no P-224 source-image root exists",
-                    f"artifacts/p224_unlabelled_bitangents.json: {p224_bitangents['distinct_projective_line_count']} recovered lines; theta labels remain unavailable",
+                    f"artifacts/p224_marking_descent_verification.json: all {p224_marking['line_count']} theta labels recovered and replayed through descent",
+                    f"artifacts/p224_destination_weil_bridge.json: exact generic bridge fit rank {p224_bridge['fit_rank']} with sixteen held-out triples",
+                    "artifacts/p224_signed_root_verification.json: one exact descended effective degree-three root passes eleven equations and Kummer replay",
+                    "artifacts/p224_jacobian_km.json: local actual-group-law identity, inverse, sign-distinction, and doubling-rank checks pass",
+                    f"artifacts/p224_unlabelled_bitangents.json: {p224_bitangents['distinct_projective_line_count']} recovered lines",
                 ] if is_p224 else [
                     "artifacts/symmetric_lift_space.json: exact rank-112/nullity-8 diagonal kernel supplies eight signed-lift candidate functions",
                     "no executable P-256 source-to-Jacobian divisor map exists",
                 ]),
-                "scope": "signed divisor recovery, homomorphism, exceptional points, and dual composition remain untested",
+                "scope": (
+                    "one generic unsigned effective divisor and destination group-law fixture pass; source-side sign, "
+                    "global homomorphism, exceptional points, transpose, and dual composition remain untested"
+                    if is_p224
+                    else "signed divisor recovery, homomorphism, exceptional points, and dual composition remain untested"
+                ),
             },
             "subgroup_preservation": {
                 "state": "supported",
@@ -145,7 +169,11 @@ def assessment(label):
             "workload": "single discrete logarithm in the prime-order NIST subgroup",
             "baseline": curve["cost_model"]["baseline"],
             "units": "modeled log2 group/field scale; no wall-time equivalence claimed",
-            "construction": "unmeasured",
+            "construction": (
+                f"one reference-backend destination arithmetic receipt measured {p224_jacobian['measured_wall_seconds']:.6f} wall seconds; not an end-to-end transfer benchmark"
+                if is_p224
+                else "unmeasured"
+            ),
             "transfer": "unmeasured",
             "destination": curve["cost_model"]["published_tian_destination_model"],
             "recovery": "unmeasured",
@@ -169,6 +197,10 @@ def assessment(label):
             "P-224 exact Kummer images for three kernel generators and one transverse control",
             "P-224 exact Kummer sign collision: the test point and its negative have identical 64-coordinate digests",
             "P-224 exact 28-line unlabelled bitangent recovery, direct restriction checks, and Frobenius-closure replay",
+            "P-224 exact 28-line theta marking recovery and coordinate/descent replay",
+            "P-224 rank-eight destination bridge with eight generic training and sixteen generic held-out triples",
+            "P-224 exact twelve-root quotient extraction and one original-system/Kummer-verified effective divisor",
+            "P-224 local Khuri-Makdisi group-law receipt: nonzero, sign distinction, identity, inverse sum, and doubling rank",
             "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
             "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
             "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -190,13 +222,13 @@ def assessment(label):
         "exploration_boundary": {
             "families": ["direct E^3 (3,3,3) gluing", "Tian normal-Weil-set reconstruction"],
             "parameters": "ell=3 on NIST P-224/P-256",
-            "completed_scope": ("torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent, all 28 unlabelled bitangents, Kummer point map, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution" if is_p224 else "torsion fields, exact kernel, scalar-diagonal census, all 28 bitangents, exact F_p quartic descent, rational Jacobian base data, symmetric lift space, preservation proof, and asymptotic cost substitution"),
-            "completeness_claim": ("P-224 plane-quartic construction/descent, Kummer map, and eight-function lift space only; none for the signed divisor map or new destination solvers" if is_p224 else "P-256 plane-quartic construction/descent, rational base data, and eight-function lift space only; none for the signed divisor map or new destination solvers"),
+            "completed_scope": ("torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, one exact effective-divisor lift, one generic destination group-law fixture, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution" if is_p224 else "torsion fields, exact kernel, scalar-diagonal census, all 28 bitangents, exact F_p quartic descent, rational Jacobian base data, symmetric lift space, preservation proof, and asymptotic cost substitution"),
+            "completeness_claim": ("P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, one unsigned effective-divisor lift, and one destination group-law fixture only; none for a global signed correspondence, transpose, or new destination solver" if is_p224 else "P-256 plane-quartic construction/descent, rational base data, and eight-function lift space only; none for the signed divisor map or new destination solvers"),
         },
         "composition": {
-            "edge_ids": (["diagonal-embedding", "quotient-by-lambda", "p224-ppav-to-jacobian-descended", "source-to-kummer-map", "signed-divisor-map-unconstructed"] if is_p224 else ["diagonal-embedding", "quotient-by-lambda", "p256-ppav-to-jacobian-descended", "signed-lift-space", "signed-divisor-map-unconstructed"]),
-            "junction_compatibility": ("P-224 quotient curve/descent, Kummer representation, and the complete unlabelled 28-line set are explicit; the frozen artifact lacks theta labels for those lines and the signed divisor representation is missing" if is_p224 else "P-256 quotient curve/descent and the eight-function lift space are explicit; the exact bridge run and signed divisor representation are missing"),
-            "weakest_open_obligation": ("retain the P-224 descended marking, recover a source-image signed divisor, and implement forward/transpose actual-group-law correspondences" if is_p224 else "run the P-256 destination bridge, recover a source-image signed divisor, and implement forward/transpose actual-group-law correspondences"),
+            "edge_ids": (["diagonal-embedding", "quotient-by-lambda", "p224-ppav-to-jacobian-descended", "source-to-kummer-map", "generic-effective-divisor-lift", "global-signed-divisor-map-unconstructed"] if is_p224 else ["diagonal-embedding", "quotient-by-lambda", "p256-ppav-to-jacobian-descended", "signed-lift-space", "signed-divisor-map-unconstructed"]),
+            "junction_compatibility": ("P-224 quotient curve/descent/marking, Kummer representation, generic bridge, one exact effective divisor, and one destination group-law fixture are explicit; the source-side sign and global correspondence are missing" if is_p224 else "P-256 quotient curve/descent and the eight-function lift space are explicit; the exact bridge run and signed divisor representation are missing"),
+            "weakest_open_obligation": ("fix the source-side sign, interpolate and verify a global forward map including exceptional fibers, and implement its actual-group-law transpose" if is_p224 else "run the P-256 destination bridge, recover a source-image signed divisor, and implement forward/transpose actual-group-law correspondences"),
         },
         "sources": [
             "https://doi.org/10.1007/s00145-023-09474-2",
@@ -209,12 +241,12 @@ def assessment(label):
         ],
         "open_obligations": [
             ("bind the recovered P-224 28-line set to the original theta marking" if is_p224 else "independently replay the P-256 quartic/descent certificate"),
-            "recover and verify a signed source-to-Jacobian divisor map",
+            ("recover and verify a global signed source-to-Jacobian divisor map" if is_p224 else "recover and verify a signed source-to-Jacobian divisor map"),
             "check pi^dagger o pi=[3] in the executable representation",
             "supply independent degree-1/2/3 point counts and verify the descended quartic L-polynomial coefficientwise",
             "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed",
         ],
-        "recommended_next_action": ("bind the recovered 28 P-224 lines to a retained or reconstructed theta marking, pass the marking/descent receipt, then build the destination bridge, solve the source-image signed lift, and attach the Sage actual-group-law forward/transpose backend" if is_p224 else "after checkpoint admission, run the retained P-256 destination bridge, solve and verify a source-image signed lift, then attach the actual-group-law forward/transpose backend"),
+        "recommended_next_action": ("verify that the second Tian lift orbit is the destination-group inverse, select a source-side sign convention, interpolate the global forward map across generic and exceptional fixtures, then implement the transpose and check pi-dagger*pi=[3]" if is_p224 else "after checkpoint admission, run the retained P-256 destination bridge, solve and verify a source-image signed lift, then attach the actual-group-law forward/transpose backend"),
         "official_status_change": "none",
     }
 
