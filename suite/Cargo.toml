@@ -82,6 +82,10 @@ redis-cache = ["dep:redis"]
 # at build time and no new crate.  The CUDA backend needs no feature at all:
 # libcuda and NVRTC are opened at run time.
 gpu-emulator = []
+# Reduce lattices with the system libfplll (LGPL-2.1+) through a small C++
+# shim, csrc/fplll_shim.cpp.  Needs libfplll-dev, libgmp-dev, libmpfr-dev and
+# a C++ compiler; links the libraries dynamically and adds no crate.
+fplll = []
 # Verbose tracing in the isogeny rho attack's linear-algebra step.
 rho_debug = []
 

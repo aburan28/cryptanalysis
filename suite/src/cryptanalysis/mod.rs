@@ -194,6 +194,8 @@ pub mod koblitz_relation_solver;
 pub mod koblitz_sparse_la;
 pub mod koblitz_symmetrised;
 pub mod lattice;
+#[cfg(feature = "fplll")]
+pub mod lattice_fplll;
 pub mod legacy_curve_attacks;
 pub mod matrix_f5_f2;
 pub mod mazur_tate_sigma;

@@ -7,6 +7,12 @@
 //! and `ar` directly rather than a build dependency.  Without the feature
 //! it does nothing, and the CUDA backend never needs it: libcuda and NVRTC
 //! are opened at run time.
+//!
+//! With the `fplll` feature it also compiles `csrc/fplll_shim.cpp` with the
+//! system C++ compiler (`CXX`, else `c++`) and links libfplll, libmpfr and
+//! libgmp DYNAMICALLY (fplll is LGPL-2.1+, this crate is MIT: never link it
+//! statically or vendor it).  `FPLLL_LIB_DIR` / `FPLLL_INCLUDE_DIR` point at
+//! a non-system install.
 
 use std::env;
 use std::path::PathBuf;
@@ -27,6 +33,13 @@ fn main() {
     println!("cargo:rerun-if-changed=cuda/f4_gf2_emulate.c");
     println!("cargo:rerun-if-env-changed=CC");
     println!("cargo:rerun-if-env-changed=AR");
+    println!("cargo:rerun-if-changed=csrc/fplll_shim.cpp");
+    println!("cargo:rerun-if-env-changed=CXX");
+    println!("cargo:rerun-if-env-changed=FPLLL_LIB_DIR");
+    println!("cargo:rerun-if-env-changed=FPLLL_INCLUDE_DIR");
+    if env::var_os("CARGO_FEATURE_FPLLL").is_some() {
+        build_fplll_shim();
+    }
     if env::var_os("CARGO_FEATURE_GPU_EMULATOR").is_none() {
         return;
     }
@@ -53,6 +66,61 @@ fn main() {
     assert!(status.success(), "archiving the emulator failed");
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=f4_gf2_emulate");
+}
+
+/// Compile `csrc/fplll_shim.cpp` into a static shim archive (the shim only,
+/// never fplll) and link the system fplll, mpfr and gmp dynamically.
+fn build_fplll_shim() {
+    let out = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR"));
+    let obj = out.join("fplll_shim.o");
+    let cxx = env::var("CXX").unwrap_or_else(|_| "c++".into());
+    let mut cmd = Command::new(&cxx);
+    cmd.args(["-std=c++11", "-O2", "-fPIC", "-Wall", "-Wextra", "-c"]);
+    if let Some(dir) = env::var_os("FPLLL_INCLUDE_DIR") {
+        cmd.arg("-I").arg(dir);
+    } else if let Ok(o) = Command::new("pkg-config")
+        .args(["--cflags", "fplll"])
+        .output()
+    {
+        if o.status.success() {
+            for flag in String::from_utf8_lossy(&o.stdout).split_whitespace() {
+                cmd.arg(flag);
+            }
+        }
+    }
+    let status = cmd
+        .arg("csrc/fplll_shim.cpp")
+        .arg("-o")
+        .arg(&obj)
+        .status()
+        .unwrap_or_else(|e| panic!("cannot run the C++ compiler {cxx:?}: {e}"));
+    assert!(
+        status.success(),
+        "compiling csrc/fplll_shim.cpp failed (feature `fplll` needs libfplll-dev, libgmp-dev, libmpfr-dev)"
+    );
+    let lib = out.join("libfplll_shim.a");
+    let _ = std::fs::remove_file(&lib);
+    let ar = env::var("AR").unwrap_or_else(|_| "ar".into());
+    let status = Command::new(&ar)
+        .arg("crs")
+        .arg(&lib)
+        .arg(&obj)
+        .status()
+        .unwrap_or_else(|e| panic!("cannot run {ar:?}: {e}"));
+    assert!(status.success(), "archiving the fplll shim failed");
+    println!("cargo:rustc-link-search=native={}", out.display());
+    println!("cargo:rustc-link-lib=static=fplll_shim");
+    if let Some(dir) = env::var_os("FPLLL_LIB_DIR") {
+        println!(
+            "cargo:rustc-link-search=native={}",
+            PathBuf::from(dir).display()
+        );
+    }
+    // The shim is C++: its objects need the C++ runtime.
+    println!("cargo:rustc-link-lib=dylib=stdc++");
+    println!("cargo:rustc-link-lib=dylib=fplll");
+    println!("cargo:rustc-link-lib=dylib=mpfr");
+    println!("cargo:rustc-link-lib=dylib=gmp");
 }
 
 /// The minor version of the compiler building the crate (`rustc 1.MINOR.x`),

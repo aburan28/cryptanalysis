@@ -555,6 +555,11 @@ pub enum LatticeReduction {
     /// [`crate::cryptanalysis::lattice::lll_compress`]: iterated compression
     /// with an exact final check.
     Compress,
+    /// [`crate::cryptanalysis::lattice_fplll::fplll_lll_reduce`]: the system
+    /// libfplll (LGPL, dynamically linked), with the exact integer check of
+    /// `lattice::is_lll_reduced` as a mandatory postcondition.
+    #[cfg(feature = "fplll")]
+    Fplll,
 }
 
 /// Lovász parameter used for the Coppersmith lattices.
@@ -567,6 +572,10 @@ impl LatticeReduction {
             LatticeReduction::Lll => lll_reduce(basis, COPPERSMITH_DELTA),
             LatticeReduction::LllHp => lll_reduce_hp(basis, COPPERSMITH_DELTA),
             LatticeReduction::Compress => lll_compress(basis, COPPERSMITH_DELTA),
+            #[cfg(feature = "fplll")]
+            LatticeReduction::Fplll => {
+                crate::cryptanalysis::lattice_fplll::fplll_lll_reduce(basis, COPPERSMITH_DELTA)
+            }
         }
     }
 }
@@ -1052,5 +1061,60 @@ mod coppersmith_tests {
     fn reach_bound_grows_with_m_and_stays_below_the_asymptote() {
         let r = |m| coppersmith_partial_p_reach_bits(511.7, 255.8, m, m, COPPERSMITH_DELTA);
         assert!(r(3) < r(4) && r(4) < r(5) && r(5) < 511.7 / 4.0);
+    }
+
+    /// RSA-155 constants as in coprsa/make_seeds.py.
+    #[cfg(feature = "fplll")]
+    const RSA155_N: &str = "10941738641570527421809707322040357612003732945449205990913842131476349984288934784717997257891267332497625752899781833797076537244027146743531593354333897";
+    #[cfg(feature = "fplll")]
+    const RSA155_P: &str =
+        "102639592829741105772054196573991675900716567808038066803341933521790711307779";
+
+    #[cfg(feature = "fplll")]
+    #[test]
+    fn rsa155_partial_p_m4_via_fplll() {
+        let n: BigUint = RSA155_N.parse().unwrap();
+        let p: BigUint = RSA155_P.parse().unwrap();
+        let u = 112u32; // m = 4 reach on public RSA-155 (RESULTS.md H2)
+        let p_high = &p >> u as usize;
+        let t = Instant::now();
+        let r = coppersmith_partial_p(&n, &p_high, u, 4, LatticeReduction::Fplll);
+        eprintln!("fplll m=4 u={u}: {:.3} s", t.elapsed().as_secs_f64());
+        assert!(r.verified, "{r:?}");
+        assert_eq!(r.p.clone().unwrap(), p);
+        assert_eq!(&r.p.unwrap() * &r.q.unwrap(), n);
+        // Beyond the reach: no factor, no leak.
+        let u = 128u32;
+        let r = coppersmith_partial_p(&n, &(&p >> u as usize), u, 4, LatticeReduction::Fplll);
+        assert!(!r.verified && r.p.is_none());
+    }
+
+    /// Same instance through `Compress` for the wall comparison.
+    #[cfg(feature = "fplll")]
+    #[test]
+    #[ignore = "timing comparison, run with --ignored --nocapture"]
+    fn rsa155_partial_p_m4_compress_wall() {
+        let n: BigUint = RSA155_N.parse().unwrap();
+        let p: BigUint = RSA155_P.parse().unwrap();
+        let u = 112u32;
+        let t = Instant::now();
+        let r = coppersmith_partial_p(&n, &(&p >> u as usize), u, 4, LatticeReduction::Compress);
+        eprintln!("compress m=4 u={u}: {:.3} s", t.elapsed().as_secs_f64());
+        assert!(r.verified);
+    }
+
+    /// Dim 41 (m = 20, u = 122): the exact check alone costs about 65 s.
+    #[cfg(feature = "fplll")]
+    #[test]
+    #[ignore = "dim 41: exact check about 65 s"]
+    fn rsa155_partial_p_dim41_via_fplll() {
+        let n: BigUint = RSA155_N.parse().unwrap();
+        let p: BigUint = RSA155_P.parse().unwrap();
+        let u = 122u32;
+        let t = Instant::now();
+        let r = coppersmith_partial_p(&n, &(&p >> u as usize), u, 20, LatticeReduction::Fplll);
+        eprintln!("fplll dim41 u={u}: {:.3} s", t.elapsed().as_secs_f64());
+        assert!(r.verified, "{r:?}");
+        assert_eq!(r.p.unwrap(), p);
     }
 }

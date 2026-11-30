@@ -197,6 +197,39 @@ jobs:
           lib=$(find /tmp/nvrtc/x -name 'libnvrtc.so.12' | head -1)
           CA_NVRTC_LIB="$lib" cargo test --release --lib nvrtc_ -- --nocapture
 
+  rust-fplll:
+    # Optional `fplll` feature: the system libfplll (LGPL-2.1+), linked
+    # dynamically through suite/csrc/fplll_shim.cpp.  Off in every other job.
+    name: Rust + fplll (feature)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: suite
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pull store data this workflow reads (tools/artifacts)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ARTIFACTS_AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ARTIFACTS_AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ vars.ARTIFACTS_AWS_REGION || 'us-west-2' }}
+        run: python3 tools/artifacts/artifacts.py pull --jobs 16 ecc2k130
+      - name: Verify pinned crypto analysis crate
+        working-directory: .
+        run: tools/bootstrap_crypto_analysis_core.sh
+      - name: Install libfplll
+        run: sudo apt-get update && sudo apt-get install -y libfplll-dev libgmp-dev libmpfr-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: suite
+      - name: Clippy
+        run: cargo clippy --lib --features fplll -- -D warnings
+      - name: Test
+        run: cargo test --release --lib --features fplll -- lattice_fplll rsa_attacks
+
   rust-msrv:
     # The floor declared in suite/Cargo.toml, re-checked here so that it
     # cannot drift from what actually compiles.
