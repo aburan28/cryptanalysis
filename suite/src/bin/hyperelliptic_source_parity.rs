@@ -15,7 +15,8 @@ const BINARY_ADAPTER_VERSION: &str =
 const BINARY_HCDLP_SUCCESSOR_MODE: &str = "binary_hcdlp_wide_order_successor";
 const BINARY_HCDLP_SUCCESSOR_VERSION: &str = "wide-order-rho-custody/v1";
 const PRIME_MODULE_ADAPTER_MODE: &str = "prime_module_operation_pricing_omission";
-const PRIME_MODULE_ADAPTER_VERSION: &str = "operation-pricing-module-omission/v1";
+const PRIME_MODULE_ADAPTER_VERSION: &str =
+    "operation-pricing-extension-field-omission-and-word-size-rational-cover/v2";
 const DOMAIN_BINDING_MODE: &str = "selected_domain_binding";
 const DOMAIN_BINDING_VERSION: &str = "coefficient-field-equality/v1";
 
@@ -97,7 +98,89 @@ fn binary_module_adapter(data: &[u8]) -> Vec<u8> {
 }
 
 fn prime_module_adapter(data: &[u8]) -> Vec<u8> {
-    replace_all(data, b"pub mod ops;\n", b"")
+    let normalized = replace_all(
+        data,
+        "//! - [`curve::HyperellipticCurveP`] — `C : y² = f(x)` over a checked odd\n\
+//!   modulus, with `f` monic and squarefree of exact degree `2g+1`. The\n\
+//!   one-infinity backend is deterministic through 64 bits and retains a\n\
+//!   cached probable-prime screen for wider moduli.\n"
+            .as_bytes(),
+        "//! - [`curve::HyperellipticCurveP`] — `C : y² = f(x)` over a checked odd\n\
+//!   modulus, with `f` monic and squarefree of exact degree `2g+1`. The\n\
+//!   one-infinity backend accepts only proved word-sized primes (`p <= u64`);\n\
+//!   wider moduli return structured `UnsupportedPrimeModulusSize`.\n"
+            .as_bytes(),
+    );
+    let normalized = replace_all(
+        &normalized,
+        "//! - [`extension_field::QuadraticField`],\n\
+//!   [`balanced_k2::SplitHyperellipticCurveK2`], and\n\
+//!   [`cover_transfer_k2::QuadraticCoverK2`] — exact recorded polynomial-basis\n\
+//!   `GF(p^2)` arithmetic, a distinct balanced split-sextic Jacobian backend,\n\
+//!   and degree-two pullback/pushforward maps.  The basis is never changed or\n\
+//!   inferred from the field cardinality, and higher extension degrees remain\n\
+//!   fail-closed.\n"
+            .as_bytes(),
+        b"",
+    );
+    let normalized = replace_all(
+        &normalized,
+        "//! - [`rational_cover::PrimeGenus3QuadraticCoverP`] — checked geometry for\n\
+//!   the odd-prime degree-two rational pullback with a monic degree-seven,\n\
+//!   one-infinity genus-three source.  This constructor does not promote the\n\
+//!   existing bounded point pullback into an arbitrary-class pushforward or\n\
+//!   subgroup certificate.\n"
+            .as_bytes(),
+        "//! - [`rational_cover::PrimeGenus3QuadraticCoverP`] — checked geometry for\n\
+//!   the odd-prime degree-two rational pullback with a monic degree-seven,\n\
+//!   one-infinity genus-three source.  In this mirror the one-infinity\n\
+//!   backend keeps this constructor at `p <= u64`; the producer's wider\n\
+//!   strict `psi_13` admission is not mirrored.  This constructor does not\n\
+//!   promote the existing bounded point pullback into an arbitrary-class\n\
+//!   pushforward or subgroup certificate.\n"
+            .as_bytes(),
+    );
+    let normalized = replace_all(
+        &normalized,
+        "//!   of genus two over checked odd prime fields; [`balanced_k2`] provides the\n\
+//!   corresponding exact-basis implementation only for admitted quadratic\n\
+//!   extensions. Non-split infinity, extension degrees other than two, and\n\
+//!   higher-genus even-degree models remain unsupported.\n"
+            .as_bytes(),
+        "//!   of genus two over checked odd prime fields.  Extension fields,\n\
+//!   non-split infinity, and higher-genus even-degree models remain\n\
+//!   unsupported.\n"
+            .as_bytes(),
+    );
+    let normalized = replace_all(&normalized, b"pub mod balanced_k2;\n", b"");
+    let normalized = replace_all(&normalized, b"pub mod cover_transfer_k2;\n", b"");
+    let normalized = replace_all(&normalized, b"pub mod extension_field;\n", b"");
+    let normalized = replace_all(&normalized, b"pub mod ops;\n", b"");
+    let normalized = replace_all(
+        &normalized,
+        b"pub use balanced_k2::{\n    BalancedDivisorK2, BalancedK2Error, SplitHyperellipticCurveK2,\n    MAX_BALANCED_K2_ENUMERATION_ORDER,\n};\n",
+        b"",
+    );
+    let normalized = replace_all(
+        &normalized,
+        b"pub use cover_transfer_k2::{\n    QuadraticCoverK2, QuadraticCoverK2Error, QuadraticEllipticPointK2,\n    QuadraticPullPushCertificateK2, QuadraticPushPullCertificateK2,\n    QuadraticSubgroupTransferStatusK2,\n};\n",
+        b"",
+    );
+    let normalized = replace_all(
+        &normalized,
+        b"pub use extension_field::{QuadraticElement, QuadraticField, QuadraticFieldError, QuadraticPoly};\n",
+        b"",
+    );
+    let normalized = replace_all(
+        &normalized,
+        b"pub(crate) use rational_cover::genus3_quadratic_source_coefficients;\n",
+        b"",
+    );
+    replace_all(
+        &normalized,
+        b"pub use rational_cover::{\n    PrimeGenus3DegreeSeparabilityWitness, PrimeGenus3GeometryCertificate,\n    PrimeGenus3LocalValuationWitness, PrimeGenus3QuadraticCoverError, PrimeGenus3QuadraticCoverP,\n    PrimeGenus3SourcePointP,\n};\n",
+        b"pub use rational_cover::{\n    PrimeGenus3DegreeSeparabilityWitness, PrimeGenus3GeometryCertificate,\n    PrimeGenus3LocalValuationWitness, PrimeGenus3QuadraticCoverError, PrimeGenus3QuadraticCoverP,\n    PrimeGenus3SourcePointP,\n};\n\n#[cfg(test)]\nmod rational_cover_mirror_tests {\n    use super::*;\n    use num_bigint::BigUint;\n\n    #[test]\n    fn rational_cover_retains_word_size_source_boundary() {\n        let p = BigUint::parse_bytes(b\"5902977611310272157103\", 10).unwrap();\n        assert_eq!(\n            PrimeGenus3QuadraticCoverP::try_new(\n                p,\n                BigUint::from(1u32),\n                BigUint::from(1u32),\n                BigUint::from(1u32),\n            )\n            .unwrap_err(),\n            PrimeGenus3QuadraticCoverError::Source(\n                PrimeHyperellipticError::UnsupportedPrimeModulusSize {\n                    maximum_bits: MAX_CHECKED_PRIME_BITS,\n                }\n            )\n        );\n    }\n}\n",
+    )
 }
 
 fn is_lower_hex(value: &str, length: usize) -> bool {
@@ -555,12 +638,42 @@ mod tests {
     }
 
     #[test]
-    fn prime_module_adapter_omits_only_the_unmirrored_pricing_module() {
-        let source = b"pub mod balanced;\npub mod model_transfer;\npub mod normalized_cover_transfer;\npub mod ops;\npub mod cover_transfer;\n";
+    fn prime_module_adapter_omits_only_unmirrored_modules() {
+        let source = b"pub mod balanced;\npub mod balanced_k2;\npub mod cover_transfer;\npub mod cover_transfer_k2;\npub mod extension_field;\npub mod model_transfer;\npub mod normalized_cover_transfer;\npub mod ops;\npub mod rational_cover;\n";
         assert_eq!(
             prime_module_adapter(source),
-            b"pub mod balanced;\npub mod model_transfer;\npub mod normalized_cover_transfer;\npub mod cover_transfer;\n"
+            b"pub mod balanced;\npub mod cover_transfer;\npub mod model_transfer;\npub mod normalized_cover_transfer;\npub mod rational_cover;\n"
         );
+    }
+
+    #[test]
+    fn prime_module_adapter_records_word_size_rational_cover_boundary() {
+        let source = "//! - [`curve::HyperellipticCurveP`] — `C : y² = f(x)` over a checked odd\n\
+//!   modulus, with `f` monic and squarefree of exact degree `2g+1`. The\n\
+//!   one-infinity backend is deterministic through 64 bits and retains a\n\
+//!   cached probable-prime screen for wider moduli.\n\
+//! - [`rational_cover::PrimeGenus3QuadraticCoverP`] — checked geometry for\n\
+//!   the odd-prime degree-two rational pullback with a monic degree-seven,\n\
+//!   one-infinity genus-three source.  This constructor does not promote the\n\
+//!   existing bounded point pullback into an arbitrary-class pushforward or\n\
+//!   subgroup certificate.\n\
+pub(crate) use rational_cover::genus3_quadratic_source_coefficients;\n\
+pub use rational_cover::{\n\
+    PrimeGenus3DegreeSeparabilityWitness, PrimeGenus3GeometryCertificate,\n\
+    PrimeGenus3LocalValuationWitness, PrimeGenus3QuadraticCoverError, PrimeGenus3QuadraticCoverP,\n\
+    PrimeGenus3SourcePointP,\n\
+};\n";
+        let adapted = prime_module_adapter(source.as_bytes());
+        let adapted = std::str::from_utf8(&adapted).unwrap();
+        assert!(adapted.contains("one-infinity backend accepts only proved word-sized primes"));
+        assert!(adapted.contains("wider moduli return structured `UnsupportedPrimeModulusSize`"));
+        assert!(adapted.contains("backend keeps this constructor at `p <= u64`"));
+        assert!(
+            adapted.contains("producer's wider\n//!   strict `psi_13` admission is not mirrored")
+        );
+        assert!(adapted.contains("fn rational_cover_retains_word_size_source_boundary()"));
+        assert!(adapted.contains("PrimeHyperellipticError::UnsupportedPrimeModulusSize"));
+        assert!(!adapted.contains("genus3_quadratic_source_coefficients"));
     }
 
     #[test]

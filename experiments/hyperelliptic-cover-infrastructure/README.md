@@ -1,15 +1,18 @@
 # Hyperelliptic cover infrastructure
 
 This directory records the bounded library mirror from
-[`isogeny-labs/crypto`](https://github.com/isogeny-labs/crypto/tree/0ef48efe0ae9593e2420f3b3795e6b5530684606).
-The projective Edwards and Montgomery model adapters, both composed
-degree-two covers, and prime-module routing are pinned to clean producer
-commit `0ef48efe0ae9593e2420f3b3795e6b5530684606`. The unchanged direct cover
-dependency remains pinned to `5c6e43a6f0cffe0afc4c962ff54056716cf6437e`;
-balanced-Jacobian and deterministic-primality files remain pinned to
-`153ac585d3b1ece0ebb0d49312b13267f651c94b`. Other files retain their
-per-file source revisions in the machine-readable manifest; its binary HCDLP
-record separately binds the reviewed cryptanalysis-only wide-order successor.
+[`isogeny-labs/crypto`](https://github.com/isogeny-labs/crypto/tree/4b1134d7066c9efcb68ad549bc1ceb52953b6a4c).
+The genus-three rational-cover source and adapted prime-module routing are
+pinned to merged producer commit
+`4b1134d7066c9efcb68ad549bc1ceb52953b6a4c`. The projective Edwards and
+Montgomery model adapters and both composed degree-two covers retain their
+per-file pins to `0ef48efe0ae9593e2420f3b3795e6b5530684606`; the unchanged
+direct cover dependency remains pinned to
+`5c6e43a6f0cffe0afc4c962ff54056716cf6437e`; balanced-Jacobian and
+deterministic-primality files remain pinned to
+`153ac585d3b1ece0ebb0d49312b13267f651c94b`. Other files retain their per-file
+source revisions in the machine-readable manifest; its binary HCDLP record
+separately binds the reviewed cryptanalysis-only wide-order successor.
 The upstream
 [audit and evidence](https://github.com/aburan28/crypto/tree/d167ce0af49c22947b6d40f373b35df75e13e82e/research/hyperelliptic_cover_infrastructure_20261006)
 separate curve construction, Jacobian arithmetic, transfer, subgroup
@@ -17,7 +20,7 @@ preservation, and measured advantage. The upstream standalone
 [`hyperelliptic-cover`](https://github.com/aburan28/crypto/blob/153ac585d3b1ece0ebb0d49312b13267f651c94b/src/bin/hyperelliptic_cover.rs)
 command exposes the certificate replay, structured arithmetic, and binary
 certificate-catalog interface. This mirror intentionally adds no solver, CLI,
-or generated catalog. It mirrors the reusable composed library API and bounded
+sweeper, or generated catalog. It mirrors the reusable library API and bounded
 public controls only. Catalog export remains owned by crypto because it binds
 crypto's EC1/ICV1 registry, cover graph, schema, and packaging contract; this
 repository mirrors and tests the underlying library arithmetic and generic
@@ -25,7 +28,7 @@ model isomorphism instead. [pcc:unverified]
 
 ## Crypto-owned corpus and oracle evidence
 
-The newest mirrored library components are the typed projective Edwards
+The normalized-cover library components are the typed projective Edwards
 adapter and its composed quadratic-cover runtime from clean crypto producer
 `0ef48efe0ae9593e2420f3b3795e6b5530684606`. The same files retain the
 Montgomery adapter and composition, while their direct cover dependency stays
@@ -256,6 +259,21 @@ unsupported rows, a Jacobian index-calculus solver, or computational advantage.
   same-implementation controls, not a formal global isomorphism proof, an
   independent family-wide divisor-map oracle, live subgroup promotion, a
   solver, or a speed result. [pcc:unverified]
+- The byte-exact `PrimeGenus3QuadraticCoverP` source constructs the family
+  `H_gamma: v^2 = u*((u^2+gamma)^3 + a*u^2*(u^2+gamma) + b*u^3)` and checks
+  the rational point map
+  `phi(u,v)=((u^2+gamma)/u,v/u^2)` to
+  `E: y^2=x^3+a*x+b`. It validates a nonsingular target, nonzero `gamma`, a
+  monic squarefree degree-seven genus-three source, the defining-equation
+  identity, and theorem-derived degree, separability, and infinity witnesses.
+  The mirror's one-infinity dependency remains word-size only: `p <= u64`.
+  A producer-admitted wider `psi_13` prime therefore returns the structured
+  mirror error
+  `Source(UnsupportedPrimeModulusSize { maximum_bits: 64 })`; wider-prime
+  parity is explicitly not claimed. The module maps checked rational source
+  points only. It supplies no arbitrary divisor-class pullback or pushforward,
+  composition identity, subgroup certificate, search/sweeper completeness,
+  solver, or advantage evidence. [pcc:unverified]
 
 Generic pullback/pushforward across other cover families, full-Jacobian
 relation collection or target decomposition, production key recovery,
@@ -281,10 +299,12 @@ full-Jacobian index calculus, scaling, or a speed result. See the mirrored
 
 ## Source parity
 
-The latest mirrored implementation source is clean crypto producer
-`0ef48efe0ae9593e2420f3b3795e6b5530684606` for the projective Edwards and
-Montgomery model adapters, their composed quadratic covers, and prime-module
-routing. The unchanged direct cover dependency remains pinned to
+The latest mirrored implementation source is merged crypto producer
+`4b1134d7066c9efcb68ad549bc1ceb52953b6a4c` for the byte-exact genus-three
+rational cover and adapted prime-module routing. The projective Edwards and
+Montgomery model adapters and their composed quadratic covers retain their
+per-file pins to `0ef48efe0ae9593e2420f3b3795e6b5530684606`. The unchanged
+direct cover dependency remains pinned to
 `5c6e43a6f0cffe0afc4c962ff54056716cf6437e`; balanced arithmetic and
 deterministic primality remain pinned to
 `153ac585d3b1ece0ebb0d49312b13267f651c94b`. The original audit baseline is
@@ -307,7 +327,8 @@ checkout and compare the recorded source bytes.
 | `src/prime_hyperelliptic/fp2.rs` | `3b8664a466efd56121509cd77866a07e3cb55741` | `suite/src/prime_hyperelliptic/fp2.rs` | exact: `b833bdff5247f2eea0cde7feb89d0378cfe8305671f9065d2dae7ab538c03e55` |
 | `src/prime_hyperelliptic/model_transfer.rs` | `0ef48efe0ae9593e2420f3b3795e6b5530684606` | `suite/src/prime_hyperelliptic/model_transfer.rs` | exact: `91b188548d085232530ddb55e3c9e2b9cdef8521e615bd293b4790d004fbccd2` |
 | `src/prime_hyperelliptic/normalized_cover_transfer.rs` | `0ef48efe0ae9593e2420f3b3795e6b5530684606` | `suite/src/prime_hyperelliptic/normalized_cover_transfer.rs` | exact: `34d01715cdb20c7956a308039fe62f09ed75ff9acc51287bf15c9b97510412b7` |
-| `src/prime_hyperelliptic/mod.rs` | `0ef48efe0ae9593e2420f3b3795e6b5530684606` | `suite/src/prime_hyperelliptic/mod.rs` | operation-pricing adapter: source `7d7523b33adbd20c68ee50d04b004a8949a6fd94b9dc2db4dbc9b1234b840780`, mirror `907d016881f8dbd558229f632b50caa39a13ffb99d76163643869d20b6b43b19` |
+| `src/prime_hyperelliptic/mod.rs` | `4b1134d7066c9efcb68ad549bc1ceb52953b6a4c` | `suite/src/prime_hyperelliptic/mod.rs` | declared module adapter: source `9feac3b6d38e9506432c228a44041d1a5bbd4721b26b7893681731a2a11da410`, mirror `68d2979575f344aa7d65006eb809f2d06d7a120cdcd39e03a91fb80bbecbcde1` |
+| `src/prime_hyperelliptic/rational_cover.rs` | `4b1134d7066c9efcb68ad549bc1ceb52953b6a4c` | `suite/src/prime_hyperelliptic/rational_cover.rs` | exact: `5755cb8f4779e1aaa23b301ec00ccd14c6f98cb3f7b8d13338f2b87a6443a269` |
 | `src/prime_hyperelliptic/fp_poly.rs` | `3b8664a466efd56121509cd77866a07e3cb55741` | `suite/src/prime_hyperelliptic/fp_poly.rs` | selected domain-binding adapter: source `b5d1a1ba5e95d8d0dd06b71757567fb559adbdd09b1ab623ae76e0049ee593c2`, mirror `44f7af14d22bed78d85c4bd009ccce7197fa9257e7ff56164c8d891303e49590` |
 | `src/prime_hyperelliptic/primality.rs` | `153ac585d3b1ece0ebb0d49312b13267f651c94b` | `suite/src/prime_hyperelliptic/primality.rs` | exact: `3b055ac166717960963e4e80b7d75eaba6c1681a7bc2e7ddfbb0d4af4d5aaf1c` |
 
@@ -322,10 +343,16 @@ and adds only the reviewed wide-order HCDLP exports. Its remaining bytes match
 after those declared transformations. The polynomial adapter
 ports the required coefficient-field equality guard and regression test,
 while preserving cryptanalysis's pre-existing lack of crypto's unrelated
-`pow_mod` helper. The prime-module adapter omits only crypto's operation-pricing
-module while retaining the model adapter, composed-cover module, and their
-public exports. The projective Edwards/Montgomery model adapter, composed
-transfer module, direct cover, balanced arithmetic, and deterministic-primality
-modules are byte-exact at their recorded per-file revisions. Exact
+`pow_mod` helper. The prime-module adapter omits crypto's operation-pricing and
+unrelated quadratic-extension modules plus the crypto-only sweeper-helper
+re-export, retains the existing model and composed-cover exports, adds the
+public rational-cover export, and records the mirror-only word-size boundary
+assertion. The rational-cover implementation
+itself is byte-exact; its call into the mirror's existing one-infinity backend
+preserves the structured 64-bit limit, so this custody does not claim
+`psi_13` execution parity. The projective Edwards/Montgomery model adapter,
+composed transfer module, direct cover, balanced arithmetic, and
+deterministic-primality modules remain byte-exact at their recorded per-file
+revisions. Exact
 machine-readable identities and
 adapter rules live in [`source-parity.json`](source-parity.json).

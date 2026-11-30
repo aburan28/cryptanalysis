@@ -1,10 +1,10 @@
 {
   "schema_version": "hyperelliptic-cover-source-parity/v3",
   "source_repository": "https://github.com/isogeny-labs/crypto",
-  "source_branch": "codex/projective-edwards-runtime-result-20261128",
-  "source_implementation_commit": "0ef48efe0ae9593e2420f3b3795e6b5530684606",
+  "source_branch": "main",
+  "source_implementation_commit": "4b1134d7066c9efcb68ad549bc1ceb52953b6a4c",
   "source_baseline_commit": "5874ce8b393dccc4c735cc7ca5a47de7fe196c59",
-  "captured_at": "2026-11-29T00:09:13Z",
+  "captured_at": "2026-11-30T16:01:24Z",
   "files": [
     {
       "source_commit": "333c0f0a2390c57f245730ab9294e7ee905d9cd3",
@@ -92,13 +92,21 @@
       "mode": "exact"
     },
     {
-      "source_commit": "0ef48efe0ae9593e2420f3b3795e6b5530684606",
+      "source_commit": "4b1134d7066c9efcb68ad549bc1ceb52953b6a4c",
       "source_path": "src/prime_hyperelliptic/mod.rs",
       "mirror_path": "suite/src/prime_hyperelliptic/mod.rs",
-      "source_sha256": "7d7523b33adbd20c68ee50d04b004a8949a6fd94b9dc2db4dbc9b1234b840780",
-      "mirror_sha256": "907d016881f8dbd558229f632b50caa39a13ffb99d76163643869d20b6b43b19",
+      "source_sha256": "9feac3b6d38e9506432c228a44041d1a5bbd4721b26b7893681731a2a11da410",
+      "mirror_sha256": "68d2979575f344aa7d65006eb809f2d06d7a120cdcd39e03a91fb80bbecbcde1",
       "mode": "prime_module_operation_pricing_omission",
-      "adapter_version": "operation-pricing-module-omission/v1"
+      "adapter_version": "operation-pricing-extension-field-omission-and-word-size-rational-cover/v2"
+    },
+    {
+      "source_commit": "4b1134d7066c9efcb68ad549bc1ceb52953b6a4c",
+      "source_path": "src/prime_hyperelliptic/rational_cover.rs",
+      "mirror_path": "suite/src/prime_hyperelliptic/rational_cover.rs",
+      "source_sha256": "5755cb8f4779e1aaa23b301ec00ccd14c6f98cb3f7b8d13338f2b87a6443a269",
+      "mirror_sha256": "5755cb8f4779e1aaa23b301ec00ccd14c6f98cb3f7b8d13338f2b87a6443a269",
+      "mode": "exact"
     },
     {
       "source_commit": "3b8664a466efd56121509cd77866a07e3cb55741",
