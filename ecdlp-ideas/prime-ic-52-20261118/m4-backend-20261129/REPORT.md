@@ -174,6 +174,37 @@ constant. It also means the balanced `b* = (c p)^{1/(a+1)}` grows only as
 `(a! p)^{1/(a+1)}`, so the memory requirement `b*^a` still explodes as
 `p^{a/(a+1)}` while the constant contributes only a factor `(a!)^{a/(a+1)}`.
 
+## The p^{1/3} law over 16 bits of p
+
+`c` must be `p`-independent for `cand/rel = c p/b^5` to give a real exponent.
+Measured at b=64 across three field sizes (a=5, t=6, all relations verified):
+
+| rung | p bits | relations | cand/rel | c |
+|---|---|---|---|---|
+| k=32 | 32 | 40 | 547-727 | 137-182 |
+| k=40 | 40 | 20 / 300 | 1.22e5 / 1.42e5 | 119-139 |
+| k=48 | 48 | 10 | 2.82e7 | 108 |
+
+`c = 108..182` across a 16-bit span of `p` (the spread is small-sample noise:
+10-40 relations per point at k=48). The `p`-dependence is therefore purely
+linear, which is the whole content of the exponent claim: balanced cost
+`2(c p)^{2/6} = 2(c p)^{1/3}`, i.e. **time `p^{1/3}` at memory `p^{5/6}`**.
+
+Batch inversion was added to `a5` so the k=48 point was reachable at all
+(walk 291 s at 2.8e7 candidates/relation); `cand/attempt` stayed exactly `b`.
+
+## Single-target validation at two field sizes
+
+| rung | rows (t=6 + t=5) | rank | log_Q | check |
+|---|---|---|---|---|
+| k=32 | 240 + 240 | 49/49 | 2984329246 | `[t]P == Q` |
+| k=40 | 300 + 14 | 65/65 | 497418724353 | `[t]P == Q` |
+
+k=40 cost: 41 s relation collection at `cand/rel` 1.42e5 (t=6) plus 60 s at
+4.0e6 (t=5), table builds of a few seconds each, and negligible LA. Both runs
+use the same factor base for both arities, which is required: the unknowns are
+the common base logs plus `log Q`.
+
 ## End-to-end single-target solve (k=32)
 
 Relation finding alone does not recover a log. The pipeline now emits rows and

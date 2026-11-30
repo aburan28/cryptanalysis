@@ -193,13 +193,31 @@ fn main() {
     let mut cur = Some(qq);
     let t1 = Instant::now();
 
+    let mut d = vec![0u128; b];
+    let mut pref = vec![0u128; b + 1];
+    let mut dinv = vec![0u128; b];
+
     while rel < max_rel && attempts < max_attempts {
         let r = cur.expect("walk hit infinity");
+        // Montgomery batch inversion: one inversion per attempt, not per probe.
+        let mut acc = 1u128;
+        pref[0] = 1;
+        for i in 0..b {
+            d[i] = sub(r.x, fb[i].x, p);
+            if d[i] != 0 { acc = mul(acc, d[i], p); }
+            pref[i + 1] = acc;
+        }
+        let mut inv_all = inv(acc, p);
+        for i in (0..b).rev() {
+            if d[i] == 0 { dinv[i] = 0; continue; }
+            dinv[i] = mul(inv_all, pref[i], p);
+            inv_all = mul(inv_all, d[i], p);
+        }
         for i in 0..b {
             candidates += 1;
             let s = fb[i];
-            if r.x == s.x { continue; }
-            let lam = mul(add(r.y, s.y, p), inv(sub(r.x, s.x, p), p), p);
+            if d[i] == 0 { continue; }
+            let lam = mul(add(r.y, s.y, p), dinv[i], p);
             let x3 = sub(mul(lam, lam, p), add(r.x, s.x, p), p);
             let y3 = sub(mul(lam, sub(r.x, x3, p), p), r.y, p);
             let kk = key(x3, y3);
