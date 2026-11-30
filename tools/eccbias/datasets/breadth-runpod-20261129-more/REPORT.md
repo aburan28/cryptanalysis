@@ -91,6 +91,7 @@ All 40 run1/run2 pairs fall in the same group on every transformation.
    | wolfSSL 5.5.4, 5.7.2 | 1.0000, 1.0000 | clamped |
    | Java SunEC 11, 21 | 0.0305–0.0316 | raw bytes |
    | x25519-dalek 2.0.1 | 0.0310, 0.0318 | raw bytes |
+   | BoringSSL 0.20251002.0 (see the BoringSSL section) | 0.0000, 0.0000 | anti-clamped: low 3 bits set, bit 254 clear, bit 255 set |
 
    This is the same kind of split as in the first breadth tier: there, OpenSSL (1.1.1n onwards, CLI and
    python-cryptography) and libgcrypt store the clamped scalar, while Go ≥ 1.20 and libsodium store raw
@@ -111,7 +112,7 @@ All 40 run1/run2 pairs fall in the same group on every transformation.
   on the real clock (#2167; the advancing faked clock from #2153 made signing fail). Results are in the
   [breadth addendum](../breadth-runpod-20261129/REPORT.md#addendum-230-sources-gnupg-21-and-old-python-pins):
   no finding, and it groups with gnupg 2.2/2.4.
-- **BoringSSL.** No distro package; it needs a source build (cmake + Go) and a driver.
+- **BoringSSL.** Measured since; see the BoringSSL section below.
 - **pylibs-old** (python-ecdsa 0.13.3 and friends on Python 3.8): also measured since; same addendum.
 
 ## Errors
@@ -162,3 +163,48 @@ Finally run `scripts/analyze_lab_dataset.py <root> <pkg>`, `scripts/scale_report
 - RFC 6979 for deterministic ECDSA.
 - The NAF tail probability from the standard count of non-adjacent forms (C(W−k+1, k)·2^k strings of
   weight k).
+
+## BoringSSL (added 2026-11-30)
+
+All results here are `[pcc:unverified]`. Files are in [boringssl/](boringssl/), with tables in
+[boringssl/TABLES.md](boringssl/TABLES.md).
+
+- **Setup.** BoringSSL release tag `0.20251002.0`, commit `52bb3988e`, was built from source on a Debian 12
+  Runpod pod (libcrypto.a, `scale/runpod_cell.sh` plan key `boringssl_source`). The driver is
+  `harness/programs/boringssl_gen.c`:
+  - keys from `EC_KEY_generate_key`, `X25519_keypair` and `ED25519_keypair`;
+  - BoringSSL's own SEC1 and PKCS#8 marshalling;
+  - signatures from `ECDSA_sign` over SHA-256.
+
+  The curves are P-224, P-256, P-384, P-521, X25519 and Ed25519; BoringSSL has no secp256k1. Each curve
+  has 10^5 keys × 2 replicates. d·G = Q was checked on every 20th key, with no failure. The synthetic P-256
+  controls are those of the Java 21 pod.
+- **Admission.** All §4.5 controls pass, and all 7 run1/run2 pairs fall in the same group (max A/A ratio
+  1.22 on `scalar_v1`).
+- **Scalars and nonces.** 96 scalar tests (level 1.0 × 10^-5) and 48 nonce tests (2.1 × 10^-5) give no
+  finding. The one exception is the stored X25519 form described next. The Weierstrass scalars group
+  with the synthetic uniform arm. ECDSA s is not normalised (low-s fraction 0.4996 on P-256), and the
+  nonces are not deterministic (`deterministic` = false).
+- **X25519 is stored anti-clamped, a new kind of fingerprint.**
+  - In all 2 × 10^5 BoringSSL X25519 keys, the low 3 bits are set, bit 254 is clear and bit 255 is set:
+    the exact opposite of the RFC 7748 clamp.
+  - This matches BoringSSL's `X25519_keypair`. It inverts the clamp on purpose, so that a peer
+    implementation that wrongly uses the scalar unclamped fails every time instead of occasionally. That
+    reason comes from the comment in its source, as recalled and not re-read here; the bit pattern itself
+    is what the data show.
+  - It costs no security, because every correct X25519 implementation clears and sets those bits at
+    use anyway.
+  - It does identify the generator from a single stored private key. The two forms seen before were
+    clamped (OpenSSL, libgcrypt, Bouncy Castle, Mbed TLS, wolfSSL) and raw random bytes (Go, libsodium,
+    SunEC, x25519-dalek).
+  - `scripts/scale_report.py` used to label every X25519 scalar flag as "stored clamp". It now reads each
+    source's distribution and accepts only all-clamped or all-anti-clamped as known structure. Any other
+    X25519 flag is now reported as a finding.
+- **P-521 nonces form their own `nonce_v1` group.** This is curve structure, not anything specific to
+  BoringSSL. A 521-bit r or s never needs a DER sign byte, and about 25% are one byte short, while the
+  other curves split about evenly between exact and sign-padded. The uniform model expects this, so no
+  test flags it. The breadth tiers had no P-521 ECDSA sources, so this is the first time it shows.
+- **Encoding.** SEC1 with named parameters and the public key, deterministic = false: the same group as
+  Mbed TLS and wolfSSL.
+- **Attribution** (joint, α = 0, one key or signature, top-1): `scalar_v1` 58.5%, `nonce_v1` 65.0%,
+  `encoding_v1` 100%.

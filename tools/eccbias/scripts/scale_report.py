@@ -9,10 +9,13 @@ the uniform-model findings at the Bonferroni level, and the attribution table. N
 prose report is written around them.
 """
 import argparse
+import sys
 import glob
 import json
 import math
 import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 
 def load(pkg):
@@ -51,15 +54,43 @@ def bonferroni_findings(pkg, alpha=1e-3):
             for feat, cell in zip(header[2:], cells[2:]):
                 if 'unexpected' in cell or ('p=' in cell and cell.split('p=')[1].split()[0].strip('*') not in ('n/a',)
                                             and float(cell.split('p=')[1].split()[0].strip('*')) < level):
-                    rows.append((trans, short(src), feat.strip(), cell.replace('**', ''), known_structure(trans, src, feat.strip())))
+                    rows.append((trans, short(src), feat.strip(), cell.replace('**', ''), known_structure(trans, src, feat.strip(), pkg)))
         yield trans, tests, level, rows
         rows = []
 
 
-def known_structure(trans, src, feat):
+def _x25519_form(pkg, src):
+    """'clamped' when every stored X25519 scalar of the source is RFC 7748-clamped (low 3 bits clear, top
+    bits 01), 'anti-clamped' when every one has the opposite pattern (low 3 bits set, top bits 10, as
+    BoringSSL's X25519_keypair stores it), else None. Read from the source's own scalar_v1 distribution."""
+    from eccbias.core.dataset import DataSet
+    from eccbias.core.features import Distribution
+    for ds in DataSet.find(os.path.join(pkg, 'dist')):
+        if ds.source.full_name() != src or not os.path.exists(ds.dist_path('scalar_v1')):
+            continue
+        d = Distribution.load(ds.dist_path('scalar_v1'))
+        f = d.feature_names
+        if not {'msb5', 'lsb3', 'clamped'} <= set(f):
+            return None
+        rows = [dict(zip(f, k)) for k in d.counts]
+        if all(r['clamped'] for r in rows):
+            return 'clamped'
+        if all(r['lsb3'] == 7 and r['msb5'] != 'over' and r['msb5'] >> 3 == 2 and not r['clamped'] for r in rows):
+            return 'anti-clamped'
+        return None
+    return None
+
+
+def known_structure(trans, src, feat, pkg=None):
     """Explain flags that are documented behaviour rather than findings; None for a real finding."""
     if trans == 'scalar_v1' and src.endswith(' X25519') and feat in ('msb5', 'deficit', 'lsb3', 'clamped'):
-        return 'stored clamped X25519 scalar (RFC 7748 clamp applied at generation)'
+        form = _x25519_form(pkg, src) if pkg else None
+        if form == 'clamped':
+            return 'stored clamped X25519 scalar (RFC 7748 clamp applied at generation)'
+        if form == 'anti-clamped':
+            return ('stored anti-clamped X25519 scalar (low 3 bits set, bit 254 clear, bit 255 set: '
+                    'BoringSSL X25519_keypair, so that peers that skip the clamp fail every time)')
+        return None
     if trans == 'nonce_v1' and ' gpg ' in src:
         return 'OpenPGP signature: hashes message plus metadata, so no nonce is recovered (values are null)'
     return None
