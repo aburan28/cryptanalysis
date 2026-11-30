@@ -26,6 +26,8 @@ def build_status():
     destination_bridge = read("p224_destination_weil_bridge.json")
     signed_root = read("p224_signed_root_verification.json")
     jacobian = read("p224_jacobian_km.json")
+    signed_orbits = read("p224_signed_divisor_orbits.json")
+    signed_orientation = read("p224_signed_orientation.json")
     return {
         "format": "nist-333-six-owner-obligations-v2",
         "standing": "producer audit; every item remains [pcc:unverified]",
@@ -35,7 +37,7 @@ def build_status():
                 "completed": [
                     "exact 64-coordinate source-to-quotient Kummer map",
                     "eleven-polynomial signed-root verifier and destination re-encoding boundary",
-                    "theta producer now serializes its seven Aronhold lines on a future admitted rerun",
+                    "theta producer and retained artifact serialize all seven Aronhold lines",
                     "hash-bound 28-line marking/descent receipt verifier and P-224 destination-bridge loader",
                     "exact P-256 control census showing two Aronhold completions of the first four anchors",
                     "all 28 unlabelled P-224 bitangents recovered exactly over F_(p^3) and directly reverified",
@@ -43,6 +45,7 @@ def build_status():
                     "rank-eight destination Weil bridge fitted on eight generic triples and checked on sixteen held-out triples",
                     "twelve exact ordered Tian roots extracted in two six-permutation divisor orbits",
                     "one descended effective degree-three source-image divisor passes all eleven equations and Kummer replay",
+                    "the two descended lift orbits are exact destination-group inverses and the selected orbit fixes the one-fixture sign convention",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -56,6 +59,8 @@ def build_status():
                     "artifacts/p224_destination_weil_bridge.json",
                     "artifacts/p224_signed_root.json",
                     "artifacts/p224_signed_root_verification.json",
+                    "artifacts/p224_signed_divisor_orbits.json",
+                    "artifacts/p224_signed_orientation.json",
                 ],
                 "recovered_unlabelled_bitangent_count": recovered_bitangents[
                     "distinct_projective_line_count"
@@ -66,6 +71,10 @@ def build_status():
                     and marking["labels_recomputed_from_syzygetic_fingerprints"]
                 ),
                 "destination_bridge_fit_rank": destination_bridge["fit_rank"],
+                "signed_divisor_orbit_count": len(signed_orbits["divisor_orbits"]),
+                "signed_orientation_verified": signed_orientation[
+                    "signed_orientation_verified"
+                ],
                 "source_image_effective_divisor_verified": all(
                     signed_root[key]
                     for key in (
@@ -75,8 +84,8 @@ def build_status():
                     )
                 ),
                 "open": (
-                    "the exact generic source fixture has two inverse Kummer lifts but no verified sign convention; "
-                    "global source-coordinate interpolation, exceptional/projective fibers, source homomorphism "
+                    "the exact generic source fixture has a fixed sign convention and an exact inverse lift; "
+                    "global source-coordinate interpolation, exceptional/projective fibers, additive homomorphism "
                     "fixtures, and a transpose correspondence remain open"
                 ),
             },
@@ -87,18 +96,20 @@ def build_status():
                     "three generators collapse at Kummer level and a transverse control is distinguished",
                     "hash-bound actual-group-law dual verifier interface exists",
                     "one generic source-image divisor is encoded in the destination Jacobian and its inverse/identity laws pass",
+                    "both exact lift orbits are encoded and verified as opposite destination-group classes",
                 ],
                 "evidence": [
                     "artifacts/evidence.json",
                     "artifacts/p224_point_map_status.json",
                     "src/polarized_dual_verifier.py",
                     "artifacts/p224_jacobian_km.json",
+                    "artifacts/p224_signed_orientation.json",
                 ],
                 "executable_signed_dual_composition_complete": point_map[
                     "polarized_dual_certificate"
                 ]["executable_signed_dual_composition_complete"],
                 "open": (
-                    "global signed correspondence, a source-side sign convention, exceptional charts, actual-group homomorphism fixtures, "
+                    "global signed correspondence, exceptional charts, actual-group homomorphism fixtures, "
                     "exact kernel equality in that backend, and both multiplier-three compositions"
                 ),
             },
@@ -111,6 +122,7 @@ def build_status():
                     "local exact plane-quartic coordinate ring and Khuri-Makdisi large-model backend",
                     "canonical-origin conic gives an explicit degree-eight base divisor and degree-five residual",
                     "one generic source-image class passes nonzero, sign-distinction, identity, inverse-sum, and doubling-rank checks",
+                    "the second Tian lift orbit is encoded and equals the first orbit's destination-group inverse",
                 ],
                 "evidence": [
                     "artifacts/p224_jacobian_prerequisites.json",
@@ -118,6 +130,8 @@ def build_status():
                     "handoff/p224_jacobian_km.sage",
                     "src/p224_jacobian_km.py",
                     "artifacts/p224_jacobian_km.json",
+                    "artifacts/p224_signed_divisor_orbits.json",
+                    "artifacts/p224_signed_orientation.json",
                 ],
                 "rational_base_checks_pass": prerequisites["verification"]["all_checks_pass"],
                 "executed_generic_group_law_receipt": all(
@@ -127,8 +141,8 @@ def build_status():
                     "measured_wall_seconds"
                 ],
                 "open": (
-                    "verify the second lift orbit as the group inverse, extend divisor encoding across exceptional charts, "
-                    "interpolate the global forward map, and implement pi-dagger retraction"
+                    "extend divisor encoding across exceptional charts, interpolate the global forward map, "
+                    "verify additive sign compatibility, and implement pi-dagger retraction"
                 ),
             },
             "4_p256_separate_reconstruction": {
@@ -191,11 +205,11 @@ def build_status():
             "fully_closed_items": [],
             "interface_or_evidence_advanced_items": [1, 2, 3, 4, 5, 6],
             "weakest_open_obligation": (
-                "global signed P-224 correspondence and transpose: fix the source-side sign, cover exceptional fibers, "
-                "and verify pi-dagger*pi=[3] with actual group laws"
+                "global signed P-224 correspondence and transpose: interpolate additive generic and exceptional fixtures, "
+                "then verify pi-dagger*pi=[3] with actual group laws"
             ),
             "scientific_execution_blocker": (
-                "the recovered generic effective divisor is only one Kummer lift; no global signed source formula "
+                "the two recovered generic divisor lifts now have an exact group sign, but no global additive source formula "
                 "or executable transpose correspondence is available"
             ),
         },

@@ -65,6 +65,7 @@ def main():
     parser.add_argument("--basis", type=Path, required=True)
     parser.add_argument("--transcript", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--orbit-out", type=Path)
     args = parser.parse_args()
 
     bridge_json = json.loads(args.bridge.read_text())
@@ -88,7 +89,9 @@ def main():
 
     encoded_roots = []
     divisor_digests = []
-    for primitive_root in primitive_roots:
+    descended_divisors = {}
+    ordered_root_indices = {}
+    for root_index, primitive_root in enumerate(primitive_roots, start=1):
         values = []
         for coefficients in primitive_root:
             constant = model.decode(coefficients[:6])
@@ -106,7 +109,11 @@ def main():
             tuple(lift.descend_quadratic_value(value) for value in divisor.v),
         )
         target.check(descended, 3)
-        divisor_digests.append(lift.json_digest(lift.bridge.encode_divisor(descended)))
+        encoded_divisor = lift.bridge.encode_divisor(descended)
+        divisor_digest = lift.json_digest(encoded_divisor)
+        divisor_digests.append(divisor_digest)
+        descended_divisors.setdefault(divisor_digest, encoded_divisor)
+        ordered_root_indices.setdefault(divisor_digest, []).append(root_index)
 
     orbit_counts = Counter(divisor_digests)
     if sorted(orbit_counts.values()) != [6, 6]:
@@ -155,7 +162,41 @@ def main():
             "original eleven-equation and Kummer re-encoding verification remains separate"
         ),
     }
-    args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    encoded_result = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    args.out.write_text(encoded_result)
+    if args.orbit_out:
+        orbit_result = {
+            "format": "nist-p224-tian-signed-divisor-orbits-v1",
+            "curve": "P-224",
+            "standing": "producer-unverified",
+            "bridge_sha256": sha256(args.bridge),
+            "system_sha256": qualified["source_fixture"]["system_sha256"],
+            "signed_root_sha256": hashlib.sha256(encoded_result.encode()).hexdigest(),
+            "basis_sha256": sha256(args.basis),
+            "extraction_transcript_sha256": sha256(args.transcript),
+            "root_count": 12,
+            "selected_root_index": 1,
+            "selected_divisor_sha256": divisor_digests[0],
+            "root_sha256": root_digests,
+            "all_roots_sha256": lift.json_digest(encoded_roots),
+            "divisor_orbits": [
+                {
+                    "divisor_sha256": digest,
+                    "ordered_root_count": count,
+                    "ordered_root_indices": ordered_root_indices[digest],
+                    "representative_root_index": ordered_root_indices[digest][0],
+                    "representative_divisor": descended_divisors[digest],
+                }
+                for digest, count in sorted(orbit_counts.items())
+            ],
+            "scope": (
+                "one descended divisor representative and the ordered-root indices for each "
+                "six-permutation orbit; destination-group inverse verification remains separate"
+            ),
+        }
+        args.orbit_out.write_text(
+            json.dumps(orbit_result, indent=2, sort_keys=True) + "\n"
+        )
     print(json.dumps(result, indent=2, sort_keys=True))
 
 
