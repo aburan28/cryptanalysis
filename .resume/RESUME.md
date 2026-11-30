@@ -40,8 +40,8 @@ ECDLP speedup claim is in scope for this run. [pcc:unverified]
 ## State
 
 - Repository: `/workspace/workspace-root/repos/cryptanalysis`
-- Branch: `codex/nist-p224-signed-orientation-20261130`
-- Active implementation PR: #2208 (draft)
+- Branch: `codex/nist-p224-signed-orientation-result-20261130`
+- Tracking PR #2208 auto-merged before source; implementation successor PR pending.
 - Merged implementation PR: #2206 at merge commit `92665a8bc`; workspace
   PR #240 also merged and pins that exact commit without moving `crypto`.
   [pcc:unverified]
