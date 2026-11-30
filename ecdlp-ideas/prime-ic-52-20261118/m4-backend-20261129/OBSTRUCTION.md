@@ -104,3 +104,52 @@ validate the counting law, not in hope of a win.
 * No `pcc` claim and no pull request: `conductor check` returns
   `401 unauthenticated` and `gh` is unavailable in this session. Every number
   cited here is an unverified producer assertion.
+
+## Addendum: the bound is a theorem for probe-based methods, not a fit
+
+Let a method find `R = P_{i1}+...+P_{it}` by the inner step: form a partial sum
+`P` (a base points, any split), then test whether `R - P` lies in a stored set
+`M`. Two facts fix the cost.
+
+1. Coverage. The t-tuples that must be reachable number `b^t/t!`; one stored
+   element of `M` can close at most one partial sum per test, so the tests per
+   relation are at least `(b^t/t!)/|M|`.
+2. Per-test cost. Each test evaluates the group law, i.e. at least one modular
+   inversion when the partial sum is a point, so a test costs `Omega(1)`
+   amortised (batch inversion makes it `Theta(1)`, measured: 64.0 and 128.0
+   candidates/attempt exactly at `b=64`, which is `b` and `C(b,2)`).
+
+Hence, for *any* probe-based method with `|M| = b^a`:
+
+```
+cost per relation >= b^t / (t! b^a) = p (b^t / (t! p b^a))
+cost for b relations >= b^(t-a+1)/t! * p/b^t ... -> c p / b^(a-1)
+memory >= b^a
+```
+
+which is exactly the measured law, with the MITM attaining it. So no
+probe-based method can beat the rows in the table above, and
+`time * memory > p` follows for the whole class. The measurements confirm the
+class boundary; they did not discover it.
+
+## What an escape must look like, precisely
+
+A sieve is a step that decides the condition "`R - P` is in `M`" for a *range*
+of `P` with less than one group operation per element. NFS does this because
+smoothness of an integer is tested by accumulated logarithms in a bucket array,
+and the sieve region is indexed by the integers themselves.
+
+Over `F_p` the condition is defined by the group law, and `x(P+Q)` is a rational
+function of `x(P), x(Q), y(P), y(Q)` containing a field division. There is no
+additive structure in `x` to accumulate over, so no bucket array exists, and
+batch inversion only removes the *constant* of the division, not the
+per-candidate dependence. This is the concrete reason the class boundary is
+where it is.
+
+The one known structural workaround is to move to a curve where the relevant
+coordinate map is polynomial (a covering curve of genus `g`, where the
+Jacobian supplies `p^g` a sieve can index). That route's cost floor is
+`p^{2-2/g}`, and `F_p` has no proper subfield, so `q >= p` and the floor is at
+least `p` for any admissible `g`. Accepting criterion for unblocking stays as
+stated above: a *measured* `cand/rel` below `c p/b^a` at two `b` and two `p`
+with a flat constant, plus memory `o(b^a)`.
