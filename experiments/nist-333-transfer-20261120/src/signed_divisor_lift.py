@@ -95,17 +95,18 @@ class MPoly:
         value = self.field.e(value)
         return MPoly(self.field, {e: value * c for e, c in self.terms.items()})
 
-    def evaluate(self, values):
+    def evaluate(self, values, evaluation_field=None):
+        evaluation_field = evaluation_field or self.field
         powers = []
         for value in values:
-            row = [self.field.one]
+            row = [evaluation_field.one]
             maximum = max((e[len(powers)] for e in self.terms), default=0)
             for _ in range(maximum):
                 row.append(row[-1] * value)
             powers.append(row)
-        result = self.field.zero
+        result = evaluation_field.zero
         for exponent, coefficient in self.terms.items():
-            value = coefficient
+            value = evaluation_field.e(coefficient)
             for index, power in enumerate(exponent):
                 value *= powers[index][power]
             result += value
@@ -119,6 +120,8 @@ class MPoly:
 
 
 def decode(value, field):
+    if isinstance(value, list) and hasattr(field, "modulus") and hasattr(field, "base"):
+        return field.e([decode(coefficient, field.base) for coefficient in value])
     if isinstance(value, dict):
         base = field.base
         a = base.e([int(x, 16) for x in value["a"]])
@@ -203,26 +206,88 @@ def json_digest(value):
 def field_metadata(field):
     base = getattr(field, "base", None)
     radicand = getattr(field, "r", None)
-    if base is None or radicand is None or getattr(base, "degree", None) != 3:
-        raise TypeError("signed-lift field must be a quadratic extension of a cubic prime field")
-    return {
-        "format": "fp3-quadratic-tower-v1",
-        "prime": hex(base.p),
-        "cubic_modulus_low_to_high": [hex(value) for value in base.modulus],
-        "quadratic_relation": "u^2=radicand",
-        "quadratic_radicand_fp3": radicand.as_json(),
-        "element_encoding": {"a": "fp3-low-to-high", "b": "u-times-fp3-low-to-high"},
-    }
+    if base is not None and radicand is not None and getattr(base, "degree", None) == 3:
+        return {
+            "format": "fp3-quadratic-tower-v1",
+            "prime": hex(base.p),
+            "cubic_modulus_low_to_high": [hex(value) for value in base.modulus],
+            "quadratic_relation": "u^2=radicand",
+            "quadratic_radicand_fp3": radicand.as_json(),
+            "element_encoding": {"a": "fp3-low-to-high", "b": "u-times-fp3-low-to-high"},
+        }
+    if base is not None and hasattr(field, "modulus") and hasattr(base, "r"):
+        return {
+            "format": "fp-quadratic-cubic-tower-v1",
+            "prime": hex(base.base.p),
+            "quadratic_relation": "u^2=radicand",
+            "quadratic_radicand_fp": base.r.as_json(),
+            "cubic_modulus_low_to_high": bridge.encode(field.modulus),
+            "element_encoding": "three low-to-high quadratic coefficients, each encoded as {a,b}",
+        }
+    raise TypeError("unsupported signed-lift degree-six field tower")
 
 
-def require_exact_root(equations, values):
+def require_exact_root(equations, values, evaluation_field=None):
     if len(values) != MPoly.variables:
         raise ValueError(f"root has {len(values)} values, expected {MPoly.variables}")
-    residuals = [polynomial.evaluate(values) for polynomial in equations]
+    residuals = [
+        polynomial.evaluate(values, evaluation_field) for polynomial in equations
+    ]
     if any(residuals):
         first = next(index for index, value in enumerate(residuals) if value)
         raise ValueError(f"root fails equation {first}")
     return residuals
+
+
+def decode_quadratic_root(root, base_field):
+    """Decode a signed-root tuple over a declared quadratic extension."""
+    metadata = root.get("root_field")
+    if not isinstance(metadata, dict) or metadata.get("format") != "quadratic-over-p224-fp6-v1":
+        raise ValueError("unsupported signed-root field")
+    modulus = metadata.get("modulus_low_to_high")
+    if not isinstance(modulus, list) or len(modulus) != 3:
+        raise ValueError("signed-root field omits its quadratic modulus")
+    q0, q1, q2 = (decode(value, base_field) for value in modulus)
+    if q2 != base_field.one:
+        raise ValueError("signed-root quadratic modulus is not monic")
+    radicand = q1 * q1 / 4 - q0
+    if decode(metadata.get("depressed_radicand"), base_field) != radicand:
+        raise ValueError("signed-root quadratic field relation mismatch")
+    extension = bridge.ft.nist.QuadContext(base_field, radicand)
+    values = []
+    for value in root.get("values", []):
+        if not isinstance(value, dict) or set(value) != {"a", "b"}:
+            raise ValueError("invalid quadratic signed-root value")
+        values.append(
+            extension.e(
+                decode(value["a"], base_field),
+                decode(value["b"], base_field),
+            )
+        )
+    return extension, values
+
+
+def lift_target_field(target, extension):
+    """Base-change the plane-quartic target to a quadratic extension."""
+    return bridge.TargetWeil(
+        extension,
+        {monomial: extension.e(value) for monomial, value in target.quartic.items()},
+        {
+            label: tuple(extension.e(value) for value in line)
+            for label, line in target.lines.items()
+        },
+        target.delta,
+        (
+            tuple(extension.e(value) for value in target.infinity1),
+            tuple(extension.e(value) for value in target.infinity2),
+        ),
+    )
+
+
+def descend_quadratic_value(value):
+    if value.b:
+        raise ValueError("quadratic signed divisor does not descend to the coefficient field")
+    return value.a
 
 
 def source_kummer(engine, quotient, theta_null):
@@ -233,23 +298,86 @@ def source_kummer(engine, quotient, theta_null):
     ]
 
 
+def replay_bridge_row(row, points, target, even, r2, labels, functions):
+    if set(row) != {"support_indices", "row_sha256"}:
+        raise ValueError("compact bridge row has an unexpected schema")
+    triple = tuple(row["support_indices"])
+    if len(triple) != 3 or len(set(triple)) != 3 or any(
+        not isinstance(index, int) or index < 0 or index >= len(points)
+        for index in triple
+    ):
+        raise ValueError("compact bridge row has invalid support indices")
+    chosen = [points[index] for index in triple]
+    divisor = bridge.divisor_from_points(chosen, target)
+    kummer = even.coordinates(even.values(divisor))
+    good = bridge.good_values(chosen, r2, labels, functions, target.field)
+    verbose = {
+        "support_indices": list(triple),
+        "points": bridge.encode(chosen),
+        "divisor": bridge.encode_divisor(divisor),
+        "kummer": bridge.encode(kummer),
+        "good": bridge.encode(good),
+    }
+    if bridge.json_digest(verbose) != row["row_sha256"]:
+        raise ValueError("compact bridge row digest mismatch")
+    return chosen, good
+
+
 def build_certificate(bridge_path, include_context=False):
     bridge_json = json.loads(bridge_path.read_text())
-    if bridge_json.get("format") != "nist-p256-destination-weil-bridge-v1" or bridge_json.get("fit_rank") != 8:
+    curve = bridge_json.get("curve")
+    expected_format = {
+        "P-224": "nist-p224-destination-weil-bridge-v1",
+        "P-256": "nist-p256-destination-weil-bridge-v1",
+    }.get(curve)
+    if (
+        bridge_json.get("format") != expected_format
+        or bridge_json.get("fit_rank") != 8
+        or bridge_json.get("row_encoding")
+        != "support-indices-plus-canonical-row-sha256-v1"
+    ):
         raise ValueError("unqualified destination bridge")
     reference = bridge_json.get("canonical_origin_divisor")
     if not reference:
         raise ValueError("bridge omits the canonical reference divisor")
-    setup, target, labels, functions, r2, hashes = bridge.load_p256()
+    if curve == "P-224":
+        setup, target, labels, functions, r2, hashes = bridge.load_p224()
+    else:
+        setup, target, labels, functions, r2, hashes = bridge.load_p256()
     system = LiftSystem(target, labels, functions, r2)
+    engine = bridge.ft.P224ThetaEngine(setup)
+    quotient = engine.quotient_theta_data()
+    theta = bridge.normalized_theta_constants(engine, quotient)
+    even = bridge.EvenKummer(target, theta)
+    row_point_source = bridge_json.get(
+        "row_point_source", "bitangent-contact-points-v1"
+    )
+    if row_point_source == "generic-quartic-points-v1" and curve == "P-224":
+        points, generic_sha256 = bridge.load_p224_generic_points(target, hashes)
+        hashes = dict(hashes)
+        hashes["p224_generic_quartic_points.json"] = generic_sha256
+    elif row_point_source == "bitangent-contact-points-v1":
+        points = bridge.contact_point_pool(target)
+    else:
+        raise ValueError("unsupported compact bridge point source")
+    if bridge_json.get("input_sha256") != hashes:
+        raise ValueError("compact bridge input hashes do not match retained inputs")
+    expected_pool = bridge_json.get(
+        "fit_point_pool", bridge_json.get("contact_point_pool")
+    )
+    if len(points) != expected_pool:
+        raise ValueError("compact bridge fit-point pool mismatch")
+    for row in bridge_json["training"]:
+        replay_bridge_row(row, points, target, even, r2, labels, functions)
     checks, rejections = 0, 0
     for row in bridge_json["heldout"]:
-        points = [tuple(decode_vector(point, target.field)) for point in row["points"]]
-        values = [coordinate for point in points for coordinate in point[:2]] + [target.field.zero]
+        chosen, image = replay_bridge_row(
+            row, points, target, even, r2, labels, functions
+        )
+        values = [coordinate for point in chosen for coordinate in point[:2]] + [target.field.zero]
         omega = system.omega.evaluate(values)
         if not omega:
             raise AssertionError("held-out triple is collinear")
-        image = decode_vector(row["good"], target.field)
         for polynomial, expected in zip(system.h, image):
             if polynomial.evaluate(values) != expected * omega * omega:
                 raise AssertionError("expanded good-function value")
@@ -277,14 +405,13 @@ def build_certificate(bridge_path, include_context=False):
         raise AssertionError("symbolic collinear saturation coefficient")
     theta_null = decode_vector(bridge_json["theta_null"], target.field)
     matrix = [decode_vector(row, target.field) for row in bridge_json["good_from_kummer"]]
-    engine = bridge.ft.P224ThetaEngine(setup)
-    quotient = engine.quotient_theta_data()
     kummer = source_kummer(engine, quotient, theta_null)
     source_image = bridge.apply_bridge(matrix, kummer, target.field)
     source_pivot, source_normalized, source_equations = system.equations(source_image)
     shared = system.h + [system.omega] + system.curves
     result = {
-        "format": "nist-p256-tian-signed-lift-system-v1",
+        "format": f"nist-{curve.lower().replace('-', '')}-tian-signed-lift-system-v1",
+        "curve": curve,
         "standing": "producer-unverified",
         "bridge_sha256": hashlib.sha256(bridge_path.read_bytes()).hexdigest(),
         "input_sha256": hashes,
@@ -308,7 +435,7 @@ def build_certificate(bridge_path, include_context=False):
             "roots_computed": False,
             "signed_divisor_constructed": False,
         },
-        "scope": "qualified eleven-polynomial system and known signed destination roots; source-image root remains open",
+        "scope": "qualified eleven-polynomial system and known destination roots; source-image signed root remains open",
     }
     if not include_context:
         return result, source_equations
@@ -331,9 +458,15 @@ def build_certificate(bridge_path, include_context=False):
 
 def verify_source_root(bridge_path, root_path):
     root = json.loads(root_path.read_text())
-    if root.get("format") != "nist-p256-tian-signed-root-v1":
-        raise ValueError("unsupported signed-root format")
     result, equations, context = build_certificate(bridge_path, include_context=True)
+    curve = result["curve"]
+    curve_slug = curve.lower().replace("-", "")
+    root_format = root.get("format")
+    if root_format not in {
+        f"nist-{curve_slug}-tian-signed-root-v1",
+        f"nist-{curve_slug}-tian-signed-root-v2",
+    }:
+        raise ValueError("unsupported signed-root format")
     bridge_sha256 = hashlib.sha256(bridge_path.read_bytes()).hexdigest()
     if root.get("bridge_sha256") != bridge_sha256:
         raise ValueError("signed root is not bound to this bridge")
@@ -348,37 +481,66 @@ def verify_source_root(bridge_path, root_path):
         raise ValueError("signed root must declare D-minus-canonical-origin orientation")
 
     target = context["target"]
-    values = decode_vector(root.get("values", []), target.field)
-    require_exact_root(equations, values)
-    points = [(values[2 * index], values[2 * index + 1], target.field.one) for index in range(3)]
+    if root_format.endswith("-v2"):
+        if curve != "P-224":
+            raise ValueError("quadratic signed-root format is currently P-224 only")
+        evaluation_field, values = decode_quadratic_root(root, target.field)
+        evaluation_target = lift_target_field(target, evaluation_field)
+    else:
+        evaluation_field, evaluation_target = target.field, target
+        values = decode_vector(root.get("values", []), target.field)
+    require_exact_root(equations, values, evaluation_field)
+    points = [
+        (
+            values[2 * index],
+            values[2 * index + 1],
+            evaluation_field.one,
+        )
+        for index in range(3)
+    ]
     if len({point[0] for point in points}) != 3:
         raise ValueError("signed root has colliding x support")
-    if not context["system"].omega.evaluate(values):
+    if not context["system"].omega.evaluate(values, evaluation_field):
         raise ValueError("signed root is collinear")
-    divisor = bridge.divisor_from_points(points, target)
+    evaluation_divisor = bridge.divisor_from_points(points, evaluation_target)
+    if evaluation_field is target.field:
+        divisor = evaluation_divisor
+    else:
+        divisor = bridge.Divisor(
+            tuple(descend_quadratic_value(value) for value in evaluation_divisor.u),
+            tuple(descend_quadratic_value(value) for value in evaluation_divisor.v),
+        )
+        target.check(divisor, 3)
 
-    theta = [
-        context["quotient"]["factors"][context["engine"].char_from_index(code)]
-        for code in range(64)
-    ]
+    theta = bridge.normalized_theta_constants(
+        context["engine"], context["quotient"]
+    )
     even = bridge.EvenKummer(target, theta)
     destination_kummer = even.coordinates(even.values(divisor))
     if not bridge.projective_equal(destination_kummer, context["source_kummer"]):
         raise ValueError("signed root does not re-encode to the source Kummer image")
-    good = bridge.good_values(
+    good_in_evaluation_field = bridge.good_values(
         points,
-        context["r2"],
+        evaluation_field.e(context["r2"]),
         context["labels"],
-        context["functions"],
-        target.field,
+        [
+            [evaluation_field.e(coefficient) for coefficient in row]
+            for row in context["functions"]
+        ],
+        evaluation_field,
+    )
+    good = (
+        good_in_evaluation_field
+        if evaluation_field is target.field
+        else [descend_quadratic_value(value) for value in good_in_evaluation_field]
     )
     if not bridge.projective_equal(good, context["source_image"]):
         raise ValueError("signed root does not reproduce the bridged good-function image")
 
     changed = list(values)
-    changed[6] += target.field.one
+    changed[6] += evaluation_field.one
     try:
-        require_exact_root(equations, changed)
+        require_exact_root(equations, changed, evaluation_field)
     except ValueError:
         mutation_rejected = True
     else:
@@ -387,7 +549,8 @@ def verify_source_root(bridge_path, root_path):
         raise AssertionError("changed saturation variable was accepted")
 
     return {
-        "format": "nist-p256-tian-signed-root-verification-v1",
+        "format": f"nist-{curve_slug}-tian-signed-root-verification-v1",
+        "curve": curve,
         "standing": "producer-unverified",
         "bridge_sha256": bridge_sha256,
         "root_sha256": hashlib.sha256(root_path.read_bytes()).hexdigest(),
@@ -396,6 +559,8 @@ def verify_source_root(bridge_path, root_path):
         "orientation": root["orientation"],
         "equation_checks": len(equations),
         "curve_incidence_checks": 3,
+        "root_field_degree": 12 if evaluation_field is not target.field else 6,
+        "divisor_descended_to_coefficient_field": True,
         "distinct_support": True,
         "noncollinear_saturation": True,
         "good_image_reencoded": True,
@@ -434,13 +599,15 @@ def main():
     else:
         print(encoded, end="")
     if args.emit_source_system:
+        curve_slug = result["curve"].lower().replace("-", "")
         payload = {
-            "format": "nist-p256-tian-eleven-polynomial-system-v1",
+            "format": f"nist-{curve_slug}-tian-eleven-polynomial-system-v1",
+            "curve": result["curve"],
             "variables": result["variables"],
             "equations": [polynomial.encoded_terms() for polynomial in equations],
             "sha256": result["source_fixture"]["system_sha256"],
             "bridge_sha256": result["bridge_sha256"],
-            "root_format": "nist-p256-tian-signed-root-v1",
+            "root_format": f"nist-{curve_slug}-tian-signed-root-v1",
             "field": result["field"],
             "reference_divisor_sha256": result["source_fixture"]["reference_divisor_sha256"],
             "orientation": result["source_fixture"]["orientation"],

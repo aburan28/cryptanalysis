@@ -8,7 +8,7 @@ ROOT = Path(__file__).parents[1]
 
 
 class P224QuarticDescentHandoffTests(unittest.TestCase):
-    def test_matrices_retained_and_missing_marking_fails_closed(self):
+    def test_matrices_and_retained_marking_are_exported(self):
         subprocess.run(
             [sys.executable, str(ROOT / "src" / "export_quartic_descent.py")],
             check=True,
@@ -20,11 +20,15 @@ class P224QuarticDescentHandoffTests(unittest.TestCase):
             "FROBENIUS_ISOMORPHISM_M_ENTRIES",
             "HILBERT_90_B_ENTRIES",
             "HILBERT_90_A_ENTRIES",
-            "MARKING_INPUT_UNAVAILABLE",
-            "DESCENDED_ARONHOLD_LINES_UNAVAILABLE",
+            "aronholdLines :=",
+            "assert #aronholdLines eq 7",
+            "descendedAronholdLines :=",
+            "DESCENDED_ARONHOLD_LINES",
+            "ARONHOLD_COORDINATE_ROUND_TRIP",
         ):
             self.assertIn(marker, handoff)
-        self.assertNotIn("descendedAronholdLines :=", handoff)
+        self.assertNotIn("MARKING_INPUT_UNAVAILABLE", handoff)
+        self.assertNotIn("DESCENDED_ARONHOLD_LINES_UNAVAILABLE", handoff)
 
 
 if __name__ == "__main__":

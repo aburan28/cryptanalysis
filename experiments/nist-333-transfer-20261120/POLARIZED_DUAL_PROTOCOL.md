@@ -80,3 +80,12 @@ backend qualification only. It cannot be registered as the `pi`/`pi^dagger`
 backend until the signed global correspondence and its transpose are supplied
 and hash-bound. Sage is absent in the present environment, so the handoff is
 implemented but unexecuted. [pcc:unverified]
+
+`src/p224_jacobian_km.py` is a separate local implementation of the same
+large-model product/division/flip algorithms, specialized to the accepted
+plane quartic. Its retained generic fixture executes identity, inverse,
+negation/sign distinction, and doubling-rank checks using a degree-eight conic
+base divisor. This qualifies one destination arithmetic fixture, not the
+global `pi`/`pi^dagger` interface: no source-side sign convention, exceptional
+charts, transpose correspondence, or multiplier-three composition is supplied.
+[pcc:unverified]

@@ -2,10 +2,11 @@
 """Finite-field theta-null reconstruction for the P-224 (3,3,3) quotient.
 
 This implements the normal-Weil-set and theta-null stages of Tian's
-construction directly over the compositum F_(p^6).  It deliberately treats
-the six square roots used to normalize the quotient 2-Weil set as formal
-symbols: every Weber product needed for the quartic has even exponent in each
-symbol, so only their squares are evaluated in the finite field.
+construction directly over the compositum F_(p^6).  Quartic reconstruction
+can treat the six square roots used to normalize the quotient 2-Weil set as
+formal symbols because every required Weber product has even exponent in each
+symbol.  Point evaluation resolves one deterministic coherent set of roots so
+that the source and destination use the same normal Weil basis.
 """
 
 from __future__ import annotations
@@ -218,6 +219,20 @@ def field_sqrt(value, field):
     if x * x != value:
         raise ArithmeticError("invalid square root")
     return x
+
+
+def quotient_normalization_roots(quotient_data, field):
+    """Resolve the six formal normal-Weil square roots coherently."""
+    return tuple(field_sqrt(value, field) for value in quotient_data["u"])
+
+
+def quotient_normalization_factor(characteristic, roots, field):
+    """Return the root monomial attached to a level-2 characteristic."""
+    value = field.one
+    for bit, root in zip(characteristic, roots):
+        if bit:
+            value *= root
+    return value
 
 
 P224_GX = int("B70E0CBD6BB4BF7F321390B94A03C1D356C21122343280D6115C1D21", 16)
@@ -786,6 +801,7 @@ class P224ThetaEngine:
         theta_argument = self.theta(argument)
         if not theta_argument:
             raise ZeroDivisionError("argument lies on the descended theta divisor")
+        roots = quotient_normalization_roots(quotient_data, self.field)
         values = []
         for index in range(64):
             characteristic = self.char_from_index(index)
@@ -794,6 +810,7 @@ class P224ThetaEngine:
             )
             value = (
                 quotient_data["scalar"][characteristic]
+                * quotient_normalization_factor(characteristic, roots, self.field)
                 * self.g_value(characteristic, argument) ** 3
                 * self.theta(translated) ** 2
                 / theta_argument**2

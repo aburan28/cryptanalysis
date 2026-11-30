@@ -64,6 +64,33 @@ class FiniteFieldThetaTests(unittest.TestCase):
         )
         self.assertEqual(image, engine.quotient_kummer_image(translated, quotient))
 
+    def test_p224_quotient_weil_values_include_coherent_root_factors(self):
+        engine = theta.P224ThetaEngine()
+        quotient = engine.quotient_theta_data()
+        roots = theta.quotient_normalization_roots(quotient, engine.field)
+        values = engine.quotient_weil_values(engine.generic, quotient)
+        theta_argument = engine.theta(engine.generic)
+        for index in (1, 3, 7, 37):
+            characteristic = engine.char_from_index(index)
+            translated = theta.add_product(
+                engine.generic,
+                engine.two_torsion_product(characteristic),
+                engine.a,
+            )
+            unrooted = (
+                quotient["scalar"][characteristic]
+                * engine.g_value(characteristic, engine.generic) ** 3
+                * engine.theta(translated) ** 2
+                / theta_argument**2
+            )
+            self.assertEqual(
+                values[index],
+                unrooted
+                * theta.quotient_normalization_factor(
+                    characteristic, roots, engine.field
+                ),
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

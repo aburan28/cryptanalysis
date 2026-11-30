@@ -1,22 +1,22 @@
 {
-  "elapsed_seconds": 181.95455884933472,
+  "elapsed_seconds": 869.0946156978607,
   "format": "nist-p224-point-map-status-v1",
   "implemented_map": {
-    "base_image_sha256": "b2920c811eb77e9e5a1eb5acc355ebaae894e35ce067e42f1e58c414b5365705",
+    "base_image_sha256": "c10f3c1160ac070186bdbf804d0833c75101f637d084c8ba21a95f50ab3d3007",
     "codomain": "level-2 projective Kummer coordinates of E^3/Lambda",
     "coordinate_count": 64,
     "domain": "E^3 over the exact degree-six working field",
     "exact_sign_pair_collision": true,
     "executable_entry_point": "P224ThetaEngine.quotient_kummer_image",
     "formula": "scalar_i*g_i(P)^3*Theta(P+D_i)^2/Theta(P)^2",
-    "negative_image_sha256": "b2920c811eb77e9e5a1eb5acc355ebaae894e35ce067e42f1e58c414b5365705",
+    "negative_image_sha256": "c10f3c1160ac070186bdbf804d0833c75101f637d084c8ba21a95f50ab3d3007",
     "sign_information": "lost: K(Q)=K(-Q), verified exactly on the test point"
   },
   "kernel_fiber_checks": {
     "generator_checks": [
       {
         "exact_projective_equality": true,
-        "image_sha256": "b2920c811eb77e9e5a1eb5acc355ebaae894e35ce067e42f1e58c414b5365705",
+        "image_sha256": "c10f3c1160ac070186bdbf804d0833c75101f637d084c8ba21a95f50ab3d3007",
         "kernel_coefficients": [
           1,
           0,
@@ -25,7 +25,7 @@
       },
       {
         "exact_projective_equality": true,
-        "image_sha256": "b2920c811eb77e9e5a1eb5acc355ebaae894e35ce067e42f1e58c414b5365705",
+        "image_sha256": "c10f3c1160ac070186bdbf804d0833c75101f637d084c8ba21a95f50ab3d3007",
         "kernel_coefficients": [
           0,
           1,
@@ -34,7 +34,7 @@
       },
       {
         "exact_projective_equality": true,
-        "image_sha256": "b2920c811eb77e9e5a1eb5acc355ebaae894e35ce067e42f1e58c414b5365705",
+        "image_sha256": "c10f3c1160ac070186bdbf804d0833c75101f637d084c8ba21a95f50ab3d3007",
         "kernel_coefficients": [
           0,
           0,
@@ -58,21 +58,35 @@
     "theorem_identity": "pi^dagger o pi = [3] on E^3 for a polarized (3,3,3)-isogeny"
   },
   "remaining_obstruction": {
-    "available_software_gap": "no local Magma/Sage/general plane-quartic Jacobian implementation and no public Tian point-map implementation was found",
-    "missing_stage": "recover a signed degree-three divisor on the descended quartic from the Kummer coordinates",
+    "available_software_gap": "local generic plane-quartic arithmetic now exists, but no public Tian global point-map/transpose implementation was found",
+    "missing_stage": "choose a source-side sign and interpolate a global source-to-Jacobian homomorphism with exceptional charts",
     "required_construction": [
-      "construct the codomain Jacobian level-2 Weil functions xi using Riemann-Roch",
-      "interpolate Tian's eight low-degree symmetric zeta functions",
-      "solve the resulting Groebner system for an effective degree-three divisor",
-      "transport through the Hilbert-90 coordinate descent",
+      "verify the two exact Tian divisor orbits are negatives in the destination group",
+      "fix a source-side sign convention compatible with addition",
+      "interpolate and verify the global forward map on generic and exceptional fixtures",
       "implement the polarized dual on the same divisor representation"
     ],
     "why_current_map_is_insufficient": "Kummer coordinates cannot distinguish Q from -Q, so they cannot by themselves support a homomorphism or dual-composition test"
   },
+  "retained_downstream_evidence": {
+    "destination_bridge_fit_rank": 8,
+    "generic_destination_group_law_verified": true,
+    "generic_effective_divisor_verified": true,
+    "input_sha256": {
+      "p224_destination_weil_bridge.json": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
+      "p224_jacobian_km.json": "7ae8c8ce25af2fd15031b96b4cc091fb9efa41d3131eace2a34501092a154928",
+      "p224_marking_descent_verification.json": "36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7",
+      "p224_signed_root_verification.json": "9074f68286af4e7c2a04a3461a548303559cc8c3b4bc64960fb55686e7ebc82e"
+    },
+    "marking_line_count": 28,
+    "signed_orientation_verified": false
+  },
   "status": {
+    "destination_group_law": "executed on one generic retained class",
     "end_to_end_dual_composition": "open",
+    "generic_source_image_effective_divisor": "complete for one fixed source fixture",
     "kernel_test_at_kummer_stage": "complete for a generating set plus a transverse control",
     "source_to_kummer_map": "complete and exact on tested points",
-    "source_to_signed_jacobian_divisor_map": "open"
+    "source_to_signed_jacobian_divisor_map": "global map and sign open"
   }
 }

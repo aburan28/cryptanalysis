@@ -39,6 +39,15 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
 - `artifacts/p256_aronhold_frobenius.json` — all 28 odd-characteristic
   Frobenius orbits and the exact obstruction to a seven-bitangent descent;
 - `artifacts/follow_on_status.json` — aggregate status of requested items 1–6;
+- `artifacts/p224_destination_weil_bridge.json` — rank-eight P-224 generic
+  Kummer-to-good-function bridge with retained training/held-out digests;
+- `artifacts/p224_signed_root.json` and
+  `artifacts/p224_signed_root_verification.json` — exact quadratic-field Tian
+  root extraction and one descended effective divisor replayed through the
+  original eleven equations and destination Kummer encoding;
+- `artifacts/p224_jacobian_km.json` — executed local Khuri–Makdisi receipt for
+  that generic divisor class, including identity, inverse, sign-distinction,
+  doubling-rank, and measured reference-backend timings;
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -59,8 +68,13 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   implementations. The signed-lift tool can independently verify a supplied
   root against all eleven equations and destination Kummer re-encoding; the
   dual tool requires a hash-bound actual-group-law correspondence backend.
-  Their NIST invocations remain unrun until the checkpoint gate succeeds;
-  small-field developer tests do not establish a NIST certificate.
+  The P-224 marking, generic bridge, and one supplied-root invocation have now
+  run; the root remains sign-ambiguous and the global forward/transpose NIST
+  correspondence remains unimplemented. P-256 remains unrun.
+- `src/p224_jacobian_km.py` — local exact large-model arithmetic specialized
+  to the accepted plane quartic. It constructs a degree-eight conic base
+  divisor through the canonical degree-three origin and executes one generic
+  group-law fixture; it does not establish a global map or composition.
 - `src/bitangent_recovery.py` — reusable exact binary-quartic square-equation,
   Sylvester-resultant, finite-field-root, and direct line-verification engine.
   The retained P-256 certificate now consumes this module.
@@ -81,6 +95,8 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   arithmetic handoff. It exercises divisor encoding, addition, negation,
   scalar multiplication, add-flip, and divisor round-trip and emits a receipt
   when Sage is available; no such receipt exists in this environment.
+  The independent local Python backend above supplies a separate executed
+  generic receipt, not a Sage receipt.
 - `handoff/p256_descent_diagnostic.m` — generated P-256 moduli,
   Frobenius-isomorphism, and order-three cocycle diagnostic.
 

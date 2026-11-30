@@ -15,6 +15,13 @@ class P224PointMapStatusArtifactTests(unittest.TestCase):
         checks = result["kernel_fiber_checks"]
         self.assertTrue(checks["three_generators_exactly_collapsed"])
         self.assertTrue(checks["transverse_nonkernel_three_torsion_distinguished"])
+        downstream = result["retained_downstream_evidence"]
+        self.assertEqual(downstream["marking_line_count"], 28)
+        self.assertEqual(downstream["destination_bridge_fit_rank"], 8)
+        self.assertTrue(downstream["generic_effective_divisor_verified"])
+        self.assertTrue(downstream["generic_destination_group_law_verified"])
+        self.assertFalse(downstream["signed_orientation_verified"])
+        self.assertEqual(result["status"]["end_to_end_dual_composition"], "open")
 
 
 if __name__ == "__main__":

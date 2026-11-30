@@ -77,14 +77,35 @@ The previously suspected NIST signal is now explicit and reproducible.
   group-law API and emits a hash-bound receipt, but Sage is unavailable here,
   so this is implemented and unexecuted rather than empirical arithmetic
   evidence. [pcc:unverified]
+- The retained P-224 Aronhold lines have now been matched to all 28 recovered
+  bitangents, transported through the Hilbert-90 coordinate change, and
+  replayed by the marking/descent verifier. The destination level-2 bridge has
+  exact rank eight on eight generic triples and passes sixteen generic held-out
+  triples. [pcc:unverified]
+- Exact quotient-algebra extraction from Tian's corrected eleven-polynomial
+  ideal produced twelve ordered roots in two six-permutation divisor orbits.
+  One selected root is defined over a quadratic extension of `F_(p^6)` but its
+  degree-three effective divisor descends to `F_(p^6)` and exactly replays all
+  eleven equations, the eight good functions, and the destination Kummer
+  image. Its source-side sign remains unverified. [pcc:unverified]
+- A local plane-quartic Khuri–Makdisi large-model backend now executes on that
+  retained divisor. A conic through the canonical origin divisor supplies an
+  explicit degree-eight base divisor and a coprime degree-five residual. The
+  generic class passes nonzero, sign-distinction, left-identity, inverse-sum,
+  and doubling-rank checks. The 1,874.26-second reference run records 205.05 s
+  for negation, 379.83 s for doubling, 414.02 s for inverse addition, and
+  199.55 s for identity addition. These are construction diagnostics, not a
+  DLP or speedup benchmark. [pcc:unverified]
 
-The P-224 plane-quartic and descent stages are complete.  All `729` kernel
+The P-224 plane-quartic, descent, destination marking, generic bridge, and one
+generic effective-divisor lift are now explicit. All `729` kernel
 normal-Weil multiplication identities and all `4,096` quotient normal-Weil
-identities pass exactly. The source-to-Kummer map is now executable. The
-remaining construction gap is recovering a signed effective degree-three
-divisor, transporting it through the descent, and implementing the polarized
-dual on that representation. Kummer coordinates identify `Q` and `-Q`, so
-they cannot support the missing homomorphism and dual-composition tests.
+identities pass exactly. The source-to-Kummer map and one destination group-law
+fixture are executable. The remaining construction gap is choosing and
+interpolating a global source-side sign, covering exceptional fibers, and
+implementing the polarized transpose on the same representation. Kummer
+coordinates identify `Q` and `-Q`, so the one recovered divisor does not yet
+support homomorphism or dual-composition claims.
 
 For P-256 the exact smooth descended plane quartic now closes the local
 ppav-to-Jacobian construction/descent gate for the selected kernel. The
@@ -113,24 +134,24 @@ E(F_p)[n] --diagonal--> E^3(F_p)
                          v
                      J_C(F_p), genus(C)=3
                          |
-                         | destination even Weil basis [P-256 CODE READY; RUN GATED]
+                         | destination even Weil basis [P-224 GENERIC BRIDGE VERIFIED]
                          v
-                    Tian 11-polynomial system [ROOT VERIFIER READY; ROOT OPEN]
+                    Tian 11-polynomial system [12 ROOTS; 2 DIVISOR ORBITS]
                          |
                          v
-                    signed J_C divisor [OPEN]
+                    one effective J_C divisor [SIGN/GLOBAL MAP OPEN]
 ```
 
 The first edge is an injective group homomorphism. The second is a candidate
 polarized `(3,3,3)`-isogeny with an explicit rational maximal-isotropic kernel.
-For both curves the final curve and descent are available locally. For P-224
-the Kummer-level point map is also available, but its retained descent artifact
-does not bind all 28 labeled destination bitangents. P-256 retains that marking
-and now has fail-closed implementations of the even-Weil bridge, saturated
-lift-system builder, supplied-root checker, and actual-group-law dual checker.
-The new code has only passed small-field/interface developer tests; the actual
-P-256 certificate was not run because the checkpoint gate failed. The signed
-source-image divisor-class map is not available for either curve.
+For both curves the final curve and descent are available locally. For P-224,
+the Kummer-level point map, all 28 destination labels, generic bridge, one
+effective source-image divisor, and one destination group-law fixture are now
+available. They do not select a source-side sign or define a global
+homomorphism. P-256 has fail-closed implementations of the even-Weil bridge,
+saturated lift-system builder, supplied-root checker, and actual-group-law dual
+checker, but its exact bridge/root run remains open. No global signed
+source-image divisor-class map is available for either curve.
 [pcc:unverified]
 
 `handoff/nist_333_kernel_input.m` carries the exact field, point, and kernel
@@ -296,9 +317,9 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 64-coordinate Kummer map, all 28 exact unlabelled bitangents, signed-root verifier, and hash-bound marking/descent receipt verifier exist; the frozen artifact lacks theta labels/discriminator/receipt, and source-image recovery/Groebner/interpolation remain open |
-| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate complete; actual-group-law verifier ready, NIST correspondence backend open |
-| 3 | Jacobian representation | rational `P1`, `P2`, canonical divisor, `[D3-3P1]`, and exact Sage `km_large` handoff complete; Sage receipt, map evaluation, and retraction open |
+| 1 | P-224 source map | 64-coordinate Kummer map, all 28 labeled bitangents, rank-eight generic bridge, twelve exact Tian roots, and one Kummer-verified effective divisor exist; source sign, global interpolation, and exceptional fibers remain open |
+| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate and one generic destination group-law fixture complete; global forward/transpose backend open |
+| 3 | Jacobian representation | explicit conic base divisor, divisor encoding, and local exact KM identity/inverse/negation/doubling fixture execute; second-orbit inverse check, general map evaluation, and retraction open |
 | 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |
 | 5 | Complexity-changing search | bounded primary-source screen found no qualifying mechanism; same-field soft-`O(p)` is rejected, and only a smaller field or complete exponent below `1/2` is admitted |
 | 6 | P-224 Frobenius | expected `E^3` polynomial and independent-count verifier complete; direct counts at degrees one, two, and three remain open |
@@ -513,11 +534,11 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | Finite-field normal-Weil identities | Verified complete | 729 kernel and 4,096 quotient identities; zero failures |
 | 64 theta-null vanishing pattern | Implemented and internally verified | exact 28 odd zeros / 36 even nonzeros for P-224 and Tian control |
 | P-224 plane quartic quotient/descent | Verified construction | Tian source control passes; nonsingular 15-term `F_p` quartic with Frobenius/Hilbert-90 and moduli certificates |
-| P-224 complete unlabelled bitangent set | Implemented and producer-checked | 28 distinct lines over `F_(p^3)`; 27 affine plus one infinity-chart line; every restriction check passes and the set is Frobenius closed; theta labels remain open [pcc:unverified] |
+| P-224 complete labeled bitangent set | Implemented and producer-checked | 28 distinct lines over `F_(p^3)`; every restriction check passes, the set is Frobenius closed, and all theta labels/descent coordinates replay [pcc:unverified] |
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
-| P-224 practical Jacobian arithmetic | Handoff implemented, unexecuted | exact Sage `km_large` program with `7P1`; no Sage receipt in this environment |
+| P-224 practical Jacobian arithmetic | One generic fixture executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, and doubling rank in 1,874.26 s; no global map or retraction |
 | P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
-| Explicit point map | Partial | exact 64-coordinate Kummer map and kernel/control checks pass; signed divisor recovery remains open |
+| Explicit point map | Partial | exact Kummer map, generic destination bridge, and one effective source-image divisor pass; source sign/global interpolation/exceptional fibers remain open |
 | Polarized-dual composition | Partial | exact theorem-level `[3]`/`[9]` recovery; executable signed composition open |
 | P-224 expected L-polynomial | Exact expected polynomial | independent point-count certification remains open |
 | Independent Frobenius verifier | Implemented and developer-tested | accepts hash-bound direct counts at degrees 1, 2, 3; no P-224 count receipt |
@@ -533,6 +554,8 @@ python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json
 SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json
 python src/finite_field_theta.py --curve P-256 --out artifacts/p256_finite_field_theta.json
 python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequisites.json
+SYMPY_GROUND_TYPES=python python src/signed_divisor_lift.py --bridge artifacts/p224_destination_weil_bridge.json --verify-source-root artifacts/p224_signed_root.json --out artifacts/p224_signed_root_verification.json
+SYMPY_GROUND_TYPES=python python src/p224_jacobian_km.py --progress --out artifacts/p224_jacobian_km.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p256_aronhold_frobenius.py --out artifacts/p256_aronhold_frobenius.json

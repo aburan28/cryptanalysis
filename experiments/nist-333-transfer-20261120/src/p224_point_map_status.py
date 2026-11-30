@@ -62,6 +62,18 @@ def build_certificate():
     outside_image = engine.quotient_kummer_image(outside_argument, quotient)
     outside_distinguished = outside_image != base
     n = theta.nist.CURVES["P-224"]["n"]
+    downstream_paths = {
+        name: ROOT / "artifacts" / name
+        for name in (
+            "p224_marking_descent_verification.json",
+            "p224_destination_weil_bridge.json",
+            "p224_signed_root_verification.json",
+            "p224_jacobian_km.json",
+        )
+    }
+    downstream = {
+        name: json.loads(path.read_text()) for name, path in downstream_paths.items()
+    }
     return {
         "format": "nist-p224-point-map-status-v1",
         "implemented_map": {
@@ -95,20 +107,40 @@ def build_certificate():
             "executable_signed_dual_composition_complete": False,
         },
         "remaining_obstruction": {
-            "missing_stage": "recover a signed degree-three divisor on the descended quartic from the Kummer coordinates",
+            "missing_stage": "choose a source-side sign and interpolate a global source-to-Jacobian homomorphism with exceptional charts",
             "required_construction": [
-                "construct the codomain Jacobian level-2 Weil functions xi using Riemann-Roch",
-                "interpolate Tian's eight low-degree symmetric zeta functions",
-                "solve the resulting Groebner system for an effective degree-three divisor",
-                "transport through the Hilbert-90 coordinate descent",
+                "verify the two exact Tian divisor orbits are negatives in the destination group",
+                "fix a source-side sign convention compatible with addition",
+                "interpolate and verify the global forward map on generic and exceptional fixtures",
                 "implement the polarized dual on the same divisor representation",
             ],
             "why_current_map_is_insufficient": "Kummer coordinates cannot distinguish Q from -Q, so they cannot by themselves support a homomorphism or dual-composition test",
-            "available_software_gap": "no local Magma/Sage/general plane-quartic Jacobian implementation and no public Tian point-map implementation was found",
+            "available_software_gap": "local generic plane-quartic arithmetic now exists, but no public Tian global point-map/transpose implementation was found",
+        },
+        "retained_downstream_evidence": {
+            "input_sha256": {
+                name: hashlib.sha256(path.read_bytes()).hexdigest()
+                for name, path in downstream_paths.items()
+            },
+            "marking_line_count": downstream[
+                "p224_marking_descent_verification.json"
+            ]["line_count"],
+            "destination_bridge_fit_rank": downstream[
+                "p224_destination_weil_bridge.json"
+            ]["fit_rank"],
+            "generic_effective_divisor_verified": downstream[
+                "p224_signed_root_verification.json"
+            ]["destination_kummer_reencoded"],
+            "generic_destination_group_law_verified": all(
+                downstream["p224_jacobian_km.json"]["group_law_checks"].values()
+            ),
+            "signed_orientation_verified": False,
         },
         "status": {
             "source_to_kummer_map": "complete and exact on tested points",
-            "source_to_signed_jacobian_divisor_map": "open",
+            "generic_source_image_effective_divisor": "complete for one fixed source fixture",
+            "source_to_signed_jacobian_divisor_map": "global map and sign open",
+            "destination_group_law": "executed on one generic retained class",
             "kernel_test_at_kummer_stage": "complete for a generating set plus a transverse control",
             "end_to_end_dual_composition": "open",
         },

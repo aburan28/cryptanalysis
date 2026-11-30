@@ -36,10 +36,11 @@ equals the source image. The two lifts exchanged by negation must not be
 silently identified: the chosen orientation and a negation control are part of
 the certificate.
 
-`src/signed_divisor_lift.py --verify-source-root ROOT.json` accepts only the
-versioned `nist-p256-tian-signed-root-v1` form. It requires `values` in the
-declared seven-variable order, the exact bridge and system SHA-256 digests,
-the SHA-256 digest of the bridge's canonical reference divisor, and
+`src/signed_divisor_lift.py --verify-source-root ROOT.json` accepts the
+versioned coefficient-field `*-signed-root-v1` form and P-224's
+`nist-p224-tian-signed-root-v2` quadratic-extension form. It requires `values`
+in the declared seven-variable order, the exact bridge and system SHA-256
+digests, the SHA-256 digest of the bridge's canonical reference divisor, and
 `orientation: D-minus-canonical-origin`. It recomputes all eleven residuals,
 curve incidence, distinct/noncollinear support, the effective divisor, the
 eight good-function coordinates, and the destination Kummer coordinates. A
@@ -69,6 +70,14 @@ The orientation field binds the intended representative but becomes verified
 only when the destination group-law/dual backend supplies the negation
 control. Thus an equation-solving root advances the construction without
 being promoted to a signed map prematurely.
+
+The retained P-224 quotient algebra has dimension 12. Exact extraction found
+twelve ordered roots over a quadratic extension of `F_(p^6)`, forming two
+six-permutation effective-divisor orbits. One selected divisor descends to
+`F_(p^6)` and passes the original eleven equations, good-function replay, and
+destination Kummer replay. The second orbit has not yet been checked against
+actual Jacobian negation, so the sign condition above remains open.
+[pcc:unverified]
 
 Emitting the eleven polynomials, or validating already-known target triples,
 does not by itself construct a source-to-destination signed map. The accepted

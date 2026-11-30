@@ -102,8 +102,8 @@
     two rational contacts and a canonical divisor. [pcc:unverified]
 22. Tian's 120 symmetric products were constructed symbolically for P-224 and
     P-256. Both diagonal-restriction matrices have rank 112 and exported
-    eight-dimensional kernels. The remaining blocker is the destination
-    level-2 Weil-basis change, not the symmetric-function space.
+    eight-dimensional kernels. This isolated the destination level-2
+    Weil-basis change, which was subsequently constructed for P-224.
 23. The P-256 destination even-Weil bridge and Tian eleven-polynomial builder
     are implemented, but their exact NIST invocation was not launched: the
     required checkpoint push/gate has no configured AWS profile, upload token,
@@ -143,9 +143,36 @@
     omitted NumPy and the workflow's `SYMPY_GROUND_TYPES=python`; after adding
     NumPy 2.3.5 and the declared ground-type setting, all 56 tests passed in
     74.298 seconds.
-    This closes only unlabelled line recovery; theta labels, the seven ordered
-    anchors, the marking receipt, signed divisor lift, and correspondence are
-    still open. [pcc:unverified]
+    This closes only unlabelled line recovery; the later marking/root work is
+    recorded separately below. [pcc:unverified]
+27. Exact syzygetic fingerprints bound the recovered P-224 line set to the
+    retained theta characteristics. Coordinate pullback, all 28 bitangents,
+    Frobenius closure, and Hilbert-90 descent replay pass. A changed coordinate
+    matrix is rejected. [pcc:unverified]
+28. The destination bridge initially produced a unit ideal. Exact replay found
+    that six characteristic-dependent normalization-root monomials were present
+    in the serialized theta constants but missing from `quotient_weil_values`.
+    Sharing the normalization fixed the defect. The corrected generic bridge
+    has rank eight on eight triples and passes sixteen held-out triples; the
+    historical special-contact fit remains a negative control.
+    [pcc:unverified]
+29. The corrected eleven-polynomial P-224 source system has a 17-element
+    non-unit degrevlex Gröbner basis. Direct lexicographic F4 was censored after
+    1,200 observed seconds and about 2.67 GiB RSS. Quotient-algebra extraction
+    instead found dimension 12 and twelve exact roots over the unique quadratic
+    extension of `F_(p^6)`, arranged as two six-permutation effective-divisor
+    orbits. One selected divisor descends to `F_(p^6)` and passes all original
+    equations and Kummer replay. Its source-side sign is not established.
+    [pcc:unverified]
+30. A local exact Khuri–Makdisi large-model backend was implemented from the
+    maintained Sage algorithm. A conic through the canonical origin divisor
+    supplies a degree-eight base divisor; its residual has degree five and is
+    coprime to the origin. The retained generic divisor passes class nonzero,
+    sign-distinction, left-identity, inverse-sum, and doubling-rank checks. The
+    full reference run took 1,874.26 wall seconds. This closes one generic
+    destination-arithmetic fixture only; the second lift orbit, global source
+    formula, exceptional fibers, transpose, and `pi^dagger*pi=[3]` remain open.
+    [pcc:unverified]
 
 ## Reconstruction work that remains
 
@@ -160,13 +187,17 @@ input now present in `artifacts/evidence.json`; current status is shown inline:
    corrected reduced-characteristic signs pass Tian's published control;
 4. direct Frobenius/Hilbert-90 descent back to `F_p` — implemented and
    externally validated for P-224;
-5. image recovery using the eight low-degree symmetric functions;
-6. Gröbner recovery and formal-point interpolation of the homomorphism;
+5. image recovery using the eight low-degree symmetric functions — complete
+   for one generic fixture;
+6. Gröbner recovery — complete for that fixture; formal-point interpolation
+   of the global homomorphism remains open;
 7. exceptional-point, homomorphism, kernel, and polarized-dual verification.
 
 The present artifacts now supply the accepted P-224 finite-field quartic,
-exact normalization audits, and descent certificate.  The active construction
-blocker is the source-to-Jacobian point map and its composition verification.
+exact normalization audits, descent/marking certificates, a generic bridge,
+one exact effective-divisor lift, and one destination group-law fixture. The
+active construction blocker is the global signed source-to-Jacobian map,
+exceptional coverage, and its transpose/composition verification.
 
 Because this specialization starts from `E^3`, the eventual reconstruction must
 also test whether the induced principal polarization is indecomposable; the
