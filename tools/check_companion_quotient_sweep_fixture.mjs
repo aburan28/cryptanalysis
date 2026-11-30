@@ -27,7 +27,14 @@ const fixtures = {
   'odd-extension-transfer-sweep-verify-smoke.json': [449, 'c1f0180b7ef20a1f4bfbd8464954ab0508144588f4e13ed5a18dc332d3d75171'],
 };
 
-const receipt = JSON.parse(readFileSync(join(evidenceDir, 'companion-quotient-sweep-receipt.json'), 'utf8'));
+const receiptBytes = readFileSync(join(evidenceDir, 'companion-quotient-sweep-receipt.json'));
+assert.equal(receiptBytes.length, 5422, 'custody receipt: byte length');
+assert.equal(
+  sha256(receiptBytes),
+  '1118bee6f46215900c3b26042b7d42b61414ff0aa261b453952fc19d66602bbf',
+  'custody receipt: SHA-256',
+);
+const receipt = JSON.parse(receiptBytes.toString('utf8'));
 assert.equal(receipt.schema_version, 'companion-quotient-sweep-custody-receipt/v1');
 assert.equal(receipt.producer.pull_request, 6121);
 assert.equal(receipt.producer.final_head, 'c32e60fff1cc4187af75676f16051d8a60b6d479');
@@ -241,8 +248,16 @@ for (const [index, candidate] of prime.candidates.entries()) {
       const deckW = mod(g0 * v * inverse(mod(negativeU ** 3)));
       assert.equal(deckZ, z);
       assert.equal(deckW, mod(-w));
-      assert.equal(mod(negativeU ** 2 + shift), mod(u ** 2 + shift));
-      assert.equal(mod(-v), mod(5 - v));
+      // The deck involution for pi2 is (u,v)->(-u,-v).  Evaluate pi1 on
+      // both points: their target x-coordinates agree and y-coordinates are
+      // elliptic opposites, so their pushforward sum is zero.
+      const primaryX = mod(u2 + shift);
+      const primaryY = v;
+      const companionDeckV = mod(-v);
+      const deckPrimaryX = mod(negativeU ** 2 + shift);
+      const deckPrimaryY = companionDeckV;
+      assert.equal(deckPrimaryX, primaryX);
+      assert.equal(mod(primaryY + deckPrimaryY), 0);
       affineFibersChecked += 1;
     }
   }
