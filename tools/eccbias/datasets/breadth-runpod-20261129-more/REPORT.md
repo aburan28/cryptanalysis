@@ -208,3 +208,15 @@ All results here are `[pcc:unverified]`. Files are in [boringssl/](boringssl/), 
   Mbed TLS and wolfSSL.
 - **Attribution** (joint, α = 0, one key or signature, top-1): `scalar_v1` 58.5%, `nonce_v1` 65.0%,
   `encoding_v1` 100%.
+
+## libgcrypt 1.7 X25519 (added 2026-11-30)
+
+This is `[pcc:unverified]`. The data are in [gcrypt17-x25519/](gcrypt17-x25519/): distributions and
+provenance only, no keys.
+
+The source is gnupg 2.1.18 / libgcrypt 1.7.6 on Debian 9 (plan `debian9-gpg21-x25519`), with cv25519
+subkeys, 5000 keys × 2 replicates. Each cell took about 48 min, and d·G = Q was checked on every 20th
+key with no failure. Every stored scalar in both replicates is RFC 7748-clamped (clamped fraction
+1.0000; anti-clamped 0.0000). Within the clamp, the free top bits are uniform: the 8 possible `msb5`
+values give a chi-square p of 0.40 and 0.88. libgcrypt therefore already stored the clamped X25519
+scalar in 1.7, as it does in 1.8 through 1.11.
