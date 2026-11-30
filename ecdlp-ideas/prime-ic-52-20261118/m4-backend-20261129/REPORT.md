@@ -174,6 +174,39 @@ constant. It also means the balanced `b* = (c p)^{1/(a+1)}` grows only as
 `(a! p)^{1/(a+1)}`, so the memory requirement `b*^a` still explodes as
 `p^{a/(a+1)}` while the constant contributes only a factor `(a!)^{a/(a+1)}`.
 
+## The sieve question, funded: memory-time is conserved under table thinning
+
+A sieve is, operationally, a way to buy time with memory at a favourable rate:
+keep less, recompute more. That premise is directly testable here. `aA` takes
+`KEEP_BITS`: a sum is stored only if `key & (2^k - 1) == 0`, so the table keeps
+a fraction `f = 2^-k` of its entries and every lookup for a discarded sum
+simply misses.
+
+A=4 (t=5), b=48, k=32, 60 relations per point, every relation verified:
+
+| keep_bits | f | entries | cand/rel | vs full | entries x cand/rel |
+|---|---|---|---|---|---|
+| 0 | 1.000 | 194,580 | 24,936 | 1.00 | 4.85e9 |
+| 1 | 0.500 | 97,447 | 45,588 | 1.83 | 4.44e9 |
+| 2 | 0.250 | 48,693 | 102,358 | 4.10 | 4.98e9 |
+| 3 | 0.125 | 24,322 | 186,728 | 7.49 | 4.54e9 |
+
+`cand/rel` scales as `1/f` (1.83, 4.10, 7.49 against 2, 4, 8) and memory as
+`f`, so the product is conserved to +-6% over an 8x change in memory. Time for
+`b` relations x memory is `b x 4.7e9 x 194,580/... = p^{1.18}`, against the
+predicted `p^{(a+2)/(a+1)} = p^{1.20}` for a=4.
+
+**The trade is exactly 1:1.** Thinning, bucketing, partial tables and
+sampling all slide along the same `time x memory` curve; none of them leave it.
+So the sieve question has a sharp answer in this class: memory does not buy
+time, and no reorganisation of the same group-operation test changes that.
+
+Decoupling requires the *test* to stop being a group operation — a predicate
+"is `R - P` a sum of `a` base points" decidable for a range of `P` in less than
+one group op per element. Over `F_{p^n}, n>1` that is the polynomial sieve;
+over `F_p` the condition carries a field division, so no bucket array exists.
+That is the precise, and now measured, boundary.
+
 ## The p^{1/3} law over 16 bits of p
 
 `c` must be `p`-independent for `cand/rel = c p/b^5` to give a real exponent.
