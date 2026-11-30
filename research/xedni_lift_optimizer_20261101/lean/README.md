@@ -76,3 +76,17 @@ Owner-approved re-pin (session 2026-11-29, PR tracking the RSA leads 2–4 follo
   caveat recorded separately: `problems/lll-reduce-hp-silent-ok.md`.
 - `source_commit` → the `main` commit holding both files at these hashes.
   CI re-runs Lean and the axiom audit on the PR. [pcc:unverified]
+
+## Re-pin 2026-11-30 (lattice.rs only; Lean source, toolchain, xedni_lift.rs and axioms unchanged)
+
+Owner-approved ("all in parallel", 2026-11-30, after an explicit re-pin request list).
+
+- `lattice_sha256` `7a1d81e1…` → `622078bf…`. PR #2148 added an exit postcondition to
+  `lll_reduce` and `lll_reduce_hp`: both now run the exact integer `is_lll_reduced` check and
+  return `Err` instead of `Ok` with an unreduced basis (`problems/lll-reduce-hp-silent-ok.md`).
+  Signatures, algorithms and the 2048-bit default precision are unchanged; the library suite
+  passes (3,628 tests). `direction_span_closed` and `candidate_preserves` quantify over every
+  integral combination of validated directions, so they do not depend on which reduced basis LLL
+  returns; the only behavioural difference for `xedni_lift.rs`'s three `lll_reduce_hp` call
+  sites is that an unreduced result now surfaces as `Err` (they already propagate it with `?`).
+- `source_commit` → the `main` commit holding these hashes. CI re-runs Lean and the axiom audit. [pcc:unverified]
