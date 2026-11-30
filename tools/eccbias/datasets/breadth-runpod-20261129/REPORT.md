@@ -169,7 +169,8 @@ with tables in [addendum-230/TABLES.md](addendum-230/TABLES.md). All results are
 
   So libgcrypt 1.7.6 draws scalars like 1.8–1.11, and the 2018–2020 Python pins draw like the current
   ones.
-- **Still open.** The gnupg 2.1 plan had no X25519 cell, so whether libgcrypt 1.7 already stored the
-  clamped X25519 scalar is not measured.
+- **X25519 storage.** The gnupg 2.1 plan here had no X25519 cell. A later run found that libgcrypt 1.7
+  already stores the clamped scalar; see
+  [breadth-runpod-20261129-more](../breadth-runpod-20261129-more/REPORT.md#libgcrypt-17-x25519-added-2026-11-30).
 - **Attribution** (joint, α = 0, one key or signature, top-1): `scalar_v1` 61.6%, `nonce_v1` 52.9%,
   `encoding_v1` 100%, close to the 214-source figures.
