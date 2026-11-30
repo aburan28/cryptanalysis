@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/nist-p224-theta-bridge-20261129",
+  "branch_key": "codex__nist-p224-theta-bridge-20261129",
+  "head": "0ef94616c5df388c87dba3cb35fa8fb3c4d4daf4",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/workspace/workspace-root/repos/cryptanalysis",
+  "host": "7697cf10c531",
+  "user": "agent",
+  "created_utc": "20261130T000350Z",
+  "stamp": "20261130T000350Z-0ef94616c5df",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-theta-bridge-20261129:snapshots/20261130T000350Z-0ef94616c5df/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__nist-p224-theta-bridge-20261129/20261130T000350Z-0ef94616c5df",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-theta-bridge-20261129:snapshots/20261130T000350Z-0ef94616c5df/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__nist-p224-theta-bridge-20261129"
+  }
+}
