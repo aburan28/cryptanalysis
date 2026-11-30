@@ -206,7 +206,7 @@ and construction gates. [pcc:unverified]
 - [x] L2c confirmatory test (done: CONFIRMED 0.631x [0.494,0.809] on fresh SAT targets; solver effect, not an IC gain): RREF prefix-chain rows speed up CaDiCaL on decomposable (SAT) m=4 PDP targets, fresh curves and targets, frozen protocol (Claude, started 2026-11-18, branch claude/sat-solver-index-calculus-zczysc, PR #1772)
 - [ ] Mirror the general binary hyperelliptic-cover transfer interface from crypto after its source commit is frozen, with split provenance and exact parity checks (Codex, started 2026-11-18, branch codex/general-binary-cover-transfer-mirror-20261118, PR #1765) [pcc:unverified]
 
-- [ ] Mirror crypto's bounded genus-3 rational quadratic cover constructor with exact source custody and an explicit word-size-only prime boundary (Codex, implementation ready 2026-11-30, branch codex/genus3-rational-cover-mirror-20261130; PR pending) [pcc:unverified]
+- [x] Mirror crypto's bounded genus-3 rational quadratic cover constructor with exact source custody and an explicit word-size-only prime boundary (Codex, completed 2026-11-30, branch codex/genus3-rational-cover-mirror-20261130, PR #2202) [pcc:unverified]
 
 - [x] Validate fixed index-calculus candidate residuals and subgroup status (Codex, started 2026-11-18, branch test-fixed-candidate-residual, PR #1755)
 
