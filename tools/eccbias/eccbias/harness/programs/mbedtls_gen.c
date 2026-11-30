@@ -100,6 +100,7 @@ int main(int argc, char **argv)
     for (int m = 0; m < nmsg && m < 16; m++) {
         size_t hl = strlen(argv[3 + m]) / 2;
         unsigned char *msg = malloc(hl ? hl : 1);
+        if (!msg) die("malloc", -1);
         for (size_t i = 0; i < hl; i++)
             msg[i] =
                 (unsigned char)(hexval(argv[3 + m][2 * i]) * 16 + hexval(argv[3 + m][2 * i + 1]));
