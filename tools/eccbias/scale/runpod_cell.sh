@@ -92,6 +92,20 @@ import json,sys,os
 p=sys.argv[1]; d=json.load(open(p)) if os.path.exists(p) else json.loads(p); print(json.dumps(d, indent=1))
 PYEOF
 
+# --- optional BoringSSL source build (no distro package): a pinned release tag, libcrypto only --------
+BSSL_TAG=$(python -c "import json;print(json.load(open('$OUT/plan.json')).get('boringssl_source',''))")
+if [ -n "$BSSL_TAG" ]; then
+  echo "building BoringSSL $BSSL_TAG"
+  apt-get install -y -qq --no-install-recommends cmake ninja-build g++ git >/dev/null || echo "BoringSSL build deps failed"
+  (cd /tmp && git clone -q --depth 1 --branch "$BSSL_TAG" https://github.com/google/boringssl bssl && cd bssl \
+    && echo "BoringSSL commit $(git rev-parse HEAD)" \
+    && cmake -GNinja -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF >/dev/null 2>&1 \
+    && ninja -C build crypto >/dev/null 2>&1 \
+    && mkdir -p /opt/boringssl/lib && cp -r include /opt/boringssl/ && cp build/libcrypto.a /opt/boringssl/lib/ \
+    && echo "$BSSL_TAG" > /opt/boringssl/TAG) && echo "built /opt/boringssl ($BSSL_TAG)" || echo "BoringSSL source build FAILED"
+  export ECCBIAS_BORINGSSL=/opt/boringssl
+fi
+
 # --- optional OpenSSL source build (versions no distro image carries, e.g. 1.0.2u) ---------------
 OSSL_SRC=$(python -c "import json;print(json.load(open('$OUT/plan.json')).get('openssl_source',''))")
 if [ -n "$OSSL_SRC" ]; then

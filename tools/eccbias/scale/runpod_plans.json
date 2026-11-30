@@ -691,6 +691,8 @@
       ]
     },
     "debian9-gpg21-probe": {"image": "debian:9", "python": "3.12", "debug": true, "cell_timeout": 300, "apt_note": "diagnostic: 200 gpg 2.1.18 keys in shards of 500 (one shard), faulthandler stack dump on SIGABRT at 300 s, process table after the cell", "cells": [{"g": "gpg", "c": ["P-256"], "tags": ["run1"]}]},
+  "debian12-boringssl": {"image": "debian:12", "python": "3.12", "boringssl_source": "0.20251002.0", "apt_note": "BoringSSL release tag 0.20251002.0 built from source (libcrypto.a); no secp256k1 in BoringSSL", "cells": [{"g": "boringssl", "c": ["P-224", "P-256", "P-384", "P-521", "X25519", "Ed25519"]}]},
+  "debian9-gpg21-x25519": {"image": "debian:9", "python": "3.12", "cell_timeout": 7200, "apt_note": "gnupg 2.1.18 / libgcrypt 1.7.6 X25519 (cv25519 subkey): does libgcrypt 1.7 store the clamped scalar? 5000 keys x 2 at about 1 s per key", "cells": [{"g": "gpg", "c": ["X25519"], "n": 5000}]},
   "debian9-gpg21": {
       "image": "debian:9",
       "python": "3.12",

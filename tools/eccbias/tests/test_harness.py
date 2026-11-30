@@ -72,7 +72,8 @@ def test_unknown_generator():
 @pytest.mark.parametrize('name,curve', [
     ('java-sunec', 'P-256'), ('java-sunec', 'X25519'), ('java-bc', 'secp256k1'), ('java-bc', 'X25519'),
     ('rust-crypto', 'secp256k1'), ('rust-crypto', 'Ed25519'), ('mbedtls', 'P-256'), ('mbedtls', 'X25519'),
-    ('wolfssl', 'P-384'), ('wolfssl', 'X25519'),
+    ('wolfssl', 'P-384'), ('wolfssl', 'X25519'), ('boringssl', 'P-521'), ('boringssl', 'X25519'),
+    ('boringssl', 'Ed25519'),
 ])
 def test_program_generators(name, curve):
     gen = harness.get_generator(name)
@@ -88,7 +89,7 @@ def test_program_generators(name, curve):
 
 @slow
 @pytest.mark.parametrize('name,curve', [('mbedtls', 'P-256'), ('wolfssl', 'X25519'), ('java-bc', 'P-256'),
-                                        ('rust-crypto', 'X25519')])
+                                        ('rust-crypto', 'X25519'), ('boringssl', 'P-256')])
 def test_program_generators_through_scale(tmp_path, name, curve):
     """The scale runner calls Generator.source(curve): a driver attribute must not shadow it."""
     from eccbias import scale
