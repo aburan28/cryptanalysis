@@ -43,6 +43,7 @@ GENERATORS = {
     'rust-crypto': ('eccbias.harness.programs', 'RustCrypto'),
     'mbedtls': ('eccbias.harness.programs', 'MbedTLS'),
     'wolfssl': ('eccbias.harness.programs', 'WolfSSL'),
+    'boringssl': ('eccbias.harness.programs', 'BoringSSL'),
 }
 
 

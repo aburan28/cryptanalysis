@@ -235,3 +235,22 @@ class WolfSSL(_CProgram):
 
     def curves(self):
         return ['P-256', 'P-384', 'secp256k1', 'X25519']
+
+
+class BoringSSL(_CProgram):
+    """BoringSSL built from source: option `prefix` or ECCBIAS_BORINGSSL (default /opt/boringssl) holds
+    include/, lib/libcrypto.a and a TAG file naming the release tag it was built from."""
+    library = 'BoringSSL'
+    program = 'boringssl_gen.c'
+
+    def __init__(self, name, **options):
+        super().__init__(name, **options)
+        self.prefix = options.get('prefix') or os.environ.get('ECCBIAS_BORINGSSL', '/opt/boringssl')
+        tag_file = os.path.join(self.prefix, 'TAG')
+        tag = open(tag_file).read().strip() if os.path.exists(tag_file) else 'unknown'
+        self.cflags = self.cflags + ['-DBSSL_TAG="{}"'.format(tag), '-I' + os.path.join(self.prefix, 'include')]
+        self.libs = (os.path.join(self.prefix, 'lib', 'libcrypto.a'), '-lstdc++', '-lpthread')
+
+    def curves(self):
+        return ['P-224', 'P-256', 'P-384', 'P-521', 'X25519', 'Ed25519']
+
