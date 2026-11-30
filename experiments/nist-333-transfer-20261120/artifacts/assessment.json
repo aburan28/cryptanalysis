@@ -63,9 +63,10 @@
           "artifacts/p224_destination_weil_bridge.json: exact generic bridge fit rank 8 with sixteen held-out triples",
           "artifacts/p224_signed_root_verification.json: one exact descended effective degree-three root passes eleven equations and Kummer replay",
           "artifacts/p224_jacobian_km.json: local actual-group-law identity, inverse, sign-distinction, and doubling-rank checks pass",
+          "artifacts/p224_signed_orientation.json: two-orbit destination inverse check=True and selected fixture sign fixed",
           "artifacts/p224_unlabelled_bitangents.json: 28 recovered lines"
         ],
-        "scope": "one generic unsigned effective divisor and destination group-law fixture pass; source-side sign, global homomorphism, exceptional points, transpose, and dual composition remain untested"
+        "scope": "two inverse generic effective divisors and a one-fixture sign convention pass; additive global homomorphism, exceptional points, transpose, and dual composition remain untested"
       },
       "subgroup_preservation": {
         "state": "supported",
@@ -144,6 +145,7 @@
       "P-224 rank-eight destination bridge with eight generic training and sixteen generic held-out triples",
       "P-224 exact twelve-root quotient extraction and one original-system/Kummer-verified effective divisor",
       "P-224 local Khuri-Makdisi group-law receipt: nonzero, sign distinction, identity, inverse sum, and doubling rank",
+      "P-224 exact destination-group check that the two six-permutation Tian lift orbits are inverse classes",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
       "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -175,8 +177,8 @@
         "Tian normal-Weil-set reconstruction"
       ],
       "parameters": "ell=3 on NIST P-224/P-256",
-      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, one exact effective-divisor lift, one generic destination group-law fixture, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution",
-      "completeness_claim": "P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, one unsigned effective-divisor lift, and one destination group-law fixture only; none for a global signed correspondence, transpose, or new destination solver"
+      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, two exact inverse effective-divisor lifts with a one-fixture sign convention, generic destination group-law fixtures, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution",
+      "completeness_claim": "P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, two inverse effective-divisor lifts, and a one-fixture signed destination class only; none for a global signed correspondence, transpose, or new destination solver"
     },
     "composition": {
       "edge_ids": [
@@ -187,8 +189,8 @@
         "generic-effective-divisor-lift",
         "global-signed-divisor-map-unconstructed"
       ],
-      "junction_compatibility": "P-224 quotient curve/descent/marking, Kummer representation, generic bridge, one exact effective divisor, and one destination group-law fixture are explicit; the source-side sign and global correspondence are missing",
-      "weakest_open_obligation": "fix the source-side sign, interpolate and verify a global forward map including exceptional fibers, and implement its actual-group-law transpose"
+      "junction_compatibility": "P-224 quotient curve/descent/marking, Kummer representation, generic bridge, two inverse exact effective divisors, and the selected fixture sign are explicit; additive global interpolation and the transpose are missing",
+      "weakest_open_obligation": "interpolate and verify an additive global forward map including exceptional fibers, then implement its actual-group-law transpose"
     },
     "sources": [
       "https://doi.org/10.1007/s00145-023-09474-2",
@@ -200,13 +202,13 @@
       "https://eprint.iacr.org/2014/346"
     ],
     "open_obligations": [
-      "bind the recovered P-224 28-line set to the original theta marking",
-      "recover and verify a global signed source-to-Jacobian divisor map",
+      "interpolate and verify an additive global signed source-to-Jacobian divisor map with exceptional charts",
+      "implement the actual-group-law polarized transpose",
       "check pi^dagger o pi=[3] in the executable representation",
       "supply independent degree-1/2/3 point counts and verify the descended quartic L-polynomial coefficientwise",
       "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed"
     ],
-    "recommended_next_action": "verify that the second Tian lift orbit is the destination-group inverse, select a source-side sign convention, interpolate the global forward map across generic and exceptional fixtures, then implement the transpose and check pi-dagger*pi=[3]",
+    "recommended_next_action": "interpolate the global forward map across generic and exceptional fixtures using the fixed signed orbit, verify additivity, then implement the transpose and check pi-dagger*pi=[3]",
     "official_status_change": "none"
   },
   {
@@ -348,6 +350,7 @@
       "P-224 rank-eight destination bridge with eight generic training and sixteen generic held-out triples",
       "P-224 exact twelve-root quotient extraction and one original-system/Kummer-verified effective divisor",
       "P-224 local Khuri-Makdisi group-law receipt: nonzero, sign distinction, identity, inverse sum, and doubling rank",
+      "P-224 exact destination-group check that the two six-permutation Tian lift orbits are inverse classes",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
       "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",

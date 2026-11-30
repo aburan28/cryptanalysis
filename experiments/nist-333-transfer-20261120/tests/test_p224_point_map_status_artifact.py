@@ -20,7 +20,8 @@ class P224PointMapStatusArtifactTests(unittest.TestCase):
         self.assertEqual(downstream["destination_bridge_fit_rank"], 8)
         self.assertTrue(downstream["generic_effective_divisor_verified"])
         self.assertTrue(downstream["generic_destination_group_law_verified"])
-        self.assertFalse(downstream["signed_orientation_verified"])
+        self.assertTrue(downstream["signed_orientation_verified"])
+        self.assertTrue(downstream["signed_orbits_are_group_inverses"])
         self.assertEqual(result["status"]["end_to_end_dual_composition"], "open")
 
 

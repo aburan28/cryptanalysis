@@ -85,7 +85,10 @@ implemented but unexecuted. [pcc:unverified]
 large-model product/division/flip algorithms, specialized to the accepted
 plane quartic. Its retained generic fixture executes identity, inverse,
 negation/sign distinction, and doubling-rank checks using a degree-eight conic
-base divisor. This qualifies one destination arithmetic fixture, not the
-global `pi`/`pi^dagger` interface: no source-side sign convention, exceptional
-charts, transpose correspondence, or multiplier-three composition is supplied.
+base divisor. `src/p224_signed_orientation.py` additionally binds the two exact
+Tian lift orbits and proves they are inverse destination classes, fixing the
+selected fixture sign. These qualify destination arithmetic and one signed
+fixture, not the global `pi`/`pi^dagger` interface: additive sign compatibility,
+exceptional charts, transpose correspondence, and multiplier-three composition
+are not supplied.
 [pcc:unverified]

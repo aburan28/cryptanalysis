@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "both_divisors_on_quartic": true,
+    "both_large_model_spaces_rank_14": true,
+    "changed_divisor_coefficient_rejected": true,
+    "orbits_are_destination_group_inverses": true,
+    "selected_divisor_matches_verified_root": true,
+    "selected_negation_replays_jacobian_fixture": true,
+    "selected_point_replays_jacobian_fixture": true,
+    "two_six_permutation_orbits": true
+  },
+  "curve": "P-224",
+  "divisor_orbits": [
+    {
+      "divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+      "matrix_sha256": "f4e4edeb061178cea9ec3c2a69c7c355ce6d23a358431b1b5da359908ea64270",
+      "ordered_root_indices": [
+        1,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "representative_root_index": 1
+    },
+    {
+      "divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+      "matrix_sha256": "f62555e988aaabec65753d7eacdf5ba8db18a9c0d22b1258f05169780ca4e6c4",
+      "ordered_root_indices": [
+        2,
+        3,
+        5,
+        6,
+        11,
+        12
+      ],
+      "representative_root_index": 2
+    }
+  ],
+  "format": "nist-p224-tian-signed-orientation-v1",
+  "input_sha256": {
+    "p224_destination_weil_bridge.json": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
+    "p224_jacobian_km.json": "7ae8c8ce25af2fd15031b96b4cc091fb9efa41d3131eace2a34501092a154928",
+    "p224_signed_divisor_orbits.json": "bbfcb01024feb450162a10105fc704f70d5d898556e0525ddb95f038731b3918",
+    "p224_signed_root.json": "460aad788b1e6242c8f192a1f27235dd0e3827ea80775fc4ace1a8de43096639",
+    "p224_signed_root_verification.json": "9074f68286af4e7c2a04a3461a548303559cc8c3b4bc64960fb55686e7ebc82e"
+  },
+  "inverse_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+  "measured_wall_seconds": 334.2436498749994,
+  "operation_wall_seconds": {
+    "inverse_class_equality": 130.48786765299883,
+    "model_setup": 0.8159211950005556,
+    "selected_negation": 193.2619104009991
+  },
+  "polarized_dual_composition_verified": false,
+  "scope": "exact destination-group inverse relation and fixed sign convention for one generic P-224 source fixture; no global source map, exceptional-fiber coverage, transpose correspondence, pi-dagger*pi=[3], DLP, or speedup",
+  "selected_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+  "sign_convention": {
+    "basis": "the selected-root choice fixes the otherwise global sign ambiguity",
+    "global_source_map_verified": false,
+    "negative": "the other root orbit represents -pi(source_fixture)",
+    "positive": "selected root orbit represents pi(source_fixture)"
+  },
+  "signed_orientation_verified": true,
+  "standing": "producer-unverified"
+}
