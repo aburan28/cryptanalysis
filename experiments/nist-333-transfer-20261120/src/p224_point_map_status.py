@@ -69,6 +69,8 @@ def build_certificate():
             "p224_destination_weil_bridge.json",
             "p224_signed_root_verification.json",
             "p224_jacobian_km.json",
+            "p224_signed_divisor_orbits.json",
+            "p224_signed_orientation.json",
         )
     }
     downstream = {
@@ -107,11 +109,10 @@ def build_certificate():
             "executable_signed_dual_composition_complete": False,
         },
         "remaining_obstruction": {
-            "missing_stage": "choose a source-side sign and interpolate a global source-to-Jacobian homomorphism with exceptional charts",
+            "missing_stage": "interpolate a global source-to-Jacobian homomorphism with exceptional charts",
             "required_construction": [
-                "verify the two exact Tian divisor orbits are negatives in the destination group",
-                "fix a source-side sign convention compatible with addition",
                 "interpolate and verify the global forward map on generic and exceptional fixtures",
+                "verify the fixed one-fixture sign convention is compatible with addition",
                 "implement the polarized dual on the same divisor representation",
             ],
             "why_current_map_is_insufficient": "Kummer coordinates cannot distinguish Q from -Q, so they cannot by themselves support a homomorphism or dual-composition test",
@@ -134,13 +135,18 @@ def build_certificate():
             "generic_destination_group_law_verified": all(
                 downstream["p224_jacobian_km.json"]["group_law_checks"].values()
             ),
-            "signed_orientation_verified": False,
+            "signed_orientation_verified": downstream[
+                "p224_signed_orientation.json"
+            ]["signed_orientation_verified"],
+            "signed_orbits_are_group_inverses": downstream[
+                "p224_signed_orientation.json"
+            ]["checks"]["orbits_are_destination_group_inverses"],
         },
         "status": {
             "source_to_kummer_map": "complete and exact on tested points",
             "generic_source_image_effective_divisor": "complete for one fixed source fixture",
-            "source_to_signed_jacobian_divisor_map": "global map and sign open",
-            "destination_group_law": "executed on one generic retained class",
+            "source_to_signed_jacobian_divisor_map": "sign fixed on one generic fixture; global map open",
+            "destination_group_law": "executed on both exact lift orbits with their inverse relation",
             "kernel_test_at_kummer_stage": "complete for a generating set plus a transverse control",
             "end_to_end_dual_composition": "open",
         },

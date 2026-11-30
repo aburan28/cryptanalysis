@@ -173,6 +173,16 @@
     destination-arithmetic fixture only; the second lift orbit, global source
     formula, exceptional fibers, transpose, and `pi^dagger*pi=[3]` remain open.
     [pcc:unverified]
+31. The preserved twelve-root transcript was replayed without changing the
+    retained signed-root artifact hash. A separate compact artifact now binds
+    one descended divisor and the six ordered-root indices for each orbit.
+    Exact Khuri–Makdisi negation of the selected orbit reproduced the prior
+    negative matrix digest in 193.26 seconds, and equality with the second
+    orbit passed in 130.49 seconds; the 334.24-second run also rejected a
+    changed divisor coefficient. Thus the two Tian lift orbits are opposite
+    destination classes and the selected fixture sign is fixed. Additive
+    global interpolation, exceptional fibers, the transpose, and
+    `pi^dagger*pi=[3]` remain open. [pcc:unverified]
 
 ## Reconstruction work that remains
 

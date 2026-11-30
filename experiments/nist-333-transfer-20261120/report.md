@@ -87,7 +87,8 @@ The previously suspected NIST signal is now explicit and reproducible.
   One selected root is defined over a quadratic extension of `F_(p^6)` but its
   degree-three effective divisor descends to `F_(p^6)` and exactly replays all
   eleven equations, the eight good functions, and the destination Kummer
-  image. Its source-side sign remains unverified. [pcc:unverified]
+  image. A second retained divisor represents the other six-root orbit.
+  [pcc:unverified]
 - A local plane-quartic Khuri–Makdisi large-model backend now executes on that
   retained divisor. A conic through the canonical origin divisor supplies an
   explicit degree-eight base divisor and a coprime degree-five residual. The
@@ -96,13 +97,19 @@ The previously suspected NIST signal is now explicit and reproducible.
   for negation, 379.83 s for doubling, 414.02 s for inverse addition, and
   199.55 s for identity addition. These are construction diagnostics, not a
   DLP or speedup benchmark. [pcc:unverified]
+- The two exact Tian divisor orbits are destination-group inverses. The
+  selected-orbit negation reproduced the retained negative-class matrix hash,
+  and exact class equality with the second orbit passed in 130.49 s; the full
+  sign run took 334.24 s and rejected a changed divisor coefficient. This
+  fixes the selected source fixture's positive/negative convention, but does
+  not establish an additive global source map. [pcc:unverified]
 
-The P-224 plane-quartic, descent, destination marking, generic bridge, and one
-generic effective-divisor lift are now explicit. All `729` kernel
+The P-224 plane-quartic, descent, destination marking, generic bridge, and two
+inverse generic effective-divisor lifts are now explicit. All `729` kernel
 normal-Weil multiplication identities and all `4,096` quotient normal-Weil
 identities pass exactly. The source-to-Kummer map and one destination group-law
-fixture are executable. The remaining construction gap is choosing and
-interpolating a global source-side sign, covering exceptional fibers, and
+fixture are executable. The remaining construction gap is interpolating an
+additive global signed map, covering exceptional fibers, and
 implementing the polarized transpose on the same representation. Kummer
 coordinates identify `Q` and `-Q`, so the one recovered divisor does not yet
 support homomorphism or dual-composition claims.
@@ -139,16 +146,16 @@ E(F_p)[n] --diagonal--> E^3(F_p)
                     Tian 11-polynomial system [12 ROOTS; 2 DIVISOR ORBITS]
                          |
                          v
-                    one effective J_C divisor [SIGN/GLOBAL MAP OPEN]
+                    two inverse J_C divisors [ONE-FIXTURE SIGN FIXED]
 ```
 
 The first edge is an injective group homomorphism. The second is a candidate
 polarized `(3,3,3)`-isogeny with an explicit rational maximal-isotropic kernel.
 For both curves the final curve and descent are available locally. For P-224,
-the Kummer-level point map, all 28 destination labels, generic bridge, one
-effective source-image divisor, and one destination group-law fixture are now
-available. They do not select a source-side sign or define a global
-homomorphism. P-256 has fail-closed implementations of the even-Weil bridge,
+the Kummer-level point map, all 28 destination labels, generic bridge, two
+inverse source-image divisors, and an exact one-fixture sign convention are
+now available. They do not define an additive global homomorphism. P-256 has
+fail-closed implementations of the even-Weil bridge,
 saturated lift-system builder, supplied-root checker, and actual-group-law dual
 checker, but its exact bridge/root run remains open. No global signed
 source-image divisor-class map is available for either curve.
@@ -293,9 +300,11 @@ root bound to the exact bridge, eleven-polynomial system, and canonical
 reference divisor. It recomputes all eleven residuals, three curve incidences,
 distinct and noncollinear support, the eight good-function coordinates, the
 effective divisor, and the destination Kummer coordinates. A changed
-saturation variable must reject. The report deliberately leaves
-`signed_orientation_verified=false`: Kummer coordinates cannot distinguish
-`D` from `-D`, so the declared orientation is not promoted to a verified sign.
+saturation variable must reject. That Kummer-only artifact deliberately leaves
+`signed_orientation_verified=false`. The separate actual-group-law orientation
+certificate loads both six-root orbits, verifies that their classes are
+inverses, and fixes the selected fixture sign; global additive compatibility
+remains unverified.
 The emitted system now includes the complete `F_p -> F_(p^3) -> F_(p^6)` tower
 metadata, removing hidden field state from an external exact-solver handoff.
 [pcc:unverified]
@@ -317,9 +326,9 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 64-coordinate Kummer map, all 28 labeled bitangents, rank-eight generic bridge, twelve exact Tian roots, and one Kummer-verified effective divisor exist; source sign, global interpolation, and exceptional fibers remain open |
-| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate and one generic destination group-law fixture complete; global forward/transpose backend open |
-| 3 | Jacobian representation | explicit conic base divisor, divisor encoding, and local exact KM identity/inverse/negation/doubling fixture execute; second-orbit inverse check, general map evaluation, and retraction open |
+| 1 | P-224 source map | 64-coordinate Kummer map, all 28 labeled bitangents, rank-eight generic bridge, twelve exact Tian roots, and two inverse effective-divisor lifts exist; additive global interpolation and exceptional fibers remain open |
+| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate and the one-fixture signed destination class complete; global forward/transpose backend open |
+| 3 | Jacobian representation | explicit conic base divisor, divisor encoding, local exact KM identity/inverse/negation/doubling, and the two-orbit inverse check execute; general map evaluation and retraction open |
 | 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |
 | 5 | Complexity-changing search | bounded primary-source screen found no qualifying mechanism; same-field soft-`O(p)` is rejected, and only a smaller field or complete exponent below `1/2` is admitted |
 | 6 | P-224 Frobenius | expected `E^3` polynomial and independent-count verifier complete; direct counts at degrees one, two, and three remain open |
@@ -536,9 +545,9 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | P-224 plane quartic quotient/descent | Verified construction | Tian source control passes; nonsingular 15-term `F_p` quartic with Frobenius/Hilbert-90 and moduli certificates |
 | P-224 complete labeled bitangent set | Implemented and producer-checked | 28 distinct lines over `F_(p^3)`; every restriction check passes, the set is Frobenius closed, and all theta labels/descent coordinates replay [pcc:unverified] |
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
-| P-224 practical Jacobian arithmetic | One generic fixture executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, and doubling rank in 1,874.26 s; no global map or retraction |
+| P-224 practical Jacobian arithmetic | Two signed generic lifts executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, doubling rank, and the two-orbit inverse check; no global map or retraction |
 | P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
-| Explicit point map | Partial | exact Kummer map, generic destination bridge, and one effective source-image divisor pass; source sign/global interpolation/exceptional fibers remain open |
+| Explicit point map | Partial | exact Kummer map, generic destination bridge, two inverse effective source-image divisors, and a fixed one-fixture sign pass; global additivity/interpolation/exceptional fibers remain open |
 | Polarized-dual composition | Partial | exact theorem-level `[3]`/`[9]` recovery; executable signed composition open |
 | P-224 expected L-polynomial | Exact expected polynomial | independent point-count certification remains open |
 | Independent Frobenius verifier | Implemented and developer-tested | accepts hash-bound direct counts at degrees 1, 2, 3; no P-224 count receipt |

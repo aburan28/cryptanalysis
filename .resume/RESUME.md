@@ -35,13 +35,16 @@ failed/partial attempts are `report.md` and `attempts.md`. New code must retain
 the curve labels, theta marking, exact field arithmetic, held-out triples,
 perturbed-input rejections, and separate certificates for the basis bridge,
 signed lift, forward map, transpose map, and both compositions. No timing or
-ECDLP speedup claim is in scope for this run.
+ECDLP speedup claim is in scope for this run. [pcc:unverified]
 
 ## State
 
 - Repository: `/workspace/workspace-root/repos/cryptanalysis`
-- Branch: `codex/nist-p224-theta-bridge-20261129`
-- Active implementation PR: #2192 (draft)
+- Branch: `codex/nist-p224-signed-orientation-result-20261130`
+- Tracking PR #2208 auto-merged before source; implementation successor PR #2210 is draft.
+- Merged implementation PR: #2206 at merge commit `92665a8bc`; workspace
+  PR #240 also merged and pins that exact commit without moving `crypto`.
+  [pcc:unverified]
 - Merged tracking PRs: #2180, #2183, #2186
 - Merged implementation PR: #2176 (`82c8f57f`)
 - Merged status PR: #2178 (`e3d529ba`)
@@ -513,7 +516,7 @@ construction, 1.024337 s for model setup, 205.047403 s for negation,
 379.832687 s for doubling, 414.022387 s for inverse addition, 199.554475 s
 for identity addition, and 1,874.264514 s total including six exact
 divisor-class comparisons. These timings are construction diagnostics, not a
-DLP or speedup benchmark.
+DLP or speedup benchmark. [pcc:unverified]
 
 Four focused backend tests pass in 9.116 s. The result remains
 producer-unverified and explicitly sets `signed_orientation_verified=false`
@@ -537,6 +540,86 @@ absent from the base runtime. No mathematical or artifact check failed.
 The latest pre-test Git checkpoint is
 `snapshots/20261130T194413Z-0ef94616c5df/`, remote checkpoint commit
 `0bd7592888e6696aa4a3562d13ba7becb65a084a`.
+
+## Signed-orientation continuation, 2026-11-30
+
+The next exact question is whether the two six-permutation Tian root orbits
+represent opposite classes in the accepted P-224 quartic Jacobian.  The
+previous extraction inputs still exist locally as
+`/tmp/p224_signed_root_corrected_basis.txt` (77,917 bytes) and
+`/tmp/p224_signed_root_extraction.log` (61,118 bytes); their hashes are bound
+by `artifacts/p224_signed_root.json`.  The retained generator reproduced that
+artifact byte-for-byte at SHA-256 `460aad788b1e6242c8f192a1f27235dd0e3827ea80775fc4ace1a8de43096639`
+and wrote the separate 13,141-byte
+`artifacts/p224_signed_divisor_orbits.json` at SHA-256
+`bbfcb01024feb450162a10105fc704f70d5d898556e0525ddb95f038731b3918`.
+It retains one descended divisor representative and the six ordered-root
+indices for each orbit without invalidating the earlier root verification.
+
+The next admitted deterministic commands, after this checkpoint, are:
+
+```sh
+python3 experiments/nist-333-transfer-20261120/src/p224_signed_root_artifact.py \
+  --bridge experiments/nist-333-transfer-20261120/artifacts/p224_destination_weil_bridge.json \
+  --qualified-system experiments/nist-333-transfer-20261120/artifacts/p224_signed_lift_system.json \
+  --basis /tmp/p224_signed_root_corrected_basis.txt \
+  --transcript /tmp/p224_signed_root_extraction.log \
+  --out /tmp/p224_signed_root_with_orbits.json
+```
+
+The admitted exact orientation command is now:
+
+```sh
+python3 experiments/nist-333-transfer-20261120/src/p224_signed_orientation.py \
+  --progress \
+  --out experiments/nist-333-transfer-20261120/artifacts/p224_signed_orientation.json
+```
+
+It will build both degree-eight
+Khuri--Makdisi representatives with the same canonical origin and test
+`class(orbit_2) = -class(orbit_1)`.  Controls are self-equality, each class
+nonzero, a changed divisor coefficient rejection, and the existing root and
+bridge hashes.  Stop on a changed pre-existing digest, a failed divisor
+descent/incidence check, a rank other than 14, or a failed inverse equality.
+Success verifies only the destination-group relation between the two orbits;
+matching that sign to a source point and `pi^dagger*pi=[3]` remain separate.
+[pcc:unverified]
+
+The exact orientation run exited 0. It initialized the model in 0.815921 s,
+replayed the selected-orbit negation in 193.261910 s, and proved exact class
+equality with the second orbit in 130.487868 s. Total wall time was
+334.243650 s. Every binding, incidence, rank, prior-matrix replay, and changed-
+coefficient control passed. Retained
+`artifacts/p224_signed_orientation.json` is 2,779 bytes with SHA-256
+`d65b5be555ccd27f79015e1a6e1292bb14c9659a26d56d5c9dfce228c32456c6`.
+This verifies the destination-group inverse relation and fixes the selected
+fixture convention only. The next admitted run regenerates
+`artifacts/p224_point_map_status.json` so the aggregate ledger consumes the
+new certificate; its Kummer evaluation is expected to take about 15 minutes.
+[pcc:unverified]
+
+That aggregate replay exited 0 in 884.203564 seconds. It retained marking
+count 28, bridge rank 8, generic divisor and destination group-law checks,
+and now binds both new artifact hashes while reporting the signed inverse
+relation true. The 4,582-byte
+`artifacts/p224_point_map_status.json` has SHA-256
+`054a6c31523ace8f116763fcf6a5f2e23fe4e2eff975c07b88f1010bb086d6ac`.
+Executable dual composition remains false. Next regenerate the quick aggregate
+and assessment JSON files, then run focused and complete test suites.
+
+The aggregate and assessment generators exited 0. Eight focused orientation,
+point-map, and Jacobian tests passed in 4.368 seconds. The prior hosted exact
+replay had no assertion failure: GitHub canceled it at the workflow's 15-minute
+job limit after setup plus the expanding exact suite. This branch raises only
+`.github/workflows/nist-333-transfer.yml` to 30 minutes. The next admitted run
+is the complete local NIST genus-three suite; one optional python-flint test is
+expected to skip in the base interpreter.
+
+The complete local suite passed 74 tests in 622.847 seconds with exactly that
+one expected skip. Both long P-224 quotient Kummer/root-normalization tests,
+the new two-orbit certificate, aggregate status, and all retained P-224/P-256
+controls passed. No process is in flight. Next run static/JSON/prepush checks,
+commit and push PR #2208, then inspect its hosted 30-minute replay.
 
 ## Stop and success conditions
 

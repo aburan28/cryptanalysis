@@ -1,5 +1,5 @@
 {
-  "elapsed_seconds": 869.0946156978607,
+  "elapsed_seconds": 884.2035639286041,
   "format": "nist-p224-point-map-status-v1",
   "implemented_map": {
     "base_image_sha256": "c10f3c1160ac070186bdbf804d0833c75101f637d084c8ba21a95f50ab3d3007",
@@ -59,11 +59,10 @@
   },
   "remaining_obstruction": {
     "available_software_gap": "local generic plane-quartic arithmetic now exists, but no public Tian global point-map/transpose implementation was found",
-    "missing_stage": "choose a source-side sign and interpolate a global source-to-Jacobian homomorphism with exceptional charts",
+    "missing_stage": "interpolate a global source-to-Jacobian homomorphism with exceptional charts",
     "required_construction": [
-      "verify the two exact Tian divisor orbits are negatives in the destination group",
-      "fix a source-side sign convention compatible with addition",
       "interpolate and verify the global forward map on generic and exceptional fixtures",
+      "verify the fixed one-fixture sign convention is compatible with addition",
       "implement the polarized dual on the same divisor representation"
     ],
     "why_current_map_is_insufficient": "Kummer coordinates cannot distinguish Q from -Q, so they cannot by themselves support a homomorphism or dual-composition test"
@@ -76,17 +75,20 @@
       "p224_destination_weil_bridge.json": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
       "p224_jacobian_km.json": "7ae8c8ce25af2fd15031b96b4cc091fb9efa41d3131eace2a34501092a154928",
       "p224_marking_descent_verification.json": "36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7",
+      "p224_signed_divisor_orbits.json": "bbfcb01024feb450162a10105fc704f70d5d898556e0525ddb95f038731b3918",
+      "p224_signed_orientation.json": "d65b5be555ccd27f79015e1a6e1292bb14c9659a26d56d5c9dfce228c32456c6",
       "p224_signed_root_verification.json": "9074f68286af4e7c2a04a3461a548303559cc8c3b4bc64960fb55686e7ebc82e"
     },
     "marking_line_count": 28,
-    "signed_orientation_verified": false
+    "signed_orbits_are_group_inverses": true,
+    "signed_orientation_verified": true
   },
   "status": {
-    "destination_group_law": "executed on one generic retained class",
+    "destination_group_law": "executed on both exact lift orbits with their inverse relation",
     "end_to_end_dual_composition": "open",
     "generic_source_image_effective_divisor": "complete for one fixed source fixture",
     "kernel_test_at_kummer_stage": "complete for a generating set plus a transverse control",
     "source_to_kummer_map": "complete and exact on tested points",
-    "source_to_signed_jacobian_divisor_map": "global map and sign open"
+    "source_to_signed_jacobian_divisor_map": "sign fixed on one generic fixture; global map open"
   }
 }

@@ -12,7 +12,7 @@ genus-three isogeny lead. It does not solve discrete logarithms.
 Start with [report.md](report.md). The principal machine-readable outputs are:
 
 - `artifacts/evidence.json` — exact torsion fields, points, kernels, exhaustive
-  Lagrangian census, controls, and cost-model numbers;
+  Lagrangian census, controls, and cost-model numbers [pcc:unverified];
 - `artifacts/assessment.json` — obligation-by-obligation transfer assessment;
 - `artifacts/complex_theta_diagnostic.json` — bounded complex-period
   theta-null controls for the repeated-product specialization;
@@ -48,6 +48,10 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
 - `artifacts/p224_jacobian_km.json` — executed local Khuri–Makdisi receipt for
   that generic divisor class, including identity, inverse, sign-distinction,
   doubling-rank, and measured reference-backend timings;
+- `artifacts/p224_signed_divisor_orbits.json` and
+  `artifacts/p224_signed_orientation.json` — one exact descended divisor per
+  six-permutation Tian orbit and the executed destination-group certificate
+  that the two orbit classes are inverses, fixing the selected fixture sign;
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -68,13 +72,18 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   implementations. The signed-lift tool can independently verify a supplied
   root against all eleven equations and destination Kummer re-encoding; the
   dual tool requires a hash-bound actual-group-law correspondence backend.
-  The P-224 marking, generic bridge, and one supplied-root invocation have now
-  run; the root remains sign-ambiguous and the global forward/transpose NIST
-  correspondence remains unimplemented. P-256 remains unrun.
+  The P-224 marking, generic bridge, supplied-root invocation, and exact
+  two-orbit group-sign check have now run; the selected fixture sign is fixed,
+  while the global additive forward/transpose NIST correspondence remains
+  unimplemented. P-256 remains unrun.
 - `src/p224_jacobian_km.py` — local exact large-model arithmetic specialized
   to the accepted plane quartic. It constructs a degree-eight conic base
   divisor through the canonical degree-three origin and executes one generic
   group-law fixture; it does not establish a global map or composition.
+- `src/p224_signed_orientation.py` — binds both exact Tian divisor orbits to
+  that large model, rejects a changed divisor coefficient, and verifies the
+  second orbit is the selected class inverse; the positive source label is a
+  fixed one-fixture convention pending a global additive map.
 - `src/bitangent_recovery.py` — reusable exact binary-quartic square-equation,
   Sylvester-resultant, finite-field-root, and direct line-verification engine.
   The retained P-256 certificate now consumes this module.
@@ -164,6 +173,7 @@ python src/polarized_dual_verifier.py \
 
 The P-224 bridge path is intentionally refused until the exact labelled
 descent marking required by the protocol is supplied and verified.
+[pcc:unverified]
 
 After an admitted recovery produces the missing P-224 coordinate matrix,
 ordered seven-line Aronhold anchors, and all 28 labelled source bitangents,
