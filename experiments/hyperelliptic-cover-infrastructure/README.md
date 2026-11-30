@@ -26,6 +26,66 @@ crypto's EC1/ICV1 registry, cover graph, schema, and packaging contract; this
 repository mirrors and tests the underlying library arithmetic and generic
 model isomorphism instead. [pcc:unverified]
 
+## Bounded companion-quotient sweep custody
+
+The additive [custody receipt](companion-quotient-sweep-receipt.json) pins the
+exact smoke surface from crypto PR
+[#6121](https://github.com/isogeny-labs/crypto/pull/6121), final head
+`c32e60fff1cc4187af75676f16051d8a60b6d479`, merged as
+`b72d0a74527aec978ffea7c8d6119dc5dc1402d7`. The seven retained files in
+[`companion-quotient-fixtures`](companion-quotient-fixtures/) contain the
+capability response and the exact prime and declared-quadratic-extension
+request, result, and producer-verification bytes. The independent root-level
+checker binds every byte and then rechecks the formulas, source and target
+squarefreeness/nonsingularity, map metadata, projective boundary, counters,
+verification digests, catalog disposition, and claim boundary without calling
+the producer. This is custody and an implementation-separated fixture check;
+the producer arithmetic and sweeper remain crypto-owned and are not copied.
+`source-parity.json` is therefore unchanged. [pcc:unverified]
+
+For the prime smoke target
+`E: y^2=x^3+a*x+b` over `F_5` and each retained shift `c`, put
+`G(T)=(T+c)^3+a(T+c)+b=g0+g1*T+g2*T^2+T^3`. The primary source and map are
+
+`C: v^2=G(u^2)`, `pi1(u,v)=(u^2+c,v)`.
+
+The nested companion target and map retained by the same primary candidate are
+
+`E2: w^2=z^3+g1*z^2+g2*g0*z+g0^2`,
+`pi2(u,v)=(g0/u^2,g0*v/u^3)`.
+
+Both maps have degree two and are separable in the admitted odd
+characteristic. Clearing `u^6` verifies the companion equation coefficient by
+coefficient. The two source infinity branches map to `(0,+/-g0)`, while the
+fiber over the companion target's infinity is the pair of geometric points
+above `u=0`. The bounded prime fixture attempts four primary shifts and keeps
+four verified primary candidates, four exact nested companions, and four
+nested maps. Nested maps do not increment the primary-candidate counter. Its
+legacy runtime replay remains explicitly unavailable for these four sources
+because the quintic conversion requires a rational Weierstrass point.
+[pcc:unverified]
+
+The two natural cross-factor compositions are both zero:
+`pi2_* pi1^*=0` and `pi1_* pi2^*=0`. Thus this particular correspondence does
+not inject a nontrivial subgroup from the primary elliptic target into the
+companion target. The focused producer tests cited by the fixture report the
+same-factor degree-two identities and the full source decomposition, but the
+sweep does not replay those Jacobian operations. Existence of the second
+quotient is not evidence of useful subgroup transport or lower discrete-log
+cost. [pcc:unverified]
+
+The declared `GF(5^2)` smoke retains one verified primary quadratic cover and
+one structured `unsupported_non_prime_field_companion_backend` outcome. Its
+companion target and map are null, and its exact recorded power basis remains
+visible. That outcome is not a failed construction theorem and does not show
+that no companion cover or other correspondence exists. Neither smoke fixture
+promotes its internal target or map to EC1, ICV1, CV1, or another catalog
+schema; evaluates solver behavior or advantage; establishes a named-subgroup
+certificate; or supplies the separate full Jacobian index-calculus solver.
+The existing `quartic-ic` work remains a genus-three non-hyperelliptic plane
+quartic diagnostic with elliptic norm projection, not this hyperelliptic
+construction and not a full quartic Jacobian solver. [pcc:unverified]
+
 ## Crypto-owned corpus and oracle evidence
 
 The normalized-cover library components are the typed projective Edwards
