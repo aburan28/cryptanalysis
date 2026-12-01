@@ -110,18 +110,18 @@ is needed for signs. The 16 "free" anchor signs of Sec. 3 are NOT free - they ar
     of the state grows by a quadratic extension at (almost) every step. A dictionary-structure start
     with its Galois action would keep the walk in a fixed field. (The dictionary period matrix by
     direct integration is parked: the nested dumbbell b-cycles are not symplectic.)
-(iii) Reconstruction port (Hanselman-Pieper-Schiavone): OPEN. The one genuine Jacobian hit (hyperelliptic
-    quotient) has been confirmed over C by the explicit lattice quotient (J = 5.5e-39 relative); its period matrix is a
-    clean input for reconstruction. The step's raw 16x16 state is NOT a Thomae-normalized theta-constant array (its
-    4th/8th powers are not c*(+-W_S) and are not Frobenius-stable), so reconstruction must use the period matrix or a
-    normalized state (see RESEARCH_NOTE 30(p)).
+(iii) Reconstruction port (Hanselman-Pieper-Schiavone): OPEN for non-hyperelliptic targets. The HYPERELLIPTIC
+    case is solved in practice: inverse Thomae (impl_fq/reconstruct.py, reconstruct3.py) recovers branch points from
+    |theta|^4 to 1e-11 on curves 1 and 2 (PGL2-equivalent configurations verified exactly). The explicit lattice
+    quotient machinery (verify_kernel.py/verify_J.sage) provides a clean period matrix for any kernel; the Schottky
+    test over C must use the scale-invariant ratio |J|/max|pi|^2 (the absolute J is meaningless): the triple-hit
+    quotient has ratio 1.71 and is NOT a Jacobian (RESEARCH_NOTE 30(q)).
 (iv) Hitting-time experiment: the certified walk over F_19/F_31/F_59 reaches hyperelliptic Jacobians at
     steps 2 and 4 (genuine, prime-independent). The CORRECTED FULL CENSUS (4 curves x 2295 kernels, 2-3 primes,
-    22 950 pairs) finds exactly ONE genuine Jacobian quotient - a HYPERELLIPTIC one (curve 1, Richelot-type kernel,
-    J = 0 at 19/31/59, 126 nonzero, not the start) - and ZERO non-hyperelliptic ones; all other Schottky hits are
-    accidental zeros modulo single primes (rate ~0.6-0.8/p; multi-prime hits refuted by a third prime). The zero non-hyperelliptic
-    count is the expected codimension count (a fixed kernel type gives a hypersurface in the hyperelliptic moduli);
-    no Prym obstruction exists in dimension 4 (P_4 is dense in A_4, Debarre-Smith). See RESEARCH_NOTE 30(i)-(o) and 31.
+    22 950 pairs) finds ZERO genuine Jacobian quotients: all Schottky zeros are accidental zeros of a nonzero value
+    (rate ~0.6-0.8/p; multi-prime hits refuted at a third prime; the single triple hit is a ~3 % coincidence with
+    scale-invariant ratio |J|/max|pi|^2 = 1.71, hence not a Jacobian, and inverse-Thomae does not converge for it).
+    The one-step transfer does not exist; this is the expected codimension count. See RESEARCH_NOTE 30(i)-(q) and 31.
 (v) Production start over F_q without the complex detour (Dartois Alg. 4 / 8-torsion).
 
 ## 10. CORRECTIONS AND VERIFIED STATE (2026-11-30 evening) - supersedes the census claims of Sec. 8

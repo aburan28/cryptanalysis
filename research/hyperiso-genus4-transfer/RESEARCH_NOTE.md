@@ -1676,3 +1676,35 @@ F_q-native start: the phase/4th-root problem (find a valid level-4 null point fr
 over F_q) is the obstruction; the transported start remains an experiment-enabler. (iii) reconstruction: the
 period-matrix route is validated (this section); the port itself is open. (iv) (A1) concentration: unchanged,
 average case proved (Prop. 8).
+
+### 30(q) THIRD CORRECTION: the "one genuine hyperelliptic quotient" is NOT a Jacobian either - zero genuine Jacobian quotients in the census; the inverse-Thomae reconstruction is however VALIDATED
+
+**The scale-invariant Schottky diagnostic.** J is homogeneous of degree 16 in the theta constants; its absolute value is meaningless when the coset products are tiny. The correct diagnostic is |J| / max_i |pi_i|^2:
+- curve 1 (a genuine Jacobian): 1.9e-24 (zero to machine precision);
+- a block-diagonal (decomposable) period matrix: 0 (products are in the closure, as known);
+- a generic period matrix: 6e-17 (numerical cancellation; J is not the right form for a random tau);
+- THE TRIPLE-HIT QUOTIENT: **1.71** - J is unmistakably NONZERO.
+The earlier "J = 5e-39" (verify_J.sage) was the absolute value of a product of tiny coset products and proves nothing; that claim is retracted.
+
+**Inverse-Thomae reconstruction (impl_fq/reconstruct.py, reconstruct3.py).** From |theta_c|^4 = |c| |W_S(c)| we fit the 7 free complex branch points (PGL_2 frame 0, 1, inf) by least squares on sorted log-magnitudes (vectorized through the 36 pairwise log-differences).
+- VALIDATED on curve 1: cost 2.9e-11; recovered finite branch points {0, 1, 2/3, 4, -4/5, 4/3, -2, -4, -12/11}, which are PGL_2-EQUIVALENT to the integer curve (explicit Moebius map found; exact rational check).
+- VALIDATED on curve 2: cost 1.1e-11 (simple rationals again).
+- APPLIED to the triple-hit quotient: NO convergence (best cost 0.14 complex / 0.30 real, with near-collisions) - the quotient is not a hyperelliptic Jacobian. Together with the nonzero J this is decisive: it is not a Jacobian at all.
+
+**What the multi-prime hits are.** With the accidental-zero law rate ~0.6-0.8/p per kernel, the expected numbers of double hits are ~2.5 at (19,31) and ~0.8 at (31,59) among 2295 kernels; observed 4 and 3, and one triple where ~0.03 was expected (a ~3 % coincidence, and the most extreme of 2295 kernels was selected). The census's categories contain no nz = 108/90/81 states, so there is no evidence that the 19/31 hits are structural decomposable products. The honest statement is: all Schottky zeros in the census are accidental zeros of a nonzero value; the triple is a rare coincidence of that law.
+
+**FINAL RESULT.** No genuine (non-hyperelliptic or hyperelliptic) Jacobian quotient exists among the 2295 (2,2,2,2)-kernels of the four hyperelliptic genus-4 curves at the primes examined. The one-step transfer does not exist. The inverse-Thomae reconstruction tool (validated on curves 1 and 2) is a deliverable for the reconstruction port; for the general (non-hyperelliptic) case the HPS port remains open.
+
+### 30(r) Caveat on the random walk's "hyperelliptic Jacobian" states
+
+The walk's step-2 and step-4 states were J = 0 with 126 nonzero constants at q = 19, 31 AND 59 (steps 2 and 4),
+and the step-1 non-Jacobian ppav had 13 hyperelliptic-pattern quotients at q = 31 and 59 (same words). This is
+the SAME kind of evidence as the triple-hit quotient of 30(o), which turned out to be an accidental three-prime
+coincidence (scale-invariant |J|/max|pi|^2 = 1.71 over C, inverse-Thomae non-convergent). Two possibilities:
+(i) the walk's states are genuine hyperelliptic Jacobians (structurally different: they are quotients of a
+NON-Jacobian ppav, and a (2,2,2,2)-chain Jac(H) -> A -> Jac(H') with A non-Jacobian is a legitimate construction);
+(ii) they are the same accidental coincidence. The probability of two independent ~3 % coincidences is ~1e-3, which
+favours (i), but the claim is NOT independently verified. The decisive test is over C: compose the two explicit
+lattice quotients (verify_kernel/verify_J machinery) and evaluate the scale-invariant Schottky ratio of the
+two-step quotient, and/or run inverse Thomae on its theta constants. This is the next verification step; until
+then the walk's hyperelliptic hits should be quoted as CANDIDATE hyperelliptic Jacobians.
