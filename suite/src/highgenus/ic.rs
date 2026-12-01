@@ -392,6 +392,12 @@ pub fn collect_relations<C: IndexCalculusCurve>(
 
     let mut relations: Vec<Relation> = Vec::with_capacity(count);
     let mut seen: HashSet<Vec<(usize, i64)>> = HashSet::new();
+    // An r-adding walk on a group of order about p^g closes a rho cycle
+    // after about sqrt(p^g) steps; a cycle longer than CYCLE_WINDOW is not
+    // seen by the window, so a walk is also restarted after a share of
+    // that length (it used to loop for ever on small Jacobians).
+    let max_walk_len = ((curve.field().p() as f64).powf(curve.genus() as f64 / 2.0) / 16.0)
+        .clamp(256.0, 1.0e6) as u64;
 
     'walks: loop {
         stats.walks += 1;
@@ -417,11 +423,16 @@ pub fn collect_relations<C: IndexCalculusCurve>(
             None => (BigUint::zero(), BigUint::zero()),
         };
         let mut hits_this_walk = 0u64;
+        let mut steps_this_walk = 0u64;
         let mut recent: std::collections::VecDeque<u64> =
             std::collections::VecDeque::with_capacity(CYCLE_WINDOW);
         loop {
             if relations.len() >= count {
                 break 'walks;
+            }
+            steps_this_walk += 1;
+            if steps_this_walk > max_walk_len {
+                continue 'walks;
             }
             if stats.trials >= params.max_trials {
                 stats.exhausted = true;
@@ -501,7 +512,7 @@ pub fn collect_relations<C: IndexCalculusCurve>(
 // ── Order from the relation lattice ─────────────────────────────────────
 
 /// Primes just below `2^61` for Chinese remaindering.
-fn crt_primes(count: usize) -> Vec<u64> {
+pub(crate) fn crt_primes(count: usize) -> Vec<u64> {
     let mut out = Vec::with_capacity(count);
     let mut c = (1u64 << 61) - 1;
     while out.len() < count {
@@ -535,7 +546,7 @@ fn inv64(a: u64, m: u64) -> u64 {
 }
 
 /// Determinant of a square integer matrix modulo a prime `m`.
-fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
+pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
     let n = rows.len();
     let mut a: Vec<Vec<u64>> = rows
         .iter()

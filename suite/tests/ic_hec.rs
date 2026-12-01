@@ -1,0 +1,159 @@
+//! End-to-end checks of `ca-ic hec`: hyperelliptic index calculus at genus
+//! 2–32 and plane quartics (Picard `y³ = f₄`, `y⁴ = f₃`), every logarithm
+//! verified against the planted one. Known-answer instances only.
+use serde_json::Value;
+use std::process::Command;
+
+fn hec(args: &[&str]) -> (Option<i32>, Value) {
+    let output = Command::new(env!("CARGO_BIN_EXE_ca-ic"))
+        .arg("hec")
+        .args(args)
+        .arg("--json")
+        .output()
+        .unwrap();
+    let value = serde_json::from_slice(&output.stdout).unwrap_or_else(|_| {
+        panic!(
+            "not JSON: {} {}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        )
+    });
+    (output.status.code(), value)
+}
+
+fn solved(v: &Value) {
+    assert_eq!(v["status"], "complete", "{v:#}");
+    assert_eq!(v["index_calculus"]["verified"], true, "{v:#}");
+    assert_eq!(v["index_calculus"]["matches_planted"], true, "{v:#}");
+    assert_eq!(v["relations"]["replay_failures"], 0);
+    assert_eq!(v["pcc"], "unverified");
+}
+
+#[test]
+fn every_model_is_listed() {
+    let (code, v) = hec(&["models"]);
+    assert_eq!(code, Some(0));
+    let names: Vec<&str> = v["models"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|m| m["model"].as_str().unwrap())
+        .collect();
+    for want in [
+        "hyperelliptic",
+        "picard",
+        "quartic-y4",
+        "superelliptic",
+        "trigonal",
+        "three-point",
+    ] {
+        assert!(names.contains(&want), "{want}");
+    }
+}
+
+#[test]
+fn hyperelliptic_small_genus_with_the_rho_reference() {
+    for g in ["2", "3", "4"] {
+        let (code, v) = hec(&["run", "--genus", g, "--n-bits", "12,24", "--rho"]);
+        assert_eq!(code, Some(0), "g = {g}");
+        solved(&v);
+        assert_eq!(v["rho"]["verified"], true);
+        assert_eq!(v["group"]["order_source"], "jacobi-sum (exact #Jac)");
+    }
+}
+
+#[test]
+fn hyperelliptic_genus_eight_sixteen_and_thirty_two() {
+    // Genus 8: Jacobi-sum family, B = 2 (thousands of places, sparse solve).
+    let (code, v) = hec(&["run", "--genus", "8", "--n-bits", "16,40"]);
+    assert_eq!(code, Some(0));
+    solved(&v);
+    assert_eq!(v["plan"]["bound"], 2);
+    // Genus 16 and 32: random curves over F_3, the order from the relation
+    // lattice, certified on every factor-base place.
+    for g in ["16", "32"] {
+        let (code, v) = hec(&["run", "--genus", g, "--n-bits", "8,40"]);
+        assert_eq!(code, Some(0), "g = {g}");
+        solved(&v);
+        assert_eq!(v["shape"]["p"], 3);
+        assert!(v["group"]["order_source"]
+            .as_str()
+            .unwrap()
+            .starts_with("relation lattice"));
+    }
+}
+
+#[test]
+fn plane_quartics_use_line_relations() {
+    for model in ["picard", "quartic-y4"] {
+        let (code, v) = hec(&["run", "--model", model, "--n-bits", "12,30", "--rho"]);
+        assert_eq!(code, Some(0), "{model}");
+        solved(&v);
+        assert_eq!(v["shape"]["plane_quartic"], true);
+        assert_eq!(v["plan"]["relation_source"], "lines");
+        assert_eq!(v["plan"]["line_residual_degree"], 2);
+        assert_eq!(v["shape"]["genus"], 3);
+        // Lines through two places leave two points: about half split.
+        assert!(v["relations"]["line_smooth_rate"].as_f64().unwrap() > 0.3);
+        assert_eq!(v["rho"]["verified"], true);
+    }
+    // A random Picard curve: exact order from the L-polynomial.
+    let (code, v) = hec(&[
+        "run", "--model", "picard", "--source", "random", "--p", "97",
+    ]);
+    assert_eq!(code, Some(0));
+    solved(&v);
+    assert!(v["group"]["order_source"]
+        .as_str()
+        .unwrap()
+        .starts_with("L-polynomial"));
+}
+
+#[test]
+fn custom_curves_take_f_and_count_their_order() {
+    // y^2 = x^5 + 3x^3 + 2x^2 + x + 1 over F_1009, genus 2.
+    let (code, v) = hec(&["run", "--p", "1009", "--f", "1,1,2,3,0,1"]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert_eq!(v["shape"]["source"], "custom");
+    assert_eq!(v["shape"]["genus"], 2);
+    // A Picard curve y^3 = x^4 + 2x + 5 over F_103.
+    let (code, v) = hec(&["run", "--model", "picard", "--p", "103", "--f", "5,2,0,0,1"]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+}
+
+#[test]
+fn inspect_plans_genus_thirty_two_and_instance_prints_the_target() {
+    let (code, v) = hec(&["inspect", "--genus", "32"]);
+    assert_eq!(code, Some(0));
+    assert_eq!(v["shape"]["genus"], 32);
+    assert_eq!(v["line_relations"]["residual_degree"], 32);
+    assert!(v["bound_walk"].as_u64().unwrap() >= 5);
+    let (code, v) = hec(&["instance", "--model", "picard", "--n-bits", "12,30"]);
+    assert_eq!(code, Some(0));
+    assert!(v["instance"]["planted_k"].is_string());
+    assert!(v["instance"]["d1"]["ideal_hnf"].is_array());
+}
+
+#[test]
+fn a_small_sweep_and_usage_errors() {
+    let (code, v) = hec(&[
+        "sweep",
+        "--models",
+        "hyperelliptic,picard,superelliptic",
+        "--genera",
+        "2..4",
+        "--n-bits",
+        "12,24",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["all_verified"], true);
+    // hyperelliptic 2,3,4 + picard 3 + superelliptic 2 (y^5 = x^2 + a), 3
+    // (Picard) and 4 (y^3 = x^5 + a) run; picard 2 and 4 are skipped.
+    assert_eq!(v["cells_run"], 7, "{v:#}");
+    assert_eq!(v["cells_skipped"], 2, "{v:#}");
+    let (code, v) = hec(&["run", "--model", "picard", "--genus", "4"]);
+    assert_eq!(code, Some(2), "{v:#}");
+    assert_eq!(v["status"], "error");
+}
