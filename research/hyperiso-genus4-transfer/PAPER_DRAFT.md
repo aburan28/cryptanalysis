@@ -20,7 +20,17 @@ the walk: over isogeny classes, the ratio of non-hyperelliptic Jacobians to ppav
 (1/2)·q^{−c(g)}(1+o(1)) with c(g) = (g−2)(g−3)/2 (Torelli + a proved curve count q^{3g−3}(1+O(q^{−1/2}))
 + DiPippo–Howe + Howe), so only the *concentration* (no clustering of Jacobians into few classes)
 remains heuristic — and we verify on complete LMFDB data that the ratio of means equals the mean
-per-class density to within 0.01, with Poisson-level dispersion. (4) We implement the (2,…,2)-isogeny walk over finite fields: starts certified by the full set of quartic Riemann relations (0 violations in ~190 non-degenerate instances at every curve, prime and basis tested), steps validated against the direct theta series and against explicit lattice quotients, and a linear dictionary between theta characteristics and 2-torsion points under which all 2295 Lagrangians are isotropic and which is reproduced under a change of basis. An exact Schottky census of the (2,2,2,2)-quotients of hyperelliptic genus-4 Jacobians (four curves, primes 19, 31, 59) finds NO quotient that is a non-hyperelliptic Jacobian in characteristic zero. An earlier computation seemed to show a positive, q-independent number of such quotients; we trace that to three artefacts - a file race between concurrent runs that made all primes share one computation, a reversed composition order in the kernel bookkeeping (so that only 538 distinct kernels had been examined), and accidental zeros of the nonzero Schottky value modulo single primes, which occur for about 1/p of the kernels at each prime. Hence the (2,…,2)-graph does not over-represent Jacobians at the hyperelliptic start and the walk length of Theorem 6 keeps its original q^{c(g)}. A random walk over F₁₉ did reach hyperelliptic-pattern Jacobians from non-Jacobian states, with every codomain passing the relation checks. (5) We record the obstructions that rule the method out
+per-class density to within 0.01, with Poisson-level dispersion. (4) We implement the (2,…,2)-isogeny walk over finite fields: starts certified by the full set of quartic Riemann relations (0 violations in ~190 non-degenerate instances at every curve, prime and basis tested), steps validated against the direct theta series and against explicit lattice quotients, and a linear dictionary between theta characteristics and 2-torsion points under which all 2295 Lagrangians are isotropic and which is reproduced under a change of basis. An exact Schottky census of the (2,2,2,2)-quotients of hyperelliptic genus-4 Jacobians (four curves,
+primes 19, 31, 59) finds NO genuine Jacobian quotient at all: every Schottky zero is either an accidental
+zero of a nonzero value (rate ~0.6-0.8/p per kernel; re-certified hits at a second prime have J != 0) or a
+rare coincidence of that law (one triple hit, a ~3 % event). An earlier version of this computation seemed to
+show a positive, q-independent number of non-hyperelliptic Jacobian quotients; we trace that to a file race
+between concurrent runs (making all primes share one computation), a reversed composition order in the kernel
+bookkeeping (so only 538 distinct kernels had been examined), and accidental zeros modulo single primes. The
+(2,…,2)-graph therefore does not over-represent Jacobians at the hyperelliptic start, and the walk length of
+Theorem 6 keeps its original q^{c(g)}. As a by-product we validate an inverse-Thomae reconstruction of a
+hyperelliptic genus-4 curve from its theta constants (two curves, branch points recovered to 1e-11 up to
+PGL_2). (5) We record the obstructions that rule the method out
 for genus 2 (simplicity) and genus 5 (density), the disconnection of single-prime isogeny graphs
 which forces the walk to use several primes, and the literature status of each assumption.
 The genus-4 statement is conditional on the concentration assumption and on reachability; every
@@ -287,26 +297,18 @@ c·(−1)^{wt ε}/D_ε match the numerically computed theta constants of the sam
 common scale, uniquely, to 10⁻¹¹, while Thomae values from wrong branch points fail completely
 (0/15 in 12/12 trials).
 (f) *Corrected Schottky census of the (2,2,2,2)-graph at a hyperelliptic genus-4 start* ([C], new; Sec. 6b).
-Four curves with rational Weierstrass points, primes 19, 31, 59, corrected word->kernel tracking, race-free
-scripts. All ten runs complete (2295 kernels each): 509 hits in 22 950 (kernel, prime) pairs, with per-prime rates
-3.1 % (q = 19), 2.6 % (q = 31), 1.4 % (q = 59) - about 0.6-0.8 over p. Every hit is a genuine level-4 null point
-(exactly one 1024-pattern anchor coset, 0 violations in ~190 fresh relation instances) whose nonzero Schottky value
-happens to be divisible by the chosen prime: an accidental zero. All multi-prime hits but one are refuted by a third
-prime. The exception is one genuine quotient of curve 1 (a Richelot-type kernel, pairs [W1W5][W2W9][W3W4][W6W10][W7W8]):
-J = 0 with 126 nonzero constants at q = 19, 31 AND 59, not the start (not proportional, not a 2-torsion translate) -
-a genuinely different HYPERELLIPTIC Jacobian. No genuine non-hyperelliptic Jacobian quotient exists in the census.
-This is the codimension count: for a fixed kernel type the condition is a hypersurface in the 9-dimensional
-hyperelliptic moduli, so a generic curve has none (the Prym locus is dense in A_4, Debarre-Smith, so there is no
-Prym obstruction in dimension 4 either). The one-step transfer from hyperelliptic genus-4 curves to
-non-hyperelliptic Jacobians thus does not exist; the walk of Theorem 6, whose density assumption applies to
-quotients of NON-Jacobian ppavs, is the only route to q^{4/3}. By contrast, the same
-random walk (same seeds) reaches hyperelliptic Jacobians at steps 2 and 4 for all three primes, and the step-1
-non-Jacobian ppav has the same four hyperelliptic Jacobian quotients at q = 31 and q = 59. So in genus 4 the
-hyperelliptic locus is connected by two-step chains through non-Jacobian ppavs, while the direct (2,2,2,2)-quotients
-of a hyperelliptic Jacobian are never Jacobians among the kernels examined - the opposite of genus 3, and consistent
-with the ppav density (A1) without over-representation.
+Four curves with rational Weierstrass points, primes 19, 31, 59, corrected word->kernel tracking, race-free scripts.
+All ten runs complete (2295 kernels each): 509 hits in 22 950 (kernel, prime) pairs; per-prime rates 3.1 % (q = 19),
+2.6 % (q = 31), 1.4 % (q = 59) - about 0.6-0.8 over p. Every hit is a genuine level-4 null point (one 1024-pattern
+anchor coset, 0 violations in ~190 fresh relation instances) whose nonzero Schottky value happens to be divisible by
+the chosen prime - an accidental zero. Multi-prime hits are explained by the same law (expected ~2.5 doubles at
+(19,31) and ~0.8 at (31,59); observed 4 and 3) and are refuted at a third prime; the single triple hit is a ~3 %
+coincidence. For the triple hit the scale-invariant Schottky ratio |J|/max|pi_i|^2 is 1.71 (a genuine Jacobian
+gives 1e-24) and the inverse-Thomae reconstruction does not converge, so it is not a Jacobian either. As a
+by-product, the inverse-Thomae reconstruction (branch points from |theta|^4) was validated on two curves to 1e-11.
+ZERO genuine Jacobian quotients; the one-step transfer does not exist.
 
-Nothing here tests (A2) beyond genus 2 at q ≤ 5 (the genus-4 mixing question is open).
+Nothing here tests (A2) beyond genus 2 at q <= 5 (the genus-4 mixing question is open).
 
 ## 6. Status per genus
 
@@ -343,29 +345,28 @@ N_S(c) = N₁(Sc) on all 256 characteristics. 2-Torsion points are pairs and 4-s
 points; exactly 945 kernels are Richelot-type (a perfect matching: 5 pairs, 10 four-sets) and 1350 have one
 pair-element and 14 four-sets; no other type exists.
 
-*The census.* With reversed words, race-free scripts and data assertions, the Schottky form is being evaluated on all
-2295 quotients of each start (four curves; primes 19, 31, 59). Result for the first 600-700 kernels of every run: 151 hits
-in 6300 (kernel, prime) pairs; per prime 3.3 % (q = 19), 2.8 % (q = 31), 1.5 % (q = 59) - roughly 0.6-0.9/p -
-and NO kernel with J = 0 at two primes. The kernels with J = 0 DIFFER between primes - e.g. for curve 1 the kernels {T_02, T_13 T_11, T_13 T_01, T_23 T_01, Dshear13 T_33
-T_00} are Jacobian at q = 31 and not at q = 59, where the same kernels give a clean valid state (one quadratic
-coset of anchor patterns) with J ≠ 0 everywhere. Since J = 0 in characteristic zero would force J = 0 at every
-prime, these zeros are accidental: the nonzero Schottky value is divisible by a prime above 31 but by none above
-59. The rate (1.95 % overall, decreasing like 1/p) is of the order of the norm-divisibility heuristic.
-In the full census no (2,2,2,2)-quotient of a hyperelliptic genus-4 Jacobian is a NON-hyperelliptic Jacobian in
-characteristic zero, and exactly one (curve 1, Richelot-type) is a hyperelliptic Jacobian.
+*The census.* With reversed words, race-free scripts and data assertions, the Schottky form was evaluated on all
+2295 quotients of each start (four curves; primes 19, 31, 59; all ten runs complete: 22 950 kernel-prime pairs).
+509 hits = 2.2 %; per-prime rates 3.1 % (q = 19), 2.6 % (q = 31), 1.4 % (q = 59), i.e. about 0.6-0.8/p. Every hit is
+a genuine level-4 null point (exactly one 1024-pattern anchor coset, 0 violations in ~190 fresh relation instances)
+whose nonzero Schottky value happens to be divisible by the chosen prime: an accidental zero. Multi-prime hits follow
+the same law (expected ~2.5 doubles at (19,31) and ~0.8 at (31,59) among 2295 kernels; observed 4 and 3) and are
+refuted at a third prime. The single triple hit is a ~3 % coincidence of the law: its scale-invariant Schottky ratio
+|J|/max|pi_i|^2 is 1.71 (a genuine Jacobian gives 1e-24), and the inverse-Thomae reconstruction does not converge for
+it. So the full census finds ZERO genuine Jacobian quotients: no (2,2,2,2)-quotient of these hyperelliptic genus-4
+Jacobians is a Jacobian in characteristic zero.
 
-*Three corrections.* A first version of this census reported 10 and 24 "q-independent" Jacobian quotients and
+*Four corrections.* A first version of this census reported 10 and 24 "q-independent" Jacobian quotients and
 was the basis of a claim that the transfer is a single isogeny. The errors were: (a) concurrent census scripts
 shared one temporary definition file, so all primes ran the same computation (manufacturing q-independence and
-duplicating one curve as "two curves"); (b) the word-to-kernel bookkeeping used the forward composition order,
-so the "2295 kernels" were 538 distinct kernels with wrong names; (c) the hits themselves were the accidental
-zeros above. All counts and consequences of that version are withdrawn; the two structural facts survive: the
-2-adic field tower for long (2,…,2)-chains, and a prime-independent structural fact: the same random walk
-(same seeds) reaches HYPERELLIPTIC Jacobians (J = 0, 126 nonzero constants, relation-certified codomains) at
-steps 2 and 4 for q = 19, 31 and 59 alike, and the step-1 non-Jacobian ppav has the same four hyperelliptic
-Jacobian quotients at q = 31 and q = 59 (about 8 % of its (2,2,2,2)-quotients). In genus 4 the hyperelliptic
-locus is thus connected by two-step chains through non-Jacobian ppavs, while its direct (2,2,2,2)-quotients are
-never Jacobians - the opposite of the genus-3 picture (Smith), and useless for the transfer.
+duplicating one curve as "two curves"); (b) the word-to-kernel bookkeeping used the forward composition order, so
+the "2295 kernels" were 538 distinct kernels with wrong names; (c) the hits themselves were the accidental zeros
+above; and (d) a transient claim of one genuine hyperelliptic quotient (J = 0 at three primes with 126 nonzero
+constants) was based on an absolute Schottky value dominated by tiny coset products - the scale-invariant ratio is
+1.71, so it is not a Jacobian, and the inverse-Thomae reconstruction confirms it (while the reconstruction tool is
+validated on two genuine curves to 1e-11). All counts and consequences of the early version are withdrawn; the
+structural facts that survive are the 2-adic field tower for long (2,…,2)-chains and the richness of the (2,…,2)-graph
+in hyperelliptic-pattern Jacobian states reached from NON-Jacobian states in the random walk.
 
 ## 7. Open problems
 
