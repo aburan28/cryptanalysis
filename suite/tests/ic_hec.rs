@@ -86,7 +86,7 @@ fn hyperelliptic_genus_eight_sixteen_and_thirty_two() {
 #[test]
 fn plane_quartics_use_line_relations() {
     for model in ["picard", "quartic-y4"] {
-        let (code, v) = hec(&["run", "--model", model, "--n-bits", "12,30", "--rho"]);
+        let (code, v) = hec(&["run", "--model", model, "--rho"]);
         assert_eq!(code, Some(0), "{model}");
         solved(&v);
         assert_eq!(v["shape"]["plane_quartic"], true);
@@ -97,6 +97,15 @@ fn plane_quartics_use_line_relations() {
         assert!(v["relations"]["line_smooth_rate"].as_f64().unwrap() > 0.3);
         assert_eq!(v["rho"]["verified"], true);
     }
+    // Over F_37 only about 57 lines meet the curve in four rational points,
+    // too few to fill the base: the plan takes the walk there.
+    let (code, v) = hec(&[
+        "run", "--model", "picard", "--min-p", "37", "--n-bits", "8,30",
+    ]);
+    assert_eq!(code, Some(0));
+    solved(&v);
+    assert_eq!(v["shape"]["p"], 37);
+    assert_eq!(v["plan"]["relation_source"], "walk", "{:#}", v["plan"]);
     // A random Picard curve: exact order from the L-polynomial.
     let (code, v) = hec(&[
         "run", "--model", "picard", "--source", "random", "--p", "97",

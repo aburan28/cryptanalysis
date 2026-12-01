@@ -1161,11 +1161,29 @@ pub struct BoundCandidate {
     /// Smoothness of a degree-`g` divisor (walk) and of the line residual.
     pub walk_smooth_probability: f64,
     pub line_smooth_probability: Option<f64>,
+    /// Expected number of distinct lines `y − L(x)` (`deg L ≤ ℓ`) whose
+    /// whole zero divisor lies on places of degree `≤ B`:
+    /// `p^(ℓ+1) ·` P(a degree-`max(mℓ, n)` zero divisor splits).
+    pub line_capacity: Option<f64>,
+    /// Lines leave fewer points than a reduced divisor (`r < g`), their
+    /// family is large enough (`≥ 2×` the relations needed) and they need
+    /// fewer trials than the walk.
+    pub use_lines: bool,
     pub predicted_trials: f64,
-    /// `predicted_trials + places²/16`: the relation search against a
-    /// linear-algebra proxy. A heuristic for choosing `B`, not a cost model.
+    /// `predicted_trials + places²/256`: the relation search against a
+    /// proxy for the sparse solve. A heuristic for choosing `B`, not a cost
+    /// model.
     pub score: f64,
     pub admissible: bool,
+}
+
+/// Shape of the line relations for [`plan_bounds`]: residual degree `r`,
+/// interpolation degree `ℓ` and full zero-divisor degree `max(mℓ, n)`.
+#[derive(Clone, Copy, Debug)]
+pub struct LineShape {
+    pub residual: usize,
+    pub degree: usize,
+    pub full_degree: usize,
 }
 
 /// Score `B = 1, 2, …` for a run; the admissible minimum is the plan.
@@ -1174,7 +1192,7 @@ pub fn plan_bounds(
     p: u64,
     genus: u32,
     m: u32,
-    lines: Option<usize>,
+    lines: Option<LineShape>,
     extra: usize,
     anchors: usize,
     fb_cap: usize,
@@ -1187,12 +1205,25 @@ pub fn plan_bounds(
         enumeration += (p as f64).powi(b as i32);
         let places = places_estimate(p, b);
         let walk = divisor_smooth_probability(p, m, g, b, SmoothKind::Walk, None);
-        let line = lines.map(|r| divisor_smooth_probability(p, m, r, b, SmoothKind::Line, None));
+        let line =
+            lines.map(|l| divisor_smooth_probability(p, m, l.residual, b, SmoothKind::Line, None));
+        let capacity = lines.map(|l| {
+            (p as f64).powi(l.degree as i32 + 1)
+                * divisor_smooth_probability(p, m, l.full_degree, b, SmoothKind::Line, None)
+        });
         // Vertical relations cover about a 1/m share of the unknowns.
         let needed = places * (1.0 - 1.0 / m as f64) + extra as f64;
-        let trials = match line {
-            Some(lp) => (needed - anchors as f64).max(1.0) / lp + anchors as f64 / walk,
-            None => needed / walk,
+        let walk_trials = needed / walk;
+        let line_trials =
+            line.map(|lp| (needed - anchors as f64).max(1.0) / lp + anchors as f64 / walk);
+        let use_lines = match (lines, line_trials, capacity) {
+            (Some(l), Some(t), Some(c)) => l.residual < g && c >= 2.0 * needed && t < walk_trials,
+            _ => false,
+        };
+        let trials = if use_lines {
+            line_trials.unwrap_or(walk_trials)
+        } else {
+            walk_trials
         };
         let admissible =
             enumeration <= 1.0e8 && places <= fb_cap as f64 && places >= (g + 2) as f64;
@@ -1201,8 +1232,10 @@ pub fn plan_bounds(
             places_estimate: places,
             walk_smooth_probability: walk,
             line_smooth_probability: line,
+            line_capacity: capacity,
+            use_lines,
             predicted_trials: trials,
-            score: trials + places * places / 16.0,
+            score: trials + places * places / 256.0,
             admissible,
         });
         if enumeration > 1.0e8 || places > fb_cap as f64 * 4.0 {
@@ -1365,10 +1398,10 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
     let (ell_best, _) = best_line_degree(prep.m, deg_f);
     let ell = params.line_degree.unwrap_or(ell_best);
     let r_line = residual_degree(prep.m, deg_f, ell);
-    let source = match params.relations {
-        RelationSource::Auto if r_line < g => RelationSource::Lines,
-        RelationSource::Auto => RelationSource::Walk,
-        s => s,
+    let shape = LineShape {
+        residual: r_line,
+        degree: ell,
+        full_degree: (prep.m as usize * ell).max(deg_f),
     };
     let need_lattice = prep.planted.is_none();
     let cap = if need_lattice {
@@ -1380,7 +1413,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
         p,
         prep.genus,
         prep.m,
-        (source == RelationSource::Lines).then_some(r_line),
+        (params.relations != RelationSource::Walk).then_some(shape),
         params.extra,
         params.anchors,
         cap,
@@ -1392,6 +1425,15 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
             "no factor-base bound fits the cap of {cap} places at p = {p}, genus {g}; \
              give --bound, a smaller --p or a larger cap"
         ))?,
+    };
+    // Auto: lines where the plan finds their family large enough and their
+    // trials fewer than the walk's at this bound.
+    let source = match params.relations {
+        RelationSource::Auto if plan.iter().any(|c| c.bound == bound && c.use_lines) => {
+            RelationSource::Lines
+        }
+        RelationSource::Auto => RelationSource::Walk,
+        s => s,
     };
     let mut notes: Vec<String> = Vec::new();
     let mut fb = build_factor_base(&prep.curve, bound, &mut rng).map_err(err)?;
@@ -1869,6 +1911,11 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
     let g = prep.genus as usize;
     let deg_f = prep.curve.rhs_degree();
     let (ell, r) = best_line_degree(prep.m, deg_f);
+    let shape = LineShape {
+        residual: r,
+        degree: ell,
+        full_degree: (prep.m as usize * ell).max(deg_f),
+    };
     let plan_walk = plan_bounds(
         prep.p,
         prep.genus,
@@ -1883,7 +1930,7 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         prep.p,
         prep.genus,
         prep.m,
-        Some(r),
+        Some(shape),
         params.extra,
         params.anchors,
         params.fb_cap,
@@ -2017,7 +2064,9 @@ mod tests {
     #[test]
     fn plane_quartics_solve_with_line_relations() {
         for model in [Model::Picard, Model::QuarticY4] {
-            let v = quick(model, None, None);
+            let mut spec = CurveSpec::new(model);
+            spec.n_bits = (16, 40);
+            let v = run_any(prepare(&spec).unwrap(), &RunParams::default()).unwrap();
             assert_eq!(v["status"], "complete", "{v:#}");
             assert_eq!(v["plan"]["relation_source"], "lines");
             assert_eq!(v["plan"]["line_residual_degree"], 2);
