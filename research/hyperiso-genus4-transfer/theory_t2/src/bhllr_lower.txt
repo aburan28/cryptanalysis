@@ -1,0 +1,1302 @@
+                                             LOWER BOUNDS ON THE MAXIMAL NUMBER OF RATIONAL POINTS ON
+                                                             CURVES OVER FINITE FIELDS
+
+                                           JONAS BERGSTRÖM, EVERETT W. HOWE, ELISA LORENZO GARCÍA, AND CHRISTOPHE RITZENTHALER
+
+
+                                                    Abstract. For a given genus g ≥ 1, we give lower bounds for the maximal number of rational points on
+                                                    a smooth projective absolutely irreducible curve of genus g over Fq . As a consequence of Katz–Sarnak
+                                                    theory, we first get for any given g > 0, any ε > 0 and all q large enough, the existence of a curve of
+                                                                                                  √
+                                                    genus g over Fq with at least 1 + q + (2g − ε) q rational points. Then using sums of powers of traces
+
+
+
+
+arXiv:2204.08551v2 [math.NT] 29 Apr 2022
+                                                                                                                                        √
+                                                    of Frobenius of hyperelliptic curves, we get a lower bound of the form 1 + q + 1.71 q valid for g ≥ 3
+                                                    and odd q ≥ 11. Finally, explicit constructions of towers of curves improve this result, with a bound of
+                                                                      √
+                                                    the form 1 + q + 4 q − 32 valid for all g ≥ 2 and for all q.
+
+
+
+
+                                                                                             1. Introduction
+
+                                              Researchers who study Nq (g), the maximal number of rational points on curves1 of genus g over a
+                                           finite field Fq , generally follow the lead of Serre’s 1985 Harvard lectures [Ser20] and focus on two cases:
+                                           one in which q is fixed and the genus goes to infinity, and one in which g is fixed and q varies. In the
+                                           first case, a great number of results have been achieved that control the asymptotic behavior of the ratio
+                                           Nq (g)/g; see [Bee22] and the references there. In the second case, while a closed formula is known for
+                                           Nq (0), Nq (1) [Deu41] and Nq (2) [Ser83], the exact nature of the growth of Nq (g) for fixed q remains open
+                                           in general. One of the tantalizing challenges already proposed in [Ser20, Sec. 4.3] is to determine whether
+                                                                                                                                                   √
+                                           for every g, the value Nq (g) remains at a bounded distance from the Hasse–Weil bound 1 + q + 2g q
+                                           for all q, as is the case for g = 0, 1 and 2. It is hard even to get good heuristics for this question (see
+                                           our attempt in remark 2.5), and in a recent personal communication J-P. Serre raised a less ambitious
+                                           question: Is it possible to give for each g a positive constant c such that for all sufficiently large q, we
+                                                                   √
+                                           have Nq (g) ≥ 1 + q + c q ? In this paper we provide several methods that lead to a positive answer to
+                                           the question, even when we limit our consideration to hyperelliptic curves.
+
+
+                                              Serre not only asked this question but also suggested that it might be answered through the considera-
+                                           tion of the (weighted) sum Sn (q, Hg ) of the n-th powers of the traces of Frobenius of genus-g hyperelliptic
+                                           curves over Fq , for even n. This strategy is at the root of the computations we present in Section 3,
+                                           which is chronologically the first path we followed. Using the explicit formula from [Ber09] for n = 6,
+                                                                                                                          √
+                                           one finds for instance that for g ≥ 3 and q ≥ 25, we have Nq (g) ≥ 1 + q + 1.55 q.
+
+
+                                              We then quickly realized that by using Katz–Sarnak theory, one can actually get an optimal result
+                                           of this flavor, namely that for every ε > 0 and every g, one can find a q0 such that for q > q0 , one has
+                                                                    √
+                                           Nq (g) ≥ 1 + q + (2g − ε) q (see Corollary 2.3). We were surprised to find no trace of this result in the
+
+                                              Date: April 29, 2022.
+                                              2020 Mathematics Subject Classification. 11G20, 14H25, 14H30, 11R45.
+                                              Key words and phrases. Katz–Sarnak theory; distribution; moments; explicit construction.
+                                              1Throughout this paper, the word ‘curve’ will always mean a projective, absolutely irreducible, smooth variety of
+
+                                           dimension 1.
+                                                                                                       1
+existing literature, as it can be derived easily. Notice though that a related result appears already in
+                                                                                                 p
+[Ser20, rem. 1.1.2]: For every curve C/Fq and ε > 0, we have |#C(Fqi ) − (q i + 1)| ≥ (2g − ε) q i for
+infinitely many i.
+  One drawback of the method used in Section 2 in comparison with the one in Section 3 is of course
+that the value of q0 is unknown. It is then tempting to push the method of Section 3 using Sn (q, Hg )
+further on, in particular since one shows in Theorem 3.9 that the limit when n goes to infinity of
+                                                                1
+                                                     S2n (q, Hg ) 2n
+                                     a2n (g) := lim 2g−1+i/2
+                                                 q→∞ q
+
+is 2g. This proves that the strategy using moments provides the same asymptotic bound as Katz–Sarnak.
+But the lack of an explicit formula for S2n (q, Hg ) when n is large also prevents us from giving an explicit
+value for q0 . Interestingly though, one can show that a2n (g) can also be efficiently computed using a
+representation of USp2g ; see Theorem 3.8.
+
+
+  In Section 4 we develop yet another approach, which surpasses our best lower bounds from Section 3:
+We show that under relatively mild hypotheses, a hyperelliptic curve C of genus g can be covered by
+hyperelliptic curves of genus 2g and 2g + 1 that have at least as many rational points as does C. By
+                                                                                       √
+starting with well-chosen hyperelliptic curves of genus 2 and 3 with at least 1 + q + 4 q − 32 points, we
+can recursively construct a hyperellipic curve of any desired genus that has at least this many rational
+points. This lower bound is obviously smaller than the one we obtain using the Katz–Sarnak approach,
+but it is better than the one we find using the first few values of Sn (q, Hg ), and it applies to all q. The
+method also suggests an algorithm for producing an explicit curve of any given genus that surpasses this
+lower bound; see Section 4.3.
+
+
+Acknowledgement. The idea of using sums of powers of traces of Frobenius over the collection of all
+genus-g hyperelliptic curves, which we use in Section 3, was suggested to us in a personal communication
+by J-P. Serre. We want to thank him for his generous input, which initiated this whole project. We
+also thank Markus Kirschmer for his help with the mass formulae in remark 2.5. Finally, we thank Jeff
+Achter, Anna Cadoret, Adrian Diaconu, and Rachel Pries for their helpful comments on the first version
+of this paper.
+
+                        2. Lower bounds from Katz–Sarnak distribution
+
+  For g ≥ 2, let Mg denote the (coarse) moduli space of smooth projective genus-g curves, and let Hg
+denote the subspace of hyperelliptic curves. Note that Mg (Fq ) and Hg (Fq ) consist of Fq -isomorphism
+classes of curves that have models over Fq . Let M′g (Fq ) and Hg′ (Fq ) denote the sets of Fq -isomorphism
+classes of (the appropriate types of) curves over Fq .
+
+Theorem 2.1 (Katz–Sarnak, [KS99, Th. 10.7.12 and 10.8.2]). Fix g ≥ 2. Let m be the Haar measure
+on USp2g , the compact symplectic group. If f is a continuous function on USp2g that is constant on the
+conjugacy classes, then
+                                                                     1                           f ◦ h(θC )
+     Z                   Z                                                            X
+              f (m) dm =                f ◦ h(θ) dµg (θ) =                   ·                              + O(q −1/2 ) ,
+      m∈USp2g                θ∈[0,π]g                              #Mg (Fq )                    # AutFq (C)
+                                                                                  C∈M′g (Fq )
+
+where θC = (θ1 , . . . , θg ) ∈ [0, π]g are the Frobenius angles of the Jacobian of C, where h is the function
+given by
+                           h(θ1 , . . . , θg ) = diag(eiθ1 , . . . , eiθg , e−iθ1 , . . . , e−iθg ) ,
+                                                               2
+and where dµg (θ) = δg (θ) dθ1 · · · dθg is the density measure with
+                                     1 Y                            2 Y 2           
+                         δg (θ) =            2 cos(θj ) − 2 cos(θk )        sin2 (θj ) .
+                                     g!                                j
+                                                                          π
+                                       j<k
+
+The same holds when one replaces Mg with Hg .
+
+   As a consequence of Theorem 2.1, we obtain the following result. For Mg this is [Lac16, Cor. 4.3]; the
+proof for Hg follows the same argument presented in [Lac16].
+                                                                                √
+Proposition 2.2. Fix g ≥ 2. For a genus-g curve we write #C(Fq ) = 1 + q + τ (C) q. Then we have
+                         #{C ∈ M′g (Fq ), τ (C) ≤ x}
+                                                         = F (x) + O(q −1/2 ) ,
+                                #Mg (Fq )
+where F (x) = Ax dµg and Ax = {(θ1 , ..., θg ) ∈ [0, π]g :
+             R                                             P
+                                                              j 2 cos θj ≤ x}. The same holds when one
+replaces Mg with Hg .                                                                                      
+
+Corollary 2.3. Fix g ≥ 2 and ε > 0. For all sufficiently large q, there exist hyperelliptic genus-g curves
+                                                √                                      √
+C/Fq and C ′ /Fq with #C(Fq ) ≥ 1 + q + (2g − ε) q and #C ′ (Fq ) ≤ 1 + q − (2g − ε) q.
+
+Proof. Applying Proposition 2.2 to Hg , we find that for q large enough there exists c > 0 such that
+                            #{C ∈ Hg′ (Fq ), τ (C) ≤ 2g − ε}                 c
+                                                             − F (2g − ε) ≤ 1/2 .
+                                       #Hg (Fq )                           q
+Since F : R → [0, 1] does not depend on q and is a continuous, non-negative, strictly increasing function
+on [−2g, 2g] with F (2g) = 1, we have also, for q large enough,
+                                                               c      1
+                                        F (2g − ε) ≤ 1 −           − 2g−1 .
+                                                             q 1/2  q
+Hence,
+                   #{C ∈ Hg′ (Fq ), |τ (C)| ≤ 2g − ε}                  c          1
+                                                      ≤ F (2g − ε) + 1/2 ≤ 1 − 2g−1 .
+                               #Hg (Fq )                             q          q
+Since #Hg (Fq ) = q 2g−1 [BG01, Prop. 7.1, p. 87], multiplying the previous inequality by this cardinality,
+                                                                                    √
+we see that there exists a hyperelliptic curve C/Fq with #C(Fq ) ≥ 1 + q + (2g − ε) q points. Taking its
+quadratic twist C ′ gives the other inequality.                                                            
+
+Remark 2.4. Actually, the theory of Katz–Sarnak (in particular [KS99, 9.6.10]) allows us to prove a
+similar result for low-dimensional families of curves. For a given prime ℓ, let S be a connected normal
+scheme, separated and of finite type over Z[1/ℓ]. Let X/S be a smooth scheme such that for each finite
+field k of characteristic different from ℓ and each point s ∈ S(k), Xs /k is a curve of genus g. We assume
+that for each Xs the geometric monodromy group satisfies [KS99, 9.3.7.2]; in particular, it is conjugate
+in GL2g to a constant group. Examples of such families include for instance the generic element of the
+one-parameter families y 2 = f (x)(x−t) of hyperelliptic curves [Hal08] or cyclic triple covers of P1 [AP07].
+   Now we simply assume that the dimension of the image of S ⊗ k̄ in the moduli space is at least 1.
+Then there exists a function g(q) going to infinity such that #S(Fq ) ≥ g(q). Moreover, Katz–Sarnak
+implies that for x ∈ [−2g, 2g],
+                                  #{s ∈ S(Fq ), |τ (Xs )| ≤ x}
+                                                               − F (x) ≤ f (q)
+                                          #S(Fq )
+for a strictly increasing distribution function F (x) and a decreasing function f (q) going to 0.
+                                                                        1
+   Given ε > 0, let q be large enough so that F (2g − ε) ≤ 1 − f (q) − g(q) . Then
+                        #{s ∈ S(Fq ), |τ (Xs )| ≤ 2g − ε}      1     #S(Fq ) − 1
+                                                          ≤1−      ≤             ,
+                                   #S(Fq )                    g(q)    #S(Fq )
+                                                         3
+                                                                                         √
+which shows there is at least one curve in the family X/S with more than 1 + q + (2g − ε) q points.
+More generally, this argument can be adapted to prove the existence of a curve with number of points
+                                √                  √
+in the interval [1 + q + (a − ε) q, 1 + q + (a + ε) q] for any a with −2g ≤ a ≤ 2g.
+
+Remark 2.5. The lower bound of Corollary 2.3 is of course far from answering Serre’s question on the
+existence of a curve with bounded defect. Even the question of the existence of infinitely many p for
+which there exist defect-0 curves of a fixed genus g over Fp is open. The following is a naive attempt to
+make up our mind on a direction to take for this challenge. The Jacobians of such curves are isogenous
+                                                           √
+to powers of an ordinary elliptic curve E/Fp with trace −⌊2 p⌋. It is tempting to look at the number of
+principally polarized abelian varieties of this type up to isomorphism. Using the equivalence of categories
+[KNRR21, Cor. 3.6], this is the same as counting, up to isometry, unimodular positive definite hermitian
+                                             √
+R-lattices of rank g where R = Z[x]/(x2 + ⌊2 p⌋x + p). When R is maximal, crude estimations of the
+mass formulae and class numbers of [Sie35, Sie37] kindly provided by [Kir22] show that their number
+should be smaller than C(g) × disc(R)g(g+1)/4+o(1) , where C(g) is a constant that does not depend on
+                                   √
+R. Since disc(R) is smaller than 4 p, we get at most pg(g+1)/8+o(1) distinct principally polarized abelian
+                                                                    √
+varieties isogenous to the power of an elliptic curve with trace −⌊2 p⌋. If one makes the assumption that
+Jacobians over Fp are well distributed among principally polarized abelian varieties over Fp , the ‘chance’
+to fall in the Jacobian locus may be estimated as p(3g−3)−g(g+1)/2 . Hence for g > 6, it is heuristically
+unlikely to find a defect-0 curve over Fp when p is large. We believe that the assumption that R be
+maximal is not necessary, but proving this would require a better understanding of the mass formulae
+for non-projective R-lattices.
+
+                         3. Lower bound from explicit power of traces
+
+3.1. Weighted trace powers. Let us define the correct moments we want to compute. If C/Fq is a
+genus-g curve, we denote by [C] the set of representatives of its twists and define
+                                            X (q + 1 − #C ′ (Fq ))n
+                                 sn (C) =                              .                                        (3.1)
+                                            ′
+                                                     # AutFq (C ′ )
+                                                   C ∈[C]
+
+  The following result is probably well known, but we provide a proof for lack of proper reference (note
+that the case s0 (C) = 1 can be found in [vdGvdV92, Prop.5.1]).
+
+Proposition 3.1. For every curve C/Fq and every n ≥ 0, sn (C) is an integer.
+
+  For this, we will need some elementary lemmas. As in [MT10, Prop. 9], let us define for g ∈ AutFq (C),
+the set [g]Fr of elements h such that there exists x ∈ AutFq (C) with h = xg Frx−1 , where Fr is the geometric
+Fq -Frobenius morphism (acting here on x−1 ). To a given set [g]Fr , one can associate a twist C ′ of C.
+
+Lemma 3.2 ([vdGvdV92, Proof of Prop. 5.1]). Let g ∈ AutFq (C) and let C ′ be the twist associated to
+the Frobenius conjugacy class [g]Fr of g. Then # AutFq (C ′ ) · #[g]Fr = # AutFq (C).                              
+
+Lemma 3.3. Let K be a field of characteristic 0, let n and k be positive integers and let G be a finite
+subgroups of GLk (K).
+     (i) For every A, B ∈ Mn (K) we have (A · B)⊗k = A⊗k · B ⊗k .
+    (ii) Hence, the map g 7→ g ⊗n from G to G⊗n ⊆ GLkn (K) induces a surjective morphism on its
+         image Gn .
+                            1                 ⊗n      1
+                                  P                         P
+    (iii) The matrix PGn = #G         g∈G g        = #G n       g∈Gn g is a projection.   Hence its eigenvalues are 0
+         and 1.                                                                                                    
+                                                            4
+   By abuse of notation we denote by g ∈ AutFq (C) the corresponding element in AutFq (Tℓ Jac C) that
+we see as a matrix of size 2g × 2g with coefficients in Zℓ for a prime ℓ 6= p. We denote πC the Frobenius
+endomorphism of Jac C or its matrix for the action on Tℓ Jac C in some arbitrary basis. Let us recall
+from [MT10, Prop. 11] that if C ′ is a twist of C given by an element g ∈ AutFq (C) then πC ′ = πC · g.
+
+Proof of Proposition 3.1. One has
+               X (q + 1 − #C ′ (Fq ))n                  X            (q + 1 − #C ′ (Fq ))n         X          Tr(πC ′ )n
+    sn (C) =                           =                                                   =
+               ′
+                        # AutFq (C ′ )                                   # AutFq (C)                         # AutFq (C)
+                C ∈[C]                               g∈AutFq (C)                               g∈AutFq (C)
+
+                                                                                                      ⊗n
+                   X          Tr((πC ′ )⊗n )         X         Tr((πC · g)⊗n )            X       Tr(πC  · g ⊗n )
+            =                                =                                 =
+                              # AutFq (C)                       # AutFq (C)                        # AutFq (C)
+                g∈AutFq (C)                      g∈AutFq (C)                        g∈AutFq (C)
+                                                                 !
+                  ⊗n              1              X
+                                                                           ⊗n
+            = Tr πC  ·                                    g ⊗n       = Tr(πC  · PGn ) .
+                              # AutFq (C)
+                                            g∈AutFq (C)
+
+   The first equality is by definition, the second one by Lemma 3.2, the third one by the Weil Conjec-
+tures, the fourth one is a classical property of the tensor product of matrices (see for instance [Ser98,
+Chap. 2 Prop. 2]), the fifth one is [MT10, Prop. 11], the sixth one is Lemma 3.3(i), the seventh is the
+commutativity of the sum and the trace of matrices and the eighth is Lemma 3.3(ii).
+   Now, since for every g ∈ AutFq (C) we have g ◦ Fr = Fr ◦ g ′ for some g ′ ∈ AutFq (C), we see that πC
+                                                                                                       n
+
+commutes with PG⊗n , hence the eigenvalues of their product are the product of the eigenvalues. It is
+                                                          ⊗n
+well-known that the eigenvalues of πC , and therefore of πC  , are algebraic integers, and the ones of PGn
+are 0 or 1. We conclude that the trace is an algebraic integer over Zℓ as well. Now the conclusion follows
+since we know that sn (C) is also a rational number, so it must be an integer.                                             
+
+   For X = Mg or Hg we denote by Sn (q, X) the sum of the sn (C) when C runs over the set of Fq -
+isomorphism classes of curves C in X over Fq . Then, for two polynomials f and g, let [f /g] denote the
+polynomial quotient in the Euclidian division of f by g. In Theorem 3.4 and Remark 3.5, the polynomial
+quotients correspond to the stable part of the cohomology, see [MPP19, Section 1.5] together with [Ber09,
+Section 13].
+
+Theorem 3.4. For every g ≥ 2 and prime power q we have
+
+     S2 (q, Hg ) = [q 2g ] − 1
+                    2g 2                 
+                    q (3q + q + 1)           1                          1
+     S4 (q, Hg ) =                          − (q − 1)(q − 2)(q + 1)g 2 + (−q 3 + 2q 2 − 7q + 2)g − 3q + 2
+                             q+1             2                          2
+                    2g        4       2
+                                                  
+                    q (15q + 16q + 2q + 1)             1
+     S6 (q, Hg ) =                       2
+                                                    − (q − 1)(q − 3)(q + 1)(q 3 − 6q 2 + 4q + 13)g 4
+                                 (q + 1)              24
+                           1
+                      − (q + 1)(q − 3)2 (q 3 − 4q 2 + 18q − 3)g 3
+                          12
+                           1
+                      + (q 6 − 9q 5 − 99q 4 + 382q 3 − 469q 2 + 491q − 9)g 2
+                          24
+                           1
+                      + (q 6 − 9q 5 − 19q 4 + 78q 3 − 423q 2 + 567q − 723)g − 15q 2 + 30q − 61
+                          12
+                             5                                   
+                      − δq g(g − 1)(g − 2) (g − 3)(q − 1) − 4 ,
+                             8
+where δq is equal to 1 if q ≡ 0 mod 2 and 0 otherwise.
+
+Proof. In [Ber09, Section 7,10] it is described how to compute Si (q, Hg ) for i = 2, 4 and 6. Note that in
+the notation of [Ber09], Si (q) equals a1i |g .                                                                            
+                                                                 5
+Remark 3.5. From [Ber09, Section 7,10] we see that the information missing to compute S8 (q, Hg ) for
+any g ≥ 3, is S8 (q, M1,1 ), S8 (q, H2 ) and
+                                   X             (q + 1 − #C ′ (Fq ))6 (q + 1 − r1 (C))2
+                                                                                         ,                       (3.2)
+                                                            # AutFq (C)
+                             (C,p)∈M′1,1 (Fq )
+
+
+in the notation of [Ber09, Section 12]. Here, q + 1 − r1 (C) is the number of ramification points over Fq
+of (C, p) as a double cover of P1 . For every q, S8 (q, H2 ) can be determined through the information in
+[Pet15, Theorem 2.1]. A level two structure on an elliptic curve can be described in terms of a marking
+of its ramification points. For odd q, the cohomology of local systems on M1,1 [2] ⊗ Fq (the moduli space
+of elliptic curves with a level two structure) and its structure as a representation of SL(2, F2 ) ∼
+                                                                                                   = S3 , is
+well known via the Eichler–Shimura isomorphism, see [Del71] and [Fal87, Theorem 6]. Using this we can
+also compute (3.2). Putting these results together we find that for every g ≥ 2 and odd q, we have
+               2g
+               q (105q 6 − 105q 5 + 273q 4 − 83q 3 + 66q 2 + 3q + 1)
+                                                                       
+S8 (q, Hg ) =
+                                      (q + 1)3
+                     1
+                −      (q − 1)(q − 3)(q − 4)(q − 5)(q + 1)2 (q 3 − 9q 2 + 15q + 33)g 6
+                   720
+                     1
+                −      (q − 3)(q − 5)(q + 1)(q 6 − 13q 5 + 92q 4 − 280q 3 + 215q 2 + 565q − 100)g 5
+                   240
+                     1
+                +      (q − 3)(q + 1)(q 7 − 18q 6 − 11q 5 + 828q 4 − 3455q 3 + 5826q 2 − 4947q + 48)g 4
+                   144
+                    1
+                + (q − 3)(q 8 − 17q 7 + 55q 6 + 61q 5 − 1329q 4 + 3573q 3 − 3219q 2 + 2095q + 124)g 3
+                   48
+                     1
+                +      (−2q 9 + 40q 8 + 19q 7 − 2480q 6 − 3470q 5 + 52390q 4 − 166449q 3
+                   360
+                                                                            +338580q 2 − 424098q + 453870)g 2
+                    1
+                +      (−q 9 + 20q 8 − 85q 7 − 120q 6 − 214q 5 + 2530q 4 − 22515q 3 + 62220q 2
+                    60
+                                                                                         −127725q + 201870)g
+                − 105q 3 + 420q 2 − 1218q + 2582 .
+
+Theorem 3.6. For every g ≥ 2, prime power q and even n ≥ 2, let aq = (Sn (q, Hg )/q 2g−1+n/2 )1/n .
+                                                                         √
+There exists a hyperelliptic genus g curve C/Fq with #C(Fq ) ≥ 1 + q + aq q and a hyperelliptic curve
+                                    √
+C ′ /Fq with #C ′ (Fq ) ≤ 1 + q − aq q.
+                                                                                             Pq2g−1
+Proof. By the above there are curves C1 , . . . , Cq2g−1 over Fq such that Sn (q) =            i=1    sn (Ci ). Since n
+is even, all sn (Ci ) are non-negative and so there must be a j such that sn (Cj ) ≥ Sn (q)/q 2g−1 . Since
+           P
+s0 (Cj ) = C∈[Cj ] 1/# AutFq (C) = 1, sn (Cj ) can be seen as a weighted average, and it then follows that
+                                                                                                        √
+there is a C ∈ [Cj ] such that (#C(Fq ) − q − 1)n ≥ Sn (q)/q 2g−1 . This shows that #C(Fq ) ≤ q + 1 − aq q
+with aq = (Sn (q)/q 2g−1+n/2 )1/n . The quadratic twist of C gives the curve with the opposite bound.                
+
+   Using the formulas of Theorem 3.4 and Remark 3.5 we get, for i = 2, 4, 6 and 8, concrete lower bounds
+for (Sn (q, Hg )/q 2g−1+n/2 )1/n valid for q large enough.
+                                                                                             √
+Corollary 3.7. There exists a hyperelliptic curve of genus g over Fq with #C(Fq ) ≥ 1 + q + a q with
+       • a = (S4 (q)/q 2g+1 )1/4 ≥ 1.3 when g ≥ 3 and q ≥ 13;
+       • a = (S6 (q)/q 2g+2 )1/6 ≥ 1.55 when g ≥ 3 and q ≥ 25;
+       • a = (S8 (q)/q 2g+3 )1/8 ≥ 1.71 when g ≥ 3 and odd q ≥ 11.
+                                                             6
+  One sees that the coefficient of the leading term of Sn (q) controls the growth of the bound on the
+number of points. This coefficient can be obtained quickly, even when a complete formula for Sn (q) is
+out of reach, thanks to a relation with representation theory of the compact symplectic group USp2g .
+
+Theorem 3.8. For every g ≥ 2 and even n ≥ 2 let
+                                                                         Sn (q, X)
+                                                  an (g) := lim
+                                                               q→∞ q dim X+n/2
+
+with X = Mg or Hg . Then an (g) is equal to the number of times the trivial representation appears in the
+USp2g -representation V ⊗i with V the standard representation.
+
+Proof. Using Theorem 2.1 with f = Trn , we see that
+                               Z             X g            n
+                      an (g) =                     2 cos(θj ) dµg (θ1 , . . . , θg ) ,                              (3.3)
+                                       (θ1 ,...,θg )∈[0,π]g    j=1
+
+and that this integral also can be written as
+                                         Z
+                                                                   Tr(m⊗n ) dm .
+                                                    m∈USp2g
+
+By the orthogonality of characters it follows that this integral counts the number of times that the trivial
+representation appears in the nth tensor product of the standard representation.                                       
+
+  The sequence an (g) is called a moment sequence in [KS09]; in their notation it equals M [s1 ](n). In
+this article there is an effective formula to compute an (g) in terms of a sum of determinants of binomial
+expressions. However, to prove the following limit result, it is easier to use the integral.
+
+Theorem 3.9. For every g ≥ 2, we have
+
+                                                    lim (a2n (g))1/2n = 2g .
+                                                   n→∞
+
+Proof. First notice that since |cos(θ)| ≤ 1 then |an | ≤ (2g)n , so lim supn→∞ (a2n (g))1/2n ≤ 2g.
+  Let us do now the change of variables ti = 2 cos(θi ). Then Equation (3.3) becomes
+                      Z              X g     n Yg q           Y
+             an (g) =                      tj           4 − t2j      (tj − tk )2 dt1 . . . dtg .                    (3.4)
+                          (t1 ,...,tg )∈[−2,2]g    j=1             j=1          1≤j≤k≤g
+
+Since all factors inside the integral of a2n (g) are positive, the value of the integral is greater than the
+one taken on any sub-domain of [−2, 2]g . Fix 0 < ε < 1 and define
+                    h                     ε                         ε i
+               Ij = 2 − 2ε + (2j − 2)        , 2 − 2ε + (2j − 1)        ⊆ [2 − 2ε, 2 − ε]
+                                      2g − 1                     2g − 1
+for j = 1, . . . , g. The sub-domain S = I1 × · · · × Ig is constructed such that, the values of the ti are
+                        ε
+separated by at least 2g−1 and close to 2. Then
+                             Z                  g
+                                               X        g q
+                                                     2n Y                       Y
+                 a2n (g) ≥                        tj        4 − t2j                     (tj − tk )2 dt1 . . . dtg
+                             (t1 ,...,tg )∈S      j=1          j=1            1≤j≤k≤g
+                                                                         g(g−1)
+                                                                         
+                                                                     ε
+                             Z
+                                                              2n     g
+                        ≥                  (2g − 2εg) · ε ·                      dt1 . . . dtg
+                           (t1 ,...,tg )∈S                        2g − 1
+                                       g                                g(g−1)
+                                 ε                                     ε
+                        ≥                   · (2g − 2εg)2n · εg ·                  .
+                            2g − 1                                  2g − 1
+
+So lim inf n→∞ (a2n (g))1/2n ≥ 2g and the result follows.                                                              
+                                                                     7
+                          4. Lower bounds from explicit constructions
+
+  Corollary 2.3 shows that for a fixed genus g and fixed ε > 0, for every large enough q there is a
+                                                                      √
+hyperelliptic curve C/Fq of genus g whose number of points is within ε q of the Weil bound. In this
+section we prove a result that is much weaker than this, but that has the advantages of working for every
+q and g ≥ 2 and of being constructive — see Section 4.3.
+
+Theorem 4.1. Let g > 1 be an integer and let q be a prime power.
+     (i) If q is odd, there is a hyperelliptic curve C/Fq of genus g with
+
+                                             1 + q + 4√q − 5
+                                             
+                                                                 if q < 512;
+                                 #C(Fq ) >
+                                             1 + q + 4√q − 32 if q > 512.
+
+    (ii) If q is even, there is a hyperelliptic curve C/Fq of genus g with
+
+                                              1 + q + 4√q − 5
+                                              
+                                                                  if q ≤ 8;
+                                  #C(Fq ) >
+                                              1 + q + 4√q − 12 if q > 8.
+
+Remark 4.2. When q is small with respect to g, there are in fact hyperelliptic curves of genus g over Fq
+having 2q + 2 rational points, the largest number possible for a hyperelliptic curve over Fq of any genus.
+The sharpest result in this direction that we are aware of is [Pog17, Theorem 1.6], which implies that
+for g ≥ 2, if q is odd and q ≤ 2g + 3, or if q is even and q ≤ g + 1, then there is a hyperelliptic curve of
+genus g over Fq with 2q + 2 rational points. (The cited result speaks of curves with no points, but the
+quadratic twist of such a curve has 2q + 2 points.)
+
+  The basic idea of our proof of Theorem 4.1 is to create a tower of double covers of hyperelliptic curves,
+each with at least as many rational points as the one below it. Here is the structure of the argument in
+the case where q is odd: Let C be a hyperelliptic curve of genus g over Fq . If C has exactly two rational
+Weierstrass points then we can construct hyperelliptic double covers D of C, one of genus 2g and one of
+genus 2g + 1, such that D has exactly two rational Weierstrass points and such that #D(Fq ) ≥ #C(Fq ).
+By using a double-and-add process starting from a curve of genus 2, we can reach every genus whose
+binary expansion starts with 10; starting from a curve of genus 3, we can reach every genus whose binary
+expansion starts with 11. Thus, the lower bound we get in the statement of the theorem is essentially
+the largest number of points we can obtain on a curve of genus 2 that is suitable as a starting curve for
+our construction.
+  In Section 4.1 we flesh out the tower-building argument for odd q sketched in the preceding paragraph.
+We also explain how to construct appropriate base curves of genus 2 by gluing together elliptic curves
+with many points, and appropriate base curves of genus 3 by taking unramified double covers of such
+genus-2 curves. In Section 4.2 we show how to modify the argument for odd q in order to deal with the
+fact that in characteristic 2, hyperelliptic curve are Artin–Schreier extensions of P1 rather than Kummer
+extensions.
+  The double-cover argument that we use to prove Theorem 4.1 was inspired by a similar double-cover
+argument from [EHK+ 04], which shows that if C is a not-necessarily-hyperelliptic curve of genus g
+over Fq , then for every h ≥ 4g there is a curve D/Fq of genus h that is a double cover of C and that has
+at least as many rational points as does C.
+
+4.1. Odd characteristic. In this section, we prove Theorem 4.1 for finite fields of odd characteristic.
+We start by stating and proving several lemmas that we will use in the proof.
+                                                      8
+Lemma 4.3. Let q be an odd prime power and let C/Fq be a hyperelliptic curve of genus g with fewer
+than q rational Weierstrass points. Then there is a hyperelliptic curve D of genus 2g + 1 that is a double
+cover of C and that has at least as many rational points as does C.
+     If C has exactly two rational Weierstrass points, then D can be chosen to have exactly two rational
+Weierstrass points.
+
+Remark 4.4. If C/Fq is a hyperelliptic curve with #C(Fq ) > q + 3 then C has fewer than q rational
+Weierstrass points.
+
+Proof. Let ϕ be the canonical map from C to P1 . There are at least 2 points of P1 that do not ramify in
+ϕ, and we can pick two such points and choose a coordinate function x on P1 so that those two points
+lie at 0 and ∞. That means that C has a hyperelliptic model of the form y 2 = f , where f ∈ Fq [x] is a
+separable polynomial of degree 2g + 2 such that f (0) 6= 0.
+     Let n be a nonsquare in Fq , and consider the two hyperelliptic curves D : y 2 = f (x2 ) and D′ : y 2 =
+f (nx2 ). We note that both f (x2 ) and f (nx2 ) are separable polynomials of degree 4g + 4, so both D and
+D′ have genus 2g + 1. The two natural double covers D → C and D′ → C are quadratic twists of one
+another, and it follows that #D(Fq ) + #D′ (Fq ) = 2#C(Fq ). Therefore, one of these two curves has at
+least as many rational points as does C.
+     Suppose C has exactly two rational Weierstrass points. We can choose our coordinate function x on
+ 1
+P so that these two points lie over x = 1 and x = n, where n is a nonsquare element of Fq , and proceed
+as before. Note that the Weierstrass point (1, 0) of C splits into two rational Weierstrass points of D
+and (n, 0) splits into nonrational points of D, while (n, 0) splits into two rational Weierstrass points of
+D′ and (1, 0) splits into nonrational points of D′ . Therefore, each of D and D′ has exactly two rational
+Weierstrass points, so no matter which one we choose as our cover, we have the desired number of rational
+Weierstrass points.                                                                                         
+
+Lemma 4.5. Let q be an odd prime power and let C/Fq be a hyperelliptic curve of genus g with exactly
+two rational Weierstrass points. Then there is a hyperelliptic curve D/Fq of genus 2g that is a double
+cover of C, that has exactly two rational Weierstrass points, and that has at least as many rational points
+as does C.
+
+Proof of Lemma 4.5. Let ϕ be the canonical map from C to P1 , and choose a coordinate function x on
+P1 so that the two rational Weierstrass points of C lie over x = 0 and x = ∞. Then C has a hyperelliptic
+model of the form y 2 = f , where f ∈ Fq [x] is a separable polynomial of degree 2g + 1 such that f (0) = 0
+and such that f has no other rational roots. By scaling x and y, if necessary, we can also assume that f
+is monic. For every nonzero a ∈ Fq let ha (x) = f (x2 − a2 ), so that ha is a monic separable polynomial in
+Fq [x] of degree 4g + 2 whose only rational roots are x = a and x = −a. Let Da be the hyperelliptic curve
+y 2 = ha . Then Da has genus 2g and is a double cover of C, and Da has exactly two rational Weierstrass
+points. We will show that there is a value of a so that #Da (Fq ) ≥ #C(Fq ).
+     Let χ denote the quadratic character on Fq , so that for z ∈ Fq we have χ(z) = 1 if z is a nonzero
+square, χ(z) = 0 if z = 0, and χ(z) = −1 if z is a nonsquare. Consider the degree-4 map Da → P 1 that
+takes a point (x, y) of Da to the point x2 − a2 of P1 . A finite point z of P1 will have a rational point of
+D lying over it if and only if there are rational solutions to x2 = z + a2 and the value of f (z) is a square.
+Even stronger: The number of points of D lying over z is equal to (1 + χ(z + a2 ))(1 + χ(f (z)). On the
+other hand, if z = ∞ then there are two rational points of D lying over it, because ha is monic of even
+                                                      9
+degree. Thus the number of rational points on D is given by
+                              X
+              #Da (Fq ) = 2 +    (1 + χ(z + a2 ))(1 + χ(f (z))
+                               z∈Fq
+                                X                         X                       X
+                         =2+          (1 + χ(f (z))) +           χ(z + a2 ) +            χ(z + a2 )χ(f (z))
+                               z∈Fq                       z∈Fq                    z∈Fq
+                                             X                      X
+                         = 1 + #C(Fq ) +           χ(z + a2 ) +            χ(z + a2 )χ(f (z))
+                                            z∈Fq                    z∈Fq
+                                             X
+                         = 1 + #C(Fq ) +           χ(z + a2 )χ(f (z)) ,
+                                            z∈Fq
+                                                                                    P
+where the third equality follows from the fact that #C(Fq ) = 1 +                        z∈Fq (1 + χ(f (z))) and the final
+                                                                             2
+equality follows from the fact that the sum over all z of χ(z + a ) is zero, since the number of nonzero
+squares in Fq is equal to the number of nonsquares. Define
+                                            X
+                                     Na :=     χ(z + a2 )χ(f (z)) ,
+                                                z∈Fq
+
+so that #Da (Fq ) = 1 + #C(Fq ) + Na . To complete the proof, we need only show that there is a nonzero
+a such that Na ≥ −1.
+  We will also need an analog of Na when a = 0, which we define as follows. Let c be the coefficient of x in
+the polynomial f , and let h0 be the monic separable polynomial of degree 4g such that f (x2 ) = x2 h0 (x).
+Let D0 be the hyperelliptic curve of genus 2g − 1 given by y 2 = h0 . Arguing as before, we find that
+                                             X
+               #D0 (Fq ) = 2 + (1 + χ(c)) +      (1 + χ(z))(1 + χ(f (z))
+                                                 z∈F×
+                                                    q
+                                          X                           X                  X
+                          = 3 + χ(c) +          (1 + χ(f (z))) +            χ(z) +           χ(z)χ(f (z))
+                                         z∈F×
+                                            q                        z∈F×
+                                                                        q             z∈F×
+                                                                                         q
+                                                        X                 X
+                          = 1 + χ(c) + #C(Fq ) +               χ(z) +            χ(z)χ(f (z))
+                                                        z∈F×
+                                                           q             z∈F×
+                                                                            q
+                                                        X
+                          = 1 + χ(c) + #C(Fq ) +               χ(z)χ(f (z))
+                                                        z∈F×
+                                                           q
+                                                        X
+                          = 1 + χ(c) + #C(Fq ) +               χ(z)χ(f (z)) .
+                                                        z∈Fq
+
+
+
+
+If we define N0 to be
+                                                   X
+                                           N0 :=          χ(z)χ(f (z)) ,
+                                                   z∈Fq
+
+then #D0 (Fq ) = 1 + χ(c) + #C(Fq ) + N0 . Since D0 is hyperelliptic, it can have at most 2q rational
+points in addition to the 1 + χ(c) points it has that lie over x = 0. Thus, N0 ≤ 2q − #C(Fq ).
+  Consider the sum, over all a ∈ Fq , of Na . We have
+                                 X           X X
+                                      Na =          χ(z + a2 )χ(f (z))
+                                  a∈Fq          a∈Fq z∈Fq
+                                                X                 X
+                                            =          χ(f (z))          χ(z + a2 )
+                                                z∈Fq              a∈Fq
+                                                 X                X
+                                            =          χ(f (z))          χ(z + a2 )
+                                                z∈F×
+                                                   q
+                                                                  a∈Fq
+
+                                                          10
+where the last equality follows because χ(f (0)) = 0. For nonzero z ∈ Fq , consider the genus-0 curve Xz
+defined by y 2 = x2 + z. The curve Xz has two points at infinity, so arguing as before we find that
+                                                             X
+                                         #Xz (Fq ) = 2 +           (1 + χ(a2 + z))
+                                                            a∈Fq
+                                                                   X
+                                                      =q+2+              χ(a2 + z) .
+                                                                  a∈Fq
+
+                                                                                                  2
+                                                                                   P
+Since Xz has genus 0 and hence 1 + q rational points, we see that                      a∈Fq χ(a       + z) = −1 when z 6= 0.
+Therefore,
+         X               X                     X                         X
+                Na = −          χ(f (z)) = −          χ(f (z)) = q −          (1 + χ(f (z))) = 1 + q − #C(Fq ) .
+         a∈Fq            z∈F×
+                            q
+                                               z∈Fq                    z∈Fq
+
+
+  Suppose there were no nonzero a with Na ≥ −1. Then we would have
+                                X                  X
+       1 + q − #C(Fq ) =               Na = N0 +          Na ≤ 2q − #C(Fq ) + (q − 1)(−2) = 2 − #C(Fq ) ,
+                                a∈Fq               a∈F×
+                                                      q
+
+
+which would imply 1 + q ≤ 2, a contradiction. Therefore there must be a nonzero a with Na ≥ −1, and
+for every such a the curve Da satisfies the desired conditions.                                                           
+
+  Lemmas 4.3 and 4.5 give us the means to iterate a construction, but we still need base curves to start
+with. These will be provided by Lemmas 4.8 and 4.9. To prepare for the proofs of those lemmas, we
+need some background information on 2-isogenies and 2-isogeny volcanoes.
+  Let q be an odd prime power and let t be an integer, coprime to q, with t2 < 4q. Let Ct be the
+isogeny class of ordinary elliptic curves over Fq with trace t, and set ∆ := t2 − 4q < 0. Write ∆ = F 2 ∆0
+for a fundamental discriminant ∆0 . For every divisor f of F , there are elliptic curves in Ct whose
+endomorphism rings are isomorphic to the quadratic order of discriminant f 2 ∆0 [Wat69, Theorem 4.2,
+pp. 538–539].
+  The height of the isogeny class Ct (more properly, the height of the 2-isogeny volcano associated to Ct )
+is equal to the 2-adic valuation of the conductor F . If E is an elliptic curve in Ct whose endomorphism
+ring has discriminant f 2 ∆0 , then the level of E is the 2-adic valuation of f . (This is the terminology
+of [FM02]; Kohel used different terminology in his thesis [Koh96], which introduced these concepts.) We
+see that Ct contains elliptic curves of every level from 0 to the height of Ct .
+
+Lemma 4.6. Let Ct be an ordinary isogeny class of trace t and discriminant ∆ = F 2 ∆0 as above, and
+suppose Ct has height h > 0. Then:
+      • Every elliptic curve in Ct of level h has exactly one rational point of order 2, and the image of
+         the corresponding 2-isogeny is an elliptic curve of level h − 1.
+      • Every elliptic curve in Ct of level ℓ with 0 < ℓ < h has exactly three rational points of order 2.
+         For two of these points, the image of the corresponding 2-isogeny is a curve of level ℓ + 1, and
+         for the third the image is an elliptic curve of level ℓ − 1.
+      • Every elliptic curve in Ct of level 0 has exactly three rational points of order 2. The images of
+         the corresponding 2-isogenies are curves of level 0 or 1, and the number of point giving rise to
+         a curve of level 0 is equal to 2, 1, or 0, corresponding to whether ∆0 ≡ 1 mod 8, ∆0 ≡ 0 mod 4,
+         or ∆0 ≡ 5 mod 8.
+
+Proof. This follows immediately from [FM02, Theorem 2.1, p. 278] or [Koh96, Prop. 23, p. 54].                             
+                                                             11
+Lemma 4.7. Let q be an odd prime power and let E : y 2 = (x − a)(x − b)(x − c) be an elliptic curve over
+Fq with all of its 2-torsion rational. Let ϕ : E → F be the 2-isogeny with kernel generated by the point
+(a, 0) on E. Then all of the 2-torsion of F is rational if and only if (a − b)(a − c) is a square.
+
+Proof. By shifting x-coordinates on E by a, we see that it suffices to prove the statement when a = 0.
+Using [Sil09, Example 4.5, p. 70], for example, we find that one model for F is given by y 2 = x3 + 2(b +
+c)x2 + (b − c)2 x. The 2-torsion of F is all rational if and only if the quadratic x2 + 2(b + c)x + (b − c)2
+splits, which happens if and only if its discriminant 16bc is a square.                                      
+
+Lemma 4.8. Let q be an odd prime power. Then there is a curve C/Fq of genus 2 with exactly two
+rational Weierstrass points such that
+
+                                              1 + q + 4√q − 5
+                                              
+                                                                          if q < 512;
+                                  #C(Fq ) >
+                                              1 + q + 4√q − 32           if q > 512.
+
+Proof. For q < 512 we find examples of such curves by computer search; a list of examples is included
+with the ancillary files included with the arXiv version of this paper. Thus we may assume that q > 512.
+  First consider the case where q ≡ 3 mod 4. Let t be the largest integer such that t ≡ q + 1 mod 8
+                                         √
+and (t, q) = 1 and t2 ≤ 4q, so that t > 2 q − 16 > 0. Set ∆ := t2 − 4q and write ∆ = F 2 ∆0 for a
+fundamental discriminant ∆0 . We note that ∆ ≡ 4 mod 32, so that F ≡ 2 mod 4 and ∆0 ≡ 1 mod 8. If
+we let C−t be the isogeny class of elliptic curves of trace −t over Fq , then C−t has height 1.
+  Let E be an elliptic curve in C−t of level 0. By Lemma 4.6, E has two rational 2-isogenies to elliptic
+curves of level 0 and one rational 2-isogeny to an elliptic curve E ′ of level 1. Write E as y 2 = x(x−a)(x−b),
+with coordinates chosen so that the 2-isogeny from E to E ′ has kernel generated by (0, 0). Since E ′ does
+not have all of its 2-torsion rational, Lemma 4.7 shows that ab is not a square; on the other hand, since
+the other curves 2-isogenous to E do have their 2-torsion rational, we find that a(a − b) and b(b − a) are
+both squares.
+  Define elements αi and βi of Fq , for i = 1, 2, 3, by
+
+                       α1 := 0,    α2 := a,    α3 := b,        β1 := a,    β2 := b,     β3 := 0.
+
+Let ψ : E[2] → E[2] be the isomorphism that takes (αi , 0) to (βi , 0) for each i. Since the discriminant
+of the endomorphism ring of E is congruent to 1 mod 8, the curve E has no nontrivial automorphisms,
+and ψ is not the restriction to E[2] of an automorphism of E. Therefore, from [HLP00, Props. 3 and 4,
+p. 324] we obtain a curve C of genus 2 whose Jacobian is isogenous to E 2 , and the formulas in the cited
+results give us a model for C. In this case, we find that C is given by y 2 = h with
+                                                          b  2 a − b  2       a 
+                  h = a5 b5 (a − b)5 (a2 − ab + b2 )3 x2 +     x −          x −        .
+                                                           a         b           b−a
+Now, since ab and −1 are both nonsquare, it follows that −b/a is a square, so the first quadratic factor
+in h splits. On the other hand, since b(b − a) is a square, we see that (a − b)/b is not a square, so the
+second quadratic factor of h is irreducible. Likewise, the third quadratic factor is irreducible. Therefore,
+C has exactly two rational Weierstrass points.
+                                                                                        √
+  Since the Jacobian of C is isogenous to E 2 , we have #C(Fq ) = 1 + q + 2t > 1 + q + 4 q − 32.
+    Now we turn to the case where q ≡ 1 mod 4. Let t be the largest integer such that t ≡ 2 mod 4 and
+                                     √
+(t, q) = 1 and t2 ≤ 4q, so that t > 2 q − 8 > 0. Let C−t be the isogeny class of ordinary elliptic curves
+over Fq with trace −t, set ∆ := t2 − 4q, and write ∆ = F 2 ∆0 for a fundamental discriminant ∆0 . We
+note that ∆ ≡ 0 mod 16, so that either the height h of C−t is at least 2, or h = 1 and ∆0 ≡ 0 mod 4.
+                                                          12
+  Let E be an elliptic curve in C−t of level h − 1. Lemma 4.6 shows that if h ≥ 2, then E has two
+2-isogenies to elliptic curves of level h and one to an elliptic curve of level h − 2. The curves of level h
+have only one rational point of order 2, while the curve of level h − 2 has three rational points of order 2.
+On the other hand, if h = 1 and ∆0 ≡ 0 mod 4 then E has two 2-isogenies to elliptic curves of level 1 and
+one to an elliptic curve of level 0. Again, the curves of level 1 have only one rational point of order 2,
+while the curve of level 0 has three rational points of order 2.
+  We see that in every case, E can be written in the form y 2 = x(x − a)(x − b) where ab is a square and
+where (a − b)/a and (b − a)/b are both nonsquares. Taking αi and βi as before, we find that the curve
+C given by y 2 = h, with
+                                                          b  2 a − b  2   a 
+                  h = a5 b5 (a − b)5 (a2 − ab + b2 )3 x2 +     x −        x −      ,
+                                                           a        b         b−a
+has Jacobian isogenous to E 2 . We again find that the first quadratic factor splits and the other two
+are irreducible, so once again C has exactly two rational Weierstrass points. We also once again have
+#C(Fq ) = 1 + q + 2t.
+  Thus, for every odd prime power q we have shown that there is a curve of genus 2 over Fq with exactly
+                                                            √
+two rational Weierstrass points and with #C(Fq ) > 1 + q + 4 q − 32.                                 
+
+Lemma 4.9. Let q be an odd prime power. Then there is a hyperelliptic curve C/Fq of genus 3 with
+exactly two rational Weierstrass points and with
+                                          1 + q + 4√q − 5
+                                          
+                                                                          if q < 512;
+                              #C(Fq ) >
+                                          1 + q + 4√q − 32               if q > 512.
+
+Proof. The statement for q < 512 is verified by computer search; a list of examples of such curves can be
+found in the ancillary files included with the arXiv version of this paper. We assume now that q > 512.
+   First consider the case where q ≡ 3 mod 4. As in the proof of Lemma 4.8, we let t be the largest
+                                                                           √
+integer such that t ≡ q + 1 mod 8 and (t, q) = 1 and t2 ≤ 4q, so that t > 2 q − 16 > 0. We see that
+∆ := t2 − 4q can be written F 2 ∆0 for a fundamental discriminant ∆0 that is congruent to 1 modulo 8
+and a conductor F that is congruent to 2 modulo 4. If we let C−t be the isogeny class of elliptic curves
+of trace −t over Fq , then C−t has height 1.
+  Let E be an elliptic curve in C−t of level 0. Lemma 4.6 shows that E has two rational 2-isogenies
+to elliptic curves of level 0. Let E ′ be one of these curves, and write E as y 2 = x(x − a)(x − b), with
+coordinates chosen so that the 2-isogeny from E to E ′ has kernel generated by (0, 0). Since E ′ is of
+level 0 it has all of its 2-torsion rational, so Lemma 4.7 shows that ab is a square; therefore b/a is also a
+square, say b/a = c2 .
+  Define elements αi and βi of Fq , for i = 1, 2, 3, by
+
+                         α1 := 0,   α2 := a,   α3 := b,        β1 := 0,    β2 := b,     β3 := a,
+
+and let ψ : E[2] → E[2] be the isomorphism that takes (αi , 0) to (βi , 0) for each i. Since the discriminant
+of the endomorphism ring of E is congruent to 1 mod 8, the curve E has no nontrivial automorphisms,
+and ψ is not the restriction to E[2] of an automorphism of E. Once again we use [HLP00, Props. 3
+and 4, p. 324] to show that there is a genus-2 curve C whose Jacobian is (2, 2)-isogenous to E 2 , and we
+find that one model for such a C is given by y 2 = h with
+                                                                       
+                        h = a5 b5 (a − b)8 (a + b)3 x2 − c2 x2 − 1/c2 x2 + 1 .
+                                                                                      √
+Since the Jacobian of C is isogenous to E 2 , we have #C(Fq ) = 1 + q + 2t > 1 + q + 4 q − 32.
+                                                          13
+  Now we replace x with (2c2 x + 1 − c2 )/(2cx + c3 − c) and scale y appropriately to find that C can
+also be written y 2 = f , where
+                                              (c2 − 1)2  2 (c2 − 1)2 
+                            f = −ax(x − 1) x +             x +            .
+                                                  4c2            4c2
+Note that the quadratic factor is irreducible.
+  Now, as in the proof of Lemma 4.3, we consider two double covers of C. Let g = f /x, let n be a
+nonsquare element of Fq , let D be the curve y 2 = g(x2 ), and let D′ be the curve y 2 = g(nx2 ). The
+curves D and D′ are both double covers of C: The map (x, y) 7→ (x2 , xy) sends D to C, and the map
+(x, y) 7→ (nx2 , xy) sends D′ to C. The two covers are quadratic twists of one another, so we have
+#D(Fq ) + #D′ (Fq ) = 2#C(Fq ), so at least one of D and D′ has at least as many points as C. Also,
+the two curves are both hyperelliptic of genus 3. Furthermore, the rational Weierstrass point (1, 0)
+of C splits into two rational Weierstrass points of D while the rational Weierstrass point lying over
+x = −(c2 − 1)2 /(4c2 ) does not, because −1 is not a square, whereas for D′ the splitting behavior of these
+two points is reversed. Thus, both D and D′ have exact two rational Weierstrass points.
+  We have shown that there is a hyperelliptic curve over Fq of genus 3 with exactly two rational
+                                               √
+Weierstrass points and with more than 1 + q + 4 q − 32 rational points.
+  Now consider the case q ≡ 1 mod 4. If q ≡ 1 mod 16 or q ≡ 13 mod 16, let t be the largest integer
+congruent to 2 or 14 modulo 16 that is coprime to q and such that t2 < 4q; if q ≡ 5 mod 16 or
+q ≡ 9 mod 16, let t be the largest integer congruent to 6 or 10 modulo 16 that is coprime to q and such
+                                           √
+that t2 < 4q. In both cases we have t > 2 q − 16.
+  Let ∆ := t2 − 4q and write ∆ = F 2 ∆0 for a fundamental discriminant ∆0 . Our choice of t guarantees
+that ∆ ≡ 0 mod 64, so F ≡ 0 mod 4. If we let C−t be the isogeny class of elliptic curves of trace −t
+over Fq , then the height h of C−t is at least 2.
+  Let E be an elliptic curve in C−t of level h − 2, and let E ′ be an elliptic curve of height h − 1 that is
+2-isogenous to E. Write E as y 2 = x(x − a)(x − b) so that the kernel of the 2-isogeny to E ′ contains the
+point (0, 0). Since E ′ has all of its 2-torsion rational, Lemma 4.7 shows that ab is a square, so we can
+write b = ac2 for some c ∈ Fq . Then the fact that the other two curves 2-isogenous to E have all of their
+2-torsion rational implies that a2 (1 − c2 ) and a2 c2 (c2 − 1) are squares, so c2 − 1 is a square.
+  We compute that one model for E ′ is given by
+
+                                   y 2 = x x + a(c + 1)2 x + a(c − 1)2 .
+                                                                     
+
+
+Here, the isogeny E ′ → E corresponds to the 2-torsion point (0, 0). The other two 2-isogenous take E ′
+to curves of level h, which each have exactly one rational point of order 2, so Lemma 4.7 tells us that
+the two values 4a2 c(c + 1)2 and −4a2 c(c − 1)2 are not squares. This shows that c is not a square.
+  Now we use the formulas from [HLP00, Prop. 4, p. 324] to construct a curve of genus 2 whose Jacobian
+is (2, 2)-isogenous to E × E ′ . In particular, we take
+
+            α1 := 0,   α2 := a,   α3 := ac2 ,    β1 := 0,   β2 := −a(c + 1)2 ,   β3 := −a(c − 1)2
+
+in [HLP00, Prop. 4, p. 324] and we find that the resulting curve C is given by y 2 = h, where
+                                                           c2 − 1  2      1    
+                                                                                      2      c2 
+       h = 64c7 (c2 − 1)8 (c2 + 1)3 (c2 + 2c − 1)3 a21 x2 −          x +             x  +          .
+                                                              4c         (c + 1)2         (c − 1)2
+                                                                                         √
+Since the Jacobian of C is isogenous to E 2 , we have #C(Fq ) = 1 + q + 2t > 1 + q + 4 q − 32.
+  The first of the quadratic factors in the above expression for h is irreducible, because c2 − 1 is a square
+but c is not. The other two quadratic factors split, and if we let i denote a square root of −1 in Fq , then
+                                                      14
+the roots of h are
+                                i           −i          ic              −ic
+                                   ,           ,           ,     and        .
+                               c+1         c+1         c−1              c−1
+If we replace x with
+                                        i(c2 + 2c − 2)x − 2ic(c + 1)
+                                     (c + 1)(c2 + 2c − 1)x − 2(c2 − 1)
+and rescale y appropriately, we find that C can also be written as y 2 = f , where
+                                   4c(c2 − 1)          4(c + 1)(c2 + 1)        4(c + 1)2
+                                                                                        
+                                                   2
+            f = ax(x − 1) x − 2                  x −                    x+ 2                 .
+                                (c + 2c − 1)2           (c2 + 2c − 1)2       (c + 2c − 1)2
+Note that the quadratic factor is irreducible, and that the root r := 4c(c2 − 1)/(c2 + 2c − 1)2 is not a
+square, because c is not a square while c2 − 1 is.
+  Let g = f /x, let n be a nonsquare element of Fq , let D be the curve y 2 = g(x2 ), and let D′ be the
+curve y 2 = g(nx2 ). As before, the curves D and D′ are both double covers of C and the two covers
+are quadratic twists of one another, so at least one of D and D′ has at least as many points as C. The
+two curves are both hyperelliptic of genus 3. And finally, the rational Weierstrass point (1, 0) of C splits
+into two rational Weierstrass points of D while the rational Weierstrass point (r, 0) does not, whereas for
+D′ the splitting behavior of these two points is reversed. Thus, both D and D′ have exact two rational
+Weierstrass points.
+  We have shown that there is a hyperelliptic curve of genus 3 over Fq with exactly two rational
+                                               √
+Weierstrass points and with more than 1 + q + 4 q − 32 rational points.                       
+
+  With all of these preparatory results at hand, the proof of Theorem 4.1 for odd q is very short.
+
+Proof of Theorem 4.1(i). We prove the result by induction on g. The statement is true for g = 2 and
+g = 3 by Lemmas 4.8 and 4.9. Now suppose Theorem 4.1(i) holds for all g less than some integer G > 3.
+We will show it also holds when g = G.
+  For convenience’s sake, let us set cq = 5 if q < 512 and cq = 32 if q > 512. Set h = ⌊G/2⌋. Then
+h > 1, and we may apply Theorem 4.1(i) to show that for every q, there is a hyperelliptic curve C/Fq of
+                                                                                  √
+genus h with exactly two rational Weierstrass points and with #C(Fq ) > 1 + q + 4 q − cq .
+  If G is odd, we apply Lemma 4.3 to the curve C and find that there is a hyperelliptic curve D of genus
+2h + 1 = G with exactly two rational Weierstrass points and with #D(Fq ) ≥ #C(Fq ).
+  If G is even, we apply Lemma 4.5 to the curve C and find that there is a hyperelliptic curve D of
+genus 2h = G with exactly two rational Weierstrass points and with #D(Fq ) ≥ #C(Fq ).                       
+
+4.2. Characteristic 2. In this section, we prove Theorem 4.1 for finite fields of characteristic 2. The
+spirit of the proof is very similar to the odd characteristic case, but the switch to Artin–Schreier exten-
+sions instead of Kummer extensions requires a few technical modifications. We begin with some basic
+observations about hyperelliptic curves in characteristic 2.
+  If q is a power of 2 and C is a hyperelliptic curve over Fq , then C has a model of the form y 2 + y = f
+for a rational function f ∈ Fq (x). Replacing y with y + u for a rational function u ∈ Fq (x) turns the
+equation for C into y 2 + y = f + u2 + u, and by modifying f in this way we can assume that all of
+the poles of f , including the pole at ∞, have odd order. Suppose f has r poles, with orders d1 , . . . , dr .
+Then the Weierstrass points of C are precisely the points lying over the poles of f in P1 , and [Sti09,
+Prop. 3.7.8, p.127] shows that the genus g of C is given by
+                                                      r
+                                                      X   di + 1
+                                           g = −1 +              .
+                                                      i=1
+                                                             2
+                                                      15
+Lemma 4.10. Let q be a power of 2 and let C/Fq be a hyperelliptic curve of genus g, so that C has a
+model y 2 + y = f for a rational function f ∈ Fq (x) all of whose poles have odd order. Given a ∈ F×
+                                                                                                   q and
+b ∈ Fq , let h = f ((x2 + x + b)/a) and let D be the curve defined by y 2 + y = h. Then:
+       • If f has no pole at infinity, the genus of D is 2g + 1.
+       • If f has a pole of order d > 1 at infinity, the genus of D is 2g.
+       • If f has a simple pole at infinity, write f = cx + F for a constant c ∈ F×
+                                                                                  q and a rational function
+          F with no pole at infinity. Then the genus of D is 2g if a 6= c, and is 2g − 1 if a = c.
+
+Proof. Each finite pole of f , say of order d, gives rise to two finite poles of h, each of order d, and if f
+has no pole at infinity then neither does h. If f has a total of r poles, none of them at infinity, of orders
+d1 , . . . , dr , then h has 2r poles, of orders d1 , d1 , d2 , d2 , . . . , dr , dr , and the genus of D is given by
+                                      r                          r
+                                                                X di + 1 
+                                      X   di + 1        
+                             −1 + 2              = 1 + 2 −1 + 2            = 1 + 2g .
+                                      i=1
+                                             2                  i=1
+                                                                     2
+
+   Suppose f has a pole at infinity of order d. We can write
+
+                                       f = cd xd + cd−1 xd−1 + . . . + c1 x + F, ,                                      (4.1)
+
+where the ci are elements in Fq with cd 6= 0 and F is a rational function with no pole at infinity. Then
+the polar decomposition of h at infinity is
+
+                       ha = (cd /ad )x2d + (dcd /ad )x2d−1 + (lower degree terms) .
+                                     p
+If d > 1 we can replace y with y + ( cd /ad )xd to find that at infinity the curve D looks like
+
+                                  y 2 + y = (dcd /ad )x2d−1 + (lower degree terms) .
+
+The contribution of the pole of h at infinity to the genus of D is d, while the contribution of the pole of
+f at infinity to the genus of C is (d + 1)/2. Combining this with the contributions of the finite poles,
+which behave as above, we find that the genus of D is 2g.
+   On the other hand, if d = 1 then we have
+
+                           ha = (c1 /a)x2 + (c1 /a)x + (lower degree terms) ,
+                              p
+and by replacing y with y + ( c1 /a)x we find that at infinity the curve Da looks like
+
+                          y 2 + y = (c1 /a + c1 /a)x + (lower degree terms) .
+                                            p
+
+
+If a 6= c1 then the coefficient of x is nonzero and the contribution of the pole at infinity to the genus
+is 1, and we compute as above that the genus of D is 2g. On the other hand, if a = c1 then the pole at
+infinity can be removed, and there is no contribution to the genus. In this case we check that that genus
+of D is 2g − 1.                                                                                                            
+
+Lemma 4.11. Let q be power of 2 and let C/Fq be a hyperelliptic curve of genus g with fewer than q + 1
+rational Weierstrass points. Then there is a hyperelliptic curve D of genus 2g + 1 that is a double cover
+of C and that has at least as many rational points as does C.
+   If in addition C has at least two rational Weierstrass points, then D can be chosen to have at least
+two rational points.
+
+Remark 4.12. If C/Fq is a hyperelliptic curve with #C(Fq ) > q + 1 then C has fewer than q + 1 rational
+Weierstrass points.
+                                                              16
+Proof. Let ϕ be the canonical map from C to P1 . There is at least one point of P1 that does not ramify
+in ϕ, and we can pick one such point and choose a coordinate function x on P1 so that this point lies
+at ∞. That means that C has a hyperelliptic model of the form y 2 + y = f , where f ∈ Fq (x) is a rational
+function, all of whose poles have odd order, and with no pole at ∞.
+  Let n be an element of Fq whose absolute trace — that is, its trace to F2 — is equal to 1. Consider
+the two hyperelliptic curves D : y 2 + y = f (x2 + x) and D′ : y 2 + y = f (x2 + x + n). By Lemma 4.10,
+both D and D′ have genus 2g + 1. Also, the obvious double covers D → C and D′ → C are quadratic
+twists of one another, and it follows that #D(Fq ) + #D′ (Fq ) = 2#C(Fq ). Therefore, one of these two
+curves has at least as many rational points as does C.
+  Suppose C has at least two rational Weierstrass points. We can choose our coordinate function x so
+that one of these points lies over the point x = 0 of P1 , which the other lies over the point x = n of P1 ,
+where n is an element of Fq of absolute trace 1. The Weierstrass point lying over x = 0 splits into two
+rational Weierstrass points of D, and the Weierstrass point lying over x = n splits into two rational
+Weierstrass points of D′ . Therefore, no matter which of the two curves has at least as many rational
+points as C, it has at least two rational Weierstrass points.                                              
+
+Lemma 4.13. Let q > 2 be a power of 2 and let C/Fq be a hyperelliptic curve of genus g that has at
+least two rational Weierstrass points and with #C(Fq ) > q. Then there is a hyperelliptic curve D/Fq of
+genus 2g that is a double cover of C, that has at least two rational Weierstrass points, and that satisfies
+
+                                 #D(Fq ) ≥ #C(Fq )        if #C(Fq ) < 2q;
+                                 #D(Fq ) = 2q − 1         if #C(Fq ) = 2q.
+
+Proof. Let ϕ : C → P1 be the canonical double cover. Suppose C has at least three rational Weierstrass
+points. We can choose a coordinate function x on P1 so that these three points lie over 0, n, and ∞,
+where n is an element of Fq of absolute trace 1. If f has a simple pole at infinity and if the coefficient c1
+of x in the polar expansion (4.1) is equal to 1, we can choose another element n′ of Fq of absolute trace
+1 and then scale x by a factor of n′ /n; this has the effect of replacing n with n′ and of modifying the
+coefficient c1 so that it is no longer equal to 1. Thus, we may assume that c1 6= 1.
+  Consider the two curves D : y 2 +y = f (x2 +x) and D′ : y 2 +y = h(x2 +x+n). We see from Lemma 4.10
+that both D and D′ have genus 2g, and one of them has at least as many rational points as does C.
+Furthermore, the Weierstrass point of C that lies above x = 0 splits into two rational Weierstrass points
+on D, while the Weierstrass point of C lying above (n, 0) splits into two rational Weierstrass points
+on D′ . Thus, at least one of D and D′ will satisfy the conclusion of the lemma.
+  We can now turn to the case where C has exactly two rational Weierstrass points. This time, we can
+choose a coordinate function x on P1 so that C has a hyperelliptic model of the form y 2 + y = f , where
+f ∈ Fq (x) is a rational function that has odd-order poles at 0 and ∞ and no other rational poles. If
+#C(Fq ) < 2q, then there must be a rational point of P1 that does not have a rational point of C lying
+over it; in this case, we scale x so that this point becomes the point x = 1 of P1 . In particular, this
+means that f (1) has absolute trace 1. On the other hand, if #C(Fq ) = 2q, then every point of P1 (Fq )
+other than 0 and ∞ splits into two rational points of C, so f (a) has absolute trace 0 for every a ∈ F×
+                                                                                                      q .
+  Let n be an element of Fq whose absolute trace is 1. For every a ∈ Fq , set ha := f ((x2 +x)/(a2 +a+n))
+and let Da be the curve y 2 + y = ha . If the polynomial x2 + x + n = c1 (with c1 defined in (4.1)) has roots
+in Fq , we let s0 and s1 be those roots; otherwise, we take s1 = 0 and s2 = 1. We see from Lemma 4.10
+that Da has genus 2g for all a ∈ Fq different from s1 and s2 .
+                                                     17
+     Let us compute the number of rational points on Da . Let χ : P1 (Fq ) → {−1, 0, 1} be the function that
+takes ∞ to 0 and that takes an element z ∈ Fq to 1 or −1 depending on whether the absolute trace of z
+is 0 or 1. We see, for example, that
+                                                X                                   X
+                          #C(Fq ) = 1 +                (1 + χ(f (z))) = 1 + q +            χ(f (z)) ,
+                                                z∈Fq                                z∈Fq
+
+just as we had in odd characteristic. Let na be the number of rational points on Da at infinity, so that
+na = 1 if Da has a Weierstrass point at infinity and na is either 0 or 2 otherwise. Arguing as in the
+odd-characteristic case, we find that
+                            X
+         #Da (Fq ) = na +       (1 + χ((a2 + a + n)z))(1 + χ(f (z)))
+                             z∈Fq
+                                                   X                               X
+                      = na − 1 + #C(Fq ) +                χ((a2 + a + n)z) +             χ((a2 + a + n)z)χ(f (z))
+                                                   z∈Fq                           z∈Fq
+                                                   X
+                                                              2
+                      = na − 1 + #C(Fq ) +                χ((a + a + n)z)χ(f (z)) .
+                                                   z∈Fq
+
+Define
+                                                  X
+                                         Na :=           χ((a2 + a + n)z)χ(f (z))
+                                                  z∈Fq
+so that
+                                         #Da (Fq ) − na = #C(Fq ) − 1 + Na .                                           (4.2)
+     Suppose #C(Fq ) = 2q, so that χ(f (z)) = 1 for all z ∈ F×
+                                                             q . Then for every a ∈ Fq \ {s0 , s1 } we have
+                         X                                  X
+                   Na =       χ((a2 + a + n)z)χ(f (z)) =        χ((a2 + a + n)z) = −1 ,
+                           z∈Fq                                           z∈F×
+                                                                             q
+
+
+and for such a we also know that na = 1. Thus, for every such a the curve Da has 2q − 1 points, and so
+satisfies the conditions listed in the lemma.
+     We are left with the case where #C(Fq ) < 2q. We will show that in this case there is an a ∈ Fq , not
+equal to s1 or s2 , such that Na ≥ 0. Recall that in this case, we normalized f so that χ(f (1)) = −1.
+     We compute:
+                                   X             X X
+                                         Na =                χ((a2 + a + n)z)χ(f (z))
+                                  a∈Fq           a∈Fq z∈Fq
+                                                 X                 X
+                                            =           χ(f (z))          χ((a2 + a + n)z) .
+                                                 z∈Fq              a∈Fq
+
+When z = 0, the interior sum is equal to q. When z = 1, the interior sum is equal to −q. When
+z ∈ Fq \ F2 , we calculate the interior sum as follows. Let Xz be the genus-0 curve y 2 + y = z(x2 + x + n).
+Then
+                                         X                                                 X
+            1 + q = #Xz (Fq ) = 1 +             (1 + χ((a2 + a + n)z)) = 1 + q +                  χ((a2 + a + n)z) ,
+                                         a∈Fq                                              a∈Fq
+so
+                                                X
+                                                       χ((a2 + a + n)z) = 0 .
+                                                a∈Fq
+Therefore,
+                            X
+                                   Na = qχ(f (0)) − qχ(f (1)) = q · 0 − q · (−1) = q .
+                            a∈Fq
+
+Now, from (4.2) we find that Na = (#Da (Fq ) − na ) − (#C(Fq ) − 1), so that Na is the difference between
+the number of rational points of Da not lying over ∞ and the number of rational points of C not lying
+over ∞. Since Da has two rational Weierstrass points not lying over ∞ we have #Da (Fq ) − na ≤ 2q − 2,
+                                                               18
+so Na ≤ 2q − 1 − #C(Fq ). Suppose, to obtain a contradiction, that for every a ∈ Fq other than s1 and
+s2 we had #Da (Fq ) < #C(Fq ), so that Na ≤ −1. Then we would have
+          X                          X
+       q=     Na = Ns1 + Ns2 +              Na ≤ 4q − 2 − 2#C(Fq ) − (q − 2) = 3q − 2#C(Fq )
+            a∈Fq                       a∈Fq \{s1 ,s2 }
+
+so that #C(Fq ) ≤ q. This contradicts the hypothesis of the lemma. Therefore, there is at least one value
+of a for which Da has genus 2g and #Da (Fq ) ≥ #C(Fq ). We have already seen that every such Da has
+three rational Weierstrass points, so we are done.                                                        
+
+   Lemmas 4.11 and 4.13 give us the machinery with which to build an induction as in the previous
+subsection, and once again we are left with the task of producing curves of genus 2 and 3 with many
+points to use as base cases. Such curves are provided by the following lemma.
+
+Lemma 4.14. Let q be a power of 2 with q > 8. Then for g = 2 and g = 3 there is a hyperelliptic curve
+                                                                                          √
+C/Fq of genus g with at least two rational Weierstrass points and with #C(Fq ) > 1 + q + 4 q − 12.
+
+Proof. We observe that an ordinary elliptic curve over Fq can be written in the form y 2 + y = x + a/x
+                                                                         √
+if and only if it has a rational point of order 4, one such point being ( a, 0). Furthermore, such a curve
+has a rational point of order 8 if and only if a has absolute trace 0; in this case, if we write a = b2 + b,
+then an 8-torsion point is given by ((a4 + a3 )1/4 , b1/4 ).
+                                                                √
+   Let t0 and t4 be the largest integers less than or equal to 2 q such that 1 + q + t0 ≡ 0 mod 8 and
+                                    √                                     √
+1 + q + t4 ≡ 4 mod 8, so that ti > 2 q − 8 for both values of i and ti > 2 q − 4 for one value of i. For
+i = 0 and i = 4, let Ei be an ordinary elliptic curve over Fq with trace ti . Then we can write the Ei in
+the form y 2 + y = x + ai /x, where a0 has absolute trace 0 and a4 has absolute trace 1.
+   Let C be the hyperelliptic curve
+                                         √
+                                   2       a0 a4     a0 + a4     a0 + a4
+                              y +y =             x+           +          .                             (4.3)
+                                         a0 + a4         x        x+1
+                                                                          p
+Clearly C has three rational Weierstrass points. Also, if we set z = y + ai /(a0 + a4 )x, then
+                                                     ai             a0 + a4
+                                    z2 + z =              (x2 + x) + 2      ,
+                                                  a0 + a4           x +x
+and the quotient of this curve by the involution that sends (x, z) to (x + 1, z) is clearly
+                                                            ai      a0 + a4
+                                         z2 + z =                w+         ,
+                                                         a0 + a4       w
+which we check is isomorphic to Ei . Therefore Jac C is isogenous to E0 ×E4 , so #C(Fq ) = 1+q+t0 +t4 >
+         √
+1 + q + 4 q − 12.
+   Now let D be the double cover of C obtained by adjoining a root of
+                                                                  a0 + a4
+                                                  u2 + u =                                             (4.4)
+                                                                     x
+to the function field of C. Combining equations (4.3) and (4.4) and writing v = y + u, we find that D
+can be written in the form
+                                           √
+                                              a0 a4     a20 + a24
+                               v2 + v =             +                + a0 + a4 .                       (4.5)
+                                           u 2 + u u 2 + u + a0 + a4
+Because the absolute trace of a0 + a4 is 1, the quadratic twist D′ → C of the double cover D → C can
+be given by
+                                                √
+                                                  a0 a4       a20 + a24
+                              v2 + v =                      +           + a0 + a4 .                    (4.6)
+                                          u 2 + u + a0 + a4   u2 + u
+                                                             19
+One of the two curves D and D′ will have at least as many points as C, and D and D′ each have exactly
+two rational Weierstrass points: On both curves, the points with u = 0 and u = 1 are Weierstrass points.
+Thus, one of D and D′ will be a hyperelliptic curve of genus 3 with the desired properties.                
+
+Proof of Theorem 4.1(ii). For q = 2, 4, and 8, we need to show that there are hyperelliptic curves of
+every genus g > 1 with at least 4, 9, and 16 points, respectively. For q = 2 and q = 4 this follows from
+Lemma 4.15 below. For q = 8, Lemma 4.15 gives us the desired hyperelliptic curve when g ≥ 4, so we are
+left to find examples of genus 2 and genus 3. These are provided by the genus-2 curve y 2 + y = x5 + x3
+and the genus-3 curve y 2 + y = rx7 , where r satisfies r3 + r + 1 = 0; both of these curves have 17 rational
+points.
+  Now assume that q > 8. We prove the result by induction on g. The statement is true for g = 2 and
+g = 3 by Lemma 4.14. Now suppose Theorem 4.1(ii) holds for all g less than some integer G > 3. We
+will show it also holds when g = G.
+  Set h = ⌊G/2⌋. Then h > 1, and we may apply Theorem 4.1(ii) to show that for every q, there is a
+hyperelliptic curve C/Fq of genus h with at least two rational Weierstrass points and with #C(Fq ) >
+         √
+1 + q + 4 q − 12.
+  If G is odd, we apply Lemma 4.11 to the curve C and find that there is a hyperelliptic curve D of
+genus 2h + 1 = G with at least two rational Weierstrass points and with #D(Fq ) ≥ #C(Fq ).
+  If G is even, we apply Lemma 4.13 to the curve C and find that there is a hyperelliptic curve D
+of genus 2h = G with at least two rational Weierstrass points and with #D(Fq ) ≥ #C(Fq ) or with
+#D(Fq ) = 2q − 1.                                                                                          
+
+Lemma 4.15. Let q > 1 be a power of 2 and let g be an integer with g ≥ q/2. Then there is a hyperelliptic
+curve of genus g over Fq having 2q + 1 rational points.
+
+Proof. Consider the function Fq → Fq that sends a to a2g+1 . By Lagrange interpolation, there is a
+polynomial f ∈ Fq [x] of degree at most q − 1 that agrees with this function. Therefore, the polynomial
+x2g+1 + f has degree 2g + 1 and evaluates to 0 for every x ∈ Fq . Therefore the curve y 2 + y = x2g+1 + f
+has 2q + 1 rational points and has genus g.                                                                
+
+4.3. Remarks on constructing examples. We mentioned earlier that our arguments in this section
+suggest an algorithm for constructing the curves whose existence is asserted by Theorem 4.1. In partic-
+ular, Lemmas 4.8, 4.9, and 4.14 provide explicit ways of finding the base curves of genus 2 and 3 with
+which to start the construction; these lemmas require that we find an elliptic curve over Fq with a certain
+specific trace and with all of its 2-torsion points rational. In general it is a difficult problem to find an
+elliptic curve over a given finite field with a given number of points, and the best general algorithm for
+doing so is essentially to pick elliptic curves at random until one finds one with the desired order. In
+our case, the discriminant of the endomorphism ring of the curves we want is smaller than average —
+       √
+it’s O( q) instead of O(q) — so we might choose to use the Hilbert class polynomial method [Sut11]
+instead.
+  Once we have a starting curve, we need to recursively construct curves in the tower leading to the
+desired genus. Lemmas 4.3 and 4.11 tell us how to quickly produce a curve of genus 2g + 1 from a curve
+of genus g, with the new curve having at least as many points as the old; the work required is simply
+that of counting points on a single hyperelliptic curve of genus 2g + 1. It is more difficult to produce a
+curve of genus 2g from a curve of genus g, with the new curve having at least as many points as the old.
+Lemmas 4.5 and 4.13 tell us that there is at least one curve in an explicit one-parameter family with the
+                                                     20
+desired properties, but in the worst case we might have to count points on essentially all curves in the
+family before finding one that works. Heuristically, though, we expect to find a good curve after only a
+few tries.
+  In the worst case, then, we might need to count points on as many as O(q log g) hyperelliptic curves
+                                                                           √
+over Fq in order to find a curve of genus g over Fq with close to q + 1 + 4 q points. In practice, we
+find that many fewer steps are required, and we expect the algorithm sketched above to require counting
+points on O(log g) hyperelliptic curves, once we have found the base curve of genus 2 or 3.
+   We might compare this heuristic complexity to that of the naïve method of picking hyperelliptic curves
+                                                                       √
+of genus g over Fq at random until we find one with close to q + 1 ± 4 q points. Essentially, the naïve
+method requires waiting for a four-sigma event to occur, so we might expect to try about 15,000 curves
+                                                      √
+on average before finding one with more than q + 1 + 4 q points.
+
+
+
+
+                                                    References
+[AP07]       Jeffrey D. Achter and Rachel Pries. The integral monodromy of hyperelliptic and trielliptic curves. Math.
+             Ann., 338(1):187–206, 2007. doi:10.1007/s00208-006-0072-0.
+[Bee22]      Peter Beelen. A survey on recursive towers and Ihara’s constant, 2022. doi:10.48550/arXiv.2203.03310.
+[Ber09]      Jonas Bergström. Equivariant counts of points of the moduli spaces of pointed hyperelliptic curves. Doc.
+             Math., 14:259–296, 2009. URL: https://www.math.uni-bielefeld.de/documenta/vol-14/11.html.
+[BG01]       Bradley W. Brock and Andrew Granville. More points than expected on curves over finite field extensions.
+             Finite Fields Appl., 7(1):70–91, 2001. doi:10.1006/ffta.2000.0308.
+[Del71]      Pierre Deligne. Formes modulaires et représentations l-adiques. In Séminaire Bourbaki. Vol. 1968/69: Ex-
+             posés 347–363, volume 175 of Lecture Notes in Math., pages Exp. No. 355, 139–172. Springer, Berlin, 1971.
+             doi:10.1007/BFb0058801.
+[Deu41]      Max Deuring. Die Typen der Multiplikatorenringe elliptischer Funktionenkörper. Abh. Math. Sem. Hansischen
+             Univ., 14:197–272, 1941. doi:10.1007/BF02940746.
+[EHK+ 04]    Noam D. Elkies, Everett W. Howe, Andrew Kresch, Bjorn Poonen, Joseph L. Wetherell, and Michael E. Zieve.
+             Curves of every genus with many points. II. Asymptotically good families. Duke Math. J., 122(2):399–422,
+             2004. doi:10.1215/S0012-7094-04-12224-9.
+[Fal87]      Gerd Faltings. Hodge-Tate structures and modular forms. Math. Ann.,               278(1-4):133–149,   1987.
+             doi:10.1007/BF01458064.
+[FM02]       Mireille Fouquet and François Morain. Isogeny volcanoes and the SEA algorithm. In Algorithmic number
+             theory (Sydney, 2002), volume 2369 of Lecture Notes in Comput. Sci., pages 276–291. Springer, Berlin, 2002.
+             doi:10.1007/3-540-45455-1\_23.
+[Hal08]      Chris Hall. Big symplectic or orthogonal monodromy modulo l. Duke Math. J., 141(1):179–203, 2008.
+             doi:10.1215/S0012-7094-08-14115-8.
+[HLP00]      Everett W. Howe, Franck Leprévost, and Bjorn Poonen. Large torsion subgroups of split Jacobians of curves
+             of genus two or three. Forum Math., 12(3):315–364, 2000. doi:10.1515/form.2000.008.
+[Kir22]      Markus Kirschmer. Personal correspondence, 2022.
+[KNRR21]     Markus Kirschmer, Fabien Narbonne, Christophe Ritzenthaler, and Damien Robert. Spanning the isogeny
+             class of a power of an elliptic curve. Math. Comp., 91(333):401–449, 2021. doi:10.1090/mcom/3672.
+[Koh96]      David Russell Kohel. Endomorphism rings of elliptic curves over finite fields. PhD thesis, University of
+             California, Berkeley, 1996. URL: https://www.proquest.com/docview/304241260.
+[KS99]       Nicholas M. Katz and Peter Sarnak. Random matrices, Frobenius eigenvalues, and monodromy, volume 45 of
+             American Mathematical Society Colloquium Publications. American Mathematical Society, Providence, RI,
+             1999. doi:10.1090/coll/045.
+[KS09]       Kiran S. Kedlaya and Andrew V. Sutherland. Hyperelliptic curves, L-polynomials, and random matrices. In
+             Arithmetic, geometry, cryptography and coding theory, volume 487 of Contemp. Math., pages 119–162. Amer.
+             Math. Soc., Providence, RI, 2009. doi:10.1090/conm/487/09529.
+                                                          21
+[Lac16]     Gilles Lachaud. On the distribution of the trace in the unitary symplectic group and the distribution of
+            Frobenius. In Frobenius distributions: Lang-Trotter and Sato-Tate conjectures, volume 663 of Contemp.
+            Math., pages 185–221. Amer. Math. Soc., Providence, RI, 2016. doi:10.1090/conm/663/13355.
+[MPP19]     Jeremy Miller, Peter Patzt, and Dan Petersen. Representation stability, secondary stability, and polynomial
+            functors, 2019. doi:10.48550/arXiv.1910.05574.
+[MT10]      Stephen Meagher and Jaap Top. Twists of genus three curves over finite fields. Finite Fields Appl., 16(5):347–
+            368, 2010. doi:10.1016/j.ffa.2010.06.001.
+[Pet15]     Dan Petersen. Cohomology of local systems on the moduli of principally polarized abelian surfaces. Pacific J.
+            Math., 275(1):39–61, 2015. doi:10.2140/pjm.2015.275.39.
+[Pog17]     Ivan   Pogildiakov.   On   the   linear   bounds    on   genera   of   pointless   hyperelliptic   curves,   2017.
+            doi:10.48550/arXiv.1703.08312.
+[Ser83]     Jean-Pierre Serre. Nombres de points des courbes algébriques sur Fq . In Seminar on number the-
+            ory, 1982–1983 (Talence, 1982/1983), pages Exp. No. 22, 8. Univ. Bordeaux I, Talence, 1983. URL:
+            http://www.digizeitschriften.de/dms/resolveppn/?PID=GDZPPN002545039.
+[Ser98]     Jean-Pierre Serre. Représentations linéaires des groupes finis. Hermann, Paris, 1998.
+[Ser20]     Jean-Pierre Serre. Rational points on curves over finite fields, volume 18 of Documents Mathématiques (Paris).
+            Société Mathématique de France, Paris, 2020. With contributions by Everett Howe, Joseph Oesterlé and
+            Christophe Ritzenthaler, Edited by Alp Bassa, Elisa Lorenzo García, Christophe Ritzenthaler and René
+            Schoof.
+[Sie35]     Carl Ludwig Siegel. Über die analytische Theorie der quadratischen Formen. Ann. of Math. (2), 36(3):527–606,
+            1935. doi:10.2307/1968644.
+[Sie37]     Carl Ludwig Siegel. Über die analytische Theorie der quadratischen Formen. III. Ann. of Math. (2), 38(1):212–
+            291, 1937. doi:10.2307/1968520.
+[Sil09]     Joseph H. Silverman. The arithmetic of elliptic curves, volume 106 of Graduate Texts in Mathematics.
+            Springer, Dordrecht, second edition, 2009. doi:10.1007/978-0-387-09494-6.
+[Sti09]     Henning Stichtenoth. Algebraic function fields and codes, volume 254 of Graduate Texts in Mathematics.
+            Springer-Verlag, Berlin, second edition, 2009. doi:10.1007/978-3-540-76878-4.
+[Sut11]     Andrew V. Sutherland. Computing Hilbert class polynomials with the Chinese remainder theorem. Math.
+            Comp., 80(273):501–538, 2011. doi:10.1090/S0025-5718-2010-02373-7.
+[vdGvdV92] Gerard van der Geer and Marcel van der Vlugt. Supersingular curves of genus 2 over finite fields of charac-
+            teristic 2. Math. Nachr., 159:73–81, 1992. doi:10.1002/mana.19921590106.
+[Wat69]     William C. Waterhouse. Abelian varieties over finite fields. Ann. Sci. École Norm. Sup. (4), 2:521–560, 1969.
+            URL: http://www.numdam.org/item?id=ASENS_1969_4_2_4_521_0.
+
+
+   Jonas Bergström, Matematiska institutionen, Stockholms Universitet, SE-106 91, Stockholm, Sweden
+   Email address: jonasb@math.su.se
+
+   Everett W. Howe, Independent mathematician, San Diego, CA 92104 U.S.A.
+   Email address: however@alumni.caltech.edu
+   URL: https://ewhowe.com
+
+   Elisa Lorenzo García, Université de Neuchâtel, rue Emile-Argand 11, 2000, Neuchâtel, Switzerland.
+
+   Elisa Lorenzo García, Univ Rennes, CNRS, IRMAR - UMR 6625, F-35000 Rennes, France.
+   Email address: elisa.lorenzo@unine.ch, elisa.lorenzogarcia@univ-rennes1.fr
+
+   Christophe Ritzenthaler, Univ Rennes, CNRS, IRMAR - UMR 6625, F-35000 Rennes, France.
+
+   Christophe Ritzenthaler, Université Côte d’Azur, CNRS, LJAD UMR 7351, Nice, France
+   Email address: christophe.ritzenthaler@univ-rennes1.fr
+
+
+
+
+                                                           22
+

@@ -1,0 +1,1766 @@
+                                            DEDUCING INFORMATION ABOUT CURVES OVER FINITE
+                                                 FIELDS FROM THEIR WEIL POLYNOMIALS
+
+                                                                               EVERETT W. HOWE
+
+
+
+
+arXiv:2110.04221v3 [math.NT] 27 Oct 2022
+                                                  Abstract. We discuss methods for using the Weil polynomial of an isogeny
+                                                  class of abelian varieties over a finite field to determine properties of the curves
+                                                  (if any) whose Jacobians lie in the isogeny class. Some methods are strong
+                                                  enough to show that there are no curves with the given Weil polynomial, while
+                                                  other methods can sometimes be used to show that a curve with the given
+                                                  Weil polynomial must have nontrivial automorphisms, or must come provided
+                                                  with a map of known degree to an elliptic curve with known trace. Such
+                                                  properties can sometimes lead to efficient methods for searching for curves
+                                                  with the given Weil polynomial.
+                                                      Many of the techniques we discuss were inspired by methods that Serre used
+                                                  in his 1985 Harvard class on rational points on curves over finite fields. The
+                                                  recent publication of the notes for this course gives an incentive for reviewing
+                                                  the developments in the field that have occurred over the intervening years.
+
+
+
+
+                                                                                    Contents
+                                             1. Introduction                                                                              2
+                                             2. Enumerating isogeny classes                                                               5
+                                             2.1. Totally positive algebraic integers with small trace                                    5
+                                             2.2. Real Weil polynomials of Jacobians                                                      7
+                                             3. Showing there is no Jacobian in an isogeny class                                          9
+                                             3.1. Isogeny classes with no principally polarized varieties                                 9
+                                             3.2. Indecomposable principally polarized varieties                                         12
+                                             3.3. The resultant 1 method, and splitting abelian varieties                                13
+                                             3.4. Hermitian modules                                                                      16
+                                             3.5. Counting principally polarized varieties                                               17
+                                             3.6. Supersingular factors                                                                  21
+                                             Date: 26 October 2022.
+                                             2020 Mathematics Subject Classification. Primary 11G20; Secondary 11G10, 14G10, 14G15,
+                                           14H40, 14K02, 14K15.
+                                             Key words and phrases. Abelian variety, Jacobian variety, curve, isogeny, finite field.
+                                                                                           1
+2                                EVERETT W. HOWE
+
+    4. Deducing and using information about Jacobians                              23
+    4.1. Curves with nontrivial automorphisms: Introduction                        23
+    4.2. The resultant 2 method                                                    26
+    4.3. Automorphisms of order greater than 2                                     28
+    4.4. Automorphisms in nonsplit isogeny classes                                 30
+    4.5. Deducing maps of known degree to elliptic curves                          33
+    4.6. Galois descent                                                            37
+    5. Conclusion and prospects                                                    39
+    References                                                                     40
+
+
+
+                                1. Introduction
+   In his 1985 Harvard course Rational points on curves over finite fields, Serre
+introduced many ideas for studying curves over finite fields with a given number
+of points. In the succeeding decades, many of these ideas have been developed
+further and have led to interesting new results and techniques. In this chapter
+we will consider the historical development of one of these ideas: determining
+the existence or nonexistence of a curve over a finite field with a given number
+of points by using properties of the possible values of its Weil polynomial, which
+is the characteristic polynomial of Frobenius for the curve’s Jacobian. Let us
+begin by reviewing how this idea shows up in the recently published notes for
+Serre’s course [55].
+   The Weil polynomial f of a curve of genus g over Fq is a monic polynomial
+of degree 2g with integer coefficients. The Weil conjectures for abelian varieties
+over finite fields [45, §19] show that all of the complex roots of f lie on the circle
+           √
+of radius q in C, and moreover there is a monic polynomial h ∈ Z[x] of degree
+g such that f (x) = xg h(x + q/x); this polynomial h is known as the real Weil
+polynomial of the curve, and all of its complex roots are real numbers that lie in
+                  √ √
+the interval [−2 q, 2 q].
+   Serre’s generalization [54] of the Weil bound on the number of points on a
+                                                                                √
+genus-g curve C over Fq says that #C(Fq ) ≤ q + 1 + gm, where m = b2 qc.
+The defect of C is the difference between this upper bound and the actual value
+of #C(Fq ). Let t be the trace of the Frobenius of C; this is the negative of the
+coefficient of x2g−1 in f , and the negative of the coefficient of xg−1 in h. Then
+#C(Fq ) = q + 1 − t, so the defect of C is gm + t. Serre’s goal in his Harvard
+                    DEDUCING INFORMATION ABOUT CURVES                              3
+
+course was to investigate how close the number of points on a curve (of a given
+genus, over a given finite field) can come to the Weil–Serre bound — that is,
+he hoped to determine how small a curve’s defect can be. For very small values
+of the defect, Serre could give an explicit list of possibilities for the real Weil
+polynomial of a curve with that defect.
+   For example, Serre showed [55, §II.2] that if a curve has defect 0, then its real
+Weil polynomial must be (x + m)g ; if a curve has defect 1, then its real Weil
+polynomial must be either
+
+      (x + m)g−1 (x + m − 1) or (x + m)g−2 ((x + m)2 − (x + m) − 1);
+
+and if a curve has defect 2, then its real Weil polynomial is equal to H(x + m),
+where H is one of the following seven polynomials:
+
+                             xg−1 (x − 2)
+                             xg−2 (x − 1)2
+                             xg−2 (x2 − 2x − 1)
+                             xg−2 (x2 − 2x − 2)
+                             xg−3 (x − 1)(x2 − x − 1)
+                             xg−3 (x3 − 2x2 − x + 1)
+                             xg−4 (x2 − x − 1)2 .
+
+But Serre goes on to show that some of these polynomials are equal to real
+Weil polynomials of abelian varieties over Fq only under certain conditions
+on q. Furthermore, some of these polynomials never come from curves; for
+instance, (x + m)g−1 (x + m − 1) is never the real Weil polynomial of a curve of
+genus g > 1.
+   Serre obtained these lists of possible real Weil polynomials by using a result
+of Smyth [61] that gives a complete list of the totally positive algebraic integers
+α such that the difference between the trace of α and the degree of α is at
+most 6. (Serre could therefore have extended his lists up to defect 6, but even
+for defect 4 the list would have been quite long.) In Section 2, we review work
+that shows that adaptations of Smyth’s techniques can be used to generate a list
+of real Weil polynomials of abelian varieties that necessarily contains the real
+Weil polynomials of curves of a given genus and defect over a specific field Fq .
+Such a list can be computed in a reasonable amount of time even for quite
+4                              EVERETT W. HOWE
+                                                                      √
+large values of the defect, provided that the fractional part of 2 q is small.
+For example, an implementation of a variant of Smyth’s algorithm on a laptop
+computer produces in just a couple of seconds a list of all real Weil polynomials
+of 18-dimensional abelian varieties over F9 that might contain the Jacobian of a
+curve of defect 33.
+   Serre’s technique for eliminating (x + m)g−1 (x + m − 1) as a possible real Weil
+polynomial of a curve relies on a technique that we call the “resultant 1” method.
+In Section 3 we review this method, as well as other methods for that have been
+developed over the years for showing that certain real Weil polynomials cannot
+come from curves.
+   Sometimes we find that none of the presently known techniques eliminates
+the possibility that a given real Weil polynomial comes from a curve — but
+these techniques may provide useful information about curves with that real
+Weil polynomial that can be used to further analyze the situation. In Section 4
+we look at the type of information we can sometimes obtain, and we show how
+this extra information can help us implement an efficient search for curves with
+the given real Weil polynomial.
+   For g = 1 and g = 2 we know precisely which isogeny classes of g-dimensional
+abelian varieties over Fq contain Jacobians. For genus 1 this is trivial, and
+for genus 2 the result is given in a paper of Howe, Nart, and Ritzenthaler [29,
+Theorem 1.2, p. 240]. Even for genus 3 the question becomes much more difficult;
+Ritzenthaler [51] discusses some of the complications. In this chapter we hope to
+communicate the difficulty, in higher genera, of answering even the very specific
+question of whether a given isogeny class over a given finite field contains a
+Jacobian, let alone the question of classifying all such isogeny classes.
+   Serre’s course was motivated by the problem of computing Nq (g), the maxi-
+mum number of points on a curve of genus g over Fq . We will not be directly
+concerned with Nq (g) in this chapter, but when we give examples or applica-
+tions below we mostly choose them from papers in which bounds on Nq (g) were
+computed for specific q and g.
+
+
+
+Acknowledgments. I gratefully take this opportunity to thank Alp Bassa, Elisa
+Lorenzo Garcı́a, Christophe Ritzenthaler, and René Schoof for instigating the
+project to TEX the course notes for Serre’s class that were taken by Fernando
+Gouvêa back in 1985, and Joan-Carles Lario for joining them on the scientific
+                     DEDUCING INFORMATION ABOUT CURVES                              5
+
+committee for the conference celebrating the release of the published notes. Oth-
+ers had tried to start such a project in the past, but Alp, Elisa, Christophe, and
+René managed to corral volunteers, edit the resulting crowdsourced file, and
+work with Serre and with the Société mathématique de France to create a valu-
+able resource for researchers. Thanks also to Fernando Gouvêa for his thorough
+notes, which for thirty-five years spread like samizdat throughout the commu-
+nity of arithmetic geometers; to the more than thirty volunteers who TEXed and
+proofread the text; and of course to Serre himself, for creating the course so long
+ago and for editing and updating the material for publication. My thesis work in-
+volved abelian varieties over finite fields, but Serre’s 1985 Harvard notes inspired
+a turn to curves and Jacobians over finite fields that has been a major theme
+of my mathematical work ever since. It was an honor to make contributions to
+the published version of the course notes, and I thank the organizers for inviting
+me to speak at the conference and to write the present chapter. Finally, I am
+grateful to the referee, whose comments and thorough reading helped improved
+the exposition of this chapter.
+
+                      2. Enumerating isogeny classes
+   In this section we discuss methods of enumerating the real Weil polynomials
+of isogeny classes of g-dimensional abelian varieties over Fq that might possibly
+contain Jacobians of curves. In Section 2.1 we review the result of Smyth that
+Serre used to calculate the real Weil polynomials of curves with very small defect.
+Smyth’s work involves enumerating totally positive algebraic integers for which
+the difference between the trace and the degree is small. In Section 2.2 we
+discuss how to apply Smyth’s computational techniques directly to the problem
+of finding the isogeny classes of curves with small defect, without explicitly taking
+the intermediate step of considering totally positive algebraic integers.
+
+2.1. Totally positive algebraic integers with small trace. Serre’s enumer-
+ation of the possible real Weil polynomials with a given defect [55, §II.2] relies
+on work of Smyth [61] concerning certain totally positive algebraic integers. The
+connection between the two topics is the following.
+   Suppose h is the real Weil polynomial of a genus-g curve over Fq with defect d.
+Then h ∈ Z[x] is monic and has degree g, and the trace t of h (that is, −1 times
+                                                                  √
+the coefficient of xg−1 in h) is equal to d − gm, where m = b2 qc. As we have
+already noted, all of the complex roots of h are real and lie in the closed interval
+6                               EVERETT W. HOWE
+     √ √
+[−2 q, 2 q]. It follows that if we set p(x) = h(x − m − 1) then all the roots
+                                                            √              √
+of p are real and lie in the positive interval [m + 1 − 2 q, m + 1 + 2 q]. Note
+that the trace of p is equal to t + g(m + 1) = d + g. If p is irreducible, then
+it defines a totally positive algebraic integer α whose trace minus its degree is
+equal to (d + g) − g = d.
+   Smyth’s paper considers exactly the problem of finding all totally positive
+algebraic integers α such that the trace of α minus its degree is equal to a given
+non-negative integer d. The first step to solving this problem comes from a result
+of Siegel [58, Theorem III, p. 303], which states that if α is a totally positive
+algebraic integer whose minimal polynomial is neither x − 1 nor x2 − 3x + 1,
+then the trace of α is greater than three-halves its degree. Thus, if α is a totally
+positive algebraic integer whose trace minus degree is equal to d ≥ 0, then the
+degree of α is strictly less than 2d, unless α is one of the exceptions listed above.
+In fact, using some of his own earlier work [60], Smyth improves Siegel’s lower
+bound: He shows that apart from a few explicit exceptions, Siegel’s three-halves
+can be replaced with 1.7719. With this improvement, the bound on the degree
+is lowered from 2d to something slightly better than 1.3d.
+   These upper bounds on the degree allow Smyth to reduce his problem to that
+of finding those monic irreducible polynomials in Z[x] of a given degree n and a
+given trace t whose complex roots are all positive real numbers. The technique
+Smyth uses to enumerate such polynomials goes back at least to Robinson [52].
+The basic idea is that if p is such a polynomial, then the roots of its derivative
+p0 are also all positive real numbers, and likewise for the higher derivatives of p
+as well. If we write
+                            p = xn + b1 xn−1 + · · · + bn ,
+with b1 = −t, then
+
+                  p(n−2) = (n!/2) x2 − (n − 1)! t x + (n − 2)! b2 .
+
+The condition that p(n−2) have 2 positive real roots limits the possible values of
+b2 to a computable interval; one can visualize this by picturing the graph of
+
+                            y = (n!/2) x2 − (n − 1)! t x
+
+and imagining how the number of positive real roots changes when one raises or
+lowers the graph by adding a constant to the right-hand side. For each allowable
+value of b2 , one finds in the same manner a finite number of possibilities for b3 by
+                    DEDUCING INFORMATION ABOUT CURVES                              7
+
+considering p(n−3) . This leads to a recursive procedure for finding all polynomials
+in Z[x] of degree n and trace t whose complex roots are all positive real numbers.
+
+2.2. Real Weil polynomials of Jacobians. In the previous section we showed
+how to reduce the problem of finding real Weil polynomials of a given degree g
+and defect d to the problem of enumerating totally positive algebraic integers of
+degree at most g and with degree minus trace at most d, as studied by Smyth.
+When working over a specific finite field, however, we can also refrain from
+making this reduction, and instead simply adapt the techniques used by Smyth
+to our specific situation. Part of Serre’s argument for showing that N2 (7) =
+10 involves this idea [55, §7.2], but the strategy was first fully described and
+employed by Lauter [34, §2]; we describe her method here.
+                                           √
+  Given a prime power q, we let m = b2 qc. As we have seen, the real Weil
+polynomial h of a genus-g curve over Fq with defect d can be written
+
+                            h = xg + b1 xg−1 + · · · + bg
+
+where b1 = gm − d, and all of the complex roots of h are real and lie in the
+             √ √
+interval [−2 q, 2 q]. Then all of the roots of every derivative of h also lie in
+this interval, and the method used by Smyth gives us a straightforward way of
+enumerating all of the degree-g polynomials h with initial coefficient gm − d and
+with all roots in the given interval.
+   There is another fact that we can use, however, to cut down the space of
+polynomials that we want to enumerate. Let f be the Weil polynomial corre-
+sponding to h, so that f (x) = xg h(x+q/x). The roots αi of f are the eigenvalues
+of Frobenius for the curve C, and for every integer n > 0 we have
+                                                   2g
+                                                   X
+                           #C(Fqn ) = q n + 1 −          αin .
+                                                   i=1
+
+These point counts of C over extension fields are of course related to the number
+an of degree-n places on C; namely, we have
+                                           X
+                              #C(Fqn ) =       dad ,
+                                             d|n
+
+and by Möbius inversion [2, §2.7] we find that
+                                 1 X n
+                          an =         µ     #C(Fqd ),
+                                 n        d
+                                    d|n
+8                                    EVERETT W. HOWE
+
+where µ is the multiplicative arithmetic function that takes the value −1 on
+primes and 0 on proper powers of primes.
+Lemma 2.1. For each n = 1, . . . , g, the sequence of coefficients (b1 , . . . , bn )
+determines and is determined by the sequence of place counts (a1 , . . . , an ).
+Proof. Write the Weil polynomial of C as
+    f = x2g + c1 x2g−1 + · · · + cg−1 xg+1 + cg xg + qcg−1 xg−1 + · · · + q g−1 c1 x + q g .
+By expanding out the relation f (x) = xg h(x + q/x) that connects the Weil poly-
+nomial to the real Weil polynomial, we find that for each n ≤ g the sequence
+(b1 , . . . , bn ) determines and is determined by the sequence (c1 , . . . , cn ). The coeffi-
+cient ci is (−1)i times the ith symmetric function in the αj , so the Girard–Newton
+relations ([4, p. A IV.65], [15]) show that the sequence (c1 , . . . , cn ) determines
+and is determined by the first n power sums of the αj , and hence also by the
+points counts of C over the first n extensions of Fq . Finally, the point counts of
+C over the first n extensions of Fq determine and are determined by the sequence
+(a1 , . . . , an ) of place counts for C.                                                   
+   Lauter observes that once we have chosen (b1 , . . . , bn−1 ), the condition that
+ai ≥ 0 for every i > 0 can be used to cut down the size of the intervals that we
+let bn range over. Lauter’s algorithm was implemented as part of the Magma
+programs accompanying the second paper of Howe and Lauter [27] devoted to
+improving bounds on Nq (g); these programs can be found on the web site of the
+author of this chapter.
+   McKee and Smyth [44, §3.2] describe an improvement to Smyth’s algorithm [61]
+for computing totally positive algebraic integers with a given degree and trace.
+They use this new algorithm to improve Siegel’s lower bound even further: They
+show that apart from a short explicit list of exceptions, a totally positive alge-
+braic integer α must satisfy Tr α > 1.778378 · deg α. As far as the author is
+aware, McKee and Smyth’s improvement has not been incorporated into any
+algorithms for enumerating isogeny classes.
+   Kedlaya [33] gives an algorithm for computing the Weil polynomials of all
+abelian varieties of a given dimension over a given finite field, following the
+basic strategy of Robinson and Smyth but including many new techniques and
+improvements. His algorithm was used for the portion of the L-functions and
+Modular Forms Database [38] that includes information on abelian varieties of
+small dimension over certain finite fields.
+                     DEDUCING INFORMATION ABOUT CURVES                                9
+
+         3. Showing there is no Jacobian in an isogeny class
+   Perhaps the easiest way to show that there is no Jacobian in an isogeny class
+is to check whether the associated Weil polynomial would predict a negative
+number of degree-d places on a curve with that Weil polynomial, for some d > 0.
+As indicated in the previous section, we can easily incorporate that test into our
+algorithm for generating Weil polynomials. In this section, we consider more
+sophisticated tests.
+   In Section 3.1 we review work that can sometimes be used to determine
+whether or not an isogeny class of abelian varieties contains a variety that has a
+principal polarization. In Section 3.2 we introduce the idea of checking whether
+an isogeny class contains any abelian varieties that have an indecomposable prin-
+cipal polarization, which is the theme of the following four sections. In Sec-
+tion 3.3 we describe Serre’s “resultant 1” method, and place it into a much more
+general context that will reappear in Section 4. In Section 3.4 we review the idea
+of Hermitian modules, and show how such modules can be used to prove that cer-
+tain powers of elliptic curves are not isogenous to varieties with indecomposable
+principal polarizations. In Section 3.5 we show that sometimes we can count the
+number of abelian varieties with indecomposable principal polarizations that lie
+in a given isogeny class, and that sometimes this shows that none exist. We close
+with Section 3.6, where we show that there are strong restrictions on the Weil
+polynomials of varieties with indecomposable principal polarizations if they are
+isogenous to an ordinary variety times a power of a supersingular elliptic curve.
+
+
+3.1. Isogeny classes with no principally polarized varieties. As Serre
+summarizes in his course notes [55, §III.5], a polarization of an abelian variety
+A is an isogeny from A to its dual variety A     b that has certain symmetry and
+positivity properties [45, §13]; also, the Jacobian variety of a curve is in particular
+an abelian variety that comes provided with a principal polarization, which is
+a polarization whose degree as an isogeny is 1 [46, §6]. One way to show that
+an isogeny class of abelian varieties does not contain a Jacobian, then, is to
+show that the isogeny class does not contain any varieties that have a principal
+polarization.
+   A g-dimensional abelian variety over Fq is ordinary if the coefficient of xg in
+its Weil polynomial is coprime to q. (This is equivalent to the constant term of
+its real Weil polynomial being coprime to q.) One can always determine whether
+10                                     EVERETT W. HOWE
+
+an isogeny class of ordinary abelian varieties contains a principally polarized1
+variety [19, Theorem 1.1, p. 2362]. Also, there are easily satisfied conditions
+that imply that an isogeny class — ordinary or not — does contain a principally
+polarized variety. For example, suppose A is a simple g-dimensional abelian
+variety over Fq and let I be its isogeny class. Let π ∈ End A be the Frobenius
+endomorphism. Then K := Q(π) ⊆ (End A) ⊗ Q is a number field, which
+is either totally real or a complex multiplication (CM ) field, that is, a totally
+imaginary quadratic extension of a totally real field K + . When A is ordinary,
+K is a CM field.
+
+Theorem 3.1.
+      (a) If K is totally real, then I contains a principally polarized variety.
+      (b) Suppose K is a CM field. If K is ramified over K + at a finite prime,
+          or if π − π is divisible by a prime of K + that is inert in K/K + , then I
+          contains a principally polarized variety.
+      (c) Suppose I is ordinary and K does not satisfy the conditions in part (b).
+          Then NK/Q (π − π) is a square. Let s be its positive square root, and let
+          cg be the coefficient of xg in the Weil polynomial for A. Then I contains
+          a principally polarized variety if and only if cg ≡ s mod m, where m = q
+          if q > 2, and m = 4 if q = 2.
+
+Remark 3.2. The coefficient cg of xg in the Weil polynomial for A is congruent
+modulo 2q to the constant term of the real Weil polynomial for A, and since the
+integer m in part (c) divides 2q, we can check the condition in part (c) using
+this constant term instead of cg .
+
+Proof of Theorem 3.1. This is a combination of [20, Theorem 1.1, p. 584], [19,
+Corollary 11.4, p. 2391], and [19, Proposition 11.5, pp. 2391–92].          
+
+Corollary 3.3. Every simple odd-dimensional abelian variety over a finite field
+is isogenous to a principally polarized variety.
+
+Proof. This is [20, Theorem 1.2, p. 584], and it follows from parts (a) and (b)
+of Theorem 3.1 combined with the fact that a CM field is ramified over its
+real subfield at a finite prime if the real subfield has odd degree over Q [19,
+Lemma 10.2, p. 2385].                                                        
+     1To be technically correct, we should speak of whether an isogeny class contains a principally
+
+polarizable variety, but in practice people are rarely so precise in their language.
+                    DEDUCING INFORMATION ABOUT CURVES                             11
+
+Example 3.4. Consider the isogeny class I of abelian varieties over F8 with real
+Weil polynomial h := x4 + 13x3 + 58x2 + 102x + 57. A curve with this real
+Weil polynomial would have a non-negative number of places of every degree, so
+there is no initial reason to think that I could not contain a Jacobian. Let us
+see whether we can apply Theorem 3.1.
+   The constant term of h is odd, so I is an ordinary isogeny class. Let f :=
+ 4
+x h(x + 8/x) be the Weil polynomial corresponding to h. We check that
+
+  f = x8 + 13x7 + 90x6 + 414x5 + 1369x4 + 3312x3 + 5760x2 + 6656x + 4096
+
+and that f is irreducible. Let K be the number field defined by f , let π be a root
+of f in K, and let K + be the maximal real subfield of K. The field K contains
+                                                                √
+a primitive cube root of unity, so in fact we have K = K + ( −3).
+   We check that the discriminant of K + is 32 · 1371 and the discriminant of K
+is 34 · 13712 , so K is unramified over K + at all finite primes. The norm of π − π
+from K to Q is 1992 , and since −3 is a square modulo 199, every prime of K +
+that divides π − π splits in K/K + . The coefficient of x4 in f is 1369, which is
+1 modulo 8. Since the positive square root of NK/Q (π − π) is 199, which is 7
+modulo 8, Theorem 3.1 shows that I does not contain any principally polarized
+varieties.
+   Without using Theorem 3.1, it is not clear how one would show that there are
+no Jacobians in I. One could conceivably enumerate all genus-4 curves over F8
+to see whether there is a curve with real Weil polynomial equal to h (and indeed
+Savitt [53] successfully implemented a search through a subset of these curves),
+but for larger fields enumeration would be out of reach.
+
+   The proof of part (c) of Theorem 3.1 relies on a theorem of Deligne [8] that
+provides an equivalence between the category of ordinary abelian varieties over
+a finite field and the category of Deligne modules, which are finitely generated
+free Z-modules provided with an action of Frobenius and Verschiebung [19, §4].
+Centeleghe and Stix [6] have given a similar equivalence of categories for certain
+not-necessarily ordinary abelian varieties over finite prime fields, and Bergström,
+Karemaker, and Marseglia [3] have provided a translation of the concept of a
+polarization under this equivalence. It is therefore possible that a version of
+Theorem 3.1(c) (or its generalization to nonsimple ordinary isogeny classes [19,
+Theorem 1.1, p. 2362]) could be proven for these varieties.
+12                               EVERETT W. HOWE
+
+   Theorem 3.1, combined with work of Maisner and Nart [40] and an analysis
+of simple supersingular abelian surfaces [28], results in a complete classification
+of the isogeny classes of abelian surfaces over finite fields that do not contain
+principally polarized varieties.
+
+Theorem 3.5. Let x4 +ax3 +bx2 +aqx+q 2 be the Weil polynomial of an isogeny
+class of abelian surfaces over Fq . Then the isogeny class does not contain a
+principally polarized surface if and only if b is negative, a2 − b = q, and all prime
+divisors of b are congruent to 1 modulo 3.
+
+Proof. This is [28, Theorem 1, p. 121].                                              
+   Note that no power of 3 can be written in the form a2 −b for a negative integer
+b with all prime divisors congruent to 1 modulo 3, so every abelian surface over a
+finite field of characteristic 3 is isogenous to a principally polarized variety. For
+a power q of a prime p 6= 3, we can at least say the following: There are approxi-
+mately ( 323
+             )(1− p1 )q 3/2 isogeny classes of abelian surfaces over Fq [9, Theorem 1.1,
+                                     √
+p. 497], and there are at most 2 q pairs (a, b) that satisfy the conditions of The-
+orem 3.5. In fact, Friedlander and Shparlinski [13, p. 2616] show that under the
+assumption of the Riemann hypothesis for certain quadratic characters, the rate
+                                                  p
+of growth of the number of such pairs is O(( q/ log q) log log q) as q → ∞. Thus,
+isogeny classes of abelian surfaces over Fq not containing principally polarized
+surfaces are relatively rare, and become more so as q → ∞.
+
+3.2. Indecomposable principally polarized varieties. Suppose A is an abel-
+ian variety over a field K with a principal polarization λ. We say that the po-
+larized variety (A, λ) is decomposable if there exist principally polarized varieties
+(A1 , λ1 ) and (A2 , λ2 ) of positive dimension and an isomorphism A → A1 × A2
+that identifies λ with λ1 × λ2 ; otherwise we say that (A, λ) is indecomposable.
+   If L is an extension field of K we can consider the base extension (AL , λL ) of
+the polarized variety (A, λ) to L. It is entirely possible for (A, λ) to be inde-
+composable while (AL , λL ) is not. If (AL , λL ) is indecomposable for an algebraic
+closure L of K, we say that (A, λ) is geometrically indecomposable.
+   Suppose C is a curve over K of genus g > 0, with canonically polarized Jaco-
+bian (J, λ). As Serre notes [55, §II.4], the polarized variety (J, λ) is geometrically
+indecomposable: If it were decomposable then the theta-divisor on J would be
+reducible, but the theta-divisor is the image in J of the (g − 1)th symmetric
+power of C, which is irreducible.
+                    DEDUCING INFORMATION ABOUT CURVES                             13
+
+   Sometimes one can show that every principally polarized variety in an isogeny
+class is decomposable (possibly over an extension field), and in this situation it
+follows immediately that the isogeny class does not contain a Jacobian. Each
+of the following four sections gives a method that can sometimes be used to
+accomplish this.
+
+3.3. The resultant 1 method, and splitting abelian varieties. In The-
+orem 2.4.1 of his course notes [55], Serre gives a condition that implies that
+an isogeny class of abelian varieties over Fq contains no indecomposable princi-
+pally polarized varieties. This has been referred to as the “resultant 1” method
+[23, 25], and we will continue to use this terminology here.
+
+Theorem 3.6. Suppose the real Weil polynomial h of an isogeny class of abelian
+varieties over Fq can be written as a product h = h1 h2 in Z[x], where the resultant
+of h1 and h2 is ±1. Then every principally polarized variety in the isogeny class
+is decomposable, and the isogeny class contains no Jacobians.
+
+Proof. This is a restatement of Theorem 2.4.1 (p. 16) in Serre’s notes [55], making
+use of the remark following the statement of the theorem.                        
+
+  The resultant 1 method fits into a more general context, which we provide
+here for perspective and in preparation for later results. We begin with a result
+about certain split isogeny classes.
+
+Proposition 3.7. Let I1 and I2 be isogeny classes of abelian varieties over Fq
+with real Weil polynomials h1 and h2 , respectively, and suppose h1 and h2 are
+coprime in Q[x]. Let I be the isogeny class that contains all varieties isogenous
+to A1 × A2 for Ai ∈ Ii , so that the real Weil polynomial of I is h1 h2 .
+  Then for every A ∈ I, there are unique elements A1 ∈ I1 and A2 ∈ I2 and a
+unique finite group scheme ∆ such that there is an exact sequence
+
+(3.1)                  0 −→ ∆ −→ A1 × A2 −→ A −→ 0
+
+with the property that the natural projections A1 × A2 → A1 and A1 × A2 → A2
+give embeddings ∆ ,→ A1 and ∆ ,→ A2 .
+   If A has a principal polarization λ, then λ pulls back to a product polarization
+λ1 × λ2 on A1 × A2 , and the embeddings ∆ ,→ Ai obtained from the projection
+maps give isomorphisms between ∆ and ker λi , for each i. In particular, if A
+has a principal polarization then ∆ is self-dual.
+14                              EVERETT W. HOWE
+
+Proof. Let B1 and B2 be elements of I1 and I2 , respectively. Since h1 and h2
+are coprime, we have Hom(B1 , B2 ) = Hom(B2 , B1 ) = 0, so End(B1 × B2 ) ∼        =
+End B1 × End B2 . For each i, let Ei denote (End Bi ) ⊗ Q.
+   Let ψ be an isogeny from A to B1 × B2 . Then ψ induces an isomorphism
+(End A) ⊗ Q → E1 × E2 . Let n be a positive integer such that the element (n, 0)
+of E1 × E2 is in the image of End A under this isomorphism. Let α ∈ End A
+be the element that maps to (n, 0) ∈ E1 × E2 , and let A1 be the image of A
+under the endomorphism α. Then A1 is a sub-abelian variety of A that has real
+Weil polynomial h1 , and indeed A1 is characterized by this property. Define A2
+likewise. The intersection A1 ∩ A2 is finite, again because h1 and h2 are coprime.
+   The two homomorphisms Ai ,→ A give us an isogeny ϕ : A1 × A2 → A. Let
+∆ be its kernel. If the composition ∆ → A1 × A2 → A1 had a nontrivial kernel,
+then so would the homomorphism A1 ,→ A, which is an embedding. Therefore
+the maps ∆ → A1 and ∆ → A2 identify ∆ with closed subgroup schemes of
+the Ai .
+   Suppose A01 , A02 , and ∆0 also have the properties described in the theorem.
+Then the composition A01 → A01 × A02 → A has trivial kernel and identifies A01 as
+an abelian subvariety of A with real Weil polynomial h1 , so A01 ∼
+                                                                 = A1 , and likewise
+  0 ∼                                                 0    0
+A2 = A2 . Under these isomorphisms, the isogeny A1 × A2 → A is identified with
+ϕ : A1 × A2 → A, so we also have ∆0 ∼    = ∆. This proves the uniqueness of A1 ,
+A2 , and ∆.
+   Suppose λ is a principal polarization of A. Since Hom(A1 , A2 ) and Hom(A2 , A1 )
+are both trivial, the pullback of λ via the map ϕ : A1 × A2 → A must be a prod-
+uct polarization on A1 × A2 , say ϕ∗ λ = λ1 × λ2 . The degree of ϕ∗ λ is the square
+of the degree of ϕ, so we have (#∆)2 = deg(λ1 × λ2 ) = (deg λ1 )(deg λ2 ), where
+we use # to indicate the rank of a finite group scheme. Since ∆ is a subgroup
+scheme of ker λ1 × ker λ2 and since each projection A1 × A2 → Ai gives an em-
+bedding ∆ ,→ Ai , we see that ∆ ,→ ker λi as well, so #∆ ≤ deg λi for each i.
+Therefore #∆ = deg λi for each i, so each ∆ ,→ ker λi is an isomorphism.          
+  Next we connect the decomposition described in Proposition 3.7 with resul-
+tants.
+
+Definition 3.8 ([48, p. 179]). The reduced resultant of two polynomials f, g ∈ Z[x]
+is the non-negative generator of the ideal (f, g) ∩ Z of Z. (Note that the reduced
+resultant divides the usual resultant, and is divisible by every prime divisor of
+the usual resultant.)
+                     DEDUCING INFORMATION ABOUT CURVES                             15
+
+Definition 3.9. Let K be a field. The radical of a nonzero element f of the
+polynomial ring K[x] is the monic squarefree polynomial of largest degree that
+divides f . Equivalently, the radical of f is the product of the monic irreducible
+factors of f , each taken once.
+
+Proposition 3.10. Let I be an isogeny class of abelian varieties over Fq and let
+h be its real Weil polynomial. Suppose h can be factored in Z[x] as h1 h2 , where
+h1 and h2 are monic polynomials with no common factor. Then each hi is the
+real Weil polynomial of an isogeny class Ii over Fq .
+  Let g1 and g2 be the radicals of h1 and h2 and let r be the reduced resultant of
+g1 and g2 . Then r 6= 0, and for every A ∈ I the group scheme ∆ that appears
+in the decomposition (3.1) provided by Proposition 3.7 is annihilated by r.
+
+Proof. This follows from results of Howe and Lauter [27, §2], but we provide a
+self-contained proof here.
+   The Honda–Tate theorem [64, Théorème 1, p. 96] shows that each hi is the
+real Weil polynomial of its own isogeny class Ii of abelian varieties over Fq .
+   Since h1 and h2 have no common factors, neither do g1 and g2 , and this is
+enough to show that r 6= 0.
+   Let F and V denote the Frobenius and Verschiebung endomorphisms of ∆,
+and let πi and π i denote the Frobenius and Verschiebung endomorphisms of Ai .
+The actions of F and V on ∆ are consistent (under the embeddings ∆ ,→ Ai )
+with the actions of πi and π i on A1 and A2 , so F + V satisfies every polynomial
+in Z[x] that is satisfied by π1 + π 1 or by π2 + π 2 . In particular, F + V satisfies
+h1 and h2 , but we can say more. The Honda–Tate theorem shows that πi and
+π i lie in the center Z of End Ai , and Z ⊗ Q is a product of number fields, so the
+minimal polynomials of π1 + π 1 and π2 + π 2 are both squarefree. Therefore for
+each i we see that πi + π i satisfies gi . Since F + V satisfies both g1 and g2 , it
+also satisfies every Z[x]-linear combination of the two. The reduced resultant of
+g1 and g2 is a Z[x]-linear combination of g1 and g2 , so the finite group scheme ∆
+is annihilated by the integer r.                                                   
+
+   Serre’s resultant 1 method fits into this framework. The hypothesis in Theo-
+rem 3.6 that the resultant of h1 and h2 is ±1 shows that the reduced resultant
+of the radicals of h1 and h2 is 1, so every A in the isogeny class is isomorphic to
+a product A1 × A2 of abelian varieties with no isogeny factors in common. The
+16                               EVERETT W. HOWE
+
+only polarizations of such varieties are product polarizations, so in particular
+every principle polarization of A is decomposable.
+
+Remark 3.11. Let A, A1 , and A2 be as in Proposition 3.7, and let π, π1 , and π2
+be the Frobenius endomorphisms of these three abelian varieties. Then we have
+an embedding
+                         Z[π, π] ,→ Q(π) ∼
+                                         = Q(π1 ) × Q(π2 ).
+
+Let r be the smallest positive integer such that (0, r) ∈ Q(π1 ) × Q(π2 ) lies in the
+image of Z[π, π]. Then the proof of Proposition 3.10 goes through with this r in
+place of the reduced resultant of the radicals of the hi . Usually this r is equal
+to the reduced resultant, but there are circumstances in which it is half that;
+see [27, Proposition 2.8, p. 178].
+
+3.4. Hermitian modules. In his 1985 Harvard course, Serre used the concept
+of Hermitian modules to study isogeny classes of powers of elliptic curves. He
+fleshed out the theory in a letter to Lauter [36, Appendix]), as well as in his course
+notes [55, §3.8]. As is noted in the latter reference, a much fuller exposition in
+a more general setting is given by Jordan, Keeton, Poonen, Rains, Shepherd-
+Barron, and Tate [32].
+   What is relevant for our discussion in this section is the characterization of
+the isogeny classes that contain powers of ordinary elliptic curves and that do
+not contain any indecomposable principally polarized varieties. Combining the
+theory of Hermitian modules with results of Hoffmann, we find the following.
+
+Theorem 3.12. Let E be an elliptic curve over a finite field Fq with Weil poly-
+nomial x2 − tx + q, where t2 6= 4q.
+     (a) There is an abelian surface isogenous to E 2 that has an indecomposable
+         principal polarization if and only if t2 − 4q is not in {−3, −4, −7}.
+     (b) There is an abelian variety isogenous to E 3 that has an indecomposable
+         principal polarization if and only if t2 − 4q is not in {−3, −4, −8, −11}.
+
+Proof. Using the theory of Hermitian modules, each statement reduces to the
+question of the existence or nonexistence of a Hermitian form over an R-lattice
+of the appropriate rank, where R is the imaginary quadratic order of discriminant
+t2 − 4q. Both statements then follow from results of Hoffmann [18, Theorems 8.1
+and 8.2, p. 424].                                                              
+                    DEDUCING INFORMATION ABOUT CURVES                             17
+
+   We see that with Hermitian modules we can indeed show that there are a few
+isogeny classes of powers of elliptic curves that do not contain abelian varieties
+with an indecomposable principal polarization. When we consider powers of
+large enough dimension, however, this method of producing such examples no
+longer works, as the following theorem shows.
+
+Theorem 3.13. Let E be an elliptic curve over a finite field Fq with Weil poly-
+nomial x2 − tx + q, where t2 6= 4q. If n = 8, n = 12, or n > 13, then there is
+an abelian variety isogenous to E n that has an indecomposable principal polar-
+ization.
+
+Proof. Let R be the maximal order of the field Q( t2 − 4q). O’Meara [47, §6],
+                                                  p
+
+building on work of Erdős and Ko [11, Theorem 1, p. 103], shows that for the
+values of n mentioned in the statement of the theorem there exists an inde-
+composable unimodular Z-lattice of rank n. Smith [59, Theorem 2, p. 1025]
+shows that each such form remains indecomposable when it is tensored with
+R to produce a Hermitian form on the R-lattice Rn . These forms provide us
+with indecomposable principal polarizations on n-dimensional abelian varieties
+isogenous to E n .                                                           
+   The author is not aware of any analogs of Theorem 3.12 for the values of n > 3
+not covered by Theorem 3.13, although results have been obtained for some spe-
+cific quadratic orders. For example, for the quadratic order R of discriminant −3,
+results of Feit [12] and Abdukhalikov [1], combined with Theorem 3.13, show that
+there are indecomposable unimodular Hermitian R-lattices of every rank other
+than 1, 2, 3, 4, 5, and 7.
+
+3.5. Counting principally polarized varieties. If I is an isogeny class of
+ordinary abelian varieties, it is possible in principle to use Deligne’s equivalence
+of categories [8] and the analysis of polarizations in the category of Deligne mod-
+ules [19] to enumerate the principally polarized varieties in I. For those ordinary
+isogeny classes whose real Weil polynomials are either squarefree or a power of a
+single irreducible polynomial, Marseglia [42, 43] provides explicit algorithms for
+doing so. For some simple ordinary isogeny classes, there are even formulas for
+the number of principally polarized varieties in terms of ratios of certain class
+numbers. In this section, we look at a family of isogeny classes for which there
+is a class number formula for the number of principally polarized varieties, and
+a different class number formula for the number of geometrically decomposable
+18                              EVERETT W. HOWE
+
+principally polarized varieties. For the family we have in mind, the Brauer class
+number relations show that the two formulas give identical results, so there are
+no geometrically indecomposable principally polarized varieties in these isogeny
+classes. We begin by reviewing some results about counting principally polarized
+varieties in ordinary isogeny classes.
+   Let I be a simple ordinary isogeny class of abelian varieties over Fq , so that
+its Weil polynomial f defines a CM field K. Let π be a root of f in K and let
+π be its complex conjugate. Then the order Z[π, π] can be embedded into the
+endomorphism ring of every variety in I by sending π to Frobenius and π to
+Verschiebung. Let O be the maximal order of K. Waterhouse [65, Theorem 7.4,
+p. 554] shows that for every order R with Z[π, π] ⊆ R ⊆ O, there are abelian
+varieties in I with endomorphism ring isomorphic to R as a Z[π, π]-algebra.
+If A is a variety in I and A  b its dual, then their endomorphism rings (viewed
+as subrings of O) are taken to one another by complex conjugation. Since a
+principally polarized variety is isomorphic to its dual, the endomorphism rings
+of principally polarized varieties are stable under complex conjugation.
+   Let O+ be the maximal real subring of O, let U be the unit group of O, and
+let U + be the unit group of O+ . Results of Shimura and Taniyama ([57, §14],
+[56, §14]) show that the number of principally polarized varieties over C (of a
+given CM-type) with endomorphism ring O is equal to
+
+                                    1           # Pic O
+                                                         ,
+                            [N (U ) : (U + )2 ] # Pic O+
+
+where N is the norm from O to O+ and where Pic is the Picard group functor.
+Using Deligne modules, one finds that the same expression counts the number of
+principally polarized varieties in our isogeny class I whose endomorphism rings
+are isomorphic to O.
+   There are similar class number formulas for the number of principally polarized
+varieties in I with other endomorphism rings; see for example [37, §8], [21,
+Proposition 2, p. 583], and [31, Lemma 19, p. 398]. The most general class of
+rings for which the author knows this type of formula to hold is the class of
+convenient orders [24, §2]; an order R ⊇ Z[π, π] is convenient if it is stable under
+complex conjugation, its maximal real suborder is Gorenstein, and its trace dual
+is generated as an R-module by its totally imaginary elements.
+   These counting results lead to a surprising family of examples, which was
+initially discovered experimentally by Maisner and Nart [40, §4.1] in the course
+                    DEDUCING INFORMATION ABOUT CURVES                            19
+
+of gathering statistics on the Weil polynomials of genus-2 curves over small finite
+fields.
+
+Theorem 3.14. Let q be an odd prime power and let Iq be the isogeny class of
+abelian surfaces over Fq with Weil polynomial x4 + (2 − 2q)x2 + q 2 . Then there
+are no geometrically indecomposable principally polarized abelian surfaces in Iq .
+
+Proof. A geometrically indecomposable principally polarized abelian surface is
+exactly the Jacobian of a genus-2 curve, so this theorem follows from [21, The-
+orem 1, p. 581]. We refer the reader to that paper for the complete proof; here
+we simply present an outline to show how the proof connects to the counting
+formulas discussed above.
+   Write 2q − 1 = F 2 D for D squarefree. Then the number field K := Q(π),
+                                                               √     √
+with π satisfying x4 + (2 − 2q)x2 + q 2 , is isomorphic to Q( −2, −D). If O
+is the maximal order of K, then for every divisor f of F we have an order
+                               √       √
+Rf := Z + f wO, where w = ( 2D + −2)/2 ∈ K. We check that the orders
+Rf are the only orders of O that are stable under complex conjugation and that
+contain π, and they are all convenient. It follows from the discussion above that
+the number of principally polarized varieties in Iq is equal to
+                         X               1          # Pic Rf
+                                                              ,
+                                 [N (Uf ) : (Uf ) ] # Pic Rf+
+                                              + 2
+                          f |F
+
+
+where Uf is the unit group of Rf and Uf+ is the unit group of Rf+ .
+   The geometrically decomposable principally polarized surfaces in Iq can all be
+constructed as follows. Let Jq denote the isogeny class of elliptic curves over Fq2
+with Weil polynomial x2 + (2 − 2q)x + q 2 . Given an elliptic curve E ∈ Jq , let A
+be the restriction of scalars of E from Fq2 to Fq . The principal polarization on
+E gives a principal polarization λ on A, and (A, λ) decomposes over Fq2 as the
+product of the polarized variety E with its conjugate E (q) over Fq . Two elliptic
+curves E1 and E2 in Jq give rise to isomorphic polarized surfaces (A, λ) if and
+only if either E2 ∼= E1 or E2 ∼
+                                  (q)
+                              = E1 . So for most q, the number of decomposable
+principally polarized surfaces is simply #Jq /2; the exceptions are those q for
+which Jq contains elliptic curves E with E ∼  = E (q) . When D = 1 there is one
+such E, and otherwise there are no such E. Let us consider the case D > 1.
+                                  √
+   If we let L be the subfield Q( −D) of K, then the possible endomorphism
+                                                         √
+rings of elliptic curves in Jq are the orders Sf := Z[f −D] for the divisors f
+20                               EVERETT W. HOWE
+
+of F . We find that
+                                        X
+                                #Jq =          # Pic Sf .
+                                        f |F
+
+                                    √
+Now, since the class number of Q( −2) is 1, the Brauer relations [14, §VIII.7]
+applied to the quartic V4 -extension K/Q show that
+
+                          Reg K + # Pic R1   1
+                                         + =   # Pic S1 ,
+                          Reg K # Pic R1     4
+
+where Reg K and Reg K + are the regulators of K and K + . We calculate that
+the ratio (Reg K)/(Reg K + ) is equal to twice the index [N (U1 ) : (U1+ )2 ], so we
+obtain
+                              1          # Pic R1   1
+                                   + 2          + =   # Pic S1 .
+                      [N (U1 ) : (U1 ) ] # Pic R1   2
+We can build upon this relation to find that
+
+                              1          # Pic Rf   1
+                                   + 2          + =   # Pic Sf
+                      [N (Uf ) : (Uf ) ] # Pic Rf   2
+
+for every divisor f of F , so by the counting formulas we discussed above, the
+number of principally polarized abelian surfaces in Iq is equal to the number of
+decomposable principally polarized abelian surfaces in Iq . A similar calculation
+with some added complications gives us the same result when D = 1.              
+
+   The same technique can be used to prove that for all q, the isogeny class of
+abelian surfaces with Weil polynomial x4 + (1 − 2q)x2 + q 2 does not contain any
+geometrically indecomposable principally polarized varieties, but as we will see
+in Section 4.4, there is a much simpler way of proving this result.
+   On the other hand, Maisner [39] uses these same counting techniques to
+show that every ordinary isogeny class whose Weil polynomial is of the form
+x4 + ax2 + q 2 with a 6= 1 − 2q and a 6= 2 − 2q does contain a geometrically in-
+decomposable principally polarized variety.
+   It would be interesting to find other examples of isogeny classes of simple ordi-
+nary abelian varieties over finite fields that contain principally polarized varieties
+but that do not contain geometrically indecomposable principally polarized va-
+rieties. The author suspects that such examples might be rare.
+                    DEDUCING INFORMATION ABOUT CURVES                             21
+
+3.6. Supersingular factors. For abelian varieties that are isogenous to a prod-
+uct of an ordinary abelian variety with a power of a supersingular elliptic curve
+with all endomorphisms rational, we have one more technique for showing that
+all principal polarizations are decomposable.
+
+Theorem 3.15. Suppose q is a square prime power, and let s be one of the two
+integer square roots of q. If the real Weil polynomial of an isogeny class can be
+written as the product of a nonconstant ordinary real Weil polynomial h0 ∈ Z[x]
+and (x − 2s)n , for some n > 0, and if the integer h0 (2s) is squarefree, then every
+principally polarized variety in the isogeny class is decomposable.
+
+Proof. This is essentially [27, Theorem 3.1, p. 180]; the conclusion of that the-
+orem is that there are no Jacobians in the isogeny class, but this is proven by
+showing that there are no indecomposable principally polarized varieties in the
+isogeny class. Here we will only consider the special case when h0 is irreducible,
+in the hope of communicating the spirit of the full proof without getting bogged
+down by details.
+   The main tool we use is the combination of Propositions 3.7 and 3.10. The
+idea is that these results give us finite group schemes ∆ of bounded exponent
+that can be embedded into two different abelian varieties A1 and A2 , so that
+the Frobenius on ∆ has to behave according to the Weil polynomials of both
+A1 and A2 simultaneously. Frobenius acts as a rational integer on varieties with
+real Weil polynomial (x − 2s)n , and that greatly limits the possibilities for ∆.
+   Suppose, to obtain a contradiction, that we have an indecomposable princi-
+pally polarized variety (A, λ) in the isogeny class from the theorem. If we take
+h1 = h0 and h2 = (x − 2s)n , Proposition 3.7 provides us with an ordinary va-
+riety A1 , a supersingular variety A2 ∼ = E n , and a finite group scheme ∆ that
+can be embedded in both A1 and A2 . Let F and V be the Frobenius and Ver-
+schiebung on A1 , and let R be the subring Z[F, V ] of End A1 . By the theory
+of Deligne modules [19, §4], the finite group schemes that can be embedded in
+A1 can be understood in terms of certain R-modules of finite cardinality. For
+a group scheme G ,→ A1 of rank coprime to q, this association simply assigns
+to G the R-module that is isomorphic as an abelian group to the group of geo-
+metric points of G, and whose R-module structure is given by having F act as
+Frobenius.
+   The ∆ associated to our principally polarized variety is nontrivial because we
+assumed our polarized variety is indecomposable. Proposition 3.10 shows that
+22                             EVERETT W. HOWE
+
+∆ is killed by the squarefree integer h0 (2s), and we check that h0 (2s) is coprime
+to q, because s2 = q and the constant term of h0 is coprime to q since h0 is
+ordinary. Since ∆ is nontrivial, we can choose a prime ` that divides #∆, and
+we know that ` is coprime to q. Let G be the `-power torsion part of ∆. Again
+because ∆ is killed by a squarefree integer, we see that G = ∆[`].
+   Let M be the finite R-module associated to G. Then R acts on M via reduction
+to the ring R/p, where p is the ideal (`, F − s, V − s) of R. It is clear that
+R/p ∼ = F` , so the ideal p is prime.
+   Now we again use the fact that h0 (2s) is squarefree. Since p contains both
+F − s and V − s, its square p2 contains (F − s)(V − s) = s(2s − F − V ), and since
+s is coprime to ` and hence not in p, we see that F + V ≡ 2s mod p2 . Therefore
+0 = h0 (F + V ) ≡ h0 (2s) mod p2 . Since h0 (2s) is squarefree, one of its prime
+divisors must lie in p2 , and since ` ∈ p, this prime must be `.
+   Using the congruences V ≡ 2s − F mod p2 and ` ≡ 0 mod p2 , it is straightfor-
+ward to show that every element of R is congruent modulo p2 to an element of
+the form aF + b, with 0 ≤ a, b < `. It follows that #(R/p2 ) = `2 and that p/p2 is
+a 1-dimensional R/p-module, so the localization Rp is a discrete valuation ring
+and the prime p is nonsingular.
+   Let A be the Deligne module associated with the ordinary variety A1 , so that,
+by [19, Proposition 4.14, p. 2373], the R-module associated to A1 [`] is A/`A.
+Since h0 is irreducible, A can be viewed as a sub-R-module of R ⊗ Q, and since p
+is a nonsingular prime of R, the p-primary part of A/`A is isomorphic to the p-
+primary part of R/`R. The latter is simply R/pe , where e is the p-adic valuation
+of `.
+   Since the group scheme ∆ can be embedded in A1 , the group scheme G =
+∆[`] can be embedded in A1 [`], so the R-module M associated to G can be
+embedded in R/pe . Since M is a p-torsion module, M can be embedded in the
+p-torsion submodule of R/pe , and since p is nonsingular, this torsion submodule
+is pe−1 /pe ∼= R/p. Since M is nontrivial, we must have M ∼   = R/p, so #M = `.
+This shows that the rank of the group scheme G = ∆[`] is `. But G is the
+`-power torsion part of ∆, and so must have square rank, because polarizations
+have square degree and ∆ is the kernel of a polarization, by Proposition 3.7.
+This contradiction shows that there is no principally polarized abelian variety
+in the isogeny class.                                                             
+                    DEDUCING INFORMATION ABOUT CURVES                            23
+
+         4. Deducing and using information about Jacobians
+   Suppose we have an isogeny class I of abelian varieties over a finite field Fq ,
+and suppose we have been unable to prove that it contains no geometrically
+indecomposable principally polarized varieties. Suppose further that the Weil
+polynomial f of I could conceivably be the Weil polynomial of the Jacobian of a
+curve C, in the sense that for every d > 0 the Weil polynomial would not predict
+a negative number of degree-d places on C.
+   For some such isogeny classes we can use the Weil polynomial to prove that
+every Jacobian in the isogeny class must come from a curve with some special
+geometric property. Sometimes the properties we can deduce are not consistent
+with other facts we know about the curve. Other times, we can efficiently search
+through the set of curves with the given properties and check to see whether any
+of them has Weil polynomial equal to f .
+   In this section, we will describe three classes of properties of curves that we
+can sometimes deduce from their Weil polynomials. First, there are Weil polyno-
+mials that imply that a curve with that Weil polynomial must have a nontrivial
+automorphism of a known degree. Second, there are Weil polynomials that im-
+ply that a curve with that Weil polynomial must have a map of known degree
+to an elliptic curve of known trace. And third, there are Weil polynomials that
+imply that a curve with that Weil polynomial must be definable over a proper
+subfield of the base field. We discuss the first type in Sections 4.1 through 4.4,
+the second in Section 4.5, and the third in Section 4.6.
+
+
+4.1. Curves with nontrivial automorphisms: Introduction. In Section 3.3
+we proved Proposition 3.10, which, roughly speaking, gives us a bound on how
+far away an abelian variety in a nonsimple isogeny class is from a product of two
+nonzero varieties with no isogeny factors in common. Serre’s resultant 1 method
+makes use of this idea; if an abelian variety is isomorphic to a product of two
+such varieties, all of its polarizations are decomposable.
+   It is also sometimes possible to use Proposition 3.10 to show that every curve
+whose Jacobian lies in a particular isogeny class must have an automorphism of a
+particular order. Before explaining this, let us review the definition of the Rosati
+involution, the definition of an automorphism of a polarized abelian variety, and
+the connection between automorphisms of a curve and automorphisms of its
+polarized Jacobian.
+24                               EVERETT W. HOWE
+
+   Let A be an abelian variety over a field k and let λ : A → A b be a polarization
+(not necessarily principal) of A. The Rosati involution on (End A)⊗Q associated
+to the polarization λ is the involution that sends an endomorphism β to the
+element β † := λ−1 βλ
+                    b of (End A) ⊗ Q. Let Tr denote the trace from (End A) ⊗ Q
+to Q. The bilinear form on (End A) ⊗ Q that sends a pair (β, γ) to Tr βγ †
+is positive definite [45, Theorem 17.3, p. 138]. It is perhaps unfortunate that
+the standard notation for the Rosati involution does not make reference to the
+polarization λ, because in general different polarizations can give rise to different
+involutions. However, we note that the only positive definite involution on a
+totally real number field is the identity, and the only positive definite involution
+on a CM field is complex conjugation. Since the center of (End A)⊗Q is a product
+of number fields that are each either totally real or CM, the Rosati involution
+restricted to the center of (End A) ⊗ Q is independent of the polarization used
+to define it.
+   An automorphism of the polarized variety (A, λ) is an automorphism α of A
+such that the diagram
+                                          α
+                                  A             / A
+                                 λ                    λ
+                                                 
+                                  bo
+                                  A              A
+                                                 b
+                                          α
+                                          b
+
+
+commutes. Equivalently, α is an automorphism of (A, λ) if and only if α† α = 1,
+where † denotes the Rosati involution associated to λ. We see, for example, that
+if (End A) ⊗ Q is a CM field, then α ∈ End A is an automorphism of (A, λ) if
+and only if α is a root of unity.
+    Finally, if ε is an automorphism of a curve C over a field k, then the pullback
+  ∗
+ε gives an automorphism of the polarized Jacobian (J, λ) of C, and we have the
+following result.
+
+Proposition 4.1. The map ε 7→ (ε−1 )∗ gives a group homomorphism ϕ : Aut C →
+Aut(J, λ) such that
+     (a) ϕ is injective;
+     (b) if C is hyperelliptic, then ϕ is an isomorphism;
+     (c) if C is not hyperelliptic, then the cokernel of ϕ has order 2, and in fact
+
+                          Aut(J, λ) ∼
+                                    = {±1} × ϕ(Aut C).
+                    DEDUCING INFORMATION ABOUT CURVES                            25
+
+Remark 4.2. Note that if α and β are automorphisms of C, then (αβ)∗ = β ∗ α∗ ;
+the perhaps-unexpected inverse that appears in the formula for ϕ is there so that
+we have ϕ(αβ) = ϕ(α)ϕ(β).
+
+Proof of Proposition 4.1. The proposition follows immediately from Torelli’s the-
+orem [46, Theorem 12.1, p. 202].                                               
+
+   In particular, item (c) shows that if α is an automorphism of (J, λ), then there
+is an automorphism ε of C such that either α = ε∗ or α = −ε∗ .
+   With this background information in hand, we can describe how some Weil
+polynomials imply that every curve with that Weil polynomial has nontrivial
+automorphisms.
+
+Proposition 4.3. Let I1 and I2 be isogeny classes of nonzero abelian varieties
+over Fq with real Weil polynomials h1 and h2 , respectively, and suppose h1 and
+h2 are coprime to one another in Q[x]. Let I be the isogeny class that contains
+all varieties isogenous to A1 × A2 for Ai ∈ Ii , so that the real Weil polynomial
+of I is h1 h2 .
+   Suppose there is an integer n > 1 with the following property: For every A ∈ I
+that has a principal polarization, if we let A1 ∈ I1 , A2 ∈ I2 , and ∆ ,→ A1 × A2
+be as in Proposition 3.7, then there is an automorphism α of A2 such that
+   (a) α has order n;
+   (b) α† α = 1 for every Rosati involution on (End A2 ) ⊗ Q; and
+   (c) α − 1 annihilates the image of ∆ in A2 .
+Then every curve C whose Jacobian has real Weil polynomial h1 h2 has an auto-
+morphism ε of order n; if n = 2 and C is hyperelliptic, there is an ε of order 2
+that is not the hyperelliptic involution.
+
+Remark 4.4. In actual applications we are likely to use the proof of this result
+in addition to its statement, because specific properties of the automorphisms
+α will give us more information about the properties of the possible ε. See for
+example Theorem 4.5 and Section 4.3.
+
+Proof of Proposition 4.3. Suppose (J, λ) is the polarized Jacobian of a curve C
+with real Weil polynomial h1 h2 . We let A1 , A2 , and ∆ ,→ A1 × A2 be associated
+to J as in Proposition 3.7, so that there is an exact sequence
+
+(4.1)                  0 −→ ∆ −→ A1 × A2 −→ J −→ 0.
+26                              EVERETT W. HOWE
+
+The polarization λ on J pulls back to give a polarization λ1 × λ2 on A1 × A2
+of degree (#∆)2 , where #∆ denotes the rank of the group scheme ∆. Let
+α ∈ Aut A2 be as in the statement of the proposition. Note that α is an au-
+tomorphism of the polarized variety (A2 , λ2 ) because α† α = 1 for the Rosati
+involution associated to λ2 . Consider the automorphism 1 × α of the polarized
+variety (A1 × A2 , λ1 × λ2 ). This automorphism acts trivially on the image of ∆
+in A1 × A2 , so it descends to give an automorphism β of the polarized variety
+(J, λ). Clearly β has order n.
+   Our comments above about the relationship between the automorphism group
+of a curve and that of its Jacobian show that there is an automorphism ε of C
+such that ε∗ = ±β. If ε∗ = β then clearly ε has order n and we are done, so
+assume that ε∗ = −β. If n is odd then ε2 has order n and we are done, so assume
+that n is even. Then ε has the same order as the automorphism γ := (−1)×(−α)
+of A1 × A2 . Clearly the order of γ is even. For every m we have γ 2m = 1 × α2m ,
+and the smallest m with α2m = 1 is n/2. Therefore γ has order n, and hence ε
+does as well.
+   Suppose n = 2. Since neither 1 × α nor (−1) × (−α) is equal to (−1) × (−1)
+on A1 × A2 , we see that neither β nor −β is equal to −1, so ε∗ 6= −1 and ε is
+not the hyperelliptic involution.                                              
+     Now we turn to some applications of Proposition 4.3.
+
+4.2. The resultant 2 method. The primary application of Proposition 4.3 is
+when we can take the automorphism α of A2 to be −1.
+
+Theorem 4.5. Suppose the real Weil polynomial h of an isogeny class I of
+abelian varieties over Fq can be written as a product h = h1 h2 in Z[x], where the
+reduced resultant of the radicals of h1 and h2 is 2. If the Jacobian of a curve C
+lies in I, then C has a nonhyperelliptic involution, and the quotient of C by this
+involution is a curve D whose real Weil polynomial is either h1 or h2 .
+
+Proof. This result was proven by Howe and Lauter [27, Theorem 2.2(b), p. 176]
+based on an earlier and weaker version of the result [25, Theorem 1(b), p. 1678],
+but it also follows very quickly from what we have already proven here.
+  Since the reduced resultant of the radicals of h1 and h2 is 2, we see from
+Proposition 3.10 that the ∆ from Proposition 3.7 is killed by 2. Thus we can
+take α = −1 in Proposition 4.3, and we find that C has a nonhyperelliptic invo-
+lution ε.
+                    DEDUCING INFORMATION ABOUT CURVES                            27
+
+   Let J, A1 , A2 , ∆, and β be as in the proof of Proposition 4.3. The Jacobian
+of D is isogenous to the reduced subvariety of the connected component of the
+kernel of the isogeny ε∗ − 1 = ±β − 1, and the isogeny class of this subvariety
+of J is the same as the isogeny class of the reduced subvariety of the connected
+component of the kernel of the isogeny ±(1 × α) − (1 × 1) on A1 × A2 . Since
+we chose α to be −1, this isogeny is either 0 × (−2) or (−2) × 0, so the reduced
+subvariety of the connected component of the kernel is either A1 or A2 . Thus,
+the real Weil polynomial of D is either h1 or h2 .                             
+
+   We refer to this result as the “resultant 2” method. It has been very useful
+in populating the online table of known bounds on Nq (g) [16]. For example, of
+the 26 isogeny classes of 8-dimensional abelian varieties over F4 that Lauter’s
+algorithm produces when searching for a genus-8 curve over F4 with exactly
+24 rational points, 18 are eliminated by the resultant 1 method, while 6 are
+eliminated by short arguments that rely on the resultant 2 method [23, §2].
+(One of the other two isogeny classes is eliminated by using Theorem 3.15, and
+the other by an argument based on deducing the existence of a degree-3 map
+from a curve whose Jacobian lies in the given isogeny class to an elliptic curve,
+as in Section 4.5 below.)
+   Even when the resultant 2 method does not immediately give us a proof that
+no curve has a certain real Weil polynomial, it can tell us where we should look
+for such a curve. For example, many of the upper bounds on Nq (4) that were
+produced in earlier work of the author [22] rely on computer searches through
+particular families of genus-4 curves. If the resultant 2 method tells us that a
+genus-4 curve with a certain number of points must be a double cover of an
+elliptic curve with a given trace, we can enumerate all of the elliptic curves with
+that trace, and then enumerate all of their genus-4 double covers. From the
+Riemann–Hurwitz formula, we find that in odd characteristic a genus-4 double
+cover C of an elliptic curve E over Fq must be ramified over 6 points, and can
+be given by an equation z 2 = f , where f is a function on E whose divisor is of
+the form
+
+                           P1 + · · · + P6 + 2Q − 8∞,
+
+where the Pi are distinct geometric points on E and Q is a rational point on E.
+By composing the double cover C → E with a translation E → E, we can also
+assume that Q lies in a fixed set of representatives for E(Fq )/3E(Fq ).
+28                             EVERETT W. HOWE
+
+   For a given elliptic curve E, we can loop through the possible points Q, and
+then do a Riemann–Roch computation to find all functions f with a divisor of
+the correct shape. For each f we can compute the Weil polynomial of the double
+cover of E defined by z 2 = f , and check to see whether it is the Weil polynomial
+we are looking for.
+   Similarly, if the resultant 2 method tells us that a genus-4 curve is a double
+cover of a genus-2 curve with a known real Weil polynomial, we can enumerate
+all of the genus-2 curves with this real Weil polynomial, and then enumerate the
+genus-4 double covers of this curve by considering what the ramification divisor
+must look like and then doing appropriate Riemann–Roch calculations to find
+all functions f such that z 2 = f has a ramification divisor of the right shape.
+   Together, these two enumeration methods produced the current lower bounds
+on Nq (4) for most of the odd prime powers less than 100 [22, Table 3, p. 84],
+and many of the upper bounds as well [22, Table 2, p. 72]. In addition, values of
+Nq (g) for some larger g have been improved by similar enumerations [25, §6.3].
+
+
+4.3. Automorphisms of order greater than 2. Let us give an example of
+an application of Proposition 4.3 where the automorphism has order 3.
+
+Theorem 4.6. Every genus-6 curve C over F2 with real Weil polynomial
+
+                     (x2 + x − 1)(x4 + 5x3 + 5x2 − 5x − 5)
+
+has an automorphism ε of order 3, and the quotient of C by the group hεi is a
+genus-2 curve D with real Weil polynomial x2 + x − 1.
+
+Remark 4.7. It turns out that the only genus-2 curve over F2 with real Weil
+polynomial x2 + x − 1 is the curve D given by
+
+                    v 2 + (u3 + u + 1)v + u(u3 + u + 1) = 0.
+
+Suppose C is a curve as in the statement of the theorem. The Riemann–Hurwitz
+formula shows that the Galois triple cover C → D must be ramified at 2 geo-
+metric points of D, and by looking at the number of low-degree places on C
+predicted by its Weil polynomial, we find that these ramification points must
+actually constitute a degree-2 place on D. The author used the ideas of Chap-
+man [7, §2] to search for Galois triple covers of D ramified at a single degree-2
+                    DEDUCING INFORMATION ABOUT CURVES                             29
+
+place, and found an example: The triple cover of D defined by
+
+  w3 + [(u2 + 1)v + (u6 + u5 + u4 + 1)]w
+                         + [(u6 + u5 + u4 + u3 + u)v + (u8 + u6 + u4 + u)] = 0
+is a genus-6 curve whose real Weil polynomial is the sextic given in the statement
+of the theorem.
+
+Remark 4.8. The factors of the Weil polynomial in Theorem 4.6 appear in
+an isogeny class that arises in the search for genus-12 curves over F2 with 15
+points [27, Theorem 7.1, p. 203]. The application of Proposition 4.3 with n = 3
+to that isogeny class shows that it contains no Jacobians.
+
+Proof of Theorem 4.6. Let h1 = (x2 +x−1) and h2 = (x4 +5x3 +5x2 −5x−5), let
+f1 and f2 be the corresponding Weil polynomials, let K1 and K2 be the CM fields
+corresponding to f1 and f2 , and let π1 and π2 be elements of K1 and K2 that
+satisfy f1 and f2 . The number field K2 is in fact the 15th cyclotomic field.
+   Using a formula for the discriminant of orders generated by Frobenius and
+Verschiebung [19, Proposition 9.4, p. 2384], we check that O1 := Z[π1 , π 1 ] is the
+maximal order of K1 and O2 := Z[π2 , π 2 ] is the maximal order of K2 . Both
+orders have class number 1, so there is a unique abelian surface A1 over F2 with
+real Weil polynomial h1 and a unique abelian four-fold A2 over F2 with real Weil
+polynomial h2 .
+   The reduced resultant of h1 and h2 is 3, so by Propositions 3.7 and 3.10 if there
+is a curve C with real Weil polynomial h1 h2 then there is an exact sequence
+                     0 −→ ∆ −→ A1 × A2 −→ Jac C −→ 0
+where ∆ can be embedded in both A1 [3] and A2 [3].
+   As in the proof of Theorem 3.15, we can understand the finite group scheme
+A1 [3] in terms of an O1 -module. The Deligne module of A1 is isomorphic to
+O1 because O1 has class number 1, so the module associated to A1 [3] is simply
+O1 /3O1 , and since the rational prime 3 is inert in K1 , the module O1 /3O1 has no
+nontrivial submodules. Likewise, the O2 -module associated to A2 [3] is O2 /3O2 .
+If we let ζ be one of the cube roots of unity in K2 , then the rational prime 3
+decomposes in O2 as p2 , where p is the prime ideal generated by ζ − 1. Therefore
+the module O2 /3O2 has exactly one nontrivial submodule, whose order is 81.
+   The group scheme ∆ cannot be trivial, because every polarization of A1 ×
+A2 is decomposable. On the other hand, as we have just seen, the rank-81
+30                              EVERETT W. HOWE
+
+group scheme A1 [3] has no nontrivial subgroup schemes. Therefore ∆ must be
+isomorphic to A1 [3]. The rank-38 group scheme A2 [3] has one nontrivial subgroup
+scheme, whose rank is 81, and it must be the image of ∆ in A2 . The module
+associated to the rank-81 subgroup scheme of A2 [3] is killed by ζ − 1, so ζ − 1
+annihilates the image of ∆ in A2 .
+   From Proposition 4.3 we see that C has an automorphism ε of order 3. From
+the proposition’s proof we see that in fact we can choose ε so that the automor-
+phism ε∗ of Jac C, pulled back to A1 × A2 , is the automorphism γ := 1 × ζ. The
+reduced subvariety of the connected component of the kernel of γ − 1 is A1 , so
+the Weil polynomial of the quotient of C by hεi is h1 .                         
+4.4. Automorphisms in nonsplit isogeny classes. Proposition 4.3 only ap-
+plies to isogeny classes whose real Weil polynomials have more than one irre-
+ducible factor. There are also circumstances under which one can prove that if
+a curve has a Jacobian isogenous to a power of a simple variety, then the curve
+must have a nontrivial automorphism.
+
+Theorem 4.9. Let f = f0e be the Weil polynomial of a simple isogeny class
+of abelian varieties over Fq , where f0 is irreducible. Let K be the number field
+defined by f0 , let π be a root of f0 in K, and let π = q/π. If the ring Z[π, π]
+contains a root of unity ζ, then every curve over Fq whose Weil polynomial is
+a power of f has an automorphism ε such that ε∗ = ±ζ, where the sign can be
+taken to be +1 if the curve is hyperelliptic.
+
+Proof. Suppose C is a curve whose Weil polynomial is a power of f , and let
+F and V be the Frobenius and Verschiebung on the polarized Jacobian (J, λ)
+of C. The subring Z[F, V ] of End J lies in the center of End J, and this ring is
+isomorphic to Z[π, π], so we may view ζ as an automorphism of J. As we noted
+in our discussion of the Rosati involution in Section 4.1, the Rosati involution on
+(End J) ⊗ Q associated to λ restricts to complex conjugation on K, so ζ satisfies
+ζ † ζ = 1, and this means that ζ is an automorphism of (J, λ). By Proposition 4.1,
+C has an automorphism ε such that ε∗ = ±ζ, and we can take the sign to be
+positive if C is hyperelliptic.                                                   
+
+Example 4.10. Consider the real Weil polynomial h = x3 + 4x2 + 3x − 1 over F2 ,
+and let f be the corresponding Weil polynomial. Let K be the 7th cyclotomic field
+and let ζ ∈ K be a primitive 7th root of unity. We check that π := ζ 5 +ζ 3 +ζ 2 +ζ
+is a root of f , and that ζ = π 3 + 2π 2 + 4π + 5 + 2π + π 2 . Theorem 4.9 shows that
+                    DEDUCING INFORMATION ABOUT CURVES                            31
+
+every curve C over F2 with real Weil polynomial h must have an automorphism
+ε of order 7.
+  There is such a genus-3 curve over F2 . It is a twist of the Klein quartic, and
+a model can be created as follows: Choose an element M of G := PGL3 (F2 ) of
+order 7. The group G acts on the set L of the seven nonzero linear forms in
+three variables over F2 . Let f be the sum over all p ∈ L of p3 · M (p). Then f is
+a nonzero quartic form that defines a curve C in P2F2 . One can check that this
+curve C has real Weil polynomial h.
+
+  Next we give another example of an application of Theorem 4.9 that works
+over every finite field. This result was first conjectured by Maisner and Nart [40,
+§4.1], and was proven in the appendix of that paper.
+
+Theorem 4.11. Let q be a prime power and let Iq be the isogeny class of abelian
+surfaces over Fq with Weil polynomial f = x4 + (1 − 2q)x2 + q 2 . Then there are
+no Jacobians in Iq .
+
+Proof. A proof is given in [40, Appendix]; we give a modified version here.
+  Suppose, to get a contradiction, that there is a curve C over Fq with f as its
+Weil polynomial. Let K be the quartic number field obtained by adjoining to
+Q a square root s of 4q − 1 and a square root i of −1. If we set π = (s + i)/2
+then we check that π is a root of f . We have π = (s − i)/2, and so i = π − π.
+According to Theorem 4.9, C must have an automorphism ε with ε∗ = i. Note
+that then (ε2 )∗ = −1, so that ε2 is the hyperelliptic involution.
+  First consider the case where q is odd. Let C → D be the cyclic degree-4
+Galois extension with group hεi, and note that D ∼   = P1 because C → D factors
+through the hyperelliptic map C → P1 . Let m and n denote the number of geo-
+metric points on D with ramification group Z/2Z and Z/4Z, respectively. The
+Riemann–Hurwitz formula shows that 10 = 2m + 3n, and we must have n > 0
+because otherwise the intermediate double cover P1 → D would be unramified.
+The only possibility is that m = n = 2, and it follows that all of the points of D
+that ramify in C → D are rational over Fq2 , and therefore all of the points of C
+that ramify in C → D are rational over Fq4 .
+  Consider the points of C(Fq4 ). The group hεi acts on these points, and for
+the points P of C that do not ramify in C → D, the orbit of P under this
+action has size 4. The n = 2 totally ramified points have orbits of size 1, and
+the 2m = 4 partially ramified points have orbits of size 2. Thus, we must have
+32                             EVERETT W. HOWE
+
+#C(Fq4 ) ≡ 2 mod 4. However, the Weil polynomial predicts that
+         #C(Fq4 ) = q 4 + 1 − Tr(π 4 ) = q 4 − 4q 2 + 8q − 1 ≡ 0   mod 4.
+This contradiction proves the theorem when q is odd.
+  Now consider the case where q is a power of 2. We note that the middle
+coefficient of the Weil polynomial of C is odd, so C is ordinary. Lemma 4.12
+below then completes the proof.                                           
+Lemma 4.12. No ordinary genus-2 curve over k = F2 has an automorphism
+whose square is the hyperelliptic involution.
+Proof. Suppose C were such a curve, with α being an automorphism whose
+square is the hyperelliptic involution ι. We can write C as y 2 + y = f for a
+rational function f ∈ k(x) with no poles of even order, and since C is ordinary all
+the poles of f must be simple [63, Proposition 3.1, p. 8]. The Riemann–Hurwitz
+formula then shows that f must have three poles, each of which corresponds to
+a Weierstrass point on C. The automorphism α induces an involution β on the
+curve C/hιi whose function field is generated by x, and by changing coordinates
+we can assume that β is given by x 7→ x + 1.
+   The automorphism α cannot fix all three Weierstrass points on C because then
+β would fix the three x-coordinates of these points, while β has only one fixed
+point on P1 . Therefore α must fix one of the Weierstrass points and swap the
+other two. By changing coordinates in x again, we can assume that the Weier-
+strass point that is fixed has x-coordinate ∞, while the two that are swapped
+have x-coordinates 0 and 1.
+   Now our curve C is of the form y 2 +y = ax+b/x+b/(x+1). The automorphism
+α sends x to x + 1, so it must send y to y + c where c2 + c = a. But the
+automorphism (x, y) → (x + 1, y + c) has order 2, not 4, and we have reached a
+contradiction.                                                                   
+Remark 4.13. Similar reasoning shows that no almost-ordinary genus-2 curve
+over F2 has an automorphism whose square is the hyperelliptic involution. On
+the other hand, every supersingular genus-2 curve over F2 has exactly 20 au-
+tomorphisms that square to the hyperelliptic involution [5, Lemma 2.1]. In
+principle, Lemma 4.12 and the comments we have just made follow from Igusa’s
+classification [30, pp. 645–46] of the possible automorphism groups of genus-2
+curves in characteristic 2, but Igusa only lists the reduced automorphism groups,
+so some additional computation is needed in any case.
+                    DEDUCING INFORMATION ABOUT CURVES                           33
+
+4.5. Deducing maps of known degree to elliptic curves. If an elliptic
+curve E appears as an isogeny factor of the Jacobian of a curve C over Fq ,
+then there is guaranteed to be a nonconstant map from C to E: Such a map
+can be obtained by as the composition of an Abel–Jacobi map from C into its
+Jacobian, followed by a nonconstant map from the Jacobian to E. The mere
+existence of such a map, without any further information, does not necessarily
+make it easier to determine any more useful information about C. But if one
+knows more specific information — for instance, if one knows that C has a map
+of a specific degree d to an elliptic curve isogenous to E — then there are more
+things one can say. As a simple example, the existence of a degree-d map from
+C to E implies that #C(Fq ) ≤ d#E(Fq ).
+   The problem is, how can we determine bounds on the degree? In this section
+we will show how keeping track of polarizations will let us determine the possible
+degrees of maps to elliptic curves. The following basic result is the key.
+
+
+
+Proposition 4.14. Let (J, λ) be the polarized Jacobian of a curve C/Fq , let D
+be a degree-1 divisor on C, and let ε : C → J be the Abel–Jacobi embedding that
+sends a point P ∈ C(Fq ) to the class of the divisor P − D. Suppose there is a
+nonzero homomorphism ψ : E → J from an elliptic curve E/Fq to J. Let µ be
+the unique principal polarization on E, so that the pullback ψ ∗ λ = b
+                                                                     ψλψ of λ is
+equal to dµ for some integer d > 0. Then the composition ϕ := µ−1 ψλε  b is a
+degree-d map from C to E.
+
+
+
+Proof. This is [27, Lemma 4.3, p. 185]. We present the short proof here because
+the result is basic to the ideas in this section.
+  The diagram
+
+
+
+
+                                               µ
+                                     d
+                               E         / E        / E
+                                                       O
+                                                      b
+                                                ∼
+                                                            ϕ
+                             ψ                         ψ
+                                                       b
+                                 
+                         ε                λ
+                    C         / J                   / Jb
+                                          ∼
+34                                    EVERETT W. HOWE
+
+summarizes the relationships among the maps mentioned in the theorem. We
+obtain a slightly expanded diagram
+                                                               µ
+                                                d
+                                E                     / E                / E
+                                                           O                O
+                                                                           b
+                                                                ∼
+                                                                                 ϕ
+                              ψ                                              ψ
+                                                                             b
+                                  
+                          ε                     1               λ
+                    C          / J                       / J             / Jb
+                                                                ∼
+
+
+by inserting a second copy of J in the bottom row. The middle vertical map is
+clearly equal to the pushforward ϕ∗ : J → E, which sends the class of a degree-0
+divisor on C to the class of its image under ϕ. Now, ϕ∗ and ϕ∗ are dual to one
+another, in the sense that the diagram
+                                                     µ
+                                      EO                       / E
+                                                                  O
+                                                                 b
+                                                     ∼
+                                           ϕ∗                       c∗
+                                                                    ϕ
+                                                     λ
+                                      J                        / Jb
+                                                     ∼
+
+commutes [27, Lemma 4.4, p. 186]. Comparing this diagram to the right-hand
+square of the preceding diagram, we see that ψb − ϕ  c∗ = 0, so we must have
+ψ = ϕ∗ . Therefore ϕ∗ ϕ∗ = ϕ∗ ψ = d, so ϕ has degree d.                   
+   Suppose t is the trace of Frobenius of an elliptic curve over Fq . In the case
+of real Weil polynomials that have a single factor of x − t, the preceding result,
+combined with Propositions 3.7 and 3.10, already gives us a useful result.
+
+Theorem 4.15. Suppose the real Weil polynomial h ∈ Z[x] of a curve C over
+Fq can be written as a product h = h0 · (x − t), where t is the trace of an elliptic
+curve over Fq and where h0 is coprime to x − t. Let g0 be the radical of h0 and
+let r = |g0 (t)|. Then C has a nonconstant map of degree dividing r to an elliptic
+curve with trace t.
+
+Proof. This is [27, Proposition 2.5, p. 177], but the theorem follows almost im-
+mediately from the results mentioned above. If we let (J, λ) be the polarized
+Jacobian of C, then Proposition 3.7 gives us a diagram
+                                                    λ1 ×λ2
+                              A×E                               / A
+                                                                  b×E
+                                                                    O
+                                                                      b
+
+                                  
+                                                      λ
+                               J                                      / Jb
+                     DEDUCING INFORMATION ABOUT CURVES                              35
+
+where λ1 and λ2 are polarizations whose kernels are isomorphic to the same
+group scheme ∆, and Proposition 3.10 tells us that ∆ is killed by r. If we let µ
+be the principal polarization of E, it follows that λ2 , which is the pullback of λ
+to E, is equal to dµ for some d that divides r. The theorem then follows from
+Proposition 4.14.                                                                
+
+Example 4.16. Rigato [49] shows that there is no genus-4 curve over F7 having
+25 rational points. Her proof begins by showing that if C is such a curve, the
+only possibility for its real Weil polynomial is h = (x + 2)(x + 5)3 , because the
+other options produced by Lauter’s algorithm are eliminated by the resultant 1
+method. Theorem 4.15, applied to this real Weil polynomial, shows that C must
+have a map of degree 3 to an elliptic curve over F7 with 10 points. Rigato then
+shows that no such degree-3 cover is consistent with the possible point counts
+on the curves; the Galois closure of the extension C → E would have impossible
+properties. See [49] for details.
+
+   Theorem 4.15 can be used to show that every genus-6 curve over F2 with real
+Weil polynomial (x − 1)(x + 2)(x2 + 3x + 1)2 has a degree-3 map to the elliptic
+curve over F2 with trace 1, and by analyzing such triple covers Rigato [50, §8]
+shows that there is a unique curve with the given real Weil polynomial. (It is
+one of the two genus-6 curves over F2 with exactly N2 (6) points.) Likewise,
+Theorem 4.15 is used in [23] to show that a genus-8 curve over F4 with real Weil
+polynomial x(x + 2)4 (x + 3)(x + 4)2 is a triple cover of the unique elliptic curve
+over F4 with 8 points, and an analysis similar to Rigato’s shows that no such
+triple cover exists; this is part of the proof that N4 (8) ≤ 23.
+   Theorem 4.15 applies only to isogeny classes whose isogeny factors include a
+single copy of an elliptic curve of trace t. There is a related result that holds
+for isogeny classes whose isogeny factors include a power of an ordinary elliptic
+curve, but the conclusion of this result is most naturally expressed in terms of
+an upper bound on the degree of the map, instead of limiting the degree to a set
+of divisors.
+
+Theorem 4.17. Suppose the real Weil polynomial h ∈ Z[x] of a curve C over
+Fq can be written as a product h = h0 · (x − t)n for some n > 0, where t is the
+trace of an ordinary elliptic curve over Fq and where h0 is coprime to x − t. Let
+g0 be the radical of h0 , let r = |g0 (t)|, and let b = gcd(rn , h0 (t)). Let E be any
+elliptic curve over Fq with trace t whose endomorphism ring is generated over
+36                              EVERETT W. HOWE
+
+Z by the Frobenius. Then there is a nonconstant map from C to E of degree at
+most
+                                    p
+                            γ2n b1/n |t2 − 4q|/4,
+where γ2n is the Hermite constant for dimension 2n.
+
+Proof. This is [27, Proposition 4.1, p. 183], except that we replace the “gluing
+exponent” in the statement of that theorem with the reduced resultant of h0
+and x − t, which is |g0 (t)|. This is allowable, because the gluing exponent divides
+this reduced resultant [27, Proposition 2.8, p. 178].                             
+
+Remark 4.18. It is known that
+        γ22 = 4/3,   γ44 = 4,   γ66 = 64/3,   γ88 = 256,        10
+                                                           and γ10 < 5669.
+General upper bounds for γn are known as well [17, §38].
+
+Example 4.19. As of this writing, the best upper bound we have for the number
+of points on a genus-12 curve over F2 is 15, but no genus-12 curve with 15 points
+is known. There are only three possibilities for the real Weil polynomial of such
+a curve [27, Theorem 7.1, p. 203], and one of them is h = h0 · (x + 1)2 , where
+                      h0 = (x + 2)2 (x2 − 2)(x2 + 2x − 2)3 .
+Let us apply Theorem 4.17 to this real Weil polynomial.
+   We compute that r = 3 and that b = gcd(32 , −33 ) = 9. Let E be the unique
+elliptic curve over F2 with trace −1. The endomorphism ring of E is isomorphic
+                               √
+to the ring of integer O of Q( −7), and Frobenius generates the endomorphism
+ring. If C is a curve whose real Weil polynomial is h, then Theorem 4.17 shows
+that there is a map from C to E whose degree is at most
+                                        p
+                                 γ4 91/2 7/4 < 6.
+Now, since #E(F2 ) = 4 and #C(F2 ) = 15, there cannot be a map from C to E
+of degree 3 or less; if every rational point of E were to split completely in such a
+cover, that would still not account for all of the rational points on C. Therefore,
+every curve C with real Weil polynomial h must have a map of degree 4 or 5
+to E.
+   In fact, a closer analysis of the Hermitian forms on O × O shows that the
+conclusion of Theorem 4.17 can be sharpened in this example, and that a degree-
+5 map from C to E is not possible. (See [27, §4] for a discussion of this.) Thus, a
+curve C with the given real Weil polynomial must have a map of degree 4 to E.
+                      DEDUCING INFORMATION ABOUT CURVES                               37
+
+4.6. Galois descent. Let I be an isogeny class of abelian varieties over Fq ,
+where q = q0e for a prime power q0 and an integer e > 1. Sometimes we can show
+that every variety in I is the base extension of a variety defined over Fq0 . The
+following theorem gives us one situation where this occurs; to state the theorem
+we need to introduce some notation.
+   Let f ∈ Q[x] be the Weil polynomial for I and let g be the radical of f .
+Frobenius acts semisimply on each variety in I, so g is in fact the minimal
+polynomial of Frobenius, and for each A ∈ I the subring of (End A)⊗Q generated
+over Q by the Frobenius is isomorphic to the product of fields Q[x]/(g). The
+subring of Q[x]/(g) generated by Frobenius and Verschiebung depends only on I
+and not on A; we denote this ring by RI , and write πI and π I for the Frobenius
+and Verschiebung in RI . By definition we have RI = Z[πI , π I ].
+
+Theorem 4.20. Suppose I is an isogeny class of ordinary abelian varieties
+over Fq , where q = q0e . Suppose there is an element π0 ∈ RI such that πI = π0e ,
+and let f0 be the characteristic polynomial of π0 acting on the varieties in I. Then
+f0 is the Weil polynomial of an isogeny class I0 over Fq0 , and base extension from
+Fq0 to Fq gives an equivalence between the category of abelian varieties in I0 and
+the category of abelian varieties in I.
+
+Remark 4.21. There are versions of Theorem 4.20 that work for nonordinary
+varieties as well [35, Appendix], but the statement is much simpler for ordinary
+isogeny classes.
+
+Proof of Theorem 4.20. This is part of the statement of [27, Theorem 5.2, p. 196].
+Here we will simply sketch the proof in the case where I is simple.
+   Let K := RI ⊗ Q, so that K is a CM field. By Deligne’s equivalence of
+categories [8], the category of abelian varieties in I is equivalent to the category
+of fractional RI -ideals in K.
+   Since π0 π 0 is a totally positive element of K and (π0 π 0 )e = πI π I = q = q0e , we
+see that π0 π 0 = q0 , so π0 is a Weil number over Fq0 , corresponding to a simple
+isogeny class I0 . The condition that I is ordinary implies that πI and π I are
+coprime in RI , because the ideal generated by these two elements contains both
+q and the middle coefficient of f , which is coprime to q. Therefore π0 and π 0 are
+also coprime, and hence I0 is also ordinary.
+   Deligne’s equivalence of categories now tells us that the category of abelian
+varieties in I0 is equivalent to the category of fractional Z[π0 , π 0 ]-ideals in K. But
+38                               EVERETT W. HOWE
+
+the two orders Z[π0 , π 0 ] and RI = Z[πI , π I ] are equal, because π0 , π 0 ∈ RI and
+because the two elements πI = π0e and π I = π e0 belong to Z[π0 , π 0 ]. Therefore
+the categories I0 and I are equivalent.
+  Tracing through Deligne’s construction, we find that one equivalence between
+I0 and I is given by base extension.                                                 
+
+Theorem 4.22. Suppose I is an isogeny class of g-dimensional ordinary abelian
+varieties over Fq , where q = q0e , and suppose there is an element π0 ∈ RI such
+that πI = π0e . Let f0 ∈ Z[x] be the characteristic polynomial of π0 acting on the
+varieties in I.
+  If C is a curve over Fq whose Jacobian lies in I, then C has a model defined
+over Fq0 whose Weil polynomial is either f0 or (−1)g f0 (−x). If e is odd, the
+model can be chosen with Weil polynomial f0 .
+
+Proof. See [35, Théorème 0, p. 35], [27, Theorem 5.3, p.198].                     
+
+Example 4.23. Consider the isogeny class I of abelian varieties over F32 with real
+Weil polynomial (x + 11)3 (x2 + 19x + 87). The radical of the Weil polynomial
+of this isogeny class is
+
+            g := (x2 + 11x + 32)(x4 + 19x3 + 151x2 + 608x + 1024),
+
+and if we let π be a root of g in RI ⊗ Q we can check that π = π05 , where
+
+                π0 := 4π 3 + 99π 2 + 1046π + 5976 + 578π + 24π 2 .
+
+The characteristic polynomial of π0 is
+
+                      (x2 + x + 2)3 (x4 − x3 + x2 − 2x + 4),
+
+and using Theorem 4.22 we find that if C is a curve over F32 with Jacobian in I,
+then C is the base extension of a curve C0 over F2 with real Weil polynomial
+(x + 1)3 (x2 − x − 3). But we check that a curve with this real Weil polynomial
+would have to have a negative number of points over F8 , and therefore no such C0
+— and no such C — can exist.
+   The isogeny class I arises when one looks for a genus-5 curve over F32 with
+85 points. Unfortunately, there is another isogeny class that also arises in this
+case that we cannot yet eliminate, corresponding to the real Weil polynomial
+(x + 8)(x + 11)4 , so at present the most we can say about N32 (5) is that it is
+either 83, 84, or 85.
+                     DEDUCING INFORMATION ABOUT CURVES                             39
+
+Remark 4.24. One example of a descent argument for a nonordinary isogeny
+class is given by Howe and Lauter [25, §5] as part of their proof that N8 (5) ≤ 30.
+One can see there some of the issues that arise in the nonordinary case.
+
+
+                        5. Conclusion and prospects
+   As our discussion in this chapter makes clear, there are many specialized tools
+at our disposal to analyze isogeny classes of abelian varieties over finite fields to
+see what we can say about the Jacobians they may or may not contain. Most
+of these tools apply only to isogeny classes of special forms, and we are lucky
+that curves with many points often lie in isogeny classes for which the tools are
+helpful. Automation is critical for this analysis; most of the recent improvements
+in upper bounds for Nq (g) for specific q and g have involved analyzing dozens of
+isogeny classes, each of which requires consideration of many possible splittings
+and many possible techniques.
+   There are some relatively common situations whose analysis has not yet been
+automated. For example, there have been several cases arising “in nature” where
+it was necessary to derive information from the existence of a degree-3 map from
+a curve with a given real Weil polynomial to an elliptic curve [23, 49, 50], and in
+each of these cases the analysis was done by hand. And yet, further automation
+will only take us so far, because our toolkit is limited. As far as the author
+is aware, if we are presented with an absolutely simple ordinary isogeny class
+of odd dimension greater than 3 over a prime field, and if its Weil polynomial
+defines a number field containing no nontrivial roots of unity, and if the Weil
+polynomial predicts a non-negative number of places of every degree, and if the
+place counts are allowed by the Oesterlé bound [55, Chapter 6] and the Stohr–
+Voloch bound [62, Propositions 3.1 and 3.2, p. 15], then there are geometrically
+indecomposable principally polarized varieties in the isogeny class, but none of
+our current techniques will give us any further information about curves whose
+Jacobians lie in the isogeny class.
+   In 1981, Manin [41] asked a basic question that provided some of the initial
+motivation for much of the work on Nq (g): “What is the maximum number of
+points on a curve [of a given genus] over F2 ?” Despite the vast progress that
+has been made in filling in the online tables of bounds on Nq (g) [16], when we
+look back at Manin’s specific question, we find that we know the exact value of
+N2 (g) for only 21 of the genera between 1 and 50. The first genus for which the
+40                                   EVERETT W. HOWE
+
+value is unknown is g = 12 (see Example 4.19), leaving us with a simply stated
+question: Is there a genus-12 curve over F2 with 15 points?
+  What new ideas will we need in order to bring the answer to this question
+within reach?
+
+
+
+                                        References
+ [1] Kanat Abdukhalikov, Unimodular Hermitian lattices in dimension 13, J. Algebra 272
+     (2004), no. 1, 186–190. MR 2029031
+ [2] Tom M. Apostol, Introduction to analytic number theory, Undergraduate Texts in Math-
+     ematics, Springer-Verlag, New York, 1976. MR 0434929 (55 #7892)
+ [3] Jonas Bergström, Valentijn Karemaker, and Stefano Marseglia, Polarizations of abelian
+     varieties over finite fields via canonical liftings, Int. Math. Res. Not. IMRN (2021), volume
+     not yet assigned, DOI: 10.1093/imrn/rnab333.
+ [4] Nicolas Bourbaki, Éléments de mathématique. Algébre. Chapitres 4 à 7, Springer, Berlin,
+     2007, unchanged reprinting of the 1981 edition.
+ [5] Bradley W. Brock and Everett W. Howe, Purely inseparable Richelot isogenies,
+     arXiv: 2002.02122 [math.AG], 2020.
+ [6] Tommaso Giorgio Centeleghe and Jakob Stix, Categories of abelian varieties over finite
+     fields, I: Abelian varieties over Fp , Algebra Number Theory 9 (2015), no. 1, 225–265.
+     MR 3317765
+ [7] Robin J. Chapman, Automorphism polynomials in cyclic cubic extensions, J. Number
+     Theory 61 (1996), no. 2, 283–291. MR 1423054
+ [8] Pierre Deligne, Variétés abéliennes ordinaires sur un corps fini , Invent. Math. 8 (1969),
+     238–243. MR 254059
+ [9] Stephen A. DiPippo and Everett W. Howe, Real polynomials with all roots on the unit
+     circle and abelian varieties over finite fields, J. Number Theory 73 (1998), no. 2, 426–450,
+     corrigendum in [10]. MR 1657992
+[10]          , Corrigendum: “Real polynomials with all roots on the unit circle and abelian
+     varieties over finite fields”, J. Number Theory 83 (2000), no. 1, 182. MR 1767658
+[11] Paul Erdős and Chao Ko, On definite quadratic forms, which are not the sum of two
+     definite or semi-definite forms, Acta Arith. 3 (1939), no. 1, 102–122.
+                                          √
+[12] Walter Feit, Some lattices over Q( −3), J. Algebra 52 (1978), no. 1, 248–263. MR 498407
+[13] John B. Friedlander and Igor E. Shparlinski, Enumeration of certain varieties over a finite
+     field , Proc. Amer. Math. Soc. 142 (2014), no. 8, 2615–2623. MR 3209317
+[14] Albrecht Fröhlich and Martin J. Taylor, Algebraic number theory, Cambridge Stud-
+     ies in Advanced Mathematics, vol. 27, Cambridge University Press, Cambridge, 1993.
+     MR 1215934
+[15] H. Gray Funkhouser, A short account of the history of symmetric functions of roots of
+     equations, Amer. Math. Monthly 37 (1930), no. 7, 357–365. MR 1522056
+                        DEDUCING INFORMATION ABOUT CURVES                                        41
+
+[16] Gerard van der Geer, Everett W. Howe, Kristin E. Lauter, and Christophe Ritzenthaler,
+     manypoints.org — Table of curves with many points, 2009, retrieved 1 April 2020.
+[17] Peter M. Gruber and Cornelis G. Lekkerkerker, Geometry of numbers, second ed., North-
+     Holland Mathematical Library, vol. 37, North-Holland Publishing Co., Amsterdam, 1987.
+     MR 893813
+[18] Detlev W. Hoffmann, On positive definite Hermitian forms, Manuscripta Math. 71 (1991),
+     no. 4, 399–429. MR 1104993
+[19] Everett W. Howe, Principally polarized ordinary abelian varieties over finite fields, Trans.
+     Amer. Math. Soc. 347 (1995), no. 7, 2361–2401. MR 1297531
+[20]          , Kernels of polarizations of abelian varieties over finite fields, J. Algebraic Geom.
+     5 (1996), no. 3, 583–608. MR 1382738
+[21]          , On the non-existence of certain curves of genus two, Compos. Math. 140 (2004),
+     no. 3, 581–592. MR 2041770
+[22]          , New bounds on the maximum number of points on genus-4 curves over small finite
+     fields, Arithmetic, geometry, cryptography and coding theory, Contemporary Mathemat-
+     ics, vol. 574, Amer. Math. Soc., Providence, RI, 2012, pp. 69–86. MR 2961401
+[23]          , The maximum number of points on a curve of genus eight over the field of four
+     elements, J. Number Theory 220 (2021), 320–329. MR 4177546
+[24]          , Variations in the distribution of principally polarized abelian varieties among
+     isogeny classes, Ann. H. Lebesgue 5 (2022), 677–702.
+[25] Everett W. Howe and Kristin E. Lauter, Improved upper bounds for the number of points
+     on curves over finite fields, Ann. Inst. Fourier (Grenoble) 53 (2003), no. 6, 1677–1737,
+     corrigendum in [26]. MR 2038778
+[26]          , Corrigendum to: “Improved upper bounds for the number of points on curves over
+     finite fields”, Ann. Inst. Fourier (Grenoble) 57 (2007), no. 3, 1019–1021. MR 2336837
+[27]          , New methods for bounding the number of points on curves over finite fields,
+     Geometry and arithmetic (C. Faber, G. Farkas, and R. de Jong, eds.), EMS Series of
+     Congress Reports, Eur. Math. Soc., Zürich, 2012, pp. 173–212. MR 2987661
+[28] Everett W. Howe, Daniel Maisner, Enric Nart, and Christophe Ritzenthaler, Principally
+     polarizable isogeny classes of abelian surfaces over finite fields, Math. Res. Lett. 15 (2008),
+     no. 1, 121–127. MR 2367179
+[29] Everett W. Howe, Enric Nart, and Christophe Ritzenthaler, Jacobians in isogeny classes
+     of abelian surfaces over finite fields, Ann. Inst. Fourier (Grenoble) 59 (2009), no. 1, 239–
+     289. MR 2514865
+[30] Jun-ichi Igusa, Arithmetic variety of moduli for genus two, Ann. of Math. (2) 72 (1960),
+     612–649. MR 0114819 (22 #5637)
+[31] Sorina Ionica and Emmanuel Thomé, Isogeny graphs with maximal real multiplication, J.
+     Number Theory 207 (2020), 385–422. MR 4017953
+[32] Bruce W. Jordan, Allan G. Keeton, Bjorn Poonen, Eric M. Rains, Nicholas Shepherd-
+     Barron, and John T. Tate, Abelian varieties isogenous to a power of an elliptic curve,
+     Compos. Math. 154 (2018), no. 5, 934–959. MR 3798590
+42                                   EVERETT W. HOWE
+
+[33] Kiran S. Kedlaya, Search techniques for root-unitary polynomials, Computational arith-
+     metic geometry, Contemporary Mathematics, vol. 463, Amer. Math. Soc., Providence, RI,
+     2008, pp. 71–81. MR 2459990
+[34] Kristin Lauter, Zeta functions of curves over finite fields with many rational points, Cod-
+     ing theory, cryptography and related areas (Guanajuato, 1998), Springer, Berlin, 2000,
+     pp. 167–174. MR 1749457
+[35]          , Geometric methods for improving the upper bounds on the number of rational
+     points on algebraic curves over finite fields, J. Algebraic Geom. 10 (2001), no. 1, 19–36,
+     with an appendix by J.-P. Serre. MR 1795548
+[36]          , The maximum or minimum number of rational points on genus three curves over
+     finite fields, Compositio Math. 134 (2002), no. 1, 87–111, with an appendix by Jean-Pierre
+     Serre. MR 1931964
+[37] Hendrik W. Lenstra, Jr., Jonathan Pila, and Carl Pomerance, A hyperelliptic smoothness
+     test. II , Proc. London Math. Soc. (3) 84 (2002), no. 1, 105–146. MR 1863397
+[38] The LMFDB Collaboration, The L-functions and modular forms database, http://www.
+     lmfdb.org, accessed 18 September 2021.
+[39] Daniel Maisner, Superficies abelianas como jacobianas de curvas en cuerpos finitos, Ph.D.
+     thesis, Universitat Autònoma de Barcelona, July 2004.
+[40] Daniel Maisner and Enric Nart, Abelian surfaces over finite fields as Jacobians, Ex-
+     periment. Math. 11 (2002), no. 3, 321–337, with an appendix by Everett W. Howe.
+     MR 1959745
+[41] Yuri I. Manin, What is the maximum number of points on a curve over F2 ? , J. Fac. Sci.
+     Univ. Tokyo Sect. IA Math. 28 (1981), no. 3, 715–720 (1982). MR 656047
+[42] Stefano Marseglia, Computing abelian varieties over finite fields isogenous to a power ,
+     Res. Number Theory 5 (2019), no. 4, Paper No. 35, 17. MR 4030241
+[43]          , Computing square-free polarized abelian varieties over finite fields, Math. Comp.
+     90 (2021), no. 328, 953–971. MR 4194169
+[44] James McKee and Chris Smyth, Salem numbers of trace −2 and traces of totally positive
+     algebraic integers, Algorithmic number theory, Lecture Notes in Computer Science, vol.
+     3076, Springer, Berlin, 2004, pp. 327–337. MR 2137365
+[45] James S. Milne, Abelian varieties, Arithmetic geometry (Storrs, Conn., 1984) (G. Cornell
+     and J. H. Silverman, eds.), Springer, New York, 1986, pp. 103–150.
+[46]          , Jacobian varieties, Arithmetic geometry (Storrs, Conn., 1984) (G. Cornell and
+     J. H. Silverman, eds.), Springer, New York, 1986, pp. 167–212.
+[47] O. Timothy O’Meara, The construction of indecomposable positive definite quadratic
+     forms, J. Reine Angew. Math. 276 (1975), 99–123. MR 439749
+[48] Michael Pohst, A note on index divisors, Computational number theory (Debrecen, 1989),
+     de Gruyter, Berlin, 1991, pp. 173–182. MR 1151863
+[49] Alessandra Rigato, The maximum number of rational points for a genus 4 curve over F7
+     is 24, arXiv: 1005.4660 [math.NT], 2010.
+                         DEDUCING INFORMATION ABOUT CURVES                                        43
+
+[50]         , Uniqueness of low genus optimal curves over F2 , Arithmetic, geometry, cryptogra-
+     phy and coding theory 2009 (D. Kohel and R. Rolland, eds.), Contemporary Mathematics,
+     vol. 521, Amer. Math. Soc., Providence, RI, 2010, pp. 87–105. MR 2744036
+[51] Christophe Ritzenthaler, Explicit computations of Serre’s obstruction for genus-3 curves
+     and application to optimal curves, LMS J. Comput. Math. 13 (2010), 192–207.
+     MR 2653834
+[52] Raphael M. Robinson, Algebraic equations with span less than 4, Math. Comp. 18 (1964),
+     547–559. MR 169374
+[53] David Savitt, The maximum number of points on a curve of genus 4 over F8 is 25, Canad.
+     J. Math. 55 (2003), no. 2, 331–352, with an appendix by Kristin Lauter. MR 1969795
+[54] Jean-Pierre Serre, Sur le nombre des points rationnels d’une courbe algébrique sur un
+     corps fini , C. R. Acad. Sci. Paris Sér. I Math. 296 (1983), no. 9, 397–402. MR 703906
+[55]         , Rational points on curves over finite fields, Documents Mathématiques (Paris),
+     vol. 18, Société Mathématique de France, Paris, 2020. MR 4242817
+[56] Goro Shimura, Abelian varieties with complex multiplication and modular functions,
+     Princeton Mathematical Series, vol. 46, Princeton University Press, Princeton, NJ, 1998.
+     MR 1492449
+[57] Goro Shimura and Yutaka Taniyama, Complex multiplication of abelian varieties and its
+     applications to number theory, Publications of the Mathematical Society of Japan, vol. 6,
+     The Mathematical Society of Japan, Tokyo, 1961. MR 0125113
+[58] Carl Ludwig Siegel, The trace of totally positive and real algebraic integers, Ann. of Math.
+     (2) 46 (1945), 302–312. MR 12092
+[59] Richard F. Smith, The construction of definite indecomposable Hermitian forms, Amer.
+     J. Math. 100 (1978), no. 5, 1021–1048. MR 517144
+[60] Christopher J. Smyth, The mean values of totally real algebraic integers, Math. Comp.
+     42 (1984), no. 166, 663–681. MR 736460
+[61]         , Totally positive algebraic integers of small trace, Ann. Inst. Fourier (Grenoble)
+     34 (1984), no. 3, 1–28. MR 762691
+[62] Karl-Otto Stöhr and José Felipe Voloch, Weierstrass points and curves over finite fields,
+     Proc. London Math. Soc. (3) 52 (1986), no. 1, 1–19. MR 812443
+[63] Doré Subrao, The p-rank of Artin–Schreier curves, Manuscripta Math. 16 (1975), no. 2,
+     169–193. MR 376693
+[64] John Tate, Classes d’isogénie des variétés abéliennes sur un corps fini (d’après T. Honda),
+     Séminaire Bourbaki. Vol. 1968/69: Exposés 347–363, Lecture Notes in Mathematics, vol.
+     175, Springer, Berlin, 1971, pp. 95–110, Exposé 352. MR 3077121
+[65] William C. Waterhouse, Abelian varieties over finite fields, Ann. Sci. École Norm. Sup.
+     (4) 2 (1969), 521–560. MR 265369
+
+   Unaffiliated mathematician, San Diego, CA 92104, USA
+   Email address: however@alumni.caltech.edu
+   URL: http://ewhowe.com
+
