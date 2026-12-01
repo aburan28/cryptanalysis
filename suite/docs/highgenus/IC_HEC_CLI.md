@@ -29,7 +29,7 @@ ca-ic hec run --p 1009 --f 1,1,2,3,0,1            # custom curve, order counted
 ca-ic hec run --p 1009 --f 1,1,2,3,0,1 --d1 490,581,1:904,736 --d2 705,949,1:905,943
 ca-ic hec rho --genus 4                           # rho alone on the same instance
 ca-ic hec sweep --models hyperelliptic --genera 2..32
-ca-ic hec sweep --models picard,quartic-y4,superelliptic,trigonal --genera 3..12 --rho
+ca-ic hec sweep --models picard,quartic-y4,trigonal --genera 3..12 --rho
 ```
 
 `--json` prints the report, `--out FILE` writes it (never overwriting), as for
@@ -45,7 +45,13 @@ A run that does not verify exits 1; a usage error exits 2.
 | `quartic-y4` | `y⁴ = f(x)`, `deg f = 3`: smooth plane quartic | 3 | jacobi, random, custom | lines leave 2 |
 | `superelliptic` | `y^m = f(x)`, `deg f = n`, `gcd(m, n) = 1`, `g = (m−1)(n−1)/2` | from `--m/--deg-f` or `--genus` | jacobi, random, custom | lines when `max(mℓ, n) − ℓ − 1 < g` and the family is large enough |
 | `trigonal` | `y³ = f₁ f₂²`, every genus | 1–64 | random | as above |
-| `three-point` | `y^(2g+1) = x(1−x)^b` | 2–64 | jacobi | walk |
+| `three-point` | `y^(2g+1) = x(1−x)^b` | where `m = 2g+1` admits `b` (prime `m ≥ 7`; not 2, 4); slow beyond 5 | jacobi | walk |
+
+`superelliptic --genus g` takes the smallest `m ≥ 3` with a coprime
+`(m − 1)(n − 1) = 2g`; for some genera that is large (`g = 8`: `y¹⁷ = x² + a`,
+`g = 11`: `y²³ = x² + a`), and the ideal engine's cost grows like `m³` per
+operation, so such runs take minutes. Give `--m 3 --deg-f n` (when
+`gcd(3, n) = 1`) or use `trigonal`, which has `m = 3` at every genus.
 
 Plane quartics without a one-point Kummer model are not covered yet; see
 "Not yet covered" below.
@@ -135,26 +141,29 @@ trials), `rho` (when asked), `notes`, `curve_draws`, `status`.
 ## Local development checks
 
 Functional matrix on a 4-core cloud container, `ca-ic hec sweep`, default
-options, seed 1, 2026-12-01. Not benchmark records: no isolation, single
-runs, timings for orientation only. `[pcc:unverified]`.
+options, seed 1, 2026-12-01, source commit `76ec12376` (clean), binary
+BLAKE3 `ebc67a35292fa61b…`. Not benchmark records: no isolation, single
+runs, timings for orientation only. `[pcc:unverified]`. Reports and logs of
+this run and of the earlier attempts (including the failed ones):
+[`evidence/ic-hec-20261201/`](evidence/ic-hec-20261201/).
 
 Hyperelliptic genus 2–32 (`--models hyperelliptic --genera 2..32`): 31 of 31
-verified, 108.5 s in total.
+verified, 101.1 s in total.
 
 | g | p | source | B | places | relation trials | N bits | s |
 |--:|--:|:--|--:|--:|--:|--:|--:|
-| 2 | 641 | jacobi | 1 | 600 | 682 | 19 | 0.20 |
-| 3 | 281 | jacobi | 1 | 294 | 879 | 17 | 0.15 |
-| 4 | 127 | jacobi | 1 | 110 | 2,610 | 19 | 0.10 |
-| 5 | 23 | jacobi | 2 | 200 | 5,583 | 18 | 0.08 |
-| 8 | 103 | jacobi | 2 | 5,508 | 218,496 | 34 | 4.94 |
-| 9 | 5 | random | 3 | 63 | 1,129 | 17 | 0.09 |
-| 12 | 5 | random | 4 | 192 | 3,224 | 26 | 0.28 |
-| 16 | 3 | random | 5 | 76 | 1,400 | 18 | 0.28 |
-| 20 | 3 | random | 6 | 186 | 6,542 | 21 | 2.15 |
-| 24 | 3 | random | 6 | 181 | 28,909 | 16 | 1.44 |
-| 28 | 3 | random | 7 | 499 | 88,428 | 25 | 7.59 |
-| 32 | 3 | random | 7 | 535 | 406,602 | 42 | 28.30 |
+| 2 | 641 | jacobi | 1 | 600 | 682 | 19 | 0.17 |
+| 3 | 281 | jacobi | 1 | 294 | 879 | 17 | 0.17 |
+| 4 | 127 | jacobi | 1 | 110 | 2,610 | 19 | 0.12 |
+| 5 | 23 | jacobi | 2 | 200 | 4,893 | 18 | 0.10 |
+| 8 | 103 | jacobi | 2 | 5,508 | 218,496 | 34 | 4.70 |
+| 9 | 5 | random | 4 | 223 | 740 | 17 | 0.27 |
+| 12 | 5 | random | 4 | 192 | 3,257 | 26 | 0.27 |
+| 16 | 3 | random | 6 | 170 | 974 | 18 | 0.40 |
+| 20 | 3 | random | 6 | 186 | 6,419 | 21 | 1.45 |
+| 24 | 3 | random | 7 | 469 | 13,817 | 16 | 2.60 |
+| 28 | 3 | random | 7 | 499 | 89,502 | 25 | 7.31 |
+| 32 | 3 | random | 7 | 535 | 406,107 | 42 | 26.99 |
 
 (every genus is in the sweep's JSON; rows shown are a sample.) On the genus-32
 instance, rho on the same 42-bit subgroup took 3.57 million walk group
