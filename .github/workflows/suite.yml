@@ -123,6 +123,10 @@ jobs:
             | python3 -c 'import json,sys; r=json.load(sys.stdin)["result"]; assert r["verified"] is True, r'
           ./target/release/ca-ic prime --curve secp256k1 --bits 20 --targets 4 --json \
             | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["status"] == "complete" and r["vs_rho"]["verdict"]["all_verified"] is True, r["status"]'
+          ./target/release/ca-ic hec run --model picard --n-bits 12,30 --rho --json \
+            | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["status"] == "complete" and r["plan"]["relation_source"] == "lines" and r["rho"]["verified"] is True, r["status"]'
+          ./target/release/ca-ic hec sweep --models hyperelliptic --genera 2..12 --n-bits 12,30 --json \
+            | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["all_verified"] is True and r["cells_run"] == 11, r["cells_failed"]'
       - name: Normalize prime IC into the common benchmark contract
         run: |
           ./target/release/ca-ic prime --type j0 --bits 20 --targets 4 --json --out /tmp/prime-native.json > /dev/null
