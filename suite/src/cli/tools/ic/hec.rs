@@ -139,7 +139,7 @@ struct SweepArgs {
     /// Models to sweep (comma separated).
     #[arg(long, value_delimiter = ',', default_value = "hyperelliptic")]
     models: Vec<String>,
-    /// Genera: a range lo..hi or a list g1,g2,...
+    /// Genera: comma-separated genera and ranges, e.g. 2..32 or 3..7,9,12.
     #[arg(long, default_value = "2..8")]
     genera: String,
     #[arg(long, value_delimiter = ',', default_value = "16,40")]
@@ -157,32 +157,31 @@ struct SweepArgs {
 }
 
 fn parse_genera(text: &str) -> Result<Vec<u32>, String> {
-    let t = text.trim();
-    let range = t
-        .split_once("..")
-        .or_else(|| t.split_once('-').filter(|_| !t.contains(',')));
-    if let Some((a, b)) = range {
-        let lo: u32 = a
-            .trim()
-            .parse()
-            .map_err(|_| format!("usage: bad genus range {text:?}"))?;
-        let hi: u32 = b
-            .trim()
-            .trim_start_matches('=')
-            .parse()
-            .map_err(|_| format!("usage: bad genus range {text:?}"))?;
-        if lo > hi {
-            return Err(format!("usage: empty genus range {text:?}"));
+    // Comma-separated items, each a genus or a range lo..hi, lo..=hi or lo-hi.
+    let mut out = Vec::new();
+    for item in text.split(',') {
+        let t = item.trim();
+        let range = t.split_once("..").or_else(|| t.split_once('-'));
+        match range {
+            Some((a, b)) => {
+                let lo: u32 = a
+                    .trim()
+                    .parse()
+                    .map_err(|_| format!("usage: bad genus range {t:?}"))?;
+                let hi: u32 = b
+                    .trim()
+                    .trim_start_matches('=')
+                    .parse()
+                    .map_err(|_| format!("usage: bad genus range {t:?}"))?;
+                if lo > hi {
+                    return Err(format!("usage: empty genus range {t:?}"));
+                }
+                out.extend(lo..=hi);
+            }
+            None => out.push(t.parse().map_err(|_| format!("usage: bad genus {t:?}"))?),
         }
-        return Ok((lo..=hi).collect());
     }
-    t.split(',')
-        .map(|s| {
-            s.trim()
-                .parse()
-                .map_err(|_| format!("usage: bad genus {s:?}"))
-        })
-        .collect()
+    Ok(out)
 }
 
 /// `u0,u1,...:v0,v1,...` (ascending coefficients).
@@ -266,7 +265,7 @@ fn models() -> Value {
                     "3..={} where (m-1)(n-1) = 2g has a coprime solution with m >= 3",
                     GENUS_RANGE.1
                 ),
-                Model::ThreePoint => format!("2..={}", GENUS_RANGE.1),
+                Model::ThreePoint => "3..: where m = 2g+1 admits the exponent b (prime m >= 7 does; not g = 2, 4); rank-m ideals, slow beyond g = 5".to_string(),
                 _ => format!("{}..={}", GENUS_RANGE.0, GENUS_RANGE.1),
             };
             json!({
@@ -605,5 +604,6 @@ mod tests {
         assert_eq!(parse_genera("2-4").unwrap(), vec![2, 3, 4]);
         assert_eq!(parse_genera("2,8,32").unwrap(), vec![2, 8, 32]);
         assert!(parse_genera("5..2").is_err());
+        assert_eq!(parse_genera("3..5,9,12").unwrap(), vec![3, 4, 5, 9, 12]);
     }
 }
