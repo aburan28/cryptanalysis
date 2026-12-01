@@ -19,7 +19,7 @@ use rand::rngs::StdRng;
 use rand::{RngCore, SeedableRng};
 
 use super::cantor::{Divisor, HyperellipticCurve};
-use super::fp::{next_prime_congruent, Fp};
+use super::fp::{next_prime_congruent, Fe, Fp};
 use super::jacobi::{find_prime_subgroup_order, jacobian_order_with_orbit_norms, JacobiSumCurve};
 use super::kummer::{Ideal, SuperellipticCurve};
 use super::poly::Poly;
@@ -57,9 +57,9 @@ pub struct CartierManinProfile {
     pub l_mod_p: Vec<u64>,
 }
 
-fn mat_mul(a: &[Vec<u64>], b: &[Vec<u64>], field: &Fp) -> Vec<Vec<u64>> {
+fn mat_mul(a: &[Vec<Fe>], b: &[Vec<Fe>], field: &Fp) -> Vec<Vec<Fe>> {
     let n = a.len();
-    let mut out = vec![vec![0; n]; n];
+    let mut out = vec![vec![Fe::ZERO; n]; n];
     for i in 0..n {
         for k in 0..n {
             for j in 0..n {
@@ -70,12 +70,12 @@ fn mat_mul(a: &[Vec<u64>], b: &[Vec<u64>], field: &Fp) -> Vec<Vec<u64>> {
     out
 }
 
-fn matrix_rank(a: &[Vec<u64>], field: &Fp) -> usize {
+fn matrix_rank(a: &[Vec<Fe>], field: &Fp) -> usize {
     let n = a.len();
     let mut m = a.to_vec();
     let mut rank = 0;
     for col in 0..n {
-        let Some(pivot) = (rank..n).find(|&r| m[r][col] != 0) else {
+        let Some(pivot) = (rank..n).find(|&r| !m[r][col].is_zero()) else {
             continue;
         };
         m.swap(rank, pivot);
@@ -97,16 +97,16 @@ fn matrix_rank(a: &[Vec<u64>], field: &Fp) -> usize {
     rank
 }
 
-fn determinant(a: &[Vec<u64>], field: &Fp) -> u64 {
+fn determinant(a: &[Vec<Fe>], field: &Fp) -> Fe {
     if a.is_empty() {
-        return 1;
+        return Fe::ONE;
     }
     if a.len() == 1 {
         return a[0][0];
     }
-    let mut acc = 0;
+    let mut acc = Fe::ZERO;
     for j in 0..a.len() {
-        let minor: Vec<Vec<u64>> = a[1..]
+        let minor: Vec<Vec<Fe>> = a[1..]
             .iter()
             .map(|row| {
                 row.iter()
@@ -134,21 +134,21 @@ pub fn cartier_manin_profile(f: &Poly, field: &Fp) -> Result<CartierManinProfile
     let degree = f
         .degree()
         .ok_or(HgError::BadCurve("zero defining polynomial"))?;
-    if degree < 5 || degree > 9 || degree % 2 == 0 {
+    if !(5..=9).contains(&degree) || degree.is_multiple_of(2) {
         return Err(HgError::Unsupported("odd-degree genus 2..4 model required"));
     }
-    if field.p() > 101 {
+    let Some(p) = field.p_u64().filter(|&p| p <= 101) else {
         return Err(HgError::Unsupported(
             "dense Cartier–Manin filter is limited to p <= 101",
         ));
-    }
+    };
     if !f.is_squarefree(field) {
         return Err(HgError::BadCurve("defining polynomial is not squarefree"));
     }
     let g = (degree - 1) / 2;
     let mut power = Poly::one();
     let mut base = f.clone();
-    let mut e = (field.p() - 1) / 2;
+    let mut e = (p - 1) / 2;
     while e > 0 {
         if e & 1 == 1 {
             power = power.mul(&base, field);
@@ -158,10 +158,10 @@ pub fn cartier_manin_profile(f: &Poly, field: &Fp) -> Result<CartierManinProfile
             base = base.sqr(field);
         }
     }
-    let mut matrix = vec![vec![0; g]; g];
+    let mut matrix = vec![vec![Fe::ZERO; g]; g];
     for i in 1..=g {
         for j in 1..=g {
-            matrix[i - 1][j - 1] = power.coeff(i * field.p() as usize - j);
+            matrix[i - 1][j - 1] = power.coeff(i * p as usize - j);
         }
     }
     let one_step_rank = matrix_rank(&matrix, field);
@@ -170,27 +170,30 @@ pub fn cartier_manin_profile(f: &Poly, field: &Fp) -> Result<CartierManinProfile
         stable = mat_mul(&stable, &matrix, field);
     }
     let p_rank = matrix_rank(&stable, field);
-    let mut l_mod_p = vec![0; g + 1];
-    l_mod_p[0] = 1;
+    let mut l_mod_p = vec![Fe::ZERO; g + 1];
+    l_mod_p[0] = Fe::ONE;
     for mask in 1usize..(1usize << g) {
         let indices: Vec<usize> = (0..g).filter(|&i| mask & (1 << i) != 0).collect();
-        let sub: Vec<Vec<u64>> = indices
+        let sub: Vec<Vec<Fe>> = indices
             .iter()
             .map(|&i| indices.iter().map(|&j| matrix[i][j]).collect())
             .collect();
         let k = indices.len();
         let det = determinant(&sub, field);
-        l_mod_p[k] = if k % 2 == 0 {
+        l_mod_p[k] = if k.is_multiple_of(2) {
             field.add(l_mod_p[k], det)
         } else {
             field.sub(l_mod_p[k], det)
         };
     }
     Ok(CartierManinProfile {
-        matrix,
+        matrix: matrix
+            .iter()
+            .map(|r| r.iter().map(|x| x.lo()).collect())
+            .collect(),
         one_step_rank,
         p_rank,
-        l_mod_p,
+        l_mod_p: l_mod_p.iter().map(|x| x.lo()).collect(),
     })
 }
 

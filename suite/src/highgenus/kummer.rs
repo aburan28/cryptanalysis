@@ -62,7 +62,7 @@ use rand::RngCore;
 
 use super::cantor::hash_polys;
 use super::ext::{mth_roots, Fq};
-use super::fp::Fp;
+use super::fp::{Fe, Fp};
 use super::poly::Poly;
 use super::{HgError, JacobianGroup};
 
@@ -86,7 +86,7 @@ pub struct SuperellipticCurve {
     /// Diagonal of the different `𝔇`.
     pub different_diag: Vec<Poly>,
     /// `m⁻¹ mod p`.
-    pub m_inv: u64,
+    pub m_inv: Fe,
     pub genus: u32,
     ops: Cell<u64>,
     different_two_gens: std::sync::OnceLock<(Elt, Elt)>,
@@ -148,7 +148,7 @@ impl SuperellipticCurve {
         if m < 2 {
             return Err(HgError::BadCurve("m must be at least 2"));
         }
-        if field.p().is_multiple_of(m as u64) || (m as u64).is_multiple_of(field.p()) {
+        if field.reduce_u64(m as u64).is_zero() {
             return Err(HgError::BadCurve("p must not divide m"));
         }
         if factors.is_empty() {
@@ -226,7 +226,7 @@ impl SuperellipticCurve {
             different_diag.push(dj);
         }
         let m_inv = field
-            .inv(m as u64 % field.p())
+            .inv(field.reduce_u64(m as u64))
             .ok_or(HgError::BadCurve("m invertible"))?;
         let genus = ((m as usize - 1) * (s - 1) / 2) as u32;
         Ok(Self {
@@ -589,12 +589,12 @@ impl SuperellipticCurve {
                 seed = seed
                     .wrapping_mul(6364136223846793005)
                     .wrapping_add(1442695040888963407);
-                let c0 = (seed >> 33) % k.p();
+                let c0 = k.reduce_u64(seed >> 33);
                 seed = seed
                     .wrapping_mul(6364136223846793005)
                     .wrapping_add(1442695040888963407);
-                let c1 = (seed >> 33) % k.p();
-                let c = Poly::from_coeffs(vec![c0, c1], k);
+                let c1 = k.reduce_u64(seed >> 33);
+                let c = Poly::from_fe(vec![c0, c1], k);
                 if c.is_zero() {
                     continue;
                 }
@@ -900,7 +900,7 @@ impl SuperellipticCurve {
     /// `v_π(N(I)) = c`; lifts `r` to a root modulo `π^a` by Newton's method.
     pub fn valuation_unramified(&self, ideal: &Ideal, pi: &Poly, r: &Poly, c: usize) -> usize {
         let k = &self.field;
-        let m_poly = Poly::constant(self.m as u64 % k.p());
+        let m_poly = Poly::constant(k.reduce_u64(self.m as u64));
         let mut modulus = pi.clone();
         let mut root = r.rem(pi, k);
         let mut a = 0usize;
@@ -1290,7 +1290,7 @@ mod tests {
         // Build P1^2 · P2 for two distinct unramified degree-1 primes and read the exponents back.
         let mut primes = Vec::new();
         for a in 0..13u64 {
-            let pi = Poly::from_coeffs(vec![k.neg(a), 1], &k);
+            let pi = Poly::from_fe(vec![k.neg(a), Fe::ONE], &k);
             for (ideal, r) in c.places_above(&pi, &mut rng) {
                 if !r.is_zero() || !c.big_f.rem(&pi, &k).is_zero() {
                     primes.push((pi.clone(), r, ideal));

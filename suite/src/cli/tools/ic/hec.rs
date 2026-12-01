@@ -10,6 +10,7 @@ use num_bigint::BigUint;
 use serde_json::{json, Value};
 use std::time::Instant;
 
+use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
     inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, RelationSource, RunParams,
     Source, GENUS_RANGE,
@@ -54,15 +55,15 @@ struct CurveArgs {
     /// jacobi (exact order, planted) | random (small p, exact or lattice order) | custom (--f).
     #[arg(long)]
     source: Option<String>,
-    /// Field for random and custom curves (odd prime below 2^32, not dividing m).
+    /// Field for random and custom curves: an odd prime below 2^256 not dividing m (decimal or 0x hex).
     #[arg(long)]
-    p: Option<u64>,
+    p: Option<String>,
     /// Smallest p for the Jacobi-sum family.
     #[arg(long)]
     min_p: Option<u64>,
-    /// Coefficients of a monic squarefree f, constant term first (custom curves).
+    /// Coefficients of a monic squarefree f, constant term first, decimal or 0x hex (custom curves).
     #[arg(long, value_delimiter = ',')]
-    f: Option<Vec<u64>>,
+    f: Option<Vec<String>>,
     /// A multiple of the group order of a custom or random curve (decimal).
     #[arg(long)]
     order: Option<String>,
@@ -147,9 +148,9 @@ struct SweepArgs {
     /// Instance source for every cell (default: per model and genus).
     #[arg(long)]
     source: Option<String>,
-    /// Field for random cells (default: per genus).
+    /// Field for random cells (default: per genus; decimal or 0x hex).
     #[arg(long)]
-    p: Option<u64>,
+    p: Option<String>,
     #[arg(long, default_value_t = 1)]
     seed: u64,
     #[command(flatten)]
@@ -185,23 +186,27 @@ fn parse_genera(text: &str) -> Result<Vec<u32>, String> {
 }
 
 /// `u0,u1,...:v0,v1,...` (ascending coefficients).
-fn mumford(text: &str) -> Result<(Vec<u64>, Vec<u64>), String> {
+fn mumford(text: &str) -> Result<(Vec<Fe>, Vec<Fe>), String> {
     let (u, v) = text
         .split_once(':')
         .ok_or_else(|| format!("usage: a divisor is u0,u1,...:v0,v1,... (got {text:?})"))?;
-    let parse = |part: &str| -> Result<Vec<u64>, String> {
+    let parse = |part: &str| -> Result<Vec<Fe>, String> {
         if part.trim().is_empty() {
             return Ok(Vec::new());
         }
-        part.split(',')
-            .map(|c| {
-                c.trim()
-                    .parse::<u64>()
-                    .map_err(|_| format!("usage: bad coefficient {c:?} in {text:?}"))
-            })
-            .collect()
+        part.split(',').map(coefficient).collect()
     };
     Ok((parse(u)?, parse(v)?))
+}
+
+/// A coefficient or field size: decimal or `0x` hexadecimal below `2^256`.
+fn coefficient(text: &str) -> Result<Fe, String> {
+    Fe::parse(text)
+        .ok_or_else(|| format!("usage: bad integer {text:?} (decimal or 0x hex, below 2^256)"))
+}
+
+fn big_integer(text: &str) -> Result<BigUint, String> {
+    coefficient(text).map(Fe::to_biguint)
 }
 
 fn n_bits(v: &[u32]) -> Result<(u32, u32), String> {
@@ -217,9 +222,16 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
     spec.m = c.m;
     spec.n = c.deg_f;
     spec.source = c.source.as_deref().map(Source::parse).transpose()?;
-    spec.p = c.p;
+    spec.p = c.p.as_deref().map(big_integer).transpose()?;
     spec.min_p = c.min_p;
-    spec.f = c.f.clone();
+    spec.f =
+        c.f.as_ref()
+            .map(|v| {
+                v.iter()
+                    .map(|t| coefficient(t))
+                    .collect::<Result<Vec<_>, _>>()
+            })
+            .transpose()?;
     spec.order = match &c.order {
         Some(s) => Some(
             s.parse::<BigUint>()
@@ -306,7 +318,7 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
             spec.genus = Some(g);
             spec.n_bits = bits;
             spec.seed = args.seed;
-            spec.p = args.p;
+            spec.p = args.p.as_deref().map(big_integer).transpose()?;
             spec.source = args.source.as_deref().map(Source::parse).transpose()?;
             let t = Instant::now();
             let params = params_of(&args.ic, args.seed)?;

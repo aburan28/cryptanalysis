@@ -39,7 +39,7 @@ use rand::{RngCore, SeedableRng};
 use serde_json::{json, Value};
 
 use super::cantor::{Divisor, HyperellipticCurve};
-use super::fp::{is_prime_u64, Fp};
+use super::fp::{is_prime_u64, Fe, Fp};
 use super::ic::{
     build_factor_base, collect_relations, collect_relations_lp, largest_prime_factor, FactorBase,
     IcParams, LargePrimes, PlaceKey, Relation,
@@ -198,18 +198,18 @@ pub struct CurveSpec {
     pub m: Option<u32>,
     pub n: Option<u32>,
     pub source: Option<Source>,
-    /// Field for `random` / `custom`.
-    pub p: Option<u64>,
+    /// Field for `random` / `custom` (an odd prime below `2^256`).
+    pub p: Option<BigUint>,
     /// Lower bound on `p` for `jacobi`.
     pub min_p: Option<u64>,
     /// Ascending coefficients of `f` (`custom`).
-    pub f: Option<Vec<u64>>,
+    pub f: Option<Vec<Fe>>,
     /// A multiple of the group order (`custom` / `random`).
     pub order: Option<BigUint>,
     /// A caller-supplied target `D₂ = k·D₁` (hyperelliptic, Mumford `(u, v)`
     /// as ascending coefficients); the logarithm is unknown to the run.
-    pub d1: Option<(Vec<u64>, Vec<u64>)>,
-    pub d2: Option<(Vec<u64>, Vec<u64>)>,
+    pub d1: Option<(Vec<Fe>, Vec<Fe>)>,
+    pub d2: Option<(Vec<Fe>, Vec<Fe>)>,
     /// Bit range of the prime subgroup order `N`.
     pub n_bits: (u32, u32),
     pub seed: u64,
@@ -252,7 +252,8 @@ pub struct Prepared<C: JacobianGroup> {
     pub model: Model,
     pub source: Source,
     pub genus: u32,
-    pub p: u64,
+    /// The characteristic.
+    pub p: Fe,
     pub m: u32,
     pub description: String,
     /// `#Jac(F_p)` or a multiple of a subgroup order, with how it was found.
@@ -282,7 +283,7 @@ impl ElemJson for HyperellipticCurve {
 
 impl ElemJson for SuperellipticCurve {
     fn elem_json(&self, e: &Ideal) -> Value {
-        let rows: Vec<Vec<Vec<u64>>> = e
+        let rows: Vec<Vec<Vec<Fe>>> = e
             .rows
             .iter()
             .map(|r| r.iter().map(|p| p.c.clone()).collect())
@@ -477,7 +478,7 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             });
             let wrap_super = |inst: super::instances::Instance<SuperellipticCurve>| {
                 AnyPrepared::Super(Prepared {
-                    p: inst.p,
+                    p: Fe::from_u64(inst.p),
                     genus: inst.genus,
                     m: inst.group.m,
                     description: inst.description.clone(),
@@ -501,7 +502,7 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                     let inst =
                         hyperelliptic_instance(genus, min_p, spec.n_bits, seed).map_err(err)?;
                     Ok(AnyPrepared::Hec(Prepared {
-                        p: inst.p,
+                        p: Fe::from_u64(inst.p),
                         genus: inst.genus,
                         m: 2,
                         description: inst.description.clone(),
@@ -530,21 +531,24 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
         }
         Source::Random | Source::Custom => {
             let avoid_three = spec.model == Model::Trigonal;
-            let p = match (source, spec.p) {
-                (_, Some(p)) => p,
-                (Source::Random, None) => default_random_p(m, genus, spec.n_bits.0, avoid_three),
+            let p: BigUint = match (source, &spec.p) {
+                (_, Some(p)) => p.clone(),
+                (Source::Random, None) => {
+                    BigUint::from(default_random_p(m, genus, spec.n_bits.0, avoid_three))
+                }
                 (_, None) => return Err("usage: --source custom needs --p".into()),
             };
-            let field = Fp::new(p).map_err(err)?;
-            if p == 2 || (m as u64).is_multiple_of(p) {
+            let field = Fp::new_big(&p).map_err(|e| format!("usage: {e}"))?;
+            if field.p() == 2 || field.reduce_u64(m as u64).is_zero() {
                 return Err(format!(
                     "usage: p = {p} must be odd and must not divide m = {m}"
                 ));
             }
-            let poly = spec.f.as_ref().map(|c| {
-                let reduced: Vec<u64> = c.iter().map(|&v| v % p).collect();
-                Poly::from_coeffs(reduced, &field)
-            });
+            if avoid_three && field.p() == 3 {
+                return Err("usage: the trigonal model needs p != 3".into());
+            }
+            let poly = spec.f.as_ref().map(|c| Poly::from_fe(c.clone(), &field));
+            let p = field.p();
             if let Some(f) = &poly {
                 if !f.is_monic() {
                     return Err("usage: f must be monic (leading coefficient 1)".into());
@@ -661,7 +665,7 @@ fn finish_custom<C: IndexCalculusCurveExt>(
     source: Source,
     genus: u32,
     m: u32,
-    p: u64,
+    p: Fe,
     description: String,
     rng: &mut StdRng,
 ) -> Result<Prepared<C>, String> {
@@ -682,7 +686,10 @@ fn finish_custom<C: IndexCalculusCurveExt>(
     if let Some(h) = &spec.order {
         prep.order = Some(h.clone());
         prep.order_source = Some("given (a multiple of the class order, checked by h·R = 0)");
-    } else if counting_work(p, genus, prep.curve.rhs_degree()) <= COUNTING_CAP {
+    } else if p
+        .to_u64()
+        .is_some_and(|p| counting_work(p, genus, prep.curve.rhs_degree()) <= COUNTING_CAP)
+    {
         let z = l_polynomial(prep.curve.field(), m, prep.curve.rhs(), genus, COUNTING_CAP)
             .map_err(|e| e.to_string())?;
         prep.order = Some(z.jacobian_order);
@@ -751,7 +758,7 @@ pub trait IndexCalculusCurveExt: LineModel {
     /// The class `[P − deg P·∞]` of the place with key `(π, r)`.
     fn place_element(&self, key: &PlaceKey) -> Self::Elem;
     /// A class given as Mumford coefficients `(u, v)` (hyperelliptic only).
-    fn parse_elem(&self, u: &[u64], v: &[u64]) -> Result<Self::Elem, String>;
+    fn parse_elem(&self, u: &[Fe], v: &[Fe]) -> Result<Self::Elem, String>;
 }
 
 impl IndexCalculusCurveExt for HyperellipticCurve {
@@ -763,9 +770,9 @@ impl IndexCalculusCurveExt for HyperellipticCurve {
         self.reduce(key.pi.clone(), key.r.clone())
     }
 
-    fn parse_elem(&self, u: &[u64], v: &[u64]) -> Result<Divisor, String> {
+    fn parse_elem(&self, u: &[Fe], v: &[Fe]) -> Result<Divisor, String> {
         let k = &self.field;
-        let red = |c: &[u64]| Poly::from_coeffs(c.iter().map(|&x| x % k.p()).collect(), k);
+        let red = |c: &[Fe]| Poly::from_fe(c.to_vec(), k);
         let d = Divisor {
             u: red(u),
             v: red(v),
@@ -795,7 +802,7 @@ impl IndexCalculusCurveExt for SuperellipticCurve {
         }
     }
 
-    fn parse_elem(&self, _u: &[u64], _v: &[u64]) -> Result<Ideal, String> {
+    fn parse_elem(&self, _u: &[Fe], _v: &[Fe]) -> Result<Ideal, String> {
         Err("usage: --d1/--d2 take Mumford pairs and are for hyperelliptic curves only".into())
     }
 }
@@ -1098,23 +1105,43 @@ fn independent_rows(
 
 // ── Predictions ─────────────────────────────────────────────────────────
 
+/// `I_k / p^k`, the share of monic polynomials of degree `k` that are
+/// irreducible: `(1/k) Σ_{e|k} μ(e) p^{k/e − k}`, without forming `p^k`.
+pub fn irreducible_density(k: usize, p: f64) -> f64 {
+    let mut s = 0f64;
+    for e in 1..=k {
+        if k.is_multiple_of(e) {
+            let mu = super::poly::mobius(e);
+            if mu != 0 {
+                s += mu as f64 * p.powf((k / e) as f64 - k as f64);
+            }
+        }
+    }
+    s / k as f64
+}
+
+/// Above this the place-level corrections of [`divisor_smooth_probability`]
+/// are `O(1/p)` and the polynomial model is used.
+const EXACT_MODEL_P: f64 = 16_777_216.0;
+
 /// Probability that a random monic polynomial of degree `d` over `F_p` has
-/// every irreducible factor of degree `≤ b` (exact count over `p^d`).
-pub fn smooth_probability(p: u64, d: usize, b: usize) -> f64 {
+/// every irreducible factor of degree `≤ b` (exact count over `p^d`; `p`
+/// may be any size).
+pub fn smooth_probability(p: f64, d: usize, b: usize) -> f64 {
     if d == 0 || b >= d {
         return 1.0;
     }
     let mut c = vec![0f64; d + 1];
     c[0] = 1.0;
     for k in 1..=b {
-        let ik = Poly::count_monic_irreducibles(k, p) as f64;
-        let pk = (p as f64).powi(k as i32);
+        let dens = irreducible_density(k, p);
+        let pk = p.powi(k as i32);
         let mut next = vec![0f64; d + 1];
-        // term_t = C(I_k + t − 1, t) / p^{kt}
+        // term_t = C(I_k + t − 1, t) / p^{kt} = term_{t−1}·(I_k/p^k + (t−1)/p^k)/t
         let tmax = d / k;
         let mut terms = vec![1f64; tmax + 1];
         for t in 1..=tmax {
-            terms[t] = terms[t - 1] * (ik + t as f64 - 1.0) / (t as f64 * pk);
+            terms[t] = terms[t - 1] * (dens + (t as f64 - 1.0) / pk) / t as f64;
         }
         for (j, slot) in next.iter_mut().enumerate() {
             let mut acc = 0f64;
@@ -1152,7 +1179,7 @@ pub enum SmoothKind {
 /// At `m = 1` both reduce to [`smooth_probability`]. A model for planning,
 /// compared with the measured rate in every report; not a bound.
 pub fn divisor_smooth_probability(
-    p: u64,
+    p: f64,
     m: u32,
     d: usize,
     b: usize,
@@ -1162,7 +1189,11 @@ pub fn divisor_smooth_probability(
     if d == 0 || b >= d {
         return 1.0;
     }
-    let pf = p as f64;
+    if p > EXACT_MODEL_P {
+        return smooth_probability(p, d, b);
+    }
+    let pf = p;
+    let p = p as u64;
     let mut total_b = vec![0f64; d + 1];
     let mut total_all = vec![0f64; d + 1];
     for k in 1..=d {
@@ -1235,10 +1266,10 @@ pub fn divisor_smooth_probability(
 }
 
 /// Estimated number of places of degree `≤ b` (one per monic irreducible
-/// on average, plus the ramified ones, ignored here).
-pub fn places_estimate(p: u64, b: usize) -> f64 {
+/// on average, plus the ramified ones, ignored here); may be infinite.
+pub fn places_estimate(p: f64, b: usize) -> f64 {
     (1..=b)
-        .map(|k| Poly::count_monic_irreducibles(k, p) as f64)
+        .map(|k| irreducible_density(k, p) * p.powi(k as i32))
         .sum()
 }
 
@@ -1278,7 +1309,7 @@ pub struct LineShape {
 /// Score `B = 1, 2, …` for a run; the admissible minimum is the plan.
 #[allow(clippy::too_many_arguments)]
 pub fn plan_bounds(
-    p: u64,
+    p: f64,
     genus: u32,
     m: u32,
     lines: Option<LineShape>,
@@ -1291,14 +1322,15 @@ pub fn plan_bounds(
     let mut out = Vec::new();
     let mut enumeration = 0f64;
     for b in 1..=max_bound.max(1) {
-        enumeration += (p as f64).powi(b as i32);
+        enumeration += p.powi(b as i32);
         let places = places_estimate(p, b);
         let walk = divisor_smooth_probability(p, m, g, b, SmoothKind::Walk, None);
         let line =
             lines.map(|l| divisor_smooth_probability(p, m, l.residual, b, SmoothKind::Line, None));
         let capacity = lines.map(|l| {
-            (p as f64).powi(l.degree as i32 + 1)
-                * divisor_smooth_probability(p, m, l.full_degree, b, SmoothKind::Line, None)
+            // In logs: p^(ℓ+1) may overflow while the probability underflows.
+            let prob = divisor_smooth_probability(p, m, l.full_degree, b, SmoothKind::Line, None);
+            ((l.degree as f64 + 1.0) * p.ln() + prob.ln()).exp()
         });
         // Vertical relations cover about a 1/m share of the unknowns.
         let needed = places * (1.0 - 1.0 / m as f64) + extra as f64;
@@ -1482,7 +1514,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
     let err = |e: HgError| e.to_string();
     let mut rng = StdRng::seed_from_u64(params.seed ^ 0x1c_5eed);
     let g = prep.genus as usize;
-    let p = prep.p;
+    let p = prep.curve.field().p_f64();
     let deg_f = prep.curve.rhs_degree();
     let (ell_best, _) = best_line_degree(prep.m, deg_f);
     let ell = params.line_degree.unwrap_or(ell_best);
@@ -2028,8 +2060,9 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         degree: ell,
         full_degree: (prep.m as usize * ell).max(deg_f),
     };
+    let pf = prep.curve.field().p_f64();
     let plan_walk = plan_bounds(
-        prep.p,
+        pf,
         prep.genus,
         prep.m,
         None,
@@ -2039,7 +2072,7 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         g.max(2) + 2,
     );
     let plan_lines = plan_bounds(
-        prep.p,
+        pf,
         prep.genus,
         prep.m,
         Some(shape),
@@ -2063,13 +2096,13 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         "order_bits": prep.order.as_ref().map(|h| h.bits()),
         "order_source": prep.order_source,
         "subgroup": prep.planted.as_ref().map(|pl| json!({"n": pl.n.to_string(), "n_bits": pl.n.bits()})),
-        "counting_work": counting_work(prep.p, prep.genus, prep.curve.rhs_degree()).to_string(),
+        "counting_work": prep.p.to_u64().map(|p| counting_work(p, prep.genus, prep.curve.rhs_degree()).to_string()),
         "counting_cap": COUNTING_CAP.to_string(),
         "cartier_manin": profile,
         "line_relations": {"degree": ell, "residual_degree": r, "walk_degree": g,
             "note": if r < g { "lines leave fewer points to split than a reduced divisor has: use --relations lines (the auto choice)" } else { "lines leave as many points as the walk: no smoothness gain, but no group operation per trial" }},
         "reduced_factor_base": (g <= 4).then(|| json!({
-            "fb_limit": (prep.p as f64).powf(1.0 - 1.0 / g as f64).round() as u64,
+            "fb_limit": pf.powf(1.0 - 1.0 / g as f64).round(),
             "large_primes": 2,
             "note": "Gaudry–Thomé–Thériault–Diem double large primes: a base of about p^(1-1/g) degree-1 places, the other degree-1 places as large primes (run with --bound 1 --fb-limit N --large-primes 2)",
         })),
@@ -2138,20 +2171,20 @@ mod tests {
         // Degree 2 over F_p: split polynomials are (p² + p)/2 of p².
         let p = 7u64;
         let want = (p * p + p) as f64 / 2.0 / (p * p) as f64;
-        assert!((smooth_probability(p, 2, 1) - want).abs() < 1e-12);
-        assert_eq!(smooth_probability(p, 3, 3), 1.0);
+        assert!((smooth_probability(p as f64, 2, 1) - want).abs() < 1e-12);
+        assert_eq!(smooth_probability(p as f64, 3, 3), 1.0);
         // Degree 3, B = 1: C(p + 2, 3) / p³ splitting polynomials.
         let want = ((p + 2) * (p + 1) * p) as f64 / 6.0 / (p * p * p) as f64;
-        assert!((smooth_probability(p, 3, 1) - want).abs() < 1e-12);
+        assert!((smooth_probability(p as f64, 3, 1) - want).abs() < 1e-12);
     }
 
     #[test]
     fn divisor_model_reduces_to_polynomials_and_counts_reduced_divisors() {
         // m = 1: plain polynomial smoothness.
         for (p, d, b) in [(7u64, 3usize, 1usize), (3, 10, 3), (101, 4, 2)] {
-            let a = divisor_smooth_probability(p, 1, d, b, SmoothKind::Walk, None);
-            let c = divisor_smooth_probability(p, 1, d, b, SmoothKind::Line, None);
-            let want = smooth_probability(p, d, b);
+            let a = divisor_smooth_probability(p as f64, 1, d, b, SmoothKind::Walk, None);
+            let c = divisor_smooth_probability(p as f64, 1, d, b, SmoothKind::Line, None);
+            let want = smooth_probability(p as f64, d, b);
             assert!(
                 (a - want).abs() < 1e-9 && (c - want).abs() < 1e-9,
                 "{p} {d} {b}"
@@ -2159,7 +2192,7 @@ mod tests {
         }
         // Genus 2, B = 1: reduced divisors of degree 2 with both points
         // rational are {P, Q} with Q ≠ P̄ — about half of p² classes.
-        let v = divisor_smooth_probability(1009, 2, 2, 1, SmoothKind::Walk, None);
+        let v = divisor_smooth_probability(1009.0, 2, 2, 1, SmoothKind::Walk, None);
         assert!((v - 0.5).abs() < 0.01, "{v}");
     }
 

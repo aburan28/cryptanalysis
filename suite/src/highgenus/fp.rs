@@ -1,25 +1,230 @@
-//! Prime field `F_p` for `p < 2^32`, with Barrett multiplication.
+//! Prime field `F_p` for odd and even primes `p < 2^256`.
 //!
-//! Elements are canonical `u64` values in `[0, p)`. Because `p < 2^32`, a
-//! product of two canonical elements fits in a `u64`, and reduction uses a
-//! precomputed 64-bit reciprocal `m = floor(2^64 / p)`: with
-//! `q = floor(x*m / 2^64)` the remainder `x - q*p` lies in `[0, 2p)`, so a
-//! single conditional subtraction finishes the job (valid for every
-//! `x < 2^64`). No hardware division is used in [`Fp::mul`].
+//! Elements are [`Fe`] values: canonical residues in `[0, p)` stored as four
+//! little-endian 64-bit limbs. Three arithmetic paths, chosen once per field:
+//!
+//! - `p < 2^32` (the engine's historical range, and still where index
+//!   calculus runs): a product of two residues fits in a `u64`, reduced with
+//!   a precomputed reciprocal `m = floor(2^64/p)` (Barrett; one conditional
+//!   subtraction, no hardware division);
+//! - `2^32 ≤ p < 2^64`: `u128` products reduced by division;
+//! - `2^64 ≤ p < 2^256`: four-limb Montgomery multiplication (CIOS); a plain
+//!   product is `REDC(REDC(a·b)·R²)` with `R = 2^256`, and exponentiation
+//!   stays in the Montgomery domain.
+//!
+//! Large fields serve instance generation, group arithmetic, verification
+//! and rho; whether index calculus is feasible there is decided by the
+//! caller's cost plan, not here.
 
 use super::HgError;
+use num_bigint::BigUint;
+use num_traits::{One, ToPrimitive};
 use rand::{Rng, RngCore};
+use std::cmp::Ordering;
 use std::collections::HashMap;
+use std::fmt;
 
-/// A prime field `F_p` with `2 <= p < 2^32`.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub struct Fp {
-    p: u64,
-    /// `floor(2^64 / p)`.
-    m: u64,
-    /// `2^64 mod p`.
-    r64: u64,
+// ── Fe: a 256-bit unsigned integer / field element ───────────────────────
+
+/// An unsigned integer below `2^256`, four little-endian 64-bit limbs; as a
+/// field element, a canonical residue in `[0, p)`.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub struct Fe(pub [u64; 4]);
+
+impl Fe {
+    pub const ZERO: Fe = Fe([0; 4]);
+    pub const ONE: Fe = Fe([1, 0, 0, 0]);
+
+    #[inline(always)]
+    pub const fn from_u64(v: u64) -> Fe {
+        Fe([v, 0, 0, 0])
+    }
+
+    /// The low limb (the whole value when it fits in a `u64`).
+    #[inline(always)]
+    pub fn lo(self) -> u64 {
+        self.0[0]
+    }
+
+    #[inline(always)]
+    pub fn is_zero(self) -> bool {
+        self.0 == [0; 4]
+    }
+
+    #[inline(always)]
+    pub fn is_one(self) -> bool {
+        self.0 == [1, 0, 0, 0]
+    }
+
+    #[inline(always)]
+    pub fn fits_u64(self) -> bool {
+        self.0[1] == 0 && self.0[2] == 0 && self.0[3] == 0
+    }
+
+    pub fn to_u64(self) -> Option<u64> {
+        self.fits_u64().then_some(self.0[0])
+    }
+
+    /// Number of significant bits (`0` for zero).
+    pub fn bits(self) -> u32 {
+        for i in (0..4).rev() {
+            if self.0[i] != 0 {
+                return 64 * i as u32 + 64 - self.0[i].leading_zeros();
+            }
+        }
+        0
+    }
+
+    #[inline]
+    pub fn bit(self, i: u32) -> bool {
+        i < 256 && (self.0[(i / 64) as usize] >> (i % 64)) & 1 == 1
+    }
+
+    pub fn trailing_zeros(self) -> u32 {
+        for i in 0..4 {
+            if self.0[i] != 0 {
+                return 64 * i as u32 + self.0[i].trailing_zeros();
+            }
+        }
+        256
+    }
+
+    pub fn to_biguint(self) -> BigUint {
+        let mut bytes = Vec::with_capacity(32);
+        for limb in self.0 {
+            bytes.extend_from_slice(&limb.to_le_bytes());
+        }
+        BigUint::from_bytes_le(&bytes)
+    }
+
+    /// `None` when `v ≥ 2^256`.
+    pub fn from_biguint(v: &BigUint) -> Option<Fe> {
+        if v.bits() > 256 {
+            return None;
+        }
+        let digits = v.to_u64_digits();
+        let mut l = [0u64; 4];
+        for (i, d) in digits.into_iter().enumerate() {
+            l[i] = d;
+        }
+        Some(Fe(l))
+    }
+
+    /// Wrapping `a + b` with the carry out.
+    #[inline]
+    pub fn adc(self, b: Fe) -> (Fe, bool) {
+        let mut r = [0u64; 4];
+        let mut carry = 0u64;
+        for i in 0..4 {
+            let s = self.0[i] as u128 + b.0[i] as u128 + carry as u128;
+            r[i] = s as u64;
+            carry = (s >> 64) as u64;
+        }
+        (Fe(r), carry != 0)
+    }
+
+    /// Wrapping `a − b` with the borrow out.
+    #[inline]
+    pub fn sbb(self, b: Fe) -> (Fe, bool) {
+        let mut r = [0u64; 4];
+        let mut borrow = 0u64;
+        for i in 0..4 {
+            let (d1, o1) = self.0[i].overflowing_sub(b.0[i]);
+            let (d2, o2) = d1.overflowing_sub(borrow);
+            r[i] = d2;
+            borrow = (o1 || o2) as u64;
+        }
+        (Fe(r), borrow != 0)
+    }
+
+    /// `self >> k` for `k < 256`.
+    pub fn shr_bits(self, k: u32) -> Fe {
+        if k == 0 {
+            return self;
+        }
+        let (w, b) = ((k / 64) as usize, k % 64);
+        let mut r = [0u64; 4];
+        for i in 0..4 {
+            if i + w < 4 {
+                r[i] = self.0[i + w] >> b;
+                if b > 0 && i + w + 1 < 4 {
+                    r[i] |= self.0[i + w + 1] << (64 - b);
+                }
+            }
+        }
+        Fe(r)
+    }
+
+    /// Parse a decimal or `0x` hexadecimal integer below `2^256`.
+    pub fn parse(text: &str) -> Option<Fe> {
+        let t = text.trim();
+        let v = if let Some(h) = t.strip_prefix("0x").or_else(|| t.strip_prefix("0X")) {
+            BigUint::parse_bytes(h.as_bytes(), 16)?
+        } else {
+            BigUint::parse_bytes(t.as_bytes(), 10)?
+        };
+        Fe::from_biguint(&v)
+    }
 }
+
+impl From<u64> for Fe {
+    #[inline(always)]
+    fn from(v: u64) -> Fe {
+        Fe::from_u64(v)
+    }
+}
+
+impl PartialEq<u64> for Fe {
+    #[inline(always)]
+    fn eq(&self, other: &u64) -> bool {
+        self.0 == [*other, 0, 0, 0]
+    }
+}
+
+impl Ord for Fe {
+    fn cmp(&self, other: &Fe) -> Ordering {
+        for i in (0..4).rev() {
+            match self.0[i].cmp(&other.0[i]) {
+                Ordering::Equal => continue,
+                o => return o,
+            }
+        }
+        Ordering::Equal
+    }
+}
+
+impl PartialOrd for Fe {
+    fn partial_cmp(&self, other: &Fe) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl fmt::Display for Fe {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self.to_u64() {
+            Some(v) => write!(out, "{v}"),
+            None => write!(out, "{}", self.to_biguint()),
+        }
+    }
+}
+
+impl fmt::Debug for Fe {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(self, out)
+    }
+}
+
+/// JSON: a number when it fits in a `u64`, a decimal string otherwise.
+impl serde::Serialize for Fe {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self.to_u64() {
+            Some(v) => s.serialize_u64(v),
+            None => s.serialize_str(&self.to_biguint().to_string()),
+        }
+    }
+}
+
+// ── u64 helpers ─────────────────────────────────────────────────────────
 
 fn mulmod_u128(a: u64, b: u64, n: u64) -> u64 {
     ((a as u128 * b as u128) % n as u128) as u64
@@ -114,22 +319,129 @@ fn modinv_i128(a: u64, n: u64) -> Option<u64> {
     Some(t0.rem_euclid(n as i128) as u64)
 }
 
+/// Miller–Rabin with 32 fixed and seeded bases for a `BigUint`.
+pub fn is_probable_prime(n: &BigUint) -> bool {
+    if let Some(v) = n.to_u64() {
+        return is_prime_u64(v);
+    }
+    super::jacobi::is_probable_prime_big(n)
+}
+
+// ── Fp ──────────────────────────────────────────────────────────────────
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+enum Kind {
+    /// `p < 2^32`: Barrett on `u64` products.
+    Small,
+    /// `2^32 ≤ p < 2^64`: `u128` products.
+    Medium,
+    /// `p ≥ 2^64`: four-limb Montgomery.
+    Wide,
+}
+
+/// A prime field `F_p` with `2 ≤ p < 2^256`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Fp {
+    p: Fe,
+    kind: Kind,
+    /// Small: `floor(2^64 / p)`.
+    m: u64,
+    /// Small: `2^64 mod p`.
+    r64: u64,
+    /// Wide: `−p^{-1} mod 2^64`.
+    n0: u64,
+    /// Wide: `R² mod p`, `R = 2^256`.
+    r2: Fe,
+}
+
+#[inline(always)]
+fn mac(acc: u64, a: u64, b: u64, carry: u64) -> (u64, u64) {
+    let t = acc as u128 + a as u128 * b as u128 + carry as u128;
+    (t as u64, (t >> 64) as u64)
+}
+
 impl Fp {
-    /// The field `F_p`; requires `p` prime with `2 <= p < 2^32`,
-    /// otherwise `Err(HgError::BadPrime(p))`.
+    /// The field `F_p`; requires `p` prime with `2 <= p < 2^64`,
+    /// otherwise `Err(HgError::BadPrime(p))`. See [`Fp::new_big`] for wider
+    /// primes.
     pub fn new(p: u64) -> Result<Fp, HgError> {
-        if !(2..(1u64 << 32)).contains(&p) || !is_prime_u64(p) {
-            return Err(HgError::BadPrime(p));
+        if p < 2 || !is_prime_u64(p) {
+            return Err(HgError::BadPrime(p.to_string()));
         }
-        let m = ((1u128 << 64) / p as u128) as u64;
-        let r64 = (u64::MAX % p + 1) % p;
-        Ok(Fp { p, m, r64 })
+        Ok(Self::build(Fe::from_u64(p)))
+    }
+
+    /// The field `F_p` for a prime `p < 2^256` (probable prime by
+    /// Miller–Rabin above `2^64`).
+    pub fn new_big(p: &BigUint) -> Result<Fp, HgError> {
+        let fe = Fe::from_biguint(p).ok_or_else(|| HgError::BadPrime(p.to_string()))?;
+        if p < &BigUint::from(2u32) || !is_probable_prime(p) {
+            return Err(HgError::BadPrime(p.to_string()));
+        }
+        Ok(Self::build(fe))
+    }
+
+    fn build(p: Fe) -> Fp {
+        let mut f = Fp {
+            p,
+            kind: Kind::Small,
+            m: 0,
+            r64: 0,
+            n0: 0,
+            r2: Fe::ZERO,
+        };
+        match p.to_u64() {
+            Some(v) if v < (1 << 32) => {
+                f.m = ((1u128 << 64) / v as u128) as u64;
+                f.r64 = (u64::MAX % v + 1) % v;
+            }
+            Some(_) => f.kind = Kind::Medium,
+            None => {
+                f.kind = Kind::Wide;
+                // −p^{-1} mod 2^64 by Newton iteration (p odd).
+                let p0 = p.0[0];
+                let mut inv = 1u64;
+                for _ in 0..6 {
+                    inv = inv.wrapping_mul(2u64.wrapping_sub(p0.wrapping_mul(inv)));
+                }
+                f.n0 = inv.wrapping_neg();
+                let r2 = (BigUint::one() << 512u32) % p.to_biguint();
+                f.r2 = Fe::from_biguint(&r2).expect("below p");
+            }
+        }
+        f
     }
 
     /// The characteristic `p`.
     #[inline]
-    pub fn p(&self) -> u64 {
+    pub fn p(&self) -> Fe {
         self.p
+    }
+
+    /// `p` when it fits in a `u64`.
+    #[inline]
+    pub fn p_u64(&self) -> Option<u64> {
+        self.p.to_u64()
+    }
+
+    pub fn p_big(&self) -> BigUint {
+        self.p.to_biguint()
+    }
+
+    /// `p` as a float (rounded; for size estimates).
+    pub fn p_f64(&self) -> f64 {
+        self.p_big().to_f64().unwrap_or(f64::INFINITY)
+    }
+
+    /// `p` for code that only runs on fields below `2^64` (enumeration,
+    /// charts, tables); panics on a wider field.
+    pub fn p_small(&self) -> u64 {
+        self.p.to_u64().expect("this needs a field with p < 2^64")
+    }
+
+    /// Bits of `p`.
+    pub fn bits(&self) -> u32 {
+        self.p.bits()
     }
 
     /// Whether `p` is odd.
@@ -138,123 +450,310 @@ impl Fp {
         self.p != 2
     }
 
-    /// Barrett reduction of any `x < 2^64`.
+    /// Whether the fast `p < 2^32` path is in use.
+    #[inline(always)]
+    pub fn is_small(&self) -> bool {
+        self.kind == Kind::Small
+    }
+
+    /// Barrett reduction of any `x < 2^64` (small fields).
     #[inline(always)]
     fn red64(&self, x: u64) -> u64 {
+        let p = self.p.0[0];
         let q = ((x as u128 * self.m as u128) >> 64) as u64;
-        let r = x - q * self.p;
-        if r >= self.p {
-            r - self.p
+        let r = x - q * p;
+        if r >= p {
+            r - p
         } else {
             r
         }
     }
 
     /// Canonical representative of a signed integer.
+    pub fn reduce_i64(&self, a: i64) -> Fe {
+        match self.p.to_u64() {
+            Some(p) => Fe::from_u64((a as i128).rem_euclid(p as i128) as u64),
+            None => {
+                if a >= 0 {
+                    Fe::from_u64(a as u64)
+                } else {
+                    self.neg(Fe::from_u64(a.unsigned_abs()))
+                }
+            }
+        }
+    }
+
+    /// Canonical representative of a `u64`.
     #[inline]
-    pub fn reduce_i64(&self, a: i64) -> u64 {
-        (a as i128).rem_euclid(self.p as i128) as u64
+    pub fn reduce_u64(&self, a: u64) -> Fe {
+        match self.p.to_u64() {
+            Some(p) => Fe::from_u64(a % p),
+            None => Fe::from_u64(a),
+        }
     }
 
     /// Canonical representative of a `u128`.
-    #[inline]
-    pub fn reduce_u128(&self, a: u128) -> u64 {
-        let hi = self.red64((a >> 64) as u64);
-        let t = self.red64(hi * self.r64);
-        let lo = self.red64(a as u64);
-        self.add(t, lo)
+    pub fn reduce_u128(&self, a: u128) -> Fe {
+        match self.kind {
+            Kind::Small => {
+                let hi = self.red64((a >> 64) as u64);
+                let t = self.red64(hi * self.r64);
+                let lo = self.red64(a as u64);
+                Fe::from_u64(self.add_u64(t, lo))
+            }
+            Kind::Medium => Fe::from_u64((a % self.p.0[0] as u128) as u64),
+            Kind::Wide => self.reduce_big(&BigUint::from(a)),
+        }
     }
 
-    /// `a + b` (canonical inputs).
+    /// Canonical representative of an arbitrary non-negative integer.
+    pub fn reduce_big(&self, a: &BigUint) -> Fe {
+        Fe::from_biguint(&(a % self.p_big())).expect("below p")
+    }
+
     #[inline(always)]
-    pub fn add(&self, a: u64, b: u64) -> u64 {
-        let s = a + b;
-        if s >= self.p {
-            s - self.p
+    fn add_u64(&self, a: u64, b: u64) -> u64 {
+        let p = self.p.0[0];
+        let (s, o) = a.overflowing_add(b);
+        if o || s >= p {
+            s.wrapping_sub(p)
         } else {
             s
         }
     }
 
-    /// `a - b` (canonical inputs).
+    /// Small-field `a·b + c` on raw residues (`p < 2^32`; no dispatch).
     #[inline(always)]
-    pub fn sub(&self, a: u64, b: u64) -> u64 {
+    pub(crate) fn mul_add_small(&self, a: u64, b: u64, c: u64) -> u64 {
+        self.red64(a * b + c)
+    }
+
+    /// Small/medium-field `a ± b` on raw residues (`p < 2^64`; no dispatch).
+    #[inline(always)]
+    pub(crate) fn add_small(&self, a: u64, b: u64) -> u64 {
+        self.add_u64(a, b)
+    }
+
+    #[inline(always)]
+    pub(crate) fn sub_small(&self, a: u64, b: u64) -> u64 {
+        let p = self.p.0[0];
         if a >= b {
             a - b
         } else {
-            a + self.p - b
+            a.wrapping_sub(b).wrapping_add(p)
+        }
+    }
+
+    /// Whether `p < 2^64` (residues live in the low limb).
+    #[inline(always)]
+    pub fn is_single_limb(&self) -> bool {
+        self.kind != Kind::Wide
+    }
+
+    /// `a + b` (canonical inputs).
+    #[inline(always)]
+    pub fn add(&self, a: impl Into<Fe>, b: impl Into<Fe>) -> Fe {
+        let (a, b) = (a.into(), b.into());
+        match self.kind {
+            Kind::Wide => {
+                let (s, carry) = a.adc(b);
+                if carry || s >= self.p {
+                    s.sbb(self.p).0
+                } else {
+                    s
+                }
+            }
+            _ => Fe::from_u64(self.add_u64(a.0[0], b.0[0])),
+        }
+    }
+
+    /// `a - b` (canonical inputs).
+    #[inline(always)]
+    pub fn sub(&self, a: impl Into<Fe>, b: impl Into<Fe>) -> Fe {
+        let (a, b) = (a.into(), b.into());
+        match self.kind {
+            Kind::Wide => {
+                let (d, borrow) = a.sbb(b);
+                if borrow {
+                    d.adc(self.p).0
+                } else {
+                    d
+                }
+            }
+            _ => {
+                let (a, b, p) = (a.0[0], b.0[0], self.p.0[0]);
+                Fe::from_u64(if a >= b {
+                    a - b
+                } else {
+                    a.wrapping_sub(b).wrapping_add(p)
+                })
+            }
         }
     }
 
     /// `-a` (canonical input).
     #[inline(always)]
-    pub fn neg(&self, a: u64) -> u64 {
-        if a == 0 {
-            0
+    pub fn neg(&self, a: impl Into<Fe>) -> Fe {
+        let a = a.into();
+        if a.is_zero() {
+            Fe::ZERO
         } else {
-            self.p - a
+            self.p.sbb(a).0
         }
     }
 
-    /// `a * b` by Barrett reduction (canonical inputs).
-    #[inline(always)]
-    pub fn mul(&self, a: u64, b: u64) -> u64 {
-        self.red64(a * b)
+    /// Montgomery product `a·b·R^{-1} mod p` (wide fields).
+    #[inline]
+    fn montmul(&self, a: Fe, b: Fe) -> Fe {
+        let p = self.p.0;
+        let mut t = [0u64; 6];
+        for i in 0..4 {
+            let mut carry = 0u64;
+            for j in 0..4 {
+                let (lo, hi) = mac(t[j], a.0[j], b.0[i], carry);
+                t[j] = lo;
+                carry = hi;
+            }
+            let s = t[4] as u128 + carry as u128;
+            t[4] = s as u64;
+            t[5] = (s >> 64) as u64;
+            let m = t[0].wrapping_mul(self.n0);
+            let (_, mut carry) = mac(t[0], m, p[0], 0);
+            for j in 1..4 {
+                let (lo, hi) = mac(t[j], m, p[j], carry);
+                t[j - 1] = lo;
+                carry = hi;
+            }
+            let s = t[4] as u128 + carry as u128;
+            t[3] = s as u64;
+            t[4] = t[5] + (s >> 64) as u64;
+        }
+        let r = Fe([t[0], t[1], t[2], t[3]]);
+        if t[4] != 0 || r >= self.p {
+            r.sbb(self.p).0
+        } else {
+            r
+        }
     }
 
-    /// `a * b + c` with one reduction (canonical inputs).
+    /// `a * b` (canonical inputs).
     #[inline(always)]
-    pub fn mul_add(&self, a: u64, b: u64, c: u64) -> u64 {
-        // (p-1)^2 + (p-1) < 2^64 for p < 2^32.
-        self.red64(a * b + c)
+    pub fn mul(&self, a: impl Into<Fe>, b: impl Into<Fe>) -> Fe {
+        let (a, b) = (a.into(), b.into());
+        match self.kind {
+            Kind::Small => Fe::from_u64(self.red64(a.0[0] * b.0[0])),
+            Kind::Medium => Fe::from_u64(mulmod_u128(a.0[0], b.0[0], self.p.0[0])),
+            Kind::Wide => self.montmul(self.montmul(a, b), self.r2),
+        }
+    }
+
+    /// `a * b + c` (canonical inputs).
+    #[inline(always)]
+    pub fn mul_add(&self, a: impl Into<Fe>, b: impl Into<Fe>, c: impl Into<Fe>) -> Fe {
+        let (a, b, c) = (a.into(), b.into(), c.into());
+        match self.kind {
+            // (p-1)^2 + (p-1) < 2^64 for p < 2^32.
+            Kind::Small => Fe::from_u64(self.red64(a.0[0] * b.0[0] + c.0[0])),
+            Kind::Medium => Fe::from_u64(
+                ((a.0[0] as u128 * b.0[0] as u128 + c.0[0] as u128) % self.p.0[0] as u128) as u64,
+            ),
+            Kind::Wide => self.add(self.mul(a, b), c),
+        }
     }
 
     /// `a^2`.
     #[inline(always)]
-    pub fn sqr(&self, a: u64) -> u64 {
+    pub fn sqr(&self, a: impl Into<Fe>) -> Fe {
+        let a = a.into();
         self.mul(a, a)
     }
 
-    /// `a^e` (`0^0 = 1`).
-    pub fn pow(&self, a: u64, mut e: u64) -> u64 {
-        let mut base = a;
-        let mut r = 1u64;
-        while e > 0 {
-            if e & 1 == 1 {
-                r = self.mul(r, base);
-            }
-            base = self.sqr(base);
-            e >>= 1;
+    /// `a^e` for an exponent given by its bits, most significant first.
+    fn pow_bits(&self, a: Fe, nbits: u32, bit: impl Fn(u32) -> bool) -> Fe {
+        if nbits == 0 {
+            return self.reduce_u64(1);
         }
-        r
+        match self.kind {
+            Kind::Wide => {
+                // In the Montgomery domain: x̃ = x·R.
+                let am = self.montmul(a, self.r2);
+                let one_m = self.montmul(Fe::ONE, self.r2);
+                let mut r = one_m;
+                for i in (0..nbits).rev() {
+                    r = self.montmul(r, r);
+                    if bit(i) {
+                        r = self.montmul(r, am);
+                    }
+                }
+                self.montmul(r, Fe::ONE)
+            }
+            _ => {
+                let mut r = self.reduce_u64(1);
+                for i in (0..nbits).rev() {
+                    r = self.sqr(r);
+                    if bit(i) {
+                        r = self.mul(r, a);
+                    }
+                }
+                r
+            }
+        }
+    }
+
+    /// `a^e` (`0^0 = 1`).
+    pub fn pow(&self, a: impl Into<Fe>, e: u64) -> Fe {
+        let a = a.into();
+        self.pow_bits(a, 64 - e.leading_zeros(), |i| (e >> i) & 1 == 1)
+    }
+
+    /// `a^e` for a 256-bit exponent.
+    pub fn pow_fe(&self, a: Fe, e: Fe) -> Fe {
+        self.pow_bits(a, e.bits(), |i| e.bit(i))
+    }
+
+    /// `a^e` for an arbitrary exponent.
+    pub fn pow_big(&self, a: Fe, e: &BigUint) -> Fe {
+        self.pow_bits(a, e.bits() as u32, |i| e.bit(i as u64))
     }
 
     /// Multiplicative inverse; `None` for `0`.
-    pub fn inv(&self, a: u64) -> Option<u64> {
-        if a == 0 {
+    pub fn inv(&self, a: impl Into<Fe>) -> Option<Fe> {
+        let a = a.into();
+        if a.is_zero() {
             return None;
         }
-        modinv_i128(a, self.p)
+        match self.p.to_u64() {
+            Some(p) => modinv_i128(a.0[0], p).map(Fe::from_u64),
+            None => Some(self.pow_fe(a, self.p.sbb(Fe::from_u64(2)).0)),
+        }
     }
 
     /// `a / b`; `None` if `b == 0`.
-    pub fn div(&self, a: u64, b: u64) -> Option<u64> {
+    pub fn div(&self, a: impl Into<Fe>, b: impl Into<Fe>) -> Option<Fe> {
+        let a = a.into();
         self.inv(b).map(|bi| self.mul(a, bi))
+    }
+
+    /// `(p − 1)/2`.
+    fn half_order(&self) -> Fe {
+        self.p.sbb(Fe::ONE).0.shr_bits(1)
     }
 
     /// Whether `a` is a square (Euler's criterion); `0` and everything in
     /// characteristic 2 are squares.
-    pub fn is_square(&self, a: u64) -> bool {
-        if a == 0 || self.p == 2 {
+    pub fn is_square(&self, a: impl Into<Fe>) -> bool {
+        let a = a.into();
+        if a.is_zero() || self.p == 2 {
             return true;
         }
-        self.pow(a, (self.p - 1) / 2) == 1
+        self.pow_fe(a, self.half_order()).is_one()
     }
 
     /// Legendre symbol `0, 1, -1` (in characteristic 2 returns `0` for
     /// `0` and `1` otherwise).
-    pub fn legendre(&self, a: u64) -> i8 {
-        if a == 0 {
+    pub fn legendre(&self, a: impl Into<Fe>) -> i8 {
+        let a = a.into();
+        if a.is_zero() {
             0
         } else if self.is_square(a) {
             1
@@ -266,34 +765,37 @@ impl Fp {
     /// Some square root of `a` (Tonelli-Shanks), or `None` for a
     /// non-square. The root returned is not canonicalised; see
     /// [`Fp::sqrt_canonical`].
-    pub fn sqrt(&self, a: u64) -> Option<u64> {
-        let p = self.p;
-        if a == 0 {
-            return Some(0);
+    pub fn sqrt(&self, a: impl Into<Fe>) -> Option<Fe> {
+        let a = a.into();
+        if a.is_zero() {
+            return Some(Fe::ZERO);
         }
-        if p == 2 {
+        if self.p == 2 {
             return Some(a);
         }
         if !self.is_square(a) {
             return None;
         }
-        if p % 4 == 3 {
-            return Some(self.pow(a, (p + 1) / 4));
+        let pm1 = self.p.sbb(Fe::ONE).0;
+        if self.p.0[0] & 3 == 3 {
+            // (p + 1)/4 = ((p − 1) >> 2) + 1.
+            let e = pm1.shr_bits(2).adc(Fe::ONE).0;
+            return Some(self.pow_fe(a, e));
         }
-        let s = (p - 1).trailing_zeros();
-        let q = (p - 1) >> s;
-        let mut z = 2;
+        let s = pm1.trailing_zeros();
+        let q = pm1.shr_bits(s);
+        let mut z = Fe::from_u64(2);
         while self.is_square(z) {
-            z += 1;
+            z = z.adc(Fe::ONE).0;
         }
-        let mut c = self.pow(z, q);
-        let mut r = self.pow(a, q.div_ceil(2));
-        let mut t = self.pow(a, q);
+        let mut c = self.pow_fe(z, q);
+        let mut r = self.pow_fe(a, q.adc(Fe::ONE).0.shr_bits(1));
+        let mut t = self.pow_fe(a, q);
         let mut m = s;
-        while t != 1 {
+        while !t.is_one() {
             let mut i = 0;
             let mut tt = t;
-            while tt != 1 {
+            while !tt.is_one() {
                 tt = self.sqr(tt);
                 i += 1;
             }
@@ -310,25 +812,63 @@ impl Fp {
     }
 
     /// The smaller of the two square roots, `min(r, p - r)`.
-    pub fn sqrt_canonical(&self, a: u64) -> Option<u64> {
+    pub fn sqrt_canonical(&self, a: impl Into<Fe>) -> Option<Fe> {
+        let a = a.into();
         self.sqrt(a).map(|r| r.min(self.neg(r)))
     }
 
     /// A uniformly random element.
-    pub fn random(&self, rng: &mut impl RngCore) -> u64 {
-        rng.gen_range(0..self.p)
+    pub fn random(&self, rng: &mut impl RngCore) -> Fe {
+        match self.p.to_u64() {
+            Some(p) => Fe::from_u64(rng.gen_range(0..p)),
+            None => {
+                let bits = self.p.bits();
+                loop {
+                    let mut l = [0u64; 4];
+                    for (i, limb) in l.iter_mut().enumerate() {
+                        let lo_bit = 64 * i as u32;
+                        if lo_bit >= bits {
+                            break;
+                        }
+                        let mut v = rng.next_u64();
+                        let top = bits - lo_bit;
+                        if top < 64 {
+                            v &= (1u64 << top) - 1;
+                        }
+                        *limb = v;
+                    }
+                    let c = Fe(l);
+                    if c < self.p {
+                        return c;
+                    }
+                }
+            }
+        }
     }
 
     /// A uniformly random nonzero element (`p = 2` gives `1`).
-    pub fn random_nonzero(&self, rng: &mut impl RngCore) -> u64 {
-        rng.gen_range(1..self.p)
+    pub fn random_nonzero(&self, rng: &mut impl RngCore) -> Fe {
+        loop {
+            let v = self.random(rng);
+            if !v.is_zero() {
+                return v;
+            }
+        }
     }
 
-    /// A generator of `F_p^*` (the smallest one).
-    pub fn primitive_root(&self) -> u64 {
-        let p = self.p;
+    /// The small-field characteristic; panics above `2^64`.
+    fn small_p(&self, what: &str) -> u64 {
+        self.p
+            .to_u64()
+            .unwrap_or_else(|| panic!("{what} needs p < 2^64"))
+    }
+
+    /// A generator of `F_p^*` (the smallest one); factors `p − 1` by trial
+    /// division, so it is meant for `p < 2^40` or so.
+    pub fn primitive_root(&self) -> Fe {
+        let p = self.small_p("primitive_root");
         if p == 2 {
-            return 1;
+            return Fe::ONE;
         }
         let mut n = p - 1;
         let mut primes = Vec::new();
@@ -347,22 +887,25 @@ impl Fp {
         }
         let mut g = 2;
         loop {
-            if primes.iter().all(|&q| self.pow(g, (p - 1) / q) != 1) {
-                return g;
+            if primes
+                .iter()
+                .all(|&q| !self.pow(Fe::from_u64(g), (p - 1) / q).is_one())
+            {
+                return Fe::from_u64(g);
             }
             g += 1;
         }
     }
 
     /// Discrete log of nonzero `a` to base `g` by baby-step giant-step.
-    fn dlog_bsgs(&self, a: u64, g: u64) -> Option<u64> {
-        let order = self.p - 1;
+    fn dlog_bsgs(&self, a: Fe, g: Fe) -> Option<u64> {
+        let order = self.small_p("dlog") - 1;
         let mut m = (order as f64).sqrt() as u64;
         while m * m < order {
             m += 1;
         }
-        let mut table: HashMap<u64, u64> = HashMap::with_capacity(m as usize);
-        let mut cur = 1u64;
+        let mut table: HashMap<Fe, u64> = HashMap::with_capacity(m as usize);
+        let mut cur = Fe::ONE;
         for j in 0..m {
             table.entry(cur).or_insert(j);
             cur = self.mul(cur, g);
@@ -378,21 +921,21 @@ impl Fp {
         None
     }
 
-    /// Some `x` with `x^n = a`, or `None` if none exists.
+    /// Some `x` with `x^n = a`, or `None` if none exists (small fields).
     ///
     /// `n = 0` returns `Some(1)` iff `a = 1`. Otherwise, when
     /// `gcd(n, p-1) = 1` this is `a^(n^{-1} mod p-1)`; else a discrete
     /// logarithm of `a` (baby-step giant-step) is solved against `n`.
-    pub fn nth_root(&self, a: u64, n: u64) -> Option<u64> {
-        let p = self.p;
+    pub fn nth_root(&self, a: Fe, n: u64) -> Option<Fe> {
+        let p = self.small_p("nth_root");
         if n == 0 {
-            return if a == 1 { Some(1) } else { None };
+            return if a.is_one() { Some(Fe::ONE) } else { None };
         }
-        if a == 0 {
-            return Some(0);
+        if a.is_zero() {
+            return Some(Fe::ZERO);
         }
         if p == 2 {
-            return Some(1);
+            return Some(Fe::ONE);
         }
         let order = p - 1;
         let nn = n % order;
@@ -418,15 +961,13 @@ impl Fp {
 
     /// For `p <= 2^24`: `(g, t)` with `g` a generator, `g^{t[a]} = a` for
     /// `a` in `1..p` and `t[0] = u32::MAX`. `None` for larger `p`.
-    pub fn elements_dlog_table(&self) -> Option<(u64, Vec<u32>)> {
-        if self.p > (1 << 24) {
-            return None;
-        }
+    pub fn elements_dlog_table(&self) -> Option<(Fe, Vec<u32>)> {
+        let p = self.p.to_u64().filter(|&p| p <= (1 << 24))?;
         let g = self.primitive_root();
-        let mut t = vec![u32::MAX; self.p as usize];
-        let mut x = 1u64;
-        for k in 0..(self.p - 1) {
-            t[x as usize] = k as u32;
+        let mut t = vec![u32::MAX; p as usize];
+        let mut x = Fe::ONE;
+        for k in 0..(p - 1) {
+            t[x.0[0] as usize] = k as u32;
             x = self.mul(x, g);
         }
         Some((g, t))
@@ -440,13 +981,36 @@ mod tests {
     use rand::SeedableRng;
 
     const PRIMES: [u64; 8] = [2, 3, 5, 7, 65537, 2147483647, 4294967291, 1579];
+    /// Primes above 2^32 and 2^64 for the medium and wide paths.
+    const MEDIUM: [u64; 3] = [4294967311, 18446744073709551557, 1000000000000000003];
+
+    fn fe(v: u64) -> Fe {
+        Fe::from_u64(v)
+    }
+
+    fn wide_primes() -> Vec<BigUint> {
+        [
+            // 2^127 − 1, 2^255 − 19, the P-256 prime, a 65-bit prime.
+            "170141183460469231731687303715884105727",
+            "57896044618658097711785492504343953926634992332820282019728792003956564819949",
+            "115792089210356248762697446949407573530086143415290314195533631308867097853951",
+            "36893488147419103363",
+        ]
+        .iter()
+        .map(|s| s.parse().unwrap())
+        .collect()
+    }
 
     #[test]
     fn bad_primes() {
-        for p in [0u64, 1, 4, 9, 561, 1 << 32, 4294967297, (1 << 32) + 15] {
-            assert_eq!(Fp::new(p), Err(HgError::BadPrime(p)));
+        for p in [0u64, 1, 4, 9, 561, 4294967297] {
+            assert_eq!(Fp::new(p), Err(HgError::BadPrime(p.to_string())));
         }
         assert!(Fp::new(4294967291).is_ok());
+        assert!(Fp::new(4294967311).is_ok());
+        let not_prime: BigUint = (BigUint::one() << 200u32) + 1u32;
+        assert!(Fp::new_big(&not_prime).is_err());
+        assert!(Fp::new_big(&(BigUint::one() << 300u32)).is_err());
     }
 
     #[test]
@@ -483,33 +1047,57 @@ mod tests {
     #[test]
     fn mul_vs_u128() {
         let mut rng = StdRng::seed_from_u64(1);
-        for &p in &[2u64, 3, 4294967291, 65537, 2147483647, 1000003] {
+        for &p in PRIMES.iter().chain(MEDIUM.iter()) {
             let f = Fp::new(p).unwrap();
-            for _ in 0..1_000_000 {
+            for _ in 0..200_000 {
                 let a = rng.gen_range(0..p);
                 let b = rng.gen_range(0..p);
-                assert_eq!(f.mul(a, b), ((a as u128 * b as u128) % p as u128) as u64);
+                assert_eq!(f.mul(fe(a), fe(b)), mulmod_u128(a, b, p));
             }
-            // extremes
             for &a in &[0, 1, p - 1] {
                 for &b in &[0, 1, p - 1] {
-                    assert_eq!(f.mul(a, b), ((a as u128 * b as u128) % p as u128) as u64);
+                    assert_eq!(f.mul(fe(a), fe(b)), mulmod_u128(a, b, p));
                 }
             }
         }
     }
 
     #[test]
+    fn wide_arithmetic_matches_biguint() {
+        let mut rng = StdRng::seed_from_u64(9);
+        for p in wide_primes() {
+            let f = Fp::new_big(&p).unwrap();
+            for _ in 0..2000 {
+                let a = f.random(&mut rng);
+                let b = f.random(&mut rng);
+                let (ab, bb) = (a.to_biguint(), b.to_biguint());
+                assert_eq!(f.add(a, b).to_biguint(), (&ab + &bb) % &p);
+                assert_eq!(f.sub(a, b).to_biguint(), (&ab + &p - &bb) % &p);
+                assert_eq!(f.mul(a, b).to_biguint(), (&ab * &bb) % &p);
+                assert_eq!(f.mul_add(a, b, a).to_biguint(), (&ab * &bb + &ab) % &p);
+                assert!(f.add(f.neg(a), a).is_zero());
+                let e: u64 = rng.gen();
+                assert_eq!(f.pow(a, e).to_biguint(), ab.modpow(&BigUint::from(e), &p));
+            }
+            // Extremes.
+            let pm1 = Fe::from_biguint(&(&p - 1u32)).unwrap();
+            assert_eq!(f.mul(pm1, pm1), Fe::ONE);
+            assert_eq!(f.add(pm1, Fe::ONE), Fe::ZERO);
+        }
+    }
+
+    #[test]
     fn arithmetic_and_reductions() {
         let mut rng = StdRng::seed_from_u64(2);
-        for &p in &PRIMES {
+        for &p in PRIMES.iter().chain(MEDIUM.iter()) {
             let f = Fp::new(p).unwrap();
             for _ in 0..2000 {
                 let a = f.random(&mut rng);
                 let b = f.random(&mut rng);
-                assert_eq!(f.add(a, b), (a + b) % p);
-                assert_eq!(f.sub(a, b), (a + p - b) % p);
-                assert_eq!(f.add(f.neg(a), a), 0);
+                let (ai, bi) = (a.lo() as u128, b.lo() as u128);
+                assert_eq!(f.add(a, b), ((ai + bi) % p as u128) as u64);
+                assert_eq!(f.sub(a, b), ((ai + p as u128 - bi) % p as u128) as u64);
+                assert!(f.add(f.neg(a), a).is_zero());
                 assert_eq!(f.sqr(a), f.mul(a, a));
                 let w: u128 = rng.gen();
                 assert_eq!(f.reduce_u128(w), (w % p as u128) as u64);
@@ -520,7 +1108,7 @@ mod tests {
                     f.reduce_i64(i64::MIN),
                     (i64::MIN as i128).rem_euclid(p as i128) as u64
                 );
-                assert_eq!(f.pow(a, 0), 1);
+                assert!(f.pow(a, 0).is_one() || p == 1);
                 assert_eq!(f.pow(a, 5), f.mul(f.sqr(f.sqr(a)), a));
             }
         }
@@ -529,19 +1117,26 @@ mod tests {
     #[test]
     fn inverses() {
         let mut rng = StdRng::seed_from_u64(3);
-        for &p in &PRIMES {
+        for &p in PRIMES.iter().chain(MEDIUM.iter()) {
             let f = Fp::new(p).unwrap();
-            assert_eq!(f.inv(0), None);
-            assert_eq!(f.div(1, 0), None);
+            assert_eq!(f.inv(Fe::ZERO), None);
+            assert_eq!(f.div(Fe::ONE, Fe::ZERO), None);
             for _ in 0..2000 {
                 let a = f.random_nonzero(&mut rng);
                 let b = f.random_nonzero(&mut rng);
                 let ai = f.inv(a).unwrap();
-                assert_eq!(f.mul(a, ai), 1);
+                assert!(f.mul(a, ai).is_one());
                 assert_eq!(f.mul(f.div(a, b).unwrap(), b), a);
                 if p > 2 {
                     assert_eq!(f.pow(a, p - 2), ai);
                 }
+            }
+        }
+        for p in wide_primes() {
+            let f = Fp::new_big(&p).unwrap();
+            for _ in 0..200 {
+                let a = f.random_nonzero(&mut rng);
+                assert!(f.mul(a, f.inv(a).unwrap()).is_one());
             }
         }
     }
@@ -553,12 +1148,13 @@ mod tests {
             let f = Fp::new(p).unwrap();
             let mut squares = 0;
             for a in 0..p {
+                let a = fe(a);
                 match f.sqrt(a) {
                     Some(r) => {
                         assert_eq!(f.sqr(r), a);
                         assert!(f.is_square(a));
                         let c = f.sqrt_canonical(a).unwrap();
-                        assert!(c <= p - c || c == 0);
+                        assert!(c <= f.neg(c) || c.is_zero());
                         assert_eq!(f.sqr(c), a);
                         squares += 1;
                     }
@@ -571,17 +1167,20 @@ mod tests {
             assert_eq!(squares, if p == 2 { 2 } else { (p as usize - 1) / 2 + 1 });
         }
         let mut rng = StdRng::seed_from_u64(4);
-        for &p in &[
-            4294967291u64,
-            2147483647,
-            3221225473, /* 3*2^30+1 */
-            4293918721,
-        ] {
-            if !is_prime_u64(p) {
-                continue;
-            }
-            let f = Fp::new(p).unwrap();
-            for _ in 0..500 {
+        let mut fields: Vec<Fp> = [4294967291u64, 2147483647, 3221225473, 4293918721]
+            .iter()
+            .chain(MEDIUM.iter())
+            .filter(|&&p| is_prime_u64(p))
+            .map(|&p| Fp::new(p).unwrap())
+            .collect();
+        fields.extend(wide_primes().iter().map(|p| Fp::new_big(p).unwrap()));
+        // 2^224 − 2^96 + 1 (P-224, p ≡ 1 mod 2^96: a long Tonelli–Shanks).
+        let p224: BigUint = "26959946667150639794667015087019630673557916260026308143510066298881"
+            .parse()
+            .unwrap();
+        fields.push(Fp::new_big(&p224).unwrap());
+        for f in fields {
+            for _ in 0..100 {
                 let a = f.random(&mut rng);
                 if let Some(r) = f.sqrt(a) {
                     assert_eq!(f.sqr(r), a);
@@ -603,16 +1202,15 @@ mod tests {
             let f = Fp::new(p).unwrap();
             let g = f.primitive_root();
             if p == 2 {
-                assert_eq!(g, 1);
+                assert_eq!(g, Fe::ONE);
                 continue;
             }
-            assert_eq!(f.pow(g, p - 1), 1);
-            // order is exactly p-1: check against each prime divisor
+            assert!(f.pow(g, p - 1).is_one());
             let mut n = p - 1;
             let mut q = 2;
             while q * q <= n {
                 if n % q == 0 {
-                    assert_ne!(f.pow(g, (p - 1) / q), 1);
+                    assert!(!f.pow(g, (p - 1) / q).is_one());
                     while n % q == 0 {
                         n /= q;
                     }
@@ -620,7 +1218,7 @@ mod tests {
                 q += 1;
             }
             if n > 1 {
-                assert_ne!(f.pow(g, (p - 1) / n), 1);
+                assert!(!f.pow(g, (p - 1) / n).is_one());
             }
         }
         let f = Fp::new(65537).unwrap();
@@ -631,7 +1229,7 @@ mod tests {
         }
         let f2 = Fp::new(2).unwrap();
         let (g2, t2) = f2.elements_dlog_table().unwrap();
-        assert_eq!((g2, t2), (1, vec![u32::MAX, 0]));
+        assert_eq!((g2, t2), (Fe::ONE, vec![u32::MAX, 0]));
         assert!(Fp::new(4294967291).unwrap().elements_dlog_table().is_none());
     }
 
@@ -650,11 +1248,11 @@ mod tests {
                     assert_eq!(f.pow(r, n), a, "p={p} n={n} a={a}");
                 }
             }
-            // non-powers: compare with brute force in a small field
             if p <= 1009 {
                 for n in 1..20u64 {
                     for a in 0..p {
-                        let exists = (0..p).any(|x| f.pow(x, n) == a);
+                        let a = fe(a);
+                        let exists = (0..p).any(|x| f.pow(fe(x), n) == a);
                         match f.nth_root(a, n) {
                             Some(r) => assert_eq!(f.pow(r, n), a),
                             None => assert!(!exists, "p={p} n={n} a={a}"),
@@ -664,7 +1262,23 @@ mod tests {
             }
         }
         let f = Fp::new(7).unwrap();
-        assert_eq!(f.nth_root(1, 0), Some(1));
-        assert_eq!(f.nth_root(2, 0), None);
+        assert_eq!(f.nth_root(Fe::ONE, 0), Some(Fe::ONE));
+        assert_eq!(f.nth_root(fe(2), 0), None);
+    }
+
+    #[test]
+    fn fe_conversions_and_order() {
+        let v: BigUint =
+            "57896044618658097711785492504343953926634992332820282019728792003956564819949"
+                .parse()
+                .unwrap();
+        let f = Fe::from_biguint(&v).unwrap();
+        assert_eq!(f.to_biguint(), v);
+        assert_eq!(f.bits(), 255);
+        assert_eq!(Fe::parse(&v.to_string()), Some(f));
+        assert_eq!(Fe::parse("0x10"), Some(fe(16)));
+        assert!(Fe::from_u64(3) < f && f > Fe::from_u64(u64::MAX));
+        assert_eq!(f.shr_bits(250).to_biguint(), &v >> 250u32);
+        assert_eq!(format!("{f}"), v.to_string());
     }
 }
