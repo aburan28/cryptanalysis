@@ -1957,13 +1957,16 @@ pub fn run_any(prep: AnyPrepared, params: &RunParams) -> Result<Value, String> {
     }
 }
 
-/// Prepare and run, drawing a random curve again (seed + 1, + 2, …) while
-/// its prime subgroup is missing or below `spec.n_bits.0` bits; the last
-/// draw accepts any subgroup. The report records the seed used and the
-/// number of draws.
+/// Prepare and run, drawing a random curve again (seed + 1, + 2, …, six
+/// draws) while its prime subgroup is missing or below `spec.n_bits.0`
+/// bits; when none reaches it, the draw with the largest subgroup is run
+/// again accepting it. The report records the seed used and the draws.
 pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
     const DRAWS: u64 = 6;
     let mut last_err = String::new();
+    // The refused draw with the largest subgroup, rerun at the end if no
+    // draw reaches the requested size.
+    let mut best_small: Option<(u64, u64)> = None;
     for draw in 0..DRAWS {
         let mut s = spec.clone();
         s.seed = spec.seed.wrapping_add(draw);
@@ -1973,7 +1976,7 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
             AnyPrepared::Super(p) => p.source == Source::Random,
         };
         let mut pr = params.clone();
-        if random && draw + 1 < DRAWS {
+        if random {
             pr.min_subgroup_bits = spec.n_bits.0;
         }
         match run_any(prep, &pr) {
@@ -1981,16 +1984,36 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
                 v["curve_draws"] = json!(draw + 1);
                 return Ok(v);
             }
-            Err(e)
-                if random
-                    && draw + 1 < DRAWS
-                    && (e.starts_with("subgroup too small")
-                        || e.starts_with("no prime subgroup")) =>
-            {
+            Err(e) if random && e.starts_with("subgroup too small") => {
+                let bits = e
+                    .split(" has ")
+                    .nth(1)
+                    .and_then(|t| t.split(' ').next())
+                    .and_then(|t| t.parse::<u64>().ok())
+                    .unwrap_or(0);
+                if best_small.is_none_or(|(_, b)| bits > b) {
+                    best_small = Some((s.seed, bits));
+                }
                 last_err = e;
             }
+            Err(e) if random && e.starts_with("no prime subgroup") => last_err = e,
             Err(e) => return Err(e),
         }
+    }
+    if let Some((seed, _)) = best_small {
+        let mut s = spec.clone();
+        s.seed = seed;
+        let mut pr = params.clone();
+        pr.min_subgroup_bits = 0;
+        let mut v = run_any(prepare(&s)?, &pr)?;
+        v["curve_draws"] = json!(DRAWS + 1);
+        if let Some(n) = v["notes"].as_array_mut() {
+            n.push(json!(format!(
+                "no draw reached a {}-bit subgroup; rerun the draw with the largest one",
+                spec.n_bits.0
+            )));
+        }
+        return Ok(v);
     }
     Err(last_err)
 }

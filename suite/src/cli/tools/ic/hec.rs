@@ -266,7 +266,7 @@ fn models() -> Value {
                     "3..={} where (m-1)(n-1) = 2g has a coprime solution with m >= 3",
                     GENUS_RANGE.1
                 ),
-                Model::ThreePoint => format!("2..={}", GENUS_RANGE.1),
+                Model::ThreePoint => "3..: where m = 2g+1 admits the exponent b (prime m >= 7 does; not g = 2, 4); rank-m ideals, slow beyond g = 5".to_string(),
                 _ => format!("{}..={}", GENUS_RANGE.0, GENUS_RANGE.1),
             };
             json!({
