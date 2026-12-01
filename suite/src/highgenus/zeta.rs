@@ -39,15 +39,16 @@ pub struct ZetaReport {
 }
 
 /// Estimated cost of [`l_polynomial`] in field multiplications:
-/// `Σ_{d ≤ g} p^d · d · (deg F + d·log₂ p)` (one Horner evaluation and one
-/// exponentiation in `F_{p^d}` per element).
+/// `Σ_{d ≤ g} p^d · d² · (deg F + d·log₂ p)` (per element of `F_{p^d}`,
+/// one Horner evaluation and one exponentiation, each `deg F` or `d·log₂ p`
+/// products of `d`-coefficient polynomials).
 pub fn counting_work(p: u64, genus: u32, deg_f: usize) -> u128 {
     let lg = (64 - p.leading_zeros()) as u128;
     (1..=genus)
         .map(|d| {
             (p as u128)
                 .saturating_pow(d)
-                .saturating_mul(d as u128 * (deg_f as u128 + d as u128 * lg))
+                .saturating_mul(d as u128 * d as u128 * (deg_f as u128 + d as u128 * lg))
         })
         .fold(0u128, |a, b| a.saturating_add(b))
 }
