@@ -1,0 +1,25 @@
+J0	nz=136	T_03 T_00
+J0	nz=136	T_02 T_22
+nonJ	nz=136	Dshear12 T_02 T_22
+J0	nz=136	T_23 T_02 T_01
+J0	nz=135	T_23 T_13 T_02
+J0	nz=136	T_03 T_33 T_22 T_11
+J0	nz=136	T_13 T_12 T_03 T_11
+nonJ	nz=136	T_13 Dshear01 T_12 T_11
+J0	nz=136	T_23 T_13 T_01 T_22 T_11
+J0	nz=135	T_13 T_03 T_02 T_01 T_22
+nonJ	nz=136	T_02 Dshear12 T_03 T_22 T_00
+nonJ	nz=136	T_13 T_12 S T_23 T_11
+nonJ	nz=136	Dshear23 Dshear03 T_22 S T_22 T_11 T_00
+nonJ	nz=136	S T_23 T_00
+nonJ	nz=136	Dshear12 T_03 S T_13 T_33 T_00
+nonJ	nz=134	Dshear23 S T_01 T_22 T_00
+nonJ	nz=136	Dshear12 Dshear02 T_22
+nonJ	nz=136	T_02 Dshear12 T_33 T_22
+nonJ	nz=136	Dshear01 S T_23 T_00
+nonJ	nz=136	Dshear13 Dshear03 T_12 T_33 T_22
+nonJ	nz=136	Dshear12 T_02 T_22
+J0	nz=136	T_02 T_22
+nonJ	nz=136	T_13 Dshear01 T_12 T_11
+J0	nz=136	T_13 T_12 T_03 T_11
+DONE 24 in 378s: {(True, 136): 8, (False, 136): 13, (True, 135): 2, (False, 134): 1}
