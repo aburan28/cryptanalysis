@@ -11,7 +11,7 @@ use serde_json::{json, Value};
 use std::time::Instant;
 
 use crate::highgenus::pipeline::{
-    inspect_any, instance_any, prepare, run_any, CurveSpec, Model, RelationSource, RunParams,
+    inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, RelationSource, RunParams,
     Source, GENUS_RANGE,
 };
 
@@ -66,6 +66,12 @@ struct CurveArgs {
     /// A multiple of the group order of a custom or random curve (decimal).
     #[arg(long)]
     order: Option<String>,
+    /// A target base D1 as Mumford coefficients u:v, each constant term first (hyperelliptic custom curves; needs a known order).
+    #[arg(long)]
+    d1: Option<String>,
+    /// The target D2 = k·D1, same format; the logarithm is then unknown to the run.
+    #[arg(long)]
+    d2: Option<String>,
     /// Bit range lo,hi of the prime subgroup order N (Jacobi-sum family; lo also sizes a random p).
     #[arg(long, value_delimiter = ',', default_value = "16,40")]
     n_bits: Vec<u32>,
@@ -109,6 +115,9 @@ struct IcArgs {
     /// Largest factor base when the order must come from the relation lattice.
     #[arg(long, default_value_t = 600)]
     lattice_fb_cap: usize,
+    /// Large places allowed per relation (0 off, 1 single, 2 double large primes): places of degree <= B left out of a reduced factor base (--fb-limit) become extra columns.
+    #[arg(long, default_value_t = 0)]
+    large_primes: usize,
     /// Also run Pollard rho on the same instance.
     #[arg(long)]
     rho: bool,
@@ -176,6 +185,26 @@ fn parse_genera(text: &str) -> Result<Vec<u32>, String> {
         .collect()
 }
 
+/// `u0,u1,...:v0,v1,...` (ascending coefficients).
+fn mumford(text: &str) -> Result<(Vec<u64>, Vec<u64>), String> {
+    let (u, v) = text
+        .split_once(':')
+        .ok_or_else(|| format!("usage: a divisor is u0,u1,...:v0,v1,... (got {text:?})"))?;
+    let parse = |part: &str| -> Result<Vec<u64>, String> {
+        if part.trim().is_empty() {
+            return Ok(Vec::new());
+        }
+        part.split(',')
+            .map(|c| {
+                c.trim()
+                    .parse::<u64>()
+                    .map_err(|_| format!("usage: bad coefficient {c:?} in {text:?}"))
+            })
+            .collect()
+    };
+    Ok((parse(u)?, parse(v)?))
+}
+
 fn n_bits(v: &[u32]) -> Result<(u32, u32), String> {
     match v {
         [lo, hi] if lo <= hi && *hi <= 62 && *lo >= 2 => Ok((*lo, *hi)),
@@ -199,6 +228,8 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
         ),
         None => None,
     };
+    spec.d1 = c.d1.as_deref().map(mumford).transpose()?;
+    spec.d2 = c.d2.as_deref().map(mumford).transpose()?;
     spec.n_bits = n_bits(&c.n_bits)?;
     spec.seed = c.seed;
     Ok(spec)
@@ -220,6 +251,8 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         rho: ic.rho,
         fb_cap: ic.fb_cap,
         lattice_fb_cap: ic.lattice_fb_cap,
+        large_primes: ic.large_primes,
+        min_subgroup_bits: 0,
     })
 }
 
@@ -277,18 +310,18 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
             spec.p = args.p;
             spec.source = args.source.as_deref().map(Source::parse).transpose()?;
             let t = Instant::now();
-            let prepared = match prepare(&spec) {
-                Ok(p) => p,
-                Err(e) => {
+            let params = params_of(&args.ic, args.seed)?;
+            let outcome = run_spec(&spec, &params);
+            if let Err(e) = &outcome {
+                if e.starts_with("usage:") {
                     skipped += 1;
                     eprintln!("  {:<14} g={g:<3} skipped: {e}", model.name());
                     rows.push(json!({"model": model.name(), "genus": g, "status": "skipped", "reason": e}));
                     continue;
                 }
-            };
-            let params = params_of(&args.ic, args.seed)?;
+            }
             run += 1;
-            let row = match run_any(prepared, &params) {
+            let row = match outcome {
                 Ok(v) => {
                     let ok = v["status"] == "complete";
                     if ok {
@@ -299,6 +332,7 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
                     let r = json!({
                         "model": model.name(), "genus": g, "status": v["status"],
                         "p": v["shape"]["p"], "source": v["shape"]["source"],
+                        "curve_draws": v["curve_draws"], "seed": v["seed"],
                         "order_source": v["group"]["order_source"],
                         "n_bits": v["group"]["n_bits"],
                         "relation_source": v["plan"]["relation_source"],
@@ -359,15 +393,12 @@ pub fn run(args: HecArgs) -> Result<Value, String> {
             Ok(inspect_any(&prep, &params_of(&r.ic, r.curve.seed)?))
         }
         HecAction::Instance(r) => Ok(instance_any(&prepare(&spec_of(&r.curve)?)?)),
-        HecAction::Run(r) => run_any(
-            prepare(&spec_of(&r.curve)?)?,
-            &params_of(&r.ic, r.curve.seed)?,
-        ),
+        HecAction::Run(r) => run_spec(&spec_of(&r.curve)?, &params_of(&r.ic, r.curve.seed)?),
         HecAction::Rho(r) => {
             let mut params = params_of(&r.ic, r.curve.seed)?;
             params.index_calculus = false;
             params.rho = true;
-            let mut v = run_any(prepare(&spec_of(&r.curve)?)?, &params)?;
+            let mut v = run_spec(&spec_of(&r.curve)?, &params)?;
             v["operation"] = json!("hec-rho");
             Ok(v)
         }

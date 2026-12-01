@@ -41,15 +41,16 @@ use serde_json::{json, Value};
 use super::cantor::{Divisor, HyperellipticCurve};
 use super::fp::{is_prime_u64, Fp};
 use super::ic::{
-    build_factor_base, collect_relations, largest_prime_factor, FactorBase, IcParams, Relation,
+    build_factor_base, collect_relations, collect_relations_lp, largest_prime_factor, FactorBase,
+    IcParams, LargePrimes, PlaceKey, Relation,
 };
 use super::instances::{
     hyperelliptic_instance, superelliptic_power_instance, three_point_instance,
 };
 use super::kummer::{Ideal, SuperellipticCurve};
 use super::lines::{
-    best_line_degree, collect_line_relations, relation_holds, residual_degree, vertical_relations,
-    LineModel, LineParams, LineStats,
+    best_line_degree, collect_line_relations, relation_holds_with, residual_degree,
+    vertical_relations, LineModel, LineParams, LineStats,
 };
 use super::poly::Poly;
 use super::rho::{pollard_rho, random_below, RhoParams};
@@ -205,6 +206,10 @@ pub struct CurveSpec {
     pub f: Option<Vec<u64>>,
     /// A multiple of the group order (`custom` / `random`).
     pub order: Option<BigUint>,
+    /// A caller-supplied target `D₂ = k·D₁` (hyperelliptic, Mumford `(u, v)`
+    /// as ascending coefficients); the logarithm is unknown to the run.
+    pub d1: Option<(Vec<u64>, Vec<u64>)>,
+    pub d2: Option<(Vec<u64>, Vec<u64>)>,
     /// Bit range of the prime subgroup order `N`.
     pub n_bits: (u32, u32),
     pub seed: u64,
@@ -222,6 +227,8 @@ impl CurveSpec {
             min_p: None,
             f: None,
             order: None,
+            d1: None,
+            d2: None,
             n_bits: (16, 40),
             seed: 1,
         }
@@ -234,7 +241,8 @@ pub struct Planted<E> {
     pub d1: E,
     pub d2: E,
     pub n: BigUint,
-    pub k: BigUint,
+    /// The planted logarithm (`None` for a target supplied by the caller).
+    pub k: Option<BigUint>,
 }
 
 /// A curve ready for a run.
@@ -426,10 +434,10 @@ fn next_usable_prime(start: u64, m: u32, avoid_three: bool) -> Option<u64> {
 }
 
 /// The default field of a random curve: the smallest usable odd prime with
-/// `p^g ≥ 2^(lo + 6)`, so that `#Jac` has room for a prime subgroup of at
-/// least `lo` bits.
+/// `p^g ≥ 2^(lo + 4)`, so that `#Jac` has room for a prime subgroup of at
+/// least `lo` bits (curves are redrawn until one has it).
 pub fn default_random_p(m: u32, genus: u32, lo_bits: u32, avoid_three: bool) -> u64 {
-    let target = (lo_bits as f64 + 6.0) / genus.max(1) as f64;
+    let target = (lo_bits as f64 + 4.0) / genus.max(1) as f64;
     let start = 2f64.powf(target).ceil().max(3.0) as u64;
     next_usable_prime(start, m, avoid_three).unwrap_or(3)
 }
@@ -479,7 +487,7 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                         d1: inst.d1,
                         d2: inst.d2,
                         n: inst.n,
-                        k: inst.k,
+                        k: Some(inst.k),
                     }),
                     curve: inst.group,
                     model: spec.model,
@@ -503,7 +511,7 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                             d1: inst.d1,
                             d2: inst.d2,
                             n: inst.n,
-                            k: inst.k,
+                            k: Some(inst.k),
                         }),
                         curve: inst.group,
                         model: spec.model,
@@ -642,8 +650,9 @@ fn planted_bits(prep: &AnyPrepared) -> Option<u64> {
     }
 }
 
-/// Work cap for exact point counting (monic irreducibles of degree ≤ g).
-pub const COUNTING_CAP: u128 = 3_000_000;
+/// Work cap for exact point counting, in the field multiplications of
+/// [`counting_work`] (about a second or two on four cores).
+pub const COUNTING_CAP: u128 = 250_000_000;
 
 #[allow(clippy::too_many_arguments)]
 fn finish_custom<C: IndexCalculusCurveExt>(
@@ -673,12 +682,47 @@ fn finish_custom<C: IndexCalculusCurveExt>(
     if let Some(h) = &spec.order {
         prep.order = Some(h.clone());
         prep.order_source = Some("given (a multiple of the class order, checked by h·R = 0)");
-    } else if counting_work(p, genus) <= COUNTING_CAP {
+    } else if counting_work(p, genus, prep.curve.rhs_degree()) <= COUNTING_CAP {
         let z = l_polynomial(prep.curve.field(), m, prep.curve.rhs(), genus, COUNTING_CAP)
             .map_err(|e| e.to_string())?;
         prep.order = Some(z.jacobian_order);
         prep.order_source =
             Some("L-polynomial by point counting over F_{p^d}, d <= g (exact #Jac)");
+    }
+    if let (Some(d1), Some(d2)) = (&spec.d1, &spec.d2) {
+        let h = prep.order.clone().ok_or(
+            "usage: a supplied target needs the group order: give --order, or a curve small \
+             enough to count",
+        )?;
+        let curve = &prep.curve;
+        let e1 = curve.parse_elem(&d1.0, &d1.1)?;
+        let e2 = curve.parse_elem(&d2.0, &d2.1)?;
+        if !curve.is_identity(&curve.scalar_mul(&h, &e1)) {
+            return Err("the group order does not annihilate D1".into());
+        }
+        let n = element_order(curve, &e1, &h);
+        let prime = n
+            .to_u64()
+            .is_some_and(|v| v > 3 && v < (1u64 << 63) && is_prime_u64(v));
+        if !prime {
+            return Err(format!(
+                "D1 has order {n}; index calculus here needs a prime order below 2^63 \
+                 (no Pohlig-Hellman step)"
+            ));
+        }
+        if !curve.is_identity(&curve.scalar_mul(&n, &e2)) {
+            return Err("D2 is not killed by the order of D1".into());
+        }
+        prep.planted = Some(Planted {
+            d1: e1,
+            d2: e2,
+            n,
+            k: None,
+        });
+        return Ok(prep);
+    }
+    if spec.d1.is_some() || spec.d2.is_some() {
+        return Err("usage: give both --d1 and --d2".into());
     }
     if let Some(h) = prep.order.clone() {
         // R random in Jac: h annihilates it when h is a multiple of #Jac.
@@ -704,11 +748,30 @@ fn random_class<C: IndexCalculusCurveExt>(curve: &C, genus: u32, rng: &mut StdRn
 /// Random elements for both engines.
 pub trait IndexCalculusCurveExt: LineModel {
     fn random_class(&self, genus: u32, rng: &mut StdRng) -> Self::Elem;
+    /// The class `[P − deg P·∞]` of the place with key `(π, r)`.
+    fn place_element(&self, key: &PlaceKey) -> Self::Elem;
+    /// A class given as Mumford coefficients `(u, v)` (hyperelliptic only).
+    fn parse_elem(&self, u: &[u64], v: &[u64]) -> Result<Self::Elem, String>;
 }
 
 impl IndexCalculusCurveExt for HyperellipticCurve {
     fn random_class(&self, genus: u32, rng: &mut StdRng) -> Divisor {
         self.random_element((genus as usize).min(3), rng)
+    }
+
+    fn place_element(&self, key: &PlaceKey) -> Divisor {
+        self.reduce(key.pi.clone(), key.r.clone())
+    }
+
+    fn parse_elem(&self, u: &[u64], v: &[u64]) -> Result<Divisor, String> {
+        let k = &self.field;
+        let red = |c: &[u64]| Poly::from_coeffs(c.iter().map(|&x| x % k.p()).collect(), k);
+        let d = Divisor {
+            u: red(u),
+            v: red(v),
+        };
+        self.validate(&d).map_err(|e| format!("usage: {e}"))?;
+        Ok(d)
     }
 }
 
@@ -716,6 +779,52 @@ impl IndexCalculusCurveExt for SuperellipticCurve {
     fn random_class(&self, _genus: u32, rng: &mut StdRng) -> Ideal {
         self.random_element(2, rng)
     }
+
+    fn place_element(&self, key: &PlaceKey) -> Ideal {
+        let k = &self.field;
+        if self.big_f.rem(&key.pi, k).is_zero() {
+            // Ramified: diag(π, 1, …, 1), as in `places_above`.
+            let m = self.m as usize;
+            let mut rows = vec![vec![Poly::zero(); m]; m];
+            for (i, row) in rows.iter_mut().enumerate() {
+                row[i] = if i == 0 { key.pi.clone() } else { Poly::one() };
+            }
+            self.canonical(&Ideal { rows })
+        } else {
+            self.canonical(&self.prime_from_root(&key.pi, &key.r))
+        }
+    }
+
+    fn parse_elem(&self, _u: &[u64], _v: &[u64]) -> Result<Ideal, String> {
+        Err("usage: --d1/--d2 take Mumford pairs and are for hyperelliptic curves only".into())
+    }
+}
+
+/// All prime factors of `h` (trial division and Brent rho).
+fn prime_factors(h: &BigUint) -> Vec<BigUint> {
+    let mut rest = h.clone();
+    let mut out = Vec::new();
+    while rest > BigUint::one() {
+        let Some((q, _)) = largest_prime_factor(&rest, 8_000_000) else {
+            break;
+        };
+        while (&rest % &q).is_zero() {
+            rest /= &q;
+        }
+        out.push(q);
+    }
+    out
+}
+
+/// The order of `e`, given a multiple `h` of it.
+fn element_order<C: JacobianGroup>(curve: &C, e: &C::Elem, h: &BigUint) -> BigUint {
+    let mut n = h.clone();
+    for q in prime_factors(h) {
+        while (&n % &q).is_zero() && curve.is_identity(&curve.scalar_mul(&(&n / &q), e)) {
+            n /= &q;
+        }
+    }
+    n
 }
 
 /// Prime factors of `h` that fit the solver, largest first.
@@ -772,7 +881,7 @@ fn plant_from_order<C: JacobianGroup>(
                 d1,
                 d2,
                 n: n.clone(),
-                k,
+                k: Some(k),
             });
         }
     }
@@ -987,7 +1096,7 @@ pub fn divisor_smooth_probability(
                 for j in 1..=d / k {
                     log[k * j] += gk as f64 * pf.powi(-((k * j) as i32)) / j as f64;
                 }
-                if gk == m as u64 {
+                if m >= 2 && gk == m as u64 {
                     for j in 1..=d / (m as usize * k) {
                         let n = m as usize * k * j;
                         log[n] -= pf.powi(-(n as i32)) / j as f64;
@@ -1132,6 +1241,12 @@ pub struct RunParams {
     pub fb_cap: usize,
     /// Factor-base cap when the order must come from the relation lattice.
     pub lattice_fb_cap: usize,
+    /// Large places allowed per relation (0 = off): places of degree `≤ B`
+    /// outside a reduced factor base, as extra columns.
+    pub large_primes: usize,
+    /// Refuse a relation-lattice instance whose prime subgroup has fewer
+    /// bits (0 accepts any); [`run_spec`] redraws the curve instead.
+    pub min_subgroup_bits: u32,
 }
 
 impl Default for RunParams {
@@ -1151,6 +1266,8 @@ impl Default for RunParams {
             rho: false,
             fb_cap: 12_000,
             lattice_fb_cap: 600,
+            large_primes: 0,
+            min_subgroup_bits: 0,
         }
     }
 }
@@ -1269,7 +1386,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
         cap,
         g.max(2) + 2,
     );
-    let bound = match params.bound {
+    let mut bound = match params.bound {
         Some(b) => b,
         None => chosen_bound(&plan).ok_or(format!(
             "no factor-base bound fits the cap of {cap} places at p = {p}, genus {g}; \
@@ -1277,6 +1394,29 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
         ))?,
     };
     let mut notes: Vec<String> = Vec::new();
+    let mut fb = build_factor_base(&prep.curve, bound, &mut rng).map_err(err)?;
+    if params.bound.is_none() {
+        // The plan assumes about one place per monic irreducible; a special
+        // curve (y^2 = x^(2g+1) + a over a small p, say) can have far fewer.
+        for _ in 0..3 {
+            if fb.len() >= 2 * (g + 2) {
+                break;
+            }
+            let Ok(bigger) = build_factor_base(&prep.curve, bound + 1, &mut rng) else {
+                break;
+            };
+            if bigger.len() > cap {
+                break;
+            }
+            notes.push(format!(
+                "raised B from {bound} to {}: only {} places of degree <= {bound}",
+                bound + 1,
+                fb.len()
+            ));
+            bound += 1;
+            fb = bigger;
+        }
+    }
     let mut report = json!({
         "schema_version": 1, "schema": "ic.hec.run/v1", "operation": "hec-run",
         "shape": shape_json(&prep), "seed": prep.seed, "run_seed": params.seed,
@@ -1286,7 +1426,6 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
     // Factor base.
     let t = Instant::now();
     let ops0 = prep.curve.group_ops();
-    let fb = build_factor_base(&prep.curve, bound, &mut rng).map_err(err)?;
     let fb_full = fb.len();
     let fb = ordered_factor_base(fb, params.fb_limit);
     let mut by_degree = vec![0usize; bound + 1];
@@ -1351,6 +1490,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
                         more,
                         &line_params,
                         &mut line_seen,
+                        None,
                         &mut rng,
                     )
                     .map_err(err)?;
@@ -1401,6 +1541,14 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
             },
             &mut rng,
         )?;
+        if planted.n.bits() < params.min_subgroup_bits as u64 {
+            return Err(format!(
+                "subgroup too small: N = {} has {} bits, below {}",
+                planted.n,
+                planted.n.bits(),
+                params.min_subgroup_bits
+            ));
+        }
         prep.order = Some(h.clone());
         prep.order_source = Some(
             "relation lattice: gcd of sampled minors, checked to annihilate every factor-base place \
@@ -1433,7 +1581,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
     report["instance"] = json!({
         "d1": prep.curve.elem_json(&planted.d1),
         "d2": prep.curve.elem_json(&planted.d2),
-        "planted_k": planted.k.to_string(),
+        "planted_k": planted.k.as_ref().map(|k| k.to_string()),
     });
     report["plan"] = json!({
         "relation_source": source.name(), "relation_source_requested": params.relations.name(),
@@ -1451,7 +1599,10 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
         let mut rounds = 0;
         let mut anchors_wanted = params.anchors.max(2);
         let mut target_now = target;
-        while rounds < 5 {
+        let mut lp_reg = LargePrimes::new(fb.len(), params.large_primes);
+        let lp_on = params.large_primes > 0;
+        let max_rounds = if lp_on { 12 } else { 5 };
+        while rounds < max_rounds {
             rounds += 1;
             if source == RelationSource::Lines && !line_totals.stalled {
                 {
@@ -1463,6 +1614,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
                             want - homogeneous.len(),
                             &line_params,
                             &mut line_seen,
+                            lp_on.then_some(&mut lp_reg),
                             &mut rng,
                         )
                         .map_err(err)?;
@@ -1488,12 +1640,13 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
                     .max(anchors_wanted.saturating_sub(anchor_rows.len())),
             };
             if walk_needed > 0 {
-                let (rels, stats) = collect_relations(
+                let (rels, stats) = collect_relations_lp(
                     &prep.curve,
                     &fb,
                     Some((&planted.d1, &planted.d2, &planted.n)),
                     walk_needed,
                     &ic_params,
+                    lp_on.then_some(&mut lp_reg),
                     &mut rng,
                 )
                 .map_err(err)?;
@@ -1503,7 +1656,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
             let mut all = homogeneous.clone();
             all.extend(anchor_rows.iter().cloned());
             let t_la = Instant::now();
-            let solved = solve_log_sparse(&all, fb.len(), n64);
+            let solved = solve_log_sparse(&all, lp_reg.columns(), n64);
             la_seconds += t_la.elapsed().as_secs_f64();
             solve_stats = Some(solved.stats.clone());
             if let Some(v) = solved.x {
@@ -1518,7 +1671,11 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
             if walk_totals.exhausted || (line_totals.exhausted && !line_totals.stalled) {
                 break;
             }
-            target_now += fb.len() / 8 + 16;
+            target_now += if lp_on {
+                fb.len() / 4 + 16
+            } else {
+                fb.len() / 8 + 16
+            };
             anchors_wanted *= 2;
         }
         let rel_seconds = t_rel.elapsed().as_secs_f64() - la_seconds;
@@ -1534,19 +1691,29 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
                 (0..want).map(|i| i * len / want).collect()
             }
         };
+        let column_elem = |i: usize| -> Option<C::Elem> {
+            if i < fb.len() {
+                Some(fb.places[i].elem.clone())
+            } else {
+                lp_reg
+                    .keys
+                    .get(i - fb.len())
+                    .map(|key| prep.curve.place_element(key))
+            }
+        };
         for i in pick(homogeneous.len(), params.replay) {
             replayed += 1;
-            if !relation_holds(&prep.curve, &fb, &homogeneous[i], None) {
+            if !relation_holds_with(&prep.curve, &homogeneous[i], None, column_elem) {
                 replay_failures += 1;
             }
         }
         for i in pick(anchor_rows.len(), params.replay.div_ceil(2)) {
             replayed += 1;
-            if !relation_holds(
+            if !relation_holds_with(
                 &prep.curve,
-                &fb,
                 &anchor_rows[i],
                 Some((&planted.d1, &planted.d2)),
+                column_elem,
             ) {
                 replay_failures += 1;
             }
@@ -1584,6 +1751,16 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
             "replayed_in_group": replayed, "replay_failures": replay_failures,
             "seconds": rel_seconds, "group_ops": rel_ops, "replay_group_ops": replay_ops,
         });
+        report["large_primes"] = if lp_on {
+            json!({
+                "max_per_relation": params.large_primes,
+                "columns": lp_reg.keys.len(),
+                "accepted_by_count": lp_reg.accepted_by_count,
+                "note": "large places are extra columns; singleton filtering drops unmatched partial relations and the elimination combines the rest",
+            })
+        } else {
+            Value::Null
+        };
         report["linear_algebra"] = json!({
             "solver": "structured Gaussian elimination mod N, dense core",
             "rounds": rounds, "seconds": la_seconds, "stats": solve_stats,
@@ -1591,7 +1768,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
         report["index_calculus"] = json!({
             "recovered": x.map(|v| v.to_string()),
             "verified": verified,
-            "matches_planted": x.map(|v| BigUint::from(v) == planted.k),
+            "matches_planted": x.zip(planted.k.as_ref()).map(|(v, k)| BigUint::from(v) == *k),
             "group_ops": fb_ops + rel_ops,
             "trials": line_totals.trials + walk_totals.trials,
         });
@@ -1649,6 +1826,44 @@ pub fn run_any(prep: AnyPrepared, params: &RunParams) -> Result<Value, String> {
     }
 }
 
+/// Prepare and run, drawing a random curve again (seed + 1, + 2, …) while
+/// its prime subgroup is missing or below `spec.n_bits.0` bits; the last
+/// draw accepts any subgroup. The report records the seed used and the
+/// number of draws.
+pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
+    const DRAWS: u64 = 6;
+    let mut last_err = String::new();
+    for draw in 0..DRAWS {
+        let mut s = spec.clone();
+        s.seed = spec.seed.wrapping_add(draw);
+        let prep = prepare(&s)?;
+        let random = match &prep {
+            AnyPrepared::Hec(p) => p.source == Source::Random,
+            AnyPrepared::Super(p) => p.source == Source::Random,
+        };
+        let mut pr = params.clone();
+        if random && draw + 1 < DRAWS {
+            pr.min_subgroup_bits = spec.n_bits.0;
+        }
+        match run_any(prep, &pr) {
+            Ok(mut v) => {
+                v["curve_draws"] = json!(draw + 1);
+                return Ok(v);
+            }
+            Err(e)
+                if random
+                    && draw + 1 < DRAWS
+                    && (e.starts_with("subgroup too small")
+                        || e.starts_with("no prime subgroup")) =>
+            {
+                last_err = e;
+            }
+            Err(e) => return Err(e),
+        }
+    }
+    Err(last_err)
+}
+
 /// Curve facts and the bound plan, without solving.
 pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams) -> Value {
     let g = prep.genus as usize;
@@ -1689,10 +1904,16 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         "order_bits": prep.order.as_ref().map(|h| h.bits()),
         "order_source": prep.order_source,
         "subgroup": prep.planted.as_ref().map(|pl| json!({"n": pl.n.to_string(), "n_bits": pl.n.bits()})),
-        "counting_work": counting_work(prep.p, prep.genus).to_string(),
+        "counting_work": counting_work(prep.p, prep.genus, prep.curve.rhs_degree()).to_string(),
+        "counting_cap": COUNTING_CAP.to_string(),
         "cartier_manin": profile,
         "line_relations": {"degree": ell, "residual_degree": r, "walk_degree": g,
             "note": if r < g { "lines leave fewer points to split than a reduced divisor has: use --relations lines (the auto choice)" } else { "lines leave as many points as the walk: no smoothness gain, but no group operation per trial" }},
+        "reduced_factor_base": (g <= 4).then(|| json!({
+            "fb_limit": (prep.p as f64).powf(1.0 - 1.0 / g as f64).round() as u64,
+            "large_primes": 2,
+            "note": "Gaudry–Thomé–Thériault–Diem double large primes: a base of about p^(1-1/g) degree-1 places, the other degree-1 places as large primes (run with --bound 1 --fb-limit N --large-primes 2)",
+        })),
         "plan_walk": plan_walk, "plan_lines": plan_lines,
         "bound_walk": chosen_bound(&plan_walk), "bound_lines": chosen_bound(&plan_lines),
         "pcc": "unverified",
@@ -1720,7 +1941,7 @@ pub fn instance_json<C: IndexCalculusCurveExt + ElemJson>(prep: &Prepared<C>) ->
         "instance": prep.planted.as_ref().map(|pl| json!({
             "n": pl.n.to_string(), "n_bits": pl.n.bits(),
             "d1": prep.curve.elem_json(&pl.d1), "d2": prep.curve.elem_json(&pl.d2),
-            "planted_k": pl.k.to_string(),
+            "planted_k": pl.k.as_ref().map(|k| k.to_string()),
         })),
         "note": if prep.planted.is_some() { Value::Null } else {
             json!("the group order is not known before relations are collected (it comes from the relation lattice): use `ic hec run`")

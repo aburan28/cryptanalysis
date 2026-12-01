@@ -157,3 +157,76 @@ fn a_small_sweep_and_usage_errors() {
     assert_eq!(code, Some(2), "{v:#}");
     assert_eq!(v["status"], "error");
 }
+
+#[test]
+fn reduced_factor_base_with_double_large_primes() {
+    let (code, v) = hec(&[
+        "run",
+        "--genus",
+        "3",
+        "--n-bits",
+        "24,40",
+        "--bound",
+        "1",
+        "--fb-limit",
+        "150",
+        "--large-primes",
+        "2",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert_eq!(v["factor_base"]["size"], 150);
+    assert!(v["large_primes"]["columns"].as_u64().unwrap() > 0);
+    // Relations with two large places were kept.
+    assert!(v["large_primes"]["accepted_by_count"][2].as_u64().unwrap() > 0);
+}
+
+#[test]
+fn a_supplied_target_is_solved_without_its_logarithm() {
+    let (code, inst) = hec(&["instance", "--p", "1009", "--f", "1,1,2,3,0,1"]);
+    assert_eq!(code, Some(0));
+    let mumford = |d: &Value| {
+        let c = |a: &Value| {
+            a.as_array()
+                .unwrap()
+                .iter()
+                .map(|x| x.to_string())
+                .collect::<Vec<_>>()
+                .join(",")
+        };
+        format!("{}:{}", c(&d["mumford"]["u"]), c(&d["mumford"]["v"]))
+    };
+    let d1 = mumford(&inst["instance"]["d1"]);
+    let d2 = mumford(&inst["instance"]["d2"]);
+    let (code, v) = hec(&[
+        "run",
+        "--p",
+        "1009",
+        "--f",
+        "1,1,2,3,0,1",
+        "--d1",
+        &d1,
+        "--d2",
+        &d2,
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["index_calculus"]["verified"], true);
+    assert!(v["instance"]["planted_k"].is_null());
+    assert_eq!(
+        v["index_calculus"]["recovered"],
+        inst["instance"]["planted_k"]
+    );
+    // A pair that is not a divisor of the curve is a usage error.
+    let (code, v) = hec(&[
+        "run",
+        "--p",
+        "1009",
+        "--f",
+        "1,1,2,3,0,1",
+        "--d1",
+        "1,1:5",
+        "--d2",
+        &d2,
+    ]);
+    assert_eq!(code, Some(2), "{v:#}");
+}

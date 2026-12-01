@@ -56,7 +56,7 @@ use num_traits::Zero;
 use rand::RngCore;
 
 use super::cantor::HyperellipticCurve;
-use super::ic::{FactorBase, IndexCalculusCurve, PlaceKey, Relation};
+use super::ic::{resolve_places, FactorBase, IndexCalculusCurve, LargePrimes, PlaceKey, Relation};
 use super::kummer::SuperellipticCurve;
 use super::poly::Poly;
 use super::HgError;
@@ -222,6 +222,7 @@ pub fn collect_line_relations<C: LineModel>(
     count: usize,
     params: &LineParams,
     seen: &mut HashSet<Vec<(usize, i64)>>,
+    mut lp: Option<&mut LargePrimes>,
     rng: &mut impl RngCore,
 ) -> Result<(Vec<Relation>, LineStats), HgError> {
     if fb.is_empty() {
@@ -323,25 +324,25 @@ pub fn collect_line_relations<C: LineModel>(
             continue;
         }
         stats.smooth += 1;
-        let mut coeffs: HashMap<usize, i64> = HashMap::new();
-        let mut inside = true;
-        for (pi, e) in norm.factor(k, rng) {
-            let r = if f.rem(&pi, k).is_zero() {
-                Poly::zero()
-            } else {
-                l.rem(&pi, k)
-            };
-            match fb.index.get(&PlaceKey { pi, r }) {
-                Some(&i) => *coeffs.entry(i).or_insert(0) += e as i64,
-                None => {
-                    inside = false;
-                    break;
-                }
-            }
-        }
-        if !inside {
+        let places: Vec<(PlaceKey, i64)> = norm
+            .factor(k, rng)
+            .into_iter()
+            .map(|(pi, e)| {
+                let r = if f.rem(&pi, k).is_zero() {
+                    Poly::zero()
+                } else {
+                    l.rem(&pi, k)
+                };
+                (PlaceKey { pi, r }, e as i64)
+            })
+            .collect();
+        let Some(resolved) = resolve_places(fb, lp.as_deref_mut(), places) else {
             stats.outside_factor_base += 1;
             continue;
+        };
+        let mut coeffs: HashMap<usize, i64> = HashMap::new();
+        for (i, c) in resolved {
+            *coeffs.entry(i).or_insert(0) += c;
         }
         let mut v: Vec<(usize, i64)> = coeffs.into_iter().collect();
         v.sort_unstable();
@@ -368,12 +369,25 @@ pub fn relation_holds<C: IndexCalculusCurve>(
     relation: &Relation,
     d1: Option<(&C::Elem, &C::Elem)>,
 ) -> bool {
+    relation_holds_with(curve, relation, d1, |i| {
+        fb.places.get(i).map(|place| place.elem.clone())
+    })
+}
+
+/// [`relation_holds`] with the class of each column given by `elem`
+/// (factor-base and large-prime columns alike).
+pub fn relation_holds_with<C: IndexCalculusCurve>(
+    curve: &C,
+    relation: &Relation,
+    d1: Option<(&C::Elem, &C::Elem)>,
+    mut elem: impl FnMut(usize) -> Option<C::Elem>,
+) -> bool {
     let mut lhs = curve.identity();
     for &(index, c) in &relation.coeffs {
-        let Some(place) = fb.places.get(index) else {
+        let Some(place) = elem(index) else {
             return false;
         };
-        let term = curve.scalar_mul(&BigUint::from(c.unsigned_abs()), &place.elem);
+        let term = curve.scalar_mul(&BigUint::from(c.unsigned_abs()), &place);
         lhs = curve.add(&lhs, &if c < 0 { curve.neg(&term) } else { term });
     }
     let rhs = match d1 {
@@ -415,9 +429,16 @@ mod tests {
         let hec = HyperellipticCurve::random(field, 3, &mut rng).unwrap();
         let fb = build_factor_base(&hec, 1, &mut rng).unwrap();
         let mut seen = HashSet::new();
-        let (rels, stats) =
-            collect_line_relations(&hec, &fb, 40, &LineParams::default(), &mut seen, &mut rng)
-                .unwrap();
+        let (rels, stats) = collect_line_relations(
+            &hec,
+            &fb,
+            40,
+            &LineParams::default(),
+            &mut seen,
+            None,
+            &mut rng,
+        )
+        .unwrap();
         assert_eq!(rels.len(), 40, "{stats:?}");
         assert_eq!(stats.residual_degree, 3);
         for r in &rels {
@@ -433,9 +454,16 @@ mod tests {
         assert_eq!(pic.genus, 3);
         let fb = build_factor_base(&pic, 1, &mut rng).unwrap();
         let mut seen = HashSet::new();
-        let (rels, stats) =
-            collect_line_relations(&pic, &fb, 30, &LineParams::default(), &mut seen, &mut rng)
-                .unwrap();
+        let (rels, stats) = collect_line_relations(
+            &pic,
+            &fb,
+            30,
+            &LineParams::default(),
+            &mut seen,
+            None,
+            &mut rng,
+        )
+        .unwrap();
         assert_eq!(rels.len(), 30, "{stats:?}");
         assert_eq!(stats.residual_degree, 2);
         // About half of the lines through two points split.
@@ -453,9 +481,16 @@ mod tests {
         assert_eq!(q4.genus, 3);
         let fb = build_factor_base(&q4, 1, &mut rng).unwrap();
         let mut seen = HashSet::new();
-        let (rels, _) =
-            collect_line_relations(&q4, &fb, 20, &LineParams::default(), &mut seen, &mut rng)
-                .unwrap();
+        let (rels, _) = collect_line_relations(
+            &q4,
+            &fb,
+            20,
+            &LineParams::default(),
+            &mut seen,
+            None,
+            &mut rng,
+        )
+        .unwrap();
         for r in &rels {
             assert!(relation_holds(&q4, &fb, r, None), "{r:?}");
         }
@@ -476,7 +511,7 @@ mod tests {
         };
         let mut seen = HashSet::new();
         let (rels, stats) =
-            collect_line_relations(&hec, &fb, 10, &params, &mut seen, &mut rng).unwrap();
+            collect_line_relations(&hec, &fb, 10, &params, &mut seen, None, &mut rng).unwrap();
         assert_eq!(rels.len(), 10, "{stats:?}");
         for r in &rels {
             assert!(relation_holds(&hec, &fb, r, None), "{r:?}");
