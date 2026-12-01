@@ -1,0 +1,609 @@
+//! `ic hec`: index calculus on hyperelliptic Jacobians (genus 2–32 and up to
+//! 64), plane quartics (Picard `y³ = f₄`, `y⁴ = f₃`) and the other one-point
+//! superelliptic models, on planted known-answer instances. The engine is
+//! [`crate::highgenus::pipeline`]; this module parses arguments, runs it and
+//! prints the result. Every logarithm is verified by a scalar
+//! multiplication; nothing here is a speed claim (`[pcc:unverified]`).
+
+use clap::{Args, Subcommand};
+use num_bigint::BigUint;
+use serde_json::{json, Value};
+use std::time::Instant;
+
+use crate::highgenus::pipeline::{
+    inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, RelationSource, RunParams,
+    Source, GENUS_RANGE,
+};
+
+#[derive(Args, Clone, Debug)]
+pub struct HecArgs {
+    #[command(subcommand)]
+    action: HecAction,
+}
+
+#[derive(Subcommand, Clone, Debug)]
+enum HecAction {
+    /// List the curve models, their genera, instance sources and relation sources.
+    Models,
+    /// Curve facts, the line-relation shape and the factor-base plan, without solving.
+    Inspect(HecRun),
+    /// Plant a known-answer instance D2 = k·D1 and print it (curve, N, D1, D2, k).
+    Instance(HecRun),
+    /// Index calculus on a planted instance, the logarithm verified (add --rho for the matched rho reference).
+    Run(HecRun),
+    /// Pollard rho alone on the same planted instance.
+    Rho(HecRun),
+    /// Run a genus × model matrix (for example --genera 2..32) and tabulate.
+    Sweep(SweepArgs),
+}
+
+#[derive(Args, Clone, Debug)]
+struct CurveArgs {
+    /// hyperelliptic | picard | quartic-y4 | superelliptic | trigonal | three-point.
+    #[arg(long, default_value = "hyperelliptic")]
+    model: String,
+    /// Genus (hyperelliptic, superelliptic, trigonal, three-point; plane quartics are genus 3).
+    #[arg(long)]
+    genus: Option<u32>,
+    /// Superelliptic exponent m of y^m = f(x).
+    #[arg(long)]
+    m: Option<u32>,
+    /// Superelliptic degree n = deg f.
+    #[arg(long = "deg-f")]
+    deg_f: Option<u32>,
+    /// jacobi (exact order, planted) | random (small p, exact or lattice order) | custom (--f).
+    #[arg(long)]
+    source: Option<String>,
+    /// Field for random and custom curves (odd prime below 2^32, not dividing m).
+    #[arg(long)]
+    p: Option<u64>,
+    /// Smallest p for the Jacobi-sum family.
+    #[arg(long)]
+    min_p: Option<u64>,
+    /// Coefficients of a monic squarefree f, constant term first (custom curves).
+    #[arg(long, value_delimiter = ',')]
+    f: Option<Vec<u64>>,
+    /// A multiple of the group order of a custom or random curve (decimal).
+    #[arg(long)]
+    order: Option<String>,
+    /// A target base D1 as Mumford coefficients u:v, each constant term first (hyperelliptic custom curves; needs a known order).
+    #[arg(long)]
+    d1: Option<String>,
+    /// The target D2 = k·D1, same format; the logarithm is then unknown to the run.
+    #[arg(long)]
+    d2: Option<String>,
+    /// Bit range lo,hi of the prime subgroup order N (Jacobi-sum family; lo also sizes a random p).
+    #[arg(long, value_delimiter = ',', default_value = "16,40")]
+    n_bits: Vec<u32>,
+    /// Curve and instance seed.
+    #[arg(long, default_value_t = 1)]
+    seed: u64,
+}
+
+#[derive(Args, Clone, Debug)]
+struct IcArgs {
+    /// Factor-base bound B (places of degree <= B); default: chosen from exact smoothness counts.
+    #[arg(long)]
+    bound: Option<usize>,
+    /// auto (lines when they leave fewer points than a reduced divisor, else walk) | walk | lines.
+    #[arg(long, default_value = "auto")]
+    relations: String,
+    /// Interpolation degree l of y - L(x) (default: the one with the smallest residual).
+    #[arg(long)]
+    line_degree: Option<usize>,
+    /// Keep only this many places, degree first (a reduced factor base); 0 keeps all.
+    #[arg(long, default_value_t = 0)]
+    fb_limit: usize,
+    /// Relations beyond the factor-base size.
+    #[arg(long, default_value_t = 24)]
+    extra: usize,
+    /// Walk relations that tie D1 and D2 to homogeneous line relations.
+    #[arg(long, default_value_t = 6)]
+    anchors: usize,
+    /// Trial budget per relation search.
+    #[arg(long, default_value_t = 20_000_000)]
+    max_trials: u64,
+    /// Branches of the relation walk.
+    #[arg(long, default_value_t = 32)]
+    branches: usize,
+    /// Relations replayed in the group as a check.
+    #[arg(long, default_value_t = 16)]
+    replay: usize,
+    /// Largest factor base the automatic bound may choose.
+    #[arg(long, default_value_t = 12_000)]
+    fb_cap: usize,
+    /// Largest factor base when the order must come from the relation lattice.
+    #[arg(long, default_value_t = 600)]
+    lattice_fb_cap: usize,
+    /// Large places allowed per relation (0 off, 1 single, 2 double large primes): places of degree <= B left out of a reduced factor base (--fb-limit) become extra columns.
+    #[arg(long, default_value_t = 0)]
+    large_primes: usize,
+    /// Also run Pollard rho on the same instance.
+    #[arg(long)]
+    rho: bool,
+    /// Seed of the relation search and of rho (default: the curve seed).
+    #[arg(long)]
+    run_seed: Option<u64>,
+}
+
+#[derive(Args, Clone, Debug)]
+struct HecRun {
+    #[command(flatten)]
+    curve: CurveArgs,
+    #[command(flatten)]
+    ic: IcArgs,
+}
+
+#[derive(Args, Clone, Debug)]
+struct SweepArgs {
+    /// Models to sweep (comma separated).
+    #[arg(long, value_delimiter = ',', default_value = "hyperelliptic")]
+    models: Vec<String>,
+    /// Genera: a range lo..hi or a list g1,g2,...
+    #[arg(long, default_value = "2..8")]
+    genera: String,
+    #[arg(long, value_delimiter = ',', default_value = "16,40")]
+    n_bits: Vec<u32>,
+    /// Instance source for every cell (default: per model and genus).
+    #[arg(long)]
+    source: Option<String>,
+    /// Field for random cells (default: per genus).
+    #[arg(long)]
+    p: Option<u64>,
+    #[arg(long, default_value_t = 1)]
+    seed: u64,
+    #[command(flatten)]
+    ic: IcArgs,
+}
+
+fn parse_genera(text: &str) -> Result<Vec<u32>, String> {
+    let t = text.trim();
+    let range = t
+        .split_once("..")
+        .or_else(|| t.split_once('-').filter(|_| !t.contains(',')));
+    if let Some((a, b)) = range {
+        let lo: u32 = a
+            .trim()
+            .parse()
+            .map_err(|_| format!("usage: bad genus range {text:?}"))?;
+        let hi: u32 = b
+            .trim()
+            .trim_start_matches('=')
+            .parse()
+            .map_err(|_| format!("usage: bad genus range {text:?}"))?;
+        if lo > hi {
+            return Err(format!("usage: empty genus range {text:?}"));
+        }
+        return Ok((lo..=hi).collect());
+    }
+    t.split(',')
+        .map(|s| {
+            s.trim()
+                .parse()
+                .map_err(|_| format!("usage: bad genus {s:?}"))
+        })
+        .collect()
+}
+
+/// `u0,u1,...:v0,v1,...` (ascending coefficients).
+fn mumford(text: &str) -> Result<(Vec<u64>, Vec<u64>), String> {
+    let (u, v) = text
+        .split_once(':')
+        .ok_or_else(|| format!("usage: a divisor is u0,u1,...:v0,v1,... (got {text:?})"))?;
+    let parse = |part: &str| -> Result<Vec<u64>, String> {
+        if part.trim().is_empty() {
+            return Ok(Vec::new());
+        }
+        part.split(',')
+            .map(|c| {
+                c.trim()
+                    .parse::<u64>()
+                    .map_err(|_| format!("usage: bad coefficient {c:?} in {text:?}"))
+            })
+            .collect()
+    };
+    Ok((parse(u)?, parse(v)?))
+}
+
+fn n_bits(v: &[u32]) -> Result<(u32, u32), String> {
+    match v {
+        [lo, hi] if lo <= hi && *hi <= 62 && *lo >= 2 => Ok((*lo, *hi)),
+        _ => Err("usage: --n-bits takes lo,hi with 2 <= lo <= hi <= 62".into()),
+    }
+}
+
+fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
+    let mut spec = CurveSpec::new(Model::parse(&c.model)?);
+    spec.genus = c.genus;
+    spec.m = c.m;
+    spec.n = c.deg_f;
+    spec.source = c.source.as_deref().map(Source::parse).transpose()?;
+    spec.p = c.p;
+    spec.min_p = c.min_p;
+    spec.f = c.f.clone();
+    spec.order = match &c.order {
+        Some(s) => Some(
+            s.parse::<BigUint>()
+                .map_err(|_| format!("usage: --order {s:?} is not a decimal integer"))?,
+        ),
+        None => None,
+    };
+    spec.d1 = c.d1.as_deref().map(mumford).transpose()?;
+    spec.d2 = c.d2.as_deref().map(mumford).transpose()?;
+    spec.n_bits = n_bits(&c.n_bits)?;
+    spec.seed = c.seed;
+    Ok(spec)
+}
+
+fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
+    Ok(RunParams {
+        bound: ic.bound,
+        relations: RelationSource::parse(&ic.relations)?,
+        line_degree: ic.line_degree,
+        fb_limit: ic.fb_limit,
+        extra: ic.extra,
+        anchors: ic.anchors,
+        max_trials: ic.max_trials,
+        branches: ic.branches,
+        seed: ic.run_seed.unwrap_or(seed),
+        replay: ic.replay,
+        index_calculus: true,
+        rho: ic.rho,
+        fb_cap: ic.fb_cap,
+        lattice_fb_cap: ic.lattice_fb_cap,
+        large_primes: ic.large_primes,
+        min_subgroup_bits: 0,
+    })
+}
+
+fn models() -> Value {
+    let rows: Vec<Value> = Model::ALL
+        .iter()
+        .map(|m| {
+            let genera = match m {
+                Model::Picard | Model::QuarticY4 => "3".to_string(),
+                Model::Superelliptic => format!(
+                    "3..={} where (m-1)(n-1) = 2g has a coprime solution with m >= 3",
+                    GENUS_RANGE.1
+                ),
+                Model::ThreePoint => format!("2..={}", GENUS_RANGE.1),
+                _ => format!("{}..={}", GENUS_RANGE.0, GENUS_RANGE.1),
+            };
+            json!({
+                "model": m.name(), "equation": m.equation(), "genera": genera,
+                "plane_quartic": m.plane_quartic(),
+                "sources": m.sources().iter().map(|s| s.name()).collect::<Vec<_>>(),
+            })
+        })
+        .collect();
+    json!({
+        "schema_version": 1, "operation": "hec-models", "status": "complete",
+        "models": rows,
+        "relation_sources": {
+            "walk": "Enge-Gaudry r-adding walk; a reduced divisor of degree g must split over the factor base",
+            "lines": "functions y - L(x) through factor-base places (Diem); the residual of degree max(m l, n) - l - 1 must split: g - 1 for plane quartics, g for hyperelliptic curves",
+            "auto": "lines when their residual is below g, else the walk",
+        },
+        "instance_sources": {
+            "jacobi": "Jacobi-sum families with exact #Jac (p = 1 mod 2(2g+1) for hyperelliptic curves)",
+            "random": "random curve over a small p; #Jac exact from the L-polynomial when counting is cheap, else a certified multiple of the exponent of <FB> from the relation lattice",
+            "custom": "--f (monic squarefree, constant first) over --p; order from --order or as for random",
+        },
+        "genus_range": [GENUS_RANGE.0, GENUS_RANGE.1],
+        "limits": "odd p < 2^32 not dividing m; prime subgroup order N < 2^63 for index calculus",
+    })
+}
+
+fn sweep(args: &SweepArgs) -> Result<Value, String> {
+    let genera = parse_genera(&args.genera)?;
+    let bits = n_bits(&args.n_bits)?;
+    let mut rows = Vec::new();
+    let (mut run, mut verified, mut skipped, mut failed) = (0usize, 0usize, 0usize, 0usize);
+    let t0 = Instant::now();
+    for name in &args.models {
+        let model = Model::parse(name)?;
+        for &g in &genera {
+            let mut spec = CurveSpec::new(model);
+            spec.genus = Some(g);
+            spec.n_bits = bits;
+            spec.seed = args.seed;
+            spec.p = args.p;
+            spec.source = args.source.as_deref().map(Source::parse).transpose()?;
+            let t = Instant::now();
+            let params = params_of(&args.ic, args.seed)?;
+            let outcome = run_spec(&spec, &params);
+            if let Err(e) = &outcome {
+                if e.starts_with("usage:") {
+                    skipped += 1;
+                    eprintln!("  {:<14} g={g:<3} skipped: {e}", model.name());
+                    rows.push(json!({"model": model.name(), "genus": g, "status": "skipped", "reason": e}));
+                    continue;
+                }
+            }
+            run += 1;
+            let row = match outcome {
+                Ok(v) => {
+                    let ok = v["status"] == "complete";
+                    if ok {
+                        verified += 1;
+                    } else {
+                        failed += 1;
+                    }
+                    let r = json!({
+                        "model": model.name(), "genus": g, "status": v["status"],
+                        "p": v["shape"]["p"], "source": v["shape"]["source"],
+                        "curve_draws": v["curve_draws"], "seed": v["seed"],
+                        "order_source": v["group"]["order_source"],
+                        "n_bits": v["group"]["n_bits"],
+                        "relation_source": v["plan"]["relation_source"],
+                        "bound": v["plan"]["bound"],
+                        "factor_base": v["factor_base"]["size"],
+                        "trials": v["index_calculus"]["trials"],
+                        "line_smooth_rate": v["relations"]["line_smooth_rate"],
+                        "walk_smooth_rate": v["relations"]["walk"]["smooth_rate"],
+                        "ic_group_ops": v["index_calculus"]["group_ops"],
+                        "ic_verified": v["index_calculus"]["verified"],
+                        "rho_walk_group_ops": v["rho"]["walk_group_ops"],
+                        "rho_verified": v["rho"]["verified"],
+                        "seconds": t.elapsed().as_secs_f64(),
+                    });
+                    eprintln!(
+                        "  {:<14} g={g:<3} p={:<6} N={:>2} bits  B={} |FB|={:<6} {:<5} trials={:<9} verified={} ({:.2}s)",
+                        model.name(),
+                        r["p"],
+                        r["n_bits"],
+                        r["bound"],
+                        r["factor_base"],
+                        r["relation_source"].as_str().unwrap_or("?"),
+                        r["trials"],
+                        r["ic_verified"],
+                        t.elapsed().as_secs_f64()
+                    );
+                    r
+                }
+                Err(e) => {
+                    failed += 1;
+                    eprintln!("  {:<14} g={g:<3} failed: {e}", model.name());
+                    json!({"model": model.name(), "genus": g, "status": "failed", "reason": e, "seconds": t.elapsed().as_secs_f64()})
+                }
+            };
+            rows.push(row);
+        }
+    }
+    let status = if failed == 0 && run > 0 {
+        "complete"
+    } else {
+        "failed"
+    };
+    Ok(json!({
+        "schema_version": 1, "schema": "ic.hec.sweep/v1", "operation": "hec-sweep",
+        "status": status, "cells_run": run, "cells_verified": verified,
+        "cells_skipped": skipped, "cells_failed": failed,
+        "all_verified": failed == 0 && run > 0,
+        "seconds": t0.elapsed().as_secs_f64(), "rows": rows, "pcc": "unverified",
+    }))
+}
+
+/// Execute `ic hec`.
+pub fn run(args: HecArgs) -> Result<Value, String> {
+    match &args.action {
+        HecAction::Models => Ok(models()),
+        HecAction::Inspect(r) => {
+            let prep = prepare(&spec_of(&r.curve)?)?;
+            Ok(inspect_any(&prep, &params_of(&r.ic, r.curve.seed)?))
+        }
+        HecAction::Instance(r) => Ok(instance_any(&prepare(&spec_of(&r.curve)?)?)),
+        HecAction::Run(r) => run_spec(&spec_of(&r.curve)?, &params_of(&r.ic, r.curve.seed)?),
+        HecAction::Rho(r) => {
+            let mut params = params_of(&r.ic, r.curve.seed)?;
+            params.index_calculus = false;
+            params.rho = true;
+            let mut v = run_spec(&spec_of(&r.curve)?, &params)?;
+            v["operation"] = json!("hec-rho");
+            Ok(v)
+        }
+        HecAction::Sweep(s) => sweep(s),
+    }
+}
+
+/// Human-readable summary of an `ic hec` report.
+pub fn display(report: &Value) {
+    let shape = &report["shape"];
+    let head = || {
+        println!(
+            "{} genus {} over F_{} ({}): {}",
+            shape["model"].as_str().unwrap_or("?"),
+            shape["genus"],
+            shape["p"],
+            shape["source"].as_str().unwrap_or("?"),
+            shape["curve"].as_str().unwrap_or("?")
+        );
+    };
+    match report["operation"].as_str() {
+        Some("hec-models") => {
+            for m in report["models"].as_array().into_iter().flatten() {
+                println!(
+                    "{:<14} genus {:<10} sources {:<22} {}",
+                    m["model"].as_str().unwrap_or("?"),
+                    m["genera"]
+                        .as_str()
+                        .unwrap_or("?")
+                        .split(' ')
+                        .next()
+                        .unwrap_or("?"),
+                    m["sources"]
+                        .as_array()
+                        .map(|a| a
+                            .iter()
+                            .filter_map(|s| s.as_str())
+                            .collect::<Vec<_>>()
+                            .join(","))
+                        .unwrap_or_default(),
+                    m["equation"].as_str().unwrap_or("")
+                );
+            }
+        }
+        Some("hec-inspect") => {
+            head();
+            let lr = &report["line_relations"];
+            println!(
+                "Lines y - L(x), deg L = {}: residual degree {} against {} for a reduced divisor",
+                lr["degree"], lr["residual_degree"], lr["walk_degree"]
+            );
+            println!(
+                "Order: {} ({})",
+                report["order"]
+                    .as_str()
+                    .unwrap_or("unknown before relations"),
+                report["order_source"].as_str().unwrap_or("-")
+            );
+            println!(
+                "Planned bound: walk B = {}, lines B = {}",
+                report["bound_walk"], report["bound_lines"]
+            );
+            for c in report["plan_lines"].as_array().into_iter().flatten() {
+                println!(
+                    "  B={:<2} places ~{:<10.0} walk P(smooth) {:.3e}  line P(smooth) {:.3e}  predicted trials {:.3e}{}",
+                    c["bound"].as_u64().unwrap_or(0),
+                    c["places_estimate"].as_f64().unwrap_or(0.0),
+                    c["walk_smooth_probability"].as_f64().unwrap_or(0.0),
+                    c["line_smooth_probability"].as_f64().unwrap_or(0.0),
+                    c["predicted_trials"].as_f64().unwrap_or(0.0),
+                    if c["admissible"] == true { "" } else { "  (over a cap)" }
+                );
+            }
+        }
+        Some("hec-instance") => {
+            head();
+            match report["instance"].as_object() {
+                Some(i) => println!(
+                    "N = {} ({} bits), planted k = {}; order {} ({})",
+                    i["n"].as_str().unwrap_or("?"),
+                    i["n_bits"],
+                    i["planted_k"].as_str().unwrap_or("?"),
+                    report["order"].as_str().unwrap_or("?"),
+                    report["order_source"].as_str().unwrap_or("?")
+                ),
+                None => println!("{}", report["note"].as_str().unwrap_or("no instance")),
+            }
+        }
+        Some("hec-run") | Some("hec-rho") => {
+            head();
+            let grp = &report["group"];
+            println!(
+                "Subgroup N = {} ({} bits); order {} [{}]",
+                grp["n"].as_str().unwrap_or("?"),
+                grp["n_bits"],
+                grp["order"].as_str().unwrap_or("?"),
+                grp["order_source"].as_str().unwrap_or("?")
+            );
+            let ic = &report["index_calculus"];
+            if !ic.is_null() {
+                let plan = &report["plan"];
+                let fb = &report["factor_base"];
+                let rel = &report["relations"];
+                println!(
+                    "Factor base: B = {} ({}), {} places; relations: {} ({} vertical, {} homogeneous, {} anchored)",
+                    plan["bound"],
+                    plan["bound_source"].as_str().unwrap_or("?"),
+                    fb["size"],
+                    plan["relation_source"].as_str().unwrap_or("?"),
+                    rel["vertical"],
+                    rel["homogeneous"],
+                    rel["anchored"]
+                );
+                if !rel["lines"].is_null() {
+                    println!(
+                        "Lines (deg L = {}, residual {}): {} trials, smooth rate {:.4} (predicted {:.4})",
+                        plan["line_degree"],
+                        plan["line_residual_degree"],
+                        rel["lines"]["trials"],
+                        rel["line_smooth_rate"].as_f64().unwrap_or(0.0),
+                        rel["line_smooth_rate_predicted_from_places"]
+                            .as_f64()
+                            .unwrap_or(f64::NAN)
+                    );
+                }
+                println!(
+                    "Walk: {} trials, smooth rate {:.4} (predicted {:.4}), {} group operations",
+                    rel["walk"]["trials"],
+                    rel["walk"]["smooth_rate"].as_f64().unwrap_or(0.0),
+                    rel["walk_smooth_rate_predicted_from_places"]
+                        .as_f64()
+                        .unwrap_or(f64::NAN),
+                    rel["walk"]["walk_group_ops"]
+                );
+                let la = &report["linear_algebra"]["stats"];
+                println!(
+                    "Linear algebra: {} rows x {} columns, {} eliminated sparsely, dense core {}x{}, {:.3}s",
+                    la["rows_in"],
+                    la["columns_in"],
+                    la["eliminated_columns"],
+                    la["dense_rows"],
+                    la["dense_columns"],
+                    report["linear_algebra"]["seconds"].as_f64().unwrap_or(0.0)
+                );
+                println!(
+                    "Index calculus: k = {}, verified {}, matches planted {}; {} group operations, {} trials; {} relations replayed, {} failed",
+                    ic["recovered"].as_str().unwrap_or("none"),
+                    ic["verified"],
+                    ic["matches_planted"],
+                    ic["group_ops"],
+                    ic["trials"],
+                    rel["replayed_in_group"],
+                    rel["replay_failures"]
+                );
+            }
+            let rho = &report["rho"];
+            if !rho.is_null() {
+                if rho["error"].is_string() {
+                    println!("Rho: {}", rho["error"].as_str().unwrap_or("?"));
+                } else {
+                    println!(
+                        "Rho: k = {}, verified {}; {} walk + {} setup group operations (S = {:.2}), {:.3}s",
+                        rho["recovered"].as_str().unwrap_or("?"),
+                        rho["verified"],
+                        rho["walk_group_ops"],
+                        rho["setup_group_ops"],
+                        rho["s_walk"].as_f64().unwrap_or(0.0),
+                        rho["seconds"].as_f64().unwrap_or(0.0)
+                    );
+                }
+            }
+            for note in report["notes"].as_array().into_iter().flatten() {
+                println!("Note: {}", note.as_str().unwrap_or(""));
+            }
+            println!(
+                "Status: {} in {:.3}s [pcc:unverified]",
+                report["status"].as_str().unwrap_or("?"),
+                report["seconds_total"].as_f64().unwrap_or(0.0)
+            );
+        }
+        Some("hec-sweep") => {
+            println!(
+                "Sweep: {} cell(s) run, {} verified, {} skipped, {} failed in {:.1}s; all verified: {}",
+                report["cells_run"],
+                report["cells_verified"],
+                report["cells_skipped"],
+                report["cells_failed"],
+                report["seconds"].as_f64().unwrap_or(0.0),
+                report["all_verified"]
+            );
+        }
+        _ => println!("{}", serde_json::to_string_pretty(report).unwrap()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn genus_lists_and_ranges_parse() {
+        assert_eq!(parse_genera("2..5").unwrap(), vec![2, 3, 4, 5]);
+        assert_eq!(parse_genera("2..=4").unwrap(), vec![2, 3, 4]);
+        assert_eq!(parse_genera("2-4").unwrap(), vec![2, 3, 4]);
+        assert_eq!(parse_genera("2,8,32").unwrap(), vec![2, 8, 32]);
+        assert!(parse_genera("5..2").is_err());
+    }
+}

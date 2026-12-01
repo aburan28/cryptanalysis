@@ -302,6 +302,85 @@ pub struct Relation {
     pub beta: BigUint,
 }
 
+/// Places outside the factor base admitted as large primes. Each gets an
+/// extra column `base + i` of the linear system the first time it occurs in
+/// an accepted relation; the sparse solve removes the ones that stay
+/// singletons and eliminates the rest, which covers the single and double
+/// large-prime variations without a cycle search.
+#[derive(Clone, Debug, Default)]
+pub struct LargePrimes {
+    /// Largest number of distinct large places in one relation.
+    pub max_per_relation: usize,
+    /// First extra column (the factor-base size).
+    pub base: usize,
+    pub keys: Vec<PlaceKey>,
+    pub index: HashMap<PlaceKey, usize>,
+    /// Accepted relations by their number of distinct large places.
+    pub accepted_by_count: Vec<u64>,
+}
+
+impl LargePrimes {
+    pub fn new(base: usize, max_per_relation: usize) -> Self {
+        Self {
+            max_per_relation,
+            base,
+            accepted_by_count: vec![0; max_per_relation + 1],
+            ..Default::default()
+        }
+    }
+
+    /// Number of columns: factor base plus large primes seen so far.
+    pub fn columns(&self) -> usize {
+        self.base + self.keys.len()
+    }
+
+    fn column(&mut self, key: &PlaceKey) -> usize {
+        if let Some(&c) = self.index.get(key) {
+            return c;
+        }
+        let c = self.base + self.keys.len();
+        self.keys.push(key.clone());
+        self.index.insert(key.clone(), c);
+        c
+    }
+}
+
+/// Map decomposed places to columns: factor-base places to theirs, other
+/// places to large-prime columns when `lp` admits them (at most
+/// `max_per_relation` distinct ones). `None` rejects the relation.
+pub fn resolve_places<E>(
+    fb: &FactorBase<E>,
+    lp: Option<&mut LargePrimes>,
+    places: Vec<(PlaceKey, i64)>,
+) -> Option<Vec<(usize, i64)>> {
+    let mut out = Vec::with_capacity(places.len());
+    let mut large: Vec<(PlaceKey, i64)> = Vec::new();
+    for (key, c) in places {
+        match fb.index.get(&key) {
+            Some(&i) => out.push((i, c)),
+            None => large.push((key, c)),
+        }
+    }
+    if large.is_empty() {
+        if let Some(lp) = lp {
+            lp.accepted_by_count[0] += 1;
+        }
+        return Some(out);
+    }
+    let lp = lp?;
+    let mut distinct: Vec<&PlaceKey> = large.iter().map(|(k, _)| k).collect();
+    distinct.sort_by(|a, b| (&a.pi.c, &a.r.c).cmp(&(&b.pi.c, &b.r.c)));
+    distinct.dedup();
+    if distinct.len() > lp.max_per_relation {
+        return None;
+    }
+    lp.accepted_by_count[distinct.len()] += 1;
+    for (key, c) in large {
+        out.push((lp.column(&key), c));
+    }
+    Some(out)
+}
+
 /// Statistics of a relation search.
 #[derive(Clone, Debug, Default)]
 pub struct SearchStats {
@@ -344,6 +423,20 @@ pub fn collect_relations<C: IndexCalculusCurve>(
     dlp: Option<(&C::Elem, &C::Elem, &BigUint)>,
     count: usize,
     params: &IcParams,
+    rng: &mut impl RngCore,
+) -> Result<(Vec<Relation>, SearchStats), HgError> {
+    collect_relations_lp(curve, fb, dlp, count, params, None, rng)
+}
+
+/// [`collect_relations`] that also keeps relations with places outside the
+/// factor base, as columns of `lp` (the large-prime variation).
+pub fn collect_relations_lp<C: IndexCalculusCurve>(
+    curve: &C,
+    fb: &FactorBase<C::Elem>,
+    dlp: Option<(&C::Elem, &C::Elem, &BigUint)>,
+    count: usize,
+    params: &IcParams,
+    mut lp: Option<&mut LargePrimes>,
     rng: &mut impl RngCore,
 ) -> Result<(Vec<Relation>, SearchStats), HgError> {
     if fb.is_empty() {
@@ -392,6 +485,12 @@ pub fn collect_relations<C: IndexCalculusCurve>(
 
     let mut relations: Vec<Relation> = Vec::with_capacity(count);
     let mut seen: HashSet<Vec<(usize, i64)>> = HashSet::new();
+    // An r-adding walk on a group of order about p^g closes a rho cycle
+    // after about sqrt(p^g) steps; a cycle longer than CYCLE_WINDOW is not
+    // seen by the window, so a walk is also restarted after a share of
+    // that length (it used to loop for ever on small Jacobians).
+    let max_walk_len = ((curve.field().p() as f64).powf(curve.genus() as f64 / 2.0) / 16.0)
+        .clamp(256.0, 1.0e6) as u64;
 
     'walks: loop {
         stats.walks += 1;
@@ -417,11 +516,16 @@ pub fn collect_relations<C: IndexCalculusCurve>(
             None => (BigUint::zero(), BigUint::zero()),
         };
         let mut hits_this_walk = 0u64;
+        let mut steps_this_walk = 0u64;
         let mut recent: std::collections::VecDeque<u64> =
             std::collections::VecDeque::with_capacity(CYCLE_WINDOW);
         loop {
             if relations.len() >= count {
                 break 'walks;
+            }
+            steps_this_walk += 1;
+            if steps_this_walk > max_walk_len {
+                continue 'walks;
             }
             if stats.trials >= params.max_trials {
                 stats.exhausted = true;
@@ -451,15 +555,13 @@ pub fn collect_relations<C: IndexCalculusCurve>(
                 stats.smooth += 1;
                 // Relation: Σ (c_P − e_P) P = α D₁ + β D₂.
                 let mut coeffs: HashMap<usize, i64> = expo.iter().map(|(&i, &e)| (i, -e)).collect();
-                let mut ok = true;
-                for (key, c) in dec {
-                    match fb.index.get(&key) {
-                        Some(&i) => *coeffs.entry(i).or_insert(0) += c as i64,
-                        None => {
-                            ok = false; // place of allowed degree not in the base (should not happen)
-                            break;
-                        }
-                    }
+                // A place of allowed degree outside the base: a large prime
+                // when `lp` admits it, otherwise the relation is dropped.
+                let places = dec.into_iter().map(|(k, c)| (k, c as i64)).collect();
+                let resolved = resolve_places(fb, lp.as_deref_mut(), places);
+                let ok = resolved.is_some();
+                for (i, c) in resolved.unwrap_or_default() {
+                    *coeffs.entry(i).or_insert(0) += c;
                 }
                 if ok {
                     let mut v: Vec<(usize, i64)> =
@@ -501,7 +603,7 @@ pub fn collect_relations<C: IndexCalculusCurve>(
 // ── Order from the relation lattice ─────────────────────────────────────
 
 /// Primes just below `2^61` for Chinese remaindering.
-fn crt_primes(count: usize) -> Vec<u64> {
+pub(crate) fn crt_primes(count: usize) -> Vec<u64> {
     let mut out = Vec::with_capacity(count);
     let mut c = (1u64 << 61) - 1;
     while out.len() < count {
@@ -535,7 +637,7 @@ fn inv64(a: u64, m: u64) -> u64 {
 }
 
 /// Determinant of a square integer matrix modulo a prime `m`.
-fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
+pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
     let n = rows.len();
     let mut a: Vec<Vec<u64>> = rows
         .iter()

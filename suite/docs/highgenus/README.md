@@ -24,7 +24,16 @@ claim.
 | `rho.rs` | distinguished-point `r`-adding rho with the negation map on any `JacobianGroup` |
 | `ic.rs` | `IndexCalculusCurve` trait (places, decomposition), factor base, relation walk, candidate lattice index (exact CRT determinants of sampled minors; not a certified Jacobian order), dense solve mod `N`, verified logarithm |
 | `instances.rs` | planted `D₂ = k D₁` on both engines |
+| `lines.rs` | line / interpolation relations `y − L(x)` (Diem's plane-curve relations; residual `g − 1` on plane quartics), vertical relations, relation replay |
+| `sparse.rs` | structured Gaussian elimination mod `N < 2^63` with a dense core |
+| `zeta.rs` | exact `#Jac = L(1)` from point counts over `F_{p^d}`, `d ≤ g` |
+| `pipeline.rs` | the `ic hec` engine: instance sources, factor-base plan from exact smooth-divisor counts, relations (lines, walk, large primes as columns), solve, replay, verification, rho |
 | `mod.rs` | `JacobianGroup` trait, `HgError` |
+
+Command line: `ca-ic hec` (also `crax ic hec`), documented in
+[`IC_HEC_CLI.md`](IC_HEC_CLI.md): hyperelliptic curves of genus 2–32 (to
+64), plane quartics (Picard `y³ = f₄`, `y⁴ = f₃`) and the other one-point
+superelliptic models, on planted known-answer instances.
 
 Example: `suite/examples/highgenus_panel.rs`
 

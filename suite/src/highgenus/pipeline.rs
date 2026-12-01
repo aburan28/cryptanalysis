@@ -1,0 +1,2192 @@
+//! End-to-end index calculus on higher-genus Jacobians, for the `ic hec`
+//! command line: hyperelliptic curves of every genus (2–32 is the supported
+//! CLI range), plane quartics (Picard `y³ = F₄`, `y⁴ = F₃`, genus 3) and the
+//! other one-point superelliptic models of the [`super::kummer`] engine.
+//!
+//! One run is: a curve and a planted instance `D₂ = k·D₁` in a subgroup of
+//! prime order `N < 2^63` → a factor base of places of degree `≤ B`
+//! (chosen from exact smooth-polynomial counts unless given) → relations
+//! (free vertical relations, then line relations [`super::lines`] with a few
+//! walk relations to tie in `D₁, D₂`, or the Enge–Gaudry walk alone) →
+//! the sparse solve [`super::sparse`] → `x` checked by `x·D₁ = D₂`.
+//! Optionally Pollard rho runs on the same instance.
+//!
+//! Instance sources:
+//!
+//! - `jacobi`: the Jacobi-sum families of [`super::instances`], exact
+//!   `#Jac` (needs `p ≡ 1 mod 2(2g+1)` for hyperelliptic curves, so `p`
+//!   grows with the genus);
+//! - `random`: a random curve over a chosen small `p`; `#Jac` exact from
+//!   the L-polynomial ([`super::zeta`]) when counting is cheap, otherwise
+//!   a multiple of `#⟨FB⟩` from the relation lattice (the index of sampled
+//!   maximal minors, as in [`super::ic::lattice_index`]), and `D₁` is then
+//!   drawn inside `⟨FB⟩`;
+//! - `custom`: `y^m = F(x)` with the coefficients given, the order given or
+//!   computed as for `random`.
+//!
+//! The planted `k` is never used by the solver; the reported logarithm is
+//! verified by a scalar multiplication. Costs are group operations from the
+//! engines' counters, trials, and wall times. No speed claim:
+//! `[pcc:unverified]`.
+
+use std::collections::HashSet;
+use std::time::Instant;
+
+use num_bigint::BigUint;
+use num_traits::{One, ToPrimitive, Zero};
+use rand::rngs::StdRng;
+use rand::{RngCore, SeedableRng};
+use serde_json::{json, Value};
+
+use super::cantor::{Divisor, HyperellipticCurve};
+use super::fp::{is_prime_u64, Fp};
+use super::ic::{
+    build_factor_base, collect_relations, collect_relations_lp, largest_prime_factor, FactorBase,
+    IcParams, LargePrimes, PlaceKey, Relation,
+};
+use super::instances::{
+    hyperelliptic_instance, superelliptic_power_instance, three_point_instance,
+};
+use super::kummer::{Ideal, SuperellipticCurve};
+use super::lines::{
+    best_line_degree, collect_line_relations, relation_holds_with, residual_degree,
+    vertical_relations, LineModel, LineParams, LineStats,
+};
+use super::poly::Poly;
+use super::rho::{pollard_rho, random_below, RhoParams};
+use super::sparse::{solve_log_sparse, SparseStats};
+use super::zeta::{counting_work, l_polynomial};
+use super::{HgError, JacobianGroup};
+
+/// The curve models the CLI runs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Model {
+    Hyperelliptic,
+    Picard,
+    QuarticY4,
+    Superelliptic,
+    Trigonal,
+    ThreePoint,
+}
+
+impl Model {
+    pub const ALL: [Model; 6] = [
+        Model::Hyperelliptic,
+        Model::Picard,
+        Model::QuarticY4,
+        Model::Superelliptic,
+        Model::Trigonal,
+        Model::ThreePoint,
+    ];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Model::Hyperelliptic => "hyperelliptic",
+            Model::Picard => "picard",
+            Model::QuarticY4 => "quartic-y4",
+            Model::Superelliptic => "superelliptic",
+            Model::Trigonal => "trigonal",
+            Model::ThreePoint => "three-point",
+        }
+    }
+
+    pub fn parse(s: &str) -> Result<Self, String> {
+        match s.to_ascii_lowercase().as_str() {
+            "hyperelliptic" | "hec" | "hyper" => Ok(Model::Hyperelliptic),
+            "picard" => Ok(Model::Picard),
+            "quartic-y4" | "y4" => Ok(Model::QuarticY4),
+            "superelliptic" | "super" => Ok(Model::Superelliptic),
+            "trigonal" => Ok(Model::Trigonal),
+            "three-point" | "threepoint" => Ok(Model::ThreePoint),
+            other => Err(format!(
+                "usage: unknown model {other:?}; one of {}",
+                Model::ALL.map(Model::name).join(", ")
+            )),
+        }
+    }
+
+    pub fn equation(self) -> &'static str {
+        match self {
+            Model::Hyperelliptic => "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+            Model::Picard => "y^3 = f(x), deg f = 4: smooth plane quartic, genus 3",
+            Model::QuarticY4 => "y^4 = f(x), deg f = 3: smooth plane quartic, genus 3",
+            Model::Superelliptic => "y^m = f(x), deg f = n, gcd(m, n) = 1, g = (m-1)(n-1)/2",
+            Model::Trigonal => "y^3 = f1(x) f2(x)^2, any genus (non-hyperelliptic for g >= 5)",
+            Model::ThreePoint => "y^(2g+1) = x (1-x)^b (Jacobi-sum family)",
+        }
+    }
+
+    /// Whether the model is a smooth plane quartic.
+    pub fn plane_quartic(self) -> bool {
+        matches!(self, Model::Picard | Model::QuarticY4)
+    }
+
+    pub fn sources(self) -> &'static [Source] {
+        match self {
+            Model::Trigonal => &[Source::Random],
+            Model::ThreePoint => &[Source::Jacobi],
+            _ => &[Source::Jacobi, Source::Random, Source::Custom],
+        }
+    }
+}
+
+/// Where the curve and its group order come from.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Source {
+    Jacobi,
+    Random,
+    Custom,
+}
+
+impl Source {
+    pub fn name(self) -> &'static str {
+        match self {
+            Source::Jacobi => "jacobi",
+            Source::Random => "random",
+            Source::Custom => "custom",
+        }
+    }
+
+    pub fn parse(s: &str) -> Result<Self, String> {
+        match s.to_ascii_lowercase().as_str() {
+            "jacobi" => Ok(Source::Jacobi),
+            "random" => Ok(Source::Random),
+            "custom" => Ok(Source::Custom),
+            other => Err(format!(
+                "usage: unknown source {other:?}; one of jacobi, random, custom"
+            )),
+        }
+    }
+}
+
+/// Which relations feed the linear algebra.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RelationSource {
+    /// Lines when they beat the walk's smoothness degree, else the walk.
+    Auto,
+    Walk,
+    Lines,
+}
+
+impl RelationSource {
+    pub fn name(self) -> &'static str {
+        match self {
+            RelationSource::Auto => "auto",
+            RelationSource::Walk => "walk",
+            RelationSource::Lines => "lines",
+        }
+    }
+
+    pub fn parse(s: &str) -> Result<Self, String> {
+        match s.to_ascii_lowercase().as_str() {
+            "auto" => Ok(RelationSource::Auto),
+            "walk" => Ok(RelationSource::Walk),
+            "lines" | "line" => Ok(RelationSource::Lines),
+            other => Err(format!(
+                "usage: unknown relation source {other:?}; one of auto, walk, lines"
+            )),
+        }
+    }
+}
+
+/// What curve to build.
+#[derive(Clone, Debug)]
+pub struct CurveSpec {
+    pub model: Model,
+    pub genus: Option<u32>,
+    /// Superelliptic exponents (`y^m = f`, `deg f = n`).
+    pub m: Option<u32>,
+    pub n: Option<u32>,
+    pub source: Option<Source>,
+    /// Field for `random` / `custom`.
+    pub p: Option<u64>,
+    /// Lower bound on `p` for `jacobi`.
+    pub min_p: Option<u64>,
+    /// Ascending coefficients of `f` (`custom`).
+    pub f: Option<Vec<u64>>,
+    /// A multiple of the group order (`custom` / `random`).
+    pub order: Option<BigUint>,
+    /// A caller-supplied target `D₂ = k·D₁` (hyperelliptic, Mumford `(u, v)`
+    /// as ascending coefficients); the logarithm is unknown to the run.
+    pub d1: Option<(Vec<u64>, Vec<u64>)>,
+    pub d2: Option<(Vec<u64>, Vec<u64>)>,
+    /// Bit range of the prime subgroup order `N`.
+    pub n_bits: (u32, u32),
+    pub seed: u64,
+}
+
+impl CurveSpec {
+    pub fn new(model: Model) -> Self {
+        Self {
+            model,
+            genus: None,
+            m: None,
+            n: None,
+            source: None,
+            p: None,
+            min_p: None,
+            f: None,
+            order: None,
+            d1: None,
+            d2: None,
+            n_bits: (16, 40),
+            seed: 1,
+        }
+    }
+}
+
+/// A planted instance `D₂ = k·D₁`, `D₁` of prime order `n`.
+#[derive(Clone, Debug)]
+pub struct Planted<E> {
+    pub d1: E,
+    pub d2: E,
+    pub n: BigUint,
+    /// The planted logarithm (`None` for a target supplied by the caller).
+    pub k: Option<BigUint>,
+}
+
+/// A curve ready for a run.
+#[derive(Clone, Debug)]
+pub struct Prepared<C: JacobianGroup> {
+    pub curve: C,
+    pub model: Model,
+    pub source: Source,
+    pub genus: u32,
+    pub p: u64,
+    pub m: u32,
+    pub description: String,
+    /// `#Jac(F_p)` or a multiple of a subgroup order, with how it was found.
+    pub order: Option<BigUint>,
+    pub order_source: Option<&'static str>,
+    pub planted: Option<Planted<C::Elem>>,
+    pub seed: u64,
+    pub n_bits: (u32, u32),
+}
+
+/// Either engine.
+pub enum AnyPrepared {
+    Hec(Prepared<HyperellipticCurve>),
+    Super(Prepared<SuperellipticCurve>),
+}
+
+/// JSON for group elements.
+pub trait ElemJson: JacobianGroup {
+    fn elem_json(&self, e: &Self::Elem) -> Value;
+}
+
+impl ElemJson for HyperellipticCurve {
+    fn elem_json(&self, e: &Divisor) -> Value {
+        json!({"mumford": {"u": e.u.c, "v": e.v.c}})
+    }
+}
+
+impl ElemJson for SuperellipticCurve {
+    fn elem_json(&self, e: &Ideal) -> Value {
+        let rows: Vec<Vec<Vec<u64>>> = e
+            .rows
+            .iter()
+            .map(|r| r.iter().map(|p| p.c.clone()).collect())
+            .collect();
+        json!({"ideal_hnf": rows})
+    }
+}
+
+/// Smallest `m ≥ 3` and `n` with `(m−1)(n−1) = 2g`, `gcd(m, n) = 1`.
+pub fn superelliptic_shape_for_genus(g: u32) -> Option<(u32, u32)> {
+    (3..=(2 * g + 1)).find_map(|m| {
+        if !(2 * g).is_multiple_of(m - 1) {
+            return None;
+        }
+        let n = 2 * g / (m - 1) + 1;
+        (n >= 2 && gcd(m as u64, n as u64) == 1).then_some((m, n))
+    })
+}
+
+fn gcd(mut a: u64, mut b: u64) -> u64 {
+    while b != 0 {
+        let t = a % b;
+        a = b;
+        b = t;
+    }
+    a
+}
+
+/// Supported genera of the command line.
+pub const GENUS_RANGE: (u32, u32) = (1, 64);
+
+/// `(m, n, g)` of the model; `n` is `0` when it is only known after the
+/// curve is drawn (trigonal).
+fn resolve_shape(spec: &CurveSpec) -> Result<(u32, u32, u32), String> {
+    let check = |g: u32| -> Result<u32, String> {
+        if !(GENUS_RANGE.0..=GENUS_RANGE.1).contains(&g) {
+            return Err(format!(
+                "usage: genus {g} is outside {}..={}",
+                GENUS_RANGE.0, GENUS_RANGE.1
+            ));
+        }
+        Ok(g)
+    };
+    let fdeg = spec.f.as_ref().map(|c| c.len().saturating_sub(1) as u32);
+    match spec.model {
+        Model::Hyperelliptic => {
+            let g = match (spec.genus, fdeg) {
+                (_, Some(d)) => {
+                    if d < 3 || d.is_multiple_of(2) {
+                        return Err("usage: a hyperelliptic f needs odd degree 2g+1 >= 3".into());
+                    }
+                    let g = (d - 1) / 2;
+                    if spec.genus.is_some_and(|x| x != g) {
+                        return Err(format!("usage: deg f = {d} gives genus {g}"));
+                    }
+                    g
+                }
+                (Some(g), None) => g,
+                (None, None) => return Err("usage: hyperelliptic needs --genus".into()),
+            };
+            Ok((2, 2 * check(g)? + 1, g))
+        }
+        Model::Picard | Model::QuarticY4 => {
+            let (m, n) = if spec.model == Model::Picard {
+                (3, 4)
+            } else {
+                (4, 3)
+            };
+            if spec.genus.is_some_and(|g| g != 3) {
+                return Err(format!(
+                    "usage: {} curves are plane quartics of genus 3",
+                    spec.model.name()
+                ));
+            }
+            if fdeg.is_some_and(|d| d != n) {
+                return Err(format!("usage: {} needs deg f = {n}", spec.model.name()));
+            }
+            Ok((m, n, 3))
+        }
+        Model::Superelliptic => {
+            let (m, n) =
+                match (spec.m, spec.n.or(fdeg), spec.genus) {
+                    (Some(m), Some(n), _) => (m, n),
+                    (None, None, Some(g)) => superelliptic_shape_for_genus(g).ok_or(format!(
+                        "usage: no superelliptic y^m = x^n shape with m >= 3 has genus {g} \
+                     (genus 2 curves are all hyperelliptic)"
+                    ))?,
+                    (Some(m), None, Some(g)) => {
+                        if m < 2 || !(2 * g).is_multiple_of(m - 1) {
+                            return Err(format!("usage: no n gives genus {g} with m = {m}"));
+                        }
+                        (m, 2 * g / (m - 1) + 1)
+                    }
+                    _ => return Err(
+                        "usage: superelliptic needs --m and --n, or --genus (and optionally --m)"
+                            .into(),
+                    ),
+                };
+            if m < 2 || n < 2 || gcd(m as u64, n as u64) != 1 {
+                return Err(format!(
+                    "usage: need m, n >= 2 with gcd(m, n) = 1 (m={m}, n={n})"
+                ));
+            }
+            let g = (m - 1) * (n - 1) / 2;
+            if spec.genus.is_some_and(|x| x != g) {
+                return Err(format!("usage: y^{m} = f, deg f = {n} has genus {g}"));
+            }
+            Ok((m, n, check(g)?))
+        }
+        Model::Trigonal => {
+            let g = spec.genus.ok_or("usage: trigonal needs --genus")?;
+            Ok((3, 0, check(g)?))
+        }
+        Model::ThreePoint => {
+            let g = spec.genus.ok_or("usage: three-point needs --genus")?;
+            if g < 2 {
+                return Err("usage: the three-point family needs genus >= 2".into());
+            }
+            Ok((2 * g + 1, 0, check(g)?))
+        }
+    }
+}
+
+/// The default source: the exact Jacobi-sum family while its forced
+/// characteristic keeps the factor base small, a random curve over a small
+/// field beyond that (the Enge–Gaudry regime).
+pub fn default_source(model: Model, genus: u32, has_f: bool) -> Source {
+    if has_f {
+        return Source::Custom;
+    }
+    match model {
+        Model::Trigonal => Source::Random,
+        Model::ThreePoint => Source::Jacobi,
+        _ if genus <= 8 => Source::Jacobi,
+        _ => Source::Random,
+    }
+}
+
+/// Smallest prime `p ≥ start` with `p ∤ m` and `p` odd.
+fn next_usable_prime(start: u64, m: u32, avoid_three: bool) -> Option<u64> {
+    let mut p = start.max(3);
+    while p < (1u64 << 32) {
+        if is_prime_u64(p) && !(m as u64).is_multiple_of(p) && !(avoid_three && p == 3) {
+            return Some(p);
+        }
+        p += 1;
+    }
+    None
+}
+
+/// The default field of a random curve: the smallest usable odd prime with
+/// `p^g ≥ 2^(lo + 4)`, so that `#Jac` has room for a prime subgroup of at
+/// least `lo` bits (curves are redrawn until one has it).
+pub fn default_random_p(m: u32, genus: u32, lo_bits: u32, avoid_three: bool) -> u64 {
+    let target = (lo_bits as f64 + 4.0) / genus.max(1) as f64;
+    let start = 2f64.powf(target).ceil().max(3.0) as u64;
+    next_usable_prime(start, m, avoid_three).unwrap_or(3)
+}
+
+/// Build the curve (and, when the source fixes it, the planted instance).
+pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
+    let (m, n, genus) = resolve_shape(spec)?;
+    let source = spec
+        .source
+        .unwrap_or_else(|| default_source(spec.model, genus, spec.f.is_some()));
+    if !spec.model.sources().contains(&source) {
+        return Err(format!(
+            "usage: model {} supports source(s) {}",
+            spec.model.name(),
+            spec.model
+                .sources()
+                .iter()
+                .map(|s| s.name())
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    if source == Source::Custom && spec.f.is_none() {
+        return Err("usage: --source custom needs --f".into());
+    }
+    if source != Source::Custom && spec.f.is_some() {
+        return Err("usage: --f implies --source custom".into());
+    }
+    let err = |e: HgError| e.to_string();
+    let seed = spec.seed;
+    let mut rng = StdRng::seed_from_u64(seed ^ 0xc0ffee);
+    match source {
+        Source::Jacobi => {
+            let lo = spec.n_bits.0;
+            let min_p = spec.min_p.unwrap_or_else(|| {
+                2f64.powf((lo as f64 + 2.0) / genus as f64).ceil().max(3.0) as u64
+            });
+            let wrap_super = |inst: super::instances::Instance<SuperellipticCurve>| {
+                AnyPrepared::Super(Prepared {
+                    p: inst.p,
+                    genus: inst.genus,
+                    m: inst.group.m,
+                    description: inst.description.clone(),
+                    order: Some(inst.jacobian_order.clone()),
+                    order_source: Some("jacobi-sum (exact #Jac)"),
+                    planted: Some(Planted {
+                        d1: inst.d1,
+                        d2: inst.d2,
+                        n: inst.n,
+                        k: Some(inst.k),
+                    }),
+                    curve: inst.group,
+                    model: spec.model,
+                    source,
+                    seed,
+                    n_bits: spec.n_bits,
+                })
+            };
+            match spec.model {
+                Model::Hyperelliptic => {
+                    let inst =
+                        hyperelliptic_instance(genus, min_p, spec.n_bits, seed).map_err(err)?;
+                    Ok(AnyPrepared::Hec(Prepared {
+                        p: inst.p,
+                        genus: inst.genus,
+                        m: 2,
+                        description: inst.description.clone(),
+                        order: Some(inst.jacobian_order.clone()),
+                        order_source: Some("jacobi-sum (exact #Jac)"),
+                        planted: Some(Planted {
+                            d1: inst.d1,
+                            d2: inst.d2,
+                            n: inst.n,
+                            k: Some(inst.k),
+                        }),
+                        curve: inst.group,
+                        model: spec.model,
+                        source,
+                        seed,
+                        n_bits: spec.n_bits,
+                    }))
+                }
+                Model::ThreePoint => Ok(wrap_super(
+                    three_point_instance(genus, min_p, spec.n_bits, seed).map_err(err)?,
+                )),
+                _ => Ok(wrap_super(
+                    superelliptic_power_instance(m, n, min_p, spec.n_bits, seed).map_err(err)?,
+                )),
+            }
+        }
+        Source::Random | Source::Custom => {
+            let avoid_three = spec.model == Model::Trigonal;
+            let p = match (source, spec.p) {
+                (_, Some(p)) => p,
+                (Source::Random, None) => default_random_p(m, genus, spec.n_bits.0, avoid_three),
+                (_, None) => return Err("usage: --source custom needs --p".into()),
+            };
+            let field = Fp::new(p).map_err(err)?;
+            if p == 2 || (m as u64).is_multiple_of(p) {
+                return Err(format!(
+                    "usage: p = {p} must be odd and must not divide m = {m}"
+                ));
+            }
+            let poly = spec.f.as_ref().map(|c| {
+                let reduced: Vec<u64> = c.iter().map(|&v| v % p).collect();
+                Poly::from_coeffs(reduced, &field)
+            });
+            if let Some(f) = &poly {
+                if !f.is_monic() {
+                    return Err("usage: f must be monic (leading coefficient 1)".into());
+                }
+                if !f.is_squarefree(&field) {
+                    return Err("usage: f must be squarefree over F_p".into());
+                }
+            }
+            // A random curve is drawn again (up to 32 times) while its order
+            // is known and has no prime factor of at least `lo` bits; a
+            // custom curve is taken as it is.
+            let draws = if poly.is_some() { 1 } else { 32 };
+            let lo = spec.n_bits.0 as u64;
+            let mut best: Option<AnyPrepared> = None;
+            let mut last_err = String::new();
+            for _ in 0..draws {
+                let attempt: Result<AnyPrepared, String> = match spec.model {
+                    Model::Hyperelliptic => {
+                        let curve = match &poly {
+                            Some(f) => HyperellipticCurve::new(field, f.clone()).map_err(err)?,
+                            None => {
+                                HyperellipticCurve::random(field, genus, &mut rng).map_err(err)?
+                            }
+                        };
+                        let description =
+                            format!("y^2 = {} over F_{p}", curve.f.to_string_pretty("x"));
+                        finish_custom(curve, spec, source, genus, 2, p, description, &mut rng)
+                            .map(AnyPrepared::Hec)
+                    }
+                    _ => {
+                        let curve = match (spec.model, &poly) {
+                            (_, Some(f)) => {
+                                SuperellipticCurve::from_squarefree(field, m, f.clone())
+                                    .map_err(err)?
+                            }
+                            (Model::Trigonal, None) => {
+                                SuperellipticCurve::random_trigonal(field, genus, &mut rng)
+                                    .map_err(err)?
+                            }
+                            (_, None) => SuperellipticCurve::random_superelliptic(
+                                field, m, n as usize, &mut rng,
+                            )
+                            .map_err(err)?,
+                        };
+                        if curve.genus != genus {
+                            return Err(format!(
+                                "internal: built genus {} instead of {genus}",
+                                curve.genus
+                            ));
+                        }
+                        let rhs: Vec<String> = curve
+                            .factors
+                            .iter()
+                            .map(|(f, e)| {
+                                if *e == 1 {
+                                    format!("({})", f.to_string_pretty("x"))
+                                } else {
+                                    format!("({})^{e}", f.to_string_pretty("x"))
+                                }
+                            })
+                            .collect();
+                        let description = format!("y^{m} = {} over F_{p}", rhs.join(" "));
+                        finish_custom(curve, spec, source, genus, m, p, description, &mut rng)
+                            .map(AnyPrepared::Super)
+                    }
+                };
+                match attempt {
+                    Ok(prep) => {
+                        let n_bits = planted_bits(&prep);
+                        match n_bits {
+                            // Order unknown until relations: take the curve.
+                            None => return Ok(prep),
+                            Some(b) if b >= lo => return Ok(prep),
+                            Some(b) => {
+                                if best
+                                    .as_ref()
+                                    .and_then(planted_bits)
+                                    .is_none_or(|old| b > old)
+                                {
+                                    best = Some(prep);
+                                }
+                            }
+                        }
+                    }
+                    Err(e) => last_err = e,
+                }
+            }
+            let any = best.ok_or(if last_err.is_empty() {
+                "no curve with a usable prime subgroup".to_string()
+            } else {
+                last_err
+            })?;
+            Ok(any)
+        }
+    }
+}
+
+/// Bits of the planted subgroup order, when an instance is planted.
+fn planted_bits(prep: &AnyPrepared) -> Option<u64> {
+    match prep {
+        AnyPrepared::Hec(p) => p.planted.as_ref().map(|x| x.n.bits()),
+        AnyPrepared::Super(p) => p.planted.as_ref().map(|x| x.n.bits()),
+    }
+}
+
+/// Work cap for exact point counting, in the field multiplications of
+/// [`counting_work`] (about a second or two on four cores).
+pub const COUNTING_CAP: u128 = 300_000_000;
+
+#[allow(clippy::too_many_arguments)]
+fn finish_custom<C: IndexCalculusCurveExt>(
+    curve: C,
+    spec: &CurveSpec,
+    source: Source,
+    genus: u32,
+    m: u32,
+    p: u64,
+    description: String,
+    rng: &mut StdRng,
+) -> Result<Prepared<C>, String> {
+    let mut prep = Prepared {
+        curve,
+        model: spec.model,
+        source,
+        genus,
+        p,
+        m,
+        description,
+        order: None,
+        order_source: None,
+        planted: None,
+        seed: spec.seed,
+        n_bits: spec.n_bits,
+    };
+    if let Some(h) = &spec.order {
+        prep.order = Some(h.clone());
+        prep.order_source = Some("given (a multiple of the class order, checked by h·R = 0)");
+    } else if counting_work(p, genus, prep.curve.rhs_degree()) <= COUNTING_CAP {
+        let z = l_polynomial(prep.curve.field(), m, prep.curve.rhs(), genus, COUNTING_CAP)
+            .map_err(|e| e.to_string())?;
+        prep.order = Some(z.jacobian_order);
+        prep.order_source =
+            Some("L-polynomial by point counting over F_{p^d}, d <= g (exact #Jac)");
+    }
+    if let (Some(d1), Some(d2)) = (&spec.d1, &spec.d2) {
+        let h = prep.order.clone().ok_or(
+            "usage: a supplied target needs the group order: give --order, or a curve small \
+             enough to count",
+        )?;
+        let curve = &prep.curve;
+        let e1 = curve.parse_elem(&d1.0, &d1.1)?;
+        let e2 = curve.parse_elem(&d2.0, &d2.1)?;
+        if !curve.is_identity(&curve.scalar_mul(&h, &e1)) {
+            return Err("the group order does not annihilate D1".into());
+        }
+        let n = element_order(curve, &e1, &h);
+        let prime = n
+            .to_u64()
+            .is_some_and(|v| v > 3 && v < (1u64 << 63) && is_prime_u64(v));
+        if !prime {
+            return Err(format!(
+                "D1 has order {n}; index calculus here needs a prime order below 2^63 \
+                 (no Pohlig-Hellman step)"
+            ));
+        }
+        if !curve.is_identity(&curve.scalar_mul(&n, &e2)) {
+            return Err("D2 is not killed by the order of D1".into());
+        }
+        prep.planted = Some(Planted {
+            d1: e1,
+            d2: e2,
+            n,
+            k: None,
+        });
+        return Ok(prep);
+    }
+    if spec.d1.is_some() || spec.d2.is_some() {
+        return Err("usage: give both --d1 and --d2".into());
+    }
+    if let Some(h) = prep.order.clone() {
+        // R random in Jac: h annihilates it when h is a multiple of #Jac.
+        let curve = &prep.curve;
+        for _ in 0..3 {
+            let r = random_class(curve, genus, rng);
+            if !curve.is_identity(&curve.scalar_mul(&h, &r)) {
+                return Err(
+                    "the group order (given or counted) does not annihilate a random class".into(),
+                );
+            }
+        }
+        let planted = plant_from_order(curve, &h, |rng| random_class(curve, genus, rng), rng)?;
+        prep.planted = Some(planted);
+    }
+    Ok(prep)
+}
+
+fn random_class<C: IndexCalculusCurveExt>(curve: &C, genus: u32, rng: &mut StdRng) -> C::Elem {
+    curve.random_class(genus, rng)
+}
+
+/// Random elements for both engines.
+pub trait IndexCalculusCurveExt: LineModel {
+    fn random_class(&self, genus: u32, rng: &mut StdRng) -> Self::Elem;
+    /// The class `[P − deg P·∞]` of the place with key `(π, r)`.
+    fn place_element(&self, key: &PlaceKey) -> Self::Elem;
+    /// A class given as Mumford coefficients `(u, v)` (hyperelliptic only).
+    fn parse_elem(&self, u: &[u64], v: &[u64]) -> Result<Self::Elem, String>;
+}
+
+impl IndexCalculusCurveExt for HyperellipticCurve {
+    fn random_class(&self, genus: u32, rng: &mut StdRng) -> Divisor {
+        self.random_element((genus as usize).min(3), rng)
+    }
+
+    fn place_element(&self, key: &PlaceKey) -> Divisor {
+        self.reduce(key.pi.clone(), key.r.clone())
+    }
+
+    fn parse_elem(&self, u: &[u64], v: &[u64]) -> Result<Divisor, String> {
+        let k = &self.field;
+        let red = |c: &[u64]| Poly::from_coeffs(c.iter().map(|&x| x % k.p()).collect(), k);
+        let d = Divisor {
+            u: red(u),
+            v: red(v),
+        };
+        self.validate(&d).map_err(|e| format!("usage: {e}"))?;
+        Ok(d)
+    }
+}
+
+impl IndexCalculusCurveExt for SuperellipticCurve {
+    fn random_class(&self, _genus: u32, rng: &mut StdRng) -> Ideal {
+        self.random_element(2, rng)
+    }
+
+    fn place_element(&self, key: &PlaceKey) -> Ideal {
+        let k = &self.field;
+        if self.big_f.rem(&key.pi, k).is_zero() {
+            // Ramified: diag(π, 1, …, 1), as in `places_above`.
+            let m = self.m as usize;
+            let mut rows = vec![vec![Poly::zero(); m]; m];
+            for (i, row) in rows.iter_mut().enumerate() {
+                row[i] = if i == 0 { key.pi.clone() } else { Poly::one() };
+            }
+            self.canonical(&Ideal { rows })
+        } else {
+            self.canonical(&self.prime_from_root(&key.pi, &key.r))
+        }
+    }
+
+    fn parse_elem(&self, _u: &[u64], _v: &[u64]) -> Result<Ideal, String> {
+        Err("usage: --d1/--d2 take Mumford pairs and are for hyperelliptic curves only".into())
+    }
+}
+
+/// All prime factors of `h` (trial division and Brent rho).
+fn prime_factors(h: &BigUint) -> Vec<BigUint> {
+    let mut rest = h.clone();
+    let mut out = Vec::new();
+    while rest > BigUint::one() {
+        let Some((q, _)) = largest_prime_factor(&rest, 8_000_000) else {
+            break;
+        };
+        while (&rest % &q).is_zero() {
+            rest /= &q;
+        }
+        out.push(q);
+    }
+    out
+}
+
+/// The order of `e`, given a multiple `h` of it.
+fn element_order<C: JacobianGroup>(curve: &C, e: &C::Elem, h: &BigUint) -> BigUint {
+    let mut n = h.clone();
+    for q in prime_factors(h) {
+        while (&n % &q).is_zero() && curve.is_identity(&curve.scalar_mul(&(&n / &q), e)) {
+            n /= &q;
+        }
+    }
+    n
+}
+
+/// Prime factors of `h` that fit the solver, largest first.
+fn usable_primes(h: &BigUint) -> Vec<BigUint> {
+    let mut rest = h.clone();
+    let mut out = Vec::new();
+    for _ in 0..64 {
+        if rest <= BigUint::one() {
+            break;
+        }
+        let Some((q, _)) = largest_prime_factor(&rest, 8_000_000) else {
+            break;
+        };
+        while (&rest % &q).is_zero() {
+            rest /= &q;
+        }
+        if q.bits() <= 62 {
+            out.push(q);
+        }
+    }
+    out
+}
+
+/// Plant `D₂ = k·D₁` with `D₁ = (h/N)·R` of prime order `N`, the largest
+/// prime factor of `h` below `2^62`; `sample` draws `R`.
+fn plant_from_order<C: JacobianGroup>(
+    curve: &C,
+    h: &BigUint,
+    mut sample: impl FnMut(&mut StdRng) -> C::Elem,
+    rng: &mut StdRng,
+) -> Result<Planted<C::Elem>, String> {
+    let primes = usable_primes(h);
+    for n in primes.iter().take(3) {
+        if n.bits() < 8 {
+            break;
+        }
+        let cof = h / n;
+        for _ in 0..16 {
+            let d1 = curve.scalar_mul(&cof, &sample(rng));
+            if curve.is_identity(&d1) {
+                continue;
+            }
+            if !curve.is_identity(&curve.scalar_mul(n, &d1)) {
+                return Err("h is not a multiple of the order of the sampled class".into());
+            }
+            let k = loop {
+                let k = random_below(rng, n);
+                if !k.is_zero() {
+                    break k;
+                }
+            };
+            let d2 = curve.scalar_mul(&k, &d1);
+            return Ok(Planted {
+                d1,
+                d2,
+                n: n.clone(),
+                k: Some(k),
+            });
+        }
+    }
+    Err(format!(
+        "no prime subgroup of at least 8 bits and below 2^62 in a class of order dividing {h}"
+    ))
+}
+
+/// Shape of a relation-lattice computation.
+#[derive(Clone, Debug, Default)]
+struct LatticeWork {
+    minors: usize,
+    primes: usize,
+}
+
+/// A multiple of the exponent of the subgroup generated by the *core*
+/// factor-base places: those that occur in some relation with more than two
+/// terms (a line or walk relation). A conjugate pair seen only in its
+/// vertical relation `P + P̄ = 0` has an unconstrained order, so it is left
+/// out, with every relation that touches it.
+///
+/// `h` is the gcd of the determinants of three maximal minors, each built
+/// from rows chosen independent modulo a 61-bit prime (in a random order, so
+/// each minor is nonsingular by construction) and reconstructed by CRT until
+/// two further primes leave it unchanged. The result is certified, not
+/// trusted: `h·P = 0` is checked for every core place. Returns
+/// `(h, core places, work)`; `None` when the core relations do not have full
+/// rank yet or the check fails.
+fn lattice_multiple<C: IndexCalculusCurveExt>(
+    curve: &C,
+    fb: &FactorBase<C::Elem>,
+    relations: &[Relation],
+    seed: u64,
+) -> Option<(BigUint, Vec<usize>, LatticeWork)> {
+    use num_bigint::BigInt;
+    use num_integer::Integer;
+    let verbose = std::env::var_os("HG_VERBOSE").is_some();
+    let mut strong = vec![false; fb.len()];
+    for r in relations {
+        if r.coeffs.len() > 2 {
+            for &(i, _) in &r.coeffs {
+                strong[i] = true;
+            }
+        }
+    }
+    let rows: Vec<&Relation> = relations
+        .iter()
+        .filter(|r| r.coeffs.iter().all(|&(i, _)| strong[i]))
+        .collect();
+    let mut col_of = vec![usize::MAX; fb.len()];
+    let mut used = Vec::new();
+    for r in &rows {
+        for &(i, _) in &r.coeffs {
+            if col_of[i] == usize::MAX {
+                col_of[i] = used.len();
+                used.push(i);
+            }
+        }
+    }
+    let ncols = used.len();
+    if verbose {
+        eprintln!(
+            "[lattice] {} of {} relations over {} core of {} places",
+            rows.len(),
+            relations.len(),
+            ncols,
+            fb.len()
+        );
+    }
+    if ncols == 0 || rows.len() < ncols {
+        return None;
+    }
+    let dense: Vec<Vec<i64>> = rows
+        .iter()
+        .map(|r| {
+            let mut row = vec![0i64; ncols];
+            for &(i, c) in &r.coeffs {
+                row[col_of[i]] += c;
+            }
+            row
+        })
+        .collect();
+    let primes = super::ic::crt_primes(64);
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut acc = BigInt::zero();
+    let mut work = LatticeWork::default();
+    for _attempt in 0..6 {
+        if work.minors >= 3 {
+            break;
+        }
+        let mut order: Vec<usize> = (0..dense.len()).collect();
+        for i in (1..order.len()).rev() {
+            let j = (rng.next_u64() as usize) % (i + 1);
+            order.swap(i, j);
+        }
+        let Some(pick) = independent_rows(&dense, ncols, primes[0], &order) else {
+            if verbose {
+                eprintln!("[lattice] core relations are not of full rank yet");
+            }
+            return None;
+        };
+        let sub: Vec<Vec<i64>> = pick.iter().map(|&i| dense[i].clone()).collect();
+        // Early-terminating CRT of det(sub), nonzero modulo primes[0].
+        let mut x = BigInt::zero();
+        let mut modulus = BigInt::one();
+        let mut stable = 0;
+        let mut value: Option<BigInt> = None;
+        for (count, &q) in primes.iter().enumerate() {
+            work.primes += 1;
+            let r = super::ic::det_mod(&sub, q);
+            let qb = BigInt::from(q);
+            let cur = x.mod_floor(&qb);
+            let inv = (&modulus % &qb)
+                .to_biguint()
+                .and_then(|m| super::rho::mod_inverse(&m, &BigUint::from(q)))?;
+            let t = ((BigInt::from(r) - cur).mod_floor(&qb) * BigInt::from(inv)).mod_floor(&qb);
+            let half = &modulus >> 1u32;
+            let before = if x > half { &x - &modulus } else { x.clone() };
+            x += &modulus * t;
+            modulus *= &qb;
+            let half = &modulus >> 1u32;
+            let sym = if x > half { &x - &modulus } else { x.clone() };
+            if count > 0 && sym == before {
+                stable += 1;
+                if stable >= 2 {
+                    value = Some(sym);
+                    break;
+                }
+            } else {
+                stable = 0;
+            }
+        }
+        if verbose {
+            eprintln!(
+                "[lattice] minor {}: {:?} bits",
+                work.minors + 1,
+                value.as_ref().map(|v| v.bits())
+            );
+        }
+        let Some(d) = value else { continue };
+        if d.is_zero() {
+            continue;
+        }
+        work.minors += 1;
+        acc = acc.gcd(&d);
+    }
+    if work.minors == 0 {
+        return None;
+    }
+    let h = acc.magnitude().clone();
+    for &i in &used {
+        if !curve.is_identity(&curve.scalar_mul(&h, &fb.places[i].elem)) {
+            if verbose {
+                eprintln!("[lattice] h = {h} does not kill place {i}");
+            }
+            return None;
+        }
+    }
+    Some((h, used, work))
+}
+
+/// Rows of `dense` (taken in `order`) that are independent modulo the prime
+/// `q`, `ncols` of them, or `None` when the rank is lower.
+fn independent_rows(
+    dense: &[Vec<i64>],
+    ncols: usize,
+    q: u64,
+    order: &[usize],
+) -> Option<Vec<usize>> {
+    let mulmod = |a: u64, b: u64| ((a as u128 * b as u128) % q as u128) as u64;
+    let inv = |a: u64| {
+        let (mut r, mut b, mut e) = (1u64, a, q - 2);
+        while e > 0 {
+            if e & 1 == 1 {
+                r = mulmod(r, b);
+            }
+            b = mulmod(b, b);
+            e >>= 1;
+        }
+        r
+    };
+    let mut basis: Vec<(usize, Vec<u64>)> = Vec::new();
+    let mut chosen = Vec::new();
+    for &ri in order {
+        let mut v: Vec<u64> = dense[ri]
+            .iter()
+            .map(|&x| x.rem_euclid(q as i64) as u64)
+            .collect();
+        for (pc, b) in &basis {
+            let f = v[*pc];
+            if f == 0 {
+                continue;
+            }
+            for k in 0..ncols {
+                if b[k] != 0 {
+                    v[k] = (v[k] + q - mulmod(f, b[k])) % q;
+                }
+            }
+        }
+        if let Some(pc) = v.iter().position(|&x| x != 0) {
+            let s = inv(v[pc]);
+            for x in v.iter_mut() {
+                *x = mulmod(*x, s);
+            }
+            basis.push((pc, v));
+            chosen.push(ri);
+            if chosen.len() == ncols {
+                return Some(chosen);
+            }
+        }
+    }
+    None
+}
+
+// ── Predictions ─────────────────────────────────────────────────────────
+
+/// Probability that a random monic polynomial of degree `d` over `F_p` has
+/// every irreducible factor of degree `≤ b` (exact count over `p^d`).
+pub fn smooth_probability(p: u64, d: usize, b: usize) -> f64 {
+    if d == 0 || b >= d {
+        return 1.0;
+    }
+    let mut c = vec![0f64; d + 1];
+    c[0] = 1.0;
+    for k in 1..=b {
+        let ik = Poly::count_monic_irreducibles(k, p) as f64;
+        let pk = (p as f64).powi(k as i32);
+        let mut next = vec![0f64; d + 1];
+        // term_t = C(I_k + t − 1, t) / p^{kt}
+        let tmax = d / k;
+        let mut terms = vec![1f64; tmax + 1];
+        for t in 1..=tmax {
+            terms[t] = terms[t - 1] * (ik + t as f64 - 1.0) / (t as f64 * pk);
+        }
+        for (j, slot) in next.iter_mut().enumerate() {
+            let mut acc = 0f64;
+            for (t, term) in terms.iter().enumerate().take(j / k + 1) {
+                acc += c[j - k * t] * term;
+            }
+            *slot = acc;
+        }
+        c = next;
+    }
+    c[d].min(1.0)
+}
+
+/// Which relations a smoothness prediction is for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SmoothKind {
+    /// The canonical (reduced) representative of a random class: no
+    /// conjugate pair `P + P̄`, more generally no full fibre `div(π)`.
+    Walk,
+    /// The residual zeros of `y − L`: at most one place above each `π`.
+    Line,
+}
+
+/// Predicted probability that a degree-`d` divisor of the given kind is
+/// supported on places of degree `≤ b`, on `y^m = F` over `F_p`.
+///
+/// A monic irreducible `π` of degree `k ∤`-dividing nothing in `F` carries
+/// `g_k = gcd(m, p^k − 1)` places of degree `k` with probability `1/g_k`
+/// (none otherwise). Divisors are counted by
+/// `∏_k [(1 − [g_k = m] t^{mk}) / (1 − t^k)^{g_k}]^{P_k/g_k}` (walk) or
+/// `∏_k (1 + g_k t^k/(1 − t^k))^{P_k/g_k}` (line residual), with `P_k` the
+/// number of places of degree `k` — counted when `places` gives them,
+/// `≈ I_k` (monic irreducibles) otherwise — and the probability is the
+/// coefficient of `t^d` over degrees `≤ b` divided by that over all degrees.
+/// At `m = 1` both reduce to [`smooth_probability`]. A model for planning,
+/// compared with the measured rate in every report; not a bound.
+pub fn divisor_smooth_probability(
+    p: u64,
+    m: u32,
+    d: usize,
+    b: usize,
+    kind: SmoothKind,
+    places: Option<&[usize]>,
+) -> f64 {
+    if d == 0 || b >= d {
+        return 1.0;
+    }
+    let pf = p as f64;
+    let mut total_b = vec![0f64; d + 1];
+    let mut total_all = vec![0f64; d + 1];
+    for k in 1..=d {
+        // g_k = gcd(m, p^k − 1).
+        let mut pk_mod = 1u64;
+        for _ in 0..k {
+            pk_mod = pk_mod * (p % m as u64) % m as u64;
+        }
+        let gk = gcd(m as u64, (pk_mod + m as u64 - 1) % m as u64).max(1);
+        let ik = Poly::count_monic_irreducibles(k, p) as f64;
+        let pk = match places {
+            Some(v) if k < v.len() && k <= b => v[k] as f64,
+            _ => ik,
+        };
+        let e = pk / gk as f64;
+        // log of the per-π factor, as a series in t (coefficients scaled by p^{-n}).
+        let mut log = vec![0f64; d + 1];
+        match kind {
+            SmoothKind::Walk => {
+                for j in 1..=d / k {
+                    log[k * j] += gk as f64 * pf.powi(-((k * j) as i32)) / j as f64;
+                }
+                if m >= 2 && gk == m as u64 {
+                    for j in 1..=d / (m as usize * k) {
+                        let n = m as usize * k * j;
+                        log[n] -= pf.powi(-(n as i32)) / j as f64;
+                    }
+                }
+            }
+            SmoothKind::Line => {
+                let mut a = vec![0f64; d + 1];
+                for j in 1..=d / k {
+                    a[k * j] = gk as f64 * pf.powi(-((k * j) as i32));
+                }
+                for n in 1..=d {
+                    let mut acc = n as f64 * a[n];
+                    for i in 1..n {
+                        acc -= i as f64 * log[i] * a[n - i];
+                    }
+                    log[n] = acc / n as f64;
+                }
+            }
+        }
+        for n in 0..=d {
+            total_all[n] += e * log[n];
+            if k <= b {
+                total_b[n] += e * log[n];
+            }
+        }
+    }
+    let exp = |t: &[f64]| -> f64 {
+        let mut ex = vec![0f64; d + 1];
+        ex[0] = 1.0;
+        for n in 1..=d {
+            let mut acc = 0f64;
+            for i in 1..=n {
+                acc += i as f64 * t[i] * ex[n - i];
+            }
+            ex[n] = acc / n as f64;
+        }
+        ex[d]
+    };
+    let num = exp(&total_b);
+    let den = exp(&total_all);
+    if den > 0.0 {
+        (num / den).clamp(0.0, 1.0)
+    } else {
+        0.0
+    }
+}
+
+/// Estimated number of places of degree `≤ b` (one per monic irreducible
+/// on average, plus the ramified ones, ignored here).
+pub fn places_estimate(p: u64, b: usize) -> f64 {
+    (1..=b)
+        .map(|k| Poly::count_monic_irreducibles(k, p) as f64)
+        .sum()
+}
+
+/// One row of the bound plan.
+#[derive(Clone, Debug, serde::Serialize)]
+pub struct BoundCandidate {
+    pub bound: usize,
+    pub places_estimate: f64,
+    /// Smoothness of a degree-`g` divisor (walk) and of the line residual.
+    pub walk_smooth_probability: f64,
+    pub line_smooth_probability: Option<f64>,
+    /// Expected number of distinct lines `y − L(x)` (`deg L ≤ ℓ`) whose
+    /// whole zero divisor lies on places of degree `≤ B`:
+    /// `p^(ℓ+1) ·` P(a degree-`max(mℓ, n)` zero divisor splits).
+    pub line_capacity: Option<f64>,
+    /// Lines leave fewer points than a reduced divisor (`r < g`), their
+    /// family is large enough (`≥ 2×` the relations needed) and they need
+    /// fewer trials than the walk.
+    pub use_lines: bool,
+    pub predicted_trials: f64,
+    /// `predicted_trials + places²/256`: the relation search against a
+    /// proxy for the sparse solve. A heuristic for choosing `B`, not a cost
+    /// model.
+    pub score: f64,
+    pub admissible: bool,
+}
+
+/// Shape of the line relations for [`plan_bounds`]: residual degree `r`,
+/// interpolation degree `ℓ` and full zero-divisor degree `max(mℓ, n)`.
+#[derive(Clone, Copy, Debug)]
+pub struct LineShape {
+    pub residual: usize,
+    pub degree: usize,
+    pub full_degree: usize,
+}
+
+/// Score `B = 1, 2, …` for a run; the admissible minimum is the plan.
+#[allow(clippy::too_many_arguments)]
+pub fn plan_bounds(
+    p: u64,
+    genus: u32,
+    m: u32,
+    lines: Option<LineShape>,
+    extra: usize,
+    anchors: usize,
+    fb_cap: usize,
+    max_bound: usize,
+) -> Vec<BoundCandidate> {
+    let g = genus as usize;
+    let mut out = Vec::new();
+    let mut enumeration = 0f64;
+    for b in 1..=max_bound.max(1) {
+        enumeration += (p as f64).powi(b as i32);
+        let places = places_estimate(p, b);
+        let walk = divisor_smooth_probability(p, m, g, b, SmoothKind::Walk, None);
+        let line =
+            lines.map(|l| divisor_smooth_probability(p, m, l.residual, b, SmoothKind::Line, None));
+        let capacity = lines.map(|l| {
+            (p as f64).powi(l.degree as i32 + 1)
+                * divisor_smooth_probability(p, m, l.full_degree, b, SmoothKind::Line, None)
+        });
+        // Vertical relations cover about a 1/m share of the unknowns.
+        let needed = places * (1.0 - 1.0 / m as f64) + extra as f64;
+        let walk_trials = needed / walk;
+        let line_trials =
+            line.map(|lp| (needed - anchors as f64).max(1.0) / lp + anchors as f64 / walk);
+        let use_lines = match (lines, line_trials, capacity) {
+            (Some(l), Some(t), Some(c)) => l.residual < g && c >= 2.0 * needed && t < walk_trials,
+            _ => false,
+        };
+        let trials = if use_lines {
+            line_trials.unwrap_or(walk_trials)
+        } else {
+            walk_trials
+        };
+        let admissible =
+            enumeration <= 1.0e8 && places <= fb_cap as f64 && places >= (g + 2) as f64;
+        out.push(BoundCandidate {
+            bound: b,
+            places_estimate: places,
+            walk_smooth_probability: walk,
+            line_smooth_probability: line,
+            line_capacity: capacity,
+            use_lines,
+            predicted_trials: trials,
+            score: trials + places * places / 256.0,
+            admissible,
+        });
+        if enumeration > 1.0e8 || places > fb_cap as f64 * 4.0 {
+            break;
+        }
+    }
+    out
+}
+
+fn chosen_bound(plan: &[BoundCandidate]) -> Option<usize> {
+    plan.iter()
+        .filter(|c| c.admissible)
+        .min_by(|a, b| a.score.total_cmp(&b.score))
+        .map(|c| c.bound)
+}
+
+// ── The run ─────────────────────────────────────────────────────────────
+
+/// Parameters of a run.
+#[derive(Clone, Debug)]
+pub struct RunParams {
+    pub bound: Option<usize>,
+    pub relations: RelationSource,
+    pub line_degree: Option<usize>,
+    /// Keep only this many places (degree first): Gaudry's reduced base.
+    pub fb_limit: usize,
+    pub extra: usize,
+    pub anchors: usize,
+    pub max_trials: u64,
+    pub branches: usize,
+    pub seed: u64,
+    pub replay: usize,
+    pub index_calculus: bool,
+    pub rho: bool,
+    /// Factor-base cap for the automatic bound.
+    pub fb_cap: usize,
+    /// Factor-base cap when the order must come from the relation lattice.
+    pub lattice_fb_cap: usize,
+    /// Large places allowed per relation (0 = off): places of degree `≤ B`
+    /// outside a reduced factor base, as extra columns.
+    pub large_primes: usize,
+    /// Refuse a relation-lattice instance whose prime subgroup has fewer
+    /// bits (0 accepts any); [`run_spec`] redraws the curve instead.
+    pub min_subgroup_bits: u32,
+}
+
+impl Default for RunParams {
+    fn default() -> Self {
+        Self {
+            bound: None,
+            relations: RelationSource::Auto,
+            line_degree: None,
+            fb_limit: 0,
+            extra: 24,
+            anchors: 6,
+            max_trials: 20_000_000,
+            branches: 32,
+            seed: 1,
+            replay: 16,
+            index_calculus: true,
+            rho: false,
+            fb_cap: 12_000,
+            lattice_fb_cap: 600,
+            large_primes: 0,
+            min_subgroup_bits: 0,
+        }
+    }
+}
+
+fn line_stats_add(acc: &mut LineStats, s: &LineStats) {
+    acc.degree = s.degree;
+    acc.residual_degree = s.residual_degree;
+    acc.trials += s.trials;
+    acc.smooth += s.smooth;
+    acc.outside_factor_base += s.outside_factor_base;
+    acc.duplicates += s.duplicates;
+    acc.degenerate += s.degenerate;
+    acc.exhausted |= s.exhausted;
+    acc.stalled |= s.stalled;
+}
+
+#[derive(Default)]
+struct WalkTotals {
+    trials: u64,
+    smooth: u64,
+    duplicates: u64,
+    walk_ops: u64,
+    setup_ops: u64,
+    walks: u64,
+    exhausted: bool,
+}
+
+impl WalkTotals {
+    fn add(&mut self, s: &super::ic::SearchStats) {
+        self.trials += s.trials;
+        self.smooth += s.smooth;
+        self.duplicates += s.duplicates;
+        self.walk_ops += s.walk_ops;
+        self.setup_ops += s.setup_ops;
+        self.walks += s.walks;
+        self.exhausted |= s.exhausted;
+    }
+
+    fn json(&self) -> Value {
+        json!({
+            "trials": self.trials, "smooth": self.smooth, "duplicates": self.duplicates,
+            "smooth_rate": if self.trials == 0 { 0.0 } else { self.smooth as f64 / self.trials as f64 },
+            "walk_group_ops": self.walk_ops, "setup_group_ops": self.setup_ops,
+            "walks": self.walks, "exhausted": self.exhausted
+        })
+    }
+}
+
+/// Model data for reports and plans.
+pub fn shape_json<C: LineModel>(prep: &Prepared<C>) -> Value {
+    let n = prep.curve.rhs_degree();
+    let (ell, r) = best_line_degree(prep.m, n);
+    json!({
+        "model": prep.model.name(), "equation": prep.model.equation(),
+        "plane_quartic": prep.model.plane_quartic(),
+        "genus": prep.genus, "p": prep.p, "m": prep.m, "deg_f": n,
+        "curve": prep.description, "source": prep.source.name(),
+        "line_degree": ell, "line_residual_degree": r,
+        "lines_beat_walk": r < prep.genus as usize,
+    })
+}
+
+fn ordered_factor_base<E: Clone>(fb: FactorBase<E>, limit: usize) -> FactorBase<E> {
+    if limit == 0 || fb.len() <= limit {
+        return fb;
+    }
+    let mut places = fb.places;
+    places.sort_by(|a, b| {
+        (a.degree, &a.key.pi.c, &a.key.r.c).cmp(&(b.degree, &b.key.pi.c, &b.key.r.c))
+    });
+    places.truncate(limit);
+    let index = places
+        .iter()
+        .enumerate()
+        .map(|(i, p)| (p.key.clone(), i))
+        .collect();
+    FactorBase {
+        places,
+        index,
+        bound: fb.bound,
+    }
+}
+
+/// Run index calculus (and optionally rho) on a prepared curve.
+pub fn run<C: IndexCalculusCurveExt + ElemJson>(
+    mut prep: Prepared<C>,
+    params: &RunParams,
+) -> Result<Value, String> {
+    let t_all = Instant::now();
+    let err = |e: HgError| e.to_string();
+    let mut rng = StdRng::seed_from_u64(params.seed ^ 0x1c_5eed);
+    let g = prep.genus as usize;
+    let p = prep.p;
+    let deg_f = prep.curve.rhs_degree();
+    let (ell_best, _) = best_line_degree(prep.m, deg_f);
+    let ell = params.line_degree.unwrap_or(ell_best);
+    let r_line = residual_degree(prep.m, deg_f, ell);
+    let shape = LineShape {
+        residual: r_line,
+        degree: ell,
+        full_degree: (prep.m as usize * ell).max(deg_f),
+    };
+    let need_lattice = prep.planted.is_none();
+    let cap = if need_lattice {
+        params.lattice_fb_cap
+    } else {
+        params.fb_cap
+    };
+    let plan = plan_bounds(
+        p,
+        prep.genus,
+        prep.m,
+        (params.relations != RelationSource::Walk).then_some(shape),
+        params.extra,
+        params.anchors,
+        cap,
+        g.max(2) + 2,
+    );
+    let mut bound = match params.bound {
+        Some(b) => b,
+        None => chosen_bound(&plan).ok_or(format!(
+            "no factor-base bound fits the cap of {cap} places at p = {p}, genus {g}; \
+             give --bound, a smaller --p or a larger cap"
+        ))?,
+    };
+    // Auto: lines where the plan finds their family large enough and their
+    // trials fewer than the walk's at this bound.
+    let source = match params.relations {
+        RelationSource::Auto if plan.iter().any(|c| c.bound == bound && c.use_lines) => {
+            RelationSource::Lines
+        }
+        RelationSource::Auto => RelationSource::Walk,
+        s => s,
+    };
+    let mut notes: Vec<String> = Vec::new();
+    let mut fb = build_factor_base(&prep.curve, bound, &mut rng).map_err(err)?;
+    if params.bound.is_none() {
+        // The plan assumes about one place per monic irreducible; a special
+        // curve (y^2 = x^(2g+1) + a over a small p, say) can have far fewer.
+        for _ in 0..3 {
+            if fb.len() >= 2 * (g + 2) {
+                break;
+            }
+            let Ok(bigger) = build_factor_base(&prep.curve, bound + 1, &mut rng) else {
+                break;
+            };
+            if bigger.len() > cap {
+                break;
+            }
+            notes.push(format!(
+                "raised B from {bound} to {}: only {} places of degree <= {bound}",
+                bound + 1,
+                fb.len()
+            ));
+            bound += 1;
+            fb = bigger;
+        }
+    }
+    let mut report = json!({
+        "schema_version": 1, "schema": "ic.hec.run/v1", "operation": "hec-run",
+        "shape": shape_json(&prep), "seed": prep.seed, "run_seed": params.seed,
+        "pcc": "unverified",
+    });
+
+    // Factor base.
+    let t = Instant::now();
+    let ops0 = prep.curve.group_ops();
+    let fb_full = fb.len();
+    let fb = ordered_factor_base(fb, params.fb_limit);
+    let mut by_degree = vec![0usize; bound + 1];
+    for place in &fb.places {
+        by_degree[place.degree] += 1;
+    }
+    let fb_seconds = t.elapsed().as_secs_f64();
+    let fb_ops = prep.curve.group_ops() - ops0;
+    if fb.len() < 2 {
+        return Err(format!(
+            "the factor base at bound {bound} has {} place(s); raise --bound",
+            fb.len()
+        ));
+    }
+
+    // Homogeneous relations: vertical, then lines (or the order-mode walk).
+    let t_rel = Instant::now();
+    let ops_rel0 = prep.curve.group_ops();
+    let mut homogeneous = vertical_relations(&prep.curve, &fb);
+    let vertical = homogeneous.len();
+    let mut line_totals = LineStats::default();
+    let mut walk_totals = WalkTotals::default();
+    let mut anchor_rows: Vec<Relation> = Vec::new();
+    let mut line_seen: HashSet<Vec<(usize, i64)>> = HashSet::new();
+    let line_params = LineParams {
+        degree: Some(ell),
+        prescribed_max_degree: bound,
+        max_trials: params.max_trials,
+    };
+    let ic_params = IcParams {
+        extra_relations: params.extra,
+        branches: params.branches,
+        max_trials: params.max_trials,
+        restart_every: 8,
+        seed: params.seed,
+    };
+    let target = fb.len() + params.extra;
+
+    // Order from the relation lattice when the source did not fix it.
+    let mut order_json = Value::Null;
+    if need_lattice {
+        if fb.len() > params.lattice_fb_cap {
+            return Err(format!(
+                "the group order is unknown and the factor base ({} places) is above the \
+                 relation-lattice cap ({}); give --order, a smaller --bound or a smaller --p",
+                fb.len(),
+                params.lattice_fb_cap
+            ));
+        }
+        let t_order = Instant::now();
+        let mut h: Option<(BigUint, Vec<usize>, LatticeWork)> = None;
+        for round in 0..6 {
+            let want = target + round * (fb.len() / 4 + 8);
+            if homogeneous.len() < want {
+                let more = want - homogeneous.len();
+                // Lines whatever the DLP source: their rows are short, which
+                // keeps the determinants of the sampled minors small.
+                if params.relations != RelationSource::Walk && !line_totals.stalled {
+                    let (rels, stats) = collect_line_relations(
+                        &prep.curve,
+                        &fb,
+                        more,
+                        &line_params,
+                        &mut line_seen,
+                        None,
+                        &mut rng,
+                    )
+                    .map_err(err)?;
+                    line_stats_add(&mut line_totals, &stats);
+                    homogeneous.extend(rels);
+                    if stats.exhausted && !stats.stalled {
+                        break;
+                    }
+                }
+                if params.relations == RelationSource::Walk
+                    || (line_totals.stalled && homogeneous.len() < want)
+                {
+                    let more = want.saturating_sub(homogeneous.len());
+                    let (rels, stats) =
+                        collect_relations(&prep.curve, &fb, None, more, &ic_params, &mut rng)
+                            .map_err(err)?;
+                    walk_totals.add(&stats);
+                    homogeneous.extend(rels);
+                    if stats.exhausted {
+                        break;
+                    }
+                }
+            }
+            if let Some(found) =
+                lattice_multiple(&prep.curve, &fb, &homogeneous, params.seed ^ round as u64)
+            {
+                h = Some(found);
+                break;
+            }
+        }
+        let (h, used, lattice) = h.ok_or(
+            "the relation lattice did not give a certified multiple of #<FB> within the trial budget",
+        )?;
+        let curve = &prep.curve;
+        let fbr = &fb;
+        let gg = prep.genus as usize;
+        let planted = plant_from_order(
+            curve,
+            &h,
+            |rng| {
+                // R inside the subgroup generated by the places h annihilates.
+                let mut acc = curve.identity();
+                for _ in 0..gg.max(2) + 1 {
+                    let i = used[(rng.next_u64() as usize) % used.len()];
+                    acc = curve.add(&acc, &fbr.places[i].elem);
+                }
+                acc
+            },
+            &mut rng,
+        )?;
+        if planted.n.bits() < params.min_subgroup_bits as u64 {
+            return Err(format!(
+                "subgroup too small: N = {} has {} bits, below {}",
+                planted.n,
+                planted.n.bits(),
+                params.min_subgroup_bits
+            ));
+        }
+        prep.order = Some(h.clone());
+        prep.order_source = Some(
+            "relation lattice: gcd of sampled minors, checked to annihilate every factor-base place \
+             (a multiple of the exponent of <FB>, not #Jac)",
+        );
+        prep.planted = Some(planted);
+        order_json = json!({
+            "seconds": t_order.elapsed().as_secs_f64(), "relations": homogeneous.len(),
+            "columns": used.len(), "minors": lattice.minors, "crt_primes": lattice.primes,
+            "annihilation_checks": used.len(),
+        });
+        notes.push(
+            "group order from the relation lattice: D1 is drawn inside the subgroup the factor \
+             base generates; every factor-base place was checked to be killed by h"
+                .into(),
+        );
+    }
+    let planted = prep.planted.clone().expect("planted by now");
+    let n64 = planted
+        .n
+        .to_u64()
+        .filter(|&v| v < (1u64 << 63) && is_prime_u64(v));
+    report["group"] = json!({
+        "order": prep.order.as_ref().map(|h| h.to_string()),
+        "order_bits": prep.order.as_ref().map(|h| h.bits()),
+        "order_source": prep.order_source,
+        "order_phase": order_json,
+        "n": planted.n.to_string(), "n_bits": planted.n.bits(),
+    });
+    report["instance"] = json!({
+        "d1": prep.curve.elem_json(&planted.d1),
+        "d2": prep.curve.elem_json(&planted.d2),
+        "planted_k": planted.k.as_ref().map(|k| k.to_string()),
+    });
+    report["plan"] = json!({
+        "relation_source": source.name(), "relation_source_requested": params.relations.name(),
+        "bound": bound, "bound_source": if params.bound.is_some() { "given" } else { "auto" },
+        "line_degree": ell, "line_residual_degree": r_line, "walk_degree": g,
+        "candidates": plan,
+    });
+    if !params.index_calculus {
+        report["index_calculus"] = Value::Null;
+    } else {
+        let n64 = n64.ok_or("the subgroup order must be a prime below 2^63 for index calculus")?;
+        let mut solve_stats: Option<SparseStats> = None;
+        let mut la_seconds = 0f64;
+        let mut x: Option<u64> = None;
+        let mut rounds = 0;
+        let mut anchors_wanted = params.anchors.max(2);
+        let mut target_now = target;
+        let mut lp_reg = LargePrimes::new(fb.len(), params.large_primes);
+        let lp_on = params.large_primes > 0;
+        let max_rounds = if lp_on { 12 } else { 5 };
+        while rounds < max_rounds {
+            rounds += 1;
+            if source == RelationSource::Lines && !line_totals.stalled {
+                {
+                    let want = target_now.saturating_sub(anchors_wanted);
+                    if homogeneous.len() < want {
+                        let (rels, stats) = collect_line_relations(
+                            &prep.curve,
+                            &fb,
+                            want - homogeneous.len(),
+                            &line_params,
+                            &mut line_seen,
+                            lp_on.then_some(&mut lp_reg),
+                            &mut rng,
+                        )
+                        .map_err(err)?;
+                        line_stats_add(&mut line_totals, &stats);
+                        homogeneous.extend(rels);
+                        if stats.stalled {
+                            notes.push(format!(
+                                "the family of lines ran out after {} relations (every new \
+                                 smooth line was a duplicate); the walk fills the rest",
+                                homogeneous.len()
+                            ));
+                        }
+                    }
+                }
+            }
+            let have = homogeneous.len() + anchor_rows.len();
+            let walk_needed = match source {
+                RelationSource::Lines if !line_totals.stalled => {
+                    anchors_wanted.saturating_sub(anchor_rows.len())
+                }
+                _ => target_now
+                    .saturating_sub(have)
+                    .max(anchors_wanted.saturating_sub(anchor_rows.len())),
+            };
+            if walk_needed > 0 {
+                let (rels, stats) = collect_relations_lp(
+                    &prep.curve,
+                    &fb,
+                    Some((&planted.d1, &planted.d2, &planted.n)),
+                    walk_needed,
+                    &ic_params,
+                    lp_on.then_some(&mut lp_reg),
+                    &mut rng,
+                )
+                .map_err(err)?;
+                walk_totals.add(&stats);
+                anchor_rows.extend(rels);
+            }
+            let mut all = homogeneous.clone();
+            all.extend(anchor_rows.iter().cloned());
+            let t_la = Instant::now();
+            let solved = solve_log_sparse(&all, lp_reg.columns(), n64);
+            la_seconds += t_la.elapsed().as_secs_f64();
+            solve_stats = Some(solved.stats.clone());
+            if let Some(v) = solved.x {
+                if prep.curve.scalar_mul(&BigUint::from(v), &planted.d1) == planted.d2 {
+                    x = Some(v);
+                    break;
+                }
+                notes.push(format!(
+                    "round {rounds}: solution failed verification; collecting more relations"
+                ));
+            }
+            if walk_totals.exhausted || (line_totals.exhausted && !line_totals.stalled) {
+                break;
+            }
+            target_now += if lp_on {
+                fb.len() / 4 + 16
+            } else {
+                fb.len() / 8 + 16
+            };
+            anchors_wanted *= 2;
+        }
+        let rel_seconds = t_rel.elapsed().as_secs_f64() - la_seconds;
+        let rel_ops = prep.curve.group_ops() - ops_rel0;
+        // Replay a sample of the rows in the group.
+        let ops_replay0 = prep.curve.group_ops();
+        let mut replayed = 0usize;
+        let mut replay_failures = 0usize;
+        let pick = |len: usize, want: usize| -> Vec<usize> {
+            if len <= want {
+                (0..len).collect()
+            } else {
+                (0..want).map(|i| i * len / want).collect()
+            }
+        };
+        let column_elem = |i: usize| -> Option<C::Elem> {
+            if i < fb.len() {
+                Some(fb.places[i].elem.clone())
+            } else {
+                lp_reg
+                    .keys
+                    .get(i - fb.len())
+                    .map(|key| prep.curve.place_element(key))
+            }
+        };
+        for i in pick(homogeneous.len(), params.replay) {
+            replayed += 1;
+            if !relation_holds_with(&prep.curve, &homogeneous[i], None, column_elem) {
+                replay_failures += 1;
+            }
+        }
+        for i in pick(anchor_rows.len(), params.replay.div_ceil(2)) {
+            replayed += 1;
+            if !relation_holds_with(
+                &prep.curve,
+                &anchor_rows[i],
+                Some((&planted.d1, &planted.d2)),
+                column_elem,
+            ) {
+                replay_failures += 1;
+            }
+        }
+        let replay_ops = prep.curve.group_ops() - ops_replay0;
+        let verified = x.is_some() && replay_failures == 0;
+        let measured_line_rate = line_totals.smooth_rate();
+        let predicted = plan.iter().find(|c| c.bound == bound);
+        let from_places_walk =
+            divisor_smooth_probability(p, prep.m, g, bound, SmoothKind::Walk, Some(&by_degree));
+        let from_places_line = divisor_smooth_probability(
+            p,
+            prep.m,
+            r_line,
+            bound,
+            SmoothKind::Line,
+            Some(&by_degree),
+        );
+        report["factor_base"] = json!({
+            "bound": bound, "size": fb.len(), "size_before_limit": fb_full,
+            "limit": params.fb_limit, "by_degree": by_degree,
+            "seconds": fb_seconds, "group_ops": fb_ops,
+        });
+        report["relations"] = json!({
+            "source": source.name(), "vertical": vertical,
+            "homogeneous": homogeneous.len(), "anchored": anchor_rows.len(),
+            "total": homogeneous.len() + anchor_rows.len(),
+            "lines": if line_totals.trials > 0 { serde_json::to_value(&line_totals).unwrap() } else { Value::Null },
+            "line_smooth_rate": measured_line_rate,
+            "line_smooth_rate_predicted": predicted.and_then(|c| c.line_smooth_probability),
+            "line_smooth_rate_predicted_from_places": from_places_line,
+            "walk": walk_totals.json(),
+            "walk_smooth_rate_predicted": predicted.map(|c| c.walk_smooth_probability),
+            "walk_smooth_rate_predicted_from_places": from_places_walk,
+            "replayed_in_group": replayed, "replay_failures": replay_failures,
+            "seconds": rel_seconds, "group_ops": rel_ops, "replay_group_ops": replay_ops,
+        });
+        report["large_primes"] = if lp_on {
+            json!({
+                "max_per_relation": params.large_primes,
+                "columns": lp_reg.keys.len(),
+                "accepted_by_count": lp_reg.accepted_by_count,
+                "note": "large places are extra columns; singleton filtering drops unmatched partial relations and the elimination combines the rest",
+            })
+        } else {
+            Value::Null
+        };
+        report["linear_algebra"] = json!({
+            "solver": "structured Gaussian elimination mod N, dense core",
+            "rounds": rounds, "seconds": la_seconds, "stats": solve_stats,
+        });
+        report["index_calculus"] = json!({
+            "recovered": x.map(|v| v.to_string()),
+            "verified": verified,
+            "matches_planted": x.zip(planted.k.as_ref()).map(|(v, k)| BigUint::from(v) == *k),
+            "group_ops": fb_ops + rel_ops,
+            "trials": line_totals.trials + walk_totals.trials,
+        });
+        if replay_failures > 0 {
+            notes.push(format!(
+                "{replay_failures} replayed relation(s) failed in the group"
+            ));
+        }
+    }
+    if params.rho {
+        let t_rho = Instant::now();
+        let ops0 = prep.curve.group_ops();
+        let kummer = prep.m != 2;
+        let rp = RhoParams {
+            seed: params.seed,
+            branches: if kummer { 8 } else { 32 },
+            negation_map: !kummer,
+            ..Default::default()
+        };
+        let res = pollard_rho(&prep.curve, &planted.d1, &planted.d2, &planted.n, &rp);
+        let wall = t_rho.elapsed().as_secs_f64();
+        let all_ops = prep.curve.group_ops() - ops0;
+        report["rho"] = match res {
+            Ok(r) => {
+                let ok = prep.curve.scalar_mul(&r.k, &planted.d1) == planted.d2;
+                json!({
+                    "recovered": r.k.to_string(), "verified": ok,
+                    "walk_group_ops": r.walk_ops, "setup_group_ops": r.setup_ops,
+                    "group_ops": all_ops, "s_walk": r.s_walk,
+                    "negation_map": rp.negation_map, "seconds": wall,
+                })
+            }
+            Err(e) => json!({"error": e.to_string(), "seconds": wall}),
+        };
+    } else {
+        report["rho"] = Value::Null;
+    }
+    let ic_ok = !params.index_calculus || report["index_calculus"]["verified"] == true;
+    let rho_ok = !params.rho || report["rho"]["verified"] == true;
+    report["status"] = json!(if ic_ok && rho_ok {
+        "complete"
+    } else {
+        "failed"
+    });
+    report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
+    report["notes"] = json!(notes);
+    Ok(report)
+}
+
+/// `run` on either engine.
+pub fn run_any(prep: AnyPrepared, params: &RunParams) -> Result<Value, String> {
+    match prep {
+        AnyPrepared::Hec(p) => run(p, params),
+        AnyPrepared::Super(p) => run(p, params),
+    }
+}
+
+/// Prepare and run, drawing a random curve again (seed + 1, + 2, …) while
+/// its prime subgroup is missing or below `spec.n_bits.0` bits; the last
+/// draw accepts any subgroup. The report records the seed used and the
+/// number of draws.
+pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
+    const DRAWS: u64 = 6;
+    let mut last_err = String::new();
+    for draw in 0..DRAWS {
+        let mut s = spec.clone();
+        s.seed = spec.seed.wrapping_add(draw);
+        let prep = prepare(&s)?;
+        let random = match &prep {
+            AnyPrepared::Hec(p) => p.source == Source::Random,
+            AnyPrepared::Super(p) => p.source == Source::Random,
+        };
+        let mut pr = params.clone();
+        if random && draw + 1 < DRAWS {
+            pr.min_subgroup_bits = spec.n_bits.0;
+        }
+        match run_any(prep, &pr) {
+            Ok(mut v) => {
+                v["curve_draws"] = json!(draw + 1);
+                return Ok(v);
+            }
+            Err(e)
+                if random
+                    && draw + 1 < DRAWS
+                    && (e.starts_with("subgroup too small")
+                        || e.starts_with("no prime subgroup")) =>
+            {
+                last_err = e;
+            }
+            Err(e) => return Err(e),
+        }
+    }
+    Err(last_err)
+}
+
+/// Curve facts and the bound plan, without solving.
+pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams) -> Value {
+    let g = prep.genus as usize;
+    let deg_f = prep.curve.rhs_degree();
+    let (ell, r) = best_line_degree(prep.m, deg_f);
+    let shape = LineShape {
+        residual: r,
+        degree: ell,
+        full_degree: (prep.m as usize * ell).max(deg_f),
+    };
+    let plan_walk = plan_bounds(
+        prep.p,
+        prep.genus,
+        prep.m,
+        None,
+        params.extra,
+        params.anchors,
+        params.fb_cap,
+        g.max(2) + 2,
+    );
+    let plan_lines = plan_bounds(
+        prep.p,
+        prep.genus,
+        prep.m,
+        Some(shape),
+        params.extra,
+        params.anchors,
+        params.fb_cap,
+        g.max(2) + 2,
+    );
+    let profile = if prep.m == 2 && (2..=4).contains(&prep.genus) {
+        super::instances::cartier_manin_profile(prep.curve.rhs(), prep.curve.field())
+            .ok()
+            .map(|c| json!({"p_rank": c.p_rank, "one_step_rank": c.one_step_rank, "l_mod_p": c.l_mod_p}))
+    } else {
+        None
+    };
+    json!({
+        "schema_version": 1, "schema": "ic.hec.inspect/v1", "operation": "hec-inspect",
+        "status": "complete",
+        "shape": shape_json(prep),
+        "order": prep.order.as_ref().map(|h| h.to_string()),
+        "order_bits": prep.order.as_ref().map(|h| h.bits()),
+        "order_source": prep.order_source,
+        "subgroup": prep.planted.as_ref().map(|pl| json!({"n": pl.n.to_string(), "n_bits": pl.n.bits()})),
+        "counting_work": counting_work(prep.p, prep.genus, prep.curve.rhs_degree()).to_string(),
+        "counting_cap": COUNTING_CAP.to_string(),
+        "cartier_manin": profile,
+        "line_relations": {"degree": ell, "residual_degree": r, "walk_degree": g,
+            "note": if r < g { "lines leave fewer points to split than a reduced divisor has: use --relations lines (the auto choice)" } else { "lines leave as many points as the walk: no smoothness gain, but no group operation per trial" }},
+        "reduced_factor_base": (g <= 4).then(|| json!({
+            "fb_limit": (prep.p as f64).powf(1.0 - 1.0 / g as f64).round() as u64,
+            "large_primes": 2,
+            "note": "Gaudry–Thomé–Thériault–Diem double large primes: a base of about p^(1-1/g) degree-1 places, the other degree-1 places as large primes (run with --bound 1 --fb-limit N --large-primes 2)",
+        })),
+        "plan_walk": plan_walk, "plan_lines": plan_lines,
+        "bound_walk": chosen_bound(&plan_walk), "bound_lines": chosen_bound(&plan_lines),
+        "pcc": "unverified",
+    })
+}
+
+/// `inspect` on either engine.
+pub fn inspect_any(prep: &AnyPrepared, params: &RunParams) -> Value {
+    match prep {
+        AnyPrepared::Hec(p) => inspect(p, params),
+        AnyPrepared::Super(p) => inspect(p, params),
+    }
+}
+
+/// The planted instance as JSON (`None` when the order is not known yet).
+pub fn instance_json<C: IndexCalculusCurveExt + ElemJson>(prep: &Prepared<C>) -> Value {
+    json!({
+        "schema_version": 1, "schema": "ic.hec.instance/v1", "operation": "hec-instance",
+        "status": if prep.planted.is_some() { "complete" } else { "stopped" },
+        "shape": shape_json(prep),
+        "field": prep.p,
+        "f": prep.curve.rhs().c,
+        "order": prep.order.as_ref().map(|h| h.to_string()),
+        "order_source": prep.order_source,
+        "instance": prep.planted.as_ref().map(|pl| json!({
+            "n": pl.n.to_string(), "n_bits": pl.n.bits(),
+            "d1": prep.curve.elem_json(&pl.d1), "d2": prep.curve.elem_json(&pl.d2),
+            "planted_k": pl.k.as_ref().map(|k| k.to_string()),
+        })),
+        "note": if prep.planted.is_some() { Value::Null } else {
+            json!("the group order is not known before relations are collected (it comes from the relation lattice): use `ic hec run`")
+        },
+    })
+}
+
+/// `instance_json` on either engine.
+pub fn instance_any(prep: &AnyPrepared) -> Value {
+    match prep {
+        AnyPrepared::Hec(p) => instance_json(p),
+        AnyPrepared::Super(p) => instance_json(p),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn quick(model: Model, genus: Option<u32>, source: Option<Source>) -> Value {
+        let mut spec = CurveSpec::new(model);
+        spec.genus = genus;
+        spec.source = source;
+        spec.n_bits = (12, 30);
+        let prep = prepare(&spec).unwrap();
+        let params = RunParams {
+            rho: true,
+            ..Default::default()
+        };
+        run_any(prep, &params).unwrap()
+    }
+
+    #[test]
+    fn smooth_probability_matches_small_cases() {
+        // Degree 2 over F_p: split polynomials are (p² + p)/2 of p².
+        let p = 7u64;
+        let want = (p * p + p) as f64 / 2.0 / (p * p) as f64;
+        assert!((smooth_probability(p, 2, 1) - want).abs() < 1e-12);
+        assert_eq!(smooth_probability(p, 3, 3), 1.0);
+        // Degree 3, B = 1: C(p + 2, 3) / p³ splitting polynomials.
+        let want = ((p + 2) * (p + 1) * p) as f64 / 6.0 / (p * p * p) as f64;
+        assert!((smooth_probability(p, 3, 1) - want).abs() < 1e-12);
+    }
+
+    #[test]
+    fn divisor_model_reduces_to_polynomials_and_counts_reduced_divisors() {
+        // m = 1: plain polynomial smoothness.
+        for (p, d, b) in [(7u64, 3usize, 1usize), (3, 10, 3), (101, 4, 2)] {
+            let a = divisor_smooth_probability(p, 1, d, b, SmoothKind::Walk, None);
+            let c = divisor_smooth_probability(p, 1, d, b, SmoothKind::Line, None);
+            let want = smooth_probability(p, d, b);
+            assert!(
+                (a - want).abs() < 1e-9 && (c - want).abs() < 1e-9,
+                "{p} {d} {b}"
+            );
+        }
+        // Genus 2, B = 1: reduced divisors of degree 2 with both points
+        // rational are {P, Q} with Q ≠ P̄ — about half of p² classes.
+        let v = divisor_smooth_probability(1009, 2, 2, 1, SmoothKind::Walk, None);
+        assert!((v - 0.5).abs() < 0.01, "{v}");
+    }
+
+    #[test]
+    fn hyperelliptic_genus_two_and_three_solve_and_verify() {
+        for g in [2u32, 3] {
+            let v = quick(Model::Hyperelliptic, Some(g), None);
+            assert_eq!(v["status"], "complete", "{v:#}");
+            assert_eq!(v["index_calculus"]["matches_planted"], true);
+            assert_eq!(v["rho"]["verified"], true);
+        }
+    }
+
+    #[test]
+    fn plane_quartics_solve_with_line_relations() {
+        for model in [Model::Picard, Model::QuarticY4] {
+            let mut spec = CurveSpec::new(model);
+            spec.n_bits = (16, 40);
+            let v = run_any(prepare(&spec).unwrap(), &RunParams::default()).unwrap();
+            assert_eq!(v["status"], "complete", "{v:#}");
+            assert_eq!(v["plan"]["relation_source"], "lines");
+            assert_eq!(v["plan"]["line_residual_degree"], 2);
+            assert_eq!(v["index_calculus"]["matches_planted"], true);
+        }
+    }
+
+    #[test]
+    fn random_curves_get_exact_or_lattice_orders() {
+        // Genus 3 over a small field: exact L-polynomial order.
+        let v = quick(Model::Hyperelliptic, Some(3), Some(Source::Random));
+        assert_eq!(v["status"], "complete", "{v:#}");
+        assert!(v["group"]["order_source"]
+            .as_str()
+            .unwrap()
+            .starts_with("L-polynomial"));
+        // Genus 20 over F_3: counting is above the cap, so the order comes
+        // from the relation lattice (a small cap keeps the test quick).
+        let mut spec = CurveSpec::new(Model::Hyperelliptic);
+        spec.genus = Some(20);
+        spec.n_bits = (8, 30);
+        let prep = prepare(&spec).unwrap();
+        let params = RunParams {
+            lattice_fb_cap: 120,
+            ..Default::default()
+        };
+        let v = run_any(prep, &params).unwrap();
+        assert_eq!(v["status"], "complete", "{v:#}");
+        assert!(v["group"]["order_source"]
+            .as_str()
+            .unwrap()
+            .starts_with("relation lattice"));
+    }
+}
