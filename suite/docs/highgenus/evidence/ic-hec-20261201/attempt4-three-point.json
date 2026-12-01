@@ -1,0 +1,45 @@
+{
+  "all_verified": false,
+  "cells_failed": 3,
+  "cells_run": 3,
+  "cells_skipped": 0,
+  "cells_verified": 0,
+  "operation": "hec-sweep",
+  "pcc": "unverified",
+  "rows": [
+    {
+      "genus": 2,
+      "model": "three-point",
+      "reason": "unsupported: no admissible exponent b for this m",
+      "seconds": 0.000176963,
+      "status": "failed"
+    },
+    {
+      "genus": 3,
+      "model": "three-point",
+      "reason": "budget exhausted: no three-point instance with a subgroup in range",
+      "seconds": 1.362475055,
+      "status": "failed"
+    },
+    {
+      "genus": 4,
+      "model": "three-point",
+      "reason": "unsupported: no admissible exponent b for this m",
+      "seconds": 0.000038434,
+      "status": "failed"
+    }
+  ],
+  "schema": "ic.hec.sweep/v1",
+  "schema_version": 1,
+  "seconds": 1.362700824,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "ebc67a35292fa61b3d033ed695375afcb7e0d38ee6d2b8fb938f7afb7bf832b1",
+    "git_commit": "8ead7c5826e168c8d7bcc004efb2b8086e70704e",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "failed"
+}

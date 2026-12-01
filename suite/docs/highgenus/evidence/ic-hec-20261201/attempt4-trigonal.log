@@ -1,0 +1,16 @@
+  trigonal       g=3   p=103 N=19 bits  B=1 |FB|=106 walk  trials=541 verified=true (2.04s)
+  trigonal       g=4   p=37 N=9 bits  B=1 |FB|=27 walk  trials=68550 verified=true (6.28s)
+  trigonal       g=5   failed: no prime subgroup of at least 8 bits and below 2^62 in a class of order dividing 1393020
+  trigonal       g=6   p=11 N=16 bits  B=2 |FB|=71 walk  trials=9483 verified=true (3.90s)
+  trigonal       g=7   p=11 N=16 bits  B=2 |FB|=79 walk  trials=1882 verified=true (1.98s)
+  trigonal       g=8   p=7 N=16 bits  B=3 |FB|=161 walk  trials=11023 verified=true (9.02s)
+  trigonal       g=9   p=5 N=16 bits  B=3 |FB|=52 walk  trials=9656 verified=true (7.15s)
+  trigonal       g=10  p=5 N=11 bits  B=4 |FB|=216 walk  trials=9735 verified=true (23.67s)
+  trigonal       g=11  p=5 N=17 bits  B=4 |FB|=202 walk  trials=22705 verified=true (11.77s)
+  trigonal       g=12  p=5 N=20 bits  B=4 |FB|=202 walk  trials=12711 verified=true (8.42s)
+Sweep: 10 cell(s) run, 9 verified, 0 skipped, 1 failed in 80.2s; all verified: false
+Report saved: final-trigonal.json
+
+real	1m20.381s
+user	1m23.200s
+sys	0m0.326s

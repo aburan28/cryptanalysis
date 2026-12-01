@@ -1,0 +1,9 @@
+  superelliptic  g=9   p=5 N=9 bits  B=3 |FB|=51 walk  trials=7859 verified=true (6.89s)
+  superelliptic  g=10  p=5 N=18 bits  B=4 |FB|=234 walk  trials=6722 verified=true (23.90s)
+  superelliptic  g=12  p=5 N=17 bits  B=4 |FB|=214 walk  trials=18450 verified=true (8.20s)
+Sweep: 3 cell(s) run, 3 verified, 0 skipped, 0 failed in 39.0s; all verified: true
+Report saved: final-super-b.json
+
+real	0m39.229s
+user	0m38.823s
+sys	0m0.336s

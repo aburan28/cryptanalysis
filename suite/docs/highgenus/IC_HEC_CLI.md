@@ -141,33 +141,41 @@ trials), `rho` (when asked), `notes`, `curve_draws`, `status`.
 ## Local development checks
 
 Functional matrix on a 4-core cloud container, `ca-ic hec sweep`, default
-options, seed 1, 2026-12-01, source commit `76ec12376` (clean), binary
-BLAKE3 `ebc67a35292fa61b…`. Not benchmark records: no isolation, single
+options, seed 1, 2026-12-01, source commit `c723779b8` (clean), binary
+BLAKE3 `7962114f942e451c…`. Not benchmark records: no isolation, single
 runs, timings for orientation only. `[pcc:unverified]`. Reports and logs of
-this run and of the earlier attempts (including the failed ones):
+this run and of every earlier attempt (failures included):
 [`evidence/ic-hec-20261201/`](evidence/ic-hec-20261201/).
 
-Hyperelliptic genus 2–32 (`--models hyperelliptic --genera 2..32`): 31 of 31
-verified, 101.1 s in total.
+| sweep | cells verified | s |
+|:--|--:|--:|
+| hyperelliptic, genus 2–32 | 31 / 31 | 104.0 |
+| Picard and `y⁴ = f₃` (genus 3), with rho | 2 / 2 | 1.9 |
+| superelliptic, genus 3–7, 9, 10, 12 | 8 / 8 | 94.4 |
+| trigonal, genus 3–12 | 10 / 10 | 87.8 |
+| three-point, genus 5 | 1 / 1 | 128.8 |
+
+Hyperelliptic rows (sample; `trials` counts relation trials, the lattice
+order phase included):
 
 | g | p | source | B | places | relation trials | N bits | s |
 |--:|--:|:--|--:|--:|--:|--:|--:|
-| 2 | 641 | jacobi | 1 | 600 | 682 | 19 | 0.17 |
-| 3 | 281 | jacobi | 1 | 294 | 879 | 17 | 0.17 |
-| 4 | 127 | jacobi | 1 | 110 | 2,610 | 19 | 0.12 |
-| 5 | 23 | jacobi | 2 | 200 | 4,893 | 18 | 0.10 |
+| 2 | 641 | jacobi | 1 | 600 | 682 | 19 | 0.16 |
+| 3 | 281 | jacobi | 1 | 294 | 879 | 17 | 0.20 |
+| 4 | 127 | jacobi | 1 | 110 | 2,610 | 19 | 0.14 |
+| 5 | 23 | jacobi | 2 | 200 | 4,893 | 18 | 0.09 |
 | 8 | 103 | jacobi | 2 | 5,508 | 218,496 | 34 | 4.70 |
-| 9 | 5 | random | 4 | 223 | 740 | 17 | 0.27 |
-| 12 | 5 | random | 4 | 192 | 3,257 | 26 | 0.27 |
-| 16 | 3 | random | 6 | 170 | 974 | 18 | 0.40 |
-| 20 | 3 | random | 6 | 186 | 6,419 | 21 | 1.45 |
-| 24 | 3 | random | 7 | 469 | 13,817 | 16 | 2.60 |
-| 28 | 3 | random | 7 | 499 | 89,502 | 25 | 7.31 |
-| 32 | 3 | random | 7 | 535 | 406,107 | 42 | 26.99 |
+| 9 | 5 | random | 4 | 223 | 740 | 17 | 0.22 |
+| 12 | 5 | random | 4 | 192 | 3,257 | 26 | 0.22 |
+| 16 | 3 | random | 6 | 170 | 974 | 18 | 0.44 |
+| 20 | 3 | random | 6 | 186 | 6,419 | 21 | 1.36 |
+| 24 | 3 | random | 7 | 469 | 13,817 | 16 | 2.55 |
+| 28 | 3 | random | 7 | 499 | 89,502 | 25 | 7.90 |
+| 32 | 3 | random | 7 | 535 | 406,107 | 42 | 27.73 |
 
-(every genus is in the sweep's JSON; rows shown are a sample.) On the genus-32
-instance, rho on the same 42-bit subgroup took 3.57 million walk group
-operations and 279 s; index calculus about 27 s (single run).
+On the genus-32 instance (a separate `run --genus 32 --rho`, earlier binary), rho
+on the same 42-bit subgroup took 3.57 million walk group operations and
+279 s; index calculus about 27 s (single run).
 
 Plane quartics (`--models picard,quartic-y4 --genera 3 --rho`): both verified
 with line relations at `p = 313`, `N` 17 bits, 324 places, 490 and 568 line
