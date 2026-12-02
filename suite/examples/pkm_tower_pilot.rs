@@ -1187,6 +1187,15 @@ enum Control {
     /// `e`'s (quadratic); a degree-2 Velu level is cleared by a resultant
     /// redundantly saturable (`--sym-saturation`). Kummer scale is absorbed.
     Sym,
+    /// The Riemann–Roch (function-coefficient) presentation: the same
+    /// symmetrised Graeffe tower as `Sym`, but the summation condition
+    /// `S̃_{m+1}(e; x_R) = 0` is replaced by its rational parametrisation.
+    /// A decomposition `ΣP_i = −Q` is the zero divisor of one
+    /// `f = φ_top + Σ_{j=1}^{m−1} u_j φ_j + a_0` in `L((m+1)O)` with
+    /// `f(Q) = 0` (`a_0` linear in `u`); its norm
+    /// `N(f) = A(X)² − B(X)²(X³ + aX + b)` is `±(X − x_R)·Π(X − x_i)`, so
+    /// `e^{(0)}` is quadratic in the `m − 1` unknowns `u` (`rr_system`).
+    Rr,
 }
 
 impl Control {
@@ -1198,6 +1207,7 @@ impl Control {
             Control::Naive => "naive",
             Control::Null => "null",
             Control::Sym => "sym",
+            Control::Rr => "rr",
         }
     }
 }
@@ -1389,6 +1399,10 @@ fn system(
     if control == Control::Det {
         let (eqs, n, sol) = det_system(tower, curve, m, target);
         return (eqs, n, sol, (1 + m)..(1 + m + m * t));
+    }
+    if control == Control::Rr {
+        let (eqs, n, sol) = rr_system(tower, curve, m, target);
+        return (eqs, n, sol, 0..0);
     }
     let n = m * t + (m - 2);
     let mut eqs = summation(tower, curve, m, n, target.x_r);
@@ -1833,7 +1847,6 @@ fn sym_system(
         }
     }
     let n = m * t + nw;
-    let var = |j: usize, k: usize| Pol::var(n, j * m + k);
     let mut eqs = Vec::new();
     let mut s = Pol::zero(n);
     for (al, c) in semaev_symmetric(m, target.x_r, curve.a, curve.b, p) {
@@ -1853,6 +1866,32 @@ fn sym_system(
         s.terms.insert(e, c);
     }
     eqs.push(s);
+    eqs.extend(sym_tower_levels(tower, m, n, &wix, p));
+    let sol = target.solution.as_ref().map(|raw| {
+        let mut v = vec![0u64; n];
+        for j in 0..t {
+            let ys: Vec<u64> = (0..m).map(|i| raw[i * t + j]).collect();
+            v[j * m..(j + 1) * m].copy_from_slice(&elementary(&ys, p));
+            if let (Some(wi), Step::Velu { xi, .. }) = (wix[j], &tower.steps[j]) {
+                let l = ys.iter().fold(1u64, |a, &y| mulm(a, subm(y, *xi, p), p));
+                v[wi] = invm(l, p);
+            }
+        }
+        v
+    });
+    (eqs, n, sol)
+}
+
+/// The level equations of the symmetrised tower, shared by `sym_system`
+/// and `rr_system`: variables `E^{(j)}_k` at `j*m + (k - 1)`, `j < t`; a
+/// Dickson or Kummer level is the Graeffe map `G(E^{(j)}) = E^{(j+1)}`, a
+/// degree-2 Velu level its cleared resultant, and the top level is matched
+/// to `(C(m,k) c^k)_k`. `wix[j]` is the optional saturation variable of a
+/// Velu level (`--sym-saturation`).
+fn sym_tower_levels(tower: &Tower, m: usize, n: usize, wix: &[Option<usize>], p: u64) -> Vec<Pol> {
+    let t = tower.t;
+    let var = |j: usize, k: usize| Pol::var(n, j * m + k);
+    let mut eqs = Vec::new();
     for j in 0..t {
         let lvl: Vec<Pol> = (0..m).map(|k| var(j, k)).collect();
         let next_e = |k: usize| -> Pol {
@@ -1888,16 +1927,181 @@ fn sym_system(
             }
         }
     }
+    eqs
+}
+
+// ── Riemann–Roch (function-coefficient) presentation ───────────────
+
+/// Solve `M c = rhs` over `F_p` for a consistent, possibly overdetermined
+/// system with a unique solution; `None` if it is inconsistent or
+/// underdetermined.
+fn solve_linear_mod(mut mat: Vec<Vec<u64>>, mut rhs: Vec<u64>, p: u64) -> Option<Vec<u64>> {
+    let rows = mat.len();
+    let cols = mat.first().map_or(0, |r| r.len());
+    let mut piv_row = 0usize;
+    let mut pivot_of = vec![usize::MAX; cols];
+    for c in 0..cols {
+        let r = (piv_row..rows).find(|&r| mat[r][c] != 0)?;
+        mat.swap(r, piv_row);
+        rhs.swap(r, piv_row);
+        let inv = invm(mat[piv_row][c], p);
+        for k in c..cols {
+            mat[piv_row][k] = mulm(mat[piv_row][k], inv, p);
+        }
+        rhs[piv_row] = mulm(rhs[piv_row], inv, p);
+        for r in 0..rows {
+            if r != piv_row && mat[r][c] != 0 {
+                let f = mat[r][c];
+                for k in c..cols {
+                    mat[r][k] = subm(mat[r][k], mulm(f, mat[piv_row][k], p), p);
+                }
+                rhs[r] = subm(rhs[r], mulm(f, rhs[piv_row], p), p);
+            }
+        }
+        pivot_of[c] = piv_row;
+        piv_row += 1;
+    }
+    if (piv_row..rows).any(|r| rhs[r] != 0) {
+        return None;
+    }
+    Some((0..cols).map(|c| rhs[pivot_of[c]]).collect())
+}
+
+/// The norm cofactor of the generic `f ∈ L((m+1)O)` through `Q = (x_q, y_q)`.
+///
+/// `f = φ_m + Σ_{j=1}^{m−1} u_j φ_j + a_0`, `φ` the Weierstrass basis in pole
+/// order (`riemann_roch_basis`), `u_j` the variables at `u_base + j − 1`,
+/// `a_0 = −(φ_m(Q) + Σ u_j φ_j(Q))`. Writing `f = A(X) + B(X) y`,
+/// `N(f) = A² − B²(X³ + aX + b)` has degree `m + 1` and leading coefficient
+/// `±1`, and `N(x_q) = f(Q) f(−Q) = 0` identically in `u`. Returns the
+/// coefficients `g_0 … g_{m−1}` (low → high) of the monic
+/// `G(X) = ±N(X)/(X − x_q)`, each of degree at most two in `u`. The zeros of
+/// `f` other than `Q` are exactly the points `(x, −A(x)/B(x))` over the roots
+/// `x` of `G` (where `B(x) ≠ 0`), so `G = Π(X − x_i)` for every
+/// decomposition `ΣP_i = −Q` with `f` through the `P_i`.
+fn rr_norm_cofactor(
+    curve: &PrimeCurve,
+    m: usize,
+    x_q: u64,
+    y_q: u64,
+    n: usize,
+    u_base: usize,
+) -> Vec<Pol> {
+    let p = curve.p;
+    let basis = riemann_roch_basis(m + 1);
+    let top = m;
+    let phi_at_q = |j: usize| {
+        let (xp, yp) = basis[j];
+        mulm(powm(x_q, xp as u64, p), powm(y_q, yp as u64, p), p)
+    };
+    let mut coef: Vec<Pol> = vec![Pol::zero(n); m + 1];
+    coef[top] = Pol::constant(n, 1, p);
+    let mut a0 = Pol::constant(n, subm(0, phi_at_q(top), p), p);
+    for j in 1..top {
+        coef[j] = Pol::var(n, u_base + j - 1);
+        a0 = a0.sub(&coef[j].scale(phi_at_q(j), p), p);
+    }
+    coef[0] = a0;
+    // A(X), B(X): coefficients (low → high) as polynomials in u.
+    let deg_a = basis.iter().filter(|b| b.1 == 0).map(|b| b.0 as usize).max().unwrap_or(0);
+    let deg_b = basis.iter().filter(|b| b.1 == 1).map(|b| b.0 as usize).max().unwrap_or(0);
+    let mut a_x = vec![Pol::zero(n); deg_a + 1];
+    let mut b_x = vec![Pol::zero(n); deg_b + 1];
+    for (j, &(xp, yp)) in basis.iter().enumerate() {
+        let slot = if yp == 0 { &mut a_x } else { &mut b_x };
+        slot[xp as usize] = slot[xp as usize].add(&coef[j], p);
+    }
+    let f_e: Vec<Pol> = [curve.b, curve.a, 0, 1].iter().map(|&c| Pol::constant(n, c, p)).collect();
+    let aa = pz_mul(&a_x, &a_x, n, p);
+    let bb = pz_mul(&pz_mul(&b_x, &b_x, n, p), &f_e, n, p);
+    let neg_bb: Vec<Pol> = bb.iter().map(|c| c.scale(p - 1, p)).collect();
+    let mut norm = pz_add(&aa, &neg_bb, n, p);
+    norm.resize(m + 2, Pol::zero(n));
+    // Leading coefficient: +1 for an even top pole order (A monic), −1 for odd.
+    let lc = if (m + 1).is_multiple_of(2) { 1 } else { p - 1 };
+    assert!(
+        norm[m + 1].terms.len() == 1 && norm[m + 1].eval(&vec![0; n], p) == lc,
+        "N(f) does not have degree m + 1 with leading coefficient ±1"
+    );
+    // Synthetic division by (X − x_q): G_{m} = N_{m+1}, G_{k−1} = N_k + x_q G_k.
+    let mut g = vec![Pol::zero(n); m + 1];
+    g[m] = norm[m + 1].clone();
+    for k in (1..=m).rev() {
+        g[k - 1] = norm[k].add(&g[k].scale(x_q, p), p);
+    }
+    let rem = norm[0].add(&g[0].scale(x_q, p), p);
+    assert!(rem.terms.values().all(|&c| c == 0), "N(f) is not divisible by X − x_q");
+    // Monic: divide by lc = ±1.
+    (0..m).map(|k| if lc == 1 { g[k].clone() } else { g[k].scale(p - 1, p) }).collect()
+}
+
+/// The Riemann–Roch presentation (`Control::Rr`): variables `E^{(j)}_k` at
+/// `j*m + (k − 1)` exactly as in `sym_system`, then `u_1 … u_{m−1}` at
+/// `m*t + (i − 1)`. Equations: `scale^k E^{(0)}_k = (−1)^k g_{m−k}(u)`
+/// (`k = 1..m`, quadratic; `rr_norm_cofactor` with `Q = (x_R, y_q)`, `y_q`
+/// the canonical square root), then the symmetrised tower levels
+/// (`sym_tower_levels`). No summation polynomial is built: the `m`
+/// parametrisation quadrics replace `S̃_{m+1}`, whose degree in the `e`'s is
+/// `2^{m−1}`. `n = m t + m − 1` variables, `m t + m` equations.
+///
+/// Solution set. Over `F_p`, an `E^{(0)}` solution is the elementary
+/// symmetric vector of an abscissa multiset `{y_i}` whose tower values reach
+/// `c` (the levels are `sym`'s), and of `G = Π(X − scale·y_i) = N(f)/(X − x_R)`
+/// for an `f` through `Q`; when the `x_i` are distinct and differ from
+/// `x_R`, `f` vanishes at one point over each `x_i` and the points sum to
+/// `−Q`, i.e. the multiset is a decomposition of `±R`, the same predicate as
+/// `S̃_{m+1}(e; x_R) = 0` (Semaev). Off that domain the presentations may
+/// differ (as `det` does, section 14 of the KT-002 protocol).
+fn rr_system(
+    tower: &Tower,
+    curve: &PrimeCurve,
+    m: usize,
+    target: &Target,
+) -> (Vec<Pol>, usize, Option<Vec<u64>>) {
+    let p = curve.p;
+    let t = tower.t;
+    assert!(m >= 2, "the rr presentation needs m >= 2");
+    assert!(
+        tower.steps.iter().all(|s| !matches!(s, Step::VeluOdd { .. })),
+        "the rr presentation does not support odd-degree Velu levels (VeluOdd): use the raw presentation"
+    );
+    let n = m * t + (m - 1);
+    let u_base = m * t;
+    let y_q = canonical_sqrt(curve, target.x_r);
+    let g = rr_norm_cofactor(curve, m, target.x_r, y_q, n, u_base);
+    let mut eqs = Vec::with_capacity(m + m * t);
+    for k in 1..=m {
+        // e_k(x) = (−1)^k g_{m−k};  e_k(x) = scale^k e_k(y) = scale^k E^{(0)}_k.
+        let ek = if k % 2 == 0 { g[m - k].clone() } else { g[m - k].scale(p - 1, p) };
+        let lhs = Pol::var(n, k - 1).scale(powm(tower.scale, k as u64, p), p);
+        eqs.push(lhs.sub(&ek, p));
+    }
+    eqs.extend(sym_tower_levels(tower, m, n, &vec![None; t], p));
     let sol = target.solution.as_ref().map(|raw| {
         let mut v = vec![0u64; n];
         for j in 0..t {
             let ys: Vec<u64> = (0..m).map(|i| raw[i * t + j]).collect();
             v[j * m..(j + 1) * m].copy_from_slice(&elementary(&ys, p));
-            if let (Some(wi), Step::Velu { xi, .. }) = (wix[j], &tower.steps[j]) {
-                let l = ys.iter().fold(1u64, |a, &y| mulm(a, subm(y, *xi, p), p));
-                v[wi] = invm(l, p);
-            }
         }
+        // The planted function: through P_i' and Q with ΣP_i' + Q = O.
+        assert_eq!(target.ys.len(), m, "a planted target carries its ordinates");
+        let flip = target.y_r != subm(0, y_q, p);
+        let pts: Vec<(u64, u64)> = target
+            .xs
+            .iter()
+            .zip(&target.ys)
+            .map(|(&x, &y)| (x, if flip { subm(0, y, p) } else { y }))
+            .chain(std::iter::once((target.x_r, y_q)))
+            .collect();
+        let basis = riemann_roch_basis(m + 1);
+        let phi = |j: usize, (x, y): (u64, u64)| {
+            let (xp, yp) = basis[j];
+            mulm(powm(x, xp as u64, p), powm(y, yp as u64, p), p)
+        };
+        let mat: Vec<Vec<u64>> = pts.iter().map(|&pt| (0..m).map(|j| phi(j, pt)).collect()).collect();
+        let rhs: Vec<u64> = pts.iter().map(|&pt| subm(0, phi(m, pt), p)).collect();
+        let c = solve_linear_mod(mat, rhs, p).expect("the planted points determine one f in L((m+1)O)");
+        v[u_base..u_base + m - 1].copy_from_slice(&c[1..m]);
         v
     });
     (eqs, n, sol)
@@ -2295,6 +2499,12 @@ struct Args {
     construct_only: bool,
     /// Paired x / affine / Möbius presentations of one planted tower system.
     presentation_panel: bool,
+    /// `--tower-presentation raw|sym|det|rr`: the system the `tower` control
+    /// builds. `raw` (the default) is PKM's; the others build that
+    /// presentation of the same decomposition problem while the row keeps
+    /// `control: "tower"` (and says which in `presentation`), so a lead-sweep
+    /// lead can pair a presentation with the raw baseline cell by cell.
+    tower_presentation: Control,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -2351,6 +2561,7 @@ fn default_args() -> Args {
         aux_supersingular: false,
         construct_only: false,
         presentation_panel: false,
+        tower_presentation: Control::Tower,
     }
 }
 
@@ -2420,9 +2631,19 @@ fn parse_args() -> Args {
                         "naive" => Control::Naive,
                         "sym" => Control::Sym,
                         "det" => Control::Det,
+                        "rr" => Control::Rr,
                         other => panic!("unknown control `{other}` (the ladder has its own flags)"),
                     })
                     .collect()
+            }
+            "--tower-presentation" => {
+                a.tower_presentation = match v.as_str() {
+                    "raw" => Control::Tower,
+                    "sym" => Control::Sym,
+                    "det" => Control::Det,
+                    "rr" => Control::Rr,
+                    other => panic!("unknown --tower-presentation `{other}` (raw, sym, det, rr)"),
+                }
             }
             "--t-min" => a.t_min = v.parse().expect("--t-min"),
             "--max-t" => a.max_t = v.parse().expect("--max-t"),
@@ -2732,10 +2953,17 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
             targets.push(random_target(&curve, &mut rng));
         }
     }
+    // The presentation the tower control builds (`--tower-presentation`);
+    // every other control builds itself.
+    let built = if cell.control == Control::Tower {
+        a.tower_presentation
+    } else {
+        cell.control
+    };
     let mut any_finished = false;
     for (k, target) in targets.iter().enumerate() {
         let (eqs, n, sol, towers) = system(
-            cell.control,
+            built,
             &tower,
             &curve,
             cell.m,
@@ -2743,7 +2971,7 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
             cell.g,
             &mut rng,
         );
-        if a.engine == Engine::Tower && matches!(cell.control, Control::Naive | Control::Sym | Control::Det) {
+        if a.engine == Engine::Tower && matches!(built, Control::Naive | Control::Sym | Control::Det | Control::Rr) {
             // The naive control has no tower to rewrite by.
             continue;
         }
@@ -2752,7 +2980,7 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
                 "{}-m{}-{}-t{}-g{}-{}{}-p{}",
                 cell.kind.name(),
                 cell.m,
-                cell.control.name(),
+                built.name(),
                 cell.t,
                 cell.g,
                 if target.planted { "planted" } else { "random" },
@@ -2777,6 +3005,7 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
                 "kind": cell.kind.name(),
                 "m": cell.m,
                 "control": cell.control.name(),
+                "presentation": built.name(),
                 "t": cell.t,
                 "N": cell.m * cell.t,
                 "V_size": tower.size,
@@ -2842,6 +3071,7 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
             "kind": cell.kind.name(),
             "m": cell.m,
             "control": cell.control.name(),
+            "presentation": built.name(),
             "t": cell.t,
             "N": cell.m * cell.t,
             "V_size": tower.size,
@@ -3153,6 +3383,7 @@ fn main() {
                     Control::Naive => m == 2 && kind == Kind::Kummer,
                     Control::Ladder => false,
                     Control::Sym => m >= 2,
+                    Control::Rr => m >= 2,
                 })
                 .collect();
             // m ≥ 3 needs m distinct base abscissae, so |V| ≥ 4.
@@ -4063,5 +4294,158 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// The rr norm cofactor is `Π(X − x_i)` for a function through planted
+    /// points: checked pointwise against the curve's group law, both parities
+    /// of the top pole order, with and without a sign flip of the target.
+    #[test]
+    fn rr_norm_cofactor_matches_planted_points() {
+        let mut checked = 0;
+        for &p in &[7681u64, 786_433] {
+            let mut rng = StdRng::seed_from_u64(0x5252_4e4f ^ p);
+            for m in 2..=5usize {
+                for _ in 0..8 {
+                    let tower = kummer(p, 3, &mut rng);
+                    let (curve, on) = target_curve(p, &tower, m, &mut rng);
+                    let Some(target) = plant(&curve, &tower, m, &on, &mut rng) else { continue };
+                    let (eqs, n, sol, _) = system(Control::Rr, &tower, &curve, m, &target, 1, &mut rng);
+                    let sol = sol.expect("planted");
+                    for (k, e) in eqs.iter().enumerate() {
+                        assert_eq!(e.eval(&sol, p), 0, "p={p} m={m}: equation {k}");
+                    }
+                    // E^(0) at the planted solution is e(y) of the planted abscissae.
+                    let ys: Vec<u64> = target.xs.iter().map(|&x| mulm(x, invm(tower.scale, p), p)).collect();
+                    assert_eq!(sol[..m].to_vec(), elementary(&ys, p));
+                    assert_eq!(n, m * tower.t + m - 1);
+                    checked += 1;
+                }
+            }
+        }
+        assert!(checked >= 40, "only {checked} planted systems checked");
+    }
+
+    /// Every rr equation vanishes at the planted solution for every kind the
+    /// sym presentation supports (Kummer, Dickson, degree-2 Velu), m = 2..5.
+    #[test]
+    fn rr_planted_solution_satisfies_system() {
+        let mut checked = 0;
+        let p = 786_433u64;
+        for kind in [Kind::Kummer, Kind::Dickson, Kind::Isogeny] {
+            for t in 2..=3usize {
+                for m in 2..=5usize {
+                    if (1usize << t) < m {
+                        continue;
+                    }
+                    let mut rng = StdRng::seed_from_u64(0x7272 ^ ((kind as u64) << 8) ^ ((t as u64) << 4) ^ m as u64);
+                    let tower = build_tower(kind, p, t, &[2], &mut rng);
+                    let (curve, on) = target_curve(p, &tower, m, &mut rng);
+                    for _ in 0..3 {
+                        let target = loop {
+                            if let Some(target) = plant(&curve, &tower, m, &on, &mut rng) {
+                                break target;
+                            }
+                        };
+                        let (eqs, n, sol, _) = system(Control::Rr, &tower, &curve, m, &target, 1, &mut rng);
+                        let sol = sol.expect("planted");
+                        assert_eq!(sol.len(), n);
+                        for (k, e) in eqs.iter().enumerate() {
+                            assert_eq!(e.eval(&sol, p), 0, "kind={} t={t} m={m}: equation {k}", kind.name());
+                        }
+                        // The parametrisation equations are quadrics; the levels keep sym's degrees.
+                        assert!(eqs[..m].iter().all(|e| e.degree() <= 2));
+                        checked += 1;
+                    }
+                }
+            }
+        }
+        assert!(checked >= 50, "only {checked} systems checked");
+    }
+
+    /// On small cells the rr system's F_p-solutions, projected to E^(0), are
+    /// the sym system's (Semaev's) on the comparison domain: abscissae
+    /// pairwise distinct, all on the curve, none equal to x_R. The planted
+    /// multiset is in both.
+    #[test]
+    fn rr_e0_solution_set_equals_sym() {
+        use std::collections::BTreeSet;
+        // Roots of the monic polynomial with elementary symmetric functions
+        // `e` of `y`, mapped to abscissae `x = scale * y`; None unless it
+        // splits into distinct roots over F_p.
+        fn abscissae(e: &[u64], scale: u64, p: u64) -> Option<Vec<u64>> {
+            let m = e.len();
+            let eval = |z: u64| {
+                let mut acc = 1u64; // monic: z^m - e1 z^{m-1} + ...
+                for (k, &ek) in e.iter().enumerate() {
+                    let c = if k % 2 == 0 { subm(0, ek, p) } else { ek };
+                    acc = addm(mulm(acc, z, p), c, p);
+                }
+                acc
+            };
+            let roots: Vec<u64> = (0..p).filter(|&z| eval(z) == 0).collect();
+            (roots.len() == m).then(|| roots.iter().map(|&y| mulm(y, scale, p)).collect())
+        }
+        let mut cells = 0;
+        for kind in [Kind::Kummer, Kind::Dickson] {
+            for &(p, t, m) in &[(137u64, 2usize, 2usize), (137, 2, 3), (137, 3, 3), (4073, 2, 2), (4073, 2, 3), (4073, 3, 3)] {
+                let mut rng = StdRng::seed_from_u64(0x5252 ^ p ^ ((t as u64) << 8) ^ ((m as u64) << 16) ^ ((kind as u64) << 24));
+                let tower = build_tower(kind, p, t, &[2], &mut rng);
+                let (curve, on) = target_curve(p, &tower, m, &mut rng);
+                let target = loop {
+                    if let Some(target) = plant(&curve, &tower, m, &on, &mut rng) {
+                        break target;
+                    }
+                };
+                let on_set: BTreeSet<u64> = on.iter().copied().collect();
+                let domain = |xs: &Vec<u64>| {
+                    !xs.contains(&target.x_r)
+                        && xs.iter().collect::<BTreeSet<_>>().len() == xs.len()
+                        && xs.iter().all(|x| on_set.contains(x))
+                };
+                let project = |sols: &[Vec<u64>]| -> BTreeSet<Vec<u64>> {
+                    sols.iter()
+                        .filter_map(|s| abscissae(&s[..m], tower.scale, p))
+                        .filter(|xs| domain(xs))
+                        .map(|mut xs| { xs.sort_unstable(); xs })
+                        .collect()
+                };
+                let (sym_eqs, sn, _, _) = system(Control::Sym, &tower, &curve, m, &target, 1, &mut rng);
+                let sym_set = project(&f4_solutions(&sym_eqs, sn, p).expect("sym solutions"));
+                let (rr_eqs, rn, _, _) = system(Control::Rr, &tower, &curve, m, &target, 1, &mut rng);
+                let rr_sols = f4_solutions(&rr_eqs, rn, p).expect("rr solutions");
+                for s in &rr_sols {
+                    assert!(rr_eqs.iter().all(|e| e.eval(s, p) == 0));
+                }
+                let rr_set = project(&rr_sols);
+                let mut planted = target.xs.clone();
+                planted.sort_unstable();
+                assert!(sym_set.contains(&planted), "kind={} p={p} t={t} m={m}: sym misses the planted multiset", kind.name());
+                assert!(rr_set.contains(&planted), "kind={} p={p} t={t} m={m}: rr misses the planted multiset", kind.name());
+                assert_eq!(rr_set, sym_set, "kind={} p={p} t={t} m={m}", kind.name());
+                println!("rr solution set kind={} p={p} t={t} m={m} sym={} rr={} (rr raw solutions {})", kind.name(), sym_set.len(), rr_set.len(), rr_sols.len());
+                cells += 1;
+            }
+        }
+        assert_eq!(cells, 12);
+    }
+
+    /// `--tower-presentation rr` builds the rr system for the tower control
+    /// and labels the row `control: tower, presentation: rr`.
+    #[test]
+    fn tower_presentation_flag_routes_the_tower_control() {
+        let mut a = default_args();
+        a.tower_presentation = Control::Rr;
+        a.ms = vec![2];
+        a.planted = 1;
+        a.random = 0;
+        let cell = Cell { kind: Kind::Kummer, m: 2, control: Control::Tower, t: 2, g: 1 };
+        let mut sink = Sink { rows: Vec::new(), file: None };
+        run_cell(&cell, &a, &mut sink);
+        assert_eq!(sink.rows.len(), 1);
+        let row = &sink.rows[0];
+        assert_eq!(row["control"], "tower");
+        assert_eq!(row["presentation"], "rr");
+        assert_eq!(row["n_vars"], 2 * 2 + 1);
+        assert_eq!(row["planted_ok"], true);
     }
 }
