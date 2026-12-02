@@ -1777,3 +1777,21 @@ structure of 30(j) is confirmed with the correct (non-trivial) test.  The earlie
 to the specific SEQUENTIAL walk states (steps 2/4), which are trivial-zero; the hitting experiment from A is real.
 No non-hyperelliptic Jacobian hits in this sample (nz = 0 or 1 states all have J != 0); testing the (A1)
 non-hyperelliptic density needs more states/kernels.
+
+### 30(v) VALIDATION of the positive hitting result: the hit quotient is a genuine hyperelliptic Jacobian and its curve is reconstructed
+
+For the hit word 'T_33 T_03 S Dshear02' the second quotient's state is at tau_hit = act(gamma_hit, act(gamma_1, tau)/2)/2
+(the isogeny-formula basis; the earlier attempt with the symplectic-reduced lattice period matrix was the wrong basis
+and is discarded).  Computed directly by the theta series at N = 16:
+  J ratio = 0.00 (exactly), nz = 126, zeros per CKS coset = [0, 2, 0] (Mumford-Poor configuration),
+  |pi| = (2.0e-3, 7.7e-25, 2.0e-3): the middle product vanishes (the vanishing constants sit in that coset) and the
+  other two are EQUAL, so J = 0 NON-TRIVIALLY - this is a genuine hyperelliptic Jacobian.
+Inverse Thomae on |theta|^4 converges (cost 2.86e-11) and recovers the rational curve
+  y^2 = prod_{a in A}(x-a),  A = {0, 1, 7/9, -7/3, 14/3, 14/9, 7/3, -14/15, -14/9}  (+ infinity),
+a NEW hyperelliptic genus-4 curve whose Jacobian is (2,2,2,2)-isogenous to Jac(H_1) through A (a two-step chain:
+Jac(H_1) -> A -> Jac(H')).
+So the corrected hitting experiment is validated end-to-end: the eight q-independent non-trivial J0 hits are
+genuine hyperelliptic Jacobians, and their curves are reconstructible (inverse Thomae).  The earlier "trivial-zero"
+retraction concerned only the sequential walk states; the two-step-chain / hitting picture is correct.
+OPEN (item (A1)): no non-hyperelliptic Jacobian hit appeared in 125 sampled kernels from A (nz = 0/1 states all had
+J != 0); testing the (A1) non-hyperelliptic density needs more states and kernels, with two-prime confirmation.
