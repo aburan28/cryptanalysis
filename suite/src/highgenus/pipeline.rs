@@ -22,7 +22,12 @@
 //!   maximal minors, as in [`super::ic::lattice_index`]), and `D₁` is then
 //!   drawn inside `⟨FB⟩`;
 //! - `custom`: `y^m = F(x)` with the coefficients given, the order given or
-//!   computed as for `random`.
+//!   computed as for `random`;
+//! - `supersingular`: closed-form orders over any `p < 2^256`
+//!   ([`super::supersingular`]), `N` built first when it is well below `p`.
+//!
+//! Index calculus and rho refuse up front when their predicted cost is out
+//! of reach (factor-base cap, enumeration cap, `max_seconds`).
 //!
 //! The planted `k` is never used by the solver; the reported logarithm is
 //! verified by a scalar multiplication. Costs are group operations from the

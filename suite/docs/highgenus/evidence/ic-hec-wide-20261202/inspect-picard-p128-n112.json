@@ -1,0 +1,86 @@
+{
+  "bound_lines": null,
+  "bound_walk": null,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": null,
+  "line_relations": {
+    "degree": 1,
+    "note": "lines leave fewer points to split than a reduced divisor has: use --relations lines (the auto choice)",
+    "residual_degree": 2,
+    "walk_degree": 3
+  },
+  "operation": "hec-inspect",
+  "order": "16885123648783071983019157218880234951385211360582952784080485369477170511383300993271216809590479532294277569848384",
+  "order_bits": 383,
+  "order_source": "supersingular closed form #Jac = (p + 1)^3, checked by h·R = 0",
+  "pcc": "unverified",
+  "plan_lines": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "line_capacity": 2.742362880301508e+75,
+      "line_smooth_probability": 0.5,
+      "places_estimate": 2.5654767418013514e+38,
+      "predicted_trials": 3.4206356557351355e+38,
+      "score": 2.570965200282687e+74,
+      "use_lines": true,
+      "walk_smooth_probability": 0.16666666666666666
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 2.5654767418013514e+38,
+      "predicted_trials": 1.0261906967205407e+39,
+      "score": 2.570965200282687e+74,
+      "use_lines": false,
+      "walk_smooth_probability": 0.16666666666666666
+    }
+  ],
+  "reduced_factor_base": {
+    "fb_limit": 4.037495529887103e+25,
+    "large_primes": 2,
+    "note": "Gaudry–Thomé–Thériault–Diem double large primes: a base of about p^(1-1/g) degree-1 places, the other degree-1 places as large primes (run with --bound 1 --fb-limit N --large-primes 2)"
+  },
+  "rho": {
+    "expected_group_ops": 7.322546707092194e+16,
+    "log2_expected_group_ops": 56.02319500860703,
+    "predicted": "6.560e6 years",
+    "predicted_seconds": 207027499247366.34,
+    "seconds_per_group_op": 0.002827260890625
+  },
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "curve": "y^3 = x^4 + 96983654697303630074904187302704875228 over F_256547674180135161929450527072650165443 [#Jac = (p + 1)^3 (y^3 = x^4 + a or y^4 = x^3 + a, p = 11 mod 12), n-first construction; supersingular, so the embedding degree is at most 2g (a known-order test instance, not a hard one)]",
+    "deg_f": 4,
+    "equation": "y^3 = f(x), deg f = 4: smooth plane quartic, genus 3",
+    "genus": 3,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "picard",
+    "p": "256547674180135161929450527072650165443",
+    "plane_quartic": true,
+    "source": "supersingular"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7cc98006420bfc33e0923a8bd8a82e2a2848135b2f460deb3fca14a3c706f042",
+    "git_commit": "d9d0f0cb28f349a18584e10484de08490cd9a37d",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": {
+    "n": "3413535501891201792663932714256349",
+    "n_bits": 112
+  }
+}
