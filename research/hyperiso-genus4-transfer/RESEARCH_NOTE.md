@@ -1708,3 +1708,25 @@ favours (i), but the claim is NOT independently verified. The decisive test is o
 lattice quotients (verify_kernel/verify_J machinery) and evaluate the scale-invariant Schottky ratio of the
 two-step quotient, and/or run inverse Thomae on its theta constants. This is the next verification step; until
 then the walk's hyperelliptic hits should be quoted as CANDIDATE hyperelliptic Jacobians.
+
+### 30(s) Open inconsistency in the walk's "J = 0" steps (do not quote the walk's hits until resolved)
+
+The composed-period-matrix computation (impl_fq/composed_check2.py): the step-2 state of the walk (seed 7, words
+w1 = 'T_22 T_33 T_02 Dshear03 T_13', w2 = 'T_00 T_22 T_33 T_12 T_13 S') should be the theta constants at
+tau_2 = act(gamma_w2, act(gamma_w1, tau)/2)/2 = (gamma_w2 gamma_w1 tau)/4 (the isogeny-formula basis). Computed
+directly by series at N=18:
+  start:  |J|/max|pi|^2 = 1.9e-24 (Jacobian, nz = 126)
+  step 1: 1.0e-01 (non-Jacobian, nz = 136)
+  step 2: 1.909e-01 (nonzero, nz = 126)
+The complex pipeline with the same words/anchors gives the SAME state: |J|/max|pi|^2 = 1.910e-01, nz = 126. So the
+step-2 state is a ppav with 10 vanishing even theta constants but J != 0 in C. YET the mod-p walk reports J == 0
+at q = 19, 31 AND 59 for this step (and for step 4). The two statements cannot both hold if the mod-p and complex
+states correspond: either (a) the walk's mod-p J test is evaluating a different state (a structure-group issue in the
+theta constants' normalization, or a lift/phase mismatch between the transported start and the complex start), or
+(b) the composed-period-matrix identification is off by a basis/structure convention (the formula's codomain basis
+vs the lattice quotient). Evidence for correspondence: nz = 126 in both, and the J ratio agrees to 4 digits between
+the two complex computations. Evidence against: J = 0 at three primes is otherwise an improbable coincidence.
+This is OPEN. The walk's hyperelliptic hits must be quoted as candidates only (as in 30(r)); the census result
+(30(q)) does not depend on it. Next test: apply random level-4 structure changes to a known Jacobian and to the
+step-2 state over C to check the invariance of J = 0 under the structure group as implemented, and compare the
+mod-p J test on a state obtained by an independent route (e.g., the explicit lattice quotient of the composed kernel).
