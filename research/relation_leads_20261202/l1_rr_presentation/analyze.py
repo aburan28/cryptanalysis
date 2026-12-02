@@ -145,27 +145,70 @@ def main():
             return "–"
         ci = d.get("ci95")
         return f"{d['geomean']:.2f}" + (f" [{ci[0]:.2f}, {ci[1]:.2f}]" if ci else "") + f" (n={d['pairs']})"
-    lines = ["| m | kind | raw/rr | raw/rrsub | raw/sym | sym/rr | sym/rrsub | max N raw / rr / rrsub / sym |",
-             "|--:|---|---|---|---|---|---|---|"]
+    lines = ["| m | kind | raw/rr | raw/rrsub | raw/sym | sym/rr | sym/rrsub | rr/rrsub | max N raw / rr / rrsub / sym |",
+             "|--:|---|---|---|---|---|---|---|---|"]
     for r in table:
         lines.append(f"| {r['m']} | {r['kind']} | {f(r.get('raw_over_rr'))} | {f(r.get('raw_over_rrsub'))} | "
                      f"{f(r.get('raw_over_sym'))} | {f(r.get('sym_over_rr'))} | {f(r.get('sym_over_rrsub'))} | "
+                     f"{f(r.get('rr_over_rrsub'))} | "
                      f"{r.get('max_N_raw')} / {r.get('max_N_rr')} / {r.get('max_N_rrsub')} / {r.get('max_N_sym')} |")
     (HERE / f"table_phase{args.phase}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     try:
-        plot(arms, ms, kinds, args.phase)
+        plot(arms, ms, kinds, args.phase, summary)
     except ImportError as e:
         print("no plot:", e)
 
 
-def plot(arms, ms, kinds, phase):
+STYLE = {"raw": ("#555555", "o"), "sym": ("#2a6f97", "s"), "rr": ("#c44536", "^"), "rrsub": ("#4d9078", "v")}
+
+
+def save(fig, stem):
+    out = HERE / "figures"
+    out.mkdir(exist_ok=True)
+    for ext in ("svg", "pdf"):
+        fig.savefig(out / f"{stem}.{ext}", dpi=150)
+    # PNG preview: 72 dpi, palette-quantised so it stays under the 64 KiB data-file limit (tools/artifacts)
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=72)
+    buf.seek(0)
+    Image.open(buf).convert("RGB").quantize(colors=64).save(out / f"{stem}.png", optimize=True)
+
+
+def plot(arms, ms, kinds, phase, summary):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+    figs = []
+    # 1. the headline: paired raw/x max_cols ratio per m, all kinds pooled
+    fig, ax = plt.subplots(figsize=(6.4, 4.0))
+    for j, x in enumerate(("sym", "rr", "rrsub")):
+        pts = [(r["m"], r[f"raw_over_{x}"]) for r in summary["table"]
+               if r["kind"] == "all" and r.get(f"raw_over_{x}", {}).get("pairs")]
+        if not pts:
+            continue
+        mm = [m + 0.08 * (j - 1) for m, _ in pts]
+        g = [d["geomean"] for _, d in pts]
+        lo = [d["geomean"] - (d["ci95"] or [d["geomean"]] * 2)[0] for _, d in pts]
+        hi = [(d["ci95"] or [d["geomean"]] * 2)[1] - d["geomean"] for _, d in pts]
+        ax.errorbar(mm, g, yerr=[lo, hi], marker=STYLE[x][1], ms=5, lw=1.2, capsize=3, color=STYLE[x][0],
+                    label=f"raw / {x}")
+    ax.axhline(1.0, color="black", lw=0.6)
+    ax.set_yscale("log", base=2)
+    ax.set_xticks(sorted({r["m"] for r in summary["table"]}))
+    ax.set_xlabel("m (decomposition length)")
+    ax.set_ylabel("paired max_cols ratio, raw / presentation\n(> 1: presentation narrower)")
+    ax.set_title(f"L1 phase {phase}: F4 width of the PKM tower presentations (completed rows)", fontsize=9)
+    ax.legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    save(fig, f"l1_ratio_phase{phase}")
+    figs.append(fig)
+    # 2. per kind and m: geomean max_cols against N
     show = [m for m in ms if m <= 6]
     fig, axes = plt.subplots(len(kinds), len(show), figsize=(3.0 * len(show), 2.6 * len(kinds)), squeeze=False)
-    style = {"raw": ("#555555", "o"), "sym": ("#2a6f97", "s"), "rr": ("#c44536", "^"), "rrsub": ("#4d9078", "v")}
     for i, kind in enumerate(kinds):
         for j, m in enumerate(show):
             ax = axes[i][j]
@@ -179,8 +222,8 @@ def plot(arms, ms, kinds, phase):
                 if not pts:
                     continue
                 xs = sorted(pts)
-                ax.plot(xs, [math.exp(sum(pts[x]) / len(pts[x])) for x in xs], marker=style[name][1], ms=3,
-                        lw=1, color=style[name][0], label=name)
+                ax.plot(xs, [math.exp(sum(pts[x]) / len(pts[x])) for x in xs], marker=STYLE[name][1], ms=3,
+                        lw=1, color=STYLE[name][0], label=name)
             ax.set_yscale("log")
             ax.set_title(f"{kind}, m = {m}", fontsize=8)
             if i == len(kinds) - 1:
@@ -189,12 +232,40 @@ def plot(arms, ms, kinds, phase):
                 ax.set_ylabel("widest F4 matrix (cols)", fontsize=8)
             ax.tick_params(labelsize=7)
     axes[0][0].legend(frameon=False, fontsize=7)
-    fig.suptitle(f"L1: PKM tower presentations, lead-sweep phase {phase} (completed rows, geomean over targets)", fontsize=9)
+    fig.suptitle(f"L1: PKM tower presentations, lead-sweep phase {phase}. Geomean over the completed rows of each arm "
+                 "(unpaired: a point at large N covers only the targets that finished)", fontsize=9)
     fig.tight_layout()
-    out = HERE / "figures"
-    out.mkdir(exist_ok=True)
-    for ext in ("svg", "png", "pdf"):
-        fig.savefig(out / f"l1_max_cols_phase{phase}.{ext}", dpi=(72 if ext == "png" else 150))
+    save(fig, f"l1_max_cols_phase{phase}")
+    figs.append(fig)
+    # 3. report PDF: verdicts and replay check, then the two figures
+    fig = plt.figure(figsize=(8.27, 11.69))
+    txt = [f"L1 (REL-LEADS-20261202): PKM tower presentations rr / rrsub, lead-sweep phase {phase}",
+           "[pcc:unverified]; toy parameters (p = 786433); no speed claim, no claim about rho.", "",
+           "Gate verdicts (the runner's verdict.json, copied):"]
+    for k, v in summary["verdicts"].items():
+        txt.append(f"  {k}: " + ("not run" if not v else f"{v['verdict']}  " + "; ".join(v["reasons"])))
+    rp = summary["replay_raw_arms"]
+    txt += ["", f"Replay check across the raw baseline arms: {rp['compared']} common rows, "
+            f"{len(rp['mismatches'])} mismatches.", "",
+            "Paired max_cols ratios, all kinds pooled (geomean [95% bootstrap], pairs):"]
+    for r in summary["table"]:
+        if r["kind"] != "all":
+            continue
+        cells = []
+        for x in ("raw_over_rr", "raw_over_rrsub", "raw_over_sym", "rr_over_rrsub"):
+            d = r.get(x) or {}
+            if d.get("pairs"):
+                ci = d.get("ci95") or [float("nan")] * 2
+                cells.append(f"{x.replace('_over_', '/')} {d['geomean']:.2f} [{ci[0]:.2f}, {ci[1]:.2f}] n={d['pairs']}")
+        txt.append(f"  m = {r['m']}: " + ("; ".join(cells) if cells else "no completed common rows"))
+    txt += ["", "Source: research/relation_leads_20261202/l1_rr_presentation/summary_phase{0}.json".format(phase)]
+    fig.text(0.06, 0.95, "\n".join(txt), va="top", ha="left", fontsize=7.5, family="monospace", wrap=True)
+    with PdfPages(HERE / "figures" / f"l1_report_phase{phase}.pdf") as pdf:
+        pdf.savefig(fig)
+        for f_ in figs:
+            pdf.savefig(f_)
+    for f_ in figs + [fig]:
+        plt.close(f_)
 
 
 if __name__ == "__main__":
