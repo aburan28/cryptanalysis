@@ -58,7 +58,7 @@ use super::lines::{
     vertical_relations, LineModel, LineParams, LineStats,
 };
 use super::poly::Poly;
-use super::rho::{pollard_rho, random_below, RhoParams};
+use super::rho::{pollard_rho_classes, random_below, Automorphism, RhoParams};
 use super::sparse::{solve_log_sparse, SparseStats};
 use super::supersingular;
 use super::zeta::{counting_work, l_polynomial_h};
@@ -301,6 +301,17 @@ pub struct Prepared<C: JacobianGroup> {
     pub planted: Option<Planted<C::Elem>>,
     pub seed: u64,
     pub n_bits: (u32, u32),
+    /// The `p`-power Frobenius of a curve defined over `F_p`, when known:
+    /// its order `m` on `Jac(F_{p^m})` and its eigenvalue `λ` on the
+    /// planted subgroup (rho then walks on Frobenius classes).
+    pub frobenius: Option<FrobeniusInfo>,
+}
+
+/// The Frobenius of a subfield curve on the planted subgroup.
+#[derive(Clone, Debug)]
+pub struct FrobeniusInfo {
+    pub lambda: BigUint,
+    pub order: u32,
 }
 
 /// Either engine.
@@ -595,6 +606,7 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                     source,
                     seed,
                     n_bits: spec.n_bits,
+                    frobenius: None,
                 })
             };
             match spec.model {
@@ -619,6 +631,7 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                         source,
                         seed,
                         n_bits: spec.n_bits,
+                        frobenius: None,
                     }))
                 }
                 Model::ThreePoint => Ok(wrap_super(
@@ -830,6 +843,7 @@ fn prepare_supersingular(
                 planted: Some(planted),
                 seed: spec.seed,
                 n_bits: spec.n_bits,
+                frobenius: None,
             }))
         }
         _ => {
@@ -861,6 +875,7 @@ fn prepare_supersingular(
                 planted: Some(planted),
                 seed: spec.seed,
                 n_bits: spec.n_bits,
+                frobenius: None,
             }))
         }
     }
@@ -1082,6 +1097,7 @@ fn prepare_subfield(
             .map_err(|e| e.to_string())?;
             let description = format!("{} [{note}]", hyperelliptic_description(&curve));
             let planted = plant_known(&curve, genus, &known, rng)?;
+            let frob = frobenius_eigenvalue(&curve, &planted, &z.l_poly, n);
             Ok(AnyPrepared::Hec(Prepared {
                 p: big.p(),
                 genus,
@@ -1095,6 +1111,7 @@ fn prepare_subfield(
                 source: Source::Subfield,
                 seed: spec.seed,
                 n_bits: spec.n_bits,
+                frobenius: frob,
             }))
         } else {
             let curve = SuperellipticCurve::from_squarefree(big, m_eff, embed(&rhs))
@@ -1105,6 +1122,7 @@ fn prepare_subfield(
                 big.name()
             );
             let planted = plant_known(&curve, 3, &known, rng)?;
+            let frob = frobenius_eigenvalue(&curve, &planted, &z.l_poly, n);
             Ok(AnyPrepared::Super(Prepared {
                 p: big.p(),
                 genus: 3,
@@ -1118,6 +1136,7 @@ fn prepare_subfield(
                 source: Source::Subfield,
                 seed: spec.seed,
                 n_bits: spec.n_bits,
+                frobenius: frob,
             }))
         };
     }
@@ -1125,6 +1144,47 @@ fn prepare_subfield(
         "no curve over F_{pv} in 64 draws had a usable subgroup over F_{pv}^{n}: {last}; try \
          another --n-bits or --seed"
     ))
+}
+
+/// The eigenvalue `λ` of the `p`-power Frobenius on the planted subgroup
+/// of a curve defined over `F_p`: the root of `P(T) = T^{2g} L(1/T)` mod `N`
+/// with `σ(D₁) = λ·D₁` (and `λ^m = 1`, `m` the extension degree).
+fn frobenius_eigenvalue<C: IndexCalculusCurveExt>(
+    curve: &C,
+    planted: &Planted<C::Elem>,
+    l_poly: &[num_bigint::BigInt],
+    m: u32,
+) -> Option<FrobeniusInfo> {
+    use num_bigint::BigInt;
+    use num_integer::Integer;
+    let n = &planted.n;
+    if !solver_prime(n) {
+        return None;
+    }
+    let field = Fp::new_big(n).ok()?;
+    let nb = BigInt::from(n.clone());
+    let two_g = l_poly.len() - 1;
+    let coeffs: Vec<Fe> = (0..=two_g)
+        .map(|j| {
+            let a = l_poly[two_g - j].mod_floor(&nb);
+            Fe::from_biguint(&a.to_biguint().expect("non-negative")).expect("below N")
+        })
+        .collect();
+    let poly = Poly::from_fe(coeffs, &field);
+    let sigma = curve.frobenius(&planted.d1);
+    for r in poly.roots(&field) {
+        let lam = r.to_biguint();
+        if lam.modpow(&BigUint::from(m), n) != BigUint::one() {
+            continue;
+        }
+        if curve.scalar_mul(&lam, &planted.d1) == sigma {
+            return Some(FrobeniusInfo {
+                lambda: lam,
+                order: m,
+            });
+        }
+    }
+    None
 }
 
 /// Bits of the planted subgroup order, when an instance is planted.
@@ -1163,6 +1223,7 @@ fn finish_custom<C: IndexCalculusCurveExt>(
         planted: None,
         seed: spec.seed,
         n_bits: spec.n_bits,
+        frobenius: None,
     };
     if let Some(h) = &spec.order {
         prep.order = Some(h.clone());
@@ -1244,6 +1305,9 @@ fn random_class<C: IndexCalculusCurveExt>(curve: &C, genus: u32, rng: &mut StdRn
 /// Random elements for both engines.
 pub trait IndexCalculusCurveExt: LineModel {
     fn random_class(&self, genus: u32, rng: &mut StdRng) -> Self::Elem;
+    /// The `p`-power Frobenius applied to every coefficient of a class (an
+    /// automorphism of the Jacobian when the curve is defined over `F_p`).
+    fn frobenius(&self, e: &Self::Elem) -> Self::Elem;
     /// The class `[P − deg P·∞]` of the place with key `(π, r)`.
     fn place_element(&self, key: &PlaceKey) -> Self::Elem;
     /// A class given as Mumford coefficients `(u, v)` (hyperelliptic only).
@@ -1253,6 +1317,15 @@ pub trait IndexCalculusCurveExt: LineModel {
 impl IndexCalculusCurveExt for HyperellipticCurve {
     fn random_class(&self, genus: u32, rng: &mut StdRng) -> Divisor {
         self.random_element((genus as usize).min(3), rng)
+    }
+
+    fn frobenius(&self, e: &Divisor) -> Divisor {
+        let k = &self.field;
+        let map = |p: &Poly| Poly::from_fe(p.c.iter().map(|&c| k.frobenius(c)).collect(), k);
+        Divisor {
+            u: map(&e.u),
+            v: map(&e.v),
+        }
     }
 
     fn place_element(&self, key: &PlaceKey) -> Divisor {
@@ -1274,6 +1347,21 @@ impl IndexCalculusCurveExt for HyperellipticCurve {
 impl IndexCalculusCurveExt for SuperellipticCurve {
     fn random_class(&self, _genus: u32, rng: &mut StdRng) -> Ideal {
         self.random_element(2, rng)
+    }
+
+    fn frobenius(&self, e: &Ideal) -> Ideal {
+        let k = &self.field;
+        Ideal {
+            rows: e
+                .rows
+                .iter()
+                .map(|row| {
+                    row.iter()
+                        .map(|p| Poly::from_fe(p.c.iter().map(|&c| k.frobenius(c)).collect(), k))
+                        .collect()
+                })
+                .collect(),
+        }
     }
 
     fn place_element(&self, key: &PlaceKey) -> Ideal {
@@ -1946,6 +2034,9 @@ pub struct RunParams {
     pub max_seconds: f64,
     /// Run even when the prediction is above the limits.
     pub force: bool,
+    /// Let rho walk on Frobenius classes when the curve is defined over a
+    /// subfield (`--no-frobenius` turns it off for the plain reference).
+    pub frobenius: bool,
 }
 
 impl Default for RunParams {
@@ -1969,6 +2060,7 @@ impl Default for RunParams {
             min_subgroup_bits: 0,
             max_seconds: 3600.0,
             force: false,
+            frobenius: true,
         }
     }
 }
@@ -2014,21 +2106,38 @@ fn seconds_per_op<C: JacobianGroup>(curve: &C, a: &C::Elem, b: &C::Elem) -> f64 
 
 /// The rho prediction for a planted instance; `Err` with the numbers when
 /// it is above `params.max_seconds` and `params.force` is off.
-fn rho_feasibility<C: JacobianGroup>(
+fn rho_feasibility<C: IndexCalculusCurveExt>(
     curve: &C,
     planted: &Planted<C::Elem>,
     negation_map: bool,
+    aut_order: u32,
     params: &RunParams,
 ) -> Result<Value, String> {
-    let ops = rho_expected_ops(&planted.n, negation_map);
+    let m = aut_order.max(1) as f64;
+    let ops = rho_expected_ops(&planted.n, negation_map) / m.sqrt();
     let per_op = seconds_per_op(curve, &planted.d1, &planted.d2);
-    let seconds = ops * per_op;
+    // A class walk also applies the automorphism m times per step.
+    let per_aut = if aut_order > 1 {
+        let t = Instant::now();
+        let mut e = planted.d1.clone();
+        for _ in 0..16 {
+            e = curve.frobenius(&e);
+        }
+        std::hint::black_box(&e);
+        t.elapsed().as_secs_f64() / 16.0
+    } else {
+        0.0
+    };
+    let per_step = per_op + m * per_aut * if aut_order > 1 { 1.0 } else { 0.0 };
+    let seconds = ops * per_step;
     let refused = seconds > params.max_seconds;
     let v = json!({
         "expected_group_ops": ops, "log2_expected_group_ops": ops.log2(),
-        "seconds_per_group_op": per_op, "predicted_seconds": seconds,
+        "seconds_per_group_op": per_op, "seconds_per_frobenius": per_aut,
+        "class_size": if negation_map { 2.0 * m } else { m },
+        "predicted_seconds": seconds,
         "limit_seconds": params.max_seconds, "over_limit": refused, "forced": refused && params.force,
-        "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map; the cost of one operation measured on 64 additions",
+        "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map, / sqrt m on Frobenius classes of order m; time per step = one group operation (64 additions measured) + m Frobenius applications",
     });
     if refused && !params.force {
         return Err(format!(
@@ -2158,7 +2267,13 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     }
     // Refuse an infeasible rho before any other work.
     let rho_plan = match (&prep.planted, params.rho) {
-        (Some(pl), true) => Some(rho_feasibility(&prep.curve, pl, prep.m == 2, params)?),
+        (Some(pl), true) => Some(rho_feasibility(
+            &prep.curve,
+            pl,
+            prep.m == 2,
+            aut_order(&prep, params),
+            params,
+        )?),
         _ => None,
     };
     if !params.index_calculus && prep.planted.is_some() {
@@ -2734,6 +2849,7 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
                     (BigUint::from(d), "bsgs", Value::Null)
                 } else {
                     let mut sub = prep.clone();
+                    sub.frobenius = None;
                     sub.planted = Some(Planted {
                         d1: gamma.clone(),
                         d2: t.clone(),
@@ -2837,9 +2953,10 @@ fn rho_section<C: IndexCalculusCurveExt>(
     plan: Option<Value>,
 ) -> Result<Value, String> {
     let kummer = prep.m != 2;
+    let m = aut_order(prep, params);
     let plan = match plan {
         Some(v) => v,
-        None => rho_feasibility(&prep.curve, planted, !kummer, params)?,
+        None => rho_feasibility(&prep.curve, planted, !kummer, m, params)?,
     };
     let t_rho = Instant::now();
     let ops0 = prep.curve.group_ops();
@@ -2849,22 +2966,52 @@ fn rho_section<C: IndexCalculusCurveExt>(
         negation_map: !kummer,
         ..Default::default()
     };
-    let res = pollard_rho(&prep.curve, &planted.d1, &planted.d2, &planted.n, &rp);
+    let map = |e: &C::Elem| prep.curve.frobenius(e);
+    let aut = (m > 1).then(|| Automorphism {
+        map: &map,
+        lambda: prep.frobenius.as_ref().expect("m > 1").lambda.clone(),
+        order: m,
+    });
+    let res = pollard_rho_classes(
+        &prep.curve,
+        &planted.d1,
+        &planted.d2,
+        &planted.n,
+        &rp,
+        aut.as_ref(),
+    );
     let wall = t_rho.elapsed().as_secs_f64();
     let all_ops = prep.curve.group_ops() - ops0;
+    let automorphism = (m > 1).then(|| {
+        json!({
+            "frobenius_order": m,
+            "lambda": prep.frobenius.as_ref().map(|f| f.lambda.to_string()),
+            "class_size": if rp.negation_map { 2 * m } else { m },
+        })
+    });
     Ok(match res {
-        Ok(r) => {
+        Ok((r, cs)) => {
             let ok = prep.curve.scalar_mul(&r.k, &planted.d1) == planted.d2;
             json!({
                 "recovered": r.k.to_string(), "verified": ok,
                 "walk_group_ops": r.walk_ops, "setup_group_ops": r.setup_ops,
                 "group_ops": all_ops, "s_walk": r.s_walk,
                 "negation_map": rp.negation_map, "seconds": wall,
+                "automorphism": automorphism,
+                "frobenius_applications": cs.automorphism_applications,
                 "prediction": plan,
             })
         }
         Err(e) => json!({"error": e.to_string(), "seconds": wall, "prediction": plan}),
     })
+}
+
+/// Order of the Frobenius used by the rho walk (1 = none).
+fn aut_order<C: JacobianGroup>(prep: &Prepared<C>, params: &RunParams) -> u32 {
+    match &prep.frobenius {
+        Some(f) if params.frobenius => f.order,
+        _ => 1,
+    }
 }
 
 /// Rho alone on a planted instance: no factor base, no relations.

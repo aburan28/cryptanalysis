@@ -193,8 +193,20 @@ trial division and Brent rho; an unfactored order is an error.
   L-polynomial over `F_p`. `N` is the largest prime in `--n-bits` found in
   the part of the order that is new over `F_{p^n}`,
   `∏_{e | n} #Jac(F_{p^e})^{μ(n/e)}`, after trial division and a short rho;
-  up to 64 curves are drawn. Curves defined over a subfield carry a
-  Frobenius endomorphism; the tool does not use it.
+  up to 64 curves are drawn.
+- Rho on subfield curves walks on Frobenius classes: the `p`-power
+  Frobenius `σ` (coefficient-wise `c ↦ c^p`) is an automorphism of order `n`
+  of `Jac(F_{p^n})` acting on the planted subgroup as `λ`, the root of
+  `T^{2g} L(1/T)` mod `N` with `σ(D₁) = λD₁` (`rho.automorphism`). Every
+  point of the walk is replaced by the member of `{±σ^i(x)}` with the
+  smallest hash and its coefficients are multiplied by `±λ^i`, so the
+  expected group operations drop by `sqrt(n)`. Each step applies `σ` `n`
+  times to pick the representative (`rho.frobenius_applications`), so wall
+  time drops less: genus 2 over `F_{2^127}` (31-bit `N`) 1.7–5.7 thousand
+  walk operations against 50–75 thousand plain, 0.9–3.0 s against 2.8–3.5 s;
+  genus 3 over `F_{2^41}` (40-bit `N`) 87–139 thousand against 1.5–2.7
+  million, 17–29 s against 54–93 s (three run seeds each, single local
+  runs). `--no-frobenius` runs the plain negation walk for comparison.
 - Index calculus over `F_{2^k}` or `F_{p^k}` runs like over a prime field
   when `q` is small (factor base of about `q` places at `B = 1`); at large `q`
   it is refused as before. The `jacobi` and `supersingular` sources stay

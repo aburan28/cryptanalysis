@@ -578,3 +578,38 @@ fn pohlig_hellman_on_composite_orders() {
         inst["instance"]["planted_k"]
     );
 }
+
+/// Rho on Frobenius classes for a subfield curve (genus 2 over F_{2^31}):
+/// verified, with far fewer group operations than the plain negation walk
+/// on the same instance and run seed.
+#[test]
+fn frobenius_classes_cut_rho_operations() {
+    let base = [
+        "rho",
+        "--source",
+        "subfield",
+        "--genus",
+        "2",
+        "--field",
+        "2^31",
+        "--n-bits",
+        "30,40",
+        "--run-seed",
+        "1",
+    ];
+    let (code, fast) = hec(&base);
+    assert_eq!(code, Some(0), "{fast:#}");
+    assert_eq!(fast["rho"]["verified"], true);
+    assert_eq!(fast["rho"]["automorphism"]["frobenius_order"], 31);
+    let mut plain_args = base.to_vec();
+    plain_args.push("--no-frobenius");
+    let (code, plain) = hec(&plain_args);
+    assert_eq!(code, Some(0), "{plain:#}");
+    assert_eq!(plain["rho"]["verified"], true);
+    assert!(plain["rho"]["automorphism"].is_null());
+    let (f, p) = (
+        fast["rho"]["walk_group_ops"].as_u64().unwrap(),
+        plain["rho"]["walk_group_ops"].as_u64().unwrap(),
+    );
+    assert!(3 * f < p, "Frobenius walk {f} ops vs plain {p}");
+}
