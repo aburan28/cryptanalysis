@@ -828,6 +828,76 @@ mod tests {
         assert_eq!(s.coeffs.len(), 3);
     }
 
+    /// **Semaev polynomials on the diagonal** (workspace
+    /// `docs/notes/summation-torsion-leads-20261129/`, lead L1,
+    /// exact-checked there with Singular): `S_3(x, x, x) = -psi_3(x)`,
+    /// `S_4(x, x, x, x) = 0` identically (`P + P - P - P = O`), and
+    /// `S_5(x, …, x) = c * psi_3(x)^5 * psi_5(x)` for one constant `c != 0`
+    /// (signed sums `±3` in five ways, `±5` in one).  Checked at every
+    /// `x` of `F_271` and at every 37th `x` of `F_10007` (two curves):
+    /// more points than any degree involved, so each identity holds as
+    /// polynomials in `x`.
+    #[test]
+    fn semaev_polynomials_on_the_diagonal_are_division_polynomials() {
+        for (pv, av, bv) in [(271u64, 2u64, 3u64), (10007, 3, 7), (10007, 1, 1)] {
+            let p = BigUint::from(pv);
+            let (a, b) = (fe(av, &p), fe(bv, &p));
+            let c = |v: u64| fe(v, &p);
+            let pw = |x: &FieldElement, e: u32| x.pow(&BigUint::from(e));
+            // psi_3 = 3x^4 + 6ax^2 + 12bx - a^2.
+            let psi3 = |x: &FieldElement| {
+                c(3).mul(&pw(x, 4))
+                    .add(&c(6).mul(&a).mul(&pw(x, 2)))
+                    .add(&c(12).mul(&b).mul(x))
+                    .sub(&a.mul(&a))
+            };
+            // psi_5 = 32 f^2 Q - psi_3^3, f = x^3 + ax + b,
+            // Q = x^6 + 5ax^4 + 20bx^3 - 5a^2x^2 - 4abx - 8b^2 - a^3.
+            let psi5 = |x: &FieldElement| {
+                let f = pw(x, 3).add(&a.mul(x)).add(&b);
+                let q = pw(x, 6)
+                    .add(&c(5).mul(&a).mul(&pw(x, 4)))
+                    .add(&c(20).mul(&b).mul(&pw(x, 3)))
+                    .sub(&c(5).mul(&a).mul(&a).mul(&pw(x, 2)))
+                    .sub(&c(4).mul(&a).mul(&b).mul(x))
+                    .sub(&c(8).mul(&b).mul(&b))
+                    .sub(&pw(&a, 3));
+                c(32).mul(&f).mul(&f).mul(&q).sub(&pw(&psi3(x), 3))
+            };
+            let step = if pv > 1000 { 37 } else { 1 };
+            let mut ratio: Option<(FieldElement, FieldElement)> = None;
+            let mut nonzero_seen = 0;
+            for xv in (0..pv).step_by(step) {
+                let x = c(xv);
+                let s3 = s3_in_last(&x, &x, &a, &b).eval(&x);
+                assert_eq!(s3, psi3(&x).neg(), "S_3 diagonal at x = {xv}, p = {pv}");
+                let s4 = s4_in_last_proper(&x, &x, &x, &a, &b).eval(&x);
+                assert!(s4.is_zero(), "S_4 diagonal at x = {xv}, p = {pv}");
+                let s5 = s5_in_last(&x, &x, &x, &x, &a, &b).eval(&x);
+                let rhs = pw(&psi3(&x), 5).mul(&psi5(&x));
+                if !rhs.is_zero() {
+                    nonzero_seen += 1;
+                }
+                // s5 / rhs is one constant: compare s5 * rhs0 with s50 * rhs.
+                match &ratio {
+                    None if !rhs.is_zero() => {
+                        assert!(!s5.is_zero(), "c = 0 at p = {pv}");
+                        ratio = Some((s5, rhs));
+                    }
+                    None => assert!(s5.is_zero()),
+                    Some((s50, rhs0)) => {
+                        assert_eq!(
+                            s5.mul(rhs0),
+                            s50.mul(&rhs),
+                            "S_5 diagonal at x = {xv}, p = {pv}"
+                        );
+                    }
+                }
+            }
+            assert!(nonzero_seen > 40, "too few informative points at p = {pv}");
+        }
+    }
+
     /// **S_4 in last** has degree 4 generically.
     #[test]
     fn s4_in_last_is_degree_four() {

@@ -42,6 +42,7 @@ use crate::cryptanalysis::ic_boundary::{
     prime_factor_base, BinaryGroup, BinaryInstance, ColumnFold, CountedGroup, FactorBase,
     FrobeniusPairTable, DEFAULT_MAX_TABLE_BYTES, GroupOps, OracleCounters, PairTable, PrimeCurve, PrimeInstance, PrimePoint,
 };
+use crate::cryptanalysis::ic_boundary::binary_affine_subspace_factor_base;
 use crate::cryptanalysis::koblitz_fast::FastPoint;
 use crate::cryptanalysis::koblitz_index_calculus::{
     build_frobenius_factor_base_from_divisor, build_subgroup_orbit_factor_base_with_cost,
@@ -111,17 +112,31 @@ impl<'a> FactorBaseBuilder<BinaryGroup<'a>> for BinarySubspaceBase<'_> {
     }
 
     fn describe(&self, params: &Params) -> String {
+        let cut = if params.get("select") == Some("trace2e") {
+            ", cut to Tr(x) = Tr(a) (points in 2E)"
+        } else {
+            ""
+        };
         format!(
-            "points whose abscissa lies in the {}-dimensional subspace spanned by {{1, z, …}}",
+            "points whose abscissa lies in the {}-dimensional subspace spanned by {{1, z, …}}{cut}",
             params.get("dimension").unwrap_or("?")
         )
     }
 
     fn parameters(&self) -> &[(&str, &str)] {
-        &[(
-            "dimension",
-            "F_2-dimension of the abscissa subspace; about 2^dimension abscissae",
-        )]
+        &[
+            (
+                "dimension",
+                "F_2-dimension of the abscissa subspace; about 2^dimension abscissae",
+            ),
+            (
+                "select",
+                "optional subspace selection: `prefix` (default, <1, z, ...>) or `trace2e` (the \
+                 prefix subspace V cut to the abscissae with Tr(x) = Tr(a), i.e. the points of 2E: \
+                 the coset {x in V : Tr x = Tr a} of dimension D - 1, enumerated directly so the \
+                 excluded half is never scanned; any binary curve; dimension >= 2)",
+            ),
+        ]
     }
 
     fn build(
@@ -130,13 +145,100 @@ impl<'a> FactorBaseBuilder<BinaryGroup<'a>> for BinarySubspaceBase<'_> {
         params: &Params,
         _ops: &mut GroupOps,
     ) -> Result<FactorBase<FastPoint>, String> {
-        let dim = params.u64("dimension")? as u32;
-        if dim == 0 || dim > 30 {
+        let dim = params.u64("dimension")?;
+        if !(1..=30).contains(&dim) {
             return Err(format!("subspace dimension {dim} outside 1..=30"));
         }
+        // Validate before narrowing: e.g. 2^32 + 3 must not become dimension 3.
+        let dim = dim as u32;
         let basis: Vec<u64> = (0..dim).map(|k| 1u64 << k).collect();
-        Ok(binary_subspace_factor_base(self.instance, &basis))
+        match params.get("select").unwrap_or("prefix") {
+            "prefix" => Ok(binary_subspace_factor_base(self.instance, &basis)),
+            "trace2e" => {
+                if dim < 2 {
+                    return Err("select=trace2e needs dimension >= 2".into());
+                }
+                let start = Instant::now();
+                let (cut, offset) = trace_cut(self.instance, &basis)?;
+                let mut fb = binary_affine_subspace_factor_base(self.instance, &cut, offset);
+                // One absolute trace per basis element (a linear functional on
+                // the field word); unpriced native work (AGENTS.md section 5a).
+                fb.cost
+                    .count("trace2e_basis_traces_uncharged", basis.len() as u64 + 1);
+                fb.cost.wall_ns += start.elapsed().as_nanos() as u64;
+                Ok(fb)
+            }
+            other => Err(format!("unknown select `{other}`; try prefix or trace2e")),
+        }
     }
+}
+
+/// **The 2E cut of a subspace** (`binary-subspace select=trace2e`): for
+/// `V = span(basis)`, the abscissae `x ∈ V` with `Tr(x) = Tr(a)`, as
+/// `(cut, offset)` with `{x ∈ V : Tr x = Tr a} = offset + span(cut)`.
+/// A point `(x, y)` of `y² + xy = x³ + ax² + b` lies in `2E(F_{2^n})` iff
+/// `Tr(x) = Tr(a)`, so every point above the result is in 2E.  When the
+/// trace is not constant on `V`, `cut` is a basis of `ker Tr ∩ V`
+/// (dimension `dim V − 1`) and `offset` is `0` or a basis element of trace
+/// 1; when it is identically 0 on `V`, the cut is `V` itself if
+/// `Tr(a) = 0` and empty (an error) otherwise.
+///
+/// Ported from crypto `src/cryptanalysis/ic_framework/plugins.rs`
+/// (`trace_cut`, `trace_coset_basis`, `trace_kernel_basis`), where it was
+/// promoted from workspace `docs/notes/binary-torsion-ic-20261125/ecbench/`
+/// ("Confirmatory C1", results index `RES-binary-2e-cut-c1-20261125`): the
+/// cut measured 0.67–0.87× `binary-subspace` in ecbench S on five panel
+/// Koblitz curves [pcc:unverified].  This repository has no measurement of
+/// it yet.
+pub fn trace_cut(inst: &BinaryInstance, basis: &[u64]) -> Result<(Vec<u64>, u64), String> {
+    let tr = |v: u64| inst.artin_schreier.trace(v);
+    let want = tr(inst.a);
+    let Some(&pivot) = basis.iter().find(|&&v| tr(v) == 1) else {
+        return if want == 0 {
+            Ok((basis.to_vec(), 0))
+        } else {
+            Err("select=trace2e: the trace is 0 on the whole subspace and Tr(a) = 1, so no point of 2E lies above it".into())
+        };
+    };
+    let cut = basis
+        .iter()
+        .filter(|&&v| v != pivot)
+        .map(|&v| if tr(v) == 1 { v ^ pivot } else { v })
+        .collect();
+    Ok((cut, if want == 1 { pivot } else { 0 }))
+}
+
+/// `dim` independent elements of `ker Tr`, from `1, z, z², …`: each monomial
+/// of trace 0 as it is, each of trace 1 plus the first monomial of trace 1.
+/// With `Tr(a) = 0` every point above the span is in `2E`.
+pub fn trace_kernel_basis(inst: &BinaryInstance, dim: u32) -> Result<Vec<u64>, String> {
+    if inst.artin_schreier.trace(inst.a) != 0 {
+        return Err("trace_kernel needs Tr(a) = 0: with Tr(a) = 1 the points of 2E lie over an affine hyperplane".into());
+    }
+    trace_coset_basis(inst, dim).map(|(basis, _)| basis)
+}
+
+/// The coset of `ker Tr` holding the abscissae of `2E`, as `(basis,
+/// offset)`: `dim` independent elements of `ker Tr` (see
+/// [`trace_kernel_basis`]) and `offset = 0` when `Tr(a) = 0`, or a
+/// monomial of trace 1 when `Tr(a) = 1`.  Every point above
+/// `offset + span(basis)` then has `Tr(x) = Tr(a)`, so lies in `2E`.
+pub fn trace_coset_basis(inst: &BinaryInstance, dim: u32) -> Result<(Vec<u64>, u64), String> {
+    let tr = |v: u64| inst.artin_schreier.trace(v);
+    let t0 = (0..inst.n)
+        .map(|k| 1u64 << k)
+        .find(|&e| tr(e) == 1)
+        .ok_or("no monomial of trace 1")?;
+    let basis: Vec<u64> = (0..inst.n)
+        .map(|k| 1u64 << k)
+        .filter(|&e| e != t0)
+        .map(|e| if tr(e) == 1 { e ^ t0 } else { e })
+        .take(dim as usize)
+        .collect();
+    if basis.len() < dim as usize {
+        return Err(format!("ker Tr has dimension {} < {dim}", inst.n - 1));
+    }
+    Ok((basis, if tr(inst.a) == 0 { 0 } else { t0 }))
 }
 
 /// A Koblitz base with each signed Frobenius orbit folded onto one
@@ -1162,6 +1264,130 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for DescentAlgebraicOracle<'_> {
             self.descent_relation_ns = self.descent_relation_ns.saturating_add(*ns);
         }
         self.unliftable += delta.unliftable;
+    }
+}
+
+#[cfg(test)]
+mod trace2e_tests {
+    use super::*;
+    use crate::cryptanalysis::ic_boundary::{koblitz_instance, random_binary_instance};
+
+    fn ctx<'a>(
+        inst: &'a BinaryInstance,
+        g: &'a BinaryGroup<'a>,
+    ) -> InstanceCtx<'a, BinaryGroup<'a>> {
+        InstanceCtx {
+            group: g,
+            generator: inst.generator,
+            target: inst.generator,
+            r: inst.r,
+            cofactor: inst.cofactor,
+            group_order: inst.group_order,
+            name: inst.name.clone(),
+            field_degree: Some(inst.n),
+        }
+    }
+
+    fn build(
+        inst: &BinaryInstance,
+        spec: &[(&str, &str)],
+    ) -> Result<FactorBase<FastPoint>, String> {
+        let g = BinaryGroup(&inst.fast);
+        let c = ctx(inst, &g);
+        let mut params = Params::default();
+        for (k, v) in spec {
+            params.set(k, *v);
+        }
+        BinarySubspaceBase { instance: inst }.build(&c, &params, &mut GroupOps::default())
+    }
+
+    /// **With `Tr(a) = 1` the trace coset is affine and still in `2E`**
+    /// (crypto's test of the same name, ported with the code).
+    #[test]
+    fn the_trace_coset_base_on_an_a1_curve_is_affine_and_in_two_e() {
+        let ko = koblitz_instance(1, 17).expect("a = 1 over F_2^17");
+        let (basis, offset) = trace_coset_basis(&ko, 6).unwrap();
+        let tr = |v: u64| ko.artin_schreier.trace(v);
+        assert_eq!(tr(offset), 1);
+        assert!(basis.iter().all(|&v| tr(v) == 0));
+        assert!(trace_kernel_basis(&ko, 6).is_err(), "Tr(a) = 1 is refused");
+        let fb = binary_affine_subspace_factor_base(&ko, &basis, offset);
+        assert!(fb.subspace_basis.is_none());
+        assert_eq!(fb.affine_subspace, Some((basis.clone(), offset)));
+        assert!(!fb.points.is_empty());
+        let g = BinaryGroup(&ko.fast);
+        let mut ops = GroupOps::default();
+        let half = ko.r * ko.cofactor / 2;
+        assert!(fb.points.iter().all(|&p| g.mul(&mut ops, p, half).infinity));
+        let (b0, o0) = trace_coset_basis(&koblitz_instance(0, 13).unwrap(), 6).unwrap();
+        assert_eq!(o0, 0);
+        assert_eq!(
+            b0,
+            trace_kernel_basis(&koblitz_instance(0, 13).unwrap(), 6).unwrap()
+        );
+    }
+
+    /// `select=trace2e` keeps exactly the prefix base's abscissae with
+    /// `Tr(x) = Tr(a)`, every point lies in `2E`, and the excluded half is
+    /// never scanned.
+    #[test]
+    fn trace2e_is_the_two_e_half_of_the_prefix_base() {
+        let mut insts = vec![
+            koblitz_instance(0, 13).unwrap(),
+            koblitz_instance(1, 17).unwrap(),
+        ];
+        insts.extend(
+            (1..60u64)
+                .filter_map(|seed| random_binary_instance(15, seed, 8))
+                .take(3),
+        );
+        for inst in &insts {
+            for dim in [2u32, 5, 9] {
+                let full = build(inst, &[("dimension", &dim.to_string())]).unwrap();
+                let cut = build(
+                    inst,
+                    &[("dimension", &dim.to_string()), ("select", "trace2e")],
+                )
+                .unwrap();
+                let tr = |v: u64| inst.artin_schreier.trace(v);
+                let mut want: Vec<u64> = full
+                    .abscissa_list
+                    .iter()
+                    .copied()
+                    .filter(|&x| tr(x) == tr(inst.a))
+                    .collect();
+                want.sort_unstable();
+                assert_eq!(cut.abscissa_list, want, "{} dim {dim}", inst.name);
+                let g = BinaryGroup(&inst.fast);
+                let mut ops = GroupOps::default();
+                let half = inst.r * inst.cofactor / 2;
+                assert!(cut
+                    .points
+                    .iter()
+                    .all(|&p| g.mul(&mut ops, p, half).infinity));
+                let any_tr1 = (0..dim).any(|k| tr(1u64 << k) == 1);
+                let dprime = cut.dimension.unwrap();
+                assert_eq!(dprime, if any_tr1 { dim - 1 } else { dim });
+                assert_eq!(
+                    cut.cost.get("abscissae_scanned"),
+                    (1u64 << dprime) - u64::from(cut.affine_subspace.is_none())
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn select_is_validated() {
+        let inst = koblitz_instance(0, 13).unwrap();
+        assert!(build(&inst, &[("dimension", "6"), ("select", "bogus")])
+            .err()
+            .expect("refused")
+            .contains("unknown select"));
+        assert!(build(&inst, &[("dimension", "1"), ("select", "trace2e")])
+            .err()
+            .expect("refused")
+            .contains("dimension >= 2"));
+        assert!(build(&inst, &[("dimension", "4294967299")]).is_err());
     }
 }
 
