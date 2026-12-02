@@ -36,6 +36,7 @@ ca-ic hec inspect --source supersingular --model picard --p-bits 256 --n-bits 20
 ca-ic hec run --rho --source random --genus 2 --field 2^7   # y^2 + h y = f over F_2^7
 ca-ic hec run --rho --field 2^7 --f 1,0,0,1,0,1 --h 0,1,1  # custom curve, characteristic 2
 ca-ic hec rho --source subfield --genus 2 --field 2^127 --n-bits 20,32
+ca-ic hec run --genus 3 --n-bits 30,40 --subgroup full --rho  # composite order: Pohlig-Hellman
 ca-ic hec sweep --models hyperelliptic --genera 2..32
 ca-ic hec sweep --models picard,quartic-y4,trigonal --genera 3..12 --rho
 ```
@@ -141,6 +142,21 @@ multiplication verifies the answer.
 - The wider element type costs small fields some speed: genus 8 went from
   4.7 s to 5.5 s and genus 32 from 27.7 s to 34.8 s in single local runs of
   the sweep rows below (commit `75d888df3` against the commit of the table).
+
+## Pohlig–Hellman
+
+A planted `D₁` of composite order (`--subgroup full`: `D₁` a random class,
+`N` its exact order from a factorable group order) and a supplied target
+whose `D₁` has composite order are solved prime power by prime power: for
+`q^e ‖ N`, `x mod q^e` digit by digit in the subgroup of order `q`
+(`t = q^{e−1−k}·(N/q^e)(D₂ − x·D₁)`), each digit by baby-step giant-step
+when `q < 2^24`, otherwise by a sub-run of index calculus and/or rho on that
+subgroup with the usual plan and refusals; then CRT and the check
+`x·D₁ = D₂`. With `--rho` both methods solve every large digit
+independently. The report lists every subproblem (`pohlig_hellman`), the
+factorization (`group.factorization`) and the combined logarithm under
+`index_calculus` / `rho` (`"via": "pohlig-hellman"`). `N` must factor by
+trial division and Brent rho; an unfactored order is an error.
 
 ## Characteristic 2 and extension fields
 
@@ -327,8 +343,8 @@ over `F_{2^127}` and a characteristic-2 curve without `h` refused.
 - Fields `F_q`, `q < 2^256` (odd primes, `F_{2^k}` with `k ≤ 256`, odd
   `F_{p^k}` with `p < 2^64` and `k·⌈log₂ p⌉ ≤ 256`); the characteristic must
   not divide `m`, except for `y² + hy = f` in characteristic 2; prime
-  `5 ≤ N < 2^256` (no
-  Pohlig–Hellman step); dense-core linear algebra after structured
+  `5 ≤ N < 2^256` for one index-calculus solve (composite orders through
+  Pohlig–Hellman, above); dense-core linear algebra after structured
   elimination. Runs beyond the predicted-cost limits are refused (see
   "Field and subgroup sizes").
 - The relation-lattice order is a certified multiple of the exponent of

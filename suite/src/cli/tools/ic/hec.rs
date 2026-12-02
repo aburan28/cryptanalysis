@@ -67,6 +67,9 @@ struct CurveArgs {
     /// Coefficients of h in y^2 + h(x) y = f(x), constant term first (hyperelliptic custom curves; needed in characteristic 2).
     #[arg(long, value_delimiter = ',')]
     h: Option<Vec<String>>,
+    /// prime (default: D1 in a prime-order subgroup) | full (D1 of its full, usually composite, order; solved by Pohlig-Hellman). Supplied targets of composite order are always solved by Pohlig-Hellman.
+    #[arg(long, default_value = "prime")]
+    subgroup: String,
     /// Smallest p for the Jacobi-sum family.
     #[arg(long)]
     min_p: Option<u64>,
@@ -299,6 +302,15 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
     spec.d2 = c.d2.as_deref().map(mumford).transpose()?;
     spec.n_bits = n_bits(&c.n_bits)?;
     spec.p_bits = c.p_bits;
+    spec.full_subgroup = match c.subgroup.as_str() {
+        "prime" => false,
+        "full" => true,
+        other => {
+            return Err(format!(
+                "usage: --subgroup takes prime or full (got {other:?})"
+            ))
+        }
+    };
     spec.seed = c.seed;
     Ok(spec)
 }
@@ -575,6 +587,52 @@ pub fn display(report: &Value) {
                 grp["order"].as_str().unwrap_or("?"),
                 grp["order_source"].as_str().unwrap_or("?")
             );
+            if let Some(subs) = report["pohlig_hellman"]["subproblems"].as_array() {
+                let fac: Vec<String> = grp["factorization"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|f| format!("{}^{}", f["q"].as_str().unwrap_or("?"), f["e"]))
+                    .collect();
+                println!("Pohlig-Hellman: N = {}", fac.join(" * "));
+                for s in subs {
+                    println!(
+                        "  mod {} ({} bits), digit {} for {}: {} -> {}, {:.3}s",
+                        s["q"].as_str().unwrap_or("?"),
+                        s["q_bits"],
+                        s["digit_index"],
+                        s["for"].as_str().unwrap_or("?"),
+                        s["solver"].as_str().unwrap_or("?"),
+                        s["digit"].as_str().unwrap_or("?"),
+                        s["seconds"].as_f64().unwrap_or(0.0)
+                    );
+                }
+                for key in ["index_calculus", "rho"] {
+                    let r = &report[key];
+                    if !r.is_null() {
+                        println!(
+                            "{}: k = {}, verified {}, matches planted {}",
+                            if key == "rho" {
+                                "Rho"
+                            } else {
+                                "Index calculus"
+                            },
+                            r["recovered"].as_str().unwrap_or("?"),
+                            r["verified"],
+                            r["matches_planted"]
+                        );
+                    }
+                }
+                for n in report["notes"].as_array().into_iter().flatten() {
+                    println!("Note: {}", n.as_str().unwrap_or(""));
+                }
+                println!(
+                    "Status: {} in {:.3}s [pcc:unverified]",
+                    report["status"].as_str().unwrap_or("?"),
+                    report["seconds_total"].as_f64().unwrap_or(0.0)
+                );
+                return;
+            }
             let ic = &report["index_calculus"];
             if !ic.is_null() {
                 let plan = &report["plan"];
