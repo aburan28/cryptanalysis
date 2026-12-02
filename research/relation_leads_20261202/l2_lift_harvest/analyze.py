@@ -89,8 +89,12 @@ def plot(rows):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
     b = [r["log2_p"] for r in rows]
     ax1.plot(b, [r["p_extra_point"] for r in rows], "o-", color="#2a6f97", label="P(harvest has a 3rd point)")
-    ax1.plot(b, [r["independent_relations"] / r["lifts"] for r in rows], "s-", color="#c44536",
-             label="independent relations / lift")
+    rel = [r["independent_relations"] / r["lifts"] for r in rows]
+    ax1.plot([x for x, v in zip(b, rel) if v > 0], [v for v in rel if v > 0], "s-", color="#c44536",
+             label="independent relations / lift (all collinear)")
+    zb = [x for x, v in zip(b, rel) if v == 0]
+    if zb:
+        ax1.plot(zb, [1e-6] * len(zb), "s", mfc="none", color="#c44536", label="0 relations found")
     ax1.plot(b, [r["not_collinear_rate_upper95"] for r in rows], "v--", color="#4d9078",
              label="non-collinear relations / lift (95% upper)")
     ax1.plot(b, [1.2 / r["p"] for r in rows], ":", color="#888888", label="1.2/p (lab xedni rate)")
