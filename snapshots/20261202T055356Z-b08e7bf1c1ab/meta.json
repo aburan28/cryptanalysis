@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "aburan28/practical-einstein-ly6kso",
+  "branch_key": "aburan28__practical-einstein-ly6kso",
+  "head": "b08e7bf1c1ab8b670b9fe21ba8fa25d97d9f7614",
+  "upstream": "origin/aburan28/practical-einstein-ly6kso",
+  "unpushed_commits": 0,
+  "worktree": "/home/user/cryptanalysis",
+  "host": "vm",
+  "user": "root",
+  "created_utc": "20261202T055356Z",
+  "stamp": "20261202T055356Z-b08e7bf1c1ab",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/aburan28__practical-einstein-ly6kso:snapshots/20261202T055356Z-b08e7bf1c1ab/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/aburan28__practical-einstein-ly6kso/20261202T055356Z-b08e7bf1c1ab",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/aburan28__practical-einstein-ly6kso:snapshots/20261202T055356Z-b08e7bf1c1ab/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/aburan28__practical-einstein-ly6kso"
+  }
+}
