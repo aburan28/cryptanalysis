@@ -613,3 +613,25 @@ fn frobenius_classes_cut_rho_operations() {
     );
     assert!(3 * f < p, "Frobenius walk {f} ops vs plain {p}");
 }
+
+/// Jacobi-sum curves at large p: #Jac from the Jacobi sums recovered by
+/// lattice reduction (cm_jacobi), checked by h·R = 0; rho over a 128-bit
+/// field and a 200+-bit N planted over a 120-bit field.
+#[test]
+fn jacobi_sum_orders_at_large_p() {
+    let (code, v) = hec(&[
+        "rho", "--source", "jacobi", "--genus", "2", "--p-bits", "128", "--n-bits", "20,32",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["rho"]["verified"], true);
+    assert!(v["group"]["order_source"]
+        .as_str()
+        .unwrap()
+        .contains("Stickelberger"));
+    assert_eq!(bits_of(&v["shape"]["p"]), 128);
+    let (code, v) = hec(&[
+        "inspect", "--source", "jacobi", "--genus", "2", "--p-bits", "120", "--n-bits", "200,240",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert!(v["subgroup"]["n_bits"].as_u64().unwrap() >= 200);
+}

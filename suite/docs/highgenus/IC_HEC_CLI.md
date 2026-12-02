@@ -93,8 +93,24 @@ calculus still pins `x = log D₂`, which is the same in every solution of the
 relation system (the factor-base logarithms are not). A supersingular
 Jacobian has embedding degree at most `2g` (a pairing moves the logarithm to
 `F_{p^{2g}}^*`), so these are known-answer test instances, not hard ones.
-Exact orders of ordinary Jacobi-sum (CM) Jacobians at large `p`, through the
-Frobenius element of `Z[ζ]`, are not implemented.
+Ordinary Jacobi-sum (CM) Jacobians at large `p`: `--source jacobi --p-bits P`
+(`8 ≤ P ≤ 256`) draws `y^m = x^n + a` over a random `P`-bit prime
+`p ≡ 1 (mod mn)` and computes `#Jac` without summing characters
+([`cm_jacobi.rs`](../../src/highgenus/cm_jacobi.rs)): each Jacobi sum is a
+generator of its Stickelberger ideal `∏_{t ∈ T} (p, ζ_M − r_M^t)`,
+`T = {t : (t c₁ mod M) + (t c₂ mod M) < M}` (convention checked against
+2202 brute-force sums), found as a vector of trace norm `φ(M)·p` by LLL
+under the trace form (enumeration as a fallback), its root of unity fixed by
+congruences modulo the primes above each `ℓ | M` and modulo `(1 − ζ)²`. For
+`y^m = x^n + a` this leaves one candidate per orbit (the lattice sums
+equal the brute-force sums in all 6424 pinned cases at small `p`); every
+candidate order is still checked by `h·R = 0` on four random classes. `N`
+is the largest prime in `--n-bits` found in the Galois-orbit norms by trial
+division below `2^22` and a short rho (on norms up to 100 bits): a small
+`N` is reachable when an orbit norm has a small factor, a large one when an
+orbit norm is (nearly) prime; genus 8 at 256-bit `p`, with one orbit norm of
+about `2^2048`, has neither. LLL reached `φ(M) = 60` (`y² = x^61 + 1`) in
+30 s at 256-bit `p`; genus 2 takes about a second.
 
 The Jacobi-sum family forces `p ≡ 1 (mod 2(2g+1))` on hyperelliptic curves,
 so its `p` grows with the genus and Enge–Gaudry with places of bounded

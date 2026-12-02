@@ -37,6 +37,7 @@
 //! says otherwise.
 
 pub mod cantor;
+pub mod cm_jacobi;
 pub mod ext;
 pub mod fp;
 pub mod fpext;
