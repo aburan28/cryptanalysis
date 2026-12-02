@@ -14,7 +14,7 @@ use std::collections::{BTreeMap, HashSet};
 use num_bigint::BigUint;
 use num_traits::Zero;
 
-use super::fp::Fp;
+use super::fp::{Fe, Fp};
 use super::ic::{FactorBase, IndexCalculusCurve, Relation};
 use super::kummer::{Ideal, SuperellipticCurve};
 use super::poly::Poly;
@@ -75,16 +75,16 @@ impl TrigonalPlaneChart {
     /// of `F2(X,Z) U^3 Z^(degree−deg(f2)−3) − F1(X,Z) Z^(degree−deg(f1))`.
     /// Coefficients are canonical residues in `F_p`.
     pub fn homogeneous_terms(&self) -> Vec<(usize, usize, usize, u64)> {
-        let p = self.field.p();
+        let p = self.field.p_small();
         let mut out = Vec::new();
         for (i, &c) in self.f2.c.iter().enumerate() {
             if c != 0 {
-                out.push((i, 3, self.degree - i - 3, c));
+                out.push((i, 3, self.degree - i - 3, c.lo()));
             }
         }
         for (i, &c) in self.f1.c.iter().enumerate() {
             if c != 0 {
-                out.push((i, 0, self.degree - i, (p - c) % p));
+                out.push((i, 0, self.degree - i, (p - c.lo()) % p));
             }
         }
         out
@@ -93,26 +93,28 @@ impl TrigonalPlaneChart {
     /// Evaluate the affine plane equation at `(x,u)`.
     pub fn affine_eval(&self, x: u64, u: u64) -> u64 {
         let k = &self.field;
-        let x = x % k.p();
-        let lhs = k.mul(self.f2.eval(x, k), k.pow(u % k.p(), 3));
-        k.sub(lhs, self.f1.eval(x, k))
+        let x = x % k.p_small();
+        let lhs = k.mul(self.f2.eval(x, k), k.pow(u % k.p_small(), 3));
+        k.sub(lhs, self.f1.eval(x, k)).lo()
     }
 
     /// `u = y/f2(x)` on the birational open set.
     pub fn plane_u(&self, x: u64, y: u64) -> Option<u64> {
-        self.field.div(
-            y % self.field.p(),
-            self.f2.eval(x % self.field.p(), &self.field),
-        )
+        self.field
+            .div(
+                y % self.field.p_small(),
+                self.f2.eval(x % self.field.p_small(), &self.field),
+            )
+            .map(|v| v.lo())
     }
 
     /// `y = u f2(x)` on the birational open set. Reject points on the
     /// exceptional fibers and off the plane curve.
     pub fn source_y(&self, x: u64, u: u64) -> Option<u64> {
         let k = &self.field;
-        let x = x % k.p();
+        let x = x % k.p_small();
         let f2x = self.f2.eval(x, k);
-        (f2x != 0 && self.affine_eval(x, u) == 0).then(|| k.mul(u % k.p(), f2x))
+        (f2x != 0 && self.affine_eval(x, u) == 0).then(|| k.mul(u % k.p_small(), f2x).lo())
     }
 
     /// The corresponding degree-one prime of the normalized Kummer model.
@@ -129,19 +131,19 @@ impl TrigonalPlaneChart {
         }
         let y = self.source_y(x, u)?;
         let k = &self.field;
-        let xx = x % k.p();
-        let pi = Poly::from_coeffs(vec![k.neg(xx), 1], k);
+        let xx = x % k.p_small();
+        let pi = Poly::from_coeffs(vec![k.neg(xx).lo(), 1], k);
         let place = curve
             .places_above(&pi, rng)
             .into_iter()
-            .find(|(_, root)| root.c.first().copied().unwrap_or(0) == y)?;
+            .find(|(_, root)| root.c.first().copied().unwrap_or(Fe::ZERO) == y)?;
         Some(curve.canonical(&place.0))
     }
 
     fn matches_curve(&self, curve: &SuperellipticCurve) -> bool {
         curve.m == 3
             && curve.genus == self.genus
-            && curve.field.p() == self.field.p()
+            && curve.field.p() == self.field.p_small()
             && curve.factors.iter().any(|(f, e)| *e == 1 && *f == self.f1)
             && curve.factors.iter().any(|(f, e)| *e == 2 && *f == self.f2)
     }
@@ -151,7 +153,11 @@ impl TrigonalPlaneChart {
     /// supported genera, so the pole order of `u-mx-b` is their maximum.
     fn affine_infinity_pole_order(&self, slope: u64) -> usize {
         let u_order = self.f1.degree().unwrap() - self.f2.degree().unwrap();
-        u_order.max(if slope % self.field.p() == 0 { 0 } else { 3 })
+        u_order.max(if slope.is_multiple_of(self.field.p_small()) {
+            0
+        } else {
+            3
+        })
     }
 
     /// The affine `u` coordinate of an ordinary degree-two or degree-three
@@ -192,8 +198,8 @@ impl TrigonalPlaneChart {
         rng: &mut impl RngCore,
     ) -> Option<Vec<(Ideal, usize)>> {
         let k = &self.field;
-        let slope = slope % k.p();
-        let intercept = intercept % k.p();
+        let slope = slope % k.p_small();
+        let intercept = intercept % k.p_small();
         let line = Poly::from_coeffs(vec![intercept, slope], k);
         let cube = line.mul(&line, k).mul(&line, k);
         let h = self.f1.sub(&self.f2.mul(&cube, k), k);
@@ -202,9 +208,9 @@ impl TrigonalPlaneChart {
             if factor.degree() != Some(1) {
                 return None;
             }
-            let x = k.neg(factor.c.first().copied().unwrap_or(0));
+            let x = k.neg(factor.c.first().copied().unwrap_or(Fe::ZERO));
             let u = k.add(k.mul(slope, x), intercept);
-            let place = self.source_place(curve, x, u, rng)?;
+            let place = self.source_place(curve, x.lo(), u.lo(), rng)?;
             divisor.push((place, multiplicity));
         }
         (divisor
@@ -253,8 +259,8 @@ impl TrigonalPlaneChart {
             return None;
         }
         let k = &self.field;
-        let slope = slope % k.p();
-        let intercept = intercept % k.p();
+        let slope = slope % k.p_small();
+        let intercept = intercept % k.p_small();
         let line = Poly::from_coeffs(vec![intercept, slope], k);
         let cube = line.mul(&line, k).mul(&line, k);
         let h = self.f1.sub(&self.f2.mul(&cube, k), k);
@@ -264,9 +270,9 @@ impl TrigonalPlaneChart {
             let degree = factor.degree()?;
             let place = match degree {
                 1 => {
-                    let x = k.neg(factor.c.first().copied().unwrap_or(0));
+                    let x = k.neg(factor.c.first().copied().unwrap_or(Fe::ZERO));
                     let u = k.add(k.mul(slope, x), intercept);
-                    self.source_place(curve, x, u, rng)?
+                    self.source_place(curve, x.lo(), u.lo(), rng)?
                 }
                 2..=3 if degree <= bound => {
                     if self.f2.rem(&factor, k).is_zero() {
@@ -356,27 +362,27 @@ impl TrigonalPlaneChart {
         rng: &mut impl RngCore,
     ) -> Option<Vec<(Ideal, usize)>> {
         let k = &self.field;
-        let x = a % k.p();
+        let x = a % k.p_small();
         let f2x = self.f2.eval(x, k);
         if f2x == 0 {
             if !self.matches_curve(curve) {
                 return None;
             }
-            let pi = Poly::from_coeffs(vec![k.neg(x), 1], k);
+            let pi = Poly::from_coeffs(vec![k.neg(x).lo(), 1], k);
             let places = curve.places_above(&pi, rng);
             if places.len() != 1 || !places[0].1.is_zero() {
                 return None;
             }
             return Some(vec![(curve.canonical(&places[0].0), 3)]);
         }
-        let h = Poly::from_coeffs(vec![k.neg(self.f1.eval(x, k)), 0, 0, f2x], k);
+        let h = Poly::from_fe(vec![k.neg(self.f1.eval(x, k)), Fe::ZERO, Fe::ZERO, f2x], k);
         let mut divisor = Vec::new();
         for (factor, multiplicity) in h.factor(k, rng) {
             if factor.degree() != Some(1) {
                 return None;
             }
-            let u = k.neg(factor.c.first().copied().unwrap_or(0));
-            divisor.push((self.source_place(curve, x, u, rng)?, multiplicity));
+            let u = k.neg(factor.c.first().copied().unwrap_or(Fe::ZERO));
+            divisor.push((self.source_place(curve, x, u.lo(), rng)?, multiplicity));
         }
         (divisor
             .iter()
@@ -510,7 +516,7 @@ impl TrigonalPlaneChart {
                 return None;
             }
             let source = if degree == 1 {
-                let x = self.field.neg(*key.pi.c.first()?);
+                let x = self.field.neg(*key.pi.c.first()?).lo();
                 if self.f2.eval(x, &self.field) == 0 {
                     if !key.r.is_zero() {
                         return None;
@@ -521,7 +527,7 @@ impl TrigonalPlaneChart {
                     }
                     fiber[0].0.clone()
                 } else {
-                    let y = *key.r.c.first().unwrap_or(&0);
+                    let y = key.r.c.first().copied().unwrap_or(Fe::ZERO).lo();
                     let u = self.plane_u(x, y)?;
                     self.source_place(curve, x, u, rng)?
                 }
@@ -583,7 +589,10 @@ impl TrigonalPlaneChart {
         }
         let key = &support[0].0;
         let u = self.quadratic_plane_u(&key.pi, &key.r)?;
-        let line = (*u.c.get(1).unwrap_or(&0), *u.c.first().unwrap_or(&0));
+        let line = (
+            u.c.get(1).copied().unwrap_or(Fe::ZERO).lo(),
+            u.c.first().copied().unwrap_or(Fe::ZERO).lo(),
+        );
         if self.affine_infinity_pole_order(line.0) != self.affine_infinity_pole_order(anchor.0) {
             return None;
         }
@@ -603,7 +612,10 @@ impl TrigonalPlaneChart {
             }
             let x = k.neg(*factor.c.first()?);
             let height = k.add(k.mul(line.0, x), line.1);
-            residual.push((self.source_place(curve, x, height, rng)?, multiplicity));
+            residual.push((
+                self.source_place(curve, x.lo(), height.lo(), rng)?,
+                multiplicity,
+            ));
         }
         if target_count != 1 {
             return None;
@@ -662,8 +674,8 @@ impl TrigonalPlaneChart {
             return None;
         }
         let mut scanned = 0;
-        for slope in 0..self.field.p() {
-            for intercept in 0..self.field.p() {
+        for slope in 0..self.field.p_small() {
+            for intercept in 0..self.field.p_small() {
                 if scanned == max_lines {
                     return None;
                 }
@@ -696,7 +708,7 @@ impl TrigonalPlaneChart {
         let mut result = AffineLineScan::default();
         let mut anchors: [Option<(u64, u64)>; 2] = [None, None];
         let mut seen = HashSet::new();
-        let p = self.field.p();
+        let p = self.field.p_small();
         for slope in 0..p {
             for intercept in 0..p {
                 if result.scanned == max_lines {
@@ -745,7 +757,7 @@ impl TrigonalPlaneChart {
         }
         let mut anchors: [Option<(u64, u64)>; 2] = [None, None];
         let mut seen = HashSet::new();
-        let p = self.field.p();
+        let p = self.field.p_small();
         for slope in 0..p {
             for intercept in 0..p {
                 if result.scanned == max_lines {
@@ -794,7 +806,10 @@ mod tests {
 
     fn split_poly(field: &Fp, roots: &[u64]) -> Poly {
         roots.iter().fold(Poly::one(), |product, &root| {
-            product.mul(&Poly::from_coeffs(vec![field.neg(root), 1], field), field)
+            product.mul(
+                &Poly::from_coeffs(vec![field.neg(root).lo(), 1], field),
+                field,
+            )
         })
     }
 
@@ -808,12 +823,12 @@ mod tests {
             assert_eq!(chart.degree, 5);
             let mut checked = 0;
             let mut exceptional_x = 0;
-            for x in 0..field.p() {
+            for x in 0..field.p_small() {
                 if chart.f2.eval(x, &field) == 0 {
                     exceptional_x += 1;
                     assert!(chart.source_y(x, 0).is_none());
                 }
-                for u in 0..field.p() {
+                for u in 0..field.p_small() {
                     let homogeneous = chart.homogeneous_terms().into_iter().fold(
                         0u64,
                         |acc, (x_exp, u_exp, _, coeff)| {
@@ -821,7 +836,7 @@ mod tests {
                                 coeff,
                                 field.mul(field.pow(x, x_exp as u64), field.pow(u, u_exp as u64)),
                             );
-                            field.add(acc, term)
+                            field.add(acc, term).lo()
                         },
                     );
                     assert_eq!(homogeneous, chart.affine_eval(x, u));
@@ -834,8 +849,14 @@ mod tests {
                     let y = chart.source_y(x, u).unwrap();
                     assert_eq!(field.pow(y, 3), curve.big_f.eval(x, &field));
                     assert_eq!(chart.plane_u(x, y), Some(u));
-                    assert_eq!(chart.source_y(x + field.p(), u + field.p()), Some(y));
-                    assert_eq!(chart.plane_u(x + field.p(), y + field.p()), Some(u));
+                    assert_eq!(
+                        chart.source_y(x + field.p_small(), u + field.p_small()),
+                        Some(y)
+                    );
+                    assert_eq!(
+                        chart.plane_u(x + field.p_small(), y + field.p_small()),
+                        Some(u)
+                    );
                     let ideal = chart.source_place(&curve, x, u, &mut rng).unwrap();
                     assert!(curve.is_canonical(&ideal));
                     assert_eq!(ideal.degree(), 1);
@@ -848,7 +869,7 @@ mod tests {
             }
             for (x_exp, u_exp, z_exp, coeff) in chart.homogeneous_terms() {
                 assert_eq!(x_exp + u_exp + z_exp, chart.degree);
-                assert!(coeff < field.p());
+                assert!(coeff < field.p_small());
             }
         }
     }
@@ -1021,10 +1042,10 @@ mod tests {
             let scan = chart.collect_affine_line_relations(
                 &curve,
                 &base,
-                (field.p() * field.p()) as usize,
+                (field.p_small() * field.p_small()) as usize,
                 &mut rng,
             );
-            assert_eq!(scan.scanned, (field.p() * field.p()) as usize);
+            assert_eq!(scan.scanned, (field.p_small() * field.p_small()) as usize);
             assert!(scan.split >= 2, "genus {genus}");
             assert!(!scan.relations.is_empty(), "genus {genus}");
             let mut seen = HashSet::new();
@@ -1072,7 +1093,7 @@ mod tests {
                 .unwrap();
             let mut actual: Vec<_> = divisor
                 .iter()
-                .map(|(place, mult)| (field.neg(place.norm(&field).c[0]), *mult))
+                .map(|(place, mult)| (field.neg(place.norm(&field).c[0]).lo(), *mult))
                 .collect();
             actual.sort_unstable();
             assert_eq!(actual, expected, "genus {genus}");
@@ -1109,12 +1130,12 @@ mod tests {
         .unwrap();
         assert_eq!(curve.genus, 5);
         let chart = TrigonalPlaneChart::new(&curve).unwrap();
-        let mut rng = StdRng::seed_from_u64(0x2026_577);
+        let mut rng = StdRng::seed_from_u64(0x0202_6577);
         let base = build_factor_base(&curve, 2, &mut rng).unwrap();
         let mut line_scan = chart.collect_affine_line_relations(&curve, &base, 49, &mut rng);
         assert!(!line_scan.relations.is_empty());
-        let quadratic_row = (0..field.p())
-            .flat_map(|slope| (0..field.p()).map(move |intercept| (slope, intercept)))
+        let quadratic_row = (0..field.p_small())
+            .flat_map(|slope| (0..field.p_small()).map(move |intercept| (slope, intercept)))
             .find_map(|line| {
                 chart
                     .affine_line_relation_degree_two(&curve, &base, line, (0, 1), &mut rng)
@@ -1253,14 +1274,14 @@ mod tests {
         .unwrap();
         assert_eq!(curve.genus, 5);
         let chart = TrigonalPlaneChart::new(&curve).unwrap();
-        let mut rng = StdRng::seed_from_u64(0x2026_577);
+        let mut rng = StdRng::seed_from_u64(0x0202_6577);
         let degree_two = build_factor_base(&curve, 2, &mut rng).unwrap();
         let degree_three = build_factor_base(&curve, 3, &mut rng).unwrap();
         let mut seeds = chart
             .collect_affine_line_relations(&curve, &degree_three, 49, &mut rng)
             .relations;
-        let quadratic_row = (0..field.p())
-            .flat_map(|slope| (0..field.p()).map(move |intercept| (slope, intercept)))
+        let quadratic_row = (0..field.p_small())
+            .flat_map(|slope| (0..field.p_small()).map(move |intercept| (slope, intercept)))
             .find_map(|line| {
                 chart
                     .affine_line_relation_degree_two(&curve, &degree_three, line, (0, 1), &mut rng)
@@ -1352,7 +1373,7 @@ mod tests {
         .unwrap();
         assert_eq!(curve.genus, 5);
         let chart = TrigonalPlaneChart::new(&curve).unwrap();
-        let mut rng = StdRng::seed_from_u64(0x2026_577);
+        let mut rng = StdRng::seed_from_u64(0x0202_6577);
         let base = build_factor_base(&curve, 3, &mut rng).unwrap();
         let scan = chart.collect_affine_line_relations_degree_three(&curve, &base, 49, &mut rng);
         assert_eq!(scan.scanned, 49);
@@ -1948,8 +1969,8 @@ mod tests {
             .affine_line_divisor(&curve, anchor.0, anchor.1, &mut rng)
             .is_some());
         let mut found = None;
-        'lines: for slope in 1..field.p() {
-            for intercept in 0..field.p() {
+        'lines: for slope in 1..field.p_small() {
+            for intercept in 0..field.p_small() {
                 let line = Poly::from_coeffs(vec![intercept, slope], &field);
                 let h = chart.f1.sub(
                     &chart
@@ -2030,7 +2051,7 @@ mod tests {
                 &curve,
                 &base,
                 &target,
-                (field.p() * field.p()) as usize,
+                (field.p_small() * field.p_small()) as usize,
                 &mut rng,
             )
             .expect("bounded anchor scan did not find a split line");

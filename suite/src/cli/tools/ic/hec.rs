@@ -10,6 +10,7 @@ use num_bigint::BigUint;
 use serde_json::{json, Value};
 use std::time::Instant;
 
+use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
     inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, RelationSource, RunParams,
     Source, GENUS_RANGE,
@@ -51,18 +52,21 @@ struct CurveArgs {
     /// Superelliptic degree n = deg f.
     #[arg(long = "deg-f")]
     deg_f: Option<u32>,
-    /// jacobi (exact order, planted) | random (small p, exact or lattice order) | custom (--f).
+    /// jacobi (exact order, planted) | random (small p, exact or lattice order) | custom (--f) | supersingular (closed-form order, any p < 2^256: hyperelliptic with 2g+1 prime, picard, quartic-y4).
     #[arg(long)]
     source: Option<String>,
-    /// Field for random and custom curves (odd prime below 2^32, not dividing m).
+    /// Field for random, custom and supersingular curves: an odd prime below 2^256 not dividing m (decimal or 0x hex).
     #[arg(long)]
-    p: Option<u64>,
+    p: Option<String>,
+    /// Bits of p for the supersingular source, 3..=256 (default: the top of --n-bits plus 16).
+    #[arg(long)]
+    p_bits: Option<u32>,
     /// Smallest p for the Jacobi-sum family.
     #[arg(long)]
     min_p: Option<u64>,
-    /// Coefficients of a monic squarefree f, constant term first (custom curves).
+    /// Coefficients of a monic squarefree f, constant term first, decimal or 0x hex (custom curves).
     #[arg(long, value_delimiter = ',')]
-    f: Option<Vec<u64>>,
+    f: Option<Vec<String>>,
     /// A multiple of the group order of a custom or random curve (decimal).
     #[arg(long)]
     order: Option<String>,
@@ -72,7 +76,7 @@ struct CurveArgs {
     /// The target D2 = k·D1, same format; the logarithm is then unknown to the run.
     #[arg(long)]
     d2: Option<String>,
-    /// Bit range lo,hi of the prime subgroup order N (Jacobi-sum family; lo also sizes a random p).
+    /// Bit range lo,hi of the prime subgroup order N, at most 256 (Jacobi-sum and supersingular families; lo also sizes a random p).
     #[arg(long, value_delimiter = ',', default_value = "16,40")]
     n_bits: Vec<u32>,
     /// Curve and instance seed.
@@ -124,6 +128,12 @@ struct IcArgs {
     /// Seed of the relation search and of rho (default: the curve seed).
     #[arg(long)]
     run_seed: Option<u64>,
+    /// Refuse a rho run predicted (expected group operations times the measured cost of one) to take longer than this many seconds.
+    #[arg(long, default_value_t = 3600.0)]
+    max_seconds: f64,
+    /// Run even when the predicted cost is above --max-seconds or a given --bound enumerates too many polynomials.
+    #[arg(long)]
+    force: bool,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -147,9 +157,12 @@ struct SweepArgs {
     /// Instance source for every cell (default: per model and genus).
     #[arg(long)]
     source: Option<String>,
-    /// Field for random cells (default: per genus).
+    /// Field for random cells (default: per genus; decimal or 0x hex).
     #[arg(long)]
-    p: Option<u64>,
+    p: Option<String>,
+    /// Bits of p for supersingular cells.
+    #[arg(long)]
+    p_bits: Option<u32>,
     #[arg(long, default_value_t = 1)]
     seed: u64,
     #[command(flatten)]
@@ -185,29 +198,33 @@ fn parse_genera(text: &str) -> Result<Vec<u32>, String> {
 }
 
 /// `u0,u1,...:v0,v1,...` (ascending coefficients).
-fn mumford(text: &str) -> Result<(Vec<u64>, Vec<u64>), String> {
+fn mumford(text: &str) -> Result<(Vec<Fe>, Vec<Fe>), String> {
     let (u, v) = text
         .split_once(':')
         .ok_or_else(|| format!("usage: a divisor is u0,u1,...:v0,v1,... (got {text:?})"))?;
-    let parse = |part: &str| -> Result<Vec<u64>, String> {
+    let parse = |part: &str| -> Result<Vec<Fe>, String> {
         if part.trim().is_empty() {
             return Ok(Vec::new());
         }
-        part.split(',')
-            .map(|c| {
-                c.trim()
-                    .parse::<u64>()
-                    .map_err(|_| format!("usage: bad coefficient {c:?} in {text:?}"))
-            })
-            .collect()
+        part.split(',').map(coefficient).collect()
     };
     Ok((parse(u)?, parse(v)?))
 }
 
+/// A coefficient or field size: decimal or `0x` hexadecimal below `2^256`.
+fn coefficient(text: &str) -> Result<Fe, String> {
+    Fe::parse(text)
+        .ok_or_else(|| format!("usage: bad integer {text:?} (decimal or 0x hex, below 2^256)"))
+}
+
+fn big_integer(text: &str) -> Result<BigUint, String> {
+    coefficient(text).map(Fe::to_biguint)
+}
+
 fn n_bits(v: &[u32]) -> Result<(u32, u32), String> {
     match v {
-        [lo, hi] if lo <= hi && *hi <= 62 && *lo >= 2 => Ok((*lo, *hi)),
-        _ => Err("usage: --n-bits takes lo,hi with 2 <= lo <= hi <= 62".into()),
+        [lo, hi] if lo <= hi && *hi <= 256 && *lo >= 2 => Ok((*lo, *hi)),
+        _ => Err("usage: --n-bits takes lo,hi with 2 <= lo <= hi <= 256".into()),
     }
 }
 
@@ -217,9 +234,16 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
     spec.m = c.m;
     spec.n = c.deg_f;
     spec.source = c.source.as_deref().map(Source::parse).transpose()?;
-    spec.p = c.p;
+    spec.p = c.p.as_deref().map(big_integer).transpose()?;
     spec.min_p = c.min_p;
-    spec.f = c.f.clone();
+    spec.f =
+        c.f.as_ref()
+            .map(|v| {
+                v.iter()
+                    .map(|t| coefficient(t))
+                    .collect::<Result<Vec<_>, _>>()
+            })
+            .transpose()?;
     spec.order = match &c.order {
         Some(s) => Some(
             s.parse::<BigUint>()
@@ -230,6 +254,7 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
     spec.d1 = c.d1.as_deref().map(mumford).transpose()?;
     spec.d2 = c.d2.as_deref().map(mumford).transpose()?;
     spec.n_bits = n_bits(&c.n_bits)?;
+    spec.p_bits = c.p_bits;
     spec.seed = c.seed;
     Ok(spec)
 }
@@ -252,6 +277,8 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         lattice_fb_cap: ic.lattice_fb_cap,
         large_primes: ic.large_primes,
         min_subgroup_bits: 0,
+        max_seconds: ic.max_seconds,
+        force: ic.force,
     })
 }
 
@@ -287,9 +314,10 @@ fn models() -> Value {
             "jacobi": "Jacobi-sum families with exact #Jac (p = 1 mod 2(2g+1) for hyperelliptic curves)",
             "random": "random curve over a small p; #Jac exact from the L-polynomial when counting is cheap, else a certified multiple of the exponent of <FB> from the relation lattice",
             "custom": "--f (monic squarefree, constant first) over --p; order from --order or as for random",
+            "supersingular": "y^2 = x^(2g+1) + a (2g+1 prime, p a primitive root mod 2g+1: #Jac = p^g + 1) and y^3 = x^4 + a, y^4 = x^3 + a (p = 11 mod 12: #Jac = (p+1)^3), over a --p-bits prime up to 2^256; N built first when it is at least 12 bits below p, else the prime part of a cyclotomic factor of #Jac; embedding degree <= 2g, so test instances, not hard ones",
         },
         "genus_range": [GENUS_RANGE.0, GENUS_RANGE.1],
-        "limits": "odd p < 2^32 not dividing m; prime subgroup order N < 2^63 for index calculus",
+        "limits": "odd prime p < 2^256 not dividing m; prime subgroup order 5 <= N < 2^256; exact point counting only for small p (work cap); index calculus refuses when the smallest factor base is above --fb-cap, rho when its predicted time is above --max-seconds (--force overrides)",
     })
 }
 
@@ -306,7 +334,8 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
             spec.genus = Some(g);
             spec.n_bits = bits;
             spec.seed = args.seed;
-            spec.p = args.p;
+            spec.p = args.p.as_deref().map(big_integer).transpose()?;
+            spec.p_bits = args.p_bits;
             spec.source = args.source.as_deref().map(Source::parse).transpose()?;
             let t = Instant::now();
             let params = params_of(&args.ic, args.seed)?;

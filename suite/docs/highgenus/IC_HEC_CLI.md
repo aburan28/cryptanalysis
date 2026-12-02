@@ -6,13 +6,14 @@ calculus support for genus 2–32, with full support in the CLI*. `ca-ic hec`
 of genus 1–64 (2–32 is the tested range), on the plane quartics with a
 one-point model (Picard `y³ = f₄(x)` and `y⁴ = f₃(x)`, genus 3), and on the
 other one-point superelliptic models of the ideal engine. Every run plants a
-known-answer instance `D₂ = k·D₁` in a subgroup of prime order `N < 2^63`, or
-takes a supplied one, and verifies the logarithm by a scalar multiplication.
+known-answer instance `D₂ = k·D₁` in a subgroup of prime order
+`5 ≤ N < 2^256`, or takes a supplied one, and verifies the logarithm by a scalar multiplication.
 Engine: [`suite/src/highgenus/pipeline.rs`](../../src/highgenus/pipeline.rs);
 arguments and output: [`suite/src/cli/tools/ic/hec.rs`](../../src/cli/tools/ic/hec.rs).
 
 Everything here is `[pcc:unverified]`: functional verification and counted
-costs on toy parameters (odd `p < 2^32`), no speed claim.
+costs on toy and synthetic parameters (odd primes `p < 2^256`), no speed
+claim.
 
 ## Commands
 
@@ -28,13 +29,17 @@ ca-ic hec run --genus 3 --n-bits 30,48 --bound 1 --fb-limit 400 --large-primes 2
 ca-ic hec run --p 1009 --f 1,1,2,3,0,1            # custom curve, order counted
 ca-ic hec run --p 1009 --f 1,1,2,3,0,1 --d1 490,581,1:904,736 --d2 705,949,1:905,943
 ca-ic hec rho --genus 4                           # rho alone on the same instance
+ca-ic hec run --genus 6 --n-bits 64,160           # index calculus modulo a 65-bit N
+ca-ic hec rho --source supersingular --genus 5 --p-bits 256 --n-bits 20,22
+ca-ic hec inspect --source supersingular --model picard --p-bits 256 --n-bits 200,240
 ca-ic hec sweep --models hyperelliptic --genera 2..32
 ca-ic hec sweep --models picard,quartic-y4,trigonal --genera 3..12 --rho
 ```
 
 `--json` prints the report, `--out FILE` writes it (never overwriting), as for
 every `ic` subcommand; the report carries the binary hash and source commit.
-A run that does not verify exits 1; a usage error exits 2.
+A run that does not verify exits 1, and so does a run refused for its
+predicted cost (the message starts `refused:`); a usage error exits 2.
 
 ## Models
 
@@ -63,6 +68,27 @@ Plane quartics without a one-point Kummer model are not covered yet; see
 | `jacobi` (default for `g ≤ 8`) | `y^m = x^n + a`, `p ≡ 1 mod mn` (Jacobi-sum family) | exact `#Jac` from Jacobi sums |
 | `random` (default for `g ≥ 9`, trigonal) | random curve over a small `p` (`p^g ≥ 2^(lo+4)`) | exact `#Jac = L(1)` from point counts over `F_{p^d}`, `d ≤ g` ([`zeta.rs`](../../src/highgenus/zeta.rs)) when the count is estimated under `3·10^8` field multiplications; otherwise the gcd of three maximal minors of the relation lattice, **checked to kill every factor-base place**: a certified multiple of the exponent of `⟨FB⟩`, not `#Jac` ([audit](ORDER_CERTIFICATION_AUDIT.md)); `D₁` is then drawn inside `⟨FB⟩` |
 | `custom` (`--p --f`) | the given monic squarefree `f` (constant term first) | `--order` (checked by `h·R = 0`), else as for `random` |
+| `supersingular` (`--p-bits`, or `--p`) | `y² = x^(2g+1) + a` with `2g + 1` prime and `p` a primitive root mod `2g + 1`; `y³ = x⁴ + a` and `y⁴ = x³ + a` with `p ≡ 11 (mod 12)` | closed form `#Jac = p^g + 1`, resp. `(p + 1)³` ([`supersingular.rs`](../../src/highgenus/supersingular.rs)), checked by `h·R = 0` on four random classes |
+
+The supersingular source gives exact orders at any `p < 2^256`, where the
+Jacobi-sum families (`p ≡ 1 mod 2(2g+1)`, a sum over `F_p`) and point
+counting do not reach. Its genera are those with `2g + 1` prime: 2, 3, 5, 6,
+8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 29, 30 up to 32. The closed forms were
+checked against exact L-polynomials at small `p` (genus 2, 3, 5, 6, 8, 9 and
+both quartics, several `a` each; unit tests in `supersingular.rs`). When the
+top of `--n-bits` is at least 12 below `--p-bits`, `N` is built first: a
+prime `N ≡ 1 (mod 2g)`, a residue `r` with `r^g ≡ −1 (mod N)`, then a prime
+`p ≡ r (mod N)` that is a primitive root mod `2g + 1`, so `N ‖ p^g + 1`
+(quartics: `p ≡ −1 mod 12N`, `N ‖ p + 1`). A larger `N` is the prime part of
+a cyclotomic factor `Φ_d(p)` of `p^g + 1` (`d | 2g`, `d ∤ g`) left after
+trial division below `2^16`, about `φ(d)·log₂ p` bits (genus 2:
+`N ≈ (p² + 1)/2`). The quartics' `N`-part is `(Z/N)³`, not cyclic; index
+calculus still pins `x = log D₂`, which is the same in every solution of the
+relation system (the factor-base logarithms are not). A supersingular
+Jacobian has embedding degree at most `2g` (a pairing moves the logarithm to
+`F_{p^{2g}}^*`), so these are known-answer test instances, not hard ones.
+Exact orders of ordinary Jacobi-sum (CM) Jacobians at large `p`, through the
+Frobenius element of `Z[ζ]`, are not implemented.
 
 The Jacobi-sum family forces `p ≡ 1 (mod 2(2g+1))` on hyperelliptic curves,
 so its `p` grows with the genus and Enge–Gaudry with places of bounded
@@ -76,6 +102,40 @@ A supplied target (`--d1 u:v --d2 u:v`, Mumford coefficients constant first,
 hyperelliptic only) needs a known order; the order of `D₁` is computed from
 it and must be prime. `planted_k` is then `null` and only the scalar
 multiplication verifies the answer.
+
+## Field and subgroup sizes up to 2^256
+
+- Field elements are four 64-bit limbs
+  ([`fp.rs`](../../src/highgenus/fp.rs)): `p < 2^32` keeps Barrett reduction
+  on `u64` products, `2^32 ≤ p < 2^64` uses `u128` products, and
+  `p ≥ 2^64` four-limb Montgomery multiplication. `--p`, `--f`, `--d1`,
+  `--d2` take decimal or `0x` hex below `2^256`; reports print values of
+  `2^64` and above as decimal strings.
+- The sparse solve ([`sparse.rs`](../../src/highgenus/sparse.rs)) runs the
+  same structured elimination on `u64` residues for `N < 2^64` and on the
+  256-bit field above; any prime `5 ≤ N < 2^256` is accepted (`--n-bits` up
+  to 256) and `linear_algebra.stats.modulus_bits` records it.
+- What finishes is set by cost, not by these limits. Index calculus needs a
+  factor base of about `p` places at `B = 1`, so it runs for `p` up to about
+  `2^13`–`2^16` (genus and `--fb-cap` decide); rho needs about `sqrt(πN/2)`
+  group operations, divided by `√2` with the negation map. Larger instances
+  are generated, checked, planted and inspected (`inspect` prints the
+  predicted rho cost from a measured group operation), and runs refuse up
+  front:
+  - index calculus when the smallest factor base (`B = 1`) is above the cap,
+    with its predicted size and relation trials;
+  - a given `--bound` that would enumerate more than `10^9` monic
+    polynomials;
+  - rho when the expected operations times the measured cost of one exceed
+    `--max-seconds` (default 3600).
+
+  `--force` overrides the last two.
+- Exact point counting stays limited to small `p` (cap under "Limits"); at
+  larger `p` the order comes from `--order`, the relation lattice or the
+  supersingular closed forms.
+- The wider element type costs small fields some speed: genus 8 went from
+  4.7 s to 5.5 s and genus 32 from 27.7 s to 34.8 s in single local runs of
+  the sweep rows below (commit `75d888df3` against the commit of the table).
 
 ## Relations
 
@@ -187,11 +247,26 @@ Large primes (`run --genus 3 --n-bits 30,48 --bound 1 --fb-limit 400`, `p = 2143
 400 of 2,228 places): 218,734 walk trials without large primes, 61,710 with
 one, 18,680 with two (2.96 s, 0.87 s, 0.51 s).
 
+Field and subgroup sizes (2026-12-02, commit `d9d0f0cb2`, one binary; reports
+in [`evidence/ic-hec-wide-20261202/`](evidence/ic-hec-wide-20261202/)):
+
+| run | p bits | N bits | outcome | s |
+|:--|--:|--:|:--|--:|
+| rho, supersingular genus 2 | 64 / 128 | 28 | verified | 0.15 / 1.28 |
+| rho, supersingular genus 5 | 256 | 22 | verified | 6.47 |
+| rho, supersingular Picard / `y⁴ = x³ + a` | 256 / 96 | 20 | verified | 40.3 / 25.2 |
+| inspect (check `h·R = 0`, plant), genus 8 / 30 | 256 | 240 | planted; rho predicted 2^119.5 operations | 12.1 / 281.0 |
+| inspect, Picard | 128 | 112 | planted; rho predicted 2^56.0 operations | 8.2 |
+| index calculus, Jacobi genus 6, `p = 3433` | 12 | 65 | verified, solve modulo the 65-bit N | 16.7 |
+| index calculus + rho, supersingular genus 2 / Picard | 13 / 12 | 19 / 9 | verified | 0.78 / 1.81 |
+| refusals: IC at 128-bit p, rho on a 100-bit N, `--bound 1` at 64-bit p | | | exit 1 with the predicted cost | ≤ 1.2 |
+
 ## Limits
 
-- Odd `p < 2^32` not dividing `m`; `N < 2^63` prime for index calculus (no
+- Odd prime `p < 2^256` not dividing `m`; prime `5 ≤ N < 2^256` (no
   Pohlig–Hellman step); dense-core linear algebra after structured
-  elimination.
+  elimination. Runs beyond the predicted-cost limits are refused (see
+  "Field and subgroup sizes").
 - The relation-lattice order is a certified multiple of the exponent of
   `⟨FB⟩`, not `#Jac`; `--lattice-fb-cap` (600) bounds the minors.
 - Exact point counting is capped at an estimated `3·10^8` field multiplications

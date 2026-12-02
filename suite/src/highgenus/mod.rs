@@ -49,6 +49,7 @@ pub mod plane_trigonal;
 pub mod poly;
 pub mod rho;
 pub mod sparse;
+pub mod supersingular;
 pub mod zeta;
 
 use std::fmt;
@@ -56,8 +57,9 @@ use std::fmt;
 /// Errors shared by the higher-genus engines.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum HgError {
-    /// The modulus is not a prime below `2^32` (or is `2` where an odd prime is required).
-    BadPrime(u64),
+    /// The modulus is not a usable prime below `2^256` (or is `2` where an
+    /// odd prime is required).
+    BadPrime(String),
     /// A curve-definition check failed; the string names the check.
     BadCurve(&'static str),
     /// A divisor / ideal is not a valid reduced element of the given curve.
@@ -71,7 +73,7 @@ pub enum HgError {
 impl fmt::Display for HgError {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::BadPrime(p) => write!(out, "{p} is not a prime below 2^32 usable here"),
+            Self::BadPrime(p) => write!(out, "{p} is not a prime below 2^256 usable here"),
             Self::BadCurve(what) => write!(out, "invalid curve: {what}"),
             Self::BadDivisor(what) => write!(out, "invalid divisor: {what}"),
             Self::Unsupported(what) => write!(out, "unsupported: {what}"),

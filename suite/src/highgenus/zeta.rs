@@ -21,7 +21,7 @@ use num_bigint::{BigInt, BigUint};
 use num_integer::Integer;
 use num_traits::{One, Signed, Zero};
 
-use super::fp::Fp;
+use super::fp::{Fe, Fp};
 use super::poly::Poly;
 use super::HgError;
 
@@ -62,7 +62,9 @@ pub fn l_polynomial(
     genus: u32,
     max_work: u128,
 ) -> Result<ZetaReport, HgError> {
-    let p = field.p();
+    let p = field
+        .p_u64()
+        .ok_or(HgError::Unsupported("point counting needs p < 2^64"))?;
     let g = genus as usize;
     if g == 0 {
         return Err(HgError::Unsupported("genus 0"));
@@ -119,7 +121,7 @@ fn points_over(field: &Fp, m: u32, f: &Poly, d: usize) -> u64 {
     use rand::rngs::StdRng;
     use rand::SeedableRng;
     use rayon::prelude::*;
-    let p = field.p();
+    let p = field.p_u64().expect("counting needs a small field");
     let q = p.pow(d as u32);
     let gd = gcd_u64(m as u64, (q - 1) % m as u64);
     let e = (q - 1) / gd;
@@ -127,10 +129,10 @@ fn points_over(field: &Fp, m: u32, f: &Poly, d: usize) -> u64 {
         let affine: u64 = (0..p)
             .into_par_iter()
             .map(|x| {
-                let fx = f.eval(x, field);
-                if fx == 0 {
+                let fx = f.eval(Fe::from_u64(x), field);
+                if fx.is_zero() {
                     1
-                } else if field.pow(fx, e) == 1 {
+                } else if field.pow(fx, e).is_one() {
                     gd
                 } else {
                     0
