@@ -232,8 +232,8 @@ def plot(arms, ms, kinds, phase, summary):
                 ax.set_ylabel("widest F4 matrix (cols)", fontsize=8)
             ax.tick_params(labelsize=7)
     axes[0][0].legend(frameon=False, fontsize=7)
-    fig.suptitle(f"L1: PKM tower presentations, lead-sweep phase {phase}. Geomean over the completed rows of each arm "
-                 "(unpaired: a point at large N covers only the targets that finished)", fontsize=9)
+    fig.suptitle(f"L1: PKM tower presentations, lead-sweep phase {phase}. Geomean over the completed rows of each arm\n"
+                 "(unpaired: a point at large N covers only the targets that finished in that arm)", fontsize=9)
     fig.tight_layout()
     save(fig, f"l1_max_cols_phase{phase}")
     figs.append(fig)
@@ -252,12 +252,13 @@ def plot(arms, ms, kinds, phase, summary):
         if r["kind"] != "all":
             continue
         cells = []
-        for x in ("raw_over_rr", "raw_over_rrsub", "raw_over_sym", "rr_over_rrsub"):
+        for x in ("raw_over_rr", "raw_over_rrsub", "raw_over_sym", "sym_over_rr", "sym_over_rrsub", "rr_over_rrsub"):
             d = r.get(x) or {}
             if d.get("pairs"):
                 ci = d.get("ci95") or [float("nan")] * 2
-                cells.append(f"{x.replace('_over_', '/')} {d['geomean']:.2f} [{ci[0]:.2f}, {ci[1]:.2f}] n={d['pairs']}")
-        txt.append(f"  m = {r['m']}: " + ("; ".join(cells) if cells else "no completed common rows"))
+                cells.append(f"{x.replace('_over_', '/'):>10} {d['geomean']:.2f} [{ci[0]:.2f}, {ci[1]:.2f}] n={d['pairs']}")
+        txt.append(f"  m = {r['m']}:" + ("" if cells else " no completed common rows"))
+        txt += ["    " + c for c in cells]
     txt += ["", "Source: research/relation_leads_20261202/l1_rr_presentation/summary_phase{0}.json".format(phase)]
     fig.text(0.06, 0.95, "\n".join(txt), va="top", ha="left", fontsize=7.5, family="monospace", wrap=True)
     with PdfPages(HERE / "figures" / f"l1_report_phase{phase}.pdf") as pdf:
