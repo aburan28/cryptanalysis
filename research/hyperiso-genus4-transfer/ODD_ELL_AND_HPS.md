@@ -80,3 +80,21 @@ ideally against a synthetic known (2,3) curve.
 - Remaining untested ingredient: the BITANGENT <-> TRITANGENT PAIR CORRESPONDENCE (the paper hardcodes
   [10,23,4,20,17,9,12,1,5,11]; index 22 comes from the broken block (6)).  Next: derive it from the Aronhold
   characteristics (paper 2.1) and fix block (6) (Dolgachev or numerical fit).
+
+## 6. HPS port — END-TO-END WORKING (round 6)
+
+The reconstruction of a genus-4 curve from its theta constants now works:
+- The bitangent <-> tritangent correspondence was DERIVED from the Aronhold characteristics and equals Magma's
+  hardcoded list [9,22,3,19,16,8,11,0,4,10] exactly; hence the raw Farkas thetas with identity sigma are correct
+  (the earlier sigma search was unnecessary).
+- Block (6) resolved numerically: the perfect-square system solved from 400 random starts found 26/28 bitangents,
+  including the 3 missing alpha67-family lines; the correct alpha67 was identified by Milne (placing it at index 22
+  drops the last singular value from 1.3e-2 to 3.8e-9), refined to 1e-140 and stored in data/alpha67_bitangent.json.
+- A real ComputeCurve porting bug was found and fixed (the matrix N used vi[k][i] with a leftover loop variable
+  i = 3 instead of the row index); this was the actual cause of all earlier gammaiinv failures.
+- VALIDATION (modular example): Milne singular values 1.00 ... 2.44e-02, 3.30e-118; rank(N) = 9 with a 3.3e-118
+  gap; smooth quadric (rank 4) and a genuine cubic (20 terms); 20/20 input tritangent planes genuinely tangent
+  (restriction of the cubic to the conic Q cap H is a perfect square to 1e-15).
+REMAINING: rational reconstruction and the L-polynomial check against newform 778.2.a.a; a closed formula for the
+alpha67 family (the numerical line suffices for the port); a 300-digit rerun.  The port is thus functional for
+non-hyperelliptic genus-4 targets once such a Jacobian is hit.

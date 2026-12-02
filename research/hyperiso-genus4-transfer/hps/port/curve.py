@@ -16,9 +16,19 @@ import poly
 from g4theta import TCharToIndex, even_chars, acb_to_mpc
 
 
-def left_kernel(A, rel=mpmath.mpf("1e-25")):
-    """Basis of {v : v*A = 0}, as a list of row vectors."""
-    return nm.kernel(nm.transpose(nm.mat(A)), rel=rel)
+def left_kernel(A, rel=mpmath.mpf("1e-40")):
+    """Basis of {v : v*A = 0}, as a list of row vectors.
+
+    The rows of A are normalised to unit norm first, so that the global
+    relative tolerance of the RREF is meaningful for badly scaled matrices
+    (row scaling does not change the left kernel).
+    """
+    M = nm.mat(A)
+    rows = []
+    for row in M:
+        sc = max(abs(x) for x in row) if row else mpmath.mpf(0)
+        rows.append([x / sc for x in row] if sc > 0 else row)
+    return nm.kernel(nm.transpose(rows), rel=rel)
 
 
 def _matmul(A, B):
@@ -186,7 +196,7 @@ def compute_curve(bitangents, tritangents, rel=mpmath.mpf("1e-25")):
     si = left_kernel(fsq_mat, rel=rel)
     # N = HorizontalJoin([diag(vi[i]) * fsq_mat])
     N = []
-    for row in fsq_mat:
+    for i, row in enumerate(fsq_mat):
         N.append([vi[k][i] * row[j] for k in range(len(vi)) for j in range(len(mons2))])
     gammaiinv = left_kernel(N, rel=rel)
     if len(gammaiinv) != 1:
