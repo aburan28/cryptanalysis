@@ -22,13 +22,13 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261202T1241Z-pkm-sym-reference-phase1",
+  "latest_record": "20261202T1440Z-pkm-rrsub-m2-isogeny-t8-memory-diagnostic",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 6,
     "invalid": 40,
-    "measured": 48,
-    "open": 1
+    "measured": 49,
+    "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -4101,6 +4101,29 @@
     },
     {
       "better": "higher",
+      "first": 1.2360552544151076,
+      "latest": 1.2360552544151076,
+      "latest_derived": {},
+      "metric": "raw_over_rrsub_max_cols_m2_isogeny_t8_random",
+      "points": [
+        {
+          "commit": "05322c5903ec",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 3,
+          "record": "20261202T1440Z-pkm-rrsub-m2-isogeny-t8-memory-diagnostic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Post-hoc diagnostic, not a gate input: rrsub's 6 m = 2 isogeny t = 8 rows lost in phase 1, rerun with an 11 GiB ceiling. rrsub completes all 3 random rows at raw/rrsub max_cols 1.24 (sym 1.23); its 7.31 GiB peak (raw 2.41) comes from the planted rows, which time out in every arm. Raw replays phase 1 exactly (6 rows). The phase-1 verdict is unchanged. [pcc:unverified]",
+          "value": 1.2360552544151076
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
       "first": 1.827367874349855,
       "latest": 1.827367874349855,
       "latest_derived": {},
@@ -4256,6 +4279,29 @@
       "unit": "ratio"
     },
     {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "raw_replay_mismatches_vs_phase1",
+      "points": [
+        {
+          "commit": "05322c5903ec",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 6,
+          "record": "20261202T1440Z-pkm-rrsub-m2-isogeny-t8-memory-diagnostic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Post-hoc diagnostic, not a gate input: rrsub's 6 m = 2 isogeny t = 8 rows lost in phase 1, rerun with an 11 GiB ceiling. rrsub completes all 3 random rows at raw/rrsub max_cols 1.24 (sym 1.23); its 7.31 GiB peak (raw 2.41) comes from the planted rows, which time out in every arm. Raw replays phase 1 exactly (6 rows). The phase-1 verdict is unchanged. [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "count"
+    },
+    {
       "better": "neutral",
       "first": 0.0,
       "latest": 0.0,
@@ -4300,6 +4346,29 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 7844328269.0,
+      "latest": 7844328269.0,
+      "latest_derived": {},
+      "metric": "rrsub_peak_rss_bytes",
+      "points": [
+        {
+          "commit": "05322c5903ec",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": null,
+          "record": "20261202T1440Z-pkm-rrsub-m2-isogeny-t8-memory-diagnostic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Post-hoc diagnostic, not a gate input: rrsub's 6 m = 2 isogeny t = 8 rows lost in phase 1, rerun with an 11 GiB ceiling. rrsub completes all 3 random rows at raw/rrsub max_cols 1.24 (sym 1.23); its 7.31 GiB peak (raw 2.41) comes from the planted rows, which time out in every arm. Raw replays phase 1 exactly (6 rows). The phase-1 verdict is unchanged. [pcc:unverified]",
+          "value": 7844328269.0
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "bytes"
     },
     {
       "better": "higher",

@@ -27,7 +27,7 @@ been measured. Each was decided at a gate frozen before its data.
 
 | lead | what was new here | verdict | the number | obstruction named |
 |---|---|---|---|---|
-| L1 principal divisors | The Riemann–Roch norm parametrisation as a *presentation* of the PKM tower system (`rr`, and `rrsub` with E^(0) eliminated). It replaces Semaev's S̃_{m+1}, of degree 2^{m−1}, with m quadrics in the m − 1 coefficients of f ∈ L((m+1)O). | **FAIL** at the frozen gate, for both `rr` and `rrsub`. Each lost rows that raw completed, to a resource limit (gate-reading question in §2). | Paired raw/presentation `max_cols` at m = 2, 3, 4:<br>• rr: 1.57, 1.32, 0.64.<br>• rrsub: 1.83 [1.71, 1.96], 2.42, 1.37.<br>No row is completed at m ≥ 5 in any arm, and neither presentation reaches a larger N than raw.<br>Against the lab's existing sym: rrsub is within 10% (sym/rrsub 1.03–1.09); rr is wider (sym/rr 0.95, 0.58, 0.48). | The width that limits reach is not the summation polynomial's: at the largest N reached, every presentation, sym included, is wider than raw (0.85–0.88 at m = 2, N = 16). Suspected cause: the shared Graeffe tower levels. Record: [`problems/rr-presentation-narrows-but-does-not-reach.md`](../../problems/rr-presentation-narrows-but-does-not-reach.md). |
+| L1 principal divisors | The Riemann–Roch norm parametrisation as a *presentation* of the PKM tower system (`rr`, and `rrsub` with E^(0) eliminated). It replaces Semaev's S̃_{m+1}, of degree 2^{m−1}, with m quadrics in the m − 1 coefficients of f ∈ L((m+1)O). | **FAIL** at the frozen gate, for both `rr` and `rrsub`. Each lost rows that raw completed, to a resource limit (gate-reading question in §2). | Paired raw/presentation `max_cols` at m = 2, 3, 4:<br>• rr: 1.57, 1.32, 0.64.<br>• rrsub: 1.83 [1.71, 1.96], 2.42, 1.37.<br>No row is completed at m ≥ 5 in any arm, and neither presentation reaches a larger N than raw.<br>Against the lab's existing sym: rrsub is within 10% (sym/rrsub 1.03–1.09); rr is wider (sym/rr 0.95, 0.58, 0.48). | The width that limits reach is probably not the summation polynomial's. At the largest N reached (m = 2, N = 16), every presentation, sym included, is wider than raw on Kummer and Dickson towers (0.70–0.87). On isogeny towers they are narrower (1.20–1.24). Suspected cause: the shared Graeffe tower levels. rrsub's lost m = 2 rows finish with more memory (diagnostic, §2). Record: [`problems/rr-presentation-narrows-but-does-not-reach.md`](../../problems/rr-presentation-narrows-but-does-not-reach.md). |
 | L2 lift for relations | Factor-base-only relations harvested across 12,000 two-point Weierstrass lifts. This is the gap in Theorem X remark (b). | **FAIL as predicted** | Every relation found is a line over Q, i.e. a mod-p line relation. Lifts gave 2 distinct factor-base relations at b ≤ 14 and none at b ≥ 16, against mod-p line ranks of 7–114. Non-collinear relations: 0 (95% upper bound 1.5e-3 per lift). | Theorem X′: lifts only *decode* short relations that already hold mod q. |
 | L3 rho for relations | A walk whose steps are factor-base points of *unknown* log, so each collision is a relation among factor-base logs. | **FAIL as predicted** | 576 solves, all verified. Cost over plain rho in the same code is 0.78–0.94·√(r+1). The slope in log(r+1) is 0.46–0.56; the birthday bound predicts 0.5. No r ≥ 1 arm is cheaper than rho at any size. | Generic birthday bound: c relations by collision need √(2cq) points. |
 
@@ -168,16 +168,24 @@ widest matrix against N, per kind and m). The report PDF is
   | raw/rrsub | 1.80 | 1.60 | 1.75 | 1.48 | 1.90 | 3.43 | 1.74 | 0.85 |
   | raw/sym | 1.04 | 1.37 | 1.97 | 1.42 | 1.62 | 2.95 | 2.40 | 0.88 |
 
-  Every presentation, sym included, is narrower than raw at mid N and wider
-  at N = 16, the largest N any arm completes at m = 2.
-  - **Pairs at N = 16:** 8, 5 and 8. They are the random targets that
-    finished. The planted targets, and one Kummer random target, time out
-    in every arm.
+  Every presentation, sym included, is narrower than raw at mid N. At N = 16,
+  the largest N any arm completes at m = 2, the picture splits by tower:
+
+  | N = 16 pairs | raw/rr | raw/rrsub | raw/sym |
+  |---|--:|--:|--:|
+  | Kummer (2 pairs) | 0.73 | 0.87 | 0.74 |
+  | Dickson (3 pairs) | 0.70 | 0.84 | 0.70 |
+  | isogeny (3 pairs) | 1.20 | 1.24 (diagnostic below) | 1.23 |
+
+  - **The rows.** These are the random targets that finished. The planted
+    targets, and one Kummer random target, time out in every arm.
+  - **Selection.** They are a selected subset: raw's widest matrix on these
+    Kummer and Dickson rows, 9,427 columns, is below its mean at N = 14.
   - **Suspected explanation:** the narrowing comes from the first level,
-    the summation polynomial or its norm replacement. The width at the
-    frontier comes from the Graeffe tower levels, which all three
-    presentations share.
-  - This is a hypothesis, not a measurement.
+    the summation polynomial or its norm replacement. On Kummer and Dickson
+    towers, the width at the frontier comes from the Graeffe tower levels,
+    which all presentations share. This is a hypothesis, not a measurement.
+    The isogeny rows do not fit it.
 - **What L1 changed.** The norm parametrisation does replace Semaev's
   S̃_{m+1} with quadrics. On the measured cells, that buys about what sym's
   symmetrisation already buys, and no reach.
@@ -193,7 +201,31 @@ not re-gate. Neither reading changes the H-L1 predictions missed above.
 
 **Post-hoc memory diagnostic** (not a gate input):
 [`l1_rr_presentation/diag_rrsub_m2_isogeny_t8/`](l1_rr_presentation/diag_rrsub_m2_isogeny_t8/).
-Running when this was committed; the result is added in this PR. [pcc:unverified]
+The phase-1 rrsub m = 2 cell was OOM-killed before any isogeny t = 8 row
+finished. This diagnostic reruns those 6 rows (3 planted, 3 random) with the
+same seed and per-cell seed derivation, one job at a time, with an 11 GiB
+ceiling. It ran under bench record
+`20261202T1440Z-pkm-rrsub-m2-isogeny-t8-memory-diagnostic`.
+
+| arm | status | wall | peak RSS | planted rows (all time out) | random rows |
+|---|---|--:|--:|---|---|
+| raw | ok | 226 s | 2.41 GiB | widest 15,720–15,753 cols | 3/3 complete, 14,138 cols |
+| rrsub | ok | 215 s | 7.31 GiB | widest 35,480 cols | 3/3 complete, 11,438 cols |
+
+- **Replay.** The raw arm replays the phase-1 raw rows exactly: 6 rows,
+  0 mismatches in `max_cols`, `n_vars`, `solving_degree_max`, `x_r` and
+  `planted_ok`.
+- **What rrsub does with enough memory.** It completes the three random rows
+  it lost, at raw/rrsub 1.24, the same as sym's 1.23.
+- **Where the memory goes.** The 7.31 GiB peak comes from the planted rows.
+  Every arm times them out, and there rrsub's widest matrix is 2.3× raw's.
+  The planted rows run first in a cell, so in phase 1 the kill landed
+  before the random rows.
+- **What this means for the gate.** rrsub's m = 2 "lost" rows were lost to
+  a memory kill on rows no arm completes. That bears on the gate-reading
+  question above. It changes neither the runner's verdict nor the missed
+  reach predictions. The m = 3 rows rrsub lost were not rerun.
+- `[pcc:unverified]`.
 
 ## 3. L2: harvesting factor-base relations across many lifts
 

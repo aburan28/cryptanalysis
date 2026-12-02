@@ -61,6 +61,46 @@ def main():
                                               "raw_over_rrsub_geomean_completed")}, indent=1))
     for row in table:
         print(row)
+    plot(summary)
+
+
+def plot(summary):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+    rows = summary["rows"]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(8.0, 3.4), gridspec_kw={"width_ratios": [3, 1]})
+    xs = range(len(rows))
+    w = 0.38
+    for off, arm, col in ((-w / 2, "raw", "#555555"), (w / 2, "rrsub", "#4d9078")):
+        ys = [r[f"{arm}_max_cols"] or 0 for r in rows]
+        bars = ax.bar([x + off for x in xs], ys, w, color=col, label=arm)
+        for b_, r in zip(bars, rows):
+            if r[f"{arm}_timed_out"]:
+                b_.set_alpha(0.45)
+    ax.set_xticks(list(xs))
+    ax.set_xticklabels([f"{r['target'][0]}{r['target_index']}" for r in rows], fontsize=8)
+    ax.set_ylabel("widest F4 matrix (cols)", fontsize=8)
+    ax.set_title("m = 2, isogeny, t = 8 (faded: timed out at 60 s in that arm)", fontsize=8)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color="#555555", label="raw"), Patch(color="#4d9078", label="rrsub")],
+              frameon=False, fontsize=7)
+    ax.tick_params(labelsize=7)
+    st = summary["status"]
+    bx.bar([0, 1], [st["raw"]["peak_rss_gib"], st["rrsub"]["peak_rss_gib"]], color=["#555555", "#4d9078"])
+    bx.axhline(5.83, color="#c44536", lw=0.8, ls="--")
+    bx.text(-0.4, 6.0, "phase-1 per-job ceiling 5.83", fontsize=6, va="bottom", color="#c44536")
+    bx.set_xticks([0, 1])
+    bx.set_xticklabels(["raw", "rrsub"], fontsize=8)
+    bx.set_ylabel("peak RSS (GiB)", fontsize=8)
+    bx.tick_params(labelsize=7)
+    fig.suptitle("L1 post-hoc diagnostic (not a gate input): rrsub rows lost in phase 1, rerun with 11 GiB", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(HERE / "diag.svg")
+    with PdfPages(HERE / "diag.pdf") as pdf:
+        pdf.savefig(fig)
+    plt.close(fig)
 
 
 if __name__ == "__main__":

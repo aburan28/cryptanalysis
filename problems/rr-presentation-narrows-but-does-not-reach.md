@@ -64,22 +64,42 @@ built.
   (6 rows at m = 2 and 3 lost to the memory ceiling).
 - **Replay:** the three raw baseline arms agree on 591 rows, 0 mismatches.
 
-**At the frontier, every presentation is wider than raw.** At m = 2, N = 16
-(the largest N any arm completes), paired raw/x is 0.87 (rr), 0.85 (rrsub)
-and 0.88 (sym), on 8, 5 and 8 pairs. At mid N they are all narrower: about
-3× at N = 12.
+**At the frontier, the result depends on the tower.** At m = 2, N = 16 (the
+largest N any arm completes), paired raw/x per tower is:
+
+| tower | rr | rrsub | sym |
+|---|--:|--:|--:|
+| Kummer | 0.73 | 0.87 | 0.74 |
+| Dickson | 0.70 | 0.84 | 0.70 |
+| isogeny | 1.20 | 1.24 (diagnostic) | 1.23 |
+
+- So all three presentations are wider than raw on Kummer and Dickson, and
+  narrower on isogeny.
+- At mid N they are all narrower: about 3× at N = 12.
+- The N = 16 rows are a selected subset, the random targets that finish
+  within 60 s.
 
 **Suspected explanation** (not measured):
 - The narrowing comes from the first level, whose polynomial the
   presentation replaces.
-- The width at the reachable frontier comes from the Graeffe tower levels,
-  which raw, sym, rr and rrsub share.
+- On Kummer and Dickson towers, the width at the reachable frontier comes
+  from the Graeffe tower levels, which raw, sym, rr and rrsub share. The
+  isogeny rows do not fit this.
 - A per-level decomposition of `max_cols` would confirm or refute this.
   The pilot reports only the widest matrix.
 
 **Post-hoc diagnostic** (not a gate input):
 `l1_rr_presentation/diag_rrsub_m2_isogeny_t8/`.
-Running when this was committed; the result is added in this PR. [pcc:unverified]
+It reruns the 6 m = 2 isogeny t = 8 rows rrsub lost, with an 11 GiB
+ceiling:
+- **raw:** replays phase 1 exactly (6 rows, 0 mismatches); peak 2.41 GiB.
+- **rrsub:** completes all 3 random rows at raw/rrsub 1.24 (sym: 1.23); peak
+  7.31 GiB.
+- **Where the peak comes from:** the planted rows, which time out in every
+  arm and where rrsub's widest matrix is 2.3× raw's (35,480 against 15,720
+  columns).
+- So rrsub's m = 2 lost rows were lost to a kill on rows no arm completes.
+  The verdict is unchanged. [pcc:unverified]
 
 **What this evidence does not establish:**
 - anything at other p;
