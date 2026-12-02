@@ -375,6 +375,27 @@ the tool is validated on two genuine curves to 1e-11). All counts and consequenc
 structural facts that survive are the 2-adic field tower for long (2,…,2)-chains and the richness of the (2,…,2)-graph
 in hyperelliptic-pattern Jacobian states reached from NON-Jacobian states in the random walk.
 
+## 6c. The (2,2,2,2)-graph at a non-Jacobian ppav: genuine two-step chains to hyperelliptic Jacobians
+
+The one-step census (Sec. 6b) shows that the (2,2,2,2)-quotients of a hyperelliptic Jacobian are not Jacobians.
+The picture changes one step away.  From the non-Jacobian ppav A = Jac(H₁)/K₁ (the first codomain of the
+certified walk), a sample of 125 random (2,2,2,2)-kernels at q = 19 and, independently, at q = 59 gives the SAME
+EIGHT non-trivial Schottky zeros: 10 vanishing even constants in a single CKS coset (the Mumford-Poor
+configuration), J = 0 with the other two coset products equal - genuine hyperelliptic Jacobians.  Accidental
+agreement at two primes is ~0.1 % per kernel, so these are structural.  The rate is 6 % at both primes:
+q-INDEPENDENT, not the ppav density 0.5/q - the (2,2,2,2)-graph over-represents HYPERELLIPTIC Jacobians near a
+hyperelliptic Jacobian (the two-step chains Jac(H) -> A -> Jac(H')).  One hit was validated over C and its curve
+reconstructed by inverse Thomae (cost 2.9e-11):
+
+    y^2 = prod_{a in A'} (x-a),  A' = {0, 1, 7/9, -7/3, 14/3, 14/9, 7/3, -14/15, -14/9}  (+ infinity),
+
+a new rational hyperelliptic genus-4 curve two-step (2,2,2,2)-isogenous to H₁.  The targets that matter for the
+transfer are the NON-hyperelliptic Jacobians; none appeared among the sampled kernels (all nz = 0/1 states have
+J != 0), and their density is the open (A1) question.  Finally, the level-4 Schottky test has a trivial kernel: a
+vanishing constant in each of the three CKS cosets makes all three products vanish; every J = 0 hit must pass the
+non-triviality filter (nz = 136, or a single coset with zeros and the other two products equal), as in the
+Mumford-Poor test above.
+
 ## 7. Open problems
 
 1. Implement the genus-4 walk at level 4 throughout and measure the hitting time for q = 16 … 256
