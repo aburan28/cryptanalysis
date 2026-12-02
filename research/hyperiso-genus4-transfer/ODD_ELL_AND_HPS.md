@@ -162,3 +162,25 @@ the lifts, so E_{x+y} = 2E_x + 2E_y - E_{x-y} and E_{2p} = 4E_p; the linear recu
 REMAINING: native F_p kernel data (Mumford -> theta, C-R Appendix A) - now being implemented; general kernels need
 the symplectic reduction; C-R Example 4.4's printed P = (35:63:68:67) fails theta(2P) = c theta(P) (no single-
 coordinate repair fixes it; 2 of 3 lambda^3 match), so that example cannot be reproduced verbatim.
+
+## 10. Odd-ell — native F_p start (genus 2) and the genus-4 plan (odde/, round 2)
+
+NATIVE F_p START (genus 2): the genus-2 Thomae formula in the usable form
+  Theta_e(0)^4 = A * prod_{i<j, i,j in S}(e_i-e_j) * prod_{i<j, i,j in S^c}(e_i-e_j)
+for the partition {S,S^c} of each even characteristic, with ONE curve constant A (verified over C on all 10 even
+characteristics).  Consequence: over F_p the level-(2,2) constants need only a SQUARE root; the squaring formula
+becomes a 10x10 LINEAR system for the products theta_b theta_c, then two square roots give Q.  Validated at p = 109
+(curve y^2 = x(x-1)(x-2)(x-3)(x-5)(x-7)): Q = (40+35s, 41+95s, 97+65s, 64+83s), s^2 = 2, from the curve with no
+complex detour; 1024/1024 level-2 Riemann relations, 0 violations; 10/10 Thomae ratios match the C-side rationals.
+KERNEL DATA (the one remaining genus-2 piece): two shortcuts numerically excluded - Kummer linearity
+(theta_b(D)^2 = M.(1, x1+x2, x1x2, w): the 15 two-torsion images are not coplanar) and the "anchor from 2-torsion"
+(the level-2 Heisenberg action is NOT monomial: tau b/2-translations are dense tau-dependent 4x4 matrices; the
+monomial description is a level-4 phenomenon).  Remaining recipe: C-R Appendix A.2/A.3; each Van Wamelen equation
+u(a_k) = ... Theta_10(z)^2/Theta_14(z)^2 is ONE linear equation in the ten products p_bc = theta_b(z)theta_c(z);
+five roots give five equations and the Plucker conditions close the system (purely algebraic over F_p).
+GENUS-4 PLAN (GENUS4.md): the step formula is genus-generic for (l,g) = (3,4): r = 4, 3^8 = 6561 terms, 256
+outputs, ~1.7e6 mults/step; the lambda bookkeeping and the {0,n/2}^g convention carry over verbatim.  Kernel data:
+recommended route is the level-4l = 12 state (20736 constants); the DOWNWARD change of level is easy (C-R Prop.
+3.1/3.2) - no division polynomials, no field growth; genus-4 Mumford->theta has no Appendix-A analogue.  Two new
+modules to write: odd_step.py (~150 lines) + the lambda bookkeeping (~40 lines), on top of impl_fq/core and the HPS
+theta code.

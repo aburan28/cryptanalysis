@@ -1,0 +1,123 @@
+# GENUS4.md — what generalizes from the genus-2 (3,3)-step, and the path to genus 4
+
+Follow-up to `STATUS.md` (toy ℓ = 3 step in the Cosset–Robert theta model, genus 2,
+validated over ℂ at level n = 2 and n = 4, plus a native F_p start).
+
+## 1. The step formula is genus-g — nothing in Alg. 4.3 is special to g = 2
+
+Cosset–Robert Prop. 4.1 / eq. (6), verbatim for any g and any ℓ prime to n:
+
+```
+theta^B_k(0) * theta^B_0(0)^{r-1}  =  sum_{ (t_1..t_r) in K^r, (t_1..t_r)F = 0 }
+                                        theta^A_{j_1}(t_1) ... theta^A_{j_r}(t_r)
+j = (k, 0, ..., 0) F^{-1} in (Z/n)^g,      F in M_r(Z) with F^t F = ell I_r.
+```
+Cost: the sum has ℓ^{rg/2} terms; each term is a product of r theta values, and there
+are n^g outputs. For (ℓ, g) = (3, 4): r = 4 (3 is not a sum of two squares, so the
+quaternion matrix is needed, r = 4), ℓ^{rg/2} = 3^8 = **6561 terms**, n^g = 4^4 = **256
+coordinates**, so ≈ 1.7·10^6 field multiplications per step — negligible.
+
+What I validated in genus 2 that carries over **verbatim**:
+
+* **The scale bookkeeping (the trap).** Koizumi's differential addition is *quartic* in
+  the input lifts, so with `theta(z_t) = lam^{E_t} v_t` the recursion is
+  `E_{x+y} = 2E_x + 2E_y - E_{x-y}`, hence `E_{2p} = 4E_p` and
+  `lam^{ell E_p} = theta_{-b}(z_p)/theta_b(2 z_p)` (this is where `alpha_i = lam_i^ell`
+  comes from). Using the natural *linear* recursion silently produces monomials whose
+  exponents are not multiples of ℓ and a wrong answer. C-R Lemma 4.2 (every monomial in
+  (6) lies in C[lam^ell]) is the check: `bad_expo == 0`. This is genus-independent.
+* **The 2-torsion embedding.** The characters in the Riemann relations and in the
+  differential addition are indexed by the 2-torsion `{0, n/2}^g` of `(Z/n)^g`, **not**
+  `{0,1}^g`. At n = 4 the `{0,1}` choice fails (182208/247808 violations in genus 2);
+  `{0,2}` passes (216064 instances, 7.6e-15). The project's `impl_fq/core/riemann.py`
+  already uses `{0,2}^4` — confirmed independently.
+* **The rank of the differential-addition system.** The linear system for θ(x+y) has
+  rows indexed by (i, j, χ) only; one must enumerate *all* of them (n^{2g}·2^g), else the
+  system is rank-deficient and any particular solution is wrong. Over ℂ use least
+  squares; over F_p exact elimination.
+* **The codomain certificate.** Full level-n Riemann relations on the output; over ℂ
+  this also matches the analytic quotient θ(0, ℓτ) to 5e-15 (n=2) / 5e-14 (n=4), and two
+  composed steps give the 9-isogeny to 6e-15 / 6e-13.
+
+## 2. Kernel data is the only real work — and for genus 4 there is a shortcut
+
+The step needs the level-n theta coordinates of the lifts of a basis `e_1..e_g` of K
+and of the pairwise sums `e_i+e_j` (for g = 4: 1 + 4 + 6 = 11 points). Three routes:
+
+**(a) Level-4ℓ structure (recommended).** C-R §3/§4.1 (and Robert's HDR §4.6) note that
+the *downward* direction is easy: from a theta null point of level **ℓn** one reads off
+the level-n theta coordinates of the ℓ-torsion points. For the genus-4 walk with n = 4,
+ℓ = 3 this means: carry a **level-12** null point (12^4 = 20736 constants) as part of
+the walk state; the 3-torsion theta coordinates at levels 4 and 12 come out by the
+change-of-level linear maps. This is exactly the "level-4ℓ structure" of
+`ODD_ELL_AND_HPS.md` §1, option (a). Cost: a 20736-vector instead of 256, and the
+level-12 Riemann relations as a certificate. No division polynomials, no Mumford
+arithmetic, no field growth (ℓ = 3 is prime to 12).
+*How to get the level-12 start*: the project's start is transported from ℂ
+(`impl_fq/transport_start.py`); the same transport works for level 12 (theta constants
+of level 12 are again 4th/12th roots of rationals — Thomae-type), or one takes a
+level-12 null point over ℂ, recognises the algebraic ratios and reduces. For a toy this
+is the cheapest route.
+
+**(b) Genus-4 division polynomials / Mumford arithmetic.** Standard but heavy: Cantor
+arithmetic in genus 4 plus ℓ-division polynomials to produce the 3-torsion divisors,
+then a Mumford→theta map. **There is no genus-4 analogue of C-R Appendix A** (that
+appendix is genus-2-specific: it uses Van Wamelen's genus-2 formulae and the 6 branch
+points). For genus 4 one would need the general "theta coordinates of a divisor"
+machinery (Kummer 3-fold coordinates are not a complete intersection, so this is a
+research-level step). Not recommended as the first move.
+
+**(c) The genus-2 route I built here, as a template.** For genus 2 I implemented the
+whole chain except the last map, and pinned down exactly what is missing:
+* genus-2 Thomae **determined and validated** (see `STATUS.md` §"native F_p start"):
+  `Theta_e(0)^4 = A · prod_{i<j in S}(e_i-e_j) · prod_{i<j in S^c}(e_i-e_j)` for the
+  partition `{S,S^c}` attached to the even characteristic `e`. This gives the level-2
+  null point over F_p with **square roots only** (no 4th roots), and I validated it
+  against ℂ: all 10 ratios `Theta_e^4/Theta_00^4` match (7/72, 7/40, 1/45, ...) and the
+  resulting Q passes 1024/1024 Riemann relations over F_{109^2}.
+* What is still missing is only **Mumford → theta for the kernel points**. Two
+  shortcuts are now *ruled out numerically* (so they need not be retried):
+  - the naive Kummer linearity `theta_b(D)^2 = M·(1, x1+x2, x1x2, w)`: the 15 two-torsion
+    images are not coplanar (rank 4 of 15×4, both with and without squaring);
+  - the level-2 Heisenberg action is **not monomial** for the τ-half translations
+    (`a/2` translations are permutations, but `τb/2` translations are dense matrices
+    depending on τ; only at level 4 does the project's monomial description hold).
+  The remaining recipe is C-R **Appendix A.2 + A.3** (now extracted as images
+  `refs/a2-19.png`, `refs/a2-20.png`): with the `f_A` constants from A.2 and
+  `u(a_1) = (a_2-a_1)^2 Theta_0^2Theta_2^2Theta_8^2Theta_10(z)^2 / (Theta_4^2Theta_6^2Theta_12^2Theta_14(z)^2)`
+  (and the analogue for a_2), each `u(a_k)` becomes **one linear equation in the ten
+  products p_{bc} = theta_b(z) theta_c(z)** (because every `Theta_X(z)^2` is quadratic
+  in the theta values, hence linear in p). Five roots give five equations; the
+  rank-one (Plücker) conditions on p close the system. This is a bounded, purely
+  algebraic construction that works over F_p — the natural next task for the toy.
+
+## 3. Concrete implementation plan for genus 4 (using what exists)
+
+| piece | status | where |
+|---|---|---|
+| field arithmetic F_q, F_{q^2} | done | `impl_fq/field.py` |
+| level-4 theta null point, Q[k4] (256 values) | done (transport start) | `impl_fq/transport_start.py`, `impl_fq/core/theta_maps.py` |
+| level-4 Riemann relations (chars over `{0,2}^4`) | done, 33/33 tests | `impl_fq/core/riemann.py` |
+| Jacobian test (quartering + Igusa J = 0) | done | `impl_fq/core/schottky.py` |
+| **(2,2,2,2)-step** (existing walk) | done, certified | `impl_fq/core/step.py`, `impl_fq/walk_fq5.sage` |
+| **(3,3,3,3)-step**: eq. (6) with r = 4, ℓ = 3, 6561 terms | **new, ~150 lines** | to write: `odd_step.py` (port `cr_step.py`; only g, n change) |
+| λ^ℓ bookkeeping (quadratic recursion, `bad_expo` check) | **new, ~40 lines** | same |
+| kernel theta coordinates | **the gap** | route (a): level-12 state + change of level; route (c) for the toy |
+| codomain certificate | done | `impl_fq/core/riemann.py` + `schottky.py` |
+| zeta/Weil check | needs the curve | inverse Thomae (hyperelliptic) exists: `impl_fq/reconstruct3.py`; HPS for non-hyperelliptic |
+
+Order of work: (i) port the step (it is genus-generic; validate against a complex
+level-4 computation exactly as done here for g = 2 — the same test pattern applies:
+`theta(0, 3τ)` from the series at 3τ); (ii) then attack the kernel data. Step (i) is
+low-risk and already de-risked by the genus-2 work; (ii) is where the design decision
+(level-12 state vs. Mumford arithmetic) must be taken.
+
+## 4. Why this matters for the walk (recap of the design point)
+
+A chain of n (2,…,2)-steps needs the 2^{n+2}-torsion, hence GF(19^{2^k}) growth
+(`RESEARCH_NOTE.md` §29(b)). An ℓ-step with ℓ odd is polynomial, needs only the
+ℓ-torsion, and — with the level-4ℓ state — stays in a fixed field. Mixing a few
+(2,…,2)-steps (to use the rational 2-torsion of a hyperelliptic start) with ℓ-steps is
+therefore the only known way to keep the walk in one field. The genus-2 toy shows the
+formula layer is sound; the genus-4 work is (i) a mechanical port plus (ii) the kernel
+data decision above.

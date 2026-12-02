@@ -47,6 +47,57 @@ class ComplexField:
         return a - b
 
 
+class QuadField:
+    """F_p[s]/(s^2 - d) with d a non-residue; elements are pairs (a,b) = a + b*s."""
+
+    def __init__(self, p, d):
+        self.p = int(p)
+        self.d = int(d) % self.p
+
+    def zero(self):
+        return (0, 0)
+
+    def one(self):
+        return (1, 0)
+
+    def add(self, x, y):
+        return ((x[0] + y[0]) % self.p, (x[1] + y[1]) % self.p)
+
+    def sub(self, x, y):
+        return ((x[0] - y[0]) % self.p, (x[1] - y[1]) % self.p)
+
+    def mul(self, x, y):
+        a, b = x
+        c, e = y
+        return ((a * c + b * e * self.d) % self.p, (a * e + b * c) % self.p)
+
+    def inv(self, x):
+        a, b = x
+        n = (a * a - b * b * self.d) % self.p
+        ni = pow(n, -1, self.p)
+        return (a * ni % self.p, (-b) * ni % self.p)
+
+    def is_zero(self, x):
+        return x[0] % self.p == 0 and x[1] % self.p == 0
+
+    def from_int(self, k):
+        return (int(k) % self.p, 0)
+
+    def sqrt(self, x):
+        """Brute-force square root in F_{p^2} (p small); returns None if none."""
+        if self.is_zero(x):
+            return (0, 0)
+        for a in range(self.p):
+            for b in range(self.p):
+                y = (a, b)
+                if self.mul(y, y) == (x[0] % self.p, x[1] % self.p):
+                    return y
+        return None
+
+    def to_str(self, x):
+        return "%d+%d*s" % x
+
+
 class PrimeField:
     name = "Fp"
 

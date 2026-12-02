@@ -154,3 +154,82 @@ exactly, as required for a (3,3)-isogeny.
 * The λ^ℓ bookkeeping trap (§4.1) is the kind of thing that would cost days in
   genus 4; it is now documented with a working implementation.
 * The `{0, n/2}^g` vs `{0,1}^g` 2-torsion issue (§2) is confirmed independently.
+
+---
+
+## 8. UPDATE (same session): NATIVE F_p start, and the genus-2 Thomae formula
+
+New files: `fq_start.py`, `validate_fp_native.py`, `GENUS4.md`,
+`refs/a2-19.png`, `refs/a2-20.png` (C-R Appendix A rendered for reading).
+
+### 8.1 The genus-2 Thomae formula (determined and validated here)
+
+For the deg-6 model `y^2 = prod_{i=1..6}(x - e_i)` and an even characteristic
+`e = (a,b)`, matched to a partition `{S, S^c}` of the six roots (`|S| = 3`):
+
+```
+Theta_e(0)^4  =  A * prod_{i<j, i,j in S}(e_i - e_j) * prod_{i<j, i,j in S^c}(e_i - e_j)
+```
+
+with **one** curve-dependent constant A.  Verified over C on all 10 even
+characteristics simultaneously (the 10 ratios `Theta_e^4/Theta_00^4` are the
+rationals 1, 7/72, 7/40, 1/45, 7/9, 5/18, 7/10, 1/5, 5/8, 1/8 for roots
+(0,1,2,3,5,7); the matching characteristic <-> partition is `MATCH` in
+`fq_start.py` and is a choice of level structure).
+
+Consequence: over F_p the level-(2,2) theta constants need a **square** root only
+(not a fourth root); C-R's "squaring" formula (`4 Theta[a/2;b/2](0)^2 =
+sum_beta (-1)^{a'.beta'} theta_{b+beta} theta_beta`) is then a 10x10 **linear**
+system for the products `theta_b theta_c`, and two more square roots give the
+level-2 null point Q.  All of it exact over F_p / F_{p^2}.
+
+### 8.2 Validation of the native F_p start (`validate_fp_native.py`, p = 109)
+
+curve `y^2 = x(x-1)(x-2)(x-3)(x-5)(x-7)` over F_109, working in F_{109^2}:
+
+| check | result |
+|---|---|
+| Q = (40+35s, 41+95s, 97+65s, 64+83s), s^2 = 2 | computed from the curve, no complex detour |
+| all 1024 level-2 Riemann relations on Q | **1024/1024, 0 violations** (exact) |
+| the 10 Thomae ratios `Theta_e^4/Theta_00^4` vs the C-side rationals | **10/10 match** |
+
+So the START of an odd-ell walk is now available natively over F_p.
+
+### 8.3 Kernel data: what is ruled out, and the exact remaining recipe
+
+The one missing piece is `Mumford -> theta` for the kernel generators.  Two naive
+shortcuts are now **numerically excluded** (do not retry them):
+
+* Kummer linearity `theta_b(D)^2 = M·(1, x1+x2, x1x2, w)`: the 15 two-torsion images
+  are not coplanar (rank 4 of the 15x4 matrix, both for `theta` and for `theta^2`),
+  so no such M exists.  The classical Kummer coordinates are *not*
+  `(1, x1+x2, x1x2, (y1-y2)/(x1-x2))` in the C-R level-2 basis.
+* "Anchor from 2-torsion": the level-2 Heisenberg action is not monomial.  The
+  `a/2` translations are permutations (verified exactly), but the `tau b/2`
+  translations are dense 4x4 matrices that depend on tau (printed in
+  `scratch/hestest.py`), so the 2-torsion theta vectors are **not** signed
+  permutations of Q and cannot be used as anchors over F_p.  (At level 4 the
+  project's monomial description holds; at level 2 it does not.)
+
+The remaining recipe is C-R **Appendix A.2 + A.3** (formulas now readable in
+`refs/a2-19.png`, `refs/a2-20.png`).  The key point, worked out here: from
+
+```
+u(a_1) = (a_2-a_1)^2 * Theta_0^2 Theta_2^2 Theta_8^2 Theta_10(z)^2
+                     / (Theta_4^2 Theta_6^2 Theta_12^2 Theta_14(z)^2)
+u(a_2) = (a_2-a_1)^2 * Theta_1^2 Theta_3^2 Theta_9^2 Theta_11(z)^2
+                     / (Theta_4^2 Theta_6^2 Theta_12^2 Theta_14(z)^2)
+```
+
+and `Theta_X(z)^2` quadratic in the theta values (hence **linear in the ten
+products `p_{bc} = theta_b(z) theta_c(z)`**), each `u(a_k)` becomes ONE linear
+equation in the ten products p.  The five roots give five equations; the rank-one
+(Pluecker) conditions on p close the system.  This is purely algebraic and works
+over F_p; it is the natural next task for the toy (and needs the `f_A` constants of
+A.2, whose values are visible in `refs/a2-19.png`).
+
+Everything needed for the codomain side is already in place: once the kernel theta
+coordinates exist, the step is the validated `cr_step.py`, and the codomain curve
+(hence the zeta function check) comes from the same Thomae formula run backwards.
+
+
