@@ -61,7 +61,7 @@ use super::poly::Poly;
 use super::rho::{pollard_rho, random_below, RhoParams};
 use super::sparse::{solve_log_sparse, SparseStats};
 use super::supersingular;
-use super::zeta::{counting_work, l_polynomial};
+use super::zeta::{counting_work, l_polynomial_h};
 use super::{HgError, JacobianGroup};
 
 /// The curve models the CLI runs.
@@ -137,6 +137,7 @@ impl Model {
                 Source::Random,
                 Source::Custom,
                 Source::Supersingular,
+                Source::Subfield,
             ],
         }
     }
@@ -151,6 +152,9 @@ pub enum Source {
     /// Supersingular closed-form orders over any `p < 2^256`
     /// ([`super::supersingular`]).
     Supersingular,
+    /// A curve defined over a small prime field `F_p`, taken over
+    /// `F_{p^n}`: the exact order lifted from the L-polynomial over `F_p`.
+    Subfield,
 }
 
 impl Source {
@@ -160,6 +164,7 @@ impl Source {
             Source::Random => "random",
             Source::Custom => "custom",
             Source::Supersingular => "supersingular",
+            Source::Subfield => "subfield",
         }
     }
 
@@ -169,8 +174,10 @@ impl Source {
             "random" => Ok(Source::Random),
             "custom" => Ok(Source::Custom),
             "supersingular" => Ok(Source::Supersingular),
+            "subfield" => Ok(Source::Subfield),
             other => Err(format!(
-                "usage: unknown source {other:?}; one of jacobi, random, custom, supersingular"
+                "usage: unknown source {other:?}; one of jacobi, random, custom, supersingular, \
+                 subfield"
             )),
         }
     }
@@ -232,6 +239,11 @@ pub struct CurveSpec {
     /// Bits of `p` for the `supersingular` source (default: `N`'s top
     /// bits plus 16, at most 256).
     pub p_bits: Option<u32>,
+    /// Extension degree `k` of the field `F_{p^k}` (1: the prime field).
+    pub ext_degree: u32,
+    /// Ascending coefficients of `h` in `y² + h(x) y = f(x)`
+    /// (hyperelliptic; needed in characteristic 2).
+    pub h: Option<Vec<Fe>>,
     pub seed: u64,
 }
 
@@ -251,6 +263,8 @@ impl CurveSpec {
             d2: None,
             n_bits: (16, 40),
             p_bits: None,
+            ext_degree: 1,
+            h: None,
             seed: 1,
         }
     }
@@ -551,6 +565,7 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             }
         }
         Source::Supersingular => prepare_supersingular(spec, genus, &mut rng),
+        Source::Subfield => prepare_subfield(spec, genus, m, &mut rng),
         Source::Random | Source::Custom => {
             let avoid_three = spec.model == Model::Trigonal;
             let p: BigUint = match (source, &spec.p) {
@@ -560,11 +575,17 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                 }
                 (_, None) => return Err("usage: --source custom needs --p".into()),
             };
-            let field = Fp::new_big(&p).map_err(|e| format!("usage: {e}"))?;
-            if field.p() == 2 || field.reduce_u64(m as u64).is_zero() {
+            let field = Fp::new_ext(&p, spec.ext_degree).map_err(|e| format!("usage: {e}"))?;
+            // Characteristic 2 is allowed for y² + h y = f; the Kummer models
+            // need p ∤ m.
+            let hyp2 = spec.model == Model::Hyperelliptic && field.char_two();
+            if !hyp2 && field.reduce_u64(m as u64).is_zero() {
                 return Err(format!(
-                    "usage: p = {p} must be odd and must not divide m = {m}"
+                    "usage: the characteristic {p} must not divide m = {m}"
                 ));
+            }
+            if spec.h.is_some() && spec.model != Model::Hyperelliptic {
+                return Err("usage: --h is for hyperelliptic curves".into());
             }
             if avoid_three && field.p() == 3 {
                 return Err("usage: the trigonal model needs p != 3".into());
@@ -590,13 +611,19 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                 let attempt: Result<AnyPrepared, String> = match spec.model {
                     Model::Hyperelliptic => {
                         let curve = match &poly {
-                            Some(f) => HyperellipticCurve::new(field, f.clone()).map_err(err)?,
+                            Some(f) => {
+                                let h = spec
+                                    .h
+                                    .as_ref()
+                                    .map(|c| Poly::from_fe(c.clone(), &field))
+                                    .unwrap_or_else(Poly::zero);
+                                HyperellipticCurve::with_h(field, h, f.clone()).map_err(err)?
+                            }
                             None => {
                                 HyperellipticCurve::random(field, genus, &mut rng).map_err(err)?
                             }
                         };
-                        let description =
-                            format!("y^2 = {} over F_{p}", curve.f.to_string_pretty("x"));
+                        let description = hyperelliptic_description(&curve);
                         finish_custom(curve, spec, source, genus, 2, p, description, &mut rng)
                             .map(AnyPrepared::Hec)
                     }
@@ -723,7 +750,7 @@ fn prepare_supersingular(
         Model::Hyperelliptic => {
             let curve = HyperellipticCurve::new(field, f).map_err(err)?;
             let description = format!("y^2 = {} over F_{p}", curve.f.to_string_pretty("x"));
-            let planted = plant_known(&curve, genus, &ss, rng)?;
+            let planted = plant_known(&curve, genus, &KnownOrder::of(&ss), rng)?;
             Ok(AnyPrepared::Hec(Prepared {
                 curve,
                 model: spec.model,
@@ -754,7 +781,7 @@ fn prepare_supersingular(
                 ss.a,
                 notes(ss.formula)
             );
-            let planted = plant_known(&curve, 3, &ss, rng)?;
+            let planted = plant_known(&curve, 3, &KnownOrder::of(&ss), rng)?;
             Ok(AnyPrepared::Super(Prepared {
                 curve,
                 model: spec.model,
@@ -773,33 +800,52 @@ fn prepare_supersingular(
     }
 }
 
+/// An exactly known group order with a prime `n`, `n^valuation ‖ order`.
+struct KnownOrder {
+    order: BigUint,
+    n: BigUint,
+    valuation: u32,
+    formula: String,
+}
+
+impl KnownOrder {
+    fn of(ss: &supersingular::SsCurve) -> Self {
+        KnownOrder {
+            order: ss.order.clone(),
+            n: ss.n.clone(),
+            valuation: ss.valuation,
+            formula: ss.formula.to_string(),
+        }
+    }
+}
+
 /// Check `h·R = 0` on four random classes, then plant `D₂ = k·D₁` with
 /// `D₁` of order exactly `N` (`N^v ‖ h`: `D₁ = (h/N^v)·R`, multiplied by `N`
 /// while that is not zero).
 fn plant_known<C: IndexCalculusCurveExt>(
     curve: &C,
     genus: u32,
-    ss: &supersingular::SsCurve,
+    known: &KnownOrder,
     rng: &mut StdRng,
 ) -> Result<Planted<C::Elem>, String> {
-    let h = &ss.order;
+    let h = &known.order;
     for _ in 0..4 {
         let r = random_class(curve, genus, rng);
         if !curve.is_identity(&curve.scalar_mul(h, &r)) {
             return Err(format!(
-                "the closed-form order {h} does not annihilate a random class ({})",
-                ss.formula
+                "the order {h} does not annihilate a random class ({})",
+                known.formula
             ));
         }
     }
-    let n = &ss.n;
-    let cof = h / n.pow(ss.valuation);
+    let n = &known.n;
+    let cof = h / n.pow(known.valuation);
     for _ in 0..32 {
         let mut d1 = curve.scalar_mul(&cof, &random_class(curve, genus, rng));
         if curve.is_identity(&d1) {
             continue;
         }
-        for _ in 0..ss.valuation {
+        for _ in 0..known.valuation {
             let next = curve.scalar_mul(n, &d1);
             if curve.is_identity(&next) {
                 break;
@@ -824,6 +870,192 @@ fn plant_known<C: IndexCalculusCurveExt>(
         });
     }
     Err("every cofactor multiple of a random class was zero".into())
+}
+
+/// `y^2 [+ (h) y] = f over F_q`.
+fn hyperelliptic_description(c: &HyperellipticCurve) -> String {
+    let field = c.field.name();
+    if c.h.is_zero() {
+        format!("y^2 = {} over {field}", c.f.to_string_pretty("x"))
+    } else {
+        format!(
+            "y^2 + ({}) y = {} over {field}",
+            c.h.to_string_pretty("x"),
+            c.f.to_string_pretty("x")
+        )
+    }
+}
+
+/// The `subfield` source: a curve over the prime field `F_p` (`p` from
+/// `--field p^n`), taken over `F_{p^n}`; `#Jac(F_{p^n})` lifted from the
+/// L-polynomial over `F_p`, `N` the largest prime in range found in the part
+/// of the order that is new over `F_{p^n}`
+/// (`∏_{e | n} #Jac(F_{p^e})^{μ(n/e)}`). Curves are redrawn (64 at most)
+/// until one has such an `N`.
+fn prepare_subfield(
+    spec: &CurveSpec,
+    genus: u32,
+    m: u32,
+    rng: &mut StdRng,
+) -> Result<AnyPrepared, String> {
+    use super::zeta::lift_l_poly;
+    use num_traits::ToPrimitive;
+    if spec.f.is_some() || spec.order.is_some() || spec.d1.is_some() || spec.h.is_some() {
+        return Err(
+            "usage: --source subfield draws its own curve over F_p (no --f, --h, --order, \
+             --d1/--d2)"
+                .into(),
+        );
+    }
+    let n = spec.ext_degree;
+    let p = spec
+        .p
+        .clone()
+        .ok_or("usage: --source subfield needs --field p^n (n >= 2)")?;
+    if n < 2 {
+        return Err("usage: --source subfield needs --field p^n with n >= 2".into());
+    }
+    let pv = p
+        .to_u64()
+        .filter(|&v| v < (1 << 16))
+        .ok_or("usage: --source subfield needs a prime p below 2^16 (the curve is counted over F_p)")?;
+    let base = Fp::new(pv).map_err(|e| format!("usage: {e}"))?;
+    let big = Fp::new_ext(&p, n).map_err(|e| format!("usage: {e}"))?;
+    let hyp = spec.model == Model::Hyperelliptic;
+    if !(hyp && base.char_two()) && base.reduce_u64(m as u64).is_zero() {
+        return Err(format!("usage: the characteristic {pv} must not divide m = {m}"));
+    }
+    if !matches!(
+        spec.model,
+        Model::Hyperelliptic | Model::Picard | Model::QuarticY4
+    ) {
+        return Err("usage: the subfield source covers hyperelliptic, picard and quartic-y4".into());
+    }
+    let small = supersingular::trial_primes();
+    let budget = supersingular::rho_budget(spec.n_bits);
+    let divisors: Vec<u32> = (1..=n).filter(|e| n.is_multiple_of(*e)).collect();
+    let mut last = String::new();
+    for _draw in 0..64 {
+        // The curve over F_p.
+        let (rhs, h0, m_eff): (Poly, Option<Poly>, u32) = if hyp {
+            let c = HyperellipticCurve::random(base, genus, rng).map_err(|e| e.to_string())?;
+            (c.f.clone(), (!c.h.is_zero()).then_some(c.h.clone()), 2)
+        } else {
+            let (mm, deg) = if spec.model == Model::Picard { (3, 4) } else { (4, 3) };
+            let c = SuperellipticCurve::random_superelliptic(base, mm, deg, rng)
+                .map_err(|e| e.to_string())?;
+            (c.big_f.clone(), None, mm)
+        };
+        let z = match l_polynomial_h(&base, m_eff, &rhs, h0.as_ref(), genus, COUNTING_CAP) {
+            Ok(z) => z,
+            Err(e) => {
+                last = e.to_string();
+                continue;
+            }
+        };
+        let order_at = |e: u32| -> BigUint {
+            let l: num_bigint::BigInt = lift_l_poly(&z.l_poly, e).iter().sum();
+            l.to_biguint().expect("positive")
+        };
+        let order = order_at(n);
+        // New part: ∏_{e | n} #Jac(F_{p^e})^{μ(n/e)}.
+        let mut num = BigUint::one();
+        let mut den = BigUint::one();
+        for &e in &divisors {
+            match super::poly::mobius((n / e) as usize) {
+                1 => num *= order_at(e),
+                -1 => den *= order_at(e),
+                _ => {}
+            }
+        }
+        let new_part = if (&num % &den).is_zero() {
+            num / den
+        } else {
+            order.clone()
+        };
+        let mut found = Vec::new();
+        supersingular::light_factors(new_part, &small, budget, &mut found);
+        let Some(nn) = found
+            .into_iter()
+            .filter(|q| supersingular::in_range(q, spec.n_bits) && (&order % q).is_zero())
+            .max()
+        else {
+            last = format!(
+                "no prime factor of {}..={} bits found in the new part of #Jac(F_{pv}^{n})",
+                spec.n_bits.0, spec.n_bits.1
+            );
+            continue;
+        };
+        let known = KnownOrder {
+            valuation: supersingular::valuation(&order, &nn),
+            n: nn,
+            order,
+            formula: format!(
+                "#Jac(F_{pv}^{n}) lifted from the L-polynomial over F_{pv} (exact)"
+            ),
+        };
+        let embed = |q: &Poly| -> Poly {
+            Poly::from_coeffs(q.c.iter().map(|x| x.lo()).collect(), &big)
+        };
+        let lpoly: Vec<String> = z.l_poly.iter().map(|a| a.to_string()).collect();
+        let order_source: &'static str =
+            "subfield: L-polynomial over F_p by point counting, lifted to F_{p^n} (exact #Jac)";
+        let note = format!(
+            "defined over F_{pv}, L(T) over F_{pv} = [{}]",
+            lpoly.join(", ")
+        );
+        return if hyp {
+            let curve = HyperellipticCurve::with_h(
+                big,
+                h0.as_ref().map(embed).unwrap_or_else(Poly::zero),
+                embed(&rhs),
+            )
+            .map_err(|e| e.to_string())?;
+            let description = format!("{} [{note}]", hyperelliptic_description(&curve));
+            let planted = plant_known(&curve, genus, &known, rng)?;
+            Ok(AnyPrepared::Hec(Prepared {
+                p: big.p(),
+                genus,
+                m: 2,
+                description,
+                order: Some(known.order.clone()),
+                order_source: Some(order_source),
+                planted: Some(planted),
+                curve,
+                model: spec.model,
+                source: Source::Subfield,
+                seed: spec.seed,
+                n_bits: spec.n_bits,
+            }))
+        } else {
+            let curve = SuperellipticCurve::from_squarefree(big, m_eff, embed(&rhs))
+                .map_err(|e| e.to_string())?;
+            let description = format!(
+                "y^{m_eff} = {} over {} [{note}]",
+                curve.big_f.to_string_pretty("x"),
+                big.name()
+            );
+            let planted = plant_known(&curve, 3, &known, rng)?;
+            Ok(AnyPrepared::Super(Prepared {
+                p: big.p(),
+                genus: 3,
+                m: m_eff,
+                description,
+                order: Some(known.order.clone()),
+                order_source: Some(order_source),
+                planted: Some(planted),
+                curve,
+                model: spec.model,
+                source: Source::Subfield,
+                seed: spec.seed,
+                n_bits: spec.n_bits,
+            }))
+        };
+    }
+    Err(format!(
+        "no curve over F_{pv} in 64 draws had a usable subgroup over F_{pv}^{n}: {last}; try \
+         another --n-bits or --seed"
+    ))
 }
 
 /// Bits of the planted subgroup order, when an instance is planted.
@@ -866,15 +1098,24 @@ fn finish_custom<C: IndexCalculusCurveExt>(
     if let Some(h) = &spec.order {
         prep.order = Some(h.clone());
         prep.order_source = Some("given (a multiple of the class order, checked by h·R = 0)");
-    } else if p
-        .to_u64()
-        .is_some_and(|p| counting_work(p, genus, prep.curve.rhs_degree()) <= COUNTING_CAP)
+    } else if prep
+        .curve
+        .field()
+        .q_u64()
+        .is_some_and(|q| counting_work(q, genus, prep.curve.rhs_degree()) <= COUNTING_CAP)
     {
-        let z = l_polynomial(prep.curve.field(), m, prep.curve.rhs(), genus, COUNTING_CAP)
-            .map_err(|e| e.to_string())?;
+        let z = l_polynomial_h(
+            prep.curve.field(),
+            m,
+            prep.curve.rhs(),
+            prep.curve.h_poly(),
+            genus,
+            COUNTING_CAP,
+        )
+        .map_err(|e| e.to_string())?;
         prep.order = Some(z.jacobian_order);
         prep.order_source =
-            Some("L-polynomial by point counting over F_{p^d}, d <= g (exact #Jac)");
+            Some("L-polynomial by point counting over F_{q^d}, d <= g (exact #Jac)");
     }
     if let (Some(d1), Some(d2)) = (&spec.d1, &spec.d2) {
         let h = prep.order.clone().ok_or(
@@ -1387,7 +1628,13 @@ pub fn divisor_smooth_probability(
         for _ in 0..k {
             pk_mod = pk_mod * (p % m as u64) % m as u64;
         }
-        let gk = gcd(m as u64, (pk_mod + m as u64 - 1) % m as u64).max(1);
+        // Artin–Schreier in characteristic 2 (y² + hy = f): two places or
+        // none above an unramified π, as for a Kummer extension of degree 2.
+        let gk = if m == 2 && p.is_multiple_of(2) {
+            2
+        } else {
+            gcd(m as u64, (pk_mod + m as u64 - 1) % m as u64).max(1)
+        };
         let ik = Poly::count_monic_irreducibles(k, p) as f64;
         let pk = match places {
             Some(v) if k < v.len() && k <= b => v[k] as f64,
@@ -1794,6 +2041,10 @@ pub fn shape_json<C: LineModel>(prep: &Prepared<C>) -> Value {
         "model": prep.model.name(), "equation": prep.model.equation(),
         "plane_quartic": prep.model.plane_quartic(),
         "genus": prep.genus, "p": prep.p, "m": prep.m, "deg_f": n,
+        "field": prep.curve.field().name(), "ext_degree": prep.curve.field().degree(),
+        "q": prep.curve.field().q_big().to_string(),
+        "modulus": (!prep.curve.field().is_prime_field()).then(|| prep.curve.field().modulus_coeffs()),
+        "h": prep.curve.h_poly().map(|h| h.c.clone()),
         "curve": prep.description, "source": prep.source.name(),
         "line_degree": ell, "line_residual_degree": r,
         "lines_beat_walk": r < prep.genus as usize,
@@ -1838,7 +2089,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
     }
     let mut rng = StdRng::seed_from_u64(params.seed ^ 0x1c_5eed);
     let g = prep.genus as usize;
-    let p = prep.curve.field().p_f64();
+    let p = prep.curve.field().q_f64();
     let deg_f = prep.curve.rhs_degree();
     let (ell_best, _) = best_line_degree(prep.m, deg_f);
     let ell = params.line_degree.unwrap_or(ell_best);
@@ -2447,7 +2698,7 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         degree: ell,
         full_degree: (prep.m as usize * ell).max(deg_f),
     };
-    let pf = prep.curve.field().p_f64();
+    let pf = prep.curve.field().q_f64();
     let plan_walk = plan_bounds(
         pf,
         prep.genus,
@@ -2484,7 +2735,7 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         "order_bits": prep.order.as_ref().map(|h| h.bits()),
         "order_source": prep.order_source,
         "subgroup": prep.planted.as_ref().map(|pl| json!({"n": pl.n.to_string(), "n_bits": pl.n.bits()})),
-        "counting_work": prep.p.to_u64().map(|p| counting_work(p, prep.genus, prep.curve.rhs_degree()).to_string()),
+        "counting_work": prep.curve.field().q_u64().map(|q| counting_work(q, prep.genus, prep.curve.rhs_degree()).to_string()),
         "counting_cap": COUNTING_CAP.to_string(),
         "cartier_manin": profile,
         "line_relations": {"degree": ell, "residual_degree": r, "walk_degree": g,

@@ -1,7 +1,13 @@
-//! Prime field `F_p` for odd and even primes `p < 2^256`.
+//! Finite fields `F_q`, `q < 2^256`: prime fields `F_p` for odd and even
+//! primes, binary fields `F_{2^k}` (`k ≤ 256`) and odd extension fields
+//! `F_{p^k}` (`p < 2^64`, `k·⌈log₂ p⌉ ≤ 256`).
 //!
-//! Elements are [`Fe`] values: canonical residues in `[0, p)` stored as four
-//! little-endian 64-bit limbs. Three arithmetic paths, chosen once per field:
+//! Elements are [`Fe`] values stored as four little-endian 64-bit limbs:
+//! canonical residues in `[0, p)` for a prime field, and for an extension
+//! field the coefficients of a polynomial basis packed in fixed-width slots
+//! ([`super::fpext`]; for `F_{2^k}` an element is its bit string). `p()` is
+//! the characteristic and `q()` the field size. Prime fields have three
+//! arithmetic paths, chosen once per field:
 //!
 //! - `p < 2^32` (the engine's historical range, and still where index
 //!   calculus runs): a product of two residues fits in a `u64`, reduced with
@@ -226,6 +232,11 @@ impl serde::Serialize for Fe {
 
 // ── u64 helpers ─────────────────────────────────────────────────────────
 
+#[inline(always)]
+fn xor(a: Fe, b: Fe) -> Fe {
+    Fe([a.0[0] ^ b.0[0], a.0[1] ^ b.0[1], a.0[2] ^ b.0[2], a.0[3] ^ b.0[3]])
+}
+
 fn mulmod_u128(a: u64, b: u64, n: u64) -> u64 {
     ((a as u128 * b as u128) % n as u128) as u64
 }
@@ -337,12 +348,26 @@ enum Kind {
     Medium,
     /// `p ≥ 2^64`: four-limb Montgomery.
     Wide,
+    /// `F_{2^k}`, `k ≥ 2`: carry-less products.
+    Binary,
+    /// `F_{p^k}`, odd `p < 2^64`, `k ≥ 2`: packed coefficients.
+    Ext,
 }
 
-/// A prime field `F_p` with `2 ≤ p < 2^256`.
+/// A finite field `F_q`, `q = p^k < 2^256` (the name is historical: it
+/// began as the prime field).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Fp {
+    /// The characteristic.
     p: Fe,
+    /// The field size `p^k`.
+    q: Fe,
+    /// Extension degree (1 for a prime field).
+    k: u32,
+    /// Bits per packed coefficient (extension fields).
+    w: u32,
+    /// Reduction rule `t^k = r(t)` of the modulus (extension fields).
+    rmod: Fe,
     kind: Kind,
     /// Small: `floor(2^64 / p)`.
     m: u64,
@@ -384,6 +409,10 @@ impl Fp {
     fn build(p: Fe) -> Fp {
         let mut f = Fp {
             p,
+            q: p,
+            k: 1,
+            w: p.bits(),
+            rmod: Fe::ZERO,
             kind: Kind::Small,
             m: 0,
             r64: 0,
@@ -412,10 +441,229 @@ impl Fp {
         f
     }
 
+    /// The extension field `F_{p^k}` (`k = 1` gives the prime field):
+    /// `F_{2^k}` for `2 ≤ k ≤ 256`, or odd `p < 2^64` with
+    /// `k·⌈log₂ p⌉ ≤ 256`. The modulus is the sparsest irreducible the
+    /// search in [`super::fpext`] finds.
+    pub fn new_ext(p: &BigUint, k: u32) -> Result<Fp, HgError> {
+        if k == 1 {
+            return Self::new_big(p);
+        }
+        let bad = || HgError::BadPrime(format!("{p}^{k}"));
+        if k == 0 {
+            return Err(bad());
+        }
+        let pv = p.to_u64().ok_or_else(bad)?;
+        if !is_prime_u64(pv) {
+            return Err(bad());
+        }
+        let mut f = Self::build(Fe::from_u64(pv));
+        f.k = k;
+        if pv == 2 {
+            if k > 256 {
+                return Err(bad());
+            }
+            f.kind = Kind::Binary;
+            f.w = 1;
+            f.rmod = super::fpext::binary_modulus_cached(k);
+            f.q = if k == 256 {
+                // 2^256 does not fit; q is used as 2^k − 1 + 1 only through
+                // q_big(), which is exact. Keep the largest value here.
+                Fe([u64::MAX; 4])
+            } else {
+                let mut q = Fe::ZERO;
+                q.0[(k / 64) as usize] = 1u64 << (k % 64);
+                q
+            };
+        } else {
+            let e = super::fpext::odd_modulus(pv, k).ok_or_else(bad)?;
+            f.kind = Kind::Ext;
+            f.w = e.w;
+            f.rmod = e.r;
+            f.q = Fe::from_biguint(&BigUint::from(pv).pow(k)).ok_or_else(bad)?;
+        }
+        Ok(f)
+    }
+
     /// The characteristic `p`.
     #[inline]
     pub fn p(&self) -> Fe {
         self.p
+    }
+
+    /// The field size `q = p^k` (for `F_{2^256}`, `2^256 − 1`; use
+    /// [`Fp::q_big`] for exact arithmetic).
+    #[inline]
+    pub fn q(&self) -> Fe {
+        self.q
+    }
+
+    /// The field size, exactly.
+    pub fn q_big(&self) -> BigUint {
+        if self.kind == Kind::Binary {
+            BigUint::one() << self.k
+        } else {
+            self.q.to_biguint()
+        }
+    }
+
+    /// `q` when it fits in a `u64`.
+    pub fn q_u64(&self) -> Option<u64> {
+        if self.kind == Kind::Binary && self.k >= 64 {
+            None
+        } else {
+            self.q.to_u64()
+        }
+    }
+
+    /// `q` as a float (for size estimates).
+    pub fn q_f64(&self) -> f64 {
+        if self.kind == Kind::Binary {
+            2f64.powi(self.k as i32)
+        } else {
+            self.q.to_biguint().to_f64().unwrap_or(f64::INFINITY)
+        }
+    }
+
+    /// Extension degree over the prime field.
+    #[inline]
+    pub fn degree(&self) -> u32 {
+        self.k
+    }
+
+    /// Whether this is a prime field.
+    #[inline]
+    pub fn is_prime_field(&self) -> bool {
+        self.k == 1
+    }
+
+    /// Whether the characteristic is 2.
+    #[inline]
+    pub fn char_two(&self) -> bool {
+        self.p == 2
+    }
+
+    /// The modulus as ascending coefficients `m_0 … m_k` (monic), for
+    /// reports; `[0, 1]` for a prime field.
+    pub fn modulus_coeffs(&self) -> Vec<u64> {
+        if self.k == 1 {
+            return vec![0, 1];
+        }
+        let mut r = vec![0u64; self.k as usize];
+        super::fpext::unpack(self.rmod, self.k, self.w, &mut r);
+        let mut m: Vec<u64> = match self.kind {
+            Kind::Binary => r,
+            _ => r.iter().map(|&v| if v == 0 { 0 } else { self.p.0[0] - v }).collect(),
+        };
+        m.push(1);
+        m
+    }
+
+    /// A short name: `F_p`, `F_2^k`, `F_p^k`.
+    pub fn name(&self) -> String {
+        if self.k == 1 {
+            format!("F_{}", self.p)
+        } else {
+            format!("F_{}^{}", self.p, self.k)
+        }
+    }
+
+    fn odd_ext(&self) -> super::fpext::OddExt {
+        super::fpext::OddExt {
+            sp: super::fpext::SmallPrime {
+                p: self.p.0[0],
+                m: self.m,
+            },
+            k: self.k,
+            w: self.w,
+            r: self.rmod,
+        }
+    }
+
+    /// The canonical element for an integer read as packed coefficients:
+    /// residues mod `p` for a prime field; each slot mod `p` and bits above
+    /// the top slot dropped for an extension field.
+    pub fn canon(&self, a: Fe) -> Fe {
+        match self.kind {
+            Kind::Binary => {
+                let mut v = a;
+                for b in self.k..256 {
+                    v.0[(b / 64) as usize] &= !(1u64 << (b % 64));
+                }
+                v
+            }
+            Kind::Ext => self.odd_ext().canon(a),
+            _ => {
+                if a < self.p {
+                    a
+                } else {
+                    self.reduce_big(&a.to_biguint())
+                }
+            }
+        }
+    }
+
+    /// Whether `a` is already canonical.
+    pub fn is_canonical(&self, a: Fe) -> bool {
+        self.canon(a) == a
+    }
+
+    /// The element with index `i` (`0 ≤ i < q`): `i` itself for a prime or
+    /// binary field, the base-`p` digits of `i` as coefficients otherwise.
+    /// Index 0 is zero, 1 is one.
+    pub fn element(&self, i: u64) -> Fe {
+        match self.kind {
+            Kind::Ext => {
+                let p = self.p.0[0];
+                let mut c = [0u64; super::fpext::MAX_K];
+                let mut v = i;
+                let mut n = 0;
+                while v > 0 && n < self.k as usize {
+                    c[n] = v % p;
+                    v /= p;
+                    n += 1;
+                }
+                super::fpext::pack(&c[..n], self.w)
+            }
+            _ => Fe::from_u64(i),
+        }
+    }
+
+    /// The index of `a` (inverse of [`Fp::element`]); needs `q < 2^64`.
+    pub fn index(&self, a: Fe) -> u64 {
+        match self.kind {
+            Kind::Ext => {
+                let p = self.p.0[0];
+                let mut c = [0u64; super::fpext::MAX_K];
+                super::fpext::unpack(a, self.k, self.w, &mut c);
+                c[..self.k as usize]
+                    .iter()
+                    .rev()
+                    .fold(0u64, |acc, &d| acc.wrapping_mul(p).wrapping_add(d))
+            }
+            _ => a.0[0],
+        }
+    }
+
+    /// The `p`-th root `a^{q/p}` (the inverse of the Frobenius `a ↦ a^p`).
+    pub fn pth_root(&self, a: Fe) -> Fe {
+        match self.kind {
+            Kind::Binary => super::fpext::binary_pow2k(a, self.k - 1, self.k, &self.rmod),
+            Kind::Ext => self.pow_big(a, &BigUint::from(self.p.0[0]).pow(self.k - 1)),
+            _ => a,
+        }
+    }
+
+    /// The absolute trace `Tr_{F_q/F_2}(a)` in characteristic 2 (`0` or
+    /// `1`); panics in odd characteristic.
+    pub fn trace2(&self, a: Fe) -> Fe {
+        match self.kind {
+            Kind::Binary => super::fpext::binary_trace(a, self.k, &self.rmod),
+            _ => {
+                assert!(self.p == 2, "trace2 needs characteristic 2");
+                a
+            }
+        }
     }
 
     /// `p` when it fits in a `u64`.
@@ -439,9 +687,13 @@ impl Fp {
         self.p.to_u64().expect("this needs a field with p < 2^64")
     }
 
-    /// Bits of `p`.
+    /// Bits of the field size `q` (of `p` for a prime field).
     pub fn bits(&self) -> u32 {
-        self.p.bits()
+        if self.kind == Kind::Binary {
+            self.k + 1
+        } else {
+            self.q.bits()
+        }
     }
 
     /// Whether `p` is odd.
@@ -501,7 +753,9 @@ impl Fp {
                 let lo = self.red64(a as u64);
                 Fe::from_u64(self.add_u64(t, lo))
             }
-            Kind::Medium => Fe::from_u64((a % self.p.0[0] as u128) as u64),
+            Kind::Medium | Kind::Binary | Kind::Ext => {
+                Fe::from_u64((a % self.p.0[0] as u128) as u64)
+            }
             Kind::Wide => self.reduce_big(&BigUint::from(a)),
         }
     }
@@ -547,7 +801,7 @@ impl Fp {
     /// Whether `p < 2^64` (residues live in the low limb).
     #[inline(always)]
     pub fn is_single_limb(&self) -> bool {
-        self.kind != Kind::Wide
+        matches!(self.kind, Kind::Small | Kind::Medium)
     }
 
     /// `a + b` (canonical inputs).
@@ -563,6 +817,8 @@ impl Fp {
                     s
                 }
             }
+            Kind::Binary => xor(a, b),
+            Kind::Ext => self.odd_ext().add(a, b),
             _ => Fe::from_u64(self.add_u64(a.0[0], b.0[0])),
         }
     }
@@ -580,6 +836,8 @@ impl Fp {
                     d
                 }
             }
+            Kind::Binary => xor(a, b),
+            Kind::Ext => self.odd_ext().sub(a, b),
             _ => {
                 let (a, b, p) = (a.0[0], b.0[0], self.p.0[0]);
                 Fe::from_u64(if a >= b {
@@ -595,10 +853,16 @@ impl Fp {
     #[inline(always)]
     pub fn neg(&self, a: impl Into<Fe>) -> Fe {
         let a = a.into();
-        if a.is_zero() {
-            Fe::ZERO
-        } else {
-            self.p.sbb(a).0
+        match self.kind {
+            Kind::Binary => a,
+            Kind::Ext => self.odd_ext().neg(a),
+            _ => {
+                if a.is_zero() {
+                    Fe::ZERO
+                } else {
+                    self.p.sbb(a).0
+                }
+            }
         }
     }
 
@@ -644,6 +908,8 @@ impl Fp {
             Kind::Small => Fe::from_u64(self.red64(a.0[0] * b.0[0])),
             Kind::Medium => Fe::from_u64(mulmod_u128(a.0[0], b.0[0], self.p.0[0])),
             Kind::Wide => self.montmul(self.montmul(a, b), self.r2),
+            Kind::Binary => super::fpext::binary_mul(a, b, self.k, &self.rmod),
+            Kind::Ext => self.odd_ext().mul(a, b),
         }
     }
 
@@ -657,7 +923,7 @@ impl Fp {
             Kind::Medium => Fe::from_u64(
                 ((a.0[0] as u128 * b.0[0] as u128 + c.0[0] as u128) % self.p.0[0] as u128) as u64,
             ),
-            Kind::Wide => self.add(self.mul(a, b), c),
+            Kind::Wide | Kind::Binary | Kind::Ext => self.add(self.mul(a, b), c),
         }
     }
 
@@ -722,9 +988,13 @@ impl Fp {
         if a.is_zero() {
             return None;
         }
-        match self.p.to_u64() {
-            Some(p) => modinv_i128(a.0[0], p).map(Fe::from_u64),
-            None => Some(self.pow_fe(a, self.p.sbb(Fe::from_u64(2)).0)),
+        match self.kind {
+            Kind::Binary => super::fpext::binary_inv(a, self.k, &self.rmod),
+            Kind::Ext => self.odd_ext().inv(a),
+            _ => match self.p.to_u64() {
+                Some(p) => modinv_i128(a.0[0], p).map(Fe::from_u64),
+                None => Some(self.pow_fe(a, self.p.sbb(Fe::from_u64(2)).0)),
+            },
         }
     }
 
@@ -734,9 +1004,9 @@ impl Fp {
         self.inv(b).map(|bi| self.mul(a, bi))
     }
 
-    /// `(p − 1)/2`.
+    /// `(q − 1)/2` (odd `q`).
     fn half_order(&self) -> Fe {
-        self.p.sbb(Fe::ONE).0.shr_bits(1)
+        self.q.sbb(Fe::ONE).0.shr_bits(1)
     }
 
     /// Whether `a` is a square (Euler's criterion); `0` and everything in
@@ -746,7 +1016,7 @@ impl Fp {
         if a.is_zero() || self.p == 2 {
             return true;
         }
-        self.pow_fe(a, self.half_order()).is_one()
+        self.pow_fe(a, self.half_order()) == Fe::ONE
     }
 
     /// Legendre symbol `0, 1, -1` (in characteristic 2 returns `0` for
@@ -770,23 +1040,30 @@ impl Fp {
         if a.is_zero() {
             return Some(Fe::ZERO);
         }
+        if self.kind == Kind::Binary {
+            return Some(super::fpext::binary_pow2k(a, self.k - 1, self.k, &self.rmod));
+        }
         if self.p == 2 {
             return Some(a);
         }
         if !self.is_square(a) {
             return None;
         }
-        let pm1 = self.p.sbb(Fe::ONE).0;
-        if self.p.0[0] & 3 == 3 {
-            // (p + 1)/4 = ((p − 1) >> 2) + 1.
+        let pm1 = self.q.sbb(Fe::ONE).0;
+        if self.q.0[0] & 3 == 3 {
+            // (q + 1)/4 = ((q − 1) >> 2) + 1.
             let e = pm1.shr_bits(2).adc(Fe::ONE).0;
             return Some(self.pow_fe(a, e));
         }
         let s = pm1.trailing_zeros();
         let q = pm1.shr_bits(s);
-        let mut z = Fe::from_u64(2);
+        // A non-square: 2, 3, … in a prime field; t + c in an extension
+        // (constants of F_p are all squares in F_{p^k} for even k).
+        let mut zi = if self.k == 1 { 2u64 } else { self.p.0[0] };
+        let mut z = self.element(zi);
         while self.is_square(z) {
-            z = z.adc(Fe::ONE).0;
+            zi += 1;
+            z = self.element(zi);
         }
         let mut c = self.pow_fe(z, q);
         let mut r = self.pow_fe(a, q.adc(Fe::ONE).0.shr_bits(1));
@@ -819,6 +1096,29 @@ impl Fp {
 
     /// A uniformly random element.
     pub fn random(&self, rng: &mut impl RngCore) -> Fe {
+        match self.kind {
+            Kind::Binary => {
+                let mut a = Fe::ZERO;
+                for (i, limb) in a.0.iter_mut().enumerate() {
+                    let lo = 64 * i as u32;
+                    if lo >= self.k {
+                        break;
+                    }
+                    let mut v = rng.next_u64();
+                    if self.k - lo < 64 {
+                        v &= (1u64 << (self.k - lo)) - 1;
+                    }
+                    *limb = v;
+                }
+                return a;
+            }
+            Kind::Ext => {
+                let p = self.p.0[0];
+                let c: Vec<u64> = (0..self.k).map(|_| rng.gen_range(0..p)).collect();
+                return super::fpext::pack(&c, self.w);
+            }
+            _ => {}
+        }
         match self.p.to_u64() {
             Some(p) => Fe::from_u64(rng.gen_range(0..p)),
             None => {

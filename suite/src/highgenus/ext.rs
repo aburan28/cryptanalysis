@@ -37,7 +37,7 @@ impl Fq {
         debug_assert!(pi.is_monic() && pi.deg() >= 1);
         debug_assert!(pi.is_irreducible(&f));
         let d = pi.degree().unwrap_or(0) as u32;
-        let q = f.p_big().pow(d);
+        let q = f.q_big().pow(d);
         Self { f, pi, q }
     }
 

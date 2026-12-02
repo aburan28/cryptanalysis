@@ -143,7 +143,7 @@ fn prime_one_mod(bits: u32, modulus: u32, rng: &mut impl RngCore) -> Option<BigU
 }
 
 /// Primes below `2^16`.
-fn trial_primes() -> Vec<u32> {
+pub(crate) fn trial_primes() -> Vec<u32> {
     let n = 1usize << 16;
     let mut sieve = vec![true; n];
     let mut out = Vec::new();
@@ -162,7 +162,7 @@ fn trial_primes() -> Vec<u32> {
 
 /// Prime factors of `c` found by trial division below `2^16`, a primality
 /// test on the cofactor and a Pollard rho of at most `budget` steps.
-fn light_factors(mut c: BigUint, small: &[u32], budget: u64, out: &mut Vec<BigUint>) {
+pub(crate) fn light_factors(mut c: BigUint, small: &[u32], budget: u64, out: &mut Vec<BigUint>) {
     for &q in small {
         if c.is_one() {
             return;
@@ -211,7 +211,7 @@ fn cyclotomic_value(d: u32, x: &BigUint) -> BigUint {
 }
 
 /// Exponent of the prime `n` in `h`.
-fn valuation(h: &BigUint, n: &BigUint) -> u32 {
+pub(crate) fn valuation(h: &BigUint, n: &BigUint) -> u32 {
     let mut v = 0;
     let mut h = h.clone();
     while !h.is_zero() && (&h % n).is_zero() {
@@ -221,7 +221,7 @@ fn valuation(h: &BigUint, n: &BigUint) -> u32 {
     v
 }
 
-fn in_range(n: &BigUint, n_bits: (u32, u32)) -> bool {
+pub(crate) fn in_range(n: &BigUint, n_bits: (u32, u32)) -> bool {
     let b = n.bits();
     b >= n_bits.0 as u64 && b <= n_bits.1 as u64 && *n > BigUint::from(3u32)
 }
@@ -234,7 +234,7 @@ const P_FIRST_PRIMES: usize = 1_500;
 
 /// Rho steps per factor piece: only small `N` can come from rho; a large
 /// `N` must be the cofactor left after trial division.
-fn rho_budget(n_bits: (u32, u32)) -> u64 {
+pub(crate) fn rho_budget(n_bits: (u32, u32)) -> u64 {
     if n_bits.0 > 40 {
         0
     } else {

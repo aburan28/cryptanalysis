@@ -71,6 +71,28 @@ pub trait LineModel: IndexCalculusCurve {
     fn rhs_degree(&self) -> usize {
         self.rhs().degree().unwrap_or(0)
     }
+    /// `h(x)` of a hyperelliptic `y² + h y = F` when nonzero.
+    fn h_poly(&self) -> Option<&Poly> {
+        None
+    }
+    /// `±N(y − L)`: `L^m − F`.
+    fn line_norm(&self, l: &Poly) -> Poly {
+        norm_of_line(l, self.y_exponent(), self.rhs(), self.field())
+    }
+    /// Whether the places above `π` are ramified (one place, `e = m`).
+    fn ramified_over(&self, pi: &Poly) -> bool {
+        self.rhs().rem(pi, self.field()).is_zero()
+    }
+    /// The key `r` of the place above `π | N(y − L)` where `y − L`
+    /// vanishes: `0` at a ramified place of the Kummer model, `L mod π`
+    /// otherwise.
+    fn line_place_r(&self, pi: &Poly, l: &Poly) -> Poly {
+        if self.ramified_over(pi) {
+            Poly::zero()
+        } else {
+            l.rem(pi, self.field())
+        }
+    }
 }
 
 impl LineModel for HyperellipticCurve {
@@ -79,6 +101,38 @@ impl LineModel for HyperellipticCurve {
     }
     fn rhs(&self) -> &Poly {
         &self.f
+    }
+    fn h_poly(&self) -> Option<&Poly> {
+        (!self.h.is_zero()).then_some(&self.h)
+    }
+    /// `(y − L)(−h − y − L) = −(f − hL − L²)`: the norm is `L² + hL − f`.
+    fn line_norm(&self, l: &Poly) -> Poly {
+        let k = &self.field;
+        let mut r = l.sqr(k);
+        if !self.h.is_zero() {
+            r = r.add(&self.h.mul(l, k), k);
+        }
+        r.sub(&self.f, k)
+    }
+    /// Ramified above `π` when `π | 4f + h²` (odd characteristic) or
+    /// `π | h` (characteristic 2).
+    fn ramified_over(&self, pi: &Poly) -> bool {
+        let k = &self.field;
+        if self.h.is_zero() {
+            return self.f.rem(pi, k).is_zero();
+        }
+        if k.char_two() {
+            return self.h.rem(pi, k).is_zero();
+        }
+        let disc = self
+            .f
+            .mul_scalar(k.reduce_u64(4), k)
+            .add(&self.h.sqr(k), k);
+        disc.rem(pi, k).is_zero()
+    }
+    /// Places are keyed by `v mod π`, ramified ones included.
+    fn line_place_r(&self, pi: &Poly, l: &Poly) -> Poly {
+        l.rem(pi, &self.field)
     }
 }
 
@@ -162,7 +216,6 @@ impl LineStats {
 
 /// The free vertical relations of the factor base (see the module docs).
 pub fn vertical_relations<C: LineModel>(curve: &C, fb: &FactorBase<C::Elem>) -> Vec<Relation> {
-    let k = curve.field();
     let m = curve.y_exponent() as usize;
     let mut by_pi: HashMap<&Poly, Vec<usize>> = HashMap::new();
     for (i, place) in fb.places.iter().enumerate() {
@@ -173,7 +226,7 @@ pub fn vertical_relations<C: LineModel>(curve: &C, fb: &FactorBase<C::Elem>) -> 
     keys.sort_by(|a, b| (a.degree(), &a.c).cmp(&(b.degree(), &b.c)));
     for pi in keys {
         let idx = &by_pi[pi];
-        let ramified = curve.rhs().rem(pi, k).is_zero();
+        let ramified = curve.ramified_over(pi);
         let coeffs: Vec<(usize, i64)> = if ramified {
             if idx.len() != 1 {
                 continue;
@@ -230,7 +283,6 @@ pub fn collect_line_relations<C: LineModel>(
     }
     let k = curve.field();
     let m = curve.y_exponent();
-    let f = curve.rhs();
     let n = curve.rhs_degree();
     let (best, _) = best_line_degree(m, n);
     let ell = params.degree.unwrap_or(best);
@@ -311,7 +363,7 @@ pub fn collect_line_relations<C: LineModel>(
             let free = Poly::random(target - total - 1, k, rng);
             l = l.add(&modulus.mul(&free, k), k);
         }
-        let norm = norm_of_line(&l, m, f, k);
+        let norm = curve.line_norm(&l);
         if norm.is_zero() {
             stats.degenerate += 1;
             continue;
@@ -328,11 +380,7 @@ pub fn collect_line_relations<C: LineModel>(
             .factor(k, rng)
             .into_iter()
             .map(|(pi, e)| {
-                let r = if f.rem(&pi, k).is_zero() {
-                    Poly::zero()
-                } else {
-                    l.rem(&pi, k)
-                };
+                let r = curve.line_place_r(&pi, &l);
                 (PlaceKey { pi, r }, e as i64)
             })
             .collect();
