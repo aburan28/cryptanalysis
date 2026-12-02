@@ -158,7 +158,7 @@ fn binary_reduce(mut t: [u64; 8], k: u32, r: &Fe) -> Fe {
         }
         let mut lo = [0u64; 8];
         lo[..w].copy_from_slice(&t[..w]);
-        if k % 64 != 0 {
+        if !k.is_multiple_of(64) {
             lo[w] = t[w] & ((1u64 << (k % 64)) - 1);
         }
         let hl = (bit_len(&hi) as usize).div_ceil(64);
@@ -264,9 +264,9 @@ fn prime_factors_u32(mut n: u32) -> Vec<u32> {
     let mut out = Vec::new();
     let mut q = 2;
     while q * q <= n {
-        if n % q == 0 {
+        if n.is_multiple_of(q) {
             out.push(q);
-            while n % q == 0 {
+            while n.is_multiple_of(q) {
                 n /= q;
             }
         }
@@ -429,7 +429,9 @@ impl OddExt {
         let mut out = Fe::ZERO;
         for i in 0..self.k {
             let off = i * self.w;
-            let s = self.sp.add(get_slot(&a, off, self.w), get_slot(&b, off, self.w));
+            let s = self
+                .sp
+                .add(get_slot(&a, off, self.w), get_slot(&b, off, self.w));
             if s != 0 {
                 put_slot(&mut out, off, self.w, s);
             }
@@ -441,7 +443,9 @@ impl OddExt {
         let mut out = Fe::ZERO;
         for i in 0..self.k {
             let off = i * self.w;
-            let s = self.sp.sub(get_slot(&a, off, self.w), get_slot(&b, off, self.w));
+            let s = self
+                .sp
+                .sub(get_slot(&a, off, self.w), get_slot(&b, off, self.w));
             if s != 0 {
                 put_slot(&mut out, off, self.w, s);
             }
@@ -456,6 +460,37 @@ impl OddExt {
     /// Multiply coefficient arrays and reduce.
     pub fn mul_slices(&self, a: &[u64], b: &[u64], out: &mut [u64]) {
         let k = self.k as usize;
+        let p = self.sp.p;
+        // Lazy path: every accumulator stays below 2k·(p−1)² < 2^63, so
+        // products add up raw and each coefficient is reduced once.
+        if ((p - 1) as u128).pow(2) * (2 * k as u128) < (1u128 << 63) {
+            let mut c = [0u64; 2 * MAX_K];
+            for (i, &x) in a[..k].iter().enumerate() {
+                if x == 0 {
+                    continue;
+                }
+                for (j, &y) in b[..k].iter().enumerate() {
+                    c[i + j] += x * y;
+                }
+            }
+            let mut rr = [0u64; MAX_K];
+            unpack(self.r, self.k, self.w, &mut rr);
+            for i in (k..2 * k - 1).rev() {
+                let top = c[i] % p;
+                if top == 0 {
+                    continue;
+                }
+                for j in 0..k {
+                    if rr[j] != 0 {
+                        c[i - k + j] += top * rr[j];
+                    }
+                }
+            }
+            for i in 0..k {
+                out[i] = c[i] % p;
+            }
+            return;
+        }
         let mut t = [0u128; 2 * MAX_K];
         for (i, &x) in a[..k].iter().enumerate() {
             if x == 0 {
@@ -794,7 +829,9 @@ mod tests {
     #[test]
     fn binary_fields_are_fields() {
         let mut rng = StdRng::seed_from_u64(2);
-        for k in [2u32, 3, 7, 8, 13, 63, 64, 65, 113, 127, 128, 163, 191, 233, 255, 256] {
+        for k in [
+            2u32, 3, 7, 8, 13, 63, 64, 65, 113, 127, 128, 163, 191, 233, 255, 256,
+        ] {
             let r = binary_modulus(k);
             for _ in 0..40 {
                 let (a, b, c) = (
@@ -825,14 +862,27 @@ mod tests {
         // x^127 + x + 1; x^163 + x^7 + x^6 + x^3 + 1 (no trinomial);
         // x^233 + x^74 + 1 (the NIST B-233 / K-233 field polynomials).
         assert_eq!(binary_modulus(127), Fe::from_u64(0b11));
-        assert_eq!(binary_modulus(163), Fe::from_u64((1 << 7) | (1 << 6) | (1 << 3) | 1));
+        assert_eq!(
+            binary_modulus(163),
+            Fe::from_u64((1 << 7) | (1 << 6) | (1 << 3) | 1)
+        );
         assert_eq!(binary_modulus(233), Fe([1, 1 << 10, 0, 0]));
     }
 
     #[test]
     fn odd_extension_fields_are_fields() {
         let mut rng = StdRng::seed_from_u64(3);
-        for (p, k) in [(3u64, 2u32), (3, 5), (3, 128), (5, 3), (7, 4), (101, 7), (65537, 4), (4294967291, 3), (18446744073709551557, 4)] {
+        for (p, k) in [
+            (3u64, 2u32),
+            (3, 5),
+            (3, 128),
+            (5, 3),
+            (7, 4),
+            (101, 7),
+            (65537, 4),
+            (4294967291, 3),
+            (18446744073709551557, 4),
+        ] {
             let e = odd_modulus(p, k).expect("modulus");
             let rnd = |rng: &mut StdRng| {
                 let c: Vec<u64> = (0..k).map(|_| rng.next_u64() % p).collect();
