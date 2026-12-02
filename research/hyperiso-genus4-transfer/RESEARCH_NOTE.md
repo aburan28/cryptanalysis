@@ -1819,3 +1819,21 @@ J != 0); testing the (A1) non-hyperelliptic density needs more states and kernel
 RECOMMENDATION: do not build the start on Thomae magnitudes + relations; keep the certified transported start for
 experiments; the missing datum is the level-4 structure itself (period matrix, a genus-4 Thomae-with-signs map, or
 8-torsion/Dartois). Pragmatic cheap route: transported start + odd-ell steps (no square roots, no field growth).
+
+### 30(x) The 600-kernel scans from A: 26 genuine hyperelliptic Jacobians (same words at both primes), ZERO genuine non-hyperelliptic ones
+
+Complete scans (impl_fq/walk_hits.sage, 600 random kernels from the step-1 codomain A, q = 19 and q = 59 independently):
+  q=19: 26 hyperelliptic-pattern non-trivial J0 (nz=10), 5 J0 with nz=0, 106 trivial, 444 non-Jacobian, 4 ZEROANCHOR.
+  q=59: 26 hyperelliptic-pattern non-trivial J0 (nz=10), 4 J0 with nz=0, 106 trivial, 457 non-Jacobian, 7 ZEROANCHOR.
+- The 26 hyperelliptic hits are the SAME 26 WORDS at both primes (identical sets, 4.3 % - q-INDEPENDENT).  Genuine
+  hyperelliptic Jacobians; several have zeros outside the CKS cosets ([0,0,0]) and several [0,2,0], all with the
+  Mumford-Poor number (10) and non-trivial products.  This is the two-step-chain structure, now at scale.
+- The nz=0 J0 hits (5 at q=19, 4 at q=59) are DISJOINT sets across primes (impl_q19: T_11 T_33 Dshear01 Dshear23,
+  T_11 T_33 Dshear23, T_11 T_33 S T_13 S, T_22 T_12 T_13, T_22 T_12 T_13 Dshear02; q=59: T_00 T_12 S T_01 T_12,
+  +Dshear13, +Dshear23, T_22 T_01 S Dshear23 Dshear02 T_12) - accidental zeros of nonzero values, NOT Jacobians.
+- (A1) COMPARISON: the class-uniform heuristic (Prop. 8: ratio of non-hyperelliptic Jacobians to ppavs
+  (1/2)q^{-c(4)} = 0.5/q) predicts ~16 non-hyperelliptic Jacobians among 600 neighbours of A at q=19; observed 0
+  (the 5 nz=0 hits are accidental).  The nz=2 (trigonal-candidate) states are all non-Jacobian (8 at q=19, 1 at
+  q=59).  So the (2,2,2,2)-neighbourhood of A is HYPERELLIPTIC-RICH (4.3 %, q-independent) but
+  NON-HYPERELLIPTIC-POOR - the graph does not mix like the class density.  This is a significant negative result for
+  the walk's practical viability (it must be checked at a second A and deeper states).

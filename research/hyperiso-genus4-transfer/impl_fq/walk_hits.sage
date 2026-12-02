@@ -13,6 +13,16 @@ if WHICH == "step1":
     w1, Pw1, Ew1 = WORDS[keys[0]]; st, r1 = step(V16, w1, Pw1, Ew1, insts, tw); assert st == "OK", st
     A = r1[0]
     print("start state: step-1 codomain (non-Jacobian)")
+elif WHICH == "step3":
+    rng = pyrandom.Random(int(7)); keys = list(WORDS.keys()); rng.shuffle(keys)
+    V = V16
+    for s in range(3):
+        w, Pw, Ew = WORDS[keys[s]]; st, r = step(V, w, Pw, Ew, insts, tw)
+        if st == "EXTEND":
+            tw = Tower(2*tw.deg, tw); st, r = step(V, w, Pw, Ew, insts, tw)
+        assert st == "OK", (st, s); V = r[0]
+    A = V
+    print("start state: step-3 codomain (non-Jacobian, nz should be 134 at q=19)")
 else:
     print("start state: the transported start")
 def classify(V):
