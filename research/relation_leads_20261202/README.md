@@ -10,7 +10,7 @@ synthetic parameters. There is no speed claim and no claim about rho.
   [`PROTOCOL.md`](PROTOCOL.md).
 - Seeds: [`seed_manifest.json`](seed_manifest.json), policy
   `isogeny-labs/experiment-seeds/v1`, sha256 `da714a77…`.
-- PRs: tracking isogeny-labs/cryptanalysis#2226 (merged) and work PR #2227.
+- PRs: tracking isogeny-labs/cryptanalysis#2226; work #2227; L1 results #2231, #2232 and #2233, plus the PR that adds this section. All but the last are merged.
 
 The owner asked to chase three ideas for index calculus on elliptic curves
 over prime fields:
@@ -27,7 +27,7 @@ been measured. Each was decided at a gate frozen before its data.
 
 | lead | what was new here | verdict | the number | obstruction named |
 |---|---|---|---|---|
-| L1 principal divisors | The Riemann–Roch norm parametrisation as a *presentation* of the PKM tower system (`rr`, and `rrsub` with E^(0) eliminated). It replaces Semaev's S̃_{m+1}, of degree 2^{m−1}, with m quadrics in the m − 1 coefficients of f ∈ L((m+1)O). | **pending** (phase-1 sweeps running) | – | – |
+| L1 principal divisors | The Riemann–Roch norm parametrisation as a *presentation* of the PKM tower system (`rr`, and `rrsub` with E^(0) eliminated). It replaces Semaev's S̃_{m+1}, of degree 2^{m−1}, with m quadrics in the m − 1 coefficients of f ∈ L((m+1)O). | **FAIL** at the frozen gate, for both `rr` and `rrsub`. Each lost rows that raw completed, to a resource limit (gate-reading question in §2). | Paired raw/presentation `max_cols` at m = 2, 3, 4:<br>• rr: 1.57, 1.32, 0.64.<br>• rrsub: 1.83 [1.71, 1.96], 2.42, 1.37.<br>No row is completed at m ≥ 5 in any arm, and neither presentation reaches a larger N than raw.<br>Against the lab's existing sym: rrsub is within 10% (sym/rrsub 1.03–1.09); rr is wider (sym/rr 0.95, 0.58, 0.48). | The width that limits reach is not the summation polynomial's: at the largest N reached, every presentation, sym included, is wider than raw (0.85–0.88 at m = 2, N = 16). Suspected cause: the shared Graeffe tower levels. Record: [`problems/rr-presentation-narrows-but-does-not-reach.md`](../../problems/rr-presentation-narrows-but-does-not-reach.md). |
 | L2 lift for relations | Factor-base-only relations harvested across 12,000 two-point Weierstrass lifts. This is the gap in Theorem X remark (b). | **FAIL as predicted** | Every relation found is a line over Q, i.e. a mod-p line relation. Lifts gave 2 distinct factor-base relations at b ≤ 14 and none at b ≥ 16, against mod-p line ranks of 7–114. Non-collinear relations: 0 (95% upper bound 1.5e-3 per lift). | Theorem X′: lifts only *decode* short relations that already hold mod q. |
 | L3 rho for relations | A walk whose steps are factor-base points of *unknown* log, so each collision is a relation among factor-base logs. | **FAIL as predicted** | 576 solves, all verified. Cost over plain rho in the same code is 0.78–0.94·√(r+1). The slope in log(r+1) is 0.46–0.56; the birthday bound predicts 0.5. No r ≥ 1 arm is cheaper than rho at any size. | Generic birthday bound: c relations by collision need √(2cq) points. |
 
@@ -90,10 +90,110 @@ Exactness tests, all passing:
 - on 12 small cells, the F_p solution set projected to abscissa multisets
   equals sym's.
 
-**Phase-1 lead sweeps (pending):**
-- the frozen gate against raw;
-- descriptive pairing with sym on the same cells;
-- the duplicate raw arm as a replay check.
+### Phase-1 lead sweeps
+
+**Setup.**
+- The workspace runner `tools/lead_sweep.py`, registry sha256 `e840213a…`.
+- p = 786433, seed 1347112276; Kummer, Dickson and isogeny towers;
+  3 planted and 3 random targets per (kind, t); m = 2..9.
+- A 60 s budget per row and 3600 s per cell; 2 cells side by side, each
+  with a memory ceiling of about 5.9 GiB.
+- Pilot binary sha256 `755926f1…`, the same in all three runs.
+
+The gate metric is the paired geometric mean of raw/presentation
+`max_cols`, the widest F4 matrix. Above 1 means the presentation is
+narrower.
+
+**Verdicts.** These are the runner's `verdict.json` outputs, copied without
+re-gating.
+
+| arm | verdict | runner's reason | run |
+|---|---|---|---|
+| `rr` | **FAIL** | lost 3 m = 3 isogeny t = 4 random rows. Each hit the 60 s row budget; raw completed them. | `runs/LEAD-pkm-rr-presentation-20261202/20261202T055451Z-phase1/` |
+| `rrsub` | **FAIL** | lost 3 m = 2 isogeny t = 8 random rows and 3 m = 3 isogeny t = 4 random rows. Both cells were OOM-killed at the per-job ceiling. | `runs/LEAD-pkm-rrsub-presentation-20261202/20261202T090559Z-phase1/` |
+| `sym` (reference, not a lead under test) | PASS | narrower than raw at m = 2, 3, 4 with no cell lost; reach gain at m = 4 (N = 12 against raw's 8); m_max = 4 | `runs/LEAD-pkm-sym-reference-20261202/20261202T124117Z-phase1/` |
+
+**Paired `max_cols` ratios, all kinds pooled** (geomean [95% bootstrap],
+pairs). From [`l1_rr_presentation/summary_phase1.json`](l1_rr_presentation/summary_phase1.json);
+the per-kind table is
+[`l1_rr_presentation/table_phase1.md`](l1_rr_presentation/table_phase1.md).
+The intervals come from the analysis's own bootstrap stream (`l1-bootstrap`).
+The runner's gate intervals in each `verdict.json` and bench record use the
+gate seed, so they differ in the second decimal place. Example: raw/rrsub at
+m = 2 is [1.712, 1.953] there.
+
+| m | raw/rr | raw/rrsub | raw/sym | sym/rr | sym/rrsub | largest N: raw / rr / rrsub / sym |
+|--:|---|---|---|---|---|---|
+| 2 | 1.57 [1.44, 1.73] (134) | 1.83 [1.71, 1.96] (131) | 1.66 [1.53, 1.81] (134) | 0.95 [0.93, 0.97] | 1.09 [1.02, 1.17] | 16 / 16 / 16 / 16 |
+| 3 | 1.32 [1.18, 1.48] (42) | 2.42 [2.19, 2.71] (42) | 2.17 [1.85, 2.54] (45) | 0.58 [0.54, 0.63] | 1.08 [0.96, 1.20] | 12 / 12 / 12 / 12 |
+| 4 | 0.64 [0.50, 0.79] (18) | 1.37 [1.21, 1.58] (18) | 1.34 [0.81, 2.15] (18) | 0.48 [0.30, 0.80] | 1.03 [0.71, 1.54] | 8 / 8 / 8 / 12 |
+| 5–9 | no row completed by raw, rr or rrsub | | sym unsupported | | | – |
+
+**Replay.** Each run has its own raw baseline arm. All three agree on
+`max_cols`, `solving_degree_max`, `n_vars`, `x_r` and `planted_ok`: 591
+common rows, 0 mismatches.
+
+**Figures.** In
+[`l1_rr_presentation/figures/`](l1_rr_presentation/figures/):
+`l1_ratio_phase1` (the pooled ratios above) and `l1_max_cols_phase1` (the
+widest matrix against N, per kind and m). The report PDF is
+`l1_report_phase1.pdf`.
+
+**Against the H-L1 predictions** (rr; rrsub under amendment A1):
+
+| prediction | rr | rrsub |
+|---|---|---|
+| m = 2 lower bound above 1 | met (1.44) | met (1.71) |
+| no cell lost | **missed** (m = 3) | **missed** (m = 2, 3) |
+| raw/x above 1 at m = 2, 3, 4 | met at m = 2, 3; **missed** at m = 4 (0.64) | met |
+| within 2× of sym at m = 2..4 | met at m = 2, 3; **missed** at m = 4 (sym/rr 0.48, interval [0.30, 0.80]) | met (sym/rrsub 1.03–1.09) |
+| larger N than raw at some m ≥ 4 | **missed** | **missed** |
+| completes cells at m ≥ 5 | **missed** (0 rows) | **missed** (0 rows) |
+
+**Reading** (descriptive, after the gate).
+
+- **rrsub against sym.** rrsub's matrices are as narrow as sym's: 9%
+  narrower at m = 2, and indistinguishable at m = 3 and 4. It does not reach
+  further. sym completes m = 4, t = 3 (N = 12); rrsub stops at N = 8, as raw
+  does.
+- **rr against sym.** rr is wider than sym at every m, and the gap grows
+  with m: sym/rr is 0.95, 0.58 and 0.48. Those are the m redundant
+  variables E^(0) that amendment A1 removed.
+- **All presentations at the frontier.** Paired raw/x by t at m = 2 (from
+  the cells' `jsonl`, keyed as the runner keys them):
+
+  | N | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 |
+  |---|--:|--:|--:|--:|--:|--:|--:|--:|
+  | raw/rr | 0.80 | 1.25 | 1.94 | 1.39 | 1.58 | 3.06 | 2.38 | 0.87 |
+  | raw/rrsub | 1.80 | 1.60 | 1.75 | 1.48 | 1.90 | 3.43 | 1.74 | 0.85 |
+  | raw/sym | 1.04 | 1.37 | 1.97 | 1.42 | 1.62 | 2.95 | 2.40 | 0.88 |
+
+  Every presentation, sym included, is narrower than raw at mid N and wider
+  at N = 16, the largest N any arm completes at m = 2.
+  - **Pairs at N = 16:** 8, 5 and 8. They are the random targets that
+    finished. The planted targets, and one Kummer random target, time out
+    in every arm.
+  - **Suspected explanation:** the narrowing comes from the first level,
+    the summation polynomial or its norm replacement. The width at the
+    frontier comes from the Graeffe tower levels, which all three
+    presentations share.
+  - This is a hypothesis, not a measurement.
+- **What L1 changed.** The norm parametrisation does replace Semaev's
+  S̃_{m+1} with quadrics. On the measured cells, that buys about what sym's
+  symmetrisation already buys, and no reach.
+
+**Gate-reading question for the owner.** The two FAILs come from lost rows
+that hit a resource limit: rr's per-row time budget; rrsub's per-job memory
+ceiling. The runner has no INCOMPLETE path for PKM cells: it counts every
+lost row against the lead. The lead-testing protocol (§5/§6.4) calls kills
+resource limits and gives INCOMPLETE when a limit stopped a cell that could
+still have passed. Read per row, the runner's FAIL stands; read per cell,
+the text gives INCOMPLETE. This study reports the runner's verdict and does
+not re-gate. Neither reading changes the H-L1 predictions missed above.
+
+**Post-hoc memory diagnostic** (not a gate input):
+[`l1_rr_presentation/diag_rrsub_m2_isogeny_t8/`](l1_rr_presentation/diag_rrsub_m2_isogeny_t8/).
+Running when this was committed; the result is added in this PR. [pcc:unverified]
 
 ## 3. L2: harvesting factor-base relations across many lifts
 
@@ -198,7 +298,8 @@ So the three leads can differ only in how cheaply they *search*:
   already show, at a rate that falls with p.
 - **L1** searches algebraically. It is the only one whose cost is not fixed
   by a generic bound, which is why it got the instrument and the lead-sweep
-  run.
+  run. It failed its gate too. Its narrowing equals what sym's
+  symmetrisation already gives, and the reachable N did not move.
 
 ## 6. Reproduction
 
@@ -207,6 +308,8 @@ So the three leads can differ only in how cheaply they *search*:
 cargo build --release --example pkm_tower_pilot --manifest-path suite/Cargo.toml
 cargo test  --release --example pkm_tower_pilot -- rr_ tower_presentation
 research/relation_leads_20261202/l1_rr_presentation/run_phase1.sh
+python3 research/relation_leads_20261202/l1_rr_presentation/analyze.py --phase 1
+# raw data of each sweep: runs/<lead>/<stamp>-phase1/cells.tar.xz (deterministic tar, xz -9e)
 # L2 and L3 (python3 with cypari2; matplotlib for the figures)
 (cd research/relation_leads_20261202/l2_lift_harvest && python3 harvest.py && python3 analyze.py)
 (cd research/relation_leads_20261202/l3_fb_walk && python3 fbwalk.py && python3 analyze.py)

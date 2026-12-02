@@ -1,6 +1,6 @@
 {
   "branch": "aburan28/practical-einstein-ly6kso",
-  "closed_utc": null,
+  "closed_utc": "2026-12-02T14:44:07+00:00",
   "commands": [
     {
       "argv": [
@@ -128,14 +128,18 @@
   ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
-    "png": [],
-    "svg": []
+    "pdf": "research/relation_leads_20261202/l1_rr_presentation/figures/l1_report_phase1.pdf",
+    "png": [
+      "research/relation_leads_20261202/l1_rr_presentation/figures/l1_ratio_phase1.png"
+    ],
+    "svg": [
+      "research/relation_leads_20261202/l1_rr_presentation/figures/l1_ratio_phase1.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "pkm-rrsub-presentation-phase1",
-  "status": "open",
-  "summary": "",
+  "status": "measured",
+  "summary": "L1 rrsub presentation (amendment A1), lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost m = 2 isogeny t = 8 and m = 3 isogeny t = 4 rows; both cells OOM-killed at the per-job ceiling). Paired raw/rrsub max_cols 1.83 [1.71, 1.95], 2.42, 1.37 at m = 2, 3, 4; within 10% of sym; no row at m >= 5; no reach gain. [pcc:unverified]; no speed or rho claim.",
   "validation": null
 }
