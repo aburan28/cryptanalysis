@@ -120,3 +120,21 @@ non-hyperelliptic genus-4 targets once such a Jacobian is hit.
   rational reconstruction (the newform data are local: 778.2.a.a.m).
 - Everything else is validated: correspondence = Magma's [9,22,3,19,16,8,11,0,4,10]; smooth quadric rank 4; genuine
   cubic; 20/20 tritangent planes tangent.
+
+## 8. HPS port — L-polynomial validation blocked on the Siegel reduction (round 8, final state)
+
+The reconstruction works (rank(N)=9 gaps 3.3e-118 / 1.2e-297 at 120/300 digits; smooth quadric rank 4; genuine
+cubic; 20/20 tritangent planes tangent).  The rational reconstruction / L-polynomial check against 778.2.a.a is
+blocked on the LEVEL STRUCTURE:
+- Siegel reduction implemented (three real bugs fixed: Im vs Re, U Y U^T vs U^T tau U, Cholesky B^T); it converges
+  in 1-2 steps to max|Re tau| = 0.486, but is WEAK: Im eigenvalues 5.9e-5..0.126 stay spread by 1000 (det(Y)=1.9e-9
+  implies a fully reduced form ~0.0066); Magma's SiegelReduction additionally does a Koecher/fundamental-matrix step.
+- Rational reconstruction implemented exactly as Magma (TtoS, D, M = TtoS^{-1}D^{-1}, x -> M^{-1}x, continued
+  fractions): the unreduced frame gives imag/real ratio 2.7; 4000 random 5-subsets of the 120 tritangent planes give
+  best 1.1e-2 - not rational.  In the reduced frame the reconstruction fails (gammaiinv dim 0) because the nine Weber
+  moduli, the quartic, the bitangents and the numerical alpha67 line are all frame-specific.
+- Diagnosis: the five rescaling planes must be RATIONAL planes of the Q-curve; which geometric planes those are is
+  fixed by the level structure (Magma's reduced period matrix).  The plane COORDINATES are wrong, not the subset.
+- MINIMAL NEXT STEP: complete the Siegel reduction with the Koecher/fundamental-matrix step (or run Magma's
+  SiegelReduction once and feed the resulting tau into the port); then rational_reconstruction.py should produce
+  rational coefficients and the L-polynomial comparison can run at primes <= 60.

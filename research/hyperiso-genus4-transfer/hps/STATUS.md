@@ -177,27 +177,37 @@ a normalisation: the published formula itself has an error for this family,
 which is why the tangency oracle rejected it (and why the numerical resolution
 was necessary).
 
-### F. Rational reconstruction / L-polynomial: blocked on the level structure
+### F. Rational reconstruction / L-polynomial: still blocked (level structure)
+
+`port/siegel_reduce.py` now implements the full iteration and **converges**:
+* translation of Re(tau) into [-1/2,1/2] (verified: max|Re| = 0.486);
+* LLL reduction of Im(tau) via the Gram matrix (Cholesky factor -> LLL on its
+  columns); after two fixes (use Im, not Re; apply tau -> U tau U^T, matching
+  the reduced Gram U Y U^T) the iteration reaches a fixed point (U = 1) after
+  1-2 steps.
+* The reduction is however *weak* for this example: the Im eigenvalues go from
+  (5.88e-5, 2.64e-3, 0.095, 0.126) to (8.0e-5, 2.36e-3, 0.093, 0.103), still
+  spread by a factor 1000 (det = 1.9e-9, so a fully reduced form would have
+  eigenvalues ~0.0066).  Magma's SiegelReduction evidently does more.
+
 `port/rational_reconstruction.py` implements Magma's rescaling
-(`TtoS`, `D`, `M`, substitute x -> M^{-1} x, recognise with continued
-fractions).  With the five tritangent planes of `tritangentbasis` the rescaled
-coefficients are **not** rational (imaginary/real ratio ~2.7, and no variant
-M, M^{-1}, M^T, D TtoS, ... improves it; 4000 random 5-subsets of the 120
-tritangent planes give at best 1.1e-2).
+(`TtoS`, `D`, `M = TtoS^-1 D^-1`, x -> M^-1 x, continued fractions).  In the
+unreduced frame the rescaled coefficients are **not rational**
+(imaginary/real ratio ~2.7; no variant M, M^-1, M^T, D TtoS helps; 4000 random
+5-subsets of the 120 tritangent planes give at best 1.1e-2).
 
-Diagnosis: the five tritangent planes must be *rational* planes of the
-Q-curve, and which geometric planes those are depends on the level structure,
-i.e. on the frame of the period matrix.  Magma first applies `SiegelReduction`
-and then computes both the theta constants and the tritangent planes from the
-reduced period matrix; the hard-coded `tritangentbasis` characteristics refer
-to that frame.  My theta constants are computed at the unreduced tau, so the
-same characteristics select different geometric planes.
+In the *reduced* frame the reconstruction itself fails (`gammaiinv` has
+dim 0), because the nine Weber moduli — and hence the quartic, the bitangents
+and the numerical alpha_67 line — change with the frame.  So the numerical
+alpha_67 input is frame-specific and would have to be recomputed (Newton +
+Milne selection, ~4 min) for every candidate frame.
 
-`port/siegel_reduce.py` has a working translation step (Re(tau) reduced to
-|Re| < 1/2) and an LLL-based Im(tau) reduction, but the LLL step does not yet
-reduce the very skewed Im(tau) of this example (smallest eigenvalue 5.9e-5),
-so the frame does not match Magma's.  Completing that is the minimal next step
-for the L-polynomial check.
+**Conclusion**: the L-polynomial check needs Magma's actual Siegel reduction
+(a genuinely reduced tau with comparable Im eigenvalues), after which the
+hard-coded `tritangentbasis` characteristics select the rational planes and the
+rescaled equations become rational.  Minimal next step: complete the reduction
+with the Koecher/fundamental-matrix step (or run Magma's SiegelReduction once
+and feed the resulting tau and period matrix into this port).
 
 ## Two smaller port issues found and fixed
 

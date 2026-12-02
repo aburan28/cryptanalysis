@@ -69,17 +69,17 @@ def siegel_reduce(tau, Pi1, Pi2, maxiter=50, verbose=False):
             Pi2 = [[Pi2[i][j] - sum(Pi1[i][k] * B[k][j] for k in range(4)) for j in range(4)]
                    for i in range(4)]
         # LLL on Im(tau)
-        Y = [[mpmath.re(tau[i][j]) for j in range(4)] for i in range(4)]
-        Bmat = cholesky(Y)
-        U = lll(Bmat)
+        Y = [[mpmath.im(tau[i][j]) for j in range(4)] for i in range(4)]
+        Bmat = cholesky(Y)          # B^T B = Y
+        U = lll(Bmat.T)             # reduce the columns of B: U^T Y U reduced
         U = [[int(U[i][j]) for j in range(4)] for i in range(4)]
         trivial = all(U[i][j] == (1 if i == j else 0) for i in range(4) for j in range(4))
         if trivial:
             if not changed:
                 break
             continue
-        # A = U^T ; tau' = A tau A^T ; Pi1' = Pi1 A^{-1}, Pi2' = Pi2 A^T
-        At = [[U[j][i] for j in range(4)] for i in range(4)]      # A = U^T
+        # LLL reduced U Y U^T, so apply tau' = A tau A^T with A = U
+        At = [[U[i][j] for j in range(4)] for i in range(4)]      # A = U
         tau = [[sum(At[i][a] * tau[a][b] * At[j][b] for a in range(4) for b in range(4))
                 for j in range(4)] for i in range(4)]
         Ainv = nm.inv([[mpmath.mpc(At[i][j]) for j in range(4)] for i in range(4)])
