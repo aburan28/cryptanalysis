@@ -52,7 +52,7 @@ struct CurveArgs {
     /// Superelliptic degree n = deg f.
     #[arg(long = "deg-f")]
     deg_f: Option<u32>,
-    /// jacobi (exact order, planted) | random (small p, exact or lattice order) | custom (--f) | supersingular (closed-form order, any p < 2^256: hyperelliptic with 2g+1 prime, picard, quartic-y4).
+    /// jacobi (exact order, planted) | random (small field, exact or lattice order) | custom (--f) | supersingular (closed-form order, any p < 2^256: hyperelliptic with 2g+1 prime, picard, quartic-y4) | subfield (curve over F_p taken over F_{p^n} from --field, exact lifted order).
     #[arg(long)]
     source: Option<String>,
     /// Field for random, custom and supersingular curves: an odd prime below 2^256 not dividing m (decimal or 0x hex).
@@ -61,6 +61,12 @@ struct CurveArgs {
     /// Bits of p for the supersingular source, 3..=256 (default: the top of --n-bits plus 16).
     #[arg(long)]
     p_bits: Option<u32>,
+    /// The field as p^k (2^127, 3^5, ...) or a prime: F_{2^k} for k <= 256, odd F_{p^k} for p < 2^64 and k·bits(p) <= 256. Elements are written as integers whose base-2^w digits (w = bits of p; bits for F_{2^k}) are the coefficients in the polynomial basis. With --source subfield the curve is drawn over F_p and taken over F_{p^k}.
+    #[arg(long)]
+    field: Option<String>,
+    /// Coefficients of h in y^2 + h(x) y = f(x), constant term first (hyperelliptic custom curves; needed in characteristic 2).
+    #[arg(long, value_delimiter = ',')]
+    h: Option<Vec<String>>,
     /// Smallest p for the Jacobi-sum family.
     #[arg(long)]
     min_p: Option<u64>,
@@ -163,6 +169,9 @@ struct SweepArgs {
     /// Bits of p for supersingular cells.
     #[arg(long)]
     p_bits: Option<u32>,
+    /// Field p^k for random and subfield cells.
+    #[arg(long)]
+    field: Option<String>,
     #[arg(long, default_value_t = 1)]
     seed: u64,
     #[command(flatten)]
@@ -221,6 +230,23 @@ fn big_integer(text: &str) -> Result<BigUint, String> {
     coefficient(text).map(Fe::to_biguint)
 }
 
+/// `p^k` or `p`.
+fn field_spec(text: &str) -> Result<(BigUint, u32), String> {
+    let (p, k) = match text.split_once('^') {
+        Some((p, k)) => (
+            big_integer(p)?,
+            k.trim()
+                .parse::<u32>()
+                .map_err(|_| format!("usage: bad extension degree in --field {text:?}"))?,
+        ),
+        None => (big_integer(text)?, 1),
+    };
+    if k == 0 {
+        return Err(format!("usage: --field {text:?} needs a degree of at least 1"));
+    }
+    Ok((p, k))
+}
+
 fn n_bits(v: &[u32]) -> Result<(u32, u32), String> {
     match v {
         [lo, hi] if lo <= hi && *hi <= 256 && *lo >= 2 => Ok((*lo, *hi)),
@@ -235,6 +261,22 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
     spec.n = c.deg_f;
     spec.source = c.source.as_deref().map(Source::parse).transpose()?;
     spec.p = c.p.as_deref().map(big_integer).transpose()?;
+    if let Some(text) = &c.field {
+        if spec.p.is_some() {
+            return Err("usage: give --p or --field, not both".into());
+        }
+        let (p, k) = field_spec(text)?;
+        spec.p = Some(p);
+        spec.ext_degree = k;
+    }
+    spec.h =
+        c.h.as_ref()
+            .map(|v| {
+                v.iter()
+                    .map(|t| coefficient(t))
+                    .collect::<Result<Vec<_>, _>>()
+            })
+            .transpose()?;
     spec.min_p = c.min_p;
     spec.f =
         c.f.as_ref()
@@ -314,10 +356,11 @@ fn models() -> Value {
             "jacobi": "Jacobi-sum families with exact #Jac (p = 1 mod 2(2g+1) for hyperelliptic curves)",
             "random": "random curve over a small p; #Jac exact from the L-polynomial when counting is cheap, else a certified multiple of the exponent of <FB> from the relation lattice",
             "custom": "--f (monic squarefree, constant first) over --p; order from --order or as for random",
+            "subfield": "a curve drawn over F_p (p < 2^16; y^2 + h y = f in characteristic 2) taken over F_{p^n} from --field p^n: #Jac(F_{p^n}) exact, lifted from the L-polynomial over F_p; N from the part of the order that is new over F_{p^n}",
             "supersingular": "y^2 = x^(2g+1) + a (2g+1 prime, p a primitive root mod 2g+1: #Jac = p^g + 1) and y^3 = x^4 + a, y^4 = x^3 + a (p = 11 mod 12: #Jac = (p+1)^3), over a --p-bits prime up to 2^256; N built first when it is at least 12 bits below p, else the prime part of a cyclotomic factor of #Jac; embedding degree <= 2g, so test instances, not hard ones",
         },
         "genus_range": [GENUS_RANGE.0, GENUS_RANGE.1],
-        "limits": "odd prime p < 2^256 not dividing m; prime subgroup order 5 <= N < 2^256; exact point counting only for small p (work cap); index calculus refuses when the smallest factor base is above --fb-cap, rho when its predicted time is above --max-seconds (--force overrides)",
+        "limits": "fields F_q, q < 2^256: odd primes, F_{2^k} (k <= 256) and odd F_{p^k} (p < 2^64, k·bits(p) <= 256); the characteristic must not divide m, except for y^2 + h y = f in characteristic 2; prime subgroup order 5 <= N < 2^256; exact point counting only for small p (work cap); index calculus refuses when the smallest factor base is above --fb-cap, rho when its predicted time is above --max-seconds (--force overrides)",
     })
 }
 
@@ -336,6 +379,11 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
             spec.seed = args.seed;
             spec.p = args.p.as_deref().map(big_integer).transpose()?;
             spec.p_bits = args.p_bits;
+            if let Some(text) = &args.field {
+                let (p, k) = field_spec(text)?;
+                spec.p = Some(p);
+                spec.ext_degree = k;
+            }
             spec.source = args.source.as_deref().map(Source::parse).transpose()?;
             let t = Instant::now();
             let params = params_of(&args.ic, args.seed)?;

@@ -222,23 +222,27 @@ impl Poly {
         Poly { c }
     }
     /// Builds from ascending coefficients, reducing each mod `p`.
+    /// Builds from ascending integers, each read as an element as in
+    /// [`Fp::canon`] (residues mod `p` in a prime field).
     pub fn from_coeffs(v: Vec<u64>, f: &Fp) -> Poly {
-        let mut c: Vec<Fe> = v.into_iter().map(|a| f.reduce_u64(a)).collect();
-        trim(&mut c);
-        Poly { c }
-    }
-    /// Builds from ascending field elements (any `Fe`, reduced mod `p`).
-    pub fn from_fe(v: Vec<Fe>, f: &Fp) -> Poly {
         let mut c: Vec<Fe> = v
             .into_iter()
             .map(|a| {
-                if a < f.p() {
-                    a
+                if f.is_prime_field() {
+                    f.reduce_u64(a)
                 } else {
-                    f.reduce_big(&a.to_biguint())
+                    f.canon(Fe::from_u64(a))
                 }
             })
             .collect();
+        trim(&mut c);
+        Poly { c }
+    }
+    /// Builds from ascending field elements (any `Fe`, made canonical with
+    /// [`Fp::canon`]: reduced mod `p` in a prime field, slot by slot in an
+    /// extension field).
+    pub fn from_fe(v: Vec<Fe>, f: &Fp) -> Poly {
+        let mut c: Vec<Fe> = v.into_iter().map(|a| f.canon(a)).collect();
         trim(&mut c);
         Poly { c }
     }
@@ -523,9 +527,13 @@ impl Poly {
         let n = e.bits();
         self.powmod_bits((0..n).rev().map(|i| e.bit(i)), m, f)
     }
-    /// `self^p mod m`.
+    /// `self^q mod m` (`q` the field size).
     pub fn frobenius_mod(&self, m: &Poly, f: &Fp) -> Poly {
-        self.powmod_fe(f.p(), m, f)
+        if f.is_prime_field() {
+            self.powmod_fe(f.p(), m, f)
+        } else {
+            self.powmod(&f.q_big(), m, f)
+        }
     }
     /// Inverse of `self` modulo `m` when `gcd = 1`, reduced mod `m`.
     pub fn inv_mod(&self, m: &Poly, f: &Fp) -> Option<Poly> {
@@ -580,18 +588,21 @@ impl Poly {
         unreachable!()
     }
 
-    /// Distinct roots in `F_p`, ascending (empty for the zero polynomial).
-    /// Brute force for `p <= 64`; otherwise `gcd(x^p - x, self)` then
-    /// Cantor-Zassenhaus splitting with a fixed internal seed.
+    /// Distinct roots in `F_q`, ascending (empty for the zero polynomial).
+    /// Brute force for `q <= 64`; otherwise `gcd(x^q - x, self)` then
+    /// Cantor-Zassenhaus splitting (a trace split in characteristic 2) with
+    /// a fixed internal seed.
     pub fn roots(&self, f: &Fp) -> Vec<Fe> {
         if self.is_constant() {
             return Vec::new();
         }
-        if let Some(p) = f.p_u64().filter(|&p| p <= 64) {
-            return (0..p)
-                .map(Fe::from_u64)
+        if let Some(q) = f.q_u64().filter(|&q| q <= 64) {
+            let mut out: Vec<Fe> = (0..q)
+                .map(|i| f.element(i))
                 .filter(|&x| self.eval(x, f).is_zero())
                 .collect();
+            out.sort_unstable();
+            return out;
         }
         let xp = Poly::x().frobenius_mod(self, f);
         let g = xp.sub(&Poly::x(), f).gcd(self, f);
@@ -749,11 +760,12 @@ impl Poly {
         }
     }
     /// All monic irreducibles of degree `deg`, sorted (high coefficient
-    /// first). Cost: enumerates all `p^deg` monic polynomials and runs
-    /// Rabin's test on each; intended for `p^deg <= 2^26`.
+    /// first, by element index). Cost: enumerates all `q^deg` monic
+    /// polynomials and runs Rabin's test on each; intended for
+    /// `q^deg <= 2^26`.
     pub fn all_monic_irreducibles(deg: usize, f: &Fp) -> Vec<Poly> {
         let p = f
-            .p_u64()
+            .q_u64()
             .expect("enumerating polynomials needs a small field");
         let mut out = Vec::new();
         if deg == 0 {
@@ -764,7 +776,7 @@ impl Poly {
         'outer: loop {
             if deg == 1 || c[0] != 0 {
                 let g = Poly {
-                    c: c.iter().map(|&v| Fe::from_u64(v)).collect(),
+                    c: c.iter().map(|&v| f.element(v)).collect(),
                 };
                 if g.is_irreducible(f) {
                     out.push(g);
@@ -780,10 +792,15 @@ impl Poly {
             }
             break;
         }
-        out.sort_by(|a, b| a.c.iter().rev().cmp(b.c.iter().rev()));
+        out.sort_by(|a, b| {
+            a.c.iter()
+                .rev()
+                .map(|&x| f.index(x))
+                .cmp(b.c.iter().rev().map(|&x| f.index(x)))
+        });
         out
     }
-    /// Number of monic irreducibles of degree `deg` over `F_p`:
+    /// Number of monic irreducibles of degree `deg` over `F_q` (pass `q`):
     /// `(1/d) Σ_{e|d} μ(e) p^{d/e}`. Saturates at `u128::MAX` on overflow.
     pub fn count_monic_irreducibles(deg: usize, p: u64) -> u128 {
         if deg == 0 {
@@ -857,13 +874,27 @@ fn split_roots(g: &Poly, f: &Fp, rng: &mut StdRng, out: &mut Vec<Fe>) {
         None | Some(0) => {}
         Some(1) => out.push(f.neg(g.c[0])),
         Some(n) => {
-            let half = (f.p_big() - 1u32) >> 1usize;
+            let half = (f.q_big() - 1u32) >> 1usize;
             loop {
                 let a = f.random(rng);
-                let base = Poly {
-                    c: vec![a, Fe::ONE],
+                let h = if f.char_two() {
+                    // Tr(a·x) = Σ_{i<k} (a x)^{2^i} mod g, k = log₂ q.
+                    let mut t = Poly {
+                        c: vec![Fe::ZERO, if a.is_zero() { Fe::ONE } else { a }],
+                    }
+                    .rem(g, f);
+                    let mut acc = t.clone();
+                    for _ in 1..f.degree() {
+                        t = t.mul(&t, f).rem(g, f);
+                        acc = acc.add(&t, f);
+                    }
+                    acc
+                } else {
+                    let base = Poly {
+                        c: vec![a, Fe::ONE],
+                    };
+                    base.powmod(&half, g, f).sub(&Poly::one(), f)
                 };
-                let h = base.powmod(&half, g, f).sub(&Poly::one(), f);
                 let d = h.gcd(g, f);
                 if let Some(k) = d.degree() {
                     if k > 0 && k < n {
@@ -888,7 +919,7 @@ fn sfd_rec(w: &Poly, mult: usize, f: &Fp, out: &mut Vec<(Poly, usize)>) {
     let d = w.derivative(f);
     if d.is_zero() {
         let p = small_p();
-        sfd_rec(&p_th_root(w, p), mult * p, f, out);
+        sfd_rec(&p_th_root(w, p, f), mult * p, f, out);
         return;
     }
     let mut c = w.gcd(&d, f);
@@ -906,14 +937,14 @@ fn sfd_rec(w: &Poly, mult: usize, f: &Fp, out: &mut Vec<(Poly, usize)>) {
     }
     if !c.is_constant() {
         let p = small_p();
-        sfd_rec(&p_th_root(&c, p), mult * p, f, out);
+        sfd_rec(&p_th_root(&c, p, f), mult * p, f, out);
     }
 }
 
-/// `p`-th root of a polynomial in `x^p` over `F_p` (coefficients at
-/// multiples of `p`; `a^p = a` on `F_p`).
-fn p_th_root(w: &Poly, p: usize) -> Poly {
-    let mut c: Vec<Fe> = w.c.iter().step_by(p).copied().collect();
+/// `p`-th root of a polynomial in `x^p` over `F_q` (coefficients at
+/// multiples of `p`, each replaced by its `p`-th root; `a^p = a` on `F_p`).
+fn p_th_root(w: &Poly, p: usize, f: &Fp) -> Poly {
+    let mut c: Vec<Fe> = w.c.iter().step_by(p).map(|&a| f.pth_root(a)).collect();
     trim(&mut c);
     Poly { c }
 }
@@ -928,12 +959,14 @@ fn edf_rec<R: RngCore>(w: &Poly, d: usize, f: &Fp, rng: &mut R, out: &mut Vec<Po
         return;
     }
     debug_assert!(n % d == 0);
-    let exp = if f.p() != 2 {
-        let e = (f.p_big().pow(d as u32) - BigUint::one()) >> 1usize;
+    let exp = if !f.char_two() {
+        let e = (f.q_big().pow(d as u32) - BigUint::one()) >> 1usize;
         Some(e)
     } else {
         None
     };
+    // Trace from F_{q^d} to F_2: k·d terms (q = 2^k).
+    let trace_terms = d * f.degree() as usize;
     loop {
         let a = Poly::random(n - 1, f, rng);
         let g = match &exp {
@@ -942,11 +975,11 @@ fn edf_rec<R: RngCore>(w: &Poly, d: usize, f: &Fp, rng: &mut R, out: &mut Vec<Po
                 b.sub(&Poly::one(), f).gcd(w, f)
             }
             None => {
-                // trace map a + a^2 + ... + a^(2^(d-1)) over F_2
+                // trace map a + a^2 + ... + a^(2^(kd-1)) to F_2
                 let mut t = a.rem(w, f);
                 let mut acc = t.clone();
                 let inv = f.inv(w.leading()).expect("nonzero");
-                for _ in 1..d {
+                for _ in 1..trace_terms {
                     t = mm(&t, &t, w, inv, f);
                     acc.add_assign(&t, f);
                 }

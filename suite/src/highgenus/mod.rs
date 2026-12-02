@@ -39,6 +39,7 @@
 pub mod cantor;
 pub mod ext;
 pub mod fp;
+pub mod fpext;
 pub mod ic;
 pub mod instances;
 pub mod jacobi;
@@ -50,6 +51,8 @@ pub mod poly;
 pub mod rho;
 pub mod sparse;
 pub mod supersingular;
+#[cfg(test)]
+mod fq_tests;
 pub mod zeta;
 
 use std::fmt;

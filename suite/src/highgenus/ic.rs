@@ -87,7 +87,7 @@ pub trait IndexCalculusCurve: JacobianGroup {
 const MAX_ENUMERATION: f64 = 1.0e8;
 
 fn check_enumeration(field: &Fp, bound: usize) -> Result<(), HgError> {
-    let p = field.p_f64();
+    let p = field.q_f64();
     let mut total = 0f64;
     for d in 1..=bound {
         total += p.powi(d as i32);
@@ -491,7 +491,7 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
     // seen by the window, so a walk is also restarted after a share of
     // that length (it used to loop for ever on small Jacobians).
     let max_walk_len =
-        (curve.field().p_f64().powf(curve.genus() as f64 / 2.0) / 16.0).clamp(256.0, 1.0e6) as u64;
+        (curve.field().q_f64().powf(curve.genus() as f64 / 2.0) / 16.0).clamp(256.0, 1.0e6) as u64;
 
     'walks: loop {
         stats.walks += 1;
@@ -824,7 +824,7 @@ pub fn index_calculus_group_order<C: IndexCalculusCurve>(
             annihilates = false;
         }
     }
-    let within = hasse_weil_contains(curve.field().p_f64(), curve.genus(), &order);
+    let within = hasse_weil_contains(curve.field().q_f64(), curve.genus(), &order);
     Ok(OrderReport {
         order,
         fb_size: fb.len(),
