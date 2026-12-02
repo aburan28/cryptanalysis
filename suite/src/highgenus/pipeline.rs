@@ -34,11 +34,11 @@
 //! engines' counters, trials, and wall times. No speed claim:
 //! `[pcc:unverified]`.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::time::Instant;
 
 use num_bigint::BigUint;
-use num_traits::{One, Zero};
+use num_traits::{One, ToPrimitive, Zero};
 use rand::rngs::StdRng;
 use rand::{RngCore, SeedableRng};
 use serde_json::{json, Value};
@@ -244,6 +244,9 @@ pub struct CurveSpec {
     /// Ascending coefficients of `h` in `y² + h(x) y = f(x)`
     /// (hyperelliptic; needed in characteristic 2).
     pub h: Option<Vec<Fe>>,
+    /// Plant `D₁` of its full order (composite in general, solved by
+    /// Pohlig–Hellman) instead of a prime subgroup.
+    pub full_subgroup: bool,
     pub seed: u64,
 }
 
@@ -265,6 +268,7 @@ impl CurveSpec {
             p_bits: None,
             ext_degree: 1,
             h: None,
+            full_subgroup: false,
             seed: 1,
         }
     }
@@ -478,8 +482,69 @@ pub fn default_random_p(m: u32, genus: u32, lo_bits: u32, avoid_three: bool) -> 
     next_usable_prime(start, m, avoid_three).unwrap_or(3)
 }
 
-/// Build the curve (and, when the source fixes it, the planted instance).
+/// Build the curve (and, when the source fixes it, the planted instance);
+/// with `full_subgroup`, plant `D₁` of its full order instead.
 pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
+    let prep = prepare_inner(spec)?;
+    if !spec.full_subgroup {
+        return Ok(prep);
+    }
+    if spec.d1.is_some() {
+        return Err("usage: --subgroup full plants its own target (no --d1/--d2)".into());
+    }
+    let mut rng = StdRng::seed_from_u64(spec.seed ^ 0xf011_5eed);
+    Ok(match prep {
+        AnyPrepared::Hec(mut p) => {
+            replant_full(&mut p, &mut rng)?;
+            AnyPrepared::Hec(p)
+        }
+        AnyPrepared::Super(mut p) => {
+            replant_full(&mut p, &mut rng)?;
+            AnyPrepared::Super(p)
+        }
+    })
+}
+
+/// `D₁` a random class, `N` its exact order (from a factorable multiple
+/// `h` of the group order), `D₂ = k·D₁`.
+fn replant_full<C: IndexCalculusCurveExt>(
+    prep: &mut Prepared<C>,
+    rng: &mut StdRng,
+) -> Result<(), String> {
+    let h = prep
+        .order
+        .clone()
+        .ok_or("usage: --subgroup full needs a known group order")?;
+    if factor_order(&h).is_none() {
+        return Err(format!(
+            "usage: --subgroup full needs a factorable group order; {h} was not factored"
+        ));
+    }
+    for _ in 0..16 {
+        let d1 = random_class(&prep.curve, prep.genus, rng);
+        let n = element_order(&prep.curve, &d1, &h);
+        if n < BigUint::from(2u32) {
+            continue;
+        }
+        let k = loop {
+            let k = random_below(rng, &n);
+            if !k.is_zero() {
+                break k;
+            }
+        };
+        let d2 = prep.curve.scalar_mul(&k, &d1);
+        prep.planted = Some(Planted {
+            d1,
+            d2,
+            n,
+            k: Some(k),
+        });
+        return Ok(());
+    }
+    Err("every random class was the identity".into())
+}
+
+fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
     let (m, n, genus) = resolve_shape(spec)?;
     let source = spec
         .source
@@ -900,7 +965,6 @@ fn prepare_subfield(
     rng: &mut StdRng,
 ) -> Result<AnyPrepared, String> {
     use super::zeta::lift_l_poly;
-    use num_traits::ToPrimitive;
     if spec.f.is_some() || spec.order.is_some() || spec.d1.is_some() || spec.h.is_some() {
         return Err(
             "usage: --source subfield draws its own curve over F_p (no --f, --h, --order, \
@@ -1134,10 +1198,12 @@ fn finish_custom<C: IndexCalculusCurveExt>(
             return Err("the group order does not annihilate D1".into());
         }
         let n = element_order(curve, &e1, &h);
-        if !solver_prime(&n) {
+        if n.is_one() {
+            return Err("D1 is the identity".into());
+        }
+        if !solver_prime(&n) && factor_order(&n).is_none() {
             return Err(format!(
-                "D1 has order {n}; index calculus here needs a prime order 5 <= N < 2^256 \
-                 (no Pohlig-Hellman step)"
+                "D1 has order {n}, which could not be factored for Pohlig-Hellman"
             ));
         }
         if !curve.is_identity(&curve.scalar_mul(&n, &e2)) {
@@ -2080,12 +2146,16 @@ fn ordered_factor_base<E: Clone>(fb: FactorBase<E>, limit: usize) -> FactorBase<
 }
 
 /// Run index calculus (and optionally rho) on a prepared curve.
-pub fn run<C: IndexCalculusCurveExt + ElemJson>(
+pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     mut prep: Prepared<C>,
     params: &RunParams,
 ) -> Result<Value, String> {
     let t_all = Instant::now();
     let err = |e: HgError| e.to_string();
+    // A composite (or tiny) subgroup order goes through Pohlig–Hellman.
+    if prep.planted.as_ref().is_some_and(|pl| !solver_prime(&pl.n)) {
+        return run_pohlig_hellman(prep, params, t_all);
+    }
     // Refuse an infeasible rho before any other work.
     let rho_plan = match (&prep.planted, params.rho) {
         (Some(pl), true) => Some(rho_feasibility(&prep.curve, pl, prep.m == 2, params)?),
@@ -2553,6 +2623,211 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
     Ok(report)
 }
 
+/// `n = ∏ q^e`, every prime found (trial division and Brent rho), or `None`.
+fn factor_order(n: &BigUint) -> Option<Vec<(BigUint, u32)>> {
+    let mut rest = n.clone();
+    let mut out = Vec::new();
+    for q in prime_factors(n) {
+        let mut e = 0u32;
+        while (&rest % &q).is_zero() {
+            rest /= &q;
+            e += 1;
+        }
+        out.push((q, e));
+    }
+    rest.is_one().then(|| {
+        out.sort();
+        out
+    })
+}
+
+/// Largest prime solved by baby-step giant-step inside Pohlig–Hellman.
+const PH_BSGS_MAX: u64 = 1 << 24;
+
+/// `log_g t` in a subgroup of prime order `q < 2^24` by baby-step
+/// giant-step; `None` when `t ∉ ⟨g⟩`.
+fn bsgs<C: JacobianGroup>(curve: &C, g: &C::Elem, t: &C::Elem, q: u64) -> Option<u64> {
+    let m = ((q as f64).sqrt().ceil() as u64).max(1);
+    let mut table: HashMap<C::Elem, u64> = HashMap::with_capacity(m as usize);
+    let mut cur = curve.identity();
+    for j in 0..m {
+        table.entry(cur.clone()).or_insert(j);
+        cur = curve.add(&cur, g);
+    }
+    // giant = −m·g
+    let giant = curve.neg(&curve.scalar_mul(&BigUint::from(m), g));
+    let mut gamma = t.clone();
+    for i in 0..=m {
+        if let Some(&j) = table.get(&gamma) {
+            return Some((i * m + j) % q);
+        }
+        gamma = curve.add(&gamma, &giant);
+    }
+    None
+}
+
+/// `x` with `x ≡ r_i (mod m_i)`, pairwise coprime moduli.
+fn crt(parts: &[(BigUint, BigUint)]) -> BigUint {
+    use num_bigint::BigInt;
+    use num_integer::Integer;
+    let mut x = BigInt::zero();
+    let mut m = BigInt::one();
+    for (r, mi) in parts {
+        let (r, mi) = (BigInt::from(r.clone()), BigInt::from(mi.clone()));
+        // x + m·t ≡ r (mod mi)
+        let e = m.extended_gcd(&mi);
+        let inv = e.x.mod_floor(&mi);
+        let t = ((&r - &x) * inv).mod_floor(&mi);
+        x += &m * t;
+        m *= mi;
+        x = x.mod_floor(&m);
+    }
+    x.to_biguint().expect("non-negative")
+}
+
+/// Pohlig–Hellman on the planted (or supplied) instance of composite order
+/// `n = ∏ q^e`: for each prime power, `x mod q^e` digit by digit, each digit
+/// a logarithm in the subgroup of order `q` (baby-step giant-step for
+/// `q < 2^24`, otherwise a sub-run of index calculus and/or rho as asked,
+/// with the usual refusals), then CRT and the check `x·D₁ = D₂`.
+fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
+    prep: Prepared<C>,
+    params: &RunParams,
+    t_all: Instant,
+) -> Result<Value, String> {
+    let planted = prep.planted.clone().expect("caller checked");
+    let n = planted.n.clone();
+    let factors = factor_order(&n).ok_or_else(|| {
+        format!("the subgroup order {n} could not be factored for Pohlig-Hellman")
+    })?;
+    let curve = &prep.curve;
+    let ops0 = curve.group_ops();
+    // Methods: the primary one (index calculus, else rho) and rho as a
+    // second, independent solve when both are asked.
+    let methods: Vec<&str> = match (params.index_calculus, params.rho) {
+        (true, true) => vec!["index_calculus", "rho"],
+        (true, false) => vec!["index_calculus"],
+        _ => vec!["rho"],
+    };
+    let mut subs: Vec<Value> = Vec::new();
+    let mut residues: HashMap<&str, Vec<(BigUint, BigUint)>> = HashMap::new();
+    let mut method_ops: HashMap<&str, u64> = HashMap::new();
+    for (q, e) in &factors {
+        let qe = q.pow(*e);
+        let cof = &n / &qe;
+        let h1 = curve.scalar_mul(&cof, &planted.d1);
+        let h2 = curve.scalar_mul(&cof, &planted.d2);
+        let gamma = curve.scalar_mul(&q.pow(e - 1), &h1);
+        for &method in &methods {
+            let mut x = BigUint::zero();
+            for k in 0..*e {
+                // t = q^{e−1−k}·(h2 − x·h1), of order dividing q.
+                let shifted = curve.add(&h2, &curve.neg(&curve.scalar_mul(&x, &h1)));
+                let t = curve.scalar_mul(&q.pow(e - 1 - k), &shifted);
+                let t0 = Instant::now();
+                let ops_before = curve.group_ops();
+                let (digit, how, detail) = if let Some(qs) = q.to_u64().filter(|&v| v < PH_BSGS_MAX)
+                {
+                    let d = bsgs(curve, &gamma, &t, qs).ok_or_else(|| {
+                        format!("baby-step giant-step found no logarithm modulo {q}")
+                    })?;
+                    (BigUint::from(d), "bsgs", Value::Null)
+                } else {
+                    let mut sub = prep.clone();
+                    sub.planted = Some(Planted {
+                        d1: gamma.clone(),
+                        d2: t.clone(),
+                        n: q.clone(),
+                        k: None,
+                    });
+                    let mut sp = params.clone();
+                    sp.index_calculus = method == "index_calculus";
+                    sp.rho = method == "rho";
+                    let report = run(sub, &sp)?;
+                    if report[method]["verified"] != true {
+                        return Err(format!(
+                            "the {method} sub-run modulo {q} did not verify (status {})",
+                            report["status"]
+                        ));
+                    }
+                    let rec = report[method]["recovered"]
+                        .as_str()
+                        .and_then(|s| s.parse::<BigUint>().ok())
+                        .ok_or_else(|| {
+                            format!("the {method} sub-run modulo {q} recovered nothing")
+                        })?;
+                    let detail = json!({
+                        "status": report["status"],
+                        "factor_base": report["factor_base"]["size"],
+                        "relations": report["relations"]["total"],
+                        "group_ops": report[method]["group_ops"],
+                        "seconds": report["seconds_total"],
+                    });
+                    (rec, method, detail)
+                };
+                let used = curve.group_ops() - ops_before;
+                *method_ops.entry(method).or_insert(0) += used;
+                x += &digit * q.pow(k);
+                subs.push(json!({
+                    "q": q.to_string(), "q_bits": q.bits(), "exponent": e, "digit_index": k,
+                    "for": method, "solver": how, "digit": digit.to_string(),
+                    "seconds": t0.elapsed().as_secs_f64(), "group_ops_here": used,
+                    "sub_run": detail,
+                }));
+            }
+            residues.entry(method).or_default().push((x, qe.clone()));
+        }
+    }
+    let mut report = json!({
+        "schema_version": 1, "schema": "ic.hec.run/v1", "operation": "hec-run",
+        "shape": shape_json(&prep), "seed": prep.seed, "run_seed": params.seed,
+        "pcc": "unverified",
+    });
+    report["group"] = json!({
+        "order": prep.order.as_ref().map(|h| h.to_string()),
+        "order_bits": prep.order.as_ref().map(|h| h.bits()),
+        "order_source": prep.order_source,
+        "n": n.to_string(), "n_bits": n.bits(),
+        "factorization": factors.iter().map(|(q, e)| json!({"q": q.to_string(), "e": e})).collect::<Vec<_>>(),
+    });
+    report["instance"] = json!({
+        "d1": prep.curve.elem_json(&planted.d1),
+        "d2": prep.curve.elem_json(&planted.d2),
+        "planted_k": planted.k.as_ref().map(|k| k.to_string()),
+    });
+    report["plan"] = Value::Null;
+    report["pohlig_hellman"] = json!({
+        "subproblems": subs,
+        "bsgs_below": PH_BSGS_MAX,
+        "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
+    });
+    let mut ok_all = true;
+    for key in ["index_calculus", "rho"] {
+        report[key] = match residues.get(key) {
+            Some(parts) => {
+                let x = crt(parts);
+                let verified = prep.curve.scalar_mul(&x, &planted.d1) == planted.d2;
+                ok_all &= verified;
+                json!({
+                    "recovered": x.to_string(), "verified": verified,
+                    "matches_planted": planted.k.as_ref().map(|k| (k % &n) == x),
+                    "group_ops": method_ops.get(key).copied().unwrap_or(0),
+                    "via": "pohlig-hellman",
+                })
+            }
+            None => Value::Null,
+        };
+    }
+    report["status"] = json!(if ok_all { "complete" } else { "failed" });
+    report["group_ops_total"] = json!(prep.curve.group_ops() - ops0);
+    report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
+    report["notes"] = json!(vec![format!(
+        "Pohlig-Hellman over {} prime power(s) of N",
+        factors.len()
+    )]);
+    Ok(report)
+}
+
 /// Pollard rho on the planted instance, after the feasibility check
 /// (`plan`, when the caller already made it).
 fn rho_section<C: IndexCalculusCurveExt>(
@@ -2818,6 +3093,48 @@ mod tests {
             ..Default::default()
         };
         run_any(prep, &params).unwrap()
+    }
+
+    #[test]
+    fn pohlig_hellman_helpers() {
+        let n = BigUint::from(2u32 * 2 * 3 * 1_000_003u32) * BigUint::from(65_537u32);
+        let f = factor_order(&n).unwrap();
+        let back: BigUint = f.iter().map(|(q, e)| q.pow(*e)).product();
+        assert_eq!(back, n);
+        assert_eq!(f[0], (BigUint::from(2u32), 2));
+        // CRT: x = 123456789 mod (4 · 3 · 1000003 · 65537).
+        let x = BigUint::from(123_456_789u64);
+        let parts: Vec<(BigUint, BigUint)> = f
+            .iter()
+            .map(|(q, e)| {
+                let m = q.pow(*e);
+                (&x % &m, m)
+            })
+            .collect();
+        assert_eq!(crt(&parts), &x % &n);
+        // BSGS in a prime-order subgroup of a small Jacobian.
+        let field = Fp::new(1009).unwrap();
+        let f = Poly::from_coeffs(vec![1, 1, 2, 3, 0, 1], &field);
+        let c = HyperellipticCurve::new(field, f).unwrap();
+        let mut rng = StdRng::seed_from_u64(3);
+        let h = z_order(&c);
+        let (q, _) = factor_order(&h).unwrap().pop().unwrap();
+        let g = loop {
+            let r = c.random_element(2, &mut rng);
+            let g = c.scalar_mul(&(&h / &q), &r);
+            if !c.is_identity(&g) {
+                break g;
+            }
+        };
+        let k = 12_345u64 % q.to_u64().unwrap();
+        let t = c.scalar_mul(&BigUint::from(k), &g);
+        assert_eq!(bsgs(&c, &g, &t, q.to_u64().unwrap()), Some(k));
+    }
+
+    fn z_order(c: &HyperellipticCurve) -> BigUint {
+        crate::highgenus::zeta::l_polynomial(&c.field, 2, &c.f, 2, 1_000_000_000)
+            .unwrap()
+            .jacobian_order
     }
 
     #[test]

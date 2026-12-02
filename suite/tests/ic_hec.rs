@@ -482,3 +482,99 @@ fn characteristic_two_and_extension_fields() {
         .unwrap()
         .starts_with("refused: index calculus over F_2^127"));
 }
+
+/// Pohlig-Hellman: a planted D1 of composite order (a 31-bit prime factor
+/// by an index-calculus sub-run, the small factors by baby-step giant-step),
+/// rho alone over a composite order, and a supplied target of composite
+/// order.
+#[test]
+fn pohlig_hellman_on_composite_orders() {
+    let (code, v) = hec(&[
+        "run",
+        "--genus",
+        "3",
+        "--n-bits",
+        "30,40",
+        "--subgroup",
+        "full",
+        "--rho",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["status"], "complete", "{v:#}");
+    assert_eq!(v["index_calculus"]["verified"], true);
+    assert_eq!(v["index_calculus"]["matches_planted"], true);
+    assert_eq!(v["rho"]["matches_planted"], true);
+    let subs = v["pohlig_hellman"]["subproblems"].as_array().unwrap();
+    assert!(
+        subs.iter().any(|s| s["solver"] == "index_calculus"),
+        "{v:#}"
+    );
+    assert!(subs.iter().any(|s| s["solver"] == "bsgs"), "{v:#}");
+    assert!(v["group"]["factorization"].as_array().unwrap().len() >= 2);
+
+    let (code, v) = hec(&[
+        "rho",
+        "--source",
+        "random",
+        "--genus",
+        "3",
+        "--p",
+        "101",
+        "--subgroup",
+        "full",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["rho"]["matches_planted"], true, "{v:#}");
+
+    let (code, inst) = hec(&[
+        "instance",
+        "--p",
+        "1009",
+        "--f",
+        "1,1,2,3,0,1",
+        "--subgroup",
+        "full",
+    ]);
+    assert_eq!(code, Some(0));
+    let n = inst["instance"]["n"]
+        .as_str()
+        .unwrap()
+        .parse::<u64>()
+        .unwrap();
+    assert!(
+        !(2..n).take_while(|d| d * d <= n).all(|d| n % d != 0) || n < 4,
+        "composite N = {n}"
+    );
+    let mumford = |d: &Value| {
+        let c = |a: &Value| {
+            a.as_array()
+                .unwrap()
+                .iter()
+                .map(|x| x.to_string())
+                .collect::<Vec<_>>()
+                .join(",")
+        };
+        format!("{}:{}", c(&d["mumford"]["u"]), c(&d["mumford"]["v"]))
+    };
+    let (d1, d2) = (
+        mumford(&inst["instance"]["d1"]),
+        mumford(&inst["instance"]["d2"]),
+    );
+    let (code, v) = hec(&[
+        "run",
+        "--p",
+        "1009",
+        "--f",
+        "1,1,2,3,0,1",
+        "--d1",
+        &d1,
+        "--d2",
+        &d2,
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["index_calculus"]["verified"], true);
+    assert_eq!(
+        v["index_calculus"]["recovered"],
+        inst["instance"]["planted_k"]
+    );
+}
