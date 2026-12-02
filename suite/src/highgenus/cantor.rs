@@ -33,7 +33,7 @@ use std::cell::Cell;
 use rand::RngCore;
 
 use super::ext::{mth_roots, Fq};
-use super::fp::Fp;
+use super::fp::{Fe, Fp};
 use super::poly::Poly;
 use super::{HgError, JacobianGroup};
 
@@ -76,7 +76,7 @@ impl HyperellipticCurve {
     /// odd degree `2g + 1 ≥ 3`.
     pub fn new(field: Fp, f: Poly) -> Result<Self, HgError> {
         if !field.is_odd() {
-            return Err(HgError::BadPrime(field.p()));
+            return Err(HgError::BadPrime(field.p().to_string()));
         }
         let d = f.degree().ok_or(HgError::BadCurve("f is zero"))?;
         if d < 3 || d.is_multiple_of(2) {
@@ -128,13 +128,13 @@ impl HyperellipticCurve {
     }
 
     /// Divisor of the rational point `(x0, y0)` as `[P] − [∞]`.
-    pub fn from_point(&self, x0: u64, y0: u64) -> Result<Divisor, HgError> {
+    pub fn from_point(&self, x0: Fe, y0: Fe) -> Result<Divisor, HgError> {
         let k = &self.field;
         if self.f.eval(x0, k) != k.sqr(y0) {
             return Err(HgError::BadDivisor("point is not on the curve"));
         }
         Ok(Divisor {
-            u: Poly::from_coeffs(vec![k.neg(x0), 1], k),
+            u: Poly::from_fe(vec![k.neg(x0), Fe::ONE], k),
             v: Poly::constant(y0),
         })
     }
@@ -267,7 +267,13 @@ pub fn hash_polys(polys: &[&Poly]) -> u64 {
     for p in polys {
         h = mix64(h ^ (p.c.len() as u64).wrapping_mul(0x1000_0000_01b3));
         for &c in &p.c {
-            h = mix64(h ^ c);
+            // Small fields keep their historical hash (one limb).
+            h = mix64(h ^ c.0[0]);
+            if !c.fits_u64() {
+                for &limb in &c.0[1..] {
+                    h = mix64(h ^ limb);
+                }
+            }
         }
     }
     h
@@ -308,7 +314,7 @@ impl JacobianGroup for HyperellipticCurve {
 
     fn is_negation_representative(&self, a: &Divisor) -> bool {
         // v = 0 or leading coefficient of v in the lower half.
-        a.v.is_zero() || a.v.leading() <= (self.field.p() - 1) / 2
+        a.v.is_zero() || a.v.leading() <= self.field.p().shr_bits(1)
     }
 
     fn group_ops(&self) -> u64 {
@@ -326,9 +332,9 @@ mod tests {
     use rand::SeedableRng;
 
     fn to_big(c: &HyperellipticCurve, cb: &HyperellipticCurveP, d: &Divisor) -> MumfordDivisorP {
-        let p = BigUint::from(c.field.p());
-        let u = FpPoly::from_coeffs(d.u.c.iter().map(|&x| BigUint::from(x)).collect(), p.clone());
-        let v = FpPoly::from_coeffs(d.v.c.iter().map(|&x| BigUint::from(x)).collect(), p.clone());
+        let p = c.field.p_big();
+        let u = FpPoly::from_coeffs(d.u.c.iter().map(|x| x.to_biguint()).collect(), p.clone());
+        let v = FpPoly::from_coeffs(d.v.c.iter().map(|x| x.to_biguint()).collect(), p.clone());
         MumfordDivisorP::try_from_polynomials(cb, u, v).unwrap()
     }
 
@@ -356,7 +362,7 @@ mod tests {
             let k = Fp::new(p).unwrap();
             let c = HyperellipticCurve::random(k, g, &mut rng).unwrap();
             let big_f = FpPoly::from_coeffs(
-                c.f.c.iter().map(|&x| BigUint::from(x)).collect(),
+                c.f.c.iter().map(|x| x.to_biguint()).collect(),
                 BigUint::from(p),
             );
             let cb = HyperellipticCurveP::try_new(BigUint::from(p), big_f, g).unwrap();

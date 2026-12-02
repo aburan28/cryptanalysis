@@ -86,10 +86,11 @@ pub trait IndexCalculusCurve: JacobianGroup {
 /// Guard on the enumeration cost `Σ_d p^d` of the factor base.
 const MAX_ENUMERATION: f64 = 1.0e8;
 
-fn check_enumeration(p: u64, bound: usize) -> Result<(), HgError> {
+fn check_enumeration(field: &Fp, bound: usize) -> Result<(), HgError> {
+    let p = field.p_f64();
     let mut total = 0f64;
     for d in 1..=bound {
-        total += (p as f64).powi(d as i32);
+        total += p.powi(d as i32);
     }
     if total > MAX_ENUMERATION {
         return Err(HgError::Unsupported(
@@ -114,7 +115,7 @@ impl IndexCalculusCurve for HyperellipticCurve {
         rng: &mut impl RngCore,
     ) -> Result<Vec<Place<Divisor>>, HgError> {
         let k = &self.field;
-        check_enumeration(k.p(), bound)?;
+        check_enumeration(k, bound)?;
         let mut out = Vec::new();
         for d in 1..=bound {
             for pi in Poly::all_monic_irreducibles(d, k) {
@@ -172,7 +173,7 @@ impl IndexCalculusCurve for SuperellipticCurve {
         rng: &mut impl RngCore,
     ) -> Result<Vec<Place<Ideal>>, HgError> {
         let k = &self.field;
-        check_enumeration(k.p(), bound)?;
+        check_enumeration(k, bound)?;
         let mut out = Vec::new();
         for d in 1..=bound {
             for pi in Poly::all_monic_irreducibles(d, k) {
@@ -489,8 +490,8 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
     // after about sqrt(p^g) steps; a cycle longer than CYCLE_WINDOW is not
     // seen by the window, so a walk is also restarted after a share of
     // that length (it used to loop for ever on small Jacobians).
-    let max_walk_len = ((curve.field().p() as f64).powf(curve.genus() as f64 / 2.0) / 16.0)
-        .clamp(256.0, 1.0e6) as u64;
+    let max_walk_len =
+        (curve.field().p_f64().powf(curve.genus() as f64 / 2.0) / 16.0).clamp(256.0, 1.0e6) as u64;
 
     'walks: loop {
         stats.walks += 1;
@@ -823,7 +824,7 @@ pub fn index_calculus_group_order<C: IndexCalculusCurve>(
             annihilates = false;
         }
     }
-    let within = hasse_weil_contains(curve.field().p(), curve.genus(), &order);
+    let within = hasse_weil_contains(curve.field().p_f64(), curve.genus(), &order);
     Ok(OrderReport {
         order,
         fb_size: fb.len(),
@@ -836,9 +837,9 @@ pub fn index_calculus_group_order<C: IndexCalculusCurve>(
 }
 
 /// `(√p − 1)^{2g} ≤ h ≤ (√p + 1)^{2g}` in floating point.
-pub fn hasse_weil_contains(p: u64, genus: u32, h: &BigUint) -> bool {
+pub fn hasse_weil_contains(p: f64, genus: u32, h: &BigUint) -> bool {
     let lh = h.bits() as f64; // coarse: log2 within 1 bit
-    let s = (p as f64).sqrt();
+    let s = p.sqrt();
     let lo = 2.0 * genus as f64 * (s - 1.0).max(1e-9).log2();
     let hi = 2.0 * genus as f64 * (s + 1.0).log2();
     lh + 1.0 >= lo && lh - 1.0 <= hi
@@ -1349,7 +1350,7 @@ mod tests {
         assert!(rep.within_hasse_weil, "{rep:?}");
         // Cross-check against the BigUint reference's brute-force order.
         let big_f = crate::prime_hyperelliptic::FpPoly::from_coeffs(
-            c.f.c.iter().map(|&x| BigUint::from(x)).collect(),
+            c.f.c.iter().map(|x| x.to_biguint()).collect(),
             BigUint::from(23u32),
         );
         let cb = crate::prime_hyperelliptic::HyperellipticCurveP::try_new(
