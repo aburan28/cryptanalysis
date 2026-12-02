@@ -293,3 +293,53 @@ Python -- too slow, so the F_p port wants a C/Cython kernel or a smarter
 (level-12 state, or genus-4 Mumford arithmetic).
 
 ---
+
+---
+
+## 10. UPDATE (third round): level-12 machinery and exact F_p arithmetic
+
+New files: `level12.py`, `fp_exact.py`; GENUS4.md §6 rewritten (a correction).
+
+### 10.1 Level-12 (genus 4): series and translation action — validated
+
+* `level12.theta12(tau, z)`: 20736 level-12 theta values via the m = r + 12j split
+  plus a factorised length-12 DFT (1.3 s over C, N = 2-3).  Checked against the
+  direct series (agreement to the truncation level).
+* `level12.translate12(Q12, a, b)`: theta coordinates of t = (a + tau b)/3 from the
+  level-12 null point via the monomial action
+  `theta_c(z+t) = exp(-(pi i/n) b^T tau b - 2 pi i b^T(z+c/n) - 2 pi i b.a/n) theta_{c+a}(z)`.
+  Validated over C vs the direct series: **4.5e-16** (a direction) and
+  **2.6e-12** (tau direction, truncation-limited).  So at level 12 the 3-torsion
+  coordinates are `zeta_3^{-(b.c)} Q12[c+4a]` up to a global scalar.
+
+### 10.2 Exact F_p arithmetic — timings (genus 4, level 4, p = 109)
+
+`fp_exact.py`: vectorised numpy int64 Gauss-Jordan (products < p^2; p up to ~1e5 safe).
+
+| operation | time |
+|---|---|
+| 256x256 solve over F_p | **0.029 s** |
+| one differential addition (512x256 system + solve) | **0.068 s** |
+| 80 differential additions (all 81 kernel points) | **5.5 s** |
+| change-of-level sum, level 4 (6561 terms x 256 outputs) | **0.04 s** |
+| **full (3,3,3,3)-step over F_p** | **~6 s** (vs 45 s over C) |
+| change-of-level sum, level 12 (6561 x 20736) | 1.33 s |
+
+### 10.3 Obstructions (why the F_p kernel data is still not closed)
+
+1. **CORRECTION to GENUS4.md §6 (earlier version):** the (3,3,3,3)-formula cannot be
+   run at level 12 -- C-R requires gcd(ell, n) = 1 and gcd(3,12) = 3.  So the walk
+   cannot "live at level 12"; the level-12 structure can only supply kernel data.
+2. The down-change level 12 -> level 4 is not a linear map: level-4 theta functions
+   are sections of L^4, level-12 ones of L^12 (a level-4 function times an L^8 section
+   is level-12), so the extraction needs a division by an L^8 section at the kernel
+   point -- not derived.
+3. Field of definition: the level-12 theta ratios of an elliptic curve at CM tau = i
+   have minpoly degree > 16 (PSLQ) -- they live in the conductor-12 ray class field
+   (~24 over Q).  A small-prime instance therefore needs F_{p^d}, d ~ 12 (~144x the
+   arithmetic), while the walk only ever needs the kernel's own (small) field.
+
+Consequence: over F_p the kernel data must come from the curve (genus-4 division
+polynomials / Mumford arithmetic), in the kernel's field -- the level-12 route is a
+theoretical device whose translation action is now validated but which is not the
+practical source of kernel data.

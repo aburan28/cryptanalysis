@@ -164,42 +164,50 @@ additions (~0.5 s each, 512x256 least squares); the 6561-term sum itself is ~0.2
 (vectorised over the 256 outputs).  The step is therefore cheap; the cost is in
 building the kernel points, exactly as C-R say.
 
-## 6. The level-4ℓ = 12 route: precise assessment (item 3 of the task)
+## 6. The level-4ℓ = 12 route: implemented, and CORRECTED assessment
 
-**Conclusion: no down-change routine is needed if the walk itself runs at level 12.
-If one insists on a level-4 state, the down-change is a "trace over the 3-torsion"
-and its exact indices still have to be derived.**
+**CORRECTION to the earlier version of this section.**  The claim that "the walk can
+simply run at level 12" is wrong: C-R Prop. 4.1/eq. (6) requires gcd(ℓ, n) = 1
+(the matrix F must be invertible modulo n), and gcd(3, 12) = 3.  So the (3,3,3,3)-step
+**cannot** be run at level 12.  The level-12 structure can only be a *source of kernel
+data* for the level-4 step.
 
-Details.
+What was implemented and validated (new files `level12.py`, `fp_exact.py`):
 
-1. C-R's Prop. 4.1 / eq. (5) is an identity *at any level n*.  Running it at n = 12
-   with ℓ = 3 requires the level-12 theta coordinates of the 3-torsion points.
-2. At level 12 those coordinates are **not free data**: they are determined by the
-   level-12 null point alone, through the action of A[12] on the 12^4 theta
-   functions.  Concretely, translation by t = a/12 + τb/12 acts on the level-12
-   theta basis by a matrix that is *monomial* (a diagonal phase) in the τ-direction
-   and the **discrete Fourier transform of length 12** in the a-direction; the DFT
-   factorises into four 1-dimensional transforms along the coordinates.  Cost:
-   O(g · n · n^g) = 4·12·20736 ≈ 10^6 operations — negligible.  (This is the same
-   phenomenon I measured at level 2, where the τ-direction is dense and the
-   a-direction is a permutation; the project's level-4 monomial generators are the
-   Sp-generators, not the translations.)
-3. Hence the level-12 design is: state = level-12 null point (20736 values);
-   (i) 3-torsion level-12 coordinates by the Fourier/monomial action; (ii) the
-   (3,3,3,3)-formula at level 12; (iii) the codomain's level-12 null point; repeat.
-   **No down-change is required.**  Price: 20736/256 = 81× more field operations per
-   step (≈ 5.4·10^8 multiplications for the sum instead of 6.7·10^6), and the
-   certificate is the level-12 Riemann relations on 20736 values (sampled).
-4. If instead one wants the cheap level-4 state plus the 3-torsion data, a
-   down-change is needed.  Its shape: the level-4 theta functions are the *trace*
-   of the level-12 ones over the 3^4-cover, i.e.
-   θ^{(4)}_b(z) = Σ_{j ∈ (Z/3)^4} c_j θ^{(12)}_{...}(z + τ j/12) up to normalisation,
-   and evaluating at the 3-torsion points carries a character twist.  This is a
-   linear map, but the exact indices/constants were not derived here; the three
-   levels form the tower level 12 → level 4 → level 2 and each step of the tower is
-   an isogeny formula of the same shape (C-R §3), so the derivation is mechanical
-   but not free.
-5. Recommendation for the project: for a toy/PoC run the walk at level 12 (81×
-   arithmetic, no Mumford machinery, no field growth); for production keep the
-   level-4 state with a level-12 side-channel, or use the genus-4 Mumford route
-   (which has no Appendix-A analogue and is research-level).
+1. **Level-12 theta series for g = 4** (20736 values) with the m = r + 12j split and a
+   factorised (per-coordinate) length-12 DFT: 1.3 s over C, N = 2-3 suffices.
+2. **The level-12 translation action**, derived and validated:
+   for t = (α + τβ)/n (α, β ∈ Z^g),
+   `θ_c(z+t) = exp(-(πi/n)β^Tτβ - 2πiβ^T(z+c/n) - 2πi(β·α)/n)·θ_{c+α}(z)`,
+   i.e. diagonal (monomial) in the τ direction and an index shift in the α direction.
+   Validated over C against the direct series: **4.5e-16** (α direction) and
+   **2.6e-12** (τ direction, series-truncation limited).  Hence the level-12 theta
+   coordinates of the 3-torsion points are
+   `θ^{(12)}_c(t) = ζ_3^{-(b·c)}·Q12[c + 4a]·(global scalar)` for t = (a+τb)/3:
+   a monomial map from the level-12 null point, cheap and field-independent.
+3. **Exact F_p arithmetic** (`fp_exact.py`): vectorised numpy int64 Gauss-Jordan.
+   Timings over F_109, genus 4, level 4: 256x256 solve **0.029 s**, one differential
+   addition **0.068 s**, **80 differential additions 5.5 s**, change-of-level sum
+   (6561 terms x 256 outputs) **0.04 s** -> **full (3,3,3,3)-step over F_p ~ 6 s**
+   (vs 45 s over C).  The level-12-shaped sum (6561 x 20736) takes **1.33 s**.
+
+Why this does *not* close the F_p kernel-data problem (three concrete obstructions):
+
+* **(a) Bundle mismatch.**  Level-4 theta functions are sections of L^4, level-12 ones
+  of L^12; a level-4 function times a fixed L^8-section lies in the level-12 space, so
+  extracting θ^{(4)} from level-12 data needs a division by an L^8 section at the
+  kernel point.  The "trace over the 3-torsion" picture is therefore not a linear
+  down-change; the exact formula was not derived.
+* **(b) Field of definition.**  Measured: the level-12 theta ratios of an elliptic
+  curve at the CM point τ = i have minimal-polynomial degree > 16 by PSLQ (they live
+  in the ray class field of conductor 12, degree ~24 over Q).  A "small prime" F_p
+  instance of a level-12 structure therefore needs F_{p^d} with d ~ 12 (or a splitting
+  prime), i.e. ~d^2 = 144x the arithmetic of the prime-field case.
+* **(c) The walk only needs a small field.**  The walk requires the kernel to be
+  rational over F_p; the kernel's level-4 theta coordinates then live in the (small)
+  field of the level-4 structure composed with the kernel field.  A level-12 structure
+  forces the *whole* 12-torsion in, which is exactly what the walk avoids.
+
+Consequence for the project: the level-12 route is a valid theoretical device and its
+translation action is now validated, but over F_p the kernel data should come from the
+curve (genus-4 division polynomials / Mumford arithmetic) in the kernel's own field.

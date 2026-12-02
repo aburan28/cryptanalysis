@@ -207,3 +207,28 @@ factorised, O(g n n^g) ~ 1e6 ops).  Price: 81x arithmetic per step (~5.4e8 mults
 level-12 side-channel needs the trace-over-3-torsion down-change (indices not yet derived).
 REMAINING for an F_p genus-4 step: the exact 256x256 eliminations (~1.3e9 field ops in pure Python -> wants a C/numba
 kernel), and the kernel-data decision.  Next round: F_p implementation.
+
+## 12. Genus-4 odd-ell step over F_p — works in ~6 s/step; kernel data must come from the curve
+
+F_p ARITHMETIC (p = 109, genus 4, level 4, exact):
+  256x256 solve over F_p (vectorised int64 Gauss-Jordan) 0.029 s;
+  one differential addition (512x256 system + solve) 0.068-0.074 s;
+  80 differential additions (all 81 kernel points) 6.0 s;
+  level-4 change-of-level sum (6561 terms x 256 outputs) 0.04 s;
+  FULL (3,3,3,3)-step over F_p ~= 6 s (vs 45 s over C); level-12-shaped sum 1.33 s.
+LEVEL-12 ROUTE: theta12 (20736 values, m = r + 12j split + factorised length-12 DFT) 1.3 s over C, checked vs the
+direct series; translate12 derived and validated: theta_c(z+t) = exp(-(pi i/n) beta^T tau beta - 2 pi i beta^T(z+c/n)
+- 2 pi i (beta.alpha)/n) theta_{c+alpha}(z) for t = (alpha + tau beta)/n, 4.5e-16 (alpha direction), 2.6e-12 (tau
+direction).  Hence the level-12 3-torsion coordinates are zeta_3^{-(b.c)} Q12[c+4a] (monomial, field-independent up
+to a global scalar).
+THREE OBSTRUCTIONS (two corrections to the earlier plan):
+  (i) CORRECTION: the (3,3,3,3) formula CANNOT run at level 12 - C-R requires gcd(l,n) = 1 and gcd(3,12) = 3; the
+      walk cannot live at level 12; level 12 can only be a SOURCE of kernel data.
+  (ii) the down-change 12 -> 4 is NOT linear (level-4 theta's are sections of L^4, level-12 of L^12; the extraction
+      needs division by an L^8 section at the kernel point - not derived).
+  (iii) FIELD OF DEFINITION: the level-12 theta ratios live in the conductor-12 ray class field (~degree 24 over Q;
+      measured at the CM point tau = i, PSLQ degree > 16), so a small-prime instance needs F_{p^d} with d ~ 12
+      (~144x arithmetic), whereas the walk only needs the kernel's own (small) field.
+CONSEQUENCE: over F_p the kernel data should come from the CURVE (genus-4 division polynomials / Mumford arithmetic)
+in the kernel's field.  The F_p step arithmetic is fast enough (~6 s/step) that once kernel data is available the
+walk is practical - the level-4l route does not deliver it in a small field.
