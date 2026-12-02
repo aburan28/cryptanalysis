@@ -387,27 +387,36 @@ over `F_{2^127}` and a characteristic-2 curve without `h` refused.
 - Exact point counting is capped at an estimated `3·10^8` field multiplications
   (`Σ_{d ≤ g} p^d d² (deg f + d log₂ p)`), about a second on four cores.
 
-## Not yet covered: general smooth plane quartics
+## General smooth plane quartics
 
-Picard curves and `y⁴ = f₃` are the plane quartics with a one-point Kummer
-model, which the ideal engine ([`kummer.rs`](../../src/highgenus/kummer.rs))
-handles. A general smooth quartic `F(x, y) = 0` needs divisor-class
-arithmetic the lab does not have yet:
+**With a rational hyperflex** (`--model c34`, [`c34.rs`](../../src/highgenus/c34.rs)):
+the tangent at the hyperflex sent to infinity gives the one-point model
+`y³ + a₁(x)y² + a₂(x)y + a₃(x) = 0`, `deg a₁ ≤ 1`, `deg a₂ ≤ 2`,
+`deg a₃ = 4` (pole orders `3, 4` for `x, y`). The engine is the ideal engine
+with the Kummer structure removed: `O = F_q[x][y]/(F)` with basis `1, y, y²`
+(the affine curve is checked smooth: no common zero of `F`, `F_x`, `F_y`,
+through resultants in `y` and a gcd over each common factor), products by
+the structure constants of `y³ = −a₁y² − a₂y − a₃`, inverses from the trace
+form and the different `(F_y)`, the same weighted reduction and canonical
+form. Places are the simple roots of `F(x̄, Y)` over each `π`; places above
+`π | disc_y F` are kept out of factor bases. Lines `y − L(x)` through two
+factor-base places have norm `F(x, L(x))` of degree 4 and leave a residual
+of degree `2 = g − 1` (Diem): measured split rates 0.43–0.53 over `F_101`,
+`F_307`, `F_1009` and `F_{3^5}` against about 1/6 for walk divisors.
+Sources: `random`, `custom` (`--c34 a1:a2:a3`, each comma-separated,
+constant term first) and `subfield`; orders by point counting up to
+`q ≈ 40` (calibrated cost), otherwise from the relation lattice (raise
+`--lattice-fb-cap` beyond 600 places, e.g. over `F_1009`). Any
+characteristic, 2 and 3 included.
 
-1. **With a rational hyperflex** the tangent there can be sent to infinity,
-   giving the one-point C₃,₄ model `y³ + a₁(x)y² + a₂(x)y + a₃(x) = 0`
-   (`deg a_i ≤ i+1`, `deg a₃ = 4`). Its smooth affine part is monogenic,
-   `O = F_p[x, y]/(F)`, with different `(F_y)`, so the ideal engine
-   generalizes: a full multiplication table for `{1, y, y²}` (pole orders
-   0, 4, 8), the trace dual against `F_y` instead of the diagonal Kummer
-   different, the same weighted-Popov reduction. The line relations and the
-   pipeline apply unchanged (`LineModel` would give the norm of `y − L(x)`
-   as the resultant with `F`).
-2. **Without one**, the divisor at infinity is not a single rational point:
-   `Cl(O)` is then a quotient of `Pic⁰` (or `Pic⁰` has index 4 in it when
-   infinity is one place of degree 4), so reduction must be redone, or
-   genus-3 addition formulas (Flon–Oyono–Ritzenthaler) implemented.
-
-Diem's `Õ(q)` double-large-prime bound for non-hyperelliptic genus 3 holds
-for all smooth plane quartics; on the covered families it is the line
-relations plus `--large-primes 2` above.
+**Without a rational hyperflex: not covered (blocker recorded).** A general
+smooth plane quartic has no hyperflex at all; with only a rational flex or a
+rational point, every projection leaves two or three places above
+`x = ∞`, so `Pic⁰(C)` is no longer the ideal class group of the affine
+coordinate ring and the reduction used here (minimal element of one ideal,
+one place at infinity) does not give the class group. What it needs is
+divisor arithmetic with several places at infinity: Hess's Riemann–Roch
+reduction on the plane model (any rational base point), or the
+infrastructure corrections used for real models. Next step if wanted:
+Hess's algorithm on the plane quartic with a rational point as the base,
+reusing this module's maximal-order and place code for the finite part.

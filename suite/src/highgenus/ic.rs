@@ -86,7 +86,7 @@ pub trait IndexCalculusCurve: JacobianGroup {
 /// Guard on the enumeration cost `Σ_d p^d` of the factor base.
 const MAX_ENUMERATION: f64 = 1.0e8;
 
-fn check_enumeration(field: &Fp, bound: usize) -> Result<(), HgError> {
+pub(crate) fn check_enumeration(field: &Fp, bound: usize) -> Result<(), HgError> {
     let p = field.q_f64();
     let mut total = 0f64;
     for d in 1..=bound {

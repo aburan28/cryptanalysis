@@ -36,6 +36,7 @@
 //! no speed-up. Everything here is `[pcc:unverified]` until a claim record
 //! says otherwise.
 
+pub mod c34;
 pub mod cantor;
 pub mod cm_jacobi;
 pub mod ext;

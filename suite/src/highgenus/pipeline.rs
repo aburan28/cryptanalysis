@@ -43,6 +43,7 @@ use rand::rngs::StdRng;
 use rand::{RngCore, SeedableRng};
 use serde_json::{json, Value};
 
+use super::c34::C34Curve;
 use super::cantor::{Divisor, HyperellipticCurve};
 use super::fp::{is_prime_u64, is_probable_prime, Fe, Fp};
 use super::ic::{
@@ -73,13 +74,17 @@ pub enum Model {
     Superelliptic,
     Trigonal,
     ThreePoint,
+    /// `y³ + a₁(x)y² + a₂(x)y + a₃(x) = 0`: a smooth plane quartic with a
+    /// rational hyperflex ([`super::c34`]).
+    C34,
 }
 
 impl Model {
-    pub const ALL: [Model; 6] = [
+    pub const ALL: [Model; 7] = [
         Model::Hyperelliptic,
         Model::Picard,
         Model::QuarticY4,
+        Model::C34,
         Model::Superelliptic,
         Model::Trigonal,
         Model::ThreePoint,
@@ -93,6 +98,7 @@ impl Model {
             Model::Superelliptic => "superelliptic",
             Model::Trigonal => "trigonal",
             Model::ThreePoint => "three-point",
+            Model::C34 => "c34",
         }
     }
 
@@ -104,6 +110,7 @@ impl Model {
             "superelliptic" | "super" => Ok(Model::Superelliptic),
             "trigonal" => Ok(Model::Trigonal),
             "three-point" | "threepoint" => Ok(Model::ThreePoint),
+            "c34" | "hyperflex" | "general-quartic" | "quartic" => Ok(Model::C34),
             other => Err(format!(
                 "usage: unknown model {other:?}; one of {}",
                 Model::ALL.map(Model::name).join(", ")
@@ -119,18 +126,23 @@ impl Model {
             Model::Superelliptic => "y^m = f(x), deg f = n, gcd(m, n) = 1, g = (m-1)(n-1)/2",
             Model::Trigonal => "y^3 = f1(x) f2(x)^2, any genus (non-hyperelliptic for g >= 5)",
             Model::ThreePoint => "y^(2g+1) = x (1-x)^b (Jacobi-sum family)",
+            Model::C34 => {
+                "y^3 + a1(x) y^2 + a2(x) y + a3(x) = 0, deg a1 <= 1, deg a2 <= 2, deg a3 = 4: \
+                 smooth plane quartic with a rational hyperflex, genus 3"
+            }
         }
     }
 
     /// Whether the model is a smooth plane quartic.
     pub fn plane_quartic(self) -> bool {
-        matches!(self, Model::Picard | Model::QuarticY4)
+        matches!(self, Model::Picard | Model::QuarticY4 | Model::C34)
     }
 
     pub fn sources(self) -> &'static [Source] {
         match self {
             Model::Trigonal => &[Source::Random],
             Model::ThreePoint => &[Source::Jacobi],
+            Model::C34 => &[Source::Random, Source::Custom, Source::Subfield],
             Model::Superelliptic => &[Source::Jacobi, Source::Random, Source::Custom],
             _ => &[
                 Source::Jacobi,
@@ -247,6 +259,8 @@ pub struct CurveSpec {
     /// Plant `D₁` of its full order (composite in general, solved by
     /// Pohlig–Hellman) instead of a prime subgroup.
     pub full_subgroup: bool,
+    /// `a₁, a₂, a₃` of a `c34` quartic (custom source).
+    pub c34: Option<[Vec<Fe>; 3]>,
     pub seed: u64,
 }
 
@@ -269,6 +283,7 @@ impl CurveSpec {
             ext_degree: 1,
             h: None,
             full_subgroup: false,
+            c34: None,
             seed: 1,
         }
     }
@@ -318,6 +333,7 @@ pub struct FrobeniusInfo {
 pub enum AnyPrepared {
     Hec(Prepared<HyperellipticCurve>),
     Super(Prepared<SuperellipticCurve>),
+    Quartic(Prepared<C34Curve>),
 }
 
 /// JSON for group elements.
@@ -396,6 +412,15 @@ fn resolve_shape(spec: &CurveSpec) -> Result<(u32, u32, u32), String> {
             };
             Ok((2, 2 * check(g)? + 1, g))
         }
+        Model::C34 => {
+            if spec.genus.is_some_and(|g| g != 3) {
+                return Err("usage: c34 curves are plane quartics of genus 3".into());
+            }
+            if spec.f.is_some() {
+                return Err("usage: c34 curves take --c34 a1:a2:a3, not --f".into());
+            }
+            Ok((3, 4, 3))
+        }
         Model::Picard | Model::QuarticY4 => {
             let (m, n) = if spec.model == Model::Picard {
                 (3, 4)
@@ -465,7 +490,7 @@ pub fn default_source(model: Model, genus: u32, has_f: bool) -> Source {
         return Source::Custom;
     }
     match model {
-        Model::Trigonal => Source::Random,
+        Model::Trigonal | Model::C34 => Source::Random,
         Model::ThreePoint => Source::Jacobi,
         _ if genus <= 8 => Source::Jacobi,
         _ => Source::Random,
@@ -513,6 +538,10 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             replant_full(&mut p, &mut rng)?;
             AnyPrepared::Super(p)
         }
+        AnyPrepared::Quartic(mut p) => {
+            replant_full(&mut p, &mut rng)?;
+            AnyPrepared::Quartic(p)
+        }
     })
 }
 
@@ -557,9 +586,9 @@ fn replant_full<C: IndexCalculusCurveExt>(
 
 fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
     let (m, n, genus) = resolve_shape(spec)?;
-    let source = spec
-        .source
-        .unwrap_or_else(|| default_source(spec.model, genus, spec.f.is_some()));
+    let source = spec.source.unwrap_or_else(|| {
+        default_source(spec.model, genus, spec.f.is_some() || spec.c34.is_some())
+    });
     if !spec.model.sources().contains(&source) {
         return Err(format!(
             "usage: model {} supports source(s) {}",
@@ -572,11 +601,23 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                 .join(", ")
         ));
     }
-    if source == Source::Custom && spec.f.is_none() {
-        return Err("usage: --source custom needs --f".into());
-    }
-    if source != Source::Custom && spec.f.is_some() {
-        return Err("usage: --f implies --source custom".into());
+    if spec.model == Model::C34 {
+        if source == Source::Custom && spec.c34.is_none() {
+            return Err("usage: --source custom for c34 needs --c34 a1:a2:a3".into());
+        }
+        if source != Source::Custom && spec.c34.is_some() {
+            return Err("usage: --c34 implies --source custom".into());
+        }
+    } else {
+        if spec.c34.is_some() {
+            return Err("usage: --c34 is for --model c34".into());
+        }
+        if source == Source::Custom && spec.f.is_none() {
+            return Err("usage: --source custom needs --f".into());
+        }
+        if source != Source::Custom && spec.f.is_some() {
+            return Err("usage: --f implies --source custom".into());
+        }
     }
     let err = |e: HgError| e.to_string();
     let seed = spec.seed;
@@ -659,7 +700,8 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             let field = Fp::new_ext(&p, spec.ext_degree).map_err(|e| format!("usage: {e}"))?;
             // Characteristic 2 is allowed for y² + h y = f; the Kummer models
             // need p ∤ m.
-            let hyp2 = spec.model == Model::Hyperelliptic && field.char_two();
+            let hyp2 = (spec.model == Model::Hyperelliptic && field.char_two())
+                || spec.model == Model::C34;
             if !hyp2 && field.reduce_u64(m as u64).is_zero() {
                 return Err(format!(
                     "usage: the characteristic {p} must not divide m = {m}"
@@ -690,6 +732,19 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             let mut last_err = String::new();
             for _ in 0..draws {
                 let attempt: Result<AnyPrepared, String> = match spec.model {
+                    Model::C34 => {
+                        let curve = match &spec.c34 {
+                            Some(a) => {
+                                let poly = |c: &Vec<Fe>| Poly::from_fe(c.clone(), &field);
+                                C34Curve::new(field, poly(&a[0]), poly(&a[1]), poly(&a[2]))
+                                    .map_err(err)?
+                            }
+                            None => C34Curve::random(field, &mut rng).map_err(err)?,
+                        };
+                        let description = super::c34::describe(&curve);
+                        finish_custom(curve, spec, source, 3, 3, p, description, &mut rng)
+                            .map(AnyPrepared::Quartic)
+                    }
                     Model::Hyperelliptic => {
                         let curve = match &poly {
                             Some(f) => {
@@ -1156,17 +1211,18 @@ fn prepare_subfield(
     let base = Fp::new(pv).map_err(|e| format!("usage: {e}"))?;
     let big = Fp::new_ext(&p, n).map_err(|e| format!("usage: {e}"))?;
     let hyp = spec.model == Model::Hyperelliptic;
-    if !(hyp && base.char_two()) && base.reduce_u64(m as u64).is_zero() {
+    if !(hyp && base.char_two()) && spec.model != Model::C34 && base.reduce_u64(m as u64).is_zero()
+    {
         return Err(format!(
             "usage: the characteristic {pv} must not divide m = {m}"
         ));
     }
     if !matches!(
         spec.model,
-        Model::Hyperelliptic | Model::Picard | Model::QuarticY4
+        Model::Hyperelliptic | Model::Picard | Model::QuarticY4 | Model::C34
     ) {
         return Err(
-            "usage: the subfield source covers hyperelliptic, picard and quartic-y4".into(),
+            "usage: the subfield source covers hyperelliptic, picard, quartic-y4 and c34".into(),
         );
     }
     let small = supersingular::trial_primes();
@@ -1175,7 +1231,13 @@ fn prepare_subfield(
     let mut last = String::new();
     for _draw in 0..64 {
         // The curve over F_p.
-        let (rhs, h0, m_eff): (Poly, Option<Poly>, u32) = if hyp {
+        let mut c34_base: Option<C34Curve> = None;
+        let (rhs, h0, m_eff): (Poly, Option<Poly>, u32) = if spec.model == Model::C34 {
+            let c = C34Curve::random(base, rng).map_err(|e| e.to_string())?;
+            let rhs = c.a[2].clone();
+            c34_base = Some(c);
+            (rhs, None, 3)
+        } else if hyp {
             let c = HyperellipticCurve::random(base, genus, rng).map_err(|e| e.to_string())?;
             (c.f.clone(), (!c.h.is_zero()).then_some(c.h.clone()), 2)
         } else {
@@ -1188,7 +1250,11 @@ fn prepare_subfield(
                 .map_err(|e| e.to_string())?;
             (c.big_f.clone(), None, mm)
         };
-        let z = match l_polynomial_h(&base, m_eff, &rhs, h0.as_ref(), genus, COUNTING_CAP) {
+        let counted = match &c34_base {
+            Some(c) => c.l_polynomial(COUNTING_CAP),
+            None => l_polynomial_h(&base, m_eff, &rhs, h0.as_ref(), genus, COUNTING_CAP),
+        };
+        let z = match counted {
             Ok(z) => z,
             Err(e) => {
                 last = e.to_string();
@@ -1243,6 +1309,28 @@ fn prepare_subfield(
             "defined over F_{pv}, L(T) over F_{pv} = [{}]",
             lpoly.join(", ")
         );
+        if let Some(c0) = &c34_base {
+            let curve = C34Curve::new(big, embed(&c0.a[0]), embed(&c0.a[1]), embed(&c0.a[2]))
+                .map_err(|e| e.to_string())?;
+            let description = format!("{} [{note}]", super::c34::describe(&curve));
+            let planted = plant_known(&curve, 3, &known, rng)?;
+            let frob = frobenius_eigenvalue(&curve, &planted, &z.l_poly, n);
+            return Ok(AnyPrepared::Quartic(Prepared {
+                p: big.p(),
+                genus: 3,
+                m: 3,
+                description,
+                order: Some(known.order.clone()),
+                order_source: Some(order_source),
+                planted: Some(planted),
+                curve,
+                model: spec.model,
+                source: Source::Subfield,
+                seed: spec.seed,
+                n_bits: spec.n_bits,
+                frobenius: frob,
+            }));
+        }
         return if hyp {
             let curve = HyperellipticCurve::with_h(
                 big,
@@ -1347,6 +1435,7 @@ fn planted_bits(prep: &AnyPrepared) -> Option<u64> {
     match prep {
         AnyPrepared::Hec(p) => p.planted.as_ref().map(|x| x.n.bits()),
         AnyPrepared::Super(p) => p.planted.as_ref().map(|x| x.n.bits()),
+        AnyPrepared::Quartic(p) => p.planted.as_ref().map(|x| x.n.bits()),
     }
 }
 
@@ -1383,21 +1472,8 @@ fn finish_custom<C: IndexCalculusCurveExt>(
     if let Some(h) = &spec.order {
         prep.order = Some(h.clone());
         prep.order_source = Some("given (a multiple of the class order, checked by h·R = 0)");
-    } else if prep
-        .curve
-        .field()
-        .q_u64()
-        .is_some_and(|q| counting_work(q, genus, prep.curve.rhs_degree()) <= COUNTING_CAP)
-    {
-        let z = l_polynomial_h(
-            prep.curve.field(),
-            m,
-            prep.curve.rhs(),
-            prep.curve.h_poly(),
-            genus,
-            COUNTING_CAP,
-        )
-        .map_err(|e| e.to_string())?;
+    } else if let Some(z) = prep.curve.count_l_polynomial(genus, m, COUNTING_CAP) {
+        let z = z.map_err(|e| e.to_string())?;
         prep.order = Some(z.jacobian_order);
         prep.order_source =
             Some("L-polynomial by point counting over F_{q^d}, d <= g (exact #Jac)");
@@ -1463,6 +1539,27 @@ pub trait IndexCalculusCurveExt: LineModel {
     /// The `p`-power Frobenius applied to every coefficient of a class (an
     /// automorphism of the Jacobian when the curve is defined over `F_p`).
     fn frobenius(&self, e: &Self::Elem) -> Self::Elem;
+    /// The exact L-polynomial by point counting when it fits under `cap`
+    /// (`None` when the field or the work is too large).
+    fn count_l_polynomial(
+        &self,
+        genus: u32,
+        m: u32,
+        cap: u128,
+    ) -> Option<Result<super::zeta::ZetaReport, HgError>> {
+        let q = self.field().q_u64()?;
+        if counting_work(q, genus, self.rhs_degree()) > cap {
+            return None;
+        }
+        Some(l_polynomial_h(
+            self.field(),
+            m,
+            self.rhs(),
+            self.h_poly(),
+            genus,
+            cap,
+        ))
+    }
     /// The class `[P − deg P·∞]` of the place with key `(π, r)`.
     fn place_element(&self, key: &PlaceKey) -> Self::Elem;
     /// A class given as Mumford coefficients `(u, v)` (hyperelliptic only).
@@ -1496,6 +1593,59 @@ impl IndexCalculusCurveExt for HyperellipticCurve {
         };
         self.validate(&d).map_err(|e| format!("usage: {e}"))?;
         Ok(d)
+    }
+}
+
+impl IndexCalculusCurveExt for C34Curve {
+    fn random_class(&self, _genus: u32, rng: &mut StdRng) -> Ideal {
+        self.random_element(2, rng)
+    }
+
+    fn frobenius(&self, e: &Ideal) -> Ideal {
+        let k = &self.field;
+        Ideal {
+            rows: e
+                .rows
+                .iter()
+                .map(|row| {
+                    row.iter()
+                        .map(|p| Poly::from_fe(p.c.iter().map(|&c| k.frobenius(c)).collect(), k))
+                        .collect()
+                })
+                .collect(),
+        }
+    }
+
+    fn count_l_polynomial(
+        &self,
+        _genus: u32,
+        _m: u32,
+        cap: u128,
+    ) -> Option<Result<super::zeta::ZetaReport, HgError>> {
+        self.field.q_u64()?;
+        if self.counting_work() > cap {
+            return None;
+        }
+        Some(self.l_polynomial(cap))
+    }
+
+    fn place_element(&self, key: &PlaceKey) -> Ideal {
+        self.canonical(&self.prime_from_root(&key.pi, &key.r))
+    }
+
+    fn parse_elem(&self, _u: &[Fe], _v: &[Fe]) -> Result<Ideal, String> {
+        Err("usage: --d1/--d2 take Mumford pairs and are for hyperelliptic curves only".into())
+    }
+}
+
+impl ElemJson for C34Curve {
+    fn elem_json(&self, e: &Ideal) -> Value {
+        let rows: Vec<Vec<Vec<Fe>>> = e
+            .rows
+            .iter()
+            .map(|r| r.iter().map(|p| p.c.clone()).collect())
+            .collect();
+        json!({"ideal_hnf": rows})
     }
 }
 
@@ -3209,6 +3359,7 @@ pub fn run_any(prep: AnyPrepared, params: &RunParams) -> Result<Value, String> {
     match prep {
         AnyPrepared::Hec(p) => run(p, params),
         AnyPrepared::Super(p) => run(p, params),
+        AnyPrepared::Quartic(p) => run(p, params),
     }
 }
 
@@ -3229,6 +3380,7 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
         let random = match &prep {
             AnyPrepared::Hec(p) => p.source == Source::Random,
             AnyPrepared::Super(p) => p.source == Source::Random,
+            AnyPrepared::Quartic(p) => p.source == Source::Random,
         };
         let mut pr = params.clone();
         if random {
@@ -3348,6 +3500,7 @@ pub fn inspect_any(prep: &AnyPrepared, params: &RunParams) -> Value {
     match prep {
         AnyPrepared::Hec(p) => inspect(p, params),
         AnyPrepared::Super(p) => inspect(p, params),
+        AnyPrepared::Quartic(p) => inspect(p, params),
     }
 }
 
@@ -3377,6 +3530,7 @@ pub fn instance_any(prep: &AnyPrepared) -> Value {
     match prep {
         AnyPrepared::Hec(p) => instance_json(p),
         AnyPrepared::Super(p) => instance_json(p),
+        AnyPrepared::Quartic(p) => instance_json(p),
     }
 }
 

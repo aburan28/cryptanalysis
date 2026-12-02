@@ -306,6 +306,19 @@ impl ExtPoly {
         acc
     }
 
+    /// The number of distinct roots in `F_q`: `deg gcd(f, t^q − t)` (no
+    /// splitting).
+    pub fn distinct_root_count(&self, k: &Fq) -> usize {
+        if self.deg() < 1 {
+            return 0;
+        }
+        let m = self.monic(k);
+        let t = Self::t_pow(1);
+        let tq = t.powmod(&k.q, &m, k);
+        let g = m.gcd(&tq.sub(&t, k), k);
+        g.deg().max(0) as usize
+    }
+
     /// All distinct roots in `F_q` of this polynomial (any degree ≥ 1).
     pub fn roots(&self, k: &Fq, rng: &mut impl RngCore) -> Vec<Poly> {
         if self.deg() < 1 {
