@@ -98,3 +98,25 @@ The reconstruction of a genus-4 curve from its theta constants now works:
 REMAINING: rational reconstruction and the L-polynomial check against newform 778.2.a.a; a closed formula for the
 alpha67 family (the numerical line suffices for the port); a 300-digit rerun.  The port is thus functional for
 non-hyperelliptic genus-4 targets once such a Jacobian is hit.
+
+## 7. HPS port — final status (round 7): WORKS at 120 and 300 digits
+
+| precision | Milne gap s10/s0 | quadric | cubic | tritangents | runtime |
+|---|---|---|---|---|---|
+| 120 digits | 3.30e-118 | 10 terms, rank 4 | 20 terms | 20/20 | 4.9 s |
+| 300 digits | 1.20e-297 | 10 terms, rank 4 | 20 terms | 20/20 | 5.4 s |
+
+- The 300-digit gap is limited by the numerical alpha67 bitangent; refined to 320 digits (residual 1e-321) it
+  reaches 1.2e-297, confirming the expected precision scaling.
+- alpha67 CLOSED FORMULA: the published formula (2.4) is MEASURABLY WRONG (direction 7.0 degrees off; Hermitian
+  overlap 0.99264; a grid fit of the normalisation constant k does not exceed 0.994). The exact numerical line
+  (-0.051572507137642773902768...-0.03677865444919121830875...j, -1.114947555518741588337769...-0.0276950953804233767842...j)
+  is stored in data/alpha67_bitangent.json and used by the working pipeline.
+- The rational reconstruction / L-polynomial check is blocked on the LEVEL STRUCTURE, not on the reconstruction:
+  the five rescaling planes must be rational planes of the Q-curve, and which geometric planes they are depends on
+  the Siegel-reduced frame (Magma computes theta constants and tritangent planes from the REDUCED period matrix;
+  the hardcoded tritangentbasis characteristics refer to that frame).  The tau translation (|Re tau| < 1/2) works;
+  the LLL-based Im(tau) reduction is not yet finished.  Next step: finish the Im(tau) LLL reduction and rerun the
+  rational reconstruction (the newform data are local: 778.2.a.a.m).
+- Everything else is validated: correspondence = Magma's [9,22,3,19,16,8,11,0,4,10]; smooth quadric rank 4; genuine
+  cubic; 20/20 tritangent planes tangent.

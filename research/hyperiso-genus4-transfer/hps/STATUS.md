@@ -146,20 +146,58 @@ that this bug prevented).  Fixed to `for i, row in enumerate(fsq_mat)`.
 Also, `left_kernel` now row-normalises before the RREF (badly scaled matrices
 gave a wrong numerical rank), and the relative tolerance is 1e-40.
 
-### D. End-to-end reconstruction: **WORKS**
-`port/run_full_reconstruction.py` (sage --python) reproduces:
+### D. End-to-end reconstruction: **WORKS** (120 and 300 digits)
 
-    Milne singular values (normalised):
-      1.00e+00 2.36e-01 1.90e-01 1.21e-01 1.02e-01 6.15e-02 3.05e-02
-      2.62e-02 2.44e-02 3.30e-118
-    quadric: 10 terms, rank 4, det (-4.80782e+13 + 3.4282e+13j)
-    cubic: 20 terms
-    tritangent planes that are tangent to the curve: 20 / 20
+`port/run_full_reconstruction.py [--dps N]` reproduces:
 
-i.e. rank(N) = 9 with a **3.3e-118** gap, a smooth quadric, a cubic, and all
-twenty input tritangent planes are *genuinely* tritangent to the reconstructed
-curve (the restriction of the cubic to the conic Q cap H is a perfect square of
-a binary cubic to 1e-15).
+| precision | Milne gap s10/s0 | quadric | cubic | tritangents | runtime |
+|---|---|---|---|---|---|
+| 120 digits | **3.30e-118** | 10 terms, rank 4 | 20 terms | **20/20 tangent** | 4.9 s |
+| 300 digits | **1.20e-297** | 10 terms, rank 4 | 20 terms | **20/20 tangent** | 5.4 s |
+
+The gap scales with the working precision; at 300 digits it was limited to
+1e-138 by the numerical alpha_67 bitangent until that was refined to 320 digits
+(residual 1e-321 in `data/alpha67_bitangent.json`), after which the gap reached
+1.2e-297.
+
+Note: the reconstruction uses the **raw Farkas theta constants** (identity
+sigma, principal square-root branches) — no sign correction and no relabelling
+is needed.
+
+### E. alpha_67 family: the published formula is measurably wrong
+The paper's formula (2.4) for the alpha_67 family gives, in the chart (a,b,1),
+the direction (-0.0603 - 0.0080j, 0.2205 + 0.6887j, -0.3433 - 0.5963j), while
+the exact (numerically computed, 320-digit) bitangent is
+**(-0.051572507137642773902768... - 0.03677865444919121830875...j,
+-1.114947555518741588337769... - 0.0276950953804233767842...j)**.
+Normalised Hermitian inner product: **0.99264** (7.0 degrees off) for i=0,
+0.99346 for i=1, 0.99526 for i=2; a fit of the normalisation constant k over
+a 25x25 grid in C does not improve it beyond 0.994.  So the discrepancy is not
+a normalisation: the published formula itself has an error for this family,
+which is why the tangency oracle rejected it (and why the numerical resolution
+was necessary).
+
+### F. Rational reconstruction / L-polynomial: blocked on the level structure
+`port/rational_reconstruction.py` implements Magma's rescaling
+(`TtoS`, `D`, `M`, substitute x -> M^{-1} x, recognise with continued
+fractions).  With the five tritangent planes of `tritangentbasis` the rescaled
+coefficients are **not** rational (imaginary/real ratio ~2.7, and no variant
+M, M^{-1}, M^T, D TtoS, ... improves it; 4000 random 5-subsets of the 120
+tritangent planes give at best 1.1e-2).
+
+Diagnosis: the five tritangent planes must be *rational* planes of the
+Q-curve, and which geometric planes those are depends on the level structure,
+i.e. on the frame of the period matrix.  Magma first applies `SiegelReduction`
+and then computes both the theta constants and the tritangent planes from the
+reduced period matrix; the hard-coded `tritangentbasis` characteristics refer
+to that frame.  My theta constants are computed at the unreduced tau, so the
+same characteristics select different geometric planes.
+
+`port/siegel_reduce.py` has a working translation step (Re(tau) reduced to
+|Re| < 1/2) and an LLL-based Im(tau) reduction, but the LLL step does not yet
+reduce the very skewed Im(tau) of this example (smallest eigenvalue 5.9e-5),
+so the frame does not match Magma's.  Completing that is the minimal next step
+for the L-polynomial check.
 
 ## Two smaller port issues found and fixed
 
@@ -183,7 +221,9 @@ cd /Volumes/SSD990/llm/tmp/opencode/hyperiso/hps/port
 /Users/adamburan/.local/bin/sage test_g3_signs.sage          # relations on genuine data
 /Users/adamburan/.local/bin/sage --python test_tritangent_formula.py  # azygetic formula test
 /Users/adamburan/.local/bin/sage --python run_full_reconstruction.py  # END-TO-END (works)
-/Users/adamburan/.local/bin/sage --python correspondence.py              # bitangent/tritangent pairing
+/Users/adamburan/.local/bin/sage --python correspondence.py                # bitangent/tritangent pairing
+/Users/adamburan/.local/bin/sage --python run_full_reconstruction.py --dps 300  # 300-digit run
+/Users/adamburan/.local/bin/sage --python rational_reconstruction.py        # rational frame (blocked)
 ```
 
 `data/g3_relation_coeffs.json` is produced by `relations.load_coeffs()` on
@@ -191,19 +231,17 @@ first use (it builds the calibration curve with Sage's RiemannSurface).
 
 ## Next steps (ordered, minimal)
 
-1. **Closed formula for the alpha_67 family** (block (6) of ComputeBitangents):
-   the three lines are currently obtained numerically
-   (`port/bitangents_numeric.py`, stored in `data/alpha67_bitangent.json`).
-   Re-derive from Dolgachev Thm 6.1.9 (the paper notes typos) or fit the
-   closed form to the numerical line
-   (-0.05157250714 - 0.03677865445j, -1.11494755552 - 0.02769509538j) in the
-   chart (a,b,1), e.g. by matching it to the 48 permutation/sign variants of
-   the paper's formula composed with the transposed model.
-2. **Rational reconstruction** (as in `RationalReconstructCurveG4`): compute the
-   five tritangent planes from the big period matrix, build the coordinate
-   change M, rescale the equations, and recognise the coefficients over Q with
-   `BestApproximation`.  Then compare `#C(F_p)` with the Hecke eigenvalues of
-   778.2.a.a (`tests/run_example_modular.m` logic).  This is now the only
-   missing step for the paper's headline example.
-3. Re-run the whole pipeline at 300 digits (currently 120) for a final
-   precision check of the coefficients.
+1. **Finish the Siegel reduction** (`port/siegel_reduce.py`): the LLL step must
+   reduce Im(tau) (smallest eigenvalue 5.9e-5 for the unreduced modular
+   example).  Once tau is in Magma's frame, `rational_reconstruction.py`
+   should give rational coefficients, and the L-polynomial can be compared with
+   the newform 778.2.a.a at the good primes <= 60 (the data are in
+   `data/778.2.a.a.m`: the Hecke field is Q(nu), nu^4 - nu^3 - 4 nu^2 + 4 nu + 1,
+   and `raw_aps` gives a_p in the basis (1, nu, -2+nu^2, -3nu+nu^3)).
+2. **alpha_67 closed formula**: fit the exact line to the corrected Dolgachev
+   formula; the published (2.4) is 7 degrees off, so only a corrected version
+   can work.
+3. Optional: re-derive `ComputeTritangents` via `signs.m` + `azygetic.m`
+   (`special_fundamental_system` is ported and validated; only
+   `signs_in_derivative_formula` / `decompose_symplectic` are missing).  The
+   derivative route used here is mathematically identical.

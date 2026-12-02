@@ -34,7 +34,7 @@ import numeric as nm
 import poly
 from g4theta import theta_constants, TCharToIndex, acb_to_mpc, even_chars
 
-DPS = 120
+DPS = 300
 
 
 def load_alpha67():
@@ -157,4 +157,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--dps" in sys.argv:
+        DPS = int(sys.argv[sys.argv.index("--dps") + 1])
     main()
