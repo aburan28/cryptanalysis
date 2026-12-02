@@ -81,11 +81,11 @@ fn mulm(a: u64, b: u64, p: u64) -> u64 {
 }
 
 fn addm(a: u64, b: u64, p: u64) -> u64 {
-    (a + b) % p
+    ((u128::from(a) + u128::from(b)) % u128::from(p)) as u64
 }
 
 fn subm(a: u64, b: u64, p: u64) -> u64 {
-    (a + p - b % p) % p
+    ((u128::from(a) + u128::from(p) - u128::from(b % p)) % u128::from(p)) as u64
 }
 
 fn powm(mut a: u64, mut e: u64, p: u64) -> u64 {
@@ -919,6 +919,10 @@ fn point_count_bsgs(e: &PrimeCurve, rng: &mut StdRng) -> u64 {
     let s = (p as f64).sqrt() as u64 + 1;
     let lo = (p + 1).saturating_sub(2 * s);
     let width = 4 * s + 2;
+    assert!(
+        lo.checked_add(width).is_some(),
+        "point_count_bsgs: the Hasse interval of p = {p} passes 2^64 (#E needs a wider type)"
+    );
     let m = (width as f64).sqrt() as u64 + 1;
     let key = |pt: PrimePoint| (pt.infinity, pt.x, pt.y);
     let mut cands: Option<Vec<u64>> = None;
