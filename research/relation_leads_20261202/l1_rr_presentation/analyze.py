@@ -194,7 +194,7 @@ def plot(arms, ms, kinds, phase):
     out = HERE / "figures"
     out.mkdir(exist_ok=True)
     for ext in ("svg", "png", "pdf"):
-        fig.savefig(out / f"l1_max_cols_phase{phase}.{ext}", dpi=150)
+        fig.savefig(out / f"l1_max_cols_phase{phase}.{ext}", dpi=(72 if ext == "png" else 150))
 
 
 if __name__ == "__main__":
