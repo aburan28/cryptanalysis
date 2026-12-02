@@ -417,6 +417,20 @@ reconstruction/L-polynomial check needs the Siegel-reduced frame (Magma reduces 
 translation part works, the LLL reduction of the skewed imaginary part is the remaining step).  The hyperelliptic
 case is covered separately by inverse Thomae (validated to 1e-11 on two curves).
 
+## 6e. Odd-ell steps: a validated (3,3,3,3)-isogeny in the theta model for genus 4
+
+The 2-adic tower is the practical blocker for long (2,...,2)-chains: each step needs the next 2-power torsion, so
+the field grows by a quadratic at almost every step.  Odd-ell steps are polynomial and stay in the base field, and
+we have now implemented and validated the genus-4 case.  The step is Cosset-Robert Alg. 4.3 for g = 4, ell = 3
+(6561 = 3^8 kernel tuples, 256 outputs, the quartic exponent recursion E_{x+y} = 2E_x + 2E_y - E_{x-y}).  Over C,
+against the project's genus-4 period matrix, the step from the ten generators matches the independent analytic
+quotient theta(0,3 tau) to 7.3e-10 (1.1e-14 on the formula-only path), the overall constant is exactly
+3^{rg/2} = 6561, every monomial exponent is divisible by 3, and two composed steps reproduce the 9-isogeny to
+3.2e-14.  The level-4*ell = 12 route supplies the 3-torsion coordinates without division polynomials (the
+translation action is monomial in the tau direction and a factorised length-12 DFT in the a direction), at the
+price of 81x arithmetic per step.  The remaining engineering for an F_p step is the exact 256x256 elimination
+(wants a native kernel) and the kernel-data decision.
+
 ## 7. Open problems
 
 1. Implement the genus-4 walk at level 4 throughout and measure the hitting time for q = 16 … 256

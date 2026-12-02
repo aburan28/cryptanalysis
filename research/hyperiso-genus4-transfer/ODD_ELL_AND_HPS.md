@@ -184,3 +184,26 @@ recommended route is the level-4l = 12 state (20736 constants); the DOWNWARD cha
 3.1/3.2) - no division polynomials, no field growth; genus-4 Mumford->theta has no Appendix-A analogue.  Two new
 modules to write: odd_step.py (~150 lines) + the lambda bookkeeping (~40 lines), on top of impl_fq/core and the HPS
 theta code.
+
+## 11. Genus-4 (3,3,3,3)-step — IMPLEMENTED AND VALIDATED OVER C (odde/odd_step4.py)
+
+Cosset-Robert Alg. 4.3 for g = 4, l = 3, n = 4, r = 4:
+- 6561 = 3^8 kernel tuples, 256 outputs, 10 lambda's (4 generators + 6 pairwise sums);
+- the 71 non-generator kernel points by chained differential additions (BFS over (Z/3)^4) with the QUARTIC exponent
+  recursion E_{x+y} = 2E_x + 2E_y - E_{x-y} (the linear recursion fails, as in genus 2);
+- alpha_p = lambda_p^3 from theta(2z_p) = theta(-z_p) = theta_{-b}(z_p); correction alpha^{E/3};
+- level-4 theta series for g = 4 via the m = r + 4n split + 4-dim DFT over (Z/4)^4 (N = 2-3 suffices).
+VALIDATION over C (project period matrix g4_data.json):
+  domain level-4 relations 57 tested, 0 bad, 1.4e-12;
+  step from the 10 generators (chained additions) vs theta(0,3 tau): 7.3e-10;
+  overall constant 6561.000000 = 3^{rg/2} EXACTLY; all 6561 monomial exponents divisible by 3 (0 violations);
+  alpha_i = lambda_i^3 exact; formula-only path (all 81 kernel values from theta series): 1.1e-14;
+  codomain relations 1.0e-11; two composed steps vs theta(0,9 tau): 3.2e-14; different F: 4.6e-15.
+  (The 1e-14 vs 7e-10 gap is numerical: 80 chained 256-dim least-squares solves at 4.5e-13 each.)
+  Timing 40-50 s/step, dominated by the 80 differential additions; the 6561-term sum ~0.2 s.
+LEVEL-4l = 12 ROUTE: no down-change is needed if the walk runs at level 12; the 3-torsion coordinates at level 12
+are determined by the level-12 null point through the translation action (monomial in tau, length-12 DFT in a,
+factorised, O(g n n^g) ~ 1e6 ops).  Price: 81x arithmetic per step (~5.4e8 mults vs 6.7e6).  A level-4 state +
+level-12 side-channel needs the trace-over-3-torsion down-change (indices not yet derived).
+REMAINING for an F_p genus-4 step: the exact 256x256 eliminations (~1.3e9 field ops in pure Python -> wants a C/numba
+kernel), and the kernel-data decision.  Next round: F_p implementation.

@@ -232,4 +232,64 @@ Everything needed for the codomain side is already in place: once the kernel the
 coordinates exist, the step is the validated `cr_step.py`, and the codomain curve
 (hence the zeta function check) comes from the same Thomae formula run backwards.
 
+## 9. UPDATE (second round, same session): the GENUS-4 (3,3,3,3)-step, implemented and validated
 
+New: `odd_step4.py` (module), `validate_g4.py`, `validate_g4.log`; `GENUS4.md` §5-6.
+
+### 9.1 What it does
+
+`cr_isogeny_g4(null, lifts, F)` = Cosset-Robert Alg. 4.3 for g = 4, ell = 3, n = 4,
+r = 4: 6561 = 3^8 terms, 256 outputs, 10 lambda's.  Input: the level-4 null point
+(256 values, the project's `Q[k4] = Theta[0;k4/4](0|tau/4)` basis) and the theta
+coordinates of the 10 generators (e_1..e_4 and the six e_i+e_j) up to scale.
+The other 71 kernel points are built by chained differential additions (BFS over
+(Z/3)^4) with the quartic exponent recursion E_{x+y} = 2E_x+2E_y-E_{x-y}; then
+alpha_p = lam_p^3 from theta(2z_p) = theta(-z_p) = theta_{-b}(z_p); then eq. (6)
+with j = (k,0,0,0)F^{-1} and the correction alpha^{E/3}.  A `full_kernel=` path
+bypasses the differential additions (formula-only test).
+Level-4 theta series for g = 4: the m = r+4n split plus a 4-dimensional DFT over
+(Z/4)^4 (N = 2-3 suffices; 256 x 5^4 terms).
+
+### 9.2 Validation over C (project period matrix, `impl_m3/g4_data.json`)
+
+| check | result |
+|---|---|
+| domain level-4 Riemann relations (sampled) | 57 tested, 0 bad, 1.4e-12 |
+| step from the 10 generators only (chained additions) vs theta(0,3 tau) | 7.3e-10 |
+| overall constant | **6561.000000 = 3^{rg/2} exactly** |
+| monomial exponents divisible by 3 (all 6561 terms) | **0** |
+| alpha_i = lam_i^3 (10 generators, exact lifts) | 1.0 |
+| formula-only path (all 81 kernel values from the theta series) | **1.1e-14** |
+| codomain level-4 Riemann relations (formula-only) | 15 tested, 0 bad, **1.0e-11** |
+| two composed steps vs theta(0,9 tau) (formula-only) | **3.2e-14** |
+| two composed steps (chained differential additions) | 6.9e-03 (numerical) |
+| different decomposition matrix F (F^t) | **4.6e-15** |
+
+The 1.1e-14 (formula) vs 7.3e-10 (chain) gap is numerical: 80 chained 256-dim
+least-squares solves, each accurate to 4.5e-13.  The structural checks are exact
+(the constant is 6561, every exponent is a multiple of 3, the alpha's are
+consistent).  Timing: 40-50 s per step in pure Python/numpy, dominated by the 80
+differential additions; the 6561-term sum itself is ~0.2 s (vectorised over the
+256 outputs).
+
+### 9.3 The level-4*ell = 12 route (assessed in GENUS4.md §6)
+
+No down-change routine is needed if the walk runs at level 12: the 3-torsion
+coordinates at level 12 are determined by the level-12 null point through the
+translation action (monomial in the tau direction, a length-12 discrete Fourier
+transform in the a direction, factorising into 1-dimensional transforms --
+O(g n n^g) ~ 10^6 operations).  Price: 20736/256 = 81x the arithmetic per step
+(~5.4e8 multiplications instead of 6.7e6).  A level-4 state plus a level-12
+side-channel would need the "trace over the 3-torsion" down-change whose exact
+indices/constants were not derived here.
+
+### 9.4 Remaining for an F_p genus-4 step
+
+The step itself is field-generic, but the differential-addition solver currently
+uses numpy least squares over C.  Over F_p one needs exact elimination for a
+256x256 system per kernel point (80 of them): ~1.3e9 field operations in pure
+Python -- too slow, so the F_p port wants a C/Cython kernel or a smarter
+(e.g. precomputed-inverse) formulation.  The kernel-data question is unchanged
+(level-12 state, or genus-4 Mumford arithmetic).
+
+---
