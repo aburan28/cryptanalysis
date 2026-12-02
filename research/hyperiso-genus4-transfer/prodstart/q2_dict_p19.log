@@ -1,0 +1,45 @@
+|GL(8,2)| = 5348063769211699200
+|Sp(8,2)| = 47377612800
+|AGL(8,2)| = 2^8 |GL| = 1369104324918194995200
+fraction of affine dictionaries that are symplectic: 3.46e-11
+
+== random AFFINE characteristic permutations applied to the transported state ==
+  trial  0: symplectic=False  violations 162 / 226
+  trial  1: symplectic=False  violations 160 / 226
+  trial  2: symplectic=False  violations 160 / 226
+  trial  3: symplectic=False  violations 159 / 226
+  trial  4: symplectic=False  violations 161 / 226
+  trial  5: symplectic=False  violations 159 / 226
+  trial  6: symplectic=False  violations 161 / 226
+  trial  7: symplectic=False  violations 161 / 226
+  trial  8: symplectic=False  violations 162 / 226
+  trial  9: symplectic=False  violations 161 / 226
+  trial 10: symplectic=False  violations 160 / 226
+  trial 11: symplectic=False  violations 161 / 226
+
+== random SYMPLECTIC permutations (pure relabelling, no sign factors) ==
+  trial  0: violations 161 / 226
+  trial  1: violations 161 / 226
+  trial  2: violations 162 / 226
+  trial  3: violations 157 / 226
+  trial  4: violations 161 / 226
+  trial  5: violations 162 / 226
+  trial  6: violations 161 / 226
+  trial  7: violations 161 / 226
+  NOTE: a pure permutation misses the sign factors eps(c) of the level-2 action;
+  the *achievable* fourth-power functions are still the Sp_8(2)-orbit (the signs do not
+  change fourth powers), which is what matters for dictionary counting.
+
+== optimiser on a permuted (wrong) fourth-power assignment ==
+  restart 0: big-pool violations 149 / 226
+  restart 1: big-pool violations 149 / 226
+  restart 2: big-pool violations 148 / 226
+  restart 3: big-pool violations 148 / 226
+  best over restarts: 148 (the true dictionary gives 0)
+
+STRUCTURAL REASON (independent of search):
+  The level-2 structure group Sp_8(2) acts on theta constants by  theta_c -> eps(c) theta_{g c},
+  so the achievable FOURTH-POWER FUNCTIONS are exactly the Sp_8(2)-orbit of the true one (the
+  eps signs do not affect fourth powers).  |Sp_8(2)| = 47377612800 = 4.74e10, while there are
+  |AGL(8,2)| = 1.37e21 affine dictionaries: a random affine dictionary is achievable with
+  probability 3.5e-11.  Hence the relation certificate must reject it, and it does (above).

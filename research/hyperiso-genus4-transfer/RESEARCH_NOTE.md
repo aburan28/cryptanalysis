@@ -1795,3 +1795,27 @@ genuine hyperelliptic Jacobians, and their curves are reconstructible (inverse T
 retraction concerned only the sequential walk states; the two-step-chain / hitting picture is correct.
 OPEN (item (A1)): no non-hyperelliptic Jacobian hit appeared in 125 sampled kernels from A (nz = 0/1 states all had
 J != 0); testing the (A1) non-hyperelliptic density needs more states and kernels, with two-prime confirmation.
+
+### 30(w) Production F_q-native start: feasibility study (prodstart/STATUS.md) - negative, with a precise obstruction and a correction
+
+1. PHASE RECOVERY with the known dictionary is infeasible: the solution set is the expected level-4 coset of 1024
+   states (global mu_4 x 256 row/column signs; all 1024 enumerated states pass a 326-instance certificate; 2000/2000
+   random phase vectors fail). The search space is 4^126 = 2^252; random search success <= 2^-242; coordinate descent
+   and annealing stall at the random-state energy (213-216 of 326 instances violated vs 0); a single wrong phase is
+   caught by only ~15 % of instances; all 65536 "single-row" instances are identities. Same at F_59.
+2. RANDOM AFFINE DICTIONARY: the achievable fourth-power assignments form the Sp_8(2)-orbit (|Sp_8(2)| = 4.74e10 vs
+   |AGL(8,2)| = 1.37e21; probability 3.5e-11); random affine/symplectic relabellings violate 157-162/226 instances.
+   CAVEAT: the certificate cannot SCAN dictionaries (testing one needs a candidate state, which needs the infeasible
+   phase solution) - the design doc's "rejects a wrong one immediately" is misleading and is corrected.
+3. PAIR PRODUCTS: the relations are BILINEAR in Z_ab = Q_aQ_b (a generic instance has 256 cross terms); the only
+   linear relations give at most 3840 independent conditions on 65536 Z's (nullity >= 61696); known data fix only
+   the diagonal Z_aa^2 = theta_a^4; the pair-product space 4^7875 = 2^15750 is larger than the phase space; the
+   rank-1/Pluecker conditions are quadratic and equivalent to the original problem.
+4. CORRECTION (important): for curve 1 the Thomae fourth powers are NOT c*W_S but c*s_c*W_S with a sign character
+   s_c = (-1)^{<c,v>}, v = 2 (60/126 negative), verified independently over C and over F_19 (g4b: v = 0; g4c/g4d:
+   v = 2). A level-2 change maps v -> A^T v != 0, so NO level-2 structure of curve 1 has theta_c^4 = c W_S: the
+   literal formulation is unsolvable for curve 1. The signed Thomae map (the level-4 structure) is exactly the
+   missing datum.
+RECOMMENDATION: do not build the start on Thomae magnitudes + relations; keep the certified transported start for
+experiments; the missing datum is the level-4 structure itself (period matrix, a genus-4 Thomae-with-signs map, or
+8-torsion/Dartois). Pragmatic cheap route: transported start + odd-ell steps (no square roots, no field growth).

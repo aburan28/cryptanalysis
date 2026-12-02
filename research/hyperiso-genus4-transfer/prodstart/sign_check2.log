@@ -1,0 +1,16 @@
+g4: a = [-13, -9, -4, -1, 2, 5, 11, 14, 20] ; nonzero 126
+  theta^4/W relative spread 2.00e+00
+  SIGNS: 60 negative of 126 ; sign character v = [2]
+  transport z signs: 60 negative ; character v = [2] ; agree with C recomputation: True
+g4b: a = [-31, -22, -17, -6, 3, 8, 15, 26, 33] ; nonzero 126
+  theta^4/W relative spread 9.69e-11
+  SIGNS: 0 negative of 126 ; sign character v = [0]
+  transport z signs: 0 negative ; character v = [0] ; agree with C recomputation: True
+g4c: a = [-28, -17, -12, -5, 1, 6, 9, 15, 23] ; nonzero 126
+  theta^4/W relative spread 2.00e+00
+  SIGNS: 60 negative of 126 ; sign character v = [2]
+  transport z signs: 60 negative ; character v = [2] ; agree with C recomputation: True
+g4d: a = [-40, -25, -19, -8, 4, 11, 18, 27, 36] ; nonzero 126
+  theta^4/W relative spread 2.00e+00
+  SIGNS: 60 negative of 126 ; sign character v = [2]
+  transport z signs: 60 negative ; character v = [2] ; agree with C recomputation: True

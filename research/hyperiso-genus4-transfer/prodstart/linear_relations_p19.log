@@ -1,0 +1,15 @@
+distinct (m=2i, w=i+j) families: 256
+edges added: 3840 ;  orbits of S-positions: 61696
+largest orbits: [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]
+NULLITY of the linear system in Z-space = 16 * #orbits = 987136  (Z has 65536 entries; 32896 symmetric)
+
+verifying S(k,l) == S(2i-k,2i-l) on the true state (sampled, all chi):
+  889 ok, 0 violations
+
+INTERPRETATION (the obstruction, part 1)
+  * A relation is homogeneous of degree 4 in Q, i.e. QUADRATIC in Z = Q Q^T.  There is no
+    relation that is linear in Z: the cancellation (i',j')=(i,j) that would give one produces
+    only the pair-sum-reflected identities above, whose solution space is 16*#orbits
+    = 987136-dimensional -- vastly larger than the 1-dimensional line spanned by the true Z.
+  * The known data are Z[a][a]^2 = theta_a^4 (the diagonal only), a linear condition on the
+    SYMMETRIC SQUARE of Z, not on Z.  Total: the linear data cannot pin Z.

@@ -1,0 +1,34 @@
+sanity: fast=0 reference=0  (truth must be 0/0)
+evaluation speed: 39.09 ms per state on a 326-instance pool
+
+== (1) solution set with the known dictionary ==
+coset {zeta * (-1)^{<al,b1>+<be,b2>}}: 1024 variants, 0 with violations
+=> the solution set contains (at least) 1024 states = Z/4 x (Z/2)^8.
+random phase vectors: 2000/2000 violate; mean violations 214.4 of 326
+search-space accounting: |Z/4|^126 = 4^126 = 2^252 = 7.2e+75 ; solution set >= 2^10
+  -> random-search success probability <= 2^10 / 2^252 = 2^-242 = 1.4e-73
+
+== (2) energy landscape around the truth (flip k phases) ==
+  flips=  1: violations [42, 54, 49, 49, 50] (of 326)
+  flips=  2: violations [84, 90, 92, 85, 70] (of 326)
+  flips=  4: violations [135, 116, 140, 148, 145] (of 326)
+  flips=  8: violations [179, 182, 179, 182, 184] (of 326)
+  flips= 16: violations [208, 205, 211, 207, 207] (of 326)
+  flips= 32: violations [215, 214, 214, 214, 216] (of 326)
+  flips= 64: violations [214, 213, 213] (of 326)
+  flips=126: violations [214, 213, 216] (of 326)
+
+== (3) local search / optimisation ==
+  coordinate-descent restart 0: best energy (small pool) 36, on big pool 213 (11.4s)
+  coordinate-descent restart 1: best energy (small pool) 35, on big pool 215 (23.4s)
+  coordinate-descent restart 2: best energy (small pool) 36, on big pool 216 (34.3s)
+  coordinate-descent restart 3: best energy (small pool) 39, on big pool 214 (41.6s)
+  coordinate-descent restart 4: best energy (small pool) 36, on big pool 215 (49.3s)
+  coordinate-descent restart 5: best energy (small pool) 36, on big pool 213 (57.6s)
+  best after coordinate descent: 213 violations of 326
+  annealing restart 0: big-pool energy 214 (24.6s)
+  annealing restart 1: big-pool energy 214 (51.4s)
+  annealing restart 2: big-pool energy 215 (76.2s)
+  best after annealing: 214 violations of 326
+
+(truth has 0; any nonzero value is a rejection)

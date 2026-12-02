@@ -1,0 +1,14 @@
+F_q transport: 60 negative of 126
+F_q signs are the character (-1)^{<c,v>} for v = [2] ['00000010']
+  v = 2 = (al_part 2, be_part 0) = (0010, 0000)
+N=6: nonzero 126, vanishing 10
+N=8: nonzero 126, vanishing 10
+N=10: nonzero 126, vanishing 10
+paired 126 characteristics
+theta^4/W : relative spread 2.00e+00
+SIGNS: 60 negative of 126
+linear-character patterns matching: 1
+quadratic-form bilinearity: 0 violations of 254976 tests
+C side: 60 negative of 126
+C-side sign character v = [2]
+F_q and C sign characters agree: True

@@ -1,0 +1,35 @@
+== (A) every relation is bilinear (not linear) in Z ==
+random instances: 2000 ; instances whose expansion has NO cross terms (linear in Z): 0
+example instance i=1 j=2 k=4 l=13: 0 of 256 expansion terms are aligned (Z^2), 256 are cross products Z_ab Z_cd with {a,b} != {c,d}.
+
+example instance: i=1 j=2 k=4 l=13 (m=0, chi=1)
+  4x4 block of the 16x16 term matrix: ['cross', 'cross', 'cross', 'cross'] ... cross terms: 16 of 16
+
+== (B) the complete linear subsystem of the relations ==
+families: 256 ; linear relations (edges): 3840 ; orbits of S-positions: 61696
+=> at most 3840 independent LINEAR conditions on the 65536 values Z[a][b];
+   nullity >= 61696 (the relations cannot pin Z linearly).
+
+== (C) what the known fourth powers say about Z ==
+At level 2, Z_ab = theta_a theta_b.  From theta_a^4 we get theta_a^2 up to sign, hence
+Z_ab^2 = theta_a^2 theta_b^2 up to sign, hence Z_ab itself only up to a factor in mu_4.
+So each of the C(126,2) = 7875 pair products is one of 4 values: the pair-product unknown space has
+size 4^7875 = 2^15750, which is *larger* than the phase space 4^126 = 2^252 it was supposed to replace.
+The rank-1 consistency  Z_ab Z_cd = Z_ad Z_cb  is a quadratic (Pluecker) system whose solutions,
+projected to the given fourth powers, are exactly the 2^10-element level-4 coset.
+Nothing is gained: the pair-product system is the same quartic problem rewritten.
+
+== (D) exact obstruction ==
+ 1. The relations are homogeneous of degree 4 in Q and bilinear in Z: they are equations
+    'linear form in Z  times  linear form in Z  =  ...'.  Only the degenerate family
+    (i',j')=(i,j) cancels a factor and gives a linear equation; that subsystem has at most
+    3840 independent equations (measured) in 65536 unknowns Z and leaves >= 61696 dimensions.
+ 2. The known data (the 126 fourth powers) fix only the DIAGONAL of the symmetric square,
+    Z_aa^2 = theta_a^4, and even that only up to the global c^2: they never give a linear
+    condition on Z.
+ 3. The only way to select the 1024 genuine rank-1 solutions among the linear solution space is
+    the Pluecker/rank-1 condition, which is quadratic -- i.e. exactly as hard as the original
+    phase problem.  Any 'linearisation' of a quadratic system in N=32896 variables needs
+    N(N+1)/2 = 5.41e+08 auxiliaries, far beyond feasibility.
+ 4. Measured experimentally (q1_phases.py): coordinate descent / annealing on the quartic system
+    does not approach the solution set at all (stalls at ~2/3 violated instances).

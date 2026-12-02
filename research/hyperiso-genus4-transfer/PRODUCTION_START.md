@@ -26,13 +26,15 @@ the acceptance test.
 ## Proposed algorithm (to prototype)
 A. Fix the dictionary by a canonical combinatorial choice (e.g., the lexicographic pairing of the 126
    partitions with the 126 even nonvanishing characteristics, avoiding the 10 vanishing ones).  This is
-   one of finitely many affine dictionaries; if the relations cannot be satisfied with it, conjugate by
-   an element of Sp_8(2) (equivalently, permute characteristics) and retry.  The number of candidate
-   dictionaries is |Sp_8(2)|/|stabilizer| — large, but the relation certificate rejects a wrong one
-   immediately.
+   one of finitely many affine dictionaries.  CAVEAT (from the feasibility study): the relation
+   certificate cannot be used to SCAN dictionaries - testing a dictionary requires a candidate state,
+   which requires the (infeasible) phase solution; see prodstart/STATUS.md.
 B. Given a dictionary, solve for the 126 phases in mu_4 (the fourth-root choices): theta_c =
-   zeta_c * root4(W_S(c)/W_S0) (in F_{q^k}).  The quartic relations become a system over mu_4.  Two
-   sub-approaches:
+   zeta_c * root4(W_S(c)/W_S0) (in F_{q^k}).  The quartic relations become a system over mu_4.  (FEASIBILITY
+   RESULT: this is infeasible in practice - the search space is 2^252, the solution set is the expected
+   1024-coset, and local searches stall; see prodstart/STATUS.md.  Also: the Thomae fourth powers carry a sign
+   character s_c = (-1)^{<c,v>} (v = 2 for curve 1), so the literal theta^4 = c W_S does not hold in any level-2
+   structure for curve 1; the signed Thomae map is part of the missing level-4 datum.)  Two sub-approaches:
    B1. Linearization in the pair products: introduce Z_{ab} = theta_a theta_b; the relations are linear
        in the Z's (the standard "Riemann relations as quadratic Plücker-like equations"); solve for the
        Z's from the known fourth powers and the linear equations, then extract the theta's.
