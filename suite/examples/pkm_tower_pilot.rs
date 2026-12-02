@@ -318,6 +318,9 @@ enum Step {
     /// `v_Q = 6x_Q² + 2a`, `u_Q = 4y_Q²`.  Entries are `(x_Q, v_Q, u_Q)`;
     /// the level equation has degree `d = 2|S| + 1`.
     VeluOdd { pts: Vec<(u64, u64, u64)> },
+    /// `y_{j+1} = y_j^k` (Kummer level of degree `k`, `k | p − 1`); the
+    /// degree-2 case stays [`Step::Square`].
+    Power(u64),
 }
 
 struct Tower {
@@ -358,6 +361,7 @@ impl Tower {
     fn apply(&self, j: usize, y: u64, p: u64) -> u64 {
         match &self.steps[j] {
             Step::Square => mulm(y, y, p),
+            Step::Power(k) => powm(y, *k, p),
             Step::Dickson => subm(mulm(y, y, p), 2, p),
             Step::Velu { xi, tau } => addm(y, mulm(*tau, invm(subm(y, *xi, p), p), p), p),
             Step::VeluOdd { pts } => velu_odd_x(pts, y, p),
@@ -387,6 +391,13 @@ impl Tower {
                 let sq = yj.mul(&yj, p);
                 match &self.steps[j] {
                     Step::Square => next.sub(&sq, p),
+                    Step::Power(k) => {
+                        let mut pw = Pol::constant(n, 1, p);
+                        for _ in 0..*k {
+                            pw = pw.mul(&yj, p);
+                        }
+                        next.sub(&pw, p)
+                    }
                     Step::Dickson => next.sub(&sq.sub(&Pol::constant(n, 2, p), p), p),
                     Step::Velu { xi, tau } => {
                         let (xi, tau) = (*xi, *tau);
@@ -483,6 +494,10 @@ impl Tower {
                         "the tower engine rewrites only degree-2 levels; odd-degree isogeny \
                          levels need --engine f4"
                     ),
+                    (Step::Power(_), _) => panic!(
+                        "the tower engine rewrites only degree-2 levels; Kummer levels of \
+                         degree > 2 need --engine f4"
+                    ),
                 }
             })
             .collect()
@@ -523,6 +538,57 @@ impl Tower {
 }
 
 /// An element of exact order `2^t` in `F_p^*`.
+/// A Kummer tower with level degrees `k_j` (cycled from `degrees`):
+/// `V = g·μ_n`, `n = Π k_j | p − 1`, levels `y_{j+1} = y_j^{k_j}` from
+/// `y_0 = x/g` to `y_t = 1`. Same `V` shape as [`kummer`] at all-2 degrees;
+/// used to compare one level of degree `n` with several smaller levels at a
+/// fixed `|V|`.
+fn kummer_general(p: u64, t: usize, degrees: &[u64], rng: &mut StdRng) -> Tower {
+    let degs = level_degrees(degrees, t);
+    assert!(
+        degs.iter().all(|&k| k >= 2),
+        "Kummer level degrees must be >= 2"
+    );
+    let n: u64 = degs.iter().product();
+    assert!((p - 1).is_multiple_of(n), "|V| = {n} does not divide p − 1");
+    let mut primes = Vec::new();
+    let mut r = n;
+    let mut q = 2;
+    while q * q <= r {
+        if r % q == 0 {
+            primes.push(q);
+            while r % q == 0 {
+                r /= q;
+            }
+        }
+        q += 1;
+    }
+    if r > 1 {
+        primes.push(r);
+    }
+    let zeta = loop {
+        let z = powm(rng.gen_range(2..p), (p - 1) / n, p);
+        if primes.iter().all(|&q| powm(z, n / q, p) != 1) {
+            break z;
+        }
+    };
+    let g = rng.gen_range(2..p);
+    let v: Vec<u64> = (0..n).map(|k| mulm(g, powm(zeta, k, p), p)).collect();
+    Tower {
+        kind: Kind::Kummer,
+        t,
+        size: n as usize,
+        v,
+        scale: g,
+        steps: degs
+            .iter()
+            .map(|&k| if k == 2 { Step::Square } else { Step::Power(k) })
+            .collect(),
+        c: 1,
+        info: json!({"g": g, "zeta": zeta, "level_degrees": degs}),
+    }
+}
+
 fn root_of_unity(p: u64, t: usize, rng: &mut StdRng) -> u64 {
     assert!(
         (p - 1).is_multiple_of(1u64 << t),
@@ -838,7 +904,7 @@ fn level_degrees(degrees: &[u64], t: usize) -> Vec<u64> {
 /// `|V|` for a tower of `t` levels.
 fn tower_size(kind: Kind, t: usize, degrees: &[u64]) -> u64 {
     match kind {
-        Kind::Isogeny => level_degrees(degrees, t).iter().product(),
+        Kind::Isogeny | Kind::Kummer => level_degrees(degrees, t).iter().product(),
         _ => 1u64 << t,
     }
 }
@@ -1078,8 +1144,13 @@ fn isogeny_general(p: u64, t: usize, degrees: &[u64], rng: &mut StdRng) -> Tower
 }
 
 fn build_tower(kind: Kind, p: u64, t: usize, degrees: &[u64], rng: &mut StdRng) -> Tower {
+    assert!(
+        matches!(kind, Kind::Isogeny | Kind::Kummer) || degrees == [2],
+        "--level-degrees other than 2 apply to the isogeny and Kummer kinds only"
+    );
     let tower = match kind {
-        Kind::Kummer => kummer(p, t, rng),
+        Kind::Kummer if degrees == [2] => kummer(p, t, rng),
+        Kind::Kummer => kummer_general(p, t, degrees, rng),
         Kind::Dickson => dickson(p, t, rng),
         Kind::Torus => torus(p, t, rng),
         Kind::Isogeny if degrees == [2] => isogeny(p, t, rng),
@@ -1377,7 +1448,7 @@ fn system(
         // Two unknowns x_1, x_2 and one univariate membership each.
         assert_eq!(m, 2);
         let n = 2;
-        let k = 1u64 << t;
+        let k = tower.size as u64;
         let member = |i: usize| {
             let xi = Pol::var(n, i);
             let mut pw = Pol::constant(n, 1, p);
@@ -1847,6 +1918,10 @@ fn sym_system(
     assert!(
         tower.steps.iter().all(|s| !matches!(s, Step::VeluOdd { .. })),
         "the sym presentation does not support odd-degree Velu levels (VeluOdd): use the raw presentation"
+    );
+    assert!(
+        tower.steps.iter().all(|s| !matches!(s, Step::Power(_))),
+        "the sym presentation does not support Kummer levels of degree > 2: use the raw presentation"
     );
     let mut wix: Vec<Option<usize>> = vec![None; t];
     let mut nw = 0;
@@ -2382,6 +2457,28 @@ fn height_ceiling(kind: Kind, p: u64, aux_supersingular: bool) -> Option<usize> 
 
 fn height_refusal(a: &Args) -> Option<String> {
     for &kind in &a.kinds {
+        if kind == Kind::Kummer && a.degrees != [2] {
+            // Composite Kummer levels: |V| = Π k_j must divide p − 1.
+            for &m in &a.ms {
+                let max_t = match m {
+                    2 => a.max_t,
+                    3 => a.max_t_m3,
+                    _ => a.max_t_m4,
+                };
+                for t in a.t_min..=max_t {
+                    let size = tower_size(kind, t, &a.degrees);
+                    if !(a.p - 1).is_multiple_of(size) {
+                        return Some(format!(
+                            "kummer tower with level degrees {:?} has |V| = {size}, \
+                             which does not divide p − 1 = {}",
+                            level_degrees(&a.degrees, t),
+                            a.p - 1
+                        ));
+                    }
+                }
+            }
+            continue;
+        }
         let Some(ceiling) = height_ceiling(kind, a.p, a.aux_supersingular) else {
             continue;
         };
@@ -2764,7 +2861,7 @@ fn parse_args() -> Args {
             "--max-nnz" => a.max_nnz = Some(v.parse().expect("--max-nnz")),
             "--dump" => a.dump = Some(v.parse().expect("--dump")),
             "--export" => a.export = Some(v),
-            "--iso-degrees" => {
+            "--iso-degrees" | "--level-degrees" => {
                 a.degrees = v
                     .split(',')
                     .map(|d| d.trim().parse().expect("--iso-degrees"))
@@ -3172,6 +3269,7 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
             "V_size": tower.size,
             "log2_V": (tower.size as f64).log2(),
             "iso_degrees": if cell.kind == Kind::Isogeny { json!(level_degrees(&a.degrees, cell.t)) } else { Value::Null },
+            "level_degrees": if matches!(cell.kind, Kind::Isogeny | Kind::Kummer) { json!(level_degrees(&a.degrees, cell.t)) } else { json!(vec![2u64; cell.t]) },
             "g": cell.g,
             "n_vars": n,
             "n_equations": eqs.len(),
@@ -3482,9 +3580,12 @@ fn main() {
                 })
                 .collect();
             // m ≥ 3 needs m distinct base abscissae, so |V| ≥ 4.
-            let t_min = if m >= 3 { a.t_min.max(2) } else { a.t_min };
+            let t_min = a.t_min;
             for control in controls {
                 for t in t_min..=max_t {
+                    if m >= 3 && tower_size(kind, t, &a.degrees) < 4 {
+                        continue;
+                    }
                     // A coset larger than p/16 leaves too few target-curve
                     // abscissae outside it to mean anything, and an
                     // auxiliary curve with that much torsion is rare.
@@ -3552,6 +3653,28 @@ fn main() {
 mod tests {
     use super::*;
     use sha2::{Digest, Sha256};
+
+    #[test]
+    fn composite_kummer_levels_cut_out_the_coset() {
+        // |V| = 9 as (3, 3) and as (9), and |V| = 63 as (3, 3, 7) on M31.
+        let p = 2_147_483_647u64;
+        for (degrees, t) in [(vec![3u64], 2), (vec![9], 1), (vec![3, 3, 7], 3)] {
+            let mut rng = StdRng::seed_from_u64(1347112276);
+            let tower = kummer_general(p, t, &degrees, &mut rng);
+            let n = tower_size(Kind::Kummer, t, &degrees) as usize;
+            assert_eq!(tower.size, n);
+            let mut seen = tower.v.clone();
+            seen.sort_unstable();
+            seen.dedup();
+            assert_eq!(seen.len(), n, "V has repeated elements");
+            for &x in &tower.v {
+                assert!(tower.contains(x, p), "{x} not cut out by {degrees:?}");
+            }
+            // x^n = g^n holds exactly on the coset g · μ_n.
+            let outside = (2..).find(|x| !tower.v.contains(x)).unwrap();
+            assert!(!tower.contains(outside, p), "{outside} wrongly accepted");
+        }
+    }
 
     #[test]
     fn mobius_clearing_agrees_with_rational_substitution_on_open_chart() {
