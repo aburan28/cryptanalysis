@@ -67,6 +67,9 @@ struct CurveArgs {
     /// Coefficients of h in y^2 + h(x) y = f(x), constant term first (hyperelliptic custom curves; needed in characteristic 2).
     #[arg(long, value_delimiter = ',')]
     h: Option<Vec<String>>,
+    /// a1:a2:a3 of a c34 quartic y^3 + a1(x) y^2 + a2(x) y + a3(x) = 0 (each comma-separated, constant term first; deg a1 <= 1, deg a2 <= 2, deg a3 = 4).
+    #[arg(long)]
+    c34: Option<String>,
     /// prime (default: D1 in a prime-order subgroup) | full (D1 of its full, usually composite, order; solved by Pohlig-Hellman). Supplied targets of composite order are always solved by Pohlig-Hellman.
     #[arg(long, default_value = "prime")]
     subgroup: String,
@@ -305,6 +308,14 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
     spec.d2 = c.d2.as_deref().map(mumford).transpose()?;
     spec.n_bits = n_bits(&c.n_bits)?;
     spec.p_bits = c.p_bits;
+    spec.c34 = c
+        .c34
+        .as_deref()
+        .map(|t| {
+            crate::highgenus::c34::parse_coefficients(t)
+                .ok_or_else(|| format!("usage: --c34 takes a1:a2:a3 (got {t:?})"))
+        })
+        .transpose()?;
     spec.full_subgroup = match c.subgroup.as_str() {
         "prime" => false,
         "full" => true,
@@ -347,7 +358,7 @@ fn models() -> Value {
         .iter()
         .map(|m| {
             let genera = match m {
-                Model::Picard | Model::QuarticY4 => "3".to_string(),
+                Model::Picard | Model::QuarticY4 | Model::C34 => "3".to_string(),
                 Model::Superelliptic => format!(
                     "3..={} where (m-1)(n-1) = 2g has a coprime solution with m >= 3",
                     GENUS_RANGE.1

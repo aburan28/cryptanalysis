@@ -635,3 +635,40 @@ fn jacobi_sum_orders_at_large_p() {
     assert_eq!(code, Some(0), "{v:#}");
     assert!(v["subgroup"]["n_bits"].as_u64().unwrap() >= 200);
 }
+
+/// General plane quartics with a rational hyperflex (c34 model): Diem line
+/// relations through two factor-base places with the residual of degree
+/// g - 1 = 2, index calculus and rho verified; a custom curve; the subfield
+/// source over F_{2^61}.
+#[test]
+fn c34_quartics_with_a_rational_hyperflex() {
+    let (code, v) = hec(&[
+        "run", "--model", "c34", "--source", "random", "--p", "101", "--rho",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert_eq!(v["rho"]["verified"], true);
+    assert_eq!(v["plan"]["relation_source"], "lines");
+    let lines = &v["relations"]["lines"];
+    let rate = lines["smooth"].as_f64().unwrap() / lines["trials"].as_f64().unwrap();
+    assert!(rate > 0.3, "line split rate {rate}");
+    assert_eq!(v["shape"]["line_residual_degree"], 2);
+    let (code, v) = hec(&[
+        "run",
+        "--model",
+        "c34",
+        "--p",
+        "31",
+        "--c34",
+        "1,2:3,0,1:5,1,0,2,1",
+        "--n-bits",
+        "8,20",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    let (code, v) = hec(&[
+        "rho", "--model", "c34", "--source", "subfield", "--field", "2^61", "--n-bits", "16,24",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["rho"]["verified"], true);
+}

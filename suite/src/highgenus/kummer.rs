@@ -1030,7 +1030,7 @@ fn gcd_u64(mut a: u64, mut b: u64) -> u64 {
 }
 
 /// Determinant over `F_p[x]` by Laplace expansion for `n ≤ 2`, Bareiss otherwise.
-fn det_poly(a: &[Vec<Poly>], k: &Fp) -> Poly {
+pub(crate) fn det_poly(a: &[Vec<Poly>], k: &Fp) -> Poly {
     let n = a.len();
     match n {
         0 => Poly::one(),
