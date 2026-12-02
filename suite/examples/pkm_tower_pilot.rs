@@ -795,10 +795,12 @@ fn isogeny_with_auxiliary(p: u64, t: usize, rng: &mut StdRng, supersingular: boo
             continue;
         }
         let e = PrimeCurve { p, a, b };
+        // Exact #E either way: BSGS in O(p^{1/4}) with the O(p) sum only
+        // as a fallback. The exact sum alone took minutes a curve at M31.
         let n = if supersingular {
             p + 1
         } else {
-            e.point_count()
+            e.point_count_fast()
         };
         if !n.is_multiple_of(two_t) {
             continue;
