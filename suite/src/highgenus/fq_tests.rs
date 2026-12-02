@@ -265,3 +265,49 @@ fn picard_curves_over_binary_fields() {
         }
     }
 }
+
+/// Field-operation timings (run with --ignored --nocapture); not a test of
+/// correctness, an aid for the speed work on odd extensions.
+#[test]
+#[ignore]
+fn field_operation_timings() {
+    use std::time::Instant;
+    let mut rng = StdRng::seed_from_u64(99);
+    for f in [
+        Fp::new(1009).unwrap(),
+        ext(2, 61),
+        ext(2, 127),
+        ext(3, 40),
+        ext(3, 101),
+        ext(7, 5),
+        ext(101, 3),
+    ] {
+        let xs: Vec<Fe> = (0..1024).map(|_| f.random_nonzero(&mut rng)).collect();
+        let reps = 200usize;
+        let t = Instant::now();
+        let mut acc = Fe::ONE;
+        for _ in 0..reps {
+            for &x in &xs {
+                acc = f.mul(acc, x);
+            }
+        }
+        let mul_ns = t.elapsed().as_nanos() as f64 / (reps * xs.len()) as f64;
+        let t = Instant::now();
+        for _ in 0..reps {
+            for &x in &xs {
+                acc = f.add(acc, x);
+            }
+        }
+        let add_ns = t.elapsed().as_nanos() as f64 / (reps * xs.len()) as f64;
+        let t = Instant::now();
+        for &x in xs.iter().take(64) {
+            acc = f.add(acc, f.inv(x).unwrap());
+        }
+        let inv_ns = t.elapsed().as_nanos() as f64 / 64.0;
+        std::hint::black_box(acc);
+        println!(
+            "{:>10}: mul {mul_ns:8.1} ns  add {add_ns:7.1} ns  inv {inv_ns:10.1} ns",
+            f.name()
+        );
+    }
+}

@@ -228,9 +228,16 @@ trial division and Brent rho; an unfactored order is an error.
   it is refused as before. The `jacobi` and `supersingular` sources stay
   prime-field only.
 - Speed: binary fields are fast (genus 2 over `F_{2^127}`: rho on a 31-bit
-  `N` in about 2 s). Odd extensions with many small coefficients are slow in
-  the ideal engine: `y⁴ = x³ + a` over `F_{3^40}` takes about 17 ms per
-  group operation.
+  `N` in about 2 s). `F_{3^k}` has its own packed path: additions on all
+  two-bit coefficients at once with a GF(3) bit formula, products by
+  shifted word additions with the sparse modulus folded in, inverses by the
+  extended Euclidean algorithm on whole words. Other odd extensions reduce
+  with the modulus's nonzero taps only and Barrett reduction. Measured on
+  the same walks as the evidence below (single local runs): `y⁴ = x³ + a`
+  over `F_{3^40}` 20.0 → 3.1 ms per group operation (rho 8.1 → 1.6 s, the
+  whole run 118 → 26 s); genus 2 over `F_{3^101}` 1.07 → 0.14 ms (rho
+  8.3 → 1.4 s). Field operations over `F_{3^40}`: product 1.98 → 0.90 µs,
+  sum 324 → 6 ns, inverse 21.6 → 2.2 µs.
 
 ## Relations
 

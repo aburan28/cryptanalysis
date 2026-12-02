@@ -425,7 +425,25 @@ pub struct OddExt {
 }
 
 impl OddExt {
+    /// The nonzero coefficients `(j, r_j)` of the reduction rule
+    /// `t^k = Σ r_j t^j` (sparse moduli have two or three).
+    fn taps(&self) -> ([(usize, u64); MAX_K], usize) {
+        let mut taps = [(0usize, 0u64); MAX_K];
+        let mut n = 0;
+        for j in 0..self.k {
+            let v = get_slot(&self.r, j * self.w, self.w);
+            if v != 0 {
+                taps[n] = (j as usize, v);
+                n += 1;
+            }
+        }
+        (taps, n)
+    }
+
     pub fn add(&self, a: Fe, b: Fe) -> Fe {
+        if self.sp.p == 3 {
+            return f3_add(a, b);
+        }
         let mut out = Fe::ZERO;
         for i in 0..self.k {
             let off = i * self.w;
@@ -440,6 +458,9 @@ impl OddExt {
     }
 
     pub fn sub(&self, a: Fe, b: Fe) -> Fe {
+        if self.sp.p == 3 {
+            return f3_add(a, f3_neg(b));
+        }
         let mut out = Fe::ZERO;
         for i in 0..self.k {
             let off = i * self.w;
@@ -454,6 +475,9 @@ impl OddExt {
     }
 
     pub fn neg(&self, a: Fe) -> Fe {
+        if self.sp.p == 3 {
+            return f3_neg(a);
+        }
         self.sub(Fe::ZERO, a)
     }
 
@@ -473,21 +497,18 @@ impl OddExt {
                     c[i + j] += x * y;
                 }
             }
-            let mut rr = [0u64; MAX_K];
-            unpack(self.r, self.k, self.w, &mut rr);
+            let (taps, nt) = self.taps();
             for i in (k..2 * k - 1).rev() {
-                let top = c[i] % p;
+                let top = self.sp.red(c[i] as u128);
                 if top == 0 {
                     continue;
                 }
-                for j in 0..k {
-                    if rr[j] != 0 {
-                        c[i - k + j] += top * rr[j];
-                    }
+                for &(j, rj) in &taps[..nt] {
+                    c[i - k + j] += top * rj;
                 }
             }
             for i in 0..k {
-                out[i] = c[i] % p;
+                out[i] = self.sp.red(c[i] as u128);
             }
             return;
         }
@@ -506,23 +527,24 @@ impl OddExt {
         for i in 0..2 * k - 1 {
             c[i] = self.sp.red(t[i]);
         }
-        let mut rr = [0u64; MAX_K];
-        unpack(self.r, self.k, self.w, &mut rr);
+        let (taps, nt) = self.taps();
         for i in (k..2 * k - 1).rev() {
             let top = c[i];
             if top == 0 {
                 continue;
             }
-            for j in 0..k {
-                if rr[j] != 0 {
-                    c[i - k + j] = self.sp.add(c[i - k + j], self.sp.mul(top, rr[j]));
-                }
+            for &(j, rj) in &taps[..nt] {
+                c[i - k + j] = self.sp.add(c[i - k + j], self.sp.mul(top, rj));
             }
         }
         out[..k].copy_from_slice(&c[..k]);
     }
 
     pub fn mul(&self, a: Fe, b: Fe) -> Fe {
+        if self.sp.p == 3 {
+            let (taps, nt) = self.taps();
+            return f3_mul(a, b, self.k as usize, &taps[..nt]);
+        }
         let mut x = [0u64; MAX_K];
         let mut y = [0u64; MAX_K];
         unpack(a, self.k, self.w, &mut x);
@@ -532,42 +554,75 @@ impl OddExt {
         pack(&z[..self.k as usize], self.w)
     }
 
-    /// Inverse by the extended Euclidean algorithm over `F_p`.
+    /// Inverse by the extended Euclidean algorithm over `F_p`, in place on
+    /// fixed arrays (`r0 = m`, `r1 = a`, cofactors `s0`, `s1` of `a`).
     pub fn inv(&self, a: Fe) -> Option<Fe> {
         if a.is_zero() {
             return None;
         }
+        if self.sp.p == 3 {
+            let (taps, nt) = self.taps();
+            return f3_inv(a, self.k as usize, &taps[..nt]);
+        }
         let k = self.k as usize;
         let sp = self.sp;
-        // m(t) = t^k − r(t), ascending.
-        let mut rr = [0u64; MAX_K];
-        unpack(self.r, self.k, self.w, &mut rr);
-        let mut m: Vec<u64> = rr[..k].iter().map(|&v| sp.neg(v)).collect();
-        m.push(1);
-        let mut x = [0u64; MAX_K];
-        unpack(a, self.k, self.w, &mut x);
-        let mut av: Vec<u64> = x[..k].to_vec();
-        trim(&mut av);
-        // r0 = m, r1 = a; s0 = 0, s1 = 1 (coefficients of a).
-        let (mut r0, mut r1) = (m, av);
-        let (mut s0, mut s1) = (vec![], vec![1u64]);
-        while !r1.is_empty() {
-            let (q, r) = divrem(&r0, &r1, &sp);
-            let qs = mul_poly(&q, &s1, &sp);
-            let s2 = sub_poly(&s0, &qs, &sp);
-            r0 = std::mem::replace(&mut r1, r);
-            s0 = std::mem::replace(&mut s1, s2);
+        let deg = |v: &[u64; MAX_K + 1], hint: usize| -> Option<usize> {
+            (0..=hint).rev().find(|&i| v[i] != 0)
+        };
+        let mut r0 = [0u64; MAX_K + 1];
+        let mut r1 = [0u64; MAX_K + 1];
+        let mut s0 = [0u64; MAX_K + 1];
+        let mut s1 = [0u64; MAX_K + 1];
+        for j in 0..k {
+            let v = get_slot(&self.r, j as u32 * self.w, self.w);
+            r0[j] = sp.neg(v);
         }
-        // r0 is a nonzero constant (m irreducible).
-        if r0.len() != 1 {
+        r0[k] = 1;
+        for j in 0..k {
+            r1[j] = get_slot(&a, j as u32 * self.w, self.w);
+        }
+        s1[0] = 1;
+        let mut d0 = Some(k);
+        let mut d1 = deg(&r1, k - 1);
+        let (mut ds0, mut ds1) = (0usize, 0usize);
+        while let Some(e1) = d1 {
+            let inv_lead = sp.inv(r1[e1]);
+            // r0 ← r0 mod r1, s0 ← s0 − q·s1.
+            while let Some(e0) = d0 {
+                if e0 < e1 {
+                    break;
+                }
+                let c = sp.mul(r0[e0], inv_lead);
+                let shift = e0 - e1;
+                for i in 0..=e1 {
+                    if r1[i] != 0 {
+                        r0[i + shift] = sp.sub(r0[i + shift], sp.mul(c, r1[i]));
+                    }
+                }
+                for i in 0..=ds1 {
+                    if s1[i] != 0 {
+                        s0[i + shift] = sp.sub(s0[i + shift], sp.mul(c, s1[i]));
+                    }
+                }
+                ds0 = ds0.max(ds1 + shift).min(k);
+                d0 = if e0 == 0 { None } else { deg(&r0, e0 - 1) };
+            }
+            std::mem::swap(&mut r0, &mut r1);
+            std::mem::swap(&mut s0, &mut s1);
+            std::mem::swap(&mut ds0, &mut ds1);
+            d0 = Some(e1);
+            d1 = deg(&r1, e1);
+        }
+        // r0 is the gcd: a nonzero constant when m is irreducible.
+        if deg(&r0, k) != Some(0) {
             return None;
         }
         let c = sp.inv(r0[0]);
-        let mut out = vec![0u64; k];
-        for (i, &v) in s0.iter().enumerate().take(k) {
-            out[i] = sp.mul(v, c);
+        let mut out = [0u64; MAX_K];
+        for i in 0..k {
+            out[i] = sp.mul(s0[i], c);
         }
-        Some(pack(&out, self.w))
+        Some(pack(&out[..k], self.w))
     }
 
     /// Whether `a` is canonical: slots below `p`, nothing above slot `k`.
@@ -602,6 +657,201 @@ impl OddExt {
     }
 }
 
+// F_3 slots (two bits, 0 = 00, 1 = 01, 2 = 10), all at once: with
+// a = (a1, a0) and b = (b1, b0) per slot, t = (a0 | b1) ^ (a1 | b0),
+// c0 = (a1 | b1) ^ t, c1 = (a0 | b0) ^ t gives c = a + b mod 3 (checked
+// against the full table in the tests); negation swaps the two bits.
+const LO: u64 = 0x5555_5555_5555_5555;
+
+#[inline(always)]
+fn f3_add(a: Fe, b: Fe) -> Fe {
+    let mut out = Fe::ZERO;
+    for l in 0..4 {
+        let (a0, a1) = (a.0[l] & LO, (a.0[l] >> 1) & LO);
+        let (b0, b1) = (b.0[l] & LO, (b.0[l] >> 1) & LO);
+        let t = (a0 | b1) ^ (a1 | b0);
+        let c0 = (a1 | b1) ^ t;
+        let c1 = (a0 | b0) ^ t;
+        out.0[l] = c0 | (c1 << 1);
+    }
+    out
+}
+
+#[inline(always)]
+fn f3_neg(a: Fe) -> Fe {
+    let mut out = Fe::ZERO;
+    for l in 0..4 {
+        out.0[l] = ((a.0[l] & LO) << 1) | ((a.0[l] >> 1) & LO);
+    }
+    out
+}
+
+// Packed GF(3)[t] polynomials of up to 256 coefficients in eight words, for
+// F_{3^k}: products by shifted slot-parallel additions, reduction by
+// folding the part above t^k with the sparse rule t^k = Σ r_j t^j, inverse
+// by the extended Euclidean algorithm on whole words.
+type P8 = [u64; 8];
+
+#[inline(always)]
+fn p8_add(a: &P8, b: &P8, n: usize) -> P8 {
+    let mut out = [0u64; 8];
+    for l in 0..n {
+        let (a0, a1) = (a[l] & LO, (a[l] >> 1) & LO);
+        let (b0, b1) = (b[l] & LO, (b[l] >> 1) & LO);
+        let t = (a0 | b1) ^ (a1 | b0);
+        out[l] = ((a1 | b1) ^ t) | (((a0 | b0) ^ t) << 1);
+    }
+    out
+}
+
+#[inline(always)]
+fn p8_neg(a: &P8, n: usize) -> P8 {
+    let mut out = [0u64; 8];
+    for l in 0..n {
+        out[l] = ((a[l] & LO) << 1) | ((a[l] >> 1) & LO);
+    }
+    out
+}
+
+/// `c·a` for `c ∈ {0, 1, 2}`.
+#[inline(always)]
+fn p8_scale(a: &P8, c: u64, n: usize) -> P8 {
+    match c {
+        0 => [0u64; 8],
+        1 => *a,
+        _ => p8_neg(a, n),
+    }
+}
+
+fn p8_shl(a: &P8, bits: usize, n: usize) -> P8 {
+    let mut out = [0u64; 8];
+    let (w, b) = (bits / 64, bits % 64);
+    for i in (w..n.max(w)).rev() {
+        let mut v = a[i - w] << b;
+        if b > 0 && i > w {
+            v |= a[i - w - 1] >> (64 - b);
+        }
+        out[i] = v;
+    }
+    out
+}
+
+fn p8_shr(a: &P8, bits: usize) -> P8 {
+    let mut out = [0u64; 8];
+    let (w, b) = (bits / 64, bits % 64);
+    for i in 0..8 {
+        if i + w >= 8 {
+            break;
+        }
+        let mut v = a[i + w] >> b;
+        if b > 0 && i + w + 1 < 8 {
+            v |= a[i + w + 1] << (64 - b);
+        }
+        out[i] = v;
+    }
+    out
+}
+
+fn p8_low(a: &P8, bits: usize) -> P8 {
+    let mut out = *a;
+    for (i, limb) in out.iter_mut().enumerate() {
+        let lo = 64 * i;
+        if lo >= bits {
+            *limb = 0;
+        } else if bits - lo < 64 {
+            *limb &= (1u64 << (bits - lo)) - 1;
+        }
+    }
+    out
+}
+
+#[inline(always)]
+fn p8_slot(a: &P8, i: usize) -> u64 {
+    (a[i / 32] >> (2 * (i % 32))) & 3
+}
+
+fn p8_deg(a: &P8) -> Option<usize> {
+    (0..8)
+        .rev()
+        .find(|&l| a[l] != 0)
+        .map(|l| (64 * l + 63 - a[l].leading_zeros() as usize) / 2)
+}
+
+fn p8_is_zero(a: &P8) -> bool {
+    a.iter().all(|&v| v == 0)
+}
+
+fn fe_to_p8(a: Fe) -> P8 {
+    [a.0[0], a.0[1], a.0[2], a.0[3], 0, 0, 0, 0]
+}
+
+/// `a·b` in `F_{3^k}` (`t^k = Σ taps`).
+fn f3_mul(a: Fe, b: Fe, k: usize, taps: &[(usize, u64)]) -> Fe {
+    let n = (4 * k).div_ceil(64).clamp(1, 8);
+    let pa = fe_to_p8(a);
+    let na = p8_neg(&pa, n);
+    let mut acc = [0u64; 8];
+    for j in 0..k {
+        let bj = (b.0[j / 32] >> (2 * (j % 32))) & 3;
+        if bj == 0 {
+            continue;
+        }
+        let t = p8_shl(if bj == 1 { &pa } else { &na }, 2 * j, n);
+        acc = p8_add(&acc, &t, n);
+    }
+    loop {
+        let hi = p8_shr(&acc, 2 * k);
+        if p8_is_zero(&hi) {
+            break;
+        }
+        acc = p8_low(&acc, 2 * k);
+        for &(j, rj) in taps {
+            let t = p8_shl(&p8_scale(&hi, rj, n), 2 * j, n);
+            acc = p8_add(&acc, &t, n);
+        }
+    }
+    Fe([acc[0], acc[1], acc[2], acc[3]])
+}
+
+/// `a^{-1}` in `F_{3^k}` by the extended Euclidean algorithm on packed words.
+fn f3_inv(a: Fe, k: usize, taps: &[(usize, u64)]) -> Option<Fe> {
+    if a.is_zero() {
+        return None;
+    }
+    let n = (2 * (k + 1)).div_ceil(64).clamp(1, 8);
+    // m = t^k − Σ r_j t^j.
+    let mut r0 = [0u64; 8];
+    for &(j, rj) in taps {
+        r0[j / 32] |= ((3 - rj) % 3) << (2 * (j % 32));
+    }
+    r0[k / 32] |= 1u64 << (2 * (k % 32));
+    let mut r1 = fe_to_p8(a);
+    let mut s0 = [0u64; 8];
+    let mut s1 = [0u64; 8];
+    s1[0] = 1;
+    while let Some(d1) = p8_deg(&r1) {
+        let lead = p8_slot(&r1, d1); // its own inverse in F_3
+        while let Some(d0) = p8_deg(&r0) {
+            if d0 < d1 {
+                break;
+            }
+            let c = p8_slot(&r0, d0) * lead % 3;
+            let shift = 2 * (d0 - d1);
+            let negc = (3 - c) % 3;
+            r0 = p8_add(&r0, &p8_shl(&p8_scale(&r1, negc, n), shift, n), n);
+            s0 = p8_add(&s0, &p8_shl(&p8_scale(&s1, negc, n), shift, n), n);
+        }
+        std::mem::swap(&mut r0, &mut r1);
+        std::mem::swap(&mut s0, &mut s1);
+    }
+    if p8_deg(&r0) != Some(0) {
+        return None;
+    }
+    let c = p8_slot(&r0, 0);
+    let out = p8_scale(&s0, c, n);
+    Some(Fe([out[0], out[1], out[2], out[3]]))
+}
+
 fn trim(v: &mut Vec<u64>) {
     while v.last() == Some(&0) {
         v.pop();
@@ -630,32 +880,6 @@ fn divrem(a: &[u64], b: &[u64], sp: &SmallPrime) -> (Vec<u64>, Vec<u64>) {
     trim(&mut r);
     trim(&mut q);
     (q, r)
-}
-
-fn mul_poly(a: &[u64], b: &[u64], sp: &SmallPrime) -> Vec<u64> {
-    if a.is_empty() || b.is_empty() {
-        return vec![];
-    }
-    let mut out = vec![0u64; a.len() + b.len() - 1];
-    for (i, &x) in a.iter().enumerate() {
-        for (j, &y) in b.iter().enumerate() {
-            out[i + j] = sp.add(out[i + j], sp.mul(x, y));
-        }
-    }
-    trim(&mut out);
-    out
-}
-
-fn sub_poly(a: &[u64], b: &[u64], sp: &SmallPrime) -> Vec<u64> {
-    let n = a.len().max(b.len());
-    let mut out = vec![0u64; n];
-    for (i, o) in out.iter_mut().enumerate() {
-        let x = a.get(i).copied().unwrap_or(0);
-        let y = b.get(i).copied().unwrap_or(0);
-        *o = sp.sub(x, y);
-    }
-    trim(&mut out);
-    out
 }
 
 /// `x^{p^j} mod m` style irreducibility over `F_p` (Rabin) for the monic
@@ -867,6 +1091,49 @@ mod tests {
             Fe::from_u64((1 << 7) | (1 << 6) | (1 << 3) | 1)
         );
         assert_eq!(binary_modulus(233), Fe([1, 1 << 10, 0, 0]));
+    }
+
+    #[test]
+    fn f3_slot_arithmetic_matches_the_table() {
+        for x in 0..3u64 {
+            for y in 0..3u64 {
+                let a = pack(&[x, y, (x + y) % 3], 2);
+                let b = pack(&[y, x, (2 * x + y) % 3], 2);
+                let s = f3_add(a, b);
+                let mut got = [0u64; 3];
+                unpack(s, 3, 2, &mut got);
+                assert_eq!(got, [(x + y) % 3, (x + y) % 3, (3 * x + 2 * y) % 3]);
+                let n = f3_neg(a);
+                let mut gn = [0u64; 3];
+                unpack(n, 3, 2, &mut gn);
+                assert_eq!(gn, [(3 - x) % 3, (3 - y) % 3, (3 - (x + y) % 3) % 3]);
+            }
+        }
+    }
+
+    /// The packed F_3 product and inverse agree with the generic code.
+    #[test]
+    fn packed_f3_agrees_with_the_generic_path() {
+        let mut rng = StdRng::seed_from_u64(31);
+        for k in [2u32, 5, 31, 32, 33, 40, 64, 101, 127, 128] {
+            let e = odd_modulus(3, k).expect("modulus");
+            let (taps, nt) = e.taps();
+            // The generic path: the same field seen through p = 3 without
+            // the packed shortcut (mul_slices).
+            for _ in 0..20 {
+                let c: Vec<u64> = (0..k).map(|_| rng.next_u64() % 3).collect();
+                let d: Vec<u64> = (0..k).map(|_| rng.next_u64() % 3).collect();
+                let (a, b) = (pack(&c, 2), pack(&d, 2));
+                let mut z = [0u64; MAX_K];
+                e.mul_slices(&c, &d, &mut z);
+                let generic = pack(&z[..k as usize], 2);
+                assert_eq!(f3_mul(a, b, k as usize, &taps[..nt]), generic, "k = {k}");
+                if !a.is_zero() {
+                    let ai = f3_inv(a, k as usize, &taps[..nt]).unwrap();
+                    assert_eq!(e.mul(a, ai), Fe::ONE, "k = {k}");
+                }
+            }
+        }
     }
 
     #[test]
