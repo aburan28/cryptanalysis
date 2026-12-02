@@ -41,3 +41,29 @@ a known plane model.  Not started.
 - (2,..,2)-steps: implemented and certified (2-adic tower is the practical limit).
 - Reconstruction: hyperelliptic done; non-hyperelliptic open (HPS).
 - Odd-ℓ: requirements identified (level-4ℓ or division polynomials); toy genus-2 test proposed.
+
+## 4. HPS port — status (2026‑12‑01, after four rounds)
+
+VALIDATED end-to-end (all to machine/precision limits):
+- theta constants via FLINT acb_theta (1.3e-41 vs brute force); characteristic/index conventions.
+- Rosenhain invariants step (rosenhain.m): reconstructed models PGL2-equivalent to the input curves on two
+  genus-4 hyperelliptic curves, max cross-ratio deviation 0.000e+00 over all 210 quadruples.
+- Universal theta relations: the full 105-block set; rank 29 -> 7-dim Heisenberg sign kernel; coefficients
+  universal across two genus-3 curves (0/105 violations, residual 3e-30).
+- Tritangent structure (rank 7/kernel 3), theta jets vs finite differences 1e-86.
+- Aronhold-Weber bitangents: 25/28 tangent (block "(6)" of the paper's alpha67 family not reproduced).
+
+EXHAUSTIVE NEGATIVES (recorded so they are not repeated):
+- sigma (the Farkas labelling twist) is NOT the obstruction: 40320 group elements tested, 24 make the Farkas
+  values a genuine theta structure (residual 5e-116), but the best Milne gap among them is s10/s9 = 2.85e-2
+  (expected ~1e-100).
+- The missing bitangent is ruled out as the sole cause: treating block (6) as a free line and optimising gives
+  s10/s0 = 2.95e-3, still no gap.
+- ComputeCurve still stops at gammaiinv (rank(N)=10, needs 9).
+
+REMAINING BLOCKER: the Milne relation fails by O(1) for every sigma and bitangent choice; the only input never
+independently cross-checked is the TRITANGENT PLANES (from theta derivatives).  Minimal next step: implement
+Magma's ComputeTritangents via signs.m + azygetic.m (special_fundamental_system, signs_in_derivative_formula)
+with the absolute normalisation of the carry formula, and compare with theta_jets . Pi1^{-1} up to per-plane
+scalars; then instrument Upart/phi/Qpre (rank(phi)=6, dim Qpre=1, perfect-square residual of det(qdual) ~1e-90),
+ideally against a synthetic known (2,3) curve.

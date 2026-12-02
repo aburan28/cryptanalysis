@@ -1,0 +1,1855 @@
+                                          EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA
+                                                           CONSTANTS
+
+                                                   JEROEN HANSELMAN, ANDREAS PIEPER, SAM SCHIAVONE
+
+
+
+
+arXiv:2402.03160v4 [math.AG] 3 Jun 2026
+                                                  Abstract. In this article we give explicit formulas for the equations of
+                                                  a generic genus 4 curve in terms of its theta constants. The method uses
+                                                  the Prym construction and the beautiful classical geometry around it.
+
+
+
+
+                                                                          1. Introduction
+                                            The goal of this article is to provide closed formulas, in the spirit of
+                                          Aronhold–Weber, for recovering explicit equations of a generic genus 4 curve
+                                          C, given the values of its algebraic theta constants. The outcome is a quadric
+                                          Q and a cubic Γ in P3 such that Q ∩ Γ is equal to the image of the canonical
+                                          embedding of C. Our main result is the following (Theorem 4.2 below).
+                                          Theorem. Let C be a generic genus 4 curve over an algebraically closed
+                                          field k of characteristic 0 or of characteristic p with p large enough. There
+                                          are explicit formulas for the equations of C in terms of its theta constants.
+                                          They use only the following algebraic operations: elementary arithmetic,
+                                          taking square roots, and solving linear systems of equations.
+                                            We record the explicit formulas for these equations in Section 4.
+                                          1.1. Theta constants. Recall that over k = C the theta constants of a
+                                          principally polarized abelian variety (p.p.a.v.) of dimension g with (small)
+                                          period matrix τ ∈ Hg are given by the 2g−1 (2g + 1) numbers ϑ δε (0, τ )
+                                                                                                                     
+
+                                          with δ, ε ∈ 12 Zg running through a set  of representatives of pairs in 12 Zg /Zg
+                                          satisfying 4δ t ε ≡ 0 mod 2. Here ϑ δε is the Riemann theta function with
+                                                                                
+                                          characteristics, given by
+                                                                X
+                                                                  exp πi(n + δ)t τ (n + δ) + 2πi(n + δ)t (z + ε) .
+                                                                                                               
+                                                 ϑ δε (z, τ ) =
+                                                              n∈Zg
+                                             Mumford [Mum66] gave a purely algebraic definition of the theta con-
+                                          stants that works over any algebraically closed field k of characteristic ̸= 2.
+                                          He also showed that the theta constants determine the principally polarized
+                                          abelian variety uniquely.
+                                             It is then natural to ask if one can express the equations of a curve C
+                                          in terms of the theta constants of its Jacobian. This problem was classi-
+                                          cally studied by Rosenhain (genus 2) and Aronhold–Weber (plane quartics).
+                                          Later Takase [Tak96] generalized Rosenhain’s work to arbitrary hyperelliptic
+                                          curves. In all these cases they exploit the fact that the moduli space of these
+                                                                                     1
+2                      HANSELMAN, PIEPER, SCHIAVONE
+
+curves equipped with a full level 2 structure is rational. In the hyperelliptic
+case this rationality follows from the existence of Weierstrass equations, and
+for plane quartics the formulas of Aronhold (see Section 2.1) give an explicit
+rational parametrization.
+   In genus 4 we are faced with a different situation, as the moduli space
+of genus 4 curves with a full level 2 structure seems to not be unirational.
+(This will be shown in future work.) This fact may explain why the general
+problem has remained open, only garnering results in special cases. For
+instance, Schottky [Sch88] managed to solve the problem in the case where
+one of the theta constants vanishes, which is equivalent to the canonical
+quadric being a cone.
+   Another phenomenon not appearing in the theory of plane quartics is
+that not every p.p.a.v. is a Jacobian when g ⩾ 4. In fact, a 4-dimensional
+(indecomposable) p.p.a.v. is the Jacobian of a smooth curve if and only if
+the Schottky modular form vanishes [FR70, Chapter 5][Igu81][Fre83].
+   Recall from [FR70, Chapter 5] that the Schottky modular form is related
+to the Prym construction as follows. Given an étale double cover C̃ →
+C, the Prym variety Prym(C̃/C) = ker(Nm : Jac(C̃) → Jac(C))◦ is in a
+natural way a principally polarized abelian variety. In particular, the theta
+constants of Prym(C̃/C) must satisfy the quartic Riemann theta formulas.
+The Schottky modular form is derived from these identities by expressing
+the theta constants of Prym(C̃/C) in terms of the theta constants of Jac(C).
+   This suggests that the Prym construction could play a role in the prob-
+lem of reconstructing the curve from the theta constants, and this is the
+approach we pursue here. Furthermore, we will use a beautiful classical
+geometric construction concerning the Prym due to Caporali, Wirtinger,
+P. Roth (see [Cob29] for a classical textbook reference), and W. P. Milne
+[Mil23]. The modern development was pioneered by Recillas [Rec71] and
+henceforth it is commonly referred to as Recillas’s trigonal construction.
+For further references, see [Cat81][Don81][Leh15][BS20].
+
+
+1.2. Motivation and applications. In addition to the intrinsic value of
+recovering a genus 4 curve from its theta constants, our formulas also have
+several applications. It is interesting in arithmetic and complex geometry
+to find higher genus curves with special properties, such as endomorphism
+rings, Hodge tensors, and Galois representations. Being able to reconstruct
+a curve from the theta constants (or period matrix) of its Jacobian allows us
+to construct curves having these properties. In the present article we will dis-
+cuss two examples: one curve whose Jacobian is isogenous to a product, and
+one curve with a modular Jacobian (see Section 5). In the recent preprint
+[BHPS25] the authors together with Bouchet found two special families of
+genus 4 curves of Mumford type using our formulas in combination with the
+invariant theoretic techniques of [Bou24, Bou25]. These provide the first
+examples of Shimura families not of PEL-type.
+      EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                 3
+
+1.3. Previous work. The task of recovering a curve from its Jacobian is
+an important aspect of the Schottky problem, and has seen three main
+approaches (see [Gru12] for an overview):
+     (i) The various methods based on Fay’s trisecant identity [Fay73, For-
+         mula (45)][Mum07, Section IIIb];
+    (ii) The Andreotti–Mayer approach, using singularities of the Θ-divisor;
+         and
+   (iii) The Schottky–Jung approach, using Prym varieties.
+The first approach has been the most fruitful so far, with the most signifi-
+cant landmarks being the characterization of Jacobians via the KP-equations
+[Shi86], or via the existence of a trisecant of the Kummer variety [Kri06].
+Furthermore, in the context of the KP-equations, Dubrovin [Dub81] pre-
+sented a method for recovering a curve from its Jacobian using only theta
+functions. Agostini, Çelik, and Eken [AÇE22] have implemented this to nu-
+merically reconstruct a curve of arbitrary genus from the period matrix of
+their Jacobian. They compute theta derivatives up to order 4 to produce de-
+gree 4 polynomials vanishing on the curve. In genus 4 they require Gröbner
+basis computations to write the equations as the intersection of a quadric
+and a cubic.
+   The Andreotti–Mayer approach to the Schottky problem works very well
+in genus four as Jacobians are characterized by the Θ-divisor being singu-
+lar. In the non-hyperelliptic case this singular point is unique and Kempf
+[Kem86] describes a method to reconstruct the curve from the tangent cone
+of this singularity. This was implemented in the work of Chua, Kummer, and
+Sturmfels [CKS18]. In order to find this singular point they need to solve a
+non-linear system for computing the point where both a theta function and
+all its derivatives vanish.
+   The present paper pursues the Schottky–Jung approach and is strongly
+influenced by the ideas of Lehavi [Leh15]. He makes a result of Carporaso–
+Sernesi effective in genus 4, who have proven that a general curve of genus
+g can be recovered from its odd theta hyperplanes [CS03].
+   Lehavi’s method is based on the cartesian diagrams
+                                                  φ
+        S 2 H0 (ΩC (η)) ×H0 (Ω⊗2 ) S 2 H0 (ΩC )       S 2 H0 (ΩC (η))
+                              C
+
+                                                                         (1.1)
+
+                     S 2 H0 (ΩC )                       H0 (Ω⊗2
+                                                             C )
+
+where η runs through all the 255 non-trivial two-torsion points in Jac(C)[2] \ {0}.
+The quadric containing C is recovered from these 255 cartesian squares us-
+ing only linear algebra. However, to recover the cubic, one must find the
+locus where a certain 3 × 4-matrix with linear entries has rank one. Lehavi’s
+paper contains an error, and if one tries to fix it, one is required to solve this
+non-linear system for all the 255 non-zero two torsion points [ÇKRS19, §5.2].
+4                     HANSELMAN, PIEPER, SCHIAVONE
+
+Consequently, Lehavi’s results, despite being geometrically elegant, do not
+immediately provide an efficient algebraic way of recovering the curve.
+   The present paper improves on this method in several respects: we use
+only a single two-torsion point η, and we require no non-linear algebra to
+recover the cubic. Furthermore, we derive the first closed formula for the
+equations of C in terms of the theta constants. In contrast to the papers
+mentioned above, we only use basic algebraic operations, namely elemen-
+tary arithmetic, extraction of square roots, and solving linear systems of
+equations to compute equations for the canonical model of the curve.
+   The formula can be used to perform computations over complex fields
+with high precision. For example by computing the theta constants by first
+employing the duplication formula                                   g
+                                 to reduce to calculating the 2 = 16
+                                δ
+fundamental theta constants ϑ 0 , and then using the work of Elkies and
+Kieffer [EK24]. Consequently, it provides access to many examples arising
+in number theory that were previously beyond the reach of existing methods.
+1.4. Structure of the article. The article is organized as follows. In Sec-
+tion 2 we begin by defining the objects that will play key roles in our con-
+struction. In Section 3 we describe our main result: formulas for the equa-
+tions of a genus 4 curve in terms of the theta constants of its Jacobian.
+In Section 4 we summarize and explicitly write down all the formulas and
+equations involved. In Section 5 we present an explicit computation over a
+finite field, and two examples as an application of our method. Finally, in
+Section 6 we briefly discuss how our method can be generalized to higher
+genus.
+1.5. Acknowledgements. The authors would like to thank Thomas Bouchet,
+Nils Bruin, Edgar Costa, Igor Dolgachev, Noam Elkies, Gavril Farkas, Sam
+Grushevsky, Avi Kulkarni, Elisa Lorenzo Garcı́a, David Lubicz, Martin
+Raum, and Christophe Ritzenthaler for helpful conversations during the
+writing of this article. Furthermore, we thank Brendan Hassett, David
+Lehavi, Bjorn Poonen, and Jeroen Sijsling for reading a previous version
+of the manuscript and giving suggestions to improve the article.
+   The first author is supported by MaRDI, funded by the Deutsche Forschungs-
+gemeinschaft (DFG), project number 460135501, NFDI 29/1. The third au-
+thor was supported by the Simons Collaboration in Arithmetic Geometry,
+Number Theory, and Computation via Simons Foundation grant 550033.
+
+                             2. Preliminaries
+2.1. The Aronhold–Weber formulas in genus 3. We recall the classical
+Aronhold–Weber formulas. Let X/C be a smooth, non-hyperelliptic genus
+3 curve canonically embedded in P2 , and let µ1 , . . . , µ7 be an Aronhold
+set of bitangents of X. By an appropriate choice of projective coordinates
+y0 , y1 , y2 , one can take
+    µ1 : y0 = 0,   µ2 : y1 = 0,    µ3 : y2 = 0,    µ4 : y0 + y1 + y2 = 0 .
+      EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                  5
+
+For the remaining bitangents, write
+                         µ4+i : ai0 y0 + ai1 y1 + ai2 y2 = 0              (2.1)
+for some ai0 , ai1 , ai2 ∈ C, where i ∈ {1, 2, 3}.
+   One can express the coefficients aij of the bitangents in Equation (2.1) in
+terms of theta  constants. For ease of notation, we identify a theta charac-
+teristic ε with the integer i ∈ {0, . . . , 26 − 1} given by
+           
+         δ
+
+
+                 i = 2(ε2 + 2ε1 + 4ε0 ) + 24 (δ2 + 2δ1 + 4δ0 ) ,
+                   
+and write ϑi := ϑ δε for the corresponding theta function with characteristic.
+Using this notation, one can write [Fio16, Theorem 2] in the following form.
+
+Theorem 2.1. With notation as above, the coefficients in Equation (2.1)
+are given by
+                     ϑ33 ϑ5             ϑ21 ϑ49              ϑ7 ϑ35
+            a10 := i         , a11 := i          , a12 := i           ,
+                     ϑ40 ϑ12            ϑ28 ϑ56             ϑ14 ϑ42
+                     ϑ5 ϑ54              ϑ49 ϑ2             ϑ35 ϑ16
+            a20 := i         , a21 := i          , a22 := i           ,   (2.2)
+                     ϑ27 ϑ40            ϑ47 ϑ28             ϑ61 ϑ14
+                      ϑ54 ϑ33           ϑ2 ϑ21              ϑ16 ϑ7
+            a30 := −          , a31 :=          , a32 :=            .
+                      ϑ12 ϑ27          ϑ56 ϑ47            ϑ42 ϑ61
+  Next, following [Dol12, Theorem 6.1.7] there are linear forms u0 , u1 , u2
+determined by the system of linear equations
+           u0 + u1 + u2 + y0 + y1 + y2 = 0,
+           u0     u1    u2
+               +     +      + k1 a10 y0 + k1 a11 y1 + k1 a12 y2 = 0,
+           a10 a11 a12
+           u0     u1    u2                                                (2.3)
+               +     +      + k2 a20 y0 + k2 a21 y1 + k2 a22 y2 = 0,
+           a20 a21 a22
+           u0     u1    u2
+               +     +      + k3 a30 y0 + k3 a31 y1 + k3 a32 y2 = 0.
+           a30 a31 a32
+where the yi are variables and the ki can be found using a certain system
+of equations described in the same theorem. As shown in [Fio16, Corollary
+2], the normalization factors ki automatically become 1 for our choice of the
+Weber moduli aij .
+   With the ui one can write down an equation for X as follows:
+
+Theorem 2.2 ([Dol12, Theorem 6.1.9], [Fio16, Proposition 2]). X is cut
+out by the equation:
+                       4y0 u0 y1 u1 = (y0 u0 + y1 u1 + y2 u2 )2 .
+
+  Moreover, Aronhold–Weber give the equations of all the 28 bitangents of
+X. We will print these formulas together with the odd theta characteristics
+corresponding to the bitangents. To this end, we use the following odd theta
+6                              HANSELMAN, PIEPER, SCHIAVONE
+
+charactistics as an Aronhold system (see [Fio16]):
+                                                                          
+     1 1 1 1              1 0 0 1           1 0 1     1            1 1 0 1
+α1 =               , α2 =            , α3 =               , α4 =                   ,
+     2 1 1 1              2 0 1 1           2 0 0     1            2 1 0 0
+                                                                            
+                          1 1 0 0           1 1 1     0            1 0 1 0
+                     α5 =            , α6 =               , α7 =                   .
+                          2 1 0 1           2 0 1     0            2 1 1 0
+Then, by the theory of Aronhold systems [GH01], the 28 = 7+ 72 odd theta
+                                                                     
+
+characteristics are αi and αij := 7ν=1 αν − αi − αj , i, j = 1, . . . 7, i ̸= j.
+                                 P
+  The equations of the 28 bitangents are now given as follows [Dol12, The-
+orem 6.1.9]:
+y0 = 0    (α1 ),    y1 = 0     (α2 ),     y2 = 0   (α3 ),
+y0 + y 1 + y 2 = 0    (α4 ),
+ai0 y0 + ai1 y1 + ai2 y2 = 0     (α4+i ), i = 1, 2, 3,
+u0 = 0    (α23 ),    u1 = 0     (α13 ),     u2 = 0   (α12 ),
+
+
+y0 + y1 + u2 (α34 ), y0 + y2 + u1 (α24 ), y1 + y2 + u0                  (α14 ),
+u0                                                                                           (2.4)
+    + ki (ai1 y1 + ai2 y2 ) (α1(4+i) ), i = 1, 2, 3
+ai0
+u1
+    + ki (ai0 y0 + ai2 y2 ) (α2(4+i) ), i = 1, 2, 3
+ai1
+u2
+    + ki (ai0 y0 + ai1 y1 ) (α3(4+i) ), i = 1, 2, 3
+ai2
+
+      u0                u1                u2
+                +                 +                 (α67 , α57 , α56 ), i = 1, 2, 3
+1 − ki ai1 ai2     1 − ki ai0 ai2   1 − ki ai0 ai1
+         u0                     u1                   u2
+                     +                     +                       (α45 , α46 , α47 ), i = 1, 2, 3.
+ai0 (1 − ki ai1 ai2 ) ai1 (1 − ki ai0 ai2 ) ai2 (1 − ki ai0 ai1 )
+Remark 2.3. The formulas in [Dol12, Theorem 6.1.9] contain typos that
+will be corrected in a future edition. We thank Igor Dolgachev for providing
+us with these corrections.
+2.2. The Prym canonical map. This section summarizes results from
+the articles [Cat81][BS20]. Let C be a non-hyperelliptic genus 4 curve,
+η ∈ Jac(C)[2] \ {0} be a non-trivial 2-torsion point. The Prym canonical
+map is the map
+                       ϕη : C −→ P(H0 (ΩC (η))) ∼ = P2
+associated to the linear system |ΩC (η)|. The map ϕη is either a ramified
+degree 2 map onto a smooth cubic (the bielliptic case) or a birational map
+onto a singular plane sextic. (For details, see [Cat81, §1].) We will discuss
+the bielliptic case in Section 2.5 below. Thus assume now we are in the
+non-bielliptic case and hence the Prym canonical curve im(ϕη ) is a singular
+plane sextic embedded in P2 . Let b1 : S → P2 be the repeated blow-up of P2
+in the singular points of the Prym canonical curve. Denote by E1 , . . . , Ek
+the total transform of the exceptional divisors of the successive blow-ups.
+       EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                    7
+
+
+On S we can consider the line bundle L = b∗1 OP2 (3) ⊗ O(− kj=1 (rj − 1)Ej )
+                                                           P
+where rj is the multiplicity of the singular point blown up in the jth step.
+The line bundle L induces a map b2 : S → P(H0 (ΩC )) ∼   = P3 whose image,
+which we denote by Γη , is a cubic symmetroid [Cat81, p. 37]. We recall the
+definition of a cubic symmetroid.
+Definition 2.4. A cubic symmetroid is a cubic surface V which is the
+vanishing scheme of the determinant of a symmetric 3 × 3 matrix of linear
+forms. That is, there exists a symmetric 3 × 3 matrix A with entries aij ∈
+k[x0 , . . . , x3 ] homogeneous of degree 1 such that V = V(det(A)).
+   We define a rational map c : P2 99K Γη as the composition of b−1
+                                                                 1 with the
+map b2 : S → Γη . The situation is summarized by the following commutative
+diagram.
+                                       S
+                                  b1          b2
+                                                                      (2.5)
+                          ϕη              c
+                     C         P2                  Γη ⊆ P3
+The map b2 : S → Γη is a blow-up; this follows from the observations in
+[Cat81, p. 37]. Furthermore, the composition c ◦ ϕη : C → P3 is equal to
+the canonical embedding and hence independent of η. This will be shown
+in the proof of Lemma 2.8 below.
+   We will describe the situation for a generic C. In this case, the Prym
+canonical image im(ϕη ) has six nodes that are the pairwise intersection of
+four lines, say n1 , . . . , n4 . The surface S is the blow-up in these six nodes.
+The strict transforms of the ni under b1 are (−2)-curves. These are con-
+tracted by b2 to A1 singularities on Γη .
+   There are two possible degenerate cases. First, it could happen that two
+of the lines ni coincide. In this case, the two corresponding A1 -singularities
+combine to form a single A3 -singularity. Then Γη has three singular points:
+Two of type A1 and one of type A3 .
+   Second, three of the lines ni could coincide. In that case, Γη has one
+singularity of type A1 and one of type A5 . For more details, see [Cat81, p.
+33].
+   The main consequence of Catanese’s construction is the following theorem
+that he attributes to Wirtinger–Coble–Recillas.
+Theorem 2.5. The map η 7→ Γη gives a bijection between:
+    • Jac(C)[2] \ {0}.
+    • Irreducible cubic symmetroids containing the canonical image of C
+      in P3 .
+Proof. See [Cat81, Theorem 1.5].                                                □
+
+2.3. Two linear maps. We will now define a linear map φ that maps
+certain quadratic forms on the right P3 to quadratic forms on the left P2 in
+8                         HANSELMAN, PIEPER, SCHIAVONE
+
+Diagram (2.5). We begin by considering the following cartesian diagram.
+
+        S 2 H0 (ΩC (η)) ×H0 (Ω⊗2 ) S 2 H0 (ΩC )          S 2 H0 (ΩC (η))
+                                C
+
+                                                                             (2.6)
+
+                       S 2 H0 (ΩC )                         H0 (Ω⊗2
+                                                                 C )
+
+where the maps S 2 H0 (ΩC (η)) → H0 (Ω⊗2     2 0            0  ⊗2
+                                       C ), S H (ΩC ) → H (ΩC ) are given
+by multiplication. The injectivity of the right vertical arrow expresses the
+fact that there are no quadrics vanishing on im(ϕη ).
+Definition 2.6. Following Lehavi [Leh15, p. 2] we define VC,η ⊂ S 2 H0 (ΩC )
+as the image of the embedding
+                S 2 H0 (ΩC (η)) ×H0 (Ω⊗2 ) S 2 H0 (ΩC ) ,→ S 2 H0 (ΩC ).
+                                          C
+
+Identifying S 2 H0 (ΩC (η)) ×H0 (Ω⊗2 ) S 2 H0 (ΩC ) with its image VC,η , we define
+                                      C
+Lehavi’s map φ to be the projection map onto the first factor
+                             φ : VC,η → S 2 H0 (ΩC (η)) .
+  From the facts that dim(S 2 H0 (ΩC )) = 10, dim(S 2 H0 (ΩC (η))) = 6 and
+                                                                     ⊗2
+dim(H0 (Ω⊗2                                       2 0             0
+           C )) = 9, and that the bottom map S H (ΩC ) → H (ΩC ) is
+surjective, then dim(VC,η ) = 10 + 6 − 9 = 7. Furthermore, it will later
+turn out to be useful that ker(φ) is one-dimensional and generated by the
+quadratic form Q vanishing on C.
+  Next, we define a right inverse ψ for φ using the following lemma.
+Lemma 2.7. Assume that Γη is generic. Let us denote by Ni ⊂ P             S, i =
+                                                    ∗      ∼  ∗
+1, . . . , 4 the exceptional divisors of b2 . Then b1 O(2) = b2 O(2)⊗OS (− Ni ).
+If Γη is not generic, then the Ni have to be taken with appropriate multi-
+plicities.
+Proof. Consider the curves ni = b1 (Ni ). Then, by the discussion following
+Definition 2.4, the ni ∈ P2 are lines such that the 6 singular points of im(ϕη )
+are the intersection points of pairs from {ni | i = 1, . . . , 4}.
+  By definition of b2 we have an isomorphism
+                                                              
+                                                      6
+                 b∗2 O(1) ∼
+                                                     X
+                          = L = b∗1 OP2 (3) ⊗ OS −       Ej  .
+                                                         j=1
+
+These two facts imply the lemma.                                                 □
+    We define                                 X 
+                     Wη := H0 S, b∗2 O(2) ⊗ OS − Ni
+
+and consider it as a vector subspace of H0 (S, b∗2 O(2)) ∼
+                                                         = S 2 H0 (C, ΩC ). Then,
+Wη is the vector space of quadrics vanishing on the singular locus of Γη . One
+       EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                                9
+
+                                                                                         ∼
+has dim(Wη ) = 6 because there is an isomorphism ψ : S 2 H0 (C, ΩC (η)) −→
+Wη which is defined to be the composition of isomorphisms
+                                      b∗1
+                                      ∼
+S 2 H0 (C, ΩC (η)) ∼
+                   = H0 (P2 , O(2)) → H0 (S, b∗1 O(2)) ∼
+                                                       = H0 (S, b∗2 O(2) ⊗ OS (−
+                                                                                   P
+                                                                                   i Ni )) .
+
+Geometrically this means the following: for any q ∈ S 2 H0 (C, ΩC (η)), the
+image ψ(q) is the unique (up to scaling) quadratic form that cuts out the
+curve
+                      c(V(q)) = b2 (b−1
+                                     1 (V(q))) ⊂ Γη .
+Notice that the map ψ is only well-defined up to multiplication by a scalar
+                                                         ∗      ∼ ∗
+      P of the arbitrary choice of an isomorphism b1 O(2) = b2 O(2) ⊗
+because
+OS (− Ni ). We resolve this ambiguity in the proof of the following lemma
+which shows that ψ is a right-inverse of φ (up to scalar). Indeed, we rescale
+ψ so that φ ◦ ψ = id.
+Lemma 2.8.
+   (i) Wη is a subspace of VC,η .
+  (ii) φ ◦ ψ = α · id for some α ∈ k × .
+Proof. We start by considering the diagram
+                                                      C
+
+                                        ϕη
+                                                      S                                (2.7)
+
+                                             b1           b2
+                                                      c
+                                 P2                               P3
+which commutes by [Cat81, Equation 1.13] and (2.5). Now recall from
+Lemma 2.7 that the definition of ψ is based on the isomorphism
+                                                    !
+                  b∗ O(2) ∼
+                                             X
+                        1 = b∗ O(2) ⊗ OS −
+                                        2        Ni .
+                                                                   i
+
+Restricting this isomorphism to C gives an isomorphism ΩC (η)⊗2 ∼ = Ω⊗2
+                                                                      C ⊗
+OC . (Notice that C cannot go through the nodes of Γη because then Q ∩ Γη
+would be singular.) This, together with the commutativity of (2.7), implies
+that the diagram
+
+                                                          S 2 H0 (ΩC (η))
+                                                  ψ
+
+
+                            S 2 H0 (ΩC )                       H0 (Ω⊗2
+                                                                    C )
+
+commutes after replacing ψ by a suitable scalar multiple, and we assume
+that to be done. From the definition of a fiber product we obtain that
+Wη = im(ψ) ⊆ VC,η , proving (i).
+10                     HANSELMAN, PIEPER, SCHIAVONE
+
+  Since the diagram 2.6 commutes as well, and the map S 2 H0 (ΩC (η)) →
+H (Ω⊗2
+ 0
+     C ) is injective, we conclude that φ ◦ ψ = id , which proves the lemma.
+                                                                          □
+
+2.4. Milne’s bijection. Let C  e → C be the étale double cover associated to
+η ∈ Jac(C)[2] \ {0}, so C
+                        e has genus 7. Since the Prym variety Prym(C/C)e    is
+principally polarized, then, up to quadratic twist, Prym(C/C) is isomorphic
+                                                          e
+to the Jacobian of some genus 3 curve X (see [OU73] and [BR11]). (The
+Schottky–Jung relations imply that the Prym is indecomposable.) Since we
+have an isomorphism
+        H0 (X, ΩX ) ∼
+                    = H0 Jac(X), ΩJac(X)
+                                          
+                                                   
+                    ∼
+                    = H0 Prym(C/C),
+                                  e     ΩPrym(C/C)
+                                               e
+                                                      ∼
+                                                      = H0 (C, ΩC (η))
+by the definition of the Prym variety, the curve X canonically maps to
+P(H0 (C, ΩC (η))) ∼
+                  = P2 .
+Remark 2.9. The Recillas trigonal construction (see [Cob29, §50] or [BS20,
+Lemma 5.6]) gives an explicit geometric construction of X as a plane quartic
+(generic case), but this is not used in the present article.
+   In order to state the main theorem of this section we need the following
+definition. Given a tritangent plane H of C, then H.C = 2D where D
+is a divisor of degree 3. We say that a pair of tritangents H, H ′ differ by
+η ∈ Jac(C)[2] if D − D′ is linearly equivalent to η, where H.C = 2D and
+H ′ .C = 2D′ .
+Theorem 2.10. If X is a plane quartic, there is a bijection
+                                                ∼ 
+  Pairs of tritangent planes of C differing by η → Bitangents of X
+such that for any pair H, H ′ viewed as elements of H0 (C, ΩC ) mapping to
+a bitangent ℓ ⊂ P(H0 (C, ΩC (η))) viewed as an element of H0 (C, ΩC (η)), we
+have:
+    (i) The product HH ′ ∈ S 2 H0 (C, ΩC ) lies in VC,η .
+   (ii) There exists λ ∈ k × such that
+                               φ(HH ′ ) = λℓ2 .                           (2.8)
+Proof. The bijection between pairs of tritangent planes differing by η and
+bitangents of X was discovered by W. P. Milne [Mil23] (see [BS20, Theorem
+7.1] for a modern proof). The assertion (i) is due to Lehavi [Leh15, p. 2]. To
+prove (ii) one can use the argument from [BS20, Theorem 7.1], the geometric
+interpretation of the map ψ, and Lemma 2.8.                                  □
+Remark 2.11. A similar statement holds when X is a hyperelliptic curve.
+The main difference is that one has to replace the bitangents of X with the
+lines through the pairs of Weierstrass points of X in the bijection (see [BS20,
+Section 7.2]).
+      EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                 11
+
+   Milne’s theorem will play a key role in reconstructing the genus 4 curve
+because it links the map φ to the Prym. Since the bitangent lines of X can
+be computed with classical formulas, namely the Schottky–Jung relations
+[FR70, Theorem 1], and the Aronhold-Weber formulas (see section 2.1), the
+information on the righthand side of the identity
+                               φ(HH ′ ) = λℓ2
+can be readily computed, except for the unknown constant λ. A central
+step of our method is to compute the map φ by interpolating this identity
+through ten pairs of tritangent planes and their corresponding bitangents.
+
+2.5. The bielliptic case. We will explain now the modifications that have
+to be made in the bielliptic case. All the facts in this section are due to
+Catanese and Bruin–Sertöz; see [Cat81, (1.9)], [BS20, §4.2] for proofs. Let
+C be a smooth non-hyperelliptic genus 4 curve and η ∈ Jac(C)[2] \ {0}.
+We will say that the pair (C, η) is bielliptic if there is a degree two map
+π : C → E onto a smooth genus 1 curve and a two-torsion point η0 ∈ Jac(E)
+such that π ∗ η0 = η.
+   Then (C, η) is bielliptic if and only if the Prym canonical map ϕη : C →
+P2 factors through a degree two map onto a smooth plane cubic E ⊂ P2 .
+In this situation, one can still obtain Γη as the cone over E with vertex
+corresponding to the one-dimensional subspace
+                        π ∗ H0 (E, ΩE ) ⊂ H0 (C, ΩC ) .
+One still has C ⊂ Γη and the map π : C → E is induced by projecting away
+from the vertex of Γη .
+   On the other hand, Γη is a cubic symmetroid since the two-torsion point
+η0 defines a symmetric determinantal equation for E ⊂ P2 [Dol12, Section
+4.1.3]. But this cubic symmetroid is degenerate in the following sense: when
+writing
+                                         3
+                                                 !!
+                                        X
+                         Γη = V det        Ai xi
+                                         i=0
+with Ai ∈ Mat3,3 (k) symmetric, the matrices Ai are linearly dependent.
+Also, the map c does not exist in the bielliptic case because Γη is not a
+rational surface.
+   Nevertheless, the linear maps φ, ψ are still defined. Indeed, φ was defined
+unconditionally. On the other hand, the map
+                 ψ : S 2 H0 (C, ΩC (η)) → Wη ⊂ S 2 H0 (C, ΩC )
+can be defined by taking Wη to be the set of quadrics that are singular at
+the vertex of Γη . The map ψ is then the map sending a conic to the affine
+cone over it.
+  All the results from the previous sections still hold in the bielliptic case.
+However, the proof of Lemma 2.8 needs a separate argument which we give
+12                      HANSELMAN, PIEPER, SCHIAVONE
+
+now. Indeed, instead of diagram 2.7 we consider the diagram
+
+                                            C
+                                   ϕη
+
+
+                             P2                       P3
+
+where the map P3 99K P2 is the projection away from the vertex of Γη .
+The diagram commutes because, as noted above, this projection induces the
+map C → E. The rest of the proof follows the same line of reasoning as in
+Lemma 2.8.
+
+2.6. Tritangent planes and theta derivatives. In order to compute of
+the tritangent planes on the left-hand side of Equation (2.8), we require
+formulas that express them purely in terms of the theta constants. To derive
+such formulas one begins with the following well-known connection between
+tritangent planes and theta derivatives.
+
+Theorem 2.12. Let C be a smooth curve of genus 4 over C with small
+period matrix τ .                   
+                                    δ
+  For any odd theta characteristic     ∈ 12 Z8 /Z8 , the equation
+                                    ε
+                             4    
+                             X ∂ϑ δ     ε
+                                            (0, τ )xi = 0                   (2.9)
+                                    ∂zi
+                             i=1
+
+defines a tritangent plane for the canonical image of C in the P3 with coor-
+dinates x1 , . . . , x4 . Here the basis for H0 (C, ΩC ) must be the basis induced
+by the isomorphism
+                              Jac(C) ∼= Cg /(Zg + τ Zg ) .
+
+Proof. See, e.g., [Fio16, p. 5].                                                □
+
+   Next, we want to replace the theta derivatives by theta constants. For
+this we begin with the same approach as in the genus 3 case [Fio16]: one
+chooses 5 tritangent planes and applies a coordinate transform that puts
+them into the standard form
+
+                      xi = 0,       x1 + x2 + x3 + x4 = 0.
+
+Then Cramer’s rule expresses the equations for the other tritangent planes
+in terms of determinants of Jacobi matrices of theta functions (see [Fio16,
+Equation (17)] or Equation (3.1) in the present article). The next section
+explains how these determinants can be expressed in terms of theta con-
+stants.
+       EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                                     13
+
+2.7. The generalized Jacobi derivative identity. In this section, we
+introduce Fay’s generalization of Jacobi’s derivative formula. It expresses the
+Jacobian determinant of an azygetic system of odd theta functions evaluated
+at 0 as a polynomial in the theta nullvalues.
+   First, we will recall some definitions from the theory of theta characteris-
+tics. A system of theta characteristics c1 , c2 , c3 ∈ 21 Z2g is called an azygetic
+triple if
+                      e∗ (c1 + c2 + c3 ) = −e∗ (c1 )e∗ (c2 )e∗ (c3 ) ,
+                                                    
+            1 2g                                    δ                t
+where e∗ : 2 Z → {±1} is the parity map                 7→ (−1)4δ ε . More generally,
+                                                    ε
+an arbitrary system of characteristics c1 , . . . , cn is called azygetic if any triple
+contained in c1 , . . . , cn is an azygetic triple.
+   A system of theta characteristics is called essentially independent if every
+sum of a subset of even cardinality of the system is non-zero.
+Definition 2.13. A special fundamental system is a system of 2g + 2 char-
+acteristics m1 , . . . , mg , n1 , . . . , ng+2 ∈ 21 Zg such that:
+      i) m1 , . . . , mg , n1 , . . . , ng+2 is azygetic.
+     ii) The characteristics m1 , . . . , mg are odd.
+    iii) The characteristics n1 , . . . , ng+2 are even.
+   We will now define the left-hand side of the generalized Jacobi derivative
+identity.
+Definition 2.14. Let m1 , . . . , mg ∈ 21 Z2g be a system of odd characteristics.
+The Jacobian nullvalue of m1 , . . . , mg is defined to be the function on the
+Siegel upper half space
+                            D(m1 , . . . , mg ) : Hg −→ C
+given by the formula
+                                                                            !
+                                                    ∂ϑ[mi ]
+          D(m1 , . . . , mg )(τ ) = π −g det                                      (0, τ ) .
+                                                     ∂zj        i,j=1,...,g
+
+  Now if m1 , . . . , mg is azygetic and essentially independent then, for g ⩽ 5,
+D(m1 , . . . , mg ) can be expressed as the following polynomial in the theta
+nullvalues.
+Theorem 2.15. Let g ⩽ 5 and M = {m1 , . . . , mg } be an azygetic essentially
+independent system of odd theta characteristics. Then for all τ ∈ Hg ,
+                                                X       g+2
+                                                        Y
+                    D(m1 , . . . , mg )(τ ) =       ±         ϑ[ni ](0, τ )                   (2.10)
+                                                N       i=1
+where the sum runs over all sets N = {n1 , . . . , ng+2 } such that M ∪ N is a
+special fundamental system.
+   Furthermore, the signs ± are explicit, unique and independent of τ .
+Proof. See [Fro85] for g = 4 and [Fay79] for g ⩽ 5.                                               □
+14                           HANSELMAN, PIEPER, SCHIAVONE
+
+Remark 2.16. The number of terms on the right of Fay’s generalized Ja-
+cobi derivative identity is given by the following table.
+
+                                   g       1 2 3 4 5
+                              no. of terms 1 1 1 2 8
+Remark 2.17. Igusa [Igu80][Igu83] has a conjectural generalization of Fay’s
+generalized Jacobi identity to arbitrary g ⩾ 6. However, as it is known that
+in this case a Jacobian nullvalue D(m1 , . . . , mg ) cannot be a polynomial in
+the theta constants [Fay79, p. 12], Igusa’s conjectural formula has a sum of
+Jacobian nullvalues on the left-hand side.
+   It would be an interesting problem to use Igusa’s conjectural identity
+to express Jacobian nullvalues as rational functions in the theta constants.
+Such expressions must exist by general principles [Igu72, Theorem V.9], but
+they seem to be unknown. For work beyond the azygetic case, see [SM86].
+
+                           3. Reconstructing the curve
+3.1. An auxiliary set of odd theta characteristics. In order to use
+the generalized Jacobi identity (Theorem 2.15) for the computation of the
+pairs of tritangent planes in Equation (2.8) we will need a set of odd theta
+characteristics satisfying certain properties. It is not possible to work with
+an Aronhold system in analogy with genus 3 because Aronhold systems in
+genus 4 consist of even theta characteristics [GH01].
+   Instead, we observe that on the left-hand side of the identity we have the
+Jacobian nullvalue of a set of four azygetic essentially independent odd theta
+characteristics. Trying to optimize the use of the generalized Jacobi identity
+leads us to choose the following auxiliary set of odd theta characteristics.
+Lemma 3.1. Let η ∈ 12 Z8 /Z8 be arbitrary. There exist odd theta character-
+istics ξ1 , . . . , ξ5 , χ1 , χ′1 , . . . , χ10 , χ′10 ∈ 12 Z8 /Z8 such that
+      i) ξ1 , . . . , ξ5 is azygetic and essentially independent.
+     ii) For all i ∈ {1, . . . , 10} the systems ξ1 , . . . , ξ4 , χi and ξ1 , . . . , ξ4 , χ′i are
+         azygetic and essentially independent.
+    iii) For all i one has χi − χ′i = η.
+                                                                                                
+                                                                               0 0 0 0
+Proof. Without loss of generality we can assume that η = 21                                       .
+                                                                               1 0 0 0
+(This is the convention used in, e.g., [FR70].) An explicit answer is then
+given by:
+                                                                            
+          1 1     1 1 0                 1 1       0 1 0                 1 1 1 1 0
+     ξ1 =                ,         ξ2 =                  ,         ξ3 =            ,
+          2 1     1 1 0                 2 0       0 1 0                 2 0 0 1 0
+                                                    
+          1 1     0 1 0                 1 0       1 1 0
+     ξ4 =                ,         ξ5 =                  ,
+          2 0     1 1 0                 2 0       1 0 0
+       EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                                 15
+                                                                                   
+        1 0       1 1 1                 1 0       1 0 1                 1 0        1 0 0
+   χ1 =                  ,         χ2 =                  ,         χ3 =                   ,
+        2 0       1 1 1                 2 0       1 0 0                 2 0        1 0 1
+                                                                                   
+        1 0       1 0 0                 1 0       1 1 0                 1 0        1 1 0
+   χ4 =                  ,         χ5 =                  ,         χ6 =                   ,
+        2 0       1 1 0                 2 0       1 0 0                 2 0        1 0 1
+                                                                                   
+        1 0       1 0 0                 1 0       1 0 1                 1 0        1 1 1
+   χ7 =                  ,         χ8 =                  ,         χ9 =                   ,
+        2 0       1 1 1                 2 0       1 1 0                 2 0        1 0 0
+                      
+        1 0       1 0 0
+  χ10 =
+        2 0       1 0 0
+and χ′i = χi + η for i ∈ {1, . . . , 10}.                                                     □
+Remark 3.2. The answer in the previous proof is found by choosing ξ1 , . . . , ξ5
+suitably and then solving a system of equations over F2 for χ1 , χ′1 , . . . , χ10 , χ′10
+allowing η to be arbitrary.
+                              In the
+                                    end one transforms the characteristics such
+                        0 0 0 0
+that η becomes 12                   .
+                        1 0 0 0
+   One can still see the (affine) linear structure in the shape of the charac-
+teristics χi , χ′i . Indeed, the χi are all the odd theta characteristics whose
+left 2 × 2 block is                        
+                                        0 1
+                                              .
+                                        0 1
+From this observation one sees that one cannot add further pairs χi , χ′i with
+the required properties to the system.
+   For the rest of the article, we define Hi , Hi′ ∈ H0 (C, ΩC ) to be the linear
+forms cutting out the tritangent planes corresponding to χi , χ′i . By con-
+struction, for any i = 1, . . . , 10 the tritangent planes Hi and Hi′ differ by η.
+We denote by ℓi ∈ H0 (C, ΩC (η)) the linear form cutting out the bitangent
+of X that corresponds to (Hi , Hi′ ) under Milne’s bijection (Theorem 2.10).
+   The main point of the special conditions in Lemma 5.1 is that they guar-
+antee that the tritangent planes Hi , Hi′ can be written with simple formulas
+in terms of the theta constants, as we now explain. Indeed, we choose the
+coordinate system for P3 such that the tritangent planes corresponding to
+the odd characteristics ξi , i = 1, . . . , 5 are in normal form
+                                  xi = 0,     i ∈ {0, . . . 3},
+                                 x0 + x 1 + x 2 + x 3 = 0 .
+Then, with the same argument as in [Fio16, Equation (17)] one sees that
+for any i ∈ {1, . . . , 10} the tritangent plane Hi is given by the equation
+
+     D(χi , ξ2 , ξ3 , ξ4 )      D(ξ1 , χi , ξ3 , ξ4 )
+                           x0 +                       x1 +
+     D(ξ5 , ξ2 , ξ3 , ξ4 )      D(ξ1 , ξ5 , ξ3 , ξ4 )
+                                                                                          (3.1)
+                                D(ξ1 , ξ2 , χi , ξ4 )      D(ξ1 , ξ2 , ξ3 , χi )
+                                                      x2 +                       x3 = 0
+                                D(ξ1 , ξ2 , ξ5 , ξ4 )      D(ξ1 , ξ2 , ξ3 , ξ5 )
+16                       HANSELMAN, PIEPER, SCHIAVONE
+
+in this coordinate system. An analogous formula with χi replaced by χ′i
+gives the tritangent planes Hi′ .
+   By Lemma 3.1 the set ξ1 , . . . , ξ5 and all the sets ξ1 , . . . , ξ4 , χi as well
+as ξ1 , . . . , ξ4 , χ′i for i = 1, . . . , 10 are azygetic and essentially independent.
+This implies that the Jacobian nullvalue in our equations for Hi , Hi′ can be
+expressed in terms of theta constants via Theorem 2.15.
+Remark 3.3. The denominators in Equation (3.1) are non-zero for a generic
+curve. But it can happen that they vanish: such curves must exist because
+the corresponding locus in the Satake compactification of the Siegel mod-
+uli space is given by the vanishing locus of a non-zero polynomial in the
+theta constants on the (open) Torelli locus. By [FC14, Theorem 2.3] such
+a polynomial is a section of an ample line bundle. Furthermore, since the
+boundary of the Torelli locus in the Satake compactification has codimen-
+sion two, this locus must be non-empty. Nevertheless, the authors do not
+know an explicit example of such a curve.
+3.2. Finding the quadric. In this section, we describe how to recover
+the quadric Q containing the canonical embedding of C. The first step is
+obtaining the equation for the map φ defined in the diagram (2.6). To do
+this, we construct and solve a linear system as follows.
+   Recall from Theorem 2.10 that
+                                    φ(HH ′ ) = λℓ2
+for any pair of tritangent planes (H, H ′ ) that maps to a bitangent ℓ under
+Milne’s bijection.
+Lemma 3.4. For a generic genus 4 curve, the elements Hi Hi′ ∈ VC,η , for
+i = 1, . . . , 10 form a generating set of VC,η .
+Proof. Since the property is open in the moduli space and the moduli space
+is irreducible, it suffices to show that one genus 4 curve satisfies the condition
+of the lemma. We will give an example in Example 5.1.                            □
+  Using the knowledge of the equations of the pairs of tritangent planes
+Hi , Hi′ and the corresponding bitangents ℓi for i = 1, . . . , 10, we know ev-
+erything in the equations
+                          φ(Hi Hi′ ) = λi ℓ2i , i = 1, . . . , 10                 (3.2)
+except for the scalars λi . The linear dependencies satisfied by the Hi Hi′ yield
+a homogeneous linear system of equations with unknowns λi . (Recall that
+Hi Hi′ ∈ VC,η and dim(VC,η ) = 7, as mentioned in Section 2.3.) Solving this
+linear system, we recover the linear map φ, and thus the quadric Q from
+ker(φ).
+Lemma 3.5. For a generic genus 4 curve the vector (λ1 , . . . , λ10 ) is uniquely
+determined from this linear system up to a scalar.
+Proof. With the same argument as in Lemma 3.4 it suffices to check that it
+holds for Example 5.1.                                                  □
+      EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                    17
+
+3.3. Finding the cubic symmetroid Γη . In this section, we explain how
+the knowledge of the map
+                        φ : VC,η −→ S 2 H0 (C, ΩC (η))
+can be used to recover the equations of the curve C. As we know that φ
+recovers Q, it remains to explain the calculation of a cubic containing C.
+We begin by giving a connection between the natural right-inverse ψ of φ
+and the Cayley cubic Γη . For this purpose, we will introduce a sextic form
+G which vanishes with multiplicity two on Γη . In this definition we use the
+abbreviations V = H0 (C, ΩC ), W = H0 (C, ΩC (η)).
+   Let G be the homogeneous form that is given by the following composition
+of polynomial maps
+                                         ∨
+                                   ∨ ψ                           disc
+   V ∨ → S 2 (V ∨ ) ∼
+                    = (S 2 V )∨ → VC,η −→ (S 2 W )∨ ∼
+                                                    = S 2 (W ∨ ) −→ k ,      (3.3)
+where the first map is x 7→ x ⊗ x and the map (S 2 V )∨ → VC,η
+                                                           ∨ is dual to the
+
+defining inclusion.
+  Then G has degree 6 because the first map has degree 2, the map disc
+has degree dim(W ) = 3, and all the other maps are linear.
+Remark 3.6. The intuition behind considering the composition
+                                               ∨
+                                         ∨ ψ
+         V ∨ → S 2 (V ∨ ) ∼
+                          = (S 2 V )∨ → VC,η −→ (S 2 W )∨ ∼
+                                                          = S 2 (W ∨ )
+is as follows: we want to understand the image Γη of the map
+                                 c : P2 99K P3 .
+But we do not have access to the map c explicitly; we only have the map
+φ which is linked to the way c transforms quadrics. The best we can do
+starting from a point x ∈ P3 is to form the vector subspace of quadrics
+vanishing at x and, then, apply the map φ. This gives us a linear system of
+conics on P2 from which we can hope to detect whether or not x is in the
+image of c. Dualizing this consideration shows that it is natural to study
+the composition
+                                               ∨
+                                        ∨ ψ
+        V ∨ → S 2 (V ∨ ) ∼
+                         = (S 2 V )∨ → VC,η −→ (S 2 W )∨ ∼
+                                                         = S 2 (W ∨ ) .
+   The next proposition will show that the homogeneous form G is the square
+of a cubic form cutting out the cubic symmetroid.
+Proposition 3.7. One has V(G) = 2Γη .
+Proof. Assume first that (C, η) is not bielliptic. We begin by showing that
+G vanishes on Γη . Let U ⊂ Γη be the complement of the base locus of the
+birational map c−1 : Γη 99K P2 . We will show that G vanishes on the open
+subset U . To that end, let x ∈ U be arbitrary and let y = c−1 (x) ∈ P2
+denote its image. Then x (resp., y) gives a non-zero vector in V ∨ (resp.,
+W ∨ ). We claim that under the composition
+                                                   ∨
+                                           ∨ ψ
+       γ : V ∨ → S 2 (V ∨ ) ∼
+                            = (S 2 V )∨ → VC,η −→ (S 2 W )∨ ∼
+                                                            = S 2 (W ∨ ) ,
+18                     HANSELMAN, PIEPER, SCHIAVONE
+
+x maps to a multiple of y ⊗ y.
+  Since Wη is the image of ψ, the map γ factors as
+                                             ψ∨
+         V ∨ → S 2 (V ∨ ) ∼
+                          = (S 2 V )∨ → Wη∨ −→ (S 2 W )∨ ∼
+                                                         = S 2 (W ∨ ) .
+Consider now any quadratic form q ∈ S 2 W vanishing at y. We denote
+by ⟨·, ·⟩W the natural pairing between S 2 W and S 2 (W ∨ ) and define ⟨·, ·⟩V
+similarly. Then we see that
+              ⟨q, γ(x)⟩W = ⟨q, ψ ∨ (x ⊗ x)⟩W = ⟨ψ(q), x ⊗ x⟩V .           (3.4)
+Next, we know that the map ψ is given by pull-pushing quadrics through
+the diagram
+                                                  S
+
+
+                P(H0 (C, ΩC (η))) ∼
+                                  = P2
+                                                  c
+                                                          Γη ,
+
+i.e., the quadratic form ψ(q) is the unique (up to scalar) quadratic form
+vanishing on the curve c(V(q)) ⊂ Γη .
+   Since y = c−1 (x) and q vanishes at y, this implies that ψ(q) vanishes at
+x, i.e.,
+                            ⟨ψ(q), x ⊗ x⟩V = 0 .
+By 3.4 γ(x) must therefore be orthogonal to all the quadratic forms vanishing
+at y and thus is a multiple of y ⊗ y. (It could a priori be zero.) This proves
+the claim.
+   Next, the observation disc(y ⊗ y) = 0 shows that G vanishes on Γη . To
+prove that G vanishes with multiplicity two, one can use the same argu-
+ment with adjugate matrices as in the discussion preceding Theorem 4.1.4
+in [Dol12] to show that γη3 | G2 where γη is a cubic form cutting out Γη .
+This implies that γη2 | G because Γη is irreducible.
+   It remains to show that G ̸= 0. One possible argument would be to
+go through the classification of symmetroid cubic surfaces on [Cat81, §1,
+p. 33] and explicitly verify that G ̸= 0 in every case. Alternatively, we
+propose the following general proof. Choose a plane H ⊂ P3 such that
+Γη ∩ H is smooth. Then the restriction γη|H gives a determinantal equation
+for the smooth plane curve Γη ∩ H. Hence, the theory of determinantal
+equations from Dolgachev’s book [Dol12, Section 4.1.2] applies. The degree
+six form G|H appears as a special case of the construction preceding [Dol12,
+Theorem 4.1.4] (where it is denoted by det(N )). In loc. cit. he proves that
+this polynomial is non-zero. Therefore, we conclude that G|H ̸= 0 and thus
+G ̸= 0. This proves the non-bielliptic case.
+   Assume now that (C, η) is bielliptic. Then Γη is a cone over a smooth
+plane cubic E ⊂ P2 . Furthermore, after applying a coordinate transforma-
+tion that maps the vertex to (0 : 0 : 0 : 1) it is easy to see that V(G) is a
+cone over the same vertex by looking at the resulting equation. (This follows
+      EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                   19
+
+from the fact that in the bielliptic case, ψ maps a conic to the cone over it,
+as mentioned in Section 2.5.) Thus we are reduced to a statement about
+the symmetric determinantal representation of E in P2 . Then Dolgachev’s
+argument applies directly and the proposition follows.                      □
+
+   In order to apply the proposition we need to know the map ψ. So far we
+have explained how to reconstruct the map φ. Now, the map ψ is charac-
+terized by being the right inverse of φ with image Wη . Therefore, it suffices
+to recover the linear subspace Wη ⊂ S 2 V . For that purpose, we have the
+following lemma:
+Lemma 3.8. Let Wη ⊂ S 2 V be as before. Then the orthogonal complement
+Wη⊥ ⊂ S 2 V ∨ is closed under the binary operation
+
+              S 2 V ∨ × S 2 V ∨ → S 2 V ∨ : (Q1 , Q2 ) 7→ (Q♯1 + Q♯2 )♯
+where (·)♯ : S 2 V ∨ → S 2 V corresponds to the map that sends a quadric to its
+dual. (In coordinates, the map (·)♯ is given by the cofactor matrix.)
+Proof. The cubic symmetroids that satisfy the conclusion of the lemma form
+a closed subset of the parameter space of all symmetroids. Therefore, it
+suffices to consider the case where Γη is a Cayley cubic. We may choose
+coordinates such that Γη is given by x0 x1 x2 x3 3i=0 x1i . In this case Wη⊥
+                                                P
+
+consists of those quadratic forms whose Gram matrix is diagonal. Since (·)♯
+is given by taking the cofactor matrix, the lemma follows.                □
+Remark 3.9. Strictly speaking, it is more natural to view (·)♯ as a map
+from S 2 V ∨ to S 2 V ⊗( 4 V ∨ )⊗2 . However, since ( 4 V ∨ ) is one-dimensional,
+                        V                            V
+this is not important for the lemma.
+
+                            4. Explicit formulas
+4.1. The formulas. We now give explicit formulas for the equations of a
+generic genus four curve in terms of its theta constants. We begin with a
+summary of our method, and then give more detailed explanations of the
+individual steps.
+                                                     
+Overview 4.1. Starting with the theta constants ϑC δε of a generic smooth
+genus 4 curve C defined over k, we proceed as follows.
+   (1) Choose a 2-torsion point η ∈ Jac(C)[2].
+                                              Pick a 2-level structure so
+                                    0 0  0 0
+       that η is identified with 12           .
+                                    1 0 0 0
+   (2) Compute the tritangent planes Hi , Hi′ from the Equations (3.1).
+   (3) Compute the theta constants for the plane quartic X via the Schottky–
+       Jung relations
+                           2         
+                       ϑX δε = ϑC 00 δε ϑC 01 δε .
+20                      HANSELMAN, PIEPER, SCHIAVONE
+
+      (4) Compute the 10 bitangent lines ℓi via the Aronhold-Weber
+                                                                   formulas
+          (Section 2.1) from the theta constants ϑX δε .
+      (5) From the Equations (3.2)
+                                φ(Hi Hi′ ) = λi ℓ2i
+          we get a homogeneous linear system of equations that we can solve
+          for the λi .
+
+      (6) From the λi compute a matrix for the linear map φ.
+
+      (7) Compute a generator for ker(φ); call it Q.
+
+      (8) Use Lemma 3.8 to compute Wη .
+
+      (9) We then compute ψ as the unique right inverse of φ with image Wη .
+
+     (10) From ψ compute the degree six polynomial G as defined in the be-
+          ginning of Section 3.3. Compute a square root Γη of G.
+
+     (11) We obtain the desired curve C as the intersection of Q and Γη .
+  We will now make the various steps explicit,
+                                          δ δ δ beginning
+                                                           with (2). As in
+                                                   δ
+Section 2.1 we use the convention that ϑC ε0 ε1 ε2 ε3 = ϑC,i , where
+                                            0 1  2   3
+
+
+           i = 2(ε3 + 2ε2 + 4ε1 + 8ε0 ) + 25 (δ3 + 2δ2 + 4δ1 + 8δ0 ).
+                                                   
+                                     1 0 0 0 0
+   Given the two-torsion point η = 2                  , recall that in the proof
+                                        1 0 0 0
+of ?? 3.1 we chose the following theta characteristics of the genus 4 curve C
+that we want to reconstruct.
+                                                                
+          1 1   1 1 0             1 1     0 1 0             1 1 1 1 0
+     ξ1 =              ,     ξ2 =                ,     ξ3 =            ,
+          2 1   1 1 0             2 0     0 1 0             2 0 0 1 0
+                                            
+          1 1   0 1 0             1 0     1 1 0
+     ξ4 =              ,     ξ5 =                ,
+          2 0   1 1 0             2 0     1 0 0
+and the χi :
+                                                                   
+        1 0      1 1 1            1 0      1 0 1            1 0    1 0 0
+   χ1 =                 ,    χ2 =                 ,    χ3 =               ,
+        2 0      1 1 1            2 0      1 0 0            2 0    1 0 1
+                                                                   
+        1 0      1 0 0            1 0      1 1 0            1 0    1 1 0
+   χ4 =                 ,    χ5 =                 ,    χ6 =               ,
+        2 0      1 1 0            2 0      1 0 0            2 0    1 0 1
+                                                                   
+        1 0      1 0 0            1 0      1 0 1            1 0    1 1 1
+   χ7 =                 ,    χ8 =                 ,    χ9 =               ,
+        2 0      1 1 1            2 0      1 1 0            2 0    1 0 0
+                     
+        1 0      1 0 0
+  χ10 =
+        2 0      1 0 0
+       EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                                21
+
+and χ′i = χi + η for i ∈ {1, . . . , 10}.
+   The tritangent planes Hi , Hi′ correspond to the odd theta characteris-
+tics χi , χ′i . We have shown in Section 3.1 that for any i ∈ {1, . . . , 10} the
+tritangent plane Hi is given by the equation
+
+    D(χi , ξ2 , ξ3 , ξ4 )      D(ξ1 , χi , ξ3 , ξ4 )
+                          x0 +                       x1 +
+    D(ξ5 , ξ2 , ξ3 , ξ4 )      D(ξ1 , ξ5 , ξ3 , ξ4 )
+                                                                                          (4.1)
+                               D(ξ1 , ξ2 , χi , ξ4 )      D(ξ1 , ξ2 , ξ3 , χi )
+                                                     x2 +                       x3 = 0.
+                               D(ξ1 , ξ2 , ξ5 , ξ4 )      D(ξ1 , ξ2 , ξ3 , ξ5 )
+The analogous formula with χi replaced by χ′i gives the tritangent planes
+Hi′ .
+   All D(α, β, γ, δ) can be explicitly written in terms of theta constants
+(?? 3.1, ?? 2.15). One, for example, has
+           D(ξ5 , ξ2 , ξ3 , ξ4 ) = −ϑC,215 ϑC,125 ϑC,213 ϑC,126 ϑC,236 ϑC,111
+                                                                                          (4.2)
+                                    + ϑC,85 ϑC,255 ϑC,87 ϑC,252 ϑC,110 ϑC,237
+and the other expressions are similar.
+  We can now write
+                   X3                  3
+                                       X
+             Hi =      hi,j xj , Hi′ =   h′i,j xj ,           i = 1, . . . , 10.
+                        j=0                   j=0
+
+Next we proceed with step (3). To every pair of theta characteristics
+                                                           
+                 1 0 δ 1 δ2 δ3           ′   1 0 δ 1 δ2 δ3
+            χi =                    , χi =
+                 2 0 ε 1 ε2 ε3               2 1 ε 1 ε2 ε3
+                                                         
+                                             1 δ1 δ2 δ3
+we can associate a theta characteristic ζi = 2              for the genus 3
+                                                 ε1 ε2 ε3
+curve X. Each of the ζi has an associated bitangent line
+                                              2
+                                              X
+                                       ℓi =         bi,j yj                               (4.3)
+                                              i=0
+that we can
+          compute via the Aronhold–Weber formulas from the theta con-
+stants ϑX δε (see Section 2.1). Here we use that [FR70, Theorem 1]
+                              q    
+                         ϑX δε = ϑC 00 δε ϑC 01 δε .
+   Using the same notation as in Equation (2.4), the ten bitangents are then
+given by
+    ℓ1 = y0 , ℓ2 = y0 + y1 + y2 , ℓ3 = a10 y0 + a11 y1 + a12 y2 ,
+    ℓ4 = u1 , ℓ5 = u2 , ℓ6 = y0 + y1 + u2 , ℓ7 = y0 + y2 + u1 ,
+          u1                                u2                           (4.4)
+    ℓ8 =      + k1 (a10 y0 + a12 y2 ), ℓ9 =     + k1 (a10 y0 + a11 y1 ),
+          a11                               a12
+                u0                u1             u2
+    ℓ10 =                 +               +                .
+           1 − k1 a11 a12 1 − k1 a10 a12 1 − k1 a10 a11
+22                       HANSELMAN, PIEPER, SCHIAVONE
+
+   In step (4) we want to get a homogeneous linear system of equations for
+the λi from the Equations (3.2) φ(Hi Hi′ ) = λi ℓ2i . For this purpose, we first
+find the linear relations between the Hi Hi′ . Thus, we form the matrix H □
+whose columns are the entries of the symmetric matrices corresponding to
+Hi Hi′ , i = 1, . . . , 10, and compute its kernel. We have
+
+                 2h1,0 h′1,0               ···            2h10,0 h′10,0
+                                                                                
+          h1,0 h′1,1 + h1,1 h′1,0         ···     h10,0 h′10,1 + h10,1 h′10,0   
+          h1,0 h′1,2 + h1,2 h′1,0         ···     h10,0 h′10,2 + h10,2 h′10,0
+                                                                                
+                                                                                 
+          h1,0 h′1,3 + h1,3 h′1,0                 h10,0 h′10,3 + h10,3 h′10,0
+                                                                                
+                                           ···                                   
+                 2h1,1 h′1,1                              2h10,1 h′10,1
+                                                                                
+      □  1                                ···                                   
+     H :=        ′            ′                   h10,1 h′10,2 + h10,2 h′10,1
+                                                                                 
+          h1,1 h1,2 + h1,2 h1,1
+         2                                ···                                   
+                                                                                 
+          h1,1 h′ + h1,3 h′               ···     h10,1 h′10,3 + h10,3 h′10,1   
+                1,3          1,1                                                
+          
+                2h1,2 h′1,2               ···            2h10,2 h′10,2          
+                                                                                 
+          h1,2 h′ + h1,3 h′               ···     h10,2 h′10,3 + h10,3 h′10,2   
+                 1,3          1,2
+                 2h1,3 h′1,3               ···            2h10,3 h′10,3
+
+and the kernel has dimension 3, as we saw in Section 2.3 that the span of
+the Hi Hi′ has dimension 7. Write
+
+                          span(n1 , n2 , n3 ) := ker(H □ ) .
+
+Next, we write down the matrix L whose columns are the entries of the
+symmetric matrices corresponding to the ℓ2i
+
+                              b21,0                  b210,0
+                                                              
+                                           ···
+                           b1,0 b1,1
+                                          ···     b10,0 b10,1 
+                                                               
+                           b1,0 b1,2      ···     b10,0 b10,2 
+                      L := 
+                            b21,1                   b210,1 
+                                                               
+                                          ···                 
+                           b1,1 b1,2      ···     b10,1 b10,2 
+                              b21,2        ···       b210,2
+
+where the bi,j are as in 4.3. The λi are then found by solving the linear
+system of equations
+                                                    
+                                          L diag(n1 )
+                          span(λ) := ker L diag(n2 )
+                                          L diag(n3 )
+
+because by linearity, any relation between the Hi Hi′ is sent to zero under φ.
+Thus the condition φ(Hi Hi′ ) = λi ℓ2i leads to the linear system as above.
+   (5): From the λi compute a matrix for the linear map φ using the basis
+H1 H1′ , . . . , H7 H7′ on VC,η . (Generically, the Hi Hi′ form a basis; if not, it is
+clear what one needs to change).
+      EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS             23
+
+
+                                        
+                         λ1 0 0 0 0 0 0
+                         0 λ2 0 0 0 0 0 
+                                        
+                         0 0 λ3 0 0 0 0 
+                                        
+                         0 0 0 λ4 0 0 0 
+                                        
+                         0 0 0 0 λ5 0 0 
+                Mφ := L 
+                                        
+                         0 0 0 0 0 λ6 0 
+                                         
+                         0 0 0 0 0 0 λ7 
+                                        
+                        0 0 0 0 0 0 0
+                                        
+                        0 0 0 0 0 0 0
+                          0 0 0 0 0 0 0
+  (6): A generator for ker(φ) will give us a quadratic form Q vanishing on
+the curve C. Indeed, if we write span(v) := ker(Mφ ), then an equation of Q
+will be given by
+                                   X7
+                             Q :=      vi Hi Hi′ .
+                                     i=1
+  (7): We will now use the matrix Mφ we computed to find a Cayley cubic
+Γη cutting out the curve C. For this, we describe how to make Lemma 3.8
+                                        ⊥ ⊂ S 2 V ∨ , that is
+explicit. We first compute a basis for VC,η
+                      span(c1 , c2 , c3 ) := ker((H □ )t ),
+and write down the matrices Q1 , Q2 corresponding to c1 and c2 :
+                                                            
+       2c1,1 c1,2 c1,3  c1,4            2c2,1 c2,2 c2,3  c2,4
+       c1,2 2c1,5 c1,6 c1,7           c2,2 2c2,5 c2,6 c2,7 
+Q1 := 
+       c1,3 c1,6 2c1,8 c1,9  , Q2 :=  c2,3 c2,6 2c2,8 c2,9  .
+                                                             
+
+        c1,4 c1,7 c1,9 2c1,10            c2,4 c2,7 c2,9 2c2,10
+Then, by Lemma 3.8, the symmetric matrix
+                           Q′ := (Q−1   −1 −1
+                                   1 + Q2 )
+
+defines an element of Wη⊥ , which for a generic curve will generate Wη⊥ to-
+               ⊥ .
+gether with VC,η
+   (8): Now we can compute a matrix for ψ by noticing that it is character-
+ized by being a right inverse of φ and having image Wη :
+         q ′ := Q′11 Q′12 Q′13 Q′14 Q′22 Q′23 Q′33 Q′34 Q′44
+                                                                 
+
+                                      −1       
+                                    Mφ        16
+                         Mψ := ′ □
+                                   qH        01×6
+(9): Finally, we can use Mψ to compute the degree six polynomial G from
+the beginning of Section 3.3. Let d be the form given as an element of
+Mat6,1 (k[x0 , x1 , x2 , x3 ]) by
+                                                                 t
+     d := Mψ H1 H1′ H2 H2′ H3 H3′ H4 H4′ H5 H5′ H6 H6′ H7 H7′ ,
+24                     HANSELMAN, PIEPER, SCHIAVONE
+
+and write ∆ for its associated matrix:
+                                          
+                                  d1 d2 d3
+                           ∆ := d2 d4 d5  .
+                                  d3 d5 d6
+Now G is the degree 6 form given as G = det(∆) and we find the cubic
+                                     √
+                               Γη = G
+which, by construction, will be equal to zero on C. Now we have explicitly
+written down Q and Γη such that
+                                 Q ∩ Γη = C.
+  Collecting the formulas given above, we have proven the following theo-
+rem.
+Theorem 4.2. Let C be a generic genus 4 curve over an algebraically closed
+field k of characteristic 0 or of characteristic p with p large enough. The
+explicit formulas above give the equations of C as an intersection of a quadric
+and a Cayley cubic starting from the theta constants. They use only the
+following algebraic operations: Elementary arithmetic, taking square roots,
+and solving linear systems of equations.
+Remark 4.3. These formulas can be seen as an analogue of the result
+of Aronhold–Weber in genus 4. We similarly choose a suitable system of
+odd theta characteristics and describe the coefficients of the corresponding
+bitangents and tritangents involved in terms of the theta constants. To re-
+construct the genus 3 curve, the method of Aronhold–Weber requires you
+to solve the linear system of equations given by Equation (2.3). The com-
+putations needed in order to reconstruct the genus 4 curve are slightly more
+involved, but at their core also only consist of solving linear systems of
+equations (inverting matrices), and elementary algebraic operations.
+4.2. Discussion.
+Remark 4.4. When using     the Schottky–Jung relations one takes a square
+root to compute the ϑX δε . This leads to a sign choice that has to be made
+correctly. For this one can use the discussion following [Gla80, Theorem
+3.1] where Glass makes use of the quartic Riemann theta formulas   to find a
+correct choice of signs. At this point, the assumption that the ϑC δε are the
+theta constants of a genus 4 curve is used. Indeed, the latter implies that
+the Schottky modular form vanishes. By construction
+                                                      of this modular form,
+this is equivalent to requiring that the ϑX δε satisfy the quartic Riemann
+theta formulas.
+   When the theta constants are given in an exact field, then taking square
+roots might lead to an auxilliary field extension. This field extension only
+appears in intermediate steps. The final result of Algorithm 4.1 consists of
+equations defined over the same field as the theta constants.
+      EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                  25
+                                           
+Remark 4.5. If one of the ϑC 00 δε or ϑC 01 δε vanish, then the Schottky–
+Jung relations imply that X has a vanishing even theta-null. This means
+that the curve X becomes hyperelliptic. Our method still works in this
+case by making the following adjustment: the canonical map X → P2 is a
+degree two cover of a smooth  conic ramified in eight points. Replace the
+28 bitangent lines by the 82 = 28 lines through pairs of ramification points
+(see also Remark 2.11).
+   Notice that in this situation, the curve C has a vanishing theta null and
+thus the canonical quadric Q becomes singular.     Conversely, if C has a
+vanishing theta null, we can achieve that ϑC 00 = 0 by choosing the level
+structure appropriately. Thus we can arrange for the curve X to be hyper-
+elliptic.
+
+Remark 4.6. There are three possibilities for the curve C to not be generic
+enough: (i) there is a division by zero in step (2), (ii) the products Hi Hi′ do
+not generate VC,η , or (iii) the λi are not uniquely determined by the linear
+system of equations in step (5). The first situation can occur; see Remark
+3.3. However, the authors do not know if there exist curves exhibiting
+either of the other two phenomena. Using the same strategy as in the proof
+of Lemma 3.4, 3.5, i.e., by producing an example over a finite field, we
+obtained that the open locus in the moduli space given by the negations of
+conditions (ii) and (iii) has non-empty intersection with the following loci:
+     • C has a vanishing even theta constant, i.e., the quadric Q is singular;
+     • Any degeneration of the cubic symmetroid Γη ;
+     • In particular, the bielliptic locus.
+   Furthermore, if the reconstruction fails for one of the three reasons above,
+all hope is not lost—one can choose a different 2-torsion point η and try
+again. As there are 255 possibilities, and every 2-torsion point will only
+give a closed locus (of expected codimension 1) parametrizing curves for
+which the construction can go wrong, we conjecture that for every non-
+hyperelliptic genus 4 curve over a field of characteristic ̸= 2 there exists a
+two-torsion point η ∈ Jac(C)[2] \ {0} such that our reconstruction method
+works.
+
+
+                                5. Examples
+   Although our main result Theorem 4.2 requires the base field k to be
+algebraically closed, with additional information one can recover equations
+over arithmetic base fields. Over finite fields our method can be used to
+recover equations of genus 4 curves from the knowledge of the algebraic
+theta constants. These are defined over a field extension of manageable size
+as the degree of this extension can be bounded using the fact that extensions
+of finite fields have cyclic Galois group. (See [ÇKRS19] for examples of this
+type.)
+26                     HANSELMAN, PIEPER, SCHIAVONE
+
+   In stark contrast, in the number field case the field of definition of the
+algebraic theta constants is typically a huge field extension of degree up to
+                                                       g
+                                        2
+                                                       Y
+               [Sp2g (Z) : Γ(4, 8)] = 2g +g(2g+1)+2g         (22i − 1)
+                                                       i=1
+
+(cf., [Igu72, Chapter V, Theorem 4]). It is therefore imperative to use float-
+ing point approximations to the theta constants. These can be computed
+analytically provided a small period matrix is known.
+    In order to retrieve equations over a number field K, we need more infor-
+mation. If in addition, we are also given a big (g × 2g) period matrix for C
+with respect to a K-rational basis for H0 (C, ΩC ), we can recover equations
+for C defined over K as follows. First applying our theorem, we obtain
+approximate equations for C with coefficients in C. Denote by C   e this com-
+plex curve, which is isomorphic to C over C. Computing the big period
+matrix for C e and comparing it with that of C, we can determine the PGL4
+transformation that changes coordinates on P3 to make the equations of C    e
+defined over K. We then use LLL to recognize the resulting coefficients as
+elements of K. See Examples 5.2 and 5.3 below for concrete applications of
+this process.
+    We now discuss a few examples. First we will construct an example
+over F37 and evaluate the formulas from Section 4 with the aid of Magma.
+(As we construct this example ourselves, and we know the equations of the
+curve already, we do not need to perform steps (1) - (3) to find equations
+for the ℓi and the Hi .) This will on one hand serve to illustrate how the
+construction works in practice and on the other hand complete the proof
+for Lemmas 3.4 and 3.5. (The Magma computations can be found in the
+files Finite-Field-example.m and construct-Finite-Field-example.m
+in [HPS24].)
+
+
+Example 5.1. Consider the plane quartic X ⊂ P2F37 with equation
+
+X : t4 + 14t3 u + 16t3 v + 32t2 u2 + 26t2 uv + 18t2 v 2 + 29tu3 + 4tu2 v + 11tuv 2
+      + 2tv 3 + 26u4 + 16u3 v + 27u2 v 2 + 22uv 3 + 11v 4 = 0.
+
+The curve X was chosen in such a way that all bitangents are rational. This
+was achieved using the Aronhold–Weber formulas and as a consequence, we
+explicitly know equations for all bitangents.
+   Next, using Recillas’s trigonal construction [Rec93, Theorem 2.15] with
+the explicit geometric version of [BS20, Theorem 1.5] one can compute a
+genus 4 curve C with a two-torsion point η such that Jac(X) is isomorphic
+to the Prym. All the explicit properties of the curve C that we claim below
+will be a consequence of this construction.
+       EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                  27
+
+  We find that the canonical embedding of the curve C into P3 is cut out
+by the equations
+
+
+
+0 = 11xw + yz,
+0 = x3 + 3x2 y + 9x2 z + 15x2 w + 23xy 2 + 10xyw + 12xz 2 + 6xzw + 12xw2
+       + 8y 3 + y 2 w + 17yw2 + 11z 3 + 14z 2 w + 7zw2 + 28w3 .
+
+
+
+  We now start performing step (4). The curve C has the following 10
+products of pairs of tritangent planes (Hi , Hi′ ) differing by η. (Note that
+many of these are irreducible quadrics over F37 , but factor as a product of
+two linear forms over F372 .)
+
+
+ H1 H1′ = 2x2 + 9xy + 18xz + 6xw + 8y 2 + 20yz + 5yw + 15z 2 + 23zw + 33w2 ,
+ H2 H2′ = 21x2 + 25xy + 20xz + 29xw + 2y 2 + 32yz + 34yw + 16z 2 + 5zw + 36w2 ,
+ H3 H3′ = 4x2 + 13xy + 28xz + 9xw + 7y 2 + 28yz + 22yw + 19z 2 + 20zw + 33w2 ,
+ H4 H4′ = 30x2 + 27xy + 6xz + 29xw + 28y 2 + 4yz + 16yw + 25z 2 + 4zw + 13w2 ,
+ H5 H5′ = 24x2 + 22xy + 2xz + 32xw + 22y 2 + 4yz + 27yw + 31zw + 21w2 ,
+ H6 H6′ = 9x2 + 16xy + 19xz + 6xw + 17y 2 + 12yz + 14yw + 23z 2 + 15zw + 32w2 ,
+ H7 H7′ = 29x2 + 26xy + 30xz + 36xw + 22y 2 + 34yz + 11yw + 12z 2 + 35zw + 23w2 ,
+ H8 H8′ = 25x2 + 26xy + 30xz + 24xw + 32y 2 + 16yz + 2yw + 28z 2 + 3zw + 33w2 ,
+ H9 H9′ = 8x2 + 30xz + 17xw + 19y 2 + 31yz + 3yw + 23z 2 + 17w2 ,
+     ′
+H10 H10 = 13x2 + 34xy + 28xz + 14y 2 + 13yz + 22yw + 29z 2 + 16zw + 14w2 .
+
+
+
+ (It is important to ensure that the odd theta characteristics corresponding
+to (Hi , Hi′ ) are given by the (χi , χ′i ) from Lemma 3.1.)
+   By explicit computation one checks that the 7 quadratic forms H3 H3′ , . . . , H10 H10
+                                                                                       ′
+
+are linearly independent and thus form a basis of VC,η . This proves Lemma
+3.4.
+   Next, the bitangent lines of X corresponding to (Hi , Hi′ ) under Milne’s
+bijection are given by
+
+
+
+   ℓ1 = 12t + 16u + 23v, ℓ2 = 3t + 19u + 10v, ℓ3 = t + u + v,
+   ℓ4 = 10t + 35u + 23v, ℓ5 = 7t + 17u + 24v, ℓ6 = 23t + 27u + 30v,
+   ℓ7 = 24t + 27u + 31v, ℓ8 = t,              ℓ9 = 35t + 19u + v,
+   ℓ10 = 13t + 17u + 23v .
+28                         HANSELMAN, PIEPER, SCHIAVONE
+
+To recover φ, we first write down the matrices H □ and L.
+                                                                                     
+                   2        23 9 3 8 10 21 15 30                                   33
+                 21        31 10 33 2 16 17 16 21                                 36
+                                                                                     
+                 14        25 14 23 7 14 11 19 10                                 33
+                                                                                     
+                 30        32 3 33 28 2 8 25 2                                    13
+                                                                                     
+               □
+                 24        11 1 16 22 2 32 0 34                                   21
+              H =
+                 9
+                                                                                      
+                            8 28 3 17 6 7 23 26                                   32
+                 29        13 15 18 22 17 24 12 36                                23
+                                                                                     
+                 25        13 15 12 32 8 1 28 20                                  33
+                                                                                     
+                 8          0 15 27 19 34 20 23 0                                 17
+                  13        17 14 0 14 25 11 29 8                                  14
+                                                
+                               33 14 34 34 33 11
+                               9 3 23 28 10 26
+                                                
+                              1 2 2 1 2 1
+                                                
+                              26 34 16 4 19 11
+                                                
+                              12 16 3 30 2 21
+                           L=                  
+                              11 21 11 26 29 12
+                                                 
+                              21 1 8 26 9 36
+                                                
+                              1 0 0 0 0 0
+                                                
+                               4 35 33 28 1 1 
+                               21 35 6 30 5 11
+We then compute the kernel of H □ :
+
+               ker(H □ ) = span((1, 0, 0, 5, 24, 1, 3, 21, 1, 18)t ,
+                                          (0, 1, 0, 20, 17, 11, 14, 22, 33, 30)t ,
+                                          (0, 0, 1, 26, 18, 34, 7, 29, 8, 25)t ).
+Writing n1 , n2 , n3 for the above basis of ker(H □ ) we get
+                                                                                                
+                 33   14   34   34   33    11    0    0    0    0    0    0    0    0 0 0 0 0
+                0     0   0     0    0     0    9    3   23   28   10   26    0    0 0 0 0 0
+                                                                                                
+                0     0   0     0    0     0    0    0    0    0    0    0    1    2 2 1 2 1
+                                                                                                
+             19    22    6   20   21    18    2   14   24    6   10   35   10   33 9 30 13 27
+  L diag(n1 )                                                                                   
+L diag(n2 ) = 29   14   35   17   11    23   19   13   14   29   34   24   31   29 17 22 36 8 
+                
+                                                                                                 
+                11   21   11   26   29    12   10    9   10   27   23   21    4   11 4 33 24 1 
+  L diag(n3 )   
+                26
+                                                                                                 
+                      3   24   4    27    34   35   14    1   31   15   23   36    7 19 34 26 30
+                                                                                                 
+                21    0    0    0    0     0   22    0    0    0    0    0   29    0 0 0 0 0
+                                                                                                
+                4    35   33   28    1     1   21    8   16   36   33   33   32   21 5 2 8 8 
+                  8    1   34   22   16    13    1   14   32   12    2   34    7   24 2 10 14 16
+
+One readily verifies that the left kernel of this matrix is one-dimensional and
+generated by
+                (λ1 , . . . , λ10 ) = (1, 21, 13, 32, 8, 33, 17, 3, 19, 18).
+This suffices to prove Lemma 3.5 and finishes step (4).
+  (5): The matrix Mφ for
+                            φ : VC,η −→ S 2 H0 (C, ΩC (η))
+      EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                   29
+
+is given by                                                 
+                            18 22 30 24 3 2 8
+                          15 17 27 17 0 36 1 
+                                                            
+                          31 24 30 25 0 35 34
+                   Mφ =  17 18 7 35 0 14 22
+                                                             
+                                                            
+                          16 16 32 5 0 19 16
+                            19 20 26 20 0 19 13
+with respect to the basis H3 H3′ , . . . , H10 H10
+                                                ′ of V
+                                                      C,η and the standard (mono-
+                2   0
+mial) basis of S H (C, ΩC (η)).
+  (6): We now compute the kernel of φ which (as expected) is generated by
+the quadratic form Q given by 11xw + yz that we started with.
+  (7): Computing the kernel of (H □ )t we get a 3-dimensional vector space.
+The first two vectors correspond to the matrices:
+                                                                  
+                      1 0 16 29                       0 19 23 22
+                   0 0 14 35                     19 0 17 6 
+            Q1 = 16 14 5 8  , Q2 = 23 17 9 18
+                                                                   
+
+                     29 35 8 17                      22 6 18 2
+and we get the symetric matrix
+                                                        
+                                   16            17 3 10
+                  ′    −1   −1 −1
+                                  17            31 35 17
+                 Q = (Q1 + Q2 ) = 
+                                  3
+                                                         .
+                                                 35 17 25
+                                   10            17 25 26
+   (8): We now use this to compute the matrix representation of ψ,
+                                                      
+                           21 33 35 22 4 35 23
+                          9 29 27 6 0 16 31
+                                                      
+                         35 35 26 17 35 29 26
+                                                      
+                   Mψ =   7   6   10   31  13 36  20 
+                                                       
+                         28 32 17 17 6 0 35
+                                                      
+                         13 6 1 15 29 2 16
+                           35 7 32 3 24 30 26
+(9): Finally, we reconstruct the cubic curve as
+p
+  det(∆) =22x3 + 29x2 y + 13x2 z + 35x2 w + 25xy 2 + 27xyz + 18xyw + 5xz 2 +
+              26xzw + 23xw2 + 28y 3 + 22y 2 z + 22y 2 w + 24yz 2 + 5yzw + 4yw2 +
+          20z 3 + 12z 2 w + 6zw2 + 24w3
+                        
+            d1 d2 d3                                  t
+where ∆ := d2 d4 d5  for d := Mψ H1 H1′ . . . H7 H7′ .
+            d3 d5 d6
+   We now apply ?? 4.2 to two examples of arithmetic interest, demonstrat-
+ing how our formulas can be employed in practical settings. See the files
+Example-Gluing.m and Example-Modular.m in the directory examples/paper-examples
+30                    HANSELMAN, PIEPER, SCHIAVONE
+
+of [HPS24] for the Magma code used to compute these examples. We com-
+puted these examples using Magma V2.29-2 on a Macbook running on Ma-
+cOS Tahoe 26.4.1 with an Apple M2 Chip and 16GB of RAM.
+Example 5.2. (Gluing) Consider the hyperelliptic genus 2 curve
+                  C1 : y 2 = 24x5 + 36x4 − 4x3 − 12x2 + 1
+which has LMFDB label 20736.l.373248.1. From the information on
+the curve’s homepage, we see that the geometric endomorphism algebra
+of Jac(C1 ) is the quaternion algebra B2,3 , i.e., the unique quaternion alge-
+bra over Q ramified at 2 and 3. We look for interesting genus two curves
+C2 such that the quotient of A = Jac(C1 ) × Jac(C2 ) by a maximal isotropic
+subgroup of A[2] is the Jacobian of a smooth genus 4 curve C (possibly up
+to a quadratic twist). Using the criterion of [BK23, Theorem 1.2] one finds
+that, for example, the curve
+            C2 : y 2 = 3x5 − 68x4 + 159x3 + 232x2 − 132x + 16
+has this property. Using the methods of Costa–Mascot–Sijsling–Voight
+                                              √
+[CMSV19], we verify that EndQ0
+                               (Jac(C2 )) ∼
+                                          = Q( 5).
+  Our formulas produce the following equations for the genus 4 curve C:
+      0 = 10x2 + 8xy − 9y 2 − 33z 2 − 30zw − 40w2
+      0 = −6x3 − 2x2 y − xy 2 + 5xz 2 − 22xzw − 5xw2 + 3y 3 + 11yz 2
+             + 10yzw − 11yw2 .
+                                                             √
+By construction we have that End0Q (Jac(C)) ∼   = B2,3 × Q( 5), which we
+verified using the heuristic methods in [CMSV19]. As an additional check,
+we verified that the L-polynomial of C is equal to the product to the L-
+polynomials of C1 and C2 , up to twist, for all primes of good reduction up
+to 1000.
+   A priori the curve will come out in a coordinate system where the equa-
+tions are not defined over Q. Using the knowledge of a big period matrix for
+Jac(C) associated to a Q-rational basis for H0 (C, ΩC ), we found the PGL4
+transformation that changes coordinates into this Q-rational basis.
+   Computing the period matrices to precision 200, the computation took
+1.18 seconds; the time taken by the various steps is given below.
+
+                Step                  Time (seconds)
+                Theta constants            0.15
+                Reconstruction over C      0.47
+                Change of coordinates      0.56
+                Total time                 1.18
+
+
+Example 5.3. (Modular Jacobians) Let f be the modular form orbit with
+LMFDB label 778.2.a.a. We use our method to compute the abelian fourfold
+       EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                     31
+
+that corresponds to it via modularity for RM abelian varieties over Q. This
+abelian variety A is the subvariety of J0 (778) = Jac(X0 (778)) corresponding
+to a 4-dimensional Hecke-invariant subspace. It has RM by the field of Hecke
+eigenvalues which is the totally real subfield of Q(ζ15 ); this is the quartic field
+with LMFDB label 4.4.1125.1. We begin by computing its period matrix
+using Magma’s command Periods. However, this period matrix need not
+correspond to a principally polarized abelian variety: the pullback of the
+principal polarization on J0 (778) is not in general principal.
+   To remedy this, we call the command SomePrincipalPolarizations
+from the ModularCurves GitHub repository [S+ 23]. This produces several
+big period matrix candidates. Evaluating the Schottky modular form on the
+first of these yields a complex number with absolute value 6.2124 · 10−300
+when calculated with precision 300, indicating that this principally polarized
+abelian variety is likely a Jacobian. Applying our method then produces the
+corresponding genus 4 curve, which, after a change of variable, is isomorphic
+to the curve C in P3 given by the following equations.
+
+  0 = x2 − xz − xw − y 2 − yw + 2z 2 + zw − 4w2
+  0 = 2xyw − 2xz 2 − 12xzw − 10xw2 − y 2 z − 2y 2 w + yzw + 4yw2 + 2z 3
+         − 20zw2 − 18w3
+
+As a sanity check for this heuristic example, we compute the places of bad
+reduction of C. Using the methods from [Bou24], we compute the invariants
+of C and in particular the discriminant. The result is 29 · 11330 · 3894 and
+therefore candidates for the primes of bad reduction are 2, 113, and 389.
+However, modulo 113 the given equations reduce to a smooth genus 4 curve,
+although the canonical quadric degenerates to a cone. Thus the primes of
+bad reduction are 2 and 389 as one would expect, since the level of f is
+778 = 2 · 389. As a further sanity check, we have computed and compared
+the local L-factors of f and C for primes up to 1000 and verified that they
+match. A priori the Jacobian of C could have been a quadratic twist of the
+abelian variety corresponding to f , but our computations also showed this
+is not the case.
+   Computing the period matrices to precision 300, the computation took
+1.51 seconds; the time taken by the various steps is given below.
+
+                  Step                  Time (seconds)
+                  Theta constants            0.19
+                  Reconstruction over C      0.51
+                  Change of coordinates      0.81
+                  Total time                 1.51
+
+
+   We thank Noam Elkies for suggesting this example, as well as Edgar Costa
+for his help in computing polarizations.
+32                      HANSELMAN, PIEPER, SCHIAVONE
+
+                               6. Higher genus
+   We will discuss the opportunities and challenges that arise in higher gen-
+era. In work in progress [HPS26] we plan to generalize the Milne corre-
+spondence to arbitrary g. This would give a bijection between pairs of odd
+theta hyperplanes in Pg−1 for C and odd theta hyperplanes in Pg−2 for the
+Prym variety Prym(C, η). Notice that in this context the Prym variety is
+no longer automatically a Jacobian. Nevertheless, one can define odd theta
+hyperplanes for arbitrary p.p.a.v.s; however, these will lack the geometric
+interpretation as multitangents of a canonically embedded curve (unless the
+p.p.a.v. happens to be a Jacobian).
+   This generalization would give formulas for the equations of a generic
+genus 5 curve in terms of its theta constants. Indeed, for g ⩾ 5 the image of
+the canonical embedding of a generic curve of genus g is cut out by quadratic
+equations. For g = 5, one should be able to compute these equations with
+a suitable adaptation of the results in Section 3.2.
+   For g = 6 we also expect that our method works. However, in order to
+get a formula purely in terms of theta constants, it remains to find a formula
+for the Jacobian nullvalues as a rational function in the theta constants; see
+also Remark 2.17.
+   Here we use that in the cartesian diagram
+
+        S 2 H0 (ΩC (η)) ×H0 (Ω⊗2 ) S 2 H0 (ΩC )    S 2 H0 (ΩC (η))
+                              C
+
+                                                                         (6.1)
+
+                     S 2 H0 (ΩC )                       H0 (Ω⊗2
+                                                             C )
+
+
+the vertical maps are injective for a generic curve of genus g = 5, 6 which
+was proven by Donagi [Don92, Theorem 5.1] for g = 5 (here one interprets
+the right vertical map as the codifferential of the Prym map) and Beauville
+[Bea77, Proposition 7.10] for g = 6.
+  For g ⩾ 7 it is not longer true that
+
+                           S 2 H0 (ΩC (η)) → H0 (Ω⊗2
+                                                  C )
+
+is injective (for simple dimension reasons). This means that we can no longer
+view VC,η as a linear subspace of S 2 H0 (C, ΩC ) because here the injectivity
+of the map
+                        S 2 H0 (C, ΩC (η)) → H0 (C, Ω⊗2
+                                                     C )
+
+in (2.6) was crucially used. Nonetheless, one could still use odd theta data
+to produce a system of equations satisfied by the analogues of the unknown
+constants λi from Equation (3.2), but these equations will be quadratic
+instead of linear. Therefore another idea is needed here. We plan to revisit
+this question in the future.
+       EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                          33
+
+Remark 6.1. Lehavi’s method [Leh15] generalizes to genus 5 (see [Leh22])
+but not to genus 6 because the fact that mη is an isomorphism causes prob-
+lems. This is not a restriction for the method of the present paper.
+   In the recent preprint [ÇL24], Lehavi’s technique is pushed to genus 6 and
+7; their approach is based on equations of degree 4.
+
+
+                                     References
+[AÇE22]  Daniele Agostini, Türkü Özlüm Çelik, and Demir Eken. Numerical reconstruc-
+          tion of curves from their Jacobians. In Proceedings of the Conference “Arith-
+          metic, Geometry, Cryptography, and Coding Theory 2021”, volume 779 of Con-
+          temporary Mathematics, pages 1–12, 2022. 3
+[Bea77]   Arnaud Beauville. Variétés de Prym et jacobiennes intermédiaires. Ann. Sci.
+          École Norm. Sup. (4), 10(3):309–391, 1977. URL: http://www.numdam.org/
+          item?id=ASENS_1977_4_10_3_309_0. 32
+[BHPS25] Thomas Bouchet, Jeroen Hanselman, Andreas Pieper, and Sam Schiavone.
+          Mumford-type Shimura curves contained in the Torelli locus, 2025. URL:
+          https://arxiv.org/abs/2510.00093, arXiv:2510.00093. 2
+[BK23]    Nils Bruin and Avinash Kulkarni. On (2,2)-decomposable genus 4 Jacobians,
+          2023. arXiv:2309.01959. 30
+[Bou24]   Thomas Bouchet. Invariants of genus 4 curves. J. Algebra, 660:619–644, 2024.
+          doi:10.1016/j.jalgebra.2024.07.016. 2, 31
+[Bou25]   Thomas Bouchet. Reconstruction of hypersurfaces from their invariants. J.
+          Pure Appl. Algebra, 229(11):28, 2025. Id/No 108109. doi:10.1016/j.jpaa.
+          2025.108109. 2
+[BR11]    Arnaud Beauville and Christophe Ritzenthaler. Jacobians among abelian
+          threefolds: a geometric approach. Math. Ann., 350(4):793–799, 2011. doi:
+          10.1007/s00208-010-0583-6. 10
+[BS20]    Nils Bruin and Emre Sertöz. Prym varieties of genus four curves. Transactions
+          of the American Mathematical Society, 373(1):149–183, 2020. 2, 6, 10, 11, 26
+[Cat81]   Fabrizio Catanese. On the rationality of certain moduli spaces related to curves
+          of genus 4. In Algebraic Geometry: Proceedings of the Third Midwest Alge-
+          braic Geometry Conference held at the University of Michigan, pages 30–50.
+          Springer, 1981. 2, 6, 7, 9, 11, 18
+[ÇKRS19] Türkü Özlüm Çelik, Avinash Kulkarni, Yue Ren, and Mahsa Sayyary
+          Namin. Tritangents and their space sextics. Journal of Algebra, 538:290–
+          311, 2019. URL: https://www.sciencedirect.com/science/article/pii/
+          S0021869319304533, doi:10.1016/j.jalgebra.2019.07.037. 3, 25
+[CKS18] Lynn Chua, Mario Kummer, and Bernd Sturmfels. Schottky algorithms: Clas-
+          sical meets tropical. Mathematics of Computation, 88(319):2541–2558, 2018.
+          URL: http://dx.doi.org/10.1090/mcom/3406. 3
+[ÇL24]   Türkü Özlüm Çelik and David Lehavi. Reconstruction of curves from their
+          theta hyperplanes in genera 6 and 7, 2024. arXiv:2401.02235. 33
+[CMSV19] Edgar Costa, Nicolas Mascot, Jeroen Sijsling, and John Voight. Rigorous com-
+          putation of the endomorphism ring of a Jacobian. Math. Comp., 88(317):1303–
+          1339, 2019. doi:10.1090/mcom/3373. 30
+[Cob29]   Arthur B. Coble. Algebraic geometry and theta functions. AMS Colloquium
+          Publications, 10, 1929. 2, 10
+[CS03]    Lucia Caporaso and Edoardo Sernesi. Characterizing curves by their odd theta-
+          characteristics. J. Reine Angew. Math., 562:101–135, 2003. doi:10.1515/
+          crll.2003.070. 3
+34                      HANSELMAN, PIEPER, SCHIAVONE
+
+[Dol12]   Igor Dolgachev. Classical algebraic geometry: A modern view. Cambridge Uni-
+          versity Press, 2012. 5, 6, 11, 18
+[Don81]   Ron Donagi. The tetragonal construction. Bulletin (New Series) of the Amer-
+          ican Mathematical Society, 4(2):181 – 185, 1981. 2
+[Don92]   Ron Donagi. The fibers of the Prym map. In Curves, Jacobians, and abelian
+          varieties (Amherst, MA, 1990), volume 136 of Contemp. Math., pages 55–125.
+          Amer. Math. Soc., Providence, RI, 1992. doi:10.1090/conm/136/1188194. 32
+[Dub81]   B. A. Dubrovin. Theta functions and non-linear equations. Russ. Math. Surv.,
+          36(2):11–92, 1981. doi:10.1070/RM1981v036n02ABEH002596. 3
+[EK24]    Noam Elkies and Jean Kieffer. A uniform quasi-linear algorithm for evaluating
+          theta functions in any dimension. In preparation, 2024. 4
+[Fay73]   John Fay. Theta Functions on Riemann Surfaces. Lecture Notes in Mathemat-
+          ics 352. Springer Berlin Heidelberg, Berlin, Heidelberg, 1973. 3
+[Fay79]   John Fay. On the Riemann-Jacobi formula. Nachr. Akad. Wiss. Göttingen,
+          5:61–73, 1979. 13, 14
+[FC14]    Gerd Faltings and Ching-Li Chai. Degeneration of Abelian Varieties. Springer,
+          2014. 16
+[Fio16]   Alessio Fiorentino. Weber’s formula for the bitangents of a smooth plane quar-
+          tic. Publications Mathématiques de Besançon, 2016. 5, 6, 12, 15
+[FR70]    Hershel M. Farkas and Harry E. Rauch. Period Relations of Schottky Type on
+          Riemann Surfaces. Annals of Mathematics, 92(3):434–461, 1970. URL: http:
+          //www.jstor.org/stable/1970627. 2, 11, 14, 21
+[Fre83]   Eberhard Freitag. Die Irreduzibilität der Schottkyrelation (Bemerkung zu
+          einem Satz von J. Igusa). Archiv der Mathematik, 40:255– 259, 1983. 2
+[Fro85]   Georg Frobenius. Über die constanten Factoren der Thetareihen. Journal für
+          die reine und angewandte Mathematik, 1885(98):244–263, 1885. 13
+[GH01]    Benedict Gross and Joe Harris. On some geometric constructions related to
+          theta characteristics. In Haruzo Hida, editor, Automorphic Forms, Geometry,
+          and Number Theory, 2001. 6, 14
+[Gla80]   John Glass. Theta constants of genus three. Compositio Mathematica, pages
+          123–137, 1980. 24
+[Gru12]   Samuel Grushevsky. The Schottky problem. In Current developments in al-
+          gebraic geometry. Selected papers based on the presentations at the workshop
+          “Classical algebraic geometry today”, MSRI, Berkeley, CA, USA, January 26–
+          30, 2009, pages 129–164. Cambridge: Cambridge University Press, 2012. 3
+[HPS24]   Jeroen Hanselman, Andreas Pieper, and Sam Schiavone. reconstructing-g4.
+          GitHub repository, https://github.com/JHanselman/reconstructing-g4,
+          2024. 26, 30
+[HPS26]   Jeroen Hanselman, Andreas Pieper, and Sam Schiavone. Reconstructing curves
+          from theta constants. in preparation, 2026. 32
+[Igu72]   Jun-ichi Igusa. Theta functions, volume 194 of Die Grundlehren der mathe-
+          matischen Wissenschaften. Springer-Verlag, New York-Heidelberg, 1972. 14,
+          26
+[Igu80]   Jun-ichi Igusa. On Jacobi’s derivative formula and its generalizations. Ameri-
+          can Journal of Mathematics, 102(2):409–446, 1980. 14
+[Igu81]   Jun-ichi Igusa. On the irreducibility of Schottky’s divisor. J. Fac. Sci. Univ.
+          Tokyo Sect. IA Math., 28:531–545, 1981. 2
+[Igu83]   Jun-ichi Igusa. Multiplicity one theorem and problems related to Jacobi’s for-
+          mula. American Journal of Mathematics, 105(1):157–187, 1983. 14
+[Kem86]   George R. Kempf. The equations defining a curve of genus 4. Proceedings of
+          the American Mathematical Society, 97(2):219–225, 1986. URL: http://www.
+          jstor.org/stable/2046502. 3
+          EQUATIONS OF GENUS 4 CURVES FROM THEIR THETA CONSTANTS                         35
+
+[Kri06]     Igor Moiseevich Krichever. Characterizing jacobians via trisecants of the
+            kummer variety. Annals of Mathematics, 172:485–516, 2006. URL: https:
+            //api.semanticscholar.org/CorpusID:14620917. 3
+[Leh15]     David Lehavi. Effective reconstruction of generic genus 4 curves from their
+            theta hyperplanes. Int. Math. Res. Not. IMRN, (19):9472–9485, 2015. doi:
+            10.1093/imrn/rnu235. 2, 3, 8, 10, 33
+[Leh22]     David Lehavi. Effective reconstruction of generic genus 5 curves from their
+            theta hyperplanes. Experimental Mathematics, 0(0):1–15, 2022. arXiv:https:
+            //doi.org/10.1080/10586458.2022.2041133, doi:10.1080/10586458.2022.
+            2041133. 33
+[Mil23]     William P. Milne. Sextactic Cones and Tritangent Planes of the Same System
+            of a Quadri-Cubic Curve. Proc. London Math. Soc. (2), 21:373–380, 1923.
+            doi:10.1112/plms/s2-21.1.373. 2, 10
+[Mum66]     David Mumford. On the equations defining abelian varieties. I. Invent. Math.,
+            1:287–354, 1966. doi:10.1007/BF01389737. 1
+[Mum07]     David Mumford. Tata Lectures on Theta II. 01 2007. 3
+[OU73]      Frans Oort and Kenji Ueno. Principally polarized abelian varieties of dimension
+            two or three are Jacobian varieties. J. Fac. Sci. Univ. Tokyo Sect. IA Math.,
+            20:377–381, 1973. 10
+[Rec71]     Sevin Recillas. A Relation Between Curves Of Genus 3 And Curves Of
+            Genus 4. ProQuest LLC, Ann Arbor, MI, 1971. Thesis (Ph.D.)–Brandeis
+            University. URL: http://gateway.proquest.com/openurl?url_ver=Z39.
+            88-2004&rft_val_fmt=info:ofi/fmt:kev:mtx:dissertation&res_dat=xri:
+            pqdiss&rft_dat=xri:pqdiss:7130147. 2
+[Rec93]     Sevin Recillas. Symmetric cubic surfaces and curves of genus 3 and 4. Bollettino
+            della Unione Matemàtica Italiana. Serie VII. B, 01 1993. 26
+[S+ 23]     Andrew V. Sutherland et al. ModularCurves. GitHub repository, https://
+            github.com/AndrewVSutherland/ModularCurves, 2023. 31
+[Sch88]     Friedrich Schottky. Ueber specielle Abelsche Functionen vierten Ranges. Jour-
+            nal für die reine und angewandte Mathematik, 1888(103):185–203, 1888. URL:
+            https://doi.org/10.1515/crll.1888.103.185. 2
+[Shi86]     Takahiro Shiota. Characterization of jacobian varieties in terms of soli-
+            ton equations. Inventiones mathematicae, 83(2):333–382, 1986. doi:10.1007/
+            BF01388967. 3
+[SM86]      Riccardo Salvati Manni. On Jacobi’s Formula in the Not Necessarily Azygetic
+            Case. American Journal of Mathematics, 108(4):953–972, 1986. 14
+[Tak96]     Koichi Takase. A generalization of Rosenhain’s normal form for hyperellip-
+            tic curves with an application. Proceedings of the Japan Academy, Series A,
+            Mathematical Sciences, 72(7):162 – 165, 1996. doi:10.3792/pjaa.72.162. 1
+
+   Jeroen Hanselman, RPTU Kaiserslautern-Landau
+   Email address: hanselman@mathematik.uni-kl.de
+
+   Andreas Pieper, Universität Duisburg-Essen
+   Email address: andreas.pieper@uni-due.de
+
+   Sam Schiavone
+   Email address: sam.schiavone@gmail.com
+
