@@ -22,8 +22,12 @@ the walk: over isogeny classes, the ratio of non-hyperelliptic Jacobians to ppav
 remains heuristic — and we verify on complete LMFDB data that the ratio of means equals the mean
 per-class density to within 0.01, with Poisson-level dispersion. (4) We implement the (2,…,2)-isogeny walk over finite fields: starts certified by the full set of quartic Riemann relations (0 violations in ~190 non-degenerate instances at every curve, prime and basis tested), steps validated against the direct theta series and against explicit lattice quotients, and a linear dictionary between theta characteristics and 2-torsion points under which all 2295 Lagrangians are isotropic and which is reproduced under a change of basis. An exact Schottky census of the (2,2,2,2)-quotients of hyperelliptic genus-4 Jacobians (four curves,
 primes 19, 31, 59) finds NO genuine Jacobian quotient at all: every Schottky zero is either an accidental
-zero of a nonzero value (rate ~0.6-0.8/p per kernel; re-certified hits at a second prime have J != 0) or a
-rare coincidence of that law (one triple hit, a ~3 % event). An earlier version of this computation seemed to
+zero of a nonzero value (the nz = 136 hits: over C their J ratios are 0.3-1.5; rate ~0.6-0.8/p per kernel) or a
+TRIVIAL zero: a vanishing theta constant in each of the three CKS cosets makes all three products vanish, so J = 0
+identically. The trivial class contains the walk's "hits" and the nz = 126 ("hyperelliptic-pattern") census states,
+including the single triple hit - these are theta-null ppavs with the Mumford-Poor NUMBER of zeros but not the
+Mumford-Poor configuration, and they are NOT Jacobians. Genuine Jacobians (the start and a reconstructed curve) have
+their 10 zeros in a single coset ([2,0,0]). An earlier version of this computation seemed to
 show a positive, q-independent number of non-hyperelliptic Jacobian quotients; we trace that to a file race
 between concurrent runs (making all primes share one computation), a reversed composition order in the kernel
 bookkeeping (so only 538 distinct kernels had been examined), and accidental zeros modulo single primes. The
@@ -300,13 +304,16 @@ common scale, uniquely, to 10⁻¹¹, while Thomae values from wrong branch poin
 Four curves with rational Weierstrass points, primes 19, 31, 59, corrected word->kernel tracking, race-free scripts.
 All ten runs complete (2295 kernels each): 509 hits in 22 950 (kernel, prime) pairs; per-prime rates 3.1 % (q = 19),
 2.6 % (q = 31), 1.4 % (q = 59) - about 0.6-0.8 over p. Every hit is a genuine level-4 null point (one 1024-pattern
-anchor coset, 0 violations in ~190 fresh relation instances) whose nonzero Schottky value happens to be divisible by
-the chosen prime - an accidental zero. Multi-prime hits are explained by the same law (expected ~2.5 doubles at
-(19,31) and ~0.8 at (31,59); observed 4 and 3) and are refuted at a third prime; the single triple hit is a ~3 %
-coincidence. For the triple hit the scale-invariant Schottky ratio |J|/max|pi_i|^2 is 1.71 (a genuine Jacobian
-gives 1e-24) and the inverse-Thomae reconstruction does not converge, so it is not a Jacobian either. As a
-by-product, the inverse-Thomae reconstruction (branch points from |theta|^4) was validated on two curves to 1e-11.
-ZERO genuine Jacobian quotients; the one-step transfer does not exist.
+anchor coset, 0 violations in ~190 fresh relation instances). The hits split into two classes. (i) States with no
+vanishing even constants (nz = 136): over C their Schottky ratios are 0.3-1.5, so J = 0 mod p is an ACCIDENTAL zero
+of a nonzero value (rate ~0.6-0.8/p; multi-prime hits are consistent with the same law and refuted at a third
+prime). (ii) States with a vanishing constant in EACH of the three CKS cosets (including all nz = 126
+"hyperelliptic-pattern" states and the single triple hit): all three coset products vanish, so J = 0 TRIVIALLY -
+these are theta-null ppavs with the Mumford-Poor number of zeros but not the Mumford-Poor configuration, and they
+are NOT Jacobians. Genuine Jacobians (the start, and a constructed curve with recovered branch points) place their
+10 zeros in a single coset ([2,0,0]). After filtering the trivial zeros: ZERO genuine Jacobian quotients; the
+one-step transfer does not exist. By-product: the inverse-Thomae reconstruction (branch points from |theta|^4) was
+validated on two curves to 1e-11.
 
 Nothing here tests (A2) beyond genus 2 at q <= 5 (the genus-4 mixing question is open).
 
@@ -362,9 +369,9 @@ shared one temporary definition file, so all primes ran the same computation (ma
 duplicating one curve as "two curves"); (b) the word-to-kernel bookkeeping used the forward composition order, so
 the "2295 kernels" were 538 distinct kernels with wrong names; (c) the hits themselves were the accidental zeros
 above; and (d) a transient claim of one genuine hyperelliptic quotient (J = 0 at three primes with 126 nonzero
-constants) was based on an absolute Schottky value dominated by tiny coset products - the scale-invariant ratio is
-1.71, so it is not a Jacobian, and the inverse-Thomae reconstruction confirms it (while the reconstruction tool is
-validated on two genuine curves to 1e-11). All counts and consequences of the early version are withdrawn; the
+constants) was a TRIVIAL Schottky zero (the ten vanishing even theta constants sit one per CKS coset, so all three
+coset products vanish); it is not a Jacobian, and the inverse-Thomae reconstruction does not converge for it (while
+the tool is validated on two genuine curves to 1e-11). All counts and consequences of the early version are withdrawn; the
 structural facts that survive are the 2-adic field tower for long (2,…,2)-chains and the richness of the (2,…,2)-graph
 in hyperelliptic-pattern Jacobian states reached from NON-Jacobian states in the random walk.
 

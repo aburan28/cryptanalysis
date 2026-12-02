@@ -1730,3 +1730,30 @@ This is OPEN. The walk's hyperelliptic hits must be quoted as candidates only (a
 (30(q)) does not depend on it. Next test: apply random level-4 structure changes to a known Jacobian and to the
 step-2 state over C to check the invariance of J = 0 under the structure group as implemented, and compare the
 mod-p J test on a state obtained by an independent route (e.g., the explicit lattice quotient of the composed kernel).
+
+### 30(t) RESOLUTION: TRIVIAL SCHOTTKY ZEROS - the "hyperelliptic-pattern" hits and the walk's hits are not Jacobians
+
+J = (1/2)[(pi1-pi2)^2 + (pi1-pi3)^2 + (pi2-pi3)^2] with pi_i the products over the three CKS cosets (8 even constants
+each). If EACH coset contains a vanishing theta constant, then pi1 = pi2 = pi3 = 0 and J = 0 TRIVIALLY - the
+schottky.py docstring warns of exactly this ("when a whole coset vanishes"). Verified positions of the 10 vanishing
+constants (per-coset counts):
+  step-2 walk state (nz = 126): [1, 1, 1] -> TRIVIAL J = 0. The complex |J|/max|pi|^2 ratio 0.19 is an artefact of
+    the ~1e-16 values (the true J is exactly 0 because the products vanish).
+  census triple hit 'Dshear01 T_22 S T_03 T_22' (nz = 126): [1, 1, 1] -> TRIVIAL J = 0 (not a Jacobian, and not even
+    an accidental zero).
+  census nz = 126 hits generally: trivial-zero candidates (the 13 "hyperelliptic quotients" of the step-1 ppav too).
+  census nz = 136 hits (no zeros): pi's nonzero; over C the J ratios are 0.3-1.5 -> genuine ACCIDENTAL zeros of a
+    nonzero Schottky value (the surviving statistical story).
+  genuine Jacobians (start, and the reconstructed H'): zeros per coset [2, 0, 0] - the Mumford-Poor configuration,
+    with the other two pi's nonzero and equal.
+So the level-4 Schottky test as used has a large kernel: any state with a vanishing constant in every coset is
+declared J = 0. The census's raw J0 counts must be filtered by non-triviality (nz = 136, or nz = 135 with the two
+remaining pi's nonzero and equal). After filtering:
+  - NON-TRIVIAL J = 0 hits: exactly the nz = 136 (and possibly nz = 135) states; they are accidental zeros
+    (verified over C), rate ~0.6-0.8/p; NO genuine Jacobian among them.
+  - TRIVIAL J = 0: the nz <= 134 states with zeros in all cosets, including the walk's steps 2/4 and the "hyperelliptic"
+    (nz = 126) census hits - these are theta-null ppavs with the Mumford-Poor NUMBER of zeros but not the MP
+    configuration; they are not Jacobians.
+FINAL: zero genuine Jacobian quotients anywhere in the experiment. The walk found no Jacobian at all (its "hits" are
+trivial zeros). The accidental-zero statistics of 30(q) stand for the non-trivial hits. This also retracts the
+"walk reaches hyperelliptic Jacobians" claim and the "13 hyperelliptic quotients" of the step-1 ppav.
