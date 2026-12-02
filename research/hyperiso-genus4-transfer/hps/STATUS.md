@@ -134,25 +134,49 @@ The genus-3 theta constants of the Prym are `theta3[c] = sqrt(theta4[c1] theta4[
 **Conclusion: sigma is not the obstruction.** The Milne relation fails by O(1)
 for every parity-preserving relabelling and every tested bitangent choice.
 
-### C. End-to-end ComputeCurve: blocked, and sigma/block-(6) are ruled out
-`run_reconstruct.sage` reproduces theta constants, Farkas thetas and tritangent
-planes, but `ComputeCurve` stops at `gammaiinv` (left kernel of the 10x18
-matrix `N`): rank(N) must be 9 (1-dimensional kernel), but it is 10.
+### C. Tritangent formula route (signs.m + azygetic.m) — implemented, comparison inconclusive
 
-Evidence collected this round:
-* all **40320** elements of the enumerated parity-preserving symplectic group
-  were tested: 24 give valid theta structures (relations at 1e-116), **none**
-  gives a rank-9 gap (best s10/s9 = 2.85e-2);
-* for the best sigma, a **free block-(6) bitangent** (2 parameters, normalised
-  line in P^2, Nelder-Mead, 30 starts) still cannot reach rank 9:
-  best s10/s0 = **2.95e-3**;
-* 3000 random 10-subsets of the 25 validated bitangents (earlier round) give
-  best s10/s9 = 2.9e-2;
-* tritangent normalisation `Pi1^{-1}` vs `Pi1^{-T}`: identical results.
+`port/azygetic.py` now has a working port of:
+* `hyperbolic_splitting`, `Add1at2`, `map_orthogonal`, `map_azygetic`
+  (with a search over the 8x8 free fourth rows; Magma's literal check —
+  "all four rows of azy1*S - azy2 are equal" — is used);
+* `special_fundamental_system`: validated — for random azygetic systems the
+  returned S1, S2 consist of **6 even characteristics** each and both
+  `{azy} u S1` and `{azy} u S2` are **azygetic**; S is symplectic.
 
-So the obstruction is **not** sigma and **not** the missing block-(6) bitangent
-alone.  The two remaining suspects are (i) the tritangent planes computed from
-theta derivatives and (ii) the `Upart/phi/Qpre` chain of the ComputeCurve port.
+`port/test_tritangent_formula.py` tests the Jacobi derivative formula itself:
+for each of the 20 tritangent characteristics and each position k it builds the
+fundamental system, computes the products T1, T2 over S1, S2 and compares
+(s1*T1+s2*T2)/constant[k] with the FLINT derivative vector (in coordinates and
+in the tritangent basis).  **Result: no proportionality** (relative spread
+0.8-2.8), so my S1/S2 sets are not the ones Magma's formula uses (the azygetic
+property alone does not pin them down), and `signs_in_derivative_formula`
+(needs `decompose_symplectic`/`liftSLN`) is still unimplemented.
+
+**However the tritangent normalisation is ruled out as the bug:** the rank(N)=9
+condition is numerically **invariant** under arbitrary GL_4 changes of the
+plane coordinates (the gap is *identical*, 1.393e-01, under 4 random
+transformations M in GL_4(C), planes -> M*planes) and under diagonal
+rescalings.  Since the derivative planes are the actual tritangent planes, any
+normalisation difference cannot explain the failure.
+
+### D. End-to-end ComputeCurve: blocked
+`ComputeCurve` stops at `gammaiinv` (rank(N)=10 instead of 9).  Evidence:
+* all **40320** elements of the parity-preserving symplectic group tested:
+  24 give valid theta structures (relations at 1e-116), **none** gives rank 9
+  (best s10/s9 = 2.85e-2);
+* for the best sigma a **free block-(6) bitangent** (normalised line, 30 starts)
+  still cannot reach rank 9 (best s10/s0 = 2.95e-3);
+* 3000 random 10-subsets of the 25 validated bitangents: best s10/s9 = 2.9e-2;
+* plane normalisation: see C (invariant).
+
+Remaining suspects: (i) the bitangent **indexing/correspondence** with the
+tritangent pairs (the paper's 10 indices [10,23,4,20,17,9,12,1,5,11] pair each
+bitangent with one tritangent pair through Milne's theorem; one of them,
+index 22, is from the broken block (6)); (ii) the equality of my Aronhold-Weber
+list order with the paper's (the list is ordered by the formula, but the
+characteristic labels alpha_i, alpha_ij are fixed only up to the Aronhold
+system).
 
 ## Two smaller port issues found and fixed
 
@@ -173,7 +197,8 @@ cd /Volumes/SSD990/llm/tmp/opencode/hyperiso/hps/port
 /Users/adamburan/.local/bin/sage test_thetas_modular.py       # 300-digit thetas
 /Users/adamburan/.local/bin/sage test_quadric_modular.py      # tritangents, Xnew rank 7
 /Users/adamburan/.local/bin/sage test_bitangents_g3.sage      # 25/28 tangent
-/Users/adamburan/.local/bin/sage test_g3_signs.sage             # relations on genuine data
+/Users/adamburan/.local/bin/sage test_g3_signs.sage          # relations on genuine data
+/Users/adamburan/.local/bin/sage --python test_tritangent_formula.py  # azygetic formula test
 /Users/adamburan/.local/bin/sage run_reconstruct.sage --dps 120   # blocked (see C)
 ```
 
@@ -182,19 +207,19 @@ first use (it builds the calibration curve with Sage's RiemannSurface).
 
 ## Next steps (ordered, minimal)
 
-1. **Validate the tritangent planes independently.** They are the only input to
-   `ComputeCurve` that has never been cross-checked.  Concretely: implement
-   Magma's `ComputeTritangents` via `signs.m` + `azygetic.m`
-   (`special_fundamental_system`, `signs_in_derivative_formula`) for the same
-   ten characteristic pairs and compare with `theta_jets * Pi1^{-1}` up to the
-   per-plane scalars.  The carry-formula route only reproduces ~half of the
-   calibration coefficients, so this needs the absolute normalisation of
-   `signs.m` fixed first.
-2. If the tritangents agree, instrument `ComputeCurve`: check `rank(phi) = 6`,
-   `dim Qpre = 1`, `cond`, and the perfect-square residual of `det(qdual)`
-   (the last is a strong internal consistency check; it should be ~1e-90).
-   A synthetic test (a known smooth quadric + cubic, with tritangents computed
-   algebraically) would isolate a porting bug in that chain.
-3. Block (6) remains 25/28 (paper's alpha_67 formula and Magma's transposed
-   construction both fail the tangency oracle); re-derive from Dolgachev
-   Thm 6.1.9 as a separate, self-contained task.
+1. **Derive the bitangent/tritangent correspondence instead of hardcoding it.**
+   The paper (Section 2.1) indexes the 28 Aronhold-Weber bitangents by the odd
+   theta characteristics alpha_i (i=1..7) and alpha_ij; Magma's
+   [10,23,4,20,17,9,12,1,5,11] is the list of positions matching the ten
+   tritangent pairs in the order of `tritangentsys`.  A robust port should
+   compute the characteristic attached to each bitangent (from the Aronhold
+   system used by `ComputeBitangents`) and pick the ten whose pairs are the
+   tritangent pairs, rather than relying on Magma's ordering.  This is the most
+   likely remaining obstruction, because rank(N) is invariant under all plane
+   normalisations (verified) and no sigma in the full 40320-element group works.
+2. **Block (6)**: still 25/28 (paper's alpha_67 formula and Magma's transposed
+   construction both fail the tangency oracle).  Re-derive from Dolgachev
+   Thm 6.1.9 (the paper notes typos) or fit the three lines numerically
+   (Newton on the singular points of the dual curve).
+3. `signs_in_derivative_formula` (needs `decompose_symplectic` + `liftSLN`):
+   implement to close the formula comparison; not believed to be the blocker.

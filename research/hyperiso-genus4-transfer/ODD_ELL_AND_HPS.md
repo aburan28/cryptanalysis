@@ -67,3 +67,16 @@ Magma's ComputeTritangents via signs.m + azygetic.m (special_fundamental_system,
 with the absolute normalisation of the carry formula, and compare with theta_jets . Pi1^{-1} up to per-plane
 scalars; then instrument Upart/phi/Qpre (rank(phi)=6, dim Qpre=1, perfect-square residual of det(qdual) ~1e-90),
 ideally against a synthetic known (2,3) curve.
+
+## 5. HPS port — round 5 (tritangent normalisation ruled out)
+
+- `special_fundamental_system` implemented and validated (S1/S2 six even characteristics each; {azy}+S1 and
+  {azy}+S2 azygetic; S symplectic).
+- The formula comparison (T1,T2 over S1/S2 vs the FLINT derivative vector) is INCONCLUSIVE (relative spread
+  0.8-2.8): the azygetic property alone does not pin down S1/S2; `signs_in_derivative_formula` unimplemented.
+- DECISIVE NEGATIVE: the rank(N)=9 condition is invariant under arbitrary GL_4 changes of the plane coordinates
+  (4 random M in GL_4(C): identical gap 1.393e-1 every time, also invariant under diagonal rescalings).  Since the
+  derivative planes ARE the geometric tritangent planes, no normalisation difference can explain the failure.
+- Remaining untested ingredient: the BITANGENT <-> TRITANGENT PAIR CORRESPONDENCE (the paper hardcodes
+  [10,23,4,20,17,9,12,1,5,11]; index 22 comes from the broken block (6)).  Next: derive it from the Aronhold
+  characteristics (paper 2.1) and fix block (6) (Dolgachev or numerical fit).

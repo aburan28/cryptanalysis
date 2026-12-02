@@ -178,6 +178,32 @@ def _fourth_row(M, Jm):
     return sol
 
 
+def _extend_variants(azy, Jm):
+    """All extensions obtained by adding any combination of the first three rows
+    to the free fourth row (8 variants); Magma's Solution picks one of them."""
+    M3 = [vec_add(azy[0], azy[1]),
+          vec_add(azy[0], azy[2]),
+          vec_add(vec_add(azy[0], azy[1]), vec_add(azy[2], azy[3]))]
+    w0 = _fourth_row(M3, Jm)
+    out = []
+    for mask in range(8):
+        w = list(w0)
+        for i in range(3):
+            if (mask >> i) & 1:
+                w = vec_add(w, M3[i])
+        M = [m[:] for m in M3] + [w]
+        A4 = [[sum(M[i][k] * Jm[k][j] for k in range(8)) % 2 for j in range(8)] for i in range(4)]
+        K = [list(v) for v in gf2.kernel(A4)]
+        W = [[sum(K[i][k] * Jm[k][l] * K[j][l] for k in range(8) for l in range(8)) % 2
+              for j in range(4)] for i in range(4)]
+        hyp = hyperbolic_splitting(W)
+        hypmat = [hyp[0][0], hyp[0][1], hyp[1][0], hyp[1][1]]
+        HK = gf2.matmul(hypmat, K)
+        Mall = [M[i][:] for i in range(4)] + [HK[i][:] for i in range(4)]
+        out.append([Mall[i] for i in [0, 2, 4, 6, 1, 3, 5, 7]])
+    return out
+
+
 def _extend_to_symplectic(azy, Jm):
     M = [vec_add(azy[0], azy[1]),
          vec_add(azy[0], azy[2]),
@@ -208,18 +234,33 @@ def _char_shift(vec, Minv):
 def map_azygetic(azy1, azy2):
     """Magma map_azygetic: symplectic S with azy1*S = azy2 (rows)."""
     Jm = J(4)
-    M1 = _extend_to_symplectic(azy1, Jm)
-    M2 = _extend_to_symplectic(azy2, Jm)
-    if not _is_symplectic(M1) or not _is_symplectic(M2):
-        raise ValueError("map_azygetic: extension is not symplectic")
+    cands1 = _extend_variants(azy1, Jm)
+    cands2 = _extend_variants(azy2, Jm)
+    picked = None
+    for M1 in cands1:
+        if not _is_symplectic(M1):
+            continue
+        for M2 in cands2:
+            if not _is_symplectic(M2):
+                continue
+            S0 = gf2.matmul(gf2.inv(M1), M2)
+            # Magma's literal check: all four rows of azy1*S - azy2 are equal
+            rows = []
+            for i in range(4):
+                rows.append([(sum(azy1[i][k] * S0[k][j] for k in range(8)) - azy2[i][j]) % 2
+                             for j in range(8)])
+            okall = all(rows[i] == rows[0] for i in range(1, 4))
+            if okall:
+                picked = (M1, M2)
+                break
+        if picked:
+            break
+    if not picked:
+        raise ValueError("map_azygetic: no extension pair matches (azy1*S = azy2)")
+    M1, M2 = picked
     Minv1 = gf2.inv(M1)
     Minv2 = gf2.inv(M2)
     S = gf2.matmul(Minv1, M2)
-    for i in range(4):
-        row = [sum(azy1[i][k] * S[k][j] for k in range(8)) % 2 for j in range(8)]
-        if row != list(azy2[i]):
-            raise ValueError("map_azygetic: first symplectic transformation wrong")
-
     vec1 = gf2.matmul([azy1[0]], Minv1)[0]
     vec2 = gf2.matmul([azy2[0]], Minv2)[0]
     vec1 = _char_shift(vec1, Minv1)
@@ -271,3 +312,51 @@ def _build_with_solution(azy, Jm):
     HK = gf2.matmul(hypmat, K)
     Mall = [M[i][:] for i in range(4)] + [HK[i][:] for i in range(4)]
     return [Mall[i] for i in [0, 2, 4, 6, 1, 3, 5, 7]]
+
+
+def special_fundamental_system(azy):
+    """Port of magma azygetic.m:special_fundamental_system.
+
+    Given an azygetic system azy of 4 odd characteristics (8-vectors), returns
+    (S1, S2, S) where S1, S2 are the two sets of 6 even characteristics such
+    that {azy} u S1 and {azy} u S2 are azygetic, and S is the symplectic
+    transformation into the standard system.
+    """
+    id4 = gf2.identity(4)
+    zer1 = gf2.zeros(4, 1)
+    zer2 = gf2.zeros(4, 2)
+    triang = [[1 if j >= i else 0 for j in range(4)] for i in range(4)]
+    M = [id4[i][:] for i in range(4)] + [triang[i][:] for i in range(4)]      # 8x4
+    N = []
+    for i in range(4):
+        N.append([id4[i][j] for j in range(4)] + [0, 0])
+    for i in range(4):
+        N.append([0, 0, 0, 0] + [triang[i][j] for j in range(4)][0:2])
+    # rebuild N properly: N = [ id 0 ; 0 | triang ] with columns 0..5
+    N = []
+    for i in range(4):
+        N.append([id4[i][0], id4[i][1], id4[i][2], id4[i][3], 0, 0])
+    for i in range(4):
+        N.append([0, 0, 0, 0, triang[i][0], triang[i][1]])
+    # oops: N's right block is 4x2 -> that is wrong; N is 8x6 with rows 1-4 = id|0
+    # and rows 5-8 = 0 | triang.  Rebuild from the Magma expression:
+    #   HorizontalJoin(id, zer2)            -> 4x6
+    #   HorizontalJoin(zer1, HorizontalJoin(triang, zer1)) -> 4x6
+    N = [ [id4[i][0], id4[i][1], id4[i][2], id4[i][3], 0, 0] for i in range(4) ] + \
+        [ [0, triang[i][0], triang[i][1], triang[i][2], triang[i][3], 0] for i in range(4) ]
+    G = [[0 if i == j else 1 for j in range(6)] for i in range(6)]
+    N2 = gf2.matmul(N, G)
+    Mzy = [[M[j][i] for j in range(8)] for i in range(4)]   # Transpose(M)[1..4]
+    S = map_azygetic(Mzy, azy)
+    A = [r[0:4] for r in S[0:4]]
+    B = [r[4:8] for r in S[0:4]]
+    C = [r[0:4] for r in S[4:8]]
+    D = [r[4:8] for r in S[4:8]]
+    d1 = [sum(B[i][k] * A[i][k] for k in range(4)) % 2 for i in range(4)]
+    d2 = [sum(D[i][k] * C[i][k] for k in range(4)) % 2 for i in range(4)]
+    vec = d1 + d2
+    SN = gf2.matmul(S, N)
+    SN2 = gf2.matmul(S, N2)
+    S1 = [vec_add([SN[j][k] for j in range(8)], vec) for k in range(6)]
+    S2 = [vec_add([SN2[j][k] for j in range(8)], vec) for k in range(6)]
+    return S1, S2, S
