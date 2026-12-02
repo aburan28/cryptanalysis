@@ -1,0 +1,4 @@
+# Raw lead-sweep run trees stay out of Git (hashes in runs/SHA256SUMS);
+# their SUMMARY.md, verdict.json and manifest.json are committed.
+l1_rr_presentation/runs/**/cells/
+__pycache__/
