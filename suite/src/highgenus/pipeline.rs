@@ -582,6 +582,9 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
     let seed = spec.seed;
     let mut rng = StdRng::seed_from_u64(seed ^ 0xc0ffee);
     match source {
+        Source::Jacobi if spec.p_bits.is_some() => {
+            prepare_jacobi_large(spec, genus, m, n, &mut rng)
+        }
         Source::Jacobi => {
             let lo = spec.n_bits.0;
             let min_p = spec.min_p.unwrap_or_else(|| {
@@ -951,6 +954,158 @@ fn plant_known<C: IndexCalculusCurveExt>(
         });
     }
     Err("every cofactor multiple of a random class was zero".into())
+}
+
+/// The `jacobi` source at large `p` (`--p-bits`): `y^m = x^n + a` over a
+/// random `p_bits`-bit prime `p ≡ 1 (mod mn)`, `#Jac` from the Jacobi sums
+/// recovered by [`super::cm_jacobi`] (Stickelberger ideal, LLL, root of
+/// unity by congruences), the candidate that kills four random classes,
+/// `N` the largest prime in `--n-bits` found in the Galois-orbit norms.
+fn prepare_jacobi_large(
+    spec: &CurveSpec,
+    genus: u32,
+    m: u32,
+    n: u32,
+    rng: &mut StdRng,
+) -> Result<AnyPrepared, String> {
+    use super::jacobi::{find_prime_subgroup_order, JacobiSumCurve};
+    let p_bits = spec.p_bits.expect("caller checked");
+    if !(8..=256).contains(&p_bits) {
+        return Err(format!("usage: --p-bits must be 8..=256 (got {p_bits})"));
+    }
+    if spec.f.is_some() || spec.order.is_some() || spec.d1.is_some() || spec.p.is_some() {
+        return Err(
+            "usage: --source jacobi --p-bits draws its own p and curve (no --p, --f, --order, \
+             --d1/--d2)"
+                .into(),
+        );
+    }
+    if spec.model == Model::ThreePoint {
+        return Err("usage: --p-bits covers the y^m = x^n + a family, not three-point".into());
+    }
+    let l = (m as u64) * (n as u64);
+    let lo = BigUint::one() << spec.n_bits.0;
+    let hi = BigUint::one() << spec.n_bits.1;
+    let mut last = String::new();
+    for _draw in 0..48 {
+        // p ≡ 1 mod L of p_bits bits.
+        let p = loop {
+            let mut bytes = vec![0u8; p_bits.div_ceil(8) as usize];
+            rng.fill_bytes(&mut bytes);
+            let mut x = BigUint::from_bytes_le(&bytes) & ((BigUint::one() << p_bits) - 1u32);
+            x |= BigUint::one() << (p_bits - 1);
+            let cand = &x - (&x % l) + 1u32;
+            if cand.bits() == p_bits as u64 && is_probable_prime(&cand) {
+                break cand;
+            }
+        };
+        let a = 1 + rng.next_u64() % ((1u64 << 62) - 1);
+        let jc = JacobiSumCurve::PowerSum { m, n, a };
+        let orbits = match super::cm_jacobi::candidate_orbit_norms(&jc, &p) {
+            Ok(o) => o,
+            Err(e) => {
+                last = e.to_string();
+                continue;
+            }
+        };
+        let field = Fp::new_big(&p).map_err(|e| e.to_string())?;
+        let mut coeffs = vec![Fe::ZERO; n as usize + 1];
+        coeffs[0] = field.reduce_u64(a);
+        coeffs[n as usize] = Fe::ONE;
+        let f = Poly::from_fe(coeffs, &field);
+        // Candidate orders: one norm per orbit (usually a single choice).
+        let mut combos: Vec<(BigUint, Vec<BigUint>)> = vec![(BigUint::one(), Vec::new())];
+        for (_, _, norms) in &orbits {
+            let mut next = Vec::new();
+            for (h, ns) in &combos {
+                for nm in norms {
+                    let mut v = ns.clone();
+                    v.push(nm.clone());
+                    next.push((h * nm, v));
+                }
+            }
+            if next.len() > 4096 {
+                return Err("too many candidate orders".into());
+            }
+            combos = next;
+        }
+        // A usable N first (cheap), then the group check (expensive).
+        let viable: Vec<(BigUint, BigUint)> = combos
+            .iter()
+            .filter_map(|(h, norms)| {
+                find_prime_subgroup_order(h, norms, &lo, &hi, 200_000)
+                    .map(|(nn, _)| (h.clone(), nn))
+            })
+            .collect();
+        if viable.is_empty() {
+            last = format!(
+                "no prime subgroup of {}..{} bits found in the orbit norms (an N far below \
+                 #Jac must come from trial division or a short rho; a larger one must be a \
+                 whole orbit norm's prime part)",
+                spec.n_bits.0, spec.n_bits.1
+            );
+            continue;
+        }
+        macro_rules! finish {
+            ($curve:expr, $wrap:path, $g:expr) => {{
+                let curve = $curve;
+                let samples: Vec<_> = (0..4).map(|_| random_class(&curve, $g, rng)).collect();
+                let good: Vec<(BigUint, BigUint)> = viable
+                    .iter()
+                    .filter(|(h, _)| {
+                        samples
+                            .iter()
+                            .all(|r| curve.is_identity(&curve.scalar_mul(h, r)))
+                    })
+                    .cloned()
+                    .collect();
+                let Some((order, nn)) = good.into_iter().next() else {
+                    last = "no candidate order annihilates random classes".into();
+                    continue;
+                };
+                let known = KnownOrder {
+                    valuation: supersingular::valuation(&order, &nn),
+                    n: nn,
+                    order: order.clone(),
+                    formula: "Jacobi sums by Stickelberger and LLL".into(),
+                };
+                let planted = plant_known(&curve, $g, &known, rng)?;
+                let description = format!(
+                    "y^{m} = x^{n} + {a} over F_{p} [Jacobi sums from their Stickelberger ideal \
+                     by LLL in Z[zeta_{l}], {} Galois orbit(s)]",
+                    orbits.len()
+                );
+                return Ok($wrap(Prepared {
+                    p: field.p(),
+                    genus: $g,
+                    m,
+                    description,
+                    order: Some(order),
+                    order_source: Some(
+                        "jacobi-sum: Jacobi sums by Stickelberger + LLL (cm_jacobi), checked by h·R = 0",
+                    ),
+                    planted: Some(planted),
+                    curve,
+                    model: spec.model,
+                    source: Source::Jacobi,
+                    seed: spec.seed,
+                    n_bits: spec.n_bits,
+                    frobenius: None,
+                }));
+            }};
+        }
+        if m == 2 {
+            let curve = HyperellipticCurve::new(field, f).map_err(|e| e.to_string())?;
+            finish!(curve, AnyPrepared::Hec, genus);
+        } else {
+            let curve =
+                SuperellipticCurve::from_squarefree(field, m, f).map_err(|e| e.to_string())?;
+            finish!(curve, AnyPrepared::Super, genus);
+        }
+    }
+    Err(format!(
+        "no {p_bits}-bit Jacobi-sum instance with a prime subgroup in range after 48 draws: {last}"
+    ))
 }
 
 /// `y^2 [+ (h) y] = f over F_q`.
