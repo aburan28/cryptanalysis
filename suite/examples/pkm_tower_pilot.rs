@@ -1196,6 +1196,11 @@ enum Control {
     /// `N(f) = A(X)² − B(X)²(X³ + aX + b)` is `±(X − x_R)·Π(X − x_i)`, so
     /// `e^{(0)}` is quadratic in the `m − 1` unknowns `u` (`rr_system`).
     Rr,
+    /// `Rr` with `E^{(0)}` substituted away: the first level's map is applied
+    /// to the quadrics `e^{(0)}(u)` directly, so the system has `m` fewer
+    /// variables and its first level equations have degree 4 in `u`
+    /// (`rrsub_system`).
+    RrSub,
 }
 
 impl Control {
@@ -1208,6 +1213,7 @@ impl Control {
             Control::Null => "null",
             Control::Sym => "sym",
             Control::Rr => "rr",
+            Control::RrSub => "rrsub",
         }
     }
 }
@@ -1402,6 +1408,10 @@ fn system(
     }
     if control == Control::Rr {
         let (eqs, n, sol) = rr_system(tower, curve, m, target);
+        return (eqs, n, sol, 0..0);
+    }
+    if control == Control::RrSub {
+        let (eqs, n, sol) = rrsub_system(tower, curve, m, target);
         return (eqs, n, sol, 0..0);
     }
     let n = m * t + (m - 2);
@@ -1889,14 +1899,30 @@ fn sym_system(
 /// to `(C(m,k) c^k)_k`. `wix[j]` is the optional saturation variable of a
 /// Velu level (`--sym-saturation`).
 fn sym_tower_levels(tower: &Tower, m: usize, n: usize, wix: &[Option<usize>], p: u64) -> Vec<Pol> {
+    sym_tower_levels_from(tower, m, n, wix, p, &|j: usize| {
+        (0..m).map(|k| Pol::var(n, j * m + k)).collect()
+    })
+}
+
+/// `sym_tower_levels` with each level's `E^{(j)}` given by `level(j)` (a
+/// vector of `m` polynomials: variables, or expressions in other variables
+/// when a level is substituted away, as `rrsub` does with `E^{(0)}`).
+fn sym_tower_levels_from(
+    tower: &Tower,
+    m: usize,
+    n: usize,
+    wix: &[Option<usize>],
+    p: u64,
+    level: &dyn Fn(usize) -> Vec<Pol>,
+) -> Vec<Pol> {
     let t = tower.t;
-    let var = |j: usize, k: usize| Pol::var(n, j * m + k);
     let mut eqs = Vec::new();
     for j in 0..t {
-        let lvl: Vec<Pol> = (0..m).map(|k| var(j, k)).collect();
+        let lvl: Vec<Pol> = level(j);
+        let upper: Option<Vec<Pol>> = (j + 1 < t).then(|| level(j + 1));
         let next_e = |k: usize| -> Pol {
-            if j + 1 < t {
-                var(j + 1, k)
+            if let Some(up) = &upper {
+                up[k].clone()
             } else {
                 Pol::constant(
                     n,
@@ -2084,27 +2110,94 @@ fn rr_system(
             v[j * m..(j + 1) * m].copy_from_slice(&elementary(&ys, p));
         }
         // The planted function: through P_i' and Q with ΣP_i' + Q = O.
-        assert_eq!(target.ys.len(), m, "a planted target carries its ordinates");
-        let flip = target.y_r != subm(0, y_q, p);
-        let pts: Vec<(u64, u64)> = target
-            .xs
-            .iter()
-            .zip(&target.ys)
-            .map(|(&x, &y)| (x, if flip { subm(0, y, p) } else { y }))
-            .chain(std::iter::once((target.x_r, y_q)))
-            .collect();
-        let basis = riemann_roch_basis(m + 1);
-        let phi = |j: usize, (x, y): (u64, u64)| {
-            let (xp, yp) = basis[j];
-            mulm(powm(x, xp as u64, p), powm(y, yp as u64, p), p)
-        };
-        let mat: Vec<Vec<u64>> = pts.iter().map(|&pt| (0..m).map(|j| phi(j, pt)).collect()).collect();
-        let rhs: Vec<u64> = pts.iter().map(|&pt| subm(0, phi(m, pt), p)).collect();
-        let c = solve_linear_mod(mat, rhs, p).expect("the planted points determine one f in L((m+1)O)");
-        v[u_base..u_base + m - 1].copy_from_slice(&c[1..m]);
+        v[u_base..u_base + m - 1].copy_from_slice(&rr_planted_u(target, y_q, m, p));
         v
     });
     (eqs, n, sol)
+}
+
+/// The planted `u` of the rr presentations: the coefficients of the one
+/// `f ∈ L((m+1)O)` (top coefficient 1) through `P_i'` and `Q = (x_R, y_q)`
+/// with `ΣP_i' + Q = O`.
+fn rr_planted_u(target: &Target, y_q: u64, m: usize, p: u64) -> Vec<u64> {
+    assert_eq!(target.ys.len(), m, "a planted target carries its ordinates");
+    let flip = target.y_r != subm(0, y_q, p);
+    let pts: Vec<(u64, u64)> = target
+        .xs
+        .iter()
+        .zip(&target.ys)
+        .map(|(&x, &y)| (x, if flip { subm(0, y, p) } else { y }))
+        .chain(std::iter::once((target.x_r, y_q)))
+        .collect();
+    let basis = riemann_roch_basis(m + 1);
+    let phi = |j: usize, (x, y): (u64, u64)| {
+        let (xp, yp) = basis[j];
+        mulm(powm(x, xp as u64, p), powm(y, yp as u64, p), p)
+    };
+    let mat: Vec<Vec<u64>> = pts.iter().map(|&pt| (0..m).map(|j| phi(j, pt)).collect()).collect();
+    let rhs: Vec<u64> = pts.iter().map(|&pt| subm(0, phi(m, pt), p)).collect();
+    let c = solve_linear_mod(mat, rhs, p).expect("the planted points determine one f in L((m+1)O)");
+    c[1..m].to_vec()
+}
+
+/// The substituted Riemann–Roch presentation (`Control::RrSub`): `rr_system`
+/// with `E^{(0)}` eliminated. Variables `E^{(j)}_k` for `j = 1..t−1` at
+/// `(j − 1)*m + (k − 1)`, then `u_1 … u_{m−1}` at `m(t − 1) + (i − 1)`.
+/// The first level's map (Graeffe or the cleared Velu resultant) is applied
+/// to `E^{(0)}_k(u) = (−1)^k g_{m−k}(u) / scale^k`, quadratic in `u`, so its
+/// `m` equations have degree 4 in `u` (degree 2 in the `E^{(1)}`); the other
+/// levels are `sym`'s. `n = m(t − 1) + m − 1` variables, `mt` equations
+/// (one more equation than unknowns, as in every other presentation).
+fn rrsub_system(
+    tower: &Tower,
+    curve: &PrimeCurve,
+    m: usize,
+    target: &Target,
+) -> (Vec<Pol>, usize, Option<Vec<u64>>) {
+    let p = curve.p;
+    let t = tower.t;
+    assert!(m >= 2, "the rrsub presentation needs m >= 2");
+    assert!(
+        tower.steps.iter().all(|s| !matches!(s, Step::VeluOdd { .. })),
+        "the rrsub presentation does not support odd-degree Velu levels (VeluOdd): use the raw presentation"
+    );
+    let n = m * (t - 1) + (m - 1);
+    let u_base = m * (t - 1);
+    let y_q = canonical_sqrt(curve, target.x_r);
+    let g = rr_norm_cofactor(curve, m, target.x_r, y_q, n, u_base);
+    let e0: Vec<Pol> = (1..=m)
+        .map(|k| {
+            let ek = if k % 2 == 0 { g[m - k].clone() } else { g[m - k].scale(p - 1, p) };
+            ek.scale(invm(powm(tower.scale, k as u64, p), p), p)
+        })
+        .collect();
+    let level = |j: usize| -> Vec<Pol> {
+        if j == 0 {
+            e0.clone()
+        } else {
+            (0..m).map(|k| Pol::var(n, (j - 1) * m + k)).collect()
+        }
+    };
+    let eqs = sym_tower_levels_from(tower, m, n, &vec![None; t], p, &level);
+    let sol = target.solution.as_ref().map(|raw| {
+        let mut v = vec![0u64; n];
+        for j in 1..t {
+            let ys: Vec<u64> = (0..m).map(|i| raw[i * t + j]).collect();
+            v[(j - 1) * m..j * m].copy_from_slice(&elementary(&ys, p));
+        }
+        v[u_base..u_base + m - 1].copy_from_slice(&rr_planted_u(target, y_q, m, p));
+        v
+    });
+    (eqs, n, sol)
+}
+
+/// The `presentation` a row reports: the tower control's own system is `raw`.
+fn presentation_name(c: Control) -> &'static str {
+    if c == Control::Tower {
+        "raw"
+    } else {
+        c.name()
+    }
 }
 
 // ── Measuring ──────────────────────────────────────────────────────
@@ -2632,6 +2725,7 @@ fn parse_args() -> Args {
                         "sym" => Control::Sym,
                         "det" => Control::Det,
                         "rr" => Control::Rr,
+                        "rrsub" => Control::RrSub,
                         other => panic!("unknown control `{other}` (the ladder has its own flags)"),
                     })
                     .collect()
@@ -2642,7 +2736,8 @@ fn parse_args() -> Args {
                     "sym" => Control::Sym,
                     "det" => Control::Det,
                     "rr" => Control::Rr,
-                    other => panic!("unknown --tower-presentation `{other}` (raw, sym, det, rr)"),
+                    "rrsub" => Control::RrSub,
+                    other => panic!("unknown --tower-presentation `{other}` (raw, sym, det, rr, rrsub)"),
                 }
             }
             "--t-min" => a.t_min = v.parse().expect("--t-min"),
@@ -2971,7 +3066,7 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
             cell.g,
             &mut rng,
         );
-        if a.engine == Engine::Tower && matches!(built, Control::Naive | Control::Sym | Control::Det | Control::Rr) {
+        if a.engine == Engine::Tower && matches!(built, Control::Naive | Control::Sym | Control::Det | Control::Rr | Control::RrSub) {
             // The naive control has no tower to rewrite by.
             continue;
         }
@@ -3005,7 +3100,7 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
                 "kind": cell.kind.name(),
                 "m": cell.m,
                 "control": cell.control.name(),
-                "presentation": built.name(),
+                "presentation": presentation_name(built),
                 "t": cell.t,
                 "N": cell.m * cell.t,
                 "V_size": tower.size,
@@ -3071,7 +3166,7 @@ fn run_cell(cell: &Cell, a: &Args, sink: &mut Sink) -> bool {
             "kind": cell.kind.name(),
             "m": cell.m,
             "control": cell.control.name(),
-            "presentation": built.name(),
+            "presentation": presentation_name(built),
             "t": cell.t,
             "N": cell.m * cell.t,
             "V_size": tower.size,
@@ -3383,7 +3478,7 @@ fn main() {
                     Control::Naive => m == 2 && kind == Kind::Kummer,
                     Control::Ladder => false,
                     Control::Sym => m >= 2,
-                    Control::Rr => m >= 2,
+                    Control::Rr | Control::RrSub => m >= 2,
                 })
                 .collect();
             // m ≥ 3 needs m distinct base abscissae, so |V| ≥ 4.
@@ -4354,6 +4449,13 @@ mod tests {
                         }
                         // The parametrisation equations are quadrics; the levels keep sym's degrees.
                         assert!(eqs[..m].iter().all(|e| e.degree() <= 2));
+                        let (eqs, n, sol, _) = system(Control::RrSub, &tower, &curve, m, &target, 1, &mut rng);
+                        let sol = sol.expect("planted");
+                        assert_eq!(n, m * (t - 1) + m - 1);
+                        assert_eq!(sol.len(), n);
+                        for (k, e) in eqs.iter().enumerate() {
+                            assert_eq!(e.eval(&sol, p), 0, "rrsub kind={} t={t} m={m}: equation {k}", kind.name());
+                        }
                         checked += 1;
                     }
                 }
@@ -4417,6 +4519,20 @@ mod tests {
                     assert!(rr_eqs.iter().all(|e| e.eval(s, p) == 0));
                 }
                 let rr_set = project(&rr_sols);
+                // rrsub has no E^(0) variables: recover them from u.
+                let (sub_eqs, subn, _, _) = system(Control::RrSub, &tower, &curve, m, &target, 1, &mut rng);
+                let sub_sols = f4_solutions(&sub_eqs, subn, p).expect("rrsub solutions");
+                let y_q = canonical_sqrt(&curve, target.x_r);
+                let g = rr_norm_cofactor(&curve, m, target.x_r, y_q, subn, m * (t - 1));
+                let sub_e0: Vec<Vec<u64>> = sub_sols.iter().map(|s| {
+                    (1..=m).map(|k| {
+                        let ek = g[m - k].eval(s, p);
+                        let ek = if k % 2 == 0 { ek } else { subm(0, ek, p) };
+                        mulm(ek, invm(powm(tower.scale, k as u64, p), p), p)
+                    }).collect()
+                }).collect();
+                let sub_set = project(&sub_e0);
+                assert_eq!(sub_set, sym_set, "rrsub kind={} p={p} t={t} m={m}", kind.name());
                 let mut planted = target.xs.clone();
                 planted.sort_unstable();
                 assert!(sym_set.contains(&planted), "kind={} p={p} t={t} m={m}: sym misses the planted multiset", kind.name());
@@ -4445,6 +4561,7 @@ mod tests {
         let row = &sink.rows[0];
         assert_eq!(row["control"], "tower");
         assert_eq!(row["presentation"], "rr");
+        assert_eq!(presentation_name(Control::Tower), "raw");
         assert_eq!(row["n_vars"], 2 * 2 + 1);
         assert_eq!(row["planted_ok"], true);
     }

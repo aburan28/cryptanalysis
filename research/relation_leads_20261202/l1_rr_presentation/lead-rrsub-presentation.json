@@ -1,0 +1,22 @@
+{
+  "schema": "lead-testing.lead/v1",
+  "id": "LEAD-pkm-rrsub-presentation-20261202",
+  "title": "PKM tower systems in the substituted Riemann-Roch presentation (rrsub): rr with the first level E^(0) eliminated, the first Graeffe/Velu level applied to the norm quadrics e^(0)(u) directly, on plain f4_fp",
+  "hypothesis": "On the registry PKM cells, the substituted Riemann-Roch presentation (variables: the m - 1 free coefficients u of f in L((m+1)O) with f(Q) = 0 and the symmetrised level unknowns E^(1..t-1); the first level map applied to e^(0)(u) = e(N(f)/(X - x_R)), degree 4 in u) needs a narrower widest F4 matrix (max_cols) than the raw presentation on the same engine (f4_fp), the same p, m, t and targets, and completes cells at m >= 5. Added by amendment A1 of research/relation_leads_20261202/PROTOCOL.md before any measurement, after one disclosed smoke cell.",
+  "prior_art": [
+    "workspace docs/notes/pkm-sym-presentation-20261127/REPORT.md (sym presentation PASS phases 1-3, 1.5-3.2x on max_cols over raw; m >= 5 unsupported because the dense fit of S~_{m+1} does not build)",
+    "workspace docs/notes/husemoller-lead-assessment-20261128 (EXP-HUS-KT-002: the evaluation-determinant det presentation, exactness only; cost panel not started)",
+    "crypto research/nagao_relations (Nagao / function-coefficient encodings over binary fields with a SAT solver; no prime-field tower Groebner system)",
+    "crypto research/primefield_ic_elliptic_normal_remainder_ideal_20261130 (x^n - 1 mod q_F = 0 at p = 31, n = 10 ran CPU-bound with no result)",
+    "Nagao, ANTS IX 2010 (Riemann-Roch decomposition by Weil restriction); Petit-Kosters-Messeng, PKC 2016 (tower factor bases); Semaev 2004",
+    "research-kb: no MCP server in this session; lead atlas not on disk (crypto-autoresearcher not cloned); recorded as gaps"
+  ],
+  "kind": "pkm",
+  "pkm": {
+    "args": [
+      "--tower-presentation",
+      "rrsub"
+    ],
+    "m_max": 9
+  }
+}

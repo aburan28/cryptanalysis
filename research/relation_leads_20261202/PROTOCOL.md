@@ -250,3 +250,37 @@ is made. The L3 costs are counted group operations, not wall time.
   the obstruction").
 - **Improvement.** A PASS of H-L1 is a presentation-stage improvement on
   the PKM baseline only. It is not an IC pipeline or rho claim.
+
+## Amendment A1 (2026-12-02, before any measurement run)
+
+**What happened.** After the protocol above was committed (ed9241bf4), one
+plumbing smoke test ran. It was a single Kummer cell, m = 5, t = 3,
+p = 786433, budget 30 s, 1 planted and 1 random target, and it went to
+scratch, not into the evidence. Both arms timed out:
+
+- raw reached degree 8 at 45,523 columns;
+- rr reached degree 6 at 90,867 columns.
+
+So rr's width comes partly from its m redundant variables E^(0), which its
+own quadrics define.
+
+**The amendment.** Before any measurement, a variant `rrsub` is added with
+E^(0) substituted away:
+
+- the first level's map is applied to e^(0)(u), so those m equations have
+  degree 4 in u;
+- n = m(t - 1) + m - 1 variables, mt equations.
+
+It has its own lead spec, `l1_rr_presentation/lead-rrsub-presentation.json`
+(args `--tower-presentation rrsub`, m_max 9). It runs under the same frozen
+gate, after the rr sweep, and before the sym reference.
+
+**What does not change.** The rr hypothesis, prediction and gate are
+unchanged. The smoke test is disclosed here because it motivated the
+variant: rrsub's verdict is a pre-registered gate outcome, but the choice
+to test it was informed by one timed-out cell.
+
+**Exactness.** rrsub's planted solutions satisfy every equation (the same
+panel as rr), and its F_p solutions, mapped back to E^(0) through u, equal
+sym's on the same 12 small cells. Row labels: the raw tower system now
+reports `presentation: "raw"`.
