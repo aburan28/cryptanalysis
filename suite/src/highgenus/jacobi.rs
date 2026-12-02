@@ -686,7 +686,7 @@ fn abs_diff_big(a: &BigUint, b: &BigUint) -> BigUint {
 }
 
 /// Brent's Pollard rho on a composite `n`; consumes `budget` steps.
-fn rho_brent(n: &BigUint, budget: &mut u64) -> Option<BigUint> {
+pub(crate) fn rho_brent(n: &BigUint, budget: &mut u64) -> Option<BigUint> {
     if n.is_even() {
         return Some(BigUint::from(2u32));
     }

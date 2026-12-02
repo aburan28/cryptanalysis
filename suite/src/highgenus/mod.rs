@@ -49,6 +49,7 @@ pub mod plane_trigonal;
 pub mod poly;
 pub mod rho;
 pub mod sparse;
+pub mod supersingular;
 pub mod zeta;
 
 use std::fmt;

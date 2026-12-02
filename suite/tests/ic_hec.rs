@@ -239,3 +239,177 @@ fn a_supplied_target_is_solved_without_its_logarithm() {
     ]);
     assert_eq!(code, Some(2), "{v:#}");
 }
+
+fn bits_of(v: &Value) -> u64 {
+    let text = match v {
+        Value::String(s) => s.clone(),
+        other => other.to_string(),
+    };
+    num_bigint::BigUint::parse_bytes(text.as_bytes(), 10)
+        .unwrap_or_else(|| panic!("not an integer: {v}"))
+        .bits()
+}
+
+/// A prime subgroup above 2^64: the sparse solve runs modulo a 65-bit N.
+#[test]
+fn index_calculus_modulo_a_subgroup_above_2p64() {
+    let (code, v) = hec(&["run", "--genus", "6", "--n-bits", "64,160"]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    let bits = v["group"]["n_bits"].as_u64().unwrap();
+    assert!(bits > 64, "{bits}");
+    assert_eq!(v["linear_algebra"]["stats"]["modulus_bits"], bits);
+}
+
+/// Supersingular closed-form orders over 64-, 128- and 256-bit fields:
+/// rho finishes on a small N, inspect plants a 240-bit N, and index
+/// calculus runs where p is small enough.
+#[test]
+fn supersingular_instances_from_64_to_256_bit_fields() {
+    for args in [
+        ["--genus", "2", "--p-bits", "128", "--n-bits", "24,28"],
+        ["--genus", "5", "--p-bits", "256", "--n-bits", "20,22"],
+        [
+            "--model",
+            "quartic-y4",
+            "--p-bits",
+            "64",
+            "--n-bits",
+            "14,16",
+        ],
+    ] {
+        let mut a = vec!["rho", "--source", "supersingular"];
+        a.extend(args);
+        let (code, v) = hec(&a);
+        assert_eq!(code, Some(0), "{args:?}: {v:#}");
+        assert_eq!(v["status"], "complete", "{v:#}");
+        assert_eq!(v["rho"]["verified"], true, "{v:#}");
+        assert!(v["index_calculus"].is_null());
+        assert_eq!(bits_of(&v["shape"]["p"]), args[3].parse::<u64>().unwrap());
+        assert!(
+            v["rho"]["prediction"]["expected_group_ops"]
+                .as_f64()
+                .unwrap()
+                > 1.0
+        );
+    }
+    // Genus 30 over a 256-bit field also works but takes minutes (each
+    // group operation on its 7654-bit order costs milliseconds).
+    for (args, p_bits, n_bits) in [
+        (
+            [
+                "--model", "picard", "--p-bits", "128", "--n-bits", "100,112",
+            ],
+            128,
+            112,
+        ),
+        (
+            ["--genus", "8", "--p-bits", "256", "--n-bits", "200,240"],
+            256,
+            240,
+        ),
+    ] {
+        let mut a = vec!["inspect", "--source", "supersingular"];
+        a.extend(args);
+        let (code, v) = hec(&a);
+        assert_eq!(code, Some(0), "{args:?}: {v:#}");
+        assert_eq!(bits_of(&v["shape"]["p"]), p_bits);
+        assert_eq!(v["subgroup"]["n_bits"], n_bits);
+        assert!(v["order_source"].as_str().unwrap().contains("closed form"));
+        // About N^(1/2) group operations.
+        let log2_ops = v["rho"]["log2_expected_group_ops"].as_f64().unwrap();
+        assert!((log2_ops - n_bits as f64 / 2.0).abs() < 2.0, "{log2_ops}");
+    }
+    for args in [
+        ["--genus", "2", "--p-bits", "13", "--n-bits", "12,25"],
+        ["--model", "picard", "--p-bits", "12", "--n-bits", "8,13"],
+    ] {
+        let mut a = vec!["run", "--source", "supersingular", "--rho"];
+        a.extend(args);
+        let (code, v) = hec(&a);
+        assert_eq!(code, Some(0), "{args:?}: {v:#}");
+        solved(&v);
+        assert_eq!(v["rho"]["verified"], true);
+    }
+    // Outside the closed form: 2g + 1 = 9 is not prime.
+    let (code, v) = hec(&["inspect", "--source", "supersingular", "--genus", "4"]);
+    assert_eq!(code, Some(2), "{v:#}");
+}
+
+/// Runs that cannot finish are refused up front with their predicted cost;
+/// --force overrides the rho limit.
+#[test]
+fn infeasible_runs_are_refused_with_their_predicted_cost() {
+    let refused = |args: &[&str], want: &str| {
+        let (code, v) = hec(args);
+        // Exit 1: a run error, not a usage error (2).
+        assert_eq!(code, Some(1), "{args:?}: {v:#}");
+        let msg = v["message"].as_str().unwrap();
+        assert!(msg.starts_with("refused:"), "{msg}");
+        assert!(msg.contains(want), "{msg}");
+    };
+    refused(
+        &[
+            "run",
+            "--source",
+            "supersingular",
+            "--genus",
+            "2",
+            "--p-bits",
+            "128",
+            "--n-bits",
+            "24,28",
+        ],
+        "smallest factor base",
+    );
+    refused(
+        &[
+            "rho",
+            "--source",
+            "supersingular",
+            "--genus",
+            "3",
+            "--p-bits",
+            "128",
+            "--n-bits",
+            "90,100",
+        ],
+        "group operations",
+    );
+    refused(
+        &[
+            "run",
+            "--source",
+            "supersingular",
+            "--genus",
+            "2",
+            "--p-bits",
+            "64",
+            "--n-bits",
+            "30,40",
+            "--bound",
+            "1",
+        ],
+        "monic polynomials",
+    );
+    let small = [
+        "rho",
+        "--source",
+        "supersingular",
+        "--genus",
+        "2",
+        "--p-bits",
+        "80",
+        "--n-bits",
+        "20,22",
+        "--max-seconds",
+        "0.000001",
+    ];
+    refused(&small, "--max-seconds");
+    let mut forced = small.to_vec();
+    forced.push("--force");
+    let (code, v) = hec(&forced);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["rho"]["verified"], true);
+    assert_eq!(v["rho"]["prediction"]["forced"], true);
+}

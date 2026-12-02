@@ -55,6 +55,7 @@ use super::lines::{
 use super::poly::Poly;
 use super::rho::{pollard_rho, random_below, RhoParams};
 use super::sparse::{solve_log_sparse, SparseStats};
+use super::supersingular;
 use super::zeta::{counting_work, l_polynomial};
 use super::{HgError, JacobianGroup};
 
@@ -125,7 +126,13 @@ impl Model {
         match self {
             Model::Trigonal => &[Source::Random],
             Model::ThreePoint => &[Source::Jacobi],
-            _ => &[Source::Jacobi, Source::Random, Source::Custom],
+            Model::Superelliptic => &[Source::Jacobi, Source::Random, Source::Custom],
+            _ => &[
+                Source::Jacobi,
+                Source::Random,
+                Source::Custom,
+                Source::Supersingular,
+            ],
         }
     }
 }
@@ -136,6 +143,9 @@ pub enum Source {
     Jacobi,
     Random,
     Custom,
+    /// Supersingular closed-form orders over any `p < 2^256`
+    /// ([`super::supersingular`]).
+    Supersingular,
 }
 
 impl Source {
@@ -144,6 +154,7 @@ impl Source {
             Source::Jacobi => "jacobi",
             Source::Random => "random",
             Source::Custom => "custom",
+            Source::Supersingular => "supersingular",
         }
     }
 
@@ -152,8 +163,9 @@ impl Source {
             "jacobi" => Ok(Source::Jacobi),
             "random" => Ok(Source::Random),
             "custom" => Ok(Source::Custom),
+            "supersingular" => Ok(Source::Supersingular),
             other => Err(format!(
-                "usage: unknown source {other:?}; one of jacobi, random, custom"
+                "usage: unknown source {other:?}; one of jacobi, random, custom, supersingular"
             )),
         }
     }
@@ -212,6 +224,9 @@ pub struct CurveSpec {
     pub d2: Option<(Vec<Fe>, Vec<Fe>)>,
     /// Bit range of the prime subgroup order `N`.
     pub n_bits: (u32, u32),
+    /// Bits of `p` for the `supersingular` source (default: `N`'s top
+    /// bits plus 16, at most 256).
+    pub p_bits: Option<u32>,
     pub seed: u64,
 }
 
@@ -230,6 +245,7 @@ impl CurveSpec {
             d1: None,
             d2: None,
             n_bits: (16, 40),
+            p_bits: None,
             seed: 1,
         }
     }
@@ -529,6 +545,7 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                 )),
             }
         }
+        Source::Supersingular => prepare_supersingular(spec, genus, &mut rng),
         Source::Random | Source::Custom => {
             let avoid_three = spec.model == Model::Trigonal;
             let p: BigUint = match (source, &spec.p) {
@@ -644,6 +661,164 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             Ok(any)
         }
     }
+}
+
+/// The `supersingular` source: a closed-form order over any `p < 2^256`,
+/// `N` built first when it is well below `p`.
+fn prepare_supersingular(
+    spec: &CurveSpec,
+    genus: u32,
+    rng: &mut StdRng,
+) -> Result<AnyPrepared, String> {
+    if spec.f.is_some() || spec.order.is_some() || spec.d1.is_some() {
+        return Err(
+            "usage: --source supersingular builds its own curve and order (no --f, --order, \
+             --d1/--d2)"
+                .into(),
+        );
+    }
+    let p_bits = spec
+        .p_bits
+        .unwrap_or_else(|| (spec.n_bits.1 + 16).clamp(8, 256));
+    let p_given = spec.p.as_ref();
+    let ss = match spec.model {
+        Model::Hyperelliptic => {
+            supersingular::hyperelliptic(genus, p_given, p_bits, spec.n_bits, spec.seed)?
+        }
+        Model::Picard => supersingular::quartic(3, p_given, p_bits, spec.n_bits, spec.seed)?,
+        Model::QuarticY4 => supersingular::quartic(4, p_given, p_bits, spec.n_bits, spec.seed)?,
+        other => {
+            return Err(format!(
+                "usage: the supersingular source covers hyperelliptic, picard and quartic-y4, \
+                 not {}",
+                other.name()
+            ))
+        }
+    };
+    let field = Fp::new_big(&ss.p).map_err(|e| format!("usage: {e}"))?;
+    let mut coeffs = vec![Fe::ZERO; ss.deg as usize + 1];
+    coeffs[0] = Fe::from_biguint(&ss.a).expect("a < p");
+    coeffs[ss.deg as usize] = Fe::ONE;
+    let f = Poly::from_fe(coeffs, &field);
+    let p = field.p();
+    let notes = |kind: &str| {
+        format!(
+            "{kind}, {} construction; supersingular, so the embedding degree is at most 2g \
+             (a known-order test instance, not a hard one)",
+            ss.construction
+        )
+    };
+    let order_source: &'static str = if ss.m == 2 {
+        "supersingular closed form #Jac = p^g + 1, checked by h·R = 0"
+    } else {
+        "supersingular closed form #Jac = (p + 1)^3, checked by h·R = 0"
+    };
+    let err = |e: HgError| e.to_string();
+    match spec.model {
+        Model::Hyperelliptic => {
+            let curve = HyperellipticCurve::new(field, f).map_err(err)?;
+            let description = format!("y^2 = {} over F_{p}", curve.f.to_string_pretty("x"));
+            let planted = plant_known(&curve, genus, &ss, rng)?;
+            Ok(AnyPrepared::Hec(Prepared {
+                curve,
+                model: spec.model,
+                source: Source::Supersingular,
+                genus,
+                p,
+                m: 2,
+                description: format!("{description} [{}]", notes(ss.formula)),
+                order: Some(ss.order.clone()),
+                order_source: Some(order_source),
+                planted: Some(planted),
+                seed: spec.seed,
+                n_bits: spec.n_bits,
+            }))
+        }
+        _ => {
+            let curve = SuperellipticCurve::from_squarefree(field, ss.m, f).map_err(err)?;
+            if curve.genus != 3 {
+                return Err(format!(
+                    "internal: built genus {} instead of 3",
+                    curve.genus
+                ));
+            }
+            let description = format!(
+                "y^{} = x^{} + {} over F_{p} [{}]",
+                ss.m,
+                ss.deg,
+                ss.a,
+                notes(ss.formula)
+            );
+            let planted = plant_known(&curve, 3, &ss, rng)?;
+            Ok(AnyPrepared::Super(Prepared {
+                curve,
+                model: spec.model,
+                source: Source::Supersingular,
+                genus: 3,
+                p,
+                m: ss.m,
+                description,
+                order: Some(ss.order.clone()),
+                order_source: Some(order_source),
+                planted: Some(planted),
+                seed: spec.seed,
+                n_bits: spec.n_bits,
+            }))
+        }
+    }
+}
+
+/// Check `h·R = 0` on four random classes, then plant `D₂ = k·D₁` with
+/// `D₁` of order exactly `N` (`N^v ‖ h`: `D₁ = (h/N^v)·R`, multiplied by `N`
+/// while that is not zero).
+fn plant_known<C: IndexCalculusCurveExt>(
+    curve: &C,
+    genus: u32,
+    ss: &supersingular::SsCurve,
+    rng: &mut StdRng,
+) -> Result<Planted<C::Elem>, String> {
+    let h = &ss.order;
+    for _ in 0..4 {
+        let r = random_class(curve, genus, rng);
+        if !curve.is_identity(&curve.scalar_mul(h, &r)) {
+            return Err(format!(
+                "the closed-form order {h} does not annihilate a random class ({})",
+                ss.formula
+            ));
+        }
+    }
+    let n = &ss.n;
+    let cof = h / n.pow(ss.valuation);
+    for _ in 0..32 {
+        let mut d1 = curve.scalar_mul(&cof, &random_class(curve, genus, rng));
+        if curve.is_identity(&d1) {
+            continue;
+        }
+        for _ in 0..ss.valuation {
+            let next = curve.scalar_mul(n, &d1);
+            if curve.is_identity(&next) {
+                break;
+            }
+            d1 = next;
+        }
+        if !curve.is_identity(&curve.scalar_mul(n, &d1)) {
+            return Err("N^v does not annihilate the cofactor multiple".into());
+        }
+        let k = loop {
+            let k = random_below(rng, n);
+            if !k.is_zero() {
+                break k;
+            }
+        };
+        let d2 = curve.scalar_mul(&k, &d1);
+        return Ok(Planted {
+            d1,
+            d2,
+            n: n.clone(),
+            k: Some(k),
+        });
+    }
+    Err("every cofactor multiple of a random class was zero".into())
 }
 
 /// Bits of the planted subgroup order, when an instance is planted.
@@ -1371,6 +1546,41 @@ pub fn plan_bounds(
     out
 }
 
+/// Why no factor-base bound is admissible, with the predicted cost of the
+/// smallest one.
+fn ic_refusal<C: IndexCalculusCurveExt>(
+    plan: &[BoundCandidate],
+    prep: &Prepared<C>,
+    cap: usize,
+) -> String {
+    let n_bits = prep.planted.as_ref().map(|pl| pl.n.bits());
+    let rho_hint = match n_bits {
+        Some(b) => format!(
+            "; Pollard rho on the planted N of {b} bits needs about 2^{:.1} group operations \
+             (ic hec rho)",
+            rho_expected_ops(&prep.planted.as_ref().expect("planted").n, prep.m == 2).log2()
+        ),
+        None => String::new(),
+    };
+    match plan.first() {
+        Some(c) => format!(
+            "refused: index calculus at p of {} bits, genus {}: the smallest factor base \
+             (B = 1) has about 2^{:.1} places (cap {cap}) and needs about 2^{:.1} relation \
+             trials{rho_hint}; give a smaller p, or --bound with --force",
+            prep.curve.field().bits(),
+            prep.genus,
+            c.places_estimate.log2(),
+            c.predicted_trials.log2(),
+        ),
+        None => format!(
+            "refused: no factor-base bound fits the cap of {cap} places at p of {} bits, \
+             genus {}{rho_hint}",
+            prep.curve.field().bits(),
+            prep.genus
+        ),
+    }
+}
+
 fn chosen_bound(plan: &[BoundCandidate]) -> Option<usize> {
     plan.iter()
         .filter(|c| c.admissible)
@@ -1406,6 +1616,11 @@ pub struct RunParams {
     /// Refuse a relation-lattice instance whose prime subgroup has fewer
     /// bits (0 accepts any); [`run_spec`] redraws the curve instead.
     pub min_subgroup_bits: u32,
+    /// Refuse a rho run whose predicted time (expected group operations
+    /// times the measured cost of one) is above this many seconds.
+    pub max_seconds: f64,
+    /// Run even when the prediction is above the limits.
+    pub force: bool,
 }
 
 impl Default for RunParams {
@@ -1427,7 +1642,98 @@ impl Default for RunParams {
             lattice_fb_cap: 600,
             large_primes: 0,
             min_subgroup_bits: 0,
+            max_seconds: 3600.0,
+            force: false,
         }
+    }
+}
+
+/// Largest `Σ_{d ≤ B} p^d` (monic polynomials enumerated to build the
+/// factor base) a given `--bound` may cost without `--force`.
+pub const ENUMERATION_CAP: f64 = 1.0e9;
+
+/// Expected group operations of parallel-collision rho on a prime-order
+/// subgroup of order `n`: `sqrt(π n / 2)`, divided by `sqrt 2` with the
+/// negation map.
+pub fn rho_expected_ops(n: &BigUint, negation_map: bool) -> f64 {
+    let nf = big_to_f64(n);
+    let base = (std::f64::consts::PI * nf / 2.0).sqrt();
+    if negation_map {
+        base / std::f64::consts::SQRT_2
+    } else {
+        base
+    }
+}
+
+fn big_to_f64(n: &BigUint) -> f64 {
+    let bits = n.bits();
+    if bits <= 1000 {
+        let shift = bits.saturating_sub(53);
+        let top = (n >> shift).to_string().parse::<f64>().unwrap_or(0.0);
+        top * 2f64.powi(shift as i32)
+    } else {
+        f64::INFINITY
+    }
+}
+
+/// Seconds per group operation on this curve, from 64 additions.
+fn seconds_per_op<C: JacobianGroup>(curve: &C, a: &C::Elem, b: &C::Elem) -> f64 {
+    let t = Instant::now();
+    let mut acc = a.clone();
+    for _ in 0..64 {
+        acc = curve.add(&acc, b);
+    }
+    std::hint::black_box(&acc);
+    t.elapsed().as_secs_f64() / 64.0
+}
+
+/// The rho prediction for a planted instance; `Err` with the numbers when
+/// it is above `params.max_seconds` and `params.force` is off.
+fn rho_feasibility<C: JacobianGroup>(
+    curve: &C,
+    planted: &Planted<C::Elem>,
+    negation_map: bool,
+    params: &RunParams,
+) -> Result<Value, String> {
+    let ops = rho_expected_ops(&planted.n, negation_map);
+    let per_op = seconds_per_op(curve, &planted.d1, &planted.d2);
+    let seconds = ops * per_op;
+    let refused = seconds > params.max_seconds;
+    let v = json!({
+        "expected_group_ops": ops, "log2_expected_group_ops": ops.log2(),
+        "seconds_per_group_op": per_op, "predicted_seconds": seconds,
+        "limit_seconds": params.max_seconds, "over_limit": refused, "forced": refused && params.force,
+        "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map; the cost of one operation measured on 64 additions",
+    });
+    if refused && !params.force {
+        return Err(format!(
+            "refused: Pollard rho on N of {} bits needs about 2^{:.1} group operations, \
+             predicted {} at {:.2} us per operation (measured); the limit is {} \
+             (--max-seconds); pass --force to run anyway",
+            planted.n.bits(),
+            ops.log2(),
+            human_seconds(seconds),
+            per_op * 1e6,
+            human_seconds(params.max_seconds)
+        ));
+    }
+    Ok(v)
+}
+
+/// `12.3 s`, `4.1 h`, `2.0e9 years`.
+pub fn human_seconds(s: f64) -> String {
+    if !s.is_finite() {
+        "forever".into()
+    } else if s < 120.0 {
+        format!("{s:.1} s")
+    } else if s < 7200.0 {
+        format!("{:.1} min", s / 60.0)
+    } else if s < 2.0 * 86400.0 {
+        format!("{:.1} h", s / 3600.0)
+    } else if s < 2.0 * 31_557_600.0 {
+        format!("{:.1} days", s / 86400.0)
+    } else {
+        format!("{:.3e} years", s / 31_557_600.0)
     }
 }
 
@@ -1517,6 +1823,14 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
 ) -> Result<Value, String> {
     let t_all = Instant::now();
     let err = |e: HgError| e.to_string();
+    // Refuse an infeasible rho before any other work.
+    let rho_plan = match (&prep.planted, params.rho) {
+        (Some(pl), true) => Some(rho_feasibility(&prep.curve, pl, prep.m == 2, params)?),
+        _ => None,
+    };
+    if !params.index_calculus && prep.planted.is_some() {
+        return run_rho_only(prep, params, rho_plan, t_all);
+    }
     let mut rng = StdRng::seed_from_u64(params.seed ^ 0x1c_5eed);
     let g = prep.genus as usize;
     let p = prep.curve.field().p_f64();
@@ -1546,11 +1860,22 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
         g.max(2) + 2,
     );
     let mut bound = match params.bound {
-        Some(b) => b,
-        None => chosen_bound(&plan).ok_or(format!(
-            "no factor-base bound fits the cap of {cap} places at p = {p}, genus {g}; \
-             give --bound, a smaller --p or a larger cap"
-        ))?,
+        Some(b) => {
+            let enumeration: f64 = (1..=b as i32).map(|d| p.powi(d)).sum();
+            if enumeration > ENUMERATION_CAP && !params.force {
+                return Err(format!(
+                    "refused: --bound {b} at p of {} bits enumerates about 2^{:.1} monic \
+                     polynomials for the factor base (about 2^{:.1} places; the limit is \
+                     2^{:.1}); pass --force to run anyway",
+                    prep.curve.field().bits(),
+                    enumeration.log2(),
+                    places_estimate(p, b).log2(),
+                    ENUMERATION_CAP.log2()
+                ));
+            }
+            b
+        }
+        None => chosen_bound(&plan).ok_or_else(|| ic_refusal(&plan, &prep, cap))?,
     };
     // Auto: lines where the plan finds their family large enough and their
     // trials fewer than the walk's at this bound.
@@ -1947,34 +2272,11 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
             ));
         }
     }
-    if params.rho {
-        let t_rho = Instant::now();
-        let ops0 = prep.curve.group_ops();
-        let kummer = prep.m != 2;
-        let rp = RhoParams {
-            seed: params.seed,
-            branches: if kummer { 8 } else { 32 },
-            negation_map: !kummer,
-            ..Default::default()
-        };
-        let res = pollard_rho(&prep.curve, &planted.d1, &planted.d2, &planted.n, &rp);
-        let wall = t_rho.elapsed().as_secs_f64();
-        let all_ops = prep.curve.group_ops() - ops0;
-        report["rho"] = match res {
-            Ok(r) => {
-                let ok = prep.curve.scalar_mul(&r.k, &planted.d1) == planted.d2;
-                json!({
-                    "recovered": r.k.to_string(), "verified": ok,
-                    "walk_group_ops": r.walk_ops, "setup_group_ops": r.setup_ops,
-                    "group_ops": all_ops, "s_walk": r.s_walk,
-                    "negation_map": rp.negation_map, "seconds": wall,
-                })
-            }
-            Err(e) => json!({"error": e.to_string(), "seconds": wall}),
-        };
+    report["rho"] = if params.rho {
+        rho_section(&prep, &planted, params, rho_plan)?
     } else {
-        report["rho"] = Value::Null;
-    }
+        Value::Null
+    };
     let ic_ok = !params.index_calculus || report["index_calculus"]["verified"] == true;
     let rho_ok = !params.rho || report["rho"]["verified"] == true;
     report["status"] = json!(if ic_ok && rho_ok {
@@ -1984,6 +2286,80 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
     });
     report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
     report["notes"] = json!(notes);
+    Ok(report)
+}
+
+/// Pollard rho on the planted instance, after the feasibility check
+/// (`plan`, when the caller already made it).
+fn rho_section<C: IndexCalculusCurveExt>(
+    prep: &Prepared<C>,
+    planted: &Planted<C::Elem>,
+    params: &RunParams,
+    plan: Option<Value>,
+) -> Result<Value, String> {
+    let kummer = prep.m != 2;
+    let plan = match plan {
+        Some(v) => v,
+        None => rho_feasibility(&prep.curve, planted, !kummer, params)?,
+    };
+    let t_rho = Instant::now();
+    let ops0 = prep.curve.group_ops();
+    let rp = RhoParams {
+        seed: params.seed,
+        branches: if kummer { 8 } else { 32 },
+        negation_map: !kummer,
+        ..Default::default()
+    };
+    let res = pollard_rho(&prep.curve, &planted.d1, &planted.d2, &planted.n, &rp);
+    let wall = t_rho.elapsed().as_secs_f64();
+    let all_ops = prep.curve.group_ops() - ops0;
+    Ok(match res {
+        Ok(r) => {
+            let ok = prep.curve.scalar_mul(&r.k, &planted.d1) == planted.d2;
+            json!({
+                "recovered": r.k.to_string(), "verified": ok,
+                "walk_group_ops": r.walk_ops, "setup_group_ops": r.setup_ops,
+                "group_ops": all_ops, "s_walk": r.s_walk,
+                "negation_map": rp.negation_map, "seconds": wall,
+                "prediction": plan,
+            })
+        }
+        Err(e) => json!({"error": e.to_string(), "seconds": wall, "prediction": plan}),
+    })
+}
+
+/// Rho alone on a planted instance: no factor base, no relations.
+fn run_rho_only<C: IndexCalculusCurveExt + ElemJson>(
+    prep: Prepared<C>,
+    params: &RunParams,
+    plan: Option<Value>,
+    t_all: Instant,
+) -> Result<Value, String> {
+    let planted = prep.planted.clone().expect("caller checked");
+    let mut report = json!({
+        "schema_version": 1, "schema": "ic.hec.run/v1", "operation": "hec-run",
+        "shape": shape_json(&prep), "seed": prep.seed, "run_seed": params.seed,
+        "pcc": "unverified",
+    });
+    report["group"] = json!({
+        "order": prep.order.as_ref().map(|h| h.to_string()),
+        "order_bits": prep.order.as_ref().map(|h| h.bits()),
+        "order_source": prep.order_source,
+        "order_phase": Value::Null,
+        "n": planted.n.to_string(), "n_bits": planted.n.bits(),
+    });
+    report["instance"] = json!({
+        "d1": prep.curve.elem_json(&planted.d1),
+        "d2": prep.curve.elem_json(&planted.d2),
+        "planted_k": planted.k.as_ref().map(|k| k.to_string()),
+    });
+    report["plan"] = Value::Null;
+    report["index_calculus"] = Value::Null;
+    report["rho"] = rho_section(&prep, &planted, params, plan)?;
+    let ok = report["rho"]["verified"] == true;
+    report["status"] = json!(if ok { "complete" } else { "failed" });
+    report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
+    report["notes"] = json!(Vec::<String>::new());
     Ok(report)
 }
 
@@ -2087,7 +2463,8 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         params.fb_cap,
         g.max(2) + 2,
     );
-    let profile = if prep.m == 2 && (2..=4).contains(&prep.genus) {
+    let profile = if prep.m == 2 && (2..=4).contains(&prep.genus) && prep.curve.field().bits() <= 24
+    {
         super::instances::cartier_manin_profile(prep.curve.rhs(), prep.curve.field())
             .ok()
             .map(|c| json!({"p_rank": c.p_rank, "one_step_rank": c.one_step_rank, "l_mod_p": c.l_mod_p}))
@@ -2114,6 +2491,13 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         })),
         "plan_walk": plan_walk, "plan_lines": plan_lines,
         "bound_walk": chosen_bound(&plan_walk), "bound_lines": chosen_bound(&plan_lines),
+        "rho": prep.planted.as_ref().map(|pl| {
+            let ops = rho_expected_ops(&pl.n, prep.m == 2);
+            let per_op = seconds_per_op(&prep.curve, &pl.d1, &pl.d2);
+            json!({"expected_group_ops": ops, "log2_expected_group_ops": ops.log2(),
+                "seconds_per_group_op": per_op, "predicted_seconds": ops * per_op,
+                "predicted": human_seconds(ops * per_op)})
+        }),
         "pcc": "unverified",
     })
 }
