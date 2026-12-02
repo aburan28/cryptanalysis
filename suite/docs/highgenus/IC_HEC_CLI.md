@@ -12,7 +12,8 @@ Engine: [`suite/src/highgenus/pipeline.rs`](../../src/highgenus/pipeline.rs);
 arguments and output: [`suite/src/cli/tools/ic/hec.rs`](../../src/cli/tools/ic/hec.rs).
 
 Everything here is `[pcc:unverified]`: functional verification and counted
-costs on toy and synthetic parameters (odd primes `p < 2^256`), no speed
+costs on toy and synthetic parameters (fields `F_q`, `q < 2^256`: odd
+primes, binary fields `F_{2^k}` and odd extensions `F_{p^k}`), no speed
 claim.
 
 ## Commands
@@ -32,6 +33,9 @@ ca-ic hec rho --genus 4                           # rho alone on the same instan
 ca-ic hec run --genus 6 --n-bits 64,160           # index calculus modulo a 65-bit N
 ca-ic hec rho --source supersingular --genus 5 --p-bits 256 --n-bits 20,22
 ca-ic hec inspect --source supersingular --model picard --p-bits 256 --n-bits 200,240
+ca-ic hec run --rho --source random --genus 2 --field 2^7   # y^2 + h y = f over F_2^7
+ca-ic hec run --rho --field 2^7 --f 1,0,0,1,0,1 --h 0,1,1  # custom curve, characteristic 2
+ca-ic hec rho --source subfield --genus 2 --field 2^127 --n-bits 20,32
 ca-ic hec sweep --models hyperelliptic --genera 2..32
 ca-ic hec sweep --models picard,quartic-y4,trigonal --genera 3..12 --rho
 ```
@@ -45,7 +49,7 @@ predicted cost (the message starts `refused:`); a usage error exits 2.
 
 | model | curve | genera | instance sources | relations (auto) |
 |:--|:--|:--|:--|:--|
-| `hyperelliptic` | `y² = f(x)`, `deg f = 2g+1` | 1–64 | jacobi, random, custom | walk (lines leave `g` points, as a reduced divisor) |
+| `hyperelliptic` | `y² + h(x)y = f(x)`, `deg f = 2g+1`, `deg h ≤ g` (`h = 0` in odd characteristic unless given, `h ≠ 0` in characteristic 2) | 1–64 | jacobi, random, custom | walk (lines leave `g` points, as a reduced divisor) |
 | `picard` | `y³ = f(x)`, `deg f = 4`: smooth plane quartic | 3 | jacobi, random, custom | lines through 2 places leave **2 = g − 1** (walk over very small fields) |
 | `quartic-y4` | `y⁴ = f(x)`, `deg f = 3`: smooth plane quartic | 3 | jacobi, random, custom | lines leave 2 |
 | `superelliptic` | `y^m = f(x)`, `deg f = n`, `gcd(m, n) = 1`, `g = (m−1)(n−1)/2` | from `--m/--deg-f` or `--genus` | jacobi, random, custom | lines when `max(mℓ, n) − ℓ − 1 < g` and the family is large enough |
@@ -68,6 +72,7 @@ Plane quartics without a one-point Kummer model are not covered yet; see
 | `jacobi` (default for `g ≤ 8`) | `y^m = x^n + a`, `p ≡ 1 mod mn` (Jacobi-sum family) | exact `#Jac` from Jacobi sums |
 | `random` (default for `g ≥ 9`, trigonal) | random curve over a small `p` (`p^g ≥ 2^(lo+4)`) | exact `#Jac = L(1)` from point counts over `F_{p^d}`, `d ≤ g` ([`zeta.rs`](../../src/highgenus/zeta.rs)) when the count is estimated under `3·10^8` field multiplications; otherwise the gcd of three maximal minors of the relation lattice, **checked to kill every factor-base place**: a certified multiple of the exponent of `⟨FB⟩`, not `#Jac` ([audit](ORDER_CERTIFICATION_AUDIT.md)); `D₁` is then drawn inside `⟨FB⟩` |
 | `custom` (`--p --f`) | the given monic squarefree `f` (constant term first) | `--order` (checked by `h·R = 0`), else as for `random` |
+| `subfield` (`--field p^n`, `n ≥ 2`, `p < 2^16`) | a random curve over `F_p` (hyperelliptic, Picard or `y⁴ = f₃`), taken over `F_{p^n}` | exact: the L-polynomial over `F_p` by point counting, lifted to `F_{p^n}` (`α_i ↦ α_i^n`, [`zeta.rs`](../../src/highgenus/zeta.rs) `lift_l_poly`) |
 | `supersingular` (`--p-bits`, or `--p`) | `y² = x^(2g+1) + a` with `2g + 1` prime and `p` a primitive root mod `2g + 1`; `y³ = x⁴ + a` and `y⁴ = x³ + a` with `p ≡ 11 (mod 12)` | closed form `#Jac = p^g + 1`, resp. `(p + 1)³` ([`supersingular.rs`](../../src/highgenus/supersingular.rs)), checked by `h·R = 0` on four random classes |
 
 The supersingular source gives exact orders at any `p < 2^256`, where the
@@ -136,6 +141,52 @@ multiplication verifies the answer.
 - The wider element type costs small fields some speed: genus 8 went from
   4.7 s to 5.5 s and genus 32 from 27.7 s to 34.8 s in single local runs of
   the sweep rows below (commit `75d888df3` against the commit of the table).
+
+## Characteristic 2 and extension fields
+
+- `--field p^k` (or a prime) selects `F_q`: binary fields `F_{2^k}` for
+  `k ≤ 256` and odd extensions `F_{p^k}` for `p < 2^64` with
+  `k·⌈log₂ p⌉ ≤ 256` ([`fpext.rs`](../../src/highgenus/fpext.rs)). An
+  element is written as an integer whose base-`2^w` digits are its
+  coefficients `c_0, c_1, …` in the polynomial basis (`w` = bits of `p`;
+  for `F_{2^k}` this is the usual bit string, so `0x…` hex works). The
+  modulus is the sparsest irreducible found: for `F_{2^k}` the trinomial
+  `t^k + t^a + 1` with the smallest `a ≤ k/2`, else the pentanomial with the
+  smallest taps (`t^163 + t^7 + t^6 + t^3 + 1`, `t^233 + t^74 + 1`, the NIST
+  ones); for `F_{p^k}` a binomial `t^k − c`, else a trinomial. Reports give
+  `shape.field`, `q`, `ext_degree` and `modulus`.
+- Arithmetic: carry-less multiplication in `F_{2^k}` (`pclmulqdq` when the
+  CPU has it) with reduction by folding, Itoh–Tsujii inversion; schoolbook
+  products over `F_p` in `F_{p^k}`, Euclidean inversion. Polynomial
+  factoring, roots and Frobenius run over `F_q` (`x^q`, a trace split in
+  characteristic 2, `p`-th roots `a^{q/p}` in square-free decomposition).
+- Hyperelliptic curves in characteristic 2 are `y² + h(x)y = f(x)` with
+  `h ≠ 0` (`--h`, constant first); Cantor's algorithm is Koblitz's form,
+  `d = gcd(u₁, u₂, v₁ + v₂ + h)`, reduction `u ← (f − hv − v²)/u`,
+  `v ← (−h − v) mod u`, negation `(u, −h − v)`. A curve is accepted when it
+  is nonsingular: `gcd(h, f'² + h'²f) = 1` in characteristic 2,
+  `4f + h²` squarefree otherwise. Line relations use the norm
+  `L² + hL − f` of `y − L`. The Kummer models (Picard, `y⁴ = f₃`,
+  superelliptic) need the characteristic not to divide `m`, so `y⁴ = f₃` has
+  no characteristic-2 version and Picard curves have none in
+  characteristic 3.
+- Orders: point counting over `F_{q^d}`, `d ≤ g`, works over any `F_q`
+  with `q < 2^64` (a trace test for `y² + hy = f` in characteristic 2), under
+  the same work cap. At large extension degree the `subfield` source gives
+  exact orders: a curve over `F_p`, `#Jac(F_{p^n}) = ∏(1 − α_i^n)` from the
+  L-polynomial over `F_p`. `N` is the largest prime in `--n-bits` found in
+  the part of the order that is new over `F_{p^n}`,
+  `∏_{e | n} #Jac(F_{p^e})^{μ(n/e)}`, after trial division and a short rho;
+  up to 64 curves are drawn. Curves defined over a subfield carry a
+  Frobenius endomorphism; the tool does not use it.
+- Index calculus over `F_{2^k}` or `F_{p^k}` runs like over a prime field
+  when `q` is small (factor base of about `q` places at `B = 1`); at large `q`
+  it is refused as before. The `jacobi` and `supersingular` sources stay
+  prime-field only.
+- Speed: binary fields are fast (genus 2 over `F_{2^127}`: rho on a 31-bit
+  `N` in about 2 s). Odd extensions with many small coefficients are slow in
+  the ideal engine: `y⁴ = x³ + a` over `F_{3^40}` takes about 17 ms per
+  group operation.
 
 ## Relations
 
@@ -261,9 +312,22 @@ in [`evidence/ic-hec-wide-20261202/`](evidence/ic-hec-wide-20261202/)):
 | index calculus + rho, supersingular genus 2 / Picard | 13 / 12 | 19 / 9 | verified | 0.78 / 1.81 |
 | refusals: IC at 128-bit p, rho on a 100-bit N, `--bound 1` at 64-bit p | | | exit 1 with the predicted cost | ≤ 1.2 |
 
+Characteristic 2 and extension fields (2026-12-02, commit `9b0156bb9`, one
+binary; reports in [`evidence/ic-hec-fq-20261202/`](evidence/ic-hec-fq-20261202/)):
+index calculus and rho verified on random curves over `F_{2^7}`, `F_{2^5}`
+(genus 3), `F_{2^4}` (genus 8), `F_{3^4}`, a Picard curve over `F_{2^6}` and
+a custom `y² + (x² + x)y = x⁵ + x³ + 1` over `F_{2^7}`; rho verified on
+subfield curves over `F_{2^127}` (genus 2, 31-bit `N`, 3.1 s), `F_{2^89}`
+(genus 3), `F_{2^61}` (Picard), `F_{3^40}` (`y⁴ = f₃`, 118 s) and
+`F_{3^101}` (genus 2); a 237-bit `N` planted over `F_{2^127}`; index calculus
+over `F_{2^127}` and a characteristic-2 curve without `h` refused.
+
 ## Limits
 
-- Odd prime `p < 2^256` not dividing `m`; prime `5 ≤ N < 2^256` (no
+- Fields `F_q`, `q < 2^256` (odd primes, `F_{2^k}` with `k ≤ 256`, odd
+  `F_{p^k}` with `p < 2^64` and `k·⌈log₂ p⌉ ≤ 256`); the characteristic must
+  not divide `m`, except for `y² + hy = f` in characteristic 2; prime
+  `5 ≤ N < 2^256` (no
   Pohlig–Hellman step); dense-core linear algebra after structured
   elimination. Runs beyond the predicted-cost limits are refused (see
   "Field and subgroup sizes").
