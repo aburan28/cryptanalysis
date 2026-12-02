@@ -211,8 +211,8 @@ fn big_integer(text: &str) -> Result<BigUint, String> {
 
 fn n_bits(v: &[u32]) -> Result<(u32, u32), String> {
     match v {
-        [lo, hi] if lo <= hi && *hi <= 62 && *lo >= 2 => Ok((*lo, *hi)),
-        _ => Err("usage: --n-bits takes lo,hi with 2 <= lo <= hi <= 62".into()),
+        [lo, hi] if lo <= hi && *hi <= 256 && *lo >= 2 => Ok((*lo, *hi)),
+        _ => Err("usage: --n-bits takes lo,hi with 2 <= lo <= hi <= 256".into()),
     }
 }
 

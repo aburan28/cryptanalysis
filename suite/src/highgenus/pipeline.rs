@@ -4,7 +4,7 @@
 //! other one-point superelliptic models of the [`super::kummer`] engine.
 //!
 //! One run is: a curve and a planted instance `D₂ = k·D₁` in a subgroup of
-//! prime order `N < 2^63` → a factor base of places of degree `≤ B`
+//! prime order `N < 2^256` → a factor base of places of degree `≤ B`
 //! (chosen from exact smooth-polynomial counts unless given) → relations
 //! (free vertical relations, then line relations [`super::lines`] with a few
 //! walk relations to tie in `D₁, D₂`, or the Enge–Gaudry walk alone) →
@@ -33,13 +33,13 @@ use std::collections::HashSet;
 use std::time::Instant;
 
 use num_bigint::BigUint;
-use num_traits::{One, ToPrimitive, Zero};
+use num_traits::{One, Zero};
 use rand::rngs::StdRng;
 use rand::{RngCore, SeedableRng};
 use serde_json::{json, Value};
 
 use super::cantor::{Divisor, HyperellipticCurve};
-use super::fp::{is_prime_u64, Fe, Fp};
+use super::fp::{is_prime_u64, is_probable_prime, Fe, Fp};
 use super::ic::{
     build_factor_base, collect_relations, collect_relations_lp, largest_prime_factor, FactorBase,
     IcParams, LargePrimes, PlaceKey, Relation,
@@ -708,12 +708,9 @@ fn finish_custom<C: IndexCalculusCurveExt>(
             return Err("the group order does not annihilate D1".into());
         }
         let n = element_order(curve, &e1, &h);
-        let prime = n
-            .to_u64()
-            .is_some_and(|v| v > 3 && v < (1u64 << 63) && is_prime_u64(v));
-        if !prime {
+        if !solver_prime(&n) {
             return Err(format!(
-                "D1 has order {n}; index calculus here needs a prime order below 2^63 \
+                "D1 has order {n}; index calculus here needs a prime order 5 <= N < 2^256 \
                  (no Pohlig-Hellman step)"
             ));
         }
@@ -848,15 +845,23 @@ fn usable_primes(h: &BigUint) -> Vec<BigUint> {
         while (&rest % &q).is_zero() {
             rest /= &q;
         }
-        if q.bits() <= 62 {
+        if q.bits() <= MAX_SUBGROUP_BITS {
             out.push(q);
         }
     }
     out
 }
 
+/// Widest prime subgroup order the solver and rho accept: `N < 2^256`.
+pub const MAX_SUBGROUP_BITS: u64 = 256;
+
+/// `N` is a prime with `5 <= N < 2^256` (probable prime above `2^64`).
+pub fn solver_prime(n: &BigUint) -> bool {
+    n.bits() <= MAX_SUBGROUP_BITS && *n > BigUint::from(3u32) && is_probable_prime(n)
+}
+
 /// Plant `D₂ = k·D₁` with `D₁ = (h/N)·R` of prime order `N`, the largest
-/// prime factor of `h` below `2^62`; `sample` draws `R`.
+/// prime factor of `h` below `2^256`; `sample` draws `R`.
 fn plant_from_order<C: JacobianGroup>(
     curve: &C,
     h: &BigUint,
@@ -893,7 +898,7 @@ fn plant_from_order<C: JacobianGroup>(
         }
     }
     Err(format!(
-        "no prime subgroup of at least 8 bits and below 2^62 in a class of order dividing {h}"
+        "no prime subgroup of at least 8 bits and below 2^256 in a class of order dividing {h}"
     ))
 }
 
@@ -1730,10 +1735,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
         );
     }
     let planted = prep.planted.clone().expect("planted by now");
-    let n64 = planted
-        .n
-        .to_u64()
-        .filter(|&v| v < (1u64 << 63) && is_prime_u64(v));
+    let n_ok = solver_prime(&planted.n);
     report["group"] = json!({
         "order": prep.order.as_ref().map(|h| h.to_string()),
         "order_bits": prep.order.as_ref().map(|h| h.bits()),
@@ -1755,10 +1757,14 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
     if !params.index_calculus {
         report["index_calculus"] = Value::Null;
     } else {
-        let n64 = n64.ok_or("the subgroup order must be a prime below 2^63 for index calculus")?;
+        if !n_ok {
+            return Err(
+                "the subgroup order must be a prime 5 <= N < 2^256 for index calculus".into(),
+            );
+        }
         let mut solve_stats: Option<SparseStats> = None;
         let mut la_seconds = 0f64;
-        let mut x: Option<u64> = None;
+        let mut x: Option<BigUint> = None;
         let mut rounds = 0;
         let mut anchors_wanted = params.anchors.max(2);
         let mut target_now = target;
@@ -1819,11 +1825,11 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
             let mut all = homogeneous.clone();
             all.extend(anchor_rows.iter().cloned());
             let t_la = Instant::now();
-            let solved = solve_log_sparse(&all, lp_reg.columns(), n64);
+            let solved = solve_log_sparse(&all, lp_reg.columns(), &planted.n);
             la_seconds += t_la.elapsed().as_secs_f64();
             solve_stats = Some(solved.stats.clone());
             if let Some(v) = solved.x {
-                if prep.curve.scalar_mul(&BigUint::from(v), &planted.d1) == planted.d2 {
+                if prep.curve.scalar_mul(&v, &planted.d1) == planted.d2 {
                     x = Some(v);
                     break;
                 }
@@ -1929,9 +1935,9 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
             "rounds": rounds, "seconds": la_seconds, "stats": solve_stats,
         });
         report["index_calculus"] = json!({
-            "recovered": x.map(|v| v.to_string()),
+            "recovered": x.as_ref().map(|v| v.to_string()),
             "verified": verified,
-            "matches_planted": x.zip(planted.k.as_ref()).map(|(v, k)| BigUint::from(v) == *k),
+            "matches_planted": x.as_ref().zip(planted.k.as_ref()).map(|(v, k)| v == k),
             "group_ops": fb_ops + rel_ops,
             "trials": line_totals.trials + walk_totals.trials,
         });
