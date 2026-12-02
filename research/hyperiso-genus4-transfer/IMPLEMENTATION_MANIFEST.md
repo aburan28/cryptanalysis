@@ -118,10 +118,11 @@ is needed for signs. The 16 "free" anchor signs of Sec. 3 are NOT free - they ar
     quotient has ratio 1.71 and is NOT a Jacobian (RESEARCH_NOTE 30(q)).
 (iv) Hitting-time experiment: the certified walk over F_19/F_31/F_59 reaches hyperelliptic Jacobians at
     steps 2 and 4 (genuine, prime-independent). The CORRECTED FULL CENSUS (4 curves x 2295 kernels, 2-3 primes,
-    22 950 pairs) finds ZERO genuine Jacobian quotients: all Schottky zeros are accidental zeros of a nonzero value
-    (rate ~0.6-0.8/p; multi-prime hits refuted at a third prime; the single triple hit is a ~3 % coincidence with
-    scale-invariant ratio |J|/max|pi|^2 = 1.71, hence not a Jacobian, and inverse-Thomae does not converge for it).
-    The one-step transfer does not exist; this is the expected codimension count. See RESEARCH_NOTE 30(i)-(q) and 31.
+    22 950 pairs) finds ZERO genuine Jacobian quotients. The Schottky zeros split: (i) nz = 136 states with no
+    vanishing constants are accidental zeros of a nonzero value (over C the J ratios are 0.3-1.5; rate ~0.6-0.8/p);
+    (ii) states with a vanishing constant in each of the three CKS cosets (nz = 126 "hyperelliptic-pattern" states,
+    the walk's hits, the triple hit) have J = 0 TRIVIALLY (all three coset products vanish) - they are theta-null
+    ppavs, not Jacobians. Genuine Jacobians have their zeros in a single coset ([2,0,0]). See RESEARCH_NOTE 30(q)-(t).
 (v) Production start over F_q without the complex detour (Dartois Alg. 4 / 8-torsion).
 
 ## 10. CORRECTIONS AND VERIFIED STATE (2026-11-30 evening) - supersedes the census claims of Sec. 8
