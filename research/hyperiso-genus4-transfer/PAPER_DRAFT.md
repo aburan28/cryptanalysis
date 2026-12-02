@@ -396,6 +396,27 @@ vanishing constant in each of the three CKS cosets makes all three products vani
 non-triviality filter (nz = 136, or a single coset with zeros and the other two products equal), as in the
 Mumford-Poor test above.
 
+## 6d. Reconstruction of the target curve: a working port of Hanselman-Pieper-Schiavone
+
+After a hit, Diem's algorithm needs the curve.  The reconstruction of a generic genus-4 curve from its theta
+constants (Hanselman-Pieper-Schiavone, arXiv:2402.03160) has been ported from Magma to Python/Sage and works
+end-to-end on their modular example (the genus-4 newform 778.2.a.a):
+
+| precision | Milne gap s10/s0 | quadric | cubic | tritangents | runtime |
+|---|---|---|---|---|---|
+| 120 digits | 3.30e-118 | rank 4 | 20 terms | 20/20 tangent | 4.9 s |
+| 300 digits | 1.20e-297 | rank 4 | 20 terms | 20/20 tangent | 5.4 s |
+
+Validated components: theta constants via FLINT's acb_theta (1.3e-41 against brute force), the Rosenhain
+invariants step (reconstructed models PGL2-equivalent to the input curves with zero cross-ratio deviation over
+all 210 quadruples), the full 105-block universal theta relations (rank 29, universal across curves), the
+bitangent-tritangent correspondence (derived from the Aronhold system; it matches the published hardcoded list
+exactly), and 20/20 tangencies of the tritangent planes (1e-15).  Two findings: the published alpha67 bitangent
+formula is measurably wrong (7 degrees off; resolved numerically to 320 digits), and the rational
+reconstruction/L-polynomial check needs the Siegel-reduced frame (Magma reduces the period matrix first; the
+translation part works, the LLL reduction of the skewed imaginary part is the remaining step).  The hyperelliptic
+case is covered separately by inverse Thomae (validated to 1e-11 on two curves).
+
 ## 7. Open problems
 
 1. Implement the genus-4 walk at level 4 throughout and measure the hitting time for q = 16 … 256

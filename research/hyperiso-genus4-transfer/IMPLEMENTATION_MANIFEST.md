@@ -110,12 +110,14 @@ is needed for signs. The 16 "free" anchor signs of Sec. 3 are NOT free - they ar
     of the state grows by a quadratic extension at (almost) every step. A dictionary-structure start
     with its Galois action would keep the walk in a fixed field. (The dictionary period matrix by
     direct integration is parked: the nested dumbbell b-cycles are not symplectic.)
-(iii) Reconstruction port (Hanselman-Pieper-Schiavone): OPEN for non-hyperelliptic targets. The HYPERELLIPTIC
-    case is solved in practice: inverse Thomae (impl_fq/reconstruct.py, reconstruct3.py) recovers branch points from
-    |theta|^4 to 1e-11 on curves 1 and 2 (PGL2-equivalent configurations verified exactly). The explicit lattice
-    quotient machinery (verify_kernel.py/verify_J.sage) provides a clean period matrix for any kernel; the Schottky
-    test over C must use the scale-invariant ratio |J|/max|pi|^2 (the absolute J is meaningless): the triple-hit
-    quotient has ratio 1.71 and is NOT a Jacobian (RESEARCH_NOTE 30(q)).
+(iii) Reconstruction port (Hanselman-Pieper-Schiavone): WORKING for non-hyperelliptic targets (hps/). The port
+    reconstructs a generic genus-4 curve from its theta constants end-to-end on the modular example: rank(N)=9 with
+    gap 3.3e-118 (120 digits) and 1.2e-297 (300 digits), smooth quadric rank 4, genuine cubic, 20/20 tritangent
+    planes tangent. The correspondence was derived from the Aronhold system (matches Magma exactly); block (6)
+    resolved numerically (published alpha67 formula measurably wrong, 7 degrees); a real ComputeCurve bug fixed.
+    Remaining: the rational reconstruction/L-polynomial check needs the Siegel-reduced frame (LLL on Im tau; next
+    step). The HYPERELLIPTIC case uses inverse Thomae (impl_fq/reconstruct.py) to 1e-11 on two curves. The Schottky
+    test over C must use the scale-invariant ratio |J|/max|pi|^2 (see RESEARCH_NOTE 30(q)).
 (iv) Hitting-time experiment: the certified walk over F_19/F_31/F_59 reaches hyperelliptic Jacobians at
     steps 2 and 4 (genuine, prime-independent). The CORRECTED FULL CENSUS (4 curves x 2295 kernels, 2-3 primes,
     22 950 pairs) finds ZERO genuine Jacobian quotients. The Schottky zeros split: (i) nz = 136 states with no
