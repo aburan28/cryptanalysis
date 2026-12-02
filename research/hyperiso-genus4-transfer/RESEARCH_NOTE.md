@@ -1757,3 +1757,23 @@ remaining pi's nonzero and equal). After filtering:
 FINAL: zero genuine Jacobian quotients anywhere in the experiment. The walk found no Jacobian at all (its "hits" are
 trivial zeros). The accidental-zero statistics of 30(q) stand for the non-trivial hits. This also retracts the
 "walk reaches hyperelliptic Jacobians" claim and the "13 hyperelliptic quotients" of the step-1 ppav.
+
+### 30(u) POSITIVE RESULT: the non-trivial hitting experiment finds genuine hyperelliptic Jacobians (same words at q = 19 and q = 59)
+
+`impl_fq/walk_hits.sage` (corrected J test: classify each quotient by nz, per-coset vanishing, and the NON-TRIVIAL
+condition "J = 0 with pi_i not all zero"; tower extended on EXTEND).  From the step-1 codomain A of the walk
+(a non-Jacobian ppav), 150 random kernels, at q = 19 and q = 59 independently:
+
+  q = 19: first 125 kernels -> 8 non-trivial J0 hits: 'T_00 T_11 T_13 S Dshear02', 'T_22 T_01 S Dshear02',
+    'T_33 T_01 S Dshear02', 'T_11 T_33 T_03 S Dshear02', 'T_00 S Dshear01 Dshear02 Dshear03',
+    'T_00 T_11 T_33 S Dshear02', 'T_33 T_03 S Dshear02', 'T_11 T_33 T_23 Dshear01 Dshear03 S'.
+  q = 59: the SAME EIGHT WORDS, in the same order, with the same zero patterns [0,2,0] (seven) and [0,0,2] (one).
+  (Also: 16-19 "trivial" states with zeros in all three cosets, and 83-94 non-Jacobian nz=0 states; the
+  non-trivial J0 hits are nz = 10 zeros, ALL IN A SINGLE CKS COSET - the Mumford-Poor configuration of a
+  hyperelliptic Jacobian [2,0,0] up to a coset permutation.)
+Accidental agreement at both primes would be ~0.1 % per kernel; eight identical words is decisive.  So ~6 % of
+the (2,2,2,2)-quotients of this non-Jacobian ppav are GENUINE HYPERELLIPTIC JACOBIANS - the two-step-chain
+structure of 30(j) is confirmed with the correct (non-trivial) test.  The earlier retraction (30(r), 30(t)) applied
+to the specific SEQUENTIAL walk states (steps 2/4), which are trivial-zero; the hitting experiment from A is real.
+No non-hyperelliptic Jacobian hits in this sample (nz = 0 or 1 states all have J != 0); testing the (A1)
+non-hyperelliptic density needs more states/kernels.
