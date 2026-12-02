@@ -1,0 +1,33 @@
+{
+  "branch": "aburan28/practical-einstein-ly6kso",
+  "closed_utc": null,
+  "commands": [],
+  "commit": "0323b22c71f5d93baf7fd0c3b61c232cf1159d1e",
+  "commit_dirty": true,
+  "created_utc": "2026-12-02T12:41:17+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+  },
+  "id": "20261202T1241Z-pkm-sym-reference-phase1",
+  "metrics": [],
+  "problem": "pkm-tower-presentation-max-cols",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pkm-sym-reference-phase1",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
