@@ -138,3 +138,27 @@ blocked on the LEVEL STRUCTURE:
 - MINIMAL NEXT STEP: complete the Siegel reduction with the Koecher/fundamental-matrix step (or run Magma's
   SiegelReduction once and feed the resulting tau into the port); then rational_reconstruction.py should produce
   rational coefficients and the L-polynomial comparison can run at primes <= 60.
+
+## 9. Odd-ell (3,3) step in the theta model — IMPLEMENTED AND VALIDATED (genus 2, odde/)
+
+The Cosset-Robert Alg. 4.3 l-isogeny step (genus 2, l = 3, level n = 2 and 4) now works:
+- thetacore.py: level-n theta series theta_b(z) = Theta[0;b/n](z, Omega/n); quartic Riemann relations (eq. 3);
+  Koizumi differential addition (eq. 4) solved as a full-rank linear system; exact F_p linear algebra.
+- cr_step.py: null point + theta coordinates of the lifts of e1, e2, e1+e2 -> codomain null point, with the
+  lambda^l (alpha = lambda^3) bookkeeping.
+
+VALIDATION: over C (curve y^2 = x^6+3x+1, tau at 150 digits):
+  domain relations 640 tested 3.9e-16 (n=2) / 216064 tested 7.6e-15 (n=4);
+  step vs the INDEPENDENT analytic quotient theta(0,3 tau): 5.2e-15 (n=2) / 5.4e-14 (n=4);
+  codomain relations 3.8e-16 / 4.7e-12; kernel-rescaling invariance 1e-15..6e-15;
+  two composed steps = 9-isogeny theta(0,9 tau): 6.3e-15 / 6.3e-13.
+Over F_109: the published C-R null points pass 1024/1024 Riemann instances exactly; the step runs exactly and
+reproduces the paper's lambda^3 for 2 of 3 kernels (27, 43 vs published 93, 27, 43); independent curve-level check:
+y^2 = x^5+82x^4+24x^3+95x^2+16x and y^2 = x^6+108 have identical zeta functions; #Jac(F_109) = 11664 = 108^2,
+#Jac(F_109^2) = 146313216.
+TWO TRAPS (matter for genus 4): (i) the lambda-scale recursion is QUADRATIC: differential addition is quartic in
+the lifts, so E_{x+y} = 2E_x + 2E_y - E_{x-y} and E_{2p} = 4E_p; the linear recursion breaks the l-divisibility.
+(ii) the 2-torsion inside (Z/n)^g is {0,n/2}^g ({0,1}^g fails for n = 4: 182208/247808 violations).
+REMAINING: native F_p kernel data (Mumford -> theta, C-R Appendix A) - now being implemented; general kernels need
+the symplectic reduction; C-R Example 4.4's printed P = (35:63:68:67) fails theta(2P) = c theta(P) (no single-
+coordinate repair fixes it; 2 of 3 lambda^3 match), so that example cannot be reproduced verbatim.

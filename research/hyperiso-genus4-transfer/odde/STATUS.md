@@ -1,0 +1,156 @@
+# odde/STATUS.md — toy (3,3)-isogeny (ℓ = 3) step in theta coordinates, genus 2
+
+Session 2026-12-02. Directory: `/Volumes/SSD990/llm/tmp/opencode/hyperiso/odde/`.
+Nothing outside this directory was modified.
+
+**Bottom line.** The odd-ℓ (ℓ = 3) isogeny step is implemented in the Cosset–Robert
+theta model and validated end-to-end over ℂ at level n = 2 *and* n = 4 against an
+independent analytic computation of the quotient A/K (agreement 5e-15 / 5e-14).
+The finite-field arithmetic of the same step is exercised exactly over F_109 on the
+published data of Cosset–Robert (Ex. 4.4); two of the three published λ³ values are
+reproduced exactly. The remaining gap for a *native* F_p step is the
+Mumford → theta conversion of the kernel points (C-R Appendix A), as predicted in
+`ODD_ELL_AND_HPS.md` §1.
+
+---
+
+## 1. What is implemented
+
+| file | contents |
+|---|---|
+| `thetacore.py` | level-n theta series `θ_b(z) = Θ[0;b/n](z, Ω/n)` (n^g values), quartic Riemann relations (C-R eq. (3)) with exhaustive checking, Koizumi differential addition (C-R eq. (4)) solved as a linear system, exact linear algebra over F_p |
+| `cr_step.py` | Cosset–Robert **Algorithm 4.3**: given the level-n theta null point and the theta coordinates of the affine lifts of e₁, e₂, e₁+e₂ (arbitrary projective representatives), compute the codomain's level-n theta null point. Includes the λ^ℓ bookkeeping and kernel-of-F enumeration |
+| `validate_complex.py` | full validation over ℂ (n = 2, 4), log in `validate_complex.log` |
+| `validate_fp.py` | exact F_p run + Riemann certificates on published F_109 data, log in `validate_fp.log` |
+| `get_tau.sage` | period matrix of an explicit curve from Sage's Riemann surface (prec 150) |
+| `weil_check.sage` | curve-level check of the published (3,3)-isogeny over F_109 |
+| `refs/cosset_robert.pdf`, `refs/cosset_robert.txt` | the paper (eprint 2011/143 / Math. Comp. 84 (2015) 1953–1975) |
+| `scratch/` | exploration scripts (t*.py); kept for provenance, not needed |
+
+Run: `python3 validate_complex.py` (≈ 3 min, needs `tau_generic.json`),
+`python3 validate_fp.py` (≈ 1 min), `sage weil_check.sage`.
+
+## 2. Conventions (important, they differ between papers)
+
+* `A = ℂ^g/(Ωℤ^g + ℤ^g)`, level-n theta functions
+  `θ_b(z) = Θ[0;b/n](z, Ω/n)`, `b ∈ (ℤ/n)^g` — **n^g values**, not n^{2g}.
+  For g = 2: n = 2 → 4 values, n = 4 → 16 values.  This is exactly the
+  Cosset–Robert basis used in their §2 and in their genus-2 examples.
+* Index encoding: base-n code, digit i = coordinate i (LSB = coordinate 0).
+* The 2-torsion inside `(ℤ/n)^g` is `{0, n/2}^g`.  Using `{0,1}^g` instead
+  **fails** the Riemann relations for n = 4 (exhaustive: 182208/247808 violations);
+  `{0,n/2}^g` passes (216064 instances, worst 7.6e-15).  For n = 2 the two agree.
+  (This confirms, in genus 2, the note in the project's `impl_fq/core/riemann.py`.)
+
+## 3. Validation over ℂ (curve `y² = x⁶ + 3x + 1`)
+
+`tau` from Sage's Riemann surface (`get_tau.sage`, prec 150):
+`τ = [[0.340802+0.575305i, 0.623745+0.087104i],[·, 0.403814+0.466582i]]`.
+Everything else is computed from τ by theta series (no curve data used again).
+
+| check | n = 2 | n = 4 |
+|---|---|---|
+| Riemann relations, domain null point (exhaustive) | 640 tested, 384 degenerate, **3.9e-16** | 216064 tested, 46080 degenerate, **7.6e-15** |
+| (3,3)-step with kernel (1/3)ℤ²/ℤ² vs. analytic quotient θ(0, 3τ) | **5.2e-15** | **5.4e-14** |
+| Riemann relations, codomain null point | **3.8e-16** | 4.7e-12 |
+| output invariant under 3 random rescalings of the kernel vectors (α = λ³ = 0.80/0.15/0.61 etc., i.e. λ ≠ 1) | **3.5e-15 … 6.1e-15** | 8.3e-15 … 1.6e-14 |
+| independence of the decomposition matrix F (two distinct F with FᵗF = 3I) | 3.1e-16 | 1.2e-14 |
+| two composed steps = 9-isogeny, vs θ(0, 9τ) | **6.3e-15** | 6.3e-13 |
+
+The comparison in row 2 is a genuinely independent computation: `θ_b(0,3τ)` is the
+theta null point of `B = ℂ²/(3τℤ² + ℤ²) = A/(⅓ℤ²/ℤ²)`, obtained by summing the theta
+series at the period matrix 3τ.  The isogeny formula never sees 3τ.
+
+So over ℂ the step is exact up to the precision of the theta series, at both levels,
+for the standard kernel, and the codomain is exhibited as an explicit ppav (a
+Jacobian: every genus-2 ppav is one; its θ null point is the one of 3τ).
+
+## 4. Two traps found (worth carrying to genus 4)
+
+1. **The λ-scale recursion is quadratic, not linear.**  Koizumi's differential
+   addition (C-R eq. (4)) is *quartic* in the input lifts:
+   `[Σχ θ_{i+t}(x+y)θ_{j+t}(x−y)]·[Σχ θ_{k+t}(0)θ_{l+t}(0)]
+    = [Σχ θ_{−i'+t}(y)θ_{j'+t}(y)]·[Σχ θ_{k'+t}(x)θ_{l'+t}(x)]`.
+   With `θ(z_t) = λ^{E_t} v_t`, the solved lift of x+y therefore satisfies
+   `E_{x+y} = 2E_x + 2E_y − E_{x−y}`, hence `E_{2p} = 4E_p` and
+   `λ^{3E_p} = θ_{−b}(z_p)/θ_b(2z_p)`.  Using the linear recursion
+   `E_{x+y} = E_x + E_y − E_{x−y}` (the natural guess) silently produces
+   non-multiples of ℓ in the change-of-level monomials and a wrong answer.
+   With the correct recursion *every* monomial in (6) has exponents in ℓℤ
+   (`bad_expo = 0` in all runs), as C-R Lemma 4.2 requires.
+   The paper's own Example 4.4 shows "2z_P = λ₁⁴(...)", confirming the quartic scaling.
+2. **The differential-addition linear system needs all (i,j,χ).**  The row of the
+   system depends only on (i,j,χ) (not on k,l,m); truncating the enumeration after
+   the first (i,j) leaves a rank-3 system and an arbitrary particular solution.
+   Full rank requires all n^{2g}·2^g rows (and numpy `lstsq` for stability over ℂ).
+
+## 5. Finite field F_p
+
+`validate_fp.py` (exact arithmetic, `PrimeField`), on Cosset–Robert Example 4.4
+(`y² = x⁵+82x⁴+24x³+95x²+16x` over F_109):
+
+| check | result |
+|---|---|
+| published domain null point (2:97:44:70), all 1024 level-2 Riemann relations | **1024/1024, 0 violations** |
+| published codomain null point (38:46:71:8), same | **1024/1024, 0 violations** |
+| step run with the published kernel data | α = λ³ = **(96, 27, 43)**; paper prints **(93, 27, 43)** |
+| output null point | (1:81:31:0), satisfies 1024/1024 Riemann relations |
+| same with the second F | identical output |
+
+**Finding (published data).**  The kernel data printed in Example 4.4 are internally
+inconsistent: with `θ_b(2P) = c·θ_b(P)` (c independent of b — an identity for any
+genuine level-2 theta vector, since 2P = −P and θ_b(−z) = θ_{−b}(z) = θ_b(z) at
+level 2), Q gives c = 105 and P+Q gives c = 71, but **P gives no constant c**
+(four different ratios 67, 75, 83, 27).  So the printed P = (35:63:68:67) cannot be
+a level-2 theta vector; no single-coordinate change of P and no single-coordinate
+change of the null point repairs it (436 + 436 candidates tested).  Consistently,
+two of the three λ³ values we compute match the paper exactly (27 and 43), the
+third differs.  The published null points themselves are genuine (full Riemann
+certificates above), and the curve-level isogeny claim is true:
+
+**Weil polynomial (independent of theta data, `weil_check.sage`).**
+For `C₁: y² = x⁵+82x⁴+24x³+95x²+16x` and `C₂: y² = x⁶+108` over F_109 Sage gives
+the *same* zeta function
+`Z(T) = (11881T⁴ − 436T³ + 222T² − 4T + 1)/(109T² − 110T + 1)`,
+so `#Jac(C₁)(F_109) = #Jac(C₂)(F_109) = 11664 = 108²` and
+`#Jac(F_109²) = P(1)P(−1) = 146313216`: the Frobenius/Weil polynomial is preserved
+exactly, as required for a (3,3)-isogeny.
+
+## 6. What remains (for genus 4 / for a native F_p walk)
+
+1. **Native F_p kernel data: Mumford → theta (C-R Appendix A, Van Wamelen).**
+   The step itself is done; the missing input is the level-n theta coordinates of
+   the kernel generators *computed from the curve*.  Over ℂ this is free (theta
+   series at the 3-torsion lifts, which is what §3 uses).  Over F_p it needs the
+   explicit conversion (Appendix A.2/A.3 plus the `f_A` constants and the
+   level-(2,2) ↔ level-2 linear maps).  This is the same gap identified in
+   `ODD_ELL_AND_HPS.md` §1 ("option (a) level-4ℓ structure / option (b) division
+   polynomials").  A cheaper route worth trying for the toy: determine the 4×4
+   matrix M in `θ(D) = M·(1, x₁+x₂, x₁x₂, (y₁−y₂)/(x₁−x₂))` from the 15
+   two-torsion points (whose theta coordinates are signed null-point coordinates),
+   then evaluate at 3-torsion divisors.  Not attempted here (time).
+2. **General (non-standard) kernels over ℂ.**  §3 uses the standard kernel
+   (⅓ℤ²/ℤ²) because C-R Alg. 4.3 is stated for it; for a general maximal isotropic
+   K = ⟨(a₁+τb₁)/3, (a₂+τb₂)/3⟩ one must first apply a symplectic change of basis
+   taking K to the standard one (equivalently, a symplectic basis of the lattice
+   L′ = ℤ⁴ + ⅓⟨w₁,w₂⟩ adapted to the sublattice).  With lifts `z_t = (a_t+τb_t)/3`
+   the α-recovery also picks up the automorphy phase
+   `exp(−πi n b_pᵗτ b_p + 2πi n b_pᵗ z_p − 2πi b_p·b)` (which vanishes for the
+   canonical lifts in (1/ℓ)ℤ^g used by the paper).  Both are mechanical; not done.
+3. **Genus 4.**  Replace `g = 2` by `g = 4`, n = 4 (the project's level-4 null
+   point, 4⁴ = 256 constants, matches the C-R basis exactly), r = 4 (ℓ = 3 is not a
+   sum of two squares), kernel K ≅ (ℤ/3)², ℓ^{rg/2} = 3⁴ = 81 terms in (6), and use
+   the *extended* differential additions to build θ on the 9 kernel points when
+   g ≥ 3 (C-R §4.1: x₁ = ẽ₁+ẽ₂+ẽ₃, y₁ = ẽ₁, u₁ = ẽ₂, v₁ = ẽ₃).  The level-4
+   Riemann relations and the exponent bookkeeping validated here carry over
+   verbatim; the kernel-point data again is the bottleneck (level-4ℓ = 12
+   structure or the genus-4 division polynomials).
+
+## 7. Relation to the project
+
+* Confirms `ODD_ELL_AND_HPS.md` §1: the ℓ-step formula is polynomial, no square
+  roots, and works at the level-4 null point the project already uses — so it can
+  replace (2,…,2)-steps without leaving the field.
+* The λ^ℓ bookkeeping trap (§4.1) is the kind of thing that would cost days in
+  genus 4; it is now documented with a working implementation.
+* The `{0, n/2}^g` vs `{0,1}^g` 2-torsion issue (§2) is confirmed independently.
