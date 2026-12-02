@@ -659,7 +659,8 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                                 }
                             })
                             .collect();
-                        let description = format!("y^{m} = {} over F_{p}", rhs.join(" "));
+                        let description =
+                            format!("y^{m} = {} over {}", rhs.join(" "), field.name());
                         finish_custom(curve, spec, source, genus, m, p, description, &mut rng)
                             .map(AnyPrepared::Super)
                     }
@@ -915,21 +916,24 @@ fn prepare_subfield(
     if n < 2 {
         return Err("usage: --source subfield needs --field p^n with n >= 2".into());
     }
-    let pv = p
-        .to_u64()
-        .filter(|&v| v < (1 << 16))
-        .ok_or("usage: --source subfield needs a prime p below 2^16 (the curve is counted over F_p)")?;
+    let pv = p.to_u64().filter(|&v| v < (1 << 16)).ok_or(
+        "usage: --source subfield needs a prime p below 2^16 (the curve is counted over F_p)",
+    )?;
     let base = Fp::new(pv).map_err(|e| format!("usage: {e}"))?;
     let big = Fp::new_ext(&p, n).map_err(|e| format!("usage: {e}"))?;
     let hyp = spec.model == Model::Hyperelliptic;
     if !(hyp && base.char_two()) && base.reduce_u64(m as u64).is_zero() {
-        return Err(format!("usage: the characteristic {pv} must not divide m = {m}"));
+        return Err(format!(
+            "usage: the characteristic {pv} must not divide m = {m}"
+        ));
     }
     if !matches!(
         spec.model,
         Model::Hyperelliptic | Model::Picard | Model::QuarticY4
     ) {
-        return Err("usage: the subfield source covers hyperelliptic, picard and quartic-y4".into());
+        return Err(
+            "usage: the subfield source covers hyperelliptic, picard and quartic-y4".into(),
+        );
     }
     let small = supersingular::trial_primes();
     let budget = supersingular::rho_budget(spec.n_bits);
@@ -941,7 +945,11 @@ fn prepare_subfield(
             let c = HyperellipticCurve::random(base, genus, rng).map_err(|e| e.to_string())?;
             (c.f.clone(), (!c.h.is_zero()).then_some(c.h.clone()), 2)
         } else {
-            let (mm, deg) = if spec.model == Model::Picard { (3, 4) } else { (4, 3) };
+            let (mm, deg) = if spec.model == Model::Picard {
+                (3, 4)
+            } else {
+                (4, 3)
+            };
             let c = SuperellipticCurve::random_superelliptic(base, mm, deg, rng)
                 .map_err(|e| e.to_string())?;
             (c.big_f.clone(), None, mm)
@@ -990,13 +998,10 @@ fn prepare_subfield(
             valuation: supersingular::valuation(&order, &nn),
             n: nn,
             order,
-            formula: format!(
-                "#Jac(F_{pv}^{n}) lifted from the L-polynomial over F_{pv} (exact)"
-            ),
+            formula: format!("#Jac(F_{pv}^{n}) lifted from the L-polynomial over F_{pv} (exact)"),
         };
-        let embed = |q: &Poly| -> Poly {
-            Poly::from_coeffs(q.c.iter().map(|x| x.lo()).collect(), &big)
-        };
+        let embed =
+            |q: &Poly| -> Poly { Poly::from_coeffs(q.c.iter().map(|x| x.lo()).collect(), &big) };
         let lpoly: Vec<String> = z.l_poly.iter().map(|a| a.to_string()).collect();
         let order_source: &'static str =
             "subfield: L-polynomial over F_p by point counting, lifted to F_{p^n} (exact #Jac)";
@@ -1816,17 +1821,19 @@ fn ic_refusal<C: IndexCalculusCurveExt>(
     };
     match plan.first() {
         Some(c) => format!(
-            "refused: index calculus at p of {} bits, genus {}: the smallest factor base \
-             (B = 1) has about 2^{:.1} places (cap {cap}) and needs about 2^{:.1} relation \
-             trials{rho_hint}; give a smaller p, or --bound with --force",
+            "refused: index calculus over {} (q of {} bits), genus {}: the smallest factor \
+             base (B = 1) has about 2^{:.1} places (cap {cap}) and needs about 2^{:.1} \
+             relation trials{rho_hint}; give a smaller field, or --bound with --force",
+            prep.curve.field().name(),
             prep.curve.field().bits(),
             prep.genus,
             c.places_estimate.log2(),
             c.predicted_trials.log2(),
         ),
         None => format!(
-            "refused: no factor-base bound fits the cap of {cap} places at p of {} bits, \
-             genus {}{rho_hint}",
+            "refused: no factor-base bound fits the cap of {cap} places over {} (q of {} \
+             bits), genus {}{rho_hint}",
+            prep.curve.field().name(),
             prep.curve.field().bits(),
             prep.genus
         ),
@@ -2120,9 +2127,10 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson>(
             let enumeration: f64 = (1..=b as i32).map(|d| p.powi(d)).sum();
             if enumeration > ENUMERATION_CAP && !params.force {
                 return Err(format!(
-                    "refused: --bound {b} at p of {} bits enumerates about 2^{:.1} monic \
-                     polynomials for the factor base (about 2^{:.1} places; the limit is \
-                     2^{:.1}); pass --force to run anyway",
+                    "refused: --bound {b} over {} (q of {} bits) enumerates about 2^{:.1} \
+                     monic polynomials for the factor base (about 2^{:.1} places; the limit \
+                     is 2^{:.1}); pass --force to run anyway",
+                    prep.curve.field().name(),
                     prep.curve.field().bits(),
                     enumeration.log2(),
                     places_estimate(p, b).log2(),

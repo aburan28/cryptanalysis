@@ -166,7 +166,11 @@ fn characteristic_two_hyperelliptic_jacobians() {
             let c = HyperellipticCurve::random(f, g, &mut rng).unwrap();
             assert!(!c.h.is_zero());
             let z = l_polynomial_h(&f, 2, &c.f, Some(&c.h), g, 2_000_000_000).unwrap();
-            assert_eq!(z.point_counts[0], BigUint::from(brute_points(&c)), "F_2^{k} g {g}");
+            assert_eq!(
+                z.point_counts[0],
+                BigUint::from(brute_points(&c)),
+                "F_2^{k} g {g}"
+            );
             for _ in 0..4 {
                 let a = c.random_element(2, &mut rng);
                 let b = c.random_element(2, &mut rng);
@@ -174,8 +178,15 @@ fn characteristic_two_hyperelliptic_jacobians() {
                 c.validate(&a).unwrap();
                 let ab = c.add(&a, &b);
                 c.validate(&ab).unwrap();
-                assert_eq!(c.add(&ab, &d), c.add(&a, &c.add(&b, &d)), "assoc F_2^{k} g {g}");
-                assert!(c.is_identity(&c.add(&a, &c.neg(&a))), "inverse F_2^{k} g {g}");
+                assert_eq!(
+                    c.add(&ab, &d),
+                    c.add(&a, &c.add(&b, &d)),
+                    "assoc F_2^{k} g {g}"
+                );
+                assert!(
+                    c.is_identity(&c.add(&a, &c.neg(&a))),
+                    "inverse F_2^{k} g {g}"
+                );
                 assert!(
                     c.is_identity(&c.scalar_mul(&z.jacobian_order, &a)),
                     "order F_2^{k} g {g}"
@@ -213,7 +224,11 @@ fn odd_extension_hyperelliptic_jacobians() {
 fn lifted_orders_match_direct_counts() {
     // Curves over F_2 and F_3, counted over F_{p^n} directly and lifted.
     let mut rng = StdRng::seed_from_u64(15);
-    for (p, g, ns) in [(2u64, 2u32, vec![2u32, 3, 4, 5]), (3, 2, vec![2, 3]), (2, 3, vec![2])] {
+    for (p, g, ns) in [
+        (2u64, 2u32, vec![2u32, 3, 4, 5]),
+        (3, 2, vec![2, 3]),
+        (2, 3, vec![2]),
+    ] {
         let base = Fp::new(p).unwrap();
         let c0 = HyperellipticCurve::random(base, g, &mut rng).unwrap();
         // Coefficients in F_p, read as constants of F_{p^n}.
@@ -243,7 +258,10 @@ fn picard_curves_over_binary_fields() {
         let z = l_polynomial(&f, 3, &c.big_f, 3, 2_000_000_000).unwrap();
         for _ in 0..3 {
             let a = c.random_element(2, &mut rng);
-            assert!(c.is_identity(&c.scalar_mul(&z.jacobian_order, &a)), "F_2^{k}");
+            assert!(
+                c.is_identity(&c.scalar_mul(&z.jacobian_order, &a)),
+                "F_2^{k}"
+            );
         }
     }
 }

@@ -124,10 +124,7 @@ impl LineModel for HyperellipticCurve {
         if k.char_two() {
             return self.h.rem(pi, k).is_zero();
         }
-        let disc = self
-            .f
-            .mul_scalar(k.reduce_u64(4), k)
-            .add(&self.h.sqr(k), k);
+        let disc = self.f.mul_scalar(k.reduce_u64(4), k).add(&self.h.sqr(k), k);
         disc.rem(pi, k).is_zero()
     }
     /// Places are keyed by `v mod π`, ramified ones included.

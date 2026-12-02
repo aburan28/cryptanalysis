@@ -413,3 +413,72 @@ fn infeasible_runs_are_refused_with_their_predicted_cost() {
     assert_eq!(v["rho"]["verified"], true);
     assert_eq!(v["rho"]["prediction"]["forced"], true);
 }
+
+/// Characteristic 2 and extension fields: random and custom curves over
+/// F_{2^k} and F_{3^4} solved by index calculus and rho; the subfield
+/// source over F_{2^127}, F_{2^61} (Picard) and F_{7^5} (y^4 = x^3 + a)
+/// solved by rho, with a 200+-bit N planted over F_{2^127}.
+#[test]
+fn characteristic_two_and_extension_fields() {
+    for args in [
+        vec!["--source", "random", "--genus", "2", "--field", "2^7"],
+        vec!["--source", "random", "--genus", "3", "--field", "2^5"],
+        vec!["--source", "random", "--genus", "2", "--field", "3^4"],
+        vec!["--source", "random", "--model", "picard", "--field", "2^5"],
+        vec!["--field", "2^7", "--f", "1,0,0,1,0,1", "--h", "0,1,1"],
+    ] {
+        let mut a = vec!["run", "--rho"];
+        a.extend(args.iter().copied());
+        let (code, v) = hec(&a);
+        assert_eq!(code, Some(0), "{args:?}: {v:#}");
+        solved(&v);
+        assert_eq!(v["rho"]["verified"], true, "{args:?}");
+        assert!(v["shape"]["ext_degree"].as_u64().unwrap() >= 2);
+        assert!(v["group"]["order_source"]
+            .as_str()
+            .unwrap()
+            .contains("point counting"));
+    }
+    // Characteristic 2 needs h.
+    let (code, v) = hec(&["run", "--field", "2^7", "--f", "1,0,0,1,0,1"]);
+    assert_ne!(code, Some(0), "{v:#}");
+    assert!(v["message"].as_str().unwrap().contains("h nonzero"));
+    for args in [
+        vec!["--genus", "2", "--field", "2^127", "--n-bits", "20,32"],
+        vec!["--model", "picard", "--field", "2^61", "--n-bits", "16,24"],
+        vec![
+            "--model",
+            "quartic-y4",
+            "--field",
+            "7^5",
+            "--n-bits",
+            "12,20",
+        ],
+    ] {
+        let mut a = vec!["rho", "--source", "subfield"];
+        a.extend(args.iter().copied());
+        let (code, v) = hec(&a);
+        assert_eq!(code, Some(0), "{args:?}: {v:#}");
+        assert_eq!(v["rho"]["verified"], true, "{args:?}: {v:#}");
+        assert!(v["group"]["order_source"]
+            .as_str()
+            .unwrap()
+            .starts_with("subfield"));
+    }
+    let (code, v) = hec(&[
+        "inspect", "--source", "subfield", "--genus", "2", "--field", "2^127", "--n-bits",
+        "200,256",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert!(v["subgroup"]["n_bits"].as_u64().unwrap() >= 200);
+    assert_eq!(v["shape"]["q"], "170141183460469231731687303715884105728");
+    // Index calculus over F_{2^127} is refused with its predicted cost.
+    let (code, v) = hec(&[
+        "run", "--source", "subfield", "--genus", "2", "--field", "2^127", "--n-bits", "20,32",
+    ]);
+    assert_eq!(code, Some(1), "{v:#}");
+    assert!(v["message"]
+        .as_str()
+        .unwrap()
+        .starts_with("refused: index calculus over F_2^127"));
+}

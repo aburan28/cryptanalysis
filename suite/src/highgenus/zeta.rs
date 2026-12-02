@@ -151,7 +151,7 @@ pub fn lift_l_poly(l: &[BigInt], n: u32) -> Vec<BigInt> {
     let e = |i: usize| -> BigInt {
         if i > two_g {
             BigInt::zero()
-        } else if i % 2 == 0 {
+        } else if i.is_multiple_of(2) {
             l[i].clone()
         } else {
             -l[i].clone()
@@ -277,9 +277,7 @@ impl FieldOps<'_> {
                     }
                 } else {
                     // Discriminant h² + 4f: 1 + χ(disc).
-                    let disc = self
-                        .mul(hx, hx)
-                        .add(&fx.mul_scalar(k.reduce_u64(4), k), k);
+                    let disc = self.mul(hx, hx).add(&fx.mul_scalar(k.reduce_u64(4), k), k);
                     if self.is_zero(&disc) {
                         1
                     } else {
@@ -306,7 +304,8 @@ fn points_over(field: &Fp, m: u32, f: &Poly, h: Option<&Poly>, d: usize) -> u64 
     let q = field.q_u64().expect("counting needs a small field");
     let qd = q.pow(d as u32);
     let gd = gcd_u64(m as u64, (qd - 1) % m as u64);
-    let pi = (d > 1).then(|| Poly::random_irreducible(d, field, &mut StdRng::seed_from_u64(d as u64)));
+    let pi =
+        (d > 1).then(|| Poly::random_irreducible(d, field, &mut StdRng::seed_from_u64(d as u64)));
     let ops = FieldOps {
         field,
         pi,

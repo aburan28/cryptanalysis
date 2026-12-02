@@ -242,7 +242,9 @@ fn field_spec(text: &str) -> Result<(BigUint, u32), String> {
         None => (big_integer(text)?, 1),
     };
     if k == 0 {
-        return Err(format!("usage: --field {text:?} needs a degree of at least 1"));
+        return Err(format!(
+            "usage: --field {text:?} needs a degree of at least 1"
+        ));
     }
     Ok((p, k))
 }

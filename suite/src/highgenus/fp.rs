@@ -234,7 +234,12 @@ impl serde::Serialize for Fe {
 
 #[inline(always)]
 fn xor(a: Fe, b: Fe) -> Fe {
-    Fe([a.0[0] ^ b.0[0], a.0[1] ^ b.0[1], a.0[2] ^ b.0[2], a.0[3] ^ b.0[3]])
+    Fe([
+        a.0[0] ^ b.0[0],
+        a.0[1] ^ b.0[1],
+        a.0[2] ^ b.0[2],
+        a.0[3] ^ b.0[3],
+    ])
 }
 
 fn mulmod_u128(a: u64, b: u64, n: u64) -> u64 {
@@ -553,7 +558,10 @@ impl Fp {
         super::fpext::unpack(self.rmod, self.k, self.w, &mut r);
         let mut m: Vec<u64> = match self.kind {
             Kind::Binary => r,
-            _ => r.iter().map(|&v| if v == 0 { 0 } else { self.p.0[0] - v }).collect(),
+            _ => r
+                .iter()
+                .map(|&v| if v == 0 { 0 } else { self.p.0[0] - v })
+                .collect(),
         };
         m.push(1);
         m
@@ -1041,7 +1049,12 @@ impl Fp {
             return Some(Fe::ZERO);
         }
         if self.kind == Kind::Binary {
-            return Some(super::fpext::binary_pow2k(a, self.k - 1, self.k, &self.rmod));
+            return Some(super::fpext::binary_pow2k(
+                a,
+                self.k - 1,
+                self.k,
+                &self.rmod,
+            ));
         }
         if self.p == 2 {
             return Some(a);
