@@ -143,6 +143,9 @@ struct IcArgs {
     /// Run even when the predicted cost is above --max-seconds or a given --bound enumerates too many polynomials.
     #[arg(long)]
     force: bool,
+    /// Plain rho on subfield curves: do not walk on Frobenius classes.
+    #[arg(long)]
+    no_frobenius: bool,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -335,6 +338,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         min_subgroup_bits: 0,
         max_seconds: ic.max_seconds,
         force: ic.force,
+        frobenius: !ic.no_frobenius,
     })
 }
 

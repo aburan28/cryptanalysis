@@ -662,6 +662,15 @@ impl Fp {
         }
     }
 
+    /// The Frobenius `a ↦ a^p` (the identity on a prime field).
+    pub fn frobenius(&self, a: Fe) -> Fe {
+        match self.kind {
+            Kind::Binary => super::fpext::binary_mul(a, a, self.k, &self.rmod),
+            Kind::Ext => self.pow(a, self.p.0[0]),
+            _ => a,
+        }
+    }
+
     /// The absolute trace `Tr_{F_q/F_2}(a)` in characteristic 2 (`0` or
     /// `1`); panics in odd characteristic.
     pub fn trace2(&self, a: Fe) -> Fe {
