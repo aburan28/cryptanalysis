@@ -82,6 +82,16 @@ benchmark launchers and unrecorded pushes; the `bench-records` check fails
 the PR. AGENTS.md, "Benchmark records: data in S3, metadata in Git, one
 progress report"; [docs/benchmark-records.md](docs/benchmark-records.md).
 
+**Rust first for experiment code** (owner, 2026-12-02): test everything
+through the repository's Rust suite. Use the existing `suite/` / `ca-icx`
+implementation when it exists; when it does not, add the capability as Rust
+in `suite/src/cryptanalysis/` and `cargo build --release --bin ca-icx`, with
+unit tests and the clippy gate. Do not prototype new experiment logic in
+Sage or `python3`. Frozen preregistered runners that drive the Rust binary
+run verbatim; a broken one is repaired by dated pre-outcome amendment. Full
+rule: [`AGENTS.md`](AGENTS.md), "Rust first: test in the suite, add Rust
+when missing".
+
 ## Persistent scientific research loop
 
 Read and follow [AGENTS.md](AGENTS.md#persistent-scientific-research-loop).

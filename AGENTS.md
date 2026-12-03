@@ -1027,6 +1027,49 @@ ratios remain exploratory. A stage speedup must be labeled with its stage.
 The complete one-target IC speedup still requires verified scalar recovery,
 independent replay, same-point rho, and the phase accounting above.
 
+## Rust first: test in the suite, add Rust when missing
+
+**Required rule** (owner, 2026-12-02): the repository's Rust code is the
+default implementation for every test, measurement, probe, and prototype.
+Before writing any new experiment logic, look for it in `suite/` (the
+`cryptanalysis` crate, the `ca-icx` binary, its subcommands, unit tests, and
+examples) and use what exists. When a capability is not implemented there,
+add it as Rust — a new module or `ca-icx` subcommand in
+`suite/src/cryptanalysis/` with unit controls — then build and run it:
+
+```sh
+cd suite
+cargo build --release --bin ca-icx
+cargo test --release --lib <module>
+cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings
+```
+
+Do not prototype new experiment logic in Sage or `python3` scripts. A
+Sage/Python prototype is a second, unverified implementation of arithmetic
+the suite already carries exactly (for example `xedni_lift.rs`,
+`xedni_solver.rs`), and its numbers cannot be cited from the suite's
+controls or candidate records.
+
+Exceptions, and only these:
+
+1. Frozen experiment artifacts run exactly as frozen: preregistered
+   `python3` runners and analyzers that drive the Rust binary are the
+   established pattern and are executed verbatim, never rewritten. If a
+   frozen runner is broken before outcomes exist, repair it with a dated
+   pre-outcome amendment (for example
+   `research/xedni_target_relation_20261118/AMENDMENT-20261202.md`).
+2. Sage remains available for work that is inherently Sage (builds,
+   coverings, or interfaces with no Rust equivalent); such jobs must go
+   through the checked launchers under "Local Sage runs", and adding the
+   missing Rust capability is preferred whenever it is feasible.
+3. Non-arithmetic glue around already-produced rows (protocol text, row
+   analysis, plots) may stay in Python; anything that computes or verifies
+   mathematics is Rust.
+
+A new Rust capability follows the same evidence rules as any other change:
+unit and CLI controls, the clippy gate above, and the recordkeeping
+sections of this file.
+
 ## Local Sage runs
 
 **Required rule:** Agents must launch all new and resumed local Sage jobs
