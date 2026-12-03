@@ -233,7 +233,7 @@ def selftest():
     assert LAST_DIAGNOSTICS is not None
     baseline = LAST_DIAGNOSTICS["baseline_recomputed"]
     assert baseline is not None
-    assert selected == baseline
+    assert (list(selected) if selected is not None else None) == baseline
     assert BASE.relation_sum(coefficients, known_origin, baseline, points) == known_origin
 
     origin_relation = LAST_DIAGNOSTICS["origin_relation"]
