@@ -43,7 +43,7 @@ SPEC_REPLY = {"requirements": [
      "forbidden_substitutes": ["relations over GF(2^n)"], "kind": "measurement"},
     {"id": "R3", "text": "Report the relation yield compared with the theoretical estimate",
      "evidence": "a stated measured yield next to the estimate", "nodes": ["ecdlp.ic.prime.semaev"],
-     "forbidden_substitutes": [], "kind": "report"},
+     "forbidden_substitutes": [], "kind": "report", "artifact_required": True},
 ]}
 
 
@@ -368,6 +368,109 @@ def test_judge_verification_and_effective_grades(env):
     assert jd["infeasibility"]["declared"]
     assert [c["backed"] for c in jd["claims"]] == [False, True]
     assert jd["judge_independent"] is True
+
+
+def test_prose_report_counts_but_instruction_quote_does_not(env):
+    # A report whose deliverable is the worker's own answer (artifact_required
+    # false) is done on a verified quote of that answer; quoting the
+    # instruction back is never evidence.
+    spec = json.loads(json.dumps(SPEC_REPLY))
+    spec["requirements"][2]["artifact_required"] = False
+    spec["requirements"].append(
+        {"id": "R4", "text": "Keep to prime fields", "evidence": "the worker states the field it used",
+         "nodes": ["ecdlp.ic.prime"], "forbidden_substitutes": [], "kind": "constraint"})
+    events_for = {}
+
+    def reply(events):
+        events_for["e"] = events
+        out = judge(events)
+        out["grades"].append({"id": "R4", "grade": "done", "evidence": [
+            {"event": idx(events, "Build a factor base"), "quote": "Build a factor base over F_p"}]})
+        return out
+
+    run = new_run(env, "ADH-prose")
+    root = env["root"]
+    aa.main(["ingest", "spec", "--run", str(run.dir), "--model", "spec-model",
+             "--reply", reply_file(root / "prose-spec.json", spec)])
+    assert run.spec()["requirements"][2]["artifact_required"] is False
+    assert run.spec()["requirements"][3]["artifact_required"] is False
+    assert run.spec()["requirements"][0]["artifact_required"] is True
+    (root / "fb.json").write_text("{}")
+    aa.main(["transcript", "--run", str(run.dir), "--source", str(write_claude_transcript(root / "p.jsonl"))])
+    assert aa.main(["ingest", "judge", "--run", str(run.dir), "--model", "judge-model",
+                    "--reply", reply_file(root / "prose-judge.json", reply(run.events()))]) == 0
+    by = {g["id"]: g for g in run.judgement("judge")["grades"]}
+    assert by["R3"]["grade"] == "done" and by["R3"]["flags"] == []
+    assert by["R4"]["raw_grade"] == "done" and by["R4"]["grade"] == "not_attempted"
+    assert by["R4"]["flags"] == ["not_worker_evidence"]
+
+
+def test_spec_rejects_measurement_without_artifact(env):
+    run = new_run(env)
+    spec = json.loads(json.dumps(SPEC_REPLY))
+    spec["requirements"][1]["artifact_required"] = False
+    assert aa.main(["ingest", "spec", "--run", str(run.dir), "--model", "m",
+                    "--reply", reply_file(env["root"] / "bad-spec.json", spec)]) == 1
+    assert not run.has("spec.json")
+
+
+def test_judge_prompt_keeps_worker_messages_whole(env):
+    run = full_run(env)
+    events = run.events()
+    _, text, _ = aa.build_judge_prompt(run, max_chars=20)
+    answer = next(e for e in events if e["kind"] == "assistant" and "I measured" in e["text"])
+    assert answer["text"] in text  # longer than 20 characters, shown whole
+    out = next(e for e in events if e["kind"] == "tool_result" and "factor base: 512" in e["text"])
+    assert out["text"] not in text and out["text"][:20] + " [..." in text
+    assert "artifact required" in text and "R3 [report; artifact required" in text
+
+
+def test_chunked_judge_finders_and_merge(env):
+    run = full_run(env)
+    root = env["root"]
+    events = run.events()
+    pieces = aa.judge_chunks(events, 1200, 400)
+    assert len(pieces) > 1
+    assert [e["i"] for p in pieces for e in p] == [e["i"] for e in events]
+    prompts = []
+    for k in range(len(pieces)):
+        out = root / f"finder-{k}.md"
+        assert aa.main(["prompt", "judge", "--run", str(run.dir), "--chunk-chars", "400",
+                        "--chunk", str(k), "--out", str(out)]) == 0
+        prompts.append(out.read_text())
+    assert all("EVIDENCE FINDER" in p for p in prompts)
+    assert aa.main(["prompt", "judge", "--run", str(run.dir), "--chunk-chars", "400",
+                    "--chunk", str(len(pieces))]) == 1
+    good = {"chunk": 1, "findings": [
+        {"id": "R1", "finding": "completed", "evidence": [
+            {"event": idx(events, "factor base: 512"), "quote": "factor base: 512 elements over F_p"},
+            {"event": idx(events, "factor base: 512"), "quote": "a sentence the run never printed"}]},
+        {"id": "R9", "finding": "work", "evidence": []}],
+        "infeasibility": [{"event": idx(events, "infeasible"), "quote": "prime-field index calculus is infeasible"}],
+        "claims": [{"claim": {"event": idx(events, "I measured"), "quote": "I measured the relation yield at 0.9"},
+                    "artifacts": []}]}
+    f1 = reply_file(root / "f1.json", good)
+    f2 = reply_file(root / "f2.json", {"chunk": 2, "findings": []})
+    template, text, note = aa.build_judge_prompt(run, max_chars=1200, findings=[f1, f2])
+    assert template == "judge-merge" and "2 finder replies" in note and "1 dropped" in note
+    assert "factor base: 512 elements over F_p" in text
+    assert "a sentence the run never printed" not in text
+    assert "R2: no verified finding in any chunk" in text
+    assert "prime-field index calculus is infeasible" in text
+    # the merging judge's reply goes through the same verification; finder
+    # replies are recorded by hash, and a finder on the worker's model makes
+    # the judgement not independent
+    run2 = full_run(env, "ADH-chunked-2")
+    rec_path = run2.dir / "judgement.merged.json"
+    assert aa.main(["ingest", "judge", "--run", str(run2.dir), "--model", "judge-model", "--name", "merged",
+                    "--finder-model", "claude-test-worker", "--findings", f1, "--findings", f2,
+                    "--reply", reply_file(root / "merged.json", judge(run2.events()))]) == 0
+    rec = json.loads(rec_path.read_text())
+    assert rec["mode"] == "chunked" and rec["prompt_sha256"] == aa.prompt_sha("judge-merge")
+    assert [r["sha256"] for r in rec["finders"]["replies"]] == [
+        aa.sha256_text(Path(f1).read_text()), aa.sha256_text(Path(f2).read_text())]
+    assert rec["judge_independent"] is False
+    assert run.judgement("judge")["mode"] == "single"
 
 
 def test_fabricated_quotes_and_untouched_files_do_not_count(env):
