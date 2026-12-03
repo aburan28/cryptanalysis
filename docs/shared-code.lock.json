@@ -78,7 +78,8 @@
       "repos": [
         "crypto",
         "crypto-autoresearcher",
-        "cryptanalysis"
+        "cryptanalysis",
+        "autoresearcher"
       ]
     },
     {
@@ -211,6 +212,46 @@
         "crypto",
         "crypto-autoresearcher",
         "cryptanalysis"
+      ]
+    },
+    {
+      "path": "tools/adherence_audit.py",
+      "sha256": "1a8b66b155e0f696fc094e146c75c6be91f8a84f9506185e9c2f3907e1a502c3",
+      "owner": "crypto-autoresearcher",
+      "repos": [
+        "crypto-autoresearcher",
+        "cryptanalysis",
+        "autoresearcher"
+      ]
+    },
+    {
+      "path": "tools/test_adherence_audit.py",
+      "sha256": "70ef9c32870587e7d31548aee82eaf1f8f3164f4be72856064852cfcd6e669cc",
+      "owner": "crypto-autoresearcher",
+      "repos": [
+        "crypto-autoresearcher",
+        "cryptanalysis",
+        "autoresearcher"
+      ]
+    },
+    {
+      "path": "docs/adherence-audit.md",
+      "sha256": "ae0fc8ea9580c4721a8bf596efdd361053e8e1cbb2dd658f94f98829c558e8e0",
+      "owner": "crypto-autoresearcher",
+      "repos": [
+        "crypto-autoresearcher",
+        "cryptanalysis",
+        "autoresearcher"
+      ]
+    },
+    {
+      "path": "docs/adherence/taxonomy-ecdlp-v1.json",
+      "sha256": "8ed3f22059a76925fb2962ed54f1ae954be3993f7f02d27dd0add1b88df9344e",
+      "owner": "crypto-autoresearcher",
+      "repos": [
+        "crypto-autoresearcher",
+        "cryptanalysis",
+        "autoresearcher"
       ]
     }
   ]

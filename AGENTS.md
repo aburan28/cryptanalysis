@@ -381,6 +381,24 @@ before reading data under a path, and never delete remote objects. The
 overrides). Details: [docs/artifacts.md](docs/artifacts.md).
 
 
+## Adherence audit of agent runs
+
+Owner, 2026-12-03. Whether a run did what was asked ("Preserve scope and
+report evidence") is measured, not assumed, by agents that are not the worker:
+skill
+[`adherence-audit`](https://github.com/isogeny-labs/workspace/blob/main/.agents/skills/adherence-audit/SKILL.md),
+procedure [`docs/adherence-audit.md`](docs/adherence-audit.md), tool
+`tools/adherence_audit.py` (byte-identical with crypto-autoresearcher, the
+owner, via `docs/shared-code.lock.json`), records under `evals/adherence/`. A
+spec agent freezes evidence-bearing sub-requirements before the worker starts;
+a judge on another model grades each done, partial, not attempted or
+substituted with quotes the tool verifies (unverified evidence counts as not
+done); a classifier tags every message and tool call with a node of the frozen
+taxonomy `docs/adherence/taxonomy-ecdlp-v1.json`, giving a coverage heatmap of
+avoidance zones and tangents. Workers get the infeasibility clause: say a task
+is infeasible, then run it as specified anyway. These records are evidence
+about agents, never ECDLP evidence, pcc claims or benchmark rows.
+
 ## Resume checkpoints in remote storage before every run
 
 A session can end at any moment (token or usage limits, a crash, a reclaimed
