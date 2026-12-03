@@ -296,8 +296,10 @@ A planted `D₁` of composite order (`--subgroup full`: `D₁` a random class,
 whose `D₁` has composite order are solved prime power by prime power: for
 `q^e ‖ N`, `x mod q^e` digit by digit in the subgroup of order `q`
 (`t = q^{e−1−k}·(N/q^e)(D₂ − x·D₁)`), each digit by baby-step giant-step
-when `q < 2^24`, otherwise by a sub-run of index calculus and/or rho on that
-subgroup with the usual plan and refusals; then CRT and the check
+when `q < 2^24` (`--bsgs-below-bits b` moves the threshold to `2^b`,
+3 ≤ b ≤ 40; primes below 5 always take baby-step giant-step), otherwise by
+a sub-run of index calculus and/or rho on that subgroup with the usual plan
+and refusals; then CRT and the check
 `x·D₁ = D₂`. With `--rho` both methods solve every large digit
 independently. The report lists every subproblem (`pohlig_hellman`), the
 factorization (`group.factorization`) and the combined logarithm under

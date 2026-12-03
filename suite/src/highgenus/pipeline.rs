@@ -3097,6 +3097,9 @@ pub struct RunParams {
     /// Let rho walk on Frobenius classes when the curve is defined over a
     /// subfield (`--no-frobenius` turns it off for the plain reference).
     pub frobenius: bool,
+    /// Pohlig–Hellman solves a prime `q < 2^ph_bsgs_bits` (or `q < 5`) by
+    /// baby-step giant-step, a larger one by a sub-run of the asked methods.
+    pub ph_bsgs_bits: u32,
 }
 
 impl Default for RunParams {
@@ -3121,6 +3124,7 @@ impl Default for RunParams {
             max_seconds: 3600.0,
             force: false,
             frobenius: true,
+            ph_bsgs_bits: PH_BSGS_BITS,
         }
     }
 }
@@ -3896,11 +3900,12 @@ fn factor_order(n: &BigUint) -> Option<Vec<(BigUint, u32)>> {
     })
 }
 
-/// Largest prime solved by baby-step giant-step inside Pohlig–Hellman.
-const PH_BSGS_MAX: u64 = 1 << 24;
+/// Default bits of the largest prime solved by baby-step giant-step inside
+/// Pohlig–Hellman ([`RunParams::ph_bsgs_bits`]).
+pub const PH_BSGS_BITS: u32 = 24;
 
-/// `log_g t` in a subgroup of prime order `q < 2^24` by baby-step
-/// giant-step; `None` when `t ∉ ⟨g⟩`.
+/// `log_g t` in a subgroup of prime order `q` by baby-step giant-step;
+/// `None` when `t ∉ ⟨g⟩`.
 fn bsgs<C: JacobianGroup>(curve: &C, g: &C::Elem, t: &C::Elem, q: u64) -> Option<u64> {
     let m = ((q as f64).sqrt().ceil() as u64).max(1);
     let mut table: HashMap<C::Elem, u64> = HashMap::with_capacity(m as usize);
@@ -3943,8 +3948,9 @@ fn crt(parts: &[(BigUint, BigUint)]) -> BigUint {
 /// Pohlig–Hellman on the planted (or supplied) instance of composite order
 /// `n = ∏ q^e`: for each prime power, `x mod q^e` digit by digit, each digit
 /// a logarithm in the subgroup of order `q` (baby-step giant-step for
-/// `q < 2^24`, otherwise a sub-run of index calculus and/or rho as asked,
-/// with the usual refusals), then CRT and the check `x·D₁ = D₂`.
+/// `q < 2^b`, `b` = [`RunParams::ph_bsgs_bits`], 24 by default; otherwise a
+/// sub-run of index calculus and/or rho as asked, with the usual refusals),
+/// then CRT and the check `x·D₁ = D₂`.
 fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
     prep: Prepared<C>,
     params: &RunParams,
@@ -3964,6 +3970,7 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
         (true, false) => vec!["index_calculus"],
         _ => vec!["rho"],
     };
+    let bsgs_below = 1u64 << params.ph_bsgs_bits.min(62);
     let mut subs: Vec<Value> = Vec::new();
     let mut residues: HashMap<&str, Vec<(BigUint, BigUint)>> = HashMap::new();
     let mut method_ops: HashMap<&str, u64> = HashMap::new();
@@ -3985,7 +3992,7 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 let t0 = Instant::now();
                 let ops_before = curve.group_ops();
                 let (digit, how, detail, sub_ops) =
-                    if let Some(qs) = q.to_u64().filter(|&v| v < PH_BSGS_MAX) {
+                    if let Some(qs) = q.to_u64().filter(|&v| v < bsgs_below || v < 5) {
                         let d = bsgs(curve, &gamma, &t, qs).ok_or_else(|| {
                             format!("baby-step giant-step found no logarithm modulo {q}")
                         })?;
@@ -4059,7 +4066,7 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
     report["plan"] = Value::Null;
     report["pohlig_hellman"] = json!({
         "subproblems": subs,
-        "bsgs_below": PH_BSGS_MAX,
+        "bsgs_below": bsgs_below,
         "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
     });
     let mut ok_all = true;

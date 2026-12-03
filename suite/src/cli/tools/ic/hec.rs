@@ -13,7 +13,7 @@ use std::time::Instant;
 use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
     default_source, inspect_any, instance_any, prepare, run_spec, verify_any, CurveSpec, Model,
-    OrderMethod, RelationSource, RunParams, Source, GENUS_RANGE,
+    OrderMethod, RelationSource, RunParams, Source, GENUS_RANGE, PH_BSGS_BITS,
 };
 
 #[derive(Args, Clone, Debug)]
@@ -51,7 +51,7 @@ struct HecVerify {
 
 #[derive(Args, Clone, Debug)]
 struct CurveArgs {
-    /// hyperelliptic | picard | quartic-y4 | superelliptic | trigonal | three-point.
+    /// hyperelliptic | picard | quartic-y4 | superelliptic | trigonal | three-point | c34 | plane-quartic.
     #[arg(long, default_value = "hyperelliptic")]
     model: String,
     /// Genus (hyperelliptic, superelliptic, trigonal, three-point; plane quartics are genus 3).
@@ -63,7 +63,7 @@ struct CurveArgs {
     /// Superelliptic degree n = deg f.
     #[arg(long = "deg-f")]
     deg_f: Option<u32>,
-    /// jacobi (exact order, planted) | random (small field, exact or lattice order) | custom (--f) | supersingular (closed-form order, any p < 2^256: hyperelliptic with 2g+1 prime, picard, quartic-y4) | subfield (curve over F_p taken over F_{p^n} from --field, exact lifted order).
+    /// jacobi (exact order, planted) | random (small field, exact or lattice order) | custom (--f) | supersingular (closed-form order, any p < 2^256: hyperelliptic with 2g+1 prime, picard, quartic-y4, and y^3 = x^4 + a as c34 or plane-quartic) | subfield (curve over F_p taken over F_{p^n} from --field, exact lifted order).
     #[arg(long)]
     source: Option<String>,
     /// Field for random, custom and supersingular curves: an odd prime below 2^256 not dividing m (decimal or 0x hex).
@@ -169,6 +169,9 @@ struct IcArgs {
     /// Plain rho on subfield curves: do not walk on Frobenius classes.
     #[arg(long)]
     no_frobenius: bool,
+    /// Pohlig-Hellman solves a prime q < 2^b by baby-step giant-step, a larger one by a sub-run of index calculus and/or rho.
+    #[arg(long = "bsgs-below-bits", default_value_t = PH_BSGS_BITS, value_parser = clap::value_parser!(u32).range(3..=40))]
+    bsgs_below_bits: u32,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -392,6 +395,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         max_seconds: ic.max_seconds,
         force: ic.force,
         frobenius: !ic.no_frobenius,
+        ph_bsgs_bits: ic.bsgs_below_bits,
     })
 }
 
