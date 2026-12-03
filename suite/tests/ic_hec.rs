@@ -675,7 +675,8 @@ fn c34_quartics_with_a_rational_hyperflex() {
 
 /// The fast walk over `F_{2^k}`: the engine is reported, a relation file
 /// resumes the same run without new trials, a file from another instance is
-/// refused, and `--no-fast` keeps the generic walk.
+/// refused, a `--challenge` target is solved from the reused relations, and
+/// `--no-fast` keeps the generic walk.
 #[test]
 fn binary_fast_walk_resumes_from_a_relation_file() {
     let path = std::env::temp_dir().join(format!(
@@ -730,6 +731,51 @@ fn binary_fast_walk_resumes_from_a_relation_file() {
             .as_str()
             .unwrap()
             .contains("belongs to another run"),
+        "{refused:#}"
+    );
+
+    // An unknown-logarithm target from a public label, solved with the
+    // relations above reused as rows in D1 alone.
+    let k = v["instance"]["planted_k"].as_str().unwrap().to_string();
+    let mut challenge = base.to_vec();
+    challenge.extend([
+        "--challenge",
+        "ic_hec test label",
+        "--reuse-relations",
+        file,
+        "--reuse-log",
+        k.as_str(),
+    ]);
+    let (code, c) = hec(&challenge);
+    assert_eq!(code, Some(0), "{c:#}");
+    assert_eq!(c["status"], "complete", "{c:#}");
+    assert_eq!(c["index_calculus"]["verified"], true, "{c:#}");
+    assert_eq!(c["index_calculus"]["matches_planted"], Value::Null);
+    assert_eq!(c["instance"]["planted_k"], Value::Null);
+    assert_eq!(c["instance"]["d1"], v["instance"]["d1"]);
+    assert_ne!(c["instance"]["d2"], v["instance"]["d2"]);
+    assert_eq!(c["instance"]["challenge"]["label"], "ic_hec test label");
+    assert_eq!(c["relations"]["replay_failures"], 0);
+    assert!(c["relations"]["reused_from_file"].as_u64().unwrap() >= anchored);
+    assert!(
+        c["relations"]["walk"]["trials"].as_u64().unwrap()
+            < v["relations"]["walk"]["trials"].as_u64().unwrap(),
+        "{c:#}"
+    );
+    // The same label gives the same target; a wrong logarithm is refused.
+    let (_, again) = hec(&challenge);
+    assert_eq!(again["instance"]["d2"], c["instance"]["d2"]);
+    let wrong = (k.parse::<u128>().unwrap() + 1).to_string();
+    let mut bad = challenge.clone();
+    let at = bad.iter().position(|a| *a == k.as_str()).unwrap();
+    bad[at] = wrong.as_str();
+    let (code, refused) = hec(&bad);
+    assert_ne!(code, Some(0), "{refused:#}");
+    assert!(
+        refused["message"]
+            .as_str()
+            .unwrap()
+            .contains("does not give the D2"),
         "{refused:#}"
     );
     std::fs::remove_file(&path).ok();

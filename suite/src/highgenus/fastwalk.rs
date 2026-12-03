@@ -105,6 +105,17 @@ pub fn checkpoint_header(
     })
 }
 
+/// The header line of a relation file.
+pub fn read_checkpoint_header(path: &Path) -> Result<Value, String> {
+    let file = File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let first = BufReader::new(file)
+        .lines()
+        .next()
+        .ok_or_else(|| format!("{}: empty relation file", path.display()))?
+        .map_err(|e| e.to_string())?;
+    serde_json::from_str(&first).map_err(|e| format!("{}: bad header: {e}", path.display()))
+}
+
 /// Relations of a checkpoint whose header matches `header` (`Ok(empty)`
 /// when the file does not exist), resolved against `fb` (and `lp`).
 pub fn load_checkpoint(

@@ -45,7 +45,7 @@ use serde_json::{json, Value};
 
 use super::c34::C34Curve;
 use super::cantor::{Divisor, HyperellipticCurve};
-use super::fastwalk::{checkpoint_header, load_checkpoint, FastWalkParams};
+use super::fastwalk::{checkpoint_header, load_checkpoint, read_checkpoint_header, FastWalkParams};
 use super::fp::{is_prime_u64, is_probable_prime, Fe, Fp};
 use super::ic::{
     build_factor_base, collect_relations, collect_relations_lp, largest_prime_factor, FactorBase,
@@ -260,6 +260,9 @@ pub struct CurveSpec {
     /// Plant `D₁` of its full order (composite in general, solved by
     /// Pohlig–Hellman) instead of a prime subgroup.
     pub full_subgroup: bool,
+    /// `--challenge LABEL`: `D₂` drawn from a generator seeded with
+    /// SHA-256 of the label, so its logarithm is unknown to everyone.
+    pub challenge: Option<String>,
     /// `a₁, a₂, a₃` of a `c34` quartic (custom source).
     pub c34: Option<[Vec<Fe>; 3]>,
     pub seed: u64,
@@ -284,6 +287,7 @@ impl CurveSpec {
             ext_degree: 1,
             h: None,
             full_subgroup: false,
+            challenge: None,
             c34: None,
             seed: 1,
         }
@@ -523,6 +527,25 @@ pub fn default_random_p(m: u32, genus: u32, lo_bits: u32, avoid_three: bool) -> 
 /// with `full_subgroup`, plant `D₁` of its full order instead.
 pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
     let prep = prepare_inner(spec)?;
+    if let Some(label) = &spec.challenge {
+        if spec.full_subgroup || spec.d2.is_some() {
+            return Err("usage: --challenge draws its own D2 (no --d2 or --subgroup full)".into());
+        }
+        return Ok(match prep {
+            AnyPrepared::Hec(mut p) => {
+                challenge_target(&mut p, label)?;
+                AnyPrepared::Hec(p)
+            }
+            AnyPrepared::Super(mut p) => {
+                challenge_target(&mut p, label)?;
+                AnyPrepared::Super(p)
+            }
+            AnyPrepared::Quartic(mut p) => {
+                challenge_target(&mut p, label)?;
+                AnyPrepared::Quartic(p)
+            }
+        });
+    }
     if !spec.full_subgroup {
         return Ok(prep);
     }
@@ -544,6 +567,58 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             AnyPrepared::Quartic(p)
         }
     })
+}
+
+/// The seed of a challenge target: SHA-256 of `ic.hec.challenge/v1`, a
+/// newline and the label.
+pub fn challenge_seed(label: &str) -> [u8; 32] {
+    use sha2::{Digest, Sha256};
+    Sha256::digest(format!("ic.hec.challenge/v1\n{label}").as_bytes()).into()
+}
+
+/// Replace the planted `D₂` by `h/N · R`, `R` the first non-trivial random
+/// class drawn from a generator seeded with [`challenge_seed`]; nobody knows
+/// `log_{D₁} D₂`. `N` must divide the order exactly once, so the `N`-part is
+/// cyclic and `D₂ ∈ ⟨D₁⟩`.
+fn challenge_target<C: IndexCalculusCurveExt>(
+    prep: &mut Prepared<C>,
+    label: &str,
+) -> Result<(), String> {
+    let h = prep
+        .order
+        .clone()
+        .ok_or("usage: --challenge needs a known group order")?;
+    let planted = prep
+        .planted
+        .as_mut()
+        .ok_or("usage: --challenge needs a planted base D1")?;
+    let n = planted.n.clone();
+    let mut cof = h.clone();
+    let mut v = 0u32;
+    while !cof.is_zero() && (&cof % &n).is_zero() {
+        cof /= &n;
+        v += 1;
+    }
+    if v != 1 {
+        return Err(format!(
+            "usage: --challenge needs N to divide the order exactly once (N^{v} divides {h})"
+        ));
+    }
+    let mut rng = StdRng::from_seed(challenge_seed(label));
+    for _ in 0..32 {
+        let r = random_class(&prep.curve, prep.genus, &mut rng);
+        let d2 = prep.curve.scalar_mul(&cof, &r);
+        if prep.curve.is_identity(&d2) {
+            continue;
+        }
+        if !prep.curve.is_identity(&prep.curve.scalar_mul(&n, &d2)) {
+            return Err("the challenge target is not killed by N".into());
+        }
+        planted.d2 = d2;
+        planted.k = None;
+        return Ok(());
+    }
+    Err("every challenge draw was the identity".into())
 }
 
 /// `D₁` a random class, `N` its exact order (from a factorable multiple
@@ -2478,6 +2553,11 @@ pub struct RunParams {
     pub fast: bool,
     /// JSON-lines file the walk relations are appended to and resumed from.
     pub relations_file: Option<String>,
+    /// A relation file of a solved run on the same curve, `D₁` and bound,
+    /// and the logarithm `K` of its `D₂`: its relations become rows in
+    /// `D₁` alone (`α + βK`), so a new target needs only a few fresh ones.
+    pub reuse_relations: Option<String>,
+    pub reuse_log: Option<BigUint>,
     /// Progress lines on stderr about every this many seconds (0: off).
     pub progress_seconds: f64,
 }
@@ -2507,6 +2587,8 @@ impl Default for RunParams {
             threads: 0,
             fast: true,
             relations_file: None,
+            reuse_relations: None,
+            reuse_log: None,
             progress_seconds: 0.0,
         }
     }
@@ -3038,6 +3120,49 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             }
             anchor_rows.extend(rels);
         }
+        let mut reused = 0usize;
+        if let Some(path) = &params.reuse_relations {
+            let k_old = params.reuse_log.as_ref().ok_or(
+                "usage: --reuse-relations needs --reuse-log (the logarithm of that file's D2)",
+            )?;
+            let k_old = k_old % &planted.n;
+            let file_header = read_checkpoint_header(std::path::Path::new(path))?;
+            for key in ["schema", "curve", "n", "d1", "bound"] {
+                if file_header[key] != header[key] {
+                    return Err(format!(
+                        "usage: {path} was collected for another curve, base or bound ({key} differs)"
+                    ));
+                }
+            }
+            let old_d2 = prep.curve.scalar_mul(&k_old, &planted.d1);
+            if prep.curve.elem_json(&old_d2) != file_header["d2"] {
+                return Err(format!(
+                    "usage: --reuse-log does not give the D2 of {path} (K·D1 differs from it)"
+                ));
+            }
+            let mut old_header = header.clone();
+            old_header["d2"] = file_header["d2"].clone();
+            let (rels, skipped) = load_checkpoint(
+                std::path::Path::new(path),
+                &old_header,
+                prep.curve.field(),
+                &fb,
+                lp_on.then_some(&mut lp_reg),
+                &mut walk_seen,
+            )?;
+            reused = rels.len();
+            for mut r in rels {
+                // Σ c·P = α D₁ + β D₂' = (α + βK) D₁.
+                r.alpha = (&r.alpha + &r.beta * &k_old) % &planted.n;
+                r.beta = BigUint::zero();
+                anchor_rows.push(r);
+            }
+            anchors_wanted = anchors_wanted.max(8);
+            notes.push(format!(
+                "reused {reused} relations of {path} as rows in D1 alone (its D2 = K·D1 checked; \
+                 {skipped} unreadable lines skipped)"
+            ));
+        }
         while rounds < max_rounds {
             rounds += 1;
             if source == RelationSource::Lines && !line_totals.stalled {
@@ -3067,13 +3192,15 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 }
             }
             let have = homogeneous.len() + anchor_rows.len();
+            // Rows that involve D₂ (reused rows are in D₁ alone).
+            let fresh = anchor_rows.len() - reused;
             let walk_needed = match source {
                 RelationSource::Lines if !line_totals.stalled => {
-                    anchors_wanted.saturating_sub(anchor_rows.len())
+                    anchors_wanted.saturating_sub(fresh)
                 }
                 _ => target_now
                     .saturating_sub(have)
-                    .max(anchors_wanted.saturating_sub(anchor_rows.len())),
+                    .max(anchors_wanted.saturating_sub(fresh)),
             };
             if walk_needed > 0 {
                 let fast_result = if use_fast {
@@ -3206,6 +3333,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             "walk_engine": fast_engine.clone().unwrap_or_else(|| "generic (single thread)".into()),
             "walk_threads": if use_fast { fast_params.worker_count() } else { 1 },
             "resumed_from_file": resumed,
+            "reused_from_file": reused,
             "walk_smooth_rate_predicted": predicted.map(|c| c.walk_smooth_probability),
             "walk_smooth_rate_predicted_from_places": from_places_walk,
             "replayed_in_group": replayed, "replay_failures": replay_failures,
