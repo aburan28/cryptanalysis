@@ -725,10 +725,11 @@ fn replant_full<C: IndexCalculusCurveExt>(
     prep: &mut Prepared<C>,
     rng: &mut StdRng,
 ) -> Result<(), String> {
-    let h = prep
-        .order
-        .clone()
-        .ok_or("usage: --subgroup full needs a known group order")?;
+    let h = prep.order.clone().ok_or(
+        "usage: --subgroup full needs a known group order (--order, a point count, \
+             baby-step giant-step or a closed form); this curve's order would come from \
+             the relation lattice",
+    )?;
     if factor_order(&h).is_none() {
         return Err(format!(
             "usage: --subgroup full needs a factorable group order; {h} was not factored"

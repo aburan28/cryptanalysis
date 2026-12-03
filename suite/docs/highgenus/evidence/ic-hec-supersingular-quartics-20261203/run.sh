@@ -42,8 +42,10 @@ for pa in 11:1 23:2 47:5; do
   p=${pa%%:*}; a=${pa#*:}; na=$((p - a)); m1=$((p - 1))
   run "count-pq-p$p" instance --model plane-quartic --field $p \
     --quartic $m1,0,0,0,0,0,0,0,0,0,0,1,0,0,$na --order-from count --subgroup full
-  run "count-c34-p$p" instance --model c34 --field $p --c34 0:0:$a,0,0,0,1 \
-    --order-from count --subgroup full
+  # The C3,4 count is capped near q = 40 (calibrated cost): p = 47 is a
+  # usage row below.
+  [ $p -lt 40 ] && run "count-c34-p$p" instance --model c34 --field $p \
+    --c34 0:0:$a,0,0,0,1 --order-from count --subgroup full
   run "count-picard-p$p" instance --model picard --field $p --f $a,0,0,0,1 \
     --order-from count --subgroup full
 done
@@ -89,3 +91,7 @@ run "usage-field-ext" instance --model plane-quartic --source supersingular --fi
 run "usage-picard-field-ext" instance --model picard --source supersingular --field 11^3
 run "usage-p13" instance --model c34 --source supersingular --p 13
 run "usage-trigonal" instance --model trigonal --genus 4 --source supersingular
+# Over the C3,4 counting cap, `--order-from count` falls back to the lattice,
+# which gives no order for --subgroup full before relations.
+run "usage-c34-count-p47-full" instance --model c34 --field 47 --c34 0:0:5,0,0,0,1 \
+  --order-from count --subgroup full
