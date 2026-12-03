@@ -1,5 +1,6 @@
 //! End-to-end checks of `ca-ic hec`: hyperelliptic index calculus at genus
-//! 2–32 and plane quartics (Picard `y³ = f₄`, `y⁴ = f₃`), every logarithm
+//! 2–32 and plane quartics (Picard `y³ = f₄`, `y⁴ = f₃`, `c34`, and any
+//! smooth plane quartic `F(X, Y, Z) = 0`), every logarithm
 //! verified against the planted one. Known-answer instances only.
 use serde_json::Value;
 use std::process::Command;
@@ -46,6 +47,8 @@ fn every_model_is_listed() {
         "superelliptic",
         "trigonal",
         "three-point",
+        "c34",
+        "plane-quartic",
     ] {
         assert!(names.contains(&want), "{want}");
     }
@@ -671,4 +674,68 @@ fn c34_quartics_with_a_rational_hyperflex() {
     ]);
     assert_eq!(code, Some(0), "{v:#}");
     assert_eq!(v["rho"]["verified"], true);
+}
+
+/// Any smooth plane quartic `F(X, Y, Z) = 0`, no hyperflex needed: line
+/// relations with residual degree 2 and the hyperplane class as one extra
+/// column, the group order from point counts or from the relation lattice,
+/// the Klein quartic (no hyperflex) as a custom curve solved by
+/// Pohlig-Hellman, characteristic 2, and the subfield source with Frobenius
+/// classes in rho.
+#[test]
+fn general_plane_quartics_without_a_hyperflex() {
+    // Counted order, lines, rho.
+    let (code, v) = hec(&[
+        "run", "--model", "plane-quartic", "--field", "31", "--n-bits", "8,20", "--rho",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert_eq!(v["rho"]["verified"], true);
+    assert_eq!(v["plan"]["relation_source"], "lines");
+    assert_eq!(v["shape"]["line_residual_degree"], 2);
+    assert_eq!(v["shape"]["plane_quartic"], true);
+    // Order unknown: from the relation lattice (q = 103 is above the
+    // counting cap).
+    let (code, v) = hec(&["run", "--model", "quartic", "--seed", "5"]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert!(
+        v["group"]["order_source"]
+            .as_str()
+            .is_some_and(|s| s.contains("lattice")),
+        "{v:#}"
+    );
+    // The Klein quartic X^3 Y + Y^3 Z + Z^3 X over F_23 (#Jac = 2^4 7 109).
+    let (code, v) = hec(&[
+        "run",
+        "--model",
+        "plane-quartic",
+        "--field",
+        "23",
+        "--quartic",
+        "0,1,0,0,0,0,0,0,0,1,0,1,0,0,0",
+        "--subgroup",
+        "full",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["status"], "complete", "{v:#}");
+    assert_eq!(v["index_calculus"]["matches_planted"], true, "{v:#}");
+    // Characteristic 2.
+    let (code, v) = hec(&[
+        "run", "--model", "plane-quartic", "--field", "2^5", "--n-bits", "8,20",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    // Subfield source: counted over F_5, run over F_{5^29}.
+    let (code, v) = hec(&[
+        "rho", "--model", "plane-quartic", "--source", "subfield", "--field", "5^29", "--n-bits",
+        "16,24",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["rho"]["verified"], true);
+    // No working model exists when 4 | n.
+    let (code, v) = hec(&[
+        "instance", "--model", "plane-quartic", "--source", "subfield", "--field", "3^8",
+    ]);
+    assert_ne!(code, Some(0), "{v:#}");
 }

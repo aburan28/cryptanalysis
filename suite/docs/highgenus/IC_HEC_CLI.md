@@ -3,9 +3,11 @@
 Owner goal, 2026-12-01: *improve hyperelliptic-curve and plane-quartic index
 calculus support for genus 2–32, with full support in the CLI*. `ca-ic hec`
 (also `crax ic hec`) runs index calculus on Jacobians of hyperelliptic curves
-of genus 1–64 (2–32 is the tested range), on the plane quartics with a
-one-point model (Picard `y³ = f₄(x)` and `y⁴ = f₃(x)`, genus 3), and on the
-other one-point superelliptic models of the ideal engine. Every run plants a
+of genus 1–64 (2–32 is the tested range), on smooth plane quartics (genus 3:
+Picard `y³ = f₄(x)`, `y⁴ = f₃(x)`, the `c34` model of a quartic with a
+rational hyperflex, and **any** smooth quartic `F(X, Y, Z) = 0` through the
+`plane-quartic` model), and on the other one-point superelliptic models of
+the ideal engine. Every run plants a
 known-answer instance `D₂ = k·D₁` in a subgroup of prime order
 `5 ≤ N < 2^256`, or takes a supplied one, and verifies the logarithm by a scalar multiplication.
 Engine: [`suite/src/highgenus/pipeline.rs`](../../src/highgenus/pipeline.rs);
@@ -25,6 +27,9 @@ ca-ic hec instance --model picard                 # plant and print D1, D2, N, k
 ca-ic hec run --genus 8 --rho                     # index calculus + the matched rho
 ca-ic hec run --model picard --rho                # plane quartic, line relations
 ca-ic hec run --model quartic-y4
+ca-ic hec run --model plane-quartic --rho         # any smooth quartic F(X,Y,Z) = 0
+ca-ic hec run --model plane-quartic --field 23 --quartic 0,1,0,0,0,0,0,0,0,1,0,1,0,0,0 --subgroup full  # Klein quartic
+ca-ic hec rho --model plane-quartic --source subfield --field 5^29 --n-bits 16,24
 ca-ic hec run --genus 32                          # random curve over F_3, lattice order
 ca-ic hec run --genus 3 --n-bits 30,48 --bound 1 --fb-limit 400 --large-primes 2
 ca-ic hec run --p 1009 --f 1,1,2,3,0,1            # custom curve, order counted
@@ -53,6 +58,8 @@ predicted cost (the message starts `refused:`); a usage error exits 2.
 | `hyperelliptic` | `y² + h(x)y = f(x)`, `deg f = 2g+1`, `deg h ≤ g` (`h = 0` in odd characteristic unless given, `h ≠ 0` in characteristic 2) | 1–64 | jacobi, random, custom | walk (lines leave `g` points, as a reduced divisor) |
 | `picard` | `y³ = f(x)`, `deg f = 4`: smooth plane quartic | 3 | jacobi, random, custom | lines through 2 places leave **2 = g − 1** (walk over very small fields) |
 | `quartic-y4` | `y⁴ = f(x)`, `deg f = 3`: smooth plane quartic | 3 | jacobi, random, custom | lines leave 2 |
+| `plane-quartic` (`quartic`, `general-quartic`) | any smooth `F(X, Y, Z) = 0` (15 coefficients, `--quartic`), any characteristic | 3 | random, custom, subfield | lines leave 2, plus one column for the hyperplane class |
+| `c34` (`hyperflex`) | `y³ + a₁y² + a₂y + a₃ = 0`: a smooth quartic with a rational hyperflex | 3 | random, custom, subfield | lines leave 2 |
 | `superelliptic` | `y^m = f(x)`, `deg f = n`, `gcd(m, n) = 1`, `g = (m−1)(n−1)/2` | from `--m/--deg-f` or `--genus` | jacobi, random, custom | lines when `max(mℓ, n) − ℓ − 1 < g` and the family is large enough |
 | `trigonal` | `y³ = f₁ f₂²`, every genus | 1–64 | random | as above |
 | `three-point` | `y^(2g+1) = x(1−x)^b` | where `m = 2g+1` admits `b` (prime `m ≥ 7`; not 2, 4); slow beyond 5 | jacobi | walk |
@@ -63,8 +70,8 @@ predicted cost (the message starts `refused:`); a usage error exits 2.
 operation, so such runs take minutes. Give `--m 3 --deg-f n` (when
 `gcd(3, n) = 1`) or use `trigonal`, which has `m = 3` at every genus.
 
-Plane quartics without a one-point Kummer model are not covered yet; see
-"Not yet covered" below.
+Plane quartics without a one-point model (no rational hyperflex) run through
+`plane-quartic`; see "General smooth plane quartics" below.
 
 ## Instance sources and where the group order comes from
 
@@ -73,7 +80,7 @@ Plane quartics without a one-point Kummer model are not covered yet; see
 | `jacobi` (default for `g ≤ 8`) | `y^m = x^n + a`, `p ≡ 1 mod mn` (Jacobi-sum family) | exact `#Jac` from Jacobi sums |
 | `random` (default for `g ≥ 9`, trigonal) | random curve over a small `p` (`p^g ≥ 2^(lo+4)`) | exact `#Jac = L(1)` from point counts over `F_{p^d}`, `d ≤ g` ([`zeta.rs`](../../src/highgenus/zeta.rs)) when the count is estimated under `3·10^8` field multiplications; otherwise the gcd of three maximal minors of the relation lattice, **checked to kill every factor-base place**: a certified multiple of the exponent of `⟨FB⟩`, not `#Jac` ([audit](ORDER_CERTIFICATION_AUDIT.md)); `D₁` is then drawn inside `⟨FB⟩` |
 | `custom` (`--p --f`) | the given monic squarefree `f` (constant term first) | `--order` (checked by `h·R = 0`), else as for `random` |
-| `subfield` (`--field p^n`, `n ≥ 2`, `p < 2^16`) | a random curve over `F_p` (hyperelliptic, Picard or `y⁴ = f₃`), taken over `F_{p^n}` | exact: the L-polynomial over `F_p` by point counting, lifted to `F_{p^n}` (`α_i ↦ α_i^n`, [`zeta.rs`](../../src/highgenus/zeta.rs) `lift_l_poly`) |
+| `subfield` (`--field p^n`, `n ≥ 2`, `p < 2^16`) | a random curve over `F_p` (hyperelliptic, Picard, `y⁴ = f₃`, `c34` or `plane-quartic`; the last needs `4 ∤ n`), taken over `F_{p^n}` | exact: the L-polynomial over `F_p` by point counting, lifted to `F_{p^n}` (`α_i ↦ α_i^n`, [`zeta.rs`](../../src/highgenus/zeta.rs) `lift_l_poly`) |
 | `supersingular` (`--p-bits`, or `--p`) | `y² = x^(2g+1) + a` with `2g + 1` prime and `p` a primitive root mod `2g + 1`; `y³ = x⁴ + a` and `y⁴ = x³ + a` with `p ≡ 11 (mod 12)` | closed form `#Jac = p^g + 1`, resp. `(p + 1)³` ([`supersingular.rs`](../../src/highgenus/supersingular.rs)), checked by `h·R = 0` on four random classes |
 
 The supersingular source gives exact orders at any `p < 2^256`, where the
@@ -409,14 +416,46 @@ constant term first) and `subfield`; orders by point counting up to
 `--lattice-fb-cap` beyond 600 places, e.g. over `F_1009`). Any
 characteristic, 2 and 3 included.
 
-**Without a rational hyperflex: not covered (blocker recorded).** A general
-smooth plane quartic has no hyperflex at all; with only a rational flex or a
-rational point, every projection leaves two or three places above
-`x = ∞`, so `Pic⁰(C)` is no longer the ideal class group of the affine
-coordinate ring and the reduction used here (minimal element of one ideal,
-one place at infinity) does not give the class group. What it needs is
-divisor arithmetic with several places at infinity: Hess's Riemann–Roch
-reduction on the plane model (any rational base point), or the
-infrastructure corrections used for real models. Next step if wanted:
-Hess's algorithm on the plane quartic with a rational point as the base,
-reusing this module's maximal-order and place code for the finite part.
+**Any smooth plane quartic** (`--model plane-quartic`, aliases `quartic`,
+`general-quartic`; [`quartic.rs`](../../src/highgenus/quartic.rs)): no
+hyperflex, no flex, no special model needed. `--quartic c0,...,c14` gives
+`F` by its coefficients in the order `X⁴, X³Y, X³Z, X²Y², X²YZ, X²Z², XY³,
+XY²Z, XYZ², XZ³, Y⁴, Y³Z, Y²Z², YZ³, Z⁴`; smoothness is certified in every
+characteristic (`F, F_X, F_Y, F_Z` generate all forms of degree 10).
+
+- *Group law*: the canonical-curve `Pic⁰` arithmetic of the
+  quadratic-Picard engine (`experiments/chained-transfer-public-target/beta-rational-lift/quadratic-picard-engine`,
+  odd primes below `2^31`), ported to every field of this engine. With `K`
+  the line section, `P₀` a rational base point and `D_∞ ~ K − P₀`, a class
+  `x` is stored through `x + D_∞` (degree 3): the reduced echelon basis of
+  the conics through its unique effective divisor, or the point `P` when
+  `x + D_∞ = K − P` (zero is `P₀`). Divisors are carried by spaces of forms
+  in `F_q[X,Y,Z]/(F)`; sums are products, residuals ideal quotients, so
+  every step is `F_q`-linear algebra. Checked against `#Jac` from point
+  counts (`h·a = 0`, associativity, inverses) over `F_13`, `F_31`, `F_5`,
+  `F_{2^4}`, `F_{3^2}`.
+- *Places*: the curve is first moved so that the line `Z = 0` has no
+  rational point (kept as given when it already has none); every rational
+  point is then affine, `(0:1:0)` is off the curve, and places are keyed as
+  in the other engines by `(π(x), y mod π)`. The class of a place is
+  `[P − deg P·P₀]`.
+- *Relations*: a line `y = ax + b` meets `C` in four affine points and its
+  polar divisor is a line section, so `Σ [P_i − P₀] + κ = 0` with
+  `κ = [4P₀ − K]`; `κ` is one extra factor-base column (key `(0, 0)`).
+  Through two prescribed places the residual has degree `2 = g − 1`
+  (Diem). Verticals with four places give `Σ [P − d·P₀] + d·κ = 0`, the
+  base point the one-term relation `[P₀ − P₀] = 0` (without it the relation
+  lattice stays one short of full rank). A walk point decomposes as the
+  places of its degree-3 divisor plus `κ`.
+- *Orders*: point counts over `F_{q^d}`, `d ≤ 3` (one root count per
+  Frobenius orbit, threaded; `q ≈ 50` at the cap), else the relation
+  lattice; subfield curves are counted over `F_p` and moved to `F_{p^n}`
+  with an `F_p`-rational working line and base point, so Frobenius acts on
+  classes coefficientwise (rho on Frobenius classes). With `4 | n` every
+  `F_p`-line meets the curve over `F_{p^n}` and the source refuses.
+- *Cost*: each group operation is dense linear algebra on spaces of
+  dimension at most 30; about 1 ms over a small prime field and several ms
+  over `F_{3^61}` on the development container. No speed claim.
+
+The Klein quartic `X³Y + Y³Z + Z³X` (24 flexes, no hyperflex) over `F_23`
+(`#Jac = 2⁴·7·109`) is solved by Pohlig–Hellman in the CLI test.

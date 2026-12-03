@@ -70,6 +70,9 @@ struct CurveArgs {
     /// a1:a2:a3 of a c34 quartic y^3 + a1(x) y^2 + a2(x) y + a3(x) = 0 (each comma-separated, constant term first; deg a1 <= 1, deg a2 <= 2, deg a3 = 4).
     #[arg(long)]
     c34: Option<String>,
+    /// The 15 coefficients of a plane-quartic F(X, Y, Z), comma-separated, in the order X^4, X^3Y, X^3Z, X^2Y^2, X^2YZ, X^2Z^2, XY^3, XY^2Z, XYZ^2, XZ^3, Y^4, Y^3Z, Y^2Z^2, YZ^3, Z^4 (any smooth quartic; the engine moves it so that Z = 0 carries no rational point).
+    #[arg(long)]
+    quartic: Option<String>,
     /// prime (default: D1 in a prime-order subgroup) | full (D1 of its full, usually composite, order; solved by Pohlig-Hellman). Supplied targets of composite order are always solved by Pohlig-Hellman.
     #[arg(long, default_value = "prime")]
     subgroup: String,
@@ -316,6 +319,20 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
                 .ok_or_else(|| format!("usage: --c34 takes a1:a2:a3 (got {t:?})"))
         })
         .transpose()?;
+    spec.quartic = c
+        .quartic
+        .as_deref()
+        .map(|t| {
+            let v: Vec<&str> = t.split(',').map(str::trim).collect();
+            if v.len() != 15 {
+                return Err(format!(
+                    "usage: --quartic takes 15 comma-separated coefficients (got {})",
+                    v.len()
+                ));
+            }
+            v.into_iter().map(coefficient).collect::<Result<Vec<_>, _>>()
+        })
+        .transpose()?;
     spec.full_subgroup = match c.subgroup.as_str() {
         "prime" => false,
         "full" => true,
@@ -358,7 +375,9 @@ fn models() -> Value {
         .iter()
         .map(|m| {
             let genera = match m {
-                Model::Picard | Model::QuarticY4 | Model::C34 => "3".to_string(),
+                Model::Picard | Model::QuarticY4 | Model::C34 | Model::PlaneQuartic => {
+                    "3".to_string()
+                }
                 Model::Superelliptic => format!(
                     "3..={} where (m-1)(n-1) = 2g has a coprime solution with m >= 3",
                     GENUS_RANGE.1
