@@ -65,6 +65,9 @@ pub struct SparseStats {
     /// Wiedemann's algorithm after structured elimination (`0` when the
     /// dense core or the elimination alone finished).
     pub wiedemann_dim: usize,
+    /// Live rows of that system (more than `wiedemann_dim`: solved through
+    /// the normal equations).
+    pub wiedemann_rows: usize,
     pub wiedemann_nnz: usize,
     pub wiedemann_matvecs: u64,
     pub wiedemann_attempts: u32,
@@ -764,10 +767,17 @@ fn solve_core<R: Ring>(
     (x, stats)
 }
 
-/// Finish a partly eliminated system with Wiedemann's algorithm: the live
-/// rows over their live columns (and `x`, last) are cut to a square system
-/// by dropping the longest surplus rows whose columns stay covered, solved,
-/// and the solution is checked against every live row.
+/// Finish a partly eliminated system with Wiedemann's algorithm. The live
+/// rows over their live columns (and `x`, last) form `A z = b` with at least
+/// as many rows as unknowns. A square `A` is solved as it is; an
+/// overdetermined one through the normal equations `Aᵀ D A z = Aᵀ D b` with a
+/// random diagonal `D`. By Cauchy–Binet, `det(Aᵀ D A) = Σ_S det(A_S)² Π_{i∈S} dᵢ`
+/// over the square row subsets `S`, a polynomial of degree `dim` in the `dᵢ`
+/// that is nonzero when `A` has full column rank, so the normal equations are
+/// then singular with probability at most `dim / 2⁶²` (Schwartz–Zippel; the
+/// `dᵢ` are drawn below `2⁶²`). Cutting `A` to a square system by dropping
+/// rows, as an earlier version did, can leave it singular however the rows
+/// are chosen. The solution is checked against every live row.
 fn iterative_finish<R: Ring>(
     ring: &R,
     rows: &[Row<R::E>],
@@ -792,47 +802,14 @@ fn iterative_finish<R: Ring>(
     let xpos = cols;
     pos[xcol as usize] = xpos;
     let dim = cols as usize + 1;
+    stats.wiedemann_dim = dim;
+    stats.wiedemann_rows = live.len();
     if live.len() < dim {
         // Fewer live rows than unknowns: more relations are needed.
         return (None, stats);
     }
-    let mut wt = vec![0u32; dim];
-    for &ri in &live {
-        for &(j, _) in &rows[ri].entries {
-            wt[pos[j as usize] as usize] += 1;
-        }
-    }
-    let mut keep = vec![false; rows.len()];
-    for &ri in &live {
-        keep[ri] = true;
-    }
-    let mut surplus = live.len() - dim;
-    let mut order = live.clone();
-    order.sort_by_key(|&ri| Reverse(rows[ri].entries.len()));
-    for &ri in &order {
-        if surplus == 0 {
-            break;
-        }
-        if rows[ri]
-            .entries
-            .iter()
-            .all(|&(j, _)| wt[pos[j as usize] as usize] >= 2)
-        {
-            for &(j, _) in &rows[ri].entries {
-                wt[pos[j as usize] as usize] -= 1;
-            }
-            keep[ri] = false;
-            surplus -= 1;
-        }
-    }
-    let sel: Vec<usize> = live
-        .iter()
-        .copied()
-        .filter(|&ri| keep[ri])
-        .take(dim)
-        .collect();
-    let a: Vec<Vec<(u32, R::E)>> = sel
-        .iter()
+    let a: Vec<Vec<(u32, R::E)>> = live
+        .par_iter()
         .map(|&ri| {
             let mut v: Vec<(u32, R::E)> = rows[ri]
                 .entries
@@ -843,12 +820,58 @@ fn iterative_finish<R: Ring>(
             v
         })
         .collect();
-    let b: Vec<R::E> = sel.iter().map(|&ri| rows[ri].rhs).collect();
-    stats.wiedemann_dim = dim;
-    stats.wiedemann_nnz = a.iter().map(Vec::len).sum();
+    let b: Vec<R::E> = live.iter().map(|&ri| rows[ri].rhs).collect();
+    let nnz: usize = a.iter().map(Vec::len).sum();
+    stats.wiedemann_nnz = nnz;
+    let square = live.len() == dim;
+    let at: Vec<Vec<(u32, R::E)>> = if square {
+        Vec::new()
+    } else {
+        let mut at = vec![Vec::new(); dim];
+        for (i, row) in a.iter().enumerate() {
+            for &(j, v) in row {
+                at[j as usize].push((i as u32, v));
+            }
+        }
+        at
+    };
+    if std::env::var_os("HG_VERBOSE").is_some() {
+        eprintln!(
+            "[wiedemann] {} live rows, {dim} unknowns, {nnz} entries ({})",
+            live.len(),
+            if square { "square" } else { "normal equations" }
+        );
+    }
     for attempt in 0..3u64 {
         stats.wiedemann_attempts += 1;
-        let Some(z) = wiedemann(ring, &a, &b, 0x5eed_0000 + attempt, &mut stats) else {
+        let seed = 0x5eed_0000 + attempt;
+        let z = if square {
+            let apply = |v: &[R::E]| matvec(ring, &a, v);
+            wiedemann(ring, &apply, &b, nnz as u64, seed, &mut stats)
+        } else {
+            let mut rng = StdRng::seed_from_u64(seed ^ 0xd1a6_0000_0000_0000);
+            let d: Vec<R::E> = (0..live.len())
+                .map(|_| loop {
+                    let v = ring.reduce_i64((rng.next_u64() >> 2) as i64);
+                    if !ring.is_zero(v) {
+                        break v;
+                    }
+                })
+                .collect();
+            let scale = |y: Vec<R::E>| -> Vec<R::E> {
+                y.into_par_iter()
+                    .with_min_len(4096)
+                    .zip(d.par_iter())
+                    .map(|(p, &q)| ring.mul(p, q))
+                    .collect()
+            };
+            let apply = |v: &[R::E]| matvec(ring, &at, &scale(matvec(ring, &a, v)));
+            let c = matvec(ring, &at, &scale(b.clone()));
+            stats.mulmods += (nnz + live.len()) as u64;
+            let per = 2 * nnz as u64 + live.len() as u64;
+            wiedemann(ring, &apply, &c, per, seed, &mut stats)
+        };
+        let Some(z) = z else {
             continue;
         };
         let ok = live.par_iter().all(|&ri| {
@@ -862,6 +885,8 @@ fn iterative_finish<R: Ring>(
             stats.x_rows = 1;
             return (Some(z[xpos as usize]), stats);
         }
+        // The unique solution of a nonsingular system misses a live row:
+        // the rows contradict each other.
         stats.consistent = false;
         return (None, stats);
     }
@@ -879,15 +904,16 @@ fn matvec<R: Ring>(ring: &R, a: &[Vec<(u32, R::E)>], v: &[R::E]) -> Vec<R::E> {
         .collect()
 }
 
-/// Solve the square system `A z = b` by Wiedemann's algorithm: the
-/// sequence `sᵢ = uᵀAⁱb` (`i < 2·dim + 2`, `u` random), its minimal
-/// polynomial `P` by Berlekamp–Massey, and `z = −P(0)⁻¹ Σ_{k≥1} p_k A^{k−1} b`;
-/// `None` when `P(0) = 0` or `Az ≠ b` (a degenerate projection or a
-/// singular `A`).
-fn wiedemann<R: Ring>(
+/// Solve the square system `A z = b` by Wiedemann's algorithm, with `A`
+/// given by `apply` (`v ↦ A v`, costing `apply_mulmods`): the sequence
+/// `sᵢ = uᵀAⁱb` (`i < 2·dim + 2`, `u` random), its minimal polynomial `P` by
+/// Berlekamp–Massey, and `z = −P(0)⁻¹ Σ_{k≥1} p_k A^{k−1} b`; `None` when
+/// `P(0) = 0` or `Az ≠ b` (a degenerate projection or a singular `A`).
+fn wiedemann<R: Ring, F: Fn(&[R::E]) -> Vec<R::E>>(
     ring: &R,
-    a: &[Vec<(u32, R::E)>],
+    apply: &F,
     b: &[R::E],
+    apply_mulmods: u64,
     seed: u64,
     stats: &mut SparseStats,
 ) -> Option<Vec<R::E>> {
@@ -912,9 +938,9 @@ fn wiedemann<R: Ring>(
         seq.push(dot(&v));
         stats.mulmods += dim as u64;
         if i + 1 < len {
-            v = matvec(ring, a, &v);
+            v = apply(&v);
             stats.wiedemann_matvecs += 1;
-            stats.mulmods += stats.wiedemann_nnz as u64;
+            stats.mulmods += apply_mulmods;
         }
         if verbose && i % 20_000 == 0 && i > 0 {
             eprintln!(
@@ -948,14 +974,14 @@ fn wiedemann<R: Ring>(
             stats.mulmods += dim as u64;
         }
         if k < l {
-            w = matvec(ring, a, &w);
+            w = apply(&w);
             stats.wiedemann_matvecs += 1;
-            stats.mulmods += stats.wiedemann_nnz as u64;
+            stats.mulmods += apply_mulmods;
         }
     }
     let s = ring.neg(ring.inv(p0));
     z.par_iter_mut().for_each(|zi| *zi = ring.mul(*zi, s));
-    let az = matvec(ring, a, &z);
+    let az = apply(&z);
     stats.wiedemann_matvecs += 1;
     if az != b {
         return None;
@@ -1334,8 +1360,9 @@ mod tests {
                         iterated += 1;
                     }
                 }
-                if let (Some(a), Some(b)) = (&it.x, &de.x) {
-                    assert_eq!(a, b);
+                // The iterative finish solves whatever the dense core solves.
+                if let Some(b) = &de.x {
+                    assert_eq!(it.x.as_ref(), Some(b), "{n}, seed {seed}: {:?}", it.stats);
                 }
             }
             assert!(solved >= 4, "{n}: determined x in {solved} of 6");

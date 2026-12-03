@@ -335,12 +335,23 @@ most 63, the walk runs on a dedicated engine,
 - **Linear algebra.** Moduli below `2^127` use a two-limb Montgomery ring.
   From 20,000 columns (`HG_SPARSE_ITERATIVE_MIN` overrides), structured
   elimination stops where `live columns × live entries` is smallest and
-  Wiedemann's algorithm finishes the square system that is left:
-  Berlekamp–Massey on `uᵀAⁱb` (`2·dim + 2` terms, parallel products), up to
-  three projections `u`, the solution checked against every live row;
-  `linear_algebra.stats.wiedemann_*` gives its dimension, entries and
-  products. As in every run, the recovered logarithm is then checked in the
-  group, `D₂ = k·D₁`.
+  Wiedemann's algorithm finishes the system that is left, `A z = b` with
+  more live rows than unknowns, through the normal equations
+  `Aᵀ D A z = Aᵀ D b` (`D` a random diagonal; nonsingular with high
+  probability whenever `A` has full column rank): Berlekamp–Massey on
+  `uᵀMⁱc` (`2·dim + 2` terms, parallel products), up to three draws of `u`
+  and `D`, the solution checked against every live row;
+  `linear_algebra.stats.wiedemann_*` gives its dimension, live rows, entries
+  and products. An earlier version cut `A` to a square system by dropping
+  rows; on C124 that square system was singular (minimal polynomial of
+  degree 30,194 for 30,204 unknowns) and its solution failed the dropped
+  rows. `HG_VERBOSE=1` prints the Wiedemann progress. As in every run, the
+  recovered logarithm is then checked in the group, `D₂ = k·D₁`.
+- **Rounds.** When the linear algebra does not give a verified logarithm,
+  the run collects about `columns/8` more relations and solves again. Each
+  round after the first, and each run resumed from a relation file, walks
+  from fresh streams derived from the run seed, the round and the number of
+  relations resumed, so it does not regenerate relations already in hand.
 
 ### The genus-31 curves of Jacobson, Menezes and Stein
 

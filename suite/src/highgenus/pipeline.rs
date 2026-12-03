@@ -569,6 +569,22 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
     })
 }
 
+/// Seed of the fast walk's worker streams in a solve round. Round 1 of a run
+/// that starts without relations on file keeps the run seed itself (so
+/// earlier reports replay unchanged); a later round or a resumed run mixes
+/// in the round and the number of relations it resumed, so it does not
+/// regenerate walks whose relations it already holds.
+pub fn walk_stream_seed(run_seed: u64, round: usize, resumed: usize) -> u64 {
+    if round <= 1 && resumed == 0 {
+        return run_seed;
+    }
+    // SplitMix64 finalizer of (round, resumed).
+    let mut z = ((round as u64) << 40 ^ resumed as u64).wrapping_add(0x9e37_79b9_7f4a_7c15);
+    z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    run_seed ^ z ^ (z >> 31)
+}
+
 /// The seed of a challenge target: SHA-256 of `ic.hec.challenge/v1`, a
 /// newline and the label.
 pub fn challenge_seed(label: &str) -> [u8; 32] {
@@ -3203,6 +3219,12 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
                     .max(anchors_wanted.saturating_sub(fresh)),
             };
             if walk_needed > 0 {
+                // The fast walk restarts its worker streams from the seed on
+                // every call: a later round, or a run resumed from a relation
+                // file, takes fresh streams so that it does not repeat walks
+                // whose relations are already in hand.
+                let mut round_ic = ic_params.clone();
+                round_ic.seed = walk_stream_seed(params.seed, rounds, resumed);
                 let fast_result = if use_fast {
                     prep.curve.collect_dlp_fast(
                         &fb,
@@ -3210,7 +3232,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
                         &planted.d2,
                         &planted.n,
                         walk_needed,
-                        &ic_params,
+                        &round_ic,
                         &fast_params,
                         lp_on.then_some(&mut lp_reg),
                         &mut walk_seen,
@@ -3881,6 +3903,26 @@ pub fn instance_any(prep: &AnyPrepared) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Round 1 of a fresh run keeps the run seed; later rounds and resumed
+    /// runs take distinct streams.
+    #[test]
+    fn walk_streams_are_fresh_after_round_one() {
+        assert_eq!(walk_stream_seed(7, 1, 0), 7);
+        let seeds = [
+            walk_stream_seed(7, 2, 0),
+            walk_stream_seed(7, 3, 0),
+            walk_stream_seed(7, 1, 25_101),
+            walk_stream_seed(7, 2, 25_101),
+            walk_stream_seed(8, 2, 0),
+        ];
+        for (i, a) in seeds.iter().enumerate() {
+            assert_ne!(*a, 7);
+            for b in &seeds[i + 1..] {
+                assert_ne!(a, b);
+            }
+        }
+    }
 
     /// The isomorphic monic model (`X = c x`, `Y = c^g y`) of a curve with
     /// a non-monic `f`: the scaled curve is accepted, and two points put on
