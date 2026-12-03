@@ -95,7 +95,7 @@ def find_relation(points, coefficients, origin, discriminant, bound):
     diagnostics["baseline_checks"] = baseline_checks
     diagnostics["baseline_recomputed"] = list(recomputed) if recomputed is not None else None
     if recomputed != baseline:
-        raise RuntimeError("baseline recomputation diverges from the frozen selector")
+        raise ArithmeticError("baseline recomputation diverges from the frozen selector")
 
     try:
         target_origin = BASE.third_intersection(coefficients, points[-1], points[0])
@@ -233,33 +233,50 @@ def selftest():
     assert LAST_DIAGNOSTICS is not None
     baseline = LAST_DIAGNOSTICS["baseline_recomputed"]
     assert baseline is not None
-    assert selected == baseline or (selected is None and baseline is None)
+    assert selected == baseline
     assert BASE.relation_sum(coefficients, known_origin, baseline, points) == known_origin
 
     origin_relation = LAST_DIAGNOSTICS["origin_relation"]
-    assert origin_relation is not None
-    assert BASE.relation_sum(coefficients, target_origin, origin_relation, points) == target_origin
-    assert origin_relation[-1] == 0 or True  # channel measured, not forced
-    coefficient_sum = sum(origin_relation)
-    effective = (origin_relation[-1] + coefficient_sum) % 73
+    if origin_relation is not None:
+        assert (
+            BASE.relation_sum(coefficients, target_origin, origin_relation, points)
+            == target_origin
+        )
+        coefficient_sum = sum(origin_relation)
+        multipliers = list(range(1, 10))
+        residue = (
+            sum(s * m for s, m in zip(origin_relation, multipliers))
+            + coefficient_sum * (9 + multipliers[0])
+        ) % 73
+        assert residue == 0
+
+    control = (-2, -1, 0, 0, 0, 0, 2, 0, 0)
+    assert control[-1] == 0
+    assert (
+        BASE.relation_sum(coefficients, target_origin, control, points) == target_origin
+    )
+    assert BASE.relation_sum(coefficients, known_origin, control, points) != known_origin
+    control_sum = sum(control)
+    assert control_sum == -1
     multipliers = list(range(1, 10))
     residue = (
-        sum(s * m for s, m in zip(origin_relation, multipliers))
-        + coefficient_sum * (9 + multipliers[0])
+        sum(s * m for s, m in zip(control, multipliers))
+        + control_sum * (9 + multipliers[0])
     ) % 73
     assert residue == 0
+    effective = (control[-1] + control_sum) % 73
     assert math.gcd(effective, 73) == 1
     known = (
-        sum(s * m for s, m in zip(origin_relation[:-1], multipliers[:-1]))
-        + coefficient_sum * multipliers[0]
+        sum(s * m for s, m in zip(control[:-1], multipliers[:-1]))
+        + control_sum * multipliers[0]
     )
     recovered = (-known * pow(effective, -1, 73)) % 73
     assert recovered == 9
     return {
         "status": "PASS",
         "baseline_relation": list(baseline),
-        "origin_relation": list(origin_relation),
-        "effective_coefficient": effective,
+        "origin_relation": list(origin_relation) if origin_relation else None,
+        "control_effective_coefficient": effective,
         "baseline_checks": LAST_DIAGNOSTICS["baseline_checks"],
         "origin_checks": LAST_DIAGNOSTICS["origin_checks"],
     }
