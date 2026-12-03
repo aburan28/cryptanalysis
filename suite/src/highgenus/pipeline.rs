@@ -3072,6 +3072,42 @@ pub struct LatticePlan {
     pub places_by_degree: Option<Vec<usize>>,
 }
 
+/// The lattice plan of a curve of genus `g` over `F_p`: its places counted
+/// by degree up to the largest bound `cap` admits, on a random stream of
+/// its own (`run` and `inspect` plan the same bound).
+fn lattice_plan_of<C: IndexCalculusCurveExt>(
+    curve: &C,
+    g: usize,
+    p: f64,
+    cap: usize,
+    seed: u64,
+) -> LatticePlan {
+    let mut b_max = 0;
+    let mut enumeration = 0f64;
+    while b_max < g.max(2) + 2 {
+        enumeration += p.powi(b_max as i32 + 1);
+        if enumeration > ENUMERATION_CAP || places_estimate(p, b_max + 1) > cap as f64 {
+            break;
+        }
+        b_max += 1;
+    }
+    let mut plan_rng = StdRng::seed_from_u64(seed ^ 0x91a5_c0de);
+    let places_by_degree = (b_max > 0)
+        .then(|| build_factor_base(curve, b_max, &mut plan_rng).ok())
+        .flatten()
+        .map(|fb| {
+            let mut by = vec![0usize; b_max + 1];
+            for place in &fb.places {
+                by[place.degree] += 1;
+            }
+            by
+        });
+    LatticePlan {
+        order_bits: g as f64 * p.log2(),
+        places_by_degree,
+    }
+}
+
 /// The order phase at one bound, in the model of [`plan_bounds`].
 #[derive(Clone, Copy, Debug, serde::Serialize)]
 pub struct LatticeEstimate {
@@ -3769,32 +3805,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
     // places up to the largest bound the cap admits (with its own random
     // stream): few places of small degree make relations much rarer than
     // one place per monic irreducible predicts.
-    let lattice_plan = (need_lattice && params.bound.is_none() && store.is_none()).then(|| {
-        let mut b_max = 0;
-        let mut enumeration = 0f64;
-        while b_max < g.max(2) + 2 {
-            enumeration += p.powi(b_max as i32 + 1);
-            if enumeration > ENUMERATION_CAP || places_estimate(p, b_max + 1) > cap as f64 {
-                break;
-            }
-            b_max += 1;
-        }
-        let mut plan_rng = StdRng::seed_from_u64(params.seed ^ 0x91a5_c0de);
-        let places_by_degree = (b_max > 0)
-            .then(|| build_factor_base(&prep.curve, b_max, &mut plan_rng).ok())
-            .flatten()
-            .map(|fb| {
-                let mut by = vec![0usize; b_max + 1];
-                for place in &fb.places {
-                    by[place.degree] += 1;
-                }
-                by
-            });
-        LatticePlan {
-            order_bits: g as f64 * p.log2(),
-            places_by_degree,
-        }
-    });
+    let lattice_plan = (need_lattice && params.bound.is_none() && store.is_none())
+        .then(|| lattice_plan_of(&prep.curve, g, p, cap, params.seed));
     let plan = plan_bounds(
         p,
         prep.genus,
@@ -5052,6 +5064,16 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         full_degree: (prep.m as usize * ell).max(deg_f),
     };
     let pf = prep.curve.field().q_f64();
+    // With the order from the relation lattice, `run` plans with the order
+    // phase in the score and the lattice's cap; so does the plan shown here.
+    let need_lattice = prep.planted.is_none();
+    let cap = if need_lattice {
+        params.lattice_fb_cap
+    } else {
+        params.fb_cap
+    };
+    let lattice = (need_lattice && params.bound.is_none())
+        .then(|| uncounted(|| lattice_plan_of(&prep.curve, g, pf, cap, params.seed)));
     let plan_walk = plan_bounds(
         pf,
         prep.genus,
@@ -5059,9 +5081,9 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         None,
         params.extra,
         params.anchors,
-        params.fb_cap,
+        cap,
         g.max(2) + 2,
-        None,
+        lattice.as_ref(),
     );
     let plan_lines = plan_bounds(
         pf,
@@ -5070,9 +5092,9 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         Some(shape),
         params.extra,
         params.anchors,
-        params.fb_cap,
+        cap,
         g.max(2) + 2,
-        None,
+        lattice.as_ref(),
     );
     let profile = if prep.m == 2 && (2..=4).contains(&prep.genus) && prep.curve.field().bits() <= 24
     {
@@ -5102,6 +5124,12 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         })),
         "plan_walk": plan_walk, "plan_lines": plan_lines,
         "bound_walk": chosen_bound(&plan_walk), "bound_lines": chosen_bound(&plan_lines),
+        "plan_lattice": lattice.as_ref().map(|l| json!({
+            "order_bits": l.order_bits,
+            "places_by_degree": l.places_by_degree,
+            "fb_cap": cap,
+            "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+        })),
         "rho": prep.planted.as_ref().map(|pl| {
             let ops = rho_expected_ops(&pl.n, prep.m == 2);
             let per_op = seconds_per_op(&prep.curve, &pl.d1, &pl.d2);

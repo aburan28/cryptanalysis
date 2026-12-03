@@ -519,7 +519,11 @@ separate random stream; their field operations are in the factor base's).
 Few places of small degree make relations much rarer than one place per
 monic irreducible predicts. `--lattice-fb-cap` (default 2000, was 600)
 bounds the minors' memory and worst case. The constants are fitted to the
-item-29 runs, a heuristic for choosing `B`, not a cost model. With `--relations auto`, lines are used at that bound only when
+item-29 runs, a heuristic for choosing `B`, not a cost model. `inspect`
+plans the same way on such a curve (item 30): its `plan_walk` and
+`plan_lines` then score the order phase under the lattice cap, and
+`plan_lattice` shows the counted places. Before, it showed the plan of a
+known order, which could choose another bound. With `--relations auto`, lines are used at that bound only when
 their residual is below `g`, their family is large enough — about
 `p^(ℓ+1)` functions times the probability that the whole zero divisor of
 degree `max(mℓ, n)` splits, at least twice the relations needed — and they

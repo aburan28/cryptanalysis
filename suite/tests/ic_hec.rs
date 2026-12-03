@@ -2061,6 +2061,20 @@ fn an_automatic_bound_whose_lattice_fails_falls_back() {
     // The retry's bound is not reported as given.
     assert_eq!(v["plan"]["bound_source"], "fallback", "{v:#}");
     assert_eq!(v["plan"]["automatic_bound"], 1, "{v:#}");
+    // `inspect` shows the plan the run started from: bound 1, scored with
+    // the order phase.
+    let mut ins = args.to_vec();
+    ins[0] = "inspect";
+    let (code, i) = hec(&ins);
+    assert_eq!(code, Some(0), "{i:#}");
+    assert_eq!(i["bound_walk"], 1, "{i:#}");
+    assert!(i["plan_lattice"]["places_by_degree"].is_array(), "{i:#}");
+    assert!(i["plan_walk"][0]["lattice"].is_object(), "{i:#}");
+    // A known order (baby-step giant-step) is planned without it.
+    let (code, k) = hec(&["inspect", "--genus", "4", "--p", "31"]);
+    assert_eq!(code, Some(0), "{k:#}");
+    assert!(k["order"].is_string(), "{k:#}");
+    assert!(k["plan_lattice"].is_null(), "{k:#}");
     let f = &v["index_calculus"]["lattice_fallbacks"][0];
     assert_eq!(f["bound"], 1, "{v:#}");
     assert!(f["group_ops"].as_u64().unwrap() > 0, "{v:#}");
