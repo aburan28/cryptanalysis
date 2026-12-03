@@ -4061,6 +4061,7 @@ const CJ_SAMPLE: usize = 64;
 /// their own seeded stream (the run's other streams are untouched). It
 /// is the unit that puts relation search, descent and rho on one scale.
 fn calibrate_cj<C: IndexCalculusCurveExt>(curve: &C, genus: u32, seed: u64) -> Value {
+    let t0 = Instant::now();
     let mut rng = StdRng::seed_from_u64(seed ^ 0xc0_57c1);
     let xs: Vec<C::Elem> = (0..=CJ_SAMPLE)
         .map(|_| random_class(curve, genus, &mut rng))
@@ -4080,6 +4081,7 @@ fn calibrate_cj<C: IndexCalculusCurveExt>(curve: &C, genus: u32, seed: u64) -> V
         "sample": CJ_SAMPLE,
         "add_mul": add.mul as f64 / n, "add_inv": add.inv as f64 / n,
         "double_mul": dbl.mul as f64 / n, "double_inv": dbl.inv as f64 / n,
+        "seconds": t0.elapsed().as_secs_f64(),
     })
 }
 
