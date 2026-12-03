@@ -101,6 +101,18 @@ in the curve description. Checked against point counting (genus 2 and 3 over
 `F_101`), against the lattice on the same plane quartic over `F_103`, and on
 the Klein quartic (`#Jac = 2⁴·7·109`) in the CLI tests.
 
+Reach of `ic hec instance` with BSGS orders. These are single local runs
+(2026-12-03, commit `68ac6e9b0`), not benchmark records;
+[evidence](evidence/ic-hec-bsgs-wiedemann-20261203/). `[pcc:unverified]`
+
+| curve | largest field with an exact order | counts used | BSGS group operations | wall |
+|:--|:--|:--|--:|--:|
+| hyperelliptic genus 2 | `p = 10^7 + 19` (`10^8 + 7` stops: the count is over the cap and the full interval over `2^21`) | `F_p` | 25 336 | 2.6 s |
+| hyperelliptic genus 3 | `p = 100003` | `F_p` | 1 117 176 | 3.0 s |
+| hyperelliptic genus 4 | `p = 1009` (`3001` stops) | `F_p`, `F_{p²}` | 124 629 | 1.2 s |
+| plane quartic | `q = 30011` | `F_q` (`F_{q²}` too up to about `q = 300`) | 342 157 | 27 s |
+| C3,4 quartic | `p = 307` (rho run) | `F_p` | 3 804 | 0.7 s |
+
 `--order-from auto|count|bsgs|lattice` (`random` and `custom` without
 `--order`) forces one source: `count` and `bsgs` fall back to the lattice
 when they do not apply, and `lattice` skips both.
@@ -182,10 +194,10 @@ multiplication verifies the answer.
 
   `--force` overrides the last two.
 - Exact point counting stays limited to small `p` (cap under "Limits");
-  baby-step giant-step extends exact orders a little further (genus 2 to
-  about `p ≈ 10^7`, 5 s for the count over `F_{10^7+19}`; genus 3 to
-  `q ≈ 10^4`); beyond that the order comes from
-  `--order`, the relation lattice or the supersingular closed forms.
+  baby-step giant-step extends exact orders further (genus 2 to about
+  `p ≈ 10^7`, genus 3 to about `10^5`, genus 4 to about `10^3`; table
+  under "Instance sources"). Beyond that the order comes from `--order`,
+  the relation lattice or the supersingular closed forms.
 - The wider element type costs small fields some speed: genus 8 went from
   4.7 s to 5.5 s and genus 32 from 27.7 s to 34.8 s in single local runs of
   the sweep rows below (commit `75d888df3` against the commit of the table).
@@ -479,8 +491,9 @@ characteristic (`F, F_X, F_Y, F_Z` generate all forms of degree 10).
   places of its degree-3 divisor plus `κ`.
 - *Orders*: point counts over `F_{q^d}`, `d ≤ 3` (one root count per
   Frobenius orbit, threaded; `q ≈ 50` at the cap), else baby-step
-  giant-step after the counts over `F_q` and `F_{q^2}` (up to `q ≈ 10^4`;
-  over `F_103` about 600 group operations), else the relation lattice; subfield curves are counted over `F_p` and moved to `F_{p^n}`
+  giant-step after the counts over `F_q` (and `F_{q^2}` up to about
+  `q = 300`): about 600 group operations over `F_103`, 3.4·10⁵ over
+  `F_30011`. Else the relation lattice. Subfield curves are counted over `F_p` and moved to `F_{p^n}`
   with an `F_p`-rational working line and base point, so Frobenius acts on
   classes coefficientwise (rho on Frobenius classes). With `4 | n` every
   `F_p`-line meets the curve over `F_{p^n}` and the source refuses.
