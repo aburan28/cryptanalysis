@@ -644,6 +644,25 @@ impl Fp {
         }
     }
 
+    /// The coefficients `c_0 … c_{k−1}` of `a` in the polynomial basis over
+    /// the prime field, into `out[..k]` (`k` = [`Fp::degree`]; a prime field
+    /// below `2^64` gives `a` itself). Not for primes of `2^64` or more.
+    pub(crate) fn prime_coeffs(&self, a: Fe, out: &mut [u64]) {
+        match self.kind {
+            Kind::Binary | Kind::Ext => super::fpext::unpack(a, self.k, self.w, out),
+            Kind::Small | Kind::Medium => out[0] = a.0[0],
+            Kind::Wide => panic!("prime_coeffs needs p < 2^64"),
+        }
+    }
+    /// The element with prime-field coefficients `c` (each below `p`), the
+    /// inverse of [`Fp::prime_coeffs`].
+    pub(crate) fn from_prime_coeffs(&self, c: &[u64]) -> Fe {
+        match self.kind {
+            Kind::Binary | Kind::Ext => super::fpext::pack(c, self.w),
+            Kind::Small | Kind::Medium => Fe::from_u64(c[0]),
+            Kind::Wide => panic!("from_prime_coeffs needs p < 2^64"),
+        }
+    }
     fn odd_ext(&self) -> super::fpext::OddExt {
         super::fpext::OddExt {
             sp: super::fpext::SmallPrime {
