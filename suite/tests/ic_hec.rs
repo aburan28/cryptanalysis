@@ -342,6 +342,55 @@ fn plane_quartic_targets_at_a_base_point() {
             "seed {seed}"
         );
     }
+    // The Klein quartic over F_23 (its default base point (1:0:0) lies on the
+    // input line Z = 0), solved by Pohlig-Hellman, and a random curve.
+    for (instance, run) in [
+        (
+            &[
+                "--model",
+                "plane-quartic",
+                "--field",
+                "23",
+                "--quartic",
+                "0,1,0,0,0,0,0,0,0,1,0,1,0,0,0",
+                "--subgroup",
+                "full",
+            ][..],
+            6usize,
+        ),
+        (
+            &[
+                "--model",
+                "plane-quartic",
+                "--field",
+                "31",
+                "--n-bits",
+                "8,20",
+            ][..],
+            6,
+        ),
+    ] {
+        let mut args = vec!["instance"];
+        args.extend_from_slice(instance);
+        let (code, inst) = hec(&args);
+        assert_eq!(code, Some(0), "{inst:#}");
+        let bp = inst["shape"]["base_point"]["arg"]
+            .as_str()
+            .unwrap()
+            .to_string();
+        let d1 = pair(&inst["instance"]["d1"]);
+        let d2 = pair(&inst["instance"]["d2"]);
+        // --subgroup full plants its own target, so the run leaves it out.
+        let mut args = vec!["run", "--d1", &d1, "--d2", &d2, "--base-point", &bp];
+        args.extend_from_slice(&instance[..run]);
+        let (code, v) = hec(&args);
+        assert_eq!(code, Some(0), "{instance:?}: {v:#}");
+        assert_eq!(v["index_calculus"]["verified"], true, "{v:#}");
+        assert_eq!(
+            v["index_calculus"]["recovered"], inst["instance"]["planted_k"],
+            "{instance:?}"
+        );
+    }
     // A pair off the curve, a base point off the curve, and --base-point on
     // another model are usage errors.
     for bad in [
@@ -903,7 +952,14 @@ fn general_plane_quartics_without_a_hyperflex() {
             .is_some_and(|s| s.starts_with("baby-step giant-step")),
         "{v:#}"
     );
-    assert_eq!(v["group"]["order"], "1052631", "{v:#}");
+    // Inside the Hasse-Weil interval [(sqrt q - 1)^6, (sqrt q + 1)^6]; the
+    // exact value is cross-checked on a fixed curve below.
+    let order: f64 = v["group"]["order"].as_str().unwrap().parse().unwrap();
+    let sq = 103f64.sqrt();
+    assert!(
+        ((sq - 1.0).powi(6)..=(sq + 1.0).powi(6)).contains(&order),
+        "{v:#}"
+    );
     let (code, v) = hec(&[
         "run",
         "--model",
@@ -921,7 +977,7 @@ fn general_plane_quartics_without_a_hyperflex() {
             .is_some_and(|s| s.contains("lattice")),
         "{v:#}"
     );
-    // The same curve as a custom quartic: the lattice and BSGS agree.
+    // A fixed custom quartic over F_103: the lattice and BSGS agree.
     let seed5 = "9,78,59,29,73,97,20,49,7,64,96,15,8,43,27";
     for method in ["bsgs", "lattice"] {
         let (code, v) = hec(&[

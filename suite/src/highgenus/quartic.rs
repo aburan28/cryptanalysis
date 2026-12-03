@@ -1695,21 +1695,28 @@ impl QuarticCurve {
         self.class_of_effective(&Gen { k: 3, rows }, d)
     }
 
-    /// The pair `(u, v)` of input coordinates with `x = [D − deg u·P₀]`,
-    /// `D = (u, y − v)` and `deg u ≤ 3`, when there is one: `D` is the
-    /// effective divisor of degree 3 in `x + 3P₀ = (x + κ) + D_∞`, or, when
-    /// that system is a pencil `|K − P|`, the residual pair `B` of the line
-    /// through `P` and `P₀` (`x = [B − 2P₀]`). `None` when `D` meets the
-    /// input line `Z = 0` or two of its points share an `x`-coordinate. The
-    /// pair is checked by rebuilding the class. Counts no group operations.
+    /// The pair `(u, v)` of input coordinates with `x = [D − deg u·P₀]`
+    /// and `D = (u, y − v)`, when one is found:
+    ///
+    /// - `deg u ≤ 3`: `D` is the effective divisor of degree 3 in
+    ///   `x + 3P₀ = (x + κ) + D_∞`, or, when that system is a pencil
+    ///   `|K − P|`, the residual pair `B` of the line through `P` and `P₀`
+    ///   (`x = [B − 2P₀]`);
+    /// - else `deg u ≤ 4`: `x = y + [P − P₀]` for an affine rational point
+    ///   `P` of the input model (the first few by `x`-coordinate) where `y`
+    ///   has a pair prime to `x − x(P)`.
+    ///
+    /// The first fails when `D` meets the input line `Z = 0` or two of its
+    /// points share an `x`-coordinate. Every pair is checked by rebuilding
+    /// the class. Counts no group operations.
     pub fn typical_of(&self, x: &QClass) -> Option<(Poly, Poly)> {
         let saved = self.ops.get();
-        let out = self.typical_of_inner(x);
+        let out = self.direct_pair(x).or_else(|| self.pair_with_a_point(x));
         self.ops.set(saved);
         out
     }
 
-    fn typical_of_inner(&self, x: &QClass) -> Option<(Poly, Poly)> {
+    fn direct_pair(&self, x: &QClass) -> Option<(Poly, Poly)> {
         if self.is_zero(x) {
             return Some((Poly::one(), Poly::zero()));
         }
@@ -1727,6 +1734,49 @@ impl QuarticCurve {
         let pair = self.input_pair(&g, e)?;
         let rebuilt = self.typical_class(&pair.0, &pair.1).ok()?;
         (rebuilt == *x).then_some(pair)
+    }
+
+    fn pair_with_a_point(&self, x: &QClass) -> Option<(Poly, Poly)> {
+        let k = &self.field;
+        let tries = k.q_u64().map_or(16, |q| q.min(16));
+        for i in 0..tries {
+            let a = k.element(i);
+            let lin = Poly::from_fe(vec![k.neg(a), Fe::ONE], k);
+            for b in self.input_fiber(a).roots(k) {
+                let Ok(z) = self.typical_class(&lin, &Poly::constant(b)) else {
+                    continue;
+                };
+                let y = self.add_with(x, &self.neg_with(&z, 0), 0, 0);
+                let Some((uy, vy)) = self.direct_pair(&y) else {
+                    continue;
+                };
+                let ua = uy.eval(a, k);
+                let Some(ia) = k.inv(ua) else {
+                    continue;
+                };
+                // v ≡ v_y mod u_y and v ≡ b mod (x − a).
+                let t = k.mul(k.sub(b, vy.eval(a, k)), ia);
+                let v = vy.add(&uy.mul_scalar(t, k), k);
+                let u = uy.mul(&lin, k);
+                if self.typical_class(&u, &v).is_ok_and(|r| r == *x) {
+                    return Some((u, v));
+                }
+            }
+        }
+        None
+    }
+
+    /// `F(a, Y, 1)` of the input model.
+    fn input_fiber(&self, a: Fe) -> Poly {
+        let k = &self.field;
+        let mut c = vec![Fe::ZERO; 5];
+        for (i, &(ea, eb, _)) in self.mons[4].iter().enumerate() {
+            if !self.input[i].is_zero() {
+                let t = k.mul(self.input[i], k.pow(a, ea as u64));
+                c[eb as usize] = k.add(c[eb as usize], t);
+            }
+        }
+        Poly::from_fe(c, k)
     }
 
     /// `(u, v)` in input coordinates for an effective divisor `E` of degree
@@ -2422,7 +2472,7 @@ mod tests {
             for _ in 0..24 {
                 let x = c.random_element(2, &mut rng);
                 if let Some((u, v)) = c.typical_of(&x) {
-                    assert!(u.is_monic() && u.degree().unwrap() <= 3);
+                    assert!(u.is_monic() && u.degree().unwrap() <= 4);
                     assert_eq!(c.typical_class(&u, &v).unwrap(), x);
                     typical += 1;
                 }

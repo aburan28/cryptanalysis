@@ -192,7 +192,10 @@ scalar multiplication verifies the answer. Each pair is the class
   depends on the seed and on the working coordinates it picks, so a run
   that should reuse `instance` targets passes the printed `--base-point`.
   Pieces of `D` up to degree 6 are taken directly; a place of degree above 6
-  is refused.
+  is refused. On a random curve the base point must lie on the drawn curve:
+  draws it is not on are skipped. Each of the up to 32 draws of a random
+  curve has its own random stream, so a run given an `instance`'s targets
+  meets the same curves as the instance did.
 
 `instance` (and `run`) print each target's pair under `mumford` (and the
 text output of `instance` prints `--d1 u:v` and `--d2 u:v` lines, and
@@ -203,8 +206,10 @@ text output of `instance` prints `--d1 u:v` and `--d2 u:v` lines, and
   ideal HNF is printed in either case;
 - on a plane quartic, with `deg u ≤ 3`: `D` is the effective divisor in
   `x + 3P₀`, or `B − 2P₀` when that system is a pencil, with `B` the residual
-  pair of the line through `P₀`. The pair is `null` when `D` meets the
-  input line `Z = 0` or two of its points share an `x`-coordinate. The
+  pair of the line through `P₀`. When `D` meets the input line `Z = 0` or
+  two of its points share an `x`-coordinate, the target is written as
+  `y + [P − P₀]` for an affine rational point `P` (the first few by
+  `x`-coordinate), giving `deg u = 4`; `null` if that fails too. The
   canonical conics (or exceptional point) are printed in either case.
 
 Each printed pair is checked by rebuilding the class from it. Computing it

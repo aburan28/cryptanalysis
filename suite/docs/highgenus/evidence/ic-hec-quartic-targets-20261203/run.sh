@@ -25,15 +25,18 @@ base() {  # base <instance json>
 : > "$OUT/summary.tsv"
 Q103="--model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27"
 KLEIN="--model plane-quartic --field 23 --quartic 0,1,0,0,0,0,0,0,0,1,0,1,0,0,0"
-for curve in "f103-custom:$Q103" \
-             "f31-random:--model plane-quartic --field 31 --n-bits 8,20" \
-             "f2e5-random:--model plane-quartic --field 2^5 --n-bits 8,20" \
-             "f3e3-random:--model plane-quartic --field 3^3 --n-bits 8,20" \
-             "klein-f23-full:$KLEIN --subgroup full"; do
-  name=${curve%%:*}; args=${curve#*:}
-  run "$name-instance" instance $args
+# name : instance-only arguments : arguments of both (--subgroup full plants
+# its own target, so the run leaves it out and solves D1's exact order by
+# Pohlig-Hellman).
+for curve in "f103-custom::$Q103" \
+             "f31-random::--model plane-quartic --field 31 --n-bits 8,20" \
+             "f2e5-random::--model plane-quartic --field 2^5 --n-bits 8,20" \
+             "f3e3-random::--model plane-quartic --field 3^3 --n-bits 8,20" \
+             "klein-f23-full:--subgroup full:$KLEIN"; do
+  name=${curve%%:*}; rest=${curve#*:}; only=${rest%%:*}; args=${rest#*:}
+  run "$name-instance" instance $args $only
   i="$OUT/$name-instance.json"
-  d1=$(pair "$i" d1); d2=$(pair "$i" d2); bp=$(base "$i")
+  d1=$(pair "$i" d1) && d2=$(pair "$i" d2) && bp=$(base "$i") || { echo "$name: no target pair" >&2; continue; }
   run "$name-run" run $args --base-point "$bp" --d1 "$d1" --d2 "$d2"
 done
 # The custom curve again with other seeds (another working model, so another

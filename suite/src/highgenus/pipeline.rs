@@ -862,20 +862,40 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             }
             // A random curve is drawn again (up to 32 times) while its order
             // is known and has no prime factor of at least `lo` bits; a
-            // custom curve is taken as it is.
-            let draws = if poly.is_some() { 1 } else { 32 };
+            // custom curve is taken as it is. Each draw has its own stream
+            // (the first continues the seed's), so the curve of draw `i`
+            // does not depend on what earlier draws consumed: a run given an
+            // `instance`'s targets meets the same curves, although it
+            // skips the draws its targets are not on.
+            let draws = if poly.is_some() || source == Source::Custom {
+                1
+            } else {
+                32
+            };
             let lo = spec.n_bits.0 as u64;
             let mut best: Option<AnyPrepared> = None;
             let mut last_err = String::new();
-            for _ in 0..draws {
+            let first = rng.clone();
+            for draw in 0..draws {
+                let mut rng = if draw == 0 {
+                    first.clone()
+                } else {
+                    StdRng::seed_from_u64(
+                        spec.seed ^ 0xd4a3_5eed_0000_0000 ^ (draw as u64).wrapping_mul(0x9e37_79b9),
+                    )
+                };
                 let attempt: Result<AnyPrepared, String> = match spec.model {
                     Model::PlaneQuartic => {
                         let mut curve = match &spec.quartic {
                             Some(c) => QuarticCurve::new(field, c, &mut rng).map_err(err)?,
                             None => QuarticCurve::random(field, &mut rng).map_err(err)?,
                         };
+                        // A base point off this draw's curve skips the draw.
                         if let Some(bp) = &spec.base_point {
-                            set_quartic_base_point(&mut curve, bp, false)?;
+                            if let Err(e) = set_quartic_base_point(&mut curve, bp, false) {
+                                last_err = e;
+                                continue;
+                            }
                         }
                         let description = curve.describe();
                         finish_custom(curve, spec, source, 3, 4, p, description, &mut rng)
