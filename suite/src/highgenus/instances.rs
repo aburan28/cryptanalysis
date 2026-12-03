@@ -260,6 +260,40 @@ pub fn prime_one_mod(modulus: u64, start: u64) -> Result<u64, HgError> {
         .ok_or(HgError::Unsupported("no prime ≡ 1 mod modulus below 2^32"))
 }
 
+/// Attempts of a Jacobi-sum search, and again after its restart.
+const JACOBI_ATTEMPTS: usize = 64;
+
+fn phi(mut n: u32) -> u32 {
+    let mut out = n;
+    let mut d = 2;
+    while d * d <= n {
+        if n.is_multiple_of(d) {
+            while n.is_multiple_of(d) {
+                n /= d;
+            }
+            out -= out / d;
+        }
+        d += 1;
+    }
+    if n > 1 {
+        out -= out / n;
+    }
+    out
+}
+
+/// Where a Jacobi-sum search of `y^m = x^n + a` starts again when its first
+/// [`JACOBI_ATTEMPTS`] primes gave no subgroup in range. Its Jacobian is
+/// isogenous to a product whose largest factor, the new part of the curve
+/// itself, has dimension `φ(m)φ(n)/2`. That can be below the genus: the
+/// Picard curve `y³ = x⁴ + a` has the elliptic quotient `y³ = u² + a`
+/// (`u = x²`) and a surface. Prime factors grow like `p^dim`, so a start
+/// sized by the genus can stay below the range (`--n-bits 24,32` on Picard
+/// curves found nothing). `None` when the new part has full dimension.
+fn jacobi_restart(m: u32, n: u32, genus: u32, n_bits: (u32, u32)) -> Option<u64> {
+    let dim = phi(m) * phi(n) / 2;
+    (dim > 0 && dim < genus).then(|| 2f64.powf((n_bits.0 as f64 + 2.0) / dim as f64).ceil() as u64)
+}
+
 /// Hyperelliptic planted instance of genus `g`: `y² = x^{2g+1} + a` over the
 /// smallest prime `p ≥ min_p`, `p ≡ 1 (mod 2(2g+1))`, with `N` of
 /// `n_bits.0 ..= n_bits.1` bits.
@@ -272,7 +306,14 @@ pub fn hyperelliptic_instance(
     let n_exp = 2 * genus + 1;
     let mut rng = StdRng::seed_from_u64(seed);
     let mut p = prime_one_mod(2 * n_exp as u64, min_p)?;
-    for _attempt in 0..64 {
+    let restart = jacobi_restart(2, n_exp, genus, n_bits);
+    for attempt in 0..2 * JACOBI_ATTEMPTS {
+        if attempt == JACOBI_ATTEMPTS {
+            match restart {
+                Some(start) if start > p => p = prime_one_mod(2 * n_exp as u64, start)?,
+                _ => break,
+            }
+        }
         let field = Fp::new(p)?;
         let a = 1 + rng.next_u64() % (p - 1);
         let curve = JacobiSumCurve::PowerSum { m: 2, n: n_exp, a };
@@ -324,7 +365,14 @@ pub fn superelliptic_power_instance(
     let mut rng = StdRng::seed_from_u64(seed);
     let modulus = m as u64 * n_exp as u64;
     let mut p = prime_one_mod(modulus, min_p)?;
-    for _attempt in 0..64 {
+    let restart = jacobi_restart(m, n_exp, (m - 1) * (n_exp - 1) / 2, n_bits);
+    for attempt in 0..2 * JACOBI_ATTEMPTS {
+        if attempt == JACOBI_ATTEMPTS {
+            match restart {
+                Some(start) if start > p => p = prime_one_mod(modulus, start)?,
+                _ => break,
+            }
+        }
         let field = Fp::new(p)?;
         let a = 1 + rng.next_u64() % (p - 1);
         let curve = JacobiSumCurve::PowerSum { m, n: n_exp, a };
@@ -448,6 +496,19 @@ fn _types(_: &Divisor, _: &Ideal) {}
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn jacobi_searches_restart_where_the_new_part_reaches_the_range() {
+        assert_eq!((phi(1), phi(4), phi(9), phi(12), phi(13)), (1, 2, 6, 4, 12));
+        // Picard y^3 = x^4 + a and y^4 = x^3 + a: a surface and an elliptic
+        // curve, primes like p^2.
+        assert_eq!(jacobi_restart(3, 4, 3, (24, 32)), Some(8192));
+        assert_eq!(jacobi_restart(4, 3, 3, (24, 32)), Some(8192));
+        // y^2 = x^7 + a is simple of dimension 3: no restart.
+        assert_eq!(jacobi_restart(2, 7, 3, (24, 32)), None);
+        // y^2 = x^9 + a (genus 4) has the genus-1 quotient from x^3.
+        assert_eq!(jacobi_restart(2, 9, 4, (24, 32)), Some(407));
+    }
 
     #[test]
     fn plants_small_instances_on_both_engines() {

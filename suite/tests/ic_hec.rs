@@ -2091,3 +2091,22 @@ fn an_automatic_bound_whose_lattice_fails_falls_back() {
         "{e:#}"
     );
 }
+
+#[test]
+fn picard_jacobi_instances_reach_a_subgroup_range_beyond_the_first_primes() {
+    // y^3 = x^4 + a and y^4 = x^3 + a split off an elliptic curve, so N
+    // grows like p^2: the first 64 primes from 2^(26/3) give no 24..32-bit
+    // subgroup, and the search starts again from 2^13.
+    for model in ["picard", "quartic-y4"] {
+        let (code, v) = hec(&["run", "--model", model, "--n-bits", "24,32"]);
+        assert_eq!(code, Some(0), "{v:#}");
+        solved(&v);
+        let bits = v["group"]["n_bits"].as_u64().unwrap();
+        assert!((24..=32).contains(&bits), "{v:#}");
+        assert!(v["shape"]["p"].as_u64().unwrap() >= 8192, "{v:#}");
+    }
+    // The default range is found among the first primes, as before.
+    let (code, v) = hec(&["run", "--model", "picard"]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["shape"]["p"], 313, "{v:#}");
+}

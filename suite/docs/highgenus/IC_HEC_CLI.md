@@ -134,6 +134,21 @@ Plane quartics without a one-point model (no rational hyperflex) run through
 | `subfield` (`--field p^n`, `n ≥ 2`, `p < 2^16`) | a random curve over `F_p` (hyperelliptic, Picard, `y⁴ = f₃`, `c34` or `plane-quartic`; the last needs `4 ∤ n`), taken over `F_{p^n}` | exact: the L-polynomial over `F_p` by point counting, lifted to `F_{p^n}` (`α_i ↦ α_i^n`, [`zeta.rs`](../../src/highgenus/zeta.rs) `lift_l_poly`) |
 | `supersingular` (`--p-bits`, or `--p`; prime fields only) | `y² = x^(2g+1) + a` with `2g + 1` prime and `p` a primitive root mod `2g + 1`; `y³ = x⁴ + a` and `y⁴ = x³ + a` with `p ≡ 11 (mod 12)`; the first of these is also `c34` (`y³ + x⁴ + a = 0`, the same curve under `y ↦ −y`) and `plane-quartic` (`Y³Z = X⁴ + aZ⁴`) | closed form `#Jac = p^g + 1`, resp. `(p + 1)³` ([`supersingular.rs`](../../src/highgenus/supersingular.rs)), checked by `h·R = 0` on four random classes |
 
+**The Jacobi-sum search.** It tries 64 primes `p ≡ 1 (mod mn)` from
+`--min-p` (default `2^((lo + 2)/g)`, with `lo` the bottom of `--n-bits`)
+for a prime subgroup in range. The Jacobian of `y^m = x^n + a` is isogenous
+to a product whose largest factor has dimension `φ(m)φ(n)/2`:
+
+- `y³ = x⁴ + a` and `y⁴ = x³ + a`: 2 of 3, with an elliptic quotient
+  (`u = x²`, resp. `v = y²`);
+- `y² = x⁹ + a`: 3 of 4.
+
+Their prime factors grow like `p` to that dimension, so a start sized by the
+genus can stay below the range: Picard curves at `--n-bits 24,32` found
+nothing. When the first 64 primes fail and that dimension is below the
+genus, the search tries 64 more from `2^((lo + 2)/dim)` (item 30). Instances
+the first 64 primes find are unchanged.
+
 **Baby-step giant-step orders** ([`order_bsgs.rs`](../../src/highgenus/order_bsgs.rs)).
 When full counting is over the cap, the run counts over `F_{q^d}` for the
 largest `j < g` whose cumulative estimate still fits, which fixes
