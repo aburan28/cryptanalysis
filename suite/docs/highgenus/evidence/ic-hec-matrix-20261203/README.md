@@ -90,7 +90,96 @@ Commit `d33811905`:
    `orbit_counts_match_the_count_by_x` compares the two counts over
    `F_13`, `F_17` and `F_4` for `d = 1, 2, 3`.
 
-MATRIX_SECTION
+Commit `a140355f4`, after the superelliptic `m = 4` genus-30 cell had run
+for 75 minutes (4473 s): its first curve draw (seed 1), predicted at about
+a minute, ran for 3330 s before it was refused (`discarded_draws`), and the
+second (seed 2) for 1143 s:
+
+7. **Random classes are drawn from enough places.** A random class was a
+   sum of places over irreducibles of degree at most 2 (3 on the
+   hyperelliptic engine). Over `F_3` those are six irreducibles and a
+   handful of places, and they can generate a small subgroup: on the
+   seed-1 curve (`y⁴ = f₂₁` over `F_3`) the drawn classes reduced to
+   degree 2 and their chain `x_{i+2} = x_{i+1} + x_i` cycled through
+   degrees 2, 2, 4. So the `c_J` calibration timed additions of 179 µs,
+   where a relation-walk step on classes of mean degree 29 takes 4.0 ms
+   (`class-draws.txt`: `examples/hec_class_draws.rs` on that curve; with
+   places of degree `≤ 6` the drawn classes have degree 25 and 28 and the
+   chain 6.9 ms per addition). The same draws feed the BSGS order search
+   and the planting checks. The place degree is now the smallest `d ≥ base`
+   with at least `2g + 32` monic irreducibles of degree `≤ d`, at most
+   `max(base, g)`; large fields keep the base. On that curve
+   (`g30-seed1/`: `hec inspect --model superelliptic --m 4 --genus 30
+   --seed 1`, one run per binary on the loaded container) `c_J` went from
+   29 364 to 2.78 million products and the prediction from 75.9 s to
+   34.0 min. On the 156 verified cells of `out-pass1/` and `out/`
+   (`prediction.py ca-ic-Q --after ca-ic-R`, `prediction.md`) no `c_J`
+   moved by more than a factor of 2 and no order source changed: their
+   classes were generic already. The test
+   `random_classes_over_small_fields_are_generic` draws on
+   `y⁴ = F(x)`, `deg F = 11` over `F_3` (genus 15), with the degree-2 draw
+   as its control (mean chain degree below 6 against at least 12).
+
+Commit `430d91943`, after the superelliptic genus-11 cell ran for 75 minutes
+without finishing:
+
+8. **The `n = 2` superelliptic shapes run on the hyperelliptic engine.**
+   `superelliptic --genus g` takes the smallest `m ≥ 3` with a coprime
+   `(m − 1)(n − 1) = 2g`, and at genus 2, 5, 8, 11, 17, 23 and 29 that is
+   `n = 2`: `y^(2g+1) = x² + bx + c`. The ideal engine works on it with
+   `(2g+1) × (2g+1)` Hermite forms over `F_q[x]` (`c_J` 11.6 million
+   products at genus 8, 51.7 million at genus 11: 0.19 s per addition), so
+   genus 8 was refused at a predicted 7.6 days and genus 11 spent 75
+   minutes in curve draws whose relation lattices gave too small a
+   subgroup. The curve is `X² = Y^(2g+1) − c′` (`X = x + b/2`, `Y = y`,
+   `c′ = c − b²/4`), hyperelliptic of the same genus, and in odd
+   characteristic the random, custom and Jacobi-sum sources now build that
+   model on the hyperelliptic engine; the report keeps `m` and `deg_f`,
+   adds `shape.engine`, and targets are `(u(Y), v(Y))` on the hyperelliptic
+   model. Tests: the two models count the same points over `F_{q^d}`,
+   `d ≤ g` (`F_11`, `F_13`, `F_7`, with `b ≠ 0`); genus 5 is solved on the
+   new engine; genus 8 is solved; `instance` → `run --d1 --d2` recovers
+   the planted logarithm. `route.py` (`route.md`, `route/`; default
+   options, seed 1, one run after another beside the matrix) ran the
+   default shape on `ca-ic-R` and on the final binary `ca-ic-U`, on the
+   same curves and subgroups: genus 2, `y⁵ = x² + 444` over `F_641`, 3.97 s
+   on the ideal engine (`c_J` 34 837) and 0.34 s on the hyperelliptic one
+   (`c_J` 95); genus 5 over `F_23`, 60.1 s and 0.20 s (`c_J` 1.5 million and
+   667); genus 8 over `F_239` refused at a predicted 8.3 days on the ideal
+   engine and solved in 691.6 s (item 9). Genus 11, 17, 23 and 29 (random
+   curves over `F_5` and `F_3`, orders from the relation lattice) are
+   solved in 1.3 s, 1.6 s, 1.7 s and 7.5 s; before, the matrix's genus-11
+   cell ran for 75 minutes without finishing.
+
+Commits `dc9ba3ec4` and `a1a94fc0e`, after the route's genus-8 run failed
+on `ca-ic-S` (`route/after-g8-ca-ic-S-failed.json`, `route-ca-ic-S.md`):
+
+9. **The plan counts the places of every curve, and the trial budget
+   follows the plan.** With a known order the plan took one place per
+   monic irreducible. The genus-8 `n = 2` shape from Jacobi sums,
+   `X² = Y¹⁷ + 182` over `F_239` (`17 | p − 1`), has 172 places of degree
+   1, and a walk divisor splits into them ten times less often than
+   planned (`2.4·10⁻⁶` on the counted places, `2.65·10⁻⁶` measured,
+   `2.5·10⁻⁵` planned). The run took `B = 1` (`B = 2` has 28 680 places,
+   above `--fb-cap` 12 000) at a predicted 86 s and spent its 20 million
+   trials on 53 of the 110 relations, in 304 s. `run` and `inspect` now
+   count the places with a known order too, as the relation-lattice plan
+   did, up to the bound the plan on the estimate chooses
+   (`plan.places_by_degree`, `inspect`'s `plan_places_by_degree`), and
+   unless `--max-trials` is given the relation search's budget is three
+   times the plan's predicted relation trials when that is above 20
+   million (`plan.trial_budget`, with a note). On that curve the plan
+   predicts 4.6·10⁷ trials and 11.0 min, and the run is verified after
+   4.5·10⁷ trials in 691.6 s (`route/after-g8.json`). A first version
+   (`dc9ba3ec4`, `ca-ic-T`) counted up to the largest bound the cap admits;
+   on the plane-quartic and C3,4 cells over `F_103` the 5383 places of
+   degree 2, which their runs at `B = 1` do not use, took longer than the
+   runs (0.37 s and 0.46 s on `ca-ic-S`, 1.70 s and 1.20 s on `ca-ic-T`,
+   in the matrix's quartic sweep; `place-count/`). The test `known_order_plans_count_places_and_size_the_trial_budget`
+   checks the count and the prediction on that curve, and the budget on a
+   genus-3 run held to 100 trials (it fails) and raised by the plan (it is
+   solved).
+
 
 ## The BSGS gate and the product cap
 
@@ -166,6 +255,19 @@ and `y^4` quartic):
 - `counting.py`, `counting.md`, `counting.json`: the point counter before
   and after `50d91a85e` on the curves the gate study counted.
 - `c34-counting.txt`: the C3,4 counter before and after `d33811905`.
+- `class-draws.txt`: `examples/hec_class_draws.rs` on the superelliptic
+  `m = 4` genus-30 curve (item 7).
+- `place-count/`: the quartic runs on `ca-ic-S`, `ca-ic-T` and
+  `ca-ic-U`, and the genus-8 run on `ca-ic-T` (item 9).
+- `g30-seed1/`: `hec inspect` on the first draw of the superelliptic
+  `m = 4` genus-30 cell, on `ca-ic-final2` and `ca-ic-R` (item 7).
+- `route.py`, `route.md`, `route.json`, `route/`: the superelliptic
+  default shape at genus 2, 5 and 8 on `ca-ic-R` and at genus 2, 5, 8, 11,
+  17, 23 and 29 on `ca-ic-U` (item 8); `route-ca-ic-S.md`,
+  `route-ca-ic-S.json` and `route/after-g8-ca-ic-S-failed.json`: the same
+  with `ca-ic-S` after, where genus 8 failed (item 9).
+- `out-final/`: the matrix on `ca-ic-U` (three lanes, a 4-hour limit per
+  sweep, the superelliptic default shape over genus 2–32).
 
 Binaries (SHA-256 prefix):
 
@@ -177,3 +279,9 @@ Binaries (SHA-256 prefix):
 - `ca-ic-final2` (commit b1e77865a, the matrix's binary) `7a630f89ef84328c`
 - `ca-ic-P` (commit 50d91a85e, the point counter) `3c70f3c643208c65`
 - `ca-ic-Q` (commit d33811905, the C3,4 counter) `b788060875485b98`
+- `ca-ic-R` (commit a140355f4, the class draws) `953a79c77147016a`
+- `ca-ic-S` (commit 430d91943, the `n = 2` route) `9b1306e55472cc66`
+- `ca-ic-T` (commit dc9ba3ec4, the counted places and the trial budget)
+  `0e0072653d2074c3`
+- `ca-ic-U` (commit a1a94fc0e, places counted up to the estimated plan's
+  bound; the final matrix's binary) `b05e6113c884127e`

@@ -122,13 +122,26 @@ group operations of both methods. From `field_ops` it has `c_j_add_mul`,
 | `three-point` | `y^(2g+1) = x(1−x)^b` | where `m = 2g+1` admits `b` (prime `m ≥ 7`; not 2, 4); slow beyond 5. Genus 3 is the Klein quartic `y⁷ = x(1−x)²`, whose Jacobian is isogenous to `E³`: `N` divides `#E ≈ p`, so `p` is searched from `2^(lo+5)` and index calculus is refused at all but the smallest sizes; rho runs | jacobi | walk |
 
 `superelliptic --genus g` takes the smallest `m ≥ 3` with a coprime
-`(m − 1)(n − 1) = 2g`; for some genera that is large (`g = 8`: `y¹⁷ = x² + a`,
-`g = 11`: `y²³ = x² + a`), and the ideal engine's cost grows like `m³` per
-operation: about 74 ms per addition at genus 8 (`c_J` about 11.6 million
-products), so index calculus there is refused with its predicted time
-(7.6 days; a forced run did not finish in 15 minutes; item 31). Give
-`--m 3 --deg-f n` (when `gcd(3, n) = 1`) or use `trigonal`, which has
-`m = 3` at every genus.
+`(m − 1)(n − 1) = 2g`. At genus 2, 5, 8, 11, 17, 23 and 29 the only one is
+`n = 2`, `y^(2g+1) = x² + bx + c`, and that curve is hyperelliptic with the
+roles of `x` and `y` exchanged: `X² = Y^(2g+1) − c′` with `X = x + b/2`,
+`Y = y`, `c′ = c − b²/4`. In odd characteristic it runs on the hyperelliptic
+engine (every source: jacobi, random, custom); the report keeps `m = 2g + 1`
+and `deg_f = 2`, `shape.engine` says so, the curve description gives the
+hyperelliptic model, and targets (`instance`, `--d1/--d2`, `verify`) are
+Mumford pairs `(u(Y), v(Y))` on it. The ideal engine's cost grows like `m³`
+per operation: at genus 8 it took about 74 ms per addition (`c_J` about 11.6
+million products) and index calculus was refused with its predicted time
+(7.6 days; a forced run did not finish in 15 minutes), and at genus 11
+(`m = 23`) 0.19 s per addition. On the hyperelliptic engine, on the same
+curves and subgroups (default options, seed 1, single runs,
+`[pcc:unverified]`;
+[`route.md`](evidence/ic-hec-matrix-20261203/route.md)): genus 2 over
+`F_641` 3.97 s to 0.34 s, genus 5 over `F_23` 60.1 s to 0.20 s, genus 8
+over `F_239` refused at 8.3 days to solved in 692 s, and genus 11, 17, 23
+and 29 over `F_5` and `F_3` solved in 1.3–7.5 s. In characteristic 2 the `n = 2`
+shape stays on the ideal engine. For other shapes give `--m 3 --deg-f n`
+(when `gcd(3, n) = 1`) or use `trigonal`, which has `m = 3` at every genus.
 
 Plane quartics without a one-point model (no rational hyperflex) run through
 `plane-quartic`; see "General smooth plane quartics" below.
@@ -593,6 +606,35 @@ through four rational points, so it takes the walk; over `F_313` lines). The
 predicted smoothness counts divisors, not polynomials: a monic irreducible of degree `k`
 carries `g_k = gcd(m, p^k − 1)` places with probability `1/g_k`, so
 
+- walk (canonical representative of a random class, no full fibre `div(π)`):
+  `∏_k [(1 − [g_k = m] t^{mk}) / (1 − t^k)^{g_k}]^{P_k/g_k}`,
+- line residual (at most one place above each `π`):
+  `∏_k (1 + g_k t^k/(1 − t^k))^{P_k/g_k}`,
+
+and the probability is the coefficient of `t^d` over degrees `≤ B` divided by
+the one over all degrees. `P_k` is the curve's count of places of degree
+`k` where the plan has counted them, and above that the number of monic
+irreducibles of degree `k`; the report re-evaluates the probabilities on
+the factor base it built (`*_predicted_from_places`).
+With the order known, the plan counted no places before item 31 and took
+`P_k ≈` the monic irreducibles: on `X² = Y¹⁷ + 182` over `F_239` (the
+genus-8 `n = 2` superelliptic shape from Jacobi sums, `17 | p − 1`) there
+are 172 places of degree 1, not about 239, and a walk divisor splits ten
+times less often than that predicted (`2.4·10⁻⁶` counted and `2.65·10⁻⁶`
+measured, against `2.5·10⁻⁵`). The run took `B = 1` at a predicted 86 s
+and spent its 20 million trials on 53 of the 110 relations. Now `run` and
+`inspect` count the places with a known order too, up to the bound the
+plan on the estimate chooses (`plan.places_by_degree`; `inspect`'s
+`plan_places_by_degree`): fewer places there move the choice down, to
+counted degrees, or up, to estimated ones, and the places of larger
+degree, which the run would not use, are not counted (a plane quartic
+over `F_103` has 5383 of degree 2, and counting them took longer than its
+run at `B = 1`). The relation search's budget follows the plan: unless `--max-trials` is
+given, it is three times the predicted relation trials when that is above
+20 million (`plan.trial_budget`, with a note). If the counted base is
+smaller than `2(g + 2)` places, `B` is raised (the curve `y² = x¹¹ + a`
+over `F_23` has two rational places).
+
 **Predicted time and refusal** (item 31; `plan.predicted` in `run`,
 `ic_prediction` in `inspect`). The plan's `40g²` products per addition is
 the hyperelliptic engines' cost; on the ideal engine (trigonal and
@@ -605,26 +647,19 @@ with group operations at the measured time per addition and the
 smoothness tests and minors at that time over `c_J` per product. The
 linear algebra modulo `N` is left out. Above `--max-seconds` (default
 3600) the run refuses, with the numbers, unless `--force`; a sweep skips
-the cell with that reason. On the PRED_CELLS cells the matrix had measured
-(single local runs, `[pcc:unverified]`), the prediction was 0.1 to 1 times
-the run on cells under a second (overheads it leaves out) and 0.8 to 4.6
-times on cells above 10 s, at most 6.9 times (trigonal genus 20 over
-`F_5`: 296 s predicted, 43 s measured), so it refuses on the safe side. Without it, a
+the cell with that reason. On the 156 verified cells of the matrix's
+first pass and its run on `b1e77865a`
+([`prediction.md`](evidence/ic-hec-matrix-20261203/prediction.md);
+single local runs, `[pcc:unverified]`), the prediction was 0 to 1.6
+times the run on the 67 cells under a second (median 0.43; overheads it
+leaves out) and 0.35 to 7.2 times on the 42 cells of at least 10 s
+(median 1.9): trigonal genus 20 over `F_5` 293 s predicted and 41 s
+measured, trigonal genus 32 over `F_5` 550 s predicted and 1572 s
+measured (three sweeps side by side on four cores). It is a guard against
+cells of hours, not a cost model. Without it, a
 trigonal sweep over genus 23–32 ran for hours: genus 30 over `F_5` (walk at
 `B = 5`, about `1.1·10⁷` trials of `1.5·10⁶` products) is predicted at
 13 h.
-
-- walk (canonical representative of a random class, no full fibre `div(π)`):
-  `∏_k [(1 − [g_k = m] t^{mk}) / (1 − t^k)^{g_k}]^{P_k/g_k}`,
-- line residual (at most one place above each `π`):
-  `∏_k (1 + g_k t^k/(1 − t^k))^{P_k/g_k}`,
-
-and the probability is the coefficient of `t^d` over degrees `≤ B` divided by
-the one over all degrees. `P_k ≈` (monic irreducibles of degree `k`) for the
-plan; the report re-evaluates it on the counted places
-(`*_predicted_from_places`). If the counted base is smaller than `2(g + 2)`
-places, `B` is raised (the curve `y² = x¹¹ + a` over `F_23` has two rational
-places).
 
 **Fallback** (item 30). The relation lattice can fail at an automatic
 bound: it never reaches full rank within the trial budget. Genus 5 over
