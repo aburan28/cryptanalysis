@@ -1223,6 +1223,35 @@ fn pohlig_hellman_on_composite_orders() {
     }
     let total = v["group_ops_total"].as_u64().unwrap();
     assert!(total >= per_method.values().sum::<u64>(), "{v:#}");
+    // Field operations: each method is the sum of its digits, a digit
+    // covers its sub-run, and c_J puts both in additions.
+    let f = &v["field_ops"];
+    let mut fo_method = std::collections::HashMap::new();
+    for s in subs {
+        let here = s["field_ops_here"]["mul"].as_u64().unwrap();
+        if let Some(sub) = s["sub_run"]["field_ops"]["mul"].as_u64() {
+            assert!(sub > 0 && here >= sub, "{s:#}");
+        }
+        *fo_method.entry(s["for"].as_str().unwrap()).or_insert(0u64) += here;
+    }
+    for m in ["index_calculus", "rho"] {
+        assert_eq!(f[m]["mul"].as_u64(), fo_method.get(m).copied(), "{m}");
+        assert!(
+            f[format!("{m}_in_additions")].as_f64().unwrap() > 0.0,
+            "{f:#}"
+        );
+    }
+    assert!(f["total"]["mul"].as_u64().unwrap() >= fo_method.values().sum::<u64>());
+    assert!(f["c_j"]["add_mul"].as_f64().unwrap() > 0.0, "{f:#}");
+    let mulmods: u64 = subs
+        .iter()
+        .filter_map(|s| s["sub_run"]["linear_algebra_mulmods"].as_u64())
+        .sum();
+    assert!(mulmods > 0, "{v:#}");
+    assert_eq!(
+        v["index_calculus"]["linear_algebra_mulmods"].as_u64(),
+        Some(mulmods)
+    );
 
     let (code, v) = hec(&[
         "rho",
@@ -1722,6 +1751,23 @@ fn pohlig_hellman_sub_runs_reuse_relations() {
         "{v:#}"
     );
     assert!(v["group_ops_total"].as_u64().unwrap() >= here + charged);
+    // Field operations likewise: the digits plus the order phase.
+    let f = &v["field_ops"];
+    let here_fo: u64 = v["pohlig_hellman"]["subproblems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|s| s["for"] == "index_calculus")
+        .map(|s| s["field_ops_here"]["mul"].as_u64().unwrap())
+        .sum();
+    let order_fo = f["order_phase"]["mul"].as_u64().unwrap();
+    assert!(order_fo > 0, "{f:#}");
+    assert_eq!(
+        f["index_calculus"]["mul"].as_u64(),
+        Some(here_fo + order_fo),
+        "{f:#}"
+    );
+    assert!(f["total"]["mul"].as_u64().unwrap() >= here_fo + order_fo);
 
     // A known-order curve with two index-calculus sub-runs: the first
     // builds its factor base, the second starts from the first's.

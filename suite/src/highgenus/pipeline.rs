@@ -3357,6 +3357,14 @@ struct TargetRows<E> {
     rows: Vec<Relation>,
 }
 
+/// What the factor base and the relation-lattice order phase cost, for a
+/// Pohlig–Hellman report.
+#[derive(Clone, Copy, Debug, Default)]
+struct Paid {
+    group_ops: u64,
+    field_ops: FieldOps,
+}
+
 const FROM_LATTICE: &str = "the relation-lattice order phase";
 const FROM_SUBRUNS: &str = "earlier index-calculus sub-runs";
 const FROM_BOTH: &str = "the relation-lattice order phase and earlier index-calculus sub-runs";
@@ -3734,7 +3742,10 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 target_rows: Vec::new(),
                 origin: FROM_LATTICE,
             };
-            let paid = fb_ops + order_json["group_ops"].as_u64().unwrap_or(0);
+            let paid = Paid {
+                group_ops: fb_ops + order_json["group_ops"].as_u64().unwrap_or(0),
+                field_ops: fo_fb.plus(field_ops().since(fo_rel0)),
+            };
             let mut report = run_pohlig_hellman(prep, params, t_all, Some((kept, paid)))?;
             report["group"]["order_phase"] = order_json;
             if let Some(more) = report["notes"].as_array() {
@@ -4110,7 +4121,7 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
     prep: Prepared<C>,
     params: &RunParams,
     t_all: Instant,
-    prior: Option<(RelationStore<C::Elem>, u64)>,
+    prior: Option<(RelationStore<C::Elem>, Paid)>,
 ) -> Result<Value, String> {
     let planted = prep.planted.clone().expect("caller checked");
     let n = planted.n.clone();
@@ -4135,10 +4146,15 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
     let mut sub_ops_total = 0u64;
     let (mut store, paid) = match prior {
         Some((s, paid)) => (Some(s), paid),
-        None => (None, 0),
+        None => (None, Paid::default()),
     };
+    // Field operations on this thread, sub-runs included (they run here).
+    let fo0 = field_ops();
+    let mut method_fo: HashMap<&str, FieldOps> = HashMap::new();
     let from_lattice = store.is_some();
     let mut ic_subruns = 0usize;
+    // Multiplications mod q in the sub-runs' linear algebra.
+    let mut ic_mulmods = 0u64;
     for (q, e) in &factors {
         let qe = q.pow(*e);
         let cof = &n / &qe;
@@ -4153,6 +4169,7 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 let t = curve.scalar_mul(&q.pow(e - 1 - k), &shifted);
                 let t0 = Instant::now();
                 let ops_before = curve.group_ops();
+                let fo_before = field_ops();
                 let (digit, how, detail, sub_ops) =
                     if let Some(qs) = q.to_u64().filter(|&v| v < bsgs_below || v < 5) {
                         let d = bsgs(curve, &gamma, &t, qs).ok_or_else(|| {
@@ -4197,20 +4214,31 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
                             "factor_base": report["factor_base"]["size"],
                             "relations": report["relations"]["total"],
                             "reused_relations": report["relations"]["reused"]["rows"],
+                            "field_ops": report["field_ops"][method],
+                            "linear_algebra_mulmods": report["linear_algebra"]["stats"]["mulmods"],
                             "group_ops": report[method]["group_ops"],
                             "seconds": report["seconds_total"],
                         });
                         let sub_ops = report[method]["group_ops"].as_u64().unwrap_or(0);
+                        if ic {
+                            ic_mulmods += report["linear_algebra"]["stats"]["mulmods"]
+                                .as_u64()
+                                .unwrap_or(0);
+                        }
                         (rec, method, detail, sub_ops)
                     };
                 sub_ops_total += sub_ops;
                 let used = curve.group_ops() - ops_before + sub_ops;
                 *method_ops.entry(method).or_insert(0) += used;
+                let fo_here = field_ops().since(fo_before);
+                let acc = method_fo.entry(method).or_default();
+                *acc = acc.plus(fo_here);
                 x += &digit * q.pow(k);
                 subs.push(json!({
                     "q": q.to_string(), "q_bits": q.bits(), "exponent": e, "digit_index": k,
                     "for": method, "solver": how, "digit": digit.to_string(),
                     "seconds": t0.elapsed().as_secs_f64(), "group_ops_here": used,
+                    "field_ops_here": fo_here,
                     "sub_run": detail,
                 }));
             }
@@ -4245,11 +4273,16 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
     let charged = if from_lattice && ic_subruns > 0 {
         paid
     } else {
-        0
+        Paid::default()
     };
-    if charged > 0 {
-        *method_ops.entry("index_calculus").or_insert(0) += charged;
+    if charged.group_ops > 0 {
+        *method_ops.entry("index_calculus").or_insert(0) += charged.group_ops;
     }
+    if from_lattice && ic_subruns > 0 {
+        let acc = method_fo.entry("index_calculus").or_default();
+        *acc = acc.plus(charged.field_ops);
+    }
+    let fo_total = field_ops().since(fo0).plus(paid.field_ops);
     let mut ok_all = true;
     for key in ["index_calculus", "rho"] {
         report[key] = match residues.get(key) {
@@ -4261,7 +4294,8 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
                     "recovered": x.to_string(), "verified": verified,
                     "matches_planted": planted.k.as_ref().map(|k| (k % &n) == x),
                     "group_ops": method_ops.get(key).copied().unwrap_or(0),
-                    "order_phase_group_ops": (key == "index_calculus" && from_lattice).then_some(charged),
+                    "order_phase_group_ops": (key == "index_calculus" && from_lattice).then_some(charged.group_ops),
+                    "linear_algebra_mulmods": (key == "index_calculus").then_some(ic_mulmods),
                     "via": "pohlig-hellman",
                 })
             }
@@ -4269,7 +4303,23 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
         };
     }
     report["status"] = json!(if ok_all { "complete" } else { "failed" });
-    report["group_ops_total"] = json!(prep.curve.group_ops() - ops0 + sub_ops_total + paid);
+    report["group_ops_total"] =
+        json!(prep.curve.group_ops() - ops0 + sub_ops_total + paid.group_ops);
+    // c_J on this curve (outside the counts), as in a direct run.
+    let cj = calibrate_cj(&prep.curve, prep.genus, params.seed);
+    let per_add = cj["add_mul"].as_f64().filter(|&c| c > 0.0);
+    let in_adds = |m: &str| method_fo.get(m).zip(per_add).map(|(f, c)| f.mul as f64 / c);
+    report["field_ops"] = json!({
+        "counted": "products and inversions in F_q on the calling thread (fp::FieldOps), per Pohlig-Hellman digit (field_ops_here): baby-step giant-step on the curve, or the whole sub-run (factor base, relations, replay; rho's set-up and walk), which runs on this thread; a method is the sum of its digits, plus, for the index calculus on a relation-lattice curve whose sub-runs used its relations, the factor base and the order phase; total adds the projections and digit shifts, and the order phase",
+        "c_j": cj,
+        "index_calculus": method_fo.get("index_calculus"),
+        "rho": method_fo.get("rho"),
+        "order_phase": from_lattice.then_some(paid.field_ops),
+        "total": fo_total,
+        "index_calculus_in_additions": in_adds("index_calculus"),
+        "rho_in_additions": in_adds("rho"),
+        "not_counted": "inversions are not converted to products; the sub-runs' c_J calibrations, point counting, BSGS orders and lattice minors (partly on rayon workers) are outside the counts",
+    });
     report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
     let mut notes = vec![
         format!("Pohlig-Hellman over {} prime power(s) of N", factors.len()),
@@ -4290,9 +4340,10 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
     }
     if from_lattice {
         notes.push(format!(
-            "the factor base and the relation-lattice order phase ({paid} group \
+            "the factor base and the relation-lattice order phase ({} group \
              operations) are in group_ops_total{}",
-            if charged > 0 {
+            paid.group_ops,
+            if charged.group_ops > 0 || ic_subruns > 0 {
                 ", and in the index calculus's group_ops, whose sub-runs used their relations"
             } else {
                 ""

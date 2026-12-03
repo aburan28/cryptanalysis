@@ -526,6 +526,24 @@ The section gives:
 A rho-only report (`ca-ic hec rho`) has the same section with the
 index-calculus phases `null`.
 
+A Pohlig–Hellman report (item 28) has a `field_ops` section too. Sub-runs
+run on the calling thread, so a digit's count covers its whole sub-run:
+
+- each subproblem's `field_ops_here`: baby-step giant-step on the curve, or
+  the whole sub-run (factor base, relations, replay; rho's set-up and
+  walk). Its `sub_run` also gives the sub-run's own `field_ops` for its
+  method and its `linear_algebra_mulmods`.
+- `index_calculus` and `rho`: the sum over the method's digits. On a
+  relation-lattice curve whose sub-runs used the order phase's relations,
+  the index calculus also includes `order_phase` (the factor base and the
+  order phase).
+- `total`: everything above plus the projections and digit shifts.
+- `c_j` and `*_in_additions` as in a direct run.
+
+`index_calculus.linear_algebra_mulmods` sums the sub-runs'
+multiplications mod `q`. The lattice minors of the order phase are not in
+it: they run partly on rayon workers, outside the counts.
+
 The linear algebra works in `Z/N` and stays in
 `linear_algebra.stats.mulmods`; inversions are not converted to products.
 The counts are deterministic: identical with one and four rayon threads.
