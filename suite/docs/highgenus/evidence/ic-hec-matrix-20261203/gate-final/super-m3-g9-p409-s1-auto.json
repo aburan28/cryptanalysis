@@ -1,0 +1,134 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "2364791181552550844028807675",
+  "line_relations": {
+    "degree": 3,
+    "note": "lines leave fewer points to split than a reduced divisor has: use --relations lines (the auto choice)",
+    "residual_degree": 6,
+    "walk_degree": 9
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 78.08361329647575,
+    "places_by_degree": [
+      0,
+      373
+    ]
+  },
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 389213377.5,
+        "products": 972984706.0160792,
+        "trials": 472351.3577143834,
+        "walk_trial_products": 4969.505039336564
+      },
+      "line_capacity": 2984.930430865253,
+      "line_smooth_probability": 0.0008404760429206894,
+      "places_estimate": 373.0,
+      "predicted_trials": 4473186.873790776,
+      "score": 4430561.257584775,
+      "use_lines": true,
+      "walk_smooth_probability": 1.4437283887757878e-6
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 2.867572136452848e+17,
+        "products": 37586849106.55708,
+        "trials": 800291.3985405558,
+        "walk_trial_products": 6375.010078673127
+      },
+      "line_capacity": 72118573.8068722,
+      "line_smooth_probability": 0.10479807749145742,
+      "places_estimate": 83845.0,
+      "predicted_trials": 534377.6673226169,
+      "score": 44981485952485.22,
+      "use_lines": true,
+      "walk_smooth_probability": 0.00722035583493591
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 389213377.5,
+        "products": 1366682826710.1147,
+        "trials": 274982471.1396282,
+        "walk_trial_products": 4969.505039336564
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 373.0,
+      "predicted_trials": 188862855.91285968,
+      "score": 279248642.9767298,
+      "use_lines": false,
+      "walk_smooth_probability": 1.4437283887757878e-6
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 2.867572136452848e+17,
+        "products": 109127701854.11398,
+        "trials": 11615632.51414803,
+        "walk_trial_products": 6375.010078673127
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 83845.0,
+      "predicted_trials": 7744862.988066715,
+      "score": 44981497174562.03,
+      "use_lines": false,
+      "walk_smooth_probability": 0.00722035583493591
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^3 = (x^10 + 253*x^9 + 303*x^8 + 330*x^7 + 14*x^6 + 389*x^5 + 265*x^4 + 350*x^3 + 264*x^2 + 129*x + 291) over F_409",
+    "deg_f": 10,
+    "equation": "y^m = f(x), deg f = n, gcd(m, n) = 1, g = (m-1)(n-1)/2",
+    "ext_degree": 1,
+    "field": "F_409",
+    "genus": 9,
+    "h": null,
+    "line_degree": 3,
+    "line_residual_degree": 6,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "superelliptic",
+    "modulus": null,
+    "p": 409,
+    "plane_quartic": false,
+    "q": "409",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "ff2935f9fefc72283fa04ae99498d7ad8e4c0511aac29efe45f98d0228d81d12",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}

@@ -97,11 +97,10 @@ and `y^4` quartic):
 - `cells-before/`, `cells-after/`: the superelliptic `m = 4` genus-9 cell
   on `ca-ic-H` and on `ca-ic-J` (the gate, without the product cap; that
   cell's curves have orders from the lattice, so the cap does not apply).
-- `gate.sh`, `rerun.sh`, `rerun-cells.txt`, `gate_table.py`, `table.md`,
-  `table.json`: the gate study. Its 2 524 reports and logs (`gate/`,
-  `gate-final/`, `gate-rerun/`, 9.5 MB) are in `gate-runs.tar.xz`;
-  `tar xJf gate-runs.tar.xz && python3 gate_table.py gate gate-final
-  gate-rerun` reproduces `table.md` byte for byte.
+- `gate.sh`, `rerun.sh`, `rerun-cells.txt`, `gate_table.py`, `gate/`,
+  `gate-final/`, `gate-rerun/` (2 524 reports and logs), `table.md`,
+  `table.json`: the gate study. `python3 gate_table.py gate gate-final
+  gate-rerun` writes `table.md` and `table.json`.
 - `matrix_table.py`, `matrix.md`: the matrix table.
 
 Binaries (SHA-256 prefix): BINARIES.
