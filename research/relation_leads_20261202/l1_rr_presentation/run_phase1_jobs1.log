@@ -1,3 +1,5 @@
 2026-12-03T05:58:20Z start lead-rr-presentation record=/home/user/cryptanalysis/benchmarks/records/20261203T0558Z-pkm-rr-presentation-phase1-jobs1.json
 == LEAD-pkm-rr-presentation-20261202 phase 1 (memory ceiling 12.0 GiB) ==
   pkm-m2 baseline: running
+  pkm-m2 baseline -> ok in 1967.027 s, peak 6.8582 GiB
+  pkm-m2 lead: running
