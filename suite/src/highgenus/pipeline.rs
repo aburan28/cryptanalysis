@@ -3298,16 +3298,19 @@ pub struct LatticePlan {
     pub places_by_degree: Option<Vec<usize>>,
 }
 
-/// The lattice plan of a curve of genus `g` over `F_p`: its places counted
-/// by degree up to the largest bound `cap` admits, on a random stream of
-/// its own (`run` and `inspect` plan the same bound).
-fn lattice_plan_of<C: IndexCalculusCurveExt>(
+/// The places of a curve of genus `g` over `F_p` counted by degree (index =
+/// degree) up to the largest bound `cap` admits, on a random stream of its
+/// own (`run` and `inspect` plan the same bound); `None` when even degree 1
+/// is above the cap. A special curve can have far fewer places than one per
+/// monic irreducible: `X² = Y¹⁷ + c` over `F_239` (`17 | p − 1`) has 172
+/// of degree 1, and its relations are ten times rarer than the estimate.
+fn counted_places<C: IndexCalculusCurveExt>(
     curve: &C,
     g: usize,
     p: f64,
     cap: usize,
     seed: u64,
-) -> LatticePlan {
+) -> Option<Vec<usize>> {
     let mut b_max = 0;
     let mut enumeration = 0f64;
     while b_max < g.max(2) + 2 {
@@ -3318,7 +3321,7 @@ fn lattice_plan_of<C: IndexCalculusCurveExt>(
         b_max += 1;
     }
     let mut plan_rng = StdRng::seed_from_u64(seed ^ 0x91a5_c0de);
-    let places_by_degree = (b_max > 0)
+    (b_max > 0)
         .then(|| build_factor_base(curve, b_max, &mut plan_rng).ok())
         .flatten()
         .map(|fb| {
@@ -3327,10 +3330,21 @@ fn lattice_plan_of<C: IndexCalculusCurveExt>(
                 by[place.degree] += 1;
             }
             by
-        });
+        })
+}
+
+/// The lattice plan of a curve of genus `g` over `F_p`: its places counted
+/// by degree ([`counted_places`]).
+fn lattice_plan_of<C: IndexCalculusCurveExt>(
+    curve: &C,
+    g: usize,
+    p: f64,
+    cap: usize,
+    seed: u64,
+) -> LatticePlan {
     LatticePlan {
         order_bits: g as f64 * p.log2(),
-        places_by_degree,
+        places_by_degree: counted_places(curve, g, p, cap, seed),
     }
 }
 
@@ -3365,8 +3379,9 @@ pub struct LineShape {
 
 /// Score `B = 1, 2, …` for a run; the admissible minimum is the plan.
 /// With `lattice` (the group order comes from the relation lattice) the
-/// score adds the order phase's minors and checks, and uses the counted
-/// places where it has them.
+/// score adds the order phase's minors and checks. The counted places
+/// (`lattice`'s, else `counted`, index = degree) replace the estimate up
+/// to the degree they reach.
 #[allow(clippy::too_many_arguments)]
 pub fn plan_bounds(
     p: f64,
@@ -3378,16 +3393,18 @@ pub fn plan_bounds(
     fb_cap: usize,
     max_bound: usize,
     lattice: Option<&LatticePlan>,
+    counted: Option<&[usize]>,
 ) -> Vec<BoundCandidate> {
     let g = genus as usize;
+    let by_degree = lattice
+        .and_then(|l| l.places_by_degree.as_deref())
+        .or(counted);
     let mut out = Vec::new();
     let mut enumeration = 0f64;
     for b in 1..=max_bound.max(1) {
         enumeration += p.powi(b as i32);
         // Counted places, when the plan has them up to this bound.
-        let counted = lattice
-            .and_then(|l| l.places_by_degree.as_deref())
-            .filter(|v| b < v.len());
+        let counted = by_degree.filter(|v| b < v.len());
         let places = match counted {
             Some(v) => v[..=b].iter().sum::<usize>() as f64,
             None => places_estimate(p, b),
@@ -3594,6 +3611,10 @@ pub struct RunParams {
     pub extra: usize,
     pub anchors: usize,
     pub max_trials: u64,
+    /// At an automatic bound, raise the trial budget to three times the
+    /// plan's predicted relation trials when that is above `max_trials`
+    /// (`--max-trials` not given; item 31).
+    pub trials_from_plan: bool,
     pub branches: usize,
     pub seed: u64,
     pub replay: usize,
@@ -3638,6 +3659,7 @@ impl Default for RunParams {
             extra: 24,
             anchors: 6,
             max_trials: 20_000_000,
+            trials_from_plan: true,
             branches: 32,
             seed: 1,
             replay: 16,
@@ -4111,6 +4133,10 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
     // one place per monic irreducible predicts.
     let lattice_plan = (need_lattice && params.bound.is_none() && store.is_none())
         .then(|| lattice_plan_of(&prep.curve, g, p, cap, params.seed));
+    // With a known order the plan counts the places too (item 31).
+    let known_places = (!need_lattice && params.bound.is_none() && store.is_none())
+        .then(|| counted_places(&prep.curve, g, p, cap, params.seed))
+        .flatten();
     let plan = plan_bounds(
         p,
         prep.genus,
@@ -4121,6 +4147,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
         cap,
         g.max(2) + 2,
         lattice_plan.as_ref(),
+        known_places.as_deref(),
     );
     let mut bound = match params.bound {
         // The kept relations fix the factor base.
@@ -4189,6 +4216,15 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
             ));
         }
     }
+    // The relation search's budget: three times the predicted trials at an
+    // automatic bound when that is above --max-trials' default.
+    let trial_budget = prediction
+        .as_ref()
+        .filter(|_| params.trials_from_plan)
+        .and_then(|v| v["relation_trials"].as_f64())
+        .map_or(params.max_trials, |t| {
+            params.max_trials.max((3.0 * t).min(1e18).ceil() as u64)
+        });
     // Auto: lines where the plan finds their family large enough and their
     // trials fewer than the walk's at this bound.
     let source = match params.relations {
@@ -4199,6 +4235,13 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
         s => s,
     };
     let mut notes: Vec<String> = Vec::new();
+    if trial_budget > params.max_trials {
+        notes.push(format!(
+            "trial budget {trial_budget}: three times the plan's predicted relation trials, \
+             above the default {} (give --max-trials to fix it)",
+            params.max_trials
+        ));
+    }
     let mut fb = match &store {
         Some(s) => s.fb.clone(),
         None => build_factor_base(&prep.curve, bound, &mut rng).map_err(err)?,
@@ -4306,12 +4349,12 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
     let line_params = LineParams {
         degree: Some(ell),
         prescribed_max_degree: bound,
-        max_trials: params.max_trials,
+        max_trials: trial_budget,
     };
     let ic_params = IcParams {
         extra_relations: params.extra,
         branches: params.branches,
-        max_trials: params.max_trials,
+        max_trials: trial_budget,
         restart_every: 8,
         seed: params.seed,
     };
@@ -4569,6 +4612,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
             "places_by_degree": l.places_by_degree,
             "note": "the order comes from the relation lattice: each candidate's score adds its order phase (relations on every place, minors, annihilation checks) in walk trials; the places were counted up to the largest bound the cap admits, on a separate random stream, and their field operations are in the factor base's",
         })),
+        "places_by_degree": known_places,
+        "trial_budget": trial_budget,
     });
     if !params.index_calculus {
         report["index_calculus"] = Value::Null;
@@ -5456,6 +5501,9 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
     };
     let lattice = (need_lattice && params.bound.is_none())
         .then(|| uncounted(|| lattice_plan_of(&prep.curve, g, pf, cap, params.seed)));
+    let known_places = (!need_lattice && params.bound.is_none())
+        .then(|| uncounted(|| counted_places(&prep.curve, g, pf, cap, params.seed)))
+        .flatten();
     let plan_walk = plan_bounds(
         pf,
         prep.genus,
@@ -5466,6 +5514,7 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         cap,
         g.max(2) + 2,
         lattice.as_ref(),
+        known_places.as_deref(),
     );
     let plan_lines = plan_bounds(
         pf,
@@ -5477,6 +5526,7 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         cap,
         g.max(2) + 2,
         lattice.as_ref(),
+        known_places.as_deref(),
     );
     // What `run` would predict at its automatic bound (lines unless
     // --relations walk), with the time it refuses above.
@@ -5541,6 +5591,7 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
             "fb_cap": cap,
             "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
         })),
+        "plan_places_by_degree": known_places,
         "rho": prep.planted.as_ref().map(|pl| {
             let ops = rho_expected_ops(&pl.n, prep.m == 2);
             let per_op = seconds_per_op(&prep.curve, &pl.d1, &pl.d2);
@@ -5772,9 +5823,20 @@ mod tests {
             order_bits: 20.0 * 7f64.log2(),
             places_by_degree: None,
         };
-        let old = plan_bounds(7.0, 20, 2, Some(shape), 24, 6, 600, 22, None);
+        let old = plan_bounds(7.0, 20, 2, Some(shape), 24, 6, 600, 22, None, None);
         assert_eq!(chosen_bound(&old), Some(3));
-        let plan = plan_bounds(7.0, 20, 2, Some(shape), 24, 6, 2000, 22, Some(&lattice));
+        let plan = plan_bounds(
+            7.0,
+            20,
+            2,
+            Some(shape),
+            24,
+            6,
+            2000,
+            22,
+            Some(&lattice),
+            None,
+        );
         assert_eq!(chosen_bound(&plan), Some(4));
         let at = |b: usize| plan.iter().find(|c| c.bound == b).unwrap();
         let (e3, e4) = (at(3).lattice.unwrap(), at(4).lattice.unwrap());
@@ -5785,7 +5847,18 @@ mod tests {
             places_by_degree: Some(vec![0, 6, 29, 100]),
             ..lattice
         };
-        let plan = plan_bounds(7.0, 20, 2, Some(shape), 24, 6, 2000, 22, Some(&counted));
+        let plan = plan_bounds(
+            7.0,
+            20,
+            2,
+            Some(shape),
+            24,
+            6,
+            2000,
+            22,
+            Some(&counted),
+            None,
+        );
         assert_eq!(plan[2].places_estimate, 135.0);
         assert_eq!(plan[3].places_estimate, places_estimate(7.0, 4));
     }
@@ -5878,6 +5951,60 @@ mod tests {
             let mean = mean_degree(&c, x0, x1);
             assert!(mean >= 12.0, "seed {seed}: mean degree {mean}");
         }
+    }
+
+    /// The genus-8 `n = 2` shape from Jacobi sums, `X² = Y¹⁷ + c` over
+    /// `F_p` with `17 | p − 1`, has far fewer rational places than `p`
+    /// (172 over `F_239`). The plan of a known order counts them as the
+    /// lattice plan does, and the relation search's budget follows the
+    /// predicted trials: with the estimate of `p` places the run chose
+    /// `B = 1` at a predicted 86 s and exhausted the fixed 20 million
+    /// trials with 53 of 110 relations (item 31).
+    #[test]
+    fn known_order_plans_count_places_and_size_the_trial_budget() {
+        let mut spec = CurveSpec::new(Model::Superelliptic);
+        spec.genus = Some(8);
+        let prep = prepare(&spec).unwrap();
+        let v = inspect_any(&prep, &RunParams::default());
+        let p = v["shape"]["p"].as_f64().unwrap();
+        assert!(v["shape"]["engine"].is_string(), "{v:#}");
+        let by = v["plan_places_by_degree"].as_array().expect("counted");
+        let ones = by[1].as_f64().unwrap();
+        assert!(ones < 0.8 * p, "{ones} places of degree 1 over F_{p}");
+        let b1 = &v["plan_walk"][0];
+        assert_eq!(b1["bound"], 1);
+        assert_eq!(b1["places_estimate"].as_f64(), Some(ones));
+        let generic = divisor_smooth_probability(p, 2, 8, 1, SmoothKind::Walk, None);
+        assert!(b1["walk_smooth_probability"].as_f64().unwrap() < generic / 4.0);
+        let pred = &v["ic_prediction"];
+        assert_eq!(pred["bound"], 1, "{pred:#}");
+        assert!(pred["relation_trials"].as_f64().unwrap() > 2e7, "{pred:#}");
+        // The budget: three times the predicted trials unless --max-trials
+        // is given. A genus-3 run with a budget of 100 trials is raised by
+        // the plan; held to it, the search runs out.
+        let mut spec = CurveSpec::new(Model::Hyperelliptic);
+        spec.genus = Some(3);
+        spec.n_bits = (12, 30);
+        let tight = |from_plan: bool| RunParams {
+            max_trials: 100,
+            trials_from_plan: from_plan,
+            ..Default::default()
+        };
+        let v = run_any(prepare(&spec).unwrap(), &tight(true)).unwrap();
+        assert_eq!(v["index_calculus"]["verified"], true, "{v:#}");
+        let budget = v["plan"]["trial_budget"].as_u64().unwrap();
+        assert!(budget > 100, "{budget}");
+        assert!(v["notes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|n| n.as_str().unwrap().starts_with("trial budget")));
+        let held = run_any(prepare(&spec).unwrap(), &tight(false));
+        let failed = match held {
+            Ok(v) => v["index_calculus"]["verified"] != true,
+            Err(_) => true,
+        };
+        assert!(failed);
     }
 
     #[test]

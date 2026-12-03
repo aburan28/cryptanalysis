@@ -136,9 +136,10 @@ struct IcArgs {
     /// Walk relations that tie D1 and D2 to homogeneous line relations.
     #[arg(long, default_value_t = 6)]
     anchors: usize,
-    /// Trial budget per relation search.
-    #[arg(long, default_value_t = 20_000_000)]
-    max_trials: u64,
+    /// Trial budget per relation search (default 20000000, raised at an
+    /// automatic bound to three times the plan's predicted trials).
+    #[arg(long)]
+    max_trials: Option<u64>,
     /// Branches of the relation walk.
     #[arg(long, default_value_t = 32)]
     branches: usize,
@@ -386,7 +387,8 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         fb_limit: ic.fb_limit,
         extra: ic.extra,
         anchors: ic.anchors,
-        max_trials: ic.max_trials,
+        max_trials: ic.max_trials.unwrap_or(20_000_000),
+        trials_from_plan: ic.max_trials.is_none(),
         branches: ic.branches,
         seed: ic.run_seed.unwrap_or(seed),
         replay: ic.replay,
