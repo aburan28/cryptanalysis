@@ -428,7 +428,11 @@ cargo build --release --example pkm_tower_pilot --manifest-path suite/Cargo.toml
 cargo test  --release --example pkm_tower_pilot -- rr_ tower_presentation
 research/relation_leads_20261202/l1_rr_presentation/run_phase1.sh          # 2026-12-02, --jobs 2
 research/relation_leads_20261202/l1_rr_presentation/run_phase1_jobs1.sh    # amendment A2, --jobs 1
-python3 research/relation_leads_20261202/l1_rr_presentation/analyze.py --phase 1
+python3 research/relation_leads_20261202/l1_rr_presentation/analyze_v1_20261202.py   # the 2026-12-02 outputs, exactly (D7 included)
+python3 research/relation_leads_20261202/l1_rr_presentation/analyze.py --phase 1 --jobs 2  # within-run pairs -> analysis/phase1_jobs2.*
+python3 research/relation_leads_20261202/l1_rr_presentation/analyze.py --phase 1 --jobs 1  # A2 reruns; a lead without one is "pending"
+python3 research/relation_leads_20261202/l1_rr_presentation/compare_a2.py                  # A2: --jobs 2 against --jobs 1, row by row
+python3 research/relation_leads_20261202/l1_rr_presentation/test_custody.py                # custody checks on synthetic run trees
 # raw data of each sweep: runs/<lead>/<stamp>-phase1/cells.tar.xz (deterministic tar, xz -9e)
 # L2 and L3 (python3 with cypari2; matplotlib for the figures)
 (cd research/relation_leads_20261202/l2_lift_harvest && python3 harvest.py && python3 analyze.py)
@@ -473,8 +477,9 @@ No fabrication was found. These errors were, and are corrected above:
 | D6 | §3 | "12,000 lifts"; 36/11/5 relations; line ranks 7, 7, 21, … | 9,728 distinct curves; the relations come from 4/4/2 distinct curves; with tangents the ranks are 8, 7, 23, 16, 39, 114; the bound per distinct curve is 3.1e-4 |
 | — | §2 sym verdict | sym "narrower than raw at m = 4" | its m = 4 interval [0.82, 2.13] includes 1; the PASS there is a reach gain |
 | — | §2 diagnostic | the 7.31 GiB peak "comes from the planted rows" | probable, not measured (only the whole-process peak was recorded) |
+| D7 | §2 pooled ratios; `analyze.py` | every lead paired with the raw arm of its own sweep | the 2026-12-02 analysis paired each lead with the union of all three sweeps' raw arms (first run wins), with no duplicate, field or input checks. Found by the owner's review of #2254. Recomputed within each run (`analyze.py`, rows authenticated by `custody.py`): **0 of the 582 pooled pairs** used a raw row from another run, so every pooled ratio and pair count in §2 is unchanged (`l1_rr_presentation/analysis/phase1_jobs2.md`, section D7). |
 
-None of D1, D2, D4, D5 or D6 changes a verdict. D3 may change rr's, and
+None of D1, D2, D4, D5, D6 or D7 changes a verdict or a number in §2. D3 may change rr's, and
 the A2 rerun decides it. Its result goes in §2 when it finishes, beside
 the 2026-12-02 verdict, not in place of it. `[pcc:unverified]`
 

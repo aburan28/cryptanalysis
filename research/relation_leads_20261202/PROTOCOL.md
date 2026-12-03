@@ -349,3 +349,36 @@ reports `presentation: "raw"`.
   a new analysis choice.
 - The rerun was prompted by a finding that, if it holds for the whole
   sweep, reverses rr's verdict.
+
+### A2 addendum (2026-12-03, before any rerun verdict)
+
+- **Two lost launches.** The first rr launch (05:57:49Z) was killed by the
+  operator after about 16 s because it ran under a background shell capped
+  at 2 h. The second (05:58:20Z) died with the session's container; its last
+  cell write was 08:13:02Z, and it wrote no verdict. Both run directories,
+  logs and bench records are kept (`ABORTED.md` in each; records closed as
+  invalid and censored). Neither can give a verdict, so rr restarts from
+  scratch. The restart is forced by the loss, not chosen on the data,
+  though the operator had seen the partial rows (pkm-m2 both arms;
+  pkm-m3 raw arm timed out at 3600 s).
+- **Launcher hardened** (owner's review of cryptanalysis #2254): it hashes
+  the runner file that executes, checks registry, spec, pilot binary,
+  instrument commit and interpreter against pinned values, refuses
+  `LEAD_SWEEP_*` overrides and a busy host, writes a launch receipt before
+  each sweep, and stops on any failure. Nothing the sweep runs changes:
+  same specs, registry, binary, runner, seeds, budgets and gate.
+- **Analysis changed, before any rerun verdict** (same review):
+  - every lead is paired only with the raw arm of its own run;
+  - rows are read through `custody.py` (duplicate, field, metric and input
+    digest checks; planned, failed, timed-out, not-attempted and censored
+    rows counted; terminal status required);
+  - a raw-arm replay mismatch stops the analysis;
+  - a lead without a `--jobs 1` run is "pending", never filled from its
+    `--jobs 2` run;
+  - sym appears only as a labelled historical reference;
+  - no cross-run comparison is made between runs at different `--jobs`
+    settings (stricter than the A2 text above, which allowed completed-row
+    sym/x ratios);
+  - the 2026-12-02 analysis stays reproducible as
+    `analyze_v1_20261202.py`. Its union pairing (D7) affected none of its
+    582 pooled pairs.
