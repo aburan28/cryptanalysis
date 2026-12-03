@@ -47,3 +47,16 @@ pilot RSS, MemAvailable, load) to tell the two apart if it happens again.
 run is never read as a result; `custody.py` rejects it anyway (pkm-m3/lead
 has output without a terminal status). This directory stays as the record
 of the attempt. `[pcc:unverified]`
+
+## Update 2026-12-03T19:18Z: workload cause ruled out
+
+The third launch (`../20261203T170458Z-phase1`, session kept active by a
+re-armed 30 min watch) passed this point: rows 71 and 72 of
+`cells/pkm-m3/lead.jsonl` (isogeny tower t = 5, random targets 4 and 5)
+timed out at the 60 s budget like rows 67-70 (60.4 s each, 53962 cols),
+and the cell closed ok (1760.461 s, peak 3.8579 GiB, 72 rows plus the
+summary line). The sampler's highest reading during the cell was 2.2 GiB of
+pilot RSS with 12.8 GiB available at 19:05Z, and the host had held 10.79 GiB
+of pilot RSS during pkm-m3/baseline (18:41Z) without loss. Cause 2 above is
+therefore ruled out for this cell. Cause 1 (idle reclaim after the
+keep-alive lapsed) remains, inferred and not observed.
