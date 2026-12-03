@@ -404,13 +404,22 @@ impl ElemJson for HyperellipticCurve {
 
 impl ElemJson for SuperellipticCurve {
     fn elem_json(&self, e: &Ideal) -> Value {
-        let rows: Vec<Vec<Vec<Fe>>> = e
-            .rows
-            .iter()
-            .map(|r| r.iter().map(|p| p.c.clone()).collect())
-            .collect();
-        json!({"ideal_hnf": rows})
+        ideal_json(e, self.typical_of(e))
     }
+}
+
+/// An ideal class as JSON: its HNF rows and, when the ideal is
+/// `(u, y − v)`, the pair `(u, v)` that `--d1/--d2` take.
+fn ideal_json(e: &Ideal, typical: Option<(Poly, Poly)>) -> Value {
+    let rows: Vec<Vec<Vec<Fe>>> = e
+        .rows
+        .iter()
+        .map(|r| r.iter().map(|p| p.c.clone()).collect())
+        .collect();
+    json!({
+        "ideal_hnf": rows,
+        "mumford": typical.map(|(u, v)| json!({"u": u.c, "v": v.c})),
+    })
 }
 
 /// Smallest `m ≥ 3` and `n` with `(m−1)(n−1) = 2g`, `gcd(m, n) = 1`.
@@ -657,12 +666,38 @@ fn replant_full<C: IndexCalculusCurveExt>(
 fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
     let (m, n, genus) = resolve_shape(spec)?;
     let source = spec.source.unwrap_or_else(|| {
-        default_source(
+        let s = default_source(
             spec.model,
             genus,
             spec.f.is_some() || spec.c34.is_some() || spec.quartic.is_some(),
-        )
+        );
+        // A field given without a source: the Jacobi-sum families choose
+        // their own prime, so take a random curve over the given field.
+        if s == Source::Jacobi && spec.p.is_some() && spec.model.sources().contains(&Source::Random)
+        {
+            Source::Random
+        } else {
+            s
+        }
     });
+    if source == Source::Jacobi && spec.p.is_some() {
+        let others: Vec<&str> = spec
+            .model
+            .sources()
+            .iter()
+            .filter(|s| **s != Source::Jacobi)
+            .map(|s| s.name())
+            .collect();
+        let alternatives = if others.is_empty() {
+            format!("the {} model has no other source", spec.model.name())
+        } else {
+            format!("or take --source {}", others.join(", "))
+        };
+        return Err(format!(
+            "usage: the jacobi source chooses its own prime (p = 1 modulo the family's \
+             modulus); drop --p/--field (size it with --min-p or --p-bits), {alternatives}"
+        ));
+    }
     if !spec.model.sources().contains(&source) {
         return Err(format!(
             "usage: model {} supports source(s) {}",
@@ -1830,7 +1865,9 @@ pub trait IndexCalculusCurveExt: LineModel {
     }
     /// The class `[P − deg P·∞]` of the place with key `(π, r)`.
     fn place_element(&self, key: &PlaceKey) -> Self::Elem;
-    /// A class given as Mumford coefficients `(u, v)` (hyperelliptic only).
+    /// The class `[D − deg u·∞]` of the effective divisor
+    /// `D = {u(x) = 0, y = v(x)}` (Mumford coefficients; the ideal `(u, y − v)`
+    /// on the superelliptic and C3,4 engines).
     fn parse_elem(&self, u: &[Fe], v: &[Fe]) -> Result<Self::Elem, String>;
 }
 
@@ -1923,19 +1960,18 @@ impl IndexCalculusCurveExt for C34Curve {
         self.canonical(&self.prime_from_root(&key.pi, &key.r))
     }
 
-    fn parse_elem(&self, _u: &[Fe], _v: &[Fe]) -> Result<Ideal, String> {
-        Err("usage: --d1/--d2 take Mumford pairs and are for hyperelliptic curves only".into())
+    fn parse_elem(&self, u: &[Fe], v: &[Fe]) -> Result<Ideal, String> {
+        let k = &self.field;
+        let ideal = self
+            .ideal_of_typical(&Poly::from_fe(u.to_vec(), k), &Poly::from_fe(v.to_vec(), k))
+            .map_err(|e| format!("usage: {e}"))?;
+        Ok(self.canonical(&ideal))
     }
 }
 
 impl ElemJson for C34Curve {
     fn elem_json(&self, e: &Ideal) -> Value {
-        let rows: Vec<Vec<Vec<Fe>>> = e
-            .rows
-            .iter()
-            .map(|r| r.iter().map(|p| p.c.clone()).collect())
-            .collect();
-        json!({"ideal_hnf": rows})
+        ideal_json(e, self.typical_of(e))
     }
 }
 
@@ -1995,7 +2031,12 @@ impl IndexCalculusCurveExt for QuarticCurve {
     }
 
     fn parse_elem(&self, _u: &[Fe], _v: &[Fe]) -> Result<QClass, String> {
-        Err("usage: --d1/--d2 take Mumford pairs and are for hyperelliptic curves only".into())
+        Err(
+            "usage: --d1/--d2 are not available for the plane-quartic model (its classes are \
+             normalized at a base point the engine chooses); hyperelliptic, superelliptic, \
+             picard, quartic-y4, trigonal, three-point and c34 curves take them"
+                .into(),
+        )
     }
 }
 
@@ -2043,8 +2084,12 @@ impl IndexCalculusCurveExt for SuperellipticCurve {
         }
     }
 
-    fn parse_elem(&self, _u: &[Fe], _v: &[Fe]) -> Result<Ideal, String> {
-        Err("usage: --d1/--d2 take Mumford pairs and are for hyperelliptic curves only".into())
+    fn parse_elem(&self, u: &[Fe], v: &[Fe]) -> Result<Ideal, String> {
+        let k = &self.field;
+        let ideal = self
+            .ideal_of_typical(&Poly::from_fe(u.to_vec(), k), &Poly::from_fe(v.to_vec(), k))
+            .map_err(|e| format!("usage: {e}"))?;
+        Ok(self.canonical(&ideal))
     }
 }
 
@@ -3406,9 +3451,9 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     } else {
         Value::Null
     };
-    if let Some([fo_fb, fo_rel, fo_replay]) = ic_field_ops {
+    if ic_field_ops.is_some() || params.rho {
         let cj = calibrate_cj(&prep.curve, prep.genus, params.seed);
-        report["field_ops"] = field_ops_json(fo_fb, fo_rel, fo_replay, &report["rho"], cj);
+        report["field_ops"] = field_ops_json(ic_field_ops, &report["rho"], cj);
     }
     let ic_ok = !params.index_calculus || report["index_calculus"]["verified"] == true;
     let rho_ok = !params.rho || report["rho"]["verified"] == true;
@@ -3722,17 +3767,16 @@ fn calibrate_cj<C: IndexCalculusCurveExt>(curve: &C, genus: u32, seed: u64) -> V
     })
 }
 
-/// The `field_ops` section of a run: per-phase counts, `c_J`, and the
-/// index calculus and rho in additions-equivalent (products / `c_J`).
-fn field_ops_json(
-    fo_fb: FieldOps,
-    fo_rel: FieldOps,
-    fo_replay: FieldOps,
-    rho: &Value,
-    cj: Value,
-) -> Value {
+/// The `field_ops` section of a run: per-phase counts (the index-calculus
+/// phases are `None` on a rho-only run), `c_J`, and the index calculus and
+/// rho in additions-equivalent (products / `c_J`).
+fn field_ops_json(ic_phases: Option<[FieldOps; 3]>, rho: &Value, cj: Value) -> Value {
     let per_add = cj["add_mul"].as_f64().filter(|&c| c > 0.0);
-    let ic = fo_fb.plus(fo_rel);
+    let [fo_fb, fo_rel, fo_replay] = match ic_phases {
+        Some(phases) => phases.map(Some),
+        None => [None; 3],
+    };
+    let ic = fo_fb.zip(fo_rel).map(|(a, b)| a.plus(b));
     let rho_mul = rho["field_ops"]["mul"].as_u64();
     json!({
         "counted": "products and inversions in F_q on the calling thread (fp::FieldOps): factor base (built and ordered), relations with the descent and the check of the solution, replay; linear algebra is in Z/N and counted as linear_algebra.stats.mulmods",
@@ -3741,8 +3785,8 @@ fn field_ops_json(
         "relations": fo_rel,
         "replay": fo_replay,
         "index_calculus": ic,
-        "rho": rho_mul,
-        "index_calculus_in_additions": per_add.map(|c| ic.mul as f64 / c),
+        "rho": rho["field_ops"].clone(),
+        "index_calculus_in_additions": per_add.zip(ic).map(|(c, ic)| ic.mul as f64 / c),
         "rho_in_additions": per_add.zip(rho_mul).map(|(c, m)| m as f64 / c),
         "not_counted": "inversions are not converted to products; point counting, BSGS orders and lattice minors (set-up, partly on rayon workers) are outside the phases",
     })
@@ -3784,6 +3828,8 @@ fn run_rho_only<C: IndexCalculusCurveExt + ElemJson>(
     report["plan"] = Value::Null;
     report["index_calculus"] = Value::Null;
     report["rho"] = rho_section(&prep, &planted, params, plan)?;
+    let cj = calibrate_cj(&prep.curve, prep.genus, params.seed);
+    report["field_ops"] = field_ops_json(None, &report["rho"], cj);
     let ok = report["rho"]["verified"] == true;
     report["status"] = json!(if ok { "complete" } else { "failed" });
     report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());

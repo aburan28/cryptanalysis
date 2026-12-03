@@ -51,6 +51,14 @@ every `ic` subcommand; the report carries the binary hash and source commit.
 A run that does not verify exits 1, and so does a run refused for its
 predicted cost (the message starts `refused:`); a usage error exits 2.
 
+A sweep runs every (model, genus) cell. A cell the model does not take
+(`usage:` or `unsupported:`) or one refused for its predicted cost is
+skipped, with the reason in its row, not counted as failed. `--p` and
+`--field` apply as in `run`: random cells use the field, and cells that
+stay Jacobi-sum choose their own prime. Each row has the field, the source,
+the group operations of both methods and, from `field_ops`, `c_j_add_mul`,
+`ic_in_additions` and (with `--rho`) `rho_in_additions`.
+
 ## Models
 
 | model | curve | genera | instance sources | relations (auto) |
@@ -62,7 +70,7 @@ predicted cost (the message starts `refused:`); a usage error exits 2.
 | `c34` (`hyperflex`) | `y³ + a₁y² + a₂y + a₃ = 0`: a smooth quartic with a rational hyperflex | 3 | random, custom, subfield | lines leave 2 |
 | `superelliptic` | `y^m = f(x)`, `deg f = n`, `gcd(m, n) = 1`, `g = (m−1)(n−1)/2` | from `--m/--deg-f` or `--genus` | jacobi, random, custom | lines when `max(mℓ, n) − ℓ − 1 < g` and the family is large enough |
 | `trigonal` | `y³ = f₁ f₂²`, every genus | 1–64 | random | as above |
-| `three-point` | `y^(2g+1) = x(1−x)^b` | where `m = 2g+1` admits `b` (prime `m ≥ 7`; not 2, 4); slow beyond 5 | jacobi | walk |
+| `three-point` | `y^(2g+1) = x(1−x)^b` | where `m = 2g+1` admits `b` (prime `m ≥ 7`; not 2, 4); slow beyond 5. Genus 3 is the Klein quartic `y⁷ = x(1−x)²`, whose Jacobian is isogenous to `E³`: `N` divides `#E ≈ p`, so `p` is searched from `2^(lo+5)` and index calculus is refused at all but the smallest sizes; rho runs | jacobi | walk |
 
 `superelliptic --genus g` takes the smallest `m ≥ 3` with a coprime
 `(m − 1)(n − 1) = 2g`; for some genera that is large (`g = 8`: `y¹⁷ = x² + a`,
@@ -77,7 +85,7 @@ Plane quartics without a one-point model (no rational hyperflex) run through
 
 | source | curve | order (`report.group.order_source`) |
 |:--|:--|:--|
-| `jacobi` (default for `g ≤ 8`) | `y^m = x^n + a`, `p ≡ 1 mod mn` (Jacobi-sum family) | exact `#Jac` from Jacobi sums |
+| `jacobi` (default for `g ≤ 8` when no field is given) | `y^m = x^n + a`, `p ≡ 1 mod mn` (Jacobi-sum family); chooses its own prime, so `--p`/`--field` with `--source jacobi` is a usage error, and without `--source` they select `random` | exact `#Jac` from Jacobi sums |
 | `random` (default for `g ≥ 9`, trigonal) | random curve over a small `p` (`p^g ≥ 2^(lo+4)`) | exact `#Jac = L(1)` from point counts over `F_{p^d}`, `d ≤ g` ([`zeta.rs`](../../src/highgenus/zeta.rs)) when the count is estimated under `3·10^8` field multiplications; else exact `#Jac` by baby-step giant-step in the Hasse–Weil interval narrowed by the counts over `F_{p^d}`, `d < g`, that fit the cap, when the search is predicted under `2^21` group operations (below); otherwise the gcd of three maximal minors of the relation lattice, **checked to kill every factor-base place**: a certified multiple of the exponent of `⟨FB⟩`, not `#Jac` ([audit](ORDER_CERTIFICATION_AUDIT.md)); `D₁` is then drawn inside `⟨FB⟩` |
 | `custom` (`--p --f`) | the given monic squarefree `f` (constant term first) | `--order` (checked by `h·R = 0`), else as for `random` |
 | `subfield` (`--field p^n`, `n ≥ 2`, `p < 2^16`) | a random curve over `F_p` (hyperelliptic, Picard, `y⁴ = f₃`, `c34` or `plane-quartic`; the last needs `4 ∤ n`), taken over `F_{p^n}` | exact: the L-polynomial over `F_p` by point counting, lifted to `F_{p^n}` (`α_i ↦ α_i^n`, [`zeta.rs`](../../src/highgenus/zeta.rs) `lift_l_poly`) |
@@ -161,10 +169,25 @@ to random curves over `F_3`, `F_5`, `F_7`. Random curves are redrawn
 prime factor has at least `lo` bits (`--n-bits lo,hi`); the last of six draws
 accepts any subgroup of at least 8 bits.
 
-A supplied target (`--d1 u:v --d2 u:v`, Mumford coefficients constant first,
-hyperelliptic only) needs a known order; the order of `D₁` is computed from
-it and must be prime. `planted_k` is then `null` and only the scalar
-multiplication verifies the answer.
+A supplied target (`--d1 u:v --d2 u:v`, coefficients constant first) needs a
+known order; the order of `D₁` is computed from it (a composite order goes
+through Pohlig–Hellman, below). `planted_k` is then `null` and only the
+scalar multiplication verifies the answer. Each pair is the class
+`[D − deg u·∞]` of the effective divisor `D = {u(x) = 0, y = v(x)}`:
+
+- hyperelliptic: the Mumford pair (`u | v² + hv − f`, `deg u ≤ g`);
+- superelliptic, Picard, `quartic-y4`, trigonal and three-point (the ideal
+  engine): the ideal `(u, y − v)`, with `u` monic, prime to `F` and
+  `u | v^m − F`; any degree, reduced to the canonical representative;
+- `c34`: the ideal `(u, y − v)` with `u | F(x, v)` and `F_y(x, v)` prime to
+  `u`.
+
+`instance` (and `run`) print each target's pair under `mumford` (and the
+text output of `instance` prints `--d1 u:v` and `--d2 u:v` lines) when its
+canonical ideal has the form `(u, y − v)` (no ramified place, at most one
+place above each factor of the norm), else `null`; the ideal HNF is
+printed in either case. Plane-quartic targets are not supplied: that
+engine normalizes classes at a rational point it chooses.
 
 ## Field and subgroup sizes up to 2^256
 
@@ -364,6 +387,9 @@ The section gives:
   `c_j.add_mul`. These put relation search, descent and rho on one scale,
   in the unit of a Jacobian addition (what ecbench §7a calls one GAE on a
   Jacobian).
+
+A rho-only report (`ca-ic hec rho`) has the same section with the
+index-calculus phases `null`.
 
 The linear algebra works in `Z/N` and stays in
 `linear_algebra.stats.mulmods`; inversions are not converted to products.

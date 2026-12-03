@@ -216,14 +216,33 @@ fn plant<G: JacobianGroup>(
     cofactor: &BigUint,
     rng: &mut StdRng,
 ) -> Result<(G::Elem, G::Elem, BigUint), HgError> {
+    // Strip N from the cofactor: when N² | #Jac (a split Jacobian, such as
+    // the Klein quartic's ~ E³), `cofactor·R` would kill the whole N-part.
+    // `cof·R` then has order N^j, j ≤ v + 1, and is stepped down to order N.
+    // With N ∤ cofactor (v = 0) this is one product and one check, as before.
+    let mut cof = cofactor.clone();
+    let mut v = 0u32;
+    while !n.is_one() && (&cof % n).is_zero() {
+        cof /= n;
+        v += 1;
+    }
     for _ in 0..64 {
         let r = random(rng);
-        let d1 = group.scalar_mul(cofactor, &r);
+        let mut d1 = group.scalar_mul(&cof, &r);
         if group.is_identity(&d1) {
             continue;
         }
-        if !group.is_identity(&group.scalar_mul(n, &d1)) {
-            return Err(HgError::BadCurve("N·D₁ ≠ 0: the group order is wrong"));
+        let mut steps = 0u32;
+        loop {
+            let nd = group.scalar_mul(n, &d1);
+            if group.is_identity(&nd) {
+                break;
+            }
+            steps += 1;
+            if steps > v {
+                return Err(HgError::BadCurve("N·D₁ ≠ 0: the group order is wrong"));
+            }
+            d1 = nd;
         }
         let mut k = random_below(rng, n);
         if k.is_zero() {
@@ -335,6 +354,13 @@ pub fn superelliptic_power_instance(
     ))
 }
 
+/// Attempts of [`three_point_instance`]: 64 consecutive primes, then 64
+/// from `2^(lo+5)` with `p` growing by 5% each time (below
+/// [`THREE_POINT_MAX_P`]).
+const THREE_POINT_ATTEMPTS: usize = 128;
+/// Largest prime the three-point search tries (Jacobi sums cost `O(p)`).
+const THREE_POINT_MAX_P: u64 = 1 << 32;
+
 /// Non-hyperelliptic planted instance of genus `g` from the three-point
 /// family `y^{2g+1} = x (1−x)^b` with `b` chosen coprime as required;
 /// rank-`(2g+1)` ideal arithmetic.
@@ -360,7 +386,12 @@ pub fn three_point_instance(
         .ok_or(HgError::Unsupported("no admissible exponent b for this m"))?;
     let mut rng = StdRng::seed_from_u64(seed);
     let mut p = prime_one_mod(m as u64, min_p)?;
-    for _attempt in 0..64 {
+    // 64 consecutive primes, then from p ≥ 2^(lo+5) upward by 5% per
+    // attempt: a Jacobian that splits (m = 7, b = 2 is the Klein quartic,
+    // isogenous to E³) has no prime factor above #E ≈ p, and #E carries a
+    // torsion cofactor (about 28 at m = 7), so a p sized by p^g is too small
+    // for N ≥ 2^lo.
+    for attempt in 0..THREE_POINT_ATTEMPTS {
         let field = Fp::new(p)?;
         let curve = JacobiSumCurve::ThreePoint { m, a: 1, b };
         curve.validate(p)?;
@@ -382,7 +413,15 @@ pub fn three_point_instance(
                 description: format!("y^{m} = x (1-x)^{b} over F_{p}"),
             });
         }
-        p = prime_one_mod(m as u64, p + 1)?;
+        let next = match attempt {
+            0..63 => p + 1,
+            63 => (p + 1).max(1u64 << (n_bits.0 + 5).min(40)),
+            _ => p + p / 20 + 1,
+        };
+        if next >= THREE_POINT_MAX_P {
+            break;
+        }
+        p = prime_one_mod(m as u64, next)?;
     }
     Err(HgError::Exhausted(
         "no three-point instance with a subgroup in range",

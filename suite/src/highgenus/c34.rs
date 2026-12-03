@@ -438,6 +438,62 @@ impl C34Curve {
         self.reduce_once(&self.reduce_once(ideal))
     }
 
+    /// The ideal `(u, y − v)` of the effective divisor `{u(x) = 0, y = v(x)}`
+    /// (Mumford-style), checked: `u` monic of positive degree,
+    /// `F(x, v) ≡ 0 (mod u)`, and `F_y(x, v)` prime to `u` (every root a
+    /// simple root of `F(x̄, Y)`, so `x − x̄` is a uniformizer and
+    /// `(u, y − v)` has norm `u`). Its class is `[D − deg u·∞]`.
+    pub fn ideal_of_typical(&self, u: &Poly, v: &Poly) -> Result<Ideal, HgError> {
+        let k = &self.field;
+        if u.degree().unwrap_or(0) == 0 || !u.is_monic() {
+            return Err(HgError::BadDivisor("u must be monic of positive degree"));
+        }
+        let v = v.rem(u, k);
+        if !self.f_at(&v).rem(u, k).is_zero() {
+            return Err(HgError::BadDivisor("u does not divide F(x, v)"));
+        }
+        let v2 = Poly::mulmod(&v, &v, u, k);
+        let fy = v2
+            .mul_scalar(k.reduce_u64(3), k)
+            .add(&self.a[0].mul(&v, k).mul_scalar(k.reduce_u64(2), k), k)
+            .add(&self.a[1], k)
+            .rem(u, k);
+        if !fy.gcd(u, k).is_one() {
+            return Err(HgError::BadDivisor(
+                "F_y(x, v) must be prime to u (simple roots only)",
+            ));
+        }
+        let y_minus_v: Elt = vec![v.neg(k), Poly::one(), Poly::zero()];
+        let ideal = self.ideal_from_generators_mod(&[self.elt_poly(u), y_minus_v], Some(u));
+        if ideal.degree() != u.deg() as usize {
+            return Err(HgError::BadDivisor("(u, y - v) does not have norm u"));
+        }
+        Ok(ideal)
+    }
+
+    /// `(u, v)` with `I = (u, y − v)` when `I` has that form, else `None`.
+    /// Checked by rebuilding the ideal.
+    pub fn typical_of(&self, ideal: &Ideal) -> Option<(Poly, Poly)> {
+        let k = &self.field;
+        if ideal.rows.len() != 3 || ideal.is_unit() {
+            return None;
+        }
+        // Upper triangular with the norm `u` in the last column: rows
+        // `1 + a y²`, `y + b y²`, `u y²`. When `I = (u, y − v)`, `y²` generates
+        // `O/I = F_q[x]/(u)`: `y² = −1/a` and `y = −b y² = b/a`.
+        let rows = &ideal.rows;
+        let u = rows[2][2].clone();
+        if !rows[0][0].is_one() || !rows[0][1].is_zero() || !rows[1][1].is_one() {
+            return None;
+        }
+        if u.degree().unwrap_or(0) == 0 {
+            return None;
+        }
+        let v = Poly::mulmod(&rows[1][2], &rows[0][2].inv_mod(&u, k)?, &u, k);
+        let rebuilt = self.ideal_of_typical(&u, &v).ok()?;
+        (rebuilt == *ideal).then_some((u, v))
+    }
+
     // ── Places ─────────────────────────────────────────────────────────
 
     fn reduced_cubic(&self, fq: &Fq) -> ExtPoly {

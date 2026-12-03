@@ -12,8 +12,8 @@ use std::time::Instant;
 
 use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
-    inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, OrderMethod, RelationSource,
-    RunParams, Source, GENUS_RANGE,
+    default_source, inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, OrderMethod,
+    RelationSource, RunParams, Source, GENUS_RANGE,
 };
 
 #[derive(Args, Clone, Debug)]
@@ -88,7 +88,7 @@ struct CurveArgs {
     /// A multiple of the group order of a custom or random curve (decimal).
     #[arg(long)]
     order: Option<String>,
-    /// A target base D1 as Mumford coefficients u:v, each constant term first (hyperelliptic custom curves; needs a known order).
+    /// A target base D1 = [D - deg u·∞] for the effective divisor D = {u(x) = 0, y = v(x)}, given as u:v, each constant term first (custom curves of every model except plane-quartic; the ideal (u, y - v) on superelliptic and c34 curves, u prime to F; needs a known order).
     #[arg(long)]
     d1: Option<String>,
     /// The target D2 = k·D1, same format; the logarithm is then unknown to the run.
@@ -431,19 +431,38 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
             spec.genus = Some(g);
             spec.n_bits = bits;
             spec.seed = args.seed;
-            spec.p = args.p.as_deref().map(big_integer).transpose()?;
             spec.p_bits = args.p_bits;
-            if let Some(text) = &args.field {
-                let (p, k) = field_spec(text)?;
-                spec.p = Some(p);
-                spec.ext_degree = k;
-            }
             spec.source = args.source.as_deref().map(Source::parse).transpose()?;
+            // As for `run`: without --source, a given --p or --field turns a
+            // Jacobi-sum default into a random curve over that field; cells
+            // that stay Jacobi-sum (three-point) choose their own prime.
+            let field_given = args.p.is_some() || args.field.is_some();
+            let source = spec.source.unwrap_or_else(|| {
+                let s = default_source(model, g, false);
+                if s == Source::Jacobi && field_given && model.sources().contains(&Source::Random) {
+                    Source::Random
+                } else {
+                    s
+                }
+            });
+            if source != Source::Jacobi {
+                spec.p = args.p.as_deref().map(big_integer).transpose()?;
+                if let Some(text) = &args.field {
+                    let (p, k) = field_spec(text)?;
+                    spec.p = Some(p);
+                    spec.ext_degree = k;
+                }
+            }
             let t = Instant::now();
             let params = params_of(&args.ic, args.seed)?;
             let outcome = run_spec(&spec, &params);
             if let Err(e) = &outcome {
-                if e.starts_with("usage:") {
+                // Not run: a shape the model does not take, or a cell refused
+                // for its predicted cost (the reason is kept in the row).
+                if e.starts_with("usage:")
+                    || e.starts_with("unsupported:")
+                    || e.starts_with("refused:")
+                {
                     skipped += 1;
                     eprintln!("  {:<14} g={g:<3} skipped: {e}", model.name());
                     rows.push(json!({"model": model.name(), "genus": g, "status": "skipped", "reason": e}));
@@ -461,7 +480,8 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
                     }
                     let r = json!({
                         "model": model.name(), "genus": g, "status": v["status"],
-                        "p": v["shape"]["p"], "source": v["shape"]["source"],
+                        "p": v["shape"]["p"], "field": v["shape"]["field"],
+                        "source": v["shape"]["source"],
                         "curve_draws": v["curve_draws"], "seed": v["seed"],
                         "order_source": v["group"]["order_source"],
                         "n_bits": v["group"]["n_bits"],
@@ -474,7 +494,11 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
                         "ic_group_ops": v["index_calculus"]["group_ops"],
                         "ic_verified": v["index_calculus"]["verified"],
                         "rho_walk_group_ops": v["rho"]["walk_group_ops"],
+                        "rho_group_ops": v["rho"]["group_ops"],
                         "rho_verified": v["rho"]["verified"],
+                        "c_j_add_mul": v["field_ops"]["c_j"]["add_mul"],
+                        "ic_in_additions": v["field_ops"]["index_calculus_in_additions"],
+                        "rho_in_additions": v["field_ops"]["rho_in_additions"],
                         "seconds": t.elapsed().as_secs_f64(),
                     });
                     eprintln!(
@@ -489,6 +513,16 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
                         r["ic_verified"],
                         t.elapsed().as_secs_f64()
                     );
+                    if let (Some(ic), Some(rho), Some(cj)) = (
+                        r["ic_in_additions"].as_f64(),
+                        r["rho_in_additions"].as_f64(),
+                        r["c_j_add_mul"].as_f64(),
+                    ) {
+                        eprintln!(
+                            "  {:<14}       in additions (c_J = {cj:.0} products): IC {ic:.0}, rho {rho:.0}",
+                            ""
+                        );
+                    }
                     r
                 }
                 Err(e) => {
@@ -536,15 +570,37 @@ pub fn run(args: HecArgs) -> Result<Value, String> {
     }
 }
 
+/// A target as `u:v` (coefficients constant first), from its `mumford`
+/// JSON; `None` when the class has no such form.
+fn target_pair(elem: &Value) -> Option<String> {
+    let coeffs = |a: &Value| -> Option<String> {
+        let items: Option<Vec<String>> = a
+            .as_array()?
+            .iter()
+            .map(|x| match x {
+                Value::String(s) => Some(s.clone()),
+                Value::Number(n) => Some(n.to_string()),
+                _ => None,
+            })
+            .collect();
+        Some(items?.join(","))
+    };
+    let m = elem.get("mumford")?;
+    Some(format!("{}:{}", coeffs(&m["u"])?, coeffs(&m["v"])?))
+}
+
 /// Human-readable summary of an `ic hec` report.
 pub fn display(report: &Value) {
     let shape = &report["shape"];
     let head = || {
         println!(
-            "{} genus {} over F_{} ({}): {}",
+            "{} genus {} over {} ({}): {}",
             shape["model"].as_str().unwrap_or("?"),
             shape["genus"],
-            shape["p"],
+            shape["field"]
+                .as_str()
+                .map(str::to_string)
+                .unwrap_or_else(|| format!("F_{}", shape["p"])),
             shape["source"].as_str().unwrap_or("?"),
             shape["curve"].as_str().unwrap_or("?")
         );
@@ -615,6 +671,12 @@ pub fn display(report: &Value) {
                     report["order_source"].as_str().unwrap_or("?")
                 ),
                 None => println!("{}", report["note"].as_str().unwrap_or("no instance")),
+            }
+            // The targets in the form --d1/--d2 take, when they have one.
+            for name in ["d1", "d2"] {
+                if let Some(pair) = target_pair(&report["instance"][name]) {
+                    println!("--{name} {pair}");
+                }
             }
         }
         Some("hec-run") | Some("hec-rho") => {

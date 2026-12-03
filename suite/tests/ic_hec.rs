@@ -171,6 +171,132 @@ fn a_small_sweep_and_usage_errors() {
 }
 
 #[test]
+fn a_given_field_is_used_or_refused_never_ignored() {
+    // Without --source, genus 2 defaults to the Jacobi-sum family; a field
+    // given on the command line switches the default to a random curve over
+    // that field instead of being dropped.
+    for (field, name) in [("2^7", "F_2^7"), ("3^5", "F_3^5"), ("1009", "F_1009")] {
+        let (code, v) = hec(&["run", "--field", field, "--genus", "2", "--n-bits", "10,14"]);
+        assert_eq!(code, Some(0), "{v:#}");
+        assert_eq!(v["shape"]["field"], name, "{v:#}");
+        assert_eq!(v["shape"]["source"], "random", "{v:#}");
+        solved(&v);
+    }
+    // An explicit Jacobi source with a field is a usage error.
+    let (code, v) = hec(&[
+        "run", "--field", "1009", "--genus", "2", "--source", "jacobi",
+    ]);
+    assert_eq!(code, Some(2), "{v:#}");
+    assert!(
+        v["message"]
+            .as_str()
+            .unwrap_or("")
+            .contains("chooses its own prime"),
+        "{v:#}"
+    );
+    // In a sweep, --p does the same: Picard turns random over F_103, and
+    // the three-point model (Jacobi only) keeps its own prime. Picard 5 is
+    // not a shape (usage) and three-point 3, the Klein quartic, is refused
+    // for its field size: both are skipped, not failed.
+    let (code, v) = hec(&[
+        "sweep",
+        "--models",
+        "picard,three-point",
+        "--genera",
+        "3,5",
+        "--n-bits",
+        "10,14",
+        "--p",
+        "103",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["all_verified"], true, "{v:#}");
+    assert_eq!(v["cells_run"], 2, "{v:#}");
+    assert_eq!(v["cells_skipped"], 2, "{v:#}");
+    let rows = v["rows"].as_array().unwrap();
+    let cell = |m: &str, g: u64| {
+        rows.iter()
+            .find(|r| r["model"] == m && r["genus"] == g)
+            .unwrap()
+    };
+    assert_eq!(cell("picard", 3)["field"], "F_103", "{v:#}");
+    assert_eq!(cell("picard", 3)["source"], "random", "{v:#}");
+    assert_eq!(cell("three-point", 5)["source"], "jacobi", "{v:#}");
+    assert_ne!(cell("three-point", 5)["field"], "F_103", "{v:#}");
+    assert!(cell("three-point", 3)["reason"]
+        .as_str()
+        .unwrap()
+        .starts_with("refused:"));
+}
+
+#[test]
+fn supplied_targets_on_superelliptic_and_c34_curves() {
+    // `instance` prints each target's (u, v) when its ideal is (u, y - v);
+    // feeding them back recovers the planted logarithm without it.
+    let pair = |d: &Value| {
+        let c = |a: &Value| {
+            a.as_array()
+                .unwrap()
+                .iter()
+                .map(|x| x.to_string())
+                .collect::<Vec<_>>()
+                .join(",")
+        };
+        assert!(d["mumford"].is_object(), "not a (u, y - v) ideal: {d:#}");
+        format!("{}:{}", c(&d["mumford"]["u"]), c(&d["mumford"]["v"]))
+    };
+    for curve in [
+        &["--model", "picard", "--p", "103", "--f", "5,2,0,0,1"][..],
+        &[
+            "--model", "trigonal", "--genus", "4", "--p", "61", "--seed", "3",
+        ][..],
+        &[
+            "--model",
+            "c34",
+            "--p",
+            "31",
+            "--c34",
+            "1,2:3,0,1:5,1,0,2,1",
+        ][..],
+    ] {
+        let mut args = vec!["instance", "--n-bits", "8,20"];
+        args.extend_from_slice(curve);
+        let (code, inst) = hec(&args);
+        assert_eq!(code, Some(0), "{inst:#}");
+        let d1 = pair(&inst["instance"]["d1"]);
+        let d2 = pair(&inst["instance"]["d2"]);
+        let mut args = vec!["run", "--n-bits", "8,20", "--d1", &d1, "--d2", &d2];
+        args.extend_from_slice(curve);
+        let (code, v) = hec(&args);
+        assert_eq!(code, Some(0), "{curve:?}: {v:#}");
+        assert_eq!(v["index_calculus"]["verified"], true, "{v:#}");
+        assert!(v["instance"]["planted_k"].is_null());
+        assert_eq!(
+            v["index_calculus"]["recovered"], inst["instance"]["planted_k"],
+            "{curve:?}"
+        );
+        // A pair off the curve is a usage error.
+        let mut args = vec!["run", "--d1", "0,1:5", "--d2", &d2];
+        args.extend_from_slice(curve);
+        let (code, v) = hec(&args);
+        assert_eq!(code, Some(2), "{v:#}");
+    }
+    // Plane-quartic classes are normalized at an engine-chosen point.
+    let (code, v) = hec(&[
+        "run",
+        "--model",
+        "plane-quartic",
+        "--field",
+        "31",
+        "--d1",
+        "0,1:5",
+        "--d2",
+        "0,1:5",
+    ]);
+    assert_eq!(code, Some(2), "{v:#}");
+}
+
+#[test]
 fn reduced_factor_base_with_double_large_primes() {
     let (code, v) = hec(&[
         "run",
@@ -923,6 +1049,7 @@ fn field_operations_are_counted_per_phase() {
         let f = &one["field_ops"];
         assert_eq!(f, &four["field_ops"], "{args:?}");
         assert_eq!(one["rho"]["field_ops"], four["rho"]["field_ops"]);
+        assert_eq!(f["rho"], one["rho"]["field_ops"]);
         let cj = f["c_j"]["add_mul"].as_f64().unwrap();
         assert!(cj > 10.0, "{f:#}");
         assert!(f["c_j"]["double_mul"].as_f64().unwrap() > 0.0);
