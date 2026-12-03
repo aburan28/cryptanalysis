@@ -289,18 +289,7 @@ fn plane_quartic_targets_at_a_base_point() {
     // class [D - deg u·P0] on the input model. A run with another seed (so
     // another working model and default P0) recovers the planted logarithm
     // once it is given the same base point.
-    let pair = |d: &Value| {
-        let c = |a: &Value| {
-            a.as_array()
-                .unwrap()
-                .iter()
-                .map(|x| x.to_string())
-                .collect::<Vec<_>>()
-                .join(",")
-        };
-        assert!(d["mumford"].is_object(), "no (u, v): {d:#}");
-        format!("{}:{}", c(&d["mumford"]["u"]), c(&d["mumford"]["v"]))
-    };
+    let pair = target_arg;
     let curve = [
         "--model",
         "plane-quartic",
@@ -404,6 +393,140 @@ fn plane_quartic_targets_at_a_base_point() {
     }
     let (code, v) = hec(&["run", "--genus", "2", "--base-point", "1:2"]);
     assert_eq!(code, Some(2), "{v:#}");
+}
+
+/// `(u, v)` of a target as `--d1`/`--d2` take it.
+fn target_arg(d: &Value) -> String {
+    let c = |a: &Value| {
+        a.as_array()
+            .unwrap()
+            .iter()
+            .map(|x| x.to_string())
+            .collect::<Vec<_>>()
+            .join(",")
+    };
+    assert!(d["mumford"].is_object(), "no (u, v): {d:#}");
+    format!("{}:{}", c(&d["mumford"]["u"]), c(&d["mumford"]["v"]))
+}
+
+#[test]
+fn supplied_targets_with_a_relation_lattice_order() {
+    // With --order-from lattice no group order is known before relations
+    // are collected. Supplied targets are held, checked against the
+    // lattice's multiple h of the exponent of <FB> (h·D1 = 0, N = ord D1,
+    // N·D2 = 0), then solved; Pohlig-Hellman when N is composite.
+    let g2 = [
+        "--p",
+        "211",
+        "--f",
+        "1,1,2,3,0,1",
+        "--order-from",
+        "lattice",
+    ];
+    let mut args = vec!["run"];
+    args.extend_from_slice(&g2);
+    let (code, planted) = hec(&args);
+    assert_eq!(code, Some(0), "{planted:#}");
+    solved(&planted);
+    let d1 = target_arg(&planted["instance"]["d1"]);
+    let d2 = target_arg(&planted["instance"]["d2"]);
+    // `instance` checks the pairs on the curve and prints them, with no N.
+    let mut args = vec!["instance", "--d1", &d1, "--d2", &d2];
+    args.extend_from_slice(&g2);
+    let (code, inst) = hec(&args);
+    assert_eq!(code, Some(0), "{inst:#}");
+    assert_eq!(inst["status"], "stopped", "{inst:#}");
+    assert!(inst["instance"]["n"].is_null(), "{inst:#}");
+    assert_eq!(target_arg(&inst["instance"]["d1"]), d1);
+    // Index calculus, and rho alone, each after the lattice.
+    for (cmd, method) in [("run", "index_calculus"), ("rho", "rho")] {
+        let mut args = vec![cmd, "--d1", &d1, "--d2", &d2, "--seed", "3"];
+        args.extend_from_slice(&g2);
+        let (code, v) = hec(&args);
+        assert_eq!(code, Some(0), "{cmd}: {v:#}");
+        assert_eq!(v["status"], "complete", "{cmd}: {v:#}");
+        assert_eq!(v[method]["verified"], true, "{cmd}: {v:#}");
+        assert!(v["instance"]["planted_k"].is_null());
+        assert_eq!(v["group"]["n"], planted["group"]["n"], "{cmd}: {v:#}");
+        assert!(
+            v["group"]["order_source"]
+                .as_str()
+                .is_some_and(|s| s.starts_with("relation lattice")),
+            "{v:#}"
+        );
+        assert_eq!(
+            v[method]["recovered"], planted["instance"]["planted_k"],
+            "{cmd}"
+        );
+    }
+    // D1 of composite order (the full order, planted against the counted
+    // #Jac), then solved with only the lattice's h: Pohlig-Hellman.
+    let (code, full) = hec(&[
+        "instance",
+        "--p",
+        "211",
+        "--f",
+        "1,1,2,3,0,1",
+        "--subgroup",
+        "full",
+    ]);
+    assert_eq!(code, Some(0), "{full:#}");
+    let f1 = target_arg(&full["instance"]["d1"]);
+    let f2 = target_arg(&full["instance"]["d2"]);
+    let mut args = vec!["run", "--d1", &f1, "--d2", &f2];
+    args.extend_from_slice(&g2);
+    let (code, v) = hec(&args);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["status"], "complete", "{v:#}");
+    assert!(v["pohlig_hellman"]["subproblems"].is_array(), "{v:#}");
+    assert!(v["group"]["order_phase"].is_object(), "{v:#}");
+    assert_eq!(v["group"]["n"], full["instance"]["n"], "{v:#}");
+    assert_eq!(
+        v["index_calculus"]["recovered"],
+        full["instance"]["planted_k"]
+    );
+    // A plane quartic: the targets and base point of a lattice run, read
+    // back by a run at another seed (another working model).
+    let pq = [
+        "--model",
+        "plane-quartic",
+        "--field",
+        "103",
+        "--quartic",
+        "9,78,59,29,73,97,20,49,7,64,96,15,8,43,27",
+        "--order-from",
+        "lattice",
+    ];
+    let mut args = vec!["run"];
+    args.extend_from_slice(&pq);
+    let (code, planted) = hec(&args);
+    assert_eq!(code, Some(0), "{planted:#}");
+    solved(&planted);
+    let bp = planted["shape"]["base_point"]["arg"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let d1 = target_arg(&planted["instance"]["d1"]);
+    let d2 = target_arg(&planted["instance"]["d2"]);
+    let mut args = vec![
+        "run",
+        "--seed",
+        "9",
+        "--d1",
+        &d1,
+        "--d2",
+        &d2,
+        "--base-point",
+        &bp,
+    ];
+    args.extend_from_slice(&pq);
+    let (code, v) = hec(&args);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["index_calculus"]["verified"], true, "{v:#}");
+    assert_eq!(
+        v["index_calculus"]["recovered"],
+        planted["instance"]["planted_k"]
+    );
 }
 
 #[test]

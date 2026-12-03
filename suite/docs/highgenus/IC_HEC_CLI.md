@@ -35,6 +35,7 @@ ca-ic hec run --genus 32                          # random curve over F_3, latti
 ca-ic hec run --genus 3 --n-bits 30,48 --bound 1 --fb-limit 400 --large-primes 2
 ca-ic hec run --p 1009 --f 1,1,2,3,0,1            # custom curve, order counted
 ca-ic hec run --p 1009 --f 1,1,2,3,0,1 --d1 490,581,1:904,736 --d2 705,949,1:905,943
+ca-ic hec run --p 211 --f 1,1,2,3,0,1 --order-from lattice --d1 35,201,1:19,156 --d2 134,35,1:11,12
 ca-ic hec rho --genus 4                           # rho alone on the same instance
 ca-ic hec run --genus 6 --n-bits 64,160           # index calculus modulo a 65-bit N
 ca-ic hec rho --source supersingular --genus 5 --p-bits 256 --n-bits 20,22
@@ -170,10 +171,20 @@ to random curves over `F_3`, `F_5`, `F_7`. Random curves are redrawn
 prime factor has at least `lo` bits (`--n-bits lo,hi`); the last of six draws
 accepts any subgroup of at least 8 bits.
 
-A supplied target (`--d1 u:v --d2 u:v`, coefficients constant first) needs a
-known order; the order of `D₁` is computed from it (a composite order goes
-through Pohlig–Hellman, below). `planted_k` is then `null` and only the
-scalar multiplication verifies the answer. Each pair is the class
+A supplied target (`--d1 u:v --d2 u:v`, coefficients constant first) is
+checked against a multiple `h` of the order of `D₁`: `h·D₁ = 0`, `N` the
+exact order of `D₁`, and `N·D₂ = 0` (a composite `N` goes through
+Pohlig–Hellman, below). `planted_k` is then `null` and only the scalar
+multiplication verifies the answer. `h` is the group order when one is known
+before the run (given, counted, BSGS or a closed form). When the order can
+only come from the relation lattice (`--order-from lattice`, or counting and
+BSGS above their caps), the targets are held: `instance` checks that they are
+on the curve and prints them with `n: null` and status `stopped`, and `run`
+checks them against the lattice's multiple of the exponent of `⟨FB⟩` once it
+has it. A `D₁` that `h` does not kill lies outside `⟨FB⟩` and is refused
+(give `--order` or a larger `--bound`). On such a curve only `run` plants an
+instance, so its text output prints a `Targets:` line with the `--d1`/`--d2`
+(and `--base-point`) a later run can take. Each pair is the class
 `[D − deg u·∞]` of the effective divisor `D = {u(x) = 0, y = v(x)}`:
 
 - hyperelliptic: the Mumford pair (`u | v² + hv − f`, `deg u ≤ g`);

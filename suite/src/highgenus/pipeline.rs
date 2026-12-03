@@ -378,6 +378,10 @@ pub struct Prepared<C: JacobianGroup> {
     /// its order `m` on `Jac(F_{p^m})` and its eigenvalue `λ` on the
     /// planted subgroup (rho then walks on Frobenius classes).
     pub frobenius: Option<FrobeniusInfo>,
+    /// Targets supplied before the group order is known (it comes from the
+    /// relation lattice): held until the run has `h`, then checked against
+    /// it and planted.
+    pub pending: Option<(C::Elem, C::Elem)>,
 }
 
 /// The Frobenius of a subfield curve on the planted subgroup.
@@ -787,6 +791,7 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                     seed,
                     n_bits: spec.n_bits,
                     frobenius: None,
+                    pending: None,
                 })
             };
             match spec.model {
@@ -812,6 +817,7 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                         seed,
                         n_bits: spec.n_bits,
                         frobenius: None,
+                        pending: None,
                     }))
                 }
                 Model::ThreePoint => Ok(wrap_super(
@@ -1071,6 +1077,7 @@ fn prepare_supersingular(
                 seed: spec.seed,
                 n_bits: spec.n_bits,
                 frobenius: None,
+                pending: None,
             }))
         }
         _ => {
@@ -1103,6 +1110,7 @@ fn prepare_supersingular(
                 seed: spec.seed,
                 n_bits: spec.n_bits,
                 frobenius: None,
+                pending: None,
             }))
         }
     }
@@ -1315,6 +1323,7 @@ fn prepare_jacobi_large(
                     seed: spec.seed,
                     n_bits: spec.n_bits,
                     frobenius: None,
+                    pending: None,
                 }));
             }};
         }
@@ -1525,6 +1534,7 @@ fn prepare_subfield(
                 seed: spec.seed,
                 n_bits: spec.n_bits,
                 frobenius: frob,
+                pending: None,
             })));
         }
         if let Some(c0) = &c34_base {
@@ -1547,6 +1557,7 @@ fn prepare_subfield(
                 seed: spec.seed,
                 n_bits: spec.n_bits,
                 frobenius: frob,
+                pending: None,
             }));
         }
         return if hyp {
@@ -1573,6 +1584,7 @@ fn prepare_subfield(
                 seed: spec.seed,
                 n_bits: spec.n_bits,
                 frobenius: frob,
+                pending: None,
             }))
         } else {
             let curve = SuperellipticCurve::from_squarefree(big, m_eff, embed(&rhs))
@@ -1598,6 +1610,7 @@ fn prepare_subfield(
                 seed: spec.seed,
                 n_bits: spec.n_bits,
                 frobenius: frob,
+                pending: None,
             }))
         };
     }
@@ -1687,6 +1700,7 @@ fn finish_custom<C: IndexCalculusCurveExt>(
         seed: spec.seed,
         n_bits: spec.n_bits,
         frobenius: None,
+        pending: None,
     };
     if let Some(h) = &spec.order {
         prep.order = Some(h.clone());
@@ -1719,34 +1733,20 @@ fn finish_custom<C: IndexCalculusCurveExt>(
         }
     }
     if let (Some(d1), Some(d2)) = (&spec.d1, &spec.d2) {
-        let h = prep.order.clone().ok_or(
-            "usage: a supplied target needs the group order: give --order, or a curve small \
-             enough to count",
-        )?;
         let curve = &prep.curve;
         let e1 = curve.parse_elem(&d1.0, &d1.1)?;
         let e2 = curve.parse_elem(&d2.0, &d2.1)?;
-        if !curve.is_identity(&curve.scalar_mul(&h, &e1)) {
-            return Err("the group order does not annihilate D1".into());
-        }
-        let n = element_order(curve, &e1, &h);
-        if n.is_one() {
+        if curve.is_identity(&e1) {
             return Err("D1 is the identity".into());
         }
-        if !solver_prime(&n) && factor_order(&n).is_none() {
-            return Err(format!(
-                "D1 has order {n}, which could not be factored for Pohlig-Hellman"
-            ));
+        match prep.order.clone() {
+            Some(h) => {
+                prep.planted = Some(supplied_instance(curve, e1, e2, &h, "the group order")?);
+            }
+            // No order before relations: the run checks the targets against
+            // the relation lattice's multiple `h` once it has it.
+            None => prep.pending = Some((e1, e2)),
         }
-        if !curve.is_identity(&curve.scalar_mul(&n, &e2)) {
-            return Err("D2 is not killed by the order of D1".into());
-        }
-        prep.planted = Some(Planted {
-            d1: e1,
-            d2: e2,
-            n,
-            k: None,
-        });
         return Ok(prep);
     }
     if spec.d1.is_some() || spec.d2.is_some() {
@@ -1771,6 +1771,35 @@ fn finish_custom<C: IndexCalculusCurveExt>(
         prep.planted = Some(planted);
     }
     Ok(prep)
+}
+
+/// A supplied instance `(D₁, D₂)` checked against `h`, a multiple of the
+/// order of `D₁` (`what` names where `h` came from): `N` is the exact order
+/// of `D₁`, prime for the solver or factored for Pohlig–Hellman, and
+/// `N·D₂ = 0`.
+fn supplied_instance<C: JacobianGroup>(
+    curve: &C,
+    d1: C::Elem,
+    d2: C::Elem,
+    h: &BigUint,
+    what: &str,
+) -> Result<Planted<C::Elem>, String> {
+    if !curve.is_identity(&curve.scalar_mul(h, &d1)) {
+        return Err(format!("{what} does not annihilate D1"));
+    }
+    let n = element_order(curve, &d1, h);
+    if n.is_one() {
+        return Err("D1 is the identity".into());
+    }
+    if !solver_prime(&n) && factor_order(&n).is_none() {
+        return Err(format!(
+            "D1 has order {n}, which could not be factored for Pohlig-Hellman"
+        ));
+    }
+    if !curve.is_identity(&curve.scalar_mul(&n, &d2)) {
+        return Err("D2 is not killed by the order of D1".into());
+    }
+    Ok(Planted { d1, d2, n, k: None })
 }
 
 /// Group-operation budget of [`bsgs_order`]: below it the order is exact,
@@ -3273,47 +3302,87 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
         let (h, used, lattice) = h.ok_or(
             "the relation lattice did not give a certified multiple of #<FB> within the trial budget",
         )?;
+        let pending = prep.pending.take();
+        let supplied = pending.is_some();
         let curve = &prep.curve;
-        let fbr = &fb;
-        let gg = prep.genus as usize;
-        let planted = plant_from_order(
-            curve,
-            &h,
-            |rng| {
-                // R inside the subgroup generated by the places h annihilates.
-                let mut acc = curve.identity();
-                for _ in 0..gg.max(2) + 1 {
-                    let i = used[(rng.next_u64() as usize) % used.len()];
-                    acc = curve.add(&acc, &fbr.places[i].elem);
+        let planted = match pending {
+            // Targets supplied before the order was known: checked against h.
+            Some((d1, d2)) => {
+                if !curve.is_identity(&curve.scalar_mul(&h, &d1)) {
+                    return Err(format!(
+                        "the relation-lattice multiple h = {h} (of the exponent of the subgroup \
+                         the factor-base places generate) does not annihilate D1: D1 lies \
+                         outside that subgroup; give --order, or a larger --bound"
+                    ));
                 }
-                acc
-            },
-            &mut rng,
-        )?;
-        if planted.n.bits() < params.min_subgroup_bits as u64 {
-            return Err(format!(
-                "subgroup too small: N = {} has {} bits, below {}",
-                planted.n,
-                planted.n.bits(),
-                params.min_subgroup_bits
-            ));
-        }
+                supplied_instance(curve, d1, d2, &h, "the relation-lattice multiple h")?
+            }
+            None => {
+                let fbr = &fb;
+                let gg = prep.genus as usize;
+                let planted = plant_from_order(
+                    curve,
+                    &h,
+                    |rng| {
+                        // R inside the subgroup generated by the places h annihilates.
+                        let mut acc = curve.identity();
+                        for _ in 0..gg.max(2) + 1 {
+                            let i = used[(rng.next_u64() as usize) % used.len()];
+                            acc = curve.add(&acc, &fbr.places[i].elem);
+                        }
+                        acc
+                    },
+                    &mut rng,
+                )?;
+                if planted.n.bits() < params.min_subgroup_bits as u64 {
+                    return Err(format!(
+                        "subgroup too small: N = {} has {} bits, below {}",
+                        planted.n,
+                        planted.n.bits(),
+                        params.min_subgroup_bits
+                    ));
+                }
+                planted
+            }
+        };
         prep.order = Some(h.clone());
         prep.order_source = Some(
             "relation lattice: gcd of sampled minors, checked to annihilate every factor-base place \
              (a multiple of the exponent of <FB>, not #Jac)",
         );
+        let n_prime = solver_prime(&planted.n);
         prep.planted = Some(planted);
         order_json = json!({
             "seconds": t_order.elapsed().as_secs_f64(), "relations": homogeneous.len(),
             "columns": used.len(), "minors": lattice.minors, "crt_primes": lattice.primes,
             "annihilation_checks": used.len(),
+            "group_ops": prep.curve.group_ops() - ops_rel0,
         });
-        notes.push(
+        notes.push(if supplied {
+            "group order from the relation lattice: every factor-base place was checked to be \
+             killed by h, then the supplied D1 (h·D1 = 0 checked); N is the exact order of D1"
+                .into()
+        } else {
             "group order from the relation lattice: D1 is drawn inside the subgroup the factor \
              base generates; every factor-base place was checked to be killed by h"
-                .into(),
-        );
+                .into()
+        });
+        if supplied && !n_prime {
+            // A composite order: Pohlig–Hellman, its sub-runs with N known.
+            let mut report = run_pohlig_hellman(prep, params, t_all)?;
+            report["group"]["order_phase"] = order_json;
+            if let Some(more) = report["notes"].as_array() {
+                notes.extend(more.iter().filter_map(|v| v.as_str().map(String::from)));
+            }
+            notes.push(
+                "the relations of the order phase are not reused by the Pohlig-Hellman \
+                 sub-runs; its group operations are in group.order_phase, outside \
+                 group_ops_total"
+                    .into(),
+            );
+            report["notes"] = json!(notes);
+            return Ok(report);
+        }
     }
     let planted = prep.planted.clone().expect("planted by now");
     let n_ok = solver_prime(&planted.n);
@@ -4096,9 +4165,15 @@ pub fn instance_json<C: IndexCalculusCurveExt + ElemJson>(prep: &Prepared<C>) ->
             "n": pl.n.to_string(), "n_bits": pl.n.bits(),
             "d1": prep.curve.elem_json(&pl.d1), "d2": prep.curve.elem_json(&pl.d2),
             "planted_k": pl.k.as_ref().map(|k| k.to_string()),
-        })),
-        "note": if prep.planted.is_some() { Value::Null } else {
-            json!("the group order is not known before relations are collected (it comes from the relation lattice): use `ic hec run`")
+        })).or_else(|| prep.pending.as_ref().map(|(d1, d2)| json!({
+            "n": null, "n_bits": null,
+            "d1": prep.curve.elem_json(d1), "d2": prep.curve.elem_json(d2),
+            "planted_k": null,
+        }))),
+        "note": match (&prep.planted, &prep.pending) {
+            (Some(_), _) => Value::Null,
+            (None, Some(_)) => json!("the supplied targets are on the curve; the group order is not known before relations are collected (it comes from the relation lattice): `ic hec run` checks them against it"),
+            (None, None) => json!("the group order is not known before relations are collected (it comes from the relation lattice): use `ic hec run`"),
         },
     })
 }

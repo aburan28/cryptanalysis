@@ -88,7 +88,7 @@ struct CurveArgs {
     /// A multiple of the group order of a custom or random curve (decimal).
     #[arg(long)]
     order: Option<String>,
-    /// A target base D1 = [D - deg u·∞] for the effective divisor D = {u(x) = 0, y = v(x)}, given as u:v, each constant term first (every model; the ideal (u, y - v) on superelliptic and c34 curves, u prime to F; on plane-quartic curves [D - deg u·P0] with P0 the base point, u | F(x, v(x), 1); needs a known order).
+    /// A target base D1 = [D - deg u·∞] for the effective divisor D = {u(x) = 0, y = v(x)}, given as u:v, each constant term first (every model; the ideal (u, y - v) on superelliptic and c34 curves, u prime to F; on plane-quartic curves [D - deg u·P0] with P0 the base point, u | F(x, v(x), 1)). With no order before relations (--order-from lattice), the run checks the targets against the relation lattice's multiple of the group exponent.
     #[arg(long)]
     d1: Option<String>,
     /// The target D2 = k·D1, same format; the logarithm is then unknown to the run.
@@ -669,7 +669,7 @@ pub fn display(report: &Value) {
         }
         Some("hec-instance") => {
             head();
-            match report["instance"].as_object() {
+            match report["instance"].as_object().filter(|i| !i["n"].is_null()) {
                 Some(i) => println!(
                     "N = {} ({} bits), planted k = {}; order {} ({})",
                     i["n"].as_str().unwrap_or("?"),
@@ -701,6 +701,23 @@ pub fn display(report: &Value) {
                 grp["order"].as_str().unwrap_or("?"),
                 grp["order_source"].as_str().unwrap_or("?")
             );
+            // With the order from the relation lattice, `instance` cannot
+            // plant: the run prints the targets in the form --d1/--d2 take.
+            if grp["order_phase"].is_object() {
+                let pairs: Vec<String> = ["d1", "d2"]
+                    .iter()
+                    .filter_map(|name| {
+                        target_pair(&report["instance"][name]).map(|p| format!("--{name} {p}"))
+                    })
+                    .collect();
+                if pairs.len() == 2 {
+                    let bp = shape["base_point"]["arg"]
+                        .as_str()
+                        .map(|b| format!("--base-point {b} "))
+                        .unwrap_or_default();
+                    println!("Targets: {bp}{}", pairs.join(" "));
+                }
+            }
             if let Some(subs) = report["pohlig_hellman"]["subproblems"].as_array() {
                 let fac: Vec<String> = grp["factorization"]
                     .as_array()
