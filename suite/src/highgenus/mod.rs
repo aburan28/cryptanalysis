@@ -122,6 +122,9 @@ pub trait JacobianGroup {
     fn is_negation_representative(&self, a: &Self::Elem) -> bool;
     /// Number of group operations (adds + doubles) performed so far.
     fn group_ops(&self) -> u64;
+    /// Reset the counter to `n`, to leave out work that is not the
+    /// method's (the `c_J` calibration).
+    fn set_group_ops(&self, n: u64);
 
     /// Left-to-right double-and-add; counts as `bits + weight` group ops.
     fn scalar_mul(&self, k: &num_bigint::BigUint, a: &Self::Elem) -> Self::Elem {

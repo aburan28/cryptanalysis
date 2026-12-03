@@ -4057,28 +4057,43 @@ fn rho_section<C: IndexCalculusCurveExt>(
 const CJ_SAMPLE: usize = 64;
 
 /// `c_J`: the field operations of one group addition and of one doubling
-/// on this curve, averaged over [`CJ_SAMPLE`] random classes drawn from
-/// their own seeded stream (the run's other streams are untouched). It
-/// is the unit that puts relation search, descent and rho on one scale.
+/// on this curve, averaged over [`CJ_SAMPLE`] classes: two random classes
+/// drawn from their own seeded stream (the run's other streams are
+/// untouched) and the chain `x_{i+2} = x_{i+1} + x_i`. Drawing a random
+/// class means finding places, by root finding over extension fields: at
+/// 256 bits, 65 draws took 47.0 of a 48.0 s rho command on the forms
+/// engine. It is the unit that puts relation search, descent and rho on
+/// one scale. The calibration is left out of the curve's group-operation
+/// count and of this thread's field-operation count.
 fn calibrate_cj<C: IndexCalculusCurveExt>(curve: &C, genus: u32, seed: u64) -> Value {
     let t0 = Instant::now();
-    let mut rng = StdRng::seed_from_u64(seed ^ 0xc0_57c1);
-    let xs: Vec<C::Elem> = (0..=CJ_SAMPLE)
-        .map(|_| random_class(curve, genus, &mut rng))
-        .collect();
-    let f0 = field_ops();
-    for w in xs.windows(2) {
-        std::hint::black_box(curve.add(&w[0], &w[1]));
-    }
-    let add = field_ops().since(f0);
-    let f1 = field_ops();
-    for x in &xs[..CJ_SAMPLE] {
-        std::hint::black_box(curve.double(x));
-    }
-    let dbl = field_ops().since(f1);
+    let ops0 = curve.group_ops();
+    let (add, dbl) = uncounted(|| {
+        let mut rng = StdRng::seed_from_u64(seed ^ 0xc0_57c1);
+        let mut xs: Vec<C::Elem> = Vec::with_capacity(CJ_SAMPLE + 1);
+        xs.push(random_class(curve, genus, &mut rng));
+        xs.push(random_class(curve, genus, &mut rng));
+        while xs.len() <= CJ_SAMPLE {
+            let n = xs.len();
+            let next = curve.add(&xs[n - 1], &xs[n - 2]);
+            xs.push(next);
+        }
+        let f0 = field_ops();
+        for w in xs.windows(2) {
+            std::hint::black_box(curve.add(&w[0], &w[1]));
+        }
+        let add = field_ops().since(f0);
+        let f1 = field_ops();
+        for x in &xs[..CJ_SAMPLE] {
+            std::hint::black_box(curve.double(x));
+        }
+        (add, field_ops().since(f1))
+    });
+    curve.set_group_ops(ops0);
     let n = CJ_SAMPLE as f64;
     json!({
         "sample": CJ_SAMPLE,
+        "sample_classes": "two random classes and the chain x_{i+2} = x_{i+1} + x_i",
         "add_mul": add.mul as f64 / n, "add_inv": add.inv as f64 / n,
         "double_mul": dbl.mul as f64 / n, "double_inv": dbl.inv as f64 / n,
         "seconds": t0.elapsed().as_secs_f64(),
@@ -4411,6 +4426,27 @@ mod tests {
             ..Default::default()
         };
         run_any(prep, &params).unwrap()
+    }
+
+    #[test]
+    fn cj_calibration_is_left_out_of_the_counts() {
+        let mut spec = CurveSpec::new(Model::Hyperelliptic);
+        spec.genus = Some(3);
+        spec.n_bits = (12, 30);
+        let AnyPrepared::Hec(prep) = prepare(&spec).unwrap() else {
+            panic!("hyperelliptic")
+        };
+        let ops0 = prep.curve.group_ops();
+        let f0 = field_ops();
+        let cj = calibrate_cj(&prep.curve, prep.genus, 7);
+        assert_eq!(prep.curve.group_ops(), ops0);
+        assert_eq!(field_ops().since(f0).mul, 0);
+        assert!(cj["add_mul"].as_f64().unwrap() > 0.0, "{cj}");
+        assert!(cj["double_mul"].as_f64().unwrap() > 0.0, "{cj}");
+        assert_eq!(cj["sample"], CJ_SAMPLE);
+        // Deterministic in the seed.
+        let again = calibrate_cj(&prep.curve, prep.genus, 7);
+        assert_eq!(cj["add_mul"], again["add_mul"]);
     }
 
     #[test]

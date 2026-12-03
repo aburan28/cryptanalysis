@@ -1176,6 +1176,10 @@ impl JacobianGroup for SuperellipticCurve {
     fn group_ops(&self) -> u64 {
         self.ops.get()
     }
+
+    fn set_group_ops(&self, n: u64) {
+        self.ops.set(n);
+    }
 }
 
 #[cfg(test)]
