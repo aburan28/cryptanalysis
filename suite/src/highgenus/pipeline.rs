@@ -51,7 +51,8 @@ use super::ic::{
     IcParams, LargePrimes, PlaceKey, Relation,
 };
 use super::instances::{
-    hyperelliptic_instance, superelliptic_power_instance, three_point_instance,
+    hyperelliptic_instance, plant, superelliptic_power_curve, superelliptic_power_instance,
+    three_point_instance,
 };
 use super::kummer::{Ideal, SuperellipticCurve};
 use super::lines::{
@@ -929,6 +930,45 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                 Model::ThreePoint => Ok(wrap_super(
                     three_point_instance(genus, min_p, spec.n_bits, seed).map_err(err)?,
                 )),
+                // y^m = x^2 + a: the same search, planted on X^2 = Y^m - a.
+                Model::Superelliptic if n == 2 && m % 2 == 1 => {
+                    let (c, mut irng) =
+                        superelliptic_power_curve(m, 2, min_p, spec.n_bits, seed).map_err(err)?;
+                    let field = Fp::new(c.p).map_err(err)?;
+                    let quad =
+                        Poly::from_fe(vec![field.reduce_u64(c.a), Fe::ZERO, Fe::ONE], &field);
+                    let (curve, note) = n2_hyperelliptic(field, m, &quad)?
+                        .ok_or("internal: the n = 2 shape has no hyperelliptic model")?;
+                    let (d1, d2, k) = plant(
+                        &curve,
+                        |r| random_class(&curve, c.genus, r),
+                        &c.n,
+                        &c.cofactor,
+                        &mut irng,
+                    )
+                    .map_err(err)?;
+                    Ok(AnyPrepared::Hec(Prepared {
+                        p: Fe::from_u64(c.p),
+                        genus: c.genus,
+                        m: 2,
+                        description: format!("y^{m} = x^2 + {} over F_{}{note}", c.a, c.p),
+                        order: Some(c.order),
+                        order_source: Some("jacobi-sum (exact #Jac)"),
+                        planted: Some(Planted {
+                            d1,
+                            d2,
+                            n: c.n,
+                            k: Some(k),
+                        }),
+                        curve,
+                        model: spec.model,
+                        source,
+                        seed,
+                        n_bits: spec.n_bits,
+                        frobenius: None,
+                        pending: None,
+                    }))
+                }
                 _ => Ok(wrap_super(
                     superelliptic_power_instance(m, n, min_p, spec.n_bits, seed).map_err(err)?,
                 )),
@@ -1062,6 +1102,23 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                             }
                         };
                         let description = hyperelliptic_description(&curve);
+                        finish_custom(curve, spec, source, genus, 2, p, description, &mut rng)
+                            .map(AnyPrepared::Hec)
+                    }
+                    Model::Superelliptic if n == 2 && !field.char_two() && m % 2 == 1 => {
+                        // The n = 2 shape on its hyperelliptic model (the
+                        // quadratic is drawn as `random_superelliptic` draws it).
+                        let quad = match &poly {
+                            Some(f) => f.clone(),
+                            None => Poly::random_squarefree_monic(2, &field, &mut rng),
+                        };
+                        let (curve, note) = n2_hyperelliptic(field, m, &quad)?
+                            .ok_or("internal: the n = 2 shape has no hyperelliptic model")?;
+                        let description = format!(
+                            "y^{m} = ({}) over {}{note}",
+                            quad.to_string_pretty("x"),
+                            field.name()
+                        );
                         finish_custom(curve, spec, source, genus, 2, p, description, &mut rng)
                             .map(AnyPrepared::Hec)
                     }
@@ -1485,7 +1542,7 @@ fn prepare_jacobi_large(
             continue;
         }
         macro_rules! finish {
-            ($curve:expr, $wrap:path, $g:expr) => {{
+            ($curve:expr, $wrap:path, $g:expr, $engine_m:expr, $note:expr) => {{
                 let curve = $curve;
                 let samples: Vec<_> = (0..4).map(|_| random_class(&curve, $g, rng)).collect();
                 let good: Vec<(BigUint, BigUint)> = viable
@@ -1510,13 +1567,14 @@ fn prepare_jacobi_large(
                 let planted = plant_known(&curve, $g, &known, rng)?;
                 let description = format!(
                     "y^{m} = x^{n} + {a} over F_{p} [Jacobi sums from their Stickelberger ideal \
-                     by LLL in Z[zeta_{l}], {} Galois orbit(s)]",
-                    orbits.len()
+                     by LLL in Z[zeta_{l}], {} Galois orbit(s)]{}",
+                    orbits.len(),
+                    $note
                 );
                 return Ok($wrap(Prepared {
                     p: field.p(),
                     genus: $g,
-                    m,
+                    m: $engine_m,
                     description,
                     order: Some(order),
                     order_source: Some(
@@ -1535,11 +1593,17 @@ fn prepare_jacobi_large(
         }
         if m == 2 {
             let curve = HyperellipticCurve::new(field, f).map_err(|e| e.to_string())?;
-            finish!(curve, AnyPrepared::Hec, genus);
+            finish!(curve, AnyPrepared::Hec, genus, 2, "");
+        } else if let Some((curve, note)) = (spec.model == Model::Superelliptic && n == 2)
+            .then(|| n2_hyperelliptic(field, m, &f))
+            .transpose()?
+            .flatten()
+        {
+            finish!(curve, AnyPrepared::Hec, genus, 2, note);
         } else {
             let curve =
                 SuperellipticCurve::from_squarefree(field, m, f).map_err(|e| e.to_string())?;
-            finish!(curve, AnyPrepared::Super, genus);
+            finish!(curve, AnyPrepared::Super, genus, m, "");
         }
     }
     Err(format!(
@@ -1548,6 +1612,46 @@ fn prepare_jacobi_large(
 }
 
 /// `y^2 [+ (h) y] = f over F_q`.
+/// `y^m = x² + b·x + c` (`m` odd, odd characteristic) is the hyperelliptic
+/// curve `X² = Y^m − c′` with `X = x + b/2`, `Y = y` and `c′ = c − b²/4`:
+/// the same curve, one point at infinity on both models, `c′ ≠ 0` because
+/// the quadratic is squarefree. The ideal engine works on it in rank `m`
+/// over `F_q[x]` (`m × m` Hermite forms: `c_J` was 11.6 million products at
+/// genus 8, `m = 17`, and 51.7 million at genus 11, `m = 23`), Cantor's
+/// algorithm in rank 2 over `F_q[y]`, so the `n = 2` superelliptic shapes
+/// (the default at genus 2, 5, 8, 11, 17, 23 and 29) run on the
+/// hyperelliptic engine. Targets are then Mumford pairs `(u(Y), v(Y))` on
+/// the hyperelliptic model. `None` in characteristic 2, for a quadratic
+/// that is not monic, or for even `m`.
+fn n2_hyperelliptic(
+    field: Fp,
+    m: u32,
+    quad: &Poly,
+) -> Result<Option<(HyperellipticCurve, String)>, String> {
+    if field.char_two() || m.is_multiple_of(2) || quad.degree() != Some(2) || !quad.is_monic() {
+        return Ok(None);
+    }
+    let half = field.inv(field.reduce_u64(2)).expect("odd characteristic");
+    let shift = field.mul(quad.coeff(1), half);
+    let c_prime = field.sub(quad.coeff(0), field.mul(shift, shift));
+    let mut coeffs = vec![Fe::ZERO; m as usize + 1];
+    coeffs[0] = field.neg(c_prime);
+    coeffs[m as usize] = Fe::ONE;
+    let f = Poly::from_fe(coeffs, &field);
+    let curve = HyperellipticCurve::new(field, f.clone()).map_err(|e| e.to_string())?;
+    let x = if shift.is_zero() {
+        "x".to_string()
+    } else {
+        format!("x + {}", Poly::constant(shift).to_string_pretty("x"))
+    };
+    let note = format!(
+        " [the hyperelliptic curve X^2 = {} with X = {x}, Y = y: run on the hyperelliptic \
+         engine, targets as (u(Y), v(Y))]",
+        f.to_string_pretty("Y")
+    );
+    Ok(Some((curve, note)))
+}
+
 fn hyperelliptic_description(c: &HyperellipticCurve) -> String {
     let field = c.field.name();
     if c.h.is_zero() {
@@ -2165,6 +2269,10 @@ pub fn class_place_degree(q: f64, genus: u32, base: usize) -> usize {
 /// Random elements for both engines.
 pub trait IndexCalculusCurveExt: LineModel {
     fn random_class(&self, genus: u32, rng: &mut StdRng) -> Self::Elem;
+    /// Whether this is the hyperelliptic (Cantor) engine.
+    fn hyperelliptic_engine(&self) -> bool {
+        false
+    }
     /// The `p`-power Frobenius applied to every coefficient of a class (an
     /// automorphism of the Jacobian when the curve is defined over `F_p`).
     fn frobenius(&self, e: &Self::Elem) -> Self::Elem;
@@ -2226,6 +2334,10 @@ pub trait IndexCalculusCurveExt: LineModel {
 }
 
 impl IndexCalculusCurveExt for HyperellipticCurve {
+    fn hyperelliptic_engine(&self) -> bool {
+        true
+    }
+
     fn random_class(&self, genus: u32, rng: &mut StdRng) -> Divisor {
         let d = class_place_degree(self.field.q_f64(), genus, (genus as usize).min(3));
         self.random_element(d, rng)
@@ -3699,10 +3811,18 @@ pub fn shape_json<C: IndexCalculusCurveExt>(prep: &Prepared<C>) -> Value {
     // Plane quartics: the base point P0 of the targets [D − deg D·P0].
     let base_point = prep.curve.equation_json().get("base_point").cloned();
     let (ell, r) = best_line_degree(prep.m, n);
+    // A superelliptic n = 2 shape on the hyperelliptic engine keeps its own
+    // m and deg f here (the engine's are 2 and m).
+    let routed = prep.model == Model::Superelliptic && prep.curve.hyperelliptic_engine();
+    let (m_shown, n_shown) = if routed { (n as u32, 2) } else { (prep.m, n) };
     json!({
         "model": prep.model.name(), "equation": prep.model.equation(),
         "plane_quartic": prep.model.plane_quartic(),
-        "genus": prep.genus, "p": prep.p, "m": prep.m, "deg_f": n,
+        "engine": routed.then_some(
+            "hyperelliptic: y^m = x^2 + b x + c is X^2 = Y^m - c' (X = x + b/2, Y = y), \
+             targets as (u(Y), v(Y))"
+        ),
+        "genus": prep.genus, "p": prep.p, "m": m_shown, "deg_f": n_shown,
         "field": prep.curve.field().name(), "ext_degree": prep.curve.field().degree(),
         "q": prep.curve.field().q_big().to_string(),
         "modulus": (!prep.curve.field().is_prime_field()).then(|| prep.curve.field().modulus_coeffs()),
@@ -5746,7 +5866,7 @@ mod tests {
         };
         for seed in 1..=3u64 {
             let mut rng = StdRng::seed_from_u64(seed);
-            let c = SuperellipticCurve::random_superelliptic(k.clone(), 4, 11, &mut rng).unwrap();
+            let c = SuperellipticCurve::random_superelliptic(k, 4, 11, &mut rng).unwrap();
             assert_eq!(c.genus, 15);
             if seed == 1 {
                 let mut r2 = rng.clone();
@@ -5758,6 +5878,63 @@ mod tests {
             let mean = mean_degree(&c, x0, x1);
             assert!(mean >= 12.0, "seed {seed}: mean degree {mean}");
         }
+    }
+
+    #[test]
+    fn the_n2_superelliptic_shape_runs_on_its_hyperelliptic_model() {
+        // y^m = x^2 + b x + c and X^2 = Y^m - c' count the same points over
+        // every F_{q^d}, d <= g (so the same L-polynomial and order).
+        for (p, m, c) in [
+            (11u64, 5u32, vec![1u64, 3, 1]),
+            (13, 7, vec![2, 1, 1]),
+            (7, 5, vec![3, 0, 1]),
+        ] {
+            let k = Fp::new(p).unwrap();
+            let quad = Poly::from_coeffs(c, &k);
+            let (hyp, note) = n2_hyperelliptic(k, m, &quad).unwrap().unwrap();
+            assert!(note.contains("X^2 = "), "{note}");
+            assert!(hyp.hyperelliptic_engine());
+            let sup = SuperellipticCurve::from_squarefree(k, m, quad).unwrap();
+            assert!(!sup.hyperelliptic_engine());
+            for d in 1..=((m - 1) / 2) as usize {
+                assert_eq!(
+                    hyp.count_points(d),
+                    sup.count_points(d),
+                    "p={p} m={m} d={d}"
+                );
+            }
+        }
+        // Characteristic 2, even m and other degrees have no such model here.
+        let k2 = Fp::new_ext(&BigUint::from(2u32), 3).unwrap();
+        let q2 = Poly::from_coeffs(vec![1, 1, 1], &k2);
+        assert!(n2_hyperelliptic(k2, 5, &q2).unwrap().is_none());
+        let k = Fp::new(11).unwrap();
+        assert!(
+            n2_hyperelliptic(k, 4, &Poly::from_coeffs(vec![1, 0, 1], &k))
+                .unwrap()
+                .is_none()
+        );
+        assert!(
+            n2_hyperelliptic(k, 5, &Poly::from_coeffs(vec![1, 0, 0, 1], &k))
+                .unwrap()
+                .is_none()
+        );
+        // The default genus-5 shape, y^11 = x^2 + b x + c over a random
+        // field, is solved on the hyperelliptic engine; the report keeps its
+        // superelliptic m and deg f.
+        let v = quick(Model::Superelliptic, Some(5), Some(Source::Random));
+        assert_eq!(v["status"], "complete", "{v:#}");
+        assert_eq!(v["index_calculus"]["verified"], true, "{v:#}");
+        assert!(v["shape"]["engine"]
+            .as_str()
+            .unwrap()
+            .starts_with("hyperelliptic"));
+        assert_eq!(v["shape"]["m"], 11);
+        assert_eq!(v["shape"]["deg_f"], 2);
+        assert!(v["shape"]["curve"]
+            .as_str()
+            .unwrap()
+            .starts_with("y^11 = (x^2"));
     }
 
     #[test]

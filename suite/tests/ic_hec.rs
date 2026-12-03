@@ -411,6 +411,53 @@ fn target_arg(d: &Value) -> String {
 }
 
 #[test]
+fn superelliptic_n2_shapes_run_on_the_hyperelliptic_engine() {
+    // Genus 8's only superelliptic shape is y^17 = x^2 + a (Jacobi sums by
+    // default): on the ideal engine (17 x 17 Hermite forms) its index
+    // calculus was refused at a predicted 7.6 days; it runs on X^2 = Y^17 - a.
+    let (code, v) = hec(&[
+        "run",
+        "--model",
+        "superelliptic",
+        "--genus",
+        "8",
+        "--n-bits",
+        "12,20",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert_eq!(v["shape"]["m"], 17, "{v:#}");
+    assert!(v["shape"]["engine"].is_string(), "{v:#}");
+    // A random y^11 = x^2 + b x + c: `instance` prints the targets on the
+    // hyperelliptic model, as (u(Y), v(Y)), and `run` takes them back.
+    let curve = [
+        "--model",
+        "superelliptic",
+        "--genus",
+        "5",
+        "--field",
+        "13",
+        "--seed",
+        "4",
+    ];
+    let mut args = vec!["instance", "--n-bits", "10,20"];
+    args.extend_from_slice(&curve);
+    let (code, inst) = hec(&args);
+    assert_eq!(code, Some(0), "{inst:#}");
+    let d1 = target_arg(&inst["instance"]["d1"]);
+    let d2 = target_arg(&inst["instance"]["d2"]);
+    let mut args = vec!["run", "--n-bits", "10,20", "--d1", &d1, "--d2", &d2];
+    args.extend_from_slice(&curve);
+    let (code, v) = hec(&args);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["index_calculus"]["verified"], true, "{v:#}");
+    assert_eq!(
+        v["index_calculus"]["recovered"], inst["instance"]["planted_k"],
+        "{v:#}"
+    );
+}
+
+#[test]
 fn supplied_targets_with_a_relation_lattice_order() {
     // With --order-from lattice no group order is known before relations
     // are collected. Supplied targets are held, checked against the

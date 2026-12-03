@@ -8,6 +8,9 @@
 # the sweep with its reason. The first pass (out-pass1/) ran the same
 # sweeps one after another with a 20-minute limit. Not benchmark records:
 # no isolation, single runs. [pcc:unverified]
+# SUPER_DEFAULT_GENERA (default 2..12) sets the default-shape superelliptic
+# sweep: out-final/ ran 2..32, once the n = 2 shapes ran on the
+# hyperelliptic engine.
 # Usage: matrix.sh <ca-ic binary> <output directory> [limit seconds]
 set -u
 B=${1:?binary}; OUT=${2:?out dir}; LIMIT=${3:-14400}
@@ -31,7 +34,7 @@ lane_a() {
 }
 lane_b() {
   run super-m3 sweep --models superelliptic --m 3 --genera 2..32
-  run super-default sweep --models superelliptic --genera 2..12
+  run super-default sweep --models superelliptic --genera "${SUPER_DEFAULT_GENERA:-2..12}"
   run three-point sweep --models three-point --genera 3,5
 }
 lane_c() {

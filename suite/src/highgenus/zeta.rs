@@ -371,7 +371,7 @@ impl CountField {
         let mut taps = Vec::new();
         if d > 1 {
             c[1] = 1;
-            let t = e.from_prime_coeffs(&c);
+            let t = e.fe_from_prime_coeffs(&c);
             e.prime_coeffs(e.pow(t, d as u64), &mut c);
             taps = c
                 .iter()
@@ -381,7 +381,7 @@ impl CountField {
                 .collect();
         }
         let k = (1..=d)
-            .find(|&k| (p.pow(k as u32) - 1) % g == 0)
+            .find(|&k| (p.pow(k as u32) - 1).is_multiple_of(g))
             .expect("p^d ≡ 1 mod g");
         let pk = p.pow(k as u32);
         let frob = (d / k > 1).then(|| {
@@ -389,7 +389,7 @@ impl CountField {
             for i in 0..d {
                 c.iter_mut().for_each(|v| *v = 0);
                 c[i] = 1;
-                let img = e.pow(e.from_prime_coeffs(&c), pk);
+                let img = e.pow(e.fe_from_prime_coeffs(&c), pk);
                 e.prime_coeffs(img, &mut rows[i * d..(i + 1) * d]);
             }
             rows

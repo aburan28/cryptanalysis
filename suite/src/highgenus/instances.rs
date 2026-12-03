@@ -209,7 +209,7 @@ fn pick_subgroup(
     ))
 }
 
-fn plant<G: JacobianGroup>(
+pub(crate) fn plant<G: JacobianGroup>(
     group: &G,
     random: impl Fn(&mut StdRng) -> G::Elem,
     n: &BigUint,
@@ -357,6 +357,58 @@ pub fn superelliptic_power_instance(
     n_bits: (u32, u32),
     seed: u64,
 ) -> Result<Instance<SuperellipticCurve>, HgError> {
+    let (c, mut rng) = superelliptic_power_curve(m, n_exp, min_p, n_bits, seed)?;
+    let field = Fp::new(c.p)?;
+    let curve = JacobiSumCurve::PowerSum {
+        m,
+        n: n_exp,
+        a: c.a,
+    };
+    let f = Poly::from_coeffs(curve.rhs_poly(c.p), &field);
+    let group = SuperellipticCurve::from_squarefree(field, m, f)?;
+    let (d1, d2, k) = plant(
+        &group,
+        |r| group.random_element(2, r),
+        &c.n,
+        &c.cofactor,
+        &mut rng,
+    )?;
+    Ok(Instance {
+        group,
+        d1,
+        d2,
+        n: c.n,
+        jacobian_order: c.order,
+        k,
+        p: c.p,
+        genus: c.genus,
+        description: format!("y^{m} = x^{n_exp} + {} over F_{}", c.a, c.p),
+    })
+}
+
+/// The curve `y^m = x^n + a` over `F_p` of [`superelliptic_power_instance`]
+/// with its exact order and a prime `N` in range, before anything is
+/// planted, and the generator as the instance continues it (the planting
+/// draws from it).
+pub struct PowerCurve {
+    pub p: u64,
+    pub a: u64,
+    pub genus: u32,
+    /// `#Jac(F_p)`.
+    pub order: BigUint,
+    pub n: BigUint,
+    pub cofactor: BigUint,
+}
+
+/// The search of [`superelliptic_power_instance`] without the planting:
+/// the `n = 2` shape plants on its hyperelliptic model instead.
+pub fn superelliptic_power_curve(
+    m: u32,
+    n_exp: u32,
+    min_p: u64,
+    n_bits: (u32, u32),
+    seed: u64,
+) -> Result<(PowerCurve, StdRng), HgError> {
     if m < 3 {
         return Err(HgError::Unsupported(
             "m ≥ 3 for the non-hyperelliptic family",
@@ -373,27 +425,23 @@ pub fn superelliptic_power_instance(
                 _ => break,
             }
         }
-        let field = Fp::new(p)?;
         let a = 1 + rng.next_u64() % (p - 1);
         let curve = JacobiSumCurve::PowerSum { m, n: n_exp, a };
         curve.validate(p)?;
         let genus = curve.genus()?;
         let (order, norms) = jacobian_order_with_orbit_norms(&curve, p)?;
-        if let Ok((n, cof)) = pick_subgroup(&order, &norms, n_bits) {
-            let f = Poly::from_coeffs(curve.rhs_poly(p), &field);
-            let group = SuperellipticCurve::from_squarefree(field, m, f)?;
-            let (d1, d2, k) = plant(&group, |r| group.random_element(2, r), &n, &cof, &mut rng)?;
-            return Ok(Instance {
-                group,
-                d1,
-                d2,
-                n,
-                jacobian_order: order,
-                k,
-                p,
-                genus,
-                description: format!("y^{m} = x^{n_exp} + {a} over F_{p}"),
-            });
+        if let Ok((n, cofactor)) = pick_subgroup(&order, &norms, n_bits) {
+            return Ok((
+                PowerCurve {
+                    p,
+                    a,
+                    genus,
+                    order,
+                    n,
+                    cofactor,
+                },
+                rng,
+            ));
         }
         p = prime_one_mod(modulus, p + 1)?;
     }

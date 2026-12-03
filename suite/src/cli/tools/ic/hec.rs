@@ -412,7 +412,10 @@ fn models() -> Value {
                     "3".to_string()
                 }
                 Model::Superelliptic => format!(
-                    "3..={} where (m-1)(n-1) = 2g has a coprime solution with m >= 3",
+                    "2..={} where (m-1)(n-1) = 2g has a coprime solution with m >= 3; the n = 2 \
+                     shapes y^(2g+1) = x^2 + b x + c (the default at g = 2, 5, 8, 11, 17, 23, 29) \
+                     run on the hyperelliptic engine as X^2 = Y^(2g+1) - c' (X = x + b/2, Y = y) \
+                     in odd characteristic, targets as (u(Y), v(Y))",
                     GENUS_RANGE.1
                 ),
                 Model::ThreePoint => "3..: where m = 2g+1 admits the exponent b (prime m >= 7 does; not g = 2, 4); rank-m ideals, slow beyond g = 5".to_string(),

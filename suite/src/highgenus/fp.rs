@@ -656,11 +656,11 @@ impl Fp {
     }
     /// The element with prime-field coefficients `c` (each below `p`), the
     /// inverse of [`Fp::prime_coeffs`].
-    pub(crate) fn from_prime_coeffs(&self, c: &[u64]) -> Fe {
+    pub(crate) fn fe_from_prime_coeffs(&self, c: &[u64]) -> Fe {
         match self.kind {
             Kind::Binary | Kind::Ext => super::fpext::pack(c, self.w),
             Kind::Small | Kind::Medium => Fe::from_u64(c[0]),
-            Kind::Wide => panic!("from_prime_coeffs needs p < 2^64"),
+            Kind::Wide => panic!("fe_from_prime_coeffs needs p < 2^64"),
         }
     }
     fn odd_ext(&self) -> super::fpext::OddExt {
