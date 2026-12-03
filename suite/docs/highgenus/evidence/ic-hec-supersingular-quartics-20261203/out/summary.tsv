@@ -1,0 +1,48 @@
+count-pq-p11	0	0.10	instance --model plane-quartic --field 11 --quartic 10,0,0,0,0,0,0,0,0,0,0,1,0,0,10 --order-from count --subgroup full
+count-c34-p11	0	0.11	instance --model c34 --field 11 --c34 0:0:1,0,0,0,1 --order-from count --subgroup full
+count-picard-p11	0	0.10	instance --model picard --field 11 --f 1,0,0,0,1 --order-from count --subgroup full
+count-pq-p23	0	0.19	instance --model plane-quartic --field 23 --quartic 22,0,0,0,0,0,0,0,0,0,0,1,0,0,21 --order-from count --subgroup full
+count-c34-p23	0	0.35	instance --model c34 --field 23 --c34 0:0:2,0,0,0,1 --order-from count --subgroup full
+count-picard-p23	0	0.12	instance --model picard --field 23 --f 2,0,0,0,1 --order-from count --subgroup full
+count-pq-p47	0	1.13	instance --model plane-quartic --field 47 --quartic 46,0,0,0,0,0,0,0,0,0,0,1,0,0,42 --order-from count --subgroup full
+count-picard-p47	0	0.21	instance --model picard --field 47 --f 5,0,0,0,1 --order-from count --subgroup full
+ic-picard-p563	0	0.45	run --model picard --source supersingular --p 563 --n-bits 4,12
+ic-c34-p563	0	0.32	run --model c34 --source supersingular --p 563 --n-bits 4,12
+ic-plane-quartic-p563	0	0.42	run --model plane-quartic --source supersingular --p 563 --n-bits 4,12
+ic-picard-p1031	0	0.43	run --model picard --source supersingular --p 1031 --n-bits 4,12
+ic-c34-p1031	0	0.36	run --model c34 --source supersingular --p 1031 --n-bits 4,12
+ic-plane-quartic-p1031	0	0.54	run --model plane-quartic --source supersingular --p 1031 --n-bits 4,12
+ic-picard-p2063	0	0.84	run --model picard --source supersingular --p 2063 --n-bits 4,12
+ic-c34-p2063	0	0.68	run --model c34 --source supersingular --p 2063 --n-bits 4,12
+ic-plane-quartic-p2063	0	1.15	run --model plane-quartic --source supersingular --p 2063 --n-bits 4,12
+ph-plane-quartic-p1031-full	0	0.14	run --model plane-quartic --source supersingular --p 1031 --n-bits 4,12 --subgroup full
+inst-plane-quartic-p64	0	0.26	instance --model plane-quartic --source supersingular --p-bits 64 --n-bits 16,20
+rho-plane-quartic-p64	0	0.65	rho --model plane-quartic --source supersingular --p-bits 64 --n-bits 16,20
+inst-c34-p64	0	0.27	instance --model c34 --source supersingular --p-bits 64 --n-bits 16,20
+rho-c34-p64	0	0.50	rho --model c34 --source supersingular --p-bits 64 --n-bits 16,20
+inst-plane-quartic-p128	0	2.66	instance --model plane-quartic --source supersingular --p-bits 128 --n-bits 16,20
+rho-plane-quartic-p128	0	16.30	rho --model plane-quartic --source supersingular --p-bits 128 --n-bits 16,20
+inst-c34-p128	0	5.12	instance --model c34 --source supersingular --p-bits 128 --n-bits 16,20
+rho-c34-p128	0	16.06	rho --model c34 --source supersingular --p-bits 128 --n-bits 16,20
+inst-plane-quartic-p256	0	7.83	instance --model plane-quartic --source supersingular --p-bits 256 --n-bits 16,20
+rho-plane-quartic-p256	0	54.50	rho --model plane-quartic --source supersingular --p-bits 256 --n-bits 16,20
+inst-c34-p256	0	16.59	instance --model c34 --source supersingular --p-bits 256 --n-bits 16,20
+rho-c34-p256	0	42.06	rho --model c34 --source supersingular --p-bits 256 --n-bits 16,20
+inst-plane-quartic-p128-n100	0	2.89	instance --model plane-quartic --source supersingular --p-bits 128 --n-bits 100,112
+pq-p64-instance	0	0.26	instance --model plane-quartic --source supersingular --p-bits 64 --n-bits 16,20
+pq-p64-rho	0	0.69	rho --model plane-quartic --source supersingular --p-bits 64 --n-bits 16,20 --base-point 5709026355018108958:6459122498286676539 --d1 2583004029648612465,6187521616802304839,12940734996587182084,1:17000072606200873175,16623606251105354555,13700178186387530146 --d2 1936294497274667849,2488462403035571632,12153675402969302745,1:9016088891796493787,12112204943159950705,10835853765918578838
+pq-p64-verify	0	0.28	verify --model plane-quartic --source supersingular --p-bits 64 --n-bits 16,20 --base-point 5709026355018108958:6459122498286676539 --d1 2583004029648612465,6187521616802304839,12940734996587182084,1:17000072606200873175,16623606251105354555,13700178186387530146 --d2 1936294497274667849,2488462403035571632,12153675402969302745,1:9016088891796493787,12112204943159950705,10835853765918578838 --k 872200
+pq-p64-verify-k+1	1	0.27	verify --model plane-quartic --source supersingular --p-bits 64 --n-bits 16,20 --base-point 5709026355018108958:6459122498286676539 --d1 2583004029648612465,6187521616802304839,12940734996587182084,1:17000072606200873175,16623606251105354555,13700178186387530146 --d2 1936294497274667849,2488462403035571632,12153675402969302745,1:9016088891796493787,12112204943159950705,10835853765918578838 --k 872201
+c34-p563-instance	0	0.10	instance --model c34 --source supersingular --p 563 --n-bits 4,12
+c34-p563-run	0	0.29	run --model c34 --source supersingular --p 563 --n-bits 4,12 --d1 557,46,125,1:461,545,461 --d2 433,395,95,1:204,167,180
+c34-p563-verify	0	0.11	verify --model c34 --source supersingular --p 563 --n-bits 4,12 --d1 557,46,125,1:461,545,461 --d2 433,395,95,1:204,167,180 --k 41
+c34-p563-verify-k+1	1	0.12	verify --model c34 --source supersingular --p 563 --n-bits 4,12 --d1 557,46,125,1:461,545,461 --d2 433,395,95,1:204,167,180 --k 42
+pq-p563-instance	0	0.10	instance --model plane-quartic --source supersingular --p 563 --n-bits 4,12
+pq-p563-run	0	0.42	run --model plane-quartic --source supersingular --p 563 --n-bits 4,12 --base-point 67:0 --d1 157,244,40,1:69,358,497 --d2 283,430,295,1:336,255,27
+pq-p563-verify	0	0.12	verify --model plane-quartic --source supersingular --p 563 --n-bits 4,12 --base-point 67:0 --d1 157,244,40,1:69,358,497 --d2 283,430,295,1:336,255,27 --k 18
+pq-p563-verify-k+1	1	0.14	verify --model plane-quartic --source supersingular --p 563 --n-bits 4,12 --base-point 67:0 --d1 157,244,40,1:69,358,497 --d2 283,430,295,1:336,255,27 --k 19
+usage-field-ext	2	0.09	instance --model plane-quartic --source supersingular --field 11^3
+usage-picard-field-ext	2	0.09	instance --model picard --source supersingular --field 11^3
+usage-p13	2	0.09	instance --model c34 --source supersingular --p 13
+usage-trigonal	2	0.09	instance --model trigonal --genus 4 --source supersingular
+usage-c34-count-p47-full	2	0.10	instance --model c34 --field 47 --c34 0:0:5,0,0,0,1 --order-from count --subgroup full

@@ -29,7 +29,7 @@ for name, code, secs, args, r in rows:
     if not name.startswith("count-"):
         continue
     p = p_of(r)
-    order = int((r.get("group") or {}).get("order") or (r.get("instance") or {}).get("order") or 0)
+    order = int((r.get("group") or {}).get("order") or r.get("order") or 0)
     cf = (p + 1) ** 3 if p else None
     print(f"| `{name}` | {(r.get('shape') or {}).get('model')} | {p} | {order} | {cf} | "
           f"{'yes' if order == cf else 'NO'} | {code} | {secs:.1f} |")
@@ -45,10 +45,12 @@ for name, code, secs, args, r in rows:
     g = r.get("group") or {}
     i = r.get("instance") or {}
     p = p_of(r)
-    order = g.get("order") or i.get("order")
+    order = g.get("order") or r.get("order")
     cf = "yes" if (p and order and int(order) == (p + 1) ** 3) else ("—" if not order else "NO")
-    nbits = g.get("n_bits", i.get("n_bits"))
+    nbits = g.get("n_bits") or i.get("n_bits") or r.get("n_bits")
     k = i.get("planted_k")
+    if k is None and cmd in ("run", "rho", "verify"):
+        k = "— (supplied)"
     ic = r.get("index_calculus") or {}
     rho = r.get("rho") or {}
     if r.get("operation") == "hec-verify" or "verified" in r and cmd == "verify":
