@@ -158,7 +158,12 @@ impl Model {
         match self {
             Model::Trigonal => &[Source::Random],
             Model::ThreePoint => &[Source::Jacobi],
-            Model::C34 | Model::PlaneQuartic => &[Source::Random, Source::Custom, Source::Subfield],
+            Model::C34 | Model::PlaneQuartic => &[
+                Source::Random,
+                Source::Custom,
+                Source::Subfield,
+                Source::Supersingular,
+            ],
             Model::Superelliptic => &[Source::Jacobi, Source::Random, Source::Custom],
             _ => &[
                 Source::Jacobi,
@@ -1100,6 +1105,13 @@ fn prepare_supersingular(
             "usage: --source supersingular builds its own curve and order (no --f, --order)".into(),
         );
     }
+    if spec.ext_degree > 1 {
+        return Err(format!(
+            "usage: --source supersingular works over a prime field F_p (give --p or --p-bits), \
+             not F_(p^{}); --source subfield takes --field p^n",
+            spec.ext_degree
+        ));
+    }
     let p_bits = spec
         .p_bits
         .unwrap_or_else(|| (spec.n_bits.1 + 16).clamp(8, 256));
@@ -1108,12 +1120,16 @@ fn prepare_supersingular(
         Model::Hyperelliptic => {
             supersingular::hyperelliptic(genus, p_given, p_bits, spec.n_bits, spec.seed)?
         }
-        Model::Picard => supersingular::quartic(3, p_given, p_bits, spec.n_bits, spec.seed)?,
+        // The Picard curve y^3 = x^4 + a is also a smooth plane quartic
+        // (Y^3 Z = X^4 + a Z^4) with a rational hyperflex (C3,4).
+        Model::Picard | Model::C34 | Model::PlaneQuartic => {
+            supersingular::quartic(3, p_given, p_bits, spec.n_bits, spec.seed)?
+        }
         Model::QuarticY4 => supersingular::quartic(4, p_given, p_bits, spec.n_bits, spec.seed)?,
         other => {
             return Err(format!(
-                "usage: the supersingular source covers hyperelliptic, picard and quartic-y4, \
-                 not {}",
+                "usage: the supersingular source covers hyperelliptic, picard, quartic-y4, c34 \
+                 and plane-quartic, not {}",
                 other.name()
             ))
         }
@@ -1137,7 +1153,69 @@ fn prepare_supersingular(
         "supersingular closed form #Jac = (p + 1)^3, checked by h·R = 0"
     };
     let err = |e: HgError| e.to_string();
+    let a = Fe::from_biguint(&ss.a).expect("a < p");
     match spec.model {
+        Model::PlaneQuartic => {
+            // Y^3 Z - X^4 - a Z^4 (monomials X^4, X^3Y, ..., Z^4).
+            let mut c = vec![Fe::ZERO; 15];
+            c[0] = field.neg(Fe::ONE);
+            c[11] = Fe::ONE;
+            c[14] = field.neg(a);
+            let mut curve = QuarticCurve::new(field, &c, rng).map_err(err)?;
+            if let Some(bp) = &spec.base_point {
+                set_quartic_base_point(&mut curve, bp, false)?;
+            }
+            let description = format!(
+                "Y^3 Z = X^4 + {} Z^4 over F_{p}, the Picard curve as a plane quartic [{}]",
+                ss.a,
+                notes(ss.formula)
+            );
+            let planted = plant_known(&curve, 3, &KnownOrder::of(&ss), rng)?;
+            Ok(AnyPrepared::PlaneQuartic(Box::new(Prepared {
+                curve,
+                model: spec.model,
+                source: Source::Supersingular,
+                genus: 3,
+                p,
+                m: 4,
+                description,
+                order: Some(ss.order.clone()),
+                order_source: Some(order_source),
+                planted: Some(planted),
+                seed: spec.seed,
+                n_bits: spec.n_bits,
+                frobenius: None,
+                pending: None,
+            })))
+        }
+        Model::C34 => {
+            // y^3 + x^4 + a = 0, the Picard curve with y -> -y (a3 monic).
+            let a3 = Poly::from_fe(vec![a, Fe::ZERO, Fe::ZERO, Fe::ZERO, Fe::ONE], &field);
+            let curve = C34Curve::new(field, Poly::zero(), Poly::zero(), a3).map_err(err)?;
+            let description = format!(
+                "{}, the Picard curve y^3 = x^4 + {} with y -> -y [{}]",
+                super::c34::describe(&curve),
+                ss.a,
+                notes(ss.formula)
+            );
+            let planted = plant_known(&curve, 3, &KnownOrder::of(&ss), rng)?;
+            Ok(AnyPrepared::Quartic(Prepared {
+                curve,
+                model: spec.model,
+                source: Source::Supersingular,
+                genus: 3,
+                p,
+                m: 3,
+                description,
+                order: Some(ss.order.clone()),
+                order_source: Some(order_source),
+                planted: Some(planted),
+                seed: spec.seed,
+                n_bits: spec.n_bits,
+                frobenius: None,
+                pending: None,
+            }))
+        }
         Model::Hyperelliptic => {
             let curve = HyperellipticCurve::new(field, f).map_err(err)?;
             let description = format!("y^2 = {} over F_{p}", curve.f.to_string_pretty("x"));

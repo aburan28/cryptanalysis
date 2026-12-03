@@ -684,6 +684,93 @@ fn supplied_targets_on_every_source_and_verify() {
 }
 
 #[test]
+fn supersingular_plane_quartics_in_the_forms_and_c34_engines() {
+    // The Picard curve y^3 = x^4 + a, p = 11 mod 12, is supersingular with
+    // #Jac = (p + 1)^3. The forms engine's own point count agrees on the
+    // plane quartic Y^3 Z = X^4 + a Z^4 at small p.
+    for (p, a) in [(23u64, 2u64), (47, 5)] {
+        let q = format!("{},0,0,0,0,0,0,0,0,0,0,1,0,0,{}", p - 1, p - a);
+        let (code, v) = hec(&[
+            "instance",
+            "--model",
+            "plane-quartic",
+            "--field",
+            &p.to_string(),
+            "--quartic",
+            &q,
+            "--order-from",
+            "count",
+            "--subgroup",
+            "full",
+        ]);
+        assert_eq!(code, Some(0), "{v:#}");
+        assert_eq!(v["order"], ((p + 1).pow(3)).to_string(), "p = {p}: {v:#}");
+    }
+    // Index calculus at p = 563 (N = 47, N^3 | #Jac) in both engines.
+    for model in ["plane-quartic", "c34"] {
+        let (code, v) = hec(&[
+            "run",
+            "--model",
+            model,
+            "--source",
+            "supersingular",
+            "--p",
+            "563",
+            "--n-bits",
+            "4,12",
+        ]);
+        assert_eq!(code, Some(0), "{model}: {v:#}");
+        solved(&v);
+        assert_eq!(v["group"]["order"], (564u64.pow(3)).to_string(), "{v:#}");
+    }
+    // Rho over a 64-bit field, with the instance's targets and base point
+    // read back by a run.
+    let ss = [
+        "--model",
+        "plane-quartic",
+        "--source",
+        "supersingular",
+        "--p-bits",
+        "64",
+        "--n-bits",
+        "16,20",
+    ];
+    let mut args = vec!["instance"];
+    args.extend_from_slice(&ss);
+    let (code, inst) = hec(&args);
+    assert_eq!(code, Some(0), "{inst:#}");
+    assert_eq!(inst["shape"]["source"], "supersingular");
+    let bp = inst["shape"]["base_point"]["arg"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let d1 = target_arg(&inst["instance"]["d1"]);
+    let d2 = target_arg(&inst["instance"]["d2"]);
+    let mut args = vec!["rho", "--base-point", &bp, "--d1", &d1, "--d2", &d2];
+    args.extend_from_slice(&ss);
+    let (code, v) = hec(&args);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["rho"]["verified"], true, "{v:#}");
+    assert_eq!(v["rho"]["recovered"], inst["instance"]["planted_k"]);
+    // An extension field is refused, not read as its prime (it was run
+    // over F_11 before).
+    for model in ["plane-quartic", "picard", "hyperelliptic"] {
+        let (code, v) = hec(&[
+            "instance",
+            "--model",
+            model,
+            "--genus",
+            "3",
+            "--source",
+            "supersingular",
+            "--field",
+            "11^3",
+        ]);
+        assert_eq!(code, Some(2), "{model}: {v:#}");
+    }
+}
+
+#[test]
 fn reduced_factor_base_with_double_large_primes() {
     let (code, v) = hec(&[
         "run",

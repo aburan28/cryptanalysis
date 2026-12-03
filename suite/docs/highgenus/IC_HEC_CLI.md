@@ -31,6 +31,7 @@ ca-ic hec run --model plane-quartic --rho         # any smooth quartic F(X,Y,Z) 
 ca-ic hec run --model plane-quartic --field 23 --quartic 0,1,0,0,0,0,0,0,0,1,0,1,0,0,0 --subgroup full  # Klein quartic
 ca-ic hec instance --model plane-quartic --field 31 --n-bits 8,20   # prints --base-point, --d1, --d2
 ca-ic hec rho --model plane-quartic --source subfield --field 5^29 --n-bits 16,24
+ca-ic hec rho --model plane-quartic --source supersingular --p-bits 256 --n-bits 16,20
 ca-ic hec run --genus 32                          # random curve over F_3, lattice order
 ca-ic hec run --genus 3 --n-bits 30,48 --bound 1 --fb-limit 400 --large-primes 2
 ca-ic hec run --p 1009 --f 1,1,2,3,0,1            # custom curve, order counted
@@ -78,8 +79,8 @@ the group operations of both methods and, from `field_ops`, `c_j_add_mul`,
 | `hyperelliptic` | `y² + h(x)y = f(x)`, `deg f = 2g+1`, `deg h ≤ g` (`h = 0` in odd characteristic unless given, `h ≠ 0` in characteristic 2) | 1–64 | jacobi, random, custom | walk (lines leave `g` points, as a reduced divisor) |
 | `picard` | `y³ = f(x)`, `deg f = 4`: smooth plane quartic | 3 | jacobi, random, custom | lines through 2 places leave **2 = g − 1** (walk over very small fields) |
 | `quartic-y4` | `y⁴ = f(x)`, `deg f = 3`: smooth plane quartic | 3 | jacobi, random, custom | lines leave 2 |
-| `plane-quartic` (`quartic`, `general-quartic`) | any smooth `F(X, Y, Z) = 0` (15 coefficients, `--quartic`), any characteristic | 3 | random, custom, subfield | lines leave 2, plus one column for the hyperplane class |
-| `c34` (`hyperflex`) | `y³ + a₁y² + a₂y + a₃ = 0`: a smooth quartic with a rational hyperflex | 3 | random, custom, subfield | lines leave 2 |
+| `plane-quartic` (`quartic`, `general-quartic`) | any smooth `F(X, Y, Z) = 0` (15 coefficients, `--quartic`), any characteristic | 3 | random, custom, subfield, supersingular | lines leave 2, plus one column for the hyperplane class |
+| `c34` (`hyperflex`) | `y³ + a₁y² + a₂y + a₃ = 0`: a smooth quartic with a rational hyperflex | 3 | random, custom, subfield, supersingular | lines leave 2 |
 | `superelliptic` | `y^m = f(x)`, `deg f = n`, `gcd(m, n) = 1`, `g = (m−1)(n−1)/2` | from `--m/--deg-f` or `--genus` | jacobi, random, custom | lines when `max(mℓ, n) − ℓ − 1 < g` and the family is large enough |
 | `trigonal` | `y³ = f₁ f₂²`, every genus | 1–64 | random | as above |
 | `three-point` | `y^(2g+1) = x(1−x)^b` | where `m = 2g+1` admits `b` (prime `m ≥ 7`; not 2, 4); slow beyond 5. Genus 3 is the Klein quartic `y⁷ = x(1−x)²`, whose Jacobian is isogenous to `E³`: `N` divides `#E ≈ p`, so `p` is searched from `2^(lo+5)` and index calculus is refused at all but the smallest sizes; rho runs | jacobi | walk |
@@ -101,7 +102,7 @@ Plane quartics without a one-point model (no rational hyperflex) run through
 | `random` (default for `g ≥ 9`, trigonal) | random curve over a small `p` (`p^g ≥ 2^(lo+4)`) | exact `#Jac = L(1)` from point counts over `F_{p^d}`, `d ≤ g` ([`zeta.rs`](../../src/highgenus/zeta.rs)) when the count is estimated under `3·10^8` field multiplications; else exact `#Jac` by baby-step giant-step in the Hasse–Weil interval narrowed by the counts over `F_{p^d}`, `d < g`, that fit the cap, when the search is predicted under `2^21` group operations (below); otherwise the gcd of three maximal minors of the relation lattice, **checked to kill every factor-base place**: a certified multiple of the exponent of `⟨FB⟩`, not `#Jac` ([audit](ORDER_CERTIFICATION_AUDIT.md)); `D₁` is then drawn inside `⟨FB⟩` |
 | `custom` (`--p --f`) | the given monic squarefree `f` (constant term first) | `--order` (checked by `h·R = 0`), else as for `random` |
 | `subfield` (`--field p^n`, `n ≥ 2`, `p < 2^16`) | a random curve over `F_p` (hyperelliptic, Picard, `y⁴ = f₃`, `c34` or `plane-quartic`; the last needs `4 ∤ n`), taken over `F_{p^n}` | exact: the L-polynomial over `F_p` by point counting, lifted to `F_{p^n}` (`α_i ↦ α_i^n`, [`zeta.rs`](../../src/highgenus/zeta.rs) `lift_l_poly`) |
-| `supersingular` (`--p-bits`, or `--p`) | `y² = x^(2g+1) + a` with `2g + 1` prime and `p` a primitive root mod `2g + 1`; `y³ = x⁴ + a` and `y⁴ = x³ + a` with `p ≡ 11 (mod 12)` | closed form `#Jac = p^g + 1`, resp. `(p + 1)³` ([`supersingular.rs`](../../src/highgenus/supersingular.rs)), checked by `h·R = 0` on four random classes |
+| `supersingular` (`--p-bits`, or `--p`; prime fields only) | `y² = x^(2g+1) + a` with `2g + 1` prime and `p` a primitive root mod `2g + 1`; `y³ = x⁴ + a` and `y⁴ = x³ + a` with `p ≡ 11 (mod 12)`; the first of these is also `c34` (`y³ + x⁴ + a = 0`, the same curve under `y ↦ −y`) and `plane-quartic` (`Y³Z = X⁴ + aZ⁴`) | closed form `#Jac = p^g + 1`, resp. `(p + 1)³` ([`supersingular.rs`](../../src/highgenus/supersingular.rs)), checked by `h·R = 0` on four random classes |
 
 **Baby-step giant-step orders** ([`order_bsgs.rs`](../../src/highgenus/order_bsgs.rs)).
 When full counting is over the cap, the run counts over `F_{q^d}` for the
@@ -142,7 +143,13 @@ Jacobi-sum families (`p ≡ 1 mod 2(2g+1)`, a sum over `F_p`) and point
 counting do not reach. Its genera are those with `2g + 1` prime: 2, 3, 5, 6,
 8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 29, 30 up to 32. The closed forms were
 checked against exact L-polynomials at small `p` (genus 2, 3, 5, 6, 8, 9 and
-both quartics, several `a` each; unit tests in `supersingular.rs`). When the
+both quartics, several `a` each; unit tests in `supersingular.rs`), and the
+plane-quartic engine's own point count of `Y³Z = X⁴ + aZ⁴` agrees at
+`p = 11, 23, 47` (CLI test `supersingular_plane_quartics_in_the_forms_and_c34_engines`).
+`--model c34` and `--model plane-quartic` take the Picard curve into the C3,4
+and forms engines, so both have known-order instances up to `2^256`. The
+source works over a prime field: `--field p^n` is a usage error (it was read
+as `F_p` before). When the
 top of `--n-bits` is at least 12 below `--p-bits`, `N` is built first: a
 prime `N ≡ 1 (mod 2g)`, a residue `r` with `r^g ≡ −1 (mod N)`, then a prime
 `p ≡ r (mod N)` that is a primitive root mod `2g + 1`, so `N ‖ p^g + 1`
@@ -580,7 +587,8 @@ factor-base places have norm `F(x, L(x))` of degree 4 and leave a residual
 of degree `2 = g − 1` (Diem): measured split rates 0.43–0.53 over `F_101`,
 `F_307`, `F_1009` and `F_{3^5}` against about 1/6 for walk divisors.
 Sources: `random`, `custom` (`--c34 a1:a2:a3`, each comma-separated,
-constant term first) and `subfield`; orders by point counting up to
+constant term first), `subfield` and `supersingular` (`y³ + x⁴ + a = 0`,
+`p ≡ 11 mod 12`, `#Jac = (p + 1)³`, any `p < 2^256`); orders by point counting up to
 `q ≈ 40` (calibrated cost), then by baby-step giant-step (e.g. over
 `F_307`), otherwise from the relation lattice (raise `--lattice-fb-cap`
 beyond 600 places). Any characteristic, 2 and 3 included.
@@ -620,7 +628,10 @@ characteristic (`F, F_X, F_Y, F_Z` generate all forms of degree 10).
   Frobenius orbit, threaded; `q ≈ 50` at the cap), else baby-step
   giant-step after the counts over `F_q` (and `F_{q^2}` up to about
   `q = 300`): about 600 group operations over `F_103`, 3.4·10⁵ over
-  `F_30011`. Else the relation lattice. Subfield curves are counted over `F_p` and moved to `F_{p^n}`
+  `F_30011`. Else the relation lattice. `--source supersingular` gives
+  `Y³Z = X⁴ + aZ⁴`, `p ≡ 11 mod 12`, with the closed form
+  `#Jac = (p + 1)³` at any `p < 2^256` (the engine's own count agrees at
+  `p = 11, 23, 47`). Subfield curves are counted over `F_p` and moved to `F_{p^n}`
   with an `F_p`-rational working line and base point, so Frobenius acts on
   classes coefficientwise (rho on Frobenius classes). With `4 | n` every
   `F_p`-line meets the curve over `F_{p^n}` and the source refuses.
