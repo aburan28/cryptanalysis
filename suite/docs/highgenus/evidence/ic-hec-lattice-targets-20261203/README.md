@@ -113,3 +113,7 @@ These are single runs, so each line is an observation, not a claim.
 bash run.sh <path to ca-ic> out
 python3 table.py out > table.md
 ```
+
+Supplied targets on the Jacobi-sum, supersingular and subfield sources, and
+`ca-ic hec verify`, were added afterwards (workspace goal item 23):
+[`../ic-hec-verify-every-source-20261203/`](../ic-hec-verify-every-source-20261203/).
