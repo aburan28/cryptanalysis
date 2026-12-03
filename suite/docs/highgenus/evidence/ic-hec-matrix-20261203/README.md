@@ -52,6 +52,20 @@ limit after two cells:
    a sweep skips the cell with the reason. `prediction.py` checks the
    prediction against the measured cells (`prediction.md`).
 
+Commit `50d91a85e`, after the matrix, which showed small cells spending
+most of their time counting points (trigonal genus 3 over `F_103`: 15.4 s
+of preparation, nine curve draws, before a 0.7 s run):
+
+5. **Points over `F_{p^d}` are counted on coefficient slices, with the
+   power test by a norm.** Each `x` of `F_{q^d}` cost a Horner evaluation
+   and an exponentiation of `d·log₂ q` bits on allocated polynomials. Over
+   a prime field the count now works on coefficient slices of `F_{p^d}`
+   with per-task scratch and tests `y^m = c` by the norm to `F_{p^k}` (`k`
+   the order of `p` modulo `gcd(m, p^d − 1)`, usually 1, where a table of
+   powers in `F_p` decides). The work estimate and the cap are unchanged,
+   so the same curves are counted. `counting.py` compares the two binaries
+   on every curve the gate study counted (`counting.md`): COUNTING_LINE
+
 MATRIX_SECTION
 
 ## The BSGS gate and the product cap
@@ -120,7 +134,13 @@ and `y^4` quartic):
   `gate-final/`, `gate-rerun/` (2 524 reports and logs), `table.md`,
   `table.json`: the gate study. `python3 gate_table.py gate gate-final
   gate-rerun` writes `table.md` and `table.json`.
-- `matrix_table.py`, `matrix.md`: the matrix table.
+- `matrix_resume.sh`: the genera the matrix had not reached when a
+  container restart killed three of its sweeps (19:30 UTC), and the
+  three-point sweep.
+- `matrix_table.py`, `matrix.md`, `matrix.json`: the matrix table, every
+  cell. `python3 matrix_table.py out out-before`.
+- `counting.py`, `counting.md`, `counting.json`: the point counter before
+  and after `50d91a85e` on the curves the gate study counted.
 
 Binaries (SHA-256 prefix):
 
@@ -129,4 +149,5 @@ Binaries (SHA-256 prefix):
 - `ca-ic-J` (the gate and the draw reports) `750b5e0244e1a858`
 - `ca-ic-K` (with the product cap) `c5fca7b8a5d4c534`
 - `ca-ic-final` (commit 370ced6ca) `8b89b1f66d663464`
-- `ca-ic-final2` (commit b1e77865a, the final binary) `7a630f89ef84328c`
+- `ca-ic-final2` (commit b1e77865a, the matrix's binary) `7a630f89ef84328c`
+- `ca-ic-P` (commit 50d91a85e, the point counter) `3c70f3c643208c65`
