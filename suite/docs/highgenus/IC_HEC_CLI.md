@@ -101,6 +101,12 @@ group operations of both methods. From `field_ops` it has `c_j_add_mul`,
   The sweep's `band` counts the rows of each kind. The order phase is
   charged to the index calculus only: rho is given its `N`.
 - `seconds_total`, `lattice_fallbacks` (see "Factor-base bound") and `m`.
+- `seconds_prepare`: the reported draw's preparation (the curve, its order
+  by counting or BSGS, the instance), which `seconds_total` leaves out.
+- `discarded_draws` and `seconds_with_draws` on a random curve: the draws
+  refused before the reported one, and the wall time with them
+  (`seconds_total` is the reported draw's run alone; `seconds` is the
+  cell's wall time).
 
 ## Models
 
@@ -163,7 +169,44 @@ is `#Jac`. Each class costs about `2·√(width / L)` group operations; the run
 predicts the width before counting and skips BSGS above `2^21` operations
 (and for `q ≥ 2^64`). With a non-cyclic `Jac` of small exponent the lcm may
 stay below the width, and the run then falls back to the lattice with a note
-in the curve description. Checked against point counting (genus 2 and 3 over
+in the curve description (the counts used, the width, the group operations
+and the seconds spent).
+
+A unique order needs a class order above half the width, and every class
+order divides `#Jac`, which is near `q^g`. So `--order-from auto` also skips
+BSGS, before counting, when the predicted width is above `2·q^g`; the note
+says `BSGS skipped` and the order comes from the lattice. That is the usual
+case at small `q` and large `g`: over `F_3` at genus 13 the width is about
+`10^5·q^g`, and the search spent 3 to 7 s per curve before it ended
+ambiguous (28 s over the seven draws of one random run; 1.1 s with the gate).
+`--order-from bsgs` still runs the search.
+
+Both sources also skip BSGS above `2^31` predicted field products: the
+predicted group operations times `c_J` (products per addition, measured on
+64 additions of the curve before the search; see "Field operations"). A
+group operation costs about 100 products on a genus-2 hyperelliptic curve
+and about 47 000 on a genus-5 trigonal one, so the cap of `2^21` operations
+alone let a trigonal search over `F_211` run 68 s and one over `F_409` more
+than 300 s before ending ambiguous. `2^31` products is about 20 s at 10 ns
+a product and keeps every order of the reach table above (the plane
+quartic over `F_30011`, `1.5·10^9` products, is the largest). The
+superelliptic `y³ = f₅` curve over `F_1009` now takes its order from the
+lattice (`4.0·10^9` products predicted): 20.9 s for the run against 29.4 s
+with BSGS, both verified with a 24-bit subgroup.
+
+The gate's threshold was checked by running `inspect` with
+`--order-from bsgs` and with `auto` on 584 random curves of all eight
+models (`F_3` to `F_100003`, two seeds each; item 31, single local runs,
+[evidence](evidence/ic-hec-matrix-20261203/), `[pcc:unverified]`). The 100
+searches that ended with a unique order had predicted widths of at most
+`1.42·q^g` (median `0.031·q^g`), so the gate skips none of them. It skips
+41 searches that ended ambiguous (widths from `1.74·q^g`), and the product
+cap 8 more. 27 ambiguous searches still run, mostly on curves with an
+automorphism of order 3 or 4, whose groups are often not cyclic, at widths
+down to `0.0013·q^g`; the slowest `inspect` took 29 s (a `y⁴ = f₃` quartic
+over `F_1009`, mostly point counting).
+
+BSGS orders were checked against point counting (genus 2 and 3 over
 `F_101`), against the lattice on the same plane quartic over `F_103`, and on
 the Klein quartic (`#Jac = 2⁴·7·109`) in the CLI tests.
 
@@ -228,10 +271,22 @@ about `2^2048`, has neither. LLL reached `φ(M) = 60` (`y² = x^61 + 1`) in
 The Jacobi-sum family forces `p ≡ 1 (mod 2(2g+1))` on hyperelliptic curves,
 so its `p` grows with the genus and Enge–Gaudry with places of bounded
 degree stops being practical beyond genus 8 or so; the default then switches
-to random curves over `F_3`, `F_5`, `F_7`. Random curves are redrawn
+to random curves over `F_3`, `F_5`, `F_7`. When the order is known before relations
+(counted or by BSGS), a random curve is drawn again, up to 32 times, until
+the order has a prime factor of at least `lo` bits; each draw pays for its
+order, and from item 31 the curve description says how many draws there
+were and how long they took (`[the last of 16 curve draws: … 18.36s for all
+of them]` for genus 3 over `F_101`, seed 2). When the order comes from the
+relation lattice, random curves are redrawn by the run instead
 (seed + 1, + 2, …; `curve_draws` in the report) until the largest usable
-prime factor has at least `lo` bits (`--n-bits lo,hi`); the last of six draws
-accepts any subgroup of at least 8 bits.
+prime factor has at least `lo` bits (`--n-bits lo,hi`); when none of six
+draws reaches it, the draw with the largest subgroup is run again accepting
+it, with a note. The report lists each refused draw in `discarded_draws`
+(seed, reason, seconds), gives the wall time with them as
+`seconds_with_draws` and the reported draw's preparation (curve, order,
+instance) as `seconds_prepare`, neither of which `seconds_total` includes;
+the text output prints them on `Prepared in` and `Discarded draws:` lines
+(item 31).
 
 A supplied target (`--d1 u:v --d2 u:v`, coefficients constant first) is
 taken on every source and replaces the planted instance. It is checked
@@ -573,7 +628,9 @@ measured and predicted smooth rates, replay), `large_primes`,
 `linear_algebra` (rows, columns, sparse eliminations, dense core or
 Wiedemann, multiplications mod `N`), `index_calculus` (recovered `k`,
 verified, matches planted, group operations, trials), `rho` (when asked;
-with its `field_ops`), `field_ops`, `notes`, `curve_draws`, `status`.
+with its `field_ops`), `field_ops`, `notes`, `curve_draws`,
+`seconds_prepare`, `discarded_draws` and `seconds_with_draws` (from
+`run_spec`), `status`.
 
 **Field operations** (`field_ops`, [`fp.rs`](../../src/highgenus/fp.rs)
 `FieldOps`). Every product in `F_q` is counted on the calling thread, and
