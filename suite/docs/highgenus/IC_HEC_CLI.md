@@ -124,8 +124,11 @@ group operations of both methods. From `field_ops` it has `c_j_add_mul`,
 `superelliptic --genus g` takes the smallest `m ≥ 3` with a coprime
 `(m − 1)(n − 1) = 2g`; for some genera that is large (`g = 8`: `y¹⁷ = x² + a`,
 `g = 11`: `y²³ = x² + a`), and the ideal engine's cost grows like `m³` per
-operation, so such runs take minutes. Give `--m 3 --deg-f n` (when
-`gcd(3, n) = 1`) or use `trigonal`, which has `m = 3` at every genus.
+operation: about 74 ms per addition at genus 8 (`c_J` about 11.6 million
+products), so index calculus there is refused with its predicted time
+(7.6 days; a forced run did not finish in 15 minutes; item 31). Give
+`--m 3 --deg-f n` (when `gcd(3, n) = 1`) or use `trigonal`, which has
+`m = 3` at every genus.
 
 Plane quartics without a one-point model (no rational hyperflex) run through
 `plane-quartic`; see "General smooth plane quartics" below.

@@ -18,12 +18,25 @@ line = re.compile(
 )
 
 
+# The commands of matrix.sh, for sweeps whose summary line has none.
+commands = {}
+for ln in open(os.path.join(here, "matrix.sh")):
+    m = re.match(r"^\s+run (\S+) (sweep .*)$", ln)
+    if m:
+        commands[m.group(1)] = m.group(2)
+
+
 def sweeps(d):
-    """name -> (exit code, wall seconds, args) from summary.tsv."""
+    """name -> (exit code, wall seconds, args) from summary.tsv. A sweep a
+    container restart killed has the code "killed", no seconds, and a
+    later line for the genera it had not reached (matrix_resume.sh)."""
     res = {}
     for ln in open(os.path.join(d, "summary.tsv")):
         name, code, sec, args = ln.rstrip("\n").split("\t", 3)
-        res[name] = (int(code), float(sec), args)
+        if code == "killed" and name in commands:
+            args = commands[name] + " " + args
+        res[name] = (int(code) if code.lstrip("-").isdigit() else code,
+                     float(sec) if sec else None, args)
     return res
 
 
@@ -96,11 +109,11 @@ def out_(s=""):
     md.write(s + "\n")
 
 
-out_("| sweep | exit | wall s | cells | verified | skipped | failed |")
+out_("| sweep: command | exit | wall s | cells | verified | skipped | failed |")
 out_("|:--|--:|--:|--:|--:|--:|--:|")
 for name, (code, wall, args) in after_sw.items():
     rs = [t for t in table if t["sweep"] == name]
-    out_(f"| `{args}` | {code} | {wall:.1f} | {len(rs)} | "
+    out_(f"| {name}: `{args}` | {code} | {'' if wall is None else f'{wall:.1f}'} | {len(rs)} | "
          f"{sum(1 for t in rs if t['status'] == 'complete' and t['verified'])} | "
          f"{sum(1 for t in rs if t['status'] == 'skipped')} | "
          f"{sum(1 for t in rs if t['status'] == 'failed' or (t['status'] == 'complete' and not t['verified']))} |")

@@ -4,3 +4,6 @@ quartics-rho	0	5.24	sweep --models picard,quartic-y4,plane-quartic,c34 --genera 
 trigonal-2-12	0	144.64	sweep --models trigonal --genera 2..12
 trigonal-13-22	0	694.46	sweep --models trigonal --genera 13..22
 super-m3	0	2491.87	sweep --models superelliptic --m 3 --genera 2..32
+trigonal-23-32	killed		(container restart; cells up to then in the .stderr)
+super-m4	killed		(container restart; cells up to then in the .stderr)
+super-default	killed		(container restart; cells up to then in the .stderr)
