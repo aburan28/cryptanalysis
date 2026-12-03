@@ -2140,6 +2140,28 @@ fn random_class<C: IndexCalculusCurveExt>(curve: &C, genus: u32, rng: &mut StdRn
     curve.random_class(genus, rng)
 }
 
+/// The largest degree of the places a random class is drawn from: the
+/// smallest `d ≥ base` with at least `2g + 32` monic irreducibles of degree
+/// `≤ d` (about `Σ_{e ≤ d} q^e / e`), at most `max(base, g)`. A Jacobian can
+/// need `2g` generators, and over a small field the places over a handful
+/// of irreducibles can generate a small subgroup: on a genus-30
+/// `y^4 = f(x)` curve over `F_3` (the item-31 matrix), classes drawn from
+/// the places over the six irreducibles of degree `≤ 2` reduced to degree
+/// 2 and their sums cycled through degrees 2, 2, 4, so the `c_J`
+/// calibration timed 112 µs additions against the relation walk's 4.3 ms
+/// and predicted 65 s for a run that took far longer. Large fields keep
+/// `base`.
+pub fn class_place_degree(q: f64, genus: u32, base: usize) -> usize {
+    let want = 2.0 * genus as f64 + 32.0;
+    let cap = base.max(genus as usize).max(1);
+    let pool = |d: usize| (1..=d).map(|e| q.powi(e as i32) / e as f64).sum::<f64>();
+    let mut d = base.max(1);
+    while d < cap && pool(d) < want {
+        d += 1;
+    }
+    d
+}
+
 /// Random elements for both engines.
 pub trait IndexCalculusCurveExt: LineModel {
     fn random_class(&self, genus: u32, rng: &mut StdRng) -> Self::Elem;
@@ -2205,7 +2227,8 @@ pub trait IndexCalculusCurveExt: LineModel {
 
 impl IndexCalculusCurveExt for HyperellipticCurve {
     fn random_class(&self, genus: u32, rng: &mut StdRng) -> Divisor {
-        self.random_element((genus as usize).min(3), rng)
+        let d = class_place_degree(self.field.q_f64(), genus, (genus as usize).min(3));
+        self.random_element(d, rng)
     }
 
     fn frobenius(&self, e: &Divisor) -> Divisor {
@@ -2235,7 +2258,7 @@ impl IndexCalculusCurveExt for HyperellipticCurve {
 
 impl IndexCalculusCurveExt for C34Curve {
     fn random_class(&self, _genus: u32, rng: &mut StdRng) -> Ideal {
-        self.random_element(2, rng)
+        self.random_element(class_place_degree(self.field.q_f64(), 3, 2), rng)
     }
 
     fn count_work(&self, _genus: u32) -> Option<u128> {
@@ -2352,7 +2375,7 @@ fn base_point_json(k: &Fp, p: &[Fe; 3]) -> Value {
 
 impl IndexCalculusCurveExt for QuarticCurve {
     fn random_class(&self, _genus: u32, rng: &mut StdRng) -> QClass {
-        self.random_element(2, rng)
+        self.random_element(class_place_degree(self.field.q_f64(), 3, 2), rng)
     }
 
     fn frobenius(&self, e: &QClass) -> QClass {
@@ -2433,8 +2456,8 @@ impl ElemJson for QuarticCurve {
 }
 
 impl IndexCalculusCurveExt for SuperellipticCurve {
-    fn random_class(&self, _genus: u32, rng: &mut StdRng) -> Ideal {
-        self.random_element(2, rng)
+    fn random_class(&self, genus: u32, rng: &mut StdRng) -> Ideal {
+        self.random_element(class_place_degree(self.field.q_f64(), genus, 2), rng)
     }
 
     fn frobenius(&self, e: &Ideal) -> Ideal {
@@ -5697,6 +5720,43 @@ mod tests {
             assert_eq!(v["plan"]["relation_source"], "lines");
             assert_eq!(v["plan"]["line_residual_degree"], 2);
             assert_eq!(v["index_calculus"]["matches_planted"], true);
+        }
+    }
+
+    #[test]
+    fn random_classes_over_small_fields_are_generic() {
+        // Large fields keep the base degree; F_3 at genus 30 needs degree 6
+        // for 2g + 32 = 92 irreducibles; the cap is max(base, g).
+        assert_eq!(class_place_degree(1.0e6, 30, 2), 2);
+        assert_eq!(class_place_degree(3.0, 30, 2), 6);
+        assert_eq!(class_place_degree(3.0, 2, 2), 2);
+        assert_eq!(class_place_degree(f64::INFINITY, 32, 3), 3);
+        // y^4 = F(x), deg F = 11 over F_3 (genus 15): from the places of
+        // degree <= 2 the sums of two classes stay in a small subgroup on
+        // seed 1 (the control); random_class keeps them near the genus.
+        let k = Fp::new(3).unwrap();
+        let mean_degree = |c: &SuperellipticCurve, x0: Ideal, x1: Ideal| {
+            let mut xs = vec![x0, x1];
+            while xs.len() < 16 {
+                let n = xs.len();
+                let s = c.add_classes(&xs[n - 1], &xs[n - 2]);
+                xs.push(s);
+            }
+            xs[4..].iter().map(|x| x.degree()).sum::<usize>() as f64 / 12.0
+        };
+        for seed in 1..=3u64 {
+            let mut rng = StdRng::seed_from_u64(seed);
+            let c = SuperellipticCurve::random_superelliptic(k.clone(), 4, 11, &mut rng).unwrap();
+            assert_eq!(c.genus, 15);
+            if seed == 1 {
+                let mut r2 = rng.clone();
+                let (x0, x1) = (c.random_element(2, &mut r2), c.random_element(2, &mut r2));
+                let control = mean_degree(&c, x0, x1);
+                assert!(control < 6.0, "control: mean degree {control}");
+            }
+            let (x0, x1) = (c.random_class(15, &mut rng), c.random_class(15, &mut rng));
+            let mean = mean_degree(&c, x0, x1);
+            assert!(mean >= 12.0, "seed {seed}: mean degree {mean}");
         }
     }
 
