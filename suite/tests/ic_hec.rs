@@ -672,3 +672,76 @@ fn c34_quartics_with_a_rational_hyperflex() {
     assert_eq!(code, Some(0), "{v:#}");
     assert_eq!(v["rho"]["verified"], true);
 }
+
+/// The fast walk over `F_{2^k}`: the engine is reported, a relation file
+/// resumes the same run without new trials, a file from another instance is
+/// refused, and `--no-fast` keeps the generic walk.
+#[test]
+fn binary_fast_walk_resumes_from_a_relation_file() {
+    let path = std::env::temp_dir().join(format!(
+        "ic-hec-rel-{}-{}.jsonl",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let file = path.to_str().unwrap();
+    let base = [
+        "run",
+        "--source",
+        "random",
+        "--genus",
+        "3",
+        "--field",
+        "2^5",
+        "--relations",
+        "walk",
+    ];
+    let mut first = base.to_vec();
+    first.extend(["--threads", "2", "--relations-file", file]);
+    let (code, v) = hec(&first);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    let engine = v["relations"]["walk_engine"].as_str().unwrap();
+    assert!(engine.starts_with("binfast"), "{engine}");
+    assert_eq!(v["relations"]["walk_threads"], 2);
+    assert_eq!(v["relations"]["resumed_from_file"], 0);
+    let anchored = v["relations"]["anchored"].as_u64().unwrap();
+    let lines = std::fs::read_to_string(&path).unwrap().lines().count() as u64;
+    assert!(lines > anchored, "header plus one line per relation");
+
+    let (code, again) = hec(&first);
+    assert_eq!(code, Some(0), "{again:#}");
+    solved(&again);
+    assert!(again["relations"]["resumed_from_file"].as_u64().unwrap() >= anchored);
+    assert_eq!(again["relations"]["walk"]["trials"], 0, "{again:#}");
+    assert_eq!(
+        again["index_calculus"]["recovered"],
+        v["index_calculus"]["recovered"]
+    );
+
+    let mut other = first.clone();
+    other.extend(["--seed", "2"]);
+    let (code, refused) = hec(&other);
+    assert_ne!(code, Some(0), "{refused:#}");
+    assert!(
+        refused["message"]
+            .as_str()
+            .unwrap()
+            .contains("belongs to another run"),
+        "{refused:#}"
+    );
+    std::fs::remove_file(&path).ok();
+
+    let mut generic = base.to_vec();
+    generic.push("--no-fast");
+    let (code, g) = hec(&generic);
+    assert_eq!(code, Some(0), "{g:#}");
+    solved(&g);
+    assert_eq!(g["relations"]["walk_engine"], "generic (single thread)");
+    assert_eq!(
+        g["index_calculus"]["recovered"],
+        v["index_calculus"]["recovered"]
+    );
+}

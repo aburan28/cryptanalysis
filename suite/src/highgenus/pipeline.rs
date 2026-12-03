@@ -45,10 +45,11 @@ use serde_json::{json, Value};
 
 use super::c34::C34Curve;
 use super::cantor::{Divisor, HyperellipticCurve};
+use super::fastwalk::{checkpoint_header, load_checkpoint, FastWalkParams};
 use super::fp::{is_prime_u64, is_probable_prime, Fe, Fp};
 use super::ic::{
     build_factor_base, collect_relations, collect_relations_lp, largest_prime_factor, FactorBase,
-    IcParams, LargePrimes, PlaceKey, Relation,
+    IcParams, LargePrimes, PlaceKey, Relation, SearchStats,
 };
 use super::instances::{
     hyperelliptic_instance, superelliptic_power_instance, three_point_instance,
@@ -713,13 +714,32 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             if avoid_three && field.p() == 3 {
                 return Err("usage: the trigonal model needs p != 3".into());
             }
+            // A hyperelliptic f that is not monic is moved to the isomorphic
+            // monic model (x = X/c, y = Y/c^g, c = lead f); supplied
+            // targets move with it.
+            let normalized_spec;
+            let mut model_note = String::new();
+            let spec: &CurveSpec = match (spec.model, &spec.f) {
+                (Model::Hyperelliptic, Some(fc))
+                    if !Poly::from_fe(fc.clone(), &field).is_monic() =>
+                {
+                    let (ns, note) = monic_hyperelliptic_spec(spec, &field)?;
+                    normalized_spec = ns;
+                    model_note = note;
+                    &normalized_spec
+                }
+                _ => spec,
+            };
             let poly = spec.f.as_ref().map(|c| Poly::from_fe(c.clone(), &field));
             let p = field.p();
             if let Some(f) = &poly {
                 if !f.is_monic() {
                     return Err("usage: f must be monic (leading coefficient 1)".into());
                 }
-                if !f.is_squarefree(&field) {
+                // Hyperelliptic curves are checked for nonsingularity when
+                // built (4f + h^2 squarefree, or gcd(h, f'^2 + h'^2 f) = 1 in
+                // characteristic 2, where f need not be squarefree).
+                if spec.model != Model::Hyperelliptic && !f.is_squarefree(&field) {
                     return Err("usage: f must be squarefree over F_p".into());
                 }
             }
@@ -759,7 +779,8 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                                 HyperellipticCurve::random(field, genus, &mut rng).map_err(err)?
                             }
                         };
-                        let description = hyperelliptic_description(&curve);
+                        let description =
+                            format!("{}{model_note}", hyperelliptic_description(&curve));
                         finish_custom(curve, spec, source, genus, 2, p, description, &mut rng)
                             .map(AnyPrepared::Hec)
                     }
@@ -1164,6 +1185,64 @@ fn prepare_jacobi_large(
 }
 
 /// `y^2 [+ (h) y] = f over F_q`.
+/// The isomorphic monic model of `y² + h(x)y = f(x)`, `deg f = 2g + 1`,
+/// `c = lead f ≠ 1`: with `x = X/c`, `y = Y/c^g`,
+/// `Y² + H(X)Y = F(X)`, `F(X) = c^{2g} f(X/c)` (monic), `H(X) = c^g h(X/c)`;
+/// a divisor `(u, v)` maps to `(c^{deg u} u(X/c), c^g v(X/c))`. The map is
+/// an isomorphism over `F_q`, so it preserves the Jacobian, the group
+/// order and every discrete logarithm.
+fn monic_hyperelliptic_spec(spec: &CurveSpec, field: &Fp) -> Result<(CurveSpec, String), String> {
+    let f = Poly::from_fe(spec.f.clone().unwrap_or_default(), field);
+    let d = f.degree().ok_or("usage: f is zero")?;
+    if d < 3 || d % 2 == 0 {
+        return Err("usage: deg f must be odd and at least 3".into());
+    }
+    let g = (d - 1) / 2;
+    let c = f.leading();
+    let pow = |e: usize| field.pow(c, e as u64);
+    // coefficient i scaled by c^(top - i), top >= i.
+    let scale = |coeffs: &[Fe], top: usize| -> Vec<Fe> {
+        coeffs
+            .iter()
+            .enumerate()
+            .map(|(i, &a)| field.mul(field.canon(a), pow(top - i)))
+            .collect()
+    };
+    let mut fc: Vec<Fe> = scale(&f.c[..d], 2 * g);
+    fc.push(Fe::ONE);
+    let mut out = spec.clone();
+    out.f = Some(fc);
+    if let Some(h) = &spec.h {
+        let hp = Poly::from_fe(h.clone(), field);
+        if hp.deg() > g as isize {
+            return Err("usage: deg h must be at most the genus".into());
+        }
+        out.h = Some(scale(&hp.c, g));
+    }
+    let map_div = |dv: &(Vec<Fe>, Vec<Fe>)| -> Result<(Vec<Fe>, Vec<Fe>), String> {
+        let u = Poly::from_fe(dv.0.clone(), field);
+        let v = Poly::from_fe(dv.1.clone(), field);
+        let du = u.degree().ok_or("usage: a target u is zero")?;
+        if du > g || !u.is_monic() {
+            return Err("usage: a target u must be monic of degree at most g".into());
+        }
+        Ok((scale(&u.c, du), scale(&v.c, g)))
+    };
+    out.d1 = spec.d1.as_ref().map(map_div).transpose()?;
+    out.d2 = spec.d2.as_ref().map(map_div).transpose()?;
+    let note = format!(
+        " [isomorphic monic model of the given curve with lead(f) = {}: X = c x, Y = c^{g} y, c = {}; given f = {}{}]",
+        c.to_biguint(),
+        c.to_biguint(),
+        f.to_string_pretty("x"),
+        spec.h
+            .as_ref()
+            .map(|h| format!(", h = {}", Poly::from_fe(h.clone(), field).to_string_pretty("x")))
+            .unwrap_or_default()
+    );
+    Ok((out, note))
+}
+
 fn hyperelliptic_description(c: &HyperellipticCurve) -> String {
     let field = c.field.name();
     if c.h.is_zero() {
@@ -1564,9 +1643,59 @@ pub trait IndexCalculusCurveExt: LineModel {
     fn place_element(&self, key: &PlaceKey) -> Self::Elem;
     /// A class given as Mumford coefficients `(u, v)` (hyperelliptic only).
     fn parse_elem(&self, u: &[Fe], v: &[Fe]) -> Result<Self::Elem, String>;
+    /// The parallel DLP relation search on a faster engine, when this
+    /// curve has one (`None`: use the generic walk).
+    #[allow(clippy::too_many_arguments)]
+    fn collect_dlp_fast(
+        &self,
+        _fb: &FactorBase<Self::Elem>,
+        _d1: &Self::Elem,
+        _d2: &Self::Elem,
+        _n: &BigUint,
+        _count: usize,
+        _ic: &IcParams,
+        _fast: &FastWalkParams,
+        _lp: Option<&mut LargePrimes>,
+        _seen: &mut HashSet<Vec<(usize, i64)>>,
+        _header: Option<&Value>,
+    ) -> Option<Result<(Vec<Relation>, SearchStats), HgError>> {
+        None
+    }
+    /// Name of the engine [`Self::collect_dlp_fast`] would use.
+    fn fast_engine(&self) -> Option<String> {
+        None
+    }
 }
 
 impl IndexCalculusCurveExt for HyperellipticCurve {
+    fn collect_dlp_fast(
+        &self,
+        fb: &FactorBase<Divisor>,
+        d1: &Divisor,
+        d2: &Divisor,
+        n: &BigUint,
+        count: usize,
+        ic: &IcParams,
+        fast: &FastWalkParams,
+        lp: Option<&mut LargePrimes>,
+        seen: &mut HashSet<Vec<(usize, i64)>>,
+        header: Option<&Value>,
+    ) -> Option<Result<(Vec<Relation>, SearchStats), HgError>> {
+        let bc = super::binfast::BinCurve::from_curve(self)?;
+        Some(super::fastwalk::collect_dlp_relations(
+            self, &bc, fb, d1, d2, n, count, ic, fast, lp, seen, header,
+        ))
+    }
+
+    fn fast_engine(&self) -> Option<String> {
+        let bc = super::binfast::BinCurve::from_curve(self)?;
+        Some(format!(
+            "binfast: byte coefficients over F_2^{}, {} kernel, parallel walk",
+            bc.gf.k,
+            if bc.gf.uses_simd() { "AVX2" } else { "table" }
+        ))
+    }
+
     fn random_class(&self, genus: u32, rng: &mut StdRng) -> Divisor {
         self.random_element((genus as usize).min(3), rng)
     }
@@ -2342,6 +2471,15 @@ pub struct RunParams {
     /// Let rho walk on Frobenius classes when the curve is defined over a
     /// subfield (`--no-frobenius` turns it off for the plain reference).
     pub frobenius: bool,
+    /// Worker threads of the parallel relation search (0: every core).
+    pub threads: usize,
+    /// Use the byte engine and parallel walk when the curve qualifies
+    /// (hyperelliptic over `F_{2^k}`, `k ≤ 8`, genus `≤ 63`).
+    pub fast: bool,
+    /// JSON-lines file the walk relations are appended to and resumed from.
+    pub relations_file: Option<String>,
+    /// Progress lines on stderr about every this many seconds (0: off).
+    pub progress_seconds: f64,
 }
 
 impl Default for RunParams {
@@ -2366,6 +2504,10 @@ impl Default for RunParams {
             max_seconds: 3600.0,
             force: false,
             frobenius: true,
+            threads: 0,
+            fast: true,
+            relations_file: None,
+            progress_seconds: 0.0,
         }
     }
 }
@@ -2850,6 +2992,52 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
         let mut lp_reg = LargePrimes::new(fb.len(), params.large_primes);
         let lp_on = params.large_primes > 0;
         let max_rounds = if lp_on { 12 } else { 5 };
+        // Fast parallel walk (hyperelliptic over small binary fields) and
+        // its relation checkpoint.
+        let fast_params = FastWalkParams {
+            threads: params.threads,
+            checkpoint: params.relations_file.as_ref().map(std::path::PathBuf::from),
+            progress_seconds: params.progress_seconds,
+        };
+        let fast_engine = if params.fast {
+            prep.curve.fast_engine()
+        } else {
+            None
+        };
+        let use_fast = fast_engine.is_some();
+        let mut walk_seen: HashSet<Vec<(usize, i64)>> = HashSet::new();
+        let header = checkpoint_header(
+            &prep.description,
+            &planted.n,
+            &prep.curve.elem_json(&planted.d1),
+            &prep.curve.elem_json(&planted.d2),
+            bound,
+        );
+        let mut resumed = 0usize;
+        if let Some(path) = &params.relations_file {
+            if !use_fast {
+                return Err(
+                    "usage: --relations-file needs the fast walk (hyperelliptic over F_2^k, k <= 8, \
+                     without --no-fast)"
+                        .into(),
+                );
+            }
+            let (rels, skipped) = load_checkpoint(
+                std::path::Path::new(path),
+                &header,
+                prep.curve.field(),
+                &fb,
+                lp_on.then_some(&mut lp_reg),
+                &mut walk_seen,
+            )?;
+            resumed = rels.len();
+            if resumed > 0 || skipped > 0 {
+                notes.push(format!(
+                    "resumed {resumed} relations from {path} ({skipped} unreadable lines skipped)"
+                ));
+            }
+            anchor_rows.extend(rels);
+        }
         while rounds < max_rounds {
             rounds += 1;
             if source == RelationSource::Lines && !line_totals.stalled {
@@ -2888,16 +3076,35 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
                     .max(anchors_wanted.saturating_sub(anchor_rows.len())),
             };
             if walk_needed > 0 {
-                let (rels, stats) = collect_relations_lp(
-                    &prep.curve,
-                    &fb,
-                    Some((&planted.d1, &planted.d2, &planted.n)),
-                    walk_needed,
-                    &ic_params,
-                    lp_on.then_some(&mut lp_reg),
-                    &mut rng,
-                )
-                .map_err(err)?;
+                let fast_result = if use_fast {
+                    prep.curve.collect_dlp_fast(
+                        &fb,
+                        &planted.d1,
+                        &planted.d2,
+                        &planted.n,
+                        walk_needed,
+                        &ic_params,
+                        &fast_params,
+                        lp_on.then_some(&mut lp_reg),
+                        &mut walk_seen,
+                        Some(&header),
+                    )
+                } else {
+                    None
+                };
+                let (rels, stats) = match fast_result {
+                    Some(r) => r.map_err(err)?,
+                    None => collect_relations_lp(
+                        &prep.curve,
+                        &fb,
+                        Some((&planted.d1, &planted.d2, &planted.n)),
+                        walk_needed,
+                        &ic_params,
+                        lp_on.then_some(&mut lp_reg),
+                        &mut rng,
+                    )
+                    .map_err(err)?,
+                };
                 walk_totals.add(&stats);
                 anchor_rows.extend(rels);
             }
@@ -2927,7 +3134,9 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             anchors_wanted *= 2;
         }
         let rel_seconds = t_rel.elapsed().as_secs_f64() - la_seconds;
-        let rel_ops = prep.curve.group_ops() - ops_rel0;
+        // The fast walk counts its group operations itself.
+        let rel_ops =
+            prep.curve.group_ops() - ops_rel0 + if use_fast { walk_totals.walk_ops } else { 0 };
         // Replay a sample of the rows in the group.
         let ops_replay0 = prep.curve.group_ops();
         let mut replayed = 0usize;
@@ -2994,6 +3203,9 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             "line_smooth_rate_predicted": predicted.and_then(|c| c.line_smooth_probability),
             "line_smooth_rate_predicted_from_places": from_places_line,
             "walk": walk_totals.json(),
+            "walk_engine": fast_engine.clone().unwrap_or_else(|| "generic (single thread)".into()),
+            "walk_threads": if use_fast { fast_params.worker_count() } else { 1 },
+            "resumed_from_file": resumed,
             "walk_smooth_rate_predicted": predicted.map(|c| c.walk_smooth_probability),
             "walk_smooth_rate_predicted_from_places": from_places_walk,
             "replayed_in_group": replayed, "replay_failures": replay_failures,
@@ -3010,7 +3222,11 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             Value::Null
         };
         report["linear_algebra"] = json!({
-            "solver": "structured Gaussian elimination mod N, dense core",
+            "solver": if solve_stats.as_ref().is_some_and(|s| s.wiedemann_dim > 0) {
+                "structured Gaussian elimination mod N, Wiedemann finish"
+            } else {
+                "structured Gaussian elimination mod N, dense core"
+            },
             "rounds": rounds, "seconds": la_seconds, "stats": solve_stats,
         });
         report["index_calculus"] = json!({
@@ -3537,6 +3753,93 @@ pub fn instance_any(prep: &AnyPrepared) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The isomorphic monic model (`X = c x`, `Y = c^g y`) of a curve with
+    /// a non-monic `f`: the scaled curve is accepted, and two points put on
+    /// the given curve map to a divisor `(U, V)` with `U | V² + HV − F`,
+    /// over `F_1009` and over `F_{2^3}`.
+    #[test]
+    fn monic_model_maps_curve_and_divisors() {
+        let fields = [
+            Fp::new(1009).unwrap(),
+            Fp::new_ext(&BigUint::from(2u32), 3).unwrap(),
+        ];
+        for field in fields {
+            let mut rng = StdRng::seed_from_u64(77);
+            for _ in 0..20 {
+                let rnd = |rng: &mut StdRng| field.random(rng);
+                let g = 2usize;
+                let mut f: Vec<Fe> = (0..=2 * g + 1).map(|_| rnd(&mut rng)).collect();
+                let lead = loop {
+                    let c = rnd(&mut rng);
+                    if !field.canon(c).is_zero() && field.canon(c) != Fe::ONE {
+                        break c;
+                    }
+                };
+                f[2 * g + 1] = lead;
+                let h: Vec<Fe> = (0..=g).map(|_| rnd(&mut rng)).collect();
+                let hp = Poly::from_fe(h.clone(), &field);
+                // Points (x0, y0), (x1, y1): solve for f0, f1.
+                let (x0, x1) = loop {
+                    let (a, b) = (rnd(&mut rng), rnd(&mut rng));
+                    if a != b {
+                        break (a, b);
+                    }
+                };
+                let (y0, y1) = (rnd(&mut rng), rnd(&mut rng));
+                let rest = |x: Fe, f: &[Fe]| {
+                    let mut t = f.to_vec();
+                    t[0] = Fe::ZERO;
+                    t[1] = Fe::ZERO;
+                    Poly::from_fe(t, &field).eval(x, &field)
+                };
+                let need = |x: Fe, y: Fe, f: &[Fe]| {
+                    let lhs = field.add(field.mul(y, y), field.mul(hp.eval(x, &field), y));
+                    field.sub(lhs, rest(x, f))
+                };
+                let (r0, r1) = (need(x0, y0, &f), need(x1, y1, &f));
+                // f0 + f1 x = r at both points.
+                let f1 = field.div(field.sub(r1, r0), field.sub(x1, x0)).unwrap();
+                let f0 = field.sub(r0, field.mul(f1, x0));
+                f[0] = f0;
+                f[1] = f1;
+                let fp = Poly::from_fe(f.clone(), &field);
+                if HyperellipticCurve::with_h(field, hp.clone(), fp.clone()).is_err() {
+                    continue;
+                }
+                // u = (x − x0)(x − x1), v through both points.
+                let u = Poly::from_fe(vec![field.neg(x0), Fe::ONE], &field)
+                    .mul(&Poly::from_fe(vec![field.neg(x1), Fe::ONE], &field), &field);
+                let slope = field.div(field.sub(y1, y0), field.sub(x1, x0)).unwrap();
+                let v = Poly::from_fe(vec![field.sub(y0, field.mul(slope, x0)), slope], &field);
+                let mut spec = CurveSpec::new(Model::Hyperelliptic);
+                spec.f = Some(f.clone());
+                spec.h = Some(h.clone());
+                spec.d1 = Some((u.c.clone(), v.c.clone()));
+                let (out, note) = monic_hyperelliptic_spec(&spec, &field).unwrap();
+                assert!(note.contains("isomorphic monic model"));
+                let big_f = Poly::from_fe(out.f.clone().unwrap(), &field);
+                let big_h = Poly::from_fe(out.h.clone().unwrap(), &field);
+                assert!(big_f.is_monic() && big_f.degree() == Some(2 * g + 1));
+                HyperellipticCurve::with_h(field, big_h.clone(), big_f.clone()).unwrap();
+                let (uu, vv) = out.d1.clone().unwrap();
+                let (big_u, big_v) = (Poly::from_fe(uu, &field), Poly::from_fe(vv, &field));
+                assert!(big_u.is_monic() && big_u.degree() == Some(2));
+                let w = big_v
+                    .sqr(&field)
+                    .add(&big_h.mul(&big_v, &field), &field)
+                    .sub(&big_f, &field);
+                assert!(
+                    w.rem(&big_u, &field).is_zero(),
+                    "U does not divide V^2 + HV - F"
+                );
+                // The roots move by c: U(c·x0) = 0.
+                assert!(field
+                    .canon(big_u.eval(field.mul(lead, x0), &field))
+                    .is_zero());
+            }
+        }
+    }
 
     fn quick(model: Model, genus: Option<u32>, source: Option<Source>) -> Value {
         let mut spec = CurveSpec::new(model);

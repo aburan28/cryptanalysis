@@ -31,7 +31,9 @@ use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap};
 
 use num_bigint::BigUint;
-use num_traits::ToPrimitive;
+use num_traits::{One, ToPrimitive};
+use rand::rngs::StdRng;
+use rand::{RngCore, SeedableRng};
 use rayon::prelude::*;
 
 use super::fp::{Fe, Fp};
@@ -59,6 +61,13 @@ pub struct SparseStats {
     pub consistent: bool,
     /// Bits of the modulus `n`.
     pub modulus_bits: u32,
+    /// Iterative phase (large systems): the square system handed to
+    /// Wiedemann's algorithm after structured elimination (`0` when the
+    /// dense core or the elimination alone finished).
+    pub wiedemann_dim: usize,
+    pub wiedemann_nnz: usize,
+    pub wiedemann_matvecs: u64,
+    pub wiedemann_attempts: u32,
 }
 
 /// Result of [`solve_log_sparse`].
@@ -210,6 +219,142 @@ impl Ring for ModWide {
     }
 }
 
+/// `F_n` for an odd prime `2^64 ≤ n < 2^127` on Montgomery residues
+/// (`R = 2^128`): two-limb products instead of the four-limb [`ModWide`].
+struct Mod128 {
+    n: u128,
+    /// `−n^{-1} mod 2^128`.
+    ninv: u128,
+    /// `R² mod n`.
+    r2: u128,
+    /// `R mod n` (Montgomery one).
+    one: u128,
+}
+
+#[inline(always)]
+fn mul_wide(a: u128, b: u128) -> (u128, u128) {
+    // 128 × 128 → 256 bits as (hi, lo).
+    let (a0, a1) = (a as u64 as u128, a >> 64);
+    let (b0, b1) = (b as u64 as u128, b >> 64);
+    let p00 = a0 * b0;
+    let p01 = a0 * b1;
+    let p10 = a1 * b0;
+    let p11 = a1 * b1;
+    let mid = (p00 >> 64) + (p01 as u64 as u128) + (p10 as u64 as u128);
+    let lo = (p00 as u64 as u128) | (mid << 64);
+    let hi = p11 + (p01 >> 64) + (p10 >> 64) + (mid >> 64);
+    (hi, lo)
+}
+
+impl Mod128 {
+    fn new(n: &BigUint) -> Option<Mod128> {
+        if n.bits() > 127 || n.bits() < 2 || !n.bit(0) {
+            return None;
+        }
+        let n128 = n.to_u128()?;
+        // Newton iteration for n^{-1} mod 2^128.
+        let mut inv: u128 = 1;
+        for _ in 0..7 {
+            inv = inv.wrapping_mul(2u128.wrapping_sub(n128.wrapping_mul(inv)));
+        }
+        let r = (BigUint::one() << 128u32) % n;
+        let r2 = (&r * &r) % n;
+        Some(Mod128 {
+            n: n128,
+            ninv: inv.wrapping_neg(),
+            r2: r2.to_u128()?,
+            one: r.to_u128()?,
+        })
+    }
+
+    #[inline(always)]
+    fn redc(&self, hi: u128, lo: u128) -> u128 {
+        let m = lo.wrapping_mul(self.ninv);
+        let (mh, ml) = mul_wide(m, self.n);
+        let (_, carry) = lo.overflowing_add(ml);
+        // hi + mh + carry < 2n < 2^128 since n < 2^127.
+        let t = hi + mh + carry as u128;
+        if t >= self.n {
+            t - self.n
+        } else {
+            t
+        }
+    }
+
+    fn pow(&self, mut a: u128, mut e: u128) -> u128 {
+        let mut r = self.one;
+        while e > 0 {
+            if e & 1 == 1 {
+                r = self.mul(r, a);
+            }
+            a = self.mul(a, a);
+            e >>= 1;
+        }
+        r
+    }
+}
+
+impl Ring for Mod128 {
+    type E = u128;
+    const BYTES: usize = 16;
+    #[inline]
+    fn zero(&self) -> u128 {
+        0
+    }
+    #[inline]
+    fn is_zero(&self, a: u128) -> bool {
+        a == 0
+    }
+    #[inline]
+    fn add(&self, a: u128, b: u128) -> u128 {
+        let t = a + b;
+        if t >= self.n {
+            t - self.n
+        } else {
+            t
+        }
+    }
+    #[inline]
+    fn sub(&self, a: u128, b: u128) -> u128 {
+        if a >= b {
+            a - b
+        } else {
+            self.n - (b - a)
+        }
+    }
+    #[inline]
+    fn neg(&self, a: u128) -> u128 {
+        if a == 0 {
+            0
+        } else {
+            self.n - a
+        }
+    }
+    #[inline]
+    fn mul(&self, a: u128, b: u128) -> u128 {
+        let (hi, lo) = mul_wide(a, b);
+        self.redc(hi, lo)
+    }
+    fn inv(&self, a: u128) -> u128 {
+        self.pow(a, self.n - 2)
+    }
+    fn reduce_i64(&self, v: i64) -> u128 {
+        let m = (v as i128).rem_euclid(self.n as i128) as u128;
+        self.mul(m, self.r2)
+    }
+    fn reduce_big(&self, v: &BigUint) -> u128 {
+        let m = (v % self.n).to_u128().expect("below n");
+        self.mul(m, self.r2)
+    }
+    fn to_big(&self, a: u128) -> BigUint {
+        BigUint::from(self.redc(0, a))
+    }
+    #[inline]
+    fn is_one(&self, a: u128) -> bool {
+        a == self.one
+    }
+}
+
 /// A row: sorted `(column, value)` with nonzero values, plus its right side.
 #[derive(Clone, Debug)]
 struct Row<E> {
@@ -272,24 +417,60 @@ const DENSE_SWITCH_ENTRIES: usize = 40_000_000;
 /// sends the rest to the dense phase.
 const DENSE_SWITCH_ROW: usize = 400;
 
+/// Columns from which the solve finishes with Wiedemann's algorithm
+/// instead of a dense core (`HG_SPARSE_ITERATIVE_MIN` overrides).
+pub const ITERATIVE_MIN_COLUMNS: usize = 20_000;
+
+fn iterative_min_columns() -> usize {
+    std::env::var("HG_SPARSE_ITERATIVE_MIN")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(ITERATIVE_MIN_COLUMNS)
+}
+
 /// Solve for `x = log D₂` from `relations` over `fb_size` factor-base
 /// columns, modulo the prime `n < 2^256`. A modulus that is not a prime
 /// below `2^256` gives `x = None` and `consistent = false`.
+///
+/// Systems with at least [`ITERATIVE_MIN_COLUMNS`] columns stop the
+/// structured elimination where `live columns × live entries` is smallest
+/// and finish the remaining square system with Wiedemann's algorithm
+/// (Berlekamp–Massey on `uᵀAⁱb`), verified against every live row.
 pub fn solve_log_sparse(relations: &[Relation], fb_size: usize, n: &BigUint) -> SparseSolve {
+    solve_log_sparse_with(relations, fb_size, n, iterative_min_columns())
+}
+
+/// [`solve_log_sparse`] with an explicit threshold for the iterative finish.
+pub fn solve_log_sparse_with(
+    relations: &[Relation],
+    fb_size: usize,
+    n: &BigUint,
+    iterative_min: usize,
+) -> SparseSolve {
+    let iterative = fb_size >= iterative_min;
     let bits = n.bits() as u32;
     let (x, mut stats) = if let Some(n64) = n.to_u64() {
         if n64 < 2 {
             (None, bad_modulus(relations))
         } else {
             let ring = Mod64 { n: n64 };
-            let (x, s) = solve_core(&ring, relations, fb_size);
+            let (x, s) = solve_core(&ring, relations, fb_size, iterative);
             (x.map(|v| ring.to_big(v)), s)
         }
     } else {
+        if let Some(ring) = Mod128::new(n).filter(|_| crate::highgenus::fp::is_probable_prime(n)) {
+            let (x, s) = solve_core(&ring, relations, fb_size, iterative);
+            let mut s = s;
+            s.modulus_bits = bits;
+            return SparseSolve {
+                x: x.map(|v| ring.to_big(v)),
+                stats: s,
+            };
+        }
         match Fp::new_big(n) {
             Ok(f) => {
                 let ring = ModWide { f };
-                let (x, s) = solve_core(&ring, relations, fb_size);
+                let (x, s) = solve_core(&ring, relations, fb_size, iterative);
                 (x.map(|v| ring.to_big(v)), s)
             }
             Err(_) => (None, bad_modulus(relations)),
@@ -311,6 +492,7 @@ fn solve_core<R: Ring>(
     ring: &R,
     relations: &[Relation],
     fb_size: usize,
+    iterative: bool,
 ) -> (Option<R::E>, SparseStats) {
     let mut stats = SparseStats {
         rows_in: relations.len(),
@@ -393,6 +575,10 @@ fn solve_core<R: Ring>(
         .map(|(r, _)| r.entries.len())
         .sum();
     let mut dense = false;
+    // Iterative finish: stop where live columns × live entries is smallest.
+    let mut live_cols = (0..fb_size).filter(|&c| !done[c] && weight[c] > 0).count();
+    let mut best_cost = f64::INFINITY;
+    let mut to_iterative = false;
     while let Some(Reverse((w, c))) = heap.pop() {
         let cu = c as usize;
         if done[cu] || w != weight[cu] {
@@ -400,7 +586,17 @@ fn solve_core<R: Ring>(
         }
         if weight[cu] == 0 {
             done[cu] = true;
+            live_cols = live_cols.saturating_sub(1);
             continue;
+        }
+        if iterative {
+            let cost = live_cols as f64 * live_entries as f64;
+            if cost < best_cost {
+                best_cost = cost;
+            } else if w >= 3 && cost > 1.02 * best_cost {
+                to_iterative = true;
+                break;
+            }
         }
         // Live rows carrying c.
         let holders: Vec<u32> = {
@@ -417,6 +613,7 @@ fn solve_core<R: Ring>(
         if holders.is_empty() {
             done[cu] = true;
             weight[cu] = 0;
+            live_cols = live_cols.saturating_sub(1);
             continue;
         }
         let pivot = *holders
@@ -434,6 +631,7 @@ fn solve_core<R: Ring>(
             heap.push(Reverse((w, c)));
             break;
         }
+        let _ = w;
         // Normalize the pivot row so its c-entry is 1.
         let pc = rows[pivot as usize].coeff(c).expect("pivot carries c");
         let pinv = ring.inv(pc);
@@ -458,6 +656,7 @@ fn solve_core<R: Ring>(
             }
         }
         done[cu] = true;
+        live_cols = live_cols.saturating_sub(1);
         stats.eliminated_columns += 1;
         for &ri in &holders {
             if ri == pivot {
@@ -498,6 +697,9 @@ fn solve_core<R: Ring>(
         }
     }
 
+    if to_iterative || (iterative && dense) {
+        return iterative_finish(ring, &rows, &alive, xcol, ncols, stats);
+    }
     if dense {
         let live: Vec<usize> = (0..rows.len()).filter(|&i| alive[i]).collect();
         let mut cols: Vec<u32> = Vec::new();
@@ -560,6 +762,253 @@ fn solve_core<R: Ring>(
     }
     let x = if stats.consistent { x } else { None };
     (x, stats)
+}
+
+/// Finish a partly eliminated system with Wiedemann's algorithm: the live
+/// rows over their live columns (and `x`, last) are cut to a square system
+/// by dropping the longest surplus rows whose columns stay covered, solved,
+/// and the solution is checked against every live row.
+fn iterative_finish<R: Ring>(
+    ring: &R,
+    rows: &[Row<R::E>],
+    alive: &[bool],
+    xcol: u32,
+    ncols: usize,
+    mut stats: SparseStats,
+) -> (Option<R::E>, SparseStats) {
+    let live: Vec<usize> = (0..rows.len())
+        .filter(|&i| alive[i] && !rows[i].entries.is_empty())
+        .collect();
+    let mut pos = vec![u32::MAX; ncols];
+    let mut cols = 0u32;
+    for &ri in &live {
+        for &(j, _) in &rows[ri].entries {
+            if j != xcol && pos[j as usize] == u32::MAX {
+                pos[j as usize] = cols;
+                cols += 1;
+            }
+        }
+    }
+    let xpos = cols;
+    pos[xcol as usize] = xpos;
+    let dim = cols as usize + 1;
+    if live.len() < dim {
+        // Fewer live rows than unknowns: more relations are needed.
+        return (None, stats);
+    }
+    let mut wt = vec![0u32; dim];
+    for &ri in &live {
+        for &(j, _) in &rows[ri].entries {
+            wt[pos[j as usize] as usize] += 1;
+        }
+    }
+    let mut keep = vec![false; rows.len()];
+    for &ri in &live {
+        keep[ri] = true;
+    }
+    let mut surplus = live.len() - dim;
+    let mut order = live.clone();
+    order.sort_by_key(|&ri| Reverse(rows[ri].entries.len()));
+    for &ri in &order {
+        if surplus == 0 {
+            break;
+        }
+        if rows[ri]
+            .entries
+            .iter()
+            .all(|&(j, _)| wt[pos[j as usize] as usize] >= 2)
+        {
+            for &(j, _) in &rows[ri].entries {
+                wt[pos[j as usize] as usize] -= 1;
+            }
+            keep[ri] = false;
+            surplus -= 1;
+        }
+    }
+    let sel: Vec<usize> = live
+        .iter()
+        .copied()
+        .filter(|&ri| keep[ri])
+        .take(dim)
+        .collect();
+    let a: Vec<Vec<(u32, R::E)>> = sel
+        .iter()
+        .map(|&ri| {
+            let mut v: Vec<(u32, R::E)> = rows[ri]
+                .entries
+                .iter()
+                .map(|&(j, val)| (pos[j as usize], val))
+                .collect();
+            v.sort_unstable_by_key(|&(j, _)| j);
+            v
+        })
+        .collect();
+    let b: Vec<R::E> = sel.iter().map(|&ri| rows[ri].rhs).collect();
+    stats.wiedemann_dim = dim;
+    stats.wiedemann_nnz = a.iter().map(Vec::len).sum();
+    for attempt in 0..3u64 {
+        stats.wiedemann_attempts += 1;
+        let Some(z) = wiedemann(ring, &a, &b, 0x5eed_0000 + attempt, &mut stats) else {
+            continue;
+        };
+        let ok = live.par_iter().all(|&ri| {
+            let r = &rows[ri];
+            let acc = r.entries.iter().fold(ring.zero(), |acc, &(j, v)| {
+                ring.add(acc, ring.mul(v, z[pos[j as usize] as usize]))
+            });
+            acc == r.rhs
+        });
+        if ok {
+            stats.x_rows = 1;
+            return (Some(z[xpos as usize]), stats);
+        }
+        stats.consistent = false;
+        return (None, stats);
+    }
+    (None, stats)
+}
+
+fn matvec<R: Ring>(ring: &R, a: &[Vec<(u32, R::E)>], v: &[R::E]) -> Vec<R::E> {
+    a.par_iter()
+        .with_min_len(256)
+        .map(|row| {
+            row.iter().fold(ring.zero(), |acc, &(j, c)| {
+                ring.add(acc, ring.mul(c, v[j as usize]))
+            })
+        })
+        .collect()
+}
+
+/// Solve the square system `A z = b` by Wiedemann's algorithm: the
+/// sequence `sᵢ = uᵀAⁱb` (`i < 2·dim + 2`, `u` random), its minimal
+/// polynomial `P` by Berlekamp–Massey, and `z = −P(0)⁻¹ Σ_{k≥1} p_k A^{k−1} b`;
+/// `None` when `P(0) = 0` or `Az ≠ b` (a degenerate projection or a
+/// singular `A`).
+fn wiedemann<R: Ring>(
+    ring: &R,
+    a: &[Vec<(u32, R::E)>],
+    b: &[R::E],
+    seed: u64,
+    stats: &mut SparseStats,
+) -> Option<Vec<R::E>> {
+    let dim = b.len();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let u: Vec<R::E> = (0..dim)
+        .map(|_| ring.reduce_i64((rng.next_u64() >> 2) as i64))
+        .collect();
+    let dot = |x: &[R::E]| -> R::E {
+        x.par_iter()
+            .with_min_len(4096)
+            .zip(u.par_iter())
+            .map(|(&p, &q)| ring.mul(p, q))
+            .reduce(|| ring.zero(), |s, t| ring.add(s, t))
+    };
+    let len = 2 * dim + 2;
+    let mut seq = Vec::with_capacity(len);
+    let mut v = b.to_vec();
+    let verbose = std::env::var_os("HG_VERBOSE").is_some();
+    let t0 = std::time::Instant::now();
+    for i in 0..len {
+        seq.push(dot(&v));
+        stats.mulmods += dim as u64;
+        if i + 1 < len {
+            v = matvec(ring, a, &v);
+            stats.wiedemann_matvecs += 1;
+            stats.mulmods += stats.wiedemann_nnz as u64;
+        }
+        if verbose && i % 20_000 == 0 && i > 0 {
+            eprintln!(
+                "[wiedemann] sequence {i}/{len} ({:.0}s)",
+                t0.elapsed().as_secs_f64()
+            );
+        }
+    }
+    let (c, l) = berlekamp_massey(ring, &seq);
+    stats.mulmods += (len as u64) * (l as u64) * 2;
+    if verbose {
+        eprintln!(
+            "[wiedemann] minimal polynomial degree {l} of {dim} ({:.0}s)",
+            t0.elapsed().as_secs_f64()
+        );
+    }
+    // P(t) = Σ_k p_k t^k with p_k = C_{L−k}.
+    let p0 = c[l];
+    if l == 0 || ring.is_zero(p0) {
+        return None;
+    }
+    let mut z = vec![ring.zero(); dim];
+    let mut w = b.to_vec();
+    for k in 1..=l {
+        let pk = c[l - k];
+        if !ring.is_zero(pk) {
+            z.par_iter_mut()
+                .with_min_len(4096)
+                .zip(w.par_iter())
+                .for_each(|(zi, &wi)| *zi = ring.add(*zi, ring.mul(pk, wi)));
+            stats.mulmods += dim as u64;
+        }
+        if k < l {
+            w = matvec(ring, a, &w);
+            stats.wiedemann_matvecs += 1;
+            stats.mulmods += stats.wiedemann_nnz as u64;
+        }
+    }
+    let s = ring.neg(ring.inv(p0));
+    z.par_iter_mut().for_each(|zi| *zi = ring.mul(*zi, s));
+    let az = matvec(ring, a, &z);
+    stats.wiedemann_matvecs += 1;
+    if az != b {
+        return None;
+    }
+    Some(z)
+}
+
+/// Berlekamp–Massey over the field: the connection polynomial
+/// `C = 1 + C₁t + … + C_L t^L` (as a vector of length `L + 1`) of the
+/// shortest linear recurrence `s_n + Σ Cᵢ s_{n−i} = 0` (`n ≥ L`).
+fn berlekamp_massey<R: Ring>(ring: &R, s: &[R::E]) -> (Vec<R::E>, usize) {
+    let one = ring.reduce_i64(1);
+    let mut c: Vec<R::E> = vec![one];
+    let mut bpoly: Vec<R::E> = vec![one];
+    let mut l = 0usize;
+    let mut m = 1usize;
+    let mut bd = one;
+    for nn in 0..s.len() {
+        let top = l.min(c.len() - 1);
+        let d = if top > 2048 {
+            let tail = (1..top + 1)
+                .into_par_iter()
+                .with_min_len(1024)
+                .map(|i| ring.mul(c[i], s[nn - i]))
+                .reduce(|| ring.zero(), |x, y| ring.add(x, y));
+            ring.add(s[nn], tail)
+        } else {
+            (1..=top).fold(s[nn], |acc, i| ring.add(acc, ring.mul(c[i], s[nn - i])))
+        };
+        if ring.is_zero(d) {
+            m += 1;
+            continue;
+        }
+        let coef = ring.mul(d, ring.inv(bd));
+        let mut next = c.clone();
+        if next.len() < bpoly.len() + m {
+            next.resize(bpoly.len() + m, ring.zero());
+        }
+        for (i, &bv) in bpoly.iter().enumerate() {
+            next[i + m] = ring.sub(next[i + m], ring.mul(coef, bv));
+        }
+        if 2 * l <= nn {
+            l = nn + 1 - l;
+            bpoly = std::mem::replace(&mut c, next);
+            bd = d;
+            m = 1;
+        } else {
+            c = next;
+            m += 1;
+        }
+    }
+    c.resize(l + 1, ring.zero());
+    (c, l)
 }
 
 /// Gaussian elimination on a dense `rows × (xpos + 2)` matrix whose last
@@ -697,8 +1146,8 @@ mod tests {
             let field = Fp::new(n).unwrap();
             for seed in 0..4u64 {
                 let (rels, x) = planted(&field, 80, seed);
-                let (a, sa) = solve_core(&Mod64 { n }, &rels, 80);
-                let (b, sb) = solve_core(&ModWide { f: field }, &rels, 80);
+                let (a, sa) = solve_core(&Mod64 { n }, &rels, 80, false);
+                let (b, sb) = solve_core(&ModWide { f: field }, &rels, 80, false);
                 assert_eq!(a.map(Fe::from_u64), b, "n = {n}, seed {seed}");
                 assert_eq!(sa, sb, "n = {n}, seed {seed}");
                 if n > 1_000 {
@@ -804,5 +1253,93 @@ mod tests {
         let s = solve_log_sparse(&rels, 1, &n);
         assert_eq!(s.x, None);
         assert!(!s.stats.consistent);
+    }
+
+    /// The Montgomery ring below `2^127` agrees with the generic wide ring,
+    /// including on the 124-bit prime order of the JMS C124 Jacobian.
+    #[test]
+    fn mod128_agrees_with_the_wide_ring() {
+        let primes = [
+            (BigUint::from(1u32) << 127u32) - 1u32,
+            BigUint::parse_bytes(b"10633823966279326985483775888689817121", 10).unwrap(),
+            BigUint::parse_bytes(b"4951760157141611728579495009", 10).unwrap(),
+            BigUint::from((1u64 << 61) - 1),
+        ];
+        for n in &primes {
+            let field = Fp::new_big(n).unwrap();
+            let ring = Mod128::new(n).expect("odd modulus below 2^127");
+            let mut rng = StdRng::seed_from_u64(11);
+            for _ in 0..200 {
+                let a = field.random(&mut rng);
+                let b = field.random(&mut rng);
+                let (ma, mb) = (
+                    ring.reduce_big(&a.to_biguint()),
+                    ring.reduce_big(&b.to_biguint()),
+                );
+                assert_eq!(ring.to_big(ring.mul(ma, mb)), field.mul(a, b).to_biguint());
+                assert_eq!(ring.to_big(ring.add(ma, mb)), field.add(a, b).to_biguint());
+                assert_eq!(ring.to_big(ring.sub(ma, mb)), field.sub(a, b).to_biguint());
+                if !ring.is_zero(ma) {
+                    assert_eq!(ring.to_big(ring.mul(ring.inv(ma), ma)), BigUint::one());
+                }
+            }
+            for seed in 0..3u64 {
+                let (rels, _) = planted(&field, 90, 300 + seed);
+                let (a, sa) = solve_core(&ring, &rels, 90, false);
+                let (b, sb) = solve_core(&ModWide { f: field }, &rels, 90, false);
+                assert_eq!(a.map(|v| ring.to_big(v)), b.map(|v| v.to_biguint()));
+                assert_eq!(sa, sb, "{n}, seed {seed}");
+            }
+        }
+    }
+
+    /// Berlekamp–Massey finds the recurrence `s_n = s_{n−1} + s_{n−2}`.
+    #[test]
+    fn berlekamp_massey_finds_fibonacci() {
+        let ring = Mod64 { n: 1_000_003 };
+        let mut s = vec![ring.reduce_i64(1), ring.reduce_i64(1)];
+        for i in 2..20 {
+            s.push(ring.add(s[i - 1], s[i - 2]));
+        }
+        let (c, l) = berlekamp_massey(&ring, &s);
+        assert_eq!(l, 2);
+        let m1 = ring.neg(ring.reduce_i64(1));
+        assert_eq!(c, vec![ring.reduce_i64(1), m1, m1]);
+    }
+
+    /// The Wiedemann finish (forced from 1 column) recovers planted logs
+    /// modulo 61-, 93-, 124- and 255-bit primes and agrees with the dense
+    /// core whenever both determine `x`.
+    #[test]
+    fn wiedemann_finish_recovers_planted_logs() {
+        let primes = [
+            BigUint::from((1u64 << 61) - 1),
+            BigUint::parse_bytes(b"4951760157141611728579495009", 10).unwrap(),
+            BigUint::parse_bytes(b"10633823966279326985483775888689817121", 10).unwrap(),
+            (BigUint::from(1u32) << 255u32) - 19u32,
+        ];
+        for n in &primes {
+            let field = Fp::new_big(n).unwrap();
+            let (mut solved, mut iterated) = (0, 0);
+            for seed in 0..6u64 {
+                let fb = 600 + 200 * seed as usize;
+                let (rels, x) = planted(&field, fb, 500 + seed);
+                let it = solve_log_sparse_with(&rels, fb, n, 1);
+                let de = solve_log_sparse_with(&rels, fb, n, usize::MAX);
+                assert!(it.stats.consistent, "{n}: {:?}", it.stats);
+                if let Some(v) = &it.x {
+                    assert_eq!(v, &x.to_biguint(), "{n}, seed {seed}");
+                    solved += 1;
+                    if it.stats.wiedemann_dim > 0 {
+                        iterated += 1;
+                    }
+                }
+                if let (Some(a), Some(b)) = (&it.x, &de.x) {
+                    assert_eq!(a, b);
+                }
+            }
+            assert!(solved >= 4, "{n}: determined x in {solved} of 6");
+            assert!(iterated >= 3, "{n}: Wiedemann finished {iterated} of 6");
+        }
     }
 }

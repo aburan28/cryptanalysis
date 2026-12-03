@@ -149,6 +149,18 @@ struct IcArgs {
     /// Plain rho on subfield curves: do not walk on Frobenius classes.
     #[arg(long)]
     no_frobenius: bool,
+    /// Worker threads of the parallel relation search (0: every core). Used by the fast walk (hyperelliptic over F_2^k, k <= 8).
+    #[arg(long, default_value_t = 0)]
+    threads: usize,
+    /// Use the generic single-threaded walk even where the fast byte engine applies.
+    #[arg(long)]
+    no_fast: bool,
+    /// Append walk relations to this JSON-lines file and resume from it (fast walk only); the header ties it to the curve, N, D1, D2 and B.
+    #[arg(long)]
+    relations_file: Option<String>,
+    /// Print a progress line to stderr about every this many seconds (0: off).
+    #[arg(long, default_value_t = 0.0)]
+    progress: f64,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -350,6 +362,10 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         max_seconds: ic.max_seconds,
         force: ic.force,
         frobenius: !ic.no_frobenius,
+        threads: ic.threads,
+        fast: !ic.no_fast,
+        relations_file: ic.relations_file.clone(),
+        progress_seconds: ic.progress,
     })
 }
 

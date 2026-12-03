@@ -36,10 +36,12 @@
 //! no speed-up. Everything here is `[pcc:unverified]` until a claim record
 //! says otherwise.
 
+pub mod binfast;
 pub mod c34;
 pub mod cantor;
 pub mod cm_jacobi;
 pub mod ext;
+pub mod fastwalk;
 pub mod fp;
 pub mod fpext;
 pub mod ic;
