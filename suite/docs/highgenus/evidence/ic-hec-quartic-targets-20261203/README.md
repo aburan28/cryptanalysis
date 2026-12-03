@@ -84,3 +84,8 @@ and `base_point_moves_targets_consistently` in `quartic.rs` cover the rest:
 - additivity over 7–8 points through the chunked path above degree 6;
 - round trips of random classes;
 - consistency of `[D − deg D·Q]` with `[D − deg D·P₀] − deg D·[Q − P₀]`.
+
+Targets on curves whose order comes only from the relation lattice
+(`--order-from lattice`, or counting and BSGS above their caps) were added
+afterwards (workspace goal item 22):
+[`../ic-hec-lattice-targets-20261203/`](../ic-hec-lattice-targets-20261203/).
