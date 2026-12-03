@@ -2,15 +2,25 @@
 """The `ic hec` functional matrix (matrix.sh) as a table: every cell of every
 sweep, verified, skipped (with its reason) or failed, with its wall time,
 the run's own time and what the run left out (preparation, refused draws).
-Where the run before item 31 has the same cell, its wall time too.
-A sweep stopped by its time limit has no JSON; its finished cells are read
-from the .stderr lines. [pcc:unverified]
-Usage: matrix_table.py <out dir> [<before out dir>]; writes matrix.md and
-matrix.json next to the script."""
+Where the run before item 31 has the same cell, its wall time too, and
+with --previous the wall time of the same cell in an earlier matrix (a
+sweep there may have been split by a restart: trigonal-29-32 is matched by
+model and genus). A sweep stopped by its time limit has no JSON; its
+finished cells are read from the .stderr lines. Superelliptic cells with
+m = 2g + 1 (the n = 2 shapes) are marked "hyperelliptic engine" in odd
+characteristic. [pcc:unverified]
+Usage: matrix_table.py <out dir> [<before out dir>] [--previous <dir>];
+writes matrix.md and matrix.json next to the script."""
 import json, os, re, sys
 
-out = sys.argv[1]
-before = sys.argv[2] if len(sys.argv) > 2 else None
+argv = sys.argv[1:]
+previous = None
+if "--previous" in argv:
+    i = argv.index("--previous")
+    previous = argv[i + 1]
+    del argv[i:i + 2]
+out = argv[0]
+before = argv[1] if len(argv) > 1 else None
 here = os.path.dirname(os.path.abspath(__file__))
 
 line = re.compile(
@@ -77,11 +87,26 @@ for name in before_sw:
     for r in rows:
         before_rows[key(name, r)] = r
 
+family = lambda name: re.sub(r"-\d+-\d+$", "", name)
+previous_rows = {}
+if previous:
+    for name in sweeps(previous):
+        rows, _ = cells(previous, name)
+        for r in rows:
+            previous_rows[(family(name), r["model"], r["genus"])] = r
+
+
+def routed(r):
+    return (r["model"] == "superelliptic" and r.get("m") == 2 * r["genus"] + 1
+            and (r.get("p") or 3) % 2 == 1)
+
+
 table = []
 for name, (code, wall, args) in after_sw.items():
     rows, whole = cells(out, name)
     for r in rows:
         b = before_rows.get(key(name, r))
+        pr = previous_rows.get((family(name), r["model"], r["genus"]))
         table.append({
             "sweep": name, "sweep_exit": code, "model": r["model"], "genus": r["genus"],
             "m": r.get("m"), "p": r.get("p"), "seed": r.get("seed"),
@@ -97,6 +122,9 @@ for name, (code, wall, args) in after_sw.items():
             "before_seconds": b.get("seconds") if b else None,
             "before_p": b.get("p") if b else None,
             "before_seed": b.get("seed") if b else None,
+            "previous_status": pr.get("status") if pr else None,
+            "previous_seconds": pr.get("seconds") if pr else None,
+            "hyperelliptic_engine": routed(r) if r.get("status") == "complete" else None,
             "from_stderr": not whole,
         })
 json.dump(table, open(os.path.join(here, "matrix.json"), "w"), indent=1)
@@ -126,15 +154,26 @@ for t in table:
 out_()
 out_("Every cell (wall `s` is the cell's; `run` is `seconds_total`; `prep` is "
      "`seconds_prepare`; `drawn` is the refused draws; `before` is the same "
-     "cell on the binary before item 31, where it ran):")
+     "cell on the binary before item 31, where it ran" +
+     ("; `previous` is the same cell in the earlier matrix, `ref` meaning "
+      "it was refused there" if previous else "") +
+     "; `†` marks a superelliptic `n = 2` cell on the hyperelliptic engine):")
 out_()
-out_("| sweep | g | m | p | seed | N bits | status | s | run | prep | drawn | before s |")
-out_("|:--|--:|--:|--:|--:|--:|:--|--:|--:|--:|--:|--:|")
+out_("| sweep | g | m | p | seed | N bits | status | s | run | prep | drawn | before s |"
+     + (" previous s |" if previous else ""))
+out_("|:--|--:|--:|--:|--:|--:|:--|--:|--:|--:|--:|--:|" + ("--:|" if previous else ""))
 f = lambda x, d=1: "" if x is None else (f"{x:.{d}f}" if isinstance(x, float) else str(x))
 for t in table:
     st = t["status"] if t["status"] != "complete" else ("verified" if t["verified"] else "NOT verified")
     if t["from_stderr"]:
         st += " (stderr)"
+    if t["hyperelliptic_engine"]:
+        st += " †"
+    prev = ""
+    if previous:
+        prev = (" ref |" if t["previous_status"] == "skipped" and t["status"] != "skipped"
+                else f" {f(t['previous_seconds'])} |")
     out_(f"| {t['sweep']} | {t['genus']} | {f(t['m'])} | {f(t['p'])} | {f(t['seed'])} | "
          f"{f(t['n_bits'])} | {st} | {f(t['seconds'])} | {f(t['seconds_total'])} | "
-         f"{f(t['seconds_prepare'])} | {f(t['discarded_draws'])} | {f(t['before_seconds'])} |")
+         f"{f(t['seconds_prepare'])} | {f(t['discarded_draws'])} | {f(t['before_seconds'])} |"
+         + prev)
