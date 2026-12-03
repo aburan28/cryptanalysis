@@ -3872,6 +3872,9 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
     let mut subs: Vec<Value> = Vec::new();
     let mut residues: HashMap<&str, Vec<(BigUint, BigUint)>> = HashMap::new();
     let mut method_ops: HashMap<&str, u64> = HashMap::new();
+    // Sub-runs work on a copy of the curve, whose counter this one does
+    // not see: their group operations are added from their reports.
+    let mut sub_ops_total = 0u64;
     for (q, e) in &factors {
         let qe = q.pow(*e);
         let cof = &n / &qe;
@@ -3886,47 +3889,49 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 let t = curve.scalar_mul(&q.pow(e - 1 - k), &shifted);
                 let t0 = Instant::now();
                 let ops_before = curve.group_ops();
-                let (digit, how, detail) = if let Some(qs) = q.to_u64().filter(|&v| v < PH_BSGS_MAX)
-                {
-                    let d = bsgs(curve, &gamma, &t, qs).ok_or_else(|| {
-                        format!("baby-step giant-step found no logarithm modulo {q}")
-                    })?;
-                    (BigUint::from(d), "bsgs", Value::Null)
-                } else {
-                    let mut sub = prep.clone();
-                    sub.frobenius = None;
-                    sub.planted = Some(Planted {
-                        d1: gamma.clone(),
-                        d2: t.clone(),
-                        n: q.clone(),
-                        k: None,
-                    });
-                    let mut sp = params.clone();
-                    sp.index_calculus = method == "index_calculus";
-                    sp.rho = method == "rho";
-                    let report = run(sub, &sp)?;
-                    if report[method]["verified"] != true {
-                        return Err(format!(
-                            "the {method} sub-run modulo {q} did not verify (status {})",
-                            report["status"]
-                        ));
-                    }
-                    let rec = report[method]["recovered"]
-                        .as_str()
-                        .and_then(|s| s.parse::<BigUint>().ok())
-                        .ok_or_else(|| {
-                            format!("the {method} sub-run modulo {q} recovered nothing")
+                let (digit, how, detail, sub_ops) =
+                    if let Some(qs) = q.to_u64().filter(|&v| v < PH_BSGS_MAX) {
+                        let d = bsgs(curve, &gamma, &t, qs).ok_or_else(|| {
+                            format!("baby-step giant-step found no logarithm modulo {q}")
                         })?;
-                    let detail = json!({
-                        "status": report["status"],
-                        "factor_base": report["factor_base"]["size"],
-                        "relations": report["relations"]["total"],
-                        "group_ops": report[method]["group_ops"],
-                        "seconds": report["seconds_total"],
-                    });
-                    (rec, method, detail)
-                };
-                let used = curve.group_ops() - ops_before;
+                        (BigUint::from(d), "bsgs", Value::Null, 0)
+                    } else {
+                        let mut sub = prep.clone();
+                        sub.frobenius = None;
+                        sub.planted = Some(Planted {
+                            d1: gamma.clone(),
+                            d2: t.clone(),
+                            n: q.clone(),
+                            k: None,
+                        });
+                        let mut sp = params.clone();
+                        sp.index_calculus = method == "index_calculus";
+                        sp.rho = method == "rho";
+                        let report = run(sub, &sp)?;
+                        if report[method]["verified"] != true {
+                            return Err(format!(
+                                "the {method} sub-run modulo {q} did not verify (status {})",
+                                report["status"]
+                            ));
+                        }
+                        let rec = report[method]["recovered"]
+                            .as_str()
+                            .and_then(|s| s.parse::<BigUint>().ok())
+                            .ok_or_else(|| {
+                                format!("the {method} sub-run modulo {q} recovered nothing")
+                            })?;
+                        let detail = json!({
+                            "status": report["status"],
+                            "factor_base": report["factor_base"]["size"],
+                            "relations": report["relations"]["total"],
+                            "group_ops": report[method]["group_ops"],
+                            "seconds": report["seconds_total"],
+                        });
+                        let sub_ops = report[method]["group_ops"].as_u64().unwrap_or(0);
+                        (rec, method, detail, sub_ops)
+                    };
+                sub_ops_total += sub_ops;
+                let used = curve.group_ops() - ops_before + sub_ops;
                 *method_ops.entry(method).or_insert(0) += used;
                 x += &digit * q.pow(k);
                 subs.push(json!({
@@ -3980,12 +3985,15 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
         };
     }
     report["status"] = json!(if ok_all { "complete" } else { "failed" });
-    report["group_ops_total"] = json!(prep.curve.group_ops() - ops0);
+    report["group_ops_total"] = json!(prep.curve.group_ops() - ops0 + sub_ops_total);
     report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
-    report["notes"] = json!(vec![format!(
-        "Pohlig-Hellman over {} prime power(s) of N",
-        factors.len()
-    )]);
+    report["notes"] = json!(vec![
+        format!("Pohlig-Hellman over {} prime power(s) of N", factors.len()),
+        "a digit solved by a sub-run counts that run's group_ops (factor base and \
+         relations, or rho's set-up and walk) in group_ops_here, the method's total \
+         and group_ops_total; the projections and BSGS are counted on the curve"
+            .into(),
+    ]);
     Ok(report)
 }
 

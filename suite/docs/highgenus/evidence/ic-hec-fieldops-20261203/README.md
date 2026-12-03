@@ -140,3 +140,10 @@ usage errors.
 Plane-quartic targets were added afterwards (workspace goal item 21), with
 the base point as part of the target:
 [`../ic-hec-quartic-targets-20261203/`](../ic-hec-quartic-targets-20261203/).
+
+The `c_J` sample changed afterwards (workspace goal item 25): two random
+classes and a chain of additions instead of 64 random classes. The values
+above are for the old sample. At large fields the value is the same; at
+small fields it moved by at most 1% on most curves, but by +33% on genus 12
+over a small field:
+[`../ic-hec-cj-calibration-20261203/`](../ic-hec-cj-calibration-20261203/).

@@ -1114,6 +1114,25 @@ fn pohlig_hellman_on_composite_orders() {
     );
     assert!(subs.iter().any(|s| s["solver"] == "bsgs"), "{v:#}");
     assert!(v["group"]["factorization"].as_array().unwrap().len() >= 2);
+    // A sub-run's group operations are counted (they run on a copy of the
+    // curve, and were missing before).
+    let mut per_method = std::collections::HashMap::new();
+    for s in subs {
+        let here = s["group_ops_here"].as_u64().unwrap();
+        if let Some(sub) = s["sub_run"]["group_ops"].as_u64() {
+            assert!(sub > 0 && here >= sub, "{s:#}");
+        }
+        *per_method.entry(s["for"].as_str().unwrap()).or_insert(0u64) += here;
+    }
+    for m in ["index_calculus", "rho"] {
+        assert_eq!(
+            v[m]["group_ops"].as_u64(),
+            per_method.get(m).copied(),
+            "{m}"
+        );
+    }
+    let total = v["group_ops_total"].as_u64().unwrap();
+    assert!(total >= per_method.values().sum::<u64>(), "{v:#}");
 
     let (code, v) = hec(&[
         "rho",
@@ -1528,7 +1547,15 @@ fn field_operations_are_counted_per_phase() {
         let four = run("4", args);
         solved(&one);
         let f = &one["field_ops"];
-        assert_eq!(f, &four["field_ops"], "{args:?}");
+        // Every count is deterministic; only the calibration's wall time
+        // (c_j.seconds) may differ.
+        let counts = |v: &Value| {
+            let mut v = v.clone();
+            let secs = v["c_j"].as_object_mut().unwrap().remove("seconds");
+            assert!(secs.is_some_and(|s| s.as_f64().is_some()), "{v:#}");
+            v
+        };
+        assert_eq!(counts(f), counts(&four["field_ops"]), "{args:?}");
         assert_eq!(one["rho"]["field_ops"], four["rho"]["field_ops"]);
         assert_eq!(f["rho"], one["rho"]["field_ops"]);
         let cj = f["c_j"]["add_mul"].as_f64().unwrap();

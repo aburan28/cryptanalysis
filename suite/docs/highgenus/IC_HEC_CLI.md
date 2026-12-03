@@ -303,6 +303,20 @@ factorization (`group.factorization`) and the combined logarithm under
 `index_calculus` / `rho` (`"via": "pohlig-hellman"`). `N` must factor by
 trial division and Brent rho; an unfactored order is an error.
 
+Group operations of a Pohlig–Hellman report:
+
+- `group_ops_here` of a subproblem counts its digit's solve: BSGS on the
+  curve, or the sub-run's `group_ops` (factor base and relations for index
+  calculus; set-up and walk for rho).
+- The method totals (`index_calculus.group_ops`, `rho.group_ops`) are sums
+  of `group_ops_here`.
+- `group_ops_total` adds the projections `(N/q^e)·D` and digit shifts.
+
+Sub-runs work on a copy of the curve. Before item 25 their group
+operations were missing from all three counts: a genus-3 run reported 5
+operations for the index calculus, where its 31-bit sub-run did 22 005
+([evidence](evidence/ic-hec-cj-calibration-20261203/)). `[pcc:unverified]`
+
 ## Characteristic 2 and extension fields
 
 - `--field p^k` (or a prime) selects `F_q`: binary fields `F_{2^k}` for
@@ -444,8 +458,20 @@ The section gives:
 - the counts by phase: `factor_base` (built and ordered), `relations`
   (with the descent and the check of the solution), `replay`, and rho;
 - `c_j`: products and inversions of one addition and of one doubling,
-  averaged over 64 random classes drawn from their own seeded stream, so
-  the run's other streams are unchanged;
+  averaged over 64 classes: two random classes drawn from their own seeded
+  stream (the run's other streams are unchanged) and the chain
+  `x_{i+2} = x_{i+1} + x_i`. `c_j.seconds` is the calibration's wall time;
+  it is left out of the run's group-operation and field-operation counts.
+  - Before item 25 the sample was 65 random classes. Drawing one means
+    finding places by root finding over extension fields, which at 256
+    bits took most of a rho command (47.0 of 48.0 s on the forms engine;
+    now 2.2 s).
+  - At large fields `c_J` is unchanged. At small fields it moved by at most
+    1% on most curves, but by +33% on genus 12 over a small field and
+    −7.6% on the `F_103` quartic.
+  - On the genus-12 curve the new value is within 1% of the products per
+    operation of rho's walk; the old one was 24% low
+    ([evidence](evidence/ic-hec-cj-calibration-20261203/)). `[pcc:unverified]`
 - `index_calculus_in_additions` and `rho_in_additions`: products divided by
   `c_j.add_mul`. These put relation search, descent and rho on one scale,
   in the unit of a Jacobian addition (what ecbench §7a calls one GAE on a
@@ -467,7 +493,7 @@ products and 11 inversions per addition. The index calculus did 21 543
 group operations and 8.8·10⁶ products, which is 37 701 additions'
 worth: relation testing costs about as much again as the group operations.
 Rho did 63 104 operations, 64 338 additions' worth. On a plane quartic over
-`F_31`, `c_J` is about 4 200 products (dense linear algebra).
+`F_31`, `c_J` is about 4 300 products (dense linear algebra).
 
 With `--relations lines` on the same instance, the index calculus did only
 3 050 group operations, but 38 757 additions' worth of products. The line
