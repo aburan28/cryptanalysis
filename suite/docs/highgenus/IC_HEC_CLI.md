@@ -39,6 +39,11 @@ ca-ic hec rho --source subfield --genus 2 --field 2^127 --n-bits 20,32
 ca-ic hec run --genus 3 --n-bits 30,40 --subgroup full --rho  # composite order: Pohlig-Hellman
 ca-ic hec sweep --models hyperelliptic --genera 2..32
 ca-ic hec sweep --models picard,quartic-y4,trigonal --genera 3..12 --rho
+# genus 31 over F_2^4 (JMS 2001 curve C124, 124-bit N), resumable, all cores:
+ca-ic hec run --source custom --field 2^4 --f <F> --h <H> --order <2r> --bound 5 --force \
+    --max-trials 9000000000 --progress 120 --relations-file c124.rel --json --out c124.json
+# then an unknown-logarithm target from a public label, reusing those relations:
+ca-ic hec run ... --challenge "<label>" --reuse-relations c124.rel --reuse-log <k of the first run>
 ```
 
 `--json` prints the report, `--out FILE` writes it (never overwriting), as for
@@ -289,14 +294,90 @@ plan; the report re-evaluates it on the counted places
 places, `B` is raised (the curve `y² = x¹¹ + a` over `F_23` has two rational
 places).
 
+## Binary fields at record scale (`binfast`)
+
+For `y² + h(x)y = f(x)` over `F_{2^k}` with `k ≤ 8`, `h ≠ 0` and genus at
+most 63, the walk runs on a dedicated engine,
+[`binfast.rs`](../../src/highgenus/binfast.rs) with the parallel walk of
+[`fastwalk.rs`](../../src/highgenus/fastwalk.rs); the report names it in
+`relations.walk_engine`, and `--no-fast` keeps the generic walk.
+
+- **Arithmetic.** One byte per coefficient and fixed 320-byte polynomials.
+  Products in `F_{2^k}` come from a 64 KB table; `a ← a + c·b` on a whole
+  polynomial is two 16-entry nibble tables per scalar and AVX2 `pshufb`
+  (a table loop without AVX2, or with `HG_BINFAST_SCALAR=1`).
+- **Group law.** Cantor composition in Koblitz's form, with the coprime case
+  `u = u₁u₂` taken directly, and reduction by the continued-fraction
+  (Tenner) recurrence `u_{i+1} = u_{i−1} + q_i(v_i + v_{i−1})` instead of
+  dividing `f − hv − v²`. Unit tests check sums, doublings, negation, shared
+  factors, scalar multiples and 300-step walks against the generic engine.
+- **Smoothness.** With `X_i = x^{q^i} mod u`, the product
+  `∏_{B/2 < i ≤ B} (X_i − x) mod u` is zero exactly when a squarefree `u`
+  is `B`-smooth; a `u` with repeated factors is tested on the `2^e`-th power
+  of that product, `2^e ≥ deg u`. Only the smooth ones are factored, by the
+  generic engine, which also gives the places of the relation.
+- **Walk.** The `r`-adding walk (`r = --branches`, at least 4) with steps
+  `a_j D₁ + b_j D₂` on `--threads` workers (0: every core). Each worker has
+  its own seed, derived from `--run-seed` and its index, and its own start
+  `a₀D₁ + b₀D₂`, and tracks how often it took each step, which gives `α` and
+  `β` of every relation. Duplicate relations are dropped across workers.
+- **`--relations-file FILE`.** Every relation is appended to a JSON-lines
+  file whose header (`ic.hec.relations/v1`) names the curve, `N`, `D₁`,
+  `D₂` and `B`. Running the same command again resumes from it and
+  collects only the rest. A file from another run (another curve, target,
+  bound or seed) is refused.
+- **`--progress S`** prints an `[ic-fast]` line (trials, rate, relations,
+  trials per relation, estimated time left) every `S` seconds on stderr.
+- **Non-monic `f`.** A custom curve whose `f` has leading coefficient
+  `c ≠ 1` is replaced by its isomorphic monic model `X = c·x`, `Y = c^g·y`
+  (`F(X) = c^{2g} f(X/c)`, `H(X) = c^g h(X/c)`); given `--d1/--d2` are
+  mapped the same way, and `shape.curve` records the given equation.
+- **Linear algebra.** Moduli below `2^127` use a two-limb Montgomery ring.
+  From 20,000 columns (`HG_SPARSE_ITERATIVE_MIN` overrides), structured
+  elimination stops where `live columns × live entries` is smallest and
+  Wiedemann's algorithm finishes the square system that is left:
+  Berlekamp–Massey on `uᵀAⁱb` (`2·dim + 2` terms, parallel products), up to
+  three projections `u`, the solution checked against every live row;
+  `linear_algebra.stats.wiedemann_*` gives its dimension, entries and
+  products. As in every run, the recovered logarithm is then checked in the
+  group, `D₂ = k·D₁`.
+
+### The genus-31 curves of Jacobson, Menezes and Stein
+
+Jacobson, Menezes and Stein ("Solving elliptic curve discrete logarithm
+problems using Weil descent", 2001, Table 1) give four genus-31 curves
+`C62`, `C93`, `C124`, `C155` over `F_{2^2}`, `F_{2^3}`, `F_{2^4}`,
+`F_{2^5}`. Each is the Weil-descent image of an elliptic curve over
+`F_{2^{31k}}`, and each Jacobian has order `2r` with `r` prime of 61, 93,
+124 and 155 bits. They solved the hyperelliptic DLP on the first three,
+`C124` with relations from about 200 processors. The coefficients, in the
+paper's field basis (`w² + w + 1`, `w³ + w + 1`, `w⁴ + w + 1`,
+`w⁵ + w² + 1`, which is also the CLI's choice), are in
+[`evidence/ic-hec-jms-20261203/`](evidence/ic-hec-jms-20261203/) with the
+commands and reports. The runs plant their own `D₂ = k·D₁` (seed 1) in the
+order-`r` subgroup. That is a hyperelliptic DLP on the published curve, not
+the elliptic-curve instance of the paper, and the descent map from the
+elliptic curve is not part of the CLI.
+
+`--challenge LABEL` draws a `D₂` from SHA-256 of a public label instead,
+whose logarithm nobody knows; `--reuse-relations FILE --reuse-log K` turns
+the relations of a solved run into rows in `D₁` alone (`α + βK`, after
+checking `K·D₁` against the file's `D₂`), so such a target costs a few fresh
+relations and the linear algebra. The labels of the JMS challenge targets
+were committed before they were drawn
+([`CHALLENGE.md`](evidence/ic-hec-jms-20261203/CHALLENGE.md)); the
+results are in the evidence directory's README.
+
 ## Report (`ic.hec.run/v1`)
 
 `shape` (model, genus, `p`, `m`, `deg f`, curve, line degree and residual),
 `group` (order, source, `N`), `instance` (`D₁`, `D₂`, planted `k`), `plan`
 (relation source, bound, candidates), `factor_base` (size, by degree),
 `relations` (vertical, homogeneous, anchored, line and walk counters,
-measured and predicted smooth rates, replay), `large_primes`,
-`linear_algebra` (rows, columns, sparse eliminations, dense core),
+measured and predicted smooth rates, replay, `walk_engine`, `walk_threads`,
+`resumed_from_file`), `large_primes`,
+`linear_algebra` (rows, columns, sparse eliminations, dense core or
+Wiedemann finish),
 `index_calculus` (recovered `k`, verified, matches planted, group operations,
 trials), `rho` (when asked), `notes`, `curve_draws`, `status`.
 
@@ -379,8 +460,8 @@ over `F_{2^127}` and a characteristic-2 curve without `h` refused.
   `F_{p^k}` with `p < 2^64` and `k·⌈log₂ p⌉ ≤ 256`); the characteristic must
   not divide `m`, except for `y² + hy = f` in characteristic 2; prime
   `5 ≤ N < 2^256` for one index-calculus solve (composite orders through
-  Pohlig–Hellman, above); dense-core linear algebra after structured
-  elimination. Runs beyond the predicted-cost limits are refused (see
+  Pohlig–Hellman, above); structured elimination, then a dense core or,
+  from 20,000 columns, Wiedemann. Runs beyond the predicted-cost limits are refused (see
   "Field and subgroup sizes").
 - The relation-lattice order is a certified multiple of the exponent of
   `⟨FB⟩`, not `#Jac`; `--lattice-fb-cap` (600) bounds the minors.
