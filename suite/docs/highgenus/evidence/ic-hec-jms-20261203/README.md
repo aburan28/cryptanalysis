@@ -30,10 +30,22 @@ instance of the paper and the Weil-descent map to it are not reproduced.
 - `cNN-run.json`: the planted run; `cNN-challenge.json`: the challenge run
   reusing its relations; `*.log`: stderr with the `[ic-fast]` progress
   lines (runs shorter than the progress interval have none).
-- `cNN-rel.jsonl.gz`, `cNN-challenge-rel.jsonl.gz`: the relation files.
-  Each has an `ic.hec.relations/v1` header line, then one relation per
+- `cNN-challenge-rel.jsonl.gz`: the fresh relations of each challenge run.
+  The file has an `ic.hec.relations/v1` header line, then one relation per
   line. Rerunning the same command with the uncompressed file resumes the
   run or replays its linear algebra.
+- The planted runs' relation files are data files that the repository's
+  policy keeps in the artifact store, not in Git, and this session had no
+  store credentials. They are listed by SHA-256 of the uncompressed file
+  (lines include the header) and are not uploaded yet:
+
+  | file | lines | SHA-256 |
+  |:--|--:|:--|
+  | `c62.rel` | 1,672 | `3c6668d393d794099d4a0e5d30ee86419e15f45b9de5a166d57ac907be0a7243` |
+  | `c93.rel` | 3,897 | `b6e19225b1878110f9b7df832ae24f3cdff6f5b80335b527862d93557c63a9aa` |
+
+  The reports alone carry everything `verify_jms.py` needs to check a
+  result: the curve, `D₁`, `D₂` and `k`.
 - `c62-generic-run.json`: C62 on the generic single-threaded walk, from
   commit `ddc068838` before this work (clean tree), for comparison.
 - `c93-wiedemann-run.json`: the C93 relations of `c93-rel.jsonl.gz`
