@@ -548,12 +548,46 @@ fn sweep_row(model: Model, g: u32, v: &Value, seconds: f64) -> Value {
         "ic_over_rho_at_0_01_1_gae": band.as_ref().map(|(r, _)| r.clone()),
         "band_order": band.map(|(_, o)| o),
         "seconds_total": v["seconds_total"],
+        "seconds_prepare": v["seconds_prepare"],
+        "discarded_draws": v["discarded_draws"].as_array().map(|a| a.len()),
+        "seconds_with_draws": v["seconds_with_draws"],
         "seconds": seconds,
     });
     if let (Some(a), Value::Object(b)) = (row.as_object_mut(), costs) {
         a.extend(b);
     }
     row
+}
+
+/// The time `seconds_total` leaves out: the reported draw's preparation
+/// (curve, order, instance) and the random-curve draws refused before it.
+fn print_discarded_draws(report: &Value) {
+    if let Some(s) = report["seconds_prepare"].as_f64() {
+        println!(
+            "Prepared in {s:.2}s (curve, order by counting or BSGS, instance; not in the run's time)"
+        );
+    }
+    let Some(d) = report["discarded_draws"]
+        .as_array()
+        .filter(|d| !d.is_empty())
+    else {
+        return;
+    };
+    let secs: f64 = d.iter().filter_map(|x| x["seconds"].as_f64()).sum();
+    println!(
+        "Discarded draws: {} ({:.2}s; with them the run took {:.2}s)",
+        d.len(),
+        secs,
+        report["seconds_with_draws"].as_f64().unwrap_or(0.0)
+    );
+    for x in d {
+        println!(
+            "  seed {}: {} ({:.2}s)",
+            x["seed"],
+            x["reason"].as_str().unwrap_or("?"),
+            x["seconds"].as_f64().unwrap_or(0.0)
+        );
+    }
 }
 
 fn subgroup_of(text: &str) -> Result<bool, String> {
@@ -987,6 +1021,7 @@ pub fn display(report: &Value) {
                 for n in report["notes"].as_array().into_iter().flatten() {
                     println!("Note: {}", n.as_str().unwrap_or(""));
                 }
+                print_discarded_draws(report);
                 println!(
                     "Status: {} in {:.3}s [pcc:unverified]",
                     report["status"].as_str().unwrap_or("?"),
@@ -1070,6 +1105,7 @@ pub fn display(report: &Value) {
             for note in report["notes"].as_array().into_iter().flatten() {
                 println!("Note: {}", note.as_str().unwrap_or(""));
             }
+            print_discarded_draws(report);
             println!(
                 "Status: {} in {:.3}s [pcc:unverified]",
                 report["status"].as_str().unwrap_or("?"),

@@ -1631,6 +1631,123 @@ fn exact_orders_by_baby_step_giant_step() {
     assert_eq!(code, Some(2), "{v:#}");
 }
 
+/// `--order-from auto` skips BSGS when the interval is predicted wider than
+/// `2·q^g` (a unique order needs a class order above half the width), and
+/// `--order-from bsgs` still runs it; either skips it above `2^31` predicted
+/// field products; a random run reports the draws it refused and the time
+/// it spent preparing (workspace goal item 31).
+#[test]
+fn hopeless_bsgs_is_skipped_and_refused_draws_are_reported() {
+    // Genus 13 over F_3: the interval is about 10^5·q^g wide.
+    let g13 = [
+        "--genus", "13", "--p", "3", "--source", "random", "--seed", "1",
+    ];
+    let (code, v) = hec(&[&["inspect"][..], &g13[..]].concat());
+    assert_eq!(code, Some(0), "{v:#}");
+    let curve = v["shape"]["curve"].as_str().unwrap();
+    assert!(curve.contains("BSGS skipped"), "{curve}");
+    assert!(v["order_source"].is_null(), "{v:#}");
+    assert!(v["plan_lattice"].is_object(), "{v:#}");
+    // Genus 7 over F_17: about 3·q^g wide; auto skips it, and the search
+    // `--order-from bsgs` asks for ends with 32 candidates.
+    let g7 = [
+        "--genus", "7", "--p", "17", "--source", "random", "--seed", "1",
+    ];
+    for (of, said) in [("auto", "above 2*q^g"), ("bsgs", "BSGS order not unique")] {
+        let (code, v) = hec(&[&["inspect"][..], &g7[..], &["--order-from", of][..]].concat());
+        assert_eq!(code, Some(0), "{v:#}");
+        let curve = v["shape"]["curve"].as_str().unwrap();
+        assert!(
+            curve.contains(said) && curve.contains("interval"),
+            "{of}: {curve}"
+        );
+    }
+    // A trigonal genus-5 curve over F_211: a small width, but about 390 000
+    // group operations of about 47 000 products each, above 2^31 products
+    // whichever source is asked for.
+    for of in ["auto", "bsgs"] {
+        let (code, v) = hec(&[
+            "inspect",
+            "--model",
+            "trigonal",
+            "--genus",
+            "5",
+            "--field",
+            "211",
+            "--seed",
+            "1",
+            "--order-from",
+            of,
+        ]);
+        assert_eq!(code, Some(0), "{v:#}");
+        let curve = v["shape"]["curve"].as_str().unwrap();
+        assert!(
+            curve.contains("BSGS skipped") && curve.contains("above 2^31"),
+            "{of}: {curve}"
+        );
+    }
+    // A small width still gets its exact order by BSGS.
+    let (code, v) = hec(&["inspect", "--genus", "4", "--p", "31"]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert!(
+        v["order_source"]
+            .as_str()
+            .is_some_and(|s| s.starts_with("baby-step giant-step")),
+        "{v:#}"
+    );
+    // No draw of the genus-13 curve reaches 16 bits: six refused draws,
+    // then the largest is run again.
+    let (code, v) = hec(&[&["run"][..], &g13[..]].concat());
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert_eq!(v["curve_draws"], 7, "{v:#}");
+    let d = v["discarded_draws"].as_array().unwrap();
+    assert_eq!(d.len(), 6, "{v:#}");
+    for (i, x) in d.iter().enumerate() {
+        assert_eq!(x["seed"], 1 + i as u64, "{x}");
+        assert!(
+            x["reason"]
+                .as_str()
+                .is_some_and(|r| r.starts_with("subgroup too small")),
+            "{x}"
+        );
+        assert!(x["seconds"].as_f64().is_some(), "{x}");
+    }
+    let total = v["seconds_total"].as_f64().unwrap();
+    let prepare = v["seconds_prepare"].as_f64().unwrap();
+    assert!(
+        v["seconds_with_draws"].as_f64().unwrap() >= total + prepare,
+        "{v:#}"
+    );
+    // A draw accepted at once refuses none.
+    let (code, v) = hec(&["run", "--genus", "4", "--p", "31", "--source", "random"]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(
+        v["discarded_draws"].as_array().map(|a| a.len()),
+        Some(0),
+        "{v:#}"
+    );
+    // With a counted order the curve is drawn again before the run, and
+    // its description says how often: seed 1 takes the third draw, seed 2
+    // the first; no genus-2 order over F_101 has a 15-bit prime factor, so
+    // all 32 draws are made and the largest subgroup taken.
+    let draws = |seed: &str, bits: &str| -> String {
+        let (code, v) = hec(&[
+            "instance", "--genus", "2", "--p", "101", "--source", "random", "--seed", seed,
+            "--n-bits", bits,
+        ]);
+        assert_eq!(code, Some(0), "{v:#}");
+        v["shape"]["curve"].as_str().unwrap().to_string()
+    };
+    assert!(draws("1", "12,20").contains("[the last of 3 curve draws:"));
+    assert!(!draws("2", "12,20").contains("curve draws"));
+    let all = draws("1", "15,20");
+    assert!(
+        all.contains("(the largest subgroup) of 32 curve draws:") && all.contains("15 bits"),
+        "{all}"
+    );
+}
+
 /// F_q products and inversions per phase, `c_J` from 64 additions and 64
 /// doublings, and the index calculus and rho in additions-equivalent; the
 /// counts are the same with one rayon thread and with four.
@@ -1917,6 +2034,13 @@ fn a_sweep_takes_the_run_options_and_prices_its_rows() {
     assert_eq!(r["ic_matches_planted"], true, "{r:#}");
     assert!(r["ph_ic_sub_runs"].as_u64().unwrap() >= 1, "{r:#}");
     assert!(r["factor_base"].as_u64().unwrap() > 0, "{r:#}");
+    // A random curve: its refused draws and the wall time with them.
+    assert!(r["discarded_draws"].as_u64().is_some(), "{r:#}");
+    assert!(r["seconds_prepare"].as_f64().is_some(), "{r:#}");
+    assert!(
+        r["seconds_with_draws"].as_f64().unwrap() >= r["seconds_total"].as_f64().unwrap(),
+        "{r:#}"
+    );
     assert!(r["order_phase_mulmods"].as_u64().unwrap() > 0, "{r:#}");
     assert_eq!(
         r["ic_order_phase_mulmods"], r["order_phase_mulmods"],

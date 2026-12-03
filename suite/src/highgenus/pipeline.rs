@@ -988,6 +988,27 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             let mut best: Option<AnyPrepared> = None;
             let mut last_err = String::new();
             let first = rng.clone();
+            let t_draws = Instant::now();
+            // The draws before the one taken, on its description (each paid
+            // for its order by counting or BSGS).
+            let redrawn = |mut prep: AnyPrepared, draw: usize, taken: &str| {
+                if draw > 0 {
+                    let note = format!(
+                        " [{taken} of {} curve draws: the others were refused or their orders \
+                         had no prime factor of at least {lo} bits; {:.2}s for all of them]",
+                        draw + 1,
+                        t_draws.elapsed().as_secs_f64()
+                    );
+                    match &mut prep {
+                        AnyPrepared::Hec(p) => p.description.push_str(&note),
+                        AnyPrepared::Super(p) => p.description.push_str(&note),
+                        AnyPrepared::Quartic(p) => p.description.push_str(&note),
+                        AnyPrepared::PlaneQuartic(p) => p.description.push_str(&note),
+                    }
+                }
+                prep
+            };
+            let mut best_draw = 0;
             for draw in 0..draws {
                 let mut rng = if draw == 0 {
                     first.clone()
@@ -1087,8 +1108,8 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                         let n_bits = planted_bits(&prep);
                         match n_bits {
                             // Order unknown until relations: take the curve.
-                            None => return Ok(prep),
-                            Some(b) if b >= lo => return Ok(prep),
+                            None => return Ok(redrawn(prep, draw, "the last")),
+                            Some(b) if b >= lo => return Ok(redrawn(prep, draw, "the last")),
                             Some(b) => {
                                 if best
                                     .as_ref()
@@ -1096,6 +1117,7 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                                     .is_none_or(|old| b > old)
                                 {
                                     best = Some(prep);
+                                    best_draw = draw;
                                 }
                             }
                         }
@@ -1108,7 +1130,15 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             } else {
                 last_err
             })?;
-            Ok(any)
+            Ok(if draws > 1 {
+                redrawn(
+                    any,
+                    draws - 1,
+                    &format!("draw {} (the largest subgroup)", best_draw + 1),
+                )
+            } else {
+                any
+            })
         }
     }
 }
@@ -1888,7 +1918,15 @@ fn finish_custom<C: IndexCalculusCurveExt>(
         prep.order_source =
             Some("L-polynomial by point counting over F_{q^d}, d <= g (exact #Jac)");
     } else if let Some(found) = matches!(spec.order_method, OrderMethod::Auto | OrderMethod::Bsgs)
-        .then(|| bsgs_order(&prep.curve, genus, rng))
+        .then(|| {
+            bsgs_order(
+                &prep.curve,
+                genus,
+                matches!(spec.order_method, OrderMethod::Auto),
+                spec.seed,
+                rng,
+            )
+        })
         .flatten()
     {
         match found {
@@ -1980,15 +2018,28 @@ fn supplied_instance<C: JacobianGroup>(
 /// above it the run falls back to the relation lattice.
 pub const BSGS_OPS_CAP: u64 = 1 << 21;
 
+/// Field-product budget of [`bsgs_order`]: the predicted group operations
+/// times `c_J` (products per addition, [`calibrate_cj`]). A group operation
+/// costs from about 100 products (hyperelliptic genus 2) to 50 000 (the
+/// ideal engine at genus 5), so [`BSGS_OPS_CAP`] alone let a search run
+/// for minutes on a trigonal curve; `2^31` products is about 20 s at
+/// 10 ns a product and keeps every BSGS order of the reach table.
+pub const BSGS_PRODUCTS_CAP: u64 = 1 << 31;
+
 /// `#Jac` by baby-step giant-step when full point counting is above
 /// [`COUNTING_CAP`]: count over `F_{q^d}` for the largest `j < g` whose
 /// counts fit under the cap, then search the interval those counts leave
 /// ([`super::order_bsgs`]). `None` when the predicted search is above
 /// [`BSGS_OPS_CAP`] (or `q ≥ 2^64`); `Err` with a note when the search
-/// ends without a unique order.
+/// ends without a unique order, or, with `gate` (`--order-from auto`), when
+/// the predicted width is above `2·q^g` ([`bsgs_hopeless`]), or when the
+/// predicted operations cost more than [`BSGS_PRODUCTS_CAP`] field products
+/// (`c_J` from [`calibrate_cj`] with `seed`).
 fn bsgs_order<C: IndexCalculusCurveExt>(
     curve: &C,
     genus: u32,
+    gate: bool,
+    seed: u64,
     rng: &mut StdRng,
 ) -> Option<Result<(BigUint, String), String>> {
     use super::order_bsgs::{bsgs_ops, order_by_bsgs, order_interval, predicted_width};
@@ -2003,9 +2054,32 @@ fn bsgs_order<C: IndexCalculusCurveExt>(
         work += w;
         j += 1;
     }
-    let predicted = bsgs_ops(&predicted_width(&q, genus, j as u32));
+    let width = predicted_width(&q, genus, j as u32);
+    let predicted = bsgs_ops(&width);
     if predicted > BigUint::from(BSGS_OPS_CAP) {
         return None;
+    }
+    if gate && bsgs_hopeless(&q, genus, &width) {
+        return Some(Err(format!(
+            "BSGS skipped: counts over F_{{q^d}}, d <= {j}, leave an interval predicted {width} \
+             wide, above 2*q^g = {}; a unique order needs a class order above half the width \
+             and #Jac is near q^g; the order comes from the relation lattice \
+             (--order-from bsgs runs the search anyway)",
+            2u32 * q.pow(genus)
+        )));
+    }
+    let cj = calibrate_cj(curve, genus, seed)["add_mul"]
+        .as_f64()
+        .unwrap_or(1.0)
+        .max(1.0);
+    let products = predicted.to_f64().unwrap_or(f64::MAX) * cj;
+    if products > BSGS_PRODUCTS_CAP as f64 {
+        return Some(Err(format!(
+            "BSGS skipped: counts over F_{{q^d}}, d <= {j}, leave an interval predicted {width} \
+             wide; its {predicted} group operations at c_J = {cj:.0} products each are \
+             {products:.3e} field products, above 2^31; the order comes from the relation \
+             lattice"
+        )));
     }
     let counts: Vec<BigUint> = (1..=j)
         .map(|d| curve.count_points(d).map(BigUint::from))
@@ -2040,9 +2114,26 @@ fn bsgs_order<C: IndexCalculusCurveExt>(
             ),
         ))),
         Err(e) => Some(Err(format!(
-            "BSGS order not unique ({e:?}); the order comes from the relation lattice"
+            "BSGS order not unique ({e:?}); counts over F_{{q^d}}, d <= {j}; interval width {}; \
+             {} group operations counted by the engine; {:.2}s; the order comes from the \
+             relation lattice",
+            &hi - &lo,
+            curve.group_ops() - ops0,
+            t.elapsed().as_secs_f64()
         ))),
     }
+}
+
+/// Whether a BSGS order search in an interval of width `width` is
+/// hopeless: it ends with one multiple of the class orders' lcm `L` in the
+/// interval only if `L > width / 2`, and `L` divides `#Jac`, which is near
+/// `q^g` (its mean over random curves); so `auto` skips the search when the
+/// width is above `2·q^g`. Every BSGS order found in the evidence so far had
+/// a width below `0.4·q^g`; at small `q` and large `g` the width is often
+/// `10^4·q^g` and the search spends seconds per curve before it ends
+/// ambiguous.
+pub fn bsgs_hopeless(q: &BigUint, genus: u32, width: &BigUint) -> bool {
+    *width > 2u32 * q.pow(genus)
 }
 
 fn random_class<C: IndexCalculusCurveExt>(curve: &C, genus: u32, rng: &mut StdRng) -> C::Elem {
@@ -4993,17 +5084,25 @@ pub fn run_any(prep: AnyPrepared, params: &RunParams) -> Result<Value, String> {
 /// Prepare and run, drawing a random curve again (seed + 1, + 2, …, six
 /// draws) while its prime subgroup is missing or below `spec.n_bits.0`
 /// bits; when none reaches it, the draw with the largest subgroup is run
-/// again accepting it. The report records the seed used and the draws.
+/// again accepting it. The report records the seed used, the draws, each
+/// refused draw (`discarded_draws`: seed, reason, seconds), the wall time
+/// of all of them (`seconds_with_draws`) and the reported draw's
+/// preparation (`seconds_prepare`: the curve, its order by counting or BSGS,
+/// the instance), which `seconds_total` leaves out.
 pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
     const DRAWS: u64 = 6;
+    let t_all = Instant::now();
     let mut last_err = String::new();
+    let mut discarded: Vec<Value> = Vec::new();
     // The refused draw with the largest subgroup, rerun at the end if no
     // draw reaches the requested size.
     let mut best_small: Option<(u64, u64)> = None;
     for draw in 0..DRAWS {
         let mut s = spec.clone();
         s.seed = spec.seed.wrapping_add(draw);
+        let t_draw = Instant::now();
         let prep = prepare(&s)?;
+        let seconds_prepare = t_draw.elapsed().as_secs_f64();
         let random = match &prep {
             AnyPrepared::Hec(p) => p.source == Source::Random,
             AnyPrepared::Super(p) => p.source == Source::Random,
@@ -5014,9 +5113,19 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
         if random {
             pr.min_subgroup_bits = spec.n_bits.0;
         }
+        let refused = |e: &str| {
+            json!({
+                "seed": s.seed,
+                "reason": e,
+                "seconds": t_draw.elapsed().as_secs_f64(),
+            })
+        };
         match run_any(prep, &pr) {
             Ok(mut v) => {
                 v["curve_draws"] = json!(draw + 1);
+                v["seconds_prepare"] = json!(seconds_prepare);
+                v["discarded_draws"] = json!(discarded);
+                v["seconds_with_draws"] = json!(t_all.elapsed().as_secs_f64());
                 return Ok(v);
             }
             Err(e) if random && e.starts_with("subgroup too small") => {
@@ -5029,9 +5138,13 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
                 if best_small.is_none_or(|(_, b)| bits > b) {
                     best_small = Some((s.seed, bits));
                 }
+                discarded.push(refused(&e));
                 last_err = e;
             }
-            Err(e) if random && e.starts_with("no prime subgroup") => last_err = e,
+            Err(e) if random && e.starts_with("no prime subgroup") => {
+                discarded.push(refused(&e));
+                last_err = e;
+            }
             Err(e) => return Err(e),
         }
     }
@@ -5040,8 +5153,14 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
         s.seed = seed;
         let mut pr = params.clone();
         pr.min_subgroup_bits = 0;
-        let mut v = run_any(prepare(&s)?, &pr)?;
+        let t_prep = Instant::now();
+        let prep = prepare(&s)?;
+        let seconds_prepare = t_prep.elapsed().as_secs_f64();
+        let mut v = run_any(prep, &pr)?;
         v["curve_draws"] = json!(DRAWS + 1);
+        v["seconds_prepare"] = json!(seconds_prepare);
+        v["discarded_draws"] = json!(discarded);
+        v["seconds_with_draws"] = json!(t_all.elapsed().as_secs_f64());
         if let Some(n) = v["notes"].as_array_mut() {
             n.push(json!(format!(
                 "no draw reached a {}-bit subgroup; rerun the draw with the largest one",
