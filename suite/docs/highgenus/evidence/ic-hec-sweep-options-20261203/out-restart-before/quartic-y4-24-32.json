@@ -1,0 +1,15 @@
+{
+  "message": "budget exhausted: no superelliptic Jacobi-sum instance with a subgroup in range",
+  "operation": "error",
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "32a39da11740815342070b11c5c5edfa9fff6c0a33a1c03a3b19806a6e841a14",
+    "git_commit": "290322e660725260be1e2eb4bd6f35da802fd104",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "error"
+}
