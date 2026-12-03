@@ -1,0 +1,219 @@
+{
+  "f": [
+    17,
+    30,
+    16,
+    0,
+    4,
+    19,
+    6,
+    1
+  ],
+  "group_ops": 25,
+  "k": "91116",
+  "k_d1": {
+    "ideal_hnf": [
+      [
+        [
+          1
+        ],
+        [],
+        [
+          13,
+          15,
+          36,
+          34
+        ]
+      ],
+      [
+        [],
+        [
+          1
+        ],
+        [
+          36,
+          16,
+          22,
+          34
+        ]
+      ],
+      [
+        [],
+        [],
+        [
+          22,
+          31,
+          13,
+          27,
+          1
+        ]
+      ]
+    ],
+    "mumford": {
+      "u": [
+        22,
+        31,
+        13,
+        27,
+        1
+      ],
+      "v": [
+        33,
+        26,
+        30,
+        14
+      ]
+    }
+  },
+  "k_mod_n": null,
+  "n": null,
+  "n_bits": null,
+  "note": "the order of D1 is not known before relations are collected (it comes from the relation lattice): the check is [k]D1 = D2 alone",
+  "operation": "hec-verify",
+  "order": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "schema": "ic.hec.verify/v1",
+  "schema_version": 1,
+  "seconds": 0.010086991,
+  "shape": {
+    "base_point": null,
+    "curve": "y^3 = (x^3 + 32*x^2 + x + 35) (x^2 + 24*x + 26)^2 over F_37",
+    "deg_f": 7,
+    "equation": "y^3 = f1(x) f2(x)^2, any genus (non-hyperelliptic for g >= 5)",
+    "ext_degree": 1,
+    "field": "F_37",
+    "genus": 4,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 4,
+    "lines_beat_walk": false,
+    "m": 3,
+    "model": "trigonal",
+    "modulus": null,
+    "p": 37,
+    "plane_quartic": false,
+    "q": "37",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "687d4258cde0547e0e91b6915852ec1f02109fe2cd3b426da53e3ba7c34b8be7",
+    "git_commit": "d1b74f521bcfaea24b90a1519ceec0da3aa0f7db",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "failed",
+  "targets": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            14,
+            7,
+            18,
+            8
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            31,
+            14,
+            7,
+            5
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            13,
+            9,
+            11,
+            19,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          13,
+          9,
+          11,
+          19,
+          1
+        ],
+        "v": [
+          13,
+          10,
+          25
+        ]
+      }
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            8,
+            31,
+            29,
+            8
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            11,
+            9,
+            8,
+            2
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            12,
+            14,
+            7,
+            4,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          12,
+          14,
+          7,
+          4,
+          1
+        ],
+        "v": [
+          20,
+          35,
+          28,
+          21
+        ]
+      }
+    }
+  },
+  "verified": false
+}
