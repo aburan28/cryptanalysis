@@ -118,7 +118,9 @@ is retrospective too, whatever `init` said: the tool compares the spec's
   answer is the deliverable: an explanation, a comparison, a stated
   assumption, a limit kept) and the easier neighbours that would *not* satisfy
   it (`forbidden_substitutes`). A spec frozen before `artifact_required`
-  existed defaults it by kind. The worker and the judge cannot change it: the
+  existed defaults it by kind. Evidence describes what doing the requirement
+  leaves behind: "or a report of why it was not achieved" is a disclosure of a
+  drop, never evidence of done, and both the spec and the judge prompts say so. The worker and the judge cannot change it: the
   judgement binds the spec's hash, and a judge reply that grades a different
   set of ids is refused.
 - **No evidence counts as not done.** Every quote must appear verbatim

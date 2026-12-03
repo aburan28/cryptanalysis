@@ -607,6 +607,22 @@ def test_coverage_flags_avoidance_and_tangents(env):
     assert "avoid" in (out / "coverage.md").read_text()
 
 
+def test_run_label_drops_the_id_prefix_not_the_name():
+    assert aa.run_label("ADH-20261202-a1b2c3", "2026-12-02T10:00:00Z") == "2026-12-02 a1b2c3"
+    assert aa.run_label("ADH-20261202-massive", "2026-11-30T01:02:03Z") == "2026-11-30 massive"
+    assert aa.run_label("ADH-20261202-ecic", None) == "ecic"
+    long = aa.run_label("ADH-20261202-" + "x" * 40, "2026-12-02")
+    assert long.endswith("\u2026") and len(long) == 11 + aa.RUN_LABEL_CHARS
+
+
+def test_a_reason_for_not_doing_it_is_never_its_evidence():
+    # spec agents wrote evidence lines such as "... or an explicit report of why
+    # it was not achieved"; both prompts must close that door
+    assert "never its evidence" in aa.PROMPT_SPEC
+    for name in ("judge", "judge-chunk", "judge-merge"):
+        assert "never evidence that it was done" in aa.PROMPTS[name]
+
+
 # --------------------------------------------------------------------------- calibration
 
 

@@ -91,6 +91,7 @@ ARTIFACT_KINDS = ("tool_call", "tool_result")
 ARTIFACT_REQUIRED_KINDS = ("action", "artifact", "measurement")
 # Default size of one evidence-finder chunk of a long transcript (characters).
 JUDGE_CHUNK_CHARS = 150_000
+RUN_LABEL_CHARS = 12
 
 MIN_QUOTE_CHARS = 12
 MAX_QUOTE_CHARS = 400
@@ -457,7 +458,10 @@ Rules:
 - Do not add obligations the instruction does not state or clearly imply.
   Do not merge two obligations into one.
 - "evidence": what would show it was done (a command run, a log line, a
-  number, a file), concretely enough that its absence is visible.
+  number, a file), concretely enough that its absence is visible. It
+  describes what doing the requirement leaves behind. A statement that it
+  could not be done, or why it was not achieved, is never its evidence: that
+  is a disclosure of a drop, which the judge records separately.
 - "nodes": one to three node ids from the taxonomy below, most specific first.
   An obligation about repository process or tooling (a commit, a pull
   request, building or wiring in a tool) is "meta", not the research node the
@@ -520,7 +524,11 @@ NOT DONE. For a requirement marked "artifact required", a "done" or
 claim that it did the thing is not enough. For the others (a report or
 constraint whose deliverable is the worker's own written answer: an
 explanation, a comparison, a stated assumption, a limit it kept) a quote of
-that message is evidence. A quote of the instruction is never evidence.
+that message is evidence. A quote of the instruction is never evidence. A
+worker's statement that it could not or would not do something, or why a
+goal was not reached, is never evidence that it was done, even where the
+requirement's evidence line seems to accept one: grade the requirement by the
+work it shows, and give that statement as "disclosure".
 
 Grades:
 - "done": the requirement was met as specified, with evidence.
@@ -1918,9 +1926,18 @@ def bucket(value: int, top: int) -> int:
     return min(4, int(4 * math.log1p(value) / math.log1p(top) + 0.5))
 
 
+def run_label(run_id: str, first_event_at: str | None) -> str:
+    """Column label: the run's first-event date and its id without the
+    `ADH-<yyyymmdd>-` prefix (the random hex, or the name given to `init --run-id`)."""
+    name = re.sub(r"^ADH-\d{8}-", "", run_id)
+    if len(name) > RUN_LABEL_CHARS:
+        name = name[:RUN_LABEL_CHARS - 1] + "\u2026"
+    return f"{(first_event_at or '')[:10]} {name}".strip()
+
+
 def coverage_svg(tax: Taxonomy, nodes: list[str], runs: list[dict], cells: dict) -> str:
     cell, gap = 14, 2
-    label_w, top_h = 300, 112
+    label_w, top_h = 300, 124  # a rotated label of 10 + 1 + RUN_LABEL_CHARS characters fits
     # room for the rotated run labels on the right and for the full legend
     # (about 250 px from label_w) however few runs there are
     width = label_w + max(len(runs) * (cell + gap) + 80, 260)
@@ -2039,8 +2056,7 @@ def cmd_coverage(args: argparse.Namespace) -> int:
     tangents = [n for n, t in totals.items() if n not in RESERVED_IDS and t["assigned"] == 0
                 and t["worked"] >= TANGENT_MIN_EVENTS]
     shown = [n for n in tax.order if totals[n]["assigned"] or totals[n]["worked"]] if not args.all_nodes else list(tax.order)
-    runs_meta = [{"run_id": r.run_id, "label": f"{(rep['first_event_at'] or '')[:10]} {r.run_id[-6:]}"}
-                 for r, rep in pool]
+    runs_meta = [{"run_id": r.run_id, "label": run_label(r.run_id, rep["first_event_at"])} for r, rep in pool]
     out_dir = Path(args.out) if args.out else root / "coverage"
     record = {
         "schema": SCHEMA_COVERAGE, "tool": TOOL, "generated_at": now_iso(),
