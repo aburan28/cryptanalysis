@@ -166,4 +166,21 @@ days 17 hours of linear algebra for C124. Here the relation search took
 about 7,700 s on 4 threads of one container, and the linear algebra
 1,694 s.
 
-The C155 curve (155-bit `r`) is listed in `jms_curves.py` but was not run.
+## C155: projection only (not run)
+
+C155 (155-bit `r`) is the one curve of Table 1 that JMS did not solve.
+`c155-rate.json` and `c155-rate.log` record a 10⁸-trial walk on it with
+the C124 binary (`--bound 4 --force --max-trials 100000000`; the report
+reads `failed` because the trial budget ran out, as intended). The
+factor base has 273,056 columns, so about 136,552 relations are needed.
+Results:
+
+- 482k trials/s on 4 threads;
+- 73 smooth points, a smooth rate of 7.3·10⁻⁷ (95 % Poisson interval
+  5.6–9.0·10⁻⁷), against the planner's 8.86·10⁻⁷.
+
+That puts the relation search at 1.5–1.9·10¹¹ trials: about 3.7–4.5 days
+on this 4-core container, or 355–431 thread-hours. The linear algebra
+would run modulo a 155-bit prime, above the two-limb ring, so it is slower
+per product than for C124, and it would cover a larger system (not
+measured). Running it needs remote compute and an owner decision.
