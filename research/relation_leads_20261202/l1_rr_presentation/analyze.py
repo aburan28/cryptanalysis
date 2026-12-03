@@ -13,7 +13,14 @@ and writes summary_phase<N>.json, per-kind tables, and figures/l1_max_cols_phase
 - Replay check: the three sweeps' raw baseline arms are the same deterministic
   program on the same seeds; their max_cols and solving degrees must agree on
   every common completed row.
-Usage: python3 analyze.py [--phase 1]
+Run selection (amendment A2, 2026-12-03): each lead may have phase-N runs at
+--jobs 2 (the 2026-12-02 sweeps) and --jobs 1 (the A2 reruns).  --jobs 2, the
+default, selects the latest --jobs 2 run of each lead and reproduces the
+committed 2026-12-02 outputs unchanged.  --jobs 1 selects the latest --jobs 1
+run of each lead, falls back to its --jobs 2 run where no --jobs 1 run exists
+(sym, which A2 does not rerun), records each run's jobs in the summary, and
+writes every output with the suffix "_jobs1".
+Usage: python3 analyze.py [--phase 1] [--jobs 2|1]
 """
 import argparse
 import glob
@@ -36,9 +43,18 @@ def rng_for(name):
     return random.Random(int.from_bytes(h[:8], "big"))
 
 
-def latest_run(lead, phase):
-    runs = sorted(glob.glob(str(HERE / "runs" / lead / f"*-phase{phase}")))
-    return Path(runs[-1]) if runs else None
+def run_jobs(run):
+    m = json.load(open(run / "manifest.json"))
+    return int(m.get("jobs") or 1)
+
+
+def latest_run(lead, phase, jobs=2, fallback=False):
+    runs = [Path(r) for r in sorted(glob.glob(str(HERE / "runs" / lead / f"*-phase{phase}")))
+            if (Path(r) / "verdict.json").exists()]
+    pick = [r for r in runs if run_jobs(r) == jobs]
+    if not pick and fallback:
+        pick = runs
+    return pick[-1] if pick else None
 
 
 def rows_of(path):
@@ -76,8 +92,10 @@ def pair(a, b, rng, metric="max_cols"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", type=int, default=1)
+    ap.add_argument("--jobs", type=int, default=2, choices=[1, 2])
     args = ap.parse_args()
-    runs = {k: latest_run(v, args.phase) for k, v in LEADS.items()}
+    tag = "" if args.jobs == 2 else f"_jobs{args.jobs}"
+    runs = {k: latest_run(v, args.phase, args.jobs, fallback=args.jobs == 1) for k, v in LEADS.items()}
     arms = {}
     raws = {}
     verdicts = {}
@@ -136,7 +154,11 @@ def main():
                "verdicts": {k: ({"verdict": v["verdict"], "reasons": v["reasons"], "carried_m": v.get("carried_m")}
                                 if v else None) for k, v in verdicts.items()},
                "replay_raw_arms": replay, "table": table}
-    (HERE / f"summary_phase{args.phase}.json").write_text(json.dumps(summary, indent=1) + "\n")
+    if tag:
+        summary["jobs_per_run"] = {k: run_jobs(v) if v else None for k, v in runs.items()}
+        summary["note"] = ("A2 rerun analysis: rr and rrsub at --jobs 1; a run listed with jobs 2 is the 2026-12-02 "
+                           "run (no reach comparison across jobs settings, PROTOCOL.md amendment A2)")
+    (HERE / f"summary_phase{args.phase}{tag}.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary["verdicts"], indent=1))
     print("raw replay:", replay["compared"], "common rows,", len(replay["mismatches"]), "mismatches")
 
@@ -152,10 +174,10 @@ def main():
                      f"{f(r.get('raw_over_sym'))} | {f(r.get('sym_over_rr'))} | {f(r.get('sym_over_rrsub'))} | "
                      f"{f(r.get('rr_over_rrsub'))} | "
                      f"{r.get('max_N_raw')} / {r.get('max_N_rr')} / {r.get('max_N_rrsub')} / {r.get('max_N_sym')} |")
-    (HERE / f"table_phase{args.phase}.md").write_text("\n".join(lines) + "\n")
+    (HERE / f"table_phase{args.phase}{tag}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     try:
-        plot(arms, ms, kinds, args.phase, summary)
+        plot(arms, ms, kinds, args.phase, summary, tag)
     except ImportError as e:
         print("no plot:", e)
 
@@ -177,7 +199,7 @@ def save(fig, stem):
     Image.open(buf).convert("RGB").quantize(colors=64).save(out / f"{stem}.png", optimize=True)
 
 
-def plot(arms, ms, kinds, phase, summary):
+def plot(arms, ms, kinds, phase, summary, tag=""):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -201,10 +223,11 @@ def plot(arms, ms, kinds, phase, summary):
     ax.set_xticks(sorted({r["m"] for r in summary["table"]}))
     ax.set_xlabel("m (decomposition length)")
     ax.set_ylabel("paired max_cols ratio, raw / presentation\n(> 1: presentation narrower)")
-    ax.set_title(f"L1 phase {phase}: F4 width of the PKM tower presentations (completed rows)", fontsize=9)
+    ax.set_title(f"L1 phase {phase}{' (A2 rerun: rr, rrsub at --jobs 1)' if tag else ''}: "
+                 "F4 width of the PKM tower presentations (completed rows)", fontsize=9)
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
-    save(fig, f"l1_ratio_phase{phase}")
+    save(fig, f"l1_ratio_phase{phase}{tag}")
     figs.append(fig)
     # 2. per kind and m: geomean max_cols against N
     show = [m for m in ms if m <= 6]
@@ -232,14 +255,15 @@ def plot(arms, ms, kinds, phase, summary):
                 ax.set_ylabel("widest F4 matrix (cols)", fontsize=8)
             ax.tick_params(labelsize=7)
     axes[0][0].legend(frameon=False, fontsize=7)
-    fig.suptitle(f"L1: PKM tower presentations, lead-sweep phase {phase}. Geomean over the completed rows of each arm\n"
+    fig.suptitle(f"L1: PKM tower presentations, lead-sweep phase {phase}{' (A2 rerun, --jobs 1)' if tag else ''}. Geomean over the completed rows of each arm\n"
                  "(unpaired: a point at large N covers only the targets that finished in that arm)", fontsize=9)
     fig.tight_layout()
-    save(fig, f"l1_max_cols_phase{phase}")
+    save(fig, f"l1_max_cols_phase{phase}{tag}")
     figs.append(fig)
     # 3. report PDF: verdicts and replay check, then the two figures
     fig = plt.figure(figsize=(8.27, 11.69))
-    txt = [f"L1 (REL-LEADS-20261202): PKM tower presentations rr / rrsub, lead-sweep phase {phase}",
+    txt = [f"L1 (REL-LEADS-20261202): PKM tower presentations rr / rrsub, lead-sweep phase {phase}"
+           + (" - amendment A2 rerun (--jobs 1)" if tag else ""),
            "[pcc:unverified]; toy parameters (p = 786433); no speed claim, no claim about rho.", "",
            "Gate verdicts (the runner's verdict.json, copied):"]
     for k, v in summary["verdicts"].items():
@@ -259,9 +283,13 @@ def plot(arms, ms, kinds, phase, summary):
                 cells.append(f"{x.replace('_over_', '/'):>10} {d['geomean']:.2f} [{ci[0]:.2f}, {ci[1]:.2f}] n={d['pairs']}")
         txt.append(f"  m = {r['m']}:" + ("" if cells else " no completed common rows"))
         txt += ["    " + c for c in cells]
-    txt += ["", "Source: research/relation_leads_20261202/l1_rr_presentation/summary_phase{0}.json".format(phase)]
+    if tag:
+        txt += ["", "Runs and their --jobs: " + ", ".join(f"{k} {summary['runs'][k]} (jobs {j})"
+                                                   for k, j in summary["jobs_per_run"].items()),
+                "No reach comparison is made across jobs settings (amendment A2)."]
+    txt += ["", "Source: research/relation_leads_20261202/l1_rr_presentation/summary_phase{0}{1}.json".format(phase, tag)]
     fig.text(0.06, 0.95, "\n".join(txt), va="top", ha="left", fontsize=7.5, family="monospace", wrap=True)
-    with PdfPages(HERE / "figures" / f"l1_report_phase{phase}.pdf") as pdf:
+    with PdfPages(HERE / "figures" / f"l1_report_phase{phase}{tag}.pdf") as pdf:
         pdf.savefig(fig)
         for f_ in figs:
             pdf.savefig(f_)
