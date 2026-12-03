@@ -45,7 +45,7 @@ for curve in "jacobi-hec-g2:run:--genus 2" \
              "jacobi-hec-g3:run:--genus 3" \
              "jacobi-hec-g6:run:--genus 6" \
              "jacobi-picard:run:--model picard" \
-             "jacobi-three-point:run:--model three-point --genus 3" \
+             "jacobi-three-point:rho:--model three-point --genus 3" \
              "jacobi-picard-p128:rho:--source jacobi --model picard --p-bits 128 --n-bits 20,24" \
              "supersingular-hec-g3-p128:rho:--source supersingular --genus 3 --p-bits 128 --n-bits 20,22" \
              "subfield-hec-f3e61:rho:--source subfield --field 3^61 --genus 2 --n-bits 20,24" \
