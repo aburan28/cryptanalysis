@@ -1669,3 +1669,90 @@ fn field_operations_are_counted_per_phase() {
         assert!(f["index_calculus_in_additions"].as_f64().unwrap() > 0.0);
     }
 }
+
+#[test]
+fn pohlig_hellman_sub_runs_reuse_relations() {
+    // A relation-lattice curve with three index-calculus sub-runs (23, 67
+    // and 225601 above 2^4): each starts from the relations kept so far,
+    // the first from the order phase's.
+    let (code, v) = hec(&[
+        "run",
+        "--genus",
+        "4",
+        "--p",
+        "211",
+        "--order-from",
+        "lattice",
+        "--subgroup",
+        "full",
+        "--bsgs-below-bits",
+        "4",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["status"], "complete", "{v:#}");
+    assert_eq!(v["index_calculus"]["matches_planted"], true, "{v:#}");
+    let subs: Vec<&Value> = v["pohlig_hellman"]["subproblems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|s| s["solver"] == "index_calculus")
+        .collect();
+    assert!(subs.len() >= 3, "{v:#}");
+    let columns = v["group"]["order_phase"]["relations"].as_u64().unwrap();
+    for s in &subs {
+        let reused = s["sub_run"]["reused_relations"].as_u64().unwrap();
+        assert!(reused >= columns, "{s:#}");
+    }
+    // The order phase is charged to the index calculus, whose sub-runs
+    // used its relations, and to the total.
+    let charged = v["index_calculus"]["order_phase_group_ops"]
+        .as_u64()
+        .unwrap();
+    assert!(charged > 0, "{v:#}");
+    let here: u64 = v["pohlig_hellman"]["subproblems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|s| s["for"] == "index_calculus")
+        .map(|s| s["group_ops_here"].as_u64().unwrap())
+        .sum();
+    assert_eq!(
+        v["index_calculus"]["group_ops"].as_u64(),
+        Some(here + charged),
+        "{v:#}"
+    );
+    assert!(v["group_ops_total"].as_u64().unwrap() >= here + charged);
+
+    // A known-order curve with two index-calculus sub-runs: the first
+    // builds its factor base, the second starts from the first's.
+    let (code, v) = hec(&[
+        "run",
+        "--genus",
+        "3",
+        "--seed",
+        "1",
+        "--subgroup",
+        "full",
+        "--bsgs-below-bits",
+        "7",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["index_calculus"]["matches_planted"], true, "{v:#}");
+    let subs: Vec<&Value> = v["pohlig_hellman"]["subproblems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|s| s["solver"] == "index_calculus")
+        .collect();
+    assert_eq!(subs.len(), 2, "{v:#}");
+    assert!(subs[0]["sub_run"]["reused_relations"].is_null(), "{v:#}");
+    assert!(
+        subs[1]["sub_run"]["reused_relations"].as_u64().unwrap() > 0,
+        "{v:#}"
+    );
+    assert_eq!(
+        subs[0]["sub_run"]["factor_base"],
+        subs[1]["sub_run"]["factor_base"]
+    );
+    assert!(v["index_calculus"]["order_phase_group_ops"].is_null());
+}

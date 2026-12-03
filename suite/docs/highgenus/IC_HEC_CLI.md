@@ -330,13 +330,38 @@ Group operations of a Pohlig–Hellman report:
   curve, or the sub-run's `group_ops` (factor base and relations for index
   calculus; set-up and walk for rho).
 - The method totals (`index_calculus.group_ops`, `rho.group_ops`) are sums
-  of `group_ops_here`.
-- `group_ops_total` adds the projections `(N/q^e)·D` and digit shifts.
+  of `group_ops_here`. On a relation-lattice curve, the index calculus also
+  charges the factor base and the order phase
+  (`index_calculus.order_phase_group_ops`) when a sub-run started from
+  their relations, as a direct run on such a curve does.
+- `group_ops_total` adds the projections `(N/q^e)·D` and digit shifts, and
+  on a relation-lattice curve the factor base and the order phase.
 
 Sub-runs work on a copy of the curve. Before item 25 their group
 operations were missing from all three counts: a genus-3 run reported 5
 operations for the index calculus, where its 31-bit sub-run did 22 005
 ([evidence](evidence/ic-hec-cj-calibration-20261203/)). `[pcc:unverified]`
+
+Index-calculus sub-runs reuse the relations already collected (item 27).
+Each one starts from the factor base and relations kept so far, and
+collects only what its prime still needs, usually the walk relations that
+tie in its targets (`--anchors`, 6 by default):
+
+- On a relation-lattice curve, the first sub-run starts from the order
+  phase's factor base and relations. They are relations among factor-base
+  places alone, which hold whatever the target.
+- After a sub-run for a prime `q`, the next sub-run also gets that
+  sub-run's homogeneous relations, and its rows
+  `Σ c_i P_i = α·D₁ + β·D₂` with targets of order `q`. For another prime
+  `q'` those targets have no `q'`-part, so the row is homogeneous modulo
+  `q'`. Such rows are replayed against the targets they were found with.
+  The digits of one prime power share `D₁`, so they do not take each
+  other's rows with targets.
+
+A sub-run's report gives `factor_base.reused_from` and `relations.reused`
+(rows and origin). Each Pohlig–Hellman subproblem gives
+`sub_run.reused_relations`. Before, every sub-run built its own factor
+base and collected its own relations.
 
 ## Characteristic 2 and extension fields
 

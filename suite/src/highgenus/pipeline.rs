@@ -3321,16 +3321,68 @@ fn ordered_factor_base<E: Clone>(fb: FactorBase<E>, limit: usize) -> FactorBase<
     }
 }
 
+/// Relations among factor-base places alone (no `D₁`, `D₂` terms), with
+/// their factor base. They hold whatever the target, so a later
+/// index-calculus run on the same curve (a Pohlig–Hellman sub-run) starts
+/// from them instead of building its own factor base and collecting its
+/// own relations: the rows of the relation-lattice order phase, and those
+/// of an earlier sub-run.
+#[derive(Clone, Debug)]
+struct RelationStore<E> {
+    bound: usize,
+    fb: FactorBase<E>,
+    /// Places before `--fb-limit`.
+    fb_full: usize,
+    homogeneous: Vec<Relation>,
+    vertical: usize,
+    line_seen: HashSet<Vec<(usize, i64)>>,
+    lines_stalled: bool,
+    /// The large-place columns the rows use, when large primes are on.
+    large_primes: Option<LargePrimes>,
+    /// Earlier sub-runs' rows that involve their targets.
+    target_rows: Vec<TargetRows<E>>,
+    origin: &'static str,
+}
+
+/// Rows `Σ c_i P_i = α·D₁ + β·D₂` of a sub-run for the prime `q`, whose
+/// targets `D₁`, `D₂` have order `q`. For another prime `q'` the right
+/// side has no `q'`-part, so `Σ c_i P_i` vanishes in the `q'`-part of the
+/// group: the row is homogeneous modulo `q'` (and is replayed against its
+/// own targets).
+#[derive(Clone, Debug)]
+struct TargetRows<E> {
+    q: BigUint,
+    d1: E,
+    d2: E,
+    rows: Vec<Relation>,
+}
+
+const FROM_LATTICE: &str = "the relation-lattice order phase";
+const FROM_SUBRUNS: &str = "earlier index-calculus sub-runs";
+const FROM_BOTH: &str = "the relation-lattice order phase and earlier index-calculus sub-runs";
+
 /// Run index calculus (and optionally rho) on a prepared curve.
 pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
-    mut prep: Prepared<C>,
+    prep: Prepared<C>,
     params: &RunParams,
 ) -> Result<Value, String> {
+    run_with(prep, params, None, false).map(|(v, _)| v)
+}
+
+/// [`run`], starting from the relations of `store` when given (a
+/// Pohlig–Hellman sub-run), and returning the run's own homogeneous
+/// relations when `keep` is set and every replayed row held.
+fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
+    mut prep: Prepared<C>,
+    params: &RunParams,
+    store: Option<RelationStore<C::Elem>>,
+    keep: bool,
+) -> Result<(Value, Option<RelationStore<C::Elem>>), String> {
     let t_all = Instant::now();
     let err = |e: HgError| e.to_string();
     // A composite (or tiny) subgroup order goes through Pohlig–Hellman.
     if prep.planted.as_ref().is_some_and(|pl| !solver_prime(&pl.n)) {
-        return run_pohlig_hellman(prep, params, t_all);
+        return run_pohlig_hellman(prep, params, t_all, None).map(|v| (v, None));
     }
     // Refuse an infeasible rho before any other work.
     let rho_plan = match (&prep.planted, params.rho) {
@@ -3344,7 +3396,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
         _ => None,
     };
     if !params.index_calculus && prep.planted.is_some() {
-        return run_rho_only(prep, params, rho_plan, t_all);
+        return run_rho_only(prep, params, rho_plan, t_all).map(|v| (v, None));
     }
     let mut rng = StdRng::seed_from_u64(params.seed ^ 0x1c_5eed);
     let g = prep.genus as usize;
@@ -3375,6 +3427,8 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
         g.max(2) + 2,
     );
     let mut bound = match params.bound {
+        // The kept relations fix the factor base.
+        _ if store.is_some() => store.as_ref().map_or(0, |s| s.bound),
         Some(b) => {
             let enumeration: f64 = (1..=b as i32).map(|d| p.powi(d)).sum();
             if enumeration > ENUMERATION_CAP && !params.force {
@@ -3404,8 +3458,11 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     };
     let mut notes: Vec<String> = Vec::new();
     let fo_fb0 = field_ops();
-    let mut fb = build_factor_base(&prep.curve, bound, &mut rng).map_err(err)?;
-    if params.bound.is_none() {
+    let mut fb = match &store {
+        Some(s) => s.fb.clone(),
+        None => build_factor_base(&prep.curve, bound, &mut rng).map_err(err)?,
+    };
+    if params.bound.is_none() && store.is_none() {
         // The plan assumes about one place per monic irreducible; a special
         // curve (y^2 = x^(2g+1) + a over a small p, say) can have far fewer.
         for _ in 0..3 {
@@ -3436,7 +3493,8 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     // Factor base.
     let t = Instant::now();
     let ops0 = prep.curve.group_ops();
-    let fb_full = fb.len();
+    // A kept factor base is already ordered and limited.
+    let fb_full = store.as_ref().map_or(fb.len(), |s| s.fb_full);
     let fb = ordered_factor_base(fb, params.fb_limit);
     let mut by_degree = vec![0usize; bound + 1];
     for place in &fb.places {
@@ -3459,12 +3517,51 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     // Field operations of the index-calculus phases (factor base, relations
     // with descent, replay), filled in when the solve runs.
     let mut ic_field_ops: Option<[FieldOps; 3]> = None;
-    let mut homogeneous = vertical_relations(&prep.curve, &fb);
-    let vertical = homogeneous.len();
-    let mut line_totals = LineStats::default();
+    let (mut homogeneous, vertical, mut line_seen, lines_stalled, kept_lp, target_rows, origin) =
+        match store {
+            Some(s) => (
+                s.homogeneous,
+                s.vertical,
+                s.line_seen,
+                s.lines_stalled,
+                s.large_primes,
+                s.target_rows,
+                Some(s.origin),
+            ),
+            None => {
+                let rows = vertical_relations(&prep.curve, &fb);
+                let vertical = rows.len();
+                (
+                    rows,
+                    vertical,
+                    HashSet::new(),
+                    false,
+                    None,
+                    Vec::new(),
+                    None,
+                )
+            }
+        };
+    // Earlier sub-runs' rows for other primes, homogeneous modulo this one.
+    let this_q = prep.planted.as_ref().map(|pl| pl.n.clone());
+    let projected: Vec<Relation> = target_rows
+        .iter()
+        .filter(|t| Some(&t.q) != this_q.as_ref())
+        .flat_map(|t| &t.rows)
+        .map(|r| Relation {
+            coeffs: r.coeffs.clone(),
+            alpha: BigUint::zero(),
+            beta: BigUint::zero(),
+        })
+        .collect();
+    let reused = origin.map(|from| (homogeneous.len(), projected.len(), from));
+    // A family of lines used up before stays used up.
+    let mut line_totals = LineStats {
+        stalled: lines_stalled,
+        ..LineStats::default()
+    };
     let mut walk_totals = WalkTotals::default();
     let mut anchor_rows: Vec<Relation> = Vec::new();
-    let mut line_seen: HashSet<Vec<(usize, i64)>> = HashSet::new();
     let line_params = LineParams {
         degree: Some(ell),
         prescribed_max_degree: bound,
@@ -3478,6 +3575,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
         seed: params.seed,
     };
     let target = fb.len() + params.extra;
+    let mut out_store: Option<RelationStore<C::Elem>> = None;
 
     // Order from the relation lattice when the source did not fix it.
     let mut order_json = Value::Null;
@@ -3622,20 +3720,28 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 .into()
         });
         if (supplied || full) && !n_prime {
-            // A composite order: Pohlig–Hellman, its sub-runs with N known.
-            let mut report = run_pohlig_hellman(prep, params, t_all)?;
+            // A composite order: Pohlig–Hellman, its index-calculus
+            // sub-runs starting from the order phase's relations.
+            let kept = RelationStore {
+                bound,
+                fb: fb.clone(),
+                fb_full,
+                homogeneous: homogeneous.clone(),
+                vertical,
+                line_seen: line_seen.clone(),
+                lines_stalled: line_totals.stalled,
+                large_primes: None,
+                target_rows: Vec::new(),
+                origin: FROM_LATTICE,
+            };
+            let paid = fb_ops + order_json["group_ops"].as_u64().unwrap_or(0);
+            let mut report = run_pohlig_hellman(prep, params, t_all, Some((kept, paid)))?;
             report["group"]["order_phase"] = order_json;
             if let Some(more) = report["notes"].as_array() {
                 notes.extend(more.iter().filter_map(|v| v.as_str().map(String::from)));
             }
-            notes.push(
-                "the relations of the order phase are not reused by the Pohlig-Hellman \
-                 sub-runs; its group operations are in group.order_phase, outside \
-                 group_ops_total"
-                    .into(),
-            );
             report["notes"] = json!(notes);
-            return Ok(report);
+            return Ok((report, None));
         }
     }
     let planted = prep.planted.clone().expect("planted by now");
@@ -3654,7 +3760,8 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     });
     report["plan"] = json!({
         "relation_source": source.name(), "relation_source_requested": params.relations.name(),
-        "bound": bound, "bound_source": if params.bound.is_some() { "given" } else { "auto" },
+        "bound": bound,
+        "bound_source": if reused.is_some() { "reused" } else if params.bound.is_some() { "given" } else { "auto" },
         "line_degree": ell, "line_residual_degree": r_line, "walk_degree": g,
         "candidates": plan,
     });
@@ -3672,7 +3779,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
         let mut rounds = 0;
         let mut anchors_wanted = params.anchors.max(2);
         let mut target_now = target;
-        let mut lp_reg = LargePrimes::new(fb.len(), params.large_primes);
+        let mut lp_reg = kept_lp.unwrap_or_else(|| LargePrimes::new(fb.len(), params.large_primes));
         let lp_on = params.large_primes > 0;
         let max_rounds = if lp_on { 12 } else { 5 };
         while rounds < max_rounds {
@@ -3680,11 +3787,11 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             if source == RelationSource::Lines && !line_totals.stalled {
                 {
                     let want = target_now.saturating_sub(anchors_wanted);
-                    if homogeneous.len() < want {
+                    if homogeneous.len() + projected.len() < want {
                         let (rels, stats) = collect_line_relations(
                             &prep.curve,
                             &fb,
-                            want - homogeneous.len(),
+                            want - homogeneous.len() - projected.len(),
                             &line_params,
                             &mut line_seen,
                             lp_on.then_some(&mut lp_reg),
@@ -3703,7 +3810,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
                     }
                 }
             }
-            let have = homogeneous.len() + anchor_rows.len();
+            let have = homogeneous.len() + projected.len() + anchor_rows.len();
             let walk_needed = match source {
                 RelationSource::Lines if !line_totals.stalled => {
                     anchors_wanted.saturating_sub(anchor_rows.len())
@@ -3727,6 +3834,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 anchor_rows.extend(rels);
             }
             let mut all = homogeneous.clone();
+            all.extend(projected.iter().cloned());
             all.extend(anchor_rows.iter().cloned());
             let t_la = Instant::now();
             let solved = solve_log_sparse(&all, lp_reg.columns(), &planted.n);
@@ -3793,6 +3901,16 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 replay_failures += 1;
             }
         }
+        // Rows of other primes: each against the targets it was found with.
+        for t in target_rows.iter().filter(|t| t.q != planted.n) {
+            for i in pick(t.rows.len(), params.replay.div_ceil(4)) {
+                replayed += 1;
+                if !relation_holds_with(&prep.curve, &t.rows[i], Some((&t.d1, &t.d2)), column_elem)
+                {
+                    replay_failures += 1;
+                }
+            }
+        }
         let replay_ops = prep.curve.group_ops() - ops_replay0;
         ic_field_ops = Some([fo_fb, fo_rel, field_ops().since(fo_replay0)]);
         let verified = x.is_some() && replay_failures == 0;
@@ -3812,11 +3930,13 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             "bound": bound, "size": fb.len(), "size_before_limit": fb_full,
             "limit": params.fb_limit, "by_degree": by_degree,
             "seconds": fb_seconds, "group_ops": fb_ops,
+            "reused_from": reused.map(|(_, _, from)| from),
         });
         report["relations"] = json!({
             "source": source.name(), "vertical": vertical,
             "homogeneous": homogeneous.len(), "anchored": anchor_rows.len(),
-            "total": homogeneous.len() + anchor_rows.len(),
+            "other_primes": projected.len(),
+            "total": homogeneous.len() + projected.len() + anchor_rows.len(),
             "lines": if line_totals.trials > 0 { serde_json::to_value(&line_totals).unwrap() } else { Value::Null },
             "line_smooth_rate": measured_line_rate,
             "line_smooth_rate_predicted": predicted.and_then(|c| c.line_smooth_probability),
@@ -3826,6 +3946,10 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             "walk_smooth_rate_predicted_from_places": from_places_walk,
             "replayed_in_group": replayed, "replay_failures": replay_failures,
             "seconds": rel_seconds, "group_ops": rel_ops, "replay_group_ops": replay_ops,
+            "reused": reused.map(|(rows, other, from)| json!({
+                "rows": rows + other, "homogeneous": rows, "other_primes": other, "from": from,
+                "note": "rows kept from an earlier run on this curve, with its factor base: homogeneous rows, and earlier sub-runs' rows for other primes (homogeneous modulo this one); their cost is charged there, not in this run's group_ops",
+            })),
         });
         report["large_primes"] = if lp_on {
             json!({
@@ -3859,6 +3983,31 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             notes.push(format!(
                 "{replay_failures} replayed relation(s) failed in the group"
             ));
+        } else if keep {
+            out_store = Some(RelationStore {
+                bound,
+                fb: fb.clone(),
+                fb_full,
+                homogeneous: homogeneous.clone(),
+                vertical,
+                line_seen: line_seen.clone(),
+                lines_stalled: line_totals.stalled,
+                large_primes: lp_on.then(|| lp_reg.clone()),
+                target_rows: {
+                    let mut kept = target_rows.clone();
+                    kept.push(TargetRows {
+                        q: planted.n.clone(),
+                        d1: planted.d1.clone(),
+                        d2: planted.d2.clone(),
+                        rows: anchor_rows.clone(),
+                    });
+                    kept
+                },
+                origin: match origin {
+                    Some(FROM_LATTICE) | Some(FROM_BOTH) => FROM_BOTH,
+                    _ => FROM_SUBRUNS,
+                },
+            });
         }
     }
     report["rho"] = if params.rho {
@@ -3879,7 +4028,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     });
     report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
     report["notes"] = json!(notes);
-    Ok(report)
+    Ok((report, out_store))
 }
 
 /// `n = ∏ q^e`, every prime found (trial division and Brent rho), or `None`.
@@ -3951,10 +4100,17 @@ fn crt(parts: &[(BigUint, BigUint)]) -> BigUint {
 /// `q < 2^b`, `b` = [`RunParams::ph_bsgs_bits`], 24 by default; otherwise a
 /// sub-run of index calculus and/or rho as asked, with the usual refusals),
 /// then CRT and the check `x·D₁ = D₂`.
+///
+/// `prior` is the relation-lattice order phase, when the order came from
+/// it: its factor base and relations, which the index-calculus sub-runs
+/// start from, and its group operations (factor base and order phase),
+/// charged to the index calculus when a sub-run used them and always to
+/// `group_ops_total`.
 fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
     prep: Prepared<C>,
     params: &RunParams,
     t_all: Instant,
+    prior: Option<(RelationStore<C::Elem>, u64)>,
 ) -> Result<Value, String> {
     let planted = prep.planted.clone().expect("caller checked");
     let n = planted.n.clone();
@@ -3977,6 +4133,12 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
     // Sub-runs work on a copy of the curve, whose counter this one does
     // not see: their group operations are added from their reports.
     let mut sub_ops_total = 0u64;
+    let (mut store, paid) = match prior {
+        Some((s, paid)) => (Some(s), paid),
+        None => (None, 0),
+    };
+    let from_lattice = store.is_some();
+    let mut ic_subruns = 0usize;
     for (q, e) in &factors {
         let qe = q.pow(*e);
         let cof = &n / &qe;
@@ -4009,7 +4171,15 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
                         let mut sp = params.clone();
                         sp.index_calculus = method == "index_calculus";
                         sp.rho = method == "rho";
-                        let report = run(sub, &sp)?;
+                        // Index calculus starts from the relations kept so
+                        // far (the order phase's, then each sub-run's).
+                        let ic = method == "index_calculus";
+                        let given = if ic { store.take() } else { None };
+                        let (report, kept) = run_with(sub, &sp, given, ic)?;
+                        if ic {
+                            ic_subruns += 1;
+                            store = kept;
+                        }
                         if report[method]["verified"] != true {
                             return Err(format!(
                                 "the {method} sub-run modulo {q} did not verify (status {})",
@@ -4026,6 +4196,7 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
                             "status": report["status"],
                             "factor_base": report["factor_base"]["size"],
                             "relations": report["relations"]["total"],
+                            "reused_relations": report["relations"]["reused"]["rows"],
                             "group_ops": report[method]["group_ops"],
                             "seconds": report["seconds_total"],
                         });
@@ -4069,6 +4240,16 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
         "bsgs_below": bsgs_below,
         "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
     });
+    // The order phase, charged to the index calculus when a sub-run
+    // started from its relations.
+    let charged = if from_lattice && ic_subruns > 0 {
+        paid
+    } else {
+        0
+    };
+    if charged > 0 {
+        *method_ops.entry("index_calculus").or_insert(0) += charged;
+    }
     let mut ok_all = true;
     for key in ["index_calculus", "rho"] {
         report[key] = match residues.get(key) {
@@ -4080,6 +4261,7 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
                     "recovered": x.to_string(), "verified": verified,
                     "matches_planted": planted.k.as_ref().map(|k| (k % &n) == x),
                     "group_ops": method_ops.get(key).copied().unwrap_or(0),
+                    "order_phase_group_ops": (key == "index_calculus" && from_lattice).then_some(charged),
                     "via": "pohlig-hellman",
                 })
             }
@@ -4087,15 +4269,37 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone>(
         };
     }
     report["status"] = json!(if ok_all { "complete" } else { "failed" });
-    report["group_ops_total"] = json!(prep.curve.group_ops() - ops0 + sub_ops_total);
+    report["group_ops_total"] = json!(prep.curve.group_ops() - ops0 + sub_ops_total + paid);
     report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
-    report["notes"] = json!(vec![
+    let mut notes = vec![
         format!("Pohlig-Hellman over {} prime power(s) of N", factors.len()),
         "a digit solved by a sub-run counts that run's group_ops (factor base and \
          relations, or rho's set-up and walk) in group_ops_here, the method's total \
          and group_ops_total; the projections and BSGS are counted on the curve"
             .into(),
-    ]);
+    ];
+    if ic_subruns > 1 || (from_lattice && ic_subruns > 0) {
+        notes.push(
+            "each index-calculus sub-run starts from the factor base and relations kept \
+             so far (the relation-lattice order phase's, then each sub-run's: its \
+             homogeneous rows, and its rows with targets for another prime, which are \
+             homogeneous modulo the next one), and collects only what its prime still \
+             needs"
+                .into(),
+        );
+    }
+    if from_lattice {
+        notes.push(format!(
+            "the factor base and the relation-lattice order phase ({paid} group \
+             operations) are in group_ops_total{}",
+            if charged > 0 {
+                ", and in the index calculus's group_ops, whose sub-runs used their relations"
+            } else {
+                ""
+            }
+        ));
+    }
+    report["notes"] = json!(notes);
     Ok(report)
 }
 
