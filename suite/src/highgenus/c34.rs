@@ -635,8 +635,13 @@ impl C34Curve {
     // ── Point counts ───────────────────────────────────────────────────
 
     /// `#C(F_{q^d})`: `1 + Σ_x #{distinct roots of F(x, Y)}` (`q < 2^64`).
+    /// For `d ≤ 3` the `x` of `F_{q^d}` lie in `F_q` or have degree `d`, and
+    /// conjugate `x` have equally many roots: the rational `x` count over
+    /// `F_{q^d}`, and each monic irreducible `π` of degree `d` counts `d`
+    /// times over `F_q[x]/π`, in parallel (as the plane-quartic engine
+    /// counts). Each count is one `t^{q^d}` mod a cubic.
     pub fn points_over(&self, d: usize, rng: &mut impl RngCore) -> u64 {
-        // Each x costs one t^{q^d} mod a cubic: about d·log₂ q squarings.
+        use rayon::prelude::*;
         let k = &self.field;
         let q = k.q_u64().expect("counting needs a small field");
         let pi = if d == 1 {
@@ -645,6 +650,44 @@ impl C34Curve {
             Poly::random_irreducible(d, k, rng)
         };
         let fq = Fq::new(*k, pi.clone());
+        if d <= 3 {
+            // The coefficients only: the curve itself holds a `Cell` and is
+            // not `Sync`.
+            let a = self.a.clone();
+            let roots = |fq: &Fq, c: [Poly; 3]| -> u64 {
+                let [c0, c1, c2] = c;
+                ExtPoly::from_coeffs(vec![c2, c1, c0, Poly::one()], fq).distinct_root_count(fq)
+                    as u64
+            };
+            let rational: u64 = (0..q)
+                .into_par_iter()
+                .map(|i| {
+                    let x = k.element(i);
+                    let ev = |p: &Poly| Poly::constant(p.eval(x, k));
+                    roots(&fq, [ev(&a[0]), ev(&a[1]), ev(&a[2])])
+                })
+                .sum();
+            let orbits: u64 = if d == 1 {
+                0
+            } else {
+                Poly::all_monic_irreducibles(d, k)
+                    .par_iter()
+                    .map(|pi| {
+                        let fq = Fq::new(*k, pi.clone());
+                        roots(&fq, [fq.reduce(&a[0]), fq.reduce(&a[1]), fq.reduce(&a[2])])
+                    })
+                    .sum()
+            };
+            return 1 + rational + d as u64 * orbits;
+        }
+        self.points_over_each_x(&fq)
+    }
+
+    /// [`Self::points_over`] one `x` of `F_{q^d} = fq` at a time (any `d`).
+    fn points_over_each_x(&self, fq: &Fq) -> u64 {
+        let k = &self.field;
+        let q = k.q_u64().expect("counting needs a small field");
+        let d = fq.degree();
         let mut total = 1u64;
         let mut c = vec![0u64; d];
         loop {
@@ -658,9 +701,9 @@ impl C34Curve {
             };
             let g = ExtPoly::from_coeffs(
                 vec![ev(&self.a[2]), ev(&self.a[1]), ev(&self.a[0]), Poly::one()],
-                &fq,
+                fq,
             );
-            total += g.distinct_root_count(&fq) as u64;
+            total += g.distinct_root_count(fq) as u64;
             let mut i = 0;
             loop {
                 if i == d {
@@ -1041,6 +1084,29 @@ mod tests {
                 }
             }
             assert_eq!(z.point_counts[0], BigUint::from(n), "{}", f.name());
+        }
+    }
+
+    /// The count by Frobenius orbits equals the count one `x` at a time
+    /// over `F_{q^2}` and `F_{q^3}`.
+    #[test]
+    fn orbit_counts_match_the_count_by_x() {
+        let mut rng = StdRng::seed_from_u64(5);
+        for f in [
+            Fp::new(13).unwrap(),
+            Fp::new(17).unwrap(),
+            Fp::new_ext(&BigUint::from(2u32), 2).unwrap(),
+        ] {
+            let c = C34Curve::random(f, &mut rng).unwrap();
+            for d in 1..=3usize {
+                let pi = if d == 1 {
+                    Poly::x()
+                } else {
+                    Poly::random_irreducible(d, &f, &mut rng)
+                };
+                let by_x = c.points_over_each_x(&Fq::new(f, pi));
+                assert_eq!(c.points_over(d, &mut rng), by_x, "{} d={d}", f.name());
+            }
         }
     }
 
