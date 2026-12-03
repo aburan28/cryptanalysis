@@ -1,0 +1,64 @@
+name: adherence-audit
+
+# docs/adherence-audit.md: the adherence and coverage audit tool, its tests and
+# the frozen taxonomy are byte-identical with crypto-autoresearcher (the owner).
+# This runs the tool's own tests, checks that the frozen taxonomy is unedited,
+# and checks every committed audit record under evals/adherence/. It runs no
+# agent and no experiment.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - tools/adherence_audit.py
+      - tools/test_adherence_audit.py
+      - docs/adherence-audit.md
+      - docs/adherence/**
+      - evals/adherence/**
+      - .github/workflows/adherence-audit.yml
+  push:
+    branches: [main]
+    paths:
+      - tools/adherence_audit.py
+      - tools/test_adherence_audit.py
+      - docs/adherence/**
+      - evals/adherence/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adherence-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: |
+            tools/adherence_audit.py
+            tools/test_adherence_audit.py
+            tools/check_lab_parity.py
+            docs/adherence-audit.md
+            docs/adherence/
+            docs/shared-code.lock.json
+            evals/adherence/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Tool tests
+        run: |
+          python3 -m pip install --quiet pytest
+          python3 -m pytest -q -p no:cacheprovider tools/test_adherence_audit.py
+      - name: Frozen taxonomy
+        run: |
+          for t in docs/adherence/taxonomy-*.json; do
+            python3 tools/adherence_audit.py taxonomy check "$t"
+          done
+      - name: Committed audit records
+        run: python3 tools/adherence_audit.py verify --root evals/adherence
