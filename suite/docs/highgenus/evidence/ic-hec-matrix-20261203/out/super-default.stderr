@@ -1,0 +1,3 @@
+  superelliptic  g=2   p=641 N=19 bits  B=1 |FB|=600 walk  trials=1056 verified=true (3.44s)
+  superelliptic  g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=490 verified=true (0.63s)
+  superelliptic  g=4   p=61 N=18 bits  B=1 |FB|=30 walk  trials=8570 verified=true (3.07s)
