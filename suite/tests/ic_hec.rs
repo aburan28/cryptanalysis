@@ -1783,12 +1783,14 @@ fn field_operations_are_counted_per_phase() {
         let four = run("4", args);
         solved(&one);
         let f = &one["field_ops"];
-        // Every count is deterministic; only the calibration's wall time
-        // (c_j.seconds) may differ.
+        // Every count is deterministic; only the calibration's wall times
+        // (c_j.seconds and c_j.seconds_per_add) may differ.
         let counts = |v: &Value| {
             let mut v = v.clone();
-            let secs = v["c_j"].as_object_mut().unwrap().remove("seconds");
-            assert!(secs.is_some_and(|s| s.as_f64().is_some()), "{v:#}");
+            for key in ["seconds", "seconds_per_add"] {
+                let secs = v["c_j"].as_object_mut().unwrap().remove(key);
+                assert!(secs.is_some_and(|s| s.as_f64().is_some()), "{v:#}");
+            }
             v
         };
         assert_eq!(counts(f), counts(&four["field_ops"]), "{args:?}");
@@ -2250,4 +2252,71 @@ fn picard_jacobi_instances_reach_a_subgroup_range_beyond_the_first_primes() {
     let (code, v) = hec(&["run", "--model", "picard"]);
     assert_eq!(code, Some(0), "{v:#}");
     assert_eq!(v["shape"]["p"], 313, "{v:#}");
+}
+
+/// Index calculus refuses an automatic bound whose predicted time (the
+/// plan's trials and order phase priced with the curve's measured `c_J` and
+/// time per addition) is above `--max-seconds`, as rho does; `--force` runs
+/// it; `run` and `inspect` report the prediction; a sweep skips the cell
+/// with the reason (workspace goal item 31: trigonal sweeps above genus 22
+/// ran for hours instead).
+#[test]
+fn index_calculus_refuses_a_bound_predicted_above_the_limit() {
+    let g3 = [
+        "--genus", "3", "--p", "101", "--source", "random", "--seed", "1",
+    ];
+    let (code, v) = hec(&[&["run"][..], &g3[..]].concat());
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    let pred = &v["plan"]["predicted"];
+    assert!(
+        pred["predicted_seconds"].as_f64().unwrap() > 0.0,
+        "{pred:#}"
+    );
+    assert_eq!(pred["bound"], v["plan"]["bound"], "{v:#}");
+    assert!(pred["c_j"].as_f64().unwrap() > 1.0, "{pred:#}");
+    assert!(pred["seconds_per_add"].as_f64().unwrap() > 0.0, "{pred:#}");
+    assert!(v["field_ops"]["c_j"]["seconds_per_add"].as_f64().unwrap() > 0.0);
+    let limit = ["--max-seconds", "1e-9"];
+    let (code, v) = hec(&[&["run"][..], &g3[..], &limit[..]].concat());
+    assert_eq!(code, Some(1), "{v:#}");
+    let msg = v["message"].as_str().unwrap();
+    assert!(
+        msg.starts_with("refused: index calculus at the automatic bound")
+            && msg.contains("--max-seconds"),
+        "{msg}"
+    );
+    let (code, v) = hec(&[&["run"][..], &g3[..], &limit[..], &["--force"][..]].concat());
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    // A given bound is the caller's choice: no prediction, no refusal.
+    let (code, v) = hec(&[&["run"][..], &g3[..], &limit[..], &["--bound", "1"][..]].concat());
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert!(v["plan"]["predicted"].is_null(), "{v:#}");
+    let (code, v) = hec(&[&["inspect"][..], &g3[..], &limit[..]].concat());
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["ic_prediction"]["run_refuses"], true, "{v:#}");
+    // Trigonal genus 20 over F_5, order from the relation lattice: about
+    // 1.4·10^5 group operations of about 650 000 products, predicted in
+    // minutes; under a 5-second limit the sweep skips it.
+    let (code, v) = hec(&[
+        "sweep",
+        "--models",
+        "trigonal",
+        "--genera",
+        "20",
+        "--max-seconds",
+        "5",
+    ]);
+    assert!(code.is_some(), "{v:#}");
+    let row = &v["rows"][0];
+    assert_eq!(row["status"], "skipped", "{row:#}");
+    let reason = row["reason"].as_str().unwrap();
+    assert!(
+        reason.contains("with the order phase of the relation lattice")
+            && reason.contains("--max-seconds"),
+        "{reason}"
+    );
+    assert_eq!(v["cells_skipped"], 1, "{v:#}");
 }

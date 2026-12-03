@@ -3376,6 +3376,76 @@ fn chosen_bound(plan: &[BoundCandidate]) -> Option<usize> {
         .map(|c| c.bound)
 }
 
+/// What index calculus at one planned bound is predicted to take on this
+/// curve: the plan's relation trials (each a smoothness test of
+/// `2g²(B·log2 q + 2)` field products, plus one group addition on the
+/// walk) and, with the order from the relation lattice, its order phase
+/// (relations on every place, `1.5·(g·log2 q + 8)` additions to check `h`
+/// on every place, the minors' multiplications), priced with the curve's
+/// own `c_J` and time per addition ([`calibrate_cj`]) instead of the
+/// plan's `40g²` products per addition. The plan's `40g²` is the
+/// hyperelliptic engines' cost; the ideal engine's is about `1650g²`
+/// (trigonal and superelliptic curves), so the plan's products are 40
+/// times too few there. The linear algebra modulo `N` is left out. A
+/// prediction, not a measurement: `run` refuses an automatic bound
+/// predicted above `--max-seconds` unless `--force`.
+#[allow(clippy::too_many_arguments)]
+pub fn ic_prediction<C: IndexCalculusCurveExt>(
+    curve: &C,
+    genus: u32,
+    p: f64,
+    m: u32,
+    c: &BoundCandidate,
+    lattice: Option<&LatticePlan>,
+    extra: usize,
+    anchors: usize,
+    seed: u64,
+) -> Value {
+    let cj = calibrate_cj(curve, genus, seed);
+    let c_add = cj["add_mul"].as_f64().unwrap_or(1.0).max(1.0);
+    let per_add = cj["seconds_per_add"].as_f64().unwrap_or(0.0);
+    let per_product = per_add / c_add;
+    let g = genus as f64;
+    let c_test = 2.0 * g * g * (c.bound as f64 * p.log2() + 2.0);
+    // The run's relations: lines where the plan chose them at this bound.
+    let walk = !c.use_lines;
+    let (trials, checks, mulmods) = match (c.lattice.as_ref(), lattice) {
+        (Some(e), Some(l)) => {
+            // Relations on every place (`places + extra` rows, the anchors
+            // on the walk), then `h` checked on every place.
+            let rows = c.places_estimate + extra as f64;
+            let trials = match c.line_smooth_probability {
+                Some(lp) if !walk && lp > 0.0 => {
+                    (rows - anchors as f64).max(1.0) / lp
+                        + anchors as f64 / c.walk_smooth_probability
+                }
+                _ => rows / c.walk_smooth_probability,
+            };
+            let share = if m == 2 { 0.5 } else { 1.0 };
+            let checks = c.places_estimate * share * 1.5 * (l.order_bits + 8.0);
+            (trials, checks, e.mulmods)
+        }
+        _ => (c.predicted_trials, 0.0, 0.0),
+    };
+    let group_ops = if walk { trials } else { 0.0 } + checks;
+    let test_products = trials * c_test;
+    let seconds = group_ops * per_add + (test_products + mulmods) * per_product;
+    json!({
+        "bound": c.bound,
+        "relations": if walk { "walk" } else { "lines" },
+        "relation_trials": trials,
+        "order_phase_checks": checks,
+        "group_ops": group_ops,
+        "smoothness_test_products": test_products,
+        "order_phase_mulmods": mulmods,
+        "c_j": c_add,
+        "seconds_per_add": per_add,
+        "predicted_seconds": seconds,
+        "predicted": human_seconds(seconds),
+        "model": "group operations (walk steps, and with the order from the relation lattice 1.5*(g*log2 q + 8) additions per place to check h) at the measured time per addition, plus the smoothness tests (2g^2(B*log2 q + 2) products per trial) and the order phase's multiplications mod the CRT primes at the measured time per product (time per addition / c_J); one thread; the linear algebra mod N is left out",
+    })
+}
+
 // ── The run ─────────────────────────────────────────────────────────────
 
 /// Parameters of a run.
@@ -3930,6 +4000,52 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
         }
         None => chosen_bound(&plan).ok_or_else(|| ic_refusal(&plan, &prep, cap))?,
     };
+    // The automatic bound's predicted time, priced on this curve; refused
+    // above --max-seconds (as rho is) unless --force.
+    let prediction = (params.bound.is_none() && store.is_none())
+        .then(|| plan.iter().find(|c| c.bound == bound))
+        .flatten()
+        .map(|c| {
+            ic_prediction(
+                &prep.curve,
+                prep.genus,
+                p,
+                prep.m,
+                c,
+                lattice_plan.as_ref(),
+                params.extra,
+                params.anchors,
+                params.seed,
+            )
+        });
+    if let Some(pred) = &prediction {
+        let seconds = pred["predicted_seconds"].as_f64().unwrap_or(0.0);
+        if seconds > params.max_seconds && !params.force {
+            return Err(format!(
+                "refused: index calculus at the automatic bound B = {bound} ({} places, {} \
+                 relations{}) is predicted to take {}: {:.3e} group operations at {:.1} us \
+                 each (c_J = {:.0} products, measured) and {:.3e} field products in smoothness \
+                 tests; the limit is {} (--max-seconds); pass --force or a larger \
+                 --max-seconds to run anyway",
+                plan.iter()
+                    .find(|c| c.bound == bound)
+                    .map_or(0.0, |c| c.places_estimate)
+                    .round(),
+                pred["relations"].as_str().unwrap_or("walk"),
+                if lattice_plan.is_some() {
+                    ", with the order phase of the relation lattice"
+                } else {
+                    ""
+                },
+                human_seconds(seconds),
+                pred["group_ops"].as_f64().unwrap_or(0.0),
+                pred["seconds_per_add"].as_f64().unwrap_or(0.0) * 1e6,
+                pred["c_j"].as_f64().unwrap_or(0.0),
+                pred["smoothness_test_products"].as_f64().unwrap_or(0.0),
+                human_seconds(params.max_seconds)
+            ));
+        }
+    }
     // Auto: lines where the plan finds their family large enough and their
     // trials fewer than the walk's at this bound.
     let source = match params.relations {
@@ -4303,6 +4419,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
         "bound": bound,
         "bound_source": if reused.is_some() { "reused" } else if params.bound.is_some() { "given" } else { "auto" },
         "line_degree": ell, "line_residual_degree": r_line, "walk_degree": g,
+        "predicted": prediction,
         "candidates": plan,
         "lattice": lattice_plan.as_ref().map(|l| json!({
             "order_bits": l.order_bits,
@@ -4969,7 +5086,7 @@ const CJ_SAMPLE: usize = 64;
 fn calibrate_cj<C: IndexCalculusCurveExt>(curve: &C, genus: u32, seed: u64) -> Value {
     let t0 = Instant::now();
     let ops0 = curve.group_ops();
-    let (add, dbl) = uncounted(|| {
+    let (add, dbl, add_seconds) = uncounted(|| {
         let mut rng = StdRng::seed_from_u64(seed ^ 0xc0_57c1);
         let mut xs: Vec<C::Elem> = Vec::with_capacity(CJ_SAMPLE + 1);
         xs.push(random_class(curve, genus, &mut rng));
@@ -4980,15 +5097,17 @@ fn calibrate_cj<C: IndexCalculusCurveExt>(curve: &C, genus: u32, seed: u64) -> V
             xs.push(next);
         }
         let f0 = field_ops();
+        let t_add = Instant::now();
         for w in xs.windows(2) {
             std::hint::black_box(curve.add(&w[0], &w[1]));
         }
+        let add_seconds = t_add.elapsed().as_secs_f64();
         let add = field_ops().since(f0);
         let f1 = field_ops();
         for x in &xs[..CJ_SAMPLE] {
             std::hint::black_box(curve.double(x));
         }
-        (add, field_ops().since(f1))
+        (add, field_ops().since(f1), add_seconds)
     });
     curve.set_group_ops(ops0);
     let n = CJ_SAMPLE as f64;
@@ -4997,6 +5116,7 @@ fn calibrate_cj<C: IndexCalculusCurveExt>(curve: &C, genus: u32, seed: u64) -> V
         "sample_classes": "two random classes and the chain x_{i+2} = x_{i+1} + x_i",
         "add_mul": add.mul as f64 / n, "add_inv": add.inv as f64 / n,
         "double_mul": dbl.mul as f64 / n, "double_inv": dbl.inv as f64 / n,
+        "seconds_per_add": add_seconds / n,
         "seconds": t0.elapsed().as_secs_f64(),
     })
 }
@@ -5215,6 +5335,34 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         g.max(2) + 2,
         lattice.as_ref(),
     );
+    // What `run` would predict at its automatic bound (lines unless
+    // --relations walk), with the time it refuses above.
+    let auto_plan = if params.relations == RelationSource::Walk {
+        &plan_walk
+    } else {
+        &plan_lines
+    };
+    let ic_predicted = (params.bound.is_none())
+        .then(|| chosen_bound(auto_plan))
+        .flatten()
+        .and_then(|b| auto_plan.iter().find(|c| c.bound == b))
+        .map(|c| {
+            let mut v = ic_prediction(
+                &prep.curve,
+                prep.genus,
+                pf,
+                prep.m,
+                c,
+                lattice.as_ref(),
+                params.extra,
+                params.anchors,
+                params.seed,
+            );
+            let s = v["predicted_seconds"].as_f64().unwrap_or(0.0);
+            v["limit_seconds"] = json!(params.max_seconds);
+            v["run_refuses"] = json!(s > params.max_seconds && !params.force);
+            v
+        });
     let profile = if prep.m == 2 && (2..=4).contains(&prep.genus) && prep.curve.field().bits() <= 24
     {
         super::instances::cartier_manin_profile(prep.curve.rhs(), prep.curve.field())
@@ -5243,6 +5391,7 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
         })),
         "plan_walk": plan_walk, "plan_lines": plan_lines,
         "bound_walk": chosen_bound(&plan_walk), "bound_lines": chosen_bound(&plan_lines),
+        "ic_prediction": ic_predicted,
         "plan_lattice": lattice.as_ref().map(|l| json!({
             "order_bits": l.order_bits,
             "places_by_degree": l.places_by_degree,

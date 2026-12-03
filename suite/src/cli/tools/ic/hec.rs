@@ -160,7 +160,7 @@ struct IcArgs {
     /// Seed of the relation search and of rho (default: the curve seed).
     #[arg(long)]
     run_seed: Option<u64>,
-    /// Refuse a rho run predicted (expected group operations times the measured cost of one) to take longer than this many seconds.
+    /// Refuse a rho run predicted (expected group operations times the measured cost of one) to take longer than this many seconds, and an index-calculus run whose automatic bound is predicted (the plan's trials and order phase at the curve's measured c_J and time per addition) to.
     #[arg(long, default_value_t = 3600.0)]
     max_seconds: f64,
     /// Run even when the predicted cost is above --max-seconds or a given --bound enumerates too many polynomials.
