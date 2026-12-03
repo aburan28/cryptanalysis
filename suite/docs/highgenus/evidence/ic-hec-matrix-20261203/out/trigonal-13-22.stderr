@@ -1,0 +1,4 @@
+  trigonal       g=13  p=5 N=18 bits  B=3 |FB|=57 walk  trials=30034 verified=true (28.01s)
+                       order phase: 7.99s, 7813 group ops, 942679 mulmods mod the CRT primes
+  trigonal       g=14  p=5 N=23 bits  B=3 |FB|=60 walk  trials=34299 verified=true (18.95s)
+                       order phase: 9.77s, 9087 group ops, 1027859 mulmods mod the CRT primes
