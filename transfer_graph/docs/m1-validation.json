@@ -1,0 +1,134 @@
+{
+  "schema": "transfer_graph/m1-validation/v1",
+  "library_versions": {
+    "python": "3.13.18",
+    "cypari2": "2.2.9",
+    "pari": "2.19.1",
+    "seadata": true,
+    "seadata_dir": "/opt/pari-data/data",
+    "gmp_ecm": false,
+    "cado_nfs": false,
+    "sage": false,
+    "python_flint": false
+  },
+  "seed": 2054058854,
+  "summary": {
+    "layer1_all_ok": true,
+    "l_e_divides_all_ok": true,
+    "real_splits_all_in_filter": true,
+    "primes": [
+      23,
+      101,
+      211,
+      307,
+      521,
+      997
+    ]
+  },
+  "reports": [
+    {
+      "p": 23,
+      "a4": 1,
+      "a6": 1,
+      "trace": -4,
+      "layer1_size": 4,
+      "independent_size": 4,
+      "layer1_ok": true,
+      "genus2_admissible": 19,
+      "all_l_e_divides": true,
+      "real_curves_sampled": 600,
+      "real_splits_found": 109,
+      "real_splits_all_in_filter": true,
+      "notes": [
+        "LMFDB av_fq oracle: available=False (no local LMFDB dataset (set TRANSFER_GRAPH_LMFDB_DATASET_DIR); API cross-check not used by default)"
+      ]
+    },
+    {
+      "p": 101,
+      "a4": 3,
+      "a6": 7,
+      "trace": 11,
+      "layer1_size": 3,
+      "independent_size": 3,
+      "layer1_ok": true,
+      "genus2_admissible": 41,
+      "all_l_e_divides": true,
+      "real_curves_sampled": 600,
+      "real_splits_found": 68,
+      "real_splits_all_in_filter": true,
+      "notes": [
+        "LMFDB av_fq oracle: available=False (no local LMFDB dataset (set TRANSFER_GRAPH_LMFDB_DATASET_DIR); API cross-check not used by default)"
+      ]
+    },
+    {
+      "p": 211,
+      "a4": 5,
+      "a6": 7,
+      "trace": -13,
+      "layer1_size": 10,
+      "independent_size": 10,
+      "layer1_ok": true,
+      "genus2_admissible": 59,
+      "all_l_e_divides": true,
+      "real_curves_sampled": 600,
+      "real_splits_found": 35,
+      "real_splits_all_in_filter": true,
+      "notes": [
+        "LMFDB av_fq oracle: available=False (no local LMFDB dataset (set TRANSFER_GRAPH_LMFDB_DATASET_DIR); API cross-check not used by default)"
+      ]
+    },
+    {
+      "p": 307,
+      "a4": 1,
+      "a6": 2,
+      "trace": -8,
+      "layer1_size": 16,
+      "independent_size": 16,
+      "layer1_ok": true,
+      "genus2_admissible": 71,
+      "all_l_e_divides": true,
+      "real_curves_sampled": 600,
+      "real_splits_found": 29,
+      "real_splits_all_in_filter": true,
+      "notes": [
+        "LMFDB av_fq oracle: available=False (no local LMFDB dataset (set TRANSFER_GRAPH_LMFDB_DATASET_DIR); API cross-check not used by default)"
+      ]
+    },
+    {
+      "p": 521,
+      "a4": 4,
+      "a6": 9,
+      "trace": 21,
+      "layer1_size": 10,
+      "independent_size": 10,
+      "layer1_ok": true,
+      "genus2_admissible": 91,
+      "all_l_e_divides": true,
+      "real_curves_sampled": 600,
+      "real_splits_found": 29,
+      "real_splits_all_in_filter": true,
+      "notes": [
+        "independent class-size oracle skipped (p>320, O(p^3)); layer1_size reported, size cross-check covered by tests at small p",
+        "LMFDB av_fq oracle: available=False (no local LMFDB dataset (set TRANSFER_GRAPH_LMFDB_DATASET_DIR); API cross-check not used by default)"
+      ]
+    },
+    {
+      "p": 997,
+      "a4": 2,
+      "a6": 3,
+      "trace": 16,
+      "layer1_size": 16,
+      "independent_size": 16,
+      "layer1_ok": true,
+      "genus2_admissible": 127,
+      "all_l_e_divides": true,
+      "real_curves_sampled": 600,
+      "real_splits_found": 19,
+      "real_splits_all_in_filter": true,
+      "notes": [
+        "independent class-size oracle skipped (p>320, O(p^3)); layer1_size reported, size cross-check covered by tests at small p",
+        "LMFDB av_fq oracle: available=False (no local LMFDB dataset (set TRANSFER_GRAPH_LMFDB_DATASET_DIR); API cross-check not used by default)"
+      ]
+    }
+  ]
+}
