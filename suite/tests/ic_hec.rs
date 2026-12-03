@@ -684,6 +684,96 @@ fn supplied_targets_on_every_source_and_verify() {
 }
 
 #[test]
+fn full_subgroup_on_relation_lattice_curves() {
+    // The order comes from the relation lattice: the run draws D1 inside
+    // the subgroup the factor base generates, at its full order N (from
+    // h), and solves it by Pohlig-Hellman.
+    let g2 = [
+        "--p",
+        "211",
+        "--f",
+        "1,1,2,3,0,1",
+        "--order-from",
+        "lattice",
+        "--subgroup",
+        "full",
+    ];
+    for cmd in ["run", "rho"] {
+        let mut args = vec![cmd];
+        args.extend_from_slice(&g2);
+        let (code, v) = hec(&args);
+        assert_eq!(code, Some(0), "{cmd}: {v:#}");
+        assert_eq!(v["status"], "complete", "{v:#}");
+        let method = if cmd == "run" {
+            "index_calculus"
+        } else {
+            "rho"
+        };
+        assert_eq!(v[method]["via"], "pohlig-hellman", "{v:#}");
+        assert_eq!(v[method]["matches_planted"], true, "{v:#}");
+        assert!(v["group"]["order_phase"].is_object(), "{v:#}");
+        assert!(
+            v["group"]["factorization"].as_array().unwrap().len() >= 2,
+            "{v:#}"
+        );
+    }
+    let mut args = vec!["instance"];
+    args.extend_from_slice(&g2);
+    let (code, v) = hec(&args);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["status"], "stopped", "{v:#}");
+    assert!(
+        v["note"].as_str().unwrap().contains("--subgroup full"),
+        "{v:#}"
+    );
+    // A random Picard curve: the run's targets (which print as --d1/--d2
+    // pairs) go back into a run without the logarithm, at the report's seed.
+    let picard = [
+        "--model",
+        "picard",
+        "--field",
+        "103",
+        "--order-from",
+        "lattice",
+    ];
+    let mut args = vec!["run", "--subgroup", "full"];
+    args.extend_from_slice(&picard);
+    let (code, v) = hec(&args);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["index_calculus"]["matches_planted"], true, "{v:#}");
+    let seed = v["seed"].to_string();
+    let d1 = target_arg(&v["instance"]["d1"]);
+    let d2 = target_arg(&v["instance"]["d2"]);
+    let mut args = vec!["run", "--seed", &seed, "--d1", &d1, "--d2", &d2];
+    args.extend_from_slice(&picard);
+    let (code, w) = hec(&args);
+    assert_eq!(code, Some(0), "{w:#}");
+    assert_eq!(w["instance"]["planted_k"], Value::Null);
+    assert_eq!(w["group"]["n"], v["group"]["n"], "{w:#}");
+    assert_eq!(
+        w["index_calculus"]["recovered"], v["instance"]["planted_k"],
+        "{w:#}"
+    );
+    // Over the C3,4 counting cap, --order-from count falls back to the
+    // lattice, which --subgroup full now accepts.
+    let (code, v) = hec(&[
+        "run",
+        "--model",
+        "c34",
+        "--field",
+        "47",
+        "--c34",
+        "0:0:5,0,0,0,1",
+        "--order-from",
+        "count",
+        "--subgroup",
+        "full",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["index_calculus"]["matches_planted"], true, "{v:#}");
+}
+
+#[test]
 fn supersingular_plane_quartics_in_the_forms_and_c34_engines() {
     // The Picard curve y^3 = x^4 + a, p = 11 mod 12, is supersingular with
     // #Jac = (p + 1)^3. The forms engine's own point count agrees on the

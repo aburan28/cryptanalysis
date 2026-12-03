@@ -45,6 +45,7 @@ ca-ic hec run --rho --source random --genus 2 --field 2^7   # y^2 + h y = f over
 ca-ic hec run --rho --field 2^7 --f 1,0,0,1,0,1 --h 0,1,1  # custom curve, characteristic 2
 ca-ic hec rho --source subfield --genus 2 --field 2^127 --n-bits 20,32
 ca-ic hec run --genus 3 --n-bits 30,40 --subgroup full --rho  # composite order: Pohlig-Hellman
+ca-ic hec run --model picard --field 103 --order-from lattice --subgroup full  # full order after the lattice
 ca-ic hec sweep --models hyperelliptic --genera 2..32
 ca-ic hec sweep --models picard,quartic-y4,trigonal --genera 3..12 --rho
 ca-ic hec verify --genus 3 --d1 157,44,201,1:236,29,23 --d2 214,94,190,1:258,127,83 --k 68650
@@ -302,6 +303,24 @@ independently. The report lists every subproblem (`pohlig_hellman`), the
 factorization (`group.factorization`) and the combined logarithm under
 `index_calculus` / `rho` (`"via": "pohlig-hellman"`). `N` must factor by
 trial division and Brent rho; an unfactored order is an error.
+
+On a curve whose order comes from the relation lattice (item 26),
+`--subgroup full` used to be refused. The run now collects the lattice's
+relations first and gets `h`, a multiple of the exponent of the subgroup
+the factor base generates. It then:
+
+- draws `D₁` inside that subgroup;
+- takes `N`, the exact order of `D₁`, from the factored `h`;
+- plants `D₂ = k·D₁`, and solves by Pohlig–Hellman (directly when `N` is
+  prime).
+
+The lattice phase is reported in `group.order_phase`, as for supplied
+targets. `instance` stops there (status `stopped`).
+
+The run's `Targets:` line is the only hand-off of such an instance. So on
+these curves, a plant whose `D₁` or `D₂` has no `(u, y − v)` pair is
+redrawn, up to 16 times. A first plant that prints is kept, so seeds that
+printed before give the same instance.
 
 Group operations of a Pohlig–Hellman report:
 

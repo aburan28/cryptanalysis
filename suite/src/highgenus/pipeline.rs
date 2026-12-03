@@ -383,10 +383,19 @@ pub struct Prepared<C: JacobianGroup> {
     /// its order `m` on `Jac(F_{p^m})` and its eigenvalue `λ` on the
     /// planted subgroup (rho then walks on Frobenius classes).
     pub frobenius: Option<FrobeniusInfo>,
-    /// Targets supplied before the group order is known (it comes from the
-    /// relation lattice): held until the run has `h`, then checked against
-    /// it and planted.
-    pub pending: Option<(C::Elem, C::Elem)>,
+    /// Work held until the run has the relation lattice's multiple `h` (the
+    /// group order is not known before relations are collected).
+    pub pending: Option<Pending<C::Elem>>,
+}
+
+/// What a relation-lattice curve holds until the run has `h`.
+#[derive(Clone, Debug)]
+pub enum Pending<E> {
+    /// Supplied targets `(D₁, D₂)`: checked against `h`, then planted.
+    Targets(E, E),
+    /// `--subgroup full`: `D₁` drawn inside the subgroup the factor base
+    /// generates, at its full order (from `h`).
+    FullOrder,
 }
 
 /// The Frobenius of a subfield curve on the planted subgroup.
@@ -725,11 +734,13 @@ fn replant_full<C: IndexCalculusCurveExt>(
     prep: &mut Prepared<C>,
     rng: &mut StdRng,
 ) -> Result<(), String> {
-    let h = prep.order.clone().ok_or(
-        "usage: --subgroup full needs a known group order (--order, a point count, \
-             baby-step giant-step or a closed form); this curve's order would come from \
-             the relation lattice",
-    )?;
+    let Some(h) = prep.order.clone() else {
+        // The order comes from the relation lattice: the run plants D₁ at
+        // its full order once it has the lattice's multiple h.
+        prep.planted = None;
+        prep.pending = Some(Pending::FullOrder);
+        return Ok(());
+    };
     if factor_order(&h).is_none() {
         return Err(format!(
             "usage: --subgroup full needs a factorable group order; {h} was not factored"
@@ -1900,7 +1911,7 @@ fn finish_custom<C: IndexCalculusCurveExt>(
             }
             // No order before relations: the run checks the targets against
             // the relation lattice's multiple `h` once it has it.
-            None => prep.pending = Some((e1, e2)),
+            None => prep.pending = Some(Pending::Targets(e1, e2)),
         }
         return Ok(prep);
     }
@@ -2462,6 +2473,73 @@ fn plant_from_order<C: JacobianGroup>(
     Err(format!(
         "no prime subgroup of at least 8 bits and below 2^256 in a class of order dividing {h}"
     ))
+}
+
+/// On a relation-lattice curve `instance` cannot plant, and the run's
+/// `Targets:` line is the only hand-off of its instance: up to
+/// [`PRINTABLE_TRIES`] plants, keeping the first whose `D₁` and `D₂` print
+/// as `--d1/--d2` pairs, else the first. A first plant that prints is kept
+/// as it was, so seeds that printed before give the same instance.
+fn plant_printable<E>(
+    mut plant: impl FnMut() -> Result<Planted<E>, String>,
+    prints: impl Fn(&E) -> bool,
+) -> Result<Planted<E>, String> {
+    let first = plant()?;
+    if prints(&first.d1) && prints(&first.d2) {
+        return Ok(first);
+    }
+    for _ in 1..PRINTABLE_TRIES {
+        match plant() {
+            Ok(p) if prints(&p.d1) && prints(&p.d2) => return Ok(p),
+            Ok(_) => {}
+            Err(_) => break,
+        }
+    }
+    Ok(first)
+}
+
+/// Plants tried by [`plant_printable`].
+const PRINTABLE_TRIES: usize = 16;
+
+/// `--subgroup full` on a relation-lattice curve: `D₁` a sampled class
+/// (inside the subgroup the factor base generates, so `h·D₁ = 0`), `N` its
+/// exact order from the factored `h`, `D₂ = k·D₁`.
+fn plant_full_order<C: JacobianGroup>(
+    curve: &C,
+    h: &BigUint,
+    mut sample: impl FnMut(&mut StdRng) -> C::Elem,
+    rng: &mut StdRng,
+) -> Result<Planted<C::Elem>, String> {
+    if factor_order(h).is_none() {
+        return Err(format!(
+            "--subgroup full needs a factorable order: the relation-lattice multiple \
+             h = {h} was not factored"
+        ));
+    }
+    for _ in 0..16 {
+        let d1 = sample(rng);
+        if !curve.is_identity(&curve.scalar_mul(h, &d1)) {
+            return Err("h is not a multiple of the order of the sampled class".into());
+        }
+        let n = element_order(curve, &d1, h);
+        if n < BigUint::from(2u32) {
+            continue;
+        }
+        let k = loop {
+            let k = random_below(rng, &n);
+            if !k.is_zero() {
+                break k;
+            }
+        };
+        let d2 = curve.scalar_mul(&k, &d1);
+        return Ok(Planted {
+            d1,
+            d2,
+            n,
+            k: Some(k),
+        });
+    }
+    Err("every sampled class was the identity".into())
 }
 
 /// Shape of a relation-lattice computation.
@@ -3458,11 +3536,31 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             "the relation lattice did not give a certified multiple of #<FB> within the trial budget",
         )?;
         let pending = prep.pending.take();
-        let supplied = pending.is_some();
+        let supplied = matches!(pending, Some(Pending::Targets(..)));
+        let full = matches!(pending, Some(Pending::FullOrder));
         let curve = &prep.curve;
+        let fbr = &fb;
+        let gg = prep.genus as usize;
+        // A class inside the subgroup generated by the places h annihilates.
+        let mut sample = |rng: &mut StdRng| {
+            let mut acc = curve.identity();
+            for _ in 0..gg.max(2) + 1 {
+                let i = used[(rng.next_u64() as usize) % used.len()];
+                acc = curve.add(&acc, &fbr.places[i].elem);
+            }
+            acc
+        };
+        // Whether a class prints as a --d1/--d2 pair (the ideal engines'
+        // (u, y - v) needs a typical ideal), outside the counts.
+        let prints = |e: &C::Elem| {
+            let ops = curve.group_ops();
+            let j = uncounted(|| curve.elem_json(e));
+            curve.set_group_ops(ops);
+            !j["mumford"].is_null()
+        };
         let planted = match pending {
             // Targets supplied before the order was known: checked against h.
-            Some((d1, d2)) => {
+            Some(Pending::Targets(d1, d2)) => {
                 if !curve.is_identity(&curve.scalar_mul(&h, &d1)) {
                     return Err(format!(
                         "the relation-lattice multiple h = {h} (of the exponent of the subgroup \
@@ -3472,22 +3570,14 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 }
                 supplied_instance(curve, d1, d2, &h, "the relation-lattice multiple h")?
             }
+            Some(Pending::FullOrder) => plant_printable(
+                || plant_full_order(curve, &h, &mut sample, &mut rng),
+                prints,
+            )?,
             None => {
-                let fbr = &fb;
-                let gg = prep.genus as usize;
-                let planted = plant_from_order(
-                    curve,
-                    &h,
-                    |rng| {
-                        // R inside the subgroup generated by the places h annihilates.
-                        let mut acc = curve.identity();
-                        for _ in 0..gg.max(2) + 1 {
-                            let i = used[(rng.next_u64() as usize) % used.len()];
-                            acc = curve.add(&acc, &fbr.places[i].elem);
-                        }
-                        acc
-                    },
-                    &mut rng,
+                let planted = plant_printable(
+                    || plant_from_order(curve, &h, &mut sample, &mut rng),
+                    prints,
                 )?;
                 if planted.n.bits() < params.min_subgroup_bits as u64 {
                     return Err(format!(
@@ -3517,12 +3607,17 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             "group order from the relation lattice: every factor-base place was checked to be \
              killed by h, then the supplied D1 (h·D1 = 0 checked); N is the exact order of D1"
                 .into()
+        } else if full {
+            "group order from the relation lattice: every factor-base place was checked to be \
+             killed by h; --subgroup full draws D1 inside the subgroup the factor base \
+             generates, and N is its exact order (from the factored h)"
+                .into()
         } else {
             "group order from the relation lattice: D1 is drawn inside the subgroup the factor \
              base generates; every factor-base place was checked to be killed by h"
                 .into()
         });
-        if supplied && !n_prime {
+        if (supplied || full) && !n_prime {
             // A composite order: Pohlig–Hellman, its sub-runs with N known.
             let mut report = run_pohlig_hellman(prep, params, t_all)?;
             report["group"]["order_phase"] = order_json;
@@ -4345,14 +4440,18 @@ pub fn instance_json<C: IndexCalculusCurveExt + ElemJson>(prep: &Prepared<C>) ->
             "n": pl.n.to_string(), "n_bits": pl.n.bits(),
             "d1": prep.curve.elem_json(&pl.d1), "d2": prep.curve.elem_json(&pl.d2),
             "planted_k": pl.k.as_ref().map(|k| k.to_string()),
-        })).or_else(|| prep.pending.as_ref().map(|(d1, d2)| json!({
-            "n": null, "n_bits": null,
-            "d1": prep.curve.elem_json(d1), "d2": prep.curve.elem_json(d2),
-            "planted_k": null,
-        }))),
+        })).or_else(|| match &prep.pending {
+            Some(Pending::Targets(d1, d2)) => Some(json!({
+                "n": null, "n_bits": null,
+                "d1": prep.curve.elem_json(d1), "d2": prep.curve.elem_json(d2),
+                "planted_k": null,
+            })),
+            _ => None,
+        }),
         "note": match (&prep.planted, &prep.pending) {
             (Some(_), _) => Value::Null,
-            (None, Some(_)) => json!("the supplied targets are on the curve; the group order is not known before relations are collected (it comes from the relation lattice): `ic hec run` checks them against it"),
+            (None, Some(Pending::Targets(..))) => json!("the supplied targets are on the curve; the group order is not known before relations are collected (it comes from the relation lattice): `ic hec run` checks them against it"),
+            (None, Some(Pending::FullOrder)) => json!("the group order is not known before relations are collected (it comes from the relation lattice): `ic hec run --subgroup full` draws D1 inside the subgroup the factor base generates, at its full order"),
             (None, None) => json!("the group order is not known before relations are collected (it comes from the relation lattice): use `ic hec run`"),
         },
     })
@@ -4368,7 +4467,7 @@ pub fn verify_json<C: IndexCalculusCurveExt + ElemJson>(
     let t0 = Instant::now();
     let (d1, d2, n) = match (&prep.planted, &prep.pending) {
         (Some(pl), _) if pl.k.is_none() => (&pl.d1, &pl.d2, Some(&pl.n)),
-        (None, Some((d1, d2))) => (d1, d2, None),
+        (None, Some(Pending::Targets(d1, d2))) => (d1, d2, None),
         _ => return Err("usage: verify checks supplied targets: give --d1, --d2 and --k".into()),
     };
     let curve = &prep.curve;

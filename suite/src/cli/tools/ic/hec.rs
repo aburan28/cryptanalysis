@@ -84,7 +84,7 @@ struct CurveArgs {
     /// The 15 coefficients of a plane-quartic F(X, Y, Z), comma-separated, in the order X^4, X^3Y, X^3Z, X^2Y^2, X^2YZ, X^2Z^2, XY^3, XY^2Z, XYZ^2, XZ^3, Y^4, Y^3Z, Y^2Z^2, YZ^3, Z^4 (any smooth quartic; the engine moves it so that Z = 0 carries no rational point).
     #[arg(long)]
     quartic: Option<String>,
-    /// prime (default: D1 in a prime-order subgroup) | full (D1 of its full, usually composite, order; solved by Pohlig-Hellman). Supplied targets of composite order are always solved by Pohlig-Hellman.
+    /// prime (default: D1 in a prime-order subgroup) | full (D1 of its full, usually composite, order; solved by Pohlig-Hellman; on a curve whose order comes from the relation lattice, D1 is drawn inside the subgroup the factor base generates once the run has the lattice's multiple h). Supplied targets of composite order are always solved by Pohlig-Hellman.
     #[arg(long, default_value = "prime")]
     subgroup: String,
     /// Order of a random or custom curve without --order: auto (point counting, else baby-step giant-step in the Hasse-Weil interval, else the relation lattice) | count | bsgs | lattice.
