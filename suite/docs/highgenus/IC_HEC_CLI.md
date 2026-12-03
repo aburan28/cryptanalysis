@@ -376,8 +376,20 @@ the relations of a solved run into rows in `D₁` alone (`α + βK`, after
 checking `K·D₁` against the file's `D₂`), so such a target costs a few fresh
 relations and the linear algebra. The labels of the JMS challenge targets
 were committed before they were drawn
-([`CHALLENGE.md`](evidence/ic-hec-jms-20261203/CHALLENGE.md)); the
-results are in the evidence directory's README.
+([`CHALLENGE.md`](evidence/ic-hec-jms-20261203/CHALLENGE.md)).
+
+Results (2026-12-03, one 4-core container, single runs, `[pcc:unverified]`;
+every `k` checked in the group and by the independent `verify_jms.py`):
+
+| curve | `B` | columns | walk relations | trials / relation (JMS) | linear algebra | planted `k` | challenge `k` |
+|:--|--:|--:|--:|--:|:--|:--|:--|
+| C62 | 7 | 3,288 | 1,671 | 408 (400) | 0.06 s, elimination alone | 1023424478648610255 | 1745997294788408738 |
+| C93 | 5 | 7,744 | 3,896 | 28,682 (28,050) | 1.1 s, dense core 682 × 520 | 2220330656356785980106905246 | 3296473133471986008384207024 |
+| C124 | 5 | 227,456 | 113,752 | about 25,700 (25,576) | 1,694 s, Wiedemann on 30,204 unknowns | 8859299800632541732647281140851563098 | 430567588241348299261322187960722322 |
+
+The C124 relation search took about 2.92·10⁹ trials, about 7,700 s on 4
+threads. The evidence directory's README has the commands, binaries,
+relation-file hashes and the C124 history.
 
 ## Report (`ic.hec.run/v1`)
 
