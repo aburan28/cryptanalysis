@@ -20,6 +20,9 @@ run() {
 pair() {  # pair <report json> d1|d2
   python3 -c 'import json,sys; m=json.load(open(sys.argv[1]))["instance"][sys.argv[2]]["mumford"]; print(",".join(map(str,m["u"]))+":"+",".join(map(str,m["v"])))' "$1" "$2"
 }
+seed() {  # seed <report json>: the curve's seed (a run may redraw a random curve)
+  python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["seed"])' "$1"
+}
 base() {  # base <report json>: the --base-point argument, or nothing
   python3 -c 'import json,sys; b=(json.load(open(sys.argv[1]))["shape"].get("base_point") or {}).get("arg"); print("--base-point " + b if b else "")' "$1"
 }
@@ -37,6 +40,10 @@ for curve in "g2-f211:$G2:--run-seed 7" \
   run "$name-planted" run $args
   i="$OUT/$name-planted.json"
   d1=$(pair "$i" d1) && d2=$(pair "$i" d2) || { echo "$name: no target pair" >&2; continue; }
+  # Read back at the planted run's seed (a random curve may have been
+  # redrawn) with another relation stream; the plane quartic (custom) at
+  # seed 9, another working model.
+  [ "$second" = "--run-seed 7" ] && second="--seed $(seed "$i") $second"
   run "$name-supplied" run $args $second $(base "$i") --d1 "$d1" --d2 "$d2"
 done
 # Genus 2: `instance` holds the targets (status stopped, n null), and rho

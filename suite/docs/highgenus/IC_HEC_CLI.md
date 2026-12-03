@@ -184,7 +184,10 @@ checks them against the lattice's multiple of the exponent of `⟨FB⟩` once it
 has it. A `D₁` that `h` does not kill lies outside `⟨FB⟩` and is refused
 (give `--order` or a larger `--bound`). On such a curve only `run` plants an
 instance, so its text output prints a `Targets:` line with the `--d1`/`--d2`
-(and `--base-point`) a later run can take. Each pair is the class
+(and `--base-point`) a later run can take. On a random curve it also prints
+`--seed`: while the subgroup is below `--n-bits`, `run` redraws the curve at
+`seed + 1, seed + 2, …` (reported as `seed` and `curve_draws`), so the curve
+the targets lie on can have another seed than the one given. Each pair is the class
 `[D − deg u·∞]` of the effective divisor `D = {u(x) = 0, y = v(x)}`:
 
 - hyperelliptic: the Mumford pair (`u | v² + hv − f`, `deg u ≤ g`);

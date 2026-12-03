@@ -485,6 +485,43 @@ fn supplied_targets_with_a_relation_lattice_order() {
         v["index_calculus"]["recovered"],
         full["instance"]["planted_k"]
     );
+    // A random C3,4 curve: a run redraws (seed + i) while the subgroup is
+    // below --n-bits, so the targets are read back at the report's seed.
+    let c34 = [
+        "--model",
+        "c34",
+        "--source",
+        "random",
+        "--order-from",
+        "lattice",
+    ];
+    let mut args = vec!["run"];
+    args.extend_from_slice(&c34);
+    let (code, planted) = hec(&args);
+    assert_eq!(code, Some(0), "{planted:#}");
+    solved(&planted);
+    let seed = planted["seed"].to_string();
+    let d1 = target_arg(&planted["instance"]["d1"]);
+    let d2 = target_arg(&planted["instance"]["d2"]);
+    let mut args = vec![
+        "run",
+        "--seed",
+        &seed,
+        "--run-seed",
+        "7",
+        "--d1",
+        &d1,
+        "--d2",
+        &d2,
+    ];
+    args.extend_from_slice(&c34);
+    let (code, v) = hec(&args);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["index_calculus"]["verified"], true, "{v:#}");
+    assert_eq!(
+        v["index_calculus"]["recovered"],
+        planted["instance"]["planted_k"]
+    );
     // A plane quartic: the targets and base point of a lattice run, read
     // back by a run at another seed (another working model).
     let pq = [

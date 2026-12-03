@@ -711,11 +711,18 @@ pub fn display(report: &Value) {
                     })
                     .collect();
                 if pairs.len() == 2 {
+                    // A random curve is fixed by its seed, which a redraw
+                    // (a subgroup below --n-bits) moves on from the one given.
+                    let seed = if shape["source"] == "random" {
+                        format!("--seed {} ", report["seed"])
+                    } else {
+                        String::new()
+                    };
                     let bp = shape["base_point"]["arg"]
                         .as_str()
                         .map(|b| format!("--base-point {b} "))
                         .unwrap_or_default();
-                    println!("Targets: {bp}{}", pairs.join(" "));
+                    println!("Targets: {seed}{bp}{}", pairs.join(" "));
                 }
             }
             if let Some(subs) = report["pohlig_hellman"]["subproblems"].as_array() {
