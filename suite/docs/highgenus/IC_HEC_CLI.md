@@ -459,3 +459,12 @@ characteristic (`F, F_X, F_Y, F_Z` generate all forms of degree 10).
 
 The Klein quartic `X³Y + Y³Z + Z³X` (24 flexes, no hyperflex) over `F_23`
 (`#Jac = 2⁴·7·109`) is solved by Pohlig–Hellman in the CLI test.
+
+Local development checks (2026-12-03, commit `8bbdff8bb`, one binary; not
+benchmark records; reports in
+[`evidence/ic-hec-quartic-20261203/`](evidence/ic-hec-quartic-20261203/)):
+index calculus verified over `F_13`, `F_31`, `F_47`, `F_{2^5}`, `F_{3^3}`
+(counted orders), `F_103` and `F_307` (relation-lattice orders, line split
+rates 0.39 and 0.52), the Klein quartic over `F_23` by Pohlig–Hellman; rho
+verified on subfield curves over `F_{2^61}`, `F_{5^29}`, `F_{7^31}`;
+`F_{3^8}` refused. `[pcc:unverified]`

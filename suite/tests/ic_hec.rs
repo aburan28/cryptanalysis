@@ -687,6 +687,7 @@ fn general_plane_quartics_without_a_hyperflex() {
     // Counted order, lines, rho.
     let (code, v) = hec(&[
         "run", "--model", "plane-quartic", "--field", "31", "--n-bits", "8,20", "--rho",
+        "--relations", "lines",
     ]);
     assert_eq!(code, Some(0), "{v:#}");
     solved(&v);

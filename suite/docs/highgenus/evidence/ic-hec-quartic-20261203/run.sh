@@ -14,12 +14,12 @@ run() {
   printf '%s\t%s\t%.2f\t%s\n' "$name" "$code" "$(echo "$t1 - $t0" | bc)" "$*" >> "$OUT/summary.tsv"
 }
 : > "$OUT/summary.tsv"
-run fp31-lines-rho      run --model plane-quartic --field 31 --n-bits 8,20 --rho
+run fp31-auto-rho      run --model plane-quartic --field 31 --n-bits 8,20 --rho
 run fp13-walk           run --model plane-quartic --field 13 --relations walk --n-bits 8,20
-run fp47-lines-rho      run --model plane-quartic --field 47 --n-bits 12,20 --rho
+run fp47-auto-rho      run --model plane-quartic --field 47 --n-bits 12,20 --rho
 run fp103-lattice       run --model plane-quartic --seed 5
 run fp307-lattice       run --model plane-quartic --field 307 --lattice-fb-cap 800
-run f2e5-lines          run --model plane-quartic --field 2^5 --n-bits 8,20 --rho
+run f2e5-auto-rho          run --model plane-quartic --field 2^5 --n-bits 8,20 --rho
 run f3e3-walk           run --model plane-quartic --field 3^3 --n-bits 8,20
 run klein-f23-full      run --model plane-quartic --field 23 --quartic 0,1,0,0,0,0,0,0,0,1,0,1,0,0,0 --subgroup full --rho
 run subfield-2e61-rho   rho --model plane-quartic --source subfield --field 2^61 --n-bits 16,24
