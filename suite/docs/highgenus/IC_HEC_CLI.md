@@ -552,7 +552,9 @@ failed attempts are charged to the index calculus:
 - `order_phase_mulmods`;
 - the run's `seconds_total`.
 
-They are listed in `index_calculus.lattice_fallbacks`, with a note. A given
+They are listed in `index_calculus.lattice_fallbacks`, with a note. The
+plan reports `bound_source: "fallback"` and the failed `automatic_bound`;
+its candidates are the retry's, scored without the order phase. A given
 `--bound` does not fall back. The error message names the bound, the
 places, the relations, and the attempt's group operations and
 multiplications.

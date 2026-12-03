@@ -2058,6 +2058,9 @@ fn an_automatic_bound_whose_lattice_fails_falls_back() {
     assert_eq!(code, Some(0), "{v:#}");
     solved(&v);
     assert_eq!(v["plan"]["bound"], 2, "{v:#}");
+    // The retry's bound is not reported as given.
+    assert_eq!(v["plan"]["bound_source"], "fallback", "{v:#}");
+    assert_eq!(v["plan"]["automatic_bound"], 1, "{v:#}");
     let f = &v["index_calculus"]["lattice_fallbacks"][0];
     assert_eq!(f["bound"], 1, "{v:#}");
     assert!(f["group_ops"].as_u64().unwrap() > 0, "{v:#}");

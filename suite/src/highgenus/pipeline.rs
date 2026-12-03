@@ -3691,6 +3691,12 @@ fn charge_lattice_fallbacks(v: &mut Value, failed: &[LatticeFailure]) {
         v["seconds_total"] = json!(t + seconds);
     }
     let bounds: Vec<String> = failed.iter().map(|f| f.bound.to_string()).collect();
+    // The retry passes its bound on as given; the report says where it
+    // came from (a Pohlig–Hellman report has no plan of its own).
+    if v["plan"].is_object() {
+        v["plan"]["bound_source"] = json!("fallback");
+        v["plan"]["automatic_bound"] = json!(failed[0].bound);
+    }
     v["index_calculus"]["lattice_fallbacks"] = json!(failed
         .iter()
         .map(|f| json!({
