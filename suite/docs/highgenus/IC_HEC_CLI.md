@@ -856,9 +856,15 @@ over `F_{2^127}` and a characteristic-2 curve without `h` refused.
 - The relation-lattice order is a certified multiple of the exponent of
   `⟨FB⟩`, not `#Jac`; `--lattice-fb-cap` (2000) bounds the minors.
 - Exact point counting is capped at an estimated `3·10^8` field multiplications
-  (`Σ_{d ≤ g} p^d d² (deg f + d log₂ p)`), about a second on four cores;
-  baby-step giant-step orders at `2^21` predicted group operations and
-  `q < 2^64`.
+  (`Σ_{d ≤ g} p^d d² (deg f + d log₂ p)`, which prices each power test as an
+  exponentiation). Over a prime field the one-point models count on
+  coefficient slices of `F_{p^d}` with the test by a norm and a table
+  (item 31), well under the estimate: near the cap a curve's count takes a
+  few seconds on four cores (a `y⁴ = f₃` quartic over `F_103`: 6.5 s of
+  `inspect`, 71.7 s before). The C3,4 and plane-quartic engines count by
+  Frobenius orbits in parallel, under the same cap with their own work
+  estimates. Baby-step giant-step orders are capped at `2^21` predicted
+  group operations and `q < 2^64`.
 
 ## General smooth plane quartics
 
