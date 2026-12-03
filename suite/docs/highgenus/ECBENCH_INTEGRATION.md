@@ -32,7 +32,7 @@ neither is code in this repository:
 | The method never sees the planted scalar; the runner verifies `[k]D₁ = D₂` | The engine has the path: `Planted { k: None }` for supplied targets (`--d1/--d2`, hyperelliptic). Plane-quartic and C3,4 targets would need the same parser for their class encodings |
 | Unit on a Jacobian: one group operation = 1 GAE; compare with rho on the **same** Jacobian (README §7a) | Every run counts Jacobian group operations per phase: factor base, relations, descent, and rho's set-up and walk on the same counter. `--rho` runs the matched reference on the same instance |
 | Generic methods (`rho.plain`, `bsgs.textbook`) run on a `CountedGroup` whose element is `Copy` | **Not met.** Elements are heap-allocated (genus up to 32, `q < 2^256`), so ecbench's generic methods cannot run on these Jacobians unchanged. Use the engine's own rho as the reference, as `ecbench::hec` does for `hec.rho_full_width` |
-| Native work counted (`*_uncharged`), listed in `unpriced`, priced at 0, 0.1 and 1 GAE per operation (§5a band) | Counted: relation trials, linear-algebra multiplications mod `N`, Wiedemann matrix-vector products, Frobenius applications, order-finding group operations. **Not counted in field operations**: smoothness tests and line-norm factorizations (only their number). See the pricing problem below |
+| Native work counted (`*_uncharged`), listed in `unpriced`, priced at 0, 0.1 and 1 GAE per operation (§5a band) | Counted: relation trials, linear-algebra multiplications mod `N`, Wiedemann matrix-vector products, Frobenius applications, order-finding group operations, and (item 19) every `F_q` product and inversion per phase, smoothness tests and line-norm factorizations included, with `c_J` measured in the run. See the pricing problem below |
 | Own `Instance` variant, element encoding, slug namespace (`jcv1-…`, never ICV1) | Element JSON exists (Mumford `(u, v)`, ideal HNF, conic echelon bases); a hex encoding and a `jcv1-hg-…` slug would be new |
 | Phase-lane admission (`hyperelliptic_jacobian`): exact phase-matched Jacobian subgroup and a same-Jacobian rho reference | Exact `#Jac` (point counts, BSGS, Jacobi sums, supersingular closed forms, lifted L-polynomials) and a prime `N` planted in it; the lattice-order source (a multiple of the exponent) would be refused for admission |
 
@@ -58,9 +58,16 @@ transfer methods use (§7a, `c_E`): count field multiplications in the
 engine (one counter in `Fp`/`FpExt`), measure `c_J`, the multiplications of
 one Jacobian addition, in the same run, and charge relation tests and
 linear algebra at their counted multiplications divided by `c_J`. That is
-new code in the engine (about 200 lines: a thread-local counter in
-`fp.rs`/`ext.rs` and a calibration loop), and it is the precondition for
-any claim against rho.
+the precondition for any claim against rho.
+
+**Done since (workspace goal item 19):** `report.field_ops`
+([`IC_HEC_CLI.md`](IC_HEC_CLI.md), "Field operations") counts `F_q`
+products and inversions per phase with a per-thread counter in `fp.rs`,
+measures `c_J` in the run, and gives the index calculus and rho in
+additions-equivalent. The counts are identical across thread counts. The
+linear algebra stays in `Z/N` (`mulmods`); pricing a mulmod mod `N`
+against an `F_q` product is left to the ecbench method, like `c_E` for the
+transfers.
 
 ## Where the code would live
 
@@ -91,9 +98,9 @@ any claim against rho.
 
 ## If the owner approves A
 
-1. Add the field-multiplication counter and `c_J` calibration to the engine
-   here. Acceptance: counters replay identically across thread counts, and
-   `c_J` is reported per run.
+1. ~~Add the field-multiplication counter and `c_J` calibration to the
+   engine here.~~ Done (item 19): the counts are identical across thread
+   counts, and `c_J` is reported per run.
 2. Vendor the snapshot into `crypto` with its hash check. Add the workload
    kind, the three methods and a scratch spec. Acceptance: `ecbench run
    --cpus none` verifies every run, and `verify --replay` reports every

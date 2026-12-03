@@ -339,9 +339,46 @@ places).
 (relation source, bound, candidates), `factor_base` (size, by degree),
 `relations` (vertical, homogeneous, anchored, line and walk counters,
 measured and predicted smooth rates, replay), `large_primes`,
-`linear_algebra` (rows, columns, sparse eliminations, dense core),
-`index_calculus` (recovered `k`, verified, matches planted, group operations,
-trials), `rho` (when asked), `notes`, `curve_draws`, `status`.
+`linear_algebra` (rows, columns, sparse eliminations, dense core or
+Wiedemann, multiplications mod `N`), `index_calculus` (recovered `k`,
+verified, matches planted, group operations, trials), `rho` (when asked;
+with its `field_ops`), `field_ops`, `notes`, `curve_draws`, `status`.
+
+**Field operations** (`field_ops`, [`fp.rs`](../../src/highgenus/fp.rs)
+`FieldOps`). Every product in `F_q` is counted on the calling thread, and
+so is every inversion:
+
+- `Fp::mul`, squarings, `mul_add`;
+- each term of a lazily reduced schoolbook product;
+- each step of an exponentiation;
+- squarings in `F_{2^k}`.
+
+The section gives:
+
+- the counts by phase: `factor_base` (built and ordered), `relations`
+  (with the descent and the check of the solution), `replay`, and rho;
+- `c_j`: products and inversions of one addition and of one doubling,
+  averaged over 64 random classes drawn from their own seeded stream, so
+  the run's other streams are unchanged;
+- `index_calculus_in_additions` and `rho_in_additions`: products divided by
+  `c_j.add_mul`. These put relation search, descent and rho on one scale,
+  in the unit of a Jacobian addition (what ecbench §7a calls one GAE on a
+  Jacobian).
+
+The linear algebra works in `Z/N` and stays in
+`linear_algebra.stats.mulmods`; inversions are not converted to products.
+The counts are deterministic: identical with one and four rayon threads.
+Point counting, BSGS orders and lattice minors (set-up, partly on rayon
+workers) are outside the phases. On the development container, no overhead
+showed above the noise: median-of-five ratios with and without counting
+were 0.89–1.05 on four workloads. `[pcc:unverified]`
+
+Example (genus 3, `run --genus 3 --n-bits 30,40 --rho`): `c_J` = 234
+products and 11 inversions per addition. The index calculus did 21 543
+group operations and 8.8·10⁶ products, which is 37 701 additions'
+worth: relation testing costs about as much again as the group operations.
+Rho did 63 104 operations, 64 338 additions' worth. On a plane quartic over
+`F_31`, `c_J` is about 4 200 products (dense linear algebra).
 
 ## Local development checks
 

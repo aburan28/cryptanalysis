@@ -50,6 +50,7 @@ fn school(a: &[Fe], b: &[Fe], f: &Fp) -> Vec<Fe> {
             for (x, y) in a[lo..=hi].iter().zip(b[k - hi..=k - lo].iter().rev()) {
                 acc += (x.lo() * y.lo()) as u128;
             }
+            super::fp::count_muls((hi - lo + 1) as u64);
             out.push(f.reduce_u128(acc));
         } else {
             let mut acc = Fe::ZERO;

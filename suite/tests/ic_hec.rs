@@ -885,3 +885,62 @@ fn exact_orders_by_baby_step_giant_step() {
     let (code, v) = hec(&["run", "--order-from", "foo"]);
     assert_eq!(code, Some(2), "{v:#}");
 }
+
+/// F_q products and inversions per phase, `c_J` from 64 additions and 64
+/// doublings, and the index calculus and rho in additions-equivalent; the
+/// counts are the same with one rayon thread and with four.
+#[test]
+fn field_operations_are_counted_per_phase() {
+    let run = |threads: &str, args: &[&str]| -> Value {
+        let output = Command::new(env!("CARGO_BIN_EXE_ca-ic"))
+            .env("RAYON_NUM_THREADS", threads)
+            .arg("hec")
+            .args(args)
+            .arg("--json")
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(0));
+        serde_json::from_slice(&output.stdout).unwrap()
+    };
+    for args in [
+        &["run", "--genus", "3", "--n-bits", "20,30", "--rho"][..],
+        &[
+            "run",
+            "--model",
+            "plane-quartic",
+            "--field",
+            "31",
+            "--n-bits",
+            "8,20",
+            "--rho",
+            "--relations",
+            "lines",
+        ][..],
+    ] {
+        let one = run("1", args);
+        let four = run("4", args);
+        solved(&one);
+        let f = &one["field_ops"];
+        assert_eq!(f, &four["field_ops"], "{args:?}");
+        assert_eq!(one["rho"]["field_ops"], four["rho"]["field_ops"]);
+        let cj = f["c_j"]["add_mul"].as_f64().unwrap();
+        assert!(cj > 10.0, "{f:#}");
+        assert!(f["c_j"]["double_mul"].as_f64().unwrap() > 0.0);
+        let ic = &f["index_calculus"];
+        assert_eq!(
+            ic["mul"].as_u64(),
+            Some(
+                f["factor_base"]["mul"].as_u64().unwrap() + f["relations"]["mul"].as_u64().unwrap()
+            )
+        );
+        // Rho is almost all group operations: its products over c_J are
+        // close to its operation count.
+        let rho_ops = one["rho"]["group_ops"].as_u64().unwrap() as f64;
+        let rho_adds = f["rho_in_additions"].as_f64().unwrap();
+        assert!(
+            rho_adds > 0.5 * rho_ops && rho_adds < 2.0 * rho_ops,
+            "{rho_adds} vs {rho_ops}"
+        );
+        assert!(f["index_calculus_in_additions"].as_f64().unwrap() > 0.0);
+    }
+}

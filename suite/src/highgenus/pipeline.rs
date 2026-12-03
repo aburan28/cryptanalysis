@@ -45,7 +45,7 @@ use serde_json::{json, Value};
 
 use super::c34::C34Curve;
 use super::cantor::{Divisor, HyperellipticCurve};
-use super::fp::{is_prime_u64, is_probable_prime, Fe, Fp};
+use super::fp::{field_ops, is_prime_u64, is_probable_prime, Fe, FieldOps, Fp};
 use super::ic::{
     build_factor_base, collect_relations, collect_relations_lp, largest_prime_factor, FactorBase,
     IcParams, LargePrimes, PlaceKey, Relation,
@@ -3000,6 +3000,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
         s => s,
     };
     let mut notes: Vec<String> = Vec::new();
+    let fo_fb0 = field_ops();
     let mut fb = build_factor_base(&prep.curve, bound, &mut rng).map_err(err)?;
     if params.bound.is_none() {
         // The plan assumes about one place per monic irreducible; a special
@@ -3040,6 +3041,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     }
     let fb_seconds = t.elapsed().as_secs_f64();
     let fb_ops = prep.curve.group_ops() - ops0;
+    let fo_fb = field_ops().since(fo_fb0);
     if fb.len() < 2 {
         return Err(format!(
             "the factor base at bound {bound} has {} place(s); raise --bound",
@@ -3050,6 +3052,10 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     // Homogeneous relations: vertical, then lines (or the order-mode walk).
     let t_rel = Instant::now();
     let ops_rel0 = prep.curve.group_ops();
+    let fo_rel0 = field_ops();
+    // Field operations of the index-calculus phases (factor base, relations
+    // with descent, replay), filled in when the solve runs.
+    let mut ic_field_ops: Option<[FieldOps; 3]> = None;
     let mut homogeneous = vertical_relations(&prep.curve, &fb);
     let vertical = homogeneous.len();
     let mut line_totals = LineStats::default();
@@ -3287,8 +3293,10 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
         }
         let rel_seconds = t_rel.elapsed().as_secs_f64() - la_seconds;
         let rel_ops = prep.curve.group_ops() - ops_rel0;
+        let fo_rel = field_ops().since(fo_rel0);
         // Replay a sample of the rows in the group.
         let ops_replay0 = prep.curve.group_ops();
+        let fo_replay0 = field_ops();
         let mut replayed = 0usize;
         let mut replay_failures = 0usize;
         let pick = |len: usize, want: usize| -> Vec<usize> {
@@ -3326,6 +3334,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
             }
         }
         let replay_ops = prep.curve.group_ops() - ops_replay0;
+        ic_field_ops = Some([fo_fb, fo_rel, field_ops().since(fo_replay0)]);
         let verified = x.is_some() && replay_failures == 0;
         let measured_line_rate = line_totals.smooth_rate();
         let predicted = plan.iter().find(|c| c.bound == bound);
@@ -3397,6 +3406,10 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     } else {
         Value::Null
     };
+    if let Some([fo_fb, fo_rel, fo_replay]) = ic_field_ops {
+        let cj = calibrate_cj(&prep.curve, prep.genus, params.seed);
+        report["field_ops"] = field_ops_json(fo_fb, fo_rel, fo_replay, &report["rho"], cj);
+    }
     let ic_ok = !params.index_calculus || report["index_calculus"]["verified"] == true;
     let rho_ok = !params.rho || report["rho"]["verified"] == true;
     report["status"] = json!(if ic_ok && rho_ok {
@@ -3631,6 +3644,7 @@ fn rho_section<C: IndexCalculusCurveExt>(
     };
     let t_rho = Instant::now();
     let ops0 = prep.curve.group_ops();
+    let fo0 = field_ops();
     let rp = RhoParams {
         seed: params.seed,
         branches: if kummer { 8 } else { 32 },
@@ -3653,6 +3667,7 @@ fn rho_section<C: IndexCalculusCurveExt>(
     );
     let wall = t_rho.elapsed().as_secs_f64();
     let all_ops = prep.curve.group_ops() - ops0;
+    let fo = field_ops().since(fo0);
     let automorphism = (m > 1).then(|| {
         json!({
             "frobenius_order": m,
@@ -3666,7 +3681,7 @@ fn rho_section<C: IndexCalculusCurveExt>(
             json!({
                 "recovered": r.k.to_string(), "verified": ok,
                 "walk_group_ops": r.walk_ops, "setup_group_ops": r.setup_ops,
-                "group_ops": all_ops, "s_walk": r.s_walk,
+                "group_ops": all_ops, "s_walk": r.s_walk, "field_ops": fo,
                 "negation_map": rp.negation_map, "seconds": wall,
                 "automorphism": automorphism,
                 "frobenius_applications": cs.automorphism_applications,
@@ -3674,6 +3689,62 @@ fn rho_section<C: IndexCalculusCurveExt>(
             })
         }
         Err(e) => json!({"error": e.to_string(), "seconds": wall, "prediction": plan}),
+    })
+}
+
+/// Random classes behind [`calibrate_cj`].
+const CJ_SAMPLE: usize = 64;
+
+/// `c_J`: the field operations of one group addition and of one doubling
+/// on this curve, averaged over [`CJ_SAMPLE`] random classes drawn from
+/// their own seeded stream (the run's other streams are untouched). It
+/// is the unit that puts relation search, descent and rho on one scale.
+fn calibrate_cj<C: IndexCalculusCurveExt>(curve: &C, genus: u32, seed: u64) -> Value {
+    let mut rng = StdRng::seed_from_u64(seed ^ 0xc0_57c1);
+    let xs: Vec<C::Elem> = (0..=CJ_SAMPLE)
+        .map(|_| random_class(curve, genus, &mut rng))
+        .collect();
+    let f0 = field_ops();
+    for w in xs.windows(2) {
+        std::hint::black_box(curve.add(&w[0], &w[1]));
+    }
+    let add = field_ops().since(f0);
+    let f1 = field_ops();
+    for x in &xs[..CJ_SAMPLE] {
+        std::hint::black_box(curve.double(x));
+    }
+    let dbl = field_ops().since(f1);
+    let n = CJ_SAMPLE as f64;
+    json!({
+        "sample": CJ_SAMPLE,
+        "add_mul": add.mul as f64 / n, "add_inv": add.inv as f64 / n,
+        "double_mul": dbl.mul as f64 / n, "double_inv": dbl.inv as f64 / n,
+    })
+}
+
+/// The `field_ops` section of a run: per-phase counts, `c_J`, and the
+/// index calculus and rho in additions-equivalent (products / `c_J`).
+fn field_ops_json(
+    fo_fb: FieldOps,
+    fo_rel: FieldOps,
+    fo_replay: FieldOps,
+    rho: &Value,
+    cj: Value,
+) -> Value {
+    let per_add = cj["add_mul"].as_f64().filter(|&c| c > 0.0);
+    let ic = fo_fb.plus(fo_rel);
+    let rho_mul = rho["field_ops"]["mul"].as_u64();
+    json!({
+        "counted": "products and inversions in F_q on the calling thread (fp::FieldOps): factor base (built and ordered), relations with the descent and the check of the solution, replay; linear algebra is in Z/N and counted as linear_algebra.stats.mulmods",
+        "c_j": cj,
+        "factor_base": fo_fb,
+        "relations": fo_rel,
+        "replay": fo_replay,
+        "index_calculus": ic,
+        "rho": rho_mul,
+        "index_calculus_in_additions": per_add.map(|c| ic.mul as f64 / c),
+        "rho_in_additions": per_add.zip(rho_mul).map(|(c, m)| m as f64 / c),
+        "not_counted": "inversions are not converted to products; point counting, BSGS orders and lattice minors (set-up, partly on rayon workers) are outside the phases",
     })
 }
 
