@@ -18,7 +18,7 @@ for line in (out / "summary.tsv").read_text().splitlines():
 
 
 def instance_of(name):
-    if name.startswith("f103-custom"):
+    if name.startswith("f103-custom") or name.startswith("f103-other"):
         return "f103-custom-instance"
     if name.startswith("f103-given"):
         return "f103-given-instance"

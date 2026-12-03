@@ -53,3 +53,21 @@ done
 run "f103-given-instance" instance $Q103 --seed 9 --base-point "$bp"
 i="$OUT/f103-given-instance.json"
 run "f103-given-run" run $Q103 --seed 1 --base-point "$bp" --d1 "$(pair "$i" d1)" --d2 "$(pair "$i" d2)"
+# Control: the f103 pairs read at another rational point (the first by x
+# other than the printed base point): a different problem, so the planted
+# logarithm is not expected back.
+other=$(python3 - "$Q103" "$bp" <<'PY'
+import sys
+args = sys.argv[1].split()
+p = int(args[args.index("--field") + 1])
+f = [int(c) for c in args[args.index("--quartic") + 1].split(",")]
+mons = [(a, b, 4 - a - b) for a in range(4, -1, -1) for b in range(4 - a, -1, -1)]
+skip = tuple(int(c) for c in sys.argv[2].split(":"))
+for x in range(p):
+    for y in range(p):
+        if (x, y) != skip and sum(c * pow(x, a, p) * pow(y, b, p) for c, (a, b, _) in zip(f, mons)) % p == 0:
+            print(f"{x}:{y}")
+            sys.exit()
+PY
+)
+run "f103-other-base-control" run $Q103 --base-point "$other" --d1 "$d1" --d2 "$d2"
