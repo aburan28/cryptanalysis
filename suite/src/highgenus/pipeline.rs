@@ -3299,21 +3299,22 @@ pub struct LatticePlan {
 }
 
 /// The places of a curve of genus `g` over `F_p` counted by degree (index =
-/// degree) up to the largest bound `cap` admits, on a random stream of its
-/// own (`run` and `inspect` plan the same bound); `None` when even degree 1
-/// is above the cap. A special curve can have far fewer places than one per
-/// monic irreducible: `X² = Y¹⁷ + c` over `F_239` (`17 | p − 1`) has 172
-/// of degree 1, and its relations are ten times rarer than the estimate.
+/// degree) up to `max_degree` and the largest bound `cap` admits, on a
+/// random stream of its own (`run` and `inspect` plan the same bound);
+/// `None` when even degree 1 is above the cap. A special curve can have far
+/// fewer places than one per monic irreducible: `X² = Y¹⁷ + c` over
+/// `F_239` (`17 | p − 1`) has 172 of degree 1, and its relations are ten
+/// times rarer than the estimate.
 fn counted_places<C: IndexCalculusCurveExt>(
     curve: &C,
-    g: usize,
     p: f64,
     cap: usize,
     seed: u64,
+    max_degree: usize,
 ) -> Option<Vec<usize>> {
     let mut b_max = 0;
     let mut enumeration = 0f64;
-    while b_max < g.max(2) + 2 {
+    while b_max < max_degree {
         enumeration += p.powi(b_max as i32 + 1);
         if enumeration > ENUMERATION_CAP || places_estimate(p, b_max + 1) > cap as f64 {
             break;
@@ -3344,8 +3345,40 @@ fn lattice_plan_of<C: IndexCalculusCurveExt>(
 ) -> LatticePlan {
     LatticePlan {
         order_bits: g as f64 * p.log2(),
-        places_by_degree: counted_places(curve, g, p, cap, seed),
+        places_by_degree: counted_places(curve, p, cap, seed, g.max(2) + 2),
     }
+}
+
+/// The places a plan with a known order counts: up to the bound the plan
+/// on the estimate chooses (at least 1). Fewer places than the estimate
+/// there move the choice down, to counted degrees, or up, to estimated
+/// ones; the places of larger degree, which the run would not use, are
+/// not counted (a plane quartic over `F_103` has 5383 of degree 2, and
+/// counting them took longer than its run at `B = 1`).
+fn known_order_places<C: IndexCalculusCurveExt>(
+    curve: &C,
+    genus: u32,
+    m: u32,
+    lines: Option<LineShape>,
+    params: &RunParams,
+    cap: usize,
+) -> Option<Vec<usize>> {
+    let g = genus as usize;
+    let p = curve.field().q_f64();
+    let estimate = plan_bounds(
+        p,
+        genus,
+        m,
+        lines,
+        params.extra,
+        params.anchors,
+        cap,
+        g.max(2) + 2,
+        None,
+        None,
+    );
+    let upto = chosen_bound(&estimate).unwrap_or(1).max(1);
+    counted_places(curve, p, cap, params.seed, upto)
 }
 
 /// The order phase at one bound, in the model of [`plan_bounds`].
@@ -4135,7 +4168,16 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
         .then(|| lattice_plan_of(&prep.curve, g, p, cap, params.seed));
     // With a known order the plan counts the places too (item 31).
     let known_places = (!need_lattice && params.bound.is_none() && store.is_none())
-        .then(|| counted_places(&prep.curve, g, p, cap, params.seed))
+        .then(|| {
+            known_order_places(
+                &prep.curve,
+                prep.genus,
+                prep.m,
+                (params.relations != RelationSource::Walk).then_some(shape),
+                params,
+                cap,
+            )
+        })
         .flatten();
     let plan = plan_bounds(
         p,
@@ -5501,8 +5543,20 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
     };
     let lattice = (need_lattice && params.bound.is_none())
         .then(|| uncounted(|| lattice_plan_of(&prep.curve, g, pf, cap, params.seed)));
+    // As `run` counts them (lines unless --relations walk).
     let known_places = (!need_lattice && params.bound.is_none())
-        .then(|| uncounted(|| counted_places(&prep.curve, g, pf, cap, params.seed)))
+        .then(|| {
+            uncounted(|| {
+                known_order_places(
+                    &prep.curve,
+                    prep.genus,
+                    prep.m,
+                    (params.relations != RelationSource::Walk).then_some(shape),
+                    params,
+                    cap,
+                )
+            })
+        })
         .flatten();
     let plan_walk = plan_bounds(
         pf,
@@ -5969,6 +6023,8 @@ mod tests {
         let p = v["shape"]["p"].as_f64().unwrap();
         assert!(v["shape"]["engine"].is_string(), "{v:#}");
         let by = v["plan_places_by_degree"].as_array().expect("counted");
+        // Counted up to the bound the estimate chooses, B = 1.
+        assert_eq!(by.len(), 2, "{by:?}");
         let ones = by[1].as_f64().unwrap();
         assert!(ones < 0.8 * p, "{ones} places of degree 1 over F_{p}");
         let b1 = &v["plan_walk"][0];
