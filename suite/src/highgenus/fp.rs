@@ -406,6 +406,16 @@ pub fn field_ops() -> FieldOps {
     }
 }
 
+/// Run `f` without charging its field operations to this thread's counters
+/// (report formatting, such as a target's `(u, v)`, is not measured work).
+pub fn uncounted<T>(f: impl FnOnce() -> T) -> T {
+    let before = field_ops();
+    let out = f();
+    FIELD_MULS.with(|c| c.set(before.mul));
+    FIELD_INVS.with(|c| c.set(before.inv));
+    out
+}
+
 /// Add `n` products to this thread's count.
 #[inline(always)]
 pub(crate) fn count_muls(n: u64) {

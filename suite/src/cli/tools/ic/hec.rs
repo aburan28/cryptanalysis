@@ -88,12 +88,15 @@ struct CurveArgs {
     /// A multiple of the group order of a custom or random curve (decimal).
     #[arg(long)]
     order: Option<String>,
-    /// A target base D1 = [D - deg u·∞] for the effective divisor D = {u(x) = 0, y = v(x)}, given as u:v, each constant term first (custom curves of every model except plane-quartic; the ideal (u, y - v) on superelliptic and c34 curves, u prime to F; needs a known order).
+    /// A target base D1 = [D - deg u·∞] for the effective divisor D = {u(x) = 0, y = v(x)}, given as u:v, each constant term first (every model; the ideal (u, y - v) on superelliptic and c34 curves, u prime to F; on plane-quartic curves [D - deg u·P0] with P0 the base point, u | F(x, v(x), 1); needs a known order).
     #[arg(long)]
     d1: Option<String>,
     /// The target D2 = k·D1, same format; the logarithm is then unknown to the run.
     #[arg(long)]
     d2: Option<String>,
+    /// Base point P0 of a plane-quartic curve, x:y or X:Y:Z on the input model (default: the engine's choice, printed by `instance`); --d1/--d2 are [D - deg u·P0].
+    #[arg(long)]
+    base_point: Option<String>,
     /// Bit range lo,hi of the prime subgroup order N, at most 256 (Jacobi-sum and supersingular families; lo also sizes a random p).
     #[arg(long, value_delimiter = ',', default_value = "16,40")]
     n_bits: Vec<u32>,
@@ -312,6 +315,11 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
     };
     spec.d1 = c.d1.as_deref().map(mumford).transpose()?;
     spec.d2 = c.d2.as_deref().map(mumford).transpose()?;
+    spec.base_point = c
+        .base_point
+        .as_deref()
+        .map(|t| t.split(':').map(str::trim).map(coefficient).collect())
+        .transpose()?;
     spec.n_bits = n_bits(&c.n_bits)?;
     spec.p_bits = c.p_bits;
     spec.c34 = c
@@ -672,7 +680,11 @@ pub fn display(report: &Value) {
                 ),
                 None => println!("{}", report["note"].as_str().unwrap_or("no instance")),
             }
-            // The targets in the form --d1/--d2 take, when they have one.
+            // The targets in the form --d1/--d2 take, when they have one
+            // (plane quartics: at the base point the run must reuse).
+            if let Some(bp) = shape["base_point"]["arg"].as_str() {
+                println!("--base-point {bp}");
+            }
             for name in ["d1", "d2"] {
                 if let Some(pair) = target_pair(&report["instance"][name]) {
                     println!("--{name} {pair}");

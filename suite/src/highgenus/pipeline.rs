@@ -45,7 +45,7 @@ use serde_json::{json, Value};
 
 use super::c34::C34Curve;
 use super::cantor::{Divisor, HyperellipticCurve};
-use super::fp::{field_ops, is_prime_u64, is_probable_prime, Fe, FieldOps, Fp};
+use super::fp::{field_ops, is_prime_u64, is_probable_prime, uncounted, Fe, FieldOps, Fp};
 use super::ic::{
     build_factor_base, collect_relations, collect_relations_lp, largest_prime_factor, FactorBase,
     IcParams, LargePrimes, PlaceKey, Relation,
@@ -280,6 +280,10 @@ pub struct CurveSpec {
     /// The 15 coefficients of a `plane-quartic` `F` (custom source), in
     /// the order of [`super::quartic::mons_of_degree`]`(4)`.
     pub quartic: Option<Vec<Fe>>,
+    /// The base point `P₀` of a `plane-quartic` curve, a rational point of
+    /// the input model as `x, y` or `X, Y, Z` (default: the engine's
+    /// choice). Supplied targets are `[D − deg D·P₀]`.
+    pub base_point: Option<Vec<Fe>>,
     /// Where the order of a `random` / `custom` curve comes from when it is
     /// not given.
     pub order_method: OrderMethod,
@@ -336,6 +340,7 @@ impl CurveSpec {
             full_subgroup: false,
             c34: None,
             quartic: None,
+            base_point: None,
             order_method: OrderMethod::Auto,
             seed: 1,
         }
@@ -404,7 +409,7 @@ impl ElemJson for HyperellipticCurve {
 
 impl ElemJson for SuperellipticCurve {
     fn elem_json(&self, e: &Ideal) -> Value {
-        ideal_json(e, self.typical_of(e))
+        uncounted(|| ideal_json(e, self.typical_of(e)))
     }
 }
 
@@ -713,6 +718,13 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
     if spec.model != Model::PlaneQuartic && spec.quartic.is_some() {
         return Err("usage: --quartic is for --model plane-quartic".into());
     }
+    if spec.model != Model::PlaneQuartic && spec.base_point.is_some() {
+        return Err(
+            "usage: --base-point is for --model plane-quartic (the other models normalize \
+             targets at their point at infinity)"
+                .into(),
+        );
+    }
     if spec.model == Model::C34 {
         if source == Source::Custom && spec.c34.is_none() {
             return Err("usage: --source custom for c34 needs --c34 a1:a2:a3".into());
@@ -858,10 +870,13 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             for _ in 0..draws {
                 let attempt: Result<AnyPrepared, String> = match spec.model {
                     Model::PlaneQuartic => {
-                        let curve = match &spec.quartic {
+                        let mut curve = match &spec.quartic {
                             Some(c) => QuarticCurve::new(field, c, &mut rng).map_err(err)?,
                             None => QuarticCurve::random(field, &mut rng).map_err(err)?,
                         };
+                        if let Some(bp) = &spec.base_point {
+                            set_quartic_base_point(&mut curve, bp, false)?;
+                        }
                         let description = curve.describe();
                         finish_custom(curve, spec, source, 3, 4, p, description, &mut rng)
                             .map(|p| AnyPrepared::PlaneQuartic(Box::new(p)))
@@ -1469,7 +1484,10 @@ fn prepare_subfield(
             lpoly.join(", ")
         );
         if let Some(c0) = &quartic_base {
-            let curve = c0.base_change(big, rng).map_err(|e| e.to_string())?;
+            let mut curve = c0.base_change(big, rng).map_err(|e| e.to_string())?;
+            if let Some(bp) = &spec.base_point {
+                set_quartic_base_point(&mut curve, bp, true)?;
+            }
             let description = format!("{} [{note}]", curve.describe());
             let planted = plant_known(&curve, 3, &known, rng)?;
             let frob = frobenius_eigenvalue(&curve, &planted, &z.l_poly, n);
@@ -1971,8 +1989,51 @@ impl IndexCalculusCurveExt for C34Curve {
 
 impl ElemJson for C34Curve {
     fn elem_json(&self, e: &Ideal) -> Value {
-        ideal_json(e, self.typical_of(e))
+        uncounted(|| ideal_json(e, self.typical_of(e)))
     }
+}
+
+/// `--base-point` on a plane quartic: `x, y` (affine) or `X, Y, Z`, a
+/// rational point of the input model. A subfield curve's base point must be
+/// fixed by Frobenius, which acts on classes coefficientwise.
+fn set_quartic_base_point(
+    curve: &mut QuarticCurve,
+    bp: &[Fe],
+    subfield: bool,
+) -> Result<(), String> {
+    let k = curve.field;
+    let c: Vec<Fe> = bp.iter().map(|&x| k.canon(x)).collect();
+    let p: [Fe; 3] = match c.len() {
+        2 => [c[0], c[1], Fe::ONE],
+        3 => [c[0], c[1], c[2]],
+        n => {
+            return Err(format!(
+                "usage: --base-point takes x:y or X:Y:Z ({n} coordinates given)"
+            ))
+        }
+    };
+    if subfield && p.iter().any(|&x| k.frobenius(x) != x) {
+        return Err(
+            "usage: the base point of a subfield curve must be defined over the prime field".into(),
+        );
+    }
+    curve.set_base_point(&p).map_err(|e| format!("usage: {e}"))
+}
+
+/// A base point of the input model: `x:y` (affine, as `--base-point`
+/// takes it) or `X:Y:Z` on the line `Z = 0`, with the projective point.
+fn base_point_json(k: &Fp, p: &[Fe; 3]) -> Value {
+    let text = |c: &[Fe]| {
+        c.iter()
+            .map(|x| x.to_string())
+            .collect::<Vec<_>>()
+            .join(":")
+    };
+    let arg = match k.inv(p[2]) {
+        Some(iz) => text(&[k.mul(p[0], iz), k.mul(p[1], iz)]),
+        None => text(p),
+    };
+    json!({"projective": p, "arg": arg})
 }
 
 impl IndexCalculusCurveExt for QuarticCurve {
@@ -2005,7 +2066,9 @@ impl IndexCalculusCurveExt for QuarticCurve {
     fn equation_json(&self) -> Value {
         json!({
             "F": self.input, "monomials": "X^4, X^3Y, X^3Z, X^2Y^2, X^2YZ, X^2Z^2, XY^3, XY^2Z, XYZ^2, XZ^3, Y^4, Y^3Z, Y^2Z^2, YZ^3, Z^4",
-            "working_F": self.f, "to_input": self.to_input, "base_point": self.p0,
+            "working_F": self.f, "to_input": self.to_input,
+            "base_point": base_point_json(&self.field, &self.base_point_input()),
+            "working_base_point": self.p0,
         })
     }
 
@@ -2030,21 +2093,27 @@ impl IndexCalculusCurveExt for QuarticCurve {
         }
     }
 
-    fn parse_elem(&self, _u: &[Fe], _v: &[Fe]) -> Result<QClass, String> {
-        Err(
-            "usage: --d1/--d2 are not available for the plane-quartic model (its classes are \
-             normalized at a base point the engine chooses); hyperelliptic, superelliptic, \
-             picard, quartic-y4, trigonal, three-point and c34 curves take them"
-                .into(),
-        )
+    fn parse_elem(&self, u: &[Fe], v: &[Fe]) -> Result<QClass, String> {
+        let k = &self.field;
+        self.typical_class(&Poly::from_fe(u.to_vec(), k), &Poly::from_fe(v.to_vec(), k))
+            .map_err(|e| format!("usage: {e}"))
     }
 }
 
 impl ElemJson for QuarticCurve {
     fn elem_json(&self, e: &QClass) -> Value {
+        // `(u, v)` in input coordinates, the class `[D − deg u·P₀]` at the
+        // base point `f.base_point`.
+        let mumford = uncounted(|| self.typical_of(e))
+            .map(|(u, v)| json!({"u": u.c, "v": v.c}))
+            .unwrap_or(Value::Null);
         match e {
-            QClass::Exc(p) => json!({"canonical": "exceptional", "point": p}),
-            QClass::Typ(m) => json!({"canonical": "conics", "conics": m.as_ref()}),
+            QClass::Exc(p) => {
+                json!({"canonical": "exceptional", "point": p, "mumford": mumford})
+            }
+            QClass::Typ(m) => {
+                json!({"canonical": "conics", "conics": m.as_ref(), "mumford": mumford})
+            }
         }
     }
 }
@@ -2925,8 +2994,10 @@ impl WalkTotals {
 }
 
 /// Model data for reports and plans.
-pub fn shape_json<C: LineModel>(prep: &Prepared<C>) -> Value {
+pub fn shape_json<C: IndexCalculusCurveExt>(prep: &Prepared<C>) -> Value {
     let n = prep.curve.rhs_degree();
+    // Plane quartics: the base point P0 of the targets [D − deg D·P0].
+    let base_point = prep.curve.equation_json().get("base_point").cloned();
     let (ell, r) = best_line_degree(prep.m, n);
     json!({
         "model": prep.model.name(), "equation": prep.model.equation(),
@@ -2939,6 +3010,7 @@ pub fn shape_json<C: LineModel>(prep: &Prepared<C>) -> Value {
         "curve": prep.description, "source": prep.source.name(),
         "line_degree": ell, "line_residual_degree": r,
         "lines_beat_walk": r < prep.genus as usize,
+        "base_point": base_point,
     })
 }
 

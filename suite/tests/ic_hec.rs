@@ -281,18 +281,79 @@ fn supplied_targets_on_superelliptic_and_c34_curves() {
         let (code, v) = hec(&args);
         assert_eq!(code, Some(2), "{v:#}");
     }
-    // Plane-quartic classes are normalized at an engine-chosen point.
-    let (code, v) = hec(&[
-        "run",
+}
+
+#[test]
+fn plane_quartic_targets_at_a_base_point() {
+    // `instance` prints the base point P0 and each target's (u, v), the
+    // class [D - deg u·P0] on the input model. A run with another seed (so
+    // another working model and default P0) recovers the planted logarithm
+    // once it is given the same base point.
+    let pair = |d: &Value| {
+        let c = |a: &Value| {
+            a.as_array()
+                .unwrap()
+                .iter()
+                .map(|x| x.to_string())
+                .collect::<Vec<_>>()
+                .join(",")
+        };
+        assert!(d["mumford"].is_object(), "no (u, v): {d:#}");
+        format!("{}:{}", c(&d["mumford"]["u"]), c(&d["mumford"]["v"]))
+    };
+    let curve = [
         "--model",
         "plane-quartic",
         "--field",
-        "31",
-        "--d1",
-        "0,1:5",
-        "--d2",
-        "0,1:5",
-    ]);
+        "103",
+        "--quartic",
+        "9,78,59,29,73,97,20,49,7,64,96,15,8,43,27",
+    ];
+    let mut args = vec!["instance"];
+    args.extend_from_slice(&curve);
+    let (code, inst) = hec(&args);
+    assert_eq!(code, Some(0), "{inst:#}");
+    let bp = inst["shape"]["base_point"]["arg"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let d1 = pair(&inst["instance"]["d1"]);
+    let d2 = pair(&inst["instance"]["d2"]);
+    for seed in ["1", "9"] {
+        let mut args = vec![
+            "run",
+            "--seed",
+            seed,
+            "--d1",
+            &d1,
+            "--d2",
+            &d2,
+            "--base-point",
+            &bp,
+        ];
+        args.extend_from_slice(&curve);
+        let (code, v) = hec(&args);
+        assert_eq!(code, Some(0), "seed {seed}: {v:#}");
+        assert_eq!(v["index_calculus"]["verified"], true, "{v:#}");
+        assert!(v["instance"]["planted_k"].is_null());
+        assert_eq!(v["shape"]["base_point"]["arg"], bp.as_str());
+        assert_eq!(
+            v["index_calculus"]["recovered"], inst["instance"]["planted_k"],
+            "seed {seed}"
+        );
+    }
+    // A pair off the curve, a base point off the curve, and --base-point on
+    // another model are usage errors.
+    for bad in [
+        &["run", "--d1", "0,1:5", "--d2", &d2][..],
+        &["run", "--d1", &d1, "--d2", &d2, "--base-point", "1:1:1:1"][..],
+    ] {
+        let mut args = bad.to_vec();
+        args.extend_from_slice(&curve);
+        let (code, v) = hec(&args);
+        assert_eq!(code, Some(2), "{bad:?}: {v:#}");
+    }
+    let (code, v) = hec(&["run", "--genus", "2", "--base-point", "1:2"]);
     assert_eq!(code, Some(2), "{v:#}");
 }
 

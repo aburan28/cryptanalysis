@@ -29,6 +29,7 @@ ca-ic hec run --model picard --rho                # plane quartic, line relation
 ca-ic hec run --model quartic-y4
 ca-ic hec run --model plane-quartic --rho         # any smooth quartic F(X,Y,Z) = 0
 ca-ic hec run --model plane-quartic --field 23 --quartic 0,1,0,0,0,0,0,0,0,1,0,1,0,0,0 --subgroup full  # Klein quartic
+ca-ic hec instance --model plane-quartic --field 31 --n-bits 8,20   # prints --base-point, --d1, --d2
 ca-ic hec rho --model plane-quartic --source subfield --field 5^29 --n-bits 16,24
 ca-ic hec run --genus 32                          # random curve over F_3, lattice order
 ca-ic hec run --genus 3 --n-bits 30,48 --bound 1 --fb-limit 400 --large-primes 2
@@ -180,14 +181,34 @@ scalar multiplication verifies the answer. Each pair is the class
   engine): the ideal `(u, y − v)`, with `u` monic, prime to `F` and
   `u | v^m − F`; any degree, reduced to the canonical representative;
 - `c34`: the ideal `(u, y − v)` with `u | F(x, v)` and `F_y(x, v)` prime to
-  `u`.
+  `u`;
+- `plane-quartic`: the class `[D − deg u·P₀]`, where `D` is the divisor of
+  `(u, y − v)` in the chart `Z = 1` of the curve as given (`--quartic`),
+  `u` monic with `u | F(x, v(x), 1)`, and `P₀` is the base point. A plane
+  quartic has no canonical point at infinity, so `P₀` is part of the target:
+  `--base-point x:y` (or `X:Y:Z`) sets it to a rational point of the curve as
+  given, and by default the engine picks one. Every report prints it as
+  `shape.base_point` (`arg` is the `--base-point` form). The engine's choice
+  depends on the seed and on the working coordinates it picks, so a run
+  that should reuse `instance` targets passes the printed `--base-point`.
+  Pieces of `D` up to degree 6 are taken directly; a place of degree above 6
+  is refused.
 
 `instance` (and `run`) print each target's pair under `mumford` (and the
-text output of `instance` prints `--d1 u:v` and `--d2 u:v` lines) when its
-canonical ideal has the form `(u, y − v)` (no ramified place, at most one
-place above each factor of the norm), else `null`; the ideal HNF is
-printed in either case. Plane-quartic targets are not supplied: that
-engine normalizes classes at a rational point it chooses.
+text output of `instance` prints `--d1 u:v` and `--d2 u:v` lines, and
+`--base-point` for a plane quartic) when the target has one, else `null`:
+
+- on the ideal engines, when its canonical ideal has the form `(u, y − v)`
+  (no ramified place, at most one place above each factor of the norm); the
+  ideal HNF is printed in either case;
+- on a plane quartic, with `deg u ≤ 3`: `D` is the effective divisor in
+  `x + 3P₀`, or `B − 2P₀` when that system is a pencil, with `B` the residual
+  pair of the line through `P₀`. The pair is `null` when `D` meets the
+  input line `Z = 0` or two of its points share an `x`-coordinate. The
+  canonical conics (or exceptional point) are printed in either case.
+
+Each printed pair is checked by rebuilding the class from it. Computing it
+is not charged to the run's group-operation or field-operation counts.
 
 ## Field and subgroup sizes up to 2^256
 
@@ -571,6 +592,15 @@ characteristic (`F, F_X, F_Y, F_Z` generate all forms of degree 10).
 - *Cost*: each group operation is dense linear algebra on spaces of
   dimension at most 30; about 1 ms over a small prime field and several ms
   over `F_{3^61}` on the development container. No speed claim.
+- *Targets*: `--d1/--d2 u:v` is `[D − deg u·P₀]` for the divisor of
+  `(u, y − v)` on the curve as given: the cubics `G` with
+  `G(x, v(x), 1) ≡ 0 mod u` cut out `D` (pieces of degree at most 6), and
+  are moved to the working model. The reverse map takes the degree-3
+  divisor in `x + 3P₀`, finds the `Y`-free form and the form
+  `Y Z^{e−1} − v_h(X, Z)` through it in the input coordinates, and checks
+  the pair by rebuilding the class. `--base-point` re-bases the engine
+  (`κ` and the tables at `P₀` are rebuilt); a subfield curve's base point
+  must be defined over the prime field.
 
 The Klein quartic `X³Y + Y³Z + Z³X` (24 flexes, no hyperflex) over `F_23`
 (`#Jac = 2⁴·7·109`) is solved by Pohlig–Hellman in the CLI test.

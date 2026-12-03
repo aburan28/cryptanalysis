@@ -136,3 +136,7 @@ The same round trip is a CLI test
 (`supplied_targets_on_superelliptic_and_c34_curves`). That test also
 checks that a pair off the curve and plane-quartic targets are refused as
 usage errors.
+
+Plane-quartic targets were added afterwards (workspace goal item 21), with
+the base point as part of the target:
+[`../ic-hec-quartic-targets-20261203/`](../ic-hec-quartic-targets-20261203/).

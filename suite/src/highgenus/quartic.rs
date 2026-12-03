@@ -293,10 +293,18 @@ fn tern_restrict(k: &Fp, f: &[Fe], n: usize, a: &Pt, b: &Pt) -> Poly {
 
 /// `F(M·(X', Y', Z'))`: the quartic in new coordinates, `M` row by row.
 fn tern_substitute(k: &Fp, f: &[Fe; 15], m: &[[Fe; 3]; 3]) -> [Fe; 15] {
-    let ms = mons_of_degree(4);
+    let out = tern_substitute_n(k, f, 4, m);
+    let mut a = [Fe::ZERO; 15];
+    a.copy_from_slice(&out);
+    a
+}
+
+/// A form `f` of degree `n` in new coordinates: `f(M·(X', Y', Z'))`.
+fn tern_substitute_n(k: &Fp, f: &[Fe], n: usize, m: &[[Fe; 3]; 3]) -> Vec<Fe> {
+    let ms = mons_of_degree(n);
     // Linear forms X_i = Σ_j m[i][j] X'_j in the basis X', Y', Z'.
     let lin: Vec<Vec<Fe>> = (0..3).map(|i| m[i].to_vec()).collect();
-    let mut out = vec![Fe::ZERO; 15];
+    let mut out = vec![Fe::ZERO; ms.len()];
     for (i, &c) in f.iter().enumerate() {
         if c.is_zero() {
             continue;
@@ -314,9 +322,30 @@ fn tern_substitute(k: &Fp, f: &[Fe; 15], m: &[[Fe; 3]; 3]) -> [Fe; 15] {
             out[j] = k.add(out[j], x);
         }
     }
-    let mut a = [Fe::ZERO; 15];
-    a.copy_from_slice(&out);
-    a
+    out
+}
+
+/// `M · p`.
+fn mat_vec(k: &Fp, m: &[[Fe; 3]; 3], p: &Pt) -> Pt {
+    std::array::from_fn(|i| {
+        k.add(
+            k.add(k.mul(m[i][0], p[0]), k.mul(m[i][1], p[1])),
+            k.mul(m[i][2], p[2]),
+        )
+    })
+}
+
+/// The inverse of an invertible `3 × 3` matrix (adjugate over the determinant).
+fn inv3(k: &Fp, m: &[[Fe; 3]; 3]) -> [[Fe; 3]; 3] {
+    let c = |i: usize, j: usize| -> Fe {
+        // Cofactor of entry (i, j).
+        let (r0, r1) = ((i + 1) % 3, (i + 2) % 3);
+        let (c0, c1) = ((j + 1) % 3, (j + 2) % 3);
+        k.sub(k.mul(m[r0][c0], m[r1][c1]), k.mul(m[r0][c1], m[r1][c0]))
+    };
+    let det = (0..3).fold(Fe::ZERO, |acc, j| k.add(acc, k.mul(m[0][j], c(0, j))));
+    let id = k.inv(det).expect("invertible coordinate change");
+    std::array::from_fn(|i| std::array::from_fn(|j| k.mul(c(j, i), id)))
 }
 
 /// Is the quartic smooth over `F̄_q`? Exact certificate valid in every
@@ -1518,6 +1547,260 @@ impl QuarticCurve {
         acc
     }
 
+    // ── Targets in input coordinates ────────────────────────────────────
+
+    /// The base point `P₀` in input coordinates (normalised).
+    pub fn base_point_input(&self) -> Pt {
+        self.normalize_point(mat_vec(&self.field, &self.to_input, &self.p0))
+    }
+
+    /// Re-base the engine at `p`, a rational point of the input model:
+    /// classes become `[D − deg D·p]`. `κ` and the tables at `P₀` are
+    /// rebuilt; call before any arithmetic.
+    pub fn set_base_point(&mut self, p: &Pt) -> Result<(), HgError> {
+        let k = self.field;
+        let w = self.normalize_point(mat_vec(&k, &inv3(&k, &self.to_input), p));
+        if w == [Fe::ZERO; 3] || !self.eval_f(&w).is_zero() {
+            return Err(HgError::BadDivisor("the base point is not on the quartic"));
+        }
+        self.p0 = w;
+        self.setup_base_point();
+        self.setup_kappa();
+        Ok(())
+    }
+
+    /// `F(x, v(x), 1) mod u`, the input quartic on the graph `y = v(x)`.
+    fn input_on_graph(&self, u: &Poly, v: &Poly) -> Poly {
+        let k = &self.field;
+        let mut acc = Poly::zero();
+        let ms = &self.mons[4];
+        let vpow: Vec<Poly> = (0..=4)
+            .scan(Poly::one(), |pw, _| {
+                let cur = pw.clone();
+                *pw = pw.mul(v, k).rem(u, k);
+                Some(cur)
+            })
+            .collect();
+        for (i, &(a, b, _)) in ms.iter().enumerate() {
+            if self.input[i].is_zero() {
+                continue;
+            }
+            let t = vpow[b as usize].mul(&Poly::monomial(a as usize, self.input[i]), k);
+            acc = acc.add(&t, k);
+        }
+        acc.rem(u, k)
+    }
+
+    /// The class `[D − deg u·P₀]` of `D = {u(x) = 0, y = v(x)}` on the input
+    /// model (chart `Z = 1`): the divisor of the ideal `(u, y − v)`, which
+    /// needs `u` monic and `u | F(x, v(x), 1)`. Pieces of degree at most 6
+    /// go through [`Self::class_of_effective`]; a place of degree above 6
+    /// is refused.
+    pub fn typical_class(&self, u: &Poly, v: &Poly) -> Result<QClass, HgError> {
+        let k = &self.field;
+        let d = u
+            .degree()
+            .ok_or(HgError::BadDivisor("u must be a nonzero monic polynomial"))?;
+        if !u.is_monic() {
+            return Err(HgError::BadDivisor("u must be monic"));
+        }
+        let v = v.rem(u, k);
+        if d == 0 {
+            return Ok(self.zero());
+        }
+        if !self.input_on_graph(u, &v).is_zero() {
+            return Err(HgError::BadDivisor(
+                "u does not divide F(x, v(x), 1): (u, y - v) is not a divisor of the quartic",
+            ));
+        }
+        if d <= 6 {
+            return Ok(self.effective_class_input(u, &v, d));
+        }
+        // Prime-power pieces of degree at most 6, packed into chunks of
+        // degree at most 6 (two pieces of one prime never fit together).
+        use rand::SeedableRng;
+        let mut rng = rand::rngs::StdRng::seed_from_u64(0x7a_29_e1);
+        let mut pieces: Vec<Poly> = Vec::new();
+        for (pi, e) in u.factor(k, &mut rng) {
+            let dp = pi.degree().unwrap_or(0);
+            if dp > 6 {
+                return Err(HgError::Unsupported(
+                    "a place of degree above 6 in D: split the target into places of degree <= 6",
+                ));
+            }
+            let per = 6 / dp;
+            let mut left = e;
+            while left > 0 {
+                let a = left.min(per);
+                pieces.push((0..a).fold(Poly::one(), |acc, _| acc.mul(&pi, k)));
+                left -= a;
+            }
+        }
+        pieces.sort_by_key(|p| std::cmp::Reverse(p.degree()));
+        let mut chunks: Vec<Poly> = Vec::new();
+        for pc in pieces {
+            let dp = pc.degree().unwrap_or(0);
+            match chunks
+                .iter_mut()
+                .find(|c| c.degree().unwrap_or(0) + dp <= 6)
+            {
+                Some(c) => *c = c.mul(&pc, k),
+                None => chunks.push(pc),
+            }
+        }
+        let mut acc = self.zero();
+        for c in chunks {
+            let dc = c.degree().unwrap_or(0);
+            let x = self.effective_class_input(&c, &v.rem(&c, k), dc);
+            acc = self.add_with(&acc, &x, 0, 0);
+        }
+        Ok(acc)
+    }
+
+    /// `[D − d·P₀]` for `D = (u, y − v)` of degree `d ≤ 6` (checked): the
+    /// cubics through `D` are the cubics `G` with `G(x, v(x), 1) ≡ 0 mod u`
+    /// (`R_3 = S_3`, and `3K − D` is base-point free of degree `≥ 6`), moved
+    /// to the working coordinates.
+    fn effective_class_input(&self, u: &Poly, v: &Poly, d: usize) -> QClass {
+        let k = &self.field;
+        let ms = &self.mons[3];
+        let pows = |b: &Poly| -> Vec<Poly> {
+            (0..=3)
+                .scan(Poly::one(), |pw, _| {
+                    let cur = pw.clone();
+                    *pw = pw.mul(b, k).rem(u, k);
+                    Some(cur)
+                })
+                .collect()
+        };
+        let xp = pows(&Poly::x().rem(u, k));
+        let vp = pows(v);
+        let mut eqs = vec![vec![Fe::ZERO; ms.len()]; d];
+        for (j, &(a, b, _)) in ms.iter().enumerate() {
+            let t = xp[a as usize].mul(&vp[b as usize], k).rem(u, k);
+            for (i, &c) in t.c.iter().enumerate() {
+                eqs[i][j] = c;
+            }
+        }
+        let cubics = nullspace(k, eqs, ms.len());
+        assert_eq!(
+            cubics.len(),
+            10 - d,
+            "cubics through a divisor of degree {d}"
+        );
+        let rows = cubics
+            .iter()
+            .map(|g| self.to_r(3, &tern_substitute_n(k, g, 3, &self.to_input)))
+            .collect();
+        self.class_of_effective(&Gen { k: 3, rows }, d)
+    }
+
+    /// The pair `(u, v)` of input coordinates with `x = [D − deg u·P₀]`,
+    /// `D = (u, y − v)` and `deg u ≤ 3`, when there is one: `D` is the
+    /// effective divisor of degree 3 in `x + 3P₀ = (x + κ) + D_∞`, or, when
+    /// that system is a pencil `|K − P|`, the residual pair `B` of the line
+    /// through `P` and `P₀` (`x = [B − 2P₀]`). `None` when `D` meets the
+    /// input line `Z = 0` or two of its points share an `x`-coordinate. The
+    /// pair is checked by rebuilding the class. Counts no group operations.
+    pub fn typical_of(&self, x: &QClass) -> Option<(Poly, Poly)> {
+        let saved = self.ops.get();
+        let out = self.typical_of_inner(x);
+        self.ops.set(saved);
+        out
+    }
+
+    fn typical_of_inner(&self, x: &QClass) -> Option<(Poly, Poly)> {
+        if self.is_zero(x) {
+            return Some((Poly::one(), Poly::zero()));
+        }
+        let y = self.add_with(x, &self.kappa.clone(), 0, 0);
+        let (g, e) = match &y {
+            QClass::Typ(m) => (
+                Gen {
+                    k: 2,
+                    rows: m.iter().map(|r| r.to_vec()).collect(),
+                },
+                3,
+            ),
+            QClass::Exc(p) => (self.line_residual_gen(p), 2),
+        };
+        let pair = self.input_pair(&g, e)?;
+        let rebuilt = self.typical_class(&pair.0, &pair.1).ok()?;
+        (rebuilt == *x).then_some(pair)
+    }
+
+    /// `(u, v)` in input coordinates for an effective divisor `E` of degree
+    /// `e ≤ 3` (working generating space): `u` from the only `Y`-free form
+    /// of degree `e` through `E`, `v` from a form `Y Z^{e−1} − v_h(X, Z)`
+    /// through `E`.
+    fn input_pair(&self, g: &Gen, e: usize) -> Option<(Poly, Poly)> {
+        let k = &self.field;
+        let (mut kk, mut w) = self.complete(g.clone(), e);
+        if kk < 3 {
+            let lifted = self.gen_mul(
+                &Gen {
+                    k: kk,
+                    rows: w.rows,
+                },
+                &self.all_lines(),
+            );
+            (kk, w) = self.complete(lifted, e);
+        }
+        let back = inv3(k, &self.to_input);
+        let forms: Vec<Vec<Fe>> = self
+            .forms_through(&w, kk, e)
+            .iter()
+            .map(|f| tern_substitute_n(k, f, e, &back))
+            .collect();
+        let ms = mons_of_degree(e);
+        let y_lin = mon_index(e, 0, 1);
+        // Combinations with every Y-monomial coefficient zero (`Y-free`), or
+        // every one but Y Z^{e−1}.
+        let kernel = |keep: Option<usize>| -> Vec<Vec<Fe>> {
+            let eqs: Vec<Vec<Fe>> = (0..ms.len())
+                .filter(|&i| ms[i].1 > 0 && Some(i) != keep)
+                .map(|i| forms.iter().map(|f| f[i]).collect())
+                .collect();
+            nullspace(k, eqs, forms.len())
+        };
+        let combine = |c: &[Fe]| -> Vec<Fe> {
+            let mut out = vec![Fe::ZERO; ms.len()];
+            for (j, &cj) in c.iter().enumerate() {
+                for (i, &f) in forms[j].iter().enumerate() {
+                    out[i] = k.add(out[i], k.mul(cj, f));
+                }
+            }
+            out
+        };
+        // The Y-free part of a form at (x, 1).
+        let y_free = |f: &[Fe]| -> Poly {
+            let mut c = vec![Fe::ZERO; e + 1];
+            for (i, &(a, b, _)) in ms.iter().enumerate() {
+                if b == 0 {
+                    c[a as usize] = f[i];
+                }
+            }
+            Poly::from_fe(c, k)
+        };
+        let free = kernel(None);
+        if free.len() != 1 {
+            return None;
+        }
+        let uh = y_free(&combine(&free[0]));
+        if uh.degree() != Some(e) {
+            return None;
+        }
+        let u = uh.monic(k);
+        let with_y = kernel(Some(y_lin));
+        let lead = with_y
+            .iter()
+            .map(|c| combine(c))
+            .find(|f| !f[y_lin].is_zero())?;
+        let s = k.inv(lead[y_lin]).expect("nonzero");
+        let v = y_free(&lead).mul_scalar(k.neg(s), k).rem(&u, k);
+        Some((u, v))
+    }
+
     // ── Point counting ──────────────────────────────────────────────────
 
     /// `#C(F_{q^d})`, `d ≤ 3`: the points of `Z = 0` (roots of
@@ -2068,6 +2351,133 @@ mod tests {
             }
         }
         assert!(checked > 0);
+    }
+
+    /// The rational points `(x, y)` of the input model's chart `Z = 1`.
+    fn input_points(c: &QuarticCurve) -> Vec<(Fe, Fe)> {
+        let k = &c.field;
+        let q = k.q_u64().unwrap();
+        let mut out = Vec::new();
+        for i in 0..q {
+            let x = k.element(i);
+            for j in 0..q {
+                let y = k.element(j);
+                if tern_eval(k, &c.input, 4, &[x, y, Fe::ONE]).is_zero() {
+                    out.push((x, y));
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn supplied_targets_in_input_coordinates() {
+        let mut rng = StdRng::seed_from_u64(21);
+        for c in curves() {
+            let k = c.field;
+            let pts = input_points(&c);
+            let lin = |x: Fe| Poly::from_fe(vec![k.neg(x), Fe::ONE], &k);
+            let back = inv3(&k, &c.to_input);
+            // A rational point as (x − a, b) is [P − P₀], the same class the
+            // working model's places give (an independent path).
+            for &(x, y) in pts.iter().take(6) {
+                let pw = mat_vec(&k, &back, &[x, y, Fe::ONE]);
+                let got = c.typical_class(&lin(x), &Poly::constant(y)).unwrap();
+                assert_eq!(got, c.point_class(&pw), "{}", c.describe());
+            }
+            // Off the curve: refused.
+            let (x, _) = pts[0];
+            let q = k.q_u64().unwrap();
+            let off = (0..q)
+                .map(|j| k.element(j))
+                .find(|&y| !tern_eval(&k, &c.input, 4, &[x, y, Fe::ONE]).is_zero())
+                .unwrap();
+            assert!(c.typical_class(&lin(x), &Poly::constant(off)).is_err());
+            // Additivity over points with distinct x, through the chunked
+            // path above degree 6: u = Π (x − a_i), v by interpolation.
+            let mut seen = HashSet::new();
+            let distinct: Vec<(Fe, Fe)> = pts
+                .iter()
+                .copied()
+                .filter(|p| seen.insert(p.0))
+                .take(8)
+                .collect();
+            if distinct.len() >= 7 {
+                let mut u = Poly::one();
+                let mut v = Poly::zero();
+                let mut sum = c.zero();
+                for &(a, b) in &distinct {
+                    // CRT: v ≡ old v mod u, v ≡ b mod (x − a).
+                    let at = v.eval(a, &k);
+                    let ua = u.eval(a, &k);
+                    let t = k.mul(k.sub(b, at), k.inv(ua).unwrap());
+                    v = v.add(&u.mul_scalar(t, &k), &k);
+                    u = u.mul(&lin(a), &k);
+                    sum = c.add(&sum, &c.typical_class(&lin(a), &Poly::constant(b)).unwrap());
+                }
+                assert_eq!(c.typical_class(&u, &v).unwrap(), sum, "{}", c.describe());
+            }
+            // Round trips: a class's pair rebuilds it; most classes have one.
+            let mut typical = 0;
+            for _ in 0..24 {
+                let x = c.random_element(2, &mut rng);
+                if let Some((u, v)) = c.typical_of(&x) {
+                    assert!(u.is_monic() && u.degree().unwrap() <= 3);
+                    assert_eq!(c.typical_class(&u, &v).unwrap(), x);
+                    typical += 1;
+                }
+                let y = c.neg(&x);
+                if let Some((u, v)) = c.typical_of(&y) {
+                    assert_eq!(c.typical_class(&u, &v).unwrap(), y);
+                }
+            }
+            assert!(typical >= 8, "{typical}/24 typical on {}", c.describe());
+            assert_eq!(c.typical_of(&c.zero()), Some((Poly::one(), Poly::zero())));
+        }
+    }
+
+    #[test]
+    fn base_point_moves_targets_consistently() {
+        let mut rng = StdRng::seed_from_u64(22);
+        let f = Fp::new(101).unwrap();
+        let c1 = QuarticCurve::random(f, &mut rng).unwrap();
+        let k = c1.field;
+        let pts = input_points(&c1);
+        let lin = |x: Fe| Poly::from_fe(vec![k.neg(x), Fe::ONE], &k);
+        let (qx, qy) = pts[pts.len() / 2];
+        let mut c2 = c1.clone();
+        c2.set_base_point(&[qx, qy, Fe::ONE]).unwrap();
+        assert_eq!(c2.base_point_input(), c1.normalize_point([qx, qy, Fe::ONE]));
+        let off = (0..101)
+            .map(|j| k.element(j))
+            .find(|&y| !tern_eval(&k, &c1.input, 4, &[qx, y, Fe::ONE]).is_zero())
+            .unwrap();
+        assert!(c1.clone().set_base_point(&[qx, off, Fe::ONE]).is_err());
+        // Q itself is zero at its own base point.
+        assert_eq!(
+            c2.typical_class(&lin(qx), &Poly::constant(qy)).unwrap(),
+            c2.zero()
+        );
+        let h = order(&c1);
+        assert_eq!(order(&c2), h);
+        let q1 = c1.typical_class(&lin(qx), &Poly::constant(qy)).unwrap();
+        for &(px, py) in pts.iter().take(5) {
+            // x = 5·[P − Q] on c2, read back as [D − deg D·Q], equals
+            // [D − deg D·P₀] − deg D·[Q − P₀] on c1.
+            let p2 = c2.typical_class(&lin(px), &Poly::constant(py)).unwrap();
+            let x2 = c2.scalar_mul(&BigUint::from(5u32), &p2);
+            let Some((u, v)) = c2.typical_of(&x2) else {
+                continue;
+            };
+            let d = u.degree().unwrap() as u32;
+            let lhs = c1.add(
+                &c1.typical_class(&u, &v).unwrap(),
+                &c1.neg(&c1.scalar_mul(&BigUint::from(d), &q1)),
+            );
+            let p1 = c1.typical_class(&lin(px), &Poly::constant(py)).unwrap();
+            let rhs = c1.scalar_mul(&BigUint::from(5u32), &c1.add(&p1, &c1.neg(&q1)));
+            assert_eq!(lhs, rhs);
+        }
     }
 
     #[test]
