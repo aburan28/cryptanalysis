@@ -48,6 +48,7 @@ ca-ic hec run --genus 3 --n-bits 30,40 --subgroup full --rho  # composite order:
 ca-ic hec run --model picard --field 103 --order-from lattice --subgroup full  # full order after the lattice
 ca-ic hec sweep --models hyperelliptic --genera 2..32
 ca-ic hec sweep --models picard,quartic-y4,trigonal --genera 3..12 --rho
+ca-ic hec sweep --genera 12,16 --p 5 --subgroup full --rho   # Pohlig-Hellman rows, priced on the §5a band
 ca-ic hec verify --genus 3 --d1 157,44,201,1:236,29,23 --d2 214,94,190,1:258,127,83 --k 68650
 ```
 
@@ -65,13 +66,41 @@ when the equation holds and 1 when it does not (status `failed`, with
 `[k]D₁` printed as `k_d1`). It is the check a runner applies to another
 solver's answer; its report is `ic.hec.verify/v1`.
 
-A sweep runs every (model, genus) cell. A cell the model does not take
-(`usage:` or `unsupported:`) or one refused for its predicted cost is
-skipped, with the reason in its row, not counted as failed. `--p` and
-`--field` apply as in `run`: random cells use the field, and cells that
-stay Jacobi-sum choose their own prime. Each row has the field, the source,
-the group operations of both methods and, from `field_ops`, `c_j_add_mul`,
-`ic_in_additions` and (with `--rho`) `rho_in_additions`.
+A sweep runs every (model, genus) cell. A cell is skipped, with the reason
+in its row and not counted as failed, when:
+
+- the model does not take it (`usage:` or `unsupported:`);
+- it is refused for its predicted cost;
+- the Jacobian has no prime subgroup of 8 bits in any curve draw (no
+  instance exists).
+
+`--p` and `--field` apply as in `run`: random cells use the field, and
+cells that stay Jacobi-sum choose their own prime. `--subgroup`,
+`--order-from` and `--min-p` apply to every cell as in `run` (item 30).
+`--m` sets the exponent of the superelliptic cells, whose `deg f` then
+follows from the genus; a genus with no such shape is skipped. Other models
+fix their own shape, and `run` refuses `--m` and `--deg-f` on them.
+
+Each row has the field, the source, the order source and bits, and the
+group operations of both methods. From `field_ops` it has `c_j_add_mul`,
+`ic_in_additions` and (with `--rho`) `rho_in_additions`. It also has:
+
+- `solver`: `direct` or `pohlig-hellman`. A Pohlig–Hellman row has
+  `ph_ic_digits`, `ph_ic_sub_runs` and `ph_largest_q_bits`. Its
+  `factor_base` and `reused_relations` are those of the sub-run with the
+  largest prime.
+- `order_phase_seconds`, `order_phase_group_ops` and `order_phase_mulmods`
+  on a relation-lattice curve.
+- `ic_native_mulmods`: the index calculus's linear algebra
+  (`ic_linear_algebra_mulmods`) plus its order phase
+  (`ic_order_phase_mulmods`).
+- With `--rho`, `ic_over_rho_at_0_01_1_gae` and `band_order`: the index
+  calculus in additions plus its native multiplications at 0, 0.1 and 1
+  GAE each, over rho in additions. The row is ranked (`IC above rho`, `IC
+  below rho`) only where the order holds across the band (AGENTS.md §5a).
+  The sweep's `band` counts the rows of each kind. The order phase is
+  charged to the index calculus only: rho is given its `N`.
+- `seconds_total`, `lattice_fallbacks` (see "Factor-base bound") and `m`.
 
 ## Models
 
@@ -495,6 +524,23 @@ plan; the report re-evaluates it on the counted places
 (`*_predicted_from_places`). If the counted base is smaller than `2(g + 2)`
 places, `B` is raised (the curve `y² = x¹¹ + a` over `F_23` has two rational
 places).
+
+**Fallback** (item 30). The relation lattice can fail at an automatic
+bound: it never reaches full rank within the trial budget. Genus 5 over
+`F_13` at bound 1 (14 places) is an example. Its walk finds only sums of
+the vertical relations (`P + P̄`, `2W`) near its starting points, and its
+lines stall. The run then retries at the next bound, at most twice. The
+failed attempts are charged to the index calculus:
+
+- its `group_ops` and its field operations;
+- `index_calculus_in_additions`;
+- `order_phase_mulmods`;
+- the run's `seconds_total`.
+
+They are listed in `index_calculus.lattice_fallbacks`, with a note. A given
+`--bound` does not fall back. The error message names the bound, the
+places, the relations, and the attempt's group operations and
+multiplications.
 
 ## Report (`ic.hec.run/v1`)
 

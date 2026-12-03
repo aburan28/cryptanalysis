@@ -204,6 +204,18 @@ struct SweepArgs {
     /// Field p^k for random and subfield cells.
     #[arg(long)]
     field: Option<String>,
+    /// prime | full, for every cell, as for `run` (full: D1 of its full order, solved by Pohlig-Hellman).
+    #[arg(long, default_value = "prime")]
+    subgroup: String,
+    /// Order of random cells: auto | count | bsgs | lattice, as for `run`.
+    #[arg(long, default_value = "auto")]
+    order_from: String,
+    /// Smallest p for Jacobi-sum cells.
+    #[arg(long)]
+    min_p: Option<u64>,
+    /// Exponent m of the superelliptic cells (deg f follows from the genus; a genus with no such shape is skipped). Other models fix their own.
+    #[arg(long)]
+    m: Option<u32>,
     #[arg(long, default_value_t = 1)]
     seed: u64,
     #[command(flatten)]
@@ -360,15 +372,7 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
                 .collect::<Result<Vec<_>, _>>()
         })
         .transpose()?;
-    spec.full_subgroup = match c.subgroup.as_str() {
-        "prime" => false,
-        "full" => true,
-        other => {
-            return Err(format!(
-                "usage: --subgroup takes prime or full (got {other:?})"
-            ))
-        }
-    };
+    spec.full_subgroup = subgroup_of(&c.subgroup)?;
     spec.order_method = OrderMethod::parse(&c.order_from)?;
     spec.seed = c.seed;
     Ok(spec)
@@ -441,20 +445,157 @@ fn models() -> Value {
     })
 }
 
+/// The §5a band of one report: the index calculus in additions plus its
+/// native multiplications (linear algebra mod `N`, order phase modulo the
+/// CRT primes) priced at 0, 0.1 and 1 GAE each, over rho in additions.
+/// `None` without rho or without the field-operation counts.
+fn band_of(v: &Value, native: u64) -> Option<(Vec<f64>, &'static str)> {
+    let ic = v["field_ops"]["index_calculus_in_additions"].as_f64()?;
+    let rho = v["field_ops"]["rho_in_additions"].as_f64()?;
+    if rho <= 0.0 {
+        return None;
+    }
+    let ratios: Vec<f64> = [0.0, 0.1, 1.0]
+        .iter()
+        .map(|c| (ic + c * native as f64) / rho)
+        .collect();
+    let order = if ratios.iter().all(|&r| r > 1.0) {
+        "IC above rho"
+    } else if ratios.iter().all(|&r| r < 1.0) {
+        "IC below rho"
+    } else {
+        "not ranked"
+    };
+    Some((ratios, order))
+}
+
+/// One sweep row from a run report. A Pohlig–Hellman report has no plan of
+/// its own: its factor-base columns are those of the index-calculus digit
+/// with the largest prime.
+fn sweep_row(model: Model, g: u32, v: &Value, seconds: f64) -> Value {
+    let ph = v["pohlig_hellman"].is_object();
+    let ic_digits: Vec<&Value> = v["pohlig_hellman"]["subproblems"]
+        .as_array()
+        .map(|a| a.iter().filter(|d| d["for"] == "index_calculus").collect())
+        .unwrap_or_default();
+    let largest = ic_digits
+        .iter()
+        .filter(|d| d["solver"] == "index_calculus")
+        .max_by_key(|d| d["q_bits"].as_u64().unwrap_or(0))
+        .map(|d| &d["sub_run"]);
+    let la_mulmods = if ph {
+        v["index_calculus"]["linear_algebra_mulmods"].as_u64()
+    } else {
+        v["linear_algebra"]["stats"]["mulmods"].as_u64()
+    };
+    let op_mulmods = v["index_calculus"]["order_phase_mulmods"].as_u64();
+    let native = la_mulmods.unwrap_or(0) + op_mulmods.unwrap_or(0);
+    let band = band_of(v, native);
+    let mut row = json!({
+        "model": model.name(), "genus": g, "status": v["status"],
+        "p": v["shape"]["p"], "field": v["shape"]["field"],
+        "source": v["shape"]["source"],
+        "curve_draws": v["curve_draws"], "seed": v["seed"],
+        "order_source": v["group"]["order_source"],
+        "order_bits": v["group"]["order_bits"],
+        "n_bits": v["group"]["n_bits"],
+        "solver": if ph { "pohlig-hellman" } else { "direct" },
+        "ph_ic_digits": if ph { json!(ic_digits.len()) } else { Value::Null },
+        "ph_ic_sub_runs": if ph {
+            json!(ic_digits.iter().filter(|d| d["solver"] == "index_calculus").count())
+        } else {
+            Value::Null
+        },
+        "ph_largest_q_bits": if ph {
+            json!(ic_digits.iter().filter_map(|d| d["q_bits"].as_u64()).max())
+        } else {
+            Value::Null
+        },
+        "relation_source": v["plan"]["relation_source"],
+        "bound": v["plan"]["bound"],
+        "factor_base": if ph {
+            largest.map_or(Value::Null, |r| r["factor_base"].clone())
+        } else {
+            v["factor_base"]["size"].clone()
+        },
+        "reused_relations": largest.map_or(Value::Null, |r| r["reused_relations"].clone()),
+    });
+    // Two objects: one `json!` with every field exceeds the macro's
+    // recursion limit.
+    let costs = json!({
+        "m": v["shape"]["m"],
+        "lattice_fallbacks": v["index_calculus"]["lattice_fallbacks"],
+        "trials": v["index_calculus"]["trials"],
+        "line_smooth_rate": v["relations"]["line_smooth_rate"],
+        "walk_smooth_rate": v["relations"]["walk"]["smooth_rate"],
+        "ic_group_ops": v["index_calculus"]["group_ops"],
+        "ic_verified": v["index_calculus"]["verified"],
+        "ic_matches_planted": v["index_calculus"]["matches_planted"],
+        "order_phase_seconds": v["group"]["order_phase"]["seconds"],
+        "order_phase_group_ops": v["group"]["order_phase"]["group_ops"],
+        "order_phase_mulmods": v["group"]["order_phase"]["mulmods"]["total"],
+        "ic_order_phase_group_ops": v["index_calculus"]["order_phase_group_ops"],
+        "ic_order_phase_mulmods": op_mulmods,
+        "ic_linear_algebra_mulmods": la_mulmods,
+        "ic_native_mulmods": native,
+        "rho_walk_group_ops": v["rho"]["walk_group_ops"],
+        "rho_group_ops": v["rho"]["group_ops"],
+        "rho_verified": v["rho"]["verified"],
+        "group_ops_total": v["group_ops_total"],
+        "c_j_add_mul": v["field_ops"]["c_j"]["add_mul"],
+        "ic_in_additions": v["field_ops"]["index_calculus_in_additions"],
+        "rho_in_additions": v["field_ops"]["rho_in_additions"],
+        "ic_over_rho_at_0_01_1_gae": band.as_ref().map(|(r, _)| r.clone()),
+        "band_order": band.map(|(_, o)| o),
+        "seconds_total": v["seconds_total"],
+        "seconds": seconds,
+    });
+    if let (Some(a), Value::Object(b)) = (row.as_object_mut(), costs) {
+        a.extend(b);
+    }
+    row
+}
+
+fn subgroup_of(text: &str) -> Result<bool, String> {
+    match text {
+        "prime" => Ok(false),
+        "full" => Ok(true),
+        other => Err(format!(
+            "usage: --subgroup takes prime or full (got {other:?})"
+        )),
+    }
+}
+
 fn sweep(args: &SweepArgs) -> Result<Value, String> {
     let genera = parse_genera(&args.genera)?;
     let bits = n_bits(&args.n_bits)?;
+    let full_subgroup = subgroup_of(&args.subgroup)?;
+    let order_method = OrderMethod::parse(&args.order_from)?;
+    let mut models = Vec::new();
+    for name in &args.models {
+        models.push(Model::parse(name)?);
+    }
+    if args.m.is_some() && !models.contains(&Model::Superelliptic) {
+        return Err("usage: --m is for superelliptic cells, and --models has none".into());
+    }
+    let params = params_of(&args.ic, args.seed)?;
     let mut rows = Vec::new();
     let (mut run, mut verified, mut skipped, mut failed) = (0usize, 0usize, 0usize, 0usize);
+    let mut ranked = [0usize; 3];
     let t0 = Instant::now();
-    for name in &args.models {
-        let model = Model::parse(name)?;
+    for &model in &models {
         for &g in &genera {
             let mut spec = CurveSpec::new(model);
             spec.genus = Some(g);
             spec.n_bits = bits;
             spec.seed = args.seed;
             spec.p_bits = args.p_bits;
+            spec.full_subgroup = full_subgroup;
+            spec.order_method = order_method;
+            spec.min_p = args.min_p;
+            if model == Model::Superelliptic {
+                spec.m = args.m;
+            }
             spec.source = args.source.as_deref().map(Source::parse).transpose()?;
             // As for `run`: without --source, a given --p or --field turns a
             // Jacobi-sum default into a random curve over that field; cells
@@ -477,14 +618,16 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
                 }
             }
             let t = Instant::now();
-            let params = params_of(&args.ic, args.seed)?;
             let outcome = run_spec(&spec, &params);
             if let Err(e) = &outcome {
-                // Not run: a shape the model does not take, or a cell refused
-                // for its predicted cost (the reason is kept in the row).
+                // Not run: a shape the model does not take, a cell refused
+                // for its predicted cost, or a Jacobian too small to hold a
+                // prime subgroup of 8 bits in any of its draws (no instance
+                // exists). The reason is kept in the row.
                 if e.starts_with("usage:")
                     || e.starts_with("unsupported:")
                     || e.starts_with("refused:")
+                    || e.starts_with("no prime subgroup")
                 {
                     skipped += 1;
                     eprintln!("  {:<14} g={g:<3} skipped: {e}", model.name());
@@ -501,41 +644,40 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
                     } else {
                         failed += 1;
                     }
-                    let r = json!({
-                        "model": model.name(), "genus": g, "status": v["status"],
-                        "p": v["shape"]["p"], "field": v["shape"]["field"],
-                        "source": v["shape"]["source"],
-                        "curve_draws": v["curve_draws"], "seed": v["seed"],
-                        "order_source": v["group"]["order_source"],
-                        "n_bits": v["group"]["n_bits"],
-                        "relation_source": v["plan"]["relation_source"],
-                        "bound": v["plan"]["bound"],
-                        "factor_base": v["factor_base"]["size"],
-                        "trials": v["index_calculus"]["trials"],
-                        "line_smooth_rate": v["relations"]["line_smooth_rate"],
-                        "walk_smooth_rate": v["relations"]["walk"]["smooth_rate"],
-                        "ic_group_ops": v["index_calculus"]["group_ops"],
-                        "ic_verified": v["index_calculus"]["verified"],
-                        "rho_walk_group_ops": v["rho"]["walk_group_ops"],
-                        "rho_group_ops": v["rho"]["group_ops"],
-                        "rho_verified": v["rho"]["verified"],
-                        "c_j_add_mul": v["field_ops"]["c_j"]["add_mul"],
-                        "ic_in_additions": v["field_ops"]["index_calculus_in_additions"],
-                        "rho_in_additions": v["field_ops"]["rho_in_additions"],
-                        "seconds": t.elapsed().as_secs_f64(),
-                    });
-                    eprintln!(
-                        "  {:<14} g={g:<3} p={:<6} N={:>2} bits  B={} |FB|={:<6} {:<5} trials={:<9} verified={} ({:.2}s)",
-                        model.name(),
-                        r["p"],
-                        r["n_bits"],
-                        r["bound"],
-                        r["factor_base"],
-                        r["relation_source"].as_str().unwrap_or("?"),
-                        r["trials"],
-                        r["ic_verified"],
-                        t.elapsed().as_secs_f64()
-                    );
+                    let r = sweep_row(model, g, &v, t.elapsed().as_secs_f64());
+                    if r["solver"] == "pohlig-hellman" {
+                        eprintln!(
+                            "  {:<14} g={g:<3} p={:<6} N={:>2} bits  Pohlig-Hellman: {} digit(s) for IC, {} by sub-run (largest q {} bits, |FB|={}) verified={} ({:.2}s)",
+                            model.name(),
+                            r["p"],
+                            r["n_bits"],
+                            r["ph_ic_digits"],
+                            r["ph_ic_sub_runs"],
+                            r["ph_largest_q_bits"],
+                            r["factor_base"],
+                            r["ic_verified"],
+                            t.elapsed().as_secs_f64()
+                        );
+                    } else {
+                        eprintln!(
+                            "  {:<14} g={g:<3} p={:<6} N={:>2} bits  B={} |FB|={:<6} {:<5} trials={:<9} verified={} ({:.2}s)",
+                            model.name(),
+                            r["p"],
+                            r["n_bits"],
+                            r["bound"],
+                            r["factor_base"],
+                            r["relation_source"].as_str().unwrap_or("?"),
+                            r["trials"],
+                            r["ic_verified"],
+                            t.elapsed().as_secs_f64()
+                        );
+                    }
+                    if let Some(s) = r["order_phase_seconds"].as_f64() {
+                        eprintln!(
+                            "  {:<14}       order phase: {s:.2}s, {} group ops, {} mulmods mod the CRT primes",
+                            "", r["order_phase_group_ops"], r["order_phase_mulmods"]
+                        );
+                    }
                     if let (Some(ic), Some(rho), Some(cj)) = (
                         r["ic_in_additions"].as_f64(),
                         r["rho_in_additions"].as_f64(),
@@ -545,6 +687,24 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
                             "  {:<14}       in additions (c_J = {cj:.0} products): IC {ic:.0}, rho {rho:.0}",
                             ""
                         );
+                    }
+                    if let (Some(ratios), Some(order)) = (
+                        r["ic_over_rho_at_0_01_1_gae"].as_array(),
+                        r["band_order"].as_str(),
+                    ) {
+                        let text: Vec<String> = ratios
+                            .iter()
+                            .map(|x| format!("{:.2}", x.as_f64().unwrap_or(f64::NAN)))
+                            .collect();
+                        eprintln!(
+                            "  {:<14}       IC / rho at 0 / 0.1 / 1 GAE per native mulmod ({} of them): {} ({order})",
+                            "", r["ic_native_mulmods"], text.join(" / ")
+                        );
+                        ranked[match order {
+                            "IC above rho" => 0,
+                            "IC below rho" => 1,
+                            _ => 2,
+                        }] += 1;
                     }
                     r
                 }
@@ -567,6 +727,12 @@ fn sweep(args: &SweepArgs) -> Result<Value, String> {
         "status": status, "cells_run": run, "cells_verified": verified,
         "cells_skipped": skipped, "cells_failed": failed,
         "all_verified": failed == 0 && run > 0,
+        "subgroup": args.subgroup, "order_from": args.order_from,
+        "band": {
+            "rows_ic_above_rho": ranked[0], "rows_ic_below_rho": ranked[1],
+            "rows_not_ranked": ranked[2],
+            "note": "rows with --rho: the index calculus in additions plus its native multiplications (linear algebra mod N, order phase modulo the CRT primes), priced at 0, 0.1 and 1 GAE each, over rho in additions; ranked only where the order holds across the band (AGENTS.md §5a). The order phase is charged to the index calculus only; rho is given its N",
+        },
         "seconds": t0.elapsed().as_secs_f64(), "rows": rows, "pcc": "unverified",
     }))
 }

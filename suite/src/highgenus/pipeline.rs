@@ -481,6 +481,14 @@ fn resolve_shape(spec: &CurveSpec) -> Result<(u32, u32, u32), String> {
         Ok(g)
     };
     let fdeg = spec.f.as_ref().map(|c| c.len().saturating_sub(1) as u32);
+    if spec.model != Model::Superelliptic && (spec.m.is_some() || spec.n.is_some()) {
+        // Every other model fixes its own exponent and degree; taking the
+        // flags silently would run a different curve than the one asked for.
+        return Err(format!(
+            "usage: --m and --deg-f are for superelliptic curves y^m = f(x); {} fixes its own shape",
+            spec.model.name()
+        ));
+    }
     match spec.model {
         Model::Hyperelliptic => {
             let g = match (spec.genus, fdeg) {
@@ -3562,7 +3570,142 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
     prep: Prepared<C>,
     params: &RunParams,
 ) -> Result<Value, String> {
-    run_with(prep, params, None, false).map(|(v, _)| v)
+    // Only an automatic bound on a curve whose order comes from the
+    // relation lattice can fall back.
+    if params.bound.is_some() || prep.planted.is_some() {
+        return run_with(prep, params, None, false).map(|(v, _)| v);
+    }
+    let mut pr = params.clone();
+    let mut failed: Vec<LatticeFailure> = Vec::new();
+    loop {
+        let t = Instant::now();
+        let fo0 = field_ops();
+        match run_with(prep.clone(), &pr, None, false) {
+            Ok((mut v, _)) => {
+                charge_lattice_fallbacks(&mut v, &failed);
+                return Ok(v);
+            }
+            Err(e) => match LatticeFailure::parse(&e) {
+                Some(mut f) if failed.len() < LATTICE_FALLBACKS => {
+                    f.seconds = t.elapsed().as_secs_f64();
+                    f.field_ops = field_ops().since(fo0);
+                    pr.bound = Some(f.bound + 1);
+                    failed.push(f);
+                }
+                _ if failed.is_empty() => return Err(e),
+                _ => {
+                    let bounds: Vec<String> = failed.iter().map(|f| f.bound.to_string()).collect();
+                    return Err(format!(
+                        "{e} (after the relation lattice failed at automatic bound {})",
+                        bounds.join(", ")
+                    ));
+                }
+            },
+        }
+    }
+}
+
+/// How the relation lattice ends when it never certifies a multiple.
+const LATTICE_FAILED: &str =
+    "the relation lattice did not give a certified multiple of #<FB> within the trial budget";
+
+/// Bounds tried after an automatic bound whose relation lattice failed.
+const LATTICE_FALLBACKS: usize = 2;
+
+/// An attempt whose relation lattice failed at an automatic bound: a factor
+/// base too small for the walk to find relations beyond the vertical ones
+/// (genus 5 over `F_13` at bound 1). [`run`] retries at the next bound and
+/// charges the attempt to the index calculus.
+#[derive(Clone, Debug, Default)]
+struct LatticeFailure {
+    bound: usize,
+    places: u64,
+    relations: u64,
+    group_ops: u64,
+    mulmods: u64,
+    seconds: f64,
+    field_ops: FieldOps,
+}
+
+impl LatticeFailure {
+    fn message(&self) -> String {
+        format!(
+            "{LATTICE_FAILED} (bound {}, {} places, {} relations, {} group operations, {} mulmods)",
+            self.bound, self.places, self.relations, self.group_ops, self.mulmods
+        )
+    }
+
+    fn parse(e: &str) -> Option<Self> {
+        let rest = e
+            .strip_prefix(LATTICE_FAILED)?
+            .trim()
+            .strip_prefix("(bound ")?;
+        let rest = rest.strip_suffix(" mulmods)")?;
+        let mut n = rest
+            .split(", ")
+            .map(|part| part.split(' ').next().and_then(|x| x.parse::<u64>().ok()));
+        Some(Self {
+            bound: usize::try_from(n.next()??).ok()?,
+            places: n.next()??,
+            relations: n.next()??,
+            group_ops: n.next()??,
+            mulmods: n.next()??,
+            ..Self::default()
+        })
+    }
+}
+
+/// Add the failed attempts to a report: the index calculus's group and
+/// field operations, its order-phase multiplications, the run's seconds,
+/// `index_calculus.lattice_fallbacks` and a note.
+fn charge_lattice_fallbacks(v: &mut Value, failed: &[LatticeFailure]) {
+    if failed.is_empty() {
+        return;
+    }
+    let add = |x: &mut Value, d: u64| {
+        if let Some(a) = x.as_u64() {
+            *x = json!(a + d);
+        }
+    };
+    let ops: u64 = failed.iter().map(|f| f.group_ops).sum();
+    let mulmods: u64 = failed.iter().map(|f| f.mulmods).sum();
+    let mul: u64 = failed.iter().map(|f| f.field_ops.mul).sum();
+    let inv: u64 = failed.iter().map(|f| f.field_ops.inv).sum();
+    let seconds: f64 = failed.iter().map(|f| f.seconds).sum();
+    add(&mut v["index_calculus"]["group_ops"], ops);
+    add(&mut v["group_ops_total"], ops);
+    if v["index_calculus"]["order_phase_mulmods"].is_u64() {
+        add(&mut v["index_calculus"]["order_phase_mulmods"], mulmods);
+    }
+    for part in ["index_calculus", "total"] {
+        add(&mut v["field_ops"][part]["mul"], mul);
+        add(&mut v["field_ops"][part]["inv"], inv);
+    }
+    if let (Some(a), Some(c)) = (
+        v["field_ops"]["index_calculus_in_additions"].as_f64(),
+        v["field_ops"]["c_j"]["add_mul"].as_f64(),
+    ) {
+        v["field_ops"]["index_calculus_in_additions"] = json!(a + mul as f64 / c);
+    }
+    if let Some(t) = v["seconds_total"].as_f64() {
+        v["seconds_total"] = json!(t + seconds);
+    }
+    let bounds: Vec<String> = failed.iter().map(|f| f.bound.to_string()).collect();
+    v["index_calculus"]["lattice_fallbacks"] = json!(failed
+        .iter()
+        .map(|f| json!({
+            "bound": f.bound, "places": f.places, "relations": f.relations,
+            "group_ops": f.group_ops, "mulmods": f.mulmods, "seconds": f.seconds,
+            "field_ops": f.field_ops,
+        }))
+        .collect::<Vec<_>>());
+    if let Some(n) = v["notes"].as_array_mut() {
+        n.push(json!(format!(
+            "the relation lattice did not reach full rank at automatic bound {}: rerun at the next bound; \
+             the failed attempts are charged to the index calculus (index_calculus.lattice_fallbacks)",
+            bounds.join(", ")
+        )));
+    }
 }
 
 /// [`run`], starting from the relations of `store` when given (a
@@ -3575,6 +3718,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
     keep: bool,
 ) -> Result<(Value, Option<RelationStore<C::Elem>>), String> {
     let t_all = Instant::now();
+    let ops_run0 = prep.curve.group_ops();
     let err = |e: HgError| e.to_string();
     // A composite (or tiny) subgroup order goes through Pohlig–Hellman.
     if prep.planted.as_ref().is_some_and(|pl| !solver_prime(&pl.n)) {
@@ -3878,9 +4022,17 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
         // lattice (the vertical relations before it are in relations.seconds).
         let relation_seconds = t_order.elapsed().as_secs_f64() - lattice_seconds;
         let relation_ops = prep.curve.group_ops() - ops_rel0 - cost.check_group_ops;
-        let (h, used, lattice) = h.ok_or(
-            "the relation lattice did not give a certified multiple of #<FB> within the trial budget",
-        )?;
+        let Some((h, used, lattice)) = h else {
+            return Err(LatticeFailure {
+                bound,
+                places: fb.len() as u64,
+                relations: homogeneous.len() as u64,
+                group_ops: prep.curve.group_ops() - ops_run0,
+                mulmods: cost.rank_mulmods + cost.det_mulmods,
+                ..LatticeFailure::default()
+            }
+            .message());
+        };
         let t_plant = Instant::now();
         let ops_plant0 = prep.curve.group_ops();
         let pending = prep.pending.take();
@@ -5072,6 +5224,27 @@ mod tests {
             ..Default::default()
         };
         run_any(prep, &params).unwrap()
+    }
+
+    #[test]
+    fn a_lattice_failure_message_round_trips() {
+        let f = LatticeFailure {
+            bound: 1,
+            places: 14,
+            relations: 93,
+            group_ops: 2179,
+            mulmods: 19182,
+            ..LatticeFailure::default()
+        };
+        let e = f.message();
+        assert!(e.starts_with(LATTICE_FAILED));
+        let g = LatticeFailure::parse(&e).unwrap();
+        assert_eq!(
+            (g.bound, g.places, g.relations, g.group_ops, g.mulmods),
+            (1, 14, 93, 2179, 19182)
+        );
+        assert!(LatticeFailure::parse(LATTICE_FAILED).is_none());
+        assert!(LatticeFailure::parse("refused: something else").is_none());
     }
 
     #[test]

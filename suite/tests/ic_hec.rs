@@ -1892,3 +1892,202 @@ fn relation_lattice_order_phase_is_counted() {
     );
     assert!(k["plan"]["lattice"].is_null(), "{k:#}");
 }
+
+#[test]
+fn a_sweep_takes_the_run_options_and_prices_its_rows() {
+    // --subgroup full on a relation-lattice curve, with rho: a
+    // Pohlig–Hellman row with the order phase and the §5a band.
+    let (code, v) = hec(&[
+        "sweep",
+        "--models",
+        "hyperelliptic",
+        "--genera",
+        "12",
+        "--p",
+        "5",
+        "--subgroup",
+        "full",
+        "--rho",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["all_verified"], true, "{v:#}");
+    assert_eq!(v["subgroup"], "full");
+    let r = &v["rows"][0];
+    assert_eq!(r["solver"], "pohlig-hellman", "{r:#}");
+    assert_eq!(r["ic_matches_planted"], true, "{r:#}");
+    assert!(r["ph_ic_sub_runs"].as_u64().unwrap() >= 1, "{r:#}");
+    assert!(r["factor_base"].as_u64().unwrap() > 0, "{r:#}");
+    assert!(r["order_phase_mulmods"].as_u64().unwrap() > 0, "{r:#}");
+    assert_eq!(
+        r["ic_order_phase_mulmods"], r["order_phase_mulmods"],
+        "{r:#}"
+    );
+    assert_eq!(
+        r["ic_native_mulmods"].as_u64().unwrap(),
+        r["ic_order_phase_mulmods"].as_u64().unwrap()
+            + r["ic_linear_algebra_mulmods"].as_u64().unwrap(),
+        "{r:#}"
+    );
+    let band: Vec<f64> = r["ic_over_rho_at_0_01_1_gae"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|x| x.as_f64().unwrap())
+        .collect();
+    assert_eq!(band.len(), 3, "{r:#}");
+    assert!(band[0] < band[1] && band[1] < band[2], "{r:#}");
+    let at_zero = r["ic_in_additions"].as_f64().unwrap() / r["rho_in_additions"].as_f64().unwrap();
+    assert!((band[0] - at_zero).abs() < 1e-9, "{r:#}");
+    let order = if band.iter().all(|&x| x > 1.0) {
+        "IC above rho"
+    } else if band.iter().all(|&x| x < 1.0) {
+        "IC below rho"
+    } else {
+        "not ranked"
+    };
+    assert_eq!(r["band_order"], order, "{r:#}");
+    let counted: u64 = ["rows_ic_above_rho", "rows_ic_below_rho", "rows_not_ranked"]
+        .iter()
+        .map(|k| v["band"][k].as_u64().unwrap())
+        .sum();
+    assert_eq!(counted, 1, "{v:#}");
+
+    // --order-from lattice on a small field: a direct row with its order phase.
+    let (code, v) = hec(&[
+        "sweep",
+        "--models",
+        "hyperelliptic",
+        "--genera",
+        "4",
+        "--p",
+        "31",
+        "--order-from",
+        "lattice",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["order_from"], "lattice");
+    let r = &v["rows"][0];
+    assert_eq!(r["solver"], "direct", "{r:#}");
+    assert_eq!(r["ic_matches_planted"], true, "{r:#}");
+    assert!(
+        r["order_source"]
+            .as_str()
+            .unwrap()
+            .starts_with("relation lattice"),
+        "{r:#}"
+    );
+    assert!(r["order_phase_seconds"].as_f64().is_some(), "{r:#}");
+    assert!(r["order_phase_mulmods"].as_u64().unwrap() > 0, "{r:#}");
+    assert!(r["band_order"].is_null(), "{r:#}");
+
+    // --m on the superelliptic cells only; a genus with no shape for it is
+    // skipped with the reason.
+    let (code, v) = hec(&[
+        "sweep",
+        "--models",
+        "superelliptic,hyperelliptic",
+        "--genera",
+        "3,4",
+        "--m",
+        "4",
+        "--n-bits",
+        "12,20",
+    ]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["cells_run"], 3, "{v:#}");
+    assert_eq!(v["cells_skipped"], 1, "{v:#}");
+    let rows = v["rows"].as_array().unwrap();
+    assert_eq!(rows[0]["m"], 4, "{v:#}");
+    assert_eq!(rows[0]["status"], "complete", "{v:#}");
+    assert!(
+        rows[1]["reason"].as_str().unwrap().contains("m = 4"),
+        "{v:#}"
+    );
+    assert_eq!(rows[2]["m"], 2, "{v:#}");
+
+    // Usage errors: --m without superelliptic cells or on another model, and
+    // bad --subgroup or --order-from values.
+    for args in [
+        &[
+            "sweep",
+            "--models",
+            "hyperelliptic",
+            "--genera",
+            "3",
+            "--m",
+            "3",
+        ][..],
+        &[
+            "run",
+            "--model",
+            "hyperelliptic",
+            "--genus",
+            "3",
+            "--m",
+            "3",
+        ][..],
+        &["run", "--model", "picard", "--deg-f", "5"][..],
+        &["sweep", "--genera", "3", "--subgroup", "half"][..],
+        &["sweep", "--genera", "3", "--order-from", "magic"][..],
+    ] {
+        let (code, e) = hec(args);
+        assert_eq!(code, Some(2), "{args:?}: {e:#}");
+        assert_eq!(e["status"], "error", "{args:?}: {e:#}");
+    }
+}
+
+#[test]
+fn an_automatic_bound_whose_lattice_fails_falls_back() {
+    // Genus 5 over F_13, seed 5: at the planned bound 1 (14 places) the
+    // relation lattice never reaches full rank. The run falls back to
+    // bound 2 and charges the failed attempt to the index calculus.
+    let args = [
+        "run",
+        "--genus",
+        "5",
+        "--p",
+        "13",
+        "--order-from",
+        "lattice",
+        "--n-bits",
+        "8,16",
+        "--seed",
+        "5",
+    ];
+    let (code, v) = hec(&args);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert_eq!(v["plan"]["bound"], 2, "{v:#}");
+    let f = &v["index_calculus"]["lattice_fallbacks"][0];
+    assert_eq!(f["bound"], 1, "{v:#}");
+    assert!(f["group_ops"].as_u64().unwrap() > 0, "{v:#}");
+    assert!(f["field_ops"]["mul"].as_u64().unwrap() > 0, "{v:#}");
+    // The method's group operations include the attempt and this run's
+    // order phase.
+    assert!(
+        v["index_calculus"]["group_ops"].as_u64().unwrap()
+            >= f["group_ops"].as_u64().unwrap()
+                + v["group"]["order_phase"]["group_ops"].as_u64().unwrap(),
+        "{v:#}"
+    );
+    assert!(
+        v["notes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|n| n.as_str().unwrap().contains("did not reach full rank")),
+        "{v:#}"
+    );
+    // A given bound does not fall back.
+    let mut given = args.to_vec();
+    given.extend(["--bound", "1"]);
+    let (code, e) = hec(&given);
+    assert_ne!(code, Some(0), "{e:#}");
+    assert!(
+        e["message"]
+            .as_str()
+            .unwrap()
+            .starts_with("the relation lattice did not give a certified multiple"),
+        "{e:#}"
+    );
+}
