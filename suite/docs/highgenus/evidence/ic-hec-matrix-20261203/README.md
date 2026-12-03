@@ -75,6 +75,21 @@ of preparation, nine curve draws, before a 0.7 s run):
    71.7 s to 6.5 s, trigonal genus 3 over `F_103` 19.9 s to 2.1 s,
    hyperelliptic genus 3 over `F_101` 38.7 s to 3.9 s.
 
+Commit `d33811905`:
+
+6. **C3,4 points are counted by Frobenius orbits, in parallel.** The C3,4
+   engine counted `#C(F_{q^d})` by solving the cubic in `y` at every `x`
+   of `F_{q^d}`. For `d ≤ 3` it now counts the rational `x` and, once per
+   Frobenius orbit, the monic irreducibles of degree `d` over `F_q` (each
+   orbit stands for `d` values of `x`), both in parallel; the work
+   estimate and the cap are unchanged. On `hec inspect --model c34
+   --order-from auto`, two runs per binary one after the other
+   (`c34-counting.txt`, the matrix sweeps running beside them): `F_13`
+   3.37 s and 3.37 s before, 1.14 s and 1.06 s after; `F_37` 59.0 s and
+   59.0 s before, 12.3 s and 13.3 s after; the same orders. The test
+   `orbit_counts_match_the_count_by_x` compares the two counts over
+   `F_13`, `F_17` and `F_4` for `d = 1, 2, 3`.
+
 MATRIX_SECTION
 
 ## The BSGS gate and the product cap
@@ -150,6 +165,7 @@ and `y^4` quartic):
   cell. `python3 matrix_table.py out out-before`.
 - `counting.py`, `counting.md`, `counting.json`: the point counter before
   and after `50d91a85e` on the curves the gate study counted.
+- `c34-counting.txt`: the C3,4 counter before and after `d33811905`.
 
 Binaries (SHA-256 prefix):
 
@@ -160,3 +176,4 @@ Binaries (SHA-256 prefix):
 - `ca-ic-final` (commit 370ced6ca) `8b89b1f66d663464`
 - `ca-ic-final2` (commit b1e77865a, the matrix's binary) `7a630f89ef84328c`
 - `ca-ic-P` (commit 50d91a85e, the point counter) `3c70f3c643208c65`
+- `ca-ic-Q` (commit d33811905, the C3,4 counter) `b788060875485b98`

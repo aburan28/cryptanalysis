@@ -720,8 +720,9 @@ impl C34Curve {
     }
 
     /// Estimated cost of [`Self::l_polynomial`] (calibrated so that the
-    /// pipeline's cap of `3·10^8` stops at `q ≈ 40`: about 2 s at `F_31`,
-    /// 20 s at `F_61` on four cores).
+    /// pipeline's cap of `3·10^8` stops at `q ≈ 40`; counting by Frobenius
+    /// orbits, `hec inspect` took 1.1 s at `F_13` and 12–13 s at `F_37` on
+    /// a loaded four-core container, 3.4 s and 59 s before, item 31).
     pub fn counting_work(&self) -> u128 {
         let q = self.field.q_u64().unwrap_or(u64::MAX) as u128;
         let lg = 128 - q.leading_zeros() as u128;

@@ -7,3 +7,4 @@ super-m3	0	2491.87	sweep --models superelliptic --m 3 --genera 2..32
 trigonal-23-32	killed		(container restart; cells up to then in the .stderr)
 super-m4	killed		(container restart; cells up to then in the .stderr)
 super-default	killed		(container restart; cells up to then in the .stderr)
+trigonal-29-32	0	3292.55	sweep --models trigonal --genera 29..32
