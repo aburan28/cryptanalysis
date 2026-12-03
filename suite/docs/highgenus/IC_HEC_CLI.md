@@ -406,6 +406,14 @@ worth: relation testing costs about as much again as the group operations.
 Rho did 63 104 operations, 64 338 additions' worth. On a plane quartic over
 `F_31`, `c_J` is about 4 200 products (dense linear algebra).
 
+With `--relations lines` on the same instance, the index calculus did only
+3 050 group operations, but 38 757 additions' worth of products. The line
+search's residual norms and their smoothness tests are invisible to the
+group-operation count. Rows for every model, and the linear algebra priced
+on the §5a band, are in
+[`evidence/ic-hec-fieldops-20261203/`](evidence/ic-hec-fieldops-20261203/).
+No row there ranks the index calculus below rho. `[pcc:unverified]`
+
 ## Local development checks
 
 Functional matrix on a 4-core cloud container, `ca-ic hec sweep`, default

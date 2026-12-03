@@ -27,7 +27,7 @@ for line in (out / "summary.tsv").read_text().splitlines():
         targets[name] = (code, r)
     elif op == "hec-sweep":
         sweeps.append((name, r))
-    elif op == "hec-run":
+    elif op in ("hec-run", "hec-rho"):
         runs.append((name, r))
 
 print("### Field operations per run\n")

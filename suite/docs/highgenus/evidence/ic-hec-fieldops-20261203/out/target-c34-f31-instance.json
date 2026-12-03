@@ -1,0 +1,159 @@
+{
+  "f": {
+    "a1": [
+      1,
+      2
+    ],
+    "a2": [
+      3,
+      0,
+      1
+    ],
+    "a3": [
+      5,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  "field": 31,
+  "instance": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            18,
+            23,
+            2
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            13,
+            13,
+            27
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            28,
+            13,
+            20,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          28,
+          13,
+          20,
+          1
+        ],
+        "v": [
+          30,
+          30,
+          9
+        ]
+      }
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            2,
+            16,
+            26
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            11,
+            15,
+            18
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            5,
+            15,
+            16,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          5,
+          15,
+          16,
+          1
+        ],
+        "v": [
+          28,
+          4,
+          20
+        ]
+      }
+    },
+    "n": "1031",
+    "n_bits": 11,
+    "planted_k": "765"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "28868",
+  "order_source": "L-polynomial by point counting over F_{q^d}, d <= g (exact #Jac)",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "curve": "y^3 + (2*x + 1) y^2 + (x^2 + 3) y + (x^4 + 2*x^3 + x + 5) = 0 over F_31",
+    "deg_f": 4,
+    "equation": "y^3 + a1(x) y^2 + a2(x) y + a3(x) = 0, deg a1 <= 1, deg a2 <= 2, deg a3 = 4: smooth plane quartic with a rational hyperflex, genus 3",
+    "ext_degree": 1,
+    "field": "F_31",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "c34",
+    "modulus": null,
+    "p": 31,
+    "plane_quartic": true,
+    "q": "31",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "1165aa66029355304a7eb752e63c69110a5b7032c8ef7baa584bb63764f58b0d",
+    "git_commit": "d74090774147de4e0bb6277332d0af867d1f3ddc",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}
