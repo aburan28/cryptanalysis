@@ -395,13 +395,14 @@ fn plane_quartic_targets_at_a_base_point() {
     assert_eq!(code, Some(2), "{v:#}");
 }
 
-/// `(u, v)` of a target as `--d1`/`--d2` take it.
+/// `(u, v)` of a target as `--d1`/`--d2` take it (wide fields print their
+/// coefficients as strings).
 fn target_arg(d: &Value) -> String {
     let c = |a: &Value| {
         a.as_array()
             .unwrap()
             .iter()
-            .map(|x| x.to_string())
+            .map(|x| x.as_str().map_or_else(|| x.to_string(), String::from))
             .collect::<Vec<_>>()
             .join(",")
     };
@@ -564,6 +565,122 @@ fn supplied_targets_with_a_relation_lattice_order() {
         v["index_calculus"]["recovered"],
         planted["instance"]["planted_k"]
     );
+}
+
+#[test]
+fn supplied_targets_on_every_source_and_verify() {
+    // instance -> its targets (and base point) as --d1/--d2.
+    let targets = |args: &[&str]| -> (Value, Vec<String>) {
+        let mut a = vec!["instance"];
+        a.extend_from_slice(args);
+        let (code, inst) = hec(&a);
+        assert_eq!(code, Some(0), "{inst:#}");
+        let mut t = vec![
+            "--d1".to_string(),
+            target_arg(&inst["instance"]["d1"]),
+            "--d2".to_string(),
+            target_arg(&inst["instance"]["d2"]),
+        ];
+        if let Some(bp) = inst["shape"]["base_point"]["arg"].as_str() {
+            t.extend(["--base-point".to_string(), bp.to_string()]);
+        }
+        (inst, t)
+    };
+    let with = |cmd: &str, args: &[&str], t: &[String], extra: &[&str]| -> (Option<i32>, Value) {
+        let mut a = vec![cmd];
+        a.extend_from_slice(args);
+        a.extend(t.iter().map(String::as_str));
+        a.extend_from_slice(extra);
+        hec(&a)
+    };
+    // The default Jacobi-sum source used to ignore --d1/--d2 and solve its
+    // own instance; a pair off the curve is now a usage error.
+    let (code, v) = hec(&["run", "--genus", "2", "--d1", "1,1:5", "--d2", "1,1:5"]);
+    assert_eq!(code, Some(2), "{v:#}");
+    // Jacobi-sum genus 3: the run solves the supplied targets.
+    let g3 = ["--genus", "3"];
+    let (inst, t) = targets(&g3);
+    let k = inst["instance"]["planted_k"].as_str().unwrap().to_string();
+    let n: u64 = inst["instance"]["n"].as_str().unwrap().parse().unwrap();
+    let (code, v) = with("run", &g3, &t, &[]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert!(v["instance"]["planted_k"].is_null(), "{v:#}");
+    assert_eq!(v["index_calculus"]["recovered"], k.as_str(), "{v:#}");
+    // verify: k holds, k + 1 does not (exit 1), k + N holds modulo N.
+    let (code, v) = with("verify", &g3, &t, &["--k", &k]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["verified"], true, "{v:#}");
+    assert_eq!(v["n"], inst["instance"]["n"]);
+    let k1 = (k.parse::<u64>().unwrap() + 1).to_string();
+    let (code, v) = with("verify", &g3, &t, &["--k", &k1]);
+    assert_eq!(code, Some(1), "{v:#}");
+    assert_eq!(v["verified"], false, "{v:#}");
+    assert_eq!(v["status"], "failed");
+    let kn = format!("{:#x}", k.parse::<u64>().unwrap() + n);
+    let (code, v) = with("verify", &g3, &t, &["--k", &kn]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["k_mod_n"], k.as_str(), "{v:#}");
+    // verify needs the targets.
+    let (code, v) = hec(&["verify", "--genus", "3", "--k", "5"]);
+    assert_eq!(code, Some(2), "{v:#}");
+    // Supersingular over a 256-bit field: the source's prime N kills D1.
+    let ss = [
+        "--source",
+        "supersingular",
+        "--genus",
+        "5",
+        "--p-bits",
+        "256",
+        "--n-bits",
+        "20,22",
+    ];
+    let (inst, t) = targets(&ss);
+    let k = inst["instance"]["planted_k"].as_str().unwrap();
+    let (code, v) = with("verify", &ss, &t, &["--k", k]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(v["n"], inst["instance"]["n"], "{v:#}");
+    // Subfield: rho on Frobenius classes is kept for supplied targets.
+    let sub = [
+        "--source", "subfield", "--field", "3^61", "--genus", "2", "--n-bits", "20,24",
+    ];
+    let (inst, t) = targets(&sub);
+    let (code, v) = with("rho", &sub, &t, &[]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert_eq!(
+        v["rho"]["recovered"], inst["instance"]["planted_k"],
+        "{v:#}"
+    );
+    assert_eq!(v["rho"]["automorphism"]["frobenius_order"], 61, "{v:#}");
+    // A plane quartic, at its base point, and a relation-lattice curve
+    // (no N before relations: the equation alone).
+    let pq = [
+        "--model",
+        "plane-quartic",
+        "--field",
+        "103",
+        "--quartic",
+        "9,78,59,29,73,97,20,49,7,64,96,15,8,43,27",
+    ];
+    let (inst, t) = targets(&pq);
+    let k = inst["instance"]["planted_k"].as_str().unwrap();
+    let (code, v) = with("verify", &pq, &t, &["--k", k]);
+    assert_eq!(code, Some(0), "{v:#}");
+    let lattice = [
+        "--p",
+        "211",
+        "--f",
+        "1,1,2,3,0,1",
+        "--order-from",
+        "lattice",
+    ];
+    let t: Vec<String> = ["--d1", "35,201,1:19,156", "--d2", "134,35,1:11,12"]
+        .map(String::from)
+        .to_vec();
+    let (code, v) = with("verify", &lattice, &t, &["--k", "3"]);
+    assert_eq!(code, Some(0), "{v:#}");
+    assert!(v["n"].is_null(), "{v:#}");
+    let (code, _) = with("verify", &lattice, &t, &["--k", "4"]);
+    assert_eq!(code, Some(1));
 }
 
 #[test]

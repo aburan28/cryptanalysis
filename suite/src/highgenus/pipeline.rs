@@ -605,12 +605,37 @@ pub fn default_random_p(m: u32, genus: u32, lo_bits: u32, avoid_three: bool) -> 
 /// Build the curve (and, when the source fixes it, the planted instance);
 /// with `full_subgroup`, plant `D₁` of its full order instead.
 pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
+    if spec.full_subgroup && (spec.d1.is_some() || spec.d2.is_some()) {
+        return Err("usage: --subgroup full plants its own target (no --d1/--d2)".into());
+    }
     let prep = prepare_inner(spec)?;
+    // Random and custom curves take supplied targets as they are drawn
+    // (`finish_custom`); the sources with a closed-form or searched order
+    // plant first, and the targets replace that instance here.
+    let prep = if spec.d1.is_some() || spec.d2.is_some() {
+        match prep {
+            AnyPrepared::Hec(mut p) => {
+                supply_targets(&mut p, spec)?;
+                AnyPrepared::Hec(p)
+            }
+            AnyPrepared::Super(mut p) => {
+                supply_targets(&mut p, spec)?;
+                AnyPrepared::Super(p)
+            }
+            AnyPrepared::Quartic(mut p) => {
+                supply_targets(&mut p, spec)?;
+                AnyPrepared::Quartic(p)
+            }
+            AnyPrepared::PlaneQuartic(mut p) => {
+                supply_targets(&mut *p, spec)?;
+                AnyPrepared::PlaneQuartic(p)
+            }
+        }
+    } else {
+        prep
+    };
     if !spec.full_subgroup {
         return Ok(prep);
-    }
-    if spec.d1.is_some() {
-        return Err("usage: --subgroup full plants its own target (no --d1/--d2)".into());
     }
     let mut rng = StdRng::seed_from_u64(spec.seed ^ 0xf011_5eed);
     Ok(match prep {
@@ -631,6 +656,62 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             AnyPrepared::PlaneQuartic(p)
         }
     })
+}
+
+/// Supplied targets on a source that planted its own instance (Jacobi-sum,
+/// supersingular, subfield): they replace it. `N` is the source's prime
+/// subgroup order when it kills `D₁` (no factoring of `#Jac`, which can
+/// have thousands of bits), else the exact order of `D₁` from the group
+/// order. The Frobenius eigenvalue is kept only when it still holds on `D₁`.
+fn supply_targets<C: IndexCalculusCurveExt>(
+    prep: &mut Prepared<C>,
+    spec: &CurveSpec,
+) -> Result<(), String> {
+    if matches!(prep.source, Source::Random | Source::Custom) {
+        return Ok(());
+    }
+    let (Some(d1), Some(d2)) = (&spec.d1, &spec.d2) else {
+        return Err("usage: give both --d1 and --d2".into());
+    };
+    let curve = &prep.curve;
+    let e1 = curve.parse_elem(&d1.0, &d1.1)?;
+    let e2 = curve.parse_elem(&d2.0, &d2.1)?;
+    if curve.is_identity(&e1) {
+        return Err("D1 is the identity".into());
+    }
+    let source_n = prep
+        .planted
+        .as_ref()
+        .map(|pl| pl.n.clone())
+        .filter(|n| solver_prime(n) && curve.is_identity(&curve.scalar_mul(n, &e1)));
+    let planted = match source_n {
+        Some(n) => {
+            if !curve.is_identity(&curve.scalar_mul(&n, &e2)) {
+                return Err("D2 is not killed by the order of D1".into());
+            }
+            Planted {
+                d1: e1,
+                d2: e2,
+                n,
+                k: None,
+            }
+        }
+        None => {
+            let h = prep.order.clone().ok_or(
+                "D1 is outside the source's prime subgroup and the group order is unknown",
+            )?;
+            supplied_instance(curve, e1, e2, &h, "the group order")?
+        }
+    };
+    let keep_frobenius = prep.frobenius.as_ref().is_some_and(|f| {
+        prep.planted.as_ref().is_some_and(|old| old.n == planted.n)
+            && curve.scalar_mul(&f.lambda, &planted.d1) == curve.frobenius(&planted.d1)
+    });
+    if !keep_frobenius {
+        prep.frobenius = None;
+    }
+    prep.planted = Some(planted);
+    Ok(())
 }
 
 /// `D₁` a random class, `N` its exact order (from a factorable multiple
@@ -1014,11 +1095,9 @@ fn prepare_supersingular(
     genus: u32,
     rng: &mut StdRng,
 ) -> Result<AnyPrepared, String> {
-    if spec.f.is_some() || spec.order.is_some() || spec.d1.is_some() {
+    if spec.f.is_some() || spec.order.is_some() {
         return Err(
-            "usage: --source supersingular builds its own curve and order (no --f, --order, \
-             --d1/--d2)"
-                .into(),
+            "usage: --source supersingular builds its own curve and order (no --f, --order)".into(),
         );
     }
     let p_bits = spec
@@ -1205,10 +1284,9 @@ fn prepare_jacobi_large(
     if !(8..=256).contains(&p_bits) {
         return Err(format!("usage: --p-bits must be 8..=256 (got {p_bits})"));
     }
-    if spec.f.is_some() || spec.order.is_some() || spec.d1.is_some() || spec.p.is_some() {
+    if spec.f.is_some() || spec.order.is_some() || spec.p.is_some() {
         return Err(
-            "usage: --source jacobi --p-bits draws its own p and curve (no --p, --f, --order, \
-             --d1/--d2)"
+            "usage: --source jacobi --p-bits draws its own p and curve (no --p, --f, --order)"
                 .into(),
         );
     }
@@ -1368,11 +1446,9 @@ fn prepare_subfield(
     rng: &mut StdRng,
 ) -> Result<AnyPrepared, String> {
     use super::zeta::lift_l_poly;
-    if spec.f.is_some() || spec.order.is_some() || spec.d1.is_some() || spec.h.is_some() {
+    if spec.f.is_some() || spec.order.is_some() || spec.h.is_some() {
         return Err(
-            "usage: --source subfield draws its own curve over F_p (no --f, --h, --order, \
-             --d1/--d2)"
-                .into(),
+            "usage: --source subfield draws its own curve over F_p (no --f, --h, --order)".into(),
         );
     }
     let n = spec.ext_degree;
@@ -4176,6 +4252,57 @@ pub fn instance_json<C: IndexCalculusCurveExt + ElemJson>(prep: &Prepared<C>) ->
             (None, None) => json!("the group order is not known before relations are collected (it comes from the relation lattice): use `ic hec run`"),
         },
     })
+}
+
+/// `verify`: whether `[k]D₁ = D₂` holds for the supplied targets, with no
+/// solve. `N` (and `k mod N`) when the order of `D₁` is known before
+/// relations; on a relation-lattice curve the check is the equation alone.
+pub fn verify_json<C: IndexCalculusCurveExt + ElemJson>(
+    prep: &Prepared<C>,
+    k: &BigUint,
+) -> Result<Value, String> {
+    let t0 = Instant::now();
+    let (d1, d2, n) = match (&prep.planted, &prep.pending) {
+        (Some(pl), _) if pl.k.is_none() => (&pl.d1, &pl.d2, Some(&pl.n)),
+        (None, Some((d1, d2))) => (d1, d2, None),
+        _ => return Err("usage: verify checks supplied targets: give --d1, --d2 and --k".into()),
+    };
+    let curve = &prep.curve;
+    let ops0 = curve.group_ops();
+    let kd1 = curve.scalar_mul(k, d1);
+    let verified = kd1 == *d2;
+    let group_ops = curve.group_ops() - ops0;
+    Ok(json!({
+        "schema_version": 1, "schema": "ic.hec.verify/v1", "operation": "hec-verify",
+        "status": if verified { "complete" } else { "failed" },
+        "shape": shape_json(prep),
+        "f": curve.equation_json(),
+        "order": prep.order.as_ref().map(|h| h.to_string()),
+        "order_source": prep.order_source,
+        "n": n.map(|n| n.to_string()), "n_bits": n.map(|n| n.bits()),
+        "k": k.to_string(),
+        "k_mod_n": n.map(|n| (k % n).to_string()),
+        "verified": verified,
+        "targets": {"d1": curve.elem_json(d1), "d2": curve.elem_json(d2)},
+        // What [k]D1 is when it is not D2, for a diagnosis.
+        "k_d1": if verified { Value::Null } else { curve.elem_json(&kd1) },
+        "group_ops": group_ops,
+        "seconds": t0.elapsed().as_secs_f64(),
+        "note": if n.is_some() { Value::Null } else {
+            json!("the order of D1 is not known before relations are collected (it comes from the relation lattice): the check is [k]D1 = D2 alone")
+        },
+        "pcc": "unverified",
+    }))
+}
+
+/// `verify_json` on either engine.
+pub fn verify_any(prep: &AnyPrepared, k: &BigUint) -> Result<Value, String> {
+    match prep {
+        AnyPrepared::Hec(p) => verify_json(p, k),
+        AnyPrepared::Super(p) => verify_json(p, k),
+        AnyPrepared::Quartic(p) => verify_json(p, k),
+        AnyPrepared::PlaneQuartic(p) => verify_json(p, k),
+    }
 }
 
 /// `instance_json` on either engine.

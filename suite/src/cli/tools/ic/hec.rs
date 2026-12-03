@@ -12,8 +12,8 @@ use std::time::Instant;
 
 use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
-    default_source, inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, OrderMethod,
-    RelationSource, RunParams, Source, GENUS_RANGE,
+    default_source, inspect_any, instance_any, prepare, run_spec, verify_any, CurveSpec, Model,
+    OrderMethod, RelationSource, RunParams, Source, GENUS_RANGE,
 };
 
 #[derive(Args, Clone, Debug)]
@@ -36,6 +36,17 @@ enum HecAction {
     Rho(HecRun),
     /// Run a genus × model matrix (for example --genera 2..32) and tabulate.
     Sweep(SweepArgs),
+    /// Check a logarithm against supplied targets, [k]D1 = D2, without solving (exit 1 when it fails).
+    Verify(HecVerify),
+}
+
+#[derive(Args, Clone, Debug)]
+struct HecVerify {
+    #[command(flatten)]
+    curve: CurveArgs,
+    /// The logarithm to check: [k]D1 = D2 for --d1/--d2 (decimal, or 0x hex).
+    #[arg(long)]
+    k: String,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -88,7 +99,7 @@ struct CurveArgs {
     /// A multiple of the group order of a custom or random curve (decimal).
     #[arg(long)]
     order: Option<String>,
-    /// A target base D1 = [D - deg u·∞] for the effective divisor D = {u(x) = 0, y = v(x)}, given as u:v, each constant term first (every model; the ideal (u, y - v) on superelliptic and c34 curves, u prime to F; on plane-quartic curves [D - deg u·P0] with P0 the base point, u | F(x, v(x), 1)). With no order before relations (--order-from lattice), the run checks the targets against the relation lattice's multiple of the group exponent.
+    /// A target base D1 = [D - deg u·∞] for the effective divisor D = {u(x) = 0, y = v(x)}, given as u:v, each constant term first (every model; the ideal (u, y - v) on superelliptic and c34 curves, u prime to F; on plane-quartic curves [D - deg u·P0] with P0 the base point, u | F(x, v(x), 1)); every source, replacing its planted instance. With no order before relations (--order-from lattice), the run checks the targets against the relation lattice's multiple of the group exponent.
     #[arg(long)]
     d1: Option<String>,
     /// The target D2 = k·D1, same format; the logarithm is then unknown to the run.
@@ -575,6 +586,20 @@ pub fn run(args: HecArgs) -> Result<Value, String> {
             Ok(v)
         }
         HecAction::Sweep(s) => sweep(s),
+        HecAction::Verify(r) => {
+            let k = match r.k.strip_prefix("0x").or_else(|| r.k.strip_prefix("0X")) {
+                Some(hex) => BigUint::parse_bytes(hex.as_bytes(), 16),
+                None => r.k.parse::<BigUint>().ok(),
+            }
+            .ok_or_else(|| format!("usage: --k {:?} is not a decimal or 0x hex integer", r.k))?;
+            let spec = spec_of(&r.curve)?;
+            if spec.d1.is_none() || spec.d2.is_none() {
+                return Err(
+                    "usage: verify checks supplied targets: give --d1, --d2 and --k".into(),
+                );
+            }
+            verify_any(&prepare(&spec)?, &k)
+        }
     }
 }
 
@@ -690,6 +715,34 @@ pub fn display(report: &Value) {
                     println!("--{name} {pair}");
                 }
             }
+        }
+        Some("hec-verify") => {
+            head();
+            if let Some(bp) = shape["base_point"]["arg"].as_str() {
+                println!("Base point: {bp}");
+            }
+            let n = report["n"].as_str();
+            println!(
+                "[k]D1 = D2: {} for k = {}{}",
+                if report["verified"] == true {
+                    "holds"
+                } else {
+                    "does not hold"
+                },
+                report["k"].as_str().unwrap_or("?"),
+                n.map(|n| format!(
+                    " (N = {n}, k mod N = {})",
+                    report["k_mod_n"].as_str().unwrap_or("?")
+                ))
+                .unwrap_or_default()
+            );
+            if let Some(note) = report["note"].as_str() {
+                println!("Note: {note}");
+            }
+            println!(
+                "Status: {} [pcc:unverified]",
+                report["status"].as_str().unwrap_or("?")
+            );
         }
         Some("hec-run") | Some("hec-rho") => {
             head();

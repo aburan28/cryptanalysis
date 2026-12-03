@@ -46,12 +46,22 @@ ca-ic hec rho --source subfield --genus 2 --field 2^127 --n-bits 20,32
 ca-ic hec run --genus 3 --n-bits 30,40 --subgroup full --rho  # composite order: Pohlig-Hellman
 ca-ic hec sweep --models hyperelliptic --genera 2..32
 ca-ic hec sweep --models picard,quartic-y4,trigonal --genera 3..12 --rho
+ca-ic hec verify --genus 3 --d1 157,44,201,1:236,29,23 --d2 214,94,190,1:258,127,83 --k 68650
 ```
 
 `--json` prints the report, `--out FILE` writes it (never overwriting), as for
 every `ic` subcommand; the report carries the binary hash and source commit.
 A run that does not verify exits 1, and so does a run refused for its
 predicted cost (the message starts `refused:`); a usage error exits 2.
+
+`verify` checks a logarithm without solving: with the curve arguments and
+`--d1/--d2` (and `--base-point` on a plane quartic) of the problem, it
+reports whether `[k]D₁ = D₂` for `--k` (decimal or `0x` hex), with `N` and
+`k mod N` when the order of `D₁` is known before relations (`n: null` on a
+relation-lattice curve, where the check is the equation alone). It exits 0
+when the equation holds and 1 when it does not (status `failed`, with
+`[k]D₁` printed as `k_d1`). It is the check a runner applies to another
+solver's answer; its report is `ic.hec.verify/v1`.
 
 A sweep runs every (model, genus) cell. A cell the model does not take
 (`usage:` or `unsupported:`) or one refused for its predicted cost is
@@ -172,11 +182,17 @@ prime factor has at least `lo` bits (`--n-bits lo,hi`); the last of six draws
 accepts any subgroup of at least 8 bits.
 
 A supplied target (`--d1 u:v --d2 u:v`, coefficients constant first) is
-checked against a multiple `h` of the order of `D₁`: `h·D₁ = 0`, `N` the
-exact order of `D₁`, and `N·D₂ = 0` (a composite `N` goes through
-Pohlig–Hellman, below). `planted_k` is then `null` and only the scalar
-multiplication verifies the answer. `h` is the group order when one is known
-before the run (given, counted, BSGS or a closed form). When the order can
+taken on every source and replaces the planted instance. It is checked
+against a multiple `h` of the order of `D₁`: `h·D₁ = 0`, `N` the exact
+order of `D₁`, and `N·D₂ = 0` (a composite `N` goes through Pohlig–Hellman,
+below). `planted_k` is then `null` and only the scalar multiplication
+verifies the answer. `h` is the group order when one is known before the run
+(given, counted, BSGS or a closed form). On the Jacobi-sum, supersingular and
+subfield sources, the source's prime `N` is tried first: when it kills `D₁`
+it is the order, with no factoring of `#Jac` (which has up to thousands of
+bits there). A subfield curve keeps its Frobenius classes when `σ(D₁) = λ·D₁`
+still holds. (Before 2026-12-03 the Jacobi-sum source ignored `--d1/--d2`
+and solved its own instance; the other three refused them.) When the order can
 only come from the relation lattice (`--order-from lattice`, or counting and
 BSGS above their caps), the targets are held: `instance` checks that they are
 on the curve and prints them with `n: null` and status `stopped`, and `run`
