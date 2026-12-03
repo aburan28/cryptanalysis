@@ -64,7 +64,16 @@ of preparation, nine curve draws, before a 0.7 s run):
    the order of `p` modulo `gcd(m, p^d − 1)`, usually 1, where a table of
    powers in `F_p` decides). The work estimate and the cap are unchanged,
    so the same curves are counted. `counting.py` compares the two binaries
-   on every curve the gate study counted (`counting.md`): COUNTING_LINE
+   on every curve the gate study counted (`counting.md`), one after the
+   other on each curve, with three sweeps running beside them. All 114
+   curves (the gate's 106 and eight hyperelliptic curves over `F_2`, the
+   characteristic-2 path) have the same order and order source on both.
+   The 112 counted ones took 680.5 s before and 198.4 s after; without the
+   C3,4 and plane-quartic curves, whose engines count with their own code
+   and serve as controls (83.1 s and 83.9 s), 597.4 s and 114.5 s. The
+   largest gains are on the curves that dominated: `y⁴ = f₃` over `F_103`
+   71.7 s to 6.5 s, trigonal genus 3 over `F_103` 19.9 s to 2.1 s,
+   hyperelliptic genus 3 over `F_101` 38.7 s to 3.9 s.
 
 MATRIX_SECTION
 
