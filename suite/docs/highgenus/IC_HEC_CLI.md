@@ -457,7 +457,25 @@ Every run replays a sample of its relations in the group (`--replay`).
 Unless `--bound` is given, `B` minimizes `predicted trials + places²/256` (a
 proxy for the sparse solve) among the bounds whose estimated base fits the
 cap (`--fb-cap`, or `--lattice-fb-cap` when the order must come from the
-lattice). With `--relations auto`, lines are used at that bound only when
+lattice). When the order must come from the relation lattice, the score is
+its order phase instead (item 29; `plan.candidates[].lattice`):
+
+- relations on every place (`places + --extra` rows, by lines when their
+  family is large enough, else the walk), at `2g²(B·log₂q + 2)` products
+  per smoothness test plus `40g²` per walk step;
+- the annihilation checks, `1.5·(g·log₂q + 8)` additions of `40g²` products
+  for every place (every other one when `m = 2`, see below);
+- the minors, `(primes + 1.5)·places³` multiplications modulo the CRT
+  primes, with `primes = 2 + ⌈(g·log₂q + 0.35·places)/61⌉` per minor;
+
+all in walk trials, plus the anchors' walk trials and `places²/256`. The
+probabilities use the curve's own places: the run counts them by degree up
+to the largest bound the cap admits (`plan.lattice.places_by_degree`, on a
+separate random stream; their field operations are in the factor base's).
+Few places of small degree make relations much rarer than one place per
+monic irreducible predicts. `--lattice-fb-cap` (default 2000, was 600)
+bounds the minors' memory and worst case. The constants are fitted to the
+item-29 runs, a heuristic for choosing `B`, not a cost model. With `--relations auto`, lines are used at that bound only when
 their residual is below `g`, their family is large enough — about
 `p^(ℓ+1)` functions times the probability that the whole zero divisor of
 degree `max(mℓ, n)` splits, at least twice the relations needed — and they
@@ -541,14 +559,43 @@ run on the calling thread, so a digit's count covers its whole sub-run:
 - `c_j` and `*_in_additions` as in a direct run.
 
 `index_calculus.linear_algebra_mulmods` sums the sub-runs'
-multiplications mod `q`. The lattice minors of the order phase are not in
-it: they run partly on rayon workers, outside the counts.
+multiplications mod `q`. The order phase's minors are integer work modulo
+its CRT primes, in `index_calculus.order_phase_mulmods` when its relations
+were used (below).
 
 The linear algebra works in `Z/N` and stays in
 `linear_algebra.stats.mulmods`; inversions are not converted to products.
 The counts are deterministic: identical with one and four rayon threads.
-Point counting, BSGS orders and lattice minors (set-up, partly on rayon
-workers) are outside the phases. On the development container, no overhead
+Point counting and BSGS orders are outside the phases.
+
+**The relation-lattice order phase** (item 29) reports in
+`group.order_phase`:
+
+- `seconds_by_part`: `relations`, `minors`, `annihilation_checks`, `plant`
+  and `other`;
+- `group_ops_by_part`, which adds up to its `group_ops`;
+- `annihilation_check_field_ops`;
+- `mulmods`: multiplications modulo the CRT primes (just below `2^61`),
+  pivot inverses included, over every lattice call. They split into
+  `rank_checks` (row selection modulo the first prime) and `determinants`
+  (each minor modulo each prime until the CRT is stable), with the number
+  of `residues`;
+- `minor_bits`.
+
+`index_calculus.order_phase_mulmods` repeats the total in a direct run, and
+in a Pohlig–Hellman run whose sub-runs used the order phase. These are not
+field products, so they are not in `field_ops`: AGENTS.md §5a prices them
+separately, like `linear_algebra_mulmods`.
+
+The three minors of a call are reconstructed in parallel, one per rayon
+worker. Their row orders are drawn one after the other as before, so `h`,
+the counts and every instance are unchanged.
+
+On a hyperelliptic curve (`m = 2`), the places above a split `π` are `P` and
+`P̄ = −P`, so `h·P̄ = −(h·P)`. A place whose negation was already checked is
+certified without a multiplication. `annihilation_checks` counts the
+multiplications and `annihilation_by_negation` the rest. That halves the
+checks on these curves. On the development container, no overhead
 showed above the noise: median-of-five ratios with and without counting
 were 0.89–1.05 on four workloads. `[pcc:unverified]`
 
@@ -654,7 +701,7 @@ over `F_{2^127}` and a characteristic-2 curve without `h` refused.
   names the finish). Runs beyond the predicted-cost limits are refused (see
   "Field and subgroup sizes").
 - The relation-lattice order is a certified multiple of the exponent of
-  `⟨FB⟩`, not `#Jac`; `--lattice-fb-cap` (600) bounds the minors.
+  `⟨FB⟩`, not `#Jac`; `--lattice-fb-cap` (2000) bounds the minors.
 - Exact point counting is capped at an estimated `3·10^8` field multiplications
   (`Σ_{d ≤ g} p^d d² (deg f + d log₂ p)`), about a second on four cores;
   baby-step giant-step orders at `2^21` predicted group operations and
@@ -680,8 +727,8 @@ Sources: `random`, `custom` (`--c34 a1:a2:a3`, each comma-separated,
 constant term first), `subfield` and `supersingular` (`y³ + x⁴ + a = 0`,
 `p ≡ 11 mod 12`, `#Jac = (p + 1)³`, any `p < 2^256`); orders by point counting up to
 `q ≈ 40` (calibrated cost), then by baby-step giant-step (e.g. over
-`F_307`), otherwise from the relation lattice (raise `--lattice-fb-cap`
-beyond 600 places). Any characteristic, 2 and 3 included.
+`F_307`), otherwise from the relation lattice (`--lattice-fb-cap`, 2000 places
+by default). Any characteristic, 2 and 3 included.
 
 **Any smooth plane quartic** (`--model plane-quartic`, aliases `quartic`,
 `general-quartic`; [`quartic.rs`](../../src/highgenus/quartic.rs)): no

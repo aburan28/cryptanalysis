@@ -1802,3 +1802,93 @@ fn pohlig_hellman_sub_runs_reuse_relations() {
     );
     assert!(v["index_calculus"]["order_phase_group_ops"].is_null());
 }
+
+#[test]
+fn relation_lattice_order_phase_is_counted() {
+    // Genus 12 over F_5, order from the relation lattice: the order phase
+    // reports its multiplications modulo the CRT primes, its time and group
+    // operations by part, and the plan its place counts and lattice cost.
+    let args = [
+        "run", "--genus", "12", "--p", "5", "--source", "random", "--seed", "1",
+    ];
+    let (code, v) = hec(&args);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    let op = &v["group"]["order_phase"];
+    let mm = &op["mulmods"];
+    let total = mm["total"].as_u64().unwrap();
+    assert!(mm["determinants"].as_u64().unwrap() > 0, "{op:#}");
+    assert_eq!(
+        mm["rank_checks"].as_u64().unwrap() + mm["determinants"].as_u64().unwrap(),
+        total
+    );
+    assert_eq!(
+        v["index_calculus"]["order_phase_mulmods"].as_u64(),
+        Some(total)
+    );
+    assert!(mm["residues"].as_u64().unwrap() >= op["crt_primes"].as_u64().unwrap());
+    assert_eq!(
+        op["minor_bits"].as_array().unwrap().len() as u64,
+        op["minors"].as_u64().unwrap()
+    );
+    // Conjugate places are certified by negation, the rest multiplied by h.
+    let checks = op["annihilation_checks"].as_u64().unwrap();
+    let negated = op["annihilation_by_negation"].as_u64().unwrap();
+    assert_eq!(checks + negated, op["columns"].as_u64().unwrap(), "{op:#}");
+    assert!(negated > 0 && negated <= checks, "{op:#}");
+    let parts = op["group_ops_by_part"].as_object().unwrap();
+    let ops: u64 = parts.values().map(|x| x.as_u64().unwrap()).sum();
+    assert_eq!(ops, op["group_ops"].as_u64().unwrap(), "{op:#}");
+    let secs: f64 = op["seconds_by_part"]
+        .as_object()
+        .unwrap()
+        .values()
+        .map(|x| x.as_f64().unwrap())
+        .sum();
+    assert!(
+        secs <= op["seconds"].as_f64().unwrap() * 1.01 + 1e-3,
+        "{op:#}"
+    );
+    let lattice = &v["plan"]["lattice"];
+    let by_degree = lattice["places_by_degree"].as_array().unwrap();
+    let bound = v["plan"]["bound"].as_u64().unwrap() as usize;
+    assert!(by_degree.len() > bound, "{lattice:#}");
+    let counted: u64 = by_degree[..=bound]
+        .iter()
+        .map(|x| x.as_u64().unwrap())
+        .sum();
+    assert_eq!(
+        counted,
+        v["factor_base"]["size_before_limit"].as_u64().unwrap()
+    );
+    let chosen = v["plan"]["candidates"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["bound"].as_u64() == Some(bound as u64))
+        .unwrap();
+    assert!(
+        chosen["lattice"]["mulmods"].as_f64().unwrap() > 0.0,
+        "{chosen:#}"
+    );
+
+    // Pohlig–Hellman charges the same order phase to the index calculus.
+    let mut full = args.to_vec();
+    full.extend(["--subgroup", "full"]);
+    let (code, w) = hec(&full);
+    assert_eq!(code, Some(0), "{w:#}");
+    assert_eq!(w["index_calculus"]["matches_planted"], true, "{w:#}");
+    assert_eq!(
+        w["index_calculus"]["order_phase_mulmods"], w["group"]["order_phase"]["mulmods"]["total"],
+        "{w:#}"
+    );
+
+    // A known order has no order phase and no lattice plan.
+    let (code, k) = hec(&["run", "--genus", "3", "--source", "jacobi", "--seed", "1"]);
+    assert_eq!(code, Some(0), "{k:#}");
+    assert!(
+        k["index_calculus"]["order_phase_mulmods"].is_null(),
+        "{k:#}"
+    );
+    assert!(k["plan"]["lattice"].is_null(), "{k:#}");
+}

@@ -13,7 +13,7 @@ use std::time::Instant;
 use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
     default_source, inspect_any, instance_any, prepare, run_spec, verify_any, CurveSpec, Model,
-    OrderMethod, RelationSource, RunParams, Source, GENUS_RANGE, PH_BSGS_BITS,
+    OrderMethod, RelationSource, RunParams, Source, GENUS_RANGE, LATTICE_FB_CAP, PH_BSGS_BITS,
 };
 
 #[derive(Args, Clone, Debug)]
@@ -148,8 +148,8 @@ struct IcArgs {
     /// Largest factor base the automatic bound may choose.
     #[arg(long, default_value_t = 12_000)]
     fb_cap: usize,
-    /// Largest factor base when the order must come from the relation lattice.
-    #[arg(long, default_value_t = 600)]
+    /// Largest factor base when the order must come from the relation lattice; below it the automatic bound weighs the order phase's relations against its minors and checks.
+    #[arg(long, default_value_t = LATTICE_FB_CAP)]
     lattice_fb_cap: usize,
     /// Large places allowed per relation (0 off, 1 single, 2 double large primes): places of degree <= B left out of a reduced factor base (--fb-limit) become extra columns.
     #[arg(long, default_value_t = 0)]

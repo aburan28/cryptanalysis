@@ -637,9 +637,23 @@ fn inv64(a: u64, m: u64) -> u64 {
     powmod64(a, m - 2, m)
 }
 
+/// Multiplications mod `m` in [`inv64`]: one squaring per bit of `m − 2`
+/// and one product per set bit.
+pub(crate) fn inv64_mulmods(m: u64) -> u64 {
+    let e = m - 2;
+    (64 - e.leading_zeros() + e.count_ones()) as u64
+}
+
 /// Determinant of a square integer matrix modulo a prime `m`.
 pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
+    det_mod_counted(rows, m).0
+}
+
+/// [`det_mod`] and the multiplications mod `m` it made: the pivots into
+/// the determinant, the pivot inverses (Fermat) and the elimination.
+pub(crate) fn det_mod_counted(rows: &[Vec<i64>], m: u64) -> (u64, u64) {
     let n = rows.len();
+    let mut mulmods = 0u64;
     let mut a: Vec<Vec<u64>> = rows
         .iter()
         .map(|r| {
@@ -651,7 +665,7 @@ pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
     let mut det = 1u64;
     for c in 0..n {
         let Some(piv) = (c..n).find(|&r| a[r][c] != 0) else {
-            return 0;
+            return (0, mulmods);
         };
         if piv != c {
             a.swap(piv, c);
@@ -662,12 +676,14 @@ pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
         }
         det = mulmod64(det, a[c][c], m);
         let inv = inv64(a[c][c], m);
+        mulmods += 1 + inv64_mulmods(m);
         let pivot_row = a[c].clone();
         for r in c + 1..n {
             if a[r][c] == 0 {
                 continue;
             }
             let f = mulmod64(a[r][c], inv, m);
+            mulmods += 1 + (n - c) as u64;
             let row = &mut a[r];
             for k in c..n {
                 let sub = mulmod64(f, pivot_row[k], m);
@@ -679,7 +695,7 @@ pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
             }
         }
     }
-    det
+    (det, mulmods)
 }
 
 /// Exact determinant of a square integer matrix (Hadamard bound + CRT).
@@ -1172,6 +1188,21 @@ pub fn inverse_mod(a: &BigUint, n: &BigUint) -> Option<BigUint> {
 mod tests {
     use super::*;
     use crate::highgenus::cantor::HyperellipticCurve;
+
+    /// The counted determinant: the value of `det_mod`, one product and a
+    /// Fermat inverse per pivot, and `1 + (n − c)` per eliminated row.
+    #[test]
+    fn det_mod_counts_its_multiplications() {
+        let m = crt_primes(1)[0];
+        let inv = inv64_mulmods(m);
+        let diag = vec![vec![3, 0, 0], vec![0, 5, 0], vec![0, 0, 7]];
+        assert_eq!(det_mod_counted(&diag, m), (105, 3 * (1 + inv)));
+        // [[1, 2], [3, 4]]: one row below the first pivot, two columns.
+        let a = vec![vec![1, 2], vec![3, 4]];
+        assert_eq!(det_mod_counted(&a, m), (m - 2, 2 * (1 + inv) + 3));
+        assert_eq!(det_mod(&a, m), m - 2);
+        assert_eq!(det_mod_counted(&[vec![0, 1], vec![0, 2]], m).0, 0);
+    }
 
     /// `solve_log_mod_n` at the top of the accepted range, n = 2^63 − 25
     /// (prime). A coefficient 30 made the old `(v % n) + n` overflow i64.
