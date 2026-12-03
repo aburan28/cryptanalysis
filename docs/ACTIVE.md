@@ -139,6 +139,7 @@ prime-field lift pipeline, while continuing to track the binary/Koblitz source
 and construction gates. [pcc:unverified]
 
 ## Active items (top = next)
+- [ ] Execute the frozen target-bearing Xedni relation selector (xedni_target_relation_20261118) on a fresh-seed panel and record the outcome (OpenCode, started 2026-12-02, branch research/xedni-target-relation-outcomes-20261202) [pcc:unverified]
 - [ ] Prime-field IC MITM ladder: table-arity arity a=2,3,4 relation finders, measured cand/rel = c*p/b^a, and the proof that time*memory > p dominates every rung (Codex, started 2026-11-29, branch ic-mitm-ladder)
 
 - [ ] eccbias real-world positive control: PuTTY 0.80 (CVE-2024-31497, P-521 nonces with the top 9 bits zero) against 0.81, measured with nonce_v1 from signatures alone (Claude, draft PR)
