@@ -38,6 +38,20 @@ Commit `370ced6ca`:
    - The ambiguous-BSGS note gives the counts used, the width, the
      operations and the seconds.
 
+Commit `b1e77865a`, after the first pass of the matrix on `370ced6ca`
+(`out-pass1/`), whose trigonal genus 23–32 sweep ran out its 20-minute
+limit after two cells:
+
+4. **Index calculus refuses a bound predicted above `--max-seconds`**, as
+   rho already did. The plan priced a group addition at `40g²` products,
+   the hyperelliptic engines' cost; on the ideal engine (trigonal and
+   superelliptic curves) it is about `1650g²`. `run` now prices the
+   automatic bound's plan with the curve's measured `c_J` and time per
+   addition (`plan.predicted`; `inspect` reports it as `ic_prediction`)
+   and refuses above `--max-seconds` (3600 s by default) unless `--force`;
+   a sweep skips the cell with the reason. `prediction.py` checks the
+   prediction against the measured cells (`prediction.md`).
+
 MATRIX_SECTION
 
 ## The BSGS gate and the product cap
@@ -92,8 +106,13 @@ and `y^4` quartic):
 ## Files
 
 - `matrix.sh`: the matrix; `out-before/` on the binary before item 31
-  (`ca-ic-H`, the hyperelliptic, rho, quartic and trigonal 2–12 sweeps),
-  `out/` on the final binary.
+  (`ca-ic-H`, the hyperelliptic, rho, quartic and trigonal 2–12 sweeps,
+  one after another with a 20-minute limit each), `out-pass1/` on
+  `370ced6ca` (`ca-ic-final`, the same way, stopped after the trigonal
+  23–32 sweep timed out), `out/` on the final binary (`ca-ic-final2`,
+  three lanes side by side, a 4-hour limit per sweep).
+- `prediction.py`, `prediction.md`, `prediction.json`: the index-calculus
+  time prediction against the measured cells.
 - `cells-before/`, `cells-after/`: the superelliptic `m = 4` genus-9 cell
   on `ca-ic-H` and on `ca-ic-J` (the gate, without the product cap; that
   cell's curves have orders from the lattice, so the cap does not apply).
@@ -103,4 +122,11 @@ and `y^4` quartic):
   gate-rerun` writes `table.md` and `table.json`.
 - `matrix_table.py`, `matrix.md`: the matrix table.
 
-Binaries (SHA-256 prefix): BINARIES.
+Binaries (SHA-256 prefix):
+
+- `ca-ic-H` (before item 31) `829ac3397aa9b399`
+- `ca-ic-I` (the gate) `83171c82ab94a5f5`
+- `ca-ic-J` (the gate and the draw reports) `750b5e0244e1a858`
+- `ca-ic-K` (with the product cap) `c5fca7b8a5d4c534`
+- `ca-ic-final` (commit 370ced6ca) `8b89b1f66d663464`
+- `ca-ic-final2` (commit b1e77865a, the final binary) `7a630f89ef84328c`

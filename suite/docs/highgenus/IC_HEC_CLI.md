@@ -376,9 +376,12 @@ is not charged to the run's group-operation or field-operation counts.
   - a given `--bound` that would enumerate more than `10^9` monic
     polynomials;
   - rho when the expected operations times the measured cost of one exceed
-    `--max-seconds` (default 3600).
+    `--max-seconds` (default 3600);
+  - index calculus when its automatic bound is predicted above
+    `--max-seconds` (see "Factor-base bound"; a given `--bound` is not
+    refused).
 
-  `--force` overrides the last two.
+  `--force` overrides the last three.
 - Exact point counting stays limited to small `p` (cap under "Limits");
   baby-step giant-step extends exact orders further (genus 2 to about
   `p ≈ 10^7`, genus 3 to about `10^5`, genus 4 to about `10^3`; table
@@ -587,6 +590,27 @@ through four rational points, so it takes the walk; over `F_313` lines). The
 predicted smoothness counts divisors, not polynomials: a monic irreducible of degree `k`
 carries `g_k = gcd(m, p^k − 1)` places with probability `1/g_k`, so
 
+**Predicted time and refusal** (item 31; `plan.predicted` in `run`,
+`ic_prediction` in `inspect`). The plan's `40g²` products per addition is
+the hyperelliptic engines' cost; on the ideal engine (trigonal and
+superelliptic curves) an addition costs about `1650g²` (650 000 products at
+genus 20), so the plan's products are about 40 times too few there. For
+the automatic bound the run prices the plan on the curve itself: its relation
+trials (lines where the run takes them; with the order from the lattice,
+relations on every place, the checks and the minors' multiplications),
+with group operations at the measured time per addition and the
+smoothness tests and minors at that time over `c_J` per product. The
+linear algebra modulo `N` is left out. Above `--max-seconds` (default
+3600) the run refuses, with the numbers, unless `--force`; a sweep skips
+the cell with that reason. On the PRED_CELLS cells the matrix had measured
+(single local runs, `[pcc:unverified]`), the prediction was 0.1 to 1 times
+the run on cells under a second (overheads it leaves out) and 0.8 to 4.6
+times on cells above 10 s, at most 6.9 times (trigonal genus 20 over
+`F_5`: 296 s predicted, 43 s measured), so it refuses on the safe side. Without it, a
+trigonal sweep over genus 23–32 ran for hours: genus 30 over `F_5` (walk at
+`B = 5`, about `1.1·10⁷` trials of `1.5·10⁶` products) is predicted at
+13 h.
+
 - walk (canonical representative of a random class, no full fibre `div(π)`):
   `∏_k [(1 − [g_k = m] t^{mk}) / (1 − t^k)^{g_k}]^{P_k/g_k}`,
 - line residual (at most one place above each `π`):
@@ -622,7 +646,8 @@ multiplications.
 
 `shape` (model, genus, `p`, `m`, `deg f`, curve, line degree and residual),
 `group` (order, source, `N`), `instance` (`D₁`, `D₂`, planted `k`), `plan`
-(relation source, bound, candidates), `factor_base` (size, by degree),
+(relation source, bound, candidates, and `predicted` for an automatic
+bound), `factor_base` (size, by degree),
 `relations` (vertical, homogeneous, anchored, line and walk counters,
 measured and predicted smooth rates, replay), `large_primes`,
 `linear_algebra` (rows, columns, sparse eliminations, dense core or
@@ -648,8 +673,9 @@ The section gives:
 - `c_j`: products and inversions of one addition and of one doubling,
   averaged over 64 classes: two random classes drawn from their own seeded
   stream (the run's other streams are unchanged) and the chain
-  `x_{i+2} = x_{i+1} + x_i`. `c_j.seconds` is the calibration's wall time;
-  it is left out of the run's group-operation and field-operation counts.
+  `x_{i+2} = x_{i+1} + x_i`. `c_j.seconds` is the calibration's wall time
+  and `c_j.seconds_per_add` the time of its 64 additions over 64; both are
+  left out of the run's group-operation and field-operation counts.
   - Before item 25 the sample was 65 random classes. Drawing one means
     finding places by root finding over extension fields, which at 256
     bits took most of a rho command (47.0 of 48.0 s on the forms engine;

@@ -1,29 +1,41 @@
 #!/usr/bin/env bash
 # The `ic hec` functional matrix (workspace goal item 31): every model
-# across the genera it takes in 2..32, default options, seed 1. Each sweep
-# has a 20-minute limit (exit 124 when it is reached; the cells finished by
-# then are in its .stderr). Not benchmark records: no isolation, single
-# runs. [pcc:unverified]
-# Usage: matrix.sh <ca-ic binary> <output directory>
+# across the genera it takes in 2..32, default options, seed 1. Three lanes
+# run side by side (the relation search runs on one thread; 4 cores). Each
+# sweep has a time limit (default 4 h; exit 124 when it is reached; the
+# cells finished by then are in its .stderr). A cell predicted above
+# --max-seconds (3600 s by default) is refused by the run and skipped by
+# the sweep with its reason. The first pass (out-pass1/) ran the same
+# sweeps one after another with a 20-minute limit. Not benchmark records:
+# no isolation, single runs. [pcc:unverified]
+# Usage: matrix.sh <ca-ic binary> <output directory> [limit seconds]
 set -u
-B=${1:?binary}; OUT=${2:?out dir}
+B=${1:?binary}; OUT=${2:?out dir}; LIMIT=${3:-14400}
 mkdir -p "$OUT"
 run() {
   local name=$1; shift
   local t0=$(date +%s.%N)
-  timeout 1200 "$B" hec "$@" --json > "$OUT/$name.json" 2> "$OUT/$name.stderr"
+  timeout "$LIMIT" "$B" hec "$@" --json > "$OUT/$name.json" 2> "$OUT/$name.stderr"
   local code=$?
   local t1=$(date +%s.%N)
   printf '%s\t%s\t%.2f\t%s\n' "$name" "$code" "$(echo "$t1 - $t0" | bc)" "$*" >> "$OUT/summary.tsv"
 }
 : > "$OUT/summary.tsv"
-run hyperelliptic sweep --models hyperelliptic --genera 2..32
-run hyperelliptic-rho sweep --models hyperelliptic --genera 2..12 --rho
-run quartics-rho sweep --models picard,quartic-y4,plane-quartic,c34 --genera 3 --rho
-run trigonal-2-12 sweep --models trigonal --genera 2..12
-run trigonal-13-22 sweep --models trigonal --genera 13..22
-run trigonal-23-32 sweep --models trigonal --genera 23..32
-run super-m3 sweep --models superelliptic --m 3 --genera 2..32
-run super-m4 sweep --models superelliptic --m 4 --genera 2..32
-run super-default sweep --models superelliptic --genera 2..12
-run three-point sweep --models three-point --genera 3,5
+lane_a() {
+  run hyperelliptic sweep --models hyperelliptic --genera 2..32
+  run hyperelliptic-rho sweep --models hyperelliptic --genera 2..12 --rho
+  run quartics-rho sweep --models picard,quartic-y4,plane-quartic,c34 --genera 3 --rho
+  run trigonal-2-12 sweep --models trigonal --genera 2..12
+  run trigonal-13-22 sweep --models trigonal --genera 13..22
+  run trigonal-23-32 sweep --models trigonal --genera 23..32
+}
+lane_b() {
+  run super-m3 sweep --models superelliptic --m 3 --genera 2..32
+  run super-default sweep --models superelliptic --genera 2..12
+  run three-point sweep --models three-point --genera 3,5
+}
+lane_c() {
+  run super-m4 sweep --models superelliptic --m 4 --genera 2..32
+}
+lane_a & lane_b & lane_c &
+wait
