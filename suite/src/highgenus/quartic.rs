@@ -273,9 +273,7 @@ fn tern_eval(k: &Fp, f: &[Fe], n: usize, p: &Pt) -> Fe {
 /// `F(s·A + B)` as a polynomial in `s` (degree `≤ n`).
 fn tern_restrict(k: &Fp, f: &[Fe], n: usize, a: &Pt, b: &Pt) -> Poly {
     let ms = mons_of_degree(n);
-    let lin: Vec<Poly> = (0..3)
-        .map(|i| Poly::from_fe(vec![b[i], a[i]], k))
-        .collect();
+    let lin: Vec<Poly> = (0..3).map(|i| Poly::from_fe(vec![b[i], a[i]], k)).collect();
     let mut out = Poly::zero();
     for (i, &c) in f.iter().enumerate() {
         if c.is_zero() {
@@ -416,9 +414,9 @@ impl QuarticCurve {
         ))?;
         let work = tern_substitute(&k, &input, &m);
         let mut c = Self::tables(k, input, work, m);
-        let p0 = c
-            .find_rational_point(rng)
-            .ok_or(HgError::Unsupported("no rational point found on the quartic"))?;
+        let p0 = c.find_rational_point(rng).ok_or(HgError::Unsupported(
+            "no rational point found on the quartic",
+        ))?;
         c.p0 = c.normalize_point(p0);
         c.setup_base_point();
         c.setup_kappa();
@@ -453,11 +451,14 @@ impl QuarticCurve {
         let emb = |x: Fe| big.reduce_big(&x.to_biguint());
         let input: [Fe; 15] = std::array::from_fn(|i| emb(self.input[i]));
         let f: [Fe; 15] = std::array::from_fn(|i| emb(self.f[i]));
-        let m: [[Fe; 3]; 3] = std::array::from_fn(|i| std::array::from_fn(|j| emb(self.to_input[i][j])));
+        let m: [[Fe; 3]; 3] =
+            std::array::from_fn(|i| std::array::from_fn(|j| emb(self.to_input[i][j])));
         let a: Pt = [m[0][0], m[1][0], m[2][0]];
         let b: Pt = [m[0][1], m[1][1], m[2][1]];
         if tern_eval(&big, &input, 4, &a).is_zero()
-            || !tern_restrict(&big, &input, 4, &a, &b).roots(&big).is_empty()
+            || !tern_restrict(&big, &input, 4, &a, &b)
+                .roots(&big)
+                .is_empty()
         {
             return Err(HgError::Unsupported(
                 "the line Z = 0 meets the quartic over the extension",
@@ -515,7 +516,10 @@ impl QuarticCurve {
             let a = [ns[0][0], ns[0][1], ns[0][2]];
             let b = [ns[1][0], ns[1][1], ns[1][2]];
             let c = (0..3).map(unit).find(|u| {
-                let s = k.add(k.add(k.mul(l[0], u[0]), k.mul(l[1], u[1])), k.mul(l[2], u[2]));
+                let s = k.add(
+                    k.add(k.mul(l[0], u[0]), k.mul(l[1], u[1])),
+                    k.mul(l[2], u[2]),
+                );
                 !s.is_zero()
             })?;
             for (x, y) in [(a, b), (b, a)] {
@@ -528,10 +532,7 @@ impl QuarticCurve {
         if let Some(q) = k.q_u64().filter(|&q| q <= 64) {
             for i in 0..q {
                 for j in 0..q {
-                    for l in [
-                        [one, k.element(i), k.element(j)],
-                        [zero, one, k.element(i)],
-                    ] {
+                    for l in [[one, k.element(i), k.element(j)], [zero, one, k.element(i)]] {
                         if let Some(m) = try_line(l) {
                             return Some(m);
                         }
@@ -565,9 +566,8 @@ impl QuarticCurve {
         let mut nf: Vec<Vec<Vec<(usize, Fe)>>> = vec![vec![]; MAXD + 1];
         for n in 0..=MAXD {
             let ms = &mons[n];
-            let is_std = |mm: &(u8, u8, u8)| {
-                !(n >= 4 && mm.0 >= lead.0 && mm.1 >= lead.1 && mm.2 >= lead.2)
-            };
+            let is_std =
+                |mm: &(u8, u8, u8)| !(n >= 4 && mm.0 >= lead.0 && mm.1 >= lead.1 && mm.2 >= lead.2);
             let mut pos = vec![usize::MAX; ms.len()];
             for (i, mm) in ms.iter().enumerate() {
                 if is_std(mm) {
@@ -839,7 +839,11 @@ impl QuarticCurve {
             .map(|i| self.mul_forms(cn, c, t, &self.unit(t, i)))
             .collect();
         let qt = self.quot_from(crows, self.dim[n]);
-        assert_eq!(qt.rows.len(), self.dim[t], "multiplication by c not injective");
+        assert_eq!(
+            qt.rows.len(),
+            self.dim[t],
+            "multiplication by c not injective"
+        );
         let nm = self.dim[m];
         let qd = qt.qdim;
         let mut eqs = vec![vec![Fe::ZERO; nm]; vs.len() * qd];
@@ -921,7 +925,11 @@ impl QuarticCurve {
                 (r as isize) <= expect.max(0),
                 "generating space too large: rank {r} > {expect} at degree {k} for a degree-{dz} divisor"
             );
-            assert!(k + 1 < MAXD, "generating space did not complete by degree {}", MAXD - 1);
+            assert!(
+                k + 1 < MAXD,
+                "generating space did not complete by degree {}",
+                MAXD - 1
+            );
             g = self.gen_mul(&Gen { k, rows }, &self.all_lines());
         }
     }
@@ -1029,7 +1037,11 @@ impl QuarticCurve {
     fn class_from_conics(&self, rows: Vec<Vec<Fe>>) -> QClass {
         let mut r = rows;
         let piv = rref(&self.field, &mut r, 6);
-        assert_eq!(piv.len(), 3, "conic space of a degree-3 divisor must have dimension 3");
+        assert_eq!(
+            piv.len(),
+            3,
+            "conic space of a degree-3 divisor must have dimension 3"
+        );
         let mut m = [[Fe::ZERO; 6]; 3];
         for i in 0..3 {
             m[i].copy_from_slice(&r[i]);
@@ -1165,8 +1177,13 @@ impl QuarticCurve {
         let cols: Vec<Vec<Fe>> = (0..self.dim[2])
             .map(|j| self.mul_forms(3, &c, 2, &self.unit(2, j)))
             .collect();
-        let rhs: Vec<Vec<Fe>> = others.iter().map(|v| self.mul_forms(2, &q1, 3, v)).collect();
-        let gs = self.solve_multi(&cols, &rhs).expect("g_v exist and are unique");
+        let rhs: Vec<Vec<Fe>> = others
+            .iter()
+            .map(|v| self.mul_forms(2, &q1, 3, v))
+            .collect();
+        let gs = self
+            .solve_multi(&cols, &rhs)
+            .expect("g_v exist and are unique");
         let mut rows = vec![q1];
         rows.extend(gs);
         self.class_from_conics(rows)
@@ -1372,7 +1389,13 @@ impl QuarticCurve {
         assert!(e <= 3);
         let (mut kk, mut w) = self.complete(g.clone(), e);
         if kk < 3 {
-            let lifted = self.gen_mul(&Gen { k: kk, rows: w.rows }, &self.all_lines());
+            let lifted = self.gen_mul(
+                &Gen {
+                    k: kk,
+                    rows: w.rows,
+                },
+                &self.all_lines(),
+            );
             (kk, w) = self.complete(lifted, e);
         }
         let through_e = self.forms_through(&w, kk, e);
@@ -1556,10 +1579,7 @@ impl QuarticCurve {
         let lg = 128 - q.leading_zeros() as u128;
         // About q^d/d root counts over F_{q^d} for each d (Frobenius orbits).
         (1..=3u32)
-            .map(|d| {
-                q.saturating_pow(d)
-                    .saturating_mul(d as u128 * lg * 128)
-            })
+            .map(|d| q.saturating_pow(d).saturating_mul(d as u128 * lg * 128))
             .fold(0u128, |a, b| a.saturating_add(b))
     }
 
@@ -1609,7 +1629,9 @@ impl QuarticCurve {
     pub fn frobenius_class(&self, x: &QClass) -> QClass {
         let k = &self.field;
         match x {
-            QClass::Exc(p) => QClass::Exc([k.frobenius(p[0]), k.frobenius(p[1]), k.frobenius(p[2])]),
+            QClass::Exc(p) => {
+                QClass::Exc([k.frobenius(p[0]), k.frobenius(p[1]), k.frobenius(p[2])])
+            }
             QClass::Typ(m) => {
                 let mut o = [[Fe::ZERO; 6]; 3];
                 for i in 0..3 {
@@ -1642,7 +1664,11 @@ impl QuarticCurve {
                     }
                 }
                 let cs = format!("{c}");
-                parts.push(if cs == "1" { mon } else { format!("{cs}*{mon}") });
+                parts.push(if cs == "1" {
+                    mon
+                } else {
+                    format!("{cs}*{mon}")
+                });
             }
             parts.join(" + ")
         };
@@ -1654,7 +1680,10 @@ impl QuarticCurve {
             ];
         let mut s = format!("{} = 0 over {}", show(&self.input), self.field.name());
         if moved {
-            s.push_str(&format!(" (working model {} = 0, Z = 0 free of rational points)", show(&self.f)));
+            s.push_str(&format!(
+                " (working model {} = 0, Z = 0 free of rational points)",
+                show(&self.f)
+            ));
         }
         let k = &self.field;
         let iz = k.inv(self.p0[2]).expect("P0 is affine");
@@ -1922,7 +1951,10 @@ mod tests {
                     let i = pts[(t * 7) % pts.len()];
                     let j = pts[(t * 11 + 1) % pts.len()];
                     let l = pts[(t * 13 + 2) % pts.len()];
-                    let s = c.add(&c.add(&fb.places[i].elem, &fb.places[j].elem), &fb.places[l].elem);
+                    let s = c.add(
+                        &c.add(&fb.places[i].elem, &fb.places[j].elem),
+                        &fb.places[l].elem,
+                    );
                     if let Some(dec) = c.decompose(&s, 1, &mut rng) {
                         decomposed += 1;
                         // Σ places + κ (with multiplicities) equals s.
@@ -1951,7 +1983,11 @@ mod tests {
                 collect_line_relations(&c, &fb, 10, &params, &mut seen, None, &mut rng).unwrap();
             assert!(!rels.is_empty(), "no line relation on {}", c.describe());
             for r in &rels {
-                assert!(relation_holds(&c, &fb, r, None), "line relation fails on {}", c.describe());
+                assert!(
+                    relation_holds(&c, &fb, r, None),
+                    "line relation fails on {}",
+                    c.describe()
+                );
             }
         }
     }
@@ -1971,17 +2007,16 @@ mod tests {
                 let mut digits = vec![0u64; d];
                 loop {
                     let x = Poly::from_fe(digits.iter().map(|&i| f.element(i)).collect(), &f);
-                    let coeffs = c
-                        .fy
-                        .iter()
-                        .map(|cy| {
-                            let mut acc = Poly::zero();
-                            for &co in cy.c.iter().rev() {
-                                acc = fq.add(&fq.mul(&acc, &x), &Poly::constant(co));
-                            }
-                            acc
-                        })
-                        .collect();
+                    let coeffs =
+                        c.fy.iter()
+                            .map(|cy| {
+                                let mut acc = Poly::zero();
+                                for &co in cy.c.iter().rev() {
+                                    acc = fq.add(&fq.mul(&acc, &x), &Poly::constant(co));
+                                }
+                                acc
+                            })
+                            .collect();
                     n += ExtPoly::from_coeffs(coeffs, &fq).distinct_root_count(&fq) as u64;
                     let mut i = 0;
                     while i < d {

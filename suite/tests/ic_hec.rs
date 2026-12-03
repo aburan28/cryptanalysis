@@ -686,8 +686,16 @@ fn c34_quartics_with_a_rational_hyperflex() {
 fn general_plane_quartics_without_a_hyperflex() {
     // Counted order, lines, rho.
     let (code, v) = hec(&[
-        "run", "--model", "plane-quartic", "--field", "31", "--n-bits", "8,20", "--rho",
-        "--relations", "lines",
+        "run",
+        "--model",
+        "plane-quartic",
+        "--field",
+        "31",
+        "--n-bits",
+        "8,20",
+        "--rho",
+        "--relations",
+        "lines",
     ]);
     assert_eq!(code, Some(0), "{v:#}");
     solved(&v);
@@ -695,9 +703,29 @@ fn general_plane_quartics_without_a_hyperflex() {
     assert_eq!(v["plan"]["relation_source"], "lines");
     assert_eq!(v["shape"]["line_residual_degree"], 2);
     assert_eq!(v["shape"]["plane_quartic"], true);
-    // Order unknown: from the relation lattice (q = 103 is above the
-    // counting cap).
+    // q = 103 is above the counting cap: by default the order comes from
+    // baby-step giant-step in the Hasse-Weil interval narrowed by the
+    // counts over F_q and F_{q^2}; --order-from lattice takes it from the
+    // relation lattice instead.
     let (code, v) = hec(&["run", "--model", "quartic", "--seed", "5"]);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    assert!(
+        v["group"]["order_source"]
+            .as_str()
+            .is_some_and(|s| s.starts_with("baby-step giant-step")),
+        "{v:#}"
+    );
+    assert_eq!(v["group"]["order"], "1052631", "{v:#}");
+    let (code, v) = hec(&[
+        "run",
+        "--model",
+        "quartic",
+        "--seed",
+        "5",
+        "--order-from",
+        "lattice",
+    ]);
     assert_eq!(code, Some(0), "{v:#}");
     solved(&v);
     assert!(
@@ -706,6 +734,24 @@ fn general_plane_quartics_without_a_hyperflex() {
             .is_some_and(|s| s.contains("lattice")),
         "{v:#}"
     );
+    // The same curve as a custom quartic: the lattice and BSGS agree.
+    let seed5 = "9,78,59,29,73,97,20,49,7,64,96,15,8,43,27";
+    for method in ["bsgs", "lattice"] {
+        let (code, v) = hec(&[
+            "run",
+            "--model",
+            "plane-quartic",
+            "--field",
+            "103",
+            "--quartic",
+            seed5,
+            "--order-from",
+            method,
+        ]);
+        assert_eq!(code, Some(0), "{v:#}");
+        solved(&v);
+        assert_eq!(v["group"]["order"], "1052631", "{method}: {v:#}");
+    }
     // The Klein quartic X^3 Y + Y^3 Z + Z^3 X over F_23 (#Jac = 2^4 7 109).
     let (code, v) = hec(&[
         "run",
@@ -723,20 +769,119 @@ fn general_plane_quartics_without_a_hyperflex() {
     assert_eq!(v["index_calculus"]["matches_planted"], true, "{v:#}");
     // Characteristic 2.
     let (code, v) = hec(&[
-        "run", "--model", "plane-quartic", "--field", "2^5", "--n-bits", "8,20",
+        "run",
+        "--model",
+        "plane-quartic",
+        "--field",
+        "2^5",
+        "--n-bits",
+        "8,20",
     ]);
     assert_eq!(code, Some(0), "{v:#}");
     solved(&v);
     // Subfield source: counted over F_5, run over F_{5^29}.
     let (code, v) = hec(&[
-        "rho", "--model", "plane-quartic", "--source", "subfield", "--field", "5^29", "--n-bits",
+        "rho",
+        "--model",
+        "plane-quartic",
+        "--source",
+        "subfield",
+        "--field",
+        "5^29",
+        "--n-bits",
         "16,24",
     ]);
     assert_eq!(code, Some(0), "{v:#}");
     assert_eq!(v["rho"]["verified"], true);
     // No working model exists when 4 | n.
     let (code, v) = hec(&[
-        "instance", "--model", "plane-quartic", "--source", "subfield", "--field", "3^8",
+        "instance",
+        "--model",
+        "plane-quartic",
+        "--source",
+        "subfield",
+        "--field",
+        "3^8",
     ]);
     assert_ne!(code, Some(0), "{v:#}");
+}
+
+/// Exact `#Jac` by baby-step giant-step when full point counting is over
+/// the cap: the counts over `F_{q^d}`, `d < g`, narrow the Hasse-Weil
+/// interval, and the only multiple of the sampled classes' order lcm in it
+/// is `#Jac`. It agrees with point counting where both run and is a divisor
+/// of the relation-lattice multiple.
+#[test]
+fn exact_orders_by_baby_step_giant_step() {
+    for genus in ["2", "3"] {
+        let mut orders = Vec::new();
+        for method in ["bsgs", "count"] {
+            let (code, v) = hec(&[
+                "run",
+                "--source",
+                "random",
+                "--genus",
+                genus,
+                "--p",
+                "101",
+                "--n-bits",
+                "8,20",
+                "--order-from",
+                method,
+            ]);
+            assert_eq!(code, Some(0), "{v:#}");
+            solved(&v);
+            orders.push(v["group"]["order"].as_str().unwrap().to_string());
+        }
+        assert_eq!(orders[0], orders[1], "genus {genus}");
+    }
+    // Genus 5 over F_101: counting is over the cap; the lattice gives a
+    // multiple of the exponent, BSGS the exact order.
+    let mut orders = Vec::new();
+    for method in ["bsgs", "lattice"] {
+        let (code, v) = hec(&[
+            "run",
+            "--source",
+            "random",
+            "--genus",
+            "5",
+            "--p",
+            "101",
+            "--n-bits",
+            "8,20",
+            "--order-from",
+            method,
+        ]);
+        assert_eq!(code, Some(0), "{v:#}");
+        solved(&v);
+        orders.push(
+            v["group"]["order"]
+                .as_str()
+                .unwrap()
+                .parse::<u128>()
+                .unwrap(),
+        );
+    }
+    assert_eq!(orders[1] % orders[0], 0, "{orders:?}");
+    // Genus 2 at p = 10^6 + 3 and a C3,4 quartic at p = 307, by default.
+    for args in [
+        &[
+            "rho", "--source", "random", "--genus", "2", "--p", "1000003", "--n-bits", "8,30",
+        ][..],
+        &[
+            "rho", "--model", "c34", "--source", "random", "--p", "307", "--n-bits", "8,30",
+        ][..],
+    ] {
+        let (code, v) = hec(args);
+        assert_eq!(code, Some(0), "{v:#}");
+        assert_eq!(v["rho"]["verified"], true, "{v:#}");
+        assert!(
+            v["group"]["order_source"]
+                .as_str()
+                .is_some_and(|s| s.starts_with("baby-step giant-step")),
+            "{v:#}"
+        );
+    }
+    let (code, v) = hec(&["run", "--order-from", "foo"]);
+    assert_eq!(code, Some(2), "{v:#}");
 }

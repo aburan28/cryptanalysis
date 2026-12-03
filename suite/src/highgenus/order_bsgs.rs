@@ -25,7 +25,7 @@
 use std::collections::HashMap;
 
 use num_bigint::{BigInt, BigUint};
-use num_integer::{Integer, Roots};
+use num_integer::Integer;
 use num_traits::{One, ToPrimitive, Zero};
 
 use super::JacobianGroup;
@@ -123,6 +123,35 @@ pub fn order_interval(q: &BigUint, g: u32, counts: &[BigUint]) -> Option<(BigUin
     Some((lo.to_biguint()?, hi.to_biguint()?))
 }
 
+/// The width of [`order_interval`] once `j` counts are known, from the
+/// coefficient bounds alone (no counts needed): `min(Hasse–Weil width,
+/// 2·Σ_{j < i ≤ g} C(2g, i)·q^{i/2}·w_i)`.
+pub fn predicted_width(q: &BigUint, g: u32, j: u32) -> BigUint {
+    let mut b_sum = BigUint::zero();
+    for k in (1..=2 * g).step_by(2) {
+        b_sum += binom(2 * g, k) * q.pow((2 * g - k - 1) / 2);
+    }
+    let hw = 2u32 * (&b_sum * &b_sum * q).sqrt() + 1u32;
+    if j == 0 {
+        return hw;
+    }
+    let mut radius = BigUint::zero();
+    for i in j + 1..=g {
+        let half = if i % 2 == 0 {
+            q.pow(i / 2)
+        } else {
+            q.pow(i / 2) * ceil_sqrt(q)
+        };
+        let w = if i < g {
+            q.pow(g - i) + 1u32
+        } else {
+            BigUint::one()
+        };
+        radius += binom(2 * g, i) * half * w;
+    }
+    hw.min(2u32 * radius + 1u32)
+}
+
 /// Group operations of a baby-step giant-step search over `width + 1`
 /// consecutive multiples (both phases).
 pub fn bsgs_ops(width: &BigUint) -> BigUint {
@@ -150,7 +179,10 @@ pub struct BsgsOrder {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum BsgsFailure {
     /// Several multiples of the exponent bound remain in the interval.
-    Ambiguous { exponent_lcm: BigUint, candidates: BigUint },
+    Ambiguous {
+        exponent_lcm: BigUint,
+        candidates: BigUint,
+    },
     /// No multiple of the sampled orders lies in the interval (the
     /// interval or the group law is wrong).
     Empty,
@@ -349,7 +381,10 @@ mod tests {
                 let q = BigUint::from(p);
                 for j in 0..g as usize {
                     let (lo, hi) = order_interval(&q, g, &z.point_counts[..j]).unwrap();
-                    assert!(lo <= z.jacobian_order && z.jacobian_order <= hi, "p {p} g {g} j {j}");
+                    assert!(
+                        lo <= z.jacobian_order && z.jacobian_order <= hi,
+                        "p {p} g {g} j {j}"
+                    );
                     if j > 0 {
                         let (lo0, hi0) = order_interval(&q, g, &z.point_counts[..j - 1]).unwrap();
                         assert!(&hi - &lo <= &hi0 - &lo0);

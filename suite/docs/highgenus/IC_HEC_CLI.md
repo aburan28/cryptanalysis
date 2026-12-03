@@ -78,10 +78,32 @@ Plane quartics without a one-point model (no rational hyperflex) run through
 | source | curve | order (`report.group.order_source`) |
 |:--|:--|:--|
 | `jacobi` (default for `g ≤ 8`) | `y^m = x^n + a`, `p ≡ 1 mod mn` (Jacobi-sum family) | exact `#Jac` from Jacobi sums |
-| `random` (default for `g ≥ 9`, trigonal) | random curve over a small `p` (`p^g ≥ 2^(lo+4)`) | exact `#Jac = L(1)` from point counts over `F_{p^d}`, `d ≤ g` ([`zeta.rs`](../../src/highgenus/zeta.rs)) when the count is estimated under `3·10^8` field multiplications; otherwise the gcd of three maximal minors of the relation lattice, **checked to kill every factor-base place**: a certified multiple of the exponent of `⟨FB⟩`, not `#Jac` ([audit](ORDER_CERTIFICATION_AUDIT.md)); `D₁` is then drawn inside `⟨FB⟩` |
+| `random` (default for `g ≥ 9`, trigonal) | random curve over a small `p` (`p^g ≥ 2^(lo+4)`) | exact `#Jac = L(1)` from point counts over `F_{p^d}`, `d ≤ g` ([`zeta.rs`](../../src/highgenus/zeta.rs)) when the count is estimated under `3·10^8` field multiplications; else exact `#Jac` by baby-step giant-step in the Hasse–Weil interval narrowed by the counts over `F_{p^d}`, `d < g`, that fit the cap, when the search is predicted under `2^21` group operations (below); otherwise the gcd of three maximal minors of the relation lattice, **checked to kill every factor-base place**: a certified multiple of the exponent of `⟨FB⟩`, not `#Jac` ([audit](ORDER_CERTIFICATION_AUDIT.md)); `D₁` is then drawn inside `⟨FB⟩` |
 | `custom` (`--p --f`) | the given monic squarefree `f` (constant term first) | `--order` (checked by `h·R = 0`), else as for `random` |
 | `subfield` (`--field p^n`, `n ≥ 2`, `p < 2^16`) | a random curve over `F_p` (hyperelliptic, Picard, `y⁴ = f₃`, `c34` or `plane-quartic`; the last needs `4 ∤ n`), taken over `F_{p^n}` | exact: the L-polynomial over `F_p` by point counting, lifted to `F_{p^n}` (`α_i ↦ α_i^n`, [`zeta.rs`](../../src/highgenus/zeta.rs) `lift_l_poly`) |
 | `supersingular` (`--p-bits`, or `--p`) | `y² = x^(2g+1) + a` with `2g + 1` prime and `p` a primitive root mod `2g + 1`; `y³ = x⁴ + a` and `y⁴ = x³ + a` with `p ≡ 11 (mod 12)` | closed form `#Jac = p^g + 1`, resp. `(p + 1)³` ([`supersingular.rs`](../../src/highgenus/supersingular.rs)), checked by `h·R = 0` on four random classes |
+
+**Baby-step giant-step orders** ([`order_bsgs.rs`](../../src/highgenus/order_bsgs.rs)).
+When full counting is over the cap, the run counts over `F_{q^d}` for the
+largest `j < g` whose cumulative estimate still fits, which fixes
+`a_1, …, a_j` of `L(T)`. The other coefficients are bounded by
+`|a_i| ≤ C(2g, i) q^{i/2}` (and `a_{2g−i} = q^{g−i} a_i`), so
+`#Jac = L(1)` lies in an interval inside the Hasse–Weil bound
+`[(√q − 1)^{2g}, (√q + 1)^{2g}]`. For random classes the run finds by BSGS
+the smallest `m ≡ 0 (mod L)` in the interval with `m·D = 0` (`L` the lcm of the
+orders found so far), takes the exact order of `D` from the factored `m`, and
+stops as soon as one multiple of `L` remains in the interval: that multiple
+is `#Jac`. Each class costs about `2·√(width / L)` group operations; the run
+predicts the width before counting and skips BSGS above `2^21` operations
+(and for `q ≥ 2^64`). With a non-cyclic `Jac` of small exponent the lcm may
+stay below the width, and the run then falls back to the lattice with a note
+in the curve description. Checked against point counting (genus 2 and 3 over
+`F_101`), against the lattice on the same plane quartic over `F_103`, and on
+the Klein quartic (`#Jac = 2⁴·7·109`) in the CLI tests.
+
+`--order-from auto|count|bsgs|lattice` (`random` and `custom` without
+`--order`) forces one source: `count` and `bsgs` fall back to the lattice
+when they do not apply, and `lattice` skips both.
 
 The supersingular source gives exact orders at any `p < 2^256`, where the
 Jacobi-sum families (`p ≡ 1 mod 2(2g+1)`, a sum over `F_p`) and point
@@ -159,9 +181,11 @@ multiplication verifies the answer.
     `--max-seconds` (default 3600).
 
   `--force` overrides the last two.
-- Exact point counting stays limited to small `p` (cap under "Limits"); at
-  larger `p` the order comes from `--order`, the relation lattice or the
-  supersingular closed forms.
+- Exact point counting stays limited to small `p` (cap under "Limits");
+  baby-step giant-step extends exact orders a little further (genus 2 to
+  about `p ≈ 10^7`, 5 s for the count over `F_{10^7+19}`; genus 3 to
+  `q ≈ 10^4`); beyond that the order comes from
+  `--order`, the relation lattice or the supersingular closed forms.
 - The wider element type costs small fields some speed: genus 8 went from
   4.7 s to 5.5 s and genus 32 from 27.7 s to 34.8 s in single local runs of
   the sweep rows below (commit `75d888df3` against the commit of the table).
@@ -386,13 +410,19 @@ over `F_{2^127}` and a characteristic-2 curve without `h` refused.
   `F_{p^k}` with `p < 2^64` and `k·⌈log₂ p⌉ ≤ 256`); the characteristic must
   not divide `m`, except for `y² + hy = f` in characteristic 2; prime
   `5 ≤ N < 2^256` for one index-calculus solve (composite orders through
-  Pohlig–Hellman, above); dense-core linear algebra after structured
-  elimination. Runs beyond the predicted-cost limits are refused (see
+  Pohlig–Hellman, above). Linear algebra is structured Gaussian
+  elimination, then a dense core, or Wiedemann (symmetric preconditioner,
+  Berlekamp–Massey, every outcome checked on the core rows) when the core
+  has at least 1000 columns and Wiedemann is the cheaper estimate
+  ([`sparse.rs`](../../src/highgenus/sparse.rs); `report.linear_algebra`
+  names the finish). Runs beyond the predicted-cost limits are refused (see
   "Field and subgroup sizes").
 - The relation-lattice order is a certified multiple of the exponent of
   `⟨FB⟩`, not `#Jac`; `--lattice-fb-cap` (600) bounds the minors.
 - Exact point counting is capped at an estimated `3·10^8` field multiplications
-  (`Σ_{d ≤ g} p^d d² (deg f + d log₂ p)`), about a second on four cores.
+  (`Σ_{d ≤ g} p^d d² (deg f + d log₂ p)`), about a second on four cores;
+  baby-step giant-step orders at `2^21` predicted group operations and
+  `q < 2^64`.
 
 ## General smooth plane quartics
 
@@ -412,9 +442,9 @@ of degree `2 = g − 1` (Diem): measured split rates 0.43–0.53 over `F_101`,
 `F_307`, `F_1009` and `F_{3^5}` against about 1/6 for walk divisors.
 Sources: `random`, `custom` (`--c34 a1:a2:a3`, each comma-separated,
 constant term first) and `subfield`; orders by point counting up to
-`q ≈ 40` (calibrated cost), otherwise from the relation lattice (raise
-`--lattice-fb-cap` beyond 600 places, e.g. over `F_1009`). Any
-characteristic, 2 and 3 included.
+`q ≈ 40` (calibrated cost), then by baby-step giant-step (e.g. over
+`F_307`), otherwise from the relation lattice (raise `--lattice-fb-cap`
+beyond 600 places). Any characteristic, 2 and 3 included.
 
 **Any smooth plane quartic** (`--model plane-quartic`, aliases `quartic`,
 `general-quartic`; [`quartic.rs`](../../src/highgenus/quartic.rs)): no
@@ -448,8 +478,9 @@ characteristic (`F, F_X, F_Y, F_Z` generate all forms of degree 10).
   lattice stays one short of full rank). A walk point decomposes as the
   places of its degree-3 divisor plus `κ`.
 - *Orders*: point counts over `F_{q^d}`, `d ≤ 3` (one root count per
-  Frobenius orbit, threaded; `q ≈ 50` at the cap), else the relation
-  lattice; subfield curves are counted over `F_p` and moved to `F_{p^n}`
+  Frobenius orbit, threaded; `q ≈ 50` at the cap), else baby-step
+  giant-step after the counts over `F_q` and `F_{q^2}` (up to `q ≈ 10^4`;
+  over `F_103` about 600 group operations), else the relation lattice; subfield curves are counted over `F_p` and moved to `F_{p^n}`
   with an `F_p`-rational working line and base point, so Frobenius acts on
   classes coefficientwise (rho on Frobenius classes). With `4 | n` every
   `F_p`-line meets the curve over `F_{p^n}` and the source refuses.
@@ -464,7 +495,7 @@ Local development checks (2026-12-03, commit `8bbdff8bb`, one binary; not
 benchmark records; reports in
 [`evidence/ic-hec-quartic-20261203/`](evidence/ic-hec-quartic-20261203/)):
 index calculus verified over `F_13`, `F_31`, `F_47`, `F_{2^5}`, `F_{3^3}`
-(counted orders), `F_103` and `F_307` (relation-lattice orders, line split
-rates 0.39 and 0.52), the Klein quartic over `F_23` by Pohlig–Hellman; rho
+(counted orders), `F_103` and `F_307` (relation-lattice orders at that
+commit, line split rates 0.39 and 0.52; BSGS orders since), the Klein quartic over `F_23` by Pohlig–Hellman; rho
 verified on subfield curves over `F_{2^61}`, `F_{5^29}`, `F_{7^31}`;
 `F_{3^8}` refused. `[pcc:unverified]`

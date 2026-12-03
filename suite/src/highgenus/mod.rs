@@ -42,11 +42,14 @@ pub mod cm_jacobi;
 pub mod ext;
 pub mod fp;
 pub mod fpext;
+#[cfg(test)]
+mod fq_tests;
 pub mod ic;
 pub mod instances;
 pub mod jacobi;
 pub mod kummer;
 pub mod lines;
+pub mod order_bsgs;
 pub mod pipeline;
 pub mod plane_trigonal;
 pub mod poly;
@@ -54,8 +57,6 @@ pub mod quartic;
 pub mod rho;
 pub mod sparse;
 pub mod supersingular;
-#[cfg(test)]
-mod fq_tests;
 pub mod zeta;
 
 use std::fmt;

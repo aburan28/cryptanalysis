@@ -12,8 +12,8 @@ use std::time::Instant;
 
 use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
-    inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, RelationSource, RunParams,
-    Source, GENUS_RANGE,
+    inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, OrderMethod, RelationSource,
+    RunParams, Source, GENUS_RANGE,
 };
 
 #[derive(Args, Clone, Debug)]
@@ -76,6 +76,9 @@ struct CurveArgs {
     /// prime (default: D1 in a prime-order subgroup) | full (D1 of its full, usually composite, order; solved by Pohlig-Hellman). Supplied targets of composite order are always solved by Pohlig-Hellman.
     #[arg(long, default_value = "prime")]
     subgroup: String,
+    /// Order of a random or custom curve without --order: auto (point counting, else baby-step giant-step in the Hasse-Weil interval, else the relation lattice) | count | bsgs | lattice.
+    #[arg(long, default_value = "auto")]
+    order_from: String,
     /// Smallest p for the Jacobi-sum family.
     #[arg(long)]
     min_p: Option<u64>,
@@ -330,7 +333,9 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
                     v.len()
                 ));
             }
-            v.into_iter().map(coefficient).collect::<Result<Vec<_>, _>>()
+            v.into_iter()
+                .map(coefficient)
+                .collect::<Result<Vec<_>, _>>()
         })
         .transpose()?;
     spec.full_subgroup = match c.subgroup.as_str() {
@@ -342,6 +347,7 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
             ))
         }
     };
+    spec.order_method = OrderMethod::parse(&c.order_from)?;
     spec.seed = c.seed;
     Ok(spec)
 }

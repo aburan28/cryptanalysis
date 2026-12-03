@@ -44,7 +44,6 @@ use rand::{RngCore, SeedableRng};
 use serde_json::{json, Value};
 
 use super::c34::C34Curve;
-use super::quartic::{QClass, QuarticCurve};
 use super::cantor::{Divisor, HyperellipticCurve};
 use super::fp::{is_prime_u64, is_probable_prime, Fe, Fp};
 use super::ic::{
@@ -60,8 +59,9 @@ use super::lines::{
     vertical_relations, LineModel, LineParams, LineStats,
 };
 use super::poly::Poly;
+use super::quartic::{QClass, QuarticCurve};
 use super::rho::{pollard_rho_classes, random_below, Automorphism, RhoParams};
-use super::sparse::{solve_log_sparse, SparseStats};
+use super::sparse::{solve_log_sparse, SolveMethod, SparseStats};
 use super::supersingular;
 use super::zeta::{counting_work, l_polynomial_h};
 use super::{HgError, JacobianGroup};
@@ -280,7 +280,39 @@ pub struct CurveSpec {
     /// The 15 coefficients of a `plane-quartic` `F` (custom source), in
     /// the order of [`super::quartic::mons_of_degree`]`(4)`.
     pub quartic: Option<Vec<Fe>>,
+    /// Where the order of a `random` / `custom` curve comes from when it is
+    /// not given.
+    pub order_method: OrderMethod,
     pub seed: u64,
+}
+
+/// Source of `#Jac` for `random` and `custom` curves without `--order`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum OrderMethod {
+    /// Point counting when it fits [`COUNTING_CAP`], else baby-step
+    /// giant-step when it fits [`BSGS_OPS_CAP`], else the relation lattice.
+    #[default]
+    Auto,
+    /// Point counting only (else the relation lattice).
+    Count,
+    /// Baby-step giant-step only (else the relation lattice).
+    Bsgs,
+    /// The relation lattice of the index-calculus run.
+    Lattice,
+}
+
+impl OrderMethod {
+    pub fn parse(text: &str) -> Result<Self, String> {
+        match text {
+            "auto" => Ok(Self::Auto),
+            "count" => Ok(Self::Count),
+            "bsgs" => Ok(Self::Bsgs),
+            "lattice" => Ok(Self::Lattice),
+            other => Err(format!(
+                "usage: --order-from takes auto, count, bsgs or lattice (got {other:?})"
+            )),
+        }
+    }
 }
 
 impl CurveSpec {
@@ -304,6 +336,7 @@ impl CurveSpec {
             full_subgroup: false,
             c34: None,
             quartic: None,
+            order_method: OrderMethod::Auto,
             seed: 1,
         }
     }
@@ -354,7 +387,8 @@ pub enum AnyPrepared {
     Hec(Prepared<HyperellipticCurve>),
     Super(Prepared<SuperellipticCurve>),
     Quartic(Prepared<C34Curve>),
-    PlaneQuartic(Prepared<QuarticCurve>),
+    /// Boxed: the forms tables make it much larger than the others.
+    PlaneQuartic(Box<Prepared<QuarticCurve>>),
 }
 
 /// JSON for group elements.
@@ -447,7 +481,9 @@ fn resolve_shape(spec: &CurveSpec) -> Result<(u32, u32, u32), String> {
                 return Err("usage: plane-quartic curves have genus 3".into());
             }
             if spec.f.is_some() {
-                return Err("usage: plane-quartic curves take --quartic c0,...,c14, not --f".into());
+                return Err(
+                    "usage: plane-quartic curves take --quartic c0,...,c14, not --f".into(),
+                );
             }
             Ok((4, 4, 3))
         }
@@ -573,7 +609,7 @@ pub fn prepare(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             AnyPrepared::Quartic(p)
         }
         AnyPrepared::PlaneQuartic(mut p) => {
-            replant_full(&mut p, &mut rng)?;
+            replant_full(&mut *p, &mut rng)?;
             AnyPrepared::PlaneQuartic(p)
         }
     })
@@ -654,7 +690,9 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
             return Err("usage: --c34 is for --model c34".into());
         }
         if source == Source::Custom && spec.quartic.is_none() {
-            return Err("usage: --source custom for plane-quartic needs --quartic c0,...,c14".into());
+            return Err(
+                "usage: --source custom for plane-quartic needs --quartic c0,...,c14".into(),
+            );
         }
         if source != Source::Custom && spec.quartic.is_some() {
             return Err("usage: --quartic implies --source custom".into());
@@ -791,7 +829,7 @@ fn prepare_inner(spec: &CurveSpec) -> Result<AnyPrepared, String> {
                         };
                         let description = curve.describe();
                         finish_custom(curve, spec, source, 3, 4, p, description, &mut rng)
-                            .map(AnyPrepared::PlaneQuartic)
+                            .map(|p| AnyPrepared::PlaneQuartic(Box::new(p)))
                     }
                     Model::C34 => {
                         let curve = match &spec.c34 {
@@ -1400,7 +1438,7 @@ fn prepare_subfield(
             let description = format!("{} [{note}]", curve.describe());
             let planted = plant_known(&curve, 3, &known, rng)?;
             let frob = frobenius_eigenvalue(&curve, &planted, &z.l_poly, n);
-            return Ok(AnyPrepared::PlaneQuartic(Prepared {
+            return Ok(AnyPrepared::PlaneQuartic(Box::new(Prepared {
                 p: big.p(),
                 genus: 3,
                 m: 4,
@@ -1414,7 +1452,7 @@ fn prepare_subfield(
                 seed: spec.seed,
                 n_bits: spec.n_bits,
                 frobenius: frob,
-            }));
+            })));
         }
         if let Some(c0) = &c34_base {
             let curve = C34Curve::new(big, embed(&c0.a[0]), embed(&c0.a[1]), embed(&c0.a[2]))
@@ -1580,11 +1618,32 @@ fn finish_custom<C: IndexCalculusCurveExt>(
     if let Some(h) = &spec.order {
         prep.order = Some(h.clone());
         prep.order_source = Some("given (a multiple of the class order, checked by h·R = 0)");
-    } else if let Some(z) = prep.curve.count_l_polynomial(genus, m, COUNTING_CAP) {
+    } else if let Some(z) = matches!(spec.order_method, OrderMethod::Auto | OrderMethod::Count)
+        .then(|| prep.curve.count_l_polynomial(genus, m, COUNTING_CAP))
+        .flatten()
+    {
         let z = z.map_err(|e| e.to_string())?;
         prep.order = Some(z.jacobian_order);
         prep.order_source =
             Some("L-polynomial by point counting over F_{q^d}, d <= g (exact #Jac)");
+    } else if let Some(found) = matches!(spec.order_method, OrderMethod::Auto | OrderMethod::Bsgs)
+        .then(|| bsgs_order(&prep.curve, genus, rng))
+        .flatten()
+    {
+        match found {
+            Ok((h, note)) => {
+                prep.order = Some(h);
+                prep.order_source = Some(
+                    "baby-step giant-step in the Hasse-Weil interval narrowed by point counts \
+                     over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' \
+                     order lcm in the interval)",
+                );
+                prep.description = format!("{} [{note}]", prep.description);
+            }
+            Err(note) => {
+                prep.description = format!("{} [{note}]", prep.description);
+            }
+        }
     }
     if let (Some(d1), Some(d2)) = (&spec.d1, &spec.d2) {
         let h = prep.order.clone().ok_or(
@@ -1641,6 +1700,75 @@ fn finish_custom<C: IndexCalculusCurveExt>(
     Ok(prep)
 }
 
+/// Group-operation budget of [`bsgs_order`]: below it the order is exact,
+/// above it the run falls back to the relation lattice.
+pub const BSGS_OPS_CAP: u64 = 1 << 21;
+
+/// `#Jac` by baby-step giant-step when full point counting is above
+/// [`COUNTING_CAP`]: count over `F_{q^d}` for the largest `j < g` whose
+/// counts fit under the cap, then search the interval those counts leave
+/// ([`super::order_bsgs`]). `None` when the predicted search is above
+/// [`BSGS_OPS_CAP`] (or `q ≥ 2^64`); `Err` with a note when the search
+/// ends without a unique order.
+fn bsgs_order<C: IndexCalculusCurveExt>(
+    curve: &C,
+    genus: u32,
+    rng: &mut StdRng,
+) -> Option<Result<(BigUint, String), String>> {
+    use super::order_bsgs::{bsgs_ops, order_by_bsgs, order_interval, predicted_width};
+    let q = BigUint::from(curve.field().q_u64()?);
+    let mut j = 0usize;
+    let mut work = 0u128;
+    while j + 1 < genus as usize {
+        let w = curve.count_level_work(j + 1);
+        if work.saturating_add(w) > COUNTING_CAP {
+            break;
+        }
+        work += w;
+        j += 1;
+    }
+    let predicted = bsgs_ops(&predicted_width(&q, genus, j as u32));
+    if predicted > BigUint::from(BSGS_OPS_CAP) {
+        return None;
+    }
+    let counts: Vec<BigUint> = (1..=j)
+        .map(|d| curve.count_points(d).map(BigUint::from))
+        .collect::<Option<_>>()?;
+    let Some((lo, hi)) = order_interval(&q, genus, &counts) else {
+        return Some(Err("point counts inconsistent with the genus".into()));
+    };
+    let primes = |m: &BigUint| -> Option<Vec<BigUint>> {
+        factor_order(m).map(|f| f.into_iter().map(|(p, _)| p).collect())
+    };
+    let ops0 = curve.group_ops();
+    let t = Instant::now();
+    match order_by_bsgs(
+        curve,
+        &lo,
+        &hi,
+        || random_class(curve, genus, rng),
+        primes,
+        16,
+        2 * BSGS_OPS_CAP,
+    ) {
+        Ok(o) => Some(Ok((
+            o.order,
+            format!(
+                "order by BSGS: counts over F_{{q^d}}, d <= {j}; interval width {}; {} class(es); \
+                 {} group operations ({} counted by the engine); {:.2}s",
+                &hi - &lo,
+                o.elements,
+                o.group_ops,
+                curve.group_ops() - ops0,
+                t.elapsed().as_secs_f64()
+            ),
+        ))),
+        Err(e) => Some(Err(format!(
+            "BSGS order not unique ({e:?}); the order comes from the relation lattice"
+        ))),
+    }
+}
+
 fn random_class<C: IndexCalculusCurveExt>(curve: &C, genus: u32, rng: &mut StdRng) -> C::Elem {
     curve.random_class(genus, rng)
 }
@@ -1679,6 +1807,26 @@ pub trait IndexCalculusCurveExt: LineModel {
             genus,
             cap,
         ))
+    }
+    /// `#C(F_{q^d})` (`None` when `q ≥ 2^64`).
+    fn count_points(&self, d: usize) -> Option<u64> {
+        self.field().q_u64()?;
+        Some(super::zeta::points_over(
+            self.field(),
+            self.y_exponent(),
+            self.rhs(),
+            self.h_poly(),
+            d,
+        ))
+    }
+    /// Work of [`Self::count_points`] at `d`, in the units of
+    /// [`Self::count_work`].
+    fn count_level_work(&self, d: usize) -> u128 {
+        let q = self.field().q_u64().unwrap_or(u64::MAX) as u128;
+        let lg = 128 - q.leading_zeros() as u128;
+        let d = d as u128;
+        q.saturating_pow(d as u32)
+            .saturating_mul(d * d * (self.rhs_degree() as u128 + d * lg))
     }
     /// The class `[P − deg P·∞]` of the place with key `(π, r)`.
     fn place_element(&self, key: &PlaceKey) -> Self::Elem;
@@ -1728,6 +1876,19 @@ impl IndexCalculusCurveExt for C34Curve {
 
     fn equation_json(&self) -> Value {
         json!({"a1": self.a[0].c, "a2": self.a[1].c, "a3": self.a[2].c})
+    }
+
+    fn count_points(&self, d: usize) -> Option<u64> {
+        self.field.q_u64()?;
+        let mut rng = StdRng::seed_from_u64(0x34 + d as u64);
+        Some(self.points_over(d, &mut rng))
+    }
+
+    fn count_level_work(&self, d: usize) -> u128 {
+        let q = self.field.q_u64().unwrap_or(u64::MAX) as u128;
+        let lg = 128 - q.leading_zeros() as u128;
+        q.saturating_pow(d as u32)
+            .saturating_mul(d as u128 * d as u128 * lg * 96)
     }
 
     fn frobenius(&self, e: &Ideal) -> Ideal {
@@ -1790,6 +1951,19 @@ impl IndexCalculusCurveExt for QuarticCurve {
     fn count_work(&self, _genus: u32) -> Option<u128> {
         self.field.q_u64()?;
         Some(self.counting_work())
+    }
+
+    fn count_points(&self, d: usize) -> Option<u64> {
+        self.field.q_u64()?;
+        let mut rng = StdRng::seed_from_u64(0x44 + d as u64);
+        Some(self.points_over(d, &mut rng))
+    }
+
+    fn count_level_work(&self, d: usize) -> u128 {
+        let q = self.field.q_u64().unwrap_or(u64::MAX) as u128;
+        let lg = 128 - q.leading_zeros() as u128;
+        q.saturating_pow(d as u32)
+            .saturating_mul(d as u128 * lg * 128)
     }
 
     fn equation_json(&self) -> Value {
@@ -3194,8 +3368,15 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone>(
         } else {
             Value::Null
         };
+        let solver = match solve_stats.as_ref().map(|s| s.method) {
+            Some(SolveMethod::Wiedemann) => {
+                "structured Gaussian elimination mod N, Wiedemann on the sparse core"
+            }
+            Some(SolveMethod::Elimination) => "structured Gaussian elimination mod N (no core)",
+            _ => "structured Gaussian elimination mod N, dense core",
+        };
         report["linear_algebra"] = json!({
-            "solver": "structured Gaussian elimination mod N, dense core",
+            "solver": solver,
             "rounds": rounds, "seconds": la_seconds, "stats": solve_stats,
         });
         report["index_calculus"] = json!({
@@ -3545,7 +3726,7 @@ pub fn run_any(prep: AnyPrepared, params: &RunParams) -> Result<Value, String> {
         AnyPrepared::Hec(p) => run(p, params),
         AnyPrepared::Super(p) => run(p, params),
         AnyPrepared::Quartic(p) => run(p, params),
-        AnyPrepared::PlaneQuartic(p) => run(p, params),
+        AnyPrepared::PlaneQuartic(p) => run(*p, params),
     }
 }
 

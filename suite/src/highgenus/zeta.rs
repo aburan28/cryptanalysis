@@ -297,7 +297,7 @@ impl FieldOps<'_> {
 /// `#C(F_{q^d})` of `y^m = F(x)` or `y² + h(x) y = F(x)`:
 /// `1 + Σ_x #{y}` over `x ∈ F_{q^d} = F_q[x]/π_d`. Parallel over the
 /// leading coefficient of `x`.
-fn points_over(field: &Fp, m: u32, f: &Poly, h: Option<&Poly>, d: usize) -> u64 {
+pub fn points_over(field: &Fp, m: u32, f: &Poly, h: Option<&Poly>, d: usize) -> u64 {
     use rand::rngs::StdRng;
     use rand::SeedableRng;
     use rayon::prelude::*;
