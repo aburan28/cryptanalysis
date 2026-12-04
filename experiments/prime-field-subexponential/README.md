@@ -48,12 +48,44 @@ into a conditional exponent criterion. If a depth-`a` merge carries at most
 `a log(A)=o(log N)`. Constant ambiguity is admissible; ambiguity comparable
 to the bucket count is not. [pcc:unverified]
 
+## Differential-state partition protocol
+
+Theta and Kummer addition formulae suggest carrying information about `x-y`
+when merging `x` and `y`. The prospective control compares the support of
+`q(x+y)` conditioned on `(q(x),q(y))` with its support conditioned on
+`(q(x),q(y),q(x-y))`. It exhausts the same order-179 subgroup and bucket
+families as the partition control. Hidden-scalar labels are positive controls;
+the balanced-random labeling measures the support reduction caused only by
+splitting pairs among more keys. Each row reports key occupancy so the sparse
+16-bucket case cannot be mistaken for structure.
+
+The prediction is that the Mumford-coordinate reduction will track the random
+control whenever keys remain adequately occupied. It is falsified by a stable
+natural-coordinate advantage over the random control at multiple bucket
+counts. Independently, a useful merge algorithm must know the difference
+bucket before enumerating a pair: computing `q(x-y)` after selecting `x` and
+`y` is already quadratic. This is an exhaustive algebraic diagnostic on one
+toy subgroup, not an asymptotic bound or a performance experiment.
+
+The result is a weak structural signal, not a viable merge filter. With eight
+buckets, the random differential control retains weighted output support
+7.992 of 8. The three `u`-coordinate families retain 7.479--7.601, a 5--6%
+reduction, while both `v` families retain at least 7.965. Four buckets remain
+fully ambiguous. Sixteen-bucket reductions are confounded by median key
+occupancy of only 3--8 output pairs. Every natural family still reaches the
+full output support at eight buckets, so none approaches the constant
+ambiguity required by the exponent ledger. Moreover, the difference bucket is
+known only after selecting a pair, leaving the quadratic lookup obstruction
+unchanged. Repeating the `u`-coordinate signal on larger prime-order fixtures
+remains an open diagnostic. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
 | [Evaluation-code script](subexp_code_check.py) and [output](subexp_code_check.json) | Evaluation-code rank versus direct Jacobian addition on 3,906 subsets of a fixed point list over $\mathbb F_{29}$ |
 | [Wagner partition script](wagner_partition_control.py) and [output](wagner_partition_control.json) | Exact partition census and exhaustive merge ambiguity on a prime-order 179 subgroup over $\mathbb F_{31}$ |
 | [Wagner ambiguity ledger](wagner_ambiguity_ledger.py) | Conditional exponent accounting for ambiguity retained through a merge tree |
+| [Differential-state script](wagner_differential_control.py) and [output](wagner_differential_control.json) | Exhaustive support of `q(x+y)` with and without carrying `q(x-y)` on the order-179 fixture |
 
 ## Reproduce the exact checks
 
@@ -72,6 +104,9 @@ python3 -m py_compile "$fixture_dir/wagner_partition_control.py"
 python3 "$fixture_dir/wagner_ambiguity_ledger.py" |
   diff -u "$fixture_dir/wagner_ambiguity_ledger.json" -
 python3 -m py_compile "$fixture_dir/wagner_ambiguity_ledger.py"
+python3 "$fixture_dir/wagner_differential_control.py" |
+  diff -u "$fixture_dir/wagner_differential_control.json" -
+python3 -m py_compile "$fixture_dir/wagner_differential_control.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
