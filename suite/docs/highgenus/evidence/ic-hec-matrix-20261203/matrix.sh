@@ -10,7 +10,7 @@
 # no isolation, single runs. [pcc:unverified]
 # SUPER_DEFAULT_GENERA (default 2..12) sets the default-shape superelliptic
 # sweep: out-U/ ran 2..32, once the n = 2 shapes ran on the hyperelliptic
-# engine. FINAL=1 (out-final/, on ca-ic-V) splits the long sweeps by genus
+# engine. FINAL=1 (out-final/, on ca-ic-Z) splits the long sweeps by genus
 # so that a container restart loses at most one of them, and resumes: a
 # sweep with a line in summary.tsv is not run again (a killed one has none
 # and runs again whole).

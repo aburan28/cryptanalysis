@@ -21,7 +21,7 @@
 - [x] `ic hec` field operations in Pohlig-Hellman reports (workspace goal item 28): `field_ops` per method summed over the sub-runs, with `c_J`, as in a direct run (claude, started 2026-12-03, completed 2026-12-03, branch aburan28/optimistic-albattani-orl7wi, PR #2252: per-digit `field_ops_here`, the order phase's share, sub-run mulmods; evidence `suite/docs/highgenus/evidence/ic-hec-ph-reuse-20261203/`, the counts add up on all 19 reports; on three known-order curves IC stays above rho across the §5a band) [pcc:unverified]
 - [x] `ic hec` cost of the relation-lattice order phase (workspace goal item 29): count its multiplications mod the CRT primes (minor determinants, rank checks) so lattice runs can be priced on the §5a band, report where its time goes, and look at the factor-base cap that makes genus 20 over F_7 spend 95 s on 172 relations (claude, started 2026-12-03, branch aburan28/optimistic-albattani-orl7wi, PR #2252)
 - [x] `ic hec sweep` with every option that applies to a whole sweep (workspace goal item 30): `--subgroup`, `--order-from`, `--min-p` and `--m`, and rows that record the Pohlig–Hellman digits, the order phase and the native work, so a sweep can run full-order and lattice-order cells and price them on the §5a band (claude, started 2026-12-03, branch aburan28/optimistic-albattani-orl7wi, PR #2252)
-- [ ] `ic hec` functional matrix on the final binary (workspace goal item 31): every model across the genera it takes in 2–32 (hyperelliptic, trigonal, superelliptic m = 3 and 4, the four genus-3 quartic engines with rho, three-point), each cell verified or skipped with its reason, and fix what fails or is unreasonably slow (the m = 4 genus-9 cell spent 189 s in discarded curve draws) (claude, started 2026-12-03, branch aburan28/optimistic-albattani-orl7wi, PR #2252)
+- [ ] [blocked] `ic hec` functional matrix on the final binary (workspace goal item 31): every model across the genera it takes in 2–32 (hyperelliptic, trigonal, superelliptic m = 3 and 4, the four genus-3 quartic engines with rho, three-point), each cell verified or skipped with its reason, and fix what fails or is unreasonably slow (claude, started 2026-12-03, branch aburan28/optimistic-albattani-orl7wi). The matrix itself is done on binary `ca-ic-Z`: 132 cells verified, 39 skipped with reason (32 shape-impossible, 7 refused with a predicted cost over a 10-min budget), 0 failed; the one gap is the superelliptic default genus-28 cell, which the plan under-predicts and which times out (m = 3 genus 28 is a clean refusal). Evidence and docs in `suite/docs/highgenus/evidence/ic-hec-matrix-20261203/` (matrix.md, README) and `suite/docs/highgenus/IC_HEC_CLI.md`. **Blocked:** finishing the matrix surfaced a pre-existing source regression on `main` (the `ic hec` CLI was dropped by a bad merge; the committed source cannot rebuild `ca-ic-Z` and the test suite is red) — see "Blocked / questions for the owner". #2252 merged; PR #2269 (draft) tracks the matrix and this regression. [pcc:unverified]
 - [x] `ic hec` in ecbench, feasibility (workspace goal item 18) (claude, started 2026-12-03, same branch, PR #2252): `suite/docs/highgenus/ECBENCH_INTEGRATION.md`; feasible by vendoring the highgenus engine into crypto (counters replay identically across 1, 2 and 4 threads), but blocked for leaderboard rows on S3 credentials (CI `InvalidAccessKeyId`; this container's keys rejected by STS) and an owner decision on where the engine lives; a field-multiplication counter is the precondition for pricing linear algebra against rho. [pcc:unverified]
 - [x] Commit a one-shot checker for step-reduced SHA-256 two-block collisions from the standard IV (`research/sha256-38step-verification-20261130/check_coll.py`), so the ePrint 2026/2913 38-step blocks can be validated as soon as they are supplied; reuses the FIPS 180-4 implementation of PR #2209, with a known-collision positive control and a wrong-step-count negative control (Claude Code, started 2026-12-03, branch claude/iacr-eprint-2026-2913-o10cn1, PR #2248). Done 2026-12-03: `--selftest` passes (SHA-256 vectors; known 36-step collision accepted; same pair at 38 steps and with a flipped bit rejected). The 2913 blocks themselves are still not available (eprint PDF 403; Hacker News, IACR news, 808bits and shattered.io print none). [pcc:unverified]
 - [x] Adherence and coverage audit of agent runs: frozen topic taxonomy (cartographer), frozen spec of evidence-bearing sub-requirements (spec agent), per-event node tags (classifier), evidence-quoted grades done/partial/not attempted/substituted (judge, calibrated against hand labels), per-run adherence report and over-time coverage heatmap; tool `tools/adherence_audit.py` owned by crypto-autoresearcher, byte-identical in cryptanalysis and autoresearcher, skill `adherence-audit` in the trunk (claude, started 2026-12-03, branch aburan28/epic-thompson-onxkib)
@@ -285,6 +285,31 @@ and construction gates. [pcc:unverified]
 - [x] Licence files and SECURITY.md (disclosure, acceptable use, dual-use) per business action plan F3/F4/F5 (Claude Code, completed 2026-11-22; started 2026-11-22, branch claude/licence-security-policy-20261122, PR #1916)
 
 ## Blocked / questions for the owner
+
+- **`ic hec` CLI regressed on `main` (found 2026-12-04, item 31).** A bad
+  conflict resolution in merge `a8633ee79` ("Merge origin/main into
+  pr-2252"), shipped to `main` via PR #2252 (`ce7545679`), dropped the
+  `ic hec` CLI source — `suite/src/cli/tools/ic/hec.rs` lost `--order-from`
+  and ~380 lines, `suite/src/highgenus/pipeline.rs` lost the item-1..10
+  order-phase/line-family/deficit-walk work and ~2100 lines — while keeping
+  the `suite/tests/ic_hec.rs` tests that exercise them. So `origin/main`'s
+  `ic hec` test suite is red (`--order-from` used 27× in the tests, rejected
+  by the binary at parse time; the three item-10 deficit-walk assertions
+  have no field to read). The committed source can no longer build `ca-ic-Z`,
+  the binary the item-31 matrix ran on. **Decision needed:** which
+  linear-algebra solver core is canonical — `main`'s `iterative_finish`/dense
+  path (with fold and the fast byte-walk) or the `ic hec` Wiedemann
+  `CoreChoice` path (item 16)? They are incompatible independent rewrites of
+  `suite/src/highgenus/sparse.rs` with different `solve_core` signatures;
+  reconciling them is an architecture decision with DLP-correctness stakes,
+  so this session did not attempt it autonomously. Recommendation: keep
+  `main`'s solver and re-port only the dropped `ic hec` CLI features
+  (`--order-from`, the refusal gate and BSGS product cap, supplied targets +
+  `verify`, counted places + trial budget, the coupon-collector line family
+  and the deficit walk) onto it, leaving `sparse.rs` untouched; then rebuild
+  and confirm the matrix cells. Full forensics:
+  `suite/docs/highgenus/evidence/ic-hec-matrix-20261203/REGRESSION.md`.
+  [pcc:unverified]
 
 - NIST `(3,3,3)` destination bridge PR #2155: P-256 even-Weil and Tian lift-system code is committed, but the exact NIST invocation cannot start because checkpoint upload has no AWS profile, `CHECKPOINT_UPLOAD_TOKEN`, or token file. P-224 also needs its exact descended coordinate matrix and all 28 labeled bitangents restored before the same bridge can bind its theta marking. Signed source-image roots and the NIST global forward/transpose correspondence remain open. [pcc:unverified]
 
