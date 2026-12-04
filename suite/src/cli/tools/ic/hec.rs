@@ -149,6 +149,10 @@ struct IcArgs {
     /// Plain rho on subfield curves: do not walk on Frobenius classes.
     #[arg(long)]
     no_frobenius: bool,
+    /// Do not fold the curve automorphism into the index-calculus columns
+    /// (the hyperelliptic involution, or y -> zeta*y on the plane quartics).
+    #[arg(long)]
+    no_fold: bool,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -350,6 +354,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         max_seconds: ic.max_seconds,
         force: ic.force,
         frobenius: !ic.no_frobenius,
+        fold: !ic.no_fold,
     })
 }
 
