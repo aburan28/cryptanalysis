@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/torsion-character-limit-20261204",
+  "branch_key": "codex__torsion-character-limit-20261204",
+  "head": "e29ea4e4515f7111bce09381e98b78c35a44b42b",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T074301Z",
+  "stamp": "20261204T074301Z-e29ea4e4515f",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__torsion-character-limit-20261204:snapshots/20261204T074301Z-e29ea4e4515f/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__torsion-character-limit-20261204/20261204T074301Z-e29ea4e4515f",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__torsion-character-limit-20261204:snapshots/20261204T074301Z-e29ea4e4515f/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__torsion-character-limit-20261204"
+  }
+}
