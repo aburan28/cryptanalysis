@@ -10,3 +10,5 @@ export BENCHREC=benchmarks/records/20261204T0003Z-pkm-rr-presentation-phase1-job
   pkm-m3 lead: running
   pkm-m3 lead -> ok in 1716.468 s, peak 3.8775 GiB
   pkm-m4 baseline: running
+  pkm-m4 baseline -> ok in 2238.887 s, peak 4.9515 GiB
+  pkm-m4 lead: running
