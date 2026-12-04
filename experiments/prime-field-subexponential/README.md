@@ -120,6 +120,16 @@ at sixteen buckets it has `A=16,D/B>=15.625`. Thus the computable coarse
 labels are essentially the complete incidence relation, while the useful
 two-valued law remains confined to near-element resolution. [pcc:unverified]
 
+## Torsion-character protocol
+
+The [torsion-character note](torsion_character_limit.md) tests whether small
+auxiliary torsion or a pairing can supply the missing coarse character. A
+prime-order source has no nontrivial homomorphism to a target whose order is
+not divisible by that prime. A nontrivial pairing therefore lands in the full
+order-`r` roots of unity and inherits embedding degree `ord_r(p)`. The frozen
+ledger computes this degree for the existing fixtures and locates the
+target-field `L(1/3)` boundary; it records no timings. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
