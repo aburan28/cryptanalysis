@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transfer_graph"
+version = "0.1.0"
+description = "Elliptic Curve Transfer Graph: transfers of E/F_p into genus 2-4 Jacobians over F_p, with a cost model and the beats_rho check."
+requires-python = ">=3.9"
+dependencies = ["cypari2>=2.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+ca-transfer = "transfer_graph.cli:main"
+
+[tool.setuptools]
+packages = ["transfer_graph"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
