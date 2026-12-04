@@ -2,6 +2,28 @@
 
 The [research note](prime_field_subexponential.md) gives written arguments for an embedding-degree-one family of absolutely simple genus-two Jacobians and an order-free complexity bound for growing imaginary hyperelliptic genus. It also proves a coverage threshold for sums over a small random factor base and reduces fixed-genus index calculus to finding those sums. The general inversion algorithm remains open. The genus-two pairing reduction is classical, and the family argument assumes that the curve and subgroup are supplied. [pcc:unverified]
 
+## Wagner merge-partition protocol
+
+A generalized-birthday tree would give subexponential work if the large
+prime-order Jacobian component exposed a computable ladder of balanced coarse
+partitions whose cells compose under addition. The exact algebraic question is
+whether the cell of `x + y` is determined by the cells of `x` and `y`. Such a
+partition is a group congruence; on a prime-order cyclic component it must be
+either the one-cell partition or equality. The remaining experimental question
+is whether natural Mumford-coordinate partitions have sufficiently small
+*ambiguity* to support a branching analogue.
+
+The prospective control uses the existing genus-two curve over `F_31` and its
+prime-order 179 subgroup. For 2, 4, 8, and 16 buckets it exhausts every ordered
+pair and records the number of possible output buckets. Hidden scalar residue
+and interval labels are oracle positive controls; a seeded balanced random
+labeling is the negative control. The prediction is that hidden scalar labels
+have constant ambiguity while each computable Mumford coefficient has full or
+near-full ambiguity. This prediction is falsified if a natural coordinate
+family retains subpolynomial output ambiguity as the bucket count grows. The
+run is capped at this fixed 179-element subgroup, records no timings, and makes
+no asymptotic claim. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
