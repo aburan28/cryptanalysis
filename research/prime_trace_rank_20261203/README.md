@@ -78,6 +78,21 @@ The `3+4` meet-in-the-middle collector does reach rank `B-1` on the toy trace
 base, and the recovered toy log is exact. Its time is `Theta(B^4)` and its
 memory is `Theta(B^3)`.
 
+## Resume extension (2026-12-04)
+
+Two more kernel-checked declarations:
+
+- `relation_term_exponent`: an `m`-term relation at `B=p^(1/(m-1))` with a
+  `B^c` oracle has relation-term exponent `1 + (c-(m-1))/(m-1) = c/(m-1)`.
+- `m6_six_term_cost_gate`: `c/5 <= 2/5` iff `c <= 2`. A six-term IC reaches
+  `p^(2/5)` only if the decomposition oracle is at most quadratic.
+
+Measured sparse-PKM scaling (`semaev-dreg-opt-20261203`): `(6,2)` at `B=4`
+costs `1.911e10` field ops; `(6,3)` at `B=8` costs `5.0758e11` (a `26.56x`
+increase for doubling `B`, so `c ~= 4.73` and the total exponent is about
+`0.95`). `(6,4)` times out at 180 s. The only exact `O(B^2)` solver law in
+that campaign is `m=2`, which is below the arity gate.
+
 ## What is not proved
 
 - Existence of the 1,393 M61 cross-orbit rank dimensions.
