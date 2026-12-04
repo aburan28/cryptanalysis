@@ -79,6 +79,28 @@ known only after selecting a pair, leaving the quadratic lookup obstruction
 unchanged. Repeating the `u`-coordinate signal on larger prime-order fixtures
 remains an open diagnostic. [pcc:unverified]
 
+## Cross-field differential replication protocol
+
+The prospective replication fixes eight buckets and exhausts three
+prime-order groups on the same genus-two curve: order 233 over `F_11`, the
+order-179 discovery subgroup over `F_31`, and order 2719 over `F_53`. It tests
+the hidden-scalar interval, a separately seeded balanced-random labeling, and
+the five Mumford coefficient families. The prediction is that the 5--6%
+`u`-coordinate advantage on the discovery group will collapse toward the
+random control on both independent fields. The prediction is falsified if an
+`u` family beats the random weighted-support ratio by at least 0.05 on both
+independent fixtures while median differential-key occupancy exceeds 20.
+Every ordered pair is included, but the result remains a finite diagnostic;
+the difference bucket still becomes available only after pair selection.
+
+The replication supports the null prediction. On the order-233 group, the
+best natural ratio is 0.960 versus 1.000 for the random control, below the
+predeclared 0.05 advantage. On the order-2719 group every natural and random
+family has ratio exactly 1.000 and full support 8, with median differential-key
+occupancy above 14,000. Thus the order-179 `u` reduction is a finite-size
+effect under this test, and differential-coordinate bucketing does not supply
+the required low-ambiguity ladder. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -86,6 +108,7 @@ remains an open diagnostic. [pcc:unverified]
 | [Wagner partition script](wagner_partition_control.py) and [output](wagner_partition_control.json) | Exact partition census and exhaustive merge ambiguity on a prime-order 179 subgroup over $\mathbb F_{31}$ |
 | [Wagner ambiguity ledger](wagner_ambiguity_ledger.py) | Conditional exponent accounting for ambiguity retained through a merge tree |
 | [Differential-state script](wagner_differential_control.py) and [output](wagner_differential_control.json) | Exhaustive support of `q(x+y)` with and without carrying `q(x-y)` on the order-179 fixture |
+| [Cross-field differential script](wagner_differential_crossfield.py) and [output](wagner_differential_crossfield.json) | Exact eight-bucket replication on prime-order groups 233, 179, and 2719 |
 
 ## Reproduce the exact checks
 
@@ -107,6 +130,9 @@ python3 -m py_compile "$fixture_dir/wagner_ambiguity_ledger.py"
 python3 "$fixture_dir/wagner_differential_control.py" |
   diff -u "$fixture_dir/wagner_differential_control.json" -
 python3 -m py_compile "$fixture_dir/wagner_differential_control.py"
+python3 "$fixture_dir/wagner_differential_crossfield.py" |
+  diff -u "$fixture_dir/wagner_differential_crossfield.json" -
+python3 -m py_compile "$fixture_dir/wagner_differential_crossfield.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
