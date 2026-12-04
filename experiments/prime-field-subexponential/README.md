@@ -195,6 +195,20 @@ retains exponent one. Hence neither many small adaptive bases nor a shared
 atom table turns the moving-frame construction into `p^o(1)` setup.
 [pcc:unverified]
 
+The [flat-descent note](flat_descent_limit.md) tests avoiding all precomputed
+logs by recursively decomposing the target-dependent atoms. Each rewrite
+replaces degree-one points by degree-one points, so no norm or degree falls.
+The frozen mixing ledger records that subexponential depth explores only
+`p^o(1)` atoms; generic cycles still appear at `p^(1/2)` and full coverage at
+`p`. A structured recursion with a new monotone invariant remains outside
+this model. [pcc:unverified]
+
+At 4096 base-field bits and depth 64, the ledger reaches only exponents 0.016
+through 0.045 for genera 2--7, leaving random-target miss exponents 0.984
+through 0.955. The birthday and coverage thresholds remain 1/2 and 1. Thus
+recursive moving frames do not become an individual-logarithm descent merely
+by being iterated. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -209,6 +223,7 @@ atom table turns the moving-frame construction into `p^o(1)` setup.
 | [Isogeny structural ledger](isogeny_structural_ledger.py) and [output](isogeny_structural_ledger.json) | Lower-genus quotient, cover, symmetry, Frobenius, and coordinate-smoothing decision matrix |
 | [Moving-frame script](moving_frame_smoothing_control.py) and [output](moving_frame_smoothing_control.json) | Adaptive fixed-display smoothing versus covariant transport of a logged factor base |
 | [Moving-base coverage ledger](moving_base_coverage_ledger.py) and [output](moving_base_coverage_ledger.json) | Base-size, base-family, union, and coverage exponents for genera 2--7 |
+| [Flat-descent ledger](flat_descent_ledger.py) and [output](flat_descent_ledger.json) | Recursive breadth, random-target, birthday, and full-coverage thresholds for genera 2--7 |
 
 ## Reproduce the exact checks
 
@@ -251,6 +266,9 @@ python3 -m py_compile "$fixture_dir/moving_frame_smoothing_control.py"
 python3 "$fixture_dir/moving_base_coverage_ledger.py" |
   diff -u "$fixture_dir/moving_base_coverage_ledger.json" -
 python3 -m py_compile "$fixture_dir/moving_base_coverage_ledger.py"
+python3 "$fixture_dir/flat_descent_ledger.py" |
+  diff -u "$fixture_dir/flat_descent_ledger.json" -
+python3 -m py_compile "$fixture_dir/flat_descent_ledger.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
