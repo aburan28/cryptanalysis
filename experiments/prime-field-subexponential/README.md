@@ -166,6 +166,14 @@ fixes the available torsion symmetries, while Frobenius fixes the embedding
 degree. Only coordinate-dependent relation smoothness remains open; it would
 need a direct recognizer rather than blind graph expansion. [pcc:unverified]
 
+The [moving-frame note](moving_frame_smoothing_limit.md) tests an adaptive
+coordinate recognizer. `PGL_2` can normalize every split degree-two or
+degree-three target into a fixed displayed base. If a logged base is
+co-transformed, however, membership is exactly invariant. If the displayed
+base is held fixed, its pullback is a new target-dependent base with unknown
+logs. The frozen finite census distinguishes these two cases without timing
+claims. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
