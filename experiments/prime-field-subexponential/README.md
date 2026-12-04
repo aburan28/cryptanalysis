@@ -174,6 +174,13 @@ base is held fixed, its pullback is a new target-dependent base with unknown
 logs. The frozen finite census distinguishes these two cases without timing
 claims. [pcc:unverified]
 
+The census confirms the dichotomy exactly. Adaptive frames hit the fixed
+displayed base for all 465 pairs and all 4,495 triples, but create 465 and
+4,495 distinct target-dependent pullback bases. Co-transforming the logged
+four-point base preserves only the original 6 pair hits and 4 triple hits.
+Thus moving frames can certify coordinate smoothness but do not create
+reusable factor-base logarithms. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -186,6 +193,7 @@ claims. [pcc:unverified]
 | [Torsion-character ledger](torsion_character_ledger.py) and [output](torsion_character_ledger.json) | Exact fixture embedding degrees and a symbolic target-field complexity boundary |
 | [Isogeny smoothing ledger](isogeny_smoothing_ledger.py) and [output](isogeny_smoothing_ledger.json) | Model-count, graph-depth, composite-degree, and relation-exponent tradeoff |
 | [Isogeny structural ledger](isogeny_structural_ledger.py) and [output](isogeny_structural_ledger.json) | Lower-genus quotient, cover, symmetry, Frobenius, and coordinate-smoothing decision matrix |
+| [Moving-frame script](moving_frame_smoothing_control.py) and [output](moving_frame_smoothing_control.json) | Adaptive fixed-display smoothing versus covariant transport of a logged factor base |
 
 ## Reproduce the exact checks
 
@@ -222,6 +230,9 @@ python3 -m py_compile "$fixture_dir/isogeny_smoothing_ledger.py"
 python3 "$fixture_dir/isogeny_structural_ledger.py" |
   diff -u "$fixture_dir/isogeny_structural_ledger.json" -
 python3 -m py_compile "$fixture_dir/isogeny_structural_ledger.py"
+python3 "$fixture_dir/moving_frame_smoothing_control.py" |
+  diff -u "$fixture_dir/moving_frame_smoothing_control.json" -
+python3 -m py_compile "$fixture_dir/moving_frame_smoothing_control.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
