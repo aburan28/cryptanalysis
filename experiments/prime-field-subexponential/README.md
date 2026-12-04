@@ -209,6 +209,18 @@ through 0.955. The birthday and coverage thresholds remain 1/2 and 1. Thus
 recursive moving frames do not become an individual-logarithm descent merely
 by being iterated. [pcc:unverified]
 
+The [small-coordinate descent note](small_coordinate_descent_limit.md) tests
+least-residue coordinate height as the missing invariant. On the genus-two
+controls, distinct-abscissa triples produced zero degree-one targets in all
+four fields, even when the triple load reached 10.98 per Jacobian class and
+the sums covered 4,098 of 4,166 classes. This is an exact geometric
+degeneracy: `L(T+2*infinity)=L(2*infinity)`, so every three-to-one rewrite is
+the target padded by a hyperelliptic inverse pair. Fixed arity also requires
+factor-base exponent at least `g/k`; subexponential bases force growing
+arity. The remaining small-coordinate lane is a complete growing-arity
+circuit inverter with `p^-o(1)` success and `exp(O(k^2))` work, not the
+already-closed two-variable Coppersmith/Semaev proposal. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -224,6 +236,7 @@ by being iterated. [pcc:unverified]
 | [Moving-frame script](moving_frame_smoothing_control.py) and [output](moving_frame_smoothing_control.json) | Adaptive fixed-display smoothing versus covariant transport of a logged factor base |
 | [Moving-base coverage ledger](moving_base_coverage_ledger.py) and [output](moving_base_coverage_ledger.json) | Base-size, base-family, union, and coverage exponents for genera 2--7 |
 | [Flat-descent ledger](flat_descent_ledger.py) and [output](flat_descent_ledger.json) | Recursive breadth, random-target, birthday, and full-coverage thresholds for genera 2--7 |
+| [Small-coordinate descent control](small_coordinate_descent_control.py) and [output](small_coordinate_descent_control.json) | Exact genus-two triple contraction census plus fixed- and growing-arity capacity ledgers for genera 2--7 |
 
 ## Reproduce the exact checks
 
@@ -269,6 +282,9 @@ python3 -m py_compile "$fixture_dir/moving_base_coverage_ledger.py"
 python3 "$fixture_dir/flat_descent_ledger.py" |
   diff -u "$fixture_dir/flat_descent_ledger.json" -
 python3 -m py_compile "$fixture_dir/flat_descent_ledger.py"
+python3 "$fixture_dir/small_coordinate_descent_control.py" |
+  diff -u "$fixture_dir/small_coordinate_descent_control.json" -
+python3 -m py_compile "$fixture_dir/small_coordinate_descent_control.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
