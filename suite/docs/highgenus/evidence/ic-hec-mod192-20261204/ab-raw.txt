@@ -1,0 +1,4 @@
+C155 subgroup, 155 bits; Mod192 vs ModWide
+fb   400 [elimination] mulmods        51734  Mod192   0.005s  ModWide   0.007s  speedup 1.42x
+fb  3000 [wiedemann dim 779] mulmods     77754810  Mod192   1.104s  ModWide   2.621s  speedup 2.37x
+fb  8000 [wiedemann dim 1965] mulmods    565831968  Mod192   5.541s  ModWide  13.839s  speedup 2.50x
