@@ -2210,10 +2210,11 @@ fn a_sweep_takes_the_run_options_and_prices_its_rows() {
 }
 
 #[test]
-fn an_automatic_bound_whose_lattice_fails_falls_back() {
-    // Genus 5 over F_13, seed 5: at the planned bound 1 (14 places) the
-    // relation lattice never reaches full rank. The run falls back to
-    // bound 2 and charges the failed attempt to the index calculus.
+fn a_rank_deficient_relation_lattice_is_closed_with_walk_relations() {
+    // Genus 5 over F_13, seed 5 (item 31): the lines and sums of vertical
+    // relations at bound 1 (14 places) span a lattice one short of full
+    // rank. The order phase now closes the deficit with walk relations
+    // instead of failing; a plan counting the places prefers bound 2.
     let args = [
         "run",
         "--genus",
@@ -2230,12 +2231,28 @@ fn an_automatic_bound_whose_lattice_fails_falls_back() {
     let (code, v) = hec(&args);
     assert_eq!(code, Some(0), "{v:#}");
     solved(&v);
+    // Counted places (14 of degree 1, in conjugate pairs) make bound 1
+    // walk-heavy, so the automatic bound is 2, chosen outright.
     assert_eq!(v["plan"]["bound"], 2, "{v:#}");
-    // The retry's bound is not reported as given.
-    assert_eq!(v["plan"]["bound_source"], "fallback", "{v:#}");
-    assert_eq!(v["plan"]["automatic_bound"], 1, "{v:#}");
-    // `inspect` shows the plan the run started from: bound 1, scored with
-    // the order phase.
+    assert_eq!(v["plan"]["bound_source"], "auto", "{v:#}");
+    // At bound 1 the lattice is one place short until the walk fills it.
+    let mut given = args.to_vec();
+    given.extend(["--bound", "1"]);
+    let (code, b1) = hec(&given);
+    assert_eq!(code, Some(0), "{b1:#}");
+    solved(&b1);
+    let o = &b1["group"]["order_phase"];
+    let deficits = o["rank_deficits"].as_array().unwrap();
+    assert!(deficits.len() >= 2, "{b1:#}");
+    assert!(
+        deficits[..deficits.len() - 1]
+            .iter()
+            .any(|d| d.as_u64().is_some_and(|d| d > 0)),
+        "{b1:#}"
+    );
+    assert!(deficits.last().unwrap().is_null(), "{b1:#}");
+    assert!(o["deficit_walk_relations"].as_u64().unwrap() > 0, "{b1:#}");
+    // `inspect` scores bound 1 with the order phase.
     let mut ins = args.to_vec();
     ins[0] = "inspect";
     let (code, i) = hec(&ins);
@@ -2248,36 +2265,18 @@ fn an_automatic_bound_whose_lattice_fails_falls_back() {
     assert_eq!(code, Some(0), "{k:#}");
     assert!(k["order"].is_string(), "{k:#}");
     assert!(k["plan_lattice"].is_null(), "{k:#}");
-    let f = &v["index_calculus"]["lattice_fallbacks"][0];
-    assert_eq!(f["bound"], 1, "{v:#}");
-    assert!(f["group_ops"].as_u64().unwrap() > 0, "{v:#}");
-    assert!(f["field_ops"]["mul"].as_u64().unwrap() > 0, "{v:#}");
-    // The method's group operations include the attempt and this run's
-    // order phase.
-    assert!(
-        v["index_calculus"]["group_ops"].as_u64().unwrap()
-            >= f["group_ops"].as_u64().unwrap()
-                + v["group"]["order_phase"]["group_ops"].as_u64().unwrap(),
-        "{v:#}"
-    );
-    assert!(
-        v["notes"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .any(|n| n.as_str().unwrap().contains("did not reach full rank")),
-        "{v:#}"
-    );
-    // A given bound does not fall back.
-    let mut given = args.to_vec();
-    given.extend(["--bound", "1"]);
-    let (code, e) = hec(&given);
+    // The fallback remains for a budget too small to close the deficit:
+    // the run retries at larger bounds and names them when the base grows
+    // past the lattice cap.
+    let mut tight = args.to_vec();
+    tight.extend(["--max-trials", "200"]);
+    let (code, e) = hec(&tight);
     assert_ne!(code, Some(0), "{e:#}");
     assert!(
         e["message"]
             .as_str()
             .unwrap()
-            .starts_with("the relation lattice did not give a certified multiple"),
+            .contains("the relation lattice failed at automatic bound"),
         "{e:#}"
     );
 }

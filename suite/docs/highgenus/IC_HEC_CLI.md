@@ -578,9 +578,11 @@ cap (`--fb-cap`, or `--lattice-fb-cap` when the order must come from the
 lattice). When the order must come from the relation lattice, the score is
 its order phase instead (item 29; `plan.candidates[].lattice`):
 
-- relations on every place (`places + --extra` rows, by lines when their
-  family is large enough, else the walk), at `2g²(B·log₂q + 2)` products
-  per smoothness test plus `40g²` per walk step;
+- relations for the rows besides the vertical ones
+  (`places·(1 − 1/m) + --extra`): lines first, as the run takes them
+  whatever the DLP's relations (the draws of the line family below), then
+  the walk for what the lines leave, at `2g²(B·log₂q + 2)` products per
+  smoothness test plus `40g²` per walk step;
 - the annihilation checks, `1.5·(g·log₂q + 8)` additions of `40g²` products
   for every place (every other one when `m = 2`, see below);
 - the minors, `(primes + 1.5)·places³` multiplications modulo the CRT
@@ -598,11 +600,17 @@ plans the same way on such a curve (item 30): its `plan_walk` and
 `plan_lines` then score the order phase under the lattice cap, and
 `plan_lattice` shows the counted places. Before, it showed the plan of a
 known order, which could choose another bound. With `--relations auto`, lines are used at that bound only when
-their residual is below `g`, their family is large enough — about
-`p^(ℓ+1)` functions times the probability that the whole zero divisor of
-degree `max(mℓ, n)` splits, at least twice the relations needed — and they
-need fewer trials than the walk (a Picard curve over `F_37` has about 57 lines
-through four rational points, so it takes the walk; over `F_313` lines). The
+their residual is below `g`, the relations they must supply are at most
+80% of their family — about `c = p^(ℓ+1)` functions times the probability
+that the whole zero divisor of degree `max(mℓ, n)` splits — and they need
+fewer trials than the walk (a Picard curve over `F_37` has about 57 lines
+through four rational points, so it takes the walk; over `F_313` lines).
+Smooth lines repeat as the family is used up: at `lp` smooth lines per
+trial, `k` distinct ones take `(c/lp)·ln(c/(c − k))` trials (a coupon
+collector over equally likely lines), `k/lp` while `k ≪ c`; a run leaves
+the lines after 200 000 trials without a new one, and the walk fills the
+rest (item 31; `line_family_trials`). Before, lines needed a family of
+twice the relations, counted at `k/lp` trials: the trigonal genus-30 cell over `F_5` (`B = 5`, 833 places, lines, order from the relation lattice) was refused at a predicted 13.6 h because its 1154 expected smooth lines were under twice its 589 relations, so the plan priced the order phase on the walk; it now takes lines and is solved (about 890 s in a standalone run; the matrix's figure is in the evidence directory). The
 predicted smoothness counts divisors, not polynomials: a monic irreducible of degree `k`
 carries `g_k = gcd(m, p^k − 1)` places with probability `1/g_k`, so
 
@@ -753,6 +761,20 @@ were used (below).
 
 The linear algebra works in `Z/N` and stays in
 `linear_algebra.stats.mulmods`; inversions are not converted to products.
+**Rank deficits** (item 31). A lattice call needs as many independent
+relations as core places. Line relations can span a sublattice of lower
+rank: on trigonal and superelliptic `m = 3` curves over `F_5` they stay one
+to eight short whatever their number (superelliptic `m = 3` genus 21: rank
+728 of 736 core places over 825 relations, 786 of 787 over 1241). Before,
+each failed call added a quarter of the base (`|FB|/4 + 8` relations), lines
+first and the walk once they stalled: on that curve the lines stalled at
+about 1010 relations and the walk filled 816, in 448 s of a 569 s run. Now
+a call reports its deficit `d`; once the lines have stalled, or more lines
+did not halve `d`, the next rounds take `d + 8` walk relations each (random
+classes are generic) and no more lines; and stalled lines leave the walk to
+fill a round only up to `|FB| + --extra` rows, the call telling what is
+missing. Superelliptic `m = 3` genus 21 over `F_5` (`B = 5`, 801 places) used to fill 816 walk relations after the lines stalled, 448 s of a 569 s run; the deficit there is 8 and then 1–2, so it now closes with about 30 walk relations, the order phase 162 s of a 183 s run (genus 25: 384 s, deficit 6 then 1–4).
+
 The counts are deterministic: identical with one and four rayon threads.
 Point counting and BSGS orders are outside the phases.
 
@@ -768,7 +790,11 @@ Point counting and BSGS orders are outside the phases.
   `rank_checks` (row selection modulo the first prime) and `determinants`
   (each minor modulo each prime until the CRT is stable), with the number
   of `residues`;
-- `minor_bits`.
+- `minor_bits`;
+- `lattice_calls`, `rank_deficits` (for each call, the core places minus
+  the rank of the core relations modulo the first prime, where the call had
+  at least as many relations as core places; `null` otherwise and on
+  success) and `deficit_walk_relations` (item 31, below).
 
 `index_calculus.order_phase_mulmods` repeats the total in a direct run, and
 in a Pohlig–Hellman run whose sub-runs used the order phase. These are not

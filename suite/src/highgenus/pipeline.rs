@@ -2803,6 +2803,12 @@ struct LatticeCost {
     /// `−P` of a checked place `P` instead.
     checks: usize,
     negations: usize,
+    /// Each call's rank deficit: core places minus the rank of the core
+    /// relations modulo the first CRT prime, where there were at least as
+    /// many relations as core places (`None` otherwise, and on success).
+    rank_deficits: Vec<Option<usize>>,
+    /// Walk relations collected for rank deficits the lines left.
+    deficit_walk_relations: usize,
 }
 
 /// A minor's determinant by CRT, and what it took.
@@ -2867,7 +2873,7 @@ fn crt_det(sub: &[Vec<i64>], primes: &[u64]) -> Option<CrtDet> {
 /// two further primes leave it unchanged. The result is certified, not
 /// trusted: `h·P = 0` is checked for every core place. Returns
 /// `(h, core places, work)`; `None` when the core relations do not have full
-/// rank yet or the check fails. The row orders are drawn one after the
+/// rank yet (the deficit is in `cost.rank_deficits`) or the check fails. The row orders are drawn one after the
 /// other from `seed`; the minors they give are reconstructed in parallel,
 /// one per rayon worker, which changes neither `h` nor the counts. With
 /// `negation_pairs` (hyperelliptic curves, where the places above a split
@@ -2887,6 +2893,7 @@ fn lattice_multiple<C: IndexCalculusCurveExt>(
     use rayon::prelude::*;
     let verbose = std::env::var_os("HG_VERBOSE").is_some();
     cost.calls += 1;
+    cost.rank_deficits.push(None);
     let mut strong = vec![false; fb.len()];
     for r in relations {
         if r.coeffs.len() > 2 {
@@ -2951,12 +2958,21 @@ fn lattice_multiple<C: IndexCalculusCurveExt>(
                 order.swap(i, j);
             }
             let pick = independent_rows(&dense, ncols, primes[0], &order, &mut cost.rank_mulmods);
-            let Some(pick) = pick else {
-                cost.minor_seconds += t_minors.elapsed().as_secs_f64();
-                if verbose {
-                    eprintln!("[lattice] core relations are not of full rank yet");
+            let pick = match pick {
+                Ok(pick) => pick,
+                Err(rank) => {
+                    cost.minor_seconds += t_minors.elapsed().as_secs_f64();
+                    if let Some(last) = cost.rank_deficits.last_mut() {
+                        *last = Some(ncols - rank);
+                    }
+                    if verbose {
+                        eprintln!(
+                            "[lattice] core relations are not of full rank yet: rank {rank} \
+                             of {ncols}"
+                        );
+                    }
+                    return None;
                 }
-                return None;
             };
             subs.push(pick.iter().map(|&i| dense[i].clone()).collect());
         }
@@ -3030,7 +3046,7 @@ fn independent_rows(
     q: u64,
     order: &[usize],
     mulmods: &mut u64,
-) -> Option<Vec<usize>> {
+) -> Result<Vec<usize>, usize> {
     let mulmod = |a: u64, b: u64| ((a as u128 * b as u128) % q as u128) as u64;
     let inv = |a: u64| {
         let (mut r, mut b, mut e) = (1u64, a, q - 2);
@@ -3073,11 +3089,11 @@ fn independent_rows(
             basis.push((pc, v, nonzero));
             chosen.push(ri);
             if chosen.len() == ncols {
-                return Some(chosen);
+                return Ok(chosen);
             }
         }
     }
-    None
+    Err(chosen.len())
 }
 
 // ── Predictions ─────────────────────────────────────────────────────────
@@ -4474,9 +4490,37 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
         let mut h: Option<(BigUint, Vec<usize>, LatticeWork)> = None;
         let mut cost = LatticeCost::default();
         let mut lattice_seconds = 0f64;
-        for round in 0..6 {
-            let want = target + round * (fb.len() / 4 + 8);
-            if homogeneous.len() < want {
+        // A rank deficit the lines leave: the lines of a curve can span a
+        // sublattice of lower rank (trigonal and superelliptic `m = 3`
+        // curves over `F_5`, item 31). Once the lines have stalled, or more
+        // of them did not halve the deficit `d`, each round takes `d + 8`
+        // walk relations, random classes being generic, and no further
+        // lines; and stalled lines leave the walk to fill a round only up
+        // to `target` rows, the lattice call telling what is missing.
+        let mut deficit_walk: Option<usize> = None;
+        // Six rounds that grow toward a quota, and up to twelve calls with
+        // the rounds for a deficit, which add few relations each (walk
+        // relations bring places into the core as they close the deficit).
+        let mut quota = 0usize;
+        for round in 0..12 {
+            if deficit_walk.is_none() {
+                if quota == 6 {
+                    break;
+                }
+                quota += 1;
+            }
+            let want = target + (quota - 1) * (fb.len() / 4 + 8);
+            if let Some(d) = deficit_walk {
+                let (rels, stats) =
+                    collect_relations(&prep.curve, &fb, None, d + 8, &ic_params, &mut rng)
+                        .map_err(err)?;
+                walk_totals.add(&stats);
+                cost.deficit_walk_relations += rels.len();
+                homogeneous.extend(rels);
+                if stats.exhausted {
+                    break;
+                }
+            } else if homogeneous.len() < want {
                 let more = want - homogeneous.len();
                 // Lines whatever the DLP source: their rows are short, which
                 // keeps the determinants of the sampled minors small.
@@ -4497,10 +4541,18 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
                         break;
                     }
                 }
-                if params.relations == RelationSource::Walk
-                    || (line_totals.stalled && homogeneous.len() < want)
+                // After a call that failed without a deficit (fewer core
+                // relations than core places, or the check), the round's.
+                let no_deficit = cost.rank_deficits.last().is_some_and(Option::is_none);
+                let fill = if params.relations == RelationSource::Walk || no_deficit {
+                    want
+                } else {
+                    target
+                };
+                if (params.relations == RelationSource::Walk || line_totals.stalled)
+                    && homogeneous.len() < fill
                 {
-                    let more = want.saturating_sub(homogeneous.len());
+                    let more = fill - homogeneous.len();
                     let (rels, stats) =
                         collect_relations(&prep.curve, &fb, None, more, &ic_params, &mut rng)
                             .map_err(err)?;
@@ -4525,6 +4577,15 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 h = Some(found);
                 break;
             }
+            let n = cost.rank_deficits.len();
+            let last = cost.rank_deficits[n - 1];
+            let before = n.checked_sub(2).and_then(|i| cost.rank_deficits[i]);
+            let lines = params.relations != RelationSource::Walk;
+            deficit_walk = match (last, before) {
+                (Some(d), _) if deficit_walk.is_some() || (lines && line_totals.stalled) => Some(d),
+                (Some(d), Some(b)) if lines && 2 * d >= b => Some(d),
+                _ => None,
+            };
         }
         // Relations of the order phase: what the loop did besides the
         // lattice (the vertical relations before it are in relations.seconds).
@@ -4616,6 +4677,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
             "annihilation_checks": cost.checks,
             "annihilation_by_negation": cost.negations,
             "lattice_calls": cost.calls,
+            "rank_deficits": cost.rank_deficits,
+            "deficit_walk_relations": cost.deficit_walk_relations,
             "group_ops": prep.curve.group_ops() - ops_rel0,
             "seconds_by_part": {
                 "relations": relation_seconds,
@@ -5969,6 +6032,23 @@ mod tests {
         );
         assert_eq!(plan[2].places_estimate, 135.0);
         assert_eq!(plan[3].places_estimate, places_estimate(7.0, 4));
+    }
+
+    /// The row selection of the relation lattice reports the rank it
+    /// reached when the rows do not have full rank: the deficit the order
+    /// phase fills with walk relations (item 31).
+    #[test]
+    fn independent_rows_report_the_rank_reached() {
+        let q = (1u64 << 61) - 1;
+        let order = [0, 1, 2, 3];
+        let mut mulmods = 0;
+        let dense = vec![vec![1, 1, 0], vec![2, 2, 0], vec![0, 0, 1], vec![3, 3, 5]];
+        assert_eq!(independent_rows(&dense, 3, q, &order, &mut mulmods), Err(2));
+        let dense = vec![vec![1, 1, 0], vec![2, 2, 0], vec![0, 0, 1], vec![3, 4, 5]];
+        assert_eq!(
+            independent_rows(&dense, 3, q, &order, &mut mulmods),
+            Ok(vec![0, 2, 3])
+        );
     }
 
     /// The draws of the line family: `k/lp` trials while `k ≪ c`,
