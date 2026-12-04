@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/kummer-incidence-control-20261204",
+  "branch_key": "codex__kummer-incidence-control-20261204",
+  "head": "9f4526b30784003a6df50e0712e7ada6015acda5",
+  "upstream": "",
+  "unpushed_commits": 7,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T073942Z",
+  "stamp": "20261204T073942Z-9f4526b30784",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__kummer-incidence-control-20261204:snapshots/20261204T073942Z-9f4526b30784/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__kummer-incidence-control-20261204/20261204T073942Z-9f4526b30784",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__kummer-incidence-control-20261204:snapshots/20261204T073942Z-9f4526b30784/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__kummer-incidence-control-20261204"
+  }
+}
