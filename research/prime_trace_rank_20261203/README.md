@@ -90,7 +90,7 @@ Two more kernel-checked declarations:
 Measured sparse-PKM scaling (`semaev-dreg-opt-20261203`): `(6,2)` at `B=4`
 costs `1.911e10` field ops; `(6,3)` at `B=8` costs `5.0758e11` (a `26.56x`
 increase for doubling `B`, so `c ~= 4.73` and the total exponent is about
-`0.95`). `(6,4)` times out at 180 s. The only exact `O(B^2)` solver law in
+`0.95`). `(6,4)` times out at 180 s across all ten tested encodings/weights. The only exact `O(B^2)` solver law in
 that campaign is `m=2`, which is below the arity gate.
 
 ## What is not proved
