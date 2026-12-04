@@ -177,6 +177,7 @@ need a direct recognizer rather than blind graph expansion. [pcc:unverified]
 | [Kummer incidence script](kummer_incidence_control.py) and [output](kummer_incidence_control.json) | Forward ambiguity, reverse degree, balance, and granularity for exact and coarse Kummer labels |
 | [Torsion-character ledger](torsion_character_ledger.py) and [output](torsion_character_ledger.json) | Exact fixture embedding degrees and a symbolic target-field complexity boundary |
 | [Isogeny smoothing ledger](isogeny_smoothing_ledger.py) and [output](isogeny_smoothing_ledger.json) | Model-count, graph-depth, composite-degree, and relation-exponent tradeoff |
+| [Isogeny structural ledger](isogeny_structural_ledger.py) and [output](isogeny_structural_ledger.json) | Lower-genus quotient, cover, symmetry, Frobenius, and coordinate-smoothing decision matrix |
 
 ## Reproduce the exact checks
 
@@ -210,6 +211,9 @@ python3 -m py_compile "$fixture_dir/torsion_character_ledger.py"
 python3 "$fixture_dir/isogeny_smoothing_ledger.py" |
   diff -u "$fixture_dir/isogeny_smoothing_ledger.json" -
 python3 -m py_compile "$fixture_dir/isogeny_smoothing_ledger.py"
+python3 "$fixture_dir/isogeny_structural_ledger.py" |
+  diff -u "$fixture_dir/isogeny_structural_ledger.json" -
+python3 -m py_compile "$fixture_dir/isogeny_structural_ledger.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
