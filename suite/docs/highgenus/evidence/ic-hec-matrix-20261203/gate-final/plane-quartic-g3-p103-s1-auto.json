@@ -1,0 +1,150 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "2956353792",
+  "line_relations": {
+    "degree": 1,
+    "note": "lines leave fewer points to split than a reduced divisor has: use --relations lines (the auto choice)",
+    "residual_degree": 2,
+    "walk_degree": 3
+  },
+  "operation": "hec-inspect",
+  "order": "1009445",
+  "order_bits": 20,
+  "order_source": "baby-step giant-step in the Hasse-Weil interval narrowed by point counts over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' order lcm in the interval)",
+  "pcc": "unverified",
+  "plan_lattice": null,
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": null,
+      "line_capacity": 444.5590401464833,
+      "line_smooth_probability": 0.5024390243902438,
+      "places_estimate": 103.0,
+      "predicted_trials": 224.54996799317195,
+      "score": 265.99137424317195,
+      "use_lines": true,
+      "walk_smooth_probability": 0.17155245546234324
+    },
+    {
+      "admissible": true,
+      "bound": 2,
+      "lattice": null,
+      "line_capacity": 4390.449357611894,
+      "line_smooth_probability": 1.0,
+      "places_estimate": 5356.0,
+      "predicted_trials": 6061.214336208115,
+      "score": 118118.77683620811,
+      "use_lines": false,
+      "walk_smooth_probability": 0.6666980865303045
+    },
+    {
+      "admissible": false,
+      "bound": 3,
+      "lattice": null,
+      "line_capacity": 7943.906867547958,
+      "line_smooth_probability": 1.0,
+      "places_estimate": 369564.0,
+      "predicted_trials": 277197.0,
+      "score": 533783252.0625,
+      "use_lines": false,
+      "walk_smooth_probability": 1.0
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": null,
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 103.0,
+      "predicted_trials": 590.1984890109892,
+      "score": 631.6398952609892,
+      "use_lines": false,
+      "walk_smooth_probability": 0.17155245546234324
+    },
+    {
+      "admissible": true,
+      "bound": 2,
+      "lattice": null,
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 5356.0,
+      "predicted_trials": 6061.214336208115,
+      "score": 118118.77683620811,
+      "use_lines": false,
+      "walk_smooth_probability": 0.6666980865303045
+    },
+    {
+      "admissible": false,
+      "bound": 3,
+      "lattice": null,
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 369564.0,
+      "predicted_trials": 277197.0,
+      "score": 533783252.0625,
+      "use_lines": false,
+      "walk_smooth_probability": 1.0
+    }
+  ],
+  "reduced_factor_base": {
+    "fb_limit": 22.0,
+    "large_primes": 2,
+    "note": "Gaudry–Thomé–Thériault–Diem double large primes: a base of about p^(1-1/g) degree-1 places, the other degree-1 places as large primes (run with --bound 1 --fb-limit N --large-primes 2)"
+  },
+  "rho": {
+    "expected_group_ops": 563.1398579574127,
+    "log2_expected_group_ops": 9.13734945546218,
+    "predicted": "0.0 s",
+    "predicted_seconds": 0.04997250305152397,
+    "seconds_per_group_op": 0.0000887390625
+  },
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": {
+      "arg": "1:20",
+      "projective": [
+        1,
+        20,
+        1
+      ]
+    },
+    "curve": "73*X^4 + 97*X^3Y + 32*X^3Z + 66*X^2Y^2 + 88*X^2YZ + 98*X^2Z^2 + 3*XY^3 + 83*XY^2Z + 76*XYZ^2 + 63*XZ^3 + 78*Y^4 + 93*Y^3Z + 93*Y^2Z^2 + 59*YZ^3 + 12*Z^4 = 0 over F_103; base point P0 = (1, 20) [order by BSGS: counts over F_{q^d}, d <= 2; interval width 45320; 1 class(es); 552 group operations (470 counted by the engine); 0.06s]",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 1,
+    "field": "F_103",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": null,
+    "p": 103,
+    "plane_quartic": true,
+    "q": "103",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "ff2935f9fefc72283fa04ae99498d7ad8e4c0511aac29efe45f98d0228d81d12",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": {
+    "n": "201889",
+    "n_bits": 18
+  }
+}

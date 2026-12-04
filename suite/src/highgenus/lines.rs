@@ -93,6 +93,18 @@ pub trait LineModel: IndexCalculusCurve {
             l.rem(pi, self.field())
         }
     }
+    /// A pseudo-place of the factor base carrying the class of the polar
+    /// divisor, for models whose divisor at infinity is not a multiple of
+    /// one rational point (the general plane quartic: `κ = [4P₀ − K]`).
+    /// It is never prescribed and never grouped into a vertical relation.
+    fn polar_place(&self) -> Option<PlaceKey> {
+        None
+    }
+    /// Its coefficient in the relation of a function whose norm has degree
+    /// `norm_degree` (`0` without a polar place).
+    fn polar_coefficient(&self, _norm_degree: usize) -> i64 {
+        0
+    }
 }
 
 impl LineModel for HyperellipticCurve {
@@ -219,7 +231,12 @@ pub fn vertical_relations<C: LineModel>(curve: &C, fb: &FactorBase<C::Elem>) -> 
         by_pi.entry(&place.key.pi).or_default().push(i);
     }
     let mut out = Vec::new();
-    let mut keys: Vec<&Poly> = by_pi.keys().copied().collect();
+    let polar = curve.polar_place();
+    let mut keys: Vec<&Poly> = by_pi
+        .keys()
+        .copied()
+        .filter(|pi| polar.as_ref().is_none_or(|k| &k.pi != *pi))
+        .collect();
     keys.sort_by(|a, b| (a.degree(), &a.c).cmp(&(b.degree(), &b.c)));
     for pi in keys {
         let idx = &by_pi[pi];
@@ -231,6 +248,14 @@ pub fn vertical_relations<C: LineModel>(curve: &C, fb: &FactorBase<C::Elem>) -> 
             vec![(idx[0], m as i64)]
         } else if idx.len() == m {
             let mut v: Vec<(usize, i64)> = idx.iter().map(|&i| (i, 1)).collect();
+            if let Some(key) = &polar {
+                let c = curve.polar_coefficient(m * pi.degree().unwrap_or(0));
+                match fb.index.get(key) {
+                    Some(&j) if c != 0 => v.push((j, c)),
+                    Some(_) => {}
+                    None => continue,
+                }
+            }
             v.sort_unstable();
             v
         } else {
@@ -242,11 +267,25 @@ pub fn vertical_relations<C: LineModel>(curve: &C, fb: &FactorBase<C::Elem>) -> 
             beta: BigUint::zero(),
         });
     }
+    // A place whose class is the identity (the base point of a model that
+    // measures classes against a rational point, as the general plane
+    // quartic does): the one-term relation. Without it every principal
+    // relation obeys the degree balance of the polar term and the lattice
+    // stays one short of full rank.
+    for (i, place) in fb.places.iter().enumerate() {
+        if curve.is_identity(&place.elem) {
+            out.push(Relation {
+                coeffs: vec![(i, 1)],
+                alpha: BigUint::zero(),
+                beta: BigUint::zero(),
+            });
+        }
+    }
     out
 }
 
 /// Trials without a new relation after which the search is declared stalled.
-const STALL_TRIALS: u64 = 200_000;
+pub const STALL_TRIALS: u64 = 200_000;
 /// Smooth lines in a row that were all duplicates: the family is used up.
 const STALL_DUPLICATES: u64 = 2_000;
 
@@ -289,8 +328,10 @@ pub fn collect_line_relations<C: LineModel>(
         ..Default::default()
     };
     let pres_max = params.prescribed_max_degree.max(1);
+    let polar = curve.polar_place();
     let candidates: Vec<usize> = (0..fb.len())
         .filter(|&i| fb.places[i].degree <= pres_max)
+        .filter(|&i| polar.as_ref() != Some(&fb.places[i].key))
         .collect();
     if candidates.is_empty() {
         return Err(HgError::Unsupported(
@@ -373,7 +414,7 @@ pub fn collect_line_relations<C: LineModel>(
             continue;
         }
         stats.smooth += 1;
-        let places: Vec<(PlaceKey, i64)> = norm
+        let mut places: Vec<(PlaceKey, i64)> = norm
             .factor(k, rng)
             .into_iter()
             .map(|(pi, e)| {
@@ -381,6 +422,12 @@ pub fn collect_line_relations<C: LineModel>(
                 (PlaceKey { pi, r }, e as i64)
             })
             .collect();
+        if let Some(key) = &polar {
+            let c = curve.polar_coefficient(norm.degree().unwrap_or(0));
+            if c != 0 {
+                places.push((key.clone(), c));
+            }
+        }
         let Some(resolved) = resolve_places(fb, lp.as_deref_mut(), places) else {
             stats.outside_factor_base += 1;
             continue;

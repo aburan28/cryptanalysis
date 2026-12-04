@@ -13,7 +13,7 @@ use std::time::Instant;
 use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
     inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, RelationSource, RunParams,
-    Source, GENUS_RANGE,
+    Source, GENUS_RANGE, PH_BSGS_BITS,
 };
 
 #[derive(Args, Clone, Debug)]
@@ -174,6 +174,9 @@ struct IcArgs {
     /// (the hyperelliptic involution, or y -> zeta*y on the plane quartics).
     #[arg(long)]
     no_fold: bool,
+    /// Baby-step giant-step threshold inside Pohlig-Hellman, in bits.
+    #[arg(long = "bsgs-below-bits", default_value_t = PH_BSGS_BITS, value_parser = clap::value_parser!(u32).range(3..=40))]
+    bsgs_below_bits: u32,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -390,6 +393,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
             })
             .transpose()?,
         fold: !ic.no_fold,
+        ph_bsgs_bits: ic.bsgs_below_bits,
     })
 }
 

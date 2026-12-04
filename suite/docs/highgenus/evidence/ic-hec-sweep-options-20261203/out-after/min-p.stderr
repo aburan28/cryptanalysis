@@ -1,0 +1,2 @@
+  hyperelliptic  g=3   p=211 N=21 bits  B=1 |FB|=282 walk  trials=568 verified=true (0.05s)
+  hyperelliptic  g=4   p=379 N=15 bits  B=1 |FB|=378 walk  trials=4700 verified=true (0.15s)

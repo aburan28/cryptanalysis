@@ -1,0 +1,35 @@
+  superelliptic  g=2   skipped: usage: no n gives genus 2 with m = 4
+  superelliptic  g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=568 verified=true (2.06s)
+  superelliptic  g=4   skipped: usage: no n gives genus 4 with m = 4
+  superelliptic  g=5   skipped: usage: no n gives genus 5 with m = 4
+  superelliptic  g=6   p=61 N=19 bits  B=1 |FB|=80 walk  trials=11757 verified=true (22.81s)
+  superelliptic  g=7   skipped: usage: no n gives genus 7 with m = 4
+  superelliptic  g=8   skipped: usage: no n gives genus 8 with m = 4
+  superelliptic  g=9   p=5 N=12 bits  B=3 |FB|=75 walk  trials=2798 verified=true (46.22s)
+                       order phase: 5.10s, 2809 group ops, 1617988 mulmods mod the CRT primes
+  superelliptic  g=10  skipped: usage: no n gives genus 10 with m = 4
+  superelliptic  g=11  skipped: usage: no n gives genus 11 with m = 4
+  superelliptic  g=12  p=5 N=16 bits  B=3 |FB|=41 walk  trials=12665 verified=true (21.92s)
+                       order phase: 8.46s, 3998 group ops, 364696 mulmods mod the CRT primes
+  superelliptic  g=13  skipped: usage: no n gives genus 13 with m = 4
+  superelliptic  g=14  skipped: usage: no n gives genus 14 with m = 4
+  superelliptic  g=15  p=3 N=11 bits  B=5 |FB|=77 walk  trials=14446 verified=true (136.39s)
+                       order phase: 13.36s, 4771 group ops, 2067629 mulmods mod the CRT primes
+  superelliptic  g=16  skipped: usage: no n gives genus 16 with m = 4
+  superelliptic  g=17  skipped: usage: no n gives genus 17 with m = 4
+  superelliptic  g=18  p=3 N=12 bits  B=5 |FB|=94 walk  trials=14909 verified=true (203.04s)
+                       order phase: 27.68s, 10244 group ops, 4349004 mulmods mod the CRT primes
+  superelliptic  g=19  skipped: usage: no n gives genus 19 with m = 4
+  superelliptic  g=20  skipped: usage: no n gives genus 20 with m = 4
+  superelliptic  g=21  p=3 N=16 bits  B=4 |FB|=51 walk  trials=21818 verified=true (44.70s)
+                       order phase: 21.77s, 6714 group ops, 639716 mulmods mod the CRT primes
+  superelliptic  g=22  skipped: usage: no n gives genus 22 with m = 4
+  superelliptic  g=23  skipped: usage: no n gives genus 23 with m = 4
+  superelliptic  g=24  p=3 N=19 bits  B=5 |FB|=88 walk  trials=35888 verified=true (199.45s)
+                       order phase: 143.98s, 33529 group ops, 4562227 mulmods mod the CRT primes
+  superelliptic  g=25  skipped: usage: no n gives genus 25 with m = 4
+  superelliptic  g=26  skipped: usage: no n gives genus 26 with m = 4
+  superelliptic  g=27  p=3 N=19 bits  B=6 |FB|=195 walk  trials=68569 verified=true (937.35s)
+                       order phase: 374.07s, 68870 group ops, 39533794 mulmods mod the CRT primes
+  superelliptic  g=28  skipped: usage: no n gives genus 28 with m = 4
+  superelliptic  g=29  skipped: usage: no n gives genus 29 with m = 4

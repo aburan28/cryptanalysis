@@ -1,0 +1,134 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "4116276820775911132375656",
+  "line_relations": {
+    "degree": 3,
+    "note": "lines leave fewer points to split than a reduced divisor has: use --relations lines (the auto choice)",
+    "residual_degree": 6,
+    "walk_degree": 8
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 69.407656263534,
+    "places_by_degree": [
+      0,
+      413
+    ]
+  },
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 528337477.5,
+        "products": 546295623.8744247,
+        "trials": 309935.0896789817,
+        "walk_trial_products": 3926.522500216544
+      },
+      "line_capacity": 7582.140514692459,
+      "line_smooth_probability": 0.0014099726508948278,
+      "places_estimate": 413.0,
+      "predicted_trials": 419447.04701581644,
+      "score": 485757.1826053845,
+      "use_lines": true,
+      "walk_smooth_probability": 0.000028381517476463323
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 2.867572136452848e+17,
+        "products": 26904898375.001957,
+        "trials": 800291.3985405558,
+        "walk_trial_products": 5037.045000433088
+      },
+      "line_capacity": 72118573.8068722,
+      "line_smooth_probability": 0.10479807749145742,
+      "places_estimate": 83845.0,
+      "predicted_trials": 533863.3215244525,
+      "score": 56929683742906.05,
+      "use_lines": true,
+      "walk_smooth_probability": 0.018949073168046778
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 528337477.5,
+        "products": 60580781693.88801,
+        "trials": 15397344.428901743,
+        "walk_trial_products": 3926.522500216544
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 413.0,
+      "predicted_trials": 10546769.868156955,
+      "score": 15775236.885498399,
+      "use_lines": false,
+      "walk_smooth_probability": 0.000028381517476463323
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 2.867572136452848e+17,
+        "products": 47216608641.02399,
+        "trials": 4426021.223107927,
+        "walk_trial_products": 5037.045000433088
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 83845.0,
+      "predicted_trials": 2951102.999642427,
+      "score": 56929687775371.56,
+      "use_lines": false,
+      "walk_smooth_probability": 0.018949073168046778
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^3 = (x^8 + 303*x^7 + 330*x^6 + 14*x^5 + 389*x^4 + 265*x^3 + 350*x^2 + 264*x + 129) (x + 291)^2 over F_409",
+    "deg_f": 10,
+    "equation": "y^3 = f1(x) f2(x)^2, any genus (non-hyperelliptic for g >= 5)",
+    "ext_degree": 1,
+    "field": "F_409",
+    "genus": 8,
+    "h": null,
+    "line_degree": 3,
+    "line_residual_degree": 6,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "trigonal",
+    "modulus": null,
+    "p": 409,
+    "plane_quartic": false,
+    "q": "409",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "ff2935f9fefc72283fa04ae99498d7ad8e4c0511aac29efe45f98d0228d81d12",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}
