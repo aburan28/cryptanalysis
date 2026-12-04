@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/isogeny-structural-invariants-20261204",
+  "branch_key": "codex__isogeny-structural-invariants-20261204",
+  "head": "aa851309c9c32a8f83a83913305fd5bf7fb4c204",
+  "upstream": "",
+  "unpushed_commits": 5,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T074852Z",
+  "stamp": "20261204T074852Z-aa851309c9c3",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__isogeny-structural-invariants-20261204:snapshots/20261204T074852Z-aa851309c9c3/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__isogeny-structural-invariants-20261204/20261204T074852Z-aa851309c9c3",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__isogeny-structural-invariants-20261204:snapshots/20261204T074852Z-aa851309c9c3/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__isogeny-structural-invariants-20261204"
+  }
+}
