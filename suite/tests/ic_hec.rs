@@ -672,3 +672,122 @@ fn c34_quartics_with_a_rational_hyperflex() {
     assert_eq!(code, Some(0), "{v:#}");
     assert_eq!(v["rho"]["verified"], true);
 }
+
+/// The fast walk over `F_{2^k}`: the engine is reported, a relation file
+/// resumes the same run without new trials, a file from another instance is
+/// refused, a `--challenge` target is solved from the reused relations, and
+/// `--no-fast` keeps the generic walk.
+#[test]
+fn binary_fast_walk_resumes_from_a_relation_file() {
+    let path = std::env::temp_dir().join(format!(
+        "ic-hec-rel-{}-{}.jsonl",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let file = path.to_str().unwrap();
+    let base = [
+        "run",
+        "--source",
+        "random",
+        "--genus",
+        "3",
+        "--field",
+        "2^5",
+        "--relations",
+        "walk",
+    ];
+    let mut first = base.to_vec();
+    first.extend(["--threads", "2", "--relations-file", file]);
+    let (code, v) = hec(&first);
+    assert_eq!(code, Some(0), "{v:#}");
+    solved(&v);
+    let engine = v["relations"]["walk_engine"].as_str().unwrap();
+    assert!(engine.starts_with("binfast"), "{engine}");
+    assert_eq!(v["relations"]["walk_threads"], 2);
+    assert_eq!(v["relations"]["resumed_from_file"], 0);
+    let anchored = v["relations"]["anchored"].as_u64().unwrap();
+    let lines = std::fs::read_to_string(&path).unwrap().lines().count() as u64;
+    assert!(lines > anchored, "header plus one line per relation");
+
+    let (code, again) = hec(&first);
+    assert_eq!(code, Some(0), "{again:#}");
+    solved(&again);
+    assert!(again["relations"]["resumed_from_file"].as_u64().unwrap() >= anchored);
+    assert_eq!(again["relations"]["walk"]["trials"], 0, "{again:#}");
+    assert_eq!(
+        again["index_calculus"]["recovered"],
+        v["index_calculus"]["recovered"]
+    );
+
+    let mut other = first.clone();
+    other.extend(["--seed", "2"]);
+    let (code, refused) = hec(&other);
+    assert_ne!(code, Some(0), "{refused:#}");
+    assert!(
+        refused["message"]
+            .as_str()
+            .unwrap()
+            .contains("belongs to another run"),
+        "{refused:#}"
+    );
+
+    // An unknown-logarithm target from a public label, solved with the
+    // relations above reused as rows in D1 alone.
+    let k = v["instance"]["planted_k"].as_str().unwrap().to_string();
+    let mut challenge = base.to_vec();
+    challenge.extend([
+        "--challenge",
+        "ic_hec test label",
+        "--reuse-relations",
+        file,
+        "--reuse-log",
+        k.as_str(),
+    ]);
+    let (code, c) = hec(&challenge);
+    assert_eq!(code, Some(0), "{c:#}");
+    assert_eq!(c["status"], "complete", "{c:#}");
+    assert_eq!(c["index_calculus"]["verified"], true, "{c:#}");
+    assert_eq!(c["index_calculus"]["matches_planted"], Value::Null);
+    assert_eq!(c["instance"]["planted_k"], Value::Null);
+    assert_eq!(c["instance"]["d1"], v["instance"]["d1"]);
+    assert_ne!(c["instance"]["d2"], v["instance"]["d2"]);
+    assert_eq!(c["instance"]["challenge"]["label"], "ic_hec test label");
+    assert_eq!(c["relations"]["replay_failures"], 0);
+    assert!(c["relations"]["reused_from_file"].as_u64().unwrap() >= anchored);
+    assert!(
+        c["relations"]["walk"]["trials"].as_u64().unwrap()
+            < v["relations"]["walk"]["trials"].as_u64().unwrap(),
+        "{c:#}"
+    );
+    // The same label gives the same target; a wrong logarithm is refused.
+    let (_, again) = hec(&challenge);
+    assert_eq!(again["instance"]["d2"], c["instance"]["d2"]);
+    let wrong = (k.parse::<u128>().unwrap() + 1).to_string();
+    let mut bad = challenge.clone();
+    let at = bad.iter().position(|a| *a == k.as_str()).unwrap();
+    bad[at] = wrong.as_str();
+    let (code, refused) = hec(&bad);
+    assert_ne!(code, Some(0), "{refused:#}");
+    assert!(
+        refused["message"]
+            .as_str()
+            .unwrap()
+            .contains("does not give the D2"),
+        "{refused:#}"
+    );
+    std::fs::remove_file(&path).ok();
+
+    let mut generic = base.to_vec();
+    generic.push("--no-fast");
+    let (code, g) = hec(&generic);
+    assert_eq!(code, Some(0), "{g:#}");
+    solved(&g);
+    assert_eq!(g["relations"]["walk_engine"], "generic (single thread)");
+    assert_eq!(
+        g["index_calculus"]["recovered"],
+        v["index_calculus"]["recovered"]
+    );
+}
