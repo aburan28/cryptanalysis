@@ -150,6 +150,14 @@ compares subexponential graph radius with the radius required to remove a
 fixed relation exponent; no timing or empirical distribution claim is made.
 [pcc:unverified]
 
+The ledger confirms the asymptotic conservation law. At 4096 base-field bits,
+depth 64 visits at most `p^0.061` models and leaves relation exponents 0.189,
+0.439, and 0.939 from starting exponents 1/4, 1/2, and 1. Cancelling those
+exponents requires depths 263, 525, and 1049 and model counts already equal to
+`p^0.25`, `p^0.50`, and `p^1.00`. Blind isogeny expansion therefore cannot
+create a generic subexponential inverter; only a separately proved,
+recognizable exceptional model could evade the bound. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -160,6 +168,7 @@ fixed relation exponent; no timing or empirical distribution claim is made.
 | [Cross-field differential script](wagner_differential_crossfield.py) and [output](wagner_differential_crossfield.json) | Exact eight-bucket replication on prime-order groups 233, 179, and 2719 |
 | [Kummer incidence script](kummer_incidence_control.py) and [output](kummer_incidence_control.json) | Forward ambiguity, reverse degree, balance, and granularity for exact and coarse Kummer labels |
 | [Torsion-character ledger](torsion_character_ledger.py) and [output](torsion_character_ledger.json) | Exact fixture embedding degrees and a symbolic target-field complexity boundary |
+| [Isogeny smoothing ledger](isogeny_smoothing_ledger.py) and [output](isogeny_smoothing_ledger.json) | Model-count, graph-depth, composite-degree, and relation-exponent tradeoff |
 
 ## Reproduce the exact checks
 
@@ -190,6 +199,9 @@ python3 -m py_compile "$fixture_dir/kummer_incidence_control.py"
 python3 "$fixture_dir/torsion_character_ledger.py" |
   diff -u "$fixture_dir/torsion_character_ledger.json" -
 python3 -m py_compile "$fixture_dir/torsion_character_ledger.py"
+python3 "$fixture_dir/isogeny_smoothing_ledger.py" |
+  diff -u "$fixture_dir/isogeny_smoothing_ledger.json" -
+python3 -m py_compile "$fixture_dir/isogeny_smoothing_ledger.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
