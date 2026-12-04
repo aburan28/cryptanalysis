@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/isogeny-smoothing-limit-20261204",
+  "branch_key": "codex__isogeny-smoothing-limit-20261204",
+  "head": "8b2106b9b9cf00c9372034cbb839de9a5557f8eb",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T074551Z",
+  "stamp": "20261204T074551Z-8b2106b9b9cf",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__isogeny-smoothing-limit-20261204:snapshots/20261204T074551Z-8b2106b9b9cf/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__isogeny-smoothing-limit-20261204/20261204T074551Z-8b2106b9b9cf",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__isogeny-smoothing-limit-20261204:snapshots/20261204T074551Z-8b2106b9b9cf/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__isogeny-smoothing-limit-20261204"
+  }
+}
