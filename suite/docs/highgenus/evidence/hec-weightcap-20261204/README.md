@@ -12,7 +12,9 @@ walk to produce sparse rows makes the structured-elimination dense core
 are *load-bearing* for the elimination's column reduction.
 
 `[pcc:unverified]` — within-engine measurement on a shared cloud container, no
-isolation/replay. `mulmods` (field multiplications) is the deterministic native
+isolation/replay. `mulmods` is the **linear-algebra** field-multiplication count
+(`linear_algebra.stats.mulmods`; relation collection is NOT in it, see the erratum
+at the end) and is the deterministic native
 unit; wall times are indicative. Every run is known-answer (`--source jacobi`)
 and verified by scalar multiplication on both arms.
 
@@ -46,7 +48,7 @@ Medians over 3 seeds. `cap=0` is the dense-walk baseline; rows are ordered
 deterministic field-multiplication count (the clean metric); wall times are
 indicative on a shared container.
 
-| nb | cap | mean row weight | dense core cols | relation s | LA s | total s | **mulmods** |
+| nb | cap | mean row weight | dense core cols | relation s | LA s | total s | **LA mulmods** |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 34 | 0  | 24.1 | **0**   | 0.333 | 1.661 | 2.011 | **3.06e7** |
 | 34 | 24 | 9.8  | 538     | 0.714 | 1.096 | 1.804 | 6.47e7 |
@@ -63,7 +65,7 @@ Reading, per size, relative to the `cap=0` dense walk:
 - **Dense core grows monotonically as rows get sparser** — nb34: 0 → 538 → 652;
   nb36: 611 → 803 → 923; nb38: 936 → 1286 → 1430. At nb34 the dense walk leaves
   *no core at all*; capping *creates* one.
-- **Field multiplications rise 1.8–3.2×** (deterministic): cap=0 is the minimum
+- **Linear-algebra field multiplications rise 1.8–3.2×** (deterministic; LA only): cap=0 is the minimum
   at every size.
 - **Relation collection slows 2.1–6.0×** (walk restarts lose amortisation).
 - Total wall rises 2.1–3.4× at nb=36,38. (At nb=34 the tiny wall is noisy, but
@@ -92,3 +94,22 @@ cargo build --release --bin ca-ic
 BIN=$PWD/suite/target/release/ca-ic NBS="34 36 38" CAPS="0 12 24" SEEDS="1 2 3" \
   bash suite/docs/highgenus/evidence/hec-weightcap-20261204/cap_ab.sh out/
 ```
+
+## Erratum (2026-12-04, found while pre-registering the point-decomposition A/B)
+
+The `mulmods` column and the sentences calling it "field multiplications" above
+were first written as if it were a total. It is read from
+`linear_algebra.stats.mulmods` (`cap_ab.sh`, line 28 and 34), so it counts
+**linear-algebra multiplications only**; relation-collection work is reported
+separately (`group_ops`) and is not in it. Consequences:
+
+- The verdict does not change. The dense core still grows as rows get sparser
+  (`dense core cols` is read from the same linear-algebra stats), and the
+  *measured* relation-collection seconds (2.1–6.0× slower) and total wall
+  (2.1–3.4× at nb=36,38) are separate columns that already include collection.
+- What the 1.8–3.2× figure means is "LA multiplications", not "all field
+  multiplications". Read the 2.78× quoted for nb=38 the same way.
+- The closed bench record `20261204T0555Z-hec-weightcap-ab` still calls its
+  `*_mulmods` metrics "field multiplications" in its note; this erratum is the
+  correction (a closed record is not rewritten). A total-multiplication figure
+  for this A/B would need the collection counter, which was not recorded.
