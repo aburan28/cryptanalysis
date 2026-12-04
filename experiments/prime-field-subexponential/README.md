@@ -221,6 +221,18 @@ arity. The remaining small-coordinate lane is a complete growing-arity
 circuit inverter with `p^-o(1)` success and `exp(O(k^2))` work, not the
 already-closed two-variable Coppersmith/Semaev proposal. [pcc:unverified]
 
+The [arity-four height note](arity_four_height_limit.md) then tests the first
+nondegenerate rewrite. The exact section family
+`(y+b)/(x-a)+c*x+d` produces abundant split quartics, all replayed in the
+source Jacobian. Recursive height closure is not stable across fields: the
+least full seed is `H=7=0.962*sqrt(p)` at `p=53` but `H=3=0.384*sqrt(p)` at
+`p=61`, so the frozen two-fixture falsifier fails. The small-seed successes
+are first-bridge cascades in a global relation hypergraph, not consistent
+strict contraction: only 32/50 and 49/67 large-fixture targets have any
+strictly lower-height rewrite. Random arity-four relations are an exact cheap
+primitive, but on-demand use remains flat recursion and global use touches
+`Theta(p)` point unknowns. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -237,6 +249,7 @@ already-closed two-variable Coppersmith/Semaev proposal. [pcc:unverified]
 | [Moving-base coverage ledger](moving_base_coverage_ledger.py) and [output](moving_base_coverage_ledger.json) | Base-size, base-family, union, and coverage exponents for genera 2--7 |
 | [Flat-descent ledger](flat_descent_ledger.py) and [output](flat_descent_ledger.json) | Recursive breadth, random-target, birthday, and full-coverage thresholds for genera 2--7 |
 | [Small-coordinate descent control](small_coordinate_descent_control.py) and [output](small_coordinate_descent_control.json) | Exact genus-two triple contraction census plus fixed- and growing-arity capacity ledgers for genera 2--7 |
+| [Arity-four height control](arity_four_height_control.py) and [output](arity_four_height_control.json) | Exhaustive normalized sections, direct Jacobian replay, strict contraction, and recursive height closure on four genus-two prime fields |
 
 ## Reproduce the exact checks
 
@@ -285,6 +298,9 @@ python3 -m py_compile "$fixture_dir/flat_descent_ledger.py"
 python3 "$fixture_dir/small_coordinate_descent_control.py" |
   diff -u "$fixture_dir/small_coordinate_descent_control.json" -
 python3 -m py_compile "$fixture_dir/small_coordinate_descent_control.py"
+python3 "$fixture_dir/arity_four_height_control.py" |
+  diff -u "$fixture_dir/arity_four_height_control.json" -
+python3 -m py_compile "$fixture_dir/arity_four_height_control.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
