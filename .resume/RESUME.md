@@ -1,71 +1,63 @@
-# Resume: relation-hypergraph bootstrap ledger
+# Resume: implicit section-incidence operator
 
 ## Goal
 
-Determine whether multiple cheap fixed-arity point rewrites can bootstrap an
-individual fixed-genus Jacobian logarithm from a `p^o(1)` seed, with every
-relation-generation and seed-log cost charged.
+Test whether the exact genus-two arity-four section family admits a compact
+target-conditioned relation evaluator and whether it supplies enough coverage
+for `p^o(1)` end-to-end prime-field Jacobian DLP.
 
 ## Lead / hypothesis
 
-The exact arity-four sections provide random four-child rewrites in expected
-field-polynomial work, and finite controls sometimes show global closure from
-a tiny seed.  The proposed explanation is an AND--OR bootstrap transition.
-For seed density `b` and `d` alternatives per target, the least fixed point of
-`x_next=b+(1-b)(1-(1-x^k)^d)` escapes the seed only when
-`d=Omega(b^(-(k-1)))`.  With a subexponential seed this requires a positive
-power of `p` explicit alternatives.
+For target `T=(a,b)`, the transformed coordinate
+`z_T(P)=(y+b)/(x-a)` turns a section zero into an affine-line incidence
+`z=-c*x-d`. Pair-line hashing should recover every seed-contained relation in
+`O(B^2)` work without scanning `p^2` sections. Capacity still predicts that
+constant target coverage needs `B=p^(1/2-o(1))`.
 
 ## Spec
 
-The frozen protocol and ledger are:
+- `experiments/prime-field-subexponential/implicit_section_incidence_protocol.md`
+- `experiments/prime-field-subexponential/implicit_section_incidence_control.py`
 
-- `experiments/prime-field-subexponential/bootstrap_percolation_protocol.md`
-- `experiments/prime-field-subexponential/bootstrap_percolation_ledger.py`
-
-The ledger records exact rational critical constants and charged exponents,
-then calibrates the independent-child recursion against the retained
-arity-four closure panels.  It is untimed and makes no benchmark claim.
+The protocol freezes the conjugate tangent limit, exhaustive equality check,
+coverage calculation, and two-part falsifier before execution.
 
 ## State
 
 - Repository: `/workspace/fixed-genus-inversion-20261204`
-- Branch: `codex/arity-four-bootstrap-20261204`
-- Draft PR: #2287 targeting `main`
-- Tracking commits: `27af3f43e`, `e50cd620e`
-- Parent result PR #2286 is merged.
-- The inherited benchmark gate reports 707 unrelated historical artifact
-  problems and one unrelated open record.  Non-benchmark pushes use the
-  documented scoped `BENCHREC_SKIP`; no gate is changed.
-- The protocol and script are committed, the checkpoint gate passed at
-  `snapshots/20261204T083033Z-ba4f0e35c591/`, and the retained output replays
-  byte-for-byte.
-- Explicit fixed-arity bootstrap remains polynomially charged.  Arity four
-  has critical constant `27/256`; balancing global edges and seed linear
-  algebra gives `alpha=4/5` and exponent `8/5`.
-- Finite mean-field calibration has maximum absolute errors `0.667`, `0.842`,
-  `0.880`, and `0.910` over `p=11,31,53,61`, retaining the geometric
-  correlation mismatch rather than fitting it away.
-- `research-kb` is unavailable; repository prior-art searches are recorded in
-  the protocol.
+- Branch: `codex/implicit-incidence-operator-20261204`
+- Draft PR: #2290 targeting `main`
+- Tracking commit: `e8db893ab`
+- Protocol/script commit: `e05bf75e6`
+- Parent result PR #2289 is merged.
+- Checkpoint gate passed at
+  `snapshots/20261204T084636Z-e05bf75e64e9/`.
+- The exact run and byte-for-byte replay completed.
+- All relation sets agree for every affine target and all 76 height panels over
+  `p=11,31,53,61`: 17,314 relations total, including 1,354 using the conjugate
+  tangent limit and one Weierstrass target. No four-point bucket was rejected.
+- The evaluator is `O(B^2)` for an explicit seed, but mixing capacity
+  `B^4/p^2` requires `B=p^(1/2-o(1))`; query and sparse seed-log linear
+  algebra therefore retain exponent at least one.
+- The inherited hosted AWS credential failures and historical benchmark-record
+  damage remain external. Local untimed-symbolic pushes use only the documented
+  scoped `BENCHREC_SKIP`; correctness gates are unchanged.
 
 ## Next steps
 
-1. Replay byte-for-byte and run the structural rational assertions.
-2. Commit the retained output, bounded result note, and README entry.
-3. Push to PR #2287, mark ready, and enable auto-merge.
-4. Continue only with a concrete compressed implicit relation operator;
-   explicit edge enumeration is closed by this ledger.
+1. Commit the output, result note, README, and narrowed problem record.
+2. Push a fresh checkpoint, run the local research gate, and land PR #2290.
+3. Continue with a compressed dual incidence action on a structured large
+   logged set; stop any representation that materializes `p^epsilon` states.
 
 ## Runs in flight
 
-None.  The bootstrap ledger completed after the frozen checkpoint gate.
+None. The exact incidence run and replay completed successfully.
 
 ## Stop and success conditions
 
-Close explicit independent bootstrap if every fixed-arity charged exponent is
-positive and the `p^o(1)` seed requires polynomially many alternatives.  Keep
-open only a concrete compressed implicit relation representation with
-`p^o(1)` size/evaluation that supplies the same effect without enumerating
-edges or all `Theta(p)` atoms.  The overall goal remains incomplete until all
-DLP phases have proved `p^o(1)` work.
+The explicit-seed evaluator succeeds only as a primitive; it does not satisfy
+the end-to-end goal. Promote the lane only with a `p^o(1)` representation and
+evaluation of a sufficiently large logged set, `p^-o(1)` target success,
+compressed extraction of the log sum, and complete setup/linear-algebra/
+verification accounting. The overall goal remains incomplete.
