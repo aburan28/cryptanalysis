@@ -505,6 +505,33 @@ subfield curves over `F_{2^127}` (genus 2, 31-bit `N`, 3.1 s), `F_{2^89}`
 `F_{3^101}` (genus 2); a 237-bit `N` planted over `F_{2^127}`; index calculus
 over `F_{2^127}` and a characteristic-2 curve without `h` refused.
 
+Final functional matrix (item 31, 2026-12-03–04, binary `ca-ic-Z`, SHA-256
+`aedf20b1ea87e1be…`; reports in
+[`evidence/ic-hec-matrix-20261203/`](evidence/ic-hec-matrix-20261203/),
+table in [`matrix.md`](evidence/ic-hec-matrix-20261203/matrix.md)): every
+model over the genera it takes in 2–32 — hyperelliptic, trigonal,
+superelliptic `m = 3` and `m = 4` and the default auto-`m` shape, the four
+genus-3 quartic engines with rho, and three-point — in fifteen `sweep`
+runs, three lanes, a four-hour `timeout` each. **132 cells verify, 39 skip
+with their reason (32 shape-impossible where `gcd(m, n) ≠ 1` or no `n`
+gives the genus, 7 refused with a predicted cost over a ten-minute budget),
+and none fail.** The one open cell is the superelliptic default shape at
+genus 28, which the plan under-predicts and which times out (exit 124)
+while `m = 3` genus 28 is a clean refusal; superelliptic genus 28 is still
+exercised. The slow region is the high-genus relation-lattice order phase:
+before the line family was modelled as a coupon collector and the lattice
+deficit closed with walk relations, the trigonal genus-30 cell was refused
+at a predicted 13.6 h; it now verifies in 877 s, and the cells still over
+budget refuse with a predicted cost in minutes rather than run for hours.
+
+> **Note (2026-12-04): the committed source regressed.** A bad merge
+> (`a8633ee79`, on `main` via PR #2252) dropped `--order-from` and most of
+> the item-1..10 `ic hec` CLI from the source while keeping its tests, so
+> `main` cannot currently rebuild `ca-ic-Z` and the `ic hec` test suite is
+> red. This section describes the binary as it was built and run; fixing
+> the source needs an owner decision on the solver architecture. Forensics:
+> [`evidence/ic-hec-matrix-20261203/REGRESSION.md`](evidence/ic-hec-matrix-20261203/REGRESSION.md).
+
 ## Limits
 
 - Fields `F_q`, `q < 2^256` (odd primes, `F_{2^k}` with `k ≤ 256`, odd

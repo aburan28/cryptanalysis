@@ -1,4 +1,4 @@
-# `ic hec` functional matrix on the final binary; local development checks, 2026-12-03
+# `ic hec` functional matrix on the final binary; local development checks, 2026-12-03–04
 
 Workspace goal item 31: every model across the genera it takes in 2–32,
 each cell verified or skipped with its reason, and a fix for what failed or
@@ -6,6 +6,17 @@ was unreasonably slow. These are not benchmark records. They are single
 runs on one 4-core x86_64 cloud container, with no isolation; timings are
 for orientation only, and some of the study's ran beside builds.
 `[pcc:unverified]`
+
+> **Source regression (blocker).** The matrix below ran on binary
+> `ca-ic-Z`, built from the `ic hec` CLI source as it stood at commit
+> `ff0efbcb6`. A later bad merge (`a8633ee79`, shipped to `main` via PR
+> #2252) dropped most of that source — `--order-from`, the item-1..10
+> behaviours and the deficit walk — while keeping the tests that need it,
+> so `main` (and this branch) can no longer rebuild `ca-ic-Z` and the
+> `ic hec` test suite is red. Fixing it needs an owner decision on the
+> solver architecture. See [`REGRESSION.md`](REGRESSION.md). The evidence
+> and the "What changed" history below describe `ca-ic-Z` as it was built
+> and run; they are not claims about the current committed source.
 
 ## What changed
 
@@ -180,6 +191,114 @@ on `ca-ic-S` (`route/after-g8-ca-ic-S-failed.json`, `route-ca-ic-S.md`):
    genus-3 run held to 100 trials (it fails) and raised by the plan (it is
    solved).
 
+Commits `0ea64b285` and `613a16fd7`, after the trigonal genus-30 cell of
+the matrix was refused at a predicted 13.6 h:
+
+10. **The line family is drawn as a coupon collector, and a rank-deficient
+    relation lattice is closed with walk relations.** The plan chose line
+    relations only when their family held at least twice the relations
+    needed, and priced them at `relations / lines-per-trial`. The trigonal
+    genus-30 cell over `F_5` (`B = 5`, 833 places, order from the relation
+    lattice) has about 1154 expected smooth lines against 589 relations, so
+    it fell below twice and the plan priced its order phase on the walk,
+    4.4 ms per addition: predicted 13.6 h, refused. The run takes lines
+    there whatever the DLP's relations. Now the plan draws the family as a
+    coupon collector — `k` distinct lines from a family of about `c` smooth
+    ones at `lp` per trial take `(c/lp)·ln(c/(c − k))` trials — and uses
+    lines when the relations needed are at most 80% of the family
+    (`line_family_trials`, `plan-UV/`, 30 of 161 cells change, the 7 that
+    were refused predicted at 6–24 min). Even so the lines of a curve can
+    span a sublattice of lower rank: on trigonal and superelliptic `m = 3`
+    curves over `F_5` they stay one to eight relations short of full rank
+    whatever their number (superelliptic `m = 3` genus 21: rank 728 of 736
+    core places over 825 relations, 786 of 787 over 1241). The order phase
+    used to fill a quarter of the base each round, lines first and the walk
+    once they stalled, filling hundreds of walk relations; genus 21 filled
+    816 in 448 s of a 569 s run. The row selection now reports the rank it
+    reached, and once the lines have stalled, or more did not halve the
+    deficit `d`, each round takes `d + 8` walk relations and no further
+    lines; genus 21 closes with about 30, the order phase 162 s of a 183 s
+    run, and superelliptic `m = 3` genus 25 solves in 384 s; the trigonal
+    genus-30 cell of the matrix, refused at a predicted 13.6 h before, is
+    verified in 877 s (`lattice-rank/`, `out-final/trigonal-28-32.stderr`).
+    This also repaired what the old fallback papered over: genus 5 over
+    `F_13` seed 5 at bound 1 (14 places) was declared a lattice failure and
+    retried at a larger bound; the one-place deficit is walked, so
+    `--bound 1` now solves, and a plan counting the places prefers bound 2
+    outright. `group.order_phase` reports `rank_deficits` and
+    `deficit_walk_relations`; the fallback stays for a budget too small to
+    close the deficit. Tests:
+    `line_family_draws_repeat_and_the_walk_fills_the_rest`,
+    `independent_rows_report_the_rank_reached`,
+    `a_rank_deficient_relation_lattice_is_closed_with_walk_relations`.
+
+## The matrix
+
+`matrix.sh FINAL=1` ran the sweep over every model and the genera it takes
+in 2–32 on the final binary (`ca-ic-Z`, item 10), in three lanes with a
+four-hour `timeout` per sweep; `python3 matrix_table.py out-final
+out-before --previous out-U` writes the full per-cell table to `matrix.md`
+and `matrix.json`. Across the fifteen sweeps **132 cells verify, 39 skip
+with their reason, and none fail**; the one gap is the superelliptic
+default shape at genus 28, below.
+
+| sweep: command | exit | wall s | cells | ok | skip | fail |
+|:--|--:|--:|--:|--:|--:|--:|
+| `sweep --models hyperelliptic --genera 2..32` | 0 | 162.3 | 31 | 31 | 0 | 0 |
+| `sweep --models hyperelliptic --genera 2..12 --rho` | 0 | 19.1 | 11 | 11 | 0 | 0 |
+| `sweep --models picard,quartic-y4,plane-quartic,c34 --genera 3 --rho` | 0 | 8.2 | 4 | 4 | 0 | 0 |
+| `sweep --models trigonal --genera 2..12` | 0 | 193.3 | 11 | 11 | 0 | 0 |
+| `sweep --models superelliptic --m 3 --genera 2..20` | 0 | 495.9 | 19 | 12 | 7 | 0 |
+| `sweep --models trigonal --genera 13..22` | 0 | 837.8 | 10 | 10 | 0 | 0 |
+| `sweep --models superelliptic --m 4 --genera 2..29` | 0 | 1614.3 | 28 | 9 | 19 | 0 |
+| `sweep --models trigonal --genera 23..27` | 0 | 1374.5 | 5 | 5 | 0 | 0 |
+| `sweep --models superelliptic --m 4 --genera 30..32` | 0 | 2809.8 | 3 | 1 | 2 | 0 |
+| `sweep --models superelliptic --genera 2..20` | 0 | 1516.1 | 19 | 19 | 0 | 0 |
+| `sweep --models trigonal --genera 28..32` | 0 | 4459.7 | 5 | 5 | 0 | 0 |
+| `sweep --models three-point --genera 3,5` | 0 | 203.2 | 2 | 1 | 1 | 0 |
+| `sweep --models superelliptic --m 3 --genera 21..32 --max-seconds 600` | 0 | 1727.8 | 12 | 5 | 7 | 0 |
+| `sweep --models superelliptic --genera 29..32 --max-seconds 600` | 0 | 16.7 | 4 | 1 | 3 | 0 |
+| `sweep --models superelliptic --genera 21..28 --max-seconds 600` | 124 | 3000.0 | 7 | 7 | 0 | 0 |
+
+The 39 skips are of two kinds. **Thirty-two are shape-impossible**: a
+superelliptic `m = 3` genus needs `gcd(3, n) = 1`, so one genus in three
+has no curve (`need m, n >= 2 with gcd(m, n) = 1`), and `m = 4` reaches
+only a sparse set of genera, so most of 2–32 has no `m = 4` curve (`no n
+gives genus g with m = 4`); each engine reports the reason and moves on.
+**Seven are refused with a predicted cost over the ten-minute budget**
+(`--max-seconds 600`): three-point genus 3, whose smallest factor base
+needs about 2^23.7 relation trials while Pollard rho on the planted order
+needs about 2^8.6 group operations (the field is too small for index
+calculus to pay), and the high-genus relation-lattice cells the plan now
+prices honestly — superelliptic `m = 3` genus 28 (11.0 min), 30 (15.1 min)
+and 31 (21.6 min), and the superelliptic default shape genus 30 (18.0 min),
+31 (22.5 min) and 32 (43.3 min). Each refusal names its places, its
+group-operation count and `c_J`, and the field products behind it; the full
+list is in `matrix.md`.
+
+Those refusals are the slow region item 10 made visible. Before it, the
+order phase of a rank-deficient relation lattice was priced on the
+deficit-closing walk alone, and the trigonal genus-30 cell over `F_5` was
+refused at a predicted 13.6 h (`out-pass1/` timed out on it). With the line
+family drawn as a coupon collector and the deficit closed in `d + 8` walk
+relations, that cell verifies in 877 s in the `trigonal-28-32` sweep, and
+trigonal genera 28–32 all solve (412–1332 s); the superelliptic default
+shape solves genera 21–27 (1.5–533 s) and `m = 3` genus 25 in 374 s. The
+cells still over budget are refused with a predicted cost in minutes, not
+run for hours in silence.
+
+**The superelliptic default genus-28 gap.** `super-default-21-28` verified
+genera 21–27 and then hit the four-hour (here 3000 s) `timeout` on genus 28
+(exit 124; `out-final/super-default-21-28.stderr` holds the seven solved
+cells). This cell is the one the plan under-predicts the worst: it predicts
+genus 28 cheap enough that no `--max-seconds` cap refuses it while keeping
+21–27, yet the run does not finish in the budget — the prediction is
+anti-correlated with the cost there. Superelliptic genus 28 is still
+exercised: `super-m3-21-32` refuses `m = 3` genus 28 at a predicted
+11.0 min, and `m = 4` has no genus-28 curve, so only the default auto-`m`
+shape's own genus-28 run is left as a timeout rather than a verified cell
+or a priced refusal. It is recorded as the matrix's one open cell; pricing
+the default-shape order phase so the plan refuses it cleanly is left open.
 
 ## The BSGS gate and the product cap
 
@@ -251,7 +370,7 @@ and `y^4` quartic):
   container restart killed three of its sweeps (19:30 UTC), and the
   three-point sweep.
 - `matrix_table.py`, `matrix.md`, `matrix.json`: the matrix table, every
-  cell. `python3 matrix_table.py out out-before`.
+  cell. `python3 matrix_table.py out-final out-before --previous out-U`.
 - `counting.py`, `counting.md`, `counting.json`: the point counter before
   and after `50d91a85e` on the curves the gate study counted.
 - `c34-counting.txt`: the C3,4 counter before and after `d33811905`.
@@ -266,8 +385,13 @@ and `y^4` quartic):
   17, 23 and 29 on `ca-ic-U` (item 8); `route-ca-ic-S.md`,
   `route-ca-ic-S.json` and `route/after-g8-ca-ic-S-failed.json`: the same
   with `ca-ic-S` after, where genus 8 failed (item 9).
-- `out-final/`: the matrix on `ca-ic-U` (three lanes, a 4-hour limit per
-  sweep, the superelliptic default shape over genus 2–32).
+- `out-final/`: the final matrix (item 31, "The matrix" above) on the final
+  binary `ca-ic-Z`, fifteen sweeps in three lanes with a four-hour `timeout`
+  each; `summary.tsv` has one line per sweep (exit, wall, model), and each
+  `<sweep>.json`/`.stderr` its cells. The lattice-order sweeps
+  (`super-m3-21-32`, `super-default-*`, `trigonal-28-32`) were re-run on
+  `ca-ic-Z` after the deficit walk (item 10) landed; `super-default-21-28`
+  verifies genera 21–27 and times out on genus 28 (exit 124).
 
 Binaries (SHA-256 prefix):
 
@@ -284,4 +408,8 @@ Binaries (SHA-256 prefix):
 - `ca-ic-T` (commit dc9ba3ec4, the counted places and the trial budget)
   `0e0072653d2074c3`
 - `ca-ic-U` (commit a1a94fc0e, places counted up to the estimated plan's
-  bound; the final matrix's binary) `b05e6113c884127e`
+  bound) `b05e6113c884127e`
+- `ca-ic-V` (the line family drawn as a coupon collector, item 10, before
+  the deficit walk) `0df9d6391fbfb66b`
+- `ca-ic-Z` (commits 0ea64b285, 613a16fd7, the deficit walk; the final
+  matrix's binary) `aedf20b1ea87e1be`
