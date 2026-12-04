@@ -158,6 +158,14 @@ exponents requires depths 263, 525, and 1049 and model counts already equal to
 create a generic subexponential inverter; only a separately proved,
 recognizable exceptional model could evade the bound. [pcc:unverified]
 
+The [isogeny structural note](isogeny_structural_invariants.md) classifies that
+exceptional-model escape hatch. Absolute simplicity prevents every
+lower-genus abelian quotient and every curve cover to positive lower genus,
+throughout the isogeny class. The common rational endomorphism algebra also
+fixes the available torsion symmetries, while Frobenius fixes the embedding
+degree. Only coordinate-dependent relation smoothness remains open; it would
+need a direct recognizer rather than blind graph expansion. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
