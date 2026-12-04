@@ -158,6 +158,14 @@ exponents requires depths 263, 525, and 1049 and model counts already equal to
 create a generic subexponential inverter; only a separately proved,
 recognizable exceptional model could evade the bound. [pcc:unverified]
 
+The [isogeny structural note](isogeny_structural_invariants.md) classifies that
+exceptional-model escape hatch. Absolute simplicity prevents every
+lower-genus abelian quotient and every curve cover to positive lower genus,
+throughout the isogeny class. The common rational endomorphism algebra also
+fixes the available torsion symmetries, while Frobenius fixes the embedding
+degree. Only coordinate-dependent relation smoothness remains open; it would
+need a direct recognizer rather than blind graph expansion. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -169,6 +177,7 @@ recognizable exceptional model could evade the bound. [pcc:unverified]
 | [Kummer incidence script](kummer_incidence_control.py) and [output](kummer_incidence_control.json) | Forward ambiguity, reverse degree, balance, and granularity for exact and coarse Kummer labels |
 | [Torsion-character ledger](torsion_character_ledger.py) and [output](torsion_character_ledger.json) | Exact fixture embedding degrees and a symbolic target-field complexity boundary |
 | [Isogeny smoothing ledger](isogeny_smoothing_ledger.py) and [output](isogeny_smoothing_ledger.json) | Model-count, graph-depth, composite-degree, and relation-exponent tradeoff |
+| [Isogeny structural ledger](isogeny_structural_ledger.py) and [output](isogeny_structural_ledger.json) | Lower-genus quotient, cover, symmetry, Frobenius, and coordinate-smoothing decision matrix |
 
 ## Reproduce the exact checks
 
@@ -202,6 +211,9 @@ python3 -m py_compile "$fixture_dir/torsion_character_ledger.py"
 python3 "$fixture_dir/isogeny_smoothing_ledger.py" |
   diff -u "$fixture_dir/isogeny_smoothing_ledger.json" -
 python3 -m py_compile "$fixture_dir/isogeny_smoothing_ledger.py"
+python3 "$fixture_dir/isogeny_structural_ledger.py" |
+  diff -u "$fixture_dir/isogeny_structural_ledger.json" -
+python3 -m py_compile "$fixture_dir/isogeny_structural_ledger.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
