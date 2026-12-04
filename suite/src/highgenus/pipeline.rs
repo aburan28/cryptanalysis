@@ -2588,6 +2588,11 @@ pub struct RunParams {
     /// of structured Gaussian elimination (`--wiedemann`). Diagnostic arm for
     /// the dense-core bottleneck; ignored with folding or large primes.
     pub wiedemann: bool,
+    /// Restart the Enge–Gaudry walk before its accumulated support exceeds this
+    /// many places (`--weight-cap`, 0 = the classic unbounded walk). Bounds each
+    /// relation's row weight to about `weight_cap + genus`, shrinking the dense
+    /// linear-algebra core at the cost of walk amortisation.
+    pub weight_cap: usize,
 }
 
 impl Default for RunParams {
@@ -2621,6 +2626,7 @@ impl Default for RunParams {
             fold: true,
             ph_bsgs_bits: PH_BSGS_BITS,
             wiedemann: false,
+            weight_cap: 0,
         }
     }
 }
@@ -2962,6 +2968,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         branches: params.branches,
         max_trials: params.max_trials,
         restart_every: 8,
+        weight_cap: params.weight_cap,
         seed: params.seed,
     };
     let target = fb.len() + params.extra;
