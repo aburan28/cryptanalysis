@@ -11,7 +11,8 @@ bench record `benchmarks/records/20261203T1704Z-pkm-rr-presentation-phase1-jobs1
 - The session was active at the time: a 30 min watch on the run was armed
   (started 23:36Z) and the session had handled a GitHub notification at
   about 00:00Z. So this loss is not idle reclaim.
-- The last sampler line (`../../../run_phase1_jobs1.mem.20261203T170501Z.log`,
+- The last sampler line (`../../../run_phase1_jobs1.mem.20261203T170501Z.log`, kept in Git
+  as its `.log.xz` copy, decompressed sha256 ba4cb9fd…;
   fsync'd every 10 s) is `2026-12-04T00:01:11Z 11270 4.442 10.337 2.28`:
   pilot RSS 4.44 GiB, 10.34 GiB available, load 2.28. Memory was not short.
 - The kernel build differs across the restart: `6.18.44-fc-v1157` was

@@ -62,10 +62,10 @@
       "uploaded": false
     },
     {
-      "bytes": 108957,
-      "path": "research/relation_leads_20261202/l1_rr_presentation/run_phase1_jobs1.mem.20261203T170501Z.log",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ba/ba4cb9fd5e124340b4fffc76955db7abfe4abc15f8bc2a0d4b6f939a07cbce5e",
-      "sha256": "ba4cb9fd5e124340b4fffc76955db7abfe4abc15f8bc2a0d4b6f939a07cbce5e",
+      "bytes": 12212,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/run_phase1_jobs1.mem.20261203T170501Z.log.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/44/4446a4f3fc47402897c6413f2bb10c85bd07990617fd7b60e74ef3892aa106cd",
+      "sha256": "4446a4f3fc47402897c6413f2bb10c85bd07990617fd7b60e74ef3892aa106cd",
       "uploaded": false
     }
   ],
@@ -79,6 +79,6 @@
   "session": null,
   "slug": "pkm-rr-presentation-phase1-jobs1",
   "status": "censored",
-  "summary": "Aborted: the session container restarted (about 2026-12-04T00:01:16Z, kernel build changed, session active, 10.3 GiB available) during pkm-m9/baseline; no verdict; not evidence. pkm-m2..m8 both arms finished before the loss. See the run's ABORTED.md. [pcc:unverified]",
+  "summary": "Aborted: the session container restarted (about 2026-12-04T00:01:16Z, kernel build changed, session active, 10.3 GiB available) during pkm-m9/baseline; no verdict; not evidence. pkm-m2..m8 both arms finished before the loss. See the run's ABORTED.md. [pcc:unverified] The memory-sampler log is kept as its xz (-9e) copy, whose decompressed sha256 is ba4cb9fd5e124340b4fffc76955db7abfe4abc15f8bc2a0d4b6f939a07cbce5e (108957 bytes); the 109 KB .log exceeds the data-file policy for Git and the store is not reachable from this session.",
   "validation": null
 }
