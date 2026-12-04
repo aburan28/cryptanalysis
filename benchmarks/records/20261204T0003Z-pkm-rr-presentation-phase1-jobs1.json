@@ -1,7 +1,29 @@
 {
   "branch": "aburan28/practical-einstein-ly6kso",
-  "closed_utc": null,
-  "commands": [],
+  "closed_utc": "2026-12-04T05:59:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/bin/python3.13",
+        "tools/lead_sweep.py",
+        "run",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/lead-rr-presentation.json",
+        "--phase",
+        "1",
+        "--jobs",
+        "1",
+        "--cryptanalysis",
+        "/home/user/ca-l1-0323b22c7",
+        "--out-root",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs"
+      ],
+      "cwd": "/home/user/ws-runner-1ad9d794",
+      "exit": null,
+      "note": "recorded by hand on 2026-12-04 after the fact: the process was lost when the session container restarted (last sampler line 04:08:39Z; container up ~40s at 05:53Z), so benchrec run never wrote its entry; argv from runs/launch-rr-presentation-20261204T000300Z.json; exit status and wall time were not observed",
+      "started_utc": "2026-12-04T00:03:00+00:00",
+      "wall_s": null
+    }
+  ],
   "commit": "bfc277b0029b332272021aa9de9da25a613a4918",
   "commit_dirty": false,
   "created_utc": "2026-12-04T00:03:00+00:00",
@@ -17,7 +39,29 @@
   "id": "20261204T0003Z-pkm-rr-presentation-phase1-jobs1",
   "metrics": [],
   "problem": "pkm-tower-presentation-max-cols",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 30476,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rr-presentation-20261202/20261204T000301Z-phase1/cells.tar.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/58/586b870b9383f06f8d50df08aaed645ffc3ce436cf8f2f9d05fcde6e97a69895",
+      "sha256": "586b870b9383f06f8d50df08aaed645ffc3ce436cf8f2f9d05fcde6e97a69895",
+      "uploaded": false
+    },
+    {
+      "bytes": 1078,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/run_phase1_jobs1.20261204T000300Z.log",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/63/63336f967edc163ee645ec4cedf148dc3879806e26b34048a84a05bf911d49c7",
+      "sha256": "63336f967edc163ee645ec4cedf148dc3879806e26b34048a84a05bf911d49c7",
+      "uploaded": false
+    },
+    {
+      "bytes": 7396,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/run_phase1_jobs1.mem.20261204T000303Z.log.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/46/4697bd24ead82bc7799e916e94e26cc879d1fe41f76f2121015027ea2df558c0",
+      "sha256": "4697bd24ead82bc7799e916e94e26cc879d1fe41f76f2121015027ea2df558c0",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
     "pdf": null,
@@ -27,7 +71,7 @@
   "schema": "bench.record/v1",
   "session": null,
   "slug": "pkm-rr-presentation-phase1-jobs1",
-  "status": "open",
-  "summary": "",
+  "status": "censored",
+  "summary": "Aborted: the session container restarted (fifth time; last sampler line 2026-12-04T04:08:39Z) during pkm-m6/baseline; no verdict; not evidence. pkm-m2..m5 both arms finished (m3 baseline timed out at the 3600 s wall budget). PR #2254 was merged by the owner at 03:51Z while this run was on pkm-m5/lead; the --jobs 1 reruns were not required for it and the launcher is not restarted again. See the run's ABORTED.md. [pcc:unverified]",
   "validation": null
 }
