@@ -27,20 +27,19 @@ alone.
 cargo test --release --lib mod192_vs_modwide -- --ignored --nocapture
 ```
 
-One 4-core x86-64 container, `rustc 1.97.0`, commit `2773a242d` (plus this
-change), seeds fixed in the test (`900 + fb`). Raw output in `ab-raw.txt`:
+One 4-core x86-64 container, `rustc 1.97.0`, commit `6f574c20a`, seeds fixed in the test (`900 + fb`). Raw output in `ab-raw.txt`:
 
 | factor base | solver path | mulmods (both rings) | `Mod192` | `ModWide` | speedup |
 |--:|:--|--:|--:|--:|--:|
-| 400 | elimination only | 51,734 | 0.005 s | 0.007 s | 1.4× |
-| 3,000 | Wiedemann dim 779 | 77,754,810 | 1.10 s | 2.62 s | 2.4× |
-| 8,000 | Wiedemann dim 1,965 | 565,831,968 | 5.54 s | 13.84 s | 2.5× |
+| 400 | elimination only | 51,734 | 0.005 s | 0.007 s | 1.3× |
+| 3,000 | Wiedemann dim 779 | 77,754,810 | 1.05 s | 2.43 s | 2.3× |
+| 8,000 | Wiedemann dim 1,965 | 565,831,968 | 5.27 s | 12.40 s | 2.4× |
 
 C155's factor base has 273,056 columns, far above the 20,000-column
 iterative threshold, so its linear algebra is the Wiedemann regime — the
-~2.4–2.5× rows. The mulmod counts are identical between the rings, which is
+~2.3–2.4× rows. The mulmod counts are identical between the rings, which is
 the check that the two arms ran the same computation. The small-system
-elimination row (1.4×) is the lower bound, dominated by setup rather than
+elimination row (1.3×) is the lower bound, dominated by setup rather than
 field multiplies.
 
 For reference, C124's linear algebra (124-bit, `Mod128`, 30,204 unknowns)
