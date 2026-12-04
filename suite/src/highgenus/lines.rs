@@ -285,7 +285,7 @@ pub fn vertical_relations<C: LineModel>(curve: &C, fb: &FactorBase<C::Elem>) -> 
 }
 
 /// Trials without a new relation after which the search is declared stalled.
-const STALL_TRIALS: u64 = 200_000;
+pub const STALL_TRIALS: u64 = 200_000;
 /// Smooth lines in a row that were all duplicates: the family is used up.
 const STALL_DUPLICATES: u64 = 2_000;
 

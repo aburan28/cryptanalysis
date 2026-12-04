@@ -57,7 +57,7 @@ use super::instances::{
 use super::kummer::{Ideal, SuperellipticCurve};
 use super::lines::{
     best_line_degree, collect_line_relations, relation_holds_with, residual_degree,
-    vertical_relations, LineModel, LineParams, LineStats,
+    vertical_relations, LineModel, LineParams, LineStats, STALL_TRIALS,
 };
 use super::poly::Poly;
 use super::quartic::{QClass, QuarticCurve};
@@ -3268,11 +3268,15 @@ pub struct BoundCandidate {
     /// whole zero divisor lies on places of degree `≤ B`:
     /// `p^(ℓ+1) ·` P(a degree-`max(mℓ, n)` zero divisor splits).
     pub line_capacity: Option<f64>,
-    /// Lines leave fewer points than a reduced divisor (`r < g`), their
-    /// family is large enough (`≥ 2×` the relations needed) and they need
-    /// fewer trials than the walk.
+    /// Lines leave fewer points than a reduced divisor (`r < g`), the
+    /// relations needed are at most [`LINE_FAMILY_SHARE`] of their family,
+    /// and they need fewer trials than the walk.
     pub use_lines: bool,
     pub predicted_trials: f64,
+    /// Of `predicted_trials`, the walk's (a group addition each): all of
+    /// them on the walk; with lines, the anchors' and those of the
+    /// relations the lines are predicted to leave.
+    pub walk_trials: f64,
     /// With the group order from the relation lattice: what its order
     /// phase is predicted to cost at this bound.
     pub lattice: Option<LatticeEstimate>,
@@ -3384,9 +3388,12 @@ fn known_order_places<C: IndexCalculusCurveExt>(
 /// The order phase at one bound, in the model of [`plan_bounds`].
 #[derive(Clone, Copy, Debug, serde::Serialize)]
 pub struct LatticeEstimate {
-    /// Relation trials for `places + extra` rows (lines when their family is
-    /// large enough, else the walk).
+    /// Relation trials for the rows besides the vertical relations
+    /// (`places·(1 − 1/m) + extra`): lines first, as the run takes them
+    /// ([`line_family_trials`]), then the walk.
     pub trials: f64,
+    /// Of `trials`, the walk's (a group addition each).
+    pub walk_trials: f64,
     /// Field products: the trials (`2g²(B·log2 q + 2)` each for the
     /// smoothness test, plus `40g²` for a walk step) and the annihilation
     /// checks (`1.5·(g·log2 q + 8)` additions of `40g²` for every place, or
@@ -3408,6 +3415,34 @@ pub struct LineShape {
     pub residual: usize,
     pub degree: usize,
     pub full_degree: usize,
+}
+
+/// The share of the line family's expected smooth lines a plan relies on;
+/// the rest is margin for the estimate of the family.
+pub const LINE_FAMILY_SHARE: f64 = 0.8;
+
+/// Trials for `k` relations from the lines `y − L(x)`, a family of about
+/// `c` distinct smooth lines met at `lp` per trial: the line trials, and
+/// the relations left to the walk. The `j`-th new line takes `c/(c − j)`
+/// smooth ones (the others repeat earlier ones; a coupon collector, the
+/// lines taken as equally likely), so `k` lines take
+/// `(c/lp)·ln(c/(c − k))` trials, `k/lp` while `k ≪ c`. A run leaves the
+/// lines after [`STALL_TRIALS`] (`S`) trials without a new one, about
+/// `c·(1 − 1/(lp·S))` lines in, and the walk fills the rest.
+pub fn line_family_trials(k: f64, lp: f64, c: f64) -> (f64, f64) {
+    let s = STALL_TRIALS as f64;
+    if k <= 0.0 {
+        return (0.0, 0.0);
+    }
+    if !(lp > 0.0 && c > 0.0) {
+        return (s, k);
+    }
+    let reach = c * (1.0 - 1.0 / (lp * s)).max(0.0);
+    if k <= reach {
+        (-(c / lp) * (-k / c).ln_1p(), 0.0)
+    } else {
+        ((c / lp) * (lp * s).max(1.0).ln() + s, k - reach)
+    }
 }
 
 /// Score `B = 1, 2, …` for a run; the admissible minimum is the plan.
@@ -3454,16 +3489,23 @@ pub fn plan_bounds(
         // Vertical relations cover about a 1/m share of the unknowns.
         let needed = places * (1.0 - 1.0 / m as f64) + extra as f64;
         let walk_trials = needed / walk;
-        let line_trials =
-            line.map(|lp| (needed - anchors as f64).max(1.0) / lp + anchors as f64 / walk);
+        // Lines for all but the anchors (walk relations through the
+        // targets), from a family of about `capacity` smooth lines.
+        let from_lines = (needed - anchors as f64).max(1.0);
+        let line_split = line
+            .zip(capacity)
+            .map(|(lp, c)| line_family_trials(from_lines, lp, c));
+        let line_walk = line_split.map(|(_, left)| (left + anchors as f64) / walk);
+        let line_trials = line_split.zip(line_walk).map(|((t, _), w)| t + w);
         let use_lines = match (lines, line_trials, capacity) {
-            (Some(l), Some(t), Some(c)) => l.residual < g && c >= 2.0 * needed && t < walk_trials,
+            (Some(l), Some(t), Some(c)) => {
+                l.residual < g && from_lines <= LINE_FAMILY_SHARE * c && t < walk_trials
+            }
             _ => false,
         };
-        let trials = if use_lines {
-            line_trials.unwrap_or(walk_trials)
-        } else {
-            walk_trials
+        let (trials, walk_part) = match (use_lines, line_trials, line_walk) {
+            (true, Some(t), Some(w)) => (t, w),
+            _ => (walk_trials, walk_trials),
         };
         let admissible =
             enumeration <= 1.0e8 && places <= fb_cap as f64 && places >= (g + 2) as f64;
@@ -3474,17 +3516,23 @@ pub fn plan_bounds(
             // Frobenius steps of log2 q squarings mod a degree-g polynomial).
             let c_add = 40.0 * g2;
             let c_test = 2.0 * g2 * (b as f64 * p.log2() + 2.0);
-            let rows = places + extra as f64;
-            let (trials, per_trial) = match (line, capacity) {
-                (Some(lp), Some(c)) if lp > 0.0 && c >= 2.0 * rows => (rows / lp, c_test),
-                _ => (rows / walk, c_test + c_add),
+            // The rows besides the vertical relations: lines first (the run
+            // takes them whatever the DLP's relations), then the walk.
+            let (line_trials, walk_trials) = match line.zip(capacity) {
+                Some((lp, c)) => {
+                    let (t, left) = line_family_trials(needed, lp, c);
+                    (t, left / walk)
+                }
+                None => (0.0, needed / walk),
             };
             let primes = 2.0 + ((l.order_bits + 0.35 * places) / 61.0).ceil();
             // Conjugate places P̄ = −P need no multiplication (m = 2).
             let check_share = if m == 2 { 0.5 } else { 1.0 };
             LatticeEstimate {
-                trials,
-                products: trials * per_trial
+                trials: line_trials + walk_trials,
+                walk_trials,
+                products: line_trials * c_test
+                    + walk_trials * (c_test + c_add)
                     + places * check_share * 1.5 * (l.order_bits + 8.0) * c_add,
                 mulmods: (primes + 1.5) * places.powi(3),
                 walk_trial_products: c_add + c_test,
@@ -3506,6 +3554,7 @@ pub fn plan_bounds(
             line_capacity: capacity,
             use_lines,
             predicted_trials: trials,
+            walk_trials: walk_part,
             lattice: estimate,
             score,
             admissible,
@@ -3564,9 +3613,11 @@ fn chosen_bound(plan: &[BoundCandidate]) -> Option<usize> {
 /// What index calculus at one planned bound is predicted to take on this
 /// curve: the plan's relation trials (each a smoothness test of
 /// `2g²(B·log2 q + 2)` field products, plus one group addition on the
-/// walk) and, with the order from the relation lattice, its order phase
-/// (relations on every place, `1.5·(g·log2 q + 8)` additions to check `h`
-/// on every place, the minors' multiplications), priced with the curve's
+/// walk: the anchors', and those of the relations the line family is
+/// predicted to leave, [`line_family_trials`]) and, with the order from the
+/// relation lattice, its order phase (lines first for the rows besides the
+/// vertical relations, `1.5·(g·log2 q + 8)` additions to check `h` on
+/// every place, the minors' multiplications), priced with the curve's
 /// own `c_J` and time per addition ([`calibrate_cj`]) instead of the
 /// plan's `40g²` products per addition. The plan's `40g²` is the
 /// hyperelliptic engines' cost; the ideal engine's is about `1650g²`
@@ -3582,7 +3633,6 @@ pub fn ic_prediction<C: IndexCalculusCurveExt>(
     m: u32,
     c: &BoundCandidate,
     lattice: Option<&LatticePlan>,
-    extra: usize,
     anchors: usize,
     seed: u64,
 ) -> Value {
@@ -3592,33 +3642,39 @@ pub fn ic_prediction<C: IndexCalculusCurveExt>(
     let per_product = per_add / c_add;
     let g = genus as f64;
     let c_test = 2.0 * g * g * (c.bound as f64 * p.log2() + 2.0);
-    // The run's relations: lines where the plan chose them at this bound.
-    let walk = !c.use_lines;
-    let (trials, checks, mulmods) = match (c.lattice.as_ref(), lattice) {
+    // The run's relations: lines where the plan chose them at this bound,
+    // and in an order phase lines first whatever the DLP's relations; the
+    // anchors and what the lines leave on the walk.
+    let (trials, walk_trials, checks, mulmods) = match (c.lattice.as_ref(), lattice) {
         (Some(e), Some(l)) => {
-            // Relations on every place (`places + extra` rows, the anchors
-            // on the walk), then `h` checked on every place.
-            let rows = c.places_estimate + extra as f64;
-            let trials = match c.line_smooth_probability {
-                Some(lp) if !walk && lp > 0.0 => {
-                    (rows - anchors as f64).max(1.0) / lp
-                        + anchors as f64 / c.walk_smooth_probability
-                }
-                _ => rows / c.walk_smooth_probability,
-            };
+            // The order phase's rows, the anchors, then `h` checked on
+            // every place.
+            let anchors = anchors as f64 / c.walk_smooth_probability;
             let share = if m == 2 { 0.5 } else { 1.0 };
             let checks = c.places_estimate * share * 1.5 * (l.order_bits + 8.0);
-            (trials, checks, e.mulmods)
+            (
+                e.trials + anchors,
+                e.walk_trials + anchors,
+                checks,
+                e.mulmods,
+            )
         }
-        _ => (c.predicted_trials, 0.0, 0.0),
+        _ => (c.predicted_trials, c.walk_trials, 0.0, 0.0),
     };
-    let group_ops = if walk { trials } else { 0.0 } + checks;
+    let line_trials = trials - walk_trials;
+    let relations = match (line_trials > 0.0, c.use_lines || c.lattice.is_some()) {
+        (true, true) if walk_trials > 0.5 * trials => "lines then walk",
+        (true, true) => "lines",
+        _ => "walk",
+    };
+    let group_ops = walk_trials + checks;
     let test_products = trials * c_test;
     let seconds = group_ops * per_add + (test_products + mulmods) * per_product;
     json!({
         "bound": c.bound,
-        "relations": if walk { "walk" } else { "lines" },
+        "relations": relations,
         "relation_trials": trials,
+        "walk_trials": walk_trials,
         "order_phase_checks": checks,
         "group_ops": group_ops,
         "smoothness_test_products": test_products,
@@ -3627,7 +3683,7 @@ pub fn ic_prediction<C: IndexCalculusCurveExt>(
         "seconds_per_add": per_add,
         "predicted_seconds": seconds,
         "predicted": human_seconds(seconds),
-        "model": "group operations (walk steps, and with the order from the relation lattice 1.5*(g*log2 q + 8) additions per place to check h) at the measured time per addition, plus the smoothness tests (2g^2(B*log2 q + 2) products per trial) and the order phase's multiplications mod the CRT primes at the measured time per product (time per addition / c_J); one thread; the linear algebra mod N is left out",
+        "model": "group operations (walk steps: the anchors' and those of the relations the lines leave, a coupon collector over the plan's family of smooth lines; with the order from the relation lattice, lines first for its places*(1 - 1/m) + extra rows, then 1.5*(g*log2 q + 8) additions per place to check h) at the measured time per addition, plus the smoothness tests (2g^2(B*log2 q + 2) products per trial) and the order phase's multiplications mod the CRT primes at the measured time per product (time per addition / c_J); one thread; the linear algebra mod N is left out",
     })
 }
 
@@ -4225,7 +4281,6 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone>(
                 prep.m,
                 c,
                 lattice_plan.as_ref(),
-                params.extra,
                 params.anchors,
                 params.seed,
             )
@@ -5601,7 +5656,6 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
                 prep.m,
                 c,
                 lattice.as_ref(),
-                params.extra,
                 params.anchors,
                 params.seed,
             );
@@ -5915,6 +5969,62 @@ mod tests {
         );
         assert_eq!(plan[2].places_estimate, 135.0);
         assert_eq!(plan[3].places_estimate, places_estimate(7.0, 4));
+    }
+
+    /// The draws of the line family: `k/lp` trials while `k ≪ c`,
+    /// `(c/lp)·ln 2` for half the family, the walk for what a stalled run
+    /// leaves; and the trigonal genus-30 cell of the item-31 matrix (over
+    /// `F_5`, the order from the relation lattice), whose 1154 expected
+    /// smooth lines at `B = 5` are under twice its 589 relations: the plan
+    /// put its order phase on the walk (13.6 h predicted, refused) and now
+    /// takes lines.
+    #[test]
+    fn line_family_draws_repeat_and_the_walk_fills_the_rest() {
+        let lp = 0.01;
+        let (t, left) = line_family_trials(10.0, lp, 1e6);
+        assert!((t - 1000.0).abs() < 1.0 && left == 0.0, "{t}");
+        let (t, left) = line_family_trials(500.0, lp, 1000.0);
+        assert!((t - 1e5 * 2f64.ln()).abs() < 1.0 && left == 0.0, "{t}");
+        // Past c·(1 − 1/(lp·S)) the run stalls and the walk takes the rest.
+        let (t, left) = line_family_trials(1200.0, lp, 1000.0);
+        let reach = 1000.0 * (1.0 - 1.0 / (lp * STALL_TRIALS as f64));
+        assert!((left - (1200.0 - reach)).abs() < 1e-9, "{left}");
+        assert!(t > 1e5 * (lp * STALL_TRIALS as f64).ln(), "{t}");
+        assert_eq!(
+            line_family_trials(5.0, 0.0, 0.0),
+            (STALL_TRIALS as f64, 5.0)
+        );
+
+        let shape = LineShape {
+            residual: 21,
+            degree: 10,
+            full_degree: 32,
+        };
+        let lattice = LatticePlan {
+            order_bits: 30.0 * 5f64.log2(),
+            places_by_degree: Some(vec![0, 5, 10, 40, 154, 624]),
+        };
+        let plan = plan_bounds(
+            5.0,
+            30,
+            3,
+            Some(shape),
+            24,
+            6,
+            2000,
+            32,
+            Some(&lattice),
+            None,
+        );
+        let b5 = plan.iter().find(|c| c.bound == 5).unwrap();
+        let needed = 833.0 * 2.0 / 3.0 + 24.0;
+        let c = b5.line_capacity.unwrap();
+        assert!(c > 1.25 * needed && c < 2.0 * needed, "{c}");
+        assert!(b5.use_lines);
+        let e = b5.lattice.unwrap();
+        assert_eq!(e.walk_trials, 0.0);
+        assert!(e.trials < needed / b5.walk_smooth_probability / 50.0);
+        assert_eq!(chosen_bound(&plan), Some(5));
     }
 
     #[test]
