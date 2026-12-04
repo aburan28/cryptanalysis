@@ -5,3 +5,6 @@ __pycache__/
 # The phase-1 driver log grows while the sweep runs; its final copy is
 # added with the verdicts (git add -f).
 l1_rr_presentation/run_phase1.log
+# The A2 memory-sampler log grows every 10 s while a rerun runs; its final
+# copy is added when the run ends (git add -f).
+l1_rr_presentation/run_phase1_jobs1.mem.*.log
