@@ -1,0 +1,34 @@
+{
+  "field_prime": 31,
+  "logged_base": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "panels": [
+    {
+      "adaptive_fixed_display_hits": 465,
+      "co_transformed_logged_base_hits": 6,
+      "direct_logged_base_hits": 6,
+      "distinct_target_dependent_pullback_bases": 465,
+      "target_degree": 2,
+      "targets": 465
+    },
+    {
+      "adaptive_fixed_display_hits": 4495,
+      "co_transformed_logged_base_hits": 4,
+      "direct_logged_base_hits": 4,
+      "distinct_target_dependent_pullback_bases": 4495,
+      "target_degree": 3,
+      "targets": 4495
+    }
+  ],
+  "schema": "prime-field-moving-frame-smoothing-control/v1",
+  "scope": [
+    "The control acts on abscissae in P1; it isolates coordinate covariance from curve-point and sign constraints.",
+    "A fixed displayed base after an adaptive frame pulls back to a target-dependent unlogged base.",
+    "A logged base can be transported through the frame, but then target membership is exactly invariant.",
+    "No wall time is measured and no performance claim is made."
+  ]
+}
