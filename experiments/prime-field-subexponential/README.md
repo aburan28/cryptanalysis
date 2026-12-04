@@ -112,6 +112,14 @@ coarsening to 8 and 16 balanced labels. Full scalar Kummer orbits and hidden
 scalar intervals are positive controls; a balanced random labeling is the
 negative control. [pcc:unverified]
 
+The exact census confirms the granularity gap. Full Kummer orbits have 90
+labels on the 179-element group, forward maximum `A=2`, and reverse
+`D/B<2`. Oracle scalar intervals retain `A=2,D/B=2` after coarsening.
+In contrast, each natural Mumford family has `A=8,D/B=8` at eight buckets;
+at sixteen buckets it has `A=16,D/B>=15.625`. Thus the computable coarse
+labels are essentially the complete incidence relation, while the useful
+two-valued law remains confined to near-element resolution. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -120,6 +128,7 @@ negative control. [pcc:unverified]
 | [Wagner ambiguity ledger](wagner_ambiguity_ledger.py) | Conditional exponent accounting for ambiguity retained through a merge tree |
 | [Differential-state script](wagner_differential_control.py) and [output](wagner_differential_control.json) | Exhaustive support of `q(x+y)` with and without carrying `q(x-y)` on the order-179 fixture |
 | [Cross-field differential script](wagner_differential_crossfield.py) and [output](wagner_differential_crossfield.json) | Exact eight-bucket replication on prime-order groups 233, 179, and 2719 |
+| [Kummer incidence script](kummer_incidence_control.py) and [output](kummer_incidence_control.json) | Forward ambiguity, reverse degree, balance, and granularity for exact and coarse Kummer labels |
 
 ## Reproduce the exact checks
 
@@ -144,6 +153,9 @@ python3 -m py_compile "$fixture_dir/wagner_differential_control.py"
 python3 "$fixture_dir/wagner_differential_crossfield.py" |
   diff -u "$fixture_dir/wagner_differential_crossfield.json" -
 python3 -m py_compile "$fixture_dir/wagner_differential_crossfield.py"
+python3 "$fixture_dir/kummer_incidence_control.py" |
+  diff -u "$fixture_dir/kummer_incidence_control.json" -
+python3 -m py_compile "$fixture_dir/kummer_incidence_control.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
