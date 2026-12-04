@@ -10,3 +10,4 @@ super-m4-30-32	0	2809.76	sweep --models superelliptic --m 4 --genera 30..32
 super-default-2-20	0	1516.10	sweep --models superelliptic --genera 2..20
 trigonal-28-32	0	4459.66	sweep --models trigonal --genera 28..32
 three-point	0	203.15	sweep --models three-point --genera 3,5
+super-m3-21-32	0	1727.75	sweep --models superelliptic --m 3 --genera 21..32 --max-seconds 600
