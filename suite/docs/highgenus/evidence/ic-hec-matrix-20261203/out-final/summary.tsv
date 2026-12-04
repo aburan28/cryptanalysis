@@ -5,3 +5,4 @@ trigonal-2-12	0	193.29	sweep --models trigonal --genera 2..12
 super-m3-2-20	0	495.95	sweep --models superelliptic --m 3 --genera 2..20
 trigonal-13-22	0	837.83	sweep --models trigonal --genera 13..22
 super-m4-2-29	0	1614.26	sweep --models superelliptic --m 4 --genera 2..29
+trigonal-23-27	0	1374.51	sweep --models trigonal --genera 23..27
