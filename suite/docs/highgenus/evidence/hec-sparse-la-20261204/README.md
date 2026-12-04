@@ -83,19 +83,36 @@ below confirms the Wiedemann arm on real instances and validates the
 
 ## 4. Measured A/B: dense vs Wiedemann (identical instances)
 
-Harness [`ab.sh`](ab.sh), binary `ca-ic`, fold off both arms, paired seeds.
-`la s` is the linear-algebra wall; `mulmods` is deterministic.
+Harness [`ab.sh`](ab.sh), binary `ca-ic`, fold off both arms, `--source jacobi`
+(planted known answer), `NBS="26 28 30 32 34"`, `SEEDS="1 2 3"` (30 runs).
+`mulmods` is deterministic per seed; `la s` is the linear-algebra wall. Figures
+below are the **median over the three seeds** at each size. Every one of the 30
+runs returned `verified=True` (the recovered logarithm checks in the group), on
+both arms — the iterative solver is **correct**, just far more expensive here.
 
-<!-- FILL FROM ab-table.txt -->
+| nb | fb (med) | mean wt | dense mulmods | Wiedemann mulmods | **mm ratio** | dense la s | Wiedemann la s | la ratio |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 26 | 784  | 23.5 | 6.56e5  | 8.85e7  | **135×** | 0.039 | 0.594  | 15.3× |
+| 28 | 1232 | 23.4 | 1.29e6  | 2.30e8  | **178×** | 0.061 | 1.565  | 25.7× |
+| 30 | 2102 | 24.0 | 4.25e6  | 6.91e8  | **163×** | 0.204 | 5.011  | 24.6× |
+| 32 | 2996 | 25.7 | 9.84e6  | 1.41e9  | **143×** | 0.494 | 10.205 | 20.7× |
+| 34 | 4998 | 24.2 | 3.06e7  | 3.71e9  | **121×** | 1.916 | 28.291 | 14.8× |
 
-| fb | seed | dense la s | dense mulmods | wiedemann la s | wiedemann mulmods | wied/dense mulmods |
-|---:|---:|---:|---:|---:|---:|---:|
-| TBD | | | | | | |
+Median across sizes: **143× more field multiplications** (121–178×) and
+**20.7× more linear-algebra wall** (14.8–25.7×) for the full iterative solve.
 
-Reading: the Wiedemann `mulmods` track `~6·n·nnz` and exceed the dense count by
-the predicted factor; both arms recover and verify the same planted `x`
-(known-answer), so the solver is correct — it is just the wrong tool for this
-dense-relation regime.
+**The `~6·n·nnz` cost model is confirmed.** Per-row, Wiedemann `mulmods /
+(6·n·nnz) = 1.02 ± 0.00` (e.g. nb34/seed2: `6·5169·122631 = 3.80e9` vs measured
+`3.89e9`) — the ~2 % is the Berlekamp–Massey `O(n²)` tail.
+
+**Why the measured ratio (121–178×) exceeds the §3 large-`q` projection (≈13×):**
+in this reachable A/B range the dense core is **`0×0`** — the structured
+elimination finishes on *sparse pivoting alone* (singleton sweep + min-weight),
+paying almost nothing, so Wiedemann's `6·n·nnz` is compared against a near-free
+baseline. This is exactly §3's "the gap is worse at small `fb`". The ≈13×
+figure in §3 is the asymptotic floor at large `fb`, where the dense core
+(≈8.8 % of columns, §1) makes the elimination's cubic term bite; even there the
+iterative solver loses. The lever loses across the entire reachable range.
 
 ## 5. Conclusion and successor lever
 
