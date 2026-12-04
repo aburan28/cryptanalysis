@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/implicit-incidence-operator-20261204",
+  "branch_key": "codex__implicit-incidence-operator-20261204",
+  "head": "3d242cfe2b08634be3c54725cdc1e0ae6e5bc13f",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T085221Z",
+  "stamp": "20261204T085221Z-3d242cfe2b08",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__implicit-incidence-operator-20261204:snapshots/20261204T085221Z-3d242cfe2b08/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__implicit-incidence-operator-20261204/20261204T085221Z-3d242cfe2b08",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__implicit-incidence-operator-20261204:snapshots/20261204T085221Z-3d242cfe2b08/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__implicit-incidence-operator-20261204"
+  }
+}
