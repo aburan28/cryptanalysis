@@ -139,6 +139,17 @@ from zero at `k=(log p)^2/(log log p)^2`, and grows above that boundary. Thus
 pairings retain the proved special-family result but do not provide a uniform
 coarse character for generic fixed-genus inputs. [pcc:unverified]
 
+## Isogeny-model smoothing protocol
+
+The [isogeny smoothing note](isogeny_smoothing_limit.md) asks whether many
+isogenous curve models can amplify a rare small-factor-base decomposition. If
+each visited model succeeds with probability at most `p^-beta`, `M` models
+raise it by at most `M`. The frozen ledger uses the generous genus-two
+`(2,2)` envelope of 15 neighbors per vertex and degree four per edge. It
+compares subexponential graph radius with the radius required to remove a
+fixed relation exponent; no timing or empirical distribution claim is made.
+[pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
