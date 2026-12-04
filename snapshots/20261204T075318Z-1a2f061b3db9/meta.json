@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/moving-frame-smoothing-20261204",
+  "branch_key": "codex__moving-frame-smoothing-20261204",
+  "head": "1a2f061b3db9c0584358e37033f72d3e33e0d557",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T075318Z",
+  "stamp": "20261204T075318Z-1a2f061b3db9",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__moving-frame-smoothing-20261204:snapshots/20261204T075318Z-1a2f061b3db9/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__moving-frame-smoothing-20261204/20261204T075318Z-1a2f061b3db9",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__moving-frame-smoothing-20261204:snapshots/20261204T075318Z-1a2f061b3db9/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__moving-frame-smoothing-20261204"
+  }
+}
