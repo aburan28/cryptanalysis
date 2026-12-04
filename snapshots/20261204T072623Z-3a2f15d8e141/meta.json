@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/wagner-partition-control-20261204",
+  "branch_key": "codex__wagner-partition-control-20261204",
+  "head": "3a2f15d8e141fa7201b359307048da579a22babf",
+  "upstream": "",
+  "unpushed_commits": 5,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T072623Z",
+  "stamp": "20261204T072623Z-3a2f15d8e141",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__wagner-partition-control-20261204:snapshots/20261204T072623Z-3a2f15d8e141/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__wagner-partition-control-20261204/20261204T072623Z-3a2f15d8e141",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__wagner-partition-control-20261204:snapshots/20261204T072623Z-3a2f15d8e141/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__wagner-partition-control-20261204"
+  }
+}
