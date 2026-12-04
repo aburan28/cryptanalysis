@@ -62,7 +62,7 @@ of pilot RSS during pkm-m3/baseline (18:41Z) without loss. Cause 2 above is
 therefore ruled out for this cell. Cause 1 (idle reclaim after the
 keep-alive lapsed) remains, inferred and not observed.
 
-## Update 2026-12-04T00:10Z: idle reclaim is not the only explanation
+## Update 2026-12-04T00:02Z: idle reclaim is not the only explanation
 
 The third launch was itself lost at about 2026-12-04T00:01:16Z while the
 session was active and memory was ample, across a change of the container's
