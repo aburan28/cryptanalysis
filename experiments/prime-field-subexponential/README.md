@@ -79,6 +79,20 @@ known only after selecting a pair, leaving the quadratic lookup obstruction
 unchanged. Repeating the `u`-coordinate signal on larger prime-order fixtures
 remains an open diagnostic. [pcc:unverified]
 
+## Cross-field differential replication protocol
+
+The prospective replication fixes eight buckets and exhausts three
+prime-order groups on the same genus-two curve: order 233 over `F_11`, the
+order-179 discovery subgroup over `F_31`, and order 2719 over `F_53`. It tests
+the hidden-scalar interval, a separately seeded balanced-random labeling, and
+the five Mumford coefficient families. The prediction is that the 5--6%
+`u`-coordinate advantage on the discovery group will collapse toward the
+random control on both independent fields. The prediction is falsified if an
+`u` family beats the random weighted-support ratio by at least 0.05 on both
+independent fixtures while median differential-key occupancy exceeds 20.
+Every ordered pair is included, but the result remains a finite diagnostic;
+the difference bucket still becomes available only after pair selection.
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
