@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/fixed-genus-inversion-20261204",
+  "branch_key": "codex__fixed-genus-inversion-20261204",
+  "head": "f6b5a5eb6a4a73ee9ee20fcce679c3731497706d",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T071521Z",
+  "stamp": "20261204T071521Z-f6b5a5eb6a4a",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__fixed-genus-inversion-20261204:snapshots/20261204T071521Z-f6b5a5eb6a4a/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__fixed-genus-inversion-20261204/20261204T071521Z-f6b5a5eb6a4a",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__fixed-genus-inversion-20261204:snapshots/20261204T071521Z-f6b5a5eb6a4a/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__fixed-genus-inversion-20261204"
+  }
+}
