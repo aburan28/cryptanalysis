@@ -8,3 +8,5 @@ export BENCHREC=benchmarks/records/20261204T0003Z-pkm-rr-presentation-phase1-job
   pkm-m3 baseline: running
   pkm-m3 baseline -> timeout in 3600.427 s, peak 10.775 GiB
   pkm-m3 lead: running
+  pkm-m3 lead -> ok in 1716.468 s, peak 3.8775 GiB
+  pkm-m4 baseline: running
