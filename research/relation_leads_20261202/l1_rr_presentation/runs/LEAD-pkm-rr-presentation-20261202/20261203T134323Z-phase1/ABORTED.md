@@ -61,3 +61,12 @@ peaks, the runner's peak is the 3.8579 GiB above), and the host had held 10.79 G
 of pilot RSS during pkm-m3/baseline (18:41Z) without loss. Cause 2 above is
 therefore ruled out for this cell. Cause 1 (idle reclaim after the
 keep-alive lapsed) remains, inferred and not observed.
+
+## Update 2026-12-04T00:10Z: idle reclaim is not the only explanation
+
+The third launch was itself lost at about 2026-12-04T00:01:16Z while the
+session was active and memory was ample, across a change of the container's
+kernel build (`../20261203T170458Z-phase1/ABORTED.md`). Container restarts
+therefore also happen for platform reasons while a session is active. Cause 1
+above (idle reclaim) remains possible for this run but is not established;
+a platform restart fits as well.
