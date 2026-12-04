@@ -181,6 +181,14 @@ four-point base preserves only the original 6 pair hits and 4 triple hits.
 Thus moving frames can certify coordinate smoothness but do not create
 reusable factor-base logarithms. [pcc:unverified]
 
+The [moving-base coverage note](moving_base_coverage_limit.md) asks whether
+many adaptive bases can share their setup. A base of size `p^alpha` and a
+family of `p^mu` logged frames cover all split degree-`g` targets only if
+`mu+g*alpha>=g`. The minimax choice is
+`alpha=mu=g/(g+1)`, still polynomial, while one universal shared log table
+contains `Omega(p)` atoms. The frozen ledger records the tradeoff for genera
+2--7. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
