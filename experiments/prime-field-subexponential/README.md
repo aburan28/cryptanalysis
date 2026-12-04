@@ -48,6 +48,25 @@ into a conditional exponent criterion. If a depth-`a` merge carries at most
 `a log(A)=o(log N)`. Constant ambiguity is admissible; ambiguity comparable
 to the bucket count is not. [pcc:unverified]
 
+## Differential-state partition protocol
+
+Theta and Kummer addition formulae suggest carrying information about `x-y`
+when merging `x` and `y`. The prospective control compares the support of
+`q(x+y)` conditioned on `(q(x),q(y))` with its support conditioned on
+`(q(x),q(y),q(x-y))`. It exhausts the same order-179 subgroup and bucket
+families as the partition control. Hidden-scalar labels are positive controls;
+the balanced-random labeling measures the support reduction caused only by
+splitting pairs among more keys. Each row reports key occupancy so the sparse
+16-bucket case cannot be mistaken for structure.
+
+The prediction is that the Mumford-coordinate reduction will track the random
+control whenever keys remain adequately occupied. It is falsified by a stable
+natural-coordinate advantage over the random control at multiple bucket
+counts. Independently, a useful merge algorithm must know the difference
+bucket before enumerating a pair: computing `q(x-y)` after selecting `x` and
+`y` is already quadratic. This is an exhaustive algebraic diagnostic on one
+toy subgroup, not an asymptotic bound or a performance experiment.
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
