@@ -56,6 +56,10 @@ pub struct SparseStats {
     pub mulmods: u64,
     /// Largest live row length seen.
     pub max_row_len: usize,
+    /// Nonzeros in the input matrix before any elimination (sum of input row
+    /// lengths); `input_nonzeros / rows_in` is the mean row weight, which sets
+    /// the cost of a sparse iterative solve (matrix-vector products).
+    pub input_nonzeros: u64,
     /// Rows that ended with only the `x` column, and whether they agreed.
     pub x_rows: usize,
     pub consistent: bool,
@@ -537,6 +541,226 @@ fn bad_modulus(rows_in: usize) -> SparseStats {
     }
 }
 
+/// Iterative sparse solve by scalar Wiedemann over `F_n`, as an alternative
+/// to the structured Gaussian elimination of [`solve_log_sparse`]. It forms
+/// only matrix-vector products on the *original* sparse matrix (no pivoting,
+/// no fill-in, no dense core), solving the normal equations `MᵀM u = Mᵀ b`
+/// with `M` the relation matrix. Cost is ~`3·ncols` applications of `MᵀM`
+/// (two sparse mat-vecs each), i.e. ~`6·ncols·input_nonzeros` multiplications
+/// plus an `O(ncols²)` Berlekamp–Massey; it therefore pays for *every* column,
+/// unlike the elimination, which cheaply removes the sparse ones and pays the
+/// cubic price only on the dense core. On a breakdown (singular projection,
+/// `MᵀM` singular) it returns `None` so the caller can fall back to the dense
+/// path; the recovered `x` is verified in the group regardless. `[pcc:unverified]`.
+pub fn solve_log_wiedemann(relations: &[Relation], fb_size: usize, n: &BigUint) -> SparseSolve {
+    let bits = n.bits() as u32;
+    let (x, mut stats) = if let Some(n64) = n.to_u64() {
+        if n64 < 2 {
+            (None, bad_modulus(relations.len()))
+        } else {
+            let ring = Mod64 { n: n64 };
+            let rows = rows_from_relations(&ring, relations, fb_size);
+            let (x, s) = wiedemann_core(&ring, &rows, fb_size);
+            (x.map(|v| ring.to_big(v)), s)
+        }
+    } else {
+        match Fp::new_big(n) {
+            Ok(f) => {
+                let ring = ModWide { f };
+                let rows = rows_from_relations(&ring, relations, fb_size);
+                let (x, s) = wiedemann_core(&ring, &rows, fb_size);
+                (x.map(|v| ring.to_big(v)), s)
+            }
+            Err(_) => (None, bad_modulus(relations.len())),
+        }
+    };
+    stats.modulus_bits = bits;
+    SparseSolve { x, stats }
+}
+
+/// `A·u`: for each row, `Σ value·u[col]` (length `rows.len()`).
+fn mv_a<R: Ring>(ring: &R, rows: &[Row<R::E>], u: &[R::E], mulmods: &mut u64) -> Vec<R::E> {
+    rows.iter()
+        .map(|r| {
+            let mut acc = ring.zero();
+            for &(c, v) in &r.entries {
+                acc = ring.add(acc, ring.mul(v, u[c as usize]));
+            }
+            *mulmods += r.entries.len() as u64;
+            acc
+        })
+        .collect()
+}
+
+/// `Aᵀ·w`: scatter each row's entries weighted by `w[row]` (length `ncols`).
+fn mv_at<R: Ring>(
+    ring: &R,
+    rows: &[Row<R::E>],
+    w: &[R::E],
+    ncols: usize,
+    mulmods: &mut u64,
+) -> Vec<R::E> {
+    let mut out = vec![ring.zero(); ncols];
+    for (i, r) in rows.iter().enumerate() {
+        let wi = w[i];
+        if ring.is_zero(wi) {
+            continue;
+        }
+        for &(c, v) in &r.entries {
+            out[c as usize] = ring.add(out[c as usize], ring.mul(v, wi));
+        }
+        *mulmods += r.entries.len() as u64;
+    }
+    out
+}
+
+/// `(AᵀA)·u` via two sparse mat-vecs.
+fn mv_ata<R: Ring>(
+    ring: &R,
+    rows: &[Row<R::E>],
+    u: &[R::E],
+    ncols: usize,
+    mulmods: &mut u64,
+) -> Vec<R::E> {
+    let au = mv_a(ring, rows, u, mulmods);
+    mv_at(ring, rows, &au, ncols, mulmods)
+}
+
+fn dot<R: Ring>(ring: &R, a: &[R::E], b: &[R::E], mulmods: &mut u64) -> R::E {
+    let mut acc = ring.zero();
+    for (&x, &y) in a.iter().zip(b) {
+        acc = ring.add(acc, ring.mul(x, y));
+    }
+    *mulmods += a.len() as u64;
+    acc
+}
+
+/// Berlekamp–Massey over `F`: shortest connection polynomial
+/// `c = [1, c₁, …, c_L]` with `Σ_{j=0}^{L} c_j·s_{i-j} = 0` for `i ≥ L`.
+/// Mulmod-counting variant used by the full iterative [`solve_log_wiedemann`]
+/// diagnostic arm (distinct from the dense-core finish's `berlekamp_massey`).
+fn berlekamp_massey_counted<R: Ring>(ring: &R, s: &[R::E], mulmods: &mut u64) -> Vec<R::E> {
+    let one = ring.reduce_i64(1);
+    let mut c = vec![one];
+    let mut b = vec![one];
+    let mut ll = 0usize;
+    let mut m = 1usize;
+    let mut bb = one;
+    for i in 0..s.len() {
+        let mut d = s[i];
+        for j in 1..=ll {
+            d = ring.add(d, ring.mul(c[j], s[i - j]));
+        }
+        *mulmods += ll as u64;
+        if ring.is_zero(d) {
+            m += 1;
+        } else if 2 * ll <= i {
+            let t = c.clone();
+            let coef = ring.mul(d, ring.inv(bb));
+            if c.len() < b.len() + m {
+                c.resize(b.len() + m, ring.zero());
+            }
+            for (k, &bk) in b.iter().enumerate() {
+                c[k + m] = ring.sub(c[k + m], ring.mul(coef, bk));
+            }
+            *mulmods += b.len() as u64;
+            ll = i + 1 - ll;
+            b = t;
+            bb = d;
+            m = 1;
+        } else {
+            let coef = ring.mul(d, ring.inv(bb));
+            if c.len() < b.len() + m {
+                c.resize(b.len() + m, ring.zero());
+            }
+            for (k, &bk) in b.iter().enumerate() {
+                c[k + m] = ring.sub(c[k + m], ring.mul(coef, bk));
+            }
+            *mulmods += b.len() as u64;
+            m += 1;
+        }
+    }
+    c.truncate(ll + 1);
+    c
+}
+
+fn wiedemann_core<R: Ring>(
+    ring: &R,
+    rows: &[Row<R::E>],
+    fb_size: usize,
+) -> (Option<R::E>, SparseStats) {
+    let ncols = fb_size + 1;
+    let mut stats = SparseStats {
+        rows_in: rows.len(),
+        input_nonzeros: rows.iter().map(|r| r.entries.len() as u64).sum(),
+        columns_in: {
+            let mut seen = vec![false; fb_size];
+            for r in rows {
+                for &(c, _) in &r.entries {
+                    if (c as usize) < fb_size {
+                        seen[c as usize] = true;
+                    }
+                }
+            }
+            seen.iter().filter(|&&b| b).count()
+        },
+        consistent: true,
+        ..Default::default()
+    };
+    let mut mm = 0u64;
+    // Right side b' = Aᵀ·rhs of the normal equations.
+    let rhs_vec: Vec<R::E> = rows.iter().map(|r| r.rhs).collect();
+    let bprime = mv_at(ring, rows, &rhs_vec, ncols, &mut mm);
+    // A pseudo-random projection (splitmix64 → field), deterministic.
+    let mut z = 0x1234_5678_9abc_def0u64;
+    let mut next = || {
+        z = z.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut x = z;
+        x = (x ^ (x >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        x = (x ^ (x >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        x ^ (x >> 31)
+    };
+    let proj: Vec<R::E> = (0..ncols).map(|_| ring.reduce_i64(next() as i64)).collect();
+    // Scalar Krylov sequence s_k = proj·(MᵀM)^k b', k = 0..2·ncols.
+    let mut cur = bprime.clone();
+    let mut seq = Vec::with_capacity(2 * ncols + 1);
+    for _ in 0..(2 * ncols) {
+        seq.push(dot(ring, &proj, &cur, &mut mm));
+        cur = mv_ata(ring, rows, &cur, ncols, &mut mm);
+    }
+    let c = berlekamp_massey_counted(ring, &seq, &mut mm);
+    let l = c.len() - 1;
+    stats.max_row_len = l; // reuse: Krylov / min-poly degree
+    stats.eliminated_columns = 0;
+    // Solution: u = -c_L^{-1} · Σ_{t=0}^{L-1} c_t (MᵀM)^{L-1-t} b' (Horner).
+    if l == 0 || ring.is_zero(c[l]) {
+        stats.consistent = false;
+        stats.mulmods = mm;
+        return (None, stats);
+    }
+    let mut acc = bprime.clone(); // c[0] = 1
+    for &ck in c.iter().take(l).skip(1) {
+        acc = mv_ata(ring, rows, &acc, ncols, &mut mm);
+        for (a, &bp) in acc.iter_mut().zip(&bprime) {
+            *a = ring.add(*a, ring.mul(ck, bp));
+            mm += 1;
+        }
+    }
+    let scale = ring.neg(ring.inv(c[l]));
+    let u: Vec<R::E> = acc.iter().map(|&a| ring.mul(scale, a)).collect();
+    mm += u.len() as u64;
+    // Verify the normal-equation solution: (MᵀM) u == b'.
+    let check = mv_ata(ring, rows, &u, ncols, &mut mm);
+    let ok = check.iter().zip(&bprime).all(|(&a, &b)| a == b);
+    stats.mulmods = mm;
+    if !ok {
+        stats.consistent = false;
+        return (None, stats);
+    }
+    stats.x_rows = 1;
+    (Some(u[fb_size]), stats)
+}
+
 /// Build the solver rows for ordinary relations (integer factor-base
 /// coefficients, reduced modulo `n`).
 fn rows_from_relations<R: Ring>(
@@ -604,6 +828,7 @@ fn solve_core<R: Ring>(
 ) -> (Option<R::E>, SparseStats) {
     let mut stats = SparseStats {
         rows_in: rows.len(),
+        input_nonzeros: rows.iter().map(|r| r.entries.len() as u64).sum(),
         consistent: true,
         ..Default::default()
     };
@@ -1249,6 +1474,34 @@ mod tests {
                 assert_eq!(v, x.to_biguint(), "seed {seed}");
             }
             assert!(sparse.stats.consistent);
+        }
+    }
+
+    /// The Wiedemann solver recovers the same `x` as the dense reference and
+    /// the planted logarithm, over a narrow and a wide prime.
+    #[test]
+    fn wiedemann_agrees_with_dense_on_planted_systems() {
+        for n in [
+            BigUint::from(1_000_003u64),
+            (BigUint::from(1u32) << 127u32) - 1u32,
+        ] {
+            let field = Fp::new_big(&n).unwrap();
+            let mut solved = 0;
+            for seed in 0..12u64 {
+                let fb = 40 + (seed as usize % 6) * 25;
+                let (rels, x) = planted(&field, fb, seed);
+                let w = solve_log_wiedemann(&rels, fb, &n);
+                let dense = solve_log_sparse(&rels, fb, &n);
+                // When Wiedemann returns a value it must match dense and the plant.
+                if let Some(v) = w.x.clone() {
+                    assert!(w.stats.consistent, "n={n} seed={seed}: {:?}", w.stats);
+                    assert_eq!(Some(v.clone()), dense.x, "n={n} seed={seed} vs dense");
+                    assert_eq!(v, x.to_biguint(), "n={n} seed={seed} vs plant");
+                    assert_eq!(w.stats.modulus_bits, n.bits() as u32);
+                    solved += 1;
+                }
+            }
+            assert!(solved >= 9, "n={n}: Wiedemann determined x in only {solved}/12");
         }
     }
 

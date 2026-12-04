@@ -177,6 +177,11 @@ struct IcArgs {
     /// Baby-step giant-step threshold inside Pohlig-Hellman, in bits.
     #[arg(long = "bsgs-below-bits", default_value_t = PH_BSGS_BITS, value_parser = clap::value_parser!(u32).range(3..=40))]
     bsgs_below_bits: u32,
+    /// Solve the relation system with the iterative Wiedemann solver instead
+    /// of structured Gaussian elimination (diagnostic arm for the dense-core
+    /// bottleneck; ignored with folding or large primes).
+    #[arg(long)]
+    wiedemann: bool,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -394,6 +399,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
             .transpose()?,
         fold: !ic.no_fold,
         ph_bsgs_bits: ic.bsgs_below_bits,
+        wiedemann: ic.wiedemann,
     })
 }
 

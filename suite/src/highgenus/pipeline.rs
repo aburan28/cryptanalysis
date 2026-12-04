@@ -62,7 +62,7 @@ use super::lines::{
 use super::poly::Poly;
 use super::rho::{pollard_rho_classes, random_below, Automorphism, RhoParams};
 use super::fold;
-use super::sparse::{solve_log_sparse, solve_log_sparse_weighted, SparseStats};
+use super::sparse::{solve_log_sparse, solve_log_sparse_weighted, solve_log_wiedemann, SparseStats};
 use super::supersingular;
 use super::zeta::{counting_work, l_polynomial_h};
 use super::{HgError, JacobianGroup};
@@ -2584,6 +2584,10 @@ pub struct RunParams {
     /// Pohlig–Hellman solves a prime `q < 2^ph_bsgs_bits` (or `q < 5`) by
     /// baby-step giant-step, a larger one by a sub-run of the asked methods.
     pub ph_bsgs_bits: u32,
+    /// Solve the relation system with the iterative Wiedemann solver instead
+    /// of structured Gaussian elimination (`--wiedemann`). Diagnostic arm for
+    /// the dense-core bottleneck; ignored with folding or large primes.
+    pub wiedemann: bool,
 }
 
 impl Default for RunParams {
@@ -2616,6 +2620,7 @@ impl Default for RunParams {
             progress_seconds: 0.0,
             fold: true,
             ph_bsgs_bits: PH_BSGS_BITS,
+            wiedemann: false,
         }
     }
 }
@@ -3304,12 +3309,16 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             let mut all = homogeneous.clone();
             all.extend(anchor_rows.iter().cloned());
             let t_la = Instant::now();
-            let solved = match &fold_plan {
-                Some(plan) => match fold::fold_relations(&all, plan, &planted.n) {
-                    Ok(w) => solve_log_sparse_weighted(&w, plan.reps, &planted.n),
-                    Err(_) => solve_log_sparse(&all, lp_reg.columns(), &planted.n),
-                },
-                None => solve_log_sparse(&all, lp_reg.columns(), &planted.n),
+            let solved = if params.wiedemann && fold_plan.is_none() && !lp_on {
+                solve_log_wiedemann(&all, lp_reg.columns(), &planted.n)
+            } else {
+                match &fold_plan {
+                    Some(plan) => match fold::fold_relations(&all, plan, &planted.n) {
+                        Ok(w) => solve_log_sparse_weighted(&w, plan.reps, &planted.n),
+                        Err(_) => solve_log_sparse(&all, lp_reg.columns(), &planted.n),
+                    },
+                    None => solve_log_sparse(&all, lp_reg.columns(), &planted.n),
+                }
             };
             la_seconds += t_la.elapsed().as_secs_f64();
             solve_stats = Some(solved.stats.clone());
@@ -3436,12 +3445,15 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             }),
             None => json!({"applied": false}),
         };
+        let solver_name = if params.wiedemann && fold_plan.is_none() && !lp_on {
+            "iterative Wiedemann mod N (no fill, matrix-vector products)"
+        } else if solve_stats.as_ref().is_some_and(|s| s.wiedemann_dim > 0) {
+            "structured Gaussian elimination mod N, Wiedemann finish"
+        } else {
+            "structured Gaussian elimination mod N, dense core"
+        };
         report["linear_algebra"] = json!({
-            "solver": if solve_stats.as_ref().is_some_and(|s| s.wiedemann_dim > 0) {
-                "structured Gaussian elimination mod N, Wiedemann finish"
-            } else {
-                "structured Gaussian elimination mod N, dense core"
-            },
+            "solver": solver_name,
             "rounds": rounds, "seconds": la_seconds, "stats": solve_stats,
         });
         report["index_calculus"] = json!({
