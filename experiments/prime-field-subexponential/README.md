@@ -101,6 +101,17 @@ occupancy above 14,000. Thus the order-179 `u` reduction is a finite-size
 effect under this test, and differential-coordinate bucketing does not supply
 the required low-ambiguity ladder. [pcc:unverified]
 
+## Kummer incidence protocol
+
+The [Kummer incidence note](kummer_incidence_limit.md) separates forward
+ambiguity from reverse merge indexing. Full Kummer coordinates have an exact
+two-valued addition correspondence but about `N/2` labels, much finer than a
+Wagner list. The prospective control tests whether negation-invariant Mumford
+`u` buckets retain the quotient-like requirements `A=O(1)` and `D=O(B)` after
+coarsening to 8 and 16 balanced labels. Full scalar Kummer orbits and hidden
+scalar intervals are positive controls; a balanced random labeling is the
+negative control. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
