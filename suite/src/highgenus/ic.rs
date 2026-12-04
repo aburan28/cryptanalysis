@@ -623,6 +623,185 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
     Ok((relations, stats))
 }
 
+/// One precomputed step class of the decomposition walk: `elem = u·D₁ + w·D₂`
+/// with the exponents `(u, w)` kept so the running `(α, β)` can be advanced
+/// by one group addition per trial.
+struct DecompStep<E> {
+    u: BigUint,
+    w: BigUint,
+    elem: E,
+}
+
+/// Collect `count` distinct **decomposition** relations for the DLP
+/// `D₂ = k·D₁` in the prime-order-`n` subgroup (Nagao / Gaudry true point
+/// decomposition). Unlike the Enge–Gaudry walk this does not accumulate a
+/// running combination of factor-base places: a relation is a *single*
+/// reduced class `R = a·D₁ + b·D₂` that happens to split entirely over the
+/// degree-1 factor base. `decompose(R, fb.bound)` returns `Σ_{i≤g} Pᵢ`, and
+/// the recorded row is exactly
+///
+/// ```text
+///     Σ_i cᵢ Pᵢ  =  a·D₁ + b·D₂            (coeffs: +cᵢ, alpha = a, beta = b)
+/// ```
+///
+/// in the same [`Relation`] representation the walk uses and the solver and
+/// group-replay verifier already consume (the solver reads a row as
+/// `Σ cᵢ y_{Pᵢ} − β·x ≡ α (mod n)` with `x = log_{D₁} D₂`, which is this
+/// identity in logarithms). Each success is one sparse row of weight `≤ g`
+/// in the factor-base columns plus the two target columns; there is no walk
+/// accumulation, so the matrix stays sparse by construction.
+///
+/// Amortisation (recorded design choice). Forming a fresh `R` would cost two
+/// scalar multiplications per trial. Instead, as the walk does, we precompute
+/// `branches` random step classes `Sⱼ = uⱼ·D₁ + wⱼ·D₂` once, start each
+/// sub-walk from a single fresh `a₀·D₁ + b₀·D₂`, and then advance by a single
+/// group addition per trial — `R += Sⱼ`, `α += uⱼ`, `β += wⱼ (mod n)`, with
+/// `j = hash64(R) mod branches`. The invariant `R = α·D₁ + β·D₂` is
+/// maintained exactly at every step, so every recorded relation holds in the
+/// group regardless of the amortisation. Short sub-walks (a cycle window, a
+/// length cap and `restart_every`) keep the stream from looping on the
+/// order-`n` subgroup.
+///
+/// With `lp = Some(reg)` the reduced-base / large-prime arm is active: a
+/// degree-1 place outside the (reduced) factor base becomes a large-prime
+/// column through the shared [`resolve_places`], exactly as the walk's
+/// large-prime path; a relation with more than `reg.max_per_relation`
+/// distinct outside places is dropped. With `lp = None` every place must lie
+/// in the factor base or the relation is dropped. Statistics reuse
+/// [`SearchStats`] (`trials`, `smooth` = decomposition successes, hence
+/// `smooth_rate` = the decomposition success rate, `duplicates`, `walks`,
+/// `walk_ops`, `setup_ops`) so the pipeline's `WalkTotals` consumes them
+/// unchanged. `[pcc:unverified]`.
+#[allow(clippy::too_many_arguments)]
+pub fn collect_relations_decomp<C: IndexCalculusCurve>(
+    curve: &C,
+    fb: &FactorBase<C::Elem>,
+    d1: &C::Elem,
+    d2: &C::Elem,
+    n: &BigUint,
+    count: usize,
+    params: &IcParams,
+    mut lp: Option<&mut LargePrimes>,
+    rng: &mut impl RngCore,
+) -> Result<(Vec<Relation>, SearchStats), HgError> {
+    if fb.is_empty() {
+        return Err(HgError::Unsupported("empty factor base"));
+    }
+    let mut stats = SearchStats::default();
+    let ops0 = curve.group_ops();
+    // Precompute the random step classes Sⱼ = uⱼ·D₁ + wⱼ·D₂ (two scalar
+    // multiplications each, once) so each trial costs one group addition.
+    let branches = params.branches.max(4);
+    let mut steps: Vec<DecompStep<C::Elem>> = Vec::with_capacity(branches);
+    for _ in 0..branches {
+        let u = random_below(rng, n);
+        let w = random_below(rng, n);
+        let elem = curve.add(&curve.scalar_mul(&u, d1), &curve.scalar_mul(&w, d2));
+        steps.push(DecompStep { u, w, elem });
+    }
+    stats.setup_ops = curve.group_ops() - ops0;
+    let walk0 = curve.group_ops();
+    let r = steps.len() as u64;
+
+    let mut relations: Vec<Relation> = Vec::with_capacity(count);
+    let mut seen: HashSet<Vec<(usize, i64)>> = HashSet::new();
+    // A sub-walk on the order-`n` subgroup closes a rho cycle after about
+    // √n steps; cap each sub-walk at a share of that so it re-seeds instead
+    // of looping (the cycle window catches shorter loops).
+    let max_walk_len = {
+        let approx = 2f64.powf(n.bits() as f64 / 2.0);
+        (approx / 4.0).clamp(64.0, 1.0e6) as u64
+    };
+
+    'walks: loop {
+        stats.walks += 1;
+        // Fresh start: one pair of scalar multiplications.
+        let mut alpha = random_below(rng, n);
+        let mut beta = random_below(rng, n);
+        let mut x = curve.add(
+            &curve.scalar_mul(&alpha, d1),
+            &curve.scalar_mul(&beta, d2),
+        );
+        let mut hits_this_walk = 0u64;
+        let mut steps_this_walk = 0u64;
+        let mut recent: VecDeque<u64> = VecDeque::with_capacity(CYCLE_WINDOW);
+        loop {
+            if relations.len() >= count {
+                break 'walks;
+            }
+            if stats.trials >= params.max_trials {
+                stats.exhausted = true;
+                break 'walks;
+            }
+            steps_this_walk += 1;
+            if steps_this_walk > max_walk_len {
+                continue 'walks;
+            }
+            let hx = curve.hash64(&x);
+            if recent.contains(&hx) {
+                continue 'walks; // cycle: re-seed from a fresh random class
+            }
+            if recent.len() == CYCLE_WINDOW {
+                recent.pop_front();
+            }
+            recent.push_back(hx);
+            stats.trials += 1;
+            if stats.trials.is_multiple_of(100_000) && std::env::var_os("HG_VERBOSE").is_some() {
+                eprintln!(
+                    "[ic/decomp] trials {} smooth {} relations {}/{} walks {} ops {}",
+                    stats.trials,
+                    stats.smooth,
+                    relations.len(),
+                    count,
+                    stats.walks,
+                    curve.group_ops() - walk0
+                );
+            }
+            // 1-smoothness oracle: R splits over the degree-`fb.bound` places.
+            if let Some(dec) = curve.decompose(&x, fb.bound, rng) {
+                stats.smooth += 1;
+                // Relation: Σ (+cᵢ) Pᵢ = α·D₁ + β·D₂.
+                let places: Vec<(PlaceKey, i64)> =
+                    dec.into_iter().map(|(k, c)| (k, c as i64)).collect();
+                if let Some(resolved) = resolve_places(fb, lp.as_deref_mut(), places) {
+                    // Merge any repeated columns (multiplicities).
+                    let mut coeffs: HashMap<usize, i64> = HashMap::new();
+                    for (i, c) in resolved {
+                        *coeffs.entry(i).or_insert(0) += c;
+                    }
+                    let mut v: Vec<(usize, i64)> =
+                        coeffs.into_iter().filter(|&(_, c)| c != 0).collect();
+                    v.sort_unstable();
+                    // R = identity with α = β = 0 is the empty relation.
+                    let trivial = v.is_empty() && alpha.is_zero() && beta.is_zero();
+                    if !trivial && seen.insert(v.clone()) {
+                        relations.push(Relation {
+                            coeffs: v,
+                            alpha: alpha.clone(),
+                            beta: beta.clone(),
+                        });
+                    } else {
+                        stats.duplicates += 1;
+                    }
+                }
+                hits_this_walk += 1;
+                if params.restart_every > 0 && hits_this_walk >= params.restart_every {
+                    continue 'walks;
+                }
+            }
+            // Step by one precomputed class: a single group addition, with the
+            // exponents tracked so R = α·D₁ + β·D₂ stays exact.
+            let j = (hx % r) as usize;
+            let st = &steps[j];
+            alpha = (&alpha + &st.u) % n;
+            beta = (&beta + &st.w) % n;
+            x = curve.add(&x, &st.elem);
+        }
+    }
+    stats.walk_ops = curve.group_ops() - walk0;
+    Ok((relations, stats))
+}
+
 // ── Order from the relation lattice ─────────────────────────────────────
 
 /// Primes just below `2^61` for Chinese remaindering.
@@ -1466,5 +1645,141 @@ mod tests {
         let d2 = c.scalar_mul(&kk, &d1);
         let rep = index_calculus_dlp(&c, &fb, &d1, &d2, &n, &params).unwrap();
         assert_eq!(rep.k, kk);
+    }
+
+    /// Plant a prime-order-`n` subgroup on a toy curve: return `(n, d1, d2, k)`
+    /// with `d2 = k·d1` and `ord(d1) = n`.
+    fn plant_toy(
+        c: &HyperellipticCurve,
+        fb: &FactorBase<Divisor>,
+        k_plant: u64,
+        seed: u64,
+    ) -> (BigUint, Divisor, Divisor, BigUint) {
+        let mut rng = StdRng::seed_from_u64(seed);
+        let params = IcParams {
+            extra_relations: 16,
+            seed: seed ^ 0x51,
+            ..Default::default()
+        };
+        let rep = index_calculus_group_order(c, fb, &params).unwrap();
+        let (n, cof) = largest_prime_factor(&rep.order, 1_000_000).unwrap();
+        assert!(n > BigUint::from(50u32), "need a non-trivial subgroup: n = {n}");
+        let mut d1 = c.identity();
+        while c.is_identity(&d1) {
+            d1 = c.scalar_mul(&cof, &c.random_element(2, &mut rng));
+        }
+        // n prime, n·d1 = 0 (cof·order kills the factor-base subgroup), d1 ≠ 0
+        // ⇒ ord(d1) = n, so logarithms are well defined modulo n.
+        assert!(c.is_identity(&c.scalar_mul(&n, &d1)));
+        let kk = BigUint::from(k_plant) % &n;
+        let d2 = c.scalar_mul(&kk, &d1);
+        (n, d1, d2, kk)
+    }
+
+    /// Check that `collect_relations_decomp` produces only relations that hold
+    /// in the group, with row weight bounded by the genus, mean ≤ g+2; that the
+    /// structured (dense-fallback) solver recovers the planted `k`; and that the
+    /// iterative Wiedemann solver — the decomposition path's main solver —
+    /// recovers `k` on at least one collection and never contradicts it, with no
+    /// dense core. Mirrors `weight_cap_bounds_row_weight_and_relations_hold`.
+    fn check_decomposition(c: &HyperellipticCurve, n: &BigUint, d1: &Divisor, d2: &Divisor, kk: &BigUint) {
+        use crate::highgenus::sparse::{solve_log_sparse, solve_log_wiedemann};
+        let g = c.genus() as usize;
+        let mut rng = StdRng::seed_from_u64(0xdec0);
+        let fb = build_factor_base(c, 1, &mut rng).unwrap();
+        let target = 3 * fb.len() + 32;
+        let mut wiedemann_successes = 0usize;
+        let mut dense_ok = false;
+        let mut validated_rows = false;
+        for coll_seed in 0..5u64 {
+            let params = IcParams {
+                branches: 24,
+                seed: coll_seed ^ 0xa11ce,
+                ..Default::default()
+            };
+            let mut crng = StdRng::seed_from_u64(coll_seed);
+            let (rels, stats) =
+                collect_relations_decomp(c, &fb, d1, d2, n, target, &params, None, &mut crng)
+                    .unwrap();
+            assert!(!rels.is_empty());
+            assert!(stats.smooth >= rels.len() as u64);
+            assert!(stats.trials >= stats.smooth);
+            if !validated_rows {
+                let mut weight_sum = 0usize;
+                for r in &rels {
+                    assert!(
+                        r.coeffs.len() <= g,
+                        "decomposition row weight {} exceeds genus {}: {:?}",
+                        r.coeffs.len(),
+                        g,
+                        r.coeffs
+                    );
+                    weight_sum += r.coeffs.len();
+                    // Relation holds in the group: Σ cᵢ Pᵢ = α·D₁ + β·D₂.
+                    let mut lhs = c.identity();
+                    for &(i, v) in &r.coeffs {
+                        let term =
+                            c.scalar_mul(&BigUint::from(v.unsigned_abs()), &fb.places[i].elem);
+                        lhs = c.add(&lhs, &if v < 0 { c.neg(&term) } else { term });
+                    }
+                    let rhs = c.add(&c.scalar_mul(&r.alpha, d1), &c.scalar_mul(&r.beta, d2));
+                    assert_eq!(lhs, rhs, "decomposition relation does not hold: {:?}", r.coeffs);
+                }
+                let mean = weight_sum as f64 / rels.len() as f64;
+                assert!(mean <= (g + 2) as f64, "mean row weight {mean} exceeds g+2");
+                validated_rows = true;
+            }
+            // Dense fallback (structured elimination) must recover k: this also
+            // proves the collected relations determine the logarithm.
+            let dense = solve_log_sparse(&rels, fb.len(), n);
+            if let Some(v) = dense.x {
+                assert_eq!(c.scalar_mul(&v, d1), *d2, "dense solve verifies in the group");
+                assert_eq!(&(v % n), kk, "dense solve matches the planted k");
+                dense_ok = true;
+            }
+            // Main path: iterative Wiedemann, no dense core.
+            let w = solve_log_wiedemann(&rels, fb.len(), n);
+            assert_eq!(w.stats.dense_rows, 0, "Wiedemann must not build a dense core");
+            assert!(w.stats.input_nonzeros > 0);
+            if let Some(v) = w.x {
+                assert!(w.stats.consistent);
+                assert_eq!(c.scalar_mul(&v, d1), *d2, "Wiedemann solve verifies in the group");
+                assert_eq!(&(v % n), kk, "Wiedemann solve matches the planted k");
+                wiedemann_successes += 1;
+            }
+        }
+        assert!(dense_ok, "structured elimination recovered the planted log");
+        assert!(
+            wiedemann_successes >= 1,
+            "iterative Wiedemann recovered the planted log on at least one collection"
+        );
+    }
+
+    /// Genus-3 hyperelliptic toy, known answer: plant `k` with `D₂ = k·D₁`.
+    #[test]
+    fn decomposition_genus_three_known_answer_and_wiedemann() {
+        // y² = x⁷ + x⁵ + 2x³ + 3x² + x + 1 over F_31 (genus 3, deg f = 7).
+        let k = Fp::new(31).unwrap();
+        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 3, 2, 0, 1, 0, 1], &k))
+            .unwrap();
+        assert_eq!(c.genus(), 3);
+        let mut rng = StdRng::seed_from_u64(7);
+        let fb = build_factor_base(&c, 1, &mut rng).unwrap();
+        assert!(fb.len() > c.genus() as usize + 2);
+        let (n, d1, d2, kk) = plant_toy(&c, &fb, 987_654, 7);
+        check_decomposition(&c, &n, &d1, &d2, &kk);
+    }
+
+    /// Genus-2 toy as a second check of the decomposition collector + solvers.
+    #[test]
+    fn decomposition_genus_two_known_answer() {
+        // y² = x⁵ + 3x³ + 2x² + x + 1 over F_23 (genus 2).
+        let k = Fp::new(23).unwrap();
+        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 2, 3, 0, 1], &k)).unwrap();
+        assert_eq!(c.genus(), 2);
+        let mut rng = StdRng::seed_from_u64(11);
+        let fb = build_factor_base(&c, 1, &mut rng).unwrap();
+        let (n, d1, d2, kk) = plant_toy(&c, &fb, 1_234_567, 11);
+        check_decomposition(&c, &n, &d1, &d2, &kk);
     }
 }
