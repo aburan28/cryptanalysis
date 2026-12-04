@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/bootstrap-percolation-result-20261204",
+  "branch_key": "codex__bootstrap-percolation-result-20261204",
+  "head": "30094dd808adace2dcd10b2997dec303ccc4ab62",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T083837Z",
+  "stamp": "20261204T083837Z-30094dd808ad",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__bootstrap-percolation-result-20261204:snapshots/20261204T083837Z-30094dd808ad/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__bootstrap-percolation-result-20261204/20261204T083837Z-30094dd808ad",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__bootstrap-percolation-result-20261204:snapshots/20261204T083837Z-30094dd808ad/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__bootstrap-percolation-result-20261204"
+  }
+}
