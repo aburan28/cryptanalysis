@@ -245,6 +245,19 @@ the surviving obligation is a `p^o(1)` implicit relation operator that
 supplies the alternatives without enumerating edges or point unknowns.
 [pcc:unverified]
 
+The [implicit section-incidence note](implicit_section_incidence_limit.md)
+constructs that operator for an explicit seed. Mapping a child `P=(x,y)` to
+`(x,(y+b)/(x-a))`, with the exact conjugate tangent limit, turns each
+arity-four section into a four-point affine line. Pair-line hashing therefore
+recovers all seed-contained sections in `O(B^2)` work and state. It agrees
+with exhaustive enumeration on every target and all 76 height panels over
+`p=11,31,53,61`, including 1,354 tangent-limit relations, with no rejected
+four-point bucket. The compression does not solve coverage: `B^4/p^2`
+mixing capacity requires `B=p^(1/2-o(1))`, charging exponent at least one for
+both the query and sparse seed-log linear algebra. The next obligation is a
+compressed large logged set and log functional, not another explicit small
+seed. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -263,6 +276,7 @@ supplies the alternatives without enumerating edges or point unknowns.
 | [Small-coordinate descent control](small_coordinate_descent_control.py) and [output](small_coordinate_descent_control.json) | Exact genus-two triple contraction census plus fixed- and growing-arity capacity ledgers for genera 2--7 |
 | [Arity-four height control](arity_four_height_control.py) and [output](arity_four_height_control.json) | Exhaustive normalized sections, direct Jacobian replay, strict contraction, and recursive height closure on four genus-two prime fields |
 | [Bootstrap-percolation ledger](bootstrap_percolation_ledger.py) and [output](bootstrap_percolation_ledger.json) | Exact AND--OR transition constants, fully charged exponents, genus 2--7 comparison, and finite calibration against the arity-four controls |
+| [Implicit section-incidence control](implicit_section_incidence_control.py) and [output](implicit_section_incidence_control.json) | Exact pair-line reconstruction versus exhaustive sections on every target and retained seed, including tangent and Weierstrass cases |
 
 ## Reproduce the exact checks
 
@@ -317,6 +331,9 @@ python3 -m py_compile "$fixture_dir/arity_four_height_control.py"
 python3 "$fixture_dir/bootstrap_percolation_ledger.py" |
   diff -u "$fixture_dir/bootstrap_percolation_ledger.json" -
 python3 -m py_compile "$fixture_dir/bootstrap_percolation_ledger.py"
+python3 "$fixture_dir/implicit_section_incidence_control.py" |
+  diff -u "$fixture_dir/implicit_section_incidence_control.json" -
+python3 -m py_compile "$fixture_dir/implicit_section_incidence_control.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
