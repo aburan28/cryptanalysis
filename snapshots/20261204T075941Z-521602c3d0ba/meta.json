@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/flat-descent-limit-20261204",
+  "branch_key": "codex__flat-descent-limit-20261204",
+  "head": "521602c3d0ba0e1bb3cc5568498a8dfcf102ffde",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T075941Z",
+  "stamp": "20261204T075941Z-521602c3d0ba",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__flat-descent-limit-20261204:snapshots/20261204T075941Z-521602c3d0ba/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__flat-descent-limit-20261204/20261204T075941Z-521602c3d0ba",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__flat-descent-limit-20261204:snapshots/20261204T075941Z-521602c3d0ba/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__flat-descent-limit-20261204"
+  }
+}
