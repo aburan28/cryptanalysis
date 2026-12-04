@@ -667,48 +667,88 @@ pub(crate) fn solve_log_sparse_with(
     let bits = n.bits() as u32;
     let (x, mut stats) = if let Some(n64) = n.to_u64() {
         if n64 < 2 {
-            (None, bad_modulus(relations))
+            (None, bad_modulus(relations.len()))
         } else {
             let ring = Mod64::new(n64);
-            let (x, s) = solve_core(&ring, relations, fb_size, cfg);
+            let rows = rows_from_relations(&ring, relations, fb_size);
+            let (x, s) = solve_core(&ring, rows, fb_size, cfg);
             (x.map(|v| ring.to_big(v)), s)
         }
     } else {
         match Fp::new_big(n) {
             Ok(f) => {
                 let ring = ModWide { f };
-                let (x, s) = solve_core(&ring, relations, fb_size, cfg);
+                let rows = rows_from_relations(&ring, relations, fb_size);
+                let (x, s) = solve_core(&ring, rows, fb_size, cfg);
                 (x.map(|v| ring.to_big(v)), s)
             }
-            Err(_) => (None, bad_modulus(relations)),
+            Err(_) => (None, bad_modulus(relations.len())),
         }
     };
     stats.modulus_bits = bits;
     SparseSolve { x, stats }
 }
 
-fn bad_modulus(relations: &[Relation]) -> SparseStats {
+/// A relation whose factor-base coefficients are residues modulo `n`,
+/// produced by folding a curve automorphism into the columns
+/// (`y_{σ^i P} = λ^i y_P`): the entry for the orbit representative carries
+/// `Σ c · λ^i mod n`.
+#[derive(Clone, Debug)]
+pub struct WeightedRelation {
+    pub coeffs: Vec<(usize, BigUint)>,
+    pub alpha: BigUint,
+    pub beta: BigUint,
+}
+
+/// [`solve_log_sparse`] for folded relations (coefficients already reduced
+/// modulo `n`). `fb_size` is the number of orbit-representative columns.
+pub fn solve_log_sparse_weighted(
+    relations: &[WeightedRelation],
+    fb_size: usize,
+    n: &BigUint,
+) -> SparseSolve {
+    let bits = n.bits() as u32;
+    let (x, mut stats) = if let Some(n64) = n.to_u64() {
+        if n64 < 2 {
+            (None, bad_modulus(relations.len()))
+        } else {
+            let ring = Mod64::new(n64);
+            let rows = rows_from_weighted(&ring, relations, fb_size);
+            let (x, s) = solve_core(&ring, rows, fb_size, &SolveConfig::default());
+            (x.map(|v| ring.to_big(v)), s)
+        }
+    } else {
+        match Fp::new_big(n) {
+            Ok(f) => {
+                let ring = ModWide { f };
+                let rows = rows_from_weighted(&ring, relations, fb_size);
+                let (x, s) = solve_core(&ring, rows, fb_size, &SolveConfig::default());
+                (x.map(|v| ring.to_big(v)), s)
+            }
+            Err(_) => (None, bad_modulus(relations.len())),
+        }
+    };
+    stats.modulus_bits = bits;
+    SparseSolve { x, stats }
+}
+
+fn bad_modulus(rows_in: usize) -> SparseStats {
     SparseStats {
-        rows_in: relations.len(),
+        rows_in,
         consistent: false,
         ..Default::default()
     }
 }
 
-fn solve_core<R: Ring>(
+/// Build the solver rows for ordinary relations (integer factor-base
+/// coefficients, reduced modulo `n`).
+fn rows_from_relations<R: Ring>(
     ring: &R,
     relations: &[Relation],
     fb_size: usize,
-    cfg: &SolveConfig,
-) -> (Option<R::E>, SparseStats) {
-    let mut stats = SparseStats {
-        rows_in: relations.len(),
-        consistent: true,
-        ..Default::default()
-    };
-    let switch_entries = cfg.dense_switch_entries * 8 / R::BYTES;
+) -> Vec<Row<R::E>> {
     let xcol = fb_size as u32;
-    let mut rows: Vec<Row<R::E>> = relations
+    relations
         .iter()
         .map(|r| {
             let mut m = BTreeMap::<u32, R::E>::new();
@@ -718,14 +758,61 @@ fn solve_core<R: Ring>(
             }
             let beta = ring.reduce_big(&r.beta);
             if !ring.is_zero(beta) {
-                m.insert(xcol, ring.neg(beta));
+                let e = m.entry(xcol).or_insert_with(|| ring.zero());
+                *e = ring.sub(*e, beta);
             }
             Row {
                 entries: m.into_iter().filter(|&(_, v)| !ring.is_zero(v)).collect(),
                 rhs: ring.reduce_big(&r.alpha),
             }
         })
-        .collect();
+        .collect()
+}
+
+/// Build the solver rows for folded relations, whose factor-base
+/// coefficients are residues modulo `n` (an automorphism multiplier
+/// `λ^i` has been folded in).
+fn rows_from_weighted<R: Ring>(
+    ring: &R,
+    relations: &[WeightedRelation],
+    fb_size: usize,
+) -> Vec<Row<R::E>> {
+    let xcol = fb_size as u32;
+    relations
+        .iter()
+        .map(|r| {
+            let mut m = BTreeMap::<u32, R::E>::new();
+            for (i, c) in &r.coeffs {
+                let e = m.entry(*i as u32).or_insert_with(|| ring.zero());
+                *e = ring.add(*e, ring.reduce_big(c));
+            }
+            let beta = ring.reduce_big(&r.beta);
+            if !ring.is_zero(beta) {
+                let e = m.entry(xcol).or_insert_with(|| ring.zero());
+                *e = ring.sub(*e, beta);
+            }
+            Row {
+                entries: m.into_iter().filter(|&(_, v)| !ring.is_zero(v)).collect(),
+                rhs: ring.reduce_big(&r.alpha),
+            }
+        })
+        .collect()
+}
+
+fn solve_core<R: Ring>(
+    ring: &R,
+    rows: Vec<Row<R::E>>,
+    fb_size: usize,
+    cfg: &SolveConfig,
+) -> (Option<R::E>, SparseStats) {
+    let mut stats = SparseStats {
+        rows_in: rows.len(),
+        consistent: true,
+        ..Default::default()
+    };
+    let switch_entries = DENSE_SWITCH_ENTRIES * 8 / R::BYTES;
+    let xcol = fb_size as u32;
+    let mut rows = rows;
     let mut alive: Vec<bool> = rows.iter().map(|r| !r.entries.is_empty()).collect();
     // A row 0 = rhs with rhs ≠ 0 is a contradiction in the input.
     if rows
@@ -1606,8 +1693,18 @@ mod tests {
             let field = Fp::new(n).unwrap();
             for seed in 0..4u64 {
                 let (rels, x) = planted(&field, 80, seed);
-                let (a, sa) = solve_core(&Mod64::new(n), &rels, 80, &cfg);
-                let (b, sb) = solve_core(&ModWide { f: field }, &rels, 80, &cfg);
+                let (a, sa) = solve_core(
+                    &Mod64 { n },
+                    rows_from_relations(&Mod64 { n }, &rels, 80),
+                    80,
+                    &cfg,
+                );
+                let (b, sb) = solve_core(
+                    &ModWide { f: field },
+                    rows_from_relations(&ModWide { f: field }, &rels, 80),
+                    80,
+                    &cfg,
+                );
                 assert_eq!(a.map(Fe::from_u64), b, "n = {n}, seed {seed}");
                 assert_eq!(sa, sb, "n = {n}, seed {seed}");
                 if n > 1_000 {
@@ -1836,8 +1933,18 @@ mod tests {
         for n in [1_000_003u64, u64::MAX - 58] {
             let field = Fp::new(n).unwrap();
             let (rels, x) = planted(&field, 300, 21);
-            let (a, sa) = solve_core(&Mod64::new(n), &rels, 300, &cfg);
-            let (b, sb) = solve_core(&ModWide { f: field }, &rels, 300, &cfg);
+            let (a, sa) = solve_core(
+                &Mod64 { n },
+                rows_from_relations(&Mod64 { n }, &rels, 300),
+                300,
+                &cfg,
+            );
+            let (b, sb) = solve_core(
+                &ModWide { f: field },
+                rows_from_relations(&ModWide { f: field }, &rels, 300),
+                300,
+                &cfg,
+            );
             assert_eq!(sa.method, SolveMethod::Wiedemann);
             assert_eq!(sb.method, SolveMethod::Wiedemann);
             assert_eq!(a.map(Fe::from_u64), b, "n = {n}");
