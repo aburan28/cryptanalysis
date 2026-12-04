@@ -1,0 +1,326 @@
+{
+  "ambiguity": {
+    "16": {
+      "hidden_scalar_interval": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 16,
+        "weighted_mean": 2.0
+      },
+      "hidden_scalar_residue": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 16,
+        "weighted_mean": 2.0
+      },
+      "matched_random_balanced": {
+        "maximum": 16,
+        "median": 16,
+        "minimum": 15,
+        "used_buckets": 16,
+        "weighted_mean": 15.976654910895416
+      },
+      "mumford_u0": {
+        "maximum": 16,
+        "median": 14,
+        "minimum": 4,
+        "used_buckets": 16,
+        "weighted_mean": 14.70803033613183
+      },
+      "mumford_u1": {
+        "maximum": 16,
+        "median": 15,
+        "minimum": 5,
+        "used_buckets": 16,
+        "weighted_mean": 15.203208389251271
+      },
+      "mumford_u_linear": {
+        "maximum": 16,
+        "median": 15,
+        "minimum": 5,
+        "used_buckets": 16,
+        "weighted_mean": 15.117131175681159
+      },
+      "mumford_v0": {
+        "maximum": 16,
+        "median": 16,
+        "minimum": 11,
+        "used_buckets": 16,
+        "weighted_mean": 15.798913891576417
+      },
+      "mumford_v1": {
+        "maximum": 16,
+        "median": 16,
+        "minimum": 9,
+        "used_buckets": 16,
+        "weighted_mean": 15.868481008707594
+      }
+    },
+    "2": {
+      "hidden_scalar_interval": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 2,
+        "weighted_mean": 2.0
+      },
+      "hidden_scalar_residue": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 2,
+        "weighted_mean": 2.0
+      },
+      "matched_random_balanced": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 2,
+        "weighted_mean": 2.0
+      },
+      "mumford_u0": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 2,
+        "weighted_mean": 2.0
+      },
+      "mumford_u1": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 2,
+        "weighted_mean": 2.0
+      },
+      "mumford_u_linear": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 2,
+        "weighted_mean": 2.0
+      },
+      "mumford_v0": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 2,
+        "weighted_mean": 2.0
+      },
+      "mumford_v1": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 2,
+        "weighted_mean": 2.0
+      }
+    },
+    "4": {
+      "hidden_scalar_interval": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 4,
+        "weighted_mean": 2.0
+      },
+      "hidden_scalar_residue": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 4,
+        "weighted_mean": 2.0
+      },
+      "matched_random_balanced": {
+        "maximum": 4,
+        "median": 4,
+        "minimum": 4,
+        "used_buckets": 4,
+        "weighted_mean": 4.0
+      },
+      "mumford_u0": {
+        "maximum": 4,
+        "median": 4,
+        "minimum": 4,
+        "used_buckets": 4,
+        "weighted_mean": 4.0
+      },
+      "mumford_u1": {
+        "maximum": 4,
+        "median": 4,
+        "minimum": 4,
+        "used_buckets": 4,
+        "weighted_mean": 4.0
+      },
+      "mumford_u_linear": {
+        "maximum": 4,
+        "median": 4,
+        "minimum": 4,
+        "used_buckets": 4,
+        "weighted_mean": 4.0
+      },
+      "mumford_v0": {
+        "maximum": 4,
+        "median": 4,
+        "minimum": 4,
+        "used_buckets": 4,
+        "weighted_mean": 4.0
+      },
+      "mumford_v1": {
+        "maximum": 4,
+        "median": 4,
+        "minimum": 4,
+        "used_buckets": 4,
+        "weighted_mean": 4.0
+      }
+    },
+    "8": {
+      "hidden_scalar_interval": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 8,
+        "weighted_mean": 2.0
+      },
+      "hidden_scalar_residue": {
+        "maximum": 2,
+        "median": 2,
+        "minimum": 2,
+        "used_buckets": 8,
+        "weighted_mean": 2.0
+      },
+      "matched_random_balanced": {
+        "maximum": 8,
+        "median": 8,
+        "minimum": 8,
+        "used_buckets": 8,
+        "weighted_mean": 8.0
+      },
+      "mumford_u0": {
+        "maximum": 8,
+        "median": 8,
+        "minimum": 6,
+        "used_buckets": 8,
+        "weighted_mean": 7.975031990262476
+      },
+      "mumford_u1": {
+        "maximum": 8,
+        "median": 8,
+        "minimum": 8,
+        "used_buckets": 8,
+        "weighted_mean": 8.0
+      },
+      "mumford_u_linear": {
+        "maximum": 8,
+        "median": 8,
+        "minimum": 8,
+        "used_buckets": 8,
+        "weighted_mean": 8.0
+      },
+      "mumford_v0": {
+        "maximum": 8,
+        "median": 8,
+        "minimum": 8,
+        "used_buckets": 8,
+        "weighted_mean": 8.0
+      },
+      "mumford_v1": {
+        "maximum": 8,
+        "median": 8,
+        "minimum": 8,
+        "used_buckets": 8,
+        "weighted_mean": 8.0
+      }
+    }
+  },
+  "exact_prime_cycle_partitions": [
+    {
+      "compatible_block_sizes": [
+        [
+          5
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "merge_compatible": 2,
+      "partitions": 52,
+      "prime": 5
+    },
+    {
+      "compatible_block_sizes": [
+        [
+          7
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "merge_compatible": 2,
+      "partitions": 877,
+      "prime": 7
+    }
+  ],
+  "group": {
+    "curve": "y^2=x^5+16x^4+20x^3+14x^2+12x+4",
+    "field_prime": 31,
+    "generator": {
+      "u": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ]
+    },
+    "jacobian_order": 1253,
+    "subgroup_order": 179
+  },
+  "question": "Can a computable coarse partition support exact or low-ambiguity Wagner merges on a prime-order Jacobian subgroup?",
+  "schema": "prime-field-wagner-partition-control/v1",
+  "scope": [
+    "The hidden-scalar labels are oracle positive controls and are not computable from a DLP input.",
+    "The Mumford and random rows are exhaustive on one 179-element toy subgroup; they are not an asymptotic lower bound.",
+    "Wall time is not measured and no performance claim is made."
+  ],
+  "wagner_model": {
+    "1024": {
+      "depth_log2": 31,
+      "exponent_in_group_order": 0.0615234375,
+      "leaf_lists_log2": 31,
+      "list_length_log2": 32.0,
+      "work_log2_model": 63.0
+    },
+    "128": {
+      "depth_log2": 10,
+      "exponent_in_group_order": 0.1690340909090909,
+      "leaf_lists_log2": 10,
+      "list_length_log2": 11.636363636363637,
+      "work_log2_model": 21.636363636363637
+    },
+    "256": {
+      "depth_log2": 15,
+      "exponent_in_group_order": 0.12109375,
+      "leaf_lists_log2": 15,
+      "list_length_log2": 16.0,
+      "work_log2_model": 31.0
+    },
+    "512": {
+      "depth_log2": 22,
+      "exponent_in_group_order": 0.08644701086956522,
+      "leaf_lists_log2": 22,
+      "list_length_log2": 22.26086956521739,
+      "work_log2_model": 44.26086956521739
+    }
+  }
+}
