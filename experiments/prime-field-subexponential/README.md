@@ -120,6 +120,25 @@ at sixteen buckets it has `A=16,D/B>=15.625`. Thus the computable coarse
 labels are essentially the complete incidence relation, while the useful
 two-valued law remains confined to near-element resolution. [pcc:unverified]
 
+## Torsion-character protocol
+
+The [torsion-character note](torsion_character_limit.md) tests whether small
+auxiliary torsion or a pairing can supply the missing coarse character. A
+prime-order source has no nontrivial homomorphism to a target whose order is
+not divisible by that prime. A nontrivial pairing therefore lands in the full
+order-`r` roots of unity and inherits embedding degree `ord_r(p)`. The frozen
+ledger computes this degree for the existing fixtures and locates the
+target-field `L(1/3)` boundary; it records no timings. [pcc:unverified]
+
+The exact fixture ledger separates the special and generic-looking cases. The
+order-seven witness has embedding degree one. The prime components of orders
+233, 179, 2719, and 2083 have degrees 232, 89, 1359, and 1041 respectively,
+equal to one-half or all of `r-1`. The constant-free target-field proxy trends
+to exponent zero for constant and logarithmic degree, remains bounded away
+from zero at `k=(log p)^2/(log log p)^2`, and grows above that boundary. Thus
+pairings retain the proved special-family result but do not provide a uniform
+coarse character for generic fixed-genus inputs. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -129,6 +148,7 @@ two-valued law remains confined to near-element resolution. [pcc:unverified]
 | [Differential-state script](wagner_differential_control.py) and [output](wagner_differential_control.json) | Exhaustive support of `q(x+y)` with and without carrying `q(x-y)` on the order-179 fixture |
 | [Cross-field differential script](wagner_differential_crossfield.py) and [output](wagner_differential_crossfield.json) | Exact eight-bucket replication on prime-order groups 233, 179, and 2719 |
 | [Kummer incidence script](kummer_incidence_control.py) and [output](kummer_incidence_control.json) | Forward ambiguity, reverse degree, balance, and granularity for exact and coarse Kummer labels |
+| [Torsion-character ledger](torsion_character_ledger.py) and [output](torsion_character_ledger.json) | Exact fixture embedding degrees and a symbolic target-field complexity boundary |
 
 ## Reproduce the exact checks
 
@@ -156,6 +176,9 @@ python3 -m py_compile "$fixture_dir/wagner_differential_crossfield.py"
 python3 "$fixture_dir/kummer_incidence_control.py" |
   diff -u "$fixture_dir/kummer_incidence_control.json" -
 python3 -m py_compile "$fixture_dir/kummer_incidence_control.py"
+python3 "$fixture_dir/torsion_character_ledger.py" |
+  diff -u "$fixture_dir/torsion_character_ledger.json" -
+python3 -m py_compile "$fixture_dir/torsion_character_ledger.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
