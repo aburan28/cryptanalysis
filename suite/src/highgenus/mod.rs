@@ -42,6 +42,7 @@ pub mod cantor;
 pub mod cm_jacobi;
 pub mod ext;
 pub mod fastwalk;
+pub mod fold;
 pub mod fp;
 pub mod fpext;
 pub mod ic;

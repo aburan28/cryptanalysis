@@ -170,6 +170,10 @@ struct IcArgs {
     /// The logarithm of the D2 of --reuse-relations (checked: K·D1 must equal that file's D2).
     #[arg(long, requires = "reuse_relations")]
     reuse_log: Option<String>,
+    /// Do not fold the curve automorphism into the index-calculus columns
+    /// (the hyperelliptic involution, or y -> zeta*y on the plane quartics).
+    #[arg(long)]
+    no_fold: bool,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -385,6 +389,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
                     .map_err(|_| format!("usage: --reuse-log {k:?} is not a decimal integer"))
             })
             .transpose()?,
+        fold: !ic.no_fold,
     })
 }
 

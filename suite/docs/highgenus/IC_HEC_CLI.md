@@ -268,6 +268,33 @@ trial division and Brent rho; an unfactored order is an error.
 
 Every run replays a sample of its relations in the group (`--replay`).
 
+### Automorphism folding (`--no-fold`)
+
+A one-point model carries a group automorphism `σ` that fixes `∞`: the
+hyperelliptic involution `ι: (x, y) ↦ (x, −y − h)` (order 2), and the
+superelliptic cover map `τ: (x, y) ↦ (x, ζ_m y)` when `ζ_m ∈ F_q` (order
+`m`). On the prime-order subgroup `σ` acts as multiplication by an `m`-th
+root of unity `λ` with `σ(D₁) = [λ]D₁`, so `y_{σ^i P} = λ^i y_P (mod N)`
+and every place orbit `{σ^i P}` folds to **one** column: a place `σ^i P`
+used with coefficient `c` contributes `c·λ^i (mod N)` to the
+representative's column. This shrinks the unknown count by the orbit size
+— up to `×2` (hyperelliptic, `λ = −1`), `×3` (Picard `y³ = f₄`) or `×4`
+(`y⁴ = f₃`) — so proportionally fewer relations are needed. `λ` is read
+off `σ(D₁) = [λ]D₁` over the roots of unity; if none matches (`σ` not
+`F_q`-rational, or not acting as a scalar), folding is declined. The log
+is still verified by a scalar multiplication, so an invalid fold cannot
+pass ([`fold.rs`](../../src/highgenus/fold.rs)).
+
+Folding is enabled automatically only for the **line-relation**
+(plane-quartic) regime, where relation collection binds the wall and
+reducing the unknown count is a measured end-to-end speed-up. For
+**walk** relations (hyperelliptic) the cost is the irreducible
+dense-core tangle at a roughly fixed fraction of the factor base, which
+the `±1` relabelling does not shrink, so the automatic fold is off there.
+`--no-fold` turns it off everywhere. The `fold` report section records
+whether it applied, the automorphism order, the column reduction and the
+orbit-size histogram.
+
 ## Factor-base bound
 
 Unless `--bound` is given, `B` minimizes `predicted trials + places²/256` (a
@@ -398,7 +425,8 @@ relation-file hashes and the C124 history.
 (relation source, bound, candidates), `factor_base` (size, by degree),
 `relations` (vertical, homogeneous, anchored, line and walk counters,
 measured and predicted smooth rates, replay, `walk_engine`, `walk_threads`,
-`resumed_from_file`), `large_primes`,
+`resumed_from_file`, `fold` (applied, automorphism order, `λ` bits, original and
+representative columns, column reduction, orbit histogram), `large_primes`,
 `linear_algebra` (rows, columns, sparse eliminations, dense core or
 Wiedemann finish),
 `index_calculus` (recovered `k`, verified, matches planted, group operations,

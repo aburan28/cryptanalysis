@@ -840,6 +840,27 @@ impl SuperellipticCurve {
         self.reduce_once(&self.reduce_once(ideal))
     }
 
+    /// The ring automorphism `φ_ζ : y ↦ ζ y` (`ζ` an `m`-th root of unity
+    /// in `F_q`) applied to an ideal: in the basis `b_j = y^j / D_j`,
+    /// `φ_ζ(b_j) = ζ^j b_j`, so the `j`-th coordinate of every generator is
+    /// scaled by `ζ^j = zeta_pows[j]`; the scaled generators are re-reduced
+    /// to a canonical ideal. `φ_ζ(I)` is again an ideal because `φ_ζ` fixes
+    /// the order `O` (`y^m = F` has coefficients in `x` only).
+    pub fn scale_y(&self, ideal: &Ideal, zeta_pows: &[Fe]) -> Ideal {
+        let k = &self.field;
+        let gens: Vec<Elt> = ideal
+            .rows
+            .iter()
+            .map(|row| {
+                row.iter()
+                    .enumerate()
+                    .map(|(j, p)| p.mul_scalar(zeta_pows[j], k))
+                    .collect()
+            })
+            .collect();
+        self.canonical(&self.hnf(gens))
+    }
+
     // ── Places ─────────────────────────────────────────────────────────
 
     /// Places (prime ideals of residue degree one over `π`) above the monic
