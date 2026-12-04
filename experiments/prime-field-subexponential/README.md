@@ -195,6 +195,14 @@ retains exponent one. Hence neither many small adaptive bases nor a shared
 atom table turns the moving-frame construction into `p^o(1)` setup.
 [pcc:unverified]
 
+The [flat-descent note](flat_descent_limit.md) tests avoiding all precomputed
+logs by recursively decomposing the target-dependent atoms. Each rewrite
+replaces degree-one points by degree-one points, so no norm or degree falls.
+The frozen mixing ledger records that subexponential depth explores only
+`p^o(1)` atoms; generic cycles still appear at `p^(1/2)` and full coverage at
+`p`. A structured recursion with a new monotone invariant remains outside
+this model. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
