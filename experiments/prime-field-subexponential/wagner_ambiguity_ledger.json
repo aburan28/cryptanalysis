@@ -1,0 +1,352 @@
+{
+  "constant_ambiguity": {
+    "1": {
+      "1024": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 32.0,
+        "depth": 31,
+        "exponent_in_group_order": 0.0615234375,
+        "work_log2": 63.0
+      },
+      "128": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 11.636363636363637,
+        "depth": 10,
+        "exponent_in_group_order": 0.1690340909090909,
+        "work_log2": 21.636363636363637
+      },
+      "2048": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 45.51111111111111,
+        "depth": 44,
+        "exponent_in_group_order": 0.04370659722222223,
+        "work_log2": 89.51111111111112
+      },
+      "256": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 16.0,
+        "depth": 15,
+        "exponent_in_group_order": 0.12109375,
+        "work_log2": 31.0
+      },
+      "512": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 22.26086956521739,
+        "depth": 22,
+        "exponent_in_group_order": 0.08644701086956522,
+        "work_log2": 44.26086956521739
+      }
+    },
+    "16": {
+      "1024": {
+        "ambiguity_log2": 4.0,
+        "bucket_log2": 73.14285714285714,
+        "depth": 13,
+        "exponent_in_group_order": 0.13490513392857142,
+        "work_log2": 138.14285714285714
+      },
+      "128": {
+        "ambiguity_log2": 4.0,
+        "bucket_log2": 25.6,
+        "depth": 4,
+        "exponent_in_group_order": 0.35625,
+        "work_log2": 45.6
+      },
+      "2048": {
+        "ambiguity_log2": 4.0,
+        "bucket_log2": 102.4,
+        "depth": 19,
+        "exponent_in_group_order": 0.09638671875,
+        "work_log2": 197.4
+      },
+      "256": {
+        "ambiguity_log2": 4.0,
+        "bucket_log2": 36.57142857142857,
+        "depth": 6,
+        "exponent_in_group_order": 0.26004464285714285,
+        "work_log2": 66.57142857142857
+      },
+      "512": {
+        "ambiguity_log2": 4.0,
+        "bucket_log2": 51.2,
+        "depth": 9,
+        "exponent_in_group_order": 0.187890625,
+        "work_log2": 96.2
+      }
+    },
+    "2": {
+      "1024": {
+        "ambiguity_log2": 1.0,
+        "bucket_log2": 44.52173913043478,
+        "depth": 22,
+        "exponent_in_group_order": 0.08644701086956522,
+        "work_log2": 88.52173913043478
+      },
+      "128": {
+        "ambiguity_log2": 1.0,
+        "bucket_log2": 16.0,
+        "depth": 7,
+        "exponent_in_group_order": 0.234375,
+        "work_log2": 30.0
+      },
+      "2048": {
+        "ambiguity_log2": 1.0,
+        "bucket_log2": 64.0,
+        "depth": 31,
+        "exponent_in_group_order": 0.0615234375,
+        "work_log2": 126.0
+      },
+      "256": {
+        "ambiguity_log2": 1.0,
+        "bucket_log2": 23.272727272727273,
+        "depth": 10,
+        "exponent_in_group_order": 0.1690340909090909,
+        "work_log2": 43.27272727272727
+      },
+      "512": {
+        "ambiguity_log2": 1.0,
+        "bucket_log2": 32.0,
+        "depth": 15,
+        "exponent_in_group_order": 0.12109375,
+        "work_log2": 62.0
+      }
+    },
+    "4": {
+      "1024": {
+        "ambiguity_log2": 2.0,
+        "bucket_log2": 56.888888888888886,
+        "depth": 17,
+        "exponent_in_group_order": 0.10536024305555555,
+        "work_log2": 107.88888888888889
+      },
+      "128": {
+        "ambiguity_log2": 2.0,
+        "bucket_log2": 18.285714285714285,
+        "depth": 6,
+        "exponent_in_group_order": 0.28348214285714285,
+        "work_log2": 36.285714285714285
+      },
+      "2048": {
+        "ambiguity_log2": 2.0,
+        "bucket_log2": 78.76923076923077,
+        "depth": 25,
+        "exponent_in_group_order": 0.07508263221153846,
+        "work_log2": 153.76923076923077
+      },
+      "256": {
+        "ambiguity_log2": 2.0,
+        "bucket_log2": 28.444444444444443,
+        "depth": 8,
+        "exponent_in_group_order": 0.2048611111111111,
+        "work_log2": 52.44444444444444
+      },
+      "512": {
+        "ambiguity_log2": 2.0,
+        "bucket_log2": 39.38461538461539,
+        "depth": 12,
+        "exponent_in_group_order": 0.14723557692307693,
+        "work_log2": 75.38461538461539
+      }
+    }
+  },
+  "interpretation": {
+    "A": "maximum carried merge-state ambiguity per level",
+    "B": "balanced bucket count with log2(B)=n/(a+1)",
+    "a": "merge-tree depth",
+    "n": "log2 of prime subgroup order"
+  },
+  "model": "log2(work)=a+n/(a+1)+a*log2(A)",
+  "power_ambiguity": {
+    "0.0": {
+      "1024": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 32.0,
+        "depth": 31,
+        "exponent_in_group_order": 0.0615234375,
+        "work_log2": 63.0
+      },
+      "128": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 11.636363636363637,
+        "depth": 10,
+        "exponent_in_group_order": 0.1690340909090909,
+        "work_log2": 21.636363636363637
+      },
+      "2048": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 45.51111111111111,
+        "depth": 44,
+        "exponent_in_group_order": 0.04370659722222223,
+        "work_log2": 89.51111111111112
+      },
+      "256": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 16.0,
+        "depth": 15,
+        "exponent_in_group_order": 0.12109375,
+        "work_log2": 31.0
+      },
+      "512": {
+        "ambiguity_log2": 0.0,
+        "bucket_log2": 22.26086956521739,
+        "depth": 22,
+        "exponent_in_group_order": 0.08644701086956522,
+        "work_log2": 44.26086956521739
+      }
+    },
+    "0.25": {
+      "1024": {
+        "ambiguity_log2": 9.142857142857142,
+        "bucket_log2": 36.57142857142857,
+        "depth": 27,
+        "exponent_in_group_order": 0.30315290178571425,
+        "work_log2": 310.4285714285714
+      },
+      "128": {
+        "ambiguity_log2": 3.2,
+        "bucket_log2": 12.8,
+        "depth": 9,
+        "exponent_in_group_order": 0.3953125,
+        "work_log2": 50.6
+      },
+      "2048": {
+        "ambiguity_log2": 13.128205128205128,
+        "bucket_log2": 52.51282051282051,
+        "depth": 38,
+        "exponent_in_group_order": 0.2877854567307692,
+        "work_log2": 589.3846153846154
+      },
+      "256": {
+        "ambiguity_log2": 4.571428571428571,
+        "bucket_log2": 18.285714285714285,
+        "depth": 13,
+        "exponent_in_group_order": 0.35435267857142855,
+        "work_log2": 90.71428571428571
+      },
+      "512": {
+        "ambiguity_log2": 6.4,
+        "bucket_log2": 25.6,
+        "depth": 19,
+        "exponent_in_group_order": 0.32460937500000003,
+        "work_log2": 166.20000000000002
+      }
+    },
+    "0.5": {
+      "1024": {
+        "ambiguity_log2": 22.26086956521739,
+        "bucket_log2": 44.52173913043478,
+        "depth": 22,
+        "exponent_in_group_order": 0.5432235054347826,
+        "work_log2": 556.2608695652174
+      },
+      "128": {
+        "ambiguity_log2": 8.0,
+        "bucket_log2": 16.0,
+        "depth": 7,
+        "exponent_in_group_order": 0.6171875,
+        "work_log2": 79.0
+      },
+      "2048": {
+        "ambiguity_log2": 32.0,
+        "bucket_log2": 64.0,
+        "depth": 31,
+        "exponent_in_group_order": 0.53076171875,
+        "work_log2": 1087.0
+      },
+      "256": {
+        "ambiguity_log2": 11.636363636363637,
+        "bucket_log2": 23.272727272727273,
+        "depth": 10,
+        "exponent_in_group_order": 0.5845170454545455,
+        "work_log2": 149.63636363636365
+      },
+      "512": {
+        "ambiguity_log2": 16.0,
+        "bucket_log2": 32.0,
+        "depth": 15,
+        "exponent_in_group_order": 0.560546875,
+        "work_log2": 287.0
+      }
+    },
+    "0.75": {
+      "1024": {
+        "ambiguity_log2": 48.0,
+        "bucket_log2": 64.0,
+        "depth": 15,
+        "exponent_in_group_order": 0.7802734375,
+        "work_log2": 799.0
+      },
+      "128": {
+        "ambiguity_log2": 16.0,
+        "bucket_log2": 21.333333333333332,
+        "depth": 5,
+        "exponent_in_group_order": 0.8307291666666666,
+        "work_log2": 106.33333333333333
+      },
+      "2048": {
+        "ambiguity_log2": 66.78260869565217,
+        "bucket_log2": 89.04347826086956,
+        "depth": 22,
+        "exponent_in_group_order": 0.7716117527173912,
+        "work_log2": 1580.2608695652173
+      },
+      "256": {
+        "ambiguity_log2": 24.0,
+        "bucket_log2": 32.0,
+        "depth": 7,
+        "exponent_in_group_order": 0.80859375,
+        "work_log2": 207.0
+      },
+      "512": {
+        "ambiguity_log2": 34.90909090909091,
+        "bucket_log2": 46.54545454545455,
+        "depth": 10,
+        "exponent_in_group_order": 0.7922585227272727,
+        "work_log2": 405.6363636363636
+      }
+    },
+    "1.0": {
+      "1024": {
+        "ambiguity_log2": 512.0,
+        "bucket_log2": 512.0,
+        "depth": 1,
+        "exponent_in_group_order": 1.0009765625,
+        "work_log2": 1025.0
+      },
+      "128": {
+        "ambiguity_log2": 64.0,
+        "bucket_log2": 64.0,
+        "depth": 1,
+        "exponent_in_group_order": 1.0078125,
+        "work_log2": 129.0
+      },
+      "2048": {
+        "ambiguity_log2": 1024.0,
+        "bucket_log2": 1024.0,
+        "depth": 1,
+        "exponent_in_group_order": 1.00048828125,
+        "work_log2": 2049.0
+      },
+      "256": {
+        "ambiguity_log2": 128.0,
+        "bucket_log2": 128.0,
+        "depth": 1,
+        "exponent_in_group_order": 1.00390625,
+        "work_log2": 257.0
+      },
+      "512": {
+        "ambiguity_log2": 256.0,
+        "bucket_log2": 256.0,
+        "depth": 1,
+        "exponent_in_group_order": 1.001953125,
+        "work_log2": 513.0
+      }
+    }
+  },
+  "schema": "prime-field-wagner-ambiguity-ledger/v1",
+  "scope": [
+    "This is a conditional operation-count model, not a construction of the required partition ladder.",
+    "The A^a factor assumes every ambiguous continuation is retained and verified.",
+    "No wall time is measured and no performance claim is made."
+  ]
+}

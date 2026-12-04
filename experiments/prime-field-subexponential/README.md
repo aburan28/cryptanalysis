@@ -2,10 +2,58 @@
 
 The [research note](prime_field_subexponential.md) gives written arguments for an embedding-degree-one family of absolutely simple genus-two Jacobians and an order-free complexity bound for growing imaginary hyperelliptic genus. It also proves a coverage threshold for sums over a small random factor base and reduces fixed-genus index calculus to finding those sums. The general inversion algorithm remains open. The genus-two pairing reduction is classical, and the family argument assumes that the curve and subgroup are supplied. [pcc:unverified]
 
+## Wagner merge-partition protocol
+
+A generalized-birthday tree would give subexponential work if the large
+prime-order Jacobian component exposed a computable ladder of balanced coarse
+partitions whose cells compose under addition. The exact algebraic question is
+whether the cell of `x + y` is determined by the cells of `x` and `y`. Such a
+partition is a group congruence; on a prime-order cyclic component it must be
+either the one-cell partition or equality. The remaining experimental question
+is whether natural Mumford-coordinate partitions have sufficiently small
+*ambiguity* to support a branching analogue.
+
+For completeness, let `x ~ y` mean that `x` and `y` share a cell. Merge
+compatibility makes `~` stable under addition. The cell `H` of zero is closed
+under addition; finiteness supplies additive inverses, so `H` is a subgroup.
+Adding `-y` to `x ~ y` gives `x-y` in `H`, and adding `y` to `x-y ~ 0` gives
+the converse. Thus the cells are exactly the cosets of `H`. A group of prime
+order has only `H={0}` and `H=G`, proving the exact obstruction.
+
+The prospective control uses the existing genus-two curve over `F_31` and its
+prime-order 179 subgroup. For 2, 4, 8, and 16 buckets it exhausts every ordered
+pair and records the number of possible output buckets. Hidden scalar residue
+and interval labels are oracle positive controls; a seeded balanced random
+labeling is the negative control. The prediction is that hidden scalar labels
+have constant ambiguity while each computable Mumford coefficient has full or
+near-full ambiguity. This prediction is falsified if a natural coordinate
+family retains subpolynomial output ambiguity as the bucket count grows. The
+run is capped at this fixed 179-element subgroup, records no timings, and makes
+no asymptotic claim. [pcc:unverified]
+
+The exhaustive result supports the prediction. At 8 buckets every tested
+Mumford coefficient had weighted ambiguity at least 7.975, and at 16 buckets
+the range was 14.708--15.868; the balanced-random control was 15.977. Both
+hidden-scalar controls stayed at ambiguity 2. The exact census found only the
+one-cell and equality partitions among all 52 partitions of a 5-cycle and all
+877 partitions of a 7-cycle. This rules out exact coarse Wagner merges on a
+prime-order component and rejects these natural coordinates as low-ambiguity
+surrogates on the toy instance. It does not rule out a different computable
+approximate quotient or prove an asymptotic lower bound. [pcc:unverified]
+
+The [ambiguity ledger](wagner_ambiguity_limit.md) converts this observation
+into a conditional exponent criterion. If a depth-`a` merge carries at most
+`A` compatible states, the modeled work is
+`2^a N^(1/(a+1)) A^a`. Hence a subexponential route requires
+`a log(A)=o(log N)`. Constant ambiguity is admissible; ambiguity comparable
+to the bucket count is not. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
 | [Evaluation-code script](subexp_code_check.py) and [output](subexp_code_check.json) | Evaluation-code rank versus direct Jacobian addition on 3,906 subsets of a fixed point list over $\mathbb F_{29}$ |
+| [Wagner partition script](wagner_partition_control.py) and [output](wagner_partition_control.json) | Exact partition census and exhaustive merge ambiguity on a prime-order 179 subgroup over $\mathbb F_{31}$ |
+| [Wagner ambiguity ledger](wagner_ambiguity_ledger.py) | Conditional exponent accounting for ambiguity retained through a merge tree |
 
 ## Reproduce the exact checks
 
@@ -18,6 +66,12 @@ replay_dir="$(mktemp -d)"
   diff -u "$fixture_dir/frey_ruck_witness.txt" "$replay_dir/frey_ruck_witness.txt"
 ./sage -python "$fixture_dir/subexp_code_check.py" > "$replay_dir/subexp_code_check.json" &&
   diff -u "$fixture_dir/subexp_code_check.json" "$replay_dir/subexp_code_check.json"
+python3 "$fixture_dir/wagner_partition_control.py" |
+  diff -u "$fixture_dir/wagner_partition_control.json" -
+python3 -m py_compile "$fixture_dir/wagner_partition_control.py"
+python3 "$fixture_dir/wagner_ambiguity_ledger.py" |
+  diff -u "$fixture_dir/wagner_ambiguity_ledger.json" -
+python3 -m py_compile "$fixture_dir/wagner_ambiguity_ledger.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
