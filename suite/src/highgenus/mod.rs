@@ -40,6 +40,7 @@ pub mod c34;
 pub mod cantor;
 pub mod cm_jacobi;
 pub mod ext;
+pub mod fold;
 pub mod fp;
 pub mod fpext;
 pub mod ic;
