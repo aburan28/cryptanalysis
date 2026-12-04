@@ -182,6 +182,12 @@ struct IcArgs {
     /// bottleneck; ignored with folding or large primes).
     #[arg(long)]
     wiedemann: bool,
+    /// Restart the Enge–Gaudry walk before its accumulated support exceeds this
+    /// many places (0 = the classic unbounded walk). A small cap bounds each
+    /// relation's row weight to about this plus the genus, shrinking the dense
+    /// linear-algebra core at the cost of walk amortisation.
+    #[arg(long, default_value_t = 0)]
+    weight_cap: usize,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -400,6 +406,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         fold: !ic.no_fold,
         ph_bsgs_bits: ic.bsgs_below_bits,
         wiedemann: ic.wiedemann,
+        weight_cap: ic.weight_cap,
     })
 }
 
