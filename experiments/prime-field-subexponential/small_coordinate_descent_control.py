@@ -30,6 +30,7 @@ def affine_points(curve):
 def threshold_row(curve, points, jacobian_order, threshold):
     children = [point for point in points if centered_height(point["x"], curve.p) <= threshold]
     child_classes = {point["class"] for point in children}
+    target_classes = {point["class"] for point in points}
     sums = set()
     admitted = 0
     for left, middle, right in combinations(children, 3):
@@ -39,6 +40,7 @@ def threshold_row(curve, points, jacobian_order, threshold):
         sums.add(curve.add(curve.add(left["class"], middle["class"]), right["class"]))
 
     outside = [point["class"] for point in points if point["class"] not in child_classes]
+    all_hits = sum(target in sums for target in target_classes)
     outside_hits = sum(target in sums for target in outside)
     load = admitted / jacobian_order
     reference = 1.0 - exp(-load)
@@ -49,6 +51,8 @@ def threshold_row(curve, points, jacobian_order, threshold):
         "admitted_distinct_x_triples": admitted,
         "distinct_sum_classes": len(sums),
         "triple_load_per_jacobian_class": load,
+        "degree_one_targets": len(target_classes),
+        "degree_one_targets_reached": all_hits,
         "degree_one_targets_outside_child_set": len(outside),
         "outside_targets_reached": outside_hits,
         "outside_coverage_fraction": observed,
