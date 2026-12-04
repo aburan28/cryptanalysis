@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/arity-four-height-20261204",
+  "branch_key": "codex__arity-four-height-20261204",
+  "head": "021f3d2830b10b0fb19b8fef4c6da7afdfbc280d",
+  "upstream": "",
+  "unpushed_commits": 4,
+  "worktree": "/workspace/fixed-genus-inversion-20261204",
+  "host": "230ace942345",
+  "user": "agent",
+  "created_utc": "20261204T082649Z",
+  "stamp": "20261204T082649Z-021f3d2830b1",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__arity-four-height-20261204:snapshots/20261204T082649Z-021f3d2830b1/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__arity-four-height-20261204/20261204T082649Z-021f3d2830b1",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__arity-four-height-20261204:snapshots/20261204T082649Z-021f3d2830b1/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__arity-four-height-20261204"
+  }
+}
