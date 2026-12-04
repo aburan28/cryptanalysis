@@ -41,11 +41,19 @@ prime-order component and rejects these natural coordinates as low-ambiguity
 surrogates on the toy instance. It does not rule out a different computable
 approximate quotient or prove an asymptotic lower bound. [pcc:unverified]
 
+The [ambiguity ledger](wagner_ambiguity_limit.md) converts this observation
+into a conditional exponent criterion. If a depth-`a` merge carries at most
+`A` compatible states, the modeled work is
+`2^a N^(1/(a+1)) A^a`. Hence a subexponential route requires
+`a log(A)=o(log N)`. Constant ambiguity is admissible; ambiguity comparable
+to the bucket count is not. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
 | [Evaluation-code script](subexp_code_check.py) and [output](subexp_code_check.json) | Evaluation-code rank versus direct Jacobian addition on 3,906 subsets of a fixed point list over $\mathbb F_{29}$ |
 | [Wagner partition script](wagner_partition_control.py) and [output](wagner_partition_control.json) | Exact partition census and exhaustive merge ambiguity on a prime-order 179 subgroup over $\mathbb F_{31}$ |
+| [Wagner ambiguity ledger](wagner_ambiguity_ledger.py) | Conditional exponent accounting for ambiguity retained through a merge tree |
 
 ## Reproduce the exact checks
 
@@ -61,6 +69,9 @@ replay_dir="$(mktemp -d)"
 python3 "$fixture_dir/wagner_partition_control.py" |
   diff -u "$fixture_dir/wagner_partition_control.json" -
 python3 -m py_compile "$fixture_dir/wagner_partition_control.py"
+python3 "$fixture_dir/wagner_ambiguity_ledger.py" |
+  diff -u "$fixture_dir/wagner_ambiguity_ledger.json" -
+python3 -m py_compile "$fixture_dir/wagner_ambiguity_ledger.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]
