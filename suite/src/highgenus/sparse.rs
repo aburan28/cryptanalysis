@@ -362,6 +362,207 @@ impl Ring for Mod128 {
     }
 }
 
+/// Little-endian 3-limb (192-bit) helpers for [`Mod192`].
+#[inline(always)]
+fn ge3(a: &[u64; 3], b: &[u64; 3]) -> bool {
+    for i in (0..3).rev() {
+        if a[i] != b[i] {
+            return a[i] > b[i];
+        }
+    }
+    true
+}
+
+#[inline(always)]
+fn sub3(a: &[u64; 3], b: &[u64; 3]) -> [u64; 3] {
+    let mut r = [0u64; 3];
+    let mut borrow = 0u64;
+    for i in 0..3 {
+        let (d, b1) = a[i].overflowing_sub(b[i]);
+        let (d, b2) = d.overflowing_sub(borrow);
+        r[i] = d;
+        borrow = (b1 | b2) as u64;
+    }
+    r
+}
+
+/// `F_n` for an odd prime `2^127 ≤ n < 2^191` on three-limb Montgomery
+/// residues (`R = 2^192`, CIOS reduction): 24-byte elements and fixed
+/// three-limb products, instead of the heap-backed four-limb [`ModWide`].
+/// This is the linear-algebra ring for the C155 subgroup (155-bit `r`).
+struct Mod192 {
+    n: [u64; 3],
+    n_big: BigUint,
+    /// `n − 2`, the Fermat inverse exponent.
+    n_minus_2: BigUint,
+    /// `−n[0]^{-1} mod 2^64`.
+    n0inv: u64,
+    /// `R² mod n`.
+    r2: [u64; 3],
+    /// `R mod n` (Montgomery one).
+    one: [u64; 3],
+}
+
+impl Mod192 {
+    fn new(n: &BigUint) -> Option<Mod192> {
+        let bits = n.bits();
+        if !(128..=191).contains(&bits) || !n.bit(0) {
+            return None;
+        }
+        let limbs = |v: &BigUint| -> [u64; 3] {
+            let d = v.to_u64_digits();
+            let mut r = [0u64; 3];
+            r[..d.len().min(3)].copy_from_slice(&d[..d.len().min(3)]);
+            r
+        };
+        let n_limbs = limbs(n);
+        // Newton iteration for n[0]^{-1} mod 2^64 (6 steps: 1→2→…→64 bits).
+        let mut inv = 1u64;
+        for _ in 0..6 {
+            inv = inv.wrapping_mul(2u64.wrapping_sub(n_limbs[0].wrapping_mul(inv)));
+        }
+        let r = (BigUint::one() << 192u32) % n;
+        let r2 = (&r * &r) % n;
+        Some(Mod192 {
+            n: n_limbs,
+            n_big: n.clone(),
+            n_minus_2: n - 2u32,
+            n0inv: inv.wrapping_neg(),
+            r2: limbs(&r2),
+            one: limbs(&r),
+        })
+    }
+
+    /// CIOS Montgomery product: `a·b·R^{-1} mod n`, result in `[0, n)`.
+    #[inline]
+    fn mont_mul(&self, a: [u64; 3], b: [u64; 3]) -> [u64; 3] {
+        let nn = self.n;
+        let mut t = [0u64; 4]; // three limbs plus one carry limb
+        for &bi in &b {
+            // t += a · bᵢ
+            let mut carry = 0u64;
+            for j in 0..3 {
+                let s = t[j] as u128 + a[j] as u128 * bi as u128 + carry as u128;
+                t[j] = s as u64;
+                carry = (s >> 64) as u64;
+            }
+            let s = t[3] as u128 + carry as u128;
+            t[3] = s as u64;
+            let t_ext = (s >> 64) as u64;
+            // m = t[0]·(−n⁻¹) mod 2^64; t = (t + m·n) >> 64.
+            let m = t[0].wrapping_mul(self.n0inv);
+            let s0 = t[0] as u128 + m as u128 * nn[0] as u128;
+            let mut carry = (s0 >> 64) as u64;
+            for j in 1..3 {
+                let s = t[j] as u128 + m as u128 * nn[j] as u128 + carry as u128;
+                t[j - 1] = s as u64;
+                carry = (s >> 64) as u64;
+            }
+            let s = t[3] as u128 + carry as u128;
+            t[2] = s as u64;
+            t[3] = t_ext + (s >> 64) as u64;
+        }
+        let r = [t[0], t[1], t[2]];
+        // The CIOS result is < 2n < 2^192, so t[3] = 0 and one subtract suffices.
+        if t[3] != 0 || ge3(&r, &nn) {
+            sub3(&r, &nn)
+        } else {
+            r
+        }
+    }
+
+    fn pow(&self, a: [u64; 3], e: &BigUint) -> [u64; 3] {
+        let mut r = self.one;
+        let mut base = a;
+        for i in 0..e.bits() {
+            if e.bit(i) {
+                r = self.mont_mul(r, base);
+            }
+            base = self.mont_mul(base, base);
+        }
+        r
+    }
+
+    fn to_mont(&self, v: &BigUint) -> [u64; 3] {
+        let m = v % &self.n_big;
+        let d = m.to_u64_digits();
+        let mut limbs = [0u64; 3];
+        limbs[..d.len().min(3)].copy_from_slice(&d[..d.len().min(3)]);
+        self.mont_mul(limbs, self.r2)
+    }
+}
+
+impl Ring for Mod192 {
+    type E = [u64; 3];
+    const BYTES: usize = 24;
+    #[inline]
+    fn zero(&self) -> [u64; 3] {
+        [0; 3]
+    }
+    #[inline]
+    fn is_zero(&self, a: [u64; 3]) -> bool {
+        a == [0; 3]
+    }
+    #[inline]
+    fn add(&self, a: [u64; 3], b: [u64; 3]) -> [u64; 3] {
+        let mut s = [0u64; 3];
+        let mut carry = 0u64;
+        for i in 0..3 {
+            let (v, c1) = a[i].overflowing_add(b[i]);
+            let (v, c2) = v.overflowing_add(carry);
+            s[i] = v;
+            carry = (c1 | c2) as u64;
+        }
+        // a, b < n < 2^191 ⇒ a+b < 2^192, no carry out of three limbs.
+        if ge3(&s, &self.n) {
+            sub3(&s, &self.n)
+        } else {
+            s
+        }
+    }
+    #[inline]
+    fn sub(&self, a: [u64; 3], b: [u64; 3]) -> [u64; 3] {
+        if ge3(&a, &b) {
+            sub3(&a, &b)
+        } else {
+            sub3(&self.n, &sub3(&b, &a))
+        }
+    }
+    #[inline]
+    fn neg(&self, a: [u64; 3]) -> [u64; 3] {
+        if a == [0; 3] {
+            a
+        } else {
+            sub3(&self.n, &a)
+        }
+    }
+    #[inline]
+    fn mul(&self, a: [u64; 3], b: [u64; 3]) -> [u64; 3] {
+        self.mont_mul(a, b)
+    }
+    fn inv(&self, a: [u64; 3]) -> [u64; 3] {
+        self.pow(a, &self.n_minus_2)
+    }
+    fn reduce_i64(&self, v: i64) -> [u64; 3] {
+        // |v| < 2^63 < n, so v mod n is v or n − |v|.
+        let mag = [v.unsigned_abs(), 0, 0];
+        let m = if v >= 0 { mag } else { sub3(&self.n, &mag) };
+        self.mont_mul(m, self.r2)
+    }
+    fn reduce_big(&self, v: &BigUint) -> [u64; 3] {
+        self.to_mont(v)
+    }
+    fn to_big(&self, a: [u64; 3]) -> BigUint {
+        // Leave Montgomery form: a·1·R^{-1} = a·R^{-1}.
+        let r = self.mont_mul(a, [1, 0, 0]);
+        BigUint::from(r[0]) + (BigUint::from(r[1]) << 64u32) + (BigUint::from(r[2]) << 128u32)
+    }
+    #[inline]
+    fn is_one(&self, a: [u64; 3]) -> bool {
+        a == self.one
+    }
+}
+
 /// A row: sorted `(column, value)` with nonzero values, plus its right side.
 #[derive(Clone, Debug)]
 struct Row<E> {
@@ -466,7 +667,18 @@ pub fn solve_log_sparse_with(
             (x.map(|v| ring.to_big(v)), s)
         }
     } else {
-        if let Some(ring) = Mod128::new(n).filter(|_| crate::highgenus::fp::is_probable_prime(n)) {
+        let prime = crate::highgenus::fp::is_probable_prime(n);
+        if let Some(ring) = Mod128::new(n).filter(|_| prime) {
+            let rows = rows_from_relations(&ring, relations, fb_size);
+            let (x, s) = solve_core(&ring, rows, fb_size, iterative);
+            let mut s = s;
+            s.modulus_bits = bits;
+            return SparseSolve {
+                x: x.map(|v| ring.to_big(v)),
+                stats: s,
+            };
+        }
+        if let Some(ring) = Mod192::new(n).filter(|_| prime) {
             let rows = rows_from_relations(&ring, relations, fb_size);
             let (x, s) = solve_core(&ring, rows, fb_size, iterative);
             let mut s = s;
@@ -1501,7 +1713,10 @@ mod tests {
                     solved += 1;
                 }
             }
-            assert!(solved >= 9, "n={n}: Wiedemann determined x in only {solved}/12");
+            assert!(
+                solved >= 9,
+                "n={n}: Wiedemann determined x in only {solved}/12"
+            );
         }
     }
 
@@ -1534,11 +1749,14 @@ mod tests {
         }
     }
 
-    /// Planted systems modulo 128-, 255- and 256-bit primes recover `x`.
+    /// Planted systems modulo 127-, 155- (C155, via `Mod192`), 255- and
+    /// 256-bit primes recover `x` through the public dispatch.
     #[test]
     fn recovers_planted_logs_modulo_wide_primes() {
         let primes = [
             (BigUint::from(1u32) << 127u32) - 1u32,
+            BigUint::parse_bytes(b"22835963083295358096932727763065266972881541089", 10)
+                .unwrap(),
             (BigUint::from(1u32) << 255u32) - 19u32,
             // P-256 group order (prime, 256 bits).
             BigUint::parse_bytes(
@@ -1663,11 +1881,117 @@ mod tests {
             for seed in 0..3u64 {
                 let (rels, _) = planted(&field, 90, 300 + seed);
                 let (a, sa) = solve_core(&ring, rows_from_relations(&ring, &rels, 90), 90, false);
-                let (b, sb) =
-                    solve_core(&ModWide { f: field }, rows_from_relations(&ModWide { f: field }, &rels, 90), 90, false);
+                let (b, sb) = solve_core(
+                    &ModWide { f: field },
+                    rows_from_relations(&ModWide { f: field }, &rels, 90),
+                    90,
+                    false,
+                );
                 assert_eq!(a.map(|v| ring.to_big(v)), b.map(|v| v.to_biguint()));
                 assert_eq!(sa, sb, "{n}, seed {seed}");
             }
+        }
+    }
+
+    /// `Mod192` (three-limb Montgomery) agrees with the four-limb `ModWide`
+    /// on arithmetic and on a planted solve, across the 128–191-bit range
+    /// and on the C155 subgroup prime `r`.
+    #[test]
+    fn mod192_agrees_with_the_wide_ring() {
+        use crate::highgenus::fp::is_probable_prime;
+        let next_prime = |start: BigUint| -> BigUint {
+            let mut c = start | BigUint::one();
+            while !is_probable_prime(&c) {
+                c += 2u32;
+            }
+            c
+        };
+        let c155_r =
+            BigUint::parse_bytes(b"22835963083295358096932727763065266972881541089", 10).unwrap();
+        let primes = [
+            next_prime(BigUint::one() << 128u32), // low end (128 bits)
+            c155_r,                               // the C155 subgroup (155 bits)
+            next_prime((BigUint::one() << 190u32) + 3u32), // high end (190 bits)
+        ];
+        for n in &primes {
+            assert!((128..=191).contains(&n.bits()), "{} bits", n.bits());
+            let field = Fp::new_big(n).unwrap();
+            let ring = Mod192::new(n).expect("odd prime in 2^127..2^191");
+            assert!(
+                Mod128::new(n).is_none(),
+                "Mod192 range must not overlap Mod128"
+            );
+            let mut rng = StdRng::seed_from_u64(23);
+            for _ in 0..200 {
+                let a = field.random(&mut rng);
+                let b = field.random(&mut rng);
+                let (ma, mb) = (
+                    ring.reduce_big(&a.to_biguint()),
+                    ring.reduce_big(&b.to_biguint()),
+                );
+                assert_eq!(ring.to_big(ring.mul(ma, mb)), field.mul(a, b).to_biguint());
+                assert_eq!(ring.to_big(ring.add(ma, mb)), field.add(a, b).to_biguint());
+                assert_eq!(ring.to_big(ring.sub(ma, mb)), field.sub(a, b).to_biguint());
+                assert_eq!(ring.to_big(ring.neg(ma)), field.neg(a).to_biguint());
+                if !ring.is_zero(ma) {
+                    assert_eq!(ring.to_big(ring.mul(ring.inv(ma), ma)), BigUint::one());
+                }
+            }
+            assert!(ring.is_one(ring.reduce_i64(1)));
+            assert_eq!(ring.to_big(ring.reduce_i64(-1)), n - 1u32);
+            for seed in 0..3u64 {
+                let (rels, _) = planted(&field, 90, 400 + seed);
+                let (a, sa) = solve_core(&ring, rows_from_relations(&ring, &rels, 90), 90, false);
+                let (b, sb) = solve_core(
+                    &ModWide { f: field },
+                    rows_from_relations(&ModWide { f: field }, &rels, 90),
+                    90,
+                    false,
+                );
+                assert_eq!(a.map(|v| ring.to_big(v)), b.map(|v| v.to_biguint()));
+                assert_eq!(sa, sb, "{n}, seed {seed}");
+            }
+        }
+    }
+
+    /// Seeded A/B of the three-limb `Mod192` ring against the four-limb
+    /// `ModWide`, on identical planted systems modulo the C155 subgroup
+    /// prime. The elimination path is fixed by sparsity (not by the field
+    /// values), so both rings do the same mulmods and the wall-time ratio is
+    /// the ring speedup. Ignored by default; run with
+    /// `cargo test --release --lib mod192_vs_modwide -- --ignored --nocapture`.
+    #[test]
+    #[ignore = "benchmark; run explicitly with --ignored --nocapture"]
+    fn mod192_vs_modwide_bench() {
+        let n =
+            BigUint::parse_bytes(b"22835963083295358096932727763065266972881541089", 10).unwrap();
+        let field = Fp::new_big(&n).unwrap();
+        let ring = Mod192::new(&n).unwrap();
+        let wide = ModWide { f: field };
+        println!("C155 subgroup, {} bits; Mod192 vs ModWide", n.bits());
+        for &(fb, iterative) in &[(400usize, false), (3000usize, true), (8000usize, true)] {
+            let (rels, _) = planted(&field, fb, 900 + fb as u64);
+            let t = std::time::Instant::now();
+            let (x192, s192) =
+                solve_core(&ring, rows_from_relations(&ring, &rels, fb), fb, iterative);
+            let dt192 = t.elapsed().as_secs_f64();
+            let t = std::time::Instant::now();
+            let (xw, sw) = solve_core(&wide, rows_from_relations(&wide, &rels, fb), fb, iterative);
+            let dtw = t.elapsed().as_secs_f64();
+            assert_eq!(x192.map(|v| ring.to_big(v)), xw.map(|v| v.to_biguint()));
+            assert_eq!(s192.mulmods, sw.mulmods);
+            let path = if s192.wiedemann_dim > 0 {
+                format!("wiedemann dim {}", s192.wiedemann_dim)
+            } else if s192.dense_rows > 0 {
+                format!("dense {}×{}", s192.dense_rows, s192.dense_columns)
+            } else {
+                "elimination".into()
+            };
+            println!(
+                "fb {fb:>5} [{path}] mulmods {:>12}  Mod192 {dt192:7.3}s  ModWide {dtw:7.3}s  speedup {:.2}x",
+                s192.mulmods,
+                dtw / dt192.max(1e-9)
+            );
         }
     }
 

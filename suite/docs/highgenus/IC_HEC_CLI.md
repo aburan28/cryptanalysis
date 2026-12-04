@@ -359,7 +359,9 @@ most 63, the walk runs on a dedicated engine,
   `c ≠ 1` is replaced by its isomorphic monic model `X = c·x`, `Y = c^g·y`
   (`F(X) = c^{2g} f(X/c)`, `H(X) = c^g h(X/c)`); given `--d1/--d2` are
   mapped the same way, and `shape.curve` records the given equation.
-- **Linear algebra.** Moduli below `2^127` use a two-limb Montgomery ring.
+- **Linear algebra.** Moduli below `2^127` use a two-limb Montgomery ring
+  (`Mod128`); primes `2^127 ≤ N < 2^191` use a three-limb one (`Mod192`,
+  the C155 subgroup's ring); wider primes use the four-limb `ModWide`.
   From 20,000 columns (`HG_SPARSE_ITERATIVE_MIN` overrides), structured
   elimination stops where `live columns × live entries` is smallest and
   Wiedemann's algorithm finishes the system that is left, `A z = b` with
