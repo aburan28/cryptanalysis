@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261204T0520Z-hec-sparse-la-wiedemann-ab",
+  "latest_record": "20261204T0555Z-hec-weightcap-ab",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 51,
+    "measured": 52,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -1793,6 +1793,75 @@
         }
       ],
       "problem": "hec-g3-linear-algebra-dense-vs-wiedemann",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.53,
+      "latest": 1.53,
+      "latest_derived": {},
+      "metric": "cap12_over_cap0_dense_cols",
+      "points": [
+        {
+          "commit": "426195f82324",
+          "date": "2026-12-04",
+          "derived": {},
+          "n": 3,
+          "record": "20261204T0555Z-hec-weightcap-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative: capping the Enge-Gaudry walk to sparse relations enlarges the structured-elimination dense core (nb38 1.53x) and raises end-to-end cost (mulmods 2.78x, wall 3.22x) vs the cap=0 dense walk. Dense walk relations are load-bearing. 27 runs, all verified. [pcc:unverified].",
+          "value": 1.53
+        }
+      ],
+      "problem": "hec-g3-walk-weight-cap-dense-core",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.78,
+      "latest": 2.78,
+      "latest_derived": {},
+      "metric": "cap12_over_cap0_mulmods",
+      "points": [
+        {
+          "commit": "426195f82324",
+          "date": "2026-12-04",
+          "derived": {},
+          "n": 3,
+          "record": "20261204T0555Z-hec-weightcap-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative: capping the Enge-Gaudry walk to sparse relations enlarges the structured-elimination dense core (nb38 1.53x) and raises end-to-end cost (mulmods 2.78x, wall 3.22x) vs the cap=0 dense walk. Dense walk relations are load-bearing. 27 runs, all verified. [pcc:unverified].",
+          "value": 2.78
+        }
+      ],
+      "problem": "hec-g3-walk-weight-cap-dense-core",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3.22,
+      "latest": 3.22,
+      "latest_derived": {},
+      "metric": "cap12_over_cap0_total_wall",
+      "points": [
+        {
+          "commit": "426195f82324",
+          "date": "2026-12-04",
+          "derived": {},
+          "n": 3,
+          "record": "20261204T0555Z-hec-weightcap-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative: capping the Enge-Gaudry walk to sparse relations enlarges the structured-elimination dense core (nb38 1.53x) and raises end-to-end cost (mulmods 2.78x, wall 3.22x) vs the cap=0 dense walk. Dense walk relations are load-bearing. 27 runs, all verified. [pcc:unverified].",
+          "value": 3.22
+        }
+      ],
+      "problem": "hec-g3-walk-weight-cap-dense-core",
       "unit": "ratio"
     },
     {
