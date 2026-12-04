@@ -155,4 +155,26 @@ theorem seven_term_budget {p B : ℝ} (hp : 0 < p) (hB : B = p ^ ((1 : ℝ) / 6)
   · rw [hB, ← Real.rpow_natCast, ← Real.rpow_mul hp.le]
     norm_num
 
+/-- Relation-term exponent for an `m`-term relation at `B = p^(1/(m-1))`
+with a `B^c` oracle: `1 + (c - (m-1))/(m-1) = c/(m-1)`. -/
+theorem relation_term_exponent {m : ℕ} (hm : 1 < m) {c : ℝ} :
+    (1 : ℝ) + (c - ((m : ℝ) - 1)) / ((m : ℝ) - 1) = c / ((m : ℝ) - 1) := by
+  have hm1 : (1 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  have h : ((m : ℝ) - 1) ≠ 0 := by linarith
+  field_simp
+  ring
+
+/-- Six-term IC cost gate.  If a decomposition oracle costs `B^c` and the
+six-term relation supply uses `B = p^(1/5)`, the relation term is `p^(c/5)`
+and the `B^2` linear-algebra term is `p^(2/5)`.  A `p^(2/5)` total bound
+therefore requires `c <= 2`.  The Dec-2026 sparse PKM measurements give
+`c ~= 4.73` for `m = 6` (`(6,2) -> (6,3)`), so the measured relation-term
+exponent is about `0.95`, not `0.4`. -/
+theorem m6_six_term_cost_gate {c : ℝ} : c / 5 ≤ (2 : ℝ) / 5 ↔ c ≤ 2 := by
+  constructor <;> intro h <;> linarith
+
+/-- Numeric check of the measured `m=6` gap: `c ~= 4.73` gives total
+exponent `~= 0.946`, above the `2/5` target. -/
+example : (4.73 : ℝ) / 5 > 2 / 5 := by norm_num
+
 end TraceTensorGate
