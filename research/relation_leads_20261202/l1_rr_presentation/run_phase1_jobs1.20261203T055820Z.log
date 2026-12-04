@@ -1,0 +1,10 @@
+2026-12-03T05:58:20Z start lead-rr-presentation record=/home/user/cryptanalysis/benchmarks/records/20261203T0558Z-pkm-rr-presentation-phase1-jobs1.json
+== LEAD-pkm-rr-presentation-20261202 phase 1 (memory ceiling 12.0 GiB) ==
+  pkm-m2 baseline: running
+  pkm-m2 baseline -> ok in 1967.027 s, peak 6.8582 GiB
+  pkm-m2 lead: running
+  pkm-m2 lead -> ok in 805.54 s, peak 2.2548 GiB
+  pkm-m3 baseline: running
+  pkm-m3 baseline -> timeout in 3600.503 s, peak 8.3125 GiB
+  pkm-m3 lead: running
+2026-12-03T13:40:27Z note: the sweep process died with the container (last cell write 08:13:02Z); no verdict. See runs/LEAD-pkm-rr-presentation-20261202/20261203T055820Z-phase1/ABORTED.md

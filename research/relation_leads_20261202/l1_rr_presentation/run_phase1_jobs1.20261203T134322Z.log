@@ -1,0 +1,10 @@
+export BENCHREC=benchmarks/records/20261203T1343Z-pkm-rr-presentation-phase1-jobs1.json
+2026-12-03T13:43:23Z start lead-rr-presentation record=benchmarks/records/20261203T1343Z-pkm-rr-presentation-phase1-jobs1.json receipt=/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs/launch-rr-presentation-20261203T134322Z.json
+== LEAD-pkm-rr-presentation-20261202 phase 1 (memory ceiling 12.0 GiB) ==
+  pkm-m2 baseline: running
+  pkm-m2 baseline -> ok in 1878.131 s, peak 6.8587 GiB
+  pkm-m2 lead: running
+  pkm-m2 lead -> ok in 770.692 s, peak 2.2416 GiB
+  pkm-m3 baseline: running
+  pkm-m3 baseline -> timeout in 3600.219 s, peak 8.2655 GiB
+  pkm-m3 lead: running
