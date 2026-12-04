@@ -1,0 +1,15 @@
+  hyperelliptic  g=3   p=31 N=15 bits  B=1 |FB|=28 walk  trials=283 verified=true (0.97s)
+                       in additions (c_J = 209 products): IC 2450, rho 1899
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (4516 of them): 1.29 / 1.53 / 3.67 (IC above rho)
+  hyperelliptic  g=4   p=31 N=19 bits  B=1 |FB|=35 walk  trials=1214 verified=true (0.04s)
+                       order phase: 0.01s, 542 group ops, 119943 mulmods mod the CRT primes
+                       in additions (c_J = 403 products): IC 4762, rho 2135
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (123664 of them): 2.23 / 8.02 / 60.16 (IC above rho)
+  hyperelliptic  g=5   p=31 N=17 bits  B=1 |FB|=24 walk  trials=228587 verified=true (1.82s)
+                       order phase: 1.77s, 10485 group ops, 72798 mulmods mod the CRT primes
+                       in additions (c_J = 693 products): IC 173127, rho 2190
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (76742 of them): 79.06 / 82.57 / 114.11 (IC above rho)
+  hyperelliptic  g=6   p=31 N=25 bits  B=1 |FB|=37 walk  trials=56019 verified=true (2.75s)
+                       order phase: 0.52s, 885 group ops, 143719 mulmods mod the CRT primes
+                       in additions (c_J = 1044 products): IC 40425, rho 5291
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (148569 of them): 7.64 / 10.45 / 35.72 (IC above rho)

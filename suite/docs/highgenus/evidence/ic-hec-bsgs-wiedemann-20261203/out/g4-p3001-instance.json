@@ -1,0 +1,51 @@
+{
+  "f": [
+    2136,
+    2838,
+    2572,
+    1947,
+    2856,
+    107,
+    2618,
+    2423,
+    2226,
+    1
+  ],
+  "field": 3001,
+  "instance": null,
+  "note": "the group order is not known before relations are collected (it comes from the relation lattice): use `ic hec run`",
+  "operation": "hec-instance",
+  "order": null,
+  "order_source": null,
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "curve": "y^2 = x^9 + 2226*x^8 + 2423*x^7 + 2618*x^6 + 107*x^5 + 2856*x^4 + 1947*x^3 + 2572*x^2 + 2838*x + 2136 over F_3001",
+    "deg_f": 9,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_3001",
+    "genus": 4,
+    "h": null,
+    "line_degree": 4,
+    "line_residual_degree": 4,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 3001,
+    "plane_quartic": false,
+    "q": "3001",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "179f75446579dddc07e40230047cd77f0110fb74ffdb90afd64eaab5eee2f6fc",
+    "git_commit": "68ac6e9b01b488a1e7a0dc0a06b7580a0e148245",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "stopped"
+}

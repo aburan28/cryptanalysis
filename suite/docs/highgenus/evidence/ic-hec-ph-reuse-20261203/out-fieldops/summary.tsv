@@ -1,0 +1,19 @@
+g12-f5	0	0.40	run --genus 12 --p 5 --source random --seed 1 --subgroup full
+g16-f5	0	1.24	run --genus 16 --p 5 --source random --seed 1 --subgroup full
+g16-f5-rho	0	2.61	run --genus 16 --p 5 --source random --seed 1 --subgroup full --rho
+g16-f7	0	6.22	run --genus 16 --p 7 --source random --seed 2 --subgroup full
+g28-f3	0	9.96	run --genus 28 --p 3 --source random --seed 1 --subgroup full
+g32-f3	0	34.71	run --genus 32 --subgroup full
+g20-f7	0	109.55	run --genus 20 --p 7 --source random --seed 1 --subgroup full
+g4-f211-b4	0	0.29	run --genus 4 --p 211 --order-from lattice --subgroup full --bsgs-below-bits 4
+g3-j1-b7	0	0.28	run --genus 3 --seed 1 --subgroup full --bsgs-below-bits 7
+g4-j4-b6	0	0.21	run --genus 4 --seed 4 --subgroup full --bsgs-below-bits 6
+g4-j6-b7	0	0.26	run --genus 4 --seed 6 --subgroup full --bsgs-below-bits 7
+g5-j2-b9	0	0.38	run --genus 5 --seed 2 --subgroup full --bsgs-below-bits 9
+g16-f5-supplied	0	1.13	run --genus 16 --p 5 --source random --seed 1 --run-seed 7 --d1 2,0,4,4,0,2,1,2,2,2,0,4,1,3,1,3,1:0,3,0,2,4,1,1,0,3,2,1,1,1,0,2,4 --d2 4,1,0,1,0,1,1,3,3,1,4,1,0,4,3,3,1:0,4,1,4,4,0,0,2,0,3,1,3,1,2,3,2
+g32-f3-supplied	0	32.11	run --genus 32 --run-seed 7 --d1 2,2,0,1,2,1,2,2,1,1,1,0,0,2,1,1,2,1,1,1,2,1,0,0,1,1,1,0,0,2,0,2,1:2,0,2,1,2,0,1,1,2,1,2,2,2,0,0,1,0,2,0,0,1,0,0,2,0,0,1,0,2,0,2,1 --d2 1,0,0,2,1,1,2,2,1,1,0,1,2,2,1,1,0,1,0,1,2,1,1,0,1,0,0,2,2,1,1,1:1,1,0,1,0,1,2,2,2,2,1,1,2,2,1,1,2,1,1,0,0,1,2,1,0,1,0,1,2,2,1
+g12-f5-rho	0	0.80	run --genus 12 --p 5 --source random --seed 1 --subgroup full --rho
+g4-f211-b4-rho	0	0.30	run --genus 4 --p 211 --order-from lattice --subgroup full --bsgs-below-bits 4 --rho
+g3-j1-b7-rho	0	0.31	run --genus 3 --seed 1 --subgroup full --bsgs-below-bits 7 --rho
+g4-j6-b7-rho	0	0.29	run --genus 4 --seed 6 --subgroup full --bsgs-below-bits 7 --rho
+g5-j2-b9-rho	0	0.60	run --genus 5 --seed 2 --subgroup full --bsgs-below-bits 9 --rho

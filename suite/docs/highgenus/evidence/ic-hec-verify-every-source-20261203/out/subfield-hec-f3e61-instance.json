@@ -1,0 +1,141 @@
+{
+  "f": [
+    2,
+    1,
+    2,
+    1,
+    0,
+    1
+  ],
+  "field": 3,
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          "2827936289194715610473626530545771666",
+          "2837618607108697469194473366515755274",
+          1
+        ],
+        "v": [
+          "1745933032884666882301803621623894634",
+          "2702602128389806172886584475292160260"
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          "2026628837597494428763763541162400389",
+          "3370582347460916164403939393636673893",
+          1
+        ],
+        "v": [
+          "31915723676780699520749445550787220",
+          "520941217990692330244990891970565734"
+        ]
+      }
+    },
+    "n": "1150949",
+    "n_bits": 21,
+    "planted_k": "1125386"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "16173092699229947175786721376809757734208787689442045282512",
+  "order_source": "subfield: L-polynomial over F_p by point counting, lifted to F_{p^n} (exact #Jac)",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^5 + x^3 + 2*x^2 + x + 2 over F_3^61 [defined over F_3, L(T) over F_3 = [1, 1, 2, 3, 9]]",
+    "deg_f": 5,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 61,
+    "field": "F_3^61",
+    "genus": 2,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 2,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "p": 3,
+    "plane_quartic": false,
+    "q": "127173474825648610542883299603",
+    "source": "subfield"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "63d14b69a184d3e251a67d573f2916d2f66290a37e4f62e4a95dca360397d93d",
+    "git_commit": "125232001e732c33df0c90b27fca5a1b48b3b81c",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

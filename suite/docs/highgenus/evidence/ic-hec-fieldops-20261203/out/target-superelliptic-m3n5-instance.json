@@ -1,0 +1,159 @@
+{
+  "f": [
+    718,
+    954,
+    318,
+    651,
+    864,
+    1
+  ],
+  "field": 1009,
+  "instance": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            540,
+            467,
+            298,
+            561
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            555,
+            335,
+            143,
+            703
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            253,
+            892,
+            552,
+            628,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          253,
+          892,
+          552,
+          628,
+          1
+        ],
+        "v": [
+          226,
+          131,
+          932,
+          37
+        ]
+      }
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            606,
+            90,
+            496,
+            875
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            606,
+            1001,
+            285,
+            148
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            898,
+            79,
+            954,
+            442,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          898,
+          79,
+          954,
+          442,
+          1
+        ],
+        "v": [
+          549,
+          747,
+          573,
+          909
+        ]
+      }
+    },
+    "n": "9508669",
+    "n_bits": 24,
+    "planted_k": "5923651"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "1007205763825",
+  "order_source": "baby-step giant-step in the Hasse-Weil interval narrowed by point counts over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' order lcm in the interval)",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "curve": "y^3 = (x^5 + 864*x^4 + 651*x^3 + 318*x^2 + 954*x + 718) over F_1009 [order by BSGS: counts over F_{q^d}, d <= 2; interval width 3794949900; 1 class(es); 121539 group operations (91660 counted by the engine); 26.16s]",
+    "deg_f": 5,
+    "equation": "y^m = f(x), deg f = n, gcd(m, n) = 1, g = (m-1)(n-1)/2",
+    "ext_degree": 1,
+    "field": "F_1009",
+    "genus": 4,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 3,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "superelliptic",
+    "modulus": null,
+    "p": 1009,
+    "plane_quartic": false,
+    "q": "1009",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "1165aa66029355304a7eb752e63c69110a5b7032c8ef7baa584bb63764f58b0d",
+    "git_commit": "d74090774147de4e0bb6277332d0af867d1f3ddc",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

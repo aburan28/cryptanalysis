@@ -1,0 +1,232 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "factorization": [
+      {
+        "e": 1,
+        "q": "5"
+      },
+      {
+        "e": 2,
+        "q": "7"
+      },
+      {
+        "e": 1,
+        "q": "1869821983"
+      }
+    ],
+    "n": "458106385835",
+    "n_bits": 39,
+    "order": "2290531929175",
+    "order_bits": 42,
+    "order_source": "jacobi-sum (exact #Jac)"
+  },
+  "group_ops_total": 72306,
+  "index_calculus": {
+    "group_ops": 21424,
+    "matches_planted": true,
+    "recovered": "413894718616",
+    "verified": true,
+    "via": "pohlig-hellman"
+  },
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          434,
+          245,
+          103,
+          225,
+          1
+        ],
+        "v": [
+          250,
+          336,
+          210,
+          579
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          542,
+          1147,
+          383,
+          480,
+          1
+        ],
+        "v": [
+          1107,
+          679,
+          475,
+          1037
+        ]
+      }
+    },
+    "planted_k": "413894718616"
+  },
+  "notes": [
+    "Pohlig-Hellman over 3 prime power(s) of N",
+    "a digit solved by a sub-run counts that run's group_ops (factor base and relations, or rho's set-up and walk) in group_ops_here, the method's total and group_ops_total; the projections and BSGS are counted on the curve"
+  ],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": null,
+  "pohlig_hellman": {
+    "bsgs_below": 16777216,
+    "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
+    "subproblems": [
+      {
+        "digit": "1",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 5,
+        "q": "5",
+        "q_bits": 3,
+        "seconds": 0.000022418,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "1",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "rho",
+        "group_ops_here": 5,
+        "q": "5",
+        "q_bits": 3,
+        "seconds": 9.553e-6,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "1",
+        "digit_index": 0,
+        "exponent": 2,
+        "for": "index_calculus",
+        "group_ops_here": 5,
+        "q": "7",
+        "q_bits": 3,
+        "seconds": 0.000010276,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "1",
+        "digit_index": 1,
+        "exponent": 2,
+        "for": "index_calculus",
+        "group_ops_here": 5,
+        "q": "7",
+        "q_bits": 3,
+        "seconds": 8.921e-6,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "1",
+        "digit_index": 0,
+        "exponent": 2,
+        "for": "rho",
+        "group_ops_here": 5,
+        "q": "7",
+        "q_bits": 3,
+        "seconds": 9.027e-6,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "1",
+        "digit_index": 1,
+        "exponent": 2,
+        "for": "rho",
+        "group_ops_here": 5,
+        "q": "7",
+        "q_bits": 3,
+        "seconds": 8.313e-6,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "664060373",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 21409,
+        "q": "1869821983",
+        "q_bits": 31,
+        "seconds": 0.316464364,
+        "solver": "index_calculus",
+        "sub_run": {
+          "factor_base": 1404,
+          "group_ops": 21409,
+          "relations": 1428,
+          "seconds": 0.315196704,
+          "status": "complete"
+        }
+      },
+      {
+        "digit": "664060373",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "rho",
+        "group_ops_here": 50513,
+        "q": "1869821983",
+        "q_bits": 31,
+        "seconds": 0.198254061,
+        "solver": "rho",
+        "sub_run": {
+          "factor_base": null,
+          "group_ops": 50513,
+          "relations": null,
+          "seconds": 0.198230961,
+          "status": "complete"
+        }
+      }
+    ]
+  },
+  "rho": {
+    "group_ops": 50528,
+    "matches_planted": true,
+    "recovered": "413894718616",
+    "verified": true,
+    "via": "pohlig-hellman"
+  },
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 0.516378753,
+  "seed": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^9 + 1061 over F_1171",
+    "deg_f": 9,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_1171",
+    "genus": 4,
+    "h": null,
+    "line_degree": 4,
+    "line_residual_degree": 4,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 1171,
+    "plane_quartic": false,
+    "q": "1171",
+    "source": "jacobi"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "709c350236fb9e74592c1699cd7cef676d28769ac86470a8e7321106bd7f5f0e",
+    "git_commit": "7a54bd9d96a66962b816b6a12d2f2f72b86707aa",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

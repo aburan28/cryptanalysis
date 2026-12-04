@@ -1,0 +1,6 @@
+hyperelliptic	0	94.02	sweep --models hyperelliptic --genera 2..32
+hyperelliptic-rho	0	10.02	sweep --models hyperelliptic --genera 2..12 --rho
+quartics-rho	0	5.27	sweep --models picard,quartic-y4,plane-quartic,c34 --genera 3 --rho
+trigonal-2-12	0	133.49	sweep --models trigonal --genera 2..12
+trigonal-13-22	0	711.86	sweep --models trigonal --genera 13..22
+trigonal-23-32	124	1200.00	sweep --models trigonal --genera 23..32

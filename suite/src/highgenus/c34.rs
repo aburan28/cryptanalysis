@@ -438,6 +438,62 @@ impl C34Curve {
         self.reduce_once(&self.reduce_once(ideal))
     }
 
+    /// The ideal `(u, y − v)` of the effective divisor `{u(x) = 0, y = v(x)}`
+    /// (Mumford-style), checked: `u` monic of positive degree,
+    /// `F(x, v) ≡ 0 (mod u)`, and `F_y(x, v)` prime to `u` (every root a
+    /// simple root of `F(x̄, Y)`, so `x − x̄` is a uniformizer and
+    /// `(u, y − v)` has norm `u`). Its class is `[D − deg u·∞]`.
+    pub fn ideal_of_typical(&self, u: &Poly, v: &Poly) -> Result<Ideal, HgError> {
+        let k = &self.field;
+        if u.degree().unwrap_or(0) == 0 || !u.is_monic() {
+            return Err(HgError::BadDivisor("u must be monic of positive degree"));
+        }
+        let v = v.rem(u, k);
+        if !self.f_at(&v).rem(u, k).is_zero() {
+            return Err(HgError::BadDivisor("u does not divide F(x, v)"));
+        }
+        let v2 = Poly::mulmod(&v, &v, u, k);
+        let fy = v2
+            .mul_scalar(k.reduce_u64(3), k)
+            .add(&self.a[0].mul(&v, k).mul_scalar(k.reduce_u64(2), k), k)
+            .add(&self.a[1], k)
+            .rem(u, k);
+        if !fy.gcd(u, k).is_one() {
+            return Err(HgError::BadDivisor(
+                "F_y(x, v) must be prime to u (simple roots only)",
+            ));
+        }
+        let y_minus_v: Elt = vec![v.neg(k), Poly::one(), Poly::zero()];
+        let ideal = self.ideal_from_generators_mod(&[self.elt_poly(u), y_minus_v], Some(u));
+        if ideal.degree() != u.deg() as usize {
+            return Err(HgError::BadDivisor("(u, y - v) does not have norm u"));
+        }
+        Ok(ideal)
+    }
+
+    /// `(u, v)` with `I = (u, y − v)` when `I` has that form, else `None`.
+    /// Checked by rebuilding the ideal.
+    pub fn typical_of(&self, ideal: &Ideal) -> Option<(Poly, Poly)> {
+        let k = &self.field;
+        if ideal.rows.len() != 3 || ideal.is_unit() {
+            return None;
+        }
+        // Upper triangular with the norm `u` in the last column: rows
+        // `1 + a y²`, `y + b y²`, `u y²`. When `I = (u, y − v)`, `y²` generates
+        // `O/I = F_q[x]/(u)`: `y² = −1/a` and `y = −b y² = b/a`.
+        let rows = &ideal.rows;
+        let u = rows[2][2].clone();
+        if !rows[0][0].is_one() || !rows[0][1].is_zero() || !rows[1][1].is_one() {
+            return None;
+        }
+        if u.degree().unwrap_or(0) == 0 {
+            return None;
+        }
+        let v = Poly::mulmod(&rows[1][2], &rows[0][2].inv_mod(&u, k)?, &u, k);
+        let rebuilt = self.ideal_of_typical(&u, &v).ok()?;
+        (rebuilt == *ideal).then_some((u, v))
+    }
+
     // ── Places ─────────────────────────────────────────────────────────
 
     fn reduced_cubic(&self, fq: &Fq) -> ExtPoly {
@@ -579,8 +635,13 @@ impl C34Curve {
     // ── Point counts ───────────────────────────────────────────────────
 
     /// `#C(F_{q^d})`: `1 + Σ_x #{distinct roots of F(x, Y)}` (`q < 2^64`).
+    /// For `d ≤ 3` the `x` of `F_{q^d}` lie in `F_q` or have degree `d`, and
+    /// conjugate `x` have equally many roots: the rational `x` count over
+    /// `F_{q^d}`, and each monic irreducible `π` of degree `d` counts `d`
+    /// times over `F_q[x]/π`, in parallel (as the plane-quartic engine
+    /// counts). Each count is one `t^{q^d}` mod a cubic.
     pub fn points_over(&self, d: usize, rng: &mut impl RngCore) -> u64 {
-        // Each x costs one t^{q^d} mod a cubic: about d·log₂ q squarings.
+        use rayon::prelude::*;
         let k = &self.field;
         let q = k.q_u64().expect("counting needs a small field");
         let pi = if d == 1 {
@@ -589,6 +650,44 @@ impl C34Curve {
             Poly::random_irreducible(d, k, rng)
         };
         let fq = Fq::new(*k, pi.clone());
+        if d <= 3 {
+            // The coefficients only: the curve itself holds a `Cell` and is
+            // not `Sync`.
+            let a = self.a.clone();
+            let roots = |fq: &Fq, c: [Poly; 3]| -> u64 {
+                let [c0, c1, c2] = c;
+                ExtPoly::from_coeffs(vec![c2, c1, c0, Poly::one()], fq).distinct_root_count(fq)
+                    as u64
+            };
+            let rational: u64 = (0..q)
+                .into_par_iter()
+                .map(|i| {
+                    let x = k.element(i);
+                    let ev = |p: &Poly| Poly::constant(p.eval(x, k));
+                    roots(&fq, [ev(&a[0]), ev(&a[1]), ev(&a[2])])
+                })
+                .sum();
+            let orbits: u64 = if d == 1 {
+                0
+            } else {
+                Poly::all_monic_irreducibles(d, k)
+                    .par_iter()
+                    .map(|pi| {
+                        let fq = Fq::new(*k, pi.clone());
+                        roots(&fq, [fq.reduce(&a[0]), fq.reduce(&a[1]), fq.reduce(&a[2])])
+                    })
+                    .sum()
+            };
+            return 1 + rational + d as u64 * orbits;
+        }
+        self.points_over_each_x(&fq)
+    }
+
+    /// [`Self::points_over`] one `x` of `F_{q^d} = fq` at a time (any `d`).
+    fn points_over_each_x(&self, fq: &Fq) -> u64 {
+        let k = &self.field;
+        let q = k.q_u64().expect("counting needs a small field");
+        let d = fq.degree();
         let mut total = 1u64;
         let mut c = vec![0u64; d];
         loop {
@@ -602,9 +701,9 @@ impl C34Curve {
             };
             let g = ExtPoly::from_coeffs(
                 vec![ev(&self.a[2]), ev(&self.a[1]), ev(&self.a[0]), Poly::one()],
-                &fq,
+                fq,
             );
-            total += g.distinct_root_count(&fq) as u64;
+            total += g.distinct_root_count(fq) as u64;
             let mut i = 0;
             loop {
                 if i == d {
@@ -621,8 +720,9 @@ impl C34Curve {
     }
 
     /// Estimated cost of [`Self::l_polynomial`] (calibrated so that the
-    /// pipeline's cap of `3·10^8` stops at `q ≈ 40`: about 2 s at `F_31`,
-    /// 20 s at `F_61` on four cores).
+    /// pipeline's cap of `3·10^8` stops at `q ≈ 40`; counting by Frobenius
+    /// orbits, `hec inspect` took 1.1 s at `F_13` and 12–13 s at `F_37` on
+    /// a loaded four-core container, 3.4 s and 59 s before, item 31).
     pub fn counting_work(&self) -> u128 {
         let q = self.field.q_u64().unwrap_or(u64::MAX) as u128;
         let lg = 128 - q.leading_zeros() as u128;
@@ -807,6 +907,10 @@ impl JacobianGroup for C34Curve {
     fn group_ops(&self) -> u64 {
         self.ops.get()
     }
+
+    fn set_group_ops(&self, n: u64) {
+        self.ops.set(n);
+    }
 }
 
 impl IndexCalculusCurve for C34Curve {
@@ -981,6 +1085,29 @@ mod tests {
                 }
             }
             assert_eq!(z.point_counts[0], BigUint::from(n), "{}", f.name());
+        }
+    }
+
+    /// The count by Frobenius orbits equals the count one `x` at a time
+    /// over `F_{q^2}` and `F_{q^3}`.
+    #[test]
+    fn orbit_counts_match_the_count_by_x() {
+        let mut rng = StdRng::seed_from_u64(5);
+        for f in [
+            Fp::new(13).unwrap(),
+            Fp::new(17).unwrap(),
+            Fp::new_ext(&BigUint::from(2u32), 2).unwrap(),
+        ] {
+            let c = C34Curve::random(f, &mut rng).unwrap();
+            for d in 1..=3usize {
+                let pi = if d == 1 {
+                    Poly::x()
+                } else {
+                    Poly::random_irreducible(d, &f, &mut rng)
+                };
+                let by_x = c.points_over_each_x(&Fq::new(f, pi));
+                assert_eq!(c.points_over(d, &mut rng), by_x, "{} d={d}", f.name());
+            }
         }
     }
 

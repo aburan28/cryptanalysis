@@ -1,0 +1,16 @@
+g5-f13-s5-inspect	0	0.13	inspect --genus 5 --p 13 --order-from lattice --n-bits 8,16 --seed 5
+g5-f13-s5-run	0	1.56	run --genus 5 --p 13 --order-from lattice --n-bits 8,16 --seed 5
+g4-f31-inspect	0	0.12	inspect --genus 4 --p 31 --order-from lattice
+g4-f31-run	0	0.12	run --genus 4 --p 31 --order-from lattice
+g6-f31-inspect	0	0.10	inspect --genus 6 --p 31 --order-from lattice
+g6-f31-run	0	2.82	run --genus 6 --p 31 --order-from lattice
+picard-f103-inspect	0	0.10	inspect --model picard --field 103 --order-from lattice
+picard-f103-run	0	1.03	run --model picard --field 103 --order-from lattice
+trigonal-g4-f103-inspect	0	0.10	inspect --model trigonal --genus 4 --field 103 --order-from lattice
+trigonal-g4-f103-run	0	5.99	run --model trigonal --genus 4 --field 103 --order-from lattice
+g12-f5-inspect	0	0.13	inspect --genus 12 --p 5 --source random
+g12-f5-run	0	0.33	run --genus 12 --p 5 --source random
+g8-f17-inspect	0	2.54	inspect --genus 8 --p 17 --source random --seed 1
+g8-f17-run	0	2.93	run --genus 8 --p 17 --source random --seed 1
+g4-f31-known-inspect	0	0.13	inspect --genus 4 --p 31
+g4-f31-known-run	0	0.15	run --genus 4 --p 31

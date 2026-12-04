@@ -1,0 +1,153 @@
+{
+  "f": {
+    "a1": [],
+    "a2": [],
+    "a3": [
+      9212258355922315899,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "field": 17616836103096419243,
+  "instance": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            596461431208344727,
+            11778295855185714071,
+            375059178753951263
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            5850671128874573147,
+            399629160097588734,
+            865853936736610658
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            76639382183068912,
+            4961153224394874417,
+            11657255196752726486,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          76639382183068912,
+          4961153224394874417,
+          11657255196752726486,
+          1
+        ],
+        "v": [
+          10643086957367110266,
+          12901894697218142239,
+          11260860663264234192
+        ]
+      }
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            3965699399406255087,
+            11271172690043210731,
+            7955584993256910507
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            8371848756199069043,
+            399725224227027223,
+            684781575281953636
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            2684465556618536138,
+            3008616648056375408,
+            7179420703012339596,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          2684465556618536138,
+          3008616648056375408,
+          7179420703012339596,
+          1
+        ],
+        "v": [
+          16678471342307423453,
+          58186599540482587,
+          16883370666034313427
+        ]
+      }
+    },
+    "n": "912797",
+    "n_bits": 20,
+    "planted_k": "774205"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "5467436425048310016978608663724560771737153806350871278784",
+  "order_source": "supersingular closed form #Jac = (p + 1)^3, checked by h·R = 0",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^3 + (0) y^2 + (0) y + (x^4 + 9212258355922315899) = 0 over F_17616836103096419243, the Picard curve y^3 = x^4 + 9212258355922315899 with y -> -y [#Jac = (p + 1)^3 (y^3 = x^4 + a or y^4 = x^3 + a, p = 11 mod 12), n-first construction; supersingular, so the embedding degree is at most 2g (a known-order test instance, not a hard one)]",
+    "deg_f": 4,
+    "equation": "y^3 + a1(x) y^2 + a2(x) y + a3(x) = 0, deg a1 <= 1, deg a2 <= 2, deg a3 = 4: smooth plane quartic with a rational hyperflex, genus 3",
+    "ext_degree": 1,
+    "field": "F_17616836103096419243",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "c34",
+    "modulus": null,
+    "p": 17616836103096419243,
+    "plane_quartic": true,
+    "q": "17616836103096419243",
+    "source": "supersingular"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7efaa35a05bce2a48987b87094ac04dce58290d05358ac705debbcebcce87c2d",
+    "git_commit": "347b8570f33b1b4cbdc713f816af41854cdede83",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

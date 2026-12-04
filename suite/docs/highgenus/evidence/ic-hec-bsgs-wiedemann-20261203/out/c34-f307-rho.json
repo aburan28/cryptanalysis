@@ -1,0 +1,149 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "n": "1213",
+    "n_bits": 11,
+    "order": "27656400",
+    "order_bits": 25,
+    "order_phase": null,
+    "order_source": "baby-step giant-step in the Hasse-Weil interval narrowed by point counts over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' order lcm in the interval)"
+  },
+  "index_calculus": null,
+  "instance": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            100,
+            135,
+            78
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            56,
+            8,
+            154
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            84,
+            156,
+            258,
+            1
+          ]
+        ]
+      ]
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            297,
+            1,
+            251
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            26,
+            44,
+            166
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            175,
+            22,
+            72,
+            1
+          ]
+        ]
+      ]
+    },
+    "planted_k": "924"
+  },
+  "notes": [],
+  "operation": "hec-rho",
+  "pcc": "unverified",
+  "plan": null,
+  "rho": {
+    "automorphism": null,
+    "frobenius_applications": 0,
+    "group_ops": 243,
+    "negation_map": false,
+    "prediction": {
+      "class_size": 1.0,
+      "expected_group_ops": 43.650612188172225,
+      "forced": false,
+      "limit_seconds": 3600.0,
+      "log2_expected_group_ops": 5.447929982296414,
+      "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map, / sqrt m on Frobenius classes of order m; time per step = one group operation (64 additions measured) + m Frobenius applications",
+      "over_limit": false,
+      "predicted_seconds": 0.006641746880756537,
+      "seconds_per_frobenius": 0.0,
+      "seconds_per_group_op": 0.000152157015625
+    },
+    "recovered": "924",
+    "s_walk": 1.3529411764705883,
+    "seconds": 0.035361647,
+    "setup_group_ops": 197,
+    "verified": true,
+    "walk_group_ops": 46
+  },
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 0.047276107,
+  "seed": 1,
+  "shape": {
+    "curve": "y^3 + (290*x + 218) y^2 + (199*x^2 + 263*x + 198) y + (178*x^4 + 107*x^3 + 279*x^2 + 234*x + 292) = 0 over F_307 [order by BSGS: counts over F_{q^d}, d <= 1; interval width 3057720; 1 class(es); 3804 group operations (2815 counted by the engine); 0.54s]",
+    "deg_f": 4,
+    "equation": "y^3 + a1(x) y^2 + a2(x) y + a3(x) = 0, deg a1 <= 1, deg a2 <= 2, deg a3 = 4: smooth plane quartic with a rational hyperflex, genus 3",
+    "ext_degree": 1,
+    "field": "F_307",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "c34",
+    "modulus": null,
+    "p": 307,
+    "plane_quartic": true,
+    "q": "307",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "179f75446579dddc07e40230047cd77f0110fb74ffdb90afd64eaab5eee2f6fc",
+    "git_commit": "68ac6e9b01b488a1e7a0dc0a06b7580a0e148245",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}
