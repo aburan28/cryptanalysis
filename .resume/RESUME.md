@@ -23,6 +23,16 @@ arms (ratio to the expected A/A distance about 1, no Bonferroni flag).
 Scalars of both versions are indistinguishable from uniform (PuTTY draws
 bitlen + 128 random bits and reduces mod n - 1).
 
+Amendment (2026-12-05T23:00Z, before the 0.80 full data was seen; session log
+of that time): the control arms are synthetic arms with `low_s=0` (s stored
+signed, as PuTTY does), because the normalised synthetic arms differ from every
+PuTTY arm on `low_s` and so can never share a `nonce_v1` group with one.
+Grouping clause now: 0.80 P-521 groups with `uniform+k_top8zero-highs` P-521
+and nothing else; 0.81 on every curve and 0.80 on P-256/P-384 group with the
+`uniform+k_uniform-highs` arms of their curve. k-feature predictions unchanged.
+Replicates run1/run2 now get seeds 1 and 2 (`scale.tag_seed`); the first full
+runs had identical seeds and are kept only as a pipeline check.
+
 ## Spec
 
 - Driver: `tools/eccbias/eccbias/harness/putty.py` (PuTTY's own `testcrypt`
