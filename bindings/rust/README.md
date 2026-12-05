@@ -68,6 +68,41 @@ fn main() -> Result<(), cryptanalysis::Error> {
 }
 ```
 
+## Wide (2^256) groups
+
+The `wide` module binds the multi-precision layer (`ca_wide.h`, through the
+flat `caw_*` ABI) for primes, orders and scalars up to 2^256.  Integers are a
+`U256` (four little-endian limbs, with `parse`/`Display` and `From<u64>`/
+`From<u128>`); a `WideElem` is a `Residue`, a `Point { x, y }` or `Infinity`.
+
+```rust
+use cryptanalysis::wide::{U256, Wide, WideElem};
+use cryptanalysis::Options;
+
+fn main() -> Result<(), cryptanalysis::Error> {
+    // secp256k1.
+    let p = U256::parse("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f")?;
+    let n = U256::parse("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141")?;
+    let e = Wide::ec(&p, &U256::ZERO, &U256::from(7u64), Some(&n))?;
+
+    let gx = U256::parse("0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798")?;
+    let gy = U256::parse("0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8")?;
+    let g = WideElem::point(gx, gy);
+
+    let lo = U256::parse("0x8000000000000000000000000000000000000000000000000000000000000000")?; // 2^255
+    let secret = U256::parse("0x8000000000000000000000000000000000000000000000000000000000003039")?;
+    let h = e.mul(&g, &secret)?;
+    let (x, _stats) = e.bsgs(&g, &h, &lo, 1 << 20, &Options::default())?;
+    assert_eq!(x, secret);
+    Ok(())
+}
+```
+
+What is 256 bits wide is the field, the points, the order and the answer; the
+square-root work (interval width, prime subgroup order) still lives below
+2^64, so this is not an attack on cryptographic-size discrete logs.  A full
+256-bit prime-order discrete log returns `Error::Unsupported`.
+
 ## Notes
 
 * `Group` is `Send + Sync`: the C context is immutable after construction

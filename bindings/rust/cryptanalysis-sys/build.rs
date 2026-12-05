@@ -25,6 +25,12 @@ const SOURCES: &[&str] = &[
     "cheon.c",
     "linalg.c",
     "indexcalc.c",
+    // Multi-precision (2^256) layer: integers, groups, solvers and its flat
+    // FFI (ca_wide.h / caw_*).
+    "wide_int.c",
+    "wide_group.c",
+    "wide_solve.c",
+    "ffi_wide.c",
     // Distributed rho: the job, walk, CRDT and wire format, plus the
     // agent's side of the connection.  The coordinator itself is a
     // separate Go service (bindings/go/cmd/ca-coordinator).

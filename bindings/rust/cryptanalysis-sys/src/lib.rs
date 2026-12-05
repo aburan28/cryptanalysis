@@ -33,6 +33,15 @@ pub enum CaCtx {}
 /// Opaque index-calculus context (`ca_ic_ctx`).  Only ever handled through a pointer.
 pub enum CaIcCtx {}
 
+/// Opaque wide (2^256) group context (`caw_ctx`).  Only ever handled through a pointer.
+pub enum CawCtx {}
+
+/// A 256-bit integer as four little-endian 64-bit limbs (`uint64_t[4]`).
+pub type CaWide = [u64; 4];
+
+/// Wide group element words (`uint64_t[9]`): `x[0..4]`, `y[4..8]`, infinity at `[8]`.
+pub type CaWideElem = [u64; 9];
+
 /// Element words as passed across the ABI (`uint64_t[4]`).
 pub type CaWords = [u64; 4];
 
@@ -523,6 +532,109 @@ extern "C" {
     /// Factor `n` into up to `cap` (prime, exponent) pairs; returns the total
     /// count (which may exceed `cap`, in which case only `cap` were written).
     pub fn ca_ffi_factorize(n: u64, primes: *mut u64, exps: *mut c_uint, cap: c_uint) -> c_uint;
+
+    // ---- wide (2^256) layer (caw_*) ---------------------------------------
+    // 256-bit integers are four little-endian limbs (`*const u64` over
+    // [u64; 4]); a group element is nine words (`*const u64` over [u64; 9]):
+    // x[0..4], y[4..8], infinity at [8].  Contexts are opaque.
+
+    /// Create a wide `Z_p^*` context; `order` may be null for the whole group.
+    /// Returns null on invalid parameters.
+    pub fn caw_new_zp(p: *const u64, order: *const u64) -> *mut CawCtx;
+    /// Create a wide `E(F_p): y^2 = x^3 + a x + b` context; `order` may be null.
+    /// Returns null on invalid parameters.
+    pub fn caw_new_ec(
+        p: *const u64,
+        a: *const u64,
+        b: *const u64,
+        order: *const u64,
+    ) -> *mut CawCtx;
+    /// Free a wide context (null is fine).
+    pub fn caw_free(ctx: *mut CawCtx);
+    /// [`CA_GROUP_ZP`] or [`CA_GROUP_EC`].
+    pub fn caw_kind(ctx: *const CawCtx) -> c_int;
+    /// The field prime, written to `out[0..4]`.
+    pub fn caw_p(ctx: *const CawCtx, out: *mut u64);
+    /// The (sub)group order, written to `out[0..4]`.
+    pub fn caw_order(ctx: *const CawCtx, out: *mut u64);
+    /// The cofactor, written to `out[0..4]`.
+    pub fn caw_cofactor(ctx: *const CawCtx, out: *mut u64);
+    /// Curve coefficient `a`, written to `out[0..4]`.
+    pub fn caw_curve_a(ctx: *const CawCtx, out: *mut u64);
+    /// Curve coefficient `b`, written to `out[0..4]`.
+    pub fn caw_curve_b(ctx: *const CawCtx, out: *mut u64);
+    /// Override the order and cofactor (the only mutating context call).
+    pub fn caw_set_order(ctx: *mut CawCtx, order: *const u64, cofactor: *const u64);
+
+    /// 1 if the nine-word element `a` is valid for the group.
+    pub fn caw_validate(ctx: *const CawCtx, a: *const u64) -> c_int;
+    /// Write the identity into `out[0..9]`.
+    pub fn caw_identity(ctx: *const CawCtx, out: *mut u64) -> c_int;
+    /// 1 if `a` is the identity, 0 if not, negative on error.
+    pub fn caw_is_identity(ctx: *const CawCtx, a: *const u64) -> c_int;
+    /// `out = a * b` (group law).
+    pub fn caw_op(ctx: *const CawCtx, out: *mut u64, a: *const u64, b: *const u64) -> c_int;
+    /// `out = a^-1`.
+    pub fn caw_inv(ctx: *const CawCtx, out: *mut u64, a: *const u64) -> c_int;
+    /// `out = a^k` with the scalar `k[0..4]` (scalar multiplication).
+    pub fn caw_mul(ctx: *const CawCtx, out: *mut u64, a: *const u64, k: *const u64) -> c_int;
+    /// 1 if `a == b`, 0 if not, negative on error.
+    pub fn caw_equal(ctx: *const CawCtx, a: *const u64, b: *const u64) -> c_int;
+    /// A generator of the subgroup of the context's order.
+    pub fn caw_find_generator(ctx: *const CawCtx, out: *mut u64, seed: u64) -> c_int;
+    /// A pseudo-random element (multiplied by the cofactor when it is > 1).
+    pub fn caw_random_element(ctx: *const CawCtx, out: *mut u64, seed: u64) -> c_int;
+    /// EC only: a point with the given x coordinate `x[0..4]`, if one exists.
+    pub fn caw_lift_x(ctx: *const CawCtx, out: *mut u64, x: *const u64) -> c_int;
+
+    /// Baby-step giant-step over `[lo, lo+width]` (`lo[0..4]`, `width < 2^64`).
+    pub fn caw_bsgs(
+        ctx: *const CawCtx,
+        base: *const u64,
+        target: *const u64,
+        lo: *const u64,
+        width: u64,
+        o: *const CaFfiOptions,
+        x: *mut u64,
+        st: *mut CaStats,
+    ) -> c_int;
+    /// Van Oorschot-Wiener kangaroo over `[lo, lo+width]`.
+    pub fn caw_kangaroo(
+        ctx: *const CawCtx,
+        base: *const u64,
+        target: *const u64,
+        lo: *const u64,
+        width: u64,
+        o: *const CaFfiOptions,
+        x: *mut u64,
+        st: *mut CaStats,
+    ) -> c_int;
+    /// Pollard rho in a prime-order subgroup; `q` is that prime (`< 2^64`).
+    pub fn caw_rho(
+        ctx: *const CawCtx,
+        base: *const u64,
+        target: *const u64,
+        q: u64,
+        o: *const CaFfiOptions,
+        x: *mut u64,
+        st: *mut CaStats,
+    ) -> c_int;
+    /// Pohlig-Hellman over the group order (every prime factor `< 2^64`).
+    pub fn caw_dlog(
+        ctx: *const CawCtx,
+        base: *const u64,
+        target: *const u64,
+        o: *const CaFfiOptions,
+        x: *mut u64,
+        st: *mut CaStats,
+    ) -> c_int;
+
+    /// 1 if `n[0..4]` is prime, 0 if not, negative on error.
+    pub fn caw_u256_is_prime(n: *const u64) -> c_int;
+    /// Parse a decimal or `0x`-hex string into `out[0..4]`.
+    pub fn caw_u256_parse(s: *const c_char, out: *mut u64) -> c_int;
+    /// Format `n[0..4]` as a decimal string into `buf` (`len` bytes).
+    pub fn caw_u256_format(n: *const u64, buf: *mut c_char, len: usize);
 
     // ---- GPU (CUDA) Pollard rho ------------------------------------------
     // These drive the CUDA kernel, or its host emulator, through the C
