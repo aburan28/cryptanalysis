@@ -676,7 +676,7 @@ void ca_wgroup_format(const ca_wgroup *g, const ca_welem *a, char *buf, size_t l
 {
     uint64_t w[CA_WELEM_WORDS];
     ca_wgroup_decode(g, w, a);
-    char xs[CA_U256_DEC_LEN], ys[CA_U256_DEC_LEN];
+    char xs[CA_U256_DEC_LEN];
     ca_u256 x = {{w[0], w[1], w[2], w[3]}}, y = {{w[4], w[5], w[6], w[7]}};
     ca_u256_format(&x, xs, sizeof(xs));
     if (g->kind == CA_GROUP_ZP) {
@@ -684,6 +684,7 @@ void ca_wgroup_format(const ca_wgroup *g, const ca_welem *a, char *buf, size_t l
     } else if (w[8]) {
         snprintf(buf, len, "O");
     } else {
+        char ys[CA_U256_DEC_LEN];
         ca_u256_format(&y, ys, sizeof(ys));
         snprintf(buf, len, "(%s, %s)", xs, ys);
     }
