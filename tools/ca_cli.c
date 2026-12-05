@@ -247,7 +247,11 @@ static _Noreturn void usage(void)
         "  work      [--coordinator URL] [--token-file F] [--node NAME] [--threads T]\n"
         "            [--max-seconds S] [--max-walkers W] [--checkin-every N]\n"
         "            [--lease-secs S] [--idle-when-solved]\n"
-        "  coord-status [--coordinator URL] [--token-file F]\n");
+        "  coord-status [--coordinator URL] [--token-file F]\n"
+        "  wide  gen|bsgs|kangaroo|rho|dlog --group zp|ec --p P [--a A --b B] [--order N]\n"
+        "        [--cofactor C] --g G --h H [--lo LO --width W] [--q Q] [--x X] [--seed S]\n"
+        "        groups and discrete logs for primes, orders and scalars up to 2^256\n"
+        "        (P, N, scalars: decimal or 0x hex; EC points: \"x,y\" or O; width, q < 2^64)\n");
     exit(2);
 }
 
@@ -1872,6 +1876,178 @@ static int cmd_num(void)
  * use these internally; exposing them lets a user check a group by hand
  * before trusting a discrete-log run on it.
  */
+/* ---- wide (up to 2^256) ------------------------------------------------- */
+
+/* Parse a required decimal or 0x-hex option into a ca_u256. */
+static ca_u256 opt_u256(const char *name)
+{
+    const char *v = opt(name);
+    if (!v) die("missing required option");
+    ca_u256 r;
+    if (ca_u256_parse(&r, v) != CA_OK) die("option value is not an integer below 2^256");
+    return r;
+}
+
+/* Copy s[a..b) into buf, dropping spaces and parentheses, then parse it. */
+static ca_status parse_coord(const char *s, size_t a, size_t b, ca_u256 *out)
+{
+    char buf[CA_U256_DEC_LEN + 4];
+    size_t n = 0;
+    for (size_t i = a; i < b && n + 1 < sizeof(buf); i++) {
+        char c = s[i];
+        if (c == ' ' || c == '(' || c == ')') continue;
+        buf[n++] = c;
+    }
+    buf[n] = '\0';
+    return ca_u256_parse(out, buf);
+}
+
+/* Parse a wide group element: "O" / "inf" for the identity, a single integer
+ * for Z_p^*, or "x,y" (parentheses and spaces allowed) for a curve point. */
+static void parse_welem(const ca_wgroup *g, const char *s, ca_welem *e)
+{
+    if (!s) die("missing element");
+    if (g->kind == CA_GROUP_EC && (!strcmp(s, "O") || !strcmp(s, "inf") || !strcmp(s, "(O)"))) {
+        ca_wgroup_identity(g, e);
+        return;
+    }
+    const char *comma = strchr(s, ',');
+    ca_u256 x, y;
+    size_t len = strlen(s);
+    if (comma) {
+        if (parse_coord(s, 0, (size_t)(comma - s), &x) != CA_OK ||
+            parse_coord(s, (size_t)(comma - s) + 1, len, &y) != CA_OK)
+            die("bad point coordinates");
+    } else {
+        if (parse_coord(s, 0, len, &x) != CA_OK) die("bad element");
+        ca_u256_from_u64(&y, 0);
+    }
+    uint64_t w[CA_WELEM_WORDS] = {x.w[0], x.w[1], x.w[2], x.w[3], y.w[0],
+                                  y.w[1], y.w[2], y.w[3], 0};
+    if (!ca_wgroup_encode(g, e, w)) die("element is not in the group");
+}
+
+static void print_u256_json(const char *key, const ca_u256 *v)
+{
+    char buf[CA_U256_DEC_LEN];
+    ca_u256_format(v, buf, sizeof(buf));
+    printf("\"%s\":\"%s\"", key, buf);
+}
+
+static void print_welem_json(const ca_wgroup *g, const ca_welem *e)
+{
+    char buf[2 * CA_U256_DEC_LEN + 8];
+    ca_wgroup_format(g, e, buf, sizeof(buf));
+    printf("\"%s\"", buf);
+}
+
+/* Build a wide group from --group/--p/--a/--b/--order[/--cofactor]. */
+static void make_wgroup(ca_wgroup *g)
+{
+    const char *kind = opt("--group");
+    if (!kind) die("--group zp|ec is required");
+    ca_u256 p = opt_u256("--p");
+    ca_u256 order;
+    int have_order = opt("--order") != NULL;
+    if (have_order) order = opt_u256("--order");
+    ca_status rc;
+    if (!strcmp(kind, "zp")) {
+        rc = ca_wgroup_zp_init(g, &p, have_order ? &order : NULL);
+    } else if (!strcmp(kind, "ec")) {
+        ca_u256 a = opt_u256("--a"), b = opt_u256("--b");
+        rc = ca_wgroup_ec_init(g, &p, &a, &b, have_order ? &order : NULL);
+    } else {
+        die("--group must be zp or ec");
+        return;
+    }
+    if (rc != CA_OK) die_status(rc);
+    if (opt("--cofactor")) g->cofactor = opt_u256("--cofactor");
+}
+
+static int cmd_wide(void)
+{
+    const char *op = sub();
+    if (!op) die("usage: ca wide gen|bsgs|kangaroo|rho|dlog ...");
+    ca_wgroup g;
+    make_wgroup(&g);
+
+    if (!strcmp(op, "gen")) {
+        if (ca_u256_is_zero(&g.order)) die("gen needs --order");
+        ca_welem gen, h;
+        ca_status rc = ca_wgroup_find_generator(&g, &gen, opt_u64("--seed", 0), NULL);
+        if (rc != CA_OK) die_status(rc);
+        ca_u256 x;
+        if (opt("--x")) {
+            x = opt_u256("--x");
+        } else {
+            ca_rng rng;
+            ca_rng_seed(&rng, ca_seed_or_random(opt_u64("--seed", 0)));
+            for (int i = 0; i < 4; i++) x.w[i] = ca_rng_next(&rng);
+            ca_u256_divmod(&x, &g.order, NULL, &x);
+        }
+        ca_wgroup_mul(&g, &h, &gen, &x);
+        printf("{\"status\":\"ok\",\"group\":\"%s\",", opt("--group"));
+        print_u256_json("p", &g.p);
+        printf(",");
+        print_u256_json("order", &g.order);
+        printf(",\"g\":");
+        print_welem_json(&g, &gen);
+        printf(",\"h\":");
+        print_welem_json(&g, &h);
+        printf(",");
+        print_u256_json("x", &x);
+        printf("}\n");
+        return 0;
+    }
+
+    ca_welem base, target;
+    parse_welem(&g, opt("--g"), &base);
+    parse_welem(&g, opt("--h"), &target);
+    ca_u256 x;
+    ca_stats st = {0};
+    ca_status rc;
+    if (!strcmp(op, "dlog")) {
+        rc = ca_wpohlig_hellman(&g, &base, &target, NULL, NULL, NULL, &x, &st);
+    } else if (!strcmp(op, "rho")) {
+        ca_u256 q = opt_u256("--q");
+        uint64_t q64;
+        if (!ca_u256_to_u64(&q, &q64)) die("--q (prime subgroup order) must be below 2^64");
+        ca_rho_params rp;
+        ca_rho_params_default(&rp);
+        rp.seed = opt_u64("--seed", 0);
+        uint64_t d;
+        rc = ca_wrho_solve(&g, &base, &target, q64, &rp, &d, &st);
+        if (rc == CA_OK) ca_u256_from_u64(&x, d);
+    } else if (!strcmp(op, "bsgs") || !strcmp(op, "kangaroo")) {
+        ca_u256 lo;
+        if (opt("--lo")) {
+            lo = opt_u256("--lo");
+        } else {
+            ca_u256_from_u64(&lo, 0);
+        }
+        ca_u256 width = opt_u256("--width");
+        uint64_t w64;
+        if (!ca_u256_to_u64(&width, &w64)) die("--width must be below 2^64");
+        if (!strcmp(op, "bsgs")) {
+            rc = ca_wbsgs_solve(&g, &base, &target, &lo, w64, NULL, &x, &st);
+        } else {
+            ca_kangaroo_params kp;
+            ca_kangaroo_params_default(&kp);
+            kp.seed = opt_u64("--seed", 0);
+            rc = ca_wkangaroo_solve(&g, &base, &target, &lo, w64, &kp, &x, &st);
+        }
+    } else {
+        die("unknown wide subcommand (gen|bsgs|kangaroo|rho|dlog)");
+        return 2;
+    }
+    if (rc != CA_OK) die_status(rc);
+    printf("{\"status\":\"ok\",\"alg\":\"%s\",", op);
+    print_u256_json("x", &x);
+    printf(",\"ops\":%" PRIu64 ",\"iterations\":%" PRIu64 ",\"seconds\":%.6f}\n", st.group_ops,
+           st.iterations, st.seconds);
+    return 0;
+}
+
 static int cmd_group(void)
 {
     const char *op = sub();
@@ -2961,6 +3137,7 @@ int main(int argc, char **argv)
     if (!strcmp(cmd, "num")) return cmd_num();
     if (!strcmp(cmd, "group")) return cmd_group();
     if (!strcmp(cmd, "curve")) return cmd_curve();
+    if (!strcmp(cmd, "wide")) return cmd_wide();
     usage();
     return 2;
 }

@@ -1,0 +1,83 @@
+{
+  "f": [
+    71188,
+    94594,
+    31584,
+    64578,
+    64891,
+    95174,
+    3573,
+    1
+  ],
+  "field": 100003,
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          36503,
+          40721,
+          58375,
+          1
+        ],
+        "v": [
+          17802,
+          58075,
+          82282
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          42071,
+          7219,
+          92042,
+          1
+        ],
+        "v": [
+          17331,
+          62958,
+          50531
+        ]
+      }
+    },
+    "n": "277903853",
+    "n_bits": 29,
+    "planted_k": "10347492"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "1000985222966936",
+  "order_source": "baby-step giant-step in the Hasse-Weil interval narrowed by point counts over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' order lcm in the interval)",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "curve": "y^2 = x^7 + 3573*x^6 + 95174*x^5 + 64891*x^4 + 64578*x^3 + 31584*x^2 + 94594*x + 71188 over F_100003 [order by BSGS: counts over F_{q^d}, d <= 1; interval width 301289038400; 1 class(es); 1117176 group operations (833148 counted by the engine); 2.87s]",
+    "deg_f": 7,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_100003",
+    "genus": 3,
+    "h": null,
+    "line_degree": 3,
+    "line_residual_degree": 3,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 100003,
+    "plane_quartic": false,
+    "q": "100003",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "179f75446579dddc07e40230047cd77f0110fb74ffdb90afd64eaab5eee2f6fc",
+    "git_commit": "68ac6e9b01b488a1e7a0dc0a06b7580a0e148245",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

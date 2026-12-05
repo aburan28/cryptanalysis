@@ -1,0 +1,16 @@
+picard/nb21/s1               applied=True cols 1884->628 FOLD tot=0.875 NOFOLD tot=1.091 speedup=1.247x AA=0.921x mmR=12.030174322388813
+picard/nb21/s2               applied=True cols 1692->564 FOLD tot=0.824 NOFOLD tot=0.988 speedup=1.199x AA=1.009x mmR=12.660850153228363
+picard/nb21/s3               applied=True cols 1692->564 FOLD tot=0.815 NOFOLD tot=0.943 speedup=1.157x AA=1.054x mmR=10.73155245204562
+quartic-y4/nb21/s1           applied=True cols 1392->348 FOLD tot=1.526 NOFOLD tot=1.580 speedup=1.036x AA=1.003x mmR=25.033860147194446
+quartic-y4/nb21/s2           applied=True cols 1692->423 FOLD tot=1.623 NOFOLD tot=1.732 speedup=1.067x AA=0.901x mmR=39.78191775323102
+quartic-y4/nb21/s3           applied=True cols 1560->390 FOLD tot=1.596 NOFOLD tot=1.670 speedup=1.046x AA=0.963x mmR=35.990269293570606
+hyperelliptic/nb37/s1        applied=False cols 8274->8274 FOLD tot=1.839 NOFOLD tot=1.703 speedup=0.926x AA=1.012x mmR=1.0
+hyperelliptic/nb37/s2        applied=False cols 8498->8498 FOLD tot=1.538 NOFOLD tot=1.543 speedup=1.003x AA=1.107x mmR=1.0
+hyperelliptic/nb37/s3        applied=False cols 8022->8022 FOLD tot=1.823 NOFOLD tot=1.753 speedup=0.961x AA=0.991x mmR=1.0
+hyperelliptic/nb38/s1        applied=False cols 10332->10332 FOLD tot=2.837 NOFOLD tot=2.855 speedup=1.006x AA=0.983x mmR=1.0
+hyperelliptic/nb38/s2        applied=False cols 10640->10640 FOLD tot=2.489 NOFOLD tot=2.426 speedup=0.974x AA=0.993x mmR=1.0
+hyperelliptic/nb38/s3        applied=False cols 11368->11368 FOLD tot=2.493 NOFOLD tot=2.454 speedup=0.984x AA=0.984x mmR=1.0
+
+wrote /tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/ev/evidence.json
+
+[exited with code 0]

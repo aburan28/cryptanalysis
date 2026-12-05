@@ -1,0 +1,160 @@
+{
+  "f": [
+    15,
+    51,
+    7,
+    58,
+    60,
+    2,
+    18,
+    1
+  ],
+  "field": 61,
+  "instance": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            29,
+            53,
+            31,
+            51
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            11,
+            10,
+            38
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            16,
+            49,
+            32,
+            17,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          16,
+          49,
+          32,
+          17,
+          1
+        ],
+        "v": [
+          48,
+          19,
+          44,
+          10
+        ]
+      }
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            14,
+            36,
+            31,
+            24
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            53,
+            52,
+            28,
+            26
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            14,
+            7,
+            59,
+            40,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          14,
+          7,
+          59,
+          40,
+          1
+        ],
+        "v": [
+          48,
+          15,
+          51,
+          59
+        ]
+      }
+    },
+    "n": "86131",
+    "n_bits": 17,
+    "planted_k": "73800"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "12402864",
+  "order_source": "baby-step giant-step in the Hasse-Weil interval narrowed by point counts over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' order lcm in the interval)",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "curve": "y^3 = (x^3 + 5*x^2 + 7*x + 4) (x^2 + 37*x + 43)^2 over F_61 [order by BSGS: counts over F_{q^d}, d <= 3; interval width 520940; 1 class(es); 1779 group operations (1273 counted by the engine); 0.37s]",
+    "deg_f": 7,
+    "equation": "y^3 = f1(x) f2(x)^2, any genus (non-hyperelliptic for g >= 5)",
+    "ext_degree": 1,
+    "field": "F_61",
+    "genus": 4,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 4,
+    "lines_beat_walk": false,
+    "m": 3,
+    "model": "trigonal",
+    "modulus": null,
+    "p": 61,
+    "plane_quartic": false,
+    "q": "61",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "1165aa66029355304a7eb752e63c69110a5b7032c8ef7baa584bb63764f58b0d",
+    "git_commit": "d74090774147de4e0bb6277332d0af867d1f3ddc",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

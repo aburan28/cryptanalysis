@@ -1,0 +1,119 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "14799306",
+  "line_relations": {
+    "degree": 2,
+    "note": "lines leave as many points as the walk: no smoothness gain, but no group operation per trial",
+    "residual_degree": 2,
+    "walk_degree": 2
+  },
+  "operation": "hec-inspect",
+  "order": "170308",
+  "order_bits": 18,
+  "order_source": "L-polynomial by point counting over F_{q^d}, d <= g (exact #Jac)",
+  "pcc": "unverified",
+  "plan_lattice": null,
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": null,
+      "line_capacity": 538081.5183674077,
+      "line_smooth_probability": 0.5006242197253433,
+      "places_estimate": 401.0,
+      "predicted_trials": 448.44014962593513,
+      "score": 1076.5690558759352,
+      "use_lines": false,
+      "walk_smooth_probability": 0.5006242197253433
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": null,
+      "line_capacity": 13934896.190188676,
+      "line_smooth_probability": 1.0,
+      "places_estimate": 80601.0,
+      "predicted_trials": 40324.5,
+      "score": 25417360.44140625,
+      "use_lines": false,
+      "walk_smooth_probability": 1.0
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": null,
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 401.0,
+      "predicted_trials": 448.44014962593513,
+      "score": 1076.5690558759352,
+      "use_lines": false,
+      "walk_smooth_probability": 0.5006242197253433
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": null,
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 80601.0,
+      "predicted_trials": 40324.5,
+      "score": 25417360.44140625,
+      "use_lines": false,
+      "walk_smooth_probability": 1.0
+    }
+  ],
+  "reduced_factor_base": {
+    "fb_limit": 20.0,
+    "large_primes": 2,
+    "note": "Gaudry–Thomé–Thériault–Diem double large primes: a base of about p^(1-1/g) degree-1 places, the other degree-1 places as large primes (run with --bound 1 --fb-limit N --large-primes 2)"
+  },
+  "rho": {
+    "expected_group_ops": 182.86579123218522,
+    "log2_expected_group_ops": 7.514641404633808,
+    "predicted": "0.0 s",
+    "predicted_seconds": 0.0003022257219030181,
+    "seconds_per_group_op": 1.65271875e-6
+  },
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^5 + 329*x^4 + 167*x^3 + 4*x^2 + 30*x + 376 over F_401",
+    "deg_f": 5,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_401",
+    "genus": 2,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 2,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 401,
+    "plane_quartic": false,
+    "q": "401",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "215ed6dad0f4fa1fe6becd77103e0a974e9174836189e4e80a1c7057975ae519",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": {
+    "n": "42577",
+    "n_bits": 16
+  }
+}

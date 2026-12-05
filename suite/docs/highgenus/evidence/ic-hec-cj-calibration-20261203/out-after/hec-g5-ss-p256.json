@@ -1,0 +1,143 @@
+{
+  "curve_draws": 1,
+  "field_ops": {
+    "c_j": {
+      "add_inv": 16.0,
+      "add_mul": 6998.0,
+      "double_inv": 19.0,
+      "double_mul": 8298.0,
+      "sample": 64,
+      "sample_classes": "two random classes and the chain x_{i+2} = x_{i+1} + x_i",
+      "seconds": 0.847193271
+    },
+    "counted": "products and inversions in F_q on the calling thread (fp::FieldOps): factor base (built and ordered), relations with the descent and the check of the solution, replay; linear algebra is in Z/N and counted as linear_algebra.stats.mulmods",
+    "factor_base": null,
+    "index_calculus": null,
+    "index_calculus_in_additions": null,
+    "not_counted": "inversions are not converted to products; point counting, BSGS orders and lattice minors (set-up, partly on rayon workers) are outside the phases",
+    "relations": null,
+    "replay": null,
+    "rho": {
+      "inv": 58477,
+      "mul": 25557184
+    },
+    "rho_in_additions": 3652.069734209774
+  },
+  "group": {
+    "n": "3762821",
+    "n_bits": 22,
+    "order": "16737771213507258310623524741455272663212956889528819106821641459700205668256672851889479688061918647459624347768562088049745608993548679357872256447856465557276891784588999428109810682411607107079345494501424474163524674782511581856087927680039970586863903409172646870344450481251990435048633382279673021325280912183841409686604042589737571544202641171791780937967363313350674066144994",
+    "order_bits": 1280,
+    "order_phase": null,
+    "order_source": "supersingular closed form #Jac = p^g + 1, checked by h·R = 0"
+  },
+  "index_calculus": null,
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          "71937147355517438561594792082174618590968293776383661837383193871391745119648",
+          "32985992906061062348050547871973083891078597673599142138700735543337488668781",
+          "67750473318136097949610314023431589744934992990066359827504202182459070025967",
+          "76223130007640449447864478599254618521436972126300095379475624343420230801679",
+          "82664341624748720837975796036474540247685478637032885489507945148819962102780",
+          1
+        ],
+        "v": [
+          "101760686916391799289311277547102883830350776484171779374383809476725218949665",
+          "57639731711500200800658458129633000132668079074099066649297072067484494486982",
+          "97253844711543247487036706230007745789586805771707478749262643198477609603690",
+          "45175414006519723410365849791956874929481756890958690109422849937400711175543",
+          "53432175334315376046337798376671572746856112485747087522459215524894412157370"
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          "68126557157767388209485001201033360761166174046358497196968583141360199082420",
+          "37695146628301078258581135753980139559958201847490981141900394122745338082361",
+          "2522910199985075656471184376365275680092674593188830397861442967302424016304",
+          "11507969956251843808194331385782739276004735602625310821280933044603343504912",
+          "40718255151829226149682575693370470641606896748197590940385935697404647786115",
+          1
+        ],
+        "v": [
+          "47341101177951637755613923556187593803983905601818560406360396213636378764517",
+          "15542169789597448860329255688723587726627620900941488105632583513808212536630",
+          "16364479444504284364731254414375707885017319183680968203316731276766905339221",
+          "59076322500898798436995394314004635847331238248909241389554401418153667111552",
+          "101765563538636222243049998408287306148161241498537944339875860786961226270895"
+        ]
+      }
+    },
+    "planted_k": "2384556"
+  },
+  "notes": [],
+  "operation": "hec-rho",
+  "pcc": "unverified",
+  "plan": null,
+  "rho": {
+    "automorphism": null,
+    "field_ops": {
+      "inv": 58477,
+      "mul": 25557184
+    },
+    "frobenius_applications": 0,
+    "group_ops": 3358,
+    "negation_map": true,
+    "prediction": {
+      "class_size": 2.0,
+      "expected_group_ops": 1719.102295558164,
+      "forced": false,
+      "limit_seconds": 3600.0,
+      "log2_expected_group_ops": 10.74743967991637,
+      "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map, / sqrt m on Frobenius classes of order m; time per step = one group operation (64 additions measured) + m Frobenius applications",
+      "over_limit": false,
+      "predicted_seconds": 0.3465086247433918,
+      "seconds_per_frobenius": 0.0,
+      "seconds_per_group_op": 0.000201563703125
+    },
+    "recovered": "2384556",
+    "s_walk": 0.7565755544094894,
+    "seconds": 0.734838076,
+    "setup_group_ops": 1891,
+    "verified": true,
+    "walk_group_ops": 1467
+  },
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 1.601632152,
+  "seed": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^11 + 18026341393244316107199024952775632220395525640942567465091123882813898501757 over F_110850977068673868115044891806746346361264866583041630400216601821705333657953 [#Jac = p^g + 1 (y^2 = x^(2g+1) + a, 2g+1 prime, p a primitive root mod 2g+1), n-first construction; supersingular, so the embedding degree is at most 2g (a known-order test instance, not a hard one)]",
+    "deg_f": 11,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_110850977068673868115044891806746346361264866583041630400216601821705333657953",
+    "genus": 5,
+    "h": null,
+    "line_degree": 5,
+    "line_residual_degree": 5,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": "110850977068673868115044891806746346361264866583041630400216601821705333657953",
+    "plane_quartic": false,
+    "q": "110850977068673868115044891806746346361264866583041630400216601821705333657953",
+    "source": "supersingular"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "c16cdd8de8231fe42eeb6152302b662f380443a533e5e988ca8778e11c0bc3fe",
+    "git_commit": "41b9214ba592be6ad7845e4b82a02d1806fa3b29",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

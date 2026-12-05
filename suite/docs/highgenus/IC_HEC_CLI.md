@@ -39,6 +39,11 @@ ca-ic hec rho --source subfield --genus 2 --field 2^127 --n-bits 20,32
 ca-ic hec run --genus 3 --n-bits 30,40 --subgroup full --rho  # composite order: Pohlig-Hellman
 ca-ic hec sweep --models hyperelliptic --genera 2..32
 ca-ic hec sweep --models picard,quartic-y4,trigonal --genera 3..12 --rho
+# genus 31 over F_2^4 (JMS 2001 curve C124, 124-bit N), resumable, all cores:
+ca-ic hec run --source custom --field 2^4 --f <F> --h <H> --order <2r> --bound 5 --force \
+    --max-trials 9000000000 --progress 120 --relations-file c124.rel --json --out c124.json
+# then an unknown-logarithm target from a public label, reusing those relations:
+ca-ic hec run ... --challenge "<label>" --reuse-relations c124.rel --reuse-log <k of the first run>
 ```
 
 `--json` prints the report, `--out FILE` writes it (never overwriting), as for
@@ -263,6 +268,33 @@ trial division and Brent rho; an unfactored order is an error.
 
 Every run replays a sample of its relations in the group (`--replay`).
 
+### Automorphism folding (`--no-fold`)
+
+A one-point model carries a group automorphism `σ` that fixes `∞`: the
+hyperelliptic involution `ι: (x, y) ↦ (x, −y − h)` (order 2), and the
+superelliptic cover map `τ: (x, y) ↦ (x, ζ_m y)` when `ζ_m ∈ F_q` (order
+`m`). On the prime-order subgroup `σ` acts as multiplication by an `m`-th
+root of unity `λ` with `σ(D₁) = [λ]D₁`, so `y_{σ^i P} = λ^i y_P (mod N)`
+and every place orbit `{σ^i P}` folds to **one** column: a place `σ^i P`
+used with coefficient `c` contributes `c·λ^i (mod N)` to the
+representative's column. This shrinks the unknown count by the orbit size
+— up to `×2` (hyperelliptic, `λ = −1`), `×3` (Picard `y³ = f₄`) or `×4`
+(`y⁴ = f₃`) — so proportionally fewer relations are needed. `λ` is read
+off `σ(D₁) = [λ]D₁` over the roots of unity; if none matches (`σ` not
+`F_q`-rational, or not acting as a scalar), folding is declined. The log
+is still verified by a scalar multiplication, so an invalid fold cannot
+pass ([`fold.rs`](../../src/highgenus/fold.rs)).
+
+Folding is enabled automatically only for the **line-relation**
+(plane-quartic) regime, where relation collection binds the wall and
+reducing the unknown count is a measured end-to-end speed-up. For
+**walk** relations (hyperelliptic) the cost is the irreducible
+dense-core tangle at a roughly fixed fraction of the factor base, which
+the `±1` relabelling does not shrink, so the automatic fold is off there.
+`--no-fold` turns it off everywhere. The `fold` report section records
+whether it applied, the automorphism order, the column reduction and the
+orbit-size histogram.
+
 ## Factor-base bound
 
 Unless `--bound` is given, `B` minimizes `predicted trials + places²/256` (a
@@ -289,14 +321,116 @@ plan; the report re-evaluates it on the counted places
 places, `B` is raised (the curve `y² = x¹¹ + a` over `F_23` has two rational
 places).
 
+## Binary fields at record scale (`binfast`)
+
+For `y² + h(x)y = f(x)` over `F_{2^k}` with `k ≤ 8`, `h ≠ 0` and genus at
+most 63, the walk runs on a dedicated engine,
+[`binfast.rs`](../../src/highgenus/binfast.rs) with the parallel walk of
+[`fastwalk.rs`](../../src/highgenus/fastwalk.rs); the report names it in
+`relations.walk_engine`, and `--no-fast` keeps the generic walk.
+
+- **Arithmetic.** One byte per coefficient and fixed 320-byte polynomials.
+  Products in `F_{2^k}` come from a 64 KB table; `a ← a + c·b` on a whole
+  polynomial is two 16-entry nibble tables per scalar and AVX2 `pshufb`
+  (a table loop without AVX2, or with `HG_BINFAST_SCALAR=1`).
+- **Group law.** Cantor composition in Koblitz's form, with the coprime case
+  `u = u₁u₂` taken directly, and reduction by the continued-fraction
+  (Tenner) recurrence `u_{i+1} = u_{i−1} + q_i(v_i + v_{i−1})` instead of
+  dividing `f − hv − v²`. Unit tests check sums, doublings, negation, shared
+  factors, scalar multiples and 300-step walks against the generic engine.
+- **Smoothness.** With `X_i = x^{q^i} mod u`, the product
+  `∏_{B/2 < i ≤ B} (X_i − x) mod u` is zero exactly when a squarefree `u`
+  is `B`-smooth; a `u` with repeated factors is tested on the `2^e`-th power
+  of that product, `2^e ≥ deg u`. Only the smooth ones are factored, by the
+  generic engine, which also gives the places of the relation.
+- **Walk.** The `r`-adding walk (`r = --branches`, at least 4) with steps
+  `a_j D₁ + b_j D₂` on `--threads` workers (0: every core). Each worker has
+  its own seed, derived from `--run-seed` and its index, and its own start
+  `a₀D₁ + b₀D₂`, and tracks how often it took each step, which gives `α` and
+  `β` of every relation. Duplicate relations are dropped across workers.
+- **`--relations-file FILE`.** Every relation is appended to a JSON-lines
+  file whose header (`ic.hec.relations/v1`) names the curve, `N`, `D₁`,
+  `D₂` and `B`. Running the same command again resumes from it and
+  collects only the rest. A file from another run (another curve, target,
+  bound or seed) is refused.
+- **`--progress S`** prints an `[ic-fast]` line (trials, rate, relations,
+  trials per relation, estimated time left) every `S` seconds on stderr.
+- **Non-monic `f`.** A custom curve whose `f` has leading coefficient
+  `c ≠ 1` is replaced by its isomorphic monic model `X = c·x`, `Y = c^g·y`
+  (`F(X) = c^{2g} f(X/c)`, `H(X) = c^g h(X/c)`); given `--d1/--d2` are
+  mapped the same way, and `shape.curve` records the given equation.
+- **Linear algebra.** Moduli below `2^127` use a two-limb Montgomery ring
+  (`Mod128`); primes `2^127 ≤ N < 2^191` use a three-limb one (`Mod192`,
+  the C155 subgroup's ring); wider primes use the four-limb `ModWide`.
+  From 20,000 columns (`HG_SPARSE_ITERATIVE_MIN` overrides), structured
+  elimination stops where `live columns × live entries` is smallest and
+  Wiedemann's algorithm finishes the system that is left, `A z = b` with
+  more live rows than unknowns, through the normal equations
+  `Aᵀ D A z = Aᵀ D b` (`D` a random diagonal; nonsingular with high
+  probability whenever `A` has full column rank): Berlekamp–Massey on
+  `uᵀMⁱc` (`2·dim + 2` terms, parallel products), up to three draws of `u`
+  and `D`, the solution checked against every live row;
+  `linear_algebra.stats.wiedemann_*` gives its dimension, live rows, entries
+  and products. An earlier version cut `A` to a square system by dropping
+  rows; on C124 that square system was singular (minimal polynomial of
+  degree 30,194 for 30,204 unknowns) and its solution failed the dropped
+  rows. `HG_VERBOSE=1` prints the Wiedemann progress. As in every run, the
+  recovered logarithm is then checked in the group, `D₂ = k·D₁`.
+- **Rounds.** When the linear algebra does not give a verified logarithm,
+  the run collects about `columns/8` more relations and solves again. Each
+  round after the first, and each run resumed from a relation file, walks
+  from fresh streams derived from the run seed, the round and the number of
+  relations resumed, so it does not regenerate relations already in hand.
+
+### The genus-31 curves of Jacobson, Menezes and Stein
+
+Jacobson, Menezes and Stein ("Solving elliptic curve discrete logarithm
+problems using Weil descent", 2001, Table 1) give four genus-31 curves
+`C62`, `C93`, `C124`, `C155` over `F_{2^2}`, `F_{2^3}`, `F_{2^4}`,
+`F_{2^5}`. Each is the Weil-descent image of an elliptic curve over
+`F_{2^{31k}}`, and each Jacobian has order `2r` with `r` prime of 61, 93,
+124 and 155 bits. They solved the hyperelliptic DLP on the first three,
+`C124` with relations from about 200 processors. The coefficients, in the
+paper's field basis (`w² + w + 1`, `w³ + w + 1`, `w⁴ + w + 1`,
+`w⁵ + w² + 1`, which is also the CLI's choice), are in
+[`evidence/ic-hec-jms-20261203/`](evidence/ic-hec-jms-20261203/) with the
+commands and reports. The runs plant their own `D₂ = k·D₁` (seed 1) in the
+order-`r` subgroup. That is a hyperelliptic DLP on the published curve, not
+the elliptic-curve instance of the paper, and the descent map from the
+elliptic curve is not part of the CLI.
+
+`--challenge LABEL` draws a `D₂` from SHA-256 of a public label instead,
+whose logarithm nobody knows; `--reuse-relations FILE --reuse-log K` turns
+the relations of a solved run into rows in `D₁` alone (`α + βK`, after
+checking `K·D₁` against the file's `D₂`), so such a target costs a few fresh
+relations and the linear algebra. The labels of the JMS challenge targets
+were committed before they were drawn
+([`CHALLENGE.md`](evidence/ic-hec-jms-20261203/CHALLENGE.md)).
+
+Results (2026-12-03, one 4-core container, single runs, `[pcc:unverified]`;
+every `k` checked in the group and by the independent `verify_jms.py`):
+
+| curve | `B` | columns | walk relations | trials / relation (JMS) | linear algebra | planted `k` | challenge `k` |
+|:--|--:|--:|--:|--:|:--|:--|:--|
+| C62 | 7 | 3,288 | 1,671 | 408 (400) | 0.06 s, elimination alone | 1023424478648610255 | 1745997294788408738 |
+| C93 | 5 | 7,744 | 3,896 | 28,682 (28,050) | 1.1 s, dense core 682 × 520 | 2220330656356785980106905246 | 3296473133471986008384207024 |
+| C124 | 5 | 227,456 | 113,752 | about 25,700 (25,576) | 1,694 s, Wiedemann on 30,204 unknowns | 8859299800632541732647281140851563098 | 430567588241348299261322187960722322 |
+
+The C124 relation search took about 2.92·10⁹ trials, about 7,700 s on 4
+threads. The evidence directory's README has the commands, binaries,
+relation-file hashes and the C124 history.
+
 ## Report (`ic.hec.run/v1`)
 
 `shape` (model, genus, `p`, `m`, `deg f`, curve, line degree and residual),
 `group` (order, source, `N`), `instance` (`D₁`, `D₂`, planted `k`), `plan`
 (relation source, bound, candidates), `factor_base` (size, by degree),
 `relations` (vertical, homogeneous, anchored, line and walk counters,
-measured and predicted smooth rates, replay), `large_primes`,
-`linear_algebra` (rows, columns, sparse eliminations, dense core),
+measured and predicted smooth rates, replay, `walk_engine`, `walk_threads`,
+`resumed_from_file`, `fold` (applied, automorphism order, `λ` bits, original and
+representative columns, column reduction, orbit histogram), `large_primes`,
+`linear_algebra` (rows, columns, sparse eliminations, dense core or
+Wiedemann finish),
 `index_calculus` (recovered `k`, verified, matches planted, group operations,
 trials), `rho` (when asked), `notes`, `curve_draws`, `status`.
 
@@ -373,14 +507,41 @@ subfield curves over `F_{2^127}` (genus 2, 31-bit `N`, 3.1 s), `F_{2^89}`
 `F_{3^101}` (genus 2); a 237-bit `N` planted over `F_{2^127}`; index calculus
 over `F_{2^127}` and a characteristic-2 curve without `h` refused.
 
+Final functional matrix (item 31, 2026-12-03–04, binary `ca-ic-Z`, SHA-256
+`aedf20b1ea87e1be…`; reports in
+[`evidence/ic-hec-matrix-20261203/`](evidence/ic-hec-matrix-20261203/),
+table in [`matrix.md`](evidence/ic-hec-matrix-20261203/matrix.md)): every
+model over the genera it takes in 2–32 — hyperelliptic, trigonal,
+superelliptic `m = 3` and `m = 4` and the default auto-`m` shape, the four
+genus-3 quartic engines with rho, and three-point — in fifteen `sweep`
+runs, three lanes, a four-hour `timeout` each. **132 cells verify, 39 skip
+with their reason (32 shape-impossible where `gcd(m, n) ≠ 1` or no `n`
+gives the genus, 7 refused with a predicted cost over a ten-minute budget),
+and none fail.** The one open cell is the superelliptic default shape at
+genus 28, which the plan under-predicts and which times out (exit 124)
+while `m = 3` genus 28 is a clean refusal; superelliptic genus 28 is still
+exercised. The slow region is the high-genus relation-lattice order phase:
+before the line family was modelled as a coupon collector and the lattice
+deficit closed with walk relations, the trigonal genus-30 cell was refused
+at a predicted 13.6 h; it now verifies in 877 s, and the cells still over
+budget refuse with a predicted cost in minutes rather than run for hours.
+
+> **Note (2026-12-04): the committed source regressed.** A bad merge
+> (`a8633ee79`, on `main` via PR #2252) dropped `--order-from` and most of
+> the item-1..10 `ic hec` CLI from the source while keeping its tests, so
+> `main` cannot currently rebuild `ca-ic-Z` and the `ic hec` test suite is
+> red. This section describes the binary as it was built and run; fixing
+> the source needs an owner decision on the solver architecture. Forensics:
+> [`evidence/ic-hec-matrix-20261203/REGRESSION.md`](evidence/ic-hec-matrix-20261203/REGRESSION.md).
+
 ## Limits
 
 - Fields `F_q`, `q < 2^256` (odd primes, `F_{2^k}` with `k ≤ 256`, odd
   `F_{p^k}` with `p < 2^64` and `k·⌈log₂ p⌉ ≤ 256`); the characteristic must
   not divide `m`, except for `y² + hy = f` in characteristic 2; prime
   `5 ≤ N < 2^256` for one index-calculus solve (composite orders through
-  Pohlig–Hellman, above); dense-core linear algebra after structured
-  elimination. Runs beyond the predicted-cost limits are refused (see
+  Pohlig–Hellman, above); structured elimination, then a dense core or,
+  from 20,000 columns, Wiedemann. Runs beyond the predicted-cost limits are refused (see
   "Field and subgroup sizes").
 - The relation-lattice order is a certified multiple of the exponent of
   `⟨FB⟩`, not `#Jac`; `--lattice-fb-cap` (600) bounds the minors.

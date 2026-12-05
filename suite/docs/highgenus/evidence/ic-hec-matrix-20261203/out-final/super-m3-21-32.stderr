@@ -1,0 +1,17 @@
+  superelliptic  g=21  p=5 N=36 bits  B=5 |FB|=801 lines trials=304675 verified=true (193.87s)
+                       order phase: 172.01s, 70353 group ops, 997255099 mulmods mod the CRT primes
+  superelliptic  g=22  p=5 N=24 bits  B=4 |FB|=229 walk  trials=292877 verified=true (406.28s)
+                       order phase: 347.42s, 152459 group ops, 38253736 mulmods mod the CRT primes
+  superelliptic  g=23  skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=24)
+  superelliptic  g=24  p=5 N=34 bits  B=5 |FB|=849 lines trials=52311 verified=true (234.91s)
+                       order phase: 205.89s, 69099 group ops, 1501169779 mulmods mod the CRT primes
+  superelliptic  g=25  p=5 N=46 bits  B=5 |FB|=807 lines trials=579052 verified=true (396.39s)
+                       order phase: 337.85s, 106954 group ops, 1758742708 mulmods mod the CRT primes
+  superelliptic  g=26  skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=27)
+  superelliptic  g=27  p=5 N=30 bits  B=5 |FB|=831 lines trials=105493 verified=true (492.37s)
+                       order phase: 422.22s, 123997 group ops, 2214377068 mulmods mod the CRT primes
+  superelliptic  g=28  skipped: refused: index calculus at the automatic bound B = 5 (816 places, lines relations, with the order phase of the relation lattice) is predicted to take 11.0 min: 1.408e5 group operations at 4452.9 us each (c_J = 1257460 products, measured) and 4.376e9 field products in smoothness tests; the limit is 10.0 min (--max-seconds); pass --force or a larger --max-seconds to run anyway
+  superelliptic  g=29  skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=30)
+  superelliptic  g=30  skipped: refused: index calculus at the automatic bound B = 5 (837 places, lines then walk relations, with the order phase of the relation lattice) is predicted to take 15.1 min: 1.760e5 group operations at 4963.8 us each (c_J = 1477047 products, measured) and 3.803e9 field products in smoothness tests; the limit is 10.0 min (--max-seconds); pass --force or a larger --max-seconds to run anyway
+  superelliptic  g=31  skipped: refused: index calculus at the automatic bound B = 5 (799 places, lines relations, with the order phase of the relation lattice) is predicted to take 21.6 min: 2.312e5 group operations at 5414.8 us each (c_J = 1566337 products, measured) and 7.124e9 field products in smoothness tests; the limit is 10.0 min (--max-seconds); pass --force or a larger --max-seconds to run anyway
+  superelliptic  g=32  skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=33)

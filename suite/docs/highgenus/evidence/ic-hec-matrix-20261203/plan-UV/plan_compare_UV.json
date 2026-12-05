@@ -1,0 +1,4188 @@
+[
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 2,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.0026407561262166823,
+   "run_refuses": false,
+   "relation_trials": 693.2159999999999,
+   "walk_trials": null,
+   "curve": "y^2 = x^5 + 444 over F_641"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.0026194050978876286,
+   "run_refuses": false,
+   "relation_trials": 693.2159999999999,
+   "walk_trials": 693.2159999999999,
+   "curve": "y^2 = x^5 + 444 over F_641"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 3,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.005379058341100034,
+   "run_refuses": false,
+   "relation_trials": 936.5555592282495,
+   "walk_trials": null,
+   "curve": "y^2 = x^7 + 117 over F_281"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.005019706995344634,
+   "run_refuses": false,
+   "relation_trials": 936.5555592282495,
+   "walk_trials": 936.5555592282495,
+   "curve": "y^2 = x^7 + 117 over F_281"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 4,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.016782158611182423,
+   "run_refuses": false,
+   "relation_trials": 2933.206846071309,
+   "walk_trials": null,
+   "curve": "y^2 = x^9 + 98 over F_127"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.023099091602479974,
+   "run_refuses": false,
+   "relation_trials": 2933.206846071309,
+   "walk_trials": 2933.206846071309,
+   "curve": "y^2 = x^9 + 98 over F_127"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 5,
+  "a": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.09315984145178695,
+   "run_refuses": false,
+   "relation_trials": 7126.890763092773,
+   "walk_trials": null,
+   "curve": "y^2 = x^11 + 16 over F_23"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.07942874016592602,
+   "run_refuses": false,
+   "relation_trials": 7126.890763092773,
+   "walk_trials": 7126.890763092773,
+   "curve": "y^2 = x^11 + 16 over F_23"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 6,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.02813742816922981,
+   "run_refuses": false,
+   "relation_trials": 2476.291042716018,
+   "walk_trials": null,
+   "curve": "y^2 = x^13 + 14 over F_53"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.025691935356184033,
+   "run_refuses": false,
+   "relation_trials": 2476.291042716018,
+   "walk_trials": 2476.291042716018,
+   "curve": "y^2 = x^13 + 14 over F_53"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 7,
+  "a": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.13447660597221403,
+   "run_refuses": false,
+   "relation_trials": 7728.502548030052,
+   "walk_trials": null,
+   "curve": "y^2 = x^15 + 20 over F_31"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.1878001652614987,
+   "run_refuses": false,
+   "relation_trials": 7728.502548030052,
+   "walk_trials": 7728.502548030052,
+   "curve": "y^2 = x^15 + 20 over F_31"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 8,
+  "a": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 4.436653081398747,
+   "run_refuses": false,
+   "relation_trials": 225554.035870427,
+   "walk_trials": null,
+   "curve": "y^2 = x^17 + 44 over F_103"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 5.1318466477766265,
+   "run_refuses": false,
+   "relation_trials": 225554.035870427,
+   "walk_trials": 225554.035870427,
+   "curve": "y^2 = x^17 + 44 over F_103"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 9,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.040851038914479915,
+   "run_refuses": false,
+   "relation_trials": 1309.6130309177609,
+   "walk_trials": null,
+   "curve": "y^2 = x^19 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^10"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.025493426146325493,
+   "run_refuses": false,
+   "relation_trials": 1072.574351207156,
+   "walk_trials": 104.76904247342087,
+   "curve": "y^2 = x^19 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^10"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 10,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.07788600918651914,
+   "run_refuses": false,
+   "relation_trials": 2575.42734338447,
+   "walk_trials": null,
+   "curve": "y^2 = x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.04162837431231503,
+   "run_refuses": false,
+   "relation_trials": 2093.749236929176,
+   "walk_trials": 198.10979564495926,
+   "curve": "y^2 = x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 11,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.10777778759927466,
+   "run_refuses": false,
+   "relation_trials": 3214.0667913242023,
+   "walk_trials": null,
+   "curve": "y^2 = x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.04273618274768584,
+   "run_refuses": false,
+   "relation_trials": 2552.3056441823255,
+   "walk_trials": 253.74211510454228,
+   "curve": "y^2 = x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 12,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.4480140600919311,
+   "run_refuses": false,
+   "relation_trials": 4788.6266151744985,
+   "walk_trials": null,
+   "curve": "y^2 = x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.21868305153712775,
+   "run_refuses": false,
+   "relation_trials": 17034.767951236056,
+   "walk_trials": 1074.1753995183888,
+   "curve": "y^2 = x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 13,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.08944937637077947,
+   "run_refuses": false,
+   "relation_trials": 1538.7058741613894,
+   "walk_trials": null,
+   "curve": "y^2 = x^27 + x^26 + x^23 + x^22 + 2*x^21 + 2*x^20 + x^18 + x^17 + 2*x^16 + x^14 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.04143845241340453,
+   "run_refuses": false,
+   "relation_trials": 1148.9212906396856,
+   "walk_trials": 95.17768293781789,
+   "curve": "y^2 = x^27 + x^26 + x^23 + x^22 + 2*x^21 + 2*x^20 + x^18 + x^17 + 2*x^16 + x^14 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 14,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.12320738839654465,
+   "run_refuses": false,
+   "relation_trials": 1822.746184146751,
+   "walk_trials": null,
+   "curve": "y^2 = x^29 + 2*x^28 + x^27 + x^26 + x^23 + x^22 + 2*x^21 + 2*x^20 + x^18 + x^17 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.055715466622941,
+   "run_refuses": false,
+   "relation_trials": 1285.8261052513462,
+   "walk_trials": 105.15843370077408,
+   "curve": "y^2 = x^29 + 2*x^28 + x^27 + x^26 + x^23 + x^22 + 2*x^21 + 2*x^20 + x^18 + x^17 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 15,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.22206764554463915,
+   "run_refuses": false,
+   "relation_trials": 3229.062694360967,
+   "walk_trials": null,
+   "curve": "y^2 = x^31 + x^30 + 2*x^29 + 2*x^28 + x^27 + x^26 + x^23 + x^22 + 2*x^21 + 2*x^2"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.09785660734033186,
+   "run_refuses": false,
+   "relation_trials": 2340.4923418100757,
+   "walk_trials": 191.825506595701,
+   "curve": "y^2 = x^31 + x^30 + 2*x^29 + 2*x^28 + x^27 + x^26 + x^23 + x^22 + 2*x^21 + 2*x^2"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 16,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.2917752219346853,
+   "run_refuses": false,
+   "relation_trials": 4710.850305795988,
+   "walk_trials": null,
+   "curve": "y^2 = x^33 + x^32 + 2*x^31 + x^30 + 2*x^29 + 2*x^28 + x^27 + x^26 + x^23 + x^22 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.1312669558337687,
+   "run_refuses": false,
+   "relation_trials": 3342.350793510891,
+   "walk_trials": 266.65190410165974,
+   "curve": "y^2 = x^33 + x^32 + 2*x^31 + x^30 + 2*x^29 + 2*x^28 + x^27 + x^26 + x^23 + x^22 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 17,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.23409536640671735,
+   "run_refuses": false,
+   "relation_trials": 2969.8675893009204,
+   "walk_trials": null,
+   "curve": "y^2 = x^35 + x^34 + x^33 + x^32 + 2*x^31 + x^30 + x^29 + x^27 + x^26 + x^25 + 2*"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.16475560190002622,
+   "run_refuses": false,
+   "relation_trials": 2007.1353944306052,
+   "walk_trials": 164.99264385005114,
+   "curve": "y^2 = x^35 + x^34 + x^33 + x^32 + 2*x^31 + x^30 + x^29 + x^27 + x^26 + x^25 + 2*"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 18,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.4053208878556462,
+   "run_refuses": false,
+   "relation_trials": 4475.336373568029,
+   "walk_trials": null,
+   "curve": "y^2 = x^37 + 2*x^34 + 2*x^33 + x^32 + 2*x^31 + x^30 + 2*x^29 + 2*x^28 + x^27 + x"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.19279934195098342,
+   "run_refuses": false,
+   "relation_trials": 2944.924160172249,
+   "walk_trials": 225.64721211267374,
+   "curve": "y^2 = x^37 + 2*x^34 + 2*x^33 + x^32 + 2*x^31 + x^30 + 2*x^29 + 2*x^28 + x^27 + x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 19,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.7022151723825713,
+   "run_refuses": false,
+   "relation_trials": 8827.175460973547,
+   "walk_trials": null,
+   "curve": "y^2 = x^39 + 2*x^38 + 2*x^37 + 2*x^34 + 2*x^33 + x^32 + 2*x^31 + x^30 + 2*x^29 +"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.28345793394361096,
+   "run_refuses": false,
+   "relation_trials": 6013.4228412072825,
+   "walk_trials": 485.8995666590943,
+   "curve": "y^2 = x^39 + 2*x^38 + 2*x^37 + 2*x^34 + 2*x^33 + x^32 + 2*x^31 + x^30 + 2*x^29 +"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 20,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 1.1453302450338532,
+   "run_refuses": false,
+   "relation_trials": 15399.752719884866,
+   "walk_trials": null,
+   "curve": "y^2 = x^41 + 2*x^36 + x^35 + 2*x^34 + 2*x^33 + 2*x^32 + x^31 + 2*x^30 + x^28 + 2"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.44762716206651054,
+   "run_refuses": false,
+   "relation_trials": 10801.980397744645,
+   "walk_trials": 897.0729739738756,
+   "curve": "y^2 = x^41 + 2*x^36 + x^35 + 2*x^34 + 2*x^33 + 2*x^32 + x^31 + 2*x^30 + x^28 + 2"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 21,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 1.9891004668386634,
+   "run_refuses": false,
+   "relation_trials": 21910.921895358162,
+   "walk_trials": null,
+   "curve": "y^2 = x^43 + x^42 + x^41 + 2*x^39 + 2*x^38 + 2*x^37 + 2*x^34 + 2*x^33 + x^32 + 2"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.6261748855287057,
+   "run_refuses": false,
+   "relation_trials": 14537.975117731377,
+   "walk_trials": 1104.75236447184,
+   "curve": "y^2 = x^43 + x^42 + x^41 + 2*x^39 + 2*x^38 + 2*x^37 + 2*x^34 + 2*x^33 + x^32 + 2"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 22,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.5461969796506265,
+   "run_refuses": false,
+   "relation_trials": 27744.434296998108,
+   "walk_trials": null,
+   "curve": "y^2 = x^45 + x^44 + x^42 + 2*x^41 + 2*x^39 + x^38 + x^37 + 2*x^32 + x^31 + 2*x^3"
+  },
+  "b": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 1.0486049869597276,
+   "run_refuses": false,
+   "relation_trials": 16245.140263011095,
+   "walk_trials": 774.263282706924,
+   "curve": "y^2 = x^45 + x^44 + x^42 + 2*x^41 + 2*x^39 + x^38 + x^37 + 2*x^32 + x^31 + 2*x^3"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 23,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.3784115609452483,
+   "run_refuses": false,
+   "relation_trials": 17464.14229706985,
+   "walk_trials": null,
+   "curve": "y^2 = x^47 + x^46 + 2*x^43 + x^42 + x^40 + 2*x^39 + 2*x^37 + x^36 + x^35 + 2*x^3"
+  },
+  "b": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 1.0450015964238693,
+   "run_refuses": false,
+   "relation_trials": 10047.2668476687,
+   "walk_trials": 436.60355742674625,
+   "curve": "y^2 = x^47 + x^46 + 2*x^43 + x^42 + x^40 + 2*x^39 + 2*x^37 + x^36 + x^35 + 2*x^3"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 24,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 5.471059495258754,
+   "run_refuses": false,
+   "relation_trials": 42677.350890911664,
+   "walk_trials": null,
+   "curve": "y^2 = x^49 + x^48 + 2*x^46 + 2*x^45 + 2*x^43 + x^42 + x^41 + 2*x^39 + 2*x^38 + 2"
+  },
+  "b": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 1.5870973172246092,
+   "run_refuses": false,
+   "relation_trials": 25134.103616419645,
+   "walk_trials": 1249.0931968071707,
+   "curve": "y^2 = x^49 + x^48 + 2*x^46 + 2*x^45 + 2*x^43 + x^42 + x^41 + 2*x^39 + 2*x^38 + 2"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 25,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 5.450202715171749,
+   "run_refuses": false,
+   "relation_trials": 52466.95133429599,
+   "walk_trials": null,
+   "curve": "y^2 = x^51 + x^50 + x^48 + 2*x^46 + 2*x^45 + 2*x^43 + x^42 + x^41 + 2*x^39 + 2*x"
+  },
+  "b": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 2.043825546648189,
+   "run_refuses": false,
+   "relation_trials": 30440.409223667197,
+   "walk_trials": 1392.927911529982,
+   "curve": "y^2 = x^51 + x^50 + x^48 + 2*x^46 + 2*x^45 + 2*x^43 + x^42 + x^41 + 2*x^39 + 2*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 26,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 4.1292614401555605,
+   "run_refuses": false,
+   "relation_trials": 36668.49548916429,
+   "walk_trials": null,
+   "curve": "y^2 = x^53 + x^52 + x^50 + 2*x^49 + 2*x^47 + x^46 + x^45 + 2*x^43 + 2*x^42 + 2*x"
+  },
+  "b": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 1.6203059225344418,
+   "run_refuses": false,
+   "relation_trials": 21078.032359910332,
+   "walk_trials": 912.9086013899823,
+   "curve": "y^2 = x^53 + x^52 + x^50 + 2*x^49 + 2*x^47 + x^46 + x^45 + 2*x^43 + 2*x^42 + 2*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 27,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 11.220136221081507,
+   "run_refuses": false,
+   "relation_trials": 57739.96418213019,
+   "walk_trials": null,
+   "curve": "y^2 = x^55 + 2*x^54 + 2*x^53 + x^52 + x^51 + x^50 + x^48 + 2*x^46 + 2*x^45 + 2*x"
+  },
+  "b": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 1.9779710374957715,
+   "run_refuses": false,
+   "relation_trials": 33358.145359073205,
+   "walk_trials": 1493.2749357447465,
+   "curve": "y^2 = x^55 + 2*x^54 + 2*x^53 + x^52 + x^51 + x^50 + x^48 + 2*x^46 + 2*x^45 + 2*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 28,
+  "a": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 25.075588194624384,
+   "run_refuses": false,
+   "relation_trials": 139095.50377012775,
+   "walk_trials": null,
+   "curve": "y^2 = x^57 + x^56 + x^55 + 2*x^52 + 2*x^51 + 2*x^50 + x^47 + x^46 + x^45 + 2*x^4"
+  },
+  "b": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 8.388481572815575,
+   "run_refuses": false,
+   "relation_trials": 74340.31526260872,
+   "walk_trials": 1595.7419170569149,
+   "curve": "y^2 = x^57 + x^56 + x^55 + 2*x^52 + 2*x^51 + 2*x^50 + x^47 + x^46 + x^45 + 2*x^4"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 29,
+  "a": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 33.59115718507383,
+   "run_refuses": false,
+   "relation_trials": 150950.33716264967,
+   "walk_trials": null,
+   "curve": "y^2 = x^59 + 2*x^58 + x^56 + 2*x^54 + 2*x^53 + x^52 + x^51 + x^50 + x^48 + 2*x^4"
+  },
+  "b": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 7.502723208424968,
+   "run_refuses": false,
+   "relation_trials": 80663.55242305339,
+   "walk_trials": 1728.4389751448434,
+   "curve": "y^2 = x^59 + 2*x^58 + x^56 + 2*x^54 + 2*x^53 + x^52 + x^51 + x^50 + x^48 + 2*x^4"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 30,
+  "a": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 41.977318695954395,
+   "run_refuses": false,
+   "relation_trials": 216293.48850603594,
+   "walk_trials": null,
+   "curve": "y^2 = x^61 + 2*x^60 + x^59 + 2*x^58 + x^56 + 2*x^54 + 2*x^53 + x^52 + x^51 + x^5"
+  },
+  "b": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 11.65503764978262,
+   "run_refuses": false,
+   "relation_trials": 115510.32542691735,
+   "walk_trials": 2453.2342741705397,
+   "curve": "y^2 = x^61 + 2*x^60 + x^59 + 2*x^58 + x^56 + 2*x^54 + 2*x^53 + x^52 + x^51 + x^5"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 31,
+  "a": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 50.35339841087481,
+   "run_refuses": false,
+   "relation_trials": 243681.975669085,
+   "walk_trials": null,
+   "curve": "y^2 = x^63 + 2*x^62 + x^61 + 2*x^60 + x^59 + 2*x^58 + x^56 + 2*x^54 + 2*x^53 + x"
+  },
+  "b": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 11.522776993533185,
+   "run_refuses": false,
+   "relation_trials": 129760.76197535385,
+   "walk_trials": 2639.154971145325,
+   "curve": "y^2 = x^63 + 2*x^62 + x^61 + 2*x^60 + x^59 + 2*x^58 + x^56 + 2*x^54 + 2*x^53 + x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "hyperelliptic",
+  "m": null,
+  "genus": 32,
+  "a": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 131.92065191095907,
+   "run_refuses": false,
+   "relation_trials": 661001.1738473143,
+   "walk_trials": null,
+   "curve": "y^2 = x^65 + x^64 + 2*x^62 + x^61 + 2*x^60 + x^59 + 2*x^58 + x^56 + 2*x^54 + 2*x"
+  },
+  "b": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 30.385843603269556,
+   "run_refuses": false,
+   "relation_trials": 351798.4100297196,
+   "walk_trials": 7094.824764014107,
+   "curve": "y^2 = x^65 + x^64 + 2*x^62 + x^61 + 2*x^60 + x^59 + 2*x^58 + x^56 + 2*x^54 + 2*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "picard",
+  "m": null,
+  "genus": 3,
+  "a": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.0009711519155369952,
+   "run_refuses": false,
+   "relation_trials": 485.6677414648792,
+   "walk_trials": null,
+   "curve": "y^3 = x^4 + 59 over F_313"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.008390213106189526,
+   "run_refuses": false,
+   "relation_trials": 497.97575986705704,
+   "walk_trials": 33.31067232143233,
+   "curve": "y^3 = x^4 + 59 over F_313"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "quartic-y4",
+  "m": null,
+  "genus": 3,
+  "a": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.001147618384667748,
+   "run_refuses": false,
+   "relation_trials": 538.6186453953859,
+   "walk_trials": null,
+   "curve": "y^4 = x^3 + 59 over F_313"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.01646692680503191,
+   "run_refuses": false,
+   "relation_trials": 554.293931659129,
+   "walk_trials": 33.310156782549434,
+   "curve": "y^4 = x^3 + 59 over F_313"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "plane-quartic",
+  "m": null,
+  "genus": 3,
+  "a": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.0005379393709953765,
+   "run_refuses": false,
+   "relation_trials": 234.27515963674793,
+   "walk_trials": null,
+   "curve": "73*X^4 + 97*X^3Y + 32*X^3Z + 66*X^2Y^2 + 88*X^2YZ + 98*X^2Z^2 + 3*XY^3 + 83*XY^2"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.003923587253090978,
+   "run_refuses": false,
+   "relation_trials": 264.3312985039517,
+   "walk_trials": 41.12925935973956,
+   "curve": "73*X^4 + 97*X^3Y + 32*X^3Z + 66*X^2Y^2 + 88*X^2YZ + 98*X^2Z^2 + 3*XY^3 + 83*XY^2"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "c34",
+  "m": null,
+  "genus": 3,
+  "a": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.00030967364971640703,
+   "run_refuses": false,
+   "relation_trials": 205.43525039110858,
+   "walk_trials": null,
+   "curve": "y^3 + (50*x + 44) y^2 + (58*x^2 + x + 63) y + (38*x^4 + 79*x^3 + 58*x^2 + 5*x + "
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.00650762148739903,
+   "run_refuses": false,
+   "relation_trials": 224.54757373794732,
+   "walk_trials": 33.07298624016513,
+   "curve": "y^3 + (50*x + 44) y^2 + (58*x^2 + x + 63) y + (38*x^4 + 79*x^3 + 58*x^2 + 5*x + "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 2,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.21956036569562365,
+   "run_refuses": false,
+   "relation_trials": 1421.2881136950905,
+   "walk_trials": null,
+   "curve": "y^3 = (x^2 + 920*x + 784) (x + 407)^2 over F_1031 [the last of 9 curve draws: th"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.2223963078177098,
+   "run_refuses": false,
+   "relation_trials": 1421.2881136950905,
+   "walk_trials": 1421.2881136950905,
+   "curve": "y^3 = (x^2 + 920*x + 784) (x + 407)^2 over F_1031 [the last of 9 curve draws: th"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 3,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.22777144369528535,
+   "run_refuses": false,
+   "relation_trials": 697.8184313725492,
+   "walk_trials": null,
+   "curve": "y^3 = (x^3 + 25*x^2 + 85*x + 78) (x + 40)^2 over F_103 [the last of 9 curve draw"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.17738417567018808,
+   "run_refuses": false,
+   "relation_trials": 697.8184313725492,
+   "walk_trials": 697.8184313725492,
+   "curve": "y^3 = (x^3 + 25*x^2 + 85*x + 78) (x + 40)^2 over F_103 [the last of 9 curve draw"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 4,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 1.1048624586503974,
+   "run_refuses": false,
+   "relation_trials": 1898.469895126911,
+   "walk_trials": null,
+   "curve": "y^3 = (x^3 + 6*x^2 + 18*x + 28) (x^2 + 18)^2 over F_37 [BSGS order not unique (A"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 1.4069281919764431,
+   "run_refuses": false,
+   "relation_trials": 202501.84318637228,
+   "walk_trials": 1678.4691065019892,
+   "curve": "y^3 = (x^3 + 6*x^2 + 18*x + 28) (x^2 + 18)^2 over F_37 [BSGS order not unique (A"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 5,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 1.3656212211271568,
+   "run_refuses": false,
+   "relation_trials": 2860.786131996658,
+   "walk_trials": null,
+   "curve": "y^3 = (x^5 + 10*x^4 + 16*x^3 + 11*x^2 + 5*x + 16) (x + 12)^2 over F_17 [BSGS ord"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 1.6239954144593836,
+   "run_refuses": false,
+   "relation_trials": 538.9079211024962,
+   "walk_trials": 33.44803493449781,
+   "curve": "y^3 = (x^5 + 10*x^4 + 16*x^3 + 11*x^2 + 5*x + 16) (x + 12)^2 over F_17 [BSGS ord"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 6,
+  "a": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 1.9475258927850914,
+   "run_refuses": false,
+   "relation_trials": 668.1333573428441,
+   "walk_trials": null,
+   "curve": "y^3 = (x^6 + 10*x^4 + 7*x^3 + 9*x^2 + 7*x + 3) (x + 10)^2 over F_11 [BSGS order "
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 4.46428544782861,
+   "run_refuses": false,
+   "relation_trials": 208318.5122339945,
+   "walk_trials": 8198.623753409178,
+   "curve": "y^3 = (x^6 + 10*x^4 + 7*x^3 + 9*x^2 + 7*x + 3) (x + 10)^2 over F_11 [BSGS order "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 7,
+  "a": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 3.122309162117545,
+   "run_refuses": false,
+   "relation_trials": 1494.0148283905362,
+   "walk_trials": null,
+   "curve": "y^3 = (x^6 + 9*x^5 + 10*x^3 + 7*x^2 + 9*x + 7) (x^2 + 3*x + 10)^2 over F_11 [BSG"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 3.730672117283055,
+   "run_refuses": false,
+   "relation_trials": 205235.39397309165,
+   "walk_trials": 194.1927259192072,
+   "curve": "y^3 = (x^6 + 9*x^5 + 10*x^3 + 7*x^2 + 9*x + 7) (x^2 + 3*x + 10)^2 over F_11 [BSG"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 8,
+  "a": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 4.175147588998881,
+   "run_refuses": false,
+   "relation_trials": 5375.20501138952,
+   "walk_trials": null,
+   "curve": "y^3 = (x^8 + 5*x^7 + 6*x^6 + 6*x^4 + 4*x^3 + 6*x^2 + 4*x + 2) (x + 6)^2 over F_7"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 4.612272086910309,
+   "run_refuses": false,
+   "relation_trials": 205201.4724188987,
+   "walk_trials": 4973.946262303201,
+   "curve": "y^3 = (x^8 + 5*x^7 + 6*x^6 + 6*x^4 + 4*x^3 + 6*x^2 + 4*x + 2) (x + 6)^2 over F_7"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 9,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.3772369356983507,
+   "run_refuses": false,
+   "relation_trials": 1188.52688027435,
+   "walk_trials": null,
+   "curve": "y^3 = (x^9 + 4*x^8 + 3*x^7 + 4*x^6 + 4*x^5 + 3*x^3 + 4*x^2 + 3*x + 1) (x + 3)^2 "
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 3.8525405767420207,
+   "run_refuses": false,
+   "relation_trials": 201422.53974025836,
+   "walk_trials": 857.9553615245692,
+   "curve": "y^3 = (x^9 + 4*x^8 + 3*x^7 + 4*x^6 + 4*x^5 + 3*x^3 + 4*x^2 + 3*x + 1) (x + 3)^2 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 10,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.8534442178303436,
+   "run_refuses": false,
+   "relation_trials": 2049.1477263368047,
+   "walk_trials": null,
+   "curve": "y^3 = (x^9 + 3*x^8 + 4*x^7 + 2*x^5 + 3*x^4 + 3*x^3 + 2*x^2 + 3*x + 4) (x^2 + x)^"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 4.886735219445478,
+   "run_refuses": false,
+   "relation_trials": 202588.83521580911,
+   "walk_trials": 1378.2275453142527,
+   "curve": "y^3 = (x^9 + 3*x^8 + 4*x^7 + 2*x^5 + 3*x^4 + 3*x^3 + 2*x^2 + 3*x + 4) (x^2 + x)^"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 11,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 7.248847968656329,
+   "run_refuses": false,
+   "relation_trials": 2745.2945667365066,
+   "walk_trials": null,
+   "curve": "y^3 = (x^11 + 2*x^10 + 2*x^9 + 3*x^8 + 4*x^7 + 2*x^5 + 3*x^4 + 3*x^3 + 2*x^2 + 3"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 6.49031209102734,
+   "run_refuses": false,
+   "relation_trials": 203057.66722821005,
+   "walk_trials": 1587.468724311335,
+   "curve": "y^3 = (x^11 + 2*x^10 + 2*x^9 + 3*x^8 + 4*x^7 + 2*x^5 + 3*x^4 + 3*x^3 + 2*x^2 + 3"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 12,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 11.73652319665796,
+   "run_refuses": false,
+   "relation_trials": 6874.390000450936,
+   "walk_trials": null,
+   "curve": "y^3 = (x^12 + x^11 + 4*x^9 + 4*x^8 + 3*x^7 + 4*x^6 + 4*x^5 + 3*x^3 + 4*x^2 + 3*x"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 11.636997044590998,
+   "run_refuses": false,
+   "relation_trials": 206192.5848263454,
+   "walk_trials": 5190.490957274002,
+   "curve": "y^3 = (x^12 + x^11 + 4*x^9 + 4*x^8 + 3*x^7 + 4*x^6 + 4*x^5 + 3*x^3 + 4*x^2 + 3*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 13,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 23.475990753482954,
+   "run_refuses": false,
+   "relation_trials": 7173.861829781761,
+   "walk_trials": null,
+   "curve": "y^3 = (x^12 + x^11 + 2*x^9 + 2*x^8 + 3*x^7 + 4*x^6 + 2*x^4 + 3*x^3 + 3*x^2 + 2*x"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 28.632873553608384,
+   "run_refuses": false,
+   "relation_trials": 219087.77003754192,
+   "walk_trials": 17619.724124952103,
+   "curve": "y^3 = (x^12 + x^11 + 2*x^9 + 2*x^8 + 3*x^7 + 4*x^6 + 2*x^4 + 3*x^3 + 3*x^2 + 2*x"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 14,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 19.60662701428847,
+   "run_refuses": false,
+   "relation_trials": 11846.646727418443,
+   "walk_trials": null,
+   "curve": "y^3 = (x^14 + 3*x^13 + 4*x^12 + x^11 + 4*x^9 + 4*x^8 + 3*x^7 + 4*x^6 + 4*x^5 + 3"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 22.10517856723302,
+   "run_refuses": false,
+   "relation_trials": 1481.5072850706133,
+   "walk_trials": 127.58488674384886,
+   "curve": "y^3 = (x^14 + 3*x^13 + 4*x^12 + x^11 + 4*x^9 + 4*x^8 + 3*x^7 + 4*x^6 + 4*x^5 + 3"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 15,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 43.30113039830345,
+   "run_refuses": false,
+   "relation_trials": 9474.390724377221,
+   "walk_trials": null,
+   "curve": "y^3 = (x^15 + 2*x^14 + 3*x^13 + 4*x^12 + x^11 + 4*x^9 + 4*x^8 + 3*x^7 + 4*x^6 + "
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 42.09612987582683,
+   "run_refuses": false,
+   "relation_trials": 223344.94910624067,
+   "walk_trials": 21236.508406308778,
+   "curve": "y^3 = (x^15 + 2*x^14 + 3*x^13 + 4*x^12 + x^11 + 4*x^9 + 4*x^8 + 3*x^7 + 4*x^6 + "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 16,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 71.24093468580374,
+   "run_refuses": false,
+   "relation_trials": 29804.96283762129,
+   "walk_trials": null,
+   "curve": "y^3 = (x^15 + 3*x^14 + 2*x^13 + 3*x^12 + 4*x^11 + x^10 + 4*x^8 + 4*x^7 + 3*x^6 +"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 44.44705714524605,
+   "run_refuses": false,
+   "relation_trials": 224645.36569075414,
+   "walk_trials": 9437.25423598011,
+   "curve": "y^3 = (x^15 + 3*x^14 + 2*x^13 + 3*x^12 + 4*x^11 + x^10 + 4*x^8 + 4*x^7 + 3*x^6 +"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 17,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 107.50634148306615,
+   "run_refuses": false,
+   "relation_trials": 41115.56476577854,
+   "walk_trials": null,
+   "curve": "y^3 = (x^17 + 3*x^16 + 3*x^15 + 2*x^14 + 3*x^13 + 4*x^12 + x^11 + 4*x^9 + 4*x^8 "
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 49.10522233389779,
+   "run_refuses": false,
+   "relation_trials": 225626.41899001002,
+   "walk_trials": 6746.139315852197,
+   "curve": "y^3 = (x^17 + 3*x^16 + 3*x^15 + 2*x^14 + 3*x^13 + 4*x^12 + x^11 + 4*x^9 + 4*x^8 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 18,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 82.06388938958465,
+   "run_refuses": false,
+   "relation_trials": 22699.617346920666,
+   "walk_trials": null,
+   "curve": "y^3 = (x^18 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x^14 + 3*x^13 + 4*x^12 + x^11 + 4*x^9"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 39.250804369012805,
+   "run_refuses": false,
+   "relation_trials": 3914.208837464561,
+   "walk_trials": 567.4904336730167,
+   "curve": "y^3 = (x^18 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x^14 + 3*x^13 + 4*x^12 + x^11 + 4*x^9"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 19,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 164.4577644473418,
+   "run_refuses": false,
+   "relation_trials": 51149.67753647042,
+   "walk_trials": null,
+   "curve": "y^3 = (x^18 + 2*x^16 + 3*x^15 + 3*x^14 + 2*x^13 + 3*x^12 + 4*x^11 + x^10 + 4*x^8"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 44.50499319126085,
+   "run_refuses": false,
+   "relation_trials": 6726.236098060939,
+   "walk_trials": 1257.7789558148465,
+   "curve": "y^3 = (x^18 + 2*x^16 + 3*x^15 + 3*x^14 + 2*x^13 + 3*x^12 + 4*x^11 + x^10 + 4*x^8"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 20,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 355.5185541635448,
+   "run_refuses": false,
+   "relation_trials": 122701.13108114596,
+   "walk_trials": null,
+   "curve": "y^3 = (x^20 + 4*x^19 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x^14 + 3*x^13 + 4*x^12 + x^1"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 52.501079463177625,
+   "run_refuses": false,
+   "relation_trials": 13249.081804671667,
+   "walk_trials": 3106.357748889771,
+   "curve": "y^3 = (x^20 + 4*x^19 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x^14 + 3*x^13 + 4*x^12 + x^1"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 21,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 527.2704180970253,
+   "run_refuses": false,
+   "relation_trials": 135128.1547491885,
+   "walk_trials": null,
+   "curve": "y^3 = (x^21 + 3*x^20 + 4*x^19 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x^14 + 3*x^13 + 4*x"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 239.77769816254983,
+   "run_refuses": false,
+   "relation_trials": 14232.63550801035,
+   "walk_trials": 965.2011053513465,
+   "curve": "y^3 = (x^21 + 3*x^20 + 4*x^19 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x^14 + 3*x^13 + 4*x"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 22,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 267.37748250773603,
+   "run_refuses": false,
+   "relation_trials": 19212.85679024303,
+   "walk_trials": null,
+   "curve": "y^3 = (x^21 + 4*x^20 + 3*x^19 + 2*x^18 + x^17 + x^16 + 2*x^15 + 4*x^14 + 4*x^13 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 254.13530188907217,
+   "run_refuses": false,
+   "relation_trials": 16110.656135491312,
+   "walk_trials": 1473.9733708834424,
+   "curve": "y^3 = (x^21 + 4*x^20 + 3*x^19 + 2*x^18 + x^17 + x^16 + 2*x^15 + 4*x^14 + 4*x^13 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 23,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 220.44876751298943,
+   "run_refuses": false,
+   "relation_trials": 25784.763254759186,
+   "walk_trials": null,
+   "curve": "y^3 = (x^23 + 2*x^22 + 2*x^21 + 3*x^20 + 4*x^19 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 270.8305979868741,
+   "run_refuses": false,
+   "relation_trials": 23938.935502513745,
+   "walk_trials": 3388.264870311351,
+   "curve": "y^3 = (x^23 + 2*x^22 + 2*x^21 + 3*x^20 + 4*x^19 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 24,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2327.3838760603862,
+   "run_refuses": false,
+   "relation_trials": 602982.841015211,
+   "walk_trials": null,
+   "curve": "y^3 = (x^24 + 2*x^22 + 2*x^21 + 3*x^20 + 4*x^19 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 310.8929721955282,
+   "run_refuses": false,
+   "relation_trials": 34109.027691178,
+   "walk_trials": 4182.539937677763,
+   "curve": "y^3 = (x^24 + 2*x^22 + 2*x^21 + 3*x^20 + 4*x^19 + 2*x^17 + 3*x^16 + 3*x^15 + 2*x"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 25,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 317.67429890029916,
+   "run_refuses": false,
+   "relation_trials": 44674.309367361195,
+   "walk_trials": null,
+   "curve": "y^3 = (x^24 + 4*x^23 + 3*x^22 + 2*x^20 + 3*x^18 + 4*x^17 + 3*x^16 + 2*x^15 + x^1"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 349.75108201827,
+   "run_refuses": false,
+   "relation_trials": 37069.671959009494,
+   "walk_trials": 5886.493096118218,
+   "curve": "y^3 = (x^24 + 4*x^23 + 3*x^22 + 2*x^20 + 3*x^18 + 4*x^17 + 3*x^16 + 2*x^15 + x^1"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 26,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 359.6465610493565,
+   "run_refuses": false,
+   "relation_trials": 34562.65618725304,
+   "walk_trials": null,
+   "curve": "y^3 = (x^26 + 3*x^25 + 2*x^24 + 4*x^23 + 3*x^22 + 2*x^20 + 3*x^18 + 4*x^17 + 3*x"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 391.91842094700803,
+   "run_refuses": false,
+   "relation_trials": 27493.974478960263,
+   "walk_trials": 5960.731650741787,
+   "curve": "y^3 = (x^26 + 3*x^25 + 2*x^24 + 4*x^23 + 3*x^22 + 2*x^20 + 3*x^18 + 4*x^17 + 3*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 27,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 435.68805680007017,
+   "run_refuses": false,
+   "relation_trials": 42072.658269653606,
+   "walk_trials": null,
+   "curve": "y^3 = (x^27 + x^26 + 2*x^25 + x^24 + 2*x^22 + 2*x^21 + 3*x^20 + 4*x^19 + 2*x^17 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 410.75785074972043,
+   "run_refuses": false,
+   "relation_trials": 34009.52449503575,
+   "walk_trials": 6945.119709425245,
+   "curve": "y^3 = (x^27 + x^26 + 2*x^25 + x^24 + 2*x^22 + 2*x^21 + 3*x^20 + 4*x^19 + 2*x^17 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 28,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 455.712631073211,
+   "run_refuses": false,
+   "relation_trials": 94034.77235889644,
+   "walk_trials": null,
+   "curve": "y^3 = (x^27 + 3*x^26 + x^25 + 2*x^24 + x^23 + 2*x^21 + 2*x^20 + 3*x^19 + 4*x^18 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 518.902265257211,
+   "run_refuses": false,
+   "relation_trials": 76607.94114956945,
+   "walk_trials": 19546.28761586911,
+   "curve": "y^3 = (x^27 + 3*x^26 + x^25 + 2*x^24 + x^23 + 2*x^21 + 2*x^20 + 3*x^19 + 4*x^18 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 29,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 577.4115668481428,
+   "run_refuses": false,
+   "relation_trials": 100820.02267198297,
+   "walk_trials": null,
+   "curve": "y^3 = (x^29 + x^27 + 3*x^26 + 3*x^25 + x^24 + 3*x^23 + 2*x^22 + 2*x^21 + 4*x^20 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 691.5977681162889,
+   "run_refuses": false,
+   "relation_trials": 83573.48369188103,
+   "walk_trials": 29675.63980138472,
+   "curve": "y^3 = (x^29 + x^27 + 3*x^26 + 3*x^25 + x^24 + 3*x^23 + 2*x^22 + 2*x^21 + 4*x^20 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 30,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 59165.98997393334,
+   "run_refuses": true,
+   "relation_trials": 10937666.248348365,
+   "walk_trials": null,
+   "curve": "y^3 = (x^30 + 2*x^29 + 4*x^28 + 3*x^27 + x^26 + 2*x^25 + x^24 + 2*x^22 + 2*x^21 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 769.9281863037112,
+   "run_refuses": false,
+   "relation_trials": 213569.65401922067,
+   "walk_trials": 76576.42647618458,
+   "curve": "y^3 = (x^30 + 2*x^29 + 4*x^28 + 3*x^27 + x^26 + 2*x^25 + x^24 + 2*x^22 + 2*x^21 "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 31,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 554.8780930525778,
+   "run_refuses": false,
+   "relation_trials": 294545.52469794475,
+   "walk_trials": null,
+   "curve": "y^3 = (x^30 + 4*x^29 + 2*x^27 + 3*x^26 + 2*x^25 + 2*x^23 + 4*x^22 + 3*x^21 + 2*x"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 1059.2804144046195,
+   "run_refuses": false,
+   "relation_trials": 251255.0670242214,
+   "walk_trials": 100609.0057916123,
+   "curve": "y^3 = (x^30 + 4*x^29 + 2*x^27 + 3*x^26 + 2*x^25 + 2*x^23 + 4*x^22 + 3*x^21 + 2*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "trigonal",
+  "m": null,
+  "genus": 32,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 664.4956421992434,
+   "run_refuses": false,
+   "relation_trials": 397870.1394706011,
+   "walk_trials": null,
+   "curve": "y^3 = (x^32 + 3*x^31 + 3*x^30 + 2*x^29 + 4*x^28 + 3*x^27 + x^26 + 2*x^25 + x^24 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines then walk",
+   "predicted_seconds": 1968.216516977697,
+   "run_refuses": false,
+   "relation_trials": 354758.0494142949,
+   "walk_trials": 191649.40992474326,
+   "curve": "y^3 = (x^32 + 3*x^31 + 3*x^30 + 2*x^29 + 4*x^28 + 3*x^27 + x^26 + 2*x^25 + x^24 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 2,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 3,
+  "a": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.001361561829282431,
+   "run_refuses": false,
+   "relation_trials": 485.6677414648792,
+   "walk_trials": null,
+   "curve": "y^3 = x^4 + 59 over F_313"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.006546035669708037,
+   "run_refuses": false,
+   "relation_trials": 497.97575986705704,
+   "walk_trials": 33.31067232143233,
+   "curve": "y^3 = x^4 + 59 over F_313"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 4,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.4545354438657108,
+   "run_refuses": false,
+   "relation_trials": 8987.03249630724,
+   "walk_trials": null,
+   "curve": "y^3 = x^5 + 43 over F_61"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.5397112052720194,
+   "run_refuses": false,
+   "relation_trials": 8987.03249630724,
+   "walk_trials": 8987.03249630724,
+   "curve": "y^3 = x^5 + 43 over F_61"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 5,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 6,
+  "a": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.0036374824453050143,
+   "run_refuses": false,
+   "relation_trials": 944.2567823116266,
+   "walk_trials": null,
+   "curve": "y^3 = x^7 + 2 over F_43"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.23999507345209126,
+   "run_refuses": false,
+   "relation_trials": 1096.1407403667672,
+   "walk_trials": 458.3912345600986,
+   "curve": "y^3 = x^7 + 2 over F_43"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 7,
+  "a": {
+   "bound": 2,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.0833507752643929,
+   "run_refuses": false,
+   "relation_trials": 8820.682194276613,
+   "walk_trials": null,
+   "curve": "y^3 = x^8 + 2 over F_73"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.1741228564401165,
+   "run_refuses": false,
+   "relation_trials": 10131.37479085312,
+   "walk_trials": 120.87941370025513,
+   "curve": "y^3 = x^8 + 2 over F_73"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 8,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 9,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.3468306075908316,
+   "run_refuses": false,
+   "relation_trials": 758.470199055987,
+   "walk_trials": null,
+   "curve": "y^3 = (x^10 + 4*x^9 + 3*x^8 + x^7 + 2*x^6 + x^5 + 2*x^3 + 2*x^2 + 3*x + 4) over "
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 3.566327375798197,
+   "run_refuses": false,
+   "relation_trials": 202633.3197799091,
+   "walk_trials": 2423.2012449277277,
+   "curve": "y^3 = (x^10 + 4*x^9 + 3*x^8 + x^7 + 2*x^6 + x^5 + 2*x^3 + 2*x^2 + 3*x + 4) over "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 10,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.565576308578807,
+   "run_refuses": false,
+   "relation_trials": 1312.9191412728821,
+   "walk_trials": null,
+   "curve": "y^3 = (x^11 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*x^2 + x"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 5.746622454880442,
+   "run_refuses": false,
+   "relation_trials": 206055.85153970623,
+   "walk_trials": 5900.9337165831885,
+   "curve": "y^3 = (x^11 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*x^2 + x"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 11,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 12,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 9.57818070848084,
+   "run_refuses": false,
+   "relation_trials": 5154.680137288306,
+   "walk_trials": null,
+   "curve": "y^3 = (x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 7.496015262391,
+   "run_refuses": false,
+   "relation_trials": 204450.89631349716,
+   "walk_trials": 2980.6978095984546,
+   "curve": "y^3 = (x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 13,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 20.619940523662997,
+   "run_refuses": false,
+   "relation_trials": 6234.815156021648,
+   "walk_trials": null,
+   "curve": "y^3 = (x^14 + 4*x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 20.564865792304172,
+   "run_refuses": false,
+   "relation_trials": 212788.54948518254,
+   "walk_trials": 11839.768035576884,
+   "curve": "y^3 = (x^14 + 4*x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 14,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 15,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 35.07757600803924,
+   "run_refuses": false,
+   "relation_trials": 9735.846626070042,
+   "walk_trials": null,
+   "curve": "y^3 = (x^16 + 3*x^15 + 2*x^14 + 4*x^13 + 3*x^12 + x^11 + 2*x^10 + x^9 + 2*x^7 + "
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 18.777183569163427,
+   "run_refuses": false,
+   "relation_trials": 2002.6004156814795,
+   "walk_trials": 274.2492007343674,
+   "curve": "y^3 = (x^16 + 3*x^15 + 2*x^14 + 4*x^13 + 3*x^12 + x^11 + 2*x^10 + x^9 + 2*x^7 + "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 16,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 57.192932793492524,
+   "run_refuses": false,
+   "relation_trials": 16802.774246493987,
+   "walk_trials": null,
+   "curve": "y^3 = (x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 "
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 44.19026574688722,
+   "run_refuses": false,
+   "relation_trials": 213214.7319384119,
+   "walk_trials": 3849.0977208615473,
+   "curve": "y^3 = (x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 17,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 18,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 331.9846631523863,
+   "run_refuses": false,
+   "relation_trials": 145002.68714653858,
+   "walk_trials": null,
+   "curve": "y^3 = (x^19 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^1"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 183.05019508238078,
+   "run_refuses": false,
+   "relation_trials": 277388.8727110632,
+   "walk_trials": 64050.114174027665,
+   "curve": "y^3 = (x^19 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^1"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 19,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 253.8740259642457,
+   "run_refuses": false,
+   "relation_trials": 92056.76133568147,
+   "walk_trials": null,
+   "curve": "y^3 = (x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^1"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 110.92238247206357,
+   "run_refuses": false,
+   "relation_trials": 246966.45833837328,
+   "walk_trials": 30688.05724124394,
+   "curve": "y^3 = (x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^1"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 20,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 21,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 531.4171600362579,
+   "run_refuses": false,
+   "relation_trials": 173737.59851391832,
+   "walk_trials": null,
+   "curve": "y^3 = (x^22 + 2*x^21 + x^20 + x^19 + 2*x^18 + 4*x^17 + 4*x^16 + 4*x^13 + x^11 + "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 205.94678651716356,
+   "run_refuses": false,
+   "relation_trials": 10653.495364117118,
+   "walk_trials": 1263.5461710103152,
+   "curve": "y^3 = (x^22 + 2*x^21 + x^20 + x^19 + 2*x^18 + 4*x^17 + 4*x^16 + 4*x^13 + x^11 + "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 22,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 738.9529596975781,
+   "run_refuses": false,
+   "relation_trials": 169557.20384048842,
+   "walk_trials": null,
+   "curve": "y^3 = (x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 440.19019503629085,
+   "run_refuses": false,
+   "relation_trials": 367672.89975838916,
+   "walk_trials": 128763.617564984,
+   "curve": "y^3 = (x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 23,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 24,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 290.9087977315595,
+   "run_refuses": false,
+   "relation_trials": 21106.589684976167,
+   "walk_trials": null,
+   "curve": "y^3 = (x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 305.2813371788726,
+   "run_refuses": false,
+   "relation_trials": 17820.040310651213,
+   "walk_trials": 3495.334473788633,
+   "curve": "y^3 = (x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 25,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 4974.22618044018,
+   "run_refuses": true,
+   "relation_trials": 1130003.8736886724,
+   "walk_trials": null,
+   "curve": "y^3 = (x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^1"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 338.8541285646779,
+   "run_refuses": false,
+   "relation_trials": 44974.725365196486,
+   "walk_trials": 8158.872734214242,
+   "curve": "y^3 = (x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^1"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 26,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 27,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 405.1173243681077,
+   "run_refuses": false,
+   "relation_trials": 45153.96085442418,
+   "walk_trials": null,
+   "curve": "y^3 = (x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 495.47137077932723,
+   "run_refuses": false,
+   "relation_trials": 37695.40665485794,
+   "walk_trials": 12212.607032771162,
+   "curve": "y^3 = (x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 28,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 25721.30793787254,
+   "run_refuses": true,
+   "relation_trials": 7194247.435917461,
+   "walk_trials": null,
+   "curve": "y^3 = (x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 730.366323111207,
+   "run_refuses": false,
+   "relation_trials": 205042.80602725025,
+   "walk_trials": 51387.48168512472,
+   "curve": "y^3 = (x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 29,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 30,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 522.3999585568413,
+   "run_refuses": false,
+   "relation_trials": 173545.69379471903,
+   "walk_trials": null,
+   "curve": "y^3 = (x^31 + 2*x^30 + 4*x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines then walk",
+   "predicted_seconds": 742.9811955950132,
+   "run_refuses": false,
+   "relation_trials": 155260.6752504618,
+   "walk_trials": 78467.78914923161,
+   "curve": "y^3 = (x^31 + 2*x^30 + 4*x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 31,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 108645.31188809706,
+   "run_refuses": true,
+   "relation_trials": 18558567.74632431,
+   "walk_trials": null,
+   "curve": "y^3 = (x^32 + 3*x^31 + 2*x^30 + 4*x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 1420.437646870763,
+   "run_refuses": false,
+   "relation_trials": 272360.4936437285,
+   "walk_trials": 135299.4003377228,
+   "curve": "y^3 = (x^32 + 3*x^31 + 2*x^30 + 4*x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 3,
+  "genus": 32,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 2,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 3,
+  "a": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.00131007747596132,
+   "run_refuses": false,
+   "relation_trials": 538.6186453953859,
+   "walk_trials": null,
+   "curve": "y^4 = x^3 + 59 over F_313"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.015475530367048585,
+   "run_refuses": false,
+   "relation_trials": 554.293931659129,
+   "walk_trials": 33.310156782549434,
+   "curve": "y^4 = x^3 + 59 over F_313"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 4,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 5,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 6,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 11.63459282362013,
+   "run_refuses": false,
+   "relation_trials": 13548.22541974323,
+   "walk_trials": null,
+   "curve": "y^4 = x^5 + 43 over F_61"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 9.779922077748132,
+   "run_refuses": false,
+   "relation_trials": 13548.22541974323,
+   "walk_trials": 13548.22541974323,
+   "curve": "y^4 = x^5 + 43 over F_61"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 7,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 8,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 9,
+  "a": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 3.7225868884264353,
+   "run_refuses": false,
+   "relation_trials": 1420.3844407446645,
+   "walk_trials": null,
+   "curve": "y^4 = (x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*x^2 + x + 3) over F_5 [BSGS skipped: coun"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 5.036748477594695,
+   "run_refuses": false,
+   "relation_trials": 201437.91646226295,
+   "walk_trials": 1372.7601206089864,
+   "curve": "y^4 = (x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*x^2 + x + 3) over F_5 [BSGS skipped: coun"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 10,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 11,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 12,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 15.583230254903691,
+   "run_refuses": false,
+   "relation_trials": 3964.4310571925535,
+   "walk_trials": null,
+   "curve": "y^4 = (x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*x^2 + x + 3) over F_5"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 15.475693513281154,
+   "run_refuses": false,
+   "relation_trials": 203614.43213371155,
+   "walk_trials": 3433.6708703822587,
+   "curve": "y^4 = (x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*x^2 + x + 3) over F_5"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 13,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 14,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 15,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 16.562921948122522,
+   "run_refuses": false,
+   "relation_trials": 1753.8877545479484,
+   "walk_trials": null,
+   "curve": "y^4 = (x^11 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 + 2*x^4 + 2*x^3 + 2*x +"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 16.09274217298288,
+   "run_refuses": false,
+   "relation_trials": 202865.34379384803,
+   "walk_trials": 2785.5447075996653,
+   "curve": "y^4 = (x^11 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 + 2*x^4 + 2*x^3 + 2*x +"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 16,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 17,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 18,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 40.033477065885535,
+   "run_refuses": false,
+   "relation_trials": 5365.37593856082,
+   "walk_trials": null,
+   "curve": "y^4 = (x^13 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 + 2*x^4 + 2*x^3 + 2*x +"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 38.44105370838446,
+   "run_refuses": false,
+   "relation_trials": 204410.2225297141,
+   "walk_trials": 4163.605378486294,
+   "curve": "y^4 = (x^13 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 + 2*x^4 + 2*x^3 + 2*x +"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 19,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 20,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 21,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 42.37448148523683,
+   "run_refuses": false,
+   "relation_trials": 2582.0017857029347,
+   "walk_trials": null,
+   "curve": "y^4 = (x^15 + 2*x^13 + x^12 + x^11 + 2*x^9 + 2*x^8 + 2*x^7 + 2*x^4 + 2*x^3 + x^2"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 34.05511677685516,
+   "run_refuses": false,
+   "relation_trials": 203808.25631538802,
+   "walk_trials": 3589.672164489914,
+   "curve": "y^4 = (x^15 + 2*x^13 + x^12 + x^11 + 2*x^9 + 2*x^8 + 2*x^7 + 2*x^4 + 2*x^3 + x^2"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 22,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 23,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 24,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 179.15438363763417,
+   "run_refuses": false,
+   "relation_trials": 11952.095782551569,
+   "walk_trials": null,
+   "curve": "y^4 = (x^17 + 2*x^16 + x^14 + x^13 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 121.12233341805153,
+   "run_refuses": false,
+   "relation_trials": 217402.4098045028,
+   "walk_trials": 16935.167815131543,
+   "curve": "y^4 = (x^17 + 2*x^16 + x^14 + x^13 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 25,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 26,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 27,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 736.4832975325763,
+   "run_refuses": false,
+   "relation_trials": 79302.29117943291,
+   "walk_trials": null,
+   "curve": "y^4 = (x^19 + x^18 + x^17 + 2*x^16 + x^14 + x^13 + x^10 + x^9 + 2*x^8 + 2*x^7 + "
+  },
+  "b": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 609.2006356567342,
+   "run_refuses": false,
+   "relation_trials": 261128.15624174356,
+   "walk_trials": 60580.22052994476,
+   "curve": "y^4 = (x^19 + x^18 + x^17 + 2*x^16 + x^14 + x^13 + x^10 + x^9 + 2*x^8 + 2*x^7 + "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 28,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 29,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 30,
+  "a": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2407.6394349599773,
+   "run_refuses": false,
+   "relation_trials": 253214.52483659162,
+   "walk_trials": null,
+   "curve": "y^4 = (x^21 + 2*x^20 + x^18 + x^17 + 2*x^16 + x^14 + x^13 + x^10 + x^9 + 2*x^8 +"
+  },
+  "b": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 2138.8775282098723,
+   "run_refuses": false,
+   "relation_trials": 385921.44575899455,
+   "walk_trials": 184423.38888747012,
+   "curve": "y^4 = (x^21 + 2*x^20 + x^18 + x^17 + 2*x^16 + x^14 + x^13 + x^10 + x^9 + 2*x^8 +"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 31,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": 4,
+  "genus": 32,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": ""
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 2,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.003424628737408478,
+   "run_refuses": false,
+   "relation_trials": 693.2159999999999,
+   "walk_trials": null,
+   "curve": "y^5 = x^2 + 444 over F_641 [the hyperelliptic curve X^2 = Y^5 + 197 with X = x, "
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.0027976559004112096,
+   "run_refuses": false,
+   "relation_trials": 693.2159999999999,
+   "walk_trials": 693.2159999999999,
+   "curve": "y^5 = x^2 + 444 over F_641 [the hyperelliptic curve X^2 = Y^5 + 197 with X = x, "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 3,
+  "a": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.0009961988738433213,
+   "run_refuses": false,
+   "relation_trials": 485.6677414648792,
+   "walk_trials": null,
+   "curve": "y^3 = x^4 + 59 over F_313"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.007807303583210582,
+   "run_refuses": false,
+   "relation_trials": 497.97575986705704,
+   "walk_trials": 33.31067232143233,
+   "curve": "y^3 = x^4 + 59 over F_313"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 4,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.537596234707649,
+   "run_refuses": false,
+   "relation_trials": 8987.03249630724,
+   "walk_trials": null,
+   "curve": "y^3 = x^5 + 43 over F_61"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.3872944686526583,
+   "run_refuses": false,
+   "relation_trials": 8987.03249630724,
+   "walk_trials": 8987.03249630724,
+   "curve": "y^3 = x^5 + 43 over F_61"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 5,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.004355826988637486,
+   "run_refuses": false,
+   "relation_trials": 519.9492664068193,
+   "walk_trials": null,
+   "curve": "y^11 = x^2 + 16 over F_23 [the hyperelliptic curve X^2 = Y^11 + 7 with X = x, Y "
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.0042111629927556364,
+   "run_refuses": false,
+   "relation_trials": 519.9492664068193,
+   "walk_trials": 519.9492664068193,
+   "curve": "y^11 = x^2 + 16 over F_23 [the hyperelliptic curve X^2 = Y^11 + 7 with X = x, Y "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 6,
+  "a": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.0038862509975752337,
+   "run_refuses": false,
+   "relation_trials": 944.2567823116266,
+   "walk_trials": null,
+   "curve": "y^3 = x^7 + 2 over F_43"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.23948283503899692,
+   "run_refuses": false,
+   "relation_trials": 1096.1407403667672,
+   "walk_trials": 458.3912345600986,
+   "curve": "y^3 = x^7 + 2 over F_43"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 7,
+  "a": {
+   "bound": 2,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.07915407137954249,
+   "run_refuses": false,
+   "relation_trials": 8820.682194276613,
+   "walk_trials": null,
+   "curve": "y^3 = x^8 + 2 over F_73"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 0.14381399710217438,
+   "run_refuses": false,
+   "relation_trials": 10131.37479085312,
+   "walk_trials": 120.87941370025513,
+   "curve": "y^3 = x^8 + 2 over F_73"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 8,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 879.4825312546318,
+   "run_refuses": false,
+   "relation_trials": 46298567.51210334,
+   "walk_trials": null,
+   "curve": "y^17 = x^2 + 57 over F_239 [the hyperelliptic curve X^2 = Y^17 + 182 with X = x,"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 767.7187428673815,
+   "run_refuses": false,
+   "relation_trials": 46298567.51210334,
+   "walk_trials": 46298567.51210334,
+   "curve": "y^17 = x^2 + 57 over F_239 [the hyperelliptic curve X^2 = Y^17 + 182 with X = x,"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 9,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 2.3972853069452684,
+   "run_refuses": false,
+   "relation_trials": 758.470199055987,
+   "walk_trials": null,
+   "curve": "y^3 = (x^10 + 4*x^9 + 3*x^8 + x^7 + 2*x^6 + x^5 + 2*x^3 + 2*x^2 + 3*x + 4) over "
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 3.7056705882071443,
+   "run_refuses": false,
+   "relation_trials": 202633.3197799091,
+   "walk_trials": 2423.2012449277277,
+   "curve": "y^3 = (x^10 + 4*x^9 + 3*x^8 + x^7 + 2*x^6 + x^5 + 2*x^3 + 2*x^2 + 3*x + 4) over "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 10,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 3.5152998792518892,
+   "run_refuses": false,
+   "relation_trials": 1312.9191412728821,
+   "walk_trials": null,
+   "curve": "y^3 = (x^11 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*x^2 + x"
+  },
+  "b": {
+   "bound": 2,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 7.023203675032471,
+   "run_refuses": false,
+   "relation_trials": 206055.85153970623,
+   "walk_trials": 5900.9337165831885,
+   "curve": "y^3 = (x^11 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*x^2 + x"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 11,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.16510571080881745,
+   "run_refuses": false,
+   "relation_trials": 4683.260477865763,
+   "walk_trials": null,
+   "curve": "y^23 = (x^2 + x + 3) over F_5 [the hyperelliptic curve X^2 = Y^23 + 1 with X = x"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.06766843258701168,
+   "run_refuses": false,
+   "relation_trials": 3935.2474135980956,
+   "walk_trials": 364.9293878856439,
+   "curve": "y^23 = (x^2 + x + 3) over F_5 [the hyperelliptic curve X^2 = Y^23 + 1 with X = x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 12,
+  "a": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 7.421944748646606,
+   "run_refuses": false,
+   "relation_trials": 5154.680137288306,
+   "walk_trials": null,
+   "curve": "y^3 = (x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 7.492568452743637,
+   "run_refuses": false,
+   "relation_trials": 204450.89631349716,
+   "walk_trials": 2980.6978095984546,
+   "curve": "y^3 = (x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 13,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 20.677937359940174,
+   "run_refuses": false,
+   "relation_trials": 6234.815156021648,
+   "walk_trials": null,
+   "curve": "y^3 = (x^14 + 4*x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4"
+  },
+  "b": {
+   "bound": 3,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 20.49005226946257,
+   "run_refuses": false,
+   "relation_trials": 212788.54948518254,
+   "walk_trials": 11839.768035576884,
+   "curve": "y^3 = (x^14 + 4*x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 14,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 11.635338707643541,
+   "run_refuses": false,
+   "relation_trials": 1000.2258778339105,
+   "walk_trials": null,
+   "curve": "y^5 = (x^8 + x^6 + x^5 + x^2 + x + 2) over F_3"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 13.605714864498786,
+   "run_refuses": false,
+   "relation_trials": 200961.89713435655,
+   "walk_trials": 887.662737883669,
+   "curve": "y^5 = (x^8 + x^6 + x^5 + x^2 + x + 2) over F_3"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 15,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 32.03540064779998,
+   "run_refuses": false,
+   "relation_trials": 9735.846626070042,
+   "walk_trials": null,
+   "curve": "y^3 = (x^16 + 3*x^15 + 2*x^14 + 4*x^13 + 3*x^12 + x^11 + 2*x^10 + x^9 + 2*x^7 + "
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 18.995920002969058,
+   "run_refuses": false,
+   "relation_trials": 2002.6004156814795,
+   "walk_trials": 274.2492007343674,
+   "curve": "y^3 = (x^16 + 3*x^15 + 2*x^14 + 4*x^13 + 3*x^12 + x^11 + 2*x^10 + x^9 + 2*x^7 + "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 16,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 57.936670524100855,
+   "run_refuses": false,
+   "relation_trials": 16802.774246493987,
+   "walk_trials": null,
+   "curve": "y^3 = (x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 "
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 37.01965643109747,
+   "run_refuses": false,
+   "relation_trials": 213214.7319384119,
+   "walk_trials": 3849.0977208615473,
+   "curve": "y^3 = (x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 17,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 0.2751220183843997,
+   "run_refuses": false,
+   "relation_trials": 3746.6887742276804,
+   "walk_trials": null,
+   "curve": "y^35 = (x^2 + 2*x + 2) over F_3 [the hyperelliptic curve X^2 = Y^35 + 2 with X ="
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 0.14293154877185382,
+   "run_refuses": false,
+   "relation_trials": 2531.7900293108805,
+   "walk_trials": 204.36484223060074,
+   "curve": "y^35 = (x^2 + 2*x + 2) over F_3 [the hyperelliptic curve X^2 = Y^35 + 2 with X ="
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 18,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 371.44152341050426,
+   "run_refuses": false,
+   "relation_trials": 145002.68714653858,
+   "walk_trials": null,
+   "curve": "y^3 = (x^19 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^1"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 169.300575291173,
+   "run_refuses": false,
+   "relation_trials": 277388.8727110632,
+   "walk_trials": 64050.114174027665,
+   "curve": "y^3 = (x^19 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^1"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 19,
+  "a": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 239.44245840044522,
+   "run_refuses": false,
+   "relation_trials": 92056.76133568147,
+   "walk_trials": null,
+   "curve": "y^3 = (x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^1"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 112.92232303737546,
+   "run_refuses": false,
+   "relation_trials": 246966.45833837328,
+   "walk_trials": 30688.05724124394,
+   "curve": "y^3 = (x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^1"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 20,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 95.66404088212369,
+   "run_refuses": false,
+   "relation_trials": 9011.690620947944,
+   "walk_trials": null,
+   "curve": "y^5 = (x^11 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 + 2*x^4 + 2*x^3 + 2*x +"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 81.44265363970712,
+   "run_refuses": false,
+   "relation_trials": 207636.88374962113,
+   "walk_trials": 7485.752661945441,
+   "curve": "y^5 = (x^11 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 + 2*x^4 + 2*x^3 + 2*x +"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 21,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 680.3058283176915,
+   "run_refuses": false,
+   "relation_trials": 173737.59851391832,
+   "walk_trials": null,
+   "curve": "y^3 = (x^22 + 2*x^21 + x^20 + x^19 + 2*x^18 + 4*x^17 + 4*x^16 + 4*x^13 + x^11 + "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 208.61515972508494,
+   "run_refuses": false,
+   "relation_trials": 10653.495364117118,
+   "walk_trials": 1263.5461710103152,
+   "curve": "y^3 = (x^22 + 2*x^21 + x^20 + x^19 + 2*x^18 + 4*x^17 + 4*x^16 + 4*x^13 + x^11 + "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 22,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 773.8552762112432,
+   "run_refuses": false,
+   "relation_trials": 169557.20384048842,
+   "walk_trials": null,
+   "curve": "y^3 = (x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x"
+  },
+  "b": {
+   "bound": 4,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 426.3901473764609,
+   "run_refuses": false,
+   "relation_trials": 367672.89975838916,
+   "walk_trials": 128763.617564984,
+   "curve": "y^3 = (x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 23,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 3.264160176476001,
+   "run_refuses": false,
+   "relation_trials": 29717.7634159426,
+   "walk_trials": null,
+   "curve": "y^47 = (x^2 + 2*x + 2) over F_3 [the hyperelliptic curve X^2 = Y^47 + 2 with X ="
+  },
+  "b": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 1.7751603595568142,
+   "run_refuses": false,
+   "relation_trials": 17402.60506677254,
+   "walk_trials": 837.1200962237352,
+   "curve": "y^47 = (x^2 + 2*x + 2) over F_3 [the hyperelliptic curve X^2 = Y^47 + 2 with X ="
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 24,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 293.0091704127286,
+   "run_refuses": false,
+   "relation_trials": 21106.589684976167,
+   "walk_trials": null,
+   "curve": "y^3 = (x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 311.98584178123326,
+   "run_refuses": false,
+   "relation_trials": 17820.040310651213,
+   "walk_trials": 3495.334473788633,
+   "curve": "y^3 = (x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 25,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 4399.190647660047,
+   "run_refuses": true,
+   "relation_trials": 1130003.8736886724,
+   "walk_trials": null,
+   "curve": "y^3 = (x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^1"
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 348.4983130967187,
+   "run_refuses": false,
+   "relation_trials": 44974.725365196486,
+   "walk_trials": 8158.872734214242,
+   "curve": "y^3 = (x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^1"
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 26,
+  "a": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 711.3884058693548,
+   "run_refuses": false,
+   "relation_trials": 48699.580962133114,
+   "walk_trials": null,
+   "curve": "y^5 = (x^14 + x^13 + x^12 + x^9 + x^8 + 2*x^7 + 2*x^6 + x^4 + x^3 + 2*x^2 + 1) o"
+  },
+  "b": {
+   "bound": 6,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 675.6670746177186,
+   "run_refuses": false,
+   "relation_trials": 240209.61285229697,
+   "walk_trials": 40059.79677617468,
+   "curve": "y^5 = (x^14 + x^13 + x^12 + x^9 + x^8 + 2*x^7 + 2*x^6 + x^4 + x^3 + 2*x^2 + 1) o"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 27,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 309.01811271918984,
+   "run_refuses": false,
+   "relation_trials": 45153.96085442418,
+   "walk_trials": null,
+   "curve": "y^3 = (x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 451.4317517387133,
+   "run_refuses": false,
+   "relation_trials": 37695.40665485794,
+   "walk_trials": 12212.607032771162,
+   "curve": "y^3 = (x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 28,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 33585.68341044727,
+   "run_refuses": true,
+   "relation_trials": 7194247.435917461,
+   "walk_trials": null,
+   "curve": "y^3 = (x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 638.8512624268274,
+   "run_refuses": false,
+   "relation_trials": 205042.80602725025,
+   "walk_trials": 51387.48168512472,
+   "curve": "y^3 = (x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 29,
+  "a": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 22.35361939461201,
+   "run_refuses": false,
+   "relation_trials": 145768.88140590573,
+   "walk_trials": null,
+   "curve": "y^59 = (x^2 + 2*x + 2) over F_3 [the hyperelliptic curve X^2 = Y^59 + 2 with X ="
+  },
+  "b": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 9.683869514776788,
+   "run_refuses": false,
+   "relation_trials": 77885.2555546426,
+   "walk_trials": 1665.9300732103513,
+   "curve": "y^59 = (x^2 + 2*x + 2) over F_3 [the hyperelliptic curve X^2 = Y^59 + 2 with X ="
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 30,
+  "a": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 560.2806237593841,
+   "run_refuses": false,
+   "relation_trials": 173545.69379471903,
+   "walk_trials": null,
+   "curve": "y^3 = (x^31 + 2*x^30 + 4*x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines then walk",
+   "predicted_seconds": 916.449665834378,
+   "run_refuses": false,
+   "relation_trials": 155260.6752504618,
+   "walk_trials": 78467.78914923161,
+   "curve": "y^3 = (x^31 + 2*x^30 + 4*x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 31,
+  "a": {
+   "bound": 5,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 84584.28251789881,
+   "run_refuses": true,
+   "relation_trials": 18558567.74632431,
+   "walk_trials": null,
+   "curve": "y^3 = (x^32 + 3*x^31 + 2*x^30 + 4*x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 "
+  },
+  "b": {
+   "bound": 5,
+   "use_lines": true,
+   "relations": "lines",
+   "predicted_seconds": 1239.6097226939294,
+   "run_refuses": false,
+   "relation_trials": 272360.4936437285,
+   "walk_trials": 135299.4003377228,
+   "curve": "y^3 = (x^32 + 3*x^31 + 2*x^30 + 4*x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 "
+  },
+  "same_plan": false
+ },
+ {
+  "model": "superelliptic",
+  "m": null,
+  "genus": 32,
+  "a": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 3058.999385022828,
+   "run_refuses": false,
+   "relation_trials": 143863.2034465635,
+   "walk_trials": null,
+   "curve": "y^5 = (x^17 + 2*x^16 + x^14 + x^13 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 "
+  },
+  "b": {
+   "bound": 7,
+   "use_lines": false,
+   "relations": "lines",
+   "predicted_seconds": 2761.589714568107,
+   "run_refuses": false,
+   "relation_trials": 313603.6293846104,
+   "walk_trials": 113171.40805494844,
+   "curve": "y^5 = (x^17 + 2*x^16 + x^14 + x^13 + x^10 + x^9 + 2*x^8 + 2*x^7 + 2*x^6 + 2*x^5 "
+  },
+  "same_plan": true
+ },
+ {
+  "model": "three-point",
+  "m": null,
+  "genus": 3,
+  "a": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": "y^7 = x (1-x)^2 over F_2676997"
+  },
+  "b": {
+   "bound": null,
+   "use_lines": null,
+   "relations": null,
+   "predicted_seconds": null,
+   "run_refuses": null,
+   "relation_trials": null,
+   "walk_trials": null,
+   "curve": "y^7 = x (1-x)^2 over F_2676997"
+  },
+  "same_plan": true
+ },
+ {
+  "model": "three-point",
+  "m": null,
+  "genus": 5,
+  "a": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 142.93891888752776,
+   "run_refuses": false,
+   "relation_trials": 10887.204426977632,
+   "walk_trials": null,
+   "curve": "y^11 = x (1-x)^2 over F_89"
+  },
+  "b": {
+   "bound": 1,
+   "use_lines": false,
+   "relations": "walk",
+   "predicted_seconds": 116.733280735067,
+   "run_refuses": false,
+   "relation_trials": 10887.204426977632,
+   "walk_trials": 10887.204426977632,
+   "curve": "y^11 = x (1-x)^2 over F_89"
+  },
+  "same_plan": true
+ }
+]

@@ -1,0 +1,55 @@
+  hyperelliptic  g=2   p=641 N=19 bits  B=1 |FB|=600 walk  trials=682 verified=true (0.15s)
+  hyperelliptic  g=3   p=281 N=17 bits  B=1 |FB|=294 walk  trials=879 verified=true (0.16s)
+  hyperelliptic  g=4   p=127 N=19 bits  B=1 |FB|=110 walk  trials=2610 verified=true (0.11s)
+  hyperelliptic  g=5   p=23 N=18 bits  B=2 |FB|=200 walk  trials=4893 verified=true (0.10s)
+  hyperelliptic  g=6   p=53 N=18 bits  B=2 |FB|=1378 walk  trials=3084 verified=true (0.19s)
+  hyperelliptic  g=7   p=31 N=20 bits  B=2 |FB|=392 walk  trials=7925 verified=true (0.21s)
+  hyperelliptic  g=8   p=103 N=34 bits  B=2 |FB|=5508 walk  trials=218496 verified=true (5.55s)
+  hyperelliptic  g=9   p=5 N=17 bits  B=3 |FB|=63 walk  trials=1129 verified=true (0.25s)
+                       order phase: 0.03s, 1022 group ops, 371461 mulmods mod the CRT primes
+  hyperelliptic  g=10  p=5 N=18 bits  B=3 |FB|=58 walk  trials=2607 verified=true (0.20s)
+                       order phase: 0.05s, 991 group ops, 366231 mulmods mod the CRT primes
+  hyperelliptic  g=11  p=5 N=18 bits  B=4 |FB|=190 walk  trials=2433 verified=true (0.34s)
+                       order phase: 0.12s, 3432 group ops, 6229188 mulmods mod the CRT primes
+  hyperelliptic  g=12  p=5 N=26 bits  B=4 |FB|=192 walk  trials=3257 verified=true (0.26s)
+                       order phase: 0.14s, 4022 group ops, 10013981 mulmods mod the CRT primes
+  hyperelliptic  g=13  p=3 N=13 bits  B=5 |FB|=83 walk  trials=791 verified=true (0.96s)
+                       order phase: 0.03s, 1190 group ops, 886053 mulmods mod the CRT primes
+  hyperelliptic  g=14  p=3 N=18 bits  B=5 |FB|=73 walk  trials=1177 verified=true (0.44s)
+                       order phase: 0.04s, 1438 group ops, 653134 mulmods mod the CRT primes
+  hyperelliptic  g=15  p=3 N=19 bits  B=5 |FB|=77 walk  trials=3275 verified=true (0.24s)
+                       order phase: 0.09s, 1310 group ops, 727131 mulmods mod the CRT primes
+  hyperelliptic  g=16  p=3 N=18 bits  B=5 |FB|=76 walk  trials=1400 verified=true (0.43s)
+                       order phase: 0.06s, 1555 group ops, 946079 mulmods mod the CRT primes
+  hyperelliptic  g=17  p=3 N=18 bits  B=5 |FB|=84 walk  trials=2400 verified=true (0.26s)
+                       order phase: 0.09s, 1801 group ops, 1115958 mulmods mod the CRT primes
+  hyperelliptic  g=18  p=3 N=26 bits  B=5 |FB|=67 walk  trials=6136 verified=true (1.49s)
+                       order phase: 0.17s, 1426 group ops, 594377 mulmods mod the CRT primes
+  hyperelliptic  g=19  p=3 N=17 bits  B=5 |FB|=85 walk  trials=6124 verified=true (0.44s)
+                       order phase: 0.21s, 1933 group ops, 1117387 mulmods mod the CRT primes
+  hyperelliptic  g=20  p=3 N=21 bits  B=6 |FB|=186 walk  trials=6419 verified=true (1.55s)
+                       order phase: 0.35s, 4280 group ops, 10971946 mulmods mod the CRT primes
+  hyperelliptic  g=21  p=3 N=18 bits  B=5 |FB|=89 walk  trials=14233 verified=true (1.42s)
+                       order phase: 0.48s, 2394 group ops, 1379452 mulmods mod the CRT primes
+  hyperelliptic  g=22  p=3 N=27 bits  B=6 |FB|=191 walk  trials=20840 verified=true (1.27s)
+                       order phase: 0.96s, 5008 group ops, 11621032 mulmods mod the CRT primes
+  hyperelliptic  g=23  p=3 N=26 bits  B=6 |FB|=216 walk  trials=11682 verified=true (1.08s)
+                       order phase: 0.71s, 6538 group ops, 18843372 mulmods mod the CRT primes
+  hyperelliptic  g=24  p=3 N=16 bits  B=6 |FB|=181 walk  trials=28803 verified=true (1.71s)
+                       order phase: 1.39s, 4743 group ops, 11771000 mulmods mod the CRT primes
+  hyperelliptic  g=25  p=3 N=25 bits  B=6 |FB|=202 walk  trials=37019 verified=true (2.34s)
+                       order phase: 1.83s, 5311 group ops, 15631908 mulmods mod the CRT primes
+  hyperelliptic  g=26  p=3 N=23 bits  B=6 |FB|=217 walk  trials=20651 verified=true (1.67s)
+                       order phase: 1.28s, 6546 group ops, 20864591 mulmods mod the CRT primes
+  hyperelliptic  g=27  p=3 N=23 bits  B=7 |FB|=491 walk  trials=41159 verified=true (5.85s)
+                       order phase: 3.35s, 15439 group ops, 235332897 mulmods mod the CRT primes
+  hyperelliptic  g=28  p=3 N=25 bits  B=7 |FB|=499 walk  trials=89502 verified=true (7.22s)
+                       order phase: 6.43s, 17945 group ops, 276801420 mulmods mod the CRT primes
+  hyperelliptic  g=29  p=3 N=18 bits  B=7 |FB|=500 walk  trials=82460 verified=true (7.04s)
+                       order phase: 6.45s, 16367 group ops, 300506524 mulmods mod the CRT primes
+  hyperelliptic  g=30  p=3 N=43 bits  B=7 |FB|=505 walk  trials=122259 verified=true (9.98s)
+                       order phase: 9.02s, 16352 group ops, 315291079 mulmods mod the CRT primes
+  hyperelliptic  g=31  p=3 N=21 bits  B=7 |FB|=530 walk  trials=120964 verified=true (10.15s)
+                       order phase: 9.25s, 19015 group ops, 347751537 mulmods mod the CRT primes
+  hyperelliptic  g=32  p=3 N=42 bits  B=7 |FB|=535 walk  trials=406107 verified=true (30.89s)
+                       order phase: 28.91s, 19995 group ops, 392270420 mulmods mod the CRT primes

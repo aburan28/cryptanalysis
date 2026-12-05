@@ -644,6 +644,30 @@ want_bad 'exceeds uint32 range' rho --group zp --p $p64 --order $q64 --g $g64 --
 want_bad 'exceeds int32 range' kangaroo --group zp --p $p64 --order $q64 --g $g64 --h $h64 \
   --lo 1 --hi 5 --dp-bits 4294967301
 
+# ── wide: numbers up to 2^256 ───────────────────────────────────────────────
+k1p=0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f
+k1n=0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141
+k1g="0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798,0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+# secp256k1 point h = (2^255 + 1000) * G, computed independently; the interval
+# solvers recover x = 2^255 + 1000 = this decimal:
+x255=57896044618658097711785492504343953926634992332820282019728792003956564820968
+lo255=57896044618658097711785492504343953926634992332820282019728792003956564819968
+k1h="9323104903608400369497620919537760648912170357990365103312854691013158675178,12496853744678863900549903980103441690960513521742042210037706006265978048853"
+# gen on a 128-bit smooth-order prime field reports the group it built.
+want '"status":"ok"' wide gen --group zp --p 0xd302d8d87fd531574118980354fb92bb --seed 3
+# BSGS and kangaroo find x in a 2^20 window at the top of secp256k1's range.
+want "\"x\":\"$x255\"" wide bsgs --group ec --p $k1p --a 0 --b 7 --order $k1n \
+  --g "$k1g" --h "$k1h" --lo $lo255 --width 1048576
+want "\"x\":\"$x255\"" wide kangaroo --group ec --p $k1p --a 0 --b 7 --order $k1n \
+  --g "$k1g" --h "$k1h" --lo $lo255 --width 1048576 --seed 1
+# A target outside the interval is reported as not found (exit 1).
+want_no '"status":"not found"' wide bsgs --group ec --p $k1p --a 0 --b 7 --order $k1n \
+  --g "$k1g" --h "$k1h" --lo 1 --width 1048576
+# secp256k1 has 256-bit prime order: Pohlig-Hellman is unsupported there.
+want_fail wide dlog --group ec --p $k1p --a 0 --b 7 --order $k1n --g "$k1g" --h "$k1g"
+# A bogus subgroup order (does not divide p - 1) is refused.
+want_no "does not divide" wide gen --group zp --p 0xd302d8d87fd531574118980354fb92bb --order 100
+
 # ── usage and unknown commands ──────────────────────────────────────────────
 want_fail
 want_fail not-a-command

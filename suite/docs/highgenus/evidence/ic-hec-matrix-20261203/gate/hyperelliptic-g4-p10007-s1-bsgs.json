@@ -1,0 +1,101 @@
+{
+  "bound_lines": null,
+  "bound_walk": null,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "10429610569667141890",
+  "line_relations": {
+    "degree": 4,
+    "note": "lines leave as many points as the walk: no smoothness gain, but no group operation per trial",
+    "residual_degree": 4,
+    "walk_degree": 4
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 53.15488765113059,
+    "places_by_degree": null
+  },
+  "plan_lines": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 62631341896437.5,
+        "products": 411524424.82407796,
+        "trials": 240731.95168801435,
+        "walk_trial_products": 1129.2391012090447
+      },
+      "line_capacity": 276553331942155.56,
+      "line_smooth_probability": 0.04166875202756655,
+      "places_estimate": 10007.0,
+      "predicted_trials": 120653.961430714,
+      "score": 55464068896.65683,
+      "use_lines": false,
+      "walk_smooth_probability": 0.04166875202756655
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 62631341896437.5,
+        "products": 565592873.9044073,
+        "trials": 240731.95168801435,
+        "walk_trial_products": 1129.2391012090447
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 10007.0,
+      "predicted_trials": 120653.961430714,
+      "score": 55464205332.28762,
+      "use_lines": false,
+      "walk_smooth_probability": 0.04166875202756655
+    }
+  ],
+  "reduced_factor_base": {
+    "fb_limit": 1001.0,
+    "large_primes": 2,
+    "note": "Gaudry–Thomé–Thériault–Diem double large primes: a base of about p^(1-1/g) degree-1 places, the other degree-1 places as large primes (run with --bound 1 --fb-limit N --large-primes 2)"
+  },
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^9 + 7643*x^8 + 6190*x^7 + 7423*x^6 + 357*x^5 + 6493*x^4 + 8577*x^3 + 6462*x^2 + 3160*x + 7123 over F_10007",
+    "deg_f": 9,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_10007",
+    "genus": 4,
+    "h": null,
+    "line_degree": 4,
+    "line_residual_degree": 4,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 10007,
+    "plane_quartic": false,
+    "q": "10007",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "215ed6dad0f4fa1fe6becd77103e0a974e9174836189e4e80a1c7057975ae519",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}

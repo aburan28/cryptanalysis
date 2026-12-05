@@ -280,6 +280,13 @@ pub struct IcParams {
     pub max_trials: u64,
     /// Re-randomise the walk after this many smooth hits (0 = never).
     pub restart_every: u64,
+    /// Restart the walk once its accumulated support (distinct places in the
+    /// running combination) would exceed this many places (0 = unbounded, the
+    /// classic Enge–Gaudry walk). A small cap bounds each relation's row weight
+    /// to about `weight_cap + genus`, trading walk amortisation for sparse rows
+    /// (a smaller dense linear-algebra core). Never forced below the genus, so
+    /// the fresh start always has room.
+    pub weight_cap: usize,
     pub seed: u64,
 }
 
@@ -290,6 +297,7 @@ impl Default for IcParams {
             branches: 32,
             max_trials: 50_000_000,
             restart_every: 8,
+            weight_cap: 0,
             seed: 1,
         }
     }
@@ -492,6 +500,15 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
     // that length (it used to loop for ever on small Jacobians).
     let max_walk_len =
         (curve.field().q_f64().powf(curve.genus() as f64 / 2.0) / 16.0).clamp(256.0, 1.0e6) as u64;
+    // Support cap: restart the walk before the accumulated combination grows
+    // past this many distinct places, so each recorded relation stays sparse.
+    // Never below the genus (the fresh start already seeds that many places),
+    // and `0` leaves it unbounded (the classic walk).
+    let support_cap = if params.weight_cap == 0 {
+        usize::MAX
+    } else {
+        params.weight_cap.max(curve.genus() as usize + 1)
+    };
 
     'walks: loop {
         stats.walks += 1;
@@ -595,6 +612,11 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
                 beta = (&beta + &st.beta) % n;
             }
             x = curve.add(&x, &st.elem);
+            // Bound the accumulated support so the next recorded relation stays
+            // sparse; a fresh walk then re-seeds from a few places.
+            if expo.values().filter(|&&e| e != 0).count() > support_cap {
+                continue 'walks;
+            }
         }
     }
     stats.walk_ops = curve.group_ops() - walk0;
@@ -637,9 +659,23 @@ fn inv64(a: u64, m: u64) -> u64 {
     powmod64(a, m - 2, m)
 }
 
+/// Multiplications mod `m` in [`inv64`]: one squaring per bit of `m − 2`
+/// and one product per set bit.
+pub(crate) fn inv64_mulmods(m: u64) -> u64 {
+    let e = m - 2;
+    (64 - e.leading_zeros() + e.count_ones()) as u64
+}
+
 /// Determinant of a square integer matrix modulo a prime `m`.
 pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
+    det_mod_counted(rows, m).0
+}
+
+/// [`det_mod`] and the multiplications mod `m` it made: the pivots into
+/// the determinant, the pivot inverses (Fermat) and the elimination.
+pub(crate) fn det_mod_counted(rows: &[Vec<i64>], m: u64) -> (u64, u64) {
     let n = rows.len();
+    let mut mulmods = 0u64;
     let mut a: Vec<Vec<u64>> = rows
         .iter()
         .map(|r| {
@@ -651,7 +687,7 @@ pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
     let mut det = 1u64;
     for c in 0..n {
         let Some(piv) = (c..n).find(|&r| a[r][c] != 0) else {
-            return 0;
+            return (0, mulmods);
         };
         if piv != c {
             a.swap(piv, c);
@@ -662,12 +698,14 @@ pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
         }
         det = mulmod64(det, a[c][c], m);
         let inv = inv64(a[c][c], m);
+        mulmods += 1 + inv64_mulmods(m);
         let pivot_row = a[c].clone();
         for r in c + 1..n {
             if a[r][c] == 0 {
                 continue;
             }
             let f = mulmod64(a[r][c], inv, m);
+            mulmods += 1 + (n - c) as u64;
             let row = &mut a[r];
             for k in c..n {
                 let sub = mulmod64(f, pivot_row[k], m);
@@ -679,7 +717,7 @@ pub(crate) fn det_mod(rows: &[Vec<i64>], m: u64) -> u64 {
             }
         }
     }
-    det
+    (det, mulmods)
 }
 
 /// Exact determinant of a square integer matrix (Hadamard bound + CRT).
@@ -1173,6 +1211,21 @@ mod tests {
     use super::*;
     use crate::highgenus::cantor::HyperellipticCurve;
 
+    /// The counted determinant: the value of `det_mod`, one product and a
+    /// Fermat inverse per pivot, and `1 + (n − c)` per eliminated row.
+    #[test]
+    fn det_mod_counts_its_multiplications() {
+        let m = crt_primes(1)[0];
+        let inv = inv64_mulmods(m);
+        let diag = vec![vec![3, 0, 0], vec![0, 5, 0], vec![0, 0, 7]];
+        assert_eq!(det_mod_counted(&diag, m), (105, 3 * (1 + inv)));
+        // [[1, 2], [3, 4]]: one row below the first pivot, two columns.
+        let a = vec![vec![1, 2], vec![3, 4]];
+        assert_eq!(det_mod_counted(&a, m), (m - 2, 2 * (1 + inv) + 3));
+        assert_eq!(det_mod(&a, m), m - 2);
+        assert_eq!(det_mod_counted(&[vec![0, 1], vec![0, 2]], m).0, 0);
+    }
+
     /// `solve_log_mod_n` at the top of the accepted range, n = 2^63 − 25
     /// (prime). A coefficient 30 made the old `(v % n) + n` overflow i64.
     #[test]
@@ -1329,6 +1382,48 @@ mod tests {
                 "relation does not hold: {:?}",
                 r.coeffs
             );
+        }
+    }
+
+    #[test]
+    fn weight_cap_bounds_row_weight_and_relations_hold() {
+        // Same genus-2 toy. With a small support cap every recorded relation
+        // must still hold in the group and have bounded row weight.
+        let k = Fp::new(23).unwrap();
+        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 2, 3, 0, 1], &k)).unwrap();
+        let mut rng = StdRng::seed_from_u64(11);
+        let fb = build_factor_base(&c, 1, &mut rng).unwrap();
+        let cap = 4usize;
+        let params = IcParams {
+            extra_relations: 12,
+            weight_cap: cap,
+            seed: 3,
+            ..Default::default()
+        };
+        let (rels, _stats) =
+            collect_relations(&c, &fb, None, fb.len() + 12, &params, &mut rng).unwrap();
+        assert!(!rels.is_empty(), "capped walk still yields relations");
+        let support_cap = cap.max(c.genus() as usize + 1);
+        let bound = support_cap + c.genus() as usize; // expo (<= cap) + decomposition (<= g)
+        for r in &rels {
+            assert!(
+                r.coeffs.len() <= bound,
+                "row weight {} exceeds cap bound {}: {:?}",
+                r.coeffs.len(),
+                bound,
+                r.coeffs
+            );
+            // Relation holds in the group: Σ c_i P_i = 0 (no DLP target here).
+            let mut acc = c.identity();
+            for &(i, v) in &r.coeffs {
+                let e = if v >= 0 {
+                    c.scalar_mul(&BigUint::from(v as u64), &fb.places[i].elem)
+                } else {
+                    c.neg(&c.scalar_mul(&BigUint::from((-v) as u64), &fb.places[i].elem))
+                };
+                acc = c.add(&acc, &e);
+            }
+            assert!(c.is_identity(&acc), "capped relation does not hold: {:?}", r.coeffs);
         }
     }
 

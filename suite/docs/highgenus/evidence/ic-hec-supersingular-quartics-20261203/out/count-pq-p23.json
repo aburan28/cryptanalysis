@@ -1,0 +1,202 @@
+{
+  "f": {
+    "F": [
+      22,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      21
+    ],
+    "base_point": {
+      "arg": "0:1:0",
+      "projective": [
+        0,
+        1,
+        0
+      ]
+    },
+    "monomials": "X^4, X^3Y, X^3Z, X^2Y^2, X^2YZ, X^2Z^2, XY^3, XY^2Z, XYZ^2, XZ^3, Y^4, Y^3Z, Y^2Z^2, YZ^3, Z^4",
+    "to_input": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "working_F": [
+      22,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      21,
+      0,
+      0,
+      1,
+      0
+    ],
+    "working_base_point": [
+      0,
+      0,
+      1
+    ]
+  },
+  "field": 23,
+  "instance": {
+    "d1": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          13,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          10,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          17,
+          16,
+          14
+        ]
+      ],
+      "mumford": {
+        "u": [
+          3,
+          5,
+          4,
+          1
+        ],
+        "v": [
+          10,
+          0,
+          22
+        ]
+      }
+    },
+    "d2": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          15,
+          22,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          17,
+          16
+        ],
+        [
+          0,
+          0,
+          1,
+          21,
+          7,
+          10
+        ]
+      ],
+      "mumford": {
+        "u": [
+          13,
+          0,
+          5,
+          1
+        ],
+        "v": [
+          15,
+          0,
+          1
+        ]
+      }
+    },
+    "n": "24",
+    "n_bits": 5,
+    "planted_k": "10"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "13824",
+  "order_source": "L-polynomial by point counting over F_{q^d}, d <= g (exact #Jac)",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": {
+      "arg": "0:1:0",
+      "projective": [
+        0,
+        1,
+        0
+      ]
+    },
+    "curve": "22*X^4 + Y^3Z + 21*Z^4 = 0 over F_23 (working model 22*X^4 + 21*Y^4 + YZ^3 = 0, Z = 0 free of rational points); base point P0 = (0, 0)",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 1,
+    "field": "F_23",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": null,
+    "p": 23,
+    "plane_quartic": true,
+    "q": "23",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7efaa35a05bce2a48987b87094ac04dce58290d05358ac705debbcebcce87c2d",
+    "git_commit": "347b8570f33b1b4cbdc713f816af41854cdede83",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

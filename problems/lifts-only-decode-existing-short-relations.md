@@ -8,7 +8,7 @@
   hypothesis in `research/xedni_scaling_20261118/README.md`; Theorem X remark
   (b) in crypto `research/prime_leads_chase_20261113/L4-lifting/PROOF.md`
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-02
+- **Last updated:** 2026-12-03
 
 ## Problem
 
@@ -18,7 +18,7 @@ In the measured two-point Weierstrass lifts, it does not even recover the
 line relations that are visible mod p.
 
 **Instances:** E/F_p of prime order, p from 2^10 to 2^20; factor base =
-integer abscissae in [0, ⌈√p⌉); 2,000 lifts per p.
+integer abscissae in [0, ⌈√p⌉); 2,000 lift draws per p, which are 683, 1,289, 1,831, 1,938, 1,989 and 1,998 distinct curves (9,728 of 12,000; corrected 2026-12-03).
 
 **Original question:** can lifts be harvested for factor-base relations,
 rather than for one-shot solves?
@@ -29,10 +29,14 @@ rather than for one-shot solves?
   `results.json` sha256 4b6e6286…):
   - Every independent relation found on any lift is collinear over Q,
     i.e. a mod-p line relation: 36, 11 and 5 relations at b = 10, 12, 14,
-    and 0 at b = 16, 18, 20.
-  - They are only 2 distinct factor-base relations, against mod-p line
-    ranks of 7, 7, 21, 16, 39 and 114.
-  - Non-collinear relations: 0 per lift, with a 95% upper bound of 1.5e-3.
+    and 0 at b = 16, 18, 20. They come from 4, 4 and 2 distinct curves,
+    drawn many times.
+  - They are only 2 distinct factor-base relations. The mod-p references
+    are: line ranks 7, 7, 21, 16, 39 and 114; with tangent relations
+    2T + U = O, ranks 8, 7, 23, 16, 39 and 114 (added 2026-12-03).
+  - Non-collinear relations: 0. The 95% upper bound is 3.1e-4 per
+    distinct curve pooled, and 1.5e-3 to 4.4e-3 per prime. The first text
+    gave 1.5e-3 per lift, which treated repeated draws as independent.
   - Positive controls: 20/20 per prime. Replay: identical.
 - **Derived or proved:** Theorem X′ (`l2_lift_harvest/THEOREM_X_PRIME.md`).
   - **Hypotheses:** H1 and C = (γ_S ρ₀)^{S/2} < q.
@@ -87,3 +91,11 @@ rho would remain to be measured.
 ## Resolution and history
 
 - **2026-12-02:** opened with the L2 result above. Unresolved.
+- **2026-12-03:** corrected after an independent validation
+  (`research/relation_leads_20261202/README.md` §7):
+  - distinct-curve counts;
+  - the curves behind the 36, 11 and 5 relations;
+  - the tangent-inclusive mod-p ranks;
+  - the upper bound recomputed per distinct curve.
+
+  The conclusion is unchanged.

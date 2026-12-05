@@ -216,7 +216,7 @@
     },
     {
       "path": "tools/adherence_audit.py",
-      "sha256": "1a8b66b155e0f696fc094e146c75c6be91f8a84f9506185e9c2f3907e1a502c3",
+      "sha256": "3ccf4a455ee8a07ba088bb96a239e1d7bd520ae0798fb7388cb2aefbeb83741f",
       "owner": "crypto-autoresearcher",
       "repos": [
         "crypto-autoresearcher",
@@ -226,7 +226,7 @@
     },
     {
       "path": "tools/test_adherence_audit.py",
-      "sha256": "70ef9c32870587e7d31548aee82eaf1f8f3164f4be72856064852cfcd6e669cc",
+      "sha256": "2920b7b518ccb36f5b419aaf6b1f4b7eaa2e0de18f535cc0442208dedbe690f4",
       "owner": "crypto-autoresearcher",
       "repos": [
         "crypto-autoresearcher",
@@ -236,7 +236,7 @@
     },
     {
       "path": "docs/adherence-audit.md",
-      "sha256": "ae0fc8ea9580c4721a8bf596efdd361053e8e1cbb2dd658f94f98829c558e8e0",
+      "sha256": "f217bcce738148b6a4bb1e224269ebd8f7a16bfe1f2ed1a4a14d87156a80c278",
       "owner": "crypto-autoresearcher",
       "repos": [
         "crypto-autoresearcher",

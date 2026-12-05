@@ -1,59 +1,70 @@
 #!/usr/bin/env python3
-"""Analysis of L1 (rr / rrsub presentations of the PKM tower system).
+"""Within-run analysis of L1 (rr / rrsub presentations of the PKM tower system).
 
-Reads the phase-N lead-sweep run trees of the three specs under runs/:
-  LEAD-pkm-rr-presentation-20261202, LEAD-pkm-rrsub-presentation-20261202,
-  LEAD-pkm-sym-reference-20261202
-and writes summary_phase<N>.json, per-kind tables, and figures/l1_max_cols_phase<N>.{svg,png,pdf}.
+Rewritten 2026-12-03 after the owner's review of cryptanalysis #2254.  The
+2026-12-02 outputs (summary_phase1.json, table_phase1.md, figures/l1_*_phase1.*)
+are historical; analyze_v1_20261202.py regenerates them exactly, defect D7
+included.  This script reads rows only through custody.py and writes its own
+outputs under analysis/.
 
-- The gate verdict is the runner's own (verdict.json), copied, never re-derived here.
-- Descriptive pairings (not gates): every presentation against raw and against
-  each other on identical (m, kind, t, target, index) cells, completed rows only,
-  geometric mean of max_cols ratios with a 95% percentile bootstrap.
-- Replay check: the three sweeps' raw baseline arms are the same deterministic
-  program on the same seeds; their max_cols and solving degrees must agree on
-  every common completed row.
-Usage: python3 analyze.py [--phase 1]
+Run selection, never silent:
+- --jobs 2 (phase 1): the three 2026-12-02 sweeps, pinned by directory name.
+- --jobs 1: rr and rrsub must each have exactly one phase-N run at --jobs 1
+  with a verdict (amendment A2).  A lead without one is reported "pending";
+  there is no fallback to its --jobs 2 run.  Only sym, which A2 does not
+  rerun, appears, as a historical reference (its 2026-12-02 run), in a section
+  of its own.
+- --run NAME=DIR overrides the selection for one lead (recorded).
+
+What is computed:
+- per run, the gate verdict copied from verdict.json (never re-derived);
+- per run, the planned-row accounting of both arms (completed, failed,
+  timed out, not attempted under the pilot's stop rules, censored by a killed
+  cell) and each cell's terminal status;
+- per run, within-run pairs only: the lead arm against the raw (baseline) arm
+  of the same run, on keys completed in both, with equal input digests;
+  geometric mean of raw/lead max_cols and a 95% percentile bootstrap (one
+  derived stream per comparison);
+- per run, reach within the run: the largest N = m t completed by each arm;
+  no reach is compared across runs or jobs settings;
+- replay across every pair of selected raw arms (same program, same seeds):
+  any field mismatch or input-digest mismatch stops the analysis (exit 3) and
+  writes only a failure record;
+- cross-run diagnostics, in a separate labelled section: lead arm against lead
+  arm of another run at the same jobs setting (sym/rr, sym/rrsub, rr/rrsub at
+  --jobs 2; rr/rrsub at --jobs 1), digest-checked;
+- at phase 1, --jobs 2: D7, the historical union pairing recomputed and
+  checked against summary_phase1.json, with the number of its pairs whose raw
+  row came from another run.
+
+Usage: python3 analyze.py [--phase 1] [--jobs 2|1] [--run rr=runs/.../DIR]
 """
 import argparse
-import glob
 import hashlib
 import json
 import math
 import random
+import sys
 from pathlib import Path
+
+import custody as C
 
 HERE = Path(__file__).resolve().parent
 LEADS = {"rr": "LEAD-pkm-rr-presentation-20261202",
          "rrsub": "LEAD-pkm-rrsub-presentation-20261202",
          "sym": "LEAD-pkm-sym-reference-20261202"}
+HISTORICAL_PHASE1 = {"rr": "20261202T055451Z-phase1", "rrsub": "20261202T090559Z-phase1",
+                     "sym": "20261202T124117Z-phase1"}
+A2_RERUN = ("rr", "rrsub")
+KINDS = ["kummer", "dickson", "isogeny"]
 MASTER = "0x52454c4c45414453"
 STUDY = "REL-LEADS-20261202"
+EXIT_CUSTODY = 3
 
 
 def rng_for(name):
     h = hashlib.sha256(f"{MASTER}|{STUDY}|1|all|analysis|{name}".encode()).digest()
     return random.Random(int.from_bytes(h[:8], "big"))
-
-
-def latest_run(lead, phase):
-    runs = sorted(glob.glob(str(HERE / "runs" / lead / f"*-phase{phase}")))
-    return Path(runs[-1]) if runs else None
-
-
-def rows_of(path):
-    out = {}
-    if not path.exists():
-        return out
-    for line in open(path):
-        line = line.strip()
-        if not line:
-            continue
-        r = json.loads(line)
-        if "summary" in r or r.get("control") != "tower" or r.get("timed_out"):
-            continue
-        out[(r["m"], r["kind"], r["t"], r["target"], r["target_index"])] = r
-    return out
 
 
 def boot_ci(logs, rng, n=10000):
@@ -64,210 +75,301 @@ def boot_ci(logs, rng, n=10000):
     return [math.exp(st[int(0.025 * n)]), math.exp(st[int(0.975 * n) - 1])]
 
 
-def pair(a, b, rng, metric="max_cols"):
-    """geomean of a[metric]/b[metric] (b narrower => > 1) over common keys."""
-    keys = sorted(set(a) & set(b))
-    logs = [math.log(a[k][metric] / b[k][metric]) for k in keys if a[k].get(metric) and b[k].get(metric)]
+def ratio(a_rows, b_rows, keys, stream):
+    """geomean of a/b max_cols over the given (already joined) keys; > 1 means b is narrower."""
+    logs = [math.log(a_rows[k]["max_cols"] / b_rows[k]["max_cols"]) for k in keys]
     if not logs:
         return {"pairs": 0}
-    return {"pairs": len(logs), "geomean": math.exp(sum(logs) / len(logs)), "ci95": boot_ci(logs, rng)}
+    return {"pairs": len(logs), "geomean": math.exp(sum(logs) / len(logs)),
+            "ci95": boot_ci(logs, rng_for(stream)), "stream": stream}
+
+
+def subset(keys, m, kind):
+    return [k for k in keys if k[0] == m and (kind == "all" or k[1] == kind)]
+
+
+def select_runs(root, phase, jobs, override):
+    sel = {}
+    for name, lead in LEADS.items():
+        if name in override:
+            sel[name] = {"dir": root / override[name], "role": "selected by --run"}
+        elif phase == 1 and (jobs == 2 or name not in A2_RERUN):
+            sel[name] = {"dir": root / "runs" / lead / HISTORICAL_PHASE1[name],
+                         "role": "2026-12-02 sweep (--jobs 2)" if jobs == 2 else
+                                 "historical reference: 2026-12-02 sweep at --jobs 2, not rerun under A2"}
+        else:
+            cands = []
+            for d in sorted((root / "runs" / lead).glob(f"*-phase{phase}")):
+                if not (d / "verdict.json").exists():
+                    continue
+                if int(json.loads((d / "manifest.json").read_bytes()).get("jobs") or 1) == jobs:
+                    cands.append(d)
+            if len(cands) > 1:
+                raise C.CustodyError(f"{name}: {len(cands)} phase-{phase} runs at --jobs {jobs} with a verdict "
+                                     f"({[c.name for c in cands]}); choose one with --run")
+            sel[name] = ({"dir": cands[0], "role": f"phase-{phase} run at --jobs {jobs}"} if cands else
+                         {"dir": None, "role": "pending: no completed run at this setting"})
+    return sel
+
+
+def analyze(root, phase, jobs, override=None, spec_dir=None, pinned=C.PINNED, historical_summary=None):
+    root = Path(root)
+    sel = select_runs(root, phase, jobs, override or {})
+    runs, arms = {}, {}
+    for name, s in sel.items():
+        if s["dir"] is None:
+            continue
+        r = C.open_run(s["dir"], spec_dir or root, pinned)
+        if r.verdict is None:
+            raise C.CustodyError(f"{name}: selected run {r.path.name} has no verdict")
+        if r.manifest.get("phase") != phase:
+            raise C.CustodyError(f"{name}: selected run {r.path.name} is phase {r.manifest.get('phase')}")
+        runs[name] = r
+        arms[name] = {"baseline": C.load_arm(r, "baseline", pinned["p"]), "lead": C.load_arm(r, "lead", pinned["p"])}
+    out = {"schema": "rel-leads-l1-within-run/v1", "phase": phase, "jobs_selection": jobs,
+           "runs": {n: {"role": s["role"], **(runs[n].identity() if n in runs else {"run": None})}
+                    for n, s in sel.items()}}
+    # replay across the raw arms: fail closed
+    names = list(runs)
+    rep = []
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            a, b = names[i], names[j]
+            r = C.replay(arms[a]["baseline"], arms[b]["baseline"], f"raw arms {a} vs {b}")
+            rep.append({"a": a, "b": b, **r})
+    out["replay_raw_arms"] = rep
+    if any(r["mismatches"] for r in rep):
+        out["status"] = "FAILED: raw-arm replay mismatch; no ratio computed"
+        return out, False
+    out["status"] = "ok"
+    # per-run, within-run results
+    per = {}
+    for n, r in runs.items():
+        base, lead = arms[n]["baseline"], arms[n]["lead"]
+        keys = C.join(base, lead, f"{n}: lead vs its own raw arm")
+        bc, lc = C.completed(base), C.completed(lead)
+        ms = sorted({k[0] for k in base["rows"]} | {k[0] for k in lead["rows"]})
+        table = []
+        for m in ms:
+            for kind in KINDS + ["all"]:
+                kk = subset(keys, m, kind)
+                row = {"m": m, "kind": kind,
+                       f"raw_over_{n}": ratio(bc, lc, kk, f"l1-within|{n}|phase{phase}|jobs{r.jobs}|m{m}|{kind}"),
+                       "max_N_raw": max((k[2] * m for k in subset(list(bc), m, kind)), default=None),
+                       f"max_N_{n}": max((k[2] * m for k in subset(list(lc), m, kind)), default=None),
+                       "completed_raw": len(subset(list(bc), m, kind)),
+                       f"completed_{n}": len(subset(list(lc), m, kind))}
+                table.append(row)
+        per[n] = {"verdict": {k: r.verdict.get(k) for k in ("verdict", "reasons", "carried_m")},
+                  "cells": {"baseline": base["cells"], "lead": lead["cells"]}, "table": table}
+    out["within_run"] = per
+    # cross-run diagnostics, same jobs setting only
+    diag = []
+    for a, b in (("sym", "rr"), ("sym", "rrsub"), ("rr", "rrsub")):
+        if a in runs and b in runs:
+            if runs[a].jobs != runs[b].jobs:
+                diag.append({"a": a, "b": b, "skipped": f"different jobs settings ({runs[a].jobs}, {runs[b].jobs})"})
+                continue
+            la, lb = arms[a]["lead"], arms[b]["lead"]
+            keys = C.join(la, lb, f"cross-run {a} vs {b}")
+            ca, cb = C.completed(la), C.completed(lb)
+            rows = []
+            for m in sorted({k[0] for k in keys}):
+                rows.append({"m": m, "kind": "all",
+                             f"{a}_over_{b}": ratio(ca, cb, subset(keys, m, "all"),
+                                                    f"l1-crossrun|{a}|{b}|phase{phase}|jobs{runs[a].jobs}|m{m}")})
+            diag.append({"a": a, "b": b, "label": "CROSS-RUN DIAGNOSTIC: lead arms of two different runs; "
+                         "not a gate, not a within-run comparison", "table": rows})
+    out["cross_run_diagnostics"] = diag
+    if phase == 1 and jobs == 2 and not override:
+        out["d7_union_pairing"] = d7(runs, arms, historical_summary)
+    return out, True
+
+
+def d7(runs, arms, historical_summary):
+    """Recompute the 2026-12-02 pooled raw/x pairs (union of the three raw arms, first run wins, in the
+    order rr, rrsub, sym) and count the pairs whose raw row did not complete in x's own run."""
+    union, origin = {}, {}
+    for n in ("rr", "rrsub", "sym"):
+        for k, r in C.completed(arms[n]["baseline"]).items():
+            if k not in union:
+                union[k], origin[k] = r, n
+    hist = {}
+    if historical_summary:
+        for row in historical_summary["table"]:
+            if row["kind"] == "all":
+                hist[row["m"]] = row
+    res = []
+    for n in ("rr", "rrsub", "sym"):
+        lc = C.completed(arms[n]["lead"])
+        own = C.completed(arms[n]["baseline"])
+        for m in sorted({k[0] for k in lc}):
+            uk = [k for k in sorted(set(union) & set(lc)) if k[0] == m]
+            logs = [math.log(union[k]["max_cols"] / lc[k]["max_cols"]) for k in uk]
+            foreign = [k for k in uk if k not in own]
+            h = (hist.get(m) or {}).get(f"raw_over_{n}") or {}
+            entry = {"lead": n, "m": m, "union_pairs": len(uk),
+                     "union_geomean": math.exp(sum(logs) / len(logs)) if logs else None,
+                     "pairs_with_raw_row_from_another_run": len(foreign),
+                     "foreign_raw_origin": sorted({origin[k] for k in foreign}),
+                     "foreign_keys": [list(k) for k in foreign]}
+            if h:
+                entry["historical_pairs"] = h.get("pairs")
+                entry["historical_geomean"] = h.get("geomean")
+                entry["matches_historical"] = (h.get("pairs") == len(uk) and
+                                               (not logs or abs(h["geomean"] - entry["union_geomean"]) < 1e-12))
+            res.append(entry)
+    return res
+
+
+def fmt(d):
+    if not d or not d.get("pairs"):
+        return "–"
+    ci = d.get("ci95")
+    return f"{d['geomean']:.2f}" + (f" [{ci[0]:.2f}, {ci[1]:.2f}]" if ci else "") + f" (n={d['pairs']})"
+
+
+def markdown(out):
+    L = [f"# L1 within-run analysis, phase {out['phase']}, run selection --jobs {out['jobs_selection']}", "",
+         "`[pcc:unverified]`; toy parameters (p = 786433); no speed claim and no claim about rho. Written by "
+         "`analyze.py` from rows authenticated by `custody.py`. Ratios pair each lead arm only with the raw "
+         "arm of its own run.", "", f"Status: **{out['status']}**", "", "## Runs", "",
+         "| lead | role | run | jobs | verdict | cells read from |", "|---|---|---|--:|---|---|"]
+    for n, r in out["runs"].items():
+        L.append(f"| {n} | {r['role']} | {r.get('run') or '–'} | {r.get('jobs', '–')} | "
+                 f"{r.get('verdict') or '–'} | {r.get('cells_source', '–')} |")
+    L += ["", "## Replay across the raw arms", ""]
+    for r in out["replay_raw_arms"]:
+        L.append(f"- {r['a']} vs {r['b']}: {r['compared']} rows completed in both, {len(r['mismatches'])} mismatches")
+    for n, d in out.get("within_run", {}).items():
+        role = out["runs"][n]["role"]
+        L += ["", f"## {n}: {role}", "",
+              f"Runner verdict: **{d['verdict']['verdict']}**: " + "; ".join(d["verdict"]["reasons"]), "",
+              "Planned-row accounting (tower rows; both arms):", "",
+              "| cell | arm | status | planned | completed | failed | timed out | not attempted | censored |",
+              "|---|---|---|--:|--:|--:|--:|--:|--:|"]
+        for arm in ("baseline", "lead"):
+            for cid, c in d["cells"][arm].items():
+                if "planned" not in c:
+                    L.append(f"| {cid} | {arm} | {c['status']} | | | | | | |")
+                    continue
+                L.append(f"| {cid} | {arm} | {c['status']} | {c['planned']} | {c['completed']} | {c['failed']} | "
+                         f"{c['timed_out']} | {c['not_attempted']} | {c['censored']} |")
+        L += ["", f"Within-run pairs, raw / {n} max_cols (> 1: {n} narrower), and reach inside this run:", "",
+              f"| m | kind | raw/{n} | completed raw / {n} | max N raw / {n} |", "|--:|---|---|---|---|"]
+        for row in d["table"]:
+            L.append(f"| {row['m']} | {row['kind']} | {fmt(row.get(f'raw_over_{n}'))} | "
+                     f"{row['completed_raw']} / {row[f'completed_{n}']} | {row['max_N_raw']} / {row[f'max_N_{n}']} |")
+    pend = [n for n, r in out["runs"].items() if r.get("run") is None]
+    if pend:
+        L += ["", "## Pending", ""] + [f"- {n}: {out['runs'][n]['role']}" for n in pend]
+    if out.get("cross_run_diagnostics"):
+        L += ["", "## Cross-run diagnostics (labelled; not within-run, not a gate)", ""]
+        for d in out["cross_run_diagnostics"]:
+            if "skipped" in d:
+                L.append(f"- {d['a']} vs {d['b']}: skipped, {d['skipped']}")
+                continue
+            key = f"{d['a']}_over_{d['b']}"
+            L.append(f"- {d['a']}/{d['b']} (lead arm of the {d['a']} run against lead arm of the {d['b']} run): " +
+                     "; ".join(f"m = {r['m']}: {fmt(r[key])}" for r in d["table"]))
+    if out.get("d7_union_pairing"):
+        L += ["", "## D7: the 2026-12-02 pooled pairing (union of the raw arms)", "",
+              "summary_phase1.json paired every lead with the union of the three runs' raw arms (first run "
+              "wins). Recomputed here and checked against the committed file; `foreign` counts the pairs whose "
+              "raw row did not complete in the lead's own run.", "",
+              "| lead | m | union pairs | of which foreign | union geomean | matches summary_phase1.json |",
+              "|---|--:|--:|--:|---|---|"]
+        for e in out["d7_union_pairing"]:
+            g = f"{e['union_geomean']:.4f}" if e["union_geomean"] else "–"
+            L.append(f"| {e['lead']} | {e['m']} | {e['union_pairs']} | {e['pairs_with_raw_row_from_another_run']} | "
+                     f"{g} | {e.get('matches_historical', '–')} |")
+    return "\n".join(L) + "\n"
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", type=int, default=1)
+    ap.add_argument("--jobs", type=int, default=2, choices=[1, 2])
+    ap.add_argument("--run", action="append", default=[], help="NAME=DIR relative to this directory")
     args = ap.parse_args()
-    runs = {k: latest_run(v, args.phase) for k, v in LEADS.items()}
-    arms = {}
-    raws = {}
-    verdicts = {}
-    for name, run in runs.items():
-        if run is None:
-            continue
-        v = run / "verdict.json"
-        verdicts[name] = json.load(open(v)) if v.exists() else None
-        lead_rows, raw_rows = {}, {}
-        for cell in sorted((run / "cells").glob("pkm-m*")):
-            lead_rows.update(rows_of(cell / "lead.jsonl"))
-            raw_rows.update(rows_of(cell / "baseline.jsonl"))
-        arms[name] = lead_rows
-        raws[name] = raw_rows
-    # replay check across the raw baselines
-    replay = {"compared": 0, "mismatches": []}
-    names = list(raws)
-    for i in range(len(names)):
-        for j in range(i + 1, len(names)):
-            a, b = raws[names[i]], raws[names[j]]
-            for k in sorted(set(a) & set(b)):
-                replay["compared"] += 1
-                for f in ("max_cols", "solving_degree_max", "n_vars", "x_r", "planted_ok"):
-                    if a[k].get(f) != b[k].get(f):
-                        replay["mismatches"].append({"key": list(k), "field": f, names[i]: a[k].get(f),
-                                                     names[j]: b[k].get(f)})
-    raw = {}
-    for n in names:
-        for k, r in raws[n].items():
-            raw.setdefault(k, r)
-    arms["raw"] = raw
-    rng = rng_for("l1-bootstrap")
-    ms = sorted({k[0] for a in arms.values() for k in a})
-    kinds = ["kummer", "dickson", "isogeny"]
-    table = []
-    for m in ms:
-        for kind in kinds + ["all"]:
-            sel = lambda d: {k: v for k, v in d.items() if k[0] == m and (kind == "all" or k[1] == kind)}
-            row = {"m": m, "kind": kind}
-            for x in ("rr", "rrsub", "sym"):
-                if x in arms:
-                    row[f"raw_over_{x}"] = pair(sel(arms["raw"]), sel(arms[x]), rng)
-            if "rr" in arms and "sym" in arms:
-                row["sym_over_rr"] = pair(sel(arms["sym"]), sel(arms["rr"]), rng)
-            if "rrsub" in arms and "sym" in arms:
-                row["sym_over_rrsub"] = pair(sel(arms["sym"]), sel(arms["rrsub"]), rng)
-            if "rrsub" in arms and "rr" in arms:
-                row["rr_over_rrsub"] = pair(sel(arms["rr"]), sel(arms["rrsub"]), rng)
-            for x, d in arms.items():
-                s = sel(d)
-                row[f"max_N_{x}"] = max((k[2] * m for k in s), default=None)
-                row[f"rows_{x}"] = len(s)
-            table.append(row)
-    summary = {"schema": "rel-leads-l1-summary/v1", "phase": args.phase,
-               "runs": {k: str(v.relative_to(HERE)) if v else None for k, v in runs.items()},
-               "verdicts": {k: ({"verdict": v["verdict"], "reasons": v["reasons"], "carried_m": v.get("carried_m")}
-                                if v else None) for k, v in verdicts.items()},
-               "replay_raw_arms": replay, "table": table}
-    (HERE / f"summary_phase{args.phase}.json").write_text(json.dumps(summary, indent=1) + "\n")
-    print(json.dumps(summary["verdicts"], indent=1))
-    print("raw replay:", replay["compared"], "common rows,", len(replay["mismatches"]), "mismatches")
-
-    def f(d):
-        if not d or not d.get("pairs"):
-            return "–"
-        ci = d.get("ci95")
-        return f"{d['geomean']:.2f}" + (f" [{ci[0]:.2f}, {ci[1]:.2f}]" if ci else "") + f" (n={d['pairs']})"
-    lines = ["| m | kind | raw/rr | raw/rrsub | raw/sym | sym/rr | sym/rrsub | rr/rrsub | max N raw / rr / rrsub / sym |",
-             "|--:|---|---|---|---|---|---|---|---|"]
-    for r in table:
-        lines.append(f"| {r['m']} | {r['kind']} | {f(r.get('raw_over_rr'))} | {f(r.get('raw_over_rrsub'))} | "
-                     f"{f(r.get('raw_over_sym'))} | {f(r.get('sym_over_rr'))} | {f(r.get('sym_over_rrsub'))} | "
-                     f"{f(r.get('rr_over_rrsub'))} | "
-                     f"{r.get('max_N_raw')} / {r.get('max_N_rr')} / {r.get('max_N_rrsub')} / {r.get('max_N_sym')} |")
-    (HERE / f"table_phase{args.phase}.md").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
+    override = dict(x.split("=", 1) for x in args.run)
+    stem = f"phase{args.phase}_jobs{args.jobs}" + ("_override" if override else "")
+    outdir = HERE / "analysis"
+    outdir.mkdir(exist_ok=True)
+    hist = None
+    if args.phase == 1 and args.jobs == 2:
+        hist = json.loads((HERE / "summary_phase1.json").read_bytes())
     try:
-        plot(arms, ms, kinds, args.phase, summary)
+        out, ok = analyze(HERE, args.phase, args.jobs, override, historical_summary=hist)
+    except C.CustodyError as e:
+        fail = {"schema": "rel-leads-l1-within-run/v1", "phase": args.phase, "jobs_selection": args.jobs,
+                "status": f"FAILED custody: {e}"}
+        (outdir / f"{stem}.FAILED.json").write_text(json.dumps(fail, indent=1) + "\n")
+        print(f"custody failure: {e}", file=sys.stderr)
+        return EXIT_CUSTODY
+    if not ok:
+        (outdir / f"{stem}.FAILED.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(out["status"], file=sys.stderr)
+        return EXIT_CUSTODY
+    (outdir / f"{stem}.json").write_text(json.dumps(out, indent=1) + "\n")
+    md = markdown(out)
+    (outdir / f"{stem}.md").write_text(md)
+    print(md)
+    try:
+        plot(out, outdir / stem)
     except ImportError as e:
         print("no plot:", e)
+    return 0
 
 
-STYLE = {"raw": ("#555555", "o"), "sym": ("#2a6f97", "s"), "rr": ("#c44536", "^"), "rrsub": ("#4d9078", "v")}
+STYLE = {"sym": ("#2a6f97", "s"), "rr": ("#c44536", "^"), "rrsub": ("#4d9078", "v")}
 
 
-def save(fig, stem):
-    out = HERE / "figures"
-    out.mkdir(exist_ok=True)
-    for ext in ("svg", "pdf"):
-        fig.savefig(out / f"{stem}.{ext}", dpi=150)
-    # PNG preview: 72 dpi, palette-quantised so it stays under the 64 KiB data-file limit (tools/artifacts)
+def plot(out, stem):
     import io
-    from PIL import Image
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", dpi=72)
-    buf.seek(0)
-    Image.open(buf).convert("RGB").quantize(colors=64).save(out / f"{stem}.png", optimize=True)
-
-
-def plot(arms, ms, kinds, phase, summary):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
-    figs = []
-    # 1. the headline: paired raw/x max_cols ratio per m, all kinds pooled
+    from PIL import Image
     fig, ax = plt.subplots(figsize=(6.4, 4.0))
-    for j, x in enumerate(("sym", "rr", "rrsub")):
-        pts = [(r["m"], r[f"raw_over_{x}"]) for r in summary["table"]
-               if r["kind"] == "all" and r.get(f"raw_over_{x}", {}).get("pairs")]
+    names = list(out["within_run"])
+    for j, n in enumerate(names):
+        pts = [(r["m"], r[f"raw_over_{n}"]) for r in out["within_run"][n]["table"]
+               if r["kind"] == "all" and r[f"raw_over_{n}"].get("pairs")]
         if not pts:
             continue
         mm = [m + 0.08 * (j - 1) for m, _ in pts]
         g = [d["geomean"] for _, d in pts]
         lo = [d["geomean"] - (d["ci95"] or [d["geomean"]] * 2)[0] for _, d in pts]
         hi = [(d["ci95"] or [d["geomean"]] * 2)[1] - d["geomean"] for _, d in pts]
-        ax.errorbar(mm, g, yerr=[lo, hi], marker=STYLE[x][1], ms=5, lw=1.2, capsize=3, color=STYLE[x][0],
-                    label=f"raw / {x}")
+        role = out["runs"][n]["role"]
+        ax.errorbar(mm, g, yerr=[lo, hi], marker=STYLE[n][1], ms=5, lw=1.2, capsize=3, color=STYLE[n][0],
+                    ls="--" if role.startswith("historical") else "-",
+                    label=f"raw / {n} (jobs {out['runs'][n]['jobs']})")
     ax.axhline(1.0, color="black", lw=0.6)
     ax.set_yscale("log", base=2)
-    ax.set_xticks(sorted({r["m"] for r in summary["table"]}))
     ax.set_xlabel("m (decomposition length)")
-    ax.set_ylabel("paired max_cols ratio, raw / presentation\n(> 1: presentation narrower)")
-    ax.set_title(f"L1 phase {phase}: F4 width of the PKM tower presentations (completed rows)", fontsize=9)
+    ax.set_ylabel("within-run paired max_cols ratio, raw / lead\n(> 1: lead presentation narrower)")
+    ax.set_title(f"L1 phase {out['phase']}, selection --jobs {out['jobs_selection']}: each lead against the raw "
+                 "arm of its own run", fontsize=8.5)
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
-    save(fig, f"l1_ratio_phase{phase}")
-    figs.append(fig)
-    # 2. per kind and m: geomean max_cols against N
-    show = [m for m in ms if m <= 6]
-    fig, axes = plt.subplots(len(kinds), len(show), figsize=(3.0 * len(show), 2.6 * len(kinds)), squeeze=False)
-    for i, kind in enumerate(kinds):
-        for j, m in enumerate(show):
-            ax = axes[i][j]
-            for name in ("raw", "sym", "rr", "rrsub"):
-                if name not in arms:
-                    continue
-                pts = {}
-                for k, r in arms[name].items():
-                    if k[0] == m and k[1] == kind and r.get("max_cols"):
-                        pts.setdefault(k[2] * m, []).append(math.log(r["max_cols"]))
-                if not pts:
-                    continue
-                xs = sorted(pts)
-                ax.plot(xs, [math.exp(sum(pts[x]) / len(pts[x])) for x in xs], marker=STYLE[name][1], ms=3,
-                        lw=1, color=STYLE[name][0], label=name)
-            ax.set_yscale("log")
-            ax.set_title(f"{kind}, m = {m}", fontsize=8)
-            if i == len(kinds) - 1:
-                ax.set_xlabel("N = m t", fontsize=8)
-            if j == 0:
-                ax.set_ylabel("widest F4 matrix (cols)", fontsize=8)
-            ax.tick_params(labelsize=7)
-    axes[0][0].legend(frameon=False, fontsize=7)
-    fig.suptitle(f"L1: PKM tower presentations, lead-sweep phase {phase}. Geomean over the completed rows of each arm\n"
-                 "(unpaired: a point at large N covers only the targets that finished in that arm)", fontsize=9)
-    fig.tight_layout()
-    save(fig, f"l1_max_cols_phase{phase}")
-    figs.append(fig)
-    # 3. report PDF: verdicts and replay check, then the two figures
-    fig = plt.figure(figsize=(8.27, 11.69))
-    txt = [f"L1 (REL-LEADS-20261202): PKM tower presentations rr / rrsub, lead-sweep phase {phase}",
-           "[pcc:unverified]; toy parameters (p = 786433); no speed claim, no claim about rho.", "",
-           "Gate verdicts (the runner's verdict.json, copied):"]
-    for k, v in summary["verdicts"].items():
-        txt.append(f"  {k}: " + ("not run" if not v else f"{v['verdict']}  " + "; ".join(v["reasons"])))
-    rp = summary["replay_raw_arms"]
-    txt += ["", f"Replay check across the raw baseline arms: {rp['compared']} common rows, "
-            f"{len(rp['mismatches'])} mismatches.", "",
-            "Paired max_cols ratios, all kinds pooled (geomean [95% bootstrap], pairs):"]
-    for r in summary["table"]:
-        if r["kind"] != "all":
-            continue
-        cells = []
-        for x in ("raw_over_rr", "raw_over_rrsub", "raw_over_sym", "sym_over_rr", "sym_over_rrsub", "rr_over_rrsub"):
-            d = r.get(x) or {}
-            if d.get("pairs"):
-                ci = d.get("ci95") or [float("nan")] * 2
-                cells.append(f"{x.replace('_over_', '/'):>10} {d['geomean']:.2f} [{ci[0]:.2f}, {ci[1]:.2f}] n={d['pairs']}")
-        txt.append(f"  m = {r['m']}:" + ("" if cells else " no completed common rows"))
-        txt += ["    " + c for c in cells]
-    txt += ["", "Source: research/relation_leads_20261202/l1_rr_presentation/summary_phase{0}.json".format(phase)]
-    fig.text(0.06, 0.95, "\n".join(txt), va="top", ha="left", fontsize=7.5, family="monospace", wrap=True)
-    with PdfPages(HERE / "figures" / f"l1_report_phase{phase}.pdf") as pdf:
+    for ext in ("svg", "pdf"):
+        fig.savefig(f"{stem}.{ext}", dpi=150, metadata={"Date": None} if ext == "svg" else {"CreationDate": None})
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=72)
+    buf.seek(0)
+    Image.open(buf).convert("RGB").quantize(colors=64).save(f"{stem}.png", optimize=True)
+    rep = plt.figure(figsize=(8.27, 11.69))
+    rep.text(0.05, 0.97, markdown(out).replace("**", "").replace("`", ""), va="top", ha="left", fontsize=5.2,
+             family="monospace")
+    with PdfPages(f"{stem}_report.pdf", metadata={"CreationDate": None}) as pdf:
+        pdf.savefig(rep)
         pdf.savefig(fig)
-        for f_ in figs:
-            pdf.savefig(f_)
-    for f_ in figs + [fig]:
-        plt.close(f_)
+    plt.close(fig)
+    plt.close(rep)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

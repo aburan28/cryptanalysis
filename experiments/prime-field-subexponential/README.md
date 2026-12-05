@@ -2,10 +2,281 @@
 
 The [research note](prime_field_subexponential.md) gives written arguments for an embedding-degree-one family of absolutely simple genus-two Jacobians and an order-free complexity bound for growing imaginary hyperelliptic genus. It also proves a coverage threshold for sums over a small random factor base and reduces fixed-genus index calculus to finding those sums. The general inversion algorithm remains open. The genus-two pairing reduction is classical, and the family argument assumes that the curve and subgroup are supplied. [pcc:unverified]
 
+## Wagner merge-partition protocol
+
+A generalized-birthday tree would give subexponential work if the large
+prime-order Jacobian component exposed a computable ladder of balanced coarse
+partitions whose cells compose under addition. The exact algebraic question is
+whether the cell of `x + y` is determined by the cells of `x` and `y`. Such a
+partition is a group congruence; on a prime-order cyclic component it must be
+either the one-cell partition or equality. The remaining experimental question
+is whether natural Mumford-coordinate partitions have sufficiently small
+*ambiguity* to support a branching analogue.
+
+For completeness, let `x ~ y` mean that `x` and `y` share a cell. Merge
+compatibility makes `~` stable under addition. The cell `H` of zero is closed
+under addition; finiteness supplies additive inverses, so `H` is a subgroup.
+Adding `-y` to `x ~ y` gives `x-y` in `H`, and adding `y` to `x-y ~ 0` gives
+the converse. Thus the cells are exactly the cosets of `H`. A group of prime
+order has only `H={0}` and `H=G`, proving the exact obstruction.
+
+The prospective control uses the existing genus-two curve over `F_31` and its
+prime-order 179 subgroup. For 2, 4, 8, and 16 buckets it exhausts every ordered
+pair and records the number of possible output buckets. Hidden scalar residue
+and interval labels are oracle positive controls; a seeded balanced random
+labeling is the negative control. The prediction is that hidden scalar labels
+have constant ambiguity while each computable Mumford coefficient has full or
+near-full ambiguity. This prediction is falsified if a natural coordinate
+family retains subpolynomial output ambiguity as the bucket count grows. The
+run is capped at this fixed 179-element subgroup, records no timings, and makes
+no asymptotic claim. [pcc:unverified]
+
+The exhaustive result supports the prediction. At 8 buckets every tested
+Mumford coefficient had weighted ambiguity at least 7.975, and at 16 buckets
+the range was 14.708--15.868; the balanced-random control was 15.977. Both
+hidden-scalar controls stayed at ambiguity 2. The exact census found only the
+one-cell and equality partitions among all 52 partitions of a 5-cycle and all
+877 partitions of a 7-cycle. This rules out exact coarse Wagner merges on a
+prime-order component and rejects these natural coordinates as low-ambiguity
+surrogates on the toy instance. It does not rule out a different computable
+approximate quotient or prove an asymptotic lower bound. [pcc:unverified]
+
+The [ambiguity ledger](wagner_ambiguity_limit.md) converts this observation
+into a conditional exponent criterion. If a depth-`a` merge carries at most
+`A` compatible states, the modeled work is
+`2^a N^(1/(a+1)) A^a`. Hence a subexponential route requires
+`a log(A)=o(log N)`. Constant ambiguity is admissible; ambiguity comparable
+to the bucket count is not. [pcc:unverified]
+
+## Differential-state partition protocol
+
+Theta and Kummer addition formulae suggest carrying information about `x-y`
+when merging `x` and `y`. The prospective control compares the support of
+`q(x+y)` conditioned on `(q(x),q(y))` with its support conditioned on
+`(q(x),q(y),q(x-y))`. It exhausts the same order-179 subgroup and bucket
+families as the partition control. Hidden-scalar labels are positive controls;
+the balanced-random labeling measures the support reduction caused only by
+splitting pairs among more keys. Each row reports key occupancy so the sparse
+16-bucket case cannot be mistaken for structure.
+
+The prediction is that the Mumford-coordinate reduction will track the random
+control whenever keys remain adequately occupied. It is falsified by a stable
+natural-coordinate advantage over the random control at multiple bucket
+counts. Independently, a useful merge algorithm must know the difference
+bucket before enumerating a pair: computing `q(x-y)` after selecting `x` and
+`y` is already quadratic. This is an exhaustive algebraic diagnostic on one
+toy subgroup, not an asymptotic bound or a performance experiment.
+
+The result is a weak structural signal, not a viable merge filter. With eight
+buckets, the random differential control retains weighted output support
+7.992 of 8. The three `u`-coordinate families retain 7.479--7.601, a 5--6%
+reduction, while both `v` families retain at least 7.965. Four buckets remain
+fully ambiguous. Sixteen-bucket reductions are confounded by median key
+occupancy of only 3--8 output pairs. Every natural family still reaches the
+full output support at eight buckets, so none approaches the constant
+ambiguity required by the exponent ledger. Moreover, the difference bucket is
+known only after selecting a pair, leaving the quadratic lookup obstruction
+unchanged. Repeating the `u`-coordinate signal on larger prime-order fixtures
+remains an open diagnostic. [pcc:unverified]
+
+## Cross-field differential replication protocol
+
+The prospective replication fixes eight buckets and exhausts three
+prime-order groups on the same genus-two curve: order 233 over `F_11`, the
+order-179 discovery subgroup over `F_31`, and order 2719 over `F_53`. It tests
+the hidden-scalar interval, a separately seeded balanced-random labeling, and
+the five Mumford coefficient families. The prediction is that the 5--6%
+`u`-coordinate advantage on the discovery group will collapse toward the
+random control on both independent fields. The prediction is falsified if an
+`u` family beats the random weighted-support ratio by at least 0.05 on both
+independent fixtures while median differential-key occupancy exceeds 20.
+Every ordered pair is included, but the result remains a finite diagnostic;
+the difference bucket still becomes available only after pair selection.
+
+The replication supports the null prediction. On the order-233 group, the
+best natural ratio is 0.960 versus 1.000 for the random control, below the
+predeclared 0.05 advantage. On the order-2719 group every natural and random
+family has ratio exactly 1.000 and full support 8, with median differential-key
+occupancy above 14,000. Thus the order-179 `u` reduction is a finite-size
+effect under this test, and differential-coordinate bucketing does not supply
+the required low-ambiguity ladder. [pcc:unverified]
+
+## Kummer incidence protocol
+
+The [Kummer incidence note](kummer_incidence_limit.md) separates forward
+ambiguity from reverse merge indexing. Full Kummer coordinates have an exact
+two-valued addition correspondence but about `N/2` labels, much finer than a
+Wagner list. The prospective control tests whether negation-invariant Mumford
+`u` buckets retain the quotient-like requirements `A=O(1)` and `D=O(B)` after
+coarsening to 8 and 16 balanced labels. Full scalar Kummer orbits and hidden
+scalar intervals are positive controls; a balanced random labeling is the
+negative control. [pcc:unverified]
+
+The exact census confirms the granularity gap. Full Kummer orbits have 90
+labels on the 179-element group, forward maximum `A=2`, and reverse
+`D/B<2`. Oracle scalar intervals retain `A=2,D/B=2` after coarsening.
+In contrast, each natural Mumford family has `A=8,D/B=8` at eight buckets;
+at sixteen buckets it has `A=16,D/B>=15.625`. Thus the computable coarse
+labels are essentially the complete incidence relation, while the useful
+two-valued law remains confined to near-element resolution. [pcc:unverified]
+
+## Torsion-character protocol
+
+The [torsion-character note](torsion_character_limit.md) tests whether small
+auxiliary torsion or a pairing can supply the missing coarse character. A
+prime-order source has no nontrivial homomorphism to a target whose order is
+not divisible by that prime. A nontrivial pairing therefore lands in the full
+order-`r` roots of unity and inherits embedding degree `ord_r(p)`. The frozen
+ledger computes this degree for the existing fixtures and locates the
+target-field `L(1/3)` boundary; it records no timings. [pcc:unverified]
+
+The exact fixture ledger separates the special and generic-looking cases. The
+order-seven witness has embedding degree one. The prime components of orders
+233, 179, 2719, and 2083 have degrees 232, 89, 1359, and 1041 respectively,
+equal to one-half or all of `r-1`. The constant-free target-field proxy trends
+to exponent zero for constant and logarithmic degree, remains bounded away
+from zero at `k=(log p)^2/(log log p)^2`, and grows above that boundary. Thus
+pairings retain the proved special-family result but do not provide a uniform
+coarse character for generic fixed-genus inputs. [pcc:unverified]
+
+## Isogeny-model smoothing protocol
+
+The [isogeny smoothing note](isogeny_smoothing_limit.md) asks whether many
+isogenous curve models can amplify a rare small-factor-base decomposition. If
+each visited model succeeds with probability at most `p^-beta`, `M` models
+raise it by at most `M`. The frozen ledger uses the generous genus-two
+`(2,2)` envelope of 15 neighbors per vertex and degree four per edge. It
+compares subexponential graph radius with the radius required to remove a
+fixed relation exponent; no timing or empirical distribution claim is made.
+[pcc:unverified]
+
+The ledger confirms the asymptotic conservation law. At 4096 base-field bits,
+depth 64 visits at most `p^0.061` models and leaves relation exponents 0.189,
+0.439, and 0.939 from starting exponents 1/4, 1/2, and 1. Cancelling those
+exponents requires depths 263, 525, and 1049 and model counts already equal to
+`p^0.25`, `p^0.50`, and `p^1.00`. Blind isogeny expansion therefore cannot
+create a generic subexponential inverter; only a separately proved,
+recognizable exceptional model could evade the bound. [pcc:unverified]
+
+The [isogeny structural note](isogeny_structural_invariants.md) classifies that
+exceptional-model escape hatch. Absolute simplicity prevents every
+lower-genus abelian quotient and every curve cover to positive lower genus,
+throughout the isogeny class. The common rational endomorphism algebra also
+fixes the available torsion symmetries, while Frobenius fixes the embedding
+degree. Only coordinate-dependent relation smoothness remains open; it would
+need a direct recognizer rather than blind graph expansion. [pcc:unverified]
+
+The [moving-frame note](moving_frame_smoothing_limit.md) tests an adaptive
+coordinate recognizer. `PGL_2` can normalize every split degree-two or
+degree-three target into a fixed displayed base. If a logged base is
+co-transformed, however, membership is exactly invariant. If the displayed
+base is held fixed, its pullback is a new target-dependent base with unknown
+logs. The frozen finite census distinguishes these two cases without timing
+claims. [pcc:unverified]
+
+The census confirms the dichotomy exactly. Adaptive frames hit the fixed
+displayed base for all 465 pairs and all 4,495 triples, but create 465 and
+4,495 distinct target-dependent pullback bases. Co-transforming the logged
+four-point base preserves only the original 6 pair hits and 4 triple hits.
+Thus moving frames can certify coordinate smoothness but do not create
+reusable factor-base logarithms. [pcc:unverified]
+
+The [moving-base coverage note](moving_base_coverage_limit.md) asks whether
+many adaptive bases can share their setup. A base of size `p^alpha` and a
+family of `p^mu` logged frames cover all split degree-`g` targets only if
+`mu+g*alpha>=g`. The minimax choice is
+`alpha=mu=g/(g+1)`, still polynomial, while one universal shared log table
+contains `Omega(p)` atoms. The frozen ledger records the tradeoff for genera
+2--7. [pcc:unverified]
+
+The ledger gives minimax exponents `2/3,3/4,4/5,5/6,6/7,7/8` for genera
+2--7. Minimizing total base entries instead chooses the universal table and
+retains exponent one. Hence neither many small adaptive bases nor a shared
+atom table turns the moving-frame construction into `p^o(1)` setup.
+[pcc:unverified]
+
+The [flat-descent note](flat_descent_limit.md) tests avoiding all precomputed
+logs by recursively decomposing the target-dependent atoms. Each rewrite
+replaces degree-one points by degree-one points, so no norm or degree falls.
+The frozen mixing ledger records that subexponential depth explores only
+`p^o(1)` atoms; generic cycles still appear at `p^(1/2)` and full coverage at
+`p`. A structured recursion with a new monotone invariant remains outside
+this model. [pcc:unverified]
+
+At 4096 base-field bits and depth 64, the ledger reaches only exponents 0.016
+through 0.045 for genera 2--7, leaving random-target miss exponents 0.984
+through 0.955. The birthday and coverage thresholds remain 1/2 and 1. Thus
+recursive moving frames do not become an individual-logarithm descent merely
+by being iterated. [pcc:unverified]
+
+The [small-coordinate descent note](small_coordinate_descent_limit.md) tests
+least-residue coordinate height as the missing invariant. On the genus-two
+controls, distinct-abscissa triples produced zero degree-one targets in all
+four fields, even when the triple load reached 10.98 per Jacobian class and
+the sums covered 4,098 of 4,166 classes. This is an exact geometric
+degeneracy: `L(T+2*infinity)=L(2*infinity)`, so every three-to-one rewrite is
+the target padded by a hyperelliptic inverse pair. Fixed arity also requires
+factor-base exponent at least `g/k`; subexponential bases force growing
+arity. The remaining small-coordinate lane is a complete growing-arity
+circuit inverter with `p^-o(1)` success and `exp(O(k^2))` work, not the
+already-closed two-variable Coppersmith/Semaev proposal. [pcc:unverified]
+
+The [arity-four height note](arity_four_height_limit.md) then tests the first
+nondegenerate rewrite. The exact section family
+`(y+b)/(x-a)+c*x+d` produces abundant split quartics, all replayed in the
+source Jacobian. Recursive height closure is not stable across fields: the
+least full seed is `H=7=0.962*sqrt(p)` at `p=53` but `H=3=0.384*sqrt(p)` at
+`p=61`, so the frozen two-fixture falsifier fails. The small-seed successes
+are first-bridge cascades in a global relation hypergraph, not consistent
+strict contraction: only 32/50 and 49/67 large-fixture targets have any
+strictly lower-height rewrite. Random arity-four relations are an exact cheap
+primitive, but on-demand use remains flat recursion and global use touches
+`Theta(p)` point unknowns. [pcc:unverified]
+
+The [bootstrap-percolation note](bootstrap_percolation_limit.md) charges the
+first-bridge cascade itself. In the frozen independent-child model the exact
+transition constant is `(k-1)^(k-1)/k^k`; an explicit seed of size `p^alpha`
+needs `p^((k-1)(1-alpha)-o(1))` alternatives per root. Balancing a global
+edge table against seed linear algebra gives `alpha=k/(k+1)` and exponent
+`2k/(k+1)`, hence `8/5` for arity four. The finite calibration also retains
+large errors, up to `0.910`, between mean-field closure and the exact curve
+hypergraph. Explicit bootstrap is therefore not a subexponential descent;
+the surviving obligation is a `p^o(1)` implicit relation operator that
+supplies the alternatives without enumerating edges or point unknowns.
+[pcc:unverified]
+
+The [implicit section-incidence note](implicit_section_incidence_limit.md)
+constructs that operator for an explicit seed. Mapping a child `P=(x,y)` to
+`(x,(y+b)/(x-a))`, with the exact conjugate tangent limit, turns each
+arity-four section into a four-point affine line. Pair-line hashing therefore
+recovers all seed-contained sections in `O(B^2)` work and state. It agrees
+with exhaustive enumeration on every target and all 76 height panels over
+`p=11,31,53,61`, including 1,354 tangent-limit relations, with no rejected
+four-point bucket. The compression does not solve coverage: `B^4/p^2`
+mixing capacity requires `B=p^(1/2-o(1))`, charging exponent at least one for
+both the query and sparse seed-log linear algebra. The next obligation is a
+compressed large logged set and log functional, not another explicit small
+seed. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
 | [Evaluation-code script](subexp_code_check.py) and [output](subexp_code_check.json) | Evaluation-code rank versus direct Jacobian addition on 3,906 subsets of a fixed point list over $\mathbb F_{29}$ |
+| [Wagner partition script](wagner_partition_control.py) and [output](wagner_partition_control.json) | Exact partition census and exhaustive merge ambiguity on a prime-order 179 subgroup over $\mathbb F_{31}$ |
+| [Wagner ambiguity ledger](wagner_ambiguity_ledger.py) | Conditional exponent accounting for ambiguity retained through a merge tree |
+| [Differential-state script](wagner_differential_control.py) and [output](wagner_differential_control.json) | Exhaustive support of `q(x+y)` with and without carrying `q(x-y)` on the order-179 fixture |
+| [Cross-field differential script](wagner_differential_crossfield.py) and [output](wagner_differential_crossfield.json) | Exact eight-bucket replication on prime-order groups 233, 179, and 2719 |
+| [Kummer incidence script](kummer_incidence_control.py) and [output](kummer_incidence_control.json) | Forward ambiguity, reverse degree, balance, and granularity for exact and coarse Kummer labels |
+| [Torsion-character ledger](torsion_character_ledger.py) and [output](torsion_character_ledger.json) | Exact fixture embedding degrees and a symbolic target-field complexity boundary |
+| [Isogeny smoothing ledger](isogeny_smoothing_ledger.py) and [output](isogeny_smoothing_ledger.json) | Model-count, graph-depth, composite-degree, and relation-exponent tradeoff |
+| [Isogeny structural ledger](isogeny_structural_ledger.py) and [output](isogeny_structural_ledger.json) | Lower-genus quotient, cover, symmetry, Frobenius, and coordinate-smoothing decision matrix |
+| [Moving-frame script](moving_frame_smoothing_control.py) and [output](moving_frame_smoothing_control.json) | Adaptive fixed-display smoothing versus covariant transport of a logged factor base |
+| [Moving-base coverage ledger](moving_base_coverage_ledger.py) and [output](moving_base_coverage_ledger.json) | Base-size, base-family, union, and coverage exponents for genera 2--7 |
+| [Flat-descent ledger](flat_descent_ledger.py) and [output](flat_descent_ledger.json) | Recursive breadth, random-target, birthday, and full-coverage thresholds for genera 2--7 |
+| [Small-coordinate descent control](small_coordinate_descent_control.py) and [output](small_coordinate_descent_control.json) | Exact genus-two triple contraction census plus fixed- and growing-arity capacity ledgers for genera 2--7 |
+| [Arity-four height control](arity_four_height_control.py) and [output](arity_four_height_control.json) | Exhaustive normalized sections, direct Jacobian replay, strict contraction, and recursive height closure on four genus-two prime fields |
+| [Bootstrap-percolation ledger](bootstrap_percolation_ledger.py) and [output](bootstrap_percolation_ledger.json) | Exact AND--OR transition constants, fully charged exponents, genus 2--7 comparison, and finite calibration against the arity-four controls |
+| [Implicit section-incidence control](implicit_section_incidence_control.py) and [output](implicit_section_incidence_control.json) | Exact pair-line reconstruction versus exhaustive sections on every target and retained seed, including tangent and Weierstrass cases |
 
 ## Reproduce the exact checks
 
@@ -18,6 +289,51 @@ replay_dir="$(mktemp -d)"
   diff -u "$fixture_dir/frey_ruck_witness.txt" "$replay_dir/frey_ruck_witness.txt"
 ./sage -python "$fixture_dir/subexp_code_check.py" > "$replay_dir/subexp_code_check.json" &&
   diff -u "$fixture_dir/subexp_code_check.json" "$replay_dir/subexp_code_check.json"
+python3 "$fixture_dir/wagner_partition_control.py" |
+  diff -u "$fixture_dir/wagner_partition_control.json" -
+python3 -m py_compile "$fixture_dir/wagner_partition_control.py"
+python3 "$fixture_dir/wagner_ambiguity_ledger.py" |
+  diff -u "$fixture_dir/wagner_ambiguity_ledger.json" -
+python3 -m py_compile "$fixture_dir/wagner_ambiguity_ledger.py"
+python3 "$fixture_dir/wagner_differential_control.py" |
+  diff -u "$fixture_dir/wagner_differential_control.json" -
+python3 -m py_compile "$fixture_dir/wagner_differential_control.py"
+python3 "$fixture_dir/wagner_differential_crossfield.py" |
+  diff -u "$fixture_dir/wagner_differential_crossfield.json" -
+python3 -m py_compile "$fixture_dir/wagner_differential_crossfield.py"
+python3 "$fixture_dir/kummer_incidence_control.py" |
+  diff -u "$fixture_dir/kummer_incidence_control.json" -
+python3 -m py_compile "$fixture_dir/kummer_incidence_control.py"
+python3 "$fixture_dir/torsion_character_ledger.py" |
+  diff -u "$fixture_dir/torsion_character_ledger.json" -
+python3 -m py_compile "$fixture_dir/torsion_character_ledger.py"
+python3 "$fixture_dir/isogeny_smoothing_ledger.py" |
+  diff -u "$fixture_dir/isogeny_smoothing_ledger.json" -
+python3 -m py_compile "$fixture_dir/isogeny_smoothing_ledger.py"
+python3 "$fixture_dir/isogeny_structural_ledger.py" |
+  diff -u "$fixture_dir/isogeny_structural_ledger.json" -
+python3 -m py_compile "$fixture_dir/isogeny_structural_ledger.py"
+python3 "$fixture_dir/moving_frame_smoothing_control.py" |
+  diff -u "$fixture_dir/moving_frame_smoothing_control.json" -
+python3 -m py_compile "$fixture_dir/moving_frame_smoothing_control.py"
+python3 "$fixture_dir/moving_base_coverage_ledger.py" |
+  diff -u "$fixture_dir/moving_base_coverage_ledger.json" -
+python3 -m py_compile "$fixture_dir/moving_base_coverage_ledger.py"
+python3 "$fixture_dir/flat_descent_ledger.py" |
+  diff -u "$fixture_dir/flat_descent_ledger.json" -
+python3 -m py_compile "$fixture_dir/flat_descent_ledger.py"
+python3 "$fixture_dir/small_coordinate_descent_control.py" |
+  diff -u "$fixture_dir/small_coordinate_descent_control.json" -
+python3 -m py_compile "$fixture_dir/small_coordinate_descent_control.py"
+python3 "$fixture_dir/arity_four_height_control.py" |
+  diff -u "$fixture_dir/arity_four_height_control.json" -
+python3 -m py_compile "$fixture_dir/arity_four_height_control.py"
+python3 "$fixture_dir/bootstrap_percolation_ledger.py" |
+  diff -u "$fixture_dir/bootstrap_percolation_ledger.json" -
+python3 -m py_compile "$fixture_dir/bootstrap_percolation_ledger.py"
+python3 "$fixture_dir/implicit_section_incidence_control.py" |
+  diff -u "$fixture_dir/implicit_section_incidence_control.json" -
+python3 -m py_compile "$fixture_dir/implicit_section_incidence_control.py"
 ```
 
 The two frozen outputs are retrospective producer fixtures from the research workspace, using Conda SageMath 10.10 and Python 3.14.10. The scripts pin their random seeds. Both scripts were replayed in that environment before the import, with byte-for-byte agreement against the frozen outputs. The repository’s patched Sage launcher was unavailable for that replay. The outputs cover exact finite-field arithmetic with no timings. The evaluation-code script uses exhaustive enumeration. [pcc:unverified]

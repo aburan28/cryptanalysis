@@ -36,25 +36,30 @@
 //! no speed-up. Everything here is `[pcc:unverified]` until a claim record
 //! says otherwise.
 
+pub mod binfast;
 pub mod c34;
 pub mod cantor;
 pub mod cm_jacobi;
 pub mod ext;
+pub mod fastwalk;
+pub mod fold;
 pub mod fp;
 pub mod fpext;
+#[cfg(test)]
+mod fq_tests;
 pub mod ic;
 pub mod instances;
 pub mod jacobi;
 pub mod kummer;
 pub mod lines;
+pub mod order_bsgs;
 pub mod pipeline;
 pub mod plane_trigonal;
 pub mod poly;
+pub mod quartic;
 pub mod rho;
 pub mod sparse;
 pub mod supersingular;
-#[cfg(test)]
-mod fq_tests;
 pub mod zeta;
 
 use std::fmt;
@@ -120,6 +125,9 @@ pub trait JacobianGroup {
     fn is_negation_representative(&self, a: &Self::Elem) -> bool;
     /// Number of group operations (adds + doubles) performed so far.
     fn group_ops(&self) -> u64;
+    /// Reset the counter to `n`, to leave out work that is not the
+    /// method's (the `c_J` calibration).
+    fn set_group_ops(&self, n: u64);
 
     /// Left-to-right double-and-add; counts as `bits + weight` group ops.
     fn scalar_mul(&self, k: &num_bigint::BigUint, a: &Self::Elem) -> Self::Elem {

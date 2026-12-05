@@ -5,25 +5,28 @@
 //!
 //! `N_d = #C(F_{p^d}) = 1 + Σ_{x ∈ F_{p^d}} #{t ∈ F_{p^d} : t^m = F(x)}`
 //! (the `1` is the point at infinity, rational and unique on a one-point
-//! model). The `x` are grouped by minimal polynomial: a monic irreducible
-//! `π` of degree `e | d` contributes `e` values of `x`, all with the same
-//! count — `1` when `π | F`, else `gcd(m, p^d − 1)` when `F mod π` is an
-//! `m`-th power in `F_{p^d}` and `0` otherwise. The power test runs in
-//! `F_{p^e} = F_p[x]/π` with the exponent reduced modulo `p^e − 1`.
+//! model). Each `x` contributes `1` when `F(x) = 0`, else `gcd(m, p^d − 1)`
+//! when `F(x)` is an `m`-th power in `F_{p^d}` and `0` otherwise. Over a
+//! prime field the power test is a norm to `F_{p^k}` (`k` the order of `p`
+//! modulo the gcd, usually 1) and a short exponentiation there, in the
+//! packed `F_{p^d}` of [`Fp::new_ext`]; over an extension base field it is
+//! one exponentiation in `F_q[x]/π_d`.
 //!
 //! From `s_k = p^k + 1 − N_k` Newton's identities give the coefficients
 //! `a_1..a_g` of `L(T) = ∏ (1 − α_i T)`, the functional equation
 //! `a_{2g−k} = p^{g−k} a_k` the rest, and `#Jac(F_p) = L(1)`.
 //!
-//! Cost: one exponentiation per monic irreducible of degree `≤ g`, about
-//! `p^g / g` of them; [`l_polynomial`] refuses above a work cap. The order
+//! Cost: a Horner evaluation and a power test per element of `F_{p^d}`,
+//! `d ≤ g`; [`l_polynomial`] refuses above a work cap ([`counting_work`],
+//! which prices the test as a full exponentiation, so on a prime field it
+//! is an upper bound). The order
 //! is exact (no Hasse–Weil guess), and the caller still checks `h·R = 0`.
 
 use num_bigint::{BigInt, BigUint};
 use num_integer::Integer;
 use num_traits::{One, Signed, Zero};
 
-use super::fp::Fp;
+use super::fp::{Fe, Fp};
 use super::poly::Poly;
 use super::HgError;
 
@@ -297,7 +300,394 @@ impl FieldOps<'_> {
 /// `#C(F_{q^d})` of `y^m = F(x)` or `y² + h(x) y = F(x)`:
 /// `1 + Σ_x #{y}` over `x ∈ F_{q^d} = F_q[x]/π_d`. Parallel over the
 /// leading coefficient of `x`.
-fn points_over(field: &Fp, m: u32, f: &Poly, h: Option<&Poly>, d: usize) -> u64 {
+pub fn points_over(field: &Fp, m: u32, f: &Poly, h: Option<&Poly>, d: usize) -> u64 {
+    if let Some(n) = points_over_prime(field, m, f, h, d) {
+        return n;
+    }
+    points_over_poly(field, m, f, h, d)
+}
+
+/// `F_{p^d}` for an odd `p` (`p < 2^32` when `d ≥ 2`) on coefficient
+/// slices in the polynomial basis of [`Fp::new_ext`]'s modulus, for the
+/// point count: products accumulate in `u128` scratch of the caller's,
+/// without the fixed-size buffers of the general kernels.
+struct CountField {
+    d: usize,
+    sp: super::fpext::SmallPrime,
+    /// `t^d = Σ r_j t^j`: the nonzero `(j, r_j)`.
+    taps: Vec<(usize, u64)>,
+    /// The `p^k`-power Frobenius (`k` below), an `F_p`-linear map: row `i`
+    /// holds `(t^i)^{p^k}`; `None` when the norm is the identity.
+    frob: Option<Vec<u64>>,
+    /// Number of conjugates in the norm to `F_{p^k}`: `d/k`.
+    conjugates: usize,
+    /// `(p^k − 1)/g`, the exponent of the residue test in `F_{p^k}`.
+    exponent: u64,
+    /// `k = 1`: `residues[v]` says whether `v ∈ F_p^*` is a `g`-th power.
+    residues: Option<Vec<bool>>,
+}
+
+/// Per-task scratch of [`CountField`].
+struct CountScratch {
+    x: Vec<u64>,
+    acc: Vec<u64>,
+    fx: Vec<u64>,
+    hx: Vec<u64>,
+    n: Vec<u64>,
+    conj: Vec<u64>,
+    tmp: Vec<u64>,
+    r: Vec<u64>,
+    b: Vec<u64>,
+    wide: Vec<u128>,
+}
+
+impl CountScratch {
+    fn new(d: usize) -> Self {
+        let z = || vec![0u64; d];
+        CountScratch {
+            x: z(),
+            acc: z(),
+            fx: z(),
+            hx: z(),
+            n: z(),
+            conj: z(),
+            tmp: z(),
+            r: z(),
+            b: z(),
+            wide: vec![0u128; 2 * d],
+        }
+    }
+}
+
+impl CountField {
+    /// `F_{p^d}` with the residue test for `g`-th powers (`g | p^d − 1`).
+    fn new(p: u64, d: usize, g: u64) -> Option<Self> {
+        let e = if d == 1 {
+            Fp::new(p).ok()?
+        } else {
+            Fp::new_ext(&BigUint::from(p), d as u32).ok()?
+        };
+        let mut c = vec![0u64; d];
+        let mut taps = Vec::new();
+        if d > 1 {
+            c[1] = 1;
+            let t = e.fe_from_prime_coeffs(&c);
+            e.prime_coeffs(e.pow(t, d as u64), &mut c);
+            taps = c
+                .iter()
+                .enumerate()
+                .filter(|(_, &r)| r != 0)
+                .map(|(j, &r)| (j, r))
+                .collect();
+        }
+        let k = (1..=d)
+            .find(|&k| (p.pow(k as u32) - 1).is_multiple_of(g))
+            .expect("p^d ≡ 1 mod g");
+        let pk = p.pow(k as u32);
+        let frob = (d / k > 1).then(|| {
+            let mut rows = vec![0u64; d * d];
+            for i in 0..d {
+                c.iter_mut().for_each(|v| *v = 0);
+                c[i] = 1;
+                let img = e.pow(e.fe_from_prime_coeffs(&c), pk);
+                e.prime_coeffs(img, &mut rows[i * d..(i + 1) * d]);
+            }
+            rows
+        });
+        let sp = super::fpext::SmallPrime::new(p);
+        // A table of g-th powers when the norm lands in F_p and the table is
+        // cheaper than the count.
+        let residues = (k == 1 && g > 1 && d > 1 && p <= 1 << 22).then(|| {
+            let mut t = vec![false; p as usize];
+            for x in 1..p {
+                let mut y = 1u64;
+                for _ in 0..g {
+                    y = sp.mul(y, x);
+                }
+                t[y as usize] = true;
+            }
+            t
+        });
+        Some(CountField {
+            d,
+            sp,
+            taps,
+            frob,
+            conjugates: d / k,
+            exponent: (pk - 1) / g,
+            residues,
+        })
+    }
+
+    /// `out = a·b` (`out` distinct from `a` and `b`).
+    fn mul(&self, a: &[u64], b: &[u64], out: &mut [u64], wide: &mut [u128]) {
+        let d = self.d;
+        if d == 1 {
+            out[0] = self.sp.mul(a[0], b[0]);
+            return;
+        }
+        let w = &mut wide[..2 * d - 1];
+        w.iter_mut().for_each(|v| *v = 0);
+        for (i, &x) in a.iter().enumerate() {
+            if x != 0 {
+                for (v, &y) in w[i..i + d].iter_mut().zip(b) {
+                    *v += x as u128 * y as u128;
+                }
+            }
+        }
+        for i in (d..2 * d - 1).rev() {
+            let top = self.sp.red(w[i]);
+            if top != 0 {
+                for &(j, r) in &self.taps {
+                    w[i - d + j] += top as u128 * r as u128;
+                }
+            }
+        }
+        for (o, &v) in out.iter_mut().zip(w.iter()) {
+            *o = self.sp.red(v);
+        }
+    }
+
+    /// `out = a^{p^k}` by the linear Frobenius.
+    fn frobenius(&self, rows: &[u64], a: &[u64], out: &mut [u64], wide: &mut [u128]) {
+        let d = self.d;
+        let w = &mut wide[..d];
+        w.iter_mut().for_each(|v| *v = 0);
+        for (i, &x) in a.iter().enumerate() {
+            if x != 0 {
+                for (v, &r) in w.iter_mut().zip(&rows[i * d..(i + 1) * d]) {
+                    *v += x as u128 * r as u128;
+                }
+            }
+        }
+        for (o, &v) in out.iter_mut().zip(w.iter()) {
+            *o = self.sp.red(v);
+        }
+    }
+
+    /// `acc = Σ coeffs_i x^i` by Horner (coefficients in `F_p`).
+    fn horner(&self, coeffs: &[u64], s: &mut CountScratch, into_h: bool) {
+        let d = self.d;
+        let (x, wide) = (&s.x, &mut s.wide);
+        let (acc, tmp) = (&mut s.acc, &mut s.tmp);
+        acc.iter_mut().for_each(|v| *v = 0);
+        for &c in coeffs.iter().rev() {
+            self.mul(acc, x, tmp, wide);
+            acc[..d].copy_from_slice(&tmp[..d]);
+            acc[0] = self.sp.add(acc[0], c);
+        }
+        if into_h {
+            s.hx.copy_from_slice(&s.acc);
+        } else {
+            s.fx.copy_from_slice(&s.acc);
+        }
+    }
+
+    /// Whether the nonzero `c` in `s.n` is a `g`-th power: its norm to
+    /// `F_{p^k}`, then the table or `N^{(p^k−1)/g} = 1`.
+    fn residue(&self, s: &mut CountScratch) -> bool {
+        if let Some(rows) = &self.frob {
+            s.conj.copy_from_slice(&s.n);
+            for _ in 1..self.conjugates {
+                self.frobenius(rows, &s.conj, &mut s.tmp, &mut s.wide);
+                s.conj.copy_from_slice(&s.tmp);
+                self.mul(&s.n, &s.conj, &mut s.tmp, &mut s.wide);
+                s.n.copy_from_slice(&s.tmp);
+            }
+        }
+        if let Some(t) = &self.residues {
+            debug_assert!(s.n[1..].iter().all(|&v| v == 0), "the norm lies in F_p");
+            return t[s.n[0] as usize];
+        }
+        // Square-and-multiply in F_{p^d} (the norm lies in F_{p^k}).
+        s.r.iter_mut().for_each(|v| *v = 0);
+        s.r[0] = 1;
+        s.b.copy_from_slice(&s.n);
+        let mut e = self.exponent;
+        while e > 0 {
+            if e & 1 == 1 {
+                self.mul(&s.r, &s.b, &mut s.tmp, &mut s.wide);
+                s.r.copy_from_slice(&s.tmp);
+            }
+            e >>= 1;
+            if e > 0 {
+                self.mul(&s.b, &s.b, &mut s.tmp, &mut s.wide);
+                s.b.copy_from_slice(&s.tmp);
+            }
+        }
+        s.r[0] == 1 && s.r[1..].iter().all(|&v| v == 0)
+    }
+}
+
+/// [`points_over`] over a prime field `F_p`: `F_{p^d}` on coefficient
+/// slices ([`CountField`]), or the packed binary field for `p = 2`, and the
+/// Kummer test by a norm: for `g = gcd(m, p^d − 1)` and `k` the order of
+/// `p` modulo `g` (`k | d`), `c^{(p^d−1)/g} = N(c)^{(p^k−1)/g}`, `N(c) =
+/// ∏_{j < d/k} c^{p^{kj}}` the norm to `F_{p^k}`, whose conjugates come
+/// from the `F_p`-linear Frobenius: `2(d/k − 1)` products and, for `k = 1`
+/// (`g | p − 1`), a table lookup per `x`, where the general path takes an
+/// exponentiation of `d·log₂ p` bits. The quadratic character of `h² + 4F`
+/// is the case `g = 2`; in characteristic 2 the trace comes from the field.
+/// `None` for an extension base field or an `F_{p^d}` the kernels do not
+/// take.
+fn points_over_prime(field: &Fp, m: u32, f: &Poly, h: Option<&Poly>, d: usize) -> Option<u64> {
+    use rayon::prelude::*;
+    if !field.is_prime_field() || d == 0 {
+        return None;
+    }
+    let p = field.q_u64()?;
+    let qd = p.checked_pow(d as u32)?;
+    if p == 2 {
+        return points_over_binary(field, m, f, h, d);
+    }
+    if d > 1 && p >= 1 << 32 {
+        return None;
+    }
+    let lift = |poly: &Poly| -> Vec<u64> {
+        poly.c
+            .iter()
+            .map(|&c| c.to_u64().expect("prime field below 2^64"))
+            .collect()
+    };
+    let fc = lift(f);
+    let hc = h.map(lift);
+    let g = match &hc {
+        None => gcd_u64(m as u64, (qd - 1) % m as u64),
+        Some(_) => 2,
+    };
+    let cf = CountField::new(p, d, g)?;
+    let four = 4 % p;
+    // Chunks of consecutive x, each walked with an odometer over its
+    // base-p digits.
+    const CHUNK: u64 = 1 << 12;
+    let chunks = qd.div_ceil(CHUNK);
+    let affine: u64 = (0..chunks)
+        .into_par_iter()
+        .map(|ci| {
+            let mut s = CountScratch::new(d);
+            let (lo, hi) = (ci * CHUNK, ((ci + 1) * CHUNK).min(qd));
+            let mut v = lo;
+            for c in s.x.iter_mut() {
+                *c = v % p;
+                v /= p;
+            }
+            let mut sum = 0u64;
+            for _ in lo..hi {
+                cf.horner(&fc, &mut s, false);
+                sum += match &hc {
+                    None => {
+                        // F(x) = 0 gives one point; with g = 1 every
+                        // value is an m-th power, also one point.
+                        if g == 1 || s.fx.iter().all(|&c| c == 0) {
+                            1
+                        } else {
+                            s.n.copy_from_slice(&s.fx);
+                            if cf.residue(&mut s) {
+                                g
+                            } else {
+                                0
+                            }
+                        }
+                    }
+                    Some(hc) => {
+                        debug_assert_eq!(m, 2);
+                        cf.horner(hc, &mut s, true);
+                        // disc = h² + 4F (in s.n); 1 + χ(disc).
+                        cf.mul(&s.hx, &s.hx, &mut s.n, &mut s.wide);
+                        for (dc, &fc) in s.n.iter_mut().zip(&s.fx) {
+                            *dc = cf.sp.add(*dc, cf.sp.mul(four, fc));
+                        }
+                        if s.n.iter().all(|&c| c == 0) {
+                            1
+                        } else if cf.residue(&mut s) {
+                            2
+                        } else {
+                            0
+                        }
+                    }
+                };
+                // Next x: increment the base-p digits.
+                for c in s.x.iter_mut() {
+                    *c += 1;
+                    if *c < p {
+                        break;
+                    }
+                    *c = 0;
+                }
+            }
+            sum
+        })
+        .sum();
+    Some(1 + affine)
+}
+
+/// [`points_over_prime`] in characteristic 2 (`F_2` itself, or `F_{2^d}`
+/// packed): `y^m = F` by the power test, `y² + hy = F` by the trace of
+/// `F/h²`.
+fn points_over_binary(field: &Fp, m: u32, f: &Poly, h: Option<&Poly>, d: usize) -> Option<u64> {
+    use rayon::prelude::*;
+    let qd = 2u64.checked_pow(d as u32)?;
+    let e = if d == 1 {
+        *field
+    } else {
+        Fp::new_ext(&BigUint::from(2u32), d as u32).ok()?
+    };
+    let lift = |poly: &Poly| -> Vec<Fe> {
+        poly.c
+            .iter()
+            .map(|&c| e.element(c.to_u64().expect("F_2")))
+            .collect()
+    };
+    let fc = lift(f);
+    let hc = h.map(lift);
+    let g = gcd_u64(m as u64, (qd - 1) % m as u64);
+    let exponent = (qd - 1) / g;
+    let horner = |coeffs: &[Fe], x: Fe| -> Fe {
+        coeffs
+            .iter()
+            .rev()
+            .fold(Fe::ZERO, |acc, &c| e.add(e.mul(acc, x), c))
+    };
+    let affine: u64 = (0..qd)
+        .into_par_iter()
+        .map(|i| {
+            let x = e.element(i);
+            let fx = horner(&fc, x);
+            match &hc {
+                None => {
+                    if fx.is_zero() {
+                        1
+                    } else if g == 1 || e.pow(fx, exponent).is_one() {
+                        g
+                    } else {
+                        0
+                    }
+                }
+                Some(hc) => {
+                    debug_assert_eq!(m, 2);
+                    let hx = horner(hc, x);
+                    if hx.is_zero() {
+                        1
+                    } else {
+                        // y = h z: z² + z = F/h², solvable iff Tr(F/h²) = 0.
+                        let hi = e.inv(hx).expect("nonzero");
+                        if e.trace2(e.mul(fx, e.mul(hi, hi))).is_zero() {
+                            2
+                        } else {
+                            0
+                        }
+                    }
+                }
+            }
+        })
+        .sum();
+    Some(1 + affine)
+}
+
+/// [`points_over`] with `F_{q^d} = F_q[x]/π_d` as reduced polynomials, for
+/// any base field below `2^64` (extension base fields, and the `F_{p^d}`
+/// that [`points_over_prime`] does not take).
+fn points_over_poly(field: &Fp, m: u32, f: &Poly, h: Option<&Poly>, d: usize) -> u64 {
     use rand::rngs::StdRng;
     use rand::SeedableRng;
     use rayon::prelude::*;
@@ -383,6 +773,54 @@ mod tests {
         let inst = superelliptic_power_instance(4, 3, 30, (6, 30), 3).unwrap();
         let z = l_polynomial(&inst.group.field, 4, &inst.group.big_f, 3, 1_000_000_000).unwrap();
         assert_eq!(z.jacobian_order, inst.jacobian_order, "y^4 = x^3 + a");
+    }
+
+    /// The packed, norm-based count agrees with the polynomial one on
+    /// random right-hand sides: `y^m = F` for `m = 2..6` (the norm to
+    /// `F_p` and, where `p` has order `k > 1` modulo `gcd(m, p^d − 1)`, to
+    /// `F_{p^k}`), `y² + hy = F` in odd characteristic and in
+    /// characteristic 2, `F` with repeated and zero roots, `d = 1..4`.
+    #[test]
+    fn packed_count_matches_the_polynomial_count() {
+        let mut rng = StdRng::seed_from_u64(31);
+        let mut cases = 0;
+        for &p in &[2u64, 3, 5, 7, 11, 13, 31] {
+            let field = Fp::new(p).unwrap();
+            for d in 1..=4usize {
+                if p.pow(d as u32) > 30_000 {
+                    continue;
+                }
+                for m in 2..=6u32 {
+                    for deg in [3usize, 4, 5] {
+                        let mut f = Poly::random(deg, &field, &mut rng);
+                        if deg == 5 {
+                            // A double root and a root at 0.
+                            let r = Poly::from_fe(vec![field.element(1 % p), Fe::ONE], &field);
+                            f = f
+                                .mul(&r, &field)
+                                .mul(&r, &field)
+                                .mul(&Poly::from_fe(vec![Fe::ZERO, Fe::ONE], &field), &field);
+                        }
+                        let a = points_over_prime(&field, m, &f, None, d).expect("prime field");
+                        let b = points_over_poly(&field, m, &f, None, d);
+                        assert_eq!(a, b, "p={p} d={d} m={m} F={f:?}");
+                        cases += 1;
+                    }
+                }
+                for deg in [3usize, 5] {
+                    let f = Poly::random(deg, &field, &mut rng);
+                    let h = Poly::random(2, &field, &mut rng);
+                    let a = points_over_prime(&field, 2, &f, Some(&h), d).expect("prime field");
+                    let b = points_over_poly(&field, 2, &f, Some(&h), d);
+                    assert_eq!(a, b, "p={p} d={d} h={h:?} F={f:?}");
+                    cases += 1;
+                }
+            }
+        }
+        assert!(cases > 300, "{cases}");
+        // An extension base field takes the polynomial path.
+        let f4 = Fp::new_ext(&BigUint::from(2u32), 2).unwrap();
+        assert!(points_over_prime(&f4, 3, &Poly::random(4, &f4, &mut rng), None, 2).is_none());
     }
 
     #[test]

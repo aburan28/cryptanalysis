@@ -13,7 +13,7 @@ use std::time::Instant;
 use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
     inspect_any, instance_any, prepare, run_spec, CurveSpec, Model, RelationSource, RunParams,
-    Source, GENUS_RANGE,
+    Source, GENUS_RANGE, PH_BSGS_BITS,
 };
 
 #[derive(Args, Clone, Debug)]
@@ -94,6 +94,9 @@ struct CurveArgs {
     /// Curve and instance seed.
     #[arg(long, default_value_t = 1)]
     seed: u64,
+    /// A public label for an unknown-logarithm target: D2 is the first nontrivial (order/N)-multiple of a random class drawn from a generator seeded with SHA-256("ic.hec.challenge/v1\n" + label); D1 stays the seed's base. N must divide the order once.
+    #[arg(long)]
+    challenge: Option<String>,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -149,6 +152,42 @@ struct IcArgs {
     /// Plain rho on subfield curves: do not walk on Frobenius classes.
     #[arg(long)]
     no_frobenius: bool,
+    /// Worker threads of the parallel relation search (0: every core). Used by the fast walk (hyperelliptic over F_2^k, k <= 8).
+    #[arg(long, default_value_t = 0)]
+    threads: usize,
+    /// Use the generic single-threaded walk even where the fast byte engine applies.
+    #[arg(long)]
+    no_fast: bool,
+    /// Append walk relations to this JSON-lines file and resume from it (fast walk only); the header ties it to the curve, N, D1, D2 and B.
+    #[arg(long)]
+    relations_file: Option<String>,
+    /// Print a progress line to stderr about every this many seconds (0: off).
+    #[arg(long, default_value_t = 0.0)]
+    progress: f64,
+    /// The relation file of a solved run on the same curve, D1 and bound: its relations become rows in D1 alone, so a new target (for example --challenge) needs only a few fresh relations and the linear algebra.
+    #[arg(long, requires = "reuse_log")]
+    reuse_relations: Option<String>,
+    /// The logarithm of the D2 of --reuse-relations (checked: K·D1 must equal that file's D2).
+    #[arg(long, requires = "reuse_relations")]
+    reuse_log: Option<String>,
+    /// Do not fold the curve automorphism into the index-calculus columns
+    /// (the hyperelliptic involution, or y -> zeta*y on the plane quartics).
+    #[arg(long)]
+    no_fold: bool,
+    /// Baby-step giant-step threshold inside Pohlig-Hellman, in bits.
+    #[arg(long = "bsgs-below-bits", default_value_t = PH_BSGS_BITS, value_parser = clap::value_parser!(u32).range(3..=40))]
+    bsgs_below_bits: u32,
+    /// Solve the relation system with the iterative Wiedemann solver instead
+    /// of structured Gaussian elimination (diagnostic arm for the dense-core
+    /// bottleneck; ignored with folding or large primes).
+    #[arg(long)]
+    wiedemann: bool,
+    /// Restart the Enge–Gaudry walk before its accumulated support exceeds this
+    /// many places (0 = the classic unbounded walk). A small cap bounds each
+    /// relation's row weight to about this plus the genus, shrinking the dense
+    /// linear-algebra core at the cost of walk amortisation.
+    #[arg(long, default_value_t = 0)]
+    weight_cap: usize,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -326,6 +365,7 @@ fn spec_of(c: &CurveArgs) -> Result<CurveSpec, String> {
         }
     };
     spec.seed = c.seed;
+    spec.challenge = c.challenge.clone();
     Ok(spec)
 }
 
@@ -350,7 +390,43 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         max_seconds: ic.max_seconds,
         force: ic.force,
         frobenius: !ic.no_frobenius,
+        threads: ic.threads,
+        fast: !ic.no_fast,
+        relations_file: ic.relations_file.clone(),
+        progress_seconds: ic.progress,
+        reuse_relations: ic.reuse_relations.clone(),
+        reuse_log: ic
+            .reuse_log
+            .as_deref()
+            .map(|k| {
+                k.parse::<BigUint>()
+                    .map_err(|_| format!("usage: --reuse-log {k:?} is not a decimal integer"))
+            })
+            .transpose()?,
+        fold: !ic.no_fold,
+        ph_bsgs_bits: ic.bsgs_below_bits,
+        wiedemann: ic.wiedemann,
+        weight_cap: ic.weight_cap,
     })
+}
+
+/// Record the label and seed of a `--challenge` target in the report.
+fn with_challenge(c: &CurveArgs, mut v: Value) -> Value {
+    if let Some(label) = &c.challenge {
+        let seed: String = crate::highgenus::pipeline::challenge_seed(label)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        if v.get("instance").is_some_and(Value::is_object) {
+            v["instance"]["challenge"] = json!({
+                "label": label,
+                "seed_sha256": seed,
+                "rule": "D2 = (order/N)·R, R the first nontrivial class drawn by random_class from \
+                         StdRng::from_seed(SHA-256(\"ic.hec.challenge/v1\\n\" + label)); D1 from --seed",
+            });
+        }
+    }
+    v
 }
 
 fn models() -> Value {
@@ -497,15 +573,21 @@ pub fn run(args: HecArgs) -> Result<Value, String> {
             let prep = prepare(&spec_of(&r.curve)?)?;
             Ok(inspect_any(&prep, &params_of(&r.ic, r.curve.seed)?))
         }
-        HecAction::Instance(r) => Ok(instance_any(&prepare(&spec_of(&r.curve)?)?)),
-        HecAction::Run(r) => run_spec(&spec_of(&r.curve)?, &params_of(&r.ic, r.curve.seed)?),
+        HecAction::Instance(r) => Ok(with_challenge(
+            &r.curve,
+            instance_any(&prepare(&spec_of(&r.curve)?)?),
+        )),
+        HecAction::Run(r) => Ok(with_challenge(
+            &r.curve,
+            run_spec(&spec_of(&r.curve)?, &params_of(&r.ic, r.curve.seed)?)?,
+        )),
         HecAction::Rho(r) => {
             let mut params = params_of(&r.ic, r.curve.seed)?;
             params.index_calculus = false;
             params.rho = true;
             let mut v = run_spec(&spec_of(&r.curve)?, &params)?;
             v["operation"] = json!("hec-rho");
-            Ok(v)
+            Ok(with_challenge(&r.curve, v))
         }
         HecAction::Sweep(s) => sweep(s),
     }

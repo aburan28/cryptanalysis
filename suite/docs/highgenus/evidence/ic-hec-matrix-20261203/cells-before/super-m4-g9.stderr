@@ -1,0 +1,2 @@
+  superelliptic  g=9   p=5 N=12 bits  B=3 |FB|=75 walk  trials=2797 verified=true (193.16s)
+                       order phase: 3.08s, 2809 group ops, 1601589 mulmods mod the CRT primes

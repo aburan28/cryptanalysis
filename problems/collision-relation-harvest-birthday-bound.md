@@ -8,7 +8,7 @@
   `research/notes/index-calculus/RESEARCH_RESIDUAL_WALKS.md` and the fp31
   large-prime graphs reach the same bound by other routes
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-02
+- **Last updated:** 2026-12-03
 
 ## Problem
 
@@ -25,16 +25,30 @@ plain rho, so harvesting relations this way never pays for itself.
 - **Observed** (`research/relation_leads_20261202/l3_fb_walk/`,
   `results.json` sha256 b182f7fb…, `summary.json`):
   - 576 solves, every log verified by scalar multiplication.
-  - Paired cost over r = 0 is 0.78–0.94·√(r+1), with 95% bootstrap intervals.
-  - The slope of the log cost ratio against log(r+1) is 0.455, 0.518, 0.510
-    and 0.556.
-  - No r ≥ 1 arm is cheaper than rho at any q.
-  - Replay of one target per arm: identical.
+  - **Walks and walk starts only** (34 scalar multiplications charged,
+    not 16 as first stated):
+    - paired cost over r = 0 is 0.78–0.94·√(r+1), with 95% bootstrap
+      intervals;
+    - the slope of the log cost ratio against log(r+1) is 0.455, 0.518,
+      0.510 and 0.556.
+  - **With each arm charged for building its own 32 − r known steps**
+    (`l3_fb_walk/charge_known_steps.py`, added 2026-12-03). The docstring
+    says this cost is charged, but the code left it out.
+    - The ratios are 1.08–4.47 = 0.47–0.85·√(r+1).
+    - The slopes are 0.29, 0.39, 0.43 and 0.51, rising toward 0.5 as the
+      fixed O(log q)-per-step cost is amortised.
+    - The "±30% of √(r+1)" prediction is missed at q ≤ 2^24 under this
+      count.
+  - No r ≥ 1 arm is cheaper than rho at any q, under either count. At
+    r = 1, three of four intervals include 1.
+  - Replay of one target per arm: identical. The validator reproduced
+    `results.json` byte for byte. It stores `k_ok` and not the recovered
+    k.
 - **Derived or proved:** c relations by collision need about √(2cq) walk
   points (expected collisions among n points ≈ n²/2q), and r + 1 relations
   are needed. Generic-group lower bound (Shoup, cited): Ω(√q) per logarithm.
-- **Suspected explanation:** none needed. The measurement sits on the
-  bound.
+- **Suspected explanation:** none needed. The walk-only measurement sits
+  on the bound. The charged one approaches it as q grows.
 - **Missing capability:** a cheap homomorphism from G_q onto a smaller
   quotient, which would enable generalised-birthday (k-tree) relation
   search. E(F_p) of prime order has no nontrivial quotient.
@@ -65,3 +79,11 @@ uses.
 - **2026-12-02:** opened with the L3 measurement. Unresolved (the generic
   case is closed by the bound; this record exists so the lead is not
   re-run).
+- **2026-12-03:** corrected after an independent validation
+  (`research/relation_leads_20261202/README.md` §7):
+  - 34 scalar multiplications are charged, not 16;
+  - the known-step construction cost is disclosed and charged, with the
+    prediction missed at small q;
+  - the relations-used wording is fixed.
+
+  The gate verdict is unchanged.

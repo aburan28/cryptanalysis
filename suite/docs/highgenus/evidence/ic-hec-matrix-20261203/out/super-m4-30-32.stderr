@@ -1,0 +1,4 @@
+  superelliptic  g=30  p=3 N=18 bits  B=7 |FB|=508 walk  trials=148941 verified=true (4473.17s)
+                       order phase: 1049.08s, 172702 group ops, 1511141049 mulmods mod the CRT primes
+  superelliptic  g=31  skipped: usage: no n gives genus 31 with m = 4
+  superelliptic  g=32  skipped: usage: no n gives genus 32 with m = 4

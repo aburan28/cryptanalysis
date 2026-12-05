@@ -284,3 +284,101 @@ to test it was informed by one timed-out cell.
 panel as rr), and its F_p solutions, mapped back to E^(0) through u, equal
 sym's on the same 12 small cells. Row labels: the raw tower system now
 reports `presentation: "raw"`.
+
+## Amendment A2 (2026-12-03, after the phase-1 results, before any rerun)
+
+**What happened.**
+- **How phase 1 ran.** The phase-1 sweeps of 2026-12-02 ran with
+  `--jobs 2` on a 4-vCPU host: two cells side by side, each with half the
+  memory ceiling (5.985, 5.83 and 5.935 GiB per job for rr, rrsub and sym).
+- **What the validator found.** An independent validator checked those runs
+  after the results were published, when the owner asked whether they were
+  real. rr lost 3 rows, the m = 3 isogeny t = 4 random rows, and they timed
+  out at 60.1–60.4 s. Run alone, they finish in 29.8–30.3 s at 24,915
+  columns (raw: 13,249). That single-row measurement is post-hoc and not a
+  gate input. [pcc:unverified]
+- **The skipped step.** The lead-testing protocol (workspace
+  `docs/lead-testing/PROTOCOL.md`, "Cells side by side") says a cell near
+  its wall budget can time out under contention, and requires a `--jobs 1`
+  rerun before a `timeout` is read as a limit. That rerun was not done
+  before the verdicts were reported.
+
+**The amendment.**
+- **Which arms rerun.** Phase 1 of rr and rrsub is rerun at `--jobs 1`, the
+  runner's default. The two arms run one after the other, with no other
+  heavy work on the host.
+- **What is held fixed:**
+  - the lead specs (sha256 `82add863…` and `7230977e…`);
+  - the registry (`e840213a…`), p, seed 1347112276 and targets;
+  - the 60 s row budget and the gate;
+  - the pilot source (blob `7607c13c`, commit 0323b22c7) and the pilot
+    binary (sha256 `755926f1…`, the binary all three 2026-12-02 runs
+    used);
+  - the runner (workspace `tools/lead_sweep.py`, blob `1ad9d794`).
+- **Why main's build is not used.** cryptanalysis `main` has since changed
+  the pilot (3 commits) and `f4_fp`. The rerun therefore runs from a
+  worktree at 0323b22c7 that holds that binary.
+- **What `--jobs 1` changes.** Each cell runs alone, so CPU contention goes
+  away. Each cell also gets the whole memory ceiling (the runner's
+  `min(ceiling, 0.8 × available)`, about 12 GiB), roughly twice the
+  per-job share of the first runs. The rerun removes both confounds at
+  once, so it cannot attribute a changed verdict to either one alone. Each
+  lost or recovered row is reported with its status (timeout or memory
+  kill).
+- **Replay check.** Each rerun's raw baseline arm must reproduce the
+  phase-1 raw `max_cols`, `n_vars` and `solving_degree_max` exactly, on
+  every row both runs completed.
+- **How the verdicts are reported:**
+  - the 2026-12-02 FAIL verdicts stay on record, unedited;
+  - the rerun verdicts are reported as the runner gives them;
+  - where the two differ, both are shown, and the rerun is the one that
+    follows the lead-testing protocol.
+- **Promotion.** A lead that passes phase 1 at `--jobs 1` goes to phase 2
+  under the same conditions, as the lead-testing protocol promotes.
+- **sym.** sym, the reference, is not rerun now. Paired raw/x and sym/x
+  `max_cols` ratios use only rows both arms completed, and `max_cols` does
+  not depend on the host. Which rows complete does depend on it. So no
+  reach comparison is made between a `--jobs 1` arm and sym's
+  `--jobs 2` run. If a rerun changes rr's or rrsub's reach, sym is rerun at
+  `--jobs 1` before any reach comparison is reported.
+
+**Disclosure.**
+- This amendment is made after seeing the data and the validator's
+  finding.
+- The step it adds is the lead-testing protocol's own required check, not
+  a new analysis choice.
+- The rerun was prompted by a finding that, if it holds for the whole
+  sweep, reverses rr's verdict.
+
+### A2 addendum (2026-12-03, before any rerun verdict)
+
+- **Two lost launches.** The first rr launch (05:57:49Z) was killed by the
+  operator after about 16 s because it ran under a background shell capped
+  at 2 h. The second (05:58:20Z) died with the session's container; its last
+  cell write was 08:13:02Z, and it wrote no verdict. Both run directories,
+  logs and bench records are kept (`ABORTED.md` in each; records closed as
+  invalid and censored). Neither can give a verdict, so rr restarts from
+  scratch. The restart is forced by the loss, not chosen on the data,
+  though the operator had seen the partial rows (pkm-m2 both arms;
+  pkm-m3 raw arm timed out at 3600 s).
+- **Launcher hardened** (owner's review of cryptanalysis #2254): it hashes
+  the runner file that executes, checks registry, spec, pilot binary,
+  instrument commit and interpreter against pinned values, refuses
+  `LEAD_SWEEP_*` overrides and a busy host, writes a launch receipt before
+  each sweep, and stops on any failure. Nothing the sweep runs changes:
+  same specs, registry, binary, runner, seeds, budgets and gate.
+- **Analysis changed, before any rerun verdict** (same review):
+  - every lead is paired only with the raw arm of its own run;
+  - rows are read through `custody.py` (duplicate, field, metric and input
+    digest checks; planned, failed, timed-out, not-attempted and censored
+    rows counted; terminal status required);
+  - a raw-arm replay mismatch stops the analysis;
+  - a lead without a `--jobs 1` run is "pending", never filled from its
+    `--jobs 2` run;
+  - sym appears only as a labelled historical reference;
+  - no cross-run comparison is made between runs at different `--jobs`
+    settings (stricter than the A2 text above, which allowed completed-row
+    sym/x ratios);
+  - the 2026-12-02 analysis stays reproducible as
+    `analyze_v1_20261202.py`. Its union pairing (D7) affected none of its
+    582 pooled pairs.

@@ -1,0 +1,170 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "n": "265873",
+    "n_bits": 19,
+    "order": "6462348533886131825591279020464357551316310325708370024713507",
+    "order_bits": 203,
+    "order_phase": null,
+    "order_source": "subfield: L-polynomial over F_p by point counting, lifted to F_{p^n} (exact #Jac)"
+  },
+  "index_calculus": null,
+  "instance": {
+    "d1": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          "44562096103878125536510532",
+          "24185711278634981160792848",
+          "27260185719483972838271066"
+        ],
+        [
+          0,
+          1,
+          0,
+          "2720388950477633382582034",
+          "58049114133552516466574536",
+          "61709764283183962799323282"
+        ],
+        [
+          0,
+          0,
+          1,
+          "68120369446398290727583876",
+          "85399314729704770427298972",
+          "58767218263141272143402716"
+        ]
+      ]
+    },
+    "d2": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          "64200677577025405004585250",
+          "46328354609749157066450115",
+          "10129652008035972781975267"
+        ],
+        [
+          0,
+          1,
+          0,
+          "25463075380397566419403809",
+          "10580640880693360118745123",
+          "87345576624491881131180673"
+        ],
+        [
+          0,
+          0,
+          1,
+          "39007643265835707826315272",
+          "87668483847159558079284764",
+          "4884185271827608911287363"
+        ]
+      ]
+    },
+    "planted_k": "216414"
+  },
+  "notes": [],
+  "operation": "hec-rho",
+  "pcc": "unverified",
+  "plan": null,
+  "rho": {
+    "automorphism": {
+      "class_size": 29,
+      "frobenius_order": 29,
+      "lambda": "118309"
+    },
+    "frobenius_applications": 2940,
+    "group_ops": 541,
+    "negation_map": false,
+    "prediction": {
+      "class_size": 29.0,
+      "expected_group_ops": 120.00464528278141,
+      "forced": false,
+      "limit_seconds": 3600.0,
+      "log2_expected_group_ops": 6.906946442247864,
+      "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map, / sqrt m on Frobenius classes of order m; time per step = one group operation (64 additions measured) + m Frobenius applications",
+      "over_limit": false,
+      "predicted_seconds": 0.5392100642605744,
+      "seconds_per_frobenius": 0.000039137625,
+      "seconds_per_group_op": 0.003358252140625
+    },
+    "recovered": "216414",
+    "s_walk": 0.33980582524271846,
+    "seconds": 2.481457724,
+    "setup_group_ops": 366,
+    "verified": true,
+    "walk_group_ops": 175
+  },
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 2.8229375880000003,
+  "seed": 1,
+  "shape": {
+    "curve": "X^4 + 3*X^3Y + 2*X^3Z + 3*X^2Y^2 + 2*X^2YZ + X^2Z^2 + 4*XY^3 + 3*XY^2Z + 3*XYZ^2 + 2*XZ^3 + 2*Y^4 + 2*Y^2Z^2 + 3*YZ^3 = 0 over F_5^29; base point P0 = (0, 0) [defined over F_5, L(T) over F_5 = [1, -3, 3, 1, 15, -75, 125]]",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 29,
+    "field": "F_5^29",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": [
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "p": 5,
+    "plane_quartic": true,
+    "q": "186264514923095703125",
+    "source": "subfield"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "9d09946a64c6d5eaabc3b48b6e34f6518e04742b0d54aa39b1f6a028a009f860",
+    "git_commit": "8bbdff8bb6cb8d145d7176da829d125357355c08",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

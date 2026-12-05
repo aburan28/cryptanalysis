@@ -359,6 +359,74 @@ enum Kind {
     Ext,
 }
 
+/// Field operations counted on the calling thread: every product in `F_q`
+/// ([`Fp::mul`], [`Fp::sqr`], [`Fp::mul_add`], the lazily reduced terms of a
+/// schoolbook product, exponentiation steps) and every inversion.
+///
+/// The count is per thread, so it is exact and deterministic for the
+/// single-threaded phases (factor base, relations, descent, rho) and does
+/// not see work done on rayon workers (point counting, lattice minors).
+/// An inversion by Fermat (prime `q ≥ 2^64`) also adds its products to
+/// `mul`; the other inversions (extended Euclid, Itoh–Tsujii in `F_{2^k}`,
+/// the extension-field inverse) count in `inv` only. Squarings in
+/// `F_{2^k}` (Frobenius, square roots, traces) count as products.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize)]
+pub struct FieldOps {
+    pub mul: u64,
+    pub inv: u64,
+}
+
+impl FieldOps {
+    /// The operations since `earlier` (a snapshot from the same thread).
+    pub fn since(self, earlier: FieldOps) -> FieldOps {
+        FieldOps {
+            mul: self.mul.wrapping_sub(earlier.mul),
+            inv: self.inv.wrapping_sub(earlier.inv),
+        }
+    }
+
+    pub fn plus(self, other: FieldOps) -> FieldOps {
+        FieldOps {
+            mul: self.mul + other.mul,
+            inv: self.inv + other.inv,
+        }
+    }
+}
+
+thread_local! {
+    static FIELD_MULS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+    static FIELD_INVS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+/// Snapshot of this thread's [`FieldOps`] counters.
+pub fn field_ops() -> FieldOps {
+    FieldOps {
+        mul: FIELD_MULS.with(|c| c.get()),
+        inv: FIELD_INVS.with(|c| c.get()),
+    }
+}
+
+/// Run `f` without charging its field operations to this thread's counters
+/// (report formatting, such as a target's `(u, v)`, is not measured work).
+pub fn uncounted<T>(f: impl FnOnce() -> T) -> T {
+    let before = field_ops();
+    let out = f();
+    FIELD_MULS.with(|c| c.set(before.mul));
+    FIELD_INVS.with(|c| c.set(before.inv));
+    out
+}
+
+/// Add `n` products to this thread's count.
+#[inline(always)]
+pub(crate) fn count_muls(n: u64) {
+    FIELD_MULS.with(|c| c.set(c.get().wrapping_add(n)));
+}
+
+#[inline(always)]
+fn count_inv() {
+    FIELD_INVS.with(|c| c.set(c.get().wrapping_add(1)));
+}
+
 /// A finite field `F_q`, `q = p^k < 2^256` (the name is historical: it
 /// began as the prime field).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -576,6 +644,25 @@ impl Fp {
         }
     }
 
+    /// The coefficients `c_0 … c_{k−1}` of `a` in the polynomial basis over
+    /// the prime field, into `out[..k]` (`k` = [`Fp::degree`]; a prime field
+    /// below `2^64` gives `a` itself). Not for primes of `2^64` or more.
+    pub(crate) fn prime_coeffs(&self, a: Fe, out: &mut [u64]) {
+        match self.kind {
+            Kind::Binary | Kind::Ext => super::fpext::unpack(a, self.k, self.w, out),
+            Kind::Small | Kind::Medium => out[0] = a.0[0],
+            Kind::Wide => panic!("prime_coeffs needs p < 2^64"),
+        }
+    }
+    /// The element with prime-field coefficients `c` (each below `p`), the
+    /// inverse of [`Fp::prime_coeffs`].
+    pub(crate) fn fe_from_prime_coeffs(&self, c: &[u64]) -> Fe {
+        match self.kind {
+            Kind::Binary | Kind::Ext => super::fpext::pack(c, self.w),
+            Kind::Small | Kind::Medium => Fe::from_u64(c[0]),
+            Kind::Wide => panic!("fe_from_prime_coeffs needs p < 2^64"),
+        }
+    }
     fn odd_ext(&self) -> super::fpext::OddExt {
         super::fpext::OddExt {
             sp: super::fpext::SmallPrime {
@@ -656,7 +743,10 @@ impl Fp {
     /// The `p`-th root `a^{q/p}` (the inverse of the Frobenius `a ↦ a^p`).
     pub fn pth_root(&self, a: Fe) -> Fe {
         match self.kind {
-            Kind::Binary => super::fpext::binary_pow2k(a, self.k - 1, self.k, &self.rmod),
+            Kind::Binary => {
+                count_muls(u64::from(self.k - 1));
+                super::fpext::binary_pow2k(a, self.k - 1, self.k, &self.rmod)
+            }
             Kind::Ext => self.pow_big(a, &BigUint::from(self.p.0[0]).pow(self.k - 1)),
             _ => a,
         }
@@ -665,7 +755,10 @@ impl Fp {
     /// The Frobenius `a ↦ a^p` (the identity on a prime field).
     pub fn frobenius(&self, a: Fe) -> Fe {
         match self.kind {
-            Kind::Binary => super::fpext::binary_mul(a, a, self.k, &self.rmod),
+            Kind::Binary => {
+                count_muls(1);
+                super::fpext::binary_mul(a, a, self.k, &self.rmod)
+            }
             Kind::Ext => self.pow(a, self.p.0[0]),
             _ => a,
         }
@@ -675,7 +768,10 @@ impl Fp {
     /// `1`); panics in odd characteristic.
     pub fn trace2(&self, a: Fe) -> Fe {
         match self.kind {
-            Kind::Binary => super::fpext::binary_trace(a, self.k, &self.rmod),
+            Kind::Binary => {
+                count_muls(u64::from(self.k));
+                super::fpext::binary_trace(a, self.k, &self.rmod)
+            }
             _ => {
                 assert!(self.p == 2, "trace2 needs characteristic 2");
                 a
@@ -796,6 +892,7 @@ impl Fp {
     /// Small-field `a·b + c` on raw residues (`p < 2^32`; no dispatch).
     #[inline(always)]
     pub(crate) fn mul_add_small(&self, a: u64, b: u64, c: u64) -> u64 {
+        count_muls(1);
         self.red64(a * b + c)
     }
 
@@ -921,6 +1018,7 @@ impl Fp {
     #[inline(always)]
     pub fn mul(&self, a: impl Into<Fe>, b: impl Into<Fe>) -> Fe {
         let (a, b) = (a.into(), b.into());
+        count_muls(1);
         match self.kind {
             Kind::Small => Fe::from_u64(self.red64(a.0[0] * b.0[0])),
             Kind::Medium => Fe::from_u64(mulmod_u128(a.0[0], b.0[0], self.p.0[0])),
@@ -936,10 +1034,17 @@ impl Fp {
         let (a, b, c) = (a.into(), b.into(), c.into());
         match self.kind {
             // (p-1)^2 + (p-1) < 2^64 for p < 2^32.
-            Kind::Small => Fe::from_u64(self.red64(a.0[0] * b.0[0] + c.0[0])),
-            Kind::Medium => Fe::from_u64(
-                ((a.0[0] as u128 * b.0[0] as u128 + c.0[0] as u128) % self.p.0[0] as u128) as u64,
-            ),
+            Kind::Small => {
+                count_muls(1);
+                Fe::from_u64(self.red64(a.0[0] * b.0[0] + c.0[0]))
+            }
+            Kind::Medium => {
+                count_muls(1);
+                Fe::from_u64(
+                    ((a.0[0] as u128 * b.0[0] as u128 + c.0[0] as u128) % self.p.0[0] as u128)
+                        as u64,
+                )
+            }
             Kind::Wide | Kind::Binary | Kind::Ext => self.add(self.mul(a, b), c),
         }
     }
@@ -958,16 +1063,21 @@ impl Fp {
         }
         match self.kind {
             Kind::Wide => {
-                // In the Montgomery domain: x̃ = x·R.
+                // In the Montgomery domain: x̃ = x·R. Counted: one product
+                // per squaring and per multiplication by `a`.
                 let am = self.montmul(a, self.r2);
                 let one_m = self.montmul(Fe::ONE, self.r2);
                 let mut r = one_m;
+                let mut n = 0u64;
                 for i in (0..nbits).rev() {
                     r = self.montmul(r, r);
+                    n += 1;
                     if bit(i) {
                         r = self.montmul(r, am);
+                        n += 1;
                     }
                 }
+                count_muls(n);
                 self.montmul(r, Fe::ONE)
             }
             _ => {
@@ -1005,6 +1115,7 @@ impl Fp {
         if a.is_zero() {
             return None;
         }
+        count_inv();
         match self.kind {
             Kind::Binary => super::fpext::binary_inv(a, self.k, &self.rmod),
             Kind::Ext => self.odd_ext().inv(a),
@@ -1058,6 +1169,7 @@ impl Fp {
             return Some(Fe::ZERO);
         }
         if self.kind == Kind::Binary {
+            count_muls(u64::from(self.k - 1));
             return Some(super::fpext::binary_pow2k(
                 a,
                 self.k - 1,
@@ -1602,5 +1714,56 @@ mod tests {
         assert!(Fe::from_u64(3) < f && f > Fe::from_u64(u64::MAX));
         assert_eq!(f.shr_bits(250).to_biguint(), &v >> 250u32);
         assert_eq!(format!("{f}"), v.to_string());
+    }
+
+    /// The counting rules of [`FieldOps`]: one per product, one per
+    /// lazily reduced schoolbook term, one per inversion, nothing for
+    /// additions; per thread.
+    #[test]
+    fn field_ops_count_products_and_inversions() {
+        let f = Fp::new(1009).unwrap();
+        let a = Fe::from_u64(17);
+        let b = Fe::from_u64(123);
+        let f0 = field_ops();
+        let _ = f.add(a, b);
+        let _ = f.sub(a, b);
+        assert_eq!(field_ops().since(f0), FieldOps::default());
+        let _ = f.mul(a, b);
+        let _ = f.sqr(a);
+        let _ = f.mul_add(a, b, a);
+        assert_eq!(field_ops().since(f0), FieldOps { mul: 3, inv: 0 });
+        let _ = f.inv(a);
+        let _ = f.inv(Fe::ZERO);
+        assert_eq!(field_ops().since(f0), FieldOps { mul: 3, inv: 1 });
+        // a^13: 4 squarings and 3 multiplications (bits 1101).
+        let f1 = field_ops();
+        let _ = f.pow(a, 13);
+        assert_eq!(field_ops().since(f1).mul, 7);
+        // A 3 × 4 schoolbook product has 12 terms.
+        let x = super::super::poly::Poly::from_coeffs(vec![1, 2, 3], &f);
+        let y = super::super::poly::Poly::from_coeffs(vec![4, 5, 6, 7], &f);
+        let f2 = field_ops();
+        let _ = x.mul_schoolbook(&y, &f);
+        assert_eq!(field_ops().since(f2).mul, 12);
+        // Another thread starts from its own count.
+        let other = std::thread::spawn(|| {
+            let f = Fp::new(1009).unwrap();
+            let _ = f.mul(Fe::from_u64(2), Fe::from_u64(3));
+            field_ops()
+        })
+        .join()
+        .unwrap();
+        assert_eq!(other, FieldOps { mul: 1, inv: 0 });
+        // Wide fields: a product counts once (two Montgomery steps inside);
+        // a Fermat inversion counts its products as well.
+        let big = Fp::new_big(&((BigUint::one() << 127u32) - BigUint::from(1u32))).unwrap();
+        let f3 = field_ops();
+        let _ = big.mul(a, b);
+        assert_eq!(field_ops().since(f3), FieldOps { mul: 1, inv: 0 });
+        let f4 = field_ops();
+        let _ = big.inv(a);
+        let d = field_ops().since(f4);
+        assert_eq!(d.inv, 1);
+        assert!(d.mul >= 126 && d.mul <= 2 * 127, "{d:?}");
     }
 }

@@ -1,0 +1,84 @@
+{
+  "branch": "aburan28/practical-einstein-ly6kso",
+  "closed_utc": "2026-12-04T00:02:15+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/bin/python3.13",
+        "tools/lead_sweep.py",
+        "run",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/lead-rr-presentation.json",
+        "--phase",
+        "1",
+        "--jobs",
+        "1",
+        "--cryptanalysis",
+        "/home/user/ca-l1-0323b22c7",
+        "--out-root",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs"
+      ],
+      "cwd": "/home/user/ws-runner-1ad9d794",
+      "exit": null,
+      "note": "recorded by hand on 2026-12-04 after the fact: the process was lost when the session container restarted (about 00:01:16Z, kernel build changed; last cell write 00:01:00Z), so benchrec run never wrote its entry; argv from the launch receipt runs/launch-rr-presentation-20261203T170458Z.json; exit status and wall time were not observed",
+      "started_utc": "2026-12-03T17:04:58+00:00",
+      "wall_s": null
+    }
+  ],
+  "commit": "740c32f02e0d26f4a8bb17c678463d486c48771b",
+  "commit_dirty": false,
+  "created_utc": "2026-12-03T17:04:58+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39"
+  },
+  "id": "20261203T1704Z-pkm-rr-presentation-phase1-jobs1",
+  "metrics": [],
+  "problem": "pkm-tower-presentation-max-cols",
+  "raw": [
+    {
+      "bytes": 36032,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rr-presentation-20261202/20261203T170458Z-phase1/cells.tar.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/74/74f64ace0a5b570957c841937a2b67d064cf73d4eada621f22fc9544a94cb4cd",
+      "sha256": "74f64ace0a5b570957c841937a2b67d064cf73d4eada621f22fc9544a94cb4cd",
+      "uploaded": false
+    },
+    {
+      "bytes": 1544,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/run_phase1_jobs1.20261203T170458Z.log",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b7/b7a319dc9931f7a5e606b800419740ea3a9589d0e3cb1143e2834296e8411ea8",
+      "sha256": "b7a319dc9931f7a5e606b800419740ea3a9589d0e3cb1143e2834296e8411ea8",
+      "uploaded": false
+    },
+    {
+      "bytes": 2033,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/launch-rr-presentation-20261203T170458Z.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bd/bd7e604afdc71c428ebc73435283aa2f663ecf2f87ac3a96ba742ed7c3c4ac9a",
+      "sha256": "bd7e604afdc71c428ebc73435283aa2f663ecf2f87ac3a96ba742ed7c3c4ac9a",
+      "uploaded": false
+    },
+    {
+      "bytes": 12212,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/run_phase1_jobs1.mem.20261203T170501Z.log.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/44/4446a4f3fc47402897c6413f2bb10c85bd07990617fd7b60e74ef3892aa106cd",
+      "sha256": "4446a4f3fc47402897c6413f2bb10c85bd07990617fd7b60e74ef3892aa106cd",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pkm-rr-presentation-phase1-jobs1",
+  "status": "censored",
+  "summary": "Aborted: the session container restarted (about 2026-12-04T00:01:16Z, kernel build changed, session active, 10.3 GiB available) during pkm-m9/baseline; no verdict; not evidence. pkm-m2..m8 both arms finished before the loss. See the run's ABORTED.md. [pcc:unverified] The memory-sampler log is kept as its xz (-9e) copy, whose decompressed sha256 is ba4cb9fd5e124340b4fffc76955db7abfe4abc15f8bc2a0d4b6f939a07cbce5e (108957 bytes); the 109 KB .log exceeds the data-file policy for Git and the store is not reachable from this session.",
+  "validation": null
+}
