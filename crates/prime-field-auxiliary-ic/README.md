@@ -197,7 +197,27 @@ the archived public manifest:
   the selected degree/coset or depth/trace appears in the report.
   Add `--without-auxiliary` to run direct IC on exactly the generated columns.
   `uses_circuit` distinguishes these encodings from direct search;
-  `uses_auxiliary_maps` is true only for supplied auxiliary-curve maps.
+  `uses_auxiliary_maps` identifies auxiliary-curve isogeny maps.
+- Add `--torus-subgroup` to `--torus-depth s` for the fiber of the
+  `s`-fold iterate of `x^2-2` at 2. This gives the distinct traces
+  `z+z^-1` of the norm-one subgroup of order `2^s`, with
+  `2^(s-1)+1` raw coordinates before target-curve lifting. The report
+  labels this encoding `torus-subgroup`.
+- Provide an `auxiliary_curve` object to construct the isogeny fiber from
+  a short-Weierstrass curve over the same field. Supply `a`, `b`,
+  `depth`, `kernel: [x,y]`, and `fiber: [x,y]`. The constructor
+  checks the kernel has exact order `2^depth`, builds its chain of
+  Vélu 2-isogenies, and checks the complete coset fiber before lifting
+  its abscissas on the target curve. Use `--without-auxiliary` for direct
+  subtraction on those same columns. This input takes the place of
+  `auxiliary` and `structured_roots`.
+- Set `twist_nonresidue: d` inside `public` or `auxiliary_curve` to
+  use the quadratic twist with coefficients `(a*d^2, b*d^3)`. Supply the
+  points in the effective model and the prime order of `P` in `public.n`.
+  A twisted target keeps lifted columns killed by `public.n` and reports
+  the number removed. The report and optional rho reference use the
+  effective target coefficients. The auxiliary model supplies abscissas
+  for fresh target-curve lifts.
 - `--rho` additionally invokes the repository C batched negation-map rho
   reference on the same target. It uses Montgomery arithmetic, so this is
   explicitly a different arithmetic backend. `--rho-max-ops` bounds it.
