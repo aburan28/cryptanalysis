@@ -546,3 +546,182 @@ func factorize(n uint64) []Factor {
 	}
 	return out
 }
+
+// ---- wide layer (2^256): caw_* over uint64[4] limbs and uint64[9] elements -
+
+// wideHandle is an opaque wide group context (caw_ctx *).
+type wideHandle = *C.caw_ctx
+
+// w4 is the C view of a four-limb (256-bit) integer.
+func w4(a *[4]uint64) *C.uint64_t { return (*C.uint64_t)(unsafe.Pointer(&a[0])) }
+
+// w9 is the C view of a nine-word wide element.
+func w9(e *WideElem) *C.uint64_t { return (*C.uint64_t)(unsafe.Pointer(&e[0])) }
+
+func cawNewZp(p [4]uint64, order *[4]uint64) (h wideHandle, err error) {
+	var co *C.uint64_t
+	if order != nil {
+		co = w4(order)
+	}
+	withThread(func() {
+		h = C.caw_new_zp(w4(&p), co)
+		if h == nil {
+			err = &Error{Status: StatusInvalid, Msg: lastError()}
+		}
+	})
+	return
+}
+
+func cawNewEC(p, a, b [4]uint64, order *[4]uint64) (h wideHandle, err error) {
+	var co *C.uint64_t
+	if order != nil {
+		co = w4(order)
+	}
+	withThread(func() {
+		h = C.caw_new_ec(w4(&p), w4(&a), w4(&b), co)
+		if h == nil {
+			err = &Error{Status: StatusInvalid, Msg: lastError()}
+		}
+	})
+	return
+}
+
+func cawFree(h wideHandle)      { C.caw_free(h) }
+func cawKind(h wideHandle) Kind { return Kind(C.caw_kind(h)) }
+
+func cawP(h wideHandle) [4]uint64        { var o [4]uint64; C.caw_p(h, w4(&o)); return o }
+func cawOrder(h wideHandle) [4]uint64    { var o [4]uint64; C.caw_order(h, w4(&o)); return o }
+func cawCofactor(h wideHandle) [4]uint64 { var o [4]uint64; C.caw_cofactor(h, w4(&o)); return o }
+func cawCurveA(h wideHandle) [4]uint64   { var o [4]uint64; C.caw_curve_a(h, w4(&o)); return o }
+func cawCurveB(h wideHandle) [4]uint64   { var o [4]uint64; C.caw_curve_b(h, w4(&o)); return o }
+
+func cawSetOrder(h wideHandle, order, cof [4]uint64) {
+	C.caw_set_order(h, w4(&order), w4(&cof))
+}
+
+func cawValidate(h wideHandle, a WideElem) bool { return C.caw_validate(h, w9(&a)) != 0 }
+
+func cawIdentity(h wideHandle) (out WideElem, err error) {
+	withThread(func() { err = statusErr(C.caw_identity(h, w9(&out))) })
+	return
+}
+
+func cawIsIdentity(h wideHandle, a WideElem) (yes bool, err error) {
+	withThread(func() {
+		rc := C.caw_is_identity(h, w9(&a))
+		if rc < 0 {
+			err = statusErr(rc)
+			return
+		}
+		yes = rc == 1
+	})
+	return
+}
+
+func cawOp(h wideHandle, a, b WideElem) (out WideElem, err error) {
+	withThread(func() { err = statusErr(C.caw_op(h, w9(&out), w9(&a), w9(&b))) })
+	return
+}
+
+func cawInv(h wideHandle, a WideElem) (out WideElem, err error) {
+	withThread(func() { err = statusErr(C.caw_inv(h, w9(&out), w9(&a))) })
+	return
+}
+
+func cawMul(h wideHandle, a WideElem, k [4]uint64) (out WideElem, err error) {
+	withThread(func() { err = statusErr(C.caw_mul(h, w9(&out), w9(&a), w4(&k))) })
+	return
+}
+
+func cawEqual(h wideHandle, a, b WideElem) (yes bool, err error) {
+	withThread(func() {
+		rc := C.caw_equal(h, w9(&a), w9(&b))
+		if rc < 0 {
+			err = statusErr(rc)
+			return
+		}
+		yes = rc == 1
+	})
+	return
+}
+
+func cawFindGenerator(h wideHandle, seed uint64) (out WideElem, err error) {
+	withThread(func() { err = statusErr(C.caw_find_generator(h, w9(&out), C.uint64_t(seed))) })
+	return
+}
+
+func cawRandomElement(h wideHandle, seed uint64) (out WideElem, err error) {
+	withThread(func() { err = statusErr(C.caw_random_element(h, w9(&out), C.uint64_t(seed))) })
+	return
+}
+
+func cawLiftX(h wideHandle, x [4]uint64) (out WideElem, err error) {
+	withThread(func() { err = statusErr(C.caw_lift_x(h, w9(&out), w4(&x))) })
+	return
+}
+
+// cawInterval runs caw_bsgs (kangaroo == false) or caw_kangaroo over the
+// interval [lo, lo+width], width < 2^64.
+func cawInterval(kangaroo bool, h wideHandle, base, target WideElem, lo [4]uint64, width uint64,
+	opts *Options) (x [4]uint64, st Stats, err error) {
+	var cst C.ca_stats
+	var buf C.ca_ffi_options
+	o := cOptions(opts, &buf)
+	withThread(func() {
+		if kangaroo {
+			err = statusErr(C.caw_kangaroo(h, w9(&base), w9(&target), w4(&lo),
+				C.uint64_t(width), o, w4(&x), &cst))
+		} else {
+			err = statusErr(C.caw_bsgs(h, w9(&base), w9(&target), w4(&lo),
+				C.uint64_t(width), o, w4(&x), &cst))
+		}
+	})
+	return x, statsFromC(&cst), err
+}
+
+func cawRho(h wideHandle, base, target WideElem, q uint64, opts *Options) (x [4]uint64, st Stats,
+	err error) {
+	var cst C.ca_stats
+	var buf C.ca_ffi_options
+	o := cOptions(opts, &buf)
+	withThread(func() {
+		err = statusErr(C.caw_rho(h, w9(&base), w9(&target), C.uint64_t(q), o, w4(&x), &cst))
+	})
+	return x, statsFromC(&cst), err
+}
+
+func cawDlog(h wideHandle, base, target WideElem, opts *Options) (x [4]uint64, st Stats,
+	err error) {
+	var cst C.ca_stats
+	var buf C.ca_ffi_options
+	o := cOptions(opts, &buf)
+	withThread(func() {
+		err = statusErr(C.caw_dlog(h, w9(&base), w9(&target), o, w4(&x), &cst))
+	})
+	return x, statsFromC(&cst), err
+}
+
+func cawIsPrime256(n [4]uint64) (prime bool, err error) {
+	withThread(func() {
+		rc := C.caw_u256_is_prime(w4(&n))
+		if rc < 0 {
+			err = statusErr(rc)
+			return
+		}
+		prime = rc == 1
+	})
+	return
+}
+
+func cawParse256(s string) (out [4]uint64, err error) {
+	cs := C.CString(s)
+	defer C.free(unsafe.Pointer(cs))
+	withThread(func() { err = statusErr(C.caw_u256_parse(cs, w4(&out))) })
+	return
+}
+
+func cawFormat256(n [4]uint64) string {
+	var buf [80]C.char
+	C.caw_u256_format(w4(&n), &buf[0], C.size_t(len(buf)))
+	return C.GoString(&buf[0])
+}
