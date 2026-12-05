@@ -177,6 +177,16 @@ the archived public manifest:
 }
 ```
 
+A complete toy input with both the target and auxiliary curve specified as
+quadratic twists uses the same command:
+
+```json
+{
+  "public": {"p":127,"a":2,"b":76,"twist_nonresidue":126,"n":109,"P":[3,46],"Q":[6,122]},
+  "auxiliary_curve": {"a":1,"b":0,"twist_nonresidue":3,"depth":3,"kernel":[8,40],"fiber":[6,4]}
+}
+```
+
 - `--without-auxiliary` selects the direct IC control on the same roots.
   Independent arbitrary roots may also be supplied with this flag, without
   an `auxiliary` block. `roots` aliases `structured_roots`.

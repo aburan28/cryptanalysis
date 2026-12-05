@@ -1179,31 +1179,19 @@ mod tests {
             "--decompose-only",
         ])
         .args;
-        let twist = aux::Curve::<7>::new(2, 51)
-            .unwrap()
-            .quadratic_twist(126)
-            .unwrap();
-        let generator = (0..127)
-            .filter_map(|x| twist.lift_x(x).unwrap())
-            .find(|&point| twist.mul(Some(point), 7).unwrap().is_none())
-            .unwrap();
         let input: Input = serde_json::from_value(json!({
-            "public":{"p":127,"a":2,"b":51,"twist_nonresidue":126,"n":7,
-                "P":generator.coordinates(),"Q":generator.coordinates()},
+            "public":{"p":127,"a":2,"b":1,"twist_nonresidue":126,"n":7,
+                "P":[106,27],"Q":[106,27]},
         }))
         .unwrap();
         let circuit = execute::<7>(&args, &input, "fixture".into(), Instant::now()).unwrap();
         args.without_auxiliary = true;
         let direct = execute::<7>(&args, &input, "fixture".into(), Instant::now()).unwrap();
-        assert_eq!(circuit["public"]["b"], 76);
+        assert_eq!(circuit["public"]["b"], 126);
         assert_eq!(circuit["factor_base"]["encoding"]["kind"], "torus-subgroup");
         assert_eq!(circuit["factor_base"]["raw_roots"], 65);
-        assert!(
-            circuit["factor_base"]["columns_outside_target_torsion"]
-                .as_u64()
-                .unwrap()
-                > 0
-        );
+        assert_eq!(circuit["factor_base"]["columns_outside_target_torsion"], 33);
+        assert_eq!(circuit["factor_base"]["folded_columns"], 2);
         assert_eq!(
             circuit["factor_base"]["columns_blake3"],
             direct["factor_base"]["columns_blake3"]
