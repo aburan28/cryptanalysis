@@ -177,6 +177,10 @@ the archived public manifest:
 }
 ```
 
+For scripting, read the JSON `status`. The existing `ca-ic` exit-code
+policy returns 1 for auxiliary producer outcomes such as `solved` and
+`relation_found`.
+
 A complete toy input with both the target and auxiliary curve specified as
 quadratic twists uses the same command:
 
