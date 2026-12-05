@@ -73,7 +73,12 @@ order. No speed claim. [pcc:unverified]
    add the PR run report, mark #2307 and #419 ready, tick the ACTIVE lines.
 
 ## Runs in flight
-none (order phase to be launched next; this section is updated when it starts).
+Order phase, started 2026-12-05T22:16:33Z on the session VM (4 cores): four `highgenus_order collect`
+processes (pids 4960..4963, seeds 1..4), each `--target 170 --max-seconds 6600 --chunk 1`, files
+`/home/user/g47/o{1..4}.jsonl` under `/home/user/g47/order/` with `.stats` lines, logs `w{1..4}.stderr`.
+Check: `wc -l /home/user/g47/order/o*.jsonl` (relation lines + 1 header each); done when each file has
+171 lines or the process has exited. If the VM was restarted the processes are gone: rerun the step-1
+command, it resumes from the files. Collect: step 2 `merge-order`.
 
 ## Stop and success conditions
 Budget: about 3 h wall per phase on 4 cores. Stop a phase when the target is met; stop and report
