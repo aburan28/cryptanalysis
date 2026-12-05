@@ -31,7 +31,7 @@ typedef struct ca_ctx ca_ctx;
 CA_API ca_ctx *ca_ctx_new_zp(uint64_t p, uint64_t order);
 CA_API ca_ctx *ca_ctx_new_ec(uint64_t p, uint64_t a, uint64_t b, uint64_t order);
 CA_API void ca_ctx_free(ca_ctx *ctx);
-CA_API int ca_ctx_kind(const ca_ctx *ctx);          /* 1 = Z_p^*, 2 = EC */
+CA_API int ca_ctx_kind(const ca_ctx *ctx); /* 1 = Z_p^*, 2 = EC */
 CA_API uint64_t ca_ctx_p(const ca_ctx *ctx);
 CA_API uint64_t ca_ctx_order(const ca_ctx *ctx);
 CA_API uint64_t ca_ctx_cofactor(const ca_ctx *ctx);
@@ -40,7 +40,7 @@ CA_API uint64_t ca_ctx_curve_a(const ca_ctx *ctx);
 CA_API uint64_t ca_ctx_curve_b(const ca_ctx *ctx);
 
 /* ---- elements ----------------------------------------------------------- */
-CA_API int ca_ctx_validate(const ca_ctx *ctx, const uint64_t w[4]);   /* 1 if a valid element */
+CA_API int ca_ctx_validate(const ca_ctx *ctx, const uint64_t w[4]); /* 1 if a valid element */
 CA_API int ca_ctx_identity(const ca_ctx *ctx, uint64_t out[4]);
 CA_API int ca_ctx_is_identity(const ca_ctx *ctx, const uint64_t w[4]);
 CA_API int ca_ctx_op(const ca_ctx *ctx, uint64_t out[4], const uint64_t a[4], const uint64_t b[4]);
@@ -50,36 +50,36 @@ CA_API int ca_ctx_equal(const ca_ctx *ctx, const uint64_t a[4], const uint64_t b
 CA_API int ca_ctx_elem_order(const ca_ctx *ctx, const uint64_t a[4], uint64_t *order);
 CA_API int ca_ctx_find_generator(const ca_ctx *ctx, uint64_t out[4], uint64_t seed);
 CA_API int ca_ctx_random_element(const ca_ctx *ctx, uint64_t out[4], uint64_t seed);
-CA_API int ca_ctx_lift_x(const ca_ctx *ctx, uint64_t out[4], uint64_t x);  /* EC only */
+CA_API int ca_ctx_lift_x(const ca_ctx *ctx, uint64_t out[4], uint64_t x);    /* EC only */
 CA_API int ca_ec_order(uint64_t p, uint64_t a, uint64_t b, uint64_t *order); /* point counting */
 
 /* ---- solver options ----------------------------------------------------- */
 typedef struct ca_ffi_options {
-    uint32_t threads;            /* rho: worker threads (0 => 1) */
+    uint32_t threads; /* rho: worker threads (0 => 1) */
     uint32_t reserved0;
-    uint64_t seed;               /* 0 => random */
-    uint64_t max_ops;            /* 0 => no limit; rho and kangaroo keep their
-                                    runaway guards (ca_rho.h, ca_kangaroo.h) */
+    uint64_t seed;    /* 0 => random */
+    uint64_t max_ops; /* 0 => no limit; rho and kangaroo keep their
+                         runaway guards (ca_rho.h, ca_kangaroo.h) */
     /* bsgs */
-    uint64_t bsgs_table_size;    /* 0 => sqrt(width) */
+    uint64_t bsgs_table_size; /* 0 => sqrt(width) */
     /* rho */
-    uint32_t rho_r;              /* 0 => auto */
-    int32_t  rho_dp_bits;        /* -1 => auto */
+    uint32_t rho_r;      /* 0 => auto */
+    int32_t rho_dp_bits; /* -1 => auto */
     uint32_t rho_walks_per_thread;
-    int32_t  rho_negation_map;   /* 1 => use when available */
+    int32_t rho_negation_map; /* 1 => use when available */
     uint64_t rho_max_table_entries;
     /* kangaroo */
     uint32_t kangaroo_herd_size; /* 0 => auto */
-    int32_t  kangaroo_dp_bits;   /* -1 => auto */
+    int32_t kangaroo_dp_bits;    /* -1 => auto */
     uint32_t kangaroo_jumps;     /* 0 => auto */
     uint32_t reserved1;
     /* grumpy giants */
-    uint64_t grumpy_m;           /* 0 => alpha*sqrt(width) */
-    double   grumpy_alpha;       /* 0 => 0.7 */
+    uint64_t grumpy_m;   /* 0 => alpha*sqrt(width) */
+    double grumpy_alpha; /* 0 => 0.7 */
     /* dlog driver */
-    int32_t  solver;             /* ca_solver: 0 auto, 1 bsgs, 2 rho, 3 kangaroo, 4 grumpy, 5 brute */
-    int32_t  reserved2;
-    uint64_t bsgs_max_prime;     /* auto: BSGS for prime factors <= this (0 => 2^36) */
+    int32_t solver; /* ca_solver: 0 auto, 1 bsgs, 2 rho, 3 kangaroo, 4 grumpy, 5 brute */
+    int32_t reserved2;
+    uint64_t bsgs_max_prime; /* auto: BSGS for prime factors <= this (0 => 2^36) */
 } ca_ffi_options;
 
 CA_API void ca_ffi_options_default(ca_ffi_options *o);
@@ -91,11 +91,14 @@ CA_API size_t ca_ic_stats_size(void);
 /* ---- discrete logarithm solvers ---------------------------------------- */
 /* Interval solvers: x in [lo, hi]; lo == hi == 0 means the whole group. */
 CA_API int ca_ffi_bsgs(const ca_ctx *ctx, const uint64_t base[4], const uint64_t target[4],
-                       uint64_t lo, uint64_t hi, const ca_ffi_options *o, uint64_t *x, ca_stats *st);
+                       uint64_t lo, uint64_t hi, const ca_ffi_options *o, uint64_t *x,
+                       ca_stats *st);
 CA_API int ca_ffi_kangaroo(const ca_ctx *ctx, const uint64_t base[4], const uint64_t target[4],
-                           uint64_t lo, uint64_t hi, const ca_ffi_options *o, uint64_t *x, ca_stats *st);
+                           uint64_t lo, uint64_t hi, const ca_ffi_options *o, uint64_t *x,
+                           ca_stats *st);
 CA_API int ca_ffi_grumpy(const ca_ctx *ctx, const uint64_t base[4], const uint64_t target[4],
-                         uint64_t lo, uint64_t hi, const ca_ffi_options *o, uint64_t *x, ca_stats *st);
+                         uint64_t lo, uint64_t hi, const ca_ffi_options *o, uint64_t *x,
+                         ca_stats *st);
 /* Whole-group solvers (need ctx order). */
 CA_API int ca_ffi_rho(const ca_ctx *ctx, const uint64_t base[4], const uint64_t target[4],
                       const ca_ffi_options *o, uint64_t *x, ca_stats *st);
@@ -135,8 +138,8 @@ CA_API int ca_ffi_curve_solve(const ca_ctx *ctx, const uint64_t base[4], const u
 
 /* ---- Cheon ---------------------------------------------------------------- */
 CA_API int ca_ffi_cheon(const ca_ctx *ctx, const uint64_t gen[4], const uint64_t g_alpha[4],
-                        const uint64_t g_alpha_d[4], uint64_t d, uint64_t max_exps,
-                        uint64_t *alpha, ca_stats *st);
+                        const uint64_t g_alpha_d[4], uint64_t d, uint64_t max_exps, uint64_t *alpha,
+                        ca_stats *st);
 CA_API int ca_ffi_cheon_instance(const ca_ctx *ctx, const uint64_t gen[4], uint64_t alpha,
                                  uint64_t d, uint64_t g_alpha[4], uint64_t g_alpha_d[4]);
 CA_API uint64_t ca_ffi_cheon_best_divisor(uint64_t p, double *cost_exps);
@@ -178,6 +181,65 @@ CA_API uint64_t ca_ffi_powmod(uint64_t b, uint64_t e, uint64_t m);
 CA_API uint64_t ca_ffi_invmod(uint64_t a, uint64_t m);
 /* Factor n into up to cap (prime, exponent) pairs; returns the count. */
 CA_API unsigned ca_ffi_factorize(uint64_t n, uint64_t *primes, unsigned *exps, unsigned cap);
+
+/* ---- wide layer: groups and logs up to 2^256 (ca_wide.h) ---------------- *
+ *
+ * The flat ABI for the multi-precision layer.  Every 256-bit integer is four
+ * little-endian uint64_t limbs (value = w[0] + w[1] 2^64 + w[2] 2^128 +
+ * w[3] 2^192).  A group element is nine words: x[0..3], y[4..7], and w[8] = 1
+ * for the EC point at infinity (y is unused for Z_p^*).  Contexts are opaque.
+ * The searched quantity (interval width, prime subgroup order) is a uint64_t
+ * and must stay below 2^64; the field, order, offset and answer may be 256
+ * bits.  Solvers reuse ca_ffi_options (seed, max_ops, bsgs_table_size, the
+ * rho_* / kangaroo_* knobs and bsgs_max_prime). */
+
+typedef struct caw_ctx caw_ctx;
+
+/* order NULL or zero => p - 1 (Z_p^*) or unknown (EC). */
+CA_API caw_ctx *caw_new_zp(const uint64_t p[4], const uint64_t order[4]);
+CA_API caw_ctx *caw_new_ec(const uint64_t p[4], const uint64_t a[4], const uint64_t b[4],
+                           const uint64_t order[4]);
+CA_API void caw_free(caw_ctx *ctx);
+CA_API int caw_kind(const caw_ctx *ctx); /* 1 = Z_p^*, 2 = EC */
+CA_API void caw_p(const caw_ctx *ctx, uint64_t out[4]);
+CA_API void caw_order(const caw_ctx *ctx, uint64_t out[4]);
+CA_API void caw_cofactor(const caw_ctx *ctx, uint64_t out[4]);
+CA_API void caw_curve_a(const caw_ctx *ctx, uint64_t out[4]);
+CA_API void caw_curve_b(const caw_ctx *ctx, uint64_t out[4]);
+CA_API void caw_set_order(caw_ctx *ctx, const uint64_t order[4], const uint64_t cofactor[4]);
+
+/* elements (nine words) */
+CA_API int caw_validate(const caw_ctx *ctx, const uint64_t a[9]);
+CA_API int caw_identity(const caw_ctx *ctx, uint64_t out[9]);
+CA_API int caw_is_identity(const caw_ctx *ctx, const uint64_t a[9]);
+CA_API int caw_op(const caw_ctx *ctx, uint64_t out[9], const uint64_t a[9], const uint64_t b[9]);
+CA_API int caw_inv(const caw_ctx *ctx, uint64_t out[9], const uint64_t a[9]);
+CA_API int caw_mul(const caw_ctx *ctx, uint64_t out[9], const uint64_t a[9], const uint64_t k[4]);
+CA_API int caw_equal(const caw_ctx *ctx, const uint64_t a[9], const uint64_t b[9]);
+CA_API int caw_find_generator(const caw_ctx *ctx, uint64_t out[9], uint64_t seed);
+CA_API int caw_random_element(const caw_ctx *ctx, uint64_t out[9], uint64_t seed);
+CA_API int caw_lift_x(const caw_ctx *ctx, uint64_t out[9], const uint64_t x[4]); /* EC only */
+
+/* solvers: x returned as four limbs.  bsgs/kangaroo take [lo, lo + width]
+ * (width < 2^64); rho takes a prime subgroup order q < 2^64; dlog is
+ * Pohlig-Hellman over the context order (every prime factor < 2^64). */
+CA_API int caw_bsgs(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9],
+                    const uint64_t lo[4], uint64_t width, const ca_ffi_options *o, uint64_t x[4],
+                    ca_stats *st);
+CA_API int caw_kangaroo(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9],
+                        const uint64_t lo[4], uint64_t width, const ca_ffi_options *o,
+                        uint64_t x[4], ca_stats *st);
+CA_API int caw_rho(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9], uint64_t q,
+                   const ca_ffi_options *o, uint64_t x[4], ca_stats *st);
+CA_API int caw_dlog(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9],
+                    const ca_ffi_options *o, uint64_t x[4], ca_stats *st);
+
+/* integer helpers over the limb form (shared so bindings match C semantics) */
+CA_API int caw_u256_is_prime(const uint64_t n[4]);
+/* parse decimal or 0x-hex into limbs; CA_ERR_INVALID on a bad or >= 2^256 value */
+CA_API int caw_u256_parse(const char *s, uint64_t out[4]);
+/* decimal (base 10) string of n into buf */
+CA_API void caw_u256_format(const uint64_t n[4], char *buf, size_t len);
 
 #ifdef __cplusplus
 }
