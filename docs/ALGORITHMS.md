@@ -30,11 +30,16 @@ concrete instances:
 * a subgroup of `(Z/pZ)^*`, and
 * a subgroup of `E(F_p)` for a short Weierstrass curve `y^2 = x^3 + ax + b`.
 
-Field arithmetic is 64-bit Montgomery arithmetic (`p < 2^64`), so every
-problem the library solves lives in a group of order below `2^64`.  That is
+Field arithmetic in this core is 64-bit Montgomery arithmetic (`p < 2^64`),
+so every problem it solves lives in a group of order below `2^64`.  That is
 deliberate: the purpose is to *measure* the constants of the algorithms and
 to give language runtimes a fast native core, not to attack cryptographic
-sizes.  Every constant in this document was measured, not quoted.
+sizes.  Every constant in this document was measured, not quoted.  A
+separate four-limb Montgomery layer (`ca_wide.h`) carries `(Z/pZ)^*` and
+`E(F_p)`, Pohlig-Hellman and the BSGS/kangaroo/rho solvers to primes and
+orders up to `2^256`; it reuses the same algorithms and the same
+square-root bounds (the searched interval width or prime factor still lives
+below `2^64`), so the constants below describe it too.
 
 Group elements are 32-byte POD values.  Curve points are affine; the
 parallel walks use Montgomery's simultaneous-inversion trick
