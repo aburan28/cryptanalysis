@@ -46,10 +46,11 @@ use serde_json::{json, Value};
 use super::c34::C34Curve;
 use super::cantor::{Divisor, HyperellipticCurve};
 use super::fastwalk::{checkpoint_header, load_checkpoint, read_checkpoint_header, FastWalkParams};
-use super::fp::{is_prime_u64, is_probable_prime, Fe, Fp};
+use super::fp::{field_ops, is_prime_u64, is_probable_prime, Fe, Fp};
 use super::ic::{
-    build_factor_base, collect_relations, collect_relations_lp, largest_prime_factor, FactorBase,
-    IcParams, LargePrimes, PlaceKey, Relation, SearchStats,
+    build_factor_base, collect_relations, collect_relations_decomp, collect_relations_lp,
+    largest_prime_factor, FactorBase, IcParams, IndexCalculusCurve, LargePrimes, PlaceKey, Relation,
+    SearchStats,
 };
 use super::instances::{
     hyperelliptic_instance, superelliptic_power_instance, three_point_instance,
@@ -204,6 +205,11 @@ pub enum RelationSource {
     Auto,
     Walk,
     Lines,
+    /// True point decomposition: each relation is one reduced class
+    /// `R = a·D₁ + b·D₂` that splits over the degree-1 factor base
+    /// (`Σ Pᵢ = a·D₁ + b·D₂`); no walk accumulation, sparse rows solved
+    /// iteratively.
+    Decomposition,
 }
 
 impl RelationSource {
@@ -212,6 +218,7 @@ impl RelationSource {
             RelationSource::Auto => "auto",
             RelationSource::Walk => "walk",
             RelationSource::Lines => "lines",
+            RelationSource::Decomposition => "decomposition",
         }
     }
 
@@ -220,8 +227,9 @@ impl RelationSource {
             "auto" => Ok(RelationSource::Auto),
             "walk" => Ok(RelationSource::Walk),
             "lines" | "line" => Ok(RelationSource::Lines),
+            "decomposition" | "decomp" => Ok(RelationSource::Decomposition),
             other => Err(format!(
-                "usage: unknown relation source {other:?}; one of auto, walk, lines"
+                "usage: unknown relation source {other:?}; one of auto, walk, lines, decomposition"
             )),
         }
     }
@@ -2593,6 +2601,17 @@ pub struct RunParams {
     /// relation's row weight to about `weight_cap + genus`, shrinking the dense
     /// linear-algebra core at the cost of walk amortisation.
     pub weight_cap: usize,
+    /// Reduced-factor-base exponent α for the `decomposition` source: keep
+    /// about `q^α` of the ≈ `q` degree-1 places (`--decomp-fb-alpha`, `0` =
+    /// off, the plain arm with every degree-1 place). The GTTD double-large-
+    /// prime regime uses α = 2/3 (sweep 0.6, 0.7); combine with
+    /// `--large-primes 1|2` so a decomposition with up to that many places
+    /// outside the reduced base is still kept, through the shared large-prime
+    /// columns. Ignored for every other relation source.
+    pub decomp_fb_alpha: f64,
+    /// Absolute reduced-factor-base size for the `decomposition` source
+    /// (`--decomp-fb`, `0` = off); overrides `decomp_fb_alpha` when set.
+    pub decomp_fb: usize,
 }
 
 impl Default for RunParams {
@@ -2627,6 +2646,8 @@ impl Default for RunParams {
             ph_bsgs_bits: PH_BSGS_BITS,
             wiedemann: false,
             weight_cap: 0,
+            decomp_fb_alpha: 0.0,
+            decomp_fb: 0,
         }
     }
 }
@@ -2820,6 +2841,70 @@ fn ordered_factor_base<E: Clone>(fb: FactorBase<E>, limit: usize) -> FactorBase<
     }
 }
 
+/// Cheap calibration of the decomposition cost model: field products
+/// (`Fp::mul` and friends) per group addition (`c_J`) and per `decompose(.,1)`
+/// call (`C_dec`). Both are otherwise only estimated, and every cost
+/// prediction scales with them. Measured on the calling thread (deterministic
+/// for these single-threaded phases) and `[pcc:unverified]`.
+fn measure_decomp_constants<C: IndexCalculusCurve>(
+    curve: &C,
+    fb: &FactorBase<C::Elem>,
+    d1: &C::Elem,
+    n: &BigUint,
+    rng: &mut impl RngCore,
+) -> Value {
+    if fb.is_empty() {
+        return Value::Null;
+    }
+    // c_J: products per group addition.
+    let mut acc = fb.places[0].elem.clone();
+    let f0 = field_ops();
+    let o0 = curve.group_ops();
+    let add_samples = 128usize;
+    for i in 0..add_samples {
+        acc = curve.add(&acc, &fb.places[i % fb.len()].elem);
+    }
+    let add_ops = curve.group_ops() - o0;
+    let add_muls = field_ops().since(f0).mul;
+    let c_j = if add_ops > 0 {
+        add_muls as f64 / add_ops as f64
+    } else {
+        0.0
+    };
+    // C_dec: products per decompose(.,1) call over random classes (the mix of
+    // smooth and non-smooth a trial actually sees). The class setup is excluded
+    // from the count: only the decompose call itself is measured.
+    let g = curve.genus() as usize;
+    let mut dec_muls = 0u64;
+    let mut dec_smooth = 0usize;
+    let dec_samples = 64usize;
+    for _ in 0..dec_samples {
+        let mut x = curve.identity();
+        for _ in 0..g.max(1) {
+            let idx = (rng.next_u64() as usize) % fb.len();
+            x = curve.add(&x, &fb.places[idx].elem);
+        }
+        let a = random_below(rng, n);
+        x = curve.add(&x, &curve.scalar_mul(&a, d1));
+        let f = field_ops();
+        if curve.decompose(&x, 1, rng).is_some() {
+            dec_smooth += 1;
+        }
+        dec_muls += field_ops().since(f).mul;
+    }
+    let c_dec = dec_muls as f64 / dec_samples as f64;
+    json!({
+        "c_J_field_muls_per_jac_add": c_j,
+        "c_J_add_samples": add_ops,
+        "C_dec_field_muls_per_decompose": c_dec,
+        "C_dec_samples": dec_samples,
+        "C_dec_sampled_smooth_rate": dec_smooth as f64 / dec_samples as f64,
+        "note": "measured field products per group add (c_J) and per decompose(.,1) trial \
+                 (C_dec); the c_J*group_ops and C_dec*trials products estimate collection \
+                 mulmods to pair with linear_algebra.stats.mulmods; [pcc:unverified]",
+    })
+}
+
 /// Run index calculus (and optionally rho) on a prepared curve.
 pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     mut prep: Prepared<C>,
@@ -2873,24 +2958,32 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         cap,
         g.max(2) + 2,
     );
-    let mut bound = match params.bound {
-        Some(b) => {
-            let enumeration: f64 = (1..=b as i32).map(|d| p.powi(d)).sum();
-            if enumeration > ENUMERATION_CAP && !params.force {
-                return Err(format!(
-                    "refused: --bound {b} over {} (q of {} bits) enumerates about 2^{:.1} \
-                     monic polynomials for the factor base (about 2^{:.1} places; the limit \
-                     is 2^{:.1}); pass --force to run anyway",
-                    prep.curve.field().name(),
-                    prep.curve.field().bits(),
-                    enumeration.log2(),
-                    places_estimate(p, b).log2(),
-                    ENUMERATION_CAP.log2()
-                ));
+    // True point decomposition forces the factor base to the degree-1 places
+    // (B = 1): a relation is one reduced class that splits over them, so a
+    // larger base would only make smoothness rarer.
+    let is_decomp = params.relations == RelationSource::Decomposition;
+    let mut bound = if is_decomp {
+        1
+    } else {
+        match params.bound {
+            Some(b) => {
+                let enumeration: f64 = (1..=b as i32).map(|d| p.powi(d)).sum();
+                if enumeration > ENUMERATION_CAP && !params.force {
+                    return Err(format!(
+                        "refused: --bound {b} over {} (q of {} bits) enumerates about 2^{:.1} \
+                         monic polynomials for the factor base (about 2^{:.1} places; the limit \
+                         is 2^{:.1}); pass --force to run anyway",
+                        prep.curve.field().name(),
+                        prep.curve.field().bits(),
+                        enumeration.log2(),
+                        places_estimate(p, b).log2(),
+                        ENUMERATION_CAP.log2()
+                    ));
+                }
+                b
             }
-            b
+            None => chosen_bound(&plan).ok_or_else(|| ic_refusal(&plan, &prep, cap))?,
         }
-        None => chosen_bound(&plan).ok_or_else(|| ic_refusal(&plan, &prep, cap))?,
     };
     // Auto: lines where the plan finds their family large enough and their
     // trials fewer than the walk's at this bound.
@@ -2903,7 +2996,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     };
     let mut notes: Vec<String> = Vec::new();
     let mut fb = build_factor_base(&prep.curve, bound, &mut rng).map_err(err)?;
-    if params.bound.is_none() {
+    if params.bound.is_none() && !is_decomp {
         // The plan assumes about one place per monic irreducible; a special
         // curve (y^2 = x^(2g+1) + a over a small p, say) can have far fewer.
         for _ in 0..3 {
@@ -2935,7 +3028,27 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     let t = Instant::now();
     let ops0 = prep.curve.group_ops();
     let fb_full = fb.len();
-    let fb = ordered_factor_base(fb, params.fb_limit);
+    // The decomposition source may use the GTTD reduced base: keep about
+    // `q^α` (or an absolute `--decomp-fb`) of the degree-1 places (degree-first,
+    // so deterministic) and let the shared large-prime columns admit the rest.
+    // The plain arm (α = 0, decomp_fb = 0) keeps every place.
+    let decomp_fb_target = if is_decomp {
+        if params.decomp_fb > 0 {
+            Some(params.decomp_fb)
+        } else if params.decomp_fb_alpha > 0.0 {
+            let q = prep.curve.field().q_f64();
+            Some((q.powf(params.decomp_fb_alpha).ceil() as usize).max(g + 2))
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+    let fb_limit_eff = match decomp_fb_target {
+        Some(t) if t < fb_full => t,
+        _ => params.fb_limit,
+    };
+    let fb = ordered_factor_base(fb, fb_limit_eff);
     let mut by_degree = vec![0usize; bound + 1];
     for place in &fb.places {
         by_degree[place.degree] += 1;
@@ -2952,7 +3065,14 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     // Homogeneous relations: vertical, then lines (or the order-mode walk).
     let t_rel = Instant::now();
     let ops_rel0 = prep.curve.group_ops();
-    let mut homogeneous = vertical_relations(&prep.curve, &fb);
+    // Decomposition relations each tie D₁/D₂ (they carry α, β), so they are
+    // all "anchored"; the homogeneous vertical relations are not used, keeping
+    // the instrument exactly one sparse row per successful decomposition.
+    let mut homogeneous = if is_decomp {
+        Vec::new()
+    } else {
+        vertical_relations(&prep.curve, &fb)
+    };
     let vertical = homogeneous.len();
     let mut line_totals = LineStats::default();
     let mut walk_totals = WalkTotals::default();
@@ -3237,6 +3357,33 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         }
         while rounds < max_rounds {
             rounds += 1;
+            if is_decomp {
+                // True point decomposition: one sparse relation per successful
+                // 1-smooth class R = a·D₁ + b·D₂, collected up to the slack
+                // target. With the reduced-base arm on (--decomp-fb-alpha and
+                // --large-primes) the off-base degree-1 places become shared
+                // large-prime columns (GTTD), recombined by the structured
+                // solver's singleton elimination, not Wiedemann.
+                let have = anchor_rows.len();
+                if have < target_now {
+                    let mut round_ic = ic_params.clone();
+                    round_ic.seed = walk_stream_seed(params.seed, rounds, 0);
+                    let (rels, stats) = collect_relations_decomp(
+                        &prep.curve,
+                        &fb,
+                        &planted.d1,
+                        &planted.d2,
+                        &planted.n,
+                        target_now - have,
+                        &round_ic,
+                        lp_on.then_some(&mut lp_reg),
+                        &mut rng,
+                    )
+                    .map_err(err)?;
+                    walk_totals.add(&stats);
+                    anchor_rows.extend(rels);
+                }
+            } else {
             if source == RelationSource::Lines && !line_totals.stalled {
                 {
                     let want = target_now.saturating_sub(anchors_wanted);
@@ -3313,10 +3460,15 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                 walk_totals.add(&stats);
                 anchor_rows.extend(rels);
             }
+            }
             let mut all = homogeneous.clone();
             all.extend(anchor_rows.iter().cloned());
             let t_la = Instant::now();
-            let solved = if params.wiedemann && fold_plan.is_none() && !lp_on {
+            // Decomposition rows are sparse by construction, so the plain arm
+            // (no large primes) uses the iterative Wiedemann solver with no
+            // dense core; the large-prime arm keeps structured elimination,
+            // whose singleton filtering recombines the large-prime columns.
+            let solved = if (params.wiedemann || is_decomp) && fold_plan.is_none() && !lp_on {
                 solve_log_wiedemann(&all, lp_reg.columns(), &planted.n)
             } else {
                 match &fold_plan {
@@ -3392,6 +3544,21 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         }
         let replay_ops = prep.curve.group_ops() - ops_replay0;
         let verified = x.is_some() && replay_failures == 0;
+        // Mean row weight over every relation that entered the solve (factor-base
+        // nonzeros per row; the D₁/D₂ targets live in α, β, i.e. one further
+        // solver column for an anchored row). For decomposition this is the
+        // ≈ g + (large primes) figure the plan predicts.
+        let total_rows = homogeneous.len() + anchor_rows.len();
+        let row_weight_sum: usize = homogeneous
+            .iter()
+            .chain(anchor_rows.iter())
+            .map(|r| r.coeffs.len())
+            .sum();
+        let mean_row_weight = if total_rows > 0 {
+            row_weight_sum as f64 / total_rows as f64
+        } else {
+            0.0
+        };
         let measured_line_rate = line_totals.smooth_rate();
         let predicted = plan.iter().find(|c| c.bound == bound);
         let from_places_walk =
@@ -3418,6 +3585,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             "line_smooth_rate_predicted": predicted.and_then(|c| c.line_smooth_probability),
             "line_smooth_rate_predicted_from_places": from_places_line,
             "walk": walk_totals.json(),
+            "mean_row_weight": mean_row_weight,
             "walk_engine": fast_engine.clone().unwrap_or_else(|| "generic (single thread)".into()),
             "walk_threads": if use_fast { fast_params.worker_count() } else { 1 },
             "resumed_from_file": resumed,
@@ -3427,6 +3595,35 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             "replayed_in_group": replayed, "replay_failures": replay_failures,
             "seconds": rel_seconds, "group_ops": rel_ops, "replay_group_ops": replay_ops,
         });
+        report["decomposition"] = if is_decomp {
+            let mut crng = StdRng::seed_from_u64(params.seed ^ 0xdec0_0de0);
+            let constants =
+                measure_decomp_constants(&prep.curve, &fb, &planted.d1, &planted.n, &mut crng);
+            let trials = walk_totals.trials;
+            let successes = walk_totals.smooth;
+            json!({
+                "note": "true point decomposition: each relation is one reduced class \
+                         R = a*D1 + b*D2 that splits over the degree-1 factor base \
+                         (Sum P_i = a*D1 + b*D2); no walk accumulation",
+                "factor_base_full": fb_full,
+                "factor_base_reduced": fb.len(),
+                "fb_alpha": params.decomp_fb_alpha,
+                "fb_absolute": params.decomp_fb,
+                "reduced_base": fb.len() < fb_full,
+                "large_primes_per_relation": params.large_primes,
+                "trials": trials,
+                "successes": successes,
+                "success_rate": if trials > 0 { successes as f64 / trials as f64 } else { 0.0 },
+                "duplicates": walk_totals.duplicates,
+                "mean_row_weight": mean_row_weight,
+                "collection_group_ops": rel_ops,
+                "setup_group_ops": walk_totals.setup_ops,
+                "linear_algebra_mulmods": solve_stats.as_ref().map(|s| s.mulmods),
+                "constants": constants,
+            })
+        } else {
+            Value::Null
+        };
         report["large_primes"] = if lp_on {
             json!({
                 "max_per_relation": params.large_primes,
@@ -3452,7 +3649,7 @@ pub fn run<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             }),
             None => json!({"applied": false}),
         };
-        let solver_name = if params.wiedemann && fold_plan.is_none() && !lp_on {
+        let solver_name = if (params.wiedemann || is_decomp) && fold_plan.is_none() && !lp_on {
             "iterative Wiedemann mod N (no fill, matrix-vector products)"
         } else if solve_stats.as_ref().is_some_and(|s| s.wiedemann_dim > 0) {
             "structured Gaussian elimination mod N, Wiedemann finish"

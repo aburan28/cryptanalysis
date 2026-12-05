@@ -104,7 +104,7 @@ struct IcArgs {
     /// Factor-base bound B (places of degree <= B); default: chosen from exact smoothness counts.
     #[arg(long)]
     bound: Option<usize>,
-    /// auto (lines when they leave fewer points than a reduced divisor, else walk) | walk | lines.
+    /// auto (lines when they leave fewer points than a reduced divisor, else walk) | walk | lines | decomposition.
     #[arg(long, default_value = "auto")]
     relations: String,
     /// Interpolation degree l of y - L(x) (default: the one with the smallest residual).
@@ -188,6 +188,16 @@ struct IcArgs {
     /// linear-algebra core at the cost of walk amortisation.
     #[arg(long, default_value_t = 0)]
     weight_cap: usize,
+    /// Reduced-factor-base exponent alpha for --relations decomposition: keep
+    /// about q^alpha of the ~q degree-1 places (0 = off, every degree-1 place).
+    /// The GTTD double-large-prime regime uses alpha = 2/3 (also try 0.6, 0.7);
+    /// combine with --large-primes 1|2 to admit off-base places as large primes.
+    #[arg(long, default_value_t = 0.0)]
+    decomp_fb_alpha: f64,
+    /// Absolute reduced-factor-base size for --relations decomposition (0 = off);
+    /// overrides --decomp-fb-alpha when set.
+    #[arg(long, default_value_t = 0)]
+    decomp_fb: usize,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -407,6 +417,8 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         ph_bsgs_bits: ic.bsgs_below_bits,
         wiedemann: ic.wiedemann,
         weight_cap: ic.weight_cap,
+        decomp_fb_alpha: ic.decomp_fb_alpha,
+        decomp_fb: ic.decomp_fb,
     })
 }
 
