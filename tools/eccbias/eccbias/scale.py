@@ -44,6 +44,9 @@ def _git_commit():
         return None
 
 
+# generators that draw from a seeded PRNG and get a distinct seed per shard (recorded in provenance)
+SEEDED_GENERATORS = ('synthetic', 'putty')
+
 def run_shard(spec):
     """Worker: generate one shard and write shards/<index>.json. Returns the shard summary."""
     from eccbias import harness
@@ -53,7 +56,7 @@ def run_shard(spec):
         with open(out_path) as f:
             return json.load(f)
     options = dict(spec['options'])
-    if spec['generator'] == 'synthetic':
+    if spec['generator'] in SEEDED_GENERATORS:
         base = int(options.get('seed', 1))
         options['seed'] = base * 100000 + index
     gen = harness.get_generator(spec['generator'], **options)
