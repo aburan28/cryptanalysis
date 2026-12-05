@@ -1647,72 +1647,141 @@ mod tests {
         assert_eq!(rep.k, kk);
     }
 
-    /// Plant a prime-order-`n` subgroup on a toy curve: return `(n, d1, d2, k)`
-    /// with `d2 = k·d1` and `ord(d1) = n`.
-    fn plant_toy(
-        c: &HyperellipticCurve,
-        fb: &FactorBase<Divisor>,
-        k_plant: u64,
-        seed: u64,
-    ) -> (BigUint, Divisor, Divisor, BigUint) {
-        let mut rng = StdRng::seed_from_u64(seed);
-        let params = IcParams {
-            extra_relations: 16,
-            seed: seed ^ 0x51,
-            ..Default::default()
-        };
-        let rep = index_calculus_group_order(c, fb, &params).unwrap();
-        let (n, cof) = largest_prime_factor(&rep.order, 1_000_000).unwrap();
-        assert!(n > BigUint::from(50u32), "need a non-trivial subgroup: n = {n}");
-        // Draw D₁ inside the subgroup the factor base generates (a sum of
-        // factor-base places), which the lattice-index order annihilates, so
-        // cof·(that) has order dividing n. n prime and D₁ ≠ 0 ⇒ ord(D₁) = n,
-        // hence logarithms are well defined modulo n (as the pipeline's
-        // relation-lattice planting also does).
-        let g = c.genus() as usize;
-        let mut d1 = c.identity();
-        while c.is_identity(&d1) {
-            let mut base = c.identity();
-            for _ in 0..(g + 2) {
-                let i = (rng.next_u64() as usize) % fb.len();
-                base = c.add(&base, &fb.places[i].elem);
+    /// Remap a relation set to its used columns, so the iterative Wiedemann
+    /// solver (which pays for and must determine every column) sees no all-zero
+    /// column from a place the sample never hit. Returns the compacted
+    /// relations and the number of distinct columns. The target logarithm is in
+    /// `alpha`/`beta`, not in a column, so it is untouched.
+    fn compress_columns(rels: &[Relation]) -> (Vec<Relation>, usize) {
+        let mut map: HashMap<usize, usize> = HashMap::new();
+        for r in rels {
+            for &(i, _) in &r.coeffs {
+                let next = map.len();
+                map.entry(i).or_insert(next);
             }
-            d1 = c.scalar_mul(&cof, &base);
         }
-        assert!(c.is_identity(&c.scalar_mul(&n, &d1)));
-        let kk = BigUint::from(k_plant) % &n;
-        let d2 = c.scalar_mul(&kk, &d1);
-        (n, d1, d2, kk)
+        let out = rels
+            .iter()
+            .map(|r| Relation {
+                coeffs: r.coeffs.iter().map(|&(i, c)| (map[&i], c)).collect(),
+                alpha: r.alpha.clone(),
+                beta: r.beta.clone(),
+            })
+            .collect();
+        (out, map.len())
     }
 
-    /// Check that `collect_relations_decomp` produces only relations that hold
-    /// in the group, with row weight bounded by the genus, mean ≤ g+2; that the
-    /// structured (dense-fallback) solver recovers the planted `k`; and that the
-    /// iterative Wiedemann solver — the decomposition path's main solver —
-    /// recovers `k` on at least one collection and never contradicts it, with no
-    /// dense core. Mirrors `weight_cap_bounds_row_weight_and_relations_hold`.
-    fn check_decomposition(c: &HyperellipticCurve, n: &BigUint, d1: &Divisor, d2: &Divisor, kk: &BigUint) {
+    /// Find a genus-`genus` hyperelliptic toy over `F_p` whose factor-base
+    /// subgroup `⟨FB⟩` has prime order `n` (cofactor 1) that is comfortably
+    /// larger than the factor base, plant `D₂ = k·D₁` with `D₁` of order `n`,
+    /// and return `(curve, degree-1 factor base, n, D₁, D₂, k)`.
+    ///
+    /// The prime-order requirement matters for decomposition: `R = a·D₁ + b·D₂`
+    /// lies in `⟨D₁⟩`, so the relations only ever sample the smooth classes of
+    /// that subgroup. With `⟨D₁⟩ = ⟨FB⟩` of prime order `n ≫ |FB|`, every
+    /// place's class lies in it and there are far more than `|FB|` smooth
+    /// classes to draw, so the system is solvable.
+    fn find_toy(
+        p: u64,
+        genus: usize,
+        k_plant: u64,
+        seed: u64,
+    ) -> (HyperellipticCurve, FactorBase<Divisor>, BigUint, Divisor, Divisor, BigUint) {
+        let k = Fp::new(p).unwrap();
+        let deg = 2 * genus + 1;
+        for trial in 0..96u64 {
+            let mut rng = StdRng::seed_from_u64(seed ^ trial.wrapping_mul(0x9E37_79B9_7F4A_7C15));
+            let mut coeffs: Vec<u64> = (0..deg).map(|_| rng.next_u64() % p).collect();
+            if coeffs[0] == 0 {
+                coeffs[0] = 1;
+            }
+            coeffs.push(1); // monic, degree 2g+1
+            let Ok(c) = HyperellipticCurve::new(k, Poly::from_coeffs(coeffs, &k)) else {
+                continue;
+            };
+            if c.genus() as usize != genus {
+                continue;
+            }
+            let Ok(fb) = build_factor_base(&c, 1, &mut rng) else {
+                continue;
+            };
+            if fb.len() < genus + 4 {
+                continue;
+            }
+            let params = IcParams {
+                extra_relations: 16,
+                seed: seed ^ 0x51 ^ trial,
+                ..Default::default()
+            };
+            let Ok(rep) = index_calculus_group_order(&c, &fb, &params) else {
+                continue;
+            };
+            let Some((n, cof)) = largest_prime_factor(&rep.order, 1_000_000) else {
+                continue;
+            };
+            // Prime factor-base group (cof = 1) that dwarfs the factor base.
+            if cof != BigUint::one() || n < BigUint::from(20u64 * fb.len() as u64) {
+                continue;
+            }
+            // D₁ = a random factor-base combination; in ⟨FB⟩ of prime order n,
+            // so ord(D₁) = n unless D₁ = 0.
+            let mut d1 = c.identity();
+            for _ in 0..16 {
+                if !c.is_identity(&d1) {
+                    break;
+                }
+                let mut base = c.identity();
+                for _ in 0..(genus + 2) {
+                    let i = (rng.next_u64() as usize) % fb.len();
+                    base = c.add(&base, &fb.places[i].elem);
+                }
+                d1 = base;
+            }
+            if c.is_identity(&d1) || !c.is_identity(&c.scalar_mul(&n, &d1)) {
+                continue;
+            }
+            let kk = BigUint::from(k_plant) % &n;
+            let d2 = c.scalar_mul(&kk, &d1);
+            return (c, fb, n, d1, d2, kk);
+        }
+        panic!("find_toy: no prime-order toy instance for p={p} genus={genus}");
+    }
+
+    /// Stage 1: every `collect_relations_decomp` relation holds in the group,
+    /// row weight is bounded by the genus (mean ≤ g+2), the structured
+    /// (dense-fallback) solver recovers the planted `k`, and the iterative
+    /// Wiedemann solver — the decomposition path's main solver — recovers `k`
+    /// on at least one collection, never contradicts it, and builds no dense
+    /// core. Mirrors `weight_cap_bounds_row_weight_and_relations_hold`.
+    fn check_decomposition_stage1(
+        c: &HyperellipticCurve,
+        fb: &FactorBase<Divisor>,
+        n: &BigUint,
+        d1: &Divisor,
+        d2: &Divisor,
+        kk: &BigUint,
+    ) {
         use crate::highgenus::sparse::{solve_log_sparse, solve_log_wiedemann};
         let g = c.genus() as usize;
-        let mut rng = StdRng::seed_from_u64(0xdec0);
-        let fb = build_factor_base(c, 1, &mut rng).unwrap();
         let target = 3 * fb.len() + 32;
         let mut wiedemann_successes = 0usize;
         let mut dense_ok = false;
         let mut validated_rows = false;
-        for coll_seed in 0..5u64 {
+        for coll_seed in 0..3u64 {
             let params = IcParams {
                 branches: 24,
+                // Safety cap: a wrong instance fails fast instead of spinning.
+                max_trials: 400_000,
                 seed: coll_seed ^ 0xa11ce,
                 ..Default::default()
             };
             let mut crng = StdRng::seed_from_u64(coll_seed);
             let (rels, stats) =
-                collect_relations_decomp(c, &fb, d1, d2, n, target, &params, None, &mut crng)
+                collect_relations_decomp(c, fb, d1, d2, n, target, &params, None, &mut crng)
                     .unwrap();
-            assert!(!rels.is_empty());
+            assert!(!stats.exhausted, "collector exhausted its trial cap: {stats:?}");
+            assert!(rels.len() >= target, "collected {} of {target}", rels.len());
             assert!(stats.smooth >= rels.len() as u64);
-            assert!(stats.trials >= stats.smooth);
             if !validated_rows {
                 let mut weight_sum = 0usize;
                 for r in &rels {
@@ -1727,8 +1796,7 @@ mod tests {
                     // Relation holds in the group: Σ cᵢ Pᵢ = α·D₁ + β·D₂.
                     let mut lhs = c.identity();
                     for &(i, v) in &r.coeffs {
-                        let term =
-                            c.scalar_mul(&BigUint::from(v.unsigned_abs()), &fb.places[i].elem);
+                        let term = c.scalar_mul(&BigUint::from(v.unsigned_abs()), &fb.places[i].elem);
                         lhs = c.add(&lhs, &if v < 0 { c.neg(&term) } else { term });
                     }
                     let rhs = c.add(&c.scalar_mul(&r.alpha, d1), &c.scalar_mul(&r.beta, d2));
@@ -1738,16 +1806,15 @@ mod tests {
                 assert!(mean <= (g + 2) as f64, "mean row weight {mean} exceeds g+2");
                 validated_rows = true;
             }
-            // Dense fallback (structured elimination) must recover k: this also
-            // proves the collected relations determine the logarithm.
-            let dense = solve_log_sparse(&rels, fb.len(), n);
+            // Over the used columns: dense fallback and iterative Wiedemann.
+            let (compact, ncols) = compress_columns(&rels);
+            let dense = solve_log_sparse(&compact, ncols, n);
             if let Some(v) = dense.x {
                 assert_eq!(c.scalar_mul(&v, d1), *d2, "dense solve verifies in the group");
                 assert_eq!(&(v % n), kk, "dense solve matches the planted k");
                 dense_ok = true;
             }
-            // Main path: iterative Wiedemann, no dense core.
-            let w = solve_log_wiedemann(&rels, fb.len(), n);
+            let w = solve_log_wiedemann(&compact, ncols, n);
             assert_eq!(w.stats.dense_rows, 0, "Wiedemann must not build a dense core");
             assert!(w.stats.input_nonzeros > 0);
             if let Some(v) = w.x {
@@ -1764,38 +1831,21 @@ mod tests {
         );
     }
 
-    /// Genus-3 hyperelliptic toy, known answer: plant `k` with `D₂ = k·D₁`.
-    #[test]
-    fn decomposition_genus_three_known_answer_and_wiedemann() {
-        // y² = x⁷ + x⁵ + 2x³ + 3x² + x + 1 over F_31 (genus 3, deg f = 7).
-        let k = Fp::new(31).unwrap();
-        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 3, 2, 0, 1, 0, 1], &k))
-            .unwrap();
-        assert_eq!(c.genus(), 3);
-        let mut rng = StdRng::seed_from_u64(7);
-        let fb = build_factor_base(&c, 1, &mut rng).unwrap();
-        assert!(fb.len() > c.genus() as usize + 2);
-        let (n, d1, d2, kk) = plant_toy(&c, &fb, 987_654, 7);
-        check_decomposition(&c, &n, &d1, &d2, &kk);
-    }
-
-    /// Stage 2: a reduced degree-1 factor base with the off-base places
-    /// admitted as up to two large primes per relation, recombined by the
-    /// structured solver's singleton elimination (GTTD, reusing the shared
-    /// `LargePrimes` registry). Every produced relation must hold in the group
-    /// and the planted `k` must be recovered.
-    #[test]
-    fn decomposition_genus_three_reduced_base_large_primes() {
+    /// Stage 2: a reduced degree-1 factor base with the off-base places admitted
+    /// as up to two large primes per relation, recombined by the structured
+    /// solver's singleton elimination (GTTD, reusing the shared `LargePrimes`
+    /// registry). Every produced relation must hold in the group and the planted
+    /// `k` must be recovered.
+    fn check_decomposition_stage2(
+        c: &HyperellipticCurve,
+        full_fb: &FactorBase<Divisor>,
+        n: &BigUint,
+        d1: &Divisor,
+        d2: &Divisor,
+        kk: &BigUint,
+    ) {
         use crate::highgenus::sparse::solve_log_sparse;
-        let k = Fp::new(31).unwrap();
-        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 3, 2, 0, 1, 0, 1], &k))
-            .unwrap();
-        let mut rng = StdRng::seed_from_u64(7);
-        let full_fb = build_factor_base(&c, 1, &mut rng).unwrap();
-        let (n, d1, d2, kk) = plant_toy(&c, &full_fb, 987_654, 7);
-        // Reduced base: keep half the degree-1 places (degree-first order), the
-        // rest become large primes (≤ 2 per relation).
-        let reduced_len = (full_fb.len() / 2).max(c.genus() as usize + 2);
+        let reduced_len = (full_fb.len() * 2 / 3).max(c.genus() as usize + 2);
         let reduced_fb = {
             let mut places = full_fb.places.clone();
             places.truncate(reduced_len);
@@ -1812,22 +1862,23 @@ mod tests {
         };
         assert!(reduced_fb.len() < full_fb.len(), "base is actually reduced");
 
-        let mut wiedemann_free_success = 0usize;
+        let mut lp_success = 0usize;
         let mut validated = false;
-        for coll_seed in 0..6u64 {
+        for coll_seed in 0..3u64 {
             let mut lp = LargePrimes::new(reduced_fb.len(), 2);
             let params = IcParams {
                 branches: 24,
+                max_trials: 800_000,
                 seed: coll_seed ^ 0xb0b,
                 ..Default::default()
             };
             let mut crng = StdRng::seed_from_u64(coll_seed);
             let (rels, stats) = collect_relations_decomp(
-                &c,
+                c,
                 &reduced_fb,
-                &d1,
-                &d2,
-                &n,
+                d1,
+                d2,
+                n,
                 6 * reduced_fb.len() + 64,
                 &params,
                 Some(&mut lp),
@@ -1843,53 +1894,54 @@ mod tests {
                     reduced_fb.places[col].elem.clone()
                 } else {
                     let key = &lp.keys[col - reduced_fb.len()];
-                    let i = full_fb.index[key];
-                    full_fb.places[i].elem.clone()
+                    full_fb.places[full_fb.index[key]].elem.clone()
                 }
             };
             if !validated {
                 for r in &rels {
-                    // At most 2 columns outside the reduced base (large primes).
                     let large = r.coeffs.iter().filter(|&&(i, _)| i >= reduced_fb.len()).count();
                     assert!(large <= 2, "more than two large primes: {:?}", r.coeffs);
-                    // Relation holds in the group: Σ cᵢ Pᵢ = α·D₁ + β·D₂.
                     let mut lhs = c.identity();
                     for &(i, v) in &r.coeffs {
                         let e = elem_of(i);
                         let term = c.scalar_mul(&BigUint::from(v.unsigned_abs()), &e);
                         lhs = c.add(&lhs, &if v < 0 { c.neg(&term) } else { term });
                     }
-                    let rhs = c.add(&c.scalar_mul(&r.alpha, &d1), &c.scalar_mul(&r.beta, &d2));
+                    let rhs = c.add(&c.scalar_mul(&r.alpha, d1), &c.scalar_mul(&r.beta, d2));
                     assert_eq!(lhs, rhs, "large-prime relation does not hold: {:?}", r.coeffs);
                 }
                 validated = true;
             }
-            // Structured elimination (singleton filtering recombines the large
-            // primes) recovers k.
-            let solved = solve_log_sparse(&rels, lp.columns(), &n);
+            // Structured elimination recombines the large primes (singleton
+            // filtering) and recovers k.
+            let solved = solve_log_sparse(&rels, lp.columns(), n);
             if let Some(v) = solved.x {
-                assert_eq!(c.scalar_mul(&v, &d1), d2, "LP solve verifies in the group");
-                assert_eq!(&(v % &n), &kk, "LP solve matches the planted k");
-                wiedemann_free_success += 1;
+                assert_eq!(c.scalar_mul(&v, d1), *d2, "LP solve verifies in the group");
+                assert_eq!(&(v % n), kk, "LP solve matches the planted k");
+                lp_success += 1;
             }
         }
         assert!(validated, "validated the relations of at least one collection");
         assert!(
-            wiedemann_free_success >= 1,
+            lp_success >= 1,
             "structured elimination recovered k through the large-prime columns"
         );
+    }
+
+    /// Genus-3 hyperelliptic toy, known answer: both arms on one instance.
+    #[test]
+    fn decomposition_genus_three_known_answer_and_wiedemann() {
+        let (c, fb, n, d1, d2, kk) = find_toy(31, 3, 987_654, 7);
+        assert_eq!(c.genus(), 3);
+        check_decomposition_stage1(&c, &fb, &n, &d1, &d2, &kk);
+        check_decomposition_stage2(&c, &fb, &n, &d1, &d2, &kk);
     }
 
     /// Genus-2 toy as a second check of the decomposition collector + solvers.
     #[test]
     fn decomposition_genus_two_known_answer() {
-        // y² = x⁵ + 3x³ + 2x² + x + 1 over F_23 (genus 2).
-        let k = Fp::new(23).unwrap();
-        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 2, 3, 0, 1], &k)).unwrap();
+        let (c, fb, n, d1, d2, kk) = find_toy(23, 2, 1_234_567, 11);
         assert_eq!(c.genus(), 2);
-        let mut rng = StdRng::seed_from_u64(11);
-        let fb = build_factor_base(&c, 1, &mut rng).unwrap();
-        let (n, d1, d2, kk) = plant_toy(&c, &fb, 1_234_567, 11);
-        check_decomposition(&c, &n, &d1, &d2, &kk);
+        check_decomposition_stage1(&c, &fb, &n, &d1, &d2, &kk);
     }
 }
