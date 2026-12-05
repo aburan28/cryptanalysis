@@ -1,5 +1,6 @@
-> **Provenance.** Written by a Fable 5.2 sub-agent (read-only on the repo) on
-> 2026-12-04 while pre-registering the genus-3 point-decomposition A/B, relayed
+> **Provenance.** Written by a sub-agent (read-only on the repo) on
+> 2026-12-04. It was requested as a Fable 5.2 agent, but its transcript shows every
+> request served by claude-opus-4-8, so treat it as Opus 4.8 work while pre-registering the genus-3 point-decomposition A/B, relayed
 > by the orchestrator. The orchestrator re-checked one engine-side claim (that
 > `mulmods` in the weight-cap A/B is `linear_algebra.stats.mulmods`, i.e.
 > LA-only; see the erratum in `../hec-weightcap-20261204/README.md`) and found
