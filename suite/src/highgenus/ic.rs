@@ -1664,12 +1664,21 @@ mod tests {
         let rep = index_calculus_group_order(c, fb, &params).unwrap();
         let (n, cof) = largest_prime_factor(&rep.order, 1_000_000).unwrap();
         assert!(n > BigUint::from(50u32), "need a non-trivial subgroup: n = {n}");
+        // Draw D₁ inside the subgroup the factor base generates (a sum of
+        // factor-base places), which the lattice-index order annihilates, so
+        // cof·(that) has order dividing n. n prime and D₁ ≠ 0 ⇒ ord(D₁) = n,
+        // hence logarithms are well defined modulo n (as the pipeline's
+        // relation-lattice planting also does).
+        let g = c.genus() as usize;
         let mut d1 = c.identity();
         while c.is_identity(&d1) {
-            d1 = c.scalar_mul(&cof, &c.random_element(2, &mut rng));
+            let mut base = c.identity();
+            for _ in 0..(g + 2) {
+                let i = (rng.next_u64() as usize) % fb.len();
+                base = c.add(&base, &fb.places[i].elem);
+            }
+            d1 = c.scalar_mul(&cof, &base);
         }
-        // n prime, n·d1 = 0 (cof·order kills the factor-base subgroup), d1 ≠ 0
-        // ⇒ ord(d1) = n, so logarithms are well defined modulo n.
         assert!(c.is_identity(&c.scalar_mul(&n, &d1)));
         let kk = BigUint::from(k_plant) % &n;
         let d2 = c.scalar_mul(&kk, &d1);
@@ -1768,6 +1777,107 @@ mod tests {
         assert!(fb.len() > c.genus() as usize + 2);
         let (n, d1, d2, kk) = plant_toy(&c, &fb, 987_654, 7);
         check_decomposition(&c, &n, &d1, &d2, &kk);
+    }
+
+    /// Stage 2: a reduced degree-1 factor base with the off-base places
+    /// admitted as up to two large primes per relation, recombined by the
+    /// structured solver's singleton elimination (GTTD, reusing the shared
+    /// `LargePrimes` registry). Every produced relation must hold in the group
+    /// and the planted `k` must be recovered.
+    #[test]
+    fn decomposition_genus_three_reduced_base_large_primes() {
+        use crate::highgenus::sparse::solve_log_sparse;
+        let k = Fp::new(31).unwrap();
+        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 3, 2, 0, 1, 0, 1], &k))
+            .unwrap();
+        let mut rng = StdRng::seed_from_u64(7);
+        let full_fb = build_factor_base(&c, 1, &mut rng).unwrap();
+        let (n, d1, d2, kk) = plant_toy(&c, &full_fb, 987_654, 7);
+        // Reduced base: keep half the degree-1 places (degree-first order), the
+        // rest become large primes (≤ 2 per relation).
+        let reduced_len = (full_fb.len() / 2).max(c.genus() as usize + 2);
+        let reduced_fb = {
+            let mut places = full_fb.places.clone();
+            places.truncate(reduced_len);
+            let index = places
+                .iter()
+                .enumerate()
+                .map(|(i, pl)| (pl.key.clone(), i))
+                .collect();
+            FactorBase {
+                places,
+                index,
+                bound: full_fb.bound,
+            }
+        };
+        assert!(reduced_fb.len() < full_fb.len(), "base is actually reduced");
+
+        let mut wiedemann_free_success = 0usize;
+        let mut validated = false;
+        for coll_seed in 0..6u64 {
+            let mut lp = LargePrimes::new(reduced_fb.len(), 2);
+            let params = IcParams {
+                branches: 24,
+                seed: coll_seed ^ 0xb0b,
+                ..Default::default()
+            };
+            let mut crng = StdRng::seed_from_u64(coll_seed);
+            let (rels, stats) = collect_relations_decomp(
+                &c,
+                &reduced_fb,
+                &d1,
+                &d2,
+                &n,
+                6 * reduced_fb.len() + 64,
+                &params,
+                Some(&mut lp),
+                &mut crng,
+            )
+            .unwrap();
+            assert!(!rels.is_empty());
+            assert!(stats.smooth >= rels.len() as u64);
+            // Column → place element: reduced-base columns directly, large-prime
+            // columns via the full degree-1 base (which holds every such place).
+            let elem_of = |col: usize| -> Divisor {
+                if col < reduced_fb.len() {
+                    reduced_fb.places[col].elem.clone()
+                } else {
+                    let key = &lp.keys[col - reduced_fb.len()];
+                    let i = full_fb.index[key];
+                    full_fb.places[i].elem.clone()
+                }
+            };
+            if !validated {
+                for r in &rels {
+                    // At most 2 columns outside the reduced base (large primes).
+                    let large = r.coeffs.iter().filter(|&&(i, _)| i >= reduced_fb.len()).count();
+                    assert!(large <= 2, "more than two large primes: {:?}", r.coeffs);
+                    // Relation holds in the group: Σ cᵢ Pᵢ = α·D₁ + β·D₂.
+                    let mut lhs = c.identity();
+                    for &(i, v) in &r.coeffs {
+                        let e = elem_of(i);
+                        let term = c.scalar_mul(&BigUint::from(v.unsigned_abs()), &e);
+                        lhs = c.add(&lhs, &if v < 0 { c.neg(&term) } else { term });
+                    }
+                    let rhs = c.add(&c.scalar_mul(&r.alpha, &d1), &c.scalar_mul(&r.beta, &d2));
+                    assert_eq!(lhs, rhs, "large-prime relation does not hold: {:?}", r.coeffs);
+                }
+                validated = true;
+            }
+            // Structured elimination (singleton filtering recombines the large
+            // primes) recovers k.
+            let solved = solve_log_sparse(&rels, lp.columns(), &n);
+            if let Some(v) = solved.x {
+                assert_eq!(c.scalar_mul(&v, &d1), d2, "LP solve verifies in the group");
+                assert_eq!(&(v % &n), &kk, "LP solve matches the planted k");
+                wiedemann_free_success += 1;
+            }
+        }
+        assert!(validated, "validated the relations of at least one collection");
+        assert!(
+            wiedemann_free_success >= 1,
+            "structured elimination recovered k through the large-prime columns"
+        );
     }
 
     /// Genus-2 toy as a second check of the decomposition collector + solvers.
