@@ -1565,4 +1565,38 @@ mod tests {
             }
         );
     }
+    #[test]
+    fn order_relations_plus_a_few_dlp_rows_determine_the_log() {
+        // Order-mode relations are DLP rows with alpha = beta = 0 and fix the
+        // factor-base logarithms up to a scale; a handful of rows with
+        // targets fixes the scale and the logarithm.
+        let k = Fp::new(23).unwrap();
+        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 2, 3, 0, 1], &k)).unwrap();
+        let mut rng = StdRng::seed_from_u64(21);
+        let fb = build_factor_base(&c, 1, &mut rng).unwrap();
+        let params = IcParams {
+            seed: 5,
+            ..Default::default()
+        };
+        let (order_rels, _) =
+            collect_relations(&c, &fb, None, fb.len() + 40, &params, &mut rng).unwrap();
+        let h = lattice_index(&order_rels, fb.len(), 3, 9).unwrap();
+        let (n, cof) = largest_prime_factor(&h, 1_000_000).unwrap();
+        let mut d1 = c.identity();
+        while c.is_identity(&d1) {
+            let i = (rng.next_u64() as usize) % fb.len();
+            d1 = c.scalar_mul(&cof, &fb.places[i].elem);
+        }
+        let kk = BigUint::from(1234567u32) % &n;
+        let d2 = c.scalar_mul(&kk, &d1);
+        let (dlp_rels, _) =
+            collect_relations(&c, &fb, Some((&d1, &d2, &n)), 10, &params, &mut rng).unwrap();
+        let mut all = order_rels;
+        all.extend(dlp_rels);
+        let n64 = n.to_u64().unwrap();
+        let (sol, _) = solve_log_mod_n(&all, fb.len(), n64);
+        let x = BigUint::from(sol.expect("the system pins the logarithm"));
+        assert_eq!(c.scalar_mul(&x, &d1), d2);
+        assert_eq!(x, kk);
+    }
 }

@@ -52,7 +52,7 @@ order. No speed claim. [pcc:unverified]
 - Code done, 12 unit tests pass (`cargo test --release --lib -- highgenus::ic:: highgenus::relfile::`),
   committed and pushed to the PR branch (66aae452).
 - Found and fixed a defect in `ic::lattice_index`: random row subsets were mostly
-  singular, giving inflated multiples (330-bit index on an 85% subset of a curve whose
+  singular, giving inflated multiples (349-bit index on an 85% subset of a curve whose
   index is 37 bits; 2x on a 70% subset). Rows are now chosen independent mod 2^61-1.
   Earlier "order bits" in RESULTS.md (2026-11-21) used the old selection and may be
   inflated; the genus-23 F_3 row recomputes to 37 bits (stable), reported as 38.

@@ -24,6 +24,8 @@
 //! highgenus_order collect ... --mode dlp --instance inst.json --out dlp.1.jsonl
 //! highgenus_order solve --f-file f.txt --p 3 --bound 7 \
 //!     --files dlp.1.jsonl,dlp.2.jsonl --instance inst.json --row-out dlp.row.json
+//! # or reuse the order relations (alpha = beta = 0) and collect only a few dlp rows:
+//! highgenus_order solve ... --files dlp.1.jsonl --order-files order.1.jsonl,order.2.jsonl
 //! ```
 //!
 //! The lattice index is a *candidate*: a multiple of the order of the
@@ -122,6 +124,11 @@ enum Cmd {
         curve: CurveArgs,
         #[arg(long, value_delimiter = ',')]
         files: Vec<PathBuf>,
+        /// Order-mode relation files of the same run: their relations
+        /// (α = β = 0) join the system, so only enough dlp relations to fix
+        /// the scale of the factor-base logarithms and `x` are needed.
+        #[arg(long, value_delimiter = ',')]
+        order_files: Vec<PathBuf>,
         #[arg(long)]
         instance: PathBuf,
         #[arg(long)]
@@ -496,6 +503,7 @@ fn cmd_merge_order(
 fn cmd_solve(
     c: &CurveArgs,
     files: &[PathBuf],
+    order_files: &[PathBuf],
     instance: &Path,
     row_out: &Path,
 ) -> Result<(), String> {
@@ -518,6 +526,31 @@ fn cmd_solve(
     let (good, bad): (Vec<Relation>, Vec<Relation>) = unique
         .into_iter()
         .partition(|r| relfile::verify_relation(&s.curve, &s.fb, Some((&inst.d1, &inst.d2)), r));
+    let dlp_good = good.len();
+    // Order-mode relations are DLP rows with alpha = beta = 0; each is re-verified.
+    let mut good = good;
+    let mut order_used = 0usize;
+    let mut order_rejected = 0usize;
+    if !order_files.is_empty() {
+        let want_order = relfile::header(
+            &s.desc,
+            "order",
+            c.bound,
+            s.fb.len(),
+            &relfile::fb_digest(&s.fb),
+            None,
+            None,
+        );
+        let (oall, _) = load_all(order_files, &want_order)?;
+        for r in relfile::dedupe(oall, false) {
+            if relfile::verify_relation(&s.curve, &s.fb, None, &r) {
+                order_used += 1;
+                good.push(r);
+            } else {
+                order_rejected += 1;
+            }
+        }
+    }
     let verify_s = t.elapsed().as_secs_f64();
     let n64 = inst.n.to_u64().ok_or("N does not fit in 64 bits")?;
     let t = Instant::now();
@@ -540,6 +573,7 @@ fn cmd_solve(
         "n_bits": inst.n.bits(), "n": inst.n.to_string(),
         "relation_lines": raw, "unreadable_lines_skipped": skipped,
         "relations_distinct_verified": good.len(), "relations_rejected": bad.len(), "verify_s": verify_s,
+        "dlp_relations_verified": dlp_good, "order_relations_used": order_used, "order_relations_rejected": order_rejected,
         "la_dim": dim, "la_s": la_s, "log": found, "verified_by_scalar_multiplication": verified,
         "equals_planted_k": matches_planted, "collection": sum_stats(files), "pcc": "unverified",
     });
@@ -591,9 +625,10 @@ fn main() {
         Cmd::Solve {
             curve,
             files,
+            order_files,
             instance,
             row_out,
-        } => cmd_solve(&curve, &files, &instance, &row_out),
+        } => cmd_solve(&curve, &files, &order_files, &instance, &row_out),
     };
     if let Err(e) = res {
         eprintln!("highgenus_order: {e}");
