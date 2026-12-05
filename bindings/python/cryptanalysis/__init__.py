@@ -44,6 +44,7 @@ from .errors import (
 from .group import Group, cheon_best_divisor
 from .indexcalc import ICContext, ic_auto_params, ic_solve
 from .ntheory import factorize, invmod, is_prime, next_prime, powmod, primitive_root
+from .wide import Wide, is_prime_256
 
 __version__ = "0.1.0"
 
@@ -77,6 +78,7 @@ __all__ = [
     "Stats",
     "Status",
     "UnsupportedError",
+    "Wide",
     "__version__",
     "cheon_best_divisor",
     "curve_by_name",
@@ -87,6 +89,7 @@ __all__ = [
     "ic_solve",
     "invmod",
     "is_prime",
+    "is_prime_256",
     "library_path",
     "next_prime",
     "powmod",
