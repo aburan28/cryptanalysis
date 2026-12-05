@@ -43,9 +43,12 @@ resolved by keeping both sides. On #1964 the two parents of the
 "Merge remote-tracking branch 'origin/main' into pr-1964" commit held valid
 ledgers of 3542 and 3583 entries, and the merge result held 3590 lines.
 
-The `pcc-gate` workflow failed on all five pull requests, and later on #2003,
-which carried the same ledger. They were merged anyway. `main` has no required
-status checks and no required reviews.
+CI never checked the ledger on any of them. On all five pull requests, and
+later on #2003, the `pcc-gate` job failed at its third step, "Pull
+storage-backed PCC claim inputs", with `InvalidAccessKeyId` from S3, and the
+ledger step was skipped. The invalid AWS key had already disabled the whole
+PCC gate. The runs were red for that reason and were merged anyway; `main` has
+no required status checks and no required reviews.
 
 ## What changed
 
@@ -85,7 +88,7 @@ with open(dst, "w") as f:
 | check | result |
 |---|---|
 | `pcc ledger verify` | `ledger: 3658 entries, chain ok` |
-| `pcc ledger verify --base origin/main` | `ledger[3583]: differs from the base branch (history rewritten)`. Expected: this is the rewrite. The pull request's `pcc-gate` run fails on this step once. |
+| `pcc ledger verify --base origin/main` | `ledger[3583]: differs from the base branch (history rewritten)`. Expected: this is the rewrite. A `pcc-gate` run that reached this step would fail it once; on this pull request the job stops earlier, at the S3 pull. |
 | `pcc canary` | `canary: 70/70 classes behave as required` |
 | `tools/pcc/test_pcc.py` | `OK` |
 | `pcc standing PCC-20261124-1ae1d5` | `unverified`, as before the repair |
@@ -100,11 +103,13 @@ chain.
 
 ## What should follow
 
-- Branch protection on `main` that requires `pcc-gate`, so a red ledger check
+- Replace the invalid AWS key. It fails the first step of `pcc-gate`, so the
+  canary, the ledger check, claim verification and prose lint have not run in
+  CI since at least 2026-11-25, and it keeps `gate` and `records` red on every
+  pull request.
+- Branch protection on `main` that requires `pcc-gate`, so a red PCC gate
   cannot be merged again.
 - A `pcc ledger rebase` subcommand that re-chains a branch's own new entries
   onto `main`'s tip before merge, with a sabotage canary for it. Concurrent
   pull requests that both append claims will otherwise produce this fork again.
-- Replace the invalid AWS key behind the always-red `gate` and `records`
-  checks, so a red check means something again.
 - Triage the 121 failing claims.
