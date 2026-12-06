@@ -113,6 +113,11 @@ enum Cmd {
         n_bits: Vec<u32>,
         #[arg(long, default_value_t = 1)]
         seed: u64,
+        /// Maximal minors whose gcd is the candidate index. The gcd of m
+        /// random minors still carries a spurious common factor with
+        /// probability about 1 - 1/zeta(m) (17% for 3, 0.02% for 12).
+        #[arg(long, default_value_t = 12)]
+        minors: usize,
         #[arg(long)]
         instance_out: PathBuf,
         #[arg(long)]
@@ -367,6 +372,7 @@ fn cmd_merge_order(
     files: &[PathBuf],
     n_bits: &[u32],
     seed: u64,
+    minors: usize,
     instance_out: &Path,
     row_out: &Path,
 ) -> Result<(), String> {
@@ -396,8 +402,9 @@ fn cmd_merge_order(
         }
     }
     let used_places: Vec<usize> = (0..s.fb.len()).filter(|&i| used[i]).collect();
+    let used_places_count = used_places.len();
     let t = Instant::now();
-    let h = lattice_index(&good, s.fb.len(), 3, seed).map_err(|e| e.to_string())?;
+    let h = lattice_index(&good, s.fb.len(), minors, seed).map_err(|e| e.to_string())?;
     let la_s = t.elapsed().as_secs_f64();
     // Stability: the index of a random subset of the relations is a multiple
     // of the true order too; if the index still moves when relations are
@@ -409,15 +416,31 @@ fn cmd_merge_order(
             perm.swap(i, (srng.next_u64() as usize) % (i + 1));
         }
     }
-    let subset_index = |num: usize, den: usize| -> Option<BigUint> {
-        let m = good.len() * num / den;
-        let rows: Vec<Relation> = perm[..m].iter().map(|&i| good[i].clone()).collect();
-        lattice_index(&rows, s.fb.len(), 3, seed).ok()
-    };
-    let idx70 = subset_index(70, 100);
-    let idx85 = subset_index(85, 100);
-    let stable85 = idx85.as_ref() == Some(&h);
-    let stable70 = idx70.as_ref() == Some(&h);
+    // For each fraction: the index of that random subset, or why it is
+    // missing (fewer rows than places, or the subset does not span).
+    let subset_report: Vec<Value> = [95usize, 90, 85, 80, 70]
+        .iter()
+        .map(|&pct| {
+            let m = good.len() * pct / 100;
+            if m < used_places_count {
+                return json!({"pct": pct, "rows": m, "index": null, "equals_full": false,
+                              "note": "fewer rows than places that occur"});
+            }
+            let rows: Vec<Relation> = perm[..m].iter().map(|&i| good[i].clone()).collect();
+            match lattice_index(&rows, s.fb.len(), minors, seed) {
+                Ok(x) => {
+                    json!({"pct": pct, "rows": m, "index": x.to_string(), "equals_full": x == h})
+                }
+                Err(e) => json!({"pct": pct, "rows": m, "index": null, "equals_full": false,
+                                 "note": e.to_string()}),
+            }
+        })
+        .collect();
+    let stable_all_computed = subset_report
+        .iter()
+        .filter(|r| !r["index"].is_null())
+        .all(|r| r["equals_full"] == true)
+        && subset_report.iter().any(|r| !r["index"].is_null());
     let unkilled = used_places
         .iter()
         .filter(|&&i| {
@@ -440,10 +463,9 @@ fn cmd_merge_order(
         "verify_s": verify_s, "lattice_index": h.to_string(), "lattice_index_bits": h.bits(),
         "lattice_index_kind": "candidate: index of the collected lattice over the places that occur",
         "places_not_killed_by_index": unkilled, "index_in_hasse_weil_interval": in_hw,
-        "lattice_s": la_s, "prime_factor_bits": factor_bits,
-        "index_at_70pct_of_relations": idx70.as_ref().map(|x| x.to_string()),
-        "index_at_85pct_of_relations": idx85.as_ref().map(|x| x.to_string()),
-        "index_stable_at_85pct": stable85, "index_stable_at_70pct": stable70,
+        "lattice_s": la_s, "minors": minors, "prime_factor_bits": factor_bits,
+        "subset_indices": subset_report,
+        "index_equals_every_computable_subset_index": stable_all_computed,
         "collection": sum_stats(files), "pcc": "unverified",
     });
     if bad.is_empty() && unkilled == 0 && !good.is_empty() {
@@ -613,13 +635,22 @@ fn main() {
             files,
             n_bits,
             seed,
+            minors,
             instance_out,
             row_out,
         } => {
             if n_bits.len() != 2 {
                 Err("--n-bits takes lo,hi".to_string())
             } else {
-                cmd_merge_order(&curve, &files, &n_bits, seed, &instance_out, &row_out)
+                cmd_merge_order(
+                    &curve,
+                    &files,
+                    &n_bits,
+                    seed,
+                    minors,
+                    &instance_out,
+                    &row_out,
+                )
             }
         }
         Cmd::Solve {
