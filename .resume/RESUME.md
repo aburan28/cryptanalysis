@@ -52,8 +52,9 @@ runs had identical seeds and are kept only as a pipeline check.
 
 ## State
 
-- Branch: `claude/eccbias-putty-cve-2024-31497-2`; draft PR #2305 (successor
-  to #2203, which merged at its ACTIVE-line commit).
+- Branch: `claude/eccbias-putty-cve-2024-31497-3`; PR #2310 (result), successor to
+  #2305 (code fixes, merged at fc1366b8a) and #2203 (ACTIVE line). Lane complete:
+  dataset and report in `tools/eccbias/datasets/putty-cve-2024-31497-20261205/`.
 - Driver commit: `87c63b0ef`. Tests: 60 passed, 6 skipped (the skips need a
   PuTTY or BoringSSL build).
 - Local PuTTY builds are refused by this session's permission classifier;
