@@ -368,3 +368,18 @@ other seeds use a documented SplitMix64 stream. `--seed` controls the solver
 walk separately. The earlier `m31-power-dag` timing panel varied only the walk
 seed and therefore reused one fixed graph per arm. Its timing record is
 unchanged and does not measure variation across graph bases. `[pcc:unverified]`
+
+### Extended toy-arity comparison
+
+For toy fields through 19 bits, the library exposes `ToyHalfSumIndex`.
+Build it from a `FactorBase` and pass `decompose_batch` to
+`PreparedSolver::solve_multi_with_batch_decomposer` for arities 5 through
+9. The join uses signed curve points from the supplied base. The shared
+collector checks each row and replays the resulting sparse certificate.
+The index bounds table sizes before enumeration, and a cold comparison
+charges its construction on every arm.
+
+Run the paired study from
+`experiments/prime-field-auxiliary-ic/torus-arity-local-20261206` to compare
+a torus trace set, an equally wide random base, Pollard rho and BSGS across
+all eight arities.

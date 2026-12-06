@@ -1,5 +1,6 @@
 use crate::field::{add_mod, is_prime, mul_mod, sub_mod};
 use crate::graph::{GainGraph, SparseSystem};
+use crate::half_sum_index::supports_extended_arity;
 use crate::phases::{Phase, Profiler, Recorder};
 use crate::{
     Backend, BatchScratch, Error, FactorBase, MultiSignedRelation, PairIndex, PairIndexStats,
@@ -92,7 +93,7 @@ pub struct Certificate {
     pub weights: Vec<u64>,
 }
 
-/// Public known-coefficient equation `aG+bQ = sum_{t=1..m} s_t F_{i_t}` for `m in 2..=4`.
+/// Public known-coefficient equation `aG+bQ = sum_{t=1..m} s_t F_{i_t}` for `m in 2..=9`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct MultiRelation {
     /// Coefficient of the public generator, modulo the prime order.
@@ -103,10 +104,10 @@ pub struct MultiRelation {
     pub decomposition: MultiSignedRelation,
 }
 
-/// Public recovery witness for `2..=4`-summand index calculus.
+/// Public recovery witness for signed multi-summand index calculus.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MultiCertificate {
-    /// Declared summand arity (`2`, `3`, or `4`).
+    /// Declared summand arity.
     pub summands: u8,
     /// Prime order of the target subgroup.
     pub order: u64,
@@ -122,7 +123,7 @@ pub struct MultiCertificate {
     pub weights: Vec<u64>,
 }
 
-/// A complete checked `2..=4`-summand recovery or an explicitly bounded incomplete search.
+/// A complete checked recovery or an explicitly bounded incomplete search.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum MultiSolveOutcome {
     /// The public multi-summand certificate has passed local arithmetic replay.
@@ -302,7 +303,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             &pts[..len],
         )
     }
-    /// Replay public `2..=4`-summand rows through sparse mod-`n` elimination.
+    /// Replay public signed rows through sparse mod-`n` elimination.
     pub fn recover_from_multi_relations(
         &self,
         summands: u8,
@@ -310,8 +311,8 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         relations: &[MultiRelation],
         max_proof_nodes: usize,
     ) -> Result<Option<MultiCertificate>> {
-        if !(2..=4).contains(&summands) {
-            return Err(Error::Invalid("summand count must be 2, 3, or 4"));
+        if !(2..=4).contains(&summands) && !supports_extended_arity::<B>(summands) {
+            return Err(Error::Invalid("unsupported summand arity"));
         }
         self.validate_target(target)?;
         if max_proof_nodes < 1 {
@@ -440,6 +441,9 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         config: &Config,
         index: &PairIndex<B>,
     ) -> Result<(MultiSolveOutcome, PairIndexStats)> {
+        if !(2..=4).contains(&summands) {
+            return Err(Error::Invalid("pair index supports 2, 3, or 4 summands"));
+        }
         if !index.matches(self.base) {
             return Err(Error::Invalid("pair index does not match solver base"));
         }
@@ -469,8 +473,9 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
     }
     /// Recover with a caller-supplied batch decomposition oracle. The shared
     /// collector checks each accepted row by point addition and replays the
-    /// complete recovery certificate before returning a scalar. Preparation
-    /// of the oracle is external and must be charged by the caller.
+    /// complete recovery certificate before returning a scalar. Arity 5 through
+    /// 9 is also supported on toy fields of at most 19 bits. Preparation of
+    /// the oracle is external and must be charged by the caller.
     pub fn solve_multi_with_batch_decomposer<F>(
         &self,
         summands: u8,
@@ -654,8 +659,10 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         mut batch_decompose: Option<&mut BatchDecompose<'_>>,
         seed_rows: &[MultiRelation],
     ) -> Result<MultiSolveOutcome> {
-        if !(2..=4).contains(&summands) {
-            return Err(Error::Invalid("summand count must be 2, 3, or 4"));
+        if !(2..=4).contains(&summands)
+            && !(batch_decompose.is_some() && supports_extended_arity::<B>(summands))
+        {
+            return Err(Error::Invalid("unsupported summand arity"));
         }
         self.validate_target(target)?;
         if !(1..=1024).contains(&config.walk_lanes)
@@ -1252,13 +1259,15 @@ pub fn solve_multi<const B: u32>(
     PreparedSolver::new(base, order, generator)?.solve_multi(summands, target, config)
 }
 
-/// Check every `2..=4`-summand public equation, distinct row, cancellation, and key.
+/// Check every public equation, distinct row, cancellation, and key.
 /// Local replay is a correctness check, not a signed independent PCC verdict.
 pub fn verify_multi_certificate<const B: u32>(
     base: &FactorBase<B>,
     certificate: &MultiCertificate,
 ) -> Result<()> {
-    if !(2..=4).contains(&certificate.summands) {
+    if !(2..=4).contains(&certificate.summands)
+        && !supports_extended_arity::<B>(certificate.summands)
+    {
         return Err(Error::InvalidCertificate("unsupported summand arity"));
     }
     let prepared = PreparedSolver::new(base, certificate.order, certificate.generator)?;

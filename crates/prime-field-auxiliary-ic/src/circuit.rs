@@ -1,7 +1,7 @@
 use crate::field::{is_prime, F};
 use crate::kernel::{Circuit, Scalar, Step, Terminal};
 use crate::solve::{hasse_cofactor, SplitMix64};
-use crate::{BatchScratch, Curve, Error, Point, Result};
+use crate::{BatchScratch, Curve, Error, Point, Result, MAX_SUMMANDS};
 use std::collections::{BTreeSet, HashMap};
 
 #[cfg(target_arch = "x86_64")]
@@ -182,62 +182,59 @@ pub struct SignedTerm {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) struct CanonicalRowKey {
-    entries: [(usize, i8); 4],
+    entries: [(usize, i8); MAX_SUMMANDS],
     len: u8,
 }
 
-/// A signed decomposition into `2..=4` stored factor-base representatives.
+/// A signed decomposition into `2..=9` stored factor-base representatives.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct MultiSignedRelation {
-    terms: [SignedTerm; 4],
+    terms: [SignedTerm; MAX_SUMMANDS],
     len: u8,
 }
 
 impl MultiSignedRelation {
-    /// Construct a multi-summand relation from `2..=4` signed base terms.
+    /// Construct a multi-summand relation from `2..=9` signed base terms.
     pub fn new(summands: &[SignedTerm]) -> Result<Self> {
-        if !(2..=4).contains(&summands.len()) {
-            return Err(Error::Invalid("summand count must be 2, 3, or 4"));
+        if !(2..=MAX_SUMMANDS).contains(&summands.len()) {
+            return Err(Error::Invalid("summand count must be between 2 and 9"));
         }
-        let mut terms = [SignedTerm::default(); 4];
+        Ok(Self::from_terms(summands))
+    }
+
+    fn from_terms(summands: &[SignedTerm]) -> Self {
+        let mut terms = [SignedTerm::default(); MAX_SUMMANDS];
         terms[..summands.len()].copy_from_slice(summands);
-        Ok(Self {
+        Self {
             terms,
             len: summands.len() as u8,
-        })
-    }
-    /// Lift a two-point [`SignedRelation`] into [`MultiSignedRelation`].
-    pub fn from_pair(relation: SignedRelation) -> Self {
-        Self {
-            terms: [
-                SignedTerm {
-                    index: relation.i,
-                    negative: relation.negative_i,
-                },
-                SignedTerm {
-                    index: relation.j,
-                    negative: relation.negative_j,
-                },
-                SignedTerm::default(),
-                SignedTerm::default(),
-            ],
-            len: 2,
         }
     }
-    /// Signed summands in canonical order.
+
+    /// Lift a two-point [`SignedRelation`] into [`MultiSignedRelation`].
+    pub fn from_pair(relation: SignedRelation) -> Self {
+        Self::from_terms(&[
+            SignedTerm {
+                index: relation.i,
+                negative: relation.negative_i,
+            },
+            SignedTerm {
+                index: relation.j,
+                negative: relation.negative_j,
+            },
+        ])
+    }
+    /// Signed summands in their stored order.
     pub fn summands(&self) -> &[SignedTerm] {
         &self.terms[..usize::from(self.len)]
     }
-    /// Number of summands (`2`, `3`, or `4`).
+    /// Number of summands.
     pub fn arity(&self) -> usize {
         usize::from(self.len)
     }
     pub(crate) fn key(self) -> Option<CanonicalRowKey> {
         let n = self.arity();
-        if !(2..=4).contains(&n) {
-            return None;
-        }
-        let mut raw = [(0usize, 0i8); 4];
+        let mut raw = [(0usize, 0i8); MAX_SUMMANDS];
         for (slot, term) in raw.iter_mut().zip(self.summands()) {
             *slot = (term.index, if term.negative { -1 } else { 1 });
         }
@@ -248,7 +245,7 @@ impl MultiSignedRelation {
                 j -= 1;
             }
         }
-        let mut merged = [(0usize, 0i8); 4];
+        let mut merged = [(0usize, 0i8); MAX_SUMMANDS];
         let mut m_len = 0usize;
         let mut idx = 0usize;
         while idx < n {
@@ -1214,18 +1211,14 @@ impl<const B: u32> FactorBase<B> {
                     }
                     let r1 = workspace.differences[2 * i1 + usize::from(neg1)];
                     if let Some((t2, t3)) = self.find_pair_from(i1, neg1, r1, workspace)? {
-                        let rel = MultiSignedRelation {
-                            terms: [
-                                SignedTerm {
-                                    index: i1,
-                                    negative: neg1,
-                                },
-                                t2,
-                                t3,
-                                SignedTerm::default(),
-                            ],
-                            len: 3,
-                        };
+                        let rel = MultiSignedRelation::from_terms(&[
+                            SignedTerm {
+                                index: i1,
+                                negative: neg1,
+                            },
+                            t2,
+                            t3,
+                        ]);
                         if self.multi_relation_point(rel) == Some(target) && rel.key().is_some() {
                             return Ok(Some(rel));
                         }
@@ -1289,21 +1282,18 @@ impl<const B: u32> FactorBase<B> {
             let (i1, neg1, i2, neg2) = workspace.pair_meta[idx];
             let r2 = workspace.pair_points[idx];
             if let Some((t3, t4)) = self.find_pair_from(i2, neg2, r2, workspace)? {
-                let rel = MultiSignedRelation {
-                    terms: [
-                        SignedTerm {
-                            index: i1,
-                            negative: neg1,
-                        },
-                        SignedTerm {
-                            index: i2,
-                            negative: neg2,
-                        },
-                        t3,
-                        t4,
-                    ],
-                    len: 4,
-                };
+                let rel = MultiSignedRelation::from_terms(&[
+                    SignedTerm {
+                        index: i1,
+                        negative: neg1,
+                    },
+                    SignedTerm {
+                        index: i2,
+                        negative: neg2,
+                    },
+                    t3,
+                    t4,
+                ]);
                 if self.multi_relation_point(rel) == Some(target) && rel.key().is_some() {
                     workspace.pair_points.clear();
                     workspace.pair_steps.clear();
@@ -1485,17 +1475,16 @@ impl<const B: u32> FactorBase<B> {
             && self.curve.contains(target)
             && self.relation_point(relation) == target
     }
-    /// Replay a `2..=4`-summand signed row in the actual target group.
+    /// Replay a signed row in the actual target group.
     pub fn check_multi_relation(
         &self,
         target: Option<Point>,
         relation: MultiSignedRelation,
     ) -> bool {
-        (2..=4).contains(&relation.arity())
-            && relation
-                .summands()
-                .iter()
-                .all(|t| t.index < self.points.len())
+        relation
+            .summands()
+            .iter()
+            .all(|t| t.index < self.points.len())
             && self.curve.contains(target)
             && self.multi_relation_point(relation) == target
     }
@@ -1518,8 +1507,11 @@ impl<const B: u32> FactorBase<B> {
             p
         }
     }
-    pub(crate) fn multi_signed_points(&self, relation: MultiSignedRelation) -> ([Point; 4], usize) {
-        let mut out = [self.points[0]; 4];
+    pub(crate) fn multi_signed_points(
+        &self,
+        relation: MultiSignedRelation,
+    ) -> ([Point; MAX_SUMMANDS], usize) {
+        let mut out = [self.points[0]; MAX_SUMMANDS];
         let summands = relation.summands();
         for (slot, &term) in out.iter_mut().zip(summands) {
             *slot = self.signed_point(term);
