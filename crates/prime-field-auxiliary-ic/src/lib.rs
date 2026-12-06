@@ -25,6 +25,7 @@ pub use field::{BatchScratch, Curve, Point};
 pub use half_sum_index::ToyHalfSumIndex;
 pub use pair_index::{
     FixedPrefix, PairIndex, PairIndexStats, PairWorkspace, PrefixBatchStats, PrefixSplitStats,
+    ThreeResiduals,
 };
 pub use phases::SearchPhases;
 pub use solve::{
