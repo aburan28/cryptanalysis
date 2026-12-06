@@ -12,6 +12,7 @@ mod field;
 mod graph;
 mod half_sum_index;
 mod kernel;
+mod orbit_index;
 mod pair_index;
 mod phases;
 mod solve;
@@ -23,15 +24,16 @@ pub use circuit::{
 };
 pub use field::{BatchScratch, Curve, Point};
 pub use half_sum_index::ToyHalfSumIndex;
+pub use orbit_index::{CubicAction, OrbitPairIndex};
 pub use pair_index::{
     FixedPrefix, PairIndex, PairIndexStats, PairWorkspace, PrefixBatchStats, PrefixSplitStats,
     ThreeResiduals,
 };
 pub use phases::SearchPhases;
 pub use solve::{
-    solve, solve_multi, verify_certificate, verify_multi_certificate, Certificate, Config,
-    MultiCertificate, MultiRelation, MultiSolveOutcome, PreparedSolver, Relation, SearchStats,
-    SolveOutcome, StopReason,
+    solve, solve_multi, verify_certificate, verify_multi_certificate, verify_orbit_certificate,
+    Certificate, Config, MultiCertificate, MultiRelation, MultiSolveOutcome, PreparedSolver,
+    Relation, SearchStats, SolveOutcome, StopReason,
 };
 
 pub use split_cubic::CubicTorusBase;

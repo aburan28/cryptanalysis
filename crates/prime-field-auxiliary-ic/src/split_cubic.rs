@@ -90,15 +90,19 @@ impl<const B: u32> CubicTorusBase<B> {
 }
 
 fn trace_step<const B: u32>(degree: u64) -> Result<u64> {
+    let g = split_generator::<B>(degree)?;
+    Ok(F::<B>::add(g, F::<B>::pow(g, degree - 1)))
+}
+
+pub(crate) fn split_generator<const B: u32>(degree: u64) -> Result<u64> {
     let p = F::<B>::P;
     let divisors: Vec<_> = (2..=degree)
         .filter(|&q| degree % q == 0 && crate::field::is_prime(q))
         .collect();
-    let g = (2..p.min(4096))
+    (2..p.min(4096))
         .map(|x| F::<B>::pow(x, (p - 1) / degree))
         .find(|&g| divisors.iter().all(|&q| F::<B>::pow(g, degree / q) != 1))
         .ok_or(Error::ResourceLimit(
             "cubic torus generator search exhausted",
-        ))?;
-    Ok(F::<B>::add(g, F::<B>::pow(g, degree - 1)))
+        ))
 }

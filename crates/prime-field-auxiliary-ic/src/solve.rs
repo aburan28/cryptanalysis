@@ -3,8 +3,8 @@ use crate::graph::{GainGraph, SparseSystem};
 use crate::half_sum_index::supports_extended_arity;
 use crate::phases::{Phase, Profiler, Recorder};
 use crate::{
-    Backend, BatchScratch, Error, FactorBase, MultiSignedRelation, PairIndex, PairIndexStats,
-    Point, Result, SearchPhases, SignedRelation,
+    Backend, BatchScratch, Error, FactorBase, MultiSignedRelation, OrbitPairIndex, PairIndex,
+    PairIndexStats, Point, Result, SearchPhases, SignedRelation,
 };
 use std::collections::BTreeSet;
 use std::time::{Duration, Instant};
@@ -373,6 +373,34 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         let outcome = self.search_multi(summands, target, config, false, &mut recorder)?;
         Ok((outcome, recorder.finish()))
     }
+    /// Recover through the order-three pair index, folding signed row
+    /// coefficients and forming signed walk jumps with the verified action.
+    pub fn solve_two_with_orbit_index(
+        &self,
+        target: Point,
+        config: &Config,
+        index: &OrbitPairIndex<B>,
+    ) -> Result<MultiSolveOutcome> {
+        if !index.matches(self.base, self.order, self.generator) {
+            return Err(Error::Invalid(
+                "cubic pair index does not match solver base",
+            ));
+        }
+        self.search_multi_with(
+            2,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |_, q| index.decompose(q),
+            None,
+            &[],
+            Some(index),
+        )
+    }
+
     /// End-to-end recovery with a target-independent signed pair index.
     /// Setup of `index` is external and must be charged by the caller.
     /// The original sampler, sparse elimination and complete certificate
@@ -399,6 +427,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |m, q| index.decompose(m, q, &mut workspace),
             None,
             &[],
+            None,
         )?;
         Ok((outcome, workspace.stats().clone()))
     }
@@ -428,6 +457,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |m, q| index.decompose(m, q, &mut workspace),
             None,
             seed_rows,
+            None,
         )?;
         Ok((outcome, workspace.stats().clone()))
     }
@@ -468,6 +498,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |_, _| unreachable!("batch adapter handles every lane"),
             Some(&mut batch),
             &[],
+            None,
         )?;
         Ok((outcome, workspace.stats().clone()))
     }
@@ -497,6 +528,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |_, _| unreachable!("batch adapter handles every lane"),
             Some(&mut batch),
             &[],
+            None,
         )
     }
     /// Run the indexed collector with a caller-supplied lane-round candidate
@@ -554,6 +586,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |_, _| unreachable!("screened batch handles every lane"),
             Some(&mut batch),
             &[],
+            None,
         )?;
         Ok((outcome, workspace.stats().clone()))
     }
@@ -582,6 +615,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |m, q| index.decompose(m, q, &mut workspace),
             None,
             &[],
+            None,
         )?;
         Ok((outcome, workspace.stats().clone(), recorder.finish()))
     }
@@ -640,6 +674,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |m, q| self.base.decompose_multi_inner(m, q, &mut workspace),
             None,
             &[],
+            None,
         )
     }
     #[allow(clippy::too_many_arguments)]
@@ -658,6 +693,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         mut decompose: D,
         mut batch_decompose: Option<&mut BatchDecompose<'_>>,
         seed_rows: &[MultiRelation],
+        orbit: Option<&OrbitPairIndex<B>>,
     ) -> Result<MultiSolveOutcome> {
         if !(2..=4).contains(&summands)
             && !(batch_decompose.is_some() && supports_extended_arity::<B>(summands))
@@ -700,14 +736,47 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         let mut jump_points = [None; 32];
         let mut jump_a = [0; 32];
         let mut jump_b = [0; 32];
-        for i in 0..32 {
-            jump_a[i] = rng.below(self.order);
-            jump_b[i] = rng.below(self.order);
-            jump_points[i] = curve.add_inner(
-                curve.mul_inner(Some(self.generator), jump_a[i]),
-                curve.mul_inner(Some(target), jump_b[i]),
+        let jump_count = if let Some(index) = orbit {
+            let mut alpha = rng.below(self.order);
+            let beta = rng.below(self.order - 1) + 1;
+            let jump = curve.add_inner(
+                curve.mul_inner(Some(self.generator), alpha),
+                curve.mul_inner(Some(target), beta),
             );
-        }
+            let jump = match jump {
+                Some(point) => point,
+                None => {
+                    alpha = add_mod(alpha, 1, self.order);
+                    self.generator
+                }
+            };
+            // The checked automorphism supplies six public jumps from
+            // one scalar combination and their known coefficients.
+            for rotation in 0..3 {
+                let point = index.action.rotate(jump, rotation)?;
+                let eigenvalue = index.action.eigenvalue_power(rotation);
+                let a = mul_mod(alpha, eigenvalue, self.order);
+                let b = mul_mod(beta, eigenvalue, self.order);
+                jump_points[2 * rotation] = Some(point);
+                jump_points[2 * rotation + 1] = Some(curve.neg_inner(point));
+                jump_a[2 * rotation] = a;
+                jump_b[2 * rotation] = b;
+                jump_a[2 * rotation + 1] = sub_mod(0, a, self.order);
+                jump_b[2 * rotation + 1] = sub_mod(0, b, self.order);
+            }
+            6
+        } else {
+            for i in 0..32 {
+                jump_a[i] = rng.below(self.order);
+                jump_b[i] = rng.below(self.order);
+                jump_points[i] = curve.add_inner(
+                    curve.mul_inner(Some(self.generator), jump_a[i]),
+                    curve.mul_inner(Some(target), jump_b[i]),
+                );
+            }
+            32
+        };
+        let projection = orbit.map(|index| index.projection.as_slice());
         let lanes = config.walk_lanes;
         let mut points = vec![None; lanes];
         let mut a = vec![0; lanes];
@@ -721,7 +790,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
                 curve.mul_inner(Some(target), b[i]),
             );
         }
-        let columns = self.base.representatives().len();
+        let columns = projection.map_or(self.base.representatives().len(), |p| p.len() / 3);
         let row_limit = if config.max_relations == 0 {
             4 * columns + 64
         } else {
@@ -755,7 +824,13 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
                 return Err(Error::Invalid("seed relations require elimination"));
             };
             if system
-                .insert(row.decomposition, row.a, row.b, relations.len() - 1)?
+                .insert_with_columns(
+                    row.decomposition,
+                    row.a,
+                    row.b,
+                    relations.len() - 1,
+                    projection,
+                )?
                 .is_some()
             {
                 return Err(Error::InvalidCertificate("seed relation depends on target"));
@@ -774,7 +849,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             }
             profiler.enter(Phase::TargetWalk);
             for i in 0..lanes {
-                let jump = (rng.next() & 31) as usize;
+                let jump = rng.below(jump_count) as usize;
                 a[i] = add_mod(a[i], jump_a[jump], self.order);
                 b[i] = add_mod(b[i], jump_b[jump], self.order);
                 steps[i] = jump_points[jump];
@@ -847,7 +922,13 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
                 };
                 profiler.enter(Phase::GraphRecovery);
                 relations.push(row);
-                let inserted = system.insert(decomposition, row.a, row.b, relations.len() - 1);
+                let inserted = system.insert_with_columns(
+                    decomposition,
+                    row.a,
+                    row.b,
+                    relations.len() - 1,
+                    projection,
+                );
                 profiler.enter(Phase::Bookkeeping);
                 let dependency = match inserted {
                     Ok(value) => value,
@@ -874,7 +955,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
                         weights: dependency.weights,
                     };
                     profiler.enter(Phase::CertificateReplay);
-                    verify_multi_certificate(self.base, &certificate)?;
+                    verify_multi_certificate_columns(self.base, &certificate, projection)?;
                     profiler.enter(Phase::Bookkeeping);
                     return Ok(MultiSolveOutcome::Solved { certificate, stats });
                 }
@@ -1265,6 +1346,29 @@ pub fn verify_multi_certificate<const B: u32>(
     base: &FactorBase<B>,
     certificate: &MultiCertificate,
 ) -> Result<()> {
+    verify_multi_certificate_columns(base, certificate, None)
+}
+
+/// Replay the public pair equations and the eigenvalue-weighted orbit-column
+/// cancellation against the exact subgroup and base used by the index.
+pub fn verify_orbit_certificate<const B: u32>(
+    base: &FactorBase<B>,
+    index: &OrbitPairIndex<B>,
+    certificate: &MultiCertificate,
+) -> Result<()> {
+    if certificate.summands != 2 || !index.matches(base, certificate.order, certificate.generator) {
+        return Err(Error::InvalidCertificate(
+            "cubic certificate does not match the index",
+        ));
+    }
+    verify_multi_certificate_columns(base, certificate, Some(&index.projection))
+}
+
+fn verify_multi_certificate_columns<const B: u32>(
+    base: &FactorBase<B>,
+    certificate: &MultiCertificate,
+    projection: Option<&[(usize, u64)]>,
+) -> Result<()> {
     if !(2..=4).contains(&certificate.summands)
         && !supports_extended_arity::<B>(certificate.summands)
     {
@@ -1273,7 +1377,7 @@ pub fn verify_multi_certificate<const B: u32>(
     let prepared = PreparedSolver::new(base, certificate.order, certificate.generator)?;
     prepared.validate_target(certificate.target)?;
     let n = certificate.order;
-    let min_support = if certificate.summands == 2 || n > 13 {
+    let min_support = if projection.is_none() && (certificate.summands == 2 || n > 13) {
         3
     } else {
         2
@@ -1287,7 +1391,7 @@ pub fn verify_multi_certificate<const B: u32>(
         ));
     }
     let mut seen = BTreeSet::new();
-    let mut columns = vec![0; base.representatives().len()];
+    let mut columns = vec![0; projection.map_or(base.representatives().len(), |p| p.len() / 3)];
     let (mut a, mut b) = (0, 0);
     for (row, &weight) in certificate.relations.iter().zip(&certificate.weights) {
         if weight >= n || !prepared.check_multi_row(certificate.summands, certificate.target, *row)
@@ -1313,7 +1417,12 @@ pub fn verify_multi_certificate<const B: u32>(
             }
         };
         for term in row.decomposition.summands() {
-            columns[term.index] = add_mod(columns[term.index], signed(term.negative), n);
+            let (index, coefficient) = projection.map_or((term.index, 1), |p| p[term.index]);
+            columns[index] = add_mod(
+                columns[index],
+                mul_mod(coefficient, signed(term.negative), n),
+                n,
+            );
         }
         a = sub_mod(a, mul_mod(weight, row.a, n), n);
         b = sub_mod(b, mul_mod(weight, row.b, n), n);

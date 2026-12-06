@@ -343,11 +343,30 @@ impl SparseSystem {
         b: u64,
         index: usize,
     ) -> Result<Option<Dependency>> {
+        self.insert_with_columns(row, a, b, index, None)
+    }
+
+    pub(crate) fn insert_with_columns(
+        &mut self,
+        row: MultiSignedRelation,
+        a: u64,
+        b: u64,
+        index: usize,
+        columns: Option<&[(usize, u64)]>,
+    ) -> Result<Option<Dependency>> {
         let n = self.modulus;
         let mut raw = [(0usize, 0u64); MAX_SUMMANDS];
         let summands = row.summands();
         for (slot, term) in raw.iter_mut().zip(summands) {
-            *slot = (term.index, if term.negative { n - 1 } else { 1 });
+            let (index, coefficient) = columns.map_or((term.index, 1), |cols| cols[term.index]);
+            *slot = (
+                index,
+                if term.negative {
+                    n - coefficient
+                } else {
+                    coefficient
+                },
+            );
         }
         let arity = summands.len();
         for i in 1..arity {
