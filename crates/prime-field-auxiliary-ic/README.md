@@ -395,3 +395,10 @@ multiplicities. Pass the rows to
 `false` builds the same ordered base without forming the seed rows.
 The paired experiment and Lean identities are in
 `experiments/prime-field-auxiliary-ic/torus-cubic-local-20261206`.
+
+For arity three, `PairIndex::with_three_residuals` can prepare the
+two signs together with `ThreeResiduals::PairedX`. The experimental
+`ThreeResiduals::Cubic` route shares a denominator across the complete
+horizontal orbit and checks the seed rows before preparing it. The cold
+comparison against paired-x batches and generic solvers is in
+`experiments/prime-field-auxiliary-ic/torus-cubic-residuals-20261206`.
