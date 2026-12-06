@@ -472,7 +472,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             None,
             &[],
             Some(OrbitSearch {
-                action: action,
+                action,
                 projection: &columns.projection,
                 partial: None,
             }),
