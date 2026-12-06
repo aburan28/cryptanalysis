@@ -2,6 +2,7 @@ use crate::field::{add_mod, is_prime, mul_mod, sub_mod};
 use crate::graph::{GainGraph, SparseSystem};
 use crate::half_sum_index::supports_extended_arity;
 use crate::phases::{Phase, Profiler, Recorder};
+use crate::TorusRatioOracle;
 use crate::{
     Backend, BatchScratch, Error, FactorBase, MultiSignedRelation, OrbitPairIndex, PairIndex,
     PairIndexStats, Point, Result, SearchPhases, SignedRelation,
@@ -397,7 +398,64 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |_, q| index.decompose(q),
             None,
             &[],
-            Some(index),
+            Some((index.action, &index.projection)),
+        )
+    }
+
+    /// Recover using table-free ratio decomposition, with the same checked
+    /// folded columns and orbit walk as the indexed path.
+    pub fn solve_two_with_ratio_oracle(
+        &self,
+        target: Point,
+        config: &Config,
+        oracle: &TorusRatioOracle<'_, B>,
+    ) -> Result<MultiSolveOutcome> {
+        if !oracle.matches(self.base, self.order, self.generator) {
+            return Err(Error::Invalid("ratio oracle does not match solver base"));
+        }
+        self.search_multi_with(
+            2,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |_, q| oracle.decompose(q),
+            None,
+            &[],
+            Some((oracle.action, &oracle.projection)),
+        )
+    }
+
+    /// Recover on an orbit-closed base by scanning signed residuals.
+    /// This control uses the same folded columns and orbit walk as the
+    /// pair index and ratio oracle without either target-independent table.
+    pub fn solve_two_by_orbit_scan(
+        &self,
+        target: Point,
+        config: &Config,
+        action: crate::CubicAction<B>,
+    ) -> Result<MultiSolveOutcome> {
+        if action.order != self.order || action.generator != self.generator {
+            return Err(Error::Invalid(
+                "cubic action does not match solver subgroup",
+            ));
+        }
+        let columns = action.columns(self.base)?;
+        let mut workspace = self.base.workspace();
+        self.search_multi_with(
+            2,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |m, q| self.base.decompose_multi_inner(m, q, &mut workspace),
+            None,
+            &[],
+            Some((action, &columns.projection)),
         )
     }
 
@@ -693,7 +751,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         mut decompose: D,
         mut batch_decompose: Option<&mut BatchDecompose<'_>>,
         seed_rows: &[MultiRelation],
-        orbit: Option<&OrbitPairIndex<B>>,
+        orbit: Option<(crate::CubicAction<B>, &[(usize, u64)])>,
     ) -> Result<MultiSolveOutcome> {
         if !(2..=4).contains(&summands)
             && !(batch_decompose.is_some() && supports_extended_arity::<B>(summands))
@@ -736,7 +794,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         let mut jump_points = [None; 32];
         let mut jump_a = [0; 32];
         let mut jump_b = [0; 32];
-        let jump_count = if let Some(index) = orbit {
+        let jump_count = if let Some((action, _)) = orbit {
             let mut alpha = rng.below(self.order);
             let beta = rng.below(self.order - 1) + 1;
             let jump = curve.add_inner(
@@ -753,8 +811,8 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             // The checked automorphism supplies six public jumps from
             // one scalar combination and their known coefficients.
             for rotation in 0..3 {
-                let point = index.action.rotate(jump, rotation)?;
-                let eigenvalue = index.action.eigenvalue_power(rotation);
+                let point = action.rotate(jump, rotation)?;
+                let eigenvalue = action.eigenvalue_power(rotation);
                 let a = mul_mod(alpha, eigenvalue, self.order);
                 let b = mul_mod(beta, eigenvalue, self.order);
                 jump_points[2 * rotation] = Some(point);
@@ -776,7 +834,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             }
             32
         };
-        let projection = orbit.map(|index| index.projection.as_slice());
+        let projection = orbit.map(|(_, projection)| projection);
         let lanes = config.walk_lanes;
         let mut points = vec![None; lanes];
         let mut a = vec![0; lanes];
@@ -1362,6 +1420,22 @@ pub fn verify_orbit_certificate<const B: u32>(
         ));
     }
     verify_multi_certificate_columns(base, certificate, Some(&index.projection))
+}
+
+/// Replay a certificate from the implicit torus oracle against its checked
+/// orbit columns and original signed point equations.
+pub fn verify_ratio_certificate<const B: u32>(
+    base: &FactorBase<B>,
+    oracle: &TorusRatioOracle<'_, B>,
+    certificate: &MultiCertificate,
+) -> Result<()> {
+    if certificate.summands != 2 || !oracle.matches(base, certificate.order, certificate.generator)
+    {
+        return Err(Error::InvalidCertificate(
+            "ratio certificate does not match the oracle",
+        ));
+    }
+    verify_multi_certificate_columns(base, certificate, Some(&oracle.projection))
 }
 
 fn verify_multi_certificate_columns<const B: u32>(
