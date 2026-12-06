@@ -10,6 +10,7 @@
 mod circuit;
 mod field;
 mod graph;
+mod half_sum_index;
 mod kernel;
 mod pair_index;
 mod phases;
@@ -20,6 +21,7 @@ pub use circuit::{
     RandomBaseStats, SignedRelation, SignedTerm,
 };
 pub use field::{BatchScratch, Curve, Point};
+pub use half_sum_index::ToyHalfSumIndex;
 pub use pair_index::{
     FixedPrefix, PairIndex, PairIndexStats, PairWorkspace, PrefixBatchStats, PrefixSplitStats,
 };
@@ -29,6 +31,8 @@ pub use solve::{
     MultiCertificate, MultiRelation, MultiSolveOutcome, PreparedSolver, Relation, SearchStats,
     SolveOutcome, StopReason,
 };
+
+const MAX_SUMMANDS: usize = 9;
 
 /// Invalid parameters, unsupported execution, or a rejected certificate.
 #[derive(Clone, Debug, PartialEq, Eq)]
