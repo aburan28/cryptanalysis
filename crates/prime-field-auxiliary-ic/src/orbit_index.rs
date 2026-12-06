@@ -87,6 +87,55 @@ impl<const B: u32> CubicAction<B> {
         self.eigenvalue[rotation % 3]
     }
 
+    pub(crate) fn has_full_group(&self) -> bool {
+        self.cofactor == 1
+    }
+
+    pub(crate) fn columns(&self, base: &FactorBase<B>) -> Result<OrbitColumns> {
+        let points = base.representatives();
+        if base.curve() != self.curve || points.len() > 4096 || points.len() % 3 != 0 {
+            return Err(Error::Invalid("invalid cubic pair-index base"));
+        }
+        let count = points.len() / 3;
+        let mut ids = BTreeMap::new();
+        let mut groups = vec![[0; 3]; count];
+        let mut filled = vec![[false; 3]; count];
+        let mut projection = Vec::with_capacity(points.len());
+        let mut orientation = Vec::with_capacity(points.len());
+        for (i, &point) in points.iter().enumerate() {
+            let (key, inverse_rotation, negative) = self.normalize(point);
+            if key == 0 || negative || point.y() == 0 {
+                return Err(Error::Invalid(
+                    "cubic pair index needs free canonical orbits",
+                ));
+            }
+            let next = ids.len();
+            let group = *ids.entry(key).or_insert(next);
+            if group >= count {
+                return Err(Error::Invalid("factor base lacks complete cubic orbits"));
+            }
+            let rotation = (3 - inverse_rotation) % 3;
+            groups[group][rotation] = i;
+            filled[group][rotation] = true;
+            projection.push((group, self.eigenvalue[rotation]));
+            orientation.push((group, rotation));
+        }
+        if filled.iter().flatten().any(|&present| !present) {
+            return Err(Error::Invalid("factor base lacks complete cubic orbits"));
+        }
+        for columns in &groups {
+            let y = points[columns[0]].y();
+            if columns.iter().any(|&i| points[i].y() != y) {
+                return Err(Error::Invalid("inconsistent cubic orbit ordinate"));
+            }
+        }
+        Ok(OrbitColumns {
+            groups,
+            projection,
+            orientation,
+        })
+    }
+
     /// Build the orbit-closed split-torus base by lifting one abscissa per
     /// cubic coset and clearing the certified cofactor.
     pub fn torus_base(&self, degree: u32) -> Result<FactorBase<B>> {
@@ -171,6 +220,12 @@ impl<const B: u32> CubicAction<B> {
     }
 }
 
+pub(crate) struct OrbitColumns {
+    groups: Vec<[usize; 3]>,
+    pub(crate) projection: Vec<(usize, u64)>,
+    orientation: Vec<(usize, usize)>,
+}
+
 type Pair = [SignedTerm; 2];
 
 /// Bounded pair table with one witness per rotation-and-negation class.
@@ -188,40 +243,16 @@ impl<const B: u32> OrbitPairIndex<B> {
     /// each expanded column's orbit index and checked eigenvalue weight.
     pub fn new(base: &FactorBase<B>, action: CubicAction<B>, max_pairs: usize) -> Result<Self> {
         let points = base.representatives();
-        if base.curve() != action.curve || points.len() > 4096 || points.len() % 3 != 0 {
-            return Err(Error::Invalid("invalid cubic pair-index base"));
-        }
         let count = points.len() / 3;
         let constructed = 3 * count * count;
-        if constructed > max_pairs {
+        if points.len() > 4096 || constructed > max_pairs {
             return Err(Error::ResourceLimit("cubic pair index reservation"));
         }
-        let mut ids = BTreeMap::new();
-        let mut groups = vec![[0; 3]; count];
-        let mut filled = vec![[false; 3]; count];
-        let mut projection = Vec::with_capacity(points.len());
-        let mut orientation = Vec::with_capacity(points.len());
-        for (i, &point) in points.iter().enumerate() {
-            let (key, inverse_rotation, negative) = action.normalize(point);
-            if key == 0 || negative || point.y() == 0 {
-                return Err(Error::Invalid(
-                    "cubic pair index needs free canonical orbits",
-                ));
-            }
-            let next = ids.len();
-            let group = *ids.entry(key).or_insert(next);
-            if group >= count {
-                return Err(Error::Invalid("factor base lacks complete cubic orbits"));
-            }
-            let rotation = (3 - inverse_rotation) % 3;
-            groups[group][rotation] = i;
-            filled[group][rotation] = true;
-            projection.push((group, action.eigenvalue[rotation]));
-            orientation.push((group, rotation));
-        }
-        if filled.iter().flatten().any(|&present| !present) {
-            return Err(Error::Invalid("factor base lacks complete cubic orbits"));
-        }
+        let OrbitColumns {
+            groups,
+            projection,
+            orientation,
+        } = action.columns(base)?;
         let rotations = orientation
             .into_iter()
             .map(|(group, r)| {
@@ -232,11 +263,6 @@ impl<const B: u32> OrbitPairIndex<B> {
                 ]
             })
             .collect::<Vec<_>>();
-        for (i, columns) in rotations.iter().enumerate() {
-            if columns.iter().any(|&j| points[i].y() != points[j].y()) {
-                return Err(Error::Invalid("inconsistent cubic orbit ordinate"));
-            }
-        }
         let mut table =
             HashMap::with_capacity_and_hasher(constructed, BuildHasherDefault::default());
         let mut left = Vec::with_capacity(constructed);

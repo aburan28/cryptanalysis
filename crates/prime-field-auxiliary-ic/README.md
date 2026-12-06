@@ -413,3 +413,13 @@ orbit weights. Use `PreparedSolver::solve_two_with_orbit_index`
 and replay its certificate with `verify_orbit_certificate`. The
 comparison against the plain index, folded random and orbit BSGS
 is in `experiments/prime-field-auxiliary-ic/torus-orbit-index-20261206`.
+
+`TorusRatioOracle` provides an alternative two-summand oracle for a
+multiplicative subgroup base on a full prime-order toy curve.
+`PreparedSolver::solve_two_with_ratio_oracle` uses a quartic gcd to
+find the possible columns and replays their signed point sums, with
+the same column folding and walk as the indexed route. Use
+`verify_ratio_certificate` to check its folded certificate.
+`solve_two_by_orbit_scan` provides the direct table-free control.
+See `experiments/prime-field-auxiliary-ic/torus-implicit-pairs-20261206`
+for the paired comparison.

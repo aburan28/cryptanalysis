@@ -17,6 +17,7 @@ mod pair_index;
 mod phases;
 mod solve;
 mod split_cubic;
+mod torus_ratio;
 
 pub use circuit::{
     AuxiliaryMap, Backend, CandidateWorkspace, FactorBase, FactorBaseEncoding, MultiSignedRelation,
@@ -32,11 +33,12 @@ pub use pair_index::{
 pub use phases::SearchPhases;
 pub use solve::{
     solve, solve_multi, verify_certificate, verify_multi_certificate, verify_orbit_certificate,
-    Certificate, Config, MultiCertificate, MultiRelation, MultiSolveOutcome, PreparedSolver,
-    Relation, SearchStats, SolveOutcome, StopReason,
+    verify_ratio_certificate, Certificate, Config, MultiCertificate, MultiRelation,
+    MultiSolveOutcome, PreparedSolver, Relation, SearchStats, SolveOutcome, StopReason,
 };
 
 pub use split_cubic::CubicTorusBase;
+pub use torus_ratio::TorusRatioOracle;
 
 const MAX_SUMMANDS: usize = 9;
 
