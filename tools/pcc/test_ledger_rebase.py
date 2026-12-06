@@ -138,7 +138,7 @@ class RebaseTests(Base):
         self.assertEqual(self.run_tool("--check").returncode, 3)
         r = self.run_tool()
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("own entries: 3", r.stdout)
+        self.assertIn("own entries to re-chain: 3", r.stdout)
         for _, b in own:
             self.assertIn(b["claim_id"], r.stdout)
         new, tgt = load(self.ledger), load(main)
@@ -290,7 +290,7 @@ class RefusalTests(Base):
         self.assert_valid(entries)
         self.set_main(main)
         self.set_work(self.write_entries("rewrite.jsonl", entries))
-        self.refused(reason="rewrites target history")
+        self.refused(reason="possible rewrite of target history")
 
     def test_duplicate_claim_id_different_body_refused(self):
         base = self.make_base()
@@ -312,10 +312,54 @@ class RefusalTests(Base):
         self.set_work(branch)
         r = self.run_tool()
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("skipped: PCC-TEST-shared already in the target", r.stdout)
+        self.assertIn("skipped: PCC-TEST-shared already in target", r.stdout)
         new = load(self.ledger)
         self.assertEqual(len(new), len(load(main)) + 1)
         self.assertEqual(new[-1]["body"], claim_body("own"))
+
+    def test_same_second_concurrent_notes_are_a_fork_not_a_rewrite(self):
+        base = self.make_base()
+        main, branch = self.copy_of(base, "main.jsonl"), self.copy_of(base, "branch.jsonl")
+        build(main, [("note", note_body("main-side"))])
+        build(branch, [("note", note_body("branch-side"))])
+        me, be = load(main)[-1], load(branch)[-1]
+        self.assertEqual(me["seq"], be["seq"])
+        be["at"] = me["at"]  # same second, same type, same seq, different body
+        be["hash"] = pcc.entry_hash(be)
+        entries = load(branch)[:-1] + [be]
+        p = self.scratch / "same-second.jsonl"
+        p.write_text("".join(json.dumps(e, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
+                             for e in entries), encoding="utf-8")
+        self.set_main(main)
+        self.set_work(p)
+        r = self.run_tool()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        new = load(self.ledger)
+        self.assert_valid(new)
+        self.assertEqual(len(new), len(load(main)) + 1)
+        self.assertEqual(new[-1]["body"], note_body("branch-side"))
+        self.assertEqual(new[-2]["body"], note_body("main-side"))
+
+    def test_rechained_note_and_verdict_skipped_by_content(self):
+        base = self.make_base()
+        branch = self.copy_of(base, "branch.jsonl")  # holds the old copies at the old position
+        build(branch, [("note", note_body("n")), ("verdict", {"claim_id": "PCC-TEST-v", "standing": "x"}),
+                       ("claim", claim_body("own"))])
+        main = self.copy_of(base, "main.jsonl")
+        build(main, claims("m", 2))  # main moved on; the copies now sit at a different seq
+        for e in load(branch)[len(load(base)):len(load(base)) + 2]:
+            pcc.append_entry(main, e["type"], e["body"])
+        self.set_main(main)
+        self.set_work(branch)
+        r = self.run_tool()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(r.stdout.count("already in target"), 2, r.stdout)
+        new = load(self.ledger)
+        self.assert_valid(new)
+        self.assertEqual(len(new), len(load(main)) + 1)
+        self.assertEqual(new[-1]["body"], claim_body("own"))
+        self.assertEqual(sum(1 for e in new if e["type"] == "verdict"), 1)
+        self.assertEqual(sum(1 for e in new if e["body"] == note_body("n")), 1)
 
     def test_broken_target_refused(self):
         base = self.make_base()
