@@ -1,0 +1,3 @@
+2026-12-05T22:16:33Z
+resume 2026-12-06T00:13:13Z: target 185/worker, max-seconds 5400
+order phase stopped by me at 00:53:24Z with 711 relation lines (target 185/worker not reached by seeds 2 and 3); dlp workers 13,14 added
