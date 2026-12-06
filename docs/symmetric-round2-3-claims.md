@@ -52,6 +52,8 @@ Round 3 (cryptanalysis PRs #2123, #2134, #2137, #2139, #2136, #2140, #2127):
 |---|---|
 | R3a: `symmetric::serpent` passes NESSIE and all 12 Crypto++ vectors; `serpent128` is standard Serpent | `symmetric/serpent.rs` tests; `sym_ir/primitives/serpent.rs` tests |
 | R3a: SKINNY-64 and GIFT-64 minimum active S-boxes agree between the value and SAT engines wherever both finish | `trails/skinny_gift_tests.rs` |
-| R3b: a 25-step SHA-256 semi-free-start colliding pair (chaining value `9184e916…`; words W8, W9, W11 differ by the dense delta 0x27f42515); one 9-step local collision cannot pass 25 | `hash/dense_lc.rs` `pinned_dense_pair_collides_at_25_not_26`; `problems/sha256-sfs-beyond-25-steps.md` |
-| R3c: AES-128 4-round best differential trail weight 150, optimal (25 active S-boxes of weight 6, pattern 4,1,4,16) | `trails/pattern_split.rs` module docs; `trails/pattern_split_tests.rs` |
+| R3b: a 25-step SHA-256 semi-free-start colliding pair (chaining value `9184e916…`; words W8, W9, W11 differ by the dense delta 0x27f42515); one 9-step local collision cannot pass 25 | `hash/dense_lc.rs` `pinned_dense_pair_collides_at_25_not_26`; `problems/sha256-sfs-beyond-25-steps.md` `[pcc:PCC-20261206-75f79c]` |
+| R3c: AES-128 4-round best differential trail weight 150, optimal (25 active S-boxes of weight 6, pattern 4,1,4,16) | `trails/pattern_split.rs` module docs; `trails/pattern_split_tests.rs` `aes_four_round_weight_150_trail_witness` `[pcc:PCC-20261206-01eb98]` |
 | R3d: SIMON32 figures match Todo and Morii (FSE 2016) in the analysis frame; ChaCha PNB figures are consistent with Aumasson et al. (FSE 2008) within about one bit and are not a reproduction | `docs/symmetric-source-check.md` |
+
+2026-12-06: registered under the non-ECDLP form, #2315.
