@@ -131,6 +131,17 @@ the tool is `tools/pcc/pcc.py` (byte-identical across the lab's repositories;
 - **The ledger is append-only.** `pcc ledger verify --base origin/main` runs
   on every pull request: the base ledger must be a prefix of the head's and
   every hash link must hold. Never edit or rewrite `pcc/ledger.jsonl`.
+
+  **Merging a branch that appended ledger entries.** Run
+  `python3 tools/pcc/ledger_rebase.py --onto origin/main` before merging main
+  or pushing (`--check` diagnoses: exit 0 valid extension, 3 needs a rebase).
+  Never resolve a `pcc/ledger.jsonl` conflict by keeping both sides: that
+  concatenates forks, `ledger verify` fails and appends are refused
+  (`docs/pcc-ledger-rechain-2026-12-05.md`). The tool re-chains only the
+  branch's own entries onto main's tip (new `seq`/`prev`/`hash`; `type`, `at`,
+  `body`, `sig` untouched), and never rewrites history that main already has.
+  It refuses edited entries, rewritten history and a claim id whose body
+  differs from main's. Commit the rewritten ledger with the work.
 - **Bypasses are recorded.** `CHECKPOINT_SKIP=<reason>` still works, and the
   hook now appends a `bypass` entry to the ledger and pushes a checkpoint
   before the command runs. Commit the ledger with the work.
