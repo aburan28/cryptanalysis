@@ -24,26 +24,31 @@ superelliptic ideal arithmetic (non-hyperelliptic for `m ≥ 3`, `g ≥ 5`).
 >    [`panel/`](panel/) keep their original key `order` so the data is not
 >    rewritten. The planted logarithms, which are verified by a scalar
 >    multiplication, are unaffected.
-> 2. **The 2026-11-21 indices used a flawed minor selection.** `lattice_index`
->    took the gcd of three random maximal minors; when most random row subsets
->    are singular it kept the one or two nonsingular minors, so it could
->    return a large multiple of the index. Found on 2026-12-05 while
->    re-collecting 138 relations (new collector) on the genus-23 F₃ curve of
->    the table: with the old selection the full set gave 103457735104
->    (37 bits), a random 70% subset gave exactly twice that, and a random 85%
->    subset gave a 349-bit number (a multiple of it); with the new selection all three give
->    103457735104. The 2026-11-21 table reports 38 bits for this curve from a
->    different, smaller sample (107 relations), so that difference cannot be
->    pinned on the selection alone. The old-selection values were observed
->    interactively and cannot be rerun without the pre-fix source
+> 2. **The 2026-11-21 indices came from a noisy computation.** `lattice_index`
+>    took the gcd of only **three** maximal minors, drawn as random row
+>    subsets. That fails in two ways. (a) When most random subsets are
+>    singular it kept the one or two nonsingular minors and returned a large
+>    multiple of the index. (b) Even with nonsingular minors, the gcd of three
+>    minors carries a spurious common factor with probability about 17%
+>    (`1 − 1/ζ(3)`), against 0.02% for twelve. Evidence, 2026-12-05, on the
+>    genus-23 F₃ curve of the table with 138 to 143 re-collected relations:
+>    the old selection gave a 349-bit number on an 85% subset and exactly
+>    twice the index on a 70% subset; the new selection with three minors
+>    left four of five subset indices different from the full one; with
+>    twelve minors all five subsets (95% to 70%) and the full set give
+>    103457735104 (37 bits). The 2026-11-21 table reports 38 bits for this
+>    curve from a different, smaller sample (107 relations), so that
+>    difference cannot be pinned on one cause. The earlier values were
+>    observed interactively and cannot be rerun without the pre-fix source
 >    (`5678445e`); the relations are kept in
->    [`evidence/g23-index-20261205/`](evidence/g23-index-20261205/) and the
->    failure class is pinned by the unit test `lattice_index_survives_repeated_rows`.
->    Rows below were **not** recomputed unless marked; treat their index bits
->    as candidates that may be inflated multiples. `lattice_index` now picks
->    rows independent modulo `2^61 − 1`, so every minor is nonsingular, and
->    `highgenus_order merge-order` reports the index of random 70% and 85%
->    subsets next to the full one.
+>    [`evidence/g23-index-20261205/`](evidence/g23-index-20261205/) and
+>    failure (a) is pinned by the unit test `lattice_index_survives_repeated_rows`.
+>    Rows below were **not** recomputed unless marked; treat their index
+>    bits as candidates that may be inflated multiples. `lattice_index` now
+>    picks rows independent modulo `2^61 − 1`, and
+>    `highgenus_order merge-order` uses twelve minors by default and reports
+>    the index of random 95%, 90%, 85%, 80% and 70% subsets next to the full
+>    one.
 
 ## Pollard rho on planted instances (known prime subgroup order)
 
