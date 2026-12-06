@@ -1,0 +1,30 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-06T00:52:02Z",
+ "id": "PCC-20261206-630bdd",
+ "kind": "statement",
+ "producer": {
+  "commit": "f1c2d835fb88b4137ffc79aed475b4a9a03cd3c4",
+  "model": "",
+  "session": "session_01AXUKfXSiRmso6AkEV8miQc"
+ },
+ "proofs": [
+  {
+   "kind": "attestation",
+   "subject": {
+    "path": "suite/src/cryptanalysis/sym_techniques/hash/dense_lc.rs",
+    "sha256": "78be89322c016b706dc7d7a8f9bd94ddb190d8009568783e824cb0b8cbcad392"
+   }
+  },
+  {
+   "kind": "attestation",
+   "subject": {
+    "path": "problems/sha256-sfs-beyond-25-steps.md",
+    "sha256": "30a73295968c6797b50044c52d2b1874e136cf196650a38223b2eef5a9f10014"
+   }
+  }
+ ],
+ "schema": "pcc.claim/v1",
+ "scope": "Round-3 symmetric cryptanalysis (workspace plan section 9, R3b). Non-ECDLP result; no curve, point or scalar is involved, so the coordinate-input gate of AGENTS.md section 2 does not apply.",
+ "statement": "SHA-256 compression function, semi-free-start setting: a 25-step collision exists. Chaining value 9184e9167e7a9804bd6401d0b65b9ce20a19f53a287e8248486297b2021fa380 with the two 64-byte message blocks pinned in hash/dense_lc.rs (test pinned_dense_pair_collides_at_25_not_26; the blocks differ in words W8, W9, W11 by a dense delta 0x27f42515, the unique nonzero fixed point of sigma0) gives equal 25-step outputs and unequal 26-step outputs. Verified by the crate IR, the crate's u32 reference, a standalone SHA-256 in the test with its own constants, and the orchestrator's own implementation checked against hashlib. A single 9-step local collision cannot pass 25 steps (sigma0 and sigma1 are bijections), so 25 is tight for that family. Results of the symmetric round 3 (R3b), cryptanalysis PRs #2137 and #2139."
+}
