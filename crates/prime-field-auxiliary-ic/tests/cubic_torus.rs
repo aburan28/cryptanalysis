@@ -85,3 +85,55 @@ fn cubic_seeded_and_unseeded_recovery_replay_the_same_log() {
         verify_multi_certificate(&cubic.base, &certificate).unwrap();
     }
 }
+
+#[test]
+fn batched_residual_plans_return_the_same_first_witness_on_every_toy_point() {
+    use prime_field_auxiliary_ic::ThreeResiduals;
+
+    let p = 127;
+    for b in [0, 3, 38] {
+        let curve = Curve::<7>::new(p - 3, b).unwrap();
+        let torus = CubicTorusBase::build(curve, 42, true).unwrap();
+        let ordinary = PairIndex::new(&torus.base, 2048, 3).unwrap();
+        let paired = PairIndex::new(&torus.base, 2048, 3)
+            .unwrap()
+            .with_three_residuals(ThreeResiduals::PairedX)
+            .unwrap();
+        let cubic = PairIndex::new(&torus.base, 2048, 3)
+            .unwrap()
+            .with_three_residuals(ThreeResiduals::Cubic(&torus.seed_rows))
+            .unwrap();
+        let mut ordinary_work = ordinary.workspace();
+        let mut paired_work = paired.workspace();
+        let mut cubic_work = cubic.workspace();
+        let mut hits = 0;
+        for x in 0..p {
+            if let Some(point) = curve.lift_x(x).unwrap() {
+                for target in [point, curve.negate(point).unwrap()] {
+                    let expected = ordinary.decompose(3, target, &mut ordinary_work).unwrap();
+                    assert_eq!(
+                        paired.decompose(3, target, &mut paired_work).unwrap(),
+                        expected
+                    );
+                    assert_eq!(
+                        cubic.decompose(3, target, &mut cubic_work).unwrap(),
+                        expected
+                    );
+                    hits += usize::from(expected.is_some());
+                }
+            }
+        }
+        assert!(hits > 0);
+        let mut bad = torus.seed_rows.clone();
+        bad.push(bad[0]);
+        assert!(PairIndex::new(&torus.base, 2048, 64)
+            .unwrap()
+            .with_three_residuals(ThreeResiduals::Cubic(&bad))
+            .is_err());
+        bad.truncate(1);
+        assert!(PairIndex::new(&torus.base, 2048, 64)
+            .unwrap()
+            .with_three_residuals(ThreeResiduals::Cubic(&bad))
+            .is_err());
+    }
+}

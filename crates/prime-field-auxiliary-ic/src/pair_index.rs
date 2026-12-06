@@ -1,6 +1,8 @@
 //! Retained signed pair witnesses for staged three/four-point decomposition.
+use crate::field::{CubicOrbit, F};
 use crate::{
-    BatchScratch, Curve, Error, FactorBase, MultiSignedRelation, Point, Result, SignedTerm,
+    BatchScratch, Curve, Error, FactorBase, MultiRelation, MultiSignedRelation, Point, Result,
+    SignedTerm,
 };
 use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, Hasher};
@@ -170,6 +172,21 @@ pub struct PrefixBatchStats {
     pub hits: u64,
 }
 
+/// Arithmetic plan for forming all signed residuals at arity three on toy
+/// fields. Both plans retain the usual pair table and group verification.
+pub enum ThreeResiduals<'a> {
+    /// Share one abscissa denominator between the two signs of each point.
+    PairedX,
+    /// Share one denominator across each checked horizontal cubic orbit.
+    /// The rows must partition the base and preserve tangent multiplicities.
+    Cubic(&'a [MultiRelation]),
+}
+
+enum ThreeResidualPlan {
+    PairedX(Vec<Option<Point>>),
+    Cubic(Vec<CubicOrbit>),
+}
+
 /// Reusable pair table, independent of the target and its unknown scalar.
 ///
 /// Every negation class retains all pair witnesses, so overlapping pair
@@ -185,6 +202,7 @@ pub struct PairIndex<const B: u32> {
     x_bitmap_bits: usize,
     identity: Option<usize>,
     chunk: usize,
+    three_residuals: Option<ThreeResidualPlan>,
     stats: PairIndexStats,
 }
 
@@ -271,6 +289,7 @@ impl<const B: u32> PairIndex<B> {
             x_bitmap_bits: bitmap_bits,
             identity: None,
             chunk,
+            three_residuals: None,
             stats: PairIndexStats::default(),
         };
         let mut left = Vec::with_capacity(chunk);
@@ -308,6 +327,72 @@ impl<const B: u32> PairIndex<B> {
         result.flush_build(&mut left, &right, &pairs, &mut batch);
         result.stats.entries = result.entries.len();
         Ok(result)
+    }
+    /// Prepare an alternative arity-three residual calculation on a toy field.
+    /// The caller must include preparation in cold comparisons. Higher and
+    /// lower arities continue to use the standard search.
+    pub fn with_three_residuals(mut self, method: ThreeResiduals<'_>) -> Result<Self> {
+        if B > 19 || self.base.len() > 2048 {
+            return Err(Error::Invalid("three-residual batch exceeds toy limits"));
+        }
+        self.three_residuals = Some(match method {
+            ThreeResiduals::PairedX => ThreeResidualPlan::PairedX(
+                self.base
+                    .iter()
+                    .flat_map(|&p| [Some(self.curve.neg_inner(p)), Some(p)])
+                    .collect(),
+            ),
+            ThreeResiduals::Cubic(rows) => ThreeResidualPlan::Cubic(self.cubic_orbits(rows)?),
+        });
+        Ok(self)
+    }
+
+    fn cubic_orbits(&self, rows: &[MultiRelation]) -> Result<Vec<CubicOrbit>> {
+        if self.curve.coefficients().0 != F::<B>::P - 3 || rows.len() > self.base.len() {
+            return Err(Error::Invalid("invalid cubic orbit plan"));
+        }
+        let mut covered = vec![false; self.base.len()];
+        let mut orbits = Vec::with_capacity(rows.len());
+        for row in rows {
+            let terms: [SignedTerm; 3] = row
+                .decomposition
+                .summands()
+                .try_into()
+                .map_err(|_| Error::Invalid("cubic orbit needs three roots"))?;
+            if row.a != 0
+                || row.b != 0
+                || terms
+                    .iter()
+                    .any(|term| term.negative || term.index >= self.base.len())
+            {
+                return Err(Error::Invalid("cubic orbit needs unsigned base columns"));
+            }
+            let columns = terms.map(|term| term.index);
+            let p = columns.map(|col| self.base[col]);
+            let [x0, x1, x2] = p.map(Point::x);
+            let xsum = F::<B>::add(x0, F::<B>::add(x1, x2));
+            let pair_sum = F::<B>::add(F::<B>::mul(x0, F::<B>::add(x1, x2)), F::<B>::mul(x1, x2));
+            if p[1].y() != p[0].y()
+                || p[2].y() != p[0].y()
+                || xsum != 0
+                || pair_sum != F::<B>::P - 3
+            {
+                return Err(Error::Invalid("cubic orbit roots disagree"));
+            }
+            for (i, &col) in columns.iter().enumerate() {
+                if !columns[..i].contains(&col) && std::mem::replace(&mut covered[col], true) {
+                    return Err(Error::Invalid("overlapping cubic orbits"));
+                }
+            }
+            orbits.push(CubicOrbit {
+                columns,
+                ordinate_squared: F::<B>::sq(p[0].y()),
+            });
+        }
+        if covered.contains(&false) {
+            return Err(Error::Invalid("cubic orbits do not cover the base"));
+        }
+        Ok(orbits)
     }
     fn flush_build(
         &mut self,
@@ -491,39 +576,87 @@ impl<const B: u32> PairIndex<B> {
             if paired_x_filter && workspace.left[i].is_none() {
                 continue;
             }
-            let Some((inner, negative)) = self.find(workspace.left[i]) else {
-                continue;
-            };
-            let (outer, outer_negative) = workspace.meta[i];
-            let outer_count = if m == 3 {
-                1
-            } else {
-                self.entries[outer].witness_count()
-            };
-            for oi in 0..outer_count {
-                for inner_pair in self.entries[inner].witnesses() {
-                    let mut terms = [SignedTerm::default(); 4];
-                    if m == 3 {
-                        terms[0] = SignedTerm {
-                            index: outer,
-                            negative: outer_negative,
-                        };
-                        terms[1..3].copy_from_slice(&flip(*inner_pair, negative));
-                    } else {
-                        terms[..2].copy_from_slice(&flip(
-                            *self.entries[outer].witness(oi),
-                            outer_negative,
-                        ));
-                        terms[2..].copy_from_slice(&flip(*inner_pair, negative));
-                    }
-                    if let Some(row) = self.accepted(target, &terms[..m as usize], workspace)? {
-                        return Ok(Some(row));
-                    }
+            if let Some(row) =
+                self.match_residual(m, target, workspace.meta[i], workspace.left[i], workspace)?
+            {
+                return Ok(Some(row));
+            }
+        }
+        Ok(None)
+    }
+
+    fn match_residual(
+        &self,
+        m: u8,
+        target: Point,
+        (outer, outer_negative): (usize, bool),
+        residual: Option<Point>,
+        workspace: &mut PairWorkspace,
+    ) -> Result<Option<MultiSignedRelation>> {
+        let Some((inner, negative)) = self.find(residual) else {
+            return Ok(None);
+        };
+        let outer_count = if m == 3 {
+            1
+        } else {
+            self.entries[outer].witness_count()
+        };
+        for oi in 0..outer_count {
+            for inner_pair in self.entries[inner].witnesses() {
+                let mut terms = [SignedTerm::default(); 4];
+                if m == 3 {
+                    terms[0] = SignedTerm {
+                        index: outer,
+                        negative: outer_negative,
+                    };
+                    terms[1..3].copy_from_slice(&flip(*inner_pair, negative));
+                } else {
+                    terms[..2]
+                        .copy_from_slice(&flip(*self.entries[outer].witness(oi), outer_negative));
+                    terms[2..].copy_from_slice(&flip(*inner_pair, negative));
+                }
+                if let Some(row) = self.accepted(target, &terms[..m as usize], workspace)? {
+                    return Ok(Some(row));
                 }
             }
         }
         Ok(None)
     }
+
+    fn probe_three(
+        &self,
+        target: Point,
+        plan: &ThreeResidualPlan,
+        workspace: &mut PairWorkspace,
+    ) -> Result<Option<MultiSignedRelation>> {
+        workspace.left.resize(self.base.len() * 2, None);
+        match plan {
+            ThreeResidualPlan::PairedX(steps) => self.curve.batch_add_paired_x_assume_valid(
+                Some(target),
+                steps,
+                &mut workspace.left,
+                &mut workspace.batch,
+            )?,
+            ThreeResidualPlan::Cubic(orbits) => self.curve.batch_sub_cubic_orbits(
+                target,
+                &self.base,
+                orbits,
+                &mut workspace.left,
+                &mut workspace.batch,
+            ),
+        }
+        workspace.stats.generated_candidates += workspace.left.len() as u64;
+        for i in 0..workspace.left.len() {
+            workspace.stats.lookups += 1;
+            if let Some(row) =
+                self.match_residual(3, target, (i / 2, i % 2 != 0), workspace.left[i], workspace)?
+            {
+                return Ok(Some(row));
+            }
+        }
+        Ok(None)
+    }
+
     /// Recover an exact signed `m=2,3,4` witness, excluding explicit opposite
     /// occurrences of the same base point. Identity pair intermediates and
     /// exceptional additions are handled by the native group arithmetic.
@@ -818,6 +951,11 @@ impl<const B: u32> PairIndex<B> {
                 }
             }
             return Ok(None);
+        }
+        if m == 3 {
+            if let Some(plan) = &self.three_residuals {
+                return self.probe_three(target, plan, workspace);
+            }
         }
         workspace.left.clear();
         workspace.right.clear();
