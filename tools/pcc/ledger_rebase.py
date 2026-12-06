@@ -122,8 +122,10 @@ def claim_index(entries: list[dict]) -> dict[str, list[dict]]:
     return idx
 
 
-def same_content(a: dict, b: dict) -> bool:
-    return all(a.get(k) == b.get(k) for k in ("type", "at", "body", "sig"))
+def content_key(e: dict) -> str:
+    """Identity of an entry's content, independent of seq/prev/hash/at."""
+    return json.dumps([e.get("type"), e.get("body"), e.get("sig")], sort_keys=True,
+                      separators=(",", ":"), ensure_ascii=False)
 
 
 def plan(target_text: str, work_text: str) -> dict:
@@ -146,19 +148,30 @@ def plan(target_text: str, work_text: str) -> dict:
                               "(history reordered); refusing")
 
     tclaims = claim_index(target)
+    tcontent = {content_key(t): i for i, t in enumerate(target)}
     own: list[dict] = []
     skipped: list[str] = []
     seen_own: dict[str, dict] = {}
-    for e in own_raw:
+    for j, e in enumerate(own_raw):
         seq = e["seq"]
-        if seq < len(target):
-            t = target[seq]
-            if t.get("type") == e.get("type") and t.get("at") == e.get("at"):
-                if same_content(t, e):
-                    skipped.append(f"seq {seq} {e['type']} already in target as seq {seq} (re-chained copy)")
-                    continue
-                raise RebaseError(f"working ledger: entry with original seq {seq} rewrites target history "
-                                  f"(same {e['type']} entry at {e['at']}, different body or sig)")
+        # Duplicate by content, any entry type, anywhere in the target (re-chained copies).
+        ti = tcontent.get(content_key(e))
+        if ti is not None:
+            what = str(e["body"]["claim_id"]) if e["type"] == "claim" and isinstance(e.get("body"), dict) \
+                and "claim_id" in e["body"] else f"seq {seq} {e['type']}"
+            skipped.append(f"{what} already in target as seq {ti} (same type, body, sig)")
+            continue
+        # A branch entry at a seq inside the target with a different hash is a concurrent fork
+        # (its predecessor chain was already checked); `at` has one-second resolution so equal
+        # type and `at` proves nothing. Only an edit in place is suspect: the entry after it
+        # is still the target's own copy, unchanged.
+        if seq < len(target) and e["hash"] != target[seq]["hash"] and j + 1 < len(own_raw):
+            nxt = own_raw[j + 1]
+            if nxt["seq"] < len(target) and content_key(nxt) == content_key(target[nxt["seq"]]) \
+                    and (e.get("type"), e.get("at")) == (target[seq].get("type"), target[seq].get("at")):
+                raise RebaseError(f"working ledger: entry with original seq {seq} is a possible rewrite of "
+                                  f"target history (same {e['type']} at {e['at']}, different body or sig, "
+                                  "and the entries after it are the target's unchanged)")
         if e.get("type") == "claim" and isinstance(e.get("body"), dict) and "claim_id" in e["body"]:
             cid = str(e["body"]["claim_id"])
             bh = pcc.sha256_obj(e["body"])
@@ -215,7 +228,11 @@ def describe(p: dict, ref: str) -> list[str]:
         rows.append(f"  fork chains start at working-ledger lines {', '.join(str(i + 1) for i in p['starts'])} "
                     f"(valid prefix {p['starts'][0]} entries)")
     rows.append(f"common prefix with target: {p['common']} entries (fork point seq {p['common']})")
-    rows.append(f"own entries: {len(p['own'])}" + (": " + ", ".join(ids) if ids else ""))
+    if p["extension"]:
+        rows.append("entries beyond the target: " + (f"{len(p['own'])}: " + ", ".join(ids) if ids else "0")
+                    + " (already a valid extension; nothing to re-chain)")
+    else:
+        rows.append(f"own entries to re-chain: {len(p['own'])}" + (": " + ", ".join(ids) if ids else ""))
     rows += [f"skipped: {s}" for s in p["skipped"]]
     rows.append(f"new ledger: {len(p['new'])} entries, chain ok, target is a prefix")
     return rows

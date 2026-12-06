@@ -141,7 +141,9 @@ the tool is `tools/pcc/pcc.py` (byte-identical across the lab's repositories;
   branch's own entries onto main's tip (new `seq`/`prev`/`hash`; `type`, `at`,
   `body`, `sig` untouched), and never rewrites history that main already has.
   It refuses edited entries, rewritten history and a claim id whose body
-  differs from main's. Commit the rewritten ledger with the work.
+  differs from main's. Duplicates (an entry of any type whose type, body and
+  sig are already in main, such as a copy re-chained at another position) are
+  skipped and printed, not appended. Commit the rewritten ledger with the work.
 - **Bypasses are recorded.** `CHECKPOINT_SKIP=<reason>` still works, and the
   hook now appends a `bypass` entry to the ledger and pushes a checkpoint
   before the command runs. Commit the ledger with the work.
