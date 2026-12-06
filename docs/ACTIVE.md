@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Compare table-free multiplicative-ratio pair lookup against exact pair indices and generic solvers on a toy field (Codex, started 2026-12-06, branch codex/auxiliary-torus-implicit-pairs, PR #2326).
+- [x] Compare table-free multiplicative-ratio pair lookup against exact pair indices and generic solvers on a toy field (Codex, 2026-12-06, tracking PR #2326). Coverage and replay matched the exact index. Quartic ratio search did not pass the cold speed tests. Local archives await S3 access.
 - [x] Compare order-three pair-table and column folding against orbit-closed controls on toy fields (Codex, 2026-12-06, tracking PR #2324, results branch codex/auxiliary-torus-orbit-results). The combined folded solver beat the plain control. Folded random matched it and orbit BSGS remained faster. Local archives await S3 access.
 - [x] Compare cubic-orbit residual batches against matched index-calculus and generic solvers on toy fields (Codex, 2026-12-06, tracking PR #2322, results branch codex/auxiliary-torus-cubic-residual-results). Passed against ordinary batches and width-matched random IC at the primary setting. Generic paired-x and square-root controls did not clear the threshold for an orbit speedup. Local archives await S3 access.
 - [x] Test cubic torus trace orbits as target-independent index-calculus seed rows on toy prime fields (Codex, 2026-12-06, tracking PR #2320, result branch codex/auxiliary-torus-cubic-results). The primary cell passed against both matched IC controls, and rho and BSGS remained faster. Local archives await S3 access.
