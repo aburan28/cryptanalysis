@@ -402,3 +402,14 @@ two signs together with `ThreeResiduals::PairedX`. The experimental
 horizontal orbit and checks the seed rows before preparing it. The cold
 comparison against paired-x batches and generic solvers is in
 `experiments/prime-field-auxiliary-ic/torus-cubic-residuals-20261206`.
+
+### Order-three folding on toy curves
+
+`CubicAction` checks a rational cube rotation and its scalar eigenvalue
+on a toy curve with coefficient `a = 0`. It constructs orbit-closed
+split-torus and width-matched random factor bases. `OrbitPairIndex`
+retains one relative exponent per pair and the expanded columns'
+orbit weights. Use `PreparedSolver::solve_two_with_orbit_index`
+and replay its certificate with `verify_orbit_certificate`. The
+comparison against the plain index, folded random and orbit BSGS
+is in `experiments/prime-field-auxiliary-ic/torus-orbit-index-20261206`.
