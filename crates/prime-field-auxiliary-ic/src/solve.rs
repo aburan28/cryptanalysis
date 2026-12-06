@@ -1,7 +1,9 @@
 use crate::field::{add_mod, is_prime, mul_mod, sub_mod};
 use crate::graph::{GainGraph, SparseSystem};
 use crate::half_sum_index::supports_extended_arity;
+use crate::partial_pairs::PartialPairs;
 use crate::phases::{Phase, Profiler, Recorder};
+use crate::PartialCollisionStats;
 use crate::TorusRatioOracle;
 use crate::{
     Backend, BatchScratch, Error, FactorBase, MultiSignedRelation, OrbitPairIndex, PairIndex,
@@ -12,6 +14,12 @@ use std::time::{Duration, Instant};
 
 type BatchDecompose<'a> =
     dyn FnMut(u8, &[Option<Point>]) -> Result<Vec<Option<MultiSignedRelation>>> + 'a;
+
+struct OrbitSearch<'a, const B: u32> {
+    action: crate::CubicAction<B>,
+    projection: &'a [(usize, u64)],
+    partial: Option<&'a mut PartialPairs<B>>,
+}
 
 /// Resource envelope and deterministic public-coefficient sampler.
 #[derive(Clone, Debug)]
@@ -398,7 +406,11 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |_, q| index.decompose(q),
             None,
             &[],
-            Some((index.action, &index.projection)),
+            Some(OrbitSearch {
+                action: index.action,
+                projection: &index.projection,
+                partial: None,
+            }),
         )
     }
 
@@ -424,7 +436,11 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |_, q| oracle.decompose(q),
             None,
             &[],
-            Some((oracle.action, &oracle.projection)),
+            Some(OrbitSearch {
+                action: oracle.action,
+                projection: &oracle.projection,
+                partial: None,
+            }),
         )
     }
 
@@ -455,8 +471,60 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             |m, q| self.base.decompose_multi_inner(m, q, &mut workspace),
             None,
             &[],
-            Some((action, &columns.projection)),
+            Some(OrbitSearch {
+                action: action,
+                projection: &columns.projection,
+                partial: None,
+            }),
         )
+    }
+
+    /// Recover from collisions between orbit-normalized residuals.
+    /// A lane keeps one signed base anchor and advances its residual directly.
+    /// The cap bounds the partial dictionary, and full pair rows are checked
+    /// and replayed using the same folded certificate as the indexed path.
+    pub fn solve_two_by_partial_collisions(
+        &self,
+        target: Point,
+        config: &Config,
+        action: crate::CubicAction<B>,
+        max_partials: usize,
+    ) -> Result<(MultiSolveOutcome, PartialCollisionStats)> {
+        if action.order != self.order || action.generator != self.generator {
+            return Err(Error::Invalid(
+                "cubic action does not match solver subgroup",
+            ));
+        }
+        if !(1..=65_536).contains(&max_partials) || !(1..=1024).contains(&config.walk_lanes) {
+            return Err(Error::Invalid("invalid partial dictionary or lane limit"));
+        }
+        let columns = action.columns(self.base)?;
+        let mut partial = PartialPairs::new(
+            action,
+            &columns,
+            self.base.representatives(),
+            config.walk_lanes,
+            config.seed,
+            max_partials,
+        );
+        let outcome = self.search_multi_with(
+            2,
+            target,
+            config,
+            false,
+            &mut (),
+            Backend::Scalar,
+            false,
+            |_, _| unreachable!("partial path assembles signed pairs"),
+            None,
+            &[],
+            Some(OrbitSearch {
+                action,
+                projection: &columns.projection,
+                partial: Some(&mut partial),
+            }),
+        )?;
+        Ok((outcome, partial.stats))
     }
 
     /// End-to-end recovery with a target-independent signed pair index.
@@ -751,7 +819,7 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         mut decompose: D,
         mut batch_decompose: Option<&mut BatchDecompose<'_>>,
         seed_rows: &[MultiRelation],
-        orbit: Option<(crate::CubicAction<B>, &[(usize, u64)])>,
+        orbit: Option<OrbitSearch<'_, B>>,
     ) -> Result<MultiSolveOutcome> {
         if !(2..=4).contains(&summands)
             && !(batch_decompose.is_some() && supports_extended_arity::<B>(summands))
@@ -794,7 +862,10 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
         let mut jump_points = [None; 32];
         let mut jump_a = [0; 32];
         let mut jump_b = [0; 32];
-        let jump_count = if let Some((action, _)) = orbit {
+        let jump_count = if let Some(OrbitSearch {
+            action, partial, ..
+        }) = &orbit
+        {
             let mut alpha = rng.below(self.order);
             let beta = rng.below(self.order - 1) + 1;
             let jump = curve.add_inner(
@@ -822,7 +893,22 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
                 jump_a[2 * rotation + 1] = sub_mod(0, a, self.order);
                 jump_b[2 * rotation + 1] = sub_mod(0, b, self.order);
             }
-            6
+            if partial.is_some() {
+                // A fixed anchor and one coefficient direction would
+                // attach the same transverse invariant to every occurrence
+                // of that column. The independent generator jumps break it.
+                for rotation in 0..3 {
+                    let point = action.rotate(self.generator, rotation)?;
+                    let a = action.eigenvalue_power(rotation);
+                    jump_points[6 + 2 * rotation] = Some(point);
+                    jump_points[7 + 2 * rotation] = Some(curve.neg_inner(point));
+                    jump_a[6 + 2 * rotation] = a;
+                    jump_a[7 + 2 * rotation] = sub_mod(0, a, self.order);
+                }
+                12
+            } else {
+                6
+            }
         } else {
             for i in 0..32 {
                 jump_a[i] = rng.below(self.order);
@@ -834,19 +920,36 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             }
             32
         };
-        let projection = orbit.map(|(_, projection)| projection);
+        let projection = orbit.as_ref().map(|plan| plan.projection);
+        let mut partial = orbit.and_then(|plan| plan.partial);
         let lanes = config.walk_lanes;
         let mut points = vec![None; lanes];
         let mut a = vec![0; lanes];
         let mut b = vec![0; lanes];
         let mut steps = vec![None; lanes];
-        for i in 0..lanes {
-            a[i] = rng.below(self.order);
-            b[i] = rng.below(self.order);
-            points[i] = curve.add_inner(
-                curve.mul_inner(Some(self.generator), a[i]),
-                curve.mul_inner(Some(target), b[i]),
-            );
+        let mut batch = BatchScratch::default();
+        if let Some(plan) = partial.as_ref() {
+            // Reuse the same public initial combination. Each lane
+            // subtracts its own anchor before taking independent jumps.
+            a.fill(rng.below(self.order));
+            b.fill(rng.below(self.order));
+            points.fill(curve.add_inner(
+                curve.mul_inner(Some(self.generator), a[0]),
+                curve.mul_inner(Some(target), b[0]),
+            ));
+            for (i, step) in steps.iter_mut().enumerate() {
+                *step = Some(plan.negative_anchor(i));
+            }
+            curve.batch_add_inner(&mut points, &steps, &mut batch);
+        } else {
+            for i in 0..lanes {
+                a[i] = rng.below(self.order);
+                b[i] = rng.below(self.order);
+                points[i] = curve.add_inner(
+                    curve.mul_inner(Some(self.generator), a[i]),
+                    curve.mul_inner(Some(target), b[i]),
+                );
+            }
         }
         let columns = projection.map_or(self.base.representatives().len(), |p| p.len() / 3);
         let row_limit = if config.max_relations == 0 {
@@ -896,7 +999,6 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
             stats.matrix_rank = system.rank();
             stats.proof_nodes = system.proof_nodes();
         }
-        let mut batch = BatchScratch::default();
         profiler.enter(Phase::Bookkeeping);
         while stats.queries < config.max_queries {
             if expired() {
@@ -934,20 +1036,31 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
                     break;
                 }
                 stats.queries += 1;
-                let Some(query) = points[i] else {
-                    continue;
-                };
-                stats.circuit_queries += u64::from(circuit_oracle);
-                profiler.enter(Phase::Decomposition);
-                let decomposition = if let Some(ref mut rows) = batch_rows {
-                    rows[i].take()
+                let row = if let Some(plan) = partial.as_mut() {
+                    profiler.enter(Phase::Decomposition);
+                    plan.observe(i, points[i], a[i], b[i])?
                 } else {
-                    decompose(summands, query)?
+                    let Some(query) = points[i] else {
+                        continue;
+                    };
+                    stats.circuit_queries += u64::from(circuit_oracle);
+                    profiler.enter(Phase::Decomposition);
+                    let decomposition = if let Some(ref mut rows) = batch_rows {
+                        rows[i].take()
+                    } else {
+                        decompose(summands, query)?
+                    };
+                    decomposition.map(|decomposition| MultiRelation {
+                        a: a[i],
+                        b: b[i],
+                        decomposition,
+                    })
                 };
                 profiler.enter(Phase::Bookkeeping);
-                let Some(decomposition) = decomposition else {
+                let Some(row) = row else {
                     continue;
                 };
+                let decomposition = row.decomposition;
                 let Some(key) = decomposition.key() else {
                     continue;
                 };
@@ -961,11 +1074,6 @@ impl<'a, const B: u32> PreparedSolver<'a, B> {
                         stats,
                     });
                 }
-                let row = MultiRelation {
-                    a: a[i],
-                    b: b[i],
-                    decomposition,
-                };
                 profiler.enter(Phase::RowValidation);
                 let checked = self.check_multi_row(summands, target, row);
                 profiler.enter(Phase::Bookkeeping);
@@ -1438,6 +1546,25 @@ pub fn verify_ratio_certificate<const B: u32>(
     verify_multi_certificate_columns(base, certificate, Some(&oracle.projection))
 }
 
+/// Replay a table-free partial-collision certificate over checked orbit
+/// columns and the original signed point equations.
+pub fn verify_partial_collision_certificate<const B: u32>(
+    base: &FactorBase<B>,
+    action: crate::CubicAction<B>,
+    certificate: &MultiCertificate,
+) -> Result<()> {
+    if certificate.summands != 2
+        || action.order != certificate.order
+        || action.generator != certificate.generator
+    {
+        return Err(Error::InvalidCertificate(
+            "partial certificate does not match the action",
+        ));
+    }
+    let columns = action.columns(base)?;
+    verify_multi_certificate_columns(base, certificate, Some(&columns.projection))
+}
+
 fn verify_multi_certificate_columns<const B: u32>(
     base: &FactorBase<B>,
     certificate: &MultiCertificate,
@@ -1525,7 +1652,7 @@ impl SplitMix64 {
         z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
         z ^ (z >> 31)
     }
-    fn below(&mut self, modulus: u64) -> u64 {
+    pub(crate) fn below(&mut self, modulus: u64) -> u64 {
         let threshold = modulus.wrapping_neg() % modulus;
         loop {
             let value = self.next();

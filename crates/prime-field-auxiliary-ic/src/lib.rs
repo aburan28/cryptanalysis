@@ -14,6 +14,7 @@ mod half_sum_index;
 mod kernel;
 mod orbit_index;
 mod pair_index;
+mod partial_pairs;
 mod phases;
 mod solve;
 mod split_cubic;
@@ -30,11 +31,13 @@ pub use pair_index::{
     FixedPrefix, PairIndex, PairIndexStats, PairWorkspace, PrefixBatchStats, PrefixSplitStats,
     ThreeResiduals,
 };
+pub use partial_pairs::PartialCollisionStats;
 pub use phases::SearchPhases;
 pub use solve::{
     solve, solve_multi, verify_certificate, verify_multi_certificate, verify_orbit_certificate,
-    verify_ratio_certificate, Certificate, Config, MultiCertificate, MultiRelation,
-    MultiSolveOutcome, PreparedSolver, Relation, SearchStats, SolveOutcome, StopReason,
+    verify_partial_collision_certificate, verify_ratio_certificate, Certificate, Config,
+    MultiCertificate, MultiRelation, MultiSolveOutcome, PreparedSolver, Relation, SearchStats,
+    SolveOutcome, StopReason,
 };
 
 pub use split_cubic::CubicTorusBase;
