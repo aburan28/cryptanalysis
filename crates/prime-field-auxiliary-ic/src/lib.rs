@@ -15,6 +15,7 @@ mod kernel;
 mod pair_index;
 mod phases;
 mod solve;
+mod split_cubic;
 
 pub use circuit::{
     AuxiliaryMap, Backend, CandidateWorkspace, FactorBase, FactorBaseEncoding, MultiSignedRelation,
@@ -31,6 +32,8 @@ pub use solve::{
     MultiCertificate, MultiRelation, MultiSolveOutcome, PreparedSolver, Relation, SearchStats,
     SolveOutcome, StopReason,
 };
+
+pub use split_cubic::CubicTorusBase;
 
 const MAX_SUMMANDS: usize = 9;
 

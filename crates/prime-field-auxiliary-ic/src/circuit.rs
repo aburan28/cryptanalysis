@@ -517,7 +517,7 @@ impl<const B: u32> FactorBase<B> {
         }
         Ok(root.min(F::<B>::P - root))
     }
-    fn assemble(
+    pub(crate) fn assemble(
         curve: Curve<B>,
         mut points: Vec<Point>,
         roots: usize,
