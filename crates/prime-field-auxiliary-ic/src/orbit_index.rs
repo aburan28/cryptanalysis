@@ -226,6 +226,25 @@ pub(crate) struct OrbitColumns {
     orientation: Vec<(usize, usize)>,
 }
 
+impl OrbitColumns {
+    pub(crate) fn representatives(&self) -> impl Iterator<Item = usize> + '_ {
+        self.groups.iter().map(|columns| columns[0])
+    }
+
+    pub(crate) fn rotations(&self) -> Vec<[usize; 3]> {
+        self.orientation
+            .iter()
+            .map(|&(group, r)| {
+                [
+                    self.groups[group][r],
+                    self.groups[group][(r + 1) % 3],
+                    self.groups[group][(r + 2) % 3],
+                ]
+            })
+            .collect()
+    }
+}
+
 type Pair = [SignedTerm; 2];
 
 /// Bounded pair table with one witness per rotation-and-negation class.
@@ -248,21 +267,11 @@ impl<const B: u32> OrbitPairIndex<B> {
         if points.len() > 4096 || constructed > max_pairs {
             return Err(Error::ResourceLimit("cubic pair index reservation"));
         }
+        let columns = action.columns(base)?;
+        let rotations = columns.rotations();
         let OrbitColumns {
-            groups,
-            projection,
-            orientation,
-        } = action.columns(base)?;
-        let rotations = orientation
-            .into_iter()
-            .map(|(group, r)| {
-                [
-                    groups[group][r],
-                    groups[group][(r + 1) % 3],
-                    groups[group][(r + 2) % 3],
-                ]
-            })
-            .collect::<Vec<_>>();
+            groups, projection, ..
+        } = columns;
         let mut table =
             HashMap::with_capacity_and_hasher(constructed, BuildHasherDefault::default());
         let mut left = Vec::with_capacity(constructed);

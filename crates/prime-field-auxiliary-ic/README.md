@@ -423,3 +423,12 @@ the same column folding and walk as the indexed route. Use
 `solve_two_by_orbit_scan` provides the direct table-free control.
 See `experiments/prime-field-auxiliary-ic/torus-implicit-pairs-20261206`
 for the paired comparison.
+
+`PreparedSolver::solve_two_by_partial_collisions` is a table-free
+control for the checked cubic action. Each lane walks with one
+fixed anchor. The bounded dictionary joins residuals that share
+a normalized orbit and sends the resulting signed row to the
+ordinary folded verifier. Use `verify_partial_collision_certificate`
+to replay the result. The matched controls and the fixed-anchor
+walk argument are in
+`experiments/prime-field-auxiliary-ic/torus-partial-collisions-20261206`.

@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Compare orbit-normalized partial collisions with the folded pair index and generic controls on toy fields (Codex, 2026-12-06, PR #2327). The narrow secondary cell passed against the torus index and rho. The primary, matched random and orbit BSGS comparisons did not establish the crossover. Local archives await S3 access.
 - [x] Compare table-free multiplicative-ratio pair lookup against exact pair indices and generic solvers on a toy field (Codex, 2026-12-06, tracking PR #2326). Coverage and replay matched the exact index. Quartic ratio search did not pass the cold speed tests. Local archives await S3 access.
 - [x] Compare order-three pair-table and column folding against orbit-closed controls on toy fields (Codex, 2026-12-06, tracking PR #2324, results branch codex/auxiliary-torus-orbit-results). The combined folded solver beat the plain control. Folded random matched it and orbit BSGS remained faster. Local archives await S3 access.
 - [x] Compare cubic-orbit residual batches against matched index-calculus and generic solvers on toy fields (Codex, 2026-12-06, tracking PR #2322, results branch codex/auxiliary-torus-cubic-residual-results). Passed against ordinary batches and width-matched random IC at the primary setting. Generic paired-x and square-root controls did not clear the threshold for an orbit speedup. Local archives await S3 access.
