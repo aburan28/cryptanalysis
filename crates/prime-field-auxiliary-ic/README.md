@@ -383,3 +383,15 @@ Run the paired study from
 `experiments/prime-field-auxiliary-ic/torus-arity-local-20261206` to compare
 a torus trace set, an equally wide random base, Pollard rho and BSGS across
 all eight arities.
+
+### Cubic split-torus seeds on toy curves
+
+`CubicTorusBase::build(curve, degree, true)` returns a factor base and
+three-summand zero rows for toy curves with coefficient `a = -3`.
+Each liftable cubic trace orbit shares a canonical ordinate and a
+horizontal chord relation. Orbit construction retains tangent
+multiplicities. Pass the rows to
+`PreparedSolver::solve_multi_indexed_seeded` at arity three. The flag
+`false` builds the same ordered base without forming the seed rows.
+The paired experiment and Lean identities are in
+`experiments/prime-field-auxiliary-ic/torus-cubic-local-20261206`.
