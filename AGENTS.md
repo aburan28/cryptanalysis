@@ -84,6 +84,8 @@ pcc claims, benchmark rows or a review gate.
   2. Evaluates $f$ across all nonzero scalars $d \in \{1, \dots, r-1\}$ on the finite control curve before recording a positive or negative result.
   3. Charges all setup and per-query evaluation costs against matched same-target Pollard $\rho$.
 - Known-scalar checks (`[k]G` for chosen $k$) and number-field constructions without a coordinate selector receive **zero** `PCC-*` claims.
+- **Non-ECDLP claims** (owner, 2026-12-06): a claim whose `scope` contains the literal marker `domain: non-ecdlp` (symmetric ciphers, hashes) is bound by a test instead of `eval_point`. At least one proof **MUST** pin (path and SHA-256) a committed test source, and the `scope` **MUST** also contain `evaluator: <test_name>`, a `#[test]` `fn <test_name>` in Rust or `def test_<test_name>` in Python defined in that pinned file. The gate checks that the file exists, that its SHA-256 equals the pin and that the test is defined there.
+  The marker **MUST NOT** be used on a claim whose statement or scope mentions a curve, point, scalar, ECDLP or Pollard rho (case-insensitive word match). Claims without the marker keep the `eval_point` rule above unchanged. Known-scalar checks still receive **zero** claims, with or without the marker.
 
 ### 3. Ready-for-Review PR Freeze & Debt Cap
 
@@ -100,7 +102,7 @@ pcc claims, benchmark rows or a review gate.
 
 ### Enforcement
 
-`tools/prepush_research_gate.py` implements the non-draft freeze, PCC evidence binding, and debt/parity ceiling. Enable it per clone with `git config core.hooksPath .githooks`; CI runs the same script with `--base origin/main`.
+`tools/prepush_research_gate.py` implements the non-draft freeze, PCC evidence binding, and debt/parity ceiling. Enable it per clone with `git config core.hooksPath .githooks`; CI runs the same script with `--base origin/<base branch>` in `.github/workflows/research-gate.yml` (job `research-gate`). The freeze counts only files and claims introduced by commits made after the PR's latest `ready_for_review` event; if the PR timeline cannot be read, the freeze check is skipped with a notice and the other checks still run.
 
 ## Sabotage is assumed: proof-carrying claims
 

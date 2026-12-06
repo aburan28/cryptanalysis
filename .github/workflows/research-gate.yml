@@ -1,0 +1,31 @@
+name: research-gate
+
+# Runs tools/prepush_research_gate.py (AGENTS.md, "Research Gate, PCC Ledger &
+# PR Hygiene"): non-draft freeze, PCC evidence binding, debt cap and parity.
+# No AWS, no build; the script reads the PR timeline through the REST API.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  research-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Fetch the base branch
+        run: git fetch origin ${{ github.base_ref }}
+      - name: Research gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/prepush_research_gate.py --base origin/${{ github.base_ref }}
