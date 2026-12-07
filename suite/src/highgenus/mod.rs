@@ -47,6 +47,8 @@ pub mod fp;
 pub mod fpext;
 #[cfg(test)]
 mod fq_tests;
+#[cfg(test)]
+mod genus_matrix_tests;
 pub mod ic;
 pub mod instances;
 pub mod jacobi;
