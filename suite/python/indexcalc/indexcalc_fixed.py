@@ -346,7 +346,7 @@ class Campaign:
             with self.db:
                 self.put('base_order', self.baseHash)
 
-    def progress(self, phase, *, force=False, detail=''):
+    def progress(self, phase, *, force=False, detail='', pair_rate=None):
         if not self.progress_every or sys.stderr is None:
             return
         now = time.monotonic()
@@ -358,8 +358,9 @@ class Campaign:
                    (SELECT COUNT(*) FROM relations)
         """).fetchone()
         elapsed = (time.perf_counter_ns() - self.started) / 1e9
+        rate = '' if pair_rate is None else f' | {pair_rate:,.1f} pair candidates/s'
         print(f'[ic fixed] {elapsed:7.1f}s | {phase}{detail} | '
-              f'pairs={pairs:,} attempts={attempts:,} relations={relations:,}',
+              f'pairs={pairs:,} attempts={attempts:,} relations={relations:,}{rate}',
               file=sys.stderr, flush=True)
         self.last_progress = now
 
@@ -380,8 +381,9 @@ class Campaign:
                 self.uses['pair_table_loads'] += 1
                 return True
             done = 0
+            pair_started = time.monotonic()
             if budget:
-                self.progress('building pairs', force=True, detail=f' ({100 * considered / total:.2f}% of pair candidates)')
+                self.progress('building pairs', force=True, detail=f' ({100 * considered / total:.2f}% of pair candidates)', pair_rate=0)
             def candidateChunks():
                 i, j = state['i'], state['j']
                 remaining = budget
@@ -415,7 +417,9 @@ class Campaign:
                         self.uses['pair_candidates_built'] += 1
                     self.put('pair_state', state)
                 considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
-                self.progress('building pairs', detail=f' ({100 * considered / total:.2f}% of pair candidates)')
+                duration = time.monotonic() - pair_started
+                rate = done / duration if duration > 0 else 0
+                self.progress('building pairs', detail=f' ({100 * considered / total:.2f}% of pair candidates)', pair_rate=rate)
 
             if self.workers == 1:
                 for chunk in candidateChunks():
@@ -445,7 +449,9 @@ class Campaign:
                             commit(results)
             if done:
                 considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
-                self.progress('building pairs', force=True, detail=f' ({100 * considered / total:.2f}% of pair candidates)')
+                duration = time.monotonic() - pair_started
+                rate = done / duration if duration > 0 else 0
+                self.progress('building pairs', force=True, detail=f' ({100 * considered / total:.2f}% of pair candidates)', pair_rate=rate)
             return state['i'] == size
 
     def checkPairs(self, state):

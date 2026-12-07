@@ -3,6 +3,7 @@
 ## Active items
 
 - [x] Integrate published prime-field Shor coordinate forms and resource types (Codex, started 2026-12-07, branch codex/shor-coordinate-forms-20261207, PR #2387): checked mixed Weierstrass and extended Edwards formulas, symbolic resource tables, and explicit encoding boundary; standalone Rust tests passed. [pcc:unverified]
+- [x] Show fixed IC pair throughput (Codex, started 2026-12-07, branch feat/fixed-ic-pair-rate) PR #2386
 
 - [x] Fix fixed IC pair budget defaults (Codex, started 2026-12-07, branch fix/fixed-ic-pair-budget) PR #2383
 - [x] math_leads cycle angles: Neron-Severi, K3, distributions + refusal map (OpenCode, 2026-12-07, branch research/math-leads-cycles-20261207): three operator-directed angles (18 leads, 4 mythos-kept: Fourier-Mukai partner transfer, class-group Gram-matrix criterion, cheap non-scalar endomorphism from class-nearby crater curves, Frobenius-commuting Frey-Kani gluings), the cross-validated rho_{F_p}(Kum(E x E)) = 10 prediction queued as the next experiment, the complete leads-v5.json ledger (347 leads), and REFUSAL-MAP.md (mythos: zero refusals across 33 probes, thinking-exhaustion is the only failure mode; muse: framing-only, safe preface unblocks). Exploratory; [pcc:unverified].
