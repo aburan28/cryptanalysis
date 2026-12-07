@@ -63,14 +63,26 @@ def load_new_rows(source_path: Path, target_field, additive_path: Path, gate_pat
 
 
 def build_contexts(
-    bridge_path: Path, additive_path: Path, gate_path: Path, source_path: Path
+    bridge_path: Path,
+    additive_path: Path,
+    gate_path: Path,
+    source_path: Path,
+    names=None,
 ):
-    shared = additive.build_system_contexts(bridge_path, additive_path)
+    shared = additive.build_system_contexts(
+        bridge_path, additive_path, context_names=()
+    )
     source_json, rows = load_new_rows(
         source_path, shared["target"].field, additive_path, gate_path
     )
     contexts = {}
-    for name in list(fixtures.NEW_TRAINING) + list(fixtures.NEW_HELDOUT):
+    requested = list(names) if names is not None else (
+        list(fixtures.NEW_TRAINING) + list(fixtures.NEW_HELDOUT)
+    )
+    unknown = set(requested) - set(rows)
+    if unknown or len(set(requested)) != len(requested):
+        raise ValueError(f"invalid interpolation context request: {sorted(unknown)}")
+    for name in requested:
         row, argument = rows[name]
         source_kummer = lift.source_kummer(
             shared["engine"], shared["quotient"], shared["theta_null"], argument

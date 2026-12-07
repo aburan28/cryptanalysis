@@ -41,9 +41,12 @@ class CubicContext:
 
     def e(self, value=0):
         if isinstance(value, CubicElement):
-            if value.ctx is not self:
+            if value.ctx is self:
+                return value
+            if value.ctx is self.base:
+                value = [value]
+            else:
                 raise TypeError("field mismatch")
-            return value
         if isinstance(value, (list, tuple)):
             coeffs = list(value)
         else:

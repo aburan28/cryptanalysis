@@ -1,12 +1,13 @@
 #!/usr/bin/env julia
 
-# Extract exact F_(p^6) roots from the non-unit P-224 Tian Groebner basis.
+# Extract exact roots from the non-unit P-224 Tian Groebner basis.
 #
 # The input is the line-oriented basis emitted by p224_signed_root_groebner.py's
 # Julia backend.  Root extraction uses multiplication matrices in the finite
 # quotient algebra instead of a second, much slower direct lexicographic F4
 # computation.  Each ROOT line contains the six primitive-basis coefficients
-# of x1,y1,x2,y2,x3,y3,t, in that order.
+# of x1,y1,x2,y2,x3,y3,t, in that order.  Roots may split over
+# F_(p^6) itself or one common quadratic/cubic extension of that field.
 
 using Nemo, Groebner
 
@@ -75,8 +76,8 @@ one_index === nothing && error("quotient basis omits one")
 variable_vectors = [quotient_vector(variable) for variable in generators]
 
 # Use one deterministic linear form.  If its characteristic polynomial has no
-# coefficient-field roots but consists of irreducible quadratics, pass to the
-# unique quadratic extension of the finite coefficient field.
+# coefficient-field roots but consists of irreducibles of one common supported
+# degree, pass to the unique extension of that degree.
 function find_separating_form()
     seed = 1
     linear_form = sum(
@@ -97,7 +98,11 @@ function find_separating_form()
     degrees = sort(degree.(factors))
     println("__BASE_FACTOR_DEGREES__")
     println(join(degrees, ","))
-    all(==(2), degrees) || error("separating polynomial does not split over a quadratic extension")
+    length(unique(degrees)) == 1 ||
+        error("separating polynomial factors have mixed extension degrees")
+    extension_degree = first(degrees)
+    extension_degree in (2, 3) ||
+        error("unsupported separating-field degree $(extension_degree)")
 
     quadratic = first(factors)
     L, b = finite_field(quadratic, "b")
@@ -110,7 +115,7 @@ function find_separating_form()
     println("__SEPARATING_SEED__")
     println(seed)
     println("__ROOT_FIELD_DEGREE_OVER_COEFFICIENT_FIELD__")
-    println(2)
+    println(extension_degree)
     return L, extension_matrix, extension_roots, extension_polynomial, S, quadratic
 end
 
@@ -139,17 +144,17 @@ function root_field_coefficients(value)
         return coefficient_field_coefficients(K(value))
     end
     representative = lift(extension_ring, value)
-    return vcat(
-        coefficient_field_coefficients(coeff(representative, 0)),
-        coefficient_field_coefficients(coeff(representative, 1)),
-    )
+    return vcat([
+        coefficient_field_coefficients(coeff(representative, index))
+        for index in 0:(degree(extension_modulus) - 1)
+    ]...)
 end
 
 if extension_modulus !== nothing
     println("__ROOT_FIELD_MODULUS__")
     encoded_modulus = [
         join(coefficient_field_coefficients(coeff(extension_modulus, index)), ",")
-        for index in 0:2
+        for index in 0:degree(extension_modulus)
     ]
     println(join(encoded_modulus, ";"))
 end

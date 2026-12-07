@@ -50,7 +50,80 @@ Measured grid finished on 2026-12-07.
 
 ## Runs in flight
 
-None. P-224 PR #2353 CI is external integration validation, not an experiment run.
+The first batch importer verified all 12 `P_plus_R` roots and wrote two
+six-permutation divisor orbits to
+`artifacts/p224_interpolation_root_p_plus_r.json`, SHA-256
+`0433d6050046f12b5f5001fa1aacf41ea46034f78218e03f83f820fbfc7f9af9`.
+It then failed closed before the first `Q_plus_R` root because the outer
+cubic context rejected a value from P-224's already-cubic base field. No
+cubic artifact was written. Nested-cubic scalar coercion is now implemented
+and covered by a regression test; nine focused parser/kernel tests pass.
+Rerun the importer only for `Q_plus_R`, `two_R`, and `P_plus_Q_plus_R`.
+The cubic-only retry was interrupted after verifying `Q_plus_R` roots 1--6;
+no fixture artifact was written. The concurrent training and held-out
+importers were interrupted before finishing context reconstruction, and also
+wrote no artifacts. Restart all three with detached checked processes so a
+tool-session interruption cannot kill them. Their logs are
+`batch1cubic.import.*`, `batch2.import.*`, and
+`batch3_heldout.import.*`; held-out values remain verification-only and must
+not enter the interpolation fit.
+The detached restarts are live with PPID 1 and independent sessions:
+batch1 cubic PID 12391, batch2 training PID 12388, and batch3 held-out PID
+12384. Poll these PIDs and logs; do not launch duplicates while they are live.
+The first `Q_plus_R`,
+`two_R`, and `P_plus_Q_plus_R` root-extraction
+attempts failed closed after reporting factor degrees `3,3,3,3`: the retained
+extractor supported only coefficient-field and quadratic splitting. It wrote
+no root records, and no importer consumed those transcripts. The extractor
+and importer now support a common cubic extension explicitly, including
+18-coefficient root values, a four-coefficient monic modulus, exact cubic
+arithmetic, and descent rejection when a divisor coefficient is not in the
+base `F_(p^6)`. Seven focused parser/kernel tests and Julia syntax parsing
+passed at that stage; all three cubic-capable reruns are now complete.
+The cubic-capable `Q_plus_R` rerun has now succeeded: quotient dimension 12,
+root-field degree 3, 12 roots, transcript SHA-256
+`0be28f622e33bce136327b4177cce89b93dcce5c947f9b22be57f617aab2a458`.
+`two_R` and `P_plus_Q_plus_R` also now succeed over the cubic extension, with
+12 roots each and transcript SHA-256 values
+`ae19317622b8d6dea32936cd1ca2fc516d0068200b0d61ce81bd05922df4e584`
+and `ee757dfa629df9b7d5ffd8367155a28cfeefdfce6761d138279fae03883327c4`.
+All five completed bases now have complete root transcripts; `R` and
+`P_plus_R` are imported, while the three cubic fixtures remain to import.
+Four additional immutable single-thread solves completed with 17-polynomial
+bases and intact controls: `two_Q` 575.336467 s, `P_plus_two_Q` 559.089090 s,
+`two_P_plus_Q` 588.880081 s, and `three_P` 436.777562 s. Their concurrent
+wall times are not performance evidence.
+Their four root extractions completed with 12 roots each: `two_Q` cubic
+transcript SHA-256 `418311d11c2e5528dc85a22b1c063a653ccea9a71c32165aaf8e2ba1b69fa560`,
+`P_plus_two_Q` quadratic `3833a7f1c852062a61086be07954fd4d278fd21d88948516ddf3aae49207422f`,
+`two_P_plus_Q` quadratic `3b7986ecaf985a48760b3aa06c5823741521bf55ca2139310e9a1aed8440944c`,
+and `three_P` cubic `3aeb1a958d9a8a0d18888652c39c8f9d40c134239f51b91996fc665814d7d43c`.
+The first held-out solve processes were interrupted before they produced any
+basis or completion marker. Their exact immutable scripts were restarted and
+all completed with 17-polynomial bases and intact controls: `two_P_plus_R`
+449.721291 s, `P_plus_two_R` 604.299491 s, `two_Q_plus_R` 599.925041 s, and
+`P_plus_Q_plus_two_R` 564.432253 s. Held-out results remain excluded from
+every future fit; these concurrent wall times are not performance evidence.
+All thirteen new systems now have complete Groebner bases and root
+transcripts. The final held-out transcript fields/hashes are `two_P_plus_R`
+quadratic `4e2752f808c6548822309542297c0b87c47217f1e9703278f62660a4c7e2f324`,
+`P_plus_two_R` cubic `e109f87baf8951e79db0ec3b978372106cd6c2505a940739f72e691bb357427f`,
+`two_Q_plus_R` quadratic `44c287f0d1b71208086e1805fe34c0a0624b7cda498cfd32aa6d78faa6c47c07`,
+and `P_plus_Q_plus_two_R` cubic
+`ac9c52e05ecea9308c58f495889a290e8ab8fce0b1f52da56194eccddf6a9886`.
+Each has quotient dimension/root count 12. Import and orientation are still
+required; held-out fixtures remain excluded from fitting.
+Five interpolation Groebner solves are complete with 17 basis
+polynomials and complete control/end markers each: `R` 382.286205 s,
+`P_plus_R` 514.092214 s, `Q_plus_R` 588.634910 s, `two_R` 655.893261 s,
+and `P_plus_Q_plus_R` 672.483405 s. The latter four concurrent wall times are
+not performance evidence. `R` and `P_plus_R` root extraction both completed
+with quotient dimension/root count 12. `R` split over `F_(p^6)` itself;
+`P_plus_R` used the quadratic extension. The fail-closed `R` importer replay
+passed every equation, incidence, descent, good-image, and Kummer-image check
+and retained two six-permutation divisor orbits in
+`artifacts/p224_interpolation_root_r.json`, SHA-256
+`a5a81d7b452ff347437c554d5cf58794999acda259f0d3596ce3c5a6dd21d1ee`.
 
 ## Stop and success conditions
 Per-cell timeout 1800 s (over it = "not measured"). Success = a verified, measured improvement over the walk
@@ -112,8 +185,9 @@ All 13 exact Tian systems have now been emitted under
 the 11 MB script batch is bound by
 `artifacts/p224_interpolation_tian_systems.json` at SHA-256
 `e90ebfe65e4d00e5ddddb60f1c03cc15c6d1ef885f33981a73702bb5fdab184c`.
-Every system uses pivot zero and the same eleven-term-count profile; none has
-been solved. The pinned Julia 1.11.7 / Nemo 0.57.2 / Groebner 0.10.12 backend
+Every system uses pivot zero and the same eleven-term-count profile. Five of
+thirteen systems are solved; `R` is imported and `P_plus_R` has a complete
+root transcript. The pinned Julia 1.11.7 / Nemo 0.57.2 / Groebner 0.10.12 backend
 is now restored and captured by the exact project and manifest under
 `experiments/nist-333-transfer-20261120/julia/`; the project SHA-256 is
 `5f7381836936ec7a3cfb3e293b589f257eeafe32a6bdf628f68ca1f2e197f6a5`, the
@@ -121,11 +195,12 @@ manifest SHA-256 is
 `241b3f08d754c0865c7686f7c3abaf88a66a4673d1d95ef413792c5d1e7cfda6`,
 and the verified official Julia archive SHA-256 is
 `aa5924114ecb89fd341e59aa898cd1882b3cb622ca4972582c1518eff5f68c05`.
-Next, from the experiment directory, execute `r.jl` with
-`JULIA_DEPOT_PATH=/tmp/nist-julia-depot /tmp/nist-julia-1.11.7/bin/julia
---project=julia`, saving stdout to `r.gb.log` and stderr separately; on
-success run `src/p224_basis_root_extract.jl r.basis.txt` into `r.roots.log`,
-then add the fail-closed 13-fixture importer before claiming a signed divisor.
+Next, re-root-extract `Q_plus_R`, `two_R`, and `P_plus_Q_plus_R` with the
+cubic-capable extractor; then import all
+four unimported completed fixtures together with
+`src/p224_interpolation_roots.py --progress`. Seven focused parser/kernel tests
+pass. The importer replays every original equation, descent, good-function
+image, and destination Kummer image before retaining either divisor orbit.
 Success at weight three requires six rank-13 rational
 constraint matrices and exact reproduction of all four held-out divisors;
 exceptional charts, the transpose, and `pi^dagger*pi=[3]` remain open.

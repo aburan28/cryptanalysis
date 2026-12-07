@@ -181,7 +181,9 @@ def load_fixture_rows(path: Path, target_field, expected_hashes):
     return payload, result
 
 
-def build_system_contexts(bridge_path: Path, fixtures_path: Path):
+def build_system_contexts(
+    bridge_path: Path, fixtures_path: Path, context_names=None
+):
     bridge_json = json.loads(bridge_path.read_text())
     if (
         bridge_json.get("format") != "nist-p224-destination-weil-bridge-v1"
@@ -214,8 +216,12 @@ def build_system_contexts(bridge_path: Path, fixtures_path: Path):
     control_values[6] = (system.h[control_pivot].evaluate(control_values) * omega).inverse()
     lift.require_exact_root(control_equations, control_values)
 
+    requested = FIXTURE_ORDER if context_names is None else tuple(context_names)
+    unknown = set(requested) - set(FIXTURE_ORDER)
+    if unknown or len(set(requested)) != len(requested):
+        raise ValueError(f"invalid additive context request: {sorted(unknown)}")
     contexts = {}
-    for name in FIXTURE_ORDER:
+    for name in requested:
         fixture_row, argument = fixture_rows[name]
         source_kummer = lift.source_kummer(engine, quotient, theta_null, argument)
         source_image = bridge.apply_bridge(matrix, source_kummer, target.field)
