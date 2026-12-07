@@ -23,26 +23,28 @@ directory. Seeds: study hec-decomp-20261207, master 0x7a3e91c4d2058b6f; measured
 do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 --no-fold`, nb in
 34 36 38 40 42 44. Code: PR #2335 (draft), head 4fb98461 on claude/hec-decomposition-code-g3.
 
-## State
-- Code merged with origin/main and reviewed: ca-ic builds; ic_hec 36/36; highgenus 159 pass + 1 failure
-  (plane_trigonal genus_four_plane_line_rows_feed_a_verified_dlp) that fails identically on origin/main's
-  sources; both decomposition unit tests pass; clippy has no finding on added lines.
-- Toy single-seed check only (seed 1, --n-bits 28,34, order 2^32; NOT evidence, excluded): totals walk
-  7.5e6, arm1 6.6e7, arm2 4.3e7, model rho 1.0e7 counted products; every arm verified on the same instance.
-- NO measured A/B cell exists yet. Independent re-review of 4fb98461 requested from session
-  session_01QejjB2MhtL5Zh2iMpxmVvR; reply pending.
+## State (2026-12-07, measured grid finished)
+- Code PR #2335 (head 4fb98461 + evidence commit): merged with origin/main, reviewed, ca-ic builds, ic_hec 36/36,
+  highgenus 159 pass + the 1 plane_trigonal failure that fails identically on origin/main. Independent re-review of
+  4fb98461 requested from session_01QejjB2MhtL5Zh2iMpxmVvR; reply still pending.
+- Measured grid DONE (240 runs, all verified, 0 failures, 60/60 replays deterministic). Verdict (README in
+  suite/docs/highgenus/evidence/hec-decomposition-20261204/): D2 holds at nb 42, 44 (Arm 2 total 0.18x/0.15x, wall
+  0.53x/0.55x of the walk, 3 of 3 seeds); no improvement at nb 34-40; Arm 1 never beats the walk; D3 fails (Arm 2 =
+  2.28x rho model at nb 44); D4 fails (slope 1.66 vs bound 1.40). Bench record 20261207T0133Z-hec-decomposition-ab is
+  CLOSED (measured). Raw runs in ab-runs.tar.gz in Git; S3 upload needs credentials this session lacks.
+- Post hoc lead (NOT a verdict, chosen on the measured seeds): wall-optimal alpha is 0.75-0.8; at nb 44 a0.8 L2 has
+  wall 30.8 s vs 26.8 s predicted rho-model wall. Reference rho (`pollard_rho_classes`) runs 1.8-6.0x the model's group
+  ops and is untuned; cause undiagnosed.
 
 ## Next steps
-1. `python3 tools/benchrec.py init --slug hec-decomposition-ab --problem hec-g3-point-decomposition-ab`
-2. Pilot (Arm 2 config per nb): from suite/, `SEEDS=2774241562 REPLAY_SEEDS= ARMS="arm2_a0.6_L1 arm2_a0.6_L2
-   arm2_a0.667_L1 arm2_a0.667_L2 arm2_a0.7_L1 arm2_a0.7_L2" bash docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh <out>/pilot`
-   (a failed pilot run drops that config for that nb; pick the argmin of total).
-3. Measured grid: same script, default SEEDS/ARMS/REPLAY_SEEDS, `<out>/measured`.
-4. Summarise per PREREG D1-D5 (gate: every seed verified, same group.n/planted_k across arms,
-   walk_threads==1); chart + report PDF; close the record; tick the ACTIVE line only with a verdict.
-
-## Runs in flight
-none
+1. Land this PR: update the PR body with the verdict and run report, mark ready, enable auto-merge only after the
+   independent re-review and green checks. Before merge restore `.resume/RESUME.md` to main's version if it conflicts
+   (this lane's note replaced the PuTTY lane's).
+2. New task, own ACTIVE.md line + draft PR first: pre-register a fresh-seed A/B at nb 42, 44, 46, 48 with a
+   wall-based Arm 2 pilot (alpha 0.75-0.85, L=2); decision rules before any seed; seeds from the same study master
+   with a new study id. Parallel collection (threads) is a second lever but changes the single-thread gate.
+3. Remaining deck items need their own pre-registration: plane-quartic Diem line relations, GHS covers,
+   cover-and-decomposition over F_(q^6). Diagnose or tune the reference rho so its measured column is meaningful.
 
 ## Stop and success conditions
 Per-cell timeout 1800 s (over it = "not measured"). Success = a verified, measured improvement over the walk
