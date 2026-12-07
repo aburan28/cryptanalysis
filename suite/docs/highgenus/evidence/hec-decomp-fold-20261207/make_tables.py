@@ -52,7 +52,7 @@ for nb in NBS:
     def fmt(e):
         if e.get("improves") is None:
             return "not computed"
-        return f"{e['total_ratio_median']:.2f}, {e['wall_ratio_median']:.2f}, {e['seeds_both_lower']}/{len(S['seeds'])}, **{'yes' if e['improves'] else 'no'}**"
+        return f"{e['total_ratio_median']:.2f}, {e['wall_ratio_median']:.2f}, {e['seeds_both_lower']}/{len(S['seeds_by_nb'][str(nb)])}, **{'yes' if e['improves'] else 'no'}**"
     t3.append(f"| {nb} | {fmt(v['E1_folded_vs_unfolded'])} | {fmt(v['E2_folded_vs_walk'])} | {v['E3']['outcome']} |")
 
 # ---- T4: per-seed values of the headline folded arm, unfolded arm and walk.
@@ -86,7 +86,8 @@ rs = S["replay_summary"]
 t7 = [f"- replay (pass 2 of seed 1): {rs['n']} runs, deterministic fields equal in all: **{rs['all_deterministic']}**",
       f"- A/A wall ratio pass 2 / pass 1: median {g(rs['aa_wall_ratio_median'], '.3f')} (min {g(rs['aa_wall_ratio_min'], '.2f')}, max {g(rs['aa_wall_ratio_max'], '.2f')})",
       f"- paired-instance and single-thread gates: {'all OK' if all(v['ok'] for v in S['gates'].values()) else 'FAILED: ' + str([k for k, v in S['gates'].items() if not v['ok']])}",
-      f"- cells not ok: {({k: v['status'] for k, v in S['cells'].items() if v['status'] != 'ok'}) or 'none'}"]
+      f"- cells not ok: {({k: v['status'] for k, v in S['cells'].items() if v['status'] != 'ok'}) or 'none'}",
+      f"- summary mode: **{S['mode']}**; seeds by nb: {S['seeds_by_nb']}; (nb, seed) with no instance: {S['no_instance'] or 'none'}"]
 
 out = ["## T1\n" + "\n".join(t1), "## T2\n" + "\n".join(t2), "## T3\n" + "\n".join(t3), "## T4\n" + "\n".join(t4),
        "## T5\n" + "\n".join(t5), "## T6\n" + "\n".join(t6), "## T7\n" + "\n".join(t7)]

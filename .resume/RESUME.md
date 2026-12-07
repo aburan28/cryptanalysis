@@ -48,15 +48,18 @@ PREREG) suggested ~2x lower total and wall at fixed alpha. No pilot or measured 
    cover-and-decomposition over F_(q^6), an O~(q) write-up.
 
 ## Runs in flight
-RESTART NOTE: the container restarted once (~08:23 UTC); the first measured launch (11 runs done) was killed and set aside in
-`scratchpad/fold/measured-interrupted-restart1/` (excluded; disclose). The grid was relaunched from scratch at 08:24 UTC on a
-different host (Xeon 2.30GHz, kernel v1300; the pilot ran on Xeon 2.10GHz, v1252). `scratchpad/fold/host.log` logs host every 2 min;
-a gap/uptime reset means another restart: then set the partial run aside again and relaunch (a cell must not span hosts).
-Measured grid: `python3 tools/benchrec.py run benchmarks/records/20261207T0746Z-hec-decomp-fold-ab.json -- env NBS="40 42 44 46 48" PLAN=<scratchpad>/fold/plan.tsv bash suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh <scratchpad>/fold/measured`
-(scratchpad = /tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad). Log `fold/measured.log`; runs.tsv in
-`fold/measured/`. Expected ~2.5 h (walk at nb 46/48 may time out at 1800 s = "not measured"). Check:
-`pgrep -af decomp_fold_ab`; `wc -l fold/measured/runs.tsv` (expect ~200 rows when done). If the container is lost the runs
-are lost: re-run the same command (same seeds, same plan).
+STATE 2026-12-07 ~10:20 UTC: the measured grid (relaunched 08:24 UTC after one container restart; first launch's 11 runs set aside in
+`scratchpad/fold/measured-interrupted-restart1/`, excluded) FINISHED: 136 runs in `scratchpad/fold/measured/runs.tsv`, 130 exit 0 and 6 exit 1.
+The 6 failures are nb 46 seed 3607513024, all arms, "no hyperelliptic Jacobi-sum instance" (instance generator, arm-independent).
+PREREG Amendment 1 (committed before any outcome was computed) replaces that seed at nb 46 only by the next derived measured seed
+2718708460 (spare 2580397342) and keeps the literal frozen result via `decomp_fold_summary.py measured ... --as-frozen`.
+NEXT (run, same container/host): `python3 tools/benchrec.py run benchmarks/records/20261207T0746Z-hec-decomp-fold-ab.json -- env NBS=46
+SEEDS=2718708460 REPLAY_SEEDS= PLAN=<scratchpad>/fold/plan.tsv bash suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh
+<scratchpad>/fold/measured` (6 arms; log `fold/measured-seed4.log`; ~20-40 min). If the container restarts first (host.log gap / uptime reset), set
+the partial seed-4 rows aside and rerun that cell whole. Then: summarizer in both modes (`--json summary.json`, `--json summary_as_frozen.json`),
+`make_tables.py`, `make_chart.py`, README + report PDF, tarball, close the bench record, tick ACTIVE.md, fact-check agent, PR #2352 ready.
+(scratchpad = /tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad). If the container is lost the runs are lost: re-run the
+same grid command (same seeds, same plan; see PREREG and the bench record).
 
 ## Stop and success conditions
 Success: E1/E2 hold on fresh seeds at some size (measured improvement over the unfolded arm /

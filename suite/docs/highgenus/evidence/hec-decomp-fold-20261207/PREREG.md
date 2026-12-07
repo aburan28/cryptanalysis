@@ -127,3 +127,39 @@ across arms; relation streams are independent between arms. Executable SHA-256, 
 
 Plane quartics, GHS covers, cover-and-decomposition over F_(q^6) (own pre-registrations); folding the walk baseline (the walk is the
 engine default and is not changed here); multi-threaded collection.
+
+## Amendment 1 (2026-12-07, written after the measured grid ran and before any measured outcome was computed)
+
+Nothing in this amendment depends on a timing, a total, a verification result or any arm's outcome. The summarizer had not been run on
+the measured directory when it was written.
+
+**(a) Observed.** In the measured grid at **NB 46, seed 3607513024** (measured seed 3), all six arms (`walk`, `arm2_a0.80_L2`,
+`arm2f_a0.70_L2`, `arm2f_a0.75_L2`, `arm2f_a0.80_L2`, `rhop`) exited 1 after 1.2-1.6 s with
+`budget exhausted: no hyperelliptic Jacobi-sum instance with a subgroup in range`. The instance generator found no instance for
+`--seed 3607513024 --n-bits 46,56`; no relation source ran. This is a property of the instance, shared by every arm, not an arm
+outcome. The generator is deterministic in `--seed` and `--n-bits`, so a rerun gives the same failure.
+
+**(b) What the frozen rules give.** Read literally, the Gate marks a cell FAILED when any of its seeds has a failed run, so every
+NB 46 cell would be FAILED, with 1 of 3 seeds failed, and NB 46 would contribute no timing to a table, a fit or a chart. The summarizer
+reports exactly that under `--as-frozen` (seeds 2111440244, 3962677002, 3607513024 at every NB). This literal result stays in the evidence
+beside the amended one.
+
+**(c) Amended rule (used for the verdict tables, flagged wherever it applies).** A (NB, seed) pair for which every run reports the
+no-instance error above has **no instance**. At that NB only, it is replaced by the next measured seed derived by the manifest rule,
+`sha256("<study>/seed/v1|<master>|measured|i")[:4]` with the next unused `i`; if that seed also has no instance, the next one, and so
+on. Computed now, before any run: **i = 4 -> 0xa20c32ec = 2718708460**; i = 5 -> 0x99cdbd1e = 2580397342 (spare). The replacement seed runs the
+same arms at that NB as the others (`PLAN` unchanged), pass 1 only (the replay pass stays on measured seed 1 and is not repeated).
+Every decision rule is then applied unchanged to the three seeds in use at that NB; E1/E2 still require 2 of those 3 seeds. The seed
+set per NB and every dropped (NB, seed) are listed in `summary.json` (`seeds_by_nb`, `no_instance`). A pair with a failed run for any
+other reason is not replaced: it stays a FAILED cell under the Gate.
+
+**(d) Summarizer.** `decomp_fold_summary.py measured` gains `--as-frozen` and the per-NB seed set of (c); the table builder prints the
+seed count per NB. No definition (total, wall, rho model, the decision rules, bootstrap) changes.
+
+**(e) Execution record (disclosure, not a rule change).** The container restarted once at about 08:23 UTC during the first launch of the
+measured grid, after 11 runs. Those 11 runs are set aside, excluded from every cell, and kept in the archive. The grid was relaunched
+from scratch with the same plan, seeds and executable (sha256 `6c07f3a0...a7141`, verified identical). The pilot (and the aborted first
+launch) ran on an Intel Xeon @ 2.10 GHz host (kernel v1252); the relaunched measured grid ran on an Intel Xeon @ 2.30 GHz host
+(kernel v1300), logged every 2 min in `host.log` with no change until the grid ended. The headline configurations were chosen on the first host and
+measured on the second; every arm of a measured cell ran on the same host. The replacement seed's cell is run in this same container, and its
+host line is in `host.log`; if the host changes before it ends, that cell is set aside and rerun whole, by the same rule.
