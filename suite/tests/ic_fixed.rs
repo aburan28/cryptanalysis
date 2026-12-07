@@ -45,6 +45,39 @@ fn run(path: &PathBuf, params: &PathBuf, stage: &str, pairs: u32) -> (bool, Valu
 }
 
 #[test]
+fn fixed_cli_streams_progress_separately_from_json() {
+    let path = directory();
+    let mut command = Command::new(env!("CARGO_BIN_EXE_crax"));
+    command
+        .args(["ic", "fixed", "--params"])
+        .arg(params())
+        .arg("--dir")
+        .arg(&path)
+        .args(["--stage", "pairs", "--pair-budget", "7", "--json"]);
+
+    let first = command.output().unwrap();
+    let report: Value = serde_json::from_slice(&first.stdout).unwrap();
+    assert_eq!(report["status"], "pair_budget");
+    let progress = String::from_utf8(first.stderr).unwrap();
+    assert!(progress.contains("opening campaign"), "{progress}");
+    assert!(progress.contains("building pairs | pairs=0"), "{progress}");
+    let saved_pairs = report["pair_table"]["serial"].as_u64().unwrap();
+    assert!(saved_pairs > 0);
+    assert!(
+        progress.contains(&format!(
+            "pair_budget | pairs={saved_pairs} attempts=0 relations=0"
+        )),
+        "{progress}"
+    );
+
+    let quiet = command.args(["--progress-every", "0"]).output().unwrap();
+    let report: Value = serde_json::from_slice(&quiet.stdout).unwrap();
+    assert!(report["pair_table"]["serial"].as_u64().unwrap() > saved_pairs);
+    assert!(quiet.stderr.is_empty(), "{:?}", quiet.stderr);
+    fs::remove_dir_all(path).unwrap();
+}
+
+#[test]
 fn fixed_cli_preserves_incomplete_then_resumes_and_reuses() {
     let path = directory();
     let params = params();

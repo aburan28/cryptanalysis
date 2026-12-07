@@ -41,6 +41,9 @@ pub struct FixedArgs {
     /// Native SAT solve budget; a separate watchdog bounds each complete SAT query.
     #[arg(long, default_value_t = 0.25)]
     pub query_seconds: f64,
+    /// Seconds between progress updates on stderr during a run. Use 0 for silence.
+    #[arg(long, default_value_t = 5)]
+    pub progress_every: u32,
     /// Python interpreter; python-sat and pycryptosat are needed only for SAT.
     #[arg(long, default_value = "python3")]
     pub python: PathBuf,
@@ -145,6 +148,8 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
         .arg(args.pair_budget.to_string())
         .arg("--query-seconds")
         .arg(args.query_seconds.to_string())
+        .arg("--progress-every")
+        .arg(args.progress_every.to_string())
         .stdin(Stdio::null())
         .stderr(Stdio::inherit())
         .output()

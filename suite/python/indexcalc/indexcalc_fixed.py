@@ -193,11 +193,13 @@ def pointKey(point):
 
 
 class Campaign:
-    def __init__(self, document, directory, solver='pairs', memory=False, selectorModel=None):
+    def __init__(self, document, directory, solver='pairs', memory=False, selectorModel=None, progress_every=0):
         require(__debug__, 'run without Python -O; the shared arithmetic engine uses assertions')
         self.ledger = engine.Ledger()
         self.uses = Counter()
         self.started = time.perf_counter_ns()
+        self.progress_every = progress_every
+        self.last_progress = time.monotonic()
         self.db = None
         self.lock = None
         try:
@@ -317,17 +319,38 @@ class Campaign:
             with self.db:
                 self.put('base_order', self.baseHash)
 
+    def progress(self, phase, *, force=False, detail=''):
+        if not self.progress_every or sys.stderr is None:
+            return
+        now = time.monotonic()
+        if not force and now - self.last_progress < self.progress_every:
+            return
+        pairs, attempts, relations = self.db.execute("""
+            SELECT COALESCE((SELECT MAX(serial) + 1 FROM pairs), 0),
+                   (SELECT COUNT(*) FROM attempts),
+                   (SELECT COUNT(*) FROM relations)
+        """).fetchone()
+        elapsed = (time.perf_counter_ns() - self.started) / 1e9
+        print(f'[ic fixed] {elapsed:7.1f}s | {phase}{detail} | '
+              f'pairs={pairs:,} attempts={attempts:,} relations={relations:,}',
+              file=sys.stderr, flush=True)
+        self.last_progress = now
+
     def buildPairs(self, budget):
         """Build at most budget candidate pairs; each chunk and cursor commit together."""
         require(type(budget) is int and budget >= 0, 'pair budget must be nonnegative')
         size = len(self.points)
         with self.ledger.phase('pair_table'):
             state = self.meta('pair_state') or {'i': 0, 'j': 0, 'serial': 0, 'hash': '0' * 64}
+            if state['serial']:
+                self.progress('verifying pair checkpoint', force=True)
             self.checkPairs(state)
             if state['i'] == size:
                 self.uses['pair_table_loads'] += 1
                 return True
             done = 0
+            if budget:
+                self.progress('building pairs', force=True)
             while done < budget and state['i'] < size:
                 with self.db:
                     for _ in range(min(256, budget - done)):
@@ -348,6 +371,7 @@ class Campaign:
                         done += 1
                         self.uses['pair_candidates_built'] += 1
                     self.put('pair_state', state)
+                self.progress('building pairs')
             return state['i'] == size
 
     def checkPairs(self, state):
@@ -359,6 +383,8 @@ class Campaign:
             require(serial == count and 0 <= i <= j < size, 'invalid pair-table record')
             value = digest([value, serial, key, i, j])
             count += 1
+            if self.progress_every and count % 256 == 0:
+                self.progress('verifying pair checkpoint', detail=f' ({count:,} verified)')
         considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
         excluded = sum(1 for i, point in enumerate(self.points)
                        if i <= self.index[self.params.curve.neg(point)] and
@@ -515,6 +541,8 @@ class Campaign:
 
     def collect(self, attempts, seconds, targetName=None, matrix=None):
         stream = 'precompute' if targetName is None else 'target:' + targetName
+        phase = 'collecting relations' if targetName is None else 'target descent'
+        self.progress(phase, force=True)
         matrix = self.matrix(targetName) if matrix is None else matrix
         cursor = self.db.execute('SELECT COALESCE(MAX(number)+1,0) FROM attempts WHERE stream=?', (stream,)).fetchone()[0]
         for _ in range(attempts):
@@ -539,6 +567,7 @@ class Campaign:
                     self.db.execute('INSERT INTO attempts VALUES (?,?,?)', (stream, cursor, canonical(details)))
                 self.uses['new_attempts'] += 1
             cursor += 1
+            self.progress(phase)
         return matrix
 
     def logs(self, matrix=None):
@@ -667,10 +696,15 @@ class Campaign:
             matrix = None
             if not replayOnly and stage in ('all', 'collect') and self.logs() is None:
                 matrix = self.collect(attempts, seconds)
-            logs = self.logs(matrix) if stage in ('all', 'collect', 'logs', 'solve') else None
+            if stage in ('all', 'collect', 'logs', 'solve'):
+                self.progress('checking factor-base logs', force=True)
+                logs = self.logs(matrix)
+            else:
+                logs = None
             if stage in ('collect', 'logs'):
                 report['status'] = 'complete' if logs is not None else 'insufficient_relations'
             if stage in ('all', 'solve'):
+                self.progress('checking targets', force=True)
                 report['targets'] = self.solve(attempts, seconds, logs)
                 complete = bool(report['targets']) and all(t['verified'] for t in report['targets'].values())
                 report['status'] = 'complete' if complete or (not report['targets'] and logs is not None) else 'insufficient_relations'
@@ -691,6 +725,7 @@ class Campaign:
         report['previous_invocations'] = self.db.execute('SELECT COUNT(*) FROM invocations').fetchone()[0]
         with self.db:
             self.db.execute('INSERT INTO invocations(report) VALUES (?)', (canonical(report),))
+        self.progress(report['status'], force=True)
         return report
 
 
@@ -704,14 +739,20 @@ def main():
     parser.add_argument('--attempts', type=int, default=32)
     parser.add_argument('--pair-budget', type=int, default=10000)
     parser.add_argument('--query-seconds', type=float, default=.25)
+    parser.add_argument('--progress-every', type=int, default=0)
     args = parser.parse_args()
     try:
+        require(args.progress_every >= 0, 'progress interval must be nonnegative')
+        progress_every = args.progress_every if args.stage != 'status' else 0
+        if progress_every and sys.stderr is not None:
+            print(f'[ic fixed] {args.stage}: opening campaign', file=sys.stderr, flush=True)
         document = readJson(args.params)
         if args.stage == 'status' and isinstance(document, dict) and document.get('generator') is None:
             report = {'schema_version': 1, 'operation': 'fixed', 'stage': 'status', 'status': 'error',
                       'base_point': 'missing', 'message': 'supply the base point in generator'}
         else:
-            with Campaign(document, args.dir, args.solver, selectorModel=args.selector_model) as campaign:
+            with Campaign(document, args.dir, args.solver, selectorModel=args.selector_model,
+                          progress_every=progress_every) as campaign:
                 report = campaign.run(args.stage, args.attempts, args.pair_budget, args.query_seconds)
     except (ValueError, OSError, sqlite3.Error, RuntimeError) as error:
         report = {'schema_version': 1, 'operation': 'fixed', 'status': 'error', 'message': str(error)}
