@@ -30,7 +30,7 @@ use std::{
     about = "Curve inspection and synthetic index-calculus research"
 )]
 #[command(
-    long_about = "Inspect named/custom curves, generate reproducible known-answer fixtures, run the toy index-calculus pipeline, compare factor-base candidates, or search for high-yield factor bases. Bare ic runs the default synthetic example. A bare curve name (for example ic ecc2k-130 or ic p224) performs inspection only. The fixed subcommand accepts explicit K_0 parameters and points with full-width coordinates. The prime subcommand runs prime-field index calculus by curve type (generic, as P-192/P-224; j0, as secp256k1) on a scaled-down curve of that type. The auxiliary subcommand accepts public Mersenne-prime instances with low-degree auxiliary maps, a direct IC control without maps, and an optional strong rho reference."
+    long_about = "Inspect named/custom curves, generate reproducible known-answer fixtures, run the toy index-calculus pipeline, compare factor-base candidates, or search for high-yield factor bases. Bare ic runs the default synthetic example. A bare curve name (for example ic ecc2k-130 or ic p224) performs inspection only. Use ic submit ecc2k130 to start or resume the built-in fixed run locally. The fixed subcommand also accepts explicit K_0 parameters and points with full-width coordinates. The prime subcommand runs prime-field index calculus by curve type (generic, as P-192/P-224; j0, as secp256k1) on a scaled-down curve of that type. The auxiliary subcommand accepts public Mersenne-prime instances with low-degree auxiliary maps, a direct IC control without maps, and an optional strong rho reference."
 )]
 pub struct Cli {
     #[command(subcommand)]
@@ -40,7 +40,7 @@ pub struct Cli {
     profile: Option<String>,
     #[command(flatten)]
     run: experiment::RunArgs,
-    /// Print a machine-readable JSON report, without progress text.
+    /// Write the final report as JSON on stdout.
     #[arg(long, global = true)]
     json: bool,
     /// Write the JSON report to a new file; existing files are never overwritten.
@@ -67,7 +67,8 @@ enum Action {
     Solve(experiment::SolveArgs),
     /// Run or resume a staged select → collect → logs → solve pipeline from a parameter file (or act as a collection worker).
     Workflow(workflow::WorkflowArgs),
-    /// Persist and resume index calculus on fixed K_0 parameters through degree 131.
+    /// Run or resume a local fixed index-calculus campaign.
+    #[command(visible_alias = "submit")]
     Fixed(fixed::FixedArgs),
     /// Charge index calculus against rho analytically: what one decomposition may cost.
     Budget(budget::BudgetArgs),

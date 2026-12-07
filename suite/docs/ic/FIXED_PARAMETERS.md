@@ -16,15 +16,28 @@ the group. Replaying an existing relation does not count as new rank.
 
 ## Run and resume
 
-Use the installed `crax` command to initialize the public ECC2K-130 campaign.
-For a build from the `suite` directory, `cargo build --release --bin ca-ic`
-provides the equivalent `target/release/ca-ic fixed` entry point.
+Start or resume the built-in ECC2K-130 campaign by name.
 
 ```sh
-crax ic fixed --dir runs/ecc2k130-fixed --stage preflight --json
-crax ic fixed --dir runs/ecc2k130-fixed --stage select --json
-crax ic fixed --dir runs/ecc2k130-fixed --stage status --json
+crax ic submit ecc2k130
 ```
+
+This runs in your terminal and saves its state under `$HOME/runs/ecc2k130`.
+Repeat the command to continue from that directory. The alias `ecc2k-130`
+selects the same run. Supply `--dir` to use a different run directory, or
+append `--stage status` to inspect the saved state.
+
+To validate the profile, initialize the database, or inspect saved progress,
+choose a stage explicitly.
+
+```sh
+crax ic submit ecc2k130 --stage preflight --json
+crax ic submit ecc2k130 --stage select --json
+crax ic submit ecc2k130 --stage status --json
+```
+
+A source build from the `suite` directory also supports
+`target/release/ca-ic fixed ecc2k130`.
 
 `preflight` does not invoke Python or create campaign state. It constructs the
 exact binary curve from the published polynomial, checks the point count,
@@ -47,7 +60,7 @@ and
 Build a bounded number of new pair candidates and save the cursor:
 
 ```sh
-crax ic fixed --dir runs/ecc2k130-fixed --stage pairs --pair-budget 10000 --json
+crax ic submit ecc2k130 --stage pairs --pair-budget 10000 --json
 ```
 
 Repeat to continue construction. `pair_budget` means the table is incomplete;
