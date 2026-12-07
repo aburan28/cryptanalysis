@@ -42,6 +42,8 @@ Total: 59 leads. Sorted by judge score (novelty + crazy - 2*same_old + solid).
 
 ## Ray-class-field transfer: Cl_𝔫(O) with 𝔫 = (π−1)
 
+**Disposition:** KILLED batch 1 (E1): no Z/n quotient in Cl_(pi-1)(O) (order h*(n-1)/4, gcd with n = 1).
+
 *id:* `rad-imaginary-quadratic-deep-rad-m51-1` · *angle:* `rad-imaginary-quadratic-deep-rad-m51` · *from:* mythos-5-1 (wave wave2) · *judge:* 5/5-ish (novelty 3, crazy 1, same_old 0, solid 1)
 
 (a) With t = p+1−n = −3989, D = t²−4p = −8 574 022 467 = −9·952 669 163 (so 3 | conductor of Z[π]; D ≡ 5 mod 8, so 2 is inert). Lenstra's isomorphism E(F_p) ≅ O/(π−1) identifies E(F_p) with the 𝔫-torsion of the Deuring lift, 𝔫 = (π−1), N𝔫 = n. The ray class group fits 1 → (O/𝔫)^×/±1 ≅ F_n^×/±1 → Cl_𝔫(O) → Cl(O) → 1, and Shimura reciprocity says the Artin symbol of a principal ideal (a+bπ) acts on Ẽ[𝔫] ≅ E(F_p) as the scalar a+b mod n. The candidate transfer: P = kG ↦ the class σ_k ∈ F_n^×/±1 ⊂ Cl_𝔫(O), whose index calculus (Buchmann/Hafner–McCurley over O-ideals of norm ≤ L_{|D|}(1/2)) is subexponential.
@@ -259,6 +261,8 @@ Every smoothness notion is either (i) a *predicate set* — defined by a cheap f
 ---
 
 ## Cyclotomic 0/1-lift ideal smoothness in Z[ζ₃₁]
+
+**Disposition:** KILLED batch 1 (E6): Z[zeta_31] 0/1-lift norms less smooth than random controls.
 
 *id:* `rad-novel-smoothness-rad-m52-4` · *angle:* `rad-novel-smoothness-rad-m52` · *from:* mythos-5-2 (wave wave2) · *judge:* 5/5-ish (novelty 3, crazy 1, same_old 0, solid 1)
 
@@ -488,6 +492,8 @@ Specifically, Shioda–Mordell–Weil specialization yields relations S_i + S_j 
 
 ## Heegner-point known-log reservoir on the rational model
 
+**Disposition:** KILLED batch 1 (E5): E/Q rank 0, trivial torsion; rational known-log reservoir empty.
+
 *id:* `w3-imaginary-quadratic-ii-1` · *angle:* `w3-imaginary-quadratic-ii` · *from:* mythos-5-1 (wave wave3) · *judge:* 5/5-ish (novelty 3, crazy 1, same_old 0, solid 1)
 
 (a) The benchmark curve is y² = x³−3x+21 over Q, Δ = −2⁴·3³·19·23, conductor N = 2ᵃ·3·19·23. For imaginary quadratic K′ satisfying the Heegner hypothesis for N with p split, the Heegner point y_{K′} ∈ E(K′) has ĥ(y_{K′}) = c·L′(E/K′,1)/√|D′| (Gross–Zagier); if rank E(Q) = 1 with generator g, y_{K′} = ±m_{K′}g + T with m_{K′}² read off the L-value. Reducing mod p gives points m_{K′}·ḡ with known log — a reservoir indexed by discriminants. Replaces: the factor base.
@@ -514,6 +520,8 @@ Specifically, Shioda–Mordell–Weil specialization yields relations S_i + S_j 
 ---
 
 ## Additive Z/n subquotient of Cl(Z + n²O) as transfer target
+
+**Disposition:** KILLED batch 1 (E2): Cl(Z+n^2 O) = 23192*(n-1); the Z/n subquotient is absent.
 
 *id:* `w3-imaginary-quadratic-ii-3` · *angle:* `w3-imaginary-quadratic-ii` · *from:* mythos-5-1 (wave wave3) · *judge:* 5/5-ish (novelty 3, crazy 1, same_old 0, solid 1)
 
@@ -990,6 +998,8 @@ Net relation stage ×0.70 on ≈80 ms → ≈56 ms; setup +6 ms; total 111 → �
 
 ## Global Mordell–Weil height smoothness (collapse certificate)
 
+**Disposition:** KILLED batch 1 (E5): rank 0 kills the Mordell-Weil height smoothness premise.
+
 *id:* `rad-novel-smoothness-rad-m51-1` · *angle:* `rad-novel-smoothness-rad-m51` · *from:* mythos-5-1 (wave wave2) · *judge:* 3/5-ish (novelty 2, crazy 0, same_old 0, solid 1)
 
 (a) Lift the benchmark model to E/Q: y² = x³ − 3x + 21 (Δ = −16·11799 ≠ 0). Reduction E(Q) → E(F_p) is a homomorphism, so S_H = red{P : ĥ(P) ≤ H} has logs spanning only r = rank E(Q) unknowns (replacing the 49 anchor logs); |S_H| ~ ω_r H^{r/2}/√Reg. Mechanism as stated: "small Néron–Tate height" is the smoothness predicate.
@@ -1464,6 +1474,8 @@ Net relation stage ×0.70 on ≈80 ms → ≈56 ms; setup +6 ms; total 111 → �
 ---
 
 ## Ore-ring representation F_{p²}{τ} ≅ M_2(F_p) — priced to kill
+
+**Disposition:** KILLED batch 1 (E8): span dimension 1, killed exactly as priced.
 
 *id:* `rad-difference-algebra-models-rad-m51-3` · *angle:* `rad-difference-algebra-models-rad-m51` · *from:* mythos-5-1 (wave wave2) · *judge:* 2/5-ish (novelty 2, crazy -1, same_old 0, solid 1)
 

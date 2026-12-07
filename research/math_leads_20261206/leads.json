@@ -52,7 +52,8 @@
    "kill": "Measured median chain cost >= 1.0 x direct scalar-multiplication cost (expected 3-10x), or no chain below 1 \u00b5s produces |k| > 2^20. Independently: the norm floor N(alpha) >= b^2 |D_End|/4 >= 2.4e8 for b != 0 is verified in the data (every realised non-scalar-free alpha has prod l^{e_l} >= 2.4e8), confirming >= 400 ns V\u00e9lu cost per scalar.",
    "proof_requirements": "Statement needed to move forward: there exists an efficiently computable map sigma: E(F_p) -> Cl_n(O) (n = (pi-1)) compatible with the Artin action, i.e. sigma(kG) = class of (a + b pi) with a + b = k mod n, computable in o(generic DLP cost). What is actually provable: Theorem (closure): any oracle sigma as above solves the DLP on E(F_p) with O(1) oracle calls plus O(log n) group operations, hence sigma is at least as hard as the DLP; and every endomorphism alpha = a + b pi acts on E(F_p) ~ O/(pi-1) as the scalar a + b. Obligations: (1) Lenstra's isomorphism E(F_p) ~ O/(pi - 1) as O-modules (Lenstra 1996, provable-now); (2) Shimura reciprocity for the Deuring lift: Artin symbol of (alpha) acts on E~[n] as alpha mod n (Shimura, Deuring lifting - standard); (3) the exact sequence 1 -> (O/n)^x/O^x -> Cl_n(O) -> Cl(O) -> 1 (standard ray class theory); (4) norm floor lemma N(a + b pi) >= b^2 |D|/4 via the quadratic form - elementary; (5) V\u00e9lu cost lower bound c l per l-isogeny step - elementary counting. Hardest obligation (for the positive direction, which is what the lead needs): constructing sigma without the discrete log - this is exactly a DLP oracle by (1)+(2), so the positive direction reduces to the problem itself; no tool evades this.",
    "proof_status": "provable-now"
-  }
+  },
+  "disposition": "KILLED batch 1 (E1): no Z/n quotient in Cl_(pi-1)(O) (order h*(n-1)/4, gcd with n = 1)"
  },
  {
   "id": "rad-novel-smoothness-rad-m51-2",
@@ -263,7 +264,8 @@
    "kill": "<= 1 fully 2^20-smooth norm among 10^4 (density < 1e-4 at 95%), or the Dickman fit giving u >= 5 (density <= 1e-5), or test time > 1 us; all three are expected. Independently killed on paper: Hom(F_p^*, E(F_p)[n]) = 0 since gcd(n, p-1) = 1, which the experiment logs as a one-line certificate.",
    "proof_requirements": "Theorem (closure): (a) for every x in F_p, N(xt) <= 31^30 < 2^149 (|xt(zeta^j)| <= 31 at each of the 30 embeddings), so u = log N / log 2^20 >= 7.4 and the Dickman heuristic density is rho(7.4) ~ 1e-8, four orders below 1/855; (b) every multiplicative relation among lifts xt lies in the S-unit group of Q(zeta_31) modulo the prime (p, zeta - 2) and so maps into F_p^*, and Hom(F_p^*, E(F_p)) = 0 because E(F_p) is cyclic of prime order n with gcd(n, p-1) = 1; hence no relation in this notion constrains any discrete logarithm in E(F_p). Obligations: (a) elementary (Minkowski-embedding bound, provable-now); the exact density of 2^20-smooth norms over the thin set of 0/1 words has no available proof (no Dickman-type theorem for norms of thin sets in cyclotomic fields), and this is the hardest obligation; (b) provable-now (finite abelian groups, orders coprime). Tools: triangle inequality on embeddings, structure of E(F_p). The kill does not depend on the hardest obligation because (b) closes the lead by itself.",
    "proof_status": "provable-now"
-  }
+  },
+  "disposition": "KILLED batch 1 (E6): Z[zeta_31] 0/1-lift norms less smooth than random controls"
  },
  {
   "id": "rad-difference-algebra-models-rad-m52-2",
@@ -472,7 +474,8 @@
    "kill": "rank 0 (torsion reservoir), rank \u22652 (m undetermined per D\u2032), or ns/entry >2.2\u00b710^3 \u2014 expected, since a modular parametrization at height N costs \u226510^5 ns. Then the reservoir is a sparse subset of {m\u00b7\u1e21} priced \u22651 op/entry, no better than generic MITM. Close.",
    "proof_requirements": "Needed statement: a predicate deciding Q\u2208{m_{D\u2032}\u1e21} costing o(1) group op per excluded D\u2032. Obligations: (i) rank 1 and Heegner-index formula \u2014 Gross\u2013Zagier/Kolyvagin, theorems; (ii) m_{D\u2032} from L\u2032-values \u2014 Waldspurger, provable-with-effort; (iii) the membership predicate \u2014 m_{D\u2032} are coefficients of a half-integral-weight form with no group-structure predicate. (iii) hardest, likely false.",
    "proof_status": "heuristic-plus-experiment-only"
-  }
+  },
+  "disposition": "KILLED batch 1 (E5): E/Q rank 0, trivial torsion; rational known-log reservoir empty"
  },
  {
   "id": "w3-imaginary-quadratic-ii-3",
@@ -498,7 +501,8 @@
    "kill": "Rigidity verified numerically and algebraically: every O-equivariant map E(F_p)->Z/n subquotient is c*log for c in Z/n (#Hom = n, cyclic), so evaluating it costs a DLP; no candidate correspondence survives enumeration. Closed by theorem.",
    "proof_requirements": "Statement: Hom_O(O/(pi-1), M) is cyclic of order dividing n for M=(O/n)/(Z/n), hence any O-equivariant map is a scalar multiple of log. Obligations: (i) E(F_p)~O/(pi-1) as O-modules (Lenstra 1996); (ii) elementary Hom computation over O/n; (iii) show any natural, Frobenius-compatible map is O-equivariant (hardest, but standard functoriality).",
    "proof_status": "provable-now"
-  }
+  },
+  "disposition": "KILLED batch 1 (E2): Cl(Z+n^2 O) = 23192*(n-1); the Z/n subquotient is absent"
  },
  {
   "id": "w3-imaginary-quadratic-ii-4",
@@ -948,7 +952,8 @@
    "kill": "Already killed by the collapse lemma (reduction is a homomorphism). The experiment is a certificate: any violation of the collapse identity on even one sampled point would indicate an implementation error, not an opening. If r were >= 49 the box would still be the closed anchor-box family, only with more anchors; no threshold reopens.",
    "proof_requirements": "Theorem (collapse): let E/Q have Mordell-Weil group Z^r x T and reduction map red: E(Q) -> E(F_p) at a prime of good reduction; then for every H, S_H = red{P : h-hat(P) <= H} = {sum e_i red(G_i) + red(t) : e in Z^r in the ellipsoid e^T Reg e <= H, t in T}, i.e. an r-dimensional coefficient box over the r unknown-log points red(G_i) plus torsion, computable entirely inside E(F_p); and |S_H| ~ omega_r H^{r/2} / sqrt(Reg). Obligations: (1) red is a group homomorphism on E(Q) (good reduction, N\u00e9ron model) - standard; (2) h-hat is a positive definite quadratic form on E(Q)/T with Gram matrix Reg - N\u00e9ron-Tate theory; (3) lattice point count in an ellipsoid - Gauss circle/ellipsoid asymptotics; (4) identification of S_H with a member of the closed anchor x stride box family in the ledger - definitional. Hardest: nothing; computing r itself (ellrank may be inconclusive without a 2-descent certificate) is the only possible gap, and it does not affect the collapse statement, which holds for any set of generators.",
    "proof_status": "provable-now"
-  }
+  },
+  "disposition": "KILLED batch 1 (E5): rank 0 kills the Mordell-Weil height smoothness premise"
  },
  {
   "id": "rad-novel-smoothness-rad-m52-3",
@@ -1420,7 +1425,8 @@
    "kill": "d = 1 (span{x(FB)} = F_p) and minimal L = X^p - X with kernel of size p = 2^31 - 1 (selectivity 1 instead of 1536/p); this is certain. Record the measured ns/eval so additive/linearized-polynomial smoothness over the prime field is not re-proposed.",
    "proof_requirements": "Theorem: for any nonempty S subset of F_p containing a nonzero element, the smallest F_p-subspace of F_{p^2} containing S is F_p, and the unique monic p-linearized polynomial of least tau-degree vanishing on S whose root set is F_p-linear is X^p - X; hence any tau-linear membership test for S accepts all of F_p. Obligations: (1) F_p is one-dimensional over F_p (trivial). (2) Roots of a p-linearized polynomial over F_{p^2} form an F_p-subspace, and the subspace polynomial of V has degree |V| (Ore 1933, Lidl-Niederreiter Thm 3.50). (3) Identification F_{p^2}{tau} = M_2(F_p) with F_p as scalars (standard split cyclic algebra). Hardest obligation: none; every step is textbook.",
    "proof_status": "provable-now"
-  }
+  },
+  "disposition": "KILLED batch 1 (E8): span dimension 1, killed exactly as priced"
  },
  {
   "id": "rad-quaternion-higher-structure-rad-m52-1",
