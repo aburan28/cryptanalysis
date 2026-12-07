@@ -339,12 +339,25 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 64-coordinate Kummer map, all 28 labeled bitangents, rank-eight generic bridge, 48 exact Tian roots, and signed `P,Q,P+Q,2P` divisor fixtures exist; global interpolation and exceptional fibers remain open |
+| 1 | P-224 source map | 64-coordinate Kummer map, all 28 labeled bitangents, rank-eight generic bridge, 48 exact Tian roots, signed `P,Q,P+Q,2P` divisor fixtures, and eight invariant `(U,V)` samples exist. Exact rank four is insufficient for the first sign-sensitive rational model; 13 generic training plus four held-out fixtures are preregistered. Global interpolation and exceptional fibers remain open |
 | 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate plus exact finite `P+Q`/`2P` destination relations pass; global forward/transpose backend open |
 | 3 | Jacobian representation | explicit conic base divisor, eight rank-14 ladder candidates, local exact inverse/negation/doubling/addition checks execute; exceptional charts, general map evaluation, and retraction remain open |
 | 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |
 | 5 | Complexity-changing search | bounded primary-source screen found no qualifying mechanism; same-field soft-`O(p)` is rejected, and only a smaller field or complete exponent below `1/2` is admitted |
 | 6 | P-224 Frobenius | expected `E^3` polynomial and independent-count verifier complete; direct counts at degrees one, two, and three remain open |
+
+The invariant interpolation audit uses the actual degree-six working field and
+the source coordinate-ring basis with elliptic weights `wt(x)=2`, `wt(y)=3`.
+The four selected fixtures have evaluation rank four. Feature counts at weight
+bounds 2, 3, 4, and 6 are respectively 4, 7, 13, and 35; rational models at
+those bounds require at least 7, 13, 25, and 69 generic constraints up to
+scale. No one of the six `(s1,s2,s3,v0,v1,v2)` maps is identified by the
+current samples. The first rung therefore freezes 13 generic training and four
+held-out fixtures; it is a falsification target, not a degree claim.
+The workflow-equivalent replay, including exact regeneration of the symmetric
+certificate and equality with the committed artifact, passed all 90 tests in
+2,227.884 seconds on 2026-12-07.
+[pcc:unverified]
 
 No row currently meets its full owner acceptance evidence. The machine ledger
 therefore has `fully_closed_items=[]`; interface code, generated handoffs, and
@@ -560,7 +573,7 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
 | P-224 practical Jacobian arithmetic | Four-fixture signed ladder executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, eight rank-14 encodings, unique doubling, and unique addition signs; no global map or retraction |
 | P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
-| Explicit point map | Partial | exact Kummer map, generic destination bridge, four signed effective source-image fixtures, and finite `P+Q`/`2P` relations pass; global interpolation and exceptional fibers remain open |
+| Explicit point map | Partial | exact Kummer map, generic destination bridge, four signed effective source-image fixtures, finite `P+Q`/`2P` relations, and eight permutation-invariant divisor samples pass. Four selected samples underdetermine the first sign-sensitive rational model; global interpolation and exceptional fibers remain open |
 | Polarized-dual composition | Partial | exact theorem-level `[3]`/`[9]` recovery; executable signed composition open |
 | P-224 expected L-polynomial | Exact expected polynomial | independent point-count certification remains open |
 | Independent Frobenius verifier | Implemented and developer-tested | accepts hash-bound direct counts at degrees 1, 2, 3; no P-224 count receipt |
@@ -578,6 +591,8 @@ python src/finite_field_theta.py --curve P-256 --out artifacts/p256_finite_field
 python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequisites.json
 SYMPY_GROUND_TYPES=python python src/signed_divisor_lift.py --bridge artifacts/p224_destination_weil_bridge.json --verify-source-root artifacts/p224_signed_root.json --out artifacts/p224_signed_root_verification.json
 SYMPY_GROUND_TYPES=python python src/p224_jacobian_km.py --progress --out artifacts/p224_jacobian_km.json
+python src/p224_symmetric_ladder.py --out artifacts/p224_symmetric_ladder.json
+python src/p224_interpolation_status.py --out artifacts/p224_interpolation_status.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p256_aronhold_frobenius.py --out artifacts/p256_aronhold_frobenius.json

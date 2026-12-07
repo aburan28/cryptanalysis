@@ -29,6 +29,8 @@ def build_status():
     signed_orbits = read("p224_signed_divisor_orbits.json")
     signed_orientation = read("p224_signed_orientation.json")
     additive_ladder = read("p224_additive_ladder.json")
+    symmetric_ladder = read("p224_symmetric_ladder.json")
+    interpolation = read("p224_interpolation_status.json")
     return {
         "format": "nist-333-six-owner-obligations-v2",
         "standing": "producer audit; every item remains [pcc:unverified]",
@@ -48,6 +50,8 @@ def build_status():
                     "one descended effective degree-three source-image divisor passes all eleven equations and Kummer replay",
                     "the two descended lift orbits are exact destination-group inverses and the selected orbit fixes the one-fixture sign convention",
                     "four coordinate-input Tian lifts orient uniquely under exact destination doubling and addition for P, Q, P+Q, and 2P",
+                    "all eight signed/inverse ladder divisors replay in six permutation-invariant (U,V) coordinates",
+                    "exact interpolation-rank audit rejects identification from four samples and preregisters 13 training plus four held-out fixtures for the first sign-sensitive rational rung",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -64,6 +68,8 @@ def build_status():
                     "artifacts/p224_signed_divisor_orbits.json",
                     "artifacts/p224_signed_orientation.json",
                     "artifacts/p224_additive_ladder.json",
+                    "artifacts/p224_symmetric_ladder.json",
+                    "artifacts/p224_interpolation_status.json",
                 ],
                 "recovered_unlabelled_bitangent_count": recovered_bitangents[
                     "distinct_projective_line_count"
@@ -81,6 +87,15 @@ def build_status():
                 "additive_fixture_ladder_verified": additive_ladder[
                     "additive_fixture_ladder_verified"
                 ],
+                "permutation_invariant_samples_ready": symmetric_ladder[
+                    "permutation_invariant_samples_ready"
+                ],
+                "selected_interpolation_sample_count": interpolation[
+                    "selected_sample_count"
+                ],
+                "first_rational_rung_training_target": interpolation[
+                    "next_falsification_rung"
+                ]["required_generic_training_samples"],
                 "source_image_effective_divisor_verified": all(
                     signed_root[key]
                     for key in (
@@ -90,9 +105,10 @@ def build_status():
                     )
                 ),
                 "open": (
-                    "four generic source fixtures have exact signed divisor lifts and pass P+Q/2P group-law checks; "
-                    "global source-coordinate interpolation, exceptional/projective fibers, and a transpose "
-                    "correspondence remain open"
+                    "four generic source fixtures have exact signed divisor lifts, invariant (U,V) coordinates, "
+                    "and P+Q/2P group-law checks; four samples provably underdetermine the first sign-sensitive rational model, "
+                    "so nine more generic training fixtures plus four held-out fixtures, exceptional/projective "
+                    "charts, and a transpose correspondence remain open"
                 ),
             },
             "2_end_to_end_correspondence": {
@@ -112,12 +128,13 @@ def build_status():
                     "artifacts/p224_jacobian_km.json",
                     "artifacts/p224_signed_orientation.json",
                     "artifacts/p224_additive_ladder.json",
+                    "artifacts/p224_symmetric_ladder.json",
                 ],
                 "executable_signed_dual_composition_complete": point_map[
                     "polarized_dual_certificate"
                 ]["executable_signed_dual_composition_complete"],
                 "open": (
-                    "global signed correspondence, exceptional charts, exact kernel equality in that backend, "
+                    "global signed correspondence beyond the exact invariant samples, exceptional charts, exact kernel equality in that backend, "
                     "and both multiplier-three compositions"
                 ),
             },
@@ -142,6 +159,7 @@ def build_status():
                     "artifacts/p224_signed_divisor_orbits.json",
                     "artifacts/p224_signed_orientation.json",
                     "artifacts/p224_additive_ladder.json",
+                    "artifacts/p224_symmetric_ladder.json",
                 ],
                 "rational_base_checks_pass": prerequisites["verification"]["all_checks_pass"],
                 "executed_generic_group_law_receipt": all(
@@ -154,7 +172,7 @@ def build_status():
                     "measured_wall_seconds"
                 ],
                 "open": (
-                    "extend divisor encoding across exceptional charts, interpolate the global forward map, "
+                    "acquire the preregistered generic/held-out invariant samples, extend divisor encoding across exceptional charts, interpolate the global forward map, "
                     "and implement pi-dagger retraction"
                 ),
             },
@@ -218,11 +236,12 @@ def build_status():
             "fully_closed_items": [],
             "interface_or_evidence_advanced_items": [1, 2, 3, 4, 5, 6],
             "weakest_open_obligation": (
-                "global signed P-224 correspondence and transpose: interpolate beyond the verified generic ladder and cover exceptional fixtures, "
+                "global signed P-224 correspondence and transpose: acquire 13 generic training plus four held-out invariant samples for the first sign-sensitive rational rung, cover exceptional fixtures, "
                 "then verify pi-dagger*pi=[3] with actual group laws"
             ),
             "scientific_execution_blocker": (
-                "four generic Tian lifts now pass exact signed P+Q/2P relations, but no global source formula, "
+                "four generic Tian lifts now pass exact signed P+Q/2P relations and yield eight invariant divisor samples, "
+                "but the rank audit proves four selected samples underdetermine the first sign-sensitive rational rung; no global source formula, "
                 "exceptional-chart coverage, or executable transpose correspondence is available"
             ),
         },

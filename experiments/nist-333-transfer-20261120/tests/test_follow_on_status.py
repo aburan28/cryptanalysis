@@ -19,6 +19,9 @@ class FollowOnStatusTests(unittest.TestCase):
         self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["retained_p224_marking_available"])
         self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["source_image_effective_divisor_verified"])
         self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["additive_fixture_ladder_verified"])
+        self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["permutation_invariant_samples_ready"])
+        self.assertEqual(result["items"]["1_p224_source_to_jacobian_map"]["selected_interpolation_sample_count"], 4)
+        self.assertEqual(result["items"]["1_p224_source_to_jacobian_map"]["first_rational_rung_training_target"], 13)
         self.assertFalse(result["items"]["2_end_to_end_correspondence"]["executable_signed_dual_composition_complete"])
         self.assertTrue(result["items"]["3_practical_jacobian_arithmetic"]["executed_generic_group_law_receipt"])
         self.assertGreater(

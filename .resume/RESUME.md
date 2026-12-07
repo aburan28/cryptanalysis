@@ -23,7 +23,9 @@ directory. Seeds: study hec-decomp-20261207, master 0x7a3e91c4d2058b6f; measured
 do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 --no-fold`, nb in
 34 36 38 40 42 44. Code: PR #2335 (draft), head 4fb98461 on claude/hec-decomposition-code-g3.
 
-## State (2026-12-07, measured grid finished)
+## State
+
+Measured grid finished on 2026-12-07.
 - Code PR #2335 (head 4fb98461 + evidence commit): merged with origin/main, reviewed, ca-ic builds, ic_hec 36/36,
   highgenus 159 pass + the 1 plane_trigonal failure that fails identically on origin/main. Independent re-review of
   4fb98461 requested from session_01QejjB2MhtL5Zh2iMpxmVvR; reply still pending.
@@ -46,6 +48,10 @@ do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 
 3. Remaining deck items need their own pre-registration: plane-quartic Diem line relations, GHS covers,
    cover-and-decomposition over F_(q^6). Diagnose or tune the reference rho so its measured column is meaningful.
 
+## Runs in flight
+
+None. P-224 PR #2353 CI is external integration validation, not an experiment run.
+
 ## Stop and success conditions
 Per-cell timeout 1800 s (over it = "not measured"). Success = a verified, measured improvement over the walk
 (D1/D2) reported with total/rho; D3 only if median total < model rho at nb=44 with every seed verified.
@@ -67,7 +73,25 @@ Khuri--Makdisi doubling and addition selected unique compatible signs. The
 `experiments/nist-333-transfer-20261120/artifacts/p224_additive_ladder.json`
 at SHA-256 `741f9d6f852ff767716841e7800dc72a89eabe5524887882596d8c3abb5cd172`.
 The additive file passed 7 tests in 636.181 s and the full NIST suite passed 81
-tests in 1239.511 s with one expected optional-backend skip. PR #2345 is ready
-for review. The next mathematical gate is global interpolation with a second
+tests in 1239.511 s with one expected optional-backend skip. PR #2345 is
+merged. The next mathematical gate is global interpolation with a second
 divisor chart and exceptional/projective fibers, followed by the transpose and
 executable `pi^dagger*pi=[3]`; no speedup is established. [pcc:unverified]
+
+## Parallel handoff: P-224 invariant interpolation gate
+
+PR #2345, its timeout-only follow-up #2347, and workspace pin #453 are merged.
+Branch `codex/nist-p224-global-interpolation-20261207` now quotients the sixfold
+ordered-root ambiguity: all eight selected/inverse ladder divisors round-trip
+through `(s1,s2,s3,v0,v1,v2)`, satisfy the symmetric eleven-equation system,
+and retain their Kummer images. The focused exact replay passed in 1039.275 s.
+The workflow-equivalent local replay (all preflights plus the complete suite)
+passed 90 tests in 2227.884 s on 2026-12-07, including exact regeneration and
+equality of the committed symmetric-ladder artifact.
+The current chart boundary is `disc(U)*v2*good_pivot=0`. An exact rank audit
+over the actual working field gives rank four from the four selected fixtures;
+the weighted-degree-three rational rung has seven features and needs 13 generic
+training samples up to scale. Freeze 13 training plus four held-out fixtures:
+nine new training and four held-out signed solves are next. Global
+interpolation, every exceptional component, the transpose, and executable
+`pi^dagger*pi=[3]` remain open; no speedup is established. [pcc:unverified]
