@@ -521,6 +521,7 @@ class Campaign:
     def decompose(self, target, seconds):
         if self.selector is None:
             return self.decomposeExact(target, seconds, self.solver)
+        seconds = seconds or .25
         started = time.perf_counter_ns()
         with self.ledger.phase('selector_inference'):
             if seconds not in self.selectorDomains:
@@ -545,7 +546,7 @@ class Campaign:
         if solver == 'sat':
             self.prepareSat()
             row, details = engine.decompose(self.context, target, self.params.summands,
-                self.params.weight, 'candidate', self.ledger, budget=seconds)
+                self.params.weight, 'candidate', self.ledger, budget=seconds or .25)
             if row is None:
                 return None, details
             with self.ledger.phase('witness_verification'):
@@ -559,17 +560,19 @@ class Campaign:
             return witness, details
         state = self.meta('pair_state')
         require(state is not None and state['i'] == len(self.points), 'pair table is incomplete')
-        deadline = time.monotonic() + seconds
+        deadline = None if seconds is None else time.monotonic() + seconds
         with self.ledger.phase('decomposition'):
             prefixes = [(None, None)] if self.params.summands == 2 else enumerate(self.points)
             for first, point in prefixes:
-                if time.monotonic() >= deadline:
+                if first is not None and first % 128 == 0:
+                    self.progress('searching pair table', detail=f' ({first:,}/{len(self.points):,} prefixes)')
+                if deadline is not None and time.monotonic() >= deadline:
                     return None, {'status': 'budget'}
                 residual = target if first is None else self.params.curve.add(target, self.params.curve.neg(point))
                 self.ledger.counts['pairs.lookups'] += 1
                 for i, j in self.db.execute('SELECT first,second FROM pairs WHERE point=? ORDER BY serial',
                                              (pointKey(residual),)):
-                    if time.monotonic() >= deadline:
+                    if deadline is not None and time.monotonic() >= deadline:
                         return None, {'status': 'budget'}
                     witness = [i, j] if first is None else [first, i, j]
                     actual = [self.points[index] for index in witness]
@@ -750,8 +753,8 @@ class Campaign:
 
     def run(self, stage='all', attempts=32, pairBudget=10000, seconds=.25):
         require(stage in ('select', 'pairs', 'collect', 'logs', 'solve', 'all', 'status'), 'invalid stage')
-        require(type(attempts) is int and 0 <= attempts <= 1000000, 'attempt budget must be between 0 and 1000000')
-        require(math.isfinite(seconds) and 0 < seconds <= 3600, 'solver budget must be between 0 and 3600 seconds')
+        require(attempts is None or (type(attempts) is int and 0 <= attempts <= 1000000), 'attempt budget must be between 0 and 1000000')
+        require(seconds is None or (math.isfinite(seconds) and 0 < seconds <= 3600), 'solver budget must be between 0 and 3600 seconds')
         require(pairBudget is None or (type(pairBudget) is int and pairBudget >= 0), 'pair budget must be nonnegative')
         report = {'schema_version': 1, 'operation': 'fixed', 'stage': stage,
                   'status': 'stopped', 'identity': self.params.identity, 'degree': self.params.onb.m,
@@ -774,20 +777,23 @@ class Campaign:
                 report['status'] = 'pair_budget'
         if ready:
             matrix = None
-            if not replayOnly and stage in ('all', 'collect') and self.logs() is None:
-                matrix = self.collect(attempts, seconds)
-            if stage in ('all', 'collect', 'logs', 'solve'):
-                self.progress('checking factor-base logs', force=True)
-                logs = self.logs(matrix)
-            else:
-                logs = None
-            if stage in ('collect', 'logs'):
-                report['status'] = 'complete' if logs is not None else 'insufficient_relations'
-            if stage in ('all', 'solve'):
-                self.progress('checking targets', force=True)
-                report['targets'] = self.solve(attempts, seconds, logs)
-                complete = bool(report['targets']) and all(t['verified'] for t in report['targets'].values())
-                report['status'] = 'complete' if complete or (not report['targets'] and logs is not None) else 'insufficient_relations'
+            logs = None
+            batch = 32 if attempts is None else attempts
+            while True:
+                if not replayOnly and stage in ('all', 'collect') and logs is None:
+                    matrix = self.collect(batch, seconds, matrix=matrix)
+                if stage in ('all', 'collect', 'logs', 'solve'):
+                    self.progress('checking factor-base logs', force=True)
+                    logs = self.logs(matrix)
+                if stage in ('collect', 'logs'):
+                    report['status'] = 'complete' if logs is not None else 'insufficient_relations'
+                if stage in ('all', 'solve'):
+                    self.progress('checking targets', force=True)
+                    report['targets'] = self.solve(batch, seconds, logs)
+                    complete = bool(report['targets']) and all(t['verified'] for t in report['targets'].values())
+                    report['status'] = 'complete' if complete or (not report['targets'] and logs is not None) else 'insufficient_relations'
+                if attempts is not None or report['status'] == 'complete' or stage not in ('all', 'collect', 'solve'):
+                    break
             if stage == 'pairs':
                 report['status'] = 'complete'
         report['selector_model_sha256'] = None if self.selector is None else self.selector.hash
@@ -816,9 +822,9 @@ def main():
     parser.add_argument('--stage', choices=['select', 'pairs', 'collect', 'logs', 'solve', 'all', 'status'], default='all')
     parser.add_argument('--solver', choices=['pairs', 'sat', 'learned'], default='pairs')
     parser.add_argument('--selector-model', help='JSON model trained on matched natural-query panels')
-    parser.add_argument('--attempts', type=int, default=32)
+    parser.add_argument('--attempts', type=int)
     parser.add_argument('--pair-budget', type=int)
-    parser.add_argument('--query-seconds', type=float, default=.25)
+    parser.add_argument('--query-seconds', type=float)
     parser.add_argument('--progress-every', type=int, default=0)
     parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()

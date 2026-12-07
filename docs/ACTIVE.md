@@ -2,7 +2,8 @@
 
 ## Active items
 
-- [x] Integrate published prime-field Shor coordinate forms and resource types (Codex, started 2026-12-07, branch codex/shor-coordinate-forms-20261207, PR #2387): checked mixed Weierstrass and extended Edwards formulas, symbolic resource tables, and explicit encoding boundary; standalone Rust tests passed. [pcc:unverified]
+- [x] Run fixed IC collection continuously by default (Codex, started 2026-12-07, branch fix/fixed-ic-continuous) PR #2388
+
 - [x] Show fixed IC pair throughput (Codex, started 2026-12-07, branch feat/fixed-ic-pair-rate) PR #2386
 
 - [x] Fix fixed IC pair budget defaults (Codex, started 2026-12-07, branch fix/fixed-ic-pair-budget) PR #2383
