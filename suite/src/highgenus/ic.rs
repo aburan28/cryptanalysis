@@ -282,6 +282,16 @@ pub struct IcParams {
     pub max_trials: u64,
     /// Re-randomise the walk after this many smooth hits (0 = never).
     pub restart_every: u64,
+    /// Walk restarts in DLP mode (`collect_relations_lp` with `dlp`,
+    /// `collect_relations_decomp`) start from `αD₁ + βD₂` with fresh uniform
+    /// `(α, β)`. `0` computes it with two double-and-add scalar multiplications
+    /// (about `1.5·bits` group operations each); `w > 0` uses a fixed-base
+    /// windowed comb with `w`-bit digits ([`FixedBase`]): tables of
+    /// `d·2^{wi}·D` built once (counted in the setup operations), then at most
+    /// about `bits/w` additions per scalar. The start is the same group element
+    /// for the same `(α, β)`, so the walks, relations, logarithm and trial
+    /// count are identical; only group operations and time change. Off by default.
+    pub restart_comb: usize,
     /// Restart the walk once its accumulated support (distinct places in the
     /// running combination) would exceed this many places (0 = unbounded, the
     /// classic Enge–Gaudry walk). A small cap bounds each relation's row weight
@@ -313,6 +323,7 @@ impl Default for IcParams {
             branches: 32,
             max_trials: 50_000_000,
             restart_every: 8,
+            restart_comb: 0,
             weight_cap: 0,
             fold_conjugate: false,
             fold_orbit: None,
@@ -562,6 +573,107 @@ struct Step<E> {
 /// Number of recent walk points remembered for cycle detection.
 const CYCLE_WINDOW: usize = 64;
 
+/// Fixed-base windowed comb for `k·B`, `B` known in advance.
+///
+/// With `w`-bit digits `kᵢ` of `k`, `k·B = Σᵢ kᵢ·(2^{wi}·B)`, and the multiples
+/// `d·2^{wi}·B` (`1 ≤ d < 2^w`) are computed once. A scalar of `bits` bits then
+/// costs at most `⌈bits/w⌉ − 1` additions instead of about `1.5·bits`
+/// double-and-add operations. Elements are canonical, so the result equals
+/// [`JacobianGroup::scalar_mul`] exactly. `[pcc:unverified]`.
+pub struct FixedBase<E> {
+    window: usize,
+    /// `tables[i][d − 1] = d·2^{w·i}·B`.
+    tables: Vec<Vec<E>>,
+}
+
+impl<E: Clone> FixedBase<E> {
+    /// Tables for scalars below `2^bits`; `window` in `1..=8`. Costs about
+    /// `⌈bits/window⌉ · (2^window − 1)` group additions, all counted by `g`.
+    pub fn new<G: JacobianGroup<Elem = E>>(g: &G, base: &E, bits: u64, window: usize) -> Self {
+        assert!((1..=8).contains(&window), "comb window must be 1..=8");
+        let windows = (bits as usize).div_ceil(window).max(1);
+        let mut tables = Vec::with_capacity(windows);
+        let mut b = base.clone();
+        for i in 0..windows {
+            let mut row: Vec<E> = Vec::with_capacity((1usize << window) - 1);
+            row.push(b.clone());
+            for d in 2..(1usize << window) {
+                let next = g.add(&row[d - 2], &b);
+                row.push(next);
+            }
+            if i + 1 < windows {
+                // 2^w · b = (2^w − 1)·b + b.
+                b = g.add(row.last().expect("window ≥ 1 gives a row"), &b);
+            }
+            tables.push(row);
+        }
+        Self { window, tables }
+    }
+
+    /// `acc + k·B` (`acc = None` is the identity, so no addition with it is
+    /// counted). `k` must be below `2^bits` of the constructor.
+    pub fn accumulate<G: JacobianGroup<Elem = E>>(
+        &self,
+        g: &G,
+        k: &BigUint,
+        mut acc: Option<E>,
+    ) -> Option<E> {
+        assert!(
+            k.bits() as usize <= self.tables.len() * self.window,
+            "scalar wider than the comb tables"
+        );
+        for (i, row) in self.tables.iter().enumerate() {
+            let mut d = 0usize;
+            for j in 0..self.window {
+                if k.bit((i * self.window + j) as u64) {
+                    d |= 1 << j;
+                }
+            }
+            if d != 0 {
+                let t = &row[d - 1];
+                acc = Some(match acc {
+                    None => t.clone(),
+                    Some(a) => g.add(&a, t),
+                });
+            }
+        }
+        acc
+    }
+
+    /// `k·B`.
+    pub fn mul<G: JacobianGroup<Elem = E>>(&self, g: &G, k: &BigUint) -> E {
+        self.accumulate(g, k, None).unwrap_or_else(|| g.identity())
+    }
+}
+
+/// The two combs of a DLP instance, for the walk restarts `αD₁ + βD₂`.
+pub(crate) struct RestartComb<E> {
+    d1: FixedBase<E>,
+    d2: FixedBase<E>,
+}
+
+impl<E: Clone> RestartComb<E> {
+    /// `None` when `window == 0` (classic double-and-add restarts).
+    pub(crate) fn new<G: JacobianGroup<Elem = E>>(
+        g: &G,
+        d1: &E,
+        d2: &E,
+        n: &BigUint,
+        window: usize,
+    ) -> Option<Self> {
+        (window > 0).then(|| Self {
+            d1: FixedBase::new(g, d1, n.bits(), window),
+            d2: FixedBase::new(g, d2, n.bits(), window),
+        })
+    }
+
+    /// `α·D₁ + β·D₂` (the same element as two scalar multiplications and an addition).
+    pub(crate) fn start<G: JacobianGroup<Elem = E>>(&self, g: &G, alpha: &BigUint, beta: &BigUint) -> E {
+        let acc = self.d1.accumulate(g, alpha, None);
+        self.d2.accumulate(g, beta, acc).unwrap_or_else(|| g.identity())
+    }
+}
+
 /// Collect `count` distinct relations. In order mode pass `dlp = None`;
 /// in DLP mode pass `(D₁, D₂, N)` and the walk also moves by random
 /// multiples of them.
@@ -626,6 +738,8 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
             elem,
         });
     }
+    // Fixed-base tables for the walk restarts in DLP mode (counted as setup).
+    let comb = dlp.and_then(|(d1, d2, n)| RestartComb::new(curve, d1, d2, n, params.restart_comb));
     stats.setup_ops = curve.group_ops() - ops0;
     let walk0 = curve.group_ops();
     let r = steps.len() as u64;
@@ -664,10 +778,11 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
             Some((d1, d2, n)) => {
                 let a = random_below(rng, n);
                 let b = random_below(rng, n);
-                x = curve.add(
-                    &x,
-                    &curve.add(&curve.scalar_mul(&a, d1), &curve.scalar_mul(&b, d2)),
-                );
+                let start = match &comb {
+                    Some(c) => c.start(curve, &a, &b),
+                    None => curve.add(&curve.scalar_mul(&a, d1), &curve.scalar_mul(&b, d2)),
+                };
+                x = curve.add(&x, &start);
                 (a, b)
             }
             None => (BigUint::zero(), BigUint::zero()),
@@ -838,6 +953,8 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
         let elem = curve.add(&curve.scalar_mul(&u, d1), &curve.scalar_mul(&w, d2));
         steps.push(DecompStep { u, w, elem });
     }
+    // Fixed-base tables for the walk restarts (their additions are counted here).
+    let comb = RestartComb::new(curve, d1, d2, n, params.restart_comb);
     stats.setup_ops = curve.group_ops() - ops0;
     let walk0 = curve.group_ops();
     let r = steps.len() as u64;
@@ -857,10 +974,13 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
         // Fresh start: one pair of scalar multiplications.
         let mut alpha = random_below(rng, n);
         let mut beta = random_below(rng, n);
-        let mut x = curve.add(
-            &curve.scalar_mul(&alpha, d1),
-            &curve.scalar_mul(&beta, d2),
-        );
+        let mut x = match &comb {
+            Some(c) => c.start(curve, &alpha, &beta),
+            None => curve.add(
+                &curve.scalar_mul(&alpha, d1),
+                &curve.scalar_mul(&beta, d2),
+            ),
+        };
         let mut hits_this_walk = 0u64;
         let mut steps_this_walk = 0u64;
         let mut recent: VecDeque<u64> = VecDeque::with_capacity(CYCLE_WINDOW);
@@ -2481,5 +2601,110 @@ mod tests {
         let x = BigUint::from(sol.expect("the system pins the logarithm"));
         assert_eq!(c.scalar_mul(&x, &d1), d2);
         assert_eq!(x, kk);
+    }
+
+    /// The fixed-base comb returns exactly `k·B` (canonical elements, so equal
+    /// as values) for every window width and for edge and random scalars, in
+    /// fewer group operations than double-and-add. `[pcc:unverified]`.
+    #[test]
+    fn fixed_base_comb_equals_scalar_mul_in_fewer_ops() {
+        let (c, _fb, n, d1, _d2, _kk) = find_toy(31, 3, 987_654, 7);
+        let mut rng = StdRng::seed_from_u64(0xc0b);
+        for window in 1..=6usize {
+            let comb = FixedBase::new(&c, &d1, n.bits(), window);
+            let mut ks: Vec<BigUint> = vec![
+                BigUint::zero(),
+                BigUint::one(),
+                BigUint::from(2u32),
+                &n - 1u32,
+                (&n - 1u32) / 2u32,
+            ];
+            for _ in 0..24 {
+                ks.push(random_below(&mut rng, &n));
+            }
+            let (mut comb_ops, mut dbl_ops) = (0u64, 0u64);
+            for k in &ks {
+                let g0 = c.group_ops();
+                let a = comb.mul(&c, k);
+                comb_ops += c.group_ops() - g0;
+                let g1 = c.group_ops();
+                let b = c.scalar_mul(k, &d1);
+                dbl_ops += c.group_ops() - g1;
+                assert_eq!(a, b, "comb window {window} differs from scalar_mul for k = {k}");
+            }
+            assert!(comb_ops < dbl_ops, "window {window}: {comb_ops} ops against {dbl_ops}");
+        }
+        // The two-base start is the sum of two scalar multiplications.
+        let (c, _fb, n, d1, d2, _kk) = find_toy(31, 3, 987_654, 7);
+        let rc = RestartComb::new(&c, &d1, &d2, &n, 4).expect("window 4 builds the combs");
+        assert!(RestartComb::new(&c, &d1, &d2, &n, 0).is_none());
+        for _ in 0..16 {
+            let (a, b) = (random_below(&mut rng, &n), random_below(&mut rng, &n));
+            assert_eq!(
+                rc.start(&c, &a, &b),
+                c.add(&c.scalar_mul(&a, &d1), &c.scalar_mul(&b, &d2))
+            );
+        }
+        assert_eq!(rc.start(&c, &BigUint::zero(), &BigUint::zero()), c.identity());
+    }
+
+    /// With the comb on, both walk collectors (`collect_relations_lp` in DLP
+    /// mode and `collect_relations_decomp`) produce the very same relations,
+    /// trial, smooth and walk counts as without it, from the same RNG stream,
+    /// in fewer group operations in the walk. `[pcc:unverified]`.
+    #[test]
+    fn restart_comb_gives_identical_relations_in_fewer_group_ops() {
+        let (c, fb, n, d1, d2, _kk) = find_toy(31, 3, 987_654, 7);
+        let target = 2 * fb.len() + 16;
+        for window in [0usize, 2, 4, 6] {
+            let mut runs = Vec::new();
+            for restart_comb in [0usize, window] {
+                let params = IcParams {
+                    branches: 24,
+                    max_trials: 400_000,
+                    restart_comb,
+                    seed: 0x5eed,
+                    ..Default::default()
+                };
+                let mut r1 = StdRng::seed_from_u64(11);
+                let dec = collect_relations_decomp(
+                    &c, &fb, &d1, &d2, &n, target, &params, None, &mut r1,
+                )
+                .unwrap();
+                let mut r2 = StdRng::seed_from_u64(12);
+                let lp = collect_relations_lp(
+                    &c, &fb, Some((&d1, &d2, &n)), target, &params, None, &mut r2,
+                )
+                .unwrap();
+                runs.push((dec, lp));
+            }
+            let same = |a: &[Relation], b: &[Relation]| {
+                a.len() == b.len()
+                    && a.iter().zip(b).all(|(x, y)| {
+                        x.coeffs == y.coeffs && x.alpha == y.alpha && x.beta == y.beta
+                    })
+            };
+            let ((d_off, ds_off), (l_off, ls_off)) = (&runs[0].0, &runs[0].1);
+            let ((d_on, ds_on), (l_on, ls_on)) = (&runs[1].0, &runs[1].1);
+            assert!(same(d_off, d_on), "decomposition relations differ at window {window}");
+            assert!(same(l_off, l_on), "walk relations differ at window {window}");
+            for (a, b) in [(ds_off, ds_on), (ls_off, ls_on)] {
+                assert_eq!(
+                    (a.trials, a.smooth, a.duplicates, a.walks, a.exhausted),
+                    (b.trials, b.smooth, b.duplicates, b.walks, b.exhausted),
+                    "search statistics differ at window {window}"
+                );
+            }
+            assert!(ds_off.walks > 8 && ls_off.walks > 8, "the test needs restarts to mean anything");
+            if window > 0 {
+                assert!(
+                    ds_on.walk_ops < ds_off.walk_ops && ls_on.walk_ops < ls_off.walk_ops,
+                    "window {window}: walk ops {} / {} against {} / {}",
+                    ds_on.walk_ops, ls_on.walk_ops, ds_off.walk_ops, ls_off.walk_ops
+                );
+            } else {
+                assert_eq!(ds_off.walk_ops, ds_on.walk_ops);
+            }
+        }
     }
 }

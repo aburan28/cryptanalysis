@@ -1,0 +1,51 @@
+{
+  "branch": "claude/upbeat-darwin-pckteq",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "ARMS=f14_w0 f14_w2 f14_w3 f14_w4 f14_w5 f14_w6 f14_w8",
+        "NBS=40 48 52",
+        "SEEDS=964465301",
+        "REPLAY_SEEDS=",
+        "CELL_TIMEOUT=900",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-restart-20261207/restart_comb_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/restart/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T18:46:52+00:00",
+      "wall_s": 298.106
+    }
+  ],
+  "commit": "5d2f3d724bc067ca061ec00fcc97fd8d97892119",
+  "commit_dirty": false,
+  "created_utc": "2026-12-07T18:44:15+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39"
+  },
+  "id": "20261207T1844Z-hec-restart-ab",
+  "metrics": [],
+  "problem": "hec-g3-relation-restart-comb-ab",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-restart-ab",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
