@@ -1,4 +1,6 @@
 import copy
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 import random
 import sqlite3
@@ -223,6 +225,18 @@ class FixedTests(unittest.TestCase):
                 self.assertTrue(campaign.buildPairs(None))
             with fixed.Campaign(document, directory) as campaign:
                 self.assertEqual(campaign.run(stage='pairs', pairBudget=100000000000)['status'], 'complete')
+
+    def test_pair_progress_reports_rate(self):
+        document, _ = fixture(9, seed=1009)
+        stream = StringIO()
+        with fixed.Campaign(document, '.', memory=True, progress_every=1) as campaign:
+            # The first timestamp starts the pair stage. Each chunk and the
+            # final progress line then see two seconds of elapsed work.
+            with redirect_stderr(stream), patch('indexcalc_fixed.time.monotonic', side_effect=[10, 10, 12, 12, 12, 12]):
+                self.assertFalse(campaign.buildPairs(7))
+        output = stream.getvalue()
+        self.assertIn('0.0 pair candidates/s', output)
+        self.assertIn('3.5 pair candidates/s', output)
 
     def test_direct_target_mode_without_precomputed_logs(self):
         document, expected = fixture(9, seed=1013)

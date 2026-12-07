@@ -161,7 +161,9 @@ flowchart LR
 
 Work stages print the current phase, elapsed time, and committed pair, attempt,
 and relation counts to stderr by default. Pair construction reports its
-percentage of candidate pairs considered. Updates appear at phase changes and
+percentage of candidate pairs considered and their average rate per second
+during the current invocation. The rate includes worker computation and
+checkpoint writes, and excludes checkpoint verification. Updates appear at phase changes and
 about every five seconds as work commits. Slow operations can delay an update
 until the next checkpoint. With `--json`, stdout still contains one final
 report. Use `--progress-every SECONDS` to change the interval or
