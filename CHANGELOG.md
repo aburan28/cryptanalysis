@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.27](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.26...cryptanalysis-v0.1.27) (2026-12-07)
+
+
+### Bug Fixes
+
+* default fixed IC to the ECC2K-130 profile ([7fc85fa](https://github.com/isogeny-labs/cryptanalysis/commit/7fc85fa53a5b7733a42c3bc8ce5b66ca2d1db37f))
+
 ## [0.1.26](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.25...cryptanalysis-v0.1.26) (2026-12-07)
 
 
