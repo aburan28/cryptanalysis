@@ -151,3 +151,9 @@ this addendum estimated as `group ops x c_J + decomposition cost x trials`.
 8. **Arm 2 relation cap (states what the code does).** Collection stops at three
    times the full degree-1 base; if the system is not solved by then, the cell
    is FAILED (a measured negative for that configuration), not retried.
+
+**Amendment 1a (2026-12-07, runner fix, before any run of it).** `decomp_ab.sh`
+read `REPLAY_SEEDS` with `${REPLAY_SEEDS:-...}`, which treats an explicitly
+empty value as unset and would have run an unwanted replay pass in the pilot.
+It now uses `${REPLAY_SEEDS-...}`. No protocol rule changes; no cell had been
+run.

@@ -23,7 +23,7 @@ NBS=${NBS:-"34 36 38 40 42 44"}
 # Measured panel: sha256("$STUDY/seed/v1|$MASTER|measured|i")[:4], i = 1..3.
 SEEDS=${SEEDS:-"1418524227 3428638714 1486694171"}
 # Seeds whose cells are run a second time (replay and A/A noise control).
-REPLAY_SEEDS=${REPLAY_SEEDS:-"1418524227"}
+REPLAY_SEEDS=${REPLAY_SEEDS-"1418524227"}   # no colon: an explicitly empty value means no replay pass
 ARMS=${ARMS:-"walk arm1 arm2_a0.6_L1 arm2_a0.6_L2 arm2_a0.667_L1 arm2_a0.667_L2 arm2_a0.7_L1 arm2_a0.7_L2 rho"}
 CELL_TIMEOUT=${CELL_TIMEOUT:-1800}
 mkdir -p "$OUT"
