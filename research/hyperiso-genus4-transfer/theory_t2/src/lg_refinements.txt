@@ -1,0 +1,1490 @@
+                                            REFINEMENTS OF KATZ–SARNAK THEORY FOR THE NUMBER OF POINTS
+                                                            ON CURVES OVER FINITE FIELDS
+
+                                           JONAS BERGSTRÖM, EVERETT W. HOWE, ELISA LORENZO GARCÍA, AND CHRISTOPHE RITZENTHALER
+
+
+                                                    Abstract. This paper goes beyond Katz–Sarnak theory on the distribution of curves over finite fields
+                                                    according to their number of rational points, theoretically, experimentally and conjecturally. In partic-
+                                                    ular, we give a formula for the limits of the moments measuring the asymmetry of this distribution for
+                                                    (non-hyperelliptic) curves of genus g ≥ 3. The experiments point to a stronger notion of convergence
+
+
+
+
+arXiv:2303.17825v2 [math.NT] 14 Dec 2023
+                                                    than the one provided by the Katz–Sarnak framework for all curves of genus ≥ 3. However, for elliptic
+                                                    curves and for hyperelliptic curves of every genus we prove that this stronger convergence cannot occur.
+
+
+
+
+                                                                                             1. Introduction
+
+                                              Katz–Sarnak theory [KS99] gives a striking uniﬁed framework to understand the distribution of the
+                                           traces of Frobenius for a family of curves1 of genus g over a ﬁnite ﬁeld Fq when q goes to inﬁnity. It
+                                           has been used in many speciﬁc cases: see [AS10], [BCD+ 18], [CDSS17], [FKRS12], [HKL+ 20], [KS09],
+                                           [Vlă01], among others. Although powerful, this theory can neither in general predict the number of
+                                           curves over a given ﬁnite ﬁeld with a given trace, nor distinguish between the family of all curves and
+                                           the family of hyperelliptic curves when g ≥ 3. This paper can be seen as an attempt to go beyond
+                                           Katz–Sarnak results, theoretically, experimentally and conjecturally. We hope that this blend will excite
+                                           the curiosity of the community.
+                                              We begin by resuming our study of sums of powers of traces initiated in [BHLGR23]. If C/Fq is a
+                                           curve of genus g, we denote by [C] the set of representatives of its twists and deﬁne
+                                                                                       X (q + 1 − #C ′ (Fq ))n
+                                                                            sn (C) =                              .
+                                                                                                # AutFq (C ′ )
+                                                                                        ′    C ∈[C]
+
+                                           As shown in [BHLGR23, Prop. 3.1], the sn (C) are integers and we denote by Sn (q, X) the sum of the
+                                           sn (C) when C runs over a set of representatives for the Fq -isomorphism classes of curves C over Fq in
+                                           X, where X can be, for example,
+                                                  • the moduli space M1,1 of elliptic curves,
+                                                  • the moduli space Mg of curves of genus g > 1,
+                                                  • the moduli space Hg of hyperelliptic curves of genus g > 1, or
+                                                  • the moduli space Mnhyp
+                                                                      g    of non-hyperelliptic curves of genus g > 2.
+                                           In Remark 2.4 we will brieﬂy recall that Sn (q, M1,1 ) can be determined for all q and n in terms of
+                                           traces of Hecke operators on spaces of elliptic modular cusp forms. For every q and n we can also ﬁnd
+                                           expressions for Sn (q, M2 ) = Sn (q, H2 ) in terms of traces of Hecke operators acting on spaces of Siegel
+                                           modular cusp forms of genus 2 (and genus 1) starting from [Pet15, Thm. 2.1]; see [BF22, §4.5] for a few
+                                           more details. For every g ≥ 3, there are known explicit formulae for Sn (q, X) only for the ﬁrst values of
+
+                                              Date: 14 December 2023.
+                                              2010 Mathematics Subject Classification. 11G20, 11R45, 14H10, 14H25.
+                                              Key words and phrases. Katz–Sarnak theory; distribution; moments; Serre’s obstruction.
+                                              1
+                                               Throughout this paper, the word ‘curve’ will always mean a projective, absolutely irreducible, smooth variety of
+                                           dimension 1.
+                                                                                                       1
+n; see for instance [BHLGR23, Thm. 3.4] for Hg (note that the odd n values are equal to 0 in this case)
+and [Ber08] for Mnhyp
+                 3    . However, it is possible to give an interpretation for
+                                                           Sn (q, X)
+                                         an (X) := lim
+                                                    q→∞ q dim X+n/2
+
+with X = Mg , Hg or Mnhyp
+                     g    for every g ≥ 2 and even n ≥ 2 in terms of representation theory of the
+compact symplectic group USp2g . This is achieved in [BHLGR23, Thm. 3.8] using the ideas of Katz and
+Sarnak.
+  Our ﬁrst contributions are gathered in Theorem 2.3. Using the results of Johnson [Joh83] and Hain
+[Hai95], together with results of Petersen [Pet15, Pet16] about the ﬁrst cohomology group of symplectic
+local systems on Mg , we can prove that for even values of n > 0 we have
+                                                   Sn (q, Mg )
+                                     an (Mg ) −                 = O(q −1 )                               (1.1)
+                                                  q dim Mg +n/2
+when g ≥ 2, whereas Katz–Sarnak would only give O(q −1/2 ). Since an (Mg ) = 0 for odd values of n,
+this suggests replacing the exponent in the power of q in the denominator of the expression deﬁning
+an (Mg ) with a smaller number. As far as we know this has not been considered previously. We therefore
+introduce for odd n
+                                                            Sn (q, Mg )
+                                     bn (Mg ) := − lim                    .
+                                                    q→∞ q 3g−3+(n−1)/2
+
+Theorem 2.3 gives bn (Mg ) in terms of an explicit integral and in terms of the representation theory
+of USp2g . This second description makes it easy to compute. The idea to use information about the
+cohomology of moduli space of curves to predict the number of curves over a given ﬁnite ﬁeld with a
+given trace can also be found in [AEK+ 15], but there g goes to inﬁnity.
+
+
+  The deep relations between the sum of traces and Katz–Sarnak theory becomes clearer once we switch
+to a probabilistic point of view. In Section 3, we introduce the classical probability measure µq,g on the in-
+terval [−2g, 2g] derived from the numbers of Fq -isomorphism classes of curves of genus g > 1 with given
+traces of Frobenius. From Katz–Sarnak, we then know that the sequence of measures (µq,g ) weakly
+converges to a continuous measure µg with an explicit density fg (see [Bil95, Thm. 2.1] for equivalent
+deﬁnitions of weak convergence of measures). In this language, the numbers an (Mg ) can be understood
+as the nth moments of the measure µg , and we can reﬁne Katz–Sarnak theory using a second continuous
+function hg whose nth moments are the numbers bn (Mg ) (see Theorem 3.1).
+
+
+  In Section 4, we investigate whether the Katz–Sarnak limiting distributions can be used to approximate
+the number of curves over a given ﬁnite ﬁeld Fq of a given genus and with a given trace of Frobenius; one
+                                                                           √             √
+might hope that integrating that distribution over an interval of length 1/ q around t/ q would give a
+value close to the number of genus-g curves over Fq having trace t. We show that this does not happen
+for elliptic curves or for hyperelliptic curves of any genus. For elliptic curves, Proposition 4.5 shows
+that the number of elliptic curves with a given trace can be an arbitrarily large multiple of this naïve
+Katz–Sarnak prediction (see also Figure 3). For hyperelliptic curves, Proposition 4.2 shows (roughly
+speaking) that if the number of curves is asymptotically bounded above and below by two multiples of
+the naïve Katz–Sarnak prediction, then the ratio of these two multiples is bounded below by a ﬁxed
+number strictly greater than 1 (see Figure 1).
+  On the other hand, numerical experiments suggest that the elliptic and hyperelliptic cases diﬀer in
+the sense that it is easy to ‘correct’ the distribution in the hyperelliptic cases to observe a good approx-
+imation by the density function fg (see Figure 2). Even stronger, computations for all non-hyperelliptic
+                                                       2
+curves of genus 3 (see Figure 4) make us dream that the naïve Katz–Sarnak approximation does directly
+give an accurate estimate for the number of curves with a given number of points. This leads us to claim
+the bold Conjecture 5.1. The heuristic idea behind this conjecture is that for each trace, one is averaging
+over many isogeny classes which somehow would allow this stronger convergence as long as there are no
+obvious arithmetic obstructions. Our attempts to use the better convergence rates of the moments in
+the case of Mg for g ≥ 3 to prove this conjecture were unfortunately unsuccessful. However, for g = 1,
+we would like to point out the shortening of the intervals of convergence obtained in [Ma23], which may
+give some hints for addressing the question.
+
+
+  Finally, in Section 5 we revisit the work of [LRR+ 19] on the symmetry breaking for the trace distri-
+bution of (non-hyperelliptic) genus 3 curves, by looking at the diﬀerence between the number of curves
+with trace t and the number of curves with trace −t. In probabilistic terms, this asymmetry is given by
+a signed measure νq,g . Although this signed measure weakly converges to 0 when q goes to inﬁnity, by
+                              √
+Corollary 5.3 the moments of q νq,g converge to −2bn (Mg ) when n is odd (and are trivially 0 when n
+is even). In particular, this shows that by ‘zooming in’ on the Katz–Sarnark distribution, one can spot a
+diﬀerence between the behaviour for hyperelliptic curves (for which the corresponding signed measures
+would all be 0) and for non-hyperelliptic curves.
+   In the same spirit as Section 4, the experimental data for g = 3 (see Figure 5) and the convergence
+                                                                          √
+of moments lead us to conjecture that the sequence of signed measures ( q νq,g ) weakly converges to
+the continuous signed measure with density −2 hg for all g ≥ 3. Notice that in contrast to the case of
+positive bounded measures, the convergence of moments of signed measures on a compact interval does
+not directly imply weak convergence; see Example 5.4.
+  With such a conjecture in hand, one may then improve on the result of [LRR+ 19] that heuristically
+                                   √
+approximated the limit density of ( q νq,g ) by the function
+                                                              
+                                                       1     2
+                                     x(1 − x2 /3) · √ e−x /2 .
+                                                       2π
+Using the ﬁrst values of bn (M3 ), we get the better approximation
+                                                                    
+                                                           1      2
+                                 x 5/4 − x2 /2 + x4 /60 √ e−x /2 .
+                                                            2π
+Acknowledgement. We thank Dan Petersen for helpful conversations in connection with the Gross–
+Schoen cycle and Sophie Dabo for discussions on measure theory.
+
+                              2. Limits of sums of powers of traces
+
+  Fix a prime power q. Let us start by recalling some deﬁnitions and results from [BHLGR23].
+
+Definition 2.1.    Let X = Hg , Mg or Mnhyp
+                                       g    for any g ≥ 2, or X = M1,1 .
+     ⋆ Recall from Section 1 that one defines
+                                          X          X (q + 1 − #C ′ (Fq ))n
+                           Sn (q, X) =
+                                                           # AutFq (C ′ )
+                                         [C]∈X(Fq ) C ∈[C]
+                                                     ′
+
+
+
+        where [C] is a point of X(Fq ) representing the Fq -isomorphism class of a curve C/Fq , and the
+        second sum spans the set of representatives of all twists C ′ of C.
+     ⋆ For every n ≥ 1, let
+                                                             Sn (q, X)
+                                        an (X) := lim
+                                                    q→∞ q dim X+n/2
+
+        with X = Hg or Mg or Mnhyp
+                              g    for any g ≥ 2, or with X = M1,1 .
+                                                      3
+                    Pg
+   Deﬁne wk :=          j=1 2 cos kθj and
+
+                                      1 Y                            Y
+                           dmg :=       g
+                                             (2 cos θi − 2 cos θj )2   2 sin2 θi dθ1 . . . dθg ,
+                                    g! π i<j                         i
+
+and recall from [BHLGR23, Thm. 2.1] that for every g ≥ 2 and n ≥ 1,
+                                          Z
+                                an (X) =                 w1n dmg ,
+                                                            (θ1 ,...,θg )∈[0,π]g
+
+with X = Hg or Mg or Mnhyp
+                      g    .           Notice that for a ﬁxed value of g, an (X) does not depend on X, and
+an (X) = 0 for odd n.
+   In order to go deeper in the limit distribution, we will also look at the ‘next term’ of the limit of
+ Sn (q,X)
+qdim X+n/2
+              when X = Mg .
+
+Definition 2.2. For every g ≥ 2 and n ≥ 1, let
+                                                                                              
+                                                             √         Sn (q, Mg )
+                                  bn (Mg ) := − lim           q                    − a n (M g )  .
+                                                   q→∞                 q 3g−3+n/2
+   To state our results, we need to recall basic facts about the representations of USp2g with coeﬃcients
+in Qℓ , where ℓ is a prime distinct from the characteristic of Fq . The irreducible representations Vλ of
+USp2g are indexed by the highest weight λ = (λ1 , . . . , λg ) with λ1 ≥ . . . ≥ λg ≥ 0. The corresponding
+characters χλ are the symplectic Schur polynomials shλi (x1 , . . . , xg ) ∈ Z[x1 , . . . , xg , x−1           −1
+                                                                                                  1 , . . . , xg ] in
+the sense that if A ∈ USp2g has eigenvalues α1 , . . . , αg , α−1           −1
+                                                               1 , . . . , αg then χλ (A) = shλi (α1 , . . . , αg ); see
+[FH91, Prop. 24.22 and (A.45)]. In the notation we will suppress the λj that are 0. Put |λ| = λ1 +. . .+λg
+and note that V ∨ ∼
+                  = Vλ .
+                    λ
+
+Theorem 2.3. Let V = V(1) denote the standard representation.
+    (1) Let X = Hg , Mg , Mnhyp
+                           g    for any g ≥ 2, or M1,1 . For every n ≥ 1, an (X) is equal to the number
+            of times the trivial representation appears in the USp2g -representation V ⊗n . 2
+    (2) For every g ≥ 3 and n ≥ 1, bn (Mg ) is equal to the number of times the representation V(1,1,1)
+            appears in the USp2g -representation V ⊗n . In particular bn (Mg ) = 0 for n even.
+    (3) For every n ≥ 1, bn (M2 ) = 0.
+    (4) For every g ≥ 2 and n ≥ 1,
+                                                  bn (Mg )  Sn (q, Mg )
+                                    an (Mg ) −      √      = 3g−3+n/2 + O(q −1 ).
+                                                      q     q
+    (5) For every g ≥ 3 and n ≥ 1 we have
+                               Z                                  1                      
+                                                                          1       1
+                    bn (Mg ) =                              w1n      w13 − w1 w2 + w3 − w1 dmg .                  (2.1)
+                                     (θ1 ,...,θg )∈[0,π]g          6      2       3
+Proof. Poincaré duality gives a symplectic pairing on the ﬁrst ℓ-adic étale cohomology group of a curve.
+We will be interested in the action of Frobenius on these cohomology groups and since we need to take
+the size of the eigenvalues of Frobenius into account we will consider representations of GSp2g . Let
+Qℓ (−1) denote the multiplier representation or similitude character ; if we identify GSp2g as the group
+of automorphisms of a 2g-dimensional vector space that preserve a symplectic form s up to scaling, then
+Qℓ (−1) is the representation η that sends an element of GSp2g (Qℓ ) to the factor by which it scales s.
+Let Qℓ (1) be the inverse (or dual) of Qℓ (−1), and for an integer j put Qℓ (j) = Qℓ (sgn j)⊗|j| . For a
+representation U put U (j) := U ⊗ Qℓ (j). With the standard representation W of GSp2g we can get
+irreducible representations Wλ , for λ = (λ1 , . . . , λg ) with λ1 ≥ . . . ≥ λg ≥ 0, using the same construction
+
+   2This is precisely [BHLGR23, Thm. 3.8], but we will give a different proof.
+
+                                                                    4
+as for USp2g ; see [FH91, (17.9)]. If we homogenize the polynomial shλi (x1 , . . . , xg , t) to degree |λ| using
+a variable t of weight 2 and with xi of weight 1 for i = 1, . . . , g, then for A ∈ GSp2g with η(A) = s and
+eigenvalues α1 , . . . , αg , sα−1            −1
+                                1 , . . . , sαg we have χλ (A) = shλi (α1 , . . . , αg , s). Now, for every n, there are
+integers cλ,n ≥ 0 such that
+                                                   M       ⊕c                
+                                       W ⊗n ∼
+                                            =             Wλ λ,n (−n + |λ|)/2 .                                   (2.2)
+                                                  |λ|≤n
+
+Note that if n 6≡ |λ| mod 2 then cλ,n = 0. Note also that (2.2) holds with the same cλ,n when replacing
+GSp2g with USp2g , i.e. replacing W by V and ignoring the multiplier representation. Note also that
+W∨ ∼
+  λ= Wλ (|λ|).
+   Let X = Hg , Mg or Mnhyp
+                       g    for any g ≥ 2, or X = M1,1 . Let π : Y → X be the universal object and
+deﬁne the ℓ-adic local system V = R1 π∗ Qℓ . To any irreducible representation of GSp2g (the symplectic
+pairing coming as above from the ﬁrst cohomology group of the curves) corresponding to λ we can then
+use Schur functors to deﬁne a local system Vλ . Let Hcj denote compactly supported ℓ-adic cohomology
+and Frq the geometric Frobenius acting on X ⊗ Fq . For general results on étale cohomology of stacks, see
+for instance [Sun12].
+   For almost all primes p we have Hcj (X ⊗ C, Vλ ) ∼
+                                                    = Hcj (X ⊗ Qp , Vλ ) ∼
+                                                                         = Hcj (X ⊗ Fp , Vλ ). From this we
+get bounds on dimQℓ Hcj (X ⊗ Fp , Vλ ) that are independent of p. This will tacitly be used below when we
+let q go to inﬁnity.
+   Put X = X ⊗ Fq . The Lefschetz trace formula and (2.2) then tell us that
+                                      2 dim
+                                        XX
+                        Sn (q, X) =           (−1)j Tr(Frq , Hcj (X, V⊗n
+                                                                      1 ))
+                                       j=0
+
+                                      X           2 dim
+                                                    XX
+                                  =        cλ,n           (−1)j Tr(Frq , Hcj (X, Vλ )) q (n−|λ|)/2 ;
+                                       λ           j=0
+
+compare [BFvdG14, §8]. Since Vλ is pure of weight λ, it follows from Deligne’s theory of weights
+[Del80, Sun12] that the trace of Frobenius on Hcj (X, Vλ ) is equal (after choosing an embedding of Qℓ
+in C) to a sum of complex numbers with absolute value at most q (j+|λ|)/2 .
+   From this we see that only when j = 2 dim X can we get a contribution to an (X). Since X is a smooth
+Deligne–Mumford stack, Poincaré duality shows that for every i with 0 ≤ i ≤ 2 dim X, we have
+
+                                Hc2 dim X−i (X, Vλ ) ∼
+                                                     = H i (X, Vλ )∨ (− dim X − |λ|).
+
+The zeroth cohomology group of a local system consists of the global invariants, and among the ir-
+reducible local systems, only the constant local system V(0) ∼
+                                                             = Qℓ has such. Moreover, H 0 (X, Qℓ ) is
+one-dimensional, since X is irreducible. Finally, since the action of Frq on H 0 (X, Qℓ ) is trivial, we
+get by Poincaré duality that Frq acts on Hc2 dim X (X, Qℓ ) by multiplication by q dim X . It follows that
+an (X) = c(0),n . This proves (1).
+   Assume now that g ≥ 3. From the work of Johnson and Hain we know that H 1 (Mg , Vλ ) is nonzero if
+and only if λ = (1, 1, 1); see [Joh83], [Hai95] and [Kab98, Thm. 4.1 and Cor. 4.2]. In these references, it is
+the rational Betti cohomology group of Mg over the complex numbers that is considered. Furthermore,
+H 1 (Mg ⊗ Fq , V(1,1,1) ) is one-dimensional and generated by the Gross–Schoen cycle, which lives in the
+second Chow group; see see [PTY21, Rem. 12.1 and Ex. 6.4]. Since this result also holds in ℓ-adic
+cohomology, as noted in [PTY21, §1.2], the action of Frq on this cohomology group is by multiplication
+by q 2
+   Recall that dim Mg = 3g − 3. By Poincaré duality we ﬁnd that the action of Frq on Hc6g−7 (Mg ⊗
+Fq , V(1,1,1) ) is by q 3g−3+3−2 . We can now conclude the following. If n is even then c(1,1,1),n = 0, and
+                                                               5
+so every eigenvalue of Frobenius contributing to q 3g−3+n/2 c(0),n − Sn (q, Mg ) has absolute value at most
+q 3g−4+n/2 . If n is odd then c(0),n = 0, and so there are no eigenvalues of Frobenius contributing to
+Sn (q, Mg ) of absolute value q 3g−3+n/2 and we can conclude by the above that bn (Mg ) = c(1,1,1),n . This
+proves (2).
+   Because of the hyperelliptic involution, Hci (M2 , Vλ ) = 0 for all λ such that |λ| is odd. Moreover,
+H 1 (M2 , Vλ ) is nonzero precisely when λ = (2, 2). It is then one-dimensional and Frq acts by multipli-
+cation by q 3 . This result is proven but not stated explicitly in [Pet15, Pet16], as explained in [Wat18,
+Cor. 6.7]. By Poincaré duality, Frq acts on Hc5 (M2 , V2,2 ) by multiplication by q 3+4−3 . Hence, for all
+even n, every eigenvalue of Frobenius contributing to q 3+n/2 c(0),n − Sn (q, M2 ) has absolute value at most
+q 3+(n−2)/2 . This proves (3).
+   Statement (4) is only a reformulation of the properties of an (Mg ) and bn (Mg ) proven above.
+                                                         Pg
+   Finally, for every k ≥ 1, put pk (x1 , . . . , xg ) := i=1 (xki + xi−k ). The polynomial sh(1,1,1)i (x1 , . . . , xg )
+equals
+                                      1 3 1           1
+                                        p1 − p1 p2 + p3 − p1 .
+                                      6      2        3
+The irreducible representations of USp2g are self-dual. As a consequence, if U is a representation of
+USp2g then the number of times the representation Vλ appears in U equals the number of times the
+trivial representation appears in Vλ ⊗ U . If A ∈ USp2g has eigenvalues α1 , . . . , αg , α1−1 , . . . , α−1
+                                                                                                          g , with
+αj = eiθj for j = 1, . . . , g, then pk (α1 , . . . , αg ) = wk (θ1 , . . . , θg ). Statement (5) now follows from (2). 
+
+Remark 2.4. Why did we not deﬁne bn for M1,1 ? For every prime p and n > 0 it follows from [Del71]
+(see also [Bir68] and [BFvdG14, §2]) that
+                     2
+                     X
+                           (−1)j Tr(Frp , Hcj (M1,1 ⊗ Fp , V(n) )) = − Tr(Frp , Hc1 (M1,1 ⊗ Fp , V(n) ))
+                     j=0
+
+                                                                         = −1 − Tr(Tp , Sn+2 ),
+
+where Tp is the pth Hecke operator acting on Sn+2 , the (complex) vector space of elliptic modular cusp
+forms of level 1 and weight n + 2. Moreover, for every prime power q, the eigenvalues of Frq acting on
+Hc1 (M1,1 ⊗ Fp , V(n) ) will have absolute value q (n+1)/2 . It is in general not clear that the limit
+                                                                          
+                                           √    Sn (q, M1,1 )
+                                    − lim q                    − an (M1,1 ) ,                                                        (2.3)
+                                      q→∞           q 1+n/2
+which would be the way to deﬁne bn (M1,1 ), always exists when n is even. (For odd n, Sn (q, M1,1 ) = 0,
+hence the limit (2.3) will be 0.)
+   For even 0 ≤ n ≤ 8, the limit (2.3) is also 0 since there are no elliptic cusp forms level 1 and weight
+less than or equal to 10. We then have that S10 (p, M1,1 ) = 42p6 − Tr(Tp , S12 ) + O(p5 ) and S12 (p, M1,1 ) =
+132p7 − 11p · Tr(Tp , S12 ) + O(p6 ). The so-called Frobenius angle, 0 ≤ ϕp ≤ π, of the Hecke eigenform (the
+Ramanujan ∆ function) in the one-dimensional space S12 is deﬁned by ap := Tr(Tp , S12 ) = 2p11/2 cos ϕp .
+The Sato–Tate conjecture for ∆ (proven in [BLGHT11]) then tells us that there are sequences of primes
+p′1 , p′2 , . . . and p′′1 , p′′2 , . . . such that the Frobenius angles of ap′1 , ap′2 , . . . (respectively ap′′1 , ap′′2 , . . .) are all
+between 0 and π/3 (respectively 2π/3 and π). This implies that the limit (2.3) does not exist for n = 10
+and n = 12. It is unlikely to exist for even n > 12, but the limit will then involve an interplay between
+diﬀerent Hecke eigenforms.
+
+   In [BHLGR23, Thm. 3.9] it is shown that for ﬁxed g we have
+
+                                                      lim a2n (Mg )1/(2n) = 2g.
+                                                     n→∞
+                                                                     6
+In the remainder of this section we prove a similar result for b2n+1 (Mg ).
+
+Proposition 2.5. For fixed g ≥ 3 one has
+
+                                                   lim b2n+1 (Mg )1/(2n+1) = 2g.
+                                                 n→∞
+
+Proof. Consider the functions w1 and f := 16 w13 − 21 w1 w2 + 13 w3 −w1 on X := [0, π]g . The maximum value
+of |w1 | is attained at exactly two points in X, namely the points x := (0, . . . , 0) and y := (π, . . . , π).
+We have w1 (x) = 2g and w1 (y) = −2g, and we also have f (x) = (2/3)(2g 3 − 3g 2 − 2g) > 0 and
+f (y) = (−2/3)(2g 3 − 3g 2 − 2g) < 0.
+  Let V be the (open) subset of X where w1 f > 0, so that x and y both lie in V , and let W = X \ V .
+Let M be the supremum of |w1 | on W , so that M < 2g. For ε ∈ (0, 2g − M ) let Uε be the subset of X
+where |w1 | > 2g − ε, so that Uε ⊂ V , and let Vε = V \ Uε .
+  Then, for every n, we have
+                                        Z
+                        b2n+1 (Mg ) =           w12n+1 f dmg
+                                        ZX                          Z                           Z
+                                   =            w12n+1 f dmg +               w12n+1 f dmg +             w12n+1 f dmg
+                                         U                           V                              W
+                                        Z ε                         Z ε
+                                   ≥            w12n+1 f dmg +               w12n+1 f dmg
+                                         Uε                          W
+                                                            Z                             Z
+                                                     2n+1                          2n+1
+                                   ≥ (2g − ε)                    |f | dmg − M                   |f | dmg ,
+                                                            Uε                              W
+
+where the third line follows from the fact that w12n+1 f is positive on Vε and the fourth follows from the
+                                          R                     R
+bounds on |w1 | in Uε and W . Let A := Uε |f | dmg and B := W |f | dmg . Then
+                                                           M 2n+1 1/(2n+1)
+                      b2n+1 (Mg )1/(2n+1) ≥ (2g − ε) A −                 B           ,
+                                                             2g − ε
+and the rightmost factor tends to 1 as n → ∞. Therefore, lim inf b2n+1 (Mg )1/(2n+1) ≥ 2g.
+  We also have
+                                            Z                            Z
+                          b2n+1 (Mg ) =            w12n+1 f dmg +                w12n+1 f dmg
+                                              Uε                          X\Uε
+                                                        Z                                       Z
+                                        ≤ (2g)2n+1              |f | dmg + (2g − ε)2n+1                   |f | dmg ,
+                                                         Uε                                       X\Uε
+                    R
+so if we let C :=   X
+                         |f | dmg then b2n+1 (Mg ) ≤ (2g)2n+1 A + (2g − ε)2n+1 C, so
+                                                            2g − ε 2n+1 1/(2n+1)
+                                          1/(2n+1)
+                               b2n+1 (Mg )         ≤ 2g A +               C          .
+                                                                2g
+Once again the rightmost factor tends to 1 as n → ∞, so lim sup b2n+1 (Mg )1/(2n+1) ≤ 2g, and the
+proposition is proven.                                                                                                 
+
+Remark 2.6. Let Xg be either Mg or Mg,1 , where the latter denotes the moduli space of curves of genus
+g together with a marked point. For any k ≥ 0, λ as in the proof of Theorem 2.3, and g ≥ 23 (k + 1 + |λ|),
+there is an isomorphism in Betti cohomology, H k (Xg , Vλ ) ∼
+                                                            = H k (Xg+1 , Vλ ); see [Loo96, Thm. 1.1] and
+[Wah13]. These are called stable cohomology groups.
+  In [BDPW23, Thm. 3.5.12] there is an alternative formula to that of [Loo96, Thm. 1.1] for the
+dimensions of the stable cohomology groups of Mg . Using this formula one can prove, in a way analogous
+to [BDPW23, Thm. 7.0.2.], that if k < |λ|/3 and g ≥ 23 (k + 1 + |λ|), then H k (Mg , Vλ ) = 0. It follows
+that for each k there are ﬁnitely many λ for which H k (Mg , Vλ ), with g = ⌈ 32 (k + 1 + |λ|)⌉, is non-zero.
+                                                                     7
+Again using [BDPW23, Thm. 3.5.12] we ﬁnd for instance that there are ﬁve such λ for k = 2 (see below)
+and fourteen such λ for k = 3. Note also that for g ≥ 32 (k + 1 + |λ|), H k (Mg , Vλ ) is zero if k + |λ| is odd.
+   The result above also holds in ℓ-adic cohomology. Moreover, every eigenvalue of Frobenius Fq acting
+on the compactly supported ℓ-adic cohomology group Hc6g−6−k (Mg , Vλ ), for g ≥ 23 (k + 1 + |λ|), is equal
+to q 3g−3+(|λ|−k)/2 ; see for instance [PTY21].
+   In forthcoming work by Miller, Patzt, Petersen, Randal-Williams entitled "Uniform twisted homo-
+logical stability" it is shown that for g ≥ 3k + 3 (i.e. a bound that is independent of λ), there is an
+isomorphism in Betti cohomology, H k (Mg,1 , Vλ ) ∼
+                                                  = H k (Mg+1,1 , Vλ ). It should be possible to show that
+this leads to an isomorphism H k (Mg , Vλ ) ∼
+                                            = H k (Mg+1 , Vλ ) for all g ≥ gstab (k), with gstab (k) a function
+that only depends upon k, cf. [CM09] and [BDPW23, Rem. 3.5.11]. If we assume this to be true then we
+can combine the results above with the techniques in the proof of Theorem 2.3 to conclude the following.
+   Let dn,λ denote the number of times the representation Vλ appears in the USp2g -representation V ⊗n .
+Fix any K ≥ 0. Then, for any n ≥ 1 and g ≥ gstab (K), we have
+                         K
+                         X
+                             (−1)k ck,n · q −k/2 = Sn (Mg , q)/q 3g−3+n/2 + O(q −(K+1)/2 ),                          (2.4)
+                         k=0
+
+where
+                                                 X
+                                        ck,n =       dn,λ · dim H k (Mgstab (k) , Vλ ).
+                                                 λ
+From [BDPW23, Thm. 3.5.12] we can for instance compute that
+
+                               c2,n = dn,(0) + dn,(12 ) + dn,(14 ) + dn,(16 ) + dn,(22 ,12 ) .
+
+Note that by Theorem 2.3, c0,n = an (Mg ) for g ≥ 2, c1,n = bn (Mg ) for g ≥ 3 and Equation (2.4) holds
+with gstab (0) = 2 and gstab (1) = 3.
+
+                           3. Convergence of moments of the measures µq,g
+
+   Let M′g (Fq ) be the set of Fq -isomorphism classes of curves of genus g > 1 over Fq . If g = 1, we abuse
+notation and let M1 = M1,1 be the moduli space of elliptic curves and M′1 (Fq ) the set of Fq -isomorphism
+classes of elliptic curves over Fq . Deﬁne a measure µq,g by
+                                              1       X         δτ (C)
+                                  µq,g :=                                  ,
+                                          #Mg (Fq )          # Aut  Fq (C)
+                                                        ′   C∈Mg (Fq )
+                     √
+where τ (C) := Tr(C)/ q is the normalized trace of C and δτ (C) is the Dirac δ measure supported
+at τ (C). We see that µq,g is a discrete probability measure on Ig := [−2g, 2g], since
+                                       1       X           1
+                      µq,g (Ig ) =
+                                   #Mg (Fq )          # Aut Fq (C)
+                                                  ′  C∈Mg (Fq )
+
+                                          1             X                X        1
+                                    =                                                     = 1.
+                                        #Mg (Fq )                             # AutFq (C)
+                                                     C∈Mg (Fq ) C ′ ∈Twist(C)
+                                                                |            {z         }
+                                                                   = 1 by [vdGvdV92, Prop. 5.1]
+
+We can introduce Nq,g (τ ) deﬁned by
+                                                1                    X               1
+                               Nq,g (τ ) :=
+                                              #Mg (Fq )                          # AutFq (C)
+                                                           C∈M′g (Fq ),τ (C)=τ
+                     P
+and rewrite µq,g =       τ ∈Ig Nq,g (τ )δτ . Note that the deﬁnition of Nq,g (τ ) diﬀers from the ones of [LRRS14,
+                     +                                               √
+App. B] and [LRR 19, §4], in particular by a factor of                   q (this factor will appear again in Section 4 but
+this deﬁnition is more natural for the measure).
+                                                               8
+   From [Lac16, Rem. 3.5], as a direct consequence of Katz–Sarnak results [KS99, Thms. 10.7.12 and
+10.8.2], there exists a probability measure µg : Ig → R with a C∞ density function fg such that we have
+weak convergence of µq,g to µg . Writing
+                          Z
+                                                                      P
+                fg (τ ) =    dmg with Aτ = (θ1 , ..., θg ) ∈ [0, π]g :   j 2 cos θj = τ ,
+                               Aτ
+
+we see this is equivalent to
+                                                  Z                 Z
+                                         lim            f dµq,g =           f (τ ) fg (τ ) dτ                      (3.1)
+                                        q→∞        Ig               Ig
+
+for all continuous functions f : Ig → R. Moreover for all polynomial functions3 P : Ig → R
+                                Z              Z                            
+                                                                          1
+                                     P dµq,g =     P (τ ) fg (τ ) dτ + O √     .                                   (3.2)
+                                  Ig            Ig                         q
+
+We will now ﬁnd a reﬁnement of (3.2) when g ≥ 2.
+
+Theorem 3.1. Let                             Z     1        1       1       
+                                 hg (τ ) =              w13 − w1 w2 + w3 − w1 dmg                                  (3.3)
+                                              Aτ      6      2       3
+be the function whose nth moments are equal to the numbers bn (Mg ) given by the expression (2.1). For
+g ≥ 2 and every polynomial function P : Ig → R, we have
+                       Z             Z                          
+                                                         hg (τ )              
+                           P dµq,g =     P (τ ) fg (τ ) − √        dτ + O q −1 .                                   (3.4)
+                        Ig            Ig                     q
+
+Proof. Notice that
+                                                                        Z
+                                              Sn (q, Mg )
+                                                               =                 τ n dµq,g .
+                                             #Mg (Fq ) · q n/2              Ig
+
+Using Deligne’s theory of weights, as in the proof of Theorem 2.3, we ﬁnd that
+                                                                                      
+                   #Mg (Fq ) = Tr Frq , Hc6g−6 (Mg , Qℓ ) + O q 3g−4 = q 3g−3 + O q 3g−4 ,
+
+since Mg is irreducible of dimension 3g − 3. Hence
+                                      Sn (q, Mg )       Sn (q, Mg )
+                                                       = 3g−3+n/2 + O(q −1 ).
+                                     #Mg (Fq ) · q n/2  q
+Using Theorem 2.3 (4) for g ≥ 2, we then get
+                        Z
+                                          Sn (q, Mg )
+                             τ n dµq,g =                n/2
+                          Ig             #M g (Fq ) · q
+
+                                                Sn (q, Mg )
+                                              =             + O(q −1 )
+                                                q 3g−3+n/2
+                                                            bn (Mg )
+                                              = an (Mg ) − √           + O(q −1 )
+                                                                 q
+                                                Z                         
+                                                                   hg (τ )              
+                                              =     τ n fg (τ ) − √          dτ + O q −1 .
+                                                 Ig                    q
+                                                                                                                      
+
+   3In an earlier version and in [BHLGR23] following [Lac16, Cor. 4.3], we wrote that this convergence rate holds for any
+
+continuous function. We cannot find a proof for this and prefer to state it now only for polynomial functions as Katz and
+Sarnark do. Fortunately this change has no consequence on the rest of [BHLGR23] : for instance Corollary 2.3 can be
+proven only using the pointwise convergence of the cumulative distributions which is equivalent to the weak convergence
+above.
+                                                                9
+                4. The elliptic and hyperelliptic cases: results and experiments
+
+  Katz–Sarnak results show that for every interval J ⊆ Ig , the probability that a random curve of genus
+g over Fq (or a random hyperelliptic curve of genus g over Fq ) has normalized trace in J tends towards
+                                        R
+a ﬁxed value as q → ∞, this value being J fg (τ ) dτ , where fg is the density function for the measure µg
+deﬁned at the beginning of Section 3. Here the interval J is ﬁxed, and we let q tend to inﬁnity. One can
+wonder how rapid this convergence is. For instance, suppose the interval J has length x. How large must
+q become in order for the actual probability that a normalized trace lies in J is well-approximated by
+the Katz–Sarnak prediction? Could it even be the case that the approximation is reasonably good when
+                                      √                                            √
+q is as large as 1/x2 , so that x ≈ 1/ q and there is exactly one integer t with t/ q ∈ J? In other words,
+can we use the Katz–Sarnak distribution to estimate the number of curves over Fq with a given trace?
+Since the measures µq,g converge weakly to µg , one might hope that for every τ ∈ Ig , the integral of µq,g
+                             √
+over an interval of length 1/ q containing τ would be close to the integral of µg over this interval. If
+                                           √
+we let t be the unique integer such that t/ q is contained in this interval, this optimistic approximation
+then translates to                                                 
+                                              √        t           t
+                                               q Nq,g √      ≈ fg √ .
+                                                         q          q
+              √
+Since Nq,g (t/ q) gives us the weighted number of curves with trace t, if this approximation is close to
+the truth we would have a good estimate for the number of such curves.
+
+Remark 4.1. We do not know how to prove that this estimate holds, and indeed we will see below
+that it does not hold, without modiﬁcation, for hyperelliptic curves. One consequence of this estimate,
+however, is the much weaker statement that for every ﬁxed value of t, the value of Nq,g (t) converges to
+0 as q increases. It is at least easy to show that this weaker statement holds for t = 0, by the following
+argument.
+  Given ε > 0, let f : Ig → [0, 1] be a continuous function with f (0) = 1 and with f (τ ) = 0 when |τ | ≥ ε.
+From (3.1) we ﬁnd that for q large enough we have
+                                  Z            Z
+                                     f dµq,g −    f (τ ) fg (τ ) dµg ≤ ε.
+                                         Ig                 Ig
+
+Hence
+                                    Z                Z
+                   0 ≤ Nq,g (0) ≤        f dµq,g ≤                f (τ ) fg (τ ) dτ + ε ≤ (2 fg ∞ + 1)ε.
+                                    Ig                   |τ |<ε
+
+  As we intimated in the preceding remark, for hyperelliptic curves we can prove that the naïve ap-
+proximation for Nq,g described above cannot hold. To state our result precisely, we introduce a function
+ hyp
+Nq,g (τ ), which we deﬁne analogously to how we deﬁned Nq,g (τ ):
+
+                                 hyp                1                 X             1
+                                Nq,g (τ ) :=                                              .
+                                                  #Hg (Fq )                      # Aut(C)
+                                                                   C∈Hg′ (Fq )
+                                                                    τ (C)=τ
+
+
+Here by Hg (Fq ) we mean the set of Fq -isomorphism classes of hyperelliptic curves of genus g over Fq ,
+and by Hg′ (Fq ) we mean the set of Fq -isomorphism classes of such curves. Note that for an integer t
+                          hyp    √
+in Ig , the value q 2g−1 Nq,g (t/ q) is then the weighted number of genus-g hyperelliptic curves over Fq
+with trace t.
+                                                                           P2g+2                                R 2g
+Proposition 4.2. Fix g > 1 and ε ∈ [0, 2g), let rg :=                            i=0   (−2)i /i!, and let v =    2g−ε fg (τ ) dτ .
+Suppose there are constants bg ≤ cg such that for every sufficiently large prime power q and for every
+                                                                 10
+                       √           √
+integer t in [−(2g − ε) q, (2g − ε) q ], we have
+                                                                   
+                               bg      t        hyp    t      cg     t
+                               √ g √
+                                  f         ≤ N q,g   √     ≤ √ g √ .
+                                                                 f
+                                q       q               q      q      q
+Then bg ≤ (1 − rg )/(1 − 2v) and cg ≥ (1 + rg − 4v)/(1 − 2v).
+
+  The proof is based on the following lemma.
+
+Lemma 4.3. Fix g > 1, and let rg be as in Proposition 4.2. If q is an odd prime power then
+                                         1                                    1
+          X
+                 hyp    t       1 + rg                X
+                                                            hyp    t      1 − rg
+                Nq,g   √      =        + O     and        N q,g   √     =        +O     .
+         t even
+                          q       2         q                       q       2        q
+                                                              t odd
+
+Proof. Fix an odd prime power q, ﬁx a nonsquare n ∈ Fq , and consider the set H consisting of all pairs
+(c, f ), where c ∈ {1, n} and f ∈ Fq [x] is a monic separable polynomial of degree 2g + 1 or 2g + 2. A
+result of Carlitz [Car32, §6] shows that #H = 2q 2g+2 − 2q 2g . The group PGL2 (Fq ) acts on H: Given a
+matrix [ rt us ] and an element (c, f ) of H, let (d, g) be the unique element of H such that
+                                                                   rx + s 
+                                       dg(x) = ce2 (tx + u)2g+2 f
+                                                                    tx + u
+for some e ∈ F×
+              q . Note that the stabilizer of (c, f ) is isomorphic to the reduced automorphism group
+RedAut(C) of the hyperelliptic curve C : y 2 = cf , that is, the quotient of the full automorphism group
+of C by the subgroup generated by the hyperelliptic involution.
+  The map γ that sends (c, f ) ∈ H to the hyperelliptic curve y 2 = cf takes H onto Hg′ (Fq ). Given a
+curve C ∈ Hg′ (Fq ), let (c, f ) ∈ H be such that γ((c, f )) = C. Then
+                                                              # PGL2 (Fq )
+                                  #(PGL2 (Fq ) · (c, f )) =                ,
+                                                              # RedAut(C)
+so that
+                                #γ −1 (C)          1           2
+                                            =             =          .                                    (4.1)
+                               # PGL2 (Fq )   # RedAut(C)   # Aut(C)
+  Let Heven be the subset of H consisting of the pairs (c, f ) such that the curve γ(c, f ) has even trace.
+     ′
+Let Heven be the subset of H consisting of the pairs (c, f ) such that f has degree 2g + 2 and has an even
+                       ′                           ′
+number of roots. Then Heven ⊆ Heven , and Heven \ Heven consists of pairs (c, f ) ∈ Heven such that f has
+degree 2g + 1. Therefore
+                                                   ′
+                                        #Heven − #Heven ≤ 2q 2g+1 .
+  Leont′ ev [Leo06a, Lem. 4, p. 302] gives the generating function for the number of (not necessarily
+separable) monic polynomials of a ﬁxed degree over Fq that have a given number of roots. To ﬁnd the
+number of such polynomials with an even number of roots, we simply need to take the average of the
+values of this generating function evaluated at −1 and at 1. We ﬁnd that
+                                                        
+                     
+                       monic polynomials of degree 2g +
+                     
+                     2                                  
+                                                          1+r
+                                                                 g 2g+2
+                   #                                       =      q     + O(q 2g+1 ).
+                     
+                       over  F q with an even number  of
+                                                              2
+                     
+                                                        
+                                                         
+                        roots
+The result of Carlitz mentioned earlier shows that
+                                                           
+                              non-separable monic polynomi-
+                                                           
+                            # als                             = q 2g+1 .
+                              
+                                                           
+                                                            
+                                of degree 2g + 2 over Fq
+            ′
+Therefore #Heven = (1 + rg )q 2g+2 + O(q 2g+1 ), so that #Heven = (1 + rg )q 2g+2 + O(q 2g+1 ) as well.
+                                                     11
+  Using (4.1) we see that
+                                        
+                       X
+                              hyp    t         1                 X              1
+                             Nq,g   √      =
+                      t even
+                                       q     #Hg (Fq )                      # AutFq (C)
+                                                             C∈Hg′ (Fq )
+                                                             Tr(C) even
+
+                                                   1             X           #γ −1 (C)
+                                             =
+                                                 #Hg (Fq )                  2# PGL2 (Fq )
+                                                             C∈Hg′ (Fq )
+                                                             Tr(C) even
+
+                                                         1
+                                             =                         #Heven
+                                               2#Hg (Fq )# PGL2 (Fq )
+                                                      1                                    
+                                             = 2g−1 3          (1 + rg )q 2g+2 + O(q 2g+1 )
+                                               2q     (q − q)
+                                               1 + rg    1
+                                             =        +O      .
+                                                  2        q
+This gives us the ﬁrst equality in the conclusion of the lemma. The second follows analogously.              
+
+Proof of Proposition 4.2. Suppose the hypothesis of the proposition holds for a given g and ε. For a
+                       √                                              √     √
+given q, we let m = ⌊2 q⌋ and we consider several subintervals of [−2g q, 2g q]:
+                                                                √           √ 
+                   J0 := −mg, mg                       J2 := −2g q, −(2g − ε) q
+                                  √          √                      √     √ 
+                   J1 := −(2g − ε) q, (2g − ε) q       J3 := (2g − ε) q, 2g q .
+
+Now we interpret the sum                                                         
+                                                         X
+                                                                  hyp        t
+                                             Seven :=            Nq,g       √
+                                                        t even
+                                                                              q
+in two ways. On the one hand, from Lemma 4.3 we have
+                                                       1
+                                             1 + rg
+                                   Seven =            +O     .
+                                               2          q
+On the other hand, for q large enough we have
+                                                                         
+                            X
+                                  hyp   t       X
+                                                   hyp   t       X
+                                                                    hyp   t
+                  Seven =       Nq,g √        +   Nq,g √       +   Nq,g √
+                                          q                q                q
+                                t∈J1                     t∈J2                           t∈J3
+                               t even                   t even                         t even
+                                                                   
+                                X
+                                         hyp    t        X
+                                                            hyp    t
+                           =            Nq,g   √      +2   Nq,g   √
+                                                  q                 q
+                                t∈J1                      t∈J3
+                               t even                    t even
+                                                                                         
+                             cg X     t                2             X
+                                                                             hyp        t
+                           ≤      fg √                 √        +2          Nq,g       √          .      (4.2)
+                             2          q               q                                 q
+                                   t∈J1                              t∈J3
+                                  t even
+
+The ﬁrst sum in (4.2) is a Riemann sum for the integral of fg (τ ) dτ over the interval [−2g + ε, 2g − ε],
+so as q → ∞ the ﬁrst term in (4.2) approaches cg (1 − 2v)/2. The second sum is the measure, with
+respect to µq,g , of the interval [2g − ε, 2g]. Since the µq,g converge weakly to µg , the second term of (4.2)
+approaches 2v as q → ∞.
+  Combining these two interpretations of Seven, we ﬁnd that
+                                           
+                                     1 + rg      cg (1 − 2v)
+                                               ≤             + 2v
+                                        2              2
+so that cg ≥ (1 + rg − 4v)/(1 − 2v).
+  Similarly, we can consider the sum
+                                                                              
+                                                        X
+                                                                 hyp        t
+                                             Sodd :=            Nq,g       √ .
+                                                                             q
+                                                        t odd
+                                                            12
+  0.6
+
+
+
+
+  0.5
+
+
+
+
+  0.4
+
+
+
+
+  0.3
+
+
+
+
+  0.2
+
+
+
+
+  0.1
+
+
+
+
+  0.0
+        -4            -3          -2         -1                0               1   2        3           4
+                                                               τ
+
+             Figure 1. Data for curves of genus 2 over Fq for q = 1009. The blue dots are the
+                       √ √ hyp √
+             points (t/ q, q Nq,2 (t/ q)) for integers t ∈ [−126, 126]. The red curves are the func-
+             tions b f2 (τ ) and c f2 (τ ), where b = 38/45 and c = 52/45 are the bounds given by
+             Proposition 4.2 for g = 2 when ε = 0.
+
+
+From Lemma 4.3 we see that                                     
+                                                       1 − rg            1
+                                          Sodd =                    +O         .
+                                                         2                q
+But we also have                                                  
+                                                  bg X     t      2
+                                        Sodd ≥         fg √       √ ,
+                                                  2          q     q
+                                                     t∈J1
+                                                     t odd
+
+and the expression on the right approaches bg (1 − 2v)/2 as q → ∞. This shows that
+                                               
+                                         1 − rg      bg (1 − 2v)
+                                                  ≥              ,
+                                           2               2
+so we ﬁnd that bg ≤ (1 − rg )/(1 − 2v).                                                                     
+
+                                                                                             hyp    √
+Remark 4.4. In the statement of Proposition 4.2, we only assume that the condition on Nq,g       (t/ q) holds
+                  √                                              √      √                             √
+for t more than ε q away from the ends of the interval [−2g q, 2g q ] because when |t| > g⌊2 q⌋ we
+       hyp    √
+have Nq,g  (t/ q) = 0. If we did not exclude the tail ends of the interval, the hypothesis of the proposition
+would only hold if we took bg = 0, which is not an interesting approximation.
+                                                          13
+  0.5
+
+
+
+
+  0.4
+
+
+
+
+  0.3
+
+
+
+
+  0.2
+
+
+
+
+  0.1
+
+
+
+
+  0.0
+        -4            -3           -2          -1             0         1             2      3          4
+                                                              τ
+
+             Figure 2. Scaled data for curves of genus 2 over Fq for q = 1009. The blue dots are
+                           √ √ hyp √
+             the points (t/ q, s q Nq,2 (t/ q)) for integers t ∈ [−126, 126], where s = 45/52 if t is
+             even and s = 45/38 if t is odd. The red curve is the function f2 (τ ).
+
+
+
+                               hyp    √                           √ √
+  Figure 1 shows the value of Nq,g (t/ q) for all integers t ∈ [−4 q, 4 q], where q = 1009, together
+with the density function f2 for the limiting Katz–Sarnak measure, scaled by the two factors b = 38/45
+and c = 52/45 given by Proposition 4.2 for g = 2 and ε = 0.
+  The key to Proposition 4.2 is the imbalance between the likelihood of even versus odd traces for hy-
+perelliptic curves. The obvious workaround would be to scale the counts for the even and odd traces by
+the factors given in the proposition for ε = 0. One can ask whether the scaled curve counts then better
+match the limiting Katz–Sarnak distribution. Figure 2 suggests that perhaps this parity factor is the
+main obstruction to obtaining decent estimates from the naïve Katz–Sarnak approximation.
+
+
+  The proof of Proposition 4.2 carries through for elliptic curves exactly as it does for hyperelliptic
+curves of a given genus g > 1. We do not include genus-1 curves in the statement of the proposition,
+however, because as we will see in Proposition 4.5, for g = 1 there is no value of c1 that satisﬁes the
+hypothesis of the proposition when ε ≤ 1, while the conclusion of the proposition is trivial when ε > 1
+because the resulting upper bound on b1 will be greater than 1 and the lower bound on c1 will be less
+than 1.
+                                                         14
+                                                                                           √
+  When g = 1, the density function of the limiting Katz–Sarnak measure on I1 is f1 = (2π)−1 4 − τ 2 .
+Let Nq,t denote the weighted number of elliptic curves over Fq with trace t. For some values of t in
+   √ √                                                             √
+[−2 q, 2 q ] we have Nq,t = 0; in addition to those t with |t| > ⌊2 q⌋, this happens for most values
+of t that are not coprime to q. But even if we exclude these values, and even if we restrict attention to
+                                                        √ √
+values of t that are near the center of the interval [−2 q, 2 q ], the following proposition shows that we
+cannot hope to approximate Nq,t by the quantity
+
+                                                                   
+                                              1/2             t               1 p
+                                          q         f1       √          =        4q − t2 .
+                                                                q            2π
+
+                                                                                                                √
+Proposition 4.5. For every c > 0, there are infinitely many values of q and t such that |t| ≤                    q and
+        p
+Nq,t > c 4q − t2 .
+
+
+Proof. Let ∆0 be a fundamental quadratic discriminant with ∆0 < −4 and let χ be the quadratic
+character modulo ∆0 . For a given value of n, let f be the product of the ﬁrst n primes p that are inert in
+  √
+Q( ∆0 ). Since the product over all inert primes of 1 + 1/p diverges (see [Cox13, Lem. 1.14] and [Apo76,
+Exer. 6, p. 176]), when n is large enough we have
+
+                                                            p
+                                              Y   1     cπ 2 |∆0 |
+                                                1+     >            .
+                                                   p      3 h(∆0 )
+                                              p|f
+
+
+
+Choose n so that this holds, and let q0 be a prime of the form x2 − f 2 ∆0 y 2 , where x and y are positive
+                                                                                        √
+integers. Note that x must be coprime to q0 because 0 < x < q0 . Let ̟ = x + f y ∆0 , viewed as an
+element of the upper half plane. Since x is coprime to q0 , ̟ is the Weil number of an isogeny class of
+ordinary elliptic curves over Fq0 .
+ Let θ be the argument of ̟ and let m be the smallest integer such that π/3 ≤ mθ < 2π/3. Write
+           √
+̟ = u + f v ∆ for integers u and v, let q = q0m = u2 − f 2 v 2 ∆, and let t = 2u. Then ̟m is the Weil
+  m
+
+number for an isogeny class I of ordinary elliptic curves over Fq , and the trace of this isogeny class is t.
+             √
+We have |t| ≤ q because the argument of ̟m lies between π/3 and 2π/3.
+  The number of elliptic curves in the isogeny class I is equal to the Kronecker class number H(∆) of
+the discriminant ∆ := t2 − 4q = 4f 2 v 2 ∆0 . By [How22, p. 696] we have
+
+                                                    Y                                        
+                             H(∆) = h(∆0 )                     1 + 1 − χ(p)
+                                                                        p     (p + · · · + p e
+                                                                                               )  ,
+                                                    pe kF
+
+
+
+where F = 2f v, so
+
+
+                    H(∆)     h(∆0 ) Y  −e                                        
+                   p        =p             p + 1 − χ(p)
+                                                    p    (1 + p −1
+                                                                   + · · · + p 1−e
+                                                                                   )  .
+                    4q − t2    |∆0 | pe kF
+
+
+Now,
+                                                                                   
+                                                                                 1 + 1/p    if χ(p) = −1;
+                   p−e + 1 − χ(p)
+                              p   (1 + p−1 + · · · + p1−e ) ≥
+                                                                                   1 − 1/p2   if χ(p) 6= −1,
+                                                                        15
+so we have
+                                H(∆)      h(∆0 )        Y    1            Y    1
+                               p        ≥ p                1+                  1− 2
+                                4q − t2     |∆0 |             p                  p
+                                                       p|F                 p|F
+                                                     χ(p)=−1             χ(p)6=−1
+
+                                            h(∆0 ) Y       1  Y    1
+                                          ≥ p           1+         1− 2
+                                              |∆0 | p|f     p p       p
+                                                    2p           
+                                            h(∆0 ) cπ      |∆0 |   6
+                                          ≥ p
+                                              |∆0 | 3 h(∆0 )       π2
+                                          ≥ 2c.
+
+Since the curves in I are ordinary and the discriminants of their endomorphism rings are neither −3
+nor −4, they all have automorphism groups of order 2, so Nq,t = H(∆)/2. It follows that
+                                                 p
+                                        Nq,t ≥ c 4q − t2 ,
+
+as claimed.                                                                                                        
+
+   Figure 3 shows the weighted number of elliptic curves over F1000003 of each possible trace, as well as
+                                             √
+the limiting density function f1 (τ ) = (2/π) 4 − τ 2 . We see that the plotted points do not appear to be
+near the density function.
+
+                   5. The non-hyperelliptic case: experiments and conjectures
+
+   We consider now the case of non-hyperelliptic curves of genus g = 3. For this purpose, for g ≥ 3 we
+                        nhyp                                                                  hyp
+introduce the function Nq,g  (τ ), which we deﬁne analogously to how we deﬁned Nq,g (τ ) and Nq,g (τ ):
+                             nhyp             1          X           1
+                            Nq,g   (τ ) :=   nhyp
+                                                                           .
+                                           #Mg (Fq )     nhyp ′
+                                                                  # Aut(C)
+                                                                C∈Mg     (Fq )
+                                                                  τ (C)=τ
+
+Here by Mnhyp
+         g    (Fq ) we mean the set of Fq -isomorphism classes of non-hyperelliptic curves of genus g
+                           ′
+over Fq , and by Mnhyp
+                  g    (Fq ) we mean the set of Fq -isomorphism classes of such curves. The associated
+measures will still weakly converge to the measure µg with density fg . But experimentally, the behavior
+looks much smoother than in the elliptic or hyperelliptic cases as illustrated by Figure 4 for g = 3 and
+q = 53.4 Note that a similar behavior would certainly hold considering all curves of genus 3. Heuristically,
+these patterns could be understood as an averaging for a given trace over several isogeny classes but this
+idea does not work for the hyperelliptic locus as we have seen in Section 4 and something more is needed
+for a family of curves to ‘behave nicely.’ Still, the experimental data in genus 3 lead us to state the
+following conjecture.
+
+Conjecture 5.1. Let g ≥ 3. For all τ ∈ Ig , for all ε > 0 and for all large enough q, there exists t ∈ N
+                 √         √        √     nhyp    √           √
+such that |τ − t/ q| < 1/(2 q) and | q · Nq,g  (t/ q) − fg (t/ q)| < ε.
+
+   Another way to phrase this conjecture is to replace the measure µq,g by a measure with density
+                                  √      nhyp    √                          √               √
+given by the histogram with height q · Nq,g   (t/ q) and base centered at t/ q of length 1/ q for all
+        √      √
+t ∈ [−2g q, 2g q]. The conjecture asserts that the densities of these measures converge to the density
+fg at each point of Ig . This is stronger than weak convergence of the measures [Sch47].
+
+
+   4When using the data of [LRRS14] to draw this figure, we noticed that there were some errors in the code when
+
+computing the automorphism group of twists for small dimensional strata, giving 728 extra ‘weighted’ curves. This is a
+very small proportion with respect to 536 + 1 curves and does not affect the general shape of the curve.
+                                                           16
+  1.2
+
+
+
+
+  1.0
+
+
+
+
+  0.8
+
+
+
+
+  0.6
+
+
+
+
+  0.4
+
+
+
+
+  0.2
+
+
+
+
+  0.0
+    −2.0        −1.5        −1.0        −0.5             0.0            0.5            1.0   1.5      2.0
+                                                          τ
+
+        Figure 3. Data for elliptic curves over Fq for q = 1000003. The blue dots are the points
+           √         √
+        (t/ q, Nq,t / q) for t ∈ [−2000, 2000], where Nq,t is the weighted number of elliptic
+                                                                                           √
+        curves over Fq with trace t. The red curve is the density function f1 (τ ) = (2π)−1 4 − τ 2
+        of the distribution µ1 .
+
+
+  We now conclude by looking at the symmetry breaking for the trace distribution of (non-hyperelliptic)
+genus 3 curves. In general, if C is a hyperelliptic curve of genus g over Fq with trace t, then its
+quadratic twist for the hyperelliptic involution has trace −t and therefore the distribution of the number
+of hyperelliptic curves of genus g over Fq as a function of their trace is symmetric. For non-hyperelliptic
+curves, the distribution has no reason to be symmetric anymore. Actually, if a principally polarized
+abelian variety over Fq is the Jacobian (over Fq ) of a non-hyperelliptic curve, then its quadratic twist is
+never a Jacobian. This obstruction, known as Serre’s obstruction, is a huge obstacle to ﬁnding a closed
+formula for the maximal number of rational points for g = 3 [Lau02], whereas such formulas are known
+for g = 1 [Deu41] and g = 2 [Ser83]. Although we cannot improve on the state-of-art of this question,
+we can study this asymmetry with the probabilistic angle and the results we got before.
+  To visualize this asymmetry, let us consider the signed measure νq,g = µq,g −(−1)∗ µq,g where (−1)∗ µq,g
+is the discrete image signed measure deﬁned by
+
+                                               1               X         δ−τ (C)
+                              (−1)∗ µq,g =                                         .
+                                             #Mg (Fq )                 # AutFq (C)
+                                                         C∈M′g (Fq )
+                                                     17
+  0.4
+
+
+
+
+  0.3
+
+
+
+
+  0.2
+
+
+
+
+  0.1
+
+
+
+
+  0.0
+        -6         -5        -4      -3            -2      -1         0     1          2        3        4          5      6
+                                                                      τ
+
+             Figure 4. Data for non-hyperelliptic curves of genus 3 over Fq for q = 53. The blue
+                                    √ √           √
+             dots are the points (t/ q, q Nq,3 (t/ q)) for integers t ∈ [−42, 42]. The red curve is
+             the function f3 (τ ).
+
+We get the following consequence of Theorem 2.3.
+
+Proposition 5.2. The sequence of signed measures (νq,g ) weakly converges to the 0 measure.
+                                                                                                                        √
+Proof. By deﬁnition, the even moments of νq,g are zero. By Theorem 2.3 the odd moments of                                q νq,g
+are equal to                                                                    
+                                             Sn (q, Mg )       1
+                             2 3g−3+(n−1)/2 = −2bn (Mg ) + O √      .
+                              q                                 q
+Hence all moments of νq,g are 0. Now if f is any continuous function on the compact interval Ig =
+[−2g, 2g], then by the Stone–Weierstrass theorem, for every ε > 0 we can ﬁnd a polynomial P such that
+|f (τ ) − P (τ )| ≤ ε for all τ ∈ Ig . Therefore we have
+                     Z                Z                  Z                      Z
+                         f dνq,g ≤      (f − P ) dνq,g +   P dνq,g ≤ εkνq,g k +   P dνq,g .
+                        Ig                Ig                      Ig                            Ig
+
+The last term is a sum of moments which converges to 0 when q goes to inﬁnity. The variation of νg,q is
+also uniformly bounded since
+                                             X                                   X
+                  kνq,g k = |νq,g |(Ig ) =          Nq,g (τ ) − Nq,g (−τ ) ≤ 2       Nq,g (τ ) = 2µq,g (Ig ) = 2.
+                                               τ                                 τ
+                                                                 18
+                                                                                                                
+
+  Having a 0 measure is not very interesting and the proof of Proposition 5.2 shows that it would be
+                                                                                        √
+much more interesting to study the weak convergence of the sequence of signed measures ( q νq,g ). We
+have from the previous proof the following corollary.
+                                           √                                                            √
+Corollary 5.3. The even moments of             q νq,g are zero and the odd nth moments of the sequence ( q νq,g )
+converge to −2bn (Mg ).
+
+  Unfortunately we cannot prove weak convergence: the rest of the proof fails as we do not know if one
+          √
+can bound q kνq,g k uniformly in q (which is a necessary condition for weak convergence). Moreover,
+one cannot expect a general result from the convergence of moments alone as in the case of (positive)
+measures as the following counterexample shows.
+
+Example 5.4. Consider the sequence of signed measures (µi ) with density i sin ix on the interval [0, 2π].
+The sequence of nth moments converges to −(2π)n which is the nth moment of the signed measure
+µ = −δ2π . But kµi k = 4i which is not bounded and therefore the sequence (µi ) does not weakly
+converge (to µ); see for instance [Bog18, Prop. 1.4.7].
+
+   Recall from (3.3) that the nth moment of the function
+                                            Z                                 
+                                                   1 3 1             1
+                                  hg (τ ) =         w1 − w1 w2 + w3 − w1 dmg ,
+                                              Aτ 6        2          3
+                                          P
+with Aτ = {(θ1 , . . . , θg ) ∈ [0, π]g :    j 2 cos θj = τ }, is equal to bn (Mg ). Because of the convergence of
+the moments above, we conjecture the following.
+                                                            √
+Conjecture 5.5. For g ≥ 3, the sequence of signed measures ( q νq,g ) weakly converges to the continuous
+signed measure with density −2 hg .
+                                                        √
+   Such a result would for instance imply that     q kνq,g k is uniformly bounded, hence there exists a
+                                                 √                                        √
+constant C > 0 such that for all q and all τ = t/ q, we have |Nq,g (τ ) − Nq,g (−τ )| ≤ C/ q.
+   In genus 3, in the same spirit as in Section 4, one can run experiments which illustrate how the values
+                                                         
+                                             t             −t
+                                q Nq,g √           − Nq,g √
+                                               q            q            √
+                                                                  0≤t≤g⌊2 q⌋
+                                 √
+are close to the values −2 h3 (t/ q). See for instance Fig. 5 for q = 53. Seeing the data, one may even
+wonder if something stronger would hold in the same line as Conjecture 5.1, at least for g = 3.
+
+
+   Under this conjecture, one can use the moments of the density function h3 to revisit the result of
+[LRR+ 19]. Based on results of [BDFL10], the authors gave a heuristic explanation for the distribution
+of the points                                              
+                                t             t             −t
+                        pt,q = √ , q Nq,g √        − Nq,g √
+                                 q             q              q
+                √
+when 0 ≤ t ≤ g⌊2 q⌋ by comparing it with the distribution of diﬀerences around the mean in the
+binomial law [LRR+ 19, Cor. 2.3]. With the arguments given there, the distribution is approximated by
+the function                                                      
+                                                          1     2
+                                   Vlim (τ ) = τ (1 − τ 2 /3) ·
+                                                         √ e−τ /2 .
+                                                          2π
+Graphically for q = 53, the comparison looks acceptable but not perfect (see Fig. 5). This is fair as the
+heuristic grew from a result true when the degree of the plane curves in play is larger than 2q − 1. As
+presently we are dealing with non-hyperelliptic curves of genus 3, represented as plane curves of degree 4,
+                                                          19
+the condition is obviously never fulﬁlled. It is therefore already stunning that a close, albeit imperfect,
+match was found in this way.
+     We now take a diﬀerent road based on Conjecture 5.5 and approximate the density −2 h3 by a function
+    lim
+ν         using the moments bn (M3 ). By Theorem 2.3, they can be eﬃciently computed using any symmetric
+polynomial package. We used Maple and the package SF [Ste95] to compute bn (M3 ) for n = 1, 3, 5, . . . , 25,
+and found the following values:
+
+
+                        n   bn (M3 )                n      bn (M3 )                n         bn (M3 )
+
+                        1          0               11           10395          19         4818 35250
+                        3          1               13       1 35564            21        83083 61040
+                        5          9               15     19 27926             23      15 03096 79212
+                        7         84               17 295 24716                25 283 65681 18720
+                        9       882
+
+                                                     2
+                                                            
+     Taking ν lim (τ ) of the form P (τ )       √1 e−τ /2       with P an odd polynomial of degree 5, we want
+                                                 2π
+                                       Z
+                                               τ 2n+1 · ν lim (τ ) dτ = −2b2n+1 (M3 ),
+                                           R
+
+for n = 0, 1 and 2, and one ﬁnds that
+                                                                                          
+                                                                                   1   2
+                              ν lim (τ ) = 1/60 τ 5 − 1/2 τ 3 + 5/4 τ              √ e−τ /2 .
+                                                                                    2π
+Remarkably, the moments of ν lim (τ ) still agree with −2b2n+1 (M3 ) for n = 3, 4 and 5. However, for n = 6
+            R
+we ﬁnd that R τ 13 · ν lim (τ ) dτ = −2 · 135135 6= −2 · b13 (M3 ).
+     In Figure 5 we see a comparison between the graph of points {pt,53 }0≤t≤42 and the functions Vlim (τ )
+and ν lim (τ ), in favor of the latter.
+
+
+                                                         References
+
+    [AEK+ 15] Jeﬀrey D. Achter, Daniel Erman, Kiran S. Kedlaya, Melanie Matchett Wood, and
+                  David Zureick-Brown.            A heuristic for the distribution of point counts for random
+                  curves over ﬁnite ﬁeld.           Philos. Trans. Roy. Soc. A, 373(2040):20140310, 12, 2015.
+                  doi:10.1098/rsta.2014.0310. 2
+          [Apo76] Tom M. Apostol. Introduction to analytic number theory. Undergraduate Texts in Mathe-
+                  matics. Springer-Verlag, New York–Heidelberg, 1976. doi:10.1007/978-3-662-28579-4.
+                  15
+           [AS10] Omran Ahmadi and Igor E. Shparlinski. On the distribution of the number of points
+                  on algebraic curves in extensions of ﬁnite ﬁelds. Math. Res. Lett., 17(4):689–699, 2010.
+                  doi:10.4310/MRL.2010.v17.n4.a9. 1
+             +
+    [BCD 18] Alina Bucur, Edgar Costa, Chantal David, João Guerreiro, and David Lowry-Duda. Traces,
+                  high powers and one level density for families of curves over ﬁnite ﬁelds. Math. Proc.
+                  Cambridge Philos. Soc., 165(2):225–248, 2018. doi:10.1017/S030500411700041X. 1
+     [BDFL10] Alina Bucur, Chantal David, Brooke Feigon, and Matilde Lalín. Fluctuations in the number
+                  of points on smooth plane curves over ﬁnite ﬁelds. J. Number Theory, 130(11):2528–2541,
+                  2010. doi:10.1016/j.jnt.2010.05.009. 19
+                                                                 20
+  0.20
+
+
+
+
+  0.10
+
+
+
+                                                  τ
+  0.00
+               1       2      3      4      5         6
+
+ -0.06
+
+
+
+  0.20                                                         0.20
+
+
+
+
+  0.10                                                         0.10
+
+
+
+                                                  τ                                                    τ
+  0.00                                                         0.00
+               1       2      3      4      5         6                1    2      3      4      5         6
+
+ -0.06                                                         -0.06
+
+         Figure 5. Comparison of genus-3 data for q = 53 with theoretical approximations. In
+                                                                                                 √
+         each graph, the blue dots are the points {(τ, q (N53,3 (τ ) − N53,3 (−τ )))} with τ = t/ 53
+         and 0 ≤ t ≤ 42. The upper left graph shows −2 h3 in red. The bottom left graph shows
+         ν lim in red. The bottom right graph shows Vlim in red.
+
+
+[BDPW23] Jonas Bergström, Adrian Diaconu, Dan Petersen, and Craig Westerland. Hyperelliptic
+              curves, the scanning map, and moments of families of quadratic l-functions. Preprint, 2023.
+              URL: https://arxiv.org/abs/2302.07664. 7, 8
+    [Ber08] Jonas Bergström. Cohomology of moduli spaces of curves of genus three via point counts.
+              J. Reine Angew. Math., 622:155–187, 2008. doi:10.1515/CRELLE.2008.068. 2
+    [BF22] Jonas Bergström and Carel Faber. Cohomology of moduli spaces via a result of chenevier
+              and lannes. Preprint, 2022. URL: https://arxiv.org/abs/2207.05130. 1
+[BFvdG14] Jonas Bergström, Carel Faber, and Gerard van der Geer. Siegel modular forms of degree
+              three and the cohomology of local systems. Selecta Math. (N.S.), 20(1):83–124, 2014.
+              doi:10.1007/s00029-013-0118-6. 5, 6
+[BHLGR23] Jonas Bergström, Everett W. Howe, Elisa Lorenzo García, and Christophe Ritzen-
+              thaler. Lower bounds on the maximal number of rational points on curves over ﬁnite
+              ﬁelds. Mathematical Proceedings of the Cambridge Philosophical Society, page 1–26, 2023.
+              doi:10.1017/S0305004123000476. 1, 2, 3, 4, 6, 9
+    [Bil95] Patrick Billingsley. Probability and measure. Wiley Series in Probability and Mathematical
+              Statistics. John Wiley & Sons, Inc., New York, third edition, 1995. A Wiley-Interscience
+              Publication. URL: https://worldcat.org/en/title/30735805. 2
+                                                          21
+    [Bir68] Bryan J. Birch. How the number of points of an elliptic curve over a ﬁxed prime ﬁeld varies.
+            J. London Math. Soc., 43:57–60, 1968. doi:10.1112/jlms/s1-43.1.57. 6
+[BLGHT11] Tom Barnet-Lamb, David Geraghty, Michael Harris, and Richard Taylor. A family of
+            Calabi–Yau varieties and potential automorphy II. Publ. Res. Inst. Math. Sci., 47(1):29–
+            98, 2011. doi:10.2977/PRIMS/31. 6
+   [Bog18] Vladimir I. Bogachev. Weak convergence of measures, volume 234 of Mathematical Surveys
+            and Monographs. Amer. Math. Soc., Providence, RI, 2018. doi:10.1090/surv/234. 19
+   [Car32] Leonard Carlitz. The arithmetic of polynomials in a Galois ﬁeld. Amer. J. Math., 54(1):39–
+            50, 1932. doi:10.2307/2371075. 11
+ [CDSS17] Alina Carmen Cojocaru, Rachel Davis, Alice Silverberg, and Katherine E. Stange. Arith-
+            metic properties of the Frobenius traces deﬁned by a rational abelian variety (with
+            two appendices by J-P. Serre). Int. Math. Res. Not. IMRN, 2017(12):3557–3602, 2017.
+            doi:10.1093/imrn/rnw058. 1
+   [CM09] Ralph L. Cohen and Ib Madsen.            Surfaces in a background space and the homol-
+            ogy of mapping class groups. In Algebraic geometry—Seattle 2005. Part 1, volume 80
+            of Proc. Sympos. Pure Math., pages 43–76. Amer. Math. Soc., Providence, RI, 2009.
+            doi:10.1090/pspum/080.1/2483932. 8
+   [Cox13] David A. Cox. Primes of the form x2 + ny 2 : Fermat, class field theory, and complex
+            multiplication. Pure and Applied Mathematics. John Wiley & Sons, Inc., Hoboken, NJ,
+            second edition, 2013. doi:10.1002/9781118400722. 15
+    [Del71] Pierre Deligne. Formes modulaires et représentations l-adiques. In Séminaire Bourbaki. Vol.
+            1968/69: Exposés 347–363, volume 175 of Lecture Notes in Math., pages 139–172 (Exp. No.
+            355). Springer, Berlin, 1971. doi:10.1007/BFb0058810. 6
+    [Del80] Pierre Deligne. La conjecture de Weil. II. Inst. Hautes Études Sci. Publ. Math., 52:137–252,
+            1980. URL: http://www.numdam.org/item?id=PMIHES_1980__52__137_0. 5
+   [Deu41] Max Deuring. Die Typen der Multiplikatorenringe elliptischer Funktionenkörper. Abh.
+            Math. Sem. Hansischen Univ., 14:197–272, 1941. doi:10.1007/BF02940746. 17
+    [FH91] William Fulton and Joe Harris. Representation theory, volume 129 of Graduate Texts in
+            Mathematics. Springer-Verlag, New York, 1991. A ﬁrst course, Readings in Mathematics.
+            doi:10.1007/978-1-4612-0979-9. 4, 5
+ [FKRS12] Francesc Fité, Kiran S. Kedlaya, Víctor Rotger, and Andrew V. Sutherland. Sato–Tate
+            distributions and Galois endomorphism modules in genus 2. Compos. Math., 148(5):1390–
+            1442, 2012. doi:10.1112/S0010437X12000279. 1
+    [Hai95] Richard M. Hain.     Torelli groups and geometry of moduli spaces of curves.       In Cur-
+            rent topics in complex algebraic geometry (Berkeley, CA, 1992/93), volume 28 of Math.
+            Sci. Res. Inst. Publ., pages 97–143. Cambridge Univ. Press, Cambridge, 1995. URL:
+            http://library.msri.org/books/Book28/files/hain.pdf. 2, 5
+      +
+ [HKL 20] Trajan Hammonds, Seoyoung Kim, Benjamin Logsdon, Álvaro Lozano-Robledo, and
+            Steven J. Miller. Rank and bias in families of hyperelliptic curves via Nagao’s conjecture.
+            J. Number Theory, 215:339–361, 2020. doi:10.1016/j.jnt.2020.04.017. 1
+   [How22] Everett W. Howe. Variations in the distribution of principally polarized abelian varieties
+            among isogeny classes. Ann. H. Lebesgue, 5:677–702, 2022. doi:10.5802/ahl.133. 15
+    [Joh83] Dennis Johnson. The structure of the Torelli group. I. A ﬁnite set of generators for I. Ann.
+            of Math. (2), 118(3):423–442, 1983. doi:10.2307/2006977. 2, 5
+                                                  22
+  [Kab98] Alexandre I. Kabanov.         The second cohomology with symplectic coeﬃcients of the
+          moduli space of smooth projective curves.              Compositio Math., 110(2):163–186, 1998.
+          doi:10.1023/A:1000256302432. 5
+   [KS99] Nicholas M. Katz and Peter Sarnak. Random matrices, Frobenius eigenvalues, and mon-
+          odromy, volume 45 of American Mathematical Society Colloquium Publications. Amer.
+          Math. Soc., Providence, RI, 1999. doi:10.1090/coll/045. 1, 9
+   [KS09] Kiran S. Kedlaya and Andrew V. Sutherland.                 Hyperelliptic curves, L-polynomials,
+          and random matrices.         In Arithmetic, geometry, cryptography and coding theory, vol-
+          ume 487 of Contemp. Math., pages 119–162. Amer. Math. Soc., Providence, RI, 2009.
+          doi:10.1090/conm/487/09529. 1
+  [Lac16] Gilles Lachaud. On the distribution of the trace in the unitary symplectic group and
+          the distribution of Frobenius. In Frobenius distributions: Lang–Trotter and Sato–Tate
+          conjectures, volume 663 of Contemp. Math., pages 185–221. Amer. Math. Soc., Providence,
+          RI, 2016. doi:10.1090/conm/663/13355. 9
+  [Lau02] Kristin Lauter. The maximum or minimum number of rational points on genus three curves
+          over ﬁnite ﬁelds. Compositio Math., 134(1):87–111, 2002. With an appendix by Jean-Pierre
+          Serre. doi:10.1023/A:1020246226326. 17
+ [Leo06a] V. K. Leont′ ev. On the roots of random polynomials over a ﬁnite ﬁeld. Math. Notes, 80(1–
+          2):300–304, 2006. English translation of [Leo06b]. doi:10.1007/s11006-006-0139-y. 11
+ [Leo06b] V. K. Leont′ ev. On the roots of random polynomials over a ﬁnite ﬁeld. Mat. Zametki,
+          80(2):313–316, 2006. doi:10.4213/mzm2812. 23
+  [Loo96] Eduard Looijenga. Stable cohomology of the mapping class group with symplectic coef-
+          ﬁcients and of the universal Abel-Jacobi map. J. Algebraic Geom., 5(1):135–150, 1996.
+          7
+     +
+[LRR 19] Reynald Lercier, Christophe Ritzenthaler, Florent Rovetta, Jeroen Sijsling, and Benjamin
+          Smith. Distributions of traces of Frobenius for smooth plane curves over ﬁnite ﬁelds. Exp.
+          Math., 28(1):39–48, 2019. doi:10.1080/10586458.2017.1328321. 3, 8, 19
+[LRRS14] Reynald Lercier, Christophe Ritzenthaler, Florent Rovetta, and Jeroen Sijsling. Parametriz-
+          ing the moduli space of curves and applications to smooth plane quartics over ﬁnite ﬁelds.
+          LMS J. Comput. Math., 17(suppl. A):128–147, 2014. doi:10.1112/S146115701400031X.
+          8, 16
+  [Ma23] Zhao Yu Ma. Reﬁnements on vertical Sato–Tate, 2023. arXiv:2310.08791. 3
+  [Pet15] Dan Petersen. Cohomology of local systems on the moduli of principally polarized abelian
+          surfaces. Pacific J. Math., 275(1):39–61, 2015. doi:10.2140/pjm.2015.275.39. 1, 2, 6
+  [Pet16] Dan Petersen. Tautological rings of spaces of pointed genus two curves of compact type.
+          Compos. Math., 152(7):1398–1420, 2016. doi:10.1112/S0010437X16007478. 2, 6
+ [PTY21] Dan Petersen, Mehdi Tavakol, and Qizheng Yin. Tautological classes with twisted coeﬃ-
+          cients. Ann. Sci. Éc. Norm. Supér. (4), 54(5):1179–1236, 2021. doi:10.24033/asens.2479.
+          5, 8
+  [Sch47] Henry Scheﬀé. A useful convergence theorem for probability distributions. Ann. Math.
+          Statistics, 18:434–438, 1947. doi:10.1214/aoms/1177730390. 16
+   [Ser83] Jean-Pierre      Serre.      Nombres     de   points     des   courbes     algébriques   sur    Fq .
+          In      Seminar      on    number    theory,    1982–1983       (Talence,     1982/1983),       page
+          8      (Exp.   No.    22).   Univ.   Bordeaux     I,     Talence,   France,     1983.           URL:
+                                                    23
+             https://www.digizeitschriften.de/dms/resolveppn/?PID=GDZPPN002545039. 17
+     [Ste95] John    R.     Stembridge.       A   Maple    package   for   symmetric     functions.       J.
+             Symbolic     Comput.,    20(5-6):755–768,     1995.      This     package   is   available   at
+             https://www.math.lsa.umich.edu/~jrs/maple.html.               doi:10.1006/jsco.1995.1077.
+             20
+    [Sun12] Shenghao Sun. L-series of Artin stacks over ﬁnite ﬁelds. Algebra Number Theory, 6(1):47–
+             122, 2012. doi:10.2140/ant.2012.6.47. 5
+[vdGvdV92] Gerard van der Geer and Marcel van der Vlugt. Supersingular curves of genus 2 over ﬁnite
+             ﬁelds of characteristic 2. Math. Nachr., 159:73–81, 1992. doi:10.1002/mana.19921590106.
+             8
+    [Vlă01] S. G. Vlăduţ. Isogeny class and Frobenius root statistics for abelian varieties over ﬁnite
+             ﬁelds. Mosc. Math. J., 1(1):125–139, 2001. doi:10.17323/1609-4514-2001-1-1-125-139.
+             1
+   [Wah13] Nathalie Wahl. Homological stability for mapping class groups of surfaces. In Hand-
+             book of moduli. Vol. III, volume 26 of Adv. Lect. Math. (ALM), pages 547–583. Int. Press,
+             Somerville, MA, 2013. 7
+    [Wat18] Tatsunari Watanabe. On the completion of the mapping class group of genus two. J.
+             Algebra, 501:303–327, 2018. doi:10.1016/j.jalgebra.2018.01.003. 6
+
+  Jonas Bergström, Matematiska institutionen, Stockholms Universitet, SE-106 91, Stockholm, Sweden
+  Email address: jonasb@math.su.se
+
+  Everett W. Howe, Independent mathematician, San Diego, CA 92104 U.S.A.
+  Email address: however@alumni.caltech.edu
+  URL: https://ewhowe.com
+
+  Elisa Lorenzo García, Université de Neuchâtel, rue Emile-Argand 11, 2000, Neuchâtel, Switzerland.
+
+  Elisa Lorenzo García, Univ Rennes, CNRS, IRMAR - UMR 6625, F-35000 Rennes, France.
+  Email address: elisa.lorenzo@unine.ch, elisa.lorenzogarcia@univ-rennes1.fr
+
+  Christophe Ritzenthaler, Univ Rennes, CNRS, IRMAR - UMR 6625, F-35000 Rennes, France.
+
+  Christophe Ritzenthaler, Université Côte d’Azur, CNRS, LJAD UMR 7351, Nice, France
+  Email address: christophe.ritzenthaler@univ-rennes1.fr
+
+
+
+
+                                                    24
+

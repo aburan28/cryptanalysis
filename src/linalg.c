@@ -61,7 +61,20 @@ ca_status ca_spmat_add_row(ca_spmat *m, const uint32_t *cols, const int32_t *val
         m->cap = ncap;
     }
     uint32_t start = m->nnz;
-    for (uint32_t i = 0; i < n; i++) {
+    uint32_t i = 0;
+    /* Factor-base rows emitted in column order append in one pass.
+     * After an out-of-order column, merge against the whole row. */
+    for (; i < n && (i == 0 || cols[i] > cols[i - 1]); i++) {
+        if (vals[i] == 0) continue;
+        m->col[m->nnz] = cols[i];
+        m->val[m->nnz] = vals[i];
+        m->nnz++;
+    }
+    if (i == n) {
+        m->row_ptr[++m->rows] = m->nnz;
+        return CA_OK;
+    }
+    for (; i < n; i++) {
         if (vals[i] == 0) continue;
         int merged = 0;
         for (uint32_t k = start; k < m->nnz; k++) {

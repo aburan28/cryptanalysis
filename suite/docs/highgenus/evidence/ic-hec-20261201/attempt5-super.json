@@ -1,0 +1,15 @@
+{
+  "message": "usage: bad genus range \"3..7,9,10,12\"",
+  "operation": "error",
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "177f001ce0285f7bc1c597adb19488a336ce5aab9f817d34985839d43d0b797d",
+    "git_commit": "db5a095aff069c4dfdff8e60e5cd6c9f07512d20",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "error"
+}

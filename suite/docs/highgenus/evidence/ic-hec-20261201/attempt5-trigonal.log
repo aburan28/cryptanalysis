@@ -1,0 +1,16 @@
+  trigonal       g=3   p=103 N=19 bits  B=1 |FB|=106 walk  trials=541 verified=true (1.98s)
+  trigonal       g=4   p=37 N=15 bits  B=1 |FB|=39 walk  trials=41352 verified=true (6.35s)
+  trigonal       g=5   p=17 N=14 bits  B=2 |FB|=148 walk  trials=780 verified=true (7.99s)
+  trigonal       g=6   p=11 N=16 bits  B=2 |FB|=71 walk  trials=9483 verified=true (4.04s)
+  trigonal       g=7   p=11 N=16 bits  B=2 |FB|=79 walk  trials=1882 verified=true (1.91s)
+  trigonal       g=8   p=7 N=16 bits  B=3 |FB|=161 walk  trials=11023 verified=true (9.02s)
+  trigonal       g=9   p=5 N=16 bits  B=3 |FB|=52 walk  trials=9656 verified=true (6.97s)
+  trigonal       g=10  p=5 N=15 bits  B=4 |FB|=207 walk  trials=16065 verified=true (27.03s)
+  trigonal       g=11  p=5 N=17 bits  B=4 |FB|=202 walk  trials=22705 verified=true (11.94s)
+  trigonal       g=12  p=5 N=20 bits  B=4 |FB|=202 walk  trials=12711 verified=true (8.47s)
+Sweep: 10 cell(s) run, 10 verified, 0 skipped, 0 failed in 85.7s; all verified: true
+Report saved: trigonal.json
+
+real	1m25.870s
+user	1m29.029s
+sys	0m0.369s

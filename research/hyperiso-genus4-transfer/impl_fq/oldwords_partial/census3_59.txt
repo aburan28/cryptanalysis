@@ -1,0 +1,2 @@
+ZEROANCHOR	T_22 T_12
+PROGRESS 100 1645s {(False, 136): 83, (False, 135): 7, (False, 134): 9, 'ZEROANCHOR': 1}

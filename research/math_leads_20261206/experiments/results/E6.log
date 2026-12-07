@@ -1,0 +1,13 @@
+p mod 31 = 1
+ord_p(2) = 31
+gcd(n, p-1) = 1
+0 0.0
+50 0.0
+100 0.0
+150 0.0
+mean  log(lpf)/log(norm) lift : 0.7110375454179347
+mean  log(lpf)/log(norm) ctrl  : 0.6327923866484294
+median lift: 0.6912572603974245
+median ctrl: 0.5983050262335414
+lift norms smoother than control? False
+elapsed 0.0

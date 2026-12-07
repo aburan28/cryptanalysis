@@ -22,13 +22,13 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261127T1809Z-m31-pair-root-e2e-local",
+  "latest_record": "20261204T0555Z-hec-weightcap-ab",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
-    "censored": 6,
-    "invalid": 40,
-    "measured": 45,
-    "open": 0
+    "censored": 9,
+    "invalid": 41,
+    "measured": 52,
+    "open": 1
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1745,6 +1745,127 @@
     },
     {
       "better": "lower",
+      "first": 20.7,
+      "latest": 20.7,
+      "latest_derived": {},
+      "metric": "wiedemann_over_dense_la_wall",
+      "points": [
+        {
+          "commit": "6b77747f3c9c",
+          "date": "2026-12-04",
+          "derived": {},
+          "n": 30,
+          "record": "20261204T0520Z-hec-sparse-la-wiedemann-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            14.8,
+            25.7
+          ],
+          "summary": "Genus-3 hyperelliptic IC linear algebra, dense structured elimination vs full-matrix iterative Wiedemann (30 runs, nb=26..34 x3 seeds, --source jacobi, fold off). Measured NEGATIVE: Wiedemann costs 143x more mulmods (121-178x) and 20.7x more LA wall; every run verified the planted logarithm on both arms. Wiedemann cost = 6*n*nnz to ~2%. Relations are dense (mean weight ~24). Lever rejected; successor = sparser relations via decomposition. [pcc:unverified]",
+          "value": 20.7
+        }
+      ],
+      "problem": "hec-g3-linear-algebra-dense-vs-wiedemann",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 143.0,
+      "latest": 143.0,
+      "latest_derived": {},
+      "metric": "wiedemann_over_dense_mulmods",
+      "points": [
+        {
+          "commit": "6b77747f3c9c",
+          "date": "2026-12-04",
+          "derived": {},
+          "n": 30,
+          "record": "20261204T0520Z-hec-sparse-la-wiedemann-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            121.0,
+            178.0
+          ],
+          "summary": "Genus-3 hyperelliptic IC linear algebra, dense structured elimination vs full-matrix iterative Wiedemann (30 runs, nb=26..34 x3 seeds, --source jacobi, fold off). Measured NEGATIVE: Wiedemann costs 143x more mulmods (121-178x) and 20.7x more LA wall; every run verified the planted logarithm on both arms. Wiedemann cost = 6*n*nnz to ~2%. Relations are dense (mean weight ~24). Lever rejected; successor = sparser relations via decomposition. [pcc:unverified]",
+          "value": 143.0
+        }
+      ],
+      "problem": "hec-g3-linear-algebra-dense-vs-wiedemann",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.53,
+      "latest": 1.53,
+      "latest_derived": {},
+      "metric": "cap12_over_cap0_dense_cols",
+      "points": [
+        {
+          "commit": "426195f82324",
+          "date": "2026-12-04",
+          "derived": {},
+          "n": 3,
+          "record": "20261204T0555Z-hec-weightcap-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative: capping the Enge-Gaudry walk to sparse relations enlarges the structured-elimination dense core (nb38 1.53x) and raises end-to-end cost (mulmods 2.78x, wall 3.22x) vs the cap=0 dense walk. Dense walk relations are load-bearing. 27 runs, all verified. [pcc:unverified].",
+          "value": 1.53
+        }
+      ],
+      "problem": "hec-g3-walk-weight-cap-dense-core",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.78,
+      "latest": 2.78,
+      "latest_derived": {},
+      "metric": "cap12_over_cap0_mulmods",
+      "points": [
+        {
+          "commit": "426195f82324",
+          "date": "2026-12-04",
+          "derived": {},
+          "n": 3,
+          "record": "20261204T0555Z-hec-weightcap-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative: capping the Enge-Gaudry walk to sparse relations enlarges the structured-elimination dense core (nb38 1.53x) and raises end-to-end cost (mulmods 2.78x, wall 3.22x) vs the cap=0 dense walk. Dense walk relations are load-bearing. 27 runs, all verified. [pcc:unverified].",
+          "value": 2.78
+        }
+      ],
+      "problem": "hec-g3-walk-weight-cap-dense-core",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3.22,
+      "latest": 3.22,
+      "latest_derived": {},
+      "metric": "cap12_over_cap0_total_wall",
+      "points": [
+        {
+          "commit": "426195f82324",
+          "date": "2026-12-04",
+          "derived": {},
+          "n": 3,
+          "record": "20261204T0555Z-hec-weightcap-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative: capping the Enge-Gaudry walk to sparse relations enlarges the structured-elimination dense core (nb38 1.53x) and raises end-to-end cost (mulmods 2.78x, wall 3.22x) vs the cap=0 dense walk. Dense walk relations are load-bearing. 27 runs, all verified. [pcc:unverified].",
+          "value": 3.22
+        }
+      ],
+      "problem": "hec-g3-walk-weight-cap-dense-core",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
       "first": 12.29,
       "latest": 12.29,
       "latest_derived": {},
@@ -2055,6 +2176,55 @@
         }
       ],
       "problem": "ic:bench-cell-wall-phase3",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 329949.0,
+      "latest": 329949.0,
+      "latest_derived": {},
+      "metric": "field_muls",
+      "points": [
+        {
+          "commit": "ce6b5235d18f",
+          "date": "2026-12-03",
+          "derived": {},
+          "n": 3,
+          "record": "20261203T0601Z-genus3-fold-picard",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Automorphism folding (x3, cover map y->zeta3 y) cuts Picard genus-3 index-calculus wall 16.6% (0.988->0.824 s median) and solve field-muls ~11.6x, verified log, A/A noise 0.92-1.05, shared-container isolation; within-engine A/B, not an isolated-replay headline claim. [pcc:unverified]",
+          "value": 329949.0
+        }
+      ],
+      "problem": "ic:genus3-fold-picard",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.8241,
+      "latest": 0.8241,
+      "latest_derived": {},
+      "metric": "wall",
+      "points": [
+        {
+          "commit": "ce6b5235d18f",
+          "date": "2026-12-03",
+          "derived": {},
+          "n": 24,
+          "record": "20261203T0601Z-genus3-fold-picard",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.8145,
+            0.8752
+          ],
+          "summary": "Automorphism folding (x3, cover map y->zeta3 y) cuts Picard genus-3 index-calculus wall 16.6% (0.988->0.824 s median) and solve field-muls ~11.6x, verified log, A/A noise 0.92-1.05, shared-container isolation; within-engine A/B, not an isolated-replay headline claim. [pcc:unverified]",
+          "value": 0.8241
+        }
+      ],
+      "problem": "ic:genus3-fold-picard",
       "unit": "wall_s"
     },
     {
@@ -4020,6 +4190,378 @@
       ],
       "problem": "pdp:m4-dualrail-l3l4",
       "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.574222445689296,
+      "latest": 1.574222445689296,
+      "latest_derived": {},
+      "metric": "raw_over_rr_max_cols_m2",
+      "points": [
+        {
+          "commit": "b08e7bf1c1ab",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 134,
+          "record": "20261202T0554Z-pkm-rr-presentation-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.4355618864498907,
+            1.7268574386503335
+          ],
+          "summary": "L1 rr presentation, lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost 3 m = 3 isogeny t = 4 rows to the 60 s row budget). Paired raw/rr max_cols 1.57 [1.44, 1.73] (m = 2), 1.32 (m = 3), 0.64 [0.50, 0.79] (m = 4); no row completed at m >= 5 in either arm; no reach gain. [pcc:unverified]; presentation-stage metric, no speed or rho claim.",
+          "value": 1.574222445689296
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.3235785222008676,
+      "latest": 1.3235785222008676,
+      "latest_derived": {},
+      "metric": "raw_over_rr_max_cols_m3",
+      "points": [
+        {
+          "commit": "b08e7bf1c1ab",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 42,
+          "record": "20261202T0554Z-pkm-rr-presentation-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.1799022423688232,
+            1.477361658930015
+          ],
+          "summary": "L1 rr presentation, lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost 3 m = 3 isogeny t = 4 rows to the 60 s row budget). Paired raw/rr max_cols 1.57 [1.44, 1.73] (m = 2), 1.32 (m = 3), 0.64 [0.50, 0.79] (m = 4); no row completed at m >= 5 in either arm; no reach gain. [pcc:unverified]; presentation-stage metric, no speed or rho claim.",
+          "value": 1.3235785222008676
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.6427142617143455,
+      "latest": 0.6427142617143455,
+      "latest_derived": {},
+      "metric": "raw_over_rr_max_cols_m4",
+      "points": [
+        {
+          "commit": "b08e7bf1c1ab",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 18,
+          "record": "20261202T0554Z-pkm-rr-presentation-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.5039937913292832,
+            0.7895259431927295
+          ],
+          "summary": "L1 rr presentation, lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost 3 m = 3 isogeny t = 4 rows to the 60 s row budget). Paired raw/rr max_cols 1.57 [1.44, 1.73] (m = 2), 1.32 (m = 3), 0.64 [0.50, 0.79] (m = 4); no row completed at m >= 5 in either arm; no reach gain. [pcc:unverified]; presentation-stage metric, no speed or rho claim.",
+          "value": 0.6427142617143455
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.2360552544151076,
+      "latest": 1.2360552544151076,
+      "latest_derived": {},
+      "metric": "raw_over_rrsub_max_cols_m2_isogeny_t8_random",
+      "points": [
+        {
+          "commit": "05322c5903ec",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 3,
+          "record": "20261202T1440Z-pkm-rrsub-m2-isogeny-t8-memory-diagnostic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Post-hoc diagnostic, not a gate input: rrsub's 6 m = 2 isogeny t = 8 rows lost in phase 1, rerun with an 11 GiB ceiling. rrsub completes all 3 random rows at raw/rrsub max_cols 1.24 (sym 1.23); its 7.31 GiB peak (raw 2.41) comes from the planted rows, which time out in every arm. Raw replays phase 1 exactly (6 rows). The phase-1 verdict is unchanged. [pcc:unverified]",
+          "value": 1.2360552544151076
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.827367874349855,
+      "latest": 1.827367874349855,
+      "latest_derived": {},
+      "metric": "raw_over_rrsub_max_cols_m2",
+      "points": [
+        {
+          "commit": "0b46ee70bd08",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 131,
+          "record": "20261202T0905Z-pkm-rrsub-presentation-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.7122475863813256,
+            1.9530046381973785
+          ],
+          "summary": "L1 rrsub presentation (amendment A1), lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost m = 2 isogeny t = 8 and m = 3 isogeny t = 4 rows; both cells OOM-killed at the per-job ceiling). Paired raw/rrsub max_cols 1.83 [1.71, 1.95], 2.42, 1.37 at m = 2, 3, 4; within 10% of sym; no row at m >= 5; no reach gain. [pcc:unverified]; no speed or rho claim.",
+          "value": 1.827367874349855
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2.4186913021167222,
+      "latest": 2.4186913021167222,
+      "latest_derived": {},
+      "metric": "raw_over_rrsub_max_cols_m3",
+      "points": [
+        {
+          "commit": "0b46ee70bd08",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 42,
+          "record": "20261202T0905Z-pkm-rrsub-presentation-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            2.190071133274031,
+            2.7029710977952868
+          ],
+          "summary": "L1 rrsub presentation (amendment A1), lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost m = 2 isogeny t = 8 and m = 3 isogeny t = 4 rows; both cells OOM-killed at the per-job ceiling). Paired raw/rrsub max_cols 1.83 [1.71, 1.95], 2.42, 1.37 at m = 2, 3, 4; within 10% of sym; no row at m >= 5; no reach gain. [pcc:unverified]; no speed or rho claim.",
+          "value": 2.4186913021167222
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.3745283274379045,
+      "latest": 1.3745283274379045,
+      "latest_derived": {},
+      "metric": "raw_over_rrsub_max_cols_m4",
+      "points": [
+        {
+          "commit": "0b46ee70bd08",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 18,
+          "record": "20261202T0905Z-pkm-rrsub-presentation-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.2123436455738184,
+            1.5760583287008123
+          ],
+          "summary": "L1 rrsub presentation (amendment A1), lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost m = 2 isogeny t = 8 and m = 3 isogeny t = 4 rows; both cells OOM-killed at the per-job ceiling). Paired raw/rrsub max_cols 1.83 [1.71, 1.95], 2.42, 1.37 at m = 2, 3, 4; within 10% of sym; no row at m >= 5; no reach gain. [pcc:unverified]; no speed or rho claim.",
+          "value": 1.3745283274379045
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.6587545377366477,
+      "latest": 1.6587545377366477,
+      "latest_derived": {},
+      "metric": "raw_over_sym_max_cols_m2",
+      "points": [
+        {
+          "commit": "0323b22c71f5",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 134,
+          "record": "20261202T1241Z-pkm-sym-reference-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.5245780112811804,
+            1.8069810134913404
+          ],
+          "summary": "L1 sym reference (descriptive, not a lead under test), lead-sweep phase 1 (p = 786433, m = 2..4; m_max 4): runner PASS. Paired raw/sym max_cols 1.66 [1.52, 1.81], 2.17 [1.85, 2.54], 1.34 [0.82, 2.13] at m = 2, 3, 4; reach gain at m = 4 (N = 12 vs 8). Raw baseline replays the rr/rrsub runs: 591 rows, 0 mismatches. [pcc:unverified]; no speed or rho claim.",
+          "value": 1.6587545377366477
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2.170478065761078,
+      "latest": 2.170478065761078,
+      "latest_derived": {},
+      "metric": "raw_over_sym_max_cols_m3",
+      "points": [
+        {
+          "commit": "0323b22c71f5",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 45,
+          "record": "20261202T1241Z-pkm-sym-reference-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.8503079703358312,
+            2.5403707411431737
+          ],
+          "summary": "L1 sym reference (descriptive, not a lead under test), lead-sweep phase 1 (p = 786433, m = 2..4; m_max 4): runner PASS. Paired raw/sym max_cols 1.66 [1.52, 1.81], 2.17 [1.85, 2.54], 1.34 [0.82, 2.13] at m = 2, 3, 4; reach gain at m = 4 (N = 12 vs 8). Raw baseline replays the rr/rrsub runs: 591 rows, 0 mismatches. [pcc:unverified]; no speed or rho claim.",
+          "value": 2.170478065761078
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.3357466172728696,
+      "latest": 1.3357466172728696,
+      "latest_derived": {},
+      "metric": "raw_over_sym_max_cols_m4",
+      "points": [
+        {
+          "commit": "0323b22c71f5",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 18,
+          "record": "20261202T1241Z-pkm-sym-reference-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.8167030781108369,
+            2.1340344468910386
+          ],
+          "summary": "L1 sym reference (descriptive, not a lead under test), lead-sweep phase 1 (p = 786433, m = 2..4; m_max 4): runner PASS. Paired raw/sym max_cols 1.66 [1.52, 1.81], 2.17 [1.85, 2.54], 1.34 [0.82, 2.13] at m = 2, 3, 4; reach gain at m = 4 (N = 12 vs 8). Raw baseline replays the rr/rrsub runs: 591 rows, 0 mismatches. [pcc:unverified]; no speed or rho claim.",
+          "value": 1.3357466172728696
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "raw_replay_mismatches_vs_phase1",
+      "points": [
+        {
+          "commit": "05322c5903ec",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": 6,
+          "record": "20261202T1440Z-pkm-rrsub-m2-isogeny-t8-memory-diagnostic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Post-hoc diagnostic, not a gate input: rrsub's 6 m = 2 isogeny t = 8 rows lost in phase 1, rerun with an 11 GiB ceiling. rrsub completes all 3 random rows at raw/rrsub max_cols 1.24 (sym 1.23); its 7.31 GiB peak (raw 2.41) comes from the planted rows, which time out in every arm. Raw replays phase 1 exactly (6 rows). The phase-1 verdict is unchanged. [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "rr_completed_rows_m5_to_m9",
+      "points": [
+        {
+          "commit": "b08e7bf1c1ab",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": null,
+          "record": "20261202T0554Z-pkm-rr-presentation-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L1 rr presentation, lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost 3 m = 3 isogeny t = 4 rows to the 60 s row budget). Paired raw/rr max_cols 1.57 [1.44, 1.73] (m = 2), 1.32 (m = 3), 0.64 [0.50, 0.79] (m = 4); no row completed at m >= 5 in either arm; no reach gain. [pcc:unverified]; presentation-stage metric, no speed or rho claim.",
+          "value": 0.0
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "rrsub_completed_rows_m5_to_m9",
+      "points": [
+        {
+          "commit": "0b46ee70bd08",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": null,
+          "record": "20261202T0905Z-pkm-rrsub-presentation-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L1 rrsub presentation (amendment A1), lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost m = 2 isogeny t = 8 and m = 3 isogeny t = 4 rows; both cells OOM-killed at the per-job ceiling). Paired raw/rrsub max_cols 1.83 [1.71, 1.95], 2.42, 1.37 at m = 2, 3, 4; within 10% of sym; no row at m >= 5; no reach gain. [pcc:unverified]; no speed or rho claim.",
+          "value": 0.0
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 7844328269.0,
+      "latest": 7844328269.0,
+      "latest_derived": {},
+      "metric": "rrsub_peak_rss_bytes",
+      "points": [
+        {
+          "commit": "05322c5903ec",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": null,
+          "record": "20261202T1440Z-pkm-rrsub-m2-isogeny-t8-memory-diagnostic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Post-hoc diagnostic, not a gate input: rrsub's 6 m = 2 isogeny t = 8 rows lost in phase 1, rerun with an 11 GiB ceiling. rrsub completes all 3 random rows at raw/rrsub max_cols 1.24 (sym 1.23); its 7.31 GiB peak (raw 2.41) comes from the planted rows, which time out in every arm. Raw replays phase 1 exactly (6 rows). The phase-1 verdict is unchanged. [pcc:unverified]",
+          "value": 7844328269.0
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "bytes"
+    },
+    {
+      "better": "higher",
+      "first": 12.0,
+      "latest": 12.0,
+      "latest_derived": {},
+      "metric": "sym_max_n_completed_m4",
+      "points": [
+        {
+          "commit": "0323b22c71f5",
+          "date": "2026-12-02",
+          "derived": {},
+          "n": null,
+          "record": "20261202T1241Z-pkm-sym-reference-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L1 sym reference (descriptive, not a lead under test), lead-sweep phase 1 (p = 786433, m = 2..4; m_max 4): runner PASS. Paired raw/sym max_cols 1.66 [1.52, 1.81], 2.17 [1.85, 2.54], 1.34 [0.82, 2.13] at m = 2, 3, 4; reach gain at m = 4 (N = 12 vs 8). Raw baseline replays the rr/rrsub runs: 591 rows, 0 mismatches. [pcc:unverified]; no speed or rho claim.",
+          "value": 12.0
+        }
+      ],
+      "problem": "pkm-tower-presentation-max-cols",
+      "unit": "count"
     },
     {
       "better": "neutral",

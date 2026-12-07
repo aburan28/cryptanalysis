@@ -574,3 +574,73 @@ fn aes_four_round_pattern_split_report() {
         o.best.as_ref().map(|b| b.1) == Some(o.lower_bound_scaled)
     );
 }
+
+/// Cheap witness for the AES-128 4-round differential optimum of weight 150
+/// (the ignored `aes_four_round_pattern_split_report` derives the optimality
+/// by full enumeration). Builds the concrete trail of pattern `4,1,4,16` with
+/// the module's own single-pattern query, re-checks it with the independent
+/// FIPS 197 evaluator, and asserts the wide-trail bound `25 * 6 == 150`
+/// (at least 25 active S-boxes in four rounds, Daemen-Rijmen; the AES S-box
+/// has maximal differential probability 2^-6). No staircase and no other
+/// pattern class is queried.
+#[test]
+fn aes_four_round_weight_150_trail_witness() {
+    let m = aes_model(4);
+    let (pats, min_active) = enumerate_patterns(&m, 25, 10_000_000).unwrap();
+    assert_eq!(min_active, 25);
+    let wanted = [4u32, 1, 4, 16];
+    let cands: Vec<&Pattern> = pats
+        .iter()
+        .filter(|p| p.iter().map(|x| x.count_ones()).collect::<Vec<_>>() == wanted)
+        .collect();
+    // 16 patterns of this shape, one orbit under the 16 grid symmetries.
+    assert_eq!(cands.len(), 16);
+    let p = cands[0];
+    assert_eq!(pattern_active(p), 25);
+    let sboxes = stage_sboxes(&m, None).unwrap();
+    let inst = build_inst(&m, &sboxes, p, XorMode::Split);
+    let mut effort = Effort {
+        calls: 0,
+        conflicts: 0,
+        deadline: None,
+    };
+    let Answer::Sat(trail, scaled) = solve_inst(&m, &sboxes, &inst, 150, 2_000_000, &mut effort)
+    else {
+        panic!("pattern 4,1,4,16 has no trail of scaled weight 150");
+    };
+    assert_eq!(effort.calls, 1);
+    assert_eq!(scaled, 150);
+    assert_eq!(trail.inputs.len(), 4);
+    // Independent evaluator: valid 4-round trail (linear layers link the
+    // rounds, every active transition has a non-zero DDT entry).
+    let (w, per_round) = evaluate_aes_trail(&trail.inputs, &trail.outputs);
+    assert_eq!(w, 150);
+    assert_eq!(trail.weight, 150.0);
+    assert_eq!(
+        per_round.iter().map(Vec::len).collect::<Vec<_>>(),
+        vec![4, 1, 4, 16]
+    );
+    // Each active S-box transition has DDT entry 4, i.e. probability 2^-6.
+    let ddt = spec_ddt(&spec_sbox());
+    let mut active = 0u32;
+    for (r, ws) in per_round.iter().enumerate() {
+        let (x, y) = (bytes(trail.inputs[r]), bytes(trail.outputs[r]));
+        for &(i, wt) in ws {
+            assert_eq!(wt, 6, "round {r} byte {i}");
+            assert_eq!(ddt[x[i] as usize][y[i] as usize], 4);
+            active += 1;
+        }
+    }
+    assert_eq!(active, 25);
+    // Wide-trail lower bound: 25 active S-boxes of weight at least 6.
+    let max_dp_weight = 8 - spec_ddt(&spec_sbox())
+        .iter()
+        .skip(1)
+        .flat_map(|row| row.iter().copied())
+        .max()
+        .unwrap()
+        .trailing_zeros();
+    assert_eq!(max_dp_weight, 6);
+    assert_eq!(25 * 6, 150);
+    assert_eq!(min_active * max_dp_weight, w);
+}

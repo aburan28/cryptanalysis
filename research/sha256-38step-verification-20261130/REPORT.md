@@ -80,3 +80,30 @@ milliseconds (`F38(IV,M0)` chain, then `F38(H,M1)=F38(H,M1')`).
 # or, against an existing checkout:
 python3 -I verify_indep.py /path/to/sha256-step-reduced-collisions-v1.2
 ```
+
+## Checking the 2913 blocks when they arrive (`check_coll.py`, added 2026-12-03)
+
+```sh
+python3 -I check_coll.py --selftest
+python3 -I check_coll.py 38 "<M0 hex>" "<M1 hex>" "<M1' hex>"   # 128 hex chars per block; spaces ignored
+```
+
+`check_coll.py` uses `sha256_reduced.py`, the FIPS 180-4 code of `verify_indep.py` moved into its own
+module unchanged. It prints:
+- `H1 = F(IV, M0)`;
+- the message words and the number of bytes that differ, with their XOR;
+- whether the two-block chaining values are equal;
+- whether the padded r-step digests are equal;
+- both full 64-step SHA-256 hashes;
+- a verdict.
+
+The exit status is 0 for a collision, 1 for no collision, and 2 for bad input.
+
+`--selftest` runs three checks:
+- the SHA-256 test vectors;
+- **positive control:** 36-step record 1 gives `COLLISION`, with the padded digest `c0f6f72d…`;
+- **negative control:** the same pair at 38 steps, and with one flipped bit, gives `NOT A COLLISION`.
+
+The run also checks two secondary claims about the 2913 pair.
+- 808bits.com says the messages differ in words 7, 8, 10 and 15, nine bytes in total. That doesn't match the six-word Δ38 (words 7–11 and 15) of the September package's 38-step pairs above.
+- 808bits.com gives the full 64-step hashes as starting `4c42ae94…` and `879f2967…`.

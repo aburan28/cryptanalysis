@@ -10,25 +10,40 @@
 mod circuit;
 mod field;
 mod graph;
+mod half_sum_index;
 mod kernel;
+mod orbit_index;
 mod pair_index;
+mod partial_pairs;
 mod phases;
 mod solve;
+mod split_cubic;
+mod torus_ratio;
 
 pub use circuit::{
     AuxiliaryMap, Backend, CandidateWorkspace, FactorBase, FactorBaseEncoding, MultiSignedRelation,
     RandomBaseStats, SignedRelation, SignedTerm,
 };
 pub use field::{BatchScratch, Curve, Point};
+pub use half_sum_index::ToyHalfSumIndex;
+pub use orbit_index::{CubicAction, OrbitPairIndex};
 pub use pair_index::{
     FixedPrefix, PairIndex, PairIndexStats, PairWorkspace, PrefixBatchStats, PrefixSplitStats,
+    ThreeResiduals,
 };
+pub use partial_pairs::PartialCollisionStats;
 pub use phases::SearchPhases;
 pub use solve::{
-    solve, solve_multi, verify_certificate, verify_multi_certificate, Certificate, Config,
+    solve, solve_multi, verify_certificate, verify_multi_certificate, verify_orbit_certificate,
+    verify_partial_collision_certificate, verify_ratio_certificate, Certificate, Config,
     MultiCertificate, MultiRelation, MultiSolveOutcome, PreparedSolver, Relation, SearchStats,
     SolveOutcome, StopReason,
 };
+
+pub use split_cubic::CubicTorusBase;
+pub use torus_ratio::TorusRatioOracle;
+
+const MAX_SUMMANDS: usize = 9;
 
 /// Invalid parameters, unsupported execution, or a rejected certificate.
 #[derive(Clone, Debug, PartialEq, Eq)]

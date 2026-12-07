@@ -36,24 +36,41 @@
 //! no speed-up. Everything here is `[pcc:unverified]` until a claim record
 //! says otherwise.
 
+pub mod binfast;
+pub mod c34;
 pub mod cantor;
+pub mod cm_jacobi;
 pub mod ext;
+pub mod fastwalk;
+pub mod fold;
 pub mod fp;
+pub mod fpext;
+#[cfg(test)]
+mod fq_tests;
 pub mod ic;
 pub mod instances;
 pub mod jacobi;
 pub mod kummer;
+pub mod lines;
+pub mod order_bsgs;
+pub mod pipeline;
 pub mod plane_trigonal;
 pub mod poly;
+pub mod quartic;
+pub mod relfile;
 pub mod rho;
+pub mod sparse;
+pub mod supersingular;
+pub mod zeta;
 
 use std::fmt;
 
 /// Errors shared by the higher-genus engines.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum HgError {
-    /// The modulus is not a prime below `2^32` (or is `2` where an odd prime is required).
-    BadPrime(u64),
+    /// The modulus is not a usable prime below `2^256` (or is `2` where an
+    /// odd prime is required).
+    BadPrime(String),
     /// A curve-definition check failed; the string names the check.
     BadCurve(&'static str),
     /// A divisor / ideal is not a valid reduced element of the given curve.
@@ -67,7 +84,7 @@ pub enum HgError {
 impl fmt::Display for HgError {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::BadPrime(p) => write!(out, "{p} is not a prime below 2^32 usable here"),
+            Self::BadPrime(p) => write!(out, "{p} is not a prime below 2^256 usable here"),
             Self::BadCurve(what) => write!(out, "invalid curve: {what}"),
             Self::BadDivisor(what) => write!(out, "invalid divisor: {what}"),
             Self::Unsupported(what) => write!(out, "unsupported: {what}"),
@@ -109,6 +126,9 @@ pub trait JacobianGroup {
     fn is_negation_representative(&self, a: &Self::Elem) -> bool;
     /// Number of group operations (adds + doubles) performed so far.
     fn group_ops(&self) -> u64;
+    /// Reset the counter to `n`, to leave out work that is not the
+    /// method's (the `c_J` calibration).
+    fn set_group_ops(&self, n: u64);
 
     /// Left-to-right double-and-add; counts as `bits + weight` group ops.
     fn scalar_mul(&self, k: &num_bigint::BigUint, a: &Self::Elem) -> Self::Elem {

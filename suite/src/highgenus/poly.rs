@@ -11,11 +11,11 @@
 //! distinct-degree factorization and Cantor-Zassenhaus equal-degree
 //! splitting (the trace map for `p = 2`).
 
-use super::fp::Fp;
+use super::fp::{Fe, Fp};
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
 use rand::rngs::StdRng;
-use rand::{Rng, RngCore, SeedableRng};
+use rand::{RngCore, SeedableRng};
 use std::fmt;
 
 /// Operand length at or below which multiplication is schoolbook.
@@ -25,46 +25,69 @@ pub const KARATSUBA_THRESHOLD: usize = 32;
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Default)]
 pub struct Poly {
     /// Ascending canonical coefficients, no trailing zero.
-    pub c: Vec<u64>,
+    pub c: Vec<Fe>,
 }
 
-fn trim(v: &mut Vec<u64>) {
-    while v.last() == Some(&0) {
+fn trim(v: &mut Vec<Fe>) {
+    while v.last().is_some_and(|x| x.is_zero()) {
         v.pop();
     }
 }
 
-fn school(a: &[u64], b: &[u64], f: &Fp) -> Vec<u64> {
+fn school(a: &[Fe], b: &[Fe], f: &Fp) -> Vec<Fe> {
     if a.is_empty() || b.is_empty() {
         return Vec::new();
     }
     let (na, nb) = (a.len(), b.len());
     let mut out = Vec::with_capacity(na + nb - 1);
+    let small = f.is_small();
     for k in 0..na + nb - 1 {
         let lo = k.saturating_sub(nb - 1);
         let hi = k.min(na - 1);
-        let mut acc: u128 = 0;
-        for (x, y) in a[lo..=hi].iter().zip(b[k - hi..=k - lo].iter().rev()) {
-            acc += (x * y) as u128;
+        if small {
+            // p < 2^32: products fit in a u64; one reduction per output.
+            let mut acc: u128 = 0;
+            for (x, y) in a[lo..=hi].iter().zip(b[k - hi..=k - lo].iter().rev()) {
+                acc += (x.lo() * y.lo()) as u128;
+            }
+            super::fp::count_muls((hi - lo + 1) as u64);
+            out.push(f.reduce_u128(acc));
+        } else {
+            let mut acc = Fe::ZERO;
+            for (x, y) in a[lo..=hi].iter().zip(b[k - hi..=k - lo].iter().rev()) {
+                acc = f.mul_add(*x, *y, acc);
+            }
+            out.push(acc);
         }
-        out.push(f.reduce_u128(acc));
     }
     out
 }
 
-fn add_into(res: &mut [u64], off: usize, v: &[u64], f: &Fp) {
+fn add_into(res: &mut [Fe], off: usize, v: &[Fe], f: &Fp) {
+    if f.is_single_limb() {
+        for (r, &x) in res[off..off + v.len()].iter_mut().zip(v) {
+            r.0[0] = f.add_small(r.0[0], x.0[0]);
+        }
+        return;
+    }
     for (r, &x) in res[off..off + v.len()].iter_mut().zip(v) {
         *r = f.add(*r, x);
     }
 }
 
-fn sub_into(res: &mut [u64], off: usize, v: &[u64], f: &Fp) {
+fn sub_into(res: &mut [Fe], off: usize, v: &[Fe], f: &Fp) {
+    if f.is_single_limb() {
+        for (r, &x) in res[off..off + v.len()].iter_mut().zip(v) {
+            r.0[0] = f.sub_small(r.0[0], x.0[0]);
+        }
+        return;
+    }
     for (r, &x) in res[off..off + v.len()].iter_mut().zip(v) {
         *r = f.sub(*r, x);
     }
 }
 
-fn sum_slices(a: &[u64], b: &[u64], f: &Fp) -> Vec<u64> {
+fn sum_slices(a: &[Fe], b: &[Fe], f: &Fp) -> Vec<Fe> {
     let (long, short) = if a.len() >= b.len() { (a, b) } else { (b, a) };
     let mut r = long.to_vec();
     add_into(&mut r, 0, short, f);
@@ -73,7 +96,7 @@ fn sum_slices(a: &[u64], b: &[u64], f: &Fp) -> Vec<u64> {
 
 /// Product of raw coefficient slices, exact length `a.len()+b.len()-1`
 /// (not normalized).
-fn kara(a: &[u64], b: &[u64], f: &Fp) -> Vec<u64> {
+fn kara(a: &[Fe], b: &[Fe], f: &Fp) -> Vec<Fe> {
     if a.is_empty() || b.is_empty() {
         return Vec::new();
     }
@@ -83,7 +106,7 @@ fn kara(a: &[u64], b: &[u64], f: &Fp) -> Vec<u64> {
         return school(a, b, f);
     }
     if la >= 2 * lb {
-        let mut res = vec![0u64; la + lb - 1];
+        let mut res = vec![Fe::ZERO; la + lb - 1];
         for (i, chunk) in a.chunks(lb).enumerate() {
             let prod = kara(chunk, b, f);
             add_into(&mut res, i * lb, &prod, f);
@@ -98,7 +121,7 @@ fn kara(a: &[u64], b: &[u64], f: &Fp) -> Vec<u64> {
     let mut z1 = kara(&sum_slices(a0, a1, f), &sum_slices(b0, b1, f), f);
     sub_into(&mut z1, 0, &z0, f);
     sub_into(&mut z1, 0, &z2, f);
-    let mut res = vec![0u64; la + lb - 1];
+    let mut res = vec![Fe::ZERO; la + lb - 1];
     add_into(&mut res, 0, &z0, f);
     add_into(&mut res, h, &z1, f);
     add_into(&mut res, 2 * h, &z2, f);
@@ -108,13 +131,13 @@ fn kara(a: &[u64], b: &[u64], f: &Fp) -> Vec<u64> {
 /// Reduces `r` modulo `d` (nonempty, normalized, with `inv` the inverse of
 /// its leading coefficient) in place; fills `q` (length
 /// `r.len() - d.len() + 1` beforehand) when given. `r` is normalized after.
-fn divrem_raw(r: &mut Vec<u64>, d: &[u64], inv: u64, f: &Fp, mut q: Option<&mut [u64]>) {
+fn divrem_raw(r: &mut Vec<Fe>, d: &[Fe], inv: Fe, f: &Fp, mut q: Option<&mut [Fe]>) {
     let dn = d.len() - 1;
     if r.len() > dn {
         let qn = r.len() - dn;
         for i in (0..qn).rev() {
             let top = r[i + dn];
-            if top == 0 {
+            if top.is_zero() {
                 continue;
             }
             let qc = f.mul(top, inv);
@@ -122,10 +145,17 @@ fn divrem_raw(r: &mut Vec<u64>, d: &[u64], inv: u64, f: &Fp, mut q: Option<&mut 
                 q[i] = qc;
             }
             let nq = f.neg(qc);
-            for (rj, &dj) in r[i..i + dn].iter_mut().zip(&d[..dn]) {
-                *rj = f.mul_add(nq, dj, *rj);
+            if f.is_small() {
+                let nq = nq.0[0];
+                for (rj, &dj) in r[i..i + dn].iter_mut().zip(&d[..dn]) {
+                    rj.0[0] = f.mul_add_small(nq, dj.0[0], rj.0[0]);
+                }
+            } else {
+                for (rj, &dj) in r[i..i + dn].iter_mut().zip(&d[..dn]) {
+                    *rj = f.mul_add(nq, dj, *rj);
+                }
             }
-            r[i + dn] = 0;
+            r[i + dn] = Fe::ZERO;
         }
         r.truncate(dn);
     }
@@ -133,7 +163,7 @@ fn divrem_raw(r: &mut Vec<u64>, d: &[u64], inv: u64, f: &Fp, mut q: Option<&mut 
 }
 
 /// `a*b mod m` with `inv` the inverse of `m`'s leading coefficient.
-fn mm(a: &Poly, b: &Poly, m: &Poly, inv: u64, f: &Fp) -> Poly {
+fn mm(a: &Poly, b: &Poly, m: &Poly, inv: Fe, f: &Fp) -> Poly {
     let mut r = kara(&a.c, &b.c, f);
     trim(&mut r);
     divrem_raw(&mut r, &m.c, inv, f, None);
@@ -165,38 +195,61 @@ impl Poly {
     }
     /// The constant polynomial `1`.
     pub fn one() -> Poly {
-        Poly { c: vec![1] }
+        Poly { c: vec![Fe::ONE] }
     }
     /// The polynomial `x`.
     pub fn x() -> Poly {
-        Poly { c: vec![0, 1] }
+        Poly {
+            c: vec![Fe::ZERO, Fe::ONE],
+        }
     }
     /// The constant `a` (canonical); `constant(0)` is zero.
-    pub fn constant(a: u64) -> Poly {
-        if a == 0 {
+    pub fn constant(a: impl Into<Fe>) -> Poly {
+        let a = a.into();
+        if a.is_zero() {
             Poly::zero()
         } else {
             Poly { c: vec![a] }
         }
     }
     /// `coeff * x^deg` (coefficient canonical).
-    pub fn monomial(deg: usize, coeff: u64) -> Poly {
-        if coeff == 0 {
+    pub fn monomial(deg: usize, coeff: impl Into<Fe>) -> Poly {
+        let coeff = coeff.into();
+        if coeff.is_zero() {
             return Poly::zero();
         }
-        let mut c = vec![0; deg + 1];
+        let mut c = vec![Fe::ZERO; deg + 1];
         c[deg] = coeff;
         Poly { c }
     }
     /// Builds from ascending coefficients, reducing each mod `p`.
+    /// Builds from ascending integers, each read as an element as in
+    /// [`Fp::canon`] (residues mod `p` in a prime field).
     pub fn from_coeffs(v: Vec<u64>, f: &Fp) -> Poly {
-        let mut c: Vec<u64> = v.into_iter().map(|a| f.reduce_u128(a as u128)).collect();
+        let mut c: Vec<Fe> = v
+            .into_iter()
+            .map(|a| {
+                if f.is_prime_field() {
+                    f.reduce_u64(a)
+                } else {
+                    f.canon(Fe::from_u64(a))
+                }
+            })
+            .collect();
+        trim(&mut c);
+        Poly { c }
+    }
+    /// Builds from ascending field elements (any `Fe`, made canonical with
+    /// [`Fp::canon`]: reduced mod `p` in a prime field, slot by slot in an
+    /// extension field).
+    pub fn from_fe(v: Vec<Fe>, f: &Fp) -> Poly {
+        let mut c: Vec<Fe> = v.into_iter().map(|a| f.canon(a)).collect();
         trim(&mut c);
         Poly { c }
     }
     /// Builds from signed ascending coefficients.
     pub fn from_i64(v: &[i64], f: &Fp) -> Poly {
-        let mut c: Vec<u64> = v.iter().map(|&a| f.reduce_i64(a)).collect();
+        let mut c: Vec<Fe> = v.iter().map(|&a| f.reduce_i64(a)).collect();
         trim(&mut c);
         Poly { c }
     }
@@ -222,23 +275,23 @@ impl Poly {
     }
     /// Whether this is the constant `1`.
     pub fn is_one(&self) -> bool {
-        self.c.len() == 1 && self.c[0] == 1
+        self.c.len() == 1 && self.c[0].is_one()
     }
     /// Whether the degree is `<= 0` (zero counts as constant).
     pub fn is_constant(&self) -> bool {
         self.c.len() <= 1
     }
     /// Leading coefficient (`0` for zero).
-    pub fn leading(&self) -> u64 {
-        self.c.last().copied().unwrap_or(0)
+    pub fn leading(&self) -> Fe {
+        self.c.last().copied().unwrap_or(Fe::ZERO)
     }
     /// Whether the leading coefficient is `1`.
     pub fn is_monic(&self) -> bool {
-        self.leading() == 1
+        self.leading().is_one()
     }
     /// Coefficient of `x^i` (`0` beyond the length).
-    pub fn coeff(&self, i: usize) -> u64 {
-        self.c.get(i).copied().unwrap_or(0)
+    pub fn coeff(&self, i: usize) -> Fe {
+        self.c.get(i).copied().unwrap_or(Fe::ZERO)
     }
 
     /// `self + o`.
@@ -262,7 +315,7 @@ impl Poly {
     /// `self += o`.
     pub fn add_assign(&mut self, o: &Poly, f: &Fp) {
         if self.c.len() < o.c.len() {
-            self.c.resize(o.c.len(), 0);
+            self.c.resize(o.c.len(), Fe::ZERO);
         }
         add_into(&mut self.c, 0, &o.c, f);
         trim(&mut self.c);
@@ -270,7 +323,7 @@ impl Poly {
     /// `self -= o`.
     pub fn sub_assign(&mut self, o: &Poly, f: &Fp) {
         if self.c.len() < o.c.len() {
-            self.c.resize(o.c.len(), 0);
+            self.c.resize(o.c.len(), Fe::ZERO);
         }
         sub_into(&mut self.c, 0, &o.c, f);
         trim(&mut self.c);
@@ -289,8 +342,9 @@ impl Poly {
         Poly { c }
     }
     /// `s * self`.
-    pub fn mul_scalar(&self, s: u64, f: &Fp) -> Poly {
-        if s == 0 {
+    pub fn mul_scalar(&self, s: impl Into<Fe>, f: &Fp) -> Poly {
+        let s = s.into();
+        if s.is_zero() {
             return Poly::zero();
         }
         Poly {
@@ -302,7 +356,7 @@ impl Poly {
         if self.is_zero() {
             return Poly::zero();
         }
-        let mut c = vec![0; k];
+        let mut c = vec![Fe::ZERO; k];
         c.extend_from_slice(&self.c);
         Poly { c }
     }
@@ -322,7 +376,7 @@ impl Poly {
         }
         let inv = f.inv(d.leading()).expect("leading coefficient is nonzero");
         let mut r = self.c.clone();
-        let mut q = vec![0u64; self.c.len() - d.c.len() + 1];
+        let mut q = vec![Fe::ZERO; self.c.len() - d.c.len() + 1];
         divrem_raw(&mut r, &d.c, inv, f, Some(&mut q));
         trim(&mut q);
         (Poly { c: q }, Poly { c: r })
@@ -403,24 +457,25 @@ impl Poly {
     }
     /// Formal derivative.
     pub fn derivative(&self, f: &Fp) -> Poly {
-        let p = f.p();
-        let mut c: Vec<u64> = (1..self.c.len())
-            .map(|i| f.mul(self.c[i], (i as u64) % p))
+        let mut c: Vec<Fe> = (1..self.c.len())
+            .map(|i| f.mul(self.c[i], f.reduce_u64(i as u64)))
             .collect();
         trim(&mut c);
         Poly { c }
     }
     /// Horner evaluation at `x`.
-    pub fn eval(&self, x: u64, f: &Fp) -> u64 {
-        let mut acc = 0;
+    pub fn eval(&self, x: impl Into<Fe>, f: &Fp) -> Fe {
+        let x = x.into();
+        let mut acc = Fe::ZERO;
         for &a in self.c.iter().rev() {
             acc = f.mul_add(acc, x, a);
         }
         acc
     }
     /// `p(x + a)` (Taylor shift, quadratic time).
-    pub fn shift(&self, a: u64, f: &Fp) -> Poly {
-        if self.c.len() <= 1 || a == 0 {
+    pub fn shift(&self, a: impl Into<Fe>, f: &Fp) -> Poly {
+        let a = a.into();
+        if self.c.len() <= 1 || a.is_zero() {
             return self.clone();
         }
         let mut c = self.c.clone();
@@ -468,9 +523,18 @@ impl Poly {
         let n = 64 - e.leading_zeros() as u64;
         self.powmod_bits((0..n).rev().map(|i| (e >> i) & 1 == 1), m, f)
     }
-    /// `self^p mod m`.
+    /// `self^e mod m`, 256-bit exponent.
+    pub fn powmod_fe(&self, e: Fe, m: &Poly, f: &Fp) -> Poly {
+        let n = e.bits();
+        self.powmod_bits((0..n).rev().map(|i| e.bit(i)), m, f)
+    }
+    /// `self^q mod m` (`q` the field size).
     pub fn frobenius_mod(&self, m: &Poly, f: &Fp) -> Poly {
-        self.powmod_u64(f.p(), m, f)
+        if f.is_prime_field() {
+            self.powmod_fe(f.p(), m, f)
+        } else {
+            self.powmod(&f.q_big(), m, f)
+        }
     }
     /// Inverse of `self` modulo `m` when `gcd = 1`, reduced mod `m`.
     pub fn inv_mod(&self, m: &Poly, f: &Fp) -> Option<Poly> {
@@ -525,21 +589,26 @@ impl Poly {
         unreachable!()
     }
 
-    /// Distinct roots in `F_p`, ascending (empty for the zero polynomial).
-    /// Brute force for `p <= 64`; otherwise `gcd(x^p - x, self)` then
-    /// Cantor-Zassenhaus splitting with a fixed internal seed.
-    pub fn roots(&self, f: &Fp) -> Vec<u64> {
-        let p = f.p();
+    /// Distinct roots in `F_q`, ascending (empty for the zero polynomial).
+    /// Brute force for `q <= 64`; otherwise `gcd(x^q - x, self)` then
+    /// Cantor-Zassenhaus splitting (a trace split in characteristic 2) with
+    /// a fixed internal seed.
+    pub fn roots(&self, f: &Fp) -> Vec<Fe> {
         if self.is_constant() {
             return Vec::new();
         }
-        if p <= 64 {
-            return (0..p).filter(|&x| self.eval(x, f) == 0).collect();
+        if let Some(q) = f.q_u64().filter(|&q| q <= 64) {
+            let mut out: Vec<Fe> = (0..q)
+                .map(|i| f.element(i))
+                .filter(|&x| self.eval(x, f).is_zero())
+                .collect();
+            out.sort_unstable();
+            return out;
         }
         let xp = Poly::x().frobenius_mod(self, f);
         let g = xp.sub(&Poly::x(), f).gcd(self, f);
         let mut out = Vec::new();
-        let mut rng = StdRng::seed_from_u64(0x5eed_0000 ^ p);
+        let mut rng = StdRng::seed_from_u64(0x5eed_0000 ^ f.p().lo());
         split_roots(&g, f, &mut rng, &mut out);
         out.sort_unstable();
         out
@@ -661,14 +730,14 @@ impl Poly {
 
     /// Uniformly random polynomial of degree `<= deg`.
     pub fn random(deg: usize, f: &Fp, rng: &mut impl RngCore) -> Poly {
-        let mut c: Vec<u64> = (0..=deg).map(|_| f.random(rng)).collect();
+        let mut c: Vec<Fe> = (0..=deg).map(|_| f.random(rng)).collect();
         trim(&mut c);
         Poly { c }
     }
     /// Random monic polynomial of exact degree `deg`.
     pub fn random_monic(deg: usize, f: &Fp, rng: &mut impl RngCore) -> Poly {
-        let mut c: Vec<u64> = (0..deg).map(|_| f.random(rng)).collect();
-        c.push(1);
+        let mut c: Vec<Fe> = (0..deg).map(|_| f.random(rng)).collect();
+        c.push(Fe::ONE);
         Poly { c }
     }
     /// Random monic irreducible polynomial of degree `deg >= 1`
@@ -692,10 +761,13 @@ impl Poly {
         }
     }
     /// All monic irreducibles of degree `deg`, sorted (high coefficient
-    /// first). Cost: enumerates all `p^deg` monic polynomials and runs
-    /// Rabin's test on each; intended for `p^deg <= 2^26`.
+    /// first, by element index). Cost: enumerates all `q^deg` monic
+    /// polynomials and runs Rabin's test on each; intended for
+    /// `q^deg <= 2^26`.
     pub fn all_monic_irreducibles(deg: usize, f: &Fp) -> Vec<Poly> {
-        let p = f.p();
+        let p = f
+            .q_u64()
+            .expect("enumerating polynomials needs a small field");
         let mut out = Vec::new();
         if deg == 0 {
             return out;
@@ -704,7 +776,9 @@ impl Poly {
         c[deg] = 1;
         'outer: loop {
             if deg == 1 || c[0] != 0 {
-                let g = Poly { c: c.clone() };
+                let g = Poly {
+                    c: c.iter().map(|&v| f.element(v)).collect(),
+                };
                 if g.is_irreducible(f) {
                     out.push(g);
                 }
@@ -719,10 +793,15 @@ impl Poly {
             }
             break;
         }
-        out.sort_by(|a, b| a.c.iter().rev().cmp(b.c.iter().rev()));
+        out.sort_by(|a, b| {
+            a.c.iter()
+                .rev()
+                .map(|&x| f.index(x))
+                .cmp(b.c.iter().rev().map(|&x| f.index(x)))
+        });
         out
     }
-    /// Number of monic irreducibles of degree `deg` over `F_p`:
+    /// Number of monic irreducibles of degree `deg` over `F_q` (pass `q`):
     /// `(1/d) Σ_{e|d} μ(e) p^{d/e}`. Saturates at `u128::MAX` on overflow.
     pub fn count_monic_irreducibles(deg: usize, p: u64) -> u128 {
         if deg == 0 {
@@ -756,14 +835,14 @@ impl Poly {
         }
         let mut parts = Vec::new();
         for (i, &a) in self.c.iter().enumerate().rev() {
-            if a == 0 {
+            if a.is_zero() {
                 continue;
             }
-            let s = match (i, a) {
+            let s = match (i, a.is_one()) {
                 (0, _) => a.to_string(),
-                (1, 1) => var.to_string(),
-                (1, _) => format!("{a}*{var}"),
-                (_, 1) => format!("{var}^{i}"),
+                (1, true) => var.to_string(),
+                (1, false) => format!("{a}*{var}"),
+                (_, true) => format!("{var}^{i}"),
                 _ => format!("{a}*{var}^{i}"),
             };
             parts.push(s);
@@ -778,7 +857,8 @@ impl fmt::Display for Poly {
     }
 }
 
-fn mobius(n: usize) -> i32 {
+/// The Möbius function.
+pub fn mobius(n: usize) -> i32 {
     let ps = small_factor_primes(n);
     let prod: usize = ps.iter().product();
     if prod != n {
@@ -790,16 +870,32 @@ fn mobius(n: usize) -> i32 {
     }
 }
 
-fn split_roots(g: &Poly, f: &Fp, rng: &mut StdRng, out: &mut Vec<u64>) {
+fn split_roots(g: &Poly, f: &Fp, rng: &mut StdRng, out: &mut Vec<Fe>) {
     match g.degree() {
         None | Some(0) => {}
         Some(1) => out.push(f.neg(g.c[0])),
         Some(n) => {
-            let p = f.p();
+            let half = (f.q_big() - 1u32) >> 1usize;
             loop {
-                let a = rng.gen_range(0..p);
-                let base = Poly { c: vec![a, 1] };
-                let h = base.powmod_u64((p - 1) / 2, g, f).sub(&Poly::one(), f);
+                let a = f.random(rng);
+                let h = if f.char_two() {
+                    // Tr(a·x) = Σ_{i<k} (a x)^{2^i} mod g, k = log₂ q.
+                    let mut t = Poly {
+                        c: vec![Fe::ZERO, if a.is_zero() { Fe::ONE } else { a }],
+                    }
+                    .rem(g, f);
+                    let mut acc = t.clone();
+                    for _ in 1..f.degree() {
+                        t = t.mul(&t, f).rem(g, f);
+                        acc = acc.add(&t, f);
+                    }
+                    acc
+                } else {
+                    let base = Poly {
+                        c: vec![a, Fe::ONE],
+                    };
+                    base.powmod(&half, g, f).sub(&Poly::one(), f)
+                };
                 let d = h.gcd(g, f);
                 if let Some(k) = d.degree() {
                     if k > 0 && k < n {
@@ -819,10 +915,12 @@ fn sfd_rec(w: &Poly, mult: usize, f: &Fp, out: &mut Vec<(Poly, usize)>) {
     if w.is_constant() {
         return;
     }
-    let p = f.p() as usize;
+    // A zero derivative (or a p-th power left in c) needs deg ≥ p: small p.
+    let small_p = || f.p_u64().expect("a p-th power needs a small field") as usize;
     let d = w.derivative(f);
     if d.is_zero() {
-        sfd_rec(&p_th_root(w, p), mult * p, f, out);
+        let p = small_p();
+        sfd_rec(&p_th_root(w, p, f), mult * p, f, out);
         return;
     }
     let mut c = w.gcd(&d, f);
@@ -839,14 +937,15 @@ fn sfd_rec(w: &Poly, mult: usize, f: &Fp, out: &mut Vec<(Poly, usize)>) {
         i += 1;
     }
     if !c.is_constant() {
-        sfd_rec(&p_th_root(&c, p), mult * p, f, out);
+        let p = small_p();
+        sfd_rec(&p_th_root(&c, p, f), mult * p, f, out);
     }
 }
 
-/// `p`-th root of a polynomial in `x^p` over `F_p` (coefficients at
-/// multiples of `p`; `a^p = a` on `F_p`).
-fn p_th_root(w: &Poly, p: usize) -> Poly {
-    let mut c: Vec<u64> = w.c.iter().step_by(p).copied().collect();
+/// `p`-th root of a polynomial in `x^p` over `F_q` (coefficients at
+/// multiples of `p`, each replaced by its `p`-th root; `a^p = a` on `F_p`).
+fn p_th_root(w: &Poly, p: usize, f: &Fp) -> Poly {
+    let mut c: Vec<Fe> = w.c.iter().step_by(p).map(|&a| f.pth_root(a)).collect();
     trim(&mut c);
     Poly { c }
 }
@@ -861,13 +960,14 @@ fn edf_rec<R: RngCore>(w: &Poly, d: usize, f: &Fp, rng: &mut R, out: &mut Vec<Po
         return;
     }
     debug_assert!(n % d == 0);
-    let p = f.p();
-    let exp = if p != 2 {
-        let e = (BigUint::from(p).pow(d as u32) - BigUint::one()) >> 1usize;
+    let exp = if !f.char_two() {
+        let e = (f.q_big().pow(d as u32) - BigUint::one()) >> 1usize;
         Some(e)
     } else {
         None
     };
+    // Trace from F_{q^d} to F_2: k·d terms (q = 2^k).
+    let trace_terms = d * f.degree() as usize;
     loop {
         let a = Poly::random(n - 1, f, rng);
         let g = match &exp {
@@ -876,11 +976,11 @@ fn edf_rec<R: RngCore>(w: &Poly, d: usize, f: &Fp, rng: &mut R, out: &mut Vec<Po
                 b.sub(&Poly::one(), f).gcd(w, f)
             }
             None => {
-                // trace map a + a^2 + ... + a^(2^(d-1)) over F_2
+                // trace map a + a^2 + ... + a^(2^(kd-1)) to F_2
                 let mut t = a.rem(w, f);
                 let mut acc = t.clone();
                 let inv = f.inv(w.leading()).expect("nonzero");
-                for _ in 1..d {
+                for _ in 1..trace_terms {
                     t = mm(&t, &t, w, inv, f);
                     acc.add_assign(&t, f);
                 }
@@ -902,6 +1002,7 @@ fn edf_rec<R: RngCore>(w: &Poly, d: usize, f: &Fp, rng: &mut R, out: &mut Vec<Po
 mod tests {
     use super::*;
     use rand::rngs::StdRng;
+    use rand::Rng;
     use rand::SeedableRng;
 
     const TEST_PRIMES: [u64; 7] = [2, 3, 5, 7, 23, 1579, 2147483647];
@@ -931,7 +1032,7 @@ mod tests {
         assert_eq!(a.deg(), 3);
         assert_eq!(Poly::zero().deg(), -1);
         assert_eq!(Poly::monomial(4, 3).to_string_pretty("t"), "3*t^4");
-        assert_eq!(Poly::constant(0), Poly::zero());
+        assert_eq!(Poly::constant(0u64), Poly::zero());
         assert_eq!(a.eval(2, &f), (8 + 4 + 1) % 7);
         assert_eq!(a.derivative(&f).c, vec![2, 0, 3]);
         assert_eq!(a.coeff(10), 0);
@@ -1000,7 +1101,7 @@ mod tests {
             }
             // all-maximal coefficients stress the lazy accumulation
             let m = Poly {
-                c: vec![p - 1; 300],
+                c: vec![Fe::from_u64(p - 1); 300],
             };
             assert_eq!(m.mul(&m, &f), m.mul_schoolbook(&m, &f));
         }
@@ -1044,7 +1145,7 @@ mod tests {
             let f = field(p);
             for _ in 0..10 {
                 let k = rng.gen_range(1..=(p.min(25) as usize));
-                let mut rs: Vec<u64> = Vec::new();
+                let mut rs: Vec<Fe> = Vec::new();
                 while rs.len() < k {
                     let r = f.random(&mut rng);
                     if !rs.contains(&r) {
@@ -1053,13 +1154,13 @@ mod tests {
                 }
                 let mut g = Poly::one();
                 for &r in &rs {
-                    g = g.mul(&Poly::from_coeffs(vec![f.neg(r), 1], &f), &f);
+                    g = g.mul(&Poly::from_fe(vec![f.neg(r), Fe::ONE], &f), &f);
                 }
                 // an extra irreducible quadratic-or-higher factor and a repeated root
                 let extra = Poly::random_irreducible(3, &f, &mut rng);
                 let h = g
                     .mul(&extra, &f)
-                    .mul(&Poly::from_coeffs(vec![f.neg(rs[0]), 1], &f), &f);
+                    .mul(&Poly::from_fe(vec![f.neg(rs[0]), Fe::ONE], &f), &f);
                 rs.sort_unstable();
                 assert_eq!(g.roots(&f), rs, "p={p}");
                 assert_eq!(h.roots(&f), rs, "p={p} with extras");

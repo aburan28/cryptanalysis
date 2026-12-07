@@ -1,0 +1,12 @@
+import json, numpy as np
+d = json.load(open("../impl_m3/g4_data.json"))
+tau = np.array([[complex(s.replace(" ", "").replace("+-", "-")) for s in row] for row in d["omega"]])
+np.set_printoptions(linewidth=200, precision=4, suppress=True)
+print("max |tau - tau^T| =", np.abs(tau - tau.T).max()); print("Im tau symmetric? ", np.abs(tau.imag - tau.imag.T).max(), " Re tau symmetric? ", np.abs(tau.real - tau.real.T).max())
+ImI = np.linalg.inv(tau.imag)
+def E(z, w): return 2.0 * float(np.imag(np.conj(z) @ ImI @ w))
+I4 = np.eye(4)
+G = np.array([[E(tau @ I4[i], tau @ I4[j]) for j in range(4)] for i in range(4)]); print("2E(tau e_i, tau e_j):\n", np.round(G, 4))
+G2 = np.array([[E(I4[i], tau @ I4[j]) for j in range(4)] for i in range(4)]); print("2E(e_i, tau e_j):\n", np.round(G2, 4))
+print("Im tau eigenvalues:", np.sort(np.linalg.eigvalsh(tau.imag)))
+print("PD check: is (tau - conj(tau))/(2i) = Im tau > 0?", np.linalg.eigvalsh((tau - np.conj(tau)) / (2j)))

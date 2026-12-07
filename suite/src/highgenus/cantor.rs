@@ -1,21 +1,26 @@
-//! Genus-generic hyperelliptic Jacobian arithmetic over `F_p` (odd `p`):
-//! Mumford representation and Cantor's algorithm on dense [`Poly`]s.
+//! Genus-generic hyperelliptic Jacobian arithmetic over any finite field
+//! [`Fp`] (prime, binary or odd extension): Mumford representation and
+//! Cantor's algorithm on dense [`Poly`]s.
 //!
-//! Model: `C : y² = f(x)`, `f` monic squarefree of degree `2g + 1`
-//! (imaginary model, one rational point `∞`). A reduced divisor is a pair
-//! `(u, v)` with `u` monic, `deg v < deg u ≤ g`, `u | v² − f`; the identity
-//! is `(1, 0)`, negation is `(u, −v)`. Every class has exactly one reduced
-//! representative, so structural equality is class equality.
+//! Model: `C : y² + h(x) y = f(x)`, `f` monic of degree `2g + 1`,
+//! `deg h ≤ g` (imaginary model, one rational point `∞`); `h = 0` in odd
+//! characteristic as a rule, `h ≠ 0` in characteristic 2. A reduced divisor
+//! is a pair `(u, v)` with `u` monic, `deg v < deg u ≤ g`,
+//! `u | v² + hv − f`; the identity is `(1, 0)`, negation is
+//! `(u, −h − v mod u)`. Every class has exactly one reduced representative,
+//! so structural equality is class equality.
 //!
-//! Composition (Cantor, odd characteristic):
+//! Composition (Cantor, Koblitz's form for any characteristic):
 //! ```text
 //!   d₁ = gcd(u₁, u₂) = e₁u₁ + e₂u₂
-//!   d  = gcd(d₁, v₁ + v₂) = c₁d₁ + c₂(v₁ + v₂)
+//!   d  = gcd(d₁, v₁ + v₂ + h) = c₁d₁ + c₂(v₁ + v₂ + h)
 //!   s₁ = c₁e₁, s₂ = c₁e₂, s₃ = c₂
 //!   u  = u₁u₂ / d²
 //!   v  = (s₁u₁v₂ + s₂u₂v₁ + s₃(v₁v₂ + f)) / d   mod u
 //! ```
-//! Reduction, while `deg u > g`: `u ← monic((f − v²)/u)`, `v ← −v mod u`.
+//! Reduction, while `deg u > g`: `u ← monic((f − hv − v²)/u)`,
+//! `v ← (−h − v) mod u`. Nonsingularity: `4f + h²` squarefree in odd
+//! characteristic; `gcd(h, f'² + h'² f) = 1` in characteristic 2.
 //!
 //! Costs grow like `O(g²)` field multiplications per polynomial operation
 //! and `O(g)` reduction steps, i.e. `O(g³)` per group operation at genus
@@ -33,15 +38,17 @@ use std::cell::Cell;
 use rand::RngCore;
 
 use super::ext::{mth_roots, Fq};
-use super::fp::Fp;
+use super::fp::{Fe, Fp};
 use super::poly::Poly;
 use super::{HgError, JacobianGroup};
 
-/// `C : y² = f(x)` over `F_p`, `deg f = 2g + 1`, `f` monic squarefree.
+/// `C : y² + h y = f(x)` over `F_q`, `deg f = 2g + 1` monic, `deg h ≤ g`.
 #[derive(Clone, Debug)]
 pub struct HyperellipticCurve {
     pub field: Fp,
     pub f: Poly,
+    /// `h(x)`; zero for the odd-characteristic model `y² = f`.
+    pub h: Poly,
     pub genus: u32,
     ops: Cell<u64>,
 }
@@ -72,12 +79,16 @@ impl Divisor {
 }
 
 impl HyperellipticCurve {
-    /// Checked construction. `p` odd prime `< 2^32`, `f` monic squarefree of
-    /// odd degree `2g + 1 ≥ 3`.
+    /// Checked construction of `y² = f(x)` (odd characteristic), `f` monic
+    /// squarefree of odd degree `2g + 1 ≥ 3`.
     pub fn new(field: Fp, f: Poly) -> Result<Self, HgError> {
-        if !field.is_odd() {
-            return Err(HgError::BadPrime(field.p()));
-        }
+        Self::with_h(field, Poly::zero(), f)
+    }
+
+    /// Checked construction of `y² + h y = f(x)`: `f` monic of odd degree
+    /// `2g + 1 ≥ 3`, `deg h ≤ g`, the affine curve nonsingular; `h ≠ 0` in
+    /// characteristic 2.
+    pub fn with_h(field: Fp, h: Poly, f: Poly) -> Result<Self, HgError> {
         let d = f.degree().ok_or(HgError::BadCurve("f is zero"))?;
         if d < 3 || d.is_multiple_of(2) {
             return Err(HgError::BadCurve("deg f must be odd and at least 3"));
@@ -85,24 +96,78 @@ impl HyperellipticCurve {
         if !f.is_monic() {
             return Err(HgError::BadCurve("f must be monic"));
         }
-        if !f.is_squarefree(&field) {
-            return Err(HgError::BadCurve("f must be squarefree"));
+        let g = (d - 1) / 2;
+        if h.deg() > g as isize {
+            return Err(HgError::BadCurve("deg h must be at most the genus"));
+        }
+        if field.char_two() {
+            if h.is_zero() {
+                return Err(HgError::BadCurve(
+                    "characteristic 2 needs y^2 + h(x) y = f(x) with h nonzero",
+                ));
+            }
+            // Singular points: h(x) = 0 and f'(x)² + h'(x)² f(x) = 0.
+            let fd = f.derivative(&field);
+            let hd = h.derivative(&field);
+            let test = fd.sqr(&field).add(&hd.sqr(&field).mul(&f, &field), &field);
+            if !h.gcd(&test, &field).is_constant() {
+                return Err(HgError::BadCurve("the curve is singular"));
+            }
+        } else {
+            // 4f + h² squarefree.
+            let four = field.reduce_u64(4);
+            let disc = f.mul_scalar(four, &field).add(&h.sqr(&field), &field);
+            if !disc.is_squarefree(&field) {
+                return Err(HgError::BadCurve(if h.is_zero() {
+                    "f must be squarefree"
+                } else {
+                    "4f + h^2 must be squarefree"
+                }));
+            }
         }
         Ok(Self {
             field,
             f,
-            genus: ((d - 1) / 2) as u32,
+            h,
+            genus: g as u32,
             ops: Cell::new(0),
         })
     }
 
-    /// A random curve of the requested genus (random monic squarefree `f`).
+    /// A random curve of the requested genus: random monic squarefree `f`
+    /// with `h = 0` in odd characteristic; in characteristic 2 a random
+    /// nonzero `h` of degree `≤ g` and a random monic `f`, redrawn until
+    /// nonsingular.
     pub fn random(field: Fp, genus: u32, rng: &mut impl RngCore) -> Result<Self, HgError> {
         if genus == 0 {
             return Err(HgError::BadCurve("genus must be positive"));
         }
-        let f = Poly::random_squarefree_monic(2 * genus as usize + 1, &field, rng);
+        let n = 2 * genus as usize + 1;
+        if field.char_two() {
+            for _ in 0..1000 {
+                let h = Poly::random(genus as usize, &field, rng);
+                if h.is_zero() {
+                    continue;
+                }
+                let f = Poly::random_monic(n, &field, rng);
+                if let Ok(c) = Self::with_h(field, h, f) {
+                    return Ok(c);
+                }
+            }
+            return Err(HgError::BadCurve("no nonsingular curve drawn"));
+        }
+        let f = Poly::random_squarefree_monic(n, &field, rng);
         Self::new(field, f)
+    }
+
+    /// `v² + h v − f`.
+    fn curve_poly(&self, v: &Poly) -> Poly {
+        let k = &self.field;
+        let mut r = v.sqr(k);
+        if !self.h.is_zero() {
+            r = r.add(&self.h.mul(v, k), k);
+        }
+        r.sub(&self.f, k)
     }
 
     /// Validate a reduced divisor against this curve.
@@ -116,9 +181,9 @@ impl HyperellipticCurve {
         if d.v.deg() >= d.u.deg() {
             return Err(HgError::BadDivisor("deg v must be below deg u"));
         }
-        let rhs = d.v.sqr(&self.field).sub(&self.f, &self.field);
+        let rhs = self.curve_poly(&d.v);
         if !rhs.rem(&d.u, &self.field).is_zero() {
-            return Err(HgError::BadDivisor("u does not divide v² − f"));
+            return Err(HgError::BadDivisor("u does not divide v² + hv − f"));
         }
         Ok(())
     }
@@ -128,29 +193,36 @@ impl HyperellipticCurve {
     }
 
     /// Divisor of the rational point `(x0, y0)` as `[P] − [∞]`.
-    pub fn from_point(&self, x0: u64, y0: u64) -> Result<Divisor, HgError> {
+    pub fn from_point(&self, x0: Fe, y0: Fe) -> Result<Divisor, HgError> {
         let k = &self.field;
-        if self.f.eval(x0, k) != k.sqr(y0) {
+        let lhs = k.add(k.sqr(y0), k.mul(self.h.eval(x0, k), y0));
+        if self.f.eval(x0, k) != lhs {
             return Err(HgError::BadDivisor("point is not on the curve"));
         }
         Ok(Divisor {
-            u: Poly::from_coeffs(vec![k.neg(x0), 1], k),
+            u: Poly::from_fe(vec![k.neg(x0), Fe::ONE], k),
             v: Poly::constant(y0),
         })
     }
 
     /// The semi-reduced divisor of a place of degree `deg π` above the
-    /// monic irreducible `π`: `(π, v)` with `v² ≡ f (mod π)`, if `f` is a
-    /// square modulo `π`. Returns both signs when `v ≠ 0`.
+    /// monic irreducible `π`: `(π, v)` with `v² + hv ≡ f (mod π)`, when
+    /// that has a root in `F_q[x]/π`. Returns both roots when they differ.
     pub fn places_above(&self, pi: &Poly, rng: &mut impl RngCore) -> Vec<Divisor> {
         let k = &self.field;
         let fq = Fq::new(*k, pi.clone());
         let fbar = fq.reduce(&self.f);
-        let mut out = Vec::new();
-        for v in mth_roots(&fbar, 2, &fq, rng) {
-            out.push(Divisor { u: pi.clone(), v });
-        }
-        out
+        let roots = if self.h.is_zero() {
+            mth_roots(&fbar, 2, &fq, rng)
+        } else {
+            let hbar = fq.reduce(&self.h);
+            let neg_f = fq.sub(&Poly::zero(), &fbar);
+            super::ext::ExtPoly::from_coeffs(vec![neg_f, hbar, Poly::one()], &fq).roots(&fq, rng)
+        };
+        roots
+            .into_iter()
+            .map(|v| Divisor { u: pi.clone(), v })
+            .collect()
     }
 
     /// Cantor composition followed by reduction.
@@ -174,7 +246,7 @@ impl HyperellipticCurve {
             let v = a.v.add(&t, k).rem(&u, k);
             (u, v)
         } else {
-            let vsum = a.v.add(&b.v, k);
+            let vsum = a.v.add(&b.v, k).add(&self.h, k);
             let (d, c1, c2) = d1.xgcd(&vsum, k);
             let s1 = c1.mul(&e1, k);
             let s2 = c1.mul(&e2, k);
@@ -197,9 +269,9 @@ impl HyperellipticCurve {
         let k = &self.field;
         let g = self.genus as usize;
         while u.degree().unwrap_or(0) > g {
-            let num = self.f.sub(&v.sqr(k), k);
-            let u_new = num.div_exact(&u, k).expect("u | f − v²").monic(k);
-            let v_new = v.neg(k).rem(&u_new, k);
+            let num = self.curve_poly(&v).neg(k);
+            let u_new = num.div_exact(&u, k).expect("u | f − hv − v²").monic(k);
+            let v_new = v.add(&self.h, k).neg(k).rem(&u_new, k);
             u = u_new;
             v = v_new;
         }
@@ -215,10 +287,13 @@ impl HyperellipticCurve {
     }
 
     pub fn neg_divisor(&self, a: &Divisor) -> Divisor {
-        Divisor {
-            u: a.u.clone(),
-            v: a.v.neg(&self.field),
-        }
+        let k = &self.field;
+        let v = if self.h.is_zero() {
+            a.v.neg(k)
+        } else {
+            a.v.add(&self.h, k).neg(k).rem(&a.u, k)
+        };
+        Divisor { u: a.u.clone(), v }
     }
 
     /// A random element of the group generated by the rational places of
@@ -267,7 +342,13 @@ pub fn hash_polys(polys: &[&Poly]) -> u64 {
     for p in polys {
         h = mix64(h ^ (p.c.len() as u64).wrapping_mul(0x1000_0000_01b3));
         for &c in &p.c {
-            h = mix64(h ^ c);
+            // Small fields keep their historical hash (one limb).
+            h = mix64(h ^ c.0[0]);
+            if !c.fits_u64() {
+                for &limb in &c.0[1..] {
+                    h = mix64(h ^ limb);
+                }
+            }
         }
     }
     h
@@ -301,18 +382,27 @@ impl JacobianGroup for HyperellipticCurve {
         let v = if self.is_negation_representative(a) {
             a.v.clone()
         } else {
-            a.v.neg(&self.field)
+            self.neg_divisor(a).v
         };
         hash_polys(&[&a.u, &v])
     }
 
     fn is_negation_representative(&self, a: &Divisor) -> bool {
-        // v = 0 or leading coefficient of v in the lower half.
-        a.v.is_zero() || a.v.leading() <= (self.field.p() - 1) / 2
+        if self.h.is_zero() && self.field.is_prime_field() {
+            // v = 0 or leading coefficient of v in the lower half.
+            a.v.is_zero() || a.v.leading() <= self.field.p().shr_bits(1)
+        } else {
+            // The smaller of v and its negative, coefficients low first.
+            a.v.c <= self.neg_divisor(a).v.c
+        }
     }
 
     fn group_ops(&self) -> u64 {
         self.ops.get()
+    }
+
+    fn set_group_ops(&self, n: u64) {
+        self.ops.set(n);
     }
 }
 
@@ -326,9 +416,9 @@ mod tests {
     use rand::SeedableRng;
 
     fn to_big(c: &HyperellipticCurve, cb: &HyperellipticCurveP, d: &Divisor) -> MumfordDivisorP {
-        let p = BigUint::from(c.field.p());
-        let u = FpPoly::from_coeffs(d.u.c.iter().map(|&x| BigUint::from(x)).collect(), p.clone());
-        let v = FpPoly::from_coeffs(d.v.c.iter().map(|&x| BigUint::from(x)).collect(), p.clone());
+        let p = c.field.p_big();
+        let u = FpPoly::from_coeffs(d.u.c.iter().map(|x| x.to_biguint()).collect(), p.clone());
+        let v = FpPoly::from_coeffs(d.v.c.iter().map(|x| x.to_biguint()).collect(), p.clone());
         MumfordDivisorP::try_from_polynomials(cb, u, v).unwrap()
     }
 
@@ -356,7 +446,7 @@ mod tests {
             let k = Fp::new(p).unwrap();
             let c = HyperellipticCurve::random(k, g, &mut rng).unwrap();
             let big_f = FpPoly::from_coeffs(
-                c.f.c.iter().map(|&x| BigUint::from(x)).collect(),
+                c.f.c.iter().map(|x| x.to_biguint()).collect(),
                 BigUint::from(p),
             );
             let cb = HyperellipticCurveP::try_new(BigUint::from(p), big_f, g).unwrap();

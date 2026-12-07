@@ -1,0 +1,1233 @@
+                                               Isogeny Classes of Split Almost Ordinary
+                                                  Abelian Surfaces over Finite Fields
+                                                                                Yu Fu
+
+
+
+
+arXiv:2308.11132v2 [math.NT] 21 Aug 2025
+                                                                               Abstract
+
+                                                     Let A = E × Ess be a principally polarized almost ordinary split
+                                                 abelian surface over a finite field Fq . We give asymptotic upper and
+                                                 lower bounds on the number of principally polarized abelian surfaces
+                                                 over Fqn that are Fq -isogenous to A up to isomorphism, which is a
+                                                 refinement of the results in [1].
+
+
+
+
+                                           1     Introduction
+                                           Many fundamental problems on Shimura varieties pertain to the behavior of
+                                           isogeny classes, for example, the Hecke orbit conjecture and specific ques-
+                                           tions related to unlikely intersections. In [12, Theorem 4.1], Shankar and
+                                           Tsimerman proved an asymptotic formula for the size of the isogeny class of
+                                           ordinary elliptic curves over finite fields. As an application, they proved the
+                                           existence of a hypersurface in the moduli space X(1)270 , which intersects
+                                           every isogeny class.
+                                               A few common strategies exist to obtain asymptotic formulas for the size
+                                           of isogeny classes of abelian varieties over finite fields. In particular, when
+                                           the abelian variety is ordinary and simple, the inspiring work of Deligne
+                                           [6] explicitly classified such abelian varieties over finite fields. Using the
+                                           classification, one can get bounds for the isogeny classes of ordinary abelian
+                                           varieties, for example, [12, Theorem 3.3]. A handful of studies in this flavor
+                                           have been performed in more general settings. For example, one may refer
+                                           to [10] when the abelian variety is almost-ordinary and geometrically simple
+                                           and to [4] for a setting of Hilbert modular varieties. All of the results above
+                                               2020 Mathematics Subject Classification: Primary 14K10; Secondary 14K02.
+                                               Key words and phrases: abelian varieties, isogeny class, finite fields.
+
+
+                                                                                   1
+2                                                                        Y. Fu
+
+
+depend on the existence of canonical lifting and classification of abelian
+varieties over finite fields.
+    A second way of doing this is to interpret isogeny classes in terms of
+orbital integrals. For example, in [3], Achter and Cunningham proved an
+explicit formula for the size of the isogeny class of a Hilbert-Blumenthal
+abelian variety over a finite field. They express the size of the isogeny class
+as a product of local orbital integrals on GL(2) and then evaluate all the
+relevant orbital integrals. See also [2] where Achter and Williams proved that
+for a particular class of simple, ordinary abelian surfaces over Fq given by
+a q-weil polynomial f , the number of principally polarized abelian surfaces
+over Fq with Weil polynomial f could be calculated by an infinite product
+of local factors which can be calculated by method of orbital integrals.
+    Throughout this article, let (A, λA ) be a principally polarized non-simple
+abelian surface defined over Fq , with the polarization given by λA . Moreover,
+assume that A has the form A = E × Ess , where E is an ordinary elliptic
+curve and Ess is a supersingular elliptic curve. The endomorphism algebra
+End◦ (A) is non-commutative, and there is no canonical lifting of A. There-
+fore, we cannot interpret the question as estimating the size of class groups
+by using the classification of abelian varieties over finite fields. Instead, we
+present a proof of the lower bound of the isogeny class of A defined over
+Fq and describe how this cardinality is affected by the base change to finite
+extensions of Fq by using group-theoretical methods. As pointed out by the
+referee, there is another way to prove the fact, especially to approach the
+case when n is odd and for the upper bound, using a different perspective
+based on the work of Frey and Kani [7] and Achter and Howe [1]. See Section
+3.4.2 and Appendix A for details about this method.
+    Before introducing the main theorem, we introduce some notation. Let
+I(q n , A) be the set of principally polarized abelian varieties defined over
+Fqn that are isogenous to A over Fq . Let N (q n , A) denote the cardinality of
+I(q n , A). By interpreting the question as a classification of finite subgroup
+schemes, we obtain a lower bound on the number of principally polarized
+abelian varieties over Fqn that is isogenous to A over Fq . Our main result is
+the following.
+
+Theorem 1.1. Let (A, λA ) be a principally polarized abelian variety over
+Fq such that A = E × Ess . Let K be the quadratic number field such that
+K = End◦ (E). Suppose n satisfy one of the following conditions
+
+    • n is even and n is an integer coprime to the discriminant of OK .
+Isogeny classes of non-simple abelian surfaces over finite fields            3
+
+
+   • n is odd and −1 is a quadratic residue modulo the trace of Frobenius
+     of E.
+
+Then
+                             N (q n , A) ≥ q n+o(n) .
+Moreover, for all positive integer n, we have
+
+                             N (q n , A) ≤ q n+o(n) .
+
+   We note that the lower bound in [1, Theorem 1.2] came from estimating
+the number of ordinary split non-isotypic surfaces, which are abelian sur-
+faces isogenous to a product E1 × E2 of two ordinary elliptic curves, with
+E1 and E2 lying in two different isogeny classes, and the author did not
+specify the counting problem in a fixed isogeny class throughout the paper.
+Therefore, our theorem, in particular the lower bound, is a refinement of
+their results.
+   In addition, we provide an approach to count the size of isogeny classes of
+ordinary elliptic curves over finite fields, the upper bound of which is known
+by Lenstra [8, Proposition 1.19] and Shankar-Tsimerman [12, Theorem 3.3],
+using a different perspective. Due to [4, Lemma 5.4], we can generalize [12,
+Theorem 3.3] to all but finitely many positive integers n.
+
+Theorem 1.2. Let E be an ordinary elliptic curve defined over Fq . For all
+but finitely many positive integers n, we have
+
+                           N (q n , E) = (q n )1/2+o(1) .
+
+
+    There is a general conjecture regarding the size of the isogeny class of
+abelian varieties over finite fields. Let N (W ) be the open Newton stratum of
+Ag consisting of all abelian varieties whose Newton polygon is W and let A
+be a principally polarized abelian variety in Ag . Recall that the central leaf
+through A consists of all abelian varieties in N (W ) whose p-divisible group
+is isomorphic to A[p∞ ]. The isogeny leaf through A is a maximal irreducible
+subscheme of Ag consisting of abelian varieties A′ in N (W ) such that A′ is
+isogenous to A through an isogeny whose kernel is an iteration extension
+of the group scheme αp . Let dim(CL) be the dimension of the central leaf
+through A and let dim(IL) be the dimension of the isogeny leaf through A.
+
+Conjecture 1.3. We have
+                                          dim(CL)
+                                                  +dim(IL))+o(1)
+                     N (q n , A) = q n(      2                     .
+4                                                                       Y. Fu
+
+
+   All the previous results we state above satisfy the Conjecture 1.3. When
+A is a non-simple abelian surface, it is easy to see that the dimension of the
+central leaf through A is 2, by the formula of lattice-point count by Shankar
+and Tsimerman [12, Section 5.2]. The dimension of the isogeny leaf through
+A is 0. Therefore the conjecture is true in this case.
+
+
+2      The lower bound: from the group theoretical
+       perspective
+2.1      The Isogeny Classes and Maximal Isotropic Sub-
+         groups
+A classical way to construct abelian varieties isogenous to a fixed abelian
+variety A is to take quotients of A by finite subgroup schemes. A theorem
+of Mumford [9, II.7 Theorem 4] addresses that one can construct isogenies
+from finite subgroups of an abelian variety and vice versa.
+
+Theorem 2.1. [9, II.7 Theorem 4] Let X be an abelian variety. There is a
+one-to-one correspondence between the two sets of objects:
+
+    (a) finite subgroups K ∈ X,
+
+    (b) separable isogenies f : X → Y , where two isogenies f1 : X → Y1 , f2 :
+        X → Y2 are considered equal if there is an isomorphism h : Y1 → Y2
+        such that f2 = h ◦ f1 , which is set up by K = ker(f ), and Y = X/K.
+
+
+The maximal isotropic subgroups. In order to count the number of
+abelian varieties isogenous to A, a natural way is to look at all its finite
+subgroups G ⊂ A. Let A[m] be the m-torsion subgroup of A . when p ∤ m,
+A[m] = (Z/mZ)4 . Without loss of generality, let m be a prime integer. Re-
+call that for a symplectic F -vector space V equipped with the symplectuc
+bilinear form ω : V × V → F , a subspace H is called isotropic if for any
+h1 , h2 ∈ H, ω(h1 , h2 ) = 0. It is a standard fact that for a symplectic vec-
+tor space of dimension 2g, each of the maximal isotropic subspaces is of
+dimension g.
+
+Definition 2.2. Let (A, λA ) be a principally polarized abelian surface, and
+ℓ be a prime such that ℓ ∤ p. Define the (ℓm , ℓm )-isogeny to be any isogeny
+f : A → B whose kernel is a maximal isotropic subgroup of A[ℓm ], with
+respect to the Weil paring induced by the polarization λA .
+Isogeny classes of non-simple abelian surfaces over finite fields           5
+
+
+   We claim that for an (ℓm , ℓm )-isogeny f : A → B, there is a unique
+principal polarization on B, denoted by λB , such that f ∗ λB = ℓm × λA .
+This is a consequence of Grothendieck’s descent, and we omit the proof
+here. See [11, Proposition 2.4.7] for detailed proof. This fact allows us to
+compute a lower bound of N (q n , A) first by counting the number of maximal
+isotropic subgroups of A that are defined over Fqn , then by computing the
+number of the subgroups that give the same quotient up to isomorphism.
+Lemma 2.3. For l ∤ p, there are
+
+                        ℓ3m + ℓ3m−1 + ℓ3m−2 + l3m−3
+
+maximal isotropic subgroups of A[ℓm ] with respect to the principal polariza-
+tion λA .
+Proof. Without loss of generality, one can assume that λA is given by the
+matrix
+                                                 
+                                 0     1 0      0
+                                −1    0 0      0 
+                          λA = 
+                                0
+                                                  
+                                       0 0      1 
+                                 0     0 −1     0
+up to a proper choice of basis for the ℓ-adic Tate module Tℓ A. Then the
+corresponding symplectic form is ψ(x, y) = xT M y. It is easy to see that
+any cyclic group H of order ℓm , we call it isotropic line, is an isotropic
+subgroup. Any maximal isotropic subgroup has the form (Z/ℓm Z)2 . These
+can be viewed as the isotropic planes inside A[ℓm ]. Let H ⊥ denote the
+orthogonal complement of H. A direct computation shows that
+
+                          H ⊂ H ⊥ , dim(H ⊥ ) = 3.
+
+    Since any maximal isotropic subgroup has dimension two, the number
+of isotropic planes containing H is the number of lines in H ⊥ /H counts to
+ℓm + ℓm−1 . The number of lines L in A[ℓm ] is ℓ3m + ℓ3m−1 + ℓ3m−2 + ℓ3m−3 and
+any maximal isotropic plane contains ℓm +ℓm−1 lines. The result follows.
+
+   We introduce a criterion by Waterhouse [15, Proposition 3.6], which en-
+ables us to rule out maximal isotropic subgroups that give the same quo-
+tient variety up to isomorphism. We investigate the ℓ-power subgroups of
+A, where ℓ ∤ p. Let H1 , H2 ∼
+                            = (Z/ℓm Z)2 be isotropic planes in A[ℓm ].
+Definition 2.4. H1 is equivalent to H2 if they define the same quotient up
+to isomorphism
+                             A/H1 ∼ = A/H2 .
+6                                                                           Y. Fu
+
+
+Theorem 2.5. [15, Proposition 3.6] Let G1 and G2 be two finite subgroups
+of A, not necessarily étale. Then A/G1 ∼
+                                       = A/G2 if and only if for some
+isogeny ρ ∈ End(A) and some non-zero N ∈ Z, ρ−1 (G1 ) = [N ]−1 G2 .
+
+Proof. See [15, Proposition 3.6]. We include the proof here for completeness.
+    Suppose A/G1 ≃ A/G2 . Then we have φi : A → B with ker φi =
+Gi , i = 1, 2. For N1 large (e.g., N1 = rank G1 ), we have [N1 ]−1 G2 ⊇ G1 . Now
+[N1 ]−1 G2 = ker(N1 φ2 ), so by the definition of quotient there is a σ : B → B
+such that σφ1 = N1 φ2 . For N2 large enough there is a ρ : A → A with
+φ1 ρ = [N2 ]σφ1 (choose an iA and look at the two lattices in E). Thus
+φ1 ρ = N1 N2 φ2 . Set N = N1 N2 , then
+
+                ρ−1 (G1 ) = ker(φ1 ρ) = ker([N ]φ2 ) = [N ]−1 G2 .
+                ρ
+Conversely, A → A → A/G1 shows that
+
+                              A/G1 ≃ A/ρ−1 (G1 );
+
+likewise
+                              A/G2 ≃ A/[N ]−1 G2 ,
+so the condition is sufficient.
+
+
+
+2.2    Counting inequivalent maximal isotropic planes
+In this section, we prove a lower bound for the number of inequivalent
+maximal isotropic planes defined over Fqn . The main result is Proposition
+2.8 and Proposition 2.10. For any prime ℓ ∤ p, fix a basis {e1 , e2 , f1 , f2 } for
+Tℓ A, such that for i, j = 1, 2, ω(ei , fj ) = 1 only when i ̸= j. For the rest of
+the paper, H will denote a maximal isotropic geometric subgroup of A[ℓm ].
+    Let ϕ : A → B be an isogeny defined over Fqn . Since there is no isogeny
+between ordinary and supersingular elliptic curves, the endomorphism ring
+decomposes as End(A) = End(E) × End(Ess ). Therefore there is a decom-
+position of ϕ into ordinary and supersingular part, namely ϕ = ϕord × ϕss ,
+accordingly a decomposition of the kernel: ker(ϕ) = Kord × Kss , where
+Kord ⊂ E and Kss ⊂ Ess . We have the following theorems on the number
+of endomorphisms of elliptic curves over finite fields whose kernel is cyclic:
+
+Proposition 2.6. Let E be an ordinary elliptic curve defined over Fqn . For
+any positive integer d, the number of endomorphisms in End(E) with cyclic
+kernel Z/dZ is bounded up by O(dϵ ).
+Isogeny classes of non-simple abelian surfaces over finite fields                        7
+
+
+Proof. Let K = End◦ (E), E is ordinary implies that K is a quadratic
+number field. Let OK denote the ring of integers of K. Assume that d has
+prime decomposition d = pe11 · · · perr q1f1 · · · qsfs d1 , such that pi splits in OK , qj
+inert in OK and every prime factor of di , namely the ramified prime, divides
+D. The number of endomorphisms in End(E) with cyclic kernel Z/ℓm Z is
+the number of elements in OK with norm ℓk . Therefore it is (e1 +1) · · · (er +1)
+if all fj , 1 ≤ j ≤ s are even, or zero otherwise. The divisor bound is O(dϵ ),
+which is a standard fact.
+
+Proposition 2.7. Let Ess be a supersingular elliptic curve defined over Fqn .
+For ℓ ∤ D where D is the determinant of the norm form on End(Ess ), there
+are O(ℓm ) endomorphisms whose kernel is the cyclic group Z/ℓm Z.
+
+Proof. Let Ess be a supersingular elliptic curve defined over Fqn with char-
+acteristic p, then OEss = End(Ess ) is a maximal order in the quater-
+nion algebra ramified exactly at p and ∞. Endomorphism with kernel a
+cyclic subgroup of order m, i.e., of degree m, are elements in OEss with
+norm m. For a quaternion algebra F = Q + Qα + Qβ + Qαβ where
+α2 = a, β 2 = b, a < 0, b < 0, βα = −αβ, x = x0 + x1 α + x2 β + x3 αβ ∈ F , the
+norm N (x) = xx̄ = x20 − ax21 − bx22 + abx23 is a quaternion quadratic form.
+The question boils down to counting the number of representations
+
+          r(n) = rN (n) = #{x ∈ Z4 , x = (x0 , x1 , x2 , x3 ); N (x) = n}
+
+This can be solved making use of the theta series
+                         X                X
+                  ϑ(z) =     e(zN (α)) =      r(n)e(nz)
+                                α∈Z4                  n≥0
+
+
+where e(z) = e2πiz , which is a generating series for r(n). ϑ(z) satisfy
+
+                              az + b
+                         ϑ(          ) = χ(γ)(cz + d)m/2 ϑ(z)
+                              cz + d
+where γ ∈ SL2 (Z) and therefore is a modular form of weight m/2. So it can
+be written as the sum of an Eisenstein series
+                                       X
+                          E(z) =             ρ(n)e(nz), ρ(0) = 1
+                                       n≥0
+
+   and a cusp form
+                                                    X
+                       f (z) = ϑ(z) − E(z) =              a(n)e(nz).
+                                                    n≥1
+8                                                                         Y. Fu
+
+
+   Thus we can write r(n) = ρ(n) + a(n) and then bound it from above by
+estimating the Fourier coefficient a(n) of the cusp form and estimating ρ(n)
+gives a bound from below. In our case where m = 4, assume that ℓ ∤ D. We
+have m2 − 1 = 1 such that
+                                  ρ(n) ≫ n.
+
+One way to get a nontrivial upper bound for a(n) is to use the Rankin-
+                                                                m   1
+Selberg method. For even m, Deligne[Del73] proved that a(n) ≪ n 4 − 2 +ϵ .
+In our case, it turns out to be
+                                            1
+                                  a(n) ≪ n 2 .
+
+    Putting together, we get
+
+                                 r(ℓm ) ≫ ℓm .
+
+   Since Ess is simple, every non-zero endomorphism is an isogeny, and we
+have
+                            ℓm + ℓm−1 = O(ℓm )
+
+cyclic subgroups of order ℓm in Ess [ℓm ] = Z/ℓm Z × Z/ℓm Z. Thus
+
+                            r(n) = rN (n) = O(ℓm ).
+
+
+
+   There are two types of maximal isotropic planes in A[ℓm ] we take into
+concern with respect to our choice of basis:
+
+    • Type 1: H is a product H1 × H2 where H1 ∈ E, H2 ∈ Ess .
+
+    • Type 2: H cannot be written as a product H1 × H2 where H1 ≤ E,
+      H2 ≤ Ess .
+
+2.2.1   H is of product type
+
+In the case where H is of type 1, we write H = ⟨ae1 + be2 , cf1 + df2 ⟩, where
+a, b, c, d ∈ Z/ℓm Z. Here {e1 , e2 , f1 , f2 } denote a basis of A[ℓm ]. We claim
+that:
+
+Proposition 2.8. Let N1 be the number of inequivalent maximal isotropic
+planes of type 1. We have
+                               N1 ≍ ℓm
+Isogeny classes of non-simple abelian surfaces over finite fields          9
+
+
+Proof. For an elliptic curve, either ordinary or supersingular, there are
+O(ℓm ) cyclic subgroups of the order less than or equal to ℓm . Therefore,
+                                                             ′
+there are O(ℓ2m ) such kind of H in total. Let H1 and H1 be cyclic sub-
+groups(isotropic lines) of E[ℓm ]. By Theorem 2.5, A/H1 ∼
+                                                                     ′
+                                                             = A/H1 if and
+                                                               ′
+only if there exists ϕ ∈ End(E), N ∈ Z such that ϕ−1 H1 = [N ]−1 H1 .
+For such possible ϕ that has prime-to-ℓ kernel, we have N ∤ ℓ, N −1 H1 =
+(Z/N Z) × (Z/N Z) × (Z/ℓm Z). Since Ker(N ) ⊂ Ker(ϕ), ϕ factors through
+the multiplication by N map as ϕ = i ◦ N where i ∈ Aut(E). But for an
+ordinary elliptic curve, there are only finitely many units in End(E), thus
+the possible choices of ϕ.
+    The same argument also works for ϕ has ℓ-power kernel. Indeed, for
+positive integer k, we have [ℓk ]−1 H1 = (Z/ℓk Z)×(Z/ℓk+m Z) and the possible
+choices of Ker(ϕ) are (Z/ℓk+i Z) × (Z/ℓk−i Z) for 0 ≤ i ≤ m. Proposition 2.6
+implies that the number of inequivalent isotropic lines H1 ⊂ E is O(lm−ϵ ).
+    We assumed that H2 comes from the supersingular elliptic curve Ess .
+Since the number of supersingular elliptic curves up to Fq -isomorphism is
+finite, for instance, see [13, V.4 Theorem 4.1]. we have finitely many in-
+equivalent H2 ∈ Ess . Putting these arguments together, we proved that the
+number of such inequivalent H of type 1 is asymptotically ℓm .
+
+
+
+2.2.2   H is not a product
+
+In the second case, we assume that H is not a product of ordinary and
+supersingular subgroups. To be explicit, we write H = ⟨e1 + af1 + bf2 , e2 +
+cf1 + df2 ⟩, with the assumption that
+                                      
+                                   a b
+                             det(        ) = −1.
+                                   c d
+
+By Lemma 2.3 and Proposition 2.8, the total number of the maximal isotropic
+plane in the non-product form is O(ℓ3m ).
+   Fix an H in this form. We count the number of all isotropic planes H ′
+that is equivalent to H. By work of Waterhouse [15],
+
+                              ϕ−1 H ′ = [N ]−1 H
+
+for some ϕ ∈ End(A) and some positive integer N . Before proving Proposi-
+tion 2.10, we introduce the following lemma.
+    For any ϕ ∈ End(A), we can write ϕ = ϕord × ϕss . As a consequence,
+the kernel of ϕ decomposes as Ker(ϕ) = Kord × Kss . Therefore, to bound
+10                                                                      Y. Fu
+
+
+the number of endomorphisms ϕ once we fix N , we need to bound the
+number of possible ϕord and ϕss separately. By Proposition 2.6, the number
+of endomorphisms of an ordinary elliptic curve with a fixed degree d is
+O (dϵ ). Therefore, we only have to determine how many possible choices of
+Kss we can have under the assumption of H.
+
+Lemma 2.9. Assume that H is of Type 2, and take N = ℓm . Then there
+are at most O(ℓm ) supersingular endomorphisms which we denote by ϕss ,
+such that
+                             ϕss = ℓa ◦ ϕcyc ,
+
+for some 0 ≤ a ≤ m, and there exists an endomorphism ϕ = ϕord × ϕss ,
+such that
+                         ϕ−1 H ′ = [N ]−1 H.
+
+Moreover, ϕcyc is cyclic of order at most ℓm .
+
+Proof. First of all, we prove that the degree of ϕcyc is at most ℓm . This is
+equivalent to the statement that we cannot have an element
+
+                             α ∈ [ℓm ]−1 H ∩ Ess
+
+whose order is greater than or equals to ℓm+1 . We prove this by contra-
+diction. Suppose such an element exists and call it |x|. Since |x| ≥ ℓm+1 ,
+ℓm ◦ (x) is nontrivial. By definition we have ℓm ◦ (x) ∈ H and ℓm ◦ (x) ∈ Ess .
+Therefore
+                           ℓm ◦ (x) ∈ [ℓm ]−1 H ∩ Ess .
+
+Since H has the form H = ⟨e1 + af1 + bf2 , e2 + cf1 + df2 ⟩, one gets to the
+conclusion that Ess ∩ H = {id}. Hence the contradiction.
+   By Proposition 2.7, we conclude that there are at most O(ℓm ) such ϕcyc ,
+hence at most O(ℓm ) such ϕss .
+
+
+Proposition 2.10. Let N2 be the number of inequivalent maximal isotropic
+planes of type 2. We have
+                             N2 >> ℓ2m−ϵ
+
+Proof. For a fixed H, getting a lower bound of the number of inequivalent
+isotropic planes is equivalent to getting an upper bound of the maximal
+isotropic planes which are equivalent to H. We do this by bounding the
+number of endomorphisms ϕ ∈ End(A) such that ϕ ◦ [N ]−1 H is a maximal
+Isogeny classes of non-simple abelian surfaces over finite fields           11
+
+
+isotropic plane for each fixed N , as N goes through the set of positive
+integers.
+   First, suppose that ℓ ∤ N . In this case, the pullback of an isotropic plane
+under ϕ has the form
+
+                       ϕ−1 (H) ≃ (Z/ℓm Z)2 × ker(ϕ).
+
+On the other hand, we have
+
+                      [N ]−1 H ≃ (Z/ℓm Z)2 × (Z/N Z)4 .
+
+    By Theorem 2.5, Ker(ϕ) ≃ (Z/N Z)4 . Therefore we have ϕ = i ◦ N ,
+where i ∈ Aut(A) is an automorphism. Taking for granted the fact that
+principally polarized abelian varieties have finitely many automorphisms
+which are independent of n, we get finitely many H ′ that is equivalent to
+H where H ′ = ϕ(◦[N ]−1 H) is a maximal isotropic plane inside A[ℓm ].
+    When l | N , k ≥ 1. We may write N = N0 · ℓa for some a ≥ 1, where N0
+is coprime to ℓ. Then
+
+              [N ]−1 H ≃ (Z/ℓa Z)2 × (Z/ℓm+a Z)2 × (Z/N0 Z)4 .
+
+Therefore
+                         Ker(ϕ) ≃ (Z/N0 Z)4 × Gℓ ,
+where Gℓ is some ℓ-power subgroup which we will specify later. Therefore
+ϕ can be written as a decomposition
+
+                               ϕ = i ◦ N0 ◦ ϕl
+
+where ϕℓ is an ℓ-power isogeny with kernel Gℓ .
+   So without loss of generality, we can assume that N = ℓk for some k ≥ 1
+and prove the following subcases depending on the power of ℓ.
+   If k < m, we have
+
+                     [ℓk ]−1 H = (Z/ℓk Z)2 × (Z/ℓk+m Z)2 .
+
+Let A ⊂ [ℓk ]−1 H be a subgroup such that
+
+                           [ℓk ]−1 H/A ≃ (Z/ℓm Z)2 .
+
+Then
+                  A ≃ (Z/ℓk Z)2 × (Z/ℓk+i Z) × (Z/ℓk−i Z)
+for some 0 ≤ i ≤ m. Hence the possible choices of Ker(ϕ) have the above
+form.
+12                                                                            Y. Fu
+
+
+     For k = m, we have
+
+                     [ℓm ]−1 H = (Z/ℓm Z)2 × (Z/ℓm+m Z)2 .
+
+Similarly we have the possible choices for Ker(ϕ) are subgroups in the fol-
+lowing form
+
+             (Z/ℓm+i Z) × (Z/ℓm−i Z) × (Z/ℓm+j Z) × (Z/ℓm−j Z)
+
+for 0 ≤ i ≤ m and 0 ≤ j ≤ m.
+    For k > m, the possible choices for Ker(ϕ) are
+
+           (Z/ℓk+i Z) × (Z/ℓk+j Z) × (Z/ℓk+m−n Z) × (Z/ℓk+m−w Z)
+
+where i, j, n, w ≥ 0 and i + j + n + w = 2m.
+   However, since Z/ℓk−m Z is a common factor, this implies Ker(ϕ) contains
+ker([ℓk−m ]) = (Z/ℓk−m Z)4 . Therefore ϕ factors through the multiplication
+by ℓk−m map, we are returning to the case where k = m.
+
+    Now we can bound the number of endomorphisms and the number of
+maximal isotropic planes equivalent to a given H. Proposition 2.6 asserts
+that the number of endomorphisms of an ordinary elliptic curve with a
+fixed degree d is O (dϵ ) and Lemma 2.9 states that there are at most O(ℓm )
+supersingular endomorphisms that serve as the supersingular part of ϕ.
+An upper bound of the maximal isotropic planes isomorphic to a fixed H
+is O(ℓm+ϵ ). Therefore the total number of inequivalent maximal isotropic
+planes of type 2 in A[ℓm ] is
+
+                         O(ℓ2m−ϵ ) = O(ℓ3m )/O(ℓm+ϵ )).
+
+
+
+
+Remark 2.11. We note that improving the bound without the ϵ term is
+plausible.
+
+
+Corollary 2.12. Let ℓ1 , · · · , ℓn be n primes different from p and let m1 , · · · , mn
+be positive integers. Let N0 be the total number of inequivalent maximal
+isotropic planes. We have
+
+                             N0 >> (ℓm        mn 2−ϵ
+                                     1 · · · ℓn )
+                                      1
+Isogeny classes of non-simple abelian surfaces over finite fields                                        13
+
+
+Proof. The proof is a generalization of Proposition 2.10 proof. Since the
+majority of the inequivalent maximal isotropic planes come from products
+of isotropic planes of Type 2 as ℓ varies, we fix a subgroup G
+
+                            G ≃ (Z/ℓm   2              mn
+                                    1 Z) × · · · × (Z/ℓn Z)
+                                      1                     2
+
+
+
+such that for each ℓi , 1 ≤ i ≤ n, (Z/ℓm                        1 ) is an isotropic plane of Type
+                                                                  1 2
+
+
+2. Let {e11 , e12 , f11 , f21 }, · · · , {en1 , en2 , f1n , f2n } be a basis for Tℓ1 (A), · · · , Tℓn (A),
+respectively.
+   We count the maximal number of maximal isotropic planes G′ that is
+equivalent to G. By Theorem 2.5, G and G′ are equivalent if there is ϕ ∈
+End(A) and non-zero positive integer N such that ϕ−1 G′ = [N ]−1 G. We
+split the argument into different cases based on the choice of N .
+
+Case I: N is coprime to ℓ1 , · · · , ℓn .
+  If N is coprime to ℓ1 · · · ℓn ,
+
+               [N ]−1 H = (Z/N Z)4 × (Z/ℓm1 2                mn  2
+                                         1 ) Z × · · · × (Z/ℓn Z) .
+
+
+Therefore we have ϕ = i ◦ N , where i ∈ Aut(A) is an automorphism. Taking
+for granted the fact that principally polarized abelian varieties have finitely
+many automorphisms, we get finitely many H ′ that is equivalent to H under
+the assumption that H ′ = ϕ ◦ [N ]−1 H.
+                      m         mj
+Case II: N = ℓj1 j1 · · · ℓjk k for some 0 < k ≤ n and 1 ≤ j1 < · · · < jk ≤ n.
+   Similar to Proposition 2.10, if N is not coprime to some of the {ℓ1 , · · · , ℓn },
+we may restrain ourselves on this case, for the same reason as explained in
+the proof of Proposition 2.10.
+                                   m      mj
+   The pullback of G under ℓj1 j1 · · · ℓjk k is isomorphic to
+    m                    mj            2m                   2mj        Y            m
+(Z/ℓj1 j1 Z)2 ×· · ·×(Z/ℓjk k Z)2 ×(Z/ℓj1 j1 Z)2 ×· · ·×(Z/ℓjk k Z)2 ×        (Z/ℓj j Z)2 .
+                                                                                        j̸=j1 ,··· ,jk
+
+Recall that for each 1 ≤ i ≤ n we assume that
+
+               Gi := (Z/ℓm   2    i       i       i i          i       i
+                         i Z) = ⟨e1 + ai f1 + bi f2 , e2 + ci f1 + di f2 ⟩,
+                           i
+
+
+
+
+with the assumption that
+                                                  
+                                            ai bi
+                                      det(           ) = −1.
+                                            ci d i
+
+Similar to the proof of Lemma 2.9, an endomorphism ϕ that satisfies the
+Waterhouse’s criterion can be realized as an endomorphism with kernel
+14                                                                            Y. Fu
+
+
+Ker(ϕ) = Kord × Kss . Moreover, we can factor out the ℓ-power scalar multi-
+ple from each part and consider those supersingular endomorphisms whose
+kernels are cyclic subgroups. We claim that the supersingular part Kss con-
+                                             m           mj
+tains a cyclic subgroup of order at most ℓj1 j1 · · · ℓjk k . Suppose this is not
+                                          m            mj
+the case, i.e., there is an element x ∈ [ℓj1 j1 · · · ℓjk k ]−1 H ∩ Ess with order
+       m            mj
+|x| ≥ ℓj1 j1 · · · ℓjk k , then
+
+                         m         mj                Y
+                        ℓj1 j1 · · · ℓjk k ◦ (x) ∈       Gi ∩ Ess
+                                                     i
+
+
+is nontrivial. By definition of Gi for each 1 ≤ i ≤ n, the intersection i Gi ∩
+                                                                             Q
+
+Ess is trivial. Therefore the claim follows.
+                                             m          mj
+    By Proposition 2.7, there are at most ℓj1 j1 · · · ℓjk k such Kss . For the ordi-
+                                                                         m       mj
+nary component, Proposition 2.6 implies that there are at most (ℓj1 j1 · · · ℓjk k )2ϵ
+                                                                             m       mj
+many possible choices for Kord . We conclude that there are at most (ℓj1 j1 · · · ℓjk k )2−ϵ
+maximal isotropic planes G′ that are equivalent to a given G. The result
+follows.
+
+
+3     Proof of Theorems
+3.1    Semisimplicity assumption on the Frobenius action
+Let E be an ordinary elliptic curve over Fq with End◦ (E) = K and let π be
+the Frobenius endomorphism. Here K is the quadratic imaginary field gen-
+erated by π: K = Q(π). We fix a basis {e1 , e2 } of Tℓ (E). The characteristic
+polynomial χπ is the unique polynomial such that for every n prime to p,
+the characteristic polynomial of the action of the Frobenius π on E[n] is χπ
+mod n. Let ∆πn be the discriminant of π n . The characteristic polynomial is
+a quadratic polynomial
+
+                               χπn = x2 − tn x + q n .
+
+We have ∆πn = t2n − 4q n .
+
+Remark 3.1. For an degree n extension Fqn , the Frobenius of EFqn is π n .
+
+    An isogeny ϕ : E → E ′ whose kernel is a cyclic subgroup of E can be
+understood by looking at the Frobenius action on the torsion subgroups. If
+ϕ is defined over Fqn , then ker ϕ is stabilized by the Frobenius action. For
+ℓ ̸= p, the number of ℓ-power isogenies defined over Fqn is determined by
+Isogeny classes of non-simple abelian surfaces over finite fields           15
+
+
+the action of π n on ℓ-power torsions. Moreover, the action of Frobenius can
+be realized as a 2 × 2 matrix with coefficients in Z/ℓm Z.
+
+    Now we state the semisimplicity assumption on the Frobenius action,
+which helps us narrow down cases that we should focus on.
+    Recall that our goal is to compute the number of ℓ-power isogenies from
+E that is defined over Fqn , as ℓ goes through all prime integers. The semisim-
+plicity of the Frobenius action depends on whether ℓ is ramified in OK or
+not:
+
+   ⋆ If ℓ is unramified in OK , then π n is semisimple modulo ℓm for all
+     m ≥ 1. We prove the following lemma:
+
+Lemma 3.2. Let m be the maximal number such that ∆πn ≡ 0 mod ℓ2m ,
+then                            
+                       n     λ 0
+                      π ≡          mod ℓm .
+                             0 λ
+Proof. Let λ1 and λ2 be the eigenvalues of χπn . We have
+
+                              ∆πn = (λ1 − λ2 )2
+
+and ℓ2m divides ∆πn . Therefore ℓm | (λ1 − λ2 ).
+   Since ℓ is unramified in OK , the action of π n is semisimple modulo ℓm .
+Work on the setting over Zℓ , if λ1 , λ2 ∈ Zℓ we are done. Otherwise, λ1 , λ2 ∈
+Oℓ where Oℓ is unramified of degree 2. We now prove that λ1 , λ2 mod
+ℓm are in Z/ℓm Z. By the semisimplicity assumption, the action of π n is
+diagonalizable over Oℓ /ℓm Oℓ for any m ≥ 1. This is equivalent to say there
+exists X ∈ GL2 (Oℓ /ℓm Oℓ ) such that
+                                        
+                                  λ1 0
+                        n
+                      π =X                 X −1 mod ℓm .
+                                  0 λ2
+
+But we proved that λ1 ≡ λ2 mod ℓm . Therefore
+                                           
+                        −1 λ1   0      λ1 0
+                n
+               π = XX               =           mod ℓm .
+                             0 λ1       0 λ1
+
+Since π n mod ℓm ∈ GL2 (Z/ℓm Z), the lemma follows.
+
+   ⋆ If ℓ is ramified in OK , then it is possible that the Frobenius action π n
+     is not semisimple modulo ℓm . But recall that we made the assumption
+     that n is an integer coprime to the discriminant ∆K of OK . This
+     implies that for all prime ℓ | ∆K , the power of ℓ dividing ∆πn is
+     bounded independent of n. Therefore we have the following corollary:
+16                                                                         Y. Fu
+
+
+Corollary 3.3. Let S be the set of all primes that divides ∆K . Let n be
+an integer such that for all ℓ ∈ S, (n, ℓ) = 1. Then the number of ℓ-power
+isogenies where ℓ ∈ S is bounded independent of n. In other words, this
+number does not grow with n.
+
+
+   We make the table of classification of the Frobenius action under the
+semisimplicity assumption as follows:
+
+  (a). Assume ℓ, m, n such that χπn mod ℓm is irreducible modulo ℓm . In this
+       case π n acts on E[ℓm ] as a distortion map. I.e., no subgroups Z/ℓm Z
+       is stabilized by π n . Therefore E has no ℓm -isogenies defined over Fqn .
+
+(b.1). Assume ℓ, m, n such that π n is diagonalizable mod ℓm . Moreover, χπn
+       has distinct eigenvalues λ and µ modulo ℓm .In this
+                                                          case, the Frobenius
+                                                    λ 0
+       acts on E[ℓm ] as a matrix conjugates to             and there are two
+                                                     0 µ
+       isogenies of degree ℓm from E which are defined over Fqn , given by E
+       modulo cyclic subgroups generated by the two eigenvectors of λ and
+       µ respectively.
+
+(b.2). Assume ℓ, m, n such that π n is diagonalizable mod ℓm . Moreover, the
+       Frobenius χπn modulo ℓm has one eigenvalue λ of multiplicity two. In    
+                                                                            λ 0
+       this case, the Frobenius acts on E[ℓ ] as a scalar multiple by
+                                               m
+                                                                            0 λ
+       and every ℓm subgroup is stable under π n . Therefore, there are ℓm +
+       ℓm−1 + · · · + 1 ℓ-power isogenies of degree less than or equal to ℓm from
+       E which are defined over Fqn .
+
+(b.3). Assume ℓ, m, n such that π n is diagonalizable mod ℓm . Assume that
+       χπn has distinct eigenvalues λ and µ modulo ℓm but eigenvalues are
+       congruent modulo ℓr for some 1 < r < m.In this        case, the Frobenius
+                                                       λ   0
+       acts on E[ℓr ] as a matrix conjugates to                and there are ℓr +
+                                                       0 λ
+       ℓr−1 + · · · + 1 ℓ-power isogenies of degree less than or equal to ℓm from
+       E which are defined over Fqn .
+
+
+3.2     Horizontal isogenies
+As one may notice, there are a lot of prime power isogenies of E that
+are indeed endomorphisms of E. By the theory of complex multiplications,
+the number of such isogenies is bounded by the class number of OK , see
+Isogeny classes of non-simple abelian surfaces over finite fields           17
+
+
+Theorem 3.6. We give information about when such isogenies arise and use
+the information to bound the total number of isogenies defined over Fqn .
+   We use the classification of the Frobenius action on the ℓ-torsion sub-
+groups to compute each case’s horizontal prime power isogenies.
+
+Definition 3.4. Let f : E → E ′ be an isogeny of degree ℓm . We say f is
+horizontal if End(E) = End(E ′ ).
+
+  Let a be an invertible ideal in End(E). Define the a-torsion subgroup of
+E as
+            E[a] := P ∈ E Fq | σ(P ) = 0 for all σ ∈ a .
+                                 
+
+Let ϕa be an isogeny whose kernel is E[a]. Then the codomain E/E[a] is
+a well-defined elliptic curve. The isogeny ϕa is horizontal, and its degree
+equals the ideal norm of a. We denote by a · E for the isomorphism class of
+the image of ϕa .
+
+Lemma 3.5. Let Eqn be an ordinary elliptic curve over Fqn with the Frobe-
+nius action by π n . Let H(ℓm ) denote the number of horizontal ℓm -isogenies.
+           
+                     n
+           0, if π is irreducible
+           
+ H(ℓm ) = 1, if π n is diagonalizable with one eigenvalue modulo ℓm
+           
+             2, if π n is diagonalizable with two eigenvalues modulo ℓm .
+           
+
+Proof. If ∆πn is not a square modulo ℓm , we are in case (a) where no sub-
+group of order ℓm is stabilized by the action of π n . Therefore no ℓm -isogeny
+is defined over Fqn .
+    Suppose π n is diagonalizable with one eigenvalue modulo ℓm . In that
+case, we are in case (b.2) (and (b.3)), and there is one horizontal isogeny
+given by a = (π n − λ, ℓm ) with norm ℓm . Moreover, ϕa is self-dual.
+    If π n is diagonalizable with two eigenvalues modulo ℓm , we are in case
+(b.1). There are two torsion subgroups of order ℓm , generated by the eigen-
+vector of λ and µ, respectively. The two horizontal isogenies are given by
+the ideals a = (π n − λ, ℓm ) and â = (π n − µ, ℓm ). Furthermore, aâ = (ℓm )
+implying that a and â are the inverse of one another in the class group, thus
+ϕâ is the dual isogeny of ϕa .
+
+
+    Recall that for an elliptic curve E with CM by an order O, horizontal
+ℓ-isogenies correspond to the CM action of an invertible O-ideal of norm ℓ.
+Moreover, let Ellq (O) be the set
+
+                     Ellq (O) := {E/Fq : End(E) ≃ O} .
+18                                                                         Y. Fu
+
+
+Because elliptic curves in Ellq (O) are connected exclusively by horizontal
+cyclic isogenies, the theory of complex multiplication tells us:
+
+Theorem 3.6. Let E be an elliptic curve with endomorphism ring O. Then
+the set of horizontal isogenies forms a principal homogeneous space under
+the class group of O. To be precise, assume the set is non-empty. Then it is
+a principal homogeneous space for the class group Cℓ(O), under the action
+
+(3.1)                    Cℓ(O) × Ellq (O) −→ Ellq (O),
+(3.2)                                (a, E) 7−→ a · E
+
+with cardinality equal to the class number h(O).
+
+Proof. See for example [14, Chapter II].
+
+
+
+3.3     Proof of Theorem 1.2
+Fix an ordinary elliptic curve E over Fq as in the previous context. Assume
+End(E) = O. We compute the size of I(q n , E), which can be interpreted as
+the number of certain cyclic subgroups. We consider two kinds of subgroups;
+one is that the subgroups are the kernel of some horizontal isogenies, and
+the other is where the subgroups define non-horizontal isogenies.
+
+   Let {ℓi }, 1 ≤ i ≤ k be the set of prime divisors of ∆πn which are
+unramified in OK . For each i, let mi be the maximal integer such that
+ℓ2m | ∆πn . By Lemma 3.2, the q n -Frobenius action is diagonalizable and
+the classification (b.2) tells us that every ℓj -subgroup, 1 ≤ j ≤ m is defined
+over Fqn . For ordinary elliptic curves, ∆πn ̸= 0, so only finitely many primes
+divide ∆πn .
+
+Lemma 3.7. We have
+                                         k
+                                         Y
+                            N (q , E) ≍ ( ℓm
+                                 n           i 1−ϵ
+                                           i )     .
+                                            i=1
+
+Proof. Denote by Ellq,as/ds (O) the isomorphism classes of elliptic curves that
+admit an ascending/descending isogeny to E. Thus
+
+                    N (q n , E) = | Ellq,as/ds (O)| + | Ellq (O)|.
+
+Since we have the assumptions on n, by Lemma 3.2, π n is diagonalizable
+modulo any power of ℓ1 , · · · , ℓk , and by Corollary 3.3, the number of ramified
+Isogeny classes of non-simple abelian surfaces over finite fields            19
+
+
+prime-power isogenies does not grow with n. Thus we only have to consider
+isogenies from cases where the Frobenius action is diagonal, i.e., the num-
+ber of isogenies grows with n. By Theorem 3.6, the number of horizontal
+isogenies | Ellq (O)| = h(O) is a fixed number once we fix E.
+   The number of non-horizontal isogenies is roughly the number of cyclic
+subgroups of order less than or equal to ℓm 1 · · · ℓk , up to minus h(O). This
+                                              1      mk
+
+is because Lemma 3.5 implies that if ∆πn ≡ 0 mod ℓm , there is always
+a horizontal ℓ-power isogeny, and Theorem 3.6 tells us there are at most
+h(O) horizontal isogenies come from this form. By Theorem 2.5, For any
+cyclic subgroup G of Z/ℓm  1 · · · ℓk Z, there are at most (ℓ1 · · · ℓk ) cyclic
+                            1       mk                         m1     mk ϵ
+
+subgroups that give quotient curves isomorphic to E/G. Therefore
+                        k
+                        Y
+(3.3)           n
+            N (q , E) =   (ℓm    mi −1
+                            i + ℓi
+                             i
+                                       + · · · + ℓ)/(ℓm        mk ϵ
+                                                      1 · · · ℓk )
+                                                       1
+
+
+                         i=1
+(3.4)                  ≍ (ℓm        mk 1−ϵ
+                           1 · · · ℓk )
+                             1
+
+
+
+
+Proof of Theorem 1.2. Lemma 3.7 asserts that we can write N (q n , E) as a
+product of ℓm
+            1 , · · · , ℓk ; on the other hand, for all but finitely many n, the
+              1          mk
+
+product well approximates the square root of ∆πn . Applying [4, Lemma 5.4],
+we get
+                             k
+                            Y           1     n
+                                ℓm
+                                 i ≍ ∆π n ≍ q
+                                   i    2     2
+                                                (1+o(1))
+                                                         .
+                          i=1
+
+The theorem follows.
+
+
+
+3.4     Lower bound for the number of almost ordinary
+        split surfaces
+3.4.1   q n is a square
+
+Let A = E × Ess be an abelian surface defined over Fq , with the assumption
+that E is the same ordinary elliptic curve as in the previous section. The
+Frobenius πAn acts on the ℓ-adic Tate modules of A by a conjugacy to
+                              n             
+                               π        0
+                                  q n/2 0 
+                                0
+                                     0 q n/2
+
+where π n is the Frobenius of E over Fqn . For the set of prime divisors of ∆πn
+which are unramified in OK and positive integers n such that (n, ∆K ) =
+20                                                                                 Y. Fu
+
+
+1, we want to count the number of inequivalent maximal isotropic planes
+defined over Fqn . By definition of mi , for each 1 ≤ i ≤ k, πAn acts as a scalar
+on A[ℓmi ]. Corollary 2.12 together with the equality
+         i
+
+
+                                 k
+                                                n
+                                 Y
+                                        ℓm
+                                         i ≍ q
+                                           i   2
+                                                 (1+o(1))
+
+                                  i=1
+
+indicate that for all but finitely many n, we have
+
+(3.5)               N (q n , A) ≫ ((ℓm        mk 2−ϵ
+                                     1 · · · ℓk )
+                                      1
+                                                     ) = q n(1+o(1)) .
+
+3.4.2    q n is not a square
+
+We will use the techniques of [1] to obtain a lower bound of the same shape
+as in (3.5). Let Ess
+                   ′
+                     be an elliptic curve over Fqn isogenous to Ess and let E ′
+be an elliptic curve over Fqn isogenous to E. For every n ≥ 1, recall that tn
+is the trace of E over Fqn and ∆n = t2n − 4q n . Take an integer d that divides
+the difference of tn and the trace of Ess and let
+
+                                  η : E ′ [d] → Ess
+                                                 ′
+                                                    [d]
+
+be an anti-isometry with respect to the product of the Weil pairings. Due
+to the fact that if η is an anti-isometry, then the graph G of η is a max-
+imal isotropic subgroup of (E ′ × Ess         ′
+                                                )[d] and the descending property of
+the canonical principal polarization on E ′ × Ess          ′
+                                                             ([9, Corollary to Theorem
+2]), the quotient E ′ × Ess    ′
+                                 / Graph(η) is a principal polarized abelian sur-
+face which is split and almost ordinary. Frey and Kani [7] show that every
+principally polarized abelian surface that is isogenous to a product of two
+elliptic curves arises in this way; furthermore, if the surface is not isogenous
+to the square of an elliptic curve, then the (E ′ , Ess        ′
+                                                                 , d, η) that give rise to
+E × Ess / Graph(η) are unique up to isomorphism and up to interchanging
+  ′     ′
+
+the triple (E ′ , Ess
+                   ′
+                      , d, η) with (E ′ , Ess
+                                           ′
+                                              , d, η −1 ).
+    Using this fact, Achter and Howe [1] converted the problem of counting
+such abelian surfaces over Fqn into counting the size of the isogeny classes
+of E and Ess over Fqn and then for each divisor d of the difference of traces
+count the number of such anti-isometries.
+    We have already seen that the number of possible Ess              ′
+                                                                         is h(−p) and the
+number of possible E is the Kronecker class number of ∆n . Suppose q n is
+                            ′
+
+not a square. By [1, Table 1], when p ̸= 2, 3 the trace of Ess is equal to 0.
+So the difference of traces is tn .
+    The Weil pairing yields a map
+
+                  m : Isom1 (E[n], F [n]) → Aut µn ∼
+                                                   = (Z/nZ)× .
+Isogeny classes of non-simple abelian surfaces over finite fields                21
+
+
+For every i ∈ (Z/nZ)× , let Isomi (E[n], F [n]) be the set m−1 (i), so that
+
+                                Isom1 (E[n], F [n])
+
+consists of the group scheme isomorphisms that respect the Weil pairing,
+and Isom−1 (E[n], F [n]) consists of the anti-isometries from E[n] to itself.
+For a prime power ℓk coprime to q, we say that two elliptic curves E and F
+on Fqn are of the same symplectic type modulo ℓk if there is an isomorphism
+E[ℓk ] → F [ℓk ] of group schemes that respects the Weil pairing. In other
+words, Isom1 (E[ℓk ], F [ℓk ]) is nonepmty.
+   Let ℓ be an odd prime divisor of tn and let k be a positive integer such
+that ℓk | tn and ℓk+1 ∤ tn . Since E is ordinary, ℓ is coprime to q. We have
+
+                               0 ≡ tn ̸≡ 4q mod ℓk
+
+Therefore, m : Aut(E[ℓk ]) → Aut µℓk is surjective, so there is an isometry
+between E[ℓk ] and F [ℓk ] for any two elliptic curves in the isogeny classes of
+E and Ess . Moreover, denote by t(E) the trace of an elliptic curve E, all
+elliptic curves E/Fqn with t(E) ≡ tn ≡ 0 mod ℓ are of the same symplectic
+type modulo ℓk .
+
+Lemma 3.8. Suppose −1 is a square modulo tn . Then there are at least
+o(φ(tn )) elements of Isom−1 (E ′ [ℓ], Ess
+                                        ′
+                                           [ℓ]).
+
+Proof. We have shown that for any largest odd prime power ℓk that divides
+tn the set Isom1 (E ′ [ℓk ], Ess
+                              ′
+                                 [ℓk ]) is nonempty, i.e., there is an isometry
+
+                              ηℓk : E ′ [ℓk ] → Ess
+                                                 ′
+                                                    [ℓk ].
+
+Therefore, we have an isometry η : E ′ [tn ] → Ess
+                                                ′
+                                                   [tn ]. Let b be an integer
+such that b ≡ −1 mod tn . Then bη is an anti-isometry, so
+           2
+
+
+
+                             Isom−1 (E ′ [tn ], Ess
+                                                 ′
+                                                    [tn ])
+
+is nonempty. By [1, Proposition 4.3 ],
+
+                            # Aut E ′ [tn ] ≥ g 2 φ(tn )2
+
+where g is either 1 or 2 because the divisors d we consider here are coprime
+to ∆n . So # Isom1 (E ′ [tn ], E ′ [tn ]) is at least o(φ(tn )), and it follows that
+there are at least this many elements of Isom−1 (E ′ [tn ], Ess   ′
+                                                                    [tn ]).
+22                                                                              Y. Fu
+
+
+   Putting it all together, we get a lower bound of the form (up to logarith-
+mic factors)
+                             h(−p)H(∆n )φ(tn ).
+    Bombieri and Katz [5] showed that the Frobenius trace of an ordinary
+elliptic curve over Fqn has lower bound
+                                  2           37
+                         |tn | ≥ ( ) · q n/2−2 log(2n)
+                                  π
+                                   √
+and Hasse showed that |tn | ≤ 2 q n . According to Achter and Howe [1,
+Lemma 4.4], the Kronecker class number H(∆n ) grows like |t2n − 4q n | ∼
+                                                              p
+ √
+2 q n up to (at worst) logarithmic factors. Therefore, the lower bound is in
+the desired form
+                                O(q n(1+o(1)) ).
+
+
+Appendix A                 Upper bound for almost ordinary
+                           split surfaces
+A.1       q n is not a square
+Given (E ′ , Ess
+              ′
+                 , d | tn ) as in the previous context, Achter and Howe give an
+upper bound on the number of anti-isometries from E ′ [d] to Ess    ′
+                                                                      [d]:
+Lemma A.1. [1, Lemma 6.4] Fix an elliptic curve E/Fqn and a stratum S
+of elliptic curves over Fqn . Let n be a positive integer. Suppose that either
+S is ordinary, or that a (S) = 0 and q is a nonsquare. If Isom−1 (E, S, n) is
+nonempty then gcd (n, frel (E)) = gcd (n, frel (S)), and we have
+
+
+        # Isom−1 (E, S, n) ≤ 2ψ(n)h (OS ) gcd (n, frel (E)) gcd (n, frel (S))
+
+     In particular, if frel (E) ̸= 0, then
+
+                 # Isom−1 (E, S, n) ≤ 2ψ(n)h (OS ) frel (E)frel (S).
+Here frel (E) is the relative conductor of E defined in [1, Section 4].
+   In the present case, the relative conductors are either 1 or 2 due to the
+values of d we consider are coprime to ∆n . The lemma leads to an upper
+bound of the form
+                             h(−p)H(∆n )φ(tn )
+These estimates of size of |tn | and H(∆n ) yields the upper bound
+
+                                    O(q n(1+o(1)) ).
+Isogeny classes of non-simple abelian surfaces over finite fields                   23
+
+
+A.2      q n is a square
+Using the techniques in [1], we obtain a proof of the upper bound when q n
+is a square. In this case, the Frobenius acts as a constant on Ess      ′
+                                                                          [d] for p ∤ d
+whose trace is either 2q  n/2
+                              or −2q . n/2
+
+    The difference a(E ) − a(Ess
+                        ′        ′
+                                   ) is either rn = tn − 2q n/2 or sn = tn + 2q n/2 .
+Let d be a divisor of rn or sn . The set Isom−1 (E ′ [d], Ess ′
+                                                                [d]) is nonempty if
+and only if the Frobenius action on E [d] is also a constant. This implies the
+                                           ′
+
+discriminant of End(E ′ ) divides rn /d2 or sn /d2 . This inspires us to study
+the largest square factor of rn and sn .
+    First we notice that Let ∆1 be the fundamental discriminant of OK . We
+can write
+                                    ∆n = f2n ∆1
+where fn is the conductor. Let fn = Rn Sn be the factorization of the con-
+ductor so that the square part of rn is Rn2 and the square part of sn is Sn2
+up to a possible factor of gcd(rn , sn ) which divides 4.
+     By Lemma 2.3, the maximal number of possible anti-isometries from
+E [d] to Ess
+   ′      ′
+             [d] is O(d3 ), so an upper bound for the total number of (E ′ , Ess
+                                                                              ′
+                                                                                 , d, η)
+is                     X                     X
+                             d3 H(∆n /d2 ) +   d3 H(∆n /d2 )
+                       d|Rn                  d|Sn
+
+and is
+                                 (Rn2 + Sn2 )H(∆n )
+up to logarithmic factors. So the number we are counting is essentially
+
+                        (|rn | + |sn |)H(∆n ) = 4q n/2 H(∆n )
+
+which yields the desired upper bound.
+    Finally, we remark that if the number of anti-isometries from E ′ [d] to
+  ′
+Ess [d] is on the order of d3 , then the argument above would give another
+proof of the lower bound in Theorem 1.1.
+
+Acknowledgements
+The author wishes to thank Ananth Shankar for encouraging her to think
+about this question and also for helpful conversations throughout this project.
+We are very grateful to Tonghai Yang for many helpful discussions.
+   Y.F. is partially supported by the NSF grant DMS−2100436.
+24                                                                     Y. Fu
+
+
+References
+ [1] Jeffrey Achter and Everett Howe. “Split abelian surfaces over finite
+     fields and reductions of genus-2 curves”. In: Algebra & Number Theory
+     11.1 (2017), pp. 39 –76. doi: 10.2140/ant.2017.11.39. url: https:
+     //doi.org/10.2140/ant.2017.11.39.
+ [2] Jeffrey Achter and Cassie Williams. “Local Heuristics and an Exact
+     Formula for Abelian Surfaces Over Finite Fields”. In: Canadian Math-
+     ematical Bulletin 58 (Mar. 2014). doi: 10.4153/CMB-2015-050-8.
+ [3] Jeffrey D. Achter and Clifton L.R. Cunningham. “Isogeny Classes of
+     Hilbert–Blumenthal Abelian Varieties over Finite Fields”. In: Journal
+     of Number Theory 92.2 (2002), pp. 272–303. issn: 0022-314X. doi:
+     https://doi.org/10.1006/jnth.2001.2716. url: https://www.
+     sciencedirect.com/science/article/pii/S0022314X01927167.
+ [4] Tejasi Bhatnagar and Yu Fu. Abelian varieties with real multiplication:
+     classification and isogeny classes over finite fields. 2025. arXiv: 2308.
+     11105 [math.NT]. url: https://arxiv.org/abs/2308.11105.
+ [5] Enrico Bombieri and Nicholas M. Katz. “A Note on lower bounds for
+     Frobenius traces”. In: Enseign. Math. 56.3/4 (2010), 203–227. doi:
+     10.4171/LEM/56-3-1.
+ [6] Pierre Deligne. “Variétés abéliennes ordinaires sur un corps fini”. In:
+     Inventiones mathematicae 8.3 (1969), pp. 238–243. issn: 1432-1297.
+     doi: 10 . 1007 / BF01406076. url: https : / / doi . org / 10 . 1007 /
+     BF01406076.
+ [7] Gerhard Frey and Ernst Kani. Curves of genus 2 covering elliptic
+     curves and an arithmetical application", bookTitle="Arithmetic Alge-
+     braic Geometry. Birkhäuser Boston, 1991, pp. 153–176. isbn: 978-1-
+     4612-0457-2. doi: 10.1007/978- 1- 4612- 0457- 2_7. url: https:
+     //doi.org/10.1007/978-1-4612-0457-2_7.
+ [8] H. W. Lenstra. “Factoring Integers with Elliptic Curves”. In: Annals of
+     Mathematics 126.3 (1987), pp. 649–673. issn: 0003486X. url: http:
+     //www.jstor.org/stable/1971363 (visited on 05/06/2023).
+ [9] David Mumford. Abelian varieties. English. Vol. 5. Tata Inst. Fundam.
+     Res., Stud. Math. London: Oxford University Press, 1970.
+[10] Abhishek Oswal and Ananth N. Shankar. “Almost ordinary abelian
+     varieties over finite fields”. In: Journal of the London Mathematical
+     Society 101.3 (2020), pp. 923–937. doi: https://doi.org/10.1112/
+     jlms.12291. eprint: https://londmathsoc.onlinelibrary.wiley.
+     com/doi/pdf/10.1112/jlms.12291. url: https://londmathsoc.
+     onlinelibrary.wiley.com/doi/abs/10.1112/jlms.12291.
+Isogeny classes of non-simple abelian surfaces over finite fields        25
+
+
+[11] Damien Robert. “Fonctions thêta et applications à la cryptographie”.
+     Theses. Université Henri Poincaré - Nancy I, July 2010. url: https:
+     //tel.archives-ouvertes.fr/tel-00528942.
+[12] ANANTH N. SHANKAR and JACOB TSIMERMAN. “UNLIKELY
+     INTERSECTIONS IN FINITE CHARACTERISTIC”. In: Forum of
+     Mathematics, Sigma 6 (2018), e13. doi: 10.1017/fms.2018.15.
+[13] J.H. Silverman. The Arithmetic of Elliptic Curves. Graduate Texts in
+     Mathematics. Springer New York, 2009. isbn: 9780387094946. url:
+     https://books.google.com/books?id=Z90CA\_EUCCkC.
+[14] Joseph H. Silverman. Advanced Topics in the Arithmetic of Elliptic
+     Curves. 1994.
+[15] William C. Waterhouse. “Abelian varieties over finite fields”. en. In:
+     Annales scientifiques de l’École Normale Supérieure Ser. 4, 2.4 (1969),
+     pp. 521–560. doi: 10.24033/asens.1183. url: http://www.numdam.
+     org/articles/10.24033/asens.1183/.
+

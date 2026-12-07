@@ -282,13 +282,14 @@ fn clear_block(
     let suffix = words - first_word;
     let n_tables = b.div_ceil(bits);
     let table_size = 1usize << bits;
-    table.clear();
     table.resize(n_tables * table_size * suffix, 0);
     // Gray-code tables: entry g of table t is the XOR of the pivots whose
     // bits within the table's group are set in g.
     for t in 0..n_tables {
         let group = &pivot_cols[t * bits..((t + 1) * bits).min(b)];
         let base = t * table_size * suffix;
+        // Every nonzero entry used by this group is overwritten below.
+        table[base..base + suffix].fill(0);
         for g in 1usize..(1 << group.len()) {
             let low_bit = g.trailing_zeros() as usize;
             let prev = g & (g - 1);
@@ -315,13 +316,17 @@ fn clear_block(
         if pattern == 0 {
             return 0;
         }
-        let mut idx = [0usize; 4];
-        for (t, slot) in idx.iter_mut().enumerate().take(n_tables) {
+        let mut offsets = [0usize; 4];
+        let mut used = 0;
+        for t in 0..n_tables {
             let g = (pattern >> (t * bits)) as usize & (table_size - 1);
-            *slot = t * table_size * suffix + g * suffix;
+            if g != 0 {
+                offsets[used] = (t * table_size + g) * suffix;
+                used += 1;
+            }
         }
         let dst = &mut row[first_word..words];
-        let used = xor_entries(dst, table, &idx[..n_tables], suffix, table_size, simd);
+        xor_entries(dst, table, &offsets[..used], suffix, simd);
         used as u64 * suffix as u64
     };
     let (head, tail) = matrix.split_at_mut(block_start);
@@ -343,37 +348,18 @@ fn clear_block(
     }
 }
 
-/// `dst ^= table[o]` for every offset `o` whose entry is not the zero
-/// entry of its table; returns how many entries were applied.
+/// Apply the nonzero table entries selected by the pivot bits.
 #[inline]
-fn xor_entries(
-    dst: &mut [u64],
-    table: &[u64],
-    offsets: &[usize],
-    suffix: usize,
-    table_size: usize,
-    simd: bool,
-) -> usize {
-    // Offsets pointing at entry 0 of a table are zero rows: skip them.
-    let mut live = [0usize; 4];
-    let mut n = 0;
-    for &o in offsets {
-        if !(o / suffix).is_multiple_of(table_size) {
-            live[n] = o;
-            n += 1;
-        }
-    }
-    let live = &live[..n];
+fn xor_entries(dst: &mut [u64], table: &[u64], offsets: &[usize], suffix: usize, simd: bool) {
     #[cfg(all(target_arch = "x86_64", suite_avx512))]
     if simd {
         // SAFETY: `simd` is only true when `simd_available()` said the CPU
         // has AVX-512F.
-        unsafe { xor_entries_avx512(dst, table, live, suffix) };
-        return n;
+        unsafe { xor_entries_avx512(dst, table, offsets, suffix) };
+        return;
     }
     let _ = simd;
-    xor_entries_generic(dst, table, live, suffix);
-    n
+    xor_entries_generic(dst, table, offsets, suffix);
 }
 
 #[inline(always)]

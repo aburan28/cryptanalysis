@@ -206,7 +206,7 @@ impl JacobiSumCurve {
     pub fn validate(&self, p: u64) -> Result<(), HgError> {
         self.genus()?;
         if p == 2 || p >= (1u64 << 32) || !is_prime_u64(p) {
-            return Err(HgError::BadPrime(p));
+            return Err(HgError::BadPrime(p.to_string()));
         }
         let l = self.required_modulus();
         if l > u16::MAX as u64 {
@@ -218,7 +218,7 @@ impl JacobiSumCurve {
         match *self {
             Self::PowerSum { m, n, a } => {
                 if (m as u64).is_multiple_of(p) || (n as u64).is_multiple_of(p) {
-                    return Err(HgError::BadPrime(p));
+                    return Err(HgError::BadPrime(p.to_string()));
                 }
                 if a.is_multiple_of(p) {
                     return Err(HgError::BadCurve("PowerSum needs a != 0 mod p"));
@@ -226,7 +226,7 @@ impl JacobiSumCurve {
             }
             Self::ThreePoint { m, .. } => {
                 if (m as u64).is_multiple_of(p) {
-                    return Err(HgError::BadPrime(p));
+                    return Err(HgError::BadPrime(p.to_string()));
                 }
             }
         }
@@ -686,7 +686,7 @@ fn abs_diff_big(a: &BigUint, b: &BigUint) -> BigUint {
 }
 
 /// Brent's Pollard rho on a composite `n`; consumes `budget` steps.
-fn rho_brent(n: &BigUint, budget: &mut u64) -> Option<BigUint> {
+pub(crate) fn rho_brent(n: &BigUint, budget: &mut u64) -> Option<BigUint> {
     if n.is_even() {
         return Some(BigUint::from(2u32));
     }
@@ -853,7 +853,10 @@ mod tests {
             a_curve(2, 5, 1).validate(13),
             Err(HgError::Unsupported("p is not 1 mod the required modulus"))
         );
-        assert_eq!(a_curve(2, 5, 1).validate(21), Err(HgError::BadPrime(21)));
+        assert_eq!(
+            a_curve(2, 5, 1).validate(21),
+            Err(HgError::BadPrime("21".to_string()))
+        );
         assert!(matches!(
             a_curve(2, 5, 11).validate(11),
             Err(HgError::BadCurve(_))

@@ -62,7 +62,7 @@ use rand::RngCore;
 
 use super::cantor::hash_polys;
 use super::ext::{mth_roots, Fq};
-use super::fp::Fp;
+use super::fp::{Fe, Fp};
 use super::poly::Poly;
 use super::{HgError, JacobianGroup};
 
@@ -86,7 +86,7 @@ pub struct SuperellipticCurve {
     /// Diagonal of the different `𝔇`.
     pub different_diag: Vec<Poly>,
     /// `m⁻¹ mod p`.
-    pub m_inv: u64,
+    pub m_inv: Fe,
     pub genus: u32,
     ops: Cell<u64>,
     different_two_gens: std::sync::OnceLock<(Elt, Elt)>,
@@ -148,7 +148,7 @@ impl SuperellipticCurve {
         if m < 2 {
             return Err(HgError::BadCurve("m must be at least 2"));
         }
-        if field.p().is_multiple_of(m as u64) || (m as u64).is_multiple_of(field.p()) {
+        if field.reduce_u64(m as u64).is_zero() {
             return Err(HgError::BadCurve("p must not divide m"));
         }
         if factors.is_empty() {
@@ -226,7 +226,7 @@ impl SuperellipticCurve {
             different_diag.push(dj);
         }
         let m_inv = field
-            .inv(m as u64 % field.p())
+            .inv(field.reduce_u64(m as u64))
             .ok_or(HgError::BadCurve("m invertible"))?;
         let genus = ((m as usize - 1) * (s - 1) / 2) as u32;
         Ok(Self {
@@ -589,12 +589,12 @@ impl SuperellipticCurve {
                 seed = seed
                     .wrapping_mul(6364136223846793005)
                     .wrapping_add(1442695040888963407);
-                let c0 = (seed >> 33) % k.p();
+                let c0 = k.reduce_u64(seed >> 33);
                 seed = seed
                     .wrapping_mul(6364136223846793005)
                     .wrapping_add(1442695040888963407);
-                let c1 = (seed >> 33) % k.p();
-                let c = Poly::from_coeffs(vec![c0, c1], k);
+                let c1 = k.reduce_u64(seed >> 33);
+                let c = Poly::from_fe(vec![c0, c1], k);
                 if c.is_zero() {
                     continue;
                 }
@@ -840,6 +840,27 @@ impl SuperellipticCurve {
         self.reduce_once(&self.reduce_once(ideal))
     }
 
+    /// The ring automorphism `φ_ζ : y ↦ ζ y` (`ζ` an `m`-th root of unity
+    /// in `F_q`) applied to an ideal: in the basis `b_j = y^j / D_j`,
+    /// `φ_ζ(b_j) = ζ^j b_j`, so the `j`-th coordinate of every generator is
+    /// scaled by `ζ^j = zeta_pows[j]`; the scaled generators are re-reduced
+    /// to a canonical ideal. `φ_ζ(I)` is again an ideal because `φ_ζ` fixes
+    /// the order `O` (`y^m = F` has coefficients in `x` only).
+    pub fn scale_y(&self, ideal: &Ideal, zeta_pows: &[Fe]) -> Ideal {
+        let k = &self.field;
+        let gens: Vec<Elt> = ideal
+            .rows
+            .iter()
+            .map(|row| {
+                row.iter()
+                    .enumerate()
+                    .map(|(j, p)| p.mul_scalar(zeta_pows[j], k))
+                    .collect()
+            })
+            .collect();
+        self.canonical(&self.hnf(gens))
+    }
+
     // ── Places ─────────────────────────────────────────────────────────
 
     /// Places (prime ideals of residue degree one over `π`) above the monic
@@ -900,7 +921,7 @@ impl SuperellipticCurve {
     /// `v_π(N(I)) = c`; lifts `r` to a root modulo `π^a` by Newton's method.
     pub fn valuation_unramified(&self, ideal: &Ideal, pi: &Poly, r: &Poly, c: usize) -> usize {
         let k = &self.field;
-        let m_poly = Poly::constant(self.m as u64 % k.p());
+        let m_poly = Poly::constant(k.reduce_u64(self.m as u64));
         let mut modulus = pi.clone();
         let mut root = r.rem(pi, k);
         let mut a = 0usize;
@@ -1018,6 +1039,75 @@ impl SuperellipticCurve {
     pub fn is_canonical(&self, a: &Ideal) -> bool {
         a.degree() <= self.genus as usize && self.canonical(a) == *a
     }
+
+    /// The ideal `(u, y − v)` of the effective divisor `{u(x) = 0, y = v(x)}`
+    /// (Mumford-style), checked: `u` monic of positive degree and prime to
+    /// `F`, and `v^m ≡ F (mod u)`. Prime to `F`, every root of `u` is a simple
+    /// root of `t^m − F`, so `(u, y − v)` has norm `u`; its class is
+    /// `[D − deg u·∞]`.
+    pub fn ideal_of_typical(&self, u: &Poly, v: &Poly) -> Result<Ideal, HgError> {
+        let k = &self.field;
+        if u.degree().unwrap_or(0) == 0 || !u.is_monic() {
+            return Err(HgError::BadDivisor("u must be monic of positive degree"));
+        }
+        if !u.gcd(&self.big_f, k).is_one() {
+            return Err(HgError::BadDivisor(
+                "u must be prime to F (a ramified place has no (u, y - v) form)",
+            ));
+        }
+        let v = v.rem(u, k);
+        let vm = v.powmod(&num_bigint::BigUint::from(self.m), u, k);
+        if !vm.sub(&self.big_f.rem(u, k), k).rem(u, k).is_zero() {
+            return Err(HgError::BadDivisor("u does not divide v^m - F"));
+        }
+        let ideal = self.ideal_from_generators_mod(&[self.elt_poly(u), self.y_minus(&v)], Some(u));
+        if ideal.degree() != u.deg() as usize {
+            return Err(HgError::BadDivisor("(u, y - v) does not have norm u"));
+        }
+        Ok(ideal)
+    }
+
+    /// `(u, v)` with `I = (u, y − v)` when `I` has that form (every place
+    /// prime to `F`, at most one place above each irreducible factor of
+    /// `N(I)`), else `None`. Checked by rebuilding the ideal.
+    pub fn typical_of(&self, ideal: &Ideal) -> Option<(Poly, Poly)> {
+        let k = &self.field;
+        let m = self.mm();
+        if m < 2 || ideal.rows.len() != m || ideal.is_unit() {
+            return None;
+        }
+        // The HNF is upper triangular with the norm `u` in the last column:
+        // row `i < m − 1` is `b_i + a_i b_{m−1}`. When `I = (u, y − v)`,
+        // `O/I = F_q[x]/(u)` and `t`, the image of `b_{m−1}`, generates it:
+        // `1 = −a₀ t`, `b₁ = −a₁ t` (or `t` when `m = 2`), `y = D₁ b₁`.
+        let last = m - 1;
+        let rows = &ideal.rows;
+        let u = rows[last][last].clone();
+        let unit_rows =
+            (0..last).all(|i| rows[i][i].is_one() && (i + 1..last).all(|j| rows[i][j].is_zero()));
+        if !unit_rows || u.degree().unwrap_or(0) == 0 {
+            return None;
+        }
+        let t = rows[0][last].neg(k).inv_mod(&u, k)?;
+        let b1 = if last == 1 {
+            t
+        } else {
+            Poly::mulmod(&rows[1][last].neg(k), &t, &u, k)
+        };
+        let v = Poly::mulmod(&self.denominators[1], &b1, &u, k);
+        let rebuilt = self.ideal_of_typical(&u, &v).ok()?;
+        (rebuilt == *ideal).then_some((u, v))
+    }
+
+    /// The element `y − v`.
+    fn y_minus(&self, v: &Poly) -> Elt {
+        let k = &self.field;
+        let m = self.mm();
+        let mut e = vec![Poly::zero(); m];
+        e[0] = v.neg(k);
+        e[1 % m].add_assign(&self.denominators[1 % m], k);
+        e
+    }
 }
 
 fn gcd_u64(mut a: u64, mut b: u64) -> u64 {
@@ -1030,7 +1120,7 @@ fn gcd_u64(mut a: u64, mut b: u64) -> u64 {
 }
 
 /// Determinant over `F_p[x]` by Laplace expansion for `n ≤ 2`, Bareiss otherwise.
-fn det_poly(a: &[Vec<Poly>], k: &Fp) -> Poly {
+pub(crate) fn det_poly(a: &[Vec<Poly>], k: &Fp) -> Poly {
     let n = a.len();
     match n {
         0 => Poly::one(),
@@ -1106,6 +1196,10 @@ impl JacobianGroup for SuperellipticCurve {
 
     fn group_ops(&self) -> u64 {
         self.ops.get()
+    }
+
+    fn set_group_ops(&self, n: u64) {
+        self.ops.set(n);
     }
 }
 
@@ -1290,7 +1384,7 @@ mod tests {
         // Build P1^2 · P2 for two distinct unramified degree-1 primes and read the exponents back.
         let mut primes = Vec::new();
         for a in 0..13u64 {
-            let pi = Poly::from_coeffs(vec![k.neg(a), 1], &k);
+            let pi = Poly::from_fe(vec![k.neg(a), Fe::ONE], &k);
             for (ideal, r) in c.places_above(&pi, &mut rng) {
                 if !r.is_zero() || !c.big_f.rem(&pi, &k).is_zero() {
                     primes.push((pi.clone(), r, ideal));

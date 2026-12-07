@@ -1,0 +1,82 @@
+{
+  "bound_lines": null,
+  "bound_walk": null,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": null,
+  "line_relations": {
+    "degree": 8,
+    "note": "lines leave as many points as the walk: no smoothness gain, but no group operation per trial",
+    "residual_degree": 8,
+    "walk_degree": 8
+  },
+  "operation": "hec-inspect",
+  "order": "241097682819610340447450814541601545972057602081216737518048071654367388096676767613282083042322365776982144467059370218376633163121317623135126963182162860953804854989617906394780288027571353968163468743289808697687882816736477127354629568493372799631548710641860840684852357988436924819187846340309725565752005474661999581257947077068554773681810025072958111014331224299072353002963884021181309255762053369981513080672250268792237253993484706919945935225774843215148742389890029100778953345703648267771541084514072435274579435002780870422321650821970673432302434170527715170990610987546418048008776299715329856642",
+  "order_bits": 2041,
+  "order_source": "supersingular closed form #Jac = p^g + 1, checked by h·R = 0",
+  "pcc": "unverified",
+  "plan_lines": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "line_capacity": null,
+      "line_smooth_probability": 0.0000248015873015873,
+      "places_estimate": 6.277317994256631e+76,
+      "predicted_trials": 1.2655073076421367e+81,
+      "score": 1.5392469219147692e+151,
+      "use_lines": false,
+      "walk_smooth_probability": 0.0000248015873015873
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 6.277317994256631e+76,
+      "predicted_trials": 1.2655073076421367e+81,
+      "score": 1.5392469219147692e+151,
+      "use_lines": false,
+      "walk_smooth_probability": 0.0000248015873015873
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": {
+    "expected_group_ops": 9.633936659035987e+35,
+    "log2_expected_group_ops": 119.53560875961875,
+    "predicted": "1.183e25 years",
+    "predicted_seconds": 3.734347773066851e+32,
+    "seconds_per_group_op": 0.00038762428125
+  },
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "curve": "y^2 = x^17 + 56046911183664054135556011252094260097223566221576601093959321884228958312901 over F_62773179942566311611768648427533939206736984702800808185674881753341402668817 [#Jac = p^g + 1 (y^2 = x^(2g+1) + a, 2g+1 prime, p a primitive root mod 2g+1), n-first construction; supersingular, so the embedding degree is at most 2g (a known-order test instance, not a hard one)]",
+    "deg_f": 17,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "genus": 8,
+    "line_degree": 8,
+    "line_residual_degree": 8,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "p": "62773179942566311611768648427533939206736984702800808185674881753341402668817",
+    "plane_quartic": false,
+    "source": "supersingular"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7cc98006420bfc33e0923a8bd8a82e2a2848135b2f460deb3fca14a3c706f042",
+    "git_commit": "d9d0f0cb28f349a18584e10484de08490cd9a37d",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": {
+    "n": "1181728451577113067809176811149669323323692559029987788698243217445180561",
+    "n_bits": 240
+  }
+}

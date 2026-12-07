@@ -1,0 +1,3 @@
+T_11 S T_23 Dshear13 T_01 T_33 T_00
+Dshear02 T_00 S T_13 T_03 T_00
+Dshear03 T_01 S T_22 T_11 T_00

@@ -1,0 +1,306 @@
+{
+  "curve_draws": 1,
+  "factor_base": {
+    "bound": 1,
+    "by_degree": [
+      0,
+      978
+    ],
+    "group_ops": 0,
+    "limit": 0,
+    "seconds": 7.819e-6,
+    "size": 978,
+    "size_before_limit": 978
+  },
+  "field_ops": {
+    "c_j": {
+      "add_inv": 397.109375,
+      "add_mul": 32281.375,
+      "double_inv": 378.5,
+      "double_mul": 32024.125,
+      "sample": 64
+    },
+    "counted": "products and inversions in F_q on the calling thread (fp::FieldOps): factor base (built and ordered), relations with the descent and the check of the solution, replay; linear algebra is in Z/N and counted as linear_algebra.stats.mulmods",
+    "factor_base": {
+      "inv": 365990,
+      "mul": 4481037
+    },
+    "index_calculus": {
+      "inv": 1436014,
+      "mul": 83211229
+    },
+    "index_calculus_in_additions": 2577.685399088484,
+    "not_counted": "inversions are not converted to products; point counting, BSGS orders and lattice minors (set-up, partly on rayon workers) are outside the phases",
+    "relations": {
+      "inv": 1070024,
+      "mul": 78730192
+    },
+    "replay": {
+      "inv": 458884,
+      "mul": 31295506
+    },
+    "rho": null,
+    "rho_in_additions": null
+  },
+  "group": {
+    "n": "9508669",
+    "n_bits": 24,
+    "order": "1007205763825",
+    "order_bits": 40,
+    "order_phase": null,
+    "order_source": "baby-step giant-step in the Hasse-Weil interval narrowed by point counts over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' order lcm in the interval)"
+  },
+  "index_calculus": {
+    "group_ops": 2429,
+    "matches_planted": null,
+    "recovered": "5923651",
+    "trials": 4633,
+    "verified": true
+  },
+  "instance": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            540,
+            467,
+            298,
+            561
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            555,
+            335,
+            143,
+            703
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            253,
+            892,
+            552,
+            628,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          253,
+          892,
+          552,
+          628,
+          1
+        ],
+        "v": [
+          226,
+          131,
+          932,
+          37
+        ]
+      }
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            606,
+            90,
+            496,
+            875
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            606,
+            1001,
+            285,
+            148
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            898,
+            79,
+            954,
+            442,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          898,
+          79,
+          954,
+          442,
+          1
+        ],
+        "v": [
+          549,
+          747,
+          573,
+          909
+        ]
+      }
+    },
+    "planted_k": null
+  },
+  "large_primes": null,
+  "linear_algebra": {
+    "rounds": 1,
+    "seconds": 0.067536278,
+    "solver": "structured Gaussian elimination mod N (no core)",
+    "stats": {
+      "columns_in": 978,
+      "consistent": true,
+      "dense_columns": 0,
+      "dense_rows": 0,
+      "eliminated_columns": 948,
+      "max_row_len": 232,
+      "method": "elimination",
+      "modulus_bits": 24,
+      "mulmods": 2115603,
+      "rows_in": 1002,
+      "singleton_rows": 30,
+      "wiedemann_attempts": 0,
+      "wiedemann_dim": 0,
+      "wiedemann_matvecs": 0,
+      "wiedemann_nonzeros": 0,
+      "wiedemann_outcome": "not_run",
+      "wiedemann_rows": 0,
+      "x_rows": 5
+    }
+  },
+  "notes": [],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": {
+    "bound": 1,
+    "bound_source": "auto",
+    "candidates": [
+      {
+        "admissible": true,
+        "bound": 1,
+        "line_capacity": 8408.87664684063,
+        "line_smooth_probability": 0.16633685302066253,
+        "places_estimate": 1009.0,
+        "predicted_trials": 4295.365047913316,
+        "score": 8272.243954163316,
+        "use_lines": true,
+        "walk_smooth_probability": 0.04191457348281836
+      },
+      {
+        "admissible": false,
+        "bound": 2,
+        "line_capacity": 220130.82154488418,
+        "line_smooth_probability": 0.6663365252826904,
+        "places_estimate": 509545.0,
+        "predicted_trials": 815328.8525409623,
+        "score": 1015018871.9189472,
+        "use_lines": false,
+        "walk_smooth_probability": 0.4166670486490591
+      }
+    ],
+    "line_degree": 1,
+    "line_residual_degree": 3,
+    "relation_source": "lines",
+    "relation_source_requested": "auto",
+    "walk_degree": 4
+  },
+  "relations": {
+    "anchored": 6,
+    "group_ops": 2429,
+    "homogeneous": 996,
+    "line_smooth_rate": 0.15877251501000667,
+    "line_smooth_rate_predicted": 0.16633685302066253,
+    "line_smooth_rate_predicted_from_places": 0.1561805321287546,
+    "lines": {
+      "degenerate": 0,
+      "degree": 1,
+      "duplicates": 44,
+      "exhausted": false,
+      "outside_factor_base": 0,
+      "residual_degree": 3,
+      "smooth": 714,
+      "stalled": false,
+      "trials": 4497
+    },
+    "replay_failures": 0,
+    "replay_group_ops": 1261,
+    "replayed_in_group": 22,
+    "seconds": 0.6285592520000001,
+    "source": "lines",
+    "total": 1002,
+    "vertical": 326,
+    "walk": {
+      "duplicates": 0,
+      "exhausted": false,
+      "setup_group_ops": 2194,
+      "smooth": 6,
+      "smooth_rate": 0.04411764705882353,
+      "trials": 136,
+      "walk_group_ops": 203,
+      "walks": 1
+    },
+    "walk_smooth_rate_predicted": 0.04191457348281836,
+    "walk_smooth_rate_predicted_from_places": 0.03815811463574513
+  },
+  "rho": null,
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 1.126794181,
+  "seed": 1,
+  "shape": {
+    "curve": "y^3 = (x^5 + 864*x^4 + 651*x^3 + 318*x^2 + 954*x + 718) over F_1009 [order by BSGS: counts over F_{q^d}, d <= 2; interval width 3794949900; 1 class(es); 121539 group operations (91660 counted by the engine); 26.81s]",
+    "deg_f": 5,
+    "equation": "y^m = f(x), deg f = n, gcd(m, n) = 1, g = (m-1)(n-1)/2",
+    "ext_degree": 1,
+    "field": "F_1009",
+    "genus": 4,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 3,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "superelliptic",
+    "modulus": null,
+    "p": 1009,
+    "plane_quartic": false,
+    "q": "1009",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "1165aa66029355304a7eb752e63c69110a5b7032c8ef7baa584bb63764f58b0d",
+    "git_commit": "d74090774147de4e0bb6277332d0af867d1f3ddc",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

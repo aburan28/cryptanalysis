@@ -37,7 +37,7 @@
 //!
 //! ## Honest scope
 //!
-//! Small primes (`p < 2³²`), a few unknowns, degrees in the tens: the
+//! Word-size primes (`p < 2⁶⁴`; Barrett products below `2³²`), a few unknowns, degrees in the tens: the
 //! residual matrices are dense.  No Gebauer–Möller chain criterion, no F5
 //! signatures, no sugar; this is the plain algorithm, written so that
 //! the descent systems of the coordinate thread can be timed at `m = 3`.
@@ -57,7 +57,17 @@ pub type Poly = Vec<(Vec<u32>, u64)>;
 
 // ── Field arithmetic ───────────────────────────────────────────────
 
-#[inline]
+/// `(a + b) mod p` for residues `a, b < p`, without overflow for any `p < 2⁶⁴`.
+#[inline(always)]
+fn addmod(a: u64, b: u64, p: u64) -> u64 {
+    let (s, carry) = a.overflowing_add(b);
+    if carry || s >= p {
+        s.wrapping_sub(p)
+    } else {
+        s
+    }
+}
+
 fn mulmod(a: u64, b: u64, p: u64) -> u64 {
     ((a as u128 * b as u128) % p as u128) as u64
 }
@@ -81,27 +91,33 @@ fn invmod(a: u64, p: u64) -> u64 {
 /// `⌊2⁶⁴/p⌋` turns each remainder in the eliminations into a high
 /// multiply and at most one subtraction, instead of a hardware division
 /// by a `p` known only at run time.
+///
+/// For `2³² ≤ p < 2⁶⁴` (`wide`) a product of two residues no longer fits a
+/// `u64`; the eliminations then take [`Barrett::muladd_wide`], a `u128`
+/// remainder. The `p < 2³²` path is unchanged.
 #[derive(Clone, Copy)]
 struct Barrett {
     p: u64,
     m: u64,
+    wide: bool,
 }
 
 impl Barrett {
     fn new(p: u64) -> Self {
-        // Design cap: Barrett reduction of a product of two residues in a
-        // single u64 needs p < 2^32. There is no fallible entry point (the
-        // reports carry no error), so the panic names the limit and the p.
-        assert!(
-            (2..1 << 32).contains(&p),
-            "f4_fp: the prime must lie in [2, 2^32) (single-word Barrett products); \
-             got p = {p} ({} bits)",
-            64 - p.leading_zeros()
-        );
+        // Residues are u64 words, so any p < 2^64 works; primes of 33..64
+        // bits take the u128 path. There is no fallible entry point (the
+        // reports carry no error), so the panic names the p.
+        assert!(p >= 2, "f4_fp: the modulus must be at least 2; got p = {p}");
         Barrett {
             p,
             m: (u128::from(u64::MAX) + 1).div_euclid(u128::from(p)) as u64,
+            wide: p >= 1 << 32,
         }
+    }
+    /// `(x + a·b) mod p` for residues `x, a, b` and any `p < 2⁶⁴`.
+    #[inline(always)]
+    fn muladd_wide(self, x: u64, a: u64, b: u64) -> u64 {
+        ((u128::from(x) + u128::from(a) * u128::from(b)) % u128::from(self.p)) as u64
     }
     /// `x mod p` for any `x < 2⁶⁴`: `q = ⌊x·m/2⁶⁴⌋` undershoots `⌊x/p⌋`
     /// by at most one.
@@ -133,7 +149,7 @@ pub fn normalise(terms: &[(Vec<u32>, u64)], p: u64, ord: Ordering) -> Poly {
             continue;
         }
         let v = map.entry(e.clone()).or_insert(0);
-        *v = (*v + c) % p;
+        *v = addmod(*v, c, p);
     }
     let mut out: Poly = map.into_iter().filter(|(_, c)| *c != 0).collect();
     out.sort_by(|(a, _), (b, _)| cmp_monomial(b, a, ord));
@@ -330,19 +346,41 @@ struct Pair {
 /// than the arithmetic it spreads.
 const PAR_WORK: usize = 1 << 15;
 
-/// Subtract `f · pivot` from `row` over the columns `from..`, with
-/// `f = row[col]`.  `p < 2³²`, so `x + (p − f)·y < 2⁶⁴` fits a `u64`
-/// and one Barrett reduction replaces the `u128` remainder of [`mulmod`].
+/// Subtract `row[col] · pivot` from a row with a monic pivot.
 #[inline]
 fn eliminate(row: &mut [u64], pivot: &[u64], col: usize, fp: Barrett) {
     let f = row[col];
     if f == 0 {
         return;
     }
-    let neg = fp.p - f;
-    for (x, &y) in row[col..].iter_mut().zip(&pivot[col..]) {
-        if y != 0 {
-            *x = fp.reduce(*x + neg * y);
+    let p = fp.p;
+    let neg = p - f;
+    row[col] = 0;
+    let row = &mut row[col + 1..];
+    let pivot = &pivot[col + 1..];
+    if !fp.wide {
+        for (x, &y) in row.iter_mut().zip(pivot) {
+            if y != 0 {
+                *x = fp.reduce(*x + neg * y);
+            }
+        }
+    } else if p < 1 << 63 && row.len() >= 8 {
+        // Shoup reduction, as in the C dense row update. With a fixed
+        // multiplier, the quotient estimate is at most one too small.
+        // The unreduced product residue is below 2p, so it fits a u64.
+        let reciprocal = (((neg as u128) << 64) / p as u128) as u64;
+        for (x, &y) in row.iter_mut().zip(pivot) {
+            if y != 0 {
+                let q = ((y as u128 * reciprocal as u128) >> 64) as u64;
+                let r = y.wrapping_mul(neg).wrapping_sub(q.wrapping_mul(p));
+                *x = addmod(*x, if r >= p { r - p } else { r }, p);
+            }
+        }
+    } else {
+        for (x, &y) in row.iter_mut().zip(pivot) {
+            if y != 0 {
+                *x = fp.muladd_wide(*x, neg, y);
+            }
         }
     }
 }
@@ -367,10 +405,18 @@ fn rref(rows: &mut Vec<Vec<u64>>, fp: Barrett, deadline: Option<Instant>) -> Opt
             continue;
         };
         rows.swap(pr, r);
-        let inv = invmod(rows[pr][c], p);
-        for x in rows[pr][c..].iter_mut() {
-            if *x != 0 {
-                *x = fp.reduce(*x * inv);
+        let row = &mut rows[pr];
+        if row[c] != 1 {
+            let inv = invmod(row[c], p);
+            row[c] = 1;
+            for x in &mut row[c + 1..] {
+                if *x != 0 {
+                    *x = if fp.wide {
+                        fp.muladd_wide(0, *x, inv)
+                    } else {
+                        fp.reduce(*x * inv)
+                    };
+                }
             }
         }
         let (head, tail) = rows.split_at_mut(pr + 1);
@@ -685,6 +731,13 @@ pub fn f4(input: &[Poly], n_vars: usize, p: u64, opts: &F4Options) -> F4Report {
                 }
                 acc[c] = 0;
                 let neg = p - f;
+                if fp.wide {
+                    for &(cc, v) in &reducers[reducer_at[c] as usize][1..] {
+                        let x = &mut acc[cc as usize];
+                        *x = fp.muladd_wide(*x, neg, v);
+                    }
+                    continue;
+                }
                 for &(cc, v) in &reducers[reducer_at[c] as usize][1..] {
                     let x = &mut acc[cc as usize];
                     *x = fp.reduce(*x + neg * v);
@@ -847,7 +900,7 @@ fn reduce_skipping(f: &Poly, basis: &[Poly], skip: usize, p: u64, ord: Ordering)
             heap.push(Keyed(e.clone(), &ord));
             0
         });
-        *v = (*v + c % p) % p;
+        *v = addmod(*v, c % p, p);
     }
     let mut out: Vec<(Vec<u32>, u64)> = Vec::new();
     while let Some(Keyed(mono, _)) = heap.pop() {
@@ -876,7 +929,7 @@ fn reduce_skipping(f: &Poly, basis: &[Poly], skip: usize, p: u64, ord: Ordering)
                     heap.push(Keyed(k.clone(), &ord));
                     0
                 });
-                *v = (*v + mulmod(neg, *gc, p)) % p;
+                *v = addmod(*v, mulmod(neg, *gc, p), p);
             }
         } else {
             out.push((mono, c));
@@ -974,7 +1027,7 @@ fn roots_univariate(coeffs: &[(u32, u64)], p: u64) -> Vec<u64> {
         .filter(|&x| {
             let mut v = 0u64;
             for (k, c) in coeffs {
-                v = (v + mulmod(*c, powmod(x, *k as u64, p), p)) % p;
+                v = addmod(v, mulmod(*c, powmod(x, *k as u64, p), p), p);
             }
             v == 0
         })
@@ -1151,7 +1204,7 @@ pub fn eval(f: &Poly, x: &[u64], p: u64) -> u64 {
                 t = mulmod(t, powmod(x[i], k as u64, p), p);
             }
         }
-        v = (v + t) % p;
+        v = addmod(v, t, p);
     }
     v
 }
@@ -1160,11 +1213,80 @@ pub fn eval(f: &Poly, x: &[u64], p: u64) -> u64 {
 mod tests {
     use super::*;
 
-    /// A 33..64-bit prime is refused with a message naming the limit and p.
+    /// A modulus below 2 is refused with a message naming it.
     #[test]
-    #[should_panic(expected = "got p = 2305843009213693951 (61 bits)")]
-    fn f4_names_the_2p32_limit() {
-        let _ = Barrett::new((1u64 << 61) - 1);
+    #[should_panic(expected = "got p = 1")]
+    fn f4_refuses_modulus_one() {
+        let _ = Barrett::new(1);
+    }
+
+    #[test]
+    fn addmod_does_not_overflow_near_2p64() {
+        let p = 18_446_744_073_709_551_557u64; // 2^64 - 59, the largest 64-bit prime
+        for (a, b) in [
+            (p - 1, p - 1),
+            (p - 1, 1),
+            (0, 0),
+            (p / 2, p / 2 + 1),
+            (1 << 63, 1 << 63),
+        ] {
+            let want = ((u128::from(a) + u128::from(b)) % u128::from(p)) as u64;
+            assert_eq!(addmod(a, b, p), want, "{a} + {b}");
+        }
+    }
+
+    /// The wide path agrees with the u128 remainder at 33..63-bit primes.
+    #[test]
+    fn wide_muladd_matches_u128() {
+        let mut x = 0x0123_4567_89ab_cdefu64;
+        for p in [
+            4_294_967_311u64,
+            (1 << 61) - 1,
+            (1 << 63) - 25,
+            18_446_744_073_709_551_557,
+        ] {
+            let fp = Barrett::new(p);
+            assert!(fp.wide || p < 1 << 32);
+            for _ in 0..10_000 {
+                x ^= x << 13;
+                x ^= x >> 7;
+                x ^= x << 17;
+                let (a, b, c) = (x % p, x.rotate_left(21) % p, x.rotate_left(42) % p);
+                let want = ((u128::from(a) + u128::from(b) * u128::from(c)) % u128::from(p)) as u64;
+                assert_eq!(fp.muladd_wide(a, b, c), want);
+            }
+        }
+    }
+
+    #[test]
+    fn row_updates_match_direct_remainders() {
+        for p in [
+            2,
+            4_294_967_291,
+            4_294_967_311,
+            (1 << 63) - 25,
+            u64::MAX - 58,
+        ] {
+            let fp = Barrett::new(p);
+            let edges = [0, 1, 2 % p, p / 2, p / 2 + (p > 2) as u64, p - 1];
+            for &factor in &edges {
+                for len in [2, 9, 10, 27] {
+                    let mut pivot = vec![0, 1];
+                    let mut row = vec![1, factor];
+                    for j in 2..len {
+                        pivot.push(edges[j % edges.len()]);
+                        row.push(edges[(j / edges.len()) % edges.len()]);
+                    }
+                    let mut want = row.clone();
+                    for (x, &y) in want[1..].iter_mut().zip(&pivot[1..]) {
+                        *x = ((u128::from(*x) + u128::from(p - factor) * u128::from(y))
+                            % u128::from(p)) as u64;
+                    }
+                    eliminate(&mut row, &pivot, 1, fp);
+                    assert_eq!(row, want, "p={p}, factor={factor}, len={len}");
+                }
+            }
+        }
     }
 
     fn poly(terms: &[(&[u32], u64)]) -> Poly {
@@ -1449,7 +1571,7 @@ mod tests {
         let mut map: BTreeMap<Vec<u32>, u64> = BTreeMap::new();
         for (e, c) in terms {
             let v = map.entry(e).or_insert(0);
-            *v = (*v + c) % p;
+            *v = addmod(*v, c, p);
         }
         let mut out: Poly = map.into_iter().filter(|(_, c)| *c != 0).collect();
         out.sort_by(|(a, _), (b, _)| cmp_monomial(b, a, ord));

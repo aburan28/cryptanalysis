@@ -1,0 +1,304 @@
+{
+ "schema": "rel-leads-l3-charged/v1",
+ "charge": "arm r pays for its 32 - r known steps; Q = kP not charged",
+ "instances": [
+  {
+   "instance": "q20",
+   "q": 1131103,
+   "arms": [
+    {
+     "r": 0,
+     "ratio_geomean": 1.0,
+     "ratio_ci95": [
+      1.0,
+      1.0
+     ],
+     "ratio_over_sqrt_r_plus_1": 1.0,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1844.0
+    },
+    {
+     "r": 1,
+     "ratio_geomean": 1.1751743101662206,
+     "ratio_ci95": [
+      1.0598004342004856,
+      1.2939691367341017
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.8309737237947576,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1789.0
+    },
+    {
+     "r": 3,
+     "ratio_geomean": 1.3666181504297472,
+     "ratio_ci95": [
+      1.2589912572519737,
+      1.480779794253739
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.6833090752148736,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1668.0
+    },
+    {
+     "r": 7,
+     "ratio_geomean": 1.6212588976556694,
+     "ratio_ci95": [
+      1.46281779416958,
+      1.7544720896085635
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.5732015802956754,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1433.0
+    },
+    {
+     "r": 15,
+     "ratio_geomean": 2.003928336024416,
+     "ratio_ci95": [
+      1.77772289397594,
+      2.2053429629887082
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.500982084006104,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 989.0
+    },
+    {
+     "r": 31,
+     "ratio_geomean": 2.683406801112345,
+     "ratio_ci95": [
+      2.5165236271647466,
+      2.859027212379555
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.4743637864371601,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 54.0
+    }
+   ],
+   "mean_r0_walk_ops": 2467.9166666666665,
+   "slope_log_ratio_vs_log_r_plus_1": 0.2934602760372729
+  },
+  {
+   "instance": "q22",
+   "q": 4252799,
+   "arms": [
+    {
+     "r": 0,
+     "ratio_geomean": 1.0,
+     "ratio_ci95": [
+      1.0,
+      1.0
+     ],
+     "ratio_over_sqrt_r_plus_1": 1.0,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 2002.0
+    },
+    {
+     "r": 1,
+     "ratio_geomean": 1.0842286809417707,
+     "ratio_ci95": [
+      0.9631816941661391,
+      1.2356959238988119
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.7666654526508717,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1932.0
+    },
+    {
+     "r": 3,
+     "ratio_geomean": 1.3847166863756333,
+     "ratio_ci95": [
+      1.2033643176126143,
+      1.5888997175161959
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.6923583431878166,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1808.0
+    },
+    {
+     "r": 7,
+     "ratio_geomean": 1.729566312908059,
+     "ratio_ci95": [
+      1.4745336543112506,
+      1.9858608437989096
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.6114940341845513,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1562.0
+    },
+    {
+     "r": 15,
+     "ratio_geomean": 2.390499847196004,
+     "ratio_ci95": [
+      2.1720122456441304,
+      2.627233535796432
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.597624961799001,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1071.0
+    },
+    {
+     "r": 31,
+     "ratio_geomean": 3.1946021134417637,
+     "ratio_ci95": [
+      2.8846182648964804,
+      3.5294833875382943
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.5647312044018868,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 63.0
+    }
+   ],
+   "mean_r0_walk_ops": 4357.708333333333,
+   "slope_log_ratio_vs_log_r_plus_1": 0.3905655841551732
+  },
+  {
+   "instance": "q24",
+   "q": 16813843,
+   "arms": [
+    {
+     "r": 0,
+     "ratio_geomean": 1.0,
+     "ratio_ci95": [
+      1.0,
+      1.0
+     ],
+     "ratio_over_sqrt_r_plus_1": 1.0,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 2220.0
+    },
+    {
+     "r": 1,
+     "ratio_geomean": 1.102537104420666,
+     "ratio_ci95": [
+      0.9608343084832006,
+      1.2574919294250217
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.7796114630456336,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 2146.0
+    },
+    {
+     "r": 3,
+     "ratio_geomean": 1.5459337793000254,
+     "ratio_ci95": [
+      1.3388398390463978,
+      1.7843903661750522
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.7729668896500127,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 2002.0
+    },
+    {
+     "r": 7,
+     "ratio_geomean": 2.081178988305866,
+     "ratio_ci95": [
+      1.8104000760246348,
+      2.3832083737623093
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.7358078877470181,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1717.0
+    },
+    {
+     "r": 15,
+     "ratio_geomean": 2.742559060201335,
+     "ratio_ci95": [
+      2.420445778077427,
+      3.1295686103601112
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.6856397650503337,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1180.0
+    },
+    {
+     "r": 31,
+     "ratio_geomean": 3.6867353642222778,
+     "ratio_ci95": [
+      3.286828262420062,
+      4.161791074989316
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.6517288941204571,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 69.0
+    }
+   ],
+   "mean_r0_walk_ops": 8258.208333333334,
+   "slope_log_ratio_vs_log_r_plus_1": 0.4310077475147861
+  },
+  {
+   "instance": "q26",
+   "q": 80879977,
+   "arms": [
+    {
+     "r": 0,
+     "ratio_geomean": 1.0,
+     "ratio_ci95": [
+      1.0,
+      1.0
+     ],
+     "ratio_over_sqrt_r_plus_1": 1.0,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 2401.0
+    },
+    {
+     "r": 1,
+     "ratio_geomean": 1.1156250096323745,
+     "ratio_ci95": [
+      0.9511559407897436,
+      1.2904514573170538
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.7888660095723594,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 2323.0
+    },
+    {
+     "r": 3,
+     "ratio_geomean": 1.5725561985302243,
+     "ratio_ci95": [
+      1.3376308173867562,
+      1.8582211975517584
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.7862780992651122,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 2171.0
+    },
+    {
+     "r": 7,
+     "ratio_geomean": 2.3904257491831116,
+     "ratio_ci95": [
+      2.145170535554247,
+      2.6847054572387177
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.8451431285851556,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1874.0
+    },
+    {
+     "r": 15,
+     "ratio_geomean": 3.296413668575871,
+     "ratio_ci95": [
+      2.934864889552474,
+      3.707175619216844
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.8241034171439677,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 1272.0
+    },
+    {
+     "r": 31,
+     "ratio_geomean": 4.473824439969359,
+     "ratio_ci95": [
+      4.0220925918695976,
+      4.987089925480653
+     ],
+     "ratio_over_sqrt_r_plus_1": 0.7908678998351105,
+     "cheaper_than_r0": false,
+     "mean_known_step_ops_charged": 76.0
+    }
+   ],
+   "mean_r0_walk_ops": 15403.958333333334,
+   "slope_log_ratio_vs_log_r_plus_1": 0.5075098647188069
+  }
+ ],
+ "arms_cheaper_than_rho": [],
+ "prediction_sqrt_within_30pct": false
+}

@@ -49,7 +49,7 @@ fn l_mod_p_from_counts(f: &Poly, p: u64, genus: usize) -> Vec<u64> {
 
 fn panel_curves(genus: usize, field: &Fp) -> Vec<Poly> {
     let degree = 2 * genus + 1;
-    let p = field.p();
+    let p = field.p_small();
     let mut curves = Vec::new();
     for mut code in 0..p.pow(degree as u32) {
         let mut coeffs = Vec::with_capacity(degree + 1);
@@ -75,7 +75,7 @@ fn panel_curves(genus: usize, field: &Fp) -> Vec<Poly> {
 }
 
 fn seeded_curves(genus: usize, field: &Fp, existing: &[Poly]) -> Vec<(u64, Poly)> {
-    let p = field.p();
+    let p = field.p_small();
     let mut out = Vec::new();
     for candidate in 0..10000u64 {
         let mut coeffs = Vec::new();
@@ -182,7 +182,7 @@ fn run_extension() {
 }
 
 fn g2_seeded_panel(field: &Fp) -> Vec<(u64, Poly)> {
-    let p = field.p();
+    let p = field.p_small();
     let mut out = Vec::new();
     for candidate in 0..10000u64 {
         let mut coeffs = Vec::new();

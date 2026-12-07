@@ -1,0 +1,39 @@
+  superelliptic  g=2   p=641 N=19 bits  B=1 |FB|=600 walk  trials=767 verified=true (0.14s)
+  superelliptic  g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=490 verified=true (0.65s)
+  superelliptic  g=4   p=61 N=18 bits  B=1 |FB|=30 walk  trials=8570 verified=true (3.29s)
+  superelliptic  g=5   p=23 N=24 bits  B=1 |FB|=44 walk  trials=400 verified=true (0.06s)
+  superelliptic  g=6   p=43 N=28 bits  B=1 |FB|=66 lines trials=1141 verified=true (2.24s)
+  superelliptic  g=7   p=73 N=21 bits  B=2 |FB|=2836 lines trials=15018 verified=true (4.18s)
+  superelliptic  g=8   p=239 N=27 bits  B=1 |FB|=172 walk  trials=44910723 verified=true (679.33s)
+  superelliptic  g=9   p=5 N=14 bits  B=3 |FB|=52 walk  trials=6599 verified=true (12.82s)
+                       order phase: 1.39s, 2563 group ops, 609632 mulmods mod the CRT primes
+  superelliptic  g=10  p=5 N=18 bits  B=3 |FB|=51 walk  trials=36717 verified=true (17.80s)
+                       order phase: 2.37s, 3393 group ops, 733061 mulmods mod the CRT primes
+  superelliptic  g=11  p=5 N=13 bits  B=3 |FB|=53 walk  trials=5344 verified=true (1.01s)
+                       order phase: 0.09s, 1115 group ops, 344465 mulmods mod the CRT primes
+  superelliptic  g=12  p=5 N=17 bits  B=3 |FB|=55 walk  trials=53485 verified=true (10.12s)
+                       order phase: 5.07s, 5956 group ops, 865012 mulmods mod the CRT primes
+  superelliptic  g=13  p=5 N=16 bits  B=3 |FB|=57 walk  trials=28338 verified=true (24.20s)
+                       order phase: 7.51s, 8728 group ops, 1156507 mulmods mod the CRT primes
+  superelliptic  g=14  p=3 N=12 bits  B=5 |FB|=77 walk  trials=3805 verified=true (79.13s)
+                       order phase: 9.62s, 3615 group ops, 2070296 mulmods mod the CRT primes
+  superelliptic  g=15  p=5 N=25 bits  B=4 |FB|=189 walk  trials=2524 verified=true (16.13s)
+                       order phase: 10.31s, 9361 group ops, 2909387 mulmods mod the CRT primes
+  superelliptic  g=16  p=5 N=37 bits  B=4 |FB|=222 walk  trials=46448 verified=true (30.85s)
+                       order phase: 20.05s, 16083 group ops, 14924375 mulmods mod the CRT primes
+  superelliptic  g=17  p=3 N=9 bits  B=5 |FB|=86 walk  trials=2900 verified=true (1.44s)
+                       order phase: 0.10s, 1653 group ops, 1178825 mulmods mod the CRT primes
+  superelliptic  g=18  p=5 N=16 bits  B=4 |FB|=195 walk  trials=141951 verified=true (132.60s)
+                       order phase: 113.23s, 76284 group ops, 26822365 mulmods mod the CRT primes
+  superelliptic  g=19  p=5 N=32 bits  B=4 |FB|=196 walk  trials=109786 verified=true (95.05s)
+                       order phase: 73.78s, 44726 group ops, 23699104 mulmods mod the CRT primes
+  superelliptic  g=20  p=3 N=16 bits  B=5 |FB|=87 walk  trials=10304 verified=true (248.99s)
+                       order phase: 47.32s, 9896 group ops, 3267667 mulmods mod the CRT primes
+  superelliptic  g=21  p=5 N=36 bits  B=5 |FB|=801 walk  trials=463203 verified=true (696.10s)
+                       order phase: 649.61s, 226216 group ops, 6201604550 mulmods mod the CRT primes
+  superelliptic  g=22  p=5 N=24 bits  B=5 |FB|=853 walk  trials=290190 verified=true (445.19s)
+                       order phase: 411.47s, 116704 group ops, 2246553912 mulmods mod the CRT primes
+  superelliptic  g=23  p=3 N=32 bits  B=6 |FB|=189 walk  trials=18520 verified=true (2.65s)
+                       order phase: 1.91s, 5344 group ops, 12239400 mulmods mod the CRT primes
+  superelliptic  g=24  p=5 N=34 bits  B=5 |FB|=849 lines trials=52311 verified=true (331.05s)
+                       order phase: 295.29s, 69099 group ops, 1501169779 mulmods mod the CRT primes

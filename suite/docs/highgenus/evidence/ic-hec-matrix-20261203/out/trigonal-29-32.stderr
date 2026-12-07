@@ -1,0 +1,7 @@
+  trigonal       g=29  p=5 N=26 bits  B=5 |FB|=843 lines trials=199863 verified=true (511.81s)
+                       order phase: 321.40s, 90531 group ops, 2578802670 mulmods mod the CRT primes
+  trigonal       g=30  skipped: refused: index calculus at the automatic bound B = 5 (833 places, walk relations, with the order phase of the relation lattice) is predicted to take 27.2 h: 1.103e7 group operations at 8719.8 us each (c_J = 1459655 products, measured) and 2.679e11 field products in smoothness tests; the limit is 60.0 min (--max-seconds); pass --force or a larger --max-seconds to run anyway
+  trigonal       g=31  p=5 N=54 bits  B=5 |FB|=844 lines trials=263612 verified=true (1206.06s)
+                       order phase: 519.64s, 91836 group ops, 2417935142 mulmods mod the CRT primes
+  trigonal       g=32  p=5 N=37 bits  B=5 |FB|=834 lines trials=504923 verified=true (1572.33s)
+                       order phase: 516.21s, 93479 group ops, 2603490578 mulmods mod the CRT primes

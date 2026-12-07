@@ -16,15 +16,43 @@ claim.
 | file | content |
 |:--|:--|
 | `fp.rs` | `F_p`, Barrett multiplication, sqrt, n-th roots, primitive roots, deterministic primality |
+| `fpext.rs` | kernels for `F_{2^k}` (`k ≤ 256`) and odd `F_{p^k}` (`p < 2^64`, `k·⌈log₂ p⌉ ≤ 256`) behind `Fp` |
 | `poly.rs` | dense `F_p[x]`: Karatsuba, divrem, gcd/xgcd, powmod, squarefree decomposition, DDF/EDF (odd `p` and `p = 2`), roots, irreducible enumeration, smoothness test |
 | `ext.rs` | `F_q = F_p[x]/(π)`, polynomials over it, root finding (places of degree `> 1`) |
 | `cantor.rs` | `HyperellipticCurve`, `Divisor`: Cantor composition and reduction, places, random elements |
 | `kummer.rs` | `SuperellipticCurve`, `Ideal`: integral basis, multiplication table, modular Hermite forms, weighted-Popov minimal element, trace-dual inversion, canonical double reduction, places and valuations |
+| `plane_trigonal.rs` | birational plane chart `f₂(x) u³ = f₁(x)` for the trigonal Kummer family |
+| `c34.rs` | smooth plane quartics with a rational hyperflex in the one-point `C_{3,4}` model: ideal arithmetic, places, Diem lines |
+| `quartic.rs` | any smooth plane quartic `F(X, Y, Z) = 0`: `Pic⁰` on the canonical model with forms modulo `F`, places, Diem lines with the hyperplane-class column |
 | `jacobi.rs` | `#Jac(F_p)` for `y^m = x^n + a` and `y^m = x^a (1−x)^b` by Jacobi sums in `Z[ζ_L]`, Galois-orbit norms, prime-subgroup search |
+| `cm_jacobi.rs` | exact `#Jac` of the Jacobi-sum families at large `p` (up to `2^256`), where the `O(p)` character sums cannot run |
+| `supersingular.rs` | known-order supersingular instances over prime fields up to `2^256` (closed forms checked against point counts) |
 | `rho.rs` | distinguished-point `r`-adding rho with the negation map on any `JacobianGroup` |
 | `ic.rs` | `IndexCalculusCurve` trait (places, decomposition), factor base, relation walk, candidate lattice index (exact CRT determinants of sampled minors; not a certified Jacobian order), dense solve mod `N`, verified logarithm |
 | `instances.rs` | planted `D₂ = k D₁` on both engines |
+| `relfile.rs` | append-only JSON-lines relation files (`highgenus.relfile/v1`) for resumable multi-process collection: run header with factor-base digest, resume, partial-line skip, foreign-header refusal, dedupe, and independent re-verification of every relation in the curve group |
+| `lines.rs` | line / interpolation relations `y − L(x)` (Diem's plane-curve relations; residual `g − 1` on plane quartics), vertical relations, relation replay |
+| `sparse.rs` | structured Gaussian elimination mod a prime `N < 2^256`, then a dense core or, for cores of 1000+ columns when cheaper, Wiedemann (symmetric preconditioner, Berlekamp–Massey, outcomes checked on the core rows) |
+| `zeta.rs` | exact `#Jac = L(1)` from point counts over `F_{p^d}`, `d ≤ g` |
+| `order_bsgs.rs` | exact `#Jac` beyond the counting cap: baby-step giant-step in the Hasse–Weil interval narrowed by the counts over `F_{q^d}`, `d < g` |
+| `pipeline.rs` | the `ic hec` engine: instance sources, factor-base plan from exact smooth-divisor counts, relations (lines, walk, large primes as columns), solve, replay, verification, rho |
+| `fq_tests.rs` | known-answer tests over `F_{2^k}` and odd `F_{p^k}` (fields, factoring, Cantor with `h`, the ideal engine, point counts) |
 | `mod.rs` | `JacobianGroup` trait, `HgError` |
+
+Command line: `ca-ic hec` (also `crax ic hec`), documented in
+[`IC_HEC_CLI.md`](IC_HEC_CLI.md): hyperelliptic curves of genus 2–32 (to
+64), plane quartics (Picard `y³ = f₄`, `y⁴ = f₃`) and the other one-point
+superelliptic models, on planted known-answer instances.
+
+Parallel, resumable collection for odd characteristic, where `ca-ic hec
+--relations-file` does not apply (it needs the fast `F_2^k` walk) and the
+generic order phase is single-core and in memory:
+`suite/examples/highgenus_order.rs` (`collect` per worker, `merge-order`,
+`solve`; usage in its header comment). `merge-order` re-verifies every
+relation in the group, reports the candidate lattice index of the full set
+and of random 70% and 85% subsets, and checks that the index kills every
+place that occurs; `solve --order-files` reuses the order relations
+(`α = β = 0`) so only a few relations with targets are collected.
 
 Example: `suite/examples/highgenus_panel.rs`
 

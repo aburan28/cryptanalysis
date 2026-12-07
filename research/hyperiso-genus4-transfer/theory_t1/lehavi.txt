@@ -1,0 +1,502 @@
+                                           EFFECTIVE RECONSTRUCTION OF GENERIC GENUS 4
+                                               CURVES FROM THEIR THETA HYPERPLANES
+
+                                                                             DAVID LEHAVI
+
+
+
+
+arXiv:1001.1237v4 [math.AG] 20 Jun 2014
+                                                  Abstract. Effective reconstruction formulas of a curve from its theta
+                                                  hyperplanes are known classically in genus 2 (where the theta hyper-
+                                                  planes are Weierstrass points), and 3 (where, for a generic curve, the
+                                                  theta hyperplanes are bitangents to a plane quartic). However, for
+                                                  higher genera, no formula or algorithm are known. In this paper we
+                                                  give an explicit (and simple) algorithm for computing a generic genus 4
+                                                  curve from it’s theta hyperplanes.
+
+
+
+
+                                                                          1. Introduction
+                                             The quest for methods of reconstructing a curve from its theta hyper-
+                                          planes goes back to the 19th and early 20th century geometers Aronhold
+                                          and Coble: in the non hyperelliptic genus 3 case, theta hyperplanes are
+                                          simply bitangents, and both Aronhold and Coble provided formulas for re-
+                                          constructing curves from certain ordered subsets of the 28 bitangents of the
+                                          curve (see [A], [Co] chapter IV, and [Dol] sections 6.1.2 and 6.2.2).
+                                             Recent years witnessed some revived interest in generalizations of this
+                                          problem from several directions: first relaxing the need for ordered theta
+                                          hyperplanes (see [CS1], [L]), and then generalizations to higher genus curves
+                                          (see [CS2]) and abelian varieties (see [GS-M1], [GS-M2]). However for g > 3,
+                                          these results are not effective. In this work we give an effective result for
+                                          the generic genus 4 case. Our result assumes ordered theta characteristic;
+                                          that being said, by [CS2] this requirement is redundant for generic curves.
+                                             Throughout this paper we consider a generic complex curve C of genus
+                                          4; since C is generic we assume that all its odd theta characteristics are 1
+                                          dimensional - i.e. if θ is an odd theta characteristic of C then dim H 0 (θ, C) =
+                                          1. Hence, for each odd theta characteristic θ there exists a unique hyperplane
+                                          lθ – called a theta hyperplane – in the dual canonical system of C such that
+                                          when C is identified with it’s canonical image, the points in the intersection
+                                          product C · lθ are all double, and the points in 21 C · lθ sum up to θ. This
+                                          hyperplane is the projectivization of the plane Tθ ΘC ⊂ Tθ JC under the
+                                          identification of Tθ JC = T0 JC = H 0 (KC )∗ . Recall (see e.g. [Dol] 5.4.2),
+                                          that if α is a non-trivial 2 torsion point on the Jacobian JC, then the Steiner
+
+                                            Date: January 11, 2021.
+                                            1991 Mathematics Subject Classification. 14H40, 14Q20.
+                                                                                    1
+2                                 DAVID LEHAVI
+
+system ΣC,α of the pair (C, α) is defined to be the set
+    {θ : 2θ = KC and dim H 0 (θ, C) = dim H 0 (θ + α, C) ≡ 1          mod 2}.
+The number of theta characteristics in a Steiner system of a genus g curve
+is 2g−1 · (2g−1 − 1); i.e. in our case a Steiner system is comprised of 8 · 7 = 56
+odd theta characteristics, out of the total of 24−1 (24 − 1) = 120 odd theta
+characteristics of the Jacobian. For each pair θ, θ + α, and corresponding
+theta hyperplanes lθ , lθ+α , we let q{θ,θ+α} ∈ |O|KC |∗ (2)| be the image of
+{lθ , lθ+α } ∈ S 2 |KC | under the embedding: S 2 |KC | → |O|KC |∗ (2)|.
+   We set VC := H 0 (O|KC |∗ (2)), and denote the map H 0 (O|KC +α|∗ (2)) →
+H (2KC ) by i, the projection VC → H 0 (2KC ) by p, and the pre-image
+   0
+
+p−1 iH 0 (O|KC +α|∗ (2)) ⊂ VC by VC,α . Finally, we denote the projectivization
+of a linear space by P. The first component of our reconstruction algorithm
+is given by the following:
+Theorem 1. Let C, α, VC , and VC,α be as above, (specifically, recall that C is
+generic), and let QC be the unique quadric surface containing the canonical
+image of C, then
+   (1) for all α ∈ JC[2] r {0} we have
+                        span({q{θ,θ+α} }θ∈ΣC,α ) = PVC,α ;
+    (2) moreover, ∩α∈JC[2]r{0} PVC,α = {[QC ]}, where [QC ] denotes the mod-
+        uli point representing QC in the space PVC .
+   Note that the theorem may be rephrased in the following “genus free”
+terms: the intersection ∩α∈JC[2]r{0} span({q{θ,θ+α} }θ∈ΣC,α ) is the locus of
+quadrics over |KC |∗ containing C. The beauty in this statement arises from
+its relation to the Enriques-Babbage Theorem (see e.g. [ACGH] chapter VI
+§3), which states that a canonical curve is either trigonal, or is isomorphic
+to a plane quintic, or is cut out by quadrics.
+   The proof of the theorem eventually reduces to the analysis of bi-elliptic
+curves: the first part is proved by considering a (degenerated) double cover
+of the nodal cubic; whereas the second part is proved by considering a curve
+with a big automorphism group.
+   Turning our attention back to the genus 4 case, we now aim to locate an
+irreducible cubic surface containing the canonical image of the curve C. To
+this end we will make heavy use of the following classical Theorem:
+Theorem (Wirtinger - see [W], [Co] chapter V, or [Ca]). Let C be a generic
+genus 4 complex curve, and let α be a non trivial 2-torsion point on the
+Jacobian of C. Then the image of C in the Prym canonical system |KC +α|∗
+is a sextic with 6 nodes, which are the intersection points of four lines in
+general position: l1 , l2 , l3 , l4 (not to be confused with the hyperplanes lθ ; we
+will never use the two notations in the same context). Moreover, let S be
+the blow-up of |KC + α|∗ at the six intersection points li ∩ lj , let H be the
+pullback to S of a generic hyperplane in |KC +α|∗ and let E be the exceptional
+     RECONSTRUCTION OF GENUS 4 CURVES FROM THETA HYPERPLANES                       3
+
+divisor in S, then the complete linear system |OS (3H − E)| is canonically
+isomorphic to |KC |. Finally, the image of S in the dual of this linear system
+– which we will denote below by WC,α – is a Cayley cubic (the unique space
+cubic with four nodes), where the four nodes are the blow downs of the strict
+transforms in S of the four lines l1 , . . . , l4 , and where by its definition WC,α
+contains the canonical image of C.
+  Armed with this theorem we can state the following:
+Theorem 2. The four hyperplanes through each of the four triplets of nodes
+of WC,α are – set theoretically – the four intersection points in PVC of the
+six dimensional projective subspace
+                    P ((VC∗ /((VC /VC,α )∗ ∧ (VC /VC,α )∗ ))∗ ) ,
+and the 2nd Veronese image of |KC | in PVC . Moreover, each of these four
+points has multiplicity 2 in the intersection.
+   Given Theorems 1 and 2, the canonical image of the curve C is readily
+reconstructed as the intersection of QC and WC,α – which is the only cubic
+with nodes at the four intersection points of triplets of the four hyperplanes
+determined in Theorem 2.
+Acknowledgment.
+Sam Grushevsky and an anonymous reviewer read early versions of this work
+and gave the author extremely valuable feedback.
+
+                           2. Proof of theorem 1
+  We start by analyzing special Steiner systems of bi-elliptic curves. Below
+we denote the ramification (resp. branch) locus of a map − by R− (resp.
+B− ).
+Theorem 3 (Coble, [Co] chapter IV). Let π : Cbe → E be a bi-elliptic double
+cover where the genus of Cbe is 4. We first note that Cbe is not hyperelliptic.
+Let π be the involution induced by π on the dual canonical system |KCbe |∗
+(which is a projective linear involution). Then the fixed spaces of π are a
+hyperplane Hπ , and a point which we call the focal point. Identifying Cbe
+with its canonical image, the intersection Hπ · Cbe is the ramification divisor
+Rπ , which is comprised of six distinct points; the image of C in Hπ under
+the projection from the focal point is E embedded as a plane cubic; Hπ is
+naturally identified with a g32 on E, denoted by |L|∗ which satisfied 2L ∼ Bπ .
+   Conversely, the curve Cbe can be reconstructed from such data of E, Bπ
+(comprised of six distinct points), and L in the following way: Construct
+P3 as a cone over |L|∗ , and in it reconstructs Cbe as the intersection of two
+surfaces:
+      • the cone Ẽ over the image of E in the linear system |L|∗ , and,
+      • a quadric surface Q̃ in P3 ramified over |L|∗ at the unique conic
+        satisfying intersecting E at Bπ .
+4                                    DAVID LEHAVI
+
+Proof. We first prove, arguing by contradiction, that Cbe is not hyperelliptic.
+Suppose it is, and denote the hyperelliptic system on it by |HCbe |. Since the
+hyperelliptic involution commutes with all other involutions, we would have
+two double covers f : |HCbe |∗ → P1 and g : E → P1 such that Cbe =
+|HCbe |∗ ×P1 E. However, we then have the following inequality in DivE:
+                                     Bπ ≤ f ∗ Bg ,
+which is impossible since deg Bg = 2 ⇒ deg f ∗ Bg = 4, while deg Bπ = 6.
+   Note that since π is a double cover, Bπ is a sum of six distinct points.
+We proceed to analyze the action of π: As KE is trivial, the image of Rπ
+in |KCbe |∗ is cut out by some hyperplane Hπ . Moreover, since Cbe does not
+admit a g21 , at most 3 of the 6 points of Rπ are collinear. Since 6 points on
+Hπ , no 4 of which are collinear, are fixed by π, the entire plane Hπ is also
+fixed by π.
+   Recall that a projective linear involution which admits a fixed hyperplane
+also admit a fixed point out of this hyperplane. We call this point the focal
+point and project the dual canonical system |KCbe |∗ from this point to Hπ .
+As π is linear, all the lines through the focal point (and some point on Hπ )
+are π invariant. Hence, the intersections of the canonical image of Cbe with
+these lines are exactly the fibers of π, and the degree 2 map Cbe → Hπ
+factors through a map E → Hπ ; moreover, as Cbe is a degree 6 embedding,
+the induced map E → Hπ is a degree 3 embedding. Setting L ∈ Div3 E to
+be the (pullback to E under an the embedding of the) intersection of the
+image of E in Hπ and some line in Hπ , we may identify Hπ with the dual
+complete linear system |L|∗ . Moreover, since the images of the Bπ in |L|∗ is
+the intersection of the image of E in Hπ , and the quadric surface QCbe , they
+sit on a conic in Hπ ; thus, we have 2L ∼ Bπ in Pic6 E. Expressing |KCbe |∗
+as a cone over |L|∗ , we see that Cbe is the intersection of the cone over the
+image of E in |L|∗ through the focal point, and the quadric surface ramified
+over |L|∗ at the unique conic passing through the images of Bπ there.        
+  Henceforth, we will identify E with it’s image in |L|∗ , and Cbe with it’s
+canonical image. We now turn to the identification of some of the theta
+hyperplanes of Cbe :
+Proposition-Definition 4. Assuming Cbe does not admit a theta null,
+there are exactly 24 theta hyperplanes of Cbe invariant under the bi-elliptic
+involution. They are given as follows: Denote the 6 distinct points of Bπ by
+b1 , . . . , b6 ; for each bi let xi1 , xi2 , xi3 , xi4 be the four points in E satisfying
+2xij + bi ∼ L. For each i, j we denote by lij the line which satisfies lij · E =
+2xij + bi . Let Hij be the pullback of lij to |KCbe |∗ under the identification
+of |KCbe |∗ as a cone over |L|∗ , then
+                             Hij · Cbe = π −1 (2xij + bi ).
+  This proposition is an explicit form of proposition 2 in [B], where the
+genera of the curves involved are 4 and 1.
+     RECONSTRUCTION OF GENUS 4 CURVES FROM THETA HYPERPLANES                       5
+
+Proof. Identifying Cbe with it’s canonical image we have Hij ·Cbe = 2π −1 xij +
+π −1 bi ; hence Hij represents an effective theta characteristic. Since we as-
+sume that Cbe does not admit a theta null, Hij is a theta hyperplane.
+   Conversely, assume that H is a theta hyperplane invariant under the bi-
+elliptic involution, and let l be the projection of H to the linear system |L|∗ ,
+then the following properties hold:
+      • If some bi satisfies E · l > bi , then H · Cbe > π −1 (bi ), which is the
+        ramification point lying over bi – with multiplicity 2.
+      • If some point y 6= b1 . . . , b6 satisfies l · E > ay for some positive a,
+        then both points in π −1 (y) are in the intersection product H · Cbe ,
+        each with intersection multiplicity a.
+Thus, if the intersection product l · E contains B branching points and n
+other points with positive intersection multiplicities ak , then
+     2(B + a1 + · · · + an ) = #Cbe · H = 6,      where all the ai s are even.
+The case where n = 0 is the case where QCbe ∩ Hπ contains the line l, which
+implies that this intersection is the union of two lines, which implies that
+QCbe is singular, which implies that Cbe has a theta null. Whence, we have
+only one possible solution: B = n = 1, a1 = 2.                            
+Proposition 5. Let β be a non trivial 2 torsion point in JE, then for each
+i = 1, . . . , 6 and j = 1, 2, 3, 4 there is some j 0 such that xij − xij 0 = β. This
+is a pairing on the xij s, which induces a pairing on the Hij s. Moreover,
+denoting by π ∗ the map Pic(E) → Pic(Cbe ) induced by π, we have π ∗ xij −
+π ∗ xij 0 = π ∗ β ∈ JCbe [2] r {0}.
+Proof. For each i, j the shifts of xi,j by the four points of JE[2] give the
+four xi,j † , where j † = 1, 2, 3, 4. Hence, β induces a natural partition to pairs
+xij , xij 0 , so that xij − xij 0 = β for all i, j. The second part follows since π ∗
+is an embedding.                                                                  
+
+  In the proof of Corollary 8 below, as well as in the proof of Theorem 1
+we will apply a restricted form the following:
+Proposition 6 (Degeneracy loci of maps between vector bundles). The
+degeneracy loci of a map between two vector bundles over a base scheme are
+closed subschemes of the base.
+   This proposition, as well as the proof, are classical. The proposition
+follows from a choice of a local basis to the bundles – which is possible since
+the statement of the proposition is local, from induction on the degeneracy
+rank, and from the fact that the determinant is trivial on a closed sub
+scheme.
+   As we just indicated, we will not apply the full strength of Proposition 6,
+but rather the following corollary:
+6                                       DAVID LEHAVI
+
+Corollary 7. Let V/X be a vector bundle over a base X, and let V1 , . . . Vn
+be sub-bundles of V. Then the function dimhV1 |x , . . . , Vn |x i is lower semi-
+continuous on X, and the function dim(∩ni=1 Vi |x ) is upper semi-continuous
+on X.
+Proof. By induction it suffices to prove this claim for two sub-bundles. By
+Proposition 6 the degeneracy locus of the map V1 ⊕ V2 → V is a closed
+subscheme of the base. Since the degeneracy loci of both V1 → V and
+V2 → V are empty by definition (as they are sub-bundles), we are done. 
+Lemma 8. Let E, L, β, bi , . . . b6 , and xij be as above and generic, then the
+twelve reducible conics lij ∪lij 0 in |L|∗ span the 5 dimensional space |O|L|∗ (2)|.
+   Note that Lemma 8 has nothing to do with Cbe ; it is a statement about
+plane cubics per se.
+Proof. We apply the lower semi-continuity of the dimension of span from
+Corollary 7. We consider the degenerated case where E is a nodal cubic,
+and β is degenerated to the trivial 2-torsion point. As a model for the nodal
+cubic we will use the plane cubic E0 given by the nulls of x3 + y 3 − xyz. The
+isomorphism between C∗ and E0 is given by
+                                 φ : t 7→ (−t : t2 : 1 − t3 ).
+The generic “combinatorial” scenario, where we have 24 points xij coming in
+quartets indexed by the j coordinates, where the differences xij1 −xij2 are the
+four 2-torsion points and where xij − xij 0 = β, degenerates in the E0 case to
+the following scenario: We have 12 “doubled” points xij which come in pairs
+indexed by the j coordinate, where xi1 , xi2 = φ(±ti ) for some ti , and where
+each xij is paired with itself. As in the generic case the six points bi have
+to sit on a conic; however, as for this degenerated case we have bi = φ(t2i ),
+this constrain now translates to the easier constrain: 6i=1 t2i = 1. Finally,
+                                                         Q
+instead of 24 lij s we now have 12, where each one is “trivially paired” with
+itself. These 12 lij s are given by
+TE0 (φ(t)) =(3x2 − yz : 3y 2 − xz : −xy)|x=−t,y=t2 ,z=1−t3
+              =(3t2 − t2 (1 − t3 ) : 3t4 + t(1 − t3 ) : −t3 ) ∼ (2t + t4 : 1 + 2t3 : −t2 ),
+for t = ±t1 , . . . , ±t6 . We will show that if t21 , . . . , t25 are all distinct, then the
+span of the “doubled” TE0 (±ti ) for i = 1, . . . , 5 is the entire space |O|P2 |∗ (2)|.
+   Squaring the projective linear form TE0 (t) we get (using the lexicographic
+order on degree 2 monomials):
+    (4t2 + 4t5 + t8 : 2t + 5t4 + 2t7 : −2t3 − t6 : 1 + 4t3 + 4t6 : −t2 − 2t5 : t4 ).
+Let
+    vt :=(4t2 + 4t5 + t8 , 2t + 5t4 + 2t7 , −2t3 − t6 , 1 + 4t3 + 4t6 , −t2 − 2t5 , t4 )
+       =(4t2 + t8 , 5t4 , −t6 , 1 + t6 , −t2 , t4 ) + t(4t4 : 2, −2t2 + 2t6 , 4t2 , −2t5 , 0),
+     RECONSTRUCTION OF GENUS 4 CURVES FROM THETA HYPERPLANES                           7
+
+then our aim is to show that the evaluations of vt at ±t1 , ±t5 span the 6
+dimensional affine space H 0 (O|L|∗ (2)). Taking t 6= 0, ∞, the linear span of
+vti , v−ti is equal to the linear span of 21 (vti + v−ti ), 21 (vti − v−ti ). Denoting
+s = t2 , the vectors 12 (vti + v−ti ), 12 (vti − v−ti ) are given by
+       (4s + s4 , 5s2 , −s3 , 1 + s3 , −s, s2 ),   t(2s2 , 1, −s + s3 , 2s, −s2 , 0)
+respectively. We now consider the matrix whose rows are the evaluations
+of the vector (4s + s4 , 5s2 , −s3 , 1 + s3 , −s, s2 ) at five distinct values of s.
+Performing the column operations
+       col1 7→ col1 + 4col5 ,     col4 7→ col4 + col3 ,     col2 7→ col2 − 5col6
+on this matrix we get the matrix whose rows are the evaluations of the vector
+(s4 , 0, −s3 , 1, −s, s2 ). Except for the second (trivial) column, and up to
+permutations and sign changes of the columns, this matrix is a Vandermonde
+matrix; thus it is of degree 5 for any 5 distinct values of s. Since the rows
+of the last matrix span the kernel of the operator v 7→ v(0, 1, 0, 0, 0, 0)t ,
+retracing the column operations we performed on the original matrix, we see
+that the span of the rows is the kernel of the operator v 7→ v(0, 1, 0, 0, 0, −5)t .
+   Finally, as
+     t(2s2 , 1, −s + s3 , 2s, −s2 , 0)(0, 1, 0, 0, 0, −5)t = t 6= 0    generically,
+we see that for five distinct non zero values of t2 , the projective space spanned
+by the squares of the 10 of the lij s is 5 dimensional.                          
+Corollary 9. Let Cbe , E, bi , L, β, xij be generic as above. Then the map
+             |O|L|∗ (2)| → PVCbe
+                      [q] 7→ [the cone over q through the focal point]
+is an embedding into PVCbe ,π∗ β , whose image is spanned by the twelve q{θ,θ+π∗ β} ’s
+corresponding to the partition, described in Proposition-Definition 4, of the
+24 hyperplanes Hij to twelve pairs.
+Proof. The map is an embedding since |KCbe |∗ is a cone over |L|∗ . By
+Lemma 8, |O|L|∗ (2)| is spanned by the twelve reducible conics lij ∪ lij 0 ; hence
+by Proposition-Definition 4, the image is spanned by the twelve q{θ,θ+π∗ β} s
+described above. Finally, the twelve q{θ,θ+π∗ β} ’s lie in PVCbe ,π∗ β by their
+definition; hence, so does their span.                                          
+Remark 10 (An alternative view of Corollary 9). As QCbe contains the
+curve Cbe , projecting PVCbe ,π∗ β from [QCbe ] we get PVCbe ,π∗ β . Composing
+this projection on the embedding from Corollary 9, we get an isomorphism
+between |O|L|∗ (2)| and PVCbe ,π∗ β . In fact, more is true: in [LR] (Theorem
+2.9 in the journal version, or 2.15 in the arxiv version) it is proved, by a
+careful analysis of Coble’s construction, that there is a natural isomorphism
+between |O|L+β|∗ | and |O|KC +π∗ β|∗ |.
+                                  be
+8                                  DAVID LEHAVI
+
+Proof of part 1 of Theorem 1. In Corollary 9 we showed that for Cbe , E, β
+as in the corollary there are exactly twelve quadrics qθ,θ+π∗ β passing through
+the focal point, and that these quadrics span a five dimensional subspace of
+PVCbe ,π∗ β . As the Steiner system ΣCbe ,π∗ β admits 56 − 24 = 32 theta hyper-
+planes which do not pass through the focal point of the involution, there are
+16 quadrics qθ,θ+π∗ β which do not sit on the 5 dimensional space spanned
+by the 12 quadrics from 4. Hence, dim span({q{θ,θ+π∗ β} }θ∈ΣC ,π∗ β ) ≥ 6. By
+                                                                 be
+Corollary 7 we see that dim span({q{θ,θ+α} }θ∈ΣC,α ) ≥ 6 for generic curves,
+and not only for bi-elliptic ones. However, as dim span({q{θ,θ+α} }θ∈ΣC,α ) ⊂
+PVC,α , which is 6 dimensional, we see that for a generic curve C, dim PVC,α =
+6.                                                                            
+   To prove the second part of theorem 1 we analyze the mutual structure
+of several Steiner systems on one curve. As we have already analyzed (some
+of) the structure of a specific Steiner system on a bi-elliptic curve, we will
+introduce and analyze below a special genus 4 curve with many bi-elliptic
+involutions; this would immediately give us many Steiner systems on this
+curve, of the form already analyzed above.
+Proposition-Definition 11 (Kuribayahi and Kuribayashi, see [KK] Propo-
+sition 2.4(f)(1)). There is exactly one genus 4 curve, denoted here by C9×8 ,
+whose automorphism group is isomorphic to (Z/3)2 n D8 . Endowing the
+dual canonical system of C9×8 with the coordinates x1 , . . . x4 , and present-
+ing the automorphism group as automorphism of the canonical system, the
+group is generated by the automorphisms:
+      τ1 = (x1 : x2 : x3 : x4 ) 7→ (ωx1 : ω 2 x2 : x3 : x4 ),   where ω 3 = 1,
+      τ2 = (x1 : x2 : x3 : x4 ) 7→ (−x2 : −x1 : x3 : x4 ),      and
+      τ3 = (x1 : x2 : x3 : x4 ) 7→ (x3 : x4 : x1 : x2 ).
+Proof. See [KK]. Verifying that the automorphism group contains a group
+isomorphic to (Z/3)2 n D8 , which is all we need for our purpose here, is
+immediate using the explicitly model in Corollary 12 below.            
+Corollary 12 (Swinarski, see [S]). The canonical image of the curve C9×8 ,
+in the coordinates of 11, is the intersection of the following cubic and quadric:
+                     x31 − x32 + x33 − x34 ,     x1 x2 + x3 x4 .
+Proof. Direct verification.                                                      
+Proposition 13. The quotient of C9×8 under τ2 is elliptic. Denoting the
+quotient by τ2 by πτ2 and using our notations from Theorem 3, the focal
+point is (1 : 1 : 0 : 0) and Hπτ2 = {(a : −a : b : c)|a, b, c ∈ C}. The image
+of the elliptic quotient by τ2 in Hπτ2 is given by the null set of (2a)3 + b3 −
+c3 − 3(2a)bc.
+Proof. The claim about the invariant sub-spaces follows immediately by di-
+rect verification. By Corollary 12, C9×8 sits on the null set of the cubic
+      RECONSTRUCTION OF GENUS 4 CURVES FROM THETA HYPERPLANES                                        9
+
+surface
+x31 −x32 +x33 −x34 −3(x1 −x2 )(x1 x2 +x3 x4 ) = (x1 −x2 )3 +x33 −x34 −3(x1 −x2 )x3 x4 .
+The plane cubic curve is the intersection of this cone and the invariant
+hyperplane; i.e. in the plane coordinates given above it is the curve
+                                 (2a)3 + b3 − c3 − 3(2a)bc.
+                                                                                                
+Proof of part 2 of Theorem 1. By definition, for any C, α we have
+                                  [QC ] ∈ ∩α∈JCr{0} PVC,α .
+As VC,α are sub-bundles of VC over the moduli of C, α, Corollary 7 tells us
+that in order to proof part 2 of Theorem 1 we need only prove it for the
+curve C9×8 .
+   If σ is an involution of C9×8 , we will denote by ασ one of the three 2-
+torsion points in JC9×8 [2]r{0} invariant under the involution: these are the
+pullback of the three non trivial 2-torsion points of the quotient by σ, which
+is an elliptic curve (“morally”, we don’t care which one of the three we pick
+is that as we are dealing with second symmetric products of linear systems).
+By Corollary 9, (and using the notation L as in the corollary), the space
+VC9×8 ,ατ2 is spanned by the pullback of S 2 H 0 (L) to S 2 H 0 (KC9×8 ) = VC9×8
+under the presentation of |KC9×8 |∗ as a cone over |L|∗ , and a quadric form
+in VC9×8 ,ατ2 which is not trivial on the focal point; as the quadric QC9×8
+does not pass through the focal point, and is in VC9×8 ,ατ2 , we may choose
+this quadric form to be x1 x2 + x3 x4 .
+   In the notations used in 11, L is spanned by x1 − x2 , x3 , x4 ; hence:
+ VC9×8 ,ατ2 =hx1 x2 + x3 x4 , (x1 − x2 )2 , (x1 − x2 )x3 , (x1 − x2 )x4 , x23 , x3 x4 , x24 i
+             =hx21 + x22 , (x1 − x2 )x3 , (x1 − x2 )x4 , x1 x2 , x23 , x3 x4 , x24 i.
+By symmetry,
+  VC9×8 ,ατ2 τ1 = hx21 + ω 2 x22 , (x1 − ωx2 )x3 , (x1 − ωx2 )x4 , x1 x2 , x23 , x3 x4 , x24 i.
+In order to compute the intersection of these spaces, we observe that VC9×8
+may be broken to the direct sum of the following spaces:
+()       hx21 , x22 i ⊕ hx1 x3 , x2 x3 i ⊕ hx1 x4 , x2 x4 i ⊕ hx1 x2 , x33 , x3 x4 , x24 i.
+Considering the spanning elements (indeed - bases) we chose for the spaces
+VC9×8 ,ατ2 and VC9×8 ,ατ2 τ1 , it is clear that both spaces are direct sums of their
+intersections with the components in equation (), that both intersections
+with the last component in equation () form the entire last component,
+and finally that the intersections of these spaces with each of the other
+three components in equation () are one dimensional and different from
+each other. Hence we have
+ VC9×8 ,ατ2 ∩ VC9×8 ,ατ2 τ1 = hx1 x2 , x23 , x3 x4 , x24 i = hx1 x2 + x3 x4 , x23 , x3 x4 , x24 i.
+10                                     DAVID LEHAVI
+
+To conclude the proof, note that the intersection of this space with it’s image
+under τ3 is generated just by x1 x2 +x3 x4 , and recall that the space generated
+by x1 x2 + x3 x4 is by definition in the intersection of all the VC9×8 ,α ’s. 
+
+                             3. Proof of theorem 2
+Lemma 14. Let X be the intersection of the image of |KC | × |KC | in PVC
+with PVC,α , then the two dimensional fibers of the projection on the first
+coordinate of the pullback of X to |KC | × |KC | lie exactly over the moduli
+points which represent the four hyperplanes through the four possible triplets
+of the blow-downs of the strict transforms in S of the four lines l1 , . . . , l4
+(see Wirtinger’s Theorem in the introduction regarding S and the li s).
+Proof. Note that the isomorphism |OS (3H − E)| ∼    = |KC | from Wirtinger’s
+theorem induces an isomorphism between quadric forms over |KC |∗ , and
+sextic forms over |KC + α|∗ containing the six intersection points li ∩ lj .
+Moreover, if we let Li be a linear form on |KC + α|∗ whose null set is li , then
+this map sends any quadric form on |KC |∗ which is zero on the four nodes
+of WC,α to a product of the four Li ’s and a quadric in |KC + α|∗ .
+   We write the cubic WC,α as the null set:
+               WC,α = Z(h1 h2 h3 + h1 h2 h4 + h1 h3 h4 + h2 h3 h4 ),
+where h1 , h2 , h3 , h4 are linear forms such that the four points ∩1≤i≤4,i6=j Z(hi )
+– for j ∈ {1, 2, 3, 4} – are the four nodes of WC,α . We endow the space VC
+with the coordinates {hi hj }1≤i≤j≤4 . Then the quadrics passing through the
+four nodes of Wα are exactly the null sets of quadric forms in the span of
+the six forms: {hi hj }1≤i<j≤4 .
+    Recall that the curve C is generic on the moduli of genus  P4 curves, which is
+9 dimensional. Hence, writing QC as the null-set of qC = 1≤i<j≤4 dij hi hj +
+P4          2
+    i=1 ai hi (not to be confused with the qθ,θ+α which already appeared be-
+fore), qC has ten free parameters; thus w.l.o.g. we may assume that all the
+ai s are non 0. As qC is not in the span of {hi hj }1≤i<j≤4 , the space VC,α
+is spanned inside VC by qC and {hi hj }1≤i<j≤4 . We can now compute the
+intersection PVC,α with the image of the map:
+                               s : |KC | × |KC | → PVC .
+     P4               P4
+Let i=1 bi hi and i=1 ci hi be two canonical sections, then their product
+modulo span({hi hj }1≤i<j≤4 ) is 4i=1 bi ci h2i . Hence, in order for the projec-
+                                 P
+tivization of the product of these canonical sections to lie in PVC,α we must
+have an equality
+               (b1 c1 , b2 c3 , b3 c3 ) = k(a1 , a2 , a3 , a4 )   for some k.
+If all the bi s are non 0, then the only non trivial solution to this equality
+is the one where k 6= 0, and ci = kai /bi . If at least one bi is 0 then k is
+necessarily also 0, and in this case the indices for which the bi s are 0 are the
+one complimentary (in the set {1, . . . , 4}) to the ones for which the ci s are
+0.
+      RECONSTRUCTION OF GENUS 4 CURVES FROM THETA HYPERPLANES                           11
+
+   Pulling the image of the intersection back to |KC | × |KC | (under the
+map s), we see that the projection on the first coordinate is a birational
+isomorphism between the intersection and |KC |, where the exceptional fibers
+are of two types:
+      • The fibers over each of the moduli points [hi ] is a P2 .
+      • The fiber over each point in the six lines span([hi ], [hj ]), is a P1 .
+                                                                                 
+Proof of theorem 2. By Lemma 14 the four hyperplanes through triplets of
+the four nodes of WC,α are exactly the projective points represented by a ∈
+H 0 (KC ), such that for all non trivial v ∈ (VC /VC,α )∗ ⊂ VC∗ = S 2 (H 0 (KC )),
+the null spaces of the operators
+           H 0 (KC ) → C
+                    x 7→ v · (a ⊗ x),        where · is tensor contraction
+are identical. Equivalently, this means that any two vectors in (VC /VC,α )∗ ·a
+are dependant I.e. the solutions are the solutions of the equation:
+                      ((VC /VC,α )∗ · a) ∧ ((VC /VC,α )∗ · a) = 0,
+However, since contraction commutes with tensor products (and wedge prod-
+ucts, which may be viewed as tensor products followed by projections to a
+subspace),
+ ((VC /VC,α )∗ · a) ∧ ((VC /VC,α )∗ · a) = ((VC /VC,α )∗ ∧ (VC /VC,α )∗ ) · (a ⊗ a).
+Hence the solution set is the intersection of
+                       P((VC∗ /((VC /VC,α )∗ ∧ (VC /VC,α )∗ ))∗ ),
+and the image of |KC |∗ under the 2nd Veronese map. Finally, Since the
+degree of the 2nd Veronese of a 3 dimensional space is 23 = 8, and since by
+Theorem C in [Ca], the Galois group acting on the four nodes of WC,α is S4 ;
+hence, each of the intersection points has multiplicity 2.                
+
+                                     References
+[A] Aronhold, S. Über den gegenseitigen Zusamemmenhang der 28 Doppeltangenten einer
+     allgemeiner Curve 4ten Grades, Monatberichter der Akademie der Wissenschaften zu
+     Berlin, 1864, 499–523.
+[ACGH] Arbarello, E.; Cornalba, M.; Griffiths, P. A.; Harris, J. Geometry of algebraic
+     curves. Vol. I. Grundlehren der Mathematischen Wisse nschaften, 267. Springer-
+     Verlag, 1985.
+[B] Beauville, A. Vanishing thetanulls on curves with involutions. Rendiconti del Circolo
+     Matematico di Palermo 2013, V. 62, Issue 1, 61–66.
+[CS1] Caporaso, L; Sernesi, E. Recovering plane curves from their bitangents. J. Algebraic
+     Geom. 12 (2003), no. 2, 225–244.
+[CS2] Caporaso, L.; Sernesi, E. Characterizing curves by their odd theta-characteristics.
+     J. Reine Angew. Math. 562 (2003), 101–135.
+[Ca] Catanese, F. On the rationality of certain moduli spaces related to curves of genus 4.
+     Algebraic geometry (Ann Arbor, Mich., 1981), 30-50, Lecture Notes in Math., 1008
+12                                   DAVID LEHAVI
+
+[Co] Coble, A. Algebraic geometry and Theta functions. Revised printing. Amer. Math.
+     Soc. Coll. Pub., vol. X Amer. Math. Soc., 1961.
+[Dol] Dolgachev, I. Classical algebraic geometry: a modern view. Cambridge Univ. Press.
+     (2012).
+[GS-M1] Grushevsky, S.; Salvati-Mani, R On the gradient of odd theta functions., J. reine.
+     angew. Math 573 (2004), 45–59.
+[GS-M2] Grushevsky, S.; Salvati-Mani, R Theta functions of arbitrary order and their
+     derivatives., J. reine, angew. Math 590 (2006), 31–43.
+[KK] Kuribayashi, A.; Kuribayashi, I. Automorphism groups of compact Riemann surfaces
+     of genera three and four J. Pure Appl. Algebra 65 (1990), no. 3, 63–79
+[L] Lehavi, D. Any smooth plane quartic can be reconstructed from its bitangents. Israel
+     Journal of Mathematics Volume 146, Number 1 (2005) 371–379.
+[LR] Lehavi, D.; Ritzenthaler, C. An explicit formula for the arithmetic-geometric mean
+     in genus 3. Experiment. Math. 16 (2007), no. 4, 421–440.
+[R] Recillas, S. Jacobians of curves with g41 s are the Pryms of trigonal curves. Bol. Soc.
+     Mat. Mexicana (2) 19 (1974), 9–13.
+[S] Swinarski, D. Equations of curves with automorphisms. available online at
+     http://www.math.uga.edu/∼davids/sf.pdf
+[W] Wirtinger, W. Untersuchungen über Abel’sche Functionen vom Geschlechte 3. Math.
+     Ann. 40 (1892), no. 2, 261–312.
+   E-mail address: dlehavi@gmail.com
+

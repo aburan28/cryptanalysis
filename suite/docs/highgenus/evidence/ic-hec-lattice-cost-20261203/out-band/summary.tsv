@@ -1,0 +1,14 @@
+g8-f17-rho	0	3.15	run --genus 8 --p 17 --source random --seed 1 --rho
+g10-f11-rho	0	1.44	run --genus 10 --p 11 --source random --seed 1 --rho
+g12-f5-rho	0	0.70	run --genus 12 --p 5 --source random --seed 1 --rho
+g16-f5-rho	0	1.95	run --genus 16 --p 5 --source random --seed 1 --rho
+g16-f7-rho	0	7.06	run --genus 16 --p 7 --source random --seed 2 --rho
+g20-f5-rho	0	11.24	run --genus 20 --p 5 --source random --seed 1 --rho
+g24-f3-rho	0	1.98	run --genus 24 --p 3 --source random --seed 1 --rho
+g24-f5-rho	0	64.11	run --genus 24 --p 5 --source random --seed 1 --rho
+g28-f3-rho	0	8.97	run --genus 28 --p 3 --source random --seed 1 --rho
+g4-f211-rho	0	0.21	run --genus 4 --p 211 --order-from lattice --rho
+trigonal-g4-rho	0	8.97	run --model trigonal --genus 4 --source random --order-from lattice --rho
+picard-rho	0	1.65	run --model picard --source random --order-from lattice --rho
+c34-rho	0	3.42	run --model c34 --source random --order-from lattice --rho
+pq-f103-rho	0	0.91	run --model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27 --order-from lattice --rho

@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path
 import random
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -228,7 +229,7 @@ def main():
         return
     BASE.find_relation = find_relation
     BASE.run_trial = run_trial
-    BASE.sys.argv = [str(BASE_PATH), "run", *remainder]
+    sys.argv = [str(BASE_PATH), "run", *remainder]
     BASE.main()
 
 

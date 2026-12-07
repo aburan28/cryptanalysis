@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "absolutely_simple": true,
+      "coordinate_dependent_smoothing_decided": false,
+      "embedding_degree_can_change_within_isogeny_class": false,
+      "endomorphism_algebra_has_extra_roots_of_unity": false,
+      "extra_curve_symmetry_possible": false,
+      "frobenius_polynomial_can_change_within_isogeny_class": false,
+      "lower_genus_abelian_quotient_possible": false,
+      "lower_genus_curve_cover_possible": false,
+      "name": "absolutely_simple_minimal_torsion_units"
+    },
+    {
+      "absolutely_simple": true,
+      "coordinate_dependent_smoothing_decided": false,
+      "embedding_degree_can_change_within_isogeny_class": false,
+      "endomorphism_algebra_has_extra_roots_of_unity": true,
+      "extra_curve_symmetry_possible": true,
+      "frobenius_polynomial_can_change_within_isogeny_class": false,
+      "lower_genus_abelian_quotient_possible": false,
+      "lower_genus_curve_cover_possible": false,
+      "name": "absolutely_simple_extra_torsion_units"
+    },
+    {
+      "absolutely_simple": false,
+      "coordinate_dependent_smoothing_decided": false,
+      "embedding_degree_can_change_within_isogeny_class": false,
+      "endomorphism_algebra_has_extra_roots_of_unity": true,
+      "extra_curve_symmetry_possible": true,
+      "frobenius_polynomial_can_change_within_isogeny_class": false,
+      "lower_genus_abelian_quotient_possible": true,
+      "lower_genus_curve_cover_possible": true,
+      "name": "geometrically_split_jacobian"
+    }
+  ],
+  "implications": [
+    "Absolute simplicity is invariant under isogeny over the algebraic closure.",
+    "A nonconstant map to a positive lower-genus curve induces a forbidden lower-dimensional Jacobian factor when the source Jacobian is absolutely simple.",
+    "The rational endomorphism algebra is invariant under isogeny, so isogeny navigation cannot create new roots of unity in it.",
+    "The Frobenius polynomial, group order, and prime-subgroup embedding degree are isogeny invariants over the base field."
+  ],
+  "schema": "prime-field-isogeny-structural-ledger/v1",
+  "scope": [
+    "Extra roots of unity are necessary, not sufficient, for extra curve automorphisms.",
+    "The ledger does not decide whether coordinate models in one simple isogeny class can have different relation-smoothness constants or exponents.",
+    "No wall time is measured and no performance claim is made."
+  ]
+}

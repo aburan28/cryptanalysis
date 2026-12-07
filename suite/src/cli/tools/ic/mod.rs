@@ -7,6 +7,7 @@ mod corpus;
 mod descent;
 mod experiment;
 mod fixed;
+mod hec;
 mod params;
 mod prime;
 mod rho;
@@ -88,6 +89,8 @@ enum Action {
     Rho(rho::RhoArgs),
     /// Discrete logs in (Z/pZ)^* by the C library's linear sieve (p < 2^63), verified.
     Zp(crate::cli::ic::ZpArgs),
+    /// Hyperelliptic (genus 2–32 and up to 64) and plane-quartic / superelliptic index calculus on planted known-answer instances: models, inspect, instance, run (with --rho), rho, sweep.
+    Hec(hec::HecArgs),
 }
 #[derive(Args)]
 #[group(required = true, multiple = false)]
@@ -144,6 +147,7 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::Rho(args)) => rho::run(args.clone(), cli.json),
         Some(Action::Zp(args)) => crate::cli::ic::solve_zp(args)
             .and_then(|r| serde_json::to_value(r).map_err(|e| e.to_string())),
+        Some(Action::Hec(args)) => hec::run(args.clone()),
         Some(Action::Run(args)) => experiment::run(args.clone(), cli.json),
         None => {
             if let Some(name) = &cli.profile {
@@ -742,6 +746,7 @@ fn display(report: &Value) {
             );
         }
         Some("bench-list") => display_bench_list(&report["registry"]),
+        Some(op) if op.starts_with("hec-") => hec::display(report),
         _ => println!("{}", serde_json::to_string_pretty(report).unwrap()),
     }
 }

@@ -1,0 +1,567 @@
+                                               ON A NUMBER OF ISOGENY CLASSES OF SIMPLE ABELIAN
+                                                         VARIETIES OVER FINITE FIELDS
+
+
+                                                                                       JUNGIN LEE
+
+
+
+                                                                                          Abstract
+                                                    In this paper, we investigate the asymptotic behavior of the number sq (g) of isogeny
+
+
+
+
+arXiv:1907.04594v2 [math.NT] 6 Nov 2019
+                                                classes of simple abelian varieties of dimension g over a finite field Fq . We prove that the
+                                                logarithmic asymptotic of sq (g) is the same as the logarithmic asymptotic of the number
+                                                mq (g) of isogeny classes of all abelian varieties of dimension g over Fq . We also prove that
+                                                                                               sq (g)
+                                                                                     lim sup          = 1.
+                                                                                       g→∞     mq (g)
+                                                This suggests that there are much more simple isogeny classes of abelian varieties over Fq
+                                                of dimension g than non-simple ones for sufficiently large g, which can be understood as the
+                                                opposite situation to a main result of Lipnowski and Tsimerman (Duke Math 167:3403-3453,
+                                                2018).
+
+
+                                          1   Introduction
+
+                                          An abelian variety over an arbitrary field k is isogenous to a product of simple abelian varieties.
+                                          One can naturally ask about the distribution of the dimensions of simple isogeny factors in the
+                                          set of isogeny classes of abelian varieties over k of given dimension. When k is a prime field
+                                          Fp and a variety is equipped with a principal polarization, there is a nice answer given by M.
+                                          Lipnowski and J. Tsimerman [3]. Note that we may replace 0.99 in the proposition below by
+                                          any constant c < 1.
+
+                                          Proposition 1.1. ( [3], Corollary 5.14) Under the assumption of [3, Conjecture 5.2], for a subset
+                                          of primes p of density at least 1 − 2−9 , the proportion of principally polarized abelian varieties
+                                          over Fp which admits an isogeny factor E h for some elliptic curve E and h ≥ 0.99g approaches
+                                          1 as g → ∞.
+
+                                              The purpose of this article is to answer the question for abelian varieties (without polar-
+                                          ization) over a finite field Fq . An interesting point is that if we do not consider polarizations,
+                                          most of the isogeny classes have a large simple isogeny factor, which is opposite to the case with
+                                          principal polarizations. In particular, the number of isogeny classes of simple abelian varieties
+                                          over Fq is large. We review some background material and summarize the results of this paper
+                                          in the rest of this section.
+                                              Let A be an abelian variety over a finite field Fq of dimension g. For a prime ℓ ∤ q, there is
+                                          a bijection
+                                                                            Qℓ ⊗Z EndFq (A) ∼
+                                                                                            = EndQℓ (Vℓ (A))
+
+                                                                                                1
+     ON A NUMBER OF ISOGENY CLASSES OF SIMPLE ABELIAN VARIETIES OVER
+                              FINITE FIELDS
+
+due to Tate [4] so the q-Frobenius endomorphism on A corresponds to an endomorphism on
+a Qℓ -vector space Vℓ (A). Denote its characteristic polynomial by pA . (It is called the Weil
+q-polynomial.)
+     Then pA is independent of the choice of ℓ, monic, has integer coefficients, of degree 2g and all
+of its roots are Weil q-numbers (i.e. algebraic integers all of whose Gal(Q/Q)-conjugates have an
+                 √
+absolute value q) by the Riemann hypothesis (Weil conjecture). By Honda-Tate theorem [2,4],
+two abelian varieties A and B over Fq are isogenous if and only if pA = pB . This enables us to
+count the number of isogeny classes of abelian varieties over Fq of given dimension by observing
+the Weil q-polynomials.
+     Let mq (g) be the number of isogeny classes of abelian varieties over Fq of dimension g. Then
+by [3, Corollary 2.3] and [1, Lemma 3.3.1], the asymptotic formula for mq (g) as g → ∞ is given
+by
+                                                    1 2
+                                        mq (g) = q 4 g (1+o(1)) .                                (1)
+
+In Section 2, we prove that the number of isogeny classes of simple abelian varieties over Fq of
+dimension g have the same magnitude.
+
+Theorem 1.2. (Theorem 2.3) Let sq (g) be the number of isogeny classes of simple abelian
+varieties over Fq of dimension g. Then
+                                                    1 2
+                                        sq (g) = q 4 g (1+o(1)) .                                (2)
+
+     Section 3 is devoted to the distribution of simple isogeny factors of the isogeny classes of
+abelian varieties over Fq . Contrary to the case with principal polarizations (given in Proposition
+1.1), most of the isogeny classes have a large simple isogeny factor. Precisely, we prove that for
+any ε > 0,
+                                               aL (q, g, ε)
+                                         lim                =1                                   (3)
+                                         g→∞     mq (g)
+where aL (q, g, ε) is the number of isogeny classes of g-dimensional abelian varieties over Fq whose
+largest simple isogeny factor has dimension at least (1 − ε)g (see Theorem 3.2).
+     The main result of this paper is given in Section 4. Its proof is based on (2), (3) and some
+elementary arguments.
+
+Theorem 1.3. (Theorem 4.1)
+                                                   sq (g)
+                                         lim sup          = 1.                                   (4)
+                                          g→∞      mq (g)
+     The above theorem suggests that there are much more simple isogeny classes of abelian
+varieties over Fq of dimension g than non-simple ones for sufficiently large g. We expect that
+the following conjecture to be true.
+
+Conjecture 1.4.
+                                              sq (g)
+                                           lim       = 1.                                        (5)
+                                          g→∞ mq (g)
+
+
+
+
+                                                    2
+                                                      JUNGIN LEE
+
+
+2      Number of isogeny classes of simple abelian varieties
+
+Let sq (g) be the number of isogeny classes of g-dimensional simple abelian varieties over Fq .
+Since
+                                                                      1 2
+                                            sq (g) ≤ mq (g) = q 4 g (1+o(1)) ,
+
+we only need to consider the lower bound of sq (g). We make critical use of the following Lemma
+of DiPippo and Howe [1], which gives a lower bound for mq (g) coarsely of the right order of
+magnitude.
+
+Lemma 2.1. ( [1], Lemma 3.3.1) Suppose that a1 , · · · , ag are integers such that
+                                                              g−1
+                                                  ag      X ai
+                                                    g/2
+                                                        +           ≤1
+                                                 2q       i=1
+                                                              q i/2
+
+and (ag , q) = 1. Then
+
+        F (a1 , · · · , ag ) := (x2g + q g ) + a1 (x2g−1 + q g−1 x) + · · · + ag−1 (xg+1 + qxg−1 ) + ag xg
+
+is a Weil q-polynomial.
+
+    Let
+                                                               g−1
+                          (                                                                  )
+                                                       a g
+                                                               X    a i
+                 Xg :=      (a1 , · · · , ag ) ∈ Zg :        +           ≤ 1 and (ag , q) = 1
+                                                      2q g/2   i=1
+                                                                   q i/2
+                  1 2
+(then |Xg | = q 4 g (1+o(1)) ) and
+
+          Xgsim := {(a1 , · · · , ag ) ∈ Xg : F (a1 , · · · , ag ) corresponds to a simple variety} ,
+          Xgirr := {(a1 , · · · , ag ) ∈ Xg : F (a1 , · · · , ag ) is an irreducible polynomial} ⊂ Xgsim .
+
+    We want to prove that
+                                                                1 2
+                                                  Xgsim = q 4 g (1+o(1)) .
+                                                               1 2
+One may try to prove this by proving Xgirr = q 4 g (1+o(1)) , but it is not easy to determine whether
+given F (a1 , · · · , ag ) is irreducible or not. For example, the constant term of F (a1 , · · · , ag ) is q g
+so Eisenstein’s criterion cannot be applied. Rather than finding a subset of Xgirr whose size is
+ 1 2
+q 4 g (1+o(1)) , we use different method.
+
+Lemma 2.2. Suppose that m ≥ n ≥ 1 are integers and
+
+                              F (c1 , · · · , cm+n ) = F (a1 , · · · , an ) · F (b1 , · · · , bm ).
+
+Then cm+1 , · · · , cm+n are determined by a1 , · · · , an , c1 , · · · , cm .
+
+Proof. For 1 ≤ i ≤ m, ci = bi +gi (a1 , · · · , an , b1 , · · · , bi−1 ) for some polynomial function gi , which
+follows by comparing the coefficients of x2(m+n)−i on both sides. By induction on i, one can
+show that bi can be represented as a function of a1 , · · · , an , c1 , · · · , ci . Thus a1 , · · · , an , c1 , · · · , cm
+determine b1 , · · · , bm and consequently determine cm+1 , · · · , cm+n .
+
+                                                               3
+     ON A NUMBER OF ISOGENY CLASSES OF SIMPLE ABELIAN VARIETIES OVER
+                              FINITE FIELDS
+
+                                1 2
+Theorem 2.3. sq (g) = q 4 g (1+o(1)) .
+Proof. Let
+                                                                                       
+                                        ag     1  ai   1
+   Yg := (a1 , · · · , ag ) ∈ Zg :            ≤ , i/2 ≤ (1 ≤ i ≤ g − 1) and (ag , q) = 1 ⊂ Xg
+                                       2q g/2  g q     g
+and
+
+  Ygsim := Yg ∩ Xgsim = {(a1 , · · · , ag ) ∈ Yg : F (a1 , · · · , ag ) corresponds to a simple variety} .
+                       1 2                                                        g
+Then clearly |Yg | = q 4 g (1+o(1)) . Also for any integer 1 ≤ n ≤ , define
+                                                                                  2
+                  (                                                                                               )
+                    (c1 , · · · , cg ) ∈ Yg : F (c1 , · · · , cg ) = F (a1 , · · · , an ) · F (b1 , · · · , bg−n )
+         Yg,n :=
+                     for some Weil q-polynomials F (a1 , · · · , an ) and F (b1 , · · · , bg−n )
+Then
+                                             Ygsim = Yg \ ∪1≤n≤ g Yg,n
+                                                                    2
+
+so                                                                 
+                                                          X |Yg,n |
+                                       Ygsim ≥ |Yg | 1 −           .                                                (6)
+                                                           g |Yg |
+                                                               1≤n≤ 2
+
+                                                  |Yg,n |
+     Now we provide an upper bound of                     . For any fixed
+                                                   |Yg |
+                                                                                                      
+                                                                               ai     1
+       c = (c1 , · · · , cg−n ) ∈ Zgg−n :=    (a1 , · · · , ag−n ) ∈ Zg−n :         ≤   (1 ≤ i ≤ g − n)  ,
+                                                                              q i/2   g
+denote
+                             Yg (c) := {(a1 , · · · , ag ) ∈ Yg : (a1 , · · · , ag−n ) = c}
+and
+                          Yg,n (c) := {(a1 , · · · , ag ) ∈ Yg,n : (a1 , · · · , ag−n ) = c} .
+Then
+                                         G                                G
+                                Yg =             Yg (c) and Yg,n =                Yg,n (c)
+                                       c∈Zgg−n                          c∈Zgg−n
+so
+                                             |Yg,n |         |Yg,n (c)|
+                                                     ≤ max              .
+                                              |Yg |      g−n
+                                                      c∈Zg    |Yg (c)|
+|Yg (c)| is determined by the choice of ag−n+1 , · · · , ag and is independent of c. It is given by
+                         g−1
+                                         $ i %!               $ g %!          $ g %!!
+                         Y                  q2                 2q 2             2q 2 −1
+            |Yg (c)| =             1+2              ·     1+2        − 1+2
+                                             g                  g                  g
+                       i=g−n+1
+                                 $ g % g−1
+                                   2q 2 −1      Y q 2i
+                     > 2(q − 1)
+                                      g                 g
+                                             i=g−n+1
+                              g
+                                        !      2g−n
+                                                    ! n−1
+                           2q 2 −1           q 4
+                     >q            −1
+                              g                 g
+                            g
+                                   !      2g−n
+                                                ! n−1
+                         2q 2           q 4
+                     =         −q                     .
+                          g                g
+
+                                                           4
+                                                  JUNGIN LEE
+
+
+                        g
+For large enough g, q 2 > gq so
+                                             g          2g−n
+                                                                  !n−1                 2g−n
+                                                                                              !n
+                                        q2          q     4                        q     4
+                             |Yg (c)| >    ·                                 >                     .
+                                        g                g                              g
+
+By Lemma 2.2, an element of Yg,n (c) is determined by a Weil q-polynomial F (a1 , · · · , an ).
+By [3, Corollary 2.3], the size of Yg,n (c) is bounded by
+                                      n                  Y √ k       n
+                                             √                       n+1
+                                          (4g q k + 1) <
+                                      Y
+                       |Yg,n (c)| ≤                       5g q = (5gq 4 )n .
+                                      k=1                           k=1
+
+Now we have                                                                  n+1
+                                                                                   !n                  !n
+                       |Yg,n |         |Yg,n (c)|                 5g2 q 4                      5g 2
+                               ≤ max              ≤                      2g−n           ≤      g−1          .
+                        |Yg |      g−n
+                                c∈Zg    |Yg (c)|                     q     4                  q 4
+If g is sufficiently large, then                              !
+                                                        5g2              1
+                                                        g−1         ≤
+                                                    q    4               3
+so                                                               
+                                  X |Yg,n |                X  1 n
+               Ygsim ≥ |Yg | 1 −            ≥ |Yg | 1 −           > |Yg | .
+                                   g |Yg |                  g  3         2
+                                      1≤n≤ 2                                        1≤n≤ 2
+
+Thus
+                                                               1 2
+                                               Ygsim = q 4 g (1+o(1))
+
+and
+                                                                                        1 2
+                            Ygsim ≤ Xgsim ≤ sq (g) ≤ mq (g) = q 4 g (1+o(1))
+
+so
+                                                              1 2
+                                             sq (g) = q 4 g (1+o(1)) .
+
+
+                                             !n
+                       |Yg,n |        5g2
+     By the inequality         ≤       g−1        , we have
+                        |Yg |         q 4
+
+                                                     Ygsim
+                                                 lim       = 1.
+                                                 g→∞ |Yg |
+
+Note that this does not imply
+                                                     sq (g)
+                                                  lim       = 1,
+                                                 g→∞ mq (g)
+
+which means that the proportion of isogeny classes of g-dimensional abelian varieties over Fq
+which is simple approaches 1 as g → ∞. We provide a weaker version of this statement in
+Section 4.
+
+
+
+
+                                                              5
+    ON A NUMBER OF ISOGENY CLASSES OF SIMPLE ABELIAN VARIETIES OVER
+                             FINITE FIELDS
+
+3   Largest simple isogeny factor
+
+For any 0 < ε < 31 , let
+
+                                       AL (q, g, ε) (and AS (q, g, ε))
+
+be the set of isogeny classes of g-dimensional abelian varieties over Fq whose largest simple
+isogeny factor has dimension ≥ (1 − ε)g (and < (1 − ε)g).
+
+Lemma 3.1. Every element of AS (q, g, ε) can be represented by B1 × B2 for some abelian
+varieties B1 and B2 over Fq such that εg ≤ dimB1 , dimB2 ≤ (1 − ε)g.
+
+Proof. Let A ∈ AS (q, g, ε) and suppose that A is isogenous to A1 × · · ·× Ar where A1 , · · · , Ar are
+simple, dimAi = di with d1 ≥ · · · ≥ dr > 0. If d1 ≥ εg, Then B1 = A1 and B2 = A2 × · · · × Ar
+satisfy the condition. If d1 < εg, then the length of an interval (εg, (1 − ε)g) is larger than each
+of di (1 ≤ i ≤ r) so there exists a positive integer 1 < k < r such that
+                                                  k
+                                                  X
+                                          εg <          di < (1 − ε)g.
+                                                  i=1
+
+In this case B1 = A1 × · · ·× Ak and B2 = Ak+1 × · · ·× Ar satisfy the statement of the lemma.
+
+    Define
+
+                       aL (q, g, ε) := |AL (q, g, ε)| and aS (q, g, ε) := |AS (q, g, ε)|.
+
+Then we have the following result.
+
+Theorem 3.2. (a) log aS (q, g, ε) < 14 (1 − ε)g 2 log q for sufficiently large g.
+        aL (q, g, ε)              aS (q, g, ε)
+(b) lim              = 1 and lim               = 0.
+    g→∞ mq (g)               g→∞ mq (g)
+
+Proof. (a) By Lemma 3.1, every element of AS (q, g, ε) can be represented by B1 × B2 such that
+εg ≤ dimB1 , dimB2 ≤ (1 − ε)g so
+                                                      X
+                                aS (q, g, ε) ≤                       mq (i)mq (g − i).
+                                                 εg≤i≤(1−ε)g
+
+               1 − 43 ε                       1 2
+For ε′ :=          2    2
+                          − 1 > 0, mq (g) = q 4 g (1+o(1)) so there is g0 such that for every g ≥ g0 ,
+            (1 − ε) + ε
+                                        1 2                                    1 2       ′
+                                   g · q 4 g (1−ε) < mq (g) < q 4 g (1+ε ) .
+          g0
+Let g ≥      . Then
+          ε
+                                                 X               1 2           ′     1       2   ′
+                            aS (q, g, ε) ≤                      q 4 i (1+ε ) q 4 (g−i) (1+ε )
+                                             εg≤i≤(1−ε)g
+                                                  1     2              2   2         ′
+                                         ≤ g · q 4 ((ε) +(1−ε) )g (1+ε )
+                                                  1     4        2
+                                         = g · q 4 (1− 3 ε)g .
+
+                                                            6
+                                                       JUNGIN LEE
+
+
+Thus log aS (q, g, ε) ≤ log g + 14 (1 − 34 ε)g2 log q < 14 (1 − ε)g 2 log q for sufficiently large g.
+
+              g0
+(b) For g ≥      ,
+              ε                                            1     4       2           1   2
+                                  aS (q, g, ε) ≤ g · q 4 (1− 3 ε)g < q − 12 εg mq (g)
+          aS (q, g, ε)             aL (q, g, ε)
+so lim                 = 0 and lim              = 1.
+    g→∞     mq (g)             g→∞ mq (g)
+
+
+4   Proportion of simple isogeny classes
+
+In this section we prove the following theorem based on the results of the previous sections. This
+is the main theorem of our paper.
+
+Theorem 4.1.
+                                                               sq (g)
+                                                     lim sup          = 1.
+                                                      g→∞      mq (g)
+                                                                                 2         1
+Proof. Let C1 ≥ 1 be a constant such that mq (g) ≤ q C1 g for any g ≥ 1, and let ε :=         > 0.
+                                                                                         16C1
+Suppose that there exists c < 1 such that sq (g) ≤ cmq (g) for sufficiently large g. Since
+
+                                                           aL (q, g, ε)
+                                                     lim                =1
+                                                    g→∞      mq (g)
+
+by Theorem 3.2 and
+                                                                     X
+                                  aL (q, g, ε) = sq (g) +                    mq (i)sq (g − i),
+                                                                 1≤i≤εg
+
+there exist C2 ≥ 1 and g1 > 0 such that
+                                                                                                 2
+                                           X                                         X
+                       sq (g) ≤ C2                 mq (i)sq (g − i) ≤ C2                     q C1 i sq (g − i)           (7)
+                                          1≤i≤εg                                 1≤i≤εg
+
+for any g ≥ g1 . In (7), sq (g) is bounded by a linear combination of
+
+                                                  sq (g − 1), · · · , sq (g − n)
+
+where n := ⌊εg⌋.
+    Now we prove that the asymptotic of sq (g) in Theorem 2.3,
+                                                                 1 2
+                                                    sq (g) = q 4 g (1+o(1))
+                                                                                             1       2
+makes a contradiction. If we replace each sq (g − i) in (7) by q 4 (g−i) , then
+                      X           2   1       2
+                                                           X         1       1       2                   1       2   1
+               C2             q C1 i q 4 (g−i) ≤ C2              q 16 gi q 4 (g−i) ≤ C2 εg · q 4 (g−1) + 16 g            (8)
+                     1≤i≤εg                             1≤i≤εg
+
+                                                                     1 2
+and the right side of (8) becomes smaller than q 4 g for sufficiently large g. This suggests that
+it would be possible to obtain a contradiction by iteratively bounding the numbers sq (g), sq (g +
+1), · · · by linear combinations of sq (g − 1), sq (g − 2), · · · , sq (g − n). (For example, sq (g + 1) is
+
+                                                                7
+   ON A NUMBER OF ISOGENY CLASSES OF SIMPLE ABELIAN VARIETIES OVER
+                            FINITE FIELDS
+
+bounded by a linear combination of sq (g), · · · , sq (g − n + 1) and sq (g) is bounded by a linear
+combination of sq (g − 1), · · · , sq (g − n) so sq (g + 1) is also bounded by a linear combination of
+sq (g − 1), · · · , sq (g − n).)
+    For
+                                                                     ε2
+                                                     ε′ :=                   > 0,
+                                                                4 + (2 + ε)2
+there exists g2 > 0 such that for any g ≥ g2 ,
+                                               1 2          ′                         1 2      ′
+                                             q 4 g (1−ε ) ≤ sq (g) ≤ q 4 g (1+ε )
+
+by Theorem 2.3. Denote
+                                                           ag,k := sq (g + k)
+
+and
+                                                            n
+                                                                        2
+                                                            X
+                                              bg,k :=              q C1 i sq (g + k − i).
+                                                            i=1
+Then
+                                      ag,k ≤ C2 bg,k
+                                                 
+for 0 ≤ k ≤ n by (7). Now suppose that g ≥ max g1 , 2g2 , 2ε−1                                          (so n ≥ 2) and consider the
+inequality
+                           n                                                           n
+                                                     2                                                       2
+                           X                                                           X
+                  ag,n +         2k−1 C2k q C1 k ag,n−k ≤ C2 bg,n +                          2k−1 C2k+1 q C1 k bg,n−k .         (9)
+                           k=1                                                         k=1
+
+For 1 ≤ k ≤ n, the coefficient of sq (g + n − k) in the left side of (9) is
+                                                                                  2
+                                                                2k−1 C2k q C1 k
+
+and the coefficient of sq (g + n − k) in the right side of (9) is
+                                                          k−1
+                                            C1 k 2                                     2            2
+                                                                (2j−1 C2j+1 q C1 j )q C1 (k−j)
+                                                          X
+                                     C2 q            +
+                                                          j=1
+                                                                
+                                                k−1
+                                                                             2                          2
+                                                X
+                                   ≤ 1 +                2j−1  C2k q C1 k = 2k−1 C2k q C1 k .
+                                                j=1
+
+Now (9) provides an upper bound of sq (g + n) = ag,n . It is given by
+                                   n     n
+                                                                            2          2
+                                   X     X
+                 sq (g + n) ≤                            2k−1 C2k+1 q C1 k q C1 i sq (g + n − k − i)
+                                   k=1 i=n−k+1
+                           n(n + 1) n−1 n+1 2C1 n2                                                                             (10)
+                             ≤       2   C2 q       max {sq (t) | g − n ≤ t ≤ g − 1}
+                               2
+                           εg(εg + 1) εg−1 εg+1 1 εg2 1 g2 (1+ε′ )
+                         ≤             2    C2 q 8 q 4
+                                2
+                                                    g
+(the last inequality is due to the fact that g − n > ≥ g2 ). By the definition of ε′ ,
+                                                    2
+                      1                     1    εg             1              1
+                        (g + n)2 (1 − ε′ ) > (g + )2 (1 − ε′ ) = g2 (1 + ε′ ) + εg 2
+                      4                     4     2             4              4
+
+                                                                       8
+                                                 JUNGIN LEE
+
+
+so
+                                             1      2       ′   1 2     ′   1   2
+                             sq (g + n) ≥ q 4 (g+n) (1−ε ) > q 4 g (1+ε )+ 4 εg .           (11)
+
+By (10) and (11), we obtain
+
+                                   1   2    εg(εg + 1) εg−1 εg+1 1 εg2
+                                 q 4 εg <             2    C2 q 8 ,
+                                                2
+which is a contradiction when g is large enough.
+
+
+
+Acknowledgments
+
+This work was partially supported by Samsung Science and Technology Foundation (SSTF-
+BA1802-03) and National Research Foundation of Korea (NRF-2018R1A4A1023590). The au-
+thor would like to thank Sungmun Cho, Dong Uk Lee, Donghoon Park and Jacob Tsimerman
+for their interest and helpful comments. The author also deeply thank the anonymous referee
+for their comments that improved the exposition of the paper.
+
+
+References
+
+ [1] S. A. DiPippo and E. W. Howe, Real polynomials with all roots on the unit circle and
+      abelian varieties over finite fields, J. Number Theory 73 (1998), 426-450.
+
+ [2] T. Honda, Isogeny classes of abelian varieties over finite fields, J. Math. Soc. Japan 20
+      (1968), 83-95.
+
+ [3] M. Lipnowski and J. Tsimerman, How large is Ag (Fq )?, Duke Math. J. 167 (2018), 3403-
+      3453.
+
+ [4] J. Tate, Endomorphisms of abelian varieties over finite fields, Invent. Math. 2 (1966), 134-
+      144.
+
+
+     Jungin Lee: Department of Mathematics, Pohang University of Science and Technology, 77
+Cheongam-ro, Nam-gu, Pohang, Gyeongbuk, Republic of Korea 37673.
+     E-mail address: moleculesum@postech.ac.kr
+
+
+
+
+                                                        9
+

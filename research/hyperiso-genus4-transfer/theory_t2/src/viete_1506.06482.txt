@@ -1,0 +1,2192 @@
+                                                           ON THE DISTRIBUTION OF THE TRACE
+                                                            IN THE UNITARY SYMPLECTIC GROUP
+                                                           AND THE DISTRIBUTION OF FROBENIUS
+
+
+
+
+arXiv:1506.06482v1 [math.AG] 22 Jun 2015
+                                                                                   GILLES LACHAUD
+
+
+                                                     Abstract. The purpose of this article is to study the distribution of the trace
+                                                     on the unitary symplectic group. We recall its relevance to equidistribution
+                                                     results for the eigenvalues of the Frobenius in families of abelian varieties over
+                                                     finite fields, and to the limiting distribution of the number of points of curves.
+                                                     We give four expressions of the trace distribution if g = 2, in terms of special
+                                                     functions, and also an expression of the distribution of the trace in terms of
+                                                     elementary symmetric functions. In an appendix, we prove a formula for the
+                                                     trace of the exterior power of the identity representation.
+
+
+
+
+                                                                                       Contents
+                                              1. Introduction                                                                                1
+                                              2. The unitary symplectic group                                                                3
+                                              3. Weyl’s integration formula                                                                  4
+                                              4. Equidistribution                                                                            7
+                                              5. Expressions of the law of the trace in genus 2                                             11
+                                              6. The Viète map and its image                                                               19
+                                              7. The symmetric alcove                                                                       23
+                                              8. Symmetric integration formula                                                              26
+                                              Appendix A. The character ring of G                                                           31
+                                              References                                                                                    35
+
+
+
+
+                                                                                  1. Introduction
+                                              Let G be a connected compact Lie group, and π : G −→ GL(V ) a continuous
+                                           representation of G on a finite dimensional complex vector space V . The map
+                                                                              m 7→ τ (m) = Trace π(m)
+                                           is a continuous central function on G, whose values lie in a compact interval I ⊂ R.
+                                           The distribution or law of τ is the measure µτ = τ ∗ (dm) on I which is the image
+
+                                              2010 Mathematics Subject Classification. Primary 11G20, 11G30, 11M50, 22E45; Secondary
+                                           05E05, 11K36, 14G10, 33D80, 60B20.
+                                              Key words and phrases. Curves and abelian varieties over finite fields, distribution of the trace
+                                           of matrices, equidistribution, Frobenius operator, generalized Sato-Tate conjecture, Katz-Sarnak
+                                           theory, random matrices, symplectic group, Weyl’s integration formula.
+                                                                                             1
+2                                      GILLES LACHAUD
+
+
+by τ of the mass one Haar measure dm on G. That is, for any continuous real
+function ϕ ∈ C (I), we impose the integration formula
+                      Z                Z
+                         ϕ(x) µτ (x) =   ϕ(Trace π(m)) dm.
+                          I                     G
+Alternately, if x ∈ R, then
+                                                                        Z x
+                   volume {m ∈ G | Trace π(m) ≤ x} =                            µτ .
+                                                                          −∞
+   We are especially interested here with the group G = USp2g of symplectic
+unitary matrices of order 2g, with π equal to the identity representation in V = C4 .
+With the help of Weyl’s integration formula, one establishes that the distribution µτ
+has a density fτ , that is, a positive continuous function such that dµτ (x) = fτ (x)dx.
+Our main purpose is the study of fτ , especially in the case g = 2 and g = 3. For
+instance, for g = 2, we have
+                                            4
+                                         x2                       x2
+                                                                   
+                                1                    3 5
+                    fτ (x) =        1−          F
+                                               2 1    ,  ; 5; 1 −
+                               4π        16          2 2          16
+if |x| ≤ 4, with Gauss’ hypergeometric function 2 F1 (see Theorem 5.2).
+    Another representation of the distribution of the trace, following a program of
+Kohel, is realized by the Viète map, which is the polynomial mapping
+                      s(t) = (s1 (t), . . . , sg (t)),     t = (t1 , . . . , tg ),
+where sn (t) is the elementary symmetric polynomial of degree n. Let Ig = [−2, 2]g .
+The symmetric alcove is the set
+                                      Σg = s(Ig ) ⊂ Rg ,
+which is homeomorphic to the g-dimensional simplex. By a change of variables in
+Weyl’s integration formula, one obtains a measure αx on the hyperplane section
+                                  Vx = {s ∈ Σg | s1 = x}
+such that, if |x| < 2g,                          Z
+                                     fτ (x) =            αx (s).
+                                                    Vx
+As a motivation for the study of these distributions, it is worthwhile to recall that
+they provide an answer to the following question:
+Can one predict the number of points of a curve of given genus over a finite field?
+When a curve C runs over the set Mg (Fq ) of Fq -isomorphism classes of (nonsingular,
+absolutely irreducible) curves of genus g over Fq , the number |C(Fq )| seems to
+vary at random. According to Weil’s inequality, an accurate approximation to this
+number is close to q + 1, with a normalized “error” term τ (C) such that
+                    |C(Fq )| = q + 1 − q 1/2 τ (C),                |τ (C)| ≤ 2g.
+The random matrix model developed by Katz and Sarnak gives many informations
+on the behaviour of the distribution of τ (C) on the set Mg (Fq ). For instance,
+according to their theory, and letting g be fixed, for every x ∈ R, we have, as
+q → ∞ (cf. Corollary 4.3):
+                                           Z x
+            |{C ∈ Mg (Fq ) | τ (C) ≤ x}|                          
+                                         =      fτ (s)ds + O q −1/2 .
+                     |Mg (Fq )|             −∞
+                     TRACE IN THE UNITARY SYMPLECTIC GROUP                               3
+
+
+Hence, the knowledge of fτ provides a precise information on the behaviour of the
+distribution of the number of points of curves.
+   The outline of this paper is as follows. After Section 2, devoted to notation,
+we recall in Section 3 the Weyl’s integration formula, expressed firstly in terms
+of the angles (θ1 . . . , θg ) defining a conjugacy class, and secondly in terms of the
+coefficients tj = 2 cos θj . We discuss equidistribution results for a family of curves or
+abelian varieties over a finite field in Section 4. In Section 5 we obtain four explicit
+formulas for the trace distribution if g = 2, respectively in terms of hypergeometric
+series, of Legendre functions, of elliptic integrals, and of Meijer G-functions. We
+also give the distribution of the trace for the representation of the group SU2 × SU2
+in USp4 .
+   In the second part of the paper, we take on a different point of view by using ele-
+mentary symmetric polynomials, and obtain a new expression of Weyl’s integration
+formula. Section 6 defines the Viète map, asssociating to a sequence of coordinates
+the coefficients of the polynomial admitting as roots the elements of this sequence,
+and Section 7 describes the symmetric alcove, that is, the image of the set of “nor-
+malized real Weil polynomials” by the Viète map. By a change of variables using
+the Viète map, we obtain in Section 8 a new integration formula, which leads to
+another expression for the distribution of the trace on the conjugacy classes, in the
+cases g = 2 and g = 3. If g = 2, we compute also the trace of ∧2 π. Finally, we
+include an appendix on the character ring of USp2g , including a formula on the
+exterior powers of the identity representation.
+   I would like to thank David Kohel for fruitful conversations. Also, I warmly
+thank the anonymous referee for carefully reading this work and for its suggestions,
+especially regarding the appendix.
+
+                        2. The unitary symplectic group
+  The unitary symplectic group G = USp2g of order 2g is the real Lie group of
+complex symplectic matrices
+             G = m ∈ GL2g (C) | tm.J.m = J and tm.m̄ = I2g ,
+                  
+
+with                                           
+                                        0    Ig
+                                   J=             .
+                                       − Ig 0
+Alternately, the elements of G are the matrices
+                                  
+                            a −b̄
+                     m=              ∈ SU2g , a, b ∈ Mg (C).
+                            b ā
+The torus Tg = (R/2πZ)g is embedded into G by the homomorphism
+                                            iθ                                  
+                                             e 1 ...     0
+                                           . . . . . . . . .          0         
+                                                        iθg
+                                                                                 
+                                            0    ... e                          
+(2.1)     θ = (θ1 , . . . , θg ) 7→ h(θ) =                     −iθ1
+                                                                                 
+                                           
+                                                             e      ...     0  
+                                                   0          ...   ...    ... 
+                                                                 0   . . . e−iθg
+whose image T is a maximal torus in G. The Weyl group W of (G, T ) is the semi-
+direct product of the symmetric group Sg in g letters, operating by permutations on
+the θj , and of the group N of order 2g generated by the involutions θj 7→ −θj . Since
+4                                      GILLES LACHAUD
+
+
+every element of USp2g has eigenvalues consisting of g pairs of complex conjugate
+numbers of absolute value one, the quotient T /W can be identified with the set
+Cl G of conjugacy classes of G, leading to a homeomorphism
+                                        ∼                    ∼
+                           Tg /W −−−−→ T /W −−−−→ Cl G
+Remark 2.1. Here is a simple description of the set Cl G. Let Φ2g be the subset of
+monic polynomials p ∈ R[u] of degree 2g, with p(0) = 1, with roots consisting of g
+pairs of complex conjugate numbers of absolute value one. If θ ∈ Tg , let
+                                       g
+                                       Y
+                            pθ (u) =        (u − eiθj )(u − e−iθj ).
+                                       j=1
+
+The map θ 7→ pθ is a bijection from Tg /W to Φ2g . Renumbering, we may assume
+that
+                          0 ≤ θg ≤ θg−1 ≤ · · · < θ1 ≤ π.
+The map m 7→ cpm (u) = det(u. I −m) induces a homeomorphism
+                                                  ∼
+                                       Cl G −−−−→ Φ2g
+with cpm = pθ if and only if m is conjugate to h(θ). The polynomial pθ is palin-
+dromic, that is, if
+                                    2g
+                                    X
+                           pθ (u) =    (−1)n an (θ)un ,
+                                            n=0
+then a2g−n (θ) = an (θ) for 0 ≤ n ≤ g.
+
+                           3. Weyl’s integration formula
+   The box Xg = [0, π] is a fundamental domain for N in Tg and the map F 7→ F ◦h
+                       g
+
+defines an isomorphism
+                                              ∼
+(3.1)                           C (G)◦ −−−−→ C (Xg )sym
+from the vector space C (G)◦ = C (Cl G) of complex central continuous functions on
+G to the space C (Xg )sym of complex symmetric continuous functions on Xg . Notice
+that the isomorphism (3.1) has an algebraic analog, namely the isomorphism (A.1)
+in the appendix. Let dm be the Haar measure of volume 1 on G. If F ∈ C (G)◦ ,
+then                       Z                Z
+                                F(ṁ) dṁ =   F(m) dm,
+                                Cl G                    G
+where dṁ is the image measure on Cl G of the measure dm. The following result
+is classical [4, Ch. 9, § 6, Th. 1, p. 337], [10, 5.0.4, p. 107].
+Theorem 3.1 (Weyl integration formula, I). If F ∈ C (G)◦ , then
+                    Z              Z
+                        F(m) dm =       F ◦ h(θ))µg (θ),
+                            G                     Xg
+
+with the Weyl measure
+                        µg (θ) = δg (θ)dθ, dθ = dθ1 . . . dθg ,
+                            g  
+                        1 Y 2                  2
+                                                 Y                       2
+               δg (θ) =              (sin θj )     (2 cos θk − 2 cos θj ) .   
+                        g! j=1 π
+                                                       j<k
+                       TRACE IN THE UNITARY SYMPLECTIC GROUP                              5
+
+
+   We call the open simplex
+(3.2)         Ag = {(θ1 , . . . , θg ) ∈ Xg | 0 < θg < θg−1 < · · · < θ1 < π}
+the fundamental alcove in Xg . The closure Āg of Ag is a fundamental domain for
+Sg in Xg , and, for every f ∈ C (Xg )sym , we have
+                            Z                 Z
+                                f (θ) dθ = g!    f (θ) dθ.
+                                  Xg                        Ag
+
+There is another way to state Weyl’s integration formula, which will be used in
+Section 8. Let Ig = [−2, 2]g . The map
+                           (θ1 , . . . , θg ) 7→ (2 cos θ1 , . . . , 2 cos θg )
+defines an homeomorphism Xg −→ Ig . Let
+                                                                   
+                                               t1                tg
+                 k(t1 , . . . , tg ) = h arccos , . . . , arccos      .
+                                               2                 2
+where h(θ) is given by (2.1). Then the map F 7→ F ◦ k defines an isomorphism
+                                                  ∼
+                                   C (G)◦ −−−−→ C (Ig )sym
+where C (Ig )sym is the space of complex symmetric continuous function on Ig . For
+an algebraic analog, see the isomorphism (A.2) in the appendix. Let
+                                  Y                                   g
+                                                                      Y
+                                                  2
+(3.3)                  D0 (t) =         (tk − tj ) ,       D1 (t) =         (4 − t2j ).
+                                  j<k                                 j=1
+
+Proposition 3.2 (Weyl integration formula, II). If F ∈ C (G)◦ , then
+                     Z               Z
+                         F(m) dm =     F ◦ k(t)λg (t) dt,
+                              G                       Ig
+
+where t = (t1 , . . . , tg ) and dt = dt1 . . . dtg , with the Weyl measure
+                                  λg (t)dt,      dt = dt1 . . . dtg ,
+                                               1          p
+                               λg (t) =          g
+                                                    D0 (t) D1 (t).
+                                            (2π) g!
+Proof. If ϕ ∈ C (Ig ), we have
+               Z                                               Z
+                    ϕ(2 cos θ1 , . . . , 2 cos θg )δg (θ) dθ =   ϕ(t)λg (t)dt.
+                  Xg                                                   Ig
+
+Apply Weyl’s integration formula of Theorem 3.1.                                          
+
+   As in (3.2), we call the open simplex
+(3.4)                  Ag = {t ∈ Ig | −2 < t1 < t2 < · · · < tg < 2}
+the fundamental alcove in Ig . Then Āg is a fundamental domain of Ig for Sg , and
+if f ∈ C (Ig )sym , we have
+                            Z                 Z
+(3.5)                           f (t) dt = g!   f (t) dt.
+                                    Ig                      Ag
+6                                       GILLES LACHAUD
+
+
+Examples 3.3. We have
+                                      1
+                                                            q
+                                                          2
+                           λ2 (t) =      (t 1  −    t 2 )     (4 − t21 )(4 − t22 ).
+                                    4π 2
+The maximum of λ2 in A2 is attained at the point
+                                    √ √                                       2
+                         t0 = (− 2, 2), with λ2 (t0 ) = 2 .
+                                                                            π
+We have also
+                    1
+                                                                     q
+                                   2               2               2
+         λ3 (t) =       (t 1 − t2 )  (t1 −   t 3 )   (t 2   − t 3 )   (4 − t21 )(4 − t22 )(4 − t23 ).
+                  48π 3
+The maximum of λ3 in A3 is attained at the point
+                                 √        √                                     9
+                       t0 = (− 3, 0, 3), with λ3 (t0 ) =                            .
+                                                                             2π 3
+   Now, for the convenience of the reader, we recall some notation on the distri-
+bution of central functions. Let G be a connected compact Lie group. The Haar
+measure dm of volume 1 on G is a probability measure, and G becomes a proba-
+bility space; ipso facto, its elements become random matrices, and the functions in
+C (G)◦ are complex random variables on G. If F ∈ C (G)◦ is a real random variable,
+whose values lie in the compact interval I ⊂ R, the distribution or law of F is the
+image measure µF = F∗ dm on I such that
+                   Z                     Z
+                       ϕ(x) µF (x) =           ϕ(F(m)) dm if ϕ ∈ C (I),
+                       I                   G
+If B is a borelian subset of I, then
+                           µF (B) = volume {m ∈ G | F(m) ∈ B} ,
+and the cumulative distribution function of F is
+                                       Z x           Z
+                 ΦF (x) = P(F ≤ x) =        µF (t) =                      dm.
+                                                   −∞            F(m)≤x
+
+The characteristic function of F is the Fourier transform of µF (x):
+                    Z ∞                Z              Z
+          fbF (t) =      eitx µF (x) =   eitF(m) dm =     eitF◦h(θ) µg (θ).
+                           −∞                  G                  Xg
+
+This is an entire analytic function of t, of exponential type, bounded on the real
+line. The distribution µF has a density if µF (x) = fF (x)dx with a positive function
+fF in L1 (I). If µF has a density, and if Fourier inversion holds, then
+                                         Z ∞
+                                      1
+                            fF (x) =         fbF (t)e−itx dt.
+                                     2π −∞
+Conversely, if fbF ∈ L1 (R), then µF has a density. If G = USp2g , notice that Weyl’s
+integration formulas supply the joint probability density function for the random
+variables (θ1 , . . . , θg ) and (t1 , . . . , tg ).
+   The distribution µF is characterized by the sequence of its moments
+                                  Z                  Z
+                                         n
+                      Mn (F) = x µF (x) =              F(m)n dm, n ≥ 1,
+                                 I                  G
+and the characteristic function is a generating function for the moments:
+                                         ∞
+                                        X          (it)n
+(3.6)                         fbF (t) =     Mn (F)       .
+                                        n=0
+                                                     n!
+                    TRACE IN THE UNITARY SYMPLECTIC GROUP                            7
+
+
+Remark 3.4. If π is an irreducible representation of G, with real character τ π , then
+the random variable τ π is standardized, i.e. the first moment (the mean) is equal
+to zero and the second moment (the variance) is equal to one.
+Remark 3.5. Under suitable conditions, an expression of the density by integration
+along the fibers can be given. For instance, let G = USp2g , let F ∈ C (G)◦ be a
+C ∞ function, and put J = F ◦ h(U ), where U is the open box ]0, π[g . If F ◦ h is a
+submersion on U , and if x ∈ J, then
+                             Vx = {θ ∈ U | F ◦ h(θ) = x}
+is a hypersurface. Let αx be the Gelfand-Leray differential form on Vx , defined by
+the relation
+                       d(F ◦ h) ∧ αx = δg (θ)dθ1 ∧ · · · ∧ dθg .
+For instance,
+        αx = (−1)j−1 (∂(F ◦ h)/∂θj )−1 δg (θ)dθ1 ∧ . . . dθj−1 ∧ dθj+1 · · · ∧ dθg
+if the involved partial derivative is 6= 0. Then the distribution is computed by
+slicing: since the cumulative distribution function is
+                             Z                  Z x     Z
+                    ΦF (x) =           µg (θ) =      ds   αs (θ),
+                               F◦h(θ)≤x                  −∞       Vs
+
+we have                                      Z
+                                  fF (x) =           αx (θ).
+                                                Vx
+See [1, Lemma 7.2] and [17, Lemma 8.5].
+
+                                4. Equidistribution
+    Let A be an abelian variety of dimension g over Fq . The Weil polynomial of A
+is the characteristic polynomial L(A, u) = det(u. I −FA ) of the Frobenius endomor-
+phism FA of A, and the unitarized Weil polynomial of A is
+                                                 g
+                                                 Y
+                 L̄(A, u) = L(A, q −1/2 u) =           (u − eiθj )(u − e−iθj ).
+                                                 j=1
+
+This polynomial has coefficients in Z, belongs to the set Φ2g defined in Remark 2.1,
+and θ(A) = (θ1 , . . . θg ) is the sequence of Frobenius angles of A. We write
+                                          2g
+                                          X
+                             L̄(A, u) =        (−1)n an (A)un ,
+                                          n=0
+
+keeping in mind that a2g−n (A) = an (A) for 0 ≤ n ≤ 2g, since L̄(A, u) ∈ Φ2g . By
+associating to A the polynomial L̄(A, u), each abelian variety defines, as explained
+in Section 2, a unique class ṁ(A) in Cl G, such that
+                              L̄(A, u) = det(u I −ṁ(A)).
+  Let Ag (Fq ) be the finite set of k-isomorphism classes of principally polarized
+abelian varieties of dimension g over k. The following question naturally arises:
+ As q → ∞, and as A runs over Ag (Fq ), what are the limiting distributions of the
+                           random variables a1 , . . . , ag ?
+8                                     GILLES LACHAUD
+
+
+In order to clarify this sentence, we look in particular to the coefficient a1 , and
+focus on the Jacobians of curves. Let C be a (nonsingular, absolutely irreducible,
+projective) curve over Fq . The Weil polynomial L(C, u) of C is the Weil polyno-
+mial of its Jacobian, and similarly for the unitarized Weil polynomial L̄(C, u), the
+sequence of Frobenius angles θ(C), the coefficients an (C), and the conjugacy class
+ṁ(C). If FC is the geometric Frobenius of C, then
+                 L̄(C, u) = det(u. I −q −1/2 FC ) = det(u I −ṁ(C)).
+Then
+(4.1)                        |C(Fq )| = q + 1 − q 1/2 τ (C),
+where τ (C) = a1 (C), namely
+                                                             g
+                                                             X
+                                     −1/2
+                         τ (C) = q          Trace FC = 2           cos θj ,
+                                                             j=1
+
+with θ(C) = (θ1 , . . . , θg ).
+   Then Katz-Sarnak theory [10] models the behavior of the Weil polynomial of a
+random curve C of genus g over Fq by postulating that when q is large, the class
+ṁ(C) behaves like a random conjugacy class in Cl G, viewed as a probability space,
+endowed with the image dṁ of the mass one Haar measure. Here is an illustration
+of their results. Let R(G) be the character ring of G (cf. the appendix) and
+                  T (G)◦ = R(G) ⊗ C ≃ C[2 cos θ1 , . . . 2 cos θg ]sym
+the algebra of continuous representative central functions on G, the isomorphism
+coming from Proposition A.1. This algebra is dense in C (G)◦ , hence, suitable for
+testing equidistribution on Cl G. We use the following notation for the average of
+a complex function f defined over a finite set Z:
+                             I
+                                            1 X
+                                 f (z)dz =        f (z).
+                               Z           |Z|
+                                                     z∈Z
+
+For every finite field k, we denote by Mg (k) the finite set of k-isomorphism classes
+of curves of genus g over k. The following theorem follows directly, if g ≥ 3, from
+[10, Th. 10.7.15] (with a proof based on universal families of curves with a 3K
+structure), and from [10, Th. 10.8.2] if g ≤ 2 (with a proof based on universal
+families of hyperelliptic curves).
+Theorem 4.1 (Katz-Sarnak). Assume g ≥ 1. If C runs over Mg (Fq ), the conjugacy
+classes ṁ(C) become equidistributed in Cl G with respect to dṁ as q → ∞. More
+precisely, if F ∈ T (G)◦ , then
+                  I                   Z                        
+                         F(ṁ(C))dC =       F(m) dm + O q −1/2 . 
+                  Mg (Fq )                    Cl G
+
+    Theorem 4.1 means that the counting measures
+                                   1      X
+                        µg,q =                 δ(ṁ(C)) ,
+                               |Mg (Fq )|
+                                                C∈Mg (Fq )
+
+defined on Cl G, converges to dṁ in the weak topology of measures when q → ∞.
+Since
+                             F ◦ h(θ(C)) = F(ṁ(C)),
+                     TRACE IN THE UNITARY SYMPLECTIC GROUP                                       9
+
+
+this theorem means also that if C runs over Mg (Fq ), the vectors θ(C) become
+equidistributed in the fundamental alcove with respect to the Weyl measure when
+q → ∞.
+Remark 4.2. In the preceding theorem, and the above comments, one can substitute
+the set Ag (Fq ) to the set Mg (Fq ) [10, Th. 11.3.10]. This is an answer to the question
+raised in the beginning of this section.
+   As discussed above, the random variable τ (C) rules the number of points on the
+set Mg (Fq ), and its law is the counting measure on the closed interval [−2g, 2g]:
+                                                                     2g
+                                1            X                       X
+                νg,q =                                 δ(τ (C)) =           fg,q (x)δ(x) ,
+                            |Mg (Fq )|                              x=−2g
+                                          C∈Mg (Fq )
+
+where δ(x) is the Dirac measure at x, with the probability mass function
+                                          |{C ∈ Mg (Fq ) | (τ (C) = x}|
+                         fg,q (x) =                                     ,
+                                                    |Mg (Fq )|
+defined if x ∈ [−2g, 2g] and q 1/2 x ∈ Z. We put now
+                                                                       g
+                                                                       X
+                     τ (m) = Trace m,                  τ ◦ h(θ) = 2          cos θj ,
+                                                                       j=1
+
+for m ∈ G and θ ∈ Xg . We take F(m) = τ (m) in Theorem 4.1, and call µτ be the
+distribution of the central function τ as defined at the end of Section 3. We obtain:
+Corollary 4.3. If q → ∞, the distributions νg,q of the Frobenius traces converge
+to the distribution µτ . More precisely, for any continuous function ϕ on [−2g, 2g],
+we have          I                     Z 2g                      
+                         ϕ(τ (C))dC =        ϕ(x)µτ (x) + O q −1/2 ,
+                  Mg (Fq )                        −2g
+and for every x ∈ R, we have
+                                                          Z x
+             |{C ∈ Mg (Fq ) | τ (C) ≤ x}|                                           
+                                          =                       fτ (s)ds + O q −1/2 .      
+                      |Mg (Fq )|                             −∞
+
+Lemma 4.4. If 1 ≤ n ≤ 2g − 1,
+                    I                             
+                          an (A) dA = εn + O q −1/2 ,
+                              Ag (Fq )
+
+where εn = 1 if n is even and εn = 0 if n is odd.
+Proof. As Equation (A.4) in the appendix, let
+                                     τ n (m) = Trace(∧n m),
+in such a way that τ 1 = τ . By equality (A.5), we have
+                                         an (A) = τ n ◦ h(θ(A)).
+Since τ n ∈ T (G)◦ , we have, by Remark 4.2,
+               I                          Z                      
+                       τ n ◦ h(θ(A)) dA =   τ n (m) dm + O q −1/2
+                 Ag (Fq )                                G
+10                                          GILLES LACHAUD
+
+
+but Lemma A.6 implies that the multiplicity of the character τ 0 of the unit repre-
+sentation 1 is equal to εn , hence,
+                               Z
+                                  τ n (m) dm = εn . 
+                                        G
+
+Corollary 4.5. Let u ∈ C and q → ∞.
+    (i) If |u| < q 1/2 , then
+                                          u2g+2 − q g+1
+                 I                                                   
+                                                                g− 12
+                             L(A, u) dA =               + O   q         .
+                    Ag (Fq )                 u2 − q
+     (ii) We have
+                           I
+                                        |A(Fq )| dA = q g + O q g−1 .
+                                                                   
+                             Ag (Fq )
+
+     (iii) We have
+                               I
+                                              |C(Fq )| dC = q + O(1).
+                                   Mg (Fq )
+The implied constants depend only on g.
+Proof. We have
+                                          X2g
+              L(A, u) = q g L̄ A, q −1/2 u =    (−1)n an (A)q (2g−n)/2 un ,
+                                                         n=0
+
+with a0 = 1 and a2g−n = an for 0 ≤ n ≤ g. From Lemma 4.4, we get
+                     I                                                   
+       q (2g−n)/2 un     an (A) dA = εn q (2g−n)/2 un + un O q (2g−n−1)/2
+                        Fg (Fq )
+
+for 1 ≤ n ≤ 2g − 1, and there is no second term in the right hand side if n = 0 and
+n = 2g. Now, if |u| < q 1/2 ,
+                           2g
+                           X                               u2g+2 − q g+1
+                                   εn q (2g−n)/2 un =                    ,
+                           n=0
+                                                              u2 − q
+and the absolute value of the difference between this expression and
+                                 I
+                                        L(A, u) dA
+                                              Ag (Fq )
+
+is bounded by
+                                            2g−1
+                                            X
+                                       B          |u|n q (2g−n−1)/2 ,
+                                            n=1
+
+with B depending only on g. If |u| ≤ q 1/2 , then |u|n q (2g−n−1)/2 ≤ q (2g−1)/2 , and
+this proves (i). If |u| ≤ 1, then |u|n q (2g−n−1)/2 ≤ q g−1 , hence,
+                          I
+                                 L(A, u) dA = q g + O q g−1 .
+                                                               
+                            Ag (Fq )
+
+and this proves (ii), since |A(Fq )| = L(A, 1). Since Lemma 4.4 holds by substituting
+Mg to Ag , (iii) is a consequence of this lemma applied to a1 (C), and of formula
+(4.1).                                                                             
+                    TRACE IN THE UNITARY SYMPLECTIC GROUP                          11
+
+
+   With Corollary 4.5(i), it appears as though the Frobenius angles were close in
+the mean to the vertices of the regular polygon with (2g + 2) vertices, inscribed in
+the circle of radius q 1/2 , the points ±q 1/2 being excluded.
+
+
+
+            Mg
+                     µg,2 µg,3 µg,5 … µg,p                   Vertical
+
+
+
+               C                                m(C p)
+                                                             Horizontal
+
+
+
+
+                      2    3      5     …   p
+
+                 Figure 1. Horizontal versus vertical distribution.
+
+
+    Another approach on the limiting equidistribution of Frobenius angles is the
+generalized Sato-Tate conjecture, see [17] for a comprehensive description. Let C
+be an absolutely irreducible nonsingular projective curve of genus g over Q, and S
+a finite subset of prime numbers such that the reduction Cp = CFp over Fp is good
+if p ∈
+     / S. Then one says that the group USp2g arises as the Sato-Tate group of C if
+the conjugacy classes ṁ(Cp ) are equidistributed with respect to the Weyl measure
+of G when p → ∞. In other words, this means that if F ∈ C (G)◦ , then
+                           I                      Z
+                       lim        F(ṁ(Cp )) dp =    F(m) dm,
+                      n→∞      PS (n)                    G
+
+where PS (n) = {p ∈ P \ S | p ≤ n}. The case g = 1 is the Sato-Tate original
+conjecture, now a theorem. Here is an example of what one expects [12] :
+Conjecture 4.6 (Kedlaya-Sutherland). If EndC (Jac C) = Z, and if g is odd, or
+g = 2, or g = 6, then the group USp2g arises as the Sato-Tate group of C.
+   The two preceding types of equidistribution are symbolically shown in Figure 1.
+The sequence of prime numbers are on the horinzontal axis, and the vertical axis
+symbolizes the space of curves. The Katz-Sarnak approach is figured as a (horizon-
+tal) limit of vertical averages µp over vertical lines, and the Sato-Tate approach is
+a mean performed on horizontal lines.
+
+            5. Expressions of the law of the trace in genus 2
+   Assume now g = 2. Our purpose is to express the density of the distribution
+of the trace function τ on USp4 with the help of special functions. In order to
+12                                        GILLES LACHAUD
+
+
+do this, the first step is to compute the characteristic function. The density of the
+Weyl measure on X2 is
+                                  
+                                  2
+                 δ2 (θ1 , θ2 ) =     sin2 θ1 sin2 θ2 (2 cos θ2 − 2 cos θ1 )2 .
+                                  π2
+The fundamental alcove is
+                            A2 = {(θ1 , θ2 ) ∈ X2 | 0 < θ2 < θ1 < π} .
+The maximum of δ2 in A2 is attained at the point
+                                                                  √
+                                                         q
+                                               αm                                128
+       θm = (αm , π − αm ), where tan               = 2 + 3, δ(θm ) =                 .
+                                                2                               27π 2
+We have τ ◦ h(θ1 , θ2 ) = 2 cos θ1 + 2 cos θ2 , and the characteristic function of τ is
+                              Z
+                    fbτ (t) =      e2it(cos θ1 +cos θ2 ) δ2 (θ1 , θ2 )dθ1 dθ2 .
+                                    X2
+
+Proposition 5.1. For every t ∈ R, we have
+                                           2                                       2
+                              4J1 (2t)   6J1 (2t)J2 (2t) 4J2 (2t)
+                    fbτ (t) =          −                +         .
+                                 t2            t3           t2
+     Here, J1 and J2 are Bessel functions.
+Proof. Let
+                     Va (x) = 25 cos2 x sin2 x         =                  8 sin2 (2x)
+                     Vb (x) = 25 cos2 x sin2 x cos 2x =                   4 sin 2x cos 4x
+                     Vc (x) = 25 cos2 x sin2 x cos2 2x =                  2 sin2 4x
+Then
+                     32π 2 δ(x, y) = Vc (x)Va (y) + Va (x)Vc (y) − 2Vb (x)Vb (y).
+and
+                                  Fb(t) = 2Vba (t)Vbc (t) − 2Vbb (t)2 .
+But
+                 √                        √                               √
+                  2                      i 2                                   2            3
+     Vba (t) =      J1 (2t),    Vb (t) =
+                                b            J2 (2t),         Vbc (t) =          J1 (2t) − √ J2 (2t),
+                 t                        t                                   t             2t2
+and the result follows.                                                                                 
+   We now compute the moments Mn (τ ) of τ . By Proposition 5.1, the characteristic
+function can be expressed by a generalized hypergeometric series [9, §9.14, p. 1010]:
+                                                ∞
+                                                          ( 23 )n     t2n
+                                            X
+                              3
+             fbτ (t) = 1 F2     ; 3, 4; −4t2 =    (−1)n           22n     ,
+                              2                n=0
+                                                        (3)n (4)n      n!
+where (a)n = a(a + 1) . . . (a + n − 1) is the Pochhammer’s symbol. It then follows
+from (3.6) that the odd moments are equal to zero. Since
+                                  ( 32 )n  24 (n + 21 )Γ(n + 12 )
+                                          =√
+                                (3)n (4)n    π Γ(n + 3)Γ(n + 4)
+and [9, p. 897]
+                                                       √
+                                              
+                                       1                            (2n)!
+                                  Γ n+             =       π 2−2n         ,
+                                       2                              n!
+                    TRACE IN THE UNITARY SYMPLECTIC GROUP                             13
+
+
+we obtain
+                                  6.(2n)!(2n + 2)!
+                  M2n (τ ) =                               for n ≥ 0.
+                             n!(n + 1)!(n + 2)!(n + 3)!
+One finds as expected Mihailovs’ formula, in accordance with [12, §4.1], which
+includes another formula for fbτ (t), and also [17, p. 126].
+   In what follows, four different but equivalent expressions for the distribution of
+τ are given.
+5.1. Hypergeometric series. An expression of the density fτ of the distribution
+of τ is the following. Recall that Gauss’ hypergeometric series
+                                              ∞
+                                             X   (a)n (b)n z n
+                           F
+                          2 1 (a, b; c; z) =
+                                             n=0
+                                                   (c)n n!
+converges if |z| < 1 [9, §9.1.0, p. 1005].
+Theorem 5.2. If |x| < 4, we have
+                                    4
+                                 x2                       x2
+                                                           
+                         1                   3 5
+              fτ (x) =       1−         F
+                                       2 1    ,  ; 5; 1 −      .
+                        4π       16          2 2          16
+  This theorem immediately follows from the following lemma.
+Lemma 5.3. If |x| < 4, we have
+                           64                                           x2
+               fτ (x) =        m(x)4 I(m(x)),      where   m(x) = 1 −      ,
+                          5π 2                                          16
+and
+                                     Z 1             5
+                                              1 − t2 2
+                                               
+                                           2
+                            I(m) =     t                 dt.
+                                    0        1 − mt2
+Moreover                                                
+                                   5π           3 5
+                            I(m) =       2 F1    , ; 5; m .
+                                   256          2 2
+Proof. We use a formula of Schläfli, see [18, Eq. 1, p. 150]. If µ and ν are real
+numbers, then
+                       2 π/2
+                         Z
+       Jµ (t)Jν (t) =            Jµ+ν (2t cos ϕ) cos(µ − ν)ϕ dϕ (µ + ν > −1).
+                       π 0
+As particular cases of this formula, we get
+                                     2 4
+                                        Z       
+                                                  ut      du
+                           J1 (t)2 =        J2        √
+                                     π 0          2     16 − u2
+                                     2 4
+                                        Z       
+                                                  ut u      du
+                      J1 (t)J2 (t) =        J3          √          ,
+                                     π 0          2 4 16 − u2
+                                        Z 4  
+                                     2            ut      du
+                           J2 (t)2 =        J4         √         .
+                                     π 0          2      16 − u2
+By transferring these equalities in Proposition 5.1, we obtain
+           4        2  6                    4      2
+   τ (t) = 2 J1 (2t) − 3 J1 (2t)J2 (2t) + 2 J2 (2t)
+  fc
+           t          t                     t
+                             2 4 4
+                               Z                                      
+                                                 3u           4            du
+                         =              J2 (ut) − 3 J3 (ut) + 2 J4 (ut) √         .
+                             π 0 t2              2t          t            16 − u2
+14                                        GILLES LACHAUD
+
+
+and since                                         Z ∞
+                                              1
+                                  fτ (x) =              fc
+                                                         τ (t) cos tx dt,
+                                              π   0
+we have
+                      Z 4                 Z ∞                                           
+                 2               du               4            3u             4
+(5.1) fτ (x) =              √                        J2 (ut) −     J 3 (ut) +    J 4 (ut)  cos tx dt.
+                 π2    0        16 − u2   0       t2           2t3            t2
+We use now a formula of Gegenbauer on the cosine transform, see [15, p. 409] and
+[18, Eq. 3, p. 50]. Assume Re ν > −1/2, u > 0 and let n be an integer ≥ 0. If
+0 < x < u, then
+  Z ∞                                                                         x
+                                                  Γ(ν)
+      t−ν Jν+2n (ut) cos tx dt = (−1)n 2ν−1 u−ν           (u2 − x2 )ν−1/2 C2n
+                                                                           ν
+                                                                                  ,
+    0                                           Γ(2ν + n)                      u
+where Cnν (x) is the Gegenbauer polynomial. If u < x < ∞, this integral is equal to
+0. From Gegenbauer’s formula we deduce that if 0 < x < u, then
+                       Z ∞
+                                                       1 (u2 − x2 )3/2
+                             t−2 J2 (ut) cos tx dt =                   ,
+                          0                            3       u2
+                       Z ∞
+                                                       1 (u2 − x2 )5/2
+                            t−3 J3 (ut) cos tx dt =                     ,
+                         0                            15       u3
+              Z ∞
+                                                 1 (u2 − x2 )3/2 12x2
+                                                                              
+                   t−2 J4 (ut) cos tx dt = −                               − 2   ,
+               0                                30       u2          u2
+since C22 (x) = 12x2 − 2. Transferring these relations in (5.1), we get
+                  Z 4 2
+     2                  (u − x2 )3/2         du
+   5π fτ (x) = 16              2
+                                         √
+                    x        u             16 − u2
+                    Z 4 2          2 5/2                      Z 4 2
+                         (u − x )             du            2     (u − x2 )3/2       du
+                 −               2
+                                         √           −  16x               4
+                                                                                  √         ,
+                     x        u             16 − u 2
+                                                               x        u           16 − u2
+and this leads to
+                                       Z 4 2
+                                    1       (u − x2 )5/2 p
+                      fτ (x) =                               16 − u2 du.
+                                  5π 2 x          u4
+By the change of variables
+                       p                                                     x2
+                  u = 4 1 − m(x)t2 ,                  where    m(x) = 1 −       .
+                                                                             16
+we obtain
+                                                                   25
+                                  64 m(x)4 1 2           1 − t2
+                                             Z      
+                      fτ (x) =                   t                     dt,
+                                     5π 2     0       1 − m(x)t2
+which is the first result. Euler’s integral representation of the hypergeometric series
+is                                                  Z 1 b−1
+                                           Γ(c)          t (1 − t)c−b−1
+                  F
+                 2 1 (a, b; c; z) =                                        dt
+                                     Γ(b)Γ(c − b) 0          (1 − tz)a
+if Re z > 0, and Re c > Re b > 0. From this we deduce, with the change of variables
+t = u2 , that                                                 
+                                          5π         3 5
+                               I(m) =         2 F1    , ; 5; m ,
+                                         256         2 2
+which is the second result.                                                          
+                     TRACE IN THE UNITARY SYMPLECTIC GROUP                              15
+
+
+5.2. Legendre function. Another expression of fτ is given by the associated Le-
+gendre function of the first kind Pab (z), defined in the half-plane Re z > 1. If a is
+not an integer ≥ 1, and if b > 3/2, this function is defined by [9, Eq. 8.702, p. 959]
+:                                     a                             
+                         1       z+1 2                            1−z
+            Pb (z) =
+             a
+                                           2 F1 −b, b + 1; 1 − a;        .
+                     Γ(1 − a) z − 1                                 2
+If a = m is an integer and if z > 1 is real, then [9, Eq. 8.711.2, p. 960] :
+                        (b + 1)a π 
+                                 Z          p             b
+              Pb (z) =
+                m
+                                       z + z 2 − 1 cos ϕ cos mϕ dϕ.
+                            π     0
+If a = 0, this is the Laplace integral.
+Theorem 5.4. If |x| < 4, then
+                                                  2
+                                               x2
+                                                         2     
+                                   64 p                   x + 16
+                   fτ (x) = −          |x| 1 −       P21           .
+                                  15π          16      2     4x
+Proof. By Theorem 5.2, we have
+                                                                         
+                                   1                          3 5
+                          F (x) =    m(x)4 2 F1                , ; 5; m(x) .
+                                  4π                          2 2
+But [15, p. 51]
+                                                                 √
+                                                             (1 − 1 − z)2
+                                                                       
+                 3 5                   −3/4       3 7
+            F
+           2 1    ,  ; 5; z   = (1 − z)      F
+                                            2 1    ,  ; 3; −     √
+                 2 2                              2 2           4 1−z
+and [15, p. 47]
+                                                                                
+                              3 7                     −2                  1 3
+                   2 F1        , ; 3; z       = (1 − z)       2 F1       − , ; 3; z .
+                              2 2                                         2 2
+On the other hand, if z = m(x), then
+                                 √
+                            (1 − 1 − z)2      (x − 4)2
+                          −     √         =−           .
+                               4 1−z             16x
+By the definition of Legendre functions,
+                                         4
+                                                             (x − 4)2
+                          
+                  1 x 4             x−4            1 3
+           P−2
+             1          +       =           2 F1 (− , ; 3; −          ),
+             2    2 4 x             x+4            2 2         16x
+and this implies
+                                                 2
+                                 4√           x2
+                                                            
+                                                         1 x 4
+                   fτ (x) =         x      1−       P−2
+                                                     1      +     .
+                                 π            16     2   2 4 x
+Since
+                                   Γ(b + m + 1) −m
+                                Pm
+                                 b (z) =       P (z)
+                                   Γ(b − m + 1) b
+if m ∈ Z, we obtain the required expression.                                            
+  Since 2 F1 (a, b; c; 0) = 1, we deduce from Theorem 5.2 that
+                                               4
+                                            x2
+                                       
+                                     1
+                           fτ (x) =     1−        + O(x − 4)5
+                                    4π      16
+and hence, in accordance with [17, p. 126]:
+16                                     GILLES LACHAUD
+
+
+Corollary 5.5. If |x| = 4 − ε, with ε → 0 and ε > 0, then
+                                                  ε4
+                                   fτ (x) =          + O(ε5 ).     
+                                                 64π
+     Since
+                                  √
+                                                         
+                                                 1 x 4             1
+                           lim        x P1
+                                         2
+                                                  ( + )       =−     ,
+                           x→0           2       2 4 x             π
+we deduce from Proposition 5.4 that the maximum of fτ is reached for x = 0, and
+                                              64
+                                  fτ (0) =         = 0.432 . . .
+                                             15π 2
+The graph of fτ is given in Figure 2 ; we recover the curve drawn in [12, p. 124].
+
+
+
+
+                                                 0.4
+
+
+
+
+                                                 0.3
+
+
+
+
+                                                 0.2
+
+
+
+
+                                                 0.1
+
+
+
+
+               -4            -2                                    2     4
+
+
+
+
+               Figure 2. Density of the distribution of τ , case g = 2.
+
+
+
+
+5.3. Elliptic integrals. Another expression of fτ is given by Legendre elliptic
+integrals. Let
+                 Z π/2                         Z π/2 q
+                            dϕ
+         K(m) =        p              , E(m) =         1 − m sin2 ϕ dϕ,
+                  0      1 − m sin2 ϕ           0
+
+be the Legendre elliptic integrals of first and second kind, respectively. The imple-
+mentation of fτ in the Maple software gives:
+Corollary 5.6. If |x| < 4, then
+             15 2
+                π fτ (x) = (m2 − 16m + 16)E(m) − 8(m2 − 3m + 2)K(m),
+             64
+where m = 1 − (x2 /16).                                                            
+     The mention of the existence of such a formula is made in [7].
+                     TRACE IN THE UNITARY SYMPLECTIC GROUP                                                17
+
+
+5.4. Meijer G-functions. Another expression of fτ is given by Meijer G-functions
+[9, §9.3, p. 1032]. They are defined as follows : take z in C with 0 < |z| < 1 and
+m, n, p, q in N. Then
+                                 !
+     m,n       a1 , . . . , ap
+   Gp,q z
+               b1 , . . . , b q
+                                      Qm                  Qn
+                                                               Γ(−s − ak + 1) −s
+                                   Z
+                                 1          Γ(s + bk )
+                            =           k=1
+                                                       . Q k=1                z ds
+                                2iπ C pk=n+1 Γ(s + ak ) qk=m+1 Γ(−s − bk + 1)
+                                     Q
+
+Here, a1 , . . . , ap , b1 , . . . , bq are a priori in C, and C is a suitable Mellin-Barnes
+contour.
+Corollary 5.7. If |x| < 4,
+                                                                                  !
+                           2                                         5      7
+            fτ (x) = G
+                      6    x
+                               ,        with    G(z) = G2,0       z    2,     2       .
+                                                        2,2
+                      π    16                                          0,    1
+We have                            Z
+                              1             Γ(s)Γ(s + 1)
+                    G(z) =                      5
+                                                          −s ds,
+                                                         7 z
+                             2iπ   Re s=c Γ s + 2 Γ s + 2
+with 0 < c < 12 .
+Proof. If |z| < 1, then [19, 07.34.03.0653.01]:
+                           
+                  a, c
+  G2,0
+    2,2   z
+             b, −a + b + c
+                             √                                                    
+                               π                1   1               −a+b+ 1    z+1
+                       =            (1 − z)a−b− 2 z 4 (−2a+2c−1)+b P−a+c− 21    √
+                           Γ(a − b)                                        2   2 z
+and the left hand side is equal to zero if |z| > 1. Hence, if |z| < 1,
+                                  !
+                           5
+                             , 72
+                                                                  
+                  2,0                 4                      z+1
+                G2,2 z     2        = (1 − z)2 z 1/4 P−2
+                                                       1/2
+                                                               √     ,
+                          0, 1        3                       2 z
+and we apply Theorem 5.4.                                                                                 
+Corollary 5.8. If |x| < 4, then the repartition function of τ is
+                                             2
+                                       3x       x      1
+                            Φτ (x) =      G           + ,
+                                       π        16     2
+with                                                     !
+                                            1     5    7
+                                   2,1        ,     ,
+                        G(z) = G3,3 z 2           2    2   .
+                                            0, 1, − 12
+Proof. According to [19, 07.34.21.0003.01], we have
+                                       !                                                          !
+                                                                      1 − α, a1 , . . . , ap
+   Z
+                      a1 , . . . , a p
+      z α−1 m,n
+           Gp,q z                        dz = z α Gm,n+1
+                                                   p+1,q+1    z                                       .
+                      b1 , . . . , bq                                  b1 , . . . , bq , −α
+By Corollary 5.7, a primitive of fτ is
+                                         !                                                !
+                              x2 52 , 72                     x2 12 ,        5      7
+                    Z
+        Φ0 (x) =
+                  6     2,0
+                       G2,2                =
+                                             3x 2,1
+                                               G                            2,     2          ,
+                  π           16 0, 1        π 3,3           16 0,          1,    − 12
+and Φ0 (−4) = −1/2.                                                                                       
+18                                    GILLES LACHAUD
+
+                                             1.0
+
+
+
+
+                                             0.8
+
+
+
+
+                                             0.6
+
+
+
+
+                                             0.4
+
+
+
+
+                                             0.2
+
+
+
+
+                   -4           -2                            2               4
+
+
+
+
+                        Figure 3. Repartition function of τ
+
+
+
+5.5. The trace in SU2 × SU2 . In order to present a comparison with the above
+results, we give here without proof the distribution of the trace of a compact semi-
+simple subgroup of rank 2 of USp4 , namely, the group SU2 × SU2 . If
+                                       
+                                ai −b̄i
+     x = (x1 , x2 ) and xi =               ∈ SU2 , |ai |2 + |bi |2 = 1, i = 1, 2,
+                                bi āi
+the map
+                                                                 
+                                   a1        0        −b̄1    0
+                                  0         a2        0     −b̄2 
+                           π(x) = 
+                                   b1
+                                                                  
+                                             0        ā1     0 
+                                    0        b2        0     ā2
+defines an embedding
+                           π : SU2 × SU2 −−−−→ USp4
+whose image contains the maximal torus T of USp4 . We put
+                                     ρ(x) = Trace π(x).
+The characteristic function of ρ is the square of the characteristic function of the
+distribution of the trace of SU2 :
+                                                         2
+                                        J1 (2t)
+                               fc
+                                ρ (t) =         .
+                                           t2
+The even moments are equal to zero, and the odd moments are
+                                                      2(2n)!(2n + 1)!
+                    M2n (ρ) = Cn Cn+1 =                                   .
+                                                   (n!)2 (n + 1)!(n + 2)!
+where                                       
+                                       1    2n
+                              Cn =
+                                     n+1 n
+is the nth Catalan number. One finds the sequence
+                         1, 0, 2, 0, 10, 0, 70, 0, 588, 0, 5544 . . .
+in accordance with the sequence A005568 in the OEIS [16].
+                    TRACE IN THE UNITARY SYMPLECTIC GROUP                                19
+
+
+Theorem 5.9. If |x| < 4, the density of the distribution of ρ is
+                                    2
+                                 x2                         x2
+                                                             
+                         1                     1 3
+               fρ (x) =       1−          F
+                                         2 1     , ; 3; 1 −      .                
+                        2π       16            2 2          16
+Corollary 5.10. If |x| = 4 − ε, with ε → 0 and ε > 0, then
+                            ε2     ε3      ε4
+                               −
+                         fρ (x) =     −       + O(ε5 ).                       
+                            8π 64π 4096π
+  The maximum of fρ is reached for x = 0, and
+                                               8
+                                  fρ (0) =         = 0.270 . . .
+                                              3π 2
+The graph of fρ is given in Figure 4.
+
+
+
+                                              0.25
+
+
+
+                                              0.20
+
+
+
+                                              0.15
+
+
+
+                                              0.10
+
+
+
+                                              0.05
+
+
+
+            -4              -2                                            2       4
+
+
+                   Figure 4. Density of the distribution of ρ.
+
+
+                         6. The Viète map and its image
+   Another approach of the distribution of the trace is realized by an algebraic
+form of Weyl’s integration formula, using symmetric polynomials. This comes from
+a general program developed by Kohel [13], formerly outlined by DiPippo and Howe
+in [6]. If t = (t1 , . . . , tg ) ∈ Cg , consider a monic polynomial
+(6.1)      ht (u) = (u − t1 ) . . . (u − tg ) = ug − s1 (t)ug−1 + · · · + (−1)g sg (t)
+in C[u]. Here
+                                               X
+                                 sn (t) =                 ti1 . . . tik
+                                             i1 <···<in
+is the elementary symmetric polynomial of degree n in g variables. The discriminant
+of ht is
+                                            Y
+(6.2)                    disc ht = D0 (t) =    (tk − tj )2 .
+                                                      j<k
+                     g        g
+The Viète map s : C −→ C is the surjective polynomial mapping
+                           s(t1 , . . . , tg ) = (s1 (t), . . . , sg (t)),
+20                                       GILLES LACHAUD
+
+
+where t = (t1 , . . . , tg ), inducing a bijection
+                                                       ∼
+                                        Cg /Sg −−−−→ Cg
+which is a homeomorphism, because the map between the corresponding projective
+spaces is a continuous bijection between compact spaces. Hence, the Viète map is
+open and proper. We denote by
+                                             Πg = s(Rg )
+the closed subset which is the image of the Viète map. Hence, (s1 , . . . , sg ) ∈ Πg if
+and only ht (u) has only real roots. The induced map
+                                                       ∼
+                                        Rg /Sg −−−−→ Πg
+is a homeomorphism. The fundamental chamber of Rg related to Sg is
+                             Cg = {t ∈ Rg | t1 < t2 < · · · < tg }
+and C̄g is a fundamental domain for Sg in Rg . We are going to show that s is a
+local diffeomorphism at the points of an open dense subset of Rg . For this purpose,
+we calculate J(s), where J(f) denotes the jacobian matrix of a polynomial map
+f : Cg −→ Cg . Recall that the power sums
+                                 pn (t) = tn1 + · · · + tng      (n ≥ 1)
+can be expressed in terms of elementary symmetric polynomials. Precisely, from
+Newton’s relations
+                      n−1
+                      X
+                pn =      (−1)j−1 sj pn−j + (−1)n−1 nsn (n ≥ 1),
+                           j=1
+
+we obtain [14, p. 28] :
+                                  s1          1          0       ...    0
+                                 2s2         s1          1       ...    0
+                            pn =                                           .
+                                 ...         ...        ...      ...   ...
+                                 nsn        sn−1       sn−2      ...   s1
+This is related to a more suitable expression [5, p. 72], [2, Ch. IV, § 6, Ex. 6],
+obtained by Albert Girard [8] in 1629, and sometimes attributed to Waring (1762):
+Proposition 6.1 (Girard’s formula). If 1 ≤ n ≤ g and s = (s1 , . . . , sg ), let
+                         X (b1 + b2 + · · · + bg − 1)!
+              vn (s) = n                               ub11 . . . ubgg ,
+                                    b1 ! . . . bg !
+                                 b∈Pn
+                   n−1
+where un = (−1)          sn for 1 ≤ n ≤ g, and the summation being extended to
+               Pn = {b = (b1 , . . . , bg ) ∈ Ng | b1 + 2b2 + · · · + gbg = n} .
+Then
+                                            pn = vn ◦ s.         
+     The map ϕ 7→ ϕ ◦ s defines an isomorphism
+                                                   ∼
+                         s∗ : Z[s1 , . . . , sg ] −−−−→ Z[t1 , . . . , tg ]sym .
+Since D0 ∈ Z[t1 , . . . , tg ]sym , there is a polynomial d0 ∈ Z[s1 , . . . , sg ] such that
+                                                     Y
+(6.3)                           d0 (s(t)) = D0 (t) =   (tk − tj )2 .
+                                                           j<k
+                      TRACE IN THE UNITARY SYMPLECTIC GROUP                               21
+
+
+Let
+            Ug = {t ∈ Rg | D0 (t) 6= 0} , Π◦g = {s ∈ Rg | d0 (s) 6= 0} .
+Then Π◦g = s(Ug ), and Π◦g is a dense open set of Πg . The roots of the polynomial
+ht ∈ R[u] given by (6.1) are real and simple if and only if s(t) ∈ Π◦g .
+Proposition 6.2. With the preceding notation:
+    (i) If t ∈ Rg , then
+                                      p         Y
+                       |det J(s)(t)| = D0 (t) =   |tk − tj |.
+                                                           j<k
+
+       (ii) The map s is a local diffeomorphism at every point of Ug .
+      (iii) The map s is a diffeomorphism from the fundamental chamber Cg to Π◦g .
+Proof. Define two polynomial maps from Cg to Cg :
+              p(t) = (p1 (t), . . . , pg (t))   and v(s) = (v1 (s), . . . , vg (s)).
+Then p = v ◦ s by Girard’s formula 6.1. If 1 ≤ n ≤ g, then
+                                vn (s) = (−1)n+1 nsn + vn0 (s),
+where vn0 (s) depends only of s1 , . . . , sn−1 . This implies that J(v) is lower triangular,
+with n-th diagonal term equal to (−1)n+1 n. Hence,
+                                    det J(v) = (−1)[g/2] g!
+On the other hand,
+                                                                      
+                                    1             1      ...       1
+                                 ...            ...     ...      ... 
+                                 k−1
+                                                ktk−1
+                                                                       
+                                kt1
+                         J(p) =                  2      ...     ktk−1
+                                                                   n .
+                                                                       
+                                 ...            ...     ...      ... 
+                                  gtg−1
+                                    1           gtg−1
+                                                  2      ...     gtg−1
+                                                                   n
+
+   Then J(p) = D.V (t), where D is the diagonal matrix diag(1, 2, . . . , g), and
+                                                       
+                                  1      1   ...     1
+                                t1      t2  ...    tn 
+                       V (t) = 
+                                ...
+                                                        
+                                        ... ...     ... 
+                                tg−1
+                                 1     tg−1
+                                        2    . . . tg−1
+                                                    n
+is the Vandermonde matrix. Hence,
+                                                           Y
+                         det J(p) = g! det V (t) = g!            (tk − tj ),
+                                                           j<k
+
+and since J(p) = J(v).J(s), we get (i), which implies (ii). Then (iii) comes from
+the fact that s is injective on the open subset Cg of Ug .                      
+   The bezoutian of ht is the matrix
+                                                                       
+                                       p0          p1    ...      pg−1
+                                       p1          p2    ...        pg 
+             B(t) = V (t).t V (t) = 
+                                    
+                                                                         ∈ Mg (R),
+                                     ...          ...   ...       ... 
+                                      pg−1         pg    ...      p2g−2
+in such a way that det B(t) = D0 (t).
+Lemma 6.3. Let ht ∈ R[u]. The following conditions are equivalent:
+22                                     GILLES LACHAUD
+
+
+       (i) The roots of ht are real and simple, i.e. s(t) ∈ Π◦g .
+      (ii) The bezoutian B(t) is positive definite.
+Proof. This is a particular case of a theorem of Sylvester, which states that the
+number of real roots of ht is equal to p − q, where (p, q) is the signature of the real
+quadratic form
+                                     Q(x) = t x.B(t).x,
+                                  g
+where x = (x0 , . . . , xg−1 ) ∈ R . Here is a short proof: if 1 ≤ j ≤ g, define the linear
+form
+                            Lj (x) = x0 + x1 tj + · · · + xg−1 tg−1
+                                                                j   .
+Then x.V (t) = (L1 (x), . . . , Lg (x)), and
+                                               g
+                                               X
+                                     Q(x) =          Lj (x)2 .
+                                               j=1
+
+If tj ∈ R, the linear form Lj is real. If tj ∈
+                                             / R, the non-real linear form Lj = Aj +iBj
+appears together with its conjugate, and
+                                   L2j + L̄2j = 2A2j − 2Bj2 .
+This shows that if ht has r real roots and s couples of non-real roots, the signature
+of Q is (r + s, s).                                                                
+     The bezoutian B(t) is positive definite if and only if its principal minors
+                                        p0    p1     ...   pj−1
+                                        p1    p2     ...     pj
+               Mj (p1 , . . . , pg ) =                               (1 ≤ j ≤ g)
+                                        ...   ...    ...    ...
+                                       pj−1   pj     ...   p2j−2
+are > 0, see for instance [3, Prop. 3, p. 116]. By substituting to the power
+sums their expression given by Girard’s formula of Proposition 6.1, we obtain g
+polynomials
+                    mj = Mj ◦ v ∈ Z[s1 , . . . , sg ] (1 ≤ j ≤ g).
+Of course, m1 = g, and
+                           Mg (p1 , . . . , pg ) = det B(t) = D0 (t),
+hence, mg (s) = d0 (s). As a consequence of Lemma 6.3, we obtain
+                        Π◦g = {s ∈ Rg | mj (s) > 0 if 2 ≤ j ≤ g} ,
+hence:
+Lemma 6.4. We have
+                        Πg = {s ∈ Rg | mj (s) ≥ 0 if 2 ≤ j ≤ g} .            
+Example 6.5. If g = 2, then d0 (s) = s21 − 4s2 , and
+                           Π2 = s ∈ R2 | d0 (s) ≥ 0 .
+                                 
+
+Example 6.6. If g = 3, then
+                     d0 (s) = s21 s22 − 4s32 − 4s31 s3 + 18s1 s2 s3 − 27s23 ,
+and m2 (s) = 2(s21 − 3s2 ). But if d0 (s) ≥ 0, then m2 ≥ 0. Actually, if
+                          s2 − 3s2                  2s31 − 9s1 s2 + 27s3
+                       p=− 1       ,          q=                         ,
+                             3                               27
+                       TRACE IN THE UNITARY SYMPLECTIC GROUP                              23
+
+
+then
+                            d0 (s) = −(4p3 + 27q 2 ),         m2 = −6p.
+If d0 (s) ≥ 0, then 4p3 ≤ −27q 2 and p ≤ 0. Hence, as it is well known, Π3 is defined
+by only one inequality:
+                            Π3 = s ∈ R3 | d0 (s) ≥ 0 .
+                                  
+
+
+                                7. The symmetric alcove
+   The symmetric alcove is the compact set
+                                         Σg = s(Ig ) ⊂ Πg .
+We have s(Āg ) = s(Ig ), and the induced map
+                                                      ∼
+                                         Ig /Sg −−−−→ Σg
+is a homeomorphism, leading to the commutative diagram
+
+                                              > Ig
+                                          ι               π
+
+                                                               "
+                                   Āg            s           Ig /Sg
+
+                                         ≃                ≃
+                                                 |
+                                               Σg
+
+If p ∈ C[t1 , . . . , tg ] is a symmetric polynomial and if λ ∈ C, define
+                     p(λ; t) = p(λ + t1 , . . . , λ + tg ),     t = (t1 , . . . , tg ).
+The polynomial p(λ; t) is symmetric with respect to t.
+Lemma 7.1. If t ∈ Rg and λ > 0, the following conditions are equivalent:
+        (i) si (λ; t) > 0 and si (λ; −t) > 0 for 1 ≤ i ≤ g.
+       (ii) |ti | < λ for 1 ≤ i ≤ g.
+Proof. It suffices to prove the following result: if t ∈ Rg , the following conditions
+are equivalent:
+        (i) si (t) > 0 for 1 ≤ i ≤ g.
+       (ii) ti > 0 for 1 ≤ i ≤ g.
+If ht ∈ R[u] is defined as in (6.1), namely
+              ht (u) = (u − t1 ) . . . (u − tg ) = ug − s1 ug−1 + · · · + (−1)g sg ,
+let f [ (u) = (−1)g f (−u). Then
+            f [ (u) = (u + t1 ) . . . (u + tg ) = ug + s1 ug−1 + s2 ug−2 + · · · + sg ,
+and if (i) is satisfied, the roots of (−1)g f (−u) are < 0, and this implies (ii). The
+converse is trivial.                                                                
+
+  The polynomial si (λ; t) ∈ C[t1 , . . . , tg ] is a linear combination of elementary
+symmetric polynomials of degree ≤ i:
+24                                        GILLES LACHAUD
+
+
+Lemma 7.2. If 1 ≤ i ≤ g and if λ > 0, then
+                                        si (λ; t) = L+
+                                                     i (λ; s(t)),
+
+with
+                                             i       
+                                             X  g−i+k
+                            L+
+                             i (λ; s) =                          si−k λk ,
+                                                        k
+                                             k=0
+which is a linear form with respect to s1 , . . . , si . Similarly,
+                                       si (λ; −t) = L−
+                                                     i (λ; s(t)),
+
+where
+                  L−                               +                            i
+                   i (λ; s1 , s2 , . . . , si ) = Li (λ; −s1 , s2 , . . . , (−1) si ).
+
+Proof. The Taylor expansion of ht (u − λ) with respect to u shows that
+                                                        (g−i)
+                                                       ht    (−λ)
+                                  si (λ, t) = (−1)i               .
+                                                         (g − i)!
+The first formula is obtained by transferring these equalities in the Taylor expansion
+    (g−i)
+of ht     (λ) at 0 :
+                                           i
+                        (g−i)
+                                           X            (g−i+k)         λk
+                       ht       (−λ) =           (−1)k ht         (0)      . 
+                                                                        k!
+                                           k=0
+
+The second formula is deduced from the first by noticing that si (−t) = (−1)i si (t).
+
+     Considering that s0 = 1, we have
+                s1 (λ; t) = s1 (t) + gλ,
+                                                g(g − 1) 2
+                s2 (λ; t) = s2 (t) + (g − 1)λs1 (t) +    λ ,
+                                                    2
+                            g
+                            X                            Yg
+                                       k      g
+                sg (λ; t) =   sg−k (t)λ = (−1) ht (−λ) =    (ti + λ).
+                             k=0                                         i=1
+
+Hence
+          L±
+           1 (2; s) = ±s1 + 2g,             L+
+                                             2 (2; s) = s2 ± 2(g − 1)s1 + 2g(g − 1),
+
+and
+                            g
+                            X                                    g
+                                                                 X
+(7.1)         L±
+               g (2; s) =
+                                   k
+                                  2 sg−k ,         L−
+                                                    g (2; s) =       (−1)g−k 2k sg−k .
+                            k=0                                  k=0
+
+     From Lemmas 7.1 and 7.2 we obtain
+Lemma 7.3. Assume t ∈ Rg . Then t ∈ Ig if and only if s(t) ∈ Θg , where
+               Θg = s ∈ Rg | L±
+                    
+                                i (2; s) ≥ 0 for 1 ≤ i ≤ g . 
+
+     Notice that the polyhedron Θg is unbounded.
+Theorem 7.4. If Σg = s(Ig ), then
+                                           Σg = Θg ∩ Πg ,
+                       TRACE IN THE UNITARY SYMPLECTIC GROUP                   25
+
+
+where Πg and Θg are defined in Lemmas 6.4 and 7.3. Moreover, Σg = s(Āg ) is a
+semi-algebraic set homeomorphic to the g-dimensional simplex, and
+                                g         
+                                       i g       g
+                               Y
+                         Σg ⊂       −2      , 2i     .
+                               i=1
+                                          i      i
+
+Proof. By definition, Πg = s(Rg ), hence, the first statement follows from Lemma
+7.3. The properties of Σg follow from Proposition 6.2, and the last statement is
+just a consequence of the definition of s1 (t), . . . , sg (t).                
+
+Example 7.5. If g = 2, then d0 (s) = s21 − 4s2 , and
+                           Π2 = s ∈ R2 | d0 (s) ≥ 0 ,
+                                 
+
+as we saw in Example 6.5. The triangle Θ2 is defined by four inequalities:
+                                 L±
+                                  1 (2, s) = ±s1 + 4 ≥ 0,
+
+                                 L±
+                                  2 (2, s) = s2 ± 2s1 + 4 ≥ 0.
+
+The symmetric alcove Σ2 the curvilinear triangle, drawn in Figure 5, contained in
+the square [−4, 4] × [−4, 4].
+
+
+
+                   4
+
+
+
+
+                   2
+
+
+
+
+                   0
+
+
+
+
+                  -2
+
+
+
+
+                  -4
+
+
+                        -4           -2        0            2          4
+
+
+
+
+                             Figure 5. The symmetric alcove Σ2 .
+
+
+
+Example 7.6. If g = 3, then
+                  d0 (s) = s21 s22 − 4s32 − 4s31 s3 + 18s1 s2 s3 − 27s23 ,
+and
+                                 Π3 = s ∈ R3 | d0 (s) ≥ 0 ,
+                                     
+26                                      GILLES LACHAUD
+
+
+as we saw in Example 6.6. The polyhedron Θ3 is defined by six inequalities
+        L±
+         1 (2, s) = ±s1 + 6 ≥ 0,                          L±
+                                                           2 (2, s) = s2 ± 4s1 + 12 ≥ 0,
+
+        L±
+         3 (2, s) = ±s3 + 2s2 ± 4s1 + 8 ≥ 0.
+
+The intersection of Θ3 and of the box
+                                  [−4, 4] × [−12, 12] × [−8, 8]
+make up a polytope P3 with 6 vertices
+        p1 = (−6, 12, −8)      = s(−2, −2, −2),        p2 = (−2, −4, 8)      = s(2, −2, −2),
+        p3 = (2, −4, −8)       = s(2, 2, −2),          p4 = (6, 12, 8)       = s(2, 2, 2),
+        p5 = (6, 12, −8),                              p6 = (−6, 12, 8),
+and 7 facets supported the following hyperplanes:
+                      s2 = 12,     s3 = ±8,       L±
+                                                   2 (s) = 0,       L±
+                                                                     3 (s) = 0.
+
+Then
+                                          Σ3 = Π3 ∩ P3 .
+The symmetric alcove Σ3 is drawn in Figure 6. This set is invariant by the symmetry
+(s1 , s2 , s3 ) 7→ (−s1 , s2 , −s3 ). The graphical representation leads to suppose that
+                                          Σ3 = Π3 ∩ ∆3 ,
+where ∆3 is the tetrahedron with vertices p1 , p2 , p3 , p4 and support hyperplanes
+                                    L±
+                                     3 (s) = 0,       L±
+                                                       0 (s) = 0,
+
+where L±
+       0 (s) = 24 ± 4s1 − 2s2 ∓ 3s3 .
+
+
+
+
+                          8. Symmetric integration formula
+     The map ϕ 7→ ϕ ◦ s defines an isomorphism
+                                             ∼
+                           s∗ : C (Σg ) −−−−→ C (Ig )sym = C (Āg )
+If F ∈ C (G)◦ , we denote by F
+                             e the unique function in C (Ig )sym such that
+                                       e ◦ s(t) = F ◦ k(t),
+                                       F
+that is,
+                 e ◦ s(2 cos θ1 , . . . , 2 cos θg ) = F ◦ h(θ1 , . . . , θg ).
+                 F
+Then the map F 7→ F
+                  e is an isomorphism
+                                                  ∼
+                                    C (G)◦ −−−−→ C (Σg ).
+inducing by restriction an isomorphism, cf. Proposition A.1 in the appendix:
+                                             ∼
+                                  R(G) −−−−→ Z[s1 , . . . , sg ].
+Since D1 ∈ Z[t1 , . . . , tg ]sym , there is a polynomial d1 ∈ Z[s1 , . . . , sg ] such that
+                                                        g
+                                                        Y
+(8.1)                           d1 (s(t)) = D1 (t) =        (4 − t2j ),
+                                                        j=1
+
+hence
+                                   D1 (t) = sg (2; t)sg (2; −t),
+                      TRACE IN THE UNITARY SYMPLECTIC GROUP                  27
+
+
+
+
+                         Figure 6. The symmetric alcove Σ3 .
+
+
+where s± (λ; t) is defined in Lemma 7.2, and
+                                                       −
+                                    d1 (s) = L+
+                                              g (2; s)Lg (2; s),
+
+where L±
+       g (2; s) is defined by (7.1).
+
+Proposition 8.1 (Symmetric integration formula). If F ∈ C (G)◦ , then
+                     Z               Z
+                        F(m) dm =        F(s)ν
+                                         e     g (s) ds,
+                                G                 Σg
+
+with ds = ds1 . . . dsg , and
+                                              1 p
+                                 νg (s) =         d0 (s)d1 (s),
+                                            (2π)g
+where d0 (s) is given by (6.3) and d1 (s) by (8.1).
+Proof. By Proposition 6.2, we can perform a change of variables from Σg to Ag ,
+apart from null sets, by putting s = s(t). If ϕ ∈ C (Σg ), we have
+                         Z                    Z
+                                    ds
+                             ϕ(s) p        =      ϕ(s(t)) dt.
+                          Σg        d0 (s)     Ag
+
+This implies             Z                           Z
+                                ϕ(s)νg (s) ds = g!          ϕ(s(t))λg (t).
+                          Σg                           Ag
+28                                          GILLES LACHAUD
+
+
+If ϕ = F,
+       e then
+          Z                             Z                                Z
+                  F(s)νg (s) ds = g!
+                  e                            F ◦ k(t)λg (t) dt =                 F ◦ k(t)λg (t) dt,
+             Σg                           Ag                               Ig
+
+the second equality by using (3.5). One concludes with the help of Proposition
+3.2.                                                                         
+   In other words, if φg is the characteristic function of Σg , the function νg φg is the
+joint probability distribution density function of the distribution for the random
+variables s1 , . . . , sg .
+   If τ is the trace map on USp2g , then
+                                               τe (s) = s1 .
+One obtains an integral expression of the density by the method of integration
+along the fibers already used in Remark 3.5, which reduces here to an application
+of Fubini’s theorem. The linear form s 7→ s1 is a submersion from the open dense
+subset U = s(Ag ) of Σg onto J = (−2g, 2g), and if x ∈ J, then
+                                      Vx = {s ∈ U | s1 = x}
+is just an intersection with a hyperplane. If
+                     αx (s2 , . . . , sg ) = νg (x, s2 , . . . , sg ) ds2 ∧ · · · ∧ dsg ,
+then                  Z                                         Z z            Z
+           Φτ (z) =             νg (s)ds1 ∧ · · · ∧ dsg =               dx           αx (s2 , . . . , sg ),
+                        s1 ≤z                                     −2g           Vs
+hence:
+Proposition 8.2. If |x| < 2g, then
+                                                Z
+                                   fτ (x) =           αx (s2 , . . . , sg ).       
+                                                 Vx
+
+Example 8.3. If g = 2, the symmetric alcove Σ2 is described in Example 7.5. Here,
+                                                                 1 p
+      d0 (s) = s21 − 4s2 , d1 (s) = (s2 + 4)2 − 4s21 , ν2 (s) =           d0 (s)d1 (s).
+                                                                4π 2
+The graph of ν2 is shown in Figure 7. The maximum of ν2 in Σ2 is attained at the
+point
+                             4                         8
+                   s0 = (0, − ), with ν2 (s0 ) = √          = 0.155 . . .
+                             3                      3 3π 2
+
+     By Proposition 8.2, we find a definite integral : if x ≥ 0,
+                              Z x2 /4
+                          1                                       1
+                                        (y + 4)2 − 4x2 x2 − 4y 2 dy.
+                                                      
+                fτ (x) =
+                         4π 2 2x−4
+It can be verified that this formula is in accordance with Theorem 5.4.
+Example 8.4. If g = 3, the symmetric alcove Σ3 is described in Example 7.6. Here,
+                      d0 (s) = s21 s22 − 4s32 − 4s31 s3 + 18s1 s2 s3 − 27s23 ,
+                      d1 (s) = (2s2 + 8)2 − (4s1 + s3 )2 ,
+                                 1 p
+                      ν3 (s) =        d0 (s)d1 (s),
+                               8π 3
+                     TRACE IN THE UNITARY SYMPLECTIC GROUP                              29
+
+
+
+
+                              Figure 7. The density ν2 .
+
+and
+                 Vx = s ∈ R3 | d0 (s) ≥ 0, ±s3 + 2s2 ± 4x + 8 ≥ 0 .
+                     
+
+The density is                         Z
+                            fτ (x) =        ν3 (x, s2 , s3 )ds2 ds3 .
+                                       Vx
+With this formula in hands, we are able to compute the even moments :
+             1, 1, 3, 15, 104, 909, 9 449, 112 398, 1 489 410, 21 562 086 . . .
+This sequence is in accordance with the results of [12, Sec. 4] and the sequence
+A138540 in the OEIS [16]. Actually, it is faster to compute this sequence by noticing
+that, according to Weyl’s integration formula of Proposition 3.2, the characteristic
+function of τ is given, for y ∈ R, by
+                          Z
+                      1             p
+            fτ (y) =
+            b
+                        3
+                              D0 (t) D1 (t) cos(y(t1 + t2 + t3 )) dt1 dt2 dt3 .
+                     8π I3
+An implementation of this integral in the Mathematica software gives
+
+  fbτ (y) =
+            4J1 (2y)3   11J1 (2y)2 J2 (2y) 2(3 + y 2 )J1 (2y)J2 (2y)2   5J2 (2y)3
+                                                                                 
+     24 −             +                   −                           +             ,
+               y5              y6                      y7                  y6
+and it suffices to apply (3.6) to obtain the moments. An approximation of fτ
+to any order in L2 ([−6, 6], dx) can be obtained from the sequence of moments,
+using Legendre polynomials, which form an orthogonal basis of L2 ([−1, 1], dx). For
+instance the maximum of fτ is reached for x = 0, and we find
+                                  fτ (0) = 0.396 467 . . .
+The graph of fτ obtained by this approximation process is drawn in Figure 8.
+   As a final instance, we come back to the case g = 2 and apply the symmetric
+integration formula to the distribution of the character τ 2 of the exterior power
+∧2 π of the identity representation π of USp4 on C4 , namely
+                  τ 2 ◦ h(θ) = 2 + 4 cos θ1 cos θ2 ,         τf2 (s) = s2 + 2.
+30                                     GILLES LACHAUD
+
+                                            0.4
+
+
+
+
+                                            0.3
+
+
+
+
+                                            0.2
+
+
+
+
+                                            0.1
+
+
+
+
+             -6        -4         -2                    2       4         6
+
+
+
+
+              Figure 8. Density of the distribution of τ , case g = 3
+
+The density of τ 2 is given by
+                             Z p                    p
+                  fτ 2 (x) =     16 + 8x + x2 − 4z 2 z 2 − 4x dz,
+                            I±
+with
+                        
+               x+4 x+4
+        I− = −     ,                                            if − 4 < x < 0,
+                2     2
+                       √     √ x+4
+                                
+               x+4
+        I+ = −     , −2 x ∪ 2 x,                                if 0 < x < 4.
+                2                2
+
+
+                                            0.4
+
+
+
+
+                                            0.3
+
+
+
+
+                                            0.2
+
+
+
+
+                                            0.1
+
+
+
+
+                  -4         -2                             2       4
+
+
+
+
+             Figure 9. Density of the distribution of τ 2 , case g = 2
+
+
+  The implementation of this integral in the Mathematica software gives the se-
+quence of moments (see below), from which one deduces:
+Proposition 8.5. Assume |x| < 4. Then fτ 2 (x) is equal to
+                                                            
+  sgn(x)      2                  16          2               16
+           x(x − 24x + 16)E 1 − 2 + 4(3x − 8x + 48)K 1 − 2         .              
+   24π 2                         x                           x
+                    TRACE IN THE UNITARY SYMPLECTIC GROUP                          31
+
+
+  The maximum of fτ 2 is reached for x0 = −0.605 . . . , and fτ 2 (x0 ) = 0.403 . . .
+Moreover
+                                         8
+                             fτ 2 (0) =      = 0.270 . . .
+                                        3π 2
+This function is continuous, but the derivative has a logarithmic singularity:
+                                     log x2
+                             fτ0 2 (x) ∼    , x → 0.
+                                       π2
+The graph of fτ 2 is shown in Figure 9. The moments Mn of fτ 2 are obtained by
+numerical integration:
+                   1, −1, 2, −4, 10, −25, 70, −196, 588, −1764 . . .
+Hence, the random variable τ 2 has mean −1 and variance 2. This sequence is, up
+to sign, the sequence A005817 in the OEIS [16], such that
+                                                           2
+                     M2n (τ 2 ) = Cn Cn+1 ,      M2n+1 = −Cn+1 ,
+where                                      
+                                        1  2n
+                                  Cn =
+                                       n+1 n
+is the nth Catalan number.
+Remark 8.6. The representation ∧2 π is reducible, cf. for instance Lemma A.6 in the
+appendix. Actually, the two fundamental representations of USp2 are the identity
+representation π = π1 with character τ and a representation π2 of dimension 5 and
+character χ2 satisfying
+                χ2 ◦ h(θ) = 1 + 4 cos θ1 cos θ2 ,         χ
+                                                          f2 (s) = s2 + 1.
+The representation π2 is equivalent to the representation corresponding to the mor-
+phism of USp2 onto SO5 . Since τ 2 = χ2 + 1, we have
+                                     ∧2 π = π2 ⊕ 1,
+and τf2 (s) = s2 + 2: this relation is an instance of Theorem A.7 in the appendix.
+The random variable χ2 , with values on [−3, 5], is standardized, by Remark 3.4.
+The moments of fχ2 are
+                         0, 1, 0, 3, 1, 15, 15, 105, 190, 945 . . .
+in accordance with the sequence A095922 in the OEIS [16].
+
+                   Appendix A. The character ring of G
+   The character ring R(G) of G = USp2g is the subring of C (G)◦ generated, as a
+Z-module, by the characters of continuous representations of G on finite dimensional
+complex vector spaces. Since every representation of G is semi-simple, the Z-
+module R(G) is free and admits as a basis the set G  b of characters of irreducible
+representations of G :                    X
+                                  R(G) =      Zτ.
+                                              τ ∈G
+                                                 b
+
+The virtual characters are the elements of R(G), and the characters correspond
+to the additive submonoid of sums over G      b with non-negative coefficients. The
+functions θ 7→ e (1 ≤ i ≤ g) make up a basis of the discrete group Tg , and if h(θ)
+                  iθj
+
+is as in (2.1), the map h∗ : f 7→ f ◦ h defines an isomorphism from the group X(T )
+32                                        GILLES LACHAUD
+
+
+of characters of T to the group X(Tg ). Hence, if Z[X(T )] is the group ring, we have
+a ring isomorphism
+                                                  ∼
+                            h∗ : Z[X(T )] −−−−→ Z[{eiθj , e−iθj }].
+Let Z[X(T )]W be the subring of elements invariants under W . Recall that the
+restriction map
+                                      ∼
+                            R(G) −−−−→ Z[X(T )]W
+is a ring isomorphism [4, Ch. 9, §7, n◦ 3, Cor., p. 353]. From the structure of W ,
+we deduce that h∗ induces a ring isomorphism
+                                      ∼
+(A.1)                    R(G) −−−−→ Z[2 cos θ1 , . . . 2 cos θg ]sym .
+and, by putting (2 cos θ1 , . . . 2 cos θg ) = (t1 , . . . , tg ), a ring isomorphism
+                                             ∼
+(A.2)                             R(G) −−−−→ Z[t1 , . . . tg ]sym .
+On the other hand, the application ϕ 7→ ϕ ◦ s, where s is the Viète map, induces
+the classical isomorphism
+                                                      ∼
+                         s∗ : Z[s1 , . . . , sg ] −−−−→ Z[t1 , . . . , tg ]sym .
+If F ∈ R(G), we denote by F
+                          e the unique polynomial in Z[s1 , . . . , sg ] such that
+                      e ◦ s(2 cos θ1 , . . . , 2 cos θg ) = F ◦ h(θ1 , . . . , θg ).
+                      F
+We obtain:
+Proposition A.1. If G = USp2g , the map F 7→ F
+                                             e is a ring isomorphism
+                                              ∼
+                                  R(G) −−−−→ Z[s1 , . . . , sg ].          
+  Recall from Remark 2.1 that Φ2g is the set of monic palindromic polynomials of
+degree 2g in C[u] with all roots on the unit circle. We write a typical element of
+Φ2g as
+                                     2g
+                                     X
+                            pa (u) =    (−1)n an u2g−n ,
+                                              n=0
+where a2g−n = an for 0 ≤ n ≤ g. Moreover pa (u) = u2g pa (u−1 ). The roots of pa
+come by pairs : if pa is monic, then
+                            g
+                            Y                                    g
+                                                                 Y
+                 pa (u) =       (u − eiθj )(u − e−iθj ) =            (u2 − utj + 1),
+                            j=1                                 j=1
+
+with tj = 2 cos θj , and the coefficients an are symmetric polynomials in the variables
+{eiθj , e−iθj }, invariant under conjugation.
+Theorem A.2. If t = (t1 , . . . , tg ) ∈ Cg , and if 0 ≤ n ≤ 2g, define an (t) by the
+relation
+                 Yg                        X 2g
+                    (u2 − utj + 1) =            (−1)n an (t)u2g−n .
+                        j=1                           n=0
+If 0 ≤ n ≤ g, then
+                                       n/2            
+                                       X    g + 2j − n
+                              an (t) =                  sn−2j (t),
+                                       j=0
+                                                 j
+where s0 (t) = 1 and sn (t) is the elementary symmetric polynomial of degree n.
+                        TRACE IN THE UNITARY SYMPLECTIC GROUP                                      33
+
+
+   We deduce Theorem A.2 from the following lemma.
+Lemma A.3. If s = (s0 , . . . , sg ) ∈ Cg+1 , let
+                                                  g
+                                                  X
+                                    hs (u) =          (−1)n sn ug−n ,
+                                                  n=0
+
+and for 0 ≤ n ≤ 2g, define qn (s) by the relation
+                                                      2g
+                                                      X
+                             g              −1
+                           u hs (u + u           )=        (−1)n qn (s)u2g−n .
+                                                      n=0
+
+If 0 ≤ n ≤ g, then
+                                            n/2            
+                                            X    g + 2j − n
+                                 qn (s) =                                sn−2j .
+                                            j=0
+                                                             j
+
+Proof. We have
+                                                   g
+                                                   X
+                        ug h(u + u−1 ) = ug             (−1)k sk (u + u−1 )g−k .
+                                                   k=0
+
+Since
+                                   g−k
+                                   X                             g−k
+                                                                   X g − k 
+                                            g−k
+        ug (u + u−1 )g−k = ug                     (u−1 )g−k−j uj =            uk+2j ,
+                                   j=0
+                                             j                     j=0
+                                                                        j
+
+one finds                                                                    
+                                                 X                        g−k
+                  ug h(u + u−1 ) =                               (−1)k          sk uk+2j .
+                                                                           j
+                                       j+k≤g,j≥0,k≥0
+
+Let k + 2j = n. Then n runs over the full interval [0, 2g] and
+     j ≥ 0 and k ≥ 0 and j + k ≤ g                 ⇐⇒            j ≥ 0 and 2j ≤ n and j ≥ n − g.
+Hence, if 1 ≤ n ≤ 2g, we have
+                                            n/2                        
+                                            X                g + 2j − n
+                          qn (s) =                                       sn−2j ,
+                                                                  j
+                                     j=max(0,n−g)
+
+and the result follows.                                                                            
+   If p is a Weil polynomial and if p(u) = ug h(u + u−1 ), then h has real roots and
+is called the real Weil polynomial associated to p.
+Proof of Theorem A.2. In Lemma A.3, assume that
+                                                      g
+                                                      Y
+                                       hs (u) =             (u − tj ).
+                                                      j=1
+
+Then sn = sn (t), where t = (t1 , . . . , tg ), and
+                                                        g
+                                                        Y
+                             ug hs (u + u−1 ) =              (u2 − utj + 1).
+                                                        j=1
+
+Hence, an (t) = qn (1, s1 (t), . . . , sn (t)).                                                    
+34                                       GILLES LACHAUD
+
+
+     Define an endomorphism q of Cg+1 by
+                           q : (s0 , . . . , sg ) 7→ (q0 (s), . . . , qg (s)).
+By Lemma A.3, the square matrix of order g + 1 associated to q is unipotent and
+lower triangular, with coefficients in N. For instance:
+                                                                 
+                                                       1 0 0 0
+                            1 0 0                       0 1 0 0
+(A.3)       if g = 2 : q = 0 1 0 ; if g = 3 : q =    3 0 1 0 .
+                                                                  
+                            2 0 1
+                                                         0 2 0 1
+Remark A.4. A reciprocal of the map Q : h 7→ ug h(u + u−1 ) is constructed as
+follows. If n ≥ 1, let Tn (u) be the n-th Chebyshev polynomial [9, p. 993], and
+cn (u) = 2Tn (u/2), in such a way that
+                           cn (u + u−1 ) = un + u−n                if n ≥ 1.
+Moreover put c0 (u) = 1. If pa ∈ Φ2g as above and if
+                                              g
+                                              X
+                              [Rp](u) =            (−1)n an cg−n (u),
+                                              n=0
+
+it is easy to see that Q ◦ R(p) = p.
+Remark A.5. It is worthwile to notice that the map ϕ 7→ ϕ ◦ q defines an isomor-
+phism of the two ring of invariants:
+                                                      ∼
+                         q∗ : Z[a1 , . . . , ag ] −−−−→ Z[s1 , . . . , sg ]
+where we identify Z[a1 , . . . , ag ] and Z[a1 , . . . , a2g−1 ]/((a2g−n − an )). If we define a
+polynomial mapping a : Cg −→ Cg+1 by
+                         a : t = (t1 , . . . , tg ) 7→ (a0 (t), . . . , ag (t)).
+and if s(t) = (s0 (t), s1 (t), . . . , sg (t)) is the (extended) Viète map, then
+                                              a = q ◦ s.
+These maps are gathered in the following diagram:
+
+                       Z[{eiθj , e−iθj }]                                             / Z[t1 , . . . , tg ]
+
+                                  W                                                               Sg
+
+                                              q∗                                ∗
+        R(G) :          Z[a1 , . . . , ag ]         / Z[s1 , . . . , sg ]   s       / Z[t1 , . . . , tg ]sym
+                                                                                       3
+                                                             a∗
+
+   We apply the preceding to the character of the n-th exterior power ∧n π of the
+identity representation π of G in C2g . For 0 ≤ n ≤ 2g, let
+(A.4)                                τ n (m) = Trace(∧n m).
+Generally speaking, the representation ∧n π is reducible, and we describe now its
+decomposition. For each dominant weight ω of USp2g , we denote by π(ω) the
+irreducible representation with highest weight ω, cf. [4]. The following lemma is
+used in Lemma 4.4.
+Lemma A.6. Let ω1 , . . . , ωg be the fundamental weights of USp2g . Then
+                       TRACE IN THE UNITARY SYMPLECTIC GROUP                                      35
+
+
+      (i) If 1 ≤ 2n + 1 ≤ g, we have
+                                                M
+                                  ∧2n+1 π =            π(ω2j+1 ).
+                                               0≤j≤n
+
+     (ii) If 2 ≤ 2n ≤ g, we have
+                                                    M
+                                  ∧2n π = 1 ⊕              π(ω2j ).
+                                                   1≤j≤n
+
+Proof. See [11, Lemma, p. 62]; the corresponding result for a simple Lie algebra of
+type Cg is proved in [4, Ch. 8, §13, n◦ 3, (IV), p. 206-209].                    
+   The characteristic polynomial of m ∈ USp2g is
+                                                     2g
+                                                     X
+                    cpm (u) = det(u. I − m) =              (−1)n τ n (m)u2g−n .
+                                                     n=0
+The dual pairing
+                             ∧n V × ∧2g−n V −−−−→ ∧2g V = C
+implies that τ 2g−n = τ n for 0 ≤ n ≤ 2g, and this proves that cpm ∈ Φ2g . If m is
+conjugate to h(θ1 , . . . , θg ), then
+                                             g
+                                             Y
+                                 cpm (u) =         (u2 − utj + 1),
+                                             j=1
+
+with tj = 2 cos θj , and hence τ n ◦ k ∈ Z[t1 , . . . tg ]sym as expected.
+   In the notation of Theorem A.2, we have
+(A.5)                                  τ n ◦ k(t) = an (t),
+and we deduce from this theorem:
+Theorem A.7. Let m ∈ USp2g be conjugate to k(t1 , . . . , tg ). If 0 ≤ n ≤ g, then
+                            n/2             
+                            X     g + 2j − n
+                  τ n (m) =                    sn−2j (t). 
+                            j=0
+                                       j
+
+   For instance, according to (A.3):
+     — if g = 2: τ 2 (m) = s2 (t) + 2 (cf. Remark 8.6),
+     — if g = 3: τ 2 (m) = s2 (t) + 3, τ 3 (m) = s3 (t) + 2s1 (t).
+
+                                          References
+ [1] Arnold, V. I.; Gusein-Zade, S. M.; Varchenko, A. N. Singularities of differentiable maps.
+     Volume 2. Monodromy and asymptotics of integrals. Birkhäuser, New York, 2012.
+ [2] Bourbaki, Nicolas. Algèbre. Chapitre 4 à 7. Springer, Berlin, 2007. Engl. transl., Algebra II.
+     Chapters 4–7. Springer, Berlin, 2003.
+ [3] Bourbaki, Nicolas. Algèbre. Chapitre 9. Springer, Berlin, 2007.
+ [4] Bourbaki, Nicolas. Lie groups and Lie algebras. Chapters 7–9. Springer, Berlin, 2003.
+ [5] Dickson, Leonard E. Elementary theory of equations. Wiley, New York, 1914.
+ [6] DiPippo, Stephen A.; Howe, Everett W. Real polynomials with all roots on the unit circle and
+     abelian varieties over finite fields. J. Number Theory 73 (1998), no. 2, 426–450. Corrigendum,
+     J. Number Theory 83 (2000), no. 2, 182.
+ [7] Fité, Francesc; Kedlaya, Kiran S.; Rotger, Vı́ctor; Sutherland, Andrew V. Sato-Tate distri-
+     butions and Galois endomorphism modules in genus 2. Compos. Math. 148 (2012), no. 5,
+     1390–1442.
+36                                    GILLES LACHAUD
+
+
+ [8] Girard, Albert. Invention nouvelle en l’algèbre. Jan Janssen, Amsterdam, 1629.
+ [9] Gradshteyn, I. S.; Ryzhik, I. M. Table of integrals, series, and products. Seventh edition.
+     Elsevier/Academic Press, Amsterdam, 2007.
+[10] Katz, Nicholas M.; Sarnak, Peter. Random matrices, Frobenius eigenvalues, and monodromy.
+     American Mathematical Society, Providence, RI, 1999.
+[11] Katz, Nicholas M. Frobenius-Schur indicator and the ubiquity of Brock-Granville quadratic
+     excess. Finite Fields Appl. 7 (2001), no. 1, 45–69.
+[12] Kedlaya, Kiran S.; Sutherland, Andrew V. Hyperelliptic curves, L-polynomials, and random
+     matrices. Arithmetic, geometry, cryptography and coding theory, 119–162, Contemp. Math.,
+     487, Amer. Math. Soc., Providence, 2009.
+[13] Kohel, David. Sato-Tate distributions in higher genus, preprint, 2013.
+[14] Macdonald, Ian G. Symmetric functions and Hall polynomials. Oxford University Press,
+     Oxford, 1995.
+[15] Magnus, W., Oberhettinger, F., Soni, R.P., Formulas and theorems for the special functions
+     of mathematical physics, Grund. der math. Wiss., Band 52, Springer, Berlin, 1966.
+[16] Sloane, Neil J.A. The on-line encyclopedia of integer sequences, 2015.
+     http://www.research.att.com/∼njas/sequences/.
+[17] Serre, Jean-Pierre. Lectures on NX (p). CRC Press, Boca Raton, 2012.
+[18] Watson, G. N. A treatise on the theory of Bessel functions. Reprint of the second (1944)
+     edition. Cambridge University Press, Cambridge, 1995.
+[19] The Wolfram functions site, Wolfram Research, 2015.
+     http://functions.wolfram.com/
+
+   Aix Marseille Université, CNRS, Centrale Marseille, I2M, UMR 7373, 13453 Mar-
+seille, France
+   E-mail address: gilles.lachaud@univ-amu.fr
+

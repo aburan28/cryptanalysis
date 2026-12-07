@@ -111,6 +111,43 @@ Element words follow the public form of the C ABI: for Z_p^* word 0 is the
 residue; for a curve words 0 and 1 are the affine coordinates and word 2 is
 1 for the point at infinity.
 
+## Wide (2^256) groups
+
+The `Wide` type binds the multi-precision layer (`ca_wide.h`, through the
+flat `caw_*` ABI) for primes, group orders and scalars up to 2^256.
+Integers cross the API as `*big.Int`; a `WideElem` is a residue (Z_p^*), an
+`(x, y)` point (E(F_p)) or the point at infinity.
+
+```go
+p, _ := cryptanalysis.ParseU256("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f")
+n, _ := cryptanalysis.ParseU256("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141")
+e, _ := cryptanalysis.NewWideEC(p, big.NewInt(0), big.NewInt(7), n) // secp256k1
+defer e.Close()
+
+gx, _ := cryptanalysis.ParseU256("0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798")
+gy, _ := cryptanalysis.ParseU256("0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8")
+g, _ := cryptanalysis.WideECPoint(gx, gy)
+
+lo := new(big.Int).Lsh(big.NewInt(1), 255) // 2^255
+secret := new(big.Int).Add(lo, big.NewInt(12345))
+h, _ := e.Mul(g, secret)
+x, _, _ := e.BSGS(g, h, lo, 1<<20, nil) // x == secret
+```
+
+| Go | C ABI |
+|----|-------|
+| `NewWideZp`, `NewWideEC`, `(*Wide).Close` | `caw_new_zp`, `caw_new_ec`, `caw_free` |
+| `Wide.Kind/P/Order/Cofactor/CurveA/CurveB/SetOrder` | `caw_*` accessors |
+| `WideElem`, `WideZpElem`, `WideECPoint`, `WideInfinity` | `uint64[9]` element words |
+| `Wide.Validate/Identity/IsIdentity/Op/Inv/Mul/Equal/FindGenerator/RandomElement/LiftX` | `caw_*` element functions |
+| `Wide.BSGS/Kangaroo/Rho/Dlog` | `caw_bsgs/kangaroo/rho/dlog` |
+| `IsPrime256`, `ParseU256`, `FormatU256` | `caw_u256_is_prime/parse/format` |
+
+What is 256 bits wide is the field, the points, the order and the answer;
+the square-root work (interval width, prime subgroup order) still lives below
+2^64, so this is not an attack on cryptographic-size discrete logs. A full
+256-bit prime-order discrete log returns `ErrUnsupported`.
+
 ## Notes
 
 * Groups and index-calculus contexts hold C memory. Call `Close` when done;

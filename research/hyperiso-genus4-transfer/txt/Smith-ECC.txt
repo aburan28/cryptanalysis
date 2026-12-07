@@ -1,0 +1,406 @@
+       Isogenies and the Discrete Logarithm Problem
+                      in Genus Three
+
+                                 Benjamin Smith
+
+                         Royal Holloway, University of London
+
+
+                               September 6, 2007
+
+
+
+
+Smith (Royal Holloway)         Isogenies and the Genus 3 DLP    September 2007   1 / 16
+                         q is odd!
+
+
+
+
+Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   2 / 16
+Curves of genus three
+
+
+                            Genus three curves over Fq
+
+
+
+
+                 Hyperelliptic curves             Non-hyperelliptic curves
+
+
+
+
+                              e 4/3 )
+              Index calculus: O(q                                   e
+                                                    Index calculus: O(q)
+
+Index calculus on hyperelliptic curves: Gaudry–Thomé–Theriault–Diem
+Index calculus on non-hyperelliptic curves: Diem
+
+
+   Smith (Royal Holloway)       Isogenies and the Genus 3 DLP         September 2007   3 / 16
+Hyperelliptic and non-hyperelliptic curves of genus three
+
+Hyperelliptic curves H/Fq :
+Defining equation:
+                              H : y 2 = F (x, z),
+where F is a squarefree homogeneous polynomial of degree 8
+(−→ projective model in P(1, 4, 1)).
+Canonical map: π : H −→ P1 , (x : y : z) 7−→ (x : z).
+Involution: ι : (x : y : z) 7→ (x : −y : z).
+
+
+
+
+   Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   4 / 16
+Hyperelliptic and non-hyperelliptic curves of genus three
+
+Hyperelliptic curves H/Fq :
+Defining equation:
+                              H : y 2 = F (x, z),
+where F is a squarefree homogeneous polynomial of degree 8
+(−→ projective model in P(1, 4, 1)).
+Canonical map: π : H −→ P1 , (x : y : z) 7−→ (x : z).
+Involution: ι : (x : y : z) 7→ (x : −y : z).
+
+Non-hyperelliptic curves C /Fq :
+Defining equation:
+                          C : F (x, y , z) = 0,
+where F is a homogeneous polynomial of degree 4
+(Plane Quartic Model in P2 ).
+Canonical map: embedding C ֒→ P2 .
+
+   Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   4 / 16
+More on genus three curves
+
+Throughout, we adopt these conventions:
+    X always denotes a curve of genus three
+    H always denotes a hyperelliptic curve of genus three
+    C always denotes a non-hyperelliptic curve of genus three
+    (with a plane quartic model).
+
+
+
+
+   Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   5 / 16
+More on genus three curves
+
+Throughout, we adopt these conventions:
+    X always denotes a curve of genus three
+    H always denotes a hyperelliptic curve of genus three
+    C always denotes a non-hyperelliptic curve of genus three
+    (with a plane quartic model).
+
+The Jacobian JX of X is a three-dimensional PPAV.
+                                                                0
+Points of JX correspond to divisor classes on
+                                            PX (elements of Pic (X ));
+that is, equivalence classes of formal sums i Pi of points on X .
+
+Nonsingular projective embeddings of JX are too hard to work with,
+so we always work with Pic0 (X ) and X instead.
+
+
+   Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   5 / 16
+Homomorphisms and the DLP
+
+Hyperelliptic and non-hyperelliptic curves
+have completely different geometries.
+
+                             H cannot be isomorphic to C
+
+                 =⇒ JH cannot be isomorphic to JC (as PPAVs)
+
+...so we can’t translate Index Calculus algorithms between JC and JH .
+
+But we can have homomorphisms JH → JC
+— so we should be able to translate DLPs from JH to JC :
+
+                            Q = [m]P =⇒ φ(Q) = [m]φ(P).
+
+A surjective homomorphism with finite kernel is called an isogeny.
+
+
+   Smith (Royal Holloway)         Isogenies and the Genus 3 DLP   September 2007   6 / 16
+Our aim
+
+Aim: explicit isogenies from hyperelliptic to non-hyperelliptic Jacobians.
+
+Oort and Ueno:
+
+    every 3-dimensional PPAV is isomorphic (over Fq2 ) to a Jacobian.
+
+=⇒ quotients of JH by small subgroups give isogenies to other Jacobians.
+
+Naı̈ve picture of moduli spaces:
+
+                            (It’s on the board!)
+
+
+If we start from JH and take an arbitrary isogeny JH → JX ,
+then with overwhelming probability we will have an isomorphism X ∼
+                                                                 = C,
+and hence an isogeny JH → JC .
+
+
+   Smith (Royal Holloway)   Isogenies and the Genus 3 DLP    September 2007   7 / 16
+Computing explicit isogenies
+
+For almost all choices of kernel, no explicit construction of the isogenies
+are known.
+
+We will give a general construction for (2, 2, 2)-isogenies.
+
+
+
+
+   Smith (Royal Holloway)    Isogenies and the Genus 3 DLP     September 2007   8 / 16
+Computing explicit isogenies
+
+For almost all choices of kernel, no explicit construction of the isogenies
+are known.
+
+We will give a general construction for (2, 2, 2)-isogenies.
+
+The Weierstrass points of H : y 2 = F (x, z)
+are the eight points W1 , . . . , W8 of H(Fq ) where y (Wi ) = 0.
+
+The divisor classes [W1 − W2 ], [W3 − W4 ], [W5 − W6 ], and [W7 − W8 ]
+generate a subgroup S ∼= (Z/2Z)3 of JH .
+We call such subgroups tractable subgroups.
+
+We have derived algorithms to compute isogenies with tractable kernels.
+
+
+
+   Smith (Royal Holloway)     Isogenies and the Genus 3 DLP    September 2007   8 / 16
+Geometric methods
+Suppose we are given H and S = h[Wi − Wi+1 ] : i ∈ {1, 3, 5, 7}i.
+
+Let g : P1 → P1 be a 3-to-1 (trigonal) map such that
+
+                   g (Wi ) = g (Wi+1 ) for each [Wi − Wi+1 ] ∈ S.
+
+
+
+
+   Smith (Royal Holloway)       Isogenies and the Genus 3 DLP   September 2007   9 / 16
+Geometric methods
+Suppose we are given H and S = h[Wi − Wi+1 ] : i ∈ {1, 3, 5, 7}i.
+
+Let g : P1 → P1 be a 3-to-1 (trigonal) map such that
+
+                   g (Wi ) = g (Wi+1 ) for each [Wi − Wi+1 ] ∈ S.
+
+Recillas’ trigonal construction, applied to π : H → P1 and g : P1 → P1 ,
+yields a curve X of genus three and a 4-to-1 map f : X → P1 .
+Donagi and Livné: there is an isogeny φ : JH → JX with kernel S.
+
+If Q is a point on P1 , then
+
+                (g ◦ π)−1 (Q) = {P1 , P2 , P3 , ι(P1 ), ι(P2 ), ι(P3 )}
+                                                                       
+                       
+                          Q1 ↔ {P1 , P2 , P3 |ι(P1 ), ι(P2 ), ι(P3 )}, 
+                                                                        
+                                                                       
+             −1            Q2 ↔ {P1 , ι(P2 ), ι(P3 )|ι(P1 ), P2 , P3 },
+            f (Q) =
+                          Q ↔ {ι(P1 ), P2 , ι(P3 )|P1 , ι(P2 ), P3 }, 
+                        3
+                                                                       
+                                                                        
+                           Q4 ↔ {ι(P1 ), ι(P2 ), P3 |P1 , P2 , ι(P3 )}
+   Smith (Royal Holloway)       Isogenies and the Genus 3 DLP      September 2007   9 / 16
+Everybody loves commutative diagrams...
+                           R
+                   πH           πX
+
+                   2            3                ∼
+                                                 =
+       H                                X                  C
+                                                 ??
+   π           2
+                                4
+           1
+       P                                                  JR
+                   3            f
+                                     (πH )∗                              (πX )∗
+                   g                                                                ∼
+                                                                                    =
+                           P1          JH                                  JX               JC
+
+                                                                     φ
+
+  Smith (Royal Holloway)             Isogenies and the Genus 3 DLP                September 2007   10 / 16
+Explicit trigonal constructions
+
+Given S (over Fq ), we can compute g using basic linear algebra.
+this requires solving a quadratic equation over Fq .
+
+Given g and H, we can compute a model of X in A1 × A3
+using linear algebra and modular polynomial arithmetic.
+(The computation is involved, but essentially easy.)
+Again, we need to solve a quadratic equation over Fq .
+
+The map f : X → A1 is projection onto the first factor.
+
+Having computed g , f , and X , we get R, πH and πX “for free”.
+
+Finally, the canonical map of X (for the isomorphism to C )
+can be computed quickly using standard algorithms.
+
+
+   Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   11 / 16
+Rationality
+
+It is important that our isogenies be Fq -rational
+— otherwise they map JH (Fq ) into JC (Fqd );
+                                     e d ) time, so we gain nothing!
+Index Calculus in JC (Fqd ) requires O(q
+
+We therefore need
+  1    A rational kernel subgroup S
+  2    A rational trigonal map g
+       −→ 1/2 probability for a given rational S
+  3    A rational model for X
+       −→ 1/2 probability for a given rational S and g
+
+We should be able to use descent to deal with irrational trigonal maps g .
+
+
+
+      Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   12 / 16
+How many kernel subgroups are there?
+
+H : y 2 = F (x, z), F homogeneous, squarefree, deg F = 8.
+S(H) := set of Fq -rational tractable subgroups of JH .
+
+                  Degrees of k-irreducible factors of F               #S(H)
+                       (8), (6, 2), (6, 1, 1), (4, 2, 1, 1)             1
+                                      (4, 4)                             5
+                (4, 2, 2), (4, 1, 1, 1, 1), (3, 3, 2), (3, 3, 1, 1)     3
+                                  (2, 2, 2, 1, 1)                        7
+                                (2, 2, 1, 1, 1, 1)                      9
+                               (2, 1, 1, 1, 1, 1, 1)                    15
+                                   (2, 2, 2, 2)                         25
+                             (1, 1, 1, 1, 1, 1, 1, 1)                  105
+                                      Other                              0
+
+
+
+   Smith (Royal Holloway)           Isogenies and the Genus 3 DLP       September 2007   13 / 16
+How often do we have a rational isogeny?
+
+
+Summing over probabilities of the different factorization types, we find
+that for a randomly chosen H : y 2 = F (x, z), there is an expectation of
+
+                                  ∼ 18.57%
+
+that our methods will produce a rational isogeny from JH → JC .
+
+If we can use descent to account for the square root in computing g ,
+we obtain an even better expectation:
+
+                                  ∼ 31.13%
+
+
+
+
+   Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   14 / 16
+Remarks
+
+
+ 1    This approach is independent of the size of the DLP subgroup.
+
+
+
+
+     Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   15 / 16
+Remarks
+
+
+ 1    This approach is independent of the size of the DLP subgroup.
+ 2    These algorithms are “very fast”.
+
+
+
+
+     Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   15 / 16
+Remarks
+
+
+ 1    This approach is independent of the size of the DLP subgroup.
+ 2    These algorithms are “very fast”.
+ 3    With more general methods for isogenies, more hyperelliptic curves
+      will be vulnerable to e
+                            O(q) index calculus
+      (including characteristic 2).
+
+
+
+
+     Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   15 / 16
+Remarks
+
+
+ 1    This approach is independent of the size of the DLP subgroup.
+ 2    These algorithms are “very fast”.
+ 3    With more general methods for isogenies, more hyperelliptic curves
+      will be vulnerable to e
+                            O(q) index calculus
+      (including characteristic 2).
+ 4    This approach is not generally applicable in lower genus...
+
+
+
+
+     Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   15 / 16
+Remarks
+
+
+ 1    This approach is independent of the size of the DLP subgroup.
+ 2    These algorithms are “very fast”.
+ 3    With more general methods for isogenies, more hyperelliptic curves
+      will be vulnerable to e
+                            O(q) index calculus
+      (including characteristic 2).
+ 4    This approach is not generally applicable in lower genus...
+ 5    ...and probably will not work in higher genus either.
+
+
+
+
+     Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   15 / 16
+Remarks
+
+
+ 1    This approach is independent of the size of the DLP subgroup.
+ 2    These algorithms are “very fast”.
+ 3    With more general methods for isogenies, more hyperelliptic curves
+      will be vulnerable to e
+                            O(q) index calculus
+      (including characteristic 2).
+ 4    This approach is not generally applicable in lower genus...
+ 5    ...and probably will not work in higher genus either.
+ 6    As things stand, “security” of genus three hyperelliptic Jacobians
+      depends on the factorization of the hyperelliptic polynomial.
+
+
+
+
+     Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   15 / 16
+Thanks
+
+
+
+
+         Thanks: to Roger Oyono and Christophe Ritzenthaler
+
+
+
+
+  Smith (Royal Holloway)   Isogenies and the Genus 3 DLP   September 2007   16 / 16
+

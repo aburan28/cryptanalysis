@@ -1,0 +1,13 @@
+hyperelliptic	0	93.56	sweep --models hyperelliptic --genera 2..32
+hyperelliptic-rho	0	9.33	sweep --models hyperelliptic --genera 2..12 --rho
+quartics-rho	0	5.24	sweep --models picard,quartic-y4,plane-quartic,c34 --genera 3 --rho
+trigonal-2-12	0	144.64	sweep --models trigonal --genera 2..12
+trigonal-13-22	0	694.46	sweep --models trigonal --genera 13..22
+super-m3	0	2491.87	sweep --models superelliptic --m 3 --genera 2..32
+trigonal-23-32	killed		(container restart; cells up to then in the .stderr)
+super-m4	killed		(container restart; cells up to then in the .stderr)
+super-default	killed		(container restart; cells up to then in the .stderr)
+trigonal-29-32	0	3292.55	sweep --models trigonal --genera 29..32
+super-default-11-12	143	4463.51	sweep --models superelliptic --genera 11..12
+super-m4-30-32	0	4473.47	sweep --models superelliptic --m 4 --genera 30..32
+three-point	0	169.20	sweep --models three-point --genera 3,5

@@ -1,0 +1,1949 @@
+                                             JACOBIANS IN ISOGENY CLASSES OF ABELIAN SURFACES
+                                                             OVER FINITE FIELDS
+
+
+
+
+arXiv:math/0607515v3 [math.NT] 4 Apr 2007
+                                                   EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+                                                     Abstract. We give a complete answer to the question of which polynomials
+                                                     occur as the characteristic polynomials of Frobenius for genus-2 curves over
+                                                     finite fields.
+
+
+
+
+                                                                                1. Introduction
+                                               The Weil polynomial of an abelian variety over a finite field Fq is the charac-
+                                            teristic polynomial of its Frobenius endomorphism; the Weil polynomial of a curve
+                                            over Fq is the Weil polynomial of its Jacobian. In this paper we determine which
+                                            polynomials occur as the Weil polynomials of genus-2 curves over a finite field.
+                                               Weil’s ‘Riemann Hypothesis’ shows that the Weil polynomial of an abelian sur-
+                                            face over Fq has the form
+                                                                            x4 + ax3 + bx2 + aqx + q 2 ,
+                                            and the Honda-Tate theorem [Tat68] makes it a straightforward matter to determine
+                                            which such polynomials come from abelian surfaces (see [Rüc90, Thm. 1.1], [MN02,
+                                            Thm. 2.9], and the Appendix to this paper). Since two abelian varieties over Fq are
+                                            isogenous to one another if and only if they have the same Weil polynomial [Tat66],
+                                            we may phrase our main question as follows.
+                                            Question 1.1. Suppose f = x4 + ax3 + bx2 + aqx + q 2 is the Weil polynomial for
+                                            an isogeny class of abelian surfaces over Fq . Is there a projective smooth genus-2
+                                            curve over Fq whose Weil polynomial is equal to f ?
+                                               While this question has been settled in many special cases (as we explain in
+                                            detail below), until now there have been two kinds of isogeny classes for which
+                                            the question has remained largely unanswered: the split isogeny classes and the
+                                            supersingular isogeny classes. We analyze these two remaining cases and provide a
+                                            complete answer to Question 1.1.
+                                            Theorem 1.2. Let f = x4 + ax3 + bx2 + aqx + q 2 be the Weil polynomial of an
+                                            isogeny class A of abelian surfaces over Fq , where q is a power of a prime p.
+                                                (1) Suppose that A contains a product of elliptic curves, so that f can be written
+                                                    as a product
+                                                                      f = (x2 − sx + q)(x2 − tx + q)
+
+                                              Date: 2 April 2007.
+                                              2000 Mathematics Subject Classification. Primary 11G20; Secondary 14G10, 14G15.
+                                              Key words and phrases. Curve, Jacobian, abelian surface, zeta function, Weil polynomial, Weil
+                                            number.
+                                              The second author was supported in part by project MTM2006-11391 from the Spanish MEC.
+                                                                                          1
+2           EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+      p-rank of A Condition on p and q        Conditions on s and t
+            —         —                       |s − t| = 1
+            2         —                       s = t and t2 − 4q ∈ {−3, −4, −7}
+                      q=2                     |s| = |t| = 1 and s 6= t
+             1        q square                s2 = 4q and s − t squarefree
+                      p>3                     s2 6= t2
+                      p = 3 and q nonsquare   s2 = t2 = 3q
+                                                                         √
+             0        p = 3 and q square      s − t is not divisible by 3 q
+                      p=2                     s2 − t2 is not divisible by 2q
+                      q = 2 or q = 3          s=t
+                      q = 4 or q = 9          s2 = t2 = 4q
+         Table 1. Conditions that ensure that the split isogeny class with
+         Weil polynomial (x2 − sx + q)(x2 − tx + q) does not contain a
+         Jacobian. Here we assume that |s| ≥ |t|.
+
+
+
+    p-rank of A Condition on p and q             Conditions on a and b
+        —         —                          a2 − b = q and b < 0 and
+                                             all prime divisors of b are 1 mod 3
+        2         —                          a = 0 and b = 1 − 2q
+                  p>2                        a = 0 and b = 2 − 2q
+                  p ≡ 11 mod 12 and q square a = 0 and b = −q
+        0         p = 3 and q square         a = 0 and b = −q
+                  p = 2 and q nonsquare      a = 0 and b = −q
+                  q = 2 or q = 3             a = 0 and b = −2q
+         Table 2. Conditions that ensure that the simple isogeny class
+         with Weil polynomial x4 + ax3 + bx2 + aqx + q 2 does not contain
+         a Jacobian.
+
+
+
+         where the two factors are the Weil polynomials of isogeny classes of elliptic
+         curves over Fq and where we may assume that |s| ≥ |t|. Then A does not
+         contain a Jacobian if and only if the conditions in one of the rows of Table 1
+         are met.
+     (2) Suppose that A is simple. Then A does not contain a Jacobian if and only
+         if the conditions in one of the rows of Table 2 are met.
+
+   The analog of Question 1.1 for elliptic curves was answered by Waterhouse [Wat69,
+Thm. 4.1]. The generalization from elliptic curves to genus-2 curves is surely quite
+natural, but to the best of our knowledge Question 1.1 did not occur in print until
+1990, when Rück [Rüc90] provided some sufficient conditions for a positive answer
+to the question. In the literature starting with Rück we find a large variety of
+methods and techniques that provide both positive and negative answers to Ques-
+tion 1.1 for particular classes of Weil polynomials. Almost all of the positive results
+                          JACOBIANS IN ISOGENY CLASSES                              3
+
+
+are based on the following theorem of Weil; the version we give here is due to
+González, Guàrdia, and Rotger [GGR05, Thm. 3.1].
+Theorem 1.3 (Weil). Let (A, λ) be a principally polarized abelian surface defined
+over a field k. Then (A, λ) is either
+    (a) the polarized Jacobian of a genus-2 curve over k,
+    (b) the product of two polarized elliptic curves over k, or
+    (c) the restriction of scalars of a polarized elliptic curve over a quadratic ex-
+        tension of k.
+Furthermore, these three possibilities are mutually exclusive.
+   Let us say that an isogeny class of abelian varieties is principally polarizable if
+it contains a principally polarized variety. In light of Weil’s theorem, if an isogeny
+class of abelian surfaces over Fq is simple over Fq2 , then it contains a Jacobian if
+and only if it is principally polarizable. The problem of determining the principally
+polarizable isogeny classes of abelian varieties was studied by the first author in a
+series of papers [How95], [How96], [How01], where he expressed the obstruction to
+the existence of principal polarizations in terms of the vanishing of an element of
+a group constructed from the Grothendieck group of the category of finite group
+schemes that can be embedded in varieties in the isogeny class. Recall that an
+abelian surface over a field of characteristic p > 0 is said to be ordinary when its
+p-rank is 2, mixed when its p-rank is 1, and supersingular when its p-rank is 0; the
+p-rank of an abelian surface over a finite field can be read from the Newton polygon
+of the Weil polynomial in a well-known way. The principally polarizable isogeny
+classes of ordinary abelian surfaces over a finite field were determined in [How95,
+Thm. 1.3]. In [MN02] it was proved that all mixed isogeny classes over a finite field
+are principally polarizable by applying criteria developed in [How96]; in particular,
+since the simple mixed classes are absolutely simple they always contain Jacobians.
+Finally, the supersingular case was worked out in [HMNR06] using the ideas of
+[How96] and [How01]. Gathering all these results one obtains:
+Theorem 1.4 ([HMNR06]). Let A be an isogeny class of abelian surfaces over Fq
+with Weil polynomial x4 +ax3 +bx2 +aqx+q 2 . Then A is not principally polarizable
+if and only if the following three conditions are satisfied :
+    (a) a2 − b = q,
+    (b) b < 0, and
+    (c) all prime divisors of b are congruent to 1 modulo 3.
+   This result, together with Weil’s theorem, answers Question 1.1 for every isogeny
+class that is simple over Fq2 .
+   The answer to Question 1.1 for the simple ordinary isogeny classes that split
+over Fq2 was determined by the first author and Maisner. The Weil polynomial of
+such an isogeny class is of the form x4 + bx2 + q 2 . The first author [MN02, App.]
+proved that when b = 1 − 2q there is no curve with the given Weil polynomial
+by showing that such a curve would have an automorphism whose existence is
+incompatible with the number of rational points on the curve over Fq2 . For p > 2,
+the first author [How04] used a counting argument to show that when b = 2 − 2q
+there is again no curve with the given Weil polynomial. He found explicit formulas
+for the number of principally polarized surfaces (A, λ) with A belonging to the
+given isogeny class, as well as for the number of these polarized surfaces that are
+4        EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+restrictions of scalars of elliptic curves over Fq2 . The formulas for these two numbers
+both involve arithmetic invariants of the biquadratic field generated by the Weil
+polynomial, and a comparison of the two numbers using the Brauer relations shows
+that they coincide; thus, all (A, λ) are non-Jacobians. Maisner [Mai04] extended
+these ideas to show that for all other values of b coming from simple isogeny classes,
+there is a curve with the given Weil polynomial.
+   For supersingular surfaces over finite fields of characteristic 2, Question 1.1 was
+answered by Maisner and the second author [MN07] by an explicit computation
+of the zeta functions of all supersingular curves of genus 2, using ideas of van der
+Geer and van der Vlugt [GV92]. For supersingular surfaces over finite fields of
+characteristic 3, the question was answered by the first author [How06], again by
+explicit methods.
+   McGuire and Voloch [MV05, §3] determined which isogeny classes of split mixed
+abelian surfaces contain Jacobians, and gave the complete details of the argument in
+                                                                                 √
+the case that one factor of the Weil polynomial of the isogeny class is x2 ± 2 qx+ q.
+   In this paper we cover the last steps to get a complete answer to Question 1.1.
+In Part 1 we deal with the split isogeny classes not covered by the work of McGuire
+and Voloch, and in Part 2 we study the simple supersingular isogeny classes that
+split over Fq2 . These cases are solved with the use of completely different tech-
+niques. For the split case we use a result of Kani [Kan97] that characterizes when
+two elliptic curves can be tied together along finite subgroups to get a common cov-
+ering by a curve of genus two; Kani’s result reduces the question of whether there
+is a Jacobian isogenous to a product E × F of two elliptic curves to the question
+of whether for some n > 1 there is an isomorphism from E[n] to F [n] that is an
+anti-isometry with respect to the Weil pairing (and that is ‘non-reducible’, see Sec-
+tion 3). In order to understand the split supersingular case, we determine the Galois
+twists of the Dieudonné modules of certain supersingular elliptic curves. For the
+simple supersingular case we use results of Oort [Oor75], Katsura and Oort [KO87],
+and Ibukiyama, Katsura, and Oort [IKO86] on supersingular abelian surfaces over
+the algebraic closures of finite fields and their polarizations. Using these results,
+together with the theory of twists and work of Hashimoto and Ibukiyama [HI80]
+and Ibukiyama [Ibu89] on quaternion hermitian forms, we determine which simple
+supersingular isogeny classes contain geometrically non-split principally polarized
+surfaces.
+   In our analyses of the supersingular isogeny classes, both split and simple, it is
+convenient to assume that the characteristic of the base field is larger than 3. We
+may make this assumption because the characteristic 2 case is settled in [MN07]
+and the characteristic 3 case in [How06].
+
+Conventions and notation. When we speak of a variety over a finite field k,
+we mean a variety defined over the algebraic closure k of k together with Galois
+descent data. By a morphism of varieties over a finite field k, we mean a morphism
+of varieties over k that is Galois-equivariant. By a geometric morphism of varieties
+over k, we mean a morphism of varieties over k. Thus, if E1 and E2 are elliptic
+curves over a finite field, we will often speak of geometric isogenies from E1 to E2 .
+As a consequence of this convention, operators such as Hom and End applied to
+varieties over k will always refer to k-rational homomorphisms and endomorphisms.
+   If q is a power of a prime p, say q = pm , we let Qq denote the unramified degree-
+m extension of the p-adic number Qp , and we let Zq denote the ring of integers
+                          JACOBIANS IN ISOGENY CLASSES                                5
+
+
+of Qq . We will sometimes denote by A(a,b) the isogeny class of abelian surfaces over
+Fq with Weil polynomial x4 + ax3 + bx2 + aqx + q 2 .
+
+Part 1. Split abelian surfaces as Jacobians
+                                 2. Introduction
+   In this part of the paper we determine the Weil polynomials of the split isogeny
+classes of abelian surfaces that contain Jacobians.
+   Our first two theorems concern the case of isogeny classes that contain product
+surfaces of the form E1 × E2 , where E1 and E2 are elliptic curves over Fq that are
+not isogenous to one another and that are not both supersingular. Let s and t be
+the traces of the Frobenius endomorphisms of E1 and E2 , respectively, so that s 6= t
+and so that the Weil polynomial of E1 × E2 is
+                             (x2 − sx + q)(x2 − tx + q).
+Theorem 2.1. Suppose that neither s2 nor t2 is equal to 4q and that E1 and E2
+are not both supersingular. Then there is a Jacobian isogenous to E1 × E2 if and
+only if |s − t| 6= 1 and {q, {s, t}} 6= {2, {1, −1}}.
+Theorem 2.2. Suppose that E2 is ordinary and that s2 = 4q, so that E1 is su-
+persingular. Then there is a Jacobian isogenous to E1 × E2 if and only if s − t is
+divisible by the square of an integer greater than 1.
+   Theorem 2.2 was proven by McGuire and Voloch [MV05], who also mention the
+special case of Theorem 2.1 in which one of the curves is supersingular. We reprove
+their results here for completeness.
+   Next we consider isogeny classes that contain squares of ordinary elliptic curves.
+Theorem 2.3. Let E be an ordinary elliptic curve over Fq with trace of Frobenius
+equal to t. Then there is a Jacobian isogenous to E × E if and only if t2 − 4q is
+neither −3 nor −4 nor −7.
+   Finally, we turn to the split supersingular isogeny classes. We restrict our at-
+tention to finite fields of characteristic greater than 3, because the characteristic 3
+case is considered in [How06] and the characteristic 2 case is considered in [MN07].
+Suppose that E1 and E2 are supersingular elliptic curves over a finite field Fq of
+characteristic greater than 3, and let s and t be the traces of Frobenius of E1 and
+E2 , respectively.
+Theorem 2.4. There is a Jacobian isogenous to E1 × E2 if and only if s2 = t2 .
+   Our main tool in proving these theorems is a result of Kani [Kan97], which we
+review in Section 3. In Section 4 we state and prove a few elementary lemmas that
+we will need later in the paper. In Sections 5, 6, and 7 we prove our theorems for
+split non-supersingular isogeny classes. In Section 8 we compute certain twists of
+the Dieudonné modules of supersingular elliptic curves, and in Section 9 we use
+these computations to prove Theorem 2.4.
+
+      3. Tying elliptic curves together along torsion subgroups
+  In this section we review a result of Kani that gives necessary and sufficient
+conditions for certain split abelian surfaces to be Jacobians.
+6        EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+   Suppose E1 and E2 are elliptic curves over a field k and let n be a positive
+integer. Suppose ψ : E1 [n] → E2 [n] is an isomorphism of group schemes over k that
+is an anti-isometry with respect to the Weil pairings on E1 [n] and E2 [n]. Let A be
+the abelian surface (E1 × E2 )/ Graph(ψ) and let ϕ : E1 × E2 → A be the natural
+isogeny. Then A fits in a diagram
+                                           n /
+                              E1 × E2          E1 ×O E2
+                                    ϕ               ϕ
+                                                    b
+                                         λ
+                                  A                b
+                                                 / A.
+
+   Here the top arrow is the multiplication-by-n map and A      b is the dual abelian
+surface of A. The existence of the bottom arrow follows from the fact that the
+graph of ψ is a maximal isotropic subgroup of the n-torsion of E1 × E2 (see [Mil86,
+Prop. 16.8, p. 135]). In fact, the induced map λ : A → A     b is a polarization, and
+by looking at the degrees of the maps in the diagram we see that λ is a principal
+polarization. Conversely, if λ is a principal polarization of a non-simple abelian
+surface A over k, then λ can be obtained in this way from a pair of elliptic curves
+(E1 , E2 ) and an anti-isometry E1 [n] → E2 [n], for some n.
+   Kani [Kan97] gives a criterion that allows one to determine when a principally
+polarized surface (A, λ) obtained from an anti-isometry ψ : E1 [n] → E2 [n] is iso-
+morphic to the Jacobian of a curve. The criterion is easiest to state when n is a
+prime.
+Theorem 3.1 (Kani [Kan97, Thm. 3, p. 95]). Suppose n is a prime, and let E1 ,
+E2 , and ψ be as in the discussion above. The principally polarized surface
+                                (E1 × E2 )/ Graph(ψ)
+is not a Jacobian if and only if there is an integer i (with 0 < i < n) and a geometric
+isogeny ϕ : E1 → E2 of degree i(n − i) such that iψ = ϕ|E1 [n] .
+   There is a more complicated criterion when n is composite. We will only need
+to use the case n = 4.
+Theorem 3.2 (Kani). Suppose n = 4 and the characteristic of the base field k is
+not equal to 2. Let E1 , E2 , and ψ be as in the discussion above. The principally
+polarized surface
+                                 (E1 × E2 )/ Graph(ψ)
+is not a Jacobian if and only if one of the following conditions holds:
+    (a) There is a geometric isogeny ϕ : E1 → E2 of degree 3 such that ψ = ϕ|E1 [n] .
+    (b) There are two order-2 subgroups G1 and G2 of E1 (Fq ) and a geometric
+        isomorphism ϕ : E1 → E2 such that the graph of ψ is equal to the set of
+        points (x, ϕ(y)) in E1 [4](Fq )×E2 [4](Fq ) such that x+y ∈ G1 and x−y ∈ G2 .
+Proof. This follows from Theorem 2.6 of [Kan97]. We make the assumption about
+the characteristic of k not being 2 only so that condition (b) can be stated in terms
+of groups and not group-schemes.                                                    
+   We say that an anti-isometry ψ : E1 [n] → E2 [n] is reducible if (A, λ) is not a
+Jacobian. If ψ is not reducible, then we refer to the process of constructing a
+Jacobian from E1 , E2 , and ψ as tying E1 and E2 together along their n-torsion
+subgroups via ψ.
+                          JACOBIANS IN ISOGENY CLASSES                               7
+
+
+                                4. Useful lemmas
+   In this section we present some lemmas that will be helpful in later sections.
+   Suppose that E is an elliptic curve over Fq with trace of Frobenius t, and suppose
+that t2 6= 4q. Let π be the Frobenius endomorphism of E and let R be the subring
+Z[π] of End(E). Then R is an imaginary quadratic order of discriminant t2 − q.
+Let O be the integral closure of R in R ⊗ Q. The endomorphism ring of E is an
+order that is contained in O and that contains R. Let ℓ be a prime integer. We say
+that E is maximal at ℓ if ℓ does not divide the index of End(E) in O. We say that
+E is minimal at ℓ if ℓ does not divide the index of R in End(E).
+   Given an E as above, let ℓ be a prime that does not divide both t and q. Then it
+follows from [Wat69, Thm. 4.2] that there is a curve isogenous to E that is minimal
+at ℓ.
+Lemma 4.1. Let E be an elliptic curve over Fq whose Weil polynomial is x2 −tx+q,
+and suppose that t2 6= 4q. Let ℓ be a prime that does not divide both t and q, and
+suppose that E is minimal at ℓ. Then the minimal polynomial of Frobenius acting
+on E[ℓ] is x2 − tx + q ∈ Fℓ [x].
+Proof. The characteristic polynomial of Frobenius on E[ℓ] is x2 − tx + q, and the
+only way that this might not be the minimal polynomial of Frobenius is if t2 − 4q ≡
+0 mod ℓ.
+   Suppose t2 − 4q ≡ 0 mod ℓ. Let b be an integer such that t ≡ 2b mod ℓ, and let
+π be the Frobenius endomorphism of E. Then the characteristic polynomial of π
+on E[ℓ] is (x − b)2 , and the minimal polynomial will be x − b if and only if (π − b)/ℓ
+lies in End(E). But the index of End(E) in Z[π] is coprime to ℓ by assumption. 
+Lemma 4.2. Let ℓ be either 4 or an odd prime and let K be an imaginary quadratic
+field whose discriminant is not equal to −ℓ. Then there are infinitely many rational
+primes m that split in K and that are nonsquares modulo ℓ.
+Proof. Let ∆ be the discriminant of K. The splitting of a rational prime in K
+depends only on its congruence class modulo ∆. If ∆ is coprime to ℓ, then we can
+choose a congruence class modulo ℓ∆ such that every prime m in this congruence
+class splits in K and is a nonsquare modulo ℓ. So from this point on we consider
+the case where ℓ and ∆ have a common factor.
+   We first consider the case where ℓ is prime.
+   Write ∆ = −2e ℓD for some odd positive D, and suppose that D > 1. If m is
+a prime that is congruent to 1 modulo 8, that is not a square modulo ℓ, and such
+that the Jacobi symbol (m/D) is −1, then we have
+                         e                     m m
+               ∆       −1      2      ℓ     D
+                  =                             =1·1·                = 1.
+               m        m     m      m      m               ℓ   D
+So when D > 1, there are infinitely many primes that split in K and that are not
+squares modulo ℓ.
+   Suppose D = 1, so that either ∆ = −8ℓ or ∆ = −4ℓ. Suppose ∆ = −8ℓ. Then
+if m is a prime that is congruent to 5 modulo 8 and that is a nonsquare modulo ℓ,
+then                                               m
+                   ∆        −1     2      ℓ
+                       =                      = 1 · (−1) ·      = 1.
+                  m         m      m     m                    ℓ
+On the other hand, suppose that ∆ = −4ℓ. This can only happen if ℓ ≡ 1 mod 4.
+If m is a prime that is congruent to 3 modulo 4 and that is a nonsquare modulo ℓ,
+8        EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+then                             
+                       ∆        −1      ℓ           m
+                           =               = (−1) ·      = 1.
+                       m        m       m            ℓ
+Thus, in every case there are infinitely many primes that split in K and that are
+not squares modulo ℓ.
+   Next we consider the case where ℓ = 4.
+   Suppose ∆ = −4D for some odd D > 1. This can only be the case if D ≡
+1 mod 4. If m is a prime that is congruent to 3 modulo 4 and such that the Jacobi
+symbol (m/D) is −1, then we have
+                                              m
+                       ∆        −1      D
+                           =               = (−1) ·      = 1,
+                       m        m       m            D
+and we see that there are infinitely many primes that split in K and that are not
+squares modulo ℓ.
+  Suppose ∆ = −8D for some odd D > 0 (with D = 1 being allowed). Suppose
+D ≡ 1 mod 4. Then if m is a prime that is 3 modulo 8 and such that the Jacobi
+symbol (m/D) is 1, we have
+                                                   m
+               ∆        −1       2    D
+                    =                      = (−1) · (−1) ·      = 1.
+               m         m       m    m                     D
+On the other hand, if D ≡ 3 mod 4, we can consider primes m that are 7 modulo
+8 and such that the Jacobi symbol (m/D) is −1, so that
+                                               m
+                 ∆        −1     2    D
+                      =                   = (−1) · 1 ·     = 1.
+                 m         m    m     m                 D
+Again we see that in both cases there are infinitely many primes that split in K
+and that are not squares modulo ℓ.                                             
+
+   Next we present a lemma that provides us with a large supply of anti-isometries.
+This lemma and the one that follows it will refer to integers ℓ that are assumed to
+be either prime or equal to 4. It will be convenient to define ℓ∗ to be the unique
+prime divisor of such an integer ℓ.
+Lemma 4.3. Let E1 and E2 be elliptic curves over a finite field Fq and let s and t
+be their traces of Frobenius. Suppose that |s − t| is neither 0 nor 1 and that neither
+s2 nor t2 is equal to 4q. Let ℓ be a divisor of s − t that is either 4 or a prime, and
+assume that ℓ is coprime to q if either E1 or E2 is supersingular. If ℓ = 2 then let
+m = 1; otherwise, let m be a positive integer coprime to ℓ whose image in (Z/ℓZ) is
+a nonsquare. Suppose that E1 and E2 are minimal at ℓ∗ , and that E1′ is an elliptic
+curve that is m-isogenous to E1 . Then either there is an Fq -defined anti-isometry
+from E1 [ℓ] to E2 [ℓ], or there is one from E1′ [ℓ] to E2 [ℓ].
+Proof. By Lemma 4.1 the minimal polynomials of Frobenius on E1 [ℓ∗ ] and E2 [ℓ∗ ]
+are both equal to x2 − tx + q ∈ Fℓ [x]. It follows easily that there are points
+P1 ∈ E1 [ℓ](Fq ) and P2 ∈ E2 [ℓ](Fq ) that generate the Galois modules E1 [ℓ](Fq ) and
+E2 [ℓ](Fq ), respectively.
+   We claim that the k-group schemes E1 [ℓ] and E2 [ℓ] are isomorphic. If p 6= ℓ∗
+then we can see this by defining an isomorphism E1 [ℓ] → E2 [ℓ] by sending P1 to
+P2 and extending by Galois equivariance. If p = ℓ∗ , then E1 [ℓ] and E2 [ℓ] are both
+products of a reduced group scheme of rank ℓ and a local group scheme of rank
+                           JACOBIANS IN ISOGENY CLASSES                               9
+
+
+ℓ. On each of the reduced group schemes, the Frobenius acts as multiplication-
+by-t, so the reduced subschemes of E1 [ℓ] and E2 [ℓ] are isomorphic. But the local
+subschemes are the duals of the reduced subschemes, so the local subschemes are
+isomorphic as well. Thus E1 [ℓ] and E2 [ℓ] are isomorphic.
+   Let ψ : E1 [ℓ] → E2 [ℓ] be an isomorphism of group schemes over Fq . For each
+i = 1, 2 let ei be the Weil pairing Ei [ℓ] × Ei [ℓ] → µℓ . Then there is an element r of
+Aut µℓ ∼= (Z/ℓZ)∗ such that the diagram commutes:
+                                         (ψ,ψ)
+                      E1 [ℓ] × E1 [ℓ]             / E2 [ℓ] × E2 [ℓ]
+
+                              e1                           e2
+                                          r               
+                            µℓ                          / µℓ
+
+   Let F be an elliptic curve isogenous to E1 , and suppose ϕ : F → E1 is an isogeny
+of degree coprime to ℓ. If we replace E1 by F and ψ by ψ ◦ ϕ, then r is replaced
+with r times the degree of ϕ. Using multiplication by integers in End(E1 ), we can
+modify r in this way by arbitrary squares in (Z/ℓZ)∗ . Using the isogeny E1′ → E1 ,
+we can modify r by the integer m, which is a nonsquare modulo ℓ when ℓ 6= 2.
+Therefore we can modify r so that it is equal to −1; in other words, we can find an
+anti-isometry that maps either E1 [ℓ] or E1′ [ℓ] to E2 [ℓ].                        
+  The next lemma is a useful special case of Lemma 4.3.
+Lemma 4.4. Let E1 and E2 be elliptic curves over a finite field Fq and let s and t
+be their traces of Frobenius. Suppose that |s − t| is neither 0 not 1 and that neither
+s2 nor t2 is equal to 4q. Write s2 − 4q = f12 ∆1 and t2 − 4q = f22 ∆2 for integers
+fi and fundamental discriminants ∆i . Let ℓ be a divisor of s − t that is either 4
+or a prime, and assume that ℓ is coprime to q if either E1 or E2 is supersingular.
+Suppose that ∆1 and ∆2 are not both equal to −ℓ. Then there are elliptic curves
+F1 and F2 , isogenous to E1 and E2 , respectively, for which there is an Fq -defined
+anti-isometry F1 [ℓ] → F2 [ℓ].
+Proof. By symmetry, we may assume that ∆1 6= −ℓ.
+   Replace E1 and E2 with isogenous curves that are minimal at ℓ∗ . If ℓ = 2 then
+Lemma 4.3 shows that there is an anti-isometry E1 [ℓ] → E2 [ℓ], so we may assume
+that ℓ > 2.                                                         √
+   Let m be a prime number. If m splits in End(E1 ) ⊗ Q ∼   = Q( ∆1 ) then there
+is a degree-m isogeny from E1 to some other elliptic curve F . (Indeed, Ito [Ito90]
+proves that there is a degree-m isogeny from
+                                         √ E1 to some F if and only if either m
+splits or ramifies in End(E1 ) ⊗ Q ∼
+                                   = Q( ∆1 ) or m divides f1 .) Lemma 4.2 says
+that there are infinitely many m that are nonsquares modulo ℓ and that split in
+End(E1 ) ⊗ Q, so we know there is an elliptic curve E1′ that is m-isogenous to E1
+for some m that is not a square modulo ℓ. Using Lemma 4.3, we see that there is
+either an anti-isometry E1 [ℓ] → E2 [ℓ] or an anti-isometry E1′ [ℓ] → E2 [ℓ], and we
+are done.                                                                          
+   We end with a lemma that will help us show that certain anti-isometries are not
+reducible.
+Lemma 4.5. Suppose E and F are ordinary elliptic curves over a finite field k,
+let F ′ /k be a twist of F , and let χ : F ′ → F be a geometric isomorphism. Suppose
+10       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+that E and F ′ are isogenous over k. Let ℓ be a prime, and suppose ψ : E[ℓ] →
+F [ℓ] is a Galois-equivariant anti-isometry. If ψ is reducible, then χ|F ′ [ℓ] is Galois
+equivariant.
+Proof. Suppose ψ is reducible. Then Theorem 3.1 shows that there is an integer i
+and a geometric isogeny ϕ : E → F of degree i(n − i) such that iψ = ϕ|E[ℓ] . The
+left-hand side of this equality is Galois equivariant, so ϕ|E[ℓ] is Galois equivariant.
+   Every geometric isogeny E → F can be written as the composition of a geometric
+isogeny E → F ′ with the geometric isomorphism χ : F ′ → F , so we may write
+ϕ = χ ◦ ϕ′ for a geometric isogeny ϕ′ : E → F ′ . Since E and F ′ are ordinary, all of
+their endomorphisms are defined over k, and all isogenies from E to F ′ are defined
+over k. It follows that ϕ′ is Galois equivariant. Also, ϕ′ gives an isomorphism
+E[ℓ] → F ′ [ℓ], so χ induces a Galois equivariant isomorphism from F ′ [ℓ] to F [ℓ]. 
+
+                            5. Proof of Theorem 2.1
+   Suppose that |s − t| = 1. Then a result of Serre (see [Lau00, Lem. 1] or [HL03,
+Thm. 1(a)]) shows that there is no Jacobian isogenous to E1 × E2 .
+   Suppose that |s − t| > 1. The remainder of the proof of Theorem 2.1 breaks into
+five cases:
+     (1) E1 and E2 are geometrically non-isogenous.
+     (2) E1 and E2 become isogenous to one another over a degree-2 extension.
+     (3) E1 and E2 become isogenous to one another over a degree-3 extension.
+     (4) E1 and E2 become isogenous to one another over a degree-4 extension, but
+         not over a degree-2 extension.
+     (5) E1 and E2 become isogenous to one another over a degree-6 extension, but
+         not over a degree-2 or degree-3 extension.
+   To see that these cases include all possibilities, we note that if E1 and E2 are
+geometrically isogenous to one another then they must both be ordinary (because
+the hypotheses of the theorem preclude them from both being supersingular). Let
+π1 and π2 be the Weil numbers of E1 and E2 , considered as elements of Q. If E1
+and E2 become isogenous over a degree-n extension (and no smaller extension),
+then π1n and π2n are conjugate quadratic integers; replacing π1 with its conjugate,
+if necessary, we may assume that π1n = π2n . Then the two quadratic fields Q(π1 )
+and Q(π2 ) are equal, and they contain the primitive n-th root of unity π1 /π2 . This
+restricts the possible values for n to be 2, 3, 4, and 6.
+   We will consider these cases separately. In each case, we will denote the charac-
+teristic of Fq by p.
+
+5.1. Case 1: E1 and E2 are geometrically non-isogenous. Pick a prime ℓ
+dividing s − t. Since E1 and E2 are not both supersingular, ℓ is not equal to p if
+either curve is supersingular.
+    Let π1 and π2 be the Weil numbers of E1 and E2 , respectively, and let K1
+and K2 be the imaginary quadratic fields generated by π1 and π2 . If one of these
+fields has discriminant unequal to −ℓ, then Lemma 4.4 shows that we can replace
+E1 and E2 with isogenous curves for which there is an Fq -defined anti-isometry
+E1 [ℓ] → E2 [ℓ]. Since E1 and E2 are geometrically non-isogenous by assumption,
+Theorem 3.1 shows that we can tie E1 and E2 together along their ℓ-torsion to get
+a genus-2 curve with Jacobian isogenous to E1 × E2 .
+                          JACOBIANS IN ISOGENY CLASSES                              11
+
+
+   We are left to consider the case where K1 and K2 are both isomorphic to the
+imaginary quadratic field K of discriminant −ℓ. In this case, we may view π1 and
+π2 as elements of K.
+   If E1 and E2 are both ordinary, then their Weil numbers must differ from one
+another by a root of unity (and perhaps complex conjugation). But then E1 and
+E2 become isogenous to one another after a base field extension, contradicting our
+hypotheses.
+   So suppose one of our elliptic curves, say E1 , is supersingular and the other is
+ordinary. We have already noted that in this case ℓ 6= p. Now, we know the possible
+Weil numbers for supersingular elliptic curves — see [Sch87] or [Wat69, Thm. 4.2]
+for example — and the only way a supersingular Weil number can generate an
+imaginary
+   √       quadratic field of prime discriminant unequal to√−p is if that field is
+Q( −3) and if p 6= 1 mod 3. But then p does not  √ split in Q( −3), so there are no
+ordinary elliptic curves over Fq with CM by Q( −3), contradicting the existence
+of E2 .
+5.2. Case 2: E1 and E2 become isogenous to one another over a degree-2
+extension. In this case, there is an integer t such that the Weil polynomials of E1
+and E2 are x2 − tx + q and x2 + tx + q. Also, E1 and E2 are both ordinary. Let
+∆ = t2 − 4q and let R be the imaginary quadratic order of discriminant ∆.
+   We have two arguments that each cover many cases, and that together cover all
+but one case.
+Lemma 5.1. If the class number of R is greater than 1, there is a Jacobian isoge-
+nous to E1 × E2 .
+Proof. If the class number of R is greater than 1, we can choose E1 and E2 to have
+endomorphism ring R, and to be geometrically non-isomorphic. Then E1 and E2
+are minimal at 2, so Lemma 4.3 shows that there is an anti-isometry ψ : E1 [2] →
+E2 [2]. Theorem 3.1 shows that ψ is not reducible because there are no geometric
+isomorphisms E1 → E2 . Thus we can tie E1 and E2 together along their 2-torsion
+to get a Jacobian isogenous to E1 × E2 .                                        
+Lemma 5.2. If |t| > 1 then there is a Jacobian isogenous to E1 × E2 .
+Proof. Let ℓ be a prime divisor of t.
+   First suppose that ℓ is odd. Note that ℓ is not equal to p, because ℓ divides t and
+E1 and E2 are not both supersingular. It follows that ℓ does not divide ∆ = t2 − 4q.
+Then Lemma 4.4 shows that we can replace E1 and E2 with isogenous curves
+for which there is an Fq -defined anti-isometry ψ : E1 [ℓ] → E2 [ℓ]. Let E2′ be the
+quadratic twist of E2 and let χ : E2′ → E2 be the standard geometric isomorphism.
+Then Lemma 4.5 shows that if ψ is reducible, then χ induces a Galois-equivariant
+isomorphism from E2′ [ℓ] to E2 [ℓ]. But from the definition of the quadratic twist,
+we know that χ(P σ ) = −(χ(P ))σ for all geometric points P , where σ denotes the
+q-th power Frobenius automorphism of Fq . From this it is clear that χ does not
+give a Galois-equivariant isomorphism E2′ [ℓ] → E2 [ℓ], because ℓ > 2. Thus ψ is not
+reducible, and we can tie E1 and E2 together along their ℓ-torsion via ψ to get a
+Jacobian isogenous to E1 × E2 .
+   Next suppose ℓ = 2. Lemma 4.4 shows that we can replace E1 and E2 with
+isogenous curves for which there is an anti-isometry ψ : E1 [4] → E2 [4]. According
+to Lemma 4.5, there are two ways in which ψ might be reducible. In the first way,
+12       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+there is a geometric isogeny ϕ : E1 → E2 of degree 3 such that ϕ|E1 [ℓ] = ±ψ. But
+as in the argument for odd ℓ, we obtain a contradiction from the facts that ±ψ is
+Galois equivariant while ϕ|E1 [ℓ] is not.
+    The other way that ψ can be reducible is if there is a geometric isomorphism
+ϕ : E1 → E2 and two order-2 subgroups G1 and G2 of E1 (Fq ) such that the graph
+of ψ is equal to the set of (x, ϕ(y)) in E1 [4](Fq ) × E2 [4](Fq ) such that x + y ∈ G1
+and x − y ∈ G2 .
+    In particular, if E2 is not the quadratic twist of E1 then ψ is not reducible.
+Suppose E2 is the quadratic twist of E1 and that ψ is reducible. Identify E2 [4]
+with E1 [4] provided with the negative Galois action. Pick 4-torsion points X and
+Y of E1 (Fq ) such that G1 = h2Xi and G2 = h2Y i. Then ψ(aX + bY ) = ϕ(aX − bY )
+for some automorphism ϕ of E2 . Since E2 is ordinary, all of its automorphisms are
+defined over Fq , so ψ is Galois equivariant if and only if ϕ−1 ◦ψ is Galois equivariant,
+and one can show that this is the case if and only if 2X σ = 2Y and 2Y σ = 2X;
+here σ denotes the Frobenius element of Gal(Fq /Fq ).
+    So assume that 2X σ = 2Y and 2Y σ = 2X. Under this assumption, we can com-
+pute the number of reducible Galois equivariant anti-isometries. The only choices
+for G1 and G2 are G1 = h2Xi, G2 = h2Y i and G1 = h2Y i, G2 = h2Xi, and swap-
+ping G1 and G2 is equivalent to replacing ϕ with −ϕ. Thus we see that the auto-
+morphism group of E2 acts transitively on the set of reducible Galois-equivariant
+anti-isometries.
+    Let us compute the number of Galois equivariant anti-isometries there are from
+E1 [4] to E2 [4]. To make the computation simpler, we replace Y with X σ (this does
+not change the group G2 ), and write Y σ = εX + f Y , where ε = ±1 and f ∈ {0, 2}.
+Note that it follows that the characteristic polynomial of Frobenius on the 4-torsion
+of E1 is x2 + f x − ε. Since the Weil polynomial of E1 is x2 − tx + q, we see that
+ε ≡ −q mod 4 and f ≡ t mod 4.
+    A Galois-equivariant map χ : E1 [4] → E2 [4] that sends X to aX + bY must send
+Y to bqX − (a + tb)Y , and χ will be an anti-isometry if and only if a2 + tab + qb2 ≡
+1 mod 4. There are four pairs (a, b) of elements of (Z/4Z) that satisfy this condition
+if q ≡ −1 mod 4 and eight if q ≡ 1 mod 4, so there are either exactly 4 or exactly
+8 Galois-equivariant anti-isometries.
+    If # Aut E2 = 2 then we have only 2 reducible Galois-equivariant anti-isometries,
+so there are at least two nonreducible ones. If # Aut E2 = 6 then either there are
+8 Galois-equivariant anti-isometries in total and we can choose a nonreducible one,
+or else there are only 4 Galois-equivariant anti-isometries, in which case Aut E2
+cannot act faithfully on the reducible Galois-equivariant anti-isometries; but since
+the automorphism −1 doesn’t act trivially, the kernel of the action must be of
+order 3, and once again we see that there are only two reducible Galois-equivariant
+anti-isometries.
+    If # Aut E2 = 4 then ∆ = t2 − 4q = −4, and the Frobenius can be written
+π = (t/2) + i. Note that therefore q ≡ 1 mod 4. We noted above that in this case
+there are eight Galois-equivariant anti-isometries, so we have four nonreducible ones
+to choose from.                                                                        
+
+  The only situations not covered by Lemmas 5.1 and 5.2 are those in which t = 1
+and in which ∆ lies in the set
+
+         {−3, −12, −27, −4, −16, −7, −28, −8, −11, −19, −43, −67, −163}.
+                          JACOBIANS IN ISOGENY CLASSES                              13
+
+
+That means the only cases left to consider are those in which (q, ∆) is one of
+       {(2, −7), (3, −11), (5, −19), (7, −27), (11, −43), (17, −67), (41, −163)}.
+   Suppose q is odd. Then characteristic polynomial of Frobenius is congruent to
+x2 + x + 1 modulo 2. In this case there are three Galois-equivariant anti-isometries
+from E1 [2] to E2 [2]. If they are all reducible then we must have # Aut E1 = 6, so
+that ∆ = −3. But this is not one of the ∆’s on our list of (q, ∆) pairs.
+   Finally we are left with t = 1 and q = 2. We find, by explicitly enumerating the
+genus-2 curves over F2 , that none of them has Weil polynomial (x2 +x+2)(x2 −x+2).
+5.3. Case 3: E1 and E2 become isogenous to one another over a degree-3
+extension. In this case the Weil numbers of E1 and E2 must both live in Q(ω),
+where ω 2 + ω + 1 = 0, and they can be chosen so that they differ multiplicatively
+by ω. So let us write
+                                 π1 = a + bω
+                                 π2 = ωπ1 = b + aω.
+Note that
+                                q = π1 π1 = a2 − ab + b2
+                                 s = 2a − b
+                                 t = 2b − a
+                              ∆1 = −3b2
+                              ∆2 = −3a2
+                             s − t = 3(a − b).
+We observe several facts. First, we see that ∆1 and ∆2 cannot be equal; if they were
+equal, then we would have b = −a, and 3 would divide both s and q, contradicting
+the ordinariness of E1 . Second, we note that the same reasoning shows that a and
+b are coprime to each other. Third, we see that q is congruent to 1 modulo 3, and
+in particular, the characteristic of Fq is not 3. And fourth, we see that q is odd, so
+the characteristic of Fq is not 2.
+   Suppose a and b are both odd, so that 2 divides s − t. Replace E1 and E2 with
+isogenous curves whose endomorphism rings have discriminants ∆1 and ∆2 , re-
+spectively, so that in particular E1 and E2 are geometrically non-isomorphic. Then
+there is an anti-isometry ψ : E1 [2] → E2 [2], and since E1 and E2 are geometrically
+non-isomorphic, Theorem 3.1 shows that ψ is not reducible. Thus we may tie E1
+and E2 together along their 2-torsion to get a genus-2 curve.
+   We are left to consider the case in which one of a and b is even. By symmetry,
+we may assume that b is even.
+   Suppose that a is not a multiple of 3. Replace E2 with an isogenous curve that
+has complex multiplication by Z[ω]. Since a is not a multiple of 3, we see that E2 is
+minimal at 3. Applying Lemma 4.4, we find that we can replace E1 by an isogenous
+curve so that there is an anti-isometry ψ : E1 [3] → E2 [3].
+   Let F be the cubic twist of E2 that is isogenous to E1 , and let χ : F → E2 be
+a geometric isomorphism. Lemma 4.5 shows that if ψ is reducible, then χ induces
+an isomorphism from F [3] to E2 [3] as group schemes over Fq .
+   We know that E2 can be written in the form y 2 = x3 +e for some e ∈ Fq , and the
+twist F of E2 can be written y 2 = cx3 + e for some c ∈ Fq that is not a cube. Then
+14       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+the geometric isomorphism χ can be taken to be (x, y) 7→ (dx, y), where d ∈ Fq
+satisfies d3 = c. But then it is clear that χ will not induce a Galois-equivariant
+isomorphism F [3] → E2 [3] if F [3] contains an element with nonzero x-coördinate.
+Since F [3] clearly contains such an element, ψ must not be reducible, so we can tie
+E1 and E2 together along their 3-torsion.
+   Finally, suppose that a is divisible by 3. Replace E2 with an isogenous ellip-
+tic curve whose endomorphism ring has discriminant ∆2 , and replace E1 with an
+isogenous elliptic curve with complex multiplication by Z[ω]. Since b is even,√there
+is a 2-isogeny from E1 to an elliptic curve whose endomorphism ring is Z[ −3].
+Lemma 4.3 shows that there is an anti-isometry ψ from either E1 [3] or E1′ [3] to
+E2 [3]. Lemma 4.5 shows that if this isometry is reducible, there must be a geo-
+metric 2-isogeny from E1 or E1′ to E2 . But by looking at the discriminants of the
+endomorphism rings of these curves, we see that every isogeny from E1 or E1′ to
+E2 must have degree divisible by 3. Thus ψ is not reducible, so we may use it to
+produce a genus-2 curve whose Jacobian is isogenous to E1 × E2 .
+
+5.4. Case 4: E1 and E2 become isogenous to one another over a degree-4
+extension, but not over a degree-2 extension. In this case the Weil numbers
+of E1 and E2 must live in Q(i), where i2 = −1, and they may be chosen so that
+they differ multiplicatively by i. So let us write
+
+                                   π1 = a + bi
+                                   π2 = −b + ai
+
+so that we have
+
+                                    q = a2 + b 2
+                                    s = 2a
+                                     t = −2b
+                                   ∆1 = −4b2
+                                   ∆2 = −4a2 .
+
+   If b were equal to ±a then q and s would both be even, contradicting our assump-
+tion that E1 is ordinary. Therefore ∆1 and ∆2 are not equal to one another, so if
+we pick E1 and E2 with minimal endomorphism rings, they will be geometrically
+non-isomorphic. Since s − t is even, we can tie E1 and E2 together along their
+2-torsion.
+
+5.5. Case 5: E1 and E2 become isogenous to one another over a degree-6
+extension, but not over a degree-2 or degree-3 extension. In this case the
+two Weil numbers must live in Q(ω), where ω 2 + ω + 1 = 0, and they can be chosen
+to differ multiplicatively by a primitive sixth root of unity, such as −ω. So let us
+write
+
+                              π1 = a + bω
+                              π2 = −ωπ1 = −b − aω
+                          JACOBIANS IN ISOGENY CLASSES                              15
+
+
+so that we have
+                                q = π1 π1 = a2 − ab + b2
+                                s = 2a − b
+                                t = a − 2b
+                              ∆1 = −3b2
+                              ∆2 = −3a2
+                            s − t = a + b.
+As in Case 3, we see that ∆1 6= ∆2 , that (a, b) = 1, and that the characteristic of
+Fq is not 2. Since (a, b) = 1, at least one of a and b is odd; by symmetry, we may
+assume that a is odd. Let ℓ be the smallest prime divisor of s − t = a + b. Note that
+neither a nor b can be divisible by ℓ, so both E1 and E2 are automatically minimal
+at ℓ.
+   Let us replace E2 with an isogenous curve that has complex multiplication by
+Z[ω]. We will show that we can replace E1 with an isogenous curve for which there
+is an anti-isometry E1 [ℓ] → E2 [ℓ].
+   First suppose that ℓ 6= 3. Since E1 has complex multiplication by an order
+in Q(ω) and since ℓ 6= 3, we know from Lemma 4.2 that there is a prime m ≡
+2 mod 3 for which there is an elliptic curve E1′ that is m-isogenous to E1 . Applying
+Lemma 4.3, we find that there is an anti-isometry from either E1 [ℓ] or E1′ [ℓ] to
+E2 [ℓ].
+   On the other hand, suppose that ℓ = 3. Since ℓ was chosen to be the smallest
+prime divisor of s − t = a + b, we know that a + b is odd; since a is odd, we know
+that b is even. It follows that E1 is 2-isogenous to some other curve E1′ ; applying
+Lemma 4.3, we find that there is an anti-isometry from either E1 [ℓ] or E1′ [ℓ] to
+E2 [ℓ].
+   Let F be the sextic twist of E2 that is isogenous to E1 , and let χ : F → E2 be
+a geometric isomorphism. Lemma 4.5 shows that if ψ is reducible, then χ induces
+an isomorphism from F [ℓ] to E2 [ℓ] as group schemes over Fq .
+   We know that E2 can be written in the form y 2 = x3 + e for some e ∈ Fq , and
+the twist F of E2 can be written cy 2 = dx3 + e for some c ∈ Fq that is not a square
+and some d ∈ Fq that is not a cube. Then the geometric isomorphism χ can be
+taken to be (x, y) 7→ (gx, f y), where f, g ∈ Fq satisfy g 3 = d and f 2 = c. But then
+it is clear that χ will not induce a Galois-equivariant isomorphism F [ℓ] → E2 [ℓ].
+Therefore, we can tie E1 and E2 together along their ℓ-torsion.
+   This completes the proof of Theorem 2.1.                                          
+
+                           6. Proof of Theorem 2.2
+   Let d = t − s, and suppose d is squarefree. Then the proof of Corollary 12
+of [HL03, p. 1689] shows that there is no Jacobian isogenous to E1 × E2 .
+   On the other hand, suppose there is a prime ℓ whose square divides d. The
+Frobenius π1 on E1 is equal to an integer r with r2 = q. Let π2 be the Frobenius
+on E2 , and let z be the element (π2 − r)/ℓ of End(E2 ) ⊗ Q. Then we have
+                              z 2 − (d/ℓ)z − rd/ℓ2 = 0,
+so z is integral. If we replace E2 with an isogenous curve whose endomorphism
+ring is maximal, then z ∈ End(E2 ) so that π2 acts as r on E2 [ℓ]. Therefore there
+16        EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+are Galois-equivariant anti-isometries from E1 [ℓ] to E2 [ℓ]. All of them give rise
+to Jacobians isogenous to E1 × E2 , because E1 and E2 are geometrically non-
+isogenous.                                                                       
+
+                            7. Proof of Theorem 2.3
+   Let ∆ = t2 − 4q and let R be the quadratic order of discriminant ∆. Using
+Serre’s appendix to [Lau02] or the main results of [How95], we see that if ∆ is a
+fundamental discriminant, then there is a bijection between the set of Jacobians
+isogenous to E × E and the set of indecomposable unimodular hermitian lattices
+of rank 2 over R. Hoffmann [Hof91] shows that if ∆ is −3, −4, or −7, then there
+are no such indecomposable unimodular hermitian lattices, so for these values of ∆
+there are no Jacobians isogenous to E × E.
+   Suppose ∆ is neither −3 nor −4 nor −7, and suppose q is odd. Then there
+is an E ′ isogenous to E whose automorphism group has order 2, and Corollary 6
+of [HLP00] explicitly constructs a genus-2 curve whose Jacobian is isogenous to
+E′ × E′.
+   Suppose ∆ is neither −3 nor −4 nor −7, and suppose q is a power of 2. Then
+∆ ≡ 1 mod 8, so ∆ is not the discriminant of an imaginary quadratic order of
+class number one (all such discriminants other than −7 are either even or are 5
+modulo 8). Therefore there is an elliptic curve E ′ that is isogenous to E but
+that is geometrically non-isomorphic to E. The group schemes E[2] and E ′ [2] are
+both isomorphic to the product of µ2 with its dual, so there is an anti-isometry
+E[2] → E ′ [2]. Since E and E ′ are geometrically non-isogenous, this anti-isometry
+gives rise via Theorem 3.1 to a Jacobian isogenous to E × E ′ .                  
+Remark. It is also possible to prove the existence of a Jacobian isogenous to E 2 in
+the case where t2 − 4q 6∈ {−3, −4, −7} directly from the results of Hoffmann, Serre,
+and the first author that we cited above, but some care must be taken in the case
+where ∆ is not a fundamental discriminant.
+
+     8. Twists of Dieudonné modules of supersingular elliptic curves
+   Let q be an even power of a prime p, say q = p2a . Our goal in this section is to
+prove the following result.
+Proposition 8.1. Suppose p > 3. If E and E ′ are supersingular elliptic curves
+over Fq that are not isogenous to one another over Fq , then the group schemes E[p]
+and E ′ [p] are not isomorphic to one another over Fq .
+   We will prove this proposition by showing that the Dieudonné modules of E[p]
+and E ′ [p] are not isomorphic to one another. For concise background information
+on Dieudonné modules and p-divisible groups, see [Wat69, Ch. 1] or [Oda69, §3].
+The first step in our proof of Proposition 8.1 will be to compute the twists of the
+Dieudonné module of a particular supersingular curve.
+   Let E be a supersingular elliptic curve over Fq whose Weil polynomial is (x −
+√ 2
+  q) . As noted at the end of Section 1, we use Qq to denote the unramified
+extension of Qp with residue field Fq and Zq to denote the ring of integers of Qq . Let
+σ be the automorphism of Zq over Zp that is the lift of the Frobenius automorphism
+of Fq over Fp , and let A be the (non-commutative) ring Zq [F, V ], where F and V
+are indeterminates that satisfy
+                 F V = V F = p,     F λ = λσ F,    and V λσ = λV.
+                                 JACOBIANS IN ISOGENY CLASSES                                        17
+
+
+   Recall that the Dieudonné module M associated to E (or more precisely, to the
+p-divisible group of E) is a certain left A-module. Waterhouse [Wat69, p. 539]
+computes that M is a free rank-2 Zq -module with a basis {x, y} such that
+                       Fx = V x = y                 and             F y = V y = px.
+In particular, we see that all elliptic curves in the isogeny class with Weil polynomial
+      √
+(x − q)2 have isomorphic Dieudonné modules. Waterhouse also notes that the
+endomorphism ring of M is isomorphic to the ring of integers O of the unique
+quaternion algebra Hp over Qp , and it follows from Waterhouse’s analysis that M
+gains no further endomorphisms when the base field is extended to Fq .
+   For every (p2 − 1)st root of unity ζ in Qp2 we define a Dieudonné module Mζ as
+follows: Let ξ ∈ Qq be a (p2a − 1)st root of unity whose norm to Qp2 is equal to ζ.
+Let Mζ be a free rank-2 Zq -module generated by two elements w and z, and let F
+and V act on w and z via
+                                                                                 −1
+             F w = z, F z = ξ −1 pw                 and             V w = ξσ          z, V z = pw.
+One can check that this does give a well-defined A-module structure to Mζ , and
+that the isomorphism class of Mζ does not depend on the choice of ξ.
+Proposition 8.2. The Dieudonné modules Mζ over Fq are pairwise nonisomorphic
+over Fq , and they are all twists of M over Fq . The module Mζ is the twist of M
+by the automorphism ζ of M . If p > 3, then every Fq -twist of M is isomorphic to
+one of the Mζ .
+Proof. Let t be an arbitrary element of Mζ such that F t 6∈ pMζ , and write t =
+aw + bz for some a, b ∈ Zq . We see that a must be a unit of Zq . We compute that
+                                    F t = aσ z + bσ ξ −1 pw
+                                               −1        −1          −1
+                                    V t = aσ        ξσ        z + bσ pw.
+It follows that for every c ∈ Zq with F t ≡ cV t mod pMζ , we have
+                                                −1             −1
+                                  c ≡ (aσ /aσ )ξ −σ                 mod pZq .
+Taking norms to Qp2 , we find that
+                                                                    −1
+                  NQq /Qp2 (c) ≡ 1 · NQq /Qp2 (ξ −σ                      ) ≡ ζ −σ mod p.
+Thus, we can recover ζ from Mζ , so the Mζ are pairwise nonisomorphic.
+   Let B be the ring of integers of the maximal unramified extension of Qq and
+let B = B[F, V ], where F and V satisfy the same properties as before. The base
+extensions of the Mζ to Fq are the B-modules M ζ generated as B-modules by w
+and z and with
+                                                                            −1
+             F w = z,           F z = ξ −1 pw       and V w = ξ σ                z,     V z = pw.
+                            2
+Let α ∈ B ∗ satisfy ασ −1 = ξ. Then one can check that the map of B-modules
+that sends x to αw and y to ασ z gives an isomorphism ϕ from M to M ζ .
+   The Frobenius automorphism of Fq over Fq acts on Hom(M , M ζ ), and we let ϕ(q)
+denote the image of ϕ under this action. We see that the automorphism ϕ−1 ϕ(q)
+                                   2a                 2
+of M is the map that sends x to ασ −1 x. Since ξ = ασ −1 , we have
+                       2a               2           2a−2
+                  ασ        −1
+                                 = ξ 1+σ +···+σ               = NormQq /Qp2 (ξ) = ζ.
+Thus, Mζ is the twist of M by ζ.
+18       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+     The general theory of twists [Ser94] shows that the Fq /Fq -twists of M correspond
+to the elements of the pointed cohomology set H 1 (Gal(Fq /Fq ), O∗ ). Since the Galois
+group acts trivially on O∗ , this cohomology set consists of the conjugacy classes of
+O∗ whose elements have finite order.
+     Fix an embedding of Qp2 into Hp . We know (see [Rei03, Thm. 14.5]) that there
+is an element s ∈ Hp with the properties that s2 = p and Hp = Qp2 (s), and such
+that s−1 xs = xσ for all x ∈ Qp2 . Suppose that p > 3, and suppose that η is a
+root of unity in O. Then Qp (η) is at most a quadratic extension of Qp , and since
+cyclotomic extension of Qp have ramification index at least p−1 if they are ramified
+at all, it follows that Qp (η) is an unramified extension of Qp . Thus there is a root
+of unity ζ in Qp2 of the same order as η, and the Skolem-Noether theorem tells
+us that there is an element x of Hp that conjugates η to ζ. Let t be the unique
+power of s such that tx ∈ O∗ , and let y = tx. Then y conjugates η to either ζ or
+ζ σ . Thus, the elements of H 1 (Gal(Fq /Fq ), O∗ ) are represented by the conjugacy
+classes that contain roots of unity in Qp2 . On the other hand, it is easy to see that
+no element of O∗ conjugates one root of unity in Q∗p2 to another. It follows that
+when p > 3 there is a bijection between H 1 (Gal(Fq /Fq ), O∗ ) and the roots of unity
+in Qp2 . Since the Mζ are the twists of M associated to these roots of unity, we find
+that every twist of M is isomorphic to some Mζ .                                      
+
+Remark. It is not hard to show that when p = 2 there are seven conjugacy classes
+of roots of unity in O∗ : in addition to the six conjugacy classes obtained from the
+roots of unity in Q4 , there is also a single conjugacy class containing a primitive
+fourth root of unity. Likewise, when p = 3 there are ten conjugacy classes of roots
+of unity in O∗ : eight classes obtained from the roots of unity in Q9 , one class
+containing a primitive cube root of unity, and one class containing a primitive sixth
+root of unity.
+Proof of Proposition 8.1. Let s = pa be the positive square root of q. There are at
+most 5 isogeny classes of supersingular elliptic curves over Fq . There are always
+isogeny classes with Weil polynomials (x − s)2 and (x + s)2 . If p ≡ 2 mod 3, then
+there are isogeny classes with Weil polynomial x2 + sx + q and x2 − sx + q; each
+of these isogeny classes contains two elliptic curves, and they are both twists of the
+elliptic curve y 2 = x3 − 1 (by automorphisms of order 3 for the former isogeny class,
+and of order 6 for the latter). If p ≡ 3 mod 4 then there is an isogeny class with
+Weil polynomial x2 + q; there are two curves in this isogeny classes, each a twist of
+y 2 = x3 − x by an automorphism of order 4. (These statements follow from [Sch87,
+Thm. 4.6] and its proof.)
+    We already noted that the Dieudonné module of every elliptic curve with Weil
+polynomial (x − s)2 is isomorphic to the module M defined earlier. It is also clear
+that every elliptic curve with Weil polynomial (x+ s)2 has Dieudonné module M−1 .
+When p ≡ 2 mod 3, the two curves with Weil polynomial x2 +sx+q have Dieudonné
+modules Mζ for two different cube roots of unity ζ in the endomorphism ring of
+M , and the curves with Weil polynomial x2 − sx + q have Dieudonné modules Mζ
+for two different sixth roots of unity. When p ≡ 3 mod 4, the two curves with Weil
+polynomial x2 + q have Dieudonné modules isomorphic to Mi and M−i , for a square
+root i of −1 in the endomorphism ring of M .
+    Since our elliptic curves E and E ′ lie in different isogeny classes, their Dieudonné
+modules are isomorphic to Mζ and Mη for two distinct roots of unity ζ and η in Zp2 .
+                            JACOBIANS IN ISOGENY CLASSES                             19
+
+
+It follows that the Dieudonné module for E[p] is generated as a Zq -module by two
+elements w and z that satisfy
+                 F w = z,     F z = 0 and V w = ξ 1/p z,     Vz =0
+for an element ξ of Fq whose norm to Fp2 is the reduction of ζ modulo p. The same
+holds for the Dieudonné module for E ′ [p], with ξ replaced by an element ξ ′ whose
+norm to Fp2 is equal to the reduction of η modulo p.
+   We showed above that ζ could be recovered from the module Mζ . The same proof
+shows that ζ modulo p can be recovered from the Dieudonné module of E[p], and
+that η modulo p can be recovered from the Dieudonné module of E ′ [p]. Thus the
+two Dieudonné modules are not isomorphic to one another, because the reduction
+map from roots of unity in Zp2 to elements of Fp2 is injective.                   
+
+Remark. Consider one of the isogeny classes mentioned above whose Weil polyno-
+mial is neither (x − s)2 nor (x + s)2 . It is interesting to note that the two elliptic
+curves in this isogeny class have non-isomorphic Dieudonné modules. It follows
+that any isogeny between these two curves must have degree divisible by p.
+
+                             9. Proof of Theorem 2.4
+   First suppose that q is not a square. Because we are assuming that the charac-
+teristic of Fq is at least 5, there is only one isogeny class of supersingular elliptic
+curves over Fq , and its Weil polynomial is x2 + q. From [Sch87, Thm 4.5] we know
+that there are H(−4p) curves in the isogeny class (up to isomorphism over Fq ),
+where H(∆) is the Kronecker class number of the discriminant ∆. Furthermore,
+two curves in the isogeny class are geometrically isomorphic to one another if and
+only if they are twists of one another by −1, so the number of distinct j-invariants
+in the isogeny class is H(−4p)/2. In terms of class number of quadratic orders, we
+have                               
+                                   h(−4p)/2 if p ≡ 1 mod 4;
+                       H(−4p) 
+                                 = h(−p)          if p ≡ 7 mod 8;
+                           2       
+                                   
+                                      2h(−p)      if p ≡ 3 mod 8.
+From this it follows that when p 6∈ {5, 7, 13, 37} there are two curves E1 , E2 in the
+isogeny class with distinct j-invariants. Since E1 [2] and E2 [2] are isomorphic Galois
+modules and E1 and E2 are geometrically non-isomorphic, we can use Theorem 3.1
+to tie E1 and E2 together along their 2-torsion.
+    For the remaining cases, we note that if q is an odd power of a prime p for which
+(−2/p) = −1, the curve y 2 = x6 − 5x4 − 5x2 + 1 over Fq has Weil polynomial
+(x2 + q)2 ; this is because over Q its Jacobian is isogenous to the square√      of the
+elliptic curve with j = 8000, which has complex multiplication by Z[ −2]. Since
+the primes 5, 7, 13, and 37 all satisfy (−2/p) = −1, we are done.
+    Now suppose that q is a square, and let p be the unique prime divisor of q.
+Recall that there are at most five isogeny classes of supersingular curves over Fq ;
+the possible traces of Frobenius are
+                                 0       if p ≡ 3 mod 4;
+                                √
+                               ± q       if p ≡ 2 mod 3;
+                                √
+                              ±2 q       for all q.
+20       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+   Suppose the traces s and t of our two elliptic curves do not satisfy s2 = t2 . Then
+we are to show that there is no Jacobian isogenous to E1 × E2 .
+   We begin with a general observation related to Kani’s construction (Theorem 3.1).
+If E1 and E2 are elliptic curves over Fq with traces s and t, respectively, and if
+E1 [n] ∼
+       = E2 [n] as group schemes over Fq , then we must have s ≡ t mod n. We know
+that every Jacobian isogenous to E1 × E2 is obtained via Kani’s construction for
+some value of n, and the observation we just made shows that this value of n must
+divide s − t.
+                          √
+   Suppose that |s−t| = q. If there were a Jacobian isogenous to E1 ×E2 , it would
+                                                                                √
+be attainable through Kani’s construction for some value of n that divides q, so
+that this n must be a power of p. But we know from Section 8 that E1 [p] ∼    6= E2 [p],
+so there are no Jacobians isogenous to E1 × E2 in this case.
+                              √
+   Suppose that |s − t| = 2 q and that s 6= −t, so that one of s and t is 0 and
+                 √                                 √
+the other is ±2 q. Say that s = 0 and t = ±2 q. Note that the endomorphism
+                                                                √
+ring of E1 is isomorphic to Z[i], and the Frobenius on E1 is i q; the Frobenius on
+                     √
+E2 is the integer ± q. The argument we just gave shows that we cannot obtain a
+Jacobian by gluing together E1 and E2 along their n-torsion when n is a multiple
+of p, so if there is a Jacobian isogenous to E1 × E2 it must be obtained from an
+anti-isometry E1 [2] → E2 [2]. But the Frobenius of E2 acts as a constant on E2 [2],
+while the Frobenius of E1 does not, so in particular there are no anti-isometries
+from E1 [2] to E2 [2]. Thus there are no Jacobians isogenous to E1 × E2 .
+                              √                                 √
+   Suppose that |s − t| = 3 q, so that one of s and t is ± q and the other is
+   √                      √               √
+∓2 q. Say that s = ± q and t = ∓2 q. Note that the endomorphism ring of
+E1 is isomorphic to Z[ω] for some cube root of unity ω, and the Frobenius on E1
+       √                                          √
+is ∓ω q; the Frobenius on E2 is the integer ∓ q. Again we see that we cannot
+obtain a Jacobian by gluing together E1 and E2 along their n-torsion when n is a
+multiple of p, so if there is a Jacobian isogenous to E1 × E2 it must be obtained
+from an anti-isometry E1 [3] → E2 [3]. But the Frobenius of E2 acts as a constant
+on E2 [3], while the Frobenius of E1 does not, so again we see there are no Jacobians
+isogenous to E1 × E2 .
+   Now suppose we have s2 = t2 . We must show that there is a Jacobian isogenous
+to E1 × E2 . There are three cases to consider.
+
+
+
+The case s2 = t2 = q. This case arises only when p ≡ 2 mod 3. Let a be a generator
+of F∗q , and consider the curve C defined by y 2 = x6 + a. Arguing as in [HLP00, §3],
+we see that the Jacobian of C is isogenous to F1 × F2 , where F1 is the elliptic curve
+y 2 = x3 + a and F2 is the elliptic curve y 2 = x3 + a2 . Let F0 be the elliptic curve
+y 2 = x3 + 1, let b be a sixth root of a in Fq , let ζ be the primitive sixth root of
+unity bq−1 , and let ω be the order-6 automorphism (x, y) 7→ (ζ 2 x, ζ 3 y) of E0 . Since
+                                                                            √         √
+F0 is defined over Fp , its Frobenius endomorphism over Fq is either q or − q.
+It is easy to see that F1 is the twist of F0 by ω and that F2 is the twist of F0 by
+ω 2 , and it follows that F1 and F2 have traces of opposite sign, and they both are
+square roots of q.
+    Similar reasoning shows that the Jacobian of the curve y 2 = x6 + a2 is isogenous
+to either F1 ×F1 or F2 ×F2 ; furthermore, whichever product of elliptic curves we get
+from y 2 = x6 + a2 , we get the other product from the quadratic twist ay 2 = x6 + a2 .
+    Thus, whenever s2 = t2 = q there is a Jacobian isogenous to E1 × E2 .
+                           JACOBIANS IN ISOGENY CLASSES                               21
+
+
+The case s2 = t2 = 0. This case occurs only when p ≡ 3 mod 4. Let F0 be the
+elliptic curve over Fq defined by y 2 = x3 − x, so that j(F0 ) = 1728 and F0 has
+an automorphism i of order 4. The two elliptic curves F1 and F2 over Fq with
+trace 0 are the twists of F0 by i and by −i. Let us fix, once and for all, two Fq -
+isomorphisms ϕ1 : F0 → F1 and ϕ2 : F0 → F2 . Using these isomorphisms, we will
+identify geometric points of F1 and F2 with geometric points of F0 , and we will
+identify the geometric automorphism groups of F1 and F2 with Aut F0 . Let s be
+the positive square root of q, and reindex the curves if necessary so that the q-power
+Frobenius on F1 is equal to si. Then the Frobenius on F2 is equal to −si.
+    We will show that there is a Jacobian isogenous to F1 × F2 by gluing the two
+curves together along their 4-torsion subgroups, as in Theorem 3.2.
+    Let P be a geometric point of F0 such that P and iP generate F0 [4]. Let Q = iP .
+Let ψ be the isomorphism F1 [4] → F2 [4] that sends ϕ1 (P ) to ϕ2 (P +2Q) and ϕ1 (Q)
+to ϕ2 (2P − Q). It is easy to check that ψ is a Galois-equivariant anti-isometry with
+respect to the Weil pairing. We will be finished if we can show that neither condition
+(a) nor condition (b) of Theorem 3.2 holds.
+    We know that F1 and F2 are both elliptic curves with j-invariant 1728. Let
+Φ3 (j, j ′ ) ∈ Z[j, j ′ ] be the classical modular polynomial for 3-isogenies. We compute
+that
+                                Φ3 (1728, 1728) = 236 · 36 · 78 · 114 ,
+so when p > 11 there are no geometric 3-isogenies from F1 to F2 , and condition
+(a) of Theorem 3.2 does not hold. For p = 7 and p = 11, we can explicitly write
+down all 3-isogenies from F0 to F0 and note that none of them induce the given
+anti-isometry ψ from F1 [4] to F2 [4].
+   If condition (b) of Theorem 3.2 were to hold, there would be two order-2 sub-
+groups G1 and G2 of F0 [4] and an automorphism α of F0 such that
+                   P + α(P + 2Q) ∈ G1         P − α(P + 2Q) ∈ G2
+                   Q + α(2P − Q) ∈ G1         Q − α(2P − Q) ∈ G2
+Note that the only automorphisms of F0 are ±1 and ±i. We check that P + α(P ) is
+a 2-torsion element only when α = ±1. But if α = 1 then we find that G1 contains
+both 2P + 2Q and 2P , a contradiction, while if α = −1 then G1 contains both 2Q
+and 2P + 2Q, another contradiction. Thus, condition (b) of Theorem 3.2 does not
+hold. It follows that there is a Jacobian with Weil polynomial (x2 + q)2 .
+
+The case s2 = t2 = 2q. Note that the Galois group of Fq /Fq acts trivially on both
+                                                                                √
+E1 [2] and E2 [2], because for each curve the Frobenius endomorphism is either q
+     √
+or − q. There are therefore six Galois-equivariant anti-isometries E1 [2] → E2 [2].
+Since we are not in characteristic 2 or 3, the number of isomorphisms E1 → E2
+is at most 6, and in the case that there are 6 isomorphisms, there are only 3
+induced isomorphisms E1 [2] → E2 [2]. Thus, at least one of the six anti-isometries
+E1 [2] → E2 [2] is not reducible, so there is a Jacobian isogenous to E1 × E2 .  
+
+Part 2. Simple supersingular abelian surfaces as Jacobians
+                                 10. Introduction
+   Let k = Fq be a finite field of characteristic p > 3, and let A be an isogeny
+class of simple supersingular abelian surfaces over k that split over the quadratic
+22       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+                    (a, b)     Conditions on p Conditions on q
+                    (0, 0)     p 6≡ 1 mod 4       —
+                    (0, q)     p 6≡ 1 mod 3       q nonsquare
+                    (0, −q)    p 6≡ 1 mod 3       —
+                    (0, −2q)   —                  q nonsquare
+                    (0, 2q)    p ≡ 1 mod 4        q square
+        Table 3. Simple supersingular isogeny classes over Fq that split
+        over Fq2 . The characteristic p of Fq is assumed to be at least 5.
+
+
+
+extension of k. In this part of the paper we determine whether or not there is a
+Jacobian in A.
+   In [MN02, Table 1] we find a list of all simple supersingular isogeny classes of
+abelian surfaces defined over a finite field, with an indication of the smallest field
+extension over which each class splits. We present in Table 3 the isogeny classes
+over finite fields Fq of characteristic p > 3 that split over Fq2 . Theorem 1.4 shows
+that these classes are all principally polarizable. We will show that all of these
+isogeny classes contain Jacobians, except for one special case.
+Theorem 10.1. Let A(a,b) be an isogeny class of simple supersingular abelian sur-
+faces over a finite field Fq of characteristic p > 3. Then A(a,b) does not contain a
+Jacobian if and only if q is a square, p ≡ 11 mod 12, and (a, b) = (0, −q).
+    This part of the paper is organized as follows. In Section 11 we review re-
+sults of Oort [Oor75], Katsura and Oort [KO87], and Ibukiyama, Katsura, and
+Oort [IKO86] on supersingular abelian surfaces over the algebraic closure of a finite
+field, paying special attention to the principal polarizations of these surfaces. In
+Section 12 we look at supersingular surfaces over finite fields and determine which
+of their geometric principal polarizations can be defined over the base field. Finally,
+in Section 13 we use the results of Section 11 and 12, together with some explicit
+constructions, to prove Theorem 10.1.
+
+ 11. Supersingular surfaces, quaternion lattices, and polarizations
+   In this section we review some results of Oort [Oor75], Katsura and Oort [KO87],
+and Ibukiyama, Katsura, and Oort [IKO86] on supersingular abelian surfaces,
+quaternion hermitian forms, and polarizations. The results on abelian surfaces
+assume that the base field is algebraically closed; we will consider the case of finite
+base fields in Section 12.
+
+11.1. Supersingular abelian surfaces. Let E be an elliptic curve over Fp with
+trace 0, so that E is supersingular and all of the geometric endomorphisms of E
+are defined over Fp2 . Let K be the algebraic closure of Fp and let O be the K-
+endomorphism ring of E; the algebra B = O ⊗ Q is a definite quaternion algebra
+over Q with discriminant p, and O is a maximal order in B. We will denote the
+canonical anti-involutions of O and B by x 7→ x.
+   Let π denote the p-power Frobenius endomorphism on E, and fix a K-isomorphism
+between E[π] and αp , where αp is the unique local-local group scheme over Fp ; then
+                           JACOBIANS IN ISOGENY CLASSES                             23
+
+
+we can identify HomK (αp , E) with EndK (αp ) = K. The kernel of the restriction
+map
+                              e : EndK (E) → EndK (αp )
+                                             u 7→ ũ = u|αp
+is a two-sided prime ideal P of O above p, with residual degree 2. The restriction
+map thus gives a natural embedding O/P ֒→ EndK (αp ) = K with image Fp2 . Since
+π 2 = −p, the prime ideal P is principal and generated by π.
+    For every (i, j) ∈ K 2 , we denote by Aij the abelian surface over K given by the
+following diagram:
+                                     (i,j)
+                           0 → αp −−→ E × E → Aij → 0.
+It is easy to check that
+               Aij = Ai′ j ′ ⇐⇒ (i, j)(αp ) = (i′ , j ′ )(αp )
+                             ⇐⇒ ∃a ∈ K ∗ such that (i′ , j ′ ) = a(i, j).
+Thus, the set of all Aij (apart from A00 = E × E) is parameterized by P1 (K).
+                                              i        u
+   For every i ∈ K the composition αp −→ E −→ E corresponds to the element i ũ
+of K. For every endomorphism α ∈ EndK (E × E) ∼  = M2 (O) and every [i : j] ∈
+P1 (K), the composition
+                                   (i,j)           α
+                              αp −−→ E × E −→ E × E
+has the same image as the element α e[i : j] ∈ P1 (K), where α
+                                                             e ∈ M2 (Fp2 ) is obtained
+by reduction modulo P of the entries of α, and the action of M2 (Fp2 ) on P1 (K) is
+the usual projective action.
+   If A is an abelian surface over K we denote by a(A) the quantity
+                              a(A) = dim HomK (αp , A),
+sometimes called the a-number of A. When A is a supersingular abelian surface
+we have a(A) ∈ {1, 2}. The value of a(A) gives us information about the global
+structure of A, as the following result shows.
+Proposition 11.1. We have a(A) = 2 if and only if A ∼     = E ×E. We have a(A) = 1
+if and only if A ∼
+                 = Aij for some [i : j] ∈ P1 (K) \ P1 (Fp2 ). Furthermore, if a(A) = 1
+then a(A/αp ) = 2.
+Proof. This follows from [Oort 75, Introduction], [Oort 75, Thm. 2], and [Oort 75,
+Cor. 7].                                                                        
+11.2. Quaternion hermitian forms and lattices. Most of the material that we
+present without reference in this section can be found in [Shi63].
+   Let B be a definite quaternion algebra over Q with discriminant p. There is a
+                                              B-module B 2 , which is unique up to
+positive definite hermitian form on the right P
+base change over B; it is given explicitly by    xi yi , where x 7→ x is the standard
+involution on B. For every prime ℓ (possibly equal to p) we set Bℓ = B ⊗ Qℓ . Then
+the hermitian form on B 2 extends to give a hermitian form on Bℓ2 . Let † denote
+the conjugate-transpose involution on M2 (B) and on M2 (Bℓ ), where ‘conjugation’
+means the standard involution. Then the groups of similitudes of the hermitian
+forms on B 2 and on Bℓ2 are given by
+               G = {g ∈ M2 (B) | g † g = n(g)I for some n(g) ∈ Q∗ }
+24       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+and
+
+                Gℓ = {g ∈ M2 (Bℓ ) | g † g = n(g)I for some n(g) ∈ Q∗ℓ }.
+   Let O be a maximal order of B. A Z-lattice L in B 2 is called a (right ) O-lattice if
+L is a right O-module. Two O-lattices L1 and L2 are globally equivalent if L1 = gL2
+for some g ∈ G, and are locally equivalent at ℓ if L1 ⊗ Zℓ = g(L2 ⊗ Zℓ ) for some
+g ∈ Gℓ . One denotes by Aut(L) = {g ∈ G | gL = L} the automorphism group of L
+and by Aut′ (L) = Aut(L)/±1 the reduced automorphism group of L. These groups
+are finite because the hermitian form on B 2 is positive definite.
+   A genus of O-lattices is a set of O-lattices in B 2 that are equivalent to one
+another locally at every prime ℓ. There are only two genera: the principal genus
+L2 (p, 1) that contains the right O-lattices in B 2 that are equivalent to Oℓ2 for all ℓ,
+and the non-principal genus L2 (1, p) that contains the right O-lattices in B 2 that
+are equivalent to Oℓ2 for all ℓ 6= p and equivalent at p to
+                                                                         
+             1 0                                                       0 1
+(1)      ξ           Op2 ,     where ξ ∈ GL2 (Op ) satisfies ξ † ξ =           ,
+             0 π                                                       1 0
+with π a prime element of Op . One denotes by H2 (p, 1) the (finite) number of global
+equivalence classes in L2 (p, 1), and by H2 (1, p) the number of global equivalence
+classes in L2 (1, p).
+   On the other hand one can define two special sets of positive definite hermitian
+matrices. Let P be the two sided prime ideal of O above p.
+Definition 11.2. We define Λprinc to be the set of matrices H in GL2 (O) such
+that                             
+                             s r
+                      H=             with st − rr = 1,
+                             r t
+where s and t are positive integers. We define Λnprinc to be the set of matrices H
+in M2 (O) such that
+                                    
+                               ps r
+                        H=             with p2 st − rr = p,
+                               r pt
+where s and t are positive integers and where r ∈ P.
+    Two matrices H1 , H2 that both lie in Λprinc or in Λnprinc are said to be equivalent
+if there exists an α ∈ GL2 (O) such that α† H1 α = H2 . For H in Λprinc or Λnprinc ,
+we let
+                        Aut(H) = {α ∈ GL2 (O) | α† Hα = H}
+be the automorphism group of H and Aut′ (H) = Aut(H)/ ± 1 the reduced auto-
+morphism group of H. These groups are again finite.
+    One can relate lattices and hermitian forms in the following way.
+Proposition 11.3. There are bijective correspondences
+                                                                              
+         global equivalence classes            equivalence classes
+                                        ←→
+         of lattices in L2 (p, 1)              of matrices in Λprinc
+and
+                                                                              
+             global equivalence classes                 equivalence classes
+                                               ←→
+             of lattices in L2 (1, p)                   of matrices in Λnprinc
+                         JACOBIANS IN ISOGENY CLASSES                             25
+
+
+that preserve automorphism groups and reduced automorphism groups, as abstract
+groups.
+Proof. The bijective correspondences are provided by Lemmas 2.3 and 2.5 of [IKO86]
+in the principal case, and by Lemmas 2.6 and 2.7 of [IKO86] in the non-principal
+case. The fact that the bijections provided by these lemmas preserve automorphism
+groups is easily seen from the proofs of the lemmas.                            
+
+   The automorphisms α of the hermitian forms in Λnprinc are determined (up to
+                                e. This fact is probably well-known, but for lack of
+±1) by the projective action of α
+a suitable reference we include a short proof.
+Lemma 11.4. Let Γ ⊆ GL2 (O) be a finite subgroup of order prime to p. Then
+reduction modulo P determines an embedding e : Γ ֒→ GL2 (Fp2 ).
+Proof. If α ∈ Γ is the identity modulo P, then α is an element of the multiplicative
+group 1 + πM2 (O). This group has no torsion element of order prime to p, so we
+must have α = 1.
+   More explicitly, every element of the group 1 + πM2 (O) can be written in the
+form 1 + π N M , with N > 0 and M 6∈ M2 (P). Thus, for every positive integer n
+we have
+                        (1 + π N M )n ≡ 1 + nπ N M mod P2N ,
+and if n is prime to p we cannot have (1 + π N M )n = 1, since nπ N M 6≡ 0 mod
+P2N .                                                                        
+
+Proposition 11.5. Let H be an element of Λnprinc and let Γ ⊆ Aut(H) be a
+subgroup of order prime to p. Then reduction modulo P gives embeddings
+                  Γ ֒→ SL2 (Fp2 )   and   Γ/{±1} ֒→ PGL2 (Fp2 ).
+Proof. By the above lemma, we need only check that det(e  α) = 1 for all α ∈ Aut(H).
+Put H = x† x for some x ∈ GL2 (B) and let L = xO2 be the lattice in the non-
+principal genus attached to H as in Proposition 11.3. Since the lattice L ⊗ Zp is
+equivalent to the lattice
+                          given in (1), there exist g ∈ Gp and β ∈ GL2 (Op ) such
+              1 0
+that x = gξ           β. We compute that
+              0 π
+                                                                   
+                †       † 1    0     † †    1 0               †   0 π
+         H=x x=β                    ξ g gξ          β = n(g)β             β.
+                           0 −π             0 π                  −π 0
+Let γ = βαβ −1 . Then from H = α† Hα we find that
+                                               
+                            †   0 π         0 π
+(2)                       γ           γ=            .
+                               −π 0        −π 0
+Since γ and β lie in GL2 (Op ), we can reduce them modulo P as well; thus, it is
+                             γ ) = 1. Now, γπ = πγ ′ with γe′ = γ
+sufficient to check that det(e                                  e. Hence, we can
+cancel π in both sides of (2) to get
+                                                  
+                                     0 1        0 1
+                           (γ ′ )t         γ=          ,
+                                    −1 0       −1 0
+                      e belongs to the symplectic group and has determinant equal
+and this implies that γ
+to 1.                                                                          
+26        EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+  Katsura and Oort determined the groups that can occur as the reduced auto-
+morphism group of a hermitian form in Λnprinc (see [KO87] and [Ibu89, Lem. 2.1]).
+This result will play a crucial role in our strategy.
+Theorem 11.6. If p ≥ 7, then the reduced automorphism group of a hermitian
+matrix in Λnprinc is isomorphic as an abstract group to one of the following groups:
+     Z/nZ for some n ∈ {1, 2, 3};     D2n for some n ∈ {2, 3, 6};     A4 ;   S4 ;   A5 .
+If p = 3 or p = 5, then H(1, p) = 1 and the reduced automorphism group of the
+single class is isomorphic to A6 when p = 3 and to PGL2 (F5 ) when p = 5.
+   Given a monic polynomial f ∈ Z[x] and a subgroup Γ of GL2 (B), let Γf de-
+note the set of elements of Γ whose reduced characteristic polynomials (as elements
+of M2 (B)) are equal to f . For each possible reduced automorphism group Γ′ of
+a hermitian matrix in Λnprinc , Ibukiyama [Ibu89, Thm. 7.1] determined the car-
+dinality of the set of equivalence classes of hermitian matrices H ∈ Λnprinc with
+Aut′ (H) ∼= Γ′ . An important ingredient in this computation is the determination
+of mass formulas for the number of elements in Γf for all Γ and f . Given a monic
+degree-4 polynomial f ∈ Z[x], we define m(f ) to be the quantity
+                                               h
+                                               X |Γi,f |
+                                    m(f ) :=                 ,
+                                               i=1
+                                                     |Γi |
+
+where h = H(1, p) is the number of classes in Λnprinc and where the Γi are the au-
+tomorphism groups of a set of representatives for the equivalence classes of Λnprinc .
+Ibukiyama computed the masses m(f ) explicitly ([Ibu89, Thm. 2.2]).
+Theorem 11.7. Assume that p ≥ 7. Then m(f ) = 0 for all polynomials f ∈ Z[x]
+except for those with f (x) or f (−x) belonging to the following list :
+      f1 = (x − 1)4 ,        f2 = (x2 + 1)2 ,                    f3 = (x2 + x + 1)2 ,
+      f4 = x4 + 1,           f5 = x4 + x3 + x2 + x + 1,          f6 = x4 − x2 + 1.
+Moreover, m(f2 ) > 0 for all p ≥ 7, and
+                        m(f4 ) > 0 if and only if p ≡ 3, 5 mod 8,
+                        m(f6 ) > 0 if and only if p ≡ 5 mod 12.
+Remark. There is a similar result in the principal genus case; see [HI80, Part I].
+11.3. Polarizations. Later in the paper we will need to understand the principal
+polarizations on the supersingular abelian surfaces over the algebraic closure K of
+a finite field Fq . In this section we present the relevant results.
+   Recall that in Section 11.1 we chose a trace-0 elliptic curve E over Fp . The
+K-endomorphism ring O of E is a maximal order in the quaternion algebra B over
+Q with discriminant p.
+   Let λ0 be the product principal polarization on E × E and let † be the Rosati
+involution on EndK (E × E) associated to this polarization. It is well-known that
+under the natural isomorphism EndK (E × E) ∼         = M2 (O), the Rosati involution
+becomes the conjugate-transpose involution.
+   The polarization λ0 induces an injection from the Néron-Severi group NS(E ×E)
+to EndK (E × E) by λ 7→ λ−1    0 λ. The image of this map is also well-known (see for
+instance [IKO86, Prop. 2.8]).
+                           JACOBIANS IN ISOGENY CLASSES                                27
+
+
+Proposition 11.8. The map given above induces a bijection between NS(E × E)
+and the set of hermitian matrices in M2 (O). Moreover, this map restricts to a
+bijection between the set of principal polarizations on E × E and Λprinc .
+   We can understand in a similar way the principal polarizations of the super-
+singular surfaces that are not geometrically isomorphic to E × E. Let A be a
+supersingular abelian surface with a(A) = 1, and let ψ be the natural degree-p
+isogeny from E × E to A (see §11.1). Then we can define a map NS(A) → M2 (O)
+by
+                                   λ 7→ λ−1  b
+                                          0 ψλψ.
+Proposition 2.14 of [IKO86] tells us the following.
+Proposition 11.9. The map given above induces a bijection between the set of
+principal polarizations on A and the set Λnprinc .
+
+               12. Supersingular surfaces over finite fields.
+   Let k = Fq be a finite field of characteristic p that has even degree over Fp , and let
+K = Fq . In this section we answer some basic questions concerning supersingular
+abelian surfaces over k, their isogeny classes, and their principal polarizations.
+   Suppose A is a supersingular abelian surface over k. If a(A) = 2 then A is a
+K/k-twist of the abelian surface E × E, where, as before, E is a trace-0 elliptic
+curve over Fp . On the other hand, if a(A) = 1 then there is a unique copy of αp in
+A, which must necessarily be defined over k, and by Proposition 11.1 the quotient
+A/αp has a-number 2. Therefore, every A is either a K/k twist of E × E or a
+quotient of such a twist by a rank-p subgroup. In particular, every isogeny class of
+supersingular surfaces over k contains a K/k-twist of E × E.
+   Thus, to understand the supersingular abelian surfaces over k and their principal
+polarizations, we need only answer the following questions:
+      • What are the K/k-twists of E × E, and what are the Weil polynomials of
+         these twists?
+      • Which rank-p geometric subgroups of these twists can be defined over k?
+      • Which geometric polarizations of these twists can be defined over k?
+In this section we will answer these questions.
+Remark. We could ask the same questions for arbitrary finite fields instead of
+limiting ourselves to those that contain Fp2 , but we will only need the answers for
+even-degree extensions of Fp , and the answers for odd-degree extensions of Fp are
+slightly more awkward to state. The answers are simpler for the fields that contain
+Fp2 because for these fields the Galois group of K/k acts trivially on EndK (E × E).
+    The first of our three questions is easy to answer. We know that the twists of E ×
+E correspond to elements of the cohomology set H 1 (Gal(K/k), AutK (E × E)), and
+since all of the geometric endomorphisms of E are defined over k, this cohomology
+set consists of the conjugacy classes of the elements of finite order in Aut(E × E).
+If A is a twist of E × E, and if f : E × E → A is a geometric isomorphism, then
+α := f −1 f σ is the automorphism of E × E that corresponds to the twist A; here σ
+is the Frobenius automorphism of K/k.
+    Let π be the q-power Frobenius on E × E and let πA be the q-power Frobenius of
+a twist A of E × E. The pullback of πA via the geometric isomorphism f is equal to
+                                                                                 √
+απ, so that πA and απ have the same characteristic polynomial. Since π = ± q is
+28       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+an integer in EndK (E × E), the characteristic polynomial of πA is π 4 h(x/π), where
+h ∈ Z[x] is the characteristic polynomial of α. The same argument is valid in a
+more general situation:
+Proposition 12.1. Let A and B be abelian surfaces over k with q-power Frobenius
+endomorphisms πA and πB , respectively. Let f : B −→ A be a K-isomorphism and
+let h ∈ Z[x] be the characteristic polynomial of α = f −1 f σ ∈ AutK (B). If πB acts
+                                                                  4
+as an integer on B then the characteristic polynomial of πA is πB   h(x/πB ).
+   We turn to the second question. Given (i, j) ∈ K 2 with (i, j) 6= (0, 0), we would
+like to know whether the subgroup f ((i, j)(αp )) of A is definable over k.
+Proposition 12.2. The subgroup f ((i, j)(αp )) of A is definable over k if and only
+               e[iσ : j σ ] are equal in P1 (K).
+if [i : j] and α
+Proof. The morphism f ◦ (i, j) : αp −→ A is defined over k if and only if it is
+invariant under the action of the Galois group of K/k, so we have
+     f ◦ (i, j) = f σ ◦ (iσ , j σ ) ⇐⇒ (i, j) = α ◦ (iσ , j σ ) ⇐⇒ [i : j] = α
+                                                                             e [iσ : j σ ].
+                                                                                              
+
+   It will also be useful to know when we can be assured of the existence of a
+rational local-local subgroup of A that gives rise to a quotient with a-number 1. By
+Proposition 11.1 we need [i : j] ∈ P1 (K) \ P1 (Fp2 ) such that the morphism f ◦ (i, j)
+is defined over k.
+Proposition 12.3. Let H ∈ Λnprinc and let α ∈ Aut(H) be an automorphism of
+order not divisible by p. Then there exists an element [i : j] ∈ P1 (K) \ P1(Fp2 ) such
+               e[iσ : j σ ], unless q = p2 and α = ±1.
+that [i : j] = α
+Proof. The equation [i : j] = αe[iq : j q ] can be rewritten as a homogeneous equation
+in i and j of degree q + 1, and it is easy to verify that the subscheme of P1 defined
+by this equation is nonsingular, so there are q + 1 points [i : j] that satisfy the
+equation. If q > p2 , we are guaranteed a solution that does not lie in P1 (Fp2 ). If
+q = p2 and every element of P1 (Fp2 ) is a root of the equation, then we see that α  e
+                         1
+fixes every element of P (Fp ), and Proposition 11.5 shows that α = ±1.
+                             2                                                       
+
+   The third of our three questions asks when a geometric polarization of E × E
+gives rise to a polarization of A defined over k.
+Proposition 12.4. Let λ be a polarization of E×E and let H = λ−1   0 λ ∈ EndK (E×
+E). Then the polarization fd
+                           −1 λf −1 of A is defined over k if and only if H = α† Hα.
+
+
+Proof. The polarization will descend to A if and only if it is fixed by the action of
+σ, that is, if and only if
+                                       σ
+                              fd
+                               −1 λf −1    = fd
+                                              −1 λf −1 .
+
+
+Multiplying by f σ on the right and by fcσ on the left, we find that this condition is
+equivalent to
+                                     \
+                                λ = f −1 f σ λf −1 f σ .
+This translates into the statement that H = α† Hα.                                            
+                          JACOBIANS IN ISOGENY CLASSES                               29
+
+
+                          (n, n′ )           fn,n′
+                           (1, 1)          (x − 1)4
+                           (2, 1)          (x + 1)4
+                           (2, 2)      (x − 1)2 (x + 1)2
+                           (3, 3)       (x2 + x + 1)2
+                           (4, 2)         (x2 + 1)2
+                           (5, 5)   x + x3 + x2 + x + 1
+                                     4
+
+                           (6, 3)       (x2 − x + 1)2
+                           (6, 6) (x2 − x + 1)(x2 + x + 1)
+                           (8, 4)           x4 + 1
+                          (10, 5)   x4 − x3 + x2 − x + 1
+        Table 4. Characteristic polynomials of certain automorphisms of
+        supersingular Jacobians.
+
+
+  13. Jacobians in isogeny classes of simple supersingular surfaces
+   In this section we will prove Theorem 10.1. The techniques we use depend
+on whether or not the base field k = Fq has even degree over its prime field, so
+we consider these cases in two separate subsections. Throughout this section we
+will let K denote an algebraic closure of k, and we will always assume that the
+characteristic of k is greater than 3.
+13.1. The case q a square. We first show how certain Weil polynomials can be
+produced by Proposition 12.1. We begin with a simple observation: Suppose u is an
+automorphism of a hyperelliptic curve C, and let ι be the hyperelliptic involution
+of C. Then u induces an automorphism u′ of the genus-0 curve C/hιi, and the
+order of u′ is equal to the order of u unless ι ∈ hui, in which case the order of u′ is
+half that of u.
+Proposition 13.1. Let k = Fq be a finite field (of characteristic at least 5) that has
+even degree over its prime field. Let C be a supersingular genus-2 curve over k such
+that the Frobenius endomorphism π of the Jacobian J of C is equal to the integer
+ √
+ε q, where ε = ±1. Let u be a geometric automorphism of C and let u′ be the
+induced automorphism of P1 . Let n and n′ be the orders of u and u′ , respectively,
+and let C ′ be the twist of C determined by u. Then the pair (n, n′ ) appears in the
+                                                                          √
+left column of Table 4, and the Weil polynomial of C ′ is q 2 fn,n′ (εx/ q), where
+fn,n′ is the polynomial appearing in the right column.
+
+Proof. Igusa [Igu60, §8] computed the groups that can occur as the reduced au-
+tomorphism groups of hyperelliptic curves. Looking at Igusa’s list, we see that n′
+must be an element of {1, 2, 3, 4, 5, 6}. Since n is equal to either n′ or 2n′ , we see
+that the left column includes all possibilities except for n = 4, n′ = 4 and n = 12,
+n′ = 6. These cases can be excluded by computing the automorphism groups of
+Igusa’s curves with many automorphisms.
+   Now Proposition 13.1 will follow from Proposition 12.1, provided that we can
+show that the characteristic polynomial g of the automorphism u∗ of J is equal to
+30       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+the polynomial f associated to the pair (n, n′ ). Four facts will be very helpful in
+our proof that g = f :
+    (1) The gcd of g and xn − 1 does not divide xm − 1 for any m < n.
+                                         ′
+    (2) If n = 2n′ , the gcd of g and xn + 1 does not divide xm + 1 for any m < n′ .
+    (3) If n = n′ , the gcd of g and xn − 1 divides no polynomial of the form xm + 1.
+    (4) The constant term of g is 1.
+The first three facts follow from the definitions of n and n′ and from the fact that
+u∗ satisfies the relevant gcd in each case. The fourth fact holds because u∗ is an
+automorphism of the polarized Jacobian, and so its product with its Rosati involute
+is equal to 1.
+   These four facts allow us to determine g in all cases, except when n = 3 or n = 6.
+Consider the case when n = 3. Then g must be either
+               (x − 1)4 ,   (x − 1)2 (x2 + x + 1),   or   (x2 + x + 1)2 .
+The first possibility is eliminated by fact (1) above. If g were equal to the second
+polynomial, then Proposition 12.1 would show that the Weil polynomial of C ′ would
+be
+                              (x2 − 2sx + q)(x2 + sx + q)
+                  2
+for some s with s = q. But Theorem 2.4 shows that there are no curves with such
+a Weil polynomial. It follows that g = (x2 + x + 1)2 , as claimed in the table. The
+cases with n = 6 follow in a similar way.                                          
+Remark. Suppose u is an order-n automorphism of a genus-g hyperelliptic curve
+over an arbitrary algebraically-closed field, and let n′ be the order of the automor-
+phism of P1 induced by u. In future work, we will show that if g is even or if n
+is odd, then the characteristic polynomial of u∗ is completely determined by the
+values of g, n, and n′ . This result provides a much more conceptual way of deriving
+Table 4.
+   We continue to let E denote an elliptic curve over Fp with trace 0. The following
+propositions will help us detect the existence of Jacobians among the supersingular
+surfaces A that have respectively a(A) = 2 or a(A) = 1.
+Proposition 13.2. Let C be a supersingular genus-2 curve over k whose Jacobian
+                                                                                    √
+has a-number 2. If C ′ is a twist of C, then the Weil polynomial of C ′ is q 2 f (x/ q)
+for some f = fn,n′ from Table 4. Furthermore, C has a twist with Weil polynomial
+             √
+q 2 fn,n′ (x/ q) if and only if there is a geometric automorphism u of C of order n
+that induces an automorphism of order n′ on the projective line.
+Proof. Since the principally polarized surface Jac C has a-number 2, it is geomet-
+rically isomorphic to (E × E, λ) for some principal polarization λ. Now, (E × E, λ)
+is defined over Fp2 , hence over Fq , and it is k-isomorphic to the canonically po-
+larized Jacobian of a curve C0 defined over k. By Torelli’s theorem, C0 is a twist
+of C. Replacing C0 with its quadratic twist, if necessary, we may assume that the
+                               √
+Frobenius on Jac C0 acts as q.
+   The proposition is now a direct consequence of Proposition 13.1 because C and
+C0 have the same set of twists, the q-power Frobenius endomorphism π0 of the
+                                √
+Jacobian of C0 satisfies π0 = q, and any isomorphism between the curves C and
+C0 induces an isomorphism between their geometric automorphism groups that
+identifies the hyperelliptic involutions.                                        
+                         JACOBIANS IN ISOGENY CLASSES                             31
+
+
+Proposition 13.3. Let A be the isogeny class A(0,2q) (respectively A(0,0) , respec-
+tively A(0,−q) ), and let P ∈ Z[x] be the polynomial (x2 + 1)2 (respectively x4 + 1,
+respectively x4 − x2 + 1). Then there exists an H ∈ Λnprinc with an automorphism
+α ∈ Aut(H) such that P (α) = 0 if and only if there exists a curve C over k whose
+Jacobian lies in the isogeny class A and has a-number 1.
+Proof. Suppose H is an element of Λnprinc and α is an element of Aut(H) with
+P (α) = 0. Let A be the K/k-twist of E × E determined by α. Then by Propo-
+sition 12.1 we see that A lies in A. By Propositions 11.1, 12.2, and 12.3 there is
+a k-rational αp -subgroup G of A such that a(A/G) = 1. Now we apply Proposi-
+tion 11.9 to the degree-p map
+                                        ∼
+                            ϕ : E × E −→ A −→ A/G.
+There is a principal polarization λ of A/G whose pullback by ϕ is the degree-p2
+polarization λ0 H of E × E, where λ0 is the product principal polarization on E × E.
+Proposition 12.4 shows that the pullback of λ to A is defined over k; hence, λ is
+defined over k. The principally polarized variety (A/G, λ) is not geometrically a
+product of elliptic curves (because a(A/G) = 1), so it is the Jacobian of a curve.
+   Conversely, suppose that C is a curve over k whose Jacobian J has a-number
+1 and belongs to A. Consider the quotient J/αp of J by its unique αp -subgroup,
+and let f be a geometric isomorphism E × E −→ J/αp (which exists by Proposi-
+tion 11.1). Apply Proposition 11.9 to the degree-p map
+                                        f
+                            ϕ : E × E −→ J/αp −→ J,
+where the rightmost map is the dual isogeny of the canonical projection. There is
+some H ∈ Λnprinc uniquely associated to the canonical polarization ϑ of J. Since
+ϑ is defined over k, Proposition 12.4 shows that the automorphism α = f −1 f σ
+lies in Aut(H). Finally, by Proposition 12.1 the characteristic polynomial of α is
+determined by the class A as indicated in the statement of the proposition.     
+
+  Now we proceed to the proof of Theorem 10.1 in the case that q is a square.
+Consulting Table 3, we see that we must show that there are Jacobians in A(0,0)
+when p 6≡ 1 mod 4, that there are Jacobians in A(0,2q) when p ≡ 1 mod 4, and that
+when p 6≡ 1 mod 3 there are Jacobians in A(0,−q) if and only if p ≡ 1 mod 4.
+
+The isogeny class A(0,2q) when p ≡ 1 mod 4. For p > 5 we deduce from Theo-
+rem 11.7 the existence of a hermitian form H ∈ Λnprinc that admits an automor-
+phism α satisfying (α2 + 1)2 = 0. By Proposition 13.3 there is a Jacobian in the
+class A(0,2q) .
+   For p = 5 (or more generally for p ≡ 5 mod 8), we can use the curve C given
+by the equation y 2 = x5 − x. By [IKO86, Prop. 1.12], this curve is supersingular
+and its
+      √ Jacobian has a-number 2. Moreover, the automorphism u given by (x, y) 7→
+(−x, −1 y) satisfies u2 = ι. By Proposition 13.2, the Jacobian of some twist of C
+lies in A(0,2q) .                                                               
+
+The isogeny class A(0,0) when p 6≡ 1 mod 4. First we consider the case p ≡ 7 mod 8.
+Let C be the curve y 2 = x5 − x. By [IKO86, Prop. 1.12] we know this curve is
+supersingular and its Jacobian has a-number 2. Moreover, C has a geometric
+automorphism u satisfying u4 = ι; for instance, (x, y) 7→ (ζ 2 x, ζy), where ζ is a
+32       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+primitive eighth root of unity. By Proposition 13.2, the Jacobian of some twist of
+C lies in A(0,0) .
+   Next we consider the case p ≡ 3 mod 8. In this case Theorem 11.7 shows that
+there is a hermitian form H in Λnprinc that has an automorphism α whose char-
+acteristic polynomial is x4 + 1. By Proposition 13.3 there is a Jacobian in the
+class A(0,0) .                                                                  
+The isogeny class A(0,−q) when p 6≡ 1 mod 3. We must show that there is a Jacobian
+in this isogeny class if and only if p ≡ 5 mod 12.
+    To begin with, we note that Proposition 13.2 shows that there is no curve whose
+Jacobian lies in A(0,−q) and has a-number 2. On the other hand, we see from
+Proposition 13.3 that there will be a curve C over k whose Jacobian lies in A(0,−q)
+and has a-number 1 if and only if there exists an H ∈ Λnprinc for which there is an
+α ∈ Aut(H) satisfying α4 − α2 + 1 = 0. By Theorem 11.7, for p > 5 this happens
+if and only if p ≡ 5 mod 12.
+    For p = 5 we note that the matrices H in the unique equivalence class in Λnprinc
+have reduced automorphism group PGL2 (F5 ) (see Theorem 11.6). This group con-
+tains an element of exact order 6 that lifts to an α ∈ Aut(H) that must satisfy
+α6 = −1. In fact, the reduced characteristic polynomial of α is a power of the
+minimal polynomial; hence α6 = 1 would imply that α has order 1, 2 or 3 in the
+reduced group.                                                                    
+Remark. The proof that there is no Jacobian with a-number 1 in A(0,−q) is also
+valid for p = 3. There is no element of order 6 in the reduced automorphism group
+of the unique equivalence class in Λnprinc ; in fact, by Theorem 11.6 this reduced
+group is isomorphic to A6 .
+13.2. The case q not a square. We see from Table 3 that to prove Theorem 10.1
+in the case where q is not a square, we must show that there are Jacobians in A(0,0)
+when p 6≡ 1 mod 4, in A(0,q) when p 6≡ 1 mod 3, in A(0,−q) when p 6≡ 1 mod 3, and
+in A(0,−2q) for all p.
+   We begin with a remark about twists. Suppose that V is a variety over k = Fq
+all of whose automorphisms are defined over Fq2 , and let σ denote the Frobenius
+automorphism of K over k. Let α be an automorphism of V . Then there is a 1-
+cocycle from Gal(K/k) to AutK (V ) that sends σ to α if and only if αασ has finite
+order in AutK (V ). (Note that the latter condition is equivalent to ασ α having
+finite order, and that the orders of ασ α and αασ are equal to one another.) As
+always, the K/k-twists of V correspond to elements of the pointed cohomology set
+H 1 (Gal(K/k), AutK (V )). If V ′ is a twist of V and f : V → V ′ is a K-isomorphism,
+then V ′ corresponds to the class of the cocycle that sends σ to f −1 f σ .
+   The following proposition, similar to Proposition 13.2, allows us to construct
+twists in certain isogeny classes.
+Proposition 13.4. Let C be a supersingular genus-2 curve over k such that the
+Frobenius endomorphism π of the Jacobian satisfies π 2 = εq, where ε = ±1. Let u be
+a geometric automorphism of C such that uuσ has order n ∈ {1, 2, 3, 4, 6} and let C ′
+be the twist of C determined by u. Then the Weil polynomial x4 +ax3 +bx2 +aqx+q 2
+of C ′ is determined by n as follows:
+                   n         1        2       3        4       6
+                 (a, b) (0, −2εq) (0, 2εq) (0, εq) (0, 0) (0, −εq)
+                           JACOBIANS IN ISOGENY CLASSES                               33
+
+
+Proof. Let J be the Jacobian of C. Then the Jacobian J ′ of C ′ is the twist of J
+associated to the automorphism α = u∗ . Note that αασ has order n.
+    Let π ∈ EndK (J) and π ′ ∈ EndK (J ′ ) be the q-power Frobenius endomorphisms
+of J and J ′ , respectively and let f : J → J ′ be a geometric isomorphism such that
+α = f −1 f σ . The condition on π implies that J splits over the quadratic extension
+of k, and the condition (αασ )n = 1 implies that f is defined over the extension of k of
+degree 24; in particular, the isogeny class of J ′ splits over this extension. Checking
+the list of supersingular isogeny classes over odd-degree extensions of prime finite
+fields of odd characteristic that split over the extension of degree 24 (see [MN02,
+Thm. 2.9] and [MN02, Table 1]), we see that the characteristic polynomial of π ′ is
+x4 + bqx2 + q 2 for some integer b ∈ {0, ±1, ±2}.
+    The pullback of π ′ by f is απ. Since π 2 = εq and ασ π = πα, this implies that
+                               (αασ )2 + εb αασ + 1 = 0
+in EndK (J). Comparing this identity with (αασ )n = 1, we see that b = −2ε, 2ε, ε, 0
+or −ε, according to n = 1, 2, 3, 4 or 6.                                          
+The isogeny classes A(0,±q) when p 6≡ 1 mod 3. Let C be the curve y 2 = x6 + 1
+over k, and let E be the supersingular elliptic curve y 2 = x3 + 1. The two obvious
+maps from C to E show that the Jacobian J of C is (2, 2)-isogenous to E × E
+over k, so the Frobenius π of J satisfies π 2 = −q.
+  Let ζ ∈ K be a primitive sixth root of unity, and let u be the K-automorphism
+                                  (x, y) 7→ (ζ/x, y/x3 )
+of C. One checks easily that (uσ u)(x, y) = (ζ 4 x, ζ 3 y); hence, (uσ u)3 = ι, so uσ u
+has order 6 and the Jacobian of some twist of C lies in A(0,q) by Proposition 13.4.
+   If ζ is a primitive cube root of unity, the same computation shows that the
+automorphism uσ u has order 3, so the Jacobian of some twist of C lies in A(0,−q) .
+                                                                                     
+
+The isogeny class A(0,−2q) . For this case, we found it simplest to use a direct
+construction involving Kani’s result (Theorem 3.1) combined with Galois descent.
+   Let F be an elliptic curve over Fq2 whose q 2 -Frobenius is equal to q, and let
+  (q)
+F     be its Galois conjugate over Fq . The q 2 -Frobenius acts as the identity on
+the 2-torsion points of E, so all of the 2-torsion points of F are rational over Fq2 .
+Label the nonzero 2-torsion points P , Q, and R, and let P (q) , Q(q) , and R(q) be
+the corresponding points on F (q) .
+   We can easily produce four maximal isotropic subgroups of (F × F (q) )[2] that
+are stable under the action of the Galois group of Fq2 over Fq :
+                        {(0, 0), (P, P (q) ), (Q, Q(q) ), (R, R(q) )},
+                        {(0, 0), (P, P (q) ), (Q, R(q) ), (R, Q(q) )},
+                        {(0, 0), (P, R(q) ), (Q, Q(q) ), (R, P (q) )},
+                        {(0, 0), (P, Q(q) ), (Q, P (q) ), (R, R(q) )}.
+These are the graphs of certain anti-isometries F [2] → F (q) [2]. But the number of
+reducible geometric anti-isometries from F to F (q) is equal to half of the number of
+geometric isomorphisms from F to F (q) , and since we are in characteristic greater
+than 3, there are at most 6 such isomorphisms. Therefore, at least one of the
+34       EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+subgroups G listed above comes from an irreducible anti-isometry, and so there is
+a curve C over Fq2 whose Jacobian is isomorphic to (F × F (q) )/G. Clearly the
+polarized Jacobian of C is isomorphic to its Galois conjugate, so C can be defined
+over Fq . Furthermore, the isogeny Jac CFq2 → F × F (q) descends to give an isogeny
+from Jac C to the restriction of scalars of E. It follows that Jac C lies in the isogeny
+class A(0,−2q) .                                                                       
+The isogeny classes A(0,0) when p 6≡ 1 mod 4. We require two separate arguments
+for this case, one when p ≡ 7 mod 8 and one when p ≡ 3 mod 8.
+   First suppose that p ≡ 7 mod 8. Let C be the curve y 2 = x5 − x. By [IKO86,
+Prop. 1.12] and [IKO86, Rem. 1.4] we see that the Jacobian J of C is k-isogenous
+to the product of two supersingular curves. Let ζ ∈ K be a primitive eighth root
+of unity, and let u be the K-automorphism
+                                (x, y) 7→ (ζ 2 /x, ζy/x3 )
+of C. One checks easily that (uσ u)(x, y) = (−x, ζ 2 y), so that uσ u has order 4 in
+AutK (C). Proposition 13.4 then shows that the Jacobian of some twist of C lies
+in A(0,0) .
+    Now we turn to the case p ≡ 3 mod 8. Let E be the supersingular
+                                                                  √ elliptic curve
+y 2 = x3 + x, let i be the geometric automorphism (x, y) 7→ (−x, −1 y) of E, and
+let α be the automorphism                  
+                                         0 1
+                                         i 0
+                           σ
+of E × E. Note that α α has order 4 in AutK (E × E), so there is a cocycle
+from Gal(K/k) to AutK (E × E) that sends σ to α. Let A be the twist of E × E
+corresponding to the cohomology class in
+                            H 1 (Gal(K/k), AutK (E × E))
+that contains this cocycle .
+   Let π and πA be the q-power Frobenius endomorphisms of E × E and A, respec-
+tively. Checking the list of supersingular isogeny classes over odd-degree extensions
+of finite prime fields of characteristic at least 7 (see [MN02, Thm. 2.9] or the Ap-
+pendix), we see that the characteristic polynomial of πA is x4 + bx2 + q 2 , for some
+integer b. Let f : E × E −→ A be a geometric isomorphism such that α = f −1 f σ .
+The pullback of πA by f is απ, so απ also has characteristic polynomial x4 +bx2 +q 2 .
+From the equalities
+                    π 2 = −q,   ασ π = πα,      and (αασ )2 = −1,
+we see that we must have b = 0, so A lies in the isogeny class A(0,0) .
+   Lemma 13.5 below shows that there are positive integers r and s such that
+pr2 − 2s2 = 1. Let H be the K-endomorphism of E × E given by
+                                                  
+                               pr        s(1 + i)π
+                    H :=                             ∈ Λnprinc ,
+                            −sπ(1 − i)       pr
+and let λ = λ0 H be the corresponding degree-p2 polarization on E × E, where λ0
+is the product principal polarization on E × E. One checks easily that
+                                     H = α† H σ α,
+where x 7→ x† is the Rosati involution on EndK (E × E) corresponding to the
+polarization λ0 , that is, the conjugate-transpose involution. Arguing as in the
+                            JACOBIANS IN ISOGENY CLASSES                                35
+
+
+proof of Proposition 12.4, we see that λ descends to a polarization on A defined
+over k.
+   To complete the proof, we need only find a k-rational αp -subgroup G of A such
+that a(A/G) = 1, for then λ will descend to A/G by Proposition 11.9, and the
+geometrically non-split principally polarized surface (A/G, λ) will be a Jacobian.
+   By Propositions 11.1 and 12.2 (which is equally valid for q nonsquare) we need
+only find [i : j] ∈ P1 (K) \ P1 (Fp2 ) such that [i : j] = αe[iσ : j σ ]. Arguing as in the
+proof of Proposition 12.3, we see that this is always possible if q > p2 . Finally, if
+q = p not all of the q + 1 solutions to [i : j] = α  e[iσ : j σ ] can be defined over Fp2 ;
+in fact, these solutions are fixed points of ασgα, and this transformation would be
+the identity on P1 (Fp2 ). Since ασ α ∈ Aut(H), this would imply ασ α = ±1 by
+Proposition 11.5, in contradiction with the condition (ασ α)2 = −1.                      
+Lemma 13.5. Let p be a prime that is congruent to 3 modulo 8. Then there are
+positive integers r and s such that pr2 − 2s2 = 1.
+                     √
+Proof. Let F = Q( 2p), and let p be the prime ideal of F lying over p. Genus
+                                                               2
+theory shows that the class number of F is odd, √ and since p = (p) is principal, we
+find that p is principal as well, say p = (t + s 2p) for integers t and s that we may
+take to be positive. Then we have t2 − 2ps2 = ±p, so t must be a multiple of p, say
+t = pr. We see that then pr2 − 2s2 = ±1. Considering this equation modulo 8, we
+find that in fact we must have pr2 − 2s2 = 1.                                      
+
+                                     14. Appendix
+   For the sake of completeness we outline a step-by-step procedure that can be used
+to check whether a given monic quartic polynomial f ∈ Z[x] is the Weil polynomial
+of a smooth projective genus-2 curve over a finite field Fq . Our main theorem
+tells when the Weil polynomial for an abelian surface is the Weil polynomial for a
+Jacobian, so mostly what we must do is identify the Weil polynomials of abelian
+surfaces. This has been done in other papers ([Rüc90] and [MN02] for example);
+we are simply restating these results in a convenient form.
+   Write q = pm for a prime p.
+      • Step 1 : Check whether f has the right shape for a Weil polynomial. The
+        complex roots of the Weil polynomial of an abelian variety over Fq have
+                     √
+        magnitude q and come in complex conjugate pairs. A monic quartic
+        polynomial in Z[x] has this property if and only if it has the shape
+                            f = x4 + ax3 + bx2 + qax + q 2 ,
+        with
+                           √           √               a2
+                    |a| ≤ 4 qand 2|a| q − 2q ≤ b ≤        + 2q.
+                                                       4
+      • Step 2 : Check whether f is the Weil polynomial of an abelian surface.
+        Suppose f meets the condition of Step 1, and let
+                  ∆ = a2 − 4(b − 2q) and δ = (b + 2q)2 − 4qa2 .
+           – Ordinary case: vp (b) = 0.
+             In this case the polynomial f is the Weil polynomial of an ordinary
+             abelian surface over Fq . The surface is split or simple according to ∆
+             being a square in Z or not.
+36          EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+             – Mixed case: vp (a) = 0 and vp (b) > 0.
+               The polynomial f is the Weil polynomial of a mixed abelian surface if
+               and only if
+                 vp (b) ≥ m/2 and δ is either 0 or a non-square in Zp .
+               The surface is split or simple according to ∆ being a square in Z or
+               not.
+             – Supersingular case: vp (a) > 0 and vp (b) > 0.
+               The polynomial f is the Weil polynomial of a supersingular split
+               abelian surface if and only if
+                 vp (a) ≥ m/2,      vp (b) ≥ m,and ∆ is a square in Z,
+                                                               √
+                and moreover, if q is a square and we write a = qa′ and b = qb′ , the
+                following two conditions hold:
+                              p 6≡ 1 mod 4,       if b′ = 2,
+                              p 6≡ 1 mod 3,       if a′ 6≡ b′ mod 2.
+                The polynomial f is the Weil polynomial of a simple supersingular
+                abelian surface if and only if (a, b) belongs to the following list :
+
+                                (a, b)      Conditions on p and q
+                                (0, 0)  q is a square and p 6≡ 1 mod 8, or
+                                        q is not a square and p 6= 2
+                                (0, −q) q is a square and p 6≡ 1 mod 12, or
+                                        q is not a square and p 6= 3
+                                 (0, q) q is not a square
+                               (0, −2q) q is not a square
+                                (0, 2q) q is a square and p ≡ 1 mod 4
+                                  √
+                               (± q, q) q is a square and p 6≡ 1 mod 5
+                                 √
+                              (± 2q, q) q is not a square and p = 2
+                                  √
+                             (±2 q, 3q) q is a square and p ≡ 1 mod 3
+                                 √
+                             (± 5q, 3q) q is not a square and p = 5
+
+         • Step 3 : Apply Theorem 1.2. If f is the Weil polynomial of an abelian surface
+           over Fq , one applies Theorem 1.2 to determine if it is the Weil polynomial
+           of a genus-2 curve. Note that in the split case, ∆ is a square in Z and the
+           polynomial x2 + ax + (b − 2q) has two roots s, t ∈ Z, which are the traces
+           of Frobenius of the corresponding elliptic curves.
+
+                                          References
+[GV92]       Gerard van der Geer and Marcel van der Vlugt: Reed-Muller codes and super-
+             singular curves. I. Compositio Math. 84 (1992) 333–367.
+[GGR05]      Josep González, Jordi Guàrdia, and Victor Rotger: Abelian surfaces of GL2 -
+             type as Jacobians of curves, Acta Arith. 116 (2005) 263–287.
+[HI80]       Ki-ichiro Hashimoto and Tomoyoshi Ibukiyama: On class numbers of positive
+             definite binary quaternion Hermitian forms. I, II, III. J. Fac. Sci. Univ. Tokyo Sect.
+             IA Math. 27 (1980) 549–601, 28 (1981) 695–699, 30 (1983) 393–401.
+[Hof91]      Detlev W. Hoffmann: On positive definite Hermitian forms, Manuscripta Math. 71
+             (1991) 399–429.
+                             JACOBIANS IN ISOGENY CLASSES                                   37
+
+
+[How95]  Everett W. Howe: Principally polarized ordinary abelian varieties over finite fields,
+         Trans. Amer. Math. Soc. 347 (1995) 2361–2401.
+[How96]  Everett W. Howe: Kernels of polarizations of abelian varieties over finite fields, J.
+         Algebraic Geom. 5 (1996) 583–608.
+[How01]  Everett W. Howe: Isogeny classes of abelian varieties with no principal polariza-
+         tions, pp. 203–216 in: Moduli of abelian varieties (C. Faber, G. van der Geer and F.
+         Oort, eds.), Progr. Math. 195, Birkhäuser, Basel, 2001.
+[How04]  Everett W. Howe: On the non-existence of certain curves of genus two, Compos.
+         Math. 140 (2004) 581–592.
+[How06]  Everett W. Howe: Supersingular genus-two curves over fields of characteristic three,
+         arXiv:math/0604413v1 [math.NT].
+[HL03]   E.W. Howe and K.E. Lauter: Improved upper bounds for the number of points on
+         curves over finite fields, Ann. Inst. Fourier (Grenoble) 53 (2003) 1677–1737.
+[HLP00]  Everett W. Howe, Franck Leprévost, and Bjorn Poonen: Large torsion sub-
+         groups of split Jacobians of curves of genus two or three, Forum Math. 12 (2000)
+         315–364.
+[HMNR06] Everett W. Howe, D. Maisner, E. Nart, and C. Ritzenthaler: Principally po-
+         larizable isogeny classes of abelian surfaces over finite fields, arXiv:math/0602650v1
+         [math.NT].
+[Ibu89]  Tomoyoshi Ibukiyama: On automorphism groups of positive definite binary quater-
+         nion Hermitian lattices and new mass formula, pp. 301–349 in: Automorphic forms
+         and geometry of arithmetic varieties (K. Hashimoto and Y. Namikawa, eds.), Adv.
+         Stud. Pure Math. 15, Academic Press, Boston, MA, 1989.
+[IKO86]  Tomoyoshi Ibukiyama, Toshiyuki Katsura, and Frans Oort: Supersingular
+         curves of genus two and class numbers, Compositio Math. 57 (1986) 127–152.
+[Igu60]  Jun-ichi Igusa: Arithmetic variety of moduli for genus two, Ann. of Math. (2) 72
+         (1960) 612–649.
+[Ito90]  Hideji Ito: On the number of rational cyclic subgroups of elliptic curves over finite
+         fields, Mem. College Ed. Akita Univ. Natur. Sci. No. 41 (1990) 33–42.
+[Kan97]  Ernst Kani: The number of curves of genus two with elliptic differentials, J. Reine
+         Angew. Math. 485 (1997) 93–121.
+[KO87]   Toshiyuki Katsura and Frans Oort: Families of supersingular abelian surfaces,
+         Compositio Math. 62 (1987) 107–167.
+[Lau00]  Kristin Lauter: Non-existence of a curve over F3 of genus 5 with 14 rational points,
+         Proc. Amer. Math. Soc. 128 (2000), 369–374.
+[Lau02]  Kristin Lauter with an appendix by Jean-Pierre Serre: The maximum or min-
+         imum number of rational points on genus three curves over finite fields, Compositio
+         Math. 134 (2002) 87–111.
+[Mai04]  Daniel Maisner, Superficies abelianas como jacobianas de curvas en cuerpos finitos,
+         thesis, Universitat Autònoma de Barcelona, 2004.
+[MN02]   Daniel Maisner and Enric Nart with an appendix by Everett W. Howe:
+         Abelian surfaces over finite fields as Jacobians, Experiment. Math. 11 (2002) 321–
+         337.
+[MN07]   Daniel Maisner and Enric Nart: Zeta functions of supersingular curves of genus 2,
+         Canad. J. Math. 59 (2007) 372–392.
+[MV05]   Gary McGuire and José Felipe Voloch: Weights in codes and genus 2 curves,
+         Proc. Amer. Math. Soc. 133 (2005) 2429–2437.
+[Mil86]  J.S. Milne: Abelian varieties, pp. 103–150 in: Arithmetic geometry (G. Cornell and
+         J. H. Silverman, eds.), Springer-Verlag, New York, 1986.
+[Oda69]  Tadao Oda: The first de Rham cohomology group and Dieudonné modules, Ann.
+         Sci. École Norm. Sup. (4) 2 (1969) 63–135.
+[Oor75]  Frans Oort: Which abelian surfaces are products of elliptic curves?, Math. Ann. 214
+         (1975) 35–47.
+[Rei03]  I. Reiner: Maximal orders (corrected reprint of the 1975 original), London Math.
+         Soc. Monogr. (N.S.) 28, The Clarendon Press, Oxford University Press, Oxford, 2003.
+[Rüc90] Hans-Georg Rück: Abelian surfaces and Jacobian varieties over finite fields, Com-
+         positio Math. 76 (1990) 351–366.
+38        EVERETT W. HOWE, ENRIC NART, AND CHRISTOPHE RITZENTHALER
+
+
+[Sch87]    René Schoof: Nonsingular plane cubic curves over finite fields, J. Combin. Theory
+           Ser. A 46 (1987) 183–211.
+[Ser94]    Jean-Pierre Serre: Cohomologie Galoisienne (fifth edition), Lecture Notes in
+           Math. 5, Springer-Verlag, Berlin, 1994.
+[Shi63]    Goro Shimura: Arithmetic of alternating forms and quaternion hermitian forms, J.
+           Math. Soc. Japan 15 (1963) 33–65.
+[Tat66]    John Tate: Endomorphisms of abelian varieties over finite fields, Invent. Math. 2
+           (1966) 134–144.
+[Tat68]    John Tate: Classes d’isogénie des variétés abéliennes sur un corps fini (d’après T.
+           Honda), Exp. 352, pp. 95–110 in: Séminaire Bourbaki vol. 1968/69 Exposés 347–363,
+           Lecture Notes in Math. 179, Springer-Verlag, Berlin-New York, 1971.
+[Wat69]    William C. Waterhouse: Abelian varieties over finite fields, Ann. Sci. École Norm.
+           Sup. (4) 2 (1969) 521–560.
+
+   Center for Communications Research, 4320 Westerra Court, San Diego, CA 92121-
+1967, USA.
+   E-mail address: however@alumni.caltech.edu
+   URL: http://www.alumni.caltech.edu/~however/
+
+  Departament de Matemàtiques, Universitat Autònoma de Barcelona, Edifici C, 08193
+Bellaterra, Barcelona, Spain.
+  E-mail address: nart@mat.uab.es
+
+  Institut de Mathématiques de Luminy, UMR 6206 du CNRS, Luminy, Case 907, 13288
+Marseille, France.
+  E-mail address: ritzenth@iml.univ-mrs.fr
+

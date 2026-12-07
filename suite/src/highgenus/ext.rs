@@ -37,7 +37,7 @@ impl Fq {
         debug_assert!(pi.is_monic() && pi.deg() >= 1);
         debug_assert!(pi.is_irreducible(&f));
         let d = pi.degree().unwrap_or(0) as u32;
-        let q = BigUint::from(f.p()).pow(d);
+        let q = f.q_big().pow(d);
         Self { f, pi, q }
     }
 
@@ -304,6 +304,19 @@ impl ExtPoly {
             acc = k.add(&k.mul(&acc, a), c);
         }
         acc
+    }
+
+    /// The number of distinct roots in `F_q`: `deg gcd(f, t^q − t)` (no
+    /// splitting).
+    pub fn distinct_root_count(&self, k: &Fq) -> usize {
+        if self.deg() < 1 {
+            return 0;
+        }
+        let m = self.monic(k);
+        let t = Self::t_pow(1);
+        let tq = t.powmod(&k.q, &m, k);
+        let g = m.gcd(&tq.sub(&t, k), k);
+        g.deg().max(0) as usize
     }
 
     /// All distinct roots in `F_q` of this polynomial (any degree ≥ 1).
