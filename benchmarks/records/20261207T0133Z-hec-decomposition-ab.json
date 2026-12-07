@@ -1,7 +1,40 @@
 {
   "branch": "claude/hec-decomposition-code-g3",
   "closed_utc": null,
-  "commands": [],
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "NBS=42 44",
+        "CELL_TIMEOUT=600",
+        "SEEDS=2774241562",
+        "REPLAY_SEEDS=",
+        "ARMS=arm2_a0.6_L1 arm2_a0.6_L2 arm2_a0.667_L1 arm2_a0.667_L2 arm2_a0.7_L1 arm2_a0.7_L2",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/ab/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T02:06:42+00:00",
+      "wall_s": 3522.062
+    },
+    {
+      "argv": [
+        "env",
+        "SEEDS=2774241562",
+        "REPLAY_SEEDS=",
+        "ARMS=arm2_a0.75_L2 arm2_a0.8_L2",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/ab/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T03:06:08+00:00",
+      "wall_s": 186.902
+    }
+  ],
   "commit": "842f8f8b05d0d7bd100dfa88aa06f98fdb91e594",
   "commit_dirty": false,
   "created_utc": "2026-12-07T01:33:21+00:00",
