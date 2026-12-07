@@ -65,6 +65,12 @@ pub trait Foldable: IndexCalculusCurveExt {
     fn orbit_fold(&self, _n: &BigUint, _d1: &Self::Elem) -> Result<super::orbit::OrbitFold, String> {
         Err("this curve model has no x-scaling automorphism of order 7".into())
     }
+    /// `ρ(e)` for `ρ = ι∘σ : (x, y) ↦ (ζ₇x, y)` (order 7), the map the class
+    /// walk of `--rho-automorphism` applies; only called when
+    /// [`Foldable::orbit_fold`] succeeded.
+    fn orbit_rho_map(&self, _of: &super::orbit::OrbitFold, e: &Self::Elem) -> Self::Elem {
+        e.clone()
+    }
 }
 
 // ── The automorphism per model ─────────────────────────────────────────
@@ -98,6 +104,14 @@ impl Foldable for HyperellipticCurve {
         d1: &<Self as JacobianGroup>::Elem,
     ) -> Result<super::orbit::OrbitFold, String> {
         super::orbit::OrbitFold::detect(self, n, d1)
+    }
+
+    fn orbit_rho_map(
+        &self,
+        of: &super::orbit::OrbitFold,
+        e: &<Self as JacobianGroup>::Elem,
+    ) -> <Self as JacobianGroup>::Elem {
+        self.neg(&of.sigma(&self.field, e))
     }
 }
 

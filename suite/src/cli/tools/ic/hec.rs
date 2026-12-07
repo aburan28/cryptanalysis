@@ -235,6 +235,13 @@ struct IcArgs {
     /// measured time per operation and c_J); do not run the walk.
     #[arg(long)]
     rho_predict_only: bool,
+    /// With `hec rho`: walk on classes under the order-7 automorphism
+    /// (x, y) -> (zeta7 x, y) as well as the negation map (class size 14), and
+    /// let the cost model divide by sqrt 7 more and add 7 applications per
+    /// step. y^2 = f(x) with f(zeta7 x) = f(x), q = 1 mod 7, prime group order;
+    /// refused with the reason otherwise. Off by default.
+    #[arg(long)]
+    rho_automorphism: bool,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -486,6 +493,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         decomp_fold: ic.decomp_fold,
         decomp_fold14: ic.decomp_fold14,
         rho_predict_only: ic.rho_predict_only,
+        rho_automorphism: ic.rho_automorphism,
     })
 }
 

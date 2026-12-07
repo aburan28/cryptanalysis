@@ -4036,6 +4036,12 @@ pub struct RunParams {
     /// `c_J`) and do not run the walk. For sizes where a full rho run does not
     /// fit the budget; the prediction is the same one a full run reports.
     pub rho_predict_only: bool,
+    /// `hec rho` (`--rho-automorphism`): rho walks on classes under the order-7
+    /// automorphism `ρ : (x, y) ↦ (ζ₇x, y)` as well as the negation map (class
+    /// size 14), and the cost model divides by `√7` more and adds seven
+    /// applications of `ρ` per step. Needs the curve of [`OrbitFold`];
+    /// refused with the reason otherwise. Off by default.
+    pub rho_automorphism: bool,
 }
 
 /// Default cap on the factor base when the order must come from the
@@ -4082,6 +4088,7 @@ impl Default for RunParams {
             decomp_fold: false,
             decomp_fold14: false,
             rho_predict_only: false,
+            rho_automorphism: false,
         }
     }
 }
@@ -4127,13 +4134,15 @@ fn seconds_per_op<C: JacobianGroup>(curve: &C, a: &C::Elem, b: &C::Elem) -> f64 
 
 /// The rho prediction for a planted instance; `Err` with the numbers when
 /// it is above `params.max_seconds` and `params.force` is off.
-fn rho_feasibility<C: IndexCalculusCurveExt>(
+fn rho_feasibility<C: IndexCalculusCurveExt + fold::Foldable>(
     curve: &C,
     planted: &Planted<C::Elem>,
     negation_map: bool,
     aut_order: u32,
+    orbit: Option<&OrbitFold>,
     params: &RunParams,
 ) -> Result<Value, String> {
+    let aut_order = if orbit.is_some() { super::orbit::X_ORDER as u32 } else { aut_order };
     let m = aut_order.max(1) as f64;
     let ops = rho_expected_ops(&planted.n, negation_map) / m.sqrt();
     let per_op = seconds_per_op(curve, &planted.d1, &planted.d2);
@@ -4142,7 +4151,10 @@ fn rho_feasibility<C: IndexCalculusCurveExt>(
         let t = Instant::now();
         let mut e = planted.d1.clone();
         for _ in 0..16 {
-            e = curve.frobenius(&e);
+            e = match orbit {
+                Some(of) => curve.orbit_rho_map(of, &e),
+                None => curve.frobenius(&e),
+            };
         }
         std::hint::black_box(&e);
         t.elapsed().as_secs_f64() / 16.0
@@ -4156,6 +4168,7 @@ fn rho_feasibility<C: IndexCalculusCurveExt>(
         "expected_group_ops": ops, "log2_expected_group_ops": ops.log2(),
         "seconds_per_group_op": per_op, "seconds_per_frobenius": per_aut,
         "class_size": if negation_map { 2.0 * m } else { m },
+        "automorphism": if orbit.is_some() { "x-scaling rho of order 7 (--rho-automorphism)" } else if aut_order > 1 { "Frobenius" } else { "none" },
         "predicted_seconds": seconds,
         "limit_seconds": params.max_seconds, "over_limit": refused, "forced": refused && params.force,
         "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map, / sqrt m on Frobenius classes of order m; time per step = one group operation (64 additions measured) + m Frobenius applications",
@@ -4508,6 +4521,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             pl,
             prep.m == 2,
             aut_order(&prep, params),
+            rho_orbit(&prep, pl, params)?.as_ref(),
             params,
         )?),
         _ => None,
@@ -6065,17 +6079,18 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldab
 
 /// Pollard rho on the planted instance, after the feasibility check
 /// (`plan`, when the caller already made it).
-fn rho_section<C: IndexCalculusCurveExt>(
+fn rho_section<C: IndexCalculusCurveExt + fold::Foldable>(
     prep: &Prepared<C>,
     planted: &Planted<C::Elem>,
     params: &RunParams,
     plan: Option<Value>,
 ) -> Result<Value, String> {
     let kummer = prep.m != 2;
-    let m = aut_order(prep, params);
+    let orbit = rho_orbit(prep, planted, params)?;
+    let m = if orbit.is_some() { super::orbit::X_ORDER as u32 } else { aut_order(prep, params) };
     let plan = match plan {
         Some(v) => v,
-        None => rho_feasibility(&prep.curve, planted, !kummer, m, params)?,
+        None => rho_feasibility(&prep.curve, planted, !kummer, m, orbit.as_ref(), params)?,
     };
     let t_rho = Instant::now();
     let ops0 = prep.curve.group_ops();
@@ -6086,11 +6101,20 @@ fn rho_section<C: IndexCalculusCurveExt>(
         negation_map: !kummer,
         ..Default::default()
     };
-    let map = |e: &C::Elem| prep.curve.frobenius(e);
-    let aut = (m > 1).then(|| Automorphism {
-        map: &map,
-        lambda: prep.frobenius.as_ref().expect("m > 1").lambda.clone(),
-        order: m,
+    let map_frobenius = |e: &C::Elem| prep.curve.frobenius(e);
+    let map_orbit = |e: &C::Elem| prep.curve.orbit_rho_map(orbit.as_ref().expect("orbit"), e);
+    let aut = (m > 1).then(|| match &orbit {
+        // ρ = σ⁸ acts on ⟨D₁⟩ as μ⁸ (a primitive 7th root of unity mod N).
+        Some(of) => Automorphism {
+            map: &map_orbit,
+            lambda: BigUint::from(of.weight(8)),
+            order: m,
+        },
+        None => Automorphism {
+            map: &map_frobenius,
+            lambda: prep.frobenius.as_ref().expect("m > 1").lambda.clone(),
+            order: m,
+        },
     });
     let res = pollard_rho_classes(
         &prep.curve,
@@ -6106,7 +6130,11 @@ fn rho_section<C: IndexCalculusCurveExt>(
     let automorphism = (m > 1).then(|| {
         json!({
             "frobenius_order": m,
-            "lambda": prep.frobenius.as_ref().map(|f| f.lambda.to_string()),
+            "orbit_automorphism": orbit.as_ref().map(|of| of.describe()),
+            "lambda": match &orbit {
+                Some(of) => Some(of.weight(8).to_string()),
+                None => prep.frobenius.as_ref().map(|f| f.lambda.to_string()),
+            },
             "class_size": if rp.negation_map { 2 * m } else { m },
         })
     });
@@ -6203,6 +6231,25 @@ fn field_ops_json(ic_phases: Option<[FieldOps; 3]>, rho: &Value, cj: Value) -> V
 }
 
 /// Order of the Frobenius used by the rho walk (1 = none).
+/// The order-14 fold's data for the matched rho (`--rho-automorphism`), or why
+/// it does not apply. Never combined with the Frobenius class walk.
+fn rho_orbit<C: IndexCalculusCurveExt + fold::Foldable>(
+    prep: &Prepared<C>,
+    planted: &Planted<C::Elem>,
+    params: &RunParams,
+) -> Result<Option<OrbitFold>, String> {
+    if !params.rho_automorphism {
+        return Ok(None);
+    }
+    if aut_order(prep, params) > 1 {
+        return Err("usage: --rho-automorphism and the Frobenius class walk are alternatives; give --no-frobenius".into());
+    }
+    prep.curve
+        .orbit_fold(&planted.n, &planted.d1)
+        .map(Some)
+        .map_err(|e| format!("usage: --rho-automorphism does not apply to this instance: {e}"))
+}
+
 fn aut_order<C: JacobianGroup>(prep: &Prepared<C>, params: &RunParams) -> u32 {
     match &prep.frobenius {
         Some(f) if params.frobenius => f.order,
@@ -6211,7 +6258,7 @@ fn aut_order<C: JacobianGroup>(prep: &Prepared<C>, params: &RunParams) -> u32 {
 }
 
 /// Rho alone on a planted instance: no factor base, no relations.
-fn run_rho_only<C: IndexCalculusCurveExt + ElemJson>(
+fn run_rho_only<C: IndexCalculusCurveExt + ElemJson + fold::Foldable>(
     prep: Prepared<C>,
     params: &RunParams,
     plan: Option<Value>,
