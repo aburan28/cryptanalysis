@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Implement Rust ECC2K-130 checkpoint access (Codex, started 2026-12-07, branch feat/ecc2k130-rust-checkpoint)
+
 - [x] Native ECC2K-130 checkpoint basis compatibility (Codex, started 2026-12-07, branch feat/ecc2k130-native-basis) PR #2391
 
 - [x] Run fixed IC collection continuously by default (Codex, started 2026-12-07, branch fix/fixed-ic-continuous) PR #2388
