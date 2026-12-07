@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.26](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.25...cryptanalysis-v0.1.26) (2026-12-07)
+
+
+### Bug Fixes
+
+* build and install the complete CLI with make ([4c92cd8](https://github.com/isogeny-labs/cryptanalysis/commit/4c92cd8a75d15e283b9909dc174acbba66ef4ecb))
+* build and install the complete CLI with make ([6b9d743](https://github.com/isogeny-labs/cryptanalysis/commit/6b9d74371e49a7583b91264f426558dd2b5c8d09))
+
+
+### Performance
+
+* limit wide division to possible quotient bits ([37b579c](https://github.com/isogeny-labs/cryptanalysis/commit/37b579c0c7345de6c3279b13ab1a1deb72314324))
+* limit wide division to possible quotient bits ([842a7a2](https://github.com/isogeny-labs/cryptanalysis/commit/842a7a2e5a3ec3caf5e3daeff287137076899490))
+* reduce work in finite-field elimination ([acca758](https://github.com/isogeny-labs/cryptanalysis/commit/acca758efeb905e0e993b503f8d1b5185bb7a7b9))
+* reduce work in finite-field elimination ([41925ed](https://github.com/isogeny-labs/cryptanalysis/commit/41925ed0b6a754abfb0029a087f2ca4a06594e1a))
+
 ## [0.1.25](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.24...cryptanalysis-v0.1.25) (2026-11-29)
 
 
