@@ -178,10 +178,13 @@ def main():
             if not have:
                 continue
             nm = sum(1 for r in have if r["status"] == "not_measured")
+            incomplete = len(have) < len(rs)
             bad = [r for r in have if r["status"] != "ok" or (arm != "rho" and r.get("verified") is not True)
                    or (arm == "rho" and r.get("verified") is not True)]
             gate_bad = any(not out["gates"].get(f"{nb}/{s}", {"ok": True})["ok"] for s in seeds)
-            if nm:
+            if incomplete:
+                st = "incomplete"
+            elif nm:
                 st = "not measured"
             elif bad or gate_bad:
                 st = "FAILED"
