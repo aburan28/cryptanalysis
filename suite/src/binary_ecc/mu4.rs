@@ -8,7 +8,7 @@
 //! to handle their exceptional divisors, and does not implement the paper's
 //! constant-time Montgomery ladder or claim its operation counts.
 //!
-//! ```
+//! ```text
 //! use cryptanalysis_suite::binary_ecc::{curve::BinaryCurve, mu4::TwistedMu4};
 //! use num_bigint::BigUint;
 //! let curve = BinaryCurve::sect163r2();
