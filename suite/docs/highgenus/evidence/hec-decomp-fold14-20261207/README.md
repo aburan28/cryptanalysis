@@ -15,40 +15,44 @@ replay) and 79 pilot runs. Code under test: `--decomp-fold14`, `--rho-automorphi
 | **F2**, order-14 fold vs the walk baseline (nb ≤ 48) | **holds at nb 40, 42, 44, 46, 48** (3 of 3 seeds) | **Measured improvement over the walk baseline at nb 40-48** (rho gap below). Order-14 / walk: total 0.029, 0.006, 0.004, 0.003, 0.002 and wall 0.062, 0.011, 0.006, 0.004, 0.003. The walk was not run above nb 48. |
 | **F4**, order-14 fold vs the automorphism-matched model `rhopa`, **registered headline sizes nb 48 and 52** | **both lower and robust at nb 48 and 52**, and at the other five sizes | **Measured improvement over the automorphism-matched rho model at nb 40, 42, 44, 46, 48, 50, 52** (the two registered headline sizes are nb 48 and 52). nb 48: total 0.134 of the model (per seed 0.133, 0.143, 0.136), wall 0.082 (0.080, 0.087, 0.080); S₈ 0.27, S₃₂ 0.43. nb 52: total 0.120 (0.120, 0.123, 0.115), wall 0.079 (0.077, 0.057, 0.102); S₈ 0.19, S₃₂ 0.28. The tightest robust case is nb 40: total 0.241, wall 0.123, S₃₂ 0.86. |
 | **F3**, order-14 fold vs the negation-map model `rhop` (reported) | both lower and robust at all seven sizes | nb 48: total 0.051, wall 0.047; nb 52: total 0.045, wall 0.048. All sizes in T3. |
-| **F3m / F4m**, secondary, vs the measured walks | `rhoa` (14-class walk, nb 40-52): both lower at all seven sizes. `rho` (negation-map walk): both lower at nb 40-46; **nb 48 not measured, nb 50 and 52 not run** | Described, never a verdict. Order-14 / measured `rhoa`: total 0.231, 0.319, 0.191, 0.102, 0.078, 0.069, 0.065 and wall 0.126, 0.167, 0.106, 0.067, 0.051, 0.044, 0.052 at nb 40..52 (3 seeds, a walk is heavy-tailed). |
-| **F5**, scaling against realized q (OLS slope of log y on log q, seed-bootstrap 95%, B = 2000) | order-14 headline **total slope 1.25 (1.24-1.26)** against `rhopa`'s and `rhop`'s **1.50 (1.50-1.50)**; **wall slope 1.39 (1.37-1.41)** against `rhopa` 1.51 (1.41-1.60) and `rhop` 1.54 (1.44-1.64) | The registered test ("grows more slowly than a rho model": upper end of the arm's interval below the lower end of the model's) **passes for the order-14 headline, in total and in wall, against both models**. The ± headline's total slope is 1.50 (1.48-1.52): it does not pass. The walk's slopes are 2.47 (total) and 2.74 (wall), nb 40-48. Seven sizes, three seeds, toy sizes: these are fitted slopes over nb 40-52, not an asymptotic claim. |
-| **F6**, gap to rho | every arm and size in T2 | Headline order-14 / `rhopa`, total: 0.24, 0.22, 0.18, 0.15, 0.13, 0.14, 0.12 and wall: 0.12, 0.10, 0.09, 0.09, 0.08, 0.08, 0.08 at nb 40..52. Distance remaining to matched rho **in this engine, on this family, at these sizes: none** (the ratio is below 1 and falls with size). |
-| **C**, confirmatory: fixed ± fold `arm2f_a0.75_L2` vs `rhop` (nb 40-48) | **both lower at all five sizes** (median); at nb 44 the wall is lower in 2 of 3 seeds | The predecessor's post hoc observation **replicates on fresh seeds, now with single-thread linear algebra**: total / model 0.811, 0.756, 0.660, 0.842, 0.818 and wall / model 0.881, 0.895, 0.968, 0.715, 0.607 at nb 40..48 (nb 50: 0.778 · 0.614, nb 52: 0.752 · 0.513 reported). |
+| **F3m / F4m**, secondary, vs the measured walks | `rhoa` (14-class walk, nb 40-52): both lower at all seven sizes. `rho` (negation-map walk): both lower at nb 40-46; **nb 48 not measured, nb 50 and 52 not run** | Described, never a verdict. Order-14 / measured `rhoa`: total 0.231, 0.319, 0.191, 0.102, 0.078, 0.069, 0.065 and wall 0.126, 0.167, 0.106, 0.067, 0.051, 0.044, 0.052 at nb 40..52 (3 seeds, a walk is heavy-tailed). **Not in every seed:** at nb 52, seed 1747962035, the headline is 1.74× that walk's total and 1.70× its wall, the walk having used 0.06× the model's group operations; per-seed values are in T9. |
+| **F5**, scaling against realized q (OLS slope of log y on log q, seed-bootstrap 95%, B = 2000) | order-14 headline **total slope 1.25 (1.24-1.26)** against `rhopa`'s and `rhop`'s **1.50 (1.50-1.50)**; **wall slope 1.39 (1.37-1.41)** against `rhopa` 1.51 (1.41-1.60) and `rhop` 1.54 (1.44-1.64) | The registered test ("grows more slowly than a rho model": upper end of the arm's interval below the lower end of the model's) **passes for the order-14 headline in total against both models** (0.23 between the interval ends against `rhopa`) **and in wall against both, but the wall test against `rhopa` passes by only 0.0009 between interval ends (1.4120 against 1.4128)**: at the margin of the bootstrap noise, with a model wall that carries about 2× timing noise. Against `rhop` the wall margin is 0.025. The ± headline's total slope is 1.50 (1.48-1.52) and does not pass, but its wall slope 1.30 (1.27-1.33) passes the same wall test and is lower than the order-14 headline's 1.39, so the wall test does not separate the two folds. The walk's slopes are 2.47 (total) and 2.74 (wall), nb 40-48. Seven sizes, three seeds, toy sizes: fitted slopes over nb 40-52, not an asymptotic claim. |
+| **F6**, gap to rho | every arm and size in T2 | Headline order-14 / `rhopa`, total: 0.24, 0.22, 0.18, 0.15, 0.13, 0.14, 0.12 and wall: 0.12, 0.10, 0.09, 0.09, 0.08, 0.08, 0.08 at nb 40..52. Distance remaining to matched rho **in this engine, on this family, at these sizes: none** (the ratios are below 1 at every size; the wall ratio falls with size, the total ratio is not monotone: 0.134 at nb 48 and 0.139 at nb 50, where the headline α changes). |
+| **C**, confirmatory: fixed ± fold `arm2f_a0.75_L2` vs `rhop` (nb 40-48) | **both lower at all five sizes** (median); at nb 44 the wall is lower in 2 of 3 seeds | The predecessor's post hoc observation **holds on fresh seeds by the F3 wording (both lower in the median), now with single-thread linear algebra; the margins are thin at nb 44 (wall 0.968, lower in 2 of 3 seeds) and at nb 40-42 (S₃₂ 0.99 and 0.92)**: total / model 0.811, 0.756, 0.660, 0.842, 0.818 and wall / model 0.881, 0.895, 0.968, 0.715, 0.607 at nb 40..48 (nb 50: 0.778 · 0.614, nb 52: 0.752 · 0.513 reported). |
 | P1 (columns ± / order-14 in [6, 8]) | **holds** | 6.99-7.00 at every size: the orbit base is 7× smaller than the ± base, as the algebra says. |
 | P2 (fixed α 0.75 order-14 / ± total in [0.08, 0.30]) | **holds** | 0.187, 0.178, 0.158, 0.107, 0.100, 0.092, 0.083 at nb 40..52. |
 | P3 (headline total / `rhopa` ≤ 0.5 at nb 48 and 52) | **holds** | 0.134 and 0.120. |
 | P4 (linear algebra ≤ 15% of the headline total) | **holds** | 1.8%, 4.0%, 3.4%, 5.2%, 9.5%, 6.8%, 11.8% at nb 40..52. |
 | P5 (headline total slope below `rhopa`'s) | **holds** | 1.25 against 1.50. |
 
+Ratios in F1 and F2 are medians of per-seed ratios; F3, F4, F6 and the T1/T2 ratios are ratios of medians (they can differ in the third digit, e.g. F1 total at nb 44: 0.107 as a median of ratios, 0.111 from the T1 medians). Per-seed ratios are in `summary.json` and T4/T9.
+
 The predictions were **not blind**: a non-study seed was run before the PREREG was frozen (disclosed in it), and all five hold. They are reported, not rules.
 
 ## What this is, and what it is not
 
-**What it is.** On the family `y² = c(x⁷ + a)` the order-14 automorphism σ = ι∘ρ cuts the decomposition system's columns by 7 relative to the ± fold
-(P1: 6.99-7.00), the counted products by 9-17× (F1, total 0.060-0.112) and the single-thread wall by 10-21× (0.047-0.095). Linear algebra, 99.6% of
+**What it is.** On the family `y² = c(x⁷ + a)` (every measured instance has c = 1) the order-14 automorphism σ = ι∘ρ cuts the decomposition system's columns by 7 relative to the ± fold
+(P1: 6.99-7.00). For the pilot-selected headline arms it cuts the counted products by 9-17× (F1, total 0.060-0.112) and the single-thread wall by 10-21× (0.047-0.095); for the
+selection-free fixed α 0.75 pair the products are cut by 5-12× (P2, 0.083-0.187) and the wall by 7-10× (0.100-0.145, nb 44 the smallest). Linear algebra, 99.6% of
 the walk's counted products at nb 48 and 51% of the ± fold's at nb 52, is 12% of the order-14 fold's at nb 52. Against both matched Pollard rho models
 the headline arm has fewer counted field products **and** less wall time at every size from nb 40 to nb 52, in the median and in 3 of 3 seeds, robust to
 the registered inversion weights. By the owner's success criterion this is a verified, measured improvement over the current index-calculus baseline
-(the walk: total 0.002-0.029x, wall 0.003-0.062x) and over the previous best arm (the ± fold), and by the registered F4 rule over matched rho at the sizes named.
+(the walk: total 0.002-0.029x, wall 0.003-0.062x) and over the previous best arm (the ± fold), and by the registered F4 rule over the automorphism-matched rho model at the sizes named.
 
 **What it is not.**
 
 - **One family.** The order-14 automorphism group exists for `y² = c(x⁷ + a)` only. Nothing here is a claim about generic genus-3 hyperelliptic
-  curves, plane quartics, or any curve without this group. The instances are toy, synthetic public benchmark instances (N ≈ 2⁴⁰..2⁵⁵).
+  curves, plane quartics, or any curve without this group. The instances are toy, synthetic public benchmark instances: realized group orders 2⁴³ (nb 40) to 2⁵⁵ (nb 52) over F_q with q from about 1.7e4 to 2.6e5, all of the form `y² = x⁷ + a`.
 - **Not an asymptotic claim.** The fitted slopes cover nb 40-52. Asymptotically, genus-3 index calculus is already below rho's q^1.5 in the literature
   (as recalled, `[pcc:unverified]`: the double-large-prime variants run in about q^(2-2/g), that is q^(4/3), against rho's q^(g/2) = q^1.5; the research-kb server was
-  unreachable and this was not looked up), so a crossover at some size is expected. What this study measures is **the constant factor inside this engine at
+  unreachable and this was not looked up). What this study measures is **the constant factor inside this engine at
   these sizes**, and that the symmetry of this family moves it a long way.
 - **Not a novelty claim.** Orbit-reduced factor bases under automorphisms are in the literature (Faugère-Gaudry-Huot-Renault 2014; Tsakou-Ionica 2021), known here
   only as search snippets and not read. The contribution is this implementation's measured cost against the stated baselines.
 - **The rho models are models.** `rhop` is √(πN/2)/√2 group operations (negation map); `rhopa` divides by a further √7 (class size 14). Each is multiplied by
-  the measured field products per group addition (234 products and 11 inversions, `c_j`). Their wall is a 64-addition timing that varies 1.9× run to run
-  (2.70e-6 to 5.25e-6 s per operation). The measured 14-class walks (F4m) agree in direction, with three seeds each.
+  the measured field products per group addition (234 products and 11 inversions, `c_j`). Their wall is a 64-addition timing that varies 2.0× across runs
+  (2.65e-6 to 5.25e-6 s per group operation, `rhop` and `rhopa` runs together). The measured walks are only a partial check: with three seeds each, the measured negation-map walks used 1.9-14.3× the model's group
+  operations in the 12 seeds of the cells that were measured (nb 40-46) and the measured 14-class walks 0.06-2.1×, and they are below the headline in the median at every size but not in every seed (T9).
 
 ## Results (medians over the 3 seeds at each size; no replacement seed was needed, `summary_as_frozen.json` equals `summary.json` apart from its mode label)
 
@@ -120,7 +124,7 @@ adds; at nb 40 the extension point ran and lost to α 0.90. The fixed α 0.75 ar
 | 50 | 0.189 · 0.109: **both lower**, robust: True (S8: 0.29, S32: 0.41) | 0.778 · 0.614: **both lower**, robust: True (S8: 0.71, S32: 0.62) | not computed: rho absent | 0.069 · 0.044: both lower |
 | 52 | 0.165 · 0.092: **both lower**, robust: True (S8: 0.24, S32: 0.32) | 0.752 · 0.513: **both lower**, robust: True (S8: 0.67, S32: 0.56) | not computed: rho absent | 0.065 · 0.052: both lower |
 
-### T4 (per seed) is in [`tables.md`](tables.md)
+### T4 (per seed) and T9 (per seed against the measured walks) are in [`tables.md`](tables.md)
 
 ### T5: scaling (F5)
 
@@ -174,34 +178,33 @@ collection is now the binding stage**: about two thirds of the wall at nb 52 (12
 - cells not ok: {'48/rho': 'not measured'}
 - summary mode: **rule**; seeds by nb: {'40': [3698599408, 386856133, 1747962035], '42': [3698599408, 386856133, 1747962035], '44': [3698599408, 386856133, 1747962035], '46': [3698599408, 386856133, 1747962035], '48': [3698599408, 386856133, 1747962035], '50': [3698599408, 386856133, 1747962035], '52': [3698599408, 386856133, 1747962035]}; (nb, seed) with no instance: none
 
-### Supplement S1-S3 (post hoc, descriptive; not decision rules): what the registered `total` leaves out
+### Supplement S1-S3 (post hoc, descriptive; not decision rules): how far the comparison leans on the factor-base charge and on inversions
 
-[`supplement.md`](supplement.md) has every row. The registered `total` is `linear_algebra.stats.mulmods + field_ops.index_calculus.mul`; it excludes the
-`field_ops.factor_base` counters and converts no inversion into products (PREREG disclosure (a), (d)). The supplement charges them. For the headline
-order-14 arm against `rhopa`:
+[`supplement.md`](supplement.md) has every row. **The registered total already contains the factor-base counters.** On all 106 runs that carry the three counters,
+`field_ops.index_calculus.{mul,inv}` = `factor_base.{mul,inv}` + `relations.{mul,inv}` exactly, so `total` = `linear_algebra.stats.mulmods` + `index_calculus.mul` includes the
+factor-base products and the registered S_w includes the factor-base inversions (PREREG disclosure (d): the plan's place count is charged to every arm). An earlier draft of this supplement and
+README added them a second time; an independent fact-check found it and it is corrected here. For the headline order-14 arm against `rhopa`:
 
-| nb | registered total / model | + factor-base products | inversions (IC + FB) / model | ratio at inversion weight 8 | at 32 | break-even weight I\* | wall / model (registered) | wall / model (pooled s per op) |
+| nb | total / model (registered) | (total − FB products) / model | inversions (index_calculus, incl. FB) / model | ratio at inversion weight 8 | at 32 | break-even weight I\* | wall / model (registered) | wall / model (pooled) |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 40 | 0.241 | 0.314 | 2.39 | 0.88 | 1.56 | 11 | 0.123 | 0.196 |
-| 42 | 0.217 | 0.291 | 2.41 | 0.87 | 1.56 | 11 | 0.105 | 0.170 |
-| 44 | 0.178 | 0.227 | 1.64 | 0.61 | 1.07 | 26 | 0.090 | 0.148 |
-| 46 | 0.147 | 0.184 | 1.24 | 0.47 | 0.82 | 71 | 0.088 | 0.139 |
-| 48 | 0.134 | 0.170 | 1.18 | 0.45 | 0.78 | 99 | 0.082 | 0.131 |
-| 50 | 0.139 | 0.166 | 0.94 | 0.38 | 0.63 | none (below at every weight) | 0.081 | 0.132 |
-| 52 | 0.120 | 0.140 | 0.68 | 0.29 | 0.46 | none (below at every weight) | 0.079 | 0.142 |
+| 40 | 0.241 | 0.168 | 1.27 | 0.52 | 0.86 | 60 | 0.123 | 0.121 |
+| 42 | 0.217 | 0.142 | 1.26 | 0.50 | 0.85 | 63 | 0.105 | 0.105 |
+| 44 | 0.178 | 0.128 | 0.87 | 0.37 | 0.60 | none (below at every weight) | 0.090 | 0.091 |
+| 46 | 0.147 | 0.109 | 0.67 | 0.29 | 0.46 | none (below at every weight) | 0.088 | 0.086 |
+| 48 | 0.134 | 0.099 | 0.63 | 0.27 | 0.43 | none (below at every weight) | 0.082 | 0.081 |
+| 50 | 0.139 | 0.111 | 0.51 | 0.24 | 0.36 | none (below at every weight) | 0.081 | 0.081 |
+| 52 | 0.120 | 0.101 | 0.38 | 0.19 | 0.28 | none (below at every weight) | 0.079 | 0.087 |
 
 Reading it, without a verdict of its own:
 
-- **The registered verdict does not depend on this table, and does not contradict it.** The registered S₈ and S₃₂ add `w × index_calculus.inv` (and a relation term) to the
-  arm and `w × c_j.add_inv` to the model; they leave out the factor-base inversions. They hold at every size (nb 40: S₃₂ 0.86, the tightest).
-- **Charging the factor-base counters in full and weighing inversions heavily reverses the total comparison at the small sizes.** Against `rhopa`, the fold's
-  total including factor-base products and all inversions is below the model's only while an inversion costs less than about 11 field products at nb 40 and 42, 26 at nb 44, 71 at
-  nb 46 and 99 at nb 48; at nb 50 and 52 it is below at every weight. Against `rhop` it is below at every weight at every size.
-- **The factor-base counters are not executed work.** At nb 40 the headline run reports 9.0e6 factor-base inversions and 1.2e7 products while the stage takes about 0.01 s,
-  roughly 0.5 ns per counted operation, so they are most likely the plan's place count charged as before (PREREG (d)), not operations executed in that stage. The factor base is 1-2% of the
-  measured wall at every size. S2's factor-base columns are therefore an upper bound on what the fold pays.
-- **The measured wall includes real inversion cost on both sides** (the model's per-operation time is timed on actual additions, 11 inversions each) and is the end-to-end figure:
-  0.08-0.12 of the model's wall (registered per-run timing) and 0.13-0.20 with one pooled seconds-per-operation (2.88e-6 s) for both models.
+- **The registered verdict does not depend on this table.** The ratios at weight 8 and 32 are the registered S₈ and S₃₂ without their 200 × relations term (nb 40: 0.52 and 0.86 here, 0.53 and 0.86 registered).
+- **On inversions alone the comparison with `rhopa` flips at the two smallest sizes.** The order-14 arm's inversions are above the model's at nb 40 and 42 (1.27 and 1.26), so there its total beats the model's only
+  while an inversion costs less than about 60 field products (I\* 60 and 63); at nb 44-52 it is below at every weight. Against `rhop` it is below at every weight at every size.
+- **The factor-base counters are a fixed charge per size, equal for every arm** (1.2e7 products at nb 40 for both folds) and most likely the plan's place count, not executed work: at nb 40 the headline run reports
+  9.0e6 factor-base inversions (of 1.0e7 index-calculus inversions) and 1.2e7 products while the stage takes about 0.01 s, roughly 0.5 ns per counted operation, and the factor base is 1-2% of the measured wall at every size.
+  They are 16-34% of the order-14 headline total (about 3% of the ± headline's). Executed or charged, they are inside the registered total; without the products the ratio to `rhopa` is 0.10-0.17 instead of 0.12-0.24.
+- **The measured wall includes real inversion cost on both sides** (the model's per-operation time is timed on actual additions, 11 inversions each) and is the end-to-end figure: 0.08-0.12 of the model's wall with each run's own
+  timing, and 0.08-0.12 with two pooled per-operation times (2.78e-6 s per group operation, 2.7e-7 s per Frobenius application; `rhopa` keeps its 7 applications per step).
 
 ## Disclosures (read before citing a number)
 
@@ -213,26 +216,29 @@ Reading it, without a verdict of its own:
    "not measured", never a result, so the nb 48 `rho` cell has no median and F3m at nb 48 is not computed. The other two seeds finished (1367 s and 405 s, a spread that shows
    how heavy-tailed a walk is). The model arms `rhop` and `rhopa` are unaffected and carry every verdict. The walk was not run above nb 48 and `rho` not above nb 48 by registration.
 4. **Accounting (PREREG (a)-(d)).** (a) Inversions are not converted to products in the registered total; the sensitivity S₈, S₃₂ and the supplement show how the comparison moves.
-   (b) The order-14 relation collection does integer work mod N that no counter sees (about one inverse and `#coefficients + 2` products per relation). It favours the fold,
+   (b) The order-14 relation collection does integer work mod N that no counter sees (about one inverse and `#coefficients + 2` products per relation), and the walk-step bookkeeping of every arm is likewise uncounted. The first favours the fold,
    and is small: even 100 uncounted products per relation would add about 0.16% to the nb 52 total (20 000 relations against 1.3e9 counted products). (c) The `rhopa` model total
-   omits the 7 ρ applications per step, which favours the model, so the order-14 advantage is conservative on that count. (d) The registered factor-base counters include the plan's
-   place count; the registered total excludes them (the supplement S1 includes them, see above).
-5. **The rho comparators are models, and the wall of a model is noisy.** The registered wall uses each run's own 64-addition timing (per-operation time 2.70e-6 to 5.25e-6 s). The pooled
-   column replaces it by one median and the conclusion does not change (0.13-0.20). The measured 14-class walks, 3 seeds each, corroborate it (F4m) but are heavy-tailed.
+   omits the 7 ρ applications per step, which favours the model, so the order-14 advantage is conservative on that count. (d) The `factor_base` counters include the plan's
+   place count and the registered total includes them (`index_calculus` = `factor_base` + `relations`): a charge that is the same for every arm of a size and probably not executed work (see the supplement), so it over-charges the fold; it is 16-34% of the order-14 headline total.
+5. **The rho comparators are models, and the wall of a model is noisy.** The registered wall uses each run's own 64-addition timing (per-operation time 2.65e-6 to 5.25e-6 s, `rhop` and `rhopa` runs together). The pooled
+   column replaces it by two medians (group operation and Frobenius application) and the ratio stays at 0.08-0.12. The measured walks are heavy-tailed and, with 3 seeds, a partial check only (T9). The timings of the 14 replayed model runs repeat within 0.72-1.60 of pass 1 (median 1.00).
 6. **Single host, shared container, 4 cores, isolation unstated, single thread.** `host.log` records one CPU model and core count for every cell. The pass-2 replay
-   reproduced every deterministic field in all 45 runs, and its wall ratio to pass 1 (the A/A control) has median 1.012 (min 0.92, max 1.13). Pass 2 is a replay, not an independent replicate.
+   reproduced every deterministic field in all 45 runs, and its wall ratio to pass 1 (the A/A control, over the 31 replay runs that measure a wall) has median 1.012 (min 0.92, max 1.13). Pass 2 is a replay, not an independent replicate.
 7. **Build.** One executable for every run: `suite/target/release/ca-ic`, sha256 `f03976c2b0b1df72d6ac5b515e52b2e885332487641934c9845f41b32a38f6c5`, built at commit
    `c71c56c0` with a cargo-updated `suite/Cargo.lock` (`sha2` 0.11.1 → 0.11.3). The PREREG says that lock change was "not committed"; it was committed afterwards (with
    `tools/binary-genus2-cover/Cargo.lock`) and the PREREG text describes the state at freeze time.
-8. **Two stages, one record.** Stage A (168 runs) and stage B (36 runs: `walk` and `rho` at nb 40-48 in pass 1, and their six pass-2 replays at nb 40-44) ran under one `bench.record/v1`
+8. **Two stages, one record.** Stage A (168 runs, including the 45 replay runs) and stage B (36 runs: `walk` and `rho`, nb 40-48) ran under one `bench.record/v1`
    (`benchmarks/records/20261207T1155Z-hec-decomp-fold14-ab.json`). The subject line of the stage B bench-record commit (`cdc610eb`) says "204 runs"; that is the study total, stage B alone is 36.
-   Both stages ran on one host with exit 0 for every cell except the one timeout of Disclosure 3.
 9. **Verification gates.** Every cell passes the PREREG gate: `index_calculus.verified`, `fold_order == 14` with a `fold14` block, `rho.prediction.class_size == 14`, equal `group.n`
    and `instance.planted_k` across the arms of a (size, seed), `relations.walk_threads == 1`. No (size, seed) had no instance, so no replacement seed was used.
 10. **Raw data.** The S3 store is unavailable to this session (invalid credentials), so the raw runs are committed as [`ab14-runs.tar.gz`](ab14-runs.tar.gz) (152 KB, sha256
     `66481fb9b93f2b9e7b3ca137a447ff51dd2deb2fb3cc54e6b945f56b21d929c4`; `measured/` with `runs.tsv` and `host.log`, `pilot/`). `decomp_fold14_summary.py measured` re-derives `summary.json` from the
     extracted archive identically (checked). The `store`, `artifacts` and `records` CI checks need S3 and cannot pass from here.
 11. **Prior art and novelty not checked.** The research-kb MCP server was unreachable from this session; the two papers named above are known only as search snippets.
+12. **Independent fact-check.** A separate agent recomputed T1, T2 and the headline ratios from the raw run JSONs and checked T3, T3b, T5, T7, the run counts, the gates, the seed manifest and the pilot headline selection against them:
+    no numerical difference in the tables. It found, and this version corrects, (i) the supplement and the README counting the factor-base counters twice (above), (ii) the F5 wall-test margin against `rhopa`, (iii) the missing per-seed
+    reversal against the measured 14-class walk at nb 52 (T9), (iv) ranges quoted for pilot-selected arms without the fixed-α pair, (v) the pooled-wall column dropping `rhopa`'s 7 Frobenius applications, and smaller wording and labelling items.
+    The `research-kb` prior-art status, the literature recollection and whether the factor-base counters are executed work could not be checked.
 
 ## Next lever (not part of this study's evidence)
 
@@ -243,7 +249,7 @@ cover-and-decomposition over F_(q⁶). None of them is claimed here.
 ## Reproduce
 
 ```
-# in suite/:  cargo build --release --bin ca-ic   (sha256 of the executable in the bench record)
+# in suite/:  cargo build --release --bin ca-ic   (the executable's sha256 is in Disclosure 7; the bench record carries the archive's)
 # pilot (one seed):  REPLAY_SEEDS= SEEDS=502902440 CELL_TIMEOUT=900 bash decomp_fold14_ab.sh <out>/pilot
 # summary + plans:   python3 -I decomp_fold14_summary.py pilot <out>/pilot --plan-a plan_stage_a.tsv --plan-b plan_stage_b.tsv --ext-plan pilot_edge_extension.tsv
 # stage A:           PLAN=plan_stage_a.tsv bash decomp_fold14_ab.sh <out>/measured
@@ -259,7 +265,7 @@ cover-and-decomposition over F_(q⁶). None of them is claimed here.
 
 [`PREREG.md`](PREREG.md) (frozen), [`decomp_fold14_ab.sh`](decomp_fold14_ab.sh) (runner), [`decomp_fold14_summary.py`](decomp_fold14_summary.py) (rules), `plan_stage_a.tsv`, `plan_stage_b.tsv`,
 `pilot_edge_extension.tsv`, [`summary.json`](summary.json), `summary_as_frozen.json`, [`tables.md`](tables.md), `tables_as_frozen.md`, [`supplement.md`](supplement.md), `supplement.json`,
-[`fold14-chart.svg`](fold14-chart.svg), [`report.pdf`](report.pdf) (one page), [`ab14-runs.tar.gz`](ab14-runs.tar.gz) (raw), and the builders `supplement14.py`, `make_tables14.py`,
+[`fold14-chart.svg`](fold14-chart.svg), [`report.pdf`](report.pdf) (two pages), [`ab14-runs.tar.gz`](ab14-runs.tar.gz) (raw), and the builders `supplement14.py`, `make_tables14.py`,
 `make_chart14.py`, `make_report14.py` (presentation only).
 
 ![order-14 fold against the walk, the ± fold and rho](fold14-chart.svg)

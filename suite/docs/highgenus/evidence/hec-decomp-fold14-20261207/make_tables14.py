@@ -123,9 +123,20 @@ t8 = [f"- replay (pass 2 of seed 1): {rs['n']} runs, deterministic fields equal 
       f"- cells not ok: {({k: v['status'] for k, v in S['cells'].items() if v['status'] != 'ok'}) or 'none'}",
       f"- summary mode: **{S['mode']}**; seeds by nb: {S['seeds_by_nb']}; (nb, seed) with no instance: {S['no_instance'] or 'none'}"]
 
+# ---- T9: per-seed comparison with the measured walks (PREREG F3m/F4m: "with the per-seed ratios of the walk's group operations to the model's").
+t9 = ["| nb | seed | headline / measured `rho` total · wall | measured `rho` group ops / `rhop` model's | headline / measured `rhoa` total · wall | measured `rhoa` group ops / `rhopa` model's |", "|---:|---:|:--|---:|:--|---:|"]
+for nb in NBS:
+    a, b = PER[nb]["F3m_vs_measured_rho"], PER[nb]["F4m_vs_measured_rhoa"]
+    for i, seed in enumerate(S["seeds_by_nb"][str(nb)]):
+        def one(e, key):
+            return "–" if key not in e else f"{e[key][i]:.3f}"
+        c1 = "not measured / not run" if "total_over_rho_per_seed" not in a else f"{a['total_over_rho_per_seed'][i]:.3f} · {a['wall_over_rho_per_seed'][i]:.3f}"
+        c2 = "not computed" if "total_over_rho_per_seed" not in b else f"{b['total_over_rho_per_seed'][i]:.3f} · {b['wall_over_rho_per_seed'][i]:.3f}"
+        t9.append(f"| {nb} | {seed} | {c1} | {one(a, 'rho_group_ops_over_model_per_seed')} | {c2} | {one(b, 'rho_group_ops_over_model_per_seed')} |")
+
 out = ["## T1 headline arms, medians\n" + "\n".join(t1), "## T2 gap to rho (F6)\n" + "\n".join(t2), "## T3 decision rules (F1-F4)\n" + "\n".join(t3),
        "## T3b fixed-α arm, confirmatory C, measured walks (secondary)\n" + "\n".join(t3b), "## T4 per seed\n" + "\n".join(t4),
        "## T5 scaling (F5)\n" + "\n".join(t5), "## T6 predictions\n" + "\n".join(t6), "## T7 stages of the fold-14 headline\n" + "\n".join(t7),
-       "## T8 controls\n" + "\n".join(t8)]
+       "## T8 controls\n" + "\n".join(t8), "## T9 per seed against the measured walks (secondary, F3m / F4m)\n" + "\n".join(t9)]
 open(OUT, "w").write("\n\n".join(out) + "\n")
 print(open(OUT).read())
