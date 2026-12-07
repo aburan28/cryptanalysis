@@ -215,6 +215,19 @@
     four. A workflow-equivalent replay then regenerated the committed symmetric
     certificate exactly and passed all 90 tests in 2,227.884 seconds.
     [pcc:unverified]
+35. The complete frozen 13+4 acquisition produced 156 new exact roots and 26
+    sign-candidate orbits. Twelve exact Khuri--Makdisi additions uniquely
+    oriented all thirteen new fixtures, including the four held-out signs
+    before interpolation. The run took 7,434.963 seconds; all 34 candidate
+    divisors lie on the accepted quartic and encode as rank-14 spaces.
+    [pcc:unverified]
+36. The preregistered weight-three rational rung was uniquely determined on
+    the thirteen training fixtures: all six 13-by-14 systems have rank 13 and
+    nullity one, all denominators are nonzero, and all 78 training coordinates
+    replay. It failed all 24 held-out coordinates. The next-row weight-four
+    polynomial model also has full training rank and exact training replay,
+    but fails all 24 held-out coordinates. Both are preserved as negative
+    certificates; neither is a global formula. [pcc:unverified]
 
 ## Reconstruction work that remains
 
