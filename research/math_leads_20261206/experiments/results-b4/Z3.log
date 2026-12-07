@@ -1,0 +1,7 @@
+B = 751 |L+L| = 282353
+elapsed 6.596554279327393
+3-coverage: 3228 / 100000 = 0.03228
+mean reps: 2453/25000  Poisson prediction lambda = 0.09874194353743793
+E[reps^2]: 947/3125  Poisson pred: 0.1084919149509885
+E[reps^3]: 24077/25000  Poisson pred: 0.1289545889048981
+max reps: 6

@@ -1,0 +1,5 @@
+j-step (Phi_3 root-finding): 0.12 ms
+3 | n? False (E[3](F_p) trivial; kernels are Galois-stable, not pointwise rational)
+3-torsion x-roots over F_p: 4
+Velu point transfer: 7061.6 us/point
+target j differs: True

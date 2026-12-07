@@ -1,0 +1,5 @@
+B = 751
+samples: 32768 elapsed 40.20988392829895
+E|S_j|^2 = 751.905153699616  (uniform prediction ~ B = 751 )
+max: 8343.17316357613  B^2 = 564001
+variance: 565745.527238086  (exponential prediction ~ B^2 = 564001 )

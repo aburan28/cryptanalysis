@@ -1,7 +1,7 @@
 # Z1: additive-energy closure of S_log = +-(L+L) mod n
 import json, random, time
 n = 2147487637
-logs = [int(v) for v in json.load(open("../results-b4/logs.json")).values()]
+logs = [int(v) for v in json.load(open("/Volumes/SSD990/llm/tmp/math-b4-wt/research/math_leads_20261206/experiments/results-b4/logs.json")).values()]
 B = len(logs)
 print("B =", B)
 S = set()
