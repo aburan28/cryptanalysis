@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Complete fixture custody, focused CI, and evidence closeout for the exact F5 plane-quartic Picard transfer mirror after PR #2398 merged before those checks landed and its merge reconciliation dropped the tracking entry (Codex, started 2026-12-07, branch codex/plane-quartic-transfer-custody-closeout-20261207).
+
 - [ ] Native ECC2K-130 pair-table decomposition (Codex, started 2026-12-07, branch feat/ecc2k130-native-decompose)
 
 - [x] Verify existing ECC2K-130 pair checkpoints in Rust (Codex, started 2026-12-07, branch feat/ecc2k130-native-checkpoint-reader) PR #2394
