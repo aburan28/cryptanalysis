@@ -66,7 +66,7 @@ jobs:
           set -euo pipefail
           listed_tests="$(
             cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_pic -- --list \
-              | grep -c '^cryptanalysis::plane_quartic_pic::tests::'
+              | grep -c '^cryptanalysis::plane_quartic_pic::.*: test$'
           )"
           echo "listed_picard_tests=${listed_tests}"
           test "${listed_tests}" -eq 14
@@ -77,7 +77,7 @@ jobs:
           set -euo pipefail
           listed_tests="$(
             cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_transfer -- --list \
-              | grep -c '^cryptanalysis::plane_quartic_transfer::tests::'
+              | grep -c '^cryptanalysis::plane_quartic_transfer::.*: test$'
           )"
           echo "listed_transfer_tests=${listed_tests}"
           test "${listed_tests}" -eq 10
