@@ -29,7 +29,7 @@ do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 
   sources; both decomposition unit tests pass; clippy has no finding on added lines.
 - Toy single-seed check only (seed 1, --n-bits 28,34, order 2^32; NOT evidence, excluded): totals walk
   7.5e6, arm1 6.6e7, arm2 4.3e7, model rho 1.0e7 counted products; every arm verified on the same instance.
-- NO measured A/B cell exists yet. Independent re-review of 4fb98461 requested from session
+- Measured grid IN FLIGHT (see below); no result yet. Independent re-review of 4fb98461 requested from session
   session_01QejjB2MhtL5Zh2iMpxmVvR; reply pending.
 
 ## Next steps
@@ -42,7 +42,13 @@ do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 
    walk_threads==1); chart + report PDF; close the record; tick the ACTIVE line only with a verdict.
 
 ## Runs in flight
-none
+Measured grid started 2026-12-07 ~02:50 UTC, host = this container (4 cores, single-thread runs), driver
+`/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/ab/run_measured.sh` (two benchrec-wrapped
+invocations of decomp_ab.sh), output dir `.../scratchpad/ab/measured/` (runs.tsv + per-run JSON), log
+`.../ab/measured.log` ends with ALL_DONE. Pilot output (pilot seed only) is in `.../ab/pilot/`; pilot argmin:
+a=0.8,L=2 at nb 34-40, a=0.75 at nb 42, a=0.7 at nb 44 (Amendments 1b, 1c). If the container is lost the raw JSON is
+lost with it: re-run `run_measured.sh` (deterministic per seed). Summarise with
+`python3 -I suite/docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab_summary.py <measured> --pilot <pilot> --json out.json`.
 
 ## Stop and success conditions
 Per-cell timeout 1800 s (over it = "not measured"). Success = a verified, measured improvement over the walk
