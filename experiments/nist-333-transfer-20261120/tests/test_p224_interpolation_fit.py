@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -34,6 +35,28 @@ class P224InterpolationFitTests(unittest.TestCase):
         rows = [[field.one, field.zero, field.zero]]
         with self.assertRaisesRegex(ValueError, "nullity 2"):
             fit.unique_projective_kernel(rows, 3, field)
+
+    def test_committed_rejection_is_current(self):
+        expected = json.loads(
+            (ROOT / "artifacts" / "p224_weight_three_interpolation.json").read_text()
+        )
+        actual = fit.build_certificate(
+            ROOT / "artifacts" / "p224_additive_source_fixtures.json",
+            ROOT / "artifacts" / "p224_interpolation_source_fixtures.json",
+            ROOT / "artifacts" / "p224_interpolation_tian_systems.json",
+            ROOT
+            / "artifacts"
+            / "p224_interpolation_destination_orientation.json",
+            ROOT / "artifacts",
+        )
+        self.assertEqual(actual, expected)
+        self.assertFalse(actual["frozen_weight_three_rung_accepted"])
+        self.assertTrue(actual["frozen_weight_three_rung_rejected"])
+        self.assertEqual(actual["rejection"]["failure_count"], 24)
+        self.assertTrue(actual["checks"]["all_training_coordinates_reproduced_exactly"])
+        self.assertFalse(
+            actual["checks"]["all_four_heldout_divisors_reproduced_exactly"]
+        )
 
 
 if __name__ == "__main__":

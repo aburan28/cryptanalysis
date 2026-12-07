@@ -50,6 +50,252 @@ Measured grid finished on 2026-12-07.
 
 ## Runs in flight
 
+Current P-224 interpolation acquisition is running on branch
+`codex/nist-p224-training-fixtures-20261207`, draft PR #2354.  Three detached
+fail-closed importers have PPID 1 and independent sessions: PID 12391 runs
+`Q_plus_R,two_R,P_plus_Q_plus_R` with logs
+`runs/p224-interpolation-20261207/batch1cubic.import.{log,stderr.log}`; PID
+12388 runs `two_Q,P_plus_two_Q,two_P_plus_Q,three_P` with
+`batch2.import.{log,stderr.log}`; and PID 12384 runs the four held-out fixtures
+with `batch3_heldout.import.{log,stderr.log}`.  Do not launch duplicates while
+these PIDs are live.  PID 12986 runs
+`SYMPY_GROUND_TYPES=python python3 -m unittest -v tests.test_finite_field_theta`
+and logs to `finite_field_theta.tests.log`.  All paths are relative to
+`experiments/nist-333-transfer-20261120/`.  At the latest poll, batch 1 and
+batch 1 and batch 3 had entered root verification and batch 2 had decoded its
+first cubic root set.  The detached regression run finished all five tests in
+882.064 seconds under `SYMPY_GROUND_TYPES=python`: cubic inversion, P-224
+normal-Weil set, selected-kernel fiber, coherent Weil values, and the P-256
+two-division split all passed.  Its PID 12986 is now only an unreaped zombie.
+The first held-out import, `two_P_plus_R`, is now accepted as well: all 12
+quadratic-extension roots passed every replay check, forming two six-element
+orbits; artifact SHA-256
+`870323269387d533c2d218f505a7fa78b2edbabefc36cdb074adae99aa89966b`.
+The first real nested-cubic import, training fixture `Q_plus_R`, is also now
+accepted after all 12 roots passed the same checks; its two six-element-orbit
+artifact has SHA-256
+`fae1f5088af4fc440830431d5f339a8bbe27db488ca302bdecc96eccbef7d8e9`.
+Batch 1 has advanced to cubic `two_R`, and the held-out importer to cubic
+`P_plus_two_R`.  That held-out cubic fixture has now completed too, with all
+checks true, two six-element orbits, and artifact SHA-256
+`ce207b619e89126ae22ec3d2f114d176bfac79f3f0573e8cc351be368193da8a`;
+the held-out importer has advanced to quadratic `two_Q_plus_R`.  `R`,
+`P_plus_R`, `Q_plus_R`, `two_P_plus_R`, and `P_plus_two_R` are the only
+accepted interpolation root artifacts so far.
+
+Training fixture `two_Q` is now accepted too: its cubic root field yielded 12
+fully replayed roots, two six-element divisor orbits, and artifact SHA-256
+`7d4121461c2d22e3a6707f826503a02ac3dc06b1d220c8b4c5b92ce055f2acee`.
+Batch 2 has advanced to quadratic `P_plus_two_Q`.
+
+Training fixture `P_plus_two_Q` is now accepted after 12 quadratic-extension
+root replays, with two six-element divisor orbits and artifact SHA-256
+`b41fcb39e4ac7df7c3b98596550e35b4d3f8cb1d37230b95b8b02e2fa3a25b48`.
+Batch 2 has advanced to quadratic `two_P_plus_Q`.
+
+Training fixture `two_P_plus_Q` is now accepted after 12 quadratic-extension
+root replays, with two six-element divisor orbits and artifact SHA-256
+`8686a3821b48cb1232fcfc25ecf2ba02d801555488025060c1284f44b7f97236`.
+Batch 2 has advanced to its final cubic fixture, `three_P`.
+
+Held-out fixture `two_Q_plus_R` is now accepted after 12 quadratic-extension
+root replays, with two six-element divisor orbits and artifact SHA-256
+`7781931076181ca3c6505ac9c0459631d25e7f676f02645487253073c4bf316f`.
+The held-out lane has advanced to its final cubic fixture,
+`P_plus_Q_plus_two_R`.
+
+That final held-out fixture is now accepted after 12 cubic-extension root
+replays, with two six-element divisor orbits and artifact SHA-256
+`01a122c53a90932778d5246e59b8ec02d6ca22e1ade61b994e6a33d845540edd`.
+The held-out process exited successfully and its stdout JSON binds all four
+held-out artifact hashes.  Held-out acquisition is complete, but none of
+these four values may enter fitting.
+
+Training fixture `two_R` is now accepted after all 12 cubic-extension roots
+passed, with two six-element divisor orbits and artifact SHA-256
+`a0824c33ae11a905443c82cc5be804bbbf6ff5664eebd699f1da671375d1649c`.
+Batch 1 has advanced to its final cubic fixture, `P_plus_Q_plus_R`.
+
+That final batch-1 fixture is now accepted after 12 cubic-extension root
+replays, with two six-element divisor orbits and artifact SHA-256
+`9cc932c5570fc6a579d520d1f4e0a327ae05ba9955409b0ceb5c4b169725d323`.
+Batch 1 exited successfully with a complete three-artifact JSON receipt.  The
+only remaining import is batch 2's `three_P`, last observed at root 11/12.
+
+That final fixture is now accepted after 12 cubic-extension root replays, with
+two six-element divisor orbits and artifact SHA-256
+`fb975996e2d781c075ccbd5f101e35d976ffa8fbce6f5a0fefe4b07f20970bfd`.
+Batch 2 exited successfully with a complete four-artifact JSON receipt.  All
+13 new fixtures are now accepted: 156 replayed roots and 26 sign-candidate
+orbits before aggregation.  The importer and regression PIDs are now only
+unreaped zombies; no import process remains live.  Next run the hash-bound
+acquisition aggregator and its regression tests, then checkpoint before
+launching destination sign orientation.
+
+The aggregator has now passed and written
+`artifacts/p224_interpolation_root_acquisition.json`, SHA-256
+`0fa646d0e895e688ecb0e8ef0f95c55f5ee885b16fe4fea821357871fdd0a36e`.
+It certifies 13 fixtures, 156 roots, 26 divisor-sign candidates, field-degree
+histogram `{1:1,2:5,3:7}`, and all eight exact aggregate checks.  Eleven
+focused acquisition/parser/kernel/interpolation tests pass.  This closes root
+acquisition only: all 13 signs remain unoriented and interpolation remains
+false.  Commit and push the 11 new root artifacts, aggregate artifact, and
+test; then checkpoint/gate and start `src/p224_interpolation_orient.py`
+detached with `--progress`.
+
+Destination sign orientation is now live as detached PID 21539 (PPID 1,
+independent session), launched from the experiment directory with
+`SYMPY_GROUND_TYPES=python python3 src/p224_interpolation_orient.py --progress --out artifacts/p224_interpolation_destination_orientation.json`.
+Stdout/stderr are
+`runs/p224-interpolation-20261207/orient.log` and `orient.stderr.log`.
+Do not launch a duplicate while PID 21539 is live.  The run first decodes all
+34 divisor candidates and constructs their rank-14 spaces, then initializes
+one exact Khuri--Makdisi model and executes the 12 frozen relations.  A final
+artifact is accepted only if every relation has exactly one compatible sign
+assignment and all 13 new signs are selected.
+
+Latest orientation progress: all 34 candidate spaces loaded, the model
+initialized in 0.722128 s, and the first `P+R` candidate addition completed in
+331.941453 s.  PID 21539 is now evaluating exact class equalities for that
+candidate.  These are operational receipts only; no sign has been selected
+yet and the timings are not complexity evidence.
+
+The second `P+R` candidate addition has now completed in 340.248010 s.  The
+run is executing the final two exact class equalities for the four-way joint
+anchor.  No compatible pair has been accepted yet.
+
+The joint anchor has now passed uniquely: exactly one of the four
+`P + (+/-R) = +/-(P_plus_R)` pairs matched, selecting the destination signs
+for both `R` and `P_plus_R`.  PID 21539 has advanced to the frozen relation
+`Q + R = Q_plus_R`.  The remaining 11 new signs are not yet selected.
+
+The `Q+R` addition completed in 335.066272 s and exactly one of the two
+`Q_plus_R` candidates matched.  The run has selected three new signs total
+(`R`, `P_plus_R`, `Q_plus_R`) and advanced to `R + R = two_R`.
+
+The `R+R` addition completed in 351.661844 s and exactly one `two_R`
+candidate matched.  Four new signs are selected; PID 21539 has advanced to
+`P_plus_Q + R = P_plus_Q_plus_R`.
+
+The `P_plus_Q+R` addition completed in 347.719181 s and exactly one
+`P_plus_Q_plus_R` candidate matched.  Five new signs are selected; PID 21539
+has advanced to `Q + Q = two_Q`.
+
+The `Q+Q` addition completed in 333.062161 s and exactly one `two_Q`
+candidate matched.  Six new signs are selected; PID 21539 has advanced to
+`P_plus_Q + Q = P_plus_two_Q`.
+
+The `P_plus_Q+Q` addition completed in 329.016997 s and exactly one
+`P_plus_two_Q` candidate matched.  Seven new signs are selected; PID 21539
+has advanced to `two_P + Q = two_P_plus_Q`.
+
+The `two_P+Q` addition completed in 333.147055 s and exactly one
+`two_P_plus_Q` candidate matched.  Eight new signs are selected; PID 21539
+has advanced to `two_P + P = three_P`.
+
+The `two_P+P` addition completed in 336.144840 s and exactly one `three_P`
+candidate matched.  All nine new training signs are selected.  PID 21539 has
+entered held-out-only orientation at `two_P + R = two_P_plus_R`; interpolation
+has not run and cannot influence these four held-out sign choices.
+
+The held-out `two_P+R` addition completed in 336.502449 s and exactly one
+`two_P_plus_R` candidate matched.  Ten of thirteen new destination signs are
+now selected, including all nine training signs and the first held-out sign.
+PID 21539 has advanced to `P + two_R = P_plus_two_R`; interpolation still has
+not run, so the held-out orientation remains independent of the fit.
+
+The held-out `P+two_R` addition completed in 321.200120 s and exactly one
+`P_plus_two_R` candidate matched.  Eleven of thirteen new destination signs
+are now selected, including two of four held-out signs.  PID 21539 has
+advanced to `two_Q + R = two_Q_plus_R`; the fit remains unrun.
+
+The held-out `two_Q+R` addition completed in 329.616005 s and exactly one
+`two_Q_plus_R` candidate matched.  Twelve of thirteen new destination signs
+are now selected, including three of four held-out signs.  PID 21539 has
+advanced to the final relation
+`P_plus_Q + two_R = P_plus_Q_plus_two_R`; the fit remains unrun.
+
+Destination orientation completed successfully.  The final
+`P_plus_Q+two_R` addition took 335.809978 s and selected exactly one
+`P_plus_Q_plus_two_R` sign.  The certificate is
+`artifacts/p224_interpolation_destination_orientation.json`, SHA-256
+`7ec52f2adf0b26dbb53836725388a5eba47d9a113dc07cdac3b695c22ce564f4`.
+It records 12 unique relations, 17 selected divisors, 34 rank-14 candidate
+spaces, all seven checks true, and 7434.963293 measured wall seconds.  Its
+global-map, exceptional-fiber, dual-composition, and complexity flags remain
+false.  Checkpoint and gate before running the frozen weight-three fit; the
+fit has not run yet.
+
+The admitted next exact command, from
+`experiments/nist-333-transfer-20261120`, is
+`SYMPY_GROUND_TYPES=python python3 src/p224_interpolation_fit.py --out artifacts/p224_weight_three_interpolation.json`.
+Accept only six rank-13/nullity-one coefficient systems, nonzero denominators,
+all 13 exact training matches, and all four exact held-out divisor matches.
+On failure, preserve the falsification rather than changing the frozen rung.
+
+The admitted frozen weight-three run exited 1 after 3.777670 wall seconds with
+`AssertionError: s1 does not reproduce heldout fixture two_P_plus_R`.  It had
+already obtained the unique rank-13 training fit and reproduced all training
+values for `s1`; the first independent held-out value falsified that model.
+No success artifact was written.  Preserve this negative result as a
+structured, hash-bound rejection certificate, keep the 13+4 split frozen, and
+audit the smallest next weighted-degree rung without post-hoc relaxation.
+
+`src/p224_interpolation_fit.py` now preserves the rejection in the requested
+output while still exiting nonzero.  It records every zero denominator or
+coordinate mismatch, the target/predicted/residual field elements, false
+acceptance checks, and the fitted coefficients.  The model and 13+4 split are
+unchanged.  Pycompile, both existing fit unit tests, and `git diff --check`
+pass.  Checkpoint/gate before rerunning the same exact command to emit the
+durable rejection artifact.
+
+The durable weight-three rejection artifact is
+`artifacts/p224_weight_three_interpolation.json`, SHA-256
+`3ce999cf74f223649a53e4e08f9cc4342bfcc679b3bcc1e66ec22576b8f13156`.
+All six 13x14 constraint matrices have rank 13/nullity one, all 78 training
+coordinates match, and all held-out denominators are nonzero, but all 24
+held-out coordinates mismatch.  The rung is rejected, not accepted.
+
+The next-row polynomial test is frozen in
+`WEIGHT_FOUR_INTERPOLATION_PROTOCOL.md`, SHA-256
+`dd705e8fe7db7722f95c991355bb5cafe79aceee37181087dcae6d46349da2b6`.
+Its exact admitted command is
+`SYMPY_GROUND_TYPES=python python3 src/p224_weight_four_polynomial_fit.py --out artifacts/p224_weight_four_polynomial_interpolation.json`.
+The 13 weight-four features must have training rank 13; all six unique
+polynomials must reproduce all four still-frozen held-out divisors.  Any
+mismatch rejects the rung.  Pycompile and `git diff --check` pass; checkpoint
+and gate before running it.
+
+The frozen weight-four polynomial run exited 1 and wrote
+`artifacts/p224_weight_four_polynomial_interpolation.json`, SHA-256
+`91d4872191ade0bf357ef076464f1520002b98a49eb603639b185bf73645e113`.
+The 13x13 training matrix has rank 13 and all 78 training coordinates replay,
+but all 24 held-out coordinates mismatch.  The polynomial rung is rejected.
+Next preserve both negative certificates, add regression tests, and
+preregister a new-fixture weight-four rational rung; do not fit a larger model
+to these 17 fixtures alone.
+
+Both negative artifacts now have exact replay tests.  The interpolation-focused
+suite passes 21 tests in 45.199 s; the weight-four/current-status pair passes
+2 tests in 5.688 s.  `artifacts/assessment.json`,
+`artifacts/follow_on_status.json`, README, report, requirements, attempts, and
+`docs/ACTIVE.md` now record 17 oriented fixtures and both 24/24 held-out
+rejections while keeping the global map, exceptional charts, transpose,
+`pi^dagger*pi=[3]`, and speedup open.  The next integration step is to commit
+and push this producer-unverified milestone, open a follow-up PR because
+#2354 is already merged, and then start a new-fixture weight-four rational
+protocol.
+
+Commit `36f56a027` adds the fail-closed 13-artifact acquisition aggregator and
+is pushed to the PR branch.  After all importers exit successfully, validate
+all newly written root artifacts, run
+`SYMPY_GROUND_TYPES=python python3 src/p224_interpolation_acquisition.py --out artifacts/p224_interpolation_root_acquisition.json`,
+add a hash-binding regression test, and checkpoint the result.  Then run the
+already committed destination-orientation program detached with `--progress`;
+only after exact orientation succeeds may the frozen weight-three fit run.
+No global map, exceptional-chart coverage, transpose, executable
+`pi^dagger*pi=[3]`, DLP reduction, or speedup is established.
+
 The first batch importer verified all 12 `P_plus_R` roots and wrote two
 six-permutation divisor orbits to
 `artifacts/p224_interpolation_root_p_plus_r.json`, SHA-256

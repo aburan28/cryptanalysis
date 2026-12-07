@@ -240,6 +240,9 @@ def build_certificate(
         raise ValueError("training feature evaluations lost rank")
 
     coordinate_models = []
+    denominators_nonzero = {"training": True, "heldout": True}
+    coordinates_reproduced = {"training": True, "heldout": True}
+    failures = []
     for coordinate_index, coordinate_name in enumerate(COORDINATE_NAMES):
         constraint_rows = []
         for name in training_names:
@@ -261,22 +264,50 @@ def build_certificate(
                     denominator, feature_row, field
                 )
                 if not denominator_value:
-                    raise ValueError(
-                        f"{coordinate_name} denominator vanishes on {role} fixture {name}"
+                    denominators_nonzero[role] = False
+                    coordinates_reproduced[role] = False
+                    failure = {
+                        "coordinate": coordinate_name,
+                        "name": name,
+                        "role": role,
+                        "reason": "zero_denominator",
+                        "target": bridge.encode(
+                            samples[name]["coordinates"][coordinate_index]
+                        ),
+                    }
+                    failures.append(failure)
+                    evaluations_out.append(
+                        {
+                            "name": name,
+                            "role": role,
+                            "denominator": bridge.encode(denominator_value),
+                            "exact_match": False,
+                            "failure": "zero_denominator",
+                        }
                     )
+                    continue
                 numerator_value = evaluate_polynomial(numerator, feature_row, field)
                 predicted = numerator_value / denominator_value
                 target = samples[name]["coordinates"][coordinate_index]
                 if predicted != target:
-                    raise AssertionError(
-                        f"{coordinate_name} does not reproduce {role} fixture {name}"
+                    coordinates_reproduced[role] = False
+                    failures.append(
+                        {
+                            "coordinate": coordinate_name,
+                            "name": name,
+                            "role": role,
+                            "reason": "coordinate_mismatch",
+                            "target": bridge.encode(target),
+                            "predicted": bridge.encode(predicted),
+                            "residual": bridge.encode(predicted - target),
+                        }
                     )
                 evaluations_out.append(
                     {
                         "name": name,
                         "role": role,
                         "denominator": bridge.encode(denominator_value),
-                        "exact_match": True,
+                        "exact_match": predicted == target,
                     }
                 )
         coordinate_models.append(
@@ -291,7 +322,22 @@ def build_certificate(
             }
         )
 
-    return {
+    checks = {
+        "heldout_samples_excluded_from_fit": True,
+        "training_feature_rank_seven": True,
+        "all_six_constraint_matrices_rank_thirteen": True,
+        "all_six_coefficient_nullspaces_one_dimensional": True,
+        "all_training_denominators_nonzero": denominators_nonzero["training"],
+        "all_training_coordinates_reproduced_exactly": coordinates_reproduced[
+            "training"
+        ],
+        "all_heldout_denominators_nonzero": denominators_nonzero["heldout"],
+        "all_four_heldout_divisors_reproduced_exactly": coordinates_reproduced[
+            "heldout"
+        ],
+    }
+    accepted = all(checks.values())
+    result = {
         "format": "nist-p224-weight-three-interpolation-v1",
         "curve": "P-224",
         "standing": "producer-unverified",
@@ -322,28 +368,35 @@ def build_certificate(
             }
             for name in training_names + heldout_names
         },
-        "checks": {
-            "heldout_samples_excluded_from_fit": True,
-            "training_feature_rank_seven": True,
-            "all_six_constraint_matrices_rank_thirteen": True,
-            "all_six_coefficient_nullspaces_one_dimensional": True,
-            "all_training_denominators_nonzero": True,
-            "all_training_coordinates_reproduced_exactly": True,
-            "all_heldout_denominators_nonzero": True,
-            "all_four_heldout_divisors_reproduced_exactly": True,
-        },
-        "frozen_weight_three_rung_accepted": True,
+        "checks": checks,
+        "frozen_weight_three_rung_accepted": accepted,
+        "frozen_weight_three_rung_rejected": not accepted,
         "symbolic_global_map_verified": False,
         "exceptional_charts_verified": False,
         "polarized_dual_composition_verified": False,
         "complexity_reduction_established": False,
         "scope": (
-            "unique weight-three rational coordinate pairs on thirteen frozen training "
-            "fixtures with four exact independent held-out matches; no symbolic global "
-            "identity, exceptional-chart coverage, transpose, pi-dagger*pi=[3], DLP "
-            "reduction, or speedup"
+            (
+                "unique weight-three rational coordinate pairs on thirteen frozen "
+                "training fixtures with four exact independent held-out matches"
+                if accepted
+                else "frozen weight-three rational rung rejected by independent held-out fixtures"
+            )
+            + "; no symbolic global identity, exceptional-chart coverage, transpose, "
+            "pi-dagger*pi=[3], DLP reduction, or speedup"
         ),
     }
+    if failures:
+        result["rejection"] = {
+            "failure_count": len(failures),
+            "first_failure": failures[0],
+            "failures": failures,
+            "next_action": (
+                "preserve the frozen 13+4 rejection and preregister the smallest next "
+                "weighted-degree rung with fresh training and held-out fixtures"
+            ),
+        }
+    return result
 
 
 def main():
@@ -385,7 +438,8 @@ def main():
         args.out.write_text(encoded)
     else:
         print(encoded, end="")
+    return 0 if result["frozen_weight_three_rung_accepted"] else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

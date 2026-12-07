@@ -68,6 +68,16 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
 - `artifacts/p224_interpolation_status.json` — exact working-field rank audit:
   four selected samples do not identify the first sign-sensitive rational model; the frozen
   next rung requires 13 generic training and four held-out fixtures;
+- `artifacts/p224_interpolation_root_acquisition.json` and the thirteen
+  `artifacts/p224_interpolation_root_*.json` files — 156 exact roots grouped
+  into 26 six-permutation divisor-sign candidates for the frozen 13+4 batch;
+- `artifacts/p224_interpolation_destination_orientation.json` — twelve exact
+  destination additions select all thirteen new signs, including all four
+  held-out signs before interpolation;
+- `artifacts/p224_weight_three_interpolation.json` and
+  `artifacts/p224_weight_four_polynomial_interpolation.json` — durable
+  rejection certificates: both frozen models replay all 78 training
+  coordinates and fail all 24 held-out coordinates;
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -88,10 +98,11 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   implementations. The signed-lift tool can independently verify a supplied
   root against all eleven equations and destination Kummer re-encoding; the
   dual tool requires a hash-bound actual-group-law correspondence backend.
-  The P-224 marking, generic bridge, four supplied-root invocations, exact
-  orbit checks, and the `P,Q,P+Q,2P` additive ladder have now run; global
-  interpolation, exceptional charts, and the forward/transpose NIST
-  correspondence remain unimplemented. P-256 remains unrun.
+  The P-224 marking, generic bridge, exact orbit checks, 17-fixture signed
+  acquisition/orientation, and two low-weight interpolation falsification
+  tests have now run; global interpolation, exceptional charts, and the
+  forward/transpose NIST correspondence remain unimplemented. P-256 remains
+  unrun.
 - `src/p224_jacobian_km.py` — local exact large-model arithmetic specialized
   to the accepted plane quartic. It constructs a degree-eight conic base
   divisor through the canonical degree-three origin and executes exact
@@ -146,6 +157,8 @@ python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequi
 python src/p224_additive_verify.py --progress --out artifacts/p224_additive_ladder.json
 python src/p224_symmetric_ladder.py --out artifacts/p224_symmetric_ladder.json
 python src/p224_interpolation_status.py --out artifacts/p224_interpolation_status.json
+SYMPY_GROUND_TYPES=python python src/p224_interpolation_fit.py --out artifacts/p224_weight_three_interpolation.json
+SYMPY_GROUND_TYPES=python python src/p224_weight_four_polynomial_fit.py --out artifacts/p224_weight_four_polynomial_interpolation.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p224_bitangent_recovery.py --out /tmp/p224-bitangent-preflight.json
