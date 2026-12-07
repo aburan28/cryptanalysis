@@ -1,4 +1,6 @@
 import copy
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 import random
 import sqlite3
@@ -197,6 +199,56 @@ class FixedTests(unittest.TestCase):
                 self.assertEqual(ref['status'], 'complete')
                 self.assertEqual(transcript(campaign), rows)
                 self.assertEqual(report['targets'], ref['targets'])
+
+    def test_parallel_pairs_match_serial_after_resume(self):
+        document, _ = fixture(9, seed=1009)
+        with tempfile.TemporaryDirectory() as parallel, tempfile.TemporaryDirectory() as serial:
+            with fixed.Campaign(document, parallel) as campaign:
+                campaign.buildPairs(7)
+            with fixed.Campaign(document, parallel, workers=2) as campaign:
+                self.assertTrue(campaign.buildPairs(10000))
+                rows = list(campaign.db.execute('SELECT serial,point,first,second FROM pairs ORDER BY serial'))
+                state = campaign.meta('pair_state')
+            with fixed.Campaign(document, serial) as campaign:
+                self.assertTrue(campaign.buildPairs(10000))
+                self.assertEqual(rows, list(campaign.db.execute('SELECT serial,point,first,second FROM pairs ORDER BY serial')))
+                self.assertEqual(state, campaign.meta('pair_state'))
+            with fixed.Campaign(document, parallel, workers=1) as campaign:
+                self.assertTrue(campaign.buildPairs(0))
+
+    def test_unlimited_and_large_pair_budgets(self):
+        document, _ = fixture(9, seed=1009)
+        with tempfile.TemporaryDirectory() as directory:
+            with fixed.Campaign(document, directory, workers=2) as campaign:
+                self.assertFalse(campaign.buildPairs(7))
+            with fixed.Campaign(document, directory, workers=2) as campaign:
+                self.assertTrue(campaign.buildPairs(None))
+            with fixed.Campaign(document, directory) as campaign:
+                self.assertEqual(campaign.run(stage='pairs', pairBudget=100000000000)['status'], 'complete')
+
+    def test_pair_progress_reports_rate(self):
+        document, _ = fixture(9, seed=1009)
+        stream = StringIO()
+        with fixed.Campaign(document, '.', memory=True, progress_every=1) as campaign:
+            # The first timestamp starts the pair stage. Each chunk and the
+            # final progress line then see two seconds of elapsed work.
+            with redirect_stderr(stream), patch('indexcalc_fixed.time.monotonic', side_effect=[10, 10, 12, 12, 12, 12]):
+                self.assertFalse(campaign.buildPairs(7))
+        output = stream.getvalue()
+        self.assertIn('0.0 pair candidates/s', output)
+        self.assertIn('3.5 pair candidates/s', output)
+
+    def test_continuous_collection_keeps_checkpointing_until_interrupted(self):
+        document, _ = fixture(9, seed=1009)
+        with tempfile.TemporaryDirectory() as directory:
+            with fixed.Campaign(document, directory) as campaign:
+                self.assertTrue(campaign.buildPairs(10000))
+                with patch.object(campaign, 'decompose', side_effect=[(None, {'status': 'unsat'})] * 35 + [KeyboardInterrupt]):
+                    with self.assertRaises(KeyboardInterrupt):
+                        campaign.run(stage='collect', attempts=None, pairBudget=0, seconds=None)
+                self.assertEqual(campaign.db.execute('SELECT COUNT(*) FROM attempts').fetchone()[0], 35)
+            with fixed.Campaign(document, directory) as campaign:
+                self.assertEqual(campaign.db.execute('SELECT MAX(number) FROM attempts').fetchone()[0], 34)
 
     def test_direct_target_mode_without_precomputed_logs(self):
         document, expected = fixture(9, seed=1013)

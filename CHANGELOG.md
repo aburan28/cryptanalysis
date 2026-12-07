@@ -1,5 +1,67 @@
 # Changelog
 
+## [0.1.34](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.33...cryptanalysis-v0.1.34) (2026-12-07)
+
+
+### Features
+
+* mirror plane quartic Picard transfer ([6fcaef9](https://github.com/isogeny-labs/cryptanalysis/commit/6fcaef9e63c5d55796e405a3141082112e66a705))
+
+## [0.1.33](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.32...cryptanalysis-v0.1.33) (2026-12-07)
+
+
+### Features
+
+* add Rust access to fixed IC checkpoints ([42bb371](https://github.com/isogeny-labs/cryptanalysis/commit/42bb371370e87314070ff34a0619db3ccf100392))
+* support native ECC2K-130 checkpoint basis ([c104971](https://github.com/isogeny-labs/cryptanalysis/commit/c10497162467f62efd89fd004eff508c2cffb91b))
+
+## [0.1.32](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.31...cryptanalysis-v0.1.32) (2026-12-07)
+
+
+### Bug Fixes
+
+* continue fixed IC collection by default ([a09bc9c](https://github.com/isogeny-labs/cryptanalysis/commit/a09bc9cc81a504df53849fbd73ab4450773a88fa))
+* continue fixed IC collection by default ([ffc5f66](https://github.com/isogeny-labs/cryptanalysis/commit/ffc5f66929d568376c586b67f0a59a10cd1d9b55))
+
+## [0.1.31](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.30...cryptanalysis-v0.1.31) (2026-12-07)
+
+
+### Bug Fixes
+
+* allow fixed IC pair construction to complete ([547f29a](https://github.com/isogeny-labs/cryptanalysis/commit/547f29a0b7241d53d0a1bcc901f97da61a9fe12c))
+* let fixed IC finish pair construction by default ([f7c37e1](https://github.com/isogeny-labs/cryptanalysis/commit/f7c37e1ab2774dc59e9803be52e4eebf1310fcbd))
+
+## [0.1.30](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.29...cryptanalysis-v0.1.30) (2026-12-07)
+
+
+### Features
+
+* parallelize fixed IC pair construction ([9f5050a](https://github.com/isogeny-labs/cryptanalysis/commit/9f5050a8fc68d750747b50e38ada7f590891e6ef))
+* parallelize fixed IC pair construction ([40f6905](https://github.com/isogeny-labs/cryptanalysis/commit/40f6905f84a0bbca2ba2ced2f2ef735945f89a1d))
+
+## [0.1.29](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.28...cryptanalysis-v0.1.29) (2026-12-07)
+
+
+### Bug Fixes
+
+* route named index-calculus profiles through run ([4f17157](https://github.com/isogeny-labs/cryptanalysis/commit/4f1715712125e8378058c1af4240e7de508a5077))
+* route named index-calculus profiles through run ([c8e2e4a](https://github.com/isogeny-labs/cryptanalysis/commit/c8e2e4acfb33cf80d0574af82c9f4557e763e9e0))
+
+## [0.1.28](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.27...cryptanalysis-v0.1.28) (2026-12-07)
+
+
+### Features
+
+* stream live progress for fixed index calculus ([a9d072f](https://github.com/isogeny-labs/cryptanalysis/commit/a9d072f953594e4568e2fd25987357bd7ba49530))
+* stream live progress for fixed index calculus ([834c2c1](https://github.com/isogeny-labs/cryptanalysis/commit/834c2c15f0b38d49bc0ab8a2f847de954e29a327))
+
+## [0.1.27](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.26...cryptanalysis-v0.1.27) (2026-12-07)
+
+
+### Bug Fixes
+
+* default fixed IC to the ECC2K-130 profile ([7fc85fa](https://github.com/isogeny-labs/cryptanalysis/commit/7fc85fa53a5b7733a42c3bc8ce5b66ca2d1db37f))
+
 ## [0.1.26](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.25...cryptanalysis-v0.1.26) (2026-12-07)
 
 

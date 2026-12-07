@@ -30,6 +30,7 @@
 //! smoothness rate, and the linear-algebra wall time; no speed claim.
 
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
+use std::sync::Arc;
 use std::time::Instant;
 
 use num_bigint::{BigInt, BigUint};
@@ -42,6 +43,7 @@ use rayon::prelude::*;
 use super::cantor::{Divisor, HyperellipticCurve};
 use super::fp::{is_prime_u64, Fp};
 use super::kummer::{Ideal, SuperellipticCurve};
+use super::orbit::OrbitFold;
 use super::poly::Poly;
 use super::rho::{mod_inverse, random_below};
 use super::{HgError, JacobianGroup};
@@ -280,6 +282,16 @@ pub struct IcParams {
     pub max_trials: u64,
     /// Re-randomise the walk after this many smooth hits (0 = never).
     pub restart_every: u64,
+    /// Walk restarts in DLP mode (`collect_relations_lp` with `dlp`,
+    /// `collect_relations_decomp`) start from `αD₁ + βD₂` with fresh uniform
+    /// `(α, β)`. `0` computes it with two double-and-add scalar multiplications
+    /// (about `1.5·bits` group operations each); `w > 0` uses a fixed-base
+    /// windowed comb with `w`-bit digits ([`FixedBase`]): tables of
+    /// `d·2^{wi}·D` built once (counted in the setup operations), then at most
+    /// about `bits/w` additions per scalar. The start is the same group element
+    /// for the same `(α, β)`, so the walks, relations, logarithm and trial
+    /// count are identical; only group operations and time change. Off by default.
+    pub restart_comb: usize,
     /// Restart the walk once its accumulated support (distinct places in the
     /// running combination) would exceed this many places (0 = unbounded, the
     /// classic Enge–Gaudry walk). A small cap bounds each relation's row weight
@@ -294,6 +306,13 @@ pub struct IcParams {
     /// (see [`canonical_place`]) and the factor base must be the folded one
     /// ([`fold_factor_base`]). Off by default.
     pub fold_conjugate: bool,
+    /// Decomposition relations only: fold the order-14 automorphism
+    /// `σ = ι∘ρ` (see [`super::orbit`]) into the columns. Every degree-1 place
+    /// becomes its orbit representative with coefficient `μ^k · c (mod N)`, the
+    /// factor base must be the orbit one ([`fold_factor_base_orbit`]), and each
+    /// row is scaled so its first coefficient is 1 (rows that differ by a unit
+    /// are one relation). Takes precedence over `fold_conjugate`. Off by default.
+    pub fold_orbit: Option<Arc<OrbitFold>>,
     pub seed: u64,
 }
 
@@ -304,8 +323,10 @@ impl Default for IcParams {
             branches: 32,
             max_trials: 50_000_000,
             restart_every: 8,
+            restart_comb: 0,
             weight_cap: 0,
             fold_conjugate: false,
+            fold_orbit: None,
             seed: 1,
         }
     }
@@ -428,6 +449,52 @@ pub fn resolve_places_folded<E>(
     resolve_places(fb, lp, canon)
 }
 
+/// Keep one place per σ-orbit of the order-14 fold: the canonical
+/// representatives. About `|fb|/14` places remain, covering the same
+/// `x`-coordinates up to `ζ₇`-scaling. A place with a non-trivial stabiliser
+/// cannot have a non-zero class and never occurs on a curve with a Jacobian of
+/// prime order; it would be dropped here and counted by the caller as the
+/// difference between `|fb|` and 14 times the result.
+pub fn fold_factor_base_orbit<E: Clone>(f: &Fp, fb: FactorBase<E>, of: &OrbitFold) -> FactorBase<E> {
+    let places: Vec<Place<E>> = fb
+        .places
+        .into_iter()
+        .filter(|pl| matches!(of.canonical(f, &pl.key), Some((rep, _)) if rep == pl.key))
+        .collect();
+    let index = places
+        .iter()
+        .enumerate()
+        .map(|(i, p)| (p.key.clone(), i))
+        .collect();
+    FactorBase {
+        places,
+        index,
+        bound: fb.bound,
+    }
+}
+
+/// [`resolve_places`] with the order-14 fold: every degree-1 place becomes its
+/// orbit representative and its coefficient `c` becomes `c · μ^k mod N`
+/// (a residue in `[0, N)`, `N < 2^60`), so the factor base must be the orbit
+/// one. `None` rejects the relation, also when a place has a non-trivial
+/// stabiliser or is not of degree 1.
+pub fn resolve_places_orbit<E>(
+    f: &Fp,
+    fb: &FactorBase<E>,
+    lp: Option<&mut LargePrimes>,
+    of: &OrbitFold,
+    places: Vec<(PlaceKey, i64)>,
+) -> Option<Vec<(usize, i64)>> {
+    let mut canon = Vec::with_capacity(places.len());
+    for (key, c) in places {
+        let (rep, k) = of.canonical(f, &key)?;
+        let w = of.weight(k) as i128;
+        let cw = (c as i128 * w).rem_euclid(of.n as i128) as i64;
+        canon.push((rep, cw));
+    }
+    resolve_places(fb, lp, canon)
+}
+
 /// A relation row with its overall sign fixed (first coefficient positive):
 /// `R` and `−R` give the same equation once the conjugate is folded.
 fn sign_normalised(v: &[(usize, i64)]) -> Vec<(usize, i64)> {
@@ -506,6 +573,107 @@ struct Step<E> {
 /// Number of recent walk points remembered for cycle detection.
 const CYCLE_WINDOW: usize = 64;
 
+/// Fixed-base windowed comb for `k·B`, `B` known in advance.
+///
+/// With `w`-bit digits `kᵢ` of `k`, `k·B = Σᵢ kᵢ·(2^{wi}·B)`, and the multiples
+/// `d·2^{wi}·B` (`1 ≤ d < 2^w`) are computed once. A scalar of `bits` bits then
+/// costs at most `⌈bits/w⌉ − 1` additions instead of about `1.5·bits`
+/// double-and-add operations. Elements are canonical, so the result equals
+/// [`JacobianGroup::scalar_mul`] exactly. `[pcc:unverified]`.
+pub struct FixedBase<E> {
+    window: usize,
+    /// `tables[i][d − 1] = d·2^{w·i}·B`.
+    tables: Vec<Vec<E>>,
+}
+
+impl<E: Clone> FixedBase<E> {
+    /// Tables for scalars below `2^bits`; `window` in `1..=8`. Costs about
+    /// `⌈bits/window⌉ · (2^window − 1)` group additions, all counted by `g`.
+    pub fn new<G: JacobianGroup<Elem = E>>(g: &G, base: &E, bits: u64, window: usize) -> Self {
+        assert!((1..=8).contains(&window), "comb window must be 1..=8");
+        let windows = (bits as usize).div_ceil(window).max(1);
+        let mut tables = Vec::with_capacity(windows);
+        let mut b = base.clone();
+        for i in 0..windows {
+            let mut row: Vec<E> = Vec::with_capacity((1usize << window) - 1);
+            row.push(b.clone());
+            for d in 2..(1usize << window) {
+                let next = g.add(&row[d - 2], &b);
+                row.push(next);
+            }
+            if i + 1 < windows {
+                // 2^w · b = (2^w − 1)·b + b.
+                b = g.add(row.last().expect("window ≥ 1 gives a row"), &b);
+            }
+            tables.push(row);
+        }
+        Self { window, tables }
+    }
+
+    /// `acc + k·B` (`acc = None` is the identity, so no addition with it is
+    /// counted). `k` must be below `2^bits` of the constructor.
+    pub fn accumulate<G: JacobianGroup<Elem = E>>(
+        &self,
+        g: &G,
+        k: &BigUint,
+        mut acc: Option<E>,
+    ) -> Option<E> {
+        assert!(
+            k.bits() as usize <= self.tables.len() * self.window,
+            "scalar wider than the comb tables"
+        );
+        for (i, row) in self.tables.iter().enumerate() {
+            let mut d = 0usize;
+            for j in 0..self.window {
+                if k.bit((i * self.window + j) as u64) {
+                    d |= 1 << j;
+                }
+            }
+            if d != 0 {
+                let t = &row[d - 1];
+                acc = Some(match acc {
+                    None => t.clone(),
+                    Some(a) => g.add(&a, t),
+                });
+            }
+        }
+        acc
+    }
+
+    /// `k·B`.
+    pub fn mul<G: JacobianGroup<Elem = E>>(&self, g: &G, k: &BigUint) -> E {
+        self.accumulate(g, k, None).unwrap_or_else(|| g.identity())
+    }
+}
+
+/// The two combs of a DLP instance, for the walk restarts `αD₁ + βD₂`.
+pub(crate) struct RestartComb<E> {
+    d1: FixedBase<E>,
+    d2: FixedBase<E>,
+}
+
+impl<E: Clone> RestartComb<E> {
+    /// `None` when `window == 0` (classic double-and-add restarts).
+    pub(crate) fn new<G: JacobianGroup<Elem = E>>(
+        g: &G,
+        d1: &E,
+        d2: &E,
+        n: &BigUint,
+        window: usize,
+    ) -> Option<Self> {
+        (window > 0).then(|| Self {
+            d1: FixedBase::new(g, d1, n.bits(), window),
+            d2: FixedBase::new(g, d2, n.bits(), window),
+        })
+    }
+
+    /// `α·D₁ + β·D₂` (the same element as two scalar multiplications and an addition).
+    pub(crate) fn start<G: JacobianGroup<Elem = E>>(&self, g: &G, alpha: &BigUint, beta: &BigUint) -> E {
+        let acc = self.d1.accumulate(g, alpha, None);
+        self.d2.accumulate(g, beta, acc).unwrap_or_else(|| g.identity())
+    }
+}
+
 /// Collect `count` distinct relations. In order mode pass `dlp = None`;
 /// in DLP mode pass `(D₁, D₂, N)` and the walk also moves by random
 /// multiples of them.
@@ -570,6 +738,8 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
             elem,
         });
     }
+    // Fixed-base tables for the walk restarts in DLP mode (counted as setup).
+    let comb = dlp.and_then(|(d1, d2, n)| RestartComb::new(curve, d1, d2, n, params.restart_comb));
     stats.setup_ops = curve.group_ops() - ops0;
     let walk0 = curve.group_ops();
     let r = steps.len() as u64;
@@ -608,10 +778,11 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
             Some((d1, d2, n)) => {
                 let a = random_below(rng, n);
                 let b = random_below(rng, n);
-                x = curve.add(
-                    &x,
-                    &curve.add(&curve.scalar_mul(&a, d1), &curve.scalar_mul(&b, d2)),
-                );
+                let start = match &comb {
+                    Some(c) => c.start(curve, &a, &b),
+                    None => curve.add(&curve.scalar_mul(&a, d1), &curve.scalar_mul(&b, d2)),
+                };
+                x = curve.add(&x, &start);
                 (a, b)
             }
             None => (BigUint::zero(), BigUint::zero()),
@@ -782,6 +953,8 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
         let elem = curve.add(&curve.scalar_mul(&u, d1), &curve.scalar_mul(&w, d2));
         steps.push(DecompStep { u, w, elem });
     }
+    // Fixed-base tables for the walk restarts (their additions are counted here).
+    let comb = RestartComb::new(curve, d1, d2, n, params.restart_comb);
     stats.setup_ops = curve.group_ops() - ops0;
     let walk0 = curve.group_ops();
     let r = steps.len() as u64;
@@ -801,10 +974,13 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
         // Fresh start: one pair of scalar multiplications.
         let mut alpha = random_below(rng, n);
         let mut beta = random_below(rng, n);
-        let mut x = curve.add(
-            &curve.scalar_mul(&alpha, d1),
-            &curve.scalar_mul(&beta, d2),
-        );
+        let mut x = match &comb {
+            Some(c) => c.start(curve, &alpha, &beta),
+            None => curve.add(
+                &curve.scalar_mul(&alpha, d1),
+                &curve.scalar_mul(&beta, d2),
+            ),
+        };
         let mut hits_this_walk = 0u64;
         let mut steps_this_walk = 0u64;
         let mut recent: VecDeque<u64> = VecDeque::with_capacity(CYCLE_WINDOW);
@@ -846,24 +1022,61 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
                 // Relation: Σ (+cᵢ) Pᵢ = α·D₁ + β·D₂.
                 let places: Vec<(PlaceKey, i64)> =
                     dec.into_iter().map(|(k, c)| (k, c as i64)).collect();
-                let resolved = if params.fold_conjugate {
+                let resolved = if let Some(of) = params.fold_orbit.as_deref() {
+                    resolve_places_orbit(curve.field(), fb, lp.as_deref_mut(), of, places)
+                } else if params.fold_conjugate {
                     resolve_places_folded(curve.field(), fb, lp.as_deref_mut(), places)
                 } else {
                     resolve_places(fb, lp.as_deref_mut(), places)
                 };
                 if let Some(resolved) = resolved {
-                    // Merge any repeated columns (multiplicities; with the
-                    // conjugate folded, a place and its conjugate combine).
-                    let mut coeffs: HashMap<usize, i64> = HashMap::new();
-                    for (i, c) in resolved {
-                        *coeffs.entry(i).or_insert(0) += c;
+                    let (mut rel_alpha, mut rel_beta) = (alpha.clone(), beta.clone());
+                    let v: Vec<(usize, i64)>;
+                    if let Some(of) = params.fold_orbit.as_deref() {
+                        // Residues mod N: merge repeated columns (orbit-mates in
+                        // one relation), drop zero sums, then scale the row so its
+                        // first coefficient is 1 (the relation holds in a group of
+                        // prime order N, so the right-hand side scales with it and
+                        // the rows of one σ-orbit of divisors coincide).
+                        let nn = of.n as i128;
+                        let mut coeffs: HashMap<usize, i128> = HashMap::new();
+                        for (i, c) in resolved {
+                            let e = coeffs.entry(i).or_insert(0);
+                            *e = (*e + c as i128) % nn;
+                        }
+                        let mut w: Vec<(usize, i64)> = coeffs
+                            .into_iter()
+                            .filter(|&(_, c)| c != 0)
+                            .map(|(i, c)| (i, c as i64))
+                            .collect();
+                        w.sort_unstable();
+                        if let Some(&(_, c0)) = w.first() {
+                            let nb = BigUint::from(of.n);
+                            let u = mod_inverse(&BigUint::from(c0 as u64), &nb)
+                                .expect("N is prime and c0 is a non-zero residue");
+                            let u64v = u.to_u64().expect("u < N < 2^60");
+                            for e in w.iter_mut() {
+                                e.1 = ((e.1 as u128 * u64v as u128) % of.n as u128) as i64;
+                            }
+                            rel_alpha = (&rel_alpha * &u) % &nb;
+                            rel_beta = (&rel_beta * &u) % &nb;
+                        }
+                        v = w;
+                    } else {
+                        // Merge any repeated columns (multiplicities; with the
+                        // conjugate folded, a place and its conjugate combine).
+                        let mut coeffs: HashMap<usize, i64> = HashMap::new();
+                        for (i, c) in resolved {
+                            *coeffs.entry(i).or_insert(0) += c;
+                        }
+                        let mut w: Vec<(usize, i64)> =
+                            coeffs.into_iter().filter(|&(_, c)| c != 0).collect();
+                        w.sort_unstable();
+                        v = w;
                     }
-                    let mut v: Vec<(usize, i64)> =
-                        coeffs.into_iter().filter(|&(_, c)| c != 0).collect();
-                    v.sort_unstable();
                     // R = identity with α = β = 0 is the empty relation.
-                    let trivial = v.is_empty() && alpha.is_zero() && beta.is_zero();
-                    let dedup_key = if params.fold_conjugate {
+                    let trivial = v.is_empty() && rel_alpha.is_zero() && rel_beta.is_zero();
+                    let dedup_key = if params.fold_conjugate && params.fold_orbit.is_none() {
                         sign_normalised(&v)
                     } else {
                         v.clone()
@@ -871,8 +1084,8 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
                     if !trivial && seen.insert(dedup_key) {
                         relations.push(Relation {
                             coeffs: v,
-                            alpha: alpha.clone(),
-                            beta: beta.clone(),
+                            alpha: rel_alpha,
+                            beta: rel_beta,
                         });
                     } else {
                         stats.duplicates += 1;
@@ -2094,6 +2307,131 @@ mod tests {
         check_decomposition_stage2(&c, &fb, &n, &d1, &d2, &kk);
     }
 
+    /// The order-14 fold on `y² = x⁷ + a`: the orbit base has one place per 14,
+    /// every relation (plain, and with the reduced base and large primes) holds in
+    /// the group with the residue coefficients `μ^k·c mod N`, rows are normalised
+    /// (first coefficient 1), and the sparse solver recovers the planted log from
+    /// the system 14 times smaller. The unfolded and the order-2 folded runs on
+    /// the same instance recover the same log.
+    #[test]
+    fn decomposition_orbit_fold_divides_the_columns_by_14_and_recovers_the_log() {
+        use crate::highgenus::orbit::{testkit::toy_orbit_instance, OrbitFold};
+        use crate::highgenus::sparse::solve_log_sparse;
+        let (c, n, d1, d2, kk, p) = toy_orbit_instance(200, 0xf14);
+        let f = c.field();
+        let mut brng = StdRng::seed_from_u64(9);
+        let full_fb = build_factor_base(&c, 1, &mut brng).unwrap();
+        let of = Arc::new(OrbitFold::detect(&c, &n, &d1).expect("the fold applies"));
+        let fb = fold_factor_base_orbit(f, full_fb.clone(), &of);
+        assert_eq!(fb.len() * 14, full_fb.len(), "p = {p}: one column per orbit of 14 places");
+        let nn = n.to_u64().unwrap();
+
+        // Residue coefficients: Σ c_i · class(column i) = α D₁ + β D₂.
+        let holds = |rels: &[Relation], elem_of: &dyn Fn(usize) -> Divisor| {
+            for r in rels {
+                assert!(r.coeffs.iter().all(|&(_, v)| v > 0 && (v as u64) < nn), "residues in (0, N)");
+                if let Some(&(_, v)) = r.coeffs.first() {
+                    assert_eq!(v, 1, "first coefficient normalised");
+                }
+                let mut lhs = c.identity();
+                for &(i, v) in &r.coeffs {
+                    lhs = c.add(&lhs, &c.scalar_mul(&BigUint::from(v as u64), &elem_of(i)));
+                }
+                let rhs = c.add(&c.scalar_mul(&r.alpha, &d1), &c.scalar_mul(&r.beta, &d2));
+                assert_eq!(lhs, rhs, "orbit-folded relation does not hold: {:?}", r.coeffs);
+            }
+        };
+
+        // Plain arm: every orbit a column.
+        let mut plain_ok = false;
+        let mut plain_rels = 0usize;
+        for coll_seed in 0..3u64 {
+            let params = IcParams {
+                branches: 24,
+                max_trials: 400_000,
+                fold_orbit: Some(of.clone()),
+                seed: coll_seed ^ 0x14,
+                ..Default::default()
+            };
+            let mut crng = StdRng::seed_from_u64(coll_seed);
+            let (rels, _stats) = collect_relations_decomp(
+                &c, &fb, &d1, &d2, &n, fb.len() + 24, &params, None, &mut crng,
+            )
+            .unwrap();
+            assert!(!rels.is_empty());
+            holds(&rels, &|i| fb.places[i].elem.clone());
+            let solved = solve_log_sparse(&rels, fb.len(), &n);
+            if let Some(v) = solved.x {
+                assert_eq!(c.scalar_mul(&v, &d1), d2, "orbit-folded solve verifies in the group");
+                assert_eq!(v % &n, kk, "orbit-folded solve matches the planted k");
+                plain_ok = true;
+                plain_rels = rels.len();
+            }
+        }
+        assert!(plain_ok, "the orbit-folded system recovered k");
+
+        // Unfolded run on the same instance recovers the same k, with more relations.
+        let params = IcParams {
+            branches: 24,
+            max_trials: 800_000,
+            seed: 0x14,
+            ..Default::default()
+        };
+        let mut crng = StdRng::seed_from_u64(1);
+        let (urels, _s) = collect_relations_decomp(
+            &c, &full_fb, &d1, &d2, &n, full_fb.len() + 24, &params, None, &mut crng,
+        )
+        .unwrap();
+        let us = solve_log_sparse(&urels, full_fb.len(), &n);
+        if let Some(v) = us.x {
+            assert_eq!(v % &n, kk, "the unfolded run recovers the same k");
+        }
+        assert!(plain_rels < urels.len(), "fewer relations than the unfolded system");
+
+        // Reduced orbit base + large primes (the GTTD arm), residues through the lp columns.
+        let reduced_len = (fb.len() * 2 / 3).max(c.genus() as usize + 2);
+        let reduced_fb = {
+            let mut places = fb.places.clone();
+            places.truncate(reduced_len);
+            let index = places.iter().enumerate().map(|(i, pl)| (pl.key.clone(), i)).collect();
+            FactorBase { places, index, bound: fb.bound }
+        };
+        assert!(reduced_fb.len() < fb.len());
+        let mut lp_ok = false;
+        for coll_seed in 0..3u64 {
+            let mut lp = LargePrimes::new(reduced_fb.len(), 2);
+            let params = IcParams {
+                branches: 24,
+                max_trials: 800_000,
+                fold_orbit: Some(of.clone()),
+                seed: coll_seed ^ 0xb14,
+                ..Default::default()
+            };
+            let mut crng = StdRng::seed_from_u64(coll_seed);
+            let (rels, _s) = collect_relations_decomp(
+                &c, &reduced_fb, &d1, &d2, &n, 6 * reduced_fb.len() + 64, &params, Some(&mut lp), &mut crng,
+            )
+            .unwrap();
+            assert!(!rels.is_empty());
+            let elem_of = |col: usize| -> Divisor {
+                if col < reduced_fb.len() {
+                    reduced_fb.places[col].elem.clone()
+                } else {
+                    // A large-prime column is a canonical representative: in the orbit base.
+                    let key = &lp.keys[col - reduced_fb.len()];
+                    fb.places[fb.index[key]].elem.clone()
+                }
+            };
+            holds(&rels, &elem_of);
+            if let Some(v) = solve_log_sparse(&rels, lp.columns(), &n).x {
+                assert_eq!(c.scalar_mul(&v, &d1), d2);
+                assert_eq!(v % &n, kk);
+                lp_ok = true;
+            }
+        }
+        assert!(lp_ok, "structured elimination recovered k through the orbit large-prime columns");
+    }
+
     /// Folding the hyperelliptic involution (`log P̄ = −log P`): the folded base
     /// keeps one place per conjugate pair, every folded relation (plain and with
     /// large primes) holds in the group with the signs applied, and both solvers
@@ -2263,5 +2601,110 @@ mod tests {
         let x = BigUint::from(sol.expect("the system pins the logarithm"));
         assert_eq!(c.scalar_mul(&x, &d1), d2);
         assert_eq!(x, kk);
+    }
+
+    /// The fixed-base comb returns exactly `k·B` (canonical elements, so equal
+    /// as values) for every window width and for edge and random scalars, in
+    /// fewer group operations than double-and-add. `[pcc:unverified]`.
+    #[test]
+    fn fixed_base_comb_equals_scalar_mul_in_fewer_ops() {
+        let (c, _fb, n, d1, _d2, _kk) = find_toy(31, 3, 987_654, 7);
+        let mut rng = StdRng::seed_from_u64(0xc0b);
+        for window in 1..=6usize {
+            let comb = FixedBase::new(&c, &d1, n.bits(), window);
+            let mut ks: Vec<BigUint> = vec![
+                BigUint::zero(),
+                BigUint::one(),
+                BigUint::from(2u32),
+                &n - 1u32,
+                (&n - 1u32) / 2u32,
+            ];
+            for _ in 0..24 {
+                ks.push(random_below(&mut rng, &n));
+            }
+            let (mut comb_ops, mut dbl_ops) = (0u64, 0u64);
+            for k in &ks {
+                let g0 = c.group_ops();
+                let a = comb.mul(&c, k);
+                comb_ops += c.group_ops() - g0;
+                let g1 = c.group_ops();
+                let b = c.scalar_mul(k, &d1);
+                dbl_ops += c.group_ops() - g1;
+                assert_eq!(a, b, "comb window {window} differs from scalar_mul for k = {k}");
+            }
+            assert!(comb_ops < dbl_ops, "window {window}: {comb_ops} ops against {dbl_ops}");
+        }
+        // The two-base start is the sum of two scalar multiplications.
+        let (c, _fb, n, d1, d2, _kk) = find_toy(31, 3, 987_654, 7);
+        let rc = RestartComb::new(&c, &d1, &d2, &n, 4).expect("window 4 builds the combs");
+        assert!(RestartComb::new(&c, &d1, &d2, &n, 0).is_none());
+        for _ in 0..16 {
+            let (a, b) = (random_below(&mut rng, &n), random_below(&mut rng, &n));
+            assert_eq!(
+                rc.start(&c, &a, &b),
+                c.add(&c.scalar_mul(&a, &d1), &c.scalar_mul(&b, &d2))
+            );
+        }
+        assert_eq!(rc.start(&c, &BigUint::zero(), &BigUint::zero()), c.identity());
+    }
+
+    /// With the comb on, both walk collectors (`collect_relations_lp` in DLP
+    /// mode and `collect_relations_decomp`) produce the very same relations,
+    /// trial, smooth and walk counts as without it, from the same RNG stream,
+    /// in fewer group operations in the walk. `[pcc:unverified]`.
+    #[test]
+    fn restart_comb_gives_identical_relations_in_fewer_group_ops() {
+        let (c, fb, n, d1, d2, _kk) = find_toy(31, 3, 987_654, 7);
+        let target = 2 * fb.len() + 16;
+        for window in [0usize, 2, 4, 6] {
+            let mut runs = Vec::new();
+            for restart_comb in [0usize, window] {
+                let params = IcParams {
+                    branches: 24,
+                    max_trials: 400_000,
+                    restart_comb,
+                    seed: 0x5eed,
+                    ..Default::default()
+                };
+                let mut r1 = StdRng::seed_from_u64(11);
+                let dec = collect_relations_decomp(
+                    &c, &fb, &d1, &d2, &n, target, &params, None, &mut r1,
+                )
+                .unwrap();
+                let mut r2 = StdRng::seed_from_u64(12);
+                let lp = collect_relations_lp(
+                    &c, &fb, Some((&d1, &d2, &n)), target, &params, None, &mut r2,
+                )
+                .unwrap();
+                runs.push((dec, lp));
+            }
+            let same = |a: &[Relation], b: &[Relation]| {
+                a.len() == b.len()
+                    && a.iter().zip(b).all(|(x, y)| {
+                        x.coeffs == y.coeffs && x.alpha == y.alpha && x.beta == y.beta
+                    })
+            };
+            let ((d_off, ds_off), (l_off, ls_off)) = (&runs[0].0, &runs[0].1);
+            let ((d_on, ds_on), (l_on, ls_on)) = (&runs[1].0, &runs[1].1);
+            assert!(same(d_off, d_on), "decomposition relations differ at window {window}");
+            assert!(same(l_off, l_on), "walk relations differ at window {window}");
+            for (a, b) in [(ds_off, ds_on), (ls_off, ls_on)] {
+                assert_eq!(
+                    (a.trials, a.smooth, a.duplicates, a.walks, a.exhausted),
+                    (b.trials, b.smooth, b.duplicates, b.walks, b.exhausted),
+                    "search statistics differ at window {window}"
+                );
+            }
+            assert!(ds_off.walks > 8 && ls_off.walks > 8, "the test needs restarts to mean anything");
+            if window > 0 {
+                assert!(
+                    ds_on.walk_ops < ds_off.walk_ops && ls_on.walk_ops < ls_off.walk_ops,
+                    "window {window}: walk ops {} / {} against {} / {}",
+                    ds_on.walk_ops, ls_on.walk_ops, ds_off.walk_ops, ls_off.walk_ops
+                );
+            } else {
+                assert_eq!(ds_off.walk_ops, ds_on.walk_ops);
+            }
+        }
     }
 }

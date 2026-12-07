@@ -27,14 +27,12 @@ scaled experiment. A full-parameter ECCp-131 relation and target-descent path
 remains open in the [problem record](https://github.com/aburan28/crypto/blob/main/problems/eccp131-full-parameter-index-calculus.md).
 
 `ECC2K-130` is the separate binary Koblitz challenge. The fixed-parameter
-index-calculus workflow accepts its published point through the pinned
-polynomial-basis file and keeps its intermediate state in the requested run
-directory:
+index-calculus workflow defaults to its checked-in polynomial-basis profile
+and keeps relations and progress in `campaign.sqlite3` under the requested
+run directory.
 
-    ca-ic fixed --params docs/ic/params/ecc2k130-fixed.json \
-      --dir runs/ecc2k130-fixed --stage preflight --json
-    ca-ic fixed --params docs/ic/params/ecc2k130-fixed.json \
-      --dir runs/ecc2k130-fixed --stage status --json
+    crax ic fixed --dir runs/ecc2k130-fixed --stage preflight --json
+    crax ic fixed --dir runs/ecc2k130-fixed --stage status --json
 
 The `preflight` stage is native Rust and needs no Python interpreter. It checks
 the exact curve, subgroup, generator, published target, Frobenius eigenvalue,
@@ -1686,7 +1684,7 @@ memory gate and leave both verdicts as they are.
 
 ## Persistent fixed parameters through degree 131
 
-`ic fixed --params docs/ic/params/ecc2k130-fixed.json --dir runs/ecc2k130-fixed --stage select`
+`crax ic fixed --dir runs/ecc2k130-fixed --stage select`
 validates the actual fixed parameters and persists the factor base.
 [Fixed parameters](FIXED_PARAMETERS.md) documents bounded collection, resumable
 pair tables, precomputed logarithms, direct target equations and the complete

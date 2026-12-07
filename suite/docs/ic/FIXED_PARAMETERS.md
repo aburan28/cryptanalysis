@@ -1,7 +1,8 @@
 # Fixed-parameter index calculus
 
-`ic fixed` runs a persistent CPU workflow on explicit K_0 parameters, including
-the ECC2K-130 curve over GF(2^131). Its exact ECC2K-130 preflight is native Rust;
+`ic fixed` runs a persistent CPU workflow on fixed K_0 parameters. It defaults
+to the checked-in ECC2K-130 profile over GF(2^131). Pass `--params FILE` to use
+a custom profile. Its exact ECC2K-130 preflight is native Rust, and
 the durable campaign stages use the existing Python arbitrary-width normal-basis
 arithmetic and Semaev engine behind the Rust CLI. The Rust symbolic
 implementation's degree-63 limit still applies to the older `run` and
@@ -15,15 +16,28 @@ the group. Replaying an existing relation does not count as new rank.
 
 ## Run and resume
 
-Build the CLI, then initialize the exact public ECC2K-130 profile:
+Start or resume the built-in ECC2K-130 campaign by name.
 
 ```sh
-cargo build --release --bin ca-ic
-target/release/ca-ic fixed --params docs/ic/params/ecc2k130-fixed.json \
-  --dir runs/ecc2k130-fixed --stage preflight --json
-target/release/ca-ic fixed --params docs/ic/params/ecc2k130-fixed.json \
-  --dir runs/ecc2k130-fixed --stage select --json
+crax ic run ecc2k130
 ```
+
+This runs in your terminal and saves its state under `$HOME/runs/ecc2k130`.
+Repeat the command to continue from that directory. The alias `ecc2k-130`
+selects the same run. Supply `--dir` to use a different run directory, or
+append `--stage status` to inspect the saved state.
+
+To validate the profile, initialize the database, or inspect saved progress,
+choose a stage explicitly.
+
+```sh
+crax ic run ecc2k130 --stage preflight --json
+crax ic run ecc2k130 --stage select --json
+crax ic run ecc2k130 --stage status --json
+```
+
+A source build from the `suite` directory also supports
+`target/release/ca-ic fixed ecc2k130`.
 
 `preflight` does not invoke Python or create campaign state. It constructs the
 exact binary curve from the published polynomial, checks the point count,
@@ -32,10 +46,12 @@ eigenvalue, reconstructs the polynomial/ONB conversion, and materializes the
 same signed Frobenius-orbit factor base used by the durable workflow. The
 acceptance check requires exactly 14 orbit columns and 3,668 signed points.
 
-`select` initializes the persistent campaign through the arbitrary-width Python
-engine. Every persistent-stage report for the exact checked-in profile embeds
-the native report as `rust_native_preflight`, so a run cannot begin after the
-two implementations disagree. The profile uses the public polynomial-basis
+`select` initializes `campaign.sqlite3` in the run directory. Persistent
+stages use Python 3 and the engine and profile files in the checkout used to
+build the binary. `status` reports saved attempts, relation counts, and pair
+table progress. Repeat a persistent stage with the same directory to resume
+from committed work. Reports for this profile include the native checks as
+`rust_native_preflight`. The profile uses the public polynomial-basis
 coordinates and basis image already present in the upstream
 [`ecc2k130/codegen/gen.py`](https://github.com/aburan28/crypto/blob/main/ecc2k130/codegen/gen.py)
 and
@@ -44,12 +60,13 @@ and
 Build a bounded number of new pair candidates and save the cursor:
 
 ```sh
-target/release/ca-ic fixed --params docs/ic/params/ecc2k130-fixed.json \
-  --dir runs/ecc2k130-fixed --stage pairs --pair-budget 10000 --json
+crax ic run ecc2k130 --stage pairs --pair-budget 10000 --json
 ```
 
-Repeat to continue construction. `pair_budget` means the table is incomplete;
-the CLI exits unsuccessfully and retains the committed work. Only a complete
+Repeat to continue construction. `pair_budget` means the invocation reached
+its pair-candidate limit before the table was complete. The CLI exits with
+status 1 and retains the committed work. Pairs that sum to the identity consume
+a candidate slot and are omitted from the table. Only a complete
 pair table can certify that an exhaustive query has no decomposition. Table
 construction uses SQLite on disk, so it does not allocate all pair entries in
 RAM. This first implementation stores every admissible signed pair and all
@@ -70,8 +87,9 @@ Other stages are `collect`, `logs`, `solve`, `status`, and `all` (default).
 when rank is sufficient. `solve` reuses those logarithms or collects equations
 containing the requested target directly. `all` attempts both stages. `--attempts`
 is the maximum **additional** attempts per collection stream or target in the
-current invocation. Attempts, including failures and timeouts, are retained.
-Changing budgets does not invalidate the campaign.
+current invocation. Omit it to continue collection in batches until the stage
+completes or the process is interrupted. Attempts, including failures and
+timeouts, are retained. Changing budgets does not invalidate the campaign.
 
 Use `--stage status --json` with the same parameters and directory to check
 input and checkpoint status without collecting relations. `base_point` is
@@ -103,7 +121,7 @@ See [What the candidate residual proves](#what-the-candidate-residual-proves).
 For bounded Semaev SAT queries, use `--solver sat --pair-budget 0` and select an
 interpreter with `--python /path/to/python`. It needs `python-sat` and
 `pycryptosat`; the pair-table workflow uses the Python standard library only.
-`--query-seconds` bounds pair searches cooperatively and supplies the native SAT
+`--query-seconds` optionally bounds pair searches cooperatively and supplies the native SAT
 solve budget. The shared SAT engine additionally has a one-second process
 watchdog covering encoding, solving and lifting; timeout is never reported as
 unsatisfiability. SAT requires a Hamming-weight factor-base recipe. It uses Linux
@@ -139,6 +157,28 @@ flowchart LR
     Q --> R["Residual Q − Q = identity<br/>Match"]
     W --> S["Residual Q − (Q + P) = −P<br/>Mismatch"]
 ```
+
+## Live progress
+
+Work stages print the current phase, elapsed time, and committed pair, attempt,
+and relation counts to stderr by default. Pair construction reports its
+percentage of candidate pairs considered and their average rate per second
+during the current invocation. The rate includes worker computation and
+checkpoint writes, and excludes checkpoint verification. Updates appear at phase changes and
+about every five seconds as work commits. Slow operations can delay an update
+until the next checkpoint. With `--json`, stdout still contains one final
+report. Use `--progress-every SECONDS` to change the interval or
+`--progress-every 0` to turn off progress output. The `status` and `preflight`
+stages return a single report.
+
+To calculate pairs using multiple CPU cores, pass a worker count.
+
+```sh
+crax ic run ecc2k130 --workers 8 --pair-budget 1000000
+```
+
+The main process writes the checkpoint in order. You can resume an existing
+campaign with any worker count. Relation collection uses the configured solver.
 
 ## What is stored
 

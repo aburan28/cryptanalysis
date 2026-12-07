@@ -4,7 +4,7 @@
 Computes nothing the pre-registration does not define. Standard library only.
 
     decomp_fold_summary.py pilot PILOT_DIR --plan PLAN.tsv [--ext-plan EXT.tsv]
-    decomp_fold_summary.py measured MEASURED_DIR --pilot PILOT_DIR [--json OUT.json]
+    decomp_fold_summary.py measured MEASURED_DIR --pilot PILOT_DIR [--json OUT.json] [--as-frozen]
 
 `pilot` reads the pilot runs (pilot seed only), applies the headline rule (argmin of wall,
 ties by total, over the verified runs that finished) per family and nb, and writes
@@ -12,6 +12,9 @@ ties by total, over the verified runs that finished) per family and nb, and writ
   --plan      the measured plan: per nb the walk, the two headline arms, the fixed folded
               configurations 0.70/0.75/0.80, rhop and rho (the runner skips rho above nb 44).
 `measured` applies the gates and the decision rules E1-E5 and checks the predictions P1-P3.
+  Amendment 1 (PREREG.md): a (nb, seed) whose every run reports "no hyperelliptic Jacobi-sum instance" has no
+  instance and is dropped at that nb (the next derived measured seed stands in); `--as-frozen` applies the
+  Gate literally to the three manifest seeds at every nb instead.
 
 Definitions (PREREG.md):
   total = linear_algebra.stats.mulmods + field_ops.index_calculus.mul
@@ -30,6 +33,9 @@ FIXED_FOLDED = [0.70, 0.75, 0.80]
 STEP = 0.05
 RHO_MAX_NB = 44
 E3_NB = 48
+FROZEN_SEEDS = [2111440244, 3962677002, 3607513024]   # PREREG seed manifest, measured i = 1..3
+N_SEEDS = 3
+NO_INSTANCE_MSG = "no hyperelliptic Jacobi-sum instance"
 
 
 def aname(family, alpha, l=2):
@@ -107,6 +113,9 @@ def read_dir(path):
             js = load(jpath) if code == 0 else None
             status = "not_measured" if code == 124 else ("failed_run" if js is None else "ok")
             rec = {"exit": code, "wall_clock": float(row["wall_s"]), "status": status}
+            if code not in (0, 124):
+                ej = load(jpath)
+                rec["no_instance"] = bool(isinstance(ej, dict) and NO_INSTANCE_MSG in str(ej.get("message", "")))
             if js is not None:
                 rec.update(extract(row["arm"], js))
             runs[key] = rec
@@ -209,9 +218,27 @@ def measured_mode(a):
     runs = read_dir(a.dir)
     pilot = read_dir(a.pilot) if a.pilot else {}
     nbs = sorted({k[1] for k in runs})
-    seeds = sorted({k[2] for k in runs if k[0] == 1})
+    all_seeds = sorted({k[2] for k in runs if k[0] == 1})
     arms = sorted({k[3] for k in runs})
-    out = {"nbs": nbs, "seeds": seeds, "arms": arms, "cells": {}, "gates": {}, "per_nb": {}}
+
+    # Amendment 1: (nb, seed) pairs with no instance (every run reports the generator error).
+    no_instance = []
+    for nb in nbs:
+        for s in all_seeds:
+            rs_ = [r for k, r in runs.items() if k[0] == 1 and k[1] == nb and k[2] == s]
+            if rs_ and all(r.get("no_instance") for r in rs_):
+                no_instance.append([nb, s])
+    if a.as_frozen:
+        seeds_nb = {nb: list(FROZEN_SEEDS) for nb in nbs}
+        seeds = list(FROZEN_SEEDS)
+    else:
+        dropped = {(nb, s) for nb, s in no_instance}
+        seeds_nb = {nb: [s for s in all_seeds if (nb, s) not in dropped and any(k[0] == 1 and k[1] == nb and k[2] == s for k in runs)]
+                    for nb in nbs}
+        seeds = all_seeds
+    out = {"mode": "as_frozen" if a.as_frozen else "amended", "nbs": nbs, "seeds": seeds,
+           "seeds_by_nb": {str(nb): v for nb, v in seeds_nb.items()}, "no_instance": no_instance,
+           "arms": arms, "cells": {}, "gates": {}, "per_nb": {}}
 
     head = {}
     for nb in nbs:
@@ -220,7 +247,7 @@ def measured_mode(a):
 
     # ---- gates per (nb, seed): paired instance, single thread.
     for nb in nbs:
-        for s in seeds:
+        for s in seeds_nb[nb]:
             cs = [r for k, r in runs.items() if k[0] == 1 and k[1] == nb and k[2] == s and r["status"] == "ok"]
             ns, ks = {c.get("n") for c in cs}, {c.get("k") for c in cs}
             th = {c.get("threads") for c in cs if c.get("threads") is not None}
@@ -232,7 +259,7 @@ def measured_mode(a):
     cell = {}
     for nb in nbs:
         for arm in arms:
-            rs = [runs.get((1, nb, s, arm)) for s in seeds]
+            rs = [runs.get((1, nb, s, arm)) for s in seeds_nb[nb]]
             have = [r for r in rs if r is not None]
             if not have:
                 if arm == "rho" and nb > RHO_MAX_NB:
@@ -240,8 +267,8 @@ def measured_mode(a):
                 continue
             nm = sum(1 for r in have if r["status"] == "not_measured")
             bad = [r for r in have if r["status"] != "ok" or r.get("verified") is not True]
-            gate_bad = any(not out["gates"].get(f"{nb}/{s}", {"ok": True})["ok"] for s in seeds)
-            st = ("incomplete" if len(have) < len(rs) else "not measured" if nm
+            gate_bad = any(not out["gates"].get(f"{nb}/{s}", {"ok": True})["ok"] for s in seeds_nb[nb])
+            st = ("incomplete" if len(have) < len(rs) or len(rs) < N_SEEDS else "not measured" if nm
                   else "FAILED" if (bad or gate_bad) else "ok")
             cell[(nb, arm)] = {"status": st, "runs": rs}
             out["cells"][f"{nb}/{arm}"] = {
@@ -250,7 +277,7 @@ def measured_mode(a):
                                                             "rho_model", "rho_model_wall", "sec_per_op",
                                                             "rho_measured_mul", "rho_seconds", "q", "fb_reduced")
                                       if r.get(k) is not None}
-                             for s, r in zip(seeds, rs) if r}}
+                             for s, r in zip(seeds_nb[nb], rs) if r}}
 
     def vals(nb, arm, key):
         c = cell.get((nb, arm))
@@ -384,7 +411,8 @@ def measured_mode(a):
             json.dump(out, f, indent=1, default=str)
 
     # ---- print
-    print(f"measured seeds: {seeds}; sizes: {nbs}; headline arms: {out['headline']}")
+    print(f"mode: {out['mode']}; measured seeds: {seeds}; seeds by nb: {out['seeds_by_nb']}; no instance: {no_instance}; "
+          f"sizes: {nbs}; headline arms: {out['headline']}")
     for nb in nbs:
         v = out["per_nb"][str(nb)]
         print(f"-- nb={nb}  rho model total={v['rho_model_total_median']}  rho model wall={v['rho_model_wall_median']}  "
@@ -412,6 +440,7 @@ def main():
     p.add_argument("--pilot-seed", type=int, default=3624140556)
     m = sub.add_parser("measured")
     m.add_argument("dir"); m.add_argument("--pilot"); m.add_argument("--json")
+    m.add_argument("--as-frozen", action="store_true", help="apply the Gate literally to the three manifest seeds (PREREG Amendment 1, item b)")
     m.add_argument("--pilot-seed", type=int, default=3624140556)
     a = ap.parse_args()
     (pilot_mode if a.mode == "pilot" else measured_mode)(a)

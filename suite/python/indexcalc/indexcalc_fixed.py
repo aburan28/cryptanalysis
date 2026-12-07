@@ -8,6 +8,7 @@ from collections import Counter
 import hashlib
 import json
 import math
+import multiprocessing
 from pathlib import Path
 import sqlite3
 import sys
@@ -192,12 +193,40 @@ def pointKey(point):
     return 'identity' if point is None else format(point[0], 'x') + ':' + format(point[1], 'x')
 
 
+_pair_worker_curve = None
+_pair_worker_points = None
+_pair_worker_ledger = None
+
+
+def initPairWorker(degree, points):
+    global _pair_worker_curve, _pair_worker_points, _pair_worker_ledger
+    _pair_worker_ledger = engine.Ledger()
+    onb = engine.AuditField(degree, _pair_worker_ledger)
+    _pair_worker_curve = engine.AuditCurve(onb, _pair_worker_ledger)
+    _pair_worker_points = points
+
+
+def computePairChunk(indices):
+    before = _pair_worker_ledger.counts.copy()
+    results = []
+    for i, j in indices:
+        left, right = _pair_worker_points[i], _pair_worker_points[j]
+        key = None if left == _pair_worker_curve.neg(right) else pointKey(_pair_worker_curve.add(left, right))
+        results.append((i, j, key))
+    return results, _pair_worker_ledger.counts - before
+
+
 class Campaign:
-    def __init__(self, document, directory, solver='pairs', memory=False, selectorModel=None):
+    def __init__(self, document, directory, solver='pairs', memory=False, selectorModel=None,
+                 progress_every=0, workers=1):
         require(__debug__, 'run without Python -O; the shared arithmetic engine uses assertions')
         self.ledger = engine.Ledger()
         self.uses = Counter()
         self.started = time.perf_counter_ns()
+        require(type(workers) is int and 1 <= workers <= 256, 'workers must be between 1 and 256')
+        self.workers = workers
+        self.progress_every = progress_every
+        self.last_progress = time.monotonic()
         self.db = None
         self.lock = None
         try:
@@ -317,26 +346,65 @@ class Campaign:
             with self.db:
                 self.put('base_order', self.baseHash)
 
+    def progress(self, phase, *, force=False, detail='', pair_rate=None):
+        if not self.progress_every or sys.stderr is None:
+            return
+        now = time.monotonic()
+        if not force and now - self.last_progress < self.progress_every:
+            return
+        pairs, attempts, relations = self.db.execute("""
+            SELECT COALESCE((SELECT MAX(serial) + 1 FROM pairs), 0),
+                   (SELECT COUNT(*) FROM attempts),
+                   (SELECT COUNT(*) FROM relations)
+        """).fetchone()
+        elapsed = (time.perf_counter_ns() - self.started) / 1e9
+        rate = '' if pair_rate is None else f' | {pair_rate:,.1f} pair candidates/s'
+        print(f'[ic fixed] {elapsed:7.1f}s | {phase}{detail} | '
+              f'pairs={pairs:,} attempts={attempts:,} relations={relations:,}{rate}',
+              file=sys.stderr, flush=True)
+        self.last_progress = now
+
     def buildPairs(self, budget):
         """Build at most budget candidate pairs; each chunk and cursor commit together."""
-        require(type(budget) is int and budget >= 0, 'pair budget must be nonnegative')
+        require(budget is None or (type(budget) is int and budget >= 0), 'pair budget must be nonnegative')
         size = len(self.points)
         with self.ledger.phase('pair_table'):
             state = self.meta('pair_state') or {'i': 0, 'j': 0, 'serial': 0, 'hash': '0' * 64}
+            if state['serial']:
+                self.progress('verifying pair checkpoint', force=True)
             self.checkPairs(state)
+            total = size * (size + 1) // 2
+            considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
+            if budget is None:
+                budget = total - considered
             if state['i'] == size:
                 self.uses['pair_table_loads'] += 1
                 return True
             done = 0
-            while done < budget and state['i'] < size:
-                with self.db:
-                    for _ in range(min(256, budget - done)):
-                        i, j = state['i'], state['j']
+            pair_started = time.monotonic()
+            if budget:
+                self.progress('building pairs', force=True, detail=f' ({100 * considered / total:.2f}% of pair candidates)', pair_rate=0)
+            def candidateChunks():
+                i, j = state['i'], state['j']
+                remaining = budget
+                while remaining and i < size:
+                    chunk = []
+                    for _ in range(min(256, remaining)):
                         if i == size:
                             break
-                        left, right = self.points[i], self.points[j]
-                        if left != self.params.curve.neg(right):
-                            key = pointKey(self.params.curve.add(left, right))
+                        chunk.append((i, j))
+                        j += 1
+                        if j == size:
+                            i += 1
+                            j = i
+                    remaining -= len(chunk)
+                    yield chunk
+
+            def commit(results):
+                nonlocal done
+                with self.db:
+                    for i, j, key in results:
+                        if key is not None:
                             serial = state['serial']
                             self.db.execute('INSERT INTO pairs VALUES (?,?,?,?)', (serial, key, i, j))
                             state['hash'] = digest([state['hash'], serial, key, i, j])
@@ -348,6 +416,42 @@ class Campaign:
                         done += 1
                         self.uses['pair_candidates_built'] += 1
                     self.put('pair_state', state)
+                considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
+                duration = time.monotonic() - pair_started
+                rate = done / duration if duration > 0 else 0
+                self.progress('building pairs', detail=f' ({100 * considered / total:.2f}% of pair candidates)', pair_rate=rate)
+
+            if self.workers == 1:
+                for chunk in candidateChunks():
+                    results = []
+                    for i, j in chunk:
+                        left, right = self.points[i], self.points[j]
+                        key = None if left == self.params.curve.neg(right) else pointKey(self.params.curve.add(left, right))
+                        results.append((i, j, key))
+                    commit(results)
+            elif budget:
+                # Workers never touch SQLite. At most one batch per worker is
+                # in flight, and results are committed in candidate order.
+                ctx = multiprocessing.get_context('spawn')
+                chunks = iter(candidateChunks())
+                with ctx.Pool(self.workers, initPairWorker, (self.params.onb.m, self.points)) as pool:
+                    while True:
+                        batch = []
+                        for _ in range(self.workers):
+                            chunk = next(chunks, None)
+                            if chunk is None:
+                                break
+                            batch.append(chunk)
+                        if not batch:
+                            break
+                        for results, counts in pool.map(computePairChunk, batch):
+                            self.ledger.counts.update(counts)
+                            commit(results)
+            if done:
+                considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
+                duration = time.monotonic() - pair_started
+                rate = done / duration if duration > 0 else 0
+                self.progress('building pairs', force=True, detail=f' ({100 * considered / total:.2f}% of pair candidates)', pair_rate=rate)
             return state['i'] == size
 
     def checkPairs(self, state):
@@ -359,6 +463,8 @@ class Campaign:
             require(serial == count and 0 <= i <= j < size, 'invalid pair-table record')
             value = digest([value, serial, key, i, j])
             count += 1
+            if self.progress_every and count % 256 == 0:
+                self.progress('verifying pair checkpoint', detail=f' ({count:,} verified)')
         considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
         excluded = sum(1 for i, point in enumerate(self.points)
                        if i <= self.index[self.params.curve.neg(point)] and
@@ -415,6 +521,7 @@ class Campaign:
     def decompose(self, target, seconds):
         if self.selector is None:
             return self.decomposeExact(target, seconds, self.solver)
+        seconds = seconds or .25
         started = time.perf_counter_ns()
         with self.ledger.phase('selector_inference'):
             if seconds not in self.selectorDomains:
@@ -439,7 +546,7 @@ class Campaign:
         if solver == 'sat':
             self.prepareSat()
             row, details = engine.decompose(self.context, target, self.params.summands,
-                self.params.weight, 'candidate', self.ledger, budget=seconds)
+                self.params.weight, 'candidate', self.ledger, budget=seconds or .25)
             if row is None:
                 return None, details
             with self.ledger.phase('witness_verification'):
@@ -453,17 +560,19 @@ class Campaign:
             return witness, details
         state = self.meta('pair_state')
         require(state is not None and state['i'] == len(self.points), 'pair table is incomplete')
-        deadline = time.monotonic() + seconds
+        deadline = None if seconds is None else time.monotonic() + seconds
         with self.ledger.phase('decomposition'):
             prefixes = [(None, None)] if self.params.summands == 2 else enumerate(self.points)
             for first, point in prefixes:
-                if time.monotonic() >= deadline:
+                if first is not None and first % 128 == 0:
+                    self.progress('searching pair table', detail=f' ({first:,}/{len(self.points):,} prefixes)')
+                if deadline is not None and time.monotonic() >= deadline:
                     return None, {'status': 'budget'}
                 residual = target if first is None else self.params.curve.add(target, self.params.curve.neg(point))
                 self.ledger.counts['pairs.lookups'] += 1
                 for i, j in self.db.execute('SELECT first,second FROM pairs WHERE point=? ORDER BY serial',
                                              (pointKey(residual),)):
-                    if time.monotonic() >= deadline:
+                    if deadline is not None and time.monotonic() >= deadline:
                         return None, {'status': 'budget'}
                     witness = [i, j] if first is None else [first, i, j]
                     actual = [self.points[index] for index in witness]
@@ -515,6 +624,8 @@ class Campaign:
 
     def collect(self, attempts, seconds, targetName=None, matrix=None):
         stream = 'precompute' if targetName is None else 'target:' + targetName
+        phase = 'collecting relations' if targetName is None else 'target descent'
+        self.progress(phase, force=True)
         matrix = self.matrix(targetName) if matrix is None else matrix
         cursor = self.db.execute('SELECT COALESCE(MAX(number)+1,0) FROM attempts WHERE stream=?', (stream,)).fetchone()[0]
         for _ in range(attempts):
@@ -539,6 +650,7 @@ class Campaign:
                     self.db.execute('INSERT INTO attempts VALUES (?,?,?)', (stream, cursor, canonical(details)))
                 self.uses['new_attempts'] += 1
             cursor += 1
+            self.progress(phase)
         return matrix
 
     def logs(self, matrix=None):
@@ -641,9 +753,9 @@ class Campaign:
 
     def run(self, stage='all', attempts=32, pairBudget=10000, seconds=.25):
         require(stage in ('select', 'pairs', 'collect', 'logs', 'solve', 'all', 'status'), 'invalid stage')
-        require(type(attempts) is int and 0 <= attempts <= 1000000, 'attempt budget must be between 0 and 1000000')
-        require(math.isfinite(seconds) and 0 < seconds <= 3600, 'solver budget must be between 0 and 3600 seconds')
-        require(type(pairBudget) is int and 0 <= pairBudget <= 10000000, 'pair budget must be between 0 and 10000000')
+        require(attempts is None or (type(attempts) is int and 0 <= attempts <= 1000000), 'attempt budget must be between 0 and 1000000')
+        require(seconds is None or (math.isfinite(seconds) and 0 < seconds <= 3600), 'solver budget must be between 0 and 3600 seconds')
+        require(pairBudget is None or (type(pairBudget) is int and pairBudget >= 0), 'pair budget must be nonnegative')
         report = {'schema_version': 1, 'operation': 'fixed', 'stage': stage,
                   'status': 'stopped', 'identity': self.params.identity, 'degree': self.params.onb.m,
                   'subgroup_order': str(self.params.prime), 'orbit_columns': len(self.reps),
@@ -665,15 +777,23 @@ class Campaign:
                 report['status'] = 'pair_budget'
         if ready:
             matrix = None
-            if not replayOnly and stage in ('all', 'collect') and self.logs() is None:
-                matrix = self.collect(attempts, seconds)
-            logs = self.logs(matrix) if stage in ('all', 'collect', 'logs', 'solve') else None
-            if stage in ('collect', 'logs'):
-                report['status'] = 'complete' if logs is not None else 'insufficient_relations'
-            if stage in ('all', 'solve'):
-                report['targets'] = self.solve(attempts, seconds, logs)
-                complete = bool(report['targets']) and all(t['verified'] for t in report['targets'].values())
-                report['status'] = 'complete' if complete or (not report['targets'] and logs is not None) else 'insufficient_relations'
+            logs = None
+            batch = 32 if attempts is None else attempts
+            while True:
+                if not replayOnly and stage in ('all', 'collect') and logs is None:
+                    matrix = self.collect(batch, seconds, matrix=matrix)
+                if stage in ('all', 'collect', 'logs', 'solve'):
+                    self.progress('checking factor-base logs', force=True)
+                    logs = self.logs(matrix)
+                if stage in ('collect', 'logs'):
+                    report['status'] = 'complete' if logs is not None else 'insufficient_relations'
+                if stage in ('all', 'solve'):
+                    self.progress('checking targets', force=True)
+                    report['targets'] = self.solve(batch, seconds, logs)
+                    complete = bool(report['targets']) and all(t['verified'] for t in report['targets'].values())
+                    report['status'] = 'complete' if complete or (not report['targets'] and logs is not None) else 'insufficient_relations'
+                if attempts is not None or report['status'] == 'complete' or stage not in ('all', 'collect', 'solve'):
+                    break
             if stage == 'pairs':
                 report['status'] = 'complete'
         report['selector_model_sha256'] = None if self.selector is None else self.selector.hash
@@ -691,6 +811,7 @@ class Campaign:
         report['previous_invocations'] = self.db.execute('SELECT COUNT(*) FROM invocations').fetchone()[0]
         with self.db:
             self.db.execute('INSERT INTO invocations(report) VALUES (?)', (canonical(report),))
+        self.progress(report['status'], force=True)
         return report
 
 
@@ -701,18 +822,28 @@ def main():
     parser.add_argument('--stage', choices=['select', 'pairs', 'collect', 'logs', 'solve', 'all', 'status'], default='all')
     parser.add_argument('--solver', choices=['pairs', 'sat', 'learned'], default='pairs')
     parser.add_argument('--selector-model', help='JSON model trained on matched natural-query panels')
-    parser.add_argument('--attempts', type=int, default=32)
-    parser.add_argument('--pair-budget', type=int, default=10000)
-    parser.add_argument('--query-seconds', type=float, default=.25)
+    parser.add_argument('--attempts', type=int)
+    parser.add_argument('--pair-budget', type=int)
+    parser.add_argument('--query-seconds', type=float)
+    parser.add_argument('--progress-every', type=int, default=0)
+    parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
     try:
+        require(args.progress_every >= 0, 'progress interval must be nonnegative')
+        progress_every = args.progress_every if args.stage != 'status' else 0
+        if progress_every and sys.stderr is not None:
+            print(f'[ic fixed] {args.stage}: opening campaign', file=sys.stderr, flush=True)
         document = readJson(args.params)
         if args.stage == 'status' and isinstance(document, dict) and document.get('generator') is None:
             report = {'schema_version': 1, 'operation': 'fixed', 'stage': 'status', 'status': 'error',
                       'base_point': 'missing', 'message': 'supply the base point in generator'}
         else:
-            with Campaign(document, args.dir, args.solver, selectorModel=args.selector_model) as campaign:
+            with Campaign(document, args.dir, args.solver, selectorModel=args.selector_model,
+                          progress_every=progress_every, workers=args.workers) as campaign:
                 report = campaign.run(args.stage, args.attempts, args.pair_budget, args.query_seconds)
+    except KeyboardInterrupt:
+        print('[ic fixed] interrupted; committed work is saved', file=sys.stderr, flush=True)
+        return 130
     except (ValueError, OSError, sqlite3.Error, RuntimeError) as error:
         report = {'schema_version': 1, 'operation': 'fixed', 'status': 'error', 'message': str(error)}
         if args.stage == 'status' and isinstance(error, TargetOutsideSubgroup):

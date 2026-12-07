@@ -9,7 +9,7 @@ tag=${1:-}
 
 if [ "$tag" = --help ] || [ "$tag" = -h ]; then
     echo "Usage: install-cryptanalysis [cryptanalysis-vX.Y.Z]"
-    echo 'Set PREFIX to override the default installation prefix ($HOME/.local).'
+    echo "Set PREFIX to override the default installation prefix (\$HOME/.local)."
     exit 0
 fi
 if [ "$#" -gt 1 ]; then
