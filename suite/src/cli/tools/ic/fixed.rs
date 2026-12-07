@@ -68,6 +68,9 @@ struct CampaignOptions {
     /// Seconds between progress updates on stderr during a run. Use 0 for silence.
     #[arg(long, default_value_t = 5)]
     pub progress_every: u32,
+    /// Number of CPU worker processes used to build pair tables.
+    #[arg(long, default_value_t = 1, value_parser = clap::value_parser!(u32).range(1..=256))]
+    pub workers: u32,
     /// Python interpreter; python-sat and pycryptosat are needed only for SAT.
     #[arg(long, default_value = "python3")]
     pub python: PathBuf,
@@ -196,6 +199,8 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
         .arg(options.query_seconds.to_string())
         .arg("--progress-every")
         .arg(options.progress_every.to_string())
+        .arg("--workers")
+        .arg(options.workers.to_string())
         .stdin(Stdio::null())
         .stderr(Stdio::inherit())
         .output()

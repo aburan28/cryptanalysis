@@ -198,6 +198,22 @@ class FixedTests(unittest.TestCase):
                 self.assertEqual(transcript(campaign), rows)
                 self.assertEqual(report['targets'], ref['targets'])
 
+    def test_parallel_pairs_match_serial_after_resume(self):
+        document, _ = fixture(9, seed=1009)
+        with tempfile.TemporaryDirectory() as parallel, tempfile.TemporaryDirectory() as serial:
+            with fixed.Campaign(document, parallel) as campaign:
+                campaign.buildPairs(7)
+            with fixed.Campaign(document, parallel, workers=2) as campaign:
+                self.assertTrue(campaign.buildPairs(10000))
+                rows = list(campaign.db.execute('SELECT serial,point,first,second FROM pairs ORDER BY serial'))
+                state = campaign.meta('pair_state')
+            with fixed.Campaign(document, serial) as campaign:
+                self.assertTrue(campaign.buildPairs(10000))
+                self.assertEqual(rows, list(campaign.db.execute('SELECT serial,point,first,second FROM pairs ORDER BY serial')))
+                self.assertEqual(state, campaign.meta('pair_state'))
+            with fixed.Campaign(document, parallel, workers=1) as campaign:
+                self.assertTrue(campaign.buildPairs(0))
+
     def test_direct_target_mode_without_precomputed_logs(self):
         document, expected = fixture(9, seed=1013)
         with tempfile.TemporaryDirectory() as directory:

@@ -53,7 +53,15 @@ fn fixed_cli_streams_progress_separately_from_json() {
         .arg(params())
         .arg("--dir")
         .arg(&path)
-        .args(["--stage", "pairs", "--pair-budget", "7", "--json"]);
+        .args([
+            "--stage",
+            "pairs",
+            "--pair-budget",
+            "7",
+            "--workers",
+            "2",
+            "--json",
+        ]);
 
     let first = command.output().unwrap();
     let report: Value = serde_json::from_slice(&first.stdout).unwrap();
