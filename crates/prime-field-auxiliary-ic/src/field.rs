@@ -126,6 +126,12 @@ pub struct BatchScratch {
     denominators: Vec<u64>,
 }
 
+/// One checked horizontal cubic fiber, with repeated tangent roots retained.
+pub(crate) struct CubicOrbit {
+    pub(crate) columns: [usize; 3],
+    pub(crate) ordinate_squared: u64,
+}
+
 // Jacobian coordinates (X/Z^2, Y/Z^3); Z=0 denotes infinity.
 // Scalar multiplication keeps all intermediate points here, with at most
 // one field inversion at the final affine conversion. Affine addition stays
@@ -261,6 +267,19 @@ impl<const B: u32> Curve<B> {
     /// Short-Weierstrass coefficients.
     pub fn coefficients(self) -> (u64, u64) {
         (self.a, self.b)
+    }
+    /// Return the short-Weierstrass quadratic twist with coefficients
+    /// `(a*d^2, b*d^3)` for a canonical nonsquare `d`.
+    pub fn quadratic_twist(self, d: u64) -> Result<Self> {
+        let p = F::<B>::P;
+        if d == 0 || d >= p || F::<B>::pow(d, (p - 1) / 2) != p - 1 {
+            return Err(Error::Invalid(
+                "twist parameter must be a canonical nonsquare",
+            ));
+        }
+        let d2 = F::<B>::sq(d);
+        let d3 = F::<B>::mul(d2, d);
+        Self::new(F::<B>::mul(self.a, d2), F::<B>::mul(self.b, d3))
     }
     /// Validate canonical affine coordinates and curve membership.
     pub fn point(self, x: u64, y: u64) -> Result<Point> {
@@ -567,6 +586,63 @@ impl<const B: u32> Curve<B> {
         }
         Ok(())
     }
+    pub(crate) fn batch_sub_cubic_orbits(
+        self,
+        target: Point,
+        points: &[Point],
+        orbits: &[CubicOrbit],
+        r: &mut [Option<Point>],
+        scratch: &mut BatchScratch,
+    ) {
+        scratch.prefix.clear();
+        scratch.denominators.clear();
+        let yy = F::<B>::sq(target.y);
+        let mut product = 1;
+        for orbit in orbits {
+            let d = F::<B>::sub(yy, orbit.ordinate_squared);
+            scratch.prefix.push(product);
+            scratch.denominators.push(d);
+            if d != 0 {
+                product = F::<B>::mul(product, d);
+            }
+        }
+        let mut inverse_product = F::<B>::inv(product);
+        for (i, orbit) in orbits.iter().enumerate().rev() {
+            let columns = orbit.columns;
+            let p = columns.map(|col| points[col]);
+            let d = scratch.denominators[i];
+            if d == 0 {
+                // This is the horizontal fiber of the target. Treat
+                // coincidences, vertical lines and tangencies exactly.
+                for j in 0..3 {
+                    let col = columns[j];
+                    if !columns[..j].contains(&col) {
+                        r[2 * col] = self.add_inner(Some(target), Some(self.neg_inner(p[j])));
+                        r[2 * col + 1] = self.add_inner(Some(target), Some(p[j]));
+                    }
+                }
+                continue;
+            }
+            let inverse = F::<B>::mul(inverse_product, scratch.prefix[i]);
+            inverse_product = F::<B>::mul(inverse_product, d);
+            let positive = F::<B>::mul(F::<B>::add(target.y, p[0].y), inverse);
+            let negative = F::<B>::mul(F::<B>::sub(target.y, p[0].y), inverse);
+            let dx = p.map(|point| F::<B>::sub(target.x, point.x));
+            for j in 0..3 {
+                let col = columns[j];
+                if columns[..j].contains(&col) {
+                    continue;
+                }
+                // (u-x0)(u-x1)(u-x2) = v²-y² because the orbit
+                // abscissas are all the roots of X³-3X+b-y².
+                let cofactor = F::<B>::mul(dx[(j + 1) % 3], dx[(j + 2) % 3]);
+                r[2 * col] = Some(self.finish_add(target, p[j], F::<B>::mul(positive, cofactor)));
+                r[2 * col + 1] =
+                    Some(self.finish_add(target, p[j], F::<B>::mul(negative, cofactor)));
+            }
+        }
+    }
+
     pub(crate) fn batch_add_inner(
         self,
         points: &mut [Option<Point>],

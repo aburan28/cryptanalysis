@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  gate:
+  pcc-gate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -22,31 +22,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Pull storage-backed PCC claim inputs
-        shell: bash
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.ARTIFACTS_AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.ARTIFACTS_AWS_SECRET_ACCESS_KEY }}
-          AWS_REGION: ${{ vars.ARTIFACTS_AWS_REGION || 'us-west-2' }}
-        run: |
-          mapfile -t claim_inputs < <(python3 tools/artifacts/claim_inputs.py)
-          if [ "${#claim_inputs[@]}" -eq 0 ]; then
-            echo "No storage-backed claim inputs"
-            exit 0
-          fi
-          if ! command -v aws >/dev/null; then
-            python3 -m venv "$RUNNER_TEMP/artifacts-awscli"
-            "$RUNNER_TEMP/artifacts-awscli/bin/python" -m pip install --disable-pip-version-check awscli==1.46.2
-            export ARTIFACTS_AWS="$RUNNER_TEMP/artifacts-awscli/bin/aws"
-          fi
-          python3 tools/artifacts/artifacts.py pull --source remote --jobs 16 "${claim_inputs[@]}"
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - name: Report and graph Python source syntax
-        run: python3 tools/ci/check_report_graph_python.py
-      - name: GLV cap no-worse Lean input binding
-        run: python3 experiments/glv-cap-confirm-20261106/formal/no-worse-20261108/check_binding.py
       - name: Sabotage canary
         run: python3 tools/pcc/pcc.py canary
       # The default PR checkout is GitHub's merge commit; its first parent is
@@ -73,6 +51,28 @@ jobs:
           else
             python3 tools/pcc/pcc.py ledger verify
           fi
+      - name: Pull storage-backed PCC claim inputs
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ARTIFACTS_AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ARTIFACTS_AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ vars.ARTIFACTS_AWS_REGION || 'us-west-2' }}
+        run: |
+          mapfile -t claim_inputs < <(python3 tools/artifacts/claim_inputs.py)
+          if [ "${#claim_inputs[@]}" -eq 0 ]; then
+            echo "No storage-backed claim inputs"
+            exit 0
+          fi
+          if ! command -v aws >/dev/null; then
+            python3 -m venv "$RUNNER_TEMP/artifacts-awscli"
+            "$RUNNER_TEMP/artifacts-awscli/bin/python" -m pip install --disable-pip-version-check awscli==1.46.2
+            export ARTIFACTS_AWS="$RUNNER_TEMP/artifacts-awscli/bin/aws"
+          fi
+          python3 tools/artifacts/artifacts.py pull --source remote --jobs 16 "${claim_inputs[@]}"
+      - name: Report and graph Python source syntax
+        run: python3 tools/ci/check_report_graph_python.py
+      - name: GLV cap no-worse Lean input binding
+        run: python3 experiments/glv-cap-confirm-20261106/formal/no-worse-20261108/check_binding.py
       - name: Verify all claims (exit 2 = not covered is allowed)
         env:
           PCC_KEYRING_REF: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
@@ -97,7 +97,7 @@ jobs:
 
   sign:
     if: github.event_name == 'push'
-    needs: gate
+    needs: pcc-gate
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

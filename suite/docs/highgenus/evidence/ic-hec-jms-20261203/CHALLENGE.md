@@ -9,6 +9,14 @@ through `ca-ic hec run --challenge LABEL`:
 | C62 | `isogeny-labs/cryptanalysis ic hec JMS-C62 challenge 2026-12-03` |
 | C93 | `isogeny-labs/cryptanalysis ic hec JMS-C93 challenge 2026-12-03` |
 | C124 | `isogeny-labs/cryptanalysis ic hec JMS-C124 challenge 2026-12-03` |
+| C155 | `isogeny-labs/cryptanalysis ic hec JMS-C155 challenge 2026-12-06` |
+
+The C62/C93/C124 labels were registered 2026-12-03 (commit `b7495c002`). The
+**C155** label is registered here on **2026-12-06**, before its target is drawn
+or the C155 relation search is run, so its `D₂` is likewise an unknown logarithm
+fixed in advance. C155 (155-bit prime `r`) is the one curve of JMS 2001 Table 1
+that the authors did not solve; its planted + challenge solve is tracked in
+`docs/ACTIVE.md` and runs on remote compute (owner decision, 2026-12-04).
 
 The rule is that of `--challenge`, as of commit `9834daddd`:
 

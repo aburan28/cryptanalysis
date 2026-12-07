@@ -1,7 +1,7 @@
 use crate::field::{is_prime, F};
 use crate::kernel::{Circuit, Scalar, Step, Terminal};
 use crate::solve::{hasse_cofactor, SplitMix64};
-use crate::{BatchScratch, Curve, Error, Point, Result};
+use crate::{BatchScratch, Curve, Error, Point, Result, MAX_SUMMANDS};
 use std::collections::{BTreeSet, HashMap};
 
 #[cfg(target_arch = "x86_64")]
@@ -96,6 +96,13 @@ pub enum FactorBaseEncoding {
         /// Primitive trace used to choose the terminal fiber.
         trace: u64,
     },
+    /// Traces of the order-2^depth subgroup of the norm-one torus.
+    TorusSubgroup {
+        /// Number of doubling maps, with terminal value 2.
+        depth: u8,
+        /// Primitive trace used to enumerate the subgroup.
+        trace: u64,
+    },
 }
 
 /// Target-independent random-base preparation counters, not performance evidence.
@@ -175,62 +182,59 @@ pub struct SignedTerm {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) struct CanonicalRowKey {
-    entries: [(usize, i8); 4],
+    entries: [(usize, i8); MAX_SUMMANDS],
     len: u8,
 }
 
-/// A signed decomposition into `2..=4` stored factor-base representatives.
+/// A signed decomposition into `2..=9` stored factor-base representatives.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct MultiSignedRelation {
-    terms: [SignedTerm; 4],
+    terms: [SignedTerm; MAX_SUMMANDS],
     len: u8,
 }
 
 impl MultiSignedRelation {
-    /// Construct a multi-summand relation from `2..=4` signed base terms.
+    /// Construct a multi-summand relation from `2..=9` signed base terms.
     pub fn new(summands: &[SignedTerm]) -> Result<Self> {
-        if !(2..=4).contains(&summands.len()) {
-            return Err(Error::Invalid("summand count must be 2, 3, or 4"));
+        if !(2..=MAX_SUMMANDS).contains(&summands.len()) {
+            return Err(Error::Invalid("summand count must be between 2 and 9"));
         }
-        let mut terms = [SignedTerm::default(); 4];
+        Ok(Self::from_terms(summands))
+    }
+
+    fn from_terms(summands: &[SignedTerm]) -> Self {
+        let mut terms = [SignedTerm::default(); MAX_SUMMANDS];
         terms[..summands.len()].copy_from_slice(summands);
-        Ok(Self {
+        Self {
             terms,
             len: summands.len() as u8,
-        })
-    }
-    /// Lift a two-point [`SignedRelation`] into [`MultiSignedRelation`].
-    pub fn from_pair(relation: SignedRelation) -> Self {
-        Self {
-            terms: [
-                SignedTerm {
-                    index: relation.i,
-                    negative: relation.negative_i,
-                },
-                SignedTerm {
-                    index: relation.j,
-                    negative: relation.negative_j,
-                },
-                SignedTerm::default(),
-                SignedTerm::default(),
-            ],
-            len: 2,
         }
     }
-    /// Signed summands in canonical order.
+
+    /// Lift a two-point [`SignedRelation`] into [`MultiSignedRelation`].
+    pub fn from_pair(relation: SignedRelation) -> Self {
+        Self::from_terms(&[
+            SignedTerm {
+                index: relation.i,
+                negative: relation.negative_i,
+            },
+            SignedTerm {
+                index: relation.j,
+                negative: relation.negative_j,
+            },
+        ])
+    }
+    /// Signed summands in their stored order.
     pub fn summands(&self) -> &[SignedTerm] {
         &self.terms[..usize::from(self.len)]
     }
-    /// Number of summands (`2`, `3`, or `4`).
+    /// Number of summands.
     pub fn arity(&self) -> usize {
         usize::from(self.len)
     }
     pub(crate) fn key(self) -> Option<CanonicalRowKey> {
         let n = self.arity();
-        if !(2..=4).contains(&n) {
-            return None;
-        }
-        let mut raw = [(0usize, 0i8); 4];
+        let mut raw = [(0usize, 0i8); MAX_SUMMANDS];
         for (slot, term) in raw.iter_mut().zip(self.summands()) {
             *slot = (term.index, if term.negative { -1 } else { 1 });
         }
@@ -241,7 +245,7 @@ impl MultiSignedRelation {
                 j -= 1;
             }
         }
-        let mut merged = [(0usize, 0i8); 4];
+        let mut merged = [(0usize, 0i8); MAX_SUMMANDS];
         let mut m_len = 0usize;
         let mut idx = 0usize;
         while idx < n {
@@ -343,6 +347,88 @@ impl S3QueryConsts {
 }
 
 impl<const B: u32> FactorBase<B> {
+    /// Use the x-coordinates of a complete coset on an auxiliary curve.
+    ///
+    /// `kernel` must have exact order `2^depth` on `auxiliary`. The coset of
+    /// `fiber` must have distinct affine x-coordinates. Each source coordinate
+    /// is lifted afresh on `target`.
+    pub fn from_auxiliary_curve(
+        target: Curve<B>,
+        auxiliary: Curve<B>,
+        depth: u8,
+        kernel: Point,
+        fiber: Point,
+        backend: Backend,
+    ) -> Result<Self> {
+        if !(1..=20).contains(&depth) {
+            return Err(Error::Invalid("auxiliary curve depth must be 1..=20"));
+        }
+        if !auxiliary.contains(Some(kernel)) || !auxiliary.contains(Some(fiber)) {
+            return Err(Error::Invalid(
+                "kernel and fiber must be on the auxiliary curve",
+            ));
+        }
+        let count = 1u64 << depth;
+        if auxiliary.mul_inner(Some(kernel), count / 2).is_none()
+            || auxiliary.mul_inner(Some(kernel), count).is_some()
+        {
+            return Err(Error::Invalid(
+                "auxiliary kernel must have exact order 2^depth",
+            ));
+        }
+
+        let mut curve = auxiliary;
+        let mut generator = Some(kernel);
+        let mut representative = fiber;
+        let mut maps = Vec::with_capacity(usize::from(depth));
+        for exponent in (0..depth).rev() {
+            let torsion = curve
+                .mul_inner(generator, 1u64 << exponent)
+                .filter(|point| point.y() == 0)
+                .ok_or(Error::Invalid(
+                    "auxiliary isogeny kernel must have order two",
+                ))?;
+            let xi = torsion.x();
+            let (a, b) = curve.coefficients();
+            let tau = F::<B>::add(F::<B>::mul(3, F::<B>::sq(xi)), a);
+            let quotient = Curve::new(
+                F::<B>::sub(a, F::<B>::mul(5, tau)),
+                F::<B>::sub(b, F::<B>::mul(7 % F::<B>::P, F::<B>::mul(xi, tau))),
+            )?;
+            let image = |point: Point| {
+                let dx = F::<B>::sub(point.x(), xi);
+                if dx == 0 {
+                    return Ok(None);
+                }
+                let inv = F::<B>::inv(dx);
+                let x = F::<B>::add(point.x(), F::<B>::mul(tau, inv));
+                let y = F::<B>::mul(point.y(), F::<B>::sub(1, F::<B>::mul(tau, F::<B>::sq(inv))));
+                quotient.point(x, y).map(Some)
+            };
+            generator = generator.map(image).transpose()?.flatten();
+            representative =
+                image(representative)?.ok_or(Error::Invalid("auxiliary fiber maps to infinity"))?;
+            curve = quotient;
+            maps.push(AuxiliaryMap {
+                r: xi,
+                offset: xi,
+                residue: tau,
+            });
+        }
+
+        let mut roots = Vec::with_capacity(count as usize);
+        let mut point = Some(fiber);
+        for _ in 0..count {
+            roots.push(
+                point
+                    .ok_or(Error::Invalid("auxiliary coset contains infinity"))?
+                    .x(),
+            );
+            point = auxiliary.add_inner(point, Some(kernel));
+        }
+        Self::new(target, maps, representative.x(), &roots, backend)
+    }
+
     /// Validate a complete splitting fiber, lift it, and compile its circuit.
     /// At most 2^20 raw roots are accepted to bound preparation memory.
     pub fn new(
@@ -431,7 +517,7 @@ impl<const B: u32> FactorBase<B> {
         }
         Ok(root.min(F::<B>::P - root))
     }
-    fn assemble(
+    pub(crate) fn assemble(
         curve: Curve<B>,
         mut points: Vec<Point>,
         roots: usize,
@@ -556,29 +642,7 @@ impl<const B: u32> FactorBase<B> {
                 "torus depth must be 1..=min(20, field_bits-2)",
             ));
         }
-        let primitive = |a: u64| {
-            if a >= p {
-                return false;
-            }
-            let mut v = a;
-            for _ in 0..B - 1 {
-                v = F::<B>::sub(F::<B>::sq(v), 2);
-            }
-            v == p - 2
-        };
-        let trace = match trace {
-            Some(a) if primitive(a) => a,
-            Some(_) => {
-                return Err(Error::Invalid(
-                    "trace must have primitive norm-one order p+1",
-                ))
-            }
-            None => (0..p.min(4096))
-                .find(|&a| primitive(a))
-                .ok_or(Error::ResourceLimit(
-                    "bounded primitive trace search exhausted",
-                ))?,
-        };
+        let trace = Self::primitive_torus_trace(trace)?;
         let mut last_root = trace;
         for _ in 1..depth {
             last_root = F::<B>::sub(F::<B>::sq(last_root), 2);
@@ -610,15 +674,7 @@ impl<const B: u32> FactorBase<B> {
             )
         };
         let count = 1usize << depth;
-        let mut roots = Vec::with_capacity(count);
-        roots.extend([trace, second]);
-        while roots.len() < count {
-            let i = roots.len();
-            roots.push(F::<B>::sub(
-                F::<B>::mul(step_trace, roots[i - 1]),
-                roots[i - 2],
-            ));
-        }
+        let roots = Self::torus_trace_orbit(trace, second, step_trace, count);
         let circuit = Circuit {
             first_pole: 0,
             steps: vec![Step::TorusSquare; usize::from(depth) - 1],
@@ -633,6 +689,81 @@ impl<const B: u32> FactorBase<B> {
             backend,
         )
     }
+
+    /// Construct the distinct traces of order dividing 2^depth on the
+    /// norm-one torus, including both inversion-fixed traces. Uses the
+    /// same doubling circuit as `torus` with terminal value 2.
+    pub fn torus_subgroup(
+        curve: Curve<B>,
+        depth: u8,
+        trace: Option<u64>,
+        backend: Backend,
+    ) -> Result<Self> {
+        if depth == 0 || u32::from(depth) > 20.min(B) {
+            return Err(Error::Invalid(
+                "torus subgroup depth must be 1..=min(20, field_bits)",
+            ));
+        }
+        let trace = Self::primitive_torus_trace(trace)?;
+        let mut step_trace = trace;
+        for _ in 0..B - u32::from(depth) {
+            step_trace = F::<B>::sub(F::<B>::sq(step_trace), 2);
+        }
+        let count = (1usize << (depth - 1)) + 1;
+        let roots = Self::torus_trace_orbit(2, step_trace, step_trace, count);
+        let circuit = Circuit {
+            first_pole: 0,
+            steps: vec![Step::TorusSquare; usize::from(depth) - 1],
+            terminal: Terminal::split::<B>(2, F::<B>::P - 2),
+            value: 2,
+        };
+        Self::generated(
+            curve,
+            roots,
+            circuit,
+            FactorBaseEncoding::TorusSubgroup { depth, trace },
+            backend,
+        )
+    }
+
+    fn torus_trace_orbit(first: u64, second: u64, step_trace: u64, count: usize) -> Vec<u64> {
+        let mut roots = Vec::with_capacity(count);
+        roots.extend([first, second]);
+        while roots.len() < count {
+            let i = roots.len();
+            roots.push(F::<B>::sub(
+                F::<B>::mul(step_trace, roots[i - 1]),
+                roots[i - 2],
+            ));
+        }
+        roots
+    }
+
+    fn primitive_torus_trace(trace: Option<u64>) -> Result<u64> {
+        let p = F::<B>::P;
+        let primitive = |a: u64| {
+            if a >= p {
+                return false;
+            }
+            let mut value = a;
+            for _ in 0..B - 1 {
+                value = F::<B>::sub(F::<B>::sq(value), 2);
+            }
+            value == p - 2
+        };
+        match trace {
+            Some(a) if primitive(a) => Ok(a),
+            Some(_) => Err(Error::Invalid(
+                "trace must have primitive norm-one order p+1",
+            )),
+            None => (0..p.min(4096))
+                .find(|&a| primitive(a))
+                .ok_or(Error::ResourceLimit(
+                    "bounded primitive trace search exhausted",
+                )),
+        }
+    }
+
     fn generated(
         curve: Curve<B>,
         roots: Vec<u64>,
@@ -647,7 +778,8 @@ impl<const B: u32> FactorBase<B> {
                 FactorBaseEncoding::Multiplicative { degree, .. } => {
                     F::<B>::pow(root, u64::from(degree))
                 }
-                FactorBaseEncoding::Torus { depth, .. } => {
+                FactorBaseEncoding::Torus { depth, .. }
+                | FactorBaseEncoding::TorusSubgroup { depth, .. } => {
                     let mut v = root;
                     for _ in 0..depth {
                         v = F::<B>::sub(F::<B>::sq(v), 2);
@@ -811,7 +943,46 @@ impl<const B: u32> FactorBase<B> {
             Backend::Scalar,
         )
     }
-    /// Whether decomposition uses the supplied auxiliary-curve maps.
+    /// Keep the lifted columns killed by the odd prime `order`. The raw
+    /// fiber and its circuit stay intact, so circuit hits still require an
+    /// exact sum of the retained columns.
+    pub fn restrict_to_prime_torsion(mut self, order: u64, generator: Point) -> Result<Self> {
+        if !(3..1u64 << 63).contains(&order) || !is_prime(order) {
+            return Err(Error::Invalid(
+                "odd prime subgroup order below 2^63 required",
+            ));
+        }
+        if self.curve.mul(Some(generator), order)?.is_some() {
+            return Err(Error::Invalid(
+                "generator does not have the claimed prime order",
+            ));
+        }
+        if hasse_cofactor(self.curve.modulus(), order) == Some(1) {
+            return Ok(self);
+        }
+        let before = self.points.len();
+        self.points
+            .retain(|&point| self.curve.mul_inner(Some(point), order).is_none());
+        if self.points.len() == before {
+            return Ok(self);
+        }
+        if self.points.is_empty() {
+            return Err(Error::Invalid(
+                "factor base contains no points in the target prime torsion",
+            ));
+        }
+        Self::assemble(
+            self.curve,
+            self.points,
+            self.roots,
+            self.maps,
+            self.circuit,
+            self.encoding,
+            self.backend,
+        )
+    }
+
+    /// Whether decomposition uses auxiliary-curve maps.
     pub fn uses_auxiliary_maps(&self) -> bool {
         self.encoding == FactorBaseEncoding::Auxiliary
     }
@@ -1040,18 +1211,14 @@ impl<const B: u32> FactorBase<B> {
                     }
                     let r1 = workspace.differences[2 * i1 + usize::from(neg1)];
                     if let Some((t2, t3)) = self.find_pair_from(i1, neg1, r1, workspace)? {
-                        let rel = MultiSignedRelation {
-                            terms: [
-                                SignedTerm {
-                                    index: i1,
-                                    negative: neg1,
-                                },
-                                t2,
-                                t3,
-                                SignedTerm::default(),
-                            ],
-                            len: 3,
-                        };
+                        let rel = MultiSignedRelation::from_terms(&[
+                            SignedTerm {
+                                index: i1,
+                                negative: neg1,
+                            },
+                            t2,
+                            t3,
+                        ]);
                         if self.multi_relation_point(rel) == Some(target) && rel.key().is_some() {
                             return Ok(Some(rel));
                         }
@@ -1115,21 +1282,18 @@ impl<const B: u32> FactorBase<B> {
             let (i1, neg1, i2, neg2) = workspace.pair_meta[idx];
             let r2 = workspace.pair_points[idx];
             if let Some((t3, t4)) = self.find_pair_from(i2, neg2, r2, workspace)? {
-                let rel = MultiSignedRelation {
-                    terms: [
-                        SignedTerm {
-                            index: i1,
-                            negative: neg1,
-                        },
-                        SignedTerm {
-                            index: i2,
-                            negative: neg2,
-                        },
-                        t3,
-                        t4,
-                    ],
-                    len: 4,
-                };
+                let rel = MultiSignedRelation::from_terms(&[
+                    SignedTerm {
+                        index: i1,
+                        negative: neg1,
+                    },
+                    SignedTerm {
+                        index: i2,
+                        negative: neg2,
+                    },
+                    t3,
+                    t4,
+                ]);
                 if self.multi_relation_point(rel) == Some(target) && rel.key().is_some() {
                     workspace.pair_points.clear();
                     workspace.pair_steps.clear();
@@ -1311,17 +1475,16 @@ impl<const B: u32> FactorBase<B> {
             && self.curve.contains(target)
             && self.relation_point(relation) == target
     }
-    /// Replay a `2..=4`-summand signed row in the actual target group.
+    /// Replay a signed row in the actual target group.
     pub fn check_multi_relation(
         &self,
         target: Option<Point>,
         relation: MultiSignedRelation,
     ) -> bool {
-        (2..=4).contains(&relation.arity())
-            && relation
-                .summands()
-                .iter()
-                .all(|t| t.index < self.points.len())
+        relation
+            .summands()
+            .iter()
+            .all(|t| t.index < self.points.len())
             && self.curve.contains(target)
             && self.multi_relation_point(relation) == target
     }
@@ -1344,8 +1507,11 @@ impl<const B: u32> FactorBase<B> {
             p
         }
     }
-    pub(crate) fn multi_signed_points(&self, relation: MultiSignedRelation) -> ([Point; 4], usize) {
-        let mut out = [self.points[0]; 4];
+    pub(crate) fn multi_signed_points(
+        &self,
+        relation: MultiSignedRelation,
+    ) -> ([Point; MAX_SUMMANDS], usize) {
+        let mut out = [self.points[0]; MAX_SUMMANDS];
         let summands = relation.summands();
         for (slot, &term) in out.iter_mut().zip(summands) {
             *slot = self.signed_point(term);

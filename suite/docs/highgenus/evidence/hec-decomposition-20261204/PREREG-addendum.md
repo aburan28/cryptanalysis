@@ -79,3 +79,75 @@ fit or chart.
 
 Plane quartics (Diem line relations, expected O~(q)) have their own engine and
 are not covered here; they need their own pre-registration before any run.
+
+## Amendment 1 (2026-12-07), made before any measured A/B cell exists
+
+Nothing has been measured under this addendum. The only decomposition runs so
+far are toy correctness and pilot-sizing runs (seed 1, `--n-bits 28,34`, group
+order 2^32), which are **excluded** from every cell below. Amendment 1 replaces
+the text it names and nothing else; each replacement says why.
+
+**Why now.** The code branch was merged with `origin/main` (139 commits). Main now
+counts F_q field products per phase (`field_ops`: factor base, relations with
+the smoothness tests and the solution check, replay), measures `c_J`, and
+reports a rho cost in the same counter. That is a direct measurement of what
+this addendum estimated as `group ops x c_J + decomposition cost x trials`.
+
+1. **Total (replaces Metrics 2 and the "total mulmods" formula).**
+   `total = linear_algebra.stats.mulmods + field_ops.index_calculus.mul`, where
+   `field_ops.index_calculus` is the counted factor base plus relation phase.
+   `field_ops.replay` is excluded for every arm (verification, identical in
+   kind for all). Estimated `c_J`/`C_dec` products no longer enter any headline
+   number. Unit caveat, unchanged from before: an F_q product and a Z/N
+   multiplication are each counted as one "mulmod"; wall time is the
+   independent check and is reported beside every total.
+2. **Wall (adds a definition).** `factor_base.seconds + relations.seconds +
+   linear_algebra.seconds` for every arm (the definition `cap_ab.sh` used).
+3. **Matched rho (replaces Metrics 4; D3 and D5 read it).** Primary, as
+   pre-registered: the engine's cost model `expected_group_ops =
+   sqrt(pi N / 2) / sqrt 2` (negation map), read as
+   `rho.prediction.expected_group_ops` of the `hec rho` run on the same
+   instance, times `field_ops.c_j.add_mul` of that run. Secondary, reported
+   beside it and **not** used for D3: that run's measured `rho.field_ops.mul`
+   (one walk per cell). Inversions (`inv`) are reported as a separate column for
+   every arm and are not converted into products (main's counter does not).
+   A measured rho run is noisy (a single walk), which is why the model decides.
+4. **Seeds (adds the manifest `docs/experiment-seeds.md` requires).**
+   Study `hec-decomp-20261207`, master seed `0x7a3e91c4d2058b6f`, PRNG for the
+   engine's own streams as in the code (`StdRng` seeded from `--seed`, with the
+   engine's fixed per-stream xor constants), child seeds
+   `sha256("<study>/seed/v1|<master>|<role>|<i>")[:4]` read as a big-endian u32:
+
+   | role | i | hex | decimal |
+   |---|---|---|---|
+   | measured | 1 | 0x548cf643 | 1418524227 |
+   | measured | 2 | 0xcc5cdffa | 3428638714 |
+   | measured | 3 | 0x589d271b | 1486694171 |
+   | pilot | 1 | 0xa55b911a | 2774241562 |
+   | pilot | 2 | 0x8ae1ae1a | 2330045978 |
+   | pilot | 3 | 0x908206be | 2424440510 |
+
+   The instance (curve, subgroup, `D1`, `D2`, `k`) is generated from `--seed`
+   and `--n-bits nb,56`, so it is **shared** across arms; relation streams are
+   internal to each arm and **independent** between arms. Arm order inside a
+   (nb, seed) cell is the order of `sha256("<study>/order/v1|<master>|nb|seed|arm")`
+   (stable, outcome-independent, counterbalanced over the grid).
+5. **Pilot for Arm 2 (replaces the pilot sentence under Arms).** For each nb the
+   Arm 2 configuration is the argmin of total over A in {0.6, 0.667, 0.7} x
+   L in {1, 2} on pilot seed 1 only; if a pilot run fails, that configuration
+   is dropped for that nb. The measured seeds never choose a configuration.
+   All six configurations are still run on the measured seeds and reported, but
+   only the pilot-chosen one is the Arm 2 of D2, D3, D4 and D5.
+6. **Extra gates (add to Gate).** A cell is also FAILED if, within a (nb, seed),
+   `group.n` or `instance.planted_k` differ between arms (unpaired instance), or
+   `relations.walk_threads != 1` for any arm (wall comparisons are
+   single-thread). A run that exceeds its 1800 s timeout is **not measured**.
+7. **Noise and replay (adds, per the seeds policy).** Every cell of measured
+   seed 1 is run twice (pass 1, pass 2). Pass 2 is the replay check (every
+   deterministic field must match pass 1: recovered log, relation counts, LA
+   and field-op counts) and the A/A timing-noise control; the median of the
+   pair is **not** used as an independent replicate. Executable SHA-256,
+   commit, `nproc` and load are recorded in the bench record.
+8. **Arm 2 relation cap (states what the code does).** Collection stops at three
+   times the full degree-1 base; if the system is not solved by then, the cell
+   is FAILED (a measured negative for that configuration), not retried.

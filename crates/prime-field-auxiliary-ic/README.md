@@ -177,6 +177,20 @@ the archived public manifest:
 }
 ```
 
+For scripting, read the JSON `status`. The existing `ca-ic` exit-code
+policy returns 1 for auxiliary producer outcomes such as `solved` and
+`relation_found`.
+
+A complete toy input with both the target and auxiliary curve specified as
+quadratic twists uses the same command:
+
+```json
+{
+  "public": {"p":127,"a":2,"b":76,"twist_nonresidue":126,"n":109,"P":[3,46],"Q":[6,122]},
+  "auxiliary_curve": {"a":1,"b":0,"twist_nonresidue":3,"depth":3,"kernel":[8,40],"fiber":[6,4]}
+}
+```
+
 - `--without-auxiliary` selects the direct IC control on the same roots.
   Independent arbitrary roots may also be supplied with this flag, without
   an `auxiliary` block. `roots` aliases `structured_roots`.
@@ -197,7 +211,27 @@ the archived public manifest:
   the selected degree/coset or depth/trace appears in the report.
   Add `--without-auxiliary` to run direct IC on exactly the generated columns.
   `uses_circuit` distinguishes these encodings from direct search;
-  `uses_auxiliary_maps` is true only for supplied auxiliary-curve maps.
+  `uses_auxiliary_maps` identifies auxiliary-curve isogeny maps.
+- Add `--torus-subgroup` to `--torus-depth s` for the fiber of the
+  `s`-fold iterate of `x^2-2` at 2. This gives the distinct traces
+  `z+z^-1` of the norm-one subgroup of order `2^s`, with
+  `2^(s-1)+1` raw coordinates before target-curve lifting. The report
+  labels this encoding `torus-subgroup`.
+- Provide an `auxiliary_curve` object to construct the isogeny fiber from
+  a short-Weierstrass curve over the same field. Supply `a`, `b`,
+  `depth`, `kernel: [x,y]`, and `fiber: [x,y]`. The constructor
+  checks the kernel has exact order `2^depth`, builds its chain of
+  Vélu 2-isogenies, and checks the complete coset fiber before lifting
+  its abscissas on the target curve. Use `--without-auxiliary` for direct
+  subtraction on those same columns. This input takes the place of
+  `auxiliary` and `structured_roots`.
+- Set `twist_nonresidue: d` inside `public` or `auxiliary_curve` to
+  use the quadratic twist with coefficients `(a*d^2, b*d^3)`. Supply the
+  points in the effective model and the prime order of `P` in `public.n`.
+  A twisted target keeps lifted columns killed by `public.n` and reports
+  the number removed. The report and optional rho reference use the
+  effective target coefficients. The auxiliary model supplies abscissas
+  for fresh target-curve lifts.
 - `--rho` additionally invokes the repository C batched negation-map rho
   reference on the same target. It uses Montgomery arithmetic, so this is
   explicitly a different arithmetic backend. `--rho-max-ops` bounds it.
@@ -334,3 +368,67 @@ other seeds use a documented SplitMix64 stream. `--seed` controls the solver
 walk separately. The earlier `m31-power-dag` timing panel varied only the walk
 seed and therefore reused one fixed graph per arm. Its timing record is
 unchanged and does not measure variation across graph bases. `[pcc:unverified]`
+
+### Extended toy-arity comparison
+
+For toy fields through 19 bits, the library exposes `ToyHalfSumIndex`.
+Build it from a `FactorBase` and pass `decompose_batch` to
+`PreparedSolver::solve_multi_with_batch_decomposer` for arities 5 through
+9. The join uses signed curve points from the supplied base. The shared
+collector checks each row and replays the resulting sparse certificate.
+The index bounds table sizes before enumeration, and a cold comparison
+charges its construction on every arm.
+
+Run the paired study from
+`experiments/prime-field-auxiliary-ic/torus-arity-local-20261206` to compare
+a torus trace set, an equally wide random base, Pollard rho and BSGS across
+all eight arities.
+
+### Cubic split-torus seeds on toy curves
+
+`CubicTorusBase::build(curve, degree, true)` returns a factor base and
+three-summand zero rows for toy curves with coefficient `a = -3`.
+Each liftable cubic trace orbit shares a canonical ordinate and a
+horizontal chord relation. Orbit construction retains tangent
+multiplicities. Pass the rows to
+`PreparedSolver::solve_multi_indexed_seeded` at arity three. The flag
+`false` builds the same ordered base without forming the seed rows.
+The paired experiment and Lean identities are in
+`experiments/prime-field-auxiliary-ic/torus-cubic-local-20261206`.
+
+For arity three, `PairIndex::with_three_residuals` can prepare the
+two signs together with `ThreeResiduals::PairedX`. The experimental
+`ThreeResiduals::Cubic` route shares a denominator across the complete
+horizontal orbit and checks the seed rows before preparing it. The cold
+comparison against paired-x batches and generic solvers is in
+`experiments/prime-field-auxiliary-ic/torus-cubic-residuals-20261206`.
+
+### Order-three folding on toy curves
+
+`CubicAction` checks a rational cube rotation and its scalar eigenvalue
+on a toy curve with coefficient `a = 0`. It constructs orbit-closed
+split-torus and width-matched random factor bases. `OrbitPairIndex`
+retains one relative exponent per pair and the expanded columns'
+orbit weights. Use `PreparedSolver::solve_two_with_orbit_index`
+and replay its certificate with `verify_orbit_certificate`. The
+comparison against the plain index, folded random and orbit BSGS
+is in `experiments/prime-field-auxiliary-ic/torus-orbit-index-20261206`.
+
+`TorusRatioOracle` provides an alternative two-summand oracle for a
+multiplicative subgroup base on a full prime-order toy curve.
+`PreparedSolver::solve_two_with_ratio_oracle` uses a quartic gcd to
+find the possible columns and replays their signed point sums, with
+the same column folding and walk as the indexed route. Use
+`verify_ratio_certificate` to check its folded certificate.
+`solve_two_by_orbit_scan` provides the direct table-free control.
+See `experiments/prime-field-auxiliary-ic/torus-implicit-pairs-20261206`
+for the paired comparison.
+
+`PreparedSolver::solve_two_by_partial_collisions` is a table-free
+control for the checked cubic action. Each lane walks with one
+fixed anchor. The bounded dictionary joins residuals that share
+a normalized orbit and sends the resulting signed row to the
+ordinary folded verifier. Use `verify_partial_collision_certificate`
+to replay the result. The matched controls and the fixed-anchor
+walk argument are in
+`experiments/prime-field-auxiliary-ic/torus-partial-collisions-20261206`.

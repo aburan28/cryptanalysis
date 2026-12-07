@@ -100,10 +100,19 @@ compared in the unit `S = operations / sqrt(N)`; see
 [docs/ALGORITHMS.md](docs/ALGORITHMS.md) for the mathematics, design
 decisions and references.
 
-The 64-bit limit is deliberate.  The library exists to measure algorithm
+The 64-bit core is deliberate.  The library exists to measure algorithm
 constants, to serve as the reference implementation that research code is
 compared against, and to give higher-level languages a fast native core;
-it is not an attack tool for cryptographic sizes.
+it is not an attack tool for cryptographic sizes.  For primes, group
+orders and scalars up to `2^256` there is a separate multi-precision layer
+([`ca_wide.h`](include/cryptanalysis/ca_wide.h); `ca wide` on the command
+line): `(Z/pZ)^*` and `E(F_p)` over primes below `2^256`, Pohlig-Hellman
+over a 256-bit order whose prime factors are each below `2^64`, and BSGS,
+kangaroo and rho whose searched quantity (interval width, prime subgroup
+order) stays below `2^64`.  It does not lower the cost of any search: what
+is 256 bits wide is the field, the points, the order and the answer, never
+the square-root work.  The 64-bit paths, their ABI and their checkpoints
+are unchanged.
 
 On `j=0` curves, `ca_curve_solve` runs the same GLV walk as on `j=1728`
 curves, with generic double-and-add for its jump table and restarts.  Two
@@ -842,7 +851,12 @@ future diff; `make format FORMAT_BASE=origin/main` shows what a branch owes.
 ## Status and roadmap
 
 Implemented and tested: everything in the table above, for groups of order
-below `2^64`.  Every solver verifies its answer before returning it.
+below `2^64`.  Every solver verifies its answer before returning it.  The
+multi-precision layer ([`ca_wide.h`](include/cryptanalysis/ca_wide.h))
+extends `(Z/pZ)^*`, `E(F_p)`, Pohlig-Hellman and the interval/rho solvers
+to primes and orders up to `2^256` (see the note above); its known-answer
+tests (`tests/test_wide256.c`) cover 128-, 192- and 256-bit groups,
+secp256k1 and P-256.
 
 The GPU backend ships the kernel, the host driver, the CLI and benchmark
 integration, and a Rust driver. It is verified by compiling to a real cubin
@@ -855,9 +869,12 @@ Not implemented (documented in `docs/ALGORITHMS.md`): the number field
 sieve (the state of the art for `F_p` above ~100 bits), index calculus on
 curves over extension fields (Semaev/Gaudry/Diem summation polynomials,
 which need Groebner-basis machinery and do not beat rho at any
-cryptographic size), the `d | p+1` case of Cheon's attack, and
-multi-precision moduli.  The group interface is the extension point for
-all of these.
+cryptographic size), and the `d | p+1` case of Cheon's attack.  The group
+interface is the extension point for all of these.  Multi-precision moduli
+up to `2^256` now exist in [`ca_wide.h`](include/cryptanalysis/ca_wide.h)
+(above); Cheon, precomputation, GLV dispatch, index calculus and the
+GPU/distributed backends remain 64-bit only, and the language bindings do
+not yet wrap the wide layer.
 
 ## License
 

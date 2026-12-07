@@ -84,6 +84,8 @@ pcc claims, benchmark rows or a review gate.
   2. Evaluates $f$ across all nonzero scalars $d \in \{1, \dots, r-1\}$ on the finite control curve before recording a positive or negative result.
   3. Charges all setup and per-query evaluation costs against matched same-target Pollard $\rho$.
 - Known-scalar checks (`[k]G` for chosen $k$) and number-field constructions without a coordinate selector receive **zero** `PCC-*` claims.
+- **Non-ECDLP claims** (owner, 2026-12-06): a claim whose `scope` contains the literal marker `domain: non-ecdlp` (symmetric ciphers, hashes) is bound by a test instead of `eval_point`. At least one proof **MUST** pin (path and SHA-256) a committed test source, and the `scope` **MUST** also contain `evaluator: <test_name>`, a `#[test]` `fn <test_name>` in Rust or `def test_<test_name>` in Python defined in that pinned file. The gate checks that the file exists, that its SHA-256 equals the pin and that the test is defined there.
+  The marker **MUST NOT** be used on a claim whose statement or scope mentions a curve, point, scalar, ECDLP or Pollard rho (case-insensitive word match). Claims without the marker keep the `eval_point` rule above unchanged. Known-scalar checks still receive **zero** claims, with or without the marker.
 
 ### 3. Ready-for-Review PR Freeze & Debt Cap
 
@@ -100,7 +102,7 @@ pcc claims, benchmark rows or a review gate.
 
 ### Enforcement
 
-`tools/prepush_research_gate.py` implements the non-draft freeze, PCC evidence binding, and debt/parity ceiling. Enable it per clone with `git config core.hooksPath .githooks`; CI runs the same script with `--base origin/main`.
+`tools/prepush_research_gate.py` implements the non-draft freeze, PCC evidence binding, and debt/parity ceiling. Enable it per clone with `git config core.hooksPath .githooks`; CI runs the same script with `--base origin/<base branch>` in `.github/workflows/research-gate.yml` (job `research-gate`). The freeze counts only files and claims introduced by commits made after the PR's latest `ready_for_review` event; if the PR timeline cannot be read, the freeze check is skipped with a notice and the other checks still run.
 
 ## Sabotage is assumed: proof-carrying claims
 
@@ -131,6 +133,19 @@ the tool is `tools/pcc/pcc.py` (byte-identical across the lab's repositories;
 - **The ledger is append-only.** `pcc ledger verify --base origin/main` runs
   on every pull request: the base ledger must be a prefix of the head's and
   every hash link must hold. Never edit or rewrite `pcc/ledger.jsonl`.
+
+  **Merging a branch that appended ledger entries.** Run
+  `python3 tools/pcc/ledger_rebase.py --onto origin/main` before merging main
+  or pushing (`--check` diagnoses: exit 0 valid extension, 3 needs a rebase).
+  Never resolve a `pcc/ledger.jsonl` conflict by keeping both sides: that
+  concatenates forks, `ledger verify` fails and appends are refused
+  (`docs/pcc-ledger-rechain-2026-12-05.md`). The tool re-chains only the
+  branch's own entries onto main's tip (new `seq`/`prev`/`hash`; `type`, `at`,
+  `body`, `sig` untouched), and never rewrites history that main already has.
+  It refuses edited entries, rewritten history and a claim id whose body
+  differs from main's. Duplicates (an entry of any type whose type, body and
+  sig are already in main, such as a copy re-chained at another position) are
+  skipped and printed, not appended. Commit the rewritten ledger with the work.
 - **Bypasses are recorded.** `CHECKPOINT_SKIP=<reason>` still works, and the
   hook now appends a `bypass` entry to the ledger and pushes a checkpoint
   before the command runs. Commit the ledger with the work.

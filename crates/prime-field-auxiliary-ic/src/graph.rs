@@ -4,7 +4,7 @@
 //! additionally anchor its root to a*G+b*Q. Every operation retains its
 //! original-row linear combination; only the final dependency is expanded.
 use crate::field::{add_mod, mul_mod, pow_mod, sub_mod};
-use crate::{Error, MultiSignedRelation, Result, SignedRelation};
+use crate::{Error, MultiSignedRelation, Result, SignedRelation, MAX_SUMMANDS};
 
 #[derive(Clone, Copy, Debug, Default)]
 struct Potential {
@@ -255,7 +255,7 @@ struct SparsePivot {
 }
 
 /// Incremental sparse Gaussian elimination modulo `modulus` with a proof DAG
-/// for `2..=4`-summand signed factor-base relations.
+/// for signed factor-base relations.
 pub(crate) struct SparseSystem {
     modulus: u64,
     pivots: Vec<Option<SparsePivot>>,
@@ -343,11 +343,30 @@ impl SparseSystem {
         b: u64,
         index: usize,
     ) -> Result<Option<Dependency>> {
+        self.insert_with_columns(row, a, b, index, None)
+    }
+
+    pub(crate) fn insert_with_columns(
+        &mut self,
+        row: MultiSignedRelation,
+        a: u64,
+        b: u64,
+        index: usize,
+        columns: Option<&[(usize, u64)]>,
+    ) -> Result<Option<Dependency>> {
         let n = self.modulus;
-        let mut raw = [(0usize, 0u64); 4];
+        let mut raw = [(0usize, 0u64); MAX_SUMMANDS];
         let summands = row.summands();
         for (slot, term) in raw.iter_mut().zip(summands) {
-            *slot = (term.index, if term.negative { n - 1 } else { 1 });
+            let (index, coefficient) = columns.map_or((term.index, 1), |cols| cols[term.index]);
+            *slot = (
+                index,
+                if term.negative {
+                    n - coefficient
+                } else {
+                    coefficient
+                },
+            );
         }
         let arity = summands.len();
         for i in 1..arity {

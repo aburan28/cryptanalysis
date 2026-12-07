@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Paired A/B for genus-3 hyperelliptic point decomposition, frozen by
+# PREREG-addendum.md (Amendment 1). Arms, per (nb, seed):
+#   walk             --relations walk                      (the current baseline)
+#   arm1             --relations decomposition             (all degree-1 places)
+#   arm2_a<A>_L<L>   --relations decomposition --decomp-fb-alpha A --large-primes L
+#   rho              `hec rho` on the same instance        (measured matched rho)
+# Instances are identical across arms for a given (nb, seed): the instance
+# flags are the same and the arm flags only change the relation source. The
+# arm order within a (nb, seed) cell is a stable hash order (study, master
+# seed, nb, seed, arm), so scheduling is reproducible and counterbalanced
+# over the grid, and it never depends on outcomes.
+# This script runs the binary and keeps the raw JSON. It computes nothing
+# about the result: summarising and the decision rules are in a separate step.
+# [pcc:unverified] within-engine A/B on a shared cloud container.
+set -u
+cd "$(git rev-parse --show-toplevel)/suite" || exit 2
+BIN=${BIN:-target/release/ca-ic}
+OUT=${1:?usage: decomp_ab.sh OUTDIR}
+STUDY=${STUDY:-hec-decomp-20261207}
+MASTER=${MASTER:-0x7a3e91c4d2058b6f}
+NBS=${NBS:-"34 36 38 40 42 44"}
+# Measured panel: sha256("$STUDY/seed/v1|$MASTER|measured|i")[:4], i = 1..3.
+SEEDS=${SEEDS:-"1418524227 3428638714 1486694171"}
+# Seeds whose cells are run a second time (replay and A/A noise control).
+REPLAY_SEEDS=${REPLAY_SEEDS:-"1418524227"}
+ARMS=${ARMS:-"walk arm1 arm2_a0.6_L1 arm2_a0.6_L2 arm2_a0.667_L1 arm2_a0.667_L2 arm2_a0.7_L1 arm2_a0.7_L2 rho"}
+CELL_TIMEOUT=${CELL_TIMEOUT:-1800}
+mkdir -p "$OUT"
+TSV="$OUT/runs.tsv"
+[ -s "$TSV" ] || printf 'pass\tnb\tseed\tarm\texit\twall_s\tjson\n' > "$TSV"
+
+arm_flags() {
+  case "$1" in
+    walk) echo "hec run --relations walk" ;;
+    arm1) echo "hec run --relations decomposition" ;;
+    arm2_a*_L*)
+      a=${1#arm2_a}; a=${a%%_L*}; l=${1##*_L}
+      echo "hec run --relations decomposition --decomp-fb-alpha $a --large-primes $l" ;;
+    rho) echo "hec rho" ;;
+    *) echo "unknown arm $1" >&2; return 1 ;;
+  esac
+}
+
+ordered_arms() { # stable hash order for one (nb, seed) cell
+  for a in $ARMS; do
+    printf '%s %s\n' "$(printf '%s' "$STUDY/order/v1|$MASTER|$1|$2|$a" | sha256sum | cut -c1-16)" "$a"
+  done | sort | cut -d' ' -f2
+}
+
+run_cell() { # pass nb seed arm
+  local pass=$1 nb=$2 seed=$3 arm=$4
+  local f="$OUT/hec_${nb}_${seed}_${arm}_p${pass}.json"
+  local sub; sub=$(arm_flags "$arm") || return 1
+  local t0 t1 rc
+  t0=$(date +%s.%N)
+  # Same instance flags for every arm; --no-fold and a single walk thread are
+  # part of the frozen protocol (the gate checks walk_threads == 1).
+  timeout "$CELL_TIMEOUT" "$BIN" $sub --model hyperelliptic --genus 3 --source jacobi \
+    --n-bits "${nb},56" --seed "$seed" --no-fold --fb-cap 400000 --force \
+    --max-seconds 3600 --json 2>"$f.err" >"$f"
+  rc=$?
+  t1=$(date +%s.%N)
+  printf '%s\t%s\t%s\t%s\t%s\t%.3f\t%s\n' "$pass" "$nb" "$seed" "$arm" "$rc" \
+    "$(echo "$t1 - $t0" | bc -l)" "$f" >> "$TSV"
+}
+
+for nb in $NBS; do
+  for seed in $SEEDS; do
+    for arm in $(ordered_arms "$nb" "$seed"); do
+      run_cell 1 "$nb" "$seed" "$arm"
+    done
+  done
+done
+for nb in $NBS; do
+  for seed in $REPLAY_SEEDS; do
+    for arm in $(ordered_arms "$nb" "$seed"); do
+      run_cell 2 "$nb" "$seed" "$arm"
+    done
+  done
+done
+echo "done: $TSV"

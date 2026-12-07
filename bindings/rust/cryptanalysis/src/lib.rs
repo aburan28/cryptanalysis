@@ -59,6 +59,7 @@ pub mod index_calculus;
 pub use prime_field_auxiliary_ic as auxiliary_ic;
 mod nt;
 mod options;
+pub mod wide;
 
 pub use cryptanalysis_sys as sys;
 
@@ -68,6 +69,7 @@ pub use gpu::{GpuBackend, GpuOptions};
 pub use group::{cheon_best_divisor, Elem, Group, Kind};
 pub use nt::{factorize, invmod, is_prime, next_prime, powmod, primitive_root};
 pub use options::{Options, PrecompOptions, Solver, Stats};
+pub use wide::{Wide, WideElem, U256};
 
 /// The C library's version string (e.g. `"0.1.0"`).
 pub fn version() -> &'static str {
