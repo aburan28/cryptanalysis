@@ -1,7 +1,42 @@
 {
   "branch": "claude/upbeat-darwin-pckteq",
   "closed_utc": null,
-  "commands": [],
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "NBS=40 42 44 46 48 50 52",
+        "SEEDS=502902440",
+        "REPLAY_SEEDS=",
+        "CELL_TIMEOUT=900",
+        "ARMS=arm2f_a0.65_L2 arm2f_a0.70_L2 arm2f_a0.75_L2 arm2f_a0.80_L2 arm2f_a0.85_L2 arm2f14_a0.65_L2 arm2f14_a0.70_L2 arm2f14_a0.75_L2 arm2f14_a0.80_L2 arm2f14_a0.85_L2 arm2f14_a0.90_L2",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/decomp_fold14_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold14/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T11:55:25+00:00",
+      "wall_s": 3964.24
+    },
+    {
+      "argv": [
+        "env",
+        "NBS=40 42",
+        "SEEDS=502902440",
+        "REPLAY_SEEDS=",
+        "CELL_TIMEOUT=900",
+        "PLAN=/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold14/ext.tsv",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/decomp_fold14_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold14/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T13:02:08+00:00",
+      "wall_s": 4.902
+    }
+  ],
   "commit": "4a0973aa5f79a3f023ab789a2e88bbe02904a1d3",
   "commit_dirty": true,
   "created_utc": "2026-12-07T11:55:14+00:00",
