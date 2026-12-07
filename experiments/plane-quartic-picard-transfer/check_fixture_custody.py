@@ -77,6 +77,12 @@ EXPECTED_LOCAL_SHA256 = {
     ),
 }
 
+MODULE_WIRING_PATH = "suite/src/cryptanalysis/mod.rs"
+EXPECTED_MODULE_DECLARATIONS = (
+    "pub mod plane_quartic_pic;",
+    "pub mod plane_quartic_transfer;",
+)
+
 EXPECTED_MODEL = {
     "v": "1",
     "form": "y^2=x^3+a*x+b",
@@ -181,6 +187,16 @@ def load_raw(fixtures: Path) -> dict[str, bytes]:
     return {name: (fixtures / name).read_bytes() for name in sorted(expected)}
 
 
+def validate_module_wiring(raw: bytes) -> None:
+    try:
+        lines = raw.decode("utf-8").splitlines()
+    except UnicodeDecodeError as exc:
+        raise FixtureError(f"{MODULE_WIRING_PATH}: not UTF-8") from exc
+    for declaration in EXPECTED_MODULE_DECLARATIONS:
+        count = lines.count(declaration)
+        require(count == 1, f"{MODULE_WIRING_PATH}: expected one {declaration!r}, got {count}")
+
+
 def validate_local_sources(repo_root: Path) -> None:
     for relative, expected in EXPECTED_LOCAL_SHA256.items():
         path = repo_root / relative
@@ -190,6 +206,11 @@ def validate_local_sources(repo_root: Path) -> None:
             raise FixtureError(f"missing local source dependency: {relative}") from exc
         actual = sha256(raw)
         require(actual == expected, f"{relative}: local SHA-256 mismatch: {actual}")
+    try:
+        module_wiring = (repo_root / MODULE_WIRING_PATH).read_bytes()
+    except OSError as exc:
+        raise FixtureError(f"missing local module wiring: {MODULE_WIRING_PATH}") from exc
+    validate_module_wiring(module_wiring)
 
 
 def parse_records(raw_records: dict[str, bytes], check_raw: bool) -> dict[str, Any]:
@@ -416,6 +437,12 @@ def mutation_controls(raw_records: dict[str, bytes], records: dict[str, Any]) ->
             lambda: decode_json("duplicate.json", b'{"schema":1,"schema":2}'),
         )
     )
+    controls.append(
+        (
+            "missing-module-wiring",
+            lambda: validate_module_wiring(b"pub mod plane_quartic_pic;\n"),
+        )
+    )
 
     def semantic_mutation(
         name: str, mutate: Callable[[dict[str, Any]], None]
@@ -500,6 +527,7 @@ def main() -> int:
         records = parse_records(raw_records, check_raw=True)
         report = validate_values(records)
         report["local_source_files_checked"] = len(EXPECTED_LOCAL_SHA256)
+        report["module_declarations_checked"] = len(EXPECTED_MODULE_DECLARATIONS)
         if args.self_test:
             report["mutation_controls_rejected"] = mutation_controls(raw_records, records)
     except (FixtureError, KeyError, TypeError, OSError) as exc:

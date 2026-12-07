@@ -55,6 +55,9 @@ also pins the unchanged files
 `5deecdb536ea3dc359f92e952c1661d1bc020ff6da473db3b82f30052dccaf23`
 and `suite/src/bin/quartic_ic.rs` at
 `0f71936014b3ff54dacc9dc6b642c88bea60b70a658f6e42c467aab73f11a069`.
+That historical lane certifies line sections and performs linear algebra only
+after elliptic norm projection; its passing tests do not establish canonical
+plane-quartic Picard arithmetic or arbitrary divisor-class transfer.
 
 ## Evidence boundary
 
@@ -63,6 +66,12 @@ plane-quartic divisor-map oracle. The identity certificate retains
 `proof: null` and records 32 seeded evaluations; the checker validates its
 custody and boundary but does not promote it to a formal proof. The retained
 push-pull composition is provenance replay, not arbitrary-support decoding.
+This focused mirror does not import crypto's full registry-backed
+`curve-transfer-sweep` binary or its standalone package.
+The raw public `PicClass` enum assumes values came from the backend and does
+not expose an all-input validator for caller-forged conic matrices or
+off-curve exceptional points; `TransferClass` prevents that forgery by keeping
+its fields private.
 Nothing here establishes characteristic-two or extension-field support,
 family-wide subgroup preservation, cryptanalytic advantage, a complete
 Jacobian index-calculus solver, or nonexistence after a bounded failed search.
