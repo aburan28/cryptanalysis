@@ -61,6 +61,13 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   selecting unique signs for `2P` and `(Q,P+Q)` and verifying both finite
   destination group relations; global interpolation and exceptional charts
   remain open;
+- `artifacts/p224_symmetric_ladder.json` — all eight selected/inverse ladder
+  divisors replayed in the six permutation-invariant coefficients of
+  `U(X),V(X)`, with the current exceptional locus
+  `disc(U)*v2*good_pivot=0` made explicit;
+- `artifacts/p224_interpolation_status.json` — exact working-field rank audit:
+  four selected samples do not identify the first sign-sensitive rational model; the frozen
+  next rung requires 13 generic training and four held-out fixtures;
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -98,6 +105,10 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   coordinate-input Tian systems, import exact solver transcripts fail-closed,
   and use actual destination arithmetic to select the unique additive signs.
   The result is finite interpolation evidence, not a global formula.
+- `src/p224_symmetric_ladder.py` and `src/p224_interpolation_status.py` — remove
+  the sixfold point-ordering ambiguity, replay the symmetric eleven-equation
+  system, expose the affine-chart boundary, and reject underdetermined
+  interpolation before a formula can be claimed.
 - `src/bitangent_recovery.py` — reusable exact binary-quartic square-equation,
   Sylvester-resultant, finite-field-root, and direct line-verification engine.
   The retained P-256 certificate now consumes this module.
@@ -133,6 +144,8 @@ python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json
 python src/finite_field_theta.py --curve P-256 --out artifacts/p256_finite_field_theta.json
 python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequisites.json
 python src/p224_additive_verify.py --progress --out artifacts/p224_additive_ladder.json
+python src/p224_symmetric_ladder.py --out artifacts/p224_symmetric_ladder.json
+python src/p224_interpolation_status.py --out artifacts/p224_interpolation_status.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p224_bitangent_recovery.py --out /tmp/p224-bitangent-preflight.json

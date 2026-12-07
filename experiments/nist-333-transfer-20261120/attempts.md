@@ -199,6 +199,22 @@
     spaces. The 1,674.61-second run verifies a generic finite ladder only;
     global interpolation, a second divisor chart, exceptional fibers, the
     transpose, and `pi^dagger*pi=[3]` remain open. [pcc:unverified]
+34. The eight selected/inverse ladder divisors were rewritten as the six
+    permutation-invariant coefficients of `U(X)=X^3-s1*X^2+s2*X-s3` and
+    `V(X)=v0+v1*X+v2*X^2`. All eight round-trip exactly, satisfy the symmetric
+    eleven-equation Tian system, and reproduce their Kummer images; the
+    1,039.275-second focused replay passed four tests. The current affine chart
+    is regular exactly where `disc(U)*v2*good_pivot != 0`, so its three
+    exceptional components are now explicit but not covered. An exact
+    working-field rank audit then rejected interpolation from the four selected
+    samples: the first sign-sensitive rational rung (the first containing
+    source `y` coordinates) has seven features and needs
+    at least 13 generic training samples up to scale, plus the preregistered
+    four held-out fixtures. The next acquisition target is therefore nine new
+    training and four held-out signed solves, not a formula fit to the existing
+    four. A workflow-equivalent replay then regenerated the committed symmetric
+    certificate exactly and passed all 90 tests in 2,227.884 seconds.
+    [pcc:unverified]
 
 ## Reconstruction work that remains
 
