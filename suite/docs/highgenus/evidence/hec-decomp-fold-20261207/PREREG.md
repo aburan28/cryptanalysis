@@ -163,3 +163,19 @@ launch) ran on an Intel Xeon @ 2.10 GHz host (kernel v1252); the relaunched meas
 (kernel v1300), logged every 2 min in `host.log` with no change until the grid ended. The headline configurations were chosen on the first host and
 measured on the second; every arm of a measured cell ran on the same host. The replacement seed's cell is run in this same container, and its
 host line is in `host.log`; if the host changes before it ends, that cell is set aside and rerun whole, by the same rule.
+
+## Amendment 2 (2026-12-07, after the measured grid and the summary; adds a control, changes no rule)
+
+**What was found.** The sparse linear algebra (`suite/src/highgenus/sparse.rs`) and the CRT minors run on rayon workers, which default to every
+core of the host (4 cores here). This study's "single thread" (Instances, Gate) is the relation collection (`relations.walk_threads == 1`,
+which the gate checks), not the linear algebra, so the registered `wall` includes multi-threaded LA while the rho model's time is one
+thread's. The predecessor study had the same setup. `total` (counted products) does not depend on the thread count.
+
+**Control C1 (post hoc, one seed, no decision rule).** Rerun at NB 46 and 48, measured seed 2111440244 only, with `RAYON_NUM_THREADS=1`
+set in the environment of every run: `walk`, `arm2_a0.80_L2`, `arm2f_a0.80_L2`, `arm2f_a0.75_L2` and `rhop` (same runner, same flags, an
+output directory of its own, timeout 1800 s). Reported in full whatever it shows: each arm's wall at one thread against the same arm's
+registered wall, the single-thread wall against the registered rho model wall, and the single-thread E2/E3-style ratios on this one seed.
+It does not replace a registered result; the registered `wall` comparison stays as registered and is read with this control beside it.
+
+**Also reported (descriptive, `supplement.py`):** factor-base products and inversions that the registered `total` leaves out, inversions
+against the rho model's inversions at several weights, and the rho model wall re-computed with one pooled seconds-per-group-operation.
