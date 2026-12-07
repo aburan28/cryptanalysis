@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Show fixed IC pair throughput (Codex, started 2026-12-07, branch feat/fixed-ic-pair-rate)
+
 - [x] Fix fixed IC pair budget defaults (Codex, started 2026-12-07, branch fix/fixed-ic-pair-budget) PR #2383
 - [x] math_leads cycle angles: Neron-Severi, K3, distributions + refusal map (OpenCode, 2026-12-07, branch research/math-leads-cycles-20261207): three operator-directed angles (18 leads, 4 mythos-kept: Fourier-Mukai partner transfer, class-group Gram-matrix criterion, cheap non-scalar endomorphism from class-nearby crater curves, Frobenius-commuting Frey-Kani gluings), the cross-validated rho_{F_p}(Kum(E x E)) = 10 prediction queued as the next experiment, the complete leads-v5.json ledger (347 leads), and REFUSAL-MAP.md (mythos: zero refusals across 33 probes, thinking-exhaustion is the only failure mode; muse: framing-only, safe preface unblocks). Exploratory; [pcc:unverified].
 - [x] math_leads SAT/SMT second passage (OpenCode, 2026-12-07, branch research/math-leads-s2-20261207): 24 leads across SAT/SMT-II and principled hyperparameter search, mythos-judged: 4 solver-structural keeps (low-Hamming-weight factor base with cardinality propagation, word-level inverse-propagation local search, GF(2)-affine-subspace base, incremental CDCL with assumption-partitioned base); the hyperparameter-search angle killed whole as generic tuning. Landed LEADS-S2.md with dev rows. Exploratory; [pcc:unverified].
