@@ -1,4 +1,5 @@
 import importlib.util
+import hashlib
 import json
 import shutil
 import sys
@@ -109,6 +110,23 @@ class P224AdditiveLadderTests(unittest.TestCase):
         self.assertIn('"exceptional_fibers_verified": False', source)
         self.assertIn('"polarized_dual_composition_verified": False', source)
         self.assertIn('"complexity_reduction_established": False', source)
+
+    def test_additive_destination_ladder_artifact_is_hash_bound_and_scoped(self):
+        artifact = json.loads(
+            (ROOT / "artifacts" / "p224_additive_ladder.json").read_text()
+        )
+        self.assertEqual(
+            artifact["format"], "nist-p224-additive-destination-ladder-v1"
+        )
+        self.assertTrue(artifact["additive_fixture_ladder_verified"])
+        self.assertTrue(all(artifact["checks"].values()))
+        self.assertFalse(artifact["global_source_map_verified"])
+        self.assertFalse(artifact["exceptional_fibers_verified"])
+        self.assertFalse(artifact["polarized_dual_composition_verified"])
+        self.assertFalse(artifact["complexity_reduction_established"])
+        for name, expected in artifact["input_sha256"].items():
+            path = ROOT / "artifacts" / name
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
 
 
 if __name__ == "__main__":

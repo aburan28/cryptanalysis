@@ -696,6 +696,19 @@ non-unique additive sign pair.  Even on success this is a four-fixture generic
 ladder, not global interpolation, exceptional-fiber coverage, a transpose,
 `pi^dagger*pi=[3]`, or a complexity reduction. [pcc:unverified]
 
+The exact additive destination run exited 0 and retained the 6,931-byte
+`artifacts/p224_additive_ladder.json` at SHA-256
+`741f9d6f852ff767716841e7800dc72a89eabe5524887882596d8c3abb5cd172`.
+All eight effective divisors pass accepted-quartic incidence and rank-14
+large-model encoding. Doubling `P` took 329.043479 s and matched exactly one
+`two_P` sign. Adding `P` to the two `Q` signs took 326.540167 s and 320.082802
+s; 678.914198 s of class-equality checks left exactly one compatible
+`(Q,P_plus_Q)` pair. Total wall time was 1674.613709 s. All ten certificate
+checks pass, while global map, exceptional-fiber, polarized-dual-composition,
+and complexity-reduction flags remain false. Freeze and checkpoint this
+artifact before regenerating the aggregate point-map, follow-on, and assessment
+artifacts. [pcc:unverified]
+
 ## Stop and success conditions
 
 Stop a stage on any field mismatch, theta-label mismatch, rank below eight,
