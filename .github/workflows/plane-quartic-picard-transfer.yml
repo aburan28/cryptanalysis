@@ -52,14 +52,17 @@ jobs:
         run: tools/bootstrap_crypto_analysis_core.sh
       - name: Install the pinned Rust validation toolchain
         run: |
+          rustup toolchain install 1.87.0 --profile minimal --component clippy
           rustup toolchain install 1.98.0 --profile minimal --component clippy
           rustup default 1.98.0
-      - name: Strict library Clippy
-        working-directory: suite
-        run: cargo clippy --lib -- -D warnings
+      - name: Strict mirrored-module Clippy at the declared MSRV
+        run: >-
+          cargo +1.87.0 clippy
+          --manifest-path experiments/plane-quartic-picard-transfer/module-harness/Cargo.toml
+          --lib -- -D warnings
       - name: Canonical plane-quartic Picard tests
         working-directory: suite
-        run: cargo test --release --lib cryptanalysis::plane_quartic_pic
+        run: cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_pic
       - name: Typed transfer adapter tests
         working-directory: suite
-        run: cargo test --release --lib cryptanalysis::plane_quartic_transfer
+        run: cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_transfer

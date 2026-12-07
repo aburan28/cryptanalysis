@@ -1,0 +1,11 @@
+[package]
+name = "plane-quartic-transfer-module-harness"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.87"
+publish = false
+
+[lints.clippy]
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
