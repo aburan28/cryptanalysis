@@ -35,6 +35,19 @@
       "exit": 0,
       "started_utc": "2026-12-07T13:02:08+00:00",
       "wall_s": 4.902
+    },
+    {
+      "argv": [
+        "env",
+        "PLAN=/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold14/planA.tsv",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/decomp_fold14_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold14/measured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T13:03:39+00:00",
+      "wall_s": 4445.193
     }
   ],
   "commit": "4a0973aa5f79a3f023ab789a2e88bbe02904a1d3",
