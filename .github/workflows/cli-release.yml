@@ -1,0 +1,99 @@
+name: CLI release
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/cli-release.yml'
+      - '.github/workflows/release-please.yml'
+      - 'Makefile'
+      - 'version.txt'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'scripts/install.sh'
+      - 'src/**'
+      - 'include/**'
+      - 'tools/ca_*.c'
+      - 'bindings/go/**'
+      - 'bindings/rust/**'
+      - 'crates/**'
+      - 'suite/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cli-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-22.04, platform: linux-x86_64 }
+          - { runner: ubuntu-22.04-arm, platform: linux-aarch64 }
+          - { runner: macos-15, platform: macos-arm64 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - name: Build and package the installed CLI
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          version=$(cat version.txt)
+          if [[ "$GITHUB_REF" == refs/tags/cryptanalysis-v* ]]; then
+            version=${GITHUB_REF_NAME#cryptanalysis-v}
+          fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          name="cryptanalysis-cli-$version-$PLATFORM"
+          prefix="$RUNNER_TEMP/$name"
+          make -j2 JOBS=2 PREFIX="$prefix" CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Release -DCA_BUILD_SHARED=OFF -DCA_BUILD_TESTS=OFF" install
+          export PATH="$prefix/bin:$PATH"
+          (cd "$RUNNER_TEMP" && cryptanalysis version && ca version && cryptanalysis crax --version)
+          (cd "$RUNNER_TEMP" && cryptanalysis icx --help >/dev/null && ca-coordinator -h)
+          (cd "$RUNNER_TEMP" && test "$(crax hash --algorithm sha256 --text abc)" = ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad)
+          mkdir -p dist
+          tar -czf "dist/$name.tar.gz" -C "$RUNNER_TEMP" "$name"
+          (cd dist && shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256")
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cli-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/cryptanalysis-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: cli-*
+          path: dist
+          merge-multiple: true
+      - name: Attach CLI assets and publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" dist/* scripts/install.sh --repo "$GITHUB_REPOSITORY" --clobber
+          flags=()
+          if [[ "${TAG#cryptanalysis-v}" == *-* ]]; then
+            flags+=(--prerelease)
+          fi
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false "${flags[@]}"

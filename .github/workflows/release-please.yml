@@ -2,7 +2,7 @@ name: release-please
 
 # Keeps a Release PR current from conventional commits on main. Merging it
 # drafts `cryptanalysis-vX.Y.Z`, and the `assets` job creates the tag and
-# dispatches `ec2k-gpu-release.yml` at it to build the CLI tarballs and publish.
+# dispatches `cli-release.yml` at it to build the CLI tarballs and publish.
 #
 # Dispatch, not tag push: release-please acts with GITHUB_TOKEN, and GitHub
 # starts no workflow for a tag or release that token creates. Dispatching at
@@ -64,5 +64,5 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/git/refs" --method POST \
               -f "ref=refs/tags/$TAG" -f "sha=$RELEASE_SHA" >/dev/null
           fi
-          gh workflow run ec2k-gpu-release.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"
-          echo "dispatched ec2k-gpu-release.yml at $TAG"
+          gh workflow run cli-release.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"
+          echo "dispatched cli-release.yml at $TAG"

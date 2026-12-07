@@ -259,7 +259,8 @@ static _Noreturn void usage(void)
  * analysis tools reachable from the ca front door. execvp forwards the
  * argument vector directly: no shell, quoting change, or copied credentials.
  * The child owns stdout, stderr, and the exit status. */
-static int delegate_cli(const char *env_name, const char *default_binary)
+static int delegate_cli(const char *env_name, const char *default_binary,
+                        char *fallback_binary)
 {
     if (argc_g < 2) {
         fprintf(stderr, "error: delegated command is missing\n");
@@ -287,6 +288,12 @@ static int delegate_cli(const char *env_name, const char *default_binary)
     // NOLINTNEXTLINE(clang-analyzer-optin.taint.GenericTaint)
     execvp(binary, child);
     int saved_errno = errno;
+    if (saved_errno == ENOENT && fallback_binary && binary == default_binary) {
+        child[0] = fallback_binary;
+        // NOLINTNEXTLINE(clang-analyzer-optin.taint.GenericTaint)
+        execvp(fallback_binary, child);
+        saved_errno = errno;
+    }
     fprintf(stderr, "error: cannot execute %s for %s: %s\n", binary, env_name,
             strerror(saved_errno));
     free(binary_copy);
@@ -3059,11 +3066,11 @@ int main(int argc, char **argv)
     argv_g = argv;
     if (argc < 2) usage();
     const char *cmd = argv[1];
-    if (!strcmp(cmd, "crypto")) return delegate_cli("CA_CRYPTO_BIN", "crypto");
-    if (!strcmp(cmd, "crax")) return delegate_cli("CA_CRAX_BIN", "crax");
-    if (!strcmp(cmd, "icx")) return delegate_cli("CA_ICX_BIN", "icx");
+    if (!strcmp(cmd, "crypto")) return delegate_cli("CA_CRYPTO_BIN", "crypto", NULL);
+    if (!strcmp(cmd, "crax")) return delegate_cli("CA_CRAX_BIN", "crax", NULL);
+    if (!strcmp(cmd, "icx")) return delegate_cli("CA_ICX_BIN", "icx", "ca-icx");
     if (!strcmp(cmd, "isogeny-walk"))
-        return delegate_cli("CA_ISOGENY_WALK_BIN", "isogeny_walk");
+        return delegate_cli("CA_ISOGENY_WALK_BIN", "isogeny_walk", NULL);
     if (!strcmp(cmd, "version")) {
         printf("{\"version\":\"%s\"}\n", ca_version());
         return 0;

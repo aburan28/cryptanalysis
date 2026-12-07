@@ -149,7 +149,38 @@ For genus-2 and higher Jacobian transfers, use the
 for the existing cover/arithmetic tools, native pullback APIs, and construction
 and subgroup-validation requirements.
 
+## Install
+
+Install the latest published CPU-only CLI release on Linux x86-64 or ARM64,
+or on Apple Silicon macOS. The installer verifies the archive's SHA-256 and
+places the commands in `~/.local/bin`.
+
+```sh
+curl -fsSL https://github.com/isogeny-labs/cryptanalysis/releases/latest/download/install.sh | sh
+cryptanalysis version
+crax --version
+```
+
+For a specific release, fetch its installer from the matching
+tag and pass that tag to `sh -s --`. Set `PREFIX` in the installer's
+environment to choose a different absolute installation directory.
+
 ## Build
+
+To build and install from a checkout, use CMake 3.16 or newer, a C11
+compiler with `__int128` and pthreads, Rust with Cargo, and Go with cgo.
+
+```sh
+make
+make install PREFIX="$HOME/.local"
+```
+
+`make install` also builds from a fresh checkout. It follows CMake's
+configured install prefix when `PREFIX` is omitted and supports `DESTDIR`
+for packaging. The default build includes the C tools and libraries, every
+Rust suite binary, and the Go coordinator. The separate CUDA, Metal, FPGA,
+and service deployment targets retain their platform-specific requirements.
+Use `make lib` for a C-only build.
 
 Local Sage experiments use the optimized workspace build through `./sage`:
 run `./sage --runtime-info` to verify its installed modules and native

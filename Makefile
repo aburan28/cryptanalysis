@@ -2,12 +2,14 @@
 BUILD ?= build
 CMAKE_FLAGS ?= -DCMAKE_BUILD_TYPE=Release
 JOBS ?= $(shell nproc 2>/dev/null || echo 4)
+CARGO ?= cargo
+GO ?= go
 
 .PHONY: all lib test bench asan tsan valgrind coverage tidy cppcheck analyzer \
         shellcheck format checks rust go python bindings clean install cuda cuda-kernel \
         coordinator coordinator-test fpga fpga-lint fpga-synth ecc2k130 ecc2k130-gpu \
         ecc2k130-cpu ecc2k130-metal gpu-health gpu-health-image \
-        suite suite-build suite-test suite-lint suite-python \
+        suite suite-build suite-binaries suite-test suite-lint suite-python \
         cost-check \
         cloud-doctor cloud-all modal-setup modal-bench modal-long modal-sync \
         modal-sync-loop runpod-start runpod-status runpod-stop \
@@ -16,11 +18,11 @@ JOBS ?= $(shell nproc 2>/dev/null || echo 4)
         ingest-start ingest-status ingest-stop \
         ecc2k130-usecase ecc2k130-helm
 
-all: lib
+all: lib suite-binaries coordinator
 
 lib:
-	cmake -S . -B $(BUILD) $(CMAKE_FLAGS)
-	cmake --build $(BUILD) -j$(JOBS)
+	cmake -S . -B "$(BUILD)" $(CMAKE_FLAGS) -DCA_INSTALL_COMPANION_TOOLS=$(or $(INSTALL_COMPANIONS),OFF)
+	cmake --build "$(BUILD)" -j$(JOBS)
 
 test: lib
 	ctest --test-dir $(BUILD) --output-on-failure -j$(JOBS)
@@ -58,7 +60,7 @@ cuda-kernel:
 # The Go package compiles the C sources itself through cgo, so there is no
 # prior cmake step; `lib` is built anyway because the tests exercise both.
 coordinator: lib
-	cd bindings/go && go build -trimpath -o ../../$(BUILD)/ca-coordinator ./cmd/ca-coordinator
+	cd bindings/go && CGO_ENABLED=1 $(GO) build -trimpath -o "$(abspath $(BUILD))/ca-coordinator" ./cmd/ca-coordinator
 
 coordinator-test:
 	cd bindings/go && go vet ./... && go test -race ./...
@@ -133,7 +135,10 @@ cost-check:
 suite: suite-lint suite-test suite-python
 
 suite-build:
-	cd suite && cargo build --release
+	cd suite && $(CARGO) build --release
+
+suite-binaries:
+	CARGO_BUILD_JOBS=$(JOBS) $(CARGO) build --manifest-path suite/Cargo.toml --locked --release --bins --target-dir "$(BUILD)/cargo"
 
 suite-lint:
 	cd suite && cargo fmt --all --check
@@ -275,8 +280,9 @@ python: lib
 
 bindings: rust go python
 
-install: lib
-	cmake --install $(BUILD)
+install: INSTALL_COMPANIONS = ON
+install: all
+	cmake --install "$(BUILD)" $(if $(PREFIX),--prefix "$(PREFIX)")
 
 # Only the lines this branch touches.  The sources predate .clang-format and
 # a wholesale reformat would bury every future diff; new code still matches.
