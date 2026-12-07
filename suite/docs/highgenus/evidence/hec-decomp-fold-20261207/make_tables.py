@@ -74,7 +74,9 @@ for k, e in S["E4"].items():
         t5.append(f"| {k} | not computed (needs ≥ 3 sizes with verified cells) | | |")
         continue
     slo = f" ({e['lo']:.2f}–{e['hi']:.2f})" if "lo" in e else ""
-    sl = "; slower than rho model: " + str(e["slower_than_rho_model"]) if "slower_than_rho_model" in e else ""
+    # JSON key `slower_than_rho_model` is the PREREG test "upper end of this series' interval < lower end of the model's",
+    # i.e. the series GROWS MORE SLOWLY than the rho model; the key name is the summarizer's, the label here is the meaning.
+    sl = "; grows more slowly than the rho model (PREREG test): " + str(e["slower_than_rho_model"]) if "slower_than_rho_model" in e else ""
     t5.append(f"| {k} | {e['slope']:.2f}{slo}{sl} | {e['sizes'][0]}–{e['sizes'][-1]} | {e['n_points']} |")
 
 # ---- T6: fold versus unfold at equal alpha (P1).

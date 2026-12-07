@@ -24,6 +24,9 @@ SER = [
     ("Enge-Gaudry walk (baseline)", "#4c78a8", "", lambda nb, k: pick(nb, "walk", k)),
     ("Arm 2, unfolded (pilot headline)", "#e45756", "", lambda nb, k: pick(nb, HEAD[nb]["arm2"], k)),
     ("Arm 2, folded (pilot headline)", "#54a24b", "", lambda nb, k: pick(nb, HEAD[nb]["arm2f"], k)),
+    ("folded, fixed alpha 0.70 (pre-reg. fixed arm)", "#a6d99a", "3 2", lambda nb, k: pick(nb, "arm2f_a0.70_L2", k)),
+    ("folded, fixed alpha 0.75 (pre-reg. fixed arm)", "#1b7837", "3 2", lambda nb, k: pick(nb, "arm2f_a0.75_L2", k)),
+    ("folded, fixed alpha 0.80 (pre-reg. fixed arm)", "#00441b", "3 2", lambda nb, k: pick(nb, "arm2f_a0.80_L2", k)),
     ("rho, model (engine cost model)", "#222222", "6 4",
      lambda nb, k: S["per_nb"][str(nb)]["rho_model_total_median" if k == "total_median" else "rho_model_wall_median"]),
     ("rho, measured reference walk (nb <= 44)", "#222222", "2 3",
@@ -69,17 +72,17 @@ def panel(x0, key, title, unit):
 
 svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Helvetica,Arial,sans-serif">',
        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-       f'<text x="{W/2}" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#111">Folded genus-3 point decomposition vs the walk baseline and rho (median of {len(S["seeds"])} seeds)</text>',
+       f'<text x="{W/2}" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#111">Folded genus-3 point decomposition vs the walk baseline and rho (median of {max(len(v) for v in S["seeds_by_nb"].values())} seeds per size)</text>',
        panel(PL, "total_median", "Counted F_q products (LA mulmods + IC mul)", "counted products"),
        panel(PL + PW + GAP, "wall_median", "Wall seconds (FB + relations + LA)", "seconds")]
-ly = H - 54
+ly = PT + PH + 66
 for i, (name, col, dash, _) in enumerate(SER):
-    lx = PL + (i % 3) * 270
+    lx = PL + (i % 3) * 262
     yy = ly + (i // 3) * 18
     da = f' stroke-dasharray="{dash}"' if dash else ""
     svg.append(f'<line x1="{lx}" y1="{yy-4}" x2="{lx+26}" y2="{yy-4}" stroke="{col}" stroke-width="2"{da}/>')
     svg.append(f'<text x="{lx+32}" y="{yy}" font-size="11" fill="#333">{esc(name)}</text>')
-svg.append(f'<text x="{W-14}" y="{H-8}" text-anchor="end" font-size="10" fill="#999">[pcc:unverified] jacobi y^2=x^7+a, single thread, every run verified; rho model wall is a 64-addition timing (noisy)</text>')
+svg.append(f'<text x="{W-14}" y="{H-8}" text-anchor="end" font-size="10" fill="#999">[pcc:unverified] jacobi y^2=x^7+a, relation collection single thread, LA on rayon workers; every run verified; rho model wall is a 64-addition timing (noisy)</text>')
 svg.append("</svg>")
 open(OUT, "w").write("\n".join(svg))
 print("wrote", OUT)
