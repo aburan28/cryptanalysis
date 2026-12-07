@@ -36,7 +36,7 @@ main; ic_hec 37 pass; clippy: no new warning on an added line); PREREG, runner, 
 PREREG) suggested ~2x lower total and wall at fixed alpha. No pilot or measured seed has run yet.
 
 ## Next steps
-1. `benchrec init --slug hec-decomp-fold-ab --problem hec-g3-point-decomposition-fold-ab`; then pilot:
+1. (done) `benchrec init --slug hec-decomp-fold-ab --problem hec-g3-point-decomposition-fold-ab`; then pilot:
    `REPLAY_SEEDS= SEEDS=3624140556 CELL_TIMEOUT=900 bash suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh <scratch>/pilot`
    via `benchrec run`; then `decomp_fold_summary.py pilot <dir> --ext-plan E --plan P`; run the
    extension arms (PLAN=E, same dir) once if the edge rule fires; regenerate the plan.
@@ -48,7 +48,11 @@ PREREG) suggested ~2x lower total and wall at fixed alpha. No pilot or measured 
    cover-and-decomposition over F_(q^6), an O~(q) write-up.
 
 ## Runs in flight
-none (nothing started under this study).
+Measured grid: `python3 tools/benchrec.py run benchmarks/records/20261207T0746Z-hec-decomp-fold-ab.json -- env NBS="40 42 44 46 48" PLAN=<scratchpad>/fold/plan.tsv bash suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh <scratchpad>/fold/measured`
+(scratchpad = /tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad). Log `fold/measured.log`; runs.tsv in
+`fold/measured/`. Expected ~2.5 h (walk at nb 46/48 may time out at 1800 s = "not measured"). Check:
+`pgrep -af decomp_fold_ab`; `wc -l fold/measured/runs.tsv` (expect ~200 rows when done). If the container is lost the runs
+are lost: re-run the same command (same seeds, same plan).
 
 ## Stop and success conditions
 Success: E1/E2 hold on fresh seeds at some size (measured improvement over the unfolded arm /
