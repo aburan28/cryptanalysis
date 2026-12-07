@@ -848,7 +848,7 @@ where
     }
     let success = matches!(
         report["status"].as_str(),
-        Some("complete" | "checks_passed" | "stopped")
+        Some("complete" | "checks_passed" | "stopped" | "predicted")
     ) || report.get("operation").is_none();
     let text = serde_json::to_string_pretty(&report).expect("JSON serializable");
     if let Some(path) = &cli.out {

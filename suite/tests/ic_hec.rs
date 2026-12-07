@@ -931,6 +931,72 @@ fn reduced_factor_base_with_double_large_primes() {
 }
 
 #[test]
+fn folded_point_decomposition_solves_the_same_instance_and_the_rho_model_runs_alone() {
+    // The hyperelliptic ± fold keeps one column per conjugate pair of places and solves
+    // the same instance; the rho cost model alone runs no walk and exits 0.
+    let instance = [
+        "--genus",
+        "3",
+        "--source",
+        "jacobi",
+        "--n-bits",
+        "28,56",
+        "--seed",
+        "1",
+        "--no-fold",
+        "--force",
+    ];
+    let decomposition = [
+        "run",
+        "--relations",
+        "decomposition",
+        "--decomp-fb-alpha",
+        "0.75",
+        "--large-primes",
+        "2",
+    ];
+    let plain: Vec<&str> = decomposition.iter().chain(&instance).copied().collect();
+    let folded: Vec<&str> = decomposition
+        .iter()
+        .copied()
+        .chain(["--decomp-fold"])
+        .chain(instance.iter().copied())
+        .collect();
+    let (code, u) = hec(&plain);
+    assert_eq!(code, Some(0), "{u:#}");
+    solved(&u);
+    let (code, f) = hec(&folded);
+    assert_eq!(code, Some(0), "{f:#}");
+    solved(&f);
+    assert_eq!(u["decomposition"]["fold"], false, "{u:#}");
+    assert_eq!(f["decomposition"]["fold"], true, "{f:#}");
+    // Same instance, same planted logarithm, same recovered logarithm.
+    assert_eq!(u["group"]["n"], f["group"]["n"]);
+    assert_eq!(u["instance"]["planted_k"], f["instance"]["planted_k"]);
+    assert_eq!(
+        f["index_calculus"]["recovered"],
+        u["index_calculus"]["recovered"]
+    );
+    // One column per conjugate pair: about half the places of the unfolded base.
+    let full = f["decomposition"]["factor_base_full"].as_u64().unwrap();
+    let unfolded = f["decomposition"]["factor_base_unfolded_places"]
+        .as_u64()
+        .unwrap();
+    assert_eq!(unfolded, u["decomposition"]["factor_base_full"].as_u64().unwrap());
+    assert!(full < unfolded && 2 * full >= unfolded, "{full} vs {unfolded}");
+
+    let mut rho = vec!["rho", "--rho-predict-only"];
+    rho.extend_from_slice(&instance);
+    let (code, r) = hec(&rho);
+    assert_eq!(code, Some(0), "{r:#}");
+    assert_eq!(r["status"], "predicted", "{r:#}");
+    assert_eq!(r["rho"]["predict_only"], true);
+    assert!(r["rho"]["prediction"]["expected_group_ops"].as_f64().unwrap() > 0.0);
+    assert!(r["field_ops"]["c_j"]["add_mul"].as_f64().unwrap() > 0.0);
+    assert!(r["rho"].get("verified").is_none(), "{r:#}");
+}
+
+#[test]
 fn a_supplied_target_is_solved_without_its_logarithm() {
     let (code, inst) = hec(&["instance", "--p", "1009", "--f", "1,1,2,3,0,1"]);
     assert_eq!(code, Some(0));
