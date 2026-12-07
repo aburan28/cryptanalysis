@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.33](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.32...cryptanalysis-v0.1.33) (2026-12-07)
+
+
+### Features
+
+* add Rust access to fixed IC checkpoints ([42bb371](https://github.com/isogeny-labs/cryptanalysis/commit/42bb371370e87314070ff34a0619db3ccf100392))
+* support native ECC2K-130 checkpoint basis ([c104971](https://github.com/isogeny-labs/cryptanalysis/commit/c10497162467f62efd89fd004eff508c2cffb91b))
+
 ## [0.1.32](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.31...cryptanalysis-v0.1.32) (2026-12-07)
 
 
