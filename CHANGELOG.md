@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.30](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.29...cryptanalysis-v0.1.30) (2026-12-07)
+
+
+### Features
+
+* parallelize fixed IC pair construction ([9f5050a](https://github.com/isogeny-labs/cryptanalysis/commit/9f5050a8fc68d750747b50e38ada7f590891e6ef))
+* parallelize fixed IC pair construction ([40f6905](https://github.com/isogeny-labs/cryptanalysis/commit/40f6905f84a0bbca2ba2ced2f2ef735945f89a1d))
+
 ## [0.1.29](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.28...cryptanalysis-v0.1.29) (2026-12-07)
 
 
