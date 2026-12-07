@@ -721,6 +721,13 @@ describe four-fixture additivity while retaining the global/exceptional/
 transpose blockers. Next run focused and complete tests, static/JSON/prepush
 checks, then commit and push the integration update. [pcc:unverified]
 
+The complete additive file passed 7 tests in 636.181 seconds. The full local
+NIST genus-three suite then passed 81 tests in 1239.511 seconds with exactly
+one expected skip for the optional `python-flint` exact-replay backend. No
+mathematical, artifact-binding, scope, mutation, Kummer, P-224, or P-256
+control failed. Next run repository static/prepush checks, commit this final
+resume record, push/checkpoint, and inspect draft PR #2211. [pcc:unverified]
+
 ## Stop and success conditions
 
 Stop a stage on any field mismatch, theta-label mismatch, rank below eight,
