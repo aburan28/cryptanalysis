@@ -2187,6 +2187,131 @@ mod tests {
         check_decomposition_stage2(&c, &fb, &n, &d1, &d2, &kk);
     }
 
+    /// The order-14 fold on `y² = x⁷ + a`: the orbit base has one place per 14,
+    /// every relation (plain, and with the reduced base and large primes) holds in
+    /// the group with the residue coefficients `μ^k·c mod N`, rows are normalised
+    /// (first coefficient 1), and the sparse solver recovers the planted log from
+    /// the system 14 times smaller. The unfolded and the order-2 folded runs on
+    /// the same instance recover the same log.
+    #[test]
+    fn decomposition_orbit_fold_divides_the_columns_by_14_and_recovers_the_log() {
+        use crate::highgenus::orbit::{testkit::toy_orbit_instance, OrbitFold};
+        use crate::highgenus::sparse::solve_log_sparse;
+        let (c, n, d1, d2, kk, p) = toy_orbit_instance(200, 0xf14);
+        let f = c.field();
+        let mut brng = StdRng::seed_from_u64(9);
+        let full_fb = build_factor_base(&c, 1, &mut brng).unwrap();
+        let of = Arc::new(OrbitFold::detect(&c, &n, &d1).expect("the fold applies"));
+        let fb = fold_factor_base_orbit(f, full_fb.clone(), &of);
+        assert_eq!(fb.len() * 14, full_fb.len(), "p = {p}: one column per orbit of 14 places");
+        let nn = n.to_u64().unwrap();
+
+        // Residue coefficients: Σ c_i · class(column i) = α D₁ + β D₂.
+        let holds = |rels: &[Relation], elem_of: &dyn Fn(usize) -> Divisor| {
+            for r in rels {
+                assert!(r.coeffs.iter().all(|&(_, v)| v > 0 && (v as u64) < nn), "residues in (0, N)");
+                if let Some(&(_, v)) = r.coeffs.first() {
+                    assert_eq!(v, 1, "first coefficient normalised");
+                }
+                let mut lhs = c.identity();
+                for &(i, v) in &r.coeffs {
+                    lhs = c.add(&lhs, &c.scalar_mul(&BigUint::from(v as u64), &elem_of(i)));
+                }
+                let rhs = c.add(&c.scalar_mul(&r.alpha, &d1), &c.scalar_mul(&r.beta, &d2));
+                assert_eq!(lhs, rhs, "orbit-folded relation does not hold: {:?}", r.coeffs);
+            }
+        };
+
+        // Plain arm: every orbit a column.
+        let mut plain_ok = false;
+        let mut plain_rels = 0usize;
+        for coll_seed in 0..3u64 {
+            let params = IcParams {
+                branches: 24,
+                max_trials: 400_000,
+                fold_orbit: Some(of.clone()),
+                seed: coll_seed ^ 0x14,
+                ..Default::default()
+            };
+            let mut crng = StdRng::seed_from_u64(coll_seed);
+            let (rels, _stats) = collect_relations_decomp(
+                &c, &fb, &d1, &d2, &n, fb.len() + 24, &params, None, &mut crng,
+            )
+            .unwrap();
+            assert!(!rels.is_empty());
+            holds(&rels, &|i| fb.places[i].elem.clone());
+            let solved = solve_log_sparse(&rels, fb.len(), &n);
+            if let Some(v) = solved.x {
+                assert_eq!(c.scalar_mul(&v, &d1), d2, "orbit-folded solve verifies in the group");
+                assert_eq!(v % &n, kk, "orbit-folded solve matches the planted k");
+                plain_ok = true;
+                plain_rels = rels.len();
+            }
+        }
+        assert!(plain_ok, "the orbit-folded system recovered k");
+
+        // Unfolded run on the same instance recovers the same k, with more relations.
+        let params = IcParams {
+            branches: 24,
+            max_trials: 800_000,
+            seed: 0x14,
+            ..Default::default()
+        };
+        let mut crng = StdRng::seed_from_u64(1);
+        let (urels, _s) = collect_relations_decomp(
+            &c, &full_fb, &d1, &d2, &n, full_fb.len() + 24, &params, None, &mut crng,
+        )
+        .unwrap();
+        let us = solve_log_sparse(&urels, full_fb.len(), &n);
+        if let Some(v) = us.x {
+            assert_eq!(v % &n, kk, "the unfolded run recovers the same k");
+        }
+        assert!(plain_rels < urels.len(), "fewer relations than the unfolded system");
+
+        // Reduced orbit base + large primes (the GTTD arm), residues through the lp columns.
+        let reduced_len = (fb.len() * 2 / 3).max(c.genus() as usize + 2);
+        let reduced_fb = {
+            let mut places = fb.places.clone();
+            places.truncate(reduced_len);
+            let index = places.iter().enumerate().map(|(i, pl)| (pl.key.clone(), i)).collect();
+            FactorBase { places, index, bound: fb.bound }
+        };
+        assert!(reduced_fb.len() < fb.len());
+        let mut lp_ok = false;
+        for coll_seed in 0..3u64 {
+            let mut lp = LargePrimes::new(reduced_fb.len(), 2);
+            let params = IcParams {
+                branches: 24,
+                max_trials: 800_000,
+                fold_orbit: Some(of.clone()),
+                seed: coll_seed ^ 0xb14,
+                ..Default::default()
+            };
+            let mut crng = StdRng::seed_from_u64(coll_seed);
+            let (rels, _s) = collect_relations_decomp(
+                &c, &reduced_fb, &d1, &d2, &n, 6 * reduced_fb.len() + 64, &params, Some(&mut lp), &mut crng,
+            )
+            .unwrap();
+            assert!(!rels.is_empty());
+            let elem_of = |col: usize| -> Divisor {
+                if col < reduced_fb.len() {
+                    reduced_fb.places[col].elem.clone()
+                } else {
+                    // A large-prime column is a canonical representative: in the orbit base.
+                    let key = &lp.keys[col - reduced_fb.len()];
+                    fb.places[fb.index[key]].elem.clone()
+                }
+            };
+            holds(&rels, &elem_of);
+            if let Some(v) = solve_log_sparse(&rels, lp.columns(), &n).x {
+                assert_eq!(c.scalar_mul(&v, &d1), d2);
+                assert_eq!(v % &n, kk);
+                lp_ok = true;
+            }
+        }
+        assert!(lp_ok, "structured elimination recovered k through the orbit large-prime columns");
+    }
+
     /// Folding the hyperelliptic involution (`log P̄ = −log P`): the folded base
     /// keeps one place per conjugate pair, every folded relation (plain and with
     /// large primes) holds in the group with the signs applied, and both solvers

@@ -8,6 +8,8 @@
 #   rhop               hec rho --rho-predict-only                      (rho cost model, negation map)
 #   rhopa              hec rho --rho-predict-only --rho-automorphism   (the same model with the order-7 x-scaling
 #                                                                       automorphism: / sqrt 7 more, + 7 applications per step)
+#   rho                hec rho                                         (measured negation-map walk; secondary, nb <= RHO_MAX_NB)
+#   rhoa               hec rho --rho-automorphism                      (measured walk on the 14 classes; secondary, nb <= RHO_MAX_NB)
 # Instances are identical across arms for a given (nb, seed): the instance flags are the same and the arm flags
 # only change the relation source. Arm order inside a (nb, seed) cell is a stable hash order (study, master seed,
 # nb, seed, arm): reproducible, counterbalanced over the grid, never dependent on outcomes.
@@ -18,6 +20,7 @@
 # Two ways to name the (nb, arm) pairs of a run:
 #   NBS x ARMS            every arm at every nb (used for the pilot)
 #   PLAN=file             lines "nb<TAB>arm" (written by `decomp_fold14_summary.py pilot`)
+# Restart safety: a finished cell (exit 0 recorded in runs.tsv) is skipped on a rerun; host.log gets one line per cell.
 # [pcc:unverified] within-engine A/B on a shared cloud container.
 set -u
 cd "$(git rev-parse --show-toplevel)/suite" || exit 2
@@ -31,9 +34,12 @@ NBS=${NBS:-"40 42 44 46 48 50 52"}
 SEEDS=${SEEDS:-"3698599408 386856133 1747962035"}
 # Seeds whose cells are run a second time (replay and A/A noise control).
 REPLAY_SEEDS=${REPLAY_SEEDS-"3698599408"}   # no colon: an explicitly empty value means no replay pass
-ARMS=${ARMS:-"walk arm2f_a0.65_L2 arm2f_a0.70_L2 arm2f_a0.75_L2 arm2f_a0.80_L2 arm2f_a0.85_L2 arm2f14_a0.65_L2 arm2f14_a0.70_L2 arm2f14_a0.75_L2 arm2f14_a0.80_L2 arm2f14_a0.85_L2 arm2f14_a0.90_L2 rhop rhopa"}
+ARMS=${ARMS:-"walk arm2f_a0.65_L2 arm2f_a0.70_L2 arm2f_a0.75_L2 arm2f_a0.80_L2 arm2f_a0.85_L2 arm2f14_a0.65_L2 arm2f14_a0.70_L2 arm2f14_a0.75_L2 arm2f14_a0.80_L2 arm2f14_a0.85_L2 arm2f14_a0.90_L2 rhop rhopa rho rhoa"}
 PLAN=${PLAN:-}
 WALK_MAX_NB=${WALK_MAX_NB:-48}             # the walk is not run beyond this nb (budget: its single-thread run passes the timeout)
+RHO_MAX_NB=${RHO_MAX_NB:-48}               # the measured negation-map walk (rho) is not run beyond this nb (budget)
+RHOA_MAX_NB=${RHOA_MAX_NB:-52}             # the measured 14-class walk (rhoa) is not run beyond this nb
+REPLAY_NO_RHO_FROM=${REPLAY_NO_RHO_FROM:-46}     # the replay pass skips rho and rhoa at nb >= this
 REPLAY_NO_WALK_FROM=${REPLAY_NO_WALK_FROM:-46}   # the replay pass skips the walk at nb >= this
 CELL_TIMEOUT=${CELL_TIMEOUT:-1800}
 export RAYON_NUM_THREADS=1
@@ -52,6 +58,8 @@ arm_flags() {
       echo "hec run --relations decomposition --decomp-fold --decomp-fb-alpha $a --large-primes $l" ;;
     rhop) echo "hec rho --rho-predict-only" ;;
     rhopa) echo "hec rho --rho-predict-only --rho-automorphism" ;;
+    rho) echo "hec rho" ;;
+    rhoa) echo "hec rho --rho-automorphism" ;;
     *) echo "unknown arm $1" >&2; return 1 ;;
   esac
 }
@@ -64,6 +72,8 @@ cell_arms() { # arms of one nb, in plan or grid order, with the walk budget rule
     for a in $ARMS; do echo "$a"; done
   fi | while read -r a; do
     if [ "$a" = walk ] && [ "$nb" -gt "$WALK_MAX_NB" ]; then continue; fi
+    if [ "$a" = rho ] && [ "$nb" -gt "$RHO_MAX_NB" ]; then continue; fi
+    if [ "$a" = rhoa ] && [ "$nb" -gt "$RHOA_MAX_NB" ]; then continue; fi
     echo "$a"
   done
 }
@@ -75,9 +85,20 @@ ordered_arms() { # stable hash order for one (nb, seed) cell
   done | sort | cut -d' ' -f2
 }
 
+host_line() { # one line per cell in host.log: time, CPU model, cores, load (the host must not change inside a study stage)
+  printf '%s\t%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ *//')" \
+    "$(nproc)" "$(cut -d' ' -f1-3 /proc/loadavg)" >> "$OUT/host.log"
+}
+
 run_cell() { # pass nb seed arm
   local pass=$1 nb=$2 seed=$3 arm=$4
   local f="$OUT/hec_${nb}_${seed}_${arm}_p${pass}.json"
+  # Resume after a container restart: a (pass, nb, seed, arm) already recorded with exit 0 is not run again.
+  # A cell that was running when the container died has no row (the row is written after the run) and is run whole.
+  if awk -F'\t' -v p="$pass" -v n="$nb" -v s="$seed" -v a="$arm" '$1==p && $2==n && $3==s && $4==a && $5==0 {f=1} END {exit !f}' "$TSV"; then
+    return 0
+  fi
+  host_line
   local sub; sub=$(arm_flags "$arm") || return 1
   local t0 t1 rc
   t0=$(date +%s.%N)
@@ -104,6 +125,7 @@ for nb in $NBS; do
   for seed in $REPLAY_SEEDS; do
     for arm in $(ordered_arms "$nb" "$seed"); do
       if [ "$arm" = walk ] && [ "$nb" -ge "$REPLAY_NO_WALK_FROM" ]; then continue; fi
+      if { [ "$arm" = rho ] || [ "$arm" = rhoa ]; } && [ "$nb" -ge "$REPLAY_NO_RHO_FROM" ]; then continue; fi
       run_cell 2 "$nb" "$seed" "$arm"
     done
   done
