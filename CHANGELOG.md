@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.28](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.27...cryptanalysis-v0.1.28) (2026-12-07)
+
+
+### Features
+
+* stream live progress for fixed index calculus ([a9d072f](https://github.com/isogeny-labs/cryptanalysis/commit/a9d072f953594e4568e2fd25987357bd7ba49530))
+* stream live progress for fixed index calculus ([834c2c1](https://github.com/isogeny-labs/cryptanalysis/commit/834c2c15f0b38d49bc0ab8a2f847de954e29a327))
+
 ## [0.1.27](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.26...cryptanalysis-v0.1.27) (2026-12-07)
 
 
