@@ -2,6 +2,7 @@
   "format": "nist-333-six-owner-obligations-v2",
   "items": {
     "1_p224_source_to_jacobian_map": {
+      "additive_fixture_ladder_verified": true,
       "completed": [
         "exact 64-coordinate source-to-quotient Kummer map",
         "eleven-polynomial signed-root verifier and destination re-encoding boundary",
@@ -13,7 +14,8 @@
         "rank-eight destination Weil bridge fitted on eight generic triples and checked on sixteen held-out triples",
         "twelve exact ordered Tian roots extracted in two six-permutation divisor orbits",
         "one descended effective degree-three source-image divisor passes all eleven equations and Kummer replay",
-        "the two descended lift orbits are exact destination-group inverses and the selected orbit fixes the one-fixture sign convention"
+        "the two descended lift orbits are exact destination-group inverses and the selected orbit fixes the one-fixture sign convention",
+        "four coordinate-input Tian lifts orient uniquely under exact destination doubling and addition for P, Q, P+Q, and 2P"
       ],
       "destination_bridge_fit_rank": 8,
       "evidence": [
@@ -29,9 +31,10 @@
         "artifacts/p224_signed_root.json",
         "artifacts/p224_signed_root_verification.json",
         "artifacts/p224_signed_divisor_orbits.json",
-        "artifacts/p224_signed_orientation.json"
+        "artifacts/p224_signed_orientation.json",
+        "artifacts/p224_additive_ladder.json"
       ],
-      "open": "the exact generic source fixture has a fixed sign convention and an exact inverse lift; global source-coordinate interpolation, exceptional/projective fibers, additive homomorphism fixtures, and a transpose correspondence remain open",
+      "open": "four generic source fixtures have exact signed divisor lifts and pass P+Q/2P group-law checks; global source-coordinate interpolation, exceptional/projective fibers, and a transpose correspondence remain open",
       "recovered_unlabelled_bitangent_count": 28,
       "retained_p224_marking_available": true,
       "signed_divisor_orbit_count": 2,
@@ -45,20 +48,23 @@
         "three generators collapse at Kummer level and a transverse control is distinguished",
         "hash-bound actual-group-law dual verifier interface exists",
         "one generic source-image divisor is encoded in the destination Jacobian and its inverse/identity laws pass",
-        "both exact lift orbits are encoded and verified as opposite destination-group classes"
+        "both exact lift orbits are encoded and verified as opposite destination-group classes",
+        "the four-fixture additive ladder passes exact destination doubling and addition with unique signs"
       ],
       "evidence": [
         "artifacts/evidence.json",
         "artifacts/p224_point_map_status.json",
         "src/polarized_dual_verifier.py",
         "artifacts/p224_jacobian_km.json",
-        "artifacts/p224_signed_orientation.json"
+        "artifacts/p224_signed_orientation.json",
+        "artifacts/p224_additive_ladder.json"
       ],
       "executable_signed_dual_composition_complete": false,
-      "open": "global signed correspondence, exceptional charts, actual-group homomorphism fixtures, exact kernel equality in that backend, and both multiplier-three compositions",
+      "open": "global signed correspondence, exceptional charts, exact kernel equality in that backend, and both multiplier-three compositions",
       "status": "partial"
     },
     "3_practical_jacobian_arithmetic": {
+      "additive_ladder_measured_wall_seconds": 1674.6137092070003,
       "completed": [
         "two rational smooth contacts and [D3-3P1] encoding",
         "exact accepted-quartic Sage Khuri-Makdisi handoff",
@@ -66,7 +72,8 @@
         "local exact plane-quartic coordinate ring and Khuri-Makdisi large-model backend",
         "canonical-origin conic gives an explicit degree-eight base divisor and degree-five residual",
         "one generic source-image class passes nonzero, sign-distinction, identity, inverse-sum, and doubling-rank checks",
-        "the second Tian lift orbit is encoded and equals the first orbit's destination-group inverse"
+        "the second Tian lift orbit is encoded and equals the first orbit's destination-group inverse",
+        "all eight P/Q/P+Q/2P candidate divisors encode at rank 14 and the selected signs pass exact doubling/addition"
       ],
       "evidence": [
         "artifacts/p224_jacobian_prerequisites.json",
@@ -75,10 +82,11 @@
         "src/p224_jacobian_km.py",
         "artifacts/p224_jacobian_km.json",
         "artifacts/p224_signed_divisor_orbits.json",
-        "artifacts/p224_signed_orientation.json"
+        "artifacts/p224_signed_orientation.json",
+        "artifacts/p224_additive_ladder.json"
       ],
       "executed_generic_group_law_receipt": true,
-      "open": "extend divisor encoding across exceptional charts, interpolate the global forward map, verify additive sign compatibility, and implement pi-dagger retraction",
+      "open": "extend divisor encoding across exceptional charts, interpolate the global forward map, and implement pi-dagger retraction",
       "rational_base_checks_pass": true,
       "reference_backend_measured_wall_seconds": 1874.2645142390002,
       "status": "generic_destination_arithmetic_executed"
@@ -141,7 +149,7 @@
       5,
       6
     ],
-    "scientific_execution_blocker": "the two recovered generic divisor lifts now have an exact group sign, but no global additive source formula or executable transpose correspondence is available",
-    "weakest_open_obligation": "global signed P-224 correspondence and transpose: interpolate additive generic and exceptional fixtures, then verify pi-dagger*pi=[3] with actual group laws"
+    "scientific_execution_blocker": "four generic Tian lifts now pass exact signed P+Q/2P relations, but no global source formula, exceptional-chart coverage, or executable transpose correspondence is available",
+    "weakest_open_obligation": "global signed P-224 correspondence and transpose: interpolate beyond the verified generic ladder and cover exceptional fixtures, then verify pi-dagger*pi=[3] with actual group laws"
   }
 }

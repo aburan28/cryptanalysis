@@ -709,6 +709,18 @@ and complexity-reduction flags remain false. Freeze and checkpoint this
 artifact before regenerating the aggregate point-map, follow-on, and assessment
 artifacts. [pcc:unverified]
 
+The checkpointed aggregate replay exited 0 in 746.213770 s. The updated
+5,458-byte `p224_point_map_status.json` has SHA-256
+`0079bd48265b99fb5ae5a0f8a1a7994eac2ec7cd3c31eaf9c57e77ee0d5ae3a1`;
+its original Kummer collision, three kernel-generator collapses, and transverse
+control still pass, and it now hash-binds all ten additive-ladder checks.
+`follow_on_status.json` and `assessment.json` were regenerated with no closed
+owner item and executable dual composition still false. The source report,
+requirements, protocols, attempt ledger, DOT/SVG/PNG, and `REPORT.pdf` now
+describe four-fixture additivity while retaining the global/exceptional/
+transpose blockers. Next run focused and complete tests, static/JSON/prepush
+checks, then commit and push the integration update. [pcc:unverified]
+
 ## Stop and success conditions
 
 Stop a stage on any field mismatch, theta-label mismatch, rank below eight,
