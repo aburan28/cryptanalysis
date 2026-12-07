@@ -57,7 +57,6 @@ pub type Poly = Vec<(Vec<u32>, u64)>;
 
 // ── Field arithmetic ───────────────────────────────────────────────
 
-#[inline]
 /// `(a + b) mod p` for residues `a, b < p`, without overflow for any `p < 2⁶⁴`.
 #[inline(always)]
 fn addmod(a: u64, b: u64, p: u64) -> u64 {
@@ -347,28 +346,41 @@ struct Pair {
 /// than the arithmetic it spreads.
 const PAR_WORK: usize = 1 << 15;
 
-/// Subtract `f · pivot` from `row` over the columns `from..`, with
-/// `f = row[col]`.  For `p < 2³²`, `x + (p − f)·y < 2⁶⁴` fits a `u64`
-/// and one Barrett reduction replaces the `u128` remainder of [`mulmod`];
-/// wider primes take that `u128` remainder.
+/// Subtract `row[col] · pivot` from a row with a monic pivot.
 #[inline]
 fn eliminate(row: &mut [u64], pivot: &[u64], col: usize, fp: Barrett) {
     let f = row[col];
     if f == 0 {
         return;
     }
-    let neg = fp.p - f;
-    if fp.wide {
-        for (x, &y) in row[col..].iter_mut().zip(&pivot[col..]) {
+    let p = fp.p;
+    let neg = p - f;
+    row[col] = 0;
+    let row = &mut row[col + 1..];
+    let pivot = &pivot[col + 1..];
+    if !fp.wide {
+        for (x, &y) in row.iter_mut().zip(pivot) {
+            if y != 0 {
+                *x = fp.reduce(*x + neg * y);
+            }
+        }
+    } else if p < 1 << 63 && row.len() >= 8 {
+        // Shoup reduction, as in the C dense row update. With a fixed
+        // multiplier, the quotient estimate is at most one too small.
+        // The unreduced product residue is below 2p, so it fits a u64.
+        let reciprocal = (((neg as u128) << 64) / p as u128) as u64;
+        for (x, &y) in row.iter_mut().zip(pivot) {
+            if y != 0 {
+                let q = ((y as u128 * reciprocal as u128) >> 64) as u64;
+                let r = y.wrapping_mul(neg).wrapping_sub(q.wrapping_mul(p));
+                *x = addmod(*x, if r >= p { r - p } else { r }, p);
+            }
+        }
+    } else {
+        for (x, &y) in row.iter_mut().zip(pivot) {
             if y != 0 {
                 *x = fp.muladd_wide(*x, neg, y);
             }
-        }
-        return;
-    }
-    for (x, &y) in row[col..].iter_mut().zip(&pivot[col..]) {
-        if y != 0 {
-            *x = fp.reduce(*x + neg * y);
         }
     }
 }
@@ -393,14 +405,18 @@ fn rref(rows: &mut Vec<Vec<u64>>, fp: Barrett, deadline: Option<Instant>) -> Opt
             continue;
         };
         rows.swap(pr, r);
-        let inv = invmod(rows[pr][c], p);
-        for x in rows[pr][c..].iter_mut() {
-            if *x != 0 {
-                *x = if fp.wide {
-                    fp.muladd_wide(0, *x, inv)
-                } else {
-                    fp.reduce(*x * inv)
-                };
+        let row = &mut rows[pr];
+        if row[c] != 1 {
+            let inv = invmod(row[c], p);
+            row[c] = 1;
+            for x in &mut row[c + 1..] {
+                if *x != 0 {
+                    *x = if fp.wide {
+                        fp.muladd_wide(0, *x, inv)
+                    } else {
+                        fp.reduce(*x * inv)
+                    };
+                }
             }
         }
         let (head, tail) = rows.split_at_mut(pr + 1);
@@ -1207,7 +1223,13 @@ mod tests {
     #[test]
     fn addmod_does_not_overflow_near_2p64() {
         let p = 18_446_744_073_709_551_557u64; // 2^64 - 59, the largest 64-bit prime
-        for (a, b) in [(p - 1, p - 1), (p - 1, 1), (0, 0), (p / 2, p / 2 + 1), (1 << 63, 1 << 63)] {
+        for (a, b) in [
+            (p - 1, p - 1),
+            (p - 1, 1),
+            (0, 0),
+            (p / 2, p / 2 + 1),
+            (1 << 63, 1 << 63),
+        ] {
             let want = ((u128::from(a) + u128::from(b)) % u128::from(p)) as u64;
             assert_eq!(addmod(a, b, p), want, "{a} + {b}");
         }
@@ -1232,6 +1254,37 @@ mod tests {
                 let (a, b, c) = (x % p, x.rotate_left(21) % p, x.rotate_left(42) % p);
                 let want = ((u128::from(a) + u128::from(b) * u128::from(c)) % u128::from(p)) as u64;
                 assert_eq!(fp.muladd_wide(a, b, c), want);
+            }
+        }
+    }
+
+    #[test]
+    fn row_updates_match_direct_remainders() {
+        for p in [
+            2,
+            4_294_967_291,
+            4_294_967_311,
+            (1 << 63) - 25,
+            u64::MAX - 58,
+        ] {
+            let fp = Barrett::new(p);
+            let edges = [0, 1, 2 % p, p / 2, p / 2 + (p > 2) as u64, p - 1];
+            for &factor in &edges {
+                for len in [2, 9, 10, 27] {
+                    let mut pivot = vec![0, 1];
+                    let mut row = vec![1, factor];
+                    for j in 2..len {
+                        pivot.push(edges[j % edges.len()]);
+                        row.push(edges[(j / edges.len()) % edges.len()]);
+                    }
+                    let mut want = row.clone();
+                    for (x, &y) in want[1..].iter_mut().zip(&pivot[1..]) {
+                        *x = ((u128::from(*x) + u128::from(p - factor) * u128::from(y))
+                            % u128::from(p)) as u64;
+                    }
+                    eliminate(&mut row, &pivot, 1, fp);
+                    assert_eq!(row, want, "p={p}, factor={factor}, len={len}");
+                }
             }
         }
     }
