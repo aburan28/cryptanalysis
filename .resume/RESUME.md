@@ -12,13 +12,13 @@ Order-14 automorphism fold of genus-3 point decomposition on y^2 = c(x^7 + a): s
 `suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/PREREG.md` (frozen at commit 4a0973aa), runner `decomp_fold14_ab.sh`, summarizer `decomp_fold14_summary.py` (pilot and measured modes). Study `hec-decomp-fold14-20261207`, master 0x405b7aa8ba647aa3, measured seeds 3698599408 386856133 1747962035 (spares 3636289073 3749334635 223033463), pilot seed 502902440. Binary `suite/target/release/ca-ic` sha256 f03976c2b0b1df72d6ac5b515e52b2e885332487641934c9845f41b32a38f6c5 (built at c71c56c0, cargo-bumped uncommitted Cargo.lock). All runs RAYON_NUM_THREADS=1, serial, container otherwise idle.
 
 ## State
-Code merged to main in #2356 (orbit.rs, ic.rs, pipeline.rs, hec.rs flags `--decomp-fold14`, `--rho-automorphism`); integration test and matched rho walk on this branch (PR #2357, draft). 12 unit/integration tests pass. Smoke on non-study seed 1 (disclosed in PREREG): nb 40..52 fold-14 verified, total 6.7e7..1.7e9, wall 0.73..20.8 s, below both rho models (rhopa total 1.7e8..1.1e10, wall 4.2..297 s). No pilot or measured seed has been run yet. Summarizer tested on synthetic data built from the smoke JSON.
+Code, tests, matched-rho walk and the FROZEN pre-registration are merged to main (#2356, #2357; ACTIVE-only #2358). Pilot (seed 502902440, nb 40-52, 77 runs + 2 edge-rule extension runs, all exit 0, one host) is finished: headlines arm2f14 a0.90/0.95/0.85/0.85/0.85/0.80/0.80 and arm2f a0.75/0.75/0.80/0.75/0.75/0.75/0.75 at nb 40/42/44/46/48/50/52 (edge extension a0.95 run at nb 40, 42; nb 42 moved to 0.95). Plans written by `decomp_fold14_summary.py pilot` to scratchpad fold14/planA.tsv, planB.tsv. Stage A and stage B of the measured grid NOT yet run. Results PR is #2359 (draft). Smoke on non-study seed 1 is disclosed in the PREREG.
 
 ## Next steps
-1. `scripts/checkpoint.sh push` then `gate`; `python3 tools/benchrec.py init ...` and `run` (units fmul / wall_s).
-2. Pilot: `cd suite && SEEDS=502902440 REPLAY_SEEDS= CELL_TIMEOUT=900 ARMS="<arm2f and arm2f14 grid>" NBS="40 42 44 46 48 50 52" docs/highgenus/evidence/hec-decomp-fold14-20261207/decomp_fold14_ab.sh <pilotdir>`; then `decomp_fold14_summary.py pilot <pilotdir> --plan-a A.tsv --plan-b B.tsv --ext-plan E.tsv`; run E.tsv once (PLAN=E.tsv), re-run `pilot`.
-3. Stage A: `PLAN=A.tsv ... decomp_fold14_ab.sh <measdir>`; stage B: `PLAN=B.tsv` into the same dir. Then `decomp_fold14_summary.py measured <measdir> --pilot <pilotdir> --json summary.json` (and `--as-frozen`).
-4. Evidence README, tables, chart, report, fact-check, benchrec close, tick ACTIVE line, mark PR #2357 ready, run report in the PR body (model: resolve from the session; thinking xhigh; run hash rh1-65bee09c9bf154a4).
+1. Stage A: `python3 tools/benchrec.py run benchmarks/records/20261207T1155Z-hec-decomp-fold14-ab.json -- env PLAN=<planA.tsv> NBS="40 42 44 46 48 50 52" bash suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/decomp_fold14_ab.sh <measdir>` (defaults: measured seeds, replay of seed 1, RAYON_NUM_THREADS=1, serial, nothing else running). Then stage B with PLAN=planB.tsv into the same <measdir>.
+2. `decomp_fold14_summary.py measured <measdir> --pilot <pilotdir> --json summary.json` (also `--as-frozen`); make_tables14.py; chart/report; evidence README; archive pilot and measured dirs.
+3. Benchrec metrics and close; independent fact-check; tick the ACTIVE line; run report in the PR body (model: resolve from the session; xhigh; rh1-65bee09c9bf154a4); mark #2359 ready.
+Restart rule: the runner skips cells already recorded with exit 0; a cell killed mid-run is rerun whole.
 
 ## Runs in flight
 none
