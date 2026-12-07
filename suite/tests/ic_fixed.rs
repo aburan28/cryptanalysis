@@ -68,7 +68,10 @@ fn fixed_cli_streams_progress_separately_from_json() {
     assert_eq!(report["status"], "pair_budget");
     let progress = String::from_utf8(first.stderr).unwrap();
     assert!(progress.contains("opening campaign"), "{progress}");
-    assert!(progress.contains("building pairs | pairs=0"), "{progress}");
+    assert!(
+        progress.contains("building pairs (0.00% of pair candidates) | pairs=0"),
+        "{progress}"
+    );
     let saved_pairs = report["pair_table"]["serial"].as_u64().unwrap();
     assert!(saved_pairs > 0);
     assert!(
