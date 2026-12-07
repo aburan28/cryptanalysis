@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/upbeat-darwin-pckteq",
+  "branch_key": "claude__upbeat-darwin-pckteq",
+  "head": "187cdb69bdca8bf2054bc5125a3409ff0382a370",
+  "upstream": "origin/claude/upbeat-darwin-pckteq",
+  "unpushed_commits": 0,
+  "worktree": "/home/user/cryptanalysis",
+  "host": "vm",
+  "user": "root",
+  "created_utc": "20261207T074643Z",
+  "stamp": "20261207T074643Z-187cdb69bdca",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__upbeat-darwin-pckteq:snapshots/20261207T074643Z-187cdb69bdca/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__upbeat-darwin-pckteq/20261207T074643Z-187cdb69bdca",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__upbeat-darwin-pckteq:snapshots/20261207T074643Z-187cdb69bdca/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__upbeat-darwin-pckteq"
+  }
+}
