@@ -5646,6 +5646,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             "walk_smooth_rate_predicted_from_places": from_places_walk,
             "replayed_in_group": replayed, "replay_failures": replay_failures,
             "seconds": rel_seconds, "group_ops": rel_ops, "replay_group_ops": replay_ops,
+            "restart_comb": params.restart_comb,
             "reused": reused.map(|(rows, other, from)| json!({
                 "rows": rows + other, "homogeneous": rows, "other_primes": other, "from": from,
                 "note": "rows kept from an earlier run on this curve, with its factor base: homogeneous rows, and earlier sub-runs' rows for other primes (homogeneous modulo this one); their cost is charged there, not in this run's group_ops",
