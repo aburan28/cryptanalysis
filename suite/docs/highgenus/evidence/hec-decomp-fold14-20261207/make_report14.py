@@ -130,12 +130,14 @@ para("Headline fold-14 / rhopa in counted products: " + ", ".join(f"{r(arm(n, HE
      + "; wall: " + ", ".join(r(arm(n, HEAD[n]['arm2f14']).get('wall_over_rhopa')) for n in NBS) + ". Against the plain negation-map model rhop: "
      + ", ".join(r(arm(n, HEAD[n]['arm2f14']).get('total_over_rhop')) for n in NBS) + " (total).")
 nbl = NBS[-1]
-f, u, w = arm(nbl, HEAD[nbl]["arm2f14"]), arm(nbl, HEAD[nbl]["arm2f"]), arm(nbl, "walk")
+f, u = arm(nbl, HEAD[nbl]["arm2f14"]), arm(nbl, HEAD[nbl]["arm2f"])
+walk_nbs = [n for n in NBS if arm(n, "walk").get("status") == "ok"]
+wtxt = (f"walk at nb {walk_nbs[-1]}: {100 * arm(walk_nbs[-1], 'walk')['la_share_of_total_median']:.1f}%" if walk_nbs else "walk: not run")
 if f.get("status") == "ok" and u.get("status") == "ok":
     para(f"At nb {nbl} the order-14 fold has {r(f['columns_median'] / u['columns_median'])}x the columns, {r(f['relations_median'] / u['relations_median'])}x the relations, "
          f"{r(f['icmul_median'] / u['icmul_median'])}x the collection products and {r(f['la_median'] / u['la_median'])}x the linear-algebra products of the fold-2 headline arm; "
-         f"linear algebra is {100 * f['la_share_of_total_median']:.0f}% of the fold-14 total (fold-2: {100 * u['la_share_of_total_median']:.0f}%, walk: "
-         f"{100 * w['la_share_of_total_median']:.1f}%). Wall split: FB {r(f.get('fb_s_median'))} s, relations {r(f.get('rel_s_median'))} s, LA {r(f.get('la_s_median'))} s.")
+         f"linear algebra is {100 * f['la_share_of_total_median']:.0f}% of the fold-14 total (fold-2: {100 * u['la_share_of_total_median']:.0f}%, {wtxt}). "
+         f"Wall split: FB {r(f.get('fb_s_median'))} s, relations {r(f.get('rel_s_median'))} s, LA {r(f.get('la_s_median'))} s.")
 
 head("Caveats")
 para("One family only: the order-14 automorphism group exists for y^2 = c(x^7 + a) and nothing here is a claim about generic genus 3. The headline alpha is chosen on one pilot seed by wall. "
