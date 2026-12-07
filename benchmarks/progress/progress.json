@@ -22,13 +22,13 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261207T0133Z-hec-decomposition-ab",
+  "latest_record": "20261207T0746Z-hec-decomp-fold-ab",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 53,
-    "open": 2
+    "measured": 54,
+    "open": 1
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -2200,6 +2200,306 @@
       ],
       "problem": "hec-g3-point-decomposition-ab",
       "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 301070000.0,
+      "latest": 301070000.0,
+      "latest_derived": {
+        "value_over_reference": 0.639591
+      },
+      "metric": "fold_headline_total_nb40",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.639591
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 470723000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            296592000.0,
+            305273000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 301070000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 541737000.0,
+      "latest": 541737000.0,
+      "latest_derived": {
+        "value_over_reference": 0.617152
+      },
+      "metric": "fold_headline_total_nb42",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.617152
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 877802000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            532009000.0,
+            545008000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 541737000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 4151600000.0,
+      "latest": 4151600000.0,
+      "latest_derived": {
+        "value_over_reference": 2.30765
+      },
+      "metric": "fold_headline_total_nb44",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.30765
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 1799060000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4084570000.0,
+            4393650000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 4151600000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 3547540000.0,
+      "latest": 3547540000.0,
+      "latest_derived": {
+        "value_over_reference": 1.004187
+      },
+      "metric": "fold_headline_total_nb46",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.004187
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 3532750000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            3533030000.0,
+            3784090000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 3547540000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 7380620000.0,
+      "latest": 7380620000.0,
+      "latest_derived": {
+        "value_over_reference": 1.049818
+      },
+      "metric": "fold_headline_total_nb48",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.049818
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 7030380000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            7266850000.0,
+            7483260000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 7380620000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 4.76951,
+      "latest": 4.76951,
+      "latest_derived": {
+        "value_over_reference": 0.826904
+      },
+      "metric": "fold_headline_wall_nb40",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.826904
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 5.76791,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4.66997,
+            5.19583
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 4.76951
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 9.96434,
+      "latest": 9.96434,
+      "latest_derived": {
+        "value_over_reference": 0.951604
+      },
+      "metric": "fold_headline_wall_nb42",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.951604
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 10.4711,
+          "reference_kind": "matched_rho",
+          "spread": [
+            9.86832,
+            11.2477
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 9.96434
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 14.6367,
+      "latest": 14.6367,
+      "latest_derived": {
+        "value_over_reference": 0.572229
+      },
+      "metric": "fold_headline_wall_nb44",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.572229
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 25.5784,
+          "reference_kind": "matched_rho",
+          "spread": [
+            13.1283,
+            14.9562
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 14.6367
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 24.0697,
+      "latest": 24.0697,
+      "latest_derived": {
+        "value_over_reference": 0.342341
+      },
+      "metric": "fold_headline_wall_nb46",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.342341
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 70.3092,
+          "reference_kind": "matched_rho",
+          "spread": [
+            22.6918,
+            24.5575
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 24.0697
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 40.4231,
+      "latest": 40.4231,
+      "latest_derived": {
+        "value_over_reference": 0.465647
+      },
+      "metric": "fold_headline_wall_nb48",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.465647
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 86.8107,
+          "reference_kind": "matched_rho",
+          "spread": [
+            39.1672,
+            41.4257
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 40.4231
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

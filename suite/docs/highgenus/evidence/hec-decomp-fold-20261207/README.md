@@ -171,7 +171,7 @@ Factor-base products and every inversion are outside the registered `total`; the
 how far the conclusions move. Short version: factor-base products are 0.8-4.1% of the folded arms' total (headline folded at nb 48: total plus factor base = 1.07x the model instead of 1.05x); the headline folded arm's
 inversions are 0.75-1.29x the model's (0.75x at nb 46 and 48), so at an inversion weight of 8 products the headline's ratio at nb 48 becomes 0.98 and at 32 it is 0.88 (the registered E3 does not
 convert inversions and stays "mixed"; some fixed folded arms have more inversions than the model, up to 1.77x); the 15 `rhop` timings of seconds per group operation range 2.78e-6 to 1.44e-5 (5.2x), and with
-one pooled value (2.90e-6) the model wall at nb 46 falls from 70.3 s to 43.9 s, at nb 44 from 25.6 s to 22.3 s, and is unchanged at nb 40, 42, 48 (5.8, 10.9, 87.3 s).
+one pooled value (2.90e-6) the model wall at nb 46 falls from 70.3 s to 43.9 s, at nb 44 from 25.6 s to 22.3 s, is the same at nb 40 (5.8 s) and moves by under 4% at nb 42 (10.5 s to 10.9 s) and nb 48 (86.8 s to 87.3 s).
 
 Pooled seconds per rho group operation (median of 15 rhop runs): 2.9e-06; range 2.78e-06 - 1.44e-05 (5.2x).
 
@@ -227,7 +227,7 @@ Pooled seconds per rho group operation (median of 15 rhop runs): 2.9e-06; range 
 9. **The reference rho is not matched rho.** The measured `hec rho` run spends 2.4x, 3.7x, 7.8x the model's products at nb 40, 42, 44 (and 2.6x, 4.1x, 7.6x its seconds) and is untuned and undiagnosed; the folded headline is lower than it in both, but no weight is put on that. The yardstick is the model.
 10. **`--no-fold` is inert here.** Every run passes `--no-fold`, which switches off the engine's own automorphism fold. That fold is built only for the line-relation source
     (`pipeline.rs`: `source == RelationSource::Lines`, no reduced base, no large primes), so it never applied to the walk or to the decomposition arms; a paired walk run at nb 34 with and without the flag gave
-    identical counts (LA mulmods 22,637,792, rows 4364, columns 4340, IC products 20,607,144; `nofold_check/` in the archive). The walk baseline is therefore the engine default.
+    identical counts (LA mulmods 22,637,792, rows 4364, columns 4340, IC products 20,607,144; `nofold_check/` in the archive; the check was run again under the bench record with identical counts after a write race had dropped its first record entry). The walk baseline is therefore the engine default.
 11. **Scope.** One curve family (`y^2 = x^7 + a`, q = 1 mod 7, prime group order), nb <= 48 (q up to about 105,000), 3 seeds per size, one container, unit mix of F_q products and Z/N multiplications as in the predecessor. The walk is the
     engine default, not the best walk. A fold of order 2 is not an order-14 fold (next lever below).
 12. **Disclosure 5 was found after the grid ran**, from reading the source; control C1 is the response, and it is post hoc.
@@ -254,6 +254,8 @@ python3 -I decomp_fold_summary.py measured <out>/measured --pilot <out>/pilot --
 python3 -I make_tables.py summary.json tables.md; python3 -I make_chart.py summary.json fold-chart.svg
 python3 -I supplement.py <out>/measured summary.json supplement.json supplement.md
 ```
+
+In the seed derivation `sha256("<study>/seed/v1|<master>|<role>|<i>")[:4]`, `<master>` is the literal string `0x4d5ad3177e597d1b` (with the `0x`); the bare hex gives other seeds.
 
 `tar xzf ab-runs.tar.gz -C <dir>` gives `pilot/`, `measured/`, `measured-interrupted-restart1/` (excluded), `ctrl1/`, the plans, `host.log`, the executable sha256 and the summary outputs.
 
