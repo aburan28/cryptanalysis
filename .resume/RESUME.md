@@ -1,89 +1,56 @@
-# Resume: eccbias real-world positive control, PuTTY CVE-2024-31497
+# Resume: cryptanalysis @ claude/hec-decomposition-code-g3
 
 ## Goal
-
-Show that eccbias's `nonce_v1` features detect a real, documented ECDSA nonce
-flaw from signatures alone, with the fixed version of the same code as the
-control arm. Every implementation measured so far (about 300 sources, 2.7e7
-keys) was indistinguishable from uniform, which only shows the tool finds
-nothing where nothing is expected.
+Measure whether genus-3 hyperelliptic **true point decomposition** (Nagao/Gaudry/Semaev, the Vitse-Joux
+deck's method) improves on the current index-calculus baseline (the Enge-Gaudry walk), and report the
+gap to matched Pollard rho at each size. Owner's criterion: every verified, measured improvement over the
+current IC baseline is a success; beating rho is the long-term goal, reached iteratively; relabelling or
+accounting changes are not improvements. Predecessors were two measured negatives (LA study #2259/#2260,
+walk weight-cap #2262/#2264).
 
 ## Lead / hypothesis
-
-PuTTY 0.68-0.80 `ecdsa_sign` (crypto/ecc-ssh.c) calls `dsa_gen_k`
-(crypto/dsa.c): `k = (SHA512(SHA512(id || x) || SHA1(data)) mod (n-2)) + 2`.
-The 512-bit value is below P-521's 521-bit n, so the top 9 bits of every P-521
-nonce are zero. PuTTY 0.81 calls `rfc6979` instead.
-
-Frozen prediction (2026-12-05, before any data): PuTTY 0.80 P-521 shows
-`k_msb5` = 0 and `k_deficit` = 4 on every signature and groups on `nonce_v1`
-with the synthetic `k_top8zero` P-521 arm; 0.81 on every curve, and 0.80 on
-P-256 and P-384, are indistinguishable from the synthetic uniform P-521/P-256
-arms (ratio to the expected A/A distance about 1, no Bonferroni flag).
-Scalars of both versions are indistinguishable from uniform (PuTTY draws
-bitlen + 128 random bits and reduces mod n - 1).
-
-Amendment (2026-12-05T23:00Z, before the 0.80 full data was seen; session log
-of that time): the control arms are synthetic arms with `low_s=0` (s stored
-signed, as PuTTY does), because the normalised synthetic arms differ from every
-PuTTY arm on `low_s` and so can never share a `nonce_v1` group with one.
-Grouping clause now: 0.80 P-521 groups with `uniform+k_top8zero-highs` P-521
-and nothing else; 0.81 on every curve and 0.80 on P-256/P-384 group with the
-`uniform+k_uniform-highs` arms of their curve. k-feature predictions unchanged.
-Replicates run1/run2 now get seeds 1 and 2 (`scale.tag_seed`); the first full
-runs had identical seeds and are kept only as a pipeline check.
+Plain degree-1 decomposition (Arm 1) is Gaudry's O~(q^2) regime and is expected to lose to the walk below
+about nb 41-42 and never to beat rho at g=3. The reduced-factor-base + large-prime arm (Arm 2, GTTD,
+O~(q^{4/3}) vs rho q^{3/2}) is the candidate for beating the walk and, only at larger q, rho. A win over the
+walk at any nb in the pre-registered grid is a measured improvement; Arm 2 beating the model rho at nb=44
+is D3. Literature table: suite/docs/highgenus/POINT_DECOMPOSITION_PLAN.md (unverified; two eprint PDFs 403).
 
 ## Spec
-
-- Driver: `tools/eccbias/eccbias/harness/putty.py` (PuTTY's own `testcrypt`
-  harness and `test/testcrypt.py` binding; PRNG seeded per shard, seed in
-  provenance).
-- Plans: `tools/eccbias/scale/runpod_plans.json` `putty-080`, `putty-081`
-  (P-521 at 1e5 keys x 2 replicates, P-256 and P-384 at 1e4 x 2; three
-  signatures per key), probes `putty-080-probe`, `putty-081-probe` (200 keys).
-- Tarballs pinned by sha256 in the plans (0.80 `2013c83a...`, 0.81
-  `cb8b00a9...`), checked against PuTTY's published sha256sums.
-- Protocol: `tools/eccbias/docs/SCALE_PROTOCOL.md` (cut = 3 x expected A/A
-  distance of the smallest source; Bonferroni G tests against the exact
-  uniform model; A/A replicates must share a group).
-- Controls: synthetic P-521 `uniform+k_uniform` seeds 1 and 2 and
-  `uniform+k_top8zero` seed 1, 1e5 each, generated locally
-  (`/tmp/eccbias-lab/putty-syn/ds`; reproducible from the seeds).
+suite/docs/highgenus/evidence/hec-decomposition-20261204/PREREG-addendum.md (decision rules D1-D5 and
+Amendment 1, frozen before any measured cell), theory-and-predictions.md, runner decomp_ab.sh in the same
+directory. Seeds: study hec-decomp-20261207, master 0x7a3e91c4d2058b6f; measured seeds 1418524227,
+3428638714, 1486694171; pilot seed 2774241562 (pilot chooses the Arm 2 config per nb; measured seeds never
+do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 --no-fold`, nb in
+34 36 38 40 42 44. Code: PR #2335 (draft), head 4fb98461 on claude/hec-decomposition-code-g3.
 
 ## State
-
-- Branch: `claude/eccbias-putty-cve-2024-31497-3`; PR #2310 (result), successor to
-  #2305 (code fixes, merged at fc1366b8a) and #2203 (ACTIVE line). Lane complete:
-  dataset and report in `tools/eccbias/datasets/putty-cve-2024-31497-20261205/`.
-- Driver commit: `87c63b0ef`. Tests: 60 passed, 6 skipped (the skips need a
-  PuTTY or BoringSSL build).
-- Local PuTTY builds are refused by this session's permission classifier;
-  everything PuTTY runs on Runpod pods.
-- Probe pods launched at `87c63b0ef`: `39aylt8p3fhn8g` (0.80),
-  `df1egaytx9ixh1` (0.81).
+- Code merged with origin/main and reviewed: ca-ic builds; ic_hec 36/36; highgenus 159 pass + 1 failure
+  (plane_trigonal genus_four_plane_line_rows_feed_a_verified_dlp) that fails identically on origin/main's
+  sources; both decomposition unit tests pass; clippy has no finding on added lines.
+- Toy single-seed check only (seed 1, --n-bits 28,34, order 2^32; NOT evidence, excluded): totals walk
+  7.5e6, arm1 6.6e7, arm2 4.3e7, model rho 1.0e7 counted products; every arm verified on the same instance.
+- NO measured A/B cell exists yet. Independent re-review of 4fb98461 requested from session
+  session_01QejjB2MhtL5Zh2iMpxmVvR; reply pending.
 
 ## Next steps
-
-1. Read the probe output; fix the driver if the binding or blob parsing
-   fails; relaunch probes until both produce verified keys.
-2. Launch `putty-080` and `putty-081` at the fixed commit (about 1 h each).
-3. Fetch with `scale/runpod_fetch.sh /tmp/eccbias-lab/runpod --delete`,
-   assemble a root with the synthetic P-521 arms plus the Java 21 pod's
-   synthetic P-256 arms, run `scripts/analyze_lab_dataset.py` and
-   `scripts/scale_report.py`, write
-   `tools/eccbias/datasets/putty-cve-2024-31497-20261205/REPORT.md`
-   (prediction vs outcome, per-feature tables, groups).
-4. Session log, tick the ACTIVE line, mark #2305 ready with auto-merge.
+1. `python3 tools/benchrec.py init --slug hec-decomposition-ab --problem hec-g3-point-decomposition-ab`
+2. Pilot (Arm 2 config per nb): from suite/, `SEEDS=2774241562 REPLAY_SEEDS= ARMS="arm2_a0.6_L1 arm2_a0.6_L2
+   arm2_a0.667_L1 arm2_a0.667_L2 arm2_a0.7_L1 arm2_a0.7_L2" bash docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh <out>/pilot`
+   (a failed pilot run drops that config for that nb; pick the argmin of total).
+3. Measured grid: same script, default SEEDS/ARMS/REPLAY_SEEDS, `<out>/measured`.
+4. Summarise per PREREG D1-D5 (gate: every seed verified, same group.n/planted_k across arms,
+   walk_threads==1); chart + report PDF; close the record; tick the ACTIVE line only with a verdict.
 
 ## Runs in flight
-
-Probe pods above. Synthetic P-521 arms generating locally
-(`/tmp/eccbias-lab/putty-syn/log`).
+none
 
 ## Stop and success conditions
+Per-cell timeout 1800 s (over it = "not measured"). Success = a verified, measured improvement over the walk
+(D1/D2) reported with total/rho; D3 only if median total < model rho at nb=44 with every seed verified.
+Otherwise a measured negative with the obstruction named. Words "just beyond reach" are banned in the verdict.
 
-Success: the frozen prediction holds in both directions (0.80 P-521 flagged
-and grouped with `k_top8zero`; 0.81 and the other curves clean). A clean 0.80
-P-521 would mean the nonce recovery or the features are wrong, and stops the
-lane until that is found. Either outcome is reported; all results
-`[pcc:unverified]` until replayed.
+## Open questions
+- GTTD exact crossover table not independently verified.
+- Remaining deck items: plane-quartic Diem lines (own pre-registration), GHS covers, cover-and-decomposition
+  over F_{q^6}, O~(q) write-up.
+- The 1 pre-existing plane_trigonal test failure on origin/main is not part of this work.
