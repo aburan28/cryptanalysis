@@ -48,7 +48,7 @@ use super::cantor::{Divisor, HyperellipticCurve};
 use super::fastwalk::{checkpoint_header, load_checkpoint, read_checkpoint_header, FastWalkParams};
 use super::fp::{field_ops, is_prime_u64, is_probable_prime, uncounted, Fe, FieldOps, Fp};
 use super::ic::{
-    build_factor_base, collect_relations, collect_relations_decomp, collect_relations_lp, fold_factor_base,
+    build_factor_base, collect_relations, collect_relations_decomp, collect_relations_lp, fold_factor_base, fold_factor_base_orbit,
     largest_prime_factor, FactorBase, IcParams, LargePrimes, PlaceKey, Relation, SearchStats,
 };
 use super::instances::{
@@ -64,6 +64,7 @@ use super::poly::Poly;
 use super::quartic::{QClass, QuarticCurve};
 use super::rho::{pollard_rho_classes, random_below, Automorphism, RhoParams};
 use super::fold;
+use super::orbit::OrbitFold;
 use super::sparse::{
     solve_log_sparse, solve_log_sparse_weighted, solve_log_wiedemann, SparseStats,
 };
@@ -4023,6 +4024,13 @@ pub struct RunParams {
     /// `log P̄ = −log P`. Hyperelliptic (`m = 2`) curves only; ignored
     /// otherwise. Off by default.
     pub decomp_fold: bool,
+    /// Fold the order-14 automorphism `σ = ι∘ρ`, `(x, y) ↦ (ζ₇x, −y)`, into the
+    /// `decomposition` columns (`--decomp-fold14`): one column per σ-orbit of
+    /// places, `class(σ^k P) = μ^k class(P)`, about a fourteenth of the columns
+    /// and relations. Needs `y² = f(x)` with `f(ζ₇x) = f(x)` (e.g. `x⁷ + a`),
+    /// `q ≡ 1 mod 7` and a prime group order; refused with the reason otherwise.
+    /// Not combinable with `--decomp-fold`. Off by default.
+    pub decomp_fold14: bool,
     /// `hec rho` only (`--rho-predict-only`): report the rho cost model (the
     /// expected group operations, the measured time per operation, the measured
     /// `c_J`) and do not run the walk. For sizes where a full rho run does not
@@ -4072,6 +4080,7 @@ impl Default for RunParams {
             decomp_fb_alpha: 0.0,
             decomp_fb: 0,
             decomp_fold: false,
+            decomp_fold14: false,
             rho_predict_only: false,
         }
     }
@@ -4701,8 +4710,41 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     // folded before it is limited, so a reduced base of `t` places becomes
     // `t/2` columns covering the same x-coordinates.
     let decomp_fold = is_decomp && params.decomp_fold && prep.m == 2;
+    if params.decomp_fold14 && params.decomp_fold {
+        return Err("usage: --decomp-fold and --decomp-fold14 are alternatives; give one".into());
+    }
+    if params.decomp_fold14 && !is_decomp {
+        return Err("usage: --decomp-fold14 needs --relations decomposition".into());
+    }
+    // `--decomp-fold14`: one column per σ-orbit of places (14 per orbit). The
+    // eigenvalue μ is found from σ(D₁) = [μ]D₁; the field operations of that
+    // search are counted with the factor-base phase.
+    let fold14: Option<OrbitFold> = if params.decomp_fold14 {
+        let planted = prep.planted.as_ref().ok_or(
+            "usage: --decomp-fold14 needs a planted instance of known prime order",
+        )?;
+        if fb.bound != 1 {
+            return Err("usage: --decomp-fold14 needs --bound 1 (degree-1 places)".into());
+        }
+        Some(
+            prep.curve
+                .orbit_fold(&planted.n, &planted.d1)
+                .map_err(|e| format!("usage: --decomp-fold14 does not apply to this instance: {e}"))?,
+        )
+    } else {
+        None
+    };
+    let fold_order: usize = if fold14.is_some() {
+        super::orbit::FOLD_ORDER
+    } else if decomp_fold {
+        2
+    } else {
+        1
+    };
     let fb_unfolded_len = fb.len();
-    let fb = if decomp_fold {
+    let fb = if let Some(of) = &fold14 {
+        fold_factor_base_orbit(prep.curve.field(), fb, of)
+    } else if decomp_fold {
         fold_factor_base(prep.curve.field(), fb)
     } else {
         fb
@@ -4719,7 +4761,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         } else if params.decomp_fb_alpha > 0.0 {
             let q = prep.curve.field().q_f64();
             let t = (q.powf(params.decomp_fb_alpha).ceil() as usize).max(g + 2);
-            Some(if decomp_fold { t.div_ceil(2).max(g + 2) } else { t })
+            Some(if fold_order > 1 { t.div_ceil(fold_order).max(g + 2) } else { t })
         } else {
             None
         }
@@ -4817,6 +4859,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         restart_every: 8,
         weight_cap: params.weight_cap,
         fold_conjugate: decomp_fold,
+        fold_orbit: fold14.clone().map(std::sync::Arc::new),
         seed: params.seed,
     };
     let target = fb.len() + params.extra;
@@ -5536,7 +5579,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         // large-prime filter).
         let pred_by_degree: Vec<usize> = if is_decomp && by_degree.len() > 1 {
             let mut v = by_degree.clone();
-            v[1] = if decomp_fold { fb_unfolded_len } else { fb_full };
+            v[1] = if fold_order > 1 { fb_unfolded_len } else { fb_full };
             v
         } else {
             by_degree.clone()
@@ -5598,7 +5641,9 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                          smoothness tests); linear algebra is linear_algebra.stats.mulmods",
                 "factor_base_full": fb_full,
                 "factor_base_reduced": fb.len(),
-                "fold": decomp_fold,
+                "fold": decomp_fold || fold14.is_some(),
+                "fold_order": fold_order,
+                "fold14": fold14.as_ref().map(|f| f.describe()),
                 "factor_base_unfolded_places": fb_unfolded_len,
                 "fb_alpha": params.decomp_fb_alpha,
                 "fb_absolute": params.decomp_fb,

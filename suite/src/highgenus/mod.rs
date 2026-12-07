@@ -43,6 +43,7 @@ pub mod cm_jacobi;
 pub mod ext;
 pub mod fastwalk;
 pub mod fold;
+pub mod orbit;
 pub mod fp;
 pub mod fpext;
 #[cfg(test)]
