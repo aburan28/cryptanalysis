@@ -206,12 +206,10 @@ fn fixed_cli_reports_missing_interpreter() {
 }
 
 #[test]
-fn fixed_cli_preflights_ecc2k130_entirely_in_rust() {
+fn fixed_cli_preflights_default_ecc2k130_entirely_in_rust() {
     let path = directory();
     let output = Command::new(env!("CARGO_BIN_EXE_ca-ic"))
-        .args(["fixed", "--params"])
-        .arg(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("docs/ic/params/ecc2k130-fixed.json"))
-        .arg("--dir")
+        .args(["fixed", "--dir"])
         .arg(&path)
         .args([
             "--stage",
@@ -263,6 +261,23 @@ fn fixed_cli_embeds_native_preflight_in_ecc2k130_campaign_reports() {
         report["rust_native_preflight"]["factor_base"]["signed_points"],
         report["signed_base_points"]
     );
+    let output = Command::new(env!("CARGO_BIN_EXE_crax"))
+        .args(["ic", "fixed", "--dir"])
+        .arg(&path)
+        .args(["--stage", "status", "--json"])
+        .output()
+        .unwrap();
+    let resumed: Value = serde_json::from_slice(&output.stdout)
+        .unwrap_or_else(|_| panic!("{}", String::from_utf8_lossy(&output.stderr)));
+    assert!(output.status.success(), "{resumed}");
+    assert_eq!(resumed["identity"], report["identity"]);
+    assert_eq!(
+        resumed["rust_native_preflight"],
+        report["rust_native_preflight"]
+    );
+    assert_eq!(resumed["previous_invocations"], 1);
+    assert_eq!(resumed["relations_saved"], report["relations_saved"]);
+    assert!(path.join("campaign.sqlite3").is_file());
     fs::remove_dir_all(path).unwrap();
 }
 
