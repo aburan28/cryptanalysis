@@ -652,6 +652,50 @@ the new two-orbit certificate, aggregate status, and all retained P-224/P-256
 controls passed. No process is in flight. Next run static/JSON/prepush checks,
 commit and push PR #2208, then inspect its hosted 30-minute replay.
 
+## Additive-ladder continuation, 2026-12-07
+
+Branch `codex/nist-p224-additive-ladder-20261130`, draft PR #2211, retained
+checkpoint `snapshots/20261207T023837Z-4670d9517ad7/`.  Four exact Tian
+systems for coordinate-only fixtures `P`, `Q`, `P_plus_Q`, and `two_P` were
+solved with Julia 1.11.7, Nemo 0.57.2, and Groebner 0.10.12 in
+`/tmp/p224-additive-ladder-20261207`.  The Groebner runs exited 0 with basis
+length 17 and took 410.013029, 477.588233, 566.093676, and 520.017613 seconds,
+respectively.  Every extracted quotient dimension and root count is 12.
+
+Root extraction stdout and stderr must remain separate: merging them lets the
+one-time generic-field warning split a `ROOT[7]` record, which the importer
+correctly rejects.  The clean stdout transcript hashes are:
+
+- `p.roots.log`: `f125f144928ec056c43a17df0de66d52f351a67999e275255fb945aa12b37d00`
+- `q.roots.log`: `4f007e3b203f2e5cfa330356dec6ac2cdf417958c2303bff054074f238b8d809`
+- `p_plus_q.roots.log`: `1941f0ba08abf22623341d68a10b7843cd9dc97f6e03ab15af720abccffeed66`
+- `two_p.roots.log`: `d5b9a45888d90eafcefcd7b88d28f7f9a7652290f908873bb91e93c2ea3a5a7c`
+
+The fail-closed importer then exited 0 after checking every one of the 48
+roots against all 11 original equations, curve incidence, quadratic descent,
+good-image re-encoding, destination Kummer re-encoding, and two distinct
+six-permutation divisor orbits per fixture.  The retained artifact hashes are
+`P=9f428e22deb85b793f998a1429451070496749a494cb1bb18cdb1056c3e0279e`,
+`Q=717fb0f4fc169d4b8a3039422b6b97d55c6188f82fd0c96ee022d52b33af5f94`,
+`P_plus_Q=ca0a994aaccc2c5120ece15ea413e5f079d41c20f256204b67e45d4b4e01dd59`,
+and `two_P=2abd0bcc451e7e9a0ae825cd042a4095612f6a2dee4544edd5373041c83cfdd2`.
+The two new additive-verifier mutation/scope tests pass.  Commit, push, and
+checkpoint these inputs before running:
+
+```sh
+python3 experiments/nist-333-transfer-20261120/src/p224_additive_verify.py \
+  --progress \
+  --out experiments/nist-333-transfer-20261120/artifacts/p224_additive_ladder.json
+```
+
+That exact run retains the existing `P` sign convention, doubles it to select
+the unique `two_P` divisor, and adds it to both `Q` signs to require exactly
+one compatible `P_plus_Q` sign pair.  Stop on any input hash/check failure,
+divisor incidence failure, rank other than 14, non-unique doubling match, or
+non-unique additive sign pair.  Even on success this is a four-fixture generic
+ladder, not global interpolation, exceptional-fiber coverage, a transpose,
+`pi^dagger*pi=[3]`, or a complexity reduction. [pcc:unverified]
+
 ## Stop and success conditions
 
 Stop a stage on any field mismatch, theta-label mismatch, rank below eight,

@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,14 @@ ladder = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 sys.modules["p224_additive_ladder"] = ladder
 SPEC.loader.exec_module(ladder)
+
+VERIFY_SPEC = importlib.util.spec_from_file_location(
+    "p224_additive_verify", ROOT / "src" / "p224_additive_verify.py"
+)
+verify = importlib.util.module_from_spec(VERIFY_SPEC)
+assert VERIFY_SPEC.loader is not None
+sys.modules["p224_additive_verify"] = verify
+VERIFY_SPEC.loader.exec_module(verify)
 
 
 class P224AdditiveLadderTests(unittest.TestCase):
@@ -69,6 +78,37 @@ class P224AdditiveLadderTests(unittest.TestCase):
         self.assertEqual(
             source["system_sha256"], retained["source_fixture"]["system_sha256"]
         )
+
+    def test_additive_verifier_rejects_mutated_root_certificate(self):
+        names = [
+            "p224_additive_root_p.json",
+            "p224_additive_root_q.json",
+            "p224_additive_root_p_plus_q.json",
+            "p224_additive_root_two_p.json",
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            roots_dir = Path(directory)
+            for name in names:
+                shutil.copyfile(ROOT / "artifacts" / name, roots_dir / name)
+            q_path = roots_dir / "p224_additive_root_q.json"
+            q = json.loads(q_path.read_text())
+            q["root_count"] = 11
+            q_path.write_text(json.dumps(q))
+            with self.assertRaisesRegex(ValueError, "unqualified additive root"):
+                verify.load_inputs(
+                    ROOT / "artifacts" / "p224_destination_weil_bridge.json",
+                    ROOT / "artifacts" / "p224_additive_source_fixtures.json",
+                    ROOT / "artifacts" / "p224_additive_tian_systems.json",
+                    roots_dir,
+                    ROOT / "artifacts" / "p224_signed_orientation.json",
+                )
+
+    def test_additive_verifier_preserves_global_obligations(self):
+        source = (ROOT / "src" / "p224_additive_verify.py").read_text()
+        self.assertIn('"global_source_map_verified": False', source)
+        self.assertIn('"exceptional_fibers_verified": False', source)
+        self.assertIn('"polarized_dual_composition_verified": False', source)
+        self.assertIn('"complexity_reduction_established": False', source)
 
 
 if __name__ == "__main__":
