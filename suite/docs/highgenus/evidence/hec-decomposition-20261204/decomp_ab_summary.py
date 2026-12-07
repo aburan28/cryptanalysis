@@ -83,7 +83,10 @@ def read_dir(path):
         for row in csv.DictReader(f, delimiter="\t"):
             key = (int(row["pass"]), int(row["nb"]), int(row["seed"]), row["arm"])
             code = int(row["exit"])
-            js = load(row["json"]) if code == 0 else None
+            jpath = row["json"]
+            if not os.path.exists(jpath):  # archive extracted elsewhere: the file sits next to runs.tsv
+                jpath = os.path.join(path, os.path.basename(jpath))
+            js = load(jpath) if code == 0 else None
             if code == 124:
                 status = "not_measured"
             elif js is None:

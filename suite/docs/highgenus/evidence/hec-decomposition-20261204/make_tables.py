@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble README tables from the frozen runner's raw JSON (pass 1 only) and
 the frozen summarizer's summary.json. Presentation only; no decision logic."""
-import csv, json, statistics as st, sys
+import os, csv, json, statistics as st, sys
 AB, OUT = sys.argv[1], sys.argv[2]
 S = json.load(open(f"{AB}/summary.json"))
 chosen = {int(k): v for k, v in S["arm2_chosen"].items()}
@@ -9,7 +9,7 @@ runs = {}
 for r in csv.DictReader(open(f"{AB}/measured/runs.tsv"), delimiter="\t"):
     if r["pass"] != "1" or r["exit"] != "0":
         continue
-    runs[(int(r["nb"]), int(r["seed"]), r["arm"])] = json.load(open(r["json"]))
+    runs[(int(r["nb"]), int(r["seed"]), r["arm"])] = json.load(open(r["json"] if os.path.exists(r["json"]) else f"{AB}/measured/" + os.path.basename(r["json"])))
 
 def ic(d):
     la = d["linear_algebra"]; fo = d["field_ops"]["index_calculus"]

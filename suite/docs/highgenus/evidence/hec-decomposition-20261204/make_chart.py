@@ -2,14 +2,14 @@
 """Hand-written SVG: median counted F_q products and wall seconds vs nb for the
 walk baseline, Arm 1, Arm 2 and matched rho (model and measured reference).
 Reads the frozen runner's raw JSON (pass 1) and summary.json. Presentation only."""
-import csv, json, math, statistics as st, sys
+import os, csv, json, math, statistics as st, sys
 AB, OUT = sys.argv[1], sys.argv[2]
 S = json.load(open(f"{AB}/summary.json"))
 chosen = {int(k): v for k, v in S["arm2_chosen"].items()}
 runs = {}
 for r in csv.DictReader(open(f"{AB}/measured/runs.tsv"), delimiter="\t"):
     if r["pass"] == "1" and r["exit"] == "0":
-        runs[(int(r["nb"]), int(r["seed"]), r["arm"])] = json.load(open(r["json"]))
+        runs[(int(r["nb"]), int(r["seed"]), r["arm"])] = json.load(open(r["json"] if os.path.exists(r["json"]) else f"{AB}/measured/" + os.path.basename(r["json"])))
 NBS = sorted({k[0] for k in runs}); SEEDS = sorted({k[1] for k in runs})
 def ic(d):
     la = d["linear_algebra"]; fo = d["field_ops"]["index_calculus"]

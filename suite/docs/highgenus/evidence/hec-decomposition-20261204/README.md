@@ -147,7 +147,10 @@ secondary column.
    wall).
 4. **Summarizer edit.** `decomp_ab_summary.py` gained an `incomplete` cell status after it crashed on
    a partially filled grid mid-run. No decision rule changed and the final grid has no incomplete
-   cell. I also looked at the nb 34-38 cells while the grid was running and made no protocol change.
+   cell. A later edit (same file and `make_tables.py`, `make_chart.py`) makes them find the run JSON next to
+   `runs.tsv` when its recorded absolute path no longer exists, so the archive reproduces the tables;
+   re-running the frozen summarizer on the extracted archive gives identical verdicts, gates, D3, D4 and
+   tables. I also looked at the nb 34-38 cells while the grid was running and made no protocol change.
 5. **Baseline.** The walk is the engine's default `--relations walk` with its automatic bound. The
    earlier LA study (#2259/#2260) and weight-cap study (#2262/#2264) both found no walk-side lever.
    No tuned walk was run here.
@@ -178,6 +181,7 @@ collection are 56-93% of Arm 2's counted cost and are single-threaded; (c) the r
 cd suite && cargo build --release --bin ca-ic
 # pilot: SEEDS=2774241562 REPLAY_SEEDS= ARMS="..." bash docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh <out>/pilot
 # measured: the two invocations in run_measured.sh (inside ab-runs.tar.gz), then
+# (or: tar xzf ab-runs.tar.gz -C <dir> and use <dir>/measured, <dir>/pilot; <dir> is the second argument below)
 python3 -I docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab_summary.py <out>/measured --pilot <out>/pilot --json summary.json
 python3 -I docs/highgenus/evidence/hec-decomposition-20261204/make_tables.py <out> tables.md
 python3 -I docs/highgenus/evidence/hec-decomposition-20261204/make_chart.py <out> ab-chart.svg
