@@ -87,8 +87,9 @@ Other stages are `collect`, `logs`, `solve`, `status`, and `all` (default).
 when rank is sufficient. `solve` reuses those logarithms or collects equations
 containing the requested target directly. `all` attempts both stages. `--attempts`
 is the maximum **additional** attempts per collection stream or target in the
-current invocation. Attempts, including failures and timeouts, are retained.
-Changing budgets does not invalidate the campaign.
+current invocation. Omit it to continue collection in batches until the stage
+completes or the process is interrupted. Attempts, including failures and
+timeouts, are retained. Changing budgets does not invalidate the campaign.
 
 Use `--stage status --json` with the same parameters and directory to check
 input and checkpoint status without collecting relations. `base_point` is
@@ -120,7 +121,7 @@ See [What the candidate residual proves](#what-the-candidate-residual-proves).
 For bounded Semaev SAT queries, use `--solver sat --pair-budget 0` and select an
 interpreter with `--python /path/to/python`. It needs `python-sat` and
 `pycryptosat`; the pair-table workflow uses the Python standard library only.
-`--query-seconds` bounds pair searches cooperatively and supplies the native SAT
+`--query-seconds` optionally bounds pair searches cooperatively and supplies the native SAT
 solve budget. The shared SAT engine additionally has a one-second process
 watchdog covering encoding, solving and lifting; timeout is never reported as
 unsatisfiability. SAT requires a Hamming-weight factor-base recipe. It uses Linux

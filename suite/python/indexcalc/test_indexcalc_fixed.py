@@ -238,6 +238,18 @@ class FixedTests(unittest.TestCase):
         self.assertIn('0.0 pair candidates/s', output)
         self.assertIn('3.5 pair candidates/s', output)
 
+    def test_continuous_collection_keeps_checkpointing_until_interrupted(self):
+        document, _ = fixture(9, seed=1009)
+        with tempfile.TemporaryDirectory() as directory:
+            with fixed.Campaign(document, directory) as campaign:
+                self.assertTrue(campaign.buildPairs(10000))
+                with patch.object(campaign, 'decompose', side_effect=[(None, {'status': 'unsat'})] * 35 + [KeyboardInterrupt]):
+                    with self.assertRaises(KeyboardInterrupt):
+                        campaign.run(stage='collect', attempts=None, pairBudget=0, seconds=None)
+                self.assertEqual(campaign.db.execute('SELECT COUNT(*) FROM attempts').fetchone()[0], 35)
+            with fixed.Campaign(document, directory) as campaign:
+                self.assertEqual(campaign.db.execute('SELECT MAX(number) FROM attempts').fetchone()[0], 34)
+
     def test_direct_target_mode_without_precomputed_logs(self):
         document, expected = fixture(9, seed=1013)
         with tempfile.TemporaryDirectory() as directory:

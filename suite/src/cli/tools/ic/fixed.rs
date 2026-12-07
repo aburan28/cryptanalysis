@@ -56,15 +56,15 @@ struct CampaignOptions {
     /// JSON selector trained with indexcalc_selector.py; required for learned.
     #[arg(long)]
     pub selector_model: Option<PathBuf>,
-    /// Additional probes per collection stream or target in this invocation.
-    #[arg(long, default_value_t = 32)]
-    pub attempts: u32,
+    /// Maximum additional probes per collection stream or target. Omit for continuous collection.
+    #[arg(long)]
+    pub attempts: Option<u32>,
     /// Maximum new pair candidates built in this invocation. Omit to build the full table.
     #[arg(long)]
     pub pair_budget: Option<u64>,
-    /// Native SAT solve budget; a separate watchdog bounds each complete SAT query.
-    #[arg(long, default_value_t = 0.25)]
-    pub query_seconds: f64,
+    /// Time limit per decomposition query in seconds. Omit for complete pair searches.
+    #[arg(long)]
+    pub query_seconds: Option<f64>,
     /// Seconds between progress updates on stderr during a run. Use 0 for silence.
     #[arg(long, default_value_t = 5)]
     pub progress_every: u32,
@@ -185,6 +185,12 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
     if let Some(budget) = options.pair_budget {
         command.arg("--pair-budget").arg(budget.to_string());
     }
+    if let Some(attempts) = options.attempts {
+        command.arg("--attempts").arg(attempts.to_string());
+    }
+    if let Some(seconds) = options.query_seconds {
+        command.arg("--query-seconds").arg(seconds.to_string());
+    }
     let result = command
         .arg("--params")
         .arg(&params)
@@ -194,10 +200,6 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
         .arg(&options.stage)
         .arg("--solver")
         .arg(&options.solver)
-        .arg("--attempts")
-        .arg(options.attempts.to_string())
-        .arg("--query-seconds")
-        .arg(options.query_seconds.to_string())
         .arg("--progress-every")
         .arg(options.progress_every.to_string())
         .arg("--workers")
