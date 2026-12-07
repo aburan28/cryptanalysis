@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Mirror the exact F5 plane-quartic Picard transfer adapter and fixture custody from crypto, preserving source parity, mutation checks, and the boundary that this is same-implementation replay rather than an independent divisor-map oracle (Codex, started 2026-12-07, branch codex/plane-quartic-transfer-mirror-20261207, draft PR #2398).
+- [ ] Native ECC2K-130 pair-table decomposition (Codex, started 2026-12-07, branch feat/ecc2k130-native-decompose)
 
 - [x] Verify existing ECC2K-130 pair checkpoints in Rust (Codex, started 2026-12-07, branch feat/ecc2k130-native-checkpoint-reader) PR #2394
 
