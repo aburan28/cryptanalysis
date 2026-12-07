@@ -64,7 +64,7 @@ version = "0.1.0"
 dependencies = [
  "cryptanalysis-sys",
  "hashed-ecdl-tensor",
- "num-bigint 0.4.8",
+ "num-bigint 0.5.1",
  "prime-field-auxiliary-ic",
 ]
 
