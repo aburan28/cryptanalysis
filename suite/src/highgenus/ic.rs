@@ -287,6 +287,13 @@ pub struct IcParams {
     /// (a smaller dense linear-algebra core). Never forced below the genus, so
     /// the fresh start always has room.
     pub weight_cap: usize,
+    /// Decomposition relations only (`collect_relations_decomp`): fold the
+    /// hyperelliptic involution into the columns. A place `P = (x₀, y₀)` and its
+    /// conjugate `P̄ = (x₀, −y₀)` have opposite classes, so `log P̄ = −log P`:
+    /// every place is replaced by its canonical representative with a sign
+    /// (see [`canonical_place`]) and the factor base must be the folded one
+    /// ([`fold_factor_base`]). Off by default.
+    pub fold_conjugate: bool,
     pub seed: u64,
 }
 
@@ -298,6 +305,7 @@ impl Default for IcParams {
             max_trials: 50_000_000,
             restart_every: 8,
             weight_cap: 0,
+            fold_conjugate: false,
             seed: 1,
         }
     }
@@ -351,6 +359,81 @@ impl LargePrimes {
         self.keys.push(key.clone());
         self.index.insert(key.clone(), c);
         c
+    }
+}
+
+/// The conjugate of a hyperelliptic place under `y → −y`: the same prime `π`,
+/// the residue `−r`. Its class is the negative of the place's class, so
+/// `log P̄ = −log P` in every quotient of the group; a ramified place
+/// (`r = 0`, a Weierstrass point) is its own conjugate.
+pub fn conjugate_place(f: &Fp, key: &PlaceKey) -> PlaceKey {
+    PlaceKey {
+        pi: key.pi.clone(),
+        r: key.r.neg(f),
+    }
+}
+
+/// Canonical representative of `{P, P̄}` (the one with the smaller residue
+/// coefficients) and the sign `s` with `class(P) = s·class(canonical)`.
+/// A ramified place is its own representative with sign `+1`; it keeps an
+/// ordinary column, so no assumption about the group order enters.
+pub fn canonical_place(f: &Fp, key: &PlaceKey) -> (PlaceKey, i64) {
+    let conj = conjugate_place(f, key);
+    if conj.r.c == key.r.c || key.r.c < conj.r.c {
+        (key.clone(), 1)
+    } else {
+        (conj, -1)
+    }
+}
+
+/// Keep one place per conjugate pair: the canonical representatives. The
+/// result has about half the places of `fb`, with the same coverage of
+/// `x`-coordinates.
+pub fn fold_factor_base<E: Clone>(f: &Fp, fb: FactorBase<E>) -> FactorBase<E> {
+    let places: Vec<Place<E>> = fb
+        .places
+        .into_iter()
+        .filter(|pl| canonical_place(f, &pl.key).0 == pl.key)
+        .collect();
+    let index = places
+        .iter()
+        .enumerate()
+        .map(|(i, p)| (p.key.clone(), i))
+        .collect();
+    FactorBase {
+        places,
+        index,
+        bound: fb.bound,
+    }
+}
+
+/// [`resolve_places`] with the conjugate folded in: every place becomes its
+/// canonical representative and its coefficient is multiplied by the sign, so
+/// the factor base must be the folded one. A place and its conjugate in one
+/// relation share a column (their coefficients combine in the caller) and count
+/// as one large prime.
+pub fn resolve_places_folded<E>(
+    f: &Fp,
+    fb: &FactorBase<E>,
+    lp: Option<&mut LargePrimes>,
+    places: Vec<(PlaceKey, i64)>,
+) -> Option<Vec<(usize, i64)>> {
+    let canon = places
+        .into_iter()
+        .map(|(k, c)| {
+            let (ck, s) = canonical_place(f, &k);
+            (ck, c * s)
+        })
+        .collect();
+    resolve_places(fb, lp, canon)
+}
+
+/// A relation row with its overall sign fixed (first coefficient positive):
+/// `R` and `−R` give the same equation once the conjugate is folded.
+fn sign_normalised(v: &[(usize, i64)]) -> Vec<(usize, i64)> {
+    match v.first() {
+        Some(&(_, c)) if c < 0 => v.iter().map(|&(i, c)| (i, -c)).collect(),
+        _ => v.to_vec(),
     }
 }
 
@@ -763,8 +846,14 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
                 // Relation: Σ (+cᵢ) Pᵢ = α·D₁ + β·D₂.
                 let places: Vec<(PlaceKey, i64)> =
                     dec.into_iter().map(|(k, c)| (k, c as i64)).collect();
-                if let Some(resolved) = resolve_places(fb, lp.as_deref_mut(), places) {
-                    // Merge any repeated columns (multiplicities).
+                let resolved = if params.fold_conjugate {
+                    resolve_places_folded(curve.field(), fb, lp.as_deref_mut(), places)
+                } else {
+                    resolve_places(fb, lp.as_deref_mut(), places)
+                };
+                if let Some(resolved) = resolved {
+                    // Merge any repeated columns (multiplicities; with the
+                    // conjugate folded, a place and its conjugate combine).
                     let mut coeffs: HashMap<usize, i64> = HashMap::new();
                     for (i, c) in resolved {
                         *coeffs.entry(i).or_insert(0) += c;
@@ -774,7 +863,12 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
                     v.sort_unstable();
                     // R = identity with α = β = 0 is the empty relation.
                     let trivial = v.is_empty() && alpha.is_zero() && beta.is_zero();
-                    if !trivial && seen.insert(v.clone()) {
+                    let dedup_key = if params.fold_conjugate {
+                        sign_normalised(&v)
+                    } else {
+                        v.clone()
+                    };
+                    if !trivial && seen.insert(dedup_key) {
                         relations.push(Relation {
                             coeffs: v,
                             alpha: alpha.clone(),
@@ -1998,6 +2092,99 @@ mod tests {
         assert_eq!(c.genus(), 3);
         check_decomposition_stage1(&c, &fb, &n, &d1, &d2, &kk);
         check_decomposition_stage2(&c, &fb, &n, &d1, &d2, &kk);
+    }
+
+    /// Folding the hyperelliptic involution (`log P̄ = −log P`): the folded base
+    /// keeps one place per conjugate pair, every folded relation (plain and with
+    /// large primes) holds in the group with the signs applied, and both solvers
+    /// recover the planted log from the halved system.
+    #[test]
+    fn decomposition_fold_halves_the_columns_and_recovers_the_log() {
+        use crate::highgenus::sparse::{solve_log_sparse, solve_log_wiedemann};
+        let (c, full_fb, n, d1, d2, kk) = find_toy(31, 3, 987_654, 7);
+        let f = c.field();
+        let fb = fold_factor_base(f, full_fb.clone());
+        let ramified = full_fb.places.iter().filter(|p| p.key.r.c.is_empty()).count();
+        assert_eq!(fb.len(), (full_fb.len() - ramified) / 2 + ramified, "one column per pair");
+        assert!(fb.len() < full_fb.len());
+        // class(P) = sign · class(canonical(P)) for every place of the full base.
+        for pl in &full_fb.places {
+            let (ck, s) = canonical_place(f, &pl.key);
+            let e = &fb.places[fb.index[&ck]].elem;
+            let expect = if s < 0 { c.neg(e) } else { e.clone() };
+            assert_eq!(pl.elem, expect, "conjugate place is the negative class");
+        }
+        let hold = |rels: &[Relation], elem_of: &dyn Fn(usize) -> Divisor| {
+            for r in rels {
+                let mut lhs = c.identity();
+                for &(i, v) in &r.coeffs {
+                    let term = c.scalar_mul(&BigUint::from(v.unsigned_abs()), &elem_of(i));
+                    lhs = c.add(&lhs, &if v < 0 { c.neg(&term) } else { term });
+                }
+                let rhs = c.add(&c.scalar_mul(&r.alpha, &d1), &c.scalar_mul(&r.beta, &d2));
+                assert_eq!(lhs, rhs, "folded relation does not hold: {:?}", r.coeffs);
+            }
+        };
+        let (mut dense_ok, mut wied_ok, mut lp_ok) = (false, false, false);
+        for coll_seed in 0..3u64 {
+            // Plain arm: every degree-1 place (folded), Wiedemann and dense solve.
+            let params = IcParams {
+                branches: 24,
+                max_trials: 400_000,
+                fold_conjugate: true,
+                seed: coll_seed ^ 0xf01d,
+                ..Default::default()
+            };
+            let mut crng = StdRng::seed_from_u64(coll_seed);
+            let target = 3 * fb.len() + 32;
+            let (rels, stats) =
+                collect_relations_decomp(&c, &fb, &d1, &d2, &n, target, &params, None, &mut crng)
+                    .unwrap();
+            assert!(!stats.exhausted, "collector exhausted its trial cap: {stats:?}");
+            assert!(rels.len() >= target);
+            assert!(rels.iter().all(|r| r.coeffs.len() <= 3), "weight stays <= g");
+            hold(&rels, &|i| fb.places[i].elem.clone());
+            let (compact, ncols) = compress_columns(&rels);
+            if let Some(v) = solve_log_sparse(&compact, ncols, &n).x {
+                assert_eq!(c.scalar_mul(&v, &d1), d2);
+                assert_eq!(&(v % &n), &kk);
+                dense_ok = true;
+            }
+            let w = solve_log_wiedemann(&compact, ncols, &n);
+            if let Some(v) = w.x {
+                assert_eq!(c.scalar_mul(&v, &d1), d2);
+                assert_eq!(&(v % &n), &kk);
+                wied_ok = true;
+            }
+            // Large-prime arm on a reduced folded base.
+            let reduced_len = (fb.len() * 2 / 3).max(5);
+            let mut places = fb.places.clone();
+            places.truncate(reduced_len);
+            let index = places.iter().enumerate().map(|(i, p)| (p.key.clone(), i)).collect();
+            let rfb = FactorBase { places, index, bound: fb.bound };
+            let mut lp = LargePrimes::new(rfb.len(), 2);
+            let params = IcParams { max_trials: 800_000, ..params };
+            let (rels, _) = collect_relations_decomp(
+                &c, &rfb, &d1, &d2, &n, 6 * rfb.len() + 64, &params, Some(&mut lp), &mut crng,
+            )
+            .unwrap();
+            let elem_of = |col: usize| -> Divisor {
+                if col < rfb.len() {
+                    rfb.places[col].elem.clone()
+                } else {
+                    fb.places[fb.index[&lp.keys[col - rfb.len()]]].elem.clone()
+                }
+            };
+            hold(&rels, &elem_of);
+            if let Some(v) = solve_log_sparse(&rels, lp.columns(), &n).x {
+                assert_eq!(c.scalar_mul(&v, &d1), d2);
+                assert_eq!(&(v % &n), &kk);
+                lp_ok = true;
+            }
+        }
+        assert!(dense_ok, "dense solve recovered k from the folded system");
+        assert!(wied_ok, "Wiedemann recovered k from the folded system");
+        assert!(lp_ok, "structured elimination recovered k through folded large primes");
     }
 
     /// Genus-2 toy as a second check of the decomposition collector + solvers.
