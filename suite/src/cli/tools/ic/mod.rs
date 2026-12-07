@@ -94,6 +94,7 @@ enum Action {
     Hec(hec::HecArgs),
 }
 #[derive(Args)]
+#[group(id = "IcRunCommandArgs")]
 struct RunArgs {
     #[command(subcommand)]
     profile: Option<NamedRun>,
@@ -920,6 +921,15 @@ mod tests {
 
     use std::ffi::OsString;
     use std::path::{Path, PathBuf};
+
+    #[test]
+    fn run_accepts_mu4_enumeration_solver() {
+        let cli = Cli::try_parse_from(["ic", "run", "--solver", "mu4-enumerate"]).unwrap();
+        let Some(Action::Run(args)) = cli.command else {
+            panic!("expected run command");
+        };
+        assert_eq!(args.experiment.solver, experiment::Solver::Mu4Enumerate);
+    }
 
     /// A throwaway repository with one commit whose content names `path`, so two
     /// fixtures made in the same second still have different commits (author set
