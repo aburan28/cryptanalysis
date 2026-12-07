@@ -23,7 +23,9 @@ directory. Seeds: study hec-decomp-20261207, master 0x7a3e91c4d2058b6f; measured
 do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 --no-fold`, nb in
 34 36 38 40 42 44. Code: PR #2335 (draft), head 4fb98461 on claude/hec-decomposition-code-g3.
 
-## State (2026-12-07, measured grid finished)
+## State
+
+Measured grid finished on 2026-12-07.
 - Code PR #2335 (head 4fb98461 + evidence commit): merged with origin/main, reviewed, ca-ic builds, ic_hec 36/36,
   highgenus 159 pass + the 1 plane_trigonal failure that fails identically on origin/main. Independent re-review of
   4fb98461 requested from session_01QejjB2MhtL5Zh2iMpxmVvR; reply still pending.
@@ -45,6 +47,10 @@ do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 
    with a new study id. Parallel collection (threads) is a second lever but changes the single-thread gate.
 3. Remaining deck items need their own pre-registration: plane-quartic Diem line relations, GHS covers,
    cover-and-decomposition over F_(q^6). Diagnose or tune the reference rho so its measured column is meaningful.
+
+## Runs in flight
+
+None. P-224 PR #2353 CI is external integration validation, not an experiment run.
 
 ## Stop and success conditions
 Per-cell timeout 1800 s (over it = "not measured"). Success = a verified, measured improvement over the walk
