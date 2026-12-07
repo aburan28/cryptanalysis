@@ -65,6 +65,15 @@ ECDLP speedup claim is in scope for this run. [pcc:unverified]
   binding order now matches the merged verifier: fixtures bind the five base
   inputs, while the bridge binds those five plus
   `p224_generic_quartic_points.json`. A focused six-hash equality check passes.
+- The corrected shared exporter exited 0 after approximately eight minutes.
+  Retained `artifacts/p224_additive_tian_systems.json` is 40,861 bytes,
+  SHA-256 `9279fbae2d33a4a3ca70743f5d2b478e53f8e1807bb8b016e145f15059ac642e`.
+  The four exact system hashes are `P=72f74e69...` (byte-compatible digest with
+  the merged one-fixture system), `Q=ecbc7fa9...`,
+  `P_plus_Q=27380d6e...`, and `two_P=d89fa48c...`; every pivot is zero. The
+  four Julia scripts are 824,737--824,828 bytes and remain under the checkpoint
+  run directory, with hashes bound by the retained metadata. No Groebner solve
+  or root extraction has started yet.
 - Exact run directory reserved for this continuation:
   `/tmp/p224-additive-ladder-20261207`.
 - Julia/Nemo backend is retained locally at Julia 1.11.7,
