@@ -1,0 +1,75 @@
+name: Plane-quartic Picard transfer mirror
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'suite/src/cryptanalysis/plane_quartic_pic.rs'
+      - 'suite/src/cryptanalysis/plane_quartic_transfer.rs'
+      - 'suite/src/cryptanalysis/mod.rs'
+      - 'suite/research/ghs_cubic_genus3_build_20261012/**'
+      - 'suite/research/quartic_pic_canonical_20261018/**'
+      - 'experiments/plane-quartic-picard-transfer/**'
+      - 'suite/Cargo.toml'
+      - 'suite/Cargo.lock'
+      - 'tools/bootstrap_crypto_analysis_core.sh'
+      - '.github/workflows/plane-quartic-picard-transfer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'suite/src/cryptanalysis/plane_quartic_pic.rs'
+      - 'suite/src/cryptanalysis/plane_quartic_transfer.rs'
+      - 'suite/src/cryptanalysis/mod.rs'
+      - 'suite/research/ghs_cubic_genus3_build_20261012/**'
+      - 'suite/research/quartic_pic_canonical_20261018/**'
+      - 'experiments/plane-quartic-picard-transfer/**'
+      - 'suite/Cargo.toml'
+      - 'suite/Cargo.lock'
+      - 'tools/bootstrap_crypto_analysis_core.sh'
+      - '.github/workflows/plane-quartic-picard-transfer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  custody-and-rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify deterministic F5 custody and mutation controls
+        run: >-
+          python3 experiments/plane-quartic-picard-transfer/check_fixture_custody.py
+          --self-test
+      - name: Verify pinned crypto analysis crate
+        run: tools/bootstrap_crypto_analysis_core.sh
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.87.0'
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: suite
+      - name: Check exact mirrored source formatting
+        working-directory: suite
+        run: |
+          rustfmt --check --edition 2021 \
+            src/cryptanalysis/plane_quartic_pic.rs \
+            src/cryptanalysis/plane_quartic_transfer.rs
+      - name: Strict library Clippy
+        working-directory: suite
+        run: cargo clippy --lib -- -D warnings
+      - name: Canonical plane-quartic Picard tests
+        working-directory: suite
+        run: cargo test --release --lib cryptanalysis::plane_quartic_pic
+      - name: Typed transfer adapter tests
+        working-directory: suite
+        run: cargo test --release --lib cryptanalysis::plane_quartic_transfer
