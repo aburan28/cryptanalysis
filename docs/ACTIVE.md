@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Accept a curve-only fixed IC invocation (Codex, started 2026-12-07, branch feat/fixed-ic-curve-submit)
+
 - [x] Stream local fixed IC progress in the CLI (Codex, started 2026-12-07, branch feat/fixed-ic-progress) PR #2369
 
 - [x] Default fixed IC to the checked-in ECC2K-130 profile (Codex, started 2026-12-07, branch fix/ecc2k130-default-profile) PR #2366
