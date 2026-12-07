@@ -1,0 +1,5 @@
+ord(g) check (g^(2^31) == 1, g^(2^30) != 1): True True
+theta(x(P)) sample: 1570640512 time: 0.1071617603302002
+triples: 2000  xor-law hits: 0  sum-law hits: 0
+uniform baselines: xor ~ 125/134217728  sum ~ 125/134217728
+elapsed 1.2503221035003662

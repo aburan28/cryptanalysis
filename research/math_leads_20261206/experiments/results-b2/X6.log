@@ -1,0 +1,6 @@
+triples: 3000
+median |cP+cQ-cS| (distance in F_p, uniform expectation ~ p/4 = 5.37e+08):
+   557069247.5
+mean: 547262051.117
+fraction with |cP+cQ-cS| < p/1000 (near-additive): 1/300
+elapsed 0.3121011257171631

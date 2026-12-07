@@ -1,0 +1,6 @@
+degree-5 factors of x^31-1: 6
+code: [31, 21] Cyclic Code over GF(2)
+distinct codewords sampled: 190859 of 2^21, time 8.4
+closure rate (a+b mod p in C): 25 / 200000 = 0.000125
+random-set-of-2^21 baseline: 2^21/2^31 = 0.0009765625
+elapsed 8.5

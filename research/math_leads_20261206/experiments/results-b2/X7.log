@@ -1,0 +1,5 @@
+discriminant nonzero: True
+a_p' = 0  ordinary? False
+#E = 10008  factor: 2^3 * 3^2 * 139
+B'=24 pair-sum distinct sums: 32 / 10007 = 0.003
+random baseline: 0.030

@@ -1,0 +1,4 @@
+factormod: 
+[Mod(1, 2147483647)*x^3 + Mod(2147483644, 2147483647)*x + Mod(21, 2147483647) 1]
+
+=> E[2](F_p) trivial iff irreducible (no rational 2-torsion)
