@@ -63,10 +63,10 @@ def head(txt, size=11):
 # ---- title: chosen by the data
 if claim:
     t1 = "Order-14 fold of genus-3 point decomposition: both lower than the automorphism-matched rho model"
-    t2 = f"at both registered headline sizes (nb {lst(hn)}), robust to the inversion weight"
+    t2 = f"at both registered headline sizes (nb {lst(hn)}), and under the registered inversion sensitivity (S8, S32)"
 elif claim_total_only:
     t1 = "Order-14 fold: both lower than the automorphism-matched rho model on the registered total"
-    t2 = f"at nb {lst(hn)}, but NOT robust to the inversion weight"
+    t2 = f"at nb {lst(hn)}, but NOT robust under the registered inversion sensitivity"
 else:
     t1 = "Order-14 fold of genus-3 point decomposition: the registered claim against matched rho is"
     t2 = "; ".join(f"nb {nb} '{f4[nb]['outcome']}'" for nb in hn) if hn else "not computed (headline sizes missing)"
@@ -84,7 +84,7 @@ for nb in hn:
     e = f4[nb]
     sens = ", ".join(f"S{k[1:]} {x['total_over_model']:.2f}" for k, x in e.get("sensitivity", {}).items())
     para(f"F4 at nb {nb} (headline arm {e['arm']} vs rhopa): {e['outcome'].upper()}. total / model {r(e['total_over_model'], '.3f')} ({e['seeds_total_lower']} of 3 seeds lower), "
-         f"wall / model {r(e['wall_over_model'], '.3f')} ({e['seeds_wall_lower']} of 3); robust to inversion weight: {e.get('robust')} ({sens}). "
+         f"wall / model {r(e['wall_over_model'], '.3f')} ({e['seeds_wall_lower']} of 3); robust under the registered inversion sensitivity: {e.get('robust')} ({sens}). "
          f"F3 vs rhop: total {r(f3[nb].get('total_over_model'), '.3f')}, wall {r(f3[nb].get('wall_over_model'), '.3f')}: {f3[nb]['outcome']}.",
          color=GREEN if e["outcome"] == "both lower" and e.get("robust") else AMBER if e["outcome"] == "both lower" else RED)
 f5 = S["F5"]
@@ -145,9 +145,22 @@ para("One family only: the order-14 automorphism group exists for y^2 = c(x^7 + 
      f"the per-operation time ranges {SUP['sec_per_group_op_min']:.2e}-{SUP['sec_per_group_op_max']:.2e} s ({SUP['sec_per_group_op_max'] / SUP['sec_per_group_op_min']:.1f}x) across runs, "
      "and the measured walks stop at nb 48. Total leaves out factor-base products and inversions (supplement S1, S2). The Cargo.lock sha2 bump is disclosed in the README. "
      "Prior art (Faugere-Gaudry-Huot-Renault 2014; Tsakou-Ionica 2021) is known only from search snippets; no novelty claim.", 8.2)
+notok = {k: v["status"] for k, v in S["cells"].items() if v["status"] != "ok"}
+if notok:
+    para("Cells not measured (reported as such, no verdict on them): " + "; ".join(f"{k} {v}" for k, v in notok.items()) + " (1800 s cell timeout).", 8.2, color=AMBER)
+srows = [x for x in SUP["rows"] if x["label"] == "fold-14 headline" and x["model"] == "rhopa"]
+if srows:
+    a32 = [x["nb"] for x in srows if x["w32"] > 1]
+    ainf = [x["nb"] for x in srows if x["winf"] > 1]
+    be = ", ".join(f"nb {x['nb']}: {x['breakeven_I']:.0f}" if x.get("breakeven_I") is not None else f"nb {x['nb']}: none" for x in srows)
+    para("Post-hoc supplement S2 (not a decision rule): also charging the factor-base counters (products and inversions, which the registered total leaves out) and every inversion of both sides, "
+         f"the headline fold-14 / rhopa ratio is above 1 at inversion weight 32 at nb {lst(a32) if a32 else 'none'}, and on inversions alone (weight infinity) at nb {lst(ainf) if ainf else 'none'}. "
+         f"Break-even inversion weight against rhopa (in field products per inversion; none = below at every weight): {be}. "
+         "The registered robustness test (S8, S32 with the registered terms) and the measured wall ratios are the verdict inputs; S2 shows how much of the "
+         "verdict rests on how an inversion is weighed.", 8.2, color=AMBER)
 rs = S["replay_summary"]
 para(f"Replay of seed 1: {rs['n']} runs, deterministic fields equal: {rs['all_deterministic']}; A/A wall ratio median {r(rs['aa_wall_ratio_median'], '.3f')} "
-     f"(min {r(rs['aa_wall_ratio_min'])}, max {r(rs['aa_wall_ratio_max'])}). Raw: ab-runs.tar.gz. Rules: PREREG.md. Tables: tables.md, supplement.md.", 7.8, color=GREY)
+     f"(min {r(rs['aa_wall_ratio_min'])}, max {r(rs['aa_wall_ratio_max'])}). Raw: ab14-runs.tar.gz. Rules: PREREG.md. Tables: tables.md, supplement.md.", 7.8, color=GREY)
 c.showPage()
 c.save()
 print("wrote", OUT, "y_end_mm", round(y / mm, 1))

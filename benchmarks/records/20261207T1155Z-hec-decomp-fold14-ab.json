@@ -76,9 +76,228 @@
     "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39"
   },
   "id": "20261207T1155Z-hec-decomp-fold14-ab",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": 1443459107.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_total_nb40",
+      "note": "order-14 fold headline arm2f14_a0.90_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 171115646.54815432,
+      "reference_kind": "matched_rho",
+      "spread": [
+        39447615.0,
+        41542360.0
+      ],
+      "unit": "fmul",
+      "value": 41166537.0
+    },
+    {
+      "baseline": 6.484232001,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_wall_nb40",
+      "note": "order-14 fold headline arm2f14_a0.90_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 3.3712273236102024,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.379791782,
+        0.430784077
+      ],
+      "unit": "wall_s",
+      "value": 0.414075901
+    },
+    {
+      "baseline": 10864482084.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_total_nb42",
+      "note": "order-14 fold headline arm2f14_a0.95_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 330527278.62245554,
+      "reference_kind": "matched_rho",
+      "spread": [
+        67135970.0,
+        72059773.0
+      ],
+      "unit": "fmul",
+      "value": 71599855.0
+    },
+    {
+      "baseline": 63.478137759,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_wall_nb42",
+      "note": "order-14 fold headline arm2f14_a0.95_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 6.598473028284682,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.6908649299999998,
+        0.6969113530000001
+      ],
+      "unit": "wall_s",
+      "value": 0.691848235
+    },
+    {
+      "baseline": 28363913605.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_total_nb44",
+      "note": "order-14 fold headline arm2f14_a0.85_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 694699473.337535,
+      "reference_kind": "matched_rho",
+      "spread": [
+        117655320.0,
+        123520485.0
+      ],
+      "unit": "fmul",
+      "value": 123356378.0
+    },
+    {
+      "baseline": 200.110834668,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_wall_nb44",
+      "note": "order-14 fold headline arm2f14_a0.85_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 14.053597922449237,
+      "reference_kind": "matched_rho",
+      "spread": [
+        1.217184734,
+        1.315354534
+      ],
+      "unit": "wall_s",
+      "value": 1.268054711
+    },
+    {
+      "baseline": 72074683816.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_total_nb46",
+      "note": "order-14 fold headline arm2f14_a0.85_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 1335130926.5023975,
+      "reference_kind": "matched_rho",
+      "spread": [
+        191579862.0,
+        210123924.0
+      ],
+      "unit": "fmul",
+      "value": 195658553.0
+    },
+    {
+      "baseline": 526.439970913,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_wall_nb46",
+      "note": "order-14 fold headline arm2f14_a0.85_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 25.86637867357142,
+      "reference_kind": "matched_rho",
+      "spread": [
+        2.168356502,
+        2.302044248
+      ],
+      "unit": "wall_s",
+      "value": 2.282931277
+    },
+    {
+      "baseline": 165399662680.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_total_nb48",
+      "note": "order-14 fold headline arm2f14_a0.85_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 2657235017.543896,
+      "reference_kind": "matched_rho",
+      "spread": [
+        355915892.0,
+        378988302.0
+      ],
+      "unit": "fmul",
+      "value": 357071744.0
+    },
+    {
+      "baseline": 1254.630009622,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_wall_nb48",
+      "note": "order-14 fold headline arm2f14_a0.85_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); baseline = walk median",
+      "reference": 52.00398427663983,
+      "reference_kind": "matched_rho",
+      "spread": [
+        4.129426397,
+        4.529411356
+      ],
+      "unit": "wall_s",
+      "value": 4.284652611
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_total_nb50",
+      "note": "order-14 fold headline arm2f14_a0.80_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); walk not run above nb 48",
+      "reference": 5260515128.289229,
+      "reference_kind": "matched_rho",
+      "spread": [
+        728357494.0,
+        736841319.0
+      ],
+      "unit": "fmul",
+      "value": 728901542.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_wall_nb50",
+      "note": "order-14 fold headline arm2f14_a0.80_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); walk not run above nb 48",
+      "reference": 105.90697277056785,
+      "reference_kind": "matched_rho",
+      "spread": [
+        8.476206849,
+        9.374731813999999
+      ],
+      "unit": "wall_s",
+      "value": 8.530123232000001
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_total_nb52",
+      "note": "order-14 fold headline arm2f14_a0.80_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); walk not run above nb 48",
+      "reference": 10549786870.939617,
+      "reference_kind": "matched_rho",
+      "spread": [
+        1208965323.0,
+        1315102831.0
+      ],
+      "unit": "fmul",
+      "value": 1267028511.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "fold14_headline_wall_nb52",
+      "note": "order-14 fold headline arm2f14_a0.80_L2 (pilot argmin wall), median of 3 seeds; reference = rhopa model (automorphism-matched rho, 14 classes); walk not run above nb 48",
+      "reference": 234.2488033124119,
+      "reference_kind": "matched_rho",
+      "spread": [
+        18.051365549,
+        20.6599121
+      ],
+      "unit": "wall_s",
+      "value": 18.403693241
+    }
+  ],
   "problem": "hec-g3-point-decomposition-fold14-ab",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 152106,
+      "path": "suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/ab14-runs.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/66/66481fb9b93f2b9e7b3ca137a447ff51dd2deb2fb3cc54e6b945f56b21d929c4",
+      "sha256": "66481fb9b93f2b9e7b3ca137a447ff51dd2deb2fb3cc54e6b945f56b21d929c4",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
     "pdf": null,
