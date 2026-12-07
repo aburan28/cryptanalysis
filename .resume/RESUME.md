@@ -1,31 +1,28 @@
 # Resume: cryptanalysis @ claude/upbeat-darwin-pckteq
 
-<!-- Written for a fresh session with none of this conversation. -->
-
 ## Goal
-Owner request: "Work on plane quartics and hyperelliptic index calculus speed ups for genus 3 and don't stop until you improve", and "Integrate all the stuff in this slide deck" (Vitse-Joux cover-and-decomposition: double large prime, Diem relations, GHS covers, Nagao/Gaudry/Semaev decomposition). Success criterion (owner, 2026-10-15): every verified, measured improvement over the current index-calculus baseline counts; beating Pollard rho is the long-term goal, reached iteratively; report the gap to the matched rho as the distance remaining. Relabelling and accounting changes are not improvements.
+Speed up genus-3 hyperelliptic index calculus (user request: "plane quartics and hyperelliptic index calculus speed ups for genus 3, don't stop until you improve"; the Vitse-Joux deck: point decomposition, double large prime, automorphism folds). Owner criterion: every verified, measured improvement over the current index-calculus baseline counts; report the gap to the matched rho as the distance remaining; relabelling and accounting changes are not improvements. The order-14 fold study is merged (PR #2362). This effort: study `hec-restart-20261207`, PR #2363 (draft).
 
 ## Lead / hypothesis
-Order-14 automorphism fold of genus-3 point decomposition on y^2 = c(x^7 + a): sigma = iota o rho, (x, y) -> (zeta7 x, -y), acts on the Jacobian as mu (primitive 14th root of unity mod N), so one column per sigma-orbit of places (about 7x fewer columns than the merged +- fold, 14x than unfolded). The matched rho gains sqrt 7 from the same automorphism (`--rho-automorphism`). Predecessor: merged +- fold (PRs #2352, #2355): E3 vs the plain rho model at nb 48 was "mixed". Confirm: fold-14 below fold-2, the walk and the automorphism-matched rho model in counted products AND single-thread wall, robustly (inversion weights 8, 32). Kill: any of those fails on the measured seeds, reported as such.
+Relation walks restart every 8 smooth hits from a fresh `alpha*D1 + beta*D2` computed by two double-and-add scalar multiplications (about 156 group operations at nb 52). In the order-14 study's nb 52 headline run: 852,759 trials, 17,705 walks, 3.61M walk group operations, so about 77 % are restarts. A fixed-base windowed comb (`--restart-comb W`, `FixedBase`/`RestartComb` in `suite/src/highgenus/ic.rs`) returns the same group element for the same (alpha, beta), so walks, relations, matrix and logarithm are bit-identical (gate E0) and only group operations and time change. Confirms: E0 holds and total and wall are lower in the median and in >= 2 of 3 seeds, robustly (S_8, S_32). Kills: E0 fails anywhere, or wall not lower.
 
 ## Spec
-`suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/PREREG.md` (frozen at commit 4a0973aa), runner `decomp_fold14_ab.sh`, summarizer `decomp_fold14_summary.py` (pilot and measured modes). Study `hec-decomp-fold14-20261207`, master 0x405b7aa8ba647aa3, measured seeds 3698599408 386856133 1747962035 (spares 3636289073 3749334635 223033463), pilot seed 502902440. Binary `suite/target/release/ca-ic` sha256 f03976c2b0b1df72d6ac5b515e52b2e885332487641934c9845f41b32a38f6c5 (built at c71c56c0, cargo-bumped uncommitted Cargo.lock). All runs RAYON_NUM_THREADS=1, serial, container otherwise idle.
+`suite/docs/highgenus/evidence/hec-restart-20261207/PREREG.md` (frozen before any pilot or measured run), runner `restart_comb_ab.sh`, summarizer `restart_comb_summary.py`. Code at commits `334b6c71` and `c21c3678`. Master seed `0xd968d16d50670682`; measured seeds 1481574727, 3853519789, 2939532753; pilot seeds 964465301, 965511587, 1742937189. Sizes nb 40, 44, 48, 52 (walk at 40, 44). Window W by the pilot rule (min of summed `relations.group_ops` over nb 40, 48, 52 on the f14 arm, w >= 2).
 
 ## State
-
-Order-14 fold study finished: stage A and B (204 runs, one 1800 s timeout), summaries, tables, report, README (two fact-check rounds applied), raw archive and the CLOSED bench record are on branch claude/upbeat-darwin-pckteq; evidence PR #2362 is open, marked ready for review and subscribed (head 0b8342a7 or later). ACTIVE line ticked. Result: F1, F2, F4 (both lower and robust at nb 40-52; headline sizes nb 48 total 0.134 / wall 0.082 of rhopa, nb 52 0.120 / 0.079), F3, C, P1-P5 hold; F5 wall test against rhopa passes by 0.0009 only; one cell not measured. Known red CI: S3-token checks (store, artifacts, records), pcc-gate on main, install.sh SC2016 shellcheck.
+Done: scouting (disclosed in PREREG), code, two unit tests, regression check (new binary with the comb off reproduces every non-timing field of an archived order-14 run), PREREG, runner, summarizer written. Not yet: pilot, measured runs, evidence README, bench record, report. Predecessor evidence is in `suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/` (merged).
 
 ## Next steps
-
-1. Handle PR #2362 events (subscribed): fix failures this change causes; do not comment on GitHub unless asked (the classifier denied a status comment and the large-file-ok label earlier).
-2. Next lever, own PREREG and own ACTIVE line + draft PR first: relation collection is two thirds of the wall at nb 52 (batch the per-relation inversions, cheaper oracle for the orbit base); for curves without this automorphism, the deck's plane-quartic Diem line relations, GHS covers, cover-and-decomposition over F_(q^6), an O~(q) write-up. Persistent research loop: a positive result does not end the objective either.
+1. `python3 tools/benchrec.py init ...` for the study (one record), then build `cd suite && cargo build --release --bin ca-ic` and note the sha256.
+2. Pilot: `cd suite/docs/highgenus/evidence/hec-restart-20261207 && ARMS="f14_w0 f14_w2 f14_w3 f14_w4 f14_w5 f14_w6 f14_w8" NBS="40 48 52" SEEDS=964465301 REPLAY_SEEDS= bash restart_comb_ab.sh <out>/pilot`, then `python3 -I restart_comb_summary.py pilot <out>/pilot`.
+3. Measured: `W=<w> bash restart_comb_ab.sh <out>/measured` (serial, nothing else running; about 1 h), then `python3 -I restart_comb_summary.py measured <out>/measured --window <w> --json summary.json --md tables.md`.
+4. Evidence README (verdicts in the PREREG wording, caveats), archive the raw JSONs, close the bench record, tick the ACTIVE line, mark PR #2363 ready, fact-check by a separate agent.
 
 ## Runs in flight
-
-none.
+none
 
 ## Stop and success conditions
-Stop when F1-F6 and C are computed on gated cells and reported as they fall (negative included). Success = a verified measured improvement over the fold-2 baseline and the walk (F1, F2); the gap to the matched rho (F4) is reported either way. A negative result is reported; the persistent research loop then continues with the next lever (factor-base/plan cost, plane quartic Diem lines, GHS cover, cover-and-decomposition).
+Stop after the measured stage and the evidence PR. Success: the PREREG's H1 claim holds and is robust at the registered sizes; a failure of E0 or of the wall test is reported as such. The persistent research loop continues afterwards (explicit genus-3 addition formulas, batched inversions, plane-quartic Diem line relations, GHS covers).
 
 ## Open questions
-research-kb unreachable (prior art unverified); S3 store invalid (raw-run tarball above 64 KiB trips the store check; `large-file-ok` label and PR comments were classifier-denied); the `Cargo.lock` sha2 bump is cargo's, uncommitted; CI checks pcc-gate, records, shellcheck+actionlint red on main.
+research-kb is unreachable from this session (no novelty claim). S3 credentials are invalid here (artifacts and store checks fail; the raw archive is committed, and the `size` check needs the `large-file-ok` label from the owner for any archive over 64 KiB). The matched rho models are unchanged by the comb, so the improvement is specific to index calculus.
