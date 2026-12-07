@@ -4,6 +4,9 @@
 //! campaign. The caller supplies the independently reconstructed factor-base
 //! identity and inverse-point index for checking omitted inverse pairs.
 
+use super::ecc2k130_index_calculus::CheckpointBasis;
+use super::koblitz_index_calculus::KoblitzCurve;
+use crate::binary_ecc::BinaryPoint;
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
@@ -26,16 +29,31 @@ pub struct PairRow {
     pub second: usize,
 }
 
+/// A validated, read-only snapshot. Keeping the transaction open ensures that
+/// lookups see the same records that were checked during construction.
+pub(crate) struct VerifiedCampaign {
+    pub(crate) db: Connection,
+    pub(crate) curve: KoblitzCurve,
+    pub(crate) basis: CheckpointBasis,
+    pub(crate) points: Vec<BinaryPoint>,
+    pub(crate) inverse: Vec<usize>,
+    pub(crate) cursor: PairCursor,
+}
+
 /// Reconstruct the published ECC2K-130 factor base and validate an existing
 /// fixed campaign against it. This checks the ordered base digest before
 /// validating the pair stream.
 pub fn verify_ecc2k130(path: &Path) -> Result<PairCursor, String> {
-    use super::ecc2k130_index_calculus::{validated_profile, CheckpointBasis};
-    use crate::binary_ecc::{curve::point_neg, BinaryPoint};
+    Ok(open_ecc2k130(path)?.cursor)
+}
+
+pub(crate) fn open_ecc2k130(path: &Path) -> Result<VerifiedCampaign, String> {
+    use super::ecc2k130_index_calculus::validated_profile;
+    use crate::binary_ecc::curve::point_neg;
     use num_bigint::BigUint;
     use std::collections::BTreeMap;
 
-    let (_, _, base) = validated_profile()?;
+    let (curve, _, base) = validated_profile()?;
     let basis = CheckpointBasis::new()?;
     let mut ordered = BTreeMap::new();
     for point in base.points {
@@ -105,7 +123,15 @@ pub fn verify_ecc2k130(path: &Path) -> Result<PairCursor, String> {
             "campaign factor-base ordering does not match the reconstructed profile".into(),
         );
     }
-    verify_snapshot(&db, &identity, &inverse)
+    let cursor = verify_snapshot(&db, &identity, &inverse)?;
+    Ok(VerifiedCampaign {
+        db,
+        curve,
+        basis,
+        points: points.into_iter().map(|(_, point)| point).collect(),
+        inverse,
+        cursor,
+    })
 }
 
 /// Open an existing database and validate its fixed-campaign identity and pair
