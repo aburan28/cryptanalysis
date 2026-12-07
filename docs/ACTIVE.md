@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Parallelize fixed IC pair-table construction (Codex, started 2026-12-07, branch feat/fixed-ic-parallel-pairs)
+- [x] Parallelize fixed IC pair-table construction (Codex, started 2026-12-07, branch feat/fixed-ic-parallel-pairs) PR #2378
 
 - [x] Route named fixed index calculus through the run command (Codex, started 2026-12-07, branch fix/named-ic-run-command) PR #2375
 - [ ] math_leads genus 2-9 / Igusa / isogeny round (OpenCode, started 2026-12-07, branch research/math-leads-g2-20261207): land the muse-generated genus round (36 leads, 18 judged keeps — Richelot double walks on the crater, Humbert-surface heights, Hurwitz-Prym covers, Howe-Lehavi (3,3)-gluing, Kani-Rosenhain anti-isometry, quartic-CM crater sizes) with the tier caveat: re-judge and complete dev rows on mythos after the 2027-01-01 quota reset. Exploratory; [pcc:unverified].

@@ -8,6 +8,7 @@ from collections import Counter
 import hashlib
 import json
 import math
+import multiprocessing
 from pathlib import Path
 import sqlite3
 import sys
@@ -192,12 +193,38 @@ def pointKey(point):
     return 'identity' if point is None else format(point[0], 'x') + ':' + format(point[1], 'x')
 
 
+_pair_worker_curve = None
+_pair_worker_points = None
+_pair_worker_ledger = None
+
+
+def initPairWorker(degree, points):
+    global _pair_worker_curve, _pair_worker_points, _pair_worker_ledger
+    _pair_worker_ledger = engine.Ledger()
+    onb = engine.AuditField(degree, _pair_worker_ledger)
+    _pair_worker_curve = engine.AuditCurve(onb, _pair_worker_ledger)
+    _pair_worker_points = points
+
+
+def computePairChunk(indices):
+    before = _pair_worker_ledger.counts.copy()
+    results = []
+    for i, j in indices:
+        left, right = _pair_worker_points[i], _pair_worker_points[j]
+        key = None if left == _pair_worker_curve.neg(right) else pointKey(_pair_worker_curve.add(left, right))
+        results.append((i, j, key))
+    return results, _pair_worker_ledger.counts - before
+
+
 class Campaign:
-    def __init__(self, document, directory, solver='pairs', memory=False, selectorModel=None, progress_every=0):
+    def __init__(self, document, directory, solver='pairs', memory=False, selectorModel=None,
+                 progress_every=0, workers=1):
         require(__debug__, 'run without Python -O; the shared arithmetic engine uses assertions')
         self.ledger = engine.Ledger()
         self.uses = Counter()
         self.started = time.perf_counter_ns()
+        require(type(workers) is int and 1 <= workers <= 256, 'workers must be between 1 and 256')
+        self.workers = workers
         self.progress_every = progress_every
         self.last_progress = time.monotonic()
         self.db = None
@@ -351,15 +378,27 @@ class Campaign:
             done = 0
             if budget:
                 self.progress('building pairs', force=True)
-            while done < budget and state['i'] < size:
-                with self.db:
-                    for _ in range(min(256, budget - done)):
-                        i, j = state['i'], state['j']
+            def candidateChunks():
+                i, j = state['i'], state['j']
+                remaining = budget
+                while remaining and i < size:
+                    chunk = []
+                    for _ in range(min(256, remaining)):
                         if i == size:
                             break
-                        left, right = self.points[i], self.points[j]
-                        if left != self.params.curve.neg(right):
-                            key = pointKey(self.params.curve.add(left, right))
+                        chunk.append((i, j))
+                        j += 1
+                        if j == size:
+                            i += 1
+                            j = i
+                    remaining -= len(chunk)
+                    yield chunk
+
+            def commit(results):
+                nonlocal done
+                with self.db:
+                    for i, j, key in results:
+                        if key is not None:
                             serial = state['serial']
                             self.db.execute('INSERT INTO pairs VALUES (?,?,?,?)', (serial, key, i, j))
                             state['hash'] = digest([state['hash'], serial, key, i, j])
@@ -372,6 +411,33 @@ class Campaign:
                         self.uses['pair_candidates_built'] += 1
                     self.put('pair_state', state)
                 self.progress('building pairs')
+
+            if self.workers == 1:
+                for chunk in candidateChunks():
+                    results = []
+                    for i, j in chunk:
+                        left, right = self.points[i], self.points[j]
+                        key = None if left == self.params.curve.neg(right) else pointKey(self.params.curve.add(left, right))
+                        results.append((i, j, key))
+                    commit(results)
+            elif budget:
+                # Workers never touch SQLite. At most one batch per worker is
+                # in flight, and results are committed in candidate order.
+                ctx = multiprocessing.get_context('spawn')
+                chunks = iter(candidateChunks())
+                with ctx.Pool(self.workers, initPairWorker, (self.params.onb.m, self.points)) as pool:
+                    while True:
+                        batch = []
+                        for _ in range(self.workers):
+                            chunk = next(chunks, None)
+                            if chunk is None:
+                                break
+                            batch.append(chunk)
+                        if not batch:
+                            break
+                        for results, counts in pool.map(computePairChunk, batch):
+                            self.ledger.counts.update(counts)
+                            commit(results)
             return state['i'] == size
 
     def checkPairs(self, state):
@@ -740,6 +806,7 @@ def main():
     parser.add_argument('--pair-budget', type=int, default=10000)
     parser.add_argument('--query-seconds', type=float, default=.25)
     parser.add_argument('--progress-every', type=int, default=0)
+    parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
     try:
         require(args.progress_every >= 0, 'progress interval must be nonnegative')
@@ -752,7 +819,7 @@ def main():
                       'base_point': 'missing', 'message': 'supply the base point in generator'}
         else:
             with Campaign(document, args.dir, args.solver, selectorModel=args.selector_model,
-                          progress_every=progress_every) as campaign:
+                          progress_every=progress_every, workers=args.workers) as campaign:
                 report = campaign.run(args.stage, args.attempts, args.pair_budget, args.query_seconds)
     except (ValueError, OSError, sqlite3.Error, RuntimeError) as error:
         report = {'schema_version': 1, 'operation': 'fixed', 'status': 'error', 'message': str(error)}

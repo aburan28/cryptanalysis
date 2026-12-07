@@ -167,6 +167,15 @@ report. Use `--progress-every SECONDS` to change the interval or
 `--progress-every 0` to turn off progress output. The `status` and `preflight`
 stages return a single report.
 
+To calculate pairs using multiple CPU cores, pass a worker count.
+
+```sh
+crax ic run ecc2k130 --workers 8 --pair-budget 1000000
+```
+
+The main process writes the checkpoint in order. You can resume an existing
+campaign with any worker count. Relation collection uses the configured solver.
+
 ## What is stored
 
 `campaign.sqlite3` is the durable record, with full SQLite transactions and
