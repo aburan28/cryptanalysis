@@ -231,6 +231,12 @@ struct IcArgs {
     /// prime group order; refused with the reason otherwise. Off by default.
     #[arg(long)]
     decomp_fold14: bool,
+    /// Start every relation walk (DLP mode: --relations walk and decomposition) from
+    /// alpha*D1 + beta*D2 computed with a fixed-base comb of this many window bits (1..=8)
+    /// instead of two double-and-add scalar multiplications: the same group element, so
+    /// identical relations, with about a sixth of the group operations per restart. 0 = off.
+    #[arg(long, default_value_t = 0, value_parser = clap::value_parser!(u8).range(0..=8))]
+    restart_comb: u8,
     /// With `hec rho`: report the rho cost model only (expected group operations,
     /// measured time per operation and c_J); do not run the walk.
     #[arg(long)]
@@ -492,6 +498,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         decomp_fb: ic.decomp_fb,
         decomp_fold: ic.decomp_fold,
         decomp_fold14: ic.decomp_fold14,
+        restart_comb: ic.restart_comb as usize,
         rho_predict_only: ic.rho_predict_only,
         rho_automorphism: ic.rho_automorphism,
     })

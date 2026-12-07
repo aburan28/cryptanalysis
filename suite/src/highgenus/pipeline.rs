@@ -4031,6 +4031,11 @@ pub struct RunParams {
     /// `q ≡ 1 mod 7` and a prime group order; refused with the reason otherwise.
     /// Not combinable with `--decomp-fold`. Off by default.
     pub decomp_fold14: bool,
+    /// Window bits of the fixed-base comb that starts the relation walks in DLP mode
+    /// (`--restart-comb`, `0` = two double-and-add scalar multiplications per restart, the
+    /// default). The start is the same group element, so the relations are identical; only
+    /// group operations and time change. See [`super::ic::FixedBase`].
+    pub restart_comb: usize,
     /// `hec rho` only (`--rho-predict-only`): report the rho cost model (the
     /// expected group operations, the measured time per operation, the measured
     /// `c_J`) and do not run the walk. For sizes where a full rho run does not
@@ -4087,6 +4092,7 @@ impl Default for RunParams {
             decomp_fb: 0,
             decomp_fold: false,
             decomp_fold14: false,
+            restart_comb: 0,
             rho_predict_only: false,
             rho_automorphism: false,
         }
@@ -4871,6 +4877,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         branches: params.branches,
         max_trials: trial_budget,
         restart_every: 8,
+        restart_comb: params.restart_comb,
         weight_cap: params.weight_cap,
         fold_conjugate: decomp_fold,
         fold_orbit: fold14.clone().map(std::sync::Arc::new),
