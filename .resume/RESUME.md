@@ -48,6 +48,10 @@ PREREG) suggested ~2x lower total and wall at fixed alpha. No pilot or measured 
    cover-and-decomposition over F_(q^6), an O~(q) write-up.
 
 ## Runs in flight
+RESTART NOTE: the container restarted once (~08:23 UTC); the first measured launch (11 runs done) was killed and set aside in
+`scratchpad/fold/measured-interrupted-restart1/` (excluded; disclose). The grid was relaunched from scratch at 08:24 UTC on a
+different host (Xeon 2.30GHz, kernel v1300; the pilot ran on Xeon 2.10GHz, v1252). `scratchpad/fold/host.log` logs host every 2 min;
+a gap/uptime reset means another restart: then set the partial run aside again and relaunch (a cell must not span hosts).
 Measured grid: `python3 tools/benchrec.py run benchmarks/records/20261207T0746Z-hec-decomp-fold-ab.json -- env NBS="40 42 44 46 48" PLAN=<scratchpad>/fold/plan.tsv bash suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh <scratchpad>/fold/measured`
 (scratchpad = /tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad). Log `fold/measured.log`; runs.tsv in
 `fold/measured/`. Expected ~2.5 h (walk at nb 46/48 may time out at 1800 s = "not measured"). Check:
