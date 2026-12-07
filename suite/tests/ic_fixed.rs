@@ -242,7 +242,7 @@ fn fixed_cli_reports_missing_interpreter() {
 fn named_fixed_cli_uses_the_existing_run_directory() {
     let home = directory();
     let campaign = home.join("runs/ecc2k130");
-    for (subcommand, curve, previous) in [("submit", "ecc2k130", 0), ("fixed", "ECC2K-130", 1)] {
+    for (subcommand, curve, previous) in [("run", "ecc2k130", 0), ("run", "ECC2K-130", 1)] {
         let output = Command::new(env!("CARGO_BIN_EXE_crax"))
             .env("HOME", &home)
             .args(["ic", subcommand, curve, "--stage", "status", "--json"])
