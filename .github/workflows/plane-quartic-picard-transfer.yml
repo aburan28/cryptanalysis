@@ -2,7 +2,6 @@ name: Plane-quartic Picard transfer mirror
 
 on:
   pull_request:
-    branches: [main]
     paths:
       - 'suite/src/cryptanalysis/plane_quartic_pic.rs'
       - 'suite/src/cryptanalysis/plane_quartic_transfer.rs'
