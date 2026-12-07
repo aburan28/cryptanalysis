@@ -40,7 +40,31 @@ ECDLP speedup claim is in scope for this run. [pcc:unverified]
 ## State
 
 - Repository: `/workspace/workspace-root/repos/cryptanalysis`
-- Branch: `codex/nist-p224-signed-orientation-result-20261130`
+- Branch: `codex/nist-p224-additive-ladder-20261130`
+- Draft PR: #2211
+- Current implementation head: `d5478d11b`; it adds coordinate-only
+  `P,Q,P+Q,2P` source fixtures, a four-system Tian exporter, fail-closed
+  Groebner/root import, exact eleven-equation/Kummer/good-image replay, and
+  mutation tests. No additive result has run yet on this head.
+- Fixture generation exited 0. Retained candidate artifact
+  `artifacts/p224_additive_source_fixtures.json` is 16,242 bytes, SHA-256
+  `ba474a51272c9733e0a454e3221877128518ac55baaa00e67249adb369e47d00`.
+  It verifies every coordinate on P-224, both subgroup memberships, scalar-
+  vector independence of `P` and `Q`, and the exact coordinate identities for
+  `P+Q` and `2P`. The evaluator input is the encoded coordinates only.
+- The first four-test focused run spent 645.291 seconds and passed the exact
+  historical system-hash compatibility gate plus two other tests, then found
+  one test-only mutation bug: it tried integer addition on a hexadecimal JSON
+  coefficient. The control was corrected to replace that encoded coefficient;
+  its focused rerun passed in 5.275 seconds. No mathematical or artifact check
+  failed. A final full focused replay remains due after the exact artifacts are
+  retained.
+- Exact run directory reserved for this continuation:
+  `/tmp/p224-additive-ladder-20261207`.
+- Julia/Nemo backend is retained locally at Julia 1.11.7,
+  `JULIA_DEPOT_PATH=/tmp/julia-p224/depot`, Nemo 0.57.2, and Groebner.jl
+  0.10.12. The previously accepted extractor remains
+  `src/p224_basis_root_extract.jl`.
 - Tracking PR #2208 auto-merged before source; implementation successor PR #2210 is draft.
 - Merged implementation PR: #2206 at merge commit `92665a8bc`; workspace
   PR #240 also merged and pins that exact commit without moving `crypto`.
@@ -51,7 +75,7 @@ ECDLP speedup claim is in scope for this run. [pcc:unverified]
 - Workspace-root pin PRs: #232, #233, #235; #235 merged as workspace
   `96f628a2` and pins cryptanalysis release successor `44202557` through #2184
 - Research-control task: `T-NIST-333-TRANSFER-20261129`, blocked, revision 1
-- Current implementation head: `0ef94616c`
+- Historical one-fixture group-law implementation head: `0ef94616c`
 - Resume tracking commits: `8e4f93e3e`, `c93233bcf`; implementation commits
   `1aa21804d`, `12817cb06`. No scientific target run has started on this
   branch.
@@ -369,47 +393,39 @@ ECDLP speedup claim is in scope for this run. [pcc:unverified]
 
 ## Next steps
 
-1. Use the owner-authorized Git checkpoint transport before any exact NIST
-   generator or point-count run. The transport publishes timestamped archives
-   by fast-forward-only commits under
-   `refs/heads/checkpoints/cryptanalysis/codex__nist-p224-theta-bridge-20261129`
-   and records an executable restore command in `meta.json`.
-2. Regenerate `p224_finite_field_theta.json` with the merged producer so the
-   seven source Aronhold lines are retained. Preserve the old artifact hash and
-   compare every pre-existing mathematical field except elapsed time and the
-   newly retained line list.
-3. Reconstruct the unique projective source-to-descended coordinate change by
-   matching the canonical four source anchors against the recovered 28 lines,
-   rejecting candidates unless the full quartic pullback is proportional.
-   Enumerate all compatible Aronhold completions, label all 28 lines by
-   syzygetic fingerprints, and pass `marking_descent_receipt.py` including the
-   changed-matrix mutation.
-4. Build and check the P-224 destination Weil-basis certificate, then emit and
-   solve Tian's saturated eleven-polynomial source-image system. A Kummer-only
-   root does not verify its sign.
-5. Execute the Sage arithmetic handoff and attach the hash-bound NIST
-   forward/transpose correspondence backend; exercise exceptional and kernel
-   fixtures and both multiplier-three compositions.
-6. Run P-256's retained independent non-scalar-Frobenius destination bridge,
-   solve a source-image signed root, and attach its correspondence backend.
-7. Produce direct P-224 curve counts at degrees 1, 2, and 3 and pass the
-   independent Frobenius verifier.
-8. Continue complexity work only for smaller-field subgroup-preserving
-   transfers or complete relation exponents `<1/2`.
-
-Initial recheck commands after a successful checkpoint gate:
+1. Push a fresh Git checkpoint for branch
+   `codex/nist-p224-additive-ladder-20261130`, then require
+   `scripts/checkpoint.sh gate` to pass.
+2. Generate and test the coordinate-only source fixture artifact:
 
 ```sh
-cd /workspace/workspace-root/repos/cryptanalysis
-python3 -m unittest discover -s experiments/nist-333-transfer-20261120/tests -v
-python3 tools/prepush_research_gate.py --base origin/main
+python3 experiments/nist-333-transfer-20261120/src/p224_additive_ladder.py fixtures \
+  --out experiments/nist-333-transfer-20261120/artifacts/p224_additive_source_fixtures.json
+python3 -m unittest experiments/nist-333-transfer-20261120/tests/test_p224_additive_ladder.py -v
 ```
-
-Next exact recovery command after checkpoint admission:
+3. Emit four hash-bound Julia systems into the reserved run directory:
 
 ```sh
-SYMPY_GROUND_TYPES=python /tmp/nist-333-p224-20261129-2332/venv/bin/python experiments/nist-333-transfer-20261120/src/p224_marking_recovery.py --out experiments/nist-333-transfer-20261120/artifacts/p224_marking_recovery.json
+python3 experiments/nist-333-transfer-20261120/src/p224_additive_ladder.py emit \
+  --bridge experiments/nist-333-transfer-20261120/artifacts/p224_destination_weil_bridge.json \
+  --fixtures experiments/nist-333-transfer-20261120/artifacts/p224_additive_source_fixtures.json \
+  --run-dir /tmp/p224-additive-ladder-20261207 \
+  --metadata-out experiments/nist-333-transfer-20261120/artifacts/p224_additive_tian_systems.json
 ```
+4. For each slug `p`, `q`, `p_plus_q`, and `two_p`, run the emitted Julia
+   program with `JULIA_DEPOT_PATH=/tmp/julia-p224/depot`, retain stdout/stderr
+   as `<slug>.gb.log`, and then run
+   `src/p224_basis_root_extract.jl <slug>.basis.txt` into
+   `<slug>.roots.log`. Stop on nonzero exit, `[1]`, quotient dimension other
+   than 12, root count other than 12, or anything other than two six-element
+   divisor orbits.
+5. Import all four roots through the original eleven equations and both
+   Kummer/good-image encodings. Then execute exact Khuri--Makdisi sign
+   selection and require `forward(P+Q)=forward(P)+forward(Q)` and
+   `forward(2P)=2*forward(P)`, with the second chart and mutation controls.
+6. Only after that fixture certificate passes, proceed to interpolation,
+   exceptional-point coverage, the transpose, and executable
+   `pi^dagger*pi=[3]`. P-256 remains a separate later path.
 
 ## Runs in flight
 

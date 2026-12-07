@@ -44,7 +44,8 @@ class P224AdditiveLadderTests(unittest.TestCase):
 
     def test_fixture_mutation_is_rejected_before_map_evaluation(self):
         result = ladder.build_fixtures()
-        result["fixtures"][0]["source_argument"][0][0][0]["a"][0] += 1
+        coefficients = result["fixtures"][0]["source_argument"][0][0][0]["a"]
+        coefficients[0] = "0x1" if coefficients[0] != "0x1" else "0x2"
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "fixtures.json"
             path.write_text(json.dumps(result))
