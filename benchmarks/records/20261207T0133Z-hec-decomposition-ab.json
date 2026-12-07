@@ -1,0 +1,33 @@
+{
+  "branch": "claude/hec-decomposition-code-g3",
+  "closed_utc": null,
+  "commands": [],
+  "commit": "842f8f8b05d0d7bd100dfa88aa06f98fdb91e594",
+  "commit_dirty": false,
+  "created_utc": "2026-12-07T01:33:21+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+  },
+  "id": "20261207T0133Z-hec-decomposition-ab",
+  "metrics": [],
+  "problem": "hec-g3-point-decomposition-ab",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-decomposition-ab",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
