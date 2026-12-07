@@ -169,3 +169,24 @@ unless every configuration exceeds 600 s, in which case the pilot is repeated at
 1800 s. This changes only how long the *pilot* waits. The measured cells keep the
 1800 s timeout and run **all six** configurations regardless, so a configuration
 dropped by the pilot is still measured and reported.
+
+**Amendment 1c (2026-12-07, after the pilot of Amendment 1 item 5 and before any
+measured cell).** Pilot result on the pilot seed only: the argmin is
+`arm2_a0.7_L2` at all six sizes, and total cost falls monotonically with alpha
+(0.6 > 0.667 > 0.7) at every size, so the **pre-registered grid edge is binding**:
+the pilot cannot tell where the optimum is. An Arm 2 tuned only to a grid whose
+boundary it sits on would be an unfair arm against a walk whose bound is chosen
+by the engine's own plan. Two changes, both made before any measured seed was run:
+
+1. **Grid extension (replaces the alpha set in Arms).** Add alpha in {0.75, 0.8}
+   with L = 2. The pilot is repeated for these two on the pilot seed, at all six
+   sizes, and the argmin over all configurations that ran is the headline Arm 2
+   per nb (same rule as item 5; measured seeds still never choose). The one-large-
+   prime configurations are not extended (they were 5-10x worse than L = 2 at every
+   pilot size).
+2. **Measured-cell budget (replaces the "run all six" sentence of Amendment 1b).**
+   L = 1 configurations are measured at nb <= 40 only (they finish there inside
+   the pilot budget) and are **not run** at nb 42 and 44, where in the pilot they
+   timed out at 600 s or took 304-470 s. "Not run (budget)" is reported as exactly
+   that, never as a negative or a positive. All L = 2 configurations, the walk,
+   Arm 1 and rho are measured at every size.
