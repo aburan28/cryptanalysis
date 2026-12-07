@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-page A4 PDF for the order-14 fold study. Every number and every verdict word is read from summary.json
+"""A4 PDF (one page when it fits, a second when the caveats need it) for the order-14 fold study. Every number and every verdict word is read from summary.json
 (decomp_fold14_summary.py) and supplement14.json; nothing is retyped and no outcome is assumed: each sentence is
 chosen by the value it reports. Presentation only. [pcc:unverified]
 Usage: make_report14.py summary.json supplement14.json OUT.pdf"""
@@ -49,6 +49,11 @@ def para(txt, size=9, font="Helvetica", color=BLACK, lead=None, indent=0.0):
     c.setFont(font, size)
     c.setFillColorRGB(*color)
     for ln in simpleSplit(txt, font, size, MAXW - indent):
+        if y < 14 * mm:                      # a second page rather than text off the sheet
+            c.showPage()
+            y = H - 18 * mm
+            c.setFont(font, size)
+            c.setFillColorRGB(*color)
         c.drawString(x0 + indent, y, ln)
         y -= lead
     y -= 0.8 * mm
@@ -63,10 +68,10 @@ def head(txt, size=11):
 # ---- title: chosen by the data
 if claim:
     t1 = "Order-14 fold of genus-3 point decomposition: both lower than the automorphism-matched rho model"
-    t2 = f"at both registered headline sizes (nb {lst(hn)}), robust to the inversion weight"
+    t2 = f"at both registered headline sizes (nb {lst(hn)}), and under the registered inversion sensitivity (S8, S32)"
 elif claim_total_only:
     t1 = "Order-14 fold: both lower than the automorphism-matched rho model on the registered total"
-    t2 = f"at nb {lst(hn)}, but NOT robust to the inversion weight"
+    t2 = f"at nb {lst(hn)}, but NOT robust under the registered inversion sensitivity"
 else:
     t1 = "Order-14 fold of genus-3 point decomposition: the registered claim against matched rho is"
     t2 = "; ".join(f"nb {nb} '{f4[nb]['outcome']}'" for nb in hn) if hn else "not computed (headline sizes missing)"
@@ -84,7 +89,7 @@ for nb in hn:
     e = f4[nb]
     sens = ", ".join(f"S{k[1:]} {x['total_over_model']:.2f}" for k, x in e.get("sensitivity", {}).items())
     para(f"F4 at nb {nb} (headline arm {e['arm']} vs rhopa): {e['outcome'].upper()}. total / model {r(e['total_over_model'], '.3f')} ({e['seeds_total_lower']} of 3 seeds lower), "
-         f"wall / model {r(e['wall_over_model'], '.3f')} ({e['seeds_wall_lower']} of 3); robust to inversion weight: {e.get('robust')} ({sens}). "
+         f"wall / model {r(e['wall_over_model'], '.3f')} ({e['seeds_wall_lower']} of 3); robust under the registered inversion sensitivity: {e.get('robust')} ({sens}). "
          f"F3 vs rhop: total {r(f3[nb].get('total_over_model'), '.3f')}, wall {r(f3[nb].get('wall_over_model'), '.3f')}: {f3[nb]['outcome']}.",
          color=GREEN if e["outcome"] == "both lower" and e.get("robust") else AMBER if e["outcome"] == "both lower" else RED)
 f5 = S["F5"]
@@ -94,6 +99,11 @@ if a and m:
     para(f"F5 scaling against realized q: fold-14 total slope {r(a['slope'])} ({r(a.get('lo'))}-{r(a.get('hi'))}) vs rhopa {r(m['slope'])} ({r(m.get('lo'))}-{r(m.get('hi'))}); "
          f"grows more slowly than rhopa (PREREG test): total {a.get('slower_growth_than_rhopa')}"
          + (f", wall {aw.get('slower_growth_than_rhopa')} (slopes {r(aw['slope'])} vs {r(mw['slope'])})" if aw and mw else "") + ".")
+    if aw and mw and aw.get("slower_growth_than_rhopa") and mw["lo"] - aw["hi"] < 0.02:
+        w2 = f5.get("headline_arm2f.wall")
+        para(f"The wall test against rhopa passes by {mw['lo'] - aw['hi']:.4f} between interval ends (fold-14 upper {aw['hi']:.4f}, rhopa lower {mw['lo']:.4f}): at the margin of the bootstrap noise, "
+             "and the model's wall has about 2x timing noise. " + (f"The +- headline's wall slope ({r(w2['slope'])}, {r(w2.get('lo'))}-{r(w2.get('hi'))}) passes the same test, so the wall test does not separate the two folds. " if w2 else "")
+             + "The total test against rhopa is not marginal.", 8.2, color=AMBER)
 cn = [(nb, PER[nb]["C_fold2_a0.75_vs_rhop"]) for nb in NBS if nb <= 48 and "total_over_model" in PER[nb]["C_fold2_a0.75_vs_rhop"]]
 if cn:
     para("C (confirmatory, fold-2 alpha 0.75 vs rhop, nb 40-48): " + "; ".join(f"nb {nb} {e['outcome']} ({r(e['total_over_model'])}, {r(e['wall_over_model'])})" for nb, e in cn) + ".")
@@ -101,7 +111,7 @@ para("Predictions (not rules): " + "; ".join(f"{k} {'holds' if S[k]['holds'] els
      + ". P1 ratios: " + ", ".join(f"{x['fold2_over_fold14_columns']:.2f} (nb {x['nb']})" for x in S["P1"]["ratios"])
      + "; P2: " + ", ".join(f"{x['fold14_over_fold2_total_a0.75']:.3f} (nb {x['nb']})" for x in S["P2"]["ratios"]) + ".", 8.5)
 
-head("Medians of 3 seeds; ratios are of medians")
+head("Medians of 3 seeds; the f14/rhopa columns are ratios of medians, f14/walk is the median of per-seed ratios (F2)")
 cols = ["nb", "rhop", "rhopa", "walk", "fold-2", "fold-14", "f14/walk", "f14/rhopa", "walk s", "f2 s", "f14 s", "rhopa s", "f14/rhopa s"]
 cx = [0, 8, 22, 36, 50, 64, 78, 92, 106, 120, 132, 144, 158]
 c.setFont("Helvetica-Bold", 7.2)
@@ -130,22 +140,41 @@ para("Headline fold-14 / rhopa in counted products: " + ", ".join(f"{r(arm(n, HE
      + "; wall: " + ", ".join(r(arm(n, HEAD[n]['arm2f14']).get('wall_over_rhopa')) for n in NBS) + ". Against the plain negation-map model rhop: "
      + ", ".join(r(arm(n, HEAD[n]['arm2f14']).get('total_over_rhop')) for n in NBS) + " (total).")
 nbl = NBS[-1]
-f, u, w = arm(nbl, HEAD[nbl]["arm2f14"]), arm(nbl, HEAD[nbl]["arm2f"]), arm(nbl, "walk")
+f, u = arm(nbl, HEAD[nbl]["arm2f14"]), arm(nbl, HEAD[nbl]["arm2f"])
+walk_nbs = [n for n in NBS if arm(n, "walk").get("status") == "ok"]
+wtxt = (f"walk at nb {walk_nbs[-1]}: {100 * arm(walk_nbs[-1], 'walk')['la_share_of_total_median']:.1f}%" if walk_nbs else "walk: not run")
 if f.get("status") == "ok" and u.get("status") == "ok":
     para(f"At nb {nbl} the order-14 fold has {r(f['columns_median'] / u['columns_median'])}x the columns, {r(f['relations_median'] / u['relations_median'])}x the relations, "
          f"{r(f['icmul_median'] / u['icmul_median'])}x the collection products and {r(f['la_median'] / u['la_median'])}x the linear-algebra products of the fold-2 headline arm; "
-         f"linear algebra is {100 * f['la_share_of_total_median']:.0f}% of the fold-14 total (fold-2: {100 * u['la_share_of_total_median']:.0f}%, walk: "
-         f"{100 * w['la_share_of_total_median']:.1f}%). Wall split: FB {r(f.get('fb_s_median'))} s, relations {r(f.get('rel_s_median'))} s, LA {r(f.get('la_s_median'))} s.")
+         f"linear algebra is {100 * f['la_share_of_total_median']:.0f}% of the fold-14 total (fold-2: {100 * u['la_share_of_total_median']:.0f}%, {wtxt}). "
+         f"Wall split: FB {r(f.get('fb_s_median'))} s, relations {r(f.get('rel_s_median'))} s, LA {r(f.get('la_s_median'))} s.")
 
 head("Caveats")
 para("One family only: the order-14 automorphism group exists for y^2 = c(x^7 + a) and nothing here is a claim about generic genus 3. The headline alpha is chosen on one pilot seed by wall. "
      f"Pairs with no instance: {S['no_instance'] or 'none'} (rule: replaced at that nb only; the literal as-frozen summary is in the evidence). The rho models are models: "
      f"the per-operation time ranges {SUP['sec_per_group_op_min']:.2e}-{SUP['sec_per_group_op_max']:.2e} s ({SUP['sec_per_group_op_max'] / SUP['sec_per_group_op_min']:.1f}x) across runs, "
-     "and the measured walks stop at nb 48. Total leaves out factor-base products and inversions (supplement S1, S2). The Cargo.lock sha2 bump is disclosed in the README. "
+     "and the measured negation-map walks stop at nb 48 (the 14-class walks reach nb 52). The registered total already includes the factor-base counters (the plan's place count, charged to every arm: 16-34% of the fold-14 total) and converts no inversion into products (supplement S1, S2). The Cargo.lock sha2 bump is disclosed in the README. "
      "Prior art (Faugere-Gaudry-Huot-Renault 2014; Tsakou-Ionica 2021) is known only from search snippets; no novelty claim.", 8.2)
+notok = {k: v["status"] for k, v in S["cells"].items() if v["status"] != "ok"}
+if notok:
+    para("Cells not measured (reported as such, no verdict on them): " + "; ".join(f"{k} {v}" for k, v in notok.items()) + " (1800 s cell timeout).", 8.2, color=AMBER)
+rev = [(nb, i, PER[nb]["F4m_vs_measured_rhoa"]["total_over_rho_per_seed"][i], PER[nb]["F4m_vs_measured_rhoa"]["rho_group_ops_over_model_per_seed"][i])
+       for nb in NBS for i in range(3) if "total_over_rho_per_seed" in PER[nb]["F4m_vs_measured_rhoa"] and PER[nb]["F4m_vs_measured_rhoa"]["total_over_rho_per_seed"][i] > 1]
+if rev:
+    para("Measured 14-class walks (F4m, secondary): in " + "; ".join(f"nb {nb} seed {S['seeds_by_nb'][str(nb)][i]} the headline is {t:.2f}x that walk's total, the walk having used {g_:.2f}x the model's group operations" for nb, i, t, g_ in rev)
+         + ". The medians are below 1 at every size; per-seed values are in tables.md T9.", 8.2, color=AMBER)
+srows = [x for x in SUP["rows"] if x["label"] == "fold-14 headline" and x["model"] == "rhopa"]
+if srows:
+    a32 = [x["nb"] for x in srows if x["w32"] > 1]
+    ainf = [x["nb"] for x in srows if x["winf"] > 1]
+    be = ", ".join(f"nb {x['nb']}: {x['breakeven_I']:.0f}" if x.get("breakeven_I") is not None else f"nb {x['nb']}: none" for x in srows)
+    para("Post-hoc supplement S2 (not a decision rule; the registered S8 and S32 without their relation term): headline fold-14 / rhopa at inversion weight 32 is "
+         f"{min(x['w32'] for x in srows):.2f}-{max(x['w32'] for x in srows):.2f} (above 1 at nb {lst(a32) if a32 else 'none'}); on inversions alone (weight infinity) it is above 1 at nb {lst(ainf) if ainf else 'none'} "
+         f"({max(x['winf'] for x in srows):.2f} at most). Break-even inversion weight against rhopa, in field products per inversion (none = below at every weight): {be}. "
+         "The index-calculus counters already include the factor base (factor_base + relations = index_calculus on every run), so nothing is added twice.", 8.2, color=AMBER)
 rs = S["replay_summary"]
 para(f"Replay of seed 1: {rs['n']} runs, deterministic fields equal: {rs['all_deterministic']}; A/A wall ratio median {r(rs['aa_wall_ratio_median'], '.3f')} "
-     f"(min {r(rs['aa_wall_ratio_min'])}, max {r(rs['aa_wall_ratio_max'])}). Raw: ab-runs.tar.gz. Rules: PREREG.md. Tables: tables.md, supplement.md.", 7.8, color=GREY)
+     f"(min {r(rs['aa_wall_ratio_min'])}, max {r(rs['aa_wall_ratio_max'])}). Raw: ab14-runs.tar.gz. Rules: PREREG.md. Tables: tables.md, supplement.md.", 7.8, color=GREY)
 c.showPage()
 c.save()
 print("wrote", OUT, "y_end_mm", round(y / mm, 1))

@@ -123,9 +123,35 @@ t8 = [f"- replay (pass 2 of seed 1): {rs['n']} runs, deterministic fields equal 
       f"- cells not ok: {({k: v['status'] for k, v in S['cells'].items() if v['status'] != 'ok'}) or 'none'}",
       f"- summary mode: **{S['mode']}**; seeds by nb: {S['seeds_by_nb']}; (nb, seed) with no instance: {S['no_instance'] or 'none'}"]
 
+# ---- T9: per-seed comparison with the measured walks (PREREG F3m/F4m: "with the per-seed ratios of the walk's group operations to the model's").
+t9 = ["| nb | seed | headline / measured `rho` total · wall | measured `rho` group ops / `rhop` model's | headline / measured `rhoa` total · wall | measured `rhoa` group ops / `rhopa` model's |", "|---:|---:|:--|---:|:--|---:|"]
+for nb in NBS:
+    a, b = PER[nb]["F3m_vs_measured_rho"], PER[nb]["F4m_vs_measured_rhoa"]
+    for i, seed in enumerate(S["seeds_by_nb"][str(nb)]):
+        def one(e, key):
+            return "–" if key not in e else f"{e[key][i]:.3f}"
+        c1 = f"{a['total_over_rho_per_seed'][i]:.3f} · {a['wall_over_rho_per_seed'][i]:.3f}" if "total_over_rho_per_seed" in a else None
+        c2 = "not computed" if "total_over_rho_per_seed" not in b else f"{b['total_over_rho_per_seed'][i]:.3f} · {b['wall_over_rho_per_seed'][i]:.3f}"
+        o1 = one(a, "rho_group_ops_over_model_per_seed")
+        if c1 is None:
+            cell = S["cells"].get(f"{nb}/rho")
+            run = (cell or {}).get("per_seed", {}).get(str(seed), {})
+            head = S["cells"].get(f"{nb}/{HEAD[nb]['arm2f14']}", {}).get("per_seed", {}).get(str(seed), {})
+            mod = S["cells"].get(f"{nb}/rhop", {}).get("per_seed", {}).get(str(seed), {})
+            if cell is None:
+                c1, o1 = "not run", "–"
+            elif run.get("rho_measured_mul") and head.get("total") and mod.get("rho_model"):
+                # cell not measured (another seed hit the timeout); this seed's finished run is shown, descriptive only.
+                # group-op ratio = measured ops / (model total / 234 products per addition; c_j.add_mul is 234 in every model run)
+                c1 = f"{head['total'] / run['rho_measured_mul']:.3f} · {head['wall'] / run['rho_seconds']:.3f} (cell not measured; this run finished)"
+                o1 = f"{run['rho_group_ops'] * 234 / mod['rho_model']:.3f}"
+            else:
+                c1, o1 = "timed out (1800 s), not measured", "–"
+        t9.append(f"| {nb} | {seed} | {c1} | {o1} | {c2} | {one(b, 'rho_group_ops_over_model_per_seed')} |")
+
 out = ["## T1 headline arms, medians\n" + "\n".join(t1), "## T2 gap to rho (F6)\n" + "\n".join(t2), "## T3 decision rules (F1-F4)\n" + "\n".join(t3),
        "## T3b fixed-α arm, confirmatory C, measured walks (secondary)\n" + "\n".join(t3b), "## T4 per seed\n" + "\n".join(t4),
        "## T5 scaling (F5)\n" + "\n".join(t5), "## T6 predictions\n" + "\n".join(t6), "## T7 stages of the fold-14 headline\n" + "\n".join(t7),
-       "## T8 controls\n" + "\n".join(t8)]
+       "## T8 controls\n" + "\n".join(t8), "## T9 per seed against the measured walks (secondary, F3m / F4m)\n" + "\n".join(t9)]
 open(OUT, "w").write("\n\n".join(out) + "\n")
 print(open(OUT).read())
