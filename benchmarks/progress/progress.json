@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261207T1155Z-hec-decomp-fold14-ab",
+  "latest_record": "20261207T1844Z-hec-restart-ab",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 55,
+    "measured": 56,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -2919,6 +2919,486 @@
         }
       ],
       "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 47787504.0,
+      "latest": 47787504.0,
+      "latest_derived": {
+        "value_over_reference": 0.263453
+      },
+      "metric": "restart_comb_f14_total_nb40",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.263453
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 181389128.19020927,
+          "reference_kind": "matched_rho",
+          "spread": [
+            47079188.0,
+            52508128.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 47787504.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 131184848.0,
+      "latest": 131184848.0,
+      "latest_derived": {
+        "value_over_reference": 0.193632
+      },
+      "metric": "restart_comb_f14_total_nb44",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.193632
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 677495227.059747,
+          "reference_kind": "matched_rho",
+          "spread": [
+            126757957.0,
+            133637520.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 131184848.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 376707232.0,
+      "latest": 376707232.0,
+      "latest_derived": {
+        "value_over_reference": 0.140057
+      },
+      "metric": "restart_comb_f14_total_nb48",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.140057
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 2689665820.5975695,
+          "reference_kind": "matched_rho",
+          "spread": [
+            374340885.0,
+            410904337.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 376707232.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1032367444.0,
+      "latest": 1032367444.0,
+      "latest_derived": {
+        "value_over_reference": 0.097615
+      },
+      "metric": "restart_comb_f14_total_nb52",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.097615
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 10575892417.220795,
+          "reference_kind": "matched_rho",
+          "spread": [
+            964129724.0,
+            1079889128.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 1032367444.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.478279021,
+      "latest": 0.478279021,
+      "latest_derived": {
+        "value_over_reference": 0.131923
+      },
+      "metric": "restart_comb_f14_wall_nb40",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.131923
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 3.625444950172995,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.44485829699999996,
+            0.483714865
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 0.478279021
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.275822027,
+      "latest": 1.275822027,
+      "latest_derived": {
+        "value_over_reference": 0.087729
+      },
+      "metric": "restart_comb_f14_wall_nb44",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.087729
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 14.54274030865486,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.2482972639999999,
+            1.571538067
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 1.275822027
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 3.629288182,
+      "latest": 3.629288182,
+      "latest_derived": {
+        "value_over_reference": 0.062349
+      },
+      "metric": "restart_comb_f14_wall_nb48",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.062349
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 58.20970704573719,
+          "reference_kind": "matched_rho",
+          "spread": [
+            3.5531749020000003,
+            3.651184553
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 3.629288182
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 11.467607149,
+      "latest": 11.467607149,
+      "latest_derived": {
+        "value_over_reference": 0.053251
+      },
+      "metric": "restart_comb_f14_wall_nb52",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.053251
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 215.34963201534538,
+          "reference_kind": "matched_rho",
+          "spread": [
+            11.165783612,
+            11.820860588
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 11.467607149
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 218677858.0,
+      "latest": 218677858.0,
+      "latest_derived": {
+        "value_over_reference": 0.455664
+      },
+      "metric": "restart_comb_f2_total_nb40",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.455664
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 479910523.7221093,
+          "reference_kind": "matched_rho",
+          "spread": [
+            209187722.0,
+            236309257.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 218677858.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 750883905.0,
+      "latest": 750883905.0,
+      "latest_derived": {
+        "value_over_reference": 0.418907
+      },
+      "metric": "restart_comb_f2_total_nb44",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.418907
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 1792483885.233328,
+          "reference_kind": "matched_rho",
+          "spread": [
+            747090355.0,
+            758961208.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 750883905.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 4263027469.0,
+      "latest": 4263027469.0,
+      "latest_derived": {
+        "value_over_reference": 0.599061
+      },
+      "metric": "restart_comb_f2_total_nb48",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.599061
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 7116186871.1716385,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4207736954.0,
+            4329528137.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 4263027469.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 16063516125.0,
+      "latest": 16063516125.0,
+      "latest_derived": {
+        "value_over_reference": 0.574083
+      },
+      "metric": "restart_comb_f2_total_nb52",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.574083
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 27981181228.53998,
+          "reference_kind": "matched_rho",
+          "spread": [
+            15744382609.0,
+            16264562446.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 16063516125.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 3.304361941,
+      "latest": 3.304361941,
+      "latest_derived": {
+        "value_over_reference": 0.582066
+      },
+      "metric": "restart_comb_f2_wall_nb40",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.582066
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 5.676954388319081,
+          "reference_kind": "matched_rho",
+          "spread": [
+            2.9872922970000007,
+            3.388185041
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 3.304361941
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 15.626300392000001,
+      "latest": 15.626300392000001,
+      "latest_derived": {
+        "value_over_reference": 0.736232
+      },
+      "metric": "restart_comb_f2_wall_nb44",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.736232
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 21.224704017656656,
+          "reference_kind": "matched_rho",
+          "spread": [
+            13.650114445,
+            16.084882136
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 15.626300392000001
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 35.532816056,
+      "latest": 35.532816056,
+      "latest_derived": {
+        "value_over_reference": 0.410147
+      },
+      "metric": "restart_comb_f2_wall_nb48",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.410147
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 86.6344432909826,
+          "reference_kind": "matched_rho",
+          "spread": [
+            34.51594707699999,
+            36.332780856
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 35.532816056
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 125.314461309,
+      "latest": 125.314461309,
+      "latest_derived": {
+        "value_over_reference": 0.353147
+      },
+      "metric": "restart_comb_f2_wall_nb52",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.353147
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 354.8509462699177,
+          "reference_kind": "matched_rho",
+          "spread": [
+            122.84882419799999,
+            126.08735476499999
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 125.314461309
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
       "unit": "wall_s"
     },
     {

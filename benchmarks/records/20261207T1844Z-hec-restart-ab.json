@@ -1,6 +1,6 @@
 {
   "branch": "claude/upbeat-darwin-pckteq",
-  "closed_utc": null,
+  "closed_utc": "2026-12-07T20:08:16+00:00",
   "commands": [
     {
       "argv": [
@@ -18,6 +18,19 @@
       "exit": 0,
       "started_utc": "2026-12-07T18:46:52+00:00",
       "wall_s": 298.106
+    },
+    {
+      "argv": [
+        "env",
+        "W=8",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-restart-20261207/restart_comb_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/restart/measured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T18:52:48+00:00",
+      "wall_s": 4032.68
     }
   ],
   "commit": "5d2f3d724bc067ca061ec00fcc97fd8d97892119",
@@ -33,19 +46,270 @@
     "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39"
   },
   "id": "20261207T1844Z-hec-restart-ab",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": 64402562.0,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f14_total_nb40",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhopa model (automorphism-matched rho, 14 classes)",
+      "reference": 181389128.19020927,
+      "reference_kind": "matched_rho",
+      "spread": [
+        47079188.0,
+        52508128.0
+      ],
+      "unit": "fmul",
+      "value": 47787504.0
+    },
+    {
+      "baseline": 0.7313378389999999,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f14_wall_nb40",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhopa model (automorphism-matched rho, 14 classes)",
+      "reference": 3.625444950172995,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.44485829699999996,
+        0.483714865
+      ],
+      "unit": "wall_s",
+      "value": 0.478279021
+    },
+    {
+      "baseline": 193210914.0,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f14_total_nb44",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhopa model (automorphism-matched rho, 14 classes)",
+      "reference": 677495227.059747,
+      "reference_kind": "matched_rho",
+      "spread": [
+        126757957.0,
+        133637520.0
+      ],
+      "unit": "fmul",
+      "value": 131184848.0
+    },
+    {
+      "baseline": 2.082237831,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f14_wall_nb44",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhopa model (automorphism-matched rho, 14 classes)",
+      "reference": 14.54274030865486,
+      "reference_kind": "matched_rho",
+      "spread": [
+        1.2482972639999999,
+        1.571538067
+      ],
+      "unit": "wall_s",
+      "value": 1.275822027
+    },
+    {
+      "baseline": 585376060.0,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f14_total_nb48",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhopa model (automorphism-matched rho, 14 classes)",
+      "reference": 2689665820.5975695,
+      "reference_kind": "matched_rho",
+      "spread": [
+        374340885.0,
+        410904337.0
+      ],
+      "unit": "fmul",
+      "value": 376707232.0
+    },
+    {
+      "baseline": 6.526478469999999,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f14_wall_nb48",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhopa model (automorphism-matched rho, 14 classes)",
+      "reference": 58.20970704573719,
+      "reference_kind": "matched_rho",
+      "spread": [
+        3.5531749020000003,
+        3.651184553
+      ],
+      "unit": "wall_s",
+      "value": 3.629288182
+    },
+    {
+      "baseline": 1718521129.0,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f14_total_nb52",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhopa model (automorphism-matched rho, 14 classes)",
+      "reference": 10575892417.220795,
+      "reference_kind": "matched_rho",
+      "spread": [
+        964129724.0,
+        1079889128.0
+      ],
+      "unit": "fmul",
+      "value": 1032367444.0
+    },
+    {
+      "baseline": 20.763990135999997,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f14_wall_nb52",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhopa model (automorphism-matched rho, 14 classes)",
+      "reference": 215.34963201534538,
+      "reference_kind": "matched_rho",
+      "spread": [
+        11.165783612,
+        11.820860588
+      ],
+      "unit": "wall_s",
+      "value": 11.467607149
+    },
+    {
+      "baseline": 357936674.0,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f2_total_nb40",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhop model (negation-map rho, the like-for-like model for the + fold)",
+      "reference": 479910523.7221093,
+      "reference_kind": "matched_rho",
+      "spread": [
+        209187722.0,
+        236309257.0
+      ],
+      "unit": "fmul",
+      "value": 218677858.0
+    },
+    {
+      "baseline": 4.820202444,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f2_wall_nb40",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhop model (negation-map rho, the like-for-like model for the + fold)",
+      "reference": 5.676954388319081,
+      "reference_kind": "matched_rho",
+      "spread": [
+        2.9872922970000007,
+        3.388185041
+      ],
+      "unit": "wall_s",
+      "value": 3.304361941
+    },
+    {
+      "baseline": 1215225896.0,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f2_total_nb44",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhop model (negation-map rho, the like-for-like model for the + fold)",
+      "reference": 1792483885.233328,
+      "reference_kind": "matched_rho",
+      "spread": [
+        747090355.0,
+        758961208.0
+      ],
+      "unit": "fmul",
+      "value": 750883905.0
+    },
+    {
+      "baseline": 20.959005521999998,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f2_wall_nb44",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhop model (negation-map rho, the like-for-like model for the + fold)",
+      "reference": 21.224704017656656,
+      "reference_kind": "matched_rho",
+      "spread": [
+        13.650114445,
+        16.084882136
+      ],
+      "unit": "wall_s",
+      "value": 15.626300392000001
+    },
+    {
+      "baseline": 5775014874.0,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f2_total_nb48",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhop model (negation-map rho, the like-for-like model for the + fold)",
+      "reference": 7116186871.1716385,
+      "reference_kind": "matched_rho",
+      "spread": [
+        4207736954.0,
+        4329528137.0
+      ],
+      "unit": "fmul",
+      "value": 4263027469.0
+    },
+    {
+      "baseline": 55.211582421,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f2_wall_nb48",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhop model (negation-map rho, the like-for-like model for the + fold)",
+      "reference": 86.6344432909826,
+      "reference_kind": "matched_rho",
+      "spread": [
+        34.51594707699999,
+        36.332780856
+      ],
+      "unit": "wall_s",
+      "value": 35.532816056
+    },
+    {
+      "baseline": 20946803287.0,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f2_total_nb52",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhop model (negation-map rho, the like-for-like model for the + fold)",
+      "reference": 27981181228.53998,
+      "reference_kind": "matched_rho",
+      "spread": [
+        15744382609.0,
+        16264562446.0
+      ],
+      "unit": "fmul",
+      "value": 16063516125.0
+    },
+    {
+      "baseline": 189.597511512,
+      "better": "lower",
+      "n": 3,
+      "name": "restart_comb_f2_wall_nb52",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, median of 3 seeds; baseline = the same arm with the comb off (the engine as merged); reference = rhop model (negation-map rho, the like-for-like model for the + fold)",
+      "reference": 354.8509462699177,
+      "reference_kind": "matched_rho",
+      "spread": [
+        122.84882419799999,
+        126.08735476499999
+      ],
+      "unit": "wall_s",
+      "value": 125.314461309
+    }
+  ],
   "problem": "hec-g3-relation-restart-comb-ab",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 61695,
+      "path": "suite/docs/highgenus/evidence/hec-restart-20261207/restart-runs.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fe/feb6af61f14ee6cb780ae962c1ce0b53f9beb3a3ae92a8ff56bd4168fad81b01",
+      "sha256": "feb6af61f14ee6cb780ae962c1ce0b53f9beb3a3ae92a8ff56bd4168fad81b01",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "suite/docs/highgenus/evidence/hec-restart-20261207/report.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "suite/docs/highgenus/evidence/hec-restart-20261207/restart-chart.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "hec-restart-ab",
-  "status": "open",
-  "summary": "",
+  "status": "measured",
+  "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
   "validation": null
 }
