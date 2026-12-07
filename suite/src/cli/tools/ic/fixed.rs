@@ -4,24 +4,33 @@
 //! ECC2K-130 curve, published target, Frobenius eigenvalue, and fixed factor
 //! base. Persistent relation collection remains in the existing Python ONB
 //! engine; every ECC2K-130 invocation carries the native preflight result.
-use clap::Args;
+use clap::{Args, ValueEnum};
 use serde_json::{json, Value};
 use std::{
-    fs,
+    env, fs,
     path::{Path, PathBuf},
     process::{Command, Stdio},
 };
 
 use crate::cryptanalysis::ecc2k130_index_calculus;
 
+#[derive(Clone, Copy, ValueEnum)]
+enum FixedCurve {
+    #[value(name = "ecc2k130", alias = "ecc2k-130")]
+    Ecc2k130,
+}
+
 #[derive(Args, Clone)]
 pub struct FixedArgs {
+    /// Built-in profile to run by name.
+    #[arg(value_enum, ignore_case = true, conflicts_with = "params")]
+    curve: Option<FixedCurve>,
     /// Fixed K_0 parameters and target coordinates. Defaults to the checked-in ECC2K-130 profile.
     #[arg(long)]
     pub params: Option<PathBuf>,
-    /// Durable campaign directory. Rerun with the same parameters to resume.
-    #[arg(long)]
-    pub dir: PathBuf,
+    /// Durable run directory. The named ECC2K-130 profile defaults to $HOME/runs/ecc2k130.
+    #[arg(long, required_unless_present = "curve")]
+    pub dir: Option<PathBuf>,
     /// Use status to check subgroup membership and candidate scalars. The all stage
     /// also attempts target-specific relations when base logs are incomplete.
     #[arg(long, default_value = "all", value_parser = ["preflight", "select", "pairs", "collect", "logs", "solve", "all", "status"])]
@@ -104,6 +113,18 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
         }
         return native_preflight();
     }
+    let named_curve = args.curve.is_some();
+    let dir = match (args.dir, args.curve) {
+        (Some(dir), _) => dir,
+        (None, Some(FixedCurve::Ecc2k130)) => {
+            let home = env::var_os("HOME")
+                .map(PathBuf::from)
+                .filter(|path| path.is_absolute())
+                .ok_or("cannot locate the home directory; supply --dir")?;
+            home.join("runs/ecc2k130")
+        }
+        (None, None) => return Err("supply a curve name or --dir".into()),
+    };
     let suite_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     let using_default = args.params.is_none();
     let params = args
@@ -137,7 +158,7 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
         .arg("--params")
         .arg(&params)
         .arg("--dir")
-        .arg(&args.dir)
+        .arg(&dir)
         .arg("--stage")
         .arg(&args.stage)
         .arg("--solver")
@@ -177,6 +198,9 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
     }
     if let Some(preflight) = rust_preflight {
         report["rust_native_preflight"] = preflight;
+    }
+    if named_curve {
+        report["state_dir"] = json!(dir.to_string_lossy());
     }
     Ok(report)
 }

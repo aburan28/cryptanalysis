@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Accept a curve-only fixed IC invocation (Codex, started 2026-12-07, branch feat/fixed-ic-curve-submit)
+- [x] Accept a curve-only fixed IC invocation (Codex, started 2026-12-07, branch feat/fixed-ic-curve-submit) PR #2371
 
 - [x] Stream local fixed IC progress in the CLI (Codex, started 2026-12-07, branch feat/fixed-ic-progress) PR #2369
 

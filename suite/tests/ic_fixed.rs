@@ -239,6 +239,27 @@ fn fixed_cli_reports_missing_interpreter() {
 }
 
 #[test]
+fn named_fixed_cli_uses_the_existing_run_directory() {
+    let home = directory();
+    let campaign = home.join("runs/ecc2k130");
+    for (subcommand, curve, previous) in [("submit", "ecc2k130", 0), ("fixed", "ECC2K-130", 1)] {
+        let output = Command::new(env!("CARGO_BIN_EXE_crax"))
+            .env("HOME", &home)
+            .args(["ic", subcommand, curve, "--stage", "status", "--json"])
+            .output()
+            .unwrap();
+        let report: Value = serde_json::from_slice(&output.stdout)
+            .unwrap_or_else(|_| panic!("{}", String::from_utf8_lossy(&output.stderr)));
+        assert!(output.status.success(), "{report}");
+        assert_eq!(report["state_dir"], campaign.to_string_lossy().as_ref());
+        assert_eq!(report["degree"], 131);
+        assert_eq!(report["previous_invocations"], previous);
+        assert!(campaign.join("campaign.sqlite3").is_file());
+    }
+    fs::remove_dir_all(home).unwrap();
+}
+
+#[test]
 fn fixed_cli_preflights_default_ecc2k130_entirely_in_rust() {
     let path = directory();
     let output = Command::new(env!("CARGO_BIN_EXE_ca-ic"))
