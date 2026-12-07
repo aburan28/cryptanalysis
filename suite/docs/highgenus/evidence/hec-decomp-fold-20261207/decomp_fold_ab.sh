@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Paired A/B for the folded genus-3 point decomposition, frozen by PREREG.md.
+# Arms, per (nb, seed):
+#   walk              hec run --relations walk                        (the current baseline)
+#   arm2_a<A>_L<L>    hec run --relations decomposition --decomp-fb-alpha A --large-primes L
+#   arm2f_a<A>_L<L>   the same with --decomp-fold                     (hyperelliptic +- symmetry)
+#   rho               hec rho                                         (measured rho; nb <= RHO_MAX_NB only)
+#   rhop              hec rho --rho-predict-only                      (the engine's rho cost model, every nb)
+# Instances are identical across arms for a given (nb, seed): the instance flags are the
+# same and the arm flags only change the relation source. Arm order inside a (nb, seed)
+# cell is a stable hash order (study, master seed, nb, seed, arm): reproducible,
+# counterbalanced over the grid, never dependent on outcomes.
+# This script runs the binary and keeps the raw JSON. It computes nothing about the
+# result: summarising and the decision rules are in decomp_fold_summary.py.
+# Two ways to name the (nb, arm) pairs of a run:
+#   NBS x ARMS            every arm at every nb (used for the pilot)
+#   PLAN=file             lines "nb<TAB>arm" (written by `decomp_fold_summary.py pilot`)
+# [pcc:unverified] within-engine A/B on a shared cloud container.
+set -u
+cd "$(git rev-parse --show-toplevel)/suite" || exit 2
+BIN=${BIN:-target/release/ca-ic}
+OUT=${1:?usage: decomp_fold_ab.sh OUTDIR}
+STUDY=${STUDY:-hec-decomp-fold-20261207}
+MASTER=${MASTER:-0x4d5ad3177e597d1b}
+NBS=${NBS:-"40 42 44 46 48"}
+# Measured panel: sha256("$STUDY/seed/v1|$MASTER|measured|i")[:4], i = 1..3.
+# The pilot overrides SEEDS with the pilot seed (role "pilot", i = 1) and REPLAY_SEEDS="".
+SEEDS=${SEEDS:-"2111440244 3962677002 3607513024"}
+# Seeds whose cells are run a second time (replay and A/A noise control).
+REPLAY_SEEDS=${REPLAY_SEEDS-"2111440244"}   # no colon: an explicitly empty value means no replay pass
+ARMS=${ARMS:-"walk arm2_a0.70_L2 arm2_a0.75_L2 arm2_a0.80_L2 arm2f_a0.65_L2 arm2f_a0.70_L2 arm2f_a0.75_L2 arm2f_a0.80_L2 arm2f_a0.85_L2 rhop rho"}
+PLAN=${PLAN:-}
+RHO_MAX_NB=${RHO_MAX_NB:-44}               # the full rho run is not made beyond this nb (budget)
+CELL_TIMEOUT=${CELL_TIMEOUT:-1800}
+mkdir -p "$OUT"
+TSV="$OUT/runs.tsv"
+[ -s "$TSV" ] || printf 'pass\tnb\tseed\tarm\texit\twall_s\tjson\n' > "$TSV"
+
+arm_flags() {
+  case "$1" in
+    walk) echo "hec run --relations walk" ;;
+    arm2f_a*_L*)
+      a=${1#arm2f_a}; a=${a%%_L*}; l=${1##*_L}
+      echo "hec run --relations decomposition --decomp-fold --decomp-fb-alpha $a --large-primes $l" ;;
+    arm2_a*_L*)
+      a=${1#arm2_a}; a=${a%%_L*}; l=${1##*_L}
+      echo "hec run --relations decomposition --decomp-fb-alpha $a --large-primes $l" ;;
+    rho) echo "hec rho" ;;
+    rhop) echo "hec rho --rho-predict-only" ;;
+    *) echo "unknown arm $1" >&2; return 1 ;;
+  esac
+}
+
+cell_arms() { # arms of one nb, in plan or grid order, with the rho budget rule applied
+  local nb=$1 a
+  if [ -n "$PLAN" ]; then
+    awk -F'\t' -v nb="$nb" '$1 == nb { print $2 }' "$PLAN"
+  else
+    for a in $ARMS; do echo "$a"; done
+  fi | while read -r a; do
+    if [ "$a" = rho ] && [ "$nb" -gt "$RHO_MAX_NB" ]; then continue; fi
+    echo "$a"
+  done
+}
+
+ordered_arms() { # stable hash order for one (nb, seed) cell
+  local nb=$1 seed=$2 a
+  cell_arms "$nb" | while read -r a; do
+    printf '%s %s\n' "$(printf '%s' "$STUDY/order/v1|$MASTER|$nb|$seed|$a" | sha256sum | cut -c1-16)" "$a"
+  done | sort | cut -d' ' -f2
+}
+
+run_cell() { # pass nb seed arm
+  local pass=$1 nb=$2 seed=$3 arm=$4
+  local f="$OUT/hec_${nb}_${seed}_${arm}_p${pass}.json"
+  local sub; sub=$(arm_flags "$arm") || return 1
+  local t0 t1 rc
+  t0=$(date +%s.%N)
+  # Same instance flags for every arm; --no-fold (the Jacobian-class fold of the walk
+  # engine) and a single walk thread are part of the frozen protocol (the gate checks
+  # walk_threads == 1). The hyperelliptic +- fold under test is the arm flag --decomp-fold.
+  timeout "$CELL_TIMEOUT" "$BIN" $sub --model hyperelliptic --genus 3 --source jacobi \
+    --n-bits "${nb},56" --seed "$seed" --no-fold --fb-cap 400000 --force \
+    --max-seconds 3600 --json 2>"$f.err" >"$f"
+  rc=$?
+  t1=$(date +%s.%N)
+  printf '%s\t%s\t%s\t%s\t%s\t%.3f\t%s\n' "$pass" "$nb" "$seed" "$arm" "$rc" \
+    "$(echo "$t1 - $t0" | bc -l)" "$f" >> "$TSV"
+}
+
+for nb in $NBS; do
+  for seed in $SEEDS; do
+    for arm in $(ordered_arms "$nb" "$seed"); do
+      run_cell 1 "$nb" "$seed" "$arm"
+    done
+  done
+done
+for nb in $NBS; do
+  for seed in $REPLAY_SEEDS; do
+    for arm in $(ordered_arms "$nb" "$seed"); do
+      run_cell 2 "$nb" "$seed" "$arm"
+    done
+  done
+done
+echo "done: $TSV"

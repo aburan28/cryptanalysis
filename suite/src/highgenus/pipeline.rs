@@ -48,7 +48,7 @@ use super::cantor::{Divisor, HyperellipticCurve};
 use super::fastwalk::{checkpoint_header, load_checkpoint, read_checkpoint_header, FastWalkParams};
 use super::fp::{field_ops, is_prime_u64, is_probable_prime, uncounted, Fe, FieldOps, Fp};
 use super::ic::{
-    build_factor_base, collect_relations, collect_relations_decomp, collect_relations_lp,
+    build_factor_base, collect_relations, collect_relations_decomp, collect_relations_lp, fold_factor_base,
     largest_prime_factor, FactorBase, IcParams, LargePrimes, PlaceKey, Relation, SearchStats,
 };
 use super::instances::{
@@ -4018,6 +4018,16 @@ pub struct RunParams {
     /// Absolute reduced-factor-base size for the `decomposition` source
     /// (`--decomp-fb`, `0` = off); overrides `decomp_fb_alpha` when set.
     pub decomp_fb: usize,
+    /// Fold the hyperelliptic involution into the `decomposition` columns
+    /// (`--decomp-fold`): one column per conjugate pair of places, with
+    /// `log P̄ = −log P`. Hyperelliptic (`m = 2`) curves only; ignored
+    /// otherwise. Off by default.
+    pub decomp_fold: bool,
+    /// `hec rho` only (`--rho-predict-only`): report the rho cost model (the
+    /// expected group operations, the measured time per operation, the measured
+    /// `c_J`) and do not run the walk. For sizes where a full rho run does not
+    /// fit the budget; the prediction is the same one a full run reports.
+    pub rho_predict_only: bool,
 }
 
 /// Default cap on the factor base when the order must come from the
@@ -4061,6 +4071,8 @@ impl Default for RunParams {
             weight_cap: 0,
             decomp_fb_alpha: 0.0,
             decomp_fb: 0,
+            decomp_fold: false,
+            rho_predict_only: false,
         }
     }
 }
@@ -4685,6 +4697,16 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     // Factor base.
     let t = Instant::now();
     let ops0 = prep.curve.group_ops();
+    // `--decomp-fold`: one column per conjugate pair of places. The base is
+    // folded before it is limited, so a reduced base of `t` places becomes
+    // `t/2` columns covering the same x-coordinates.
+    let decomp_fold = is_decomp && params.decomp_fold && prep.m == 2;
+    let fb_unfolded_len = fb.len();
+    let fb = if decomp_fold {
+        fold_factor_base(prep.curve.field(), fb)
+    } else {
+        fb
+    };
     // A kept factor base is already ordered and limited.
     let fb_full = store.as_ref().map_or(fb.len(), |s| s.fb_full);
     // The decomposition source may use the GTTD reduced base: keep about
@@ -4696,7 +4718,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             Some(params.decomp_fb)
         } else if params.decomp_fb_alpha > 0.0 {
             let q = prep.curve.field().q_f64();
-            Some((q.powf(params.decomp_fb_alpha).ceil() as usize).max(g + 2))
+            let t = (q.powf(params.decomp_fb_alpha).ceil() as usize).max(g + 2);
+            Some(if decomp_fold { t.div_ceil(2).max(g + 2) } else { t })
         } else {
             None
         }
@@ -4793,6 +4816,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         max_trials: trial_budget,
         restart_every: 8,
         weight_cap: params.weight_cap,
+        fold_conjugate: decomp_fold,
         seed: params.seed,
     };
     let target = fb.len() + params.extra;
@@ -5512,7 +5536,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         // large-prime filter).
         let pred_by_degree: Vec<usize> = if is_decomp && by_degree.len() > 1 {
             let mut v = by_degree.clone();
-            v[1] = fb_full;
+            v[1] = if decomp_fold { fb_unfolded_len } else { fb_full };
             v
         } else {
             by_degree.clone()
@@ -5574,6 +5598,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                          smoothness tests); linear algebra is linear_algebra.stats.mulmods",
                 "factor_base_full": fb_full,
                 "factor_base_reduced": fb.len(),
+                "fold": decomp_fold,
+                "factor_base_unfolded_places": fb_unfolded_len,
                 "fb_alpha": params.decomp_fb_alpha,
                 "fb_absolute": params.decomp_fb,
                 "reduced_base": fb.len() < fb_full,
@@ -6166,6 +6192,18 @@ fn run_rho_only<C: IndexCalculusCurveExt + ElemJson>(
     });
     report["plan"] = Value::Null;
     report["index_calculus"] = Value::Null;
+    if params.rho_predict_only {
+        report["rho"] = json!({
+            "predict_only": true,
+            "prediction": plan.unwrap_or(Value::Null),
+        });
+        let cj = calibrate_cj(&prep.curve, prep.genus, params.seed);
+        report["field_ops"] = field_ops_json(None, &report["rho"], cj);
+        report["status"] = json!("predicted");
+        report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
+        report["notes"] = json!(["rho cost model only (--rho-predict-only): the walk was not run"]);
+        return Ok(report);
+    }
     report["rho"] = rho_section(&prep, &planted, params, plan)?;
     let cj = calibrate_cj(&prep.curve, prep.genus, params.seed);
     report["field_ops"] = field_ops_json(None, &report["rho"], cj);

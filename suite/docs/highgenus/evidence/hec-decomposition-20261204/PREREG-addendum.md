@@ -151,3 +151,42 @@ this addendum estimated as `group ops x c_J + decomposition cost x trials`.
 8. **Arm 2 relation cap (states what the code does).** Collection stops at three
    times the full degree-1 base; if the system is not solved by then, the cell
    is FAILED (a measured negative for that configuration), not retried.
+
+**Amendment 1a (2026-12-07, runner fix, before any run of it).** `decomp_ab.sh`
+read `REPLAY_SEEDS` with `${REPLAY_SEEDS:-...}`, which treats an explicitly
+empty value as unset and would have run an unwanted replay pass in the pilot.
+It now uses `${REPLAY_SEEDS-...}`. No protocol rule changes; no cell had been
+run.
+
+**Amendment 1b (2026-12-07, pilot stage only, written before any pilot output at
+nb = 42 or 44 was seen).** The pilot of Amendment 1 item 5 inherited the 1800 s
+per-run timeout. At nb 34-40 the one-large-prime configurations (L = 1) took
+5-10x as long as L = 2 at every size (for example nb 40: 232 s against 32 s),
+so at nb 42 and 44 they could cost hours only to confirm they lose. For nb >= 42
+the pilot-stage timeout is **600 s**; a configuration that times out is dropped
+for that nb (as a failed pilot run is under item 5). The argmin is unchanged
+unless every configuration exceeds 600 s, in which case the pilot is repeated at
+1800 s. This changes only how long the *pilot* waits. The measured cells keep the
+1800 s timeout and run **all six** configurations regardless, so a configuration
+dropped by the pilot is still measured and reported.
+
+**Amendment 1c (2026-12-07, after the pilot of Amendment 1 item 5 and before any
+measured cell).** Pilot result on the pilot seed only: the argmin is
+`arm2_a0.7_L2` at all six sizes, and total cost falls monotonically with alpha
+(0.6 > 0.667 > 0.7) at every size, so the **pre-registered grid edge is binding**:
+the pilot cannot tell where the optimum is. An Arm 2 tuned only to a grid whose
+boundary it sits on would be an unfair arm against a walk whose bound is chosen
+by the engine's own plan. Two changes, both made before any measured seed was run:
+
+1. **Grid extension (replaces the alpha set in Arms).** Add alpha in {0.75, 0.8}
+   with L = 2. The pilot is repeated for these two on the pilot seed, at all six
+   sizes, and the argmin over all configurations that ran is the headline Arm 2
+   per nb (same rule as item 5; measured seeds still never choose). The one-large-
+   prime configurations are not extended (they were 5-10x worse than L = 2 at every
+   pilot size).
+2. **Measured-cell budget (replaces the "run all six" sentence of Amendment 1b).**
+   L = 1 configurations are measured at nb <= 40 only (they finish there inside
+   the pilot budget) and are **not run** at nb 42 and 44, where in the pilot they
+   timed out at 600 s or took 304-470 s. "Not run (budget)" is reported as exactly
+   that, never as a negative or a positive. All L = 2 configurations, the walk,
+   Arm 1 and rho are measured at every size.

@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261204T0555Z-hec-weightcap-ab",
+  "latest_record": "20261207T0133Z-hec-decomposition-ab",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 52,
+    "measured": 53,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -1793,6 +1793,412 @@
         }
       ],
       "problem": "hec-g3-linear-algebra-dense-vs-wiedemann",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 112164000.0,
+      "latest": 112164000.0,
+      "latest_derived": {
+        "value_over_reference": 1.748266
+      },
+      "metric": "arm2_total_fmul_nb34",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.748266
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 64157300.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            106089000.0,
+            122434000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 112164000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 240985000.0,
+      "latest": 240985000.0,
+      "latest_derived": {
+        "value_over_reference": 1.950727
+      },
+      "metric": "arm2_total_fmul_nb36",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.950727
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 123536000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            209813000.0,
+            268140000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 240985000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 365285000.0,
+      "latest": 365285000.0,
+      "latest_derived": {
+        "value_over_reference": 1.57751
+      },
+      "metric": "arm2_total_fmul_nb38",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.57751
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 231558000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            342574000.0,
+            380783000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 365285000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 727742000.0,
+      "latest": 727742000.0,
+      "latest_derived": {
+        "value_over_reference": 1.609497
+      },
+      "metric": "arm2_total_fmul_nb40",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.609497
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 452155000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            717471000.0,
+            744054000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 727742000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 2174460000.0,
+      "latest": 2174460000.0,
+      "latest_derived": {
+        "value_over_reference": 2.374902
+      },
+      "metric": "arm2_total_fmul_nb42",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.374902
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 915600000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            2109910000.0,
+            2208810000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 2174460000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 4095260000.0,
+      "latest": 4095260000.0,
+      "latest_derived": {
+        "value_over_reference": 2.284689
+      },
+      "metric": "arm2_total_fmul_nb44",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.284689
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 1792480000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4072270000.0,
+            4351000000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 4095260000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1.92511,
+      "latest": 1.92511,
+      "latest_derived": {
+        "value_over_reference": 2.230574
+      },
+      "metric": "arm2_wall_s_nb34",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.230574
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 0.863056,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.87093,
+            2.06125
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 1.92511
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 5.153,
+      "latest": 5.153,
+      "latest_derived": {
+        "value_over_reference": 2.94474
+      },
+      "metric": "arm2_wall_s_nb36",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.94474
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 1.7499,
+          "reference_kind": "matched_rho",
+          "spread": [
+            3.71197,
+            5.56955
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 5.153
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 8.64455,
+      "latest": 8.64455,
+      "latest_derived": {
+        "value_over_reference": 2.547557
+      },
+      "metric": "arm2_wall_s_nb38",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.547557
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 3.39327,
+          "reference_kind": "matched_rho",
+          "spread": [
+            7.75984,
+            8.67764
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 8.64455
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 19.0501,
+      "latest": 19.0501,
+      "latest_derived": {
+        "value_over_reference": 2.936264
+      },
+      "metric": "arm2_wall_s_nb40",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.936264
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 6.48787,
+          "reference_kind": "matched_rho",
+          "spread": [
+            18.3172,
+            20.4973
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 19.0501
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 18.8914,
+      "latest": 18.8914,
+      "latest_derived": {
+        "value_over_reference": 1.545815
+      },
+      "metric": "arm2_wall_s_nb42",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.545815
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 12.221,
+          "reference_kind": "matched_rho",
+          "spread": [
+            18.8911,
+            19.83
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 18.8914
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 47.8803,
+      "latest": 47.8803,
+      "latest_derived": {
+        "value_over_reference": 1.789329
+      },
+      "metric": "arm2_wall_s_nb44",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.789329
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 26.7588,
+          "reference_kind": "matched_rho",
+          "spread": [
+            44.0638,
+            48.584
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 47.8803
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 0.4377,
+      "latest": 0.4377,
+      "latest_derived": {},
+      "metric": "rho_model_over_arm2_total_nb44",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {},
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 0.4377
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 6.547,
+      "latest": 6.547,
+      "latest_derived": {},
+      "metric": "walk_over_arm2_total_nb44",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {},
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 6.547
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
       "unit": "ratio"
     },
     {

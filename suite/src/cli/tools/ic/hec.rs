@@ -219,6 +219,15 @@ struct IcArgs {
     /// overrides --decomp-fb-alpha when set.
     #[arg(long, default_value_t = 0)]
     decomp_fb: usize,
+    /// Fold the hyperelliptic involution into the --relations decomposition
+    /// columns: one column per conjugate pair of places (log P̄ = −log P), about
+    /// half the columns and relations. Hyperelliptic curves only; off by default.
+    #[arg(long)]
+    decomp_fold: bool,
+    /// With `hec rho`: report the rho cost model only (expected group operations,
+    /// measured time per operation and c_J); do not run the walk.
+    #[arg(long)]
+    rho_predict_only: bool,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -467,6 +476,8 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         weight_cap: ic.weight_cap,
         decomp_fb_alpha: ic.decomp_fb_alpha,
         decomp_fb: ic.decomp_fb,
+        decomp_fold: ic.decomp_fold,
+        rho_predict_only: ic.rho_predict_only,
     })
 }
 
