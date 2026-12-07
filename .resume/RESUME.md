@@ -13,15 +13,12 @@ Order-14 automorphism fold of genus-3 point decomposition on y^2 = c(x^7 + a): s
 
 ## State
 
-Stage A and stage B finished on one host (204 runs, one 1800 s timeout: nb 48 measured negation-map `rho`, seed 3698599408). Summaries (`summary.json`, `summary_as_frozen.json`), supplement, tables, chart, report, README and the raw archive `ab14-runs.tar.gz` are committed in `suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/` on branch claude/upbeat-darwin-pckteq (head 03822020 or later). Result: F1, F2, F4 (both lower and robust at nb 40-52, registered headline sizes nb 48 and 52), F3, C, P1-P5 hold; F5 passes (the wall test against rhopa by only 0.0009); one cell not measured. The first independent fact-check found the supplement counting the factor-base counters twice; corrected and committed; a second fact-check of the changed parts was requested. Bench record `benchmarks/records/20261207T1155Z-hec-decomp-fold14-ab.json` has the 14 headline metrics and the raw archive but is still OPEN. No evidence PR is open yet (#2359-#2361 merged earlier).
+Order-14 fold study finished: stage A and B (204 runs, one 1800 s timeout), summaries, tables, report, README (two fact-check rounds applied), raw archive and the CLOSED bench record are on branch claude/upbeat-darwin-pckteq; evidence PR #2362 is open, marked ready for review and subscribed (head 0b8342a7 or later). ACTIVE line ticked. Result: F1, F2, F4 (both lower and robust at nb 40-52; headline sizes nb 48 total 0.134 / wall 0.082 of rhopa, nb 52 0.120 / 0.079), F3, C, P1-P5 hold; F5 wall test against rhopa passes by 0.0009 only; one cell not measured. Known red CI: S3-token checks (store, artifacts, records), pcc-gate on main, install.sh SC2016 shellcheck.
 
 ## Next steps
 
-1. Read the second fact-check; fix any discrepancy in README/report/tables (builders are in the evidence directory; README is generated from the committed tables by hand, edit it directly).
-2. `python3 tools/benchrec.py close benchmarks/records/20261207T1155Z-hec-decomp-fold14-ab.json --status measured --report <evidence>/report.pdf --svg <evidence>/fold14-chart.svg --summary '...'`, commit it.
-3. Tick the order-14 line in `docs/ACTIVE.md` (add the evidence PR number), refresh this note, `scripts/checkpoint.sh push` and `gate`.
-4. Open the evidence PR as a draft (body ends with the Run report: Model: resolve from the session; thinking level xhigh; run hash rh1-65bee09c9bf154a4; session ID session_01QejjAy9AkPZSfCDyU8LyWR; head commit), subscribe to its activity, mark it ready when checks that this change can affect are green or red only on the known S3/pcc-gate/shellcheck blockers.
-5. Next lever (own PREREG): relation collection is now two thirds of the wall at nb 52; candidates are batching inversions and a cheaper oracle for the orbit base; for curves without the automorphism the deck's plane-quartic Diem lines and cover-and-decomposition over F_(q^6).
+1. Handle PR #2362 events (subscribed): fix failures this change causes; do not comment on GitHub unless asked (the classifier denied a status comment and the large-file-ok label earlier).
+2. Next lever, own PREREG and own ACTIVE line + draft PR first: relation collection is two thirds of the wall at nb 52 (batch the per-relation inversions, cheaper oracle for the orbit base); for curves without this automorphism, the deck's plane-quartic Diem line relations, GHS covers, cover-and-decomposition over F_(q^6), an O~(q) write-up. Persistent research loop: a positive result does not end the objective either.
 
 ## Runs in flight
 
