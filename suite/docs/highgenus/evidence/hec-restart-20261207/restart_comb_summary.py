@@ -61,8 +61,10 @@ def parse_arm(arm):
 
 def strip(o):
     if isinstance(o, dict):
+        # Amendment 1 of PREREG.md: a string-valued key "predicted" (plan.predicted.predicted, human_seconds of the run's own timing) is dropped too.
         return {k: strip(v) for k, v in o.items()
-                if not (k in DROP or k == "seconds" or k.startswith("seconds_") or k.endswith("_seconds"))}
+                if not (k in DROP or k == "seconds" or k.startswith("seconds_") or k.endswith("_seconds")
+                        or (k == "predicted" and isinstance(v, str)))}
     if isinstance(o, list):
         return [strip(v) for v in o]
     return o

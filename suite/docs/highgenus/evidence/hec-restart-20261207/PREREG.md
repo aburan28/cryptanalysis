@@ -179,3 +179,11 @@ construction** (the comb consumes no randomness), which E0 checks; the streams o
 Explicit genus-3 addition formulas (a Cantor addition costs 234 products and 11 inversions in this engine and is one per trial, the other large cost), batching of inversions across
 walks, a pooled-restart variant (a different relation stream, which would need its own equivalence argument), a faster smoothness test, plane quartics (Diem line relations), GHS covers,
 cover-and-decomposition over F_(q⁶), an Õ(q) analysis (each its own pre-registration); multi-threaded collection; any curve other than `y² = c(x⁷ + a)`; the measured rho walks.
+
+## Amendment 1 (2026-12-07, before any pilot or measured run of this study)
+
+A dry run of `restart_comb_ab.sh` and `restart_comb_summary.py measured` on **non-study** seeds 11, 12, 13 at nb 40 with W = 4 (scratch directory, not a cell of this study,
+no result drawn from it) found one field the Gate's E0 list did not name: `plan.predicted.predicted`, a formatted seconds string (`human_seconds` of the run's own timing
+calibration). It was the only differing field in 2 of 3 walk pairs; every count (`relations.total`, trials, smooth, walks, duplicates, the matrix) was equal. **Replaces:** the removal list
+of the identity gate E0 gains "every key `predicted` whose value is a string". Nothing else changes; the dry run's other outputs (E0 holding in the 3 `f14` and 3 `f2` pairs, with
+`relations.group_ops` ratios about 0.51 and 0.42) are not used. The summarizer implements the amendment (`strip`).
