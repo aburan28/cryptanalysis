@@ -50,13 +50,10 @@ jobs:
           --self-test
       - name: Verify pinned crypto analysis crate
         run: tools/bootstrap_crypto_analysis_core.sh
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: '1.87.0'
-          components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: suite
+      - name: Install the suite MSRV toolchain
+        run: |
+          rustup toolchain install 1.87.0 --profile minimal --component clippy --component rustfmt
+          rustup default 1.87.0
       - name: Check exact mirrored source formatting
         working-directory: suite
         run: |
