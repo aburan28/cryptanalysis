@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/nist-p224-training-fixtures-20261207",
+  "branch_key": "codex__nist-p224-training-fixtures-20261207",
+  "head": "38b9847cff4519053d77677d9b978413f2ac2ddb",
+  "upstream": "",
+  "unpushed_commits": 5,
+  "worktree": "/workspace/workspace-root/repos/cryptanalysis",
+  "host": "7f15e900f30b",
+  "user": "agent",
+  "created_utc": "20261207T221000Z",
+  "stamp": "20261207T221000Z-38b9847cff45",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-training-fixtures-20261207:snapshots/20261207T221000Z-38b9847cff45/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__nist-p224-training-fixtures-20261207/20261207T221000Z-38b9847cff45",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-training-fixtures-20261207:snapshots/20261207T221000Z-38b9847cff45/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__nist-p224-training-fixtures-20261207"
+  }
+}
