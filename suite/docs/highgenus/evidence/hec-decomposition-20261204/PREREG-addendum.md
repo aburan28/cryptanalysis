@@ -157,3 +157,15 @@ read `REPLAY_SEEDS` with `${REPLAY_SEEDS:-...}`, which treats an explicitly
 empty value as unset and would have run an unwanted replay pass in the pilot.
 It now uses `${REPLAY_SEEDS-...}`. No protocol rule changes; no cell had been
 run.
+
+**Amendment 1b (2026-12-07, pilot stage only, written before any pilot output at
+nb = 42 or 44 was seen).** The pilot of Amendment 1 item 5 inherited the 1800 s
+per-run timeout. At nb 34-40 the one-large-prime configurations (L = 1) took
+5-10x as long as L = 2 at every size (for example nb 40: 232 s against 32 s),
+so at nb 42 and 44 they could cost hours only to confirm they lose. For nb >= 42
+the pilot-stage timeout is **600 s**; a configuration that times out is dropped
+for that nb (as a failed pilot run is under item 5). The argmin is unchanged
+unless every configuration exceeds 600 s, in which case the pilot is repeated at
+1800 s. This changes only how long the *pilot* waits. The measured cells keep the
+1800 s timeout and run **all six** configurations regardless, so a configuration
+dropped by the pilot is still measured and reported.
