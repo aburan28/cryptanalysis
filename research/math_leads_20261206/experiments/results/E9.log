@@ -1,0 +1,4 @@
+Dk=-43 p=4703 t=137 curve y^2=x^3+-3x+8 #E=4567
+  E(F_p) order == Norm(pi-1) == p+1-t: True
+  group structure: (4567,)
+  End disc = t^2-4p = Dk (maximal order), so (pi-1) kills E(F_p)
