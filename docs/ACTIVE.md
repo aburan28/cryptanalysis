@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Run fixed IC collection continuously by default (Codex, started 2026-12-07, branch fix/fixed-ic-continuous)
+
 - [x] Show fixed IC pair throughput (Codex, started 2026-12-07, branch feat/fixed-ic-pair-rate) PR #2386
 
 - [x] Fix fixed IC pair budget defaults (Codex, started 2026-12-07, branch fix/fixed-ic-pair-budget) PR #2383
