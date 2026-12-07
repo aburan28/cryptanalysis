@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Extend Shor coordinate arithmetic through 521 bits, including u256 and 512-bit curves (Codex, started 2026-12-07, branch codex/shor-wide-coordinates-20261207).
+
 - [x] Run fixed IC collection continuously by default (Codex, started 2026-12-07, branch fix/fixed-ic-continuous) PR #2388
 
 - [x] Show fixed IC pair throughput (Codex, started 2026-12-07, branch feat/fixed-ic-pair-rate) PR #2386
