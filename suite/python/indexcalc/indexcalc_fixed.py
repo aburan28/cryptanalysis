@@ -365,19 +365,23 @@ class Campaign:
 
     def buildPairs(self, budget):
         """Build at most budget candidate pairs; each chunk and cursor commit together."""
-        require(type(budget) is int and budget >= 0, 'pair budget must be nonnegative')
+        require(budget is None or (type(budget) is int and budget >= 0), 'pair budget must be nonnegative')
         size = len(self.points)
         with self.ledger.phase('pair_table'):
             state = self.meta('pair_state') or {'i': 0, 'j': 0, 'serial': 0, 'hash': '0' * 64}
             if state['serial']:
                 self.progress('verifying pair checkpoint', force=True)
             self.checkPairs(state)
+            total = size * (size + 1) // 2
+            considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
+            if budget is None:
+                budget = total - considered
             if state['i'] == size:
                 self.uses['pair_table_loads'] += 1
                 return True
             done = 0
             if budget:
-                self.progress('building pairs', force=True)
+                self.progress('building pairs', force=True, detail=f' ({100 * considered / total:.2f}% of pair candidates)')
             def candidateChunks():
                 i, j = state['i'], state['j']
                 remaining = budget
@@ -410,7 +414,8 @@ class Campaign:
                         done += 1
                         self.uses['pair_candidates_built'] += 1
                     self.put('pair_state', state)
-                self.progress('building pairs')
+                considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
+                self.progress('building pairs', detail=f' ({100 * considered / total:.2f}% of pair candidates)')
 
             if self.workers == 1:
                 for chunk in candidateChunks():
@@ -438,6 +443,9 @@ class Campaign:
                         for results, counts in pool.map(computePairChunk, batch):
                             self.ledger.counts.update(counts)
                             commit(results)
+            if done:
+                considered = state['i'] * size - state['i'] * (state['i'] - 1) // 2 + state['j'] - state['i']
+                self.progress('building pairs', force=True, detail=f' ({100 * considered / total:.2f}% of pair candidates)')
             return state['i'] == size
 
     def checkPairs(self, state):
@@ -738,7 +746,7 @@ class Campaign:
         require(stage in ('select', 'pairs', 'collect', 'logs', 'solve', 'all', 'status'), 'invalid stage')
         require(type(attempts) is int and 0 <= attempts <= 1000000, 'attempt budget must be between 0 and 1000000')
         require(math.isfinite(seconds) and 0 < seconds <= 3600, 'solver budget must be between 0 and 3600 seconds')
-        require(type(pairBudget) is int and 0 <= pairBudget <= 10000000, 'pair budget must be between 0 and 10000000')
+        require(pairBudget is None or (type(pairBudget) is int and pairBudget >= 0), 'pair budget must be nonnegative')
         report = {'schema_version': 1, 'operation': 'fixed', 'stage': stage,
                   'status': 'stopped', 'identity': self.params.identity, 'degree': self.params.onb.m,
                   'subgroup_order': str(self.params.prime), 'orbit_columns': len(self.reps),
@@ -803,7 +811,7 @@ def main():
     parser.add_argument('--solver', choices=['pairs', 'sat', 'learned'], default='pairs')
     parser.add_argument('--selector-model', help='JSON model trained on matched natural-query panels')
     parser.add_argument('--attempts', type=int, default=32)
-    parser.add_argument('--pair-budget', type=int, default=10000)
+    parser.add_argument('--pair-budget', type=int)
     parser.add_argument('--query-seconds', type=float, default=.25)
     parser.add_argument('--progress-every', type=int, default=0)
     parser.add_argument('--workers', type=int, default=1)
@@ -821,6 +829,9 @@ def main():
             with Campaign(document, args.dir, args.solver, selectorModel=args.selector_model,
                           progress_every=progress_every, workers=args.workers) as campaign:
                 report = campaign.run(args.stage, args.attempts, args.pair_budget, args.query_seconds)
+    except KeyboardInterrupt:
+        print('[ic fixed] interrupted; committed work is saved', file=sys.stderr, flush=True)
+        return 130
     except (ValueError, OSError, sqlite3.Error, RuntimeError) as error:
         report = {'schema_version': 1, 'operation': 'fixed', 'status': 'error', 'message': str(error)}
         if args.stage == 'status' and isinstance(error, TargetOutsideSubgroup):

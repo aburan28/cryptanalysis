@@ -214,6 +214,16 @@ class FixedTests(unittest.TestCase):
             with fixed.Campaign(document, parallel, workers=1) as campaign:
                 self.assertTrue(campaign.buildPairs(0))
 
+    def test_unlimited_and_large_pair_budgets(self):
+        document, _ = fixture(9, seed=1009)
+        with tempfile.TemporaryDirectory() as directory:
+            with fixed.Campaign(document, directory, workers=2) as campaign:
+                self.assertFalse(campaign.buildPairs(7))
+            with fixed.Campaign(document, directory, workers=2) as campaign:
+                self.assertTrue(campaign.buildPairs(None))
+            with fixed.Campaign(document, directory) as campaign:
+                self.assertEqual(campaign.run(stage='pairs', pairBudget=100000000000)['status'], 'complete')
+
     def test_direct_target_mode_without_precomputed_logs(self):
         document, expected = fixture(9, seed=1013)
         with tempfile.TemporaryDirectory() as directory:
