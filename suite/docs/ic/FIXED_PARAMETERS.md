@@ -142,6 +142,16 @@ flowchart LR
     W --> S["Residual Q − (Q + P) = −P<br/>Mismatch"]
 ```
 
+## Live progress
+
+Work stages print the current phase, elapsed time, and committed pair, attempt,
+and relation counts to stderr by default. Updates appear at phase changes and
+about every five seconds as work commits. Slow operations can delay an update
+until the next checkpoint. With `--json`, stdout still contains one final
+report. Use `--progress-every SECONDS` to change the interval or
+`--progress-every 0` to turn off progress output. The `status` and `preflight`
+stages return a single report.
+
 ## What is stored
 
 `campaign.sqlite3` is the durable record, with full SQLite transactions and

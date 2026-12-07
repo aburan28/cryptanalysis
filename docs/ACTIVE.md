@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Stream local fixed IC progress in the CLI (Codex, started 2026-12-07, branch feat/fixed-ic-progress)
+- [x] Stream local fixed IC progress in the CLI (Codex, started 2026-12-07, branch feat/fixed-ic-progress) PR #2369
 
 - [x] Default fixed IC to the checked-in ECC2K-130 profile (Codex, started 2026-12-07, branch fix/ecc2k130-default-profile) PR #2366
 - [ ] CI green without the artifact store: `pcc-gate` and `records` fail on every PR at their AWS/S3 steps (expired `ARTIFACTS_AWS_*` key: `InvalidAccessKeyId` on the pcc claim-input pull, `invalid security token` on the bench-records S3 credential configure), and because those steps sit mid-job the failure cascade-skips the real governance after them (verify-all, the `[pcc:ID]` PR-prose lint and pcc self-tests in pcc-gate; the record-completeness + progress-report check in bench-records). Neutralize only the S3/credential steps so they degrade gracefully when the key is absent/invalid while everything that does not need the store keeps gating, without touching the shared-code-locked pcc.py/benchrec.py: the claim-input pull warns and sets an output instead of failing, verify-all gates when the store is reachable and is advisory only when it is not, and the bench-records S3-existence check (`--verify-s3`) runs only with valid creds while Tool tests / paired-comparison / record + progress-report completeness always gate. The fix strengthens the current state, where the broken key disables those gates entirely by skipping them (owner request 2026-12-05; Claude Code, started 2026-12-07, branch claude/loving-gates-frld4m) [pcc:unverified]
