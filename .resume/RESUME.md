@@ -41,7 +41,7 @@ ECDLP speedup claim is in scope for this run. [pcc:unverified]
 
 - Repository: `/workspace/workspace-root/repos/cryptanalysis`
 - Branch: `codex/nist-p224-additive-ladder-20261130`
-- Draft PR: #2211
+- Draft PR: #2345
 - Current implementation head: `d5478d11b`; it adds coordinate-only
   `P,Q,P+Q,2P` source fixtures, a four-system Tian exporter, fail-closed
   Groebner/root import, exact eleven-equation/Kummer/good-image replay, and
@@ -654,7 +654,7 @@ commit and push PR #2208, then inspect its hosted 30-minute replay.
 
 ## Additive-ladder continuation, 2026-12-07
 
-Branch `codex/nist-p224-additive-ladder-20261130`, draft PR #2211, retained
+Branch `codex/nist-p224-additive-ladder-20261130`, draft PR #2345, retained
 checkpoint `snapshots/20261207T023837Z-4670d9517ad7/`.  Four exact Tian
 systems for coordinate-only fixtures `P`, `Q`, `P_plus_Q`, and `two_P` were
 solved with Julia 1.11.7, Nemo 0.57.2, and Groebner 0.10.12 in
@@ -726,7 +726,7 @@ NIST genus-three suite then passed 81 tests in 1239.511 seconds with exactly
 one expected skip for the optional `python-flint` exact-replay backend. No
 mathematical, artifact-binding, scope, mutation, Kummer, P-224, or P-256
 control failed. Next run repository static/prepush checks, commit this final
-resume record, push/checkpoint, and inspect draft PR #2211. [pcc:unverified]
+resume record, push/checkpoint, and inspect draft PR #2345. [pcc:unverified]
 
 ## Stop and success conditions
 
