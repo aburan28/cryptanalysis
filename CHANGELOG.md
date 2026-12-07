@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.31](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.30...cryptanalysis-v0.1.31) (2026-12-07)
+
+
+### Bug Fixes
+
+* allow fixed IC pair construction to complete ([547f29a](https://github.com/isogeny-labs/cryptanalysis/commit/547f29a0b7241d53d0a1bcc901f97da61a9fe12c))
+* let fixed IC finish pair construction by default ([f7c37e1](https://github.com/isogeny-labs/cryptanalysis/commit/f7c37e1ab2774dc59e9803be52e4eebf1310fcbd))
+
 ## [0.1.30](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.29...cryptanalysis-v0.1.30) (2026-12-07)
 
 
