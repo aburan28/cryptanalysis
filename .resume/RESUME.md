@@ -10,16 +10,14 @@ Relation walks restart every 8 smooth hits from a fresh `alpha*D1 + beta*D2` com
 `suite/docs/highgenus/evidence/hec-restart-20261207/PREREG.md` (frozen before any pilot or measured run), runner `restart_comb_ab.sh`, summarizer `restart_comb_summary.py`. Code at commits `334b6c71` and `c21c3678`. Master seed `0xd968d16d50670682`; measured seeds 1481574727, 3853519789, 2939532753; pilot seeds 964465301, 965511587, 1742937189. Sizes nb 40, 44, 48, 52 (walk at 40, 44). Window W by the pilot rule (min of summed `relations.group_ops` over nb 40, 48, 52 on the f14 arm, w >= 2).
 
 ## State
-Done: scouting (disclosed in PREREG), code, two unit tests, regression check (new binary with the comb off reproduces every non-timing field of an archived order-14 run), PREREG, runner, summarizer written. Not yet: pilot, measured runs, evidence README, bench record, report. Predecessor evidence is in `suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/` (merged).
+Done: scouting (disclosed in PREREG), code, two unit tests, regression check, PREREG + Amendment 1, runner, summarizer, resume checkpoint, bench record opened, PRs: tracking #2363 (merged, line only), code + PREREG #2365 (draft). Pilot done (seed 964465301, nb 40/48/52, windows 0,2,3,4,5,6,8, E0 held for all vs w0): summed `relations.group_ops` by w = 2:2188119, 3:1982264, 4:1853127, 5:1750115, 6:1688198, 8:1661691, so **W = 8** by the frozen rule. Pilot raw data: `/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/restart/pilot` (runs.tsv, JSONs, pilot_summary.json); lost if the container is reclaimed, then rerun the pilot (deterministic group-op counts) or take W = 8 from here. Not yet: measured stage, evidence README, report, bench record close.
 
 ## Next steps
-1. `python3 tools/benchrec.py init ...` for the study (one record), then build `cd suite && cargo build --release --bin ca-ic` and note the sha256.
-2. Pilot: `cd suite/docs/highgenus/evidence/hec-restart-20261207 && ARMS="f14_w0 f14_w2 f14_w3 f14_w4 f14_w5 f14_w6 f14_w8" NBS="40 48 52" SEEDS=964465301 REPLAY_SEEDS= bash restart_comb_ab.sh <out>/pilot`, then `python3 -I restart_comb_summary.py pilot <out>/pilot`.
-3. Measured: `W=<w> bash restart_comb_ab.sh <out>/measured` (serial, nothing else running; about 1 h), then `python3 -I restart_comb_summary.py measured <out>/measured --window <w> --json summary.json --md tables.md`.
-4. Evidence README (verdicts in the PREREG wording, caveats), archive the raw JSONs, close the bench record, tick the ACTIVE line, mark PR #2363 ready, fact-check by a separate agent.
+1. Wait for the measured stage (do not run anything else meanwhile); then summarize (command under Runs in flight), `--as-frozen` too.
+2. Evidence README (verdicts in the PREREG wording, caveats), archive raw JSONs (`restart-runs.tar.gz`, committed; note the S3 blocker and `large-file-ok`), report PDF + chart if time, bench record metrics + close, tick the ACTIVE line, evidence PR (new draft), lint the PR body with `printf '%s' "$(cat body)" | python3 tools/pcc/pcc.py lint-prose --stdin` first, fact-check by a separate agent.
 
 ## Runs in flight
-none
+Measured stage launched 2026-12-07 about 19:00 UTC: `python3 tools/benchrec.py run $BENCHREC -- env W=8 bash suite/docs/highgenus/evidence/hec-restart-20261207/restart_comb_ab.sh /tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/restart/measured` (BENCHREC=benchmarks/records/20261207T1844Z-hec-restart-ab.json), serial, single thread, about 1 h (pass 1 three seeds, pass 2 replay of seed 1). Resumable: rerun the same command, finished cells are skipped. Check: `tail runs.tsv` in the out dir. Collect: `python3 -I restart_comb_summary.py measured <out>/measured --window 8 --json summary.json --md tables.md`.
 
 ## Stop and success conditions
 Stop after the measured stage and the evidence PR. Success: the PREREG's H1 claim holds and is robust at the registered sizes; a failure of E0 or of the wall test is reported as such. The persistent research loop continues afterwards (explicit genus-3 addition formulas, batched inversions, plane-quartic Diem line relations, GHS covers).
