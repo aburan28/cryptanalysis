@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Mirror the exact F5 plane-quartic Picard transfer adapter and fixture custody from crypto, preserving source parity, mutation checks, and the boundary that this is same-implementation replay rather than an independent divisor-map oracle (Codex, started 2026-12-07, branch codex/plane-quartic-transfer-mirror-20261207).
+
 - [x] Verify existing ECC2K-130 pair checkpoints in Rust (Codex, started 2026-12-07, branch feat/ecc2k130-native-checkpoint-reader) PR #2394
 
 - [x] Extend Shor coordinate arithmetic through 521 bits, including 256-bit and 512-bit curves (Codex, started 2026-12-07, branch codex/shor-wide-coordinates-20261207, PR #2390): nine-limb coordinate type backed by BigUint arithmetic; P-256, brainpoolP512r1, P-521 and Ed25519 checks passed. [pcc:unverified]
