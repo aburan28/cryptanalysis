@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.34](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.33...cryptanalysis-v0.1.34) (2026-12-07)
+
+
+### Features
+
+* mirror plane quartic Picard transfer ([6fcaef9](https://github.com/isogeny-labs/cryptanalysis/commit/6fcaef9e63c5d55796e405a3141082112e66a705))
+
 ## [0.1.33](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.32...cryptanalysis-v0.1.33) (2026-12-07)
 
 
