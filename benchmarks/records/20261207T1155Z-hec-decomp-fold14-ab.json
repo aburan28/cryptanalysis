@@ -1,6 +1,6 @@
 {
   "branch": "claude/upbeat-darwin-pckteq",
-  "closed_utc": null,
+  "closed_utc": "2026-12-07T18:03:29+00:00",
   "commands": [
     {
       "argv": [
@@ -300,14 +300,16 @@
   ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/report.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "suite/docs/highgenus/evidence/hec-decomp-fold14-20261207/fold14-chart.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "hec-decomp-fold14-ab",
-  "status": "open",
-  "summary": "",
+  "status": "measured",
+  "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
   "validation": null
 }
