@@ -1,0 +1,33 @@
+{
+  "branch": "claude/upbeat-darwin-pckteq",
+  "closed_utc": null,
+  "commands": [],
+  "commit": "5d2f3d724bc067ca061ec00fcc97fd8d97892119",
+  "commit_dirty": false,
+  "created_utc": "2026-12-07T18:44:15+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39"
+  },
+  "id": "20261207T1844Z-hec-restart-ab",
+  "metrics": [],
+  "problem": "hec-g3-relation-restart-comb-ab",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-restart-ab",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
