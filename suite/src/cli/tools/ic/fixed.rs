@@ -30,7 +30,22 @@ pub struct FixedArgs {
     pub params: Option<PathBuf>,
     /// Durable run directory. The named ECC2K-130 profile defaults to $HOME/runs/ecc2k130.
     #[arg(long, required_unless_present = "curve")]
-    pub dir: Option<PathBuf>,
+    dir: Option<PathBuf>,
+    #[command(flatten)]
+    options: CampaignOptions,
+}
+
+#[derive(Args, Clone)]
+pub struct NamedArgs {
+    /// Durable run directory. Defaults to $HOME/runs/ecc2k130.
+    #[arg(long)]
+    dir: Option<PathBuf>,
+    #[command(flatten)]
+    options: CampaignOptions,
+}
+
+#[derive(Args, Clone)]
+struct CampaignOptions {
     /// Use status to check subgroup membership and candidate scalars. The all stage
     /// also attempts target-specific relations when base logs are incomplete.
     #[arg(long, default_value = "all", value_parser = ["preflight", "select", "pairs", "collect", "logs", "solve", "all", "status"])]
@@ -101,8 +116,18 @@ fn native_preflight() -> Result<Value, String> {
     }))
 }
 
+pub fn run_named(args: NamedArgs) -> Result<Value, String> {
+    run(FixedArgs {
+        curve: Some(FixedCurve::Ecc2k130),
+        params: None,
+        dir: args.dir,
+        options: args.options,
+    })
+}
+
 pub fn run(args: FixedArgs) -> Result<Value, String> {
-    if args.stage == "preflight" {
+    let options = args.options;
+    if options.stage == "preflight" {
         if let Some(params) = &args.params {
             if !exact_ecc2k130_document(params)? {
                 return Err(
@@ -149,9 +174,9 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
             script.display()
         ));
     }
-    let mut command = Command::new(&args.python);
+    let mut command = Command::new(&options.python);
     command.arg(script);
-    if let Some(model) = &args.selector_model {
+    if let Some(model) = &options.selector_model {
         command.arg("--selector-model").arg(model);
     }
     let result = command
@@ -160,24 +185,24 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
         .arg("--dir")
         .arg(&dir)
         .arg("--stage")
-        .arg(&args.stage)
+        .arg(&options.stage)
         .arg("--solver")
-        .arg(&args.solver)
+        .arg(&options.solver)
         .arg("--attempts")
-        .arg(args.attempts.to_string())
+        .arg(options.attempts.to_string())
         .arg("--pair-budget")
-        .arg(args.pair_budget.to_string())
+        .arg(options.pair_budget.to_string())
         .arg("--query-seconds")
-        .arg(args.query_seconds.to_string())
+        .arg(options.query_seconds.to_string())
         .arg("--progress-every")
-        .arg(args.progress_every.to_string())
+        .arg(options.progress_every.to_string())
         .stdin(Stdio::null())
         .stderr(Stdio::inherit())
         .output()
         .map_err(|e| {
             format!(
                 "could not run fixed workflow with {}: {e}",
-                args.python.display()
+                options.python.display()
             )
         })?;
     let mut report: Value = serde_json::from_slice(&result.stdout).map_err(|e| {

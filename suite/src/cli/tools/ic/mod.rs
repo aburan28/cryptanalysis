@@ -30,7 +30,7 @@ use std::{
     about = "Curve inspection and synthetic index-calculus research"
 )]
 #[command(
-    long_about = "Inspect named/custom curves, generate reproducible known-answer fixtures, run the toy index-calculus pipeline, compare factor-base candidates, or search for high-yield factor bases. Bare ic runs the default synthetic example. A bare curve name (for example ic ecc2k-130 or ic p224) performs inspection only. Use ic submit ecc2k130 to start or resume the built-in fixed run locally. The fixed subcommand also accepts explicit K_0 parameters and points with full-width coordinates. The prime subcommand runs prime-field index calculus by curve type (generic, as P-192/P-224; j0, as secp256k1) on a scaled-down curve of that type. The auxiliary subcommand accepts public Mersenne-prime instances with low-degree auxiliary maps, a direct IC control without maps, and an optional strong rho reference."
+    long_about = "Inspect named/custom curves, generate reproducible known-answer fixtures, run the toy index-calculus pipeline, compare factor-base candidates, or search for high-yield factor bases. Bare ic runs the default synthetic example. A bare curve name (for example ic ecc2k-130 or ic p224) performs inspection only. Use ic run ecc2k130 to start or resume the built-in fixed run locally. The fixed subcommand also accepts explicit K_0 parameters and points with full-width coordinates. The prime subcommand runs prime-field index calculus by curve type (generic, as P-192/P-224; j0, as secp256k1) on a scaled-down curve of that type. The auxiliary subcommand accepts public Mersenne-prime instances with low-degree auxiliary maps, a direct IC control without maps, and an optional strong rho reference."
 )]
 pub struct Cli {
     #[command(subcommand)]
@@ -53,8 +53,8 @@ enum Action {
     List,
     /// Validate mathematical parameters; never solve an imported target.
     Inspect(InspectArgs),
-    /// Run the pipeline on an internally generated known-answer instance.
-    Run(experiment::RunArgs),
+    /// Run a named fixed profile or a synthetic known-answer instance.
+    Run(RunArgs),
     /// Generate a reproducible parameter JSON with a random known-answer point.
     Generate(experiment::GenerateArgs),
     /// Compare bounded factor-base candidates using training and holdout fixtures.
@@ -68,7 +68,7 @@ enum Action {
     /// Run or resume a staged select → collect → logs → solve pipeline from a parameter file (or act as a collection worker).
     Workflow(workflow::WorkflowArgs),
     /// Run or resume a local fixed index-calculus campaign.
-    #[command(visible_alias = "submit")]
+    #[command(alias = "submit")]
     Fixed(fixed::FixedArgs),
     /// Charge index calculus against rho analytically: what one decomposition may cost.
     Budget(budget::BudgetArgs),
@@ -93,6 +93,21 @@ enum Action {
     /// Hyperelliptic (genus 2–32 and up to 64) and plane-quartic / superelliptic index calculus on planted known-answer instances: models, inspect, instance, run (with --rho), rho, sweep.
     Hec(hec::HecArgs),
 }
+#[derive(Args)]
+struct RunArgs {
+    #[command(subcommand)]
+    profile: Option<NamedRun>,
+    #[command(flatten)]
+    experiment: experiment::RunArgs,
+}
+
+#[derive(Subcommand)]
+enum NamedRun {
+    /// Start or resume the local ECC2K-130 campaign.
+    #[command(name = "ecc2k130", aliases = ["ecc2k-130", "ECC2K130", "ECC2K-130"])]
+    Ecc2k130(fixed::NamedArgs),
+}
+
 #[derive(Args)]
 #[group(required = true, multiple = false)]
 struct InspectArgs {
@@ -149,7 +164,15 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::Zp(args)) => crate::cli::ic::solve_zp(args)
             .and_then(|r| serde_json::to_value(r).map_err(|e| e.to_string())),
         Some(Action::Hec(args)) => hec::run(args.clone()),
-        Some(Action::Run(args)) => experiment::run(args.clone(), cli.json),
+        Some(Action::Run(args)) => match &args.profile {
+            Some(NamedRun::Ecc2k130(profile)) => {
+                if args.experiment != experiment::RunArgs::default() {
+                    return Err("synthetic options cannot be combined with a named run".into());
+                }
+                fixed::run_named(profile.clone())
+            }
+            None => experiment::run(args.experiment.clone(), cli.json),
+        },
         None => {
             if let Some(name) = &cli.profile {
                 inspect(InspectArgs {

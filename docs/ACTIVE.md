@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Route named fixed index calculus through the run command (Codex, started 2026-12-07, branch fix/named-ic-run-command)
+- [x] Route named fixed index calculus through the run command (Codex, started 2026-12-07, branch fix/named-ic-run-command) PR #2375
 - [ ] math_leads genus 2-9 / Igusa / isogeny round (OpenCode, started 2026-12-07, branch research/math-leads-g2-20261207): land the muse-generated genus round (36 leads, 18 judged keeps — Richelot double walks on the crater, Humbert-surface heights, Hurwitz-Prym covers, Howe-Lehavi (3,3)-gluing, Kani-Rosenhain anti-isometry, quartic-CM crater sizes) with the tier caveat: re-judge and complete dev rows on mythos after the 2027-01-01 quota reset. Exploratory; [pcc:unverified].
 - [ ] math_leads batch 4 (OpenCode, started 2026-12-07, branch research/math-leads-batch4-20261207): run the log-enabler-unblocked experiments — additive-energy closure of the log-image set, Katz-convolution sparse DFT of the factor-base indicator, sixth-moment 3-coverage of interval bases — and price the between-curve crater leads (Vélu step cost, j-step cost) against the exact crater parameters. Exploratory; selection support only; no speed claim.
 

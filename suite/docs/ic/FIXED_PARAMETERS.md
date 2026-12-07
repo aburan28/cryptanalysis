@@ -19,7 +19,7 @@ the group. Replaying an existing relation does not count as new rank.
 Start or resume the built-in ECC2K-130 campaign by name.
 
 ```sh
-crax ic submit ecc2k130
+crax ic run ecc2k130
 ```
 
 This runs in your terminal and saves its state under `$HOME/runs/ecc2k130`.
@@ -31,9 +31,9 @@ To validate the profile, initialize the database, or inspect saved progress,
 choose a stage explicitly.
 
 ```sh
-crax ic submit ecc2k130 --stage preflight --json
-crax ic submit ecc2k130 --stage select --json
-crax ic submit ecc2k130 --stage status --json
+crax ic run ecc2k130 --stage preflight --json
+crax ic run ecc2k130 --stage select --json
+crax ic run ecc2k130 --stage status --json
 ```
 
 A source build from the `suite` directory also supports
@@ -60,11 +60,13 @@ and
 Build a bounded number of new pair candidates and save the cursor:
 
 ```sh
-crax ic submit ecc2k130 --stage pairs --pair-budget 10000 --json
+crax ic run ecc2k130 --stage pairs --pair-budget 10000 --json
 ```
 
-Repeat to continue construction. `pair_budget` means the table is incomplete;
-the CLI exits unsuccessfully and retains the committed work. Only a complete
+Repeat to continue construction. `pair_budget` means the invocation reached
+its pair-candidate limit before the table was complete. The CLI exits with
+status 1 and retains the committed work. Pairs that sum to the identity consume
+a candidate slot and are omitted from the table. Only a complete
 pair table can certify that an exhaustive query has no decomposition. Table
 construction uses SQLite on disk, so it does not allocate all pair entries in
 RAM. This first implementation stores every admissible signed pair and all
