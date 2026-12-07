@@ -59,16 +59,16 @@ for t in [
 y -= 2 * mm
 line("What drives the crossover", 11, 6, "Helvetica-Bold")
 for t in [
-    "The walk's dense linear-algebra core: LA is 98-99% of its counted products at nb 42 and 44 and jumps 10x from",
-    "nb 40 to 42. Arm 2's sparse system (mean row weight about 3 against about 24) avoids it; its cost is large-prime",
-    "collection (F_q products, 56-93% of its total). Arm 1 scales like q^2 (slope 1.98), as Gaudry predicts.",
+    "The walk's linear algebra is 98.7-99.2% of its counted products at nb 42 and 44 and jumps 9.8x from nb 40 to 42,",
+    "when its solver switches from a dense core to a Wiedemann finish. Arm 2's LA is 12-28x smaller there but is not",
+    "avoided (45% and 24% of its total); its cost is large-prime collection. Arm 1 scales like q^2 (slope 1.98).",
 ]:
     line(t, 9, 4.6)
 y -= 2 * mm
 line("Caveats", 11, 6, "Helvetica-Bold")
 for t in [
     "One family (y^2 = x^7 + a), 3 seeds, nb <= 44, one shared container; mixed unit (F_q product vs Z/N multiplication);",
-    "walk = engine default; the alpha pilot ran on one seed and chooses by total. Raw runs: ab-runs.tar.gz. See README.md.",
+    "walk = engine default; the alpha pilot ran on one seed and chooses by total (L=1 not run at nb 42, 44). Raw: ab-runs.tar.gz.",
 ]:
     line(t, 9, 4.6)
 c.showPage(); c.save(); print("wrote", OUT)
