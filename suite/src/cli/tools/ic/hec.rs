@@ -224,6 +224,13 @@ struct IcArgs {
     /// half the columns and relations. Hyperelliptic curves only; off by default.
     #[arg(long)]
     decomp_fold: bool,
+    /// Fold the order-14 automorphism (x, y) -> (zeta7 x, -y) into the
+    /// --relations decomposition columns: one column per orbit of 14 places,
+    /// class(sigma^k P) = mu^k class(P) mod N, about a fourteenth of the columns
+    /// and relations. y^2 = f(x) with f(zeta7 x) = f(x) (x^7 + a), q = 1 mod 7,
+    /// prime group order; refused with the reason otherwise. Off by default.
+    #[arg(long)]
+    decomp_fold14: bool,
     /// With `hec rho`: report the rho cost model only (expected group operations,
     /// measured time per operation and c_J); do not run the walk.
     #[arg(long)]
@@ -477,6 +484,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         decomp_fb_alpha: ic.decomp_fb_alpha,
         decomp_fb: ic.decomp_fb,
         decomp_fold: ic.decomp_fold,
+        decomp_fold14: ic.decomp_fold14,
         rho_predict_only: ic.rho_predict_only,
     })
 }

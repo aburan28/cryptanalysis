@@ -30,6 +30,7 @@
 //! smoothness rate, and the linear-algebra wall time; no speed claim.
 
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
+use std::sync::Arc;
 use std::time::Instant;
 
 use num_bigint::{BigInt, BigUint};
@@ -42,6 +43,7 @@ use rayon::prelude::*;
 use super::cantor::{Divisor, HyperellipticCurve};
 use super::fp::{is_prime_u64, Fp};
 use super::kummer::{Ideal, SuperellipticCurve};
+use super::orbit::OrbitFold;
 use super::poly::Poly;
 use super::rho::{mod_inverse, random_below};
 use super::{HgError, JacobianGroup};
@@ -294,6 +296,13 @@ pub struct IcParams {
     /// (see [`canonical_place`]) and the factor base must be the folded one
     /// ([`fold_factor_base`]). Off by default.
     pub fold_conjugate: bool,
+    /// Decomposition relations only: fold the order-14 automorphism
+    /// `σ = ι∘ρ` (see [`super::orbit`]) into the columns. Every degree-1 place
+    /// becomes its orbit representative with coefficient `μ^k · c (mod N)`, the
+    /// factor base must be the orbit one ([`fold_factor_base_orbit`]), and each
+    /// row is scaled so its first coefficient is 1 (rows that differ by a unit
+    /// are one relation). Takes precedence over `fold_conjugate`. Off by default.
+    pub fold_orbit: Option<Arc<OrbitFold>>,
     pub seed: u64,
 }
 
@@ -306,6 +315,7 @@ impl Default for IcParams {
             restart_every: 8,
             weight_cap: 0,
             fold_conjugate: false,
+            fold_orbit: None,
             seed: 1,
         }
     }
@@ -425,6 +435,52 @@ pub fn resolve_places_folded<E>(
             (ck, c * s)
         })
         .collect();
+    resolve_places(fb, lp, canon)
+}
+
+/// Keep one place per σ-orbit of the order-14 fold: the canonical
+/// representatives. About `|fb|/14` places remain, covering the same
+/// `x`-coordinates up to `ζ₇`-scaling. A place with a non-trivial stabiliser
+/// cannot have a non-zero class and never occurs on a curve with a Jacobian of
+/// prime order; it would be dropped here and counted by the caller as the
+/// difference between `|fb|` and 14 times the result.
+pub fn fold_factor_base_orbit<E: Clone>(f: &Fp, fb: FactorBase<E>, of: &OrbitFold) -> FactorBase<E> {
+    let places: Vec<Place<E>> = fb
+        .places
+        .into_iter()
+        .filter(|pl| matches!(of.canonical(f, &pl.key), Some((rep, _)) if rep == pl.key))
+        .collect();
+    let index = places
+        .iter()
+        .enumerate()
+        .map(|(i, p)| (p.key.clone(), i))
+        .collect();
+    FactorBase {
+        places,
+        index,
+        bound: fb.bound,
+    }
+}
+
+/// [`resolve_places`] with the order-14 fold: every degree-1 place becomes its
+/// orbit representative and its coefficient `c` becomes `c · μ^k mod N`
+/// (a residue in `[0, N)`, `N < 2^60`), so the factor base must be the orbit
+/// one. `None` rejects the relation, also when a place has a non-trivial
+/// stabiliser or is not of degree 1.
+pub fn resolve_places_orbit<E>(
+    f: &Fp,
+    fb: &FactorBase<E>,
+    lp: Option<&mut LargePrimes>,
+    of: &OrbitFold,
+    places: Vec<(PlaceKey, i64)>,
+) -> Option<Vec<(usize, i64)>> {
+    let mut canon = Vec::with_capacity(places.len());
+    for (key, c) in places {
+        let (rep, k) = of.canonical(f, &key)?;
+        let w = of.weight(k) as i128;
+        let cw = (c as i128 * w).rem_euclid(of.n as i128) as i64;
+        canon.push((rep, cw));
+    }
     resolve_places(fb, lp, canon)
 }
 
@@ -846,24 +902,61 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
                 // Relation: Σ (+cᵢ) Pᵢ = α·D₁ + β·D₂.
                 let places: Vec<(PlaceKey, i64)> =
                     dec.into_iter().map(|(k, c)| (k, c as i64)).collect();
-                let resolved = if params.fold_conjugate {
+                let resolved = if let Some(of) = params.fold_orbit.as_deref() {
+                    resolve_places_orbit(curve.field(), fb, lp.as_deref_mut(), of, places)
+                } else if params.fold_conjugate {
                     resolve_places_folded(curve.field(), fb, lp.as_deref_mut(), places)
                 } else {
                     resolve_places(fb, lp.as_deref_mut(), places)
                 };
                 if let Some(resolved) = resolved {
-                    // Merge any repeated columns (multiplicities; with the
-                    // conjugate folded, a place and its conjugate combine).
-                    let mut coeffs: HashMap<usize, i64> = HashMap::new();
-                    for (i, c) in resolved {
-                        *coeffs.entry(i).or_insert(0) += c;
+                    let (mut rel_alpha, mut rel_beta) = (alpha.clone(), beta.clone());
+                    let v: Vec<(usize, i64)>;
+                    if let Some(of) = params.fold_orbit.as_deref() {
+                        // Residues mod N: merge repeated columns (orbit-mates in
+                        // one relation), drop zero sums, then scale the row so its
+                        // first coefficient is 1 (the relation holds in a group of
+                        // prime order N, so the right-hand side scales with it and
+                        // the rows of one σ-orbit of divisors coincide).
+                        let nn = of.n as i128;
+                        let mut coeffs: HashMap<usize, i128> = HashMap::new();
+                        for (i, c) in resolved {
+                            let e = coeffs.entry(i).or_insert(0);
+                            *e = (*e + c as i128) % nn;
+                        }
+                        let mut w: Vec<(usize, i64)> = coeffs
+                            .into_iter()
+                            .filter(|&(_, c)| c != 0)
+                            .map(|(i, c)| (i, c as i64))
+                            .collect();
+                        w.sort_unstable();
+                        if let Some(&(_, c0)) = w.first() {
+                            let nb = BigUint::from(of.n);
+                            let u = mod_inverse(&BigUint::from(c0 as u64), &nb)
+                                .expect("N is prime and c0 is a non-zero residue");
+                            let u64v = u.to_u64().expect("u < N < 2^60");
+                            for e in w.iter_mut() {
+                                e.1 = ((e.1 as u128 * u64v as u128) % of.n as u128) as i64;
+                            }
+                            rel_alpha = (&rel_alpha * &u) % &nb;
+                            rel_beta = (&rel_beta * &u) % &nb;
+                        }
+                        v = w;
+                    } else {
+                        // Merge any repeated columns (multiplicities; with the
+                        // conjugate folded, a place and its conjugate combine).
+                        let mut coeffs: HashMap<usize, i64> = HashMap::new();
+                        for (i, c) in resolved {
+                            *coeffs.entry(i).or_insert(0) += c;
+                        }
+                        let mut w: Vec<(usize, i64)> =
+                            coeffs.into_iter().filter(|&(_, c)| c != 0).collect();
+                        w.sort_unstable();
+                        v = w;
                     }
-                    let mut v: Vec<(usize, i64)> =
-                        coeffs.into_iter().filter(|&(_, c)| c != 0).collect();
-                    v.sort_unstable();
                     // R = identity with α = β = 0 is the empty relation.
-                    let trivial = v.is_empty() && alpha.is_zero() && beta.is_zero();
-                    let dedup_key = if params.fold_conjugate {
+                    let trivial = v.is_empty() && rel_alpha.is_zero() && rel_beta.is_zero();
+                    let dedup_key = if params.fold_conjugate && params.fold_orbit.is_none() {
                         sign_normalised(&v)
                     } else {
                         v.clone()
@@ -871,8 +964,8 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
                     if !trivial && seen.insert(dedup_key) {
                         relations.push(Relation {
                             coeffs: v,
-                            alpha: alpha.clone(),
-                            beta: beta.clone(),
+                            alpha: rel_alpha,
+                            beta: rel_beta,
                         });
                     } else {
                         stats.duplicates += 1;

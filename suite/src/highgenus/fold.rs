@@ -58,6 +58,13 @@ pub trait Foldable: IndexCalculusCurveExt {
     fn fold_elem(&self, e: &Self::Elem) -> Self::Elem {
         e.clone()
     }
+    /// The order-14 fold `σ = ι∘ρ`, `(x, y) ↦ (ζ₇x, −y)` for point decomposition,
+    /// when this curve is `y² = f(x)` with `f(ζ₇x) = f(x)` and `σ` acts on the
+    /// prime-order subgroup `⟨D₁⟩` as a primitive 14th root of unity mod `n`;
+    /// otherwise the reason it does not apply.
+    fn orbit_fold(&self, _n: &BigUint, _d1: &Self::Elem) -> Result<super::orbit::OrbitFold, String> {
+        Err("this curve model has no x-scaling automorphism of order 7".into())
+    }
 }
 
 // ── The automorphism per model ─────────────────────────────────────────
@@ -83,6 +90,14 @@ impl Foldable for HyperellipticCurve {
 
     fn fold_elem(&self, e: &<Self as JacobianGroup>::Elem) -> <Self as JacobianGroup>::Elem {
         self.neg(e)
+    }
+
+    fn orbit_fold(
+        &self,
+        n: &BigUint,
+        d1: &<Self as JacobianGroup>::Elem,
+    ) -> Result<super::orbit::OrbitFold, String> {
+        super::orbit::OrbitFold::detect(self, n, d1)
     }
 }
 
