@@ -95,3 +95,38 @@ training samples up to scale. Freeze 13 training plus four held-out fixtures:
 nine new training and four held-out signed solves are next. Global
 interpolation, every exceptional component, the transpose, and executable
 `pi^dagger*pi=[3]` remain open; no speedup is established. [pcc:unverified]
+
+## Parallel handoff: P-224 13+4 interpolation fixtures
+
+Draft PR #2354 on branch `codex/nist-p224-training-fixtures-20261207` freezes
+`experiments/nist-333-transfer-20261120/INTERPOLATION_FIXTURE_PROTOCOL.md`.
+It retains the four merged signed fixtures, adds the independent source
+direction `R=(11,13,17)`, nine deterministic training fixtures, and four
+held-out fixtures. The source-fixture builder now passes four focused tests in
+33.615 s: all 17 triples are distinct subgroup inputs, `P,Q,R` are independent,
+the 13 training inputs attain exact weight-three feature rank seven, and the
+12-relation topological addition graph covers every new fixture. The retained
+source artifact has SHA-256 `8d87ac16a0f1af293acc193ab5e58c372ab3ee96fdb59897957497b185aa7326`.
+All 13 exact Tian systems have now been emitted under
+`experiments/nist-333-transfer-20261120/runs/p224-interpolation-20261207/`;
+the 11 MB script batch is bound by
+`artifacts/p224_interpolation_tian_systems.json` at SHA-256
+`e90ebfe65e4d00e5ddddb60f1c03cc15c6d1ef885f33981a73702bb5fdab184c`.
+Every system uses pivot zero and the same eleven-term-count profile; none has
+been solved. The pinned Julia 1.11.7 / Nemo 0.57.2 / Groebner 0.10.12 backend
+is now restored and captured by the exact project and manifest under
+`experiments/nist-333-transfer-20261120/julia/`; the project SHA-256 is
+`5f7381836936ec7a3cfb3e293b589f257eeafe32a6bdf628f68ca1f2e197f6a5`, the
+manifest SHA-256 is
+`241b3f08d754c0865c7686f7c3abaf88a66a4673d1d95ef413792c5d1e7cfda6`,
+and the verified official Julia archive SHA-256 is
+`aa5924114ecb89fd341e59aa898cd1882b3cb622ca4972582c1518eff5f68c05`.
+Next, from the experiment directory, execute `r.jl` with
+`JULIA_DEPOT_PATH=/tmp/nist-julia-depot /tmp/nist-julia-1.11.7/bin/julia
+--project=julia`, saving stdout to `r.gb.log` and stderr separately; on
+success run `src/p224_basis_root_extract.jl r.basis.txt` into `r.roots.log`,
+then add the fail-closed 13-fixture importer before claiming a signed divisor.
+Success at weight three requires six rank-13 rational
+constraint matrices and exact reproduction of all four held-out divisors;
+exceptional charts, the transpose, and `pi^dagger*pi=[3]` remain open.
+[pcc:unverified]
