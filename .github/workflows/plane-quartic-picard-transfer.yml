@@ -62,7 +62,23 @@ jobs:
           --lib -- -D warnings
       - name: Canonical plane-quartic Picard tests
         working-directory: suite
-        run: cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_pic
+        run: |
+          set -euo pipefail
+          listed_tests="$(
+            cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_pic -- --list \
+              | grep -c '^cryptanalysis::plane_quartic_pic::tests::'
+          )"
+          echo "listed_picard_tests=${listed_tests}"
+          test "${listed_tests}" -eq 14
+          cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_pic
       - name: Typed transfer adapter tests
         working-directory: suite
-        run: cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_transfer
+        run: |
+          set -euo pipefail
+          listed_tests="$(
+            cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_transfer -- --list \
+              | grep -c '^cryptanalysis::plane_quartic_transfer::tests::'
+          )"
+          echo "listed_transfer_tests=${listed_tests}"
+          test "${listed_tests}" -eq 10
+          cargo +1.98.0 test --release --lib cryptanalysis::plane_quartic_transfer

@@ -82,6 +82,11 @@ EXPECTED_MODULE_DECLARATIONS = (
     "pub mod plane_quartic_pic;",
     "pub mod plane_quartic_transfer;",
 )
+EXPECTED_MODULE_WIRING_BLOCK = (
+    "pub mod petit_quisquater;",
+    *EXPECTED_MODULE_DECLARATIONS,
+    "pub mod pkm_criterion;",
+)
 
 EXPECTED_MODEL = {
     "v": "1",
@@ -195,6 +200,18 @@ def validate_module_wiring(raw: bytes) -> None:
     for declaration in EXPECTED_MODULE_DECLARATIONS:
         count = lines.count(declaration)
         require(count == 1, f"{MODULE_WIRING_PATH}: expected one {declaration!r}, got {count}")
+    block = list(EXPECTED_MODULE_WIRING_BLOCK)
+    block_count = sum(
+        lines[offset : offset + len(block)] == block
+        for offset in range(len(lines) - len(block) + 1)
+    )
+    require(
+        block_count == 1,
+        (
+            f"{MODULE_WIRING_PATH}: expected one contiguous unannotated "
+            f"plane-quartic module block, got {block_count}"
+        ),
+    )
 
 
 def validate_local_sources(repo_root: Path) -> None:
@@ -441,6 +458,30 @@ def mutation_controls(raw_records: dict[str, bytes], records: dict[str, Any]) ->
         (
             "missing-module-wiring",
             lambda: validate_module_wiring(b"pub mod plane_quartic_pic;\n"),
+        )
+    )
+    controls.append(
+        (
+            "cfg-disabled-module-wiring",
+            lambda: validate_module_wiring(
+                b"pub mod petit_quisquater;\n"
+                b"#[cfg(any())]\n"
+                b"pub mod plane_quartic_pic;\n"
+                b"pub mod plane_quartic_transfer;\n"
+                b"pub mod pkm_criterion;\n"
+            ),
+        )
+    )
+    controls.append(
+        (
+            "path-redirected-module-wiring",
+            lambda: validate_module_wiring(
+                b"pub mod petit_quisquater;\n"
+                b"pub mod plane_quartic_pic;\n"
+                b"#[path = \"fake.rs\"]\n"
+                b"pub mod plane_quartic_transfer;\n"
+                b"pub mod pkm_criterion;\n"
+            ),
         )
     )
 
