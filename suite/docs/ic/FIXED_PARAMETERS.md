@@ -1,7 +1,8 @@
 # Fixed-parameter index calculus
 
-`ic fixed` runs a persistent CPU workflow on explicit K_0 parameters, including
-the ECC2K-130 curve over GF(2^131). Its exact ECC2K-130 preflight is native Rust;
+`ic fixed` runs a persistent CPU workflow on fixed K_0 parameters. It defaults
+to the checked-in ECC2K-130 profile over GF(2^131). Pass `--params FILE` to use
+a custom profile. Its exact ECC2K-130 preflight is native Rust, and
 the durable campaign stages use the existing Python arbitrary-width normal-basis
 arithmetic and Semaev engine behind the Rust CLI. The Rust symbolic
 implementation's degree-63 limit still applies to the older `run` and
@@ -15,14 +16,14 @@ the group. Replaying an existing relation does not count as new rank.
 
 ## Run and resume
 
-Build the CLI, then initialize the exact public ECC2K-130 profile:
+Use the installed `crax` command to initialize the public ECC2K-130 campaign.
+For a build from the `suite` directory, `cargo build --release --bin ca-ic`
+provides the equivalent `target/release/ca-ic fixed` entry point.
 
 ```sh
-cargo build --release --bin ca-ic
-target/release/ca-ic fixed --params docs/ic/params/ecc2k130-fixed.json \
-  --dir runs/ecc2k130-fixed --stage preflight --json
-target/release/ca-ic fixed --params docs/ic/params/ecc2k130-fixed.json \
-  --dir runs/ecc2k130-fixed --stage select --json
+crax ic fixed --dir runs/ecc2k130-fixed --stage preflight --json
+crax ic fixed --dir runs/ecc2k130-fixed --stage select --json
+crax ic fixed --dir runs/ecc2k130-fixed --stage status --json
 ```
 
 `preflight` does not invoke Python or create campaign state. It constructs the
@@ -32,10 +33,12 @@ eigenvalue, reconstructs the polynomial/ONB conversion, and materializes the
 same signed Frobenius-orbit factor base used by the durable workflow. The
 acceptance check requires exactly 14 orbit columns and 3,668 signed points.
 
-`select` initializes the persistent campaign through the arbitrary-width Python
-engine. Every persistent-stage report for the exact checked-in profile embeds
-the native report as `rust_native_preflight`, so a run cannot begin after the
-two implementations disagree. The profile uses the public polynomial-basis
+`select` initializes `campaign.sqlite3` in the run directory. Persistent
+stages use Python 3 and the engine and profile files in the checkout used to
+build the binary. `status` reports saved attempts, relation counts, and pair
+table progress. Repeat a persistent stage with the same directory to resume
+from committed work. Reports for this profile include the native checks as
+`rust_native_preflight`. The profile uses the public polynomial-basis
 coordinates and basis image already present in the upstream
 [`ecc2k130/codegen/gen.py`](https://github.com/aburan28/crypto/blob/main/ecc2k130/codegen/gen.py)
 and
@@ -44,8 +47,7 @@ and
 Build a bounded number of new pair candidates and save the cursor:
 
 ```sh
-target/release/ca-ic fixed --params docs/ic/params/ecc2k130-fixed.json \
-  --dir runs/ecc2k130-fixed --stage pairs --pair-budget 10000 --json
+crax ic fixed --dir runs/ecc2k130-fixed --stage pairs --pair-budget 10000 --json
 ```
 
 Repeat to continue construction. `pair_budget` means the table is incomplete;

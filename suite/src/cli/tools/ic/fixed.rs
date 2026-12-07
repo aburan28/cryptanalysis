@@ -8,7 +8,7 @@ use clap::Args;
 use serde_json::{json, Value};
 use std::{
     fs,
-    path::PathBuf,
+    path::{Path, PathBuf},
     process::{Command, Stdio},
 };
 
@@ -16,9 +16,9 @@ use crate::cryptanalysis::ecc2k130_index_calculus;
 
 #[derive(Args, Clone)]
 pub struct FixedArgs {
-    /// Fixed K_0 parameters and target coordinates, including the field basis.
+    /// Fixed K_0 parameters and target coordinates. Defaults to the checked-in ECC2K-130 profile.
     #[arg(long)]
-    pub params: PathBuf,
+    pub params: Option<PathBuf>,
     /// Durable campaign directory. Rerun with the same parameters to resume.
     #[arg(long)]
     pub dir: PathBuf,
@@ -46,7 +46,7 @@ pub struct FixedArgs {
     pub python: PathBuf,
 }
 
-fn exact_ecc2k130_document(path: &PathBuf) -> Result<bool, String> {
+fn exact_ecc2k130_document(path: &Path) -> Result<bool, String> {
     let supplied: Value = serde_json::from_slice(
         &fs::read(path).map_err(|error| format!("could not read {}: {error}", path.display()))?,
     )
@@ -58,13 +58,7 @@ fn exact_ecc2k130_document(path: &PathBuf) -> Result<bool, String> {
     Ok(supplied == expected)
 }
 
-fn native_preflight(path: &PathBuf) -> Result<Value, String> {
-    if !exact_ecc2k130_document(path)? {
-        return Err(
-            "native preflight currently accepts the checked-in exact ECC2K-130 profile; use the persistent engine for other fixed profiles"
-                .into(),
-        );
-    }
+fn native_preflight() -> Result<Value, String> {
     let (curve, target, factor_base) = ecc2k130_index_calculus::validated_profile()?;
     Ok(json!({
         "schema_version": 1,
@@ -97,16 +91,34 @@ fn native_preflight(path: &PathBuf) -> Result<Value, String> {
 
 pub fn run(args: FixedArgs) -> Result<Value, String> {
     if args.stage == "preflight" {
-        return native_preflight(&args.params);
+        if let Some(params) = &args.params {
+            if !exact_ecc2k130_document(params)? {
+                return Err(
+                    "native preflight currently accepts the checked-in exact ECC2K-130 profile; use the persistent engine for other fixed profiles"
+                        .into(),
+                );
+            }
+        }
+        return native_preflight();
     }
-    let exact_ecc2k130 = exact_ecc2k130_document(&args.params).unwrap_or(false);
-    let rust_preflight = if exact_ecc2k130 {
-        Some(native_preflight(&args.params)?)
+    let suite_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let using_default = args.params.is_none();
+    let params = args
+        .params
+        .unwrap_or_else(|| suite_dir.join("docs/ic/params/ecc2k130-fixed.json"));
+    let exact_profile = if using_default {
+        if !exact_ecc2k130_document(&params)? {
+            return Err(format!(
+                "default ECC2K-130 parameters do not match the built-in profile: {}",
+                params.display()
+            ));
+        }
+        true
     } else {
-        None
+        exact_ecc2k130_document(&params).unwrap_or(false)
     };
-    let script =
-        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("python/indexcalc/indexcalc_fixed.py");
+    let rust_preflight = exact_profile.then(native_preflight).transpose()?;
+    let script = suite_dir.join("python/indexcalc/indexcalc_fixed.py");
     if !script.is_file() {
         return Err(format!(
             "fixed workflow engine is missing: {}",
@@ -120,7 +132,7 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
     }
     let result = command
         .arg("--params")
-        .arg(&args.params)
+        .arg(&params)
         .arg("--dir")
         .arg(&args.dir)
         .arg("--stage")
