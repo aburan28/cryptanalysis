@@ -290,8 +290,18 @@ def descend_quadratic_value(value):
     return value.a
 
 
-def source_kummer(engine, quotient, theta_null):
-    values = engine.quotient_weil_values(engine.generic, quotient)[:8]
+def source_kummer(engine, quotient, theta_null, argument=None):
+    """Return the bridged eight-coordinate Kummer image of a source point.
+
+    ``engine.generic`` remains the normalization fixture for the normal Weil
+    set, but map evaluation may use any explicit product point.  Keeping the
+    argument separate is essential for additive-fixture checks: the evaluator
+    consumes source coordinates and never a scalar used to construct a test
+    fixture.
+    """
+    if argument is None:
+        argument = engine.generic
+    values = engine.quotient_weil_values(argument, quotient)[:8]
     return [
         sum((bridge.sign_pair(a, b) * values[b] for b in range(8)), engine.field.zero) / theta_null[a]
         for a in range(8)
