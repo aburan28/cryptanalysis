@@ -1,97 +1,72 @@
-# Resume: cryptanalysis @ claude/hec-decomposition-code-g3
+# Resume: cryptanalysis @ claude/upbeat-darwin-pckteq
 
 ## Goal
-Measure whether genus-3 hyperelliptic **true point decomposition** (Nagao/Gaudry/Semaev, the Vitse-Joux
-deck's method) improves on the current index-calculus baseline (the Enge-Gaudry walk), and report the
-gap to matched Pollard rho at each size. Owner's criterion: every verified, measured improvement over the
-current IC baseline is a success; beating rho is the long-term goal, reached iteratively; relabelling or
-accounting changes are not improvements. Predecessors were two measured negatives (LA study #2259/#2260,
-walk weight-cap #2262/#2264).
+Speed up genus-3 hyperelliptic index calculus (user request: "plane quartics and hyperelliptic
+index calculus speed ups for genus 3 and don't stop until you improve", and integrate the
+Vitse-Joux "Cover and Decomposition Attack on Elliptic Curves" deck). Owner criterion
+(CLAUDE.md): every VERIFIED, MEASURED improvement over the current index-calculus baseline is a
+success; beating Pollard rho is the long-term goal reached iteratively; report the gap to
+matched rho as distance remaining. Relabelling/accounting changes are not improvements.
 
 ## Lead / hypothesis
-Plain degree-1 decomposition (Arm 1) is Gaudry's O~(q^2) regime and is expected to lose to the walk below
-about nb 41-42 and never to beat rho at g=3. The reduced-factor-base + large-prime arm (Arm 2, GTTD,
-O~(q^{4/3}) vs rho q^{3/2}) is the candidate for beating the walk and, only at larger q, rho. A win over the
-walk at any nb in the pre-registered grid is a measured improvement; Arm 2 beating the model rho at nb=44
-is D3. Literature table: suite/docs/highgenus/POINT_DECOMPOSITION_PLAN.md (unverified; two eprint PDFs 403).
+Hyperelliptic +- symmetry ("fold") for the point-decomposition relation source: class(P-bar) =
+-class(P), so log(P-bar) = -log(P); one column per conjugate pair of places (sign on each entry)
+and one large-prime column per pair, ~half the columns and relations. Predecessor A/B (merged
+#2335, #2350, #2351; evidence `suite/docs/highgenus/evidence/hec-decomposition-20261204/`):
+Arm 2 (reduced base + 2 large primes) beat the walk at nb 42/44 (total 0.18x/0.15x, wall
+0.53x/0.55x, 3/3 seeds) but stood 2.28x above the rho model at nb 44 (counted F_q products).
+Confirm: folded Arm 2 lower than unfolded Arm 2 and the walk in total AND wall on fresh seeds;
+kill: no improvement over unfolded at equal alpha. Gap to rho model reported either way.
 
 ## Spec
-suite/docs/highgenus/evidence/hec-decomposition-20261204/PREREG-addendum.md (decision rules D1-D5 and
-Amendment 1, frozen before any measured cell), theory-and-predictions.md, runner decomp_ab.sh in the same
-directory. Seeds: study hec-decomp-20261207, master 0x7a3e91c4d2058b6f; measured seeds 1418524227,
-3428638714, 1486694171; pilot seed 2774241562 (pilot chooses the Arm 2 config per nb; measured seeds never
-do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 --no-fold`, nb in
-34 36 38 40 42 44. Code: PR #2335 (draft), head 4fb98461 on claude/hec-decomposition-code-g3.
+`suite/docs/highgenus/evidence/hec-decomp-fold-20261207/PREREG.md` (frozen before any run;
+change only by dated amendment before the outcome it affects), runner `decomp_fold_ab.sh`,
+summarizer `decomp_fold_summary.py` (same directory). Study `hec-decomp-fold-20261207`, master
+seed 0x4d5ad3177e597d1b, measured seeds 2111440244 3962677002 3607513024, pilot seed 3624140556
+(single seed). Instance: `--model hyperelliptic --genus 3 --source jacobi --n-bits NB,56 --no-fold
+--fb-cap 400000 --force --max-seconds 3600`, single thread, NB = 40 42 44 46 48. Code under test:
+`--decomp-fold`, `--rho-predict-only` (PR #2352, draft). Binary sha256 and commit are recorded in
+the bench record.
 
 ## State
-
-Measured grid finished on 2026-12-07.
-- Code PR #2335 (head 4fb98461 + evidence commit): merged with origin/main, reviewed, ca-ic builds, ic_hec 36/36,
-  highgenus 159 pass + the 1 plane_trigonal failure that fails identically on origin/main. Independent re-review of
-  4fb98461 requested from session_01QejjB2MhtL5Zh2iMpxmVvR; reply still pending.
-- Measured grid DONE (240 runs, all verified, 0 failures, 60/60 replays deterministic). Verdict (README in
-  suite/docs/highgenus/evidence/hec-decomposition-20261204/): D2 holds at nb 42, 44 (Arm 2 total 0.18x/0.15x, wall
-  0.53x/0.55x of the walk, 3 of 3 seeds); no improvement at nb 34-40; Arm 1 never beats the walk; D3 fails (Arm 2 =
-  2.28x rho model at nb 44); D4 fails (slope 1.66 vs bound 1.40). Bench record 20261207T0133Z-hec-decomposition-ab is
-  CLOSED (measured). Raw runs in ab-runs.tar.gz in Git; S3 upload needs credentials this session lacks.
-- Post hoc lead (NOT a verdict, chosen on the measured seeds): wall-optimal alpha is 0.75-0.8; at nb 44 a0.8 L2 has
-  wall 30.8 s vs 26.8 s predicted rho-model wall. Reference rho (`pollard_rho_classes`) runs 1.8-6.0x the model's group
-  ops and is untuned; cause undiagnosed.
+Done: code (ic.rs, pipeline.rs, hec.rs, mod.rs exit status) with tests (lib highgenus 160 pass
++ 1 known failure `plane_trigonal::...genus_four_plane_line_rows_feed_a_verified_dlp`, identical on
+main; ic_hec 37 pass; clippy: no new warning on an added line); PREREG, runner, summarizer pushed
+(commits 1d8c31d7, 187cdb69). Exploratory single-seed runs (seed 1, not a study seed, disclosed in
+PREREG) suggested ~2x lower total and wall at fixed alpha. No pilot or measured seed has run yet.
 
 ## Next steps
-1. Land this PR: update the PR body with the verdict and run report, mark ready, enable auto-merge only after the
-   independent re-review and green checks. Before merge restore `.resume/RESUME.md` to main's version if it conflicts
-   (this lane's note replaced the PuTTY lane's).
-2. New task, own ACTIVE.md line + draft PR first: pre-register a fresh-seed A/B at nb 42, 44, 46, 48 with a
-   wall-based Arm 2 pilot (alpha 0.75-0.85, L=2); decision rules before any seed; seeds from the same study master
-   with a new study id. Parallel collection (threads) is a second lever but changes the single-thread gate.
-3. Remaining deck items need their own pre-registration: plane-quartic Diem line relations, GHS covers,
-   cover-and-decomposition over F_(q^6). Diagnose or tune the reference rho so its measured column is meaningful.
+1. (done) `benchrec init --slug hec-decomp-fold-ab --problem hec-g3-point-decomposition-fold-ab`; then pilot:
+   `REPLAY_SEEDS= SEEDS=3624140556 CELL_TIMEOUT=900 bash suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh <scratch>/pilot`
+   via `benchrec run`; then `decomp_fold_summary.py pilot <dir> --ext-plan E --plan P`; run the
+   extension arms (PLAN=E, same dir) once if the edge rule fires; regenerate the plan.
+2. Measured grid: `PLAN=P bash decomp_fold_ab.sh <scratch>/measured` (3 seeds + replay pass of seed 1).
+3. `decomp_fold_summary.py measured <dir> --pilot <pilot dir> --json summary.json`; evidence README,
+   report PDF, chart, tarball; close the bench record; tick `docs/ACTIVE.md`; PR #2352 ready for review
+   only after an independent fact-check agent has read the evidence; run report in the PR body.
+4. Remaining deck items (own pre-registrations): plane-quartic Diem line relations, GHS covers,
+   cover-and-decomposition over F_(q^6), an O~(q) write-up.
 
 ## Runs in flight
-
-None. P-224 PR #2353 CI is external integration validation, not an experiment run.
+STATE 2026-12-07 ~10:20 UTC: the measured grid (relaunched 08:24 UTC after one container restart; first launch's 11 runs set aside in
+`scratchpad/fold/measured-interrupted-restart1/`, excluded) FINISHED: 136 runs in `scratchpad/fold/measured/runs.tsv`, 130 exit 0 and 6 exit 1.
+The 6 failures are nb 46 seed 3607513024, all arms, "no hyperelliptic Jacobi-sum instance" (instance generator, arm-independent).
+PREREG Amendment 1 (committed before any outcome was computed) replaces that seed at nb 46 only by the next derived measured seed
+2718708460 (spare 2580397342) and keeps the literal frozen result via `decomp_fold_summary.py measured ... --as-frozen`.
+NEXT (run, same container/host): `python3 tools/benchrec.py run benchmarks/records/20261207T0746Z-hec-decomp-fold-ab.json -- env NBS=46
+SEEDS=2718708460 REPLAY_SEEDS= PLAN=<scratchpad>/fold/plan.tsv bash suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh
+<scratchpad>/fold/measured` (6 arms; log `fold/measured-seed4.log`; ~20-40 min). If the container restarts first (host.log gap / uptime reset), set
+the partial seed-4 rows aside and rerun that cell whole. Then: summarizer in both modes (`--json summary.json`, `--json summary_as_frozen.json`),
+`make_tables.py`, `make_chart.py`, README + report PDF, tarball, close the bench record, tick ACTIVE.md, fact-check agent, PR #2352 ready.
+(scratchpad = /tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad). If the container is lost the runs are lost: re-run the
+same grid command (same seeds, same plan; see PREREG and the bench record).
 
 ## Stop and success conditions
-Per-cell timeout 1800 s (over it = "not measured"). Success = a verified, measured improvement over the walk
-(D1/D2) reported with total/rho; D3 only if median total < model rho at nb=44 with every seed verified.
-Otherwise a measured negative with the obstruction named. Words "just beyond reach" are banned in the verdict.
+Success: E1/E2 hold on fresh seeds at some size (measured improvement over the unfolded arm /
+the walk), E3 stated exactly at nb 48. A negative is reported as a measured negative; the research
+loop continues with the next lever (AGENTS.md, persistent loop). Per-run timeout 1800 s (pilot 900 s).
 
 ## Open questions
-- GTTD exact crossover table not independently verified.
-- Remaining deck items: plane-quartic Diem lines (own pre-registration), GHS covers, cover-and-decomposition
-  over F_{q^6}, O~(q) write-up.
-- The 1 pre-existing plane_trigonal test failure on origin/main is not part of this work.
-
-## Parallel handoff: P-224 additive ladder PR #2345
-
-Branch `codex/nist-p224-additive-ladder-20261130` contains the complete
-producer-unverified P-224 `P,Q,P+Q,2P` signed-lift ladder. Four exact Tian
-systems yielded 48 roots in eight six-permutation divisor orbits; exact
-Khuri--Makdisi doubling and addition selected unique compatible signs. The
-6,931-byte certificate is
-`experiments/nist-333-transfer-20261120/artifacts/p224_additive_ladder.json`
-at SHA-256 `741f9d6f852ff767716841e7800dc72a89eabe5524887882596d8c3abb5cd172`.
-The additive file passed 7 tests in 636.181 s and the full NIST suite passed 81
-tests in 1239.511 s with one expected optional-backend skip. PR #2345 is
-merged. The next mathematical gate is global interpolation with a second
-divisor chart and exceptional/projective fibers, followed by the transpose and
-executable `pi^dagger*pi=[3]`; no speedup is established. [pcc:unverified]
-
-## Parallel handoff: P-224 invariant interpolation gate
-
-PR #2345, its timeout-only follow-up #2347, and workspace pin #453 are merged.
-Branch `codex/nist-p224-global-interpolation-20261207` now quotients the sixfold
-ordered-root ambiguity: all eight selected/inverse ladder divisors round-trip
-through `(s1,s2,s3,v0,v1,v2)`, satisfy the symmetric eleven-equation system,
-and retain their Kummer images. The focused exact replay passed in 1039.275 s.
-The workflow-equivalent local replay (all preflights plus the complete suite)
-passed 90 tests in 2227.884 s on 2026-12-07, including exact regeneration and
-equality of the committed symmetric-ladder artifact.
-The current chart boundary is `disc(U)*v2*good_pivot=0`. An exact rank audit
-over the actual working field gives rank four from the four selected fixtures;
-the weighted-degree-three rational rung has seven features and needs 13 generic
-training samples up to scale. Freeze 13 training plus four held-out fixtures:
-nine new training and four held-out signed solves are next. Global
-interpolation, every exceptional component, the transpose, and executable
-`pi^dagger*pi=[3]` remain open; no speedup is established. [pcc:unverified]
+Reference rho runs 1.8-6.0x the model's group ops (untuned, undiagnosed); the rho-model wall
+(64-addition timing) is noisy (~+-25%); GTTD crossover table unverified. S3 credentials are
+invalid, so the checkpoint goes to a git ref (`refs/heads/checkpoints/...`).
