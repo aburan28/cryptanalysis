@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/nist-p224-additive-ladder-20261130",
+  "branch_key": "codex__nist-p224-additive-ladder-20261130",
+  "head": "65a1d29fccee360f81e547eb86e83c4de4f64e9e",
+  "upstream": "",
+  "unpushed_commits": 9,
+  "worktree": "/workspace/workspace-root/repos/cryptanalysis",
+  "host": "a61cddcf5696",
+  "user": "agent",
+  "created_utc": "20261207T050306Z",
+  "stamp": "20261207T050306Z-65a1d29fccee",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-additive-ladder-20261130:snapshots/20261207T050306Z-65a1d29fccee/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__nist-p224-additive-ladder-20261130/20261207T050306Z-65a1d29fccee",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-additive-ladder-20261130:snapshots/20261207T050306Z-65a1d29fccee/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__nist-p224-additive-ladder-20261130"
+  }
+}
