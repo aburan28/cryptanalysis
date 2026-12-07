@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/nist-p224-global-interpolation-20261207",
+  "branch_key": "codex__nist-p224-global-interpolation-20261207",
+  "head": "2c54053e088de17850e2c4698fc38ec14d9f1a0b",
+  "upstream": "",
+  "unpushed_commits": 0,
+  "worktree": "/workspace/workspace-root/repos/cryptanalysis",
+  "host": "a61cddcf5696",
+  "user": "agent",
+  "created_utc": "20261207T074942Z",
+  "stamp": "20261207T074942Z-2c54053e088d",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-global-interpolation-20261207:snapshots/20261207T074942Z-2c54053e088d/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__nist-p224-global-interpolation-20261207/20261207T074942Z-2c54053e088d",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-global-interpolation-20261207:snapshots/20261207T074942Z-2c54053e088d/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__nist-p224-global-interpolation-20261207"
+  }
+}
