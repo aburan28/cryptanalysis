@@ -190,19 +190,21 @@ def build_system_contexts(bridge_path: Path, fixtures_path: Path):
         or bridge_json.get("row_point_source") != "generic-quartic-points-v1"
     ):
         raise ValueError("expected the accepted generic-point P-224 bridge")
-    setup, target, labels, functions, r2, hashes = bridge.load_p224()
-    if bridge_json.get("input_sha256") != hashes:
-        raise ValueError("P-224 bridge input hashes changed")
-    fixture_json, fixture_rows = load_fixture_rows(fixtures_path, target.field, hashes)
+    setup, target, labels, functions, r2, base_hashes = bridge.load_p224()
+    fixture_json, fixture_rows = load_fixture_rows(
+        fixtures_path, target.field, base_hashes
+    )
     system = lift.LiftSystem(target, labels, functions, r2)
     engine = ft.P224ThetaEngine(setup)
     quotient = engine.quotient_theta_data()
     theta_null = lift.decode_vector(bridge_json["theta_null"], target.field)
     matrix = [lift.decode_vector(row, target.field) for row in bridge_json["good_from_kummer"]]
 
-    points, generic_sha256 = bridge.load_p224_generic_points(target, hashes)
-    if hashes.get("p224_generic_quartic_points.json") != generic_sha256:
-        raise ValueError("generic-point pool hash mismatch")
+    points, generic_sha256 = bridge.load_p224_generic_points(target, base_hashes)
+    hashes = dict(base_hashes)
+    hashes["p224_generic_quartic_points.json"] = generic_sha256
+    if bridge_json.get("input_sha256") != hashes:
+        raise ValueError("P-224 bridge input hashes changed")
     control_indices = bridge_json["heldout"][0]["support_indices"]
     control_points = [points[index] for index in control_indices]
     control_image = bridge.good_values(control_points, r2, labels, functions, target.field)

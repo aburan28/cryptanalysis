@@ -59,6 +59,12 @@ ECDLP speedup claim is in scope for this run. [pcc:unverified]
   its focused rerun passed in 5.275 seconds. No mathematical or artifact check
   failed. A final full focused replay remains due after the exact artifacts are
   retained.
+- The first `emit` attempt exited 1 in 0.870 seconds before theta or Groebner
+  work. The exporter compared the compact bridge against the five base input
+  hashes before adding the separately retained generic-point-pool hash. The
+  binding order now matches the merged verifier: fixtures bind the five base
+  inputs, while the bridge binds those five plus
+  `p224_generic_quartic_points.json`. A focused six-hash equality check passes.
 - Exact run directory reserved for this continuation:
   `/tmp/p224-additive-ladder-20261207`.
 - Julia/Nemo backend is retained locally at Julia 1.11.7,
