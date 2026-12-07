@@ -18,8 +18,13 @@ class FollowOnStatusTests(unittest.TestCase):
         self.assertEqual(result["summary"]["fully_closed_items"], [])
         self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["retained_p224_marking_available"])
         self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["source_image_effective_divisor_verified"])
+        self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["additive_fixture_ladder_verified"])
         self.assertFalse(result["items"]["2_end_to_end_correspondence"]["executable_signed_dual_composition_complete"])
         self.assertTrue(result["items"]["3_practical_jacobian_arithmetic"]["executed_generic_group_law_receipt"])
+        self.assertGreater(
+            result["items"]["3_practical_jacobian_arithmetic"]["additive_ladder_measured_wall_seconds"],
+            0,
+        )
         self.assertFalse(result["items"]["5_complexity_changing_mechanisms"]["same_field_route_admitted"])
         self.assertFalse(result["items"]["6_independent_quotient_certification"]["full_independent_certification"])
 

@@ -22,6 +22,8 @@ class P224PointMapStatusArtifactTests(unittest.TestCase):
         self.assertTrue(downstream["generic_destination_group_law_verified"])
         self.assertTrue(downstream["signed_orientation_verified"])
         self.assertTrue(downstream["signed_orbits_are_group_inverses"])
+        self.assertTrue(downstream["additive_fixture_ladder_verified"])
+        self.assertTrue(all(downstream["additive_fixture_ladder_checks"].values()))
         self.assertEqual(result["status"]["end_to_end_dual_composition"], "open")
 
 

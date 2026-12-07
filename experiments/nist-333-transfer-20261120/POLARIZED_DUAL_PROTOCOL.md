@@ -87,8 +87,10 @@ plane quartic. Its retained generic fixture executes identity, inverse,
 negation/sign distinction, and doubling-rank checks using a degree-eight conic
 base divisor. `src/p224_signed_orientation.py` additionally binds the two exact
 Tian lift orbits and proves they are inverse destination classes, fixing the
-selected fixture sign. These qualify destination arithmetic and one signed
-fixture, not the global `pi`/`pi^dagger` interface: additive sign compatibility,
+selected fixture sign. `src/p224_additive_verify.py` extends that convention to
+exact `P`, `Q`, `P+Q`, and `2P` divisor classes and proves both finite group
+relations with unique signs. These qualify destination arithmetic and a generic
+four-fixture ladder, not the global `pi`/`pi^dagger` interface: interpolation,
 exceptional charts, transpose correspondence, and multiplier-three composition
 are not supplied.
 [pcc:unverified]

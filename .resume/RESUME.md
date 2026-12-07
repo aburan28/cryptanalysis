@@ -54,3 +54,18 @@ Otherwise a measured negative with the obstruction named. Words "just beyond rea
 - Remaining deck items: plane-quartic Diem lines (own pre-registration), GHS covers, cover-and-decomposition
   over F_{q^6}, O~(q) write-up.
 - The 1 pre-existing plane_trigonal test failure on origin/main is not part of this work.
+
+## Parallel handoff: P-224 additive ladder PR #2345
+
+Branch `codex/nist-p224-additive-ladder-20261130` contains the complete
+producer-unverified P-224 `P,Q,P+Q,2P` signed-lift ladder. Four exact Tian
+systems yielded 48 roots in eight six-permutation divisor orbits; exact
+Khuri--Makdisi doubling and addition selected unique compatible signs. The
+6,931-byte certificate is
+`experiments/nist-333-transfer-20261120/artifacts/p224_additive_ladder.json`
+at SHA-256 `741f9d6f852ff767716841e7800dc72a89eabe5524887882596d8c3abb5cd172`.
+The additive file passed 7 tests in 636.181 s and the full NIST suite passed 81
+tests in 1239.511 s with one expected optional-backend skip. PR #2345 is ready
+for review. The next mathematical gate is global interpolation with a second
+divisor chart and exceptional/projective fibers, followed by the transpose and
+executable `pi^dagger*pi=[3]`; no speedup is established. [pcc:unverified]

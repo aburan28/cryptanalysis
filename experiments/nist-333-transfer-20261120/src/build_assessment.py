@@ -31,6 +31,9 @@ p224_jacobian = json.loads(
 p224_orientation = json.loads(
     (ROOT / "artifacts" / "p224_signed_orientation.json").read_text()
 )
+p224_additive = json.loads(
+    (ROOT / "artifacts" / "p224_additive_ladder.json").read_text()
+)
 
 
 def assessment(label):
@@ -67,7 +70,7 @@ def assessment(label):
             "exceptional_cases": [
                 "scalar diagonal subgroups of repeated E^3 are audited, but non-scalar End(E)-linear elliptic subvarieties remain",
                 ("signed divisor-map twist compatibility remains unverified" if is_p224 else "the local Frobenius/Hilbert-90 descent needs independent replay; signed divisor-map twist compatibility remains unverified"),
-                "point-map exceptional divisors not available before reconstruction",
+                "point-map exceptional divisors remain unavailable beyond the verified generic additive ladder",
             ],
             "normalization": "product principal polarization; standard symplectic E[3] basis",
         },
@@ -112,14 +115,15 @@ def assessment(label):
                     "artifacts/p224_signed_root_verification.json: one exact descended effective degree-three root passes eleven equations and Kummer replay",
                     "artifacts/p224_jacobian_km.json: local actual-group-law identity, inverse, sign-distinction, and doubling-rank checks pass",
                     f"artifacts/p224_signed_orientation.json: two-orbit destination inverse check={p224_orientation['checks']['orbits_are_destination_group_inverses']} and selected fixture sign fixed",
+                    f"artifacts/p224_additive_ladder.json: all {len(p224_additive['checks'])} exact P/Q/P+Q/2P destination group checks pass with unique signs",
                     f"artifacts/p224_unlabelled_bitangents.json: {p224_bitangents['distinct_projective_line_count']} recovered lines",
                 ] if is_p224 else [
                     "artifacts/symmetric_lift_space.json: exact rank-112/nullity-8 diagonal kernel supplies eight signed-lift candidate functions",
                     "no executable P-256 source-to-Jacobian divisor map exists",
                 ]),
                 "scope": (
-                    "two inverse generic effective divisors and a one-fixture sign convention pass; additive global "
-                    "homomorphism, exceptional points, transpose, and dual composition remain untested"
+                    "four generic source fixtures have signed effective divisors and pass exact P+Q/2P relations; global "
+                    "interpolation, exceptional points, transpose, and dual composition remain untested"
                     if is_p224
                     else "signed divisor recovery, homomorphism, exceptional points, and dual composition remain untested"
                 ),
@@ -206,6 +210,7 @@ def assessment(label):
             "P-224 exact twelve-root quotient extraction and one original-system/Kummer-verified effective divisor",
             "P-224 local Khuri-Makdisi group-law receipt: nonzero, sign distinction, identity, inverse sum, and doubling rank",
             "P-224 exact destination-group check that the two six-permutation Tian lift orbits are inverse classes",
+            "P-224 four-fixture signed ladder: 48 exact roots, eight rank-14 divisor classes, unique doubling sign, and unique P+Q sign pair",
             "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
             "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
             "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -227,12 +232,12 @@ def assessment(label):
         "exploration_boundary": {
             "families": ["direct E^3 (3,3,3) gluing", "Tian normal-Weil-set reconstruction"],
             "parameters": "ell=3 on NIST P-224/P-256",
-            "completed_scope": ("torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, two exact inverse effective-divisor lifts with a one-fixture sign convention, generic destination group-law fixtures, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution" if is_p224 else "torsion fields, exact kernel, scalar-diagonal census, all 28 bitangents, exact F_p quartic descent, rational Jacobian base data, symmetric lift space, preservation proof, and asymptotic cost substitution"),
-            "completeness_claim": ("P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, two inverse effective-divisor lifts, and a one-fixture signed destination class only; none for a global signed correspondence, transpose, or new destination solver" if is_p224 else "P-256 plane-quartic construction/descent, rational base data, and eight-function lift space only; none for the signed divisor map or new destination solvers"),
+            "completed_scope": ("torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, four signed effective-divisor lifts with exact P+Q/2P relations, generic destination group-law fixtures, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution" if is_p224 else "torsion fields, exact kernel, scalar-diagonal census, all 28 bitangents, exact F_p quartic descent, rational Jacobian base data, symmetric lift space, preservation proof, and asymptotic cost substitution"),
+            "completeness_claim": ("P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, and a four-fixture additive signed ladder only; none for a global signed correspondence, exceptional fibers, transpose, or new destination solver" if is_p224 else "P-256 plane-quartic construction/descent, rational base data, and eight-function lift space only; none for the signed divisor map or new destination solvers"),
         },
         "composition": {
             "edge_ids": (["diagonal-embedding", "quotient-by-lambda", "p224-ppav-to-jacobian-descended", "source-to-kummer-map", "generic-effective-divisor-lift", "global-signed-divisor-map-unconstructed"] if is_p224 else ["diagonal-embedding", "quotient-by-lambda", "p256-ppav-to-jacobian-descended", "signed-lift-space", "signed-divisor-map-unconstructed"]),
-            "junction_compatibility": ("P-224 quotient curve/descent/marking, Kummer representation, generic bridge, two inverse exact effective divisors, and the selected fixture sign are explicit; additive global interpolation and the transpose are missing" if is_p224 else "P-256 quotient curve/descent and the eight-function lift space are explicit; the exact bridge run and signed divisor representation are missing"),
+            "junction_compatibility": ("P-224 quotient curve/descent/marking, Kummer representation, generic bridge, and exact signed P/Q/P+Q/2P divisor classes are explicit; global interpolation, exceptional fibers, and the transpose are missing" if is_p224 else "P-256 quotient curve/descent and the eight-function lift space are explicit; the exact bridge run and signed divisor representation are missing"),
             "weakest_open_obligation": ("interpolate and verify an additive global forward map including exceptional fibers, then implement its actual-group-law transpose" if is_p224 else "run the P-256 destination bridge, recover a source-image signed divisor, and implement forward/transpose actual-group-law correspondences"),
         },
         "sources": [
@@ -251,7 +256,7 @@ def assessment(label):
             "supply independent degree-1/2/3 point counts and verify the descended quartic L-polynomial coefficientwise",
             "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed",
         ],
-        "recommended_next_action": ("interpolate the global forward map across generic and exceptional fixtures using the fixed signed orbit, verify additivity, then implement the transpose and check pi-dagger*pi=[3]" if is_p224 else "after checkpoint admission, run the retained P-256 destination bridge, solve and verify a source-image signed lift, then attach the actual-group-law forward/transpose backend"),
+        "recommended_next_action": ("interpolate the global forward map beyond the verified P/Q/P+Q/2P ladder, cover exceptional charts, then implement the transpose and check pi-dagger*pi=[3]" if is_p224 else "after checkpoint admission, run the retained P-256 destination bridge, solve and verify a source-image signed lift, then attach the actual-group-law forward/transpose backend"),
         "official_status_change": "none",
     }
 
