@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] math_leads batch 4 (OpenCode, started 2026-12-07, branch research/math-leads-batch4-20261207): run the log-enabler-unblocked experiments — additive-energy closure of the log-image set, Katz-convolution sparse DFT of the factor-base indicator, sixth-moment 3-coverage of interval bases — and price the between-curve crater leads (Vélu step cost, j-step cost) against the exact crater parameters. Exploratory; selection support only; no speed claim.
 
 - [x] Stream local fixed IC progress in the CLI (Codex, started 2026-12-07, branch feat/fixed-ic-progress) PR #2369
 
