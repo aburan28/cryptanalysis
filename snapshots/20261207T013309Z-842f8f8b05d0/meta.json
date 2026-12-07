@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/hec-decomposition-code-g3",
+  "branch_key": "claude__hec-decomposition-code-g3",
+  "head": "842f8f8b05d0d7bd100dfa88aa06f98fdb91e594",
+  "upstream": "origin/claude/hec-decomposition-code-g3",
+  "unpushed_commits": 0,
+  "worktree": "/home/user/cryptanalysis",
+  "host": "vm",
+  "user": "root",
+  "created_utc": "20261207T013309Z",
+  "stamp": "20261207T013309Z-842f8f8b05d0",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__hec-decomposition-code-g3:snapshots/20261207T013309Z-842f8f8b05d0/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__hec-decomposition-code-g3/20261207T013309Z-842f8f8b05d0",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__hec-decomposition-code-g3:snapshots/20261207T013309Z-842f8f8b05d0/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__hec-decomposition-code-g3"
+  }
+}
