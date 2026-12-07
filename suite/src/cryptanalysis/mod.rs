@@ -222,6 +222,8 @@ pub mod p256_structural;
 pub mod pc_degree_avg;
 pub mod pc_degree_harness;
 pub mod petit_quisquater;
+pub mod plane_quartic_pic;
+pub mod plane_quartic_transfer;
 pub mod pkm_criterion;
 pub mod pohlig_hellman;
 pub mod pollard_collab;
