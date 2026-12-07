@@ -2,9 +2,7 @@
 
 ## Active items
 
-- [ ] Implement Rust ECC2K-130 checkpoint access (Codex, started 2026-12-07, branch feat/ecc2k130-rust-checkpoint)
-
-- [x] Native ECC2K-130 checkpoint basis compatibility (Codex, started 2026-12-07, branch feat/ecc2k130-native-basis) PR #2391
+- [x] Extend Shor coordinate arithmetic through 521 bits, including 256-bit and 512-bit curves (Codex, started 2026-12-07, branch codex/shor-wide-coordinates-20261207, PR #2390): nine-limb coordinate type backed by BigUint arithmetic; P-256, brainpoolP512r1, P-521 and Ed25519 checks passed. [pcc:unverified]
 
 - [x] Run fixed IC collection continuously by default (Codex, started 2026-12-07, branch fix/fixed-ic-continuous) PR #2388
 

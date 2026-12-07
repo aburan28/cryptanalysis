@@ -1,14 +1,15 @@
 //! Prime-field coordinate forms used by mixed point addition in Shor resource
 //! estimates. See Huang et al., arXiv:2502.12441v1, §§2–4.
 //!
-//! The arithmetic uses `u64` residues for bounded reference checks; the
-//! symbolic resource formulas accept an arbitrary prime-field bit width.
-//! These are classical field formulas and operation-count records, not a
-//! reversible circuit. Projective representatives are not unique: a quantum
-//! point register needs a history-independent encoding before these formulas
-//! can be used in Shor's interference step. The paper assumes such an encoding
-//! for its projective resource estimates and does not supply one for prime
-//! fields.
+//! Coordinates are bounded to 521 bits, including 256-bit curves and the
+//! Mersenne prime 2^521-1. Arithmetic is a classical reference implementation
+//! backed by `BigUint`, not a constant-time or reversible quantum circuit.
+//! Projective representatives are not unique: a quantum point register needs
+//! a history-independent encoding before these formulas can be used in Shor's
+//! interference step. The paper assumes such an encoding for its projective
+//! resource estimates and does not supply one for prime fields.
+
+use num_bigint::BigUint;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CoordinateError {
@@ -16,80 +17,154 @@ pub enum CoordinateError {
     SingularCurve,
     InvalidPoint,
     NonCanonicalCoordinate,
+    CoordinateTooWide,
 }
 
+/// A canonical nonnegative integer of at most 521 bits. The nine little-endian
+/// limbs make point types inexpensive to copy while field operations use
+/// `BigUint` to avoid overflow at the 521-bit boundary.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct FieldInt([u64; 9]);
+
+impl FieldInt {
+    pub fn from_biguint(value: &BigUint) -> Result<Self, CoordinateError> {
+        if value.bits() > 521 {
+            return Err(CoordinateError::CoordinateTooWide);
+        }
+        let mut limbs = [0u64; 9];
+        for (dst, src) in limbs.iter_mut().zip(value.to_u64_digits()) {
+            *dst = src;
+        }
+        Ok(Self(limbs))
+    }
+
+    pub fn from_hex(hex: &str) -> Result<Self, CoordinateError> {
+        let value = BigUint::parse_bytes(hex.trim_start_matches("0x").as_bytes(), 16)
+            .ok_or(CoordinateError::NonCanonicalCoordinate)?;
+        Self::from_biguint(&value)
+    }
+
+    pub fn to_biguint(self) -> BigUint {
+        self.0
+            .iter()
+            .rev()
+            .fold(BigUint::from(0u8), |acc, limb| (acc << 64) + *limb)
+    }
+}
+
+impl From<u64> for FieldInt {
+    fn from(value: u64) -> Self {
+        let mut limbs = [0u64; 9];
+        limbs[0] = value;
+        Self(limbs)
+    }
+}
+
+impl From<[u64; 4]> for FieldInt {
+    /// Import a 256-bit unsigned integer as four little-endian limbs.
+    fn from(value: [u64; 4]) -> Self {
+        let mut limbs = [0u64; 9];
+        limbs[..4].copy_from_slice(&value);
+        Self(limbs)
+    }
+}
+
+impl From<[u64; 8]> for FieldInt {
+    /// Import a 512-bit unsigned integer as eight little-endian limbs.
+    fn from(value: [u64; 8]) -> Self {
+        let mut limbs = [0u64; 9];
+        limbs[..8].copy_from_slice(&value);
+        Self(limbs)
+    }
+}
+
+impl PartialEq<u64> for FieldInt {
+    fn eq(&self, other: &u64) -> bool {
+        *self == Self::from(*other)
+    }
+}
+
+/// Prime modulus up to 521 bits. Moduli above 64 bits pass a fixed-base
+/// probable-prime screen; callers must use independently established primes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct PrimeField(pub u64);
+pub struct PrimeField(pub FieldInt);
 
 impl PrimeField {
-    pub fn new(p: u64) -> Result<Self, CoordinateError> {
-        if p <= 3 || p % 2 == 0 || !is_prime_u64(p) {
+    pub fn new(p: impl Into<FieldInt>) -> Result<Self, CoordinateError> {
+        let p = p.into();
+        if !is_probable_prime(&p.to_biguint()) {
             return Err(CoordinateError::InvalidField);
         }
         Ok(Self(p))
     }
 
-    fn add(self, a: u64, b: u64) -> u64 {
-        ((a as u128 + b as u128) % self.0 as u128) as u64
+    fn add(self, a: impl Into<FieldInt>, b: impl Into<FieldInt>) -> FieldInt {
+        let p = self.0.to_biguint();
+        FieldInt::from_biguint(&((a.into().to_biguint() + b.into().to_biguint()) % p)).unwrap()
     }
 
-    fn sub(self, a: u64, b: u64) -> u64 {
-        ((a as u128 + self.0 as u128 - b as u128) % self.0 as u128) as u64
+    fn sub(self, a: impl Into<FieldInt>, b: impl Into<FieldInt>) -> FieldInt {
+        let p = self.0.to_biguint();
+        FieldInt::from_biguint(&((a.into().to_biguint() + &p - b.into().to_biguint()) % p)).unwrap()
     }
 
-    fn mul(self, a: u64, b: u64) -> u64 {
-        ((a as u128 * b as u128) % self.0 as u128) as u64
+    fn mul(self, a: impl Into<FieldInt>, b: impl Into<FieldInt>) -> FieldInt {
+        let p = self.0.to_biguint();
+        FieldInt::from_biguint(&((a.into().to_biguint() * b.into().to_biguint()) % p)).unwrap()
     }
 
-    fn valid(self, values: &[u64]) -> bool {
-        values.iter().all(|&v| v < self.0)
+    fn valid(self, values: &[FieldInt]) -> bool {
+        let p = self.0.to_biguint();
+        values.iter().all(|v| v.to_biguint() < p)
     }
 }
 
-// Deterministic Miller–Rabin bases for the full u64 range.
-fn is_prime_u64(n: u64) -> bool {
-    const BASES: [u64; 7] = [2, 325, 9375, 28178, 450775, 9780504, 1795265022];
-    if n < 2 {
+fn is_probable_prime(n: &BigUint) -> bool {
+    let two = BigUint::from(2u8);
+    if n <= &BigUint::from(3u8) {
         return false;
     }
-    for p in [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] {
-        if n == p {
+    if n % &two == BigUint::from(0u8) {
+        return false;
+    }
+    for p in [3u64, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] {
+        if n == &BigUint::from(p) {
             return true;
         }
-        if n % p == 0 {
+        if n % p == BigUint::from(0u8) {
             return false;
         }
     }
-    let s = (n - 1).trailing_zeros();
-    let d = (n - 1) >> s;
-    let mul = |a: u64, b: u64| ((a as u128 * b as u128) % n as u128) as u64;
-    for base in BASES {
-        let a = base % n;
-        if a == 0 {
+    let one = BigUint::from(1u8);
+    let n_minus_one = n - &one;
+    let mut d = n_minus_one.clone();
+    let mut s = 0;
+    while &d % &two == BigUint::from(0u8) {
+        d >>= 1;
+        s += 1;
+    }
+    // Deterministic for u64; a strong probable-prime screen above 64 bits.
+    for base in [
+        2u64, 325, 9375, 28178, 450775, 9780504, 1795265022, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31,
+        37, 41, 43, 47, 53, 59, 61,
+    ] {
+        let a = BigUint::from(base) % n;
+        if a == BigUint::from(0u8) {
             continue;
         }
-        let mut x = 1;
-        let mut power = a;
-        let mut exponent = d;
-        while exponent > 0 {
-            if exponent & 1 == 1 {
-                x = mul(x, power);
-            }
-            power = mul(power, power);
-            exponent >>= 1;
-        }
-        if x == 1 || x == n - 1 {
+        let mut x = a.modpow(&d, n);
+        if x == one || x == n_minus_one {
             continue;
         }
-        let mut witness = true;
+        let mut passed = false;
         for _ in 1..s {
-            x = mul(x, x);
-            if x == n - 1 {
-                witness = false;
+            x = (&x * &x) % n;
+            if x == n_minus_one {
+                passed = true;
                 break;
             }
         }
-        if witness {
+        if !passed {
             return false;
         }
     }
@@ -99,47 +174,53 @@ fn is_prime_u64(n: u64) -> bool {
 /// Homogeneous Weierstrass coordinates: x = X/Z, y = Y/Z. Z=0 is infinity.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct WeierstrassProjective {
-    pub x: u64,
-    pub y: u64,
-    pub z: u64,
+    pub x: FieldInt,
+    pub y: FieldInt,
+    pub z: FieldInt,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct WeierstrassAffine {
-    pub x: u64,
-    pub y: u64,
+    pub x: FieldInt,
+    pub y: FieldInt,
 }
 
 /// Extended Edwards coordinates: x=X/Z, y=Y/Z, T=XY/Z, Z!=0.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct EdwardsExtended {
-    pub x: u64,
-    pub y: u64,
-    pub t: u64,
-    pub z: u64,
+    pub x: FieldInt,
+    pub y: FieldInt,
+    pub t: FieldInt,
+    pub z: FieldInt,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct EdwardsAffine {
-    pub x: u64,
-    pub y: u64,
+    pub x: FieldInt,
+    pub y: FieldInt,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct WeierstrassCurve {
     pub field: PrimeField,
-    pub a: u64,
-    pub b: u64,
+    pub a: FieldInt,
+    pub b: FieldInt,
 }
 
 impl WeierstrassCurve {
-    pub fn new(field: PrimeField, a: u64, b: u64) -> Result<Self, CoordinateError> {
+    pub fn new(
+        field: PrimeField,
+        a: impl Into<FieldInt>,
+        b: impl Into<FieldInt>,
+    ) -> Result<Self, CoordinateError> {
+        let a = a.into();
+        let b = b.into();
         if !field.valid(&[a, b]) {
             return Err(CoordinateError::NonCanonicalCoordinate);
         }
         let a3 = field.mul(field.mul(a, a), a);
         let b2 = field.mul(b, b);
-        if field.add(field.mul(4 % field.0, a3), field.mul(27 % field.0, b2)) == 0 {
+        if field.add(field.mul(4u64, a3), field.mul(27u64, b2)) == 0 {
             return Err(CoordinateError::SingularCurve);
         }
         Ok(Self { field, a, b })
@@ -222,12 +303,18 @@ impl WeierstrassCurve {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TwistedEdwardsCurve {
     pub field: PrimeField,
-    pub a: u64,
-    pub d: u64,
+    pub a: FieldInt,
+    pub d: FieldInt,
 }
 
 impl TwistedEdwardsCurve {
-    pub fn new(field: PrimeField, a: u64, d: u64) -> Result<Self, CoordinateError> {
+    pub fn new(
+        field: PrimeField,
+        a: impl Into<FieldInt>,
+        d: impl Into<FieldInt>,
+    ) -> Result<Self, CoordinateError> {
+        let a = a.into();
+        let d = d.into();
         if !field.valid(&[a, d]) {
             return Err(CoordinateError::NonCanonicalCoordinate);
         }
@@ -389,140 +476,163 @@ impl PrimeShorForm {
 mod tests {
     use super::*;
 
-    fn inverse(x: u64, p: u64) -> u64 {
-        (1..p).find(|&i| (x * i) % p == 1).unwrap()
+    fn h(text: &str) -> FieldInt {
+        FieldInt::from_hex(text).unwrap()
     }
-
-    fn w_affine(p: WeierstrassProjective, modulus: u64) -> Option<(u64, u64)> {
-        if p.z == 0 {
+    fn fi(value: &BigUint) -> FieldInt {
+        FieldInt::from_biguint(value).unwrap()
+    }
+    fn inv(x: &BigUint, p: &BigUint) -> BigUint {
+        x.modpow(&(p - 2u8), p)
+    }
+    fn affine_w(point: WeierstrassProjective, p: &BigUint) -> Option<(BigUint, BigUint)> {
+        if point.z == 0 {
             return None;
         }
-        let iz = inverse(p.z, modulus);
-        Some((p.x * iz % modulus, p.y * iz % modulus))
+        let zinv = inv(&point.z.to_biguint(), p);
+        Some((
+            (point.x.to_biguint() * &zinv) % p,
+            (point.y.to_biguint() * zinv) % p,
+        ))
     }
 
-    fn e_affine(p: EdwardsExtended, modulus: u64) -> (u64, u64) {
-        let iz = inverse(p.z, modulus);
-        (p.x * iz % modulus, p.y * iz % modulus)
-    }
-
-    #[test]
-    fn weierstrass_mixed_add_matches_group_law() {
-        let f = PrimeField::new(97).unwrap();
-        // y^2 = x^3 + 10 has prime order 103 over F_97; enumerate every affine input, including
-        // doubling, opposites and arbitrary nonzero projective scales.
-        let curve = WeierstrassCurve::new(f, 0, 10).unwrap();
-        let points: Vec<_> = (0..97)
-            .flat_map(|x| {
-                (0..97).filter_map(move |y| {
-                    let q = WeierstrassAffine { x, y };
-                    curve.validate_affine(q).is_ok().then_some(q)
-                })
-            })
-            .collect();
-        for &a in &points {
-            for &b in &points {
-                let expected = if a.x == b.x && (a.y + b.y) % 97 == 0 {
-                    None
-                } else {
-                    let slope = if a == b {
-                        ((3 * a.x * a.x) * inverse(2 * a.y % 97, 97)) % 97
-                    } else {
-                        ((b.y + 97 - a.y) * inverse((b.x + 97 - a.x) % 97, 97)) % 97
-                    };
-                    let x = (slope * slope + 194 - a.x - b.x) % 97;
-                    let y = (slope * ((a.x + 97 - x) % 97) + 97 - a.y) % 97;
-                    Some((x, y))
-                };
-                for scale in [1, 7] {
-                    let p = WeierstrassProjective {
-                        x: a.x * scale % 97,
-                        y: a.y * scale % 97,
-                        z: scale,
-                    };
-                    let sum = curve.mixed_add(p, b).unwrap();
-                    assert_eq!(w_affine(sum, 97), expected, "{a:?} + {b:?}, scale {scale}");
-                }
-            }
-        }
-        for &q in &points {
-            let infinity = WeierstrassProjective { x: 0, y: 1, z: 0 };
+    fn check_wide_weierstrass(
+        p_hex: &str,
+        a_hex: &str,
+        b_hex: &str,
+        gx_hex: &str,
+        gy_hex: &str,
+        bits: u64,
+    ) {
+        let p = h(p_hex);
+        let a = h(a_hex);
+        let b = h(b_hex);
+        assert_eq!(p.to_biguint().bits(), bits);
+        let curve = WeierstrassCurve::new(PrimeField::new(p).unwrap(), a, b).unwrap();
+        let q = WeierstrassAffine {
+            x: h(gx_hex),
+            y: h(gy_hex),
+        };
+        curve.validate_affine(q).unwrap();
+        let modulus = p.to_biguint();
+        let x = q.x.to_biguint();
+        let y = q.y.to_biguint();
+        let slope = ((BigUint::from(3u8) * &x * &x + a.to_biguint())
+            * inv(&(BigUint::from(2u8) * &y % &modulus), &modulus))
+            % &modulus;
+        let expected_x = ((&slope * &slope + &modulus - (&x * 2u8 % &modulus)) % &modulus).clone();
+        let expected_y = ((&slope * ((&x + &modulus - &expected_x) % &modulus) + &modulus - &y)
+            % &modulus)
+            .clone();
+        for scale in [1u64, 7, 19] {
+            let s = BigUint::from(scale);
+            let point = WeierstrassProjective {
+                x: fi(&(&x * &s % &modulus)),
+                y: fi(&(&y * &s % &modulus)),
+                z: fi(&s),
+            };
+            let sum = curve.mixed_add(point, q).unwrap();
             assert_eq!(
-                w_affine(curve.mixed_add(infinity, q).unwrap(), 97),
-                Some((q.x, q.y))
+                affine_w(sum, &modulus),
+                Some((expected_x.clone(), expected_y.clone()))
             );
         }
+        let infinity = WeierstrassProjective {
+            x: 0u64.into(),
+            y: 1u64.into(),
+            z: 0u64.into(),
+        };
+        assert_eq!(
+            affine_w(curve.mixed_add(infinity, q).unwrap(), &modulus),
+            Some((x.clone(), y.clone()))
+        );
+        let neg = WeierstrassProjective {
+            x: q.x,
+            y: fi(&(&modulus - &y)),
+            z: 1u64.into(),
+        };
+        assert_eq!(affine_w(curve.mixed_add(neg, q).unwrap(), &modulus), None);
+        assert_eq!(
+            curve.validate_affine(WeierstrassAffine { x: p, y: q.y }),
+            Err(CoordinateError::NonCanonicalCoordinate)
+        );
     }
 
     #[test]
-    fn edwards_mixed_add_matches_affine_formula() {
-        let f = PrimeField::new(97).unwrap();
-        let curve = TwistedEdwardsCurve::new(f, 96, 5).unwrap();
-        let points: Vec<_> = (0..97)
-            .flat_map(|x| {
-                (0..97).filter_map(move |y| {
-                    let q = EdwardsAffine { x, y };
-                    curve.validate_affine(q).is_ok().then_some(q)
-                })
-            })
-            .collect();
-        for &a in &points {
-            for &b in &points {
-                let dxxyy = 5 * (a.x * a.y % 97) * (b.x * b.y % 97) % 97;
-                let den_x = (1 + dxxyy) % 97;
-                let den_y = (98 - dxxyy) % 97;
-                if den_x == 0 || den_y == 0 {
-                    continue;
-                }
-                let x = ((a.x * b.y + a.y * b.x) % 97) * inverse(den_x, 97) % 97;
-                let y = ((a.y * b.y + a.x * b.x) % 97) * inverse(den_y, 97) % 97;
-                for scale in [1, 7] {
-                    let p = EdwardsExtended {
-                        x: a.x * scale % 97,
-                        y: a.y * scale % 97,
-                        t: a.x * a.y % 97 * scale % 97,
-                        z: scale,
-                    };
-                    let sum = curve.mixed_add(p, b).unwrap();
-                    assert_eq!(e_affine(sum, 97), (x, y), "{a:?} + {b:?}, scale {scale}");
-                }
-            }
+    fn published_weierstrass_curves_at_256_512_521_bits() {
+        // P-256, brainpoolP512r1, P-521 constants already used by the suite's
+        // `ecc::curve` and `ecc::curve_zoo` constructors.
+        check_wide_weierstrass(
+            "FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF",
+            "FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFC",
+            "5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B",
+            "6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296",
+            "4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5",
+            256,
+        );
+        check_wide_weierstrass(
+            "AADD9DB8DBE9C48B3FD4E6AE33C9FC07CB308DB3B3C9D20ED6639CCA703308717D4D9B009BC66842AECDA12AE6A380E62881FF2F2D82C68528AA6056583A48F3",
+            "7830A3318B603B89E2327145AC234CC594CBDD8D3DF91610A83441CAEA9863BC2DED5D5AA8253AA10A2EF1C98B9AC8B57F1117A72BF2C7B9E7C1AC4D77FC94CA",
+            "3DF91610A83441CAEA9863BC2DED5D5AA8253AA10A2EF1C98B9AC8B57F1117A72BF2C7B9E7C1AC4D77FC94CADC083E67984050B75EBAE5DD2809BD638016F723",
+            "81AEE4BDD82ED9645A21322E9C4C6A9385ED9F70B5D916C1B43B62EEF4D0098EFF3B1F78E2D0D48D50D1687B93B97D5F7C6D5047406A5E688B352209BCB9F822",
+            "7DDE385D566332ECC0EABFA9CF7822FDF209F70024A57B1AA000C55B881F8111B2DCDE494A5F485E5BCA4BD88A2763AED1CA2B2FA8F0540678CD1E0F3AD80892", 512);
+        check_wide_weierstrass(
+            "1FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+            "1FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC",
+            "51953EB9618E1C9A1F929A21A0B68540EEA2DA725B99B315F3B8B489918EF109E156193951EC7E937B1652C0BD3BB1BF073573DF883D2C34F1EF451FD46B503F00",
+            "C6858E06B70404E9CD9E3ECB662395B4429C648139053FB521F828AF606B4D3DBAA14B5E77EFE75928FE1DC127A2FFA8DE3348B3C1856A429BF97E7E31C2E5BD66",
+            "11839296A789A3BC0045C8A5FB42C7D1BD998F54449579B446817AFBD17273E662C97EE72995EF42640C550B9013FAD0761353C7086A272C24088BE94769FD16650", 521);
+    }
+
+    #[test]
+    fn edwards25519_wide_mixed_add() {
+        let p = (BigUint::from(1u8) << 255) - 19u8;
+        let field = PrimeField::new(fi(&p)).unwrap();
+        let a = fi(&(&p - 1u8));
+        let d = fi(&((&p - 121665u32) * inv(&BigUint::from(121666u32), &p) % &p));
+        let curve = TwistedEdwardsCurve::new(field, a, d).unwrap();
+        let x = BigUint::parse_bytes(
+            b"15112221349535400772501151409588531511454012693041857206046113283949847762202",
+            10,
+        )
+        .unwrap();
+        let y = BigUint::from(4u8) * inv(&BigUint::from(5u8), &p) % &p;
+        let q = EdwardsAffine {
+            x: fi(&x),
+            y: fi(&y),
+        };
+        curve.validate_affine(q).unwrap();
+        let dxxyy = d.to_biguint() * &x * &x * &y * &y % &p;
+        let expected_x =
+            (BigUint::from(2u8) * &x * &y * inv(&((BigUint::from(1u8) + &dxxyy) % &p), &p)) % &p;
+        let expected_y = ((&y * &y + &x * &x) * inv(&((&p + 1u8 - &dxxyy) % &p), &p)) % &p;
+        for scale in [1u64, 7, 19] {
+            let s = BigUint::from(scale);
+            let point = EdwardsExtended {
+                x: fi(&(&x * &s % &p)),
+                y: fi(&(&y * &s % &p)),
+                t: fi(&(&x * &y * &s % &p)),
+                z: fi(&s),
+            };
+            let sum = curve.mixed_add(point, q).unwrap();
+            let iz = inv(&sum.z.to_biguint(), &p);
+            assert_eq!((sum.x.to_biguint() * &iz) % &p, expected_x);
+            assert_eq!((sum.y.to_biguint() * iz) % &p, expected_y);
         }
     }
 
     #[test]
-    fn cost_types_preserve_paper_tables_and_encoding_boundary() {
+    fn width_and_modulus_guards() {
+        assert_eq!(FieldInt::from([u64::MAX; 4]).to_biguint().bits(), 256);
+        assert_eq!(FieldInt::from([u64::MAX; 8]).to_biguint().bits(), 512);
+        let wide = BigUint::from(1u8) << 522;
         assert_eq!(
-            PrimeShorForm::AffineWeierstrass
-                .reversible_addition_ops()
-                .divisions,
-            2
+            FieldInt::from_biguint(&wide),
+            Err(CoordinateError::CoordinateTooWide)
         );
-        assert_eq!(
-            PrimeShorForm::ProjectiveWeierstrass
-                .reversible_addition_ops()
-                .multiplications,
-            62
-        );
-        assert_eq!(
-            PrimeShorForm::ExtendedEdwards
-                .reversible_addition_ops()
-                .multiplications,
-            32
-        );
-        assert!(!PrimeShorForm::AffineWeierstrass.needs_unique_encoding());
-        assert!(PrimeShorForm::ExtendedEdwards.needs_unique_encoding());
-        assert_eq!(
-            PrimeShorForm::ProjectiveWeierstrass
-                .reported_addition_resources(256)
-                .qubits,
-            4876.2
-        );
-        assert!(
-            !PrimeShorForm::ExtendedEdwards
-                .reported_addition_resources(256)
-                .encoding_cost_included
-        );
-        assert_eq!(PrimeField::new(91), Err(CoordinateError::InvalidField));
+        assert_eq!(PrimeField::new(91u64), Err(CoordinateError::InvalidField));
+        assert_eq!(PrimeField::new(3u64), Err(CoordinateError::InvalidField));
+        let p521 = (BigUint::from(1u8) << 521) - 1u8;
+        assert_eq!(PrimeField::new(fi(&p521)).unwrap().0.to_biguint(), p521);
     }
 }

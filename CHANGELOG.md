@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.32](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.31...cryptanalysis-v0.1.32) (2026-12-07)
+
+
+### Bug Fixes
+
+* continue fixed IC collection by default ([a09bc9c](https://github.com/isogeny-labs/cryptanalysis/commit/a09bc9cc81a504df53849fbd73ab4450773a88fa))
+* continue fixed IC collection by default ([ffc5f66](https://github.com/isogeny-labs/cryptanalysis/commit/ffc5f66929d568376c586b67f0a59a10cd1d9b55))
+
 ## [0.1.31](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.30...cryptanalysis-v0.1.31) (2026-12-07)
 
 
