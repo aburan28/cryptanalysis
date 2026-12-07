@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.29](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.28...cryptanalysis-v0.1.29) (2026-12-07)
+
+
+### Bug Fixes
+
+* route named index-calculus profiles through run ([4f17157](https://github.com/isogeny-labs/cryptanalysis/commit/4f1715712125e8378058c1af4240e7de508a5077))
+* route named index-calculus profiles through run ([c8e2e4a](https://github.com/isogeny-labs/cryptanalysis/commit/c8e2e4acfb33cf80d0574af82c9f4557e763e9e0))
+
 ## [0.1.28](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.27...cryptanalysis-v0.1.28) (2026-12-07)
 
 
