@@ -1,0 +1,153 @@
+# Resume: cryptanalysis @ claude/hec-decomposition-code-g3
+
+## Goal
+Measure whether genus-3 hyperelliptic **true point decomposition** (Nagao/Gaudry/Semaev, the Vitse-Joux
+deck's method) improves on the current index-calculus baseline (the Enge-Gaudry walk), and report the
+gap to matched Pollard rho at each size. Owner's criterion: every verified, measured improvement over the
+current IC baseline is a success; beating rho is the long-term goal, reached iteratively; relabelling or
+accounting changes are not improvements. Predecessors were two measured negatives (LA study #2259/#2260,
+walk weight-cap #2262/#2264).
+
+## Lead / hypothesis
+Plain degree-1 decomposition (Arm 1) is Gaudry's O~(q^2) regime and is expected to lose to the walk below
+about nb 41-42 and never to beat rho at g=3. The reduced-factor-base + large-prime arm (Arm 2, GTTD,
+O~(q^{4/3}) vs rho q^{3/2}) is the candidate for beating the walk and, only at larger q, rho. A win over the
+walk at any nb in the pre-registered grid is a measured improvement; Arm 2 beating the model rho at nb=44
+is D3. Literature table: suite/docs/highgenus/POINT_DECOMPOSITION_PLAN.md (unverified; two eprint PDFs 403).
+
+## Spec
+suite/docs/highgenus/evidence/hec-decomposition-20261204/PREREG-addendum.md (decision rules D1-D5 and
+Amendment 1, frozen before any measured cell), theory-and-predictions.md, runner decomp_ab.sh in the same
+directory. Seeds: study hec-decomp-20261207, master 0x7a3e91c4d2058b6f; measured seeds 1418524227,
+3428638714, 1486694171; pilot seed 2774241562 (pilot chooses the Arm 2 config per nb; measured seeds never
+do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 --no-fold`, nb in
+34 36 38 40 42 44. Code: PR #2335 (draft), head 4fb98461 on claude/hec-decomposition-code-g3.
+
+## State
+
+Measured grid finished on 2026-12-07.
+- Code PR #2335 (head 4fb98461 + evidence commit): merged with origin/main, reviewed, ca-ic builds, ic_hec 36/36,
+  highgenus 159 pass + the 1 plane_trigonal failure that fails identically on origin/main. Independent re-review of
+  4fb98461 requested from session_01QejjB2MhtL5Zh2iMpxmVvR; reply still pending.
+- Measured grid DONE (240 runs, all verified, 0 failures, 60/60 replays deterministic). Verdict (README in
+  suite/docs/highgenus/evidence/hec-decomposition-20261204/): D2 holds at nb 42, 44 (Arm 2 total 0.18x/0.15x, wall
+  0.53x/0.55x of the walk, 3 of 3 seeds); no improvement at nb 34-40; Arm 1 never beats the walk; D3 fails (Arm 2 =
+  2.28x rho model at nb 44); D4 fails (slope 1.66 vs bound 1.40). Bench record 20261207T0133Z-hec-decomposition-ab is
+  CLOSED (measured). Raw runs in ab-runs.tar.gz in Git; S3 upload needs credentials this session lacks.
+- Post hoc lead (NOT a verdict, chosen on the measured seeds): wall-optimal alpha is 0.75-0.8; at nb 44 a0.8 L2 has
+  wall 30.8 s vs 26.8 s predicted rho-model wall. Reference rho (`pollard_rho_classes`) runs 1.8-6.0x the model's group
+  ops and is untuned; cause undiagnosed.
+
+## Next steps
+1. Land this PR: update the PR body with the verdict and run report, mark ready, enable auto-merge only after the
+   independent re-review and green checks. Before merge restore `.resume/RESUME.md` to main's version if it conflicts
+   (this lane's note replaced the PuTTY lane's).
+2. New task, own ACTIVE.md line + draft PR first: pre-register a fresh-seed A/B at nb 42, 44, 46, 48 with a
+   wall-based Arm 2 pilot (alpha 0.75-0.85, L=2); decision rules before any seed; seeds from the same study master
+   with a new study id. Parallel collection (threads) is a second lever but changes the single-thread gate.
+3. Remaining deck items need their own pre-registration: plane-quartic Diem line relations, GHS covers,
+   cover-and-decomposition over F_(q^6). Diagnose or tune the reference rho so its measured column is meaningful.
+
+## Runs in flight
+
+None. The first `Q_plus_R`, `two_R`, and `P_plus_Q_plus_R` root-extraction
+attempts failed closed after reporting factor degrees `3,3,3,3`: the retained
+extractor supported only coefficient-field and quadratic splitting. It wrote
+no root records, and no importer consumed those transcripts. The extractor
+and importer now support a common cubic extension explicitly, including
+18-coefficient root values, a four-coefficient monic modulus, exact cubic
+arithmetic, and descent rejection when a divisor coefficient is not in the
+base `F_(p^6)`. Seven focused parser/kernel tests and Julia syntax parsing
+pass; rerun the three failed root extractions from their unchanged bases.
+Five interpolation Groebner solves are complete with 17 basis
+polynomials and complete control/end markers each: `R` 382.286205 s,
+`P_plus_R` 514.092214 s, `Q_plus_R` 588.634910 s, `two_R` 655.893261 s,
+and `P_plus_Q_plus_R` 672.483405 s. The latter four concurrent wall times are
+not performance evidence. `R` and `P_plus_R` root extraction both completed
+with quotient dimension/root count 12. `R` split over `F_(p^6)` itself;
+`P_plus_R` used the quadratic extension. The fail-closed `R` importer replay
+passed every equation, incidence, descent, good-image, and Kummer-image check
+and retained two six-permutation divisor orbits in
+`artifacts/p224_interpolation_root_r.json`, SHA-256
+`a5a81d7b452ff347437c554d5cf58794999acda259f0d3596ce3c5a6dd21d1ee`.
+
+## Stop and success conditions
+Per-cell timeout 1800 s (over it = "not measured"). Success = a verified, measured improvement over the walk
+(D1/D2) reported with total/rho; D3 only if median total < model rho at nb=44 with every seed verified.
+Otherwise a measured negative with the obstruction named. Words "just beyond reach" are banned in the verdict.
+
+## Open questions
+- GTTD exact crossover table not independently verified.
+- Remaining deck items: plane-quartic Diem lines (own pre-registration), GHS covers, cover-and-decomposition
+  over F_{q^6}, O~(q) write-up.
+- The 1 pre-existing plane_trigonal test failure on origin/main is not part of this work.
+
+## Parallel handoff: P-224 additive ladder PR #2345
+
+Branch `codex/nist-p224-additive-ladder-20261130` contains the complete
+producer-unverified P-224 `P,Q,P+Q,2P` signed-lift ladder. Four exact Tian
+systems yielded 48 roots in eight six-permutation divisor orbits; exact
+Khuri--Makdisi doubling and addition selected unique compatible signs. The
+6,931-byte certificate is
+`experiments/nist-333-transfer-20261120/artifacts/p224_additive_ladder.json`
+at SHA-256 `741f9d6f852ff767716841e7800dc72a89eabe5524887882596d8c3abb5cd172`.
+The additive file passed 7 tests in 636.181 s and the full NIST suite passed 81
+tests in 1239.511 s with one expected optional-backend skip. PR #2345 is
+merged. The next mathematical gate is global interpolation with a second
+divisor chart and exceptional/projective fibers, followed by the transpose and
+executable `pi^dagger*pi=[3]`; no speedup is established. [pcc:unverified]
+
+## Parallel handoff: P-224 invariant interpolation gate
+
+PR #2345, its timeout-only follow-up #2347, and workspace pin #453 are merged.
+Branch `codex/nist-p224-global-interpolation-20261207` now quotients the sixfold
+ordered-root ambiguity: all eight selected/inverse ladder divisors round-trip
+through `(s1,s2,s3,v0,v1,v2)`, satisfy the symmetric eleven-equation system,
+and retain their Kummer images. The focused exact replay passed in 1039.275 s.
+The workflow-equivalent local replay (all preflights plus the complete suite)
+passed 90 tests in 2227.884 s on 2026-12-07, including exact regeneration and
+equality of the committed symmetric-ladder artifact.
+The current chart boundary is `disc(U)*v2*good_pivot=0`. An exact rank audit
+over the actual working field gives rank four from the four selected fixtures;
+the weighted-degree-three rational rung has seven features and needs 13 generic
+training samples up to scale. Freeze 13 training plus four held-out fixtures:
+nine new training and four held-out signed solves are next. Global
+interpolation, every exceptional component, the transpose, and executable
+`pi^dagger*pi=[3]` remain open; no speedup is established. [pcc:unverified]
+
+## Parallel handoff: P-224 13+4 interpolation fixtures
+
+Draft PR #2354 on branch `codex/nist-p224-training-fixtures-20261207` freezes
+`experiments/nist-333-transfer-20261120/INTERPOLATION_FIXTURE_PROTOCOL.md`.
+It retains the four merged signed fixtures, adds the independent source
+direction `R=(11,13,17)`, nine deterministic training fixtures, and four
+held-out fixtures. The source-fixture builder now passes four focused tests in
+33.615 s: all 17 triples are distinct subgroup inputs, `P,Q,R` are independent,
+the 13 training inputs attain exact weight-three feature rank seven, and the
+12-relation topological addition graph covers every new fixture. The retained
+source artifact has SHA-256 `8d87ac16a0f1af293acc193ab5e58c372ab3ee96fdb59897957497b185aa7326`.
+All 13 exact Tian systems have now been emitted under
+`experiments/nist-333-transfer-20261120/runs/p224-interpolation-20261207/`;
+the 11 MB script batch is bound by
+`artifacts/p224_interpolation_tian_systems.json` at SHA-256
+`e90ebfe65e4d00e5ddddb60f1c03cc15c6d1ef885f33981a73702bb5fdab184c`.
+Every system uses pivot zero and the same eleven-term-count profile. Five of
+thirteen systems are solved; `R` is imported and `P_plus_R` has a complete
+root transcript. The pinned Julia 1.11.7 / Nemo 0.57.2 / Groebner 0.10.12 backend
+is now restored and captured by the exact project and manifest under
+`experiments/nist-333-transfer-20261120/julia/`; the project SHA-256 is
+`5f7381836936ec7a3cfb3e293b589f257eeafe32a6bdf628f68ca1f2e197f6a5`, the
+manifest SHA-256 is
+`241b3f08d754c0865c7686f7c3abaf88a66a4673d1d95ef413792c5d1e7cfda6`,
+and the verified official Julia archive SHA-256 is
+`aa5924114ecb89fd341e59aa898cd1882b3cb622ca4972582c1518eff5f68c05`.
+Next, re-root-extract `Q_plus_R`, `two_R`, and `P_plus_Q_plus_R` with the
+cubic-capable extractor; then import all
+four unimported completed fixtures together with
+`src/p224_interpolation_roots.py --progress`. Seven focused parser/kernel tests
+pass. The importer replays every original equation, descent, good-function
+image, and destination Kummer image before retaining either divisor orbit.
+Success at weight three requires six rank-13 rational
+constraint matrices and exact reproduction of all four held-out divisors;
+exceptional charts, the transpose, and `pi^dagger*pi=[3]` remain open.
+[pcc:unverified]
