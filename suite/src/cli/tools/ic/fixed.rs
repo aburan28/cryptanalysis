@@ -59,9 +59,9 @@ struct CampaignOptions {
     /// Additional probes per collection stream or target in this invocation.
     #[arg(long, default_value_t = 32)]
     pub attempts: u32,
-    /// Maximum new pair candidates built in this invocation.
-    #[arg(long, default_value_t = 10000)]
-    pub pair_budget: u64,
+    /// Maximum new pair candidates built in this invocation. Omit to build the full table.
+    #[arg(long)]
+    pub pair_budget: Option<u64>,
     /// Native SAT solve budget; a separate watchdog bounds each complete SAT query.
     #[arg(long, default_value_t = 0.25)]
     pub query_seconds: f64,
@@ -182,6 +182,9 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
     if let Some(model) = &options.selector_model {
         command.arg("--selector-model").arg(model);
     }
+    if let Some(budget) = options.pair_budget {
+        command.arg("--pair-budget").arg(budget.to_string());
+    }
     let result = command
         .arg("--params")
         .arg(&params)
@@ -193,8 +196,6 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
         .arg(&options.solver)
         .arg("--attempts")
         .arg(options.attempts.to_string())
-        .arg("--pair-budget")
-        .arg(options.pair_budget.to_string())
         .arg("--query-seconds")
         .arg(options.query_seconds.to_string())
         .arg("--progress-every")
