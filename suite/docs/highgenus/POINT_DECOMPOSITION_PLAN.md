@@ -25,8 +25,31 @@ Why this is a *different regime* from the two negatives (not a repeat):
 - here the factor base is **small** (degree-1 only, ~q places) and the matrix
   is **square-ish and sparse** (g+2 per row) → solved by the **iterative**
   Wiedemann solver, which is never densely eliminated. This is the setting
-  where iterative LA wins and where Gaudry's ~Õ(q^{2−2/g}) = Õ(q^{4/3}) genus-3
-  complexity (below rho's Õ(q^{3/2})) lives.
+  where iterative LA wins.
+
+> **CORRECTION (2026-12-04, supersedes the sentence this replaces).** The first
+> version of this note said this plain degree-1 regime is where Õ(q^{4/3}) lives.
+> That is wrong. A ~q-place factor base is the *Gaudry-original* Õ(q²) regime,
+> which at genus 3 does not beat rho (q^{3/2}); it can at best beat the in-engine
+> walk. The sub-rho exponents need a *reduced* factor base plus large primes.
+> Exponents at g = 3, read from the authors' papers/slides by a verification
+> pass (full table, quotes and URLs in the PR that carries this note; items the
+> pass could not pull from a primary PDF are listed there as unverified):
+>
+> | method | cost | at g=3 | vs rho q^{1.5} |
+> |---|---|---|---|
+> | Gaudry 2000, FB = degree-1 places (~q) | Õ(q²) | 2.000 | worse |
+> | Thériault 2003, single large prime | Õ(q^{2−2/(2g+1)}) | 1.714 | worse |
+> | Thériault 2003, reduced FB + large prime | Õ(q^{2−4/(2g+1)}) | 1.429 | better |
+> | Gaudry–Thériault–Thomé–Diem, double large prime, FB ~ q^{1−1/g} | Õ(q^{2−2/g}) | 1.333 | better |
+> | Diem, smooth plane quartics (non-hyperelliptic) | Õ(q) | 1.000 | better |
+>
+> So the arm that can reach sub-rho is the **reduced-factor-base, large-prime
+> arm** (stage 2 below is the headline, stage 1 is the correctness base and a
+> baseline). The plane-quartic engine's ceiling is Diem's Õ(q), not q^{4/3}.
+> Another correction: the engine's `linear_algebra.stats.mulmods` counts linear
+> algebra only; relation collection is reported separately, so a total needs
+> both.
 
 ## Building blocks that already exist
 
