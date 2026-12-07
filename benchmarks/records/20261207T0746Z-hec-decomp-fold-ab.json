@@ -1,0 +1,33 @@
+{
+  "branch": "claude/upbeat-darwin-pckteq",
+  "closed_utc": null,
+  "commands": [],
+  "commit": "187cdb69bdca8bf2054bc5125a3409ff0382a370",
+  "commit_dirty": true,
+  "created_utc": "2026-12-07T07:46:51+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+  },
+  "id": "20261207T0746Z-hec-decomp-fold-ab",
+  "metrics": [],
+  "problem": "hec-g3-point-decomposition-fold-ab",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-decomp-fold-ab",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}

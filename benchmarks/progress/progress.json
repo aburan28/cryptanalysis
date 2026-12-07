@@ -28,7 +28,7 @@
     "censored": 9,
     "invalid": 41,
     "measured": 53,
-    "open": 1
+    "open": 2
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
