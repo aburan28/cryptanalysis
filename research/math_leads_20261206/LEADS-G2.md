@@ -1,150 +1,15 @@
-# math_leads — genus 2-9 / Igusa / isogeny round (2026-12-07 20:24 UTC)
+# math_leads — genus 2-9 / Igusa / isogeny round (2026-12-07 20:39 UTC, mythos re-judged)
 
-Generated on muse-spark-open (Fireworks): the mythos WIF quota is capped
-until 2027-01-01 and the OpenAI key is stale. The novelty judge also ran on
-muse with the safe benchmark framing. CAVEAT: this round should be re-judged
-and its dev rows completed on mythos-5-1/5-2 when the quota resets; three of
-five dev chunks were refused by muse despite the defensive framing.
-
+Generated on muse-spark-open (mythos WIF was quota-capped), then RE-JUDGED
+and RE-DEVELOPED on mythos-5-1/5-2 after the budget refresh: the muse judge's
+18 keeps narrowed to 9 authoritative mythos keeps, each with a full dev row.
 Proposals only [pcc:unverified]; no speed claim.
-
----
-
-## Product-Glued Richelot Double Walk
-
-*id:* `g2-igusa-isogeny-graphs-fw2-1` - *angle:* `g2-igusa-isogeny-graphs-fw2` - *judge:* 5 (novelty 3, crazy 1, same_old 0, solid 1) - *tier:* muse
-
-**(Replaces: relation walk)** (a) Mechanism: For $E_i,E_j$ in the 11596-crater, form $C_{ij}: y^2 = h_i(x)h_j(x)$ with $h_i,h_j$ cubics defining $E_i,E_j$ after Howe gluing. Then $Jac(C_{ij})$ is $(2,2)$-isogenous to $E_i\times E_j$. A Richelot $(2,2)$-isogeny $Jac(C_{ij})\to Jac(C_{i+1,j+1})$ is simultaneous $3$-isogeny on both factors. The genus-2 crater is $(C_{11596}\times C_{11596})/\iota$, size $\approx 67$M.
-
-(b) Cost model at $p=2^{31}-1$, Mersenne mul $\approx 3.2$ns:
-| Stage | count | unit | total |
-| Build $C_{ij}$ from $j(E_i),j(E_j)$ Mestre | 1 | $\approx 2500$ muls $=8.0\mu$s | $8.0\mu$s amort. 1/100 walks |
-| Richelot step via Bolza $I_2,I_4,I_6,I_{10}$ | 1 | $\approx 180$ muls $=576$ns | $576$ns |
-| Extract $j(E_{i+1}),j(E_{j+1})$ + 2$\times$ interval log | 2 | $12$ms | $24$ms |
-Generic $E$ walk pipeline $111$ms/relation. Here $2$ relations / $\approx 24.001$ms $=12$ms/relation $\approx 9.2\times$ constant-factor win if step overhead negligible.
-
-(c) Experiment: Sage+MAGMA day: sample $500$ random pairs $(i,j)$ in crater, Mestre reconstruct $C_{ij}$ over $\mathbb{F}_p$, test $Jac(C_{ij})$ split via Igusa $\to$ elliptic product via `genus2reduction`. Measure Richelot step median with Criterion.rs on laptop. Gate: $>30\%$ gluing yields split Jacobian and median Richelot $<2\mu$s.
-
-(d) Kill: If split rate $<5\%$ (ordinarily $E[2](\mathbb F_p)=0$ blocks rational gluing polynomial with $\mathbb F_p$-rational roots) or median step $>10\mu$s, no doubling.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
-
----
-
-## Humbert Surface Factor Base in Igusa Space
-
-*id:* `g2-igusa-isogeny-graphs-fw2-2` - *angle:* `g2-igusa-isogeny-graphs-fw2` - *judge:* 5 (novelty 3, crazy 1, same_old 0, solid 1) - *tier:* muse
-
-**(Replaces: factor base)** (a) Mechanism: Define $B_I=\{(J_1,J_2,J_3)\in\mathbb F_p^3: wht(J)<B\}$ with weighted height. Relation is collision $H_{3,3}(J,J')=0$ where $H_{3,3}$ is Gundlach-Rudloff/Siegel modular ideal for $(3,3)$-isogenies (genus-2 analogue of $\Phi_3$). Membership probe is evaluation of $\Psi_{3,3}$ polynomials, no divisor reduction.
-
-(b) Cost model:
-| Stage | count | unit | total |
-| Precompute $\Psi_{3,3}$ ($J_1$-degree $40$, $J_2$-degree $20$) | 1 | $\approx 12$MB | cache |
-| Probe $H_{3,3}(J,J')=0$ | 1 | $\approx 800$ muls $=2.6\mu$s | $2.6\mu$s |
-| Enge-Gaudry divisor smooth test on $Jac$ | 1 | $\approx 1500$ muls $=4.8\mu$s + Cantor | $>5\mu$s |
-Exponent still $\Omega(p^{2/3})\approx1.6$M probes, but $0.54\times$ constant and probe parallelizable as polynomial evaluation.
-
-(c) Experiment: Import `sieving`/`struc` genus-2 modular polynomials from Milio-Robert, evaluate $10$k random $J$ in $\mathbb F_p$ via NTL/FLINT, time median eval. Gate: median $<5\mu$s and memory $<32$MB L3.
-
-(d) Kill: If median $>20\mu$s or polynomial coefficients cause $>100$ns extra L3 miss, constant win erased vs $111$ms pipeline; if $\Psi_{3,3}$ vanishes identically on our ordinary locus due to $3\nmid n$ Galois-stable kernel condition, factor base empty.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
-
----
-
-## Hurwitz Bielliptic Descent to Genus 2
-
-*id:* `g2-igusa-isogeny-graphs-fw2-4` - *angle:* `g2-igusa-isogeny-graphs-fw2` - *judge:* 5 (novelty 3, crazy 1, same_old 0, solid 1) - *tier:* muse
-
-**(Replaces: descent)** (a) Mechanism: Hurwitz space $\mathcal H_{E,3}$ parametrizes degree-3 covers $\phi:C\to E$ with $C$ genus 2, Prym isogenous to $E$. Fiber $C$ given by bielliptic $y^2=(x^2-u)(x^4+ax^2+b)$ with elliptic quotient. Then $\phi^*:E(\mathbb F_p)\to Jac(C)(\mathbb F_p)$ transfers synthetic benchmark scalar to $Jac(C)$ where $12$ms interval logs are already priced.
-
-(b) Cost model:
-| Stage | count | unit | total |
-| Enumerate bielliptic $C(a,b,u)$ | $1$ | $\approx 4000$ muls incl. Igusa $=12.8\mu$s | $12.8\mu$s/try |
-| Test $Prym(C)=E$ via trace ($|C(\mathbb F_p)|=p+1-t_{Prym}-t_E$) | $1$ | point count via naive $p=2^{31}-1$ impossible; use Igusa$\to$Euler factor via `hypellfrob` $\approx 4$ms | $4$ms filtered |
-| Expected hits density $\approx 1/11596$ (Chebotarev for $Sp_4(\mathbb F_3)$ isotropic) | $\approx 2\times 10^6$ tries | $\approx 25$s + $8000$s filtered | one-time |
-After hit: DLP transfer cost $=12$ms per log vs $111$ms direct.
-
-(c) Experiment: Day run: enumerate $500$k bielliptic curves over $p$, compute Igusa invariants, test splitting $Jac(C)\sim E'\times E''$ and $t_{E'}=t_E$ (Frobenius trace match) as proxy for $Prym=E$. Gate: $\ge 1$ hit with $t$-match in $500$k and `hypellfrob` confirms isogeny.
-
-(d) Kill: If $0$ hits in $5$M tries, or $E[2](\mathbb F_p)=0$ forces no $\mathbb F_p$-rational bielliptic involution ($>90\%$ reconstructions need $\mathbb F_{p^2}$), descent never lands in $\mathbb F_p$.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
-
----
-
-## Hurwitz space param + trigonal covers as descent replacement
-
-*id:* `g2-igusa-isogeny-graphs-safe-4` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 5 (novelty 3, crazy 1, same_old 0, solid 1) - *tier:* muse
-
-(a) Mechanism: Replace Prym/determinantal transfer with explicit Hurwitz space H_{2,l} parametrizing genus-2 covers C->P^1 degree l branched at Igusa coordinates. A relation on J_C pulls back to divisor relation on Hurwitz curve; descent from E relation to genus-2 relation is fiber of H->M2. This replaces E[3] trivial kernel issue (Galois-stable not rational) by working with full J[3] isotropic planes over F_p.
-(b) Cost model: [Stage: Hurwitz param solve] solve conic for trigonal model y^3 = f(x) with f degree 4, ~2k F_p ops ~ 2us; [Stage: lift divisor to J_C] Cantor addition ~ 1.5us; [Stage: check F_p rationality of kernel plane] determinant of Weil pairing ~ 800ns. Total descent ~4.3us per attempted transfer vs prior two-cover descent >1ms.
-(c) Experiment: For l=3, construct 500 random genus-2 curves with (3,3)-split via Brumer-Kramer formulas; test if J[3] plane is F_p-rational despite E[3] trivial, count Hurwitz fibers. Measure ns for cover construction. Gate: >30% of Jacobians have rational (3,3)-kernel and construction <5us.
-(d) Kill: If no F_p-rational isotropic plane exists when E[3] trivial (implies all genus-2 J[3] kernels require F_{p^2}), or Hurwitz space is reducible and generic fiber genus >5 making discrete log transfer lossy, kill.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
-
----
-
-## (3,3)-gluing of E with itself via horizontal 3-isogeny kernel
-
-*id:* `g2-genus3-9-transfer-fw-4` - *angle:* `g2-genus3-9-transfer-fw` - *judge:* 4 (novelty 2, crazy 1, same_old 0, solid 1) - *tier:* muse
-
-(a) Mechanism: Since E[3](F_p)=0 but C_3:=ker(phi_3) is Galois-stable rank-1 F_3-module, and Cl(O_K) 11596-cylinder gives distinct E'=phi_3(E). Glue E x E' along anti-isometry of their 3-torsion Galois modules via Howe-Lehavi 3-gluing to get genus-2 curve C2 with Jac(C2) isogenous to (E x E')/graph. Iterate with second independent 3-isogeny to genus 4. Replaces factor base+descent: C2 has splitting that lets interval-base logs (~12ms) on E propagate via isogeny walk.
-(b) Cost model: Constant-factor. Stages: Compute phi_3 via Elkies (j-invariant walk on 11596-cycle, ~11596* O(p) steps but precomputation offline); Glue invariants: Igusa (j1,j2,j3) from theta constants ~ 5ms; Transfer map E->Jac(C2): push via (P,0) -> class, 2 isogeny evals ~ 2* 800ns =1.6us; |Jac(C2)|=n*n'*c with c<=9, so exactly contains n; Relation trial on C2: Enge-Gaudry with B=1536, alpha drops 0.716->0.69 predicted due to product structure, per relation ~ 98ms vs 111.191ms baseline (~12% win); Linear algebra: matrix size ~1.5B due to twist.
-(c) Experiment: Compute two horizontal 3-isogenies from E via modular polynomial Phi_3 mod p, get E', E'', attempt Richelot-type 3-gluing via `av-gluing` prototype (Magma gluing library) in <1 day, verify Igusa invariants over F_p and n|#Jac(C2). Gate: at least one pair glues to smooth genus-2 over F_p with timing <10ms.
-(d) Kill: If Phi_3(j(E),Y) has no F_p root consistent with trivial E[3] Galois-stable subgroup structure (requires norm-3 class to be principal, which it is generator) failing gluing field-of-definition, or resulting C2 is singular/product of elliptic curves over F_p, kill.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
-
----
-
-## Real-Multiplication GLV Compression
-
-*id:* `g2-igusa-isogeny-graphs-fw2-5` - *angle:* `g2-igusa-isogeny-graphs-fw2` - *judge:* 4 (novelty 2, crazy 1, same_old 0, solid 1) - *tier:* muse
-
-**(Replaces: relation walk)** (a) Mechanism: Choose $C$ in Brumer family $y^2=x^5+ax^3+bx$ with RM by $\mathcal O_{F}=\mathbb Z[(1+\sqrt5)/2]$. Endomorphism $\psi$ satisfies $\psi^2+\psi-1=0$, eigenvalue $\lambda\bmod n\approx\sqrt p$. GLV splits $kP=k_1P+k_2\psi(P)$ with $|k_i|\approx\sqrt n\approx46340$. Search space for relations collapses $\Omega(p^{2/3})\to\Omega(p^{1/3})$.
-
-(b) Cost model:
-| Stage | count | unit | total |
-| GLV decompose $k$ (extended Eucldiean) | 1 | $40$ns | $40$ns |
-| $\psi(P)$ via Cantor+Smith RM formulas | 1 | $350$ muls $=1.1\mu$s | $1.1\mu$s |
-| Relation walk: $p^{2/3}\approx1.6$M$\times111$ms $=49$hr vs $p^{1/3}\approx1289$$\times1.1\mu$s $=1.4$ms walk + $1289\times12$ms logs $=15.5$s | — | exponent halved | $>10^3\times$ |
-Requires $C$ ordinary with maximal RM order at $p$.
-
-(c) Experiment: Build $C$ over $\mathbb F_p$ from Hilbert modular poly for $\mathbb Q(\sqrt5)$ ($p$ splits), verify $End(Jac(C))\supset \mathcal O_F$ via `Bisson` test and $\psi(P)$ characteristic poly mod $n$, benchmark $\psi(P)$ $10$k times. Gate: $\psi(P)$ median $<2\mu$s and GLV lattice determinant $=n$.
-
-(d) Kill: If $F$-inert at $p$ (so $\psi$ not $\mathbb F_p$-rational) or RM Smith formulas need $>10\mu$s ($>3000$ muls) due to non-maximal order $238167291$ degree lower bound, compression lost and walk stays $\Omega(p^{2/3})$.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
-
----
-
-## Kani (2,2)-Gluing Anti-Isometry Transfer E x E' -> Jac(C)
-
-*id:* `g2-genus2-igusa-richelot-safe-1` - *angle:* `g2-genus2-igusa-richelot-safe` - *judge:* 4 (novelty 2, crazy 1, same_old 0, solid 1) - *tier:* muse
-
-(a) Mechanism: For d=2, an anti-isometry of G= E[2] x E'[2] for the Weil pairing glues G to a genus-2 Jacobian via Kani-Rosenhain: Jac(C) is (2,2)-isogenous to E x E' with C: y^2 = f6 from Igusa-Clebsch invariants. This embeds DLP from E(Fp) into dim-2 divisor class group, replacing 1-dim x(P) summation relation with 2-dim Mumford divisor relation.
-Replaces: group representation + factor base.
-
-(b) Cost model at p=2^31, p~2.1e9:
-Stage | count | cost | type
-Invariant search for E' with #E'=n': 2000 trials | 2000*I2,I4,I6 compute | 40 us each =80 ms | constant-factor
-Rosenhain reconstruction + Mestre check: 1 success | 5k Fp muls | ~25 us | constant-factor
-Gluing isogeny evaluation (Richelot kernel): 1 | ~10k Fp muls | ~50 us | constant-factor
-Jac divisor relation walk amortized | B=1536 on C | 110-150 ms per relation | same exponent as E walk
-
-(c) Experiment: Enumerate 2000 quadratic twists E' with trace t' matching p+1-n' divisible by n, compute normalized Igusa (j1,j2,j3) for pair, run Mestre obstruction test (I10 nonzero square condition) via sage/pari. Measure: fraction with Mestre solvable and #Jac(C) = n * m. Gate: >0.5% solvable with smooth cofactor m <200.
-
-(d) Kill: No C with solvable Mestre and #Jac divisible by n in 20000 pairs; or I10 test fails identically due to E[2](Fp) trivial forcing twist obstruction; or Jac relation slope not better than alpha=0.716.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
 
 ---
 
 ## Interval-Base Log Transfer to Genus-2 Divisor Support
 
-*id:* `g2-genus2-igusa-richelot-safe-4` - *angle:* `g2-genus2-igusa-richelot-safe` - *judge:* 4 (novelty 2, crazy 1, same_old 0, solid 1) - *tier:* muse
+*id:* `g2-genus2-igusa-richelot-safe-4` - *angle:* `g2-genus2-igusa-richelot-safe` - *judge:* 5 (novelty 3, crazy 1, same_old 0, solid 1) - *tier:* mythos
 
 (a) Mechanism: Current E benchmark has interval-base logs at ~12 ms each via small-interval BSGS. For C with Jac(C) (2,2)-isogenous to E x E', map interval [L,R] on E to degree-2 effective divisors D = (P)-inf + (Q)-inf on C via Kani pullback. Divisor addition on Jac is 2-dim, so smoothness test on supp(D) uses two x-coordinates instead of x(Pi)+x(Pj), changing decomposition probability from 1/B to ~1/B^{1/2}.
 Replaces: factor base membership probe.
@@ -159,47 +24,143 @@ Overall relation slope predicted alpha' =0.55-0.60 if model holds vs measured 0.
 
 (d) Kill: Pullback divisor support distribution is not uniform in Pic^0: image lies in proper Humbert surface H_4 (product locus) so smoothness not improved; or factorization cost 2x offsets gain, alpha' >=0.71 within noise.
 
-**Experiment.** Using explicit (2,2)-Kani matrix E x E' to Jac(C), sample 1000 interval-log E points (12ms baseline), compute pullback divisors D, factor degree-6 support polynomial over Fp, test B=1536 smoothness vs control x(Pi)+x(Pj) and time per test
-**Gates.** pullback <20us per divisor, smoothness fraction >=1.5x control at B=1536 p<0.01 binomial, factorization <5us, estimated alpha' <=0.60 vs 0.716
-**Kill.** smooth ratio <1.2x with p>0.05 or alpha' >=0.70 within noise, or Humbert form H4 vanishes on >90% pullbacks proving image lies in product locus not uniform Pic0
-**Proof requirements.** Theorem: pullback improves smoothness to B^{-1/2}. Obligations: (i) equidistribution of divisor supports in Jac, (ii) independence of two x-coordinates, (iii) pushforward preserves interval log. Tools: Weil bounds, Chebotarev, GRH. Hardest: (i) ruling out Humbert surface bias
+**Experiment.** Scale model: six primes p'∈[2^11,2^15], curves E' with odd order, HLP-glued C' with Jac(C')~E'×E''; exhaustively enumerate reduced divisors of Jac(C')(F_p'), count those whose Mumford u(x) splits with both roots in [1,B'], B'=⌈p'^0.72⌉; compare with #{P∈E'(F_p'): x(P)≤B'}/#E'(F_p'). Fit the exponent of the density ratio in p'.
+**Gates.** ratio (Jac smooth density)/(E density) ≥1.5 at all six primes | fitted exponent of the ratio in p' ≥0, i.e. not decaying like B'/p' | pullback divisors equidistributed in Jac(C')(F_p'): chi-square over 50 bins, p-value >0.01 | at p=2^31−1, 10k pullbacks: ≥1 divisor with both support x-coordinates <1536
+**Kill.** Ratio ≈2B'/p' (decaying) at all six primes. Predicted: reduced divisors with both support points over a set of size B number ≤2B^2+2B among ≈p^2 classes, density O(B^2/p^2) ≪ B/p; at B=1536, p=2^31−1 this is ~10^{-12}, so zero smooth pullbacks in 10k.
+**Proof requirements.** Negative theorem: the number of reduced degree-≤2 divisors on C/F_p with support x-coordinates in S, |S|=B, is ≤2B^2+2B while #Jac(C)(F_p)≈p^2; smooth density is O(B^2/p^2) versus Θ(B/p) on E. Tools: Mumford representation counting, Weil bounds. Equidistribution of pullbacks cannot evade the bound. Hardest: nothing; the claimed 1/B^{1/2} has no derivation.
+**Proof status.** provable-now
+
+---
+
+## Humbert Surface Factor Base in Igusa Space
+
+*id:* `g2-igusa-isogeny-graphs-fw2-2` - *angle:* `g2-igusa-isogeny-graphs-fw2` - *judge:* 4 (novelty 2, crazy 1, same_old 0, solid 1) - *tier:* mythos
+
+**(Replaces: factor base)** (a) Mechanism: Define $B_I=\{(J_1,J_2,J_3)\in\mathbb F_p^3: wht(J)<B\}$ with weighted height. Relation is collision $H_{3,3}(J,J')=0$ where $H_{3,3}$ is Gundlach-Rudloff/Siegel modular ideal for $(3,3)$-isogenies (genus-2 analogue of $\Phi_3$). Membership probe is evaluation of $\Psi_{3,3}$ polynomials, no divisor reduction.
+
+(b) Cost model:
+| Stage | count | unit | total |
+| Precompute $\Psi_{3,3}$ ($J_1$-degree $40$, $J_2$-degree $20$) | 1 | $\approx 12$MB | cache |
+| Probe $H_{3,3}(J,J')=0$ | 1 | $\approx 800$ muls $=2.6\mu$s | $2.6\mu$s |
+| Enge-Gaudry divisor smooth test on $Jac$ | 1 | $\approx 1500$ muls $=4.8\mu$s + Cantor | $>5\mu$s |
+Exponent still $\Omega(p^{2/3})\approx1.6$M probes, but $0.54\times$ constant and probe parallelizable as polynomial evaluation.
+
+(c) Experiment: Import `sieving`/`struc` genus-2 modular polynomials from Milio-Robert, evaluate $10$k random $J$ in $\mathbb F_p$ via NTL/FLINT, time median eval. Gate: median $<5\mu$s and memory $<32$MB L3.
+
+(d) Kill: If median $>20\mu$s or polynomial coefficients cause $>100$ns extra L3 miss, constant win erased vs $111$ms pipeline; if $\Psi_{3,3}$ vanishes identically on our ordinary locus due to $3\nmid n$ Galois-stable kernel condition, factor base empty.
+
+**Experiment.** Obtain Milio–Robert Siegel modular polynomials (ℓ=2 in Igusa invariants, ℓ=3 if downloadable) reduced mod p; measure file size and median evaluation time at 10k random (J1,J2,J3) with FLINT. In parallel, write the explicit derivation turning a root of H_{3,3}(J,J')=0 into a linear relation among discrete logs in one fixed group Jac(C)(F_p).
+**Gates.** reduced ℓ=3 polynomial fits in ≤32 MB (published sizes suggest GB-scale) | median evaluation <5 µs with coefficients L3-resident | derivation yields a relation inside a single order-n subgroup without evaluating the (3,3)-isogeny on divisors (≥1500 muls) | relation matrix from 100 synthetic collisions has rank ≥50
+**Kill.** No derivation produces a group relation from an isogeny-graph collision (H_{3,3}=0 relates isomorphism classes of Jacobians, not elements of one group), or reduced ℓ=3 polynomial exceeds 32 MB, or median evaluation >20 µs.
+**Proof requirements.** Theorem needed: a map from (3,3)-isogenous pairs (J,J') to linear relations among logs in a fixed order-n subgroup with relation density ≥1/B. Tools: Siegel modular polynomials (Milio–Robert), explicit isogeny evaluation (Cosset–Robert) for transport of elements. Hardest and currently unmet: the collision-to-relation map; the mechanism conflates isogeny-graph walks with index calculus.
 **Proof status.** heuristic-plus-experiment-only
 
 ---
 
-## Richelot (2,2)-isogeny superspecial walk as relation walk replacement
+## Hurwitz space param + trigonal covers as descent replacement
 
-*id:* `g2-igusa-isogeny-graphs-safe-1` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 4 (novelty 3, crazy 1, same_old 0, solid 0) - *tier:* muse
+*id:* `g2-igusa-isogeny-graphs-safe-4` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 4 (novelty 2, crazy 1, same_old 0, solid 1) - *tier:* mythos
 
-(a) Mechanism: Replace the E-walk on the 11596-cycle l=3 crater with walk on genus-2 superspecial Richelot graph G_2(p). Vertices = Jacobians J_C superspecial; edges = 15 distinct kernels of J[2] isotropic planes. The Jacobian group replaces the E factor base: relations are collected as isogeny steps J->J' via explicit Richelot-Cassels formulas in Igusa/Clebsch invariants, not point additions on E.
-(b) Cost model at p=2^31: E walk 111 ms/relation vs generic 170 ms. Richelot step: [Stage: kernel enumeration] 15 subgroups, 4 sqrt in F_p ~ 15*120ns =1800ns; [Stage: codomain Igusa invariants (I2,I4,I6,I10)] 6 mults + 1 inversion ~ 400ns; [Stage: test superspecial/hyperelliptic membership] Igusa I10 !=0 + Mestre conic check ~300ns; Total ~2.5us/step. To replace relation walk need ~200 steps to randomize in G_2(p) (~p^3 vertices ~2^93, Ramanujan) vs ~800 E-steps/relation. Exponent-level: walk cost O(log p) vs O(p^{2/3}) index calculus.
-(c) Experiment: Day-1 local: Enumerate all superspecial genus-2 curves over p=2^31-1 via Theta-null enumeration in Sage/magma (p small enough for p^3 scaling test on subset). Measure per Richelot step ns (cProfile) and graph regularity (15-reg) and second eigenvalue lambda_2 via power iteration on induced subgraph of 10k vertices. Gate: mean step <5us and lambda_2 <= 2*sqrt(14)/15 *1.1 and superspecial check <500ns.
-(d) Kill: If per-step >10us at p=2^31 due to inversion/sqrt, or graph is disconnected into ~p components requiring p^{1/2} steps to mix, or >30% vertices are nonsuperspecial products requiring Humbert singular locus handling, kill - no gain over 111ms E-walk.
+(a) Mechanism: Replace Prym/determinantal transfer with explicit Hurwitz space H_{2,l} parametrizing genus-2 covers C->P^1 degree l branched at Igusa coordinates. A relation on J_C pulls back to divisor relation on Hurwitz curve; descent from E relation to genus-2 relation is fiber of H->M2. This replaces E[3] trivial kernel issue (Galois-stable not rational) by working with full J[3] isotropic planes over F_p.
+(b) Cost model: [Stage: Hurwitz param solve] solve conic for trigonal model y^3 = f(x) with f degree 4, ~2k F_p ops ~ 2us; [Stage: lift divisor to J_C] Cantor addition ~ 1.5us; [Stage: check F_p rationality of kernel plane] determinant of Weil pairing ~ 800ns. Total descent ~4.3us per attempted transfer vs prior two-cover descent >1ms.
+(c) Experiment: For l=3, construct 500 random genus-2 curves with (3,3)-split via Brumer-Kramer formulas; test if J[3] plane is F_p-rational despite E[3] trivial, count Hurwitz fibers. Measure ns for cover construction. Gate: >30% of Jacobians have rational (3,3)-kernel and construction <5us.
+(d) Kill: If no F_p-rational isotropic plane exists when E[3] trivial (implies all genus-2 J[3] kernels require F_{p^2}), or Hurwitz space is reducible and generic fiber genus >5 making discrete log transfer lossy, kill.
 
-**Experiment.** Enumerate 10k superspecial Jacobians via Richelot-Cassels formulas in Sage, benchmark per step: 15 kernels via 4 sqrt, Igusa invariants via 1 inversion, Mestre check, compute mean step time and second eigenvalue lambda2 via power iteration
-**Gates.** mean Richelot step <5us p50 <10us p95, 15-regular on >98% superspecial vertices, lambda2 <=0.69*1.1, superspecial check <500ns
-**Kill.** mean step >10us or lambda2 >0.80 or graph disconnected into many components or >30% vertices are product I10=0 requiring singular handling, no gain over 111ms E-walk
-**Proof requirements.** Theorem: Richelot superspecial graph is 15-regular Ramanujan mixing O(log p). Obligations: (i) superspecial classification, (ii) Ramanujan bound 2*sqrt14/15, (iii) O(1) Fp cost per step. Tools: automorphic forms, Pizer-Eichler, Weil. Hardest: (ii) explicit spectral gap at p=2^31-1
-**Proof status.** heuristic-plus-experiment-only
+**Experiment.** For l=3, with E and 500 random E' over F_p having E'[3] Galois-module anti-isometric to E[3], build genus-2 C with J_C (3,3)-isogenous to E×E' via Bröker-Howe-Lauter-Stevenhagen/Brumer-Kramer formulas; record whether the gluing kernel is F_p-rational (Galois-stable), construction time, and whether a trigonal y^3=f(x) model exists over F_p.
+**Gates.** >30% of 500 trials produce F_p-rational genus-2 C with Galois-stable isotropic plane | construction median <5 us (Magma/Sage timing scaled to C) | transfer verified: 50 random E-relations pull back to correct J_C relations (100% agreement) | resulting genus-2 index calculus relation cost < 111 ms charged (must beat p^{2/3} ~ 2^{21} vs sqrt(n) ~ 2^{15.5})
+**Kill.** 0 of 500 Galois-stable planes when E[3](F_p) trivial, or Hurwitz fiber generically has genus >5, or genus-2 index calculus on J_C (O(p^{2/3}) relations) costs more per relation than 111 ms — expected, since transfer to genus 2 raises, not lowers, the exponent.
+**Proof requirements.** Theorem: given E, E' over F_p with Galois anti-isometry E[3]≅E'[3], there is a genus-2 curve C/F_p with J_C→E×E' a (3,3)-isogeny whose kernel is Galois-stable (Kani, Frey-Kani). Obligations: existence of anti-isometry when E[3](F_p) trivial (mod-3 Galois representation count), rationality of C (not just J_C), descent map cost. Hardest: counting rational gluings; complexity gain has no tool.
+**Proof status.** provable-with-effort
 
 ---
 
 ## Quartic CM volcano geometry to beat Omega(p^{2/3}) index calculus floor
 
-*id:* `g2-igusa-isogeny-graphs-safe-5` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 4 (novelty 2, crazy 1, same_old 0, solid 1) - *tier:* muse
+*id:* `g2-igusa-isogeny-graphs-safe-5` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 4 (novelty 2, crazy 1, same_old 0, solid 1) - *tier:* mythos
 
 (a) Mechanism: Replace summation-polynomial index calculus floor. For genus-2 Jacobian, factor base size B=1536 corresponds to small Frobenius trace class group Cl(O_K) with K quartic CM (degree 4). Volcano depth = valuation of conductor at p, crater size = class number h_K. If h_K >>11596 and isogeny graph expands, relation slope alpha =0.716 improves to 0.5-0.6 due to larger horizontal search space.
 (b) Cost model: [Stage: CM order construction] compute K = Q(pi) where pi = Frobenius of C, conductor f via Tate ~ 50us; [Stage: class number h_K via analytic class number formula] ~ 200us (one-time per isogeny class); [Stage: walk on crater of size h_K] per step 2.5us as in #1. Exponent-level: IC complexity O(p^{2-2/g}) for genus g=2 is O(p^{1}) worst, but volcano walk reduces to O(p^{1/2} / sqrt(h_K)).
 (c) Experiment: Sample 100 genus-2 curves over p=2^31-1, compute L-polynomial via point count (p small brute force 2^31 in ~minutes with baby-step giant-step optimization). Compute quartic CM field discriminant and h_K with PARI. Gate: median h_K > 50000 and crater cycle length >11596.
 (d) Kill: If typical h_K <5000 (volcano shallow, no gain) or >90% curves have non-maximal End(J) requiring ascending walk cost O(log_p(f)) >100 steps, or point count for p=2^31-1 exceeds 1-day budget due to no acceleration, kill.
 
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
+**Experiment.** Sample 100 genus-2 curves over F_p; compute #C(F_p) by brute force (2^31 ops, minutes in C), then #J(F_p) by BSGS in the Weil interval (~2^17 ops), recover L-polynomial; PARI bnfinit for K=Q(pi), h_K, conductor of Z[pi,pi-bar]; then run a 1000-step crater walk and count any derived relations among E points.
+**Gates.** median h_K > 50000 and >=1 crater cycle length > 11596 confirmed by walk | >=90% of curves have End(J) maximal or ascending walk <100 steps | the 1000-step walk yields >=2 verified relations among factor-base points of E (per-step <5 us, >1 relation per 500 steps) | explicit map crater-vertex -> E-relation written down and checked on 10 instances
+**Kill.** median h_K < 5000, or ascending cost >100 steps on >90% of curves, or — decisive — the 1000-step crater walk yields 0 relations among E points, confirming h_K has no mechanism to reduce the sqrt(n) exponent; also kill if point counting exceeds 1 day.
+**Proof requirements.** Theorem-shaped claim: DLP on E(F_p) of order n reduces to a walk of O(sqrt(n)/sqrt(h_K)) steps on the crater of Cl(O_K), K quartic CM. Obligations: a map from crater vertices (isomorphism classes of J) to linear relations in E(F_p) (no known tool), expander bound on crater (false: crater is a cycle), class number lower bound (Brauer-Siegel, ineffective). Hardest: the map does not exist in current theory.
+**Proof status.** heuristic-plus-experiment-only
+
+---
+
+## Product-Glued Richelot Double Walk
+
+*id:* `g2-igusa-isogeny-graphs-fw2-1` - *angle:* `g2-igusa-isogeny-graphs-fw2` - *judge:* 3 (novelty 2, crazy 0, same_old 0, solid 1) - *tier:* mythos
+
+**(Replaces: relation walk)** (a) Mechanism: For $E_i,E_j$ in the 11596-crater, form $C_{ij}: y^2 = h_i(x)h_j(x)$ with $h_i,h_j$ cubics defining $E_i,E_j$ after Howe gluing. Then $Jac(C_{ij})$ is $(2,2)$-isogenous to $E_i\times E_j$. A Richelot $(2,2)$-isogeny $Jac(C_{ij})\to Jac(C_{i+1,j+1})$ is simultaneous $3$-isogeny on both factors. The genus-2 crater is $(C_{11596}\times C_{11596})/\iota$, size $\approx 67$M.
+
+(b) Cost model at $p=2^{31}-1$, Mersenne mul $\approx 3.2$ns:
+| Stage | count | unit | total |
+| Build $C_{ij}$ from $j(E_i),j(E_j)$ Mestre | 1 | $\approx 2500$ muls $=8.0\mu$s | $8.0\mu$s amort. 1/100 walks |
+| Richelot step via Bolza $I_2,I_4,I_6,I_{10}$ | 1 | $\approx 180$ muls $=576$ns | $576$ns |
+| Extract $j(E_{i+1}),j(E_{j+1})$ + 2$\times$ interval log | 2 | $12$ms | $24$ms |
+Generic $E$ walk pipeline $111$ms/relation. Here $2$ relations / $\approx 24.001$ms $=12$ms/relation $\approx 9.2\times$ constant-factor win if step overhead negligible.
+
+(c) Experiment: Sage+MAGMA day: sample $500$ random pairs $(i,j)$ in crater, Mestre reconstruct $C_{ij}$ over $\mathbb{F}_p$, test $Jac(C_{ij})$ split via Igusa $\to$ elliptic product via `genus2reduction`. Measure Richelot step median with Criterion.rs on laptop. Gate: $>30\%$ gluing yields split Jacobian and median Richelot $<2\mu$s.
+
+(d) Kill: If split rate $<5\%$ (ordinarily $E[2](\mathbb F_p)=0$ blocks rational gluing polynomial with $\mathbb F_p$-rational roots) or median step $>10\mu$s, no doubling.
+
+**Experiment.** HLP-glue 200 crater pairs (E_i,E_j) along the Frobenius-equivariant E_i[2]->E_j[2] isomorphism (cubics irreducible: compute in F_{p^3}, descend to F_p); from each Jac(C_ij) enumerate all 15 Richelot neighbours to depth 6; at every product node E'xE'' record j(E'),j(E'') and compare with {j_i,j_j}; time Richelot steps with Criterion.
+**Gates.** ≥95% of pairs give an F_p-rational C_ij (module isomorphism exists via the 3-isogeny chain, Kani excludes products since E_i≇E_j) | ≥1 product node with j(E') ∉ {j_i,j_j} among ≥2000 rational Richelot steps | median Richelot step <2 µs, Mestre/HLP build <10 µs | any new j lies on the 3-crater within distance 3 of i or j
+**Kill.** Zero product nodes with a new j-invariant across ≥2000 rational Richelot steps. Predicted certain: a (2,2)-isogeny has degree 4 and cannot induce 3-isogenies; n odd forces every F_p-rational 2-power isogeny from E_i to be [2^m], so all elliptic factors reached are ≅E_i or E_j.
+**Proof requirements.** Negative theorem: if #E(F_p) is odd, every F_p-rational 2^k-isogeny from E has kernel E[2^m]; hence each product node reached by rational Richelot walks from (E_i×E_j)/Γ_ψ is ≅E_i×E_j (Kani's criterion identifies product nodes). Obligations: Galois-stable 2-subgroups (elementary), Kani. Hardest: none; the '(2,2)=simultaneous 3-isogeny' claim fails on degree (4≠9).
+**Proof status.** provable-now
+
+---
+
+## Hurwitz Bielliptic Descent to Genus 2
+
+*id:* `g2-igusa-isogeny-graphs-fw2-4` - *angle:* `g2-igusa-isogeny-graphs-fw2` - *judge:* 3 (novelty 2, crazy 0, same_old 0, solid 1) - *tier:* mythos
+
+**(Replaces: descent)** (a) Mechanism: Hurwitz space $\mathcal H_{E,3}$ parametrizes degree-3 covers $\phi:C\to E$ with $C$ genus 2, Prym isogenous to $E$. Fiber $C$ given by bielliptic $y^2=(x^2-u)(x^4+ax^2+b)$ with elliptic quotient. Then $\phi^*:E(\mathbb F_p)\to Jac(C)(\mathbb F_p)$ transfers synthetic benchmark scalar to $Jac(C)$ where $12$ms interval logs are already priced.
+
+(b) Cost model:
+| Stage | count | unit | total |
+| Enumerate bielliptic $C(a,b,u)$ | $1$ | $\approx 4000$ muls incl. Igusa $=12.8\mu$s | $12.8\mu$s/try |
+| Test $Prym(C)=E$ via trace ($|C(\mathbb F_p)|=p+1-t_{Prym}-t_E$) | $1$ | point count via naive $p=2^{31}-1$ impossible; use Igusa$\to$Euler factor via `hypellfrob` $\approx 4$ms | $4$ms filtered |
+| Expected hits density $\approx 1/11596$ (Chebotarev for $Sp_4(\mathbb F_3)$ isotropic) | $\approx 2\times 10^6$ tries | $\approx 25$s + $8000$s filtered | one-time |
+After hit: DLP transfer cost $=12$ms per log vs $111$ms direct.
+
+(c) Experiment: Day run: enumerate $500$k bielliptic curves over $p$, compute Igusa invariants, test splitting $Jac(C)\sim E'\times E''$ and $t_{E'}=t_E$ (Frobenius trace match) as proxy for $Prym=E$. Gate: $\ge 1$ hit with $t$-match in $500$k and `hypellfrob` confirms isogeny.
+
+(d) Kill: If $0$ hits in $5$M tries, or $E[2](\mathbb F_p)=0$ forces no $\mathbb F_p$-rational bielliptic involution ($>90\%$ reconstructions need $\mathbb F_{p^2}$), descent never lands in $\mathbb F_p$.
+
+**Experiment.** Before any Hurwitz enumeration: for 1000 random (u,a,b)∈F_p^3 with (x^2−u)(x^4+ax^2+b) squarefree, form both quotients y^2=(t−u)(t^2+at+b) and y^2=t(t−u)(t^2+at+b); record #E_q(F_p) mod 2 via rational 2-torsion, full order via Sage for 100 of them; compare with n=2147487637.
+**Gates.** ≥1 quotient with odd group order (necessary for F_p-isogeny to E, n odd) | ≥1 quotient with trace t_E among 500k samples (claimed density ~1/11596) | hypellfrob confirms Jac(C)~E×E' for any hit | DLP transfer cost on Jac(C)(F_p) measured <12 ms per log, not asserted
+**Kill.** Every quotient has a rational 2-torsion point (t=u or t=0), hence even order ≠ n: zero hits for any sample size; certain for the stated family. Also these are degree-2 covers, not the degree-3 Hurwitz covers in the title.
+**Proof requirements.** Negative lemma (provable): quotients of y^2=f(x^2) by the bielliptic involution carry rational 2-torsion, so are never F_p-isogenous to E with odd n. A positive version needs Frey–Kani degree-3 covers via (3,3)-gluing of crater curves AND a DLP method on Jac(C)(F_p), order ≈p^2, beating rho on E(F_p); hardest: the latter, no known tool.
+**Proof status.** provable-now
+
+---
+
+## Theta-constant isogeny-compatible coordinates as group representation replacement
+
+*id:* `g2-igusa-isogeny-graphs-safe-3` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 3 (novelty 2, crazy 0, same_old 0, solid 1) - *tier:* mythos
+
+(a) Mechanism: Replace Igusa invariant representation with level-2 theta constants theta_m(J) in P^9 (Mumford). Richelot (2,2)-isogeny becomes linear Hadamard transform theta' = H(theta) - no inversion, compatible with duplication. This is genus-2 Kummer K_J = J/{+/-1} representation where factor base B=1536 becomes 2-torsion theta divisors.
+(b) Cost model: [Stage: Igusa->theta conversion] Thomae formulas 4 sqrts ~ 500ns (one-time); [Stage: Richelot step in theta] 16 additions + 4 mults ~ 60ns vs 2500ns in Igusa; [Stage: back-conversion for relation output] 10 mults ~ 200ns amortized. Constant-factor 25-40x speedup per step; exponent unchanged but brings walk below rho baseline 170ms.
+(c) Experiment: Implement Dupont 2008 theta-isogeny formulas in Python/flint for p=2^31-1. Benchmark 10k random Richelot steps theta vs Igusa, measure ns and numerical stability (theta null vanishing = product locus). Gate: theta step <100ns median and <5% product failures.
+(d) Kill: If theta-Hadamard requires lifting to F_{p^2} for >20% of steps (bad theta characteristic), or conversion cost dominates walk due to 4 sqrt per vertex, kill - representation change not priced.
+
+**Experiment.** In Python/flint over F_p, p=2^31-1: take 200 genus-2 curves (Rosenhain form, full rational 2-torsion), convert to level-2 theta nulls via Thomae (4 sqrt), run 10k Richelot steps as Hadamard+squaring, back-convert via Igusa; compare against 10k Igusa-coordinate Richelot steps; log ns/step, F_{p^2} lifts, theta-null vanishings.
+**Gates.** theta step median <100 ns, Igusa step median measured >1500 ns (ratio >=15x) | fraction of steps needing F_{p^2} square roots <20% of 10k | product-locus (vanishing theta null) failures <5% | Thomae+back-conversion <1 us per vertex, <10% of walk time at 100 steps/vertex | round-trip theta->Igusa->theta exact on 100% of 200 curves
+**Kill.** F_{p^2} lifts >20% of steps, or step median >=100 ns, or conversion cost >=10% of walk time; also kill if the 25-40x constant factor cannot be shown to close the 10^3x per-step yield bar (it only rescales 111 ms, never yield).
+**Proof requirements.** Theorem: for a genus-2 Jacobian over F_p with J[2] rational, the Hadamard map on level-2 theta nulls computes the (2,2)-isogenous theta nulls over F_p with explicit square-root ambiguity. Obligations: Thomae over finite fields (Mumford, Cosset), sign/rationality of sqrts via quadratic characters of Rosenhain differences, product-locus characterization (Dupont). Hardest: rationality of theta nulls without extension.
+**Proof status.** provable-with-effort
 
 ---
 
 ## Kummer surface Richelot spectral gap as factor base replacement
 
-*id:* `g2-igusa-isogeny-graphs-safe-6` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 4 (novelty 3, crazy 1, same_old 0, solid 0) - *tier:* muse
+*id:* `g2-igusa-isogeny-graphs-safe-6` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 3 (novelty 2, crazy 1, same_old 0, solid 0) - *tier:* mythos
 
 (a) Mechanism: Replace factor base B=1536 points on E with Kummer surface nodes: 16 nodes on K_C = J_C/±1 in P^3. Richelot graph is 15-regular Ramanujan with lambda_2 <= 2*sqrt(14)/15 ~0.498. Random walk mixes in O(log |V|) ~93 steps vs generic walk on E needs ~ n^{1/2} ~46340 steps. Relations are collisions on Kummer nodes, not divisor sums, bypassing summation polynomial Omega(p^{2/3}) lower bound.
 (b) Cost model: [Stage: Kummer point mult] doubling on Kummer via Flynn-Smart doubling formulas 8 mults ~ 120ns vs Cantor 1500ns; [Stage: factor base membership] test if Kummer point lies on tropa (theta divisor) ~ 80ns vs interval-base log 12ms; [Stage: relation yield] expected 1 collision per sqrt(pi * B * |V|)/|V| ~ 1 per 2500 steps ~ 300us vs 111ms charged. Constant-factor 370x if spectral gap holds.
@@ -208,13 +169,17 @@ Overall relation slope predicted alpha' =0.55-0.60 if model holds vs measured 0.
 
 Total pricing gate: No lead beats charged 111.19ms baseline unless per-step <5us and yield >1 relation per 500 steps.
 
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
+**Experiment.** From a genus-2 C with J_C ~ E×E', BFS the Richelot (2,2)-graph on Igusa/Kummer vertices to 20k nodes using Bruin-Doerksen formulas over F_p; Lanczos for lambda_2 of the normalized adjacency of the induced subgraph; mark 1536 vertices (2-torsion images); run 10^5-step random walks, log collision times and test whether any collision yields a linear relation in E(F_p).
+**Gates.** lambda_2 <= 0.6 on 20k-vertex truncation (compared against a random 15-regular graph control) | mixing time <200 steps by total-variation estimate | collision with marked set <1 ms wall-clock | each collision converts to a verified relation among E factor-base points at rate >1 per 500 steps (mandatory)
+**Kill.** lambda_2 > 0.9, or Kummer doubling incompatible with Richelot (needs lift to J), or collision rate <1e-4 per step, or — expected — collisions on the isogeny graph (vertices = curve classes, not group elements) produce 0 relations in E(F_p) over 10^5 steps.
+**Proof requirements.** Theorem-shaped claim: the Richelot graph of ordinary genus-2 Jacobians over F_p is an expander with lambda_2 <= 2sqrt(14)/15, and node collisions give relations in E(F_p). Obligations: Ramanujan property (known only for superspecial vertices, Jordan-Zaytman; ordinary graphs are volcanoes, not expanders), relation map from vertex collision to group relation (no tool), birthday analysis. Hardest: the relation map; the expansion claim is false in the ordinary case.
+**Proof status.** heuristic-plus-experiment-only
 
 ---
 
 ## Kani (n,n)-Gluing E×E → Jac(C) via Anti-Isometry
 
-*id:* `g2-genus2-igusa-richelot-safe2-1` - *angle:* `g2-genus2-igusa-richelot-safe2` - *judge:* 4 (novelty 3, crazy 1, same_old 0, solid 0) - *tier:* muse
+*id:* `g2-genus2-igusa-richelot-safe2-1` - *angle:* `g2-genus2-igusa-richelot-safe2` - *judge:* 3 (novelty 2, crazy 1, same_old 0, solid 0) - *tier:* mythos
 
 Replaces: group representation.
 
@@ -235,47 +200,37 @@ Exterior cost is search, not per-relation. Exponent unchanged if density ≈1/p.
 
 (d) Kill. If soluble density < 1/p (≈5e-10) for n-prime or every soluble C is singular (J10=0) or Jac(C) ≅ E×E product polarization (Igusa χ10=0), no generic Jacobian receiver exists at this p; transfer reduces to product DLP with no dimension gain.
 
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
+**Experiment.** In Sage compute k = ord_n(p) (n prime, k | n-1) and p^k bit-size. Then run the mechanism at toy scale: p'≈10^3, n'∈{3,5,7}, build E[n'] over F_{p'^k'}, sample 200 Frobenius-equivariant anti-isometries ψ (ψπ=πψ, det=-1), compute the (n',n')-gluing via theta/avisogenies, count F_p'-rational Jac(C) with χ10≠0, and check φ(E×0) ≅ E as groups.
+**Gates.** k = ord_n(p) ≤ 12, so E[n] is defined over F_{p^k} with p^k below 2^372 and computable in under 1 h | extrapolated (n,n)-gluing cost at n = 2147487637 under 10^14 F_p ops (known theta algorithms cost ≥ n^2 ≈ 4.6·10^18) | toy run: ≥ 1/1000 of equivariant ψ yield non-product F_p'-rational Jac(C) with χ10 ≠ 0 and correct 2000-point Igusa checks | resulting log cost in Jac(C)[n] ≤ 12 μs, i.e. the 10^3× bar over 12 ms interval-base logs
+**Kill.** Any of: k = ord_n(p) > 12; extrapolated gluing cost > 10^14 ops (over one day); or φ(E×0) is an F_p-isomorphism onto an order-n subgroup of Jac(C)(F_p) of order n^2 with no method below √n ≈ 46340 group ops per log — then transfer is a relabeling with zero exponent gain.
+**Proof requirements.** Statement: for n = #E(F_p) prime, π has eigenvalues 1, p on E[n]; equivariant anti-isometries ψ = diag(a, -1/a) exist, G = graph(ψ) descends, Jac(C)/F_p exists (Kani), yet φ|E×0 is an F_p-group isomorphism onto Jac(C)[n]-subgroup, so DLP hardness is preserved. Tools: Kani gluing, Weil pairing, Galois descent. Hardest: any claimed sub-√n algorithm on Jac(C)[n] — not provable, only heuristic.
+**Proof status.** provable-now
 
 ---
 
-## Frey-Kani (2,2)/(3,3)-gluing to genus 2 via Igusa
+## Kani (2,2)-Gluing Anti-Isometry Transfer E x E' -> Jac(C)
 
-*id:* `g2-genus3-9-transfer-fw2-2` - *angle:* `g2-genus3-9-transfer-fw2` - *judge:* 3 (novelty 2, crazy 0, same_old 0, solid 1) - *tier:* muse
+*id:* `g2-genus2-igusa-richelot-safe-1` - *angle:* `g2-genus2-igusa-richelot-safe` - *judge:* 2 (novelty 2, crazy -1, same_old 0, solid 1) - *tier:* mythos
 
-(a) Mechanism. E[3](F_p)=0 but E[3](\bar F_p) Galois-stable. Anti-isometry psi: E[3]->E'[3] for auxiliary E'/F_p gives principal polarization on (E x E')/Graph(psi) which is Jacobian of genus 2 C/F_p. Igusa invariants [I2,I4,I6,I10] of C computed from theta-nulls. Induced embedding i: E -> Jac(C) via (P -> (P,0)). Replaces group representation + descent.
-(b) Cost model. Search space: ~p for E'. Transfer i: 1 E-add +1 Mumford compose ~0.8 µs. |Jac(C)(F_p)|~p^2~4.6e18, factor ~p. Factor-base coverage per trial (hyperelliptic g=2): p_s~(B/p)^2/2=2.6e-13. Need ~3.8e12 trials/relation; at 170ms baseline ~2e4 years/relation. Linear algebra for B=1536 ~1536^3/64 ~5e7 ops negligible vs relation search. vs E rho 4.6e4 ops: exponent-level ~1e8x.
-(c) Experiment. Sage/Magma 1 day: walk horizontal 3-isogeny crater (11596-cycle, generator norm-3 class) to generate 5000 E' isogenous to E, for each compute genus-2 gluing via Bruinier-type formulas (if E[3] field <=F_{p^2}), compute Igusa and test if Jac(C)(F_p) has n| order via n*D test. Time Igusa construction, measure p_s on 5 surviving C with 2e5 divisor trials. Gate: gluing exists over F_p with p_s>1e-10.
-(d) Kill. If zero gluings defined over F_p in crater sample, or measured p_s <1e-11, kill. q=2^31 large => hyperelliptic IC never beats rho per 4850 priced runs.
+(a) Mechanism: For d=2, an anti-isometry of G= E[2] x E'[2] for the Weil pairing glues G to a genus-2 Jacobian via Kani-Rosenhain: Jac(C) is (2,2)-isogenous to E x E' with C: y^2 = f6 from Igusa-Clebsch invariants. This embeds DLP from E(Fp) into dim-2 divisor class group, replacing 1-dim x(P) summation relation with 2-dim Mumford divisor relation.
+Replaces: group representation + factor base.
 
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
+(b) Cost model at p=2^31, p~2.1e9:
+Stage | count | cost | type
+Invariant search for E' with #E'=n': 2000 trials | 2000*I2,I4,I6 compute | 40 us each =80 ms | constant-factor
+Rosenhain reconstruction + Mestre check: 1 success | 5k Fp muls | ~25 us | constant-factor
+Gluing isogeny evaluation (Richelot kernel): 1 | ~10k Fp muls | ~50 us | constant-factor
+Jac divisor relation walk amortized | B=1536 on C | 110-150 ms per relation | same exponent as E walk
 
----
+(c) Experiment: Enumerate 2000 quadratic twists E' with trace t' matching p+1-n' divisible by n, compute normalized Igusa (j1,j2,j3) for pair, run Mestre obstruction test (I10 nonzero square condition) via sage/pari. Measure: fraction with Mestre solvable and #Jac(C) = n * m. Gate: >0.5% solvable with smooth cofactor m <200.
 
-## Richelot Volcano Surfing as Relation Factory
-
-*id:* `g2-genus2-igusa-richelot-safe-2` - *angle:* `g2-genus2-igusa-richelot-safe` - *judge:* 3 (novelty 2, crazy 0, same_old 0, solid 1) - *tier:* muse
-
-(a) Mechanism: The Richelot (2,2)-graph on supersingular/ordinary genus-2 Jacobians is a 15-regular expander. Starting from any Jac(C0) isogenous to E x E', walk 1-2 Richelot steps to generate ~225 distinct Jacobians with same Weil polynomial mod p. Enge-Gaudry relations collected on any node transfer via Richelot isogeny pullback to E-divisor relations.
-Replaces: relation walk diversity.
-
-(b) Cost model:
-Richelot step (theta nulls to next Igusa): 1 step | ~20k Fp muls + 3 sqrt | ~120 us | constant-factor
-Graph expansion 2 steps: ~225 nodes | 27 ms | constant-factor
-Per-node factor base B=512-1536: per node | 111 ms baseline | constant-factor, exponent unchanged (still Omega(p^{2/3}) floor from summation poly)
-Amortized yield: if 225 nodes share linear algebra, linear factor 225x at same p^{2-2/g} exponent
-
-(c) Experiment: Take one found C0 from Lead 1, implement Smith Richelot formula (3 quadratic splittings) over Fp, BFS depth 2, count distinct Igusa invariants and Jacobian orders via point count with 2-3 day seec. Gate: >30 distinct Fp-rational Jacobians with B-smooth divisor yield >1.2x single-node yield.
-
-(d) Kill: Richelot graph collapses over Fp due to E[2] trivial => only 3 instead of 15 outgoing edges rational; or all neighbors have I10=0 (singular) at p=2^31-1 density; or Enge-Gaudry per-node cost dominates and no expander speedup.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
+(d) Kill: No C with solvable Mestre and #Jac divisible by n in 20000 pairs; or I10 test fails identically due to E[2](Fp) trivial forcing twist obstruction; or Jac relation slope not better than alpha=0.716.
 
 ---
 
 ## Igusa Modular Correspondence (l,l)-Isogeny via l=3,5 Theta
 
-*id:* `g2-genus2-igusa-richelot-safe-3` - *angle:* `g2-genus2-igusa-richelot-safe` - *judge:* 3 (novelty 2, crazy 0, same_old 0, solid 1) - *tier:* muse
+*id:* `g2-genus2-igusa-richelot-safe-3` - *angle:* `g2-genus2-igusa-richelot-safe` - *judge:* 2 (novelty 2, crazy -1, same_old 0, solid 1) - *tier:* mythos
 
 (a) Mechanism: Lubicz-Robert theta-coordinate (l,l)-isogeny gives explicit map from Igusa invariants (J2,J4,J6,J10) via genus-2 modular polynomials Phi_l^Igusa. A correspondence phi: S_l -> M2 x M2 parameterizes (3,3) or (5,5) isogenies between Jacobians, generalizing elliptic modular polynomial. If E embeds via gluing, composition gives (3,3)-step that preserves n-torsion.
 Replaces: isogeny traversal for descent, instead of horizontal 3-isogeny crater on E alone.
@@ -300,7 +255,7 @@ Relation prospect: exponent unchanged, constant 2-3x vs E 3-isogeny (111 ms) unl
 
 ## Igusa modular polynomials Phi_{l}^{(2)} crater vs product locus
 
-*id:* `g2-igusa-isogeny-graphs-safe-2` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 3 (novelty 2, crazy 0, same_old 0, solid 1) - *tier:* muse
+*id:* `g2-igusa-isogeny-graphs-safe-2` - *angle:* `g2-igusa-isogeny-graphs-safe` - *judge:* 2 (novelty 2, crazy -1, same_old 0, solid 1) - *tier:* mythos
 
 (a) Mechanism: Replaces membership probe. Genus-2 analogue of Phi_3 11596-cycle: compute Humbert modular polynomial H_l(I2,I4,I6,I10; Y) parametrizing (l,l)-isogenies. Root structure over F_p classifies horizontal/vertical steps in 4D quartic-CM volcano, distinguishing Jacobian vs E x E' product vertices (I10=0). Relation collection restricted to Igusa crater where End(J) is maximal order in quartic CM field.
 (b) Cost model: [Stage: evaluate H_3 at J] polynomial degree ~ (l^3+l^2+l+1)=40 for l=3, 4 variables degree ~30, evaluation ~40k F_p mults ~ 8us; [Stage: root finding over F_p] degree 40 univariate after specialization ~ Cantor-Zassenhaus ~ 15us; [Stage: crater membership (is horizontal)] gcd with derivative test ~1us. Total probe ~24us vs interval-base log 12ms, but one-time per J. Replaces E[2] trivial test.
@@ -312,56 +267,3 @@ Relation prospect: exponent unchanged, constant 2-3x vs E 3-isogeny (111 ms) unl
 **Kill.** eval >100us due to coefficient explosion or root counts always 0 or 1 or I10 identically zero indicating collapse to product locus, no horizontal crater cycle exists
 **Proof requirements.** Theorem: H_l degree l^3+l^2+l+1 classifies (l,l)-horizontal crater. Obligations: (i) Humbert modular interpretation, (ii) CM lifting, (iii) derivative test distinguishes horizontal. Tools: Bruinier-Burgos, p-adic lifting. Hardest: (i) explicit H3 construction with bounded coefficients
 **Proof status.** provable-with-effort
-
----
-
-## Richelot (2,2) Splitting Walk to E×E′
-
-*id:* `g2-genus2-igusa-richelot-safe2-2` - *angle:* `g2-genus2-igusa-richelot-safe2` - *judge:* 3 (novelty 2, crazy 0, same_old 0, solid 1) - *tier:* muse
-
-Replaces: descent / factor base.
-
-(a) Mechanism. Start from any Jac(C) obtained above. Richelot (2,2)-isogeny corresponds to partition of 6 Weierstrass points into 3 quadratics. Iterating gives Richelot graph 15-regular expander. A vertex where C is splitting, i.e., Jac(C) is (2,2)-isogenous to E1×E2, gives trivial DLP reduction to elliptic factors. Search for splitting neighbours of glued Jacobian.
-
-(b) Cost model.
-
-| Stage | Count | Unit | Total |
-|---|---|---|---|
-| Richelot step from Mumford | 15 per vertex | ~120 F_p mults + 1 sqrt ~ 0.8μs | 0.8μs/edge |
-| Test splitting: J10·Clebsch | 1 per vertex | Igusa absolute invariants ~2μs | 2μs |
-| Walk depth d=6 | 15^6≈11M worst, sample 10k | ~8ms for 10k | 8ms |
-
-Constant-factor vs. generic rho. No exponent improvement unless splitting encountered in O(1) steps.
-
-(c) Experiment. Construct one known glued C (or any genus-2 with p≈2^31). Implement Dolgachev-Lehavi Richelot formulas in F_p (Mumford → Rosenhain → new curve). BFS to depth 5, compute Igusa invariants and classify splitting via Igusa-Clebsch invariant Q: Q=0 ⇔ (2,2)-split. Measure splitting hit rate. Gate: ≥1 splitting Jacobian within depth ≤4 from random start.
-
-(d) Kill. If 0 hits in 50k random Richelot vertices at this p, expander not hitting elliptic-product locus (Codim 1 in M2, density ≈1/p); walk cannot replace divisor factor base.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
-
----
-
-## (l,l)-Theta Isogeny Surfing via Lubicz–Robert
-
-*id:* `g2-genus2-igusa-richelot-safe2-3` - *angle:* `g2-genus2-igusa-richelot-safe2` - *judge:* 3 (novelty 2, crazy 0, same_old 0, solid 1) - *tier:* muse
-
-Replaces: relation walk (isogeny volcano traversal).
-
-(a) Mechanism. For l=3,5 (l∤p), (l,l)-isogenies between Jacobians are computed via level-2/4 theta coordinates with Lubicz-Robert O(l^2) formulas. This navigates the genus-2 isogeny volcano in Igusa coordinates without modular polynomials, targeting Jacobians whose #Jac(C)=p^2+O(p) has n-smooth order (so index calculus factor base smooth).
-
-(b) Cost model.
-
-| Stage | Count | Unit | Total |
-|---|---|---|---|
-| Theta null setup | 1 | ~5000 F_p mults ~10μs | 10μs |
-| (3,3) step | 1 | O(9) theta ops ~30μs | 30μs |
-| (5,5) step | 1 | O(25) theta ops ~80μs | 80μs |
-| Order test (point count) | 1 | Schoof-Pila for g=2 p≈2^31 ~5ms with naive | 5ms dominating |
-
-Walk cost negligible vs. point counting. Yield only if smooth-order density beats elliptic.
-
-(c) Experiment. Take single Jac(C)/F_p, implement theta (3,3) step using existing theta library (avoids Magma cloud). Compute 40 distinct (3,3)-neighbours, point-count with naive p≈2^31 (Sage's genus2 point count) and factor #Jac. Measure B=1536-smooth cofactor frequency. Gate: ≥1/40 neighbours have #Jac B-smooth up to factor n (i.e., #Jac/n is B-smooth).
-
-(d) Kill. If all #Jac have large prime factor >10^6 (≈>B) — generic for random abelian surface, density ≈exp(-u log u) — then volcano surfing does not create better relation source than elliptic walk; theta cost irrelevant.
-
-*(dev row pending — muse refused the chunk; re-run on mythos after 2027-01-01)*
