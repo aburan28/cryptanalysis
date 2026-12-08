@@ -390,6 +390,15 @@ impl Walk {
                     self.flag(index, ks, FlagKind::Unsupported("Shr".into()));
                     regs[dst] = 0;
                 }
+                ArxOp::MulMod65537 { dst, .. } => {
+                    self.supported = false;
+                    self.flag(
+                        index,
+                        ks,
+                        FlagKind::Unsupported("MulMod65537 (modular multiplication)".into()),
+                    );
+                    regs[dst] = 0;
+                }
                 ArxOp::XorConst { dst, value } => {
                     let c = value & m;
                     let inv = rotl(c, g, w) == c;
@@ -634,6 +643,9 @@ pub fn rotational_structure_gap(p: &Primitive) -> Option<String> {
             ArxOp::And { .. } => Some("And (Ch/Maj-style choice) does not commute with rotation"),
             ArxOp::RotlKey { .. } | ArxOp::RotlReg { .. } => {
                 Some("dynamic rotation is not modelled by the static rotational structure")
+            }
+            ArxOp::MulMod65537 { .. } => {
+                Some("modular multiplication is not modelled by the static rotational structure")
             }
             _ => None,
         })

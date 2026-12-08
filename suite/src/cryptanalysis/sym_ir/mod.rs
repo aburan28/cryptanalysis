@@ -267,6 +267,23 @@ pub enum ArxOp {
         /// Word index inside the round key.
         word: usize,
     },
+    /// `dst = a ⊙ b` — IDEA's modular multiplication: multiply modulo
+    /// the prime `2^16 + 1 = 65537`, treating any zero operand as
+    /// `2^16` (IDEA's `0 ↔ 2^16` convention), and reducing the result
+    /// back into 16 bits (mapping `2^16` back to `0`). This is IDEA's
+    /// ⊙; ⊕ is [`ArxOp::Xor`] and ⊞ is [`ArxOp::Add`] (mod `2^16` at
+    /// `word_bits = 16`). Not expressible with the existing ops:
+    /// integer multiplication modulo a prime is not GF(2)-linear (it
+    /// carries) and not Arx. Intended for `word_bits = 16` (IDEA); the
+    /// result is masked to the layer's word width like every op.
+    MulMod65537 {
+        /// Destination register.
+        dst: usize,
+        /// First operand register.
+        a: usize,
+        /// Second operand register.
+        b: usize,
+    },
 }
 
 /// One layer of a [`Round`].
@@ -594,7 +611,8 @@ impl Primitive {
                     let (rs, key): (Vec<usize>, Option<(usize, usize)>) = match *op {
                         ArxOp::Add { dst, a, b }
                         | ArxOp::Xor { dst, a, b }
-                        | ArxOp::And { dst, a, b } => (vec![dst, a, b], None),
+                        | ArxOp::And { dst, a, b }
+                        | ArxOp::MulMod65537 { dst, a, b } => (vec![dst, a, b], None),
                         ArxOp::Rotl { dst, src, .. }
                         | ArxOp::Shr { dst, src, .. }
                         | ArxOp::Copy { dst, src } => (vec![dst, src], None),
@@ -789,6 +807,21 @@ fn apply_arx(state: &mut [u64], w: usize, ops: &[ArxOp], rks: &[Vec<u64>]) {
                 dst,
                 rd(state, dst).wrapping_add(get_bits(&rks[round_key], word * w, w)) & m,
             ),
+            ArxOp::MulMod65537 { dst, a, b } => {
+                // IDEA's ⊙: multiply mod the prime 65537, treating any
+                // zero operand as 2^16, then map 2^16 back to 0.
+                const P: u32 = 0x10001;
+                let x = rd(state, a) as u32;
+                let y = rd(state, b) as u32;
+                let prod = if x == 0 {
+                    P - y // (2^16 · y) mod (2^16 + 1) = −y
+                } else if y == 0 {
+                    P - x
+                } else {
+                    (x * y) % P // x, y ∈ [1, 65535]: x·y < 2^32
+                };
+                (dst, ((prod & 0xffff) as u64) & m)
+            }
         };
         set_bits(state, dst * w, w, v);
     }

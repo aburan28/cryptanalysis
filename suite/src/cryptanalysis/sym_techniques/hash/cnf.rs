@@ -325,10 +325,13 @@ fn apply_arx(b: &mut CnfBuilder, state: &mut [Lit], w: usize, ops: &[ArxOp], rks
                 let k = rks[round_key][word * w..(word + 1) * w].to_vec();
                 (dst, b.add_word(&x, &k))
             }
-            // Dynamic rotations never appear in the fixed-function hash
-            // compression functions this builder serves; a description
-            // using them would need mux CNF over the w rotation amounts.
-            ArxOp::RotlKey { .. } | ArxOp::RotlReg { .. } => unreachable!(),
+            // Dynamic rotations and modular multiplication never appear in
+            // the fixed-function hash compression functions this builder
+            // serves; a description using them would need mux CNF over the
+            // w rotation amounts / a non-linear mult encoding.
+            ArxOp::RotlKey { .. } | ArxOp::RotlReg { .. } | ArxOp::MulMod65537 { .. } => {
+                unreachable!()
+            }
         };
         write(state, dst, w, &v);
     }

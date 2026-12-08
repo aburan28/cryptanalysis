@@ -955,3 +955,67 @@ fn rotl_key_eval() {
         vec![0x00, 0x00, 0x00, 0x80, 0x80, 0x00, 0x00, 0x00]
     );
 }
+
+/// `ArxOp::MulMod65537` eval fidelity: IDEA's ⊙ — multiply mod the
+/// prime 65537 with the `0 ↔ 2^16` convention. word_bits=16 (IDEA's
+/// width): reg 0/1 are the two 16-bit operands (the block), reg 2 the
+/// scratch product; round 2 copies the product into reg 1 so the
+/// output block shows `(a, a ⊙ b)`. Hand-pinned against the reference
+/// `symmetric/idea.rs::mul`: 3⊙5 = 15; 0⊙5 = −5 mod 65537 = 0xFFFC;
+/// 0⊙0 = (−1)(−1) = 1; 256⊙256 = 65536 → 0; 65535⊙2 = 65533.
+#[test]
+fn mul_mod_65537_eval() {
+    use super::{eval, ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive};
+    let p = Primitive {
+        name: "MULMOD-TEST".into(),
+        block_bits: 32,
+        key_bits: 0,
+        scratch_bits: 16,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![],
+        rounds: vec![
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 16,
+                    ops: vec![ArxOp::MulMod65537 { dst: 2, a: 0, b: 1 }],
+                }],
+            },
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 16,
+                    ops: vec![ArxOp::Copy { dst: 1, src: 2 }],
+                }],
+            },
+        ],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 0,
+            round_key_bits: 0,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    p.validate().expect("the test primitive validates");
+    // (a, b) -> (a, a ⊙ b), all little-endian 16-bit words.
+    for ((a, b), expect) in [
+        ((3, 5), 0x000Fu32),     // 3·5 = 15
+        ((0, 5), 0xFFFCu32),     // 0 ≡ 2^16: −5 mod 65537 = 65532
+        ((0, 0), 0x0001u32),     // (−1)(−1) = 1
+        ((256, 256), 0x0000u32), // 65536 ≡ 2^16 → stored 0
+        ((65535, 2), 0xFFFDu32), // 131070 mod 65537 = 65533
+    ] {
+        let input = [
+            (a & 0xff) as u8,
+            (a >> 8) as u8,
+            (b & 0xff) as u8,
+            (b >> 8) as u8,
+        ];
+        let want = [
+            input[0],
+            input[1],
+            (expect & 0xff) as u8,
+            (expect >> 8) as u8,
+        ];
+        assert_eq!(eval(&p, &[], &input), want, "a={a} b={b}");
+    }
+}
