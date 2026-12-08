@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.42](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.41...cryptanalysis-v0.1.42) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** Skipjack as a sym_ir Primitive + cipher-registry entry ([990c4a2](https://github.com/isogeny-labs/cryptanalysis/commit/990c4a2b202f6a8f9ab2a81747a22777ab71d155))
+
 ## [0.1.41](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.40...cryptanalysis-v0.1.41) (2026-12-08)
 
 
