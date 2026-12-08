@@ -687,4 +687,94 @@ mod tests {
             assert_eq!(found.is_some(), sums.contains(&target), "scalar {scalar}");
         }
     }
+
+    #[test]
+    fn parallel_search_matches_single_and_rejects_changed_checkpoint() {
+        let path = std::env::temp_dir().join(format!(
+            "crax-pair-{}-{}.sqlite3",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let db = Connection::open(&path).unwrap();
+        db.execute_batch("CREATE TABLE metadata (name TEXT PRIMARY KEY, value TEXT NOT NULL); CREATE TABLE pairs (serial INTEGER PRIMARY KEY, point TEXT, first INTEGER, second INTEGER); CREATE INDEX pair_lookup ON pairs(point);").unwrap();
+        let curve = ecc2k130_index_calculus::curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let g = curve.generator().clone();
+        let two = curve.mul(&g, &BigUint::from(2u8));
+        let three = curve.mul(&g, &BigUint::from(3u8));
+        let points = vec![
+            g.clone(),
+            two.clone(),
+            three.clone(),
+            point_neg(&g),
+            point_neg(&two),
+            point_neg(&three),
+        ];
+        let inverse = vec![3, 4, 5, 0, 1, 2];
+        let mut serial = 0u64;
+        for i in 0..points.len() {
+            for j in i..points.len() {
+                if inverse[i] == j {
+                    continue;
+                }
+                let key = basis.point_key(&curve.add(&points[i], &points[j])).unwrap();
+                db.execute(
+                    "INSERT INTO pairs VALUES (?1,?2,?3,?4)",
+                    rusqlite::params![serial, key, i, j],
+                )
+                .unwrap();
+                serial += 1;
+            }
+        }
+        let state = serde_json::json!({"i":6,"j":6,"serial":serial,"hash":"fixture"}).to_string();
+        db.execute("INSERT INTO metadata VALUES ('identity', '\"test\"')", [])
+            .unwrap();
+        db.execute("INSERT INTO metadata VALUES ('pair_state', ?1)", [&state])
+            .unwrap();
+        let cursor = serde_json::from_str(&state).unwrap();
+        let target = curve.add(&g, &curve.add(&two, &three));
+        let campaign = VerifiedCampaign {
+            db,
+            curve,
+            basis,
+            target: g.clone(),
+            identity: "test".into(),
+            points,
+            inverse,
+            cursor,
+        };
+        let decomposer = PairDecomposer {
+            campaign,
+            transport: OrbitTransport {
+                representatives: vec![],
+                columns: vec![],
+            },
+        };
+        assert_eq!(decomposer.decompose(&target).unwrap(), Some([0, 1, 2]));
+        assert_eq!(
+            decomposer.decompose_parallel(&target, 4).unwrap(),
+            Some([0, 1, 2])
+        );
+        let missing = decomposer.campaign.curve.mul(&g, &BigUint::from(20u8));
+        assert_eq!(
+            decomposer.decompose_parallel(&missing, 4).unwrap(),
+            decomposer.decompose(&missing).unwrap()
+        );
+        assert!(decomposer.decompose_parallel(&target, 0).is_err());
+        assert!(decomposer.decompose_parallel(&target, 257).is_err());
+        decomposer
+            .campaign
+            .db
+            .execute(
+                "UPDATE metadata SET value=?1 WHERE name='pair_state'",
+                [serde_json::json!({"i":6,"j":6,"serial":serial+1,"hash":"fixture"}).to_string()],
+            )
+            .unwrap();
+        assert!(decomposer.decompose_parallel(&target, 4).is_err());
+        drop(decomposer);
+        std::fs::remove_file(path).unwrap();
+    }
 }
