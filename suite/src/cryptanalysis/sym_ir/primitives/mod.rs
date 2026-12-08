@@ -39,6 +39,7 @@ pub mod sm4;
 pub mod speck;
 pub mod square;
 pub mod toyspn;
+pub mod trivium;
 
 #[cfg(test)]
 pub(crate) mod testutil;
