@@ -103,16 +103,41 @@ The previously suspected NIST signal is now explicit and reproducible.
   sign run took 334.24 s and rejected a changed divisor coefficient. This
   fixes the selected source fixture's positive/negative convention, but does
   not establish an additive global source map. [pcc:unverified]
+- Four coordinate-only fixtures `P`, `Q`, `P+Q`, and `2P` now have independent
+  exact Tian solves. All four quotient algebras have dimension 12; all 48 roots
+  pass the original 11 equations, curve incidence, descent, good-image, and
+  destination-Kummer checks and form eight six-permutation divisor orbits.
+  Exact Khuri–Makdisi arithmetic then selected a unique `2P` sign and a unique
+  `(Q,P+Q)` sign pair. Doubling took 329.04 s, the two additions took 326.54 s
+  and 320.08 s, and the complete 1,674.61-second run passed all ten controls.
+  These timings are construction diagnostics, not a DLP benchmark or speedup.
+  [pcc:unverified]
+- The frozen interpolation batch adds thirteen source inputs to that retained
+  ladder. Their 156 exact Tian roots form 26 six-permutation divisor-sign
+  candidates. Twelve exact destination additions select all thirteen signs;
+  the four held-out signs were selected before any interpolation ran. All 34
+  candidate divisors lie on the quartic and encode as rank-14 large-model
+  spaces. The orientation run took 7,434.96 seconds. [pcc:unverified]
+- The preregistered weight-three rational model is uniquely determined by the
+  thirteen training fixtures: every one of its six 13-by-14 constraint
+  matrices has rank 13 and nullity one. It exactly replays all 78 training
+  coordinates with nonzero denominators, but all 24 held-out coordinates
+  mismatch. The next-row weight-four polynomial model likewise has a full-rank
+  13-by-13 training matrix, replays all training coordinates, and fails all 24
+  held-out coordinates. Both rungs are rejected. [pcc:unverified]
 
-The P-224 plane-quartic, descent, destination marking, generic bridge, and two
-inverse generic effective-divisor lifts are now explicit. All `729` kernel
+The P-224 plane-quartic, descent, destination marking, generic bridge, and 17
+generic signed effective-divisor lifts are now explicit. All `729` kernel
 normal-Weil multiplication identities and all `4,096` quotient normal-Weil
-identities pass exactly. The source-to-Kummer map and one destination group-law
-fixture are executable. The remaining construction gap is interpolating an
-additive global signed map, covering exceptional fibers, and
+identities pass exactly. The source-to-Kummer map and a finite destination
+12-relation orientation graph are executable. The two frozen low-weight
+interpolation rungs are falsified rather than promoted to a map. The remaining
+construction gap is a higher rational formula with new fixtures, followed by
+exceptional and projective fibers and a second divisor chart, and
 implementing the polarized transpose on the same representation. Kummer
-coordinates identify `Q` and `-Q`, so the one recovered divisor does not yet
-support homomorphism or dual-composition claims.
+coordinates identify `Q` and `-Q`; the finite signed fixtures resolve that
+ambiguity only on their tested inputs and do not support global homomorphism
+or dual-composition claims.
 
 For P-256 the exact smooth descended plane quartic now closes the local
 ppav-to-Jacobian construction/descent gate for the selected kernel. The
@@ -146,15 +171,15 @@ E(F_p)[n] --diagonal--> E^3(F_p)
                     Tian 11-polynomial system [12 ROOTS; 2 DIVISOR ORBITS]
                          |
                          v
-                    two inverse J_C divisors [ONE-FIXTURE SIGN FIXED]
+                    signed J_C ladder [P,Q,P+Q,2P RELATIONS VERIFIED]
 ```
 
 The first edge is an injective group homomorphism. The second is a candidate
 polarized `(3,3,3)`-isogeny with an explicit rational maximal-isotropic kernel.
 For both curves the final curve and descent are available locally. For P-224,
-the Kummer-level point map, all 28 destination labels, generic bridge, two
-inverse source-image divisors, and an exact one-fixture sign convention are
-now available. They do not define an additive global homomorphism. P-256 has
+the Kummer-level point map, all 28 destination labels, generic bridge, four
+signed source-image divisor fixtures, and exact finite `P+Q`/`2P` relations
+are now available. They do not define a global homomorphism. P-256 has
 fail-closed implementations of the even-Weil bridge,
 saturated lift-system builder, supplied-root checker, and actual-group-law dual
 checker, but its exact bridge/root run remains open. No global signed
@@ -303,8 +328,10 @@ effective divisor, and the destination Kummer coordinates. A changed
 saturation variable must reject. That Kummer-only artifact deliberately leaves
 `signed_orientation_verified=false`. The separate actual-group-law orientation
 certificate loads both six-root orbits, verifies that their classes are
-inverses, and fixes the selected fixture sign; global additive compatibility
-remains unverified.
+inverses, and fixes the selected fixture sign. The separate additive-ladder
+certificate binds four coordinate inputs and proves the `P+Q` and `2P`
+relations with unique signs under the actual destination group law; global
+interpolation and exceptional charts remain unverified.
 The emitted system now includes the complete `F_p -> F_(p^3) -> F_(p^6)` tower
 metadata, removing hidden field state from an external exact-solver handoff.
 [pcc:unverified]
@@ -326,12 +353,29 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 64-coordinate Kummer map, all 28 labeled bitangents, rank-eight generic bridge, twelve exact Tian roots, and two inverse effective-divisor lifts exist; additive global interpolation and exceptional fibers remain open |
-| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate and the one-fixture signed destination class complete; global forward/transpose backend open |
-| 3 | Jacobian representation | explicit conic base divisor, divisor encoding, local exact KM identity/inverse/negation/doubling, and the two-orbit inverse check execute; general map evaluation and retraction open |
+| 1 | P-224 source map | 17 signed source fixtures, 204 verified ordered roots, 34 rank-14 divisor candidates, and 12 exact orientation relations exist. The frozen weight-three rational and weight-four polynomial fits both replay all training coordinates and fail all 24 held-out coordinates. A higher rational model, global identity, and exceptional fibers remain open |
+| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate plus 12 finite destination relations pass; global forward/transpose backend open |
+| 3 | Jacobian representation | explicit conic base divisor, 34 rank-14 interpolation candidates, and local exact inverse/negation/doubling/addition checks execute; exceptional charts, general map evaluation, and retraction remain open |
 | 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |
 | 5 | Complexity-changing search | bounded primary-source screen found no qualifying mechanism; same-field soft-`O(p)` is rejected, and only a smaller field or complete exponent below `1/2` is admitted |
 | 6 | P-224 Frobenius | expected `E^3` polynomial and independent-count verifier complete; direct counts at degrees one, two, and three remain open |
+
+The invariant interpolation audit uses the actual degree-six working field and
+the source coordinate-ring basis with elliptic weights `wt(x)=2`, `wt(y)=3`.
+The four selected fixtures have evaluation rank four. Feature counts at weight
+bounds 2, 3, 4, and 6 are respectively 4, 7, 13, and 35; rational models at
+those bounds require at least 7, 13, 25, and 69 generic constraints up to
+scale. No one of the six `(s1,s2,s3,v0,v1,v2)` maps is identified by the
+current samples. The first rung therefore froze 13 generic training and four
+held-out fixtures as a falsification target, not a degree claim. The complete
+batch is now oriented independently of interpolation. Both that weight-three
+rational rung and the next weight-four polynomial row fail every held-out
+coordinate, despite exact replay of all training coordinates. The next honest
+rational rung requires new fixtures; neither rejection is relaxed or refit.
+The workflow-equivalent replay, including exact regeneration of the symmetric
+certificate and equality with the committed artifact, passed all 90 tests in
+2,227.884 seconds on 2026-12-07.
+[pcc:unverified]
 
 No row currently meets its full owner acceptance evidence. The machine ledger
 therefore has `fully_closed_items=[]`; interface code, generated handoffs, and
@@ -545,9 +589,9 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | P-224 plane quartic quotient/descent | Verified construction | Tian source control passes; nonsingular 15-term `F_p` quartic with Frobenius/Hilbert-90 and moduli certificates |
 | P-224 complete labeled bitangent set | Implemented and producer-checked | 28 distinct lines over `F_(p^3)`; every restriction check passes, the set is Frobenius closed, and all theta labels/descent coordinates replay [pcc:unverified] |
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
-| P-224 practical Jacobian arithmetic | Two signed generic lifts executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, doubling rank, and the two-orbit inverse check; no global map or retraction |
+| P-224 practical Jacobian arithmetic | 17-fixture orientation executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, 34 rank-14 encodings, and 12 unique orientation relations; no global map or retraction |
 | P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
-| Explicit point map | Partial | exact Kummer map, generic destination bridge, two inverse effective source-image divisors, and a fixed one-fixture sign pass; global additivity/interpolation/exceptional fibers remain open |
+| Explicit point map | Partial | exact Kummer map, generic destination bridge, and 17 signed effective source-image fixtures pass finite relations. Both frozen low-weight interpolation models fail all held-out coordinates; global interpolation and exceptional fibers remain open |
 | Polarized-dual composition | Partial | exact theorem-level `[3]`/`[9]` recovery; executable signed composition open |
 | P-224 expected L-polynomial | Exact expected polynomial | independent point-count certification remains open |
 | Independent Frobenius verifier | Implemented and developer-tested | accepts hash-bound direct counts at degrees 1, 2, 3; no P-224 count receipt |
@@ -565,6 +609,10 @@ python src/finite_field_theta.py --curve P-256 --out artifacts/p256_finite_field
 python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequisites.json
 SYMPY_GROUND_TYPES=python python src/signed_divisor_lift.py --bridge artifacts/p224_destination_weil_bridge.json --verify-source-root artifacts/p224_signed_root.json --out artifacts/p224_signed_root_verification.json
 SYMPY_GROUND_TYPES=python python src/p224_jacobian_km.py --progress --out artifacts/p224_jacobian_km.json
+python src/p224_symmetric_ladder.py --out artifacts/p224_symmetric_ladder.json
+python src/p224_interpolation_status.py --out artifacts/p224_interpolation_status.json
+SYMPY_GROUND_TYPES=python python src/p224_interpolation_fit.py --out artifacts/p224_weight_three_interpolation.json
+SYMPY_GROUND_TYPES=python python src/p224_weight_four_polynomial_fit.py --out artifacts/p224_weight_four_polynomial_interpolation.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p256_aronhold_frobenius.py --out artifacts/p256_aronhold_frobenius.json

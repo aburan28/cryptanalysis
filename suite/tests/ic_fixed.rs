@@ -45,6 +45,50 @@ fn run(path: &PathBuf, params: &PathBuf, stage: &str, pairs: u32) -> (bool, Valu
 }
 
 #[test]
+fn fixed_cli_streams_progress_separately_from_json() {
+    let path = directory();
+    let mut command = Command::new(env!("CARGO_BIN_EXE_crax"));
+    command
+        .args(["ic", "fixed", "--params"])
+        .arg(params())
+        .arg("--dir")
+        .arg(&path)
+        .args([
+            "--stage",
+            "pairs",
+            "--pair-budget",
+            "7",
+            "--workers",
+            "2",
+            "--json",
+        ]);
+
+    let first = command.output().unwrap();
+    let report: Value = serde_json::from_slice(&first.stdout).unwrap();
+    assert_eq!(report["status"], "pair_budget");
+    let progress = String::from_utf8(first.stderr).unwrap();
+    assert!(progress.contains("opening campaign"), "{progress}");
+    assert!(
+        progress.contains("building pairs (0.00% of pair candidates) | pairs=0"),
+        "{progress}"
+    );
+    let saved_pairs = report["pair_table"]["serial"].as_u64().unwrap();
+    assert!(saved_pairs > 0);
+    assert!(
+        progress.contains(&format!(
+            "pair_budget | pairs={saved_pairs} attempts=0 relations=0"
+        )),
+        "{progress}"
+    );
+
+    let quiet = command.args(["--progress-every", "0"]).output().unwrap();
+    let report: Value = serde_json::from_slice(&quiet.stdout).unwrap();
+    assert!(report["pair_table"]["serial"].as_u64().unwrap() > saved_pairs);
+    assert!(quiet.stderr.is_empty(), "{:?}", quiet.stderr);
+    fs::remove_dir_all(path).unwrap();
+}
+
+#[test]
 fn fixed_cli_preserves_incomplete_then_resumes_and_reuses() {
     let path = directory();
     let params = params();
@@ -206,12 +250,31 @@ fn fixed_cli_reports_missing_interpreter() {
 }
 
 #[test]
-fn fixed_cli_preflights_ecc2k130_entirely_in_rust() {
+fn named_fixed_cli_uses_the_existing_run_directory() {
+    let home = directory();
+    let campaign = home.join("runs/ecc2k130");
+    for (subcommand, curve, previous) in [("run", "ecc2k130", 0), ("run", "ECC2K-130", 1)] {
+        let output = Command::new(env!("CARGO_BIN_EXE_crax"))
+            .env("HOME", &home)
+            .args(["ic", subcommand, curve, "--stage", "status", "--json"])
+            .output()
+            .unwrap();
+        let report: Value = serde_json::from_slice(&output.stdout)
+            .unwrap_or_else(|_| panic!("{}", String::from_utf8_lossy(&output.stderr)));
+        assert!(output.status.success(), "{report}");
+        assert_eq!(report["state_dir"], campaign.to_string_lossy().as_ref());
+        assert_eq!(report["degree"], 131);
+        assert_eq!(report["previous_invocations"], previous);
+        assert!(campaign.join("campaign.sqlite3").is_file());
+    }
+    fs::remove_dir_all(home).unwrap();
+}
+
+#[test]
+fn fixed_cli_preflights_default_ecc2k130_entirely_in_rust() {
     let path = directory();
     let output = Command::new(env!("CARGO_BIN_EXE_ca-ic"))
-        .args(["fixed", "--params"])
-        .arg(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("docs/ic/params/ecc2k130-fixed.json"))
-        .arg("--dir")
+        .args(["fixed", "--dir"])
         .arg(&path)
         .args([
             "--stage",
@@ -263,6 +326,23 @@ fn fixed_cli_embeds_native_preflight_in_ecc2k130_campaign_reports() {
         report["rust_native_preflight"]["factor_base"]["signed_points"],
         report["signed_base_points"]
     );
+    let output = Command::new(env!("CARGO_BIN_EXE_crax"))
+        .args(["ic", "fixed", "--dir"])
+        .arg(&path)
+        .args(["--stage", "status", "--json"])
+        .output()
+        .unwrap();
+    let resumed: Value = serde_json::from_slice(&output.stdout)
+        .unwrap_or_else(|_| panic!("{}", String::from_utf8_lossy(&output.stderr)));
+    assert!(output.status.success(), "{resumed}");
+    assert_eq!(resumed["identity"], report["identity"]);
+    assert_eq!(
+        resumed["rust_native_preflight"],
+        report["rust_native_preflight"]
+    );
+    assert_eq!(resumed["previous_invocations"], 1);
+    assert_eq!(resumed["relations_saved"], report["relations_saved"]);
+    assert!(path.join("campaign.sqlite3").is_file());
     fs::remove_dir_all(path).unwrap();
 }
 

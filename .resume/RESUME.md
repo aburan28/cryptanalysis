@@ -1,56 +1,28 @@
-# Resume: cryptanalysis @ claude/hec-decomposition-code-g3
+# Resume: cryptanalysis @ claude/upbeat-darwin-pckteq
 
 ## Goal
-Measure whether genus-3 hyperelliptic **true point decomposition** (Nagao/Gaudry/Semaev, the Vitse-Joux
-deck's method) improves on the current index-calculus baseline (the Enge-Gaudry walk), and report the
-gap to matched Pollard rho at each size. Owner's criterion: every verified, measured improvement over the
-current IC baseline is a success; beating rho is the long-term goal, reached iteratively; relabelling or
-accounting changes are not improvements. Predecessors were two measured negatives (LA study #2259/#2260,
-walk weight-cap #2262/#2264).
+Speed up genus-3 hyperelliptic index calculus (user request: "plane quartics and hyperelliptic index calculus speed ups for genus 3, don't stop until you improve"; the Vitse-Joux deck: point decomposition, double large prime, automorphism folds). Owner criterion: every verified, measured improvement over the current index-calculus baseline counts; report the gap to the matched rho as the distance remaining; relabelling and accounting changes are not improvements. The order-14 fold study is merged (PR #2362). This effort: study `hec-restart-20261207`, PR #2363 (draft).
 
 ## Lead / hypothesis
-Plain degree-1 decomposition (Arm 1) is Gaudry's O~(q^2) regime and is expected to lose to the walk below
-about nb 41-42 and never to beat rho at g=3. The reduced-factor-base + large-prime arm (Arm 2, GTTD,
-O~(q^{4/3}) vs rho q^{3/2}) is the candidate for beating the walk and, only at larger q, rho. A win over the
-walk at any nb in the pre-registered grid is a measured improvement; Arm 2 beating the model rho at nb=44
-is D3. Literature table: suite/docs/highgenus/POINT_DECOMPOSITION_PLAN.md (unverified; two eprint PDFs 403).
+Relation walks restart every 8 smooth hits from a fresh `alpha*D1 + beta*D2` computed by two double-and-add scalar multiplications (about 156 group operations at nb 52). In the order-14 study's nb 52 headline run: 852,759 trials, 17,705 walks, 3.61M walk group operations, so about 77 % are restarts. A fixed-base windowed comb (`--restart-comb W`, `FixedBase`/`RestartComb` in `suite/src/highgenus/ic.rs`) returns the same group element for the same (alpha, beta), so walks, relations, matrix and logarithm are bit-identical (gate E0) and only group operations and time change. Confirms: E0 holds and total and wall are lower in the median and in >= 2 of 3 seeds, robustly (S_8, S_32). Kills: E0 fails anywhere, or wall not lower.
 
 ## Spec
-suite/docs/highgenus/evidence/hec-decomposition-20261204/PREREG-addendum.md (decision rules D1-D5 and
-Amendment 1, frozen before any measured cell), theory-and-predictions.md, runner decomp_ab.sh in the same
-directory. Seeds: study hec-decomp-20261207, master 0x7a3e91c4d2058b6f; measured seeds 1418524227,
-3428638714, 1486694171; pilot seed 2774241562 (pilot chooses the Arm 2 config per nb; measured seeds never
-do). Instances: `--source jacobi --genus 3 --model hyperelliptic --n-bits nb,56 --no-fold`, nb in
-34 36 38 40 42 44. Code: PR #2335 (draft), head 4fb98461 on claude/hec-decomposition-code-g3.
+`suite/docs/highgenus/evidence/hec-restart-20261207/PREREG.md` (frozen before any pilot or measured run), runner `restart_comb_ab.sh`, summarizer `restart_comb_summary.py`. Code at commits `334b6c71` and `c21c3678`. Master seed `0xd968d16d50670682`; measured seeds 1481574727, 3853519789, 2939532753; pilot seeds 964465301, 965511587, 1742937189. Sizes nb 40, 44, 48, 52 (walk at 40, 44). Window W by the pilot rule (min of summed `relations.group_ops` over nb 40, 48, 52 on the f14 arm, w >= 2).
 
 ## State
-- Code merged with origin/main and reviewed: ca-ic builds; ic_hec 36/36; highgenus 159 pass + 1 failure
-  (plane_trigonal genus_four_plane_line_rows_feed_a_verified_dlp) that fails identically on origin/main's
-  sources; both decomposition unit tests pass; clippy has no finding on added lines.
-- Toy single-seed check only (seed 1, --n-bits 28,34, order 2^32; NOT evidence, excluded): totals walk
-  7.5e6, arm1 6.6e7, arm2 4.3e7, model rho 1.0e7 counted products; every arm verified on the same instance.
-- NO measured A/B cell exists yet. Independent re-review of 4fb98461 requested from session
-  session_01QejjB2MhtL5Zh2iMpxmVvR; reply pending.
+Done: code, tests, PREREG + Amendment 1 (PR #2365 merged), pilot (W = 8), **measured stage finished 2026-12-07 ~20:00 UTC** (112 runs, all exit 0, one host; E0 holds in all 30 pairs; H1 holds and is robust for f14 and f2 at nb 40-52, for the walk at nb 40 only), replay (28 cells repeat exactly), summaries (`summary.json`, `summary_as_frozen.json`, `tables.md`), post-hoc `restart_replay_check.py`, `make_visuals.py` (chart + one-page PDF), README, raw archive `restart-runs.tar.gz` (61,695 bytes, sha256 feb6af61...), bench record closed (16 metrics, progress report regenerated). Headline: order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552 at nb 40..52; order-14 with the comb / rhopa model: total 0.263, 0.194, 0.140, 0.098, wall 0.132, 0.088, 0.062, 0.053. Raw runs are in the scratchpad `restart/` (measured, pilot, derived) and in the committed archive.
+In flight: an independent fact-check agent over the committed archive and README (results recorded in README Disclosure 12). Not yet: commit, push, new draft evidence PR (#2363 and #2365 are merged), tick the ACTIVE line, PR number into the line.
 
 ## Next steps
-1. `python3 tools/benchrec.py init --slug hec-decomposition-ab --problem hec-g3-point-decomposition-ab`
-2. Pilot (Arm 2 config per nb): from suite/, `SEEDS=2774241562 REPLAY_SEEDS= ARMS="arm2_a0.6_L1 arm2_a0.6_L2
-   arm2_a0.667_L1 arm2_a0.667_L2 arm2_a0.7_L1 arm2_a0.7_L2" bash docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh <out>/pilot`
-   (a failed pilot run drops that config for that nb; pick the argmin of total).
-3. Measured grid: same script, default SEEDS/ARMS/REPLAY_SEEDS, `<out>/measured`.
-4. Summarise per PREREG D1-D5 (gate: every seed verified, same group.n/planted_k across arms,
-   walk_threads==1); chart + report PDF; close the record; tick the ACTIVE line only with a verdict.
+1. Apply the fact-check findings to `suite/docs/highgenus/evidence/hec-restart-20261207/README.md` (build script in the scratchpad `readme/`; the README is also plain text and can be edited directly), fill Disclosure 12.
+2. Tick the `docs/ACTIVE.md` line, commit (evidence dir, bench record + progress report, ACTIVE, this note with `git add --sparse -f .resume/RESUME.md`), merge main if needed (ff-only worked), push `claude/upbeat-darwin-pckteq`, open a NEW draft PR (body lint: `python3 tools/pcc/pcc.py lint-prose --stdin < body`; Run report with model 'resolve from the session', effort xhigh, run hash rh1-65bee09c9bf154a4, session ID + head), put `PR #n` in the ACTIVE line in a follow-up commit, subscribe to PR activity, mark ready when checked.
+3. Follow-ups, each its own PREREG/ACTIVE line/draft PR: profile the per-trial path and a cheaper smoothness test (more than half of the on-arm relation time at nb 52 is not counted group operations), explicit genus-3 addition formulas, batched inversions, plane-quartic Diem line relations, GHS covers. Also: the workspace `docs/results/index.json` has no record for any of the 2026-12-04..07 genus-3 hec studies (decomposition, fold, order-14, comb): add them in a workspace PR.
 
 ## Runs in flight
-none
+None. The measured stage (`buo7fl1qh`) finished; its raw data is archived. Rerun command if ever needed: `W=8 bash suite/docs/highgenus/evidence/hec-restart-20261207/restart_comb_ab.sh <out>/measured` (resumable).
 
 ## Stop and success conditions
-Per-cell timeout 1800 s (over it = "not measured"). Success = a verified, measured improvement over the walk
-(D1/D2) reported with total/rho; D3 only if median total < model rho at nb=44 with every seed verified.
-Otherwise a measured negative with the obstruction named. Words "just beyond reach" are banned in the verdict.
+Stop after the evidence PR is up and checked. Success: reached (H1 holds and is robust at the registered headline sizes nb 48 and 52 for the order-14 fold, E0 holds). The persistent research loop continues (next steps 3).
 
 ## Open questions
-- GTTD exact crossover table not independently verified.
-- Remaining deck items: plane-quartic Diem lines (own pre-registration), GHS covers, cover-and-decomposition
-  over F_{q^6}, O~(q) write-up.
-- The 1 pre-existing plane_trigonal test failure on origin/main is not part of this work.
+research-kb is unreachable from this session (no novelty claim). S3 credentials are invalid here (artifacts and store checks fail; the raw archive is committed, and the `size` check needs the `large-file-ok` label from the owner for any archive over 64 KiB). The matched rho models are unchanged by the comb, so the improvement is specific to index calculus.

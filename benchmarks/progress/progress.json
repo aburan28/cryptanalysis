@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261204T0555Z-hec-weightcap-ab",
+  "latest_record": "20261207T1844Z-hec-restart-ab",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 52,
+    "measured": 56,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -1794,6 +1794,1612 @@
       ],
       "problem": "hec-g3-linear-algebra-dense-vs-wiedemann",
       "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 112164000.0,
+      "latest": 112164000.0,
+      "latest_derived": {
+        "value_over_reference": 1.748266
+      },
+      "metric": "arm2_total_fmul_nb34",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.748266
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 64157300.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            106089000.0,
+            122434000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 112164000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 240985000.0,
+      "latest": 240985000.0,
+      "latest_derived": {
+        "value_over_reference": 1.950727
+      },
+      "metric": "arm2_total_fmul_nb36",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.950727
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 123536000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            209813000.0,
+            268140000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 240985000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 365285000.0,
+      "latest": 365285000.0,
+      "latest_derived": {
+        "value_over_reference": 1.57751
+      },
+      "metric": "arm2_total_fmul_nb38",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.57751
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 231558000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            342574000.0,
+            380783000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 365285000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 727742000.0,
+      "latest": 727742000.0,
+      "latest_derived": {
+        "value_over_reference": 1.609497
+      },
+      "metric": "arm2_total_fmul_nb40",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.609497
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 452155000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            717471000.0,
+            744054000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 727742000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 2174460000.0,
+      "latest": 2174460000.0,
+      "latest_derived": {
+        "value_over_reference": 2.374902
+      },
+      "metric": "arm2_total_fmul_nb42",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.374902
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 915600000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            2109910000.0,
+            2208810000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 2174460000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 4095260000.0,
+      "latest": 4095260000.0,
+      "latest_derived": {
+        "value_over_reference": 2.284689
+      },
+      "metric": "arm2_total_fmul_nb44",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.284689
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 1792480000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4072270000.0,
+            4351000000.0
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 4095260000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1.92511,
+      "latest": 1.92511,
+      "latest_derived": {
+        "value_over_reference": 2.230574
+      },
+      "metric": "arm2_wall_s_nb34",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.230574
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 0.863056,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.87093,
+            2.06125
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 1.92511
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 5.153,
+      "latest": 5.153,
+      "latest_derived": {
+        "value_over_reference": 2.94474
+      },
+      "metric": "arm2_wall_s_nb36",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.94474
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 1.7499,
+          "reference_kind": "matched_rho",
+          "spread": [
+            3.71197,
+            5.56955
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 5.153
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 8.64455,
+      "latest": 8.64455,
+      "latest_derived": {
+        "value_over_reference": 2.547557
+      },
+      "metric": "arm2_wall_s_nb38",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.547557
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 3.39327,
+          "reference_kind": "matched_rho",
+          "spread": [
+            7.75984,
+            8.67764
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 8.64455
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 19.0501,
+      "latest": 19.0501,
+      "latest_derived": {
+        "value_over_reference": 2.936264
+      },
+      "metric": "arm2_wall_s_nb40",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.936264
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 6.48787,
+          "reference_kind": "matched_rho",
+          "spread": [
+            18.3172,
+            20.4973
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 19.0501
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 18.8914,
+      "latest": 18.8914,
+      "latest_derived": {
+        "value_over_reference": 1.545815
+      },
+      "metric": "arm2_wall_s_nb42",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.545815
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 12.221,
+          "reference_kind": "matched_rho",
+          "spread": [
+            18.8911,
+            19.83
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 18.8914
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 47.8803,
+      "latest": 47.8803,
+      "latest_derived": {
+        "value_over_reference": 1.789329
+      },
+      "metric": "arm2_wall_s_nb44",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.789329
+          },
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": 26.7588,
+          "reference_kind": "matched_rho",
+          "spread": [
+            44.0638,
+            48.584
+          ],
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 47.8803
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 0.4377,
+      "latest": 0.4377,
+      "latest_derived": {},
+      "metric": "rho_model_over_arm2_total_nb44",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {},
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 0.4377
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 6.547,
+      "latest": 6.547,
+      "latest_derived": {},
+      "metric": "walk_over_arm2_total_nb44",
+      "points": [
+        {
+          "commit": "842f8f8b05d0",
+          "date": "2026-12-07",
+          "derived": {},
+          "n": 3,
+          "record": "20261207T0133Z-hec-decomposition-ab",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+          "value": 6.547
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 301070000.0,
+      "latest": 301070000.0,
+      "latest_derived": {
+        "value_over_reference": 0.639591
+      },
+      "metric": "fold_headline_total_nb40",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.639591
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 470723000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            296592000.0,
+            305273000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 301070000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 541737000.0,
+      "latest": 541737000.0,
+      "latest_derived": {
+        "value_over_reference": 0.617152
+      },
+      "metric": "fold_headline_total_nb42",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.617152
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 877802000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            532009000.0,
+            545008000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 541737000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 4151600000.0,
+      "latest": 4151600000.0,
+      "latest_derived": {
+        "value_over_reference": 2.30765
+      },
+      "metric": "fold_headline_total_nb44",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 2.30765
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 1799060000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4084570000.0,
+            4393650000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 4151600000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 3547540000.0,
+      "latest": 3547540000.0,
+      "latest_derived": {
+        "value_over_reference": 1.004187
+      },
+      "metric": "fold_headline_total_nb46",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.004187
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 3532750000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            3533030000.0,
+            3784090000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 3547540000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 7380620000.0,
+      "latest": 7380620000.0,
+      "latest_derived": {
+        "value_over_reference": 1.049818
+      },
+      "metric": "fold_headline_total_nb48",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 1.049818
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 7030380000.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            7266850000.0,
+            7483260000.0
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 7380620000.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 4.76951,
+      "latest": 4.76951,
+      "latest_derived": {
+        "value_over_reference": 0.826904
+      },
+      "metric": "fold_headline_wall_nb40",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.826904
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 5.76791,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4.66997,
+            5.19583
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 4.76951
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 9.96434,
+      "latest": 9.96434,
+      "latest_derived": {
+        "value_over_reference": 0.951604
+      },
+      "metric": "fold_headline_wall_nb42",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.951604
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 10.4711,
+          "reference_kind": "matched_rho",
+          "spread": [
+            9.86832,
+            11.2477
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 9.96434
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 14.6367,
+      "latest": 14.6367,
+      "latest_derived": {
+        "value_over_reference": 0.572229
+      },
+      "metric": "fold_headline_wall_nb44",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.572229
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 25.5784,
+          "reference_kind": "matched_rho",
+          "spread": [
+            13.1283,
+            14.9562
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 14.6367
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 24.0697,
+      "latest": 24.0697,
+      "latest_derived": {
+        "value_over_reference": 0.342341
+      },
+      "metric": "fold_headline_wall_nb46",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.342341
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 70.3092,
+          "reference_kind": "matched_rho",
+          "spread": [
+            22.6918,
+            24.5575
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 24.0697
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 40.4231,
+      "latest": 40.4231,
+      "latest_derived": {
+        "value_over_reference": 0.465647
+      },
+      "metric": "fold_headline_wall_nb48",
+      "points": [
+        {
+          "commit": "187cdb69bdca",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.465647
+          },
+          "n": 3,
+          "record": "20261207T0746Z-hec-decomp-fold-ab",
+          "reference": 86.8107,
+          "reference_kind": "matched_rho",
+          "spread": [
+            39.1672,
+            41.4257
+          ],
+          "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+          "value": 40.4231
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 41166537.0,
+      "latest": 41166537.0,
+      "latest_derived": {
+        "value_over_reference": 0.240577
+      },
+      "metric": "fold14_headline_total_nb40",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.240577
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 171115646.54815432,
+          "reference_kind": "matched_rho",
+          "spread": [
+            39447615.0,
+            41542360.0
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 41166537.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 71599855.0,
+      "latest": 71599855.0,
+      "latest_derived": {
+        "value_over_reference": 0.216623
+      },
+      "metric": "fold14_headline_total_nb42",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.216623
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 330527278.62245554,
+          "reference_kind": "matched_rho",
+          "spread": [
+            67135970.0,
+            72059773.0
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 71599855.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 123356378.0,
+      "latest": 123356378.0,
+      "latest_derived": {
+        "value_over_reference": 0.177568
+      },
+      "metric": "fold14_headline_total_nb44",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.177568
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 694699473.337535,
+          "reference_kind": "matched_rho",
+          "spread": [
+            117655320.0,
+            123520485.0
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 123356378.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 195658553.0,
+      "latest": 195658553.0,
+      "latest_derived": {
+        "value_over_reference": 0.146546
+      },
+      "metric": "fold14_headline_total_nb46",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.146546
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 1335130926.5023975,
+          "reference_kind": "matched_rho",
+          "spread": [
+            191579862.0,
+            210123924.0
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 195658553.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 357071744.0,
+      "latest": 357071744.0,
+      "latest_derived": {
+        "value_over_reference": 0.134377
+      },
+      "metric": "fold14_headline_total_nb48",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.134377
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 2657235017.543896,
+          "reference_kind": "matched_rho",
+          "spread": [
+            355915892.0,
+            378988302.0
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 357071744.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 728901542.0,
+      "latest": 728901542.0,
+      "latest_derived": {
+        "value_over_reference": 0.138561
+      },
+      "metric": "fold14_headline_total_nb50",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.138561
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 5260515128.289229,
+          "reference_kind": "matched_rho",
+          "spread": [
+            728357494.0,
+            736841319.0
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 728901542.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1267028511.0,
+      "latest": 1267028511.0,
+      "latest_derived": {
+        "value_over_reference": 0.1201
+      },
+      "metric": "fold14_headline_total_nb52",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.1201
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 10549786870.939617,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1208965323.0,
+            1315102831.0
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 1267028511.0
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.414075901,
+      "latest": 0.414075901,
+      "latest_derived": {
+        "value_over_reference": 0.122826
+      },
+      "metric": "fold14_headline_wall_nb40",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.122826
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 3.3712273236102024,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.379791782,
+            0.430784077
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 0.414075901
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.691848235,
+      "latest": 0.691848235,
+      "latest_derived": {
+        "value_over_reference": 0.10485
+      },
+      "metric": "fold14_headline_wall_nb42",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.10485
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 6.598473028284682,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.6908649299999998,
+            0.6969113530000001
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 0.691848235
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.268054711,
+      "latest": 1.268054711,
+      "latest_derived": {
+        "value_over_reference": 0.09023
+      },
+      "metric": "fold14_headline_wall_nb44",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.09023
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 14.053597922449237,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.217184734,
+            1.315354534
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 1.268054711
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 2.282931277,
+      "latest": 2.282931277,
+      "latest_derived": {
+        "value_over_reference": 0.088259
+      },
+      "metric": "fold14_headline_wall_nb46",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.088259
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 25.86637867357142,
+          "reference_kind": "matched_rho",
+          "spread": [
+            2.168356502,
+            2.302044248
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 2.282931277
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 4.284652611,
+      "latest": 4.284652611,
+      "latest_derived": {
+        "value_over_reference": 0.082391
+      },
+      "metric": "fold14_headline_wall_nb48",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.082391
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 52.00398427663983,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4.129426397,
+            4.529411356
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 4.284652611
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 8.530123232000001,
+      "latest": 8.530123232000001,
+      "latest_derived": {
+        "value_over_reference": 0.080544
+      },
+      "metric": "fold14_headline_wall_nb50",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.080544
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 105.90697277056785,
+          "reference_kind": "matched_rho",
+          "spread": [
+            8.476206849,
+            9.374731813999999
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 8.530123232000001
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 18.403693241,
+      "latest": 18.403693241,
+      "latest_derived": {
+        "value_over_reference": 0.078565
+      },
+      "metric": "fold14_headline_wall_nb52",
+      "points": [
+        {
+          "commit": "4a0973aa5f79",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.078565
+          },
+          "n": 3,
+          "record": "20261207T1155Z-hec-decomp-fold14-ab",
+          "reference": 234.2488033124119,
+          "reference_kind": "matched_rho",
+          "spread": [
+            18.051365549,
+            20.6599121
+          ],
+          "summary": "Order-14 automorphism fold of genus-3 point decomposition on y^2 = x^7 + a (study hec-decomp-fold14-20261207, single thread, 3 seeds, nb 40-52): F1 and F2 hold (nb 40-52 and 40-48), F4 against the automorphism-matched rho model is both lower and robust at nb 40-52 (registered headline sizes nb 48: total 0.134, wall 0.082 of the model; nb 52: 0.120 and 0.079), F3, C and P1-P5 hold; total slope 1.25 against rho's 1.50; F5 wall test against rhopa passes by 0.0009 only. One cell not measured (nb 48 negation-map walk, one seed over the 1800 s timeout). One curve family, toy sizes, rho models are models, factor-base counters are the plan's charge, no novelty claim. Two independent fact-check rounds found and corrected a double count in the supplement; details in the evidence README.",
+          "value": 18.403693241
+        }
+      ],
+      "problem": "hec-g3-point-decomposition-fold14-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 47787504.0,
+      "latest": 47787504.0,
+      "latest_derived": {
+        "value_over_reference": 0.263453
+      },
+      "metric": "restart_comb_f14_total_nb40",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.263453
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 181389128.19020927,
+          "reference_kind": "matched_rho",
+          "spread": [
+            47079188.0,
+            52508128.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 47787504.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 131184848.0,
+      "latest": 131184848.0,
+      "latest_derived": {
+        "value_over_reference": 0.193632
+      },
+      "metric": "restart_comb_f14_total_nb44",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.193632
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 677495227.059747,
+          "reference_kind": "matched_rho",
+          "spread": [
+            126757957.0,
+            133637520.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 131184848.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 376707232.0,
+      "latest": 376707232.0,
+      "latest_derived": {
+        "value_over_reference": 0.140057
+      },
+      "metric": "restart_comb_f14_total_nb48",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.140057
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 2689665820.5975695,
+          "reference_kind": "matched_rho",
+          "spread": [
+            374340885.0,
+            410904337.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 376707232.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1032367444.0,
+      "latest": 1032367444.0,
+      "latest_derived": {
+        "value_over_reference": 0.097615
+      },
+      "metric": "restart_comb_f14_total_nb52",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.097615
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 10575892417.220795,
+          "reference_kind": "matched_rho",
+          "spread": [
+            964129724.0,
+            1079889128.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 1032367444.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.478279021,
+      "latest": 0.478279021,
+      "latest_derived": {
+        "value_over_reference": 0.131923
+      },
+      "metric": "restart_comb_f14_wall_nb40",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.131923
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 3.625444950172995,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.44485829699999996,
+            0.483714865
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 0.478279021
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.275822027,
+      "latest": 1.275822027,
+      "latest_derived": {
+        "value_over_reference": 0.087729
+      },
+      "metric": "restart_comb_f14_wall_nb44",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.087729
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 14.54274030865486,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.2482972639999999,
+            1.571538067
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 1.275822027
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 3.629288182,
+      "latest": 3.629288182,
+      "latest_derived": {
+        "value_over_reference": 0.062349
+      },
+      "metric": "restart_comb_f14_wall_nb48",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.062349
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 58.20970704573719,
+          "reference_kind": "matched_rho",
+          "spread": [
+            3.5531749020000003,
+            3.651184553
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 3.629288182
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 11.467607149,
+      "latest": 11.467607149,
+      "latest_derived": {
+        "value_over_reference": 0.053251
+      },
+      "metric": "restart_comb_f14_wall_nb52",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.053251
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 215.34963201534538,
+          "reference_kind": "matched_rho",
+          "spread": [
+            11.165783612,
+            11.820860588
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 11.467607149
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 218677858.0,
+      "latest": 218677858.0,
+      "latest_derived": {
+        "value_over_reference": 0.455664
+      },
+      "metric": "restart_comb_f2_total_nb40",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.455664
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 479910523.7221093,
+          "reference_kind": "matched_rho",
+          "spread": [
+            209187722.0,
+            236309257.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 218677858.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 750883905.0,
+      "latest": 750883905.0,
+      "latest_derived": {
+        "value_over_reference": 0.418907
+      },
+      "metric": "restart_comb_f2_total_nb44",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.418907
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 1792483885.233328,
+          "reference_kind": "matched_rho",
+          "spread": [
+            747090355.0,
+            758961208.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 750883905.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 4263027469.0,
+      "latest": 4263027469.0,
+      "latest_derived": {
+        "value_over_reference": 0.599061
+      },
+      "metric": "restart_comb_f2_total_nb48",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.599061
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 7116186871.1716385,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4207736954.0,
+            4329528137.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 4263027469.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 16063516125.0,
+      "latest": 16063516125.0,
+      "latest_derived": {
+        "value_over_reference": 0.574083
+      },
+      "metric": "restart_comb_f2_total_nb52",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.574083
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 27981181228.53998,
+          "reference_kind": "matched_rho",
+          "spread": [
+            15744382609.0,
+            16264562446.0
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 16063516125.0
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 3.304361941,
+      "latest": 3.304361941,
+      "latest_derived": {
+        "value_over_reference": 0.582066
+      },
+      "metric": "restart_comb_f2_wall_nb40",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.582066
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 5.676954388319081,
+          "reference_kind": "matched_rho",
+          "spread": [
+            2.9872922970000007,
+            3.388185041
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 3.304361941
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 15.626300392000001,
+      "latest": 15.626300392000001,
+      "latest_derived": {
+        "value_over_reference": 0.736232
+      },
+      "metric": "restart_comb_f2_wall_nb44",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.736232
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 21.224704017656656,
+          "reference_kind": "matched_rho",
+          "spread": [
+            13.650114445,
+            16.084882136
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 15.626300392000001
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 35.532816056,
+      "latest": 35.532816056,
+      "latest_derived": {
+        "value_over_reference": 0.410147
+      },
+      "metric": "restart_comb_f2_wall_nb48",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.410147
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 86.6344432909826,
+          "reference_kind": "matched_rho",
+          "spread": [
+            34.51594707699999,
+            36.332780856
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 35.532816056
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 125.314461309,
+      "latest": 125.314461309,
+      "latest_derived": {
+        "value_over_reference": 0.353147
+      },
+      "metric": "restart_comb_f2_wall_nb52",
+      "points": [
+        {
+          "commit": "5d2f3d724bc0",
+          "date": "2026-12-07",
+          "derived": {
+            "value_over_reference": 0.353147
+          },
+          "n": 3,
+          "record": "20261207T1844Z-hec-restart-ab",
+          "reference": 354.8509462699177,
+          "reference_kind": "matched_rho",
+          "spread": [
+            122.84882419799999,
+            126.08735476499999
+          ],
+          "summary": "Fixed-base comb for walk restarts in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-restart-20261207, window 8, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same relations, matrix and logarithm); H1 holds and is robust for the order-14 fold and the plus-minus fold at nb 40-52 (order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552; registered headline sizes nb 48 and 52 hold) and for the walk at nb 40 only (total 0.979, wall 0.907, within A/A noise; nb 44 mixed, total only). Order-14 arm with the comb against the rhopa model: total 0.263, 0.194, 0.140, 0.098 and wall 0.132, 0.088, 0.062, 0.053 at nb 40..52 (both lower, robust); plus-minus fold with the comb against rhopa still above in total (1.52 at nb 52), against rhop both lower. P2 and P3 missed on the favourable side. One family, toy sizes, rho models are models, one host; raw runs committed (S3 unavailable).",
+          "value": 125.314461309
+        }
+      ],
+      "problem": "hec-g3-relation-restart-comb-ab",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

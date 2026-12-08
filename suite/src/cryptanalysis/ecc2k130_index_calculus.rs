@@ -163,18 +163,23 @@ fn highest_bit(value: &BigUint) -> Option<usize> {
 }
 
 /// Inverse of the public polynomial-basis -> ONB linear map.
-struct OnbToPolynomial {
+/// Conversion between the public polynomial basis and the normal-basis
+/// representation used in fixed campaign checkpoints.
+pub struct CheckpointBasis {
     pivots: Vec<Option<(BigUint, BigUint)>>,
+    polynomial_images: Vec<BigUint>,
 }
 
-impl OnbToPolynomial {
-    fn new() -> Result<Self, String> {
+impl CheckpointBasis {
+    pub fn new() -> Result<Self, String> {
         let onb = Onb::new(DEGREE);
         let root = onb.encode_coords(&parse_hex(PUBLIC_POLYNOMIAL_ROOT_ONB)?);
         let mut power = onb.one();
         let mut pivots = vec![None; DEGREE as usize];
+        let mut polynomial_images = Vec::with_capacity(DEGREE as usize);
         for polynomial_bit in 0..DEGREE {
             let mut vector = onb.to_coords(&power);
+            polynomial_images.push(vector.clone());
             let mut tag = BigUint::one() << polynomial_bit;
             loop {
                 let Some(pivot) = highest_bit(&vector) else {
@@ -193,10 +198,17 @@ impl OnbToPolynomial {
         if pivots.iter().any(Option::is_none) {
             return Err("public polynomial/ONB conversion does not have full rank".into());
         }
-        Ok(Self { pivots })
+        Ok(Self {
+            pivots,
+            polynomial_images,
+        })
     }
 
-    fn convert(&self, coordinates: &BigUint) -> Result<F2mElement, String> {
+    /// Convert a checkpoint coordinate to the public polynomial basis.
+    pub fn from_coordinates(&self, coordinates: &BigUint) -> Result<F2mElement, String> {
+        if coordinates.bits() > u64::from(DEGREE) {
+            return Err("normal-basis coordinate exceeds the field degree".into());
+        }
         let mut vector = coordinates.clone();
         let mut polynomial = BigUint::zero();
         while let Some(pivot) = highest_bit(&vector) {
@@ -207,6 +219,34 @@ impl OnbToPolynomial {
             polynomial ^= tag;
         }
         Ok(F2mElement::from_biguint(&polynomial, DEGREE))
+    }
+
+    /// Convert a polynomial-basis element to the checkpoint coordinate.
+    pub fn to_coordinates(&self, value: &F2mElement) -> Result<BigUint, String> {
+        let polynomial = value.to_biguint();
+        if polynomial.bits() > u64::from(DEGREE) {
+            return Err("polynomial coordinate exceeds the field degree".into());
+        }
+        let mut coordinate = BigUint::zero();
+        for (bit, image) in self.polynomial_images.iter().enumerate() {
+            if polynomial.bit(bit as u64) {
+                coordinate ^= image;
+            }
+        }
+        Ok(coordinate)
+    }
+
+    /// Format a point exactly as the fixed campaign stores pair-sum keys.
+    pub fn point_key(&self, point: &BinaryPoint) -> Result<String, String> {
+        match point {
+            BinaryPoint::Infinity => Ok("identity".into()),
+            BinaryPoint::Affine { x, y } => {
+                let onb = Onb::new(DEGREE);
+                let x = onb.encode_coords(&self.to_coordinates(x)?);
+                let y = onb.encode_coords(&self.to_coordinates(y)?);
+                Ok(format!("{x:x}:{y:x}"))
+            }
+        }
     }
 }
 
@@ -230,7 +270,7 @@ pub fn hamming_weight_two_factor_base(curve: &KoblitzCurve) -> Result<FrobeniusF
         return Err("the ECC2K-130 Hamming base requires K_0 over GF(2^131)".into());
     }
     let onb = Onb::new(DEGREE);
-    let conversion = OnbToPolynomial::new()?;
+    let conversion = CheckpointBasis::new()?;
     let mut candidate_coordinates = BTreeSet::new();
     let singleton = BigUint::one();
     candidate_coordinates.insert(canonical_frobenius_coordinate(&singleton, &onb));
@@ -245,7 +285,7 @@ pub fn hamming_weight_two_factor_base(curve: &KoblitzCurve) -> Result<FrobeniusF
         if coordinates.count_ones() % 2 == 1 {
             continue;
         }
-        let x = conversion.convert(&coordinates)?;
+        let x = conversion.from_coordinates(&coordinates)?;
         let points = points_with_x(&curve.curve, &x);
         let Some(point) = points.first() else {
             continue;
@@ -279,6 +319,35 @@ pub fn validated_profile() -> Result<(KoblitzCurve, BinaryPoint, FrobeniusFactor
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn checkpoint_basis_roundtrips_and_matches_public_point_keys() {
+        let basis = CheckpointBasis::new().expect("checkpoint basis");
+        for bit in 0..DEGREE {
+            let coordinate = BigUint::one() << bit;
+            let polynomial = basis.from_coordinates(&coordinate).unwrap();
+            assert_eq!(basis.to_coordinates(&polynomial).unwrap(), coordinate);
+        }
+        assert!(basis.from_coordinates(&(BigUint::one() << DEGREE)).is_err());
+        assert_eq!(basis.point_key(&BinaryPoint::Infinity).unwrap(), "identity");
+
+        // Point keys independently exported by the existing fixed campaign engine.
+        let curve = curve().unwrap();
+        assert_eq!(
+            basis.point_key(curve.generator()).unwrap(),
+            concat!(
+                "7ce48652584f03e0edbf74b3b225cdd9db9bb3a44dcd2efdb707c0f21a4a61273e:",
+                "466587ee8eecdd41227ac3980d5c15f97e9fa83ab019c35e4482bb377177e1a662"
+            )
+        );
+        assert_eq!(
+            basis.point_key(&target(&curve).unwrap()).unwrap(),
+            concat!(
+                "14b913dc9e57c7dc009212af6ea644114288226576f54849003be3ea793bc89d28:",
+                "7e8b8901e14298c4300d3c82cf7d5010080abef3413cb00c231942878091d17e0"
+            )
+        );
+    }
 
     #[test]
     fn exact_curve_target_and_factor_base_validate_natively() {

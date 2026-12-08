@@ -97,6 +97,7 @@ redis = { version = "0.32", optional = true, default-features = false, features 
 # Portable CPU-time and peak-RSS measurements for the ic reports.
 libc = "0.2"
 fs2 = "0.4"
+rusqlite = { version = "0.32.1", features = ["bundled"] }
 num-bigint = { version = "0.4", features = ["rand"] }
 hashed-ecdl-tensor = { path = "../crates/hashed-ecdl-tensor" }
 num-traits = "0.2"

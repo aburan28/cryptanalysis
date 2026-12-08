@@ -48,7 +48,7 @@ use super::cantor::{Divisor, HyperellipticCurve};
 use super::fastwalk::{checkpoint_header, load_checkpoint, read_checkpoint_header, FastWalkParams};
 use super::fp::{field_ops, is_prime_u64, is_probable_prime, uncounted, Fe, FieldOps, Fp};
 use super::ic::{
-    build_factor_base, collect_relations, collect_relations_decomp, collect_relations_lp,
+    build_factor_base, collect_relations, collect_relations_decomp, collect_relations_lp, fold_factor_base, fold_factor_base_orbit,
     largest_prime_factor, FactorBase, IcParams, LargePrimes, PlaceKey, Relation, SearchStats,
 };
 use super::instances::{
@@ -64,6 +64,7 @@ use super::poly::Poly;
 use super::quartic::{QClass, QuarticCurve};
 use super::rho::{pollard_rho_classes, random_below, Automorphism, RhoParams};
 use super::fold;
+use super::orbit::OrbitFold;
 use super::sparse::{
     solve_log_sparse, solve_log_sparse_weighted, solve_log_wiedemann, SparseStats,
 };
@@ -4018,6 +4019,34 @@ pub struct RunParams {
     /// Absolute reduced-factor-base size for the `decomposition` source
     /// (`--decomp-fb`, `0` = off); overrides `decomp_fb_alpha` when set.
     pub decomp_fb: usize,
+    /// Fold the hyperelliptic involution into the `decomposition` columns
+    /// (`--decomp-fold`): one column per conjugate pair of places, with
+    /// `log P̄ = −log P`. Hyperelliptic (`m = 2`) curves only; ignored
+    /// otherwise. Off by default.
+    pub decomp_fold: bool,
+    /// Fold the order-14 automorphism `σ = ι∘ρ`, `(x, y) ↦ (ζ₇x, −y)`, into the
+    /// `decomposition` columns (`--decomp-fold14`): one column per σ-orbit of
+    /// places, `class(σ^k P) = μ^k class(P)`, about a fourteenth of the columns
+    /// and relations. Needs `y² = f(x)` with `f(ζ₇x) = f(x)` (e.g. `x⁷ + a`),
+    /// `q ≡ 1 mod 7` and a prime group order; refused with the reason otherwise.
+    /// Not combinable with `--decomp-fold`. Off by default.
+    pub decomp_fold14: bool,
+    /// Window bits of the fixed-base comb that starts the relation walks in DLP mode
+    /// (`--restart-comb`, `0` = two double-and-add scalar multiplications per restart, the
+    /// default). The start is the same group element, so the relations are identical; only
+    /// group operations and time change. See [`super::ic::FixedBase`].
+    pub restart_comb: usize,
+    /// `hec rho` only (`--rho-predict-only`): report the rho cost model (the
+    /// expected group operations, the measured time per operation, the measured
+    /// `c_J`) and do not run the walk. For sizes where a full rho run does not
+    /// fit the budget; the prediction is the same one a full run reports.
+    pub rho_predict_only: bool,
+    /// `hec rho` (`--rho-automorphism`): rho walks on classes under the order-7
+    /// automorphism `ρ : (x, y) ↦ (ζ₇x, y)` as well as the negation map (class
+    /// size 14), and the cost model divides by `√7` more and adds seven
+    /// applications of `ρ` per step. Needs the curve of [`OrbitFold`];
+    /// refused with the reason otherwise. Off by default.
+    pub rho_automorphism: bool,
 }
 
 /// Default cap on the factor base when the order must come from the
@@ -4061,6 +4090,11 @@ impl Default for RunParams {
             weight_cap: 0,
             decomp_fb_alpha: 0.0,
             decomp_fb: 0,
+            decomp_fold: false,
+            decomp_fold14: false,
+            restart_comb: 0,
+            rho_predict_only: false,
+            rho_automorphism: false,
         }
     }
 }
@@ -4106,13 +4140,15 @@ fn seconds_per_op<C: JacobianGroup>(curve: &C, a: &C::Elem, b: &C::Elem) -> f64 
 
 /// The rho prediction for a planted instance; `Err` with the numbers when
 /// it is above `params.max_seconds` and `params.force` is off.
-fn rho_feasibility<C: IndexCalculusCurveExt>(
+fn rho_feasibility<C: IndexCalculusCurveExt + fold::Foldable>(
     curve: &C,
     planted: &Planted<C::Elem>,
     negation_map: bool,
     aut_order: u32,
+    orbit: Option<&OrbitFold>,
     params: &RunParams,
 ) -> Result<Value, String> {
+    let aut_order = if orbit.is_some() { super::orbit::X_ORDER as u32 } else { aut_order };
     let m = aut_order.max(1) as f64;
     let ops = rho_expected_ops(&planted.n, negation_map) / m.sqrt();
     let per_op = seconds_per_op(curve, &planted.d1, &planted.d2);
@@ -4121,7 +4157,10 @@ fn rho_feasibility<C: IndexCalculusCurveExt>(
         let t = Instant::now();
         let mut e = planted.d1.clone();
         for _ in 0..16 {
-            e = curve.frobenius(&e);
+            e = match orbit {
+                Some(of) => curve.orbit_rho_map(of, &e),
+                None => curve.frobenius(&e),
+            };
         }
         std::hint::black_box(&e);
         t.elapsed().as_secs_f64() / 16.0
@@ -4135,6 +4174,7 @@ fn rho_feasibility<C: IndexCalculusCurveExt>(
         "expected_group_ops": ops, "log2_expected_group_ops": ops.log2(),
         "seconds_per_group_op": per_op, "seconds_per_frobenius": per_aut,
         "class_size": if negation_map { 2.0 * m } else { m },
+        "automorphism": if orbit.is_some() { "x-scaling rho of order 7 (--rho-automorphism)" } else if aut_order > 1 { "Frobenius" } else { "none" },
         "predicted_seconds": seconds,
         "limit_seconds": params.max_seconds, "over_limit": refused, "forced": refused && params.force,
         "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map, / sqrt m on Frobenius classes of order m; time per step = one group operation (64 additions measured) + m Frobenius applications",
@@ -4487,6 +4527,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             pl,
             prep.m == 2,
             aut_order(&prep, params),
+            rho_orbit(&prep, pl, params)?.as_ref(),
             params,
         )?),
         _ => None,
@@ -4685,6 +4726,49 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     // Factor base.
     let t = Instant::now();
     let ops0 = prep.curve.group_ops();
+    // `--decomp-fold`: one column per conjugate pair of places. The base is
+    // folded before it is limited, so a reduced base of `t` places becomes
+    // `t/2` columns covering the same x-coordinates.
+    let decomp_fold = is_decomp && params.decomp_fold && prep.m == 2;
+    if params.decomp_fold14 && params.decomp_fold {
+        return Err("usage: --decomp-fold and --decomp-fold14 are alternatives; give one".into());
+    }
+    if params.decomp_fold14 && !is_decomp {
+        return Err("usage: --decomp-fold14 needs --relations decomposition".into());
+    }
+    // `--decomp-fold14`: one column per σ-orbit of places (14 per orbit). The
+    // eigenvalue μ is found from σ(D₁) = [μ]D₁; the field operations of that
+    // search are counted with the factor-base phase.
+    let fold14: Option<OrbitFold> = if params.decomp_fold14 {
+        let planted = prep.planted.as_ref().ok_or(
+            "usage: --decomp-fold14 needs a planted instance of known prime order",
+        )?;
+        if fb.bound != 1 {
+            return Err("usage: --decomp-fold14 needs --bound 1 (degree-1 places)".into());
+        }
+        Some(
+            prep.curve
+                .orbit_fold(&planted.n, &planted.d1)
+                .map_err(|e| format!("usage: --decomp-fold14 does not apply to this instance: {e}"))?,
+        )
+    } else {
+        None
+    };
+    let fold_order: usize = if fold14.is_some() {
+        super::orbit::FOLD_ORDER
+    } else if decomp_fold {
+        2
+    } else {
+        1
+    };
+    let fb_unfolded_len = fb.len();
+    let fb = if let Some(of) = &fold14 {
+        fold_factor_base_orbit(prep.curve.field(), fb, of)
+    } else if decomp_fold {
+        fold_factor_base(prep.curve.field(), fb)
+    } else {
+        fb
+    };
     // A kept factor base is already ordered and limited.
     let fb_full = store.as_ref().map_or(fb.len(), |s| s.fb_full);
     // The decomposition source may use the GTTD reduced base: keep about
@@ -4696,7 +4780,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             Some(params.decomp_fb)
         } else if params.decomp_fb_alpha > 0.0 {
             let q = prep.curve.field().q_f64();
-            Some((q.powf(params.decomp_fb_alpha).ceil() as usize).max(g + 2))
+            let t = (q.powf(params.decomp_fb_alpha).ceil() as usize).max(g + 2);
+            Some(if fold_order > 1 { t.div_ceil(fold_order).max(g + 2) } else { t })
         } else {
             None
         }
@@ -4792,7 +4877,10 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         branches: params.branches,
         max_trials: trial_budget,
         restart_every: 8,
+        restart_comb: params.restart_comb,
         weight_cap: params.weight_cap,
+        fold_conjugate: decomp_fold,
+        fold_orbit: fold14.clone().map(std::sync::Arc::new),
         seed: params.seed,
     };
     let target = fb.len() + params.extra;
@@ -5512,7 +5600,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         // large-prime filter).
         let pred_by_degree: Vec<usize> = if is_decomp && by_degree.len() > 1 {
             let mut v = by_degree.clone();
-            v[1] = fb_full;
+            v[1] = if fold_order > 1 { fb_unfolded_len } else { fb_full };
             v
         } else {
             by_degree.clone()
@@ -5558,6 +5646,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             "walk_smooth_rate_predicted_from_places": from_places_walk,
             "replayed_in_group": replayed, "replay_failures": replay_failures,
             "seconds": rel_seconds, "group_ops": rel_ops, "replay_group_ops": replay_ops,
+            "restart_comb": params.restart_comb,
             "reused": reused.map(|(rows, other, from)| json!({
                 "rows": rows + other, "homogeneous": rows, "other_primes": other, "from": from,
                 "note": "rows kept from an earlier run on this curve, with its factor base: homogeneous rows, and earlier sub-runs' rows for other primes (homogeneous modulo this one); their cost is charged there, not in this run's group_ops",
@@ -5574,6 +5663,10 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                          smoothness tests); linear algebra is linear_algebra.stats.mulmods",
                 "factor_base_full": fb_full,
                 "factor_base_reduced": fb.len(),
+                "fold": decomp_fold || fold14.is_some(),
+                "fold_order": fold_order,
+                "fold14": fold14.as_ref().map(|f| f.describe()),
+                "factor_base_unfolded_places": fb_unfolded_len,
                 "fb_alpha": params.decomp_fb_alpha,
                 "fb_absolute": params.decomp_fb,
                 "reduced_base": fb.len() < fb_full,
@@ -5994,17 +6087,18 @@ fn run_pohlig_hellman<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldab
 
 /// Pollard rho on the planted instance, after the feasibility check
 /// (`plan`, when the caller already made it).
-fn rho_section<C: IndexCalculusCurveExt>(
+fn rho_section<C: IndexCalculusCurveExt + fold::Foldable>(
     prep: &Prepared<C>,
     planted: &Planted<C::Elem>,
     params: &RunParams,
     plan: Option<Value>,
 ) -> Result<Value, String> {
     let kummer = prep.m != 2;
-    let m = aut_order(prep, params);
+    let orbit = rho_orbit(prep, planted, params)?;
+    let m = if orbit.is_some() { super::orbit::X_ORDER as u32 } else { aut_order(prep, params) };
     let plan = match plan {
         Some(v) => v,
-        None => rho_feasibility(&prep.curve, planted, !kummer, m, params)?,
+        None => rho_feasibility(&prep.curve, planted, !kummer, m, orbit.as_ref(), params)?,
     };
     let t_rho = Instant::now();
     let ops0 = prep.curve.group_ops();
@@ -6015,11 +6109,20 @@ fn rho_section<C: IndexCalculusCurveExt>(
         negation_map: !kummer,
         ..Default::default()
     };
-    let map = |e: &C::Elem| prep.curve.frobenius(e);
-    let aut = (m > 1).then(|| Automorphism {
-        map: &map,
-        lambda: prep.frobenius.as_ref().expect("m > 1").lambda.clone(),
-        order: m,
+    let map_frobenius = |e: &C::Elem| prep.curve.frobenius(e);
+    let map_orbit = |e: &C::Elem| prep.curve.orbit_rho_map(orbit.as_ref().expect("orbit"), e);
+    let aut = (m > 1).then(|| match &orbit {
+        // ρ = σ⁸ acts on ⟨D₁⟩ as μ⁸ (a primitive 7th root of unity mod N).
+        Some(of) => Automorphism {
+            map: &map_orbit,
+            lambda: BigUint::from(of.weight(8)),
+            order: m,
+        },
+        None => Automorphism {
+            map: &map_frobenius,
+            lambda: prep.frobenius.as_ref().expect("m > 1").lambda.clone(),
+            order: m,
+        },
     });
     let res = pollard_rho_classes(
         &prep.curve,
@@ -6035,7 +6138,11 @@ fn rho_section<C: IndexCalculusCurveExt>(
     let automorphism = (m > 1).then(|| {
         json!({
             "frobenius_order": m,
-            "lambda": prep.frobenius.as_ref().map(|f| f.lambda.to_string()),
+            "orbit_automorphism": orbit.as_ref().map(|of| of.describe()),
+            "lambda": match &orbit {
+                Some(of) => Some(of.weight(8).to_string()),
+                None => prep.frobenius.as_ref().map(|f| f.lambda.to_string()),
+            },
             "class_size": if rp.negation_map { 2 * m } else { m },
         })
     });
@@ -6132,6 +6239,25 @@ fn field_ops_json(ic_phases: Option<[FieldOps; 3]>, rho: &Value, cj: Value) -> V
 }
 
 /// Order of the Frobenius used by the rho walk (1 = none).
+/// The order-14 fold's data for the matched rho (`--rho-automorphism`), or why
+/// it does not apply. Never combined with the Frobenius class walk.
+fn rho_orbit<C: IndexCalculusCurveExt + fold::Foldable>(
+    prep: &Prepared<C>,
+    planted: &Planted<C::Elem>,
+    params: &RunParams,
+) -> Result<Option<OrbitFold>, String> {
+    if !params.rho_automorphism {
+        return Ok(None);
+    }
+    if aut_order(prep, params) > 1 {
+        return Err("usage: --rho-automorphism and the Frobenius class walk are alternatives; give --no-frobenius".into());
+    }
+    prep.curve
+        .orbit_fold(&planted.n, &planted.d1)
+        .map(Some)
+        .map_err(|e| format!("usage: --rho-automorphism does not apply to this instance: {e}"))
+}
+
 fn aut_order<C: JacobianGroup>(prep: &Prepared<C>, params: &RunParams) -> u32 {
     match &prep.frobenius {
         Some(f) if params.frobenius => f.order,
@@ -6140,7 +6266,7 @@ fn aut_order<C: JacobianGroup>(prep: &Prepared<C>, params: &RunParams) -> u32 {
 }
 
 /// Rho alone on a planted instance: no factor base, no relations.
-fn run_rho_only<C: IndexCalculusCurveExt + ElemJson>(
+fn run_rho_only<C: IndexCalculusCurveExt + ElemJson + fold::Foldable>(
     prep: Prepared<C>,
     params: &RunParams,
     plan: Option<Value>,
@@ -6166,6 +6292,18 @@ fn run_rho_only<C: IndexCalculusCurveExt + ElemJson>(
     });
     report["plan"] = Value::Null;
     report["index_calculus"] = Value::Null;
+    if params.rho_predict_only {
+        report["rho"] = json!({
+            "predict_only": true,
+            "prediction": plan.unwrap_or(Value::Null),
+        });
+        let cj = calibrate_cj(&prep.curve, prep.genus, params.seed);
+        report["field_ops"] = field_ops_json(None, &report["rho"], cj);
+        report["status"] = json!("predicted");
+        report["seconds_total"] = json!(t_all.elapsed().as_secs_f64());
+        report["notes"] = json!(["rho cost model only (--rho-predict-only): the walk was not run"]);
+        return Ok(report);
+    }
     report["rho"] = rho_section(&prep, &planted, params, plan)?;
     let cj = calibrate_cj(&prep.curve, prep.genus, params.seed);
     report["field_ops"] = field_ops_json(None, &report["rho"], cj);

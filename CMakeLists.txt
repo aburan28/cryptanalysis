@@ -12,6 +12,7 @@ option(CA_BUILD_SHARED "Build the shared library" ON)
 option(CA_BUILD_STATIC "Build the static library" ON)
 option(CA_BUILD_TOOLS "Build the ca CLI and benchmark" ON)
 option(CA_BUILD_TESTS "Build the C test-suite" ON)
+option(CA_INSTALL_COMPANION_TOOLS "Install the Rust and Go binaries built by make" OFF)
 option(CA_BUILD_TAU_CHAIN_BENCH "Build the isolated tau scalar-chain workload" OFF)
 option(CA_BUILD_RHO_ORBIT_BENCH "Build the one-target j0 rho orbit workload" OFF)
 option(CA_BUILD_JOINT_TAU_BENCH "Build the prepared public double-scalar tau workload" OFF)
@@ -314,11 +315,14 @@ if(NOT CA_PRIMARY_TARGET)
   message(FATAL_ERROR "Enable at least one of CA_BUILD_SHARED / CA_BUILD_STATIC")
 endif()
 
-# Tools and tests link the static library when available (simpler rpath story).
-if(CA_BUILD_STATIC)
-  set(CA_LINK_TARGET cryptanalysis_static)
-else()
-  set(CA_LINK_TARGET cryptanalysis)
+# The tools and tests use internal symbols hidden by the shared library.
+# Reuse the same objects in an uninstalled archive for shared-only builds.
+set(CA_LINK_TARGET cryptanalysis_static)
+if(NOT CA_BUILD_STATIC)
+  add_library(cryptanalysis_internal STATIC EXCLUDE_FROM_ALL $<TARGET_OBJECTS:cryptanalysis_objects>)
+  ca_configure_target(cryptanalysis_internal)
+  set_target_properties(cryptanalysis_internal PROPERTIES OUTPUT_NAME cryptanalysis_internal)
+  set(CA_LINK_TARGET cryptanalysis_internal)
 endif()
 
 if(CA_BUILD_TOOLS)
@@ -498,7 +502,21 @@ if(CA_BUILD_STATIC)
           ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
 endif()
 if(CA_BUILD_TOOLS)
-  install(TARGETS cryptanalysis_cli ca RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  install(TARGETS cryptanalysis_cli ca ca_bench ca_sixclass_bench ca_perfbench
+          RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()
+if(CA_INSTALL_COMPANION_TOOLS)
+  install(PROGRAMS
+          "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/crax"
+          "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/ca-suite"
+          "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/ca-ic"
+          "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/quartic-ic"
+          "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/hyperelliptic-source-parity"
+          "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/ca-icx"
+          "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/ca-koblitz-pdp-prepare"
+          "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/ca-curves"
+          "${CMAKE_CURRENT_BINARY_DIR}/ca-coordinator"
+          DESTINATION ${CMAKE_INSTALL_BINDIR})
 endif()
 # The .pc file locates the install tree relative to itself, so that
 # `cmake --install --prefix DIR` is correct even when DIR differs from the

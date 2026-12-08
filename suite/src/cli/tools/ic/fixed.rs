@@ -2,26 +2,54 @@
 //!
 //! The `preflight` stage is entirely native Rust and reconstructs the exact
 //! ECC2K-130 curve, published target, Frobenius eigenvalue, and fixed factor
-//! base. Persistent relation collection remains in the existing Python ONB
-//! engine; every ECC2K-130 invocation carries the native preflight result.
-use clap::Args;
+//! base. An existing complete ECC2K-130 pair checkpoint can use the native
+//! continuous collector; other fixed workflows use the Python engine.
+use clap::{Args, ValueEnum};
 use serde_json::{json, Value};
 use std::{
-    fs,
-    path::PathBuf,
+    env, fs,
+    path::{Path, PathBuf},
     process::{Command, Stdio},
+    time::{Duration, Instant},
 };
 
 use crate::cryptanalysis::ecc2k130_index_calculus;
 
+#[derive(Clone, Copy, ValueEnum)]
+enum FixedCurve {
+    #[value(name = "ecc2k130", alias = "ecc2k-130")]
+    Ecc2k130,
+}
+
 #[derive(Args, Clone)]
 pub struct FixedArgs {
-    /// Fixed K_0 parameters and target coordinates, including the field basis.
+    /// Built-in profile to run by name.
+    #[arg(value_enum, ignore_case = true, conflicts_with = "params")]
+    curve: Option<FixedCurve>,
+    /// Fixed K_0 parameters and target coordinates. Defaults to the checked-in ECC2K-130 profile.
     #[arg(long)]
-    pub params: PathBuf,
-    /// Durable campaign directory. Rerun with the same parameters to resume.
+    pub params: Option<PathBuf>,
+    /// Durable run directory. The named ECC2K-130 profile defaults to $HOME/runs/ecc2k130.
+    #[arg(long, required_unless_present = "curve")]
+    dir: Option<PathBuf>,
+    #[command(flatten)]
+    options: CampaignOptions,
+}
+
+#[derive(Args, Clone)]
+pub struct NamedArgs {
+    /// Durable run directory. Defaults to $HOME/runs/ecc2k130.
     #[arg(long)]
-    pub dir: PathBuf,
+    dir: Option<PathBuf>,
+    #[command(flatten)]
+    options: CampaignOptions,
+}
+
+#[derive(Args, Clone)]
+struct CampaignOptions {
+    /// Campaign engine. Auto uses Rust for a complete ECC2K-130 pair table.
+    #[arg(long, default_value = "auto", value_parser = ["auto", "native", "python"])]
+    pub engine: String,
     /// Use status to check subgroup membership and candidate scalars. The all stage
     /// also attempts target-specific relations when base logs are incomplete.
     #[arg(long, default_value = "all", value_parser = ["preflight", "select", "pairs", "collect", "logs", "solve", "all", "status"])]
@@ -32,21 +60,107 @@ pub struct FixedArgs {
     /// JSON selector trained with indexcalc_selector.py; required for learned.
     #[arg(long)]
     pub selector_model: Option<PathBuf>,
-    /// Additional probes per collection stream or target in this invocation.
-    #[arg(long, default_value_t = 32)]
-    pub attempts: u32,
-    /// Maximum new pair candidates built in this invocation.
-    #[arg(long, default_value_t = 10000)]
-    pub pair_budget: u64,
-    /// Native SAT solve budget; a separate watchdog bounds each complete SAT query.
-    #[arg(long, default_value_t = 0.25)]
-    pub query_seconds: f64,
+    /// Maximum additional probes per collection stream or target. Omit for continuous collection.
+    #[arg(long)]
+    pub attempts: Option<u32>,
+    /// Maximum new pair candidates built in this invocation. Omit to build the full table.
+    #[arg(long)]
+    pub pair_budget: Option<u64>,
+    /// Time limit per decomposition query in seconds. Omit for complete pair searches.
+    #[arg(long)]
+    pub query_seconds: Option<f64>,
+    /// Seconds between progress updates on stderr during a run. Use 0 for silence.
+    #[arg(long, default_value_t = 5)]
+    pub progress_every: u32,
+    /// Number of CPU workers used for pair building or native relation search.
+    #[arg(long, default_value_t = 1, value_parser = clap::value_parser!(u32).range(1..=256))]
+    pub workers: u32,
     /// Python interpreter; python-sat and pycryptosat are needed only for SAT.
     #[arg(long, default_value = "python3")]
     pub python: PathBuf,
 }
 
-fn exact_ecc2k130_document(path: &PathBuf) -> Result<bool, String> {
+fn complete_native_checkpoint(dir: &Path) -> Result<bool, String> {
+    use rusqlite::{Connection, OpenFlags, OptionalExtension};
+    let path = dir.join("campaign.sqlite3");
+    if !path.is_file() {
+        return Ok(false);
+    }
+    let db = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY)
+        .map_err(|e| format!("open campaign: {e}"))?;
+    let state: Option<String> = db
+        .query_row(
+            "SELECT value FROM metadata WHERE name='pair_state'",
+            [],
+            |row| row.get(0),
+        )
+        .optional()
+        .map_err(|e| format!("read pair checkpoint: {e}"))?;
+    let Some(state) = state else {
+        return Ok(false);
+    };
+    let value: Value =
+        serde_json::from_str(&state).map_err(|e| format!("invalid pair checkpoint: {e}"))?;
+    let expected = crate::cryptanalysis::ecc2k130_index_calculus::EXPECTED_SIGNED_POINTS as u64;
+    Ok(value["i"].as_u64() == Some(expected) && value["j"].as_u64() == Some(expected))
+}
+
+fn run_native(dir: &Path, options: &CampaignOptions) -> Result<Value, String> {
+    use crate::cryptanalysis::ecc2k130_campaign::{NativeCampaign, RunOutcome};
+    use crate::cryptanalysis::ecc2k130_search::ProbeStream;
+    if options.stage != "all"
+        || options.solver != "pairs"
+        || options.selector_model.is_some()
+        || options.pair_budget.is_some()
+        || options.query_seconds.is_some()
+    {
+        return Err("native collection requires --stage all and --solver pairs without pair or query budgets".into());
+    }
+    if options.progress_every != 0 {
+        eprintln!("[ic fixed] native: checking pair checkpoint and saved relations");
+    }
+    let mut campaign = NativeCampaign::open(dir)?;
+    let (mut attempts, mut relations, rank) = campaign.counts()?;
+    let started = Instant::now();
+    let interval = Duration::from_secs(u64::from(options.progress_every));
+    let mut last = started;
+    if options.progress_every != 0 {
+        eprintln!("[ic fixed] native: collecting | attempts={attempts} relations={relations} rank={rank}/15 workers={}", options.workers);
+    }
+    let mut counts = [0u64; 2];
+    let outcome = if options.attempts == Some(0) {
+        campaign
+            .solution()
+            .cloned()
+            .map(RunOutcome::Solved)
+            .unwrap_or(RunOutcome::Interrupted)
+    } else {
+        campaign.run_with_workers(options.workers as usize, |stream, report| {
+            let index = match stream { ProbeStream::Precompute => 0, ProbeStream::Target => 1 };
+            counts[index] += 1;
+            attempts += 1;
+            relations += u64::from(report.relation);
+            let now = Instant::now();
+            if options.progress_every != 0 && (now.duration_since(last) >= interval || report.relation || report.solution.is_some()) {
+                let seconds = started.elapsed().as_secs_f64();
+                let rate = (counts[0] + counts[1]) as f64 / seconds.max(0.001);
+                eprintln!("[ic fixed] {seconds:7.1}s | native collecting | attempts={attempts} relations={relations} rank={}/15 | {rate:.2} attempts/s | workers={}", report.rank, options.workers);
+                last = now;
+            }
+            options.attempts.is_none_or(|limit| counts[0] < u64::from(limit) || counts[1] < u64::from(limit))
+        })?
+    };
+    let (attempts, relations, rank) = campaign.counts()?;
+    let (status, solution) = match outcome {
+        RunOutcome::Solved(value) => ("complete", Some(value.to_string())),
+        RunOutcome::Interrupted => ("attempt_budget", None),
+    };
+    Ok(
+        json!({"schema_version":1,"operation":"fixed","stage":"all","status":status,"engine":"rust-native","state_dir":dir.to_string_lossy(),"attempts_saved":attempts,"relations_saved":relations,"rank":rank,"targets":{"ecc2k-130":{"verified":solution.is_some(),"scalar":solution}}}),
+    )
+}
+
+fn exact_ecc2k130_document(path: &Path) -> Result<bool, String> {
     let supplied: Value = serde_json::from_slice(
         &fs::read(path).map_err(|error| format!("could not read {}: {error}", path.display()))?,
     )
@@ -58,13 +172,7 @@ fn exact_ecc2k130_document(path: &PathBuf) -> Result<bool, String> {
     Ok(supplied == expected)
 }
 
-fn native_preflight(path: &PathBuf) -> Result<Value, String> {
-    if !exact_ecc2k130_document(path)? {
-        return Err(
-            "native preflight currently accepts the checked-in exact ECC2K-130 profile; use the persistent engine for other fixed profiles"
-                .into(),
-        );
-    }
+fn native_preflight() -> Result<Value, String> {
     let (curve, target, factor_base) = ecc2k130_index_calculus::validated_profile()?;
     Ok(json!({
         "schema_version": 1,
@@ -95,51 +203,113 @@ fn native_preflight(path: &PathBuf) -> Result<Value, String> {
     }))
 }
 
+pub fn run_named(args: NamedArgs) -> Result<Value, String> {
+    run(FixedArgs {
+        curve: Some(FixedCurve::Ecc2k130),
+        params: None,
+        dir: args.dir,
+        options: args.options,
+    })
+}
+
 pub fn run(args: FixedArgs) -> Result<Value, String> {
-    if args.stage == "preflight" {
-        return native_preflight(&args.params);
+    let options = args.options;
+    if options.stage == "preflight" {
+        if let Some(params) = &args.params {
+            if !exact_ecc2k130_document(params)? {
+                return Err(
+                    "native preflight currently accepts the checked-in exact ECC2K-130 profile; use the persistent engine for other fixed profiles"
+                        .into(),
+                );
+            }
+        }
+        return native_preflight();
     }
-    let exact_ecc2k130 = exact_ecc2k130_document(&args.params).unwrap_or(false);
-    let rust_preflight = if exact_ecc2k130 {
-        Some(native_preflight(&args.params)?)
-    } else {
-        None
+    let named_curve = args.curve.is_some();
+    let dir = match (args.dir, args.curve) {
+        (Some(dir), _) => dir,
+        (None, Some(FixedCurve::Ecc2k130)) => {
+            let home = env::var_os("HOME")
+                .map(PathBuf::from)
+                .filter(|path| path.is_absolute())
+                .ok_or("cannot locate the home directory; supply --dir")?;
+            home.join("runs/ecc2k130")
+        }
+        (None, None) => return Err("supply a curve name or --dir".into()),
     };
-    let script =
-        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("python/indexcalc/indexcalc_fixed.py");
+    let suite_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let using_default = args.params.is_none();
+    let params = args
+        .params
+        .unwrap_or_else(|| suite_dir.join("docs/ic/params/ecc2k130-fixed.json"));
+    let exact_profile = if using_default {
+        true
+    } else {
+        exact_ecc2k130_document(&params).unwrap_or(false)
+    };
+    let auto_native = options.engine == "auto"
+        && exact_profile
+        && options.stage == "all"
+        && options.solver == "pairs"
+        && options.selector_model.is_none()
+        && options.attempts.is_none()
+        && options.pair_budget.is_none()
+        && options.query_seconds.is_none()
+        && complete_native_checkpoint(&dir)?;
+    if options.engine == "native" || auto_native {
+        if !exact_profile {
+            return Err("native collection supports the built-in ECC2K-130 profile only".into());
+        }
+        return run_native(&dir, &options);
+    }
+    if using_default && !exact_ecc2k130_document(&params)? {
+        return Err(format!(
+            "default ECC2K-130 parameters do not match the built-in profile: {}",
+            params.display()
+        ));
+    }
+    let rust_preflight = exact_profile.then(native_preflight).transpose()?;
+    let script = suite_dir.join("python/indexcalc/indexcalc_fixed.py");
     if !script.is_file() {
         return Err(format!(
             "fixed workflow engine is missing: {}",
             script.display()
         ));
     }
-    let mut command = Command::new(&args.python);
+    let mut command = Command::new(&options.python);
     command.arg(script);
-    if let Some(model) = &args.selector_model {
+    if let Some(model) = &options.selector_model {
         command.arg("--selector-model").arg(model);
+    }
+    if let Some(budget) = options.pair_budget {
+        command.arg("--pair-budget").arg(budget.to_string());
+    }
+    if let Some(attempts) = options.attempts {
+        command.arg("--attempts").arg(attempts.to_string());
+    }
+    if let Some(seconds) = options.query_seconds {
+        command.arg("--query-seconds").arg(seconds.to_string());
     }
     let result = command
         .arg("--params")
-        .arg(&args.params)
+        .arg(&params)
         .arg("--dir")
-        .arg(&args.dir)
+        .arg(&dir)
         .arg("--stage")
-        .arg(&args.stage)
+        .arg(&options.stage)
         .arg("--solver")
-        .arg(&args.solver)
-        .arg("--attempts")
-        .arg(args.attempts.to_string())
-        .arg("--pair-budget")
-        .arg(args.pair_budget.to_string())
-        .arg("--query-seconds")
-        .arg(args.query_seconds.to_string())
+        .arg(&options.solver)
+        .arg("--progress-every")
+        .arg(options.progress_every.to_string())
+        .arg("--workers")
+        .arg(options.workers.to_string())
         .stdin(Stdio::null())
         .stderr(Stdio::inherit())
         .output()
         .map_err(|e| {
             format!(
                 "could not run fixed workflow with {}: {e}",
-                args.python.display()
+                options.python.display()
             )
         })?;
     let mut report: Value = serde_json::from_slice(&result.stdout).map_err(|e| {
@@ -160,6 +330,9 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
     }
     if let Some(preflight) = rust_preflight {
         report["rust_native_preflight"] = preflight;
+    }
+    if named_curve {
+        report["state_dir"] = json!(dir.to_string_lossy());
     }
     Ok(report)
 }

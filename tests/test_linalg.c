@@ -188,6 +188,26 @@ int main(void)
         CHECK_EQ_U64(x[0], 2); CHECK_EQ_U64(x[1], 3); CHECK_EQ_U64(x[2], 5); CHECK_EQ_U64(x[3], 7);
         ca_spmat_free(&A);
     }
+    /* Ordered rows skip zeros, while mixed rows still merge and cancel. */
+    {
+        ca_spmat A;
+        const uint32_t ordered[] = {0, 2, 4, 6};
+        const int32_t ordered_vals[] = {2, 0, -3, 4};
+        const uint32_t mixed[] = {0, 2, 4, 2, 1, 4};
+        const int32_t mixed_vals[] = {2, 5, -3, -5, 7, 1};
+        CHECK(ca_spmat_init(&A, 8, 1, 1) == CA_OK);
+        CHECK(ca_spmat_add_row(&A, ordered, ordered_vals, 4) == CA_OK);
+        CHECK(ca_spmat_add_row(&A, mixed, mixed_vals, 6) == CA_OK);
+        CHECK(ca_spmat_add_row(&A, NULL, NULL, 0) == CA_OK);
+        CHECK_EQ_U64(A.row_ptr[1], 3);
+        CHECK_EQ_U64(A.row_ptr[2], 6);
+        CHECK_EQ_U64(A.row_ptr[3], 6);
+        const uint32_t want_cols[] = {0, 4, 6, 0, 4, 1};
+        const int32_t want_vals[] = {2, -3, 4, 2, -2, 7};
+        CHECK(memcmp(A.col, want_cols, sizeof(want_cols)) == 0);
+        CHECK(memcmp(A.val, want_vals, sizeof(want_vals)) == 0);
+        ca_spmat_free(&A);
+    }
     /* row_ptr capacity is per matrix: expected_rows is a hint, so a matrix may
      * grow past it, and one matrix growing must not let another skip its own
      * reallocation.  (The capacity used to be a file-scope static shared by

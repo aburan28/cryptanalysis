@@ -28,6 +28,16 @@ def build_status():
     jacobian = read("p224_jacobian_km.json")
     signed_orbits = read("p224_signed_divisor_orbits.json")
     signed_orientation = read("p224_signed_orientation.json")
+    additive_ladder = read("p224_additive_ladder.json")
+    symmetric_ladder = read("p224_symmetric_ladder.json")
+    interpolation = read("p224_interpolation_status.json")
+    interpolation_orientation = read(
+        "p224_interpolation_destination_orientation.json"
+    )
+    weight_three = read("p224_weight_three_interpolation.json")
+    weight_four_polynomial = read(
+        "p224_weight_four_polynomial_interpolation.json"
+    )
     return {
         "format": "nist-333-six-owner-obligations-v2",
         "standing": "producer audit; every item remains [pcc:unverified]",
@@ -46,6 +56,12 @@ def build_status():
                     "twelve exact ordered Tian roots extracted in two six-permutation divisor orbits",
                     "one descended effective degree-three source-image divisor passes all eleven equations and Kummer replay",
                     "the two descended lift orbits are exact destination-group inverses and the selected orbit fixes the one-fixture sign convention",
+                    "four coordinate-input Tian lifts orient uniquely under exact destination doubling and addition for P, Q, P+Q, and 2P",
+                    "all eight signed/inverse ladder divisors replay in six permutation-invariant (U,V) coordinates",
+                    "exact interpolation-rank audit rejects identification from four samples and preregisters 13 training plus four held-out fixtures for the first sign-sensitive rational rung",
+                    "thirteen new Tian systems yield 156 exact roots and 26 divisor-sign candidate orbits",
+                    "twelve exact destination additions orient all thirteen new signs, including all four held-out signs before interpolation",
+                    "the frozen weight-three rational and weight-four polynomial rungs both fit all 78 training coordinates and fail all 24 held-out coordinates",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -61,6 +77,13 @@ def build_status():
                     "artifacts/p224_signed_root_verification.json",
                     "artifacts/p224_signed_divisor_orbits.json",
                     "artifacts/p224_signed_orientation.json",
+                    "artifacts/p224_additive_ladder.json",
+                    "artifacts/p224_symmetric_ladder.json",
+                    "artifacts/p224_interpolation_status.json",
+                    "artifacts/p224_interpolation_root_acquisition.json",
+                    "artifacts/p224_interpolation_destination_orientation.json",
+                    "artifacts/p224_weight_three_interpolation.json",
+                    "artifacts/p224_weight_four_polynomial_interpolation.json",
                 ],
                 "recovered_unlabelled_bitangent_count": recovered_bitangents[
                     "distinct_projective_line_count"
@@ -75,6 +98,29 @@ def build_status():
                 "signed_orientation_verified": signed_orientation[
                     "signed_orientation_verified"
                 ],
+                "additive_fixture_ladder_verified": additive_ladder[
+                    "additive_fixture_ladder_verified"
+                ],
+                "permutation_invariant_samples_ready": symmetric_ladder[
+                    "permutation_invariant_samples_ready"
+                ],
+                "selected_interpolation_sample_count": interpolation[
+                    "selected_sample_count"
+                ],
+                "first_rational_rung_training_target": interpolation[
+                    "next_falsification_rung"
+                ]["required_generic_training_samples"],
+                "oriented_interpolation_fixture_count": len(
+                    interpolation_orientation["orientation"][
+                        "selected_divisor_sha256"
+                    ]
+                ),
+                "weight_three_rung_rejected": weight_three[
+                    "frozen_weight_three_rung_rejected"
+                ],
+                "weight_four_polynomial_rung_rejected": weight_four_polynomial[
+                    "frozen_weight_four_polynomial_rung_rejected"
+                ],
                 "source_image_effective_divisor_verified": all(
                     signed_root[key]
                     for key in (
@@ -84,9 +130,9 @@ def build_status():
                     )
                 ),
                 "open": (
-                    "the exact generic source fixture has a fixed sign convention and an exact inverse lift; "
-                    "global source-coordinate interpolation, exceptional/projective fibers, additive homomorphism "
-                    "fixtures, and a transpose correspondence remain open"
+                    "seventeen generic source fixtures have exact signed divisor lifts and the frozen 13+4 split "
+                    "rejects both the weight-three rational and weight-four polynomial models on every held-out coordinate; "
+                    "a preregistered higher rational rung with new fixtures, exceptional/projective charts, and a transpose remain open"
                 ),
             },
             "2_end_to_end_correspondence": {
@@ -97,6 +143,8 @@ def build_status():
                     "hash-bound actual-group-law dual verifier interface exists",
                     "one generic source-image divisor is encoded in the destination Jacobian and its inverse/identity laws pass",
                     "both exact lift orbits are encoded and verified as opposite destination-group classes",
+                    "the four-fixture additive ladder passes exact destination doubling and addition with unique signs",
+                    "twelve additional exact destination relations orient thirteen more fixtures, including four held-out signs selected before interpolation",
                 ],
                 "evidence": [
                     "artifacts/evidence.json",
@@ -104,13 +152,16 @@ def build_status():
                     "src/polarized_dual_verifier.py",
                     "artifacts/p224_jacobian_km.json",
                     "artifacts/p224_signed_orientation.json",
+                    "artifacts/p224_additive_ladder.json",
+                    "artifacts/p224_symmetric_ladder.json",
+                    "artifacts/p224_interpolation_destination_orientation.json",
                 ],
                 "executable_signed_dual_composition_complete": point_map[
                     "polarized_dual_certificate"
                 ]["executable_signed_dual_composition_complete"],
                 "open": (
-                    "global signed correspondence, exceptional charts, actual-group homomorphism fixtures, "
-                    "exact kernel equality in that backend, and both multiplier-three compositions"
+                    "global signed correspondence beyond the exact invariant samples, exceptional charts, exact kernel equality in that backend, "
+                    "and both multiplier-three compositions"
                 ),
             },
             "3_practical_jacobian_arithmetic": {
@@ -123,6 +174,8 @@ def build_status():
                     "canonical-origin conic gives an explicit degree-eight base divisor and degree-five residual",
                     "one generic source-image class passes nonzero, sign-distinction, identity, inverse-sum, and doubling-rank checks",
                     "the second Tian lift orbit is encoded and equals the first orbit's destination-group inverse",
+                    "all eight P/Q/P+Q/2P candidate divisors encode at rank 14 and the selected signs pass exact doubling/addition",
+                    "all 34 candidates for the 17-fixture interpolation batch encode at rank 14 and twelve relations select one sign assignment each",
                 ],
                 "evidence": [
                     "artifacts/p224_jacobian_prerequisites.json",
@@ -132,6 +185,9 @@ def build_status():
                     "artifacts/p224_jacobian_km.json",
                     "artifacts/p224_signed_divisor_orbits.json",
                     "artifacts/p224_signed_orientation.json",
+                    "artifacts/p224_additive_ladder.json",
+                    "artifacts/p224_symmetric_ladder.json",
+                    "artifacts/p224_interpolation_destination_orientation.json",
                 ],
                 "rational_base_checks_pass": prerequisites["verification"]["all_checks_pass"],
                 "executed_generic_group_law_receipt": all(
@@ -140,9 +196,12 @@ def build_status():
                 "reference_backend_measured_wall_seconds": jacobian[
                     "measured_wall_seconds"
                 ],
+                "additive_ladder_measured_wall_seconds": additive_ladder[
+                    "measured_wall_seconds"
+                ],
                 "open": (
-                    "extend divisor encoding across exceptional charts, interpolate the global forward map, "
-                    "verify additive sign compatibility, and implement pi-dagger retraction"
+                    "acquire new fixtures for the next preregistered rational rung, extend divisor encoding across exceptional charts, interpolate the global forward map, "
+                    "and implement pi-dagger retraction"
                 ),
             },
             "4_p256_separate_reconstruction": {
@@ -205,12 +264,12 @@ def build_status():
             "fully_closed_items": [],
             "interface_or_evidence_advanced_items": [1, 2, 3, 4, 5, 6],
             "weakest_open_obligation": (
-                "global signed P-224 correspondence and transpose: interpolate additive generic and exceptional fixtures, "
+                "global signed P-224 correspondence and transpose: the completed 13+4 acquisition rejects the first two frozen interpolation rungs, so preregister and acquire a higher rational rung, cover exceptional fixtures, "
                 "then verify pi-dagger*pi=[3] with actual group laws"
             ),
             "scientific_execution_blocker": (
-                "the two recovered generic divisor lifts now have an exact group sign, but no global additive source formula "
-                "or executable transpose correspondence is available"
+                "seventeen generic Tian lifts are exactly oriented, but all 24 held-out coordinates reject both the weight-three rational and weight-four polynomial fits; no global source formula, "
+                "exceptional-chart coverage, or executable transpose correspondence is available"
             ),
         },
     }

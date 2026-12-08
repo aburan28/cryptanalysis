@@ -74,6 +74,19 @@ static void test_u256(void)
     ca_u256_from_u64(&one, 1);
     CHECK(ca_u256_add(&r, &max, &one) == 1 && ca_u256_is_zero(&r));
     CHECK(ca_u256_mul(&r, &max, &max) == 1);
+    /* Division across quotient limbs and with outputs aliasing the inputs. */
+    ca_u256 dividend = max, divisor = U("0x10000000000000001");
+    ca_u256 expected_q = U("0xffffffffffffffff0000000000000000ffffffffffffffff");
+    CHECK(ca_u256_divmod(&dividend, &divisor, &dividend, &divisor) == CA_OK);
+    CHECK(ueq(&dividend, &expected_q) && ca_u256_is_zero(&divisor));
+    dividend = max;
+    divisor = U("0x10000000000000000");
+    expected_q = U("0xffffffffffffffffffffffffffffffffffffffffffffffff");
+    ca_u256 expected_r = U("0xffffffffffffffff");
+    CHECK(ca_u256_divmod(&dividend, &divisor, &dividend, &divisor) == CA_OK);
+    CHECK(ueq(&dividend, &expected_q) && ueq(&divisor, &expected_r));
+    CHECK(ca_u256_divmod(&one, &max, NULL, &r) == CA_OK && ueq(&r, &one));
+    CHECK(ca_u256_divmod(&max, &max, &r, NULL) == CA_OK && ueq(&r, &one));
     /* Primality at the deterministic boundary and above. */
     ca_u256 psi12 = U("318665857834031151167461"), psi13 = U("3317044064679887385961981");
     CHECK(!ca_u256_is_prime(&psi12));
@@ -88,7 +101,8 @@ static void test_u256(void)
     a = U("0x123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef1");
     CHECK(ca_u256_invmod(&ai, &a, &m) == CA_OK);
     CHECK(ca_u256_mulmod(&t, &a, &ai, &m) == CA_OK && ueq(&t, &one));
-    CHECK(ca_u256_invmod(&ai, &m, &a) == CA_OK || 1);
+    CHECK(ca_u256_invmod(&ai, &m, &a) == CA_OK);
+    CHECK(ca_u256_mulmod(&t, &m, &ai, &a) == CA_OK && ueq(&t, &one));
     ca_u256 two;
     ca_u256_from_u64(&two, 2);
     CHECK(ca_u256_invmod(&ai, &two, &m) == CA_ERR_NOT_FOUND);

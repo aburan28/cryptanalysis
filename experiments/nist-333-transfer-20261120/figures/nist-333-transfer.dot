@@ -9,12 +9,12 @@ digraph nist333 {
   p224 [label="P-224 plane quartic / F_p\n15 terms; Hilbert-90 descent", fillcolor="#dcfce7"];
   p256 [label="P-256 plane quartic / F_p\n28 lines; Hilbert-90 descent", fillcolor="#dcfce7"];
   kummer [label="Kum(J_C)\n64 coordinates; Q ~ -Q", fillcolor="#fef3c7"];
-  p224mark [label="P-224 descended theta marking\n28 labeled lines + matrix MISSING", fillcolor="#fee2e2", color="#b91c1c"];
-  weil [label="Destination even Weil basis\nP-256 implementation ready; run gated", fillcolor="#ffedd5", color="#c2410c"];
-  lift [label="Tian 11-polynomial lift\nsupplied-root verifier ready; root OPEN", fillcolor="#ffedd5", color="#c2410c"];
-  signed [label="Signed J_C divisor class\nNOT CONSTRUCTED", fillcolor="#fee2e2", color="#b91c1c"];
+  p224mark [label="P-224 descended theta marking\n28 labels + coordinates replayed", fillcolor="#dcfce7", color="#15803d"];
+  weil [label="Destination even Weil basis\nP-224 rank 8 + 16 held-out; P-256 gated", fillcolor="#dcfce7", color="#15803d"];
+  lift [label="Tian 11-polynomial lift\nP-224: 4 systems, 48 exact roots", fillcolor="#dcfce7", color="#15803d"];
+  signed [label="P-224 signed divisor ladder\nP,Q,P+Q,2P relations verified", fillcolor="#dcfce7", color="#15803d"];
   dual [label="NIST forward + transpose correspondence\nbackend verifier ready; NIST maps ABSENT", fillcolor="#fee2e2", color="#b91c1c"];
-  km [label="P-224 Khuri-Makdisi arithmetic\nSage handoff ready; receipt UNRUN", fillcolor="#ffedd5", color="#c2410c"];
+  km [label="P-224 Khuri-Makdisi arithmetic\n8 classes; inverse/add/double executed", fillcolor="#dcfce7", color="#15803d"];
   count [label="Independent #C(F_p^k), k=1,2,3\nverifier ready; counts OPEN", fillcolor="#ffedd5", color="#c2410c"];
   exponent [label="Complexity admission\nmax stage exponent < 1/2\nno candidate found", fillcolor="#f1f5f9", color="#475569"];
 
@@ -28,14 +28,15 @@ digraph nist333 {
   quotient -> p256 [label="P-256 reconstruction"];
   p224 -> kummer [label="producer-checked"];
   p224 -> p224mark [label="descent artifact"];
-  p224mark -> weil [label="restore marking", style=dashed, color="#b91c1c"];
+  p224mark -> weil [label="restore marking", color="#15803d"];
   p256 -> weil [label="labeled bitangents"];
-  weil -> lift [label="8×8 bridge", style=dashed, color="#c2410c"];
-  kummer -> lift [label="source image", style=dashed, color="#c2410c"];
-  lift -> signed [label="exact root + orientation", style=dashed, color="#b91c1c"];
+  weil -> lift [label="8×8 bridge", color="#15803d"];
+  kummer -> lift [label="source image", color="#15803d"];
+  lift -> signed [label="roots + exact sign", color="#15803d"];
   signed -> dual [label="homomorphism + recovery", style=dashed, color="#b91c1c"];
-  p224 -> km [label="7P1 base divisor"];
-  km -> dual [label="actual J_C group law", style=dashed, color="#c2410c"];
+  p224 -> km [label="degree-8 conic base divisor"];
+  km -> signed [label="actual J_C group law", color="#15803d"];
+  km -> dual [label="transpose still absent", style=dashed, color="#b91c1c"];
   p224 -> count [label="direct point counts", style=dashed, color="#c2410c"];
   quotient -> exponent [label="q=p gives exponent 1", color="#475569"];
 }

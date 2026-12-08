@@ -75,8 +75,11 @@ The retained P-224 quotient algebra has dimension 12. Exact extraction found
 twelve ordered roots over a quadratic extension of `F_(p^6)`, forming two
 six-permutation effective-divisor orbits. One selected divisor descends to
 `F_(p^6)` and passes the original eleven equations, good-function replay, and
-destination Kummer replay. The second orbit has not yet been checked against
-actual Jacobian negation, so the sign condition above remains open.
+destination Kummer replay. Actual Khuri–Makdisi negation verifies that the
+second orbit is its inverse. Four coordinate-only systems for `P`, `Q`, `P+Q`,
+and `2P` now repeat the exact 12-root/two-orbit checks; actual addition and
+doubling select a unique compatible sign assignment. This fixes those finite
+fixtures only, so the global sign/interpolation condition remains open.
 [pcc:unverified]
 
 Emitting the eleven polynomials, or validating already-known target triples,

@@ -183,6 +183,51 @@
     destination classes and the selected fixture sign is fixed. Additive
     global interpolation, exceptional fibers, the transpose, and
     `pi^dagger*pi=[3]` remain open. [pcc:unverified]
+32. Four coordinate-only source fixtures `P`, `Q`, `P+Q`, and `2P` produced
+    four independent eleven-polynomial Tian systems. Exact degrevlex solves
+    returned 17 basis polynomials each; all four quotient algebras have
+    dimension 12. The 48 extracted roots pass every original equation,
+    curve-incidence, quadratic-descent, good-image, and destination-Kummer
+    check and form two six-permutation divisor orbits per fixture. A first
+    import attempt correctly failed because merged stderr split one root
+    record; separating solver stdout/stderr closed the framing defect without
+    relaxing the parser. [pcc:unverified]
+33. The retained `P` sign was doubled in the exact Khuri–Makdisi model and
+    matched exactly one `2P` candidate. Adding it to both `Q` signs left
+    exactly one compatible `P+Q` candidate across all four sign pairs. All
+    eight candidate divisors lie on the accepted quartic and encode as rank-14
+    spaces. The 1,674.61-second run verifies a generic finite ladder only;
+    global interpolation, a second divisor chart, exceptional fibers, the
+    transpose, and `pi^dagger*pi=[3]` remain open. [pcc:unverified]
+34. The eight selected/inverse ladder divisors were rewritten as the six
+    permutation-invariant coefficients of `U(X)=X^3-s1*X^2+s2*X-s3` and
+    `V(X)=v0+v1*X+v2*X^2`. All eight round-trip exactly, satisfy the symmetric
+    eleven-equation Tian system, and reproduce their Kummer images; the
+    1,039.275-second focused replay passed four tests. The current affine chart
+    is regular exactly where `disc(U)*v2*good_pivot != 0`, so its three
+    exceptional components are now explicit but not covered. An exact
+    working-field rank audit then rejected interpolation from the four selected
+    samples: the first sign-sensitive rational rung (the first containing
+    source `y` coordinates) has seven features and needs
+    at least 13 generic training samples up to scale, plus the preregistered
+    four held-out fixtures. The next acquisition target is therefore nine new
+    training and four held-out signed solves, not a formula fit to the existing
+    four. A workflow-equivalent replay then regenerated the committed symmetric
+    certificate exactly and passed all 90 tests in 2,227.884 seconds.
+    [pcc:unverified]
+35. The complete frozen 13+4 acquisition produced 156 new exact roots and 26
+    sign-candidate orbits. Twelve exact Khuri--Makdisi additions uniquely
+    oriented all thirteen new fixtures, including the four held-out signs
+    before interpolation. The run took 7,434.963 seconds; all 34 candidate
+    divisors lie on the accepted quartic and encode as rank-14 spaces.
+    [pcc:unverified]
+36. The preregistered weight-three rational rung was uniquely determined on
+    the thirteen training fixtures: all six 13-by-14 systems have rank 13 and
+    nullity one, all denominators are nonzero, and all 78 training coordinates
+    replay. It failed all 24 held-out coordinates. The next-row weight-four
+    polynomial model also has full training rank and exact training replay,
+    but fails all 24 held-out coordinates. Both are preserved as negative
+    certificates; neither is a global formula. [pcc:unverified]
 
 ## Reconstruction work that remains
 
@@ -198,14 +243,14 @@ input now present in `artifacts/evidence.json`; current status is shown inline:
 4. direct Frobenius/Hilbert-90 descent back to `F_p` — implemented and
    externally validated for P-224;
 5. image recovery using the eight low-degree symmetric functions — complete
-   for one generic fixture;
-6. Gröbner recovery — complete for that fixture; formal-point interpolation
+   for four generic additive fixtures;
+6. Gröbner recovery — complete for those fixtures; formal-point interpolation
    of the global homomorphism remains open;
 7. exceptional-point, homomorphism, kernel, and polarized-dual verification.
 
 The present artifacts now supply the accepted P-224 finite-field quartic,
 exact normalization audits, descent/marking certificates, a generic bridge,
-one exact effective-divisor lift, and one destination group-law fixture. The
+four exact signed effective-divisor lifts, and a destination P+Q/2P ladder. The
 active construction blocker is the global signed source-to-Jacobian map,
 exceptional coverage, and its transpose/composition verification.
 

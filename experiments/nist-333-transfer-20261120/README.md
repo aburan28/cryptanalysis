@@ -52,6 +52,32 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   `artifacts/p224_signed_orientation.json` — one exact descended divisor per
   six-permutation Tian orbit and the executed destination-group certificate
   that the two orbit classes are inverses, fixing the selected fixture sign;
+- `artifacts/p224_additive_source_fixtures.json`,
+  `artifacts/p224_additive_tian_systems.json`, and the four
+  `artifacts/p224_additive_root_*.json` files — coordinate-only `P`, `Q`,
+  `P+Q`, and `2P` inputs, four exact 11-polynomial systems, and 48 roots
+  verified as eight six-permutation divisor orbits;
+- `artifacts/p224_additive_ladder.json` — executed Khuri–Makdisi certificate
+  selecting unique signs for `2P` and `(Q,P+Q)` and verifying both finite
+  destination group relations; global interpolation and exceptional charts
+  remain open;
+- `artifacts/p224_symmetric_ladder.json` — all eight selected/inverse ladder
+  divisors replayed in the six permutation-invariant coefficients of
+  `U(X),V(X)`, with the current exceptional locus
+  `disc(U)*v2*good_pivot=0` made explicit;
+- `artifacts/p224_interpolation_status.json` — exact working-field rank audit:
+  four selected samples do not identify the first sign-sensitive rational model; the frozen
+  next rung requires 13 generic training and four held-out fixtures;
+- `artifacts/p224_interpolation_root_acquisition.json` and the thirteen
+  `artifacts/p224_interpolation_root_*.json` files — 156 exact roots grouped
+  into 26 six-permutation divisor-sign candidates for the frozen 13+4 batch;
+- `artifacts/p224_interpolation_destination_orientation.json` — twelve exact
+  destination additions select all thirteen new signs, including all four
+  held-out signs before interpolation;
+- `artifacts/p224_weight_three_interpolation.json` and
+  `artifacts/p224_weight_four_polynomial_interpolation.json` — durable
+  rejection certificates: both frozen models replay all 78 training
+  coordinates and fail all 24 held-out coordinates;
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -72,18 +98,28 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   implementations. The signed-lift tool can independently verify a supplied
   root against all eleven equations and destination Kummer re-encoding; the
   dual tool requires a hash-bound actual-group-law correspondence backend.
-  The P-224 marking, generic bridge, supplied-root invocation, and exact
-  two-orbit group-sign check have now run; the selected fixture sign is fixed,
-  while the global additive forward/transpose NIST correspondence remains
-  unimplemented. P-256 remains unrun.
+  The P-224 marking, generic bridge, exact orbit checks, 17-fixture signed
+  acquisition/orientation, and two low-weight interpolation falsification
+  tests have now run; global interpolation, exceptional charts, and the
+  forward/transpose NIST correspondence remain unimplemented. P-256 remains
+  unrun.
 - `src/p224_jacobian_km.py` — local exact large-model arithmetic specialized
   to the accepted plane quartic. It constructs a degree-eight conic base
-  divisor through the canonical degree-three origin and executes one generic
-  group-law fixture; it does not establish a global map or composition.
+  divisor through the canonical degree-three origin and executes exact
+  inverse, doubling, and addition fixtures; it does not establish a global
+  map or composition.
 - `src/p224_signed_orientation.py` — binds both exact Tian divisor orbits to
   that large model, rejects a changed divisor coefficient, and verifies the
   second orbit is the selected class inverse; the positive source label is a
   fixed one-fixture convention pending a global additive map.
+- `src/p224_additive_ladder.py` and `src/p224_additive_verify.py` — build four
+  coordinate-input Tian systems, import exact solver transcripts fail-closed,
+  and use actual destination arithmetic to select the unique additive signs.
+  The result is finite interpolation evidence, not a global formula.
+- `src/p224_symmetric_ladder.py` and `src/p224_interpolation_status.py` — remove
+  the sixfold point-ordering ambiguity, replay the symmetric eleven-equation
+  system, expose the affine-chart boundary, and reject underdetermined
+  interpolation before a formula can be claimed.
 - `src/bitangent_recovery.py` — reusable exact binary-quartic square-equation,
   Sylvester-resultant, finite-field-root, and direct line-verification engine.
   The retained P-256 certificate now consumes this module.
@@ -118,6 +154,11 @@ python src/export_magma_input.py
 python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json
 python src/finite_field_theta.py --curve P-256 --out artifacts/p256_finite_field_theta.json
 python src/p224_jacobian_prerequisites.py --out artifacts/p224_jacobian_prerequisites.json
+python src/p224_additive_verify.py --progress --out artifacts/p224_additive_ladder.json
+python src/p224_symmetric_ladder.py --out artifacts/p224_symmetric_ladder.json
+python src/p224_interpolation_status.py --out artifacts/p224_interpolation_status.json
+SYMPY_GROUND_TYPES=python python src/p224_interpolation_fit.py --out artifacts/p224_weight_three_interpolation.json
+SYMPY_GROUND_TYPES=python python src/p224_weight_four_polynomial_fit.py --out artifacts/p224_weight_four_polynomial_interpolation.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p224_bitangent_recovery.py --out /tmp/p224-bitangent-preflight.json

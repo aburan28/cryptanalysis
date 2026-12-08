@@ -1,5 +1,5 @@
 {
-  "elapsed_seconds": 884.2035639286041,
+  "elapsed_seconds": 746.2137696743011,
   "format": "nist-p224-point-map-status-v1",
   "implemented_map": {
     "base_image_sha256": "c10f3c1160ac070186bdbf804d0833c75101f637d084c8ba21a95f50ab3d3007",
@@ -59,19 +59,34 @@
   },
   "remaining_obstruction": {
     "available_software_gap": "local generic plane-quartic arithmetic now exists, but no public Tian global point-map/transpose implementation was found",
-    "missing_stage": "interpolate a global source-to-Jacobian homomorphism with exceptional charts",
+    "missing_stage": "interpolate the verified finite ladder into a global source-to-Jacobian homomorphism with exceptional charts",
     "required_construction": [
-      "interpolate and verify the global forward map on generic and exceptional fixtures",
-      "verify the fixed one-fixture sign convention is compatible with addition",
+      "interpolate and verify the global forward map beyond the four generic additive fixtures",
+      "cover exceptional/projective divisor charts",
       "implement the polarized dual on the same divisor representation"
     ],
     "why_current_map_is_insufficient": "Kummer coordinates cannot distinguish Q from -Q, so they cannot by themselves support a homomorphism or dual-composition test"
   },
   "retained_downstream_evidence": {
+    "additive_fixture_ladder_checks": {
+      "P_plus_Q_matches_exactly_one_joint_sign_pair": true,
+      "P_sign_replays_retained_orientation": true,
+      "all_eight_divisors_on_destination_quartic": true,
+      "all_eight_large_model_spaces_rank_14": true,
+      "all_four_root_artifacts_fully_verified": true,
+      "all_other_Q_or_P_plus_Q_sign_pairs_rejected": true,
+      "alternate_two_P_sign_rejected_by_doubling": true,
+      "double_P_matches_exactly_one_two_P_sign": true,
+      "source_P_plus_Q_coordinate_identity": true,
+      "source_two_P_coordinate_identity": true
+    },
+    "additive_fixture_ladder_measured_wall_seconds": 1674.6137092070003,
+    "additive_fixture_ladder_verified": true,
     "destination_bridge_fit_rank": 8,
     "generic_destination_group_law_verified": true,
     "generic_effective_divisor_verified": true,
     "input_sha256": {
+      "p224_additive_ladder.json": "741f9d6f852ff767716841e7800dc72a89eabe5524887882596d8c3abb5cd172",
       "p224_destination_weil_bridge.json": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
       "p224_jacobian_km.json": "7ae8c8ce25af2fd15031b96b4cc091fb9efa41d3131eace2a34501092a154928",
       "p224_marking_descent_verification.json": "36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7",
@@ -84,11 +99,11 @@
     "signed_orientation_verified": true
   },
   "status": {
-    "destination_group_law": "executed on both exact lift orbits with their inverse relation",
+    "destination_group_law": "exact inverse, doubling, and addition relations executed on the recovered fixture classes",
     "end_to_end_dual_composition": "open",
-    "generic_source_image_effective_divisor": "complete for one fixed source fixture",
+    "generic_source_image_effective_divisor": "complete for P, Q, P+Q, and 2P fixtures",
     "kernel_test_at_kummer_stage": "complete for a generating set plus a transverse control",
     "source_to_kummer_map": "complete and exact on tested points",
-    "source_to_signed_jacobian_divisor_map": "sign fixed on one generic fixture; global map open"
+    "source_to_signed_jacobian_divisor_map": "signs and additivity fixed on a four-fixture generic ladder; global map open"
   }
 }

@@ -16,4 +16,4 @@ cryptanalysis-sys = { path = "../cryptanalysis-sys" }
 [dev-dependencies]
 # Cross-checks the wide (2^256) layer against an independent big-integer
 # implementation; already in the workspace lockfile via hashed-ecdl-tensor.
-num-bigint = "0.4"
+num-bigint = "0.5"

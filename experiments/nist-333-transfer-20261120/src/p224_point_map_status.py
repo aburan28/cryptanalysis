@@ -71,6 +71,7 @@ def build_certificate():
             "p224_jacobian_km.json",
             "p224_signed_divisor_orbits.json",
             "p224_signed_orientation.json",
+            "p224_additive_ladder.json",
         )
     }
     downstream = {
@@ -109,10 +110,10 @@ def build_certificate():
             "executable_signed_dual_composition_complete": False,
         },
         "remaining_obstruction": {
-            "missing_stage": "interpolate a global source-to-Jacobian homomorphism with exceptional charts",
+            "missing_stage": "interpolate the verified finite ladder into a global source-to-Jacobian homomorphism with exceptional charts",
             "required_construction": [
-                "interpolate and verify the global forward map on generic and exceptional fixtures",
-                "verify the fixed one-fixture sign convention is compatible with addition",
+                "interpolate and verify the global forward map beyond the four generic additive fixtures",
+                "cover exceptional/projective divisor charts",
                 "implement the polarized dual on the same divisor representation",
             ],
             "why_current_map_is_insufficient": "Kummer coordinates cannot distinguish Q from -Q, so they cannot by themselves support a homomorphism or dual-composition test",
@@ -141,12 +142,21 @@ def build_certificate():
             "signed_orbits_are_group_inverses": downstream[
                 "p224_signed_orientation.json"
             ]["checks"]["orbits_are_destination_group_inverses"],
+            "additive_fixture_ladder_verified": downstream[
+                "p224_additive_ladder.json"
+            ]["additive_fixture_ladder_verified"],
+            "additive_fixture_ladder_checks": downstream[
+                "p224_additive_ladder.json"
+            ]["checks"],
+            "additive_fixture_ladder_measured_wall_seconds": downstream[
+                "p224_additive_ladder.json"
+            ]["measured_wall_seconds"],
         },
         "status": {
             "source_to_kummer_map": "complete and exact on tested points",
-            "generic_source_image_effective_divisor": "complete for one fixed source fixture",
-            "source_to_signed_jacobian_divisor_map": "sign fixed on one generic fixture; global map open",
-            "destination_group_law": "executed on both exact lift orbits with their inverse relation",
+            "generic_source_image_effective_divisor": "complete for P, Q, P+Q, and 2P fixtures",
+            "source_to_signed_jacobian_divisor_map": "signs and additivity fixed on a four-fixture generic ladder; global map open",
+            "destination_group_law": "exact inverse, doubling, and addition relations executed on the recovered fixture classes",
             "kernel_test_at_kummer_stage": "complete for a generating set plus a transverse control",
             "end_to_end_dual_composition": "open",
         },

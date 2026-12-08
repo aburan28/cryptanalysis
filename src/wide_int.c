@@ -128,35 +128,6 @@ static void cw_mod_limbs(ca_u256 *rem, const uint64_t *value, int limbs, const c
     *rem = r;
 }
 
-ca_status ca_u256_divmod(const ca_u256 *a, const ca_u256 *b, ca_u256 *q, ca_u256 *rem)
-{
-    if (cw_is_zero(b)) return CA_ERR_INVALID;
-    if (cw_fits_u64(b)) {
-        uint64_t r64 = ca_wide_divmod_u64(q, a, b->w[0]);
-        if (rem) ca_u256_from_u64(rem, r64);
-        return CA_OK;
-    }
-    ca_u256 quo, r;
-    cw_zero(&quo);
-    cw_zero(&r);
-    for (int i = 3; i >= 0; i--) {
-        for (int bit = 63; bit >= 0; bit--) {
-            uint64_t top = r.w[3] >> 63;
-            r.w[3] = (r.w[3] << 1) | (r.w[2] >> 63);
-            r.w[2] = (r.w[2] << 1) | (r.w[1] >> 63);
-            r.w[1] = (r.w[1] << 1) | (r.w[0] >> 63);
-            r.w[0] = (r.w[0] << 1) | ((a->w[i] >> bit) & 1);
-            if (top || ca_u256_cmp(&r, b) >= 0) {
-                ca_u256_sub(&r, &r, b);
-                quo.w[i] |= UINT64_C(1) << bit;
-            }
-        }
-    }
-    if (q) *q = quo;
-    if (rem) *rem = r;
-    return CA_OK;
-}
-
 ca_status ca_u256_mulmod(ca_u256 *r, const ca_u256 *a, const ca_u256 *b, const ca_u256 *m)
 {
     if (cw_is_zero(m)) return CA_ERR_INVALID;
@@ -232,6 +203,34 @@ static void cw_shl(ca_u256 *a, unsigned k)
         a->w[1] = (a->w[1] << k) | (a->w[0] >> (64 - k));
         a->w[0] <<= k;
     }
+}
+
+ca_status ca_u256_divmod(const ca_u256 *a, const ca_u256 *b, ca_u256 *q, ca_u256 *rem)
+{
+    if (cw_is_zero(b)) return CA_ERR_INVALID;
+    if (cw_fits_u64(b)) {
+        uint64_t r64 = ca_wide_divmod_u64(q, a, b->w[0]);
+        if (rem) ca_u256_from_u64(rem, r64);
+        return CA_OK;
+    }
+    ca_u256 quo = {{0}}, r = *a;
+    int bit = (int)ca_u256_bits(a) - (int)ca_u256_bits(b);
+    if (bit >= 0) {
+        /* Only the possible quotient bits need a compare and subtract.
+         * The initial shift aligns the leading bits and cannot overflow. */
+        ca_u256 divisor = *b;
+        cw_shl(&divisor, (unsigned)bit);
+        for (; bit >= 0; bit--) {
+            if (ca_u256_cmp(&r, &divisor) >= 0) {
+                ca_u256_sub(&r, &r, &divisor);
+                quo.w[bit / 64] |= UINT64_C(1) << (bit % 64);
+            }
+            cw_shr(&divisor, 1);
+        }
+    }
+    if (q) *q = quo;
+    if (rem) *rem = r;
+    return CA_OK;
 }
 
 void ca_u256_gcd(ca_u256 *r, const ca_u256 *a, const ca_u256 *b)
