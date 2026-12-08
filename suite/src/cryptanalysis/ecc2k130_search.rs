@@ -22,7 +22,7 @@ use crate::cryptanalysis::koblitz_index_calculus::KoblitzCurve;
 
 /// A complete, checked pair-table snapshot for repeated exact lookups.
 pub struct PairDecomposer {
-    campaign: VerifiedCampaign,
+    pub(crate) campaign: VerifiedCampaign,
     transport: OrbitTransport,
 }
 
@@ -36,6 +36,15 @@ struct OrbitTransport {
 pub enum ProbeStream {
     Precompute,
     Target,
+}
+
+impl ProbeStream {
+    pub(crate) fn name(self) -> &'static str {
+        match self {
+            Self::Precompute => "precompute",
+            Self::Target => "target:ecc2k-130",
+        }
+    }
 }
 
 /// A deterministic query and its public linear coefficients.
@@ -91,6 +100,89 @@ impl PairDecomposer {
             &self.campaign.inverse,
             target,
         )
+    }
+
+    /// Partition a complete lookup across CPU workers. Each worker opens its
+    /// own read-only snapshot and checks the campaign identity and pair cursor.
+    pub fn decompose_parallel(
+        &self,
+        target: &BinaryPoint,
+        workers: usize,
+    ) -> Result<Option<[usize; 3]>, String> {
+        if !(1..=256).contains(&workers) {
+            return Err("workers must be between 1 and 256".into());
+        }
+        if workers == 1 {
+            return self.decompose(target);
+        }
+        if !validate_query(
+            &self.campaign.curve,
+            &self.campaign.points,
+            &self.campaign.inverse,
+            target,
+        )? {
+            return Ok(None);
+        }
+        let path = self
+            .campaign
+            .db
+            .path()
+            .ok_or("parallel lookup needs a file-backed campaign")?
+            .to_owned();
+        let size = self.campaign.points.len();
+        let chunk = size.div_ceil(workers.min(size));
+        let curve = &self.campaign.curve;
+        let basis = &self.campaign.basis;
+        let points = &self.campaign.points;
+        let inverse = &self.campaign.inverse;
+        let expected_identity = &self.campaign.identity;
+        let expected_cursor = &self.campaign.cursor;
+        std::thread::scope(|scope| {
+            let mut handles = Vec::new();
+            for start in (0..size).step_by(chunk) {
+                let end = (start + chunk).min(size);
+                let path = &path;
+                handles.push(scope.spawn(move || {
+                    let db = Connection::open_with_flags(
+                        path,
+                        rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
+                    )
+                    .map_err(|e| format!("open worker database: {e}"))?;
+                    db.execute_batch("BEGIN")
+                        .map_err(|e| format!("open worker snapshot: {e}"))?;
+                    let identity: String = db
+                        .query_row(
+                            "SELECT value FROM metadata WHERE name='identity'",
+                            [],
+                            |r| r.get(0),
+                        )
+                        .map_err(|e| e.to_string())?;
+                    let identity: String =
+                        serde_json::from_str(&identity).map_err(|e| e.to_string())?;
+                    let cursor: String = db
+                        .query_row(
+                            "SELECT value FROM metadata WHERE name='pair_state'",
+                            [],
+                            |r| r.get(0),
+                        )
+                        .map_err(|e| e.to_string())?;
+                    let cursor: crate::cryptanalysis::ecc2k130_checkpoint::PairCursor =
+                        serde_json::from_str(&cursor).map_err(|e| e.to_string())?;
+                    if &identity != expected_identity || &cursor != expected_cursor {
+                        return Err("campaign pair table changed while starting workers".into());
+                    }
+                    search_range(&db, curve, basis, points, inverse, target, start..end)
+                }));
+            }
+            let mut found = None;
+            for handle in handles {
+                let result = handle.join().map_err(|_| "pair lookup worker panicked")??;
+                if found.is_none() {
+                    found = result;
+                }
+            }
+            Ok(found)
+        })
     }
 
     /// Convert a proper witness into coefficients for the persisted orbit
@@ -250,10 +342,7 @@ fn make_probe(
     stream: ProbeStream,
     number: u64,
 ) -> Result<Probe, String> {
-    let name = match stream {
-        ProbeStream::Precompute => "precompute",
-        ProbeStream::Target => "target:ecc2k-130",
-    };
+    let name = stream.name();
     let prime = &curve.subgroup_order;
     let bits = prime.bits();
     let size = bits.div_ceil(8) as usize;
@@ -304,8 +393,20 @@ fn find_in_snapshot(
     inverse: &[usize],
     target: &BinaryPoint,
 ) -> Result<Option<[usize; 3]>, String> {
-    if *target == BinaryPoint::Infinity {
+    if !validate_query(curve, points, inverse, target)? {
         return Ok(None);
+    }
+    search_range(db, curve, basis, points, inverse, target, 0..points.len())
+}
+
+fn validate_query(
+    curve: &KoblitzCurve,
+    points: &[BinaryPoint],
+    inverse: &[usize],
+    target: &BinaryPoint,
+) -> Result<bool, String> {
+    if *target == BinaryPoint::Infinity {
+        return Ok(false);
     }
     if !curve.curve.is_on_curve(target) {
         return Err("decomposition target is not on the curve".into());
@@ -318,10 +419,26 @@ fn find_in_snapshot(
     {
         return Err("invalid factor-base inverse index".into());
     }
+    if points.is_empty() {
+        return Err("empty factor base".into());
+    }
+    Ok(true)
+}
+
+fn search_range(
+    db: &Connection,
+    curve: &KoblitzCurve,
+    basis: &CheckpointBasis,
+    points: &[BinaryPoint],
+    inverse: &[usize],
+    target: &BinaryPoint,
+    range: std::ops::Range<usize>,
+) -> Result<Option<[usize; 3]>, String> {
     let mut query = db
         .prepare("SELECT first,second FROM pairs WHERE point=?1 ORDER BY serial")
         .map_err(|e| format!("prepare pair lookup: {e}"))?;
-    for (first, point) in points.iter().enumerate() {
+    for first in range {
+        let point = &points[first];
         let residual = curve.add(target, &point_neg(point));
         if residual == BinaryPoint::Infinity {
             continue;

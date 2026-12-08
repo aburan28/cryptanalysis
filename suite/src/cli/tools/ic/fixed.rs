@@ -2,14 +2,15 @@
 //!
 //! The `preflight` stage is entirely native Rust and reconstructs the exact
 //! ECC2K-130 curve, published target, Frobenius eigenvalue, and fixed factor
-//! base. Persistent relation collection remains in the existing Python ONB
-//! engine; every ECC2K-130 invocation carries the native preflight result.
+//! base. An existing complete ECC2K-130 pair checkpoint can use the native
+//! continuous collector; other fixed workflows use the Python engine.
 use clap::{Args, ValueEnum};
 use serde_json::{json, Value};
 use std::{
     env, fs,
     path::{Path, PathBuf},
     process::{Command, Stdio},
+    time::{Duration, Instant},
 };
 
 use crate::cryptanalysis::ecc2k130_index_calculus;
@@ -46,6 +47,9 @@ pub struct NamedArgs {
 
 #[derive(Args, Clone)]
 struct CampaignOptions {
+    /// Campaign engine. Auto uses Rust for a complete ECC2K-130 pair table.
+    #[arg(long, default_value = "auto", value_parser = ["auto", "native", "python"])]
+    pub engine: String,
     /// Use status to check subgroup membership and candidate scalars. The all stage
     /// also attempts target-specific relations when base logs are incomplete.
     #[arg(long, default_value = "all", value_parser = ["preflight", "select", "pairs", "collect", "logs", "solve", "all", "status"])]
@@ -68,12 +72,92 @@ struct CampaignOptions {
     /// Seconds between progress updates on stderr during a run. Use 0 for silence.
     #[arg(long, default_value_t = 5)]
     pub progress_every: u32,
-    /// Number of CPU worker processes used to build pair tables.
+    /// Number of CPU workers used for pair building or native relation search.
     #[arg(long, default_value_t = 1, value_parser = clap::value_parser!(u32).range(1..=256))]
     pub workers: u32,
     /// Python interpreter; python-sat and pycryptosat are needed only for SAT.
     #[arg(long, default_value = "python3")]
     pub python: PathBuf,
+}
+
+fn complete_native_checkpoint(dir: &Path) -> Result<bool, String> {
+    use rusqlite::{Connection, OpenFlags, OptionalExtension};
+    let path = dir.join("campaign.sqlite3");
+    if !path.is_file() {
+        return Ok(false);
+    }
+    let db = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY)
+        .map_err(|e| format!("open campaign: {e}"))?;
+    let state: Option<String> = db
+        .query_row(
+            "SELECT value FROM metadata WHERE name='pair_state'",
+            [],
+            |row| row.get(0),
+        )
+        .optional()
+        .map_err(|e| format!("read pair checkpoint: {e}"))?;
+    let Some(state) = state else {
+        return Ok(false);
+    };
+    let value: Value =
+        serde_json::from_str(&state).map_err(|e| format!("invalid pair checkpoint: {e}"))?;
+    let expected = crate::cryptanalysis::ecc2k130_index_calculus::EXPECTED_SIGNED_POINTS as u64;
+    Ok(value["i"].as_u64() == Some(expected) && value["j"].as_u64() == Some(expected))
+}
+
+fn run_native(dir: &Path, options: &CampaignOptions) -> Result<Value, String> {
+    use crate::cryptanalysis::ecc2k130_campaign::{NativeCampaign, RunOutcome};
+    use crate::cryptanalysis::ecc2k130_search::ProbeStream;
+    if options.stage != "all"
+        || options.solver != "pairs"
+        || options.selector_model.is_some()
+        || options.pair_budget.is_some()
+        || options.query_seconds.is_some()
+    {
+        return Err("native collection requires --stage all and --solver pairs without pair or query budgets".into());
+    }
+    if options.progress_every != 0 {
+        eprintln!("[ic fixed] native: checking pair checkpoint and saved relations");
+    }
+    let mut campaign = NativeCampaign::open(dir)?;
+    let (mut attempts, mut relations, rank) = campaign.counts()?;
+    let started = Instant::now();
+    let interval = Duration::from_secs(u64::from(options.progress_every));
+    let mut last = started;
+    if options.progress_every != 0 {
+        eprintln!("[ic fixed] native: collecting | attempts={attempts} relations={relations} rank={rank}/15 workers={}", options.workers);
+    }
+    let mut counts = [0u64; 2];
+    let outcome = if options.attempts == Some(0) {
+        campaign
+            .solution()
+            .cloned()
+            .map(RunOutcome::Solved)
+            .unwrap_or(RunOutcome::Interrupted)
+    } else {
+        campaign.run_with_workers(options.workers as usize, |stream, report| {
+            let index = match stream { ProbeStream::Precompute => 0, ProbeStream::Target => 1 };
+            counts[index] += 1;
+            attempts += 1;
+            relations += u64::from(report.relation);
+            let now = Instant::now();
+            if options.progress_every != 0 && (now.duration_since(last) >= interval || report.relation || report.solution.is_some()) {
+                let seconds = started.elapsed().as_secs_f64();
+                let rate = (counts[0] + counts[1]) as f64 / seconds.max(0.001);
+                eprintln!("[ic fixed] {seconds:7.1}s | native collecting | attempts={attempts} relations={relations} rank={}/15 | {rate:.2} attempts/s | workers={}", report.rank, options.workers);
+                last = now;
+            }
+            options.attempts.is_none_or(|limit| counts[0] < u64::from(limit) || counts[1] < u64::from(limit))
+        })?
+    };
+    let (attempts, relations, rank) = campaign.counts()?;
+    let (status, solution) = match outcome {
+        RunOutcome::Solved(value) => ("complete", Some(value.to_string())),
+        RunOutcome::Interrupted => ("attempt_budget", None),
+    };
+    Ok(
+        json!({"schema_version":1,"operation":"fixed","stage":"all","status":status,"engine":"rust-native","state_dir":dir.to_string_lossy(),"attempts_saved":attempts,"relations_saved":relations,"rank":rank,"targets":{"ecc2k-130":{"verified":solution.is_some(),"scalar":solution}}}),
+    )
 }
 
 fn exact_ecc2k130_document(path: &Path) -> Result<bool, String> {
@@ -159,16 +243,31 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
         .params
         .unwrap_or_else(|| suite_dir.join("docs/ic/params/ecc2k130-fixed.json"));
     let exact_profile = if using_default {
-        if !exact_ecc2k130_document(&params)? {
-            return Err(format!(
-                "default ECC2K-130 parameters do not match the built-in profile: {}",
-                params.display()
-            ));
-        }
         true
     } else {
         exact_ecc2k130_document(&params).unwrap_or(false)
     };
+    let auto_native = options.engine == "auto"
+        && exact_profile
+        && options.stage == "all"
+        && options.solver == "pairs"
+        && options.selector_model.is_none()
+        && options.attempts.is_none()
+        && options.pair_budget.is_none()
+        && options.query_seconds.is_none()
+        && complete_native_checkpoint(&dir)?;
+    if options.engine == "native" || auto_native {
+        if !exact_profile {
+            return Err("native collection supports the built-in ECC2K-130 profile only".into());
+        }
+        return run_native(&dir, &options);
+    }
+    if using_default && !exact_ecc2k130_document(&params)? {
+        return Err(format!(
+            "default ECC2K-130 parameters do not match the built-in profile: {}",
+            params.display()
+        ));
+    }
     let rust_preflight = exact_profile.then(native_preflight).transpose()?;
     let script = suite_dir.join("python/indexcalc/indexcalc_fixed.py");
     if !script.is_file() {
