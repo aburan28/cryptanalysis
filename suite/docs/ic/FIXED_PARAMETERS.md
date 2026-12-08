@@ -2,9 +2,10 @@
 
 `ic fixed` runs a persistent CPU workflow on fixed K_0 parameters. It defaults
 to the checked-in ECC2K-130 profile over GF(2^131). Pass `--params FILE` to use
-a custom profile. Its exact ECC2K-130 preflight is native Rust, and
-the durable campaign stages use the existing Python arbitrary-width normal-basis
-arithmetic and Semaev engine behind the Rust CLI. The Rust symbolic
+a custom profile. The ECC2K-130 preflight is native Rust. When its saved pair
+table is complete, the default continuous pair-based run uses the Rust collector;
+initial pair-table construction and other fixed stages still use the Python
+arbitrary-width normal-basis engine behind the Rust CLI. The Rust symbolic
 implementation's degree-63 limit still applies to the older `run` and
 `workflow` commands.
 
@@ -27,6 +28,13 @@ Repeat the command to continue from that directory. The alias `ecc2k-130`
 selects the same run. Supply `--dir` to use a different run directory, or
 append `--stage status` to inspect the saved state.
 
+When the pair checkpoint is complete, the default command checks it and saved
+relations, then collects continuously until a scalar is checked against the
+public target or the process is interrupted. Completed attempts and relations
+are committed locally. `--engine native` explicitly requires a complete
+ECC2K-130 pair checkpoint; `--engine python` selects the existing Python
+workflow. Initializing and building a pair table in Rust is not yet supported.
+
 To validate the profile, initialize the database, or inspect saved progress,
 choose a stage explicitly.
 
@@ -46,12 +54,12 @@ eigenvalue, reconstructs the polynomial/ONB conversion, and materializes the
 same signed Frobenius-orbit factor base used by the durable workflow. The
 acceptance check requires exactly 14 orbit columns and 3,668 signed points.
 
-`select` initializes `campaign.sqlite3` in the run directory. Persistent
-stages use Python 3 and the engine and profile files in the checkout used to
-build the binary. `status` reports saved attempts, relation counts, and pair
+`select` initializes `campaign.sqlite3` in the run directory. Initial pair
+construction and the Python-backed stages require Python 3 and the engine and
+profile files in the checkout used to build the binary. `status` reports saved attempts, relation counts, and pair
 table progress. Repeat a persistent stage with the same directory to resume
 from committed work. Reports for this profile include the native checks as
-`rust_native_preflight`. The profile uses the public polynomial-basis
+`rust_native_preflight` when the Python workflow is used. The profile uses the public polynomial-basis
 coordinates and basis image already present in the upstream
 [`ecc2k130/codegen/gen.py`](https://github.com/aburan28/crypto/blob/main/ecc2k130/codegen/gen.py)
 and
@@ -171,14 +179,23 @@ report. Use `--progress-every SECONDS` to change the interval or
 `--progress-every 0` to turn off progress output. The `status` and `preflight`
 stages return a single report.
 
+During native relation collection, progress reports durable attempt and
+relation counts, matrix rank, worker count, and attempts per second. The pair
+percentage describes pair-table construction only; it is not a percentage of
+the work needed to solve the challenge. With the current 3,668-point base and
+three summands, the counting bound on a uniform probe's chance of having a
+decomposition is about 1.21 × 10⁻²⁹. Continuous operation and more workers
+do not by themselves make a solution practically likely.
+
 To calculate pairs using multiple CPU cores, pass a worker count.
 
 ```sh
-crax ic run ecc2k130 --workers 8 --pair-budget 1000000
+crax ic run ecc2k130 --workers 8
 ```
 
-The main process writes the checkpoint in order. You can resume an existing
-campaign with any worker count. Relation collection uses the configured solver.
+The main process writes the checkpoint in order. Native workers divide each
+relation search among CPU cores. You can resume an existing campaign with any
+worker count. The default worker count is one.
 
 ## What is stored
 
@@ -191,7 +208,8 @@ synchronous commits. It contains:
 - Every completed probe's stream, counter and outcome. A relation witness and
   its probe commit in the same transaction.
 - Verified sparse-support equations, factor-base logarithms and target results.
-- Per-invocation phase timings, logical counters, reuse counts and source hashes.
+- Python workflow invocation reports with phase timings, logical counters,
+  reuse counts and source hashes.
 
 The manifest identity includes the curve, basis, generator, factor-base recipe
 and summand count. Target IDs are bound separately to their coordinates. Adding
