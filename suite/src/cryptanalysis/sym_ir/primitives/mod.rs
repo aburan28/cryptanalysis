@@ -27,6 +27,7 @@ pub mod misty1;
 pub mod present128;
 pub mod present80;
 pub mod salsa20;
+pub mod seed;
 pub mod serpent;
 pub mod sha1_compress;
 pub mod sha256_compress;
