@@ -18,6 +18,7 @@ pub mod feal8;
 pub mod gift;
 pub mod keccak;
 pub mod md5_compress;
+pub mod misty1;
 pub mod present128;
 pub mod present80;
 pub mod salsa20;
