@@ -51,7 +51,7 @@
 /// Skein 1.3 §3.3 key-extension constant `C₂₄₀`.  Mixed into the
 /// extra key word `k_{N_w}` so that an all-zero key cannot collapse
 /// the subkey schedule.
-const C240: u64 = 0x1BD1_1BDA_A9FC_1A22;
+pub(crate) const C240: u64 = 0x1BD1_1BDA_A9FC_1A22;
 
 /// MIX function: `(y₀, y₁) = (x₀ + x₁, ROL(x₁, R) ⊕ (x₀ + x₁))`.
 ///
@@ -270,10 +270,10 @@ impl Threefish512 {
 
 // ── Threefish-256 ────────────────────────────────────────────────────────────
 
-const PI_256: [usize; 4] = [0, 3, 2, 1];
+pub(crate) const PI_256: [usize; 4] = [0, 3, 2, 1];
 
 #[rustfmt::skip]
-const R_256: [[u32; 2]; 8] = [
+pub(crate) const R_256: [[u32; 2]; 8] = [
     [14, 16],
     [52, 57],
     [23, 40],
@@ -286,8 +286,8 @@ const R_256: [[u32; 2]; 8] = [
 
 #[derive(Clone)]
 pub struct Threefish256 {
-    k: [u64; 5],
-    t: [u64; 3],
+    pub(crate) k: [u64; 5],
+    pub(crate) t: [u64; 3],
 }
 
 impl Drop for Threefish256 {

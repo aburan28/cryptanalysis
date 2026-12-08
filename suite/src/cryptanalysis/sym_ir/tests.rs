@@ -955,3 +955,235 @@ fn rotl_key_eval() {
         vec![0x00, 0x00, 0x00, 0x80, 0x80, 0x00, 0x00, 0x00]
     );
 }
+
+/// `ArxOp::MulMod65537` eval fidelity: IDEA's ⊙ — multiply mod the
+/// prime 65537 with the `0 ↔ 2^16` convention. word_bits=16 (IDEA's
+/// width): reg 0/1 are the two 16-bit operands (the block), reg 2 the
+/// scratch product; round 2 copies the product into reg 1 so the
+/// output block shows `(a, a ⊙ b)`. Hand-pinned against the reference
+/// `symmetric/idea.rs::mul`: 3⊙5 = 15; 0⊙5 = −5 mod 65537 = 0xFFFC;
+/// 0⊙0 = (−1)(−1) = 1; 256⊙256 = 65536 → 0; 65535⊙2 = 65533.
+#[test]
+fn mul_mod_65537_eval() {
+    use super::{eval, ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive};
+    let p = Primitive {
+        name: "MULMOD-TEST".into(),
+        block_bits: 32,
+        key_bits: 0,
+        scratch_bits: 16,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![],
+        rounds: vec![
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 16,
+                    ops: vec![ArxOp::MulMod65537 { dst: 2, a: 0, b: 1 }],
+                }],
+            },
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 16,
+                    ops: vec![ArxOp::Copy { dst: 1, src: 2 }],
+                }],
+            },
+        ],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 0,
+            round_key_bits: 0,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    p.validate().expect("the test primitive validates");
+    // (a, b) -> (a, a ⊙ b), all little-endian 16-bit words.
+    for ((a, b), expect) in [
+        ((3, 5), 0x000Fu32),     // 3·5 = 15
+        ((0, 5), 0xFFFCu32),     // 0 ≡ 2^16: −5 mod 65537 = 65532
+        ((0, 0), 0x0001u32),     // (−1)(−1) = 1
+        ((256, 256), 0x0000u32), // 65536 ≡ 2^16 → stored 0
+        ((65535, 2), 0xFFFDu32), // 131070 mod 65537 = 65533
+    ] {
+        let input = [
+            (a & 0xff) as u8,
+            (a >> 8) as u8,
+            (b & 0xff) as u8,
+            (b >> 8) as u8,
+        ];
+        let want = [
+            input[0],
+            input[1],
+            (expect & 0xff) as u8,
+            (expect >> 8) as u8,
+        ];
+        assert_eq!(eval(&p, &[], &input), want, "a={a} b={b}");
+    }
+}
+
+#[test]
+fn mul_eval() {
+    use super::{eval, ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive};
+    // A two-word block (a, b) + one scratch word: round 1 computes
+    // a × b mod 2^w into the scratch, round 2 copies it into output
+    // word 1.
+    let mul_test = |w: usize| Primitive {
+        name: format!("MUL-TEST-{w}"),
+        block_bits: 2 * w,
+        key_bits: 0,
+        scratch_bits: w,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![],
+        rounds: vec![
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: w,
+                    ops: vec![ArxOp::Mul { dst: 2, a: 0, b: 1 }],
+                }],
+            },
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: w,
+                    ops: vec![ArxOp::Copy { dst: 1, src: 2 }],
+                }],
+            },
+        ],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 0,
+            round_key_bits: 0,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    let run = |w: usize, a: u128, b: u128| -> u128 {
+        let p = mul_test(w);
+        p.validate().expect("the test primitive validates");
+        let nb = w / 8;
+        let mut input = vec![0u8; 2 * nb];
+        for i in 0..nb {
+            input[i] = ((a >> (8 * i)) & 0xff) as u8;
+            input[nb + i] = ((b >> (8 * i)) & 0xff) as u8;
+        }
+        let out = eval(&p, &[], &input);
+        let mut r = 0u128;
+        for i in 0..nb {
+            r |= (out[nb + i] as u128) << (8 * i);
+        }
+        r
+    };
+    // word_bits = 32 (RC6's width).
+    assert_eq!(run(32, 7, 5), 35);
+    assert_eq!(run(32, 1 << 16, 1 << 16), 0, "2^32 ≡ 0 mod 2^32");
+    assert_eq!(
+        run(32, u32::MAX as u128, u32::MAX as u128),
+        1,
+        "(2^32−1)^2 ≡ 1"
+    );
+    assert_eq!(run(32, 1 << 31, 3), 1 << 31, "3·2^31 ≡ 2^31");
+    // word_bits = 8: wraparound.
+    assert_eq!(run(8, 255, 255), 1, "65025 mod 256 = 1");
+    assert_eq!(run(8, 200, 100), 32, "20000 mod 256 = 32");
+    // word_bits = 64: the u128 path (no overflow).
+    assert_eq!(run(64, 1u128 << 32, 1u128 << 32), 0);
+    assert_eq!(
+        run(64, (1u128 << 32) + 1, (1u128 << 32) + 1),
+        (1u128 << 33) + 1,
+        "(2^32+1)^2 ≡ 2^33+1 mod 2^64"
+    );
+}
+
+#[test]
+fn load_store_dyn_eval() {
+    use super::{eval, ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive};
+    // block = [idx, src, idx2] (3 bytes, registers 0-2); the table =
+    // 4 cells of 8 bits at bit 24 (registers 3-6); state = 7 registers
+    // = 56 bits. Round 1 stores `src` at `table[idx]`; round 2 loads
+    // `table[idx2]` into register 1 (output byte 1).
+    let p = Primitive {
+        name: "DYN-TEST".into(),
+        block_bits: 24,
+        key_bits: 0,
+        scratch_bits: 32,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![],
+        rounds: vec![
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 8,
+                    ops: vec![ArxOp::StoreDyn {
+                        table_base: 24,
+                        index_reg: 0,
+                        src: 1,
+                        cells: 4,
+                    }],
+                }],
+            },
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 8,
+                    ops: vec![ArxOp::LoadDyn {
+                        dst: 1,
+                        table_base: 24,
+                        index_reg: 2,
+                        cells: 4,
+                    }],
+                }],
+            },
+        ],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 0,
+            round_key_bits: 0,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    p.validate().expect("the test primitive validates");
+    let run = |idx: u8, src: u8, idx2: u8| -> u8 {
+        let out = eval(&p, &[], &[idx, src, idx2]);
+        out[1]
+    };
+    assert_eq!(run(1, 0xAB, 1), 0xAB, "write-then-read at the same index");
+    assert_eq!(
+        run(1, 0xAB, 2),
+        0x00,
+        "a different index reads the untouched cell"
+    );
+    assert_eq!(run(3, 0x5C, 3), 0x5C, "the last cell");
+    assert_eq!(run(0, 0xFF, 0), 0xFF, "the first cell");
+}
+
+#[test]
+#[should_panic(expected = "out of bounds")]
+fn store_dyn_out_of_bounds_panics() {
+    use super::{eval, ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive};
+    let p = Primitive {
+        name: "DYN-TEST-OBB".into(),
+        block_bits: 24,
+        key_bits: 0,
+        scratch_bits: 32,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![],
+        rounds: vec![super::Round {
+            layers: vec![Layer::Arx {
+                word_bits: 8,
+                ops: vec![ArxOp::StoreDyn {
+                    table_base: 24,
+                    index_reg: 0,
+                    src: 1,
+                    cells: 4,
+                }],
+            }],
+        }],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 0,
+            round_key_bits: 0,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    p.validate().expect("the test primitive validates");
+    // idx = 4 = cells → out of bounds.
+    let _ = eval(&p, &[], &[4, 0xAB, 0]);
+}
