@@ -13,6 +13,7 @@ use fs2::FileExt;
 use num_bigint::BigUint;
 use rusqlite::{params, Connection, OpenFlags, OptionalExtension, TransactionBehavior};
 
+use super::ecc2k130_matrix::RelationMatrix;
 use super::ecc2k130_search::{PairDecomposer, ProbeStream};
 use crate::binary_ecc::BinaryPoint;
 
@@ -20,12 +21,16 @@ use crate::binary_ecc::BinaryPoint;
 pub struct AttemptReport {
     pub number: u64,
     pub relation: bool,
+    pub rank: usize,
+    pub solution: Option<BigUint>,
 }
 
 /// A writer for an existing, completely built fixed campaign.
 pub struct NativeCampaign {
     decomposer: PairDecomposer,
     next: [u64; 2],
+    matrix: RelationMatrix,
+    solution: Option<BigUint>,
     // Fields drop in declaration order: release the lock after SQLite closes.
     _lock: File,
 }
@@ -61,8 +66,10 @@ impl NativeCampaign {
             .map_err(|e| e.to_string())?;
         decomposer.campaign.db = db;
         let mut campaign = Self {
+            matrix: RelationMatrix::new(14, decomposer.campaign.curve.subgroup_order.clone())?,
             decomposer,
             next: [0, 0],
+            solution: None,
             _lock: lock,
         };
         campaign.next = [
@@ -72,11 +79,30 @@ impl NativeCampaign {
             )?,
             validate_cursor(&campaign.decomposer.campaign.db, ProbeStream::Target.name())?,
         ];
-        campaign.replay()?;
+        let (matrix, solution) = campaign.replay()?;
+        campaign.matrix = matrix;
+        campaign.solution = solution;
+        if let Some(value) = campaign.matrix.target() {
+            campaign.verify_solution(&value)?;
+            if campaign.solution.is_none() {
+                campaign
+                    .decomposer
+                    .campaign
+                    .db
+                    .execute(
+                        "INSERT INTO solutions VALUES ('ecc2k-130',?1)",
+                        [value.to_string()],
+                    )
+                    .map_err(|e| format!("save recovered solution: {e}"))?;
+                campaign.solution = Some(value);
+            }
+        }
         Ok(campaign)
     }
 
-    fn replay(&self) -> Result<(), String> {
+    fn replay(&self) -> Result<(RelationMatrix, Option<BigUint>), String> {
+        let mut matrix =
+            RelationMatrix::new(14, self.decomposer.campaign.curve.subgroup_order.clone())?;
         for stream in [ProbeStream::Precompute, ProbeStream::Target] {
             let mut statement = self.decomposer.campaign.db.prepare(
                 "SELECT r.number,r.witness,r.coefficients,r.a,r.b,a.number FROM relations r LEFT JOIN attempts a ON a.stream=r.stream AND a.number=r.number WHERE r.stream=?1 ORDER BY r.number"
@@ -104,6 +130,7 @@ impl NativeCampaign {
                 if parse_coefficients(&coefficients)? != expected {
                     return Err("saved relation coefficients do not match its witness".into());
                 }
+                matrix.push(&expected, &probe.a, &probe.b)?;
             }
         }
         let saved: Option<String> = self
@@ -117,26 +144,40 @@ impl NativeCampaign {
             )
             .optional()
             .map_err(|e| format!("read saved solution: {e}"))?;
-        if let Some(saved) = saved {
-            let scalar =
-                BigUint::parse_bytes(saved.as_bytes(), 10).ok_or("invalid saved scalar")?;
-            if scalar >= self.decomposer.campaign.curve.subgroup_order
-                || self
-                    .decomposer
-                    .campaign
-                    .curve
-                    .mul(self.decomposer.campaign.curve.generator(), &scalar)
-                    != self.decomposer.campaign.target
-            {
-                return Err("saved solution failed verification".into());
-            }
+        let solution = saved
+            .map(|value| BigUint::parse_bytes(value.as_bytes(), 10).ok_or("invalid saved scalar"))
+            .transpose()?;
+        if let Some(scalar) = &solution {
+            self.verify_solution(scalar)?;
+        }
+        Ok((matrix, solution))
+    }
+
+    fn verify_solution(&self, scalar: &BigUint) -> Result<(), String> {
+        if scalar >= &self.decomposer.campaign.curve.subgroup_order
+            || self
+                .decomposer
+                .campaign
+                .curve
+                .mul(self.decomposer.campaign.curve.generator(), scalar)
+                != self.decomposer.campaign.target
+        {
+            return Err("candidate solution failed verification".into());
         }
         Ok(())
+    }
+
+    /// The recovered scalar, if its point multiplication was checked.
+    pub fn solution(&self) -> Option<&BigUint> {
+        self.solution.as_ref()
     }
 
     /// Perform one complete probe and durably commit its result. Repeating this
     /// method resumes at the next unused counter; it imposes no attempt limit.
     pub fn collect_one(&mut self, stream: ProbeStream) -> Result<AttemptReport, String> {
+        if self.solution.is_some() {
+            return Err("campaign already has a verified solution".into());
+        }
         let index = match stream {
             ProbeStream::Precompute => 0,
             ProbeStream::Target => 1,
@@ -150,6 +191,14 @@ impl NativeCampaign {
         let coefficients = witness
             .map(|w| self.decomposer.relation(w, &probe.point))
             .transpose()?;
+        let mut matrix = self.matrix.clone();
+        if let Some(row) = &coefficients {
+            matrix.push(row, &probe.a, &probe.b)?;
+        }
+        let solution = matrix.target();
+        if let Some(value) = &solution {
+            self.verify_solution(value)?;
+        }
         commit_attempt(
             &mut self.decomposer.campaign.db,
             stream.name(),
@@ -159,11 +208,16 @@ impl NativeCampaign {
             probe.point == BinaryPoint::Infinity,
             &probe.a,
             &probe.b,
+            solution.as_ref(),
         )?;
         self.next[index] = number.checked_add(1).ok_or("attempt counter exhausted")?;
+        self.matrix = matrix;
+        self.solution = solution.clone();
         Ok(AttemptReport {
             number,
             relation: witness.is_some(),
+            rank: self.matrix.rank(),
+            solution,
         })
     }
 }
@@ -236,6 +290,7 @@ fn commit_attempt(
     identity_excluded: bool,
     a: &BigUint,
     b: &BigUint,
+    solution: Option<&BigUint>,
 ) -> Result<(), String> {
     if witness.is_some() != coefficients.is_some() || (identity_excluded && witness.is_some()) {
         return Err("relation witness and coefficients must be saved together".into());
@@ -276,6 +331,14 @@ fn commit_attempt(
             params![stream, number, result],
         )
         .map_err(|e| format!("save attempt: {e}"))?;
+    if let Some(value) = solution {
+        transaction
+            .execute(
+                "INSERT INTO solutions VALUES ('ecc2k-130',?1)",
+                [value.to_string()],
+            )
+            .map_err(|e| format!("save solution: {e}"))?;
+    }
     transaction
         .commit()
         .map_err(|e| format!("commit attempt: {e}"))
@@ -287,7 +350,7 @@ mod tests {
 
     fn database() -> Connection {
         let db = Connection::open_in_memory().unwrap();
-        db.execute_batch("CREATE TABLE attempts (stream TEXT NOT NULL, number INTEGER NOT NULL, result TEXT NOT NULL, PRIMARY KEY(stream,number)); CREATE TABLE relations (stream TEXT NOT NULL, number INTEGER NOT NULL, witness TEXT NOT NULL, coefficients TEXT NOT NULL, a TEXT NOT NULL, b TEXT NOT NULL, PRIMARY KEY(stream,number));").unwrap();
+        db.execute_batch("CREATE TABLE attempts (stream TEXT NOT NULL, number INTEGER NOT NULL, result TEXT NOT NULL, PRIMARY KEY(stream,number)); CREATE TABLE relations (stream TEXT NOT NULL, number INTEGER NOT NULL, witness TEXT NOT NULL, coefficients TEXT NOT NULL, a TEXT NOT NULL, b TEXT NOT NULL, PRIMARY KEY(stream,number)); CREATE TABLE solutions (id TEXT PRIMARY KEY, scalar TEXT NOT NULL);").unwrap();
         db
     }
 
@@ -297,7 +360,7 @@ mod tests {
         let a = BigUint::from(4u8);
         let b = BigUint::from(7u8);
         let huge = BigUint::parse_bytes(b"680564733841876926932320129493409985128", 10).unwrap();
-        commit_attempt(&mut db, "precompute", 0, None, None, false, &a, &b).unwrap();
+        commit_attempt(&mut db, "precompute", 0, None, None, false, &a, &b, None).unwrap();
         assert_eq!(validate_cursor(&db, "precompute").unwrap(), 1);
         commit_attempt(
             &mut db,
@@ -308,6 +371,7 @@ mod tests {
             false,
             &a,
             &b,
+            None,
         )
         .unwrap();
         assert_eq!(validate_cursor(&db, "precompute").unwrap(), 2);
@@ -319,7 +383,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(parse_coefficients(&saved).unwrap(), vec![huge, a.clone()]);
-        assert!(commit_attempt(&mut db, "precompute", 1, None, None, false, &a, &b).is_err());
+        assert!(commit_attempt(&mut db, "precompute", 1, None, None, false, &a, &b, None).is_err());
         db.execute(
             "INSERT INTO relations VALUES ('precompute',2,'[]','[]','1','0')",
             [],
@@ -333,7 +397,8 @@ mod tests {
             Some(&[a.clone()]),
             false,
             &a,
-            &b
+            &b,
+            None
         )
         .is_err());
         assert_eq!(validate_cursor(&db, "precompute").unwrap(), 2);
@@ -345,12 +410,38 @@ mod tests {
             None,
             false,
             &a,
-            &b
+            &b,
+            None
         )
         .is_err());
         db.execute("INSERT INTO attempts VALUES ('precompute',3,'{}')", [])
             .unwrap();
         assert!(validate_cursor(&db, "precompute").is_err());
+    }
+
+    #[test]
+    fn a_solution_conflict_rolls_back_its_attempt_and_relation() {
+        let mut db = database();
+        db.execute("INSERT INTO solutions VALUES ('ecc2k-130','9')", [])
+            .unwrap();
+        let a = BigUint::from(1u8);
+        assert!(commit_attempt(
+            &mut db,
+            "target:ecc2k-130",
+            0,
+            Some([0, 1, 2]),
+            Some(&[a.clone()]),
+            false,
+            &a,
+            &a,
+            Some(&a)
+        )
+        .is_err());
+        assert_eq!(validate_cursor(&db, "target:ecc2k-130").unwrap(), 0);
+        let count: u64 = db
+            .query_row("SELECT COUNT(*) FROM relations", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(count, 0);
     }
 
     #[test]
