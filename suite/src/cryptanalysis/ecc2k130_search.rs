@@ -22,7 +22,7 @@ use crate::cryptanalysis::koblitz_index_calculus::KoblitzCurve;
 
 /// A complete, checked pair-table snapshot for repeated exact lookups.
 pub struct PairDecomposer {
-    campaign: VerifiedCampaign,
+    pub(crate) campaign: VerifiedCampaign,
     transport: OrbitTransport,
 }
 
@@ -36,6 +36,15 @@ struct OrbitTransport {
 pub enum ProbeStream {
     Precompute,
     Target,
+}
+
+impl ProbeStream {
+    pub(crate) fn name(self) -> &'static str {
+        match self {
+            Self::Precompute => "precompute",
+            Self::Target => "target:ecc2k-130",
+        }
+    }
 }
 
 /// A deterministic query and its public linear coefficients.
@@ -250,10 +259,7 @@ fn make_probe(
     stream: ProbeStream,
     number: u64,
 ) -> Result<Probe, String> {
-    let name = match stream {
-        ProbeStream::Precompute => "precompute",
-        ProbeStream::Target => "target:ecc2k-130",
-    };
+    let name = stream.name();
     let prime = &curve.subgroup_order;
     let bits = prime.bits();
     let size = bits.div_ceil(8) as usize;

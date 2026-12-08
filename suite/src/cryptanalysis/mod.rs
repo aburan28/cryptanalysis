@@ -138,6 +138,7 @@ pub mod ec_index_calculus_curves;
 pub mod ec_index_calculus_j0;
 pub mod ec_trapdoor;
 pub mod ecc2k130_checkpoint;
+pub mod ecc2k130_campaign;
 pub mod ecc2k130_index_calculus;
 pub mod ecc2k130_search;
 pub mod ecdlp_variants;
