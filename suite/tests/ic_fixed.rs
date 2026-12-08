@@ -35,6 +35,8 @@ fn run(path: &PathBuf, params: &PathBuf, stage: &str, pairs: u32) -> (bool, Valu
             "256",
             "--query-seconds",
             "2",
+            "--engine",
+            "python",
             "--json",
         ])
         .output()
@@ -256,7 +258,9 @@ fn named_fixed_cli_uses_the_existing_run_directory() {
     for (subcommand, curve, previous) in [("run", "ecc2k130", 0), ("run", "ECC2K-130", 1)] {
         let output = Command::new(env!("CARGO_BIN_EXE_crax"))
             .env("HOME", &home)
-            .args(["ic", subcommand, curve, "--stage", "status", "--json"])
+            .args([
+                "ic", subcommand, curve, "--stage", "status", "--engine", "python", "--json",
+            ])
             .output()
             .unwrap();
         let report: Value = serde_json::from_slice(&output.stdout)
@@ -267,6 +271,78 @@ fn named_fixed_cli_uses_the_existing_run_directory() {
         assert_eq!(report["previous_invocations"], previous);
         assert!(campaign.join("campaign.sqlite3").is_file());
     }
+    fs::remove_dir_all(home).unwrap();
+}
+
+#[test]
+fn native_status_is_read_only_and_reports_the_writer_lock() {
+    use fs2::FileExt;
+    let home = directory();
+    let campaign = home.join("runs/ecc2k130");
+    let status = || {
+        Command::new(env!("CARGO_BIN_EXE_crax"))
+            .env("HOME", &home)
+            .args([
+                "ic",
+                "run",
+                "ecc2k130",
+                "--stage",
+                "status",
+                "--python",
+                "/no-python",
+                "--json",
+            ])
+            .output()
+            .unwrap()
+    };
+    let first = status();
+    assert!(first.status.success());
+    let empty: Value = serde_json::from_slice(&first.stdout).unwrap();
+    assert_eq!(empty["campaign_state"], "not_started");
+    assert!(!campaign.exists());
+    let initialize = Command::new(env!("CARGO_BIN_EXE_crax"))
+        .env("HOME", &home)
+        .args([
+            "ic",
+            "run",
+            "ecc2k130",
+            "--pair-budget",
+            "0",
+            "--python",
+            "/no-python",
+            "--progress-every",
+            "0",
+            "--json",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        initialize.status.success(),
+        "{}",
+        String::from_utf8_lossy(&initialize.stdout)
+    );
+    let lock = std::fs::OpenOptions::new()
+        .read(true)
+        .open(campaign.join("campaign.lock"))
+        .unwrap();
+    lock.try_lock_exclusive().unwrap();
+    let db_path = campaign.join("campaign.sqlite3");
+    let before = fs::metadata(&db_path).unwrap().modified().unwrap();
+    let running = status();
+    assert!(
+        running.status.success(),
+        "{}",
+        String::from_utf8_lossy(&running.stdout)
+    );
+    let report: Value = serde_json::from_slice(&running.stdout).unwrap();
+    assert_eq!(report["engine"], "rust-native");
+    assert_eq!(report["writer_active"], true);
+    assert_eq!(report["attempts_saved"], 0);
+    assert_eq!(report["pair_candidates_considered"], 0);
+    assert_eq!(fs::metadata(&db_path).unwrap().modified().unwrap(), before);
+    FileExt::unlock(&lock).unwrap();
+    let idle: Value = serde_json::from_slice(&status().stdout).unwrap();
+    assert_eq!(idle["writer_active"], false);
     fs::remove_dir_all(home).unwrap();
 }
 
