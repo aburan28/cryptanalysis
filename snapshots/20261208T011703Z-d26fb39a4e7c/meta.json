@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/nist-p224-weight-four-rational-20261207",
+  "branch_key": "codex__nist-p224-weight-four-rational-20261207",
+  "head": "d26fb39a4e7c08c0f0d11e1bd9fc3f5cdecb3af3",
+  "upstream": "",
+  "unpushed_commits": 5,
+  "worktree": "/workspace/workspace-root/repos/cryptanalysis",
+  "host": "7f15e900f30b",
+  "user": "agent",
+  "created_utc": "20261208T011703Z",
+  "stamp": "20261208T011703Z-d26fb39a4e7c",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-weight-four-rational-20261207:snapshots/20261208T011703Z-d26fb39a4e7c/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__nist-p224-weight-four-rational-20261207/20261208T011703Z-d26fb39a4e7c",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-weight-four-rational-20261207:snapshots/20261208T011703Z-d26fb39a4e7c/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__nist-p224-weight-four-rational-20261207"
+  }
+}
