@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/nist-p224-tian-sign-obstruction-impl-20261208",
+  "branch_key": "codex__nist-p224-tian-sign-obstruction-impl-20261208",
+  "head": "368be1a94ab50c5ce00fe066072253eb9ccd28bf",
+  "upstream": "",
+  "unpushed_commits": 8,
+  "worktree": "/workspace/workspace-root/repos/cryptanalysis",
+  "host": "7d8d96a6b3bf",
+  "user": "agent",
+  "created_utc": "20261208T074331Z",
+  "stamp": "20261208T074331Z-368be1a94ab5",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-tian-sign-obstruction-impl-20261208:snapshots/20261208T074331Z-368be1a94ab5/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__nist-p224-tian-sign-obstruction-impl-20261208/20261208T074331Z-368be1a94ab5",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-tian-sign-obstruction-impl-20261208:snapshots/20261208T074331Z-368be1a94ab5/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__nist-p224-tian-sign-obstruction-impl-20261208"
+  }
+}
