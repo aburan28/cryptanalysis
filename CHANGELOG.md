@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.53](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.52...cryptanalysis-v0.1.53) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** Layer::SboxLookup — non-square S-box layers (IR extension) ([953d494](https://github.com/isogeny-labs/cryptanalysis/commit/953d49428e8ff185c3c44575d20a032078f119fc))
+
 ## [0.1.52](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.51...cryptanalysis-v0.1.52) (2026-12-08)
 
 
