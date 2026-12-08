@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/nist-p224-symbolic-tian-graph-20261208",
+  "branch_key": "codex__nist-p224-symbolic-tian-graph-20261208",
+  "head": "b010912dd2fca8c42670d4d8699e52d1a0b2f08a",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/workspace/workspace-root/repos/cryptanalysis",
+  "host": "7f15e900f30b",
+  "user": "agent",
+  "created_utc": "20261208T023000Z",
+  "stamp": "20261208T023000Z-b010912dd2fc",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-symbolic-tian-graph-20261208:snapshots/20261208T023000Z-b010912dd2fc/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__nist-p224-symbolic-tian-graph-20261208/20261208T023000Z-b010912dd2fc",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-symbolic-tian-graph-20261208:snapshots/20261208T023000Z-b010912dd2fc/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__nist-p224-symbolic-tian-graph-20261208"
+  }
+}
