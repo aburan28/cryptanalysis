@@ -134,6 +134,103 @@ struct CampaignOptions {
     pub python: PathBuf,
 }
 
+fn native_status(dir: &Path) -> Result<Value, String> {
+    use crate::cryptanalysis::ecc2k130_checkpoint::{native_profile, PairCursor};
+    use fs2::FileExt;
+    use num_bigint::BigUint;
+    use rusqlite::{Connection, OpenFlags};
+
+    let path = dir.join("campaign.sqlite3");
+    if !path.is_file() {
+        return Ok(
+            json!({"schema_version":1,"operation":"fixed","stage":"status","status":"complete","engine":"rust-native","campaign_state":"not_started","state_dir":dir.to_string_lossy(),"writer_active":false,"attempts_saved":0,"relations_saved":0,"pair_table":null}),
+        );
+    }
+    let profile = native_profile()?;
+    let db = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY)
+        .map_err(|e| format!("open campaign status: {e}"))?;
+    db.busy_timeout(Duration::from_secs(5))
+        .map_err(|e| e.to_string())?;
+    let (identity, base, state, attempts, relations, logs, scalar, invocations, bound_target): (Option<String>, Option<String>, Option<String>, u64, u64, Option<String>, Option<String>, u64, Option<String>) = db.query_row(
+        "SELECT (SELECT value FROM metadata WHERE name='identity'), (SELECT value FROM metadata WHERE name='base_order'), (SELECT value FROM metadata WHERE name='pair_state'), (SELECT COUNT(*) FROM attempts), (SELECT COUNT(*) FROM relations), (SELECT value FROM metadata WHERE name='logs'), (SELECT scalar FROM solutions WHERE id='ecc2k-130'), (SELECT COUNT(*) FROM invocations), (SELECT point FROM targets WHERE id='ecc2k-130')",
+        [], |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?,r.get(8)?))
+    ).map_err(|e| format!("read campaign status: {e}"))?;
+    let parse_string = |value: Option<String>| -> Result<String, String> {
+        serde_json::from_str(&value.ok_or("campaign metadata is incomplete")?)
+            .map_err(|e| format!("invalid campaign metadata: {e}"))
+    };
+    if parse_string(identity)? != profile.identity
+        || parse_string(base)? != profile.base_hash
+        || bound_target.as_deref() != Some(profile.basis.point_key(&profile.target)?.as_str())
+    {
+        return Err("campaign metadata does not match the ECC2K-130 profile".into());
+    }
+    let size = profile.points.len();
+    let total = (size as u64) * (size as u64 + 1) / 2;
+    let (pair_table, considered) = if let Some(state) = state {
+        let cursor: PairCursor =
+            serde_json::from_str(&state).map_err(|e| format!("invalid pair cursor: {e}"))?;
+        if cursor.i > size
+            || cursor.j < cursor.i
+            || cursor.j > size
+            || (cursor.i == size && cursor.j != size)
+            || (cursor.i < size && cursor.j == size)
+        {
+            return Err("invalid pair-table cursor".into());
+        }
+        let i = cursor.i as u64;
+        let considered =
+            i * size as u64 - i * i.saturating_sub(1) / 2 + (cursor.j - cursor.i) as u64;
+        if cursor.serial > considered {
+            return Err("pair cursor exceeds considered candidates".into());
+        }
+        (
+            serde_json::to_value(cursor).map_err(|e| e.to_string())?,
+            considered,
+        )
+    } else {
+        (Value::Null, 0)
+    };
+    let solution = scalar
+        .map(|value| {
+            let scalar =
+                BigUint::parse_bytes(value.as_bytes(), 10).ok_or("invalid saved scalar")?;
+            if scalar >= profile.curve.subgroup_order
+                || profile.curve.mul(profile.curve.generator(), &scalar) != profile.target
+            {
+                return Err("saved solution failed verification");
+            }
+            Ok::<_, &str>(scalar.to_string())
+        })
+        .transpose()
+        .map_err(str::to_string)?;
+    let writer_active = match std::fs::OpenOptions::new()
+        .read(true)
+        .open(dir.join("campaign.lock"))
+    {
+        Ok(lock) => match FileExt::try_lock_shared(&lock) {
+            Ok(()) => {
+                FileExt::unlock(&lock).map_err(|e| format!("unlock status probe: {e}"))?;
+                false
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => true,
+            Err(e) => return Err(format!("inspect campaign lock: {e}")),
+        },
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => false,
+        Err(e) => return Err(format!("open campaign lock: {e}")),
+    };
+    let logs_available = match logs {
+        None => false,
+        Some(raw) => !serde_json::from_str::<Value>(&raw)
+            .map_err(|e| format!("invalid log metadata: {e}"))?
+            .is_null(),
+    };
+    let subgroup_order = profile.curve.subgroup_order.to_string();
+    Ok(
+        json!({"schema_version":1,"operation":"fixed","stage":"status","status":"complete","engine":"rust-native","campaign_state":if solution.is_some(){"solved"}else{"unsolved"},"state_dir":dir.to_string_lossy(),"writer_active":writer_active,"degree":131,"identity":profile.identity,"subgroup_order":subgroup_order,"base_point":"known","orbit_columns":14,"signed_base_points":size,"pair_table":pair_table,"pair_candidates_considered":considered,"pair_candidates_total":total,"pair_percent":100.0*considered as f64/total as f64,"checkpoint_verified":false,"attempts_saved":attempts,"relations_saved":relations,"logs_available":logs_available,"previous_invocations":invocations,"targets":{"ecc2k-130":{"in_base_subgroup":true,"scalar_known":solution.is_some(),"scalar":solution}},"rust_native_preflight":native_preflight()?}),
+    )
+}
+
 fn run_native(dir: &Path, options: &CampaignOptions) -> Result<Value, String> {
     use crate::cryptanalysis::ecc2k130_campaign::{NativeCampaign, PrepareOutcome, RunOutcome};
     use crate::cryptanalysis::ecc2k130_search::ProbeStream;
@@ -322,6 +419,9 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
     } else {
         exact_ecc2k130_document(&params).unwrap_or(false)
     };
+    if options.stage == "status" && exact_profile && options.engine != "python" {
+        return native_status(&dir);
+    }
     let auto_native = options.engine == "auto"
         && exact_profile
         && options.stage == "all"

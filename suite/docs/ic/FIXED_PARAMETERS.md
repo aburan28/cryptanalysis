@@ -55,8 +55,12 @@ acceptance check requires exactly 14 orbit columns and 3,668 signed points.
 
 `select` initializes `campaign.sqlite3` in the run directory. The
 Python-backed stages require Python 3 and the engine and
-profile files in the checkout used to build the binary. `status` reports saved attempts, relation counts, and pair
-table progress. Repeat a persistent stage with the same directory to resume
+profile files in the checkout used to build the binary. ECC2K-130 `status`
+uses a read-only Rust query, reports whether the campaign writer lock is held,
+and does not create a campaign if none exists. It reports saved attempts,
+relation counts, and pair-table progress. Its `checkpoint_verified: false`
+means the status query did not scan the full pair checksum; the collector does
+that before reusing the table. Repeat a persistent stage with the same directory to resume
 from committed work. Reports for this profile include the native checks as
 `rust_native_preflight` when the Python workflow is used. The profile uses the public polynomial-basis
 coordinates and basis image already present in the upstream
@@ -109,7 +113,8 @@ a candidate below. `scalar_source` is `checkpoint` for a saved result,
 `provided` for a matching `known_log`, and `null` when the scalar is unknown.
 Omit `known_log` or set it to `null` for a target specified only by coordinates.
 A `known_log` that fails the check is an input error. The supplied value is a
-status annotation. The status report omits scalar values.
+status annotation. Native ECC2K-130 status includes a saved scalar only after
+checking it against the public target.
 
 `in_base_subgroup` answers whether some scalar could generate the target from
 the validated generator. An on-curve target outside that subgroup returns an
