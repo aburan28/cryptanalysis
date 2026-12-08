@@ -239,6 +239,20 @@
     rejections, the next goal is a symbolic saturated Tian graph or rigorous
     formula-degree bound, not another empirical degree escalation.
     [pcc:unverified]
+38. Two direct full-expansion attempts were stopped after roughly eight minutes
+    each while expanding theta squares and complete Kummer coordinates. They
+    remained CPU-bound with low memory use and produced no mathematical
+    result. The replacement preserves the exact factorization: a common
+    projective denominator cancels before expansion, leaving 54 translated-line
+    numerators, eight 112-term theta numerators of source weight 18, and eight
+    Kummer plus eight bridged good coordinates of weight at most 54. The exact
+    compact producer ran in 516.964 seconds; all seven localized graph
+    relations replay all 19 selected source/divisor pairs, and a unit
+    coefficient mutation is rejected. A separate exact test rebuilt the full
+    certificate and matched it structurally in 521.098 seconds. This is a
+    factorized main-chart graph presentation, not a global signed map, a
+    saturation/elimination certificate, or exceptional-chart coverage.
+    [pcc:unverified]
 
 ## Reconstruction work that remains
 

@@ -85,6 +85,13 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   orient all signs before fitting; the rank-90/nullity-one shared-denominator
   model replays all 90 training coordinates and fails all 24 fresh-heldout
   coordinates;
+- `artifacts/p224_symbolic_tian_graph.json` — compact exact source-side
+  certificate: 54 line numerators yield eight 112-term theta numerators of
+  source weight 18; projective denominator cancellation gives eight factored
+  Kummer coordinates and eight bridged good coordinates of weight at most 54.
+  The localized seven-relation Tian graph replays all nineteen selected
+  source/divisor pairs. Expanded Gröbner saturation/elimination, generic sign
+  selection, and every exceptional chart remain open [pcc:unverified];
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -169,6 +176,7 @@ python src/p224_symmetric_ladder.py --out artifacts/p224_symmetric_ladder.json
 python src/p224_interpolation_status.py --out artifacts/p224_interpolation_status.json
 SYMPY_GROUND_TYPES=python python src/p224_interpolation_fit.py --out artifacts/p224_weight_three_interpolation.json
 SYMPY_GROUND_TYPES=python python src/p224_weight_four_polynomial_fit.py --out artifacts/p224_weight_four_polynomial_interpolation.json
+SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p224_bitangent_recovery.py --out /tmp/p224-bitangent-preflight.json

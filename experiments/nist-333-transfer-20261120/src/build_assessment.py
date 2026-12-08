@@ -78,6 +78,9 @@ p224_weight_four_rational = json.loads(
         / "p224_weight_four_rational_interpolation.json"
     ).read_text()
 )
+p224_symbolic_graph = json.loads(
+    (ROOT / "artifacts" / "p224_symbolic_tian_graph.json").read_text()
+)
 
 
 def assessment(label):
@@ -110,11 +113,19 @@ def assessment(label):
             "family": "(3,3,3)-isogeny / Tian normal-Weil-set reconstruction",
             "degree": 27,
             "field_of_definition": "kernel and descended plane quartic are F_p-rational",
-            "formulas": None,
+            "formulas": (
+                "artifacts/p224_symbolic_tian_graph.json: exact factored polynomial source-Kummer and bridged good-coordinate formulas"
+                if is_p224
+                else None
+            ),
             "exceptional_cases": [
                 "scalar diagonal subgroups of repeated E^3 are audited, but non-scalar End(E)-linear elliptic subvarieties remain",
                 ("signed divisor-map twist compatibility remains unverified" if is_p224 else "the local Frobenius/Hilbert-90 descent needs independent replay; signed divisor-map twist compatibility remains unverified"),
-                "point-map exceptional divisors remain unavailable beyond the verified generic additive ladder",
+                (
+                    "the factorized main-chart graph is available, but disc(U)=0, v2=0, h0=0, and G0=0 remain uncovered"
+                    if is_p224
+                    else "point-map exceptional divisors remain unavailable"
+                ),
             ],
             "normalization": "product principal polarization; standard symplectic E[3] basis",
         },
@@ -168,13 +179,14 @@ def assessment(label):
                     f"artifacts/p224_weight_four_rational_root_acquisition.json: all {p224_weight_four_rational_acquisition['verified_root_count']} fresh-rung roots replay and form {p224_weight_four_rational_acquisition['divisor_sign_candidate_count']} divisor-sign candidates",
                     f"artifacts/p224_weight_four_rational_destination_orientation.json: {len(p224_weight_four_rational_orientation['relations'])} more exact relations uniquely orient {len(p224_weight_four_rational_orientation['orientation']['selected_divisor_sha256'])} total fixtures before fitting",
                     f"artifacts/p224_weight_four_rational_interpolation.json: one rank-{p224_weight_four_rational['constraint_rank']}/nullity-{p224_weight_four_rational['constraint_nullity']} shared-denominator model replays all training coordinates but rejects all {p224_weight_four_rational['rejection']['failure_count']} fresh held-out coordinates",
+                    f"artifacts/p224_symbolic_tian_graph.json: eight exact factored polynomial source-Kummer coordinates have source weight at most {p224_symbolic_graph['source_kummer_coordinates']['profiles'][0]['source_weighted_degree_upper_bound']} and the localized seven-relation Tian graph replays all {p224_symbolic_graph['fixture_replay']['sample_count']} selected divisors",
                     f"artifacts/p224_unlabelled_bitangents.json: {p224_bitangents['distinct_projective_line_count']} recovered lines",
                 ] if is_p224 else [
                     "artifacts/symmetric_lift_space.json: exact rank-112/nullity-8 diagonal kernel supplies eight signed-lift candidate functions",
                     "no executable P-256 source-to-Jacobian divisor map exists",
                 ]),
                 "scope": (
-                    "twenty-three generic source fixtures have exactly oriented signed effective divisors; three frozen low-degree models each replay their training data and fail all 24 applicable held-out coordinates, so a symbolic graph-ideal/degree-bound certificate, exceptional points, transpose, and dual composition remain untested"
+                    "the source Kummer map now has exact factored polynomial coordinates of weight at most 54 and a localized factorized Tian graph presentation; expanded Groebner saturation/elimination, global sign selection, exceptional points, transpose, and dual composition remain untested"
                     if is_p224
                     else "signed divisor recovery, homomorphism, exceptional points, and dual composition remain untested"
                 ),
@@ -268,6 +280,7 @@ def assessment(label):
             "P-224 frozen-rung rejection: both the weight-three rational and weight-four polynomial models replay 78 training coordinates but fail all 24 held-out coordinates",
             "P-224 fresh-rung acquisition/orientation: 72 more roots form 12 divisor candidates and six exact additions select all six new signs, including four fresh heldouts before fitting",
             "P-224 shared-denominator rejection: the joint weight-four matrix has rank 90/nullity one, replays all 90 training coordinates, and fails all 24 fresh-heldout coordinates",
+            "P-224 symbolic source graph: 54 exact line numerators produce eight 112-term theta numerators of source weight 18; canceled projective coordinates have weight at most 54 and replay 19 selected source/divisor pairs through all seven factorized Tian relations",
             "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
             "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
             "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -284,18 +297,18 @@ def assessment(label):
             "stopping_rules": "construction is complete only after a quartic, map, and dual-composition certificate exist",
             "invalidation_rules": "non-rational kernel, nontrivial factor intersection, singular/non-descending quartic, failed homomorphism, or lost subgroup invalidates the path",
             "hardware_manifest": evidence["environment"],
-            "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; SYMPY_GROUND_TYPES=python python src/p224_weight_four_rational_fit.py --out artifacts/p224_weight_four_rational_interpolation.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v",
+            "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; SYMPY_GROUND_TYPES=python python src/p224_weight_four_rational_fit.py --out artifacts/p224_weight_four_rational_interpolation.json; SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v",
         },
         "exploration_boundary": {
             "families": ["direct E^3 (3,3,3) gluing", "Tian normal-Weil-set reconstruction"],
             "parameters": "ell=3 on NIST P-224/P-256",
-            "completed_scope": ("torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, 23 signed effective-divisor lifts, 18 exact orientation relations, three frozen interpolation-rung falsifications, generic destination group-law fixtures, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution" if is_p224 else "torsion fields, exact kernel, scalar-diagonal census, all 28 bitangents, exact F_p quartic descent, rational Jacobian base data, symmetric lift space, preservation proof, and asymptotic cost substitution"),
-            "completeness_claim": ("P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, 23 finite signed fixtures, and three exact low-weight interpolation rejections only; none for a global signed correspondence, exceptional fibers, transpose, or new destination solver" if is_p224 else "P-256 plane-quartic construction/descent, rational base data, and eight-function lift space only; none for the signed divisor map or new destination solvers"),
+            "completed_scope": ("torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, 23 signed effective-divisor lifts, 18 exact orientation relations, three frozen interpolation-rung falsifications, exact factored weight-54 source coordinates and localized Tian graph presentation, generic destination group-law fixtures, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution" if is_p224 else "torsion fields, exact kernel, scalar-diagonal census, all 28 bitangents, exact F_p quartic descent, rational Jacobian base data, symmetric lift space, preservation proof, and asymptotic cost substitution"),
+            "completeness_claim": ("P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, 23 finite signed fixtures, three exact low-weight interpolation rejections, and a factored localized symbolic graph presentation only; none for expanded saturation/elimination, a global signed correspondence, exceptional fibers, transpose, or new destination solver" if is_p224 else "P-256 plane-quartic construction/descent, rational base data, and eight-function lift space only; none for the signed divisor map or new destination solvers"),
         },
         "composition": {
             "edge_ids": (["diagonal-embedding", "quotient-by-lambda", "p224-ppav-to-jacobian-descended", "source-to-kummer-map", "generic-effective-divisor-lift", "global-signed-divisor-map-unconstructed"] if is_p224 else ["diagonal-embedding", "quotient-by-lambda", "p256-ppav-to-jacobian-descended", "signed-lift-space", "signed-divisor-map-unconstructed"]),
-            "junction_compatibility": ("P-224 quotient curve/descent/marking, Kummer representation, generic bridge, and 23 exactly oriented signed divisor classes are explicit; three low-degree interpolation models are rejected, and a symbolic graph-ideal certificate, exceptional fibers, and the transpose are missing" if is_p224 else "P-256 quotient curve/descent and the eight-function lift space are explicit; the exact bridge run and signed divisor representation are missing"),
-            "weakest_open_obligation": ("derive and certify the symbolic Tian graph ideal or a rigorous formula-degree bound, cover exceptional fibers, then implement the actual-group-law transpose" if is_p224 else "run the P-256 destination bridge, recover a source-image signed divisor, and implement forward/transpose actual-group-law correspondences"),
+            "junction_compatibility": ("P-224 quotient curve/descent/marking, exact factored weight-54 source coordinates, localized Tian graph presentation, generic bridge, and 23 exactly oriented signed divisor classes are explicit; expanded saturation/elimination, exceptional fibers, global sign, and the transpose are missing" if is_p224 else "P-256 quotient curve/descent and the eight-function lift space are explicit; the exact bridge run and signed divisor representation are missing"),
+            "weakest_open_obligation": ("compute and certify the localized graph saturation/elimination from the factored weight-54 presentation, select the generic sign, cover exceptional fibers, then implement the actual-group-law transpose" if is_p224 else "run the P-256 destination bridge, recover a source-image signed divisor, and implement forward/transpose actual-group-law correspondences"),
         },
         "sources": [
             "https://doi.org/10.1007/s00145-023-09474-2",
@@ -307,13 +320,13 @@ def assessment(label):
             "https://eprint.iacr.org/2014/346",
         ],
         "open_obligations": [
-            ("derive and verify a symbolic saturated graph for the signed source-to-Jacobian divisor map with exceptional charts" if is_p224 else "independently replay the P-256 quartic/descent certificate"),
+            ("expand or otherwise certify the localized symbolic graph saturation/elimination, select its generic sign, and cover the exceptional charts" if is_p224 else "independently replay the P-256 quartic/descent certificate"),
             ("implement the actual-group-law polarized transpose" if is_p224 else "recover and verify a signed source-to-Jacobian divisor map"),
             "check pi^dagger o pi=[3] in the executable representation",
             "supply independent degree-1/2/3 point counts and verify the descended quartic L-polynomial coefficientwise",
             "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed",
         ],
-        "recommended_next_action": ("stop empirical degree escalation; derive a symbolic saturated graph ideal (or rigorous numerator/denominator degree bound) for the Tian correspondence, cover disc(U)*v2*good_pivot=0 with additional charts, then implement the transpose and check pi-dagger*pi=[3]" if is_p224 else "after checkpoint admission, run the retained P-256 destination bridge, solve and verify a source-image signed lift, then attach the actual-group-law forward/transpose backend"),
+        "recommended_next_action": ("use the exact factored weight-54 source coordinates to compute or certify the localized Tian graph saturation/elimination, cover disc(U)*v2*h0*G0=0 with additional charts, select the generic sign, then implement the transpose and check pi-dagger*pi=[3]" if is_p224 else "after checkpoint admission, run the retained P-256 destination bridge, solve and verify a source-image signed lift, then attach the actual-group-law forward/transpose backend"),
         "official_status_change": "none",
     }
 

@@ -133,16 +133,28 @@ The previously suspected NIST signal is now explicit and reproducible.
   but all 24 fresh-heldout coordinates mismatch. This third low-degree rung is
   also rejected. The parallel orientation took 1,389.54 wall seconds; summed
   worker operation time is not a DLP benchmark. [pcc:unverified]
+- The symbolic source-side reconstruction replaces further degree guessing.
+  Fifty-four exact translated-line numerators reduce to eight 112-term theta
+  numerators, each of elliptic source weight 18. After a proved common
+  projective-denominator cancellation, the eight quotient-Kummer coordinates
+  and their eight bridged good coordinates have factored polynomial formulas
+  of weight at most 54. The seven localized Tian cross-relations replay all
+  nineteen selected source/divisor pairs, and a unit coefficient mutation is
+  rejected. This is a factorized graph presentation, not a computed Gröbner
+  saturation, elimination to `(s1,s2,s3,v0,v1,v2)`, global sign proof, or
+  exceptional atlas. The exact producer run took 516.96 seconds.
+  [pcc:unverified]
 
 The P-224 plane-quartic, descent, destination marking, generic bridge, and 23
 generic signed effective-divisor lifts are now explicit. All `729` kernel
 normal-Weil multiplication identities and all `4,096` quotient normal-Weil
 identities pass exactly. The source-to-Kummer map and a finite destination
 18-relation orientation graph are executable. Three frozen low-weight
-interpolation rungs are falsified rather than promoted to a map. The remaining
-construction gap is the symbolic saturated Tian graph or rigorous formula-degree
-bound frozen in `SYMBOLIC_GRAPH_PROTOCOL.md`, followed by exceptional/projective
-fibers and a second divisor chart, and
+interpolation rungs are falsified rather than promoted to a map. Exact
+factored source coordinates of weight at most 54 and the localized Tian graph
+presentation are now available. The remaining construction gap is certifying
+the expanded saturation/elimination and generic sign frozen in
+`SYMBOLIC_GRAPH_PROTOCOL.md`, followed by exceptional/projective fibers and a second divisor chart, and
 implementing the polarized transpose on the same representation. Kummer
 coordinates identify `Q` and `-Q`; the finite signed fixtures resolve that
 ambiguity only on their tested inputs and do not support global homomorphism
@@ -362,7 +374,7 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 23 signed source fixtures, 276 verified ordered roots, 46 rank-14 divisor candidates, and 18 exact orientation relations exist. The frozen weight-three rational, weight-four polynomial, and shared-denominator weight-four rational fits each replay all training coordinates and fail all 24 applicable held-out coordinates. A symbolic graph-ideal certificate, global identity, and exceptional fibers remain open |
+| 1 | P-224 source map | 23 signed source fixtures, 276 verified ordered roots, 46 rank-14 divisor candidates, and 18 exact orientation relations exist. The frozen low-degree fits fail all applicable held-out coordinates. Exact factored source coordinates have weight at most 54 and a localized seven-relation graph replays 19 selected divisors; expanded saturation/elimination, generic sign, global identity, and exceptional fibers remain open |
 | 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate plus 18 finite destination relations pass; global forward/transpose backend open |
 | 3 | Jacobian representation | explicit conic base divisor, 46 rank-14 interpolation candidates, and local exact inverse/negation/doubling/addition checks execute; exceptional charts, general map evaluation, and retraction remain open |
 | 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |
@@ -383,8 +395,10 @@ coordinate, despite exact replay of all training coordinates. The next honest
 rational rung used two new training fixtures and four fresh heldouts. Its joint
 rank-90/nullity-one shared-denominator model exactly replays all training
 coordinates and fails all 24 fresh-heldout coordinates. No rejection is relaxed
-or refit; empirical degree escalation now stops in favor of a symbolic
-graph-ideal or rigorous degree-bound certificate.
+or refit; empirical degree escalation stops. The subsequent symbolic pass
+establishes exact factored projective coordinates of weight at most 54 and a
+localized graph presentation, while leaving expanded saturation/elimination,
+the generic sign, and exceptional atlas open.
 The workflow-equivalent replay, including exact regeneration of the symmetric
 certificate and equality with the committed artifact, passed all 90 tests in
 2,227.884 seconds on 2026-12-07.
@@ -604,7 +618,7 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
 | P-224 practical Jacobian arithmetic | 23-fixture orientation executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, 46 rank-14 encodings, and 18 unique orientation relations; no global map or retraction |
 | P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
-| Explicit point map | Partial | exact Kummer map, generic destination bridge, and 23 signed effective source-image fixtures pass finite relations. Three frozen low-degree interpolation models fail all applicable held-out coordinates; a symbolic graph certificate and exceptional fibers remain open |
+| Explicit point map | Partial | exact factored weight-54 source Kummer/good coordinates and a localized seven-relation Tian graph replay 19 selected divisors; 23 signed fixtures and three low-degree rejections remain. Expanded saturation/elimination, global sign, exceptional fibers, and the transpose are open |
 | Polarized-dual composition | Partial | exact theorem-level `[3]`/`[9]` recovery; executable signed composition open |
 | P-224 expected L-polynomial | Exact expected polynomial | independent point-count certification remains open |
 | Independent Frobenius verifier | Implemented and developer-tested | accepts hash-bound direct counts at degrees 1, 2, 3; no P-224 count receipt |
@@ -626,6 +640,7 @@ python src/p224_symmetric_ladder.py --out artifacts/p224_symmetric_ladder.json
 python src/p224_interpolation_status.py --out artifacts/p224_interpolation_status.json
 SYMPY_GROUND_TYPES=python python src/p224_interpolation_fit.py --out artifacts/p224_weight_three_interpolation.json
 SYMPY_GROUND_TYPES=python python src/p224_weight_four_polynomial_fit.py --out artifacts/p224_weight_four_polynomial_interpolation.json
+SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p256_aronhold_frobenius.py --out artifacts/p256_aronhold_frobenius.json
