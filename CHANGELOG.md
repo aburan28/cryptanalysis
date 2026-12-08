@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.52](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.51...cryptanalysis-v0.1.52) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** SEED reduced-round arm + WP6 panel instance ([40db1ba](https://github.com/isogeny-labs/cryptanalysis/commit/40db1ba67d6a814c3974bacb8c9ec547cc972bf5))
+
 ## [0.1.51](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.50...cryptanalysis-v0.1.51) (2026-12-08)
 
 
