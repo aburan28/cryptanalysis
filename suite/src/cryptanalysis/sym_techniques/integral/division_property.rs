@@ -66,7 +66,7 @@ impl std::error::Error for IntegralError {}
 
 // ── S-box division trail table ───────────────────────────────────────────
 
-/// Division trail table of a square S-box of width at most 8: `dt[k][u]` is
+/// Division trail table of a square S-box of width at most 10: `dt[k][u]` is
 /// true iff the division vector `k` on the input can propagate to the
 /// vector `u` on the output.
 ///
@@ -77,7 +77,7 @@ impl std::error::Error for IntegralError {}
 pub fn division_trail_table(sbox: &Sbox) -> Vec<Vec<bool>> {
     let n = sbox.n_in() as usize;
     assert_eq!(n, sbox.n_out() as usize, "square S-box expected");
-    assert!(n <= 8, "division trail table needs width <= 8");
+    assert!(n <= 10, "division trail table needs width <= 10");
     let size = 1usize << n;
     let mut dt = vec![vec![false; size]; size];
     for u in 0..size {
@@ -639,7 +639,7 @@ pub(super) fn build_netlist_with(
     Ok(net)
 }
 
-/// ANF coefficient table of a square S-box of width at most 8:
+/// ANF coefficient table of a square S-box of width at most 10:
 /// `coef[k][u]` is the coefficient of the monomial `x^k` in the product
 /// function `prod_{i: u_i = 1} y_i(x)`. This is the exact (three-subset
 /// without unknown subset) transition relation `k -> u` of an S-box, as
@@ -647,7 +647,7 @@ pub(super) fn build_netlist_with(
 pub fn anf_coefficient_table(sbox: &Sbox) -> Vec<Vec<bool>> {
     let n = sbox.n_in() as usize;
     assert_eq!(n, sbox.n_out() as usize, "square S-box expected");
-    assert!(n <= 8, "coefficient table needs width <= 8");
+    assert!(n <= 10, "coefficient table needs width <= 10");
     let size = 1usize << n;
     let mut coef = vec![vec![false; size]; size];
     for u in 0..size {
