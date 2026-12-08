@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.48](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.47...cryptanalysis-v0.1.48) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** ARIA-128 as a sym_ir Primitive + cipher-registry entry ([035f2a6](https://github.com/isogeny-labs/cryptanalysis/commit/035f2a6243cf5c1a6c90d900d873517383bd6d56))
+* **cryptanalysis:** ARIA-128 as a sym_ir Primitive + cipher-registry entry ([266cac3](https://github.com/isogeny-labs/cryptanalysis/commit/266cac329fc8b91415e175d94a2958bd51f74fa8))
+* **cryptanalysis:** Kuznyechik as a sym_ir Primitive + cipher-registry entry ([57b0f45](https://github.com/isogeny-labs/cryptanalysis/commit/57b0f4504cefa4fe08a8cdd47efd2214d85e3303))
+* **cryptanalysis:** Kuznyechik as a sym_ir Primitive + cipher-registry entry ([7c7a08a](https://github.com/isogeny-labs/cryptanalysis/commit/7c7a08a61770232b2de2c154c608f71051d52ecf))
+* **cryptanalysis:** Kuznyechik as a sym_ir Primitive + cipher-registry entry ([dfc5ca0](https://github.com/isogeny-labs/cryptanalysis/commit/dfc5ca0dfd133d95006fd3e5a206e1deb0c29f51))
+
 ## [0.1.47](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.46...cryptanalysis-v0.1.47) (2026-12-08)
 
 
