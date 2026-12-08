@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.50](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.49...cryptanalysis-v0.1.50) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** HIGHT as a sym_ir Primitive + cipher-registry entry ([e9d37be](https://github.com/isogeny-labs/cryptanalysis/commit/e9d37be85ad8e9a32e1cb5c9897db7269b893ec0))
+
 ## [0.1.49](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.48...cryptanalysis-v0.1.49) (2026-12-08)
 
 
