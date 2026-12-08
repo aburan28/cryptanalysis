@@ -290,8 +290,9 @@ pub enum ArxOp {
     /// `word_bits = 64` cannot overflow). The natural sibling of
     /// [`ArxOp::MulMod65537`]: the same operand shape, but mod `2^w`
     /// instead of mod the prime. RC6's `b*(2b+1) mod 2^32` is
-    /// `Mul(b, AddConst(Rotl(b, 1), 1))` — the rotation is the existing
-    /// `Rotl { dst, src, k: 1 }` (×2 mod 2^32), the +1 the existing
+    /// `Mul(b, AddConst(Add(b, b), 1))` — the ×2 is truncating
+    /// addition `Add { dst, a, b: b }` (a rotation is *not* ×2 mod
+    /// `2^w`: it folds the top bit into bit 0), the +1 the existing
     /// `AddConst`. Not expressible with the existing ops: integer
     /// multiplication carries (not GF(2)-linear, not Arx). The result
     /// is masked to the layer's word width like every op.
