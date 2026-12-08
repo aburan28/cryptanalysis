@@ -12,6 +12,7 @@ pub mod aria;
 pub mod ascon;
 pub mod blake2b;
 pub mod blake2s;
+pub mod blowfish;
 pub mod camellia;
 pub mod chacha;
 pub mod des;

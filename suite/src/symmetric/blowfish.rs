@@ -45,7 +45,7 @@
 /// `243f6a88…`.  These get XORed with the key and overwritten during
 /// key setup.
 #[rustfmt::skip]
-const P_INIT: [u32; 18] = [
+pub(crate) const P_INIT: [u32; 18] = [
     0x243f6a88, 0x85a308d3, 0x13198a2e, 0x03707344,
     0xa4093822, 0x299f31d0, 0x082efa98, 0xec4e6c89,
     0x452821e6, 0x38d01377, 0xbe5466cf, 0x34e90c6c,
@@ -56,7 +56,7 @@ const P_INIT: [u32; 18] = [
 /// Initial S-boxes: four 256-entry tables, also derived from
 /// successive hex digits of π (continuing after the P-array).
 #[rustfmt::skip]
-const S_INIT: [[u32; 256]; 4] = [
+pub(crate) const S_INIT: [[u32; 256]; 4] = [
     [
         0xd1310ba6, 0x98dfb5ac, 0x2ffd72db, 0xd01adfb7, 0xb8e1afed, 0x6a267e96, 0xba7c9045, 0xf12c7f99,
         0x24a19947, 0xb3916cf7, 0x0801f2e2, 0x858efc16, 0x636920d8, 0x71574e69, 0xa458fea3, 0xf4933d7e,
@@ -200,9 +200,9 @@ const S_INIT: [[u32; 256]; 4] = [
 #[derive(Clone, Debug)]
 pub struct Blowfish {
     /// 18 × 32-bit subkeys.
-    p: [u32; 18],
+    pub(crate) p: [u32; 18],
     /// Four 256-entry key-dependent S-boxes.
-    s: [[u32; 256]; 4],
+    pub(crate) s: [[u32; 256]; 4],
 }
 
 #[inline]
