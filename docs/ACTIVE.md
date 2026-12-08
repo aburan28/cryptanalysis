@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Execute all 43 Igusa CM and coordinate experiments (Codex, started 2026-12-08, branch codex/igusa-cm-execute-all-20261208): implement missing backends, run each frozen card, retain raw outcomes and independent replay, and keep the full execution objective open until every requirement is accounted for. [pcc:unverified]
+
 - [x] Generate machine-readable protocol cards and public fixtures for the 38 quartic CM and Igusa ECDLP proposals plus five coordinate controls (Codex, started 2026-12-07, branch codex/igusa-cm-complete-experiments-20261208, tracking PR #2439 with complete-artifact follow-up): pinned source, dependencies, outputs, falsifiers, seed streams, and cost boundaries; three existing coordinate test cards run locally. The 38 CM/DLP experiments and two circuit cards require new backends and remain unrun. [pcc:unverified]
 
 - [ ] Implement wide-field Frobenius chart evaluation and held-out degree, coverage, and witness controls (Codex, started 2026-12-07, branch research/wide-frobenius-chart-control-20261207, PR #2436)
