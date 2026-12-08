@@ -487,6 +487,12 @@ pub(super) fn build_netlist_with(
                         });
                     }
                 }
+                Layer::SboxLookup { .. } => {
+                    return Err(IntegralError::Unsupported(
+                        "SboxLookup layers are not supported by the division-property analysis"
+                            .into(),
+                    ));
+                }
                 Layer::Arx { word_bits, ops } => {
                     let w = *word_bits;
                     let regs = sb / w;
