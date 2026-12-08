@@ -2,6 +2,7 @@
 
 ## Active items
 
+- [x] Docs integrity: reconstruct the `docs/DEFERRED.md` deferral ledger + fix dangling doc references and stale claims (OpenCode, started 2026-12-07, completed 2026-12-08, branch docs/deferred-ledger-reconstruction-20261207, PR #2408 merged): `docs/DEFERRED.md` reconstructed as a 9-item ledger (D-1..D-9) from the six surviving `src/` citations, each item's state re-verified against `suite/src/` (biclique found implemented — the `aes/mod.rs` "isn't" list corrected); `docs/plans/2026-11-21-generic-symmetric-cryptanalysis.md` reconstructed as an honest WP0–WP5 status note (never committed; not a fabricated recovery); stale claims fixed and verified before editing — Cheon `d | p+1` implemented (`ca_cheon_solve_p_plus_1`, `src/cheon.c`, guard `2d<p`) in README + `docs/ALGORITHMS.md`, wide-layer bindings exist in all three languages. Docs + doc comments only; cargo check clean; 7/7 citations resolve. This line was restored after the PR's conflict resolution dropped it from main (the known union-resolution failure mode — the work itself merged intact).
 - [ ] Fix ARM64 C character buffers for CLI releases (Codex, started 2026-12-07, branch fix/arm-rust-c-char; toolchain setup PR #2410)
 
 - [x] Support arbitrary-width Shor coordinate values (Codex, started 2026-12-07, branch codex/shor-unbounded-implementation-20261207, PR #2406): `BigUint` coordinate storage and mixed-addition checks through 607 bits, with a 2048-bit value round trip. [pcc:unverified]
