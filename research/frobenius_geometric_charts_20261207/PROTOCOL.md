@@ -156,3 +156,17 @@ not shown to have been checked. The evaluator now treats a no-witness chart
 with any returned polynomial root as inconclusive; only an untruncated solve
 with zero polynomial roots is classified as an exhaustive negative. This
 correction is required before interpreting a complete union scan.
+
+### Full small-seed public-point chart control at db0dd2b6c
+
+The ignored public-point control ran all 17,161 labelled ordered charts and
+returned no polynomial roots. It built at most degree-2 matrices, performed
+17,161 reductions and no splits, and reported 0 incomplete charts. Total
+unisolated wall time was 10.45 seconds; coefficient construction and solver
+time were approximately 0.630 and 0.484 seconds respectively, with chart setup
+and input validation included in the total. No point replay occurred because
+there were no roots. The raw output is `public-full-union.log`. The earlier
+rejected-root classification defect does not affect this particular output
+because no chart returned a polynomial root. This result concerns only the
+ell=4 seed and this one public point; it is not a wider-base yield result,
+regularity proof or attack advantage. [pcc:unverified]
