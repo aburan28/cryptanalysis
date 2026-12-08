@@ -253,6 +253,25 @@
     factorized main-chart graph presentation, not a global signed map, a
     saturation/elimination certificate, or exceptional-chart coverage.
     [pcc:unverified]
+39. The localized sign-obstruction producer was hardened through five
+    non-result launches: a missing `/usr/bin/time`, an omitted
+    `SYMPY_GROUND_TYPES=python`, an externally interrupted expanded replay, an
+    expanded-system initialization interruption, and a 4,597.82-second exact
+    straight-line replay whose 46 lifts all passed before a field-API error in
+    the final separator helper prevented artifact output. Replacing that
+    helper's field-specific zero with a field-generic zero leaves every frozen
+    equation and acceptance criterion unchanged. The corrected finalizer finds
+    the first frozen separator immediately: `s1` is nonzero on every one of the
+    23 selected-minus-inverse pairs. This remains finite evidence, not a global
+    odd section or generic sign rule. [pcc:unverified]
+40. A direct artifact rerun was externally terminated by a cloud-runtime
+    restart after 14 repeated lift acceptances. The completed 4,597.82-second
+    run was therefore imported as a hash-bound execution receipt, and every
+    local equation, chart factor, rank, separator, and mutation was recomputed
+    separately with atomic per-lift recovery rows. The local replay completed
+    in 2,264.74 seconds; all 46 ranks are six, `s1` separates all 23 pairs, and
+    orientation swap negates all centered values. The cache is ignored
+    operational state and is not committed evidence. [pcc:unverified]
 
 ## Reconstruction work that remains
 
