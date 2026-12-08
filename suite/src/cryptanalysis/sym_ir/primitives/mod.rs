@@ -19,6 +19,7 @@ pub mod gift;
 pub mod kasumi;
 pub mod keccak;
 pub mod md5_compress;
+pub mod misty1;
 pub mod present128;
 pub mod present80;
 pub mod salsa20;
