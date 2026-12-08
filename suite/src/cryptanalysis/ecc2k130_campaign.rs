@@ -25,6 +25,12 @@ pub struct AttemptReport {
     pub solution: Option<BigUint>,
 }
 
+/// A run ends only after a verified scalar or an explicit interruption.
+pub enum RunOutcome {
+    Solved(BigUint),
+    Interrupted,
+}
+
 /// A writer for an existing, completely built fixed campaign.
 pub struct NativeCampaign {
     decomposer: PairDecomposer,
@@ -172,9 +178,57 @@ impl NativeCampaign {
         self.solution.as_ref()
     }
 
+    /// Collect continuously, alternating the existing target and precompute
+    /// streams. Returning false from `progress` explicitly interrupts the run;
+    /// each completed probe has already been durably committed at that point.
+    pub fn run<F>(&mut self, mut progress: F) -> Result<RunOutcome, String>
+    where
+        F: FnMut(ProbeStream, &AttemptReport) -> bool,
+    {
+        self.run_with_workers(1, &mut progress)
+    }
+
+    /// Run continuously using the requested number of CPU search workers.
+    pub fn run_with_workers<F>(
+        &mut self,
+        workers: usize,
+        mut progress: F,
+    ) -> Result<RunOutcome, String>
+    where
+        F: FnMut(ProbeStream, &AttemptReport) -> bool,
+    {
+        if !(1..=256).contains(&workers) {
+            return Err("workers must be between 1 and 256".into());
+        }
+        if let Some(value) = &self.solution {
+            return Ok(RunOutcome::Solved(value.clone()));
+        }
+        loop {
+            for stream in [ProbeStream::Target, ProbeStream::Precompute] {
+                let report = self.collect_one_with_workers(stream, workers)?;
+                let keep_running = progress(stream, &report);
+                if let Some(value) = report.solution {
+                    return Ok(RunOutcome::Solved(value));
+                }
+                if !keep_running {
+                    return Ok(RunOutcome::Interrupted);
+                }
+            }
+        }
+    }
+
     /// Perform one complete probe and durably commit its result. Repeating this
     /// method resumes at the next unused counter; it imposes no attempt limit.
     pub fn collect_one(&mut self, stream: ProbeStream) -> Result<AttemptReport, String> {
+        self.collect_one_with_workers(stream, 1)
+    }
+
+    /// Perform and commit one probe, partitioning its search over CPU workers.
+    pub fn collect_one_with_workers(
+        &mut self,
+        stream: ProbeStream,
+        workers: usize,
+    ) -> Result<AttemptReport, String> {
         if self.solution.is_some() {
             return Err("campaign already has a verified solution".into());
         }
@@ -187,7 +241,7 @@ impl NativeCampaign {
             return Err("attempt counter exhausted".into());
         }
         let probe = self.decomposer.probe(stream, number)?;
-        let witness = self.decomposer.decompose(&probe.point)?;
+        let witness = self.decomposer.decompose_parallel(&probe.point, workers)?;
         let coefficients = witness
             .map(|w| self.decomposer.relation(w, &probe.point))
             .transpose()?;
