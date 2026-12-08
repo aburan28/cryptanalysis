@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Fix blocked CLI release toolchain setup (Codex, started 2026-12-07, branch fix/cli-release-rustup)
+- [ ] Fix ARM64 C character buffers for CLI releases (Codex, started 2026-12-07, branch fix/arm-rust-c-char; toolchain setup PR #2410)
 
 - [x] Support arbitrary-width Shor coordinate values (Codex, started 2026-12-07, branch codex/shor-unbounded-implementation-20261207, PR #2406): `BigUint` coordinate storage and mixed-addition checks through 607 bits, with a 2048-bit value round trip. [pcc:unverified]
 
