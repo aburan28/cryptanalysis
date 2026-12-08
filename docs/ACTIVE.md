@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Develop source-linked quartic CM and Igusa ECDLP experiments (Codex, started 2026-12-07, branch codex/igusa-cm-ecdlp-leads-20261207): catalog several dozen distinct leads, falsifiers, public fixtures, and point-map and cost gates. [pcc:unverified]
+
 - [ ] Verify Frobenius chart decomposition against exact point coordinates and retain degree-control results (Codex, started 2026-12-07, branch research/frobenius-chart-point-control-20261207, PR #2427)
 
 - [ ] Investigate Frobenius-shifted geometric factor-base charts and their decomposition degree (Codex, started 2026-12-07, branch research/frobenius-geometric-charts-20261207, PR #2425)
