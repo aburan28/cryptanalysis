@@ -67,7 +67,7 @@ use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
     aes128, aes_ext, aria, ascon, blake2s, camellia, chacha, des, feal8, gift, hight, kasumi,
     keccak, kuznyechik, magma, misty1, present128, present80, seed, serpent, sha1_compress,
-    sha256_compress, simon, skinny, skipjack, sm4, speck, square, toyspn,
+    sha256_compress, simon, skinny, skipjack, sm4, speck, square, tea, toyspn,
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -233,6 +233,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "serpent128" | "serpent128-repo" => return with_default(serpent::serpent128()),
         "sm4" => return with_default(sm4::sm4()),
         "square" => return with_default(square::square()),
+        "tea" => return with_default(tea::tea()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
         "magma" => return with_default(magma::magma()),
