@@ -27,6 +27,7 @@ pub mod sha256_compress;
 pub mod sha512_compress;
 pub mod simon;
 pub mod skinny;
+pub mod skipjack;
 pub mod sm4;
 pub mod speck;
 pub mod square;
