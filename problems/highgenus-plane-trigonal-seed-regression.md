@@ -162,5 +162,5 @@ test covers.
 - 2026-12-08: recorded by the cipher-registry OpenCode session. Bisect
   evidence collected on detached checkouts (table above); guard instrumentation
   temporary and reverted (working tree clean of it); the test file gains only a
-  one-line pointer comment to this record in the same PR. No code behavior
+  pointer comment to this record in the same PR. No code behavior
   changed. Unresolved.
