@@ -1,0 +1,25 @@
+# Resume: Frobenius geometric chart controls
+
+## Goal
+Investigate a factor-base strategy that may reduce the degree of an ECC2K-130 decomposition system. The degree reduction, challenge yield and full-cost advantage remain unproven.
+
+## Lead / hypothesis
+Use a polynomial geometric seed and relative Frobenius shifts as separately solved charts. Small mixed product spaces might reduce Boolean Macaulay difficulty, but chart enumeration and yield may erase any gain.
+
+## Spec
+research/frobenius_geometric_charts_20261207/PROTOCOL.md, frozen at b6488f8a4 and PR #2425. Deterministic all-coordinate n=7 controls and exact n=131 product dimensions; no random seeds or performance timing.
+
+## State
+The protocol and initial Rust evaluator are committed before running. No chart-control result has been collected yet. The user's live campaign is untouched.
+
+## Next steps
+Run cargo test --locked --offline --release --lib frobenius_geometric_charts::tests -- --nocapture with output retained under /tmp/frobenius-chart-control.log. Inspect every target, failures and actual dimensions; compare against same-base and unshifted controls. Do not infer n=131 solving degree from these small systems.
+
+## Runs in flight
+None; run launch follows the checkpoint gate.
+
+## Stop and success conditions
+Success requires a checked degree reduction on representative valid targets, held-out tests and accounting for all charts, yield and verification. A toy-only result is not a challenge solution.
+
+## Open questions
+Whether the solver degrees differ on any target and whether a real subgroup-relation cost improves remain unmeasured.
