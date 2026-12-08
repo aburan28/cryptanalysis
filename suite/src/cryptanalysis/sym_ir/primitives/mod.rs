@@ -17,6 +17,7 @@ pub mod chacha;
 pub mod des;
 pub mod feal8;
 pub mod gift;
+pub mod hight;
 pub mod kasumi;
 pub mod keccak;
 pub mod kuznyechik;
