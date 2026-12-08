@@ -77,6 +77,24 @@ class P224TianSignObstructionTests(unittest.TestCase):
             ],
         )
 
+    def test_straight_line_jet_control(self):
+        field = certificate.bridge.ft.nist.FFContext(101, (0, 1))
+        x = certificate.Jet.variable(field, field.e(2), 0)
+        y = certificate.Jet.variable(field, field.e(3), 1)
+        value = x**3 * y**2 + x * 7 + y * 11 + 13
+        self.assertEqual(value.value, field.e(2**3 * 3**2 + 2 * 7 + 3 * 11 + 13))
+        self.assertEqual(
+            value.gradient,
+            (
+                field.e(3 * 2**2 * 3**2 + 7),
+                field.e(2 * 2**3 * 3 + 11),
+                field.zero,
+                field.zero,
+                field.zero,
+                field.zero,
+            ),
+        )
+
     def test_input_hashes_are_current(self):
         for name, expected in self.artifact["input_sha256"].items():
             path = (

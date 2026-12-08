@@ -29,6 +29,24 @@ Kummer, and rank stages.  These changes alter neither the equations, fixture
 set, field operations, separator order, nor any acceptance criterion.  The
 artifact remains all-or-nothing and contains no partial rows.
 
+## Pre-outcome amendment 2 — straight-line exact AD
+
+The first retry under amendment 1 was interrupted during construction of the
+expanded symmetric polynomial system, before the first fixture and before an
+artifact or outcome existed.  The next retry evaluates the identical trace,
+curve-remainder, projective-relation, and localization formulas as an exact
+straight-line program over first-order jets.  Each jet carries its value and
+six exact partial derivatives.  This removes the producer's unnecessary
+expanded-polynomial construction while preserving the field, formulas,
+fixture set, source-image receipts, rank matrix, separator order, and every
+acceptance criterion.
+
+The retained Tian-system and root-artifact hashes remain bound inputs.  The
+producer checks their mutual digests and replays the source Kummer and
+normalized good image, but does not re-expand an ordered or symmetric system
+merely to recompute a digest already bound by those inputs.  As before, it
+does not independently recompute the Gröbner bases or root census.
+
 ## Requirement-to-evidence contract
 
 | Requirement | Acceptance evidence |

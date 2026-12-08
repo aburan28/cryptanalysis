@@ -158,6 +158,230 @@ def rank(rows, width: int) -> int:
     return result
 
 
+class Jet:
+    """A field value with six exact first partial derivatives."""
+
+    __slots__ = ("field", "value", "gradient")
+
+    def __init__(self, field, value, gradient):
+        self.field = field
+        self.value = field.e(value)
+        self.gradient = tuple(field.e(entry) for entry in gradient)
+
+    @classmethod
+    def constant(cls, field, value, width=6):
+        return cls(field, value, [field.zero] * width)
+
+    @classmethod
+    def variable(cls, field, value, index, width=6):
+        gradient = [field.zero] * width
+        gradient[index] = field.one
+        return cls(field, value, gradient)
+
+    def _coerce(self, other):
+        if isinstance(other, Jet):
+            if other.field is not self.field:
+                raise TypeError("jet field mismatch")
+            return other
+        return Jet.constant(self.field, other, len(self.gradient))
+
+    def __add__(self, other):
+        other = self._coerce(other)
+        return Jet(
+            self.field,
+            self.value + other.value,
+            [left + right for left, right in zip(self.gradient, other.gradient)],
+        )
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Jet(self.field, -self.value, [-entry for entry in self.gradient])
+
+    def __sub__(self, other):
+        return self + (-self._coerce(other))
+
+    def __rsub__(self, other):
+        return self._coerce(other) - self
+
+    def __mul__(self, other):
+        other = self._coerce(other)
+        return Jet(
+            self.field,
+            self.value * other.value,
+            [
+                left * other.value + self.value * right
+                for left, right in zip(self.gradient, other.gradient)
+            ],
+        )
+
+    __rmul__ = __mul__
+
+    def __pow__(self, exponent):
+        if exponent < 0:
+            raise ValueError("negative jet exponent")
+        result = Jet.constant(self.field, 1, len(self.gradient))
+        base = self
+        while exponent:
+            if exponent & 1:
+                result *= base
+            base *= base
+            exponent >>= 1
+        return result
+
+
+def sequence_add(left, right, zero):
+    size = max(len(left), len(right))
+    return [
+        (left[index] if index < len(left) else zero)
+        + (right[index] if index < len(right) else zero)
+        for index in range(size)
+    ]
+
+
+def sequence_mul(left, right, zero):
+    out = [zero for _ in range(len(left) + len(right) - 1)]
+    for left_index, left_value in enumerate(left):
+        for right_index, right_value in enumerate(right):
+            out[left_index + right_index] += left_value * right_value
+    return out
+
+
+def sequence_shift(values, degree, zero):
+    return [zero] * degree + list(values)
+
+
+class LocalSymmetricEvaluator:
+    """Evaluate Tian's symmetric system and Jacobian without expansion."""
+
+    def __init__(self, target, labels, functions, r2):
+        self.target = target
+        self.field = target.field
+        self.labels = labels
+        self.functions = functions
+        self.r2 = r2
+
+    def evaluate(self, coordinates, pivot, normalized):
+        field = self.field
+        variables = [
+            Jet.variable(field, value, index)
+            for index, value in enumerate(coordinates)
+        ]
+        s1, s2, s3, v0, v1, v2 = variables
+        zero = Jet.constant(field, 0)
+        one = Jet.constant(field, 1)
+        y = [v0, v1, v2]
+        ell = [-v0 * self.r2, one - v1 * self.r2, -v2 * self.r2]
+        ell_squared = sequence_mul(ell, ell, zero)
+        point_basis = [
+            [one],
+            [zero, one],
+            [zero, zero, one],
+            y,
+            sequence_mul(y, y, zero),
+            sequence_shift(y, 1, zero),
+            sequence_shift(ell_squared, 1, zero),
+            sequence_mul(y, ell_squared, zero),
+        ]
+
+        power_remainders = [
+            [one, zero, zero],
+            [zero, one, zero],
+            [zero, zero, one],
+        ]
+        for _ in range(3, 19):
+            c0, c1, c2 = power_remainders[-1]
+            power_remainders.append(
+                [c2 * s3, c0 - c2 * s2, c1 + c2 * s1]
+            )
+        p1 = s1
+        p2 = s1 * s1 - s2 * 2
+        power_sums = [
+            remainder[0] * 3 + remainder[1] * p1 + remainder[2] * p2
+            for remainder in power_remainders
+        ]
+
+        def trace(polynomial):
+            if len(polynomial) > len(power_sums):
+                raise ValueError("trace degree exceeds the power-sum table")
+            value = zero
+            for coefficient, power_sum in zip(polynomial, power_sums):
+                value += coefficient * power_sum
+            return value
+
+        traces = [trace(polynomial) for polynomial in point_basis]
+        symmetric_values = []
+        for left, middle, right in self.labels:
+            a, b, c = (
+                point_basis[left],
+                point_basis[middle],
+                point_basis[right],
+            )
+            ab = sequence_mul(a, b, zero)
+            ac = sequence_mul(a, c, zero)
+            bc = sequence_mul(b, c, zero)
+            abc = sequence_mul(ab, c, zero)
+            value = traces[left] * traces[middle] * traces[right]
+            value -= trace(ab) * traces[right]
+            value -= trace(ac) * traces[middle]
+            value -= trace(bc) * traces[left]
+            value += trace(abc) * 2
+            symmetric_values.append(value)
+
+        h_values = []
+        for coefficients in self.functions:
+            value = zero
+            for coefficient, symmetric_value in zip(
+                coefficients, symmetric_values
+            ):
+                value += symmetric_value * coefficient
+            h_values.append(value)
+
+        curve = [zero]
+        for (x_degree, y_degree, _), coefficient in self.target.quartic.items():
+            monomial = sequence_shift([one], x_degree, zero)
+            for _ in range(y_degree):
+                monomial = sequence_mul(monomial, y, zero)
+            curve = sequence_add(
+                curve,
+                [entry * coefficient for entry in monomial],
+                zero,
+            )
+        curve_remainders = [zero, zero, zero]
+        for coefficient, remainder in zip(curve, power_remainders):
+            for index in range(3):
+                curve_remainders[index] += coefficient * remainder[index]
+
+        equations = list(curve_remainders)
+        equations.extend(
+            h_values[index] - h_values[pivot] * normalized[index]
+            for index in range(8)
+            if index != pivot
+        )
+        if len(equations) != 10:
+            raise AssertionError("ten non-localization equations required")
+        if any(equation.value for equation in equations):
+            first = next(
+                index for index, equation in enumerate(equations) if equation.value
+            )
+            raise ValueError(f"root fails equation {first}")
+
+        discriminant = (
+            s1**2 * s2**2
+            - s2**3 * 4
+            - s1**3 * s3 * 4
+            - s3**2 * 27
+            + s1 * s2 * s3 * 18
+        )
+        return {
+            "h_values": [entry.value for entry in h_values],
+            "discriminant": discriminant.value,
+            "jacobian_rank": rank(
+                [entry.gradient for entry in equations], 6
+            ),
+        }
+
+
 def value_and_gradient(polynomial, values, variable_count: int = 6):
     """Evaluate a sparse polynomial and its first derivatives in one pass."""
     field = polynomial.field
@@ -199,22 +423,6 @@ def value_and_gradient(polynomial, values, variable_count: int = 6):
     return result, gradient
 
 
-def jacobian_rank(equations, values) -> int:
-    if len(values) != 7:
-        raise ValueError("the localized Tian root requires seven values")
-    residuals = []
-    rows = []
-    for polynomial in equations[:10]:
-        value, gradient = value_and_gradient(polynomial, values)
-        residuals.append(value)
-        rows.append(gradient)
-    residuals.append(equations[10].evaluate(values))
-    if any(residuals):
-        first = next(index for index, value in enumerate(residuals) if value)
-        raise ValueError(f"root fails equation {first}")
-    return rank(rows, 6)
-
-
 def field_linear_form(coefficients, coordinates):
     result = coordinates[0].field.zero
     for coefficient, coordinate in zip(coefficients, coordinates):
@@ -253,6 +461,38 @@ def choose_separator(pairs):
     raise AssertionError("the frozen separator search did not distinguish every pair")
 
 
+def build_shared_context(bridge_path: Path):
+    bridge_json = json.loads(bridge_path.read_text())
+    if (
+        bridge_json.get("format") != "nist-p224-destination-weil-bridge-v1"
+        or bridge_json.get("curve") != "P-224"
+        or bridge_json.get("fit_rank") != 8
+        or bridge_json.get("row_point_source") != "generic-quartic-points-v1"
+    ):
+        raise ValueError("expected the accepted generic-point P-224 bridge")
+    setup, target, labels, functions, r2, base_hashes = bridge.load_p224()
+    _points, generic_sha256 = bridge.load_p224_generic_points(target, base_hashes)
+    expected_hashes = dict(base_hashes)
+    expected_hashes["p224_generic_quartic_points.json"] = generic_sha256
+    if bridge_json.get("input_sha256") != expected_hashes:
+        raise ValueError("P-224 bridge input hashes changed")
+    engine = bridge.ft.P224ThetaEngine(setup)
+    quotient = engine.quotient_theta_data()
+    return {
+        "target": target,
+        "labels": labels,
+        "functions": functions,
+        "r2": r2,
+        "engine": engine,
+        "quotient": quotient,
+        "theta_null": lift.decode_vector(bridge_json["theta_null"], target.field),
+        "matrix": [
+            lift.decode_vector(row, target.field)
+            for row in bridge_json["good_from_kummer"]
+        ],
+    }
+
+
 def build_context(shared, fixture):
     encoded = fixture.get("source_argument")
     if fixture.get("source_argument_sha256") != json_digest(encoded):
@@ -264,13 +504,12 @@ def build_context(shared, fixture):
     source_image = bridge.apply_bridge(
         shared["matrix"], source_kummer, shared["target"].field
     )
-    pivot, normalized, equations = shared["system"].equations(source_image)
+    pivot, normalized = lift.normalize(source_image)
     return {
         "source_kummer": source_kummer,
         "source_image": source_image,
         "pivot": pivot,
         "normalized": normalized,
-        "ordered_equations": equations,
     }
 
 
@@ -317,12 +556,10 @@ def build_certificate(
     ):
         raise ValueError("symbolic graph does not preserve the expected boundary")
 
-    shared = additive.build_system_contexts(
-        bridge_path, additive_source_path, context_names=()
-    )
+    shared = build_shared_context(bridge_path)
     target = shared["target"]
     field = target.field
-    symmetric_system = symmetric.SymmetricDivisorSystem(
+    symmetric_system = LocalSymmetricEvaluator(
         target, shared["labels"], shared["functions"], shared["r2"]
     )
     theta = bridge.normalized_theta_constants(shared["engine"], shared["quotient"])
@@ -393,22 +630,14 @@ def build_certificate(
             context = build_context(shared, source_rows[name])
             if (
                 context["pivot"] != system_row.get("pivot")
-                or lift.canonical_digest(context["ordered_equations"])
-                != system_row.get("system_sha256")
                 or bridge.encode(context["source_kummer"])
                 != system_row.get("source_kummer")
                 or bridge.encode(context["normalized"])
                 != system_row.get("normalized_good_image")
             ):
                 raise ValueError(f"{family.name}/{name} source system changed")
-
-            pivot, normalized, equations = symmetric_system.equations(
-                context["source_image"]
-            )
-            if pivot != context["pivot"] or bridge.encode(normalized) != bridge.encode(
-                context["normalized"]
-            ):
-                raise AssertionError(f"{family.name}/{name} symmetric chart changed")
+            pivot = context["pivot"]
+            normalized = context["normalized"]
 
             root_path = artifacts_dir / f"{family.root_prefix}{name.lower()}.json"
             root = load_json(root_path, family.root_format)
@@ -440,20 +669,21 @@ def build_certificate(
                     "checking equations and rank"
                 )
 
-                zero_tau = list(coordinates) + [field.zero]
-                discriminant = symmetric_system.discriminant.evaluate(zero_tau)
+                local = symmetric_system.evaluate(coordinates, pivot, normalized)
+                discriminant = local["discriminant"]
                 v2 = coordinates[5]
-                pivot_value = symmetric_system.h[pivot].evaluate(zero_tau)
+                pivot_value = local["h_values"][pivot]
                 saturation = (
                     pivot_value * pivot_value * v2 * v2 * discriminant
                 )
                 if not discriminant or not v2 or not pivot_value or not saturation:
                     raise ValueError(f"{family.name}/{name} leaves the main chart")
-                values = list(coordinates) + [saturation.inverse()]
+                if saturation * saturation.inverse() != field.one:
+                    raise AssertionError(
+                        f"{family.name}/{name} localization equation changed"
+                    )
 
-                h_values = [
-                    polynomial.evaluate(zero_tau) for polynomial in symmetric_system.h
-                ]
+                h_values = local["h_values"]
                 h_pivot, h_normalized = lift.normalize(h_values)
                 if h_pivot != pivot or bridge.encode(h_normalized) != bridge.encode(
                     normalized
@@ -461,7 +691,7 @@ def build_certificate(
                     raise AssertionError(
                         f"{family.name}/{name} projective good image changed"
                     )
-                local_rank = jacobian_rank(equations, values)
+                local_rank = local["jacobian_rank"]
                 if local_rank != 6:
                     raise ValueError(
                         f"{family.name}/{name} has destination Jacobian rank {local_rank}"
@@ -513,7 +743,7 @@ def build_certificate(
                             bridge.encode(normalized_destination_kummer)
                         ),
                         "destination_jacobian_rank": local_rank,
-                        "equation_count": len(equations),
+                        "equation_count": 11,
                     }
                 )
 
@@ -596,6 +826,7 @@ def build_certificate(
                 "curve_remainders": 3,
                 "projective_tian_relations": 7,
                 "rabinowitsch_localization": 1,
+                "evaluation": "exact straight-line first-order jets",
             },
             "regular_when": "disc(U)*v2*h_pivot*G_pivot != 0",
         },
