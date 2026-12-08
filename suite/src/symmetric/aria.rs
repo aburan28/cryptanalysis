@@ -32,7 +32,7 @@
 // ── S-boxes ──────────────────────────────────────────────────────────
 
 /// S-box `S1` (= AES S-box).
-const S1: [u8; 256] = [
+pub(crate) const S1: [u8; 256] = [
     0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76,
     0xca, 0x82, 0xc9, 0x7d, 0xfa, 0x59, 0x47, 0xf0, 0xad, 0xd4, 0xa2, 0xaf, 0x9c, 0xa4, 0x72, 0xc0,
     0xb7, 0xfd, 0x93, 0x26, 0x36, 0x3f, 0xf7, 0xcc, 0x34, 0xa5, 0xe5, 0xf1, 0x71, 0xd8, 0x31, 0x15,
@@ -52,7 +52,7 @@ const S1: [u8; 256] = [
 ];
 
 /// S-box `S2`.
-const S2: [u8; 256] = [
+pub(crate) const S2: [u8; 256] = [
     0xe2, 0x4e, 0x54, 0xfc, 0x94, 0xc2, 0x4a, 0xcc, 0x62, 0x0d, 0x6a, 0x46, 0x3c, 0x4d, 0x8b, 0xd1,
     0x5e, 0xfa, 0x64, 0xcb, 0xb4, 0x97, 0xbe, 0x2b, 0xbc, 0x77, 0x2e, 0x03, 0xd3, 0x19, 0x59, 0xc1,
     0x1d, 0x06, 0x41, 0x6b, 0x55, 0xf0, 0x99, 0x69, 0xea, 0x9c, 0x18, 0xae, 0x63, 0xdf, 0xe7, 0xbb,
@@ -71,7 +71,7 @@ const S2: [u8; 256] = [
     0xed, 0x14, 0xe0, 0xa5, 0x3d, 0x22, 0xb3, 0xf8, 0x89, 0xde, 0x71, 0x1a, 0xaf, 0xba, 0xb5, 0x81,
 ];
 
-const S1_INV: [u8; 256] = {
+pub(crate) const S1_INV: [u8; 256] = {
     let mut inv = [0u8; 256];
     let mut i = 0;
     while i < 256 {
@@ -81,7 +81,7 @@ const S1_INV: [u8; 256] = {
     inv
 };
 
-const S2_INV: [u8; 256] = {
+pub(crate) const S2_INV: [u8; 256] = {
     let mut inv = [0u8; 256];
     let mut i = 0;
     while i < 256 {
@@ -168,7 +168,7 @@ fn xor16(a: &mut [u8; 16], b: &[u8; 16]) {
 }
 
 #[inline]
-fn xor16_3(a: &[u8; 16], b: &[u8; 16]) -> [u8; 16] {
+pub(crate) fn xor16_3(a: &[u8; 16], b: &[u8; 16]) -> [u8; 16] {
     let mut r = [0u8; 16];
     for i in 0..16 {
         r[i] = a[i] ^ b[i];
@@ -196,7 +196,7 @@ fn fe(d: &[u8; 16], rk: &[u8; 16]) -> [u8; 16] {
 
 /// Left circular rotation of a 128-bit value by `n` bits
 /// (`0 < n < 128`), treating the 16-byte array as big-endian.
-fn rotl128(b: &[u8; 16], n: usize) -> [u8; 16] {
+pub(crate) fn rotl128(b: &[u8; 16], n: usize) -> [u8; 16] {
     let n = n % 128;
     let byte_shift = n / 8;
     let bit_shift = n % 8;
@@ -217,7 +217,7 @@ fn rotl128(b: &[u8; 16], n: usize) -> [u8; 16] {
 }
 
 #[inline]
-fn rotr128(b: &[u8; 16], n: usize) -> [u8; 16] {
+pub(crate) fn rotr128(b: &[u8; 16], n: usize) -> [u8; 16] {
     rotl128(b, 128 - (n % 128))
 }
 
@@ -225,7 +225,7 @@ fn rotr128(b: &[u8; 16], n: usize) -> [u8; 16] {
 
 /// Compute the four 128-bit words `W0, W1, W2, W3` and `R` (number of
 /// rounds) for a key of length 16, 24, or 32 bytes.
-fn key_words(key: &[u8]) -> ([[u8; 16]; 4], usize) {
+pub(crate) fn key_words(key: &[u8]) -> ([[u8; 16]; 4], usize) {
     let (rounds, ck_idx) = match key.len() {
         16 => (12, [0usize, 1, 2]),
         24 => (14, [1, 2, 0]),
