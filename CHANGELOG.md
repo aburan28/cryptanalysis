@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.43](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.42...cryptanalysis-v0.1.43) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** MISTY1 as a sym_ir Primitive + cipher-registry entry ([221b569](https://github.com/isogeny-labs/cryptanalysis/commit/221b5690d73ef732f4d2bdd9b716c30d1bbce375))
+* **cryptanalysis:** Skipjack as a sym_ir Primitive + cipher-registry entry ([a63b413](https://github.com/isogeny-labs/cryptanalysis/commit/a63b41363cd16407e96e218d3b9349bf4f552479))
+
 ## [0.1.42](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.41...cryptanalysis-v0.1.42) (2026-12-08)
 
 
