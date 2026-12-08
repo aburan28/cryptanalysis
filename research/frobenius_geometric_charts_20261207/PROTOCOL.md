@@ -33,3 +33,15 @@ membership, valid witnesses, rank, memory, and same-target rho charged.
 This first control cannot establish that success. If no improvement appears,
 retain the negative result and revise the candidate. Raw outputs and commands
 are kept in this directory; no result is added to the live campaign.
+
+## Point-coordinate control amendment
+
+After the all-coordinate run, but before the following point control, check
+all non-identity subgroup points on `K_0/F_(2^7)` as public coordinate inputs.
+For shifts 0, 1, 2 and ell 2, enumerate all chart masks and both rational
+lifts, retain only points in the prime subgroup, and compare exact point
+sums with the candidate's S3-filtered, lifted, subgroup-checked witnesses.
+Record every target and each shift's recovered/not-recovered outcome and
+resolver degree. A false positive or missed pair fails this control. This is
+a finite correctness check, not an independent performance measurement or
+an extrapolation to n=131.
