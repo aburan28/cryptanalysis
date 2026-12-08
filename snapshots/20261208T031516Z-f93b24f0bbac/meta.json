@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "codex/ecc2k130-install-main",
+  "branch_key": "codex__ecc2k130-install-main",
+  "head": "f93b24f0bbacbc6a07d5349c9a24091bd7d92114",
+  "upstream": "origin/main",
+  "unpushed_commits": 0,
+  "worktree": "/home/adamburan/cryptanalysis-make-install",
+  "host": "wrx90",
+  "user": "adamburan",
+  "created_utc": "20261208T031516Z",
+  "stamp": "20261208T031516Z-f93b24f0bbac",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__ecc2k130-install-main:snapshots/20261208T031516Z-f93b24f0bbac/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__ecc2k130-install-main/20261208T031516Z-f93b24f0bbac",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__ecc2k130-install-main:snapshots/20261208T031516Z-f93b24f0bbac/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__ecc2k130-install-main"
+  }
+}
