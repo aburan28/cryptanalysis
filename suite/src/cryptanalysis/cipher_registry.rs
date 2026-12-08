@@ -65,7 +65,7 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-    aes128, aes_ext, ascon, blake2s, camellia, chacha, des, feal8, gift, kasumi, keccak,
+    aes128, aes_ext, aria, ascon, blake2s, camellia, chacha, des, feal8, gift, kasumi, keccak,
     kuznyechik, misty1, present128, present80, serpent, sha1_compress, sha256_compress, simon,
     skinny, skipjack, sm4, speck, square, toyspn,
 };
@@ -245,6 +245,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "sha1" => return with_default(sha1_compress::sha1_compress()),
         "des" => return with_default(des::des()),
         "feal8" | "feal-8" => return with_default(feal8::feal8()),
+        "aria128" => return with_default(aria::aria128()),
         "camellia128" => return with_default(camellia::camellia128()),
         "misty1" => return with_default(misty1::misty1()),
         "skipjack" => return with_default(skipjack::skipjack()),
