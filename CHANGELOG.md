@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.41](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.40...cryptanalysis-v0.1.41) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** FEAL-8 as a sym_ir Primitive + cipher-registry entry ([5dc52bd](https://github.com/isogeny-labs/cryptanalysis/commit/5dc52bd925c0d4d1b9ea646e9bba24c1afc2f9b9))
+* **cryptanalysis:** SQUARE as a sym_ir Primitive + cipher-registry entry ([bef0881](https://github.com/isogeny-labs/cryptanalysis/commit/bef08815e4081a679f98747388c4d6a13391b6f1))
+
 ## [0.1.40](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.39...cryptanalysis-v0.1.40) (2026-12-08)
 
 
