@@ -66,7 +66,7 @@ use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
     aes128, aes_ext, aria, ascon, blake2s, camellia, chacha, des, feal8, gift, hight, kasumi,
-    keccak, kuznyechik, magma, misty1, present128, present80, seed, serpent, sha1_compress,
+    keccak, kuznyechik, magma, mars, misty1, present128, present80, seed, serpent, sha1_compress,
     sha256_compress, simon, skinny, skipjack, sm4, speck, square, toyspn,
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
@@ -236,6 +236,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
         "magma" => return with_default(magma::magma()),
+        "mars" => return with_default(mars::mars()),
         "sha3-256" => return with_default(keccak::sha3_256_block()),
         "ascon-p" => return with_default(ascon::ascon_p12()),
         "simon32-64" => return with_default(simon::simon32_64()),
