@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.51](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.50...cryptanalysis-v0.1.51) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** reduced-round arms + WP6 panel instances for ARIA-128, Kuznyechik, Magma, HIGHT ([6332e02](https://github.com/isogeny-labs/cryptanalysis/commit/6332e025f08b1e7a37fbc36d06b4cda7760360b6))
+* **cryptanalysis:** reduced-round arms + WP6 panel instances for ARIA-128, Kuznyechik, Magma, HIGHT ([2c13499](https://github.com/isogeny-labs/cryptanalysis/commit/2c1349996883a3e2704ab3c1e492e0289ee8b74a))
+* **cryptanalysis:** SEED as a sym_ir Primitive + cipher-registry entry ([469dc4f](https://github.com/isogeny-labs/cryptanalysis/commit/469dc4f644e6bd94248c52c10258a0fe3f05cd28))
+
 ## [0.1.50](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.49...cryptanalysis-v0.1.50) (2026-12-08)
 
 
