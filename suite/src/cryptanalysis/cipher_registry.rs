@@ -65,7 +65,7 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-aes128, aes_ext, aria, ascon, blake2s, camellia, chacha, des, feal8, gift, hight, idea, kasumi, keccak, kuznyechik, magma, misty1, present128, present80, rc5, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish256, toyspn
+aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia, chacha, des, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, magma, mars, misty1, present128, present80, rc4, rc5, rc6, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish256, toyspn, trivium
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -210,6 +210,9 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
     // Fixed names first.
     match name {
         "aes128" => return Some((aes128::aes128(), vec![0u8; 16])),
+        "aegis256" => return with_default(aegis256::aegis256()),
+        "aegis128l" => return with_default(aegis128l::aegis128l()),
+        "aes-round" => return with_default(aes_round::aes_round()),
         "present80" => return with_default(present80::present80()),
         "speck64-128" => return with_default(speck::speck64_128()),
         "speck128-128" => return with_default(speck::speck128_128()),
@@ -225,6 +228,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skinny128-128" => return with_default(skinny::skinny128_128()),
         "gift64" => return with_default(gift::gift64()),
         "gift128" => return with_default(gift::gift128()),
+        "grain" => return with_default(grain::grain()),
         "hight" => return with_default(hight::hight()),
         "idea" => return with_default(idea::idea()),
         "seed" => return with_default(seed::seed()),
@@ -233,10 +237,14 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "serpent128" | "serpent128-repo" => return with_default(serpent::serpent128()),
         "sm4" => return with_default(sm4::sm4()),
         "square" => return with_default(square::square()),
+        "rc4" => return with_default(rc4::rc4()),
         "threefish256" => return with_default(threefish256::threefish256()),
+        "rc6" => return with_default(rc6::rc6()),
+        "trivium" => return with_default(trivium::trivium()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
         "magma" => return with_default(magma::magma()),
+        "mars" => return with_default(mars::mars()),
         "sha3-256" => return with_default(keccak::sha3_256_block()),
         "ascon-p" => return with_default(ascon::ascon_p12()),
         "simon32-64" => return with_default(simon::simon32_64()),
@@ -255,6 +263,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skipjack" => return with_default(skipjack::skipjack()),
         "skinny64-64" => return with_default(skinny::skinny64_64()),
         "blake2s" => return with_default(blake2s::blake2s_compress()),
+        "blowfish" => return with_default(blowfish::blowfish()),
         _ => {}
     }
     let (base, n, unit) = split_suffix(name)?;
