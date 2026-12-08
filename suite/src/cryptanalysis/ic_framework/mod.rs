@@ -68,6 +68,7 @@ pub mod binary_subtract;
 pub mod chain_sat;
 pub mod hashed;
 pub mod linalg;
+pub mod mu4_subtract;
 pub mod plugins;
 pub mod prime_batch_mitm;
 pub mod rep_join;
@@ -244,6 +245,9 @@ pub struct RunReport {
     pub verified: bool,
     /// Group-addition equivalents over the whole pipeline.
     pub total_gae: f64,
+    /// Explains work omitted from partial cost estimates.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cost_qualification: Option<String>,
     /// `total_gae / sqrt(r)`: the unit every row of this repository is
     /// comparable in.
     pub s: f64,
@@ -527,9 +531,10 @@ where
         recovered: outcome.recovered,
         verified: outcome.verified && outcome.recovered == Some(planted),
         total_gae,
+        cost_qualification: (oracle.name() == "subtract-mu4").then(|| "partial_counted_cost: μ4 conversion, validation and backend arithmetic are unpriced; total-cost and speedup unknown".to_string()),
         s,
         rho_s,
-        s_over_rho: rho_s.map(|rho| s / rho),
+        s_over_rho: rho_s.filter(|_| oracle.name() != "subtract-mu4").map(|rho| s / rho),
         wall_seconds: started.elapsed().as_secs_f64(),
         collector_wall_seconds,
         exhausted: outcome.recovered.is_none(),
@@ -614,6 +619,11 @@ pub fn format_markdown(rows: &[RunReport]) -> String {
                 "NO"
             },
         ));
+    }
+    for r in rows {
+        if let Some(qualification) = &r.cost_qualification {
+            out.push_str(&format!("\n{}: {}\n", r.label, qualification));
+        }
     }
     out
 }
