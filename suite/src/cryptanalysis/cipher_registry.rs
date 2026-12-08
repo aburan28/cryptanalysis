@@ -313,6 +313,12 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skipjack" if n <= 32 => cut_rounds(skipjack::skipjack(), n, false).and_then(with_default),
         "misty1" if n <= 9 => cut_rounds(misty1::misty1(), n, false).and_then(with_default),
         "kasumi" if n <= 8 => cut_rounds(kasumi::kasumi(), n, false).and_then(with_default),
+        "aria128" if n <= 12 => cut_rounds(aria::aria128(), n, false).and_then(with_default),
+        "kuznyechik" if n <= 10 => {
+            cut_rounds(kuznyechik::kuznyechik(), n, false).and_then(with_default)
+        }
+        "magma" if n <= 33 => cut_rounds(magma::magma(), n, false).and_then(with_default),
+        "hight" if n <= 33 => cut_rounds(hight::hight(), n, false).and_then(with_default),
         "chacha-w8" | "chacha-w16" | "chacha-w32" if n >= 1 => {
             let w: usize = base["chacha-w".len()..].parse().ok()?;
             with_default(chacha::reduced_width(w, n))
@@ -516,6 +522,14 @@ mod tests {
                 "misty1-3r",
                 "kasumi",
                 "kasumi-3r",
+                "aria128",
+                "aria128-4r",
+                "kuznyechik",
+                "kuznyechik-3r",
+                "magma",
+                "magma-8r",
+                "hight",
+                "hight-8r",
             ]
             .map(String::from),
         );
@@ -660,7 +674,7 @@ mod tests {
     }
 
     /// Instances of the WP6 families used by the registry and panel tests.
-    const WP6_INSTANCES: [&str; 26] = [
+    const WP6_INSTANCES: [&str; 30] = [
         "skinny64-128-2r",
         "skinny64-64-2r",
         "skinny128-128-2r",
@@ -687,6 +701,10 @@ mod tests {
         "skipjack-4r",
         "misty1-3r",
         "kasumi-3r",
+        "aria128-4r",
+        "kuznyechik-3r",
+        "magma-8r",
+        "hight-8r",
     ];
 
     /// Every WP6 name resolves, validates, evaluates, and the full-round
@@ -791,19 +809,24 @@ mod tests {
         assert!(primitive_by_name("serpent128-33r").is_none());
     }
 
-    /// Reduced-round arms of the five new ciphers (FEAL-8, SQUARE,
-    /// Skipjack, MISTY1, KASUMI): `eval(reduced-nr)` equals the first
-    /// `n` rounds of the full description, on fixed and random blocks.
+    /// Reduced-round arms of the nine new ciphers (FEAL-8, SQUARE,
+    /// Skipjack, MISTY1, KASUMI, ARIA-128, Kuznyechik, Magma, HIGHT):
+    /// `eval(reduced-nr)` equals the first `n` rounds of the full
+    /// description, on fixed and random blocks.
     #[test]
     fn wp6_new_ciphers_reduced_fidelity() {
         use crate::cryptanalysis::sym_ir::primitives::testutil::{rand_vec, rng};
         use crate::cryptanalysis::sym_ir::{eval, eval_rounds};
-        let cases: [(&str, &str, usize); 5] = [
+        let cases: [(&str, &str, usize); 9] = [
             ("feal8", "feal8-4r", 4),
             ("square", "square-4r", 4),
             ("skipjack", "skipjack-4r", 4),
             ("misty1", "misty1-3r", 3),
             ("kasumi", "kasumi-3r", 3),
+            ("aria128", "aria128-4r", 4),
+            ("kuznyechik", "kuznyechik-3r", 3),
+            ("magma", "magma-8r", 8),
+            ("hight", "hight-8r", 8),
         ];
         for (full_name, reduced_name, n) in cases {
             let (full, key) = primitive_by_name(full_name).expect(full_name);
