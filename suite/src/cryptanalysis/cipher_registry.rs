@@ -66,8 +66,8 @@ use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
     aes128, aes_ext, aria, ascon, blake2s, camellia, chacha, des, feal8, gift, hight, kasumi,
-    keccak, kuznyechik, magma, misty1, present128, present80, rc4, seed, serpent, sha1_compress,
-    sha256_compress, simon, skinny, skipjack, sm4, speck, square, toyspn,
+    keccak, kuznyechik, magma, misty1, present128, present80, rc4, rc5, seed, serpent, sha1_compress,
+    sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish256, toyspn,
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -229,11 +229,13 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "gift128" => return with_default(gift::gift128()),
         "hight" => return with_default(hight::hight()),
         "seed" => return with_default(seed::seed()),
+        "rc5" => return with_default(rc5::rc5()),
         "kasumi" => return with_default(kasumi::kasumi()),
         "serpent128" | "serpent128-repo" => return with_default(serpent::serpent128()),
         "sm4" => return with_default(sm4::sm4()),
         "square" => return with_default(square::square()),
         "rc4" => return with_default(rc4::rc4()),
+        "threefish256" => return with_default(threefish256::threefish256()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
         "magma" => return with_default(magma::magma()),
