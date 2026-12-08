@@ -56,6 +56,14 @@ pub struct HyperellipticCurve {
     /// see [`HyperellipticCurve::fast_degree_one_places`]). Same places, same
     /// random draws; off by default.
     fast_places: Cell<bool>,
+    /// Test whether a reduced divisor's Mumford `u(x)` is `1`-smooth with the
+    /// discriminant-accelerated [`Poly::is_1_smooth_fast`] instead of the
+    /// generic squarefree + distinct-degree Frobenius (`--fast-smooth`). The
+    /// same accept/reject decision and no random draws, so the relations, the
+    /// logarithm and the counted group operations are identical; only the
+    /// field operations and time of the per-trial smoothness test change.
+    /// Off by default.
+    fast_smooth: Cell<bool>,
 }
 
 /// A reduced Mumford divisor `(u, v)`.
@@ -137,6 +145,7 @@ impl HyperellipticCurve {
             genus: g as u32,
             ops: Cell::new(0),
             fast_places: Cell::new(false),
+            fast_smooth: Cell::new(false),
         })
     }
 
@@ -214,6 +223,25 @@ impl HyperellipticCurve {
             && k.is_prime_field()
             && k.is_odd()
             && k.q_u64().is_some()
+    }
+
+    /// Switch the per-trial `1`-smoothness test of the decomposition relation
+    /// path to [`Poly::is_1_smooth_fast`] (see [`Self::fast_smooth_applies`]).
+    pub fn set_fast_smooth(&self, on: bool) {
+        self.fast_smooth.set(on);
+    }
+
+    /// Whether the fast `1`-smoothness test is on and applies to this curve:
+    /// `y² = f(x)` over a prime field `F_p` of odd characteristic with
+    /// `p >= 5` (the discriminant classification of degree-2 and degree-3
+    /// polynomials used by [`Poly::is_1_smooth_fast`]). A no-op otherwise.
+    pub fn fast_smooth_applies(&self) -> bool {
+        let k = &self.field;
+        self.fast_smooth.get()
+            && self.h.is_zero()
+            && k.is_prime_field()
+            && k.is_odd()
+            && k.q_u64().is_some_and(|p| p >= 5)
     }
 
     /// The places of degree 1, in the order and with the random draws of the

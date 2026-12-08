@@ -245,6 +245,16 @@ struct IcArgs {
     /// characteristic; a no-op elsewhere. Off by default.
     #[arg(long)]
     fast_places: bool,
+    /// Test whether a reduced divisor's Mumford u(x) is 1-smooth with a
+    /// discriminant-accelerated classifier instead of the generic squarefree +
+    /// distinct-degree Frobenius (x^p mod u): the same accept/reject decision
+    /// for every divisor and the same random draws, so the relations, the
+    /// logarithm and the counted group operations are identical; only the
+    /// field operations and time of the per-trial smoothness test change.
+    /// y^2 = f(x) over a prime field of odd characteristic (p >= 5); a no-op
+    /// elsewhere. Off by default.
+    #[arg(long)]
+    fast_smooth: bool,
     /// With `hec rho`: report the rho cost model only (expected group operations,
     /// measured time per operation and c_J); do not run the walk.
     #[arg(long)]
@@ -508,6 +518,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         decomp_fold14: ic.decomp_fold14,
         restart_comb: ic.restart_comb as usize,
         fast_places: ic.fast_places,
+        fast_smooth: ic.fast_smooth,
         rho_predict_only: ic.rho_predict_only,
         rho_automorphism: ic.rho_automorphism,
     })
