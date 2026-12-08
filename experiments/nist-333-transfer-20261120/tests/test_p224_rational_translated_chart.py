@@ -104,6 +104,23 @@ class FixedMinorLinearAlgebraTests(unittest.TestCase):
         with self.assertRaises((ValueError, ZeroDivisionError)):
             replay.basis(self.rows, 4, 2, "control_basis")
 
+    def test_fixed_minor_inverse_allows_evaluator_row_exchange(self):
+        e = self.field.e
+        reference_rows = [[e(1), e(0)], [e(0), e(1)]]
+        recorder = chart.FixedMinorLinearAlgebra(self.field)
+        recorder.basis(reference_rows, 2, 2, "swap_control")
+        schedule = recorder.finish()
+
+        held_out_rows = [[e(0), e(1)], [e(1), e(0)]]
+        replay = chart.FixedMinorLinearAlgebra(self.field, schedule)
+        self.assertEqual(
+            replay.basis(held_out_rows, 2, 2, "swap_control"),
+            held_out_rows,
+        )
+        entries = replay.finish()
+        self.assertEqual(entries[0]["evaluation_row_swaps"], 1)
+        self.assertTrue(entries[0]["minor_nonzero"])
+
 
 if __name__ == "__main__":
     unittest.main()

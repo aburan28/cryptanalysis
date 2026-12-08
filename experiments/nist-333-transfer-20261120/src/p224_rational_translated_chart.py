@@ -87,6 +87,12 @@ def rank_profile(rows, width, field):
 
 
 def invert_fixed(matrix, field):
+    """Evaluate adj(matrix)/det(matrix) with exact row-pivoted elimination.
+
+    The matrix rows and columns are already fixed by the rational chart.  Row
+    exchanges here are only an evaluation algorithm for that unique rational
+    inverse; they do not select a different minor or change the chart.
+    """
     size = len(matrix)
     if any(len(row) != size for row in matrix):
         raise ValueError("fixed minor is not square")
@@ -95,12 +101,26 @@ def invert_fixed(matrix, field):
         + [field.one if i == j else field.zero for j in range(size)]
         for i, row in enumerate(matrix)
     ]
-    pivot_product = field.one
+    determinant = field.one
+    row_swaps = 0
     for index in range(size):
+        pivot_row = next(
+            (row for row in range(index, size) if augmented[row][index]),
+            None,
+        )
+        if pivot_row is None:
+            raise ZeroDivisionError(
+                f"fixed minor determinant vanished at column {index}"
+            )
+        if pivot_row != index:
+            augmented[index], augmented[pivot_row] = (
+                augmented[pivot_row],
+                augmented[index],
+            )
+            determinant = -determinant
+            row_swaps += 1
         pivot = augmented[index][index]
-        if not pivot:
-            raise ZeroDivisionError(f"fixed minor pivot {index} vanished")
-        pivot_product *= pivot
+        determinant *= pivot
         inverse = pivot.inverse()
         augmented[index] = [value * inverse for value in augmented[index]]
         for row in range(size):
@@ -113,7 +133,7 @@ def invert_fixed(matrix, field):
                 left - scale * right
                 for left, right in zip(augmented[row], augmented[index])
             ]
-    return [row[size:] for row in augmented], pivot_product
+    return [row[size:] for row in augmented], determinant, row_swaps
 
 
 class FixedMinorLinearAlgebra:
@@ -168,11 +188,12 @@ class FixedMinorLinearAlgebra:
         ):
             raise ValueError(f"invalid fixed minor for {label}")
         minor = [[rows[row][column] for column in pivots] for row in selected]
-        inverse, pivot_product = invert_fixed(minor, self.field)
-        entry["reference_minor_value_sha256"] = entry.get(
-            "reference_minor_value_sha256", value_digest(pivot_product)
+        inverse, determinant, row_swaps = invert_fixed(minor, self.field)
+        entry["reference_minor_determinant_sha256"] = entry.get(
+            "reference_minor_determinant_sha256", value_digest(determinant)
         )
         entry["minor_nonzero"] = True
+        entry["evaluation_row_swaps"] = row_swaps
         self.entries.append(entry)
         self.position += 1
         return selected, pivots, inverse
@@ -450,14 +471,40 @@ def replay_worker(task):
             return value
     started = time.perf_counter()
     digest = task["divisor_sha256"]
-    chart, entries = execute_chart(
-        state["ring"],
-        state["residual"],
-        state["base_space"],
-        state["divisors"][task["fixture"]][digest],
-        state["anchor_space"],
-        state["schedules"][task["orientation"]],
-    )
+    try:
+        chart, entries = execute_chart(
+            state["ring"],
+            state["residual"],
+            state["base_space"],
+            state["divisors"][task["fixture"]][digest],
+            state["anchor_space"],
+            state["schedules"][task["orientation"]],
+        )
+    except (ArithmeticError, ValueError, ZeroDivisionError) as exc:
+        result = {
+            **task,
+            "chart_defined": False,
+            "error_type": type(exc).__name__,
+            "error_message": str(exc),
+            "schedule_entry_count": None,
+            "nonzero_minor_count": None,
+            "evaluation_row_swap_count": None,
+            "all_recorded_minors_nonzero": False,
+            "output_rank": None,
+            "ordinary_backend_equal": False,
+            "selected_neighbor_equal": False,
+            "chart_seconds": time.perf_counter() - started,
+            "ordinary_seconds": 0.0,
+            "equality_seconds": 0.0,
+            "cache_hit": False,
+        }
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = cache_path.with_suffix(
+            f".{multiprocessing.current_process().pid}.tmp"
+        )
+        temporary.write_text(json.dumps(result, sort_keys=True) + "\n")
+        temporary.replace(cache_path)
+        return result
     chart_seconds = time.perf_counter() - started
     ordinary_started = time.perf_counter()
     ordinary = state["ordinary_model"].add(
@@ -473,12 +520,16 @@ def replay_worker(task):
             state["candidates"][task["neighbor"]][state["selected"][task["neighbor"]]],
         )
     equality_seconds = time.perf_counter() - equality_started
-    if not agrees or selected_neighbor is False:
-        raise AssertionError(f"fixed-minor replay failed for {task}")
     result = {
         **task,
+        "chart_defined": True,
+        "error_type": None,
+        "error_message": None,
         "schedule_entry_count": len(entries),
         "nonzero_minor_count": sum(row["minor_nonzero"] for row in entries),
+        "evaluation_row_swap_count": sum(
+            row["evaluation_row_swaps"] for row in entries
+        ),
         "all_recorded_minors_nonzero": all(row["minor_nonzero"] for row in entries),
         "output_rank": len(chart),
         "ordinary_backend_equal": agrees,
@@ -514,10 +565,49 @@ def build_certificate(
     anchor_space = values["candidates"]["P"][anchor_digest]
     ordinary_model = km.KhuriMakdisiLarge(ring, values["base_space"])
 
+    input_hashes = dict(values["input_hashes"])
+    for name in (
+        "p224_anchored_kummer_chart.json",
+        "p224_basis_homomorphism.json",
+        "p224_generic_two_lift.json",
+        "p224_translated_kummer_replay.json",
+    ):
+        input_hashes[name] = sha256(artifacts_dir / name)
+    input_hashes[bridge_path.name] = sha256(bridge_path)
+    input_hashes[protocol_path.name] = sha256(protocol_path)
+    v1_protocol_path = ROOT / "P224_RATIONAL_TRANSLATED_CHART_PROTOCOL.md"
+    input_hashes[v1_protocol_path.name] = sha256(v1_protocol_path)
+    input_hashes[source_path.name] = sha256(source_path)
+    reference_state_digest = json_digest(
+        {
+            "format": "nist-p224-rational-translated-reference-cache-v2",
+            "input_sha256": dict(sorted(input_hashes.items())),
+        }
+    )
+
     schedules = {}
     reference_rows = []
     for orientation in ("selected", "alternate"):
         digest = orientation_digest(values["metadata"], "Q", orientation)
+        reference_cache_path = (
+            cache_dir.parent
+            / f"reference-{orientation}-{reference_state_digest[:16]}.json"
+        )
+        if reference_cache_path.is_file():
+            cached = json.loads(reference_cache_path.read_text())
+            if (
+                cached.get("state_digest") == reference_state_digest
+                and cached.get("orientation") == orientation
+                and cached.get("divisor_sha256") == digest
+            ):
+                schedules[orientation] = cached["schedule"]
+                row = dict(cached["reference_row"])
+                row["cache_hit"] = True
+                reference_rows.append(row)
+                report(
+                    f"reference {orientation} schedule loaded from operational cache"
+                )
+                continue
         chart_started = time.perf_counter()
         chart, schedule = execute_chart(
             ring,
@@ -530,16 +620,34 @@ def build_certificate(
         if not ordinary_model.equal(chart, standard):
             raise AssertionError(f"reference {orientation} chart disagrees with ordinary backend")
         schedules[orientation] = schedule
-        reference_rows.append(
-            {
-                "fixture": "Q",
-                "orientation": orientation,
-                "divisor_sha256": digest,
-                "schedule_entry_count": len(schedule),
-                "ordinary_backend_equal": True,
-                "elapsed_seconds": time.perf_counter() - chart_started,
-            }
+        row = {
+            "fixture": "Q",
+            "orientation": orientation,
+            "divisor_sha256": digest,
+            "schedule_entry_count": len(schedule),
+            "ordinary_backend_equal": True,
+            "elapsed_seconds": time.perf_counter() - chart_started,
+            "cache_hit": False,
+        }
+        reference_rows.append(row)
+        reference_cache_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = reference_cache_path.with_suffix(
+            f".{multiprocessing.current_process().pid}.tmp"
         )
+        temporary.write_text(
+            json.dumps(
+                {
+                    "state_digest": reference_state_digest,
+                    "orientation": orientation,
+                    "divisor_sha256": digest,
+                    "schedule": schedule,
+                    "reference_row": row,
+                },
+                sort_keys=True,
+            )
+            + "\n"
+        )
+        temporary.replace(reference_cache_path)
         report(f"reference {orientation} schedule has {len(schedule)} entries")
 
     duplicate_mutation_rejected = False
@@ -555,8 +663,6 @@ def build_certificate(
         )
     except (ArithmeticError, ValueError, ZeroDivisionError):
         duplicate_mutation_rejected = True
-    if not duplicate_mutation_rejected:
-        raise AssertionError("duplicate-column schedule mutation survived")
 
     selected_q_digest = orientation_digest(values["metadata"], "Q", "selected")
     selected_q_divisor = values["divisors"]["Q"][selected_q_digest]
@@ -577,8 +683,6 @@ def build_certificate(
             selected_q_neighbor,
         ),
     )
-    if not coefficient_mutation["rejected"]:
-        raise AssertionError("divisor-coefficient mutation survived")
 
     schedule_swap = {
         "schedules_differ": schedules["selected"] != schedules["alternate"],
@@ -608,21 +712,9 @@ def build_certificate(
             schedule_swap["ordinary_backend_equal"] = False
             schedule_swap["error_type"] = type(exc).__name__
 
-    input_hashes = dict(values["input_hashes"])
-    for name in (
-        "p224_anchored_kummer_chart.json",
-        "p224_basis_homomorphism.json",
-        "p224_generic_two_lift.json",
-        "p224_translated_kummer_replay.json",
-    ):
-        input_hashes[name] = sha256(artifacts_dir / name)
-    input_hashes[bridge_path.name] = sha256(bridge_path)
-    input_hashes[protocol_path.name] = sha256(protocol_path)
-    input_hashes[source_path.name] = sha256(source_path)
-
     state_digest = json_digest(
         {
-            "format": "nist-p224-rational-translated-chart-cache-v1",
+            "format": "nist-p224-rational-translated-chart-cache-v2",
             "input_sha256": dict(sorted(input_hashes.items())),
             "schedules": schedules,
         }
@@ -675,13 +767,15 @@ def build_certificate(
             values["candidates"]["two_P"][selected["two_P"]],
         ),
     )
-    if not anchor_mutation["rejected"]:
-        raise AssertionError("anchor-sign mutation survived")
-
     checks = {
         "selected_and_alternate_schedules_recorded": set(schedules) == {"selected", "alternate"},
-        "all_24_candidate_translations_replayed": len(results) == 24,
-        "all_recorded_minors_nonzero": all(row["all_recorded_minors_nonzero"] for row in results),
+        "all_24_candidate_translation_tasks_completed": len(results) == 24,
+        "all_24_candidate_translations_replayed": (
+            sum(row["chart_defined"] for row in results) == 24
+        ),
+        "all_recorded_minors_nonzero": all(
+            row["all_recorded_minors_nonzero"] for row in results
+        ),
         "all_fixed_minor_outputs_rank_14": all(row["output_rank"] == 14 for row in results),
         "all_fixed_minor_outputs_equal_ordinary_backend": all(row["ordinary_backend_equal"] for row in results),
         "all_12_selected_outputs_equal_frozen_neighbor": sum(row["selected_neighbor_equal"] is True for row in results) == 12,
@@ -689,12 +783,11 @@ def build_certificate(
         "anchor_sign_mutation_rejected": anchor_mutation["rejected"],
         "divisor_coefficient_mutation_rejected": coefficient_mutation["rejected"],
     }
-    if not all(checks.values()):
-        raise AssertionError(f"rational chart checks failed: {[k for k,v in checks.items() if not v]}")
+    passed = all(checks.values())
 
     elapsed = time.perf_counter() - started
     return {
-        "format": "nist-p224-rational-translated-chart-v1",
+        "format": "nist-p224-rational-translated-chart-v2",
         "curve": "P-224",
         "standing": "producer-unverified",
         "input_sha256": dict(sorted(input_hashes.items())),
@@ -721,6 +814,7 @@ def build_certificate(
             "schedule_swap": schedule_swap,
         },
         "checks": checks,
+        "passed": passed,
         "cache": {
             "operational_only": True,
             "state_digest": state_digest,
@@ -733,7 +827,8 @@ def build_certificate(
             "equality_worker_sum": sum(row["equality_seconds"] for row in results),
         },
         "measured_wall_seconds": elapsed,
-        "rational_translated_class_formula_verified_on_recorded_open_charts": True,
+        "rational_translated_class_formula_verified_on_reference_open_charts": True,
+        "single_reference_chart_full_panel_verified": passed,
         "flattened_rational_coordinate_formula_verified": False,
         "source_only_signed_map_verified": False,
         "exceptional_atlas_constructed": False,
@@ -754,7 +849,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bridge", type=Path, default=ROOT / "artifacts" / "p224_destination_weil_bridge.json")
     parser.add_argument("--artifacts-dir", type=Path, default=ROOT / "artifacts")
-    parser.add_argument("--protocol", type=Path, default=ROOT / "P224_RATIONAL_TRANSLATED_CHART_PROTOCOL.md")
+    parser.add_argument(
+        "--protocol",
+        type=Path,
+        default=ROOT / "P224_RATIONAL_TRANSLATED_CHART_PROTOCOL_V2.md",
+    )
     parser.add_argument("--local-cache-dir", type=Path, default=ROOT / "runs" / "rational-translated-chart" / "local-cache")
     parser.add_argument("--jobs", type=int, default=6)
     parser.add_argument("--progress", action="store_true")
@@ -770,6 +869,8 @@ def main():
     )
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"out": str(args.out), "checks": result["checks"], "cache": result["cache"], "measured_wall_seconds": result["measured_wall_seconds"]}, indent=2, sort_keys=True))
+    if not result["passed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
