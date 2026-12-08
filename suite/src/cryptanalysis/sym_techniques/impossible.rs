@@ -682,6 +682,11 @@ pub(crate) fn build_pipeline(
         match l {
             Layer::AddRoundKey { .. } | Layer::AddConst { .. } => {}
             Layer::Arx { .. } => unreachable!(),
+            Layer::SboxLookup { .. } => {
+                return inapplicable(
+                    "SboxLookup layers are not supported by the impossible-differential analysis",
+                )
+            }
             Layer::SboxParallel {
                 sbox,
                 width_bits,

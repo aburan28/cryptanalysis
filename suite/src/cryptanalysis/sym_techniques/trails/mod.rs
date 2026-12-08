@@ -171,6 +171,12 @@ impl TrailModel {
                             p.name
                         )));
                     }
+                    Layer::SboxLookup { .. } => {
+                        return Err(TrailError::Unsupported(format!(
+                            "{}: SboxLookup layers are not trail-searchable here",
+                            p.name
+                        )));
+                    }
                     Layer::SboxParallel {
                         sbox,
                         width_bits,
