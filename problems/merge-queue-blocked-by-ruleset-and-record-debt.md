@@ -73,6 +73,17 @@ them; `records=fail` additionally holds the other 15.
   the 706 cited raw objects exist in S3 — i.e. whether the debt is repairable
   by manifest marking — or the data is lost); ruleset administration (not
   agent-side).
+- **Local repairability checked (2026-12-08, recording host):** the cited raw
+  files are NOT on this machine either —
+  `suite/docs/ic/runs/m31-e2e-20261127/` exists (RESULTS.json, REPORT.md, the
+  m2 protocol/runner files, tracked in Git) but the cited `m2/raw/` subtree is
+  absent; `benchmarks/20261121-mitm-coset-filter-ratchet/` is absent entirely;
+  `benchmarks/20261127-m31-e2e/` holds only rendered artifacts (SVG/PNG/PDF),
+  not cited raw data. Combined with the absent `ARTIFACTS_AWS_*` credentials
+  (local profile 403s on the artifact store), the records debt is unreachable
+  from this machine by every sanctioned route (`benchrec.py upload` and
+  `artifacts.py push` both need the files). The owner's options: recover the
+  raw files from the original run hosts, or repair the records another way.
 - **What this evidence does not establish:** it does not establish that the raw
   objects are absent from S3 (unverifiable from here); it does not establish
   the intent behind the ruleset change; it does not establish that the 8+1
