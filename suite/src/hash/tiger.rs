@@ -1105,7 +1105,7 @@ fn key_schedule(x: &mut [u64; 8]) {
     x[7] = x[7].wrapping_sub(x[6] ^ 0x0123_4567_89AB_CDEF);
 }
 
-fn compress(state: &mut [u64; 3], block: &[u8; 64]) {
+pub(crate) fn compress(state: &mut [u64; 3], block: &[u8; 64]) {
     let mut x = [0u64; 8];
     for i in 0..8 {
         x[i] = u64::from_le_bytes(block[i * 8..i * 8 + 8].try_into().unwrap());
@@ -1194,6 +1194,24 @@ impl Tiger {
         }
         out
     }
+}
+
+/// MD-Damgård padding for the ORIGINAL Tiger variant (pad byte `0x01`) of a
+/// message of the given total byte length: `0x01 || zeroes to 56 mod 64 ||
+/// 8-byte little-endian length field`, matching exactly what
+/// [`Tiger::update`]/[`Tiger::finalize`] accumulate (`bit_len` counts
+/// bits, per the published Anderson–Biham vectors the module's tests pin).
+/// Shared with the `MerkleDamgardHash` adapter so the two cannot drift.
+/// Tiger2 (pad byte `0x00`, zeroed length field) is a different padding and
+/// is not covered here.
+pub(crate) fn tiger_pad(message_bytes: usize) -> Vec<u8> {
+    let bit_len = (message_bytes as u64).wrapping_mul(8);
+    let mut pad = vec![0x01u8];
+    while (message_bytes + pad.len()) % 64 != 56 {
+        pad.push(0x00);
+    }
+    pad.extend_from_slice(&bit_len.to_le_bytes());
+    pad
 }
 
 /// One-shot Tiger (1995, padding byte `0x01`).
