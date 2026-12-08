@@ -355,8 +355,11 @@ why the attack only wins when `p-1` has a divisor near `sqrt(p)`.
 `ca_cheon_best_divisor` picks the divisor minimising the cost.
 Measured against rho on the same instance: 1.9x fewer group operations at
 32 bits, 4.2x at 40 bits, 18.6x at 48 bits (see BENCHMARKS.md).  The
-`d | p+1` variant (which needs `F_{p^2}` exponent arithmetic) is not
-implemented.
+`d | p+1` variant (which needs `F_{p^2}` exponent arithmetic) **is**
+implemented: `ca_cheon_solve_p_plus_1` (guard `2d < p`, covering the
+cryptanalytic regime where the auxiliary sequence is much shorter than the
+group order), with `ca_cheon_make_instance_p_plus_1` as the
+tests/benchmarks instance helper.
 
 ## Index calculus in `(Z/pZ)^*` (`ca_indexcalc.h`)
 

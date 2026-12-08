@@ -44,10 +44,12 @@
 //! how the cost grows.
 //!
 //! **Isn't**: an MILP/SAT-based trail search, a 7-round
-//! Demirci-Selçuk meet-in-the-middle, a mixture-differential
-//! distinguisher, or the biclique attack. Those rely on automated
-//! tooling and large-state structures that would dwarf the rest of the
-//! cryptanalysis module. They are tracked in `docs/DEFERRED.md`.
+//! Demirci-Selçuk meet-in-the-middle, or a mixture-differential
+//! distinguisher — those rely on automated tooling and large-state
+//! structures that would dwarf the rest of the cryptanalysis module.
+//! They are tracked in `docs/DEFERRED.md` (D-1..D-3). The biclique
+//! attack **is** implemented (`biclique.rs`, BKR 2011 full-round AES;
+//! historically deferred, see `docs/DEFERRED.md` D-4).
 
 pub mod algebraic;
 pub mod biclique;
