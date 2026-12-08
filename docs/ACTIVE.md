@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Support arbitrary-width Shor coordinate values (Codex, started 2026-12-07, branch codex/shor-unbounded-coordinates-20261207): replace the fixed 521-bit coordinate representation and verify mixed addition across wider inputs. [pcc:unverified]
+
 - [ ] Complete fixture custody, focused CI, and evidence closeout for the exact F5 plane-quartic Picard transfer mirror (Codex, started 2026-12-07, branch codex/plane-quartic-transfer-custody-closeout-20261207, PRs #2398, #2400, and main-target successor #2402): #2398 landed the exact producer modules before the custody checks; automation merged #2400 into the old feature base despite draft/do-not-merge; focused code-head run 47945472609 passed at f7e98b16e5f1dc10a3621f3645875045ebd83788 and documentation-complete run 47947469586 passed at d51b597d971005b09f602beaef88dfd8dce5ccab. Same-implementation custody only; no independent divisor-map oracle, benchmark, PCC, cryptanalytic-advantage, nonexistence, or solver claim. [pcc:unverified]
 
 - [ ] Native ECC2K-130 pair-table decomposition (Codex, started 2026-12-07, branch feat/ecc2k130-native-decompose)
