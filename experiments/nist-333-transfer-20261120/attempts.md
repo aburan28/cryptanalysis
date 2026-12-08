@@ -228,6 +228,17 @@
     polynomial model also has full training rank and exact training replay,
     but fails all 24 held-out coordinates. Both are preserved as negative
     certificates; neither is a global formula. [pcc:unverified]
+37. The preregistered shared-denominator weight-four rung used two new training
+    fixtures and four fresh heldouts, excluding the four previously exposed
+    heldouts. Six exact Tian systems produced 72 verified roots and 12
+    divisor-sign candidates; six exact Khuri--Makdisi additions selected all
+    six signs before fitting. The combined 90-by-91 matrix has rank 90 and
+    nullity one, its denominator is nonzero on every sample, and all 90
+    training coordinates replay, but all 24 fresh-heldout coordinates
+    mismatch. The rung is rejected. After three independent low-degree
+    rejections, the next goal is a symbolic saturated Tian graph or rigorous
+    formula-degree bound, not another empirical degree escalation.
+    [pcc:unverified]
 
 ## Reconstruction work that remains
 

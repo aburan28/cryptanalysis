@@ -70,9 +70,12 @@
           "artifacts/p224_interpolation_destination_orientation.json: 12 exact relations uniquely orient 17 fixtures, with held-out signs selected before interpolation",
           "artifacts/p224_weight_three_interpolation.json: rank-13/nullity-one fits replay all training coordinates but reject all 24 held-out coordinates",
           "artifacts/p224_weight_four_polynomial_interpolation.json: full-rank unique fits replay all training coordinates but reject all 24 held-out coordinates",
+          "artifacts/p224_weight_four_rational_root_acquisition.json: all 72 fresh-rung roots replay and form 12 divisor-sign candidates",
+          "artifacts/p224_weight_four_rational_destination_orientation.json: 6 more exact relations uniquely orient 23 total fixtures before fitting",
+          "artifacts/p224_weight_four_rational_interpolation.json: one rank-90/nullity-1 shared-denominator model replays all training coordinates but rejects all 24 fresh held-out coordinates",
           "artifacts/p224_unlabelled_bitangents.json: 28 recovered lines"
         ],
-        "scope": "seventeen generic source fixtures have exactly oriented signed effective divisors; the frozen 13+4 split rejects both the weight-three rational and weight-four polynomial models on all held-out coordinates, while a higher rational model, exceptional points, transpose, and dual composition remain untested"
+        "scope": "twenty-three generic source fixtures have exactly oriented signed effective divisors; three frozen low-degree models each replay their training data and fail all 24 applicable held-out coordinates, so a symbolic graph-ideal/degree-bound certificate, exceptional points, transpose, and dual composition remain untested"
       },
       "subgroup_preservation": {
         "state": "supported",
@@ -157,6 +160,8 @@
       "P-224 interpolation identifiability: four selected samples have exact evaluation rank four and do not uniquely determine any of six rational coefficient maps at weighted degree three",
       "P-224 interpolation orientation: 12 exact destination additions select all 13 new signs, including four held-out signs before interpolation",
       "P-224 frozen-rung rejection: both the weight-three rational and weight-four polynomial models replay 78 training coordinates but fail all 24 held-out coordinates",
+      "P-224 fresh-rung acquisition/orientation: 72 more roots form 12 divisor candidates and six exact additions select all six new signs, including four fresh heldouts before fitting",
+      "P-224 shared-denominator rejection: the joint weight-four matrix has rank 90/nullity one, replays all 90 training coordinates, and fails all 24 fresh-heldout coordinates",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
       "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -180,7 +185,7 @@
         "sympy": "1.14.0",
         "timestamp_utc": "2026-11-19T16:46:55Z"
       },
-      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
+      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; SYMPY_GROUND_TYPES=python python src/p224_weight_four_rational_fit.py --out artifacts/p224_weight_four_rational_interpolation.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
     },
     "exploration_boundary": {
       "families": [
@@ -188,8 +193,8 @@
         "Tian normal-Weil-set reconstruction"
       ],
       "parameters": "ell=3 on NIST P-224/P-256",
-      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, 17 signed effective-divisor lifts, 12 exact orientation relations, two frozen interpolation-rung falsifications, generic destination group-law fixtures, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution",
-      "completeness_claim": "P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, 17 finite signed fixtures, and two exact low-weight interpolation rejections only; none for a global signed correspondence, exceptional fibers, transpose, or new destination solver"
+      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, 23 signed effective-divisor lifts, 18 exact orientation relations, three frozen interpolation-rung falsifications, generic destination group-law fixtures, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution",
+      "completeness_claim": "P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, 23 finite signed fixtures, and three exact low-weight interpolation rejections only; none for a global signed correspondence, exceptional fibers, transpose, or new destination solver"
     },
     "composition": {
       "edge_ids": [
@@ -200,8 +205,8 @@
         "generic-effective-divisor-lift",
         "global-signed-divisor-map-unconstructed"
       ],
-      "junction_compatibility": "P-224 quotient curve/descent/marking, Kummer representation, generic bridge, and 17 exactly oriented signed divisor classes are explicit; the frozen 13+4 split rejects weight-three rational and weight-four polynomial interpolation, and a higher rational rung, exceptional fibers, and the transpose are missing",
-      "weakest_open_obligation": "preregister and acquire new fixtures for a higher rational interpolation rung, cover exceptional fibers, then implement the actual-group-law transpose"
+      "junction_compatibility": "P-224 quotient curve/descent/marking, Kummer representation, generic bridge, and 23 exactly oriented signed divisor classes are explicit; three low-degree interpolation models are rejected, and a symbolic graph-ideal certificate, exceptional fibers, and the transpose are missing",
+      "weakest_open_obligation": "derive and certify the symbolic Tian graph ideal or a rigorous formula-degree bound, cover exceptional fibers, then implement the actual-group-law transpose"
     },
     "sources": [
       "https://doi.org/10.1007/s00145-023-09474-2",
@@ -213,13 +218,13 @@
       "https://eprint.iacr.org/2014/346"
     ],
     "open_obligations": [
-      "interpolate and verify an additive global signed source-to-Jacobian divisor map with exceptional charts",
+      "derive and verify a symbolic saturated graph for the signed source-to-Jacobian divisor map with exceptional charts",
       "implement the actual-group-law polarized transpose",
       "check pi^dagger o pi=[3] in the executable representation",
       "supply independent degree-1/2/3 point counts and verify the descended quartic L-polynomial coefficientwise",
       "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed"
     ],
-    "recommended_next_action": "preregister a weight-four rational model with fresh training and held-out fixtures, preserve both low-weight rejection certificates, cover disc(U)*v2*good_pivot=0 with additional charts, then implement the transpose and check pi-dagger*pi=[3]",
+    "recommended_next_action": "stop empirical degree escalation; derive a symbolic saturated graph ideal (or rigorous numerator/denominator degree bound) for the Tian correspondence, cover disc(U)*v2*good_pivot=0 with additional charts, then implement the transpose and check pi-dagger*pi=[3]",
     "official_status_change": "none"
   },
   {
@@ -367,6 +372,8 @@
       "P-224 interpolation identifiability: four selected samples have exact evaluation rank four and do not uniquely determine any of six rational coefficient maps at weighted degree three",
       "P-224 interpolation orientation: 12 exact destination additions select all 13 new signs, including four held-out signs before interpolation",
       "P-224 frozen-rung rejection: both the weight-three rational and weight-four polynomial models replay 78 training coordinates but fail all 24 held-out coordinates",
+      "P-224 fresh-rung acquisition/orientation: 72 more roots form 12 divisor candidates and six exact additions select all six new signs, including four fresh heldouts before fitting",
+      "P-224 shared-denominator rejection: the joint weight-four matrix has rank 90/nullity one, replays all 90 training coordinates, and fails all 24 fresh-heldout coordinates",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
       "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -390,7 +397,7 @@
         "sympy": "1.14.0",
         "timestamp_utc": "2026-11-19T16:46:55Z"
       },
-      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
+      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; SYMPY_GROUND_TYPES=python python src/p224_weight_four_rational_fit.py --out artifacts/p224_weight_four_rational_interpolation.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
     },
     "exploration_boundary": {
       "families": [

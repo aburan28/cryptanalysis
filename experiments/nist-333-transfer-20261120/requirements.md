@@ -23,9 +23,9 @@ existing Kummer-level or theorem-level evidence.
 
 | # | Requested deliverable | Acceptance evidence | Starting state |
 |---:|---|---|---|
-| 1 | Construct the P-224 map `E^3 -> J_C` on the accepted quartic | Exact Tian theta-function basis match; source-image roots; signed effective divisors; interpolated global formulas; held-out and mutation checks | `partial`: 17 source fixtures now have 204 verified ordered roots, 34 rank-14 divisor candidates, and exact signs selected by 12 destination relations. The frozen 13+4 split rejects both the weight-three rational and weight-four polynomial models on all 24 held-out coordinates. A preregistered higher rational rung, global identity, and exceptional charts remain open |
-| 2 | Verify the correspondence end to end | Actual-group-law homomorphism checks; exceptional/projective/closed-point cases; exact selected 27-element kernel; executable `pi^dagger pi=[3]` and `pi pi^dagger=[3]` | `partial`: kernel fibers at Kummer level, conditional polarization theorem, inverse-orbit checks, and 12 exact destination relations orient the complete 17-fixture batch; no global forward/transpose backend or executable composition |
-| 3 | Build practical quartic-Jacobian arithmetic and NIST-subgroup retraction | Rational reference divisor; signed divisor encoding; addition/negation/scalar multiplication; map evaluation; inverse/retraction on fixed NIST-subgroup fixtures | `partial`: an explicit conic base divisor and local exact Khuri–Makdisi backend encode all 34 interpolation candidates at rank 14 and execute the 12-relation orientation graph; general map evaluation, exceptional charts, scalar fixtures, and retraction remain open |
+| 1 | Construct the P-224 map `E^3 -> J_C` on the accepted quartic | Exact Tian theta-function basis match; source-image roots; signed effective divisors; interpolated global formulas; held-out and mutation checks | `partial`: 23 source fixtures now have 276 verified ordered roots, 46 rank-14 divisor candidates, and exact signs selected by 18 destination relations. Three frozen low-degree models each replay all training coordinates and fail all 24 applicable held-out coordinates. A symbolic saturated graph (or rigorous formula-degree bound), global identity, and exceptional charts remain open |
+| 2 | Verify the correspondence end to end | Actual-group-law homomorphism checks; exceptional/projective/closed-point cases; exact selected 27-element kernel; executable `pi^dagger pi=[3]` and `pi pi^dagger=[3]` | `partial`: kernel fibers at Kummer level, conditional polarization theorem, inverse-orbit checks, and 18 exact destination relations orient the complete 23-fixture batch; no global forward/transpose backend or executable composition |
+| 3 | Build practical quartic-Jacobian arithmetic and NIST-subgroup retraction | Rational reference divisor; signed divisor encoding; addition/negation/scalar multiplication; map evaluation; inverse/retraction on fixed NIST-subgroup fixtures | `partial`: an explicit conic base divisor and local exact Khuri–Makdisi backend encode all 46 interpolation candidates at rank 14 and execute the 18-relation orientation graph; general map evaluation, exceptional charts, scalar fixtures, and retraction remain open |
 | 4 | Reconstruct P-256 separately | Independent non-scalar-Frobenius theta reconstruction, descent, marking, bridge, signed roots, and map checks; no P-224 marking reuse | `partial`: local quartic/28-bitangent descent and portable marking-receipt replay pass; exact admitted bridge run and signed map are open |
 | 5 | Search only complexity-changing mechanisms | Either a rigorously typed smaller-base-field transfer preserving the NIST subgroup, or a genus-3 relation algorithm with complete modeled exponent `<1/2`; matched full-cost controls before any performance claim | `open`: standard same-field Tian/Diem route is already refuted against rho |
 | 6 | Independently certify the quotient | Frobenius polynomial of the descended quartic's Jacobian computed independently of theta reconstruction and matched coefficientwise to the polynomial of `E^3` | `partial`: expected polynomial is recorded; independent quartic point counts are open |
@@ -34,11 +34,13 @@ Every row remains [pcc:unverified]. A developer test, generated polynomial
 system, local descent, or merged PR advances only its named interface; it does
 not by itself satisfy the corresponding row.
 
-The signed-fixture ladder now extends to 17 exact source inputs. Twelve
-destination additions orient all thirteen new signs without interpolation,
-including the four held-out signs. The first rational and next polynomial
-interpolation rungs are both rejected by all 24 held-out coordinates. The next
-discriminating gate therefore requires a preregistered higher rational model
-with new fixtures, followed by a second affine divisor chart, exceptional and
-projective fibers, and the same mutation/saturation controls. The transpose
-and both multiplier-three compositions remain later gates.
+The signed-fixture ladder now extends to 23 exact source inputs. Eighteen
+destination additions orient all nineteen non-retained signs without
+interpolation, including both sets of four held-out signs. The weight-three
+rational, weight-four polynomial, and shared-denominator weight-four rational
+models are each rejected by all 24 applicable held-out coordinates after exact
+training replay. Empirical degree escalation now stops: the next discriminating
+gate is a symbolic saturated Tian graph (or rigorous formula-degree bound),
+followed by a second affine divisor chart, exceptional/projective fibers, and
+the same mutation controls. The transpose and both multiplier-three
+compositions remain later gates.
