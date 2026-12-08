@@ -35,6 +35,8 @@ pub(crate) struct VerifiedCampaign {
     pub(crate) db: Connection,
     pub(crate) curve: KoblitzCurve,
     pub(crate) basis: CheckpointBasis,
+    pub(crate) target: BinaryPoint,
+    pub(crate) identity: String,
     pub(crate) points: Vec<BinaryPoint>,
     pub(crate) inverse: Vec<usize>,
     pub(crate) cursor: PairCursor,
@@ -53,7 +55,7 @@ pub(crate) fn open_ecc2k130(path: &Path) -> Result<VerifiedCampaign, String> {
     use num_bigint::BigUint;
     use std::collections::BTreeMap;
 
-    let (curve, _, base) = validated_profile()?;
+    let (curve, target, base) = validated_profile()?;
     let basis = CheckpointBasis::new()?;
     let mut ordered = BTreeMap::new();
     for point in base.points {
@@ -128,6 +130,8 @@ pub(crate) fn open_ecc2k130(path: &Path) -> Result<VerifiedCampaign, String> {
         db,
         curve,
         basis,
+        target,
+        identity,
         points: points.into_iter().map(|(_, point)| point).collect(),
         inverse,
         cursor,
