@@ -284,6 +284,25 @@ pub enum ArxOp {
         /// Second operand register.
         b: usize,
     },
+    /// `dst = a × b mod 2^word_bits` — ordinary modular multiplication:
+    /// multiply the two operand registers as integers and keep the low
+    /// `word_bits` bits of the product (computed in `u128`, so
+    /// `word_bits = 64` cannot overflow). The natural sibling of
+    /// [`ArxOp::MulMod65537`]: the same operand shape, but mod `2^w`
+    /// instead of mod the prime. RC6's `b*(2b+1) mod 2^32` is
+    /// `Mul(b, AddConst(Rotl(b, 1), 1))` — the rotation is the existing
+    /// `Rotl { dst, src, k: 1 }` (×2 mod 2^32), the +1 the existing
+    /// `AddConst`. Not expressible with the existing ops: integer
+    /// multiplication carries (not GF(2)-linear, not Arx). The result
+    /// is masked to the layer's word width like every op.
+    Mul {
+        /// Destination register.
+        dst: usize,
+        /// First operand register.
+        a: usize,
+        /// Second operand register.
+        b: usize,
+    },
 }
 
 /// One layer of a [`Round`].
@@ -612,7 +631,8 @@ impl Primitive {
                         ArxOp::Add { dst, a, b }
                         | ArxOp::Xor { dst, a, b }
                         | ArxOp::And { dst, a, b }
-                        | ArxOp::MulMod65537 { dst, a, b } => (vec![dst, a, b], None),
+                        | ArxOp::MulMod65537 { dst, a, b }
+                        | ArxOp::Mul { dst, a, b } => (vec![dst, a, b], None),
                         ArxOp::Rotl { dst, src, .. }
                         | ArxOp::Shr { dst, src, .. }
                         | ArxOp::Copy { dst, src } => (vec![dst, src], None),
@@ -821,6 +841,14 @@ fn apply_arx(state: &mut [u64], w: usize, ops: &[ArxOp], rks: &[Vec<u64>]) {
                     (x * y) % P // x, y ∈ [1, 65535]: x·y < 2^32
                 };
                 (dst, ((prod & 0xffff) as u64) & m)
+            }
+            ArxOp::Mul { dst, a, b } => {
+                // Ordinary modular multiplication: the low word_bits
+                // bits of the integer product (computed in u128 so
+                // word_bits = 64 cannot overflow).
+                let x = rd(state, a) as u128;
+                let y = rd(state, b) as u128;
+                (dst, ((x * y) as u64) & m)
             }
         };
         set_bits(state, dst * w, w, v);

@@ -99,6 +99,9 @@ impl ArxMachine {
                             if matches!(op, ArxOp::MulMod65537 { .. }) {
                                 return Err(format!("round {i}: modular multiplication"));
                             }
+                            if matches!(op, ArxOp::Mul { .. }) {
+                                return Err(format!("round {i}: multiplication"));
+                            }
                             invertible &= op_invertible(op);
                         }
                         ops.extend_from_slice(o);
@@ -149,10 +152,12 @@ impl ArxMachine {
                     ArxOp::AddConst { dst, value } => st[dst] = st[dst].wrapping_add(value) & m,
                     ArxOp::XorKey { .. } | ArxOp::AddKey { .. } => unreachable!(),
                     // Rejected at build time (round-key operand / dynamic
-                    // rotation / modular multiplication) — never reachable here.
-                    ArxOp::RotlKey { .. } | ArxOp::RotlReg { .. } | ArxOp::MulMod65537 { .. } => {
-                        unreachable!()
-                    }
+                    // rotation / modular multiplication / multiplication) —
+                    // never reachable here.
+                    ArxOp::RotlKey { .. }
+                    | ArxOp::RotlReg { .. }
+                    | ArxOp::MulMod65537 { .. }
+                    | ArxOp::Mul { .. } => unreachable!(),
                 }
             }
         }

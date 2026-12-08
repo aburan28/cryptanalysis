@@ -399,6 +399,15 @@ impl Walk {
                     );
                     regs[dst] = 0;
                 }
+                ArxOp::Mul { dst, .. } => {
+                    self.supported = false;
+                    self.flag(
+                        index,
+                        ks,
+                        FlagKind::Unsupported("Mul (multiplication)".into()),
+                    );
+                    regs[dst] = 0;
+                }
                 ArxOp::XorConst { dst, value } => {
                     let c = value & m;
                     let inv = rotl(c, g, w) == c;
@@ -646,6 +655,9 @@ pub fn rotational_structure_gap(p: &Primitive) -> Option<String> {
             }
             ArxOp::MulMod65537 { .. } => {
                 Some("modular multiplication is not modelled by the static rotational structure")
+            }
+            ArxOp::Mul { .. } => {
+                Some("multiplication is not modelled by the static rotational structure")
             }
             _ => None,
         })
