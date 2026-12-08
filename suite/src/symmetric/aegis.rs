@@ -136,10 +136,10 @@ const C1: [u8; 16] = [
 
 // ── AEGIS-128L ──────────────────────────────────────────────────────────────
 
-type State128L = [[u8; 16]; 8];
+pub(crate) type State128L = [[u8; 16]; 8];
 
 #[inline]
-fn update_128l(s: &mut State128L, m0: &[u8; 16], m1: &[u8; 16]) {
+pub(crate) fn update_128l(s: &mut State128L, m0: &[u8; 16], m1: &[u8; 16]) {
     let s7_new = aes_round(&s[6], &s[7]);
     let s6_new = aes_round(&s[5], &s[6]);
     let s5_new = aes_round(&s[4], &s[5]);
@@ -158,7 +158,7 @@ fn update_128l(s: &mut State128L, m0: &[u8; 16], m1: &[u8; 16]) {
     s[7] = s7_new;
 }
 
-fn init_128l(key: &[u8; 16], nonce: &[u8; 16]) -> State128L {
+pub(crate) fn init_128l(key: &[u8; 16], nonce: &[u8; 16]) -> State128L {
     let kn = xor128(key, nonce);
     let k_c0 = xor128(key, &C0);
     let k_c1 = xor128(key, &C1);
