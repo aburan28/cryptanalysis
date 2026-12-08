@@ -660,10 +660,13 @@ def build_certificate(
     symbolic_graph_path: Path,
     protocol_path: Path,
     replay_receipt_path: Path | None = None,
+    local_cache_dir: Path | None = None,
     progress=None,
 ):
     report = progress or (lambda _message: None)
     started = time.monotonic()
+    if local_cache_dir is not None:
+        local_cache_dir.mkdir(parents=True, exist_ok=True)
     bridge_path = artifacts_dir / "p224_destination_weil_bridge.json"
     additive_source_path = artifacts_dir / "p224_additive_source_fixtures.json"
     symbolic_graph = load_json(
@@ -827,7 +830,73 @@ def build_certificate(
                     "checking equations and rank"
                 )
 
-                local = symmetric_system.evaluate(coordinates, pivot, normalized)
+                local_binding = json_digest(
+                    {
+                        "producer_sha256": sha256(Path(__file__)),
+                        "protocol_sha256": sha256(protocol_path),
+                        "replay_receipt_sha256": (
+                            sha256(replay_receipt_path)
+                            if replay_receipt_path is not None
+                            else None
+                        ),
+                        "root_artifact_sha256": sha256(root_path),
+                        "family": family.name,
+                        "fixture": name,
+                        "divisor_sha256": divisor_digest,
+                        "pivot": pivot,
+                        "normalized_good_image": bridge.encode(normalized),
+                    }
+                )
+                cache_path = (
+                    local_cache_dir
+                    / f"{family.name}-{name.lower()}-{divisor_digest[:12]}.json"
+                    if local_cache_dir is not None
+                    else None
+                )
+                cached = None
+                if cache_path is not None and cache_path.exists():
+                    candidate_cache = json.loads(cache_path.read_text())
+                    if (
+                        candidate_cache.get("format")
+                        == "nist-p224-tian-local-replay-cache-v1"
+                        and candidate_cache.get("binding_sha256") == local_binding
+                        and candidate_cache.get("destination_jacobian_rank") == 6
+                    ):
+                        cached = candidate_cache
+                if cached is None:
+                    local = symmetric_system.evaluate(
+                        coordinates, pivot, normalized
+                    )
+                    if cache_path is not None:
+                        cache_payload = {
+                            "format": "nist-p224-tian-local-replay-cache-v1",
+                            "binding_sha256": local_binding,
+                            "discriminant": bridge.encode(local["discriminant"]),
+                            "h_values": bridge.encode(local["h_values"]),
+                            "destination_jacobian_rank": local["jacobian_rank"],
+                        }
+                        temporary = cache_path.with_suffix(".tmp")
+                        temporary.write_text(
+                            json.dumps(cache_payload, indent=2, sort_keys=True)
+                            + "\n"
+                        )
+                        temporary.replace(cache_path)
+                else:
+                    report(
+                        f"{family.name}/{name}/{divisor_digest[:12]}: "
+                        "loaded hash-bound local replay cache"
+                    )
+                    local = {
+                        "discriminant": bridge.decode_p224(
+                            cached["discriminant"], field
+                        ),
+                        "h_values": lift.decode_vector(
+                            cached["h_values"], field
+                        ),
+                        "jacobian_rank": cached[
+                            "destination_jacobian_rank"
+                        ],
+                    }
                 discriminant = local["discriminant"]
                 v2 = coordinates[5]
                 pivot_value = local["h_values"][pivot]
@@ -1127,6 +1196,7 @@ def main():
         default=ROOT / "artifacts" / "p224_tian_sign_obstruction.json",
     )
     parser.add_argument("--replay-receipt", type=Path)
+    parser.add_argument("--local-cache-dir", type=Path)
     parser.add_argument("--progress", action="store_true")
     args = parser.parse_args()
     if args.import_replay_log is not None:
@@ -1147,6 +1217,7 @@ def main():
         args.symbolic_graph,
         args.protocol,
         replay_receipt_path=args.replay_receipt,
+        local_cache_dir=args.local_cache_dir,
         progress=(
             (lambda message: print(message, file=sys.stderr, flush=True))
             if args.progress

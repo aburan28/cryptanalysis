@@ -69,6 +69,14 @@ separator, and the orientation-swap mutation.  The artifact identifies this
 split explicitly; no claim is upgraded and the raw run remains a diagnostic
 producer log rather than an independent certificate.
 
+The local recomputation may write one ignored, hash-bound cache row after each
+accepted lift.  A row binds the producer source, protocol, execution receipt,
+root artifact, fixture, divisor, pivot, and normalized good image.  On restart,
+only an exact binding match may reuse the encoded local values and rank; all
+divisor decoding, quartic incidence, root-census binding, pair orientation,
+separator, mutation, and final completeness checks still rerun.  Cache rows
+are operational recovery data, not committed evidence.
+
 ## Requirement-to-evidence contract
 
 | Requirement | Acceptance evidence |

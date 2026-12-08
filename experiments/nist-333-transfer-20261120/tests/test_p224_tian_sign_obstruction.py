@@ -117,6 +117,9 @@ class P224TianSignObstructionTests(unittest.TestCase):
                 / "artifacts"
                 / self.artifact["execution_receipt"]["source"]
             ),
+            local_cache_dir=(
+                ROOT / "runs" / "tian-sign-obstruction" / "local-cache"
+            ),
         )
         self.assertEqual(replay, self.artifact)
 
