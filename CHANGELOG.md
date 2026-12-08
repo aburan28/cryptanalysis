@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.55](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.54...cryptanalysis-v0.1.55) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** dynamic rotation ops — ArxOp::RotlKey / RotlReg (IR extension) ([96be560](https://github.com/isogeny-labs/cryptanalysis/commit/96be560b96e9bb36cbe197bc62fab23c0035ea06))
+* **cryptanalysis:** RC5 as a sym_ir Primitive + cipher-registry entry ([44b849c](https://github.com/isogeny-labs/cryptanalysis/commit/44b849c25a13a046e1c03f114a4e95dafa4ce5db))
+
 ## [0.1.54](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.53...cryptanalysis-v0.1.54) (2026-12-08)
 
 
