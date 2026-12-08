@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Verify Frobenius chart decomposition against exact point coordinates and retain degree-control results (Codex, started 2026-12-07, branch research/frobenius-chart-point-control-20261207)
+
 - [ ] Investigate Frobenius-shifted geometric factor-base charts and their decomposition degree (Codex, started 2026-12-07, branch research/frobenius-geometric-charts-20261207, PR #2425)
 
 - [ ] ISD decoding attacks for the code-based PQ schemes (OpenCode, started 2026-12-08, branch feature/isd-decoding-attacks-20261208): the flagship feature gap — `pqc/` implements McEliece, Classic McEliece, BIKE, HQC and SDitH with **zero attack code** (no information-set decoding anywhere). First increment: `suite/src/cryptanalysis/isd.rs` implementing Prange (information-set search over the public generator matrix), Lee-Brickell (information-set + l-subset error search) and Stern (three-partition syndrome collision over a derived parity-check matrix) in GF(2) bit arithmetic, with closed-form expected-trial/operation estimators per scheme, verified against the toy `pqc/mceliece.rs` parameters (m=6, n=32, t=3, k=14 — Prange expectation C(32,3)/C(14,3) ≈ 13.6) by recovering planted error patterns from ciphertexts and checking trial counts against the closed forms; attacks run from the PUBLIC KEY only (no private key, no support), the applicability contract the repo's honesty discipline requires (OpenCode).
