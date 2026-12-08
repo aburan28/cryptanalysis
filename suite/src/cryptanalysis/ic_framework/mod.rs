@@ -69,6 +69,7 @@ pub mod chain_sat;
 pub mod hashed;
 pub mod linalg;
 pub mod mu4_subtract;
+pub mod mu4_subtract_fast;
 pub mod plugins;
 pub mod prime_batch_mitm;
 pub mod rep_join;
@@ -531,10 +532,10 @@ where
         recovered: outcome.recovered,
         verified: outcome.verified && outcome.recovered == Some(planted),
         total_gae,
-        cost_qualification: (oracle.name() == "subtract-mu4").then(|| "partial_counted_cost: μ4 conversion, validation and backend arithmetic are unpriced; total-cost and speedup unknown".to_string()),
+        cost_qualification: (matches!(oracle.name(), "subtract-mu4" | "subtract-mu4-fast")).then(|| "partial_counted_cost: μ4 conversion, validation and backend arithmetic are unpriced; total-cost and speedup unknown".to_string()),
         s,
         rho_s,
-        s_over_rho: rho_s.filter(|_| oracle.name() != "subtract-mu4").map(|rho| s / rho),
+        s_over_rho: rho_s.filter(|_| !matches!(oracle.name(), "subtract-mu4" | "subtract-mu4-fast")).map(|rho| s / rho),
         wall_seconds: started.elapsed().as_secs_f64(),
         collector_wall_seconds,
         exhausted: outcome.recovered.is_none(),

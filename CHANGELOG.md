@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.1.39](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.38...cryptanalysis-v0.1.39) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** MD-adapters for RIPEMD-160 and Tiger — length-extension/Joux/differential-bias reach the rest of the MD zoo ([81a7bf0](https://github.com/isogeny-labs/cryptanalysis/commit/81a7bf05d06026c26a447f13f5cd33edbc26db44))
+
+## [0.1.38](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.37...cryptanalysis-v0.1.38) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** ISD decoding attacks (Prange, Lee-Brickell, Stern) — work PR for [#2422](https://github.com/isogeny-labs/cryptanalysis/issues/2422) ([14d3ab3](https://github.com/isogeny-labs/cryptanalysis/commit/14d3ab3a51763815eddc32eab70a2db89918159a))
+* **cryptanalysis:** ISD decoding attacks (Prange, Lee-Brickell, Stern) for binary codes ([d72b9df](https://github.com/isogeny-labs/cryptanalysis/commit/d72b9dfe9b34dc90cae13bf3be93027277e54b38))
+
 ## [0.1.37](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.36...cryptanalysis-v0.1.37) (2026-12-08)
 
 

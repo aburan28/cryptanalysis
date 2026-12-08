@@ -931,6 +931,15 @@ mod tests {
         assert_eq!(args.experiment.solver, experiment::Solver::Mu4Enumerate);
     }
 
+    #[test]
+    fn run_accepts_fast_mu4_enumeration_solver() {
+        let cli = Cli::try_parse_from(["ic", "run", "--solver", "mu4-enumerate-fast"]).unwrap();
+        let Some(Action::Run(args)) = cli.command else {
+            panic!("expected run command");
+        };
+        assert_eq!(args.experiment.solver, experiment::Solver::Mu4EnumerateFast);
+    }
+
     /// A throwaway repository with one commit whose content names `path`, so two
     /// fixtures made in the same second still have different commits (author set
     /// on the command only, so the process environment is never changed).
