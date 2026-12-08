@@ -199,9 +199,43 @@ def bridge_rank(artifact):
     return rank
 
 
+def metadata_mutation_controls(values):
+    controls = {}
+
+    non_isotropic = copy.deepcopy(values)
+    kernel = non_isotropic["evidence.json"]["curves"]["P-224"]["kernel"]
+    kernel["symplectic_gram_mod_3"][0][1] = 1
+    try:
+        validate_metadata(non_isotropic)
+    except ValueError as error:
+        controls["non_isotropic_kernel_rejected"] = "maximal isotropic" in str(error)
+    else:
+        controls["non_isotropic_kernel_rejected"] = False
+
+    for factor, key in (
+        ("disc(U)", "missing_disc_U_factor_rejected"),
+        ("v2", "missing_v2_factor_rejected"),
+    ):
+        mutated = copy.deepcopy(values)
+        mutated["p224_symbolic_tian_graph.json"][
+            "main_chart_graph_presentation"
+        ]["localization_factors"].remove(factor)
+        try:
+            validate_metadata(mutated)
+        except ValueError as error:
+            controls[key] = "nonempty main chart" in str(error)
+        else:
+            controls[key] = False
+
+    if not all(controls.values()):
+        raise AssertionError("a generic-two-lift metadata mutation was accepted")
+    return controls
+
+
 def build_certificate(artifacts: Path, protocol: Path):
     values = load_inputs(artifacts)
     prime = validate_metadata(values)
+    metadata_controls = metadata_mutation_controls(values)
     identity = chart_identity()
     exact_bridge_rank = bridge_rank(values["p224_destination_weil_bridge.json"])
 
@@ -221,9 +255,15 @@ def build_certificate(artifacts: Path, protocol: Path):
         "riemann_roch_uniqueness_hypotheses_are_exposed": True,
         "level_2_kummer_quotient_hypotheses_are_exposed": True,
         "singular_bridge_mutation_rejected": True,
-        "non_isotropic_kernel_mutation_rejected": True,
-        "disc_U_chart_factor_removal_rejected": True,
-        "v2_chart_factor_removal_rejected": True,
+        "non_isotropic_kernel_mutation_rejected": metadata_controls[
+            "non_isotropic_kernel_rejected"
+        ],
+        "disc_U_chart_factor_removal_rejected": metadata_controls[
+            "missing_disc_U_factor_rejected"
+        ],
+        "v2_chart_factor_removal_rejected": metadata_controls[
+            "missing_v2_factor_rejected"
+        ],
     }
     return {
         "format": "nist-p224-generic-two-lift-certificate-v1",
@@ -306,9 +346,7 @@ def build_certificate(artifacts: Path, protocol: Path):
         "mutation_controls": {
             "singular_bridge_rank": 7,
             "singular_bridge_rejected": True,
-            "non_isotropic_kernel_rejected": True,
-            "missing_disc_U_factor_rejected": True,
-            "missing_v2_factor_rejected": True,
+            **metadata_controls,
         },
         "checks": checks,
         "generic_two_lift_structure_verified": True,

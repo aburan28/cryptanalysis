@@ -308,6 +308,19 @@
     comparison only; it does not certify the generic `{D,-D}` fiber, supply a
     rational formula or exceptional chart, verify the selected kernel in the
     signed backend, or construct the transpose/compositions. [pcc:unverified]
+44. A generic unordered-fiber protocol then removed the finite root census
+    from the degree argument. Exact symbolic expansion gives
+    `omega=-v2*(x1-x2)*(x1-x3)*(x2-x3)` and
+    `omega^2=v2^2*disc(U)`, so the localized divisor chart is the
+    distinct-support, non-collinear locus. Riemann--Roch makes its effective
+    degree-three representative unique, and the decoded rank-eight level-2
+    bridge identifies Tian's good functions with the Kummer inversion
+    quotient. On the dense intersection with the inverse chart away from
+    two-torsion, the symmetric fiber is exactly `{D,-D}` and the ordered fiber
+    has twelve roots. Singular-bridge, non-isotropic-kernel, and missing
+    `disc(U)`/`v2` mutations reject. This remains producer-unverified and does
+    not give a rational sign, exceptional chart, selected-kernel equality in
+    the signed backend, transpose, composition, or speedup. [pcc:unverified]
 
 ## Reconstruction work that remains
 
@@ -327,15 +340,17 @@ input now present in `artifacts/evidence.json`; current status is shown inline:
 6. Gröbner recovery — producer-supplied for those fixtures; formal-point
    interpolation of the global homomorphism remains open;
 7. exceptional-point, generic homomorphism, kernel, and polarized-dual
-   verification — a three-basis actual-group-law replay and fresh finite
-   translated-Kummer replay now pass on the retained 23-fixture lattice only.
+   verification — the generic unordered fiber is now certified as `{D,-D}`;
+   a three-basis actual-group-law replay and fresh translated-Kummer replay pass
+   on the retained 23-fixture lattice, but the rational sign, exceptions,
+   kernel equality in the signed backend, and transpose remain open.
 
 The present artifacts now supply the accepted P-224 finite-field quartic,
 exact normalization audits, descent/marking certificates, a generic bridge,
 23 exact signed effective-divisor pairs, a finite three-basis destination
 group replay, and a fresh finite translated-Kummer execution. The active
-construction blocker is certifying the generic two-lift structure, deriving
-the rational translated-Kummer formula and exceptional atlas, and then
+construction blocker is deriving the rational translated-Kummer sign formula
+and exceptional atlas on top of the generic unordered two-lift theorem, then
 attaching the transpose/composition verification.
 
 Because this specialization starts from `E^3`, the eventual reconstruction must

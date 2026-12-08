@@ -129,6 +129,13 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   misses and no hits. This is not a generic two-lift theorem, rational
   translated-Kummer formula, exceptional chart, selected-kernel certificate,
   transpose, or composition [pcc:unverified];
+- `artifacts/p224_generic_two_lift.json` — theorem-backed generic unordered
+  fiber certificate, independent of the finite Groebner root counts: exact
+  expansion proves `omega^2=v2^2*disc(U)`, the decoded destination bridge has
+  rank eight, and Riemann--Roch plus the level-2 Kummer quotient give exactly
+  `{D,-D}` on a dense main-chart intersection (two invariant divisors, twelve
+  ordered roots). The artifact does not select a rational sign or cover an
+  exceptional chart [pcc:unverified];
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -157,6 +164,9 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
 - `P224_TRANSLATED_KUMMER_REPLAY_PROTOCOL.md` — frozen exact-arithmetic
   contract for evaluating both source candidates against both neighbor signs
   on every retained anchored edge and three mutations.
+- `P224_GENERIC_TWO_LIFT_PROTOCOL.md` — frozen theorem-backed contract for the
+  generic unordered `{D,-D}` fiber, exact chart identity, bridge/polarization
+  gates, and fail-closed scope boundary.
 - `src/marking_descent_receipt.py`, `src/destination_weil_bridge.py`,
   `src/signed_divisor_lift.py`, and `src/polarized_dual_verifier.py` —
   fail-closed producer/verifier
@@ -166,10 +176,10 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   The P-224 marking, generic bridge, exact orbit checks, 23-fixture signed
   acquisition/orientation, localized rank-six replay, and three low-weight
   interpolation falsification tests, derived finite anchored-sign atlas, and
-  fresh finite translated-Kummer replay have now run; the independent generic
-  two-lift proof, rational translated-Kummer formula, exceptional charts, and
-  the forward/transpose NIST correspondence remain unimplemented. P-256
-  remains unrun.
+  fresh finite translated-Kummer replay, and generic unordered two-lift
+  certificate have now run; the rational translated-Kummer sign formula,
+  exceptional charts, and the forward/transpose NIST correspondence remain
+  unimplemented. P-256 remains unrun.
 - `src/p224_jacobian_km.py` — local exact large-model arithmetic specialized
   to the accepted plane quartic. It constructs a degree-eight conic base
   divisor through the canonical degree-three origin and executes exact
@@ -231,6 +241,7 @@ SYMPY_GROUND_TYPES=python python src/p224_tian_sign_obstruction.py --progress --
 SYMPY_GROUND_TYPES=python python src/p224_basis_homomorphism.py --jobs 6 --progress --out artifacts/p224_basis_homomorphism.json
 python src/p224_anchored_kummer_chart.py --out artifacts/p224_anchored_kummer_chart.json
 SYMPY_GROUND_TYPES=python python src/p224_translated_kummer_replay.py --jobs 6 --progress --local-cache-dir runs/translated-kummer/local-cache --out artifacts/p224_translated_kummer_replay.json
+SYMPY_GROUND_TYPES=python python src/p224_generic_two_lift.py --out artifacts/p224_generic_two_lift.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p224_bitangent_recovery.py --out /tmp/p224-bitangent-preflight.json
