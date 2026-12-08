@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Generate executable protocols and public fixtures for the 38 quartic CM and Igusa ECDLP proposals (Codex, started 2026-12-07, branch codex/igusa-cm-experiment-protocols-20261208, PR #2439): freeze inputs, dependencies, outputs, falsifiers, and cost accounting; run feasible controls. [pcc:unverified]
+- [x] Generate machine-readable protocol cards and public fixtures for the 38 quartic CM and Igusa ECDLP proposals plus five coordinate controls (Codex, started 2026-12-07, branch codex/igusa-cm-experiment-protocols-20261208, PR #2439): pinned source, dependencies, outputs, falsifiers, seed streams, and cost boundaries; three existing coordinate test cards run locally. The 38 CM/DLP experiments and two circuit cards require new backends and remain unrun. [pcc:unverified]
 
 - [ ] Implement wide-field Frobenius chart evaluation and held-out degree, coverage, and witness controls (Codex, started 2026-12-07, branch research/wide-frobenius-chart-control-20261207, PR #2436)
 
