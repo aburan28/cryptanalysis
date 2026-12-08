@@ -38,6 +38,7 @@ pub mod skipjack;
 pub mod sm4;
 pub mod speck;
 pub mod square;
+pub mod threefish512;
 pub mod toyspn;
 
 #[cfg(test)]
