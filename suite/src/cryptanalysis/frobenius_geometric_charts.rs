@@ -249,8 +249,11 @@ pub fn evaluate_chart(
     if let Some(error) = verification_error {
         return Err(error);
     }
-    let exhaustive_negative =
-        witness.is_none() && !solver.exhausted && roots.len() < options.max_solutions;
+    // The solver can collapse free variables absent from its reduced system
+    // to one representative. A rejected polynomial root does not rule out
+    // another assignment in that free-variable family lifting to a witness.
+    // With no polynomial roots, on the other hand, there is no such family.
+    let exhaustive_negative = witness.is_none() && !solver.exhausted && roots.is_empty();
     Ok(ChartAttempt {
         witness,
         exhaustive_negative,
@@ -528,7 +531,18 @@ mod tests {
                     expected,
                     "n={n} target={target:?}"
                 );
-                assert!(report.witness.is_some() || report.exhaustive_negative);
+                if report.exhaustive_negative {
+                    assert!(
+                        !expected,
+                        "an exhaustive negative cannot hide a group witness"
+                    );
+                }
+                if !expected && report.roots_checked > 0 {
+                    assert!(
+                        !report.exhaustive_negative,
+                        "rejected roots are inconclusive"
+                    );
+                }
                 assert!(
                     report.verification_ns <= report.solve_ns && report.solve_ns <= report.total_ns
                 );
@@ -600,6 +614,66 @@ mod tests {
             result.charts_total,
             result.inconclusive_charts
         );
+    }
+
+    #[test]
+    #[ignore = "matched-size n=131 exploratory degree-two comparison"]
+    fn ecc2k130_matched_degree_two_control() {
+        use crate::cryptanalysis::ecc2k130_index_calculus as profile;
+        use crate::cryptanalysis::koblitz_groebner::solving_degree;
+        use num_bigint::BigUint;
+        use sha3::{
+            digest::{ExtendableOutput, Update, XofReader},
+            Shake256,
+        };
+        use std::time::Instant;
+        let kc = profile::curve().unwrap();
+        let irr = &kc.curve.irreducible;
+        let make_random = |label: &str| {
+            let mut hash = Shake256::default();
+            hash.update(label.as_bytes());
+            let mut reader = hash.finalize_xof();
+            (0..16)
+                .map(|_| {
+                    let mut bytes = [0u8; 17];
+                    reader.read(&mut bytes);
+                    bytes[16] &= 7;
+                    F2mElement::from_biguint(&BigUint::from_bytes_le(&bytes), 131)
+                })
+                .collect::<Vec<_>>()
+        };
+        let random_v = make_random("crax/frob-chart/dreg-control/v1/left");
+        let random_w = make_random("crax/frob-chart/dreg-control/v1/right");
+        assert_eq!(field_span_dimension(&random_v, 131), 16);
+        assert_eq!(field_span_dimension(&random_w, 131), 16);
+        let (geo_v, geo_w) = geometric_chart(irr, 16, 1).unwrap();
+        let targets = [
+            ("challenge", profile::target(&kc).unwrap()),
+            ("synthetic_3", kc.mul(kc.generator(), &BigUint::from(3u8))),
+            ("synthetic_11", kc.mul(kc.generator(), &BigUint::from(11u8))),
+        ];
+        for (target_name, target) in &targets {
+            let x = match target {
+                BinaryPoint::Affine { x, .. } => x,
+                _ => panic!("invalid target"),
+            };
+            for (arm, v, w) in [
+                ("geometric_same", &geo_v, &geo_v),
+                ("geometric_shift_one", &geo_v, &geo_w),
+                ("unrelated", &random_v, &random_w),
+            ] {
+                let started = Instant::now();
+                let dims = chart_dimensions(v, w, irr);
+                let eqs = mixed_s3_wide(v, w, x, &kc.curve.b, irr).unwrap();
+                let (degree, profiles) = solving_degree(&eqs, 32, 2);
+                let p = profiles
+                    .first()
+                    .expect("degree-two matrix exceeded a limit");
+                println!("target={target_name} arm={arm} sum_dim={} product_dim={} resolved={degree:?} rows={} cols={} rank={} refuted={} pinned={} occurring={} total_ns={}",
+                    dims.0, dims.1, p.rows, p.cols, p.rank, p.refuted, p.vars_determined,
+                    p.vars_occurring, started.elapsed().as_nanos());
+            }
+        }
     }
 
     #[test]

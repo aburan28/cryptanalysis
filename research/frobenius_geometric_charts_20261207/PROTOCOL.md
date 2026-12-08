@@ -130,4 +130,62 @@ cutoff, solver and replay counter and all phase times. Any limit-hit chart
 makes a no-witness scan inconclusive. This is a deliberately small-base
 accounting control; even an exhaustive negative gives no evidence against
 other bases or against challenge solvability. Do not treat its result as a
-held-out yield estimate or as a performance comparison to rho.
+held-out yield estimate or as a performance comparison to rho. [pcc:unverified]
+
+### Wide control outcome at eb9c5fb95
+
+The eight focused Rust tests passed. The exact-field coefficient checks and
+manufactured point replay passed; the repaired n=9 and original n=7 chart
+scans agreed with explicit subgroup point-pair enumeration. The n=7 union
+contains the entire nonzero subgroup, so this is a correctness control rather
+than a meaningful yield result. Among the eight frozen n=9 replacement
+points, seven had a decomposition and one produced an exhaustive negative.
+The five n=131 pilot charts each reported an exhaustive negative at maximum
+built degree 2; those five results do not cover the union. The serial rerun is
+`wide-controls-serial.log`; initial failed fixture output remains recorded
+above. Time fields are unisolated execution observations. [pcc:unverified]
+
+### Correction: rejected roots are inconclusive
+
+The prior paragraph's statement that the n=9 chart scan produced an
+"exhaustive negative" was an evaluator misclassification. The independent
+point-pair enumeration found no witness for that input, but the Boolean solver
+returned roots that failed point verification, and it may collapse free
+variables to one representative. Other assignments in such a family were
+not shown to have been checked. The evaluator now treats a no-witness chart
+with any returned polynomial root as inconclusive; only an untruncated solve
+with zero polynomial roots is classified as an exhaustive negative. This
+correction is required before interpreting a complete union scan.
+
+### Full small-seed public-point chart control at db0dd2b6c
+
+The ignored public-point control ran all 17,161 labelled ordered charts and
+returned no polynomial roots. It built at most degree-2 matrices, performed
+17,161 reductions and no splits, and reported 0 incomplete charts. Total
+unisolated wall time was 10.45 seconds; coefficient construction and solver
+time were approximately 0.630 and 0.484 seconds respectively, with chart setup
+and input validation included in the total. No point replay occurred because
+there were no roots. The raw output is `public-full-union.log`. The earlier
+rejected-root classification defect does not affect this particular output
+because no chart returned a polynomial root. This result concerns only the
+ell=4 seed and this one public point; it is not a wider-base yield result,
+regularity proof or attack advantage. [pcc:unverified]
+
+### Matched-size degree-two control, frozen before execution
+
+Compare ell=16 mixed S3 systems on the exact n=131 field at three public
+point-coordinate inputs: the published challenge target, and synthetic
+control points generated for custody as [3]G and [11]G. The evaluator takes
+only their coordinates. Compare three arms: the geometric seed against
+itself, against its first Frobenius shift, and a pair of deterministic
+unrelated bases. Construct the latter from SHAKE256 bytes, interpreted little
+endian in 17-byte blocks with the high five bits cleared, using the exact
+ASCII domain strings `crax/frob-chart/dreg-control/v1/left` and
+`crax/frob-chart/dreg-control/v1/right`; require both bases to have F2 rank
+16. Fix degree cap 2 and report actual matrix rows, columns, rank, refutation,
+pinned variables, product dimensions and the full construction/profile time.
+An unresolved matrix is not a measured higher solving degree if the builder
+was capped or the result is otherwise inconclusive. These nine cells compare
+particular two-point charts and are not a Frobenius-union yield, a blind
+challenge-solution experiment, or a measured end-to-end advantage. Timing is
+unisolated and descriptive only.
