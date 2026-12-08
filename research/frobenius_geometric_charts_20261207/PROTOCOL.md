@@ -130,4 +130,17 @@ cutoff, solver and replay counter and all phase times. Any limit-hit chart
 makes a no-witness scan inconclusive. This is a deliberately small-base
 accounting control; even an exhaustive negative gives no evidence against
 other bases or against challenge solvability. Do not treat its result as a
-held-out yield estimate or as a performance comparison to rho.
+held-out yield estimate or as a performance comparison to rho. [pcc:unverified]
+
+### Wide control outcome at eb9c5fb95
+
+The eight focused Rust tests passed. The exact-field coefficient checks and
+manufactured point replay passed; the repaired n=9 and original n=7 chart
+scans agreed with explicit subgroup point-pair enumeration. The n=7 union
+contains the entire nonzero subgroup, so this is a correctness control rather
+than a meaningful yield result. Among the eight frozen n=9 replacement
+points, seven had a decomposition and one produced an exhaustive negative.
+The five n=131 pilot charts each reported an exhaustive negative at maximum
+built degree 2; those five results do not cover the union. The serial rerun is
+`wide-controls-serial.log`; initial failed fixture output remains recorded
+above. Time fields are unisolated execution observations. [pcc:unverified]
