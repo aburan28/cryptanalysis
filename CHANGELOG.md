@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.37](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.36...cryptanalysis-v0.1.37) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** ISD decoding attacks (Prange, Lee-Brickell, Stern) for the code-based PQ schemes ([09e7969](https://github.com/isogeny-labs/cryptanalysis/commit/09e7969fbc66c7031750f59c409b7b95c7485399))
+
 ## [0.1.36](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.35...cryptanalysis-v0.1.36) (2026-12-08)
 
 
