@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.44](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.43...cryptanalysis-v0.1.44) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** KASUMI as a sym_ir Primitive + cipher-registry entry ([4980717](https://github.com/isogeny-labs/cryptanalysis/commit/49807179b2af9011927624c2295fdd12d4399a20))
+* **cryptanalysis:** MISTY1 as a sym_ir Primitive + cipher-registry entry ([306df8f](https://github.com/isogeny-labs/cryptanalysis/commit/306df8faac3b128470c5642e3deef751d62f3732))
+* **cryptanalysis:** MISTY1 as a sym_ir Primitive + cipher-registry entry ([668838d](https://github.com/isogeny-labs/cryptanalysis/commit/668838d14ac536ca83f3669467c2c8e33cae477e))
+
 ## [0.1.43](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.42...cryptanalysis-v0.1.43) (2026-12-08)
 
 
