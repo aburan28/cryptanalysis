@@ -45,6 +45,11 @@
 //! | `des` (`-Nr`) | DES (16 rounds; IP in round 1, swap and IP^-1 in the last kept round); the 6-to-4-bit S-boxes are embedded as 6-in 6-out tables with zero high bits |
 //! | `sha1`, `sha1-Nsteps` (1..=80) | SHA-1 compression; the "key" is the 512-bit message block |
 //! | `blake2s` (`-Nr`, `N` in 1..=10) | BLAKE2s compression (`t = 0`, not last); the "key" is the 64-byte message block |
+//! | `feal8` (`-Nr`, `N` in 1..=8) | FEAL-8 (Miyaguchi 1990, 64-bit key); round 1 is the pre-whitening + `R ^= L`, the last round the post-mix + post-whitening — `-Nr` keeps the first `N` rounds as described |
+//! | `square` (`-Nr`, `N` in 1..=8) | SQUARE (FSE 1997; 8 rounds; the last round omits θ — `-Nr` keeps the first `N` rounds as described) |
+//! | `skipjack` (`-Nr`, `N` in 1..=32) | Skipjack (NSA 1993; 32 rounds A^8 B^8 A^8 B^8; no key schedule — the 80-bit key *is* the cryptovariable) |
+//! | `misty1` (`-Nr`, `N` in 1..=9) | MISTY1 (RFC 2994; 9 IR rounds: ek loads + FL pair, FO pair, interleaved FL pairs, final FL pair + output swap) |
+//! | `kasumi` (`-Nr`, `N` in 1..=8) | KASUMI (3GPP TS 35.202; 8 rounds alternating FL/FO; the affine schedule is cipher-internal) |
 //!
 //! A name followed by `-Nr` cuts the primitive's round list to its first `N`
 //! rounds when it has more than `N`; for the fixed-round names above the
@@ -299,6 +304,11 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skinny64-64" if n <= 32 => with_default(skinny::reduced_64_64(n)),
         "des" if n <= 16 => with_default(des::reduced(n)),
         "blake2s" if n <= 10 => with_default(blake2s::rounds(n)),
+        "feal8" if n <= 8 => cut_rounds(feal8::feal8(), n, false).and_then(with_default),
+        "square" if n <= 8 => cut_rounds(square::square(), n, false).and_then(with_default),
+        "skipjack" if n <= 32 => cut_rounds(skipjack::skipjack(), n, false).and_then(with_default),
+        "misty1" if n <= 9 => cut_rounds(misty1::misty1(), n, false).and_then(with_default),
+        "kasumi" if n <= 8 => cut_rounds(kasumi::kasumi(), n, false).and_then(with_default),
         "chacha-w8" | "chacha-w16" | "chacha-w32" if n >= 1 => {
             let w: usize = base["chacha-w".len()..].parse().ok()?;
             with_default(chacha::reduced_width(w, n))
@@ -492,6 +502,16 @@ mod tests {
                 "sha256",
                 "toyspn-5r",
                 "toyspn-present-1r",
+                "feal8",
+                "feal8-3r",
+                "square",
+                "square-3r",
+                "skipjack",
+                "skipjack-4r",
+                "misty1",
+                "misty1-3r",
+                "kasumi",
+                "kasumi-3r",
             ]
             .map(String::from),
         );
@@ -636,7 +656,13 @@ mod tests {
     }
 
     /// Instances of the WP6 families used by the registry and panel tests.
-    const WP6_INSTANCES: [&str; 21] = [
+    ///
+    /// MISTY1 and KASUMI have arms and reduced-round fidelity coverage but
+    /// are deliberately *not* panel instances: their 9-bit `S9` exceeds the
+    /// `division_property` technique's `width <= 8` guard (the technique
+    /// lane must raise and validate width-9 trail search first — recorded
+    /// as a follow-up in the session log).
+    const WP6_INSTANCES: [&str; 24] = [
         "skinny64-128-2r",
         "skinny64-64-2r",
         "skinny128-128-2r",
@@ -658,6 +684,9 @@ mod tests {
         "blake2s-2r",
         "des-3r",
         "camellia128-3r",
+        "feal8-4r",
+        "square-4r",
+        "skipjack-4r",
     ];
 
     /// Every WP6 name resolves, validates, evaluates, and the full-round
@@ -760,6 +789,41 @@ mod tests {
             assert_eq!(eval(&a.0, &k, &[7u8; 16]), eval(&b.0, &k, &[7u8; 16]));
         }
         assert!(primitive_by_name("serpent128-33r").is_none());
+    }
+
+    /// Reduced-round arms of the five new ciphers (FEAL-8, SQUARE,
+    /// Skipjack, MISTY1, KASUMI): `eval(reduced-nr)` equals the first
+    /// `n` rounds of the full description, on fixed and random blocks.
+    #[test]
+    fn wp6_new_ciphers_reduced_fidelity() {
+        use crate::cryptanalysis::sym_ir::primitives::testutil::{rand_vec, rng};
+        use crate::cryptanalysis::sym_ir::{eval, eval_rounds};
+        let cases: [(&str, &str, usize); 5] = [
+            ("feal8", "feal8-4r", 4),
+            ("square", "square-4r", 4),
+            ("skipjack", "skipjack-4r", 4),
+            ("misty1", "misty1-3r", 3),
+            ("kasumi", "kasumi-3r", 3),
+        ];
+        for (full_name, reduced_name, n) in cases {
+            let (full, key) = primitive_by_name(full_name).expect(full_name);
+            let (reduced, rkey) = primitive_by_name(reduced_name).expect(reduced_name);
+            assert_eq!(key, rkey, "{reduced_name}: same default key");
+            assert_eq!(reduced.num_rounds(), n, "{reduced_name}: round count");
+            let mut blocks: Vec<Vec<u8>> = vec![
+                vec![0u8; full.block_bytes()],
+                vec![0xA5; full.block_bytes()],
+            ];
+            let mut r = rng(0x9C0DE);
+            for _ in 0..8 {
+                blocks.push(rand_vec(&mut r, full.block_bytes()));
+            }
+            for block in &blocks {
+                let got = eval(&reduced, &rkey, block);
+                let want = eval_rounds(&full, &key, block, n);
+                assert_eq!(got, want, "{reduced_name} on {block:02x?}");
+            }
+        }
     }
 
     #[test]
