@@ -826,3 +826,132 @@ fn sbox_lookup_eval_and_validation() {
     };
     assert!(bad2.validate().is_err());
 }
+/// `ArxOp::RotlReg` eval fidelity: `dst = src <<< (amount register mod w)`.
+/// A two-round primitive: round 1 rotates the data half (reg 0) by the
+/// amount half (reg 1) into scratch reg 2; round 2 copies the result
+/// into reg 1 so the output block shows it. Hand-pinned: rotl(1, 3) = 8,
+/// and the amount reduces mod w (35 mod 32 = 3).
+#[test]
+fn rotl_reg_eval() {
+    use super::{eval, ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive};
+    let p = Primitive {
+        name: "ROTREG-TEST".into(),
+        block_bits: 64,
+        key_bits: 0,
+        scratch_bits: 32,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![],
+        rounds: vec![
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 32,
+                    ops: vec![ArxOp::RotlReg {
+                        dst: 2,
+                        src: 0,
+                        amt: 1,
+                    }],
+                }],
+            },
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 32,
+                    ops: vec![ArxOp::Copy { dst: 1, src: 2 }],
+                }],
+            },
+        ],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 0,
+            round_key_bits: 0,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    p.validate().expect("the test primitive validates");
+    // data = 1, amount = 3: output = (1, 8).
+    assert_eq!(
+        eval(&p, &[], &[0x01, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00]),
+        vec![0x01, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00]
+    );
+    // amount = 35 reduces mod 32 to 3: output = (1, 8).
+    assert_eq!(
+        eval(&p, &[], &[0x01, 0x00, 0x00, 0x00, 0x23, 0x00, 0x00, 0x00]),
+        vec![0x01, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00]
+    );
+    // data = 0x80000000, amount = 1: rotl = 1.
+    assert_eq!(
+        eval(&p, &[], &[0x00, 0x00, 0x00, 0x80, 0x01, 0x00, 0x00, 0x00]),
+        vec![0x00, 0x00, 0x00, 0x80, 0x01, 0x00, 0x00, 0x00]
+    );
+}
+
+/// `ArxOp::RotlKey` eval fidelity: `dst = src <<< (round-key word mod w)`.
+/// The 32-bit key IS the rotation amount (the CAST5 Kr pattern: a
+/// key-dependent rotation amount); the same two-round shape as the
+/// `RotlReg` test.
+#[test]
+fn rotl_key_eval() {
+    use super::{eval, ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive};
+    let p = Primitive {
+        name: "ROTKEY-TEST".into(),
+        block_bits: 64,
+        key_bits: 32,
+        scratch_bits: 32,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![],
+        rounds: vec![
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 32,
+                    ops: vec![ArxOp::RotlKey {
+                        dst: 2,
+                        src: 0,
+                        round_key: 0,
+                        word: 0,
+                    }],
+                }],
+            },
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 32,
+                    ops: vec![ArxOp::Copy { dst: 1, src: 2 }],
+                }],
+            },
+        ],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 1,
+            round_key_bits: 32,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    p.validate().expect("the test primitive validates");
+    // key = 3 (amount), data = 1: output = (1, 8).
+    assert_eq!(
+        eval(
+            &p,
+            &[0x03, 0x00, 0x00, 0x00],
+            &[0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
+        ),
+        vec![0x01, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00]
+    );
+    // key = 35 reduces mod 32 to 3: output = (1, 8).
+    assert_eq!(
+        eval(
+            &p,
+            &[0x23, 0x00, 0x00, 0x00],
+            &[0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
+        ),
+        vec![0x01, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00]
+    );
+    // key = 8, data = 0x80000000: bit 31 wraps to bit 7 → 0x80.
+    assert_eq!(
+        eval(
+            &p,
+            &[0x08, 0x00, 0x00, 0x00],
+            &[0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00]
+        ),
+        vec![0x00, 0x00, 0x00, 0x80, 0x80, 0x00, 0x00, 0x00]
+    );
+}

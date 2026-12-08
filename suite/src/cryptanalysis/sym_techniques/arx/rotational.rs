@@ -360,6 +360,18 @@ impl Walk {
                     word,
                 } => regs[dst] ^= rk.get(round_key).map_or(0, |v| v[word]),
                 ArxOp::Rotl { dst, src, k } => regs[dst] = rotl(regs[src], k, w),
+                ArxOp::RotlKey {
+                    dst,
+                    src,
+                    round_key,
+                    word,
+                } => {
+                    let amt = rk.get(round_key).map_or(0, |v| v[word]) % w as u64;
+                    regs[dst] = rotl(regs[src], amt as usize, w)
+                }
+                ArxOp::RotlReg { dst, src, amt } => {
+                    regs[dst] = rotl(regs[src], (regs[amt] % w as u64) as usize, w)
+                }
                 ArxOp::Xor { dst, a, b } => regs[dst] = regs[a] ^ regs[b],
                 ArxOp::Copy { dst, src } => regs[dst] = regs[src],
                 ArxOp::And { dst, a, b } => {
@@ -620,6 +632,9 @@ pub fn rotational_structure_gap(p: &Primitive) -> Option<String> {
         ops.iter().find_map(|op| match op {
             ArxOp::Shr { .. } => Some("Shr (logical shift) does not commute with rotation"),
             ArxOp::And { .. } => Some("And (Ch/Maj-style choice) does not commute with rotation"),
+            ArxOp::RotlKey { .. } | ArxOp::RotlReg { .. } => {
+                Some("dynamic rotation is not modelled by the static rotational structure")
+            }
             _ => None,
         })
     }

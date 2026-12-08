@@ -177,6 +177,30 @@ pub enum ArxOp {
         /// Rotation amount in bits.
         k: usize,
     },
+    /// `dst = src <<< (round-key word mod w)` — dynamic rotation whose
+    /// amount comes from a round key (CAST5's Kr subkeys:
+    /// `rotl32(mix, kr)` with the key-dependent `kr & 31`).
+    RotlKey {
+        /// Destination register.
+        dst: usize,
+        /// Source register.
+        src: usize,
+        /// Round-key index.
+        round_key: usize,
+        /// Word index inside the round key (words of the layer's width).
+        word: usize,
+    },
+    /// `dst = src <<< (state register mod w)` — dynamic rotation whose
+    /// amount comes from a state register (RC5: rotate by the other
+    /// half's value mod `w`).
+    RotlReg {
+        /// Destination register.
+        dst: usize,
+        /// Source register.
+        src: usize,
+        /// Register holding the rotation amount.
+        amt: usize,
+    },
     /// `dst = a XOR b`.
     Xor {
         /// Destination register.
@@ -574,6 +598,7 @@ impl Primitive {
                         ArxOp::Rotl { dst, src, .. }
                         | ArxOp::Shr { dst, src, .. }
                         | ArxOp::Copy { dst, src } => (vec![dst, src], None),
+                        ArxOp::RotlReg { dst, src, amt } => (vec![dst, src, amt], None),
                         ArxOp::XorConst { dst, .. } | ArxOp::AddConst { dst, .. } => {
                             (vec![dst], None)
                         }
@@ -586,6 +611,12 @@ impl Primitive {
                             dst,
                             round_key,
                             word,
+                        }
+                        | ArxOp::RotlKey {
+                            dst,
+                            round_key,
+                            word,
+                            ..
                         } => (vec![dst], Some((round_key, word))),
                     };
                     if rs.iter().any(|&r| r >= regs) {
@@ -723,6 +754,22 @@ fn apply_arx(state: &mut [u64], w: usize, ops: &[ArxOp], rks: &[Vec<u64>]) {
         let (dst, v) = match *op {
             ArxOp::Add { dst, a, b } => (dst, rd(state, a).wrapping_add(rd(state, b)) & m),
             ArxOp::Rotl { dst, src, k } => (dst, rotl_w(rd(state, src), k, w)),
+            ArxOp::RotlKey {
+                dst,
+                src,
+                round_key,
+                word,
+            } => (
+                dst,
+                rotl_w(
+                    rd(state, src),
+                    get_bits(&rks[round_key], word * w, w) as usize,
+                    w,
+                ),
+            ),
+            ArxOp::RotlReg { dst, src, amt } => {
+                (dst, rotl_w(rd(state, src), rd(state, amt) as usize, w))
+            }
             ArxOp::Xor { dst, a, b } => (dst, rd(state, a) ^ rd(state, b)),
             ArxOp::And { dst, a, b } => (dst, rd(state, a) & rd(state, b)),
             ArxOp::Shr { dst, src, k } => (dst, if k >= w { 0 } else { rd(state, src) >> k }),
@@ -808,8 +855,9 @@ fn round_keys_needed(p: &Primitive, n: usize) -> usize {
                 Layer::AddRoundKey { round_key, .. } => need = need.max(round_key + 1),
                 Layer::Arx { ops, .. } => {
                     for op in ops {
-                        if let ArxOp::XorKey { round_key, .. } | ArxOp::AddKey { round_key, .. } =
-                            op
+                        if let ArxOp::XorKey { round_key, .. }
+                        | ArxOp::AddKey { round_key, .. }
+                        | ArxOp::RotlKey { round_key, .. } = op
                         {
                             need = need.max(round_key + 1);
                         }
