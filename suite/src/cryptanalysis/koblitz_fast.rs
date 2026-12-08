@@ -2496,7 +2496,7 @@ mod simdaarch64 {
             }
         }
 
-        #[inline(always)]
+        #[inline]
         #[cfg_attr(not(target_feature = "aes"), target_feature(enable = "aes"))]
         unsafe fn mul2(&self, a: uint64x2_t, b: uint64x2_t) -> uint64x2_t {
             let p0 = vreinterpretq_u64_p128(vmull_p64(vgetq_lane_u64(a, 0), vgetq_lane_u64(b, 0)));
