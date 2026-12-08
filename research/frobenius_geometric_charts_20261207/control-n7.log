@@ -1,0 +1,161 @@
+warning: struct `BitSampleIndex` is never constructed
+  --> /tmp/crax-frobenius-chart-control/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:14:19
+   |
+14 | pub(crate) struct BitSampleIndex {
+   |                   ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `signature`, and `contains_exact` are never used
+  --> /tmp/crax-frobenius-chart-control/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:21:19
+   |
+20 | impl BitSampleIndex {
+   | ------------------- associated items in this implementation
+21 |     pub(crate) fn new(
+   |                   ^^^
+...
+79 |     fn signature(&self, point: &Point) -> Option<u32> {
+   |        ^^^^^^^^^
+...
+97 |     pub(crate) fn contains_exact(
+   |                   ^^^^^^^^^^^^^^
+
+warning: `hashed-ecdl-tensor` (lib) generated 2 warnings
+   Compiling cryptanalysis-suite v0.1.0 (/tmp/crax-frobenius-chart-control/suite)
+    Finished `release` profile [optimized] target(s) in 4m 07s
+     Running unittests src/lib.rs (/home/adamburan/cryptanalysis-make-install/suite/target/release/build/cryptanalysis-suite/36e5cb8caa6a6198/out/cryptanalysis_suite-36e5cb8caa6a6198)
+
+running 2 tests
+test cryptanalysis::frobenius_geometric_charts::tests::exact_131_chart_dimensions ... ok
+target=0 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=1 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=2 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=3 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=4 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=5 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=6 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=7 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=8 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=9 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=10 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=11 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=12 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=13 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=14 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=15 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=16 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=17 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=18 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=19 shifts_0_1_2=[Some(2), None, Some(3)]
+target=20 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=21 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=22 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=23 shifts_0_1_2=[None, Some(3), Some(3)]
+target=24 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=25 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=26 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=27 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=28 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=29 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=30 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=31 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=32 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=33 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=34 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=35 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=36 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=37 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=38 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=39 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=40 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=41 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=42 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=43 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=44 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=45 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=46 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=47 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=48 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=49 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=50 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=51 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=52 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=53 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=54 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=55 shifts_0_1_2=[None, Some(3), Some(3)]
+target=56 shifts_0_1_2=[Some(3), Some(2), Some(3)]
+target=57 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=58 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=59 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=60 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=61 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=62 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=63 shifts_0_1_2=[None, Some(3), None]
+target=64 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=65 shifts_0_1_2=[None, Some(3), Some(3)]
+target=66 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=67 shifts_0_1_2=[None, None, Some(3)]
+target=68 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=69 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=70 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=71 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=72 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=73 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=74 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=75 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=76 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=77 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=78 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=79 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=80 shifts_0_1_2=[Some(3), Some(2), Some(3)]
+target=81 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=82 shifts_0_1_2=[Some(3), Some(3), Some(3)]
+target=83 shifts_0_1_2=[Some(3), Some(3), Some(3)]
+target=84 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=85 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=86 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=87 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=88 shifts_0_1_2=[Some(3), Some(2), Some(3)]
+target=89 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=90 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=91 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=92 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=93 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=94 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=95 shifts_0_1_2=[Some(3), Some(2), Some(2)]
+target=96 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=97 shifts_0_1_2=[None, None, Some(3)]
+target=98 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=99 shifts_0_1_2=[None, Some(3), Some(3)]
+target=100 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=101 shifts_0_1_2=[None, None, None]
+target=102 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=103 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=104 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=105 shifts_0_1_2=[Some(2), None, Some(3)]
+target=106 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=107 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=108 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=109 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=110 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=111 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=112 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=113 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=114 shifts_0_1_2=[Some(3), Some(2), Some(2)]
+target=115 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=116 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=117 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=118 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=119 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=120 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=121 shifts_0_1_2=[Some(3), Some(3), Some(3)]
+target=122 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=123 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=124 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=125 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=126 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=127 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+test cryptanalysis::frobenius_geometric_charts::tests::mixed_equations_match_field_arithmetic_and_report_degree_controls ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3930 filtered out; finished in 0.00s
+

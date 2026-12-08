@@ -86,7 +86,10 @@ pub fn mixed_s3(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::binary_ecc::BinaryPoint;
     use crate::cryptanalysis::koblitz_groebner::solving_degree;
+    use crate::cryptanalysis::koblitz_index_calculus::{points_with_x, KoblitzCurve};
+    use num_traits::ToPrimitive;
 
     fn element(bits: u64, n: u32) -> F2mElement {
         F2mElement::from_bit_positions(
@@ -118,6 +121,63 @@ mod tests {
         assert_eq!(chart_dimensions(&v, &w, &irr), (24, 46));
         // z^1..z^16 union z^2,z^4,..,z^32 has 24 exponents;
         // i+2j with 1<=i,j<=16 fills 3..48, hence 46 exponents.
+    }
+
+    #[test]
+    fn all_subgroup_point_coordinates_match_exhaustive_group_addition() {
+        let kc = KoblitzCurve::new(0, 7).expect("K_0 over F_2^7");
+        let irr = &kc.curve.irreducible;
+        let st = FieldStructure::new(7, irr);
+        let r = kc.subgroup_order.to_u64().unwrap();
+        let mut target = BinaryPoint::Infinity;
+        for _ in 1..r {
+            target = kc.add(&target, kc.generator());
+            let target_x = match &target {
+                BinaryPoint::Affine { x, .. } => x,
+                _ => panic!("unexpected identity"),
+            };
+            let mut found = Vec::new();
+            for shift in 0..=2 {
+                let (v, w) = geometric_chart(irr, 2, shift).unwrap();
+                let equations = mixed_s3(&v, &w, target_x, &F2mElement::one(7), &st).unwrap();
+                let mut group_result = false;
+                let mut filtered_result = false;
+                for assignment in 0..16u64 {
+                    let x = value(&v, assignment & 3, 7);
+                    let y = value(&w, assignment >> 2, 7);
+                    let polynomial_pass = equations.iter().all(|eq| {
+                        eq.terms
+                            .iter()
+                            .filter(|m| m.mask & assignment == m.mask)
+                            .count()
+                            % 2
+                            == 0
+                    });
+                    for left in points_with_x(&kc.curve, &x) {
+                        if kc.mul(&left, &kc.subgroup_order) != BinaryPoint::Infinity {
+                            continue;
+                        }
+                        for right in points_with_x(&kc.curve, &y) {
+                            if kc.mul(&right, &kc.subgroup_order) != BinaryPoint::Infinity {
+                                continue;
+                            }
+                            if kc.add(&left, &right) == target {
+                                group_result = true;
+                                if polynomial_pass {
+                                    filtered_result = true;
+                                }
+                            }
+                        }
+                    }
+                }
+                assert_eq!(
+                    filtered_result, group_result,
+                    "target={target:?} shift={shift}"
+                );
+                found.push((group_result, solving_degree(&equations, 4, 4).0));
+            }
+            println!("point={target:?} shift_found_degree={found:?}");
+        }
     }
 
     #[test]
