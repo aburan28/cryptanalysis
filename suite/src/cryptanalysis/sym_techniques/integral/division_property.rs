@@ -502,6 +502,11 @@ pub(super) fn build_netlist_with(
                             ArxOp::Rotl { dst, src, k } => {
                                 (dst, (0..w).map(|b| rg[src][(b + w - k % w) % w]).collect())
                             }
+                            ArxOp::RotlKey { .. } | ArxOp::RotlReg { .. } => {
+                                return Err(IntegralError::Unsupported(
+                                    "dynamic rotation is not supported by the division-property analysis".into(),
+                                ));
+                            }
                             ArxOp::Shr { dst, src, k } => (
                                 dst,
                                 (0..w)
