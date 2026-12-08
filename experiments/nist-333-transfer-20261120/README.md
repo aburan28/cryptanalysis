@@ -113,6 +113,13 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   `45ca874e689680c8ca621f09f0a451be90a09f03644a5e8a63d58670d466ddc9`.
   This is a finite-lattice certificate, not a generic signed map
   [pcc:unverified];
+- `artifacts/p224_anchored_kummer_chart.json` — derived, hash-bound signed
+  anchor atlas: the Kummer collision argument reduces sign ambiguity to
+  `2D=0` or `2A=0`, and coefficient-derived translated edges cover all 23
+  retained fixtures (`+P`: 12, `-P`: 8, `-Q`: 2,
+  `-(P+Q+R)`: 1). All 18 prior exact relation endpoints replay and three
+  frozen mutations fail. No fresh destination arithmetic, generic two-lift
+  proof, or exceptional chart is claimed [pcc:unverified];
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -135,6 +142,9 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   mutation control.
 - `P224_BASIS_HOMOMORPHISM_PROTOCOL.md` — frozen three-basis actual-group-law
   reconstruction and mutation contract for the retained 23-fixture lattice.
+- `P224_ANCHORED_KUMMER_SIGN_PROTOCOL.md` — frozen conditional generic lemma,
+  finite signed-anchor coverage, exception boundary, and three-mutation
+  contract.
 - `src/marking_descent_receipt.py`, `src/destination_weil_bridge.py`,
   `src/signed_divisor_lift.py`, and `src/polarized_dual_verifier.py` —
   fail-closed producer/verifier
@@ -143,9 +153,10 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   dual tool requires a hash-bound actual-group-law correspondence backend.
   The P-224 marking, generic bridge, exact orbit checks, 23-fixture signed
   acquisition/orientation, localized rank-six replay, and three low-weight
-  interpolation falsification tests have now run; a rational odd section,
-  exceptional charts, and the forward/transpose NIST correspondence remain
-  unimplemented. P-256 remains unrun.
+  interpolation falsification tests and the derived finite anchored-sign
+  atlas have now run; the exact translated Kummer comparison, independent
+  generic two-lift proof, exceptional charts, and the forward/transpose NIST
+  correspondence remain unimplemented. P-256 remains unrun.
 - `src/p224_jacobian_km.py` — local exact large-model arithmetic specialized
   to the accepted plane quartic. It constructs a degree-eight conic base
   divisor through the canonical degree-three origin and executes exact
@@ -205,6 +216,7 @@ SYMPY_GROUND_TYPES=python python src/p224_weight_four_polynomial_fit.py --out ar
 SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json
 SYMPY_GROUND_TYPES=python python src/p224_tian_sign_obstruction.py --progress --replay-receipt artifacts/p224_tian_sign_execution_receipt.json --local-cache-dir runs/tian-sign-obstruction/local-cache --out artifacts/p224_tian_sign_obstruction.json
 SYMPY_GROUND_TYPES=python python src/p224_basis_homomorphism.py --jobs 6 --progress --out artifacts/p224_basis_homomorphism.json
+python src/p224_anchored_kummer_chart.py --out artifacts/p224_anchored_kummer_chart.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p224_bitangent_recovery.py --out /tmp/p224-bitangent-preflight.json

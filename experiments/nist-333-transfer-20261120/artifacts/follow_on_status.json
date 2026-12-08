@@ -28,7 +28,8 @@
         "the seven-relation localized Tian graph presentation replays all nineteen selected source/divisor pairs with nonzero disc(U)*v2*h_pivot*G_pivot",
         "all 23 retained localized fibers replay as two distinct rank-six divisor lifts with the same destination Kummer image",
         "the coordinate s1 separates all 23 already oriented finite pairs and orientation swap negates every centered value",
-        "all 23 retained fixtures reconstruct from pi(P), pi(Q), and pi(R) in the actual destination group; every negative matches the alternate lift and both frozen mutations are rejected"
+        "all 23 retained fixtures reconstruct from pi(P), pi(Q), and pi(R) in the actual destination group; every negative matches the alternate lift and both frozen mutations are rejected",
+        "the conditional anchored-Kummer collision lemma reduces ambiguity to 2D=0 or 2A=0, and a coefficient-derived signed-anchor atlas covers all 23 retained fixtures while rejecting three frozen mutations"
       ],
       "destination_bridge_fit_rank": 8,
       "evidence": [
@@ -57,18 +58,22 @@
         "artifacts/p224_weight_four_rational_interpolation.json",
         "artifacts/p224_symbolic_tian_graph.json",
         "artifacts/p224_tian_sign_obstruction.json",
-        "artifacts/p224_basis_homomorphism.json"
+        "artifacts/p224_basis_homomorphism.json",
+        "artifacts/p224_anchored_kummer_chart.json"
       ],
       "factorized_main_chart_graph_presented": true,
+      "finite_anchored_sign_atlas_fixture_count": 23,
+      "finite_anchored_sign_atlas_verified": true,
       "finite_basis_homomorphism_fixture_count": 23,
       "finite_basis_homomorphism_mutations_rejected": true,
       "finite_orientation_separator": "s1",
       "first_rational_rung_training_target": 13,
       "fresh_rung_verified_root_count": 72,
       "generic_sign_selected": false,
+      "generic_two_lift_structure_verified": false,
       "localized_reduced_lift_count": 46,
       "localized_two_lift_fixture_count": 23,
-      "open": "exact factored source coordinates, 23 reduced localized two-lift fibers, and a finite three-basis destination-group reconstruction are now available; the root census remains producer-supplied and a rational odd section, generic sign, exceptional/projective charts, and a transpose remain open",
+      "open": "exact factored source coordinates, 23 reduced localized two-lift fibers, a finite three-basis destination-group reconstruction, and a conditional anchored-Kummer sign rule with complete finite-fixture coverage are now available; the root census remains producer-supplied and an exact translated Kummer chart, generic two-lift proof, exceptional/projective charts, and a transpose remain open",
       "oriented_interpolation_fixture_count": 17,
       "permutation_invariant_samples_ready": true,
       "recovered_unlabelled_bitangent_count": 28,
@@ -98,7 +103,8 @@
         "six additional exact destination relations orient six fresh fixtures, including four fresh-heldout signs selected before interpolation",
         "the factored localized Tian graph replays all nineteen selected source/divisor pairs",
         "23 retained localized fibers replay as reduced two-lift pairs and pass the finite orientation-swap mutation",
-        "all 23 retained fixtures and their negatives pass a three-basis actual-group-law reconstruction; basis-sign and source-coefficient mutations match neither Tian candidate"
+        "all 23 retained fixtures and their negatives pass a three-basis actual-group-law reconstruction; basis-sign and source-coefficient mutations match neither Tian candidate",
+        "all 23 retained fixtures have a coefficient-derived translated-anchor edge and a unique sign under the conditional anchored-Kummer lemma; no fresh destination arithmetic is claimed"
       ],
       "evidence": [
         "artifacts/evidence.json",
@@ -112,12 +118,15 @@
         "artifacts/p224_weight_four_rational_destination_orientation.json",
         "artifacts/p224_symbolic_tian_graph.json",
         "artifacts/p224_tian_sign_obstruction.json",
-        "artifacts/p224_basis_homomorphism.json"
+        "artifacts/p224_basis_homomorphism.json",
+        "artifacts/p224_anchored_kummer_chart.json"
       ],
       "executable_signed_dual_composition_complete": false,
+      "finite_anchored_sign_atlas_fixture_count": 23,
+      "finite_anchored_sign_atlas_verified": true,
       "finite_basis_homomorphism_fixture_count": 23,
       "finite_basis_homomorphism_measured_wall_seconds": 12530.276694150001,
-      "open": "global signed correspondence beyond the finite three-basis fixture lattice, a rational odd section/generic sign, exceptional charts, exact kernel equality in that backend, and both multiplier-three compositions",
+      "open": "global signed correspondence beyond the conditional finite anchored chart, an independently certified generic two-lift graph and exact translated Kummer comparison, exceptional charts, exact kernel equality in that backend, and both multiplier-three compositions",
       "status": "partial"
     },
     "3_practical_jacobian_arithmetic": {
@@ -132,7 +141,8 @@
         "the second Tian lift orbit is encoded and equals the first orbit's destination-group inverse",
         "all eight P/Q/P+Q/2P candidate divisors encode at rank 14 and the selected signs pass exact doubling/addition",
         "all 46 candidates for the 23-fixture interpolation batches encode at rank 14 and eighteen relations select one sign assignment each",
-        "all 23 selected classes are reconstructed from three basis images by exact destination addition/scalar multiplication, and all 23 explicit negatives recover the alternate classes"
+        "all 23 selected classes are reconstructed from three basis images by exact destination addition/scalar multiplication, and all 23 explicit negatives recover the alternate classes",
+        "the derived anchored-sign atlas binds the prior arithmetic to 23 coefficient edges but performs no fresh destination operation"
       ],
       "evidence": [
         "artifacts/p224_jacobian_prerequisites.json",
@@ -146,10 +156,11 @@
         "artifacts/p224_symmetric_ladder.json",
         "artifacts/p224_interpolation_destination_orientation.json",
         "artifacts/p224_weight_four_rational_destination_orientation.json",
-        "artifacts/p224_basis_homomorphism.json"
+        "artifacts/p224_basis_homomorphism.json",
+        "artifacts/p224_anchored_kummer_chart.json"
       ],
       "executed_generic_group_law_receipt": true,
-      "open": "promote the finite three-basis replay to a generic signed group-law chart, independently certify the generic two-lift graph, extend divisor encoding across exceptional charts, certify the global forward map, and implement pi-dagger retraction",
+      "open": "implement the exact translated Kummer comparison for the conditional anchored rule, independently certify the generic two-lift graph, extend divisor encoding across exceptional charts, certify the global forward map, and implement pi-dagger retraction",
       "rational_base_checks_pass": true,
       "reference_backend_measured_wall_seconds": 1874.2645142390002,
       "status": "generic_destination_arithmetic_executed"
@@ -212,7 +223,7 @@
       5,
       6
     ],
-    "scientific_execution_blocker": "the factored weight-54 source formula, 23 reduced localized two-lift fibers, and their finite three-basis homomorphism/sign replay are exact, but the root census remains producer-supplied and a rational odd section/generic sign, exceptional-chart coverage, and an executable transpose correspondence are unavailable",
-    "weakest_open_obligation": "global signed P-224 correspondence and transpose: the 23-fixture three-basis replay now verifies finite homomorphism/sign consistency, so construct a rational odd section or generic signed group-law chart, cover exceptional fixtures, then verify pi-dagger*pi=[3] with actual group laws"
+    "scientific_execution_blocker": "the factored weight-54 source formula, 23 reduced localized two-lift fibers, their finite three-basis homomorphism/sign replay, and a conditional anchored sign atlas are exact, but the root census remains producer-supplied and the translated Kummer formula/generic two-lift proof, exceptional-chart coverage, and an executable transpose correspondence are unavailable",
+    "weakest_open_obligation": "global signed P-224 correspondence and transpose: the anchored-Kummer rule now gives a unique conditional sign and complete 23-fixture coefficient atlas, so implement its translated Kummer formula, independently prove the generic two-lift graph, cover exceptional fixtures, then verify pi-dagger*pi=[3] with actual group laws"
   }
 }

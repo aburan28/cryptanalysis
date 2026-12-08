@@ -284,6 +284,17 @@
     it does not supply a rational odd section, exceptional charts, kernel
     equality, a transpose, or either multiplier-three composition.
     [pcc:unverified]
+42. An anchored-Kummer protocol then froze `A=pi(P)` before scoring the finite
+    lattice. The sign rule compares `K(D+A)` with the source-predicted
+    `K(pi(X+P))`; simultaneous acceptance of `D` and `-D` would force `2D=0`
+    or `2A=0`. A hash-bound derived replay covers all 23 retained coefficient
+    vectors using signed anchors `+P` (12), `-P` (8), `-Q` (2), and
+    `-(P+Q+R)` (1). All 18 prior exact relation endpoints replay and anchor
+    sign, neighbor-step, and isolated-source mutations fail. This reuses prior
+    exact group arithmetic and makes no fresh arithmetic claim. It narrows the
+    global blocker to an independent generic `{D,-D}` certificate, an exact
+    translated Kummer implementation, and exceptional/addition charts before
+    the transpose. [pcc:unverified]
 
 ## Reconstruction work that remains
 
@@ -303,15 +314,16 @@ input now present in `artifacts/evidence.json`; current status is shown inline:
 6. Gröbner recovery — producer-supplied for those fixtures; formal-point
    interpolation of the global homomorphism remains open;
 7. exceptional-point, generic homomorphism, kernel, and polarized-dual
-   verification — a three-basis actual-group-law replay now passes on the
-   retained 23-fixture lattice only.
+   verification — a three-basis actual-group-law replay and conditional
+   anchored-sign atlas now pass on the retained 23-fixture lattice only.
 
 The present artifacts now supply the accepted P-224 finite-field quartic,
 exact normalization audits, descent/marking certificates, a generic bridge,
-23 exact signed effective-divisor pairs, and a finite three-basis destination
-group replay. The active construction blocker is promoting that finite result
-to a generic signed source-to-Jacobian map, exceptional coverage, and its
-transpose/composition verification.
+23 exact signed effective-divisor pairs, a finite three-basis destination
+group replay, and a conditional anchored-Kummer sign atlas. The active
+construction blocker is certifying the generic two-lift structure,
+implementing the translated Kummer comparison and exceptional atlas, and then
+attaching the transpose/composition verification.
 
 Because this specialization starts from `E^3`, the eventual reconstruction must
 also test whether the induced principal polarization is indecomposable; the
