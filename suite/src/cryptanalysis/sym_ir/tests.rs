@@ -1091,3 +1091,99 @@ fn mul_eval() {
         "(2^32+1)^2 ≡ 2^33+1 mod 2^64"
     );
 }
+
+#[test]
+fn load_store_dyn_eval() {
+    use super::{eval, ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive};
+    // block = [idx, src, idx2] (3 bytes, registers 0-2); the table =
+    // 4 cells of 8 bits at bit 24 (registers 3-6); state = 7 registers
+    // = 56 bits. Round 1 stores `src` at `table[idx]`; round 2 loads
+    // `table[idx2]` into register 1 (output byte 1).
+    let p = Primitive {
+        name: "DYN-TEST".into(),
+        block_bits: 24,
+        key_bits: 0,
+        scratch_bits: 32,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![],
+        rounds: vec![
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 8,
+                    ops: vec![ArxOp::StoreDyn {
+                        table_base: 24,
+                        index_reg: 0,
+                        src: 1,
+                        cells: 4,
+                    }],
+                }],
+            },
+            super::Round {
+                layers: vec![Layer::Arx {
+                    word_bits: 8,
+                    ops: vec![ArxOp::LoadDyn {
+                        dst: 1,
+                        table_base: 24,
+                        index_reg: 2,
+                        cells: 4,
+                    }],
+                }],
+            },
+        ],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 0,
+            round_key_bits: 0,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    p.validate().expect("the test primitive validates");
+    let run = |idx: u8, src: u8, idx2: u8| -> u8 {
+        let out = eval(&p, &[], &[idx, src, idx2]);
+        out[1]
+    };
+    assert_eq!(run(1, 0xAB, 1), 0xAB, "write-then-read at the same index");
+    assert_eq!(
+        run(1, 0xAB, 2),
+        0x00,
+        "a different index reads the untouched cell"
+    );
+    assert_eq!(run(3, 0x5C, 3), 0x5C, "the last cell");
+    assert_eq!(run(0, 0xFF, 0), 0xFF, "the first cell");
+}
+
+#[test]
+#[should_panic(expected = "out of bounds")]
+fn store_dyn_out_of_bounds_panics() {
+    use super::{eval, ArxOp, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive};
+    let p = Primitive {
+        name: "DYN-TEST-OBB".into(),
+        block_bits: 24,
+        key_bits: 0,
+        scratch_bits: 32,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![],
+        rounds: vec![super::Round {
+            layers: vec![Layer::Arx {
+                word_bits: 8,
+                ops: vec![ArxOp::StoreDyn {
+                    table_base: 24,
+                    index_reg: 0,
+                    src: 1,
+                    cells: 4,
+                }],
+            }],
+        }],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 0,
+            round_key_bits: 0,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    p.validate().expect("the test primitive validates");
+    // idx = 4 = cells → out of bounds.
+    let _ = eval(&p, &[], &[4, 0xAB, 0]);
+}

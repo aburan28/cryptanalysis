@@ -408,6 +408,23 @@ impl Walk {
                     );
                     regs[dst] = 0;
                 }
+                ArxOp::LoadDyn { dst, .. } => {
+                    self.supported = false;
+                    self.flag(
+                        index,
+                        ks,
+                        FlagKind::Unsupported("LoadDyn (dynamic table load)".into()),
+                    );
+                    regs[dst] = 0;
+                }
+                ArxOp::StoreDyn { .. } => {
+                    self.supported = false;
+                    self.flag(
+                        index,
+                        ks,
+                        FlagKind::Unsupported("StoreDyn (dynamic table store)".into()),
+                    );
+                }
                 ArxOp::XorConst { dst, value } => {
                     let c = value & m;
                     let inv = rotl(c, g, w) == c;
@@ -658,6 +675,9 @@ pub fn rotational_structure_gap(p: &Primitive) -> Option<String> {
             }
             ArxOp::Mul { .. } => {
                 Some("multiplication is not modelled by the static rotational structure")
+            }
+            ArxOp::LoadDyn { .. } | ArxOp::StoreDyn { .. } => {
+                Some("dynamic table addressing is not modelled by the static rotational structure")
             }
             _ => None,
         })
