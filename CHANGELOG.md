@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.46](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.45...cryptanalysis-v0.1.46) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** WP6 panel instances + reduced-round arms for the five new ciphers ([fb18850](https://github.com/isogeny-labs/cryptanalysis/commit/fb188506fa73fdb387acbd15e33de89866deab3a))
+
 ## [0.1.45](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.44...cryptanalysis-v0.1.45) (2026-12-08)
 
 
