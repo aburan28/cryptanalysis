@@ -80,3 +80,54 @@ existing `mixed_s3` symbolic backend is limited to at most 63 field bits. An
 ordinary-coordinate evaluator with independently replayed witnesses, actual
 wide-field encoding, larger held-out controls and charged chart enumeration
 are still needed before using this method in the ECC2K-130 campaign.
+
+## Wide-field and held-out chart control, frozen before execution
+
+Use the exact n=131 polynomial `z^131+z^13+z^2+z+1` and the published
+ECC2K-130 point coordinates. Implement coefficient descent independently of
+the <=63-bit symbolic field backend. On toy fields n=7,11,13 compare every
+coefficient equation against that backend and direct field arithmetic on the
+frozen assignments 0..63, shifts 0,1,2 and target abscissae 1,3,11,21.
+On the exact challenge field compare direct arithmetic at assignments
+0,1,2,2^15,2^16,2^31,0xa5a55a5a,0xffffffff and shifts 0,1,2,65,130.
+Verify a manufactured two-generator witness only as a positive replay
+control; the evaluator receives coordinates and no scalar.
+
+For degree and chart accounting use MatrixF4 capped at degree 3, lowest-free
+splitting, maximum 50000 nodes per chart and no intentional root cap. Search
+all labelled ordered chart pairs on K_0 at n=7 for every nonidentity subgroup
+point, and on n=11 for points generated for custody by indices
+3,5,7,11,13,17,19,23. The evaluator receives only coordinates. Compare to a
+separately enumerated union of subgroup point pairs; test that a zero-chart
+limit does not certify a negative. Preserve each target outcome, chart count,
+roots checked, max degree actually built, reductions, splits, construction,
+solver, replay and total time. The latter is observational, unisolated and
+must not be advertised as an end-to-end speed comparison. On ECC2K-130
+perform only the five stated charts with ell=4 as a small correctness/degree
+control; these are not a complete 131^2-chart run. Save all outputs and
+failures and report cutoff or unresolved systems as inconclusive. This frozen
+control is not a full-size yield measurement or a claim of lower regularity.
+
+### Fixture repair after initial run
+
+The first frozen run reached the n=7 controls and five n=131 chart queries,
+but both held-out tests failed before running n=11 because `KoblitzCurve::new`
+returned `None` for K_0 at n=11. The raw, interleaved failure output is retained
+as `wide-control-initial-failure.log`. Before examining any n=9 outcomes,
+replace that unavailable fixture with the existing K_0/n=9 constructor used
+by the suite; retain every other input and solver setting. The n=9 outcomes
+are a replacement control chosen after the initial run and are labelled as
+such; the originally frozen n=11 experiment was not completed.
+
+### Full chart accounting control, declared after the five-chart pilot
+
+The first run returned five n=131 chart results, so those inputs are not
+held out. To measure the requested chart enumeration, run the ignored
+`public_ecc2k130_full_union_control` on the same public point with ell=4,
+all 131² labelled ordered shifts, and the frozen MatrixF4 limits above.
+Stop early only for a point-verified witness. Report every aggregated chart,
+cutoff, solver and replay counter and all phase times. Any limit-hit chart
+makes a no-witness scan inconclusive. This is a deliberately small-base
+accounting control; even an exhaustive negative gives no evidence against
+other bases or against challenge solvability. Do not treat its result as a
+held-out yield estimate or as a performance comparison to rho.
