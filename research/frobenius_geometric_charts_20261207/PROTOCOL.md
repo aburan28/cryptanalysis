@@ -118,3 +118,16 @@ replace that unavailable fixture with the existing K_0/n=9 constructor used
 by the suite; retain every other input and solver setting. The n=9 outcomes
 are a replacement control chosen after the initial run and are labelled as
 such; the originally frozen n=11 experiment was not completed.
+
+### Full chart accounting control, declared after the five-chart pilot
+
+The first run returned five n=131 chart results, so those inputs are not
+held out. To measure the requested chart enumeration, run the ignored
+`public_ecc2k130_full_union_control` on the same public point with ell=4,
+all 131² labelled ordered shifts, and the frozen MatrixF4 limits above.
+Stop early only for a point-verified witness. Report every aggregated chart,
+cutoff, solver and replay counter and all phase times. Any limit-hit chart
+makes a no-witness scan inconclusive. This is a deliberately small-base
+accounting control; even an exhaustive negative gives no evidence against
+other bases or against challenge solvability. Do not treat its result as a
+held-out yield estimate or as a performance comparison to rho.

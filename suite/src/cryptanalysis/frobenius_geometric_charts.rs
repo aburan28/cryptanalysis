@@ -572,6 +572,37 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "full 131^2-chart public challenge control"]
+    fn public_ecc2k130_full_union_control() {
+        use crate::cryptanalysis::ecc2k130_index_calculus as profile;
+        use crate::cryptanalysis::koblitz_groebner::{SolveOptions, SolverEngine, SplitRule};
+        let kc = profile::curve().unwrap();
+        let target = profile::target(&kc).unwrap();
+        let options = SolveOptions {
+            engine: SolverEngine::MatrixF4 { max_degree: 3 },
+            max_solutions: usize::MAX,
+            node_budget: 50_000,
+            split_rule: SplitRule::LowestFree,
+        };
+        let result = evaluate_union(&kc, &target, 4, &options, None).unwrap();
+        if let Some((p, q)) = &result.witness {
+            assert_eq!(kc.add(p, q), target);
+        }
+        println!("n=131 full_union found={} exhaustive_negative={} charts={}/{} incomplete={} roots={} degree={} reductions={} splits={} construction_ns={} solve_ns={} verify_ns={} total_ns={}",
+            result.witness.is_some(), result.exhaustive_negative, result.charts_attempted,
+            result.charts_total, result.inconclusive_charts, result.roots_checked,
+            result.max_degree_built, result.reductions, result.splits, result.construction_ns,
+            result.solve_ns, result.verification_ns, result.total_ns);
+        assert!(
+            result.witness.is_some() || result.exhaustive_negative,
+            "full scan is inconclusive: {} of {} charts, {} incomplete",
+            result.charts_attempted,
+            result.charts_total,
+            result.inconclusive_charts
+        );
+    }
+
+    #[test]
     fn exact_131_chart_dimensions() {
         let irr = IrreduciblePoly {
             degree: 131,
