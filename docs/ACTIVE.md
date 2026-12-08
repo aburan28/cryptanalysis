@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [x] Audit all six Complex Multiplication notions of smoothness for pure Algebraic Index Calculus on NIST P-256 (`j != 0, 1728`, `D0 != -3, -4`, zero BSGS/rho) across five multi-scale C/PARI-GP tracks (`600/600` local DL checks), Z3 + PARI/GP proof checks (`49/49`), source-bound Lean 4 modules (`20` declarations), and Typst monograph under `research/p256_cm_smoothness_20261205/` (Antigravity, started 2026-12-05, completed 2026-12-08, branch research/p256-cm-smoothness-pure-ic-20261208): all six CM smoothness families are obstructed from sub-baseline pure-IC scaling on P-256. [pcc:unverified]
+
 - [ ] Measure all Frobenius chart shifts at matched 131-bit factor-base size (Codex, started 2026-12-07, branch research/frobenius-all-shifts-20261207)
 
 - [x] Generate machine-readable protocol cards and public fixtures for the 38 quartic CM and Igusa ECDLP proposals plus five coordinate controls (Codex, started 2026-12-07, branch codex/igusa-cm-complete-experiments-20261208, tracking PR #2439 with complete-artifact follow-up): pinned source, dependencies, outputs, falsifiers, seed streams, and cost boundaries; three existing coordinate test cards run locally. The 38 CM/DLP experiments and two circuit cards require new backends and remain unrun. [pcc:unverified]
