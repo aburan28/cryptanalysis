@@ -4,11 +4,12 @@
 //! SQLite read transaction may delay a concurrent writer using rollback-journal
 //! mode; callers should use the campaign's single-writer coordination.
 
-use std::path::Path;
+use std::{collections::HashMap, path::Path};
 
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
 use rusqlite::Connection;
+use sha2::{Digest, Sha256};
 use sha3::{
     digest::{ExtendableOutput, Update, XofReader},
     Shake256,
@@ -22,6 +23,12 @@ use crate::cryptanalysis::koblitz_index_calculus::KoblitzCurve;
 /// A complete, checked pair-table snapshot for repeated exact lookups.
 pub struct PairDecomposer {
     campaign: VerifiedCampaign,
+    transport: OrbitTransport,
+}
+
+struct OrbitTransport {
+    representatives: Vec<BinaryPoint>,
+    columns: Vec<(usize, BigUint)>,
 }
 
 /// The two durable probe streams used by the fixed challenge campaign.
@@ -49,7 +56,11 @@ impl PairDecomposer {
                 "pair table is incomplete; complete pair generation before searching".into(),
             );
         }
-        Ok(Self { campaign })
+        let transport = load_transport(&campaign)?;
+        Ok(Self {
+            campaign,
+            transport,
+        })
     }
 
     /// Resolve a witness index in the checkpoint's factor-base ordering.
@@ -81,6 +92,155 @@ impl PairDecomposer {
             target,
         )
     }
+
+    /// Convert a proper witness into coefficients for the persisted orbit
+    /// representatives, independently checking both point reconstructions.
+    pub fn relation(
+        &self,
+        witness: [usize; 3],
+        target: &BinaryPoint,
+    ) -> Result<Vec<BigUint>, String> {
+        relation_coefficients(
+            &self.campaign.curve,
+            &self.campaign.points,
+            &self.campaign.inverse,
+            &self.transport,
+            witness,
+            target,
+        )
+    }
+}
+
+fn load_transport(campaign: &VerifiedCampaign) -> Result<OrbitTransport, String> {
+    let raw: String = campaign
+        .db
+        .query_row("SELECT value FROM metadata WHERE name='base'", [], |row| {
+            row.get(0)
+        })
+        .map_err(|e| format!("factor-base representatives: {e}"))?;
+    let document: serde_json::Value =
+        serde_json::from_str(&raw).map_err(|e| format!("factor-base metadata: {e}"))?;
+    let encoded = document
+        .get("points")
+        .and_then(|v| v.as_array())
+        .ok_or("invalid factor-base representatives")?;
+    let checksum = hex::encode(Sha256::digest(
+        serde_json::to_vec(encoded).map_err(|e| e.to_string())?,
+    ));
+    if document.get("hash").and_then(|v| v.as_str()) != Some(checksum.as_str()) {
+        return Err("factor-base representative checksum mismatch".into());
+    }
+    let curve = &campaign.curve;
+    let basis = &campaign.basis;
+    let order = &curve.subgroup_order;
+    let mut representatives = Vec::new();
+    let mut lookup: HashMap<String, (usize, BigUint)> = HashMap::new();
+    for item in encoded {
+        let coords = item
+            .as_array()
+            .filter(|a| a.len() == 2)
+            .ok_or("invalid factor-base representative")?;
+        let parse = |v: &serde_json::Value| -> Result<BigUint, String> {
+            let value = v
+                .as_str()
+                .and_then(|s| s.strip_prefix("0x"))
+                .ok_or("invalid representative coordinate")?;
+            BigUint::parse_bytes(value.as_bytes(), 16)
+                .ok_or_else(|| "invalid representative coordinate".into())
+        };
+        let x = parse(&coords[0])?;
+        let y = parse(&coords[1])?;
+        if x.iter_u64_digits().map(u64::count_ones).sum::<u32>() > 2 || x.is_zero() {
+            return Err("representative violates the factor-base recipe".into());
+        }
+        let representative = BinaryPoint::Affine {
+            x: basis.from_coordinates(&x)?,
+            y: basis.from_coordinates(&y)?,
+        };
+        if !curve.curve.is_on_curve(&representative)
+            || curve.mul(&representative, order) != BinaryPoint::Infinity
+        {
+            return Err("factor-base representative is not in the subgroup".into());
+        }
+        let column = representatives.len();
+        let mut point = representative.clone();
+        let mut coeff = BigUint::one();
+        for _ in 0..curve.n {
+            for (signed, value) in [
+                (&point, coeff.clone()),
+                (&point_neg(&point), order - &coeff),
+            ] {
+                let key = basis.point_key(signed)?;
+                if let Some(previous) = lookup.insert(key, (column, value.clone())) {
+                    if previous != (column, value) {
+                        return Err("factor-base orbit transport is inconsistent".into());
+                    }
+                }
+            }
+            point = curve.frobenius(&point);
+            coeff = coeff * &curve.lambda % order;
+        }
+        representatives.push(representative);
+    }
+    if representatives.len() != 14 || lookup.len() != campaign.points.len() {
+        return Err("factor-base orbit coverage is incomplete".into());
+    }
+    let columns = campaign
+        .points
+        .iter()
+        .map(|point| {
+            let key = basis.point_key(point)?;
+            lookup
+                .get(&key)
+                .cloned()
+                .ok_or_else(|| "factor-base orbit point is missing".to_string())
+        })
+        .collect::<Result<_, _>>()?;
+    Ok(OrbitTransport {
+        representatives,
+        columns,
+    })
+}
+
+fn relation_coefficients(
+    curve: &KoblitzCurve,
+    points: &[BinaryPoint],
+    inverse: &[usize],
+    transport: &OrbitTransport,
+    witness: [usize; 3],
+    target: &BinaryPoint,
+) -> Result<Vec<BigUint>, String> {
+    if witness.iter().any(|&i| i >= points.len()) {
+        return Err("relation witness has an invalid index".into());
+    }
+    if inverse[witness[0]] == witness[1]
+        || inverse[witness[0]] == witness[2]
+        || inverse[witness[1]] == witness[2]
+    {
+        return Err("relation witness contains inverse points".into());
+    }
+    let sum = curve.add(
+        &points[witness[0]],
+        &curve.add(&points[witness[1]], &points[witness[2]]),
+    );
+    if sum != *target {
+        return Err("relation witness does not reconstruct the query".into());
+    }
+    let mut row = vec![BigUint::zero(); transport.representatives.len()];
+    for index in witness {
+        let (column, coefficient) = &transport.columns[index];
+        row[*column] = (&row[*column] + coefficient) % &curve.subgroup_order;
+    }
+    let mut reconstructed = BinaryPoint::Infinity;
+    for (representative, coefficient) in transport.representatives.iter().zip(&row) {
+        if !coefficient.is_zero() {
+            reconstructed = curve.add(&reconstructed, &curve.mul(representative, coefficient));
+        }
+    }
+    if reconstructed != *target {
+        return Err("relation coefficients failed orbit reconstruction".into());
+    }
+    Ok(row)
 }
 
 fn make_probe(
@@ -214,6 +374,107 @@ mod tests {
             assert_eq!(probe.b.to_string(), b);
             assert_eq!(basis.point_key(&probe.point).unwrap(), key);
         }
+    }
+
+    #[test]
+    fn transport_matches_python_fixed_campaign_relation() {
+        // Public, deterministic factor-base metadata generated by the Python
+        // engine. The expected row below is calculated independently by it.
+        let saved = r#"{"hash":"46309bf4b37cc8fcd6e4c7eff8b2ff4ba8800d556aaab1f98225c8ee565a0a0b","points":[["0x3","0x7e32fee95522eb4b7e187f8d6d2f1a3b2"],["0xc","0x61dacf8bb088c490af6c3d87d86e1b35e"],["0x30","0x3e5fda720a64689697ba545dca4a78342"],["0x41","0x5841ffe8cd9ed2148c684bc1f95b6f3eb"],["0x48","0x63c56a4725d0da9aeb71f6b59dd7feba5"],["0x60","0x392789853b94b59bf4e8ac1c3ba02dc82"],["0x108","0xd45538f43b35c9fd6dca3b2ab03bcc41"],["0x180","0x1e7cd09c67c9fb5d1ecbd752c0766e21a"],["0x201","0x767b2c2ec56b52d63581f171d907b2c40"],["0x440","0x71fd92354744e704e5ef065f288e7e116"],["0x480","0x13a8752706c44dc6295b2dc0840c7f4e3"],["0xc00","0x76be41b72b823c01f5a97095947378d92"],["0x1002","0xd69bd21492a069b6654d203c36bf985f"],["0x8001","0x11557a950a64e88382bbf8655d53fc8d9"]]}"#;
+        let (curve, target, base) = ecc2k130_index_calculus::validated_profile().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let mut ordered = std::collections::BTreeMap::new();
+        for point in base.points {
+            let key = basis.point_key(&point).unwrap();
+            let (x, y) = key.split_once(':').unwrap();
+            ordered.insert(
+                (
+                    BigUint::parse_bytes(x.as_bytes(), 16).unwrap(),
+                    BigUint::parse_bytes(y.as_bytes(), 16).unwrap(),
+                ),
+                (key.clone(), point),
+            );
+        }
+        let ordered: Vec<_> = ordered.into_values().collect();
+        let indices: HashMap<_, _> = ordered
+            .iter()
+            .enumerate()
+            .map(|(i, (k, _))| (k.clone(), i))
+            .collect();
+        let inverse = ordered
+            .iter()
+            .map(|(_, p)| indices[&basis.point_key(&point_neg(p)).unwrap()])
+            .collect();
+        let points: Vec<_> = ordered.into_iter().map(|(_, p)| p).collect();
+        let db = Connection::open_in_memory().unwrap();
+        db.execute_batch("CREATE TABLE metadata (name TEXT PRIMARY KEY, value TEXT NOT NULL)")
+            .unwrap();
+        db.execute("INSERT INTO metadata VALUES ('base', ?1)", [saved])
+            .unwrap();
+        let campaign = VerifiedCampaign {
+            db,
+            curve,
+            basis,
+            target,
+            identity: String::new(),
+            cursor: crate::cryptanalysis::ecc2k130_checkpoint::PairCursor {
+                i: points.len(),
+                j: points.len(),
+                serial: 0,
+                hash: String::new(),
+            },
+            points,
+            inverse,
+        };
+        let transport = load_transport(&campaign).unwrap();
+        let witness = [0, 2, 4];
+        let query = campaign.curve.add(
+            &campaign.points[0],
+            &campaign.curve.add(&campaign.points[2], &campaign.points[4]),
+        );
+        let row = relation_coefficients(
+            &campaign.curve,
+            &campaign.points,
+            &campaign.inverse,
+            &transport,
+            witness,
+            &query,
+        )
+        .unwrap();
+        let expected = [
+            "0",
+            "0",
+            "0",
+            "438537903978869009677176322287177674543",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "242026829863007917255143807206232310586",
+            "53962472088057254729883789153304676106",
+            "0",
+            "0",
+            "0",
+        ];
+        assert_eq!(
+            row.iter().map(ToString::to_string).collect::<Vec<_>>(),
+            expected
+        );
+        assert!(relation_coefficients(
+            &campaign.curve,
+            &campaign.points,
+            &campaign.inverse,
+            &transport,
+            [0, 1, 2],
+            &query
+        )
+        .is_err());
+        campaign
+            .db
+            .execute("UPDATE metadata SET value='{}' WHERE name='base'", [])
+            .unwrap();
+        assert!(load_transport(&campaign).is_err());
     }
 
     #[test]
