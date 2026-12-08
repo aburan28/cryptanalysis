@@ -657,13 +657,7 @@ mod tests {
     }
 
     /// Instances of the WP6 families used by the registry and panel tests.
-    ///
-    /// MISTY1 and KASUMI have arms and reduced-round fidelity coverage but
-    /// are deliberately *not* panel instances: their 9-bit `S9` exceeds the
-    /// `division_property` technique's `width <= 8` guard (the technique
-    /// lane must raise and validate width-9 trail search first — recorded
-    /// as a follow-up in the session log).
-    const WP6_INSTANCES: [&str; 24] = [
+    const WP6_INSTANCES: [&str; 26] = [
         "skinny64-128-2r",
         "skinny64-64-2r",
         "skinny128-128-2r",
@@ -688,6 +682,8 @@ mod tests {
         "feal8-4r",
         "square-4r",
         "skipjack-4r",
+        "misty1-3r",
+        "kasumi-3r",
     ];
 
     /// Every WP6 name resolves, validates, evaluates, and the full-round
