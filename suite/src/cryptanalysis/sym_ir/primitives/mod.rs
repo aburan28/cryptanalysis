@@ -28,6 +28,7 @@ pub mod simon;
 pub mod skinny;
 pub mod sm4;
 pub mod speck;
+pub mod square;
 pub mod toyspn;
 
 #[cfg(test)]
