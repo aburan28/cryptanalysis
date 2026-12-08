@@ -14,6 +14,7 @@ pub mod blake2s;
 pub mod camellia;
 pub mod chacha;
 pub mod des;
+pub mod feal8;
 pub mod gift;
 pub mod keccak;
 pub mod md5_compress;
