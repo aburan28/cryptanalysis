@@ -38,6 +38,15 @@ def build_status():
     weight_four_polynomial = read(
         "p224_weight_four_polynomial_interpolation.json"
     )
+    weight_four_rational_acquisition = read(
+        "p224_weight_four_rational_root_acquisition.json"
+    )
+    weight_four_rational_orientation = read(
+        "p224_weight_four_rational_destination_orientation.json"
+    )
+    weight_four_rational = read(
+        "p224_weight_four_rational_interpolation.json"
+    )
     return {
         "format": "nist-333-six-owner-obligations-v2",
         "standing": "producer audit; every item remains [pcc:unverified]",
@@ -62,6 +71,9 @@ def build_status():
                     "thirteen new Tian systems yield 156 exact roots and 26 divisor-sign candidate orbits",
                     "twelve exact destination additions orient all thirteen new signs, including all four held-out signs before interpolation",
                     "the frozen weight-three rational and weight-four polynomial rungs both fit all 78 training coordinates and fail all 24 held-out coordinates",
+                    "six fresh Tian systems yield 72 exact roots and 12 divisor-sign candidate orbits",
+                    "six more exact destination additions orient all six fresh fixtures, including four fresh heldout signs before interpolation",
+                    "the joint weight-four shared-denominator model has rank 90/nullity one, fits all 90 training coordinates, and fails all 24 fresh-heldout coordinates",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -84,6 +96,9 @@ def build_status():
                     "artifacts/p224_interpolation_destination_orientation.json",
                     "artifacts/p224_weight_three_interpolation.json",
                     "artifacts/p224_weight_four_polynomial_interpolation.json",
+                    "artifacts/p224_weight_four_rational_root_acquisition.json",
+                    "artifacts/p224_weight_four_rational_destination_orientation.json",
+                    "artifacts/p224_weight_four_rational_interpolation.json",
                 ],
                 "recovered_unlabelled_bitangent_count": recovered_bitangents[
                     "distinct_projective_line_count"
@@ -121,6 +136,17 @@ def build_status():
                 "weight_four_polynomial_rung_rejected": weight_four_polynomial[
                     "frozen_weight_four_polynomial_rung_rejected"
                 ],
+                "fresh_rung_verified_root_count": weight_four_rational_acquisition[
+                    "verified_root_count"
+                ],
+                "total_oriented_fixture_count": len(
+                    weight_four_rational_orientation["orientation"][
+                        "selected_divisor_sha256"
+                    ]
+                ),
+                "weight_four_rational_rung_rejected": weight_four_rational[
+                    "frozen_weight_four_rational_rung_rejected"
+                ],
                 "source_image_effective_divisor_verified": all(
                     signed_root[key]
                     for key in (
@@ -130,9 +156,9 @@ def build_status():
                     )
                 ),
                 "open": (
-                    "seventeen generic source fixtures have exact signed divisor lifts and the frozen 13+4 split "
-                    "rejects both the weight-three rational and weight-four polynomial models on every held-out coordinate; "
-                    "a preregistered higher rational rung with new fixtures, exceptional/projective charts, and a transpose remain open"
+                    "twenty-three generic source fixtures have exact signed divisor lifts and three frozen low-degree models "
+                    "each fail all 24 applicable held-out coordinates after exact training replay; "
+                    "a symbolic graph-ideal/degree-bound certificate, exceptional/projective charts, and a transpose remain open"
                 ),
             },
             "2_end_to_end_correspondence": {
@@ -145,6 +171,7 @@ def build_status():
                     "both exact lift orbits are encoded and verified as opposite destination-group classes",
                     "the four-fixture additive ladder passes exact destination doubling and addition with unique signs",
                     "twelve additional exact destination relations orient thirteen more fixtures, including four held-out signs selected before interpolation",
+                    "six additional exact destination relations orient six fresh fixtures, including four fresh-heldout signs selected before interpolation",
                 ],
                 "evidence": [
                     "artifacts/evidence.json",
@@ -155,6 +182,7 @@ def build_status():
                     "artifacts/p224_additive_ladder.json",
                     "artifacts/p224_symmetric_ladder.json",
                     "artifacts/p224_interpolation_destination_orientation.json",
+                    "artifacts/p224_weight_four_rational_destination_orientation.json",
                 ],
                 "executable_signed_dual_composition_complete": point_map[
                     "polarized_dual_certificate"
@@ -175,7 +203,7 @@ def build_status():
                     "one generic source-image class passes nonzero, sign-distinction, identity, inverse-sum, and doubling-rank checks",
                     "the second Tian lift orbit is encoded and equals the first orbit's destination-group inverse",
                     "all eight P/Q/P+Q/2P candidate divisors encode at rank 14 and the selected signs pass exact doubling/addition",
-                    "all 34 candidates for the 17-fixture interpolation batch encode at rank 14 and twelve relations select one sign assignment each",
+                    "all 46 candidates for the 23-fixture interpolation batches encode at rank 14 and eighteen relations select one sign assignment each",
                 ],
                 "evidence": [
                     "artifacts/p224_jacobian_prerequisites.json",
@@ -188,6 +216,7 @@ def build_status():
                     "artifacts/p224_additive_ladder.json",
                     "artifacts/p224_symmetric_ladder.json",
                     "artifacts/p224_interpolation_destination_orientation.json",
+                    "artifacts/p224_weight_four_rational_destination_orientation.json",
                 ],
                 "rational_base_checks_pass": prerequisites["verification"]["all_checks_pass"],
                 "executed_generic_group_law_receipt": all(
@@ -200,7 +229,7 @@ def build_status():
                     "measured_wall_seconds"
                 ],
                 "open": (
-                    "acquire new fixtures for the next preregistered rational rung, extend divisor encoding across exceptional charts, interpolate the global forward map, "
+                    "derive a symbolic saturated Tian graph ideal or a rigorous formula-degree bound, extend divisor encoding across exceptional charts, certify the global forward map, "
                     "and implement pi-dagger retraction"
                 ),
             },
@@ -264,11 +293,11 @@ def build_status():
             "fully_closed_items": [],
             "interface_or_evidence_advanced_items": [1, 2, 3, 4, 5, 6],
             "weakest_open_obligation": (
-                "global signed P-224 correspondence and transpose: the completed 13+4 acquisition rejects the first two frozen interpolation rungs, so preregister and acquire a higher rational rung, cover exceptional fixtures, "
+                "global signed P-224 correspondence and transpose: 23 oriented fixtures reject three frozen low-degree interpolation models, so derive a symbolic graph-ideal/degree-bound certificate, cover exceptional fixtures, "
                 "then verify pi-dagger*pi=[3] with actual group laws"
             ),
             "scientific_execution_blocker": (
-                "seventeen generic Tian lifts are exactly oriented, but all 24 held-out coordinates reject both the weight-three rational and weight-four polynomial fits; no global source formula, "
+                "twenty-three generic Tian lifts are exactly oriented, but all 24 applicable held-out coordinates reject each of the weight-three rational, weight-four polynomial, and shared-denominator weight-four rational fits; no global source formula, "
                 "exceptional-chart coverage, or executable transpose correspondence is available"
             ),
         },

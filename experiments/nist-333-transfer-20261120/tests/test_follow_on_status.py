@@ -22,6 +22,23 @@ class FollowOnStatusTests(unittest.TestCase):
         self.assertTrue(result["items"]["1_p224_source_to_jacobian_map"]["permutation_invariant_samples_ready"])
         self.assertEqual(result["items"]["1_p224_source_to_jacobian_map"]["selected_interpolation_sample_count"], 4)
         self.assertEqual(result["items"]["1_p224_source_to_jacobian_map"]["first_rational_rung_training_target"], 13)
+        self.assertEqual(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "fresh_rung_verified_root_count"
+            ],
+            72,
+        )
+        self.assertEqual(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "total_oriented_fixture_count"
+            ],
+            23,
+        )
+        self.assertTrue(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "weight_four_rational_rung_rejected"
+            ]
+        )
         self.assertFalse(result["items"]["2_end_to_end_correspondence"]["executable_signed_dual_composition_complete"])
         self.assertTrue(result["items"]["3_practical_jacobian_arithmetic"]["executed_generic_group_law_receipt"])
         self.assertGreater(
