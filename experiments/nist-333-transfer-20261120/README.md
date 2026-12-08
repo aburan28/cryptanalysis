@@ -109,6 +109,8 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   replay: all 23 retained classes reconstruct from only `pi(P)`, `pi(Q)`, and
   `pi(R)`; every explicit negative uniquely matches the alternate Tian lift,
   and basis-sign and source-coefficient mutations match neither candidate.
+  The 12,530.28-second certificate has SHA-256
+  `45ca874e689680c8ca621f09f0a451be90a09f03644a5e8a63d58670d466ddc9`.
   This is a finite-lattice certificate, not a generic signed map
   [pcc:unverified];
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
