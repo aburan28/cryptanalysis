@@ -39,6 +39,29 @@ class FollowOnStatusTests(unittest.TestCase):
                 "weight_four_rational_rung_rejected"
             ]
         )
+        self.assertEqual(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "localized_two_lift_fixture_count"
+            ],
+            23,
+        )
+        self.assertEqual(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "localized_reduced_lift_count"
+            ],
+            46,
+        )
+        self.assertEqual(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "finite_orientation_separator"
+            ],
+            "s1",
+        )
+        self.assertFalse(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "generic_sign_selected"
+            ]
+        )
         self.assertFalse(result["items"]["2_end_to_end_correspondence"]["executable_signed_dual_composition_complete"])
         self.assertTrue(result["items"]["3_practical_jacobian_arithmetic"]["executed_generic_group_law_receipt"])
         self.assertGreater(

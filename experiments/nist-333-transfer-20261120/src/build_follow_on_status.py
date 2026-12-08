@@ -48,6 +48,7 @@ def build_status():
         "p224_weight_four_rational_interpolation.json"
     )
     symbolic_graph = read("p224_symbolic_tian_graph.json")
+    sign_obstruction = read("p224_tian_sign_obstruction.json")
     return {
         "format": "nist-333-six-owner-obligations-v2",
         "standing": "producer audit; every item remains [pcc:unverified]",
@@ -76,7 +77,9 @@ def build_status():
                     "six more exact destination additions orient all six fresh fixtures, including four fresh heldout signs before interpolation",
                     "the joint weight-four shared-denominator model has rank 90/nullity one, fits all 90 training coordinates, and fails all 24 fresh-heldout coordinates",
                     "54 exact source line numerators give eight 112-term theta numerators of weight 18 and exact factored projective source coordinates of weight at most 54",
-                    "the seven-relation localized Tian graph presentation replays all nineteen selected source/divisor pairs with nonzero disc(U)*v2*h0*G0",
+                    "the seven-relation localized Tian graph presentation replays all nineteen selected source/divisor pairs with nonzero disc(U)*v2*h_pivot*G_pivot",
+                    "all 23 retained localized fibers replay as two distinct rank-six divisor lifts with the same destination Kummer image",
+                    "the coordinate s1 separates all 23 already oriented finite pairs and orientation swap negates every centered value",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -103,6 +106,7 @@ def build_status():
                     "artifacts/p224_weight_four_rational_destination_orientation.json",
                     "artifacts/p224_weight_four_rational_interpolation.json",
                     "artifacts/p224_symbolic_tian_graph.json",
+                    "artifacts/p224_tian_sign_obstruction.json",
                 ],
                 "recovered_unlabelled_bitangent_count": recovered_bitangents[
                     "distinct_projective_line_count"
@@ -163,6 +167,18 @@ def build_status():
                 "symbolic_graph_fixture_replay_count": symbolic_graph[
                     "fixture_replay"
                 ]["sample_count"],
+                "localized_two_lift_fixture_count": sign_obstruction[
+                    "finite_fiber_certificate"
+                ]["fixture_count"],
+                "localized_reduced_lift_count": sign_obstruction[
+                    "finite_fiber_certificate"
+                ]["signed_lift_count"],
+                "finite_orientation_separator": sign_obstruction[
+                    "finite_orientation_separator"
+                ]["name"],
+                "generic_sign_selected": sign_obstruction["claims"][
+                    "generic_sign_selected"
+                ],
                 "source_image_effective_divisor_verified": all(
                     signed_root[key]
                     for key in (
@@ -172,8 +188,8 @@ def build_status():
                     )
                 ),
                 "open": (
-                    "exact factored source coordinates and a localized Tian graph presentation are now available; "
-                    "expanded Groebner saturation/elimination, generic sign selection, exceptional/projective charts, and a transpose remain open"
+                    "exact factored source coordinates and 23 reduced localized two-lift fibers are now available; "
+                    "the root census remains producer-supplied and a rational odd section, generic sign, exceptional/projective charts, and a transpose remain open"
                 ),
             },
             "2_end_to_end_correspondence": {
@@ -188,6 +204,7 @@ def build_status():
                     "twelve additional exact destination relations orient thirteen more fixtures, including four held-out signs selected before interpolation",
                     "six additional exact destination relations orient six fresh fixtures, including four fresh-heldout signs selected before interpolation",
                     "the factored localized Tian graph replays all nineteen selected source/divisor pairs",
+                    "23 retained localized fibers replay as reduced two-lift pairs and pass the finite orientation-swap mutation",
                 ],
                 "evidence": [
                     "artifacts/evidence.json",
@@ -200,12 +217,13 @@ def build_status():
                     "artifacts/p224_interpolation_destination_orientation.json",
                     "artifacts/p224_weight_four_rational_destination_orientation.json",
                     "artifacts/p224_symbolic_tian_graph.json",
+                    "artifacts/p224_tian_sign_obstruction.json",
                 ],
                 "executable_signed_dual_composition_complete": point_map[
                     "polarized_dual_certificate"
                 ]["executable_signed_dual_composition_complete"],
                 "open": (
-                    "global signed correspondence beyond the factored localized presentation, generic sign selection, exceptional charts, exact kernel equality in that backend, "
+                    "global signed correspondence beyond the reduced finite fibers, a rational odd section/generic sign, exceptional charts, exact kernel equality in that backend, "
                     "and both multiplier-three compositions"
                 ),
             },
@@ -246,7 +264,7 @@ def build_status():
                     "measured_wall_seconds"
                 ],
                 "open": (
-                    "compute or certify saturation/elimination of the factored weight-54 Tian graph, extend divisor encoding across exceptional charts, certify the global forward map, "
+                    "independently certify the generic two-lift graph, construct a rational odd section or equivalent signed group-law chart, extend divisor encoding across exceptional charts, certify the global forward map, "
                     "and implement pi-dagger retraction"
                 ),
             },
@@ -310,11 +328,11 @@ def build_status():
             "fully_closed_items": [],
             "interface_or_evidence_advanced_items": [1, 2, 3, 4, 5, 6],
             "weakest_open_obligation": (
-                "global signed P-224 correspondence and transpose: exact factored source coordinates and a localized graph now exist, so certify saturation/elimination and the generic sign, cover exceptional fixtures, "
+                    "global signed P-224 correspondence and transpose: reduced two-lift finite fibers now expose the missing odd datum, so construct a rational odd section or signed group-law chart, cover exceptional fixtures, "
                 "then verify pi-dagger*pi=[3] with actual group laws"
             ),
             "scientific_execution_blocker": (
-                "the factored weight-54 source formula and localized seven-relation graph replay nineteen selected divisors, but expanded saturation/elimination, generic sign selection, "
+                    "the factored weight-54 source formula and 23 reduced localized two-lift fibers are exact, but the root census remains producer-supplied and a rational odd section/generic sign, "
                 "exceptional-chart coverage, and an executable transpose correspondence are unavailable"
             ),
         },

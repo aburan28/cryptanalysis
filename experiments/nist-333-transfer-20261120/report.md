@@ -1,7 +1,7 @@
 # NIST genus-3 `(3,3,3)` transfer assessment
 
-Date: 2026-11-29
-Status: `PARTIAL — P-256 BRIDGE/ROOT/DUAL VERIFIERS READY BUT NIST EXECUTION AND CORRESPONDENCE OPEN` [pcc:unverified]
+Date: 2026-12-08
+Status: `PARTIAL — P-224 FINITE SIGN OBSTRUCTION MEASURED; GLOBAL SIGN, TRANSPOSE, AND P-256 EXECUTION OPEN` [pcc:unverified]
 Evidence scope: public curve structure and cost assessment; no discrete-logarithm solving
 
 ## Result
@@ -144,6 +144,24 @@ The previously suspected NIST signal is now explicit and reproducible.
   saturation, elimination to `(s1,s2,s3,v0,v1,v2)`, global sign proof, or
   exceptional atlas. The exact producer run took 516.96 seconds.
   [pcc:unverified]
+- The localized sign-obstruction replay covers all 23 retained source
+  fixtures. Their producer-supplied quotient dimensions are 12, their 276
+  ordered roots partition into 46 six-permutation divisor representatives,
+  and both representatives of every fixture satisfy the accepted quartic,
+  eleven localized Tian equations, and destination Kummer replay. The exact
+  ten-by-six destination Jacobian has rank six at all 46 representatives.
+  The first frozen finite separator, `s1`, distinguishes every selected/inverse
+  pair, and swapping the orientation negates every centered value while
+  preserving the unordered graph. This is exact finite evidence for the
+  level-2 sign obstruction, not an independent Gröbner census, generic
+  degree-two proof, rational odd section, exceptional atlas, or global map.
+  A 4,597.82-second diagnostic run completed all 46 lift checks but failed in
+  the pre-artifact separator finalizer; the field-generic one-line correction
+  was then rerun under the same frozen acceptance contract. A hash-bound
+  execution receipt imports only that run's source-theta and destination-Kummer
+  comparisons; all local equations, chart factors, ranks, and the separator
+  were recomputed in 2,264.74 seconds with restart-safe operational caching.
+  [pcc:unverified]
 
 The P-224 plane-quartic, descent, destination marking, generic bridge, and 23
 generic signed effective-divisor lifts are now explicit. All `729` kernel
@@ -151,10 +169,11 @@ normal-Weil multiplication identities and all `4,096` quotient normal-Weil
 identities pass exactly. The source-to-Kummer map and a finite destination
 18-relation orientation graph are executable. Three frozen low-weight
 interpolation rungs are falsified rather than promoted to a map. Exact
-factored source coordinates of weight at most 54 and the localized Tian graph
-presentation are now available. The remaining construction gap is certifying
-the expanded saturation/elimination and generic sign frozen in
-`SYMBOLIC_GRAPH_PROTOCOL.md`, followed by exceptional/projective fibers and a second divisor chart, and
+factored source coordinates of weight at most 54, the localized Tian graph
+presentation, and 23 reduced two-lift finite fibers are now available. The
+remaining construction gap is independently certifying the generic two-sheeted
+graph and constructing a rational odd section (or equivalent signed group-law
+chart), followed by exceptional/projective fibers and a second divisor chart, and
 implementing the polarized transpose on the same representation. Kummer
 coordinates identify `Q` and `-Q`; the finite signed fixtures resolve that
 ambiguity only on their tested inputs and do not support global homomorphism
@@ -189,17 +208,17 @@ E(F_p)[n] --diagonal--> E^3(F_p)
                          |
                          | destination even Weil basis [P-224 GENERIC BRIDGE VERIFIED]
                          v
-                    Tian 11-polynomial system [12 ROOTS; 2 DIVISOR ORBITS]
+                    Tian localized system [23 TWO-LIFT FIBERS; ALL RANK 6]
                          |
                          v
-                    signed J_C ladder [P,Q,P+Q,2P RELATIONS VERIFIED]
+                    finite orientation [s1 SEPARATES; GLOBAL ODD SECTION OPEN]
 ```
 
 The first edge is an injective group homomorphism. The second is a candidate
 polarized `(3,3,3)`-isogeny with an explicit rational maximal-isotropic kernel.
 For both curves the final curve and descent are available locally. For P-224,
-the Kummer-level point map, all 28 destination labels, generic bridge, four
-signed source-image divisor fixtures, and exact finite `P+Q`/`2P` relations
+the Kummer-level point map, all 28 destination labels, generic bridge, 23
+two-lift source-image divisor fibers, and exact finite orientation relations
 are now available. They do not define a global homomorphism. P-256 has
 fail-closed implementations of the even-Weil bridge,
 saturated lift-system builder, supplied-root checker, and actual-group-law dual
