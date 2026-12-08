@@ -1,0 +1,33 @@
+{
+  "branch": "claude/pq-diem-lines-20261208",
+  "closed_utc": null,
+  "commands": [],
+  "commit": "e0801d8ff1119c0597d7545c4ade2d72ad3386de",
+  "commit_dirty": true,
+  "created_utc": "2026-12-08T23:38:37+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39"
+  },
+  "id": "20261208T2338Z-pq-diem-line-ic",
+  "metrics": [],
+  "problem": "ic:pq-diem-line-e2e",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pq-diem-line-ic",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
