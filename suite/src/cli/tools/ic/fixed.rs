@@ -101,7 +101,7 @@ pub struct NamedArgs {
 
 #[derive(Args, Clone)]
 struct CampaignOptions {
-    /// Campaign engine. Auto uses Rust for a complete ECC2K-130 pair table.
+    /// Campaign engine. Auto uses Rust for ECC2K-130 pair-based collection.
     #[arg(long, default_value = "auto", value_parser = ["auto", "native", "python"])]
     pub engine: String,
     /// Use status to check subgroup membership and candidate scalars. The all stage
@@ -134,50 +134,62 @@ struct CampaignOptions {
     pub python: PathBuf,
 }
 
-fn complete_native_checkpoint(dir: &Path) -> Result<bool, String> {
-    use rusqlite::{Connection, OpenFlags, OptionalExtension};
-    let path = dir.join("campaign.sqlite3");
-    if !path.is_file() {
-        return Ok(false);
-    }
-    let db = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY)
-        .map_err(|e| format!("open campaign: {e}"))?;
-    let state: Option<String> = db
-        .query_row(
-            "SELECT value FROM metadata WHERE name='pair_state'",
-            [],
-            |row| row.get(0),
-        )
-        .optional()
-        .map_err(|e| format!("read pair checkpoint: {e}"))?;
-    let Some(state) = state else {
-        return Ok(false);
-    };
-    let value: Value =
-        serde_json::from_str(&state).map_err(|e| format!("invalid pair checkpoint: {e}"))?;
-    let expected = crate::cryptanalysis::ecc2k130_index_calculus::EXPECTED_SIGNED_POINTS as u64;
-    Ok(value["i"].as_u64() == Some(expected) && value["j"].as_u64() == Some(expected))
-}
-
 fn run_native(dir: &Path, options: &CampaignOptions) -> Result<Value, String> {
-    use crate::cryptanalysis::ecc2k130_campaign::{NativeCampaign, RunOutcome};
+    use crate::cryptanalysis::ecc2k130_campaign::{NativeCampaign, PrepareOutcome, RunOutcome};
     use crate::cryptanalysis::ecc2k130_search::ProbeStream;
     if options.stage != "all"
         || options.solver != "pairs"
         || options.selector_model.is_some()
-        || options.pair_budget.is_some()
         || options.query_seconds.is_some()
     {
-        return Err("native collection requires --stage all and --solver pairs without pair or query budgets".into());
+        return Err(
+            "native collection requires --stage all and --solver pairs without a query budget"
+                .into(),
+        );
     }
     let _interrupt_guard = InterruptGuard::install()?;
     if options.progress_every != 0 {
         eprintln!("[ic fixed] native: checking pair checkpoint and saved relations");
     }
-    let mut campaign = NativeCampaign::open(dir)?;
+    let pair_started = Instant::now();
+    let interval = Duration::from_secs(u64::from(options.progress_every));
+    let mut last_pair = pair_started;
+    let mut first_pair = true;
+    let prepared = NativeCampaign::prepare(
+        dir,
+        options.workers as usize,
+        options.pair_budget,
+        |p| {
+            let now = Instant::now();
+            if options.progress_every != 0
+                && (first_pair
+                    || now.duration_since(last_pair) >= interval
+                    || p.considered == p.total)
+            {
+                let seconds = pair_started.elapsed().as_secs_f64();
+                let percent = 100.0 * p.considered as f64 / p.total as f64;
+                eprintln!("[ic fixed] {seconds:7.1}s | native building pairs ({percent:.2}% of pair candidates) | pairs={} | {:.1} candidates/s | workers={}", p.stored, p.candidates_per_second, options.workers);
+                last_pair = now;
+                first_pair = false;
+            }
+            !INTERRUPTED.load(Ordering::Relaxed)
+        },
+    )?;
+    let mut campaign = match prepared {
+        PrepareOutcome::Ready(campaign) => campaign,
+        PrepareOutcome::Stopped(p) => {
+            let reason = if INTERRUPTED.load(Ordering::Relaxed) {
+                "interrupted"
+            } else {
+                "pair_budget"
+            };
+            return Ok(
+                json!({"schema_version":1,"operation":"fixed","stage":"all","status":"stopped","stop_reason":reason,"engine":"rust-native","state_dir":dir.to_string_lossy(),"pair_table":{"considered":p.considered,"total":p.total,"stored":p.stored}}),
+            );
+        }
+    };
     let (mut attempts, mut relations, rank) = campaign.counts()?;
     let started = Instant::now();
-    let interval = Duration::from_secs(u64::from(options.progress_every));
     let mut last = started;
     if options.progress_every != 0 {
         eprintln!("[ic fixed] native: collecting | attempts={attempts} relations={relations} rank={rank}/15 workers={}", options.workers);
@@ -315,10 +327,7 @@ pub fn run(args: FixedArgs) -> Result<Value, String> {
         && options.stage == "all"
         && options.solver == "pairs"
         && options.selector_model.is_none()
-        && options.attempts.is_none()
-        && options.pair_budget.is_none()
-        && options.query_seconds.is_none()
-        && complete_native_checkpoint(&dir)?;
+        && options.query_seconds.is_none();
     if options.engine == "native" || auto_native {
         if !exact_profile {
             return Err("native collection supports the built-in ECC2K-130 profile only".into());

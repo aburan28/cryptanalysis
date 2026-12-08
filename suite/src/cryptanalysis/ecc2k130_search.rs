@@ -60,6 +60,10 @@ impl PairDecomposer {
     /// negative answer.
     pub fn open(path: &Path) -> Result<Self, String> {
         let campaign = open_ecc2k130(path)?;
+        Self::from_verified(campaign)
+    }
+
+    pub(crate) fn from_verified(campaign: VerifiedCampaign) -> Result<Self, String> {
         if campaign.cursor.i != campaign.points.len() {
             return Err(
                 "pair table is incomplete; complete pair generation before searching".into(),

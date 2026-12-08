@@ -2,10 +2,10 @@
 
 `ic fixed` runs a persistent CPU workflow on fixed K_0 parameters. It defaults
 to the checked-in ECC2K-130 profile over GF(2^131). Pass `--params FILE` to use
-a custom profile. The ECC2K-130 preflight is native Rust. When its saved pair
-table is complete, the default continuous pair-based run uses the Rust collector;
-initial pair-table construction and other fixed stages still use the Python
-arbitrary-width normal-basis engine behind the Rust CLI. The Rust symbolic
+a custom profile. The default ECC2K-130 pair-based run initializes the campaign,
+builds or resumes its pair table, and collects relations in Rust. Other fixed
+stages and solvers use the Python arbitrary-width normal-basis engine behind the
+Rust CLI. The Rust symbolic
 implementation's degree-63 limit still applies to the older `run` and
 `workflow` commands.
 
@@ -28,12 +28,11 @@ Repeat the command to continue from that directory. The alias `ecc2k-130`
 selects the same run. Supply `--dir` to use a different run directory, or
 append `--stage status` to inspect the saved state.
 
-When the pair checkpoint is complete, the default command checks it and saved
-relations, then collects continuously until a scalar is checked against the
+The default command checks any existing checkpoint, builds missing pairs, and
+then collects continuously until a scalar is checked against the
 public target or the process is interrupted. Completed attempts and relations
-are committed locally. `--engine native` explicitly requires a complete
-ECC2K-130 pair checkpoint; `--engine python` selects the existing Python
-workflow. Initializing and building a pair table in Rust is not yet supported.
+are committed locally. `--engine native` explicitly selects the Rust
+ECC2K-130 pair workflow; `--engine python` selects the existing Python workflow.
 
 To validate the profile, initialize the database, or inspect saved progress,
 choose a stage explicitly.
@@ -54,8 +53,8 @@ eigenvalue, reconstructs the polynomial/ONB conversion, and materializes the
 same signed Frobenius-orbit factor base used by the durable workflow. The
 acceptance check requires exactly 14 orbit columns and 3,668 signed points.
 
-`select` initializes `campaign.sqlite3` in the run directory. Initial pair
-construction and the Python-backed stages require Python 3 and the engine and
+`select` initializes `campaign.sqlite3` in the run directory. The
+Python-backed stages require Python 3 and the engine and
 profile files in the checkout used to build the binary. `status` reports saved attempts, relation counts, and pair
 table progress. Repeat a persistent stage with the same directory to resume
 from committed work. Reports for this profile include the native checks as

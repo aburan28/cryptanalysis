@@ -2,13 +2,14 @@
 
 ## Active items
 
-- [ ] Fix ARM64 target-feature compilation for CLI releases (Codex, started 2026-12-07, branch fix/arm-target-feature; character buffers PR #2414)
+- [x] Docs integrity: reconstruct the `docs/DEFERRED.md` deferral ledger + fix dangling doc references and stale claims (OpenCode, started 2026-12-07, completed 2026-12-08, branch docs/deferred-ledger-reconstruction-20261207, PR #2408 merged): `docs/DEFERRED.md` reconstructed as a 9-item ledger (D-1..D-9) from the six surviving `src/` citations, each item's state re-verified against `suite/src/` (biclique found implemented — the `aes/mod.rs` "isn't" list corrected); `docs/plans/2026-11-21-generic-symmetric-cryptanalysis.md` reconstructed as an honest WP0–WP5 status note (never committed; not a fabricated recovery); stale claims fixed and verified before editing — Cheon `d | p+1` implemented (`ca_cheon_solve_p_plus_1`, `src/cheon.c`, guard `2d<p`) in README + `docs/ALGORITHMS.md`, wide-layer bindings exist in all three languages. Docs + doc comments only; cargo check clean; 7/7 citations resolve. This line was restored after the PR's conflict resolution dropped it from main (the known union-resolution failure mode — the work itself merged intact).
+- [ ] Fix ARM64 C character buffers for CLI releases (Codex, started 2026-12-07, branch fix/arm-rust-c-char; toolchain setup PR #2410)
 
 - [x] Support arbitrary-width Shor coordinate values (Codex, started 2026-12-07, branch codex/shor-unbounded-implementation-20261207, PR #2406): `BigUint` coordinate storage and mixed-addition checks through 607 bits, with a 2048-bit value round trip. [pcc:unverified]
 
 - [ ] Complete fixture custody, focused CI, and evidence closeout for the exact F5 plane-quartic Picard transfer mirror (Codex, started 2026-12-07, branch codex/plane-quartic-transfer-custody-closeout-20261207, PRs #2398, #2400, and main-target successor #2402): #2398 landed the exact producer modules before the custody checks; automation merged #2400 into the old feature base despite draft/do-not-merge; focused code-head run 47945472609 passed at f7e98b16e5f1dc10a3621f3645875045ebd83788 and documentation-complete run 47947469586 passed at d51b597d971005b09f602beaef88dfd8dce5ccab. Same-implementation custody only; no independent divisor-map oracle, benchmark, PCC, cryptanalytic-advantage, nonexistence, or solver claim. [pcc:unverified]
 
-- [ ] Native ECC2K-130 CLI interruption and resume (Codex, started 2026-12-07, branch feat/ecc2k130-native-cli-resume; multicore collection PR #2407)
+- [ ] Native ECC2K-130 initialization and pair generation (Codex, started 2026-12-07, branch feat/ecc2k130-native-pair-engine; CLI interruption PR #2409)
 
 - [x] Verify existing ECC2K-130 pair checkpoints in Rust (Codex, started 2026-12-07, branch feat/ecc2k130-native-checkpoint-reader) PR #2394
 
@@ -243,7 +244,7 @@ and construction gates. [pcc:unverified]
 - [ ] PKM torus (p+1-side Dickson) tower kind for M31 in pkm_tower_pilot (claude, started 2026-11-25, branch claude/pkm-torus-tower-m31; tracking workspace#130)
 - [ ] CT201–CT203: complete cold ECDLP source adjudication (matched five-arm rho/BSGS/IC, Williams order, distinct-Q per-block prospective gate; automation, started 2026-11-18, branch research/ct201-complete-single-target-gate-20261118, PR #1766; source CI 44/44 normal and -O at 36807d15; native/PCC blocked) [pcc:unverified]
 
-- [ ] Complete the six NIST P-224/P-256 `(3,3,3)` obligations: retained marking and signed point map, executable dual, practical quartic-Jacobian arithmetic/retraction, separate P-256 path, exponent-changing mechanisms only, and independent Frobenius certification (Codex, continuing 2026-12-08, branch `codex/nist-p224-weight-four-rational-20261207`; PRs #2354 and #2401 merged, PR #2413 open; 23 fixtures now have 276 verified roots, 46 rank-14 candidates, and 18 exact orientation relations; weight-three rational, weight-four polynomial, and shared-denominator weight-four rational models each fail all 24 applicable held-out coordinates, so empirical degree escalation stops and the next gate is a symbolic saturated Tian graph/degree bound, exceptional charts, then the transpose) [pcc:unverified]
+- [ ] Complete the six NIST P-224/P-256 `(3,3,3)` obligations: retained marking and signed point map, executable dual, practical quartic-Jacobian arithmetic/retraction, separate P-256 path, exponent-changing mechanisms only, and independent Frobenius certification (Codex, continuing 2026-12-08, branch `codex/nist-p224-symbolic-tian-graph-20261208`, draft PR #2419; PRs #2354, #2401, and #2413 merged; current task derives the symbolic saturated Tian graph or a rigorous degree lower bound on the generic chart, with separate coverage of `disc(U)=0`, `v2=0`, and `good_pivot=0`, before any transpose/composition claim) [pcc:unverified]
 
 - [x] Complete P-256 full-bitangent Frobenius/Hilbert-90 descent, rational divisor-base data, and the rank-112/eight-dimensional symmetric lift-function space on P-224 and P-256 (Codex, completed 2026-11-28, branch codex/nist-333-transfer-evidence-20261120, PR #2060) [pcc:unverified]
 
