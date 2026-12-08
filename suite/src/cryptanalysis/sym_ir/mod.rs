@@ -30,6 +30,10 @@
 //!   `{word_bits: 8}`; for PRESENT it is one big-endian 64-bit word.
 //! * S-box `j` of a [`Layer::SboxParallel`] reads state bits
 //!   `bit_offset + j*width .. + width`, least-significant bit first.
+//! * [`Layer::SboxLookup`] reads the `n_in` state bits at `in_offset`
+//!   (LSB-first), looks up the S-box table (which may be non-square,
+//!   `n_in != n_out`), and writes the `n_out`-bit result at
+//!   `out_offset` — which may differ from `in_offset`.
 //! * [`Layer::Permute`] with `perm`: output bit `i` = input bit `perm[i]`.
 //! * ARX registers are the `word_bits`-wide words of the state, register
 //!   `r` being bits `r*word_bits .. (r+1)*word_bits`.
@@ -255,6 +259,24 @@ pub enum Layer {
         count: usize,
         /// First state bit of the first S-box.
         bit_offset: usize,
+    },
+    /// One S-box lookup with independent input and output positions —
+    /// this is the non-square capability: the table may have `n_in ≠
+    /// n_out` (e.g. Blowfish/CAST-style 8→32 boxes). Reads the `n_in`
+    /// state bits at `in_offset` (LSB-first) and writes the `n_out`-bit
+    /// lookup result at `out_offset`, which may differ from `in_offset`
+    /// (the output overwrites those state bits — the caller keeps the
+    /// two regions consistent). The technique-lane analyses treat this
+    /// layer as unsupported; square descriptions should keep using
+    /// [`Layer::SboxParallel`], whose parallel form and width metadata
+    /// the panels consume.
+    SboxLookup {
+        /// Which S-box in [`Primitive::sboxes`].
+        sbox: SboxId,
+        /// First state bit of the `n_in`-bit input.
+        in_offset: usize,
+        /// First state bit of the `n_out`-bit output.
+        out_offset: usize,
     },
     /// Multiply the whole state by a square GF(2) matrix.
     LinearGf2 {
@@ -510,6 +532,19 @@ impl Primitive {
                     return Err("S-box layer out of range".into());
                 }
             }
+            Layer::SboxLookup {
+                sbox,
+                in_offset,
+                out_offset,
+            } => {
+                let s = self.sboxes.get(sbox.0).ok_or("unknown S-box id")?;
+                if in_offset + s.n_in() as usize > state_bits {
+                    return Err("SboxLookup input out of range".into());
+                }
+                if out_offset + s.n_out() as usize > state_bits {
+                    return Err("SboxLookup output out of range".into());
+                }
+            }
             Layer::LinearGf2 { matrix } => {
                 if matrix.rows() != state_bits || matrix.cols() != state_bits {
                     return Err("linear layer is not state-square".into());
@@ -641,6 +676,15 @@ fn apply_layer(layer: &Layer, state: &mut Vec<u64>, sboxes: &[Sbox], rks: &[Vec<
                 let x = get_bits(state, off, *width_bits) as u32;
                 set_bits(state, off, *width_bits, s.lookup(x) as u64);
             }
+        }
+        Layer::SboxLookup {
+            sbox,
+            in_offset,
+            out_offset,
+        } => {
+            let s = &sboxes[sbox.0];
+            let x = get_bits(state, *in_offset, s.n_in() as usize) as u32;
+            set_bits(state, *out_offset, s.n_out() as usize, s.lookup(x) as u64);
         }
         Layer::LinearGf2 { matrix } => {
             *state = matrix.mul_vec(state);

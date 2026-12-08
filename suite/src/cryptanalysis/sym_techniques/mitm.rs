@@ -279,6 +279,12 @@ pub fn delta_set_dependencies(
                     finish_segment(&mut state, &mut table, segment, None);
                     segment += 1;
                 }
+                Layer::SboxLookup { .. } => {
+                    return Err(TechniqueError::Inapplicable(
+                        "SboxLookup layers are not supported by the MITM differential analysis"
+                            .into(),
+                    ));
+                }
                 Layer::Permute { .. } | Layer::LinearGf2 { .. } => {
                     let m = layer_matrix(l).expect("linear");
                     let next: Vec<Dep> = (0..ncell)
@@ -762,6 +768,11 @@ pub fn integral_propagate(
                             _ => Integral::Unknown,
                         };
                     }
+                }
+                Layer::SboxLookup { .. } => {
+                    return Err(TechniqueError::Inapplicable(
+                        "SboxLookup layers are not supported by the integral propagation".into(),
+                    ));
                 }
                 Layer::Permute { .. } | Layer::LinearGf2 { .. } => {
                     let m = layer_matrix(l).expect("linear");

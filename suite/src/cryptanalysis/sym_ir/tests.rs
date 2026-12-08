@@ -749,3 +749,80 @@ fn independent_and_linear_schedules_expand_as_documented() {
     let want = 0x55 ^ k ^ k.rotate_right(1);
     assert_eq!(eval(&p, &[k], &[0x55]), vec![want]);
 }
+
+/// `Layer::SboxLookup` eval fidelity: the non-square capability — read
+/// `n_in` bits at `in_offset`, write the `n_out`-bit result at
+/// `out_offset` (distinct from `in_offset`). Pinned by hand: a 4→8
+/// box (`A[x] = x + 0x10`) feeding an 8→4 box (`B[x] = (x >> 4) ^ 3`)
+/// through a scratch byte, with the input nibble and the output nibble
+/// landing in different bytes' positions.
+#[test]
+fn sbox_lookup_eval_and_validation() {
+    use super::{eval, Codec, FeedForward, KeySchedule, Kind, Layer, Primitive, SboxId};
+    use crate::cryptanalysis::sbox::Sbox;
+
+    // A: 4→8, A[x] = x + 0x10.  B: 8→4, B[x] = (x >> 4) ^ 3.
+    let a_table: Vec<u32> = (0..16u32).map(|x| x + 0x10).collect();
+    let b_table: Vec<u32> = (0..256u32).map(|x| (x >> 4) ^ 3).collect();
+    let p = Primitive {
+        name: "SBOX-LOOKUP-TEST".into(),
+        block_bits: 16,
+        key_bits: 0,
+        scratch_bits: 16,
+        block_codec: Codec::BYTES,
+        key_codec: Codec::BYTES,
+        sboxes: vec![
+            Sbox::new(4, 8, a_table).expect("A"),
+            Sbox::new(8, 4, b_table).expect("B"),
+        ],
+        rounds: vec![super::Round {
+            layers: vec![
+                Layer::SboxLookup {
+                    sbox: SboxId(0),
+                    in_offset: 0,
+                    out_offset: 16,
+                },
+                Layer::SboxLookup {
+                    sbox: SboxId(1),
+                    in_offset: 16,
+                    out_offset: 4,
+                },
+            ],
+        }],
+        key_schedule: KeySchedule::Independent {
+            round_keys: 0,
+            round_key_bits: 0,
+        },
+        feed_forward: FeedForward::None,
+        kind: Kind::Permutation,
+    };
+    p.validate().expect("the test primitive validates");
+
+    // byte 0 = 0x37: low nibble 7 → A[7] = 0x17 (scratch byte 0);
+    // B[0x17] = (0x17 >> 4) ^ 3 = 1 ^ 3 = 2 → high nibble of byte 0.
+    assert_eq!(eval(&p, &[], &[0x37, 0x00]), vec![0x27, 0x00]);
+    // A path on another nibble: 0xC5 → low nibble 5 → A[5] = 0x15;
+    // B[0x15] = 1 ^ 3 = 2 → 0xC5 with high nibble 2 → 0x25.
+    assert_eq!(eval(&p, &[], &[0xC5, 0x00]), vec![0x25, 0x00]);
+    // byte 1 is untouched (the lookups never read or write bits 8..16);
+    // byte 0: low nibble 0 → A[0] = 0x10; B[0x10] = (0x10 >> 4) ^ 3 = 2
+    // → high nibble 2 → 0x20.
+    assert_eq!(eval(&p, &[], &[0x00, 0xAB]), vec![0x20, 0xAB]);
+
+    // Validation rejects an output window beyond the state.
+    let mut bad = p.clone();
+    bad.rounds[0].layers[0] = Layer::SboxLookup {
+        sbox: SboxId(0),
+        in_offset: 0,
+        out_offset: 32, // 16 + 8 > 32 state bits... state = 32: 32+8 > 32
+    };
+    assert!(bad.validate().is_err());
+    // And an unknown S-box id.
+    let mut bad2 = p.clone();
+    bad2.rounds[0].layers[1] = Layer::SboxLookup {
+        sbox: SboxId(9),
+        in_offset: 16,
+        out_offset: 4,
+    };
+    assert!(bad2.validate().is_err());
+}
