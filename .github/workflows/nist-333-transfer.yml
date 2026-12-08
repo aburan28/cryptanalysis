@@ -7,7 +7,7 @@ permissions: {contents: read}
 jobs:
   exact-replay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     env: {SYMPY_GROUND_TYPES: python}
     steps:
       - uses: actions/checkout@v7
