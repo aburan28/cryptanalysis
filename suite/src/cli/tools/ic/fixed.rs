@@ -10,10 +10,64 @@ use std::{
     env, fs,
     path::{Path, PathBuf},
     process::{Command, Stdio},
+    sync::atomic::{AtomicBool, Ordering},
     time::{Duration, Instant},
 };
 
 use crate::cryptanalysis::ecc2k130_index_calculus;
+
+static INTERRUPTED: AtomicBool = AtomicBool::new(false);
+
+#[cfg(unix)]
+extern "C" fn signal_interrupt(_: libc::c_int) {
+    INTERRUPTED.store(true, Ordering::Relaxed);
+}
+
+#[cfg(unix)]
+struct InterruptGuard(libc::sigaction);
+
+#[cfg(unix)]
+impl InterruptGuard {
+    fn install() -> Result<Self, String> {
+        INTERRUPTED.store(false, Ordering::Relaxed);
+        // The handler only stores an atomic flag; restore the original handler
+        // when this command returns.
+        unsafe {
+            let mut action: libc::sigaction = std::mem::zeroed();
+            let mut previous: libc::sigaction = std::mem::zeroed();
+            action.sa_sigaction = signal_interrupt as *const () as usize;
+            action.sa_flags = libc::SA_RESTART;
+            if libc::sigemptyset(&mut action.sa_mask) != 0
+                || libc::sigaction(libc::SIGINT, &action, &mut previous) != 0
+            {
+                return Err(format!(
+                    "could not install interrupt handler: {}",
+                    std::io::Error::last_os_error()
+                ));
+            }
+            Ok(Self(previous))
+        }
+    }
+}
+
+#[cfg(unix)]
+impl Drop for InterruptGuard {
+    fn drop(&mut self) {
+        unsafe {
+            libc::sigaction(libc::SIGINT, &self.0, std::ptr::null_mut());
+        }
+    }
+}
+
+#[cfg(not(unix))]
+struct InterruptGuard;
+#[cfg(not(unix))]
+impl InterruptGuard {
+    fn install() -> Result<Self, String> {
+        INTERRUPTED.store(false, Ordering::Relaxed);
+        Ok(Self)
+    }
+}
 
 #[derive(Clone, Copy, ValueEnum)]
 enum FixedCurve {
@@ -116,6 +170,7 @@ fn run_native(dir: &Path, options: &CampaignOptions) -> Result<Value, String> {
     {
         return Err("native collection requires --stage all and --solver pairs without pair or query budgets".into());
     }
+    let _interrupt_guard = InterruptGuard::install()?;
     if options.progress_every != 0 {
         eprintln!("[ic fixed] native: checking pair checkpoint and saved relations");
     }
@@ -128,7 +183,7 @@ fn run_native(dir: &Path, options: &CampaignOptions) -> Result<Value, String> {
         eprintln!("[ic fixed] native: collecting | attempts={attempts} relations={relations} rank={rank}/15 workers={}", options.workers);
     }
     let mut counts = [0u64; 2];
-    let outcome = if options.attempts == Some(0) {
+    let outcome = if options.attempts == Some(0) || INTERRUPTED.load(Ordering::Relaxed) {
         campaign
             .solution()
             .cloned()
@@ -147,16 +202,24 @@ fn run_native(dir: &Path, options: &CampaignOptions) -> Result<Value, String> {
                 eprintln!("[ic fixed] {seconds:7.1}s | native collecting | attempts={attempts} relations={relations} rank={}/15 | {rate:.2} attempts/s | workers={}", report.rank, options.workers);
                 last = now;
             }
-            options.attempts.is_none_or(|limit| counts[0] < u64::from(limit) || counts[1] < u64::from(limit))
+            !INTERRUPTED.load(Ordering::Relaxed) && options.attempts.is_none_or(|limit| counts[0] < u64::from(limit) || counts[1] < u64::from(limit))
         })?
     };
     let (attempts, relations, rank) = campaign.counts()?;
-    let (status, solution) = match outcome {
-        RunOutcome::Solved(value) => ("complete", Some(value.to_string())),
-        RunOutcome::Interrupted => ("attempt_budget", None),
+    let (status, solution, stop_reason) = match outcome {
+        RunOutcome::Solved(value) => ("complete", Some(value.to_string()), None),
+        RunOutcome::Interrupted => (
+            "stopped",
+            None,
+            Some(if INTERRUPTED.load(Ordering::Relaxed) {
+                "interrupted"
+            } else {
+                "attempt_budget"
+            }),
+        ),
     };
     Ok(
-        json!({"schema_version":1,"operation":"fixed","stage":"all","status":status,"engine":"rust-native","state_dir":dir.to_string_lossy(),"attempts_saved":attempts,"relations_saved":relations,"rank":rank,"targets":{"ecc2k-130":{"verified":solution.is_some(),"scalar":solution}}}),
+        json!({"schema_version":1,"operation":"fixed","stage":"all","status":status,"stop_reason":stop_reason,"engine":"rust-native","state_dir":dir.to_string_lossy(),"attempts_saved":attempts,"relations_saved":relations,"rank":rank,"targets":{"ecc2k-130":{"verified":solution.is_some(),"scalar":solution}}}),
     )
 }
 
