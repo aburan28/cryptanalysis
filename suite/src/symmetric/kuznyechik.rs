@@ -17,7 +17,7 @@
 
 // ── S-box π (256 bytes, fixed in standard) ────────────────────────
 
-const PI: [u8; 256] = [
+pub(crate) const PI: [u8; 256] = [
     0xfc, 0xee, 0xdd, 0x11, 0xcf, 0x6e, 0x31, 0x16, 0xfb, 0xc4, 0xfa, 0xda, 0x23, 0xc5, 0x04, 0x4d,
     0xe9, 0x77, 0xf0, 0xdb, 0x93, 0x2e, 0x99, 0xba, 0x17, 0x36, 0xf1, 0xbb, 0x14, 0xcd, 0x5f, 0xc1,
     0xf9, 0x18, 0x65, 0x5a, 0xe2, 0x5c, 0xef, 0x21, 0x81, 0x1c, 0x3c, 0x42, 0x8b, 0x01, 0x8e, 0x4f,
@@ -47,14 +47,14 @@ const PI_INV: [u8; 256] = {
 };
 
 /// L-transform coefficients (`l_15..l_0` in standard's notation).
-const L_COEFFS: [u8; 16] = [
+pub(crate) const L_COEFFS: [u8; 16] = [
     0x94, 0x20, 0x85, 0x10, 0xC2, 0xC0, 0x01, 0xFB, 0x01, 0xC0, 0xC2, 0x10, 0x85, 0x20, 0x94, 0x01,
 ];
 
 // ── F_{2^8} arithmetic (irreducible polynomial x^8 + x^7 + x^6 + x + 1 = 0x1C3) ──
 
 #[inline]
-fn gmul(mut a: u8, mut b: u8) -> u8 {
+pub(crate) fn gmul(mut a: u8, mut b: u8) -> u8 {
     let mut p: u8 = 0;
     for _ in 0..8 {
         if b & 1 == 1 {
@@ -197,7 +197,7 @@ fn x_xor(block: &mut [u8; 16], key: &[u8; 16]) {
 
 // ── Key schedule ──────────────────────────────────────────────────
 
-fn round_constants() -> [[u8; 16]; 32] {
+pub(crate) fn round_constants() -> [[u8; 16]; 32] {
     let mut cs = [[0u8; 16]; 32];
     for i in 0..32 {
         // C_i has its last byte = i+1, then L applied.
