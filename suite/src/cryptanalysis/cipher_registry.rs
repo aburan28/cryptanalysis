@@ -66,8 +66,7 @@ use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
     aes128, aes_ext, aria, ascon, blake2s, camellia, chacha, des, feal8, gift, hight, kasumi,
-    keccak, kuznyechik, magma, misty1, present128, present80, rc6, seed, serpent, sha1_compress,
-    sha256_compress, simon, skinny, skipjack, sm4, speck, square, toyspn,
+keccak, kuznyechik, magma, misty1, present128, present80, rc5, rc6, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish256, toyspn
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -229,10 +228,12 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "gift128" => return with_default(gift::gift128()),
         "hight" => return with_default(hight::hight()),
         "seed" => return with_default(seed::seed()),
+        "rc5" => return with_default(rc5::rc5()),
         "kasumi" => return with_default(kasumi::kasumi()),
         "serpent128" | "serpent128-repo" => return with_default(serpent::serpent128()),
         "sm4" => return with_default(sm4::sm4()),
         "square" => return with_default(square::square()),
+        "threefish256" => return with_default(threefish256::threefish256()),
         "rc6" => return with_default(rc6::rc6()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
@@ -917,6 +918,149 @@ mod tests {
                 let status = row["result"]["outcome"]["status"].as_str();
                 assert_ne!(status, Some("error"), "{name}: error row {row}");
             }
+        }
+    }
+
+    /// The registry-coverage guard: every cipher module in
+    /// `suite/src/symmetric/` must have at least one registered arm.
+    ///
+    /// The module→arm mapping is hand-curated (the cross-branch audit's
+    /// table); the test checks both directions: every mapped module file
+    /// exists, and every cipher module file is mapped (a new module fails
+    /// here until it gains a mapping entry — the documented checklist).
+    /// Each expected arm must actually resolve through `primitive_by_name`,
+    /// so the guard catches arm removals and renames, not just
+    /// source-level presence.
+    ///
+    /// Modules whose arms arrive with unmerged lineage PRs are listed in
+    /// `PENDING` (with the PR number) and skipped with a note; when a
+    /// lineage lands, its entry goes stale (the arm resolves) and the test
+    /// prints a cleanup reminder. The five non-cipher modules (modes/MACs/
+    /// utilities) are outside the registry's block-cipher scope and are
+    /// listed explicitly.
+    #[test]
+    fn every_symmetric_cipher_module_has_a_registry_arm() {
+        /// Cipher module → registered arm names (any one resolves).
+        const MODULE_ARMS: &[(&str, &[&str])] = &[
+            ("aegis", &["aegis128l", "aegis256"]),
+            ("aes", &["aes128", "aes192", "aes256"]),
+            ("aria", &["aria128"]),
+            ("ascon", &["ascon-p"]),
+            ("blowfish", &["blowfish"]),
+            ("camellia", &["camellia128"]),
+            ("cast5", &["cast5"]),
+            ("chacha20", &["chacha20", "chacha12", "chacha8"]),
+            ("des", &["des"]),
+            ("des3", &["des3"]),
+            ("feal", &["feal8", "feal-8"]),
+            ("gift", &["gift128", "gift64"]),
+            ("gost_magma", &["magma"]),
+            ("grain", &["grain"]),
+            ("hight", &["hight"]),
+            ("idea", &["idea"]),
+            ("kasumi", &["kasumi"]),
+            ("kuznyechik", &["kuznyechik"]),
+            ("lucifer", &["lucifer"]),
+            ("mars", &["mars"]),
+            ("misty1", &["misty1"]),
+            ("present", &["present128", "present80"]),
+            ("rc4", &["rc4"]),
+            ("rc5", &["rc5"]),
+            ("rc6", &["rc6"]),
+            ("safer", &["safer64"]),
+            ("salsa20", &["salsa20"]),
+            ("seed", &["seed"]),
+            ("serpent", &["serpent128", "serpent128-repo"]),
+            ("simon", &["simon128-128", "simon64-128"]),
+            ("skinny", &["skinny128-128", "skinny64-128"]),
+            ("skipjack", &["skipjack"]),
+            ("sm4", &["sm4"]),
+            ("speck", &["speck128-128", "speck64-128"]),
+            ("square", &["square"]),
+            ("tea", &["tea"]),
+            (
+                "threefish",
+                &["threefish1024", "threefish256", "threefish512"],
+            ),
+            ("trivium", &["trivium"]),
+            ("twofish", &["twofish128"]),
+            ("xtea", &["xtea"]),
+        ];
+        /// Modules whose arms arrive with unmerged lineage PRs — skipped
+        /// with a note; remove the entry when the PR lands (the test prints
+        /// a reminder once the arm resolves).
+        const PENDING: &[(&str, &str)] = &[
+            ("aegis", "#2527/#2528"),
+            ("blowfish", "#2531"),
+            ("cast5", "#2503"),
+            ("des3", "#2508"),
+            ("grain", "#2523"),
+            ("idea", "#2516"),
+            ("lucifer", "#2509"),
+            ("mars", "#2524"),
+            ("rc4", "#2530"),
+            ("rc5", "#2502"),
+            ("rc6", "#2521"),
+            ("safer", "#2506"),
+            ("salsa20", "#2510"),
+            ("tea", "#2505"),
+            ("threefish", "#2511/#2513/#2514"),
+            ("trivium", "#2522"),
+            ("twofish", "#2507"),
+            ("xtea", "#2504"),
+        ];
+        /// Non-cipher modules: modes/MACs/utilities, outside the registry's
+        /// block-cipher scope.
+        const NON_CIPHER: &[&str] = &["aes_cbc", "cmac", "pmac", "visualize", "mod"];
+
+        // 1. Every mapped module's arms resolve — except pending lineages.
+        for (module, arms) in MODULE_ARMS {
+            let resolved = arms.iter().any(|a| primitive_by_name(a).is_some());
+            if let Some((_, pr)) = PENDING.iter().find(|(m, _)| m == module) {
+                if resolved {
+                    eprintln!(
+                        "note: {module} is PENDING ({pr}) but its arms resolve — remove the PENDING entry"
+                    );
+                }
+                continue;
+            }
+            assert!(
+                resolved,
+                "module {module}: no arm resolves (expected one of {arms:?})"
+            );
+        }
+
+        // 2. Every PENDING entry is still a mapped module.
+        for (module, _) in PENDING {
+            assert!(
+                MODULE_ARMS.iter().any(|(m, _)| m == module),
+                "PENDING entry {module} is not in the mapping"
+            );
+        }
+
+        // 3. The module files on disk match the mapping in both directions.
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/symmetric");
+        let mut files: Vec<String> = std::fs::read_dir(&dir)
+            .unwrap_or_else(|e| panic!("read {}: {e}", dir.display()))
+            .filter_map(|e| e.ok())
+            .map(|e| e.path())
+            .filter(|p| p.extension().map(|x| x == "rs").unwrap_or(false))
+            .filter_map(|p| p.file_stem().map(|s| s.to_string_lossy().into_owned()))
+            .collect();
+        files.sort();
+        for f in &files {
+            let mapped = MODULE_ARMS.iter().any(|(m, _)| m == f);
+            assert!(
+                mapped || NON_CIPHER.contains(&f.as_str()),
+                "module {f} is neither mapped nor listed as non-cipher — add it to the \
+                 registry-coverage guard (and a registry arm if it's a cipher)"
+            );
+        }
+        for (module, _) in MODULE_ARMS {
+            assert!(
+                files.contains(&module.to_string()),
+                "mapped module {module} has no file in symmetric/"
+            );
         }
     }
 }

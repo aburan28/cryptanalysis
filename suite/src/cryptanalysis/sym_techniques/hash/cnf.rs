@@ -329,11 +329,13 @@ fn apply_arx(b: &mut CnfBuilder, state: &mut [Lit], w: usize, ops: &[ArxOp], rks
             // multiplication never appear in the fixed-function hash
             // compression functions this builder serves; a description
             // using them would need mux CNF over the w rotation amounts /
-            // a non-linear mult encoding.
+            // a non-linear mult encoding / dynamic-addressing memory ops.
             ArxOp::RotlKey { .. }
             | ArxOp::RotlReg { .. }
             | ArxOp::MulMod65537 { .. }
-            | ArxOp::Mul { .. } => unreachable!(),
+            | ArxOp::Mul { .. }
+            | ArxOp::LoadDyn { .. }
+            | ArxOp::StoreDyn { .. } => unreachable!(),
         };
         write(state, dst, w, &v);
     }
