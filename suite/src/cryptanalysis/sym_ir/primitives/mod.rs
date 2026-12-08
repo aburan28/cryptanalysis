@@ -27,6 +27,7 @@ pub mod misty1;
 pub mod present128;
 pub mod present80;
 pub mod rc5;
+pub mod rc6;
 pub mod salsa20;
 pub mod seed;
 pub mod serpent;
