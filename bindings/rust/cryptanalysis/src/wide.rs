@@ -95,7 +95,7 @@ impl From<[u64; 4]> for U256 {
 
 impl fmt::Display for U256 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut buf = [0i8; 96];
+        let mut buf = [0 as std::ffi::c_char; 96];
         // SAFETY: valid 4-word input and a 96-byte output buffer; the C
         // formatter always NUL-terminates a decimal that fits in 78 digits.
         unsafe { sys::caw_u256_format(self.as_ptr(), buf.as_mut_ptr(), buf.len()) };

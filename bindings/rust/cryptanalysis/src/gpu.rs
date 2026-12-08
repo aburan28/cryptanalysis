@@ -168,7 +168,7 @@ pub fn device_count() -> i32 {
 
 /// A description of a CUDA device, or `None` if it cannot be queried.
 pub fn device_name(device: i32) -> Option<String> {
-    let mut buf = [0i8; 256];
+    let mut buf = [0 as std::ffi::c_char; 256];
     // SAFETY: buf is a valid writable buffer of the length we pass.
     let rc = unsafe { sys::ca_ffi_gpu_device_name(device, buf.as_mut_ptr(), buf.len()) };
     if rc != 0 {
