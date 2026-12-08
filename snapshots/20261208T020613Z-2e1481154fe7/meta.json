@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "codex/mu4-local-smoke-20261207",
+  "branch_key": "codex__mu4-local-smoke-20261207",
+  "head": "2e1481154fe7bcb4abf820d76754c021afcd8de4",
+  "upstream": "origin/codex/mu4-local-smoke-20261207",
+  "unpushed_commits": 0,
+  "worktree": "/home/adamburan/work/cryptanalysis-mu4-smoke",
+  "host": "wrx90",
+  "user": "adamburan",
+  "created_utc": "20261208T020613Z",
+  "stamp": "20261208T020613Z-2e1481154fe7",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__mu4-local-smoke-20261207:snapshots/20261208T020613Z-2e1481154fe7/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__mu4-local-smoke-20261207/20261208T020613Z-2e1481154fe7",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__mu4-local-smoke-20261207:snapshots/20261208T020613Z-2e1481154fe7/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__mu4-local-smoke-20261207"
+  }
+}
