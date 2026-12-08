@@ -13,6 +13,7 @@ pub mod aria;
 pub mod ascon;
 pub mod blake2b;
 pub mod blake2s;
+pub mod blowfish;
 pub mod camellia;
 pub mod chacha;
 pub mod des;
@@ -27,6 +28,9 @@ pub mod md5_compress;
 pub mod misty1;
 pub mod present128;
 pub mod present80;
+pub mod rc4;
+pub mod rc5;
+pub mod rc6;
 pub mod salsa20;
 pub mod seed;
 pub mod serpent;
@@ -39,6 +43,7 @@ pub mod skipjack;
 pub mod sm4;
 pub mod speck;
 pub mod square;
+pub mod threefish256;
 pub mod toyspn;
 
 #[cfg(test)]
