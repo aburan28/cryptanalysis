@@ -320,6 +320,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         }
         "magma" if n <= 33 => cut_rounds(magma::magma(), n, false).and_then(with_default),
         "hight" if n <= 33 => cut_rounds(hight::hight(), n, false).and_then(with_default),
+        "seed" if n <= 17 => cut_rounds(seed::seed(), n, false).and_then(with_default),
         "chacha-w8" | "chacha-w16" | "chacha-w32" if n >= 1 => {
             let w: usize = base["chacha-w".len()..].parse().ok()?;
             with_default(chacha::reduced_width(w, n))
@@ -531,6 +532,8 @@ mod tests {
                 "magma-8r",
                 "hight",
                 "hight-8r",
+                "seed",
+                "seed-4r",
             ]
             .map(String::from),
         );
@@ -675,7 +678,7 @@ mod tests {
     }
 
     /// Instances of the WP6 families used by the registry and panel tests.
-    const WP6_INSTANCES: [&str; 30] = [
+    const WP6_INSTANCES: [&str; 31] = [
         "skinny64-128-2r",
         "skinny64-64-2r",
         "skinny128-128-2r",
@@ -706,6 +709,7 @@ mod tests {
         "kuznyechik-3r",
         "magma-8r",
         "hight-8r",
+        "seed-4r",
     ];
 
     /// Every WP6 name resolves, validates, evaluates, and the full-round
@@ -810,15 +814,15 @@ mod tests {
         assert!(primitive_by_name("serpent128-33r").is_none());
     }
 
-    /// Reduced-round arms of the nine new ciphers (FEAL-8, SQUARE,
-    /// Skipjack, MISTY1, KASUMI, ARIA-128, Kuznyechik, Magma, HIGHT):
-    /// `eval(reduced-nr)` equals the first `n` rounds of the full
-    /// description, on fixed and random blocks.
+    /// Reduced-round arms of the ten new ciphers (FEAL-8, SQUARE,
+    /// Skipjack, MISTY1, KASUMI, ARIA-128, Kuznyechik, Magma, HIGHT,
+    /// SEED): `eval(reduced-nr)` equals the first `n` rounds of the
+    /// full description, on fixed and random blocks.
     #[test]
     fn wp6_new_ciphers_reduced_fidelity() {
         use crate::cryptanalysis::sym_ir::primitives::testutil::{rand_vec, rng};
         use crate::cryptanalysis::sym_ir::{eval, eval_rounds};
-        let cases: [(&str, &str, usize); 9] = [
+        let cases: [(&str, &str, usize); 10] = [
             ("feal8", "feal8-4r", 4),
             ("square", "square-4r", 4),
             ("skipjack", "skipjack-4r", 4),
@@ -828,6 +832,7 @@ mod tests {
             ("kuznyechik", "kuznyechik-3r", 3),
             ("magma", "magma-8r", 8),
             ("hight", "hight-8r", 8),
+            ("seed", "seed-4r", 4),
         ];
         for (full_name, reduced_name, n) in cases {
             let (full, key) = primitive_by_name(full_name).expect(full_name);
