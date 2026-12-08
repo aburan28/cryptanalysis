@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.56](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.55...cryptanalysis-v0.1.56) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** ArxOp::MulMod65537 — IDEA modular multiplication (IR extension) ([2cd682a](https://github.com/isogeny-labs/cryptanalysis/commit/2cd682a602566e72f0b388283344bb142ec5e64b))
+* **cryptanalysis:** ArxOp::MulMod65537 — IDEA modular multiplication (IR extension) ([d7a7dea](https://github.com/isogeny-labs/cryptanalysis/commit/d7a7dea821e3938912fa74a1d49429aa9d0271c0))
+* **cryptanalysis:** RC5 as a sym_ir Primitive + cipher-registry entry ([48bbe05](https://github.com/isogeny-labs/cryptanalysis/commit/48bbe05aa694edaa4e1470e988cd0f530cb4c05c))
+* **cryptanalysis:** RC5 as a sym_ir Primitive + cipher-registry entry ([fba08e6](https://github.com/isogeny-labs/cryptanalysis/commit/fba08e66e2c08d2bdea2c767e1fc67525b749cd2))
+* **cryptanalysis:** ThreeFish-256 as a sym_ir Primitive + cipher-registry entry ([398635b](https://github.com/isogeny-labs/cryptanalysis/commit/398635b5c6e1580500afa5060403fca98229958e))
+* **cryptanalysis:** ThreeFish-256 as a sym_ir Primitive + cipher-registry entry ([e1c3ebb](https://github.com/isogeny-labs/cryptanalysis/commit/e1c3ebb38bff6c32c62da9327fc82aec8cf52dbe))
+
 ## [0.1.55](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.54...cryptanalysis-v0.1.55) (2026-12-08)
 
 
