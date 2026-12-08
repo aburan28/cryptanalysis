@@ -141,6 +141,7 @@ pub mod ecc2k130_checkpoint;
 pub mod ecc2k130_campaign;
 pub mod ecc2k130_index_calculus;
 pub(crate) mod ecc2k130_matrix;
+pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
 pub mod ecdlp_variants;
 pub mod ecdsa_audit;

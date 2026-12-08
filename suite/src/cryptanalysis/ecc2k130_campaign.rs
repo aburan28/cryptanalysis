@@ -13,7 +13,9 @@ use fs2::FileExt;
 use num_bigint::BigUint;
 use rusqlite::{params, Connection, OpenFlags, OptionalExtension, TransactionBehavior};
 
+use super::ecc2k130_checkpoint::open_ecc2k130;
 use super::ecc2k130_matrix::RelationMatrix;
+use super::ecc2k130_pairs::{self, PairBuild, PairProgress};
 use super::ecc2k130_search::{PairDecomposer, ProbeStream};
 use crate::binary_ecc::BinaryPoint;
 
@@ -29,6 +31,12 @@ pub struct AttemptReport {
 pub enum RunOutcome {
     Solved(BigUint),
     Interrupted,
+}
+
+/// Pair preparation either completes or stops after a committed chunk.
+pub enum PrepareOutcome {
+    Ready(NativeCampaign),
+    Stopped(PairProgress),
 }
 
 /// A writer for an existing, completely built fixed campaign.
@@ -49,6 +57,30 @@ impl NativeCampaign {
         if !path.is_file() {
             return Err(format!("campaign database not found: {}", path.display()));
         }
+        match Self::prepare(dir, 1, Some(0), |_| true)? {
+            PrepareOutcome::Ready(campaign) => Ok(campaign),
+            PrepareOutcome::Stopped(_) => {
+                Err("pair table is incomplete; complete pair generation before searching".into())
+            }
+        }
+    }
+
+    /// Initialize or resume ordered pair construction. The callback sees only
+    /// committed progress and may request a clean interruption by returning false.
+    pub fn prepare<F>(
+        dir: &Path,
+        workers: usize,
+        budget: Option<u64>,
+        progress: F,
+    ) -> Result<PrepareOutcome, String>
+    where
+        F: FnMut(&PairProgress) -> bool,
+    {
+        if !(1..=256).contains(&workers) {
+            return Err("workers must be between 1 and 256".into());
+        }
+        std::fs::create_dir_all(dir).map_err(|e| format!("create campaign directory: {e}"))?;
+        let path = dir.join("campaign.sqlite3");
         let lock = OpenOptions::new()
             .create(true)
             .append(true)
@@ -56,11 +88,11 @@ impl NativeCampaign {
             .map_err(|e| format!("open campaign lock: {e}"))?;
         lock.try_lock_exclusive()
             .map_err(|e| format!("campaign is in use or cannot be locked: {e}"))?;
-        let mut decomposer = PairDecomposer::open(&path)?;
+        ecc2k130_pairs::initialize(&path)?;
+        let mut checked = open_ecc2k130(&path)?;
         // The advisory writer lock prevents another compatible engine from
         // changing the checked table while this snapshot is replaced.
-        decomposer
-            .campaign
+        checked
             .db
             .execute_batch("COMMIT")
             .map_err(|e| format!("close read snapshot: {e}"))?;
@@ -70,7 +102,12 @@ impl NativeCampaign {
             .map_err(|e| e.to_string())?;
         db.execute_batch("PRAGMA synchronous=FULL")
             .map_err(|e| e.to_string())?;
-        decomposer.campaign.db = db;
+        checked.db = db;
+        match ecc2k130_pairs::build_pairs(&mut checked, workers, budget, progress)? {
+            PairBuild::Stopped(state) => return Ok(PrepareOutcome::Stopped(state)),
+            PairBuild::Complete => {}
+        }
+        let decomposer = PairDecomposer::from_verified(checked)?;
         let mut campaign = Self {
             matrix: RelationMatrix::new(14, decomposer.campaign.curve.subgroup_order.clone())?,
             decomposer,
@@ -103,7 +140,7 @@ impl NativeCampaign {
                 campaign.solution = Some(value);
             }
         }
-        Ok(campaign)
+        Ok(PrepareOutcome::Ready(campaign))
     }
 
     fn replay(&self) -> Result<(RelationMatrix, Option<BigUint>), String> {
