@@ -424,7 +424,7 @@ def value_and_gradient(polynomial, values, variable_count: int = 6):
 
 
 def field_linear_form(coefficients, coordinates):
-    result = coordinates[0].field.zero
+    result = coordinates[0] - coordinates[0]
     for coefficient, coordinate in zip(coefficients, coordinates):
         result += coordinate * coefficient
     return result
