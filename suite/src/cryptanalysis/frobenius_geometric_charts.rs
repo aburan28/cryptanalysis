@@ -249,8 +249,11 @@ pub fn evaluate_chart(
     if let Some(error) = verification_error {
         return Err(error);
     }
-    let exhaustive_negative =
-        witness.is_none() && !solver.exhausted && roots.len() < options.max_solutions;
+    // The solver can collapse free variables absent from its reduced system
+    // to one representative. A rejected polynomial root does not rule out
+    // another assignment in that free-variable family lifting to a witness.
+    // With no polynomial roots, on the other hand, there is no such family.
+    let exhaustive_negative = witness.is_none() && !solver.exhausted && roots.is_empty();
     Ok(ChartAttempt {
         witness,
         exhaustive_negative,
@@ -528,7 +531,18 @@ mod tests {
                     expected,
                     "n={n} target={target:?}"
                 );
-                assert!(report.witness.is_some() || report.exhaustive_negative);
+                if report.exhaustive_negative {
+                    assert!(
+                        !expected,
+                        "an exhaustive negative cannot hide a group witness"
+                    );
+                }
+                if !expected && report.roots_checked > 0 {
+                    assert!(
+                        !report.exhaustive_negative,
+                        "rejected roots are inconclusive"
+                    );
+                }
                 assert!(
                     report.verification_ns <= report.solve_ns && report.solve_ns <= report.total_ns
                 );

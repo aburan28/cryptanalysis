@@ -144,3 +144,15 @@ The five n=131 pilot charts each reported an exhaustive negative at maximum
 built degree 2; those five results do not cover the union. The serial rerun is
 `wide-controls-serial.log`; initial failed fixture output remains recorded
 above. Time fields are unisolated execution observations. [pcc:unverified]
+
+### Correction: rejected roots are inconclusive
+
+The prior paragraph's statement that the n=9 chart scan produced an
+"exhaustive negative" was an evaluator misclassification. The independent
+point-pair enumeration found no witness for that input, but the Boolean solver
+returned roots that failed point verification, and it may collapse free
+variables to one representative. Other assignments in such a family were
+not shown to have been checked. The evaluator now treats a no-witness chart
+with any returned polynomial root as inconclusive; only an untruncated solve
+with zero polynomial roots is classified as an exhaustive negative. This
+correction is required before interpreting a complete union scan.
