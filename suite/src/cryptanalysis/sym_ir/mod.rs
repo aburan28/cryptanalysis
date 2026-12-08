@@ -284,6 +284,64 @@ pub enum ArxOp {
         /// Second operand register.
         b: usize,
     },
+    /// `dst = a × b mod 2^word_bits` — ordinary modular multiplication:
+    /// multiply the two operand registers as integers and keep the low
+    /// `word_bits` bits of the product (computed in `u128`, so
+    /// `word_bits = 64` cannot overflow). The natural sibling of
+    /// [`ArxOp::MulMod65537`]: the same operand shape, but mod `2^w`
+    /// instead of mod the prime. RC6's `b*(2b+1) mod 2^32` is
+    /// `Mul(b, AddConst(Add(b, b), 1))` — the ×2 is truncating
+    /// addition `Add { dst, a, b: b }` (a rotation is *not* ×2 mod
+    /// `2^w`: it folds the top bit into bit 0), the +1 the existing
+    /// `AddConst`. Not expressible with the existing ops: integer
+    /// multiplication carries (not GF(2)-linear, not Arx). The result
+    /// is masked to the layer's word width like every op.
+    Mul {
+        /// Destination register.
+        dst: usize,
+        /// First operand register.
+        a: usize,
+        /// Second operand register.
+        b: usize,
+    },
+    /// `dst = table[rd(index_reg)]` — a **dynamic load**: the
+    /// `cells`-sized table of `word_bits`-wide cells starting at bit
+    /// `table_base`, indexed by the value read from `index_reg` at
+    /// eval time. The first memory-like op in the register-indexed IR:
+    /// the address is a state value, not a construction-time register
+    /// number. Cell width = the enclosing layer's `word_bits` (RC4's
+    /// S-box: 8-bit cells at `word_bits=8`; Blowfish's: 32-bit cells
+    /// at `word_bits=32`). Eval panics with a clear message when
+    /// `index ≥ cells` (the bounds are a description invariant; the
+    /// `cells` field makes the table's extent statically checkable by
+    /// validate). The technique lanes refuse dynamic addressing (the
+    /// #2512/#2520 pattern extended): machine rejects at build,
+    /// rotational/cnf/division flag it Unsupported.
+    LoadDyn {
+        /// Destination register.
+        dst: usize,
+        /// Bit offset of the table's first cell.
+        table_base: usize,
+        /// Register whose value is the cell index.
+        index_reg: usize,
+        /// Table capacity in cells.
+        cells: usize,
+    },
+    /// `table[rd(index_reg)] = rd(src) & mask` — the **dynamic store**
+    /// dual of [`ArxOp::LoadDyn`]: writes the masked source value into
+    /// the cell addressed by `index_reg`. The masking keeps the store
+    /// consistent with every other op's `mod 2^word_bits` discipline.
+    /// Same bounds discipline and lane treatment as `LoadDyn`.
+    StoreDyn {
+        /// Bit offset of the table's first cell.
+        table_base: usize,
+        /// Register whose value is the cell index.
+        index_reg: usize,
+        /// Source register.
+        src: usize,
+        /// Table capacity in cells.
+        cells: usize,
+    },
 }
 
 /// One layer of a [`Round`].
@@ -612,7 +670,30 @@ impl Primitive {
                         ArxOp::Add { dst, a, b }
                         | ArxOp::Xor { dst, a, b }
                         | ArxOp::And { dst, a, b }
-                        | ArxOp::MulMod65537 { dst, a, b } => (vec![dst, a, b], None),
+                        | ArxOp::MulMod65537 { dst, a, b }
+                        | ArxOp::Mul { dst, a, b } => (vec![dst, a, b], None),
+                        ArxOp::LoadDyn {
+                            dst,
+                            table_base,
+                            index_reg,
+                            cells,
+                        } => {
+                            if table_base + cells * *word_bits > state_bits {
+                                return Err("LoadDyn table out of range".into());
+                            }
+                            (vec![dst, index_reg], None)
+                        }
+                        ArxOp::StoreDyn {
+                            table_base,
+                            index_reg,
+                            src,
+                            cells,
+                        } => {
+                            if table_base + cells * *word_bits > state_bits {
+                                return Err("StoreDyn table out of range".into());
+                            }
+                            (vec![index_reg, src], None)
+                        }
                         ArxOp::Rotl { dst, src, .. }
                         | ArxOp::Shr { dst, src, .. }
                         | ArxOp::Copy { dst, src } => (vec![dst, src], None),
@@ -821,6 +902,48 @@ fn apply_arx(state: &mut [u64], w: usize, ops: &[ArxOp], rks: &[Vec<u64>]) {
                     (x * y) % P // x, y ∈ [1, 65535]: x·y < 2^32
                 };
                 (dst, ((prod & 0xffff) as u64) & m)
+            }
+            ArxOp::Mul { dst, a, b } => {
+                // Ordinary modular multiplication: the low word_bits
+                // bits of the integer product (computed in u128 so
+                // word_bits = 64 cannot overflow).
+                let x = rd(state, a) as u128;
+                let y = rd(state, b) as u128;
+                (dst, ((x * y) as u64) & m)
+            }
+            ArxOp::LoadDyn {
+                dst,
+                table_base,
+                index_reg,
+                cells,
+            } => {
+                // Dynamic load: the cell addressed by the index value.
+                let idx = rd(state, index_reg) as usize;
+                assert!(
+                    idx < cells,
+                    "LoadDyn: index {idx} out of bounds (cells = {cells})"
+                );
+                (dst, get_bits(state, table_base + idx * w, w))
+            }
+            ArxOp::StoreDyn {
+                table_base,
+                index_reg,
+                src,
+                cells,
+            } => {
+                // Dynamic store: write the masked value into the cell
+                // addressed by the index value. The op yields no
+                // register value — the enclosing loop's write-back is
+                // made a self-write no-op (`src` ← its own current
+                // value), which is the identity whatever the store
+                // touched.
+                let idx = rd(state, index_reg) as usize;
+                assert!(
+                    idx < cells,
+                    "StoreDyn: index {idx} out of bounds (cells = {cells})"
+                );
+                set_bits(state, table_base + idx * w, w, rd(state, src) & m);
+                (src, rd(state, src))
             }
         };
         set_bits(state, dst * w, w, v);

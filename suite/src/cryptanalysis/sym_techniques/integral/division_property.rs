@@ -518,6 +518,16 @@ pub(super) fn build_netlist_with(
                                     "modular multiplication is not supported by the division-property analysis".into(),
                                 ));
                             }
+                            ArxOp::Mul { .. } => {
+                                return Err(IntegralError::Unsupported(
+                                    "multiplication is not supported by the division-property analysis".into(),
+                                ));
+                            }
+                            ArxOp::LoadDyn { .. } | ArxOp::StoreDyn { .. } => {
+                                return Err(IntegralError::Unsupported(
+                                    "dynamic table addressing is not supported by the division-property analysis".into(),
+                                ));
+                            }
                             ArxOp::Shr { dst, src, k } => (
                                 dst,
                                 (0..w)
