@@ -318,7 +318,17 @@ def basis_multiple_worker(task):
     rows = [model.zero, basis_spaces[name]]
     while len(rows) <= maximum:
         rows.append(model.add(rows[-1], basis_spaces[name]))
-    return name, rows, time.perf_counter() - started
+    return name, km.bridge.encode(rows), time.perf_counter() - started
+
+
+def decode_space_family(encoded, field):
+    return [
+        [
+            [km.bridge.decode_p224(value, field) for value in matrix_row]
+            for matrix_row in space
+        ]
+        for space in encoded
+    ]
 
 
 def verification_worker(task):
@@ -457,8 +467,8 @@ def build_certificate(
         )
     _WORKER_STATE = None
     multiple_seconds_by_basis = {}
-    for name, rows, seconds in multiple_results:
-        multiples[name] = rows
+    for name, encoded_rows, seconds in multiple_results:
+        multiples[name] = decode_space_family(encoded_rows, target.field)
         multiple_seconds_by_basis[name] = seconds
         report(
             f"precomputed {maximum[name]} multiples of pi({name}) "
