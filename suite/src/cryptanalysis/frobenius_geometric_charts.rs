@@ -484,6 +484,27 @@ mod tests {
     }
 
     #[test]
+    fn relative_frobenius_frames_preserve_point_sums() {
+        let curve = KoblitzCurve::new(0, 7).unwrap();
+        let p = curve.generator().clone();
+        let q = curve.add(&p, &p);
+        let iterate = |mut point: BinaryPoint, count: u32| {
+            for _ in 0..count {
+                point = curve.frobenius(&point);
+            }
+            point
+        };
+        for i in 0..curve.n {
+            for j in 0..curve.n {
+                let target = curve.add(&iterate(p.clone(), i), &iterate(q.clone(), j));
+                let normalized = iterate(target, (curve.n - i) % curve.n);
+                let reference = curve.add(&p, &iterate(q.clone(), (j + curve.n - i) % curve.n));
+                assert_eq!(normalized, reference, "i={i} j={j}");
+            }
+        }
+    }
+
+    #[test]
     fn heldout_union_scan_matches_independent_group_enumeration() {
         use crate::cryptanalysis::koblitz_groebner::{SolveOptions, SolverEngine, SplitRule};
         use num_bigint::BigUint;
@@ -673,6 +694,93 @@ mod tests {
                     dims.0, dims.1, p.rows, p.cols, p.rank, p.refuted, p.vars_determined,
                     p.vars_occurring, started.elapsed().as_nanos());
             }
+        }
+    }
+
+    #[test]
+    #[ignore = "all 131^2 charts for two 131-bit bases"]
+    fn ecc2k130_all_shift_degree_two_control() {
+        use crate::cryptanalysis::ecc2k130_index_calculus as profile;
+        use crate::cryptanalysis::koblitz_groebner::solving_degree;
+        use num_bigint::BigUint;
+        use sha3::{
+            digest::{ExtendableOutput, Update, XofReader},
+            Shake256,
+        };
+        use std::time::Instant;
+
+        let curve = profile::curve().unwrap();
+        let target = profile::target(&curve).unwrap();
+        let irr = &curve.curve.irreducible;
+        let (geometric, _) = geometric_chart(irr, 16, 0).unwrap();
+        let mut hash = Shake256::default();
+        hash.update(b"crax/frob-chart/dreg-control/v1/left");
+        let mut reader = hash.finalize_xof();
+        let random: Vec<_> = (0..16)
+            .map(|_| {
+                let mut bytes = [0u8; 17];
+                reader.read(&mut bytes);
+                bytes[16] &= 7;
+                F2mElement::from_biguint(&BigUint::from_bytes_le(&bytes), 131)
+            })
+            .collect();
+        assert_eq!(field_span_dimension(&random, 131), 16);
+
+        // A pair in pi^i(V) x pi^j(V) sums to R iff its preimage in
+        // V x pi^(j-i)(V) sums to pi^(-i)(R). Charge every ordered pair.
+        let mut target_frames = Vec::with_capacity(131);
+        let mut point = target.clone();
+        for _ in 0..131 {
+            match &point {
+                BinaryPoint::Affine { x, .. } => target_frames.push(x.clone()),
+                _ => panic!("nonidentity subgroup point became identity"),
+            }
+            point = curve.frobenius(&point);
+        }
+        assert_eq!(point, target);
+        for (label, seed) in [("geometric", geometric), ("unrelated", random)] {
+            let started = Instant::now();
+            let shifts: Vec<Vec<_>> = (0..131)
+                .map(|delta| seed.iter().map(|x| x.square_k_times(delta, irr)).collect())
+                .collect();
+            let mut total_refuted = 0usize;
+            let mut total_pinned = 0usize;
+            let mut total_unresolved = 0usize;
+            let mut total_capped = 0usize;
+            let mut construction_ns = 0u128;
+            let mut profile_ns = 0u128;
+            for (delta, shifted) in shifts.iter().enumerate() {
+                let dims = chart_dimensions(&seed, shifted, irr);
+                let mut refuted = 0usize;
+                let mut pinned = 0usize;
+                let mut unresolved = 0usize;
+                let mut capped = 0usize;
+                for i in 0..131 {
+                    let x = &target_frames[(131 - i) % 131];
+                    let t = Instant::now();
+                    let eqs = mixed_s3_wide(&seed, shifted, x, &curve.curve.b, irr).unwrap();
+                    construction_ns += t.elapsed().as_nanos();
+                    let t = Instant::now();
+                    let (_, profiles) = solving_degree(&eqs, 32, 2);
+                    profile_ns += t.elapsed().as_nanos();
+                    match profiles.first() {
+                        None => capped += 1,
+                        Some(p) if p.refuted => refuted += 1,
+                        Some(p) if p.resolves() => pinned += 1,
+                        Some(_) => unresolved += 1,
+                    }
+                }
+                total_refuted += refuted;
+                total_pinned += pinned;
+                total_unresolved += unresolved;
+                total_capped += capped;
+                println!("arm={label} delta={delta} sum_dim={} product_dim={} refuted={refuted} pinned={pinned} unresolved={unresolved} capped={capped}", dims.0, dims.1);
+            }
+            assert_eq!(
+                total_refuted + total_pinned + total_unresolved + total_capped,
+                131 * 131
+            );
+            println!("arm={label} charts={} refuted={total_refuted} pinned={total_pinned} unresolved={total_unresolved} capped={total_capped} construction_ns={construction_ns} profile_ns={profile_ns} total_ns={}", 131 * 131, started.elapsed().as_nanos());
         }
     }
 
