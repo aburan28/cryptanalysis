@@ -37,7 +37,7 @@
 /// **Standardised S-box** from GOST R 34.12-2015 Annex 1 (id-tc26-
 /// gost-28147-param-Z, RFC 7836 §B).  `SBOX[i]` is applied to nibble
 /// `i` of the 32-bit value (LSB-first).
-const SBOX: [[u8; 16]; 8] = [
+pub(crate) const SBOX: [[u8; 16]; 8] = [
     [
         0xC, 0x4, 0x6, 0x2, 0xA, 0x5, 0xB, 0x9, 0xE, 0x8, 0xD, 0x7, 0x0, 0x3, 0xF, 0x1,
     ],
