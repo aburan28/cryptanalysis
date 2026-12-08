@@ -78,6 +78,13 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   `artifacts/p224_weight_four_polynomial_interpolation.json` — durable
   rejection certificates: both frozen models replay all 78 training
   coordinates and fail all 24 held-out coordinates;
+- `artifacts/p224_weight_four_rational_root_acquisition.json`,
+  `artifacts/p224_weight_four_rational_destination_orientation.json`, and
+  `artifacts/p224_weight_four_rational_interpolation.json` — six fresh Tian
+  solves add 72 verified roots and 12 divisor candidates; six exact additions
+  orient all signs before fitting; the rank-90/nullity-one shared-denominator
+  model replays all 90 training coordinates and fails all 24 fresh-heldout
+  coordinates;
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -92,15 +99,18 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   root.
 - `POLARIZED_DUAL_PROTOCOL.md` — acceptance contract for an actual NIST
   forward/transpose correspondence and both multiplier-three compositions.
+- `SYMBOLIC_GRAPH_PROTOCOL.md` — frozen next-goal contract for generic Tian
+  graph elimination/saturation, invariant divisor formulas or a rigorous
+  degree lower bound, and the three-component exceptional-chart atlas.
 - `src/marking_descent_receipt.py`, `src/destination_weil_bridge.py`,
   `src/signed_divisor_lift.py`, and `src/polarized_dual_verifier.py` —
   fail-closed producer/verifier
   implementations. The signed-lift tool can independently verify a supplied
   root against all eleven equations and destination Kummer re-encoding; the
   dual tool requires a hash-bound actual-group-law correspondence backend.
-  The P-224 marking, generic bridge, exact orbit checks, 17-fixture signed
-  acquisition/orientation, and two low-weight interpolation falsification
-  tests have now run; global interpolation, exceptional charts, and the
+  The P-224 marking, generic bridge, exact orbit checks, 23-fixture signed
+  acquisition/orientation, and three low-weight interpolation falsification
+  tests have now run; a symbolic global graph, exceptional charts, and the
   forward/transpose NIST correspondence remain unimplemented. P-256 remains
   unrun.
 - `src/p224_jacobian_km.py` — local exact large-model arithmetic specialized

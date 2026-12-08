@@ -125,15 +125,24 @@ The previously suspected NIST signal is now explicit and reproducible.
   mismatch. The next-row weight-four polynomial model likewise has a full-rank
   13-by-13 training matrix, replays all training coordinates, and fails all 24
   held-out coordinates. Both rungs are rejected. [pcc:unverified]
+- A fresh preregistered rung adds two training and four held-out fixtures. Its
+  six Tian systems contribute 72 verified roots and 12 rank-14 divisor
+  candidates; six exact destination additions select every sign before fitting.
+  The joint shared-denominator weight-four matrix has rank 90 and nullity one,
+  with nonzero denominators and exact replay of all 90 training coordinates,
+  but all 24 fresh-heldout coordinates mismatch. This third low-degree rung is
+  also rejected. The parallel orientation took 1,389.54 wall seconds; summed
+  worker operation time is not a DLP benchmark. [pcc:unverified]
 
-The P-224 plane-quartic, descent, destination marking, generic bridge, and 17
+The P-224 plane-quartic, descent, destination marking, generic bridge, and 23
 generic signed effective-divisor lifts are now explicit. All `729` kernel
 normal-Weil multiplication identities and all `4,096` quotient normal-Weil
 identities pass exactly. The source-to-Kummer map and a finite destination
-12-relation orientation graph are executable. The two frozen low-weight
+18-relation orientation graph are executable. Three frozen low-weight
 interpolation rungs are falsified rather than promoted to a map. The remaining
-construction gap is a higher rational formula with new fixtures, followed by
-exceptional and projective fibers and a second divisor chart, and
+construction gap is the symbolic saturated Tian graph or rigorous formula-degree
+bound frozen in `SYMBOLIC_GRAPH_PROTOCOL.md`, followed by exceptional/projective
+fibers and a second divisor chart, and
 implementing the polarized transpose on the same representation. Kummer
 coordinates identify `Q` and `-Q`; the finite signed fixtures resolve that
 ambiguity only on their tested inputs and do not support global homomorphism
@@ -353,9 +362,9 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 17 signed source fixtures, 204 verified ordered roots, 34 rank-14 divisor candidates, and 12 exact orientation relations exist. The frozen weight-three rational and weight-four polynomial fits both replay all training coordinates and fail all 24 held-out coordinates. A higher rational model, global identity, and exceptional fibers remain open |
-| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate plus 12 finite destination relations pass; global forward/transpose backend open |
-| 3 | Jacobian representation | explicit conic base divisor, 34 rank-14 interpolation candidates, and local exact inverse/negation/doubling/addition checks execute; exceptional charts, general map evaluation, and retraction remain open |
+| 1 | P-224 source map | 23 signed source fixtures, 276 verified ordered roots, 46 rank-14 divisor candidates, and 18 exact orientation relations exist. The frozen weight-three rational, weight-four polynomial, and shared-denominator weight-four rational fits each replay all training coordinates and fail all 24 applicable held-out coordinates. A symbolic graph-ideal certificate, global identity, and exceptional fibers remain open |
+| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate plus 18 finite destination relations pass; global forward/transpose backend open |
+| 3 | Jacobian representation | explicit conic base divisor, 46 rank-14 interpolation candidates, and local exact inverse/negation/doubling/addition checks execute; exceptional charts, general map evaluation, and retraction remain open |
 | 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |
 | 5 | Complexity-changing search | bounded primary-source screen found no qualifying mechanism; same-field soft-`O(p)` is rejected, and only a smaller field or complete exponent below `1/2` is admitted |
 | 6 | P-224 Frobenius | expected `E^3` polynomial and independent-count verifier complete; direct counts at degrees one, two, and three remain open |
@@ -371,7 +380,11 @@ held-out fixtures as a falsification target, not a degree claim. The complete
 batch is now oriented independently of interpolation. Both that weight-three
 rational rung and the next weight-four polynomial row fail every held-out
 coordinate, despite exact replay of all training coordinates. The next honest
-rational rung requires new fixtures; neither rejection is relaxed or refit.
+rational rung used two new training fixtures and four fresh heldouts. Its joint
+rank-90/nullity-one shared-denominator model exactly replays all training
+coordinates and fails all 24 fresh-heldout coordinates. No rejection is relaxed
+or refit; empirical degree escalation now stops in favor of a symbolic
+graph-ideal or rigorous degree-bound certificate.
 The workflow-equivalent replay, including exact regeneration of the symmetric
 certificate and equality with the committed artifact, passed all 90 tests in
 2,227.884 seconds on 2026-12-07.
@@ -589,9 +602,9 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | P-224 plane quartic quotient/descent | Verified construction | Tian source control passes; nonsingular 15-term `F_p` quartic with Frobenius/Hilbert-90 and moduli certificates |
 | P-224 complete labeled bitangent set | Implemented and producer-checked | 28 distinct lines over `F_(p^3)`; every restriction check passes, the set is Frobenius closed, and all theta labels/descent coordinates replay [pcc:unverified] |
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
-| P-224 practical Jacobian arithmetic | 17-fixture orientation executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, 34 rank-14 encodings, and 12 unique orientation relations; no global map or retraction |
+| P-224 practical Jacobian arithmetic | 23-fixture orientation executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, 46 rank-14 encodings, and 18 unique orientation relations; no global map or retraction |
 | P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
-| Explicit point map | Partial | exact Kummer map, generic destination bridge, and 17 signed effective source-image fixtures pass finite relations. Both frozen low-weight interpolation models fail all held-out coordinates; global interpolation and exceptional fibers remain open |
+| Explicit point map | Partial | exact Kummer map, generic destination bridge, and 23 signed effective source-image fixtures pass finite relations. Three frozen low-degree interpolation models fail all applicable held-out coordinates; a symbolic graph certificate and exceptional fibers remain open |
 | Polarized-dual composition | Partial | exact theorem-level `[3]`/`[9]` recovery; executable signed composition open |
 | P-224 expected L-polynomial | Exact expected polynomial | independent point-count certification remains open |
 | Independent Frobenius verifier | Implemented and developer-tested | accepts hash-bound direct counts at degrees 1, 2, 3; no P-224 count receipt |
