@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.36](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.35...cryptanalysis-v0.1.36) (2026-12-08)
+
+
+### Bug Fixes
+
+* avoid forced inline on ARM target-feature function ([09059fe](https://github.com/isogeny-labs/cryptanalysis/commit/09059fece93b2c219723fc3d334b019130ca9030))
+
 ## [0.1.35](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.34...cryptanalysis-v0.1.35) (2026-12-08)
 
 
