@@ -1,4 +1,4 @@
-//! Checked, variable-time μ4 two-summand decomposition for binary curves.
+//! Checked, variable-time μ4 two- to four-summand decomposition for binary curves.
 //!
 //! This reference adapter performs affine conversion for each lookup. Its
 //! operation counts are incomplete and must not be used as a speed estimate.
@@ -22,6 +22,7 @@ use crate::cryptanalysis::koblitz_fast::FastPoint;
 pub struct Mu4SubtractOracle {
     curve: BinaryCurve,
     field: u64,
+    summands: u32,
     base: Vec<FastPoint>,
     minus: Vec<Mu4Point>,
     prepared: bool,
@@ -108,6 +109,76 @@ mod tests {
     }
 
     #[test]
+    fn mu4_higher_arity_matches_exhaustive_small_curve_sums() {
+        use std::collections::HashSet;
+        let inst = koblitz_instance(1, 7).unwrap();
+        let group = BinaryGroup(&inst.fast);
+        let ctx = InstanceCtx {
+            group: &group,
+            generator: inst.generator,
+            target: inst.generator,
+            r: inst.r,
+            cofactor: inst.cofactor,
+            group_order: inst.group_order,
+            name: inst.name.clone(),
+            field_degree: Some(inst.n),
+        };
+        let mut params = Params::default();
+        params.set("dimension", "1");
+        let base = BinarySubspaceBase { instance: &inst }
+            .build(&ctx, &params, &mut GroupOps::default())
+            .unwrap();
+        let mut targets = vec![FastPoint::INFINITY];
+        for x in 0..128 {
+            for y in 0..128 {
+                let p = FastPoint::affine(x, y);
+                if inst.fast.is_on_curve(p) {
+                    targets.push(p);
+                }
+            }
+        }
+        let mut sums = vec![FastPoint::INFINITY];
+        for m in 1..=4 {
+            let mut next = Vec::new();
+            for &sum in &sums {
+                for &p in &base.points {
+                    next.push(group.add(&mut GroupOps::default(), sum, p));
+                }
+            }
+            sums = next;
+            if m < 3 {
+                continue;
+            }
+            let expected: HashSet<_> = sums.iter().copied().map(FastPoint::pack).collect();
+            let mut oracle = Mu4SubtractOracle::with_summands(&inst, m);
+            oracle
+                .prepare(&ctx, &base, &Params::default(), &mut GroupOps::default())
+                .unwrap();
+            for &target in &targets {
+                let result = oracle.decompose(
+                    &ctx,
+                    &base,
+                    &mut GroupOps::default(),
+                    &mut OracleCounters::default(),
+                    target,
+                );
+                assert_eq!(
+                    result.is_some(),
+                    expected.contains(&target.pack()),
+                    "m={m}, target={target:?}"
+                );
+                if let Some(indices) = result {
+                    assert_eq!(indices.len(), m as usize);
+                    let sum = indices.iter().fold(FastPoint::INFINITY, |sum, &i| {
+                        group.add(&mut GroupOps::default(), sum, base.points[i])
+                    });
+                    assert_eq!(sum, target);
+                }
+            }
+        }
+    }
+
+    #[test]
     fn mu4_pipeline_recovers_and_marks_cost_incomplete() {
         use crate::cryptanalysis::ic_boundary::Calibration;
         use crate::cryptanalysis::ic_framework::stages::Targets;
@@ -157,6 +228,10 @@ mod tests {
 
 impl Mu4SubtractOracle {
     pub fn new(inst: &BinaryInstance) -> Self {
+        Self::with_summands(inst, 2)
+    }
+
+    pub fn with_summands(inst: &BinaryInstance, summands: u32) -> Self {
         Self {
             curve: BinaryCurve {
                 m: inst.n,
@@ -168,6 +243,7 @@ impl Mu4SubtractOracle {
                 cofactor: BigUint::from(inst.cofactor),
             },
             field: inst.fast.field.irr,
+            summands,
             base: Vec::new(),
             minus: Vec::new(),
             prepared: false,
@@ -201,13 +277,13 @@ impl DecompositionOracle<BinaryGroup<'_>> for Mu4SubtractOracle {
         "subtract-mu4"
     }
     fn summands(&self) -> u32 {
-        2
+        self.summands
     }
     fn describe(&self, _: &Params) -> String {
         "checked variable-time μ4 subtraction; affine lookup conversions and validation are unpriced".into()
     }
     fn parameters(&self) -> &[(&str, &str)] {
-        &[("m", "exactly 2")]
+        &[("m", "2 through 4")]
     }
     fn prepare(
         &mut self,
@@ -224,8 +300,10 @@ impl DecompositionOracle<BinaryGroup<'_>> for Mu4SubtractOracle {
                 return Err(format!("subtract-mu4 does not accept `{key}`"));
             }
         }
-        if params.u64_or("m", 2)? != 2 {
-            return Err("subtract-mu4 requires m=2".into());
+        if !(2..=4).contains(&self.summands)
+            || params.u64_or("m", self.summands as u64)? != self.summands as u64
+        {
+            return Err("subtract-mu4 requires its configured m in 2..=4".into());
         }
         if !self.matches(ctx.group) {
             return Err("subtract-mu4 curve does not match context".into());
@@ -274,23 +352,65 @@ impl DecompositionOracle<BinaryGroup<'_>> for Mu4SubtractOracle {
             .from_weierstrass(&ctx.group.0.lower(target))
             .expect("target must be on the prepared curve");
         self.targets += 1;
-        for (i, neg) in self.minus.iter().enumerate() {
-            let residual = model.add(&target, neg).expect("valid μ4 addition");
-            self.additions += 1;
-            ops.adds += 1;
-            let affine = model
-                .to_weierstrass(&residual)
-                .expect("valid μ4 conversion");
-            self.conversions += 1;
-            if !matches!(affine, BinaryPoint::Infinity) {
-                self.inversions += 1;
+        // Enumerate ordered prefixes; the last summand is an affine lookup.
+        // m=2 keeps the original subtraction oracle's first-witness order.
+        fn walk(
+            model: &TwistedMu4<'_>,
+            minus: &[Mu4Point],
+            group: &BinaryGroup<'_>,
+            fb: &FactorBase<FastPoint>,
+            point: &Mu4Point,
+            left: u32,
+            ops: &mut GroupOps,
+            counters: &mut OracleCounters,
+            stats: &mut [u64; 3],
+        ) -> Option<Vec<usize>> {
+            if left == 1 {
+                let affine = model.to_weierstrass(point).expect("valid μ4 conversion");
+                stats[1] += 1;
+                if !matches!(affine, BinaryPoint::Infinity) {
+                    stats[2] += 1;
+                }
+                let point = group.0.lift(&affine);
+                counters.lookups += 1;
+                return fb.index_of_key(group.key(&point)).map(|j| vec![j]);
             }
-            let point = ctx.group.0.lift(&affine);
-            counters.lookups += 1;
-            if let Some(j) = fb.index_of_key(ctx.group.key(&point)) {
-                return Some(vec![i, j]);
+            for (i, neg) in minus.iter().enumerate() {
+                let residual = model.add(point, neg).expect("valid μ4 addition");
+                stats[0] += 1;
+                ops.adds += 1;
+                if let Some(mut tail) = walk(
+                    model,
+                    minus,
+                    group,
+                    fb,
+                    &residual,
+                    left - 1,
+                    ops,
+                    counters,
+                    stats,
+                ) {
+                    tail.insert(0, i);
+                    return Some(tail);
+                }
             }
+            None
         }
-        None
+        let mut stats = [0; 3];
+        let result = walk(
+            &model,
+            &self.minus,
+            ctx.group,
+            fb,
+            &target,
+            self.summands,
+            ops,
+            counters,
+            &mut stats,
+        );
+        self.additions += stats[0];
+        self.conversions += stats[1];
+        self.inversions += stats[2];
+        result
     }
 }

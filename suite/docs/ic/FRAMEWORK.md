@@ -24,10 +24,11 @@ is visible where it lands, not only in the total.
 
 ## 1. Quick start
 
-The binary two-summand reference oracle can be selected with
+The binary reference oracle can be selected with
 `--oracle subtract-mu4:m=2` on a `--char2-degree` or
-`--koblitz-degree` instance. It keeps factor-base negatives in twisted μ4
-coordinates and converts each residual to affine form for lookup. This is
+`--koblitz-degree` instance; `m` can be 2 through 4. It keeps factor-base negatives in twisted μ4
+coordinates and converts each residual to affine form for lookup. It searches
+ordered prefixes, so work grows exponentially with `m` and base size. This is
 variable-time checked arithmetic, intended for research and correctness
 comparisons; it is not a constant-time cryptographic implementation.
 The report labels its cost as partial and omits the rho comparison because
