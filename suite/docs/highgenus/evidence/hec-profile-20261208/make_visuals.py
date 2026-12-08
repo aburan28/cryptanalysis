@@ -101,8 +101,11 @@ e0 = "holds in every pair" if S["e0_all_hold"] else f"FAILS in {len(S['e0_failed
 claims = [(k, v) for k, v in S["H1"].items() if v.get("status") == "ok"]
 yes = [k.replace("|", " ") for k, v in claims if v.get("claim")]
 no = [k.replace("|", " ") for k, v in claims if not v.get("claim")]
-para(f"Identity gate E0 (same places, random stream, relations, matrix, logarithm and group operations with the flag on and off): {e0}. Pairs with an H1 claim (E0 and robust and total and "
-     f"end-to-end seconds lower in the median and in 2 of 3 seeds): {len(yes)} of {len(claims)}. Without a claim: {', '.join(no) if no else 'none'}.")
+para(f"Identity gate E0 (same factor-base size and degree split, plan counts, trials, relations, matrix, logarithm and group operations with the flag on and off; equal places and random stream are inferred from these): {e0}. "
+     f"Pairs with an H1 claim (E0 and robust and total and end-to-end seconds lower in the median and in 2 of 3 seeds): {len(yes)} of {len(claims)}. Without a claim: {', '.join(no) if no else 'none'}.")
+aa_lo, aa_hi = R["e2e_p2_over_p1"]["min"], R["e2e_p2_over_p1"]["max"]
+inside = [k.replace("|", " ") for k, v in claims if v.get("claim") and v.get("e2e_ratio") is not None and aa_lo <= v["e2e_ratio"] <= aa_hi]
+para("A/A caveat: " + (f"for {', '.join(inside)} the end-to-end ratio lies inside the replay A/A spread ({fmt(aa_lo)}-{fmt(aa_hi)}), so the time effect is not separable from run-to-run noise there; the claim rests on the deterministic count `total`." if inside else "no claimed end-to-end ratio lies inside the replay A/A spread.") + " The rule's claim is as registered; this is a post-hoc reading.")
 h = S["H1"]
 para("H1 at the registered headline sizes (order-14 fold, flag on / off, ratio of medians): " + "; ".join(
     f"nb {nb} total {fmt(h[f'{nb}|f14']['total_ratio'])}, end-to-end {fmt(h[f'{nb}|f14']['e2e_ratio'])}, registered wall {fmt(h[f'{nb}|f14']['wall_ratio'])}, S8 {fmt(h[f'{nb}|f14']['S8_ratio'])}, S32 {fmt(h[f'{nb}|f14']['S32_ratio'])}" for nb in (48, 52)) + ".")
@@ -121,8 +124,12 @@ def pred(k, v):
     lo, hi = (v["range"] if "range" in v else (None, v.get("bound")))
     side = "below" if (lo is not None and v["value"] < lo) else "above"
     return f"{k.split('_')[0]} missed, {side} the registered {'range' if 'range' in v else 'bound'} ({fmt(v['value'], 4)})"
-para("Registered predictions (not blind at nb 40 for the order-14 arm, not rules): " + "; ".join(pred(k, v) for k, v in p.items() if isinstance(v, dict) and "value" in v)
-     + f"; P7 {p['P7_every_pair_passes_E0']}.")
+m52 = S["medians"]
+p2_t1 = m52["52|f14_fb1"]["fbmul"] / m52["52|f14_fb0"]["fbmul"]
+p2r = p["P2_fb_mul_ratio_nb52"]["range"]
+p2note = (f" P2 is the median of per-seed ratios; the ratio of the medians in T1 is {fmt(p2_t1, 4)}, " + ("inside" if p2r[0] <= p2_t1 <= p2r[1] else "outside") + f" [{p2r[0]}, {p2r[1]}] (the PREREG does not say which reading P2 means).")
+para("Registered predictions (not blind, not rules): " + "; ".join(pred(k, v) for k, v in p.items() if isinstance(v, dict) and "value" in v)
+     + f"; P7 {p['P7_every_pair_passes_E0']}." + p2note)
 w, e = R["wall_p2_over_p1"], R["e2e_p2_over_p1"]
 para(f"Replay (pass 2 of seed {R['seed']}, post-hoc): all {len(R['rows'])} cells repeat their stripped JSON and operation counts: {R['all_repeat_ok']}; over {e['n']} arms the A/A ratio of end-to-end seconds is "
      f"min {fmt(e['min'])}, median {fmt(e['median'])}, max {fmt(e['max'])}, of registered wall min {fmt(w['min'])}, median {fmt(w['median'])}, max {fmt(w['max'])}.")
@@ -136,10 +143,10 @@ c.scale(sc, sc)
 renderPDF.draw(d, c, 0, 0)
 c.restoreState()
 y -= dh * sc + 4 * mm
-para("Method and caveats: the flag finds the degree-1 places by Euler's criterion and replays the generic splitter's random draws, so places, stream, relations, matrix and logarithm are identical (E0) and only the factor-base "
+para("Method and caveats: the flag finds the degree-1 places by Euler's criterion and replays the generic splitter's random draws (places, order and stream equal in the unit test for p <= 1009), and E0 shows identical relations, matrix, logarithm and group operations, so only the factor-base "
      "field operations and times change. The registered wall excludes the factor-base enumeration and the plan's count of places, so it is unchanged; total and end-to-end seconds include them. "
      "The rho comparators are cost models (expected group operations x measured field products per addition; model seconds from a 64-addition timing), not measured walks. One family, toy sizes, three seeds per size, one host; "
-     "a constant-factor implementation result on a linear-cost stage, not an asymptotic claim and not a novelty claim (research-kb was unreachable). The README has the full verdict table and disclosures.", size=7.4, lead=9)
+     "a constant-factor implementation result on a stage costing Theta(p log p) field operations, not an asymptotic claim and not a novelty claim (research-kb was unreachable). The README has the full verdict table and disclosures.", size=7.4, lead=9)
 c.showPage()
 c.save()
 print("wrote", SVG, PDF)

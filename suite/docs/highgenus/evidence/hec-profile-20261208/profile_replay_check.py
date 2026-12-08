@@ -12,7 +12,7 @@ For every (nb, arm) of the replayed seed it reports
   * wall_p2_over_p1, e2e_p2_over_p1 (end-to-end seconds) and total_p2_over_p1 (total must be 1 when the counts are deterministic).
 and the spread of wall_p2_over_p1 and e2e_p2_over_p1 over the arms (the A/A noise floor of a time ratio on this host).
 
-usage: python3 -I restart_replay_check.py MEASURED_DIR [--seed N] [--json out.json] [--md out.md]
+usage: python3 -I profile_replay_check.py MEASURED_DIR [--seed N] [--json out.json] [--md out.md]
 """
 import argparse, importlib.util, json, os, statistics, sys
 
