@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.47](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.46...cryptanalysis-v0.1.47) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** ARIA as a sym_ir Primitive + cipher-registry entry ([1509dc8](https://github.com/isogeny-labs/cryptanalysis/commit/1509dc837591145b1c6ae3c18322c3acd33a0d28))
+* **cryptanalysis:** division_property width-9 support + MISTY1/KASUMI panel instances ([1ba25f4](https://github.com/isogeny-labs/cryptanalysis/commit/1ba25f4164e8337f157324580e6617f91176bcf0))
+* **cryptanalysis:** division_property width-9 support + MISTY1/KASUMI panel instances ([7db7767](https://github.com/isogeny-labs/cryptanalysis/commit/7db77673526cf38182b6ac8ced7878231b2195ca))
+
 ## [0.1.46](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.45...cryptanalysis-v0.1.46) (2026-12-08)
 
 
