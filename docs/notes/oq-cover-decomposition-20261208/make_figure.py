@@ -159,9 +159,10 @@ def write_svg(d, path):
 
 
 CAPTION = [
-    "Measured points: counted field products (median of 3 seeds), from",
-    "suite/docs/highgenus/evidence/hec-profile-20261208 table T1 (order-14,",
-    "± fold, rho models at nb 40–52) and hec-decomposition-20261204 (walk).",
+    "Measured points: counted field products (median of 3 seeds), all from",
+    "suite/docs/highgenus/evidence/hec-profile-20261208 table T1 (order-14, ± fold,",
+    "walk_fb1, rho models at nb 40–52); the walk slope label 2.99 is from",
+    "hec-decomposition-20261204 D4.",
     "Dashed rulers are the genus-3 exponents derived or quoted in the note:",
     "q^1 Diem plane quartic (§5.1), q^{4/3} double large prime (§4.3),",
     "q^{10/7} single large prime (§4.2), q^{3/2} Pollard rho (§2), q^2 plain (§3.3).",

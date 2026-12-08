@@ -287,8 +287,9 @@ order-14 fold's low slope is a toy-size and constant-factor artifact, for four
 reasons, all documented in the cited studies:
 
 1. **The metric at these sizes is dominated by near-linear stages, not the
-   `q^2` linear algebra.** At `nb 52` the relation stage is `74–86 %` of the
-   order-14 arm's end-to-end seconds and the linear algebra is `≈ 15 %`
+   `q^2` linear algebra.** At `nb 52` the relation stage is `74 %` of the
+   order-14 arm's end-to-end seconds (`74–86 %` across `nb 40–52`) and the
+   linear algebra is `≈ 15 %`
    ([hec-profile H5 / "what remains"](../../../suite/docs/highgenus/evidence/hec-profile-20261208/README.md#h5---where-the-saving-comes-from)).
    The `q^2` term (which would push the slope up) has not yet overtaken the
    `≈ q` relation term, so the fitted slope reflects the sub-dominant stages,
