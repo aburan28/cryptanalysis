@@ -68,6 +68,10 @@ pub struct Place<E> {
 pub trait IndexCalculusCurve: JacobianGroup {
     fn field(&self) -> &Fp;
     fn genus(&self) -> u32;
+    /// Use the fast degree-1 place enumeration where the curve has one
+    /// (`--fast-places`): the same places and the same random draws. A no-op
+    /// for a curve without one.
+    fn set_fast_places(&self, _on: bool) {}
     /// All places of degree `≤ bound`, as canonical group elements.
     fn enumerate_places(
         &self,
@@ -111,6 +115,10 @@ impl IndexCalculusCurve for HyperellipticCurve {
         self.genus
     }
 
+    fn set_fast_places(&self, on: bool) {
+        HyperellipticCurve::set_fast_places(self, on);
+    }
+
     fn enumerate_places(
         &self,
         bound: usize,
@@ -120,6 +128,19 @@ impl IndexCalculusCurve for HyperellipticCurve {
         check_enumeration(k, bound)?;
         let mut out = Vec::new();
         for d in 1..=bound {
+            if d == 1 && self.fast_places_applies() {
+                for (pi, roots) in self.fast_degree_one_places(rng) {
+                    for v in roots {
+                        let elem = self.reduce(pi.clone(), v.clone());
+                        out.push(Place {
+                            key: PlaceKey { pi: pi.clone(), r: v },
+                            degree: 1,
+                            elem,
+                        });
+                    }
+                }
+                continue;
+            }
             for pi in Poly::all_monic_irreducibles(d, k) {
                 for place in self.places_above(&pi, rng) {
                     let key = PlaceKey {
@@ -1755,6 +1776,60 @@ pub fn inverse_mod(a: &BigUint, n: &BigUint) -> Option<BigUint> {
 mod tests {
     use super::*;
     use crate::highgenus::cantor::HyperellipticCurve;
+
+    /// `--fast-places`: the fast degree-1 enumeration gives the places of
+    /// the generic one (same keys, degrees and divisors, same order) and
+    /// leaves the random stream in the same state, so every later draw (the
+    /// relation stream) is unchanged. Covers `p ≡ 1` and `3 (mod 4)`,
+    /// genera 1–3, bounds 1 and 2 (the generic degree-2 places follow the
+    /// fast degree-1 ones on one stream) and curves with `f(a) = 0`.
+    #[test]
+    fn fast_places_match_the_generic_enumeration_and_stream() {
+        use rand::rngs::StdRng;
+        use rand::{RngCore, SeedableRng};
+        let mut zero_roots = 0usize;
+        let mut cases = 0usize;
+        for &p in &[3u64, 5, 7, 11, 13, 17, 29, 101, 103, 257, 1009] {
+            let field = Fp::new(p).unwrap();
+            for genus in 1..=3u32 {
+                for trial in 0..3u64 {
+                    let mut crng = StdRng::seed_from_u64(p * 131 + u64::from(genus) * 7 + trial);
+                    let Ok(curve) = HyperellipticCurve::random(field, genus, &mut crng) else {
+                        continue;
+                    };
+                    for bound in 1..=2usize {
+                        if bound == 2 && p > 103 {
+                            continue;
+                        }
+                        let seed = 0xfa57 ^ p ^ (trial << 8) ^ ((bound as u64) << 16);
+                        let mut r_gen = StdRng::seed_from_u64(seed);
+                        let mut r_fast = StdRng::seed_from_u64(seed);
+                        curve.set_fast_places(false);
+                        let a = curve.enumerate_places(bound, &mut r_gen).unwrap();
+                        curve.set_fast_places(true);
+                        assert!(curve.fast_places_applies());
+                        let b = curve.enumerate_places(bound, &mut r_fast).unwrap();
+                        assert_eq!(a.len(), b.len(), "p={p} g={genus} B={bound}");
+                        for (x, y) in a.iter().zip(&b) {
+                            assert_eq!(x.key, y.key, "p={p} g={genus} B={bound}");
+                            assert_eq!(x.degree, y.degree);
+                            assert_eq!(x.elem, y.elem);
+                        }
+                        let tail_gen: Vec<u64> = (0..8).map(|_| r_gen.next_u64()).collect();
+                        let tail_fast: Vec<u64> = (0..8).map(|_| r_fast.next_u64()).collect();
+                        assert_eq!(tail_gen, tail_fast, "stream p={p} g={genus} B={bound}");
+                        zero_roots += a
+                            .iter()
+                            .filter(|x| x.degree == 1 && x.key.r.is_zero())
+                            .count();
+                        cases += 1;
+                    }
+                }
+            }
+        }
+        assert!(cases >= 60, "{cases} cases");
+        assert!(zero_roots > 0, "no place with y = 0 was exercised");
+    }
 
     /// The counted determinant: the value of `det_mod`, one product and a
     /// Fermat inverse per pivot, and `1 + (n − c)` per eliminated row.
