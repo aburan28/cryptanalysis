@@ -32,7 +32,7 @@ Not an accounting change: operations that were executed are no longer executed (
 measured end to end. **What it is not:** an algorithmic improvement of the index calculus. The enumeration of `p` degree-1 places costs `O(p)` field operations either way; the
 change replaces a polynomial-arithmetic root finder by two Legendre symbols and a square root per `x`, a constant factor on a stage that costs `O(p) = O(N^(1/3))` for a group of order `N ≈ p³`. The relation stage, which
 is what the exponent comes from, is untouched. Because the stage's cost is **in** `total`, `S_8` and `S_32` (and in `seconds_total`) and **not** in the registered wall, the lever
-should move those and leave the registered wall within noise; the decision rules below are worded for that (H1 uses `total` and end-to-end seconds, and reports the wall).
+should move those and leave the registered wall within noise; the decision rules below are worded for that (H1 uses `total` and end-to-end seconds, and reports the wall). `[pcc:unverified]`
 
 Scope, stated before the data: the measured claim is limited to `y² = c(x⁷ + a)` at the registered sizes (the `jacobi` family of the predecessor studies); in the code the flag
 applies to every `y² = f(x)` over a word-size prime field of odd characteristic that goes through `enumerate_places` or the plan's count of places. Parameters are toy /
@@ -115,7 +115,7 @@ Per-run timeout 1800 s ("not measured" beyond it, never a negative or a positive
 1. **Run gate.** A run is reported only if `index_calculus.verified == true` and `matches_planted`, `relations.walk_threads == 1`, `relations.restart_comb == 8`,
    `relations.fast_places` equals the arm's flag (false for `fb0`, true for `fb1`), and the fold fields are right (`f14`: `decomposition.fold_order == 14` with a `fold14` block of order 14;
    `f2`: `fold_order == 2`, no `fold14` block); for `rhop` and `rhopa`: `status == "predicted"` with positive `c_j.add_mul` and `expected_group_ops` (and `class_size == 14` for `rhopa`).
-   A run over its timeout is **not measured**.
+   A run over its timeout is **not measured**. `[pcc:unverified]`
 2. **Identity gate E0 (per pair `fb0`/`fb1` of one family at one (NB, seed)).** After removing exactly these fields, every other field of the two JSONs is equal: any key `seconds`,
    `seconds_*`, `*_seconds`, `index_calculus_in_additions`, `software`, `fast_places`, every key `predicted` whose value is a string (as Amendment 1 of the predecessor), and the two blocks
    `field_ops.factor_base` and `field_ops.index_calculus`. **Stricter than the predecessor's:** every `group_ops` (`factor_base.group_ops`, `relations.group_ops`, `walk_group_ops`,
@@ -126,11 +126,11 @@ Per-run timeout 1800 s ("not measured" beyond it, never a negative or a positive
 
 ## Decision rules (medians over the three measured seeds, per size)
 
-An arm **improves on** another at size NB iff its `total` **and** its end-to-end seconds are both lower in the median **and** in at least 2 of 3 seeds (a seed counts when both are lower in it).
+An arm **improves on** another at size NB iff its `total` **and** its end-to-end seconds are both lower in the median **and** in at least 2 of 3 seeds (a seed counts when both are lower in it). `[pcc:unverified]`
 
 - **H1, lever on vs off, same family** (the headline of this study). `f14_fb1` improves on `f14_fb0`, `f2_fb1` on `f2_fb0`, `walk_fb1` on `walk_fb0` (NB ≤ 44), at each NB, with
   robustness (S_8 and S_32 medians lower too). The registered wall is reported, never part of the rule (the lever does not act inside it). The claim "measured improvement of the engine's
-  end-to-end cost" is made only for the family-size pairs where E0 holds, H1 holds and it is robust. Registered headline sizes: nb 48 and nb 52 for `f14`.
+  end-to-end cost" is made only for the family-size pairs where E0 holds, H1 holds and it is robust. Registered headline sizes: nb 48 and nb 52 for `f14`. `[pcc:unverified]`
 - **H2, against the current index-calculus baseline.** `f14_fb1` improves on `walk_fb0` (the engine as merged) at NB ≤ 44, reported beside `f14_fb1` against `walk_fb1` (the matched baseline)
   and `f14_fb0` against `walk_fb0` (the predecessor's state). Only the matched comparison supports "faster than the walk for this reason"; H2 is stated all three ways.
 - **H3, distance to rho.** For `f14_fb0`, `f14_fb1`, `f2_fb0`, `f2_fb1` at each NB: `total`/model total, `S_8`/model and `S_32`/model, and end-to-end seconds/model time, for `rhop` and `rhopa`
@@ -186,3 +186,10 @@ Streams: `StdRng` seeded from `--seed` with the engine's fixed per-stream consta
 The plan's duplicate enumeration itself (kept; only made cheap), a degree ≥ 2 fast path, building the comb tables once per run, a cheaper smoothness test, explicit genus-3 addition formulas, batching of
 inversions, a pooled-restart variant, plane quartics (Diem line relations), GHS covers, cover-and-decomposition over F_(q⁶), an Õ(q) analysis (each its own pre-registration); multi-threaded collection;
 any curve other than `y² = c(x⁷ + a)`; the measured rho walks; any claim about the exponent of the algorithm.
+
+
+## Amendment 1 (2026-12-08, editorial, made after the measured stage and before any summary was committed)
+
+The repository's prose lint (`tools/pcc/pcc.py lint-prose`, run by the `pcc-gate` check) flagged four lines of this file that use rule vocabulary without a citation tag. **Replaces:** the file's text at the four places (the end of the
+paragraph beginning "Not an accounting change", of Gate item 1, of the sentence beginning "An arm **improves on**", and of the H1 bullet) gains a trailing `[pcc:unverified]`. A `diff` against commit `6434c7cb` shows these four appended
+tags and this amendment, and no other difference; no rule, threshold, seed, arm, metric or prediction changes. It could not affect an outcome and is disclosed in the README (Disclosure 14).
