@@ -80,3 +80,30 @@ existing `mixed_s3` symbolic backend is limited to at most 63 field bits. An
 ordinary-coordinate evaluator with independently replayed witnesses, actual
 wide-field encoding, larger held-out controls and charged chart enumeration
 are still needed before using this method in the ECC2K-130 campaign.
+
+## Wide-field and held-out chart control, frozen before execution
+
+Use the exact n=131 polynomial `z^131+z^13+z^2+z+1` and the published
+ECC2K-130 point coordinates. Implement coefficient descent independently of
+the <=63-bit symbolic field backend. On toy fields n=7,11,13 compare every
+coefficient equation against that backend and direct field arithmetic on the
+frozen assignments 0..63, shifts 0,1,2 and target abscissae 1,3,11,21.
+On the exact challenge field compare direct arithmetic at assignments
+0,1,2,2^15,2^16,2^31,0xa5a55a5a,0xffffffff and shifts 0,1,2,65,130.
+Verify a manufactured two-generator witness only as a positive replay
+control; the evaluator receives coordinates and no scalar.
+
+For degree and chart accounting use MatrixF4 capped at degree 3, lowest-free
+splitting, maximum 50000 nodes per chart and no intentional root cap. Search
+all labelled ordered chart pairs on K_0 at n=7 for every nonidentity subgroup
+point, and on n=11 for points generated for custody by indices
+3,5,7,11,13,17,19,23. The evaluator receives only coordinates. Compare to a
+separately enumerated union of subgroup point pairs; test that a zero-chart
+limit does not certify a negative. Preserve each target outcome, chart count,
+roots checked, max degree actually built, reductions, splits, construction,
+solver, replay and total time. The latter is observational, unisolated and
+must not be advertised as an end-to-end speed comparison. On ECC2K-130
+perform only the five stated charts with ell=4 as a small correctness/degree
+control; these are not a complete 131^2-chart run. Save all outputs and
+failures and report cutoff or unresolved systems as inconclusive. This frozen
+control is not a full-size yield measurement or a claim of lower regularity.
