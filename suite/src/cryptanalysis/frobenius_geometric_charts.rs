@@ -412,7 +412,7 @@ mod tests {
 
     #[test]
     fn wide_descent_matches_existing_backend_on_toy_fields() {
-        for n in [7, 11, 13] {
+        for n in [7, 9, 13] {
             let kc = KoblitzCurve::new(0, n).unwrap();
             let irr = &kc.curve.irreducible;
             let st = FieldStructure::new(n, irr);
@@ -490,7 +490,7 @@ mod tests {
             node_budget: 50_000,
             split_rule: SplitRule::LowestFree,
         };
-        for n in [7u32, 11] {
+        for n in [7u32, 9] {
             let kc = KoblitzCurve::new(0, n).unwrap();
             let irr = &kc.curve.irreducible;
             let (seed, _) = geometric_chart(irr, 4, 0).unwrap();

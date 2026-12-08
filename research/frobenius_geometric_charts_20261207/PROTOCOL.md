@@ -107,3 +107,14 @@ perform only the five stated charts with ell=4 as a small correctness/degree
 control; these are not a complete 131^2-chart run. Save all outputs and
 failures and report cutoff or unresolved systems as inconclusive. This frozen
 control is not a full-size yield measurement or a claim of lower regularity.
+
+### Fixture repair after initial run
+
+The first frozen run reached the n=7 controls and five n=131 chart queries,
+but both held-out tests failed before running n=11 because `KoblitzCurve::new`
+returned `None` for K_0 at n=11. The raw, interleaved failure output is retained
+as `wide-control-initial-failure.log`. Before examining any n=9 outcomes,
+replace that unavailable fixture with the existing K_0/n=9 constructor used
+by the suite; retain every other input and solver setting. The n=9 outcomes
+are a replacement control chosen after the initial run and are labelled as
+such; the originally frozen n=11 experiment was not completed.
