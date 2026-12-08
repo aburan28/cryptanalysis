@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import multiprocessing
 import sys
 import time
 from dataclasses import dataclass
@@ -291,19 +292,104 @@ def matching_digests(model, point, candidates):
 
 
 def linear_combination(model, multiples, coefficients):
-    result = model.zero
+    summands = []
     for name, coefficient in zip(BASIS_NAMES, coefficients):
+        if not coefficient:
+            continue
         point = multiples[name][abs(coefficient)]
         if coefficient < 0:
             point = model.negate(point)
+        summands.append(point)
+    if not summands:
+        return model.zero
+    result = summands[0]
+    for point in summands[1:]:
         result = model.add(result, point)
     return result
+
+
+_WORKER_STATE = None
+
+
+def basis_multiple_worker(task):
+    name, maximum = task
+    model, basis_spaces = _WORKER_STATE
+    started = time.perf_counter()
+    rows = [model.zero, basis_spaces[name]]
+    while len(rows) <= maximum:
+        rows.append(model.add(rows[-1], basis_spaces[name]))
+    return name, rows, time.perf_counter() - started
+
+
+def verification_worker(task):
+    kind, name = task
+    model, multiples, coefficients, encoded_candidates, selected = _WORKER_STATE
+    if kind == "fixture":
+        addition_started = time.perf_counter()
+        point = linear_combination(model, multiples, coefficients[name])
+        addition_seconds = time.perf_counter() - addition_started
+        equality_started = time.perf_counter()
+        matches = matching_digests(model, point, encoded_candidates[name])
+        equality_seconds = time.perf_counter() - equality_started
+        if matches != [selected[name]]:
+            raise AssertionError(f"{name} basis reconstruction matched {matches}")
+        alternate = next(
+            digest for digest in encoded_candidates[name] if digest != selected[name]
+        )
+        negation_started = time.perf_counter()
+        negative = model.negate(point)
+        negation_seconds = time.perf_counter() - negation_started
+        equality_started = time.perf_counter()
+        negative_matches = matching_digests(
+            model, negative, encoded_candidates[name]
+        )
+        equality_seconds += time.perf_counter() - equality_started
+        if negative_matches != [alternate]:
+            raise AssertionError(f"{name} negative matched {negative_matches}")
+        return {
+            "kind": kind,
+            "name": name,
+            "selected_divisor_sha256": selected[name],
+            "alternate_divisor_sha256": alternate,
+            "reconstructed_matrix_sha256": km.matrix_digest(point),
+            "negative_matrix_sha256": km.matrix_digest(negative),
+            "addition_seconds": addition_seconds,
+            "equality_seconds": equality_seconds,
+            "negation_seconds": negation_seconds,
+        }
+    if kind == "P_basis_sign_mutation":
+        flipped_p = list(multiples["P"])
+        flipped_p[1] = model.negate(flipped_p[1])
+        flipped = linear_combination(
+            model,
+            {
+                **multiples,
+                "P": flipped_p,
+            },
+            (1, 1, 0),
+        )
+        return {
+            "kind": kind,
+            "matches": matching_digests(
+                model, flipped, encoded_candidates["P_plus_Q"]
+            ),
+        }
+    if kind == "source_coefficient_mutation":
+        mutated = linear_combination(model, multiples, (2, 1, 0))
+        return {
+            "kind": kind,
+            "matches": matching_digests(
+                model, mutated, encoded_candidates["P_plus_Q"]
+            ),
+        }
+    raise ValueError(f"unknown verification task {kind}")
 
 
 def build_certificate(
     bridge_path: Path,
     artifacts_dir: Path,
     protocol_path: Path,
+    jobs: int = 6,
     progress=None,
 ):
     report = progress or (lambda _message: None)
@@ -350,6 +436,8 @@ def build_certificate(
     model = km.KhuriMakdisiLarge(ring, base_space)
     model_seconds = time.perf_counter() - model_started
     report(f"model initialized in {model_seconds:.6f}s")
+    if jobs < 1:
+        raise ValueError("jobs must be positive")
     basis_spaces = {
         name: encoded_candidates[name][selected[name]] for name in BASIS_NAMES
     }
@@ -359,72 +447,81 @@ def build_certificate(
     }
     multiples = {}
     multiplication_started = time.perf_counter()
-    for name in BASIS_NAMES:
-        rows = [model.zero]
-        while len(rows) <= maximum[name]:
-            rows.append(model.add(rows[-1], basis_spaces[name]))
+    global _WORKER_STATE
+    _WORKER_STATE = (model, basis_spaces)
+    context = multiprocessing.get_context("fork")
+    with context.Pool(min(jobs, len(BASIS_NAMES))) as pool:
+        multiple_results = pool.map(
+            basis_multiple_worker,
+            [(name, maximum[name]) for name in BASIS_NAMES],
+        )
+    _WORKER_STATE = None
+    multiple_seconds_by_basis = {}
+    for name, rows, seconds in multiple_results:
         multiples[name] = rows
-        report(f"precomputed {maximum[name]} multiples of pi({name})")
+        multiple_seconds_by_basis[name] = seconds
+        report(
+            f"precomputed {maximum[name]} multiples of pi({name}) "
+            f"in {seconds:.6f}s"
+        )
     multiplication_seconds = time.perf_counter() - multiplication_started
 
+    tasks = [("fixture", name) for name in sorted(fixtures)] + [
+        ("P_basis_sign_mutation", "P_plus_Q"),
+        ("source_coefficient_mutation", "P_plus_Q"),
+    ]
+    _WORKER_STATE = (
+        model,
+        multiples,
+        coefficients,
+        encoded_candidates,
+        selected,
+    )
+    verification_results = []
+    with context.Pool(min(jobs, len(tasks))) as pool:
+        for row in pool.imap_unordered(verification_worker, tasks):
+            verification_results.append(row)
+            report(
+                f"{row.get('name', row['kind'])}: "
+                f"{row['kind']} completed"
+            )
+    _WORKER_STATE = None
+
+    result_by_name = {
+        row["name"]: row for row in verification_results if row["kind"] == "fixture"
+    }
+    if set(result_by_name) != set(fixtures):
+        raise AssertionError("parallel replay omitted a fixture")
     fixture_rows = []
-    addition_seconds = 0.0
-    equality_seconds = 0.0
-    negation_seconds = 0.0
     for name in sorted(fixtures):
-        operation_started = time.perf_counter()
-        point = linear_combination(model, multiples, coefficients[name])
-        addition_seconds += time.perf_counter() - operation_started
-        equality_started = time.perf_counter()
-        matches = matching_digests(model, point, encoded_candidates[name])
-        equality_seconds += time.perf_counter() - equality_started
-        if matches != [selected[name]]:
-            raise AssertionError(f"{name} basis reconstruction matched {matches}")
-        alternate = next(digest for digest in encoded_candidates[name] if digest != selected[name])
-        negation_started = time.perf_counter()
-        negative = model.negate(point)
-        negation_seconds += time.perf_counter() - negation_started
-        equality_started = time.perf_counter()
-        negative_matches = matching_digests(
-            model, negative, encoded_candidates[name]
-        )
-        equality_seconds += time.perf_counter() - equality_started
-        if negative_matches != [alternate]:
-            raise AssertionError(f"{name} negative matched {negative_matches}")
+        row = result_by_name[name]
         fixture_rows.append(
             {
                 "name": name,
                 "family": candidate_metadata[name]["family"],
                 "construction_scalars": list(fixtures[name]),
                 "basis_coefficients": list(coefficients[name]),
-                "selected_divisor_sha256": selected[name],
-                "alternate_divisor_sha256": alternate,
-                "reconstructed_matrix_sha256": km.matrix_digest(point),
-                "negative_matrix_sha256": km.matrix_digest(negative),
+                "selected_divisor_sha256": row["selected_divisor_sha256"],
+                "alternate_divisor_sha256": row["alternate_divisor_sha256"],
+                "reconstructed_matrix_sha256": row[
+                    "reconstructed_matrix_sha256"
+                ],
+                "negative_matrix_sha256": row["negative_matrix_sha256"],
                 "selected_match_unique": True,
                 "alternate_negative_match_unique": True,
             }
         )
-        report(f"{name}: selected and alternate classes replayed")
 
     p_plus_q = (1, 1, 0)
     if coefficients.get("P_plus_Q") != p_plus_q:
         raise AssertionError("P+Q source coefficients changed")
-    flipped_multiples = dict(multiples)
-    flipped_multiples["P"] = [
-        model.negate(point) if index else point
-        for index, point in enumerate(multiples["P"])
-    ]
-    flipped = linear_combination(model, flipped_multiples, p_plus_q)
-    flipped_matches = matching_digests(
-        model, flipped, encoded_candidates["P_plus_Q"]
-    )
+    result_by_kind = {
+        row["kind"]: row for row in verification_results if row["kind"] != "fixture"
+    }
+    flipped_matches = result_by_kind["P_basis_sign_mutation"]["matches"]
     if flipped_matches:
         raise AssertionError("P-basis sign mutation survived")
-    coefficient_mutation = linear_combination(model, multiples, (2, 1, 0))
-    coefficient_matches = matching_digests(
-        model, coefficient_mutation, encoded_candidates["P_plus_Q"]
-    )
+    coefficient_matches = result_by_kind["source_coefficient_mutation"]["matches"]
     if coefficient_matches:
         raise AssertionError("P+Q coefficient mutation survived")
 
@@ -488,10 +585,18 @@ def build_certificate(
         "operation_wall_seconds": {
             "model_setup": model_seconds,
             "basis_multiple_precomputation": multiplication_seconds,
-            "fixture_linear_combinations": addition_seconds,
-            "fixture_class_equalities": equality_seconds,
-            "fixture_negations": negation_seconds,
+            "basis_multiple_worker_sum": sum(multiple_seconds_by_basis.values()),
+            "fixture_linear_combinations_worker_sum": sum(
+                row["addition_seconds"] for row in result_by_name.values()
+            ),
+            "fixture_class_equalities_worker_sum": sum(
+                row["equality_seconds"] for row in result_by_name.values()
+            ),
+            "fixture_negations_worker_sum": sum(
+                row["negation_seconds"] for row in result_by_name.values()
+            ),
         },
+        "parallel_jobs": jobs,
         "measured_wall_seconds": elapsed,
         "global_source_map_verified": False,
         "exceptional_fibers_verified": False,
@@ -523,11 +628,13 @@ def main():
     )
     parser.add_argument("--out", type=Path)
     parser.add_argument("--progress", action="store_true")
+    parser.add_argument("--jobs", type=int, default=6)
     args = parser.parse_args()
     result = build_certificate(
         args.bridge,
         args.artifacts_dir,
         args.protocol,
+        args.jobs,
         (lambda message: print(message, flush=True)) if args.progress else None,
     )
     encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
