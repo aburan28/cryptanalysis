@@ -189,3 +189,38 @@ was capped or the result is otherwise inconclusive. These nine cells compare
 particular two-point charts and are not a Frobenius-union yield, a blind
 challenge-solution experiment, or a measured end-to-end advantage. Timing is
 unisolated and descriptive only.
+
+### Matched-size degree-two outcome
+
+The nine-cell matched control completed at a38edec3e; raw results are in
+`matched-degree-n131.log`. For each of the challenge point and two synthetic
+points, both geometric arms were refuted at degree 2, while the unrelated arm
+was unresolved at the degree-2 cap. This is an observed property of these
+specific encoded systems, not a determination of theoretical regularity or
+complete relation-collection cost. The shifted arm did not lower the measured
+degree against the unshifted geometric arm. [pcc:unverified]
+
+The corrected focused controls passed; see `wide-controls-corrected.log`.
+Their n=9 no-witness result has 12 inconclusive charts, as required after
+the free-variable correction above. [pcc:unverified]
+
+### All-shift matched-size degree-two comparison, frozen before execution
+
+On the exact public ECC2K-130 point, compare ell=16 Frobenius orbit unions of
+(1) the geometric polynomial seed and (2) the SHAKE256 `left` basis frozen
+in the matched-size comparison above. Both have rank 16 and nominally 131
+charts. For every ordered pair of chart indices `(i,j)`, normalize by the
+invertible Frobenius action: solve the degree-two relaxation for the target
+`pi^(-i)(Q)` with summands in `V` and `pi^(j-i)(V)`. Count every one of
+131² ordered charts for each arm. First check that normalization against
+actual point addition for all i,j on the n=7 control. For each relative
+shift record sum and product span dimensions and the number of the 131 target
+frames refuted, fully pinned, unresolved or unable to build the matrix;
+record the total count and aggregate construction and profile elapsed time.
+Unresolved or capped systems remain inconclusive; a pinned algebraic solution
+is not a verified subgroup relation. This is an exploratory comparison on one
+public target, not a blind holdout, a total IC campaign, or proof of degree
+of regularity. The random-orbit union may overlap its charts differently;
+charge distinct usable subgroup points before drawing any yield conclusion.
+The previous n=131 control has already observed shifts 0 and 1, so the
+comparison is not prospectively blind on those cells. [pcc:unverified]
