@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/oq-writeup-20261208",
+  "branch_key": "claude__oq-writeup-20261208",
+  "head": "acd3707bb0be78ef3240ccc4109e5edc8b62f503",
+  "upstream": "",
+  "unpushed_commits": 1,
+  "worktree": "/home/user/cryptanalysis",
+  "host": "vm",
+  "user": "root",
+  "created_utc": "20261208T231645Z",
+  "stamp": "20261208T231645Z-acd3707bb0be",
+  "session": "9d9c66e9-e4a4-5bdd-a377-344ebd4bbbf5",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__oq-writeup-20261208:snapshots/20261208T231645Z-acd3707bb0be/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__oq-writeup-20261208/20261208T231645Z-acd3707bb0be",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__oq-writeup-20261208:snapshots/20261208T231645Z-acd3707bb0be/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__oq-writeup-20261208"
+  }
+}
