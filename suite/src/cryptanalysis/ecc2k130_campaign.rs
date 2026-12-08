@@ -178,6 +178,20 @@ impl NativeCampaign {
         self.solution.as_ref()
     }
 
+    /// Current durable attempt and relation counts and the replayed rank.
+    pub fn counts(&self) -> Result<(u64, u64, usize), String> {
+        let attempts = self.next[0]
+            .checked_add(self.next[1])
+            .ok_or("attempt count overflow")?;
+        let relations: u64 = self
+            .decomposer
+            .campaign
+            .db
+            .query_row("SELECT COUNT(*) FROM relations", [], |row| row.get(0))
+            .map_err(|e| format!("count relations: {e}"))?;
+        Ok((attempts, relations, self.matrix.rank()))
+    }
+
     /// Collect continuously, alternating the existing target and precompute
     /// streams. Returning false from `progress` explicitly interrupts the run;
     /// each completed probe has already been durably committed at that point.
