@@ -43,6 +43,9 @@ class P224TianSignObstructionTests(unittest.TestCase):
         claims = artifact["claims"]
         self.assertTrue(claims["retained_localized_two_lift_fibers_replayed"])
         self.assertTrue(claims["retained_localized_lifts_are_reduced"])
+        self.assertTrue(
+            claims["expensive_kummer_replay_imported_from_execution_receipt"]
+        )
         self.assertFalse(claims["groebner_root_census_independently_recomputed"])
         self.assertFalse(claims["generic_degree_two_globally_verified"])
         self.assertFalse(claims["generic_sign_selected"])
@@ -109,6 +112,11 @@ class P224TianSignObstructionTests(unittest.TestCase):
             ROOT / "artifacts",
             ROOT / "artifacts" / "p224_symbolic_tian_graph.json",
             ROOT / "TIAN_SIGN_OBSTRUCTION_PROTOCOL.md",
+            replay_receipt_path=(
+                ROOT
+                / "artifacts"
+                / self.artifact["execution_receipt"]["source"]
+            ),
         )
         self.assertEqual(replay, self.artifact)
 

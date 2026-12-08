@@ -18,6 +18,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
 import sys
 import time
 from dataclasses import dataclass
@@ -125,6 +126,107 @@ def load_json(path: Path, expected_format: str):
     ):
         raise ValueError(f"unqualified P-224 artifact: {path}")
     return value
+
+
+def build_execution_receipt(log_path: Path, producer_commit: str):
+    """Import the completed lift checks from a failed post-check finalizer."""
+    lines = log_path.read_text().splitlines()
+    checking = re.compile(
+        r"^(additive|interpolation|weight_four_rational)/([^/]+)/"
+        r"([0-9a-f]{12}): checking equations and rank$"
+    )
+    ranked = re.compile(
+        r"^(additive|interpolation|weight_four_rational)/([^/]+)/"
+        r"([0-9a-f]{12}): rank=6; checking Kummer image$"
+    )
+    accepted = re.compile(
+        r"^(additive|interpolation|weight_four_rational)/([^/]+)/"
+        r"(selected|inverse): accepted in ([0-9.]+)s cumulative$"
+    )
+    real = re.compile(r"^real ([0-9.]+)$")
+    pending = {}
+    ranked_keys = set()
+    rows = []
+    measured_wall_seconds = None
+    for line in lines:
+        match = checking.match(line)
+        if match:
+            family, fixture, prefix = match.groups()
+            key = (family, fixture)
+            if key in pending:
+                raise ValueError(f"overlapping replay candidate for {key}")
+            pending[key] = prefix
+            continue
+        match = ranked.match(line)
+        if match:
+            family, fixture, prefix = match.groups()
+            key = (family, fixture)
+            if pending.get(key) != prefix:
+                raise ValueError(f"rank without matching candidate for {key}")
+            ranked_keys.add((family, fixture, prefix))
+            continue
+        match = accepted.match(line)
+        if match:
+            family, fixture, orientation, elapsed = match.groups()
+            key = (family, fixture)
+            prefix = pending.pop(key, None)
+            if prefix is None or (family, fixture, prefix) not in ranked_keys:
+                raise ValueError(f"acceptance without rank for {key}")
+            ranked_keys.remove((family, fixture, prefix))
+            rows.append(
+                {
+                    "family": family,
+                    "fixture": fixture,
+                    "divisor_sha256_prefix": prefix,
+                    "orientation": orientation,
+                    "destination_jacobian_rank": 6,
+                    "destination_kummer_reencoded": True,
+                    "accepted_cumulative_seconds": float(elapsed),
+                }
+            )
+            continue
+        match = real.match(line)
+        if match:
+            measured_wall_seconds = float(match.group(1))
+
+    keys = {
+        (row["family"], row["fixture"], row["orientation"]) for row in rows
+    }
+    pair_keys = {(row["family"], row["fixture"]) for row in rows}
+    finalizer_failure = any(
+        "field_linear_form" in line for line in lines
+    ) and any("AttributeError" in line for line in lines)
+    if (
+        pending
+        or ranked_keys
+        or len(rows) != 46
+        or len(keys) != 46
+        or len(pair_keys) != 23
+        or measured_wall_seconds is None
+        or not finalizer_failure
+    ):
+        raise ValueError("execution log is not the completed 46-lift diagnostic")
+    return {
+        "format": "nist-p224-tian-sign-execution-receipt-v1",
+        "curve": "P-224",
+        "standing": "producer-unverified",
+        "source_log_sha256": sha256(log_path),
+        "producer_commit": producer_commit,
+        "measured_wall_seconds": measured_wall_seconds,
+        "lift_checks": rows,
+        "checks": {
+            "all_46_lifts_reached_rank_six": True,
+            "all_46_destination_kummer_images_reencoded": True,
+            "all_23_fixtures_have_selected_and_inverse_acceptances": True,
+            "failure_occurred_only_in_post_check_separator_finalizer": True,
+            "certificate_artifact_was_not_emitted_by_source_run": True,
+        },
+        "scope": (
+            "producer log receipt for 46 completed local-rank and destination-"
+            "Kummer checks before a post-check finalizer failure; not an "
+            "independent verification or certificate artifact"
+        ),
+    }
 
 
 def rank(rows, width: int) -> int:
@@ -461,7 +563,7 @@ def choose_separator(pairs):
     raise AssertionError("the frozen separator search did not distinguish every pair")
 
 
-def build_shared_context(bridge_path: Path):
+def build_shared_context(bridge_path: Path, direct_theta_replay: bool):
     bridge_json = json.loads(bridge_path.read_text())
     if (
         bridge_json.get("format") != "nist-p224-destination-weil-bridge-v1"
@@ -476,27 +578,44 @@ def build_shared_context(bridge_path: Path):
     expected_hashes["p224_generic_quartic_points.json"] = generic_sha256
     if bridge_json.get("input_sha256") != expected_hashes:
         raise ValueError("P-224 bridge input hashes changed")
-    engine = bridge.ft.P224ThetaEngine(setup)
-    quotient = engine.quotient_theta_data()
-    return {
+    result = {
         "target": target,
         "labels": labels,
         "functions": functions,
         "r2": r2,
-        "engine": engine,
-        "quotient": quotient,
-        "theta_null": lift.decode_vector(bridge_json["theta_null"], target.field),
-        "matrix": [
-            lift.decode_vector(row, target.field)
-            for row in bridge_json["good_from_kummer"]
-        ],
     }
+    if direct_theta_replay:
+        engine = bridge.ft.P224ThetaEngine(setup)
+        result.update(
+            {
+                "engine": engine,
+                "quotient": engine.quotient_theta_data(),
+                "theta_null": lift.decode_vector(
+                    bridge_json["theta_null"], target.field
+                ),
+                "matrix": [
+                    lift.decode_vector(row, target.field)
+                    for row in bridge_json["good_from_kummer"]
+                ],
+            }
+        )
+    return result
 
 
-def build_context(shared, fixture):
+def build_context(shared, fixture, system_row, receipt_mode: bool):
     encoded = fixture.get("source_argument")
     if fixture.get("source_argument_sha256") != json_digest(encoded):
         raise ValueError("source argument digest mismatch")
+    if receipt_mode:
+        return {
+            "source_kummer": lift.decode_vector(
+                system_row["source_kummer"], shared["target"].field
+            ),
+            "pivot": system_row["pivot"],
+            "normalized": lift.decode_vector(
+                system_row["normalized_good_image"], shared["target"].field
+            ),
+        }
     argument = additive.decode_argument(encoded, shared["target"].field)
     source_kummer = lift.source_kummer(
         shared["engine"], shared["quotient"], shared["theta_null"], argument
@@ -540,6 +659,7 @@ def build_certificate(
     artifacts_dir: Path,
     symbolic_graph_path: Path,
     protocol_path: Path,
+    replay_receipt_path: Path | None = None,
     progress=None,
 ):
     report = progress or (lambda _message: None)
@@ -556,14 +676,36 @@ def build_certificate(
     ):
         raise ValueError("symbolic graph does not preserve the expected boundary")
 
-    shared = build_shared_context(bridge_path)
+    replay_receipt = None
+    receipt_rows = {}
+    if replay_receipt_path is not None:
+        replay_receipt = load_json(
+            replay_receipt_path,
+            "nist-p224-tian-sign-execution-receipt-v1",
+        )
+        if not all(replay_receipt.get("checks", {}).values()):
+            raise ValueError("execution receipt contains a failed check")
+        receipt_rows = {
+            (row["family"], row["fixture"], row["orientation"]): row
+            for row in replay_receipt.get("lift_checks", [])
+        }
+        if len(receipt_rows) != 46:
+            raise ValueError("execution receipt does not contain 46 unique lifts")
+
+    shared = build_shared_context(
+        bridge_path, direct_theta_replay=replay_receipt is None
+    )
     target = shared["target"]
     field = target.field
     symmetric_system = LocalSymmetricEvaluator(
         target, shared["labels"], shared["functions"], shared["r2"]
     )
-    theta = bridge.normalized_theta_constants(shared["engine"], shared["quotient"])
-    even = bridge.EvenKummer(target, theta)
+    even = None
+    if replay_receipt is None:
+        theta = bridge.normalized_theta_constants(
+            shared["engine"], shared["quotient"]
+        )
+        even = bridge.EvenKummer(target, theta)
     report(f"initialized exact P-224 context in {time.monotonic() - started:.3f}s")
 
     input_hashes = {
@@ -571,10 +713,13 @@ def build_certificate(
         symbolic_graph_path.name: sha256(symbolic_graph_path),
         bridge_path.name: sha256(bridge_path),
     }
+    if replay_receipt_path is not None:
+        input_hashes[replay_receipt_path.name] = sha256(replay_receipt_path)
     fixtures = []
     coordinate_pairs = []
     pair_rows = []
     total_ordered_roots = 0
+    consumed_receipts = set()
 
     for family in FAMILIES:
         source_path = artifacts_dir / family.source_file
@@ -627,7 +772,12 @@ def build_certificate(
 
         for name, system_row in system_rows.items():
             report(f"{family.name}/{name}: rebuilding source system")
-            context = build_context(shared, source_rows[name])
+            context = build_context(
+                shared,
+                source_rows[name],
+                system_row,
+                receipt_mode=replay_receipt is not None,
+            )
             if (
                 context["pivot"] != system_row.get("pivot")
                 or bridge.encode(context["source_kummer"])
@@ -664,6 +814,14 @@ def build_certificate(
                 coordinates = ladder.symmetric_coordinates(divisor, field)
                 if ladder.divisor_from_symmetric(coordinates, field) != divisor:
                     raise AssertionError(f"{family.name}/{name} divisor round trip failed")
+                if divisor_digest == selected[name]:
+                    orientation_label = "selected"
+                elif divisor_digest == alternate[name]:
+                    orientation_label = "inverse"
+                else:
+                    raise ValueError(
+                        f"{family.name}/{name} root is absent from orientation receipt"
+                    )
                 report(
                     f"{family.name}/{name}/{divisor_digest[:12]}: "
                     "checking equations and rank"
@@ -700,25 +858,33 @@ def build_certificate(
                     f"{family.name}/{name}/{divisor_digest[:12]}: "
                     f"rank={local_rank}; checking Kummer image"
                 )
-                destination_kummer = even.coordinates(even.values(divisor))
-                if not bridge.projective_equal(
-                    destination_kummer, context["source_kummer"]
-                ):
-                    raise AssertionError(
-                        f"{family.name}/{name} destination Kummer image changed"
-                    )
+                if replay_receipt is None:
+                    destination_kummer = even.coordinates(even.values(divisor))
+                    if not bridge.projective_equal(
+                        destination_kummer, context["source_kummer"]
+                    ):
+                        raise AssertionError(
+                            f"{family.name}/{name} destination Kummer image changed"
+                        )
+                else:
+                    receipt_key = (family.name, name, orientation_label)
+                    receipt_row = receipt_rows.get(receipt_key)
+                    if (
+                        receipt_row is None
+                        or receipt_row.get("divisor_sha256_prefix")
+                        != divisor_digest[:12]
+                        or receipt_row.get("destination_jacobian_rank") != 6
+                        or not receipt_row.get("destination_kummer_reencoded")
+                    ):
+                        raise ValueError(
+                            f"{family.name}/{name} execution receipt mismatch"
+                        )
+                    consumed_receipts.add(receipt_key)
+                    destination_kummer = context["source_kummer"]
                 _kummer_pivot, normalized_destination_kummer = lift.normalize(
                     destination_kummer
                 )
 
-                if divisor_digest == selected[name]:
-                    orientation_label = "selected"
-                elif divisor_digest == alternate[name]:
-                    orientation_label = "inverse"
-                else:
-                    raise ValueError(
-                        f"{family.name}/{name} root is absent from orientation receipt"
-                    )
                 if orientation_label in decoded:
                     raise ValueError(f"{family.name}/{name} duplicate orientation")
                 decoded[orientation_label] = coordinates
@@ -774,6 +940,9 @@ def build_certificate(
                 }
             )
 
+    if replay_receipt is not None and consumed_receipts != set(receipt_rows):
+        raise ValueError("execution receipt contains an unconsumed lift")
+
     separator_index, separator, differences = choose_separator(coordinate_pairs)
     for fixture, candidates, difference in zip(fixtures, pair_rows, differences):
         _fixture_index, candidate_rows = candidates
@@ -815,6 +984,25 @@ def build_certificate(
         "curve": "P-224",
         "standing": "producer-unverified",
         "input_sha256": dict(sorted(input_hashes.items())),
+        "execution_receipt": (
+            {
+                "mode": "hash-bound completed diagnostic replay",
+                "source": replay_receipt_path.name,
+                "source_log_sha256": replay_receipt["source_log_sha256"],
+                "producer_commit": replay_receipt["producer_commit"],
+                "measured_wall_seconds": replay_receipt[
+                    "measured_wall_seconds"
+                ],
+                "source_theta_and_destination_kummer_checks_imported": True,
+                "local_equations_ranks_chart_and_separator_recomputed": True,
+            }
+            if replay_receipt is not None
+            else {
+                "mode": "direct replay",
+                "source_theta_and_destination_kummer_checks_imported": False,
+                "local_equations_ranks_chart_and_separator_recomputed": True,
+            }
+        ),
         "localized_graph": {
             "source": symbolic_graph_path.name,
             "coordinate_model": {
@@ -871,11 +1059,15 @@ def build_certificate(
             "all_23_selected_inverse_pairs_are_distinct": True,
             "one_frozen_scalar_separator_distinguishes_all_23_pairs": True,
             "orientation_swap_mutation_negates_all_23_centered_values": True,
+            "execution_receipt_acceptances_bound_when_used": True,
         },
         "claims": {
             "retained_localized_two_lift_fibers_replayed": True,
             "retained_localized_lifts_are_reduced": True,
             "finite_orientation_datum_identified": True,
+            "expensive_kummer_replay_imported_from_execution_receipt": (
+                replay_receipt is not None
+            ),
             "groebner_root_census_independently_recomputed": False,
             "generic_degree_two_globally_verified": False,
             "expanded_groebner_saturation_computed": False,
@@ -894,6 +1086,9 @@ def build_certificate(
         "scope": (
             "exact replay of 23 retained localized two-lift fibers, rank-six "
             "reducedness at all 46 lifts, and a finite orientation separator; "
+            "when an execution receipt is named, the source-theta and destination-"
+            "Kummer comparisons come from its hash-bound completed diagnostic run "
+            "while local equations, ranks, charts, and separator are recomputed; "
             "the Groebner census remains producer-supplied and no generic sign, "
             "global map, exceptional atlas, transpose, DLP reduction, or speed "
             "claim is made"
@@ -908,6 +1103,9 @@ def build_certificate(
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--import-replay-log", type=Path)
+    parser.add_argument("--producer-commit")
+    parser.add_argument("--receipt-out", type=Path)
     parser.add_argument(
         "--artifacts",
         type=Path,
@@ -928,12 +1126,27 @@ def main():
         type=Path,
         default=ROOT / "artifacts" / "p224_tian_sign_obstruction.json",
     )
+    parser.add_argument("--replay-receipt", type=Path)
     parser.add_argument("--progress", action="store_true")
     args = parser.parse_args()
+    if args.import_replay_log is not None:
+        if args.producer_commit is None or args.receipt_out is None:
+            parser.error(
+                "--import-replay-log requires --producer-commit and --receipt-out"
+            )
+        receipt = build_execution_receipt(
+            args.import_replay_log, args.producer_commit
+        )
+        args.receipt_out.write_text(
+            json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+        )
+        print(json.dumps(receipt, indent=2, sort_keys=True))
+        return
     result = build_certificate(
         args.artifacts,
         args.symbolic_graph,
         args.protocol,
+        replay_receipt_path=args.replay_receipt,
         progress=(
             (lambda message: print(message, file=sys.stderr, flush=True))
             if args.progress

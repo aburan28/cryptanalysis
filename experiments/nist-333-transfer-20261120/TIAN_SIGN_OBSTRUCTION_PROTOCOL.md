@@ -47,6 +47,28 @@ normalized good image, but does not re-expand an ordered or symmetric system
 merely to recompute a digest already bound by those inputs.  As before, it
 does not independently recompute the Gröbner bases or root census.
 
+## Post-run recovery note — hash-bound execution receipt
+
+The corrected straight-line producer completed the expensive source-theta,
+local-equation/rank, and destination-Kummer checks for all 46 lifts in
+4,597.82 seconds.  It then failed in the finite-separator finalizer because a
+coefficient-field element did not expose the field-specific zero attribute
+used by that helper.  No certificate artifact was written.  A one-line
+field-generic zero correction was separately checked on all 23 pairs and found
+the first frozen separator, `s1`.
+
+A subsequent all-direct rerun was externally terminated by a cloud-runtime
+restart after independently repeating 14 lift acceptances.  To make the
+completed empirical measurement durable, the full first-run log is imported
+into a producer-unverified, hash-bound execution receipt.  The final
+certificate consumes that receipt only for the expensive source-theta and
+destination-Kummer comparisons.  It still decodes every retained divisor and
+recomputes all 46 quartic checks, symmetric Tian residuals, localization
+factors, exact rank-six Jacobians, normalized good images, the frozen
+separator, and the orientation-swap mutation.  The artifact identifies this
+split explicitly; no claim is upgraded and the raw run remains a diagnostic
+producer log rather than an independent certificate.
+
 ## Requirement-to-evidence contract
 
 | Requirement | Acceptance evidence |
