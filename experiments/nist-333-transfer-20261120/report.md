@@ -162,6 +162,16 @@ The previously suspected NIST signal is now explicit and reproducible.
   comparisons; all local equations, chart factors, ranks, and the separator
   were recomputed in 2,264.74 seconds with restart-safe operational caching.
   [pcc:unverified]
+- The frozen three-basis replay reconstructs every one of the 23 retained
+  destination classes from only `pi(P)`, `pi(Q)`, and `pi(R)` with exact
+  Khuri--Makdisi addition and scalar multiplication. Each reconstruction
+  uniquely matches the previously selected Tian lift, while its explicit
+  group inverse uniquely matches the alternate lift. Flipping the `P` basis
+  sign and changing the `P+Q` coefficient vector to `(2,1,0)` both match
+  neither candidate. The six-worker run took 12,530.28 wall seconds. This is
+  an exact finite homomorphism/sign-consistency certificate on the retained
+  fixture lattice, not a generic signed correspondence or an independent
+  root census. [pcc:unverified]
 
 The P-224 plane-quartic, descent, destination marking, generic bridge, and 23
 generic signed effective-divisor lifts are now explicit. All `729` kernel
@@ -170,14 +180,15 @@ identities pass exactly. The source-to-Kummer map and a finite destination
 18-relation orientation graph are executable. Three frozen low-weight
 interpolation rungs are falsified rather than promoted to a map. Exact
 factored source coordinates of weight at most 54, the localized Tian graph
-presentation, and 23 reduced two-lift finite fibers are now available. The
-remaining construction gap is independently certifying the generic two-sheeted
-graph and constructing a rational odd section (or equivalent signed group-law
-chart), followed by exceptional/projective fibers and a second divisor chart, and
-implementing the polarized transpose on the same representation. Kummer
-coordinates identify `Q` and `-Q`; the finite signed fixtures resolve that
-ambiguity only on their tested inputs and do not support global homomorphism
-or dual-composition claims.
+presentation, 23 reduced two-lift finite fibers, and their exact three-basis
+destination-group reconstruction are now available. The remaining construction
+gap is independently certifying the generic two-sheeted graph and constructing
+a rational odd section (or equivalent generic signed group-law chart), followed
+by exceptional/projective fibers and a second divisor chart, and implementing
+the polarized transpose on the same representation. Kummer coordinates identify
+`Q` and `-Q`; the finite signed fixtures now support a homomorphism claim only on
+their retained 23-element lattice, not a global homomorphism or dual-composition
+claim.
 
 For P-256 the exact smooth descended plane quartic now closes the local
 ppav-to-Jacobian construction/descent gate for the selected kernel. The
@@ -211,15 +222,19 @@ E(F_p)[n] --diagonal--> E^3(F_p)
                     Tian localized system [23 TWO-LIFT FIBERS; ALL RANK 6]
                          |
                          v
-                    finite orientation [s1 SEPARATES; GLOBAL ODD SECTION OPEN]
+                    finite group replay [23/23 FROM THREE BASIS IMAGES]
+                         |
+                         v
+                    generic signed map [ODD SECTION + EXCEPTIONS OPEN]
 ```
 
 The first edge is an injective group homomorphism. The second is a candidate
 polarized `(3,3,3)`-isogeny with an explicit rational maximal-isotropic kernel.
 For both curves the final curve and descent are available locally. For P-224,
 the Kummer-level point map, all 28 destination labels, generic bridge, 23
-two-lift source-image divisor fibers, and exact finite orientation relations
-are now available. They do not define a global homomorphism. P-256 has
+two-lift source-image divisor fibers, exact finite orientation relations, and a
+23-fixture three-basis actual-group-law reconstruction are now available. They
+do not define a global homomorphism. P-256 has
 fail-closed implementations of the even-Weil bridge,
 saturated lift-system builder, supplied-root checker, and actual-group-law dual
 checker, but its exact bridge/root run remains open. No global signed
