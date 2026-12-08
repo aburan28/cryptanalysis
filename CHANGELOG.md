@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.54](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.53...cryptanalysis-v0.1.54) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** dynamic rotation ops — ArxOp::RotlKey / RotlReg (IR extension) ([dba081c](https://github.com/isogeny-labs/cryptanalysis/commit/dba081c870acc239e11804e533289ff5e12d3dac))
+* **cryptanalysis:** Layer::SboxLookup — non-square S-box layers (first sym_ir vocabulary extension) ([c7a0bbb](https://github.com/isogeny-labs/cryptanalysis/commit/c7a0bbbc551e73589061b9dbc25e964e23cf8566))
+* **cryptanalysis:** Layer::SboxLookup — non-square S-box layers (first sym_ir vocabulary extension) ([ef8c78e](https://github.com/isogeny-labs/cryptanalysis/commit/ef8c78eca4af2c0c5f5ad62b9e35c0610ab33904))
+
 ## [0.1.53](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.52...cryptanalysis-v0.1.53) (2026-12-08)
 
 
