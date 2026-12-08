@@ -1542,6 +1542,8 @@ mod tests {
         assert!(curve.is_identity(&value));
     }
 
+    // NOTE: fails on main since 66aae4523 (bisect evidence, mechanism, and
+    // fix directions: problems/highgenus-plane-trigonal-seed-regression.md).
     #[test]
     fn genus_four_plane_line_rows_feed_a_verified_dlp() {
         let field = Fp::new(17).unwrap();
