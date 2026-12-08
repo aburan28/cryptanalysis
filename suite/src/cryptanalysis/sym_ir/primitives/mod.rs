@@ -7,6 +7,7 @@
 //! description, not separate code.
 
 pub mod aegis256;
+pub mod aegis128l;
 pub mod aes128;
 pub mod aes_ext;
 pub mod aria;
