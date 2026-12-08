@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.35](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.34...cryptanalysis-v0.1.35) (2026-12-08)
+
+
+### Bug Fixes
+
+* use runner rustup in CLI release ([57d71af](https://github.com/isogeny-labs/cryptanalysis/commit/57d71afa9b65e59513030bc4dc582007e04101d4))
+
 ## [0.1.34](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.33...cryptanalysis-v0.1.34) (2026-12-07)
 
 
