@@ -651,8 +651,9 @@ fn run_binary(
         spec.seed = spec.seed.wrapping_add(rep as u64 * 0x9E37);
         let m = spec.oracle_params.u64_or("m", 2)? as u32;
         let mut subtract = SubtractOracle;
-        let mut subtract_mu4 =
-            crate::cryptanalysis::ic_framework::mu4_subtract::Mu4SubtractOracle::new(inst);
+        let mut subtract_mu4 = (or_name == "subtract-mu4").then(|| {
+            crate::cryptanalysis::ic_framework::mu4_subtract::Mu4SubtractOracle::new(inst)
+        });
         let mut subtract_binary =
             crate::cryptanalysis::ic_framework::binary_subtract::BinarySubtractOracle::new();
         let mut mitm = MitmOracle::new(m);
@@ -686,7 +687,7 @@ fn run_binary(
         let oracle: &mut dyn DecompositionOracle<BinaryGroup> = match or_name {
             "subtract" => &mut subtract,
             "subtract-binary-batch" => &mut subtract_binary,
-            "subtract-mu4" => &mut subtract_mu4,
+            "subtract-mu4" => subtract_mu4.as_mut().expect("built above"),
             "mitm" => &mut mitm,
             "mitm-frobenius" => &mut frob,
             "affine-s3" => &mut affine,
