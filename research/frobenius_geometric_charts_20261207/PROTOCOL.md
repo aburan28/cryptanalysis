@@ -26,11 +26,11 @@ independent exponent-set calculations and Rust field linear algebra. The
 candidate predicts 24 for `dim(V+V^2)` and 46 for `dim(span(V V^2))`;
 this is a structural check, not a solver-degree or attack-cost result.
 
-Success is a verified, repeatable lowering of a defined degree against the
+Success is an independently checked, repeatable lowering of a defined degree against the
 same-dimensional geometric baseline on ordinary subgroup targets, then on
 held-out field sizes, with all chart costs, coverage, point lifting, subgroup
 membership, valid witnesses, rank, memory, and same-target rho charged.
-This first control cannot establish that success. If no improvement appears,
+This first control cannot establish that success. If no reduction appears,
 retain the negative result and revise the candidate. Raw outputs and commands
 are kept in this directory; no result is added to the live campaign.
 
@@ -45,3 +45,38 @@ Record every target and each shift's recovered/not-recovered outcome and
 resolver degree. A false positive or missed pair fails this control. This is
 a finite correctness check, not an independent performance measurement or
 an extrapolation to n=131.
+
+## Positive-control repair
+
+The ell=2 point control had no subgroup relation in any chart. Before examining
+any wider-chart outcome, add ell=4 on the same exact subgroup, targets and
+three shifts. Enumerate 256 assignments per target/chart, require at least one
+actual nonidentity subgroup decomposition, and check S3-filtered lifted
+witnesses against exhaustive group addition as before. This post-control
+addition repairs a vacuous correctness control; it is not a held-out degree
+comparison or a basis-selection experiment.
+
+## Exploratory control outcome
+
+The exact-field dimension test and the complete n=7 equation-versus-field
+control passed at b6488f8a4; see `control-n7.log`. The subsequent ell=2
+point-coordinate control found no subgroup decompositions, so it is vacuous
+as a positive witness control; see `point-control-n7-ell2.log`.
+[pcc:unverified]
+
+The ell=4 repair passed against exact subgroup point addition at d57004f9d;
+its raw output is `point-control-n7-ell4.log`. Out of 28 nonidentity subgroup
+targets, the shift 0, 1 and 2 charts found 6, 16 and 14 targets respectively.
+For each shifted chart, all 10 targets resolved within the degree cap for both
+that shift and the unshifted chart had degree 4 for both; the other 18 pairs
+were unresolved by this particular resolver/cap. These are overlapping target
+counts, not independent samples; successful polynomial roots still require
+point lifting, subgroup checks and group replay. [pcc:unverified]
+
+Decision: no general lowering of solver degree has been demonstrated. The
+nominally greater toy coverage does not establish a challenge-sized yield or an
+end-to-end advantage. The full union requires all relative shifts, and the
+existing `mixed_s3` symbolic backend is limited to at most 63 field bits. An
+ordinary-coordinate evaluator with independently replayed witnesses, actual
+wide-field encoding, larger held-out controls and charged chart enumeration
+are still needed before using this method in the ECC2K-130 campaign.

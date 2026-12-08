@@ -1,0 +1,60 @@
+warning: struct `BitSampleIndex` is never constructed
+  --> /tmp/crax-frobenius-chart-control/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:14:19
+   |
+14 | pub(crate) struct BitSampleIndex {
+   |                   ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `signature`, and `contains_exact` are never used
+  --> /tmp/crax-frobenius-chart-control/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:21:19
+   |
+20 | impl BitSampleIndex {
+   | ------------------- associated items in this implementation
+21 |     pub(crate) fn new(
+   |                   ^^^
+...
+79 |     fn signature(&self, point: &Point) -> Option<u32> {
+   |        ^^^^^^^^^
+...
+97 |     pub(crate) fn contains_exact(
+   |                   ^^^^^^^^^^^^^^
+
+warning: `hashed-ecdl-tensor` (lib) generated 2 warnings
+   Compiling cryptanalysis-suite v0.1.0 (/tmp/crax-frobenius-chart-control/suite)
+    Finished `release` profile [optimized] target(s) in 4m 08s
+     Running unittests src/lib.rs (/home/adamburan/cryptanalysis-make-install/suite/target/release/build/cryptanalysis-suite/36e5cb8caa6a6198/out/cryptanalysis_suite-36e5cb8caa6a6198)
+
+running 1 test
+point=Affine { x: F2mElement { bits: [38], m: 7 }, y: F2mElement { bits: [5], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [82], m: 7 }, y: F2mElement { bits: [100], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [48], m: 7 }, y: F2mElement { bits: [26], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [88], m: 7 }, y: F2mElement { bits: [91], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(2)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [102], m: 7 }, y: F2mElement { bits: [115], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [108], m: 7 }, y: F2mElement { bits: [123], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [12], m: 7 }, y: F2mElement { bits: [17], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [30], m: 7 }, y: F2mElement { bits: [92], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [80], m: 7 }, y: F2mElement { bits: [87], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(2)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [46], m: 7 }, y: F2mElement { bits: [112], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [124], m: 7 }, y: F2mElement { bits: [56], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [76], m: 7 }, y: F2mElement { bits: [126], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [40], m: 7 }, y: F2mElement { bits: [59], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [98], m: 7 }, y: F2mElement { bits: [104], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [98], m: 7 }, y: F2mElement { bits: [10], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [40], m: 7 }, y: F2mElement { bits: [19], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [76], m: 7 }, y: F2mElement { bits: [50], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [124], m: 7 }, y: F2mElement { bits: [68], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [46], m: 7 }, y: F2mElement { bits: [94], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [80], m: 7 }, y: F2mElement { bits: [7], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(2)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [30], m: 7 }, y: F2mElement { bits: [66], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [12], m: 7 }, y: F2mElement { bits: [29], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [108], m: 7 }, y: F2mElement { bits: [23], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [102], m: 7 }, y: F2mElement { bits: [21], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [88], m: 7 }, y: F2mElement { bits: [3], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(2)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [48], m: 7 }, y: F2mElement { bits: [42], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [82], m: 7 }, y: F2mElement { bits: [54], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [38], m: 7 }, y: F2mElement { bits: [35], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+test cryptanalysis::frobenius_geometric_charts::tests::all_subgroup_point_coordinates_match_exhaustive_group_addition ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3936 filtered out; finished in 0.00s
+
