@@ -19,6 +19,9 @@ instances; this is an unisolated shared-host debug-build toy diagnostic.
 
 The previous binary is `/tmp/mu4-word-exact-ca-ic`, SHA-256
 `f9c4fe92354c3f42792e469b52b8161432c0af6848ef4bae77338d6c9af867c1`.
-Record the new source revision and binary hash before execution. The user
+The new binary is `/tmp/mu4-prepared-ca-ic`, SHA-256
+`ca54f2a3d89817d2fe73265f87a1dbb9d86b7cdea654fea899579fe408fc85f3`,
+built from source commit `b657375b3` with `CARGO_PROFILE_DEV_DEBUG=0 cargo
+build --locked --bin ca-ic -j 1`. The user
 previously authorized local diagnostics without the unavailable S3
 checkpoint and with isolated PR storage rather than shared registry/S3.
