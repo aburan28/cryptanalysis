@@ -50,6 +50,9 @@ def build_status():
     symbolic_graph = read("p224_symbolic_tian_graph.json")
     sign_obstruction = read("p224_tian_sign_obstruction.json")
     basis_homomorphism = read("p224_basis_homomorphism.json")
+    anchored_chart = read("p224_anchored_kummer_chart.json")
+    translated_kummer = read("p224_translated_kummer_replay.json")
+    generic_two_lift = read("p224_generic_two_lift.json")
     return {
         "format": "nist-333-six-owner-obligations-v2",
         "standing": "producer audit; every item remains [pcc:unverified]",
@@ -82,6 +85,9 @@ def build_status():
                     "all 23 retained localized fibers replay as two distinct rank-six divisor lifts with the same destination Kummer image",
                     "the coordinate s1 separates all 23 already oriented finite pairs and orientation swap negates every centered value",
                     "all 23 retained fixtures reconstruct from pi(P), pi(Q), and pi(R) in the actual destination group; every negative matches the alternate lift and both frozen mutations are rejected",
+                    "the conditional anchored-Kummer collision lemma reduces ambiguity to 2D=0 or 2A=0, and a coefficient-derived signed-anchor atlas covers all 23 retained fixtures while rejecting three frozen mutations",
+                    "fresh exact candidate-plus-anchor destination arithmetic executes all 23 anchored edges, uniquely selects the frozen source and neighbor signs, and rejects three arithmetic mutations",
+                    "the exact chart identity omega^2=v2^2*disc(U), rank-eight destination bridge, Riemann--Roch uniqueness, and the level-2 Kummer quotient certify the generic unordered fiber as exactly {D,-D} on a dense main-chart intersection without using finite root counts as the degree proof",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -110,6 +116,9 @@ def build_status():
                     "artifacts/p224_symbolic_tian_graph.json",
                     "artifacts/p224_tian_sign_obstruction.json",
                     "artifacts/p224_basis_homomorphism.json",
+                    "artifacts/p224_anchored_kummer_chart.json",
+                    "artifacts/p224_translated_kummer_replay.json",
+                    "artifacts/p224_generic_two_lift.json",
                 ],
                 "recovered_unlabelled_bitangent_count": recovered_bitangents[
                     "distinct_projective_line_count"
@@ -189,6 +198,33 @@ def build_status():
                     row["rejected"] and not row["matches"]
                     for row in basis_homomorphism["mutation_controls"].values()
                 ),
+                "finite_anchored_sign_atlas_verified": anchored_chart[
+                    "finite_anchored_sign_atlas_verified"
+                ],
+                "finite_anchored_sign_atlas_fixture_count": anchored_chart[
+                    "finite_atlas"
+                ]["fixture_count"],
+                "finite_translated_kummer_replay_verified": translated_kummer[
+                    "finite_translated_kummer_replay_verified"
+                ],
+                "finite_translated_kummer_fixture_count": translated_kummer[
+                    "translated_kummer_certificate"
+                ]["fixture_count"],
+                "fresh_destination_arithmetic_executed": translated_kummer[
+                    "fresh_destination_arithmetic_executed"
+                ],
+                "generic_two_lift_structure_verified": generic_two_lift[
+                    "generic_two_lift_structure_verified"
+                ],
+                "generic_symmetric_divisor_fiber_cardinality": generic_two_lift[
+                    "generic_fiber_proof"
+                ]["generic_symmetric_divisor_fiber_cardinality"],
+                "generic_ordered_root_fiber_cardinality": generic_two_lift[
+                    "generic_fiber_proof"
+                ]["generic_ordered_root_fiber_cardinality"],
+                "rational_translated_kummer_formula_verified": generic_two_lift[
+                    "rational_translated_kummer_formula_verified"
+                ],
                 "source_image_effective_divisor_verified": all(
                     signed_root[key]
                     for key in (
@@ -198,8 +234,8 @@ def build_status():
                     )
                 ),
                 "open": (
-                    "exact factored source coordinates, 23 reduced localized two-lift fibers, and a finite three-basis destination-group reconstruction are now available; "
-                    "the root census remains producer-supplied and a rational odd section, generic sign, exceptional/projective charts, and a transpose remain open"
+                    "exact factored source coordinates, a theorem-backed generic unordered {D,-D} fiber, 23 reduced localized finite fibers, a finite three-basis destination-group reconstruction, and a fresh translated-Kummer replay with complete fixture coverage are now available; "
+                    "the fixture root census remains producer-supplied and a rational translated-Kummer sign formula, exceptional/projective charts, and a transpose remain open"
                 ),
             },
             "2_end_to_end_correspondence": {
@@ -216,6 +252,8 @@ def build_status():
                     "the factored localized Tian graph replays all nineteen selected source/divisor pairs",
                     "23 retained localized fibers replay as reduced two-lift pairs and pass the finite orientation-swap mutation",
                     "all 23 retained fixtures and their negatives pass a three-basis actual-group-law reconstruction; basis-sign and source-coefficient mutations match neither Tian candidate",
+                    "all 23 retained fixtures execute their coefficient-derived translated-anchor edge with fresh destination arithmetic and uniquely select the frozen source and neighbor signs; all three mutations are rejected",
+                    "the generic symmetric Tian fiber is independently certified as exactly {D,-D} on the dense main-chart intersection, with twelve ordered roots before quotienting support permutations",
                 ],
                 "evidence": [
                     "artifacts/evidence.json",
@@ -230,6 +268,9 @@ def build_status():
                     "artifacts/p224_symbolic_tian_graph.json",
                     "artifacts/p224_tian_sign_obstruction.json",
                     "artifacts/p224_basis_homomorphism.json",
+                    "artifacts/p224_anchored_kummer_chart.json",
+                    "artifacts/p224_translated_kummer_replay.json",
+                    "artifacts/p224_generic_two_lift.json",
                 ],
                 "finite_basis_homomorphism_fixture_count": basis_homomorphism[
                     "finite_homomorphism_certificate"
@@ -237,11 +278,32 @@ def build_status():
                 "finite_basis_homomorphism_measured_wall_seconds": basis_homomorphism[
                     "measured_wall_seconds"
                 ],
+                "finite_anchored_sign_atlas_fixture_count": anchored_chart[
+                    "finite_atlas"
+                ]["fixture_count"],
+                "finite_anchored_sign_atlas_verified": anchored_chart[
+                    "finite_anchored_sign_atlas_verified"
+                ],
+                "finite_translated_kummer_replay_verified": translated_kummer[
+                    "finite_translated_kummer_replay_verified"
+                ],
+                "finite_translated_kummer_fixture_count": translated_kummer[
+                    "translated_kummer_certificate"
+                ]["fixture_count"],
+                "finite_translated_kummer_measured_wall_seconds": translated_kummer[
+                    "measured_wall_seconds"
+                ],
+                "finite_translated_kummer_mutations_rejected": translated_kummer[
+                    "checks"
+                ]["all_three_mutations_rejected"],
+                "generic_two_lift_structure_verified": generic_two_lift[
+                    "generic_two_lift_structure_verified"
+                ],
                 "executable_signed_dual_composition_complete": point_map[
                     "polarized_dual_certificate"
                 ]["executable_signed_dual_composition_complete"],
                 "open": (
-                    "global signed correspondence beyond the finite three-basis fixture lattice, a rational odd section/generic sign, exceptional charts, exact kernel equality in that backend, "
+                    "global signed correspondence beyond the generic unordered two-lift theorem and passing finite translated-Kummer replay, a rational translated-Kummer sign formula, exceptional charts, exact kernel equality in that backend, "
                     "and both multiplier-three compositions"
                 ),
             },
@@ -258,6 +320,7 @@ def build_status():
                     "all eight P/Q/P+Q/2P candidate divisors encode at rank 14 and the selected signs pass exact doubling/addition",
                     "all 46 candidates for the 23-fixture interpolation batches encode at rank 14 and eighteen relations select one sign assignment each",
                     "all 23 selected classes are reconstructed from three basis images by exact destination addition/scalar multiplication, and all 23 explicit negatives recover the alternate classes",
+                    "all 46 finite source candidates execute fresh candidate-plus-anchor destination additions and both neighbor-sign comparisons across the 23 anchored edges",
                 ],
                 "evidence": [
                     "artifacts/p224_jacobian_prerequisites.json",
@@ -272,6 +335,8 @@ def build_status():
                     "artifacts/p224_interpolation_destination_orientation.json",
                     "artifacts/p224_weight_four_rational_destination_orientation.json",
                     "artifacts/p224_basis_homomorphism.json",
+                    "artifacts/p224_anchored_kummer_chart.json",
+                    "artifacts/p224_translated_kummer_replay.json",
                 ],
                 "rational_base_checks_pass": prerequisites["verification"]["all_checks_pass"],
                 "executed_generic_group_law_receipt": all(
@@ -283,8 +348,11 @@ def build_status():
                 "additive_ladder_measured_wall_seconds": additive_ladder[
                     "measured_wall_seconds"
                 ],
+                "translated_kummer_replay_measured_wall_seconds": translated_kummer[
+                    "measured_wall_seconds"
+                ],
                 "open": (
-                    "promote the finite three-basis replay to a generic signed group-law chart, independently certify the generic two-lift graph, extend divisor encoding across exceptional charts, certify the global forward map, "
+                    "derive a rational translated-Kummer sign formula from the passing finite replay and generic unordered theorem, extend divisor encoding across exceptional charts, certify the global forward map, "
                     "and implement pi-dagger retraction"
                 ),
             },
@@ -348,11 +416,11 @@ def build_status():
             "fully_closed_items": [],
             "interface_or_evidence_advanced_items": [1, 2, 3, 4, 5, 6],
             "weakest_open_obligation": (
-                    "global signed P-224 correspondence and transpose: the 23-fixture three-basis replay now verifies finite homomorphism/sign consistency, so construct a rational odd section or generic signed group-law chart, cover exceptional fixtures, "
+                    "global signed P-224 correspondence and transpose: the generic unordered fiber is now certified as {D,-D} and the finite translated replay executes all 23 retained edges with unique selected signs, so derive the rational signed formula, cover exceptional fixtures, "
                 "then verify pi-dagger*pi=[3] with actual group laws"
             ),
             "scientific_execution_blocker": (
-                    "the factored weight-54 source formula, 23 reduced localized two-lift fibers, and their finite three-basis homomorphism/sign replay are exact, but the root census remains producer-supplied and a rational odd section/generic sign, "
+                    "the factored weight-54 source formula, generic unordered {D,-D} theorem, 23 reduced localized finite fibers, their finite three-basis homomorphism/sign replay, and the complete finite translated-Kummer execution are exact, but the fixture root census remains producer-supplied and the rational translated-Kummer sign formula, "
                 "exceptional-chart coverage, and an executable transpose correspondence are unavailable"
             ),
         },

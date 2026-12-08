@@ -284,6 +284,43 @@
     it does not supply a rational odd section, exceptional charts, kernel
     equality, a transpose, or either multiplier-three composition.
     [pcc:unverified]
+42. An anchored-Kummer protocol then froze `A=pi(P)` before scoring the finite
+    lattice. The sign rule compares `K(D+A)` with the source-predicted
+    `K(pi(X+P))`; simultaneous acceptance of `D` and `-D` would force `2D=0`
+    or `2A=0`. A hash-bound derived replay covers all 23 retained coefficient
+    vectors using signed anchors `+P` (12), `-P` (8), `-Q` (2), and
+    `-(P+Q+R)` (1). All 18 prior exact relation endpoints replay and anchor
+    sign, neighbor-step, and isolated-source mutations fail. This reuses prior
+    exact group arithmetic and makes no fresh arithmetic claim. It narrows the
+    global blocker to an independent generic `{D,-D}` certificate, an exact
+    translated Kummer implementation, and exceptional/addition charts before
+    the transpose. [pcc:unverified]
+43. A second protocol froze the finite translated-Kummer replay before any new
+    candidate-plus-anchor additions. The clean six-worker run reconstructed all
+    46 raw Tian source candidates at rank 14, executed 46 exact destination
+    additions, and compared each result against both neighbor signs. Every one
+    of the 23 edges had exactly one match: the frozen selected source, landing
+    on the selected neighbor. The isolated `(2,2,1)` edge passed under
+    `-(P+Q+R)`. A wrong-neighbor mutation matched nothing; each sign-flip
+    mutation selected only the inverse source and inverse neighbor, so the
+    selected-source/selected-neighbor gate rejected it. The 16,415.70-second
+    run had 52 cache misses and no hits. This closes the finite translated
+    comparison only; it does not certify the generic `{D,-D}` fiber, supply a
+    rational formula or exceptional chart, verify the selected kernel in the
+    signed backend, or construct the transpose/compositions. [pcc:unverified]
+44. A generic unordered-fiber protocol then removed the finite root census
+    from the degree argument. Exact symbolic expansion gives
+    `omega=-v2*(x1-x2)*(x1-x3)*(x2-x3)` and
+    `omega^2=v2^2*disc(U)`, so the localized divisor chart is the
+    distinct-support, non-collinear locus. Riemann--Roch makes its effective
+    degree-three representative unique, and the decoded rank-eight level-2
+    bridge identifies Tian's good functions with the Kummer inversion
+    quotient. On the dense intersection with the inverse chart away from
+    two-torsion, the symmetric fiber is exactly `{D,-D}` and the ordered fiber
+    has twelve roots. Singular-bridge, non-isotropic-kernel, and missing
+    `disc(U)`/`v2` mutations reject. This remains producer-unverified and does
+    not give a rational sign, exceptional chart, selected-kernel equality in
+    the signed backend, transpose, composition, or speedup. [pcc:unverified]
 
 ## Reconstruction work that remains
 
@@ -303,15 +340,18 @@ input now present in `artifacts/evidence.json`; current status is shown inline:
 6. Gröbner recovery — producer-supplied for those fixtures; formal-point
    interpolation of the global homomorphism remains open;
 7. exceptional-point, generic homomorphism, kernel, and polarized-dual
-   verification — a three-basis actual-group-law replay now passes on the
-   retained 23-fixture lattice only.
+   verification — the generic unordered fiber is now certified as `{D,-D}`;
+   a three-basis actual-group-law replay and fresh translated-Kummer replay pass
+   on the retained 23-fixture lattice, but the rational sign, exceptions,
+   kernel equality in the signed backend, and transpose remain open.
 
 The present artifacts now supply the accepted P-224 finite-field quartic,
 exact normalization audits, descent/marking certificates, a generic bridge,
-23 exact signed effective-divisor pairs, and a finite three-basis destination
-group replay. The active construction blocker is promoting that finite result
-to a generic signed source-to-Jacobian map, exceptional coverage, and its
-transpose/composition verification.
+23 exact signed effective-divisor pairs, a finite three-basis destination
+group replay, and a fresh finite translated-Kummer execution. The active
+construction blocker is deriving the rational translated-Kummer sign formula
+and exceptional atlas on top of the generic unordered two-lift theorem, then
+attaching the transpose/composition verification.
 
 Because this specialization starts from `E^3`, the eventual reconstruction must
 also test whether the induced principal polarization is indecomposable; the

@@ -62,6 +62,54 @@ class FollowOnStatusTests(unittest.TestCase):
                 "generic_sign_selected"
             ]
         )
+        self.assertTrue(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "finite_translated_kummer_replay_verified"
+            ]
+        )
+        self.assertEqual(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "finite_translated_kummer_fixture_count"
+            ],
+            23,
+        )
+        self.assertTrue(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "fresh_destination_arithmetic_executed"
+            ]
+        )
+        self.assertTrue(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "generic_two_lift_structure_verified"
+            ]
+        )
+        self.assertEqual(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "generic_symmetric_divisor_fiber_cardinality"
+            ],
+            2,
+        )
+        self.assertEqual(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "generic_ordered_root_fiber_cardinality"
+            ],
+            12,
+        )
+        self.assertFalse(
+            result["items"]["1_p224_source_to_jacobian_map"][
+                "rational_translated_kummer_formula_verified"
+            ]
+        )
+        self.assertTrue(
+            result["items"]["2_end_to_end_correspondence"][
+                "finite_translated_kummer_mutations_rejected"
+            ]
+        )
+        self.assertTrue(
+            result["items"]["2_end_to_end_correspondence"][
+                "generic_two_lift_structure_verified"
+            ]
+        )
         self.assertFalse(result["items"]["2_end_to_end_correspondence"]["executable_signed_dual_composition_complete"])
         self.assertTrue(result["items"]["3_practical_jacobian_arithmetic"]["executed_generic_group_law_receipt"])
         self.assertGreater(
