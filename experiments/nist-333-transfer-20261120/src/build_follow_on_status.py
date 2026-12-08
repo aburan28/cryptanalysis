@@ -47,6 +47,7 @@ def build_status():
     weight_four_rational = read(
         "p224_weight_four_rational_interpolation.json"
     )
+    symbolic_graph = read("p224_symbolic_tian_graph.json")
     return {
         "format": "nist-333-six-owner-obligations-v2",
         "standing": "producer audit; every item remains [pcc:unverified]",
@@ -74,6 +75,8 @@ def build_status():
                     "six fresh Tian systems yield 72 exact roots and 12 divisor-sign candidate orbits",
                     "six more exact destination additions orient all six fresh fixtures, including four fresh heldout signs before interpolation",
                     "the joint weight-four shared-denominator model has rank 90/nullity one, fits all 90 training coordinates, and fails all 24 fresh-heldout coordinates",
+                    "54 exact source line numerators give eight 112-term theta numerators of weight 18 and exact factored projective source coordinates of weight at most 54",
+                    "the seven-relation localized Tian graph presentation replays all nineteen selected source/divisor pairs with nonzero disc(U)*v2*h0*G0",
                 ],
                 "evidence": [
                     "artifacts/p224_point_map_status.json",
@@ -99,6 +102,7 @@ def build_status():
                     "artifacts/p224_weight_four_rational_root_acquisition.json",
                     "artifacts/p224_weight_four_rational_destination_orientation.json",
                     "artifacts/p224_weight_four_rational_interpolation.json",
+                    "artifacts/p224_symbolic_tian_graph.json",
                 ],
                 "recovered_unlabelled_bitangent_count": recovered_bitangents[
                     "distinct_projective_line_count"
@@ -147,6 +151,18 @@ def build_status():
                 "weight_four_rational_rung_rejected": weight_four_rational[
                     "frozen_weight_four_rational_rung_rejected"
                 ],
+                "symbolic_source_kummer_verified": symbolic_graph[
+                    "symbolic_source_kummer_verified"
+                ],
+                "factorized_main_chart_graph_presented": symbolic_graph[
+                    "factorized_main_chart_graph_presented"
+                ],
+                "symbolic_source_weighted_degree_upper_bound": symbolic_graph[
+                    "source_kummer_coordinates"
+                ]["profiles"][0]["source_weighted_degree_upper_bound"],
+                "symbolic_graph_fixture_replay_count": symbolic_graph[
+                    "fixture_replay"
+                ]["sample_count"],
                 "source_image_effective_divisor_verified": all(
                     signed_root[key]
                     for key in (
@@ -156,9 +172,8 @@ def build_status():
                     )
                 ),
                 "open": (
-                    "twenty-three generic source fixtures have exact signed divisor lifts and three frozen low-degree models "
-                    "each fail all 24 applicable held-out coordinates after exact training replay; "
-                    "a symbolic graph-ideal/degree-bound certificate, exceptional/projective charts, and a transpose remain open"
+                    "exact factored source coordinates and a localized Tian graph presentation are now available; "
+                    "expanded Groebner saturation/elimination, generic sign selection, exceptional/projective charts, and a transpose remain open"
                 ),
             },
             "2_end_to_end_correspondence": {
@@ -172,6 +187,7 @@ def build_status():
                     "the four-fixture additive ladder passes exact destination doubling and addition with unique signs",
                     "twelve additional exact destination relations orient thirteen more fixtures, including four held-out signs selected before interpolation",
                     "six additional exact destination relations orient six fresh fixtures, including four fresh-heldout signs selected before interpolation",
+                    "the factored localized Tian graph replays all nineteen selected source/divisor pairs",
                 ],
                 "evidence": [
                     "artifacts/evidence.json",
@@ -183,12 +199,13 @@ def build_status():
                     "artifacts/p224_symmetric_ladder.json",
                     "artifacts/p224_interpolation_destination_orientation.json",
                     "artifacts/p224_weight_four_rational_destination_orientation.json",
+                    "artifacts/p224_symbolic_tian_graph.json",
                 ],
                 "executable_signed_dual_composition_complete": point_map[
                     "polarized_dual_certificate"
                 ]["executable_signed_dual_composition_complete"],
                 "open": (
-                    "global signed correspondence beyond the exact invariant samples, exceptional charts, exact kernel equality in that backend, "
+                    "global signed correspondence beyond the factored localized presentation, generic sign selection, exceptional charts, exact kernel equality in that backend, "
                     "and both multiplier-three compositions"
                 ),
             },
@@ -229,7 +246,7 @@ def build_status():
                     "measured_wall_seconds"
                 ],
                 "open": (
-                    "derive a symbolic saturated Tian graph ideal or a rigorous formula-degree bound, extend divisor encoding across exceptional charts, certify the global forward map, "
+                    "compute or certify saturation/elimination of the factored weight-54 Tian graph, extend divisor encoding across exceptional charts, certify the global forward map, "
                     "and implement pi-dagger retraction"
                 ),
             },
@@ -293,12 +310,12 @@ def build_status():
             "fully_closed_items": [],
             "interface_or_evidence_advanced_items": [1, 2, 3, 4, 5, 6],
             "weakest_open_obligation": (
-                "global signed P-224 correspondence and transpose: 23 oriented fixtures reject three frozen low-degree interpolation models, so derive a symbolic graph-ideal/degree-bound certificate, cover exceptional fixtures, "
+                "global signed P-224 correspondence and transpose: exact factored source coordinates and a localized graph now exist, so certify saturation/elimination and the generic sign, cover exceptional fixtures, "
                 "then verify pi-dagger*pi=[3] with actual group laws"
             ),
             "scientific_execution_blocker": (
-                "twenty-three generic Tian lifts are exactly oriented, but all 24 applicable held-out coordinates reject each of the weight-three rational, weight-four polynomial, and shared-denominator weight-four rational fits; no global source formula, "
-                "exceptional-chart coverage, or executable transpose correspondence is available"
+                "the factored weight-54 source formula and localized seven-relation graph replay nineteen selected divisors, but expanded saturation/elimination, generic sign selection, "
+                "exceptional-chart coverage, and an executable transpose correspondence are unavailable"
             ),
         },
     }
