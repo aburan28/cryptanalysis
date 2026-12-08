@@ -1548,6 +1548,32 @@ mod tests {
     }
 
     #[test]
+    fn mu4_oracle_dispatches_through_binary_tooling() {
+        let inst = koblitz_instance(1, 11).unwrap();
+        let mut spec = PipelineSpec {
+            factor_base: "binary-subspace".into(),
+            oracle: "subtract-mu4".into(),
+            targets: Targets::Walk,
+            max_trials: 200_000,
+            seed: 7,
+            ..Default::default()
+        };
+        spec.factor_base_params.set("dimension", "5");
+        let rows = run_binary(
+            &inst,
+            &spec,
+            &args(&[]),
+            &Calibration::default(),
+            Some(1.0),
+        )
+        .unwrap();
+        assert_eq!(rows.len(), 1);
+        assert!(rows[0].verified);
+        assert!(rows[0].cost_qualification.is_some());
+        assert!(rows[0].s_over_rho.is_none());
+    }
+
+    #[test]
     fn mu4_oracle_is_listed_for_binary_curves_only() {
         let listing = listing();
         let stage = listing["stages"]
