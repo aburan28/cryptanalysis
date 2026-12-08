@@ -184,6 +184,7 @@ pub mod ic_run;
 pub mod index_calculus_budget;
 pub mod inherited_f4;
 pub mod invalid_curve_attack;
+pub mod isd;
 pub mod isogeny_class_search;
 pub mod isogeny_degree_search;
 pub mod j0_twists;
