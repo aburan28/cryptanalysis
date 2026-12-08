@@ -25,3 +25,10 @@ small harness with `cargo build --release --offline --locked --manifest-path
 experiments/mu4_local_paired_20261208/Cargo.toml`. Run it under the required
 benchmark-record wrapper with the frozen executable and a new output directory.
 Attempt raw artifact upload and record any storage or benchmark-record blockers.
+
+For this diagnostic the user approved retaining the record and raw outputs in
+this dedicated PR instead of the shared registry and unavailable S3 bucket.
+Pass this directory as `--root` to `tools/benchrec.py` so its record and local
+progress stay here; do not modify the reserved shared registry. Mark raw S3
+uploads as unavailable and retain every raw file in the PR, without claiming
+that an S3 archive exists.
