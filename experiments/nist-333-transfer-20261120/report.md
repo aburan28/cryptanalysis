@@ -182,6 +182,19 @@ The previously suspected NIST signal is now explicit and reproducible.
   conditional group-theoretic rule and finite atlas over prior arithmetic,
   not a fresh destination run, independent generic two-lift proof, translated
   Kummer implementation, or exceptional chart. [pcc:unverified]
+- The frozen translated-Kummer replay then performs that finite comparison in
+  the actual Khuri--Makdisi destination group. For each of the 23 anchored
+  edges, both Tian source candidates are translated and compared against both
+  signs of the predicted neighbor. Exactly the frozen selected source matches,
+  always to the selected neighbor; every alternate source matches neither
+  neighbor sign. The isolated `(2,2,1)` edge executes under
+  `-(P+Q+R)`. Three mutations reject a flipped source anchor, a wrong neighbor,
+  and the isolated flipped anchor from their raw match sets. The clean
+  six-worker run performed 46 additions and 92 neighbor-sign comparisons in
+  16,415.70 wall seconds with 52 misses and no cache hits. This is fresh finite
+  arithmetic, not a generic `{D,-D}` theorem, rational translated formula,
+  exceptional atlas, kernel certificate, transpose, or composition.
+  [pcc:unverified]
 
 The P-224 plane-quartic, descent, destination marking, generic bridge, and 23
 generic signed effective-divisor lifts are now explicit. All `729` kernel
@@ -191,10 +204,10 @@ identities pass exactly. The source-to-Kummer map and a finite destination
 interpolation rungs are falsified rather than promoted to a map. Exact
 factored source coordinates of weight at most 54, the localized Tian graph
 presentation, 23 reduced two-lift finite fibers, their exact three-basis
-destination-group reconstruction, and a conditional anchored-Kummer sign rule
-with complete finite-fixture coverage are now available. The remaining
-construction gap is independently certifying the generic two-sheeted graph,
-implementing the translated Kummer comparison, covering exceptional/projective
+destination-group reconstruction, and a fresh finite translated-Kummer replay
+with complete fixture coverage are now available. The remaining construction
+gap is independently certifying the generic two-sheeted graph, deriving the
+rational translated-Kummer formula, covering exceptional/projective
 fibers with a second divisor/addition chart, and implementing the polarized
 transpose on the same representation. Kummer coordinates identify
 `Q` and `-Q`; the finite signed fixtures now support a homomorphism claim only on
@@ -236,7 +249,7 @@ E(F_p)[n] --diagonal--> E^3(F_p)
                     finite group replay [23/23 FROM THREE BASIS IMAGES]
                          |
                          v
-                    anchored sign rule [FINITE ATLAS; GENERIC/EXCEPTIONS OPEN]
+                    translated-Kummer replay [23/23; GENERIC/EXCEPTIONS OPEN]
 ```
 
 The first edge is an injective group homomorphism. The second is a candidate
@@ -244,8 +257,8 @@ polarized `(3,3,3)`-isogeny with an explicit rational maximal-isotropic kernel.
 For both curves the final curve and descent are available locally. For P-224,
 the Kummer-level point map, all 28 destination labels, generic bridge, 23
 two-lift source-image divisor fibers, exact finite orientation relations, and a
-23-fixture three-basis actual-group-law reconstruction plus a conditional
-anchored-Kummer sign rule are now available. They do not define a global
+  23-fixture three-basis actual-group-law reconstruction plus a fresh finite
+  translated-Kummer replay are now available. They do not define a global
 homomorphism or certify the generic two-lift graph. P-256 has
 fail-closed implementations of the even-Weil bridge,
 saturated lift-system builder, supplied-root checker, and actual-group-law dual
@@ -420,9 +433,9 @@ The exact aggregate ledger is `artifacts/follow_on_status.json`.
 
 | # | Workstream | Current result |
 |---:|---|---|
-| 1 | P-224 source map | 23 signed source fixtures, 276 verified ordered roots, 46 rank-14 divisor candidates, and 18 exact orientation relations exist. The frozen low-degree fits fail all applicable held-out coordinates. Exact factored source coordinates have weight at most 54 and a localized seven-relation graph replays 19 selected divisors; expanded saturation/elimination, generic sign, global identity, and exceptional fibers remain open |
-| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate plus 18 finite destination relations pass; global forward/transpose backend open |
-| 3 | Jacobian representation | explicit conic base divisor, 46 rank-14 interpolation candidates, and local exact inverse/negation/doubling/addition checks execute; exceptional charts, general map evaluation, and retraction remain open |
+| 1 | P-224 source map | 23 signed source fixtures, 276 verified ordered roots, 46 rank-14 divisor candidates, 18 exact orientation relations, and a 23-edge fresh translated-Kummer replay exist. Exact factored source coordinates have weight at most 54 and a localized seven-relation graph replays 19 selected divisors; the generic two-lift theorem, rational formula, global identity, and exceptional fibers remain open |
+| 2 | Kernel and dual | all three kernel generators collapse and a transverse control does not; theorem-level `[3]`/`[9]` certificate, 18 finite destination relations, and 23 finite translated sign decisions pass; selected-kernel equality in the signed backend and global forward/transpose composition remain open |
+| 3 | Jacobian representation | explicit conic base divisor, 46 rank-14 candidates, local exact inverse/negation/doubling/addition checks, and 46 fresh candidate-plus-anchor additions execute; exceptional charts, general map evaluation, and retraction remain open |
 | 4 | P-256 quotient | separate non-scalar-Frobenius reconstruction, all 28-bitangent descent, and portable receipt replay pass; exact bridge run, signed root, and correspondence backend remain open |
 | 5 | Complexity-changing search | bounded primary-source screen found no qualifying mechanism; same-field soft-`O(p)` is rejected, and only a smaller field or complete exponent below `1/2` is admitted |
 | 6 | P-224 Frobenius | expected `E^3` polynomial and independent-count verifier complete; direct counts at degrees one, two, and three remain open |
@@ -662,9 +675,9 @@ workflow, not an implementation of the sign-blocked P-224 `(3,3,3)` map.
 | P-224 plane quartic quotient/descent | Verified construction | Tian source control passes; nonsingular 15-term `F_p` quartic with Frobenius/Hilbert-90 and moduli certificates |
 | P-224 complete labeled bitangent set | Implemented and producer-checked | 28 distinct lines over `F_(p^3)`; every restriction check passes, the set is Frobenius closed, and all theta labels/descent coordinates replay [pcc:unverified] |
 | P-224 rational Jacobian base data | Verified complete | two smooth rational bitangent contacts, canonical divisor, and generic degree-three encoding |
-| P-224 practical Jacobian arithmetic | 23-fixture orientation executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, 46 rank-14 encodings, 18 unique orientation relations, and three-basis reconstruction; the anchored atlas is derived from these receipts, with no global map or retraction |
+| P-224 practical Jacobian arithmetic | 23-fixture translated replay executed | local exact KM large model passes nonzero, sign distinction, identity, inverse sum, 46 rank-14 encodings, 18 unique orientation relations, three-basis reconstruction, and 46 fresh candidate-plus-anchor additions; no generic map, exceptional chart, or retraction |
 | P-256 plane quartic quotient/descent | Locally verified construction | all 28 bitangents, Frobenius cocycle, matrix Hilbert 90, smooth 15-term `F_p` quartic, and exact coordinate round trip; independent replay open |
-| Explicit point map | Partial | exact factored weight-54 source Kummer/good coordinates, a localized seven-relation Tian graph, 23 signed fixtures, and a conditional anchored-Kummer sign rule with complete finite coverage; independent generic two-lift certification, translated Kummer formulas, exceptional fibers, and the transpose are open |
+| Explicit point map | Partial | exact factored weight-54 source Kummer/good coordinates, a localized seven-relation Tian graph, 23 signed fixtures, and a fresh finite translated-Kummer replay with complete retained coverage; independent generic two-lift certification, rational translated-Kummer formulas, exceptional fibers, and the transpose are open |
 | Polarized-dual composition | Partial | exact theorem-level `[3]`/`[9]` recovery; executable signed composition open |
 | P-224 expected L-polynomial | Exact expected polynomial | independent point-count certification remains open |
 | Independent Frobenius verifier | Implemented and developer-tested | accepts hash-bound direct counts at degrees 1, 2, 3; no P-224 count receipt |
@@ -690,6 +703,7 @@ SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts
 SYMPY_GROUND_TYPES=python python src/p224_tian_sign_obstruction.py --replay-receipt artifacts/p224_tian_sign_execution_receipt.json --local-cache-dir runs/tian-sign-obstruction/local-cache --out artifacts/p224_tian_sign_obstruction.json
 SYMPY_GROUND_TYPES=python python src/p224_basis_homomorphism.py --jobs 6 --out artifacts/p224_basis_homomorphism.json
 python src/p224_anchored_kummer_chart.py --out artifacts/p224_anchored_kummer_chart.json
+SYMPY_GROUND_TYPES=python python src/p224_translated_kummer_replay.py --jobs 6 --local-cache-dir runs/translated-kummer/local-cache --out artifacts/p224_translated_kummer_replay.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p256_aronhold_frobenius.py --out artifacts/p256_aronhold_frobenius.json

@@ -531,7 +531,9 @@ def main():
         progress=(lambda message: print(message, flush=True)) if args.progress else None,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(certificate, indent=2, sort_keys=True) + "\n")
+    args.out.write_text(
+        json.dumps(certificate, sort_keys=True, separators=(",", ":")) + "\n"
+    )
     print(
         json.dumps(
             {

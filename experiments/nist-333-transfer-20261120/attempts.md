@@ -295,6 +295,19 @@
     global blocker to an independent generic `{D,-D}` certificate, an exact
     translated Kummer implementation, and exceptional/addition charts before
     the transpose. [pcc:unverified]
+43. A second protocol froze the finite translated-Kummer replay before any new
+    candidate-plus-anchor additions. The clean six-worker run reconstructed all
+    46 raw Tian source candidates at rank 14, executed 46 exact destination
+    additions, and compared each result against both neighbor signs. Every one
+    of the 23 edges had exactly one match: the frozen selected source, landing
+    on the selected neighbor. The isolated `(2,2,1)` edge passed under
+    `-(P+Q+R)`. A wrong-neighbor mutation matched nothing; each sign-flip
+    mutation selected only the inverse source and inverse neighbor, so the
+    selected-source/selected-neighbor gate rejected it. The 16,415.70-second
+    run had 52 cache misses and no hits. This closes the finite translated
+    comparison only; it does not certify the generic `{D,-D}` fiber, supply a
+    rational formula or exceptional chart, verify the selected kernel in the
+    signed backend, or construct the transpose/compositions. [pcc:unverified]
 
 ## Reconstruction work that remains
 
@@ -314,15 +327,15 @@ input now present in `artifacts/evidence.json`; current status is shown inline:
 6. Gröbner recovery — producer-supplied for those fixtures; formal-point
    interpolation of the global homomorphism remains open;
 7. exceptional-point, generic homomorphism, kernel, and polarized-dual
-   verification — a three-basis actual-group-law replay and conditional
-   anchored-sign atlas now pass on the retained 23-fixture lattice only.
+   verification — a three-basis actual-group-law replay and fresh finite
+   translated-Kummer replay now pass on the retained 23-fixture lattice only.
 
 The present artifacts now supply the accepted P-224 finite-field quartic,
 exact normalization audits, descent/marking certificates, a generic bridge,
 23 exact signed effective-divisor pairs, a finite three-basis destination
-group replay, and a conditional anchored-Kummer sign atlas. The active
-construction blocker is certifying the generic two-lift structure,
-implementing the translated Kummer comparison and exceptional atlas, and then
+group replay, and a fresh finite translated-Kummer execution. The active
+construction blocker is certifying the generic two-lift structure, deriving
+the rational translated-Kummer formula and exceptional atlas, and then
 attaching the transpose/composition verification.
 
 Because this specialization starts from `E^3`, the eventual reconstruction must
