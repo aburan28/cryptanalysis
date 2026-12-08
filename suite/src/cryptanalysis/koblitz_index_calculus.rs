@@ -2538,37 +2538,22 @@ pub fn enumerate_decompose_mu4_fast(
         .iter()
         .map(|p| convert(p).map(|q| model.negate(q)))
         .collect::<Result<Vec<_>, _>>()?;
-    // Only actual curve points can be returned. Do not truncate foreign keys:
-    // packed encodings distinguish signs only for points on this curve.
+    // Preserve the complete affine key rather than compressing y to a sign.
+    // Out-of-range foreign keys cannot equal any point produced by this field.
     let mut index = HashMap::with_capacity(index_of.len());
+    let limit = 1u64 << curve.n;
     for ((x, y), &i) in index_of {
-        let p = if x.is_zero() {
-            if !y.is_zero() {
-                continue;
-            }
-            FastPoint::INFINITY
-        } else {
-            let Some(x) = (x - BigUint::one()).to_u64() else {
-                continue;
-            };
-            let Some(y) = y.to_u64() else {
-                continue;
-            };
-            if x >> curve.n != 0 || y >> curve.n != 0 {
-                continue;
-            }
-            let p = FastPoint::affine(x, y);
-            if !curve.is_on_curve(p) {
-                continue;
-            }
-            p
+        let (Some(x), Some(y)) = (x.to_u64(), y.to_u64()) else {
+            continue;
         };
-        index.insert(p.pack(), i);
+        if x <= limit && y < limit {
+            index.insert((x, y), i);
+        }
     }
     fn walk(
         model: &FastMu4<'_>,
         negatives: &[FastMu4Point],
-        index: &HashMap<u64, usize>,
+        index: &HashMap<(u64, u64), usize>,
         target: FastMu4Point,
         m: usize,
         start: usize,
@@ -2577,8 +2562,14 @@ pub fn enumerate_decompose_mu4_fast(
             return model.is_identity(target).then(Vec::new);
         }
         if m == 1 {
+            let point = model.to_affine(target);
+            let key = if point.infinity {
+                (0, 0)
+            } else {
+                (point.x + 1, point.y)
+            };
             return index
-                .get(&model.to_affine(target).pack())
+                .get(&key)
                 .copied()
                 .filter(|&i| i >= start)
                 .map(|i| vec![i]);
@@ -9767,7 +9758,10 @@ mod tests {
         let expected = decompose(&kc, &fb, &index, &target, 2, 0);
         let got = enumerate_decompose_mu4(&kc, &fb, &index, &target, 2).unwrap();
         assert_eq!(got, expected);
-        assert_eq!(enumerate_decompose_mu4_fast(&kc, &fb, &index, &target, 2).unwrap(), expected);
+        assert_eq!(
+            enumerate_decompose_mu4_fast(&kc, &fb, &index, &target, 2).unwrap(),
+            expected
+        );
         assert!(got.is_some());
     }
 
@@ -9786,6 +9780,11 @@ mod tests {
         assert!(report.verified && table.verify(&kc));
         let expected = BigUint::from(3u32);
         let target = kc.mul(kc.generator(), &expected);
+        let index = fb.index_map();
+        let fast = enumerate_decompose_mu4_fast(&kc, &fb, &index, &target, 2).unwrap();
+        let checked = enumerate_decompose_mu4(&kc, &fb, &index, &target, 2).unwrap();
+        assert_eq!(fast, checked);
+        assert!(fast.is_some());
         let (recovered, _) = individual_log(&kc, &fb, &table, &target, &opts).unwrap();
         assert_eq!(recovered, expected);
         assert_eq!(kc.mul(kc.generator(), &recovered), target);
@@ -9799,6 +9798,22 @@ mod tests {
             let full = fb.index_map();
             let mut restricted = full.clone();
             restricted.retain(|_, i| *i % 2 == 0);
+            let curve = FastCurve::new(&kc.curve).unwrap();
+            let generator = curve.lift(kc.generator());
+            let fake_y = (0..(1u64 << curve.n))
+                .find(|&y| {
+                    let p = FastPoint::affine(generator.x, y);
+                    p.pack() == generator.pack() && !curve.is_on_curve(p)
+                })
+                .unwrap();
+            let fake_index = HashMap::from([(
+                (BigUint::from(generator.x + 1), BigUint::from(fake_y)),
+                0usize,
+            )]);
+            assert_eq!(
+                enumerate_decompose_mu4_fast(&kc, &fb, &fake_index, kc.generator(), 1).unwrap(),
+                None
+            );
             let mut foreign = full.clone();
             foreign.insert((BigUint::one() << 100usize, BigUint::one()), usize::MAX);
             foreign.insert((BigUint::zero(), BigUint::one()), usize::MAX);

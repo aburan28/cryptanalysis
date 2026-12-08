@@ -655,7 +655,9 @@ fn run_binary(
         let m = spec.oracle_params.u64_or("m", 2)? as u32;
         let mut subtract = SubtractOracle;
         let mut subtract_mu4_fast = (or_name == "subtract-mu4-fast").then(|| {
-            crate::cryptanalysis::ic_framework::mu4_subtract_fast::FastMu4SubtractOracle::new(inst, m)
+            crate::cryptanalysis::ic_framework::mu4_subtract_fast::FastMu4SubtractOracle::new(
+                inst, m,
+            )
         });
         let mut subtract_mu4 = (or_name == "subtract-mu4").then(|| {
             crate::cryptanalysis::ic_framework::mu4_subtract::Mu4SubtractOracle::with_summands(
@@ -1594,14 +1596,8 @@ mod tests {
             ..Default::default()
         };
         spec.factor_base_params.set("dimension", "5");
-        let rows = run_binary(
-            &inst,
-            &spec,
-            &args(&[]),
-            &Calibration::default(),
-            Some(1.0),
-        )
-        .unwrap();
+        let rows =
+            run_binary(&inst, &spec, &args(&[]), &Calibration::default(), Some(1.0)).unwrap();
         assert_eq!(rows.len(), 1);
         assert!(rows[0].verified);
         assert!(rows[0].cost_qualification.is_some());
