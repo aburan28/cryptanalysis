@@ -13,6 +13,22 @@ This protocol is prospective for the certificate produced by
 `src/p224_tian_sign_obstruction.py`.  It does not reopen the frozen
 interpolation-rung searches.
 
+## Pre-outcome amendment 1 — resumable observability and exact AD
+
+The first correctly configured full producer was interrupted externally after
+about 90 minutes, before it emitted an artifact or any outcome.  Its empty
+stdout/stderr are retained under `runs/tian-sign-obstruction/`; it is not
+evidence for or against the hypothesis.
+
+Before retrying, the implementation is amended to evaluate each of the first
+ten destination polynomials and its six partial derivatives in one exact pass,
+sharing monomial powers and prefix/suffix products.  The earlier code evaluated
+the same sparse polynomial once for its residual and six more times for its
+derivatives.  Progress markers are also emitted before and after the equation,
+Kummer, and rank stages.  These changes alter neither the equations, fixture
+set, field operations, separator order, nor any acceptance criterion.  The
+artifact remains all-or-nothing and contains no partial rows.
+
 ## Requirement-to-evidence contract
 
 | Requirement | Acceptance evidence |
@@ -103,7 +119,7 @@ is introduced here.
 ```bash
 python scripts/checkpoint.sh gate
 SYMPY_GROUND_TYPES=python python src/p224_tian_sign_obstruction.py \
-  --out artifacts/p224_tian_sign_obstruction.json
+  --progress --out artifacts/p224_tian_sign_obstruction.json
 SYMPY_GROUND_TYPES=python python -m unittest -v \
   tests.test_p224_tian_sign_obstruction
 ```

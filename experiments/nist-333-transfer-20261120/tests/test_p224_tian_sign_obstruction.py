@@ -51,6 +51,32 @@ class P224TianSignObstructionTests(unittest.TestCase):
         self.assertFalse(claims["polarized_dual_composition_verified"])
         self.assertFalse(claims["complexity_reduction_established"])
 
+    def test_one_pass_exact_gradient_control(self):
+        field = certificate.bridge.ft.nist.FFContext(101, (0, 1))
+        variables = [
+            certificate.lift.MPoly.variable(field, index) for index in range(7)
+        ]
+        polynomial = (
+            variables[0] ** 3 * variables[1] ** 2
+            + variables[0] * variables[2] * 7
+            + variables[3] ** 2 * 11
+            + 13
+        )
+        values = [field.e(value) for value in (2, 3, 5, 7, 11, 13, 17)]
+        result, gradient = certificate.value_and_gradient(polynomial, values)
+        self.assertEqual(result, polynomial.evaluate(values))
+        self.assertEqual(
+            gradient,
+            [
+                field.e(3 * 2**2 * 3**2 + 7 * 5),
+                field.e(2 * 2**3 * 3),
+                field.e(7 * 2),
+                field.e(2 * 11 * 7),
+                field.zero,
+                field.zero,
+            ],
+        )
+
     def test_input_hashes_are_current(self):
         for name, expected in self.artifact["input_sha256"].items():
             path = (

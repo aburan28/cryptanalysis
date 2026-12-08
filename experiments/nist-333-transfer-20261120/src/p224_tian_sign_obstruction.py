@@ -19,6 +19,7 @@ import hashlib
 import importlib.util
 import json
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -157,28 +158,60 @@ def rank(rows, width: int) -> int:
     return result
 
 
-def derivative_value(polynomial, variable: int, values):
+def value_and_gradient(polynomial, values, variable_count: int = 6):
+    """Evaluate a sparse polynomial and its first derivatives in one pass."""
     field = polynomial.field
+    powers = []
+    for index, value in enumerate(values):
+        maximum = max(
+            (exponent[index] for exponent in polynomial.terms), default=0
+        )
+        row = [field.one]
+        for _ in range(maximum):
+            row.append(row[-1] * value)
+        powers.append(row)
+
     result = field.zero
+    gradient = [field.zero for _ in range(variable_count)]
     for exponent, coefficient in polynomial.terms.items():
-        multiplicity = exponent[variable]
-        if not multiplicity:
-            continue
-        term = field.e(coefficient) * field.e(multiplicity)
-        for index, power in enumerate(exponent):
-            adjusted = power - (1 if index == variable else 0)
-            if adjusted:
-                term *= values[index] ** adjusted
-        result += term
-    return result
+        coefficient = field.e(coefficient)
+        factors = [
+            powers[index][power] for index, power in enumerate(exponent)
+        ]
+        prefix = [field.one]
+        for factor in factors:
+            prefix.append(prefix[-1] * factor)
+        suffix = [field.one for _ in range(len(factors) + 1)]
+        for index in range(len(factors) - 1, -1, -1):
+            suffix[index] = factors[index] * suffix[index + 1]
+        result += coefficient * prefix[-1]
+        for variable in range(variable_count):
+            multiplicity = exponent[variable]
+            if not multiplicity:
+                continue
+            gradient[variable] += (
+                coefficient
+                * field.e(multiplicity)
+                * prefix[variable]
+                * powers[variable][multiplicity - 1]
+                * suffix[variable + 1]
+            )
+    return result, gradient
 
 
-def jacobian_rank(equations, coordinates) -> int:
-    values = list(coordinates) + [equations[0].field.zero]
-    rows = [
-        [derivative_value(polynomial, variable, values) for variable in range(6)]
-        for polynomial in equations[:10]
-    ]
+def jacobian_rank(equations, values) -> int:
+    if len(values) != 7:
+        raise ValueError("the localized Tian root requires seven values")
+    residuals = []
+    rows = []
+    for polynomial in equations[:10]:
+        value, gradient = value_and_gradient(polynomial, values)
+        residuals.append(value)
+        rows.append(gradient)
+    residuals.append(equations[10].evaluate(values))
+    if any(residuals):
+        first = next(index for index, value in enumerate(residuals) if value)
+        raise ValueError(f"root fails equation {first}")
     return rank(rows, 6)
 
 
@@ -268,7 +301,10 @@ def build_certificate(
     artifacts_dir: Path,
     symbolic_graph_path: Path,
     protocol_path: Path,
+    progress=None,
 ):
+    report = progress or (lambda _message: None)
+    started = time.monotonic()
     bridge_path = artifacts_dir / "p224_destination_weil_bridge.json"
     additive_source_path = artifacts_dir / "p224_additive_source_fixtures.json"
     symbolic_graph = load_json(
@@ -291,6 +327,7 @@ def build_certificate(
     )
     theta = bridge.normalized_theta_constants(shared["engine"], shared["quotient"])
     even = bridge.EvenKummer(target, theta)
+    report(f"initialized exact P-224 context in {time.monotonic() - started:.3f}s")
 
     input_hashes = {
         protocol_path.name: sha256(protocol_path),
@@ -352,6 +389,7 @@ def build_certificate(
             raise ValueError(f"{family.name} orientation set mismatch")
 
         for name, system_row in system_rows.items():
+            report(f"{family.name}/{name}: rebuilding source system")
             context = build_context(shared, source_rows[name])
             if (
                 context["pivot"] != system_row.get("pivot")
@@ -397,6 +435,10 @@ def build_certificate(
                 coordinates = ladder.symmetric_coordinates(divisor, field)
                 if ladder.divisor_from_symmetric(coordinates, field) != divisor:
                     raise AssertionError(f"{family.name}/{name} divisor round trip failed")
+                report(
+                    f"{family.name}/{name}/{divisor_digest[:12]}: "
+                    "checking equations and rank"
+                )
 
                 zero_tau = list(coordinates) + [field.zero]
                 discriminant = symmetric_system.discriminant.evaluate(zero_tau)
@@ -408,7 +450,6 @@ def build_certificate(
                 if not discriminant or not v2 or not pivot_value or not saturation:
                     raise ValueError(f"{family.name}/{name} leaves the main chart")
                 values = list(coordinates) + [saturation.inverse()]
-                lift.require_exact_root(equations, values)
 
                 h_values = [
                     polynomial.evaluate(zero_tau) for polynomial in symmetric_system.h
@@ -420,6 +461,15 @@ def build_certificate(
                     raise AssertionError(
                         f"{family.name}/{name} projective good image changed"
                     )
+                local_rank = jacobian_rank(equations, values)
+                if local_rank != 6:
+                    raise ValueError(
+                        f"{family.name}/{name} has destination Jacobian rank {local_rank}"
+                    )
+                report(
+                    f"{family.name}/{name}/{divisor_digest[:12]}: "
+                    f"rank={local_rank}; checking Kummer image"
+                )
                 destination_kummer = even.coordinates(even.values(divisor))
                 if not bridge.projective_equal(
                     destination_kummer, context["source_kummer"]
@@ -430,11 +480,6 @@ def build_certificate(
                 _kummer_pivot, normalized_destination_kummer = lift.normalize(
                     destination_kummer
                 )
-                local_rank = jacobian_rank(equations, coordinates)
-                if local_rank != 6:
-                    raise ValueError(
-                        f"{family.name}/{name} has destination Jacobian rank {local_rank}"
-                    )
 
                 if divisor_digest == selected[name]:
                     orientation_label = "selected"
@@ -447,6 +492,10 @@ def build_certificate(
                 if orientation_label in decoded:
                     raise ValueError(f"{family.name}/{name} duplicate orientation")
                 decoded[orientation_label] = coordinates
+                report(
+                    f"{family.name}/{name}/{orientation_label}: accepted in "
+                    f"{time.monotonic() - started:.3f}s cumulative"
+                )
                 candidates.append(
                     {
                         "divisor_sha256": divisor_digest,
@@ -648,8 +697,18 @@ def main():
         type=Path,
         default=ROOT / "artifacts" / "p224_tian_sign_obstruction.json",
     )
+    parser.add_argument("--progress", action="store_true")
     args = parser.parse_args()
-    result = build_certificate(args.artifacts, args.symbolic_graph, args.protocol)
+    result = build_certificate(
+        args.artifacts,
+        args.symbolic_graph,
+        args.protocol,
+        progress=(
+            (lambda message: print(message, file=sys.stderr, flush=True))
+            if args.progress
+            else None
+        ),
+    )
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps(result, indent=2, sort_keys=True))
 
