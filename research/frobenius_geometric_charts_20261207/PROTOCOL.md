@@ -170,3 +170,22 @@ rejected-root classification defect does not affect this particular output
 because no chart returned a polynomial root. This result concerns only the
 ell=4 seed and this one public point; it is not a wider-base yield result,
 regularity proof or attack advantage. [pcc:unverified]
+
+### Matched-size degree-two control, frozen before execution
+
+Compare ell=16 mixed S3 systems on the exact n=131 field at three public
+point-coordinate inputs: the published challenge target, and synthetic
+control points generated for custody as [3]G and [11]G. The evaluator takes
+only their coordinates. Compare three arms: the geometric seed against
+itself, against its first Frobenius shift, and a pair of deterministic
+unrelated bases. Construct the latter from SHAKE256 bytes, interpreted little
+endian in 17-byte blocks with the high five bits cleared, using the exact
+ASCII domain strings `crax/frob-chart/dreg-control/v1/left` and
+`crax/frob-chart/dreg-control/v1/right`; require both bases to have F2 rank
+16. Fix degree cap 2 and report actual matrix rows, columns, rank, refutation,
+pinned variables, product dimensions and the full construction/profile time.
+An unresolved matrix is not a measured higher solving degree if the builder
+was capped or the result is otherwise inconclusive. These nine cells compare
+particular two-point charts and are not a Frobenius-union yield, a blind
+challenge-solution experiment, or a measured end-to-end advantage. Timing is
+unisolated and descriptive only.
