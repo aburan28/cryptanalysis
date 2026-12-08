@@ -27,6 +27,9 @@ pub mod impossible;
 pub mod zero_correlation;
 // WP3: Demirci-Selcuk delta-set meet-in-the-middle cost table.
 pub mod mitm;
+// Slide-attack structure detection (Biryukov-Shamir): repeated round
+// functions + self-similar key schedule, checked off the IR.
+pub mod slide;
 // WP4: ARX techniques (differential-linear, PNB, rotational).
 pub mod arx;
 // WP5: hash techniques (local collisions, Merkle-Damgard generic attacks).
@@ -63,6 +66,9 @@ pub enum TechniqueId {
     Boomerang,
     /// Rectangle attack (chosen plaintext only).
     Rectangle,
+    /// `slide`: repeated round functions + self-similar key schedule
+    /// (Biryukov-Shamir structure detection).
+    Slide,
     /// `arx::diff_linear`: differential-linear analysis of ARX layers.
     ArxDiffLinear,
     /// `arx::pnb`: probabilistic neutral bits for ARX permutations.
@@ -79,7 +85,7 @@ pub enum TechniqueId {
 
 impl TechniqueId {
     /// Every identifier, in declaration order.
-    pub const ALL: [TechniqueId; 18] = [
+    pub const ALL: [TechniqueId; 19] = [
         TechniqueId::SboxAnalysis,
         TechniqueId::DifferentialTrails,
         TechniqueId::LinearTrails,
@@ -92,6 +98,7 @@ impl TechniqueId {
         TechniqueId::DeltaSetMitm,
         TechniqueId::Boomerang,
         TechniqueId::Rectangle,
+        TechniqueId::Slide,
         TechniqueId::ArxDiffLinear,
         TechniqueId::ArxPnb,
         TechniqueId::ArxRotational,
@@ -115,6 +122,7 @@ impl TechniqueId {
             TechniqueId::DeltaSetMitm => "delta_set_mitm",
             TechniqueId::Boomerang => "boomerang",
             TechniqueId::Rectangle => "rectangle",
+            TechniqueId::Slide => "slide",
             TechniqueId::ArxDiffLinear => "arx_diff_linear",
             TechniqueId::ArxPnb => "arx_pnb",
             TechniqueId::ArxRotational => "arx_rotational",
@@ -235,6 +243,9 @@ pub fn applicable_techniques(p: &Primitive) -> Vec<TechniqueId> {
     }
     if p.block_bits > 0 {
         out.push(Rectangle);
+    }
+    if p.num_rounds() >= 2 {
+        out.push(Slide);
     }
     if f.has_arx {
         out.push(ArxDiffLinear);
