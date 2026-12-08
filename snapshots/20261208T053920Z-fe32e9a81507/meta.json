@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "",
+  "branch_key": "detached-fe32e9a81",
+  "head": "fe32e9a81507af70e94302d3871b273bc2f98435",
+  "upstream": "",
+  "unpushed_commits": 0,
+  "worktree": "/tmp/crax-frobenius-chart-control",
+  "host": "wrx90",
+  "user": "adamburan",
+  "created_utc": "20261208T053920Z",
+  "stamp": "20261208T053920Z-fe32e9a81507",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/detached-fe32e9a81:snapshots/20261208T053920Z-fe32e9a81507/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/detached-fe32e9a81/20261208T053920Z-fe32e9a81507",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/detached-fe32e9a81:snapshots/20261208T053920Z-fe32e9a81507/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/detached-fe32e9a81"
+  }
+}
