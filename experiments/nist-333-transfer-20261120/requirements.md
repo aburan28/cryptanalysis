@@ -23,7 +23,7 @@ existing Kummer-level or theorem-level evidence.
 
 | # | Requested deliverable | Acceptance evidence | Starting state |
 |---:|---|---|---|
-| 1 | Construct the P-224 map `E^3 -> J_C` on the accepted quartic | Exact Tian theta-function basis match; source-image roots; signed effective divisors; interpolated global formulas; held-out and mutation checks | `partial`: 23 source fixtures now have 276 verified ordered roots, 46 rank-14 divisor candidates, and exact signs selected by 18 destination relations. Three frozen low-degree models each replay all training coordinates and fail all 24 applicable held-out coordinates. A symbolic saturated graph (or rigorous formula-degree bound), global identity, and exceptional charts remain open |
+| 1 | Construct the P-224 map `E^3 -> J_C` on the accepted quartic | Exact Tian theta-function basis match; source-image roots; signed effective divisors; interpolated global formulas; held-out and mutation checks | `partial`: 23 source fixtures have 276 verified ordered roots, 46 rank-14 divisor candidates, and exact signs selected by 18 destination relations. Three frozen low-degree models each replay all training coordinates and fail all 24 applicable held-out coordinates. Exact factored source Kummer/good coordinates now have weight at most 54, and a localized seven-relation graph replays 19 selected divisors. Expanded saturation/elimination, generic sign/global identity, and exceptional charts remain open |
 | 2 | Verify the correspondence end to end | Actual-group-law homomorphism checks; exceptional/projective/closed-point cases; exact selected 27-element kernel; executable `pi^dagger pi=[3]` and `pi pi^dagger=[3]` | `partial`: kernel fibers at Kummer level, conditional polarization theorem, inverse-orbit checks, and 18 exact destination relations orient the complete 23-fixture batch; no global forward/transpose backend or executable composition |
 | 3 | Build practical quartic-Jacobian arithmetic and NIST-subgroup retraction | Rational reference divisor; signed divisor encoding; addition/negation/scalar multiplication; map evaluation; inverse/retraction on fixed NIST-subgroup fixtures | `partial`: an explicit conic base divisor and local exact Khuri–Makdisi backend encode all 46 interpolation candidates at rank 14 and execute the 18-relation orientation graph; general map evaluation, exceptional charts, scalar fixtures, and retraction remain open |
 | 4 | Reconstruct P-256 separately | Independent non-scalar-Frobenius theta reconstruction, descent, marking, bridge, signed roots, and map checks; no P-224 marking reuse | `partial`: local quartic/28-bitangent descent and portable marking-receipt replay pass; exact admitted bridge run and signed map are open |
@@ -39,8 +39,10 @@ destination additions orient all nineteen non-retained signs without
 interpolation, including both sets of four held-out signs. The weight-three
 rational, weight-four polynomial, and shared-denominator weight-four rational
 models are each rejected by all 24 applicable held-out coordinates after exact
-training replay. Empirical degree escalation now stops: the next discriminating
-gate is a symbolic saturated Tian graph (or rigorous formula-degree bound),
-followed by a second affine divisor chart, exceptional/projective fibers, and
-the same mutation controls. The transpose and both multiplier-three
-compositions remain later gates.
+training replay. Empirical degree escalation has stopped. The symbolic source
+pass supplies factored weight-at-most-54 coordinates and a localized Tian graph
+presentation, but not its expanded or otherwise certified
+saturation/elimination. That certification and generic sign selection are the
+next discriminating gates, followed by a second affine divisor chart,
+exceptional/projective fibers, and the same mutation controls. The transpose
+and both multiplier-three compositions remain later gates.
