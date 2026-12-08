@@ -30,7 +30,7 @@ Success is an independently checked, repeatable lowering of a defined degree aga
 same-dimensional geometric baseline on ordinary subgroup targets, then on
 held-out field sizes, with all chart costs, coverage, point lifting, subgroup
 membership, valid witnesses, rank, memory, and same-target rho charged.
-This first control cannot establish that success. If no improvement appears,
+This first control cannot establish that success. If no reduction appears,
 retain the negative result and revise the candidate. Raw outputs and commands
 are kept in this directory; no result is added to the live campaign.
 
