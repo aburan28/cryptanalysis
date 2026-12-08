@@ -866,15 +866,18 @@ development container has neither a device nor a complete CUDA toolkit. See
 the end of [docs/GPU.md](docs/GPU.md) for exactly what that means.
 
 Not implemented (documented in `docs/ALGORITHMS.md`): the number field
-sieve (the state of the art for `F_p` above ~100 bits), index calculus on
+sieve (the state of the art for `F_p` above ~100 bits), and index calculus on
 curves over extension fields (Semaev/Gaudry/Diem summation polynomials,
 which need Groebner-basis machinery and do not beat rho at any
-cryptographic size), and the `d | p+1` case of Cheon's attack.  The group
+cryptographic size).  The `d | p+1` case of Cheon's attack **is** implemented
+(`ca_cheon_solve_p_plus_1`, `src/cheon.c`); deferred work is tracked in
+[`docs/DEFERRED.md`](docs/DEFERRED.md).  The group
 interface is the extension point for all of these.  Multi-precision moduli
 up to `2^256` now exist in [`ca_wide.h`](include/cryptanalysis/ca_wide.h)
 (above); Cheon, precomputation, GLV dispatch, index calculus and the
-GPU/distributed backends remain 64-bit only, and the language bindings do
-not yet wrap the wide layer.
+GPU/distributed backends remain 64-bit only.  The language bindings wrap the
+wide layer (`bindings/rust/cryptanalysis/src/wide.rs`,
+`bindings/go/wide256.go`, `bindings/python/cryptanalysis/wide.py`).
 
 ## License
 
