@@ -65,9 +65,7 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-    aes128, aes_ext, aria, ascon, blake2s, camellia, chacha, des, feal8, gift, hight, kasumi,
-    keccak, kuznyechik, magma, misty1, present128, present80, rc4, rc5, seed, serpent, sha1_compress,
-    sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish256, toyspn,
+aes128, aes_ext, aria, ascon, blake2s, blowfish, camellia, chacha, des, feal8, gift, hight, kasumi, keccak, kuznyechik, magma, misty1, present128, present80, rc4, rc5, rc6, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish256, toyspn
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -236,6 +234,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "square" => return with_default(square::square()),
         "rc4" => return with_default(rc4::rc4()),
         "threefish256" => return with_default(threefish256::threefish256()),
+        "rc6" => return with_default(rc6::rc6()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
         "magma" => return with_default(magma::magma()),
@@ -257,6 +256,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skipjack" => return with_default(skipjack::skipjack()),
         "skinny64-64" => return with_default(skinny::skinny64_64()),
         "blake2s" => return with_default(blake2s::blake2s_compress()),
+        "blowfish" => return with_default(blowfish::blowfish()),
         _ => {}
     }
     let (base, n, unit) = split_suffix(name)?;
