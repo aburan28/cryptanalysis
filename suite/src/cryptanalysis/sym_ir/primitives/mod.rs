@@ -6,6 +6,7 @@
 //! Reduced-round and reduced-width variants are constructors on the same
 //! description, not separate code.
 
+pub mod aegis256;
 pub mod aes128;
 pub mod aes_ext;
 pub mod aria;
