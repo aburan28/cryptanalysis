@@ -8,11 +8,11 @@ use super::ecc2k130_index_calculus::CheckpointBasis;
 use super::koblitz_index_calculus::KoblitzCurve;
 use crate::binary_ecc::BinaryPoint;
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::path::Path;
 
-#[derive(Debug, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 pub struct PairCursor {
     pub i: usize,
     pub j: usize,
@@ -42,6 +42,18 @@ pub(crate) struct VerifiedCampaign {
     pub(crate) cursor: PairCursor,
 }
 
+pub(crate) struct NativeProfile {
+    pub(crate) curve: KoblitzCurve,
+    pub(crate) basis: CheckpointBasis,
+    pub(crate) target: BinaryPoint,
+    pub(crate) identity: String,
+    pub(crate) base_hash: String,
+    pub(crate) points: Vec<BinaryPoint>,
+    pub(crate) inverse: Vec<usize>,
+    pub(crate) representatives: Vec<BinaryPoint>,
+    pub(crate) parameters: serde_json::Value,
+}
+
 /// Reconstruct the published ECC2K-130 factor base and validate an existing
 /// fixed campaign against it. This checks the ordered base digest before
 /// validating the pair stream.
@@ -49,7 +61,7 @@ pub fn verify_ecc2k130(path: &Path) -> Result<PairCursor, String> {
     Ok(open_ecc2k130(path)?.cursor)
 }
 
-pub(crate) fn open_ecc2k130(path: &Path) -> Result<VerifiedCampaign, String> {
+pub(crate) fn native_profile() -> Result<NativeProfile, String> {
     use super::ecc2k130_index_calculus::validated_profile;
     use crate::binary_ecc::curve::point_neg;
     use num_bigint::BigUint;
@@ -57,6 +69,17 @@ pub(crate) fn open_ecc2k130(path: &Path) -> Result<VerifiedCampaign, String> {
 
     let (curve, target, base) = validated_profile()?;
     let basis = CheckpointBasis::new()?;
+    let representatives = base
+        .signed_orbits
+        .iter()
+        .map(|orbit| {
+            orbit
+                .first()
+                .and_then(|&i| base.points.get(i))
+                .cloned()
+                .ok_or_else(|| "invalid signed factor-base orbit".to_string())
+        })
+        .collect::<Result<Vec<_>, _>>()?;
     let mut ordered = BTreeMap::new();
     for point in base.points {
         let key = basis.point_key(&point)?;
@@ -108,7 +131,26 @@ pub(crate) fn open_ecc2k130(path: &Path) -> Result<VerifiedCampaign, String> {
     let identity = hex::encode(Sha256::digest(
         serde_json::to_vec(&("fixed-koblitz-ic-v1", identity)).map_err(|e| e.to_string())?,
     ));
+    let mut parameters = profile;
+    parameters
+        .as_object_mut()
+        .ok_or("invalid profile")?
+        .remove("targets");
+    Ok(NativeProfile {
+        curve,
+        basis,
+        target,
+        identity,
+        base_hash,
+        points: points.into_iter().map(|(_, point)| point).collect(),
+        inverse,
+        representatives,
+        parameters,
+    })
+}
 
+pub(crate) fn open_ecc2k130(path: &Path) -> Result<VerifiedCampaign, String> {
+    let profile = native_profile()?;
     let db = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)
         .map_err(|e| format!("open campaign: {e}"))?;
     db.execute_batch("BEGIN").map_err(|e| e.to_string())?;
@@ -120,20 +162,20 @@ pub(crate) fn open_ecc2k130(path: &Path) -> Result<VerifiedCampaign, String> {
         )
         .map_err(|e| format!("campaign factor-base order: {e}"))?;
     let stored_base: String = serde_json::from_str(&stored_base).map_err(|e| e.to_string())?;
-    if stored_base != base_hash {
+    if stored_base != profile.base_hash {
         return Err(
             "campaign factor-base ordering does not match the reconstructed profile".into(),
         );
     }
-    let cursor = verify_snapshot(&db, &identity, &inverse)?;
+    let cursor = verify_snapshot(&db, &profile.identity, &profile.inverse)?;
     Ok(VerifiedCampaign {
         db,
-        curve,
-        basis,
-        target,
-        identity,
-        points: points.into_iter().map(|(_, point)| point).collect(),
-        inverse,
+        curve: profile.curve,
+        basis: profile.basis,
+        target: profile.target,
+        identity: profile.identity,
+        points: profile.points,
+        inverse: profile.inverse,
         cursor,
     })
 }
