@@ -45,3 +45,13 @@ Record every target and each shift's recovered/not-recovered outcome and
 resolver degree. A false positive or missed pair fails this control. This is
 a finite correctness check, not an independent performance measurement or
 an extrapolation to n=131.
+
+## Positive-control repair
+
+The ell=2 point control had no subgroup relation in any chart. Before examining
+any wider-chart outcome, add ell=4 on the same exact subgroup, targets and
+three shifts. Enumerate 256 assignments per target/chart, require at least one
+actual nonidentity subgroup decomposition, and check S3-filtered lifted
+witnesses against exhaustive group addition as before. This post-control
+addition repairs a vacuous correctness control; it is not a held-out degree
+comparison or a basis-selection experiment.

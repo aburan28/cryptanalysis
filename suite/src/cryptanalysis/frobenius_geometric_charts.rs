@@ -125,11 +125,21 @@ mod tests {
 
     #[test]
     fn all_subgroup_point_coordinates_match_exhaustive_group_addition() {
+        check_subgroup_point_coordinates(2, false);
+    }
+
+    #[test]
+    fn wider_chart_has_a_positive_group_witness() {
+        check_subgroup_point_coordinates(4, true);
+    }
+
+    fn check_subgroup_point_coordinates(ell: u32, require_positive: bool) {
         let kc = KoblitzCurve::new(0, 7).expect("K_0 over F_2^7");
         let irr = &kc.curve.irreducible;
         let st = FieldStructure::new(7, irr);
         let r = kc.subgroup_order.to_u64().unwrap();
         let mut target = BinaryPoint::Infinity;
+        let mut positives = 0;
         for _ in 1..r {
             target = kc.add(&target, kc.generator());
             let target_x = match &target {
@@ -138,13 +148,13 @@ mod tests {
             };
             let mut found = Vec::new();
             for shift in 0..=2 {
-                let (v, w) = geometric_chart(irr, 2, shift).unwrap();
+                let (v, w) = geometric_chart(irr, ell, shift).unwrap();
                 let equations = mixed_s3(&v, &w, target_x, &F2mElement::one(7), &st).unwrap();
                 let mut group_result = false;
                 let mut filtered_result = false;
-                for assignment in 0..16u64 {
-                    let x = value(&v, assignment & 3, 7);
-                    let y = value(&w, assignment >> 2, 7);
+                for assignment in 0..(1u64 << (2 * ell)) {
+                    let x = value(&v, assignment & ((1 << ell) - 1), 7);
+                    let y = value(&w, assignment >> ell, 7);
                     let polynomial_pass = equations.iter().all(|eq| {
                         eq.terms
                             .iter()
@@ -174,10 +184,18 @@ mod tests {
                     filtered_result, group_result,
                     "target={target:?} shift={shift}"
                 );
-                found.push((group_result, solving_degree(&equations, 4, 4).0));
+                positives += usize::from(group_result);
+                found.push((
+                    group_result,
+                    solving_degree(&equations, (2 * ell) as usize, 4).0,
+                ));
             }
             println!("point={target:?} shift_found_degree={found:?}");
         }
+        assert!(
+            !require_positive || positives > 0,
+            "positive-control chart had no subgroup relations"
+        );
     }
 
     #[test]
