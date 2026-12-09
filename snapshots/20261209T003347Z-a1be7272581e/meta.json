@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/hec-explicit-add-20261208",
+  "branch_key": "claude__hec-explicit-add-20261208",
+  "head": "a1be7272581ef375557377c441b3e24d9a590674",
+  "upstream": "",
+  "unpushed_commits": 2,
+  "worktree": "/home/user/cryptanalysis",
+  "host": "vm",
+  "user": "root",
+  "created_utc": "20261209T003347Z",
+  "stamp": "20261209T003347Z-a1be7272581e",
+  "session": "51d74eaa-5317-53d5-92e1-cfc9566a0230",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__hec-explicit-add-20261208:snapshots/20261209T003347Z-a1be7272581e/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__hec-explicit-add-20261208/20261209T003347Z-a1be7272581e",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__hec-explicit-add-20261208:snapshots/20261209T003347Z-a1be7272581e/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__hec-explicit-add-20261208"
+  }
+}
