@@ -1,28 +1,63 @@
-# Resume: cryptanalysis @ claude/upbeat-darwin-pckteq
+# Resume: cryptanalysis @ claude/hec-batch-inv-20261208
 
 ## Goal
-Speed up genus-3 hyperelliptic index calculus (user request: "plane quartics and hyperelliptic index calculus speed ups for genus 3, don't stop until you improve"; the Vitse-Joux deck: point decomposition, double large prime, automorphism folds). Owner criterion: every verified, measured improvement over the current index-calculus baseline counts; report the gap to the matched rho as the distance remaining; relabelling and accounting changes are not improvements. The order-14 fold study (PR #2362) and the restart-comb study (PR #2373) are merged. This effort: study `hec-profile-20261208`, tracking PR #2435 (draft), user go-ahead 2026-12-08 ("Yes to 22").
+Lever 4 of 8 of the parallel genus-3 index-calculus speed-up programme (owner
+"All in parallel", 2026-12-08): batched inversions (Montgomery's trick) in the
+decomposition relation walks and the comb, study `hec-batchinv-20261208`,
+intended flag `--batch-inv`. Owner success criterion: every verified, measured
+improvement over the index-calculus baseline counts; the gap to matched rho is
+distance remaining; accounting/relabelling are not improvements; a faithfully
+reported null/negative is a valid outcome.
 
 ## Lead / hypothesis
-A callgrind profile (scratch, nb 40, order-14 comb) put 68 % of the instructions in factor-base enumeration, done twice per run (the plan's count of places and the run's own build) by the generic extension-polynomial root finder, both before the timer of the registered wall; the relation path is 29 %. `--fast-places` (default off; `fast_degree_one_places` in `suite/src/highgenus/cantor.rs`, used by `enumerate_places` in `ic.rs`) finds the degree-1 places by Euler's criterion and one square root and replays the generic splitter's random draws by Legendre tests, so places, order, random stream, relations, matrix and logarithm are identical (gate E0, stricter than the comb study's: group operations and `field_ops.relations/replay/c_j` stay in the comparison). Confirms: E0 holds and `total` and end-to-end `seconds_total` are lower in the median and in >= 2 of 3 seeds, robustly (S_8, S_32). Kills: E0 fails anywhere (a defect, reported as such), or end-to-end seconds not lower. The registered wall is expected unchanged (reported, not a rule).
+Run K decomposition walks in lockstep so the K independent field inversions at
+one lockstep step become one inversion + 3(K-1) products (Montgomery). Per-walk
+logical random streams make each walk's output a pure function of (seed, walk
+index), so lockstep and serial give byte-identical relations/matrix/log
+(identity gate E0); the counted inv/mul split changes by design.
+
+## State (feasibility done; implementation NOT built, by parent direction)
+Scratch feasibility measured (not evidence). Branch has TWO local commits,
+UNPUSHED: (1) docs/ACTIVE.md lever line; (2) the feasibility README
+suite/docs/highgenus/evidence/hec-batchinv-20261208/README.md (pcc lint-prose
+clean, every line [pcc:unverified]). Scratch numbers (nb40/44, order-14 baseline
+arm `--relations decomposition --decomp-fold14 --decomp-fb-alpha 0.75
+--large-primes 2 --restart-comb 8 --fast-places`, single thread, seed 236871456):
+relation-path inv 1,491,695 vs FB inv 4,813 (nb40); ~46 inv/trial; ~54% of
+relation inversions are inv(1) (812,342/1,486,882 nb40; 54.0% nb44), free in
+wall but full S_w weight; S_w share nb40 inv = 23.8% of S_8, 55.5% of S_32.
+Verdict: not falsified but bounded — S_8/S_32 gain ~half accounting, wall gain
+marginal at q~2^14 (grows with q); bit-identical batching needs a lane-parallel
+Cantor+decompose rewrite the parent judged unjustified by the bound. Scratch
+instrumentation of Fp::inv was reverted; working tree has no code change.
+Raw scratch JSONs + FEASIBILITY.md:
+/tmp/claude-0/s/944854088179/scratchpad/batchinv/ (ephemeral).
+ca-ic release binary built at suite/target/release/ca-ic.
 
 ## Spec
-`suite/docs/highgenus/evidence/hec-profile-20261208/PREREG.md` (frozen before any pilot or measured run), runner `profile_ab.sh`, summarizer `profile_summary.py`. Code at commit `940bd475`, PREREG commit `6434c7cb`. Binary `suite/target/release/ca-ic` rebuilt from that tree, sha256 `9878125a277f3815ae7cd2e615e523ac8efca60c2a844263d4c86ebfaac250fd`. Master seed `0x399a6169c8c51166`; measured seeds 2182053666, 2128788016, 3194921706 (replacements 3275975916, 2668253682, 3038638752); pilot seeds 236871456, 2177768467, 182309521. Sizes nb 40, 44, 48, 52 (walk at 40, 44). Arms `<family>_fb0` / `<family>_fb1` with `--restart-comb 8` in all, plus the rho models `rhop`, `rhopa`.
-
-## State
-Done: profile and scouting (disclosed in the PREREG), code, unit test `fast_places_match_the_generic_enumeration_and_stream` (passes), clippy (26 findings, none in a touched file), scratch identity check on seed 7 nb 40, PREREG, runner, summarizer (dry-run on the scratch pair). Bench record initialised: `benchmarks/records/20261208T0456Z-hec-profile-fastplaces.json` (`export BENCHREC=...`). Not yet: pilot (harness check), measured stage, evidence README, report, archive, fact-check, PR ready.
+No PREREG (parent accepted the lever as a feasibility result; lane-parallel
+inverter not to be built now). The feasibility README is the recorded outcome.
 
 ## Next steps
-1. `scripts/checkpoint.sh push` and `gate` (the record exists).
-2. Pilot (harness check, selects nothing): `cd suite/docs/highgenus/evidence/hec-profile-20261208 && NBS="40 48 52" SEEDS=236871456 REPLAY_SEEDS= python3 ../../../../../tools/benchrec.py run <record> -- bash profile_ab.sh <out>/pilot`, then `python3 -I profile_summary.py measured <out>/pilot --test-seeds 236871456`.
-3. Measured: `bash profile_ab.sh <out>/measured` (serial, nothing else running), then `python3 -I profile_summary.py measured <out>/measured --json summary.json --md tables.md` and again with `--as-frozen`.
-4. Evidence README (verdicts in the PREREG wording, distance to rho in total, S_8, S_32 and end-to-end seconds), archive the raw JSONs (under 64 KiB or ask for the `large-file-ok` label), close the bench record, tick the ACTIVE line, new evidence PR (ready), independent fact-check.
+1. BLOCKED: push + draft PR + evidence PR. `git push` is refused by
+   .claude/hooks/benchrec-hook.sh while `python3 tools/benchrec.py gate` fails
+   (~700-1187 pre-existing record problems on main, invalid S3 token, none
+   ours). Hook-sanctioned BENCHREC_SKIP denied by the auto-mode classifier.
+   Do NOT retry the skip, edit hooks/settings, commit via REST, or use another
+   transport (parent direction). Waiting on owner to allow the skip or fix the
+   gate state. When unblocked: push the branch, open the draft PR with the
+   ACTIVE line, mark ready (README is evidence-free feasibility, so no measured
+   grid owed unless the lever is revived at larger q).
+2. If the lever is revived: measure at larger q; the batch inverter MUST skip
+   operand in {0,1}; report S_w separately from wall with the inv(1) portion
+   labelled accounting.
 
 ## Runs in flight
-none
+none.
 
 ## Stop and success conditions
-Stop after the measured stage and the evidence PR. Success: the PREREG's H1 claim holds and is robust at the registered sizes; a failure of E0 or of the end-to-end test is reported as such. The persistent research loop continues afterwards (comb tables once per run, cheaper smoothness test, explicit genus-3 addition formulas, batched inversions, plane-quartic Diem line relations, GHS covers, F_{q^6}, an Õ(q) write-up).
-
-## Open questions
-research-kb is unreachable from this session (no novelty claim). S3 credentials are invalid here (artifacts, store and records checks fail on main too; the raw archive is committed). The matched rho models are unchanged by the lever, so any improvement is specific to index calculus and is a constant factor on the factor-base stage, not an exponent.
+STOP here (parent direction: lever accepted as feasibility result, implementation
+not justified, commits kept local, push blocked on owner). Success for this lever
+= the faithful feasibility bound is recorded (done) and the inv(1) finding passed
+to the programme (done, to parent for levers 2/3). Not an improvement and not a
+falsification; a bounded, honestly reported outcome.
