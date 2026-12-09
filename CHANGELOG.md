@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.59](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.58...cryptanalysis-v0.1.59) (2026-12-09)
+
+
+### Features
+
+* **cryptanalysis:** invariant-subspace technique-panel lane ([8c02765](https://github.com/isogeny-labs/cryptanalysis/commit/8c0276588846e7c905da146b4a5508cc8a0c78a7))
+* **cryptanalysis:** invariant-subspace technique-panel lane ([a7b6605](https://github.com/isogeny-labs/cryptanalysis/commit/a7b6605947c52d7756f3be6a7b40d2b6e6570ccc))
+
 ## [0.1.58](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.57...cryptanalysis-v0.1.58) (2026-12-09)
 
 
