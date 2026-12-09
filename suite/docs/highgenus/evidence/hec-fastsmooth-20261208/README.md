@@ -12,8 +12,9 @@ cloud container**, toy/synthetic public benchmark sizes (`N ≈ 2^40..2^52`), si
 
 ## Verdict (the PREREG outcome wording)
 
-- **E0 identity holds in every one of the 36 measured pairs and 20 replay pairs** (3 seeds × 4 sizes × 3
-  families, nb ≤ 44 for the walk; no differing keys anywhere). With the flag on, every `group_ops`,
+- **E0 identity holds in every one of the 30 measured pairs** (3 seeds × [f14 at 4 sizes + f2 at 4 sizes + walk
+  at 2 sizes, nb ≤ 44]; no differing keys anywhere), **and the 20 replay arms reproduce their counters
+  bit-identically** pass-to-pass. With the flag on, every `group_ops`,
   `relations.total`, every `c_j` count, `field_ops.factor_base`, the whole `linear_algebra` block, and the
   recovered logarithm are **bit-identical** to the flag off; only the field-operation blocks and timings differ.
   The lever did not change the output. `[pcc:unverified]`
@@ -57,7 +58,15 @@ sha256 `55e8f267233f96605965d7623a4de6352e51df1e53e010f4a824fe9b89b0897d`. Sizes
 (walk only at 40, 44), measured seeds `2194512143`, `4148150676`, `4202293286`, each (nb, seed) cell shared by
 all arms. Both passes carry `--fast-places`; `fs0` is fast-smooth off, `fs1` adds `--fast-smooth`.
 
-### T1. Medians over the three seeds (on / off = `fs1` / `fs0`)
+**Aggregation convention (read before the numbers).** Two aggregations appear, both PREREG-sanctioned. The
+Verdict, T1 and H3 use **ratio-of-medians** (`median(fs1) / median(fs0)`, the PREREG decision-rule form); H5 and
+the Predictions table use **median-of-per-seed-ratios** (`median_s(fs1_s / fs0_s)`). For the deterministic metrics
+(`total`, relation products, S_8, S_32) the two agree to rounding. For the noisy timings they can differ: the
+`f14` nb52 **registered wall** is **0.762** ratio-of-medians (T1/Verdict) but **0.821** median-of-per-seed-ratios
+(H5, and prediction P6); end-to-end is 0.808 vs 0.848 (P5) the same way. Both are correct under their method; the
+headline rests on the deterministic `total`/relmul, with the timing reported both ways rather than reconciled.
+
+### T1. Medians over the three seeds, ratio-of-medians (on / off = `fs1` / `fs0`)
 
 | nb | family | total on/off | end-to-end s on/off | registered wall on/off | S8 | S32 | E0 | improves | robust |
 |---:|:--|---:|---:|---:|---:|---:|:--|:--|:--|
@@ -72,7 +81,7 @@ all arms. Both passes carry `--fast-places`; `fs0` is fast-smooth off, `fs1` add
 | 52 | f14 | 0.828 | 0.808 | 0.762 | 0.784 | 0.717 | ✓ | yes | yes |
 | 52 | f2  | 0.935 | 0.882 | 0.881 | 0.906 | 0.842 | ✓ | yes | yes |
 
-## H5 — where the saving comes from
+## H5 — where the saving comes from (median of per-seed ratios)
 
 The factor-base metrics are unchanged by this lever (FB products and inversions = 1.000 everywhere). The saving
 is entirely in the per-trial relation path: at **nb 52, `f14`**, relation products fall to 0.800, relation
@@ -94,7 +103,7 @@ this is why the walk shows no improvement. `[pcc:unverified]`
 The `f14` `total` slope intervals with and without the flag overlap (1.083–1.097 vs 1.094–1.119): **the lever is
 a constant-factor change, not an asymptotic one.** No "grows more slowly" claim is made for the lever.
 
-## Predictions (not blind at nb 40/48 for `f14`; see PREREG Disclosure; none is a decision rule)
+## Predictions (median of per-seed ratios; not blind at nb 40/48 for `f14`; see PREREG Disclosure; none is a decision rule)
 
 | prediction | value | registered | holds |
 |:--|---:|:--|:--|
