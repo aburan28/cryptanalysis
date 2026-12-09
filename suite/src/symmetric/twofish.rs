@@ -40,7 +40,7 @@
 // ── q0 / q1 permutations (Twofish paper §4.3.5, Table 7) ─────────────
 
 #[rustfmt::skip]
-const Q0: [u8; 256] = [
+pub(crate) const Q0: [u8; 256] = [
     0xA9, 0x67, 0xB3, 0xE8, 0x04, 0xFD, 0xA3, 0x76, 0x9A, 0x92, 0x80, 0x78, 0xE4, 0xDD, 0xD1, 0x38,
     0x0D, 0xC6, 0x35, 0x98, 0x18, 0xF7, 0xEC, 0x6C, 0x43, 0x75, 0x37, 0x26, 0xFA, 0x13, 0x94, 0x48,
     0xF2, 0xD0, 0x8B, 0x30, 0x84, 0x54, 0xDF, 0x23, 0x19, 0x5B, 0x3D, 0x59, 0xF3, 0xAE, 0xA2, 0x82,
@@ -60,7 +60,7 @@ const Q0: [u8; 256] = [
 ];
 
 #[rustfmt::skip]
-const Q1: [u8; 256] = [
+pub(crate) const Q1: [u8; 256] = [
     0x75, 0xF3, 0xC6, 0xF4, 0xDB, 0x7B, 0xFB, 0xC8, 0x4A, 0xD3, 0xE6, 0x6B, 0x45, 0x7D, 0xE8, 0x4B,
     0xD6, 0x32, 0xD8, 0xFD, 0x37, 0x71, 0xF1, 0xE1, 0x30, 0x0F, 0xF8, 0x1B, 0x87, 0xFA, 0x06, 0x3F,
     0x5E, 0xBA, 0xAE, 0x5B, 0x8A, 0x00, 0xBC, 0x9D, 0x6D, 0xC1, 0xB1, 0x0E, 0x80, 0x5D, 0xD2, 0xD5,
@@ -84,7 +84,7 @@ const Q1: [u8; 256] = [
 /// Multiply two bytes in GF(2^8) modulo a 9-bit irreducible polynomial
 /// `p` (the high bit is its leading 1).  Branchless, but the bit
 /// pattern of the operands shapes the runtime constant pool only.
-fn gf_mult(a: u8, b: u8, p: u32) -> u8 {
+pub(crate) fn gf_mult(a: u8, b: u8, p: u32) -> u8 {
     let p_table = [0u32, p];
     let mut bb = [0u32, b as u32];
     let mut result: u32 = 0;
@@ -100,16 +100,16 @@ fn gf_mult(a: u8, b: u8, p: u32) -> u8 {
 
 /// MDS field: GF(2^8) with primitive polynomial `x^8 + x^6 + x^5 + x^3 + 1`
 /// (= `0x169`).  Paper §4.2.
-const MDS_POLY: u32 = 0x169;
+pub(crate) const MDS_POLY: u32 = 0x169;
 
 /// RS field: GF(2^8) with primitive polynomial `x^8 + x^6 + x^3 + x^2 + 1`
 /// (= `0x14D`).  Paper §4.3.
-const RS_POLY: u32 = 0x14D;
+pub(crate) const RS_POLY: u32 = 0x14D;
 
 /// Compute one byte of `MDS · [x, 0, 0, 0]` shifted into column `col`
 /// of a 32-bit word.  The MDS matrix has only three distinct GF
 /// constants: `0x01`, `0x5B`, `0xEF`.
-fn mds_column_mult(x: u8, col: usize) -> u32 {
+pub(crate) fn mds_column_mult(x: u8, col: usize) -> u32 {
     let x01 = x as u32;
     let x5b = gf_mult(x, 0x5B, MDS_POLY) as u32;
     let xef = gf_mult(x, 0xEF, MDS_POLY) as u32;
@@ -123,7 +123,7 @@ fn mds_column_mult(x: u8, col: usize) -> u32 {
 }
 
 /// RS matrix (Twofish paper §4.3.7).
-const RS: [[u8; 8]; 4] = [
+pub(crate) const RS: [[u8; 8]; 4] = [
     [0x01, 0xA4, 0x55, 0x87, 0x5A, 0x58, 0xDB, 0x9E],
     [0xA4, 0x56, 0x82, 0xF3, 0x1E, 0xC6, 0x68, 0xE5],
     [0x02, 0xA1, 0xFC, 0xC1, 0x47, 0xAE, 0x3D, 0x19],
@@ -181,10 +181,10 @@ fn h(input: [u8; 4], key: &[u8], offset: usize) -> u32 {
 pub struct Twofish {
     /// 40 expanded 32-bit subkeys: `K_0..K_7` are whitening, then
     /// `K_{8+2r}` and `K_{9+2r}` are the round subkeys for round `r`.
-    k: [u32; 40],
+    pub(crate) k: [u32; 40],
     /// Four key-dependent 256-entry S-boxes, each entry already merged
     /// with the corresponding MDS column.  `g(X) = ⊕ s[i][byte_i(X)]`.
-    s: [[u32; 256]; 4],
+    pub(crate) s: [[u32; 256]; 4],
 }
 
 impl Twofish {

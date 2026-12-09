@@ -1495,6 +1495,57 @@ impl Technique for HashMdGenericTechnique {
     }
 }
 
+// ── Algebraic degree / XSL ────────────────────────────────────────────────
+
+/// Algebraic-degree structure + XSL linearisation feasibility
+/// ([`algebraic::analyze`](super::algebraic::analyze)): sound upper
+/// bounds on the algebraic degree of every state bit, propagated
+/// through the description (exact S-box ANF degrees, carry/product/
+/// composition bounds, schedule degrees for `Nonlinear` key schedules),
+/// with the XSL regime the final bound implies. A structural screen —
+/// a low bound is the meaningful signal; a saturated bound is
+/// inconclusive, and neither claims security.
+pub struct AlgebraicXslTechnique;
+
+impl Technique for AlgebraicXslTechnique {
+    fn id(&self) -> TechniqueId {
+        TechniqueId::AlgebraicXsl
+    }
+    fn title(&self) -> String {
+        "Algebraic degree / XSL".into()
+    }
+    fn run(&self, p: &Primitive, _budget: &Budget) -> TechniqueResult {
+        let id = self.id();
+        guarded(id, p, || {
+            if let Some(reason) = super::algebraic::refusal(p) {
+                return unsupported(id, p, reason);
+            }
+            let report = super::algebraic::analyze(p);
+            result(
+                id,
+                p,
+                Cost {
+                    data: 0,
+                    time_evals: 1, // one structural pass; S-box ANF degrees are table computations
+                    memory: (p.state_bits() * 4) as u64,
+                },
+                json!({
+                    "status": "ok",
+                    "rounds": report.rounds,
+                    "cap": report.cap,
+                    "sbox_degrees": report.sbox_degrees,
+                    "per_round_max_degree": report.per_round_max_degree,
+                    "final_max_degree": report.final_max_degree,
+                    "saturated": report.saturated,
+                    "xsl_regime": report.regime.as_str(),
+                    "note": "sound over-approximation of the algebraic degree bounds; a low bound is the meaningful signal, a saturated bound is inconclusive — no claim about security",
+                }),
+                false,
+            )
+        })
+    }
+}
+
 /// The panel's work-package techniques, in report order.
 pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
     vec![
@@ -1514,6 +1565,7 @@ pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
         Box::new(SlideTechnique),
         Box::new(HashLocalCollisionTechnique),
         Box::new(HashMdGenericTechnique),
+        Box::new(AlgebraicXslTechnique),
     ]
 }
 

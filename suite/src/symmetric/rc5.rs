@@ -47,8 +47,8 @@ const C: usize = B / 4; // 4 u32 words in the user key
 
 /// RC5 "magic" constants — odd integers nearest to `e − 2` and
 /// `φ − 1` scaled to fit in a 32-bit word.  Defined in the RC5 paper.
-const P32: u32 = 0xB7E15163;
-const Q32: u32 = 0x9E3779B9;
+pub(crate) const P32: u32 = 0xB7E15163;
+pub(crate) const Q32: u32 = 0x9E3779B9;
 
 /// RC5-32/12/16 context with the round-key array pre-expanded.
 pub struct Rc5 {
