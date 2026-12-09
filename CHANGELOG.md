@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.60](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.59...cryptanalysis-v0.1.60) (2026-12-09)
+
+
+### Features
+
+* **ecdlp:** cube-root / preprocessing tradeoff for prime-field interval ECDLP ([691cfab](https://github.com/isogeny-labs/cryptanalysis/commit/691cfab3074e1ea876e2de7c1949f287de074161))
+* **ecdlp:** cube-root / preprocessing tradeoff for prime-field interval ECDLP ([d7fe67a](https://github.com/isogeny-labs/cryptanalysis/commit/d7fe67aa5bac529373dd4ffb8cc47b8679c73382))
+
 ## [0.1.59](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.58...cryptanalysis-v0.1.59) (2026-12-09)
 
 
