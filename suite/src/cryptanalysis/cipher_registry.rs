@@ -66,7 +66,7 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia, chacha, des, des3, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, lucifer, magma, mars, misty1, present128, present80, rc4, rc5, rc6, safer, salsa20, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish1024, threefish256, threefish512, toyspn, trivium, twofish
+aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia, chacha, des, des3, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, lucifer, magma, mars, misty1, present128, present80, rc4, rc5, rc6, safer, salsa20, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, tea, threefish1024, threefish256, threefish512, toyspn, trivium, twofish
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -247,6 +247,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "threefish512" => return with_default(threefish512::threefish512()),
         "salsa20" => return with_default(salsa20::salsa20()),
         "twofish128" => return with_default(twofish::twofish128()),
+        "tea" => return with_default(tea::tea()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
         "lucifer" => return with_default(lucifer::lucifer()),

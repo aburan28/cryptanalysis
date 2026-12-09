@@ -54,6 +54,7 @@ pub mod square;
 pub mod threefish256;
 pub mod threefish1024;
 pub mod threefish512;
+pub mod tea;
 pub mod toyspn;
 pub mod trivium;
 pub mod twofish;
