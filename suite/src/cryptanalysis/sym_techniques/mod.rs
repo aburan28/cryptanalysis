@@ -38,6 +38,10 @@ pub mod slide;
 // mask propagation + single-bit-difference screening from the plan's
 // technique-panel gap list / DEFERRED D-9.
 pub mod truncated;
+// Invariant-subspace structure detection (Leander et al. CRYPTO 2011;
+// Leander-Minaud-Rønjom EUROCRYPT 2015): diffusion fixed-point kernels +
+// S-box difference-invariant subspaces, from the plan's gap list.
+pub mod invariant_subspace;
 // WP4: ARX techniques (differential-linear, PNB, rotational).
 pub mod arx;
 // WP5: hash techniques (local collisions, Merkle-Damgard generic attacks).
@@ -84,6 +88,10 @@ pub enum TechniqueId {
     /// (Knudsen FSE 1995: possibility-mask propagation + active-S-box
     /// counts over the single-bit-difference sample).
     TruncatedDifferential,
+    /// `invariant_subspace`: diffusion fixed-point kernels + S-box
+    /// difference-invariant subspaces (Leander et al. CRYPTO 2011;
+    /// Leander-Minaud-Rønjom EUROCRYPT 2015 structure detection).
+    InvariantSubspace,
     /// `arx::diff_linear`: differential-linear analysis of ARX layers.
     ArxDiffLinear,
     /// `arx::pnb`: probabilistic neutral bits for ARX permutations.
@@ -100,7 +108,7 @@ pub enum TechniqueId {
 
 impl TechniqueId {
     /// Every identifier, in declaration order.
-    pub const ALL: [TechniqueId; 21] = [
+    pub const ALL: [TechniqueId; 22] = [
         TechniqueId::SboxAnalysis,
         TechniqueId::DifferentialTrails,
         TechniqueId::LinearTrails,
@@ -116,6 +124,7 @@ impl TechniqueId {
         TechniqueId::AlgebraicXsl,
         TechniqueId::Slide,
         TechniqueId::TruncatedDifferential,
+        TechniqueId::InvariantSubspace,
         TechniqueId::ArxDiffLinear,
         TechniqueId::ArxPnb,
         TechniqueId::ArxRotational,
@@ -142,6 +151,7 @@ impl TechniqueId {
             TechniqueId::AlgebraicXsl => "algebraic_xsl",
             TechniqueId::Slide => "slide",
             TechniqueId::TruncatedDifferential => "truncated_differential",
+            TechniqueId::InvariantSubspace => "invariant_subspace",
             TechniqueId::ArxDiffLinear => "arx_diff_linear",
             TechniqueId::ArxPnb => "arx_pnb",
             TechniqueId::ArxRotational => "arx_rotational",
@@ -271,6 +281,9 @@ pub fn applicable_techniques(p: &Primitive) -> Vec<TechniqueId> {
         // The truncated-differential screen shares the same structural
         // applicability and the same refusals.
         out.push(TruncatedDifferential);
+        // The invariant-subspace detection shares the applicability and
+        // the refusals.
+        out.push(InvariantSubspace);
     }
     if p.num_rounds() >= 2 {
         out.push(Slide);

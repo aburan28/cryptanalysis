@@ -34,12 +34,14 @@ be read as quoting it.
 Recorded in `docs/DEFERRED.md` D-9 and in the feature-expansion backlog:
 
 - Technique panel gaps: distance,
-  cube/interpolation, conditional-differential, rotation-symmetric, bounce,
-  invariant-subspace. (Landed 2026-12-08/09: algebraic/linearisation (XSL) —
+  cube/interpolation, conditional-differential, rotation-symmetric, bounce.
+  (Landed 2026-12-08/09: algebraic/linearisation (XSL) —
   `sym_techniques/algebraic.rs`, `TechniqueId::AlgebraicXsl` (#2535); slide —
   `sym_techniques/slide.rs`, `TechniqueId::Slide` (#2518); truncated-
   differential — `sym_techniques/truncated.rs`,
-  `TechniqueId::TruncatedDifferential`.)
+  `TechniqueId::TruncatedDifferential`; invariant-subspace —
+  `sym_techniques/invariant_subspace.rs`, `TechniqueId::InvariantSubspace`.
+  Per-gap design analysis for the remaining five: DEFERRED D-9.)
 - Cipher registry coverage: **complete** — every cipher module in
   `suite/src/symmetric/` is a registered `sym_ir` Primitive (PRs #2502–#2531,
   merged 2026-12-08/09; the 5 non-cipher modules — `aes_cbc`, `cmac`, `pmac`,
