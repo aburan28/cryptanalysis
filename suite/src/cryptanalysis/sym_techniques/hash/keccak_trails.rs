@@ -654,7 +654,10 @@ pub fn kernel_two_round_cores(max_orbitals: usize) -> Vec<(u32, Trail)> {
         true
     });
     let w = best.unwrap();
-    cores.into_iter().map(|a1| (w, complete_core(&[a1]))).collect()
+    cores
+        .into_iter()
+        .map(|a1| (w, complete_core(&[a1])))
+        .collect()
 }
 
 /// Three-round kernel trail cores: `a_1` as in [`kernel_two_round_search`]
@@ -679,7 +682,10 @@ pub fn kernel_three_round_cores(max_orbitals: usize, max_states: u64) -> SearchR
         }
         let head = weight_rev(a1) + w1;
         let rows = active_rows(&b1);
-        let sets: Vec<&Vec<u8>> = rows.iter().map(|&(_, _, r)| &t.compatible[r as usize]).collect();
+        let sets: Vec<&Vec<u8>> = rows
+            .iter()
+            .map(|&(_, _, r)| &t.compatible[r as usize])
+            .collect();
         let mut digits = vec![0usize; rows.len()];
         let mut a2 = [0u64; 25];
         for (i, &(y, z, _)) in rows.iter().enumerate() {
@@ -921,7 +927,10 @@ mod tests {
         assert!(rep.complete);
         assert_eq!(rep.best_weight, Some(8));
         assert_eq!(rep.best_by_orbitals[0], Some(8));
-        assert!(rep.best_cores.iter().all(|t| t.is_valid() && t.weight() == 8));
+        assert!(rep
+            .best_cores
+            .iter()
+            .all(|t| t.is_valid() && t.weight() == 8));
     }
 
     #[test]
