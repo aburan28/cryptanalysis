@@ -51,7 +51,7 @@
 /// Skein 1.3 §3.3 key-extension constant `C₂₄₀`.  Mixed into the
 /// extra key word `k_{N_w}` so that an all-zero key cannot collapse
 /// the subkey schedule.
-const C240: u64 = 0x1BD1_1BDA_A9FC_1A22;
+pub(crate) const C240: u64 = 0x1BD1_1BDA_A9FC_1A22;
 
 /// MIX function: `(y₀, y₁) = (x₀ + x₁, ROL(x₁, R) ⊕ (x₀ + x₁))`.
 ///
@@ -78,13 +78,13 @@ fn mix_inv(y0: u64, y1: u64, r: u32) -> (u64, u64) {
 
 /// Permutation table π_e for Threefish-512.  After the per-pair MIX,
 /// `state[i]` is replaced by `state[PI_512[i]]`.  Skein 1.3 §3.3 Table 3.
-const PI_512: [usize; 8] = [2, 1, 4, 7, 6, 5, 0, 3];
+pub(crate) const PI_512: [usize; 8] = [2, 1, 4, 7, 6, 5, 0, 3];
 
 /// Rotation constants for Threefish-512.  `R_512[d mod 8][j]` is the
 /// rotation amount for the `j`-th pair in round `d`.  Skein 1.3 §3.3
 /// Table 4 (left column).
 #[rustfmt::skip]
-const R_512: [[u32; 4]; 8] = [
+pub(crate) const R_512: [[u32; 4]; 8] = [
     [46, 36, 19, 37],
     [33, 27, 14, 42],
     [17, 49, 36, 39],
@@ -102,9 +102,9 @@ const R_512: [[u32; 4]; 8] = [
 #[derive(Clone)]
 pub struct Threefish512 {
     /// `k[0..8]` are the original key words; `k[8] = C240 ⊕ k₀ ⊕ … ⊕ k₇`.
-    k: [u64; 9],
+    pub(crate) k: [u64; 9],
     /// `t[0..2]` are the original tweak words; `t[2] = t₀ ⊕ t₁`.
-    t: [u64; 3],
+    pub(crate) t: [u64; 3],
 }
 
 impl Drop for Threefish512 {
@@ -270,10 +270,10 @@ impl Threefish512 {
 
 // ── Threefish-256 ────────────────────────────────────────────────────────────
 
-const PI_256: [usize; 4] = [0, 3, 2, 1];
+pub(crate) const PI_256: [usize; 4] = [0, 3, 2, 1];
 
 #[rustfmt::skip]
-const R_256: [[u32; 2]; 8] = [
+pub(crate) const R_256: [[u32; 2]; 8] = [
     [14, 16],
     [52, 57],
     [23, 40],
@@ -286,8 +286,8 @@ const R_256: [[u32; 2]; 8] = [
 
 #[derive(Clone)]
 pub struct Threefish256 {
-    k: [u64; 5],
-    t: [u64; 3],
+    pub(crate) k: [u64; 5],
+    pub(crate) t: [u64; 3],
 }
 
 impl Drop for Threefish256 {
@@ -409,10 +409,10 @@ impl Threefish256 {
 //
 // 128-byte block, 80 rounds (vs. 72 for the smaller variants).
 
-const PI_1024: [usize; 16] = [0, 9, 2, 13, 6, 11, 4, 15, 10, 7, 12, 3, 14, 5, 8, 1];
+pub(crate) const PI_1024: [usize; 16] = [0, 9, 2, 13, 6, 11, 4, 15, 10, 7, 12, 3, 14, 5, 8, 1];
 
 #[rustfmt::skip]
-const R_1024: [[u32; 8]; 8] = [
+pub(crate) const R_1024: [[u32; 8]; 8] = [
     [24, 13,  8, 47,  8, 17, 22, 37],
     [38, 19, 10, 55, 49, 18, 23, 52],
     [33,  4, 51, 13, 34, 41, 59, 17],
@@ -425,8 +425,8 @@ const R_1024: [[u32; 8]; 8] = [
 
 #[derive(Clone)]
 pub struct Threefish1024 {
-    k: [u64; 17],
-    t: [u64; 3],
+    pub(crate) k: [u64; 17],
+    pub(crate) t: [u64; 3],
 }
 
 impl Drop for Threefish1024 {
