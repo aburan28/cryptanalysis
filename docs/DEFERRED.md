@@ -121,36 +121,29 @@ Rules for this file:
   section 2.2) and `suite/src/cryptanalysis/sym_ir/mod.rs:1-8` (WP0,
   section 2.1), both citing
   `docs/plans/2026-11-21-generic-symmetric-cryptanalysis.md`.
-- **Current state (2026-12-08): largely realized; the plan document itself
+- **Current state (2026-12-09): largely realized; the plan document itself
   was never committed.** WP0 (`sym_ir`: structural IR of block ciphers /
   permutations / hash compression functions as rounds of S-box, GF(2)-linear,
   bit-permutation, ARX, round-key and constant layers) is implemented; every
-  cipher module in `suite/src/symmetric/` now has a checked primitive
-  description (PRs #2502–#2531, pending merge). WP1–WP5 (the technique
-  library: the common `Technique` trait, `TechniqueResult` rows, applicability
-  rules, and the registered techniques) are implemented with 19 `TechniqueId`
-  variants (`sym_techniques/mod.rs`), 16 registered in `wp_techniques()`
-  (`sym_techniques/panel.rs`; algebraic/XSL added 2026-12-08, slide in #2518).
-  The original plan text was never committed, so
-  bit-permutation, ARX, round-key and constant layers) is implemented with 22
-  checked primitive descriptions. WP1–WP5 (the technique library: the common
-  `Technique` trait, `TechniqueResult` rows, applicability rules, and the
-  registered techniques) are implemented with 19 `TechniqueId` variants
-  (`sym_techniques/mod.rs:44-84`), 16 registered in `wp_techniques()`
-  (`panel.rs:1499-1518`). The original plan text was never committed, so
+  cipher module in `suite/src/symmetric/` has a checked primitive description
+  (PRs #2502–#2531, merged 2026-12-08/09). WP1–WP5 (the technique library:
+  the common `Technique` trait, `TechniqueResult` rows, applicability rules,
+  and the registered techniques) are implemented with 21 `TechniqueId`
+  variants (`sym_techniques/mod.rs`), 18 registered in `wp_techniques()`
+  (`sym_techniques/panel.rs`; slide #2518, algebraic/XSL #2535, and
+  truncated-differential landed 2026-12-08/09). The original plan text was
+  never committed, so
   `docs/plans/2026-11-21-generic-symmetric-cryptanalysis.md` now exists as an
   honest status note reconstructing the work packages from the module
   docstrings — not as a recovered original.
 - **Remaining gaps** (recorded so the plan pointer is not read as "complete"):
-  the technique panel lacks slide (in #2518, pending merge), distance,
-  the technique panel lacks distance, algebraic/linearisation (XSL),
-  cube/interpolation, conditional-differential, rotation-symmetric, bounce,
-  invariant-subspace and generic truncated-differential techniques. The
-  cipher registry is **complete** (every `suite/src/symmetric/` cipher module
-  registered; the 5 non-cipher modules — `aes_cbc`, `cmac`, `pmac`,
-  `visualize`, `mod` — are modes/MACs/utilities, outside the registry's
-  block-cipher scope). Tracked as feature-expansion work, not deferrals of
-  the plan's core vocabulary.
+  the technique panel lacks distance, cube/interpolation,
+  conditional-differential, rotation-symmetric, bounce and invariant-subspace
+  techniques. The cipher registry is **complete** (every
+  `suite/src/symmetric/` cipher module registered; the 5 non-cipher modules —
+  `aes_cbc`, `cmac`, `pmac`, `visualize`, `mod` — are modes/MACs/utilities,
+  outside the registry's block-cipher scope). Tracked as feature-expansion
+  work, not deferrals of the plan's core vocabulary.
 
 ## Cross-references
 

@@ -1546,6 +1546,59 @@ impl Technique for AlgebraicXslTechnique {
     }
 }
 
+// ── Truncated differential ────────────────────────────────────────────────
+
+/// Truncated-differential activity screen
+/// ([`truncated::analyze`](super::truncated::analyze)): sound
+/// possibility-mask propagation through the description (S-box
+/// avalanche conservatism, GF(2)-linear row support, carry prefix ORs,
+/// rotation/multiplication saturation) screened over the exhaustive
+/// single-bit input-difference sample, reporting the minimum total
+/// active-S-box count, the minimum final activity, and the argmin
+/// pattern's per-round profile. An indicator, not a proof: a HIGH
+/// minimum active-S-box count is the meaningful signal; unstructured
+/// multi-bit differences may do better than the sample.
+pub struct TruncatedDifferentialTechnique;
+
+impl Technique for TruncatedDifferentialTechnique {
+    fn id(&self) -> TechniqueId {
+        TechniqueId::TruncatedDifferential
+    }
+    fn title(&self) -> String {
+        "Truncated differential".into()
+    }
+    fn run(&self, p: &Primitive, _budget: &Budget) -> TechniqueResult {
+        let id = self.id();
+        guarded(id, p, || {
+            if let Some(reason) = super::truncated::refusal(p) {
+                return unsupported(id, p, reason);
+            }
+            let report = super::truncated::analyze(p);
+            result(
+                id,
+                p,
+                Cost {
+                    data: 0,
+                    time_evals: 1, // one structural pass per pattern; no primitive evaluation
+                    memory: (p.state_bits() / 8) as u64,
+                },
+                json!({
+                    "status": "ok",
+                    "rounds": report.rounds,
+                    "patterns": report.patterns,
+                    "min_active_sboxes": report.min_active_sboxes,
+                    "min_final_activity": report.min_final_activity,
+                    "argmin_pattern_bit": report.argmin_pattern_bit,
+                    "per_round_activity": report.per_round_activity,
+                    "saturated_patterns": report.saturated_patterns,
+                    "note": "possibility-mask screen over the single-bit-difference sample; a high minimum active-S-box count is the meaningful signal, unstructured differences may do better — no claim about security",
+                }),
+                false,
+            )
+        })
+    }
+}
+
 /// The panel's work-package techniques, in report order.
 pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
     vec![
@@ -1566,6 +1619,7 @@ pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
         Box::new(HashLocalCollisionTechnique),
         Box::new(HashMdGenericTechnique),
         Box::new(AlgebraicXslTechnique),
+        Box::new(TruncatedDifferentialTechnique),
     ]
 }
 
