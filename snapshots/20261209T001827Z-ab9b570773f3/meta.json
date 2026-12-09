@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/ghs-cover-fq6-20261208",
+  "branch_key": "claude__ghs-cover-fq6-20261208",
+  "head": "ab9b570773f36d52897eddc8e267750a5196e5f7",
+  "upstream": "",
+  "unpushed_commits": 4,
+  "worktree": "/home/user/cryptanalysis",
+  "host": "vm",
+  "user": "root",
+  "created_utc": "20261209T001827Z",
+  "stamp": "20261209T001827Z-ab9b570773f3",
+  "session": "f24031bc-ecaf-54ad-bb9f-75c4fc8b68ff",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__ghs-cover-fq6-20261208:snapshots/20261209T001827Z-ab9b570773f3/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__ghs-cover-fq6-20261208/20261209T001827Z-ab9b570773f3",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__ghs-cover-fq6-20261208:snapshots/20261209T001827Z-ab9b570773f3/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__ghs-cover-fq6-20261208"
+  }
+}
