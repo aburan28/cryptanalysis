@@ -4041,8 +4041,9 @@ pub struct RunParams {
     /// extension-polynomial root finder (`--fast-places`). The same places, in the same order,
     /// with the same random draws, so the relations, the logarithm and the counted group
     /// operations are identical; only the field operations and time of the factor-base
-    /// enumeration change. `y² = f(x)` over a prime field of odd characteristic only; no-op
-    /// elsewhere. Off by default. See [`super::cantor::HyperellipticCurve::fast_degree_one_places`].
+    /// enumeration change. `y² = f(x)` over a field of odd characteristic whose size fits a
+    /// machine word (a prime field `F_p` or an odd extension field `F_{p^k}`, e.g. `F_{p²}`);
+    /// no-op elsewhere. Off by default. See [`super::cantor::HyperellipticCurve::fast_degree_one_places`].
     pub fast_places: bool,
     /// `hec rho` only (`--rho-predict-only`): report the rho cost model (the
     /// expected group operations, the measured time per operation, the measured
