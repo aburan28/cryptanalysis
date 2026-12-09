@@ -1,0 +1,166 @@
+# Superelliptic-quartic automorphism fold: pre-registered ablation measurement (study `pq-fold-20261209`)
+
+Successor (a) to the `../pq-diem-20261208/` NULL study (lever 5 of 8 of the owner's parallel "All in parallel" programme; orchestrator GO 2026-12-09).
+Pre-registration: [`PREREG.md`](PREREG.md) (frozen before any pilot or measured run) with a dated **Amendment 1** fixing the reporting frame. Runner
+[`fold_ab.sh`](fold_ab.sh); summarizer [`fold_summary.py`](fold_summary.py) (recomputes every table below from the raw run JSONs). Everything here is
+`[pcc:unverified]` — a within-engine A/B on one shared cloud container with seven sibling lever sessions contending for CPU; counted units are primary,
+wall is secondary.
+
+## What this measures (and what it does NOT claim)
+
+The automorphism fold `y -> zeta_m*y` (`m = 3` Picard `y^3 = F4`, `m = 4` quartic-y4 `y^4 = F3`) groups the factor-base places into `sigma`-orbits,
+one linear-algebra column per orbit instead of one per place. **The fold is DEFAULT-ON in the shipped quartic engine** (`--no-fold` *de-optimizes* it).
+So this is an **ablation of an existing default-on feature** — a mechanism measurement of *what the fold buys, and where it is inert* — **not** an
+improvement over the baseline of record. The **baseline of record is the default (folded) configuration**; `--no-fold` is the ablation reference. The
+improvement-over-baseline-of-record comparison (the default/folded arm vs the null study's `base` arm on the same instances) is **out of scope and not
+made**: the null study ran random plane quartics, which have no nontrivial automorphism (fold inert) — different curves and groups (Amendment 1).
+`[pcc:unverified]`
+
+## Provenance
+
+- Binary `ca-ic`, `software.binary_blake3` `9d2045e272d7ede37e52d51fe19e81993f8cd142efd119667dd498bf790d614e` (the same executable as the null study;
+  no engine change — the fold was already implemented). `RAYON_NUM_THREADS=1`; per-cell host loadavg in `out/fold_measured/host.log` (contention
+  matters — wall is secondary). PREREG + runner + summarizer frozen at commit `966bfecb1`; Amendment 1 at `5c3fbd1b03d3`.
+- Bench record `benchmarks/records/20261209T0145Z-pq-fold-line-ic.json` (problem `ic:pq-fold-e2e`). Raw run JSONs in `out/fold_measured/` (archived
+  with the record; see "Raw data").
+
+## Headline
+
+Medians over the three frozen seeds. Picard ladder P ∈ {1009, 2011, 4021, 6007, 8011} (`p = 1 mod 3`); quartic-y4 p=1009 is a single-point check
+(`p = 1 mod 4`), outside the scaling fit. Full tables: [`tables_as_frozen.md`](tables_as_frozen.md). `[pcc:unverified]`
+
+| item | measured result |
+|---|---|
+| end-to-end path | verified at all 18 cells (fold and nofold recover the same logarithm; E0 holds) |
+| **E0 identity gate** | **PASS** at all 18 cells (fold/nofold agree on recovered log, `group.n`, `factor_base.size`, lines smooth, LA **rows**; the fold changes only columns, mulmods, group_ops, field_ops, timings) |
+| **fold column cut** | LA columns **÷3** (picard, 0.333 at every size) / **÷4** (quartic-y4, 0.25) — exact |
+| **fold LA-mulmods cut** | ratio falls **0.45 → 0.32 → 0.27 → 0.27 → 0.23** along the picard ladder (÷2.2 up to ÷4.3) |
+| **fold `total` cut** | ratio falls **1.00 → 0.96 → 0.81 → 0.63 → 0.43** — the fold buys more as p grows; **robust** (S_8, S_32) at p ≥ 2011 |
+| **mechanism (H4), confirmed** | LA share of `total` rises **0.018 → 0.088 → 0.327 → 0.518 → 0.758**; relation-collection share falls **0.983 → 0.242**; **crossover at p ≈ 6007** — this is why the fold's `total` cut grows with p |
+| **scaling (H3)** | fold `total` slope **0.74 [0.53, 0.79]** vs nofold **1.11 [0.90, 1.18]** — disjoint CIs: the fold lowers the `total` scaling exponent in p **over the measured range** (nb ~16–31; no extrapolation) |
+| distance to rho | **nb-confounded** (see H2): realized nb varies 17–31 per curve; the folded arm is below its matched rho where nb is large, above where nb is small — not a clean claim |
+| A/A replay | every counted unit identical pass-1 ↔ pass-2 (24/24); seconds swing ±~20 % (container contention) |
+| framing | **ablation of a default-on feature** — the fold robustly reduces the counted units, growing with p; this is what the shipped default buys, not a new improvement over the baseline of record |
+
+## Identity gate E0
+
+Per (model, P, seed), over `fold` and `nofold`: `index_calculus.recovered`, `group.n`, `factor_base.size`, `relations.lines.smooth` and
+`linear_algebra.stats.rows_in` are equal — the fold changes only the column count and the accounting, never the recovered math. **PASS at all 18
+cells; 0 FAILED.** (Unlike the null study, E0 excludes `columns_in`, which the fold is designed to cut.) `[pcc:unverified]`
+
+## The fold, as an ablation (H1)
+
+<!-- from tables_as_frozen.md; medians over 3 seeds -->
+
+| model:P | m | nb | fold/nofold cols | fold/nofold mulmods | fold/nofold total | counted-unit robust (S8,S32)? | seconds-incl. verdict |
+|---|--:|--:|--:|--:|--:|:--|:--|
+| picard:1009 | 3 | 17 | 0.335 | 0.451 | 1.00 | no (inert at tiny nb) | no reduction |
+| picard:2011 | 3 | 27 | 0.333 | 0.316 | 0.962 | yes | reduces (3/3 seeds) |
+| picard:4021 | 3 | 26 | 0.333 | 0.267 | 0.805 | yes | reduces (3/3 seeds) |
+| picard:6007 | 3 | 31 | 0.333 | 0.265 | 0.626 | yes | contention-limited* |
+| picard:8011 | 3 | 19 | 0.333 | 0.234 | 0.430 | yes | contention-limited* |
+| quartic-y4:1009 | 4 | 20 | 0.25 | 0.218 | 1.03 | no (inert/slightly worse at tiny nb) | no reduction |
+
+The fold **robustly reduces the counted units** (`total`, S_8, S_32) at every picard size p ≥ 2011, and the reduction **grows with p** (to ÷2.3 in
+`total` at p = 8011). At the smallest sizes (p=1009, quartic-y4 p=1009) it is inert-to-slightly-negative on `total` — the orbit bookkeeping is not
+repaid when the linear algebra is a tiny share of the cost. `*` At p = 6007/8011 the median `total` is clearly lower but the **end-to-end-seconds**
+leg of the frozen "reduces" verdict is not met in ≥2/3 seeds: the A/A replay shows ±~20 % wall swings from the seven sibling lever sessions sharing
+the container, so the seconds claim is contention-limited, not a null. Counted units are primary exactly for this reason. This is the **ablation
+effect** (what the default-on fold buys), not an improvement over the baseline of record. `[pcc:unverified]`
+
+## Where the cost is, and the LA-overtakes-relation-collection crossover (H4)
+
+The mechanism behind the size-growing `total` cut, tested directly (Amendment 1) rather than asserted: along the picard ladder the **linear-algebra
+share of `total` rises** (nofold: 0.018, 0.088, 0.327, 0.518, 0.758) while the **relation-collection share falls** (0.983, 0.912, 0.715, 0.471,
+0.242). The two cross near **p ≈ 6007**. Because the fold cuts only the linear algebra (`/m` columns), its effect on `total` is proportional to the LA
+share — negligible at small p (LA is ~2–9 % of `total`), substantial once LA dominates (~76 % at p = 8011). Full per-arm breakdown (rel/LA seconds,
+mulmods, ic_mul, shares, cols, rows, total) in [`tables_as_frozen.md`](tables_as_frozen.md). `[pcc:unverified]`
+
+## Scaling (H3)
+
+OLS slope on `log(p)` over the picard ladder, seed bootstrap 95 % CI (B = 2000, master `0xad32900a3440df82`). **Reported over the measured range only
+(nb ~16–31, one instance family, one container); not extrapolated.** `[pcc:unverified]`
+
+| series | slope | 95 % bootstrap CI |
+|---|--:|---|
+| nofold `total` | 1.11 | [0.90, 1.18] |
+| fold `total` | 0.74 | [0.53, 0.79] |
+
+The intervals are **disjoint** (fold upper 0.79 < nofold lower 0.90), so over the measured range the fold **lowers the scaling exponent of `total` in
+p**. (The nofold exponent is below 2 here because the ladder sits in the transition where relation collection still contributes; the full-base LA alone
+is `Theta~(p^2)`, per the null study.) No claim is made beyond p = 8011. `[pcc:unverified]`
+
+## Distance to matched rho (H2) — the distance remaining, and why it is nb-confounded
+
+The folded (default, baseline-of-record) arm's absolute distance to its matched rho, per cell:
+
+| model:P | nb | fold total/rho-model | fold S_8/rho | fold S_32/rho | fold sec/model-s | outcome |
+|---|--:|--:|--:|--:|--:|:--|
+| picard:1009 | 17 | 4.66 | 5.87 | 9.48 | 8.9 | above rho |
+| picard:2011 | 27 | 0.346 | 0.454 | 0.777 | 0.606 | below rho |
+| picard:4021 | 26 | 0.492 | 0.681 | 1.25 | 1.01 | mixed |
+| picard:6007 | 31 | 0.163 | 0.225 | 0.409 | 0.383 | below rho |
+| picard:8011 | 19 | 11.5 | 15.6 | 27.9 | 33.8 | above rho |
+| quartic-y4:1009 | 20 | 1.67 | 2.05 | 3.20 | 3.13 | above rho |
+
+**This is not a clean IC-vs-rho trend, and no "the fold beats rho" claim is made.** The index-calculus cost tracks `p` (the field / factor-base size),
+while matched rho tracks `nb` (the planted largest-prime subgroup, `~sqrt(N)` work). For these random curves nb is a property of each `#Jac`
+factorization and varies widely and non-monotonically (17, 27, 26, 31, 19), so the ratio swings from 0.163 (p=6007, nb=31: large subgroup, rho
+expensive) to 11.5 (p=8011, nb=19: small subgroup, rho cheap). The cells where the folded IC sits below its matched rho are the ones that happened to
+draw a near-full-size subgroup; they are **nb artifacts, not evidence that the fold closes the asymptotic gap**. The distance remaining is reported
+per cell with its nb; drawing comparable-nb instances is left to a future design. `[pcc:unverified]`
+
+## A/A replay (repeatability)
+
+Pass 2 vs pass 1 for measured seed 1: every counted unit (`total`, `index_calculus.group_ops`, `linear_algebra.stats.mulmods`) is **identical** across
+all 24 arm-cells; end-to-end seconds vary by ratio 0.87–1.41 (±~20 %), the container-contention noise floor that makes wall secondary. `[pcc:unverified]`
+
+## Verdicts (PREREG wording, as amended)
+
+1. **E0 holds** at every cell: the fold changes only the column count and the accounting, never the recovered logarithm or the relation set.
+2. **The ablation (H1):** the default-on fold **robustly reduces the counted units** (`total`, S_8, S_32) at p ≥ 2011, and the reduction **grows with
+   p** (÷1.04 at p=2011 to ÷2.3 at p=8011), driven by the `/m` column cut; it is inert at the smallest sizes. This is **what the shipped fold buys**,
+   reported as a mechanism measurement — **not** an improvement over the baseline of record (the default is already folded). `[pcc:unverified]`
+3. **Mechanism (H4) confirmed:** the LA share of `total` overtakes the relation-collection share at p ≈ 6007, explaining the size-growing effect.
+4. **Scaling (H3):** over the measured range the fold lowers the `total` scaling exponent in p (0.74 [0.53,0.79] vs 1.11 [0.90,1.18], disjoint); no
+   extrapolation beyond p = 8011. `[pcc:unverified]`
+5. **Distance to rho (H2):** reported per cell as the distance remaining; **nb-confounded** by the random largest-prime subgroup, so no clean
+   fold-vs-rho conclusion. `[pcc:unverified]`
+6. **Overall:** a faithful **mechanism/ablation** result — the engine's default fold measurably and robustly shrinks the linear-algebra phase of the
+   superelliptic line IC (by `/m` columns, growing to ÷2.3 of `total` at the top measured size), with the crossover that drives it confirmed and the
+   scaling bounded to the measured range. No improvement over the baseline of record is claimed (the fold is the shipped default). `[pcc:unverified]`
+
+## Next lever
+
+**Reduced-base double-large-prime (Diem/GTTD) on the line path** (successor (b)) is **held** by the orchestrator pending the push status and its own
+pre-registration; it needs new Rust behind a default-off flag. It remains the route to `Theta~(q^{4/3})` that could actually narrow the asymptotic gap
+to rho. `[pcc:unverified]`
+
+## Disclosures
+
+1. Feasibility scratch (fold ÷m confirmation, planting ceiling, congruence) informed the PREREG and is excluded from every measured cell; it is
+   `[pcc:unverified]` exploratory context, **not evidence** (Amendment 1).
+2. **Process blocker (unchanged from the null study).** The branch cannot be pushed and the draft PR cannot be opened: the `benchrec` pre-push hook
+   refuses every push on ~706 pre-existing record problems on `main` (invalid `ARTIFACTS_AWS_*` S3 token — not this work; this study's own record
+   validates clean), and `BENCHREC_SKIP` is auto-mode-classifier denied. No workaround was used (orchestrator-confirmed). The ACTIVE line, PREREG,
+   runner, summarizer, bench record and these results are committed to the branch and preserved in the git checkpoint ref; the draft and evidence PRs
+   will be opened once the owner enables pushing. `[pcc:unverified]`
+3. **Container contention.** Seven sibling lever sessions shared the host; the A/A replay shows the ±~20 % wall noise this induces, which is why
+   counted units are primary and wall is secondary and never quoted as an improvement on its own.
+4. `research-kb` MCP was unreachable and `ecdb` rejected its auth header, so **no novelty claim** is made; the fold is an existing engine feature and a
+   published technique.
+5. The quartic-y4 p=1009 row is a single-point check that the `/m` column cut generalizes to m=4; it is outside the scaling fit and carries no
+   ladder-slope verdict.
+6. An **independent fact-check** of these tables is recorded in the PR body (recompute from raw, no summarizer). `[pcc:unverified]`
+
+## Raw data
+
+`out/fold_measured/*.json` (per (model, P, seed, arm, pass)); `out/fold_measured/runs.tsv`; `out/fold_measured/host.log`. Summaries `summary.json` /
+`summary_as_frozen.json` and `tables.md` / `tables_as_frozen.md` regenerate from the raw via
+`python3 fold_summary.py measured out/fold_measured [--as-frozen]`.
+
+## Run report
+
+- Model: configured `claude-fable-5-2`; served `claude-opus-4-8` (resolved from the session).
+- Run hash ID: `tools/run_hash.py --model-id claude-opus-4-8 --thinking <effort_level>` — filled in the PR body from this session's effort level.
+- Session `session_01QejjB277YZJkLbzs3AvaS2`; head commit filled at PR time.

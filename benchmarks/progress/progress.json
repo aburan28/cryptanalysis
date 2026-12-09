@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261208T2338Z-pq-diem-line-ic",
+  "latest_record": "20261209T0145Z-pq-fold-line-ic",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 58,
+    "measured": 59,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -5343,6 +5343,101 @@
         }
       ],
       "problem": "ic:pq-diem-line-e2e",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.333,
+      "latest": 0.333,
+      "latest_derived": {},
+      "metric": "fold_column_ratio_picard",
+      "points": [
+        {
+          "commit": "966bfecb13f4",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 15,
+          "record": "20261209T0145Z-pq-fold-line-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Superelliptic-quartic automorphism fold ablation (study pq-fold-20261209): the fold is DEFAULT-ON, so this is a mechanism/ablation measurement (what the fold buys vs --no-fold), NOT an improvement over the baseline of record. E0 PASS at all 18 cells. Fold cuts LA columns /m exactly (picard /3, quartic-y4 /4); total ratio falls 1.00->0.43 along picard p=1009..8011, robust (S8,S32) at p>=2011, growing with p. H4 confirms the mechanism: LA share of total overtakes relation-collection share at p~6007. H3: fold total slope 0.74 [0.53,0.79] disjoint below nofold 1.11 [0.90,1.18] over the measured range (no extrapolation). Distance to rho reported per cell, nb-confounded (random largest-prime subgroup). A/A: counted units identical pass1<->pass2; wall +-20% contention. No improvement over baseline of record claimed. [pcc:unverified]",
+          "value": 0.333
+        }
+      ],
+      "problem": "ic:pq-fold-e2e",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.74,
+      "latest": 0.74,
+      "latest_derived": {},
+      "metric": "fold_total_log_slope_p",
+      "points": [
+        {
+          "commit": "966bfecb13f4",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 5,
+          "record": "20261209T0145Z-pq-fold-line-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.53,
+            0.79
+          ],
+          "summary": "Superelliptic-quartic automorphism fold ablation (study pq-fold-20261209): the fold is DEFAULT-ON, so this is a mechanism/ablation measurement (what the fold buys vs --no-fold), NOT an improvement over the baseline of record. E0 PASS at all 18 cells. Fold cuts LA columns /m exactly (picard /3, quartic-y4 /4); total ratio falls 1.00->0.43 along picard p=1009..8011, robust (S8,S32) at p>=2011, growing with p. H4 confirms the mechanism: LA share of total overtakes relation-collection share at p~6007. H3: fold total slope 0.74 [0.53,0.79] disjoint below nofold 1.11 [0.90,1.18] over the measured range (no extrapolation). Distance to rho reported per cell, nb-confounded (random largest-prime subgroup). A/A: counted units identical pass1<->pass2; wall +-20% contention. No improvement over baseline of record claimed. [pcc:unverified]",
+          "value": 0.74
+        }
+      ],
+      "problem": "ic:pq-fold-e2e",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.43,
+      "latest": 0.43,
+      "latest_derived": {},
+      "metric": "fold_total_ratio_vs_nofold_p8011",
+      "points": [
+        {
+          "commit": "966bfecb13f4",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0145Z-pq-fold-line-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Superelliptic-quartic automorphism fold ablation (study pq-fold-20261209): the fold is DEFAULT-ON, so this is a mechanism/ablation measurement (what the fold buys vs --no-fold), NOT an improvement over the baseline of record. E0 PASS at all 18 cells. Fold cuts LA columns /m exactly (picard /3, quartic-y4 /4); total ratio falls 1.00->0.43 along picard p=1009..8011, robust (S8,S32) at p>=2011, growing with p. H4 confirms the mechanism: LA share of total overtakes relation-collection share at p~6007. H3: fold total slope 0.74 [0.53,0.79] disjoint below nofold 1.11 [0.90,1.18] over the measured range (no extrapolation). Distance to rho reported per cell, nb-confounded (random largest-prime subgroup). A/A: counted units identical pass1<->pass2; wall +-20% contention. No improvement over baseline of record claimed. [pcc:unverified]",
+          "value": 0.43
+        }
+      ],
+      "problem": "ic:pq-fold-e2e",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.758,
+      "latest": 0.758,
+      "latest_derived": {},
+      "metric": "la_share_of_total_nofold_p8011",
+      "points": [
+        {
+          "commit": "966bfecb13f4",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0145Z-pq-fold-line-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Superelliptic-quartic automorphism fold ablation (study pq-fold-20261209): the fold is DEFAULT-ON, so this is a mechanism/ablation measurement (what the fold buys vs --no-fold), NOT an improvement over the baseline of record. E0 PASS at all 18 cells. Fold cuts LA columns /m exactly (picard /3, quartic-y4 /4); total ratio falls 1.00->0.43 along picard p=1009..8011, robust (S8,S32) at p>=2011, growing with p. H4 confirms the mechanism: LA share of total overtakes relation-collection share at p~6007. H3: fold total slope 0.74 [0.53,0.79] disjoint below nofold 1.11 [0.90,1.18] over the measured range (no extrapolation). Distance to rho reported per cell, nb-confounded (random largest-prime subgroup). A/A: counted units identical pass1<->pass2; wall +-20% contention. No improvement over baseline of record claimed. [pcc:unverified]",
+          "value": 0.758
+        }
+      ],
+      "problem": "ic:pq-fold-e2e",
       "unit": "ratio"
     },
     {
