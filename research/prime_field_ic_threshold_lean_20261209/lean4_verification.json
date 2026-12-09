@@ -28,7 +28,9 @@
     "non_fresh_command": "lake env leanchecker CryptoLean.OpenProblems.PrimeFieldICThreshold",
     "non_fresh_exit_code": 0,
     "fresh_command": "lake env leanchecker --fresh CryptoLean.OpenProblems.PrimeFieldICThreshold",
-    "fresh_note": "fresh replay re-checks the whole Mathlib dependency chain; see session log for the recorded outcome"
+    "fresh_exit_code": 0,
+    "fresh_kernel_replay_verified": true,
+    "fresh_note": "fresh replay re-checks the whole Mathlib dependency chain from source; it completed with exit 0 (runtime between 300 s and 1500 s on this host)"
   },
   "audit_method": "#print axioms via `lake env lean` over every substantive declaration in the module",
   "audited_declarations": [
