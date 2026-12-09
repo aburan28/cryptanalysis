@@ -205,3 +205,45 @@ The plan's duplicate enumeration (kept; only made cheap if it enumerates), a deg
 faster F_{p²} multiplication, building the comb tables once per run, a cheaper smoothness test, plane quartics (Diem line relations), GHS covers,
 cover-and-decomposition over F_{q⁶}, an Õ(q) analysis (each its own pre-registration); multi-threaded collection; the subfield source (small N);
 characteristic 2; the measured rho walks; any claim about the exponent of the algorithm. `[pcc:unverified]`
+
+
+## Amendment 1 (2026-12-09, made after the pilot and before any measured run; refines E0, changes no rule, threshold, seed, arm, metric or prediction)
+
+The pilot (seed 691202852, harness check, selects nothing) showed that the
+only field that ever differs between an `fb0`/`fb1` pair is the human-readable
+description string `shape.curve`, and it differs **only** in an embedded
+order-computation wall-time token (e.g. `"... 2.63s]"` vs `"... 2.76s]"`); the
+curve equation, field, interval width and group-operation counts in that same
+string are identical. That embedded elapsed time is a timing, not part of the
+mathematical object, and is exactly the class this study's E0 already excludes
+for `seconds`/`seconds_*`/`*_seconds` keys and string-valued `predicted` keys.
+**Refinement:** in the E0 comparison, string values are compared after
+replacing decimal-second tokens matching `\d+\.\d+\s*s\b` with a placeholder,
+so a description that differs only in such a timing is equal, while any
+substantive difference still fails E0. This is implemented in
+`profile_summary.py` (`_diff`). It relaxes E0 only for an embedded wall-time;
+it could not mask a change to the curve, order, places, relations or
+logarithm, and is disclosed in the README. `[pcc:unverified]`
+
+
+## Amendment 2 (2026-12-09, made after a mid-stage container restart and before the whole stage was re-run; execution-only, changes one size)
+
+The cloud container restarted during the measured stage (after the P = 101 and
+P = 163 cells of pass 1 had completed on an "Intel Xeon @ 2.30GHz" host). The
+container came back on a different host ("Intel Xeon @ 2.80GHz"). The execution
+rules of this PREREG require that **a stage whose cells ran on two different
+hosts is re-run whole**, so the partial measured data from the 2.30GHz host is
+discarded and the entire measured stage is re-run on the current single host.
+No rule, gate, metric, prediction, seed or decision rule changes.
+
+One size changes, for feasibility, disclosed here before the re-run: **P = 251
+is replaced by P = 197**. At P = 251 the order determination counts points over
+F_{q²} = F_{p⁴} (p⁴ ≈ 3.97·10⁹), which took over 11 minutes of wall per run —
+beyond the "seconds to minutes" the study set, and long enough that a cell is
+likely to be interrupted by another restart (the stage must then be re-run
+whole again). P = 197 (prime; order ≈ q³ = p⁶ ≈ 2⁴⁵·⁷ ≈ 46 bits; p⁴ ≈ 1.5·10⁹)
+keeps a third size for the scaling rule (H4) while completing in a few minutes
+per run. The measured sizes are therefore P ∈ {101, 163, 197}; the runner is
+invoked with `SIZES="101 163 197"`. The lever's counted metrics are
+host-independent; only the wall/seconds comparisons needed the single-host
+re-run. `[pcc:unverified]`

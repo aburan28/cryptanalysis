@@ -57,7 +57,16 @@ def _diff(a, b, path=(), out=None):
             for i, (x, y) in enumerate(zip(a, b)):
                 _diff(x, y, path + (i,), out)
     else:
-        if a != b:
+        if isinstance(a, str) and isinstance(b, str):
+            # Benign embedded wall-time: a description string (e.g. shape.curve)
+            # may carry an elapsed-time token like "2.63s" that is a timing, not
+            # part of the mathematical object. Strip decimal-second tokens before
+            # comparing (PREREG Amendment 1). Substance still differs if present.
+            na = re.sub(r"\d+\.\d+\s*s\b", "<s>", a)
+            nb = re.sub(r"\d+\.\d+\s*s\b", "<s>", b)
+            if na != nb:
+                out.append(".".join(map(str, path)) + f" ({a!r}!={b!r})")
+        elif a != b:
             out.append(".".join(map(str, path)) + f" ({a!r}!={b!r})")
     return out
 
