@@ -448,7 +448,7 @@ mod tests {
 mod ksa_debug_tests {
     use super::*;
     use crate::cryptanalysis::sym_ir::eval_rounds;
-    use crate::symmetric::blowfish::{Blowfish, P_INIT, S_INIT};
+    use crate::symmetric::blowfish::{P_INIT, S_INIT};
 
     /// Test-local copy of the reference `f` + `encrypt_lr` + key
     /// schedule (the reference fns are private), returning the running

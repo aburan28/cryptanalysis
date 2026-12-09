@@ -80,6 +80,7 @@ use crate::ecc::field::FieldElement;
 use crate::ecc::point::{word, Point};
 
 pub mod bsgs;
+pub mod cube_root;
 pub mod gaudry_schost;
 
 pub use bsgs::{
@@ -333,8 +334,8 @@ impl EcGroup {
                 prefix.push(acc);
                 acc = word::mul(acc, d, p);
             }
-            let mut inv_acc = crate::utils::mod_inverse_u64(acc, p)
-                .expect("batch_add: zero denominator");
+            let mut inv_acc =
+                crate::utils::mod_inverse_u64(acc, p).expect("batch_add: zero denominator");
             for i in (0..denoms.len()).rev() {
                 invs[i] = word::mul(inv_acc, prefix[i], p);
                 inv_acc = word::mul(inv_acc, denoms[i], p);
