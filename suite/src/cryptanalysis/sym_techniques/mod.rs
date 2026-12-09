@@ -31,6 +31,9 @@ pub mod mitm;
 // (Courtois-Pieprzyk ASIACRYPT 2002): the structural screen from the
 // plan's technique-panel gap list / DEFERRED D-9.
 pub mod algebraic;
+// Slide-attack structure detection (Biryukov-Shamir): repeated round
+// functions + self-similar key schedule, checked off the IR.
+pub mod slide;
 // WP4: ARX techniques (differential-linear, PNB, rotational).
 pub mod arx;
 // WP5: hash techniques (local collisions, Merkle-Damgard generic attacks).
@@ -70,6 +73,9 @@ pub enum TechniqueId {
     /// `algebraic`: algebraic-degree bounds + XSL linearisation
     /// feasibility (Courtois-Pieprzyk structural screen).
     AlgebraicXsl,
+    /// `slide`: repeated round functions + self-similar key schedule
+    /// (Biryukov-Shamir structure detection).
+    Slide,
     /// `arx::diff_linear`: differential-linear analysis of ARX layers.
     ArxDiffLinear,
     /// `arx::pnb`: probabilistic neutral bits for ARX permutations.
@@ -86,7 +92,7 @@ pub enum TechniqueId {
 
 impl TechniqueId {
     /// Every identifier, in declaration order.
-    pub const ALL: [TechniqueId; 19] = [
+    pub const ALL: [TechniqueId; 20] = [
         TechniqueId::SboxAnalysis,
         TechniqueId::DifferentialTrails,
         TechniqueId::LinearTrails,
@@ -100,6 +106,7 @@ impl TechniqueId {
         TechniqueId::Boomerang,
         TechniqueId::Rectangle,
         TechniqueId::AlgebraicXsl,
+        TechniqueId::Slide,
         TechniqueId::ArxDiffLinear,
         TechniqueId::ArxPnb,
         TechniqueId::ArxRotational,
@@ -124,6 +131,7 @@ impl TechniqueId {
             TechniqueId::Boomerang => "boomerang",
             TechniqueId::Rectangle => "rectangle",
             TechniqueId::AlgebraicXsl => "algebraic_xsl",
+            TechniqueId::Slide => "slide",
             TechniqueId::ArxDiffLinear => "arx_diff_linear",
             TechniqueId::ArxPnb => "arx_pnb",
             TechniqueId::ArxRotational => "arx_rotational",
@@ -250,6 +258,9 @@ pub fn applicable_techniques(p: &Primitive) -> Vec<TechniqueId> {
         // described primitive (the lane itself refuses the structures
         // it cannot bound — non-square lookups, dynamic addressing).
         out.push(AlgebraicXsl);
+    }
+    if p.num_rounds() >= 2 {
+        out.push(Slide);
     }
     if f.has_arx {
         out.push(ArxDiffLinear);

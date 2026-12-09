@@ -1256,6 +1256,61 @@ impl Technique for ArxRxTechnique {
 /// the panel measures it (expected hits at least `2^RX_MIN_HIT_BITS`).
 const RX_MIN_HIT_BITS: f64 = 4.0;
 
+// ── Slide ────────────────────────────────────────────────────────────────
+
+/// Longest key-schedule period the slide check searches for.
+const SLIDE_MAX_PERIOD: usize = 64;
+
+/// Slide-attack structure detection ([`slide::analyze`](super::slide::analyze)):
+/// repeated round functions (round skeletons equal modulo round-key
+/// indices) plus the smallest observed key-schedule period. The full
+/// Biryukov–Shamir slide attack needs both; repetition alone (AES,
+/// Kuznyechik) is reported as such. A structural observation under the
+/// tested key, not a key recovery.
+pub struct SlideTechnique;
+
+impl Technique for SlideTechnique {
+    fn id(&self) -> TechniqueId {
+        TechniqueId::Slide
+    }
+    fn title(&self) -> String {
+        "Slide structure".into()
+    }
+    fn run(&self, p: &Primitive, budget: &Budget) -> TechniqueResult {
+        let id = self.id();
+        guarded(id, p, || {
+            let key = budget
+                .key
+                .clone()
+                .unwrap_or_else(|| crate::cryptanalysis::sym_bridge::default_key(p));
+            let report = super::slide::analyze(p, &key, SLIDE_MAX_PERIOD);
+            let n = p.key_schedule.num_round_keys();
+            let rkb = p.key_schedule.round_key_bits();
+            result(
+                id,
+                p,
+                Cost {
+                    data: 0,
+                    time_evals: 1, // one schedule expansion; the rest is comparison
+                    memory: (n * rkb / 8) as u64,
+                },
+                json!({
+                    "status": "ok",
+                    "rounds": report.rounds,
+                    "distinct_skeletons": report.distinct_skeletons,
+                    "adjacent_equivalent_pairs": report.adjacent_equivalent_pairs.len(),
+                    "longest_adjacent_run": report.longest_adjacent_run,
+                    "largest_equivalence_class": report.largest_equivalence_class,
+                    "key_schedule_period": report.period,
+                    "slide_structure": report.slide_structure,
+                    "note": "structural observation under the tested key; the full slide attack needs repetition and a short period",
+                }),
+                false,
+            )
+        })
+    }
+}
+
 // ── Hash ────────────────────────────────────────────────────────────────
 
 fn params_of(f: Sha2Family) -> Option<Sha2Params> {
@@ -1507,6 +1562,7 @@ pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
         Box::new(ArxPnbTechnique),
         Box::new(ArxRotationalTechnique),
         Box::new(ArxRxTechnique),
+        Box::new(SlideTechnique),
         Box::new(HashLocalCollisionTechnique),
         Box::new(HashMdGenericTechnique),
         Box::new(AlgebraicXslTechnique),
