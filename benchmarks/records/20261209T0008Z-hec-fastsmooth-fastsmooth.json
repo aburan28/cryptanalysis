@@ -1,7 +1,47 @@
 {
   "branch": "claude/hec-fast-smooth-20261208",
-  "closed_utc": null,
-  "commands": [],
+  "closed_utc": "2026-12-09T01:28:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "suite/target/release/ca-ic",
+        "hec",
+        "run",
+        "--relations",
+        "decomposition",
+        "--decomp-fold14",
+        "--decomp-fb-alpha",
+        "0.75",
+        "--large-primes",
+        "2",
+        "--restart-comb",
+        "8",
+        "--fast-places",
+        "--fast-smooth",
+        "--model",
+        "hyperelliptic",
+        "--genus",
+        "3",
+        "--source",
+        "jacobi",
+        "--n-bits",
+        "40,56",
+        "--seed",
+        "2194512143",
+        "--no-fold",
+        "--fb-cap",
+        "400000",
+        "--force",
+        "--max-seconds",
+        "3600",
+        "--json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-09T01:28:23+00:00",
+      "wall_s": 0.984
+    }
+  ],
   "commit": "472bbd8a29a1f33b6087e8f945ce015cbab61535",
   "commit_dirty": true,
   "created_utc": "2026-12-09T00:08:23+00:00",
@@ -15,19 +55,93 @@
     "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39"
   },
   "id": "20261209T0008Z-hec-fastsmooth-fastsmooth",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "f14_nb52_total_on_over_off",
+      "note": "fast-smooth on/off, f14 decomposition arm, nb52, median of 3 seeds; E0 output-identical",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.823,
+        0.828
+      ],
+      "unit": "ratio",
+      "value": 0.8267
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "f14_nb52_wall_on_over_off",
+      "note": "registered wall, f14 nb52",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8207
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "f14_nb52_relmul_on_over_off",
+      "note": "relation-path field products, f14 nb52 (deterministic)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.7999
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "walk_nb40_total_on_over_off",
+      "note": "NEGATIVE: walk arm shows no improvement (P7 failed)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9947
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "f14_nb52_total_over_matched_rho",
+      "note": "within-engine op-count model on toy curve; NOT a wall-clock rho break",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0252
+    }
+  ],
   "problem": "hec-g3-smoothness-test-fast-smooth-ab",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 46386,
+      "path": "suite/docs/highgenus/evidence/hec-fastsmooth-20261208/fastsmooth-runs.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b8/b8903f8faaf06bdbb46e8468fac537856c402351b863be2d2af5c56dc7af94f7",
+      "sha256": "b8903f8faaf06bdbb46e8468fac537856c402351b863be2d2af5c56dc7af94f7",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "suite/docs/highgenus/evidence/hec-fastsmooth-20261208/report.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "suite/docs/highgenus/evidence/hec-fastsmooth-20261208/fastsmooth-chart.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "hec-fastsmooth-fastsmooth",
-  "status": "open",
-  "summary": "",
+  "status": "measured",
+  "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
   "validation": null
 }

@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261208T0456Z-hec-profile-fastplaces",
+  "latest_record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 57,
+    "measured": 58,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -3760,6 +3760,128 @@
       ],
       "problem": "hec-g3-relation-restart-comb-ab",
       "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.7999,
+      "latest": 0.7999,
+      "latest_derived": {},
+      "metric": "f14_nb52_relmul_on_over_off",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.7999
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.8267,
+      "latest": 0.8267,
+      "latest_derived": {},
+      "metric": "f14_nb52_total_on_over_off",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.823,
+            0.828
+          ],
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.8267
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0252,
+      "latest": 0.0252,
+      "latest_derived": {
+        "value_over_reference": 0.0252
+      },
+      "metric": "f14_nb52_total_over_matched_rho",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {
+            "value_over_reference": 0.0252
+          },
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.0252
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.8207,
+      "latest": 0.8207,
+      "latest_derived": {},
+      "metric": "f14_nb52_wall_on_over_off",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.8207
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9947,
+      "latest": 0.9947,
+      "latest_derived": {},
+      "metric": "walk_nb40_total_on_over_off",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.9947
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
     },
     {
       "better": "lower",
