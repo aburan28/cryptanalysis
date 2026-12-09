@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/hec-fast-smooth-20261208",
+  "branch_key": "claude__hec-fast-smooth-20261208",
+  "head": "e8bcc48ca3b648fd4b9a55c715aa46f2c6929f73",
+  "upstream": "",
+  "unpushed_commits": 11,
+  "worktree": "/home/user/cryptanalysis",
+  "host": "vm",
+  "user": "root",
+  "created_utc": "20261209T024755Z",
+  "stamp": "20261209T024755Z-e8bcc48ca3b6",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__hec-fast-smooth-20261208:snapshots/20261209T024755Z-e8bcc48ca3b6/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__hec-fast-smooth-20261208/20261209T024755Z-e8bcc48ca3b6",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__hec-fast-smooth-20261208:snapshots/20261209T024755Z-e8bcc48ca3b6/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__hec-fast-smooth-20261208"
+  }
+}
