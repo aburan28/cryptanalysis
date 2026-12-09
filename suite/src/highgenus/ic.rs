@@ -1831,6 +1831,72 @@ mod tests {
         assert!(zero_roots > 0, "no place with y = 0 was exercised");
     }
 
+    /// `--fast-places` over odd **extension** base fields `F_{p^k}` (the
+    /// lever of study `hec-fq2-20261208`, centred on `F_{p²}`): the fast
+    /// degree-1 enumeration must give the generic one's places (same keys,
+    /// degrees, divisors) and leave the random stream in the same state, so
+    /// every later draw is unchanged. Covers `F_{p²}` (even degree, the
+    /// Vitse–Joux base field) and `F_{p³}` with `p ≡ 1` and `3 (mod 4)` (odd
+    /// degree, where `legendre(−1)` can be `−1` — the branch that proves the
+    /// replay is sign-correct for any odd `q`). Bound 1 only (degree-1 is what
+    /// the lever changes; the enumeration cost is `q = p^k`, kept small).
+    #[test]
+    fn fast_places_match_over_extension_fields() {
+        use num_bigint::BigUint;
+        use rand::rngs::StdRng;
+        use rand::{RngCore, SeedableRng};
+        let mut zero_roots = 0usize;
+        let mut cases = 0usize;
+        // (p, k): F_{p^2} for several p, and F_{p^3} for p ≡ 1 and 3 (mod 4).
+        for &(p, k) in &[
+            (3u64, 2u32),
+            (5, 2),
+            (7, 2),
+            (11, 2),
+            (13, 2),
+            (17, 2),
+            (3, 3),  // p ≡ 3 (mod 4), odd degree: q = 27 ≡ 3 (mod 4)
+            (7, 3),  // p ≡ 3 (mod 4)
+            (5, 3),  // p ≡ 1 (mod 4)
+        ] {
+            let field = Fp::new_ext(&BigUint::from(p), k).unwrap();
+            for genus in 1..=3u32 {
+                for trial in 0..3u64 {
+                    let mut crng =
+                        StdRng::seed_from_u64(p * 2131 + u64::from(k) * 97 + u64::from(genus) * 7 + trial);
+                    let Ok(curve) = HyperellipticCurve::random(field, genus, &mut crng) else {
+                        continue;
+                    };
+                    let seed = 0xf12a7 ^ p ^ (u64::from(k) << 8) ^ (trial << 16);
+                    let mut r_gen = StdRng::seed_from_u64(seed);
+                    let mut r_fast = StdRng::seed_from_u64(seed);
+                    curve.set_fast_places(false);
+                    let a = curve.enumerate_places(1, &mut r_gen).unwrap();
+                    curve.set_fast_places(true);
+                    assert!(
+                        curve.fast_places_applies(),
+                        "fast places should apply over F_{p}^{k}"
+                    );
+                    let b = curve.enumerate_places(1, &mut r_fast).unwrap();
+                    assert_eq!(a.len(), b.len(), "count p={p} k={k} g={genus}");
+                    for (x, y) in a.iter().zip(&b) {
+                        assert_eq!(x.key, y.key, "key p={p} k={k} g={genus}");
+                        assert_eq!(x.degree, y.degree);
+                        assert_eq!(x.elem, y.elem, "elem p={p} k={k} g={genus}");
+                    }
+                    // The random stream must be left in the same state.
+                    let tail_gen: Vec<u64> = (0..8).map(|_| r_gen.next_u64()).collect();
+                    let tail_fast: Vec<u64> = (0..8).map(|_| r_fast.next_u64()).collect();
+                    assert_eq!(tail_gen, tail_fast, "stream p={p} k={k} g={genus}");
+                    zero_roots += a.iter().filter(|x| x.key.r.is_zero()).count();
+                    cases += 1;
+                }
+            }
+        }
+        assert!(cases >= 60, "{cases} cases");
+        assert!(zero_roots > 0, "no place with y = 0 was exercised");
+    }
+
     /// The counted determinant: the value of `det_mod`, one product and a
     /// Fermat inverse per pivot, and `1 + (n − c)` per eliminated row.
     #[test]

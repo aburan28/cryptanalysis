@@ -241,8 +241,9 @@ struct IcArgs {
     /// by Euler's criterion and one square root instead of the generic extension-polynomial
     /// root finder: the same places in the same order with the same random draws, so the
     /// relations, the logarithm and the counted group operations are identical; only the
-    /// factor-base field operations and time change. y^2 = f(x) over a prime field of odd
-    /// characteristic; a no-op elsewhere. Off by default.
+    /// factor-base field operations and time change. y^2 = f(x) over a field of odd
+    /// characteristic whose size fits a machine word (a prime field F_p or an odd
+    /// extension field F_{p^k}, e.g. F_{p^2}); a no-op elsewhere. Off by default.
     #[arg(long)]
     fast_places: bool,
     /// With `hec rho`: report the rho cost model only (expected group operations,

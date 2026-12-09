@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261208T0456Z-hec-profile-fastplaces",
+  "latest_record": "20261209T0000Z-hec-fq2-fastplaces",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 57,
+    "measured": 58,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -2102,6 +2102,167 @@
       ],
       "problem": "hec-g3-factor-base-fast-places-ab",
       "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 2.444,
+      "latest": 2.444,
+      "latest_derived": {},
+      "metric": "d2_fb1_total_over_matched_rho_p197",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 2.444
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.268,
+      "latest": 0.268,
+      "latest_derived": {},
+      "metric": "d2_fb_mul_fb1_over_fb0_p101",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.268
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.746,
+      "latest": 0.746,
+      "latest_derived": {},
+      "metric": "d2_s8_fb1_over_fb0_p101",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.746
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.869,
+      "latest": 0.869,
+      "latest_derived": {},
+      "metric": "d2_seconds_fb1_over_fb0_p163",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.869
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.953,
+      "latest": 0.953,
+      "latest_derived": {},
+      "metric": "d2_total_fb1_over_fb0_p101",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.953
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.963,
+      "latest": 0.963,
+      "latest_derived": {},
+      "metric": "d2_total_fb1_over_fb0_p163",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.963
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.967,
+      "latest": 0.967,
+      "latest_derived": {},
+      "metric": "d2_total_fb1_over_fb0_p197",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.967
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
     },
     {
       "better": "lower",
