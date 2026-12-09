@@ -196,3 +196,26 @@ The reduced-base double-large-prime (Diem/GTTD) implementation and its measureme
 multi-threaded or `F_{2^k}` fast-walk collection (hyperelliptic-only); `--relations decomposition` on plane quartics; the supersingular `(p+1)^3`
 source (smooth order, no large prime subgroup); hyperelliptic-vs-quartic comparison (different curves and groups -- each is compared only to its own
 matched rho); any claim about the algorithm's exponent beyond the reported OLS slopes. `[pcc:unverified]`
+
+## Amendments
+
+Each amendment is dated and states what it changes and why. The frozen body above, the runner `pq_ab.sh`, the instance command, the seed manifest,
+the run gate, the identity gate E0, every metric formula and the H1-H4 decision-rule definitions are **unchanged** by every amendment below.
+
+- **2026-12-09 (post-run, presentation only).** `pq_summary.py` was extended to *emit* three outputs that the frozen decision rules already call
+  for but the first version of the script did not print: (a) the **H4 "where the cost is" descriptive table** (per-phase `factor_base`,
+  `relations`, `linear_algebra` seconds/group-ops, `line_smooth_rate`, wall, outside, end-to-end seconds, total -- all read straight from the run
+  JSON fields the "Metrics" and "H4" sections name); (b) the **A/A replay comparison** of pass 2 against pass 1 for measured seed 1 (counted-unit
+  identity and the seconds ratio -- the "Replay (pass 2)" the "Measured cells" section prescribes); (c) the **H3 seed bootstrap 95% interval**
+  (B=2000, RNG seeded from the study master `0x84d43085c1157a6e`) and the "grows more slowly only if the intervals are disjoint" verdict the H3 rule
+  defines. It also prints the **seeds-in-use / dropped-size note** demanded by the no-instance/no-recovery rule. No counted metric, gate threshold,
+  seed, arm or decision rule was added or changed; the per-cell raw JSONs are untouched; the headline verdicts (E0, H1 null, H2 ratios, H3 point
+  slopes) are identical to those the first version computed. This edit is recorded here because it was made after the runs existed, and it changes
+  only how the frozen rules are *displayed*, not what they decide. `[pcc:unverified]`
+- **2026-12-09 (outcome record, not a rule change).** At **P = 80021** every arm of all three measured seeds (i=1,2,3) refused at ~0.1 s with
+  "the smallest factor base (B = 1) has about 2^16.3 places (cap 2000)...": `--order-from auto` does not plant a target at a ~49-bit group (the
+  point-count/BSGS work cap), so the run takes the relation-lattice path, whose factor-base cap `LATTICE_FB_CAP = 2000` is below the ~2^16.3
+  rational places the full base needs. Per the frozen **no-instance/no-recovery rule** the three cells were replaced, pass 1 only, by replacement
+  seeds i=4,5,6 (`2252159653, 1807873187, 3913834117`); all three replacements refused identically (the cause is field-size-structural, not
+  seed-dependent). The size is therefore **dropped and reported "not measured"**, as prediction P6 and the ladder note ("may time out") anticipated.
+  The feasible measured ladder is {2003, 8009, 20011, 40009}. This records what happened; it changes no rule. `[pcc:unverified]`

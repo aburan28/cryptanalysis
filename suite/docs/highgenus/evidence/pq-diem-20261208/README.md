@@ -16,16 +16,36 @@ this study. `[pcc:unverified]`
 
 ## Provenance
 
-- Binary `ca-ic`, `software.git_commit` `28fded0f5`, `software.binary_blake3` `9d2045e272d7ede37e52d51fe19e81993f8cd142efd119667dd498bf790d614e`
-  (from the run JSONs). The frozen scaffold commit is `e0801d8ff` (PREREG + runner + summarizer, docs only); no engine source changed between the
-  two, so the binary observes the study tree. `RAYON_NUM_THREADS=1` throughout. Host lines per cell in `out/measured/host.log`.
+- Binary `ca-ic`, uniquely identified by `software.binary_blake3`
+  `9d2045e272d7ede37e52d51fe19e81993f8cd142efd119667dd498bf790d614e` — **identical across all 115 run JSONs**, so every cell ran the same
+  executable. The `software.git_commit` field (read from HEAD at process start, not the build commit) takes two values across the grid —
+  `95f50638f6bc…` (96 runs) and `2dd0390b82…` (19 runs) — because HEAD advanced as the ACTIVE line and the bench record were committed between run
+  batches; `software.git_dirty` is `true` on 28 runs (working-tree state from the `skip-worktree` resume/bench files during the run). The engine
+  source did not change (one blake3), so these are accounting-only differences in the recorded HEAD, not a change of binary. `RAYON_NUM_THREADS=1`
+  throughout. Host lines per cell in `out/measured/host.log`. `[pcc:unverified]`
 - Bench record `benchmarks/records/20261208T2338Z-pq-diem-line-ic.json` (problem `ic:pq-diem-line-e2e`). Raw run JSONs in `out/measured/` (archived
   with the record; see "Raw data" below).
 
 ## Headline (filled from the frozen summary)
 
 <!-- TABLE:headline -->
-_(to be filled from `summary_as_frozen.json` after the measured grid and the A/A replay; see tables.md)_
+Measured grid: P ∈ {2003, 8009, 20011, 40009}, three frozen seeds each, all five arms, plus an A/A replay of seed 1. P = 80021 dropped (not
+measured) — see E0 and the amendment. Medians over the three seeds; full tables in [`tables_as_frozen.md`](tables_as_frozen.md). `[pcc:unverified]`
+
+| item | measured result |
+|---|---|
+| end-to-end path | verified at all 12 feasible cells: factor base of ~q rational points → Diem line relations → sparse solve mod N → logarithm recovered and checked in `Pic^0` |
+| realized nb (per size) | 16, 25, 29, 30 (curve-dependent, reported not targeted) |
+| **E0 identity gate** | **PASS** at all 12 feasible cells (`base`/`comb`/`lp` agree on recovered log, `group.n`, `factor_base.size`, lines smooth, LA columns/rows) |
+| **H1 `--restart-comb 8`** | does **not** improve `base` (total ratio 1.07 / 1.01 / 1.00 / 1.00; never robust under S_8, S_32) — null, as pre-registered (P3) |
+| **H1 `--large-primes 2`** | **inert** (total ratio = 1.00 at every size; 0 large-prime columns) — null, as pre-registered (P2) |
+| **H1 `--fast-places`** | no-op on this path (hyperelliptic Cantor engine only) |
+| **H2 distance to rho** | `base` total **27–133×** the matched-rho-model total; end-to-end seconds **9–27×** the measured rho walk — IC **above** rho at every size |
+| **H3 scaling** | `base` total slope **1.99 [1.90, 2.01]** ≈ Θ(q²); rho-model slope 1.62 [−0.07, 2.98]; CIs overlap, so "grows more slowly" is **not** asserted |
+| **H4 where the cost is** | the linear algebra over ~q columns dominates (LA mulmods ≈ total; factor base ~free; line smooth rate ≈ 0.50) |
+| A/A replay | every counted unit identical pass-1 ↔ pass-2 (all arms, all sizes); seconds vary ±~13 % |
+| **improvement over baseline** | **none** from the carried-over levers — a faithfully reported null for this lever set; the distance to rho is the distance remaining |
+| next levers | superelliptic-quartic automorphism fold (×m on the LA bottleneck); reduced-base GTTD double-large-prime (route to Θ̃(q^{4/3})) |
 
 ## Identity gate E0
 
@@ -33,12 +53,28 @@ Per (P, seed) cell, over the arms that solve (`base`, `comb`, `lp`): `index_calc
 `relations.lines.smooth` and `linear_algebra.stats.{columns_in,rows_in}` are equal — the levers change only accounting and timing, never the math.
 
 <!-- TABLE:e0 -->
-_(pilot: PASS at P=2003, 20011, 40009; measured table to be filled)_
+**PASS at every feasible cell.** All 12 (P, seed) cells over {2003, 8009, 20011, 40009} × {3432585016, 1601178811, 2774610071} report `equal`
+across `base`/`comb`/`lp`. At **P = 80021** all three measured seeds and all three replacement seeds (i=4,5,6) refused before any arm solved, so E0
+is `n/a` there and the size is dropped (see the "Seeds in use and dropped sizes" table in `tables_as_frozen.md` and the PREREG amendment). No cell
+FAILED E0. `[pcc:unverified]`
 
 ## Carry-over of the levers (H1) — measured directions
 
 <!-- TABLE:h1 -->
-_(to be filled)_
+Medians over the three seeds; an arm "improves on" `base` only if its `total` **and** end-to-end seconds are both lower in the median **and** in ≥2
+of 3 seeds (robust only if it also holds for S_8 and S_32). `[pcc:unverified]`
+
+| P | nb | `comb`/`base` total | `comb` improves? | `lp`/`base` total | `lp` improves? |
+|--:|--:|--:|:--|--:|:--|
+| 2003 | 16 | 1.07 | no (worse) | 1.00 | no (equal) |
+| 8009 | 25 | 1.01 | no (worse) | 1.00 | no (equal) |
+| 20011 | 29 | 1.00 | no | 1.00 | no (equal) |
+| 40009 | 30 | 1.00 | no | 1.00 | no (equal) |
+
+Neither lever improves on `base` at any size, and neither verdict is robust. `comb` is equal-or-worse (its table build adds unamortized group
+operations); `lp` is exactly inert (ratio 1.00 — the full base leaves no place "large", 0 large-prime columns). Both match the pre-registered
+predictions P2 and P3. This is a **null carry-over result, reported as such** — no improvement over the path's own baseline is worded.
+`[pcc:unverified]`
 
 The structural reasons behind the measured directions (confirmed in the feasibility probe and expected to hold in the grid):
 
@@ -61,25 +97,75 @@ expected to widen with size. This is Diem's theory, not a defect of the engine; 
 pass/fail gate (owner's success criterion). `[pcc:unverified]`
 
 <!-- TABLE:h2 -->
-_(to be filled: base total / rho-model total, S_8/model, S_32/model, base seconds / rho-model-seconds and / measured-rho-seconds, per size)_
+Ratios of medians (`base` arm). `rho-model total` = `rho.prediction.expected_group_ops × field_ops.c_j.add_mul`; `rho-model s` =
+`rho.prediction.predicted_seconds`; `measured-rho s` = the measured rho walk's seconds on the same planted target. `[pcc:unverified]`
+
+| P | nb | base total / rho-model | S_8 / rho-model | S_32 / rho-model | base s / rho-model s | base s / measured-rho s | outcome |
+|--:|--:|--:|--:|--:|--:|--:|:--|
+| 2003 | 16 | 49.6 | 67.6 | 122 | 74.1 | 13.6 | IC above rho |
+| 8009 | 25 | 26.7 | 30.3 | 41.3 | 14.7 | 9.3 | IC above rho |
+| 20011 | 29 | 85.9 | 88.6 | 96.6 | 32.3 | 18.2 | IC above rho |
+| 40009 | 30 | 133 | 137 | 149 | 57.0 | 26.6 | IC above rho |
+
+`base` total is above the matched-rho model at **every** size (P4's main claim — IC above rho — holds on every metric: counted units, S_8, S_32,
+model seconds and the measured rho walk). The ratio is **not monotone** in P (it dips at 8009): the realized nb jumps 16 → 25 → 29 → 30 across these
+random curves and the rho model scales with nb, not with P, so P4's "non-decreasing in P" form is not observed — reported exactly, not smoothed. The
+distance to rho is the **distance remaining**, never a pass/fail gate. `[pcc:unverified]`
 
 ## Scaling (H3)
 
 <!-- TABLE:h3 -->
-_(to be filled: OLS slopes of log(base total) and log(base seconds) on log(q), with seed-bootstrap intervals, vs the rho model; the realized nb is
-curve-dependent, so the slope-on-P is reported with that caveat)_
+OLS slope on `log(q)` over the four feasible sizes, with a seed bootstrap 95 % interval (B = 2000, RNG seeded from the study master
+`0x84d43085c1157a6e`). `[pcc:unverified]`
+
+| series | slope | 95 % bootstrap CI |
+|---|--:|---|
+| `base` total | 1.99 | [1.90, 2.01] |
+| `base` end-to-end seconds | 1.57 | [1.53, 1.59] |
+| matched-rho model total | 1.62 | [−0.07, 2.98] |
+
+The `base` total slope is tightly ≈ **2.0**, matching the predicted **Θ(q²)** full-base line-IC cost (linear algebra over ~q columns); it lands in
+the pre-registered P5 band [1.6, 2.4]. The rho-model slope point estimate (1.62) is in its P5 band [1.3, 1.7], but its bootstrap interval is **wide**
+— the per-seed rho model tracks realized nb, which jumps between these random curves, so the slope-on-q is noisy. Because the two intervals
+**overlap**, the frozen H3 rule does not let us state that one "grows more slowly" than the other, even though the point estimates (1.99 vs 1.62)
+point that way. Reported conservatively. `[pcc:unverified]`
 
 ## Where the cost is (H4)
 
 <!-- TABLE:h4 -->
-_(to be filled: factor_base / relations / linear_algebra seconds and counts, wall, outside, per size)_
+Medians over the three seeds (`base` arm). `[pcc:unverified]`
+
+| P | nb | fb s | fb gops | rel s | rel gops | line smooth rate | LA s | LA mulmods | LA cols (~q) | wall s | outside s | e2e s | total |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 2003 | 16 | ~0 | 0 | 0.17 | 1519 | 0.501 | 0.22 | 7.35e6 | 1954 | 0.43 | 0.90 | 1.33 | 6.22e7 |
+| 8009 | 25 | ~0 | 0 | 0.39 | 2418 | 0.501 | 2.38 | 5.26e8 | 7861 | 2.77 | 3.56 | 6.33 | 7.31e8 |
+| 20011 | 29 | ~0 | 0 | 0.86 | 2800 | 0.499 | 38.1 | 8.34e9 | 19496 | 39.0 | 9.42 | 48.5 | 8.86e9 |
+| 40009 | 30 | ~0 | 0 | 1.43 | 2922 | 0.499 | 111 | 1.78e10 | 39218 | 113 | 19.4 | 131 | 1.88e10 |
+
+The cost is **overwhelmingly the linear algebra**: `LA mulmods` ≈ `total` and `LA seconds` ≈ `wall` ≈ end-to-end seconds at every size, over
+`LA columns ≈ q` (1954 → 39218 as q grows 2003 → 40009). The factor base is effectively free (0 counted group operations — pure point
+enumeration) and relation collection is cheap (≈1500–2900 group operations, under 1.5 s). The line smooth rate sits at ≈ 0.50 (about half the lines
+give a relation), stable across sizes. This is the Θ(q²) mechanism made concrete, and it is why the superelliptic fold (which divides exactly this
+LA phase by the automorphism order m) is the next lever. `[pcc:unverified]`
 
 ## Verdicts (in the PREREG's wording)
 
 <!-- VERDICTS -->
-_(to be filled; expected: E0 holds; neither `comb` nor `lp` improves on `base` (H1 negative, with the structural reasons above); `base` total/rho > 1
-and non-decreasing (H2, distance remaining); no improvement over the baseline from the carried-over levers — a faithfully-reported null for this
-lever set, with the reduced-base double-large-prime and the superelliptic fold named as the next levers.)_
+In the PREREG's wording (outcome table), on the measured ladder {2003, 8009, 20011, 40009}:
+
+1. **E0 holds** at every feasible cell: the levers change only accounting and timing, never the recovered logarithm or the matrix. `[pcc:unverified]`
+2. **H1 — no carry-over.** `comb` is equal-or-worse than `base` and `lp` is exactly inert; neither improves, at any size, under any of total, S_8 or
+   S_32. Stated exactly as "equal / worse", no improvement worded. The structural reasons (no reduced base → no large primes; line rows do not
+   restart; `--fast-places` off-engine) are given above and were confirmed in the feasibility probe. `[pcc:unverified]`
+3. **H2 — IC above rho at every size** (49.6×, 26.7×, 85.9×, 133× the matched-rho-model total; 9–27× the measured rho walk). The ratio is above 1
+   everywhere but **not monotone in P** (realized nb drives it), so the ratio is reported as the **distance remaining**, with the reduced-base
+   double-large-prime named as the next lever. `[pcc:unverified]`
+4. **H3 — `base` total scales as ≈ Θ(q²)** (slope 1.99 [1.90, 2.01]); the rho-model slope CI is too wide to assert "grows more slowly", so that claim
+   is withheld. `[pcc:unverified]`
+5. **Overall: no measured improvement over the path's own index-calculus baseline from the carried-over levers** — a faithfully reported null for
+   this lever set. The engine's end-to-end plane-quartic Diem line IC is now isolated, pre-registered and measured, with its distance to its own
+   matched rho quantified. The improvement avenues (superelliptic fold; reduced-base GTTD double-large-prime) are named with their own
+   pre-registrations as the next levers. `[pcc:unverified]`
 
 ## Next lever
 

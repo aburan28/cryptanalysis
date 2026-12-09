@@ -119,6 +119,14 @@ def metrics(d):
         "la_rows": g(d, "linear_algebra.stats.rows_in"),
         "recovered": g(d, "index_calculus.recovered"),
         "cj_add_mul": g(d, "field_ops.c_j.add_mul"),
+        # H4 "where the cost is" (descriptive): per-phase seconds/group_ops.
+        "fb_seconds": fs,
+        "fb_group_ops": g(d, "factor_base.group_ops"),
+        "rel_seconds": rs,
+        "rel_group_ops": g(d, "relations.group_ops"),
+        "line_smooth_rate": g(d, "relations.line_smooth_rate"),
+        "la_seconds": ls,
+        "la_mulmods": mm,
     }
 
 
@@ -189,7 +197,9 @@ def summarize(outdir, test_seeds, as_frozen):
                 continue
             agg = {}
             for key in ("total", "seconds_total", "wall", "outside", "group_ops", "S8", "S32",
-                        "nb", "fb", "lines_smooth", "mulmods", "mul", "inv", "cj_add_mul"):
+                        "nb", "fb", "lines_smooth", "mulmods", "mul", "inv", "cj_add_mul",
+                        "fb_seconds", "fb_group_ops", "rel_seconds", "rel_group_ops",
+                        "line_smooth_rate", "la_seconds", "la_mulmods", "la_cols"):
                 agg[key] = med([v.get(key) for v in vals])
             # rho model from rhop prediction
             if arm in ("rhop", "rho"):
@@ -248,15 +258,126 @@ def summarize(outdir, test_seeds, as_frozen):
         out["sizes"][P] = rows
     for (P, seed), (ok, why) in sorted(e0_by_cell.items()):
         out["e0"][f"{P}:{seed}"] = {"ok": ok, "why": why}
-    # H3 scaling: OLS slope of base total/seconds and rho model on log(q~P)
-    Ps = sorted(out["sizes"])
+    # Seeds in use per size and dropped cells (PREREG no-instance/no-recovery rule).
+    # A size with no gated base arm for any measured seed is reported dropped.
+    out["seeds_in_use"] = {}
+    out["dropped_sizes"] = []
+    all_Ps = sorted({P for (_, P, _) in runs})
+    for P in all_Ps:
+        used = []
+        for s in (seeds_measured + list(REPLACEMENTS.values())):
+            cell = byP.get(P, {}).get(s, {})
+            if "base" in cell and cell["base"]["ok"]:
+                used.append(s)
+        out["seeds_in_use"][P] = used
+        if not used:
+            # why: collect the distinct refusal/error messages of pass-1 base arms
+            msgs = set()
+            for (passn, PP, seed), cell in runs.items():
+                if passn == 1 and PP == P and "base" in cell:
+                    m = cell["base"].get("message") if isinstance(cell["base"], dict) else None
+                    if m:
+                        msgs.add(m)
+            out["dropped_sizes"].append({"P": P, "why": sorted(msgs)})
+    # A/A replay (pass 2 vs pass 1) for measured seed 1: counted units are
+    # deterministic (ratio == 1 exactly expected); seconds carry timing noise.
+    seed1 = MEASURED[1]
+    out["aa_replay"] = {"seed": seed1, "sizes": {}}
+    for P in sorted(byP):
+        c1 = runs.get((1, P, seed1), {})
+        c2 = runs.get((2, P, seed1), {})
+        arms_out = {}
+        for arm in ("base", "comb", "lp", "rhop", "rho"):
+            d1, d2 = c1.get(arm), c2.get(arm)
+            ok1, _ = run_gate(arm, d1) if d1 is not None else (False, "")
+            ok2, _ = run_gate(arm, d2) if d2 is not None else (False, "")
+            if not (ok1 and ok2):
+                continue
+            m1, m2 = metrics(d1), metrics(d2)
+            def ratio(k):
+                a, b = m1.get(k), m2.get(k)
+                return (b / a) if (a and b) else None
+            def ident(k):
+                return m1.get(k) == m2.get(k)
+            arms_out[arm] = {
+                "total_identical": ident("total"),
+                "group_ops_identical": ident("group_ops"),
+                "mulmods_identical": ident("mulmods"),
+                "total_p1": m1.get("total"), "total_p2": m2.get("total"),
+                "seconds_p1": m1.get("seconds_total"), "seconds_p2": m2.get("seconds_total"),
+                "seconds_ratio_p2_over_p1": ratio("seconds_total"),
+            }
+        out["aa_replay"]["sizes"][P] = arms_out
+    # H3 scaling: OLS slope of base total/seconds and rho model on log(q~P),
+    # with a seed bootstrap 95% interval (B, master-seeded) per the PREREG.
+    # Dropped sizes (no gated base arm) are excluded from the scaling fit.
+    Ps = sorted(P for P in out["sizes"] if out["sizes"][P]["arms"].get("base"))
     def arm_series(arm, key):
         return [out["sizes"][P]["arms"].get(arm, {}).get(key) for P in Ps]
+    # per-seed base totals / seconds and rho-model totals, for the bootstrap
+    def per_seed_table(getter):
+        tbl = {}  # P -> {seed -> value}
+        for P in Ps:
+            tbl[P] = {}
+            for s in out["sizes"][P]["seeds"]:
+                v = getter(P, s)
+                if v is not None and v > 0:
+                    tbl[P][s] = v
+        return tbl
+    base_total_tbl = per_seed_table(
+        lambda P, s: (byP[P][s]["base"]["m"]["total"]
+                      if ("base" in byP[P][s] and byP[P][s]["base"]["ok"]) else None))
+    base_sec_tbl = per_seed_table(
+        lambda P, s: (byP[P][s]["base"]["m"]["seconds_total"]
+                      if ("base" in byP[P][s] and byP[P][s]["base"]["ok"]) else None))
+    def rho_model_for(P, s):
+        cell = byP[P].get(s, {})
+        if "rhop" in cell and cell["rhop"]["ok"] and "base" in cell and cell["base"]["ok"]:
+            ego = g(cell["rhop"]["json"], "rho.prediction.expected_group_ops")
+            cj = cell["base"]["m"].get("cj_add_mul")
+            return ego * cj if (ego and cj) else None
+        return None
+    rho_model_tbl = per_seed_table(rho_model_for)
+
+    def boot_slope_ci(tbl, B=2000, master=0x84d43085c1157a6e):
+        import random
+        rng = random.Random(master)
+        slopes = []
+        seeds_by_P = {P: list(tbl[P].keys()) for P in Ps}
+        if any(len(seeds_by_P[P]) == 0 for P in Ps):
+            return None
+        for _ in range(B):
+            xs, ys = [], []
+            for P in Ps:
+                chosen = [rng.choice(seeds_by_P[P]) for _ in seeds_by_P[P]]
+                vals = [tbl[P][s] for s in chosen]
+                xs.append(P)
+                ys.append(statistics.median(vals))
+            sl = ols_slope(xs, ys)
+            if sl is not None:
+                slopes.append(sl)
+        if not slopes:
+            return None
+        slopes.sort()
+        lo = slopes[int(0.025 * (len(slopes) - 1))]
+        hi = slopes[int(0.975 * (len(slopes) - 1))]
+        return {"point": ols_slope(Ps, [statistics.median(list(tbl[P].values())) for P in Ps]),
+                "lo": lo, "hi": hi, "B": B}
+    base_ci = boot_slope_ci(base_total_tbl)
+    rho_ci = boot_slope_ci(rho_model_tbl)
+    grows_more_slowly = None
+    if base_ci and rho_ci:
+        # rho grows more slowly than base IC iff rho_ci.hi < base_ci.lo
+        grows_more_slowly = bool(rho_ci["hi"] < base_ci["lo"])
     out["scaling"] = {
         "P": Ps,
         "slope_base_total_vs_P": ols_slope(Ps, arm_series("base", "total")),
         "slope_base_seconds_vs_P": ols_slope(Ps, arm_series("base", "seconds_total")),
         "slope_rho_model_total_vs_P": ols_slope(Ps, [out["sizes"][P].get("rho_model_total") for P in Ps]),
+        "boot_base_total_ci": base_ci,
+        "boot_base_seconds_ci": boot_slope_ci(base_sec_tbl),
+        "boot_rho_model_ci": rho_ci,
+        "rho_model_grows_more_slowly_than_base": grows_more_slowly,
     }
     return out
 
@@ -289,12 +410,92 @@ def fmt_md(out):
             btr=f(r.get("base_total_over_rho")), bsr=f(r.get("base_sec_over_rho_model")),
             ci=f(r.get("comb_improves_base")), li=f(r.get("lp_improves_base"))))
     L.append("")
-    sc = out["scaling"]
-    L.append("## H3 scaling (OLS slope on log P)")
+
+    def f(x, p=3):
+        return "—" if x is None else (f"{x:.{p}g}" if isinstance(x, float) else str(x))
+
+    # Seeds in use and dropped sizes (no-instance / no-recovery rule).
+    L.append("## Seeds in use and dropped sizes (PREREG no-instance/no-recovery rule)")
     L.append("")
-    L.append(f"- base total slope: {sc['slope_base_total_vs_P']}")
-    L.append(f"- base seconds slope: {sc['slope_base_seconds_vs_P']}")
-    L.append(f"- rho model total slope: {sc['slope_rho_model_total_vs_P']}")
+    L.append("| P | seeds with a gated `base` arm |")
+    L.append("|--:|---|")
+    for P in sorted(out.get("seeds_in_use", {})):
+        used = out["seeds_in_use"][P]
+        L.append(f"| {P} | {', '.join(str(s) for s in used) if used else '(none — dropped)'} |")
+    L.append("")
+    for d in out.get("dropped_sizes", []):
+        L.append(f"- **P = {d['P']} dropped**: every arm of every measured and replacement seed "
+                 f"(i=1..3 and i=4..6) reported no verified recovery; reported *not measured*. "
+                 f"Refusal(s): {' / '.join(d['why']) if d['why'] else 'n/a'} `[pcc:unverified]`")
+    L.append("")
+
+    # Explicit H1 / H2 verdicts (the table columns in words).
+    L.append("## H1 lever carry-over (headline) and H2 distance to rho — verdicts")
+    L.append("")
+    for P in sorted(out["sizes"]):
+        r = out["sizes"][P]
+        if not r["arms"].get("base"):
+            continue
+        ci = r.get("comb_improves_base"); li = r.get("lp_improves_base")
+        cr = r.get("comb_total_ratio"); lr = r.get("lp_total_ratio")
+        btr = r.get("base_total_over_rho")
+        L.append(f"- **P={P}** (nb {f(r['arms']['base'].get('nb'))}): "
+                 f"comb {'improves' if ci else 'does not improve'} base "
+                 f"(total ratio {f(cr)}, robust S8/S32 {f(r.get('comb_robust'))}); "
+                 f"lp {'improves' if li else 'does not improve'} base (total ratio {f(lr)}); "
+                 f"distance to rho (base total / rho-model) {f(btr)}× "
+                 f"— IC {'above' if (btr and btr > 1) else 'below/at'} matched rho. `[pcc:unverified]`")
+    L.append("")
+
+    # H4 descriptive: where the cost is.
+    L.append("## H4 where the cost is (descriptive; medians over seeds in use)")
+    L.append("")
+    L.append("| P | nb | fb s | fb gops | rel s | rel gops | line smooth rate | LA s | LA mulmods | LA cols | wall s | outside s | e2e s | total |")
+    L.append("|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|")
+    for P in sorted(out["sizes"]):
+        b = out["sizes"][P]["arms"].get("base")
+        if not b:
+            continue
+        L.append("| {P} | {nb} | {fbs} | {fbg} | {rs} | {rg} | {lsr} | {las} | {lam} | {lac} | {w} | {o} | {e} | {t} |".format(
+            P=P, nb=f(b.get("nb")), fbs=f(b.get("fb_seconds")), fbg=f(b.get("fb_group_ops")),
+            rs=f(b.get("rel_seconds")), rg=f(b.get("rel_group_ops")), lsr=f(b.get("line_smooth_rate")),
+            las=f(b.get("la_seconds")), lam=f(b.get("la_mulmods")), lac=f(b.get("la_cols")),
+            w=f(b.get("wall")), o=f(b.get("outside")), e=f(b.get("seconds_total")), t=f(b.get("total"))))
+    L.append("")
+
+    # A/A replay (pass 2 vs pass 1, measured seed 1).
+    aa = out.get("aa_replay", {})
+    L.append(f"## A/A replay — pass 2 vs pass 1 (repeatability, seed {aa.get('seed')})")
+    L.append("")
+    L.append("| P | arm | total identical | group_ops identical | mulmods identical | s(p1) | s(p2) | s ratio p2/p1 |")
+    L.append("|--:|---|:--|:--|:--|--:|--:|--:|")
+    for P in sorted(aa.get("sizes", {})):
+        for arm in ("base", "comb", "lp", "rhop", "rho"):
+            a = aa["sizes"][P].get(arm)
+            if not a:
+                continue
+            L.append("| {P} | {arm} | {ti} | {gi} | {mi} | {s1} | {s2} | {sr} |".format(
+                P=P, arm=arm, ti=a["total_identical"], gi=a["group_ops_identical"],
+                mi=a["mulmods_identical"], s1=f(a["seconds_p1"]), s2=f(a["seconds_p2"]),
+                sr=f(a["seconds_ratio_p2_over_p1"])))
+    L.append("")
+
+    sc = out["scaling"]
+    L.append("## H3 scaling (OLS slope on log q, seed bootstrap 95% CI, B=2000)")
+    L.append("")
+    def ci_str(ci):
+        if not ci:
+            return "—"
+        return f"{f(ci['point'])}  [{f(ci['lo'])}, {f(ci['hi'])}]"
+    L.append(f"- base total slope: {ci_str(sc.get('boot_base_total_ci'))}")
+    L.append(f"- base seconds slope: {ci_str(sc.get('boot_base_seconds_ci'))}")
+    L.append(f"- rho model total slope: {ci_str(sc.get('boot_rho_model_ci'))}")
+    gms = sc.get("rho_model_grows_more_slowly_than_base")
+    if gms is True:
+        L.append("- **rho model grows more slowly than base IC** (its CI upper end is below base IC's CI lower end): "
+                 "the distance to rho widens with size. `[pcc:unverified]`")
+    elif gms is False:
+        L.append("- the base-IC and rho-model scaling CIs overlap; \"grows more slowly\" is **not** stated. `[pcc:unverified]`")
     L.append("")
     return "\n".join(L)
 

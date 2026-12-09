@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261208T0456Z-hec-profile-fastplaces",
+  "latest_record": "20261208T2338Z-pq-diem-line-ic",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 57,
+    "measured": 58,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -5199,6 +5199,151 @@
       ],
       "problem": "ic:mitm-coset-filter:char2-koblitz",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 131.0,
+      "latest": 131.0,
+      "latest_derived": {},
+      "metric": "base_end_to_end_seconds_p40009",
+      "points": [
+        {
+          "commit": "e0801d8ff111",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261208T2338Z-pq-diem-line-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
+          "value": 131.0
+        }
+      ],
+      "problem": "ic:pq-diem-line-e2e",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 18799360190.0,
+      "latest": 18799360190.0,
+      "latest_derived": {},
+      "metric": "base_total_fmul_p40009",
+      "points": [
+        {
+          "commit": "e0801d8ff111",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261208T2338Z-pq-diem-line-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
+          "value": 18799360190.0
+        }
+      ],
+      "problem": "ic:pq-diem-line-e2e",
+      "unit": "fmul"
+    },
+    {
+      "better": "higher",
+      "first": 1.99,
+      "latest": 1.99,
+      "latest_derived": {},
+      "metric": "base_total_log_slope_vs_q",
+      "points": [
+        {
+          "commit": "e0801d8ff111",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 4,
+          "record": "20261208T2338Z-pq-diem-line-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.9,
+            2.01
+          ],
+          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
+          "value": 1.99
+        }
+      ],
+      "problem": "ic:pq-diem-line-e2e",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 133.3,
+      "latest": 133.3,
+      "latest_derived": {
+        "value_over_reference": 133.3
+      },
+      "metric": "base_total_over_matched_rho_model_p40009",
+      "points": [
+        {
+          "commit": "e0801d8ff111",
+          "date": "2026-12-09",
+          "derived": {
+            "value_over_reference": 133.3
+          },
+          "n": 3,
+          "record": "20261208T2338Z-pq-diem-line-ic",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
+          "value": 133.3
+        }
+      ],
+      "problem": "ic:pq-diem-line-e2e",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "comb_total_ratio_vs_base_p40009",
+      "points": [
+        {
+          "commit": "e0801d8ff111",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261208T2338Z-pq-diem-line-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:pq-diem-line-e2e",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "lp_total_ratio_vs_base",
+      "points": [
+        {
+          "commit": "e0801d8ff111",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 12,
+          "record": "20261208T2338Z-pq-diem-line-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:pq-diem-line-e2e",
+      "unit": "ratio"
     },
     {
       "better": "higher",
