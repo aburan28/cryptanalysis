@@ -127,6 +127,7 @@ them; `records=fail` additionally holds the other 15.
 
 ## Resolution and history
 
+- 2026-12-08 (post-script, 00:0x UTC): **the queue was processed without the ruleset being fixed** — the owner's tooling woke at 23:37 UTC and merged #2502–#2538 (~20 PRs, incl. the whole cipher stack and the two diagnosis records) within ~2.5 hours, via merges that did not wait for the red/failing `records` check or the absent `gate` context (the same bypass behavior as #2500's 10:43 merge; the required contexts `store`/`gate`/`records` are unchanged, and a ruleset re-save at 00:05:39 UTC did not alter them). The registry-coverage guard (#2538, merged) confirms 40/40 modules registered on the merged `main`. **This record's two conditions therefore stand unmet but unblocked-in-practice**: the `gate` context is still ungeneratable by any workflow (the ruleset misconfiguration persists), and the `records` debt (706 raw-file-missing failures across the 8 records) is still red repo-wide — both remain owner decisions, now about hygiene rather than about landing work. The queue-processed event and the bypass observation are recorded in the 2026-12-08 session log.
 - 2026-12-08: recorded by the cipher-registry OpenCode session while tracking
   the 29-PR queue (tooling idle since 10:51 UTC). **Correction of an earlier
   claim**: the session's earlier conclusion "the `records` gate is non-required
