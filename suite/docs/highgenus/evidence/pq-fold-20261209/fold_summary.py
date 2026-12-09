@@ -317,7 +317,7 @@ def fmt_md(out):
     L += ["## H1 — ablation: what the existing default-ON fold buys vs --no-fold (medians)",
           "",
           "The fold is default-ON in the shipped engine (Amendment 1): this is a mechanism/ablation measurement of what the fold buys, NOT an",
-          "improvement over the baseline of record (the default/folded config). `fold reduces` means folded total+seconds below --no-fold.",
+          "improvement over the baseline of record (the default/folded config). `fold reduces` means folded total+seconds below --no-fold. `[pcc:unverified]`",
           "",
           "| model:P | m | nb | fold/nofold cols | fold/nofold mulmods | fold/nofold total | seeds lower | fold reduces (ablation)? | robust? |",
           "|---|--:|--:|--:|--:|--:|--:|:--|:--|"]
