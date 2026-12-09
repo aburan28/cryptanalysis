@@ -1,0 +1,18 @@
+{
+  "track": "Track 2 Part 1: 768-Bit P-256 Teichmuller Homomorphism & Exact Deuring-Finotti Canonical CM Lift Audit",
+  "p256_768bit_teichmuller": {
+    "modulus_bits": 768,
+    "homomorphism_2G_plus_5G_minus_7G_x_residual": 0,
+    "homomorphism_2G_plus_5G_minus_7G_y_residual": 0,
+    "order_n256_x_residual": 0,
+    "order_n256_y_residual": 0,
+    "tau_G_x1_hex_prefix": "0xbf913c89cf8b30c3",
+    "tau_G_x2_hex_prefix": "0xe28405c61f704586"
+  },
+  "finotti_canonical_lift_sweep": [
+    {"p": 11, "b0": 1, "n": 17, "b1_can_polmodular": 8, "argmin_deg_b1": 6, "deg_interp_canonical": 10, "deg_interp_noncanonical": 10, "zero_witt_rational_pts": 0},
+    {"p": 17, "b0": 3, "n": 23, "b1_can_polmodular": 1, "argmin_deg_b1": 6, "deg_interp_canonical": 16, "deg_interp_noncanonical": 16, "zero_witt_rational_pts": 2},
+    {"p": 23, "b0": 8, "n": 31, "b1_can_polmodular": 21, "argmin_deg_b1": 17, "deg_interp_canonical": 22, "deg_interp_noncanonical": 22, "zero_witt_rational_pts": 2},
+    {"p": 31, "b0": 6, "n": 41, "b1_can_polmodular": 2, "argmin_deg_b1": 5, "deg_interp_canonical": 30, "deg_interp_noncanonical": 30, "zero_witt_rational_pts": 0}
+  ]
+}
