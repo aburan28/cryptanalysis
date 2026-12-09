@@ -1,0 +1,83 @@
+# Resume: cryptanalysis @ claude/pq-diem-lines-20261208
+
+## Goal
+Lever 5 of 8 of the owner's parallel "All in parallel" programme (2026-12-08).
+ACTIVE effort now: successor study (a) `pq-fold-20261209` — the
+superelliptic-quartic automorphism fold (y→ζy) measured against the unfolded
+(--no-fold) line index calculus, on Picard (m=3) and quartic-y4 (m=4) curves.
+Orchestrator (session_01QejjAy9AkPZSfCDyU8LyWR) gave GO on (a) 2026-12-09 and
+HELD (b) the reduced-base GTTD double-large-prime. Owner criterion: every
+verified, measured improvement over the unfolded baseline is a success; a
+null/negative is reported faithfully; distance to rho is the distance remaining.
+
+PREDECESSOR (DONE): `pq-diem-20261208` plane-quartic Diem line IC measurement —
+faithful NULL (comb/lp/fast-places don't carry over; IC 27–133× above matched
+rho; Θ(q²)). Committed e7efec724 + 281be560; bench record closed (clean);
+independent fact-check passed. Draft PR blocked by the push block (below).
+
+## Lead / hypothesis
+The automorphism fold is ALREADY implemented in the engine (`--no-fold` toggles
+it; default ON; `y→ζy` on superelliptic quartics) — NO new engine code needed.
+Scratch feasibility (seed 5 + study-seed spot check, scratch not evidence):
+- Fold groups factor-base places into σ-orbits → LA columns ÷m EXACTLY (picard
+  ÷3: 345/1034, 681/2043, 1329/3983; quartic-y4 ÷4: 256/1024). E0 holds (same
+  recovered log, n, factor_base.size, lines.smooth, LA rows_in; fold changes
+  ONLY columns_in, mulmods, group_ops, field_ops, timings).
+- The improvement GROWS with size: picard folded/nofold LA mulmods ÷2.9→÷4.0;
+  end-to-end total ÷1.06 (p=2011) → ÷1.26 (4021) → ÷2.13 (8011); S8 ÷1.04→÷1.84;
+  S32 ÷1.02→÷1.47. Small sizes barely move (relation-collection field muls, which
+  the fold doesn't touch, dominate); as size grows the Θ(q²) LA overtakes them.
+  So this is a LIKELY POSITIVE (measured improvement over the unfolded baseline).
+- The null study's ladder CANNOT be reused: fold needs p≡1 mod m, and the null
+  primes are mostly p≢1 mod m (fold inert) or don't plant for these models
+  (auto-order → lattice path, LATTICE_FB_CAP=2000 < places, refused). Flagged to
+  the orchestrator; proceeding with the feasible ladders below.
+
+## Spec
+`suite/docs/highgenus/evidence/pq-fold-20261209/` — PREREG.md FROZEN (commit
+966bfecb1; prose-lint clean), runner `fold_ab.sh`, summarizer `fold_summary.py`.
+Binary `suite/target/release/ca-ic` (blake3 9d2045e2…0d614e, same as the null
+study — no engine change). Master 0xad32900a3440df82.
+Ladders: picard {1009,2011,4021,6007,8011} (p≡1 mod3); quartic-y4 {1009}
+single-point (p≡1 mod4; 2017/4001/8009 refuse to plant).
+Measured seeds 269372172, 3450205160, 3905605652 (replacements 2111776756,
+894713461, 3429565054); pilot 3530196161, 3314252725, 50053821.
+Arms: nofold (baseline), fold (treatment), rhop, rho. E0 over fold/nofold
+EXCLUDES columns_in. Primary = counted units (total, S8, S32, LA cols/rows);
+wall secondary with per-cell loadavg (7 sibling sessions share the host).
+
+## State
+ACTIVE line committed (4c568906e). PREREG+runner+summarizer frozen (966bfecb1).
+All 5 picard sizes + quartic-y4 1009 plant at study seed 269372172 (verified).
+NEXT IMMEDIATE: benchrec init → checkpoint → pilot (seed 3530196161, a subset)
+→ measured grid → summarizer/README/PDF/raw/close → independent fact-check.
+No measured run yet. Bench record: NOT yet initialised at this checkpoint.
+
+## Next steps
+1. `tools/benchrec.py init --slug pq-fold-line-ic --problem ic:pq-fold-e2e`.
+2. Checkpoint (this file) before runs; report frozen PREREG hash to orchestrator.
+3. Pilot: `LADDER="picard:2011 quartic-y4:1009" SEEDS=3530196161 REPLAY_SEEDS= bash fold_ab.sh out/pilot`; `fold_summary.py measured out/pilot --test-seeds 3530196161` parses + E0 PASS.
+4. Measured grid: `bash fold_ab.sh out/measured` (serial, restart-safe; relaunch at each container restart). Then A/A replay is pass 2 (seed 1), built into the runner.
+5. `fold_summary.py measured out/measured --json ... --md ...` (+ --as-frozen); README with H1-H4 verdicts + disclosures; 1-page PDF (adapt null study make_visuals.py); raw archive (<64 KiB); close bench record; regenerate progress.
+6. Independent fact-check subagent recomputes from raw; fix findings.
+7. Report pilot result then final verdict to orchestrator. Draft PR + evidence PR once push is enabled.
+
+## Runs in flight
+none (feasibility probes done; grid not yet launched).
+
+## BLOCKER (push; programme-wide, unchanged from the null study)
+Cannot push the branch or open the draft PR: benchrec pre-push hook refuses
+every push (706 pre-existing benchrec problems on main — invalid ARTIFACTS_AWS_*
+S3 token; MY records validate clean), and BENCHREC_SKIP is auto-mode-classifier
+denied. No workaround used (orchestrator-confirmed). Durability via the git
+checkpoint ref refs/heads/checkpoints/cryptanalysis/claude__pq-diem-lines-20261208.
+ACTIVE-line/draft-PR-first could not be done; recorded. research-kb MCP
+unreachable + ecdb 403 → no novelty claims.
+
+## Stop and success conditions
+Stop after the fold measured stage + independent fact-check, with the evidence
+PR queued for when push is enabled. Success: the fold measurement is frozen,
+verified, robust at the reachable picard sizes with its rho distance reported,
+and the fold's improvement over the unfolded baseline reported if achieved
+(likely, per feasibility) else the null reported faithfully. Then await the
+orchestrator on successor (b) (reduced-base GTTD DLP, needs new Rust).
