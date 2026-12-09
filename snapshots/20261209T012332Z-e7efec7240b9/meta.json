@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/pq-diem-lines-20261208",
+  "branch_key": "claude__pq-diem-lines-20261208",
+  "head": "e7efec7240b9da96ace2d37f77a82110a6421a75",
+  "upstream": "",
+  "unpushed_commits": 6,
+  "worktree": "/home/user/cryptanalysis",
+  "host": "vm",
+  "user": "root",
+  "created_utc": "20261209T012332Z",
+  "stamp": "20261209T012332Z-e7efec7240b9",
+  "session": "e4962272-d012-5d9f-903a-eaa19fbbad78",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__pq-diem-lines-20261208:snapshots/20261209T012332Z-e7efec7240b9/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__pq-diem-lines-20261208/20261209T012332Z-e7efec7240b9",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__pq-diem-lines-20261208:snapshots/20261209T012332Z-e7efec7240b9/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__pq-diem-lines-20261208"
+  }
+}
