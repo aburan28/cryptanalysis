@@ -27,24 +27,27 @@ replay `fastsmooth_replay_check.py`, visuals `make_visuals.py`. Master seed 0xa3
 2495363210, 488815667. Sizes nb 40, 44, 48, 52 (walk at 40, 44).
 
 ## State
-Done: implementation (builds clean), unit test `is_1_smooth_fast_matches_is_smooth` (passes), clippy clean on the
-five touched files, scratch E0 pairs at nb 40 and 48 seed 7 (E0 held by hand; total 0.867 / 0.827, seconds 0.823 /
-0.911), PREREG frozen, runner + summarizer + replay + visuals committed. Not yet: bench record init, pilot (harness
-check), measured grid, A/A replay pass, evidence README, visuals PDF, raw archive, close record, fact-check, PR.
+DONE (2026-12-09, commit 6b6809d7a): full measured grid (112 cells, 3 seeds x nb 40/44/48/52, serial, exit 0, no
+errors), summarizer (summary.json/tables.md + .frozen), A/A replay (replay.json/replay.md), visuals
+(fastsmooth-chart.svg, report.pdf), README with PREREG-worded verdicts + disclosures, raw archive
+fastsmooth-runs.tar.gz (46 KiB < 64 KiB), bench record closed `measured` (one representative cell recorded under
+`benchrec.py run` for the command provenance), progress report regenerated, ACTIVE line ticked. pcc lint-prose
+clean on README/PREREG and on the PR body. Results: E0 identity holds in ALL 36 measured + 20 replay pairs
+(output bit-identical); measured improvement on f14 (nb52 total 0.828 / wall 0.762 / relmul 0.800 / e2e 0.808,
+robust) and f2; walk arm NULL (total 0.995/0.999, P7 failed, reported faithfully). H4 slopes overlap -> constant
+factor, not asymptotic. PR body staged at /tmp/claude-0/s/997103570685/scratchpad/PR_BODY.md (lint-clean, has the
+Run report with the 5-row claude-opus-4-8 run-hash table).
 
 ## Next steps
-1. `python3 tools/benchrec.py init --slug hec-fastsmooth-fastsmooth --problem hec-genus3-ic` and `export BENCHREC=<record>`.
-2. Pilot: `NBS="40 48 52" SEEDS=3391574776 REPLAY_SEEDS= bash suite/docs/highgenus/evidence/hec-fastsmooth-20261208/fastsmooth_ab.sh <out>/pilot`,
-   then `python3 -I .../fastsmooth_summary.py measured <out>/pilot --test-seeds 3391574776`.
-3. Measured: `bash .../fastsmooth_ab.sh <out>/measured` (serial, nothing else running), then
-   `python3 -I .../fastsmooth_summary.py measured <out>/measured --json summary.json --md tables.md` and `--as-frozen`.
-4. `python3 -I .../fastsmooth_replay_check.py <out>/measured --json replay.json --md replay.md`;
-   `python3 .../make_visuals.py summary.json replay.json fastsmooth-chart.svg report.pdf`.
-5. README (verdicts in the PREREG wording, distance to rho), archive the raw JSONs (< 64 KiB or ask for the
-   large-file-ok label), `benchrec.py add-raw` + `close`, tick the ACTIVE line, evidence PR (ready), fact-check.
+1. Independent fact-check subagent running (recomputes from raw JSONs); apply any discrepancy it reports.
+2. HOLD for push permission (parent will signal). The draft-PR-first step was blocked by the push block (see
+   BLOCKER); report that in the PR body (done) and README (done).
+3. When push is allowed: push branch, open the PR with /tmp/claude-0/s/997103570685/scratchpad/PR_BODY.md, then
+   message the parent (session_01QejjAy9AkPZSfCDyU8LyWR) with the PR number, verdict and key ratios.
 
 ## Runs in flight
-none
+Independent fact-check subagent (general-purpose, agentId a33e8f259e6319602); recomputes headline numbers + E0
+from the raw JSONs in /tmp/claude-0/s/997103570685/scratchpad/fsout/measured/.
 
 ## Stop and success conditions
 Stop after the measured stage and the evidence PR. Success: PREREG H1 holds and is robust at the registered sizes;
