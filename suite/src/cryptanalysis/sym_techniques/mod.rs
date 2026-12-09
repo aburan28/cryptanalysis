@@ -27,6 +27,17 @@ pub mod impossible;
 pub mod zero_correlation;
 // WP3: Demirci-Selcuk delta-set meet-in-the-middle cost table.
 pub mod mitm;
+// Algebraic-degree structure + XSL linearisation feasibility
+// (Courtois-Pieprzyk ASIACRYPT 2002): the structural screen from the
+// plan's technique-panel gap list / DEFERRED D-9.
+pub mod algebraic;
+// Slide-attack structure detection (Biryukov-Shamir): repeated round
+// functions + self-similar key schedule, checked off the IR.
+pub mod slide;
+// Truncated-differential activity screen (Knudsen FSE 1995): possibility-
+// mask propagation + single-bit-difference screening from the plan's
+// technique-panel gap list / DEFERRED D-9.
+pub mod truncated;
 // WP4: ARX techniques (differential-linear, PNB, rotational).
 pub mod arx;
 // WP5: hash techniques (local collisions, Merkle-Damgard generic attacks).
@@ -63,6 +74,16 @@ pub enum TechniqueId {
     Boomerang,
     /// Rectangle attack (chosen plaintext only).
     Rectangle,
+    /// `algebraic`: algebraic-degree bounds + XSL linearisation
+    /// feasibility (Courtois-Pieprzyk structural screen).
+    AlgebraicXsl,
+    /// `slide`: repeated round functions + self-similar key schedule
+    /// (Biryukov-Shamir structure detection).
+    Slide,
+    /// `truncated`: truncated-differential activity screen
+    /// (Knudsen FSE 1995: possibility-mask propagation + active-S-box
+    /// counts over the single-bit-difference sample).
+    TruncatedDifferential,
     /// `arx::diff_linear`: differential-linear analysis of ARX layers.
     ArxDiffLinear,
     /// `arx::pnb`: probabilistic neutral bits for ARX permutations.
@@ -79,7 +100,7 @@ pub enum TechniqueId {
 
 impl TechniqueId {
     /// Every identifier, in declaration order.
-    pub const ALL: [TechniqueId; 18] = [
+    pub const ALL: [TechniqueId; 21] = [
         TechniqueId::SboxAnalysis,
         TechniqueId::DifferentialTrails,
         TechniqueId::LinearTrails,
@@ -92,6 +113,9 @@ impl TechniqueId {
         TechniqueId::DeltaSetMitm,
         TechniqueId::Boomerang,
         TechniqueId::Rectangle,
+        TechniqueId::AlgebraicXsl,
+        TechniqueId::Slide,
+        TechniqueId::TruncatedDifferential,
         TechniqueId::ArxDiffLinear,
         TechniqueId::ArxPnb,
         TechniqueId::ArxRotational,
@@ -115,6 +139,9 @@ impl TechniqueId {
             TechniqueId::DeltaSetMitm => "delta_set_mitm",
             TechniqueId::Boomerang => "boomerang",
             TechniqueId::Rectangle => "rectangle",
+            TechniqueId::AlgebraicXsl => "algebraic_xsl",
+            TechniqueId::Slide => "slide",
+            TechniqueId::TruncatedDifferential => "truncated_differential",
             TechniqueId::ArxDiffLinear => "arx_diff_linear",
             TechniqueId::ArxPnb => "arx_pnb",
             TechniqueId::ArxRotational => "arx_rotational",
@@ -235,6 +262,18 @@ pub fn applicable_techniques(p: &Primitive) -> Vec<TechniqueId> {
     }
     if p.block_bits > 0 {
         out.push(Rectangle);
+    }
+    if !p.rounds.is_empty() {
+        // The algebraic screen is structural: it applies to every
+        // described primitive (the lane itself refuses the structures
+        // it cannot bound — non-square lookups, dynamic addressing).
+        out.push(AlgebraicXsl);
+        // The truncated-differential screen shares the same structural
+        // applicability and the same refusals.
+        out.push(TruncatedDifferential);
+    }
+    if p.num_rounds() >= 2 {
+        out.push(Slide);
     }
     if f.has_arx {
         out.push(ArxDiffLinear);

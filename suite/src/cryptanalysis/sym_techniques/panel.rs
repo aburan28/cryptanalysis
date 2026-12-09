@@ -1256,6 +1256,61 @@ impl Technique for ArxRxTechnique {
 /// the panel measures it (expected hits at least `2^RX_MIN_HIT_BITS`).
 const RX_MIN_HIT_BITS: f64 = 4.0;
 
+// ── Slide ────────────────────────────────────────────────────────────────
+
+/// Longest key-schedule period the slide check searches for.
+const SLIDE_MAX_PERIOD: usize = 64;
+
+/// Slide-attack structure detection ([`slide::analyze`](super::slide::analyze)):
+/// repeated round functions (round skeletons equal modulo round-key
+/// indices) plus the smallest observed key-schedule period. The full
+/// Biryukov–Shamir slide attack needs both; repetition alone (AES,
+/// Kuznyechik) is reported as such. A structural observation under the
+/// tested key, not a key recovery.
+pub struct SlideTechnique;
+
+impl Technique for SlideTechnique {
+    fn id(&self) -> TechniqueId {
+        TechniqueId::Slide
+    }
+    fn title(&self) -> String {
+        "Slide structure".into()
+    }
+    fn run(&self, p: &Primitive, budget: &Budget) -> TechniqueResult {
+        let id = self.id();
+        guarded(id, p, || {
+            let key = budget
+                .key
+                .clone()
+                .unwrap_or_else(|| crate::cryptanalysis::sym_bridge::default_key(p));
+            let report = super::slide::analyze(p, &key, SLIDE_MAX_PERIOD);
+            let n = p.key_schedule.num_round_keys();
+            let rkb = p.key_schedule.round_key_bits();
+            result(
+                id,
+                p,
+                Cost {
+                    data: 0,
+                    time_evals: 1, // one schedule expansion; the rest is comparison
+                    memory: (n * rkb / 8) as u64,
+                },
+                json!({
+                    "status": "ok",
+                    "rounds": report.rounds,
+                    "distinct_skeletons": report.distinct_skeletons,
+                    "adjacent_equivalent_pairs": report.adjacent_equivalent_pairs.len(),
+                    "longest_adjacent_run": report.longest_adjacent_run,
+                    "largest_equivalence_class": report.largest_equivalence_class,
+                    "key_schedule_period": report.period,
+                    "slide_structure": report.slide_structure,
+                    "note": "structural observation under the tested key; the full slide attack needs repetition and a short period",
+                }),
+                false,
+            )
+        })
+    }
+}
+
 // ── Hash ────────────────────────────────────────────────────────────────
 
 fn params_of(f: Sha2Family) -> Option<Sha2Params> {
@@ -1440,6 +1495,110 @@ impl Technique for HashMdGenericTechnique {
     }
 }
 
+// ── Algebraic degree / XSL ────────────────────────────────────────────────
+
+/// Algebraic-degree structure + XSL linearisation feasibility
+/// ([`algebraic::analyze`](super::algebraic::analyze)): sound upper
+/// bounds on the algebraic degree of every state bit, propagated
+/// through the description (exact S-box ANF degrees, carry/product/
+/// composition bounds, schedule degrees for `Nonlinear` key schedules),
+/// with the XSL regime the final bound implies. A structural screen —
+/// a low bound is the meaningful signal; a saturated bound is
+/// inconclusive, and neither claims security.
+pub struct AlgebraicXslTechnique;
+
+impl Technique for AlgebraicXslTechnique {
+    fn id(&self) -> TechniqueId {
+        TechniqueId::AlgebraicXsl
+    }
+    fn title(&self) -> String {
+        "Algebraic degree / XSL".into()
+    }
+    fn run(&self, p: &Primitive, _budget: &Budget) -> TechniqueResult {
+        let id = self.id();
+        guarded(id, p, || {
+            if let Some(reason) = super::algebraic::refusal(p) {
+                return unsupported(id, p, reason);
+            }
+            let report = super::algebraic::analyze(p);
+            result(
+                id,
+                p,
+                Cost {
+                    data: 0,
+                    time_evals: 1, // one structural pass; S-box ANF degrees are table computations
+                    memory: (p.state_bits() * 4) as u64,
+                },
+                json!({
+                    "status": "ok",
+                    "rounds": report.rounds,
+                    "cap": report.cap,
+                    "sbox_degrees": report.sbox_degrees,
+                    "per_round_max_degree": report.per_round_max_degree,
+                    "final_max_degree": report.final_max_degree,
+                    "saturated": report.saturated,
+                    "xsl_regime": report.regime.as_str(),
+                    "note": "sound over-approximation of the algebraic degree bounds; a low bound is the meaningful signal, a saturated bound is inconclusive — no claim about security",
+                }),
+                false,
+            )
+        })
+    }
+}
+
+// ── Truncated differential ────────────────────────────────────────────────
+
+/// Truncated-differential activity screen
+/// ([`truncated::analyze`](super::truncated::analyze)): sound
+/// possibility-mask propagation through the description (S-box
+/// avalanche conservatism, GF(2)-linear row support, carry prefix ORs,
+/// rotation/multiplication saturation) screened over the exhaustive
+/// single-bit input-difference sample, reporting the minimum total
+/// active-S-box count, the minimum final activity, and the argmin
+/// pattern's per-round profile. An indicator, not a proof: a HIGH
+/// minimum active-S-box count is the meaningful signal; unstructured
+/// multi-bit differences may do better than the sample.
+pub struct TruncatedDifferentialTechnique;
+
+impl Technique for TruncatedDifferentialTechnique {
+    fn id(&self) -> TechniqueId {
+        TechniqueId::TruncatedDifferential
+    }
+    fn title(&self) -> String {
+        "Truncated differential".into()
+    }
+    fn run(&self, p: &Primitive, _budget: &Budget) -> TechniqueResult {
+        let id = self.id();
+        guarded(id, p, || {
+            if let Some(reason) = super::truncated::refusal(p) {
+                return unsupported(id, p, reason);
+            }
+            let report = super::truncated::analyze(p);
+            result(
+                id,
+                p,
+                Cost {
+                    data: 0,
+                    time_evals: 1, // one structural pass per pattern; no primitive evaluation
+                    memory: (p.state_bits() / 8) as u64,
+                },
+                json!({
+                    "status": "ok",
+                    "rounds": report.rounds,
+                    "patterns": report.patterns,
+                    "min_active_sboxes": report.min_active_sboxes,
+                    "min_final_activity": report.min_final_activity,
+                    "argmin_pattern_bit": report.argmin_pattern_bit,
+                    "per_round_activity": report.per_round_activity,
+                    "saturated_patterns": report.saturated_patterns,
+                    "note": "possibility-mask screen over the single-bit-difference sample; a high minimum active-S-box count is the meaningful signal, unstructured differences may do better — no claim about security",
+                }),
+                false,
+            )
+        })
+    }
+}
+
 /// The panel's work-package techniques, in report order.
 pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
     vec![
@@ -1456,8 +1615,11 @@ pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
         Box::new(ArxPnbTechnique),
         Box::new(ArxRotationalTechnique),
         Box::new(ArxRxTechnique),
+        Box::new(SlideTechnique),
         Box::new(HashLocalCollisionTechnique),
         Box::new(HashMdGenericTechnique),
+        Box::new(AlgebraicXslTechnique),
+        Box::new(TruncatedDifferentialTechnique),
     ]
 }
 

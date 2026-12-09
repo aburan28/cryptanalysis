@@ -23,6 +23,7 @@
 //! | `speck64-128`, `speck128-128`, `speck128-256` (`-Nr`) | Speck |
 //! | `simon64-128`, `simon128-128`, `simon128-256` (`-Nr`) | Simon |
 //! | `chacha8`, `chacha12`, `chacha20` | ChaCha block function |
+//! | `salsa20` | Salsa20/20 block function |
 //! | `chacha-w8-Nr`, `chacha-w16-Nr`, `chacha-w32-Nr` | reduced-width ChaCha with `N` single rounds |
 //! | `sha256`, `sha256-Nsteps` (1..=64) | SHA-256 compression, first `N` steps; the "key" is the 512-bit message block |
 //!
@@ -65,9 +66,11 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-    aes128, aes_ext, aria, ascon, blake2s, camellia, chacha, des, feal8, gift, hight, kasumi,
-    keccak, kuznyechik, magma, misty1, present128, present80, rc5, seed, serpent, sha1_compress,
-    sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish256, toyspn,
+    aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia,
+    cast5, chacha, des, des3, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, lucifer,
+    magma, mars, misty1, present128, present80, rc4, rc5, rc6, safer, salsa20, seed, serpent,
+    sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, tea,
+    threefish1024, threefish256, threefish512, toyspn, trivium, twofish, xtea,
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -212,6 +215,9 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
     // Fixed names first.
     match name {
         "aes128" => return Some((aes128::aes128(), vec![0u8; 16])),
+        "aegis256" => return with_default(aegis256::aegis256()),
+        "aegis128l" => return with_default(aegis128l::aegis128l()),
+        "aes-round" => return with_default(aes_round::aes_round()),
         "present80" => return with_default(present80::present80()),
         "speck64-128" => return with_default(speck::speck64_128()),
         "speck128-128" => return with_default(speck::speck128_128()),
@@ -227,17 +233,32 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skinny128-128" => return with_default(skinny::skinny128_128()),
         "gift64" => return with_default(gift::gift64()),
         "gift128" => return with_default(gift::gift128()),
+        "grain" => return with_default(grain::grain()),
         "hight" => return with_default(hight::hight()),
+        "idea" => return with_default(idea::idea()),
         "seed" => return with_default(seed::seed()),
         "rc5" => return with_default(rc5::rc5()),
+        "safer64" => return with_default(safer::safer64()),
+        "cast5" => return with_default(cast5::cast5()),
         "kasumi" => return with_default(kasumi::kasumi()),
         "serpent128" | "serpent128-repo" => return with_default(serpent::serpent128()),
         "sm4" => return with_default(sm4::sm4()),
         "square" => return with_default(square::square()),
+        "rc4" => return with_default(rc4::rc4()),
         "threefish256" => return with_default(threefish256::threefish256()),
+        "rc6" => return with_default(rc6::rc6()),
+        "trivium" => return with_default(trivium::trivium()),
+        "threefish1024" => return with_default(threefish1024::threefish1024()),
+        "threefish512" => return with_default(threefish512::threefish512()),
+        "salsa20" => return with_default(salsa20::salsa20()),
+        "twofish128" => return with_default(twofish::twofish128()),
+        "tea" => return with_default(tea::tea()),
+        "xtea" => return with_default(xtea::xtea()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
+        "lucifer" => return with_default(lucifer::lucifer()),
         "magma" => return with_default(magma::magma()),
+        "mars" => return with_default(mars::mars()),
         "sha3-256" => return with_default(keccak::sha3_256_block()),
         "ascon-p" => return with_default(ascon::ascon_p12()),
         "simon32-64" => return with_default(simon::simon32_64()),
@@ -249,6 +270,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "aes256" => return Some((aes_ext::aes256(), default_key_bytes(32))),
         "sha1" => return with_default(sha1_compress::sha1_compress()),
         "des" => return with_default(des::des()),
+        "des3" => return with_default(des3::des3()),
         "feal8" | "feal-8" => return with_default(feal8::feal8()),
         "aria128" => return with_default(aria::aria128()),
         "camellia128" => return with_default(camellia::camellia128()),
@@ -256,6 +278,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skipjack" => return with_default(skipjack::skipjack()),
         "skinny64-64" => return with_default(skinny::skinny64_64()),
         "blake2s" => return with_default(blake2s::blake2s_compress()),
+        "blowfish" => return with_default(blowfish::blowfish()),
         _ => {}
     }
     let (base, n, unit) = split_suffix(name)?;
@@ -988,27 +1011,12 @@ mod tests {
         ];
         /// Modules whose arms arrive with unmerged lineage PRs — skipped
         /// with a note; remove the entry when the PR lands (the test prints
-        /// a reminder once the arm resolves).
-        const PENDING: &[(&str, &str)] = &[
-            ("aegis", "#2527/#2528"),
-            ("blowfish", "#2531"),
-            ("cast5", "#2503"),
-            ("des3", "#2508"),
-            ("grain", "#2523"),
-            ("idea", "#2516"),
-            ("lucifer", "#2509"),
-            ("mars", "#2524"),
-            ("rc4", "#2530"),
-            ("rc5", "#2502"),
-            ("rc6", "#2521"),
-            ("safer", "#2506"),
-            ("salsa20", "#2510"),
-            ("tea", "#2505"),
-            ("threefish", "#2511/#2513/#2514"),
-            ("trivium", "#2522"),
-            ("twofish", "#2507"),
-            ("xtea", "#2504"),
-        ];
+        /// a reminder once the arm resolves). All 18 entries were cleared
+        /// 2026-12-08 16:0x UTC, when the owner tooling processed the queue
+        /// (#2502–#2531 all merged within ~2.5 hours of waking at 23:37 UTC);
+        /// the guard is fully strict again — every mapped module's arms are
+        /// checked on every run.
+        const PENDING: &[(&str, &str)] = &[];
         /// Non-cipher modules: modes/MACs/utilities, outside the registry's
         /// block-cipher scope.
         const NON_CIPHER: &[&str] = &["aes_cbc", "cmac", "pmac", "visualize", "mod"];

@@ -135,13 +135,21 @@ impl Circuit<'_> {
     }
     fn shr(x: &Word, k: usize) -> Word {
         let w = x.len();
-        (0..w).map(|i| if i + k < w { x[i + k] } else { FALSE }).collect()
+        (0..w)
+            .map(|i| if i + k < w { x[i + k] } else { FALSE })
+            .collect()
     }
     fn xor3w(&mut self, x: &Word, y: &Word, z: &Word) -> Word {
-        (0..x.len()).map(|i| self.b.xor3(x[i], y[i], z[i])).collect()
+        (0..x.len())
+            .map(|i| self.b.xor3(x[i], y[i], z[i]))
+            .collect()
     }
     fn big_sigma(&mut self, x: &Word, r: [usize; 3]) -> Word {
-        let (a, b, c) = (Self::rotr(x, r[0]), Self::rotr(x, r[1]), Self::rotr(x, r[2]));
+        let (a, b, c) = (
+            Self::rotr(x, r[0]),
+            Self::rotr(x, r[1]),
+            Self::rotr(x, r[2]),
+        );
         self.xor3w(&a, &b, &c)
     }
     fn small_sigma(&mut self, x: &Word, r: [usize; 3]) -> Word {
@@ -185,7 +193,16 @@ impl Circuit<'_> {
         let s = self.add(&s, &k);
         let wt = self.sub(&t1, &s);
         (
-            [na.clone(), a.clone(), b.clone(), c.clone(), ne, e.clone(), f.clone(), g.clone()],
+            [
+                na.clone(),
+                a.clone(),
+                b.clone(),
+                c.clone(),
+                ne,
+                e.clone(),
+                f.clone(),
+                g.clone(),
+            ],
             wt,
         )
     }
@@ -214,7 +231,16 @@ impl Circuit<'_> {
         let t2 = self.add(&big0, &maj);
         let na = self.add(&t1, &t2);
         let ne = self.add(d, &t1);
-        [na, a.clone(), b.clone(), c.clone(), ne, e.clone(), f.clone(), g.clone()]
+        [
+            na,
+            a.clone(),
+            b.clone(),
+            c.clone(),
+            ne,
+            e.clone(),
+            f.clone(),
+            g.clone(),
+        ]
     }
 }
 
@@ -256,7 +282,10 @@ pub fn encode(p: &Sha2Params, spec: &StructuredSpec, with_diff_vars: bool) -> En
     assert_eq!(p.w, 32, "direct circuit is written for 32-bit words");
     let n = spec.steps;
     assert!((1..=64).contains(&n));
-    assert!(spec.diff_words.iter().all(|&t| t < n), "diff word beyond the last step");
+    assert!(
+        spec.diff_words.iter().all(|&t| t < n),
+        "diff word beyond the last step"
+    );
     let w = p.w;
     let mut b = CnfBuilder::new();
 
@@ -288,7 +317,11 @@ pub fn encode(p: &Sha2Params, spec: &StructuredSpec, with_diff_vars: bool) -> En
             let na1 = c.b.fresh_vec(w);
             let (s1, wt1) = c.step_from_a(&r1, &na1, t);
             // Message 2: a fresh A where it may differ, else the same.
-            let na2 = if a_free(t) { c.b.fresh_vec(w) } else { na1.clone() };
+            let na2 = if a_free(t) {
+                c.b.fresh_vec(w)
+            } else {
+                na1.clone()
+            };
             let (mut s2, wt2) = c.step_from_a(&r2, &na2, t);
             if !e_free(t) {
                 assert_word_eq(c.b, &s1[4], &s2[4]);
@@ -453,7 +486,9 @@ fn read_solution(enc: &Encoded, model: &[bool], n: usize) -> (SfsCollision, Char
         method: "structured SAT (prescribed difference words, direct CNF)",
     };
     let ch = Characteristic {
-        dw: (0..n).map(|t| word(&enc.w1[t]) ^ word(&enc.w2[t])).collect(),
+        dw: (0..n)
+            .map(|t| word(&enc.w1[t]) ^ word(&enc.w2[t]))
+            .collect(),
         da: enc.a_lits.iter().map(|(x, y)| word(x) ^ word(y)).collect(),
         de: enc.e_lits.iter().map(|(x, y)| word(x) ^ word(y)).collect(),
     };
@@ -569,7 +604,11 @@ pub struct GdTrace {
 /// When every variable is decided a final solve with `final_budget` runs.
 /// The result is sound (every pair is checked by the caller through the IR);
 /// `Unknown` says nothing about existence.
-pub fn structured_gd(p: &Sha2Params, spec: &StructuredSpec, gd: &GdOptions) -> (StructuredReport, GdTrace) {
+pub fn structured_gd(
+    p: &Sha2Params,
+    spec: &StructuredSpec,
+    gd: &GdOptions,
+) -> (StructuredReport, GdTrace) {
     use crate::cryptanalysis::sat::Solver;
     let t0 = Instant::now();
     let n = spec.steps;
@@ -581,29 +620,30 @@ pub fn structured_gd(p: &Sha2Params, spec: &StructuredSpec, gd: &GdOptions) -> (
 
     // Decision stack: (literal committed, taken on Unknown so flippable?)
     let mut stack: Vec<(Lit, bool)> = Vec::new();
-    let build = |decided: &[(Lit, bool)], extra: Option<Lit>, budget: u64, seed: u64| -> Option<Solver> {
-        let mut s = Solver::new(vars);
-        for cl in &enc.builder.clauses {
-            if !s.add_clause(cl.clone()) {
-                return None;
+    let build =
+        |decided: &[(Lit, bool)], extra: Option<Lit>, budget: u64, seed: u64| -> Option<Solver> {
+            let mut s = Solver::new(vars);
+            for cl in &enc.builder.clauses {
+                if !s.add_clause(cl.clone()) {
+                    return None;
+                }
             }
-        }
-        for &(l, _) in decided {
-            if !s.add_clause(vec![l]) {
-                return None;
+            for &(l, _) in decided {
+                if !s.add_clause(vec![l]) {
+                    return None;
+                }
             }
-        }
-        if let Some(l) = extra {
-            if !s.add_clause(vec![l]) {
-                return None;
+            if let Some(l) = extra {
+                if !s.add_clause(vec![l]) {
+                    return None;
+                }
             }
-        }
-        s.conflict_budget = budget;
-        s.set_branch_priority(&enc.diff_vars);
-        s.scramble_saved_phases(seed);
-        s.set_saved_phases(&enc.diff_vars, false);
-        Some(s)
-    };
+            s.conflict_budget = budget;
+            s.set_branch_priority(&enc.diff_vars);
+            s.scramble_saved_phases(seed);
+            s.set_saved_phases(&enc.diff_vars, false);
+            Some(s)
+        };
     let report = |status: SolveResult, model: Option<Vec<bool>>, trace: &GdTrace, t0: Instant| {
         let (collision, characteristic) = match model {
             Some(m) => {
@@ -636,7 +676,12 @@ pub fn structured_gd(p: &Sha2Params, spec: &StructuredSpec, gd: &GdOptions) -> (
         let mut outcome = None;
         for (lit, flippable_if_unknown) in [(-v, true), (v, false)] {
             trace.solves += 1;
-            let Some(mut s) = build(&stack, Some(lit), gd.lookahead_budget, spec.seed ^ (trace.solves as u64)) else {
+            let Some(mut s) = build(
+                &stack,
+                Some(lit),
+                gd.lookahead_budget,
+                spec.seed ^ (trace.solves as u64),
+            ) else {
                 continue; // this polarity is refuted at level 0
             };
             let st = s.solve();
@@ -757,8 +802,17 @@ mod tests {
         let p = Sha2Params::sha256();
         for &n in &[1usize, 5, 17, 24, 64] {
             let mut b = CnfBuilder::new();
-            let h: Vec<Word> = (0..8).map(|i| b.constant(0x0123_4567u64.wrapping_mul(i as u64 + 1) & 0xffff_ffff, 32)).collect();
-            let m: Vec<Word> = (0..16).map(|i| b.constant((0x89ab_cdefu64 ^ (i as u64 * 0x1111_1111)) & 0xffff_ffff, 32)).collect();
+            let h: Vec<Word> = (0..8)
+                .map(|i| b.constant(0x0123_4567u64.wrapping_mul(i as u64 + 1) & 0xffff_ffff, 32))
+                .collect();
+            let m: Vec<Word> = (0..16)
+                .map(|i| {
+                    b.constant(
+                        (0x89ab_cdefu64 ^ (i as u64 * 0x1111_1111)) & 0xffff_ffff,
+                        32,
+                    )
+                })
+                .collect();
             let mut c = Circuit { b: &mut b, p: &p };
             let mut w = m.clone();
             for t in 16..n {
@@ -781,8 +835,16 @@ mod tests {
                     v.to_be_bytes()
                 })
                 .collect();
-            let hb: Vec<u8> = (0..8u64).flat_map(|i| ((0x0123_4567u64.wrapping_mul(i + 1) & 0xffff_ffff) as u32).to_be_bytes()).collect();
-            let mb: Vec<u8> = (0..16u64).flat_map(|i| (((0x89ab_cdefu64 ^ (i * 0x1111_1111)) & 0xffff_ffff) as u32).to_be_bytes()).collect();
+            let hb: Vec<u8> = (0..8u64)
+                .flat_map(|i| {
+                    ((0x0123_4567u64.wrapping_mul(i + 1) & 0xffff_ffff) as u32).to_be_bytes()
+                })
+                .collect();
+            let mb: Vec<u8> = (0..16u64)
+                .flat_map(|i| {
+                    (((0x89ab_cdefu64 ^ (i * 0x1111_1111)) & 0xffff_ffff) as u32).to_be_bytes()
+                })
+                .collect();
             let want = eval(&sha256_compress::steps(n), &mb, &hb);
             assert_eq!(got, want, "n={n}");
         }
@@ -796,16 +858,36 @@ mod tests {
     #[test]
     fn structured_instance_accepts_the_route1_pair() {
         let p = Sha2Params::sha256();
-        let chaining = hex::decode("26954f657e357f5a306e7710eecbd92c04bda899836900baab839cf309c47380").unwrap();
+        let chaining =
+            hex::decode("26954f657e357f5a306e7710eecbd92c04bda899836900baab839cf309c47380")
+                .unwrap();
         let m1 = hex::decode("9d398f9979b05b38c500dd9433d3a8dd6003da5ff81dfbe7978a5ded2e4e51c5cb776cf0ed7ca500dbce7a43aaf3823cdc4d646d41dc754bb69878179a10130e").unwrap();
         let m2 = hex::decode("9d398f9979b05b38c500dd9433d3a8dd6003da5ff81dfbe829f6df778acf3a3fcb776cefed7ca500dbce7a43aaf3823cdc4d646d41dc754ab69878179a10130e").unwrap();
         let be = |b: &[u8], i: usize| u32::from_be_bytes(b[4 * i..4 * i + 4].try_into().unwrap());
         for (label, a_steps, e_steps, pin, state_centric) in [
             ("no windows, no pin", None, None, None, false),
-            ("windows, no pin", Some(vec![5usize]), Some((5..=9).collect::<Vec<_>>()), None, false),
-            ("windows and pin", Some(vec![5usize]), Some((5..=9).collect::<Vec<_>>()), Some((5usize, 0usize, true)), false),
+            (
+                "windows, no pin",
+                Some(vec![5usize]),
+                Some((5..=9).collect::<Vec<_>>()),
+                None,
+                false,
+            ),
+            (
+                "windows and pin",
+                Some(vec![5usize]),
+                Some((5..=9).collect::<Vec<_>>()),
+                Some((5usize, 0usize, true)),
+                false,
+            ),
             ("state-centric, no windows", None, None, None, true),
-            ("state-centric, windows and pin", Some(vec![5usize]), Some((5..=9).collect::<Vec<_>>()), Some((5usize, 0usize, true)), true),
+            (
+                "state-centric, windows and pin",
+                Some(vec![5usize]),
+                Some((5..=9).collect::<Vec<_>>()),
+                Some((5usize, 0usize, true)),
+                true,
+            ),
         ] {
             let spec = StructuredSpec {
                 steps: 20,
@@ -845,8 +927,24 @@ mod tests {
             assert!(verify(&p, &c), "{label}: IR verification");
             assert_eq!(c.m1, m1);
             assert_eq!(c.m2, m2);
-            eprintln!("  dA {:?}", ch.da.iter().enumerate().filter(|(_, d)| **d != 0).map(|(t, d)| format!("{t}:{d:08x}")).collect::<Vec<_>>());
-            eprintln!("  dE {:?}", ch.de.iter().enumerate().filter(|(_, d)| **d != 0).map(|(t, d)| format!("{t}:{d:08x}")).collect::<Vec<_>>());
+            eprintln!(
+                "  dA {:?}",
+                ch.da
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, d)| **d != 0)
+                    .map(|(t, d)| format!("{t}:{d:08x}"))
+                    .collect::<Vec<_>>()
+            );
+            eprintln!(
+                "  dE {:?}",
+                ch.de
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, d)| **d != 0)
+                    .map(|(t, d)| format!("{t}:{d:08x}"))
+                    .collect::<Vec<_>>()
+            );
         }
     }
 
