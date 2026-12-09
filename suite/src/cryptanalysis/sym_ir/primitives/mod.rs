@@ -27,6 +27,7 @@ pub mod idea;
 pub mod kasumi;
 pub mod keccak;
 pub mod kuznyechik;
+pub mod lucifer;
 pub mod magma;
 pub mod mars;
 pub mod md5_compress;
