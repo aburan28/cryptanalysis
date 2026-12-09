@@ -8,8 +8,20 @@ instances that lever 7's point-decomposition index calculus consumes.
 `[pcc:unverified]`: within-engine construction and exact checks on one cloud
 container, toy primes `p ∈ {5,7,11}`, odd characteristic.
 
+**Net state.** The cover is **FEASIBLE**: cover degree 4, genus 3,
+hyperelliptic, `Jac(H) ~ Res_{F_{p^6}/F_{p^2}}(E)`, `#E(F_{p^6}) = #Jac(H)(F_{p^2})`,
+and the explicit `F_{p^2}`-rational symmetric model with the E-independent
+`#H(F_{p^2}) = p^2` check — all pass on 12 toy instances. **Open:** the
+native-engine `Y^2=f(t) ∈ F_{p^2}[t]` model and the Mumford DLP round-trip (7
+of 8 Weierstrass points at infinity ⇒ a general genus-0 / Riemann–Roch
+parametrisation of the quotient `Q`, or the access-blocked closed form, is
+needed; concrete path in
+[`problems/ghs-fq6-explicit-genus3-model.md`](../../../../../problems/ghs-fq6-explicit-genus3-model.md)).
+The PR body is drafted in [`PR_BODY_DRAFT.md`](PR_BODY_DRAFT.md) (branch push
+owner-gated; see Obstruction 3).
+
 Code: [`suite/src/highgenus/ghs_cover.rs`](../../../../src/highgenus/ghs_cover.rs)
-(constructor + checks + Riemann–Hurwitz genus; 5 unit tests pass, clippy clean
+(constructor + checks + Riemann–Hurwitz genus; 6 unit tests pass, clippy clean
 on the touched file). Fixture generator:
 [`suite/examples/ghs_cover_fq6_fixture.rs`](../../../../examples/ghs_cover_fq6_fixture.rs)
 (`cargo run --release --example ghs_cover_fq6_fixture`), which wrote
