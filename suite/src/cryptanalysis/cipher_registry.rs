@@ -66,7 +66,7 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia, chacha, des, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, lucifer, magma, mars, misty1, present128, present80, rc4, rc5, rc6, salsa20, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish1024, threefish256, threefish512, toyspn, trivium
+aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia, chacha, des, des3, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, lucifer, magma, mars, misty1, present128, present80, rc4, rc5, rc6, salsa20, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish1024, threefish256, threefish512, toyspn, trivium
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -261,6 +261,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "aes256" => return Some((aes_ext::aes256(), default_key_bytes(32))),
         "sha1" => return with_default(sha1_compress::sha1_compress()),
         "des" => return with_default(des::des()),
+        "des3" => return with_default(des3::des3()),
         "feal8" | "feal-8" => return with_default(feal8::feal8()),
         "aria128" => return with_default(aria::aria128()),
         "camellia128" => return with_default(camellia::camellia128()),

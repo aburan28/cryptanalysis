@@ -19,6 +19,7 @@ pub mod blowfish;
 pub mod camellia;
 pub mod chacha;
 pub mod des;
+pub mod des3;
 pub mod feal8;
 pub mod gift;
 pub mod grain;
