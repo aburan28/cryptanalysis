@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.1.57](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.56...cryptanalysis-v0.1.57) (2026-12-09)
+
+
+### Features
+
+* **cryptanalysis:** 3DES (EDE3) as a sym_ir Primitive + cipher-registry entry ([2cbae45](https://github.com/isogeny-labs/cryptanalysis/commit/2cbae45519a9e15c2b13871ef15ab474a6c73c70))
+* **cryptanalysis:** AEGIS-128L state update as a sym_ir Primitive + cipher-registry entry ([b3f66ce](https://github.com/isogeny-labs/cryptanalysis/commit/b3f66ce54cdffaff2432a8d2b4001e3806836a65))
+* **cryptanalysis:** AEGIS-256 state update as a sym_ir Primitive + cipher-registry entry ([9814c47](https://github.com/isogeny-labs/cryptanalysis/commit/9814c47d34d2d6ebc8e17d75d28a7e25edce2303))
+* **cryptanalysis:** AES round function as a sym_ir Primitive + cipher-registry entry ([822ac4d](https://github.com/isogeny-labs/cryptanalysis/commit/822ac4d85769b2fbf90b9d1ffba9aba4524eb624))
+* **cryptanalysis:** algebraic/linearisation (XSL) technique-panel lane ([676ad1e](https://github.com/isogeny-labs/cryptanalysis/commit/676ad1ec8953dc7f133af699e3687dc9f72b15cd))
+* **cryptanalysis:** ArxOp::Mul — modular multiplication mod 2^word_bits (IR extension) ([0130f79](https://github.com/isogeny-labs/cryptanalysis/commit/0130f79a1b5ace75cfc6518e2792555291e4c06c))
+* **cryptanalysis:** Blowfish as a sym_ir Primitive + cipher-registry entry ([866af7d](https://github.com/isogeny-labs/cryptanalysis/commit/866af7dd4d155dd8357c559aaeec1e6ee9e25468))
+* **cryptanalysis:** CAST5 as a sym_ir Primitive + cipher-registry entry ([ed6e15a](https://github.com/isogeny-labs/cryptanalysis/commit/ed6e15a30286a73309bc0331cb789a0f772acf4a))
+* **cryptanalysis:** Grain v1 as a sym_ir Primitive + cipher-registry entry ([481b183](https://github.com/isogeny-labs/cryptanalysis/commit/481b183427aad46f8fa93452715713b1b0c3969d))
+* **cryptanalysis:** IDEA as a sym_ir Primitive + cipher-registry entry ([736e4e0](https://github.com/isogeny-labs/cryptanalysis/commit/736e4e0ca8475199e6e029e716db30c27abf4fce))
+* **cryptanalysis:** Lucifer as a sym_ir Primitive + cipher-registry entry ([63a43d9](https://github.com/isogeny-labs/cryptanalysis/commit/63a43d9971cd6109ebb1fca89db4b65aec932015))
+* **cryptanalysis:** MARS as a sym_ir Primitive + cipher-registry entry ([dd7306a](https://github.com/isogeny-labs/cryptanalysis/commit/dd7306adc83b7fc4a8e16492e9ac4acbf0a92619))
+* **cryptanalysis:** RC4 as a sym_ir Primitive + cipher-registry entry ([93df047](https://github.com/isogeny-labs/cryptanalysis/commit/93df0474ae47381281a5e55e2b51890d78bda89f))
+* **cryptanalysis:** RC6 as a sym_ir Primitive + cipher-registry entry ([d976160](https://github.com/isogeny-labs/cryptanalysis/commit/d9761607b7cc747087b1586f854dd5f2008d9602))
+* **cryptanalysis:** SAFER-K-64 as a sym_ir Primitive + cipher-registry entry ([4aa19dd](https://github.com/isogeny-labs/cryptanalysis/commit/4aa19dd9e1bbf490390341c742dca7266eab9c20))
+* **cryptanalysis:** Salsa20 as a sym_ir Primitive + cipher-registry entry ([b260cce](https://github.com/isogeny-labs/cryptanalysis/commit/b260cce135c60c6d4f5a1b72b47d7068746c5efc))
+* **cryptanalysis:** slide-attack structure detection as a sym_techniques panel technique ([fe4d20d](https://github.com/isogeny-labs/cryptanalysis/commit/fe4d20dd1c87f749a25045b2cb6e65b1b3e42972))
+* **cryptanalysis:** TEA as a sym_ir Primitive + cipher-registry entry ([c70b03f](https://github.com/isogeny-labs/cryptanalysis/commit/c70b03f54eab1f1c81c70ae411ed81ade8f53e55))
+* **cryptanalysis:** ThreeFish-1024 as a sym_ir Primitive + cipher-registry entry ([25c2d14](https://github.com/isogeny-labs/cryptanalysis/commit/25c2d144fca44fa9aeaf800c23aa010eaf6a379d))
+* **cryptanalysis:** ThreeFish-512 as a sym_ir Primitive + cipher-registry entry ([873cd15](https://github.com/isogeny-labs/cryptanalysis/commit/873cd156d5d10636d1a5d946602fb0138f8d9011))
+* **cryptanalysis:** Trivium as a sym_ir Primitive + cipher-registry entry ([9415fbb](https://github.com/isogeny-labs/cryptanalysis/commit/9415fbb6c2aa7fc04f47ebc448319cc69b13b178))
+* **cryptanalysis:** Twofish as a sym_ir Primitive + cipher-registry entry ([b23ba3a](https://github.com/isogeny-labs/cryptanalysis/commit/b23ba3a65d0cc40716ab830ad55ea34670a92417))
+* **cryptanalysis:** XTEA as a sym_ir Primitive + cipher-registry entry ([79540c4](https://github.com/isogeny-labs/cryptanalysis/commit/79540c487b0294d9dfbd93a47aa32fd4fa0dbbc7))
+
 ## [0.1.56](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.55...cryptanalysis-v0.1.56) (2026-12-08)
 
 
