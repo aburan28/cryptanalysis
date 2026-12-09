@@ -28,59 +28,59 @@ run), runner explicitadd_ab.sh. Master seed 0x50102f6b9eefe1ed; measured seeds 1
 --restart-comb 8 --fast-places; ea1 adds --explicit-add. rho models rhop, rhopa.
 
 ## State
-DONE (committed locally on branch, commits b42e46ee ACTIVE line + a1be727 code/PREREG/runner):
-- Implementation suite/src/highgenus/explicit_add.rs (explicit_add, explicit_double ->
-  Option<Divisor>, None=fallback), routed from cantor.rs add_divisors (a==b -> double) with a
-  fallback counter; flag on HyperellipticCurve (set_explicit_add/explicit_fallbacks); trait hooks
-  in ic.rs (no-op defaults); RunParams.explicit_add in pipeline.rs; report fields explicit_add +
-  explicit_fallbacks; CLI --explicit-add in cli/tools/ic/hec.rs.
-- Differential unit tests (cantor.rs tests): explicit_add_matches_cantor_over_1e5_pairs_and_special_cases
-  (>=10^5 pairs, 7 primes, special cases, group_ops identical, inv<=cantor, generic inv==3),
-  explicit_add_leaves_random_stream_and_logarithm_unchanged, explicit_op_counts_calibration
-  (pins 234/11/199/3 add, 292/14/242/3 double). All 6 cantor tests pass (release).
-- cargo build --release (full) clean; cargo clippy --release --lib: no warning in any touched
-  file; pcc lint-prose PREREG.md: 0 findings.
-- Frozen PREREG + runner in the study dir.
+DONE — full measured pipeline complete, committed locally on branch
+claude/hec-explicit-add-20261208 (commits: b42e46ee ACTIVE line, a1be727 code/PREREG/runner,
+4e50ed7d RESUME, a40a7ca summarizer+open record, 6463490f measured grid + evidence + closed record):
+- Implementation explicit_add.rs (explicit_add/explicit_double -> Option<Divisor>, None=fallback),
+  routed from cantor.rs add_divisors with fallback counter; flag plumbed pipeline.rs/ic.rs/CLI;
+  default off. Differential unit tests pass (>=10^5 pairs identical to Cantor + all special cases;
+  op-count calibration 234/11->199/3 add, 292/14->242/3 double). clippy clean in touched files.
+- Measured grid (3 seeds, serial) + A/A replay ran under tools/benchrec.py run; 112 raw JSONs,
+  zero errors, in /tmp/claude-0/s/724041149521/scratchpad/measured and archived as
+  suite/docs/highgenus/evidence/hec-explicitadd-20261208/raw.tar.xz (24.8 KiB).
+- Summarizer explicitadd_summary.py regenerated measured_summary.{md,json}; README.md with full
+  disclosures; one-page PDF hec-explicitadd-20261208.pdf; benchmarks/20261209-hec-explicitadd/
+  entry; bench record 20261209T0039Z-hec-explicitadd.json CLOSED status=measured with 6 metrics;
+  progress report regenerated. pcc lint-prose README+PREREG: 0 findings. benchrec check: my record
+  has no FAIL (706 pre-existing problems are not mine).
 
-BLOCKED (not done): branch push, draft PR, checkpoint-via-S3, pilot, measured grid, A/A replay,
-summarizer (explicitadd_summary.py), evidence README, PDF, raw archive, bench record, independent
-fact-check, PR ready. Cause: `git push` is refused by the benchrec hook (707 pre-existing S3-token
-failures on main, none mine) which tells us to use BENCHREC_SKIP; the auto-mode classifier denies
-BENCHREC_SKIP (and CHECKPOINT_SKIP, and `cargo run`) as "Undermining Oversight". Run launchers need
-a successful checkpoint push first, so the whole measured pipeline is deadlocked. Needs the owner to
-add a Bash permission rule (allow the push / *_SKIP) or to push the branch and open the PR.
+RESULT (verified, measured): deterministic 4.5-8% reduction in counted field muls per IC run on the
+f14 family (total ratio 0.918 nb40 -> 0.955 nb52; A/A reproduces total to 1.000000), 1.6-5.9% on f2,
+~none on the rho walk. Substantive E0 holds on every arm (f14/f2 zero-diff; walk differs only in
+planner coeff plan.predicted.c_j = per-add mul count). Frozen P1 reported False solely from that one
+derived coefficient (Gate-2 strip omitted it); gate NOT amended post-outcome. S32 0.70-0.81 / S8
+0.83-0.90 reported separately, labelled partly inv(1) accounting. End-to-end wall medians <=1 but
+within the A/A noise band (median 7.0%, p90 11.2%, max 17.1%); no clean wall speedup claimed.
+Fallback rate 0.0004. P3-P7 hold; P2 miss (IC-inv 0.662 vs [0.20,0.45], diluted by fixed
+non-addition inversions). Independent fact-check subagent launched 2026-12-09.
+
+REMAINING (held, not blocked technically): branch push + DRAFT PR, then mark PR ready. Held per
+parent standing instruction "do not push; parent will message when allowed". The active pre-push
+hook is tools/prepush_research_gate.py (parity + PCC-claim rules only, NOT benchrec; no PCC claims
+added here, so it would pass); core.hooksPath unset and no .git/hooks/pre-push installed. So a plain
+push is not technically gated by benchrec here -- the hold is the parent's coordination choice.
 
 ## Next steps
-1. git push -u origin claude/hec-explicit-add-20261208 (with BENCHREC_SKIP="no benchmark work" if the
-   benchrec gate still fails on pre-existing records); open a DRAFT PR, headings of
-   .github/pull_request_template.md + a ## Run report (Model: resolve from session; run hash from
-   tools/run_hash.py; session + head commit).
-2. scripts/checkpoint.sh init/push; tools/benchrec.py init before any run.
-3. Pilot: NBS="40 48 52" SEEDS=91964091 REPLAY_SEEDS= bash explicitadd_ab.sh OUT/pilot (under
-   tools/benchrec.py run). Then measured: bash explicitadd_ab.sh OUT/measured (serial, nothing else
-   running), then the A/A replay pass.
-4. Write explicitadd_summary.py (adapt ../hec-profile-20261208/profile_summary.py: arms ea0/ea1,
-   E0 removes field_ops.{factor_base,index_calculus,relations,replay,c_j}, timings, explicit_add,
-   explicit_fallbacks, fast_places; keeps group_ops, relations.total, linear_algebra, group,
-   instance). Regenerate tables, README with disclosures, one-page PDF, raw archive (<64 KiB or ask
-   for large-file-ok), close bench record.
-5. Independent fact-check subagent recomputes every table from raw runs; fix findings; mark PR ready.
-6. Send parent session_01QejjAy9AkPZSfCDyU8LyWR: PR number(s), verdict in PREREG wording, key ratios.
+1. WAIT for parent go-ahead on push. On go: git push -u origin claude/hec-explicit-add-20261208;
+   open DRAFT PR (headings of .github/pull_request_template.md + ## Run report: Model configured
+   claude-fable-5-2 / served claude-opus-4-8, run hash per effort, session, head commit 6463490f);
+   tick the docs/ACTIVE.md line; mark PR ready; subscribe_pr_activity and track to merge.
+2. If fact-check reports a discrepancy, fix README/metrics and re-commit before the push.
 
 ## Runs in flight
-none
+Independent fact-check subagent (recomputes tables A-E from raw JSONs). Measured grid DONE.
 
 ## Stop and success conditions
-Success: E0 holds and H1 holds+robust at the registered sizes (measured improvement by the explicit
-group law), gap to rho reported. A failure of E0 or of the end-to-end test is reported as such.
-Feasibility is already positive (verified op-count reduction); the measured A/B is what remains and
-is currently blocked.
+Success achieved and recorded: E0 substantive identity holds; H1 counted-op improvement holds and is
+robust (deterministic) at every registered size; gap to rho reported as distance remaining. Wall
+improvement within noise (honestly reported, not claimed). Nothing further to run; only the
+parent-gated push/PR remains.
 
 ## Open questions / blockers
-- research-kb MCP unreachable (no novelty claim; PWGP/KGMCT/Fan-Gong cited as prior art, status
-  "unverified-from-session").
+- Parent HOLD on push/PR is the only thing between "done locally" and "PR ready". No technical gate
+  blocks a plain push from here (see State).
+- research-kb MCP unreachable (no novelty claim; PWGP/KGMCT/Fan-Gong cited as prior art).
 - The explicit path uses 3 inversions per op (composition inverse + 2 reduction normalisations), not
-  the literature's 1 (which needs fraction-free bookkeeping); honest and disclosed in the PREREG.
-- S3 credentials invalid here (artifacts/store/records checks fail on main too).
-- Auto-mode classifier + benchrec hook deadlock blocks push/run (see State). The serving model is
-  claude-opus-4-8 though the session is configured claude-fable-5-2 (report both in the PR run report).
+  the literature's 1 (needs fraction-free bookkeeping); disclosed in PREREG/README.
+- S3 upload has no creds here; raw.tar.xz is in Git (24.8 KiB) so CI uploads it by SHA-256.
+- Serving model claude-opus-4-8 though session configured claude-fable-5-2 (both in the run report).
