@@ -46,8 +46,16 @@ Run report with the 5-row claude-opus-4-8 run-hash table).
    message the parent (session_01QejjAy9AkPZSfCDyU8LyWR) with the PR number, verdict and key ratios.
 
 ## Runs in flight
-Independent fact-check subagent (general-purpose, agentId a33e8f259e6319602); recomputes headline numbers + E0
-from the raw JSONs in /tmp/claude-0/s/997103570685/scratchpad/fsout/measured/.
+None. Fact-check complete (CLEAN on science; 2 presentation defects fixed in commit b3a322e84: measured E0 pairs
+= 30 not 36, and the f14 nb52 wall quoted two ways via two aggregation methods now flagged). HEAD = b3a322e84.
+
+## Hold status (2026-12-09 01:40Z)
+Parent (session_01QejjAy9AkPZSfCDyU8LyWR) confirmed: keep holding, do NOT push, do NOT use any skip/workaround,
+do NOT start new levers; parent sends the green light with the exact instruction once the owner clears the push
+block. Plain `git push` was attempted once (no skip) and refused by the benchrec pre-push hook over 706 pre-
+existing problems across 109 records (NOT mine; my record 20261209T0008Z-hec-fastsmooth-fastsmooth is absent from
+the failure list). PR body staged + current at /tmp/claude-0/s/997103570685/scratchpad/PR_BODY.md (head b3a322e84).
+On green light: push branch, open PR with that body, message parent the PR number + verdict + ratios.
 
 ## Stop and success conditions
 Stop after the measured stage and the evidence PR. Success: PREREG H1 holds and is robust at the registered sizes;
