@@ -38,6 +38,7 @@ pub mod present80;
 pub mod rc4;
 pub mod rc5;
 pub mod rc6;
+pub mod safer;
 pub mod salsa20;
 pub mod seed;
 pub mod serpent;

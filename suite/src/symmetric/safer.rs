@@ -61,7 +61,7 @@ pub const MAX_ROUNDS: usize = 10;
 // EXP[x] = 45^x mod 257, with the value 256 represented as byte 0.
 
 #[rustfmt::skip]
-const EXP_TAB: [u8; 256] = [
+pub(crate) const EXP_TAB: [u8; 256] = [
       1,  45, 226, 147, 190,  69,  21, 174, 120,   3, 135, 164, 184,  56, 207,  63,
       8, 103,   9, 148, 235,  38, 168, 107, 189,  24,  52,  27, 187, 191, 114, 247,
      64,  53,  72, 156,  81,  47,  59,  85, 227, 192, 159, 216, 211, 243, 141, 177,
@@ -81,7 +81,7 @@ const EXP_TAB: [u8; 256] = [
 ];
 
 #[rustfmt::skip]
-const LOG_TAB: [u8; 256] = [
+pub(crate) const LOG_TAB: [u8; 256] = [
     128,   0, 176,   9,  96, 239, 185, 253,  16,  18, 159, 228, 105, 186, 173, 248,
     192,  56, 194, 101,  79,   6, 148, 252,  25, 222, 106,  27,  93,  78, 168, 130,
     112, 237, 232, 236, 114, 179,  21, 195, 255, 171, 182,  71,  68,   1, 172,  37,
@@ -124,7 +124,7 @@ fn ipht(x: &mut u8, y: &mut u8) {
 // each.  For K-64 (not "strengthened"), both userkey halves are the
 // same 64-bit input key.
 
-fn expand_userkey(user_key: &[u8; 8], nof_rounds: usize) -> Vec<u8> {
+pub(crate) fn expand_userkey(user_key: &[u8; 8], nof_rounds: usize) -> Vec<u8> {
     assert!((1..=MAX_ROUNDS).contains(&nof_rounds));
     let mut key = Vec::with_capacity(1 + 16 * nof_rounds);
     key.push(nof_rounds as u8);
