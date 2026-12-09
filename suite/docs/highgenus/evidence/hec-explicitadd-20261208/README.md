@@ -60,11 +60,14 @@ Gate-2 strip, the two index-calculus families (`f14`, `f2`) show **zero**
 differing fields between flag-off and flag-on at every nb and seed — the
 divisor stream, relations, linear-algebra matrix, recovered logarithm,
 curve draws, decomposition and `group_ops` are byte-identical. On the `walk`
-(Pollard-rho) arm every one of those objects is likewise identical; the single
-field that differs is `plan.predicted.c_j` (234 → 199), the planner's
-per-addition **cost coefficient**, which equals the measured mul-per-addition
-count and so changes by design when the flag is on. It feeds only the planner's
-printed time estimate, not the executed walk.
+(Pollard-rho) arm every one of those objects is likewise identical; the only
+fields that differ are the planner's printed estimates — the per-addition
+**cost coefficient** `plan.predicted.c_j` (234 → 199) and, in 5 of the 6 pairs,
+its formatted sibling `plan.predicted.predicted` (e.g. '0.7 s' → '0.4 s'). Both
+derive from the measured mul-per-addition count and so change by design when the
+flag is on; both feed only the planner's printed estimate, not the executed
+walk. (After the Gate-2 strip, which drops the formatted string, `c_j` is the
+sole residual.)
 
 **Frozen prediction P1 (`every_pair_passes_E0`) is therefore reported False.**
 The cause is fully localised and benign: the frozen Gate-2 strip list dropped
@@ -77,7 +80,8 @@ holds on all 10 (nb, family) cells and the walk arm (`e0_failed` reduces to the
 empty set). Both statements are in the record so the audit can see each.
 
 E0-flagged pairs under the literal frozen gate: the 6 walk pairs at nb40/44
-(`c_j` only); f14/f2 clean everywhere.
+(`plan.predicted.c_j` only, after the strip removes the formatted sibling);
+f14/f2 clean everywhere.
 
 ## 5. Headline result — counted operations (deterministic)
 
@@ -95,7 +99,7 @@ Ratio explicit / Cantor (median of 3 seeds), lower is better:
 | 52 | f14 | 0.955 | 0.662 | 0.949 | 0.914 |
 | 40 | f2  | 0.941 | 0.647 | 0.935 | 0.885 |
 | 44 | f2  | 0.959 | 0.669 | 0.948 | 1.011 |
-| 48 | f2  | 0.978 | 0.672 | 0.985 | 0.985 |
+| 48 | f2  | 0.978 | 0.672 | 0.951 | 0.985 |
 | 52 | f2  | 0.984 | 0.676 | 0.952 | 0.972 |
 
 **Verified, measured improvement (owner success criterion) [pcc:unverified]:**
@@ -142,7 +146,7 @@ wall statement: *medians ≤ 1 across the f14 family, within the A/A band.*
 ## 8. Fallback frequency
 
 Generic formulas cover essentially all additions: fallback rate at nb52 =
-**0.0004** (P7 ✓). Absolute fallbacks per run are a few hundred (f14: 325–445;
+**0.0004** (P7 ✓). Absolute fallbacks per run are a few hundred (f14: 325–452;
 f2: 86–124) against millions of additions. The explicit path is exercised on
 ~100 % of generic additions; the special-case routing to Cantor is correct and
 rare.
