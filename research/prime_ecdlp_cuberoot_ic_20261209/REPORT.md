@@ -34,7 +34,7 @@ In any strictly pure algebraic Index Calculus algorithm over an algebraic factor
 | **`PureIC_S3_2LP_GainGraph`** (Percolation-balanced 2-LP DSU, `16..42b`) | $2^{32.0}$ ($2^{127.5}$) | $127.5$ | $66.5$ | **$152.0$** | $196.8$ | `26` curves (`67.48M x` span): $\hat{\alpha}_{\text{cold}} = \mathbf{0.7369}$ (`asymp20+` $\mathbf{0.7601}, R^2 = \mathbf{0.9994}$), $\hat{\alpha}_{S_3} = \mathbf{0.7530}$, **`12.87x` faster than Phase 5 at 36b**, solves 42b `nist_a3_L42` in `39.09 s` (`Track 26`) |
 | **`PureIC_Cold_2LP_TargetEmbed`** ($[u]G+[v]Q$ Mont64 2-LP, `16..42b`) | $2^{29.4}$ ($2^{127.5}$) | $127.5$ | $61.3$ | — | **$194.9$** | **Fastest Cold Sublinear $o(n)$ Pure-IC:** $\hat{\alpha}_{\text{cold}} = \mathbf{0.7254}$ (`asymp20+` **$\mathbf{0.7534}$**, $95\%$ CI $[0.7446, 0.7621]$, **$R^2 = \mathbf{0.9994}$** — saturating `thm06` $3/4^+$ floor!), **`5.05x` fewer muls than 1-LP** (33b), **`1.20 s` at 36b (`10.03x` vs Phase 5)**, **`27.66 s` at 42b `nist_a3_L42`** (`Track 26`) |
 | **`PureIC_NewtonParabola_m4_CubeRootFB`** (7-mul $\mathcal{L}(4\mathcal{O})$ sieve) | $2.15 \cdot 2^{85.33}$ | **$86.4$** | $175.7$ | $172.4$ | $260.4$ | **Zero offline EC additions** (`thm24`, `thm25`); $S_3$-bridged $\hat{\alpha}_{\text{cold}} = \mathbf{0.9005}$, **$1.27\times$–$1.39\times$ vs 0-LP** (`Track 17`) |
-| **PKM Kummer / Symmetrized RR-Graeffe F4 Tower** ($m=8, t=33$) | $2^{32}$ ($V_{33}$) | $>128$ | $64.0$ | $>137.6$ | **$>137.6$** | **Lean 4 `thm07`..`thm18` & Tracks 16, 21:** Exact telescoping Hilbert series; uncensored $(5,3)$ proves presentation duality; 256b $t=33$ ($270$ vars) multilinear floor $\binom{270}{8} = 630{,}853{,}856{,}117{,}595 \implies \ge \mathbf{2^{137.67} \gg 2^{128}}$ at $D=8$ |
+| **PKM Kummer / Symmetrized RR-Graeffe F4 Tower** ($m=8, t=33$) | $2^{32}$ ($V_{33}$) | $>128$ | $64.0$ | $>137.6$ | **$>137.6$** | **Lean 4 `thm07`..`thm18` & Tracks 16, 21:** Telescoping weight identity and measured F4 rounds (one generic presentation completed at $(5,3)$ on both primes); 256b $t=33$ ($270$ vars) multilinear floor $\binom{270}{8} = 630{,}853{,}856{,}117{,}595 \implies \ge \mathbf{2^{137.67} \gg 2^{128}}$ at $D=8$ |
 | **Unitary Twisted-Hessian (`UTH-256`, $a_H=2$) & $S_3 \dots S_8$ Splits** | Any $o(n^{1/2})$ | — | — | $>128$ | $>128$ | **Lean 4 `thm26`..`thm30` & Tracks 18, 19:** Zero $\mathbb{F}_{p_{256}}$ Twisted-Hessian models exist in P-256's $\mathbb{F}_p$-isogeny class; raw $u$ inflates $S_3$ to `(9,9,9)`; ordinary split ranks $3 \dots 11{,}011$ grow super-polynomially |
 
 ---
@@ -50,7 +50,7 @@ Formalized in companion `isogeny-labs/workspace#487` (`docs/notes/prime-ecdlp-cu
 2. **Module 2 (`thm07`..`thm15`): 256-Bit NIST P-256 Kummer-Tower Multilinear Macaulay Floor & Presentation Duality:** `[pcc:unverified]`
    - `thm07_p256_m8_t33_nvars`, `thm08_choose_270_8_exact_certificate`, `thm09_multilin_cols_270_8_gt_2pow49`, `thm10_signed_m8_probe_calls_gt_2pow39`: Certifies $N_{\text{vars}}(8, 33) = 270$, exact $\binom{270}{8} = 630{,}853{,}856{,}117{,}595 > 2^{49}$, and $8!/2^8 > 157 \implies > 2^{39}$ oracle calls. `[pcc:unverified]`
    - `thm11_hornA_linear_cols_exceeds_p256_cuberoot`, `thm12_hornA_sparse_f4_D8_exceeds_p256_squareroot`, `thm13_hornA_sparse_f4_D10_exceeds_2pow156`, `thm14_hornA_m6_t44_D7_exceeds_p256_squareroot`, `thm15_hornB_eliminated_kummer_degree_explosion`: Machine-checks Horn A ($> 2^{88}$ linear-width ops and $> 2^{137} > 2^{128}$ sparse F4 ops at $D = 8$; $> 2^{156}$ at $D = 10$; $> 2^{134} > 2^{128}$ at $m = 6, t = 44, D = 7$) and Horn B ($D_{\text{elim}}(m, t) = 2^t + m = 12, 13, 14$ at $t = 3$ and $> 2^{33}$ at $t = 33$). `[pcc:unverified]`
-3. **Module 3 (`thm16`..`thm18`): Telescoping Weighted Hilbert Socle & Kummer Pigeonhole Obstruction:** `[pcc:unverified]`
+3. **Module 3 (`thm16`..`thm18`): Weight Sums, Numerical Formula Checks & Kummer Pigeonhole Obstruction:** `[pcc:unverified]`
    - `thm16_telescoping_tower_weight_cancellation` (inductive proof over all $t \ge 0, m \ge 1$), `thm17_telescoped_socle_table_certificates` (`42, 196, 90, 420`), and `thm18_kummer_pigeonhole_t2_vs_t3` ($2^2 < m \le 2^3$ for $5 \le m \le 8$). `[pcc:unverified]`
 4. **Module 4 (`thm19`..`thm22`): Algebraic Soundness & Zero-Fill-In Invariant of `SignedGainDSU`:** `[pcc:unverified]`
    - `thm19_dsu_path_compression_sound`, `thm20_zero_fill_in_2lp_arbitrary_depth` (inductive proof over arbitrary-depth `List TwoLPStep` chains proving every path collapses to a single core variable $z_b$ plus target column $z_B$), `thm21_frustrated_2lp_cycle_pin_mod_odd`, and `thm22_balanced_2lp_cycle_cancels_root`. `[pcc:unverified]`
@@ -59,11 +59,24 @@ Formalized in companion `isogeny-labs/workspace#487` (`docs/notes/prime-ecdlp-cu
 
 ---
 
-## 3. Tracks 16 & 21 — PKM Kummer-Tower F4 Resolution: Telescoping Weighted Hilbert Series, Uncensored $t = 3$ Duality, & 256-Bit Multilinear Macaulay Floor
+## 3. Tracks 16 & 21 — PKM Kummer-Tower F4 Resolution: Formal Weight Product, Measured $t = 3$ Presentations, & 256-Bit Multilinear Macaulay Floor
 
 Implemented in [phase4_pkm_kummer_d83_campaign.py](src/phase4_pkm_kummer_d83_campaign.py) (`178` F4 runs, [track16_pkm_kummer_d83.json](data/track16_pkm_kummer_d83.json)) and [phase5_pkm_t3_uncensored_campaign.py](src/phase5_pkm_t3_uncensored_campaign.py) (`23` extended-budget 12-thread `msolve 0.11.0 -v 2 -g 1 -l 2 -t 12` F4 runs, `1,450.18 s`, [track21_pkm_t3_uncensored.json](data/track21_pkm_t3_uncensored.json)) across two certified ordinary primes (`p = 786433, j = 449380` and `p = 638977, j = 638941`):
 
-- **Telescoping Weighted Hilbert Series (`thm16`, `thm17`):** Under Weierstrass pole weights $w(u_j) = m - j$ and $w(E_k^{(j)}) = 2^{j+1} k$, all $m(t - 1)$ degree-2 Graeffe tower transitions telescope identically to $\mathcal{H}_{\text{w-PKM}}(z; m, t) = (1 - z) \prod_{k=1}^m \frac{1 - z^{2^{t+1} k}}{1 - z^k}$ with $D_{\text{w-socle}} = (2^{t+1} - 1)\binom{m}{2}$.
+### Weighted coefficient table
+
+Write $N=2^{t+1}$ and $P_{m,t}(z)=\prod_{k=1}^{m}(1+z^k+\cdots+z^{(N-1)k})$. The generator keeps denominator weights $1,\ldots,m-1$ after cancellation. Its signed polynomial is therefore
+
+$$
+F_{m,t}(z)=\frac{\prod_{k=1}^{m}(1-z^{Nk})}{\prod_{k=1}^{m-1}(1-z^k)}=(1-z^m)P_{m,t}(z).
+$$
+
+The earlier display and the producer's docstring use $(1-z)P_{m,t}(z)$. For $m\ge2$, the coefficient of $z$ is one in $F_{m,t}$ and zero in that display. At $(m,t)=(2,2)$, the first nonpositive coefficient is at degree **8** for the generator and **1** for the earlier display. Expanding $F_{m,t}$ reproduces all 14 populated first-nonpositive entries, at $t=2,3$. The other 28 rows have no recorded value for that field. [Coefficient generator](src/phase4_pkm_kummer_d83_campaign.py#L1080) · [Archived table](data/track16_pkm_kummer_d83.json) [pcc:unverified]
+
+Both signed polynomials have constant coefficient one and vanish at $z=1$. Their coefficients sum to zero, so each has a negative coefficient. A graded quotient has a nonnegative dimension in every degree. Identifying an actual quotient Hilbert function, socle or degree of regularity therefore requires a separate argument. The companion Lean theorem 16 proves an identity between sums of weights. Theorem 17 evaluates the defined integer formula at four inputs. [Companion declarations](https://github.com/isogeny-labs/workspace/blob/ca8d00f45ed91c0977f6e309c53057dfaaea3e10/docs/notes/prime-ecdlp-cuberoot-pure-ic-42b-20261209/lean4/PureICPrimeECDLP.lean#L201) · [Definitions of solving degree and degree of regularity](https://arxiv.org/abs/2112.05579)
+
+### F4 measurements
+
 - **Refutation of Path-B Obligation `O1` at $t = 2$ (`thm18`) & Five-Presentation Duality at $t = 3$ (`|V_3| = 8`):** At $t = 2$ (`|V_2| = 4`), $m \ge 5$ forces pigeonhole abscissa collisions ($D(5,2) = 6 < 7, D(6,2) = 7, D(7,2) = 8$). At $t = 3$ (`|V_3| = 8`):
 
 | Presentation at $t = 3$ | $(m=4, t=3)$ $D_{\max}$, Cols, Time | $(m=5, t=3)$ $D_{\max}$, Cols, Time | $(m=6, t=3)$ $D_{\max}$, Cols, Time | Exact 2-Prime Invariance (`p786433` vs `p638977`) |
@@ -73,6 +86,8 @@ Implemented in [phase4_pkm_kummer_d83_campaign.py](src/phase4_pkm_kummer_d83_cam
 | **`rr_graeffe`** ($4m - 1$ vars, deg 2) | $D = \mathbf{6}$, `21,546` cols, `6.47 s` | $D \ge \mathbf{7}$, `174,331` cols (`>240 s`) | — | `21,546` cols identical on both primes |
 | **`raw_chain`** ($4m - 2$ vars) | $D = \mathbf{7}$, `21,665` cols, `8.43 s` | $D \ge \mathbf{8}$, `116,816` cols (`>240 s`) | — | `21,665` cols identical on both primes |
 | **`rr_sym_split_allquad`** (deg 2, $m_1+m_2$) | **$D = \mathbf{5}$ (LOWEST $D$!), `31,588` cols, `15.73 s`** | **$D \ge \mathbf{6}$, `239,141` cols (`>240 s`)** | — | `31,588` cols identical on both primes |
+
+The timing examples in this table draw from both fields. At arity four, the displayed raw-chain and eliminated times come from different primes. The matched raw-to-eliminated wall-time ratios are 28.56 at 638977 and 30.35 at 786433, each from a single generic invocation per presentation. Track 21 has 18 completed invocations and five timeouts. [Matched trace replay](https://github.com/isogeny-labs/crypto/pull/7548) [pcc:unverified]
 
 - **256-Bit NIST P-256 Multilinear Macaulay Floor (`thm07`..`thm15`):** Weil $1/2$ lift density forces $t = 33$ ($N_{\text{vars}} = 270$, $> 2^{39.30}$ calls) at $m = 8$, where $\binom{270}{8} = 630{,}853{,}856{,}117{,}595 \approx 2^{49.17}$ squarefree multilinear columns per call already forces **$> 2^{137.67} \gg 2^{128}$** sparse F4 operations at $D = 8$ (`Horn A`), while eliminating intermediate variables (`Horn B`) forces $D_{\text{elim}}(8, 33) = 2^{33} + 8$.
 
