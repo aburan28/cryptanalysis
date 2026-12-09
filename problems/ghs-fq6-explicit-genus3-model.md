@@ -97,6 +97,21 @@ image) then turns `Y² = G₂(x)+2e₂` into the hyperelliptic `Y²=f(t)`.
   not attempted; the `σ`-cycle finite count sidesteps it.
 - [ ] Parametrise `Q` rationally over `F_{p²}` → `t`, emit `Y²=f(t)`, and run a
   Mumford-arithmetic planted-DLP round-trip on `Jac(H)(F_{p²})`.
+  **OPEN (2026-12-09, attempted):** the affine symmetric model is provably
+  insufficient to read off `f(t)`. The ι-fixed (Weierstrass) points satisfy
+  `e₁=e₃=0`, forcing `e₂=−G₂(x)/2` (R1), `x³N(x)²=0` (R3) and `e₂²=G₂b(x)`
+  (R2). At `x=αᵢ`, `G₂b(αᵢ)=0` while `G₂(αᵢ)≠0`, a contradiction; only `x=0`
+  gives an affine ι-fixed point. So **7 of the 8 Weierstrass points lie at
+  infinity** and are not in the affine `(x,e₁,e₂,e₃)` chart — `f(t)` cannot be
+  obtained from the affine model. A correct `Y²=f(t)` needs either (i) the
+  access-blocked Momose–Chao/Thériault closed form, or (ii) a general genus-0
+  parametrisation of the high-degree quotient `Q` via Riemann–Roch `L(D)` for a
+  degree-1 divisor (adapting `suite/src/highgenus/quartic.rs`'s RR spaces),
+  followed by clearing `Y²=G₂(x(t))+2e₂(t)` to a polynomial and the ∞-chart
+  desingularisation. This is a substantial algorithm, not a bounded step; it
+  was not implemented. The count-check once `f` exists is: `#H_f(F_{p²})`
+  (iterate `t∈F_{p²}`, `Σ(1+χ(f(t)))` + ∞ points by `deg f` parity) must equal
+  `p²+1` (equivalently Frobenius trace `a₁=0`).
 
 ## Next discriminating step
 
@@ -123,6 +138,17 @@ round-trip — the pieces that make the model *native-engine-ready* and verify
 G5 by Jacobian arithmetic rather than in the decomposition model. No claim that
 `Y²=f(t)` is native-engine-ready is made.
 
+**Second bounded block (2026-12-09): `Q`-parametrisation + ∞ corrections
+attempted, left OPEN.** Concrete obstruction established: 7 of the 8
+Weierstrass points lie at infinity (the affine symmetric model has only the
+`x=0` ι-fixed point), so `f(t)` cannot be read off the affine model; a general
+genus-0 parametrisation of `Q` (or the blocked closed form) is required. No
+`f(t)` was produced; nothing is claimed native-engine-ready.
+
 ## Resolution and history
 
 - 2026-12-09: opened. Abstract construction verified; explicit model deferred.
+- 2026-12-09: block 1 — explicit `F_{p²}`-rational symmetric model (R1–R3) +
+  finite `#H(F_{p²})=p²` check implemented and passing on 12 fixtures.
+- 2026-12-09: block 2 — `Q`-parametrisation + ∞ corrections attempted; left
+  OPEN with the Weierstrass-at-infinity obstruction above.
