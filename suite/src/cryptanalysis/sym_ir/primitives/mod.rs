@@ -55,6 +55,7 @@ pub mod threefish1024;
 pub mod threefish512;
 pub mod toyspn;
 pub mod trivium;
+pub mod twofish;
 
 #[cfg(test)]
 pub(crate) mod testutil;
