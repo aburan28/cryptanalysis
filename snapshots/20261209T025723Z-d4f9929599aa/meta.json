@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis.git",
+  "branch": "codex/nist-p224-generic-signed-chart-20261208",
+  "branch_key": "codex__nist-p224-generic-signed-chart-20261208",
+  "head": "d4f9929599aa8cc0a0b6902b7947dd65b187ad2f",
+  "upstream": "",
+  "unpushed_commits": 17,
+  "worktree": "/workspace/workspace-root/repos/cryptanalysis",
+  "host": "7d8d96a6b3bf",
+  "user": "agent",
+  "created_utc": "20261209T025723Z",
+  "stamp": "20261209T025723Z-d4f9929599aa",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-generic-signed-chart-20261208:snapshots/20261209T025723Z-d4f9929599aa/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__nist-p224-generic-signed-chart-20261208/20261209T025723Z-d4f9929599aa",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__nist-p224-generic-signed-chart-20261208:snapshots/20261209T025723Z-d4f9929599aa/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__nist-p224-generic-signed-chart-20261208"
+  }
+}
