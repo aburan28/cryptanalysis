@@ -135,6 +135,11 @@ point that way. Reported conservatively. `[pcc:unverified]`
 <!-- TABLE:h4 -->
 Medians over the three seeds (`base` arm). `[pcc:unverified]`
 
+**Per-seed realized nb spread** (the `nb` column is the median; `#Jac` factorization is curve-dependent, so the largest prime subgroup varies
+widely between the three random curves at a fixed P): 2003 → [16, 16, 26], 8009 → [16, 25, 33], 20011 → [25, 29, 31], 40009 → [25, 30, 43]. The H2
+ratios are ratios of medians (as stated), so the median base-total and median rho-model can come from different seeds; this is why the distance-to-rho
+ratio is not monotone in P, and why the single `nb` per row understates the within-size spread. `[pcc:unverified]`
+
 | P | nb | fb s | fb gops | rel s | rel gops | line smooth rate | LA s | LA mulmods | LA cols (~q) | wall s | outside s | e2e s | total |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | 2003 | 16 | ~0 | 0 | 0.17 | 1519 | 0.501 | 0.22 | 7.35e6 | 1954 | 0.43 | 0.90 | 1.33 | 6.22e7 |
@@ -192,6 +197,10 @@ In the PREREG's wording (outcome table), on the measured ladder {2003, 8009, 200
    and relaunched cleanly. The runner is restart-safe (a cell recorded with exit 0 is not rerun), so no cell ran twice within a pass.
 5. `research-kb` MCP was unreachable and `ecdb` rejected its auth header from this session, so **no novelty claim** is made; prior art (Diem; GTTD
    double large prime; Vitse-Joux cover-and-decomposition) is cited from the owner's programme framing.
+6. An **independent fact-check** (a separate agent with its own loader, not importing `pq_summary.py`) recomputed every published number straight
+   from the 115 raw JSONs: E0, the H1 ratios, the H2 distance-to-rho columns, the H3 point slopes, the realized nb, the A/A determinism and the
+   80021 refusals all reproduced to and beyond displayed precision, with **zero discrepancies**. The only figures not reproducible from the raw alone
+   are the H3 bootstrap interval widths (they need the summarizer's seeded RNG); the three OLS point slopes were reproduced. `[pcc:unverified]`
 
 ## Raw data
 
