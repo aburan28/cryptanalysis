@@ -78,13 +78,13 @@ fn mix_inv(y0: u64, y1: u64, r: u32) -> (u64, u64) {
 
 /// Permutation table π_e for Threefish-512.  After the per-pair MIX,
 /// `state[i]` is replaced by `state[PI_512[i]]`.  Skein 1.3 §3.3 Table 3.
-const PI_512: [usize; 8] = [2, 1, 4, 7, 6, 5, 0, 3];
+pub(crate) const PI_512: [usize; 8] = [2, 1, 4, 7, 6, 5, 0, 3];
 
 /// Rotation constants for Threefish-512.  `R_512[d mod 8][j]` is the
 /// rotation amount for the `j`-th pair in round `d`.  Skein 1.3 §3.3
 /// Table 4 (left column).
 #[rustfmt::skip]
-const R_512: [[u32; 4]; 8] = [
+pub(crate) const R_512: [[u32; 4]; 8] = [
     [46, 36, 19, 37],
     [33, 27, 14, 42],
     [17, 49, 36, 39],
@@ -102,9 +102,9 @@ const R_512: [[u32; 4]; 8] = [
 #[derive(Clone)]
 pub struct Threefish512 {
     /// `k[0..8]` are the original key words; `k[8] = C240 ⊕ k₀ ⊕ … ⊕ k₇`.
-    k: [u64; 9],
+    pub(crate) k: [u64; 9],
     /// `t[0..2]` are the original tweak words; `t[2] = t₀ ⊕ t₁`.
-    t: [u64; 3],
+    pub(crate) t: [u64; 3],
 }
 
 impl Drop for Threefish512 {
