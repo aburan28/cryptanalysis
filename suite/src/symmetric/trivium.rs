@@ -51,7 +51,7 @@
 /// Trivium cipher state: the 288-bit internal state, indexed 0..288
 /// with array index `p` corresponding to specification bit `s_{p+1}`.
 pub struct Trivium {
-    s: [u8; 288],
+    pub(crate) s: [u8; 288],
 }
 
 impl Trivium {
@@ -84,7 +84,7 @@ impl Trivium {
 
     /// One Trivium clock: advance the state and return the keystream
     /// bit produced during this cycle.
-    fn clock(&mut self) -> u8 {
+    pub(crate) fn clock(&mut self) -> u8 {
         let s = &self.s;
         let t1 = s[65] ^ s[92];
         let t2 = s[161] ^ s[176];
