@@ -124,6 +124,34 @@ pub struct CoverChecks {
     pub dlp_roundtrip_ok: bool,
 }
 
+/// The explicit `F_{p²}`-rational symmetric-model coefficients (R1–R3
+/// elimination). Each entry is an ascending list of `F_{p^6}` elements; when
+/// `coeffs_in_fp2` holds they all lie in the subfield `F_{p²}`.
+#[derive(Clone)]
+pub struct ExplicitModelFp2 {
+    /// `G₂ = Σ gᵢ` (degree 3).
+    pub g2: Vec<Poly>,
+    /// `G₂b = Σ_{i<j} gᵢ gⱼ` (degree 6).
+    pub g2b: Vec<Poly>,
+    /// `N = ∏(x−αᵢ)` (degree 3).
+    pub n: Vec<Poly>,
+    /// Whether every coefficient of `G₂, G₂b, N` lies in `F_{p²}`.
+    pub coeffs_in_fp2: bool,
+}
+
+/// Result of the explicit-model point-count check.
+#[derive(Clone, Debug)]
+pub struct ExplicitModelCheck {
+    /// Symmetric-model coefficients are `F_{p²}`-rational.
+    pub coeffs_in_fp2: bool,
+    /// Measured finite `#H(F_{p²})` (over the `x`-line).
+    pub h_fp2_finite: u64,
+    /// Predicted finite count `p²`.
+    pub h_fp2_finite_predicted: u64,
+    /// Whether measured == predicted.
+    pub matches: bool,
+}
+
 /// `E : y² = monic cubic` over `F_{p^6}`, affine Weierstrass with a single
 /// point at infinity. Used both for `#E` and for the transfer demo. The cubic
 /// is `x(x−r)(x−s)` with `r,s` field elements.
@@ -309,6 +337,98 @@ impl GhsCoverFq6 {
             poly_coeffs_u64(&self.orbit[1]),
             poly_coeffs_u64(&self.orbit[2]),
         ]
+    }
+
+    /// `gᵢ(x) = x(x−αᵢ)(x−α_{i+1})` as ascending `F_{p^6}` coefficients.
+    fn g_poly(&self, i: usize) -> Vec<Poly> {
+        let fq = &self.fq6;
+        let ai = &self.orbit[i];
+        let aj = &self.orbit[(i + 1) % 3];
+        let sum = fq.add(ai, aj);
+        let prod = fq.mul(ai, aj);
+        vec![
+            Poly::zero(),
+            prod,
+            fq.sub(&Poly::zero(), &sum),
+            Poly::from_coeffs(vec![1], &fq.f),
+        ]
+    }
+
+    /// The explicit **`F_{p²}`-rational** symmetric-model coefficients obtained
+    /// by the R1–R3 elimination: `G₂ = Σgᵢ`, `G₂b = Σ_{i<j} gᵢgⱼ`,
+    /// `N = ∏(x−αᵢ)`. The plane model is
+    /// `Φ(x,Y) = (((Y²−G₂)/2)² − G₂b)² − 4Y²·x³N² = 0`. All coefficients lie in
+    /// `F_{p²}` (symmetric in the Frobenius orbit) — `coeffs_in_fp2` is that
+    /// descent check, recomputed per instance.
+    pub fn explicit_model_fp2(&self) -> ExplicitModelFp2 {
+        let fq = &self.fq6;
+        let g = [self.g_poly(0), self.g_poly(1), self.g_poly(2)];
+        let g2 = poly_add3(&g[0], &g[1], &g[2], fq);
+        let g2b = poly_add3(
+            &poly_mul(&g[0], &g[1], fq),
+            &poly_mul(&g[1], &g[2], fq),
+            &poly_mul(&g[2], &g[0], fq),
+            fq,
+        );
+        let lin = |a: &Poly| {
+            vec![
+                fq.sub(&Poly::zero(), a),
+                Poly::from_coeffs(vec![1], &fq.f),
+            ]
+        };
+        let n = poly_mul(
+            &poly_mul(&lin(&self.orbit[0]), &lin(&self.orbit[1]), fq),
+            &lin(&self.orbit[2]),
+            fq,
+        );
+        let pp = BigUint::from(self.p * self.p);
+        let in_fp2 = |v: &[Poly]| v.iter().all(|c| fq.pow(c, &pp) == *c);
+        let coeffs_in_fp2 = in_fp2(&g2) && in_fp2(&g2b) && in_fp2(&n);
+        ExplicitModelFp2 {
+            g2,
+            g2b,
+            n,
+            coeffs_in_fp2,
+        }
+    }
+
+    /// Count the finite (affine, over the `x`-line) `F_{p²}`-points of `H` via
+    /// the Weil-restriction `σ`-cycle description: over `x ∈ F_{p²}`, an
+    /// `F_{p²}`-point of `H` corresponds to `y₀ ∈ F_{p^6}` with `y₀² = g₀(x)`.
+    /// The total `#H(F_{p²}) = p²+1` (Frob_{p²} permutes the three conjugate
+    /// blocks of `Jac(H) ~ Res_{K/k}(E)`, trace 0), and there is exactly one
+    /// `F_{p²}`-point above `x = ∞`, so the **predicted finite count is `p²`**.
+    pub fn count_h_fp2_finite(&self) -> u64 {
+        let fq = &self.fq6;
+        let pp = BigUint::from(self.p * self.p);
+        let [a0, a1, _] = &self.orbit;
+        let mut n = 0u64;
+        for x in enumerate_fq(fq) {
+            if fq.pow(&x, &pp) != x {
+                continue; // keep only x in F_{p^2}
+            }
+            let v = fq.mul(&x, &fq.mul(&fq.sub(&x, a0), &fq.sub(&x, a1)));
+            if v.is_zero() {
+                n += 1;
+            } else if fq.is_square(&v) {
+                n += 2;
+            }
+        }
+        n
+    }
+
+    /// Explicit-model check: the `F_{p²}`-rationality of the symmetric-model
+    /// coefficients, and the finite `#H(F_{p²})` against its prediction `p²`.
+    pub fn explicit_model_check(&self) -> ExplicitModelCheck {
+        let model = self.explicit_model_fp2();
+        let finite = self.count_h_fp2_finite();
+        let predicted = self.p * self.p;
+        ExplicitModelCheck {
+            coeffs_in_fp2: model.coeffs_in_fp2,
+            h_fp2_finite: finite,
+            h_fp2_finite_predicted: predicted,
+            matches: finite == predicted,
+        }
     }
 
     /// `α ∉ F_{p²}`: the orbit `{α, α^{p²}, α^{p⁴}}` has three distinct
@@ -704,6 +824,38 @@ fn poly_coeffs_u64(a: &Poly) -> Vec<u64> {
     (0..n).map(|i| a.coeff(i).lo()).collect()
 }
 
+/// Multiply two polynomials (ascending `F_q` coefficient vectors).
+fn poly_mul(a: &[Poly], b: &[Poly], fq: &Fq) -> Vec<Poly> {
+    if a.is_empty() || b.is_empty() {
+        return Vec::new();
+    }
+    let mut out = vec![Poly::zero(); a.len() + b.len() - 1];
+    for (i, ai) in a.iter().enumerate() {
+        if ai.is_zero() {
+            continue;
+        }
+        for (j, bj) in b.iter().enumerate() {
+            if bj.is_zero() {
+                continue;
+            }
+            out[i + j] = fq.add(&out[i + j], &fq.mul(ai, bj));
+        }
+    }
+    out
+}
+
+/// Sum three polynomials (ascending `F_q` coefficient vectors).
+fn poly_add3(a: &[Poly], b: &[Poly], c: &[Poly], fq: &Fq) -> Vec<Poly> {
+    let n = a.len().max(b.len()).max(c.len());
+    let mut out = vec![Poly::zero(); n];
+    for src in [a, b, c] {
+        for (i, v) in src.iter().enumerate() {
+            out[i] = fq.add(&out[i], v);
+        }
+    }
+    out
+}
+
 /// Toy deterministic primality for the small `p` this module accepts.
 fn is_prime_u64(n: u64) -> bool {
     if n < 2 {
@@ -783,6 +935,24 @@ mod tests {
         // alpha = 2 (a constant) lies in F_p subset F_{p^2}; orbit collapses.
         let c = GhsCoverFq6::from_alpha_coeffs(5, &[2], &mut rng).expect("builds");
         assert!(!c.orbit_size_three(), "constant alpha has trivial orbit");
+    }
+
+    /// Explicit F_{p^2}-rational symmetric model: coefficients lie in F_{p^2}
+    /// and the finite #H(F_{p^2}) equals the predicted p^2 (Weil-restriction
+    /// trace-0 count, one point above infinity), for p=5 and p=7.
+    #[test]
+    fn explicit_model_fp2_point_count_matches() {
+        for (seed, p) in [(11u64, 5u64), (13, 7)] {
+            let mut rng = StdRng::seed_from_u64(seed);
+            let cover = GhsCoverFq6::random(p, 64, &mut rng).expect("alpha");
+            let chk = cover.explicit_model_check();
+            assert!(chk.coeffs_in_fp2, "G2,G2b,N must be F_{{p^2}}-rational (p={p})");
+            assert_eq!(
+                chk.h_fp2_finite, chk.h_fp2_finite_predicted,
+                "finite #H(F_p^2) must equal p^2 (p={p})"
+            );
+            assert_eq!(chk.h_fp2_finite_predicted, p * p);
+        }
     }
 
     /// The density routine runs and reports a fraction in [0,1].

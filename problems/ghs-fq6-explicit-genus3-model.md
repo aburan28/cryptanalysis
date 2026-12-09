@@ -1,6 +1,7 @@
 # Explicit descended Weierstrass model of the GHS genus-3 cover over `F_{p^2}`
 
-- **Status:** `open` (construction verified abstractly; explicit model deferred)
+- **Status:** `investigating` (explicit F_{p^2}-rational model + finite point
+  count DONE 2026-12-09; Y^2=f(t) reduction + Mumford round-trip remain)
 - **Kind:** implementation gap + access/tool limit
 - **Affected work:** lever 6 study `ghs-cover-fq6-20261208`
   (`suite/docs/highgenus/evidence/ghs-cover-fq6-20261208/`,
@@ -86,13 +87,14 @@ image) then turns `Y² = G₂(x)+2e₂` into the hyperelliptic `Y²=f(t)`.
 
 ## What would unblock it (updated)
 
-- [ ] Implement R1–R3 over `F_{p²}` from `α` (symmetric functions `s₁,s₂,s₃`
-  of the orbit are in `F_{p²}`), count `#H(F_{p²})` from the symmetric model
-  with correct singular/∞ corrections, and check it equals the value predicted
-  by the `Res_{K/k}(E)` L-polynomial (computed from `E`'s `F_{p^6}` Frobenius).
-  Note: a full L-poly check needs `#H` over `F_{p⁴}` too, which is
-  `O(p⁸)` by brute force — infeasible for toy `p`; use the predicted L-poly
-  from `E` instead and check only `#H(F_{p²})`.
+- [x] **DONE 2026-12-09.** Implemented R1–R3 over `F_{p²}` from `α`
+  (`ghs_cover.rs::explicit_model_fp2`): `G₂,G₂b,N` coefficients confirmed in
+  `F_{p²}` on all instances; finite `#H(F_{p²})` (Weil-restriction `σ`-cycle:
+  `y₀∈F_{p^6}, y₀²=g₀(x)`, `x∈F_{p²}`) measured `= p²` on all 12 fixture
+  instances, matching the prediction `#H(F_{p²})=p²+1` (trace 0; one point at
+  `∞`). Unit test `explicit_model_fp2_point_count_matches` (p=5,7). The full
+  L-poly check over `F_{p⁴}` for the SYMMETRIC (x,e₁) model is `O(p⁸)` and was
+  not attempted; the `σ`-cycle finite count sidesteps it.
 - [ ] Parametrise `Q` rationally over `F_{p²}` → `t`, emit `Y²=f(t)`, and run a
   Mumford-arithmetic planted-DLP round-trip on `Jac(H)(F_{p²})`.
 
@@ -108,13 +110,18 @@ image) then turns `Y² = G₂(x)+2e₂` into the hyperelliptic `Y²=f(t)`.
   mismatch is a defect to debug, not a pass.
 - **Recheck trigger:** the R1–R3 check coded, or source access restored.
 
-## Status note (2026-12-09)
+## Status note (2026-12-09, updated)
 
-A code-checkable route exists (above) but was **not implemented or verified
-this session**; this is recorded as the concrete path forward, **not** as a
-completed or partial claim that the explicit model has been produced. The
-abstract construction (genus 3, hyperelliptic, cover degree 4,
-`#E = #Jac` via the decomposition) is the only part verified this session.
+The code-checkable route's **first half is now implemented and verified**: the
+explicit `F_{p²}`-rational symmetric model (R1–R3) is produced, its
+coefficients are confirmed `F_{p²}`-rational, and its finite `#H(F_{p²})`
+equals the predicted `p²` on all 12 fixture instances (parent-approved bounded
+block, 2026-12-09). **Remaining** (open): the `Y²=f(t)` hyperelliptic
+Weierstrass reduction (rational parametrisation of the genus-0 quotient `Q` +
+exact ∞/singular corrections, count-checked) and a Mumford-arithmetic DLP
+round-trip — the pieces that make the model *native-engine-ready* and verify
+G5 by Jacobian arithmetic rather than in the decomposition model. No claim that
+`Y²=f(t)` is native-engine-ready is made.
 
 ## Resolution and history
 

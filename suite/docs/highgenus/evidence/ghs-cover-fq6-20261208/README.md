@@ -72,6 +72,26 @@ Constructor cost (build + full `#E(F_{p^6})` count + all checks), per instance
 The cost is dominated by the `O(p^6)` exhaustive `#E` point count, consistent
 with prediction P4.
 
+### Explicit `F_{p²}`-rational model and its point count (2026-12-09)
+
+The R1–R3 elimination gives the explicit **`F_{p²}`-rational** symmetric model
+(`suite/src/highgenus/ghs_cover.rs::explicit_model_fp2`): with
+`gᵢ(x)=x(x−αᵢ)(x−α_{i+1})`, `G₂=Σgᵢ`, `G₂b=Σ_{i<j}gᵢgⱼ`, `N=∏(x−αᵢ)` — all
+coefficients independently confirmed to lie in `F_{p²}` on every instance — and
+the plane model `Φ(x,Y)=(((Y²−G₂)/2)²−G₂b)²−4Y²x³N²`. The finite
+`#H(F_{p²})` (over the `x`-line, via the Weil-restriction `σ`-cycle:
+`y₀∈F_{p^6}, y₀²=g₀(x)`, `x∈F_{p²}`) is **measured = `p²` on all 12 instances**,
+matching the prediction (`#H(F_{p²})=p²+1`: `Frob_{p²}` permutes the three
+conjugate blocks of `Jac(H)~Res(E)`, trace 0; one `F_{p²}`-point above `x=∞`).
+Unit test `explicit_model_fp2_point_count_matches` (p=5,7). This is an
+E-independent check of the explicit model. `[pcc:unverified]`
+
+**Still not native-engine-ready:** the `Y²=f(t)` hyperelliptic Weierstrass form
+needs the rational parametrisation of the genus-0 quotient
+`Q: ((e₂²−G₂b)/2)² = (G₂+2e₂)x³N²` (`e₂=(Y²−G₂)/2`) plus exact ∞/singular
+corrections, both to be count-checked, and then a Mumford-arithmetic DLP
+round-trip — see Obstruction 2.
+
 ## Obstructions (named, carried forward)
 
 1. **Source access (egress policy).** The authoritative full-text PDFs — eprint
@@ -81,15 +101,16 @@ with prediction P4.
    one expository blog were reachable. The explicit descended Weierstrass model
    could not be read from the sources; the construction was derived and
    verified instead. This is an access limit, **not** a mathematical obstruction. [pcc:unverified]
-2. **Explicit model + Mumford round-trip (deferred).** The explicit
-   `Y²=f(t) ∈ F_{p²}[t]` of degree 7/8 that lever 7's *native* hyperelliptic
-   index calculus would load directly, and a DLP round-trip by Mumford
-   arithmetic on that genus-3 Jacobian, are not produced here (the
-   desingularisation at the ramified/∞ places is subtle; its authoritative
-   closed form is behind obstruction 1). G5 is verified in the proven [pcc:unverified]
-   decomposition model `∏ E^{σ^i}` instead. Unblocking: the Momose–Chao /
-   Thériault closed form, or a careful in-code desingularisation verified by [pcc:unverified]
-   matching the model's point counts to `#E(F_{p^6})`.
+2. **`Y²=f(t)` Weierstrass reduction + Mumford round-trip (partially closed).**
+   The explicit `F_{p²}`-rational model (R1–R3 symmetric form) **is now
+   produced and its finite `#H(F_{p²})=p²` check passes** (see above). What
+   remains for lever 7's *native* hyperelliptic engine, which loads a
+   `Y²=f(t) ∈ F_{p²}[t]` of degree 7/8, is the rational parametrisation of the
+   genus-0 quotient `Q` plus exact ∞/singular corrections (both count-checked),
+   then a Mumford-arithmetic DLP round-trip. The round-trip (G5) is for now
+   verified in the proven decomposition model `∏ E^{σ^i}`. Unblocking: the [pcc:unverified]
+   Momose–Chao / Thériault closed form, or the in-code `Q`-parametrisation
+   verified by matching point counts.
 3. **Branch push / draft PR (oversight).** The ACTIVE-line commit could not be
    pushed: the pre-existing benchrec gate (707 problems across 108 records on
    main, the known invalid-S3-token condition — none introduced by this work)

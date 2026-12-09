@@ -47,6 +47,7 @@ fn main() {
                 Err(_) => continue,
             };
             let checks = cover.checks(&planted_d, &mut rng);
+            let emc = cover.explicit_model_check();
             let dt = t0.elapsed().as_secs_f64();
             total_secs += dt;
             built += 1;
@@ -58,7 +59,9 @@ fn main() {
                 && checks.cover_degree == 4
                 && checks.order_e_fp6 == checks.order_jac_h_fp2
                 && checks.divides
-                && checks.dlp_roundtrip_ok;
+                && checks.dlp_roundtrip_ok
+                && emc.coeffs_in_fp2
+                && emc.matches;
             all_pass &= ok;
 
             instances.push(json!({
@@ -79,6 +82,10 @@ fn main() {
                     "order_Jac_H_Fp2": checks.order_jac_h_fp2.to_string(),
                     "order_E_divides_order_Jac": checks.divides,
                     "dlp_transfer_roundtrip_ok": checks.dlp_roundtrip_ok,
+                    "explicit_model_coeffs_in_Fp2": emc.coeffs_in_fp2,
+                    "H_Fp2_finite_count": emc.h_fp2_finite,
+                    "H_Fp2_finite_predicted": emc.h_fp2_finite_predicted,
+                    "H_Fp2_count_matches": emc.matches,
                     "all_pass": ok
                 }
             }));
@@ -120,9 +127,10 @@ fn main() {
             "jacobian_decomposition": "Jac(H) ~ E x E^sigma x E^{sigma^2} = Res_{F_p^6/F_p^2}(E)",
             "divisibility": "#E(F_p^6) = #Jac(H)(F_p^2)",
             "sources": "Joux-Vitse Eurocrypt 2012; Gaudry-Hess-Smart; Diem; Momose-Chao (Scholten forms); Theriault",
-            "derivation": "genus/hyperelliptic via Riemann-Hurwitz on the (Z/2)^3 cover (recomputed per instance); see suite/src/highgenus/ghs_cover.rs"
+            "derivation": "genus/hyperelliptic via Riemann-Hurwitz on the (Z/2)^3 cover (recomputed per instance); see suite/src/highgenus/ghs_cover.rs",
+            "explicit_model": "F_p^2-rational symmetric-model (R1-R3 elimination): G2=sum g_i, G2b=sum_{i<j} g_i g_j, N=prod(x-alpha_i), all coeffs in F_p^2; plane model Phi(x,Y)=(((Y^2-G2)/2)^2-G2b)^2-4Y^2 x^3 N^2; finite #H(F_p^2) checked = p^2 (Weil-restriction trace-0 count, one point at infinity)"
         },
-        "deferred": "explicit descended Weierstrass model Y^2=f(t) in F_p^2[t] and a Mumford-arithmetic DLP round-trip on the genus-3 Jacobian (authoritative closed form access-blocked this session)",
+        "deferred": "the Y^2=f(t) hyperelliptic Weierstrass reduction (rational parametrisation of the genus-0 quotient Q + exact infinity/singular corrections, both to be count-checked) and a Mumford-arithmetic DLP round-trip on the genus-3 Jacobian; the explicit F_p^2-rational model and its finite point count are DONE this session, but the model is NOT yet native-engine-ready",
         "all_instances_pass": all_pass,
         "instances": instances,
         "density": density_rows,
