@@ -1,0 +1,35 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-ecdlp-cuberoot-pure-ic-42b-20261209",
+  "date": "2026-12-08",
+  "master_seed_hex": "0x50360000BEEFCAFE",
+  "master_seed_ascii": "P6IC2026",
+  "derivation": "SplitMix64(domain_tag ^ (curve_p_or_n * golden_prime) ^ thread_or_challenge_id)",
+  "domains": [
+    {
+      "name": "two_stage_gain_graph_sieve_workers_p6",
+      "tag_hex": "0x50360000",
+      "purpose": "Per-thread independent 64-probe subgroup starting scalars u[0..63] and step du in Z/nZ for 0-LP, 1-LP, and 2-LP Semaev S_3 sieving (src/phase6_42bit_montgomery_2lp_ic.c)"
+    },
+    {
+      "name": "symmetrized_sparse_wiedemann_projections",
+      "tag_hex": "0x778899AA",
+      "purpose": "Diagonal symmetrizer D[0..R-1] and projection vector u_proj[0..B-1] over F_n for Berlekamp-Massey Sparse Wiedemann (src/ec_wiedemann_core.h)"
+    },
+    {
+      "name": "online_scalar_blind_target_challenges",
+      "tag_hex": "0xBEEFCAFE12340000",
+      "purpose": "Planted challenge scalars x_true in [1, n-2] (passed solely as point Q = [x_true]G to online_descent_parallel_p6) and per-thread descent walk seeds"
+    },
+    {
+      "name": "cold_single_stage_target_embed_2lp",
+      "tag_hex": "0xC01D26B000001111",
+      "purpose": "Cold single-stage target challenges Q and 12-thread [u]G + [v]Q 2-LP SignedGainDSU worker streams (0xACE60000) + Wiedemann seeds (0x55AA55AA)"
+    },
+    {
+      "name": "pkm_kummer_tower_f4_sat_unsat_probes",
+      "tag_hex": "0x504B4D5433",
+      "purpose": "Deterministic SHA-256 / Mersenne-Twister planted SAT and generic UNSAT target probes on certified ordinary primes p = 786433 and p = 638977 (Tracks 16 & 21)"
+    }
+  ]
+}
