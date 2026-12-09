@@ -23,6 +23,7 @@
 //! | `speck64-128`, `speck128-128`, `speck128-256` (`-Nr`) | Speck |
 //! | `simon64-128`, `simon128-128`, `simon128-256` (`-Nr`) | Simon |
 //! | `chacha8`, `chacha12`, `chacha20` | ChaCha block function |
+//! | `salsa20` | Salsa20/20 block function |
 //! | `chacha-w8-Nr`, `chacha-w16-Nr`, `chacha-w32-Nr` | reduced-width ChaCha with `N` single rounds |
 //! | `sha256`, `sha256-Nsteps` (1..=64) | SHA-256 compression, first `N` steps; the "key" is the 512-bit message block |
 //!
@@ -65,7 +66,7 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia, chacha, des, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, magma, mars, misty1, present128, present80, rc4, rc5, rc6, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish1024, threefish256, threefish512, toyspn, trivium
+aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia, chacha, des, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, magma, mars, misty1, present128, present80, rc4, rc5, rc6, salsa20, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, threefish1024, threefish256, threefish512, toyspn, trivium
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -243,6 +244,7 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "trivium" => return with_default(trivium::trivium()),
         "threefish1024" => return with_default(threefish1024::threefish1024()),
         "threefish512" => return with_default(threefish512::threefish512()),
+        "salsa20" => return with_default(salsa20::salsa20()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
         "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
         "magma" => return with_default(magma::magma()),
