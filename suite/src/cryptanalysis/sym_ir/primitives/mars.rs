@@ -1344,7 +1344,7 @@ mod fix_sweep_tests {
             state = state
                 .wrapping_mul(6364136223846793005)
                 .wrapping_add(1442695040888963407);
-            ((state >> 33) as u32)
+            (state >> 33) as u32
         };
         let mut fails = 0;
         for iter in 0..20000u32 {
@@ -1384,7 +1384,7 @@ mod fix_sweep_tests {
                         "  IR MM={mm_ir:#010x} N5={n5_ir:#010x} B_TAB[raw&3]={:#010x}",
                         [SBOX[265], SBOX[266], SBOX[267], SBOX[268]][(raw & 3) as usize]
                     );
-                    let mut w = raw | 3;
+                    let w = raw | 3;
                     let mut mm = (!w ^ (w >> 1)) & 0x7fff_ffff;
                     mm &= (mm >> 1) & (mm >> 2);
                     mm &= (mm >> 3) & (mm >> 6);

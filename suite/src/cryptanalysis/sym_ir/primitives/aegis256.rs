@@ -218,7 +218,7 @@ mod tests {
     fn aegis256_known_vectors() {
         let p = aegis256();
         p.validate().expect("primitive validates");
-        let mut s: State256 = [
+        let s: State256 = [
             h("000102030405060708090a0b0c0d0e0f").try_into().unwrap(),
             h("101112131415161718191a1b1c1d1e1f").try_into().unwrap(),
             h("202122232425262728292a2b2c2d2e2f").try_into().unwrap(),

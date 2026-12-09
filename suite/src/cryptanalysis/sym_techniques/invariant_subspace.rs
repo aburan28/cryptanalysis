@@ -402,9 +402,7 @@ mod tests {
     use super::*;
     use crate::cryptanalysis::sbox::Sbox;
     use crate::cryptanalysis::sym_ir::primitives::{aes128, present80};
-    use crate::cryptanalysis::sym_ir::{
-        Codec, FeedForward, Gf2Matrix, KeySchedule, Kind, Layer, Primitive, Round,
-    };
+    use crate::cryptanalysis::sym_ir::{Gf2Matrix, Layer};
 
     /// The cycle-space prediction, hand-worked: a permutation that is a
     /// single 8-cycle has kernel dimension 1 (the all-ones vector); the

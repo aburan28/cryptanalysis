@@ -206,8 +206,8 @@ pub fn rc4() -> Primitive {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::cryptanalysis::sym_ir::eval_rounds;
     use crate::cryptanalysis::sym_ir::primitives::testutil::{rand_vec, rng, RANDOM_PAIRS};
-    use crate::cryptanalysis::sym_ir::{eval, eval_rounds};
     use crate::symmetric::rc4::Rc4;
 
     /// The standard KSA start: S = the identity permutation, j = i = K = 0.
