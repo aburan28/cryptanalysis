@@ -314,8 +314,12 @@ def fmt_md(out):
         L.append(f"| {k} | {'PASS' if v['ok'] else ('FAIL' if v['ok'] is False else 'n/a')} | {v['why']} |")
     L.append("")
 
-    L += ["## H1 — does the fold improve the unfolded baseline? (medians)", "",
-          "| model:P | m | nb | fold/nofold cols | fold/nofold mulmods | fold/nofold total | seeds lower | improves? | robust? |",
+    L += ["## H1 — ablation: what the existing default-ON fold buys vs --no-fold (medians)",
+          "",
+          "The fold is default-ON in the shipped engine (Amendment 1): this is a mechanism/ablation measurement of what the fold buys, NOT an",
+          "improvement over the baseline of record (the default/folded config). `fold reduces` means folded total+seconds below --no-fold.",
+          "",
+          "| model:P | m | nb | fold/nofold cols | fold/nofold mulmods | fold/nofold total | seeds lower | fold reduces (ablation)? | robust? |",
           "|---|--:|--:|--:|--:|--:|--:|:--|:--|"]
     for key in sorted(out["cells"]):
         r = out["cells"][key]
@@ -326,30 +330,38 @@ def fmt_md(out):
                  f"{f(r.get('fold_total_ratio'))} | {f(r.get('fold_seeds_lower'))} | {r.get('fold_improves_nofold')} | {r.get('fold_robust')} |")
     L.append("")
 
-    L += ["## H2 — distance to matched rho (both arms; distance remaining)", "",
-          "| model:P | nb | nofold total/rho | fold total/rho | fold narrows? | nofold s/meas-rho | fold s/meas-rho |",
-          "|---|--:|--:|--:|:--|--:|--:|"]
+    L += ["## H2 — distance to matched rho; FOLDED (default) arm is the headline (distance remaining)", "",
+          "| model:P | nb | fold total/rho | fold s/meas-rho | nofold total/rho (ablation ref) | fold narrows vs nofold? |",
+          "|---|--:|--:|--:|--:|:--|"]
     for key in sorted(out["cells"]):
         r = out["cells"][key]
         if not r["arms"].get("fold"):
             continue
         nfr, for_ = r.get("nofold_total_over_rho"), r.get("fold_total_over_rho")
         narrows = (for_ is not None and nfr is not None and for_ < nfr)
-        L.append(f"| {key} | {f(r['arms']['fold'].get('nb'))} | {f(nfr)} | {f(for_)} | {narrows} | "
-                 f"{f(r.get('nofold_sec_over_rho_measured'))} | {f(r.get('fold_sec_over_rho_measured'))} |")
+        L.append(f"| {key} | {f(r['arms']['fold'].get('nb'))} | {f(for_)} | {f(r.get('fold_sec_over_rho_measured'))} | "
+                 f"{f(nfr)} | {narrows} |")
     L.append("")
 
-    L += ["## H4 — where the cost is (fold vs nofold; medians, picard + quartic-y4)", "",
-          "| model:P | arm | nb | rel s | LA s | LA mulmods | LA cols | LA rows | e2e s | total |",
-          "|---|---|--:|--:|--:|--:|--:|--:|--:|--:|"]
+    L += ["## H4 — where the cost is, and the LA-vs-relation-collection share test (medians)", "",
+          "Amendment 1: the \"LA overtakes relation collection as q grows\" hypothesis is tested directly by the two share columns",
+          "(LA share = linear_algebra.mulmods/total; rel-collection share = field_ops.index_calculus.mul/total). A crossover shows as",
+          "the LA share rising past the rel share along the ladder. `[pcc:unverified]`",
+          "",
+          "| model:P | arm | nb | rel s | LA s | LA mulmods | ic_mul | LA share | rel share | LA cols | LA rows | e2e s | total |",
+          "|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
     for key in sorted(out["cells"]):
         r = out["cells"][key]
         for arm in ("nofold", "fold"):
             a = r["arms"].get(arm)
             if not a:
                 continue
+            tot = a.get("total")
+            la_share = (a.get("la_mulmods") / tot) if (a.get("la_mulmods") is not None and tot) else None
+            rel_share = (a.get("mul") / tot) if (a.get("mul") is not None and tot) else None
             L.append(f"| {key} | {arm} | {f(a.get('nb'))} | {f(a.get('rel_seconds'))} | {f(a.get('la_seconds'))} | "
-                     f"{f(a.get('la_mulmods'))} | {f(a.get('la_cols'))} | {f(a.get('la_rows'))} | {f(a.get('seconds_total'))} | {f(a.get('total'))} |")
+                     f"{f(a.get('la_mulmods'))} | {f(a.get('mul'))} | {f(la_share)} | {f(rel_share)} | "
+                     f"{f(a.get('la_cols'))} | {f(a.get('la_rows'))} | {f(a.get('seconds_total'))} | {f(tot)} |")
     L.append("")
 
     aa = out.get("aa_replay", {})

@@ -201,3 +201,36 @@ pre-registration); non-superelliptic quartics (random plane quartics have no non
 `--rho-automorphism`; the supersingular source; any claim about the algorithm's exponent beyond the reported OLS slopes; any hyperelliptic-vs-quartic
 or picard-vs-quartic-y4 comparison (different curves/groups -- each arm is compared only to its own unfolded baseline and its own matched rho).
 `[pcc:unverified]`
+
+## Amendments
+
+Each amendment is dated and states what it changes and why. The seed manifest, the ladders, the arms, the run gate, the E0 field set, the metric
+formulas and the ablation (fold-vs-nofold) definition are **unchanged** by the amendments below, except exactly as stated. `[pcc:unverified]`
+
+- **Amendment 1 -- 2026-12-09 (editorial; the reporting frame; before any measured cell).** Fixes a mis-framing in the frozen body, at the
+  orchestrator's direction. **The automorphism fold is DEFAULT-ON in the shipped quartic engine** (`--no-fold` *de-optimizes* it; a run without the flag
+  folds). Therefore:
+  1. **Baseline of record = the default (folded) configuration.** The frozen body's Arms section called `--no-fold` "the baseline the fold is measured
+     against ... the owner-criterion baseline"; that is **withdrawn**. `--no-fold` is the **ablation arm** (an existing feature switched off), not the
+     baseline of record.
+  2. **This study is a MECHANISM / ABLATION measurement, not an improvement over the baseline of record.** H1 is read as "what does the existing
+     default-on fold buy (column cut, counted-unit and end-to-end reduction), and where is it inert", **not** as a new improvement. Relabelling an
+     existing shipped default as a new win is not allowed (owner's criterion). The folded<nofold direction and the "improves on" machinery in the
+     Decision rules are retained **only** as the ablation measurement (how much the fold buys); the word "improvement" in the frozen body's H1/outcome
+     table is to be read as "fold ablation effect". No "improvement over the baseline of record" is worded anywhere in the final report.
+  3. **The improvement-over-baseline-of-record comparison is out of scope here** and is not made: it would be the default (folded) arm against the null
+     study's `base` arm *on the same instances*, but the null study ran random plane quartics (no nontrivial automorphism, fold inert) -- different
+     curves and groups. No such comparison is claimed.
+  4. **The folded (default) arm's ABSOLUTE distance to matched rho is reported at every ladder size** (`total`/model, `S_8`/model, `S_32`/model,
+     seconds/model-s, seconds/measured-rho-s) as the distance remaining -- not only the ratio against `--no-fold`. (H2 already computes both arms'
+     distance to rho; this makes the folded arm's absolute distance the headline, the `--no-fold` arm the ablation reference.)
+  5. **Scaling claims are bounded to the measured range.** Any "grows with size" statement is reported as a slope/ratio trend over the picard ladder
+     (nb ~16-27, one instance family, one shared container) **with its bootstrap interval, and is not extrapolated** beyond that range. The hypothesis
+     that the linear algebra overtakes relation collection as `q` grows is **tested directly**: H4 additionally reports, per size and arm, the LA share
+     and the relation-collection share of `total` (`linear_algebra.stats.mulmods / total` and `field_ops.index_calculus.mul / total`) and the analogous
+     second shares, rather than asserting the crossover.
+  6. **Scratch numbers stay `[pcc:unverified]` and are exploratory context, not evidence**: the "Disclosure of exploratory work" section discloses what
+     informed the design (as `docs/experiment-seeds.md` requires) and is explicitly not a result; it is not cited as evidence in the final report.
+
+  The summarizer `fold_summary.py` presentation is updated to this frame (ablation wording; folded-arm absolute rho distance; H4 cost shares); no metric
+  formula, gate, seed, ladder or the E0 field set changes. `[pcc:unverified]`
