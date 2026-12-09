@@ -17,6 +17,7 @@ pub mod blake2b;
 pub mod blake2s;
 pub mod blowfish;
 pub mod camellia;
+pub mod cast5;
 pub mod chacha;
 pub mod des;
 pub mod des3;
