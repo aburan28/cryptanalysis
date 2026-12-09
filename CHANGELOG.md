@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.58](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.57...cryptanalysis-v0.1.58) (2026-12-09)
+
+
+### Features
+
+* **cryptanalysis:** truncated-differential technique-panel lane ([fe7a6b1](https://github.com/isogeny-labs/cryptanalysis/commit/fe7a6b1edb4786f3fcd03a6102b41792a4fb3049))
+* **cryptanalysis:** truncated-differential technique-panel lane ([a0ee072](https://github.com/isogeny-labs/cryptanalysis/commit/a0ee072702e928874724d575d4b44eb73c12e00e))
+
 ## [0.1.57](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.56...cryptanalysis-v0.1.57) (2026-12-09)
 
 
