@@ -61,13 +61,13 @@ const T_WORDS: usize = 2 * R + 4;
 
 /// RC6 "magic" constants — derived from `e` and `φ` (golden ratio),
 /// identical to RC5's `P32`/`Q32`.
-const P32: u32 = 0xB7E15163;
-const Q32: u32 = 0x9E3779B9;
+pub(crate) const P32: u32 = 0xB7E15163;
+pub(crate) const Q32: u32 = 0x9E3779B9;
 
 /// RC6-32/20/b context with the round-key array pre-expanded.
 #[derive(Clone, Debug)]
 pub struct Rc6 {
-    s: [u32; T_WORDS],
+    pub(crate) s: [u32; T_WORDS],
 }
 
 impl Rc6 {

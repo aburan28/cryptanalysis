@@ -121,25 +121,29 @@ Rules for this file:
   section 2.2) and `suite/src/cryptanalysis/sym_ir/mod.rs:1-8` (WP0,
   section 2.1), both citing
   `docs/plans/2026-11-21-generic-symmetric-cryptanalysis.md`.
-- **Current state (2026-12-07): largely realized; the plan document itself
+- **Current state (2026-12-08): largely realized; the plan document itself
   was never committed.** WP0 (`sym_ir`: structural IR of block ciphers /
   permutations / hash compression functions as rounds of S-box, GF(2)-linear,
-  bit-permutation, ARX, round-key and constant layers) is implemented with 22
-  checked primitive descriptions. WP1–WP5 (the technique library: the common
-  `Technique` trait, `TechniqueResult` rows, applicability rules, and the
-  registered techniques) are implemented with 19 `TechniqueId` variants
-  (`sym_techniques/mod.rs:41-77`), 15 registered in `wp_techniques()`
-  (`panel.rs:1444-1462`). The original plan text was never committed, so
+  bit-permutation, ARX, round-key and constant layers) is implemented; every
+  cipher module in `suite/src/symmetric/` now has a checked primitive
+  description (PRs #2502–#2531, pending merge). WP1–WP5 (the technique
+  library: the common `Technique` trait, `TechniqueResult` rows, applicability
+  rules, and the registered techniques) are implemented with 19 `TechniqueId`
+  variants (`sym_techniques/mod.rs`), 16 registered in `wp_techniques()`
+  (`sym_techniques/panel.rs`; algebraic/XSL added 2026-12-08, slide in #2518).
+  The original plan text was never committed, so
   `docs/plans/2026-11-21-generic-symmetric-cryptanalysis.md` now exists as an
   honest status note reconstructing the work packages from the module
   docstrings — not as a recovered original.
 - **Remaining gaps** (recorded so the plan pointer is not read as "complete"):
-  the technique panel lacks slide, distance, algebraic/linearisation (XSL),
+  the technique panel lacks slide (in #2518, pending merge), distance,
   cube/interpolation, conditional-differential, rotation-symmetric, bounce,
-  invariant-subspace and generic truncated-differential techniques; the
-  cipher registry (`cipher_registry.rs`) covers ~35 of the 47 implemented
-  ciphers. Both are tracked as feature-expansion work, not deferrals of the
-  plan's core vocabulary.
+  invariant-subspace and generic truncated-differential techniques. The
+  cipher registry is **complete** (every `suite/src/symmetric/` cipher module
+  registered; the 5 non-cipher modules — `aes_cbc`, `cmac`, `pmac`,
+  `visualize`, `mod` — are modes/MACs/utilities, outside the registry's
+  block-cipher scope). Tracked as feature-expansion work, not deferrals of
+  the plan's core vocabulary.
 
 ## Cross-references
 

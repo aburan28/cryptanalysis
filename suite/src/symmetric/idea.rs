@@ -103,7 +103,7 @@ fn add_inv(a: u16) -> u16 {
 /// Expand the 128-bit master key into 52 16-bit subkeys.  At each
 /// "extraction step" we grab eight subkeys from the key register,
 /// then rotate the 128-bit register left by 25 bits and repeat.
-fn expand_encryption_key(key: &[u8; 16]) -> [u16; 52] {
+pub(crate) fn expand_encryption_key(key: &[u8; 16]) -> [u16; 52] {
     // Hold the 128-bit key as a u128 for easy 25-bit rotation.
     let mut k: u128 = 0;
     for &b in key.iter() {

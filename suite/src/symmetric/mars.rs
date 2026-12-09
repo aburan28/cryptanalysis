@@ -73,7 +73,7 @@
 /// Values are taken verbatim from Gladman's round-2 reference; the
 /// `b_tab` constants for multiplicative-key fixing are entries 265-268.
 #[rustfmt::skip]
-const SBOX: [u32; 512] = [
+pub(crate) const SBOX: [u32; 512] = [
     0x09d0c479, 0x28c8ffe0, 0x84aa6c39, 0x9dad7287,
     0x7dff9be3, 0xd4268361, 0xc96da1d4, 0x7974cc93,
     0x85d0582e, 0x2a4b5705, 0x1ca16a62, 0xc3bd279d,
@@ -304,7 +304,7 @@ fn r_ktr(a: &mut u32, b: &mut u32, c: &mut u32, d: &mut u32, key: &[u32; 40], i:
 ///    low two bits are forced to `11` (so the key is odd and not
 ///    `≡ 1 mod 4`), and any internal run of ≥ 10 equal bits is
 ///    masked out via [`fix_mult_key`] to avoid weak multipliers.
-fn expand_key(key: &[u8]) -> [u32; 40] {
+pub(crate) fn expand_key(key: &[u8]) -> [u32; 40] {
     let key_bytes = key.len();
     assert!(matches!(key_bytes, 16 | 24 | 32));
     let m = (key_bytes / 4) as u32;
