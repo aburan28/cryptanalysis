@@ -270,10 +270,10 @@ impl Threefish512 {
 
 // ── Threefish-256 ────────────────────────────────────────────────────────────
 
-const PI_256: [usize; 4] = [0, 3, 2, 1];
+pub(crate) const PI_256: [usize; 4] = [0, 3, 2, 1];
 
 #[rustfmt::skip]
-const R_256: [[u32; 2]; 8] = [
+pub(crate) const R_256: [[u32; 2]; 8] = [
     [14, 16],
     [52, 57],
     [23, 40],
@@ -286,8 +286,8 @@ const R_256: [[u32; 2]; 8] = [
 
 #[derive(Clone)]
 pub struct Threefish256 {
-    k: [u64; 5],
-    t: [u64; 3],
+    pub(crate) k: [u64; 5],
+    pub(crate) t: [u64; 3],
 }
 
 impl Drop for Threefish256 {
