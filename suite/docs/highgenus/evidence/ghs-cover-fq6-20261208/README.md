@@ -123,3 +123,23 @@ by the Rust unit test `highgenus::ghs_cover::tests::ghs_cover_fp6_p5_all_checks`
 by the independent Python recomputation.
 
 `[pcc:unverified]` throughout.
+
+## Run report (for the PR body, pending a push route)
+
+- **Model:** configured `claude-fable-5-2`; served `claude-opus-4-8` (per
+  `get_session`). The run report in the eventual PR must state both.
+- **Thinking level (effort_level):** not surfaced by `get_session` this
+  session; to be pinned when known. Run-hash table for `claude-opus-4-8`
+  (from the parent session): low `rh1-8c1593bb4d9fb52f`, medium
+  `rh1-45ae416ff2e21b41`, high `rh1-ec4120ac149c78c3`, xhigh
+  `rh1-8536ebcedccb3112`, max `rh1-8003eac661b9b5df`. Use the row matching the
+  session's effort.
+- **Session:** `session_01QejjAxMWcTDu66zLN7ALiD` (parent
+  `session_01QejjAy9AkPZSfCDyU8LyWR`, lever 6 of 8).
+- **Head commit:** see branch `claude/ghs-cover-fq6-20261208`.
+- **ACTIVE-line + draft-PR-first step:** **could not be done** — `git push` is
+  refused by the pre-existing benchrec gate (invalid-S3-token record problems
+  on main, none introduced here) and the auto-mode classifier declined the
+  sanctioned `BENCHREC_SKIP` escape. The ACTIVE line and all work are committed
+  locally and preserved in the origin checkpoint ref; the draft PR awaits an
+  owner-approved push route. See Obstruction 3.

@@ -62,16 +62,59 @@ hyperelliptic engine and would turn the divisibility check into an independent
 recomputation. Access to the Momose–Chao / Thériault closed form (via an
 authenticated route or a supplied PDF) would be the fastest unblocker.
 
+## Concrete code-checkable route found (2026-12-09, not yet implemented)
+
+The explicit model need NOT come from the blocked sources: it is derivable in
+`k = F_{p²}` coordinates from the σ-invariant elementary symmetric functions of
+`(y₀,y₁,y₂)`. With `gᵢ(x)=x(x−αᵢ)(x−α_{i+1})`, `N(x)=∏(x−αᵢ)` and the
+power-sum/elementary-symmetric identities, `H` satisfies (all coefficients in
+`F_{p²}`, being symmetric in the Frobenius orbit):
+
+- **R1** `e₁² − 2e₂ = G₂(x)`, `G₂ = Σ gᵢ` (deg 3)
+- **R2** `e₂² − 2e₁e₃ = G₂b(x)`, `G₂b = Σ_{i<j} gᵢgⱼ` (deg 6)
+- **R3** `e₃² = ∏ gᵢ = x³ N(x)²` (deg 9)
+
+where `e₁=Σyᵢ` (the ι-odd hyperelliptic coordinate `Y`), `e₂=Σyᵢyⱼ` (ι-even),
+`e₃=∏yᵢ` (ι-odd). Eliminating `e₂,e₃` (`e₂=(e₁²−G₂)/2` from R1; then R2,R3)
+gives an explicit k-rational plane model `Φ(x,Y)=0`, and the ι-quotient is the
+genus-0 curve
+
+- **Q** `((e₂²−G₂b)/2)² = (G₂ + 2e₂)·x³ N(x)²`  in `(x, e₂)`, `e₂=(Y²−G₂)/2`.
+
+A rational parametrisation `t` of `Q` (genus 0, has the k-point `x=α₀,…`→its
+image) then turns `Y² = G₂(x)+2e₂` into the hyperelliptic `Y²=f(t)`.
+
+## What would unblock it (updated)
+
+- [ ] Implement R1–R3 over `F_{p²}` from `α` (symmetric functions `s₁,s₂,s₃`
+  of the orbit are in `F_{p²}`), count `#H(F_{p²})` from the symmetric model
+  with correct singular/∞ corrections, and check it equals the value predicted
+  by the `Res_{K/k}(E)` L-polynomial (computed from `E`'s `F_{p^6}` Frobenius).
+  Note: a full L-poly check needs `#H` over `F_{p⁴}` too, which is
+  `O(p⁸)` by brute force — infeasible for toy `p`; use the predicted L-poly
+  from `E` instead and check only `#H(F_{p²})`.
+- [ ] Parametrise `Q` rationally over `F_{p²}` → `t`, emit `Y²=f(t)`, and run a
+  Mumford-arithmetic planted-DLP round-trip on `Jac(H)(F_{p²})`.
+
 ## Next discriminating step
 
-- **Action:** either obtain the Momose–Chao/Thériault closed form, or implement
-  the genus-0 `ι`-quotient rational parametrisation `t` in code and compute `f`
-  by clearing `Y²=x·s²` to a polynomial, then verify by point-count matching.
-- **Inputs and controls:** the toy instances already in `fixtures.json`; the
-  control is `#E(F_{p^6})` computed directly on `E`.
-- **Stop condition:** a model whose point counts match on `p=5,7` is success;
-  a mismatch is a defect to debug, not a pass.
-- **Recheck trigger:** source access restored, or the parametrisation coded.
+- **Action:** implement R1–R3 and the `#H(F_{p²})`-vs-predicted check first
+  (small, self-contained); only then the `Q` parametrisation and Mumford
+  round-trip.
+- **Inputs and controls:** the toy instances in `fixtures.json`; control is
+  `#E(F_{p^6})` and the `Res(E)` L-polynomial computed from `E`.
+- **Stop condition:** `#H(F_{p²})` from the explicit model matches the
+  predicted value on `p=5,7` → the explicit k-rational model is confirmed; a
+  mismatch is a defect to debug, not a pass.
+- **Recheck trigger:** the R1–R3 check coded, or source access restored.
+
+## Status note (2026-12-09)
+
+A code-checkable route exists (above) but was **not implemented or verified
+this session**; this is recorded as the concrete path forward, **not** as a
+completed or partial claim that the explicit model has been produced. The
+abstract construction (genus 3, hyperelliptic, cover degree 4,
+`#E = #Jac` via the decomposition) is the only part verified this session.
 
 ## Resolution and history
 
