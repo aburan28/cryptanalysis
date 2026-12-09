@@ -34,6 +34,10 @@ pub mod algebraic;
 // Slide-attack structure detection (Biryukov-Shamir): repeated round
 // functions + self-similar key schedule, checked off the IR.
 pub mod slide;
+// Truncated-differential activity screen (Knudsen FSE 1995): possibility-
+// mask propagation + single-bit-difference screening from the plan's
+// technique-panel gap list / DEFERRED D-9.
+pub mod truncated;
 // WP4: ARX techniques (differential-linear, PNB, rotational).
 pub mod arx;
 // WP5: hash techniques (local collisions, Merkle-Damgard generic attacks).
@@ -76,6 +80,10 @@ pub enum TechniqueId {
     /// `slide`: repeated round functions + self-similar key schedule
     /// (Biryukov-Shamir structure detection).
     Slide,
+    /// `truncated`: truncated-differential activity screen
+    /// (Knudsen FSE 1995: possibility-mask propagation + active-S-box
+    /// counts over the single-bit-difference sample).
+    TruncatedDifferential,
     /// `arx::diff_linear`: differential-linear analysis of ARX layers.
     ArxDiffLinear,
     /// `arx::pnb`: probabilistic neutral bits for ARX permutations.
@@ -92,7 +100,7 @@ pub enum TechniqueId {
 
 impl TechniqueId {
     /// Every identifier, in declaration order.
-    pub const ALL: [TechniqueId; 20] = [
+    pub const ALL: [TechniqueId; 21] = [
         TechniqueId::SboxAnalysis,
         TechniqueId::DifferentialTrails,
         TechniqueId::LinearTrails,
@@ -107,6 +115,7 @@ impl TechniqueId {
         TechniqueId::Rectangle,
         TechniqueId::AlgebraicXsl,
         TechniqueId::Slide,
+        TechniqueId::TruncatedDifferential,
         TechniqueId::ArxDiffLinear,
         TechniqueId::ArxPnb,
         TechniqueId::ArxRotational,
@@ -132,6 +141,7 @@ impl TechniqueId {
             TechniqueId::Rectangle => "rectangle",
             TechniqueId::AlgebraicXsl => "algebraic_xsl",
             TechniqueId::Slide => "slide",
+            TechniqueId::TruncatedDifferential => "truncated_differential",
             TechniqueId::ArxDiffLinear => "arx_diff_linear",
             TechniqueId::ArxPnb => "arx_pnb",
             TechniqueId::ArxRotational => "arx_rotational",
@@ -258,6 +268,9 @@ pub fn applicable_techniques(p: &Primitive) -> Vec<TechniqueId> {
         // described primitive (the lane itself refuses the structures
         // it cannot bound — non-square lookups, dynamic addressing).
         out.push(AlgebraicXsl);
+        // The truncated-differential screen shares the same structural
+        // applicability and the same refusals.
+        out.push(TruncatedDifferential);
     }
     if p.num_rounds() >= 2 {
         out.push(Slide);
