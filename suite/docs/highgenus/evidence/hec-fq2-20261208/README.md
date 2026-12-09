@@ -51,22 +51,33 @@ engine's end-to-end cost by the lever**, the output identical and the registered
 factor-base enumeration: **factor-base inversions go from 5.6–23 M to 0, products to ≈0.27×** (H5 below); it does not change the index-calculus
 exponent (the relation stage is untouched). `[pcc:unverified]`
 
-### H3 — distance to matched rho (`rhop`), d2, median ratios (the distance remaining)
+### H3 — distance to matched rho (`rhop`), d2 (the distance remaining)
 
-| P | N_bits | arm | total / model | S_8 / model | S_32 / model | seconds / model_time |
-|---|---|---|---|---|---|---|
-| 101 | 24 | d2_fb0 | 144.4 | 241.3 | 527.5 | 174.2 |
-| 101 | 24 | d2_fb1 | 137.5 | 179.0 | 299.4 | 142.5 |
-| 163 | 27 | d2_fb0 | 208.2 | 326.4 | 676.3 | 205.8 |
-| 163 | 27 | d2_fb1 | 200.4 | 253.2 | 407.3 | 178.8 |
-| 197 | 41 | d2_fb0 | 2.527 | 3.756 | 7.400 | 2.289 |
-| 197 | 41 | d2_fb1 | **2.444** | 3.013 | 4.676 | 2.058 |
+The matched-rho cost model scales as √N, while index calculus pays its ≈q-sized factor-base cost **independent of N**. In the `random`
+construction the planted large-prime subgroup N (the DLP modulus) varies strongly by seed, so `total / rho-model` is **strongly N-dependent and
+the per-seed ratios are widely dispersed**; a median across seeds is therefore not representative. The honest picture is per-seed
+(`total` = la mulmods + ic.mul; model total = rhop `expected_group_ops` × `c_j.add_mul`, recomputed from the raw runs and confirmed by the
+independent fact-check):
 
-The matched rho is far below index calculus here because, in the `random` construction, the planted large-prime subgroup N varied by seed: at
-p = 101/163 the median N was only 24/27 bits, so √N ≪ q and rho is trivially cheap while IC still pays its q-sized factor-base cost. **At p = 197 the
-median N is 41 bits — a near-prime Jacobian of order ≈ q³, the Vitse–Joux large-N regime — and index calculus is only ≈2.4–2.5× the matched rho;
-the lever narrows that distance from 2.527× to 2.444× (and S_8/model from 3.76 to 3.01).** The distance remaining is reported, not a pass/fail gate;
-the lever is a constant-factor saving, not an exponent change, so it narrows the gap by a constant, as expected. `[pcc:unverified]`
+| P | seed | N_bits | rho expected_group_ops | d2_fb0 total/model | d2_fb1 total/model |
+|---|---|---|---|---|---|
+| 101 | 562978288 | 27 | 8 418 | 61.41 | 58.51 |
+| 101 | 2456364950 | 21 | 979 | 670.60 | 645.87 |
+| 101 | 728974102 | 24 | 3 448 | 144.45 | 137.48 |
+| 163 | 562978288 | 21 | 1 227 | 2224.97 | 2173.68 |
+| 163 | 2456364950 | 38 | 413 461 | 4.146 | 3.994 |
+| 163 | 728974102 | 27 | 8 005 | 208.23 | 200.37 |
+| 197 | 562978288 | 31 | 36 243 | 79.70 | 76.96 |
+| 197 | 2456364950 | 41 | 1 201 862 | 2.527 | 2.444 |
+| 197 | 728974102 | **44** | 3 373 004 | **0.873** | **0.844** |
+
+The ratio tracks N, exactly as the √N-vs-q theory predicts. **For the one instance whose N is a 44-bit prime — almost the full group order
+≈ q³ = p⁶ at p = 197, the Vitse–Joux large-N regime — index calculus `total` is already below the matched-rho cost *model* (0.873×), and the lever
+lowers it further to 0.844×.** This is **not** a claim that index calculus beats rho: it is a single toy instance, against a rho *cost model* (not a
+measured rho walk), with no robustness across growing n and no independent replay — the repository's bar for a "beats rho" claim (end-to-end cold S
+below the matched rho's, robust at growing n, independently replayed) is explicitly not met. It is reported as distance-remaining data: the distance
+to rho collapses toward and below 1 precisely as N → q³, and the lever is a constant-factor improvement on top of that (0.873 → 0.844 here; 2.527 →
+2.444 at N = 41 bits; the same ≈0.95–0.97× constant everywhere). Per the PREREG, H3 is reported, never a gate. `[pcc:unverified]`
 
 ### H5 — where the saving comes from (d2, median)
 
@@ -103,6 +114,18 @@ less, because point-counting (the `outside` share, ≈12–13 %, common to both 
    `scripts/install.sh:12` on `main` as well (not this change).
 8. **A/A.** Pass-1 vs pass-2 `seconds_total` ratios for seed 1 ranged 0.92–1.14 (one p = 197 `d2_fb1` cell at 1.14 is the noise ceiling); the H1
    verdict rests on the deterministic counted `total` and on `seconds_total` medians across three seeds, not a single replay.
+9. **Independent fact-check.** A separate agent recomputed every table from the raw runs with its own code: H1 ratios reproduced within |Δ| ≤ 0.0005;
+   the per-run invariants (verified, matches_planted, ext_degree = 2, fast_places matching the arm) and `fb_inv = 0` in every `fb1` run all held; it
+   confirmed `index_calculus.mul = relations.mul + factor_base.mul` and that each pair's `total` drop equals exactly the `factor_base.mul` drop with
+   `linear_algebra.mulmods` and `field_ops.relations` unchanged (the saving is solely cheaper factor-base multiplications). It noted two fields that
+   differ between `fb0`/`fb1` besides the ignored `field_ops.{factor_base,index_calculus}`: `field_ops.index_calculus_in_additions` (all pairs) and
+   the string `plan.predicted.predicted` (most walk pairs). **Both are fields the PREREG's E0 explicitly ignores** (`index_calculus_in_additions` is
+   named in Gate 2; `plan.predicted.predicted` is a string-valued `predicted` key, and a predicted-runtime string); the fact-check prompt was given a
+   narrower ignore list than the frozen PREREG, so these are not E0 violations. `index_calculus_in_additions` is a derived cost aggregate that moves
+   with the factor-base saving (the point of the lever), not a change in the math. E0 under the frozen spec holds in all pairs (`summary.json`
+   `e0_all_ok: true`). `[pcc:unverified]`
+10. **Chart caveat.** The H3 panel of `chart.svg`/`report.pdf` plots the per-size *median* `total/model`, which (per H3 above) is dominated by the
+    seed-to-seed N variation and is not representative; the per-seed table in H3 is the authoritative view. The H1 panel (the headline) is unaffected.
 
 ## Reproduce
 
