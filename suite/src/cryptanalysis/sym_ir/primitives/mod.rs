@@ -58,6 +58,7 @@ pub mod tea;
 pub mod toyspn;
 pub mod trivium;
 pub mod twofish;
+pub mod xtea;
 
 #[cfg(test)]
 pub(crate) mod testutil;
