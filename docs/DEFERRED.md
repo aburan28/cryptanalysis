@@ -128,18 +128,50 @@ Rules for this file:
   cipher module in `suite/src/symmetric/` has a checked primitive description
   (PRs #2502–#2531, merged 2026-12-08/09). WP1–WP5 (the technique library:
   the common `Technique` trait, `TechniqueResult` rows, applicability rules,
-  and the registered techniques) are implemented with 21 `TechniqueId`
-  variants (`sym_techniques/mod.rs`), 18 registered in `wp_techniques()`
-  (`sym_techniques/panel.rs`; slide #2518, algebraic/XSL #2535, and
-  truncated-differential landed 2026-12-08/09). The original plan text was
+  and the registered techniques) are implemented with 22 `TechniqueId`
+  variants (`sym_techniques/mod.rs`), 19 registered in `wp_techniques()`
+  (`sym_techniques/panel.rs`; slide #2518, algebraic/XSL #2535,
+  truncated-differential, and invariant-subspace landed 2026-12-08/09). The
+  original plan text was
   never committed, so
   `docs/plans/2026-11-21-generic-symmetric-cryptanalysis.md` now exists as an
   honest status note reconstructing the work packages from the module
   docstrings — not as a recovered original.
-- **Remaining gaps** (recorded so the plan pointer is not read as "complete"):
-  the technique panel lacks distance, cube/interpolation,
-  conditional-differential, rotation-symmetric, bounce and invariant-subspace
-  techniques. The cipher registry is **complete** (every
+- **Remaining gaps** (recorded so the plan pointer is not read as "complete";
+  per-gap design analysis 2026-12-09, so a future session need not re-derive
+  it): the technique panel lacks distance, cube/interpolation,
+  conditional-differential, rotation-symmetric and bounce techniques
+  (invariant-subspace landed 2026-12-09: `sym_techniques/invariant_subspace.rs`
+  — the exact diffusion fixed-point kernels (permutation cycle spaces,
+  `ker(M + Id)`; the Leander–Minaud–Rønjom EUROCRYPT 2015 structure) + the
+  cell-local S-box difference-invariant subspaces (width ≤ 2, exhaustive);
+  the full-cipher coset search is future work).
+  - **distance** — the definition is ambiguous (correlation distance? trail
+    distance? the plan text is lost); the owner's input is needed to pin the
+    intended family before a lane can be designed.
+  - **cube/interpolation** (Dinur–Shamir 2009) — cube sum over input bits →
+    superpoly in the remaining variables; a low-degree/constant superpoly is
+    the attack signal. Obstruction: cube attacks are instance-specific
+    (reduced-round targets; full-round Trivium/Grain resist), and the
+    `Primitive` abstraction (one block-function application, external key
+    placement) does not naturally carry the keystream/IV structure classical
+    cube attacks target. Design decisions: the stream-cipher mapping under
+    the block-function convention + a budgeted superpoly-estimation strategy.
+  - **conditional-differential** (Knutsson et al.) — differences holding
+    conditioned on input/key bits; classical uses are Feistel-branch
+    specific. Obstruction: no standard generic formalisation of "conditional
+    difference pattern" over the IR exists; the condition-mask search is
+    exponential in the state width.
+  - **rotation-symmetric** — detecting rotation-symmetric round structure
+    (layers commuting with a fixed rotation) is a clean structural check, but
+    it overlaps the existing `ArxRotational`/`ArxRx` lanes; the intended
+    distinction (plan text lost) is unclear.
+  - **bounce** (Contini et al., multi-bit fixpoints) — an attack on
+    wide-pipeline iterated hashes; it needs the Davies–Meyer iteration
+    context + message-injection structure the `Primitive` abstraction (one
+    compression-function application) does not carry. The existing
+    `md_generic` lane covers the generic Merkle–Damgård attacks.
+  The cipher registry is **complete** (every
   `suite/src/symmetric/` cipher module registered; the 5 non-cipher modules —
   `aes_cbc`, `cmac`, `pmac`, `visualize`, `mod` — are modes/MACs/utilities,
   outside the registry's block-cipher scope). Tracked as feature-expansion

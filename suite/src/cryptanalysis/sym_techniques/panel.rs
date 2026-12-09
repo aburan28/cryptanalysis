@@ -1599,6 +1599,82 @@ impl Technique for TruncatedDifferentialTechnique {
     }
 }
 
+// ── Invariant subspace ────────────────────────────────────────────────────
+
+/// Invariant-subspace structure detection
+/// ([`invariant_subspace::analyze`](super::invariant_subspace::analyze)):
+/// the exact diffusion fixed-point kernels (permutation cycle spaces,
+/// `ker(M + Id)` over GF(2) — the Leander–Minaud–Rønjom EUROCRYPT 2015
+/// structure) plus the cell-local S-box difference-invariant
+/// subspaces (width ≤ 2, exhaustive). The building blocks a full
+/// invariant-subspace attack search would target — the lane does not
+/// run the full-cipher coset search (future work), and reports neither
+/// a break nor a security claim.
+pub struct InvariantSubspaceTechnique;
+
+impl Technique for InvariantSubspaceTechnique {
+    fn id(&self) -> TechniqueId {
+        TechniqueId::InvariantSubspace
+    }
+    fn title(&self) -> String {
+        "Invariant subspace".into()
+    }
+    fn run(&self, p: &Primitive, _budget: &Budget) -> TechniqueResult {
+        let id = self.id();
+        guarded(id, p, || {
+            if let Some(reason) = super::invariant_subspace::refusal(p) {
+                return unsupported(id, p, reason);
+            }
+            let report = super::invariant_subspace::analyze(p);
+            let kernels: Vec<serde_json::Value> = report
+                .diffusion_kernels
+                .iter()
+                .map(|k| {
+                    json!({
+                        "kind": k.kind,
+                        "index": k.index,
+                        "dim": k.dim,
+                        "detail": k.detail,
+                    })
+                })
+                .collect();
+            let invariances: Vec<serde_json::Value> = report
+                .sbox_invariances
+                .iter()
+                .map(|s| {
+                    json!({
+                        "sbox_index": s.sbox_index,
+                        "n_in": s.n_in,
+                        "invariant_directions": s.invariant_directions,
+                        "invariant_subspaces2": s.invariant_subspaces2,
+                        "example_directions": s.example_directions,
+                        "example_subspaces": s.example_subspaces,
+                    })
+                })
+                .collect();
+            result(
+                id,
+                p,
+                Cost {
+                    data: 0,
+                    time_evals: 1, // exact linear algebra + bounded exhaustive table checks
+                    memory: (p.state_bits() / 8) as u64,
+                },
+                json!({
+                    "status": "ok",
+                    "diffusion_kernels": kernels,
+                    "sbox_invariances": invariances,
+                    "sbox_skipped_large": report.sbox_skipped_large,
+                    "has_nonzero_kernel": report.has_nonzero_kernel,
+                    "has_sbox_invariance": report.has_sbox_invariance,
+                    "note": "exact building blocks (diffusion fixed-point kernels + S-box difference-invariant subspaces); the full-cipher coset search is future work — no break or security claim",
+                }),
+                false,
+            )
+        })
+    }
+}
+
 /// The panel's work-package techniques, in report order.
 pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
     vec![
@@ -1620,6 +1696,7 @@ pub fn wp_techniques() -> Vec<Box<dyn Technique>> {
         Box::new(HashMdGenericTechnique),
         Box::new(AlgebraicXslTechnique),
         Box::new(TruncatedDifferentialTechnique),
+        Box::new(InvariantSubspaceTechnique),
     ]
 }
 
