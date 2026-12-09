@@ -49,6 +49,7 @@ pub mod sm4;
 pub mod speck;
 pub mod square;
 pub mod threefish256;
+pub mod threefish1024;
 pub mod toyspn;
 pub mod trivium;
 

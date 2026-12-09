@@ -409,10 +409,10 @@ impl Threefish256 {
 //
 // 128-byte block, 80 rounds (vs. 72 for the smaller variants).
 
-const PI_1024: [usize; 16] = [0, 9, 2, 13, 6, 11, 4, 15, 10, 7, 12, 3, 14, 5, 8, 1];
+pub(crate) const PI_1024: [usize; 16] = [0, 9, 2, 13, 6, 11, 4, 15, 10, 7, 12, 3, 14, 5, 8, 1];
 
 #[rustfmt::skip]
-const R_1024: [[u32; 8]; 8] = [
+pub(crate) const R_1024: [[u32; 8]; 8] = [
     [24, 13,  8, 47,  8, 17, 22, 37],
     [38, 19, 10, 55, 49, 18, 23, 52],
     [33,  4, 51, 13, 34, 41, 59, 17],
@@ -425,8 +425,8 @@ const R_1024: [[u32; 8]; 8] = [
 
 #[derive(Clone)]
 pub struct Threefish1024 {
-    k: [u64; 17],
-    t: [u64; 3],
+    pub(crate) k: [u64; 17],
+    pub(crate) t: [u64; 3],
 }
 
 impl Drop for Threefish1024 {
