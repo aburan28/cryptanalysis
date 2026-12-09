@@ -106,5 +106,20 @@ and the full check results. Lever 7 consumes these as genus-3 `F_{p^2}`
 targets. The explicit `F_{p²}[t]` Weierstrass model needed by the native
 hyperelliptic engine is obstruction 2.
 
-`[pcc:unverified]` throughout; independent fact-check owed before any PR is
-marked ready.
+## Independent fact-check (2026-12-09)
+
+A separate subagent independently recomputed, in pure Python (no repo imports, [pcc:unverified]
+`python3 -I`), `#E(F_{5^6})` for all six `p=5` fixture instances by brute-force
+enumeration of the 15 625 field elements with a `v^((q-1)/2)` square test, from
+the committed `π₆` and `α` alone. **All six match the fixture exactly**; the
+Frobenius orbits reconstruct independently (`α₁=α₀^{5²}`, `α₂=α₀^{5⁴}`,
+`α₀^{5⁶}=α₀`), `#E = #Jac` holds, every order lies in the Hasse–Weil band, the
+genus-3 and hyperelliptic Riemann–Hurwitz arithmetic (`−16+20=4`, `−8+6=−2`)
+was re-derived and is correct, and the densities are consistent with `1−p^{-4}`.
+No discrepancies; no fixes needed. Scope note: the Python pass verified the
+order-counting, genus and density; the DLP-transfer round-trip (G5) is backed
+by the Rust unit test `highgenus::ghs_cover::tests::ghs_cover_fp6_p5_all_checks`
+(which executes elliptic scalar arithmetic on the three conjugate curves), not
+by the independent Python recomputation.
+
+`[pcc:unverified]` throughout.

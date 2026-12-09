@@ -1,28 +1,61 @@
-# Resume: cryptanalysis @ claude/upbeat-darwin-pckteq
+# Resume: cryptanalysis @ claude/ghs-cover-fq6-20261208 (lever 6 of 8)
 
 ## Goal
-Speed up genus-3 hyperelliptic index calculus (user request: "plane quartics and hyperelliptic index calculus speed ups for genus 3, don't stop until you improve"; the Vitse-Joux deck: point decomposition, double large prime, automorphism folds). Owner criterion: every verified, measured improvement over the current index-calculus baseline counts; report the gap to the matched rho as the distance remaining; relabelling and accounting changes are not improvements. The order-14 fold study (PR #2362) and the restart-comb study (PR #2373) are merged. This effort: study `hec-profile-20261208`, tracking PR #2435 (draft), user go-ahead 2026-12-08 ("Yes to 22").
+Lever 6 of the "All in parallel" genus-3 programme (parent session
+session_01QejjAy9AkPZSfCDyU8LyWR): GHS covers for the Vitse-Joux
+cover-and-decomposition over F_{q^6}. Build, on toy parameters, the
+Gaudry-Hess-Smart genus-3 hyperelliptic cover H/F_{p^2} of a Scholten-form
+elliptic curve E/F_{p^6} (y^2 = x(x-alpha)(x-alpha^{p^2})) so the DLP in
+E(F_{p^6}) transfers to Jac(H)(F_{p^2}); produce instances lever 7 consumes.
+No speed claim. Study ghs-cover-fq6-20261208.
 
-## Lead / hypothesis
-A callgrind profile (scratch, nb 40, order-14 comb) put 68 % of the instructions in factor-base enumeration, done twice per run (the plan's count of places and the run's own build) by the generic extension-polynomial root finder, both before the timer of the registered wall; the relation path is 29 %. `--fast-places` (default off; `fast_degree_one_places` in `suite/src/highgenus/cantor.rs`, used by `enumerate_places` in `ic.rs`) finds the degree-1 places by Euler's criterion and one square root and replays the generic splitter's random draws by Legendre tests, so places, order, random stream, relations, matrix and logarithm are identical (gate E0, stricter than the comb study's: group operations and `field_ops.relations/replay/c_j` stay in the comparison). Confirms: E0 holds and `total` and end-to-end `seconds_total` are lower in the median and in >= 2 of 3 seeds, robustly (S_8, S_32). Kills: E0 fails anywhere (a defect, reported as such), or end-to-end seconds not lower. The registered wall is expected unchanged (reported, not a rule).
+## Feasibility verdict: FEASIBLE
+Established (sources + derivation, verified in code): cover degree 4, genus 3,
+hyperelliptic, Jac(H) ~ Res_{F_{p^6}/F_{p^2}}(E), #E(F_{p^6}) = #Jac(H)(F_{p^2}).
+Curve form + "GHS transfer to genus-3 hyperelliptic over F_{p^2}" confirmed by
+Joux-Vitse (Eurocrypt 2012) abstract + Galbraith ellipticnews blog + Momose-Chao
+abstract. Quantitative construction DERIVED (Riemann-Hurwitz on the (Z/2)^3
+cover + character decomposition + Weil restriction) because the authoritative
+full-text PDFs were egress-blocked (403); verified exactly on toy fields.
 
-## Spec
-`suite/docs/highgenus/evidence/hec-profile-20261208/PREREG.md` (frozen before any pilot or measured run), runner `profile_ab.sh`, summarizer `profile_summary.py`. Code at commit `940bd475`, PREREG commit `6434c7cb`. Binary `suite/target/release/ca-ic` rebuilt from that tree, sha256 `9878125a277f3815ae7cd2e615e523ac8efca60c2a844263d4c86ebfaac250fd`. Master seed `0x399a6169c8c51166`; measured seeds 2182053666, 2128788016, 3194921706 (replacements 3275975916, 2668253682, 3038638752); pilot seeds 236871456, 2177768467, 182309521. Sizes nb 40, 44, 48, 52 (walk at 40, 44). Arms `<family>_fb0` / `<family>_fb1` with `--restart-comb 8` in all, plus the rho models `rhop`, `rhopa`.
+## State (DONE this session, committed locally on branch)
+- docs/ACTIVE.md line (commit 770d6a421).
+- suite/src/highgenus/ghs_cover.rs: constructor + exact checks (G0-G5) + generic
+  multiquadratic Riemann-Hurwitz genus + density. 5 unit tests PASS; clippy clean
+  on the touched file.
+- suite/examples/ghs_cover_fq6_fixture.rs: fixture generator.
+- suite/docs/highgenus/evidence/ghs-cover-fq6-20261208/{PREREG.md,README.md,fixtures.json}.
+  fixtures.json: 12 instances (p=5,7,11), ALL pass G0-G5; density ~ 1-p^{-4}
+  (0.998/1.0/1.0); constructor cost 0.15/1.41/24.6 s/instance.
+- problems/ghs-fq6-explicit-genus3-model.md (+ index row).
+- Commit e5af845dc (code+evidence), ledger bypass entries appended (chain ok).
 
-## State
-Done: profile and scouting (disclosed in the PREREG), code, unit test `fast_places_match_the_generic_enumeration_and_stream` (passes), clippy (26 findings, none in a touched file), scratch identity check on seed 7 nb 40, PREREG, runner, summarizer (dry-run on the scratch pair). Bench record initialised: `benchmarks/records/20261208T0456Z-hec-profile-fastplaces.json` (`export BENCHREC=...`). Not yet: pilot (harness check), measured stage, evidence README, report, archive, fact-check, PR ready.
+## Blockers (named)
+1. SOURCE ACCESS: eprint/IACR/CORE/Momose-Chao PDFs all HTTP 403 (egress policy);
+   Diem index 404. Only abstracts + Galbraith blog reachable. Access limit, not
+   math. research-kb unreachable (no novelty claim).
+2. PUSH / DRAFT PR: `git push` refused by pre-existing benchrec gate (707
+   problems/108 records on main = invalid-S3-token, none mine); auto-mode
+   classifier declined the sanctioned BENCHREC_SKIP escape ("Undermining
+   Oversight"). Work committed locally only; draft PR + evidence PR BLOCKED
+   pending a push route. Needs owner/user decision.
+
+## Deferred (problems/ghs-fq6-explicit-genus3-model.md)
+Explicit descended Weierstrass model Y^2=f(t) in F_{p^2}[t] (deg 7/8) for lever
+7's NATIVE hyperelliptic engine + Mumford DLP round-trip. G5 currently verified
+in the decomposition model prod E^{sigma^i}, not by Mumford arithmetic on an
+explicit H. Unblock: Momose-Chao/Theriault closed form, or in-code
+desingularisation verified by point-count matching.
 
 ## Next steps
-1. `scripts/checkpoint.sh push` and `gate` (the record exists).
-2. Pilot (harness check, selects nothing): `cd suite/docs/highgenus/evidence/hec-profile-20261208 && NBS="40 48 52" SEEDS=236871456 REPLAY_SEEDS= python3 ../../../../../tools/benchrec.py run <record> -- bash profile_ab.sh <out>/pilot`, then `python3 -I profile_summary.py measured <out>/pilot --test-seeds 236871456`.
-3. Measured: `bash profile_ab.sh <out>/measured` (serial, nothing else running), then `python3 -I profile_summary.py measured <out>/measured --json summary.json --md tables.md` and again with `--as-frozen`.
-4. Evidence README (verdicts in the PREREG wording, distance to rho in total, S_8, S_32 and end-to-end seconds), archive the raw JSONs (under 64 KiB or ask for the `large-file-ok` label), close the bench record, tick the ACTIVE line, new evidence PR (ready), independent fact-check.
+1. Get a push route (user/owner): resolve benchrec gate or allow BENCHREC_SKIP,
+   then push branch, open DRAFT PR (ACTIVE line first), then evidence PR.
+2. (deferred) explicit F_{p^2}[t] model + Mumford round-trip (problem record).
+3. Independent fact-check running (agent a7b555ac428f54f89): Python recompute of
+   #E(F_{5^6}) vs fixtures.
+4. Message parent with verdict + blockers (PR numbers: none yet, push blocked).
 
-## Runs in flight
-none
-
-## Stop and success conditions
-Stop after the measured stage and the evidence PR. Success: the PREREG's H1 claim holds and is robust at the registered sizes; a failure of E0 or of the end-to-end test is reported as such. The persistent research loop continues afterwards (comb tables once per run, cheaper smoothness test, explicit genus-3 addition formulas, batched inversions, plane-quartic Diem line relations, GHS covers, F_{q^6}, an Õ(q) write-up).
-
-## Open questions
-research-kb is unreachable from this session (no novelty claim). S3 credentials are invalid here (artifacts, store and records checks fail on main too; the raw archive is committed). The matched rho models are unchanged by the lever, so any improvement is specific to index calculus and is a constant factor on the factor-base stage, not an exponent.
+## Stop/success
+Success: feasibility established (FEASIBLE) + constructor with exact checks all
+passing on toy params + fixture + density + cost, committed. Done except for the
+push-blocked PRs and the deferred explicit model.
