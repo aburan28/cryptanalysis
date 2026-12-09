@@ -253,6 +253,37 @@
     factorized main-chart graph presentation, not a global signed map, a
     saturation/elimination certificate, or exceptional-chart coverage.
     [pcc:unverified]
+39. The localized sign-obstruction producer was hardened through five
+    non-result launches: a missing `/usr/bin/time`, an omitted
+    `SYMPY_GROUND_TYPES=python`, an externally interrupted expanded replay, an
+    expanded-system initialization interruption, and a 4,597.82-second exact
+    straight-line replay whose 46 lifts all passed before a field-API error in
+    the final separator helper prevented artifact output. Replacing that
+    helper's field-specific zero with a field-generic zero leaves every frozen
+    equation and acceptance criterion unchanged. The corrected finalizer finds
+    the first frozen separator immediately: `s1` is nonzero on every one of the
+    23 selected-minus-inverse pairs. This remains finite evidence, not a global
+    odd section or generic sign rule. [pcc:unverified]
+40. A direct artifact rerun was externally terminated by a cloud-runtime
+    restart after 14 repeated lift acceptances. The completed 4,597.82-second
+    run was therefore imported as a hash-bound execution receipt, and every
+    local equation, chart factor, rank, separator, and mutation was recomputed
+    separately with atomic per-lift recovery rows. The local replay completed
+    in 2,264.74 seconds; all 46 ranks are six, `s1` separates all 23 pairs, and
+    orientation swap negates all centered values. The cache is ignored
+    operational state and is not committed evidence. [pcc:unverified]
+41. A prospective three-basis protocol froze `P`, `Q`, and `R` before the
+    destination replay. Their construction-scalar determinant is `-18`, a
+    unit modulo the P-224 subgroup order. Six exact workers precomputed the
+    required basis multiples and reconstructed all 23 retained fixtures in
+    the Khuri--Makdisi group. Every class uniquely matched its frozen selected
+    Tian lift and every explicit inverse uniquely matched the alternate lift;
+    flipping the `P` image for `P+Q` and replacing `(1,1,0)` by `(2,1,0)`
+    both matched neither candidate. The run took 12,530.28 wall seconds. This
+    closes finite homomorphism/sign consistency only on the retained lattice;
+    it does not supply a rational odd section, exceptional charts, kernel
+    equality, a transpose, or either multiplier-three composition.
+    [pcc:unverified]
 
 ## Reconstruction work that remains
 
@@ -268,16 +299,19 @@ input now present in `artifacts/evidence.json`; current status is shown inline:
 4. direct Frobenius/Hilbert-90 descent back to `F_p` — implemented and
    externally validated for P-224;
 5. image recovery using the eight low-degree symmetric functions — complete
-   for four generic additive fixtures;
-6. Gröbner recovery — complete for those fixtures; formal-point interpolation
-   of the global homomorphism remains open;
-7. exceptional-point, homomorphism, kernel, and polarized-dual verification.
+   for 23 retained fixtures, with two Tian lifts per fixture;
+6. Gröbner recovery — producer-supplied for those fixtures; formal-point
+   interpolation of the global homomorphism remains open;
+7. exceptional-point, generic homomorphism, kernel, and polarized-dual
+   verification — a three-basis actual-group-law replay now passes on the
+   retained 23-fixture lattice only.
 
 The present artifacts now supply the accepted P-224 finite-field quartic,
 exact normalization audits, descent/marking certificates, a generic bridge,
-four exact signed effective-divisor lifts, and a destination P+Q/2P ladder. The
-active construction blocker is the global signed source-to-Jacobian map,
-exceptional coverage, and its transpose/composition verification.
+23 exact signed effective-divisor pairs, and a finite three-basis destination
+group replay. The active construction blocker is promoting that finite result
+to a generic signed source-to-Jacobian map, exceptional coverage, and its
+transpose/composition verification.
 
 Because this specialization starts from `E^3`, the eventual reconstruction must
 also test whether the induced principal polarization is indecomposable; the

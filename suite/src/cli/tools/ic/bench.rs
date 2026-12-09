@@ -192,6 +192,9 @@ fn listing() -> Value {
                 "plugins": [
                     {"name": "subtract", "summands": 2, "regimes": ["prime", "char2", "koblitz", "fp2"],
                      "parameters": []},
+                    {"name": "subtract-mu4-fast", "summands": "2..4", "regimes": ["char2", "koblitz"],
+                     "parameters": [{"name": "m", "means": "2 through 4"}],
+                     "needs": "variable-time word-sized μ4 arithmetic; conversion and field arithmetic are unpriced"},
                     {"name": "subtract-mu4", "summands": "2..4", "regimes": ["char2", "koblitz"],
                      "parameters": [{"name": "m", "means": "2 through 4"}],
                      "needs": "variable-time binary μ4 reference arithmetic; conversion and validation costs are unpriced"},
@@ -651,6 +654,11 @@ fn run_binary(
         spec.seed = spec.seed.wrapping_add(rep as u64 * 0x9E37);
         let m = spec.oracle_params.u64_or("m", 2)? as u32;
         let mut subtract = SubtractOracle;
+        let mut subtract_mu4_fast = (or_name == "subtract-mu4-fast").then(|| {
+            crate::cryptanalysis::ic_framework::mu4_subtract_fast::FastMu4SubtractOracle::new(
+                inst, m,
+            )
+        });
         let mut subtract_mu4 = (or_name == "subtract-mu4").then(|| {
             crate::cryptanalysis::ic_framework::mu4_subtract::Mu4SubtractOracle::with_summands(
                 inst, m,
@@ -690,6 +698,7 @@ fn run_binary(
             "subtract" => &mut subtract,
             "subtract-binary-batch" => &mut subtract_binary,
             "subtract-mu4" => subtract_mu4.as_mut().expect("built above"),
+            "subtract-mu4-fast" => subtract_mu4_fast.as_mut().expect("built above"),
             "mitm" => &mut mitm,
             "mitm-frobenius" => &mut frob,
             "affine-s3" => &mut affine,
@@ -1569,6 +1578,26 @@ mod tests {
             Some(1.0),
         )
         .unwrap();
+        assert_eq!(rows.len(), 1);
+        assert!(rows[0].verified);
+        assert!(rows[0].cost_qualification.is_some());
+        assert!(rows[0].s_over_rho.is_none());
+    }
+
+    #[test]
+    fn fast_mu4_oracle_dispatches_through_binary_tooling() {
+        let inst = koblitz_instance(1, 11).unwrap();
+        let mut spec = PipelineSpec {
+            factor_base: "binary-subspace".into(),
+            oracle: "subtract-mu4-fast".into(),
+            targets: Targets::Walk,
+            max_trials: 200_000,
+            seed: 7,
+            ..Default::default()
+        };
+        spec.factor_base_params.set("dimension", "5");
+        let rows =
+            run_binary(&inst, &spec, &args(&[]), &Calibration::default(), Some(1.0)).unwrap();
         assert_eq!(rows.len(), 1);
         assert!(rows[0].verified);
         assert!(rows[0].cost_qualification.is_some());

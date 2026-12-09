@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261207T1844Z-hec-restart-ab",
+  "latest_record": "20261209T0000Z-hec-fq2-fastplaces",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 56,
+    "measured": 58,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -1742,6 +1742,527 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 0.500377404,
+      "latest": 0.500377404,
+      "latest_derived": {
+        "value_over_reference": 0.146979
+      },
+      "metric": "fastplaces_f14_e2e_nb40",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.146979
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 3.4044170577113446,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.477445004,
+            0.548437391
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 0.500377404
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.370297301,
+      "latest": 1.370297301,
+      "latest_derived": {
+        "value_over_reference": 0.101306
+      },
+      "metric": "fastplaces_f14_e2e_nb44",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.101306
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 13.52635927153737,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.337507985,
+            1.399687311
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 1.370297301
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 3.985237247,
+      "latest": 3.985237247,
+      "latest_derived": {
+        "value_over_reference": 0.081071
+      },
+      "metric": "fastplaces_f14_e2e_nb48",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.081071
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 49.157175598151454,
+          "reference_kind": "matched_rho",
+          "spread": [
+            3.849521745,
+            4.023492037
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 3.985237247
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 12.953448505,
+      "latest": 12.953448505,
+      "latest_derived": {
+        "value_over_reference": 0.056093
+      },
+      "metric": "fastplaces_f14_e2e_nb52",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.056093
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 230.92881269392427,
+          "reference_kind": "matched_rho",
+          "spread": [
+            12.376492765,
+            13.360483075
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 12.953448505
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 38648331.0,
+      "latest": 38648331.0,
+      "latest_derived": {
+        "value_over_reference": 0.220804
+      },
+      "metric": "fastplaces_f14_total_nb40",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.220804
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 175034385.25375,
+          "reference_kind": "matched_rho",
+          "spread": [
+            36429049.0,
+            41734484.0
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 38648331.0
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 109660422.0,
+      "latest": 109660422.0,
+      "latest_derived": {
+        "value_over_reference": 0.159209
+      },
+      "metric": "fastplaces_f14_total_nb44",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.159209
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 688781898.8457792,
+          "reference_kind": "matched_rho",
+          "spread": [
+            99914653.0,
+            110871694.0
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 109660422.0
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 303753713.0,
+      "latest": 303753713.0,
+      "latest_derived": {
+        "value_over_reference": 0.114802
+      },
+      "metric": "fastplaces_f14_total_nb48",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.114802
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 2645894684.898021,
+          "reference_kind": "matched_rho",
+          "spread": [
+            297376667.0,
+            323160522.0
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 303753713.0
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 885164723.0,
+      "latest": 885164723.0,
+      "latest_derived": {
+        "value_over_reference": 0.083689
+      },
+      "metric": "fastplaces_f14_total_nb52",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.083689
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 10576795142.514381,
+          "reference_kind": "matched_rho",
+          "spread": [
+            883137165.0,
+            948075867.0
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 885164723.0
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 3.019640219,
+      "latest": 3.019640219,
+      "latest_derived": {
+        "value_over_reference": 0.886977
+      },
+      "metric": "fastplaces_f2_e2e_nb40",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.886977
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 3.4044170577113446,
+          "reference_kind": "matched_rho",
+          "spread": [
+            2.895615302,
+            3.393911102
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 3.019640219
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 14.239556738,
+      "latest": 14.239556738,
+      "latest_derived": {
+        "value_over_reference": 1.052726
+      },
+      "metric": "fastplaces_f2_e2e_nb44",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 1.052726
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 13.52635927153737,
+          "reference_kind": "matched_rho",
+          "spread": [
+            12.767735183,
+            15.384747284
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 14.239556738
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 34.537951523,
+      "latest": 34.537951523,
+      "latest_derived": {
+        "value_over_reference": 0.702602
+      },
+      "metric": "fastplaces_f2_e2e_nb48",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.702602
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 49.157175598151454,
+          "reference_kind": "matched_rho",
+          "spread": [
+            34.48709388,
+            35.893424985
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 34.537951523
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 125.099476689,
+      "latest": 125.099476689,
+      "latest_derived": {
+        "value_over_reference": 0.541723
+      },
+      "metric": "fastplaces_f2_e2e_nb52",
+      "points": [
+        {
+          "commit": "6434c7cbcdda",
+          "date": "2026-12-08",
+          "derived": {
+            "value_over_reference": 0.541723
+          },
+          "n": 3,
+          "record": "20261208T0456Z-hec-profile-fastplaces",
+          "reference": 230.92881269392427,
+          "reference_kind": "matched_rho",
+          "spread": [
+            123.241710743,
+            128.92605364
+          ],
+          "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+          "value": 125.099476689
+        }
+      ],
+      "problem": "hec-g3-factor-base-fast-places-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 2.444,
+      "latest": 2.444,
+      "latest_derived": {},
+      "metric": "d2_fb1_total_over_matched_rho_p197",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 2.444
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.268,
+      "latest": 0.268,
+      "latest_derived": {},
+      "metric": "d2_fb_mul_fb1_over_fb0_p101",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.268
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.746,
+      "latest": 0.746,
+      "latest_derived": {},
+      "metric": "d2_s8_fb1_over_fb0_p101",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.746
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.869,
+      "latest": 0.869,
+      "latest_derived": {},
+      "metric": "d2_seconds_fb1_over_fb0_p163",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.869
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.953,
+      "latest": 0.953,
+      "latest_derived": {},
+      "metric": "d2_total_fb1_over_fb0_p101",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.953
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.963,
+      "latest": 0.963,
+      "latest_derived": {},
+      "metric": "d2_total_fb1_over_fb0_p163",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.963
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.967,
+      "latest": 0.967,
+      "latest_derived": {},
+      "metric": "d2_total_fb1_over_fb0_p197",
+      "points": [
+        {
+          "commit": "9f30d8f138fe",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0000Z-hec-fq2-fastplaces",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+          "value": 0.967
+        }
+      ],
+      "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
     },
     {
       "better": "lower",

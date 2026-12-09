@@ -137,6 +137,10 @@ fn invert_layer(p: &Primitive, l: &Layer) -> Option<InvLayer> {
             count: *count,
             off: *bit_offset,
         },
+        // Non-square lookups are not invertible here (the inverse would
+        // need the output region's layout); descriptions using them get
+        // no bridge inversion — `can_decrypt` reports false gracefully.
+        Layer::SboxLookup { .. } => return None,
         Layer::LinearGf2 { matrix } => InvLayer::Matrix(matrix.inverse()?),
         Layer::Permute { perm } => {
             // Forward: out[i] = in[perm[i]]. Inverse: out[perm[i]] = in[i],

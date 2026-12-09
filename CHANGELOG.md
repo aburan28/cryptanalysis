@@ -1,5 +1,197 @@
 # Changelog
 
+## [0.1.59](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.58...cryptanalysis-v0.1.59) (2026-12-09)
+
+
+### Features
+
+* **cryptanalysis:** invariant-subspace technique-panel lane ([8c02765](https://github.com/isogeny-labs/cryptanalysis/commit/8c0276588846e7c905da146b4a5508cc8a0c78a7))
+* **cryptanalysis:** invariant-subspace technique-panel lane ([a7b6605](https://github.com/isogeny-labs/cryptanalysis/commit/a7b6605947c52d7756f3be6a7b40d2b6e6570ccc))
+
+## [0.1.58](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.57...cryptanalysis-v0.1.58) (2026-12-09)
+
+
+### Features
+
+* **cryptanalysis:** truncated-differential technique-panel lane ([fe7a6b1](https://github.com/isogeny-labs/cryptanalysis/commit/fe7a6b1edb4786f3fcd03a6102b41792a4fb3049))
+* **cryptanalysis:** truncated-differential technique-panel lane ([a0ee072](https://github.com/isogeny-labs/cryptanalysis/commit/a0ee072702e928874724d575d4b44eb73c12e00e))
+
+## [0.1.57](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.56...cryptanalysis-v0.1.57) (2026-12-09)
+
+
+### Features
+
+* **cryptanalysis:** 3DES (EDE3) as a sym_ir Primitive + cipher-registry entry ([2cbae45](https://github.com/isogeny-labs/cryptanalysis/commit/2cbae45519a9e15c2b13871ef15ab474a6c73c70))
+* **cryptanalysis:** AEGIS-128L state update as a sym_ir Primitive + cipher-registry entry ([b3f66ce](https://github.com/isogeny-labs/cryptanalysis/commit/b3f66ce54cdffaff2432a8d2b4001e3806836a65))
+* **cryptanalysis:** AEGIS-256 state update as a sym_ir Primitive + cipher-registry entry ([9814c47](https://github.com/isogeny-labs/cryptanalysis/commit/9814c47d34d2d6ebc8e17d75d28a7e25edce2303))
+* **cryptanalysis:** AES round function as a sym_ir Primitive + cipher-registry entry ([822ac4d](https://github.com/isogeny-labs/cryptanalysis/commit/822ac4d85769b2fbf90b9d1ffba9aba4524eb624))
+* **cryptanalysis:** algebraic/linearisation (XSL) technique-panel lane ([676ad1e](https://github.com/isogeny-labs/cryptanalysis/commit/676ad1ec8953dc7f133af699e3687dc9f72b15cd))
+* **cryptanalysis:** ArxOp::Mul — modular multiplication mod 2^word_bits (IR extension) ([0130f79](https://github.com/isogeny-labs/cryptanalysis/commit/0130f79a1b5ace75cfc6518e2792555291e4c06c))
+* **cryptanalysis:** Blowfish as a sym_ir Primitive + cipher-registry entry ([866af7d](https://github.com/isogeny-labs/cryptanalysis/commit/866af7dd4d155dd8357c559aaeec1e6ee9e25468))
+* **cryptanalysis:** CAST5 as a sym_ir Primitive + cipher-registry entry ([ed6e15a](https://github.com/isogeny-labs/cryptanalysis/commit/ed6e15a30286a73309bc0331cb789a0f772acf4a))
+* **cryptanalysis:** Grain v1 as a sym_ir Primitive + cipher-registry entry ([481b183](https://github.com/isogeny-labs/cryptanalysis/commit/481b183427aad46f8fa93452715713b1b0c3969d))
+* **cryptanalysis:** IDEA as a sym_ir Primitive + cipher-registry entry ([736e4e0](https://github.com/isogeny-labs/cryptanalysis/commit/736e4e0ca8475199e6e029e716db30c27abf4fce))
+* **cryptanalysis:** Lucifer as a sym_ir Primitive + cipher-registry entry ([63a43d9](https://github.com/isogeny-labs/cryptanalysis/commit/63a43d9971cd6109ebb1fca89db4b65aec932015))
+* **cryptanalysis:** MARS as a sym_ir Primitive + cipher-registry entry ([dd7306a](https://github.com/isogeny-labs/cryptanalysis/commit/dd7306adc83b7fc4a8e16492e9ac4acbf0a92619))
+* **cryptanalysis:** RC4 as a sym_ir Primitive + cipher-registry entry ([93df047](https://github.com/isogeny-labs/cryptanalysis/commit/93df0474ae47381281a5e55e2b51890d78bda89f))
+* **cryptanalysis:** RC6 as a sym_ir Primitive + cipher-registry entry ([d976160](https://github.com/isogeny-labs/cryptanalysis/commit/d9761607b7cc747087b1586f854dd5f2008d9602))
+* **cryptanalysis:** SAFER-K-64 as a sym_ir Primitive + cipher-registry entry ([4aa19dd](https://github.com/isogeny-labs/cryptanalysis/commit/4aa19dd9e1bbf490390341c742dca7266eab9c20))
+* **cryptanalysis:** Salsa20 as a sym_ir Primitive + cipher-registry entry ([b260cce](https://github.com/isogeny-labs/cryptanalysis/commit/b260cce135c60c6d4f5a1b72b47d7068746c5efc))
+* **cryptanalysis:** slide-attack structure detection as a sym_techniques panel technique ([fe4d20d](https://github.com/isogeny-labs/cryptanalysis/commit/fe4d20dd1c87f749a25045b2cb6e65b1b3e42972))
+* **cryptanalysis:** TEA as a sym_ir Primitive + cipher-registry entry ([c70b03f](https://github.com/isogeny-labs/cryptanalysis/commit/c70b03f54eab1f1c81c70ae411ed81ade8f53e55))
+* **cryptanalysis:** ThreeFish-1024 as a sym_ir Primitive + cipher-registry entry ([25c2d14](https://github.com/isogeny-labs/cryptanalysis/commit/25c2d144fca44fa9aeaf800c23aa010eaf6a379d))
+* **cryptanalysis:** ThreeFish-512 as a sym_ir Primitive + cipher-registry entry ([873cd15](https://github.com/isogeny-labs/cryptanalysis/commit/873cd156d5d10636d1a5d946602fb0138f8d9011))
+* **cryptanalysis:** Trivium as a sym_ir Primitive + cipher-registry entry ([9415fbb](https://github.com/isogeny-labs/cryptanalysis/commit/9415fbb6c2aa7fc04f47ebc448319cc69b13b178))
+* **cryptanalysis:** Twofish as a sym_ir Primitive + cipher-registry entry ([b23ba3a](https://github.com/isogeny-labs/cryptanalysis/commit/b23ba3a65d0cc40716ab830ad55ea34670a92417))
+* **cryptanalysis:** XTEA as a sym_ir Primitive + cipher-registry entry ([79540c4](https://github.com/isogeny-labs/cryptanalysis/commit/79540c487b0294d9dfbd93a47aa32fd4fa0dbbc7))
+
+## [0.1.56](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.55...cryptanalysis-v0.1.56) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** ArxOp::MulMod65537 — IDEA modular multiplication (IR extension) ([2cd682a](https://github.com/isogeny-labs/cryptanalysis/commit/2cd682a602566e72f0b388283344bb142ec5e64b))
+* **cryptanalysis:** ArxOp::MulMod65537 — IDEA modular multiplication (IR extension) ([d7a7dea](https://github.com/isogeny-labs/cryptanalysis/commit/d7a7dea821e3938912fa74a1d49429aa9d0271c0))
+* **cryptanalysis:** RC5 as a sym_ir Primitive + cipher-registry entry ([48bbe05](https://github.com/isogeny-labs/cryptanalysis/commit/48bbe05aa694edaa4e1470e988cd0f530cb4c05c))
+* **cryptanalysis:** RC5 as a sym_ir Primitive + cipher-registry entry ([fba08e6](https://github.com/isogeny-labs/cryptanalysis/commit/fba08e66e2c08d2bdea2c767e1fc67525b749cd2))
+* **cryptanalysis:** ThreeFish-256 as a sym_ir Primitive + cipher-registry entry ([398635b](https://github.com/isogeny-labs/cryptanalysis/commit/398635b5c6e1580500afa5060403fca98229958e))
+* **cryptanalysis:** ThreeFish-256 as a sym_ir Primitive + cipher-registry entry ([e1c3ebb](https://github.com/isogeny-labs/cryptanalysis/commit/e1c3ebb38bff6c32c62da9327fc82aec8cf52dbe))
+
+## [0.1.55](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.54...cryptanalysis-v0.1.55) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** dynamic rotation ops — ArxOp::RotlKey / RotlReg (IR extension) ([96be560](https://github.com/isogeny-labs/cryptanalysis/commit/96be560b96e9bb36cbe197bc62fab23c0035ea06))
+* **cryptanalysis:** RC5 as a sym_ir Primitive + cipher-registry entry ([44b849c](https://github.com/isogeny-labs/cryptanalysis/commit/44b849c25a13a046e1c03f114a4e95dafa4ce5db))
+
+## [0.1.54](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.53...cryptanalysis-v0.1.54) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** dynamic rotation ops — ArxOp::RotlKey / RotlReg (IR extension) ([dba081c](https://github.com/isogeny-labs/cryptanalysis/commit/dba081c870acc239e11804e533289ff5e12d3dac))
+* **cryptanalysis:** Layer::SboxLookup — non-square S-box layers (first sym_ir vocabulary extension) ([c7a0bbb](https://github.com/isogeny-labs/cryptanalysis/commit/c7a0bbbc551e73589061b9dbc25e964e23cf8566))
+* **cryptanalysis:** Layer::SboxLookup — non-square S-box layers (first sym_ir vocabulary extension) ([ef8c78e](https://github.com/isogeny-labs/cryptanalysis/commit/ef8c78eca4af2c0c5f5ad62b9e35c0610ab33904))
+
+## [0.1.53](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.52...cryptanalysis-v0.1.53) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** Layer::SboxLookup — non-square S-box layers (IR extension) ([953d494](https://github.com/isogeny-labs/cryptanalysis/commit/953d49428e8ff185c3c44575d20a032078f119fc))
+
+## [0.1.52](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.51...cryptanalysis-v0.1.52) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** SEED reduced-round arm + WP6 panel instance ([40db1ba](https://github.com/isogeny-labs/cryptanalysis/commit/40db1ba67d6a814c3974bacb8c9ec547cc972bf5))
+
+## [0.1.51](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.50...cryptanalysis-v0.1.51) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** reduced-round arms + WP6 panel instances for ARIA-128, Kuznyechik, Magma, HIGHT ([6332e02](https://github.com/isogeny-labs/cryptanalysis/commit/6332e025f08b1e7a37fbc36d06b4cda7760360b6))
+* **cryptanalysis:** reduced-round arms + WP6 panel instances for ARIA-128, Kuznyechik, Magma, HIGHT ([2c13499](https://github.com/isogeny-labs/cryptanalysis/commit/2c1349996883a3e2704ab3c1e492e0289ee8b74a))
+* **cryptanalysis:** SEED as a sym_ir Primitive + cipher-registry entry ([469dc4f](https://github.com/isogeny-labs/cryptanalysis/commit/469dc4f644e6bd94248c52c10258a0fe3f05cd28))
+
+## [0.1.50](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.49...cryptanalysis-v0.1.50) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** HIGHT as a sym_ir Primitive + cipher-registry entry ([e9d37be](https://github.com/isogeny-labs/cryptanalysis/commit/e9d37be85ad8e9a32e1cb5c9897db7269b893ec0))
+
+## [0.1.49](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.48...cryptanalysis-v0.1.49) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** GOST Magma as a sym_ir Primitive + cipher-registry entry ([2775687](https://github.com/isogeny-labs/cryptanalysis/commit/2775687c74666fad295e367aff5d7f984cc858f6))
+* **cryptanalysis:** GOST Magma as a sym_ir Primitive + cipher-registry entry ([976166b](https://github.com/isogeny-labs/cryptanalysis/commit/976166b930e545b3326dbc1999c16882c0c5a9c7))
+
+## [0.1.48](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.47...cryptanalysis-v0.1.48) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** ARIA-128 as a sym_ir Primitive + cipher-registry entry ([035f2a6](https://github.com/isogeny-labs/cryptanalysis/commit/035f2a6243cf5c1a6c90d900d873517383bd6d56))
+* **cryptanalysis:** ARIA-128 as a sym_ir Primitive + cipher-registry entry ([266cac3](https://github.com/isogeny-labs/cryptanalysis/commit/266cac329fc8b91415e175d94a2958bd51f74fa8))
+* **cryptanalysis:** Kuznyechik as a sym_ir Primitive + cipher-registry entry ([57b0f45](https://github.com/isogeny-labs/cryptanalysis/commit/57b0f4504cefa4fe08a8cdd47efd2214d85e3303))
+* **cryptanalysis:** Kuznyechik as a sym_ir Primitive + cipher-registry entry ([7c7a08a](https://github.com/isogeny-labs/cryptanalysis/commit/7c7a08a61770232b2de2c154c608f71051d52ecf))
+* **cryptanalysis:** Kuznyechik as a sym_ir Primitive + cipher-registry entry ([dfc5ca0](https://github.com/isogeny-labs/cryptanalysis/commit/dfc5ca0dfd133d95006fd3e5a206e1deb0c29f51))
+
+## [0.1.47](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.46...cryptanalysis-v0.1.47) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** ARIA as a sym_ir Primitive + cipher-registry entry ([1509dc8](https://github.com/isogeny-labs/cryptanalysis/commit/1509dc837591145b1c6ae3c18322c3acd33a0d28))
+* **cryptanalysis:** division_property width-9 support + MISTY1/KASUMI panel instances ([1ba25f4](https://github.com/isogeny-labs/cryptanalysis/commit/1ba25f4164e8337f157324580e6617f91176bcf0))
+* **cryptanalysis:** division_property width-9 support + MISTY1/KASUMI panel instances ([7db7767](https://github.com/isogeny-labs/cryptanalysis/commit/7db77673526cf38182b6ac8ced7878231b2195ca))
+
+## [0.1.46](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.45...cryptanalysis-v0.1.46) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** WP6 panel instances + reduced-round arms for the five new ciphers ([fb18850](https://github.com/isogeny-labs/cryptanalysis/commit/fb188506fa73fdb387acbd15e33de89866deab3a))
+
+## [0.1.45](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.44...cryptanalysis-v0.1.45) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** KASUMI as a sym_ir Primitive + cipher-registry entry ([abbe33d](https://github.com/isogeny-labs/cryptanalysis/commit/abbe33d63c65aed5dfc5a737bb049b1053fd2e6d))
+
+## [0.1.44](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.43...cryptanalysis-v0.1.44) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** KASUMI as a sym_ir Primitive + cipher-registry entry ([4980717](https://github.com/isogeny-labs/cryptanalysis/commit/49807179b2af9011927624c2295fdd12d4399a20))
+* **cryptanalysis:** MISTY1 as a sym_ir Primitive + cipher-registry entry ([306df8f](https://github.com/isogeny-labs/cryptanalysis/commit/306df8faac3b128470c5642e3deef751d62f3732))
+* **cryptanalysis:** MISTY1 as a sym_ir Primitive + cipher-registry entry ([668838d](https://github.com/isogeny-labs/cryptanalysis/commit/668838d14ac536ca83f3669467c2c8e33cae477e))
+
+## [0.1.43](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.42...cryptanalysis-v0.1.43) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** MISTY1 as a sym_ir Primitive + cipher-registry entry ([221b569](https://github.com/isogeny-labs/cryptanalysis/commit/221b5690d73ef732f4d2bdd9b716c30d1bbce375))
+* **cryptanalysis:** Skipjack as a sym_ir Primitive + cipher-registry entry ([a63b413](https://github.com/isogeny-labs/cryptanalysis/commit/a63b41363cd16407e96e218d3b9349bf4f552479))
+
+## [0.1.42](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.41...cryptanalysis-v0.1.42) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** Skipjack as a sym_ir Primitive + cipher-registry entry ([990c4a2](https://github.com/isogeny-labs/cryptanalysis/commit/990c4a2b202f6a8f9ab2a81747a22777ab71d155))
+
+## [0.1.41](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.40...cryptanalysis-v0.1.41) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** FEAL-8 as a sym_ir Primitive + cipher-registry entry ([5dc52bd](https://github.com/isogeny-labs/cryptanalysis/commit/5dc52bd925c0d4d1b9ea646e9bba24c1afc2f9b9))
+* **cryptanalysis:** SQUARE as a sym_ir Primitive + cipher-registry entry ([bef0881](https://github.com/isogeny-labs/cryptanalysis/commit/bef08815e4081a679f98747388c4d6a13391b6f1))
+
+## [0.1.40](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.39...cryptanalysis-v0.1.40) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** FEAL-8 as a sym_ir Primitive + cipher-registry entry ([de28f79](https://github.com/isogeny-labs/cryptanalysis/commit/de28f79577d983574559447a8bcbeb8db3613ac2))
+
+## [0.1.39](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.38...cryptanalysis-v0.1.39) (2026-12-08)
+
+
+### Features
+
+* **cryptanalysis:** MD-adapters for RIPEMD-160 and Tiger — length-extension/Joux/differential-bias reach the rest of the MD zoo ([81a7bf0](https://github.com/isogeny-labs/cryptanalysis/commit/81a7bf05d06026c26a447f13f5cd33edbc26db44))
+
 ## [0.1.38](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.37...cryptanalysis-v0.1.38) (2026-12-08)
 
 

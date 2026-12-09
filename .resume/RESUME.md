@@ -1,28 +1,98 @@
-# Resume: cryptanalysis @ claude/upbeat-darwin-pckteq
+# Resume: cryptanalysis @ claude/hec-fq2-extension-20261208
 
 ## Goal
-Speed up genus-3 hyperelliptic index calculus (user request: "plane quartics and hyperelliptic index calculus speed ups for genus 3, don't stop until you improve"; the Vitse-Joux deck: point decomposition, double large prime, automorphism folds). Owner criterion: every verified, measured improvement over the current index-calculus baseline counts; report the gap to the matched rho as the distance remaining; relabelling and accounting changes are not improvements. The order-14 fold study is merged (PR #2362). This effort: study `hec-restart-20261207`, PR #2363 (draft).
+Lever 7 of 8 of the parallel cover-and-decomposition programme (owner "All in
+parallel", 2026-12-08): measure and then speed up the genus-3 hyperelliptic
+index-calculus engine (`ca-ic hec`) over **extension base fields F_q with
+q = p^2** (odd p) — the base field of the Vitse–Joux genus-3 curves. Study
+`hec-fq2-20261208`. Branch `claude/hec-fq2-extension-20261208`. Tracking draft
+PR #2536. Owner success criterion: every verified, measured improvement over
+the F_{p^2} index-calculus baseline is a success; gap to matched rho is the
+distance remaining, not a pass/fail; relabelling/accounting are not
+improvements; a null/negative result is reported faithfully.
 
 ## Lead / hypothesis
-Relation walks restart every 8 smooth hits from a fresh `alpha*D1 + beta*D2` computed by two double-and-add scalar multiplications (about 156 group operations at nb 52). In the order-14 study's nb 52 headline run: 852,759 trials, 17,705 walks, 3.61M walk group operations, so about 77 % are restarts. A fixed-base windowed comb (`--restart-comb W`, `FixedBase`/`RestartComb` in `suite/src/highgenus/ic.rs`) returns the same group element for the same (alpha, beta), so walks, relations, matrix and logarithm are bit-identical (gate E0) and only group operations and time change. Confirms: E0 holds and total and wall are lower in the median and in >= 2 of 3 seeds, robustly (S_8, S_32). Kills: E0 fails anywhere, or wall not lower.
+On main `--fast-places` (degree-1 place enumeration by Euler's criterion + one
+square root, replaying the generic splitter's draws by Legendre tests) is
+gated to **prime fields** by `fast_places_applies()` in
+`suite/src/highgenus/cantor.rs` (`k.is_prime_field()`). The body of
+`fast_degree_one_places` is already field-generic: it uses `k.q_u64()` (= q =
+p^2 for F_{p^2}), `k.element`, `k.neg`, `k.sqrt`, `k.is_square`, `k.legendre`,
+`k.random`, `k.add/sub/sqr`. `Fp::sqrt`/`is_square`/`legendre` already work over
+F_{p^k} (Tonelli–Shanks; even-k non-square handling). The generic degree-1
+stream (`places_above` -> `mth_roots(c,2)` -> `ExtPoly::roots` -> `split_linear`
+on t^2 - c) draws base-field elements via `Fq::random` on a degree-1 modulus =
+one `k.random` draw, and `legendre(-1)=1` in F_{p^2} (q=p^2≡1 mod 8) makes the
+sign handling identical. So HYPOTHESIS: relaxing the prime-field guard to odd
+extension fields with `q_u64()` Some and `h=0` gives an **identical** degree-1
+place enumeration over F_{p^2} (gate E0: same places, same order, same random
+stream) at lower cost, because the fast path avoids the ExtPoly powmod/gcd
+machinery. Feasibility step bounds the enumeration's share of end-to-end time.
 
 ## Spec
-`suite/docs/highgenus/evidence/hec-restart-20261207/PREREG.md` (frozen before any pilot or measured run), runner `restart_comb_ab.sh`, summarizer `restart_comb_summary.py`. Code at commits `334b6c71` and `c21c3678`. Master seed `0xd968d16d50670682`; measured seeds 1481574727, 3853519789, 2939532753; pilot seeds 964465301, 965511587, 1742937189. Sizes nb 40, 44, 48, 52 (walk at 40, 44). Window W by the pilot rule (min of summed `relations.group_ops` over nb 40, 48, 52 on the f14 arm, w >= 2).
+Baseline + lever A/B over F_{p^2}. Instance: `hec run --model hyperelliptic
+--genus 3 --source random --field p^2 --relations decomposition --decomp-fold
+--large-primes 2 --restart-comb 8 --no-fold --fb-cap 400000 --force --json`.
+`random --field p^2` gives genus-3 over F_{p^2}, exact order ~q^3=p^6 by BSGS
+point-counting, a large prime subgroup N (34 of 40 bits at p=101), planted DLP,
+verified (confirmed in scratch). Arms: fb0 (generic enumeration = current
+main behaviour over F_{p^2}) vs fb1 (`--fast-places`, the lever). Matched rho:
+`hec rho --rho-predict-only` (and `--rho-automorphism` if it applies). PREREG
+to be frozen at `suite/docs/highgenus/evidence/hec-fq2-20261208/PREREG.md`
+before any pilot.
 
 ## State
-Done: code, tests, PREREG + Amendment 1 (PR #2365 merged), pilot (W = 8), **measured stage finished 2026-12-07 ~20:00 UTC** (112 runs, all exit 0, one host; E0 holds in all 30 pairs; H1 holds and is robust for f14 and f2 at nb 40-52, for the walk at nb 40 only), replay (28 cells repeat exactly), summaries (`summary.json`, `summary_as_frozen.json`, `tables.md`), post-hoc `restart_replay_check.py`, `make_visuals.py` (chart + one-page PDF), README, raw archive `restart-runs.tar.gz` (61,695 bytes, sha256 feb6af61...), bench record closed (16 metrics, progress report regenerated). Headline: order-14 on/off total 0.742, 0.679, 0.644, 0.601 and wall 0.654, 0.613, 0.556, 0.552 at nb 40..52; order-14 with the comb / rhopa model: total 0.263, 0.194, 0.140, 0.098, wall 0.132, 0.088, 0.062, 0.053. Raw runs are in the scratchpad `restart/` (measured, pilot, derived) and in the committed archive.
-In flight: an independent fact-check agent over the committed archive and README (results recorded in README Disclosure 12). Not yet: commit, push, new draft evidence PR (#2363 and #2365 are merged), tick the ACTIVE line, PR number into the line.
+Done: read engine (cantor.rs, ic.rs, ext.rs, fp.rs, pipeline.rs), confirmed the
+generic F_{p^2} degree-1 stream and that the lever is a guard relaxation + an
+identity proof. Scratch feasibility runs: `random --field 101^2` genus-3
+decomposition + ±fold solves and verifies in ~15 s (order 40-bit, N 34-bit);
+`subfield --field 101^2` solves in ~8 s but plants a small 18-bit new-part N
+(rho comparison vacuous) — so `random` is the chosen source. Binary built
+(`suite/target/release/ca-ic`). Not yet: callgrind feasibility profile (bound
+the enumeration share), implementation behind `--fast-places` for F_{p^2},
+unit test over F_{p^2}, clippy, PREREG, benchrec, pilot, measured grid, A/A,
+summarizer, README, PDF, archive, fact-check, evidence PR.
 
 ## Next steps
-1. Apply the fact-check findings to `suite/docs/highgenus/evidence/hec-restart-20261207/README.md` (build script in the scratchpad `readme/`; the README is also plain text and can be edited directly), fill Disclosure 12.
-2. Tick the `docs/ACTIVE.md` line, commit (evidence dir, bench record + progress report, ACTIVE, this note with `git add --sparse -f .resume/RESUME.md`), merge main if needed (ff-only worked), push `claude/upbeat-darwin-pckteq`, open a NEW draft PR (body lint: `python3 tools/pcc/pcc.py lint-prose --stdin < body`; Run report with model 'resolve from the session', effort xhigh, run hash rh1-65bee09c9bf154a4, session ID + head), put `PR #n` in the ACTIVE line in a follow-up commit, subscribe to PR activity, mark ready when checked.
-3. Follow-ups, each its own PREREG/ACTIVE line/draft PR: profile the per-trial path and a cheaper smoothness test (more than half of the on-arm relation time at nb 52 is not counted group operations), explicit genus-3 addition formulas, batched inversions, plane-quartic Diem line relations, GHS covers. Also: the workspace `docs/results/index.json` has no record for any of the 2026-12-04..07 genus-3 hec studies (decomposition, fold, order-14, comb): add them in a workspace PR.
+1. Scratch callgrind profile of one F_{p^2} run (fb0): instruction share of
+   degree-1 place enumeration (`places_above`/`ExtPoly::roots`/`split_linear`)
+   vs relations vs LA vs point-counting. Bounds what the lever can give.
+2. Implement: relax `fast_places_applies()` to odd extension fields
+   (`q_u64()` Some, `h=0`, `is_odd`), default-off flag unchanged. Unit test
+   `fast_places_match_the_generic_enumeration_and_stream` extended to F_{p^2}
+   instances (same places, keys, order, stream). `cargo clippy --release --lib
+   --tests` clean on touched files.
+3. Freeze PREREG (identity gate E0, arms, metrics end-to-end seconds_total +
+   counted total + registered wall + S_8/S_32, seeds per docs/experiment-seeds.md,
+   predictions, kill criteria, post-hoc disclosure).
+4. `scripts/checkpoint.sh push`; `tools/benchrec.py init`.
+5. Pilot (harness check), measured grid (3 fresh seeds, serial, host log), A/A.
+6. Summarizer regenerating tables from raw JSON, README with disclosures,
+   one-page PDF, raw archive (<64 KiB or `large-file-ok`), close bench record.
+7. Independent fact-check subagent recomputes every table from raw runs.
+8. pcc lint-prose on docs + PR body; evidence PR (ready) with Run report.
+9. send_message the parent (session_01QejjAy9AkPZSfCDyU8LyWR) the verdict.
 
 ## Runs in flight
-None. The measured stage (`buo7fl1qh`) finished; its raw data is archived. Rerun command if ever needed: `W=8 bash suite/docs/highgenus/evidence/hec-restart-20261207/restart_comb_ab.sh <out>/measured` (resumable).
+none
 
 ## Stop and success conditions
-Stop after the evidence PR is up and checked. Success: reached (H1 holds and is robust at the registered headline sizes nb 48 and 52 for the order-14 fold, E0 holds). The persistent research loop continues (next steps 3).
+Stop after the measured stage and the evidence PR, or earlier with a recorded
+negative result if the feasibility step bounds the lever below the noise floor
+or the identity gate E0 cannot hold. Success: E0 holds in every pair and the
+lever lowers end-to-end seconds_total (and/or counted total / wall) robustly
+over F_{p^2}; the gap to matched rho reported as distance remaining. A failure
+of E0 or of the end-to-end test is reported as such (negative result).
 
 ## Open questions
-research-kb is unreachable from this session (no novelty claim). S3 credentials are invalid here (artifacts and store checks fail; the raw archive is committed, and the `size` check needs the `large-file-ok` label from the owner for any archive over 64 KiB). The matched rho models are unchanged by the comb, so the improvement is specific to index calculus.
+- Push gate: the benchrec pre-push hook fails on 707 pre-existing records
+  (invalid S3 token on main); auto mode denied `BENCHREC_SKIP` once, then the
+  owner added a permission rule. S3 credentials invalid here (artifacts/store/
+  records checks fail on main too; raw archive must be committed under 64 KiB
+  or `large-file-ok`).
+- research-kb reachability to be checked before any novelty claim; if
+  unreachable, make none.
+- `tools/run_hash.py` absent from this repo and no workspace trunk checkout,
+  so the canonical run hash could not be computed (blocker recorded in PR).
+- Model: configured claude-fable-5-2 but session_context.model and
+  last_served_model are claude-opus-4-8 (served by Opus 4.8).

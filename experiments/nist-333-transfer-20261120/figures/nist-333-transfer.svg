@@ -119,15 +119,15 @@
 <!-- km -->
 <g id="node12" class="node">
 <title>km</title>
-<path fill="#dcfce7" stroke="#15803d" d="M529,-204.5C529,-204.5 343,-204.5 343,-204.5 337,-204.5 331,-198.5 331,-192.5 331,-192.5 331,-180.5 331,-180.5 331,-174.5 337,-168.5 343,-168.5 343,-168.5 529,-168.5 529,-168.5 535,-168.5 541,-174.5 541,-180.5 541,-180.5 541,-192.5 541,-192.5 541,-198.5 535,-204.5 529,-204.5"/>
-<text text-anchor="middle" x="436" y="-189.5" font-family="DejaVu Sans" font-size="10.00">P&#45;224 Khuri&#45;Makdisi arithmetic</text>
-<text text-anchor="middle" x="436" y="-178.5" font-family="DejaVu Sans" font-size="10.00">8 classes; inverse/add/double executed</text>
+<path fill="#dcfce7" stroke="#15803d" d="M545.5,-204.5C545.5,-204.5 342.5,-204.5 342.5,-204.5 336.5,-204.5 330.5,-198.5 330.5,-192.5 330.5,-192.5 330.5,-180.5 330.5,-180.5 330.5,-174.5 336.5,-168.5 342.5,-168.5 342.5,-168.5 545.5,-168.5 545.5,-168.5 551.5,-168.5 557.5,-174.5 557.5,-180.5 557.5,-180.5 557.5,-192.5 557.5,-192.5 557.5,-198.5 551.5,-204.5 545.5,-204.5"/>
+<text text-anchor="middle" x="444" y="-189.5" font-family="DejaVu Sans" font-size="10.00">P&#45;224 Khuri&#45;Makdisi arithmetic</text>
+<text text-anchor="middle" x="444" y="-178.5" font-family="DejaVu Sans" font-size="10.00">46 candidates; add/negate/scalar executed</text>
 </g>
 <!-- p224&#45;&gt;km -->
 <g id="edge13" class="edge">
 <title>p224&#45;&gt;km</title>
-<path fill="none" stroke="#475569" d="M345.02,-336.8C343.44,-316.14 343.38,-281.02 357,-255 366.82,-236.23 384.25,-220.48 400.25,-208.93"/>
-<polygon fill="#475569" stroke="#475569" points="401.87,-211 406.52,-204.55 398.87,-206.69 401.87,-211"/>
+<path fill="none" stroke="#475569" d="M344.81,-336.69C343.03,-315.92 342.77,-280.69 357,-255 367.63,-235.81 386.21,-220.26 403.48,-208.94"/>
+<polygon fill="#475569" stroke="#475569" points="405.33,-210.88 410.27,-204.66 402.53,-206.44 405.33,-210.88"/>
 <text text-anchor="middle" x="419" y="-270.8" font-family="DejaVu Sans" font-size="9.00">degree&#45;8 conic base divisor</text>
 </g>
 <!-- count -->
@@ -161,16 +161,16 @@
 <!-- lift -->
 <g id="node9" class="node">
 <title>lift</title>
-<path fill="#dcfce7" stroke="#15803d" d="M727,-204.5C727,-204.5 573,-204.5 573,-204.5 567,-204.5 561,-198.5 561,-192.5 561,-192.5 561,-180.5 561,-180.5 561,-174.5 567,-168.5 573,-168.5 573,-168.5 727,-168.5 727,-168.5 733,-168.5 739,-174.5 739,-180.5 739,-180.5 739,-192.5 739,-192.5 739,-198.5 733,-204.5 727,-204.5"/>
-<text text-anchor="middle" x="650" y="-189.5" font-family="DejaVu Sans" font-size="10.00">Tian 11&#45;polynomial lift</text>
-<text text-anchor="middle" x="650" y="-178.5" font-family="DejaVu Sans" font-size="10.00">P&#45;224: 4 systems, 48 exact roots</text>
+<path fill="#dcfce7" stroke="#15803d" d="M768,-204.5C768,-204.5 592,-204.5 592,-204.5 586,-204.5 580,-198.5 580,-192.5 580,-192.5 580,-180.5 580,-180.5 580,-174.5 586,-168.5 592,-168.5 592,-168.5 768,-168.5 768,-168.5 774,-168.5 780,-174.5 780,-180.5 780,-180.5 780,-192.5 780,-192.5 780,-198.5 774,-204.5 768,-204.5"/>
+<text text-anchor="middle" x="680" y="-189.5" font-family="DejaVu Sans" font-size="10.00">Tian localized lift</text>
+<text text-anchor="middle" x="680" y="-178.5" font-family="DejaVu Sans" font-size="10.00">23 fibers; 46 reduced representatives</text>
 </g>
 <!-- kummer&#45;&gt;lift -->
 <g id="edge10" class="edge">
 <title>kummer&#45;&gt;lift</title>
-<path fill="none" stroke="#15803d" d="M575.02,-254.9C589.55,-241.84 609.68,-223.75 625.42,-209.59"/>
-<polygon fill="#15803d" stroke="#15803d" points="627.18,-211.54 631.01,-204.57 623.67,-207.64 627.18,-211.54"/>
-<text text-anchor="middle" x="636.5" y="-229.8" font-family="DejaVu Sans" font-size="9.00">source image</text>
+<path fill="none" stroke="#15803d" d="M581.09,-254.9C600.59,-241.61 627.74,-223.11 648.67,-208.85"/>
+<polygon fill="#15803d" stroke="#15803d" points="650.22,-210.97 654.94,-204.57 647.27,-206.63 650.22,-210.97"/>
+<text text-anchor="middle" x="652.5" y="-229.8" font-family="DejaVu Sans" font-size="9.00">source image</text>
 </g>
 <!-- p224mark&#45;&gt;weil -->
 <g id="edge7" class="edge">
@@ -182,51 +182,51 @@
 <!-- weil&#45;&gt;lift -->
 <g id="edge9" class="edge">
 <title>weil&#45;&gt;lift</title>
-<path fill="none" stroke="#15803d" d="M728.17,-254.9C713.03,-241.84 692.04,-223.75 675.62,-209.59"/>
-<polygon fill="#15803d" stroke="#15803d" points="677.2,-207.48 669.8,-204.57 673.77,-211.46 677.2,-207.48"/>
-<text text-anchor="middle" x="731" y="-229.8" font-family="DejaVu Sans" font-size="9.00">8×8 bridge</text>
+<path fill="none" stroke="#15803d" d="M734.24,-254.9C724.01,-242.19 709.93,-224.7 698.69,-210.72"/>
+<polygon fill="#15803d" stroke="#15803d" points="700.49,-208.77 693.74,-204.57 696.4,-212.06 700.49,-208.77"/>
+<text text-anchor="middle" x="745" y="-229.8" font-family="DejaVu Sans" font-size="9.00">8×8 bridge</text>
 </g>
 <!-- signed -->
 <g id="node10" class="node">
 <title>signed</title>
-<path fill="#dcfce7" stroke="#15803d" d="M701,-118C701,-118 565,-118 565,-118 559,-118 553,-112 553,-106 553,-106 553,-94 553,-94 553,-88 559,-82 565,-82 565,-82 701,-82 701,-82 707,-82 713,-88 713,-94 713,-94 713,-106 713,-106 713,-112 707,-118 701,-118"/>
-<text text-anchor="middle" x="633" y="-103" font-family="DejaVu Sans" font-size="10.00">P&#45;224 signed divisor ladder</text>
-<text text-anchor="middle" x="633" y="-92" font-family="DejaVu Sans" font-size="10.00">P,Q,P+Q,2P relations verified</text>
+<path fill="#fef3c7" stroke="#b45309" d="M790,-118C790,-118 570,-118 570,-118 564,-118 558,-112 558,-106 558,-106 558,-94 558,-94 558,-88 564,-82 570,-82 570,-82 790,-82 790,-82 796,-82 802,-88 802,-94 802,-94 802,-106 802,-106 802,-112 796,-118 790,-118"/>
+<text text-anchor="middle" x="680" y="-103" font-family="DejaVu Sans" font-size="10.00">Finite destination&#45;group replay</text>
+<text text-anchor="middle" x="680" y="-92" font-family="DejaVu Sans" font-size="10.00">23/23 from 3 basis images; generic sign OPEN</text>
 </g>
 <!-- lift&#45;&gt;signed -->
 <g id="edge11" class="edge">
 <title>lift&#45;&gt;signed</title>
-<path fill="none" stroke="#15803d" d="M646.56,-168.4C644.09,-156.15 640.74,-139.45 637.98,-125.74"/>
-<polygon fill="#15803d" stroke="#15803d" points="640.49,-124.91 636.44,-118.07 635.34,-125.94 640.49,-124.91"/>
-<text text-anchor="middle" x="684.5" y="-138.8" font-family="DejaVu Sans" font-size="9.00">roots + exact sign</text>
+<path fill="none" stroke="#b45309" d="M680,-168.4C680,-156.15 680,-139.45 680,-125.74"/>
+<polygon fill="#b45309" stroke="#b45309" points="682.63,-125.57 680,-118.07 677.38,-125.57 682.63,-125.57"/>
+<text text-anchor="middle" x="753.5" y="-138.8" font-family="DejaVu Sans" font-size="9.00">two lifts + finite homomorphism</text>
 </g>
 <!-- dual -->
 <g id="node11" class="node">
 <title>dual</title>
-<path fill="#fee2e2" stroke="#b91c1c" d="M556,-36C556,-36 352,-36 352,-36 346,-36 340,-30 340,-24 340,-24 340,-12 340,-12 340,-6 346,0 352,0 352,0 556,0 556,0 562,0 568,-6 568,-12 568,-12 568,-24 568,-24 568,-30 562,-36 556,-36"/>
-<text text-anchor="middle" x="454" y="-21" font-family="DejaVu Sans" font-size="10.00">NIST forward + transpose correspondence</text>
-<text text-anchor="middle" x="454" y="-10" font-family="DejaVu Sans" font-size="10.00">backend verifier ready; NIST maps ABSENT</text>
+<path fill="#fee2e2" stroke="#b91c1c" d="M561,-36C561,-36 357,-36 357,-36 351,-36 345,-30 345,-24 345,-24 345,-12 345,-12 345,-6 351,0 357,0 357,0 561,0 561,0 567,0 573,-6 573,-12 573,-12 573,-24 573,-24 573,-30 567,-36 561,-36"/>
+<text text-anchor="middle" x="459" y="-21" font-family="DejaVu Sans" font-size="10.00">NIST forward + transpose correspondence</text>
+<text text-anchor="middle" x="459" y="-10" font-family="DejaVu Sans" font-size="10.00">backend verifier ready; NIST maps ABSENT</text>
 </g>
 <!-- signed&#45;&gt;dual -->
 <g id="edge12" class="edge">
 <title>signed&#45;&gt;dual</title>
-<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M594.6,-81.84C566.64,-69.34 528.67,-52.37 499.24,-39.22"/>
-<polygon fill="#b91c1c" stroke="#b91c1c" points="500.25,-36.8 492.34,-36.13 498.11,-41.59 500.25,-36.8"/>
-<text text-anchor="middle" x="617" y="-56.8" font-family="DejaVu Sans" font-size="9.00">homomorphism + recovery</text>
+<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M632.86,-81.94C597.8,-69.24 549.89,-51.9 513.24,-38.63"/>
+<polygon fill="#b91c1c" stroke="#b91c1c" points="514.01,-36.12 506.07,-36.04 512.23,-41.06 514.01,-36.12"/>
+<text text-anchor="middle" x="638" y="-56.8" font-family="DejaVu Sans" font-size="9.00">generic map + recovery</text>
 </g>
 <!-- km&#45;&gt;signed -->
 <g id="edge14" class="edge">
 <title>km&#45;&gt;signed</title>
-<path fill="none" stroke="#15803d" d="M471.42,-168.44C492.14,-158.63 518.89,-146.25 543,-136 554.99,-130.9 568,-125.67 580.3,-120.86"/>
-<polygon fill="#15803d" stroke="#15803d" points="581.41,-123.24 587.45,-118.08 579.51,-118.35 581.41,-123.24"/>
-<text text-anchor="middle" x="589.5" y="-138.8" font-family="DejaVu Sans" font-size="9.00">actual J_C group law</text>
+<path fill="none" stroke="#15803d" d="M491.58,-168.42C518.17,-158.87 551.92,-146.76 582,-136 595.91,-131.02 610.92,-125.66 624.93,-120.65"/>
+<polygon fill="#15803d" stroke="#15803d" points="625.96,-123.07 632.14,-118.08 624.2,-118.13 625.96,-123.07"/>
+<text text-anchor="middle" x="628.5" y="-138.8" font-family="DejaVu Sans" font-size="9.00">actual J_C group law</text>
 </g>
 <!-- km&#45;&gt;dual -->
 <g id="edge15" class="edge">
 <title>km&#45;&gt;dual</title>
-<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M437.51,-168.27C439.34,-147.71 442.61,-112.32 446,-82 447.41,-69.36 449.18,-55.32 450.69,-43.7"/>
-<polygon fill="#b91c1c" stroke="#b91c1c" points="453.31,-43.87 451.69,-36.1 448.11,-43.19 453.31,-43.87"/>
-<text text-anchor="middle" x="494.5" y="-97.8" font-family="DejaVu Sans" font-size="9.00">transpose still absent</text>
+<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M444.86,-168.26C445.95,-147.7 448.05,-112.29 451,-82 452.23,-69.34 453.98,-55.29 455.52,-43.68"/>
+<polygon fill="#b91c1c" stroke="#b91c1c" points="458.15,-43.87 456.55,-36.08 452.95,-43.16 458.15,-43.87"/>
+<text text-anchor="middle" x="499.5" y="-97.8" font-family="DejaVu Sans" font-size="9.00">transpose still absent</text>
 </g>
 </g>
 </svg>

@@ -30,6 +30,10 @@
 //!   `{word_bits: 8}`; for PRESENT it is one big-endian 64-bit word.
 //! * S-box `j` of a [`Layer::SboxParallel`] reads state bits
 //!   `bit_offset + j*width .. + width`, least-significant bit first.
+//! * [`Layer::SboxLookup`] reads the `n_in` state bits at `in_offset`
+//!   (LSB-first), looks up the S-box table (which may be non-square,
+//!   `n_in != n_out`), and writes the `n_out`-bit result at
+//!   `out_offset` — which may differ from `in_offset`.
 //! * [`Layer::Permute`] with `perm`: output bit `i` = input bit `perm[i]`.
 //! * ARX registers are the `word_bits`-wide words of the state, register
 //!   `r` being bits `r*word_bits .. (r+1)*word_bits`.
@@ -173,6 +177,30 @@ pub enum ArxOp {
         /// Rotation amount in bits.
         k: usize,
     },
+    /// `dst = src <<< (round-key word mod w)` — dynamic rotation whose
+    /// amount comes from a round key (CAST5's Kr subkeys:
+    /// `rotl32(mix, kr)` with the key-dependent `kr & 31`).
+    RotlKey {
+        /// Destination register.
+        dst: usize,
+        /// Source register.
+        src: usize,
+        /// Round-key index.
+        round_key: usize,
+        /// Word index inside the round key (words of the layer's width).
+        word: usize,
+    },
+    /// `dst = src <<< (state register mod w)` — dynamic rotation whose
+    /// amount comes from a state register (RC5: rotate by the other
+    /// half's value mod `w`).
+    RotlReg {
+        /// Destination register.
+        dst: usize,
+        /// Source register.
+        src: usize,
+        /// Register holding the rotation amount.
+        amt: usize,
+    },
     /// `dst = a XOR b`.
     Xor {
         /// Destination register.
@@ -239,6 +267,81 @@ pub enum ArxOp {
         /// Word index inside the round key.
         word: usize,
     },
+    /// `dst = a ⊙ b` — IDEA's modular multiplication: multiply modulo
+    /// the prime `2^16 + 1 = 65537`, treating any zero operand as
+    /// `2^16` (IDEA's `0 ↔ 2^16` convention), and reducing the result
+    /// back into 16 bits (mapping `2^16` back to `0`). This is IDEA's
+    /// ⊙; ⊕ is [`ArxOp::Xor`] and ⊞ is [`ArxOp::Add`] (mod `2^16` at
+    /// `word_bits = 16`). Not expressible with the existing ops:
+    /// integer multiplication modulo a prime is not GF(2)-linear (it
+    /// carries) and not Arx. Intended for `word_bits = 16` (IDEA); the
+    /// result is masked to the layer's word width like every op.
+    MulMod65537 {
+        /// Destination register.
+        dst: usize,
+        /// First operand register.
+        a: usize,
+        /// Second operand register.
+        b: usize,
+    },
+    /// `dst = a × b mod 2^word_bits` — ordinary modular multiplication:
+    /// multiply the two operand registers as integers and keep the low
+    /// `word_bits` bits of the product (computed in `u128`, so
+    /// `word_bits = 64` cannot overflow). The natural sibling of
+    /// [`ArxOp::MulMod65537`]: the same operand shape, but mod `2^w`
+    /// instead of mod the prime. RC6's `b*(2b+1) mod 2^32` is
+    /// `Mul(b, AddConst(Add(b, b), 1))` — the ×2 is truncating
+    /// addition `Add { dst, a, b: b }` (a rotation is *not* ×2 mod
+    /// `2^w`: it folds the top bit into bit 0), the +1 the existing
+    /// `AddConst`. Not expressible with the existing ops: integer
+    /// multiplication carries (not GF(2)-linear, not Arx). The result
+    /// is masked to the layer's word width like every op.
+    Mul {
+        /// Destination register.
+        dst: usize,
+        /// First operand register.
+        a: usize,
+        /// Second operand register.
+        b: usize,
+    },
+    /// `dst = table[rd(index_reg)]` — a **dynamic load**: the
+    /// `cells`-sized table of `word_bits`-wide cells starting at bit
+    /// `table_base`, indexed by the value read from `index_reg` at
+    /// eval time. The first memory-like op in the register-indexed IR:
+    /// the address is a state value, not a construction-time register
+    /// number. Cell width = the enclosing layer's `word_bits` (RC4's
+    /// S-box: 8-bit cells at `word_bits=8`; Blowfish's: 32-bit cells
+    /// at `word_bits=32`). Eval panics with a clear message when
+    /// `index ≥ cells` (the bounds are a description invariant; the
+    /// `cells` field makes the table's extent statically checkable by
+    /// validate). The technique lanes refuse dynamic addressing (the
+    /// #2512/#2520 pattern extended): machine rejects at build,
+    /// rotational/cnf/division flag it Unsupported.
+    LoadDyn {
+        /// Destination register.
+        dst: usize,
+        /// Bit offset of the table's first cell.
+        table_base: usize,
+        /// Register whose value is the cell index.
+        index_reg: usize,
+        /// Table capacity in cells.
+        cells: usize,
+    },
+    /// `table[rd(index_reg)] = rd(src) & mask` — the **dynamic store**
+    /// dual of [`ArxOp::LoadDyn`]: writes the masked source value into
+    /// the cell addressed by `index_reg`. The masking keeps the store
+    /// consistent with every other op's `mod 2^word_bits` discipline.
+    /// Same bounds discipline and lane treatment as `LoadDyn`.
+    StoreDyn {
+        /// Bit offset of the table's first cell.
+        table_base: usize,
+        /// Register whose value is the cell index.
+        index_reg: usize,
+        /// Source register.
+        src: usize,
+        /// Table capacity in cells.
+        cells: usize,
+    },
 }
 
 /// One layer of a [`Round`].
@@ -255,6 +358,24 @@ pub enum Layer {
         count: usize,
         /// First state bit of the first S-box.
         bit_offset: usize,
+    },
+    /// One S-box lookup with independent input and output positions —
+    /// this is the non-square capability: the table may have `n_in ≠
+    /// n_out` (e.g. Blowfish/CAST-style 8→32 boxes). Reads the `n_in`
+    /// state bits at `in_offset` (LSB-first) and writes the `n_out`-bit
+    /// lookup result at `out_offset`, which may differ from `in_offset`
+    /// (the output overwrites those state bits — the caller keeps the
+    /// two regions consistent). The technique-lane analyses treat this
+    /// layer as unsupported; square descriptions should keep using
+    /// [`Layer::SboxParallel`], whose parallel form and width metadata
+    /// the panels consume.
+    SboxLookup {
+        /// Which S-box in [`Primitive::sboxes`].
+        sbox: SboxId,
+        /// First state bit of the `n_in`-bit input.
+        in_offset: usize,
+        /// First state bit of the `n_out`-bit output.
+        out_offset: usize,
     },
     /// Multiply the whole state by a square GF(2) matrix.
     LinearGf2 {
@@ -510,6 +631,19 @@ impl Primitive {
                     return Err("S-box layer out of range".into());
                 }
             }
+            Layer::SboxLookup {
+                sbox,
+                in_offset,
+                out_offset,
+            } => {
+                let s = self.sboxes.get(sbox.0).ok_or("unknown S-box id")?;
+                if in_offset + s.n_in() as usize > state_bits {
+                    return Err("SboxLookup input out of range".into());
+                }
+                if out_offset + s.n_out() as usize > state_bits {
+                    return Err("SboxLookup output out of range".into());
+                }
+            }
             Layer::LinearGf2 { matrix } => {
                 if matrix.rows() != state_bits || matrix.cols() != state_bits {
                     return Err("linear layer is not state-square".into());
@@ -535,10 +669,35 @@ impl Primitive {
                     let (rs, key): (Vec<usize>, Option<(usize, usize)>) = match *op {
                         ArxOp::Add { dst, a, b }
                         | ArxOp::Xor { dst, a, b }
-                        | ArxOp::And { dst, a, b } => (vec![dst, a, b], None),
+                        | ArxOp::And { dst, a, b }
+                        | ArxOp::MulMod65537 { dst, a, b }
+                        | ArxOp::Mul { dst, a, b } => (vec![dst, a, b], None),
+                        ArxOp::LoadDyn {
+                            dst,
+                            table_base,
+                            index_reg,
+                            cells,
+                        } => {
+                            if table_base + cells * *word_bits > state_bits {
+                                return Err("LoadDyn table out of range".into());
+                            }
+                            (vec![dst, index_reg], None)
+                        }
+                        ArxOp::StoreDyn {
+                            table_base,
+                            index_reg,
+                            src,
+                            cells,
+                        } => {
+                            if table_base + cells * *word_bits > state_bits {
+                                return Err("StoreDyn table out of range".into());
+                            }
+                            (vec![index_reg, src], None)
+                        }
                         ArxOp::Rotl { dst, src, .. }
                         | ArxOp::Shr { dst, src, .. }
                         | ArxOp::Copy { dst, src } => (vec![dst, src], None),
+                        ArxOp::RotlReg { dst, src, amt } => (vec![dst, src, amt], None),
                         ArxOp::XorConst { dst, .. } | ArxOp::AddConst { dst, .. } => {
                             (vec![dst], None)
                         }
@@ -551,6 +710,12 @@ impl Primitive {
                             dst,
                             round_key,
                             word,
+                        }
+                        | ArxOp::RotlKey {
+                            dst,
+                            round_key,
+                            word,
+                            ..
                         } => (vec![dst], Some((round_key, word))),
                     };
                     if rs.iter().any(|&r| r >= regs) {
@@ -642,6 +807,15 @@ fn apply_layer(layer: &Layer, state: &mut Vec<u64>, sboxes: &[Sbox], rks: &[Vec<
                 set_bits(state, off, *width_bits, s.lookup(x) as u64);
             }
         }
+        Layer::SboxLookup {
+            sbox,
+            in_offset,
+            out_offset,
+        } => {
+            let s = &sboxes[sbox.0];
+            let x = get_bits(state, *in_offset, s.n_in() as usize) as u32;
+            set_bits(state, *out_offset, s.n_out() as usize, s.lookup(x) as u64);
+        }
         Layer::LinearGf2 { matrix } => {
             *state = matrix.mul_vec(state);
         }
@@ -679,6 +853,22 @@ fn apply_arx(state: &mut [u64], w: usize, ops: &[ArxOp], rks: &[Vec<u64>]) {
         let (dst, v) = match *op {
             ArxOp::Add { dst, a, b } => (dst, rd(state, a).wrapping_add(rd(state, b)) & m),
             ArxOp::Rotl { dst, src, k } => (dst, rotl_w(rd(state, src), k, w)),
+            ArxOp::RotlKey {
+                dst,
+                src,
+                round_key,
+                word,
+            } => (
+                dst,
+                rotl_w(
+                    rd(state, src),
+                    get_bits(&rks[round_key], word * w, w) as usize,
+                    w,
+                ),
+            ),
+            ArxOp::RotlReg { dst, src, amt } => {
+                (dst, rotl_w(rd(state, src), rd(state, amt) as usize, w))
+            }
             ArxOp::Xor { dst, a, b } => (dst, rd(state, a) ^ rd(state, b)),
             ArxOp::And { dst, a, b } => (dst, rd(state, a) & rd(state, b)),
             ArxOp::Shr { dst, src, k } => (dst, if k >= w { 0 } else { rd(state, src) >> k }),
@@ -698,6 +888,63 @@ fn apply_arx(state: &mut [u64], w: usize, ops: &[ArxOp], rks: &[Vec<u64>]) {
                 dst,
                 rd(state, dst).wrapping_add(get_bits(&rks[round_key], word * w, w)) & m,
             ),
+            ArxOp::MulMod65537 { dst, a, b } => {
+                // IDEA's ⊙: multiply mod the prime 65537, treating any
+                // zero operand as 2^16, then map 2^16 back to 0.
+                const P: u32 = 0x10001;
+                let x = rd(state, a) as u32;
+                let y = rd(state, b) as u32;
+                let prod = if x == 0 {
+                    P - y // (2^16 · y) mod (2^16 + 1) = −y
+                } else if y == 0 {
+                    P - x
+                } else {
+                    (x * y) % P // x, y ∈ [1, 65535]: x·y < 2^32
+                };
+                (dst, ((prod & 0xffff) as u64) & m)
+            }
+            ArxOp::Mul { dst, a, b } => {
+                // Ordinary modular multiplication: the low word_bits
+                // bits of the integer product (computed in u128 so
+                // word_bits = 64 cannot overflow).
+                let x = rd(state, a) as u128;
+                let y = rd(state, b) as u128;
+                (dst, ((x * y) as u64) & m)
+            }
+            ArxOp::LoadDyn {
+                dst,
+                table_base,
+                index_reg,
+                cells,
+            } => {
+                // Dynamic load: the cell addressed by the index value.
+                let idx = rd(state, index_reg) as usize;
+                assert!(
+                    idx < cells,
+                    "LoadDyn: index {idx} out of bounds (cells = {cells})"
+                );
+                (dst, get_bits(state, table_base + idx * w, w))
+            }
+            ArxOp::StoreDyn {
+                table_base,
+                index_reg,
+                src,
+                cells,
+            } => {
+                // Dynamic store: write the masked value into the cell
+                // addressed by the index value. The op yields no
+                // register value — the enclosing loop's write-back is
+                // made a self-write no-op (`src` ← its own current
+                // value), which is the identity whatever the store
+                // touched.
+                let idx = rd(state, index_reg) as usize;
+                assert!(
+                    idx < cells,
+                    "StoreDyn: index {idx} out of bounds (cells = {cells})"
+                );
+                set_bits(state, table_base + idx * w, w, rd(state, src) & m);
+                (src, rd(state, src))
+            }
         };
         set_bits(state, dst * w, w, v);
     }
@@ -764,8 +1011,9 @@ fn round_keys_needed(p: &Primitive, n: usize) -> usize {
                 Layer::AddRoundKey { round_key, .. } => need = need.max(round_key + 1),
                 Layer::Arx { ops, .. } => {
                     for op in ops {
-                        if let ArxOp::XorKey { round_key, .. } | ArxOp::AddKey { round_key, .. } =
-                            op
+                        if let ArxOp::XorKey { round_key, .. }
+                        | ArxOp::AddKey { round_key, .. }
+                        | ArxOp::RotlKey { round_key, .. } = op
                         {
                             need = need.max(round_key + 1);
                         }

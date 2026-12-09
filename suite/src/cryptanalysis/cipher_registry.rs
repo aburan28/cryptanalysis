@@ -23,6 +23,7 @@
 //! | `speck64-128`, `speck128-128`, `speck128-256` (`-Nr`) | Speck |
 //! | `simon64-128`, `simon128-128`, `simon128-256` (`-Nr`) | Simon |
 //! | `chacha8`, `chacha12`, `chacha20` | ChaCha block function |
+//! | `salsa20` | Salsa20/20 block function |
 //! | `chacha-w8-Nr`, `chacha-w16-Nr`, `chacha-w32-Nr` | reduced-width ChaCha with `N` single rounds |
 //! | `sha256`, `sha256-Nsteps` (1..=64) | SHA-256 compression, first `N` steps; the "key" is the 512-bit message block |
 //!
@@ -45,6 +46,11 @@
 //! | `des` (`-Nr`) | DES (16 rounds; IP in round 1, swap and IP^-1 in the last kept round); the 6-to-4-bit S-boxes are embedded as 6-in 6-out tables with zero high bits |
 //! | `sha1`, `sha1-Nsteps` (1..=80) | SHA-1 compression; the "key" is the 512-bit message block |
 //! | `blake2s` (`-Nr`, `N` in 1..=10) | BLAKE2s compression (`t = 0`, not last); the "key" is the 64-byte message block |
+//! | `feal8` (`-Nr`, `N` in 1..=8) | FEAL-8 (Miyaguchi 1990, 64-bit key); round 1 is the pre-whitening + `R ^= L`, the last round the post-mix + post-whitening — `-Nr` keeps the first `N` rounds as described |
+//! | `square` (`-Nr`, `N` in 1..=8) | SQUARE (FSE 1997; 8 rounds; the last round omits θ — `-Nr` keeps the first `N` rounds as described) |
+//! | `skipjack` (`-Nr`, `N` in 1..=32) | Skipjack (NSA 1993; 32 rounds A^8 B^8 A^8 B^8; no key schedule — the 80-bit key *is* the cryptovariable) |
+//! | `misty1` (`-Nr`, `N` in 1..=9) | MISTY1 (RFC 2994; 9 IR rounds: ek loads + FL pair, FO pair, interleaved FL pairs, final FL pair + output swap) |
+//! | `kasumi` (`-Nr`, `N` in 1..=8) | KASUMI (3GPP TS 35.202; 8 rounds alternating FL/FO; the affine schedule is cipher-internal) |
 //!
 //! A name followed by `-Nr` cuts the primitive's round list to its first `N`
 //! rounds when it has more than `N`; for the fixed-round names above the
@@ -60,8 +66,11 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-    aes128, aes_ext, ascon, blake2s, camellia, chacha, des, gift, keccak, present128, present80,
-    serpent, sha1_compress, sha256_compress, simon, skinny, sm4, speck, toyspn,
+    aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia,
+    cast5, chacha, des, des3, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, lucifer,
+    magma, mars, misty1, present128, present80, rc4, rc5, rc6, safer, salsa20, seed, serpent,
+    sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, tea,
+    threefish1024, threefish256, threefish512, toyspn, trivium, twofish, xtea,
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -206,6 +215,9 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
     // Fixed names first.
     match name {
         "aes128" => return Some((aes128::aes128(), vec![0u8; 16])),
+        "aegis256" => return with_default(aegis256::aegis256()),
+        "aegis128l" => return with_default(aegis128l::aegis128l()),
+        "aes-round" => return with_default(aes_round::aes_round()),
         "present80" => return with_default(present80::present80()),
         "speck64-128" => return with_default(speck::speck64_128()),
         "speck128-128" => return with_default(speck::speck128_128()),
@@ -221,9 +233,32 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skinny128-128" => return with_default(skinny::skinny128_128()),
         "gift64" => return with_default(gift::gift64()),
         "gift128" => return with_default(gift::gift128()),
+        "grain" => return with_default(grain::grain()),
+        "hight" => return with_default(hight::hight()),
+        "idea" => return with_default(idea::idea()),
+        "seed" => return with_default(seed::seed()),
+        "rc5" => return with_default(rc5::rc5()),
+        "safer64" => return with_default(safer::safer64()),
+        "cast5" => return with_default(cast5::cast5()),
+        "kasumi" => return with_default(kasumi::kasumi()),
         "serpent128" | "serpent128-repo" => return with_default(serpent::serpent128()),
         "sm4" => return with_default(sm4::sm4()),
+        "square" => return with_default(square::square()),
+        "rc4" => return with_default(rc4::rc4()),
+        "threefish256" => return with_default(threefish256::threefish256()),
+        "rc6" => return with_default(rc6::rc6()),
+        "trivium" => return with_default(trivium::trivium()),
+        "threefish1024" => return with_default(threefish1024::threefish1024()),
+        "threefish512" => return with_default(threefish512::threefish512()),
+        "salsa20" => return with_default(salsa20::salsa20()),
+        "twofish128" => return with_default(twofish::twofish128()),
+        "tea" => return with_default(tea::tea()),
+        "xtea" => return with_default(xtea::xtea()),
         "keccakf1600" => return with_default(keccak::keccak_f1600()),
+        "kuznyechik" => return with_default(kuznyechik::kuznyechik()),
+        "lucifer" => return with_default(lucifer::lucifer()),
+        "magma" => return with_default(magma::magma()),
+        "mars" => return with_default(mars::mars()),
         "sha3-256" => return with_default(keccak::sha3_256_block()),
         "ascon-p" => return with_default(ascon::ascon_p12()),
         "simon32-64" => return with_default(simon::simon32_64()),
@@ -235,9 +270,15 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "aes256" => return Some((aes_ext::aes256(), default_key_bytes(32))),
         "sha1" => return with_default(sha1_compress::sha1_compress()),
         "des" => return with_default(des::des()),
+        "des3" => return with_default(des3::des3()),
+        "feal8" | "feal-8" => return with_default(feal8::feal8()),
+        "aria128" => return with_default(aria::aria128()),
         "camellia128" => return with_default(camellia::camellia128()),
+        "misty1" => return with_default(misty1::misty1()),
+        "skipjack" => return with_default(skipjack::skipjack()),
         "skinny64-64" => return with_default(skinny::skinny64_64()),
         "blake2s" => return with_default(blake2s::blake2s_compress()),
+        "blowfish" => return with_default(blowfish::blowfish()),
         _ => {}
     }
     let (base, n, unit) = split_suffix(name)?;
@@ -293,6 +334,18 @@ pub fn primitive_by_name(name: &str) -> Option<(Primitive, Vec<u8>)> {
         "skinny64-64" if n <= 32 => with_default(skinny::reduced_64_64(n)),
         "des" if n <= 16 => with_default(des::reduced(n)),
         "blake2s" if n <= 10 => with_default(blake2s::rounds(n)),
+        "feal8" if n <= 8 => cut_rounds(feal8::feal8(), n, false).and_then(with_default),
+        "square" if n <= 8 => cut_rounds(square::square(), n, false).and_then(with_default),
+        "skipjack" if n <= 32 => cut_rounds(skipjack::skipjack(), n, false).and_then(with_default),
+        "misty1" if n <= 9 => cut_rounds(misty1::misty1(), n, false).and_then(with_default),
+        "kasumi" if n <= 8 => cut_rounds(kasumi::kasumi(), n, false).and_then(with_default),
+        "aria128" if n <= 12 => cut_rounds(aria::aria128(), n, false).and_then(with_default),
+        "kuznyechik" if n <= 10 => {
+            cut_rounds(kuznyechik::kuznyechik(), n, false).and_then(with_default)
+        }
+        "magma" if n <= 33 => cut_rounds(magma::magma(), n, false).and_then(with_default),
+        "hight" if n <= 33 => cut_rounds(hight::hight(), n, false).and_then(with_default),
+        "seed" if n <= 17 => cut_rounds(seed::seed(), n, false).and_then(with_default),
         "chacha-w8" | "chacha-w16" | "chacha-w32" if n >= 1 => {
             let w: usize = base["chacha-w".len()..].parse().ok()?;
             with_default(chacha::reduced_width(w, n))
@@ -486,6 +539,26 @@ mod tests {
                 "sha256",
                 "toyspn-5r",
                 "toyspn-present-1r",
+                "feal8",
+                "feal8-3r",
+                "square",
+                "square-3r",
+                "skipjack",
+                "skipjack-4r",
+                "misty1",
+                "misty1-3r",
+                "kasumi",
+                "kasumi-3r",
+                "aria128",
+                "aria128-4r",
+                "kuznyechik",
+                "kuznyechik-3r",
+                "magma",
+                "magma-8r",
+                "hight",
+                "hight-8r",
+                "seed",
+                "seed-4r",
             ]
             .map(String::from),
         );
@@ -630,7 +703,7 @@ mod tests {
     }
 
     /// Instances of the WP6 families used by the registry and panel tests.
-    const WP6_INSTANCES: [&str; 21] = [
+    const WP6_INSTANCES: [&str; 31] = [
         "skinny64-128-2r",
         "skinny64-64-2r",
         "skinny128-128-2r",
@@ -652,6 +725,16 @@ mod tests {
         "blake2s-2r",
         "des-3r",
         "camellia128-3r",
+        "feal8-4r",
+        "square-4r",
+        "skipjack-4r",
+        "misty1-3r",
+        "kasumi-3r",
+        "aria128-4r",
+        "kuznyechik-3r",
+        "magma-8r",
+        "hight-8r",
+        "seed-4r",
     ];
 
     /// Every WP6 name resolves, validates, evaluates, and the full-round
@@ -756,6 +839,47 @@ mod tests {
         assert!(primitive_by_name("serpent128-33r").is_none());
     }
 
+    /// Reduced-round arms of the ten new ciphers (FEAL-8, SQUARE,
+    /// Skipjack, MISTY1, KASUMI, ARIA-128, Kuznyechik, Magma, HIGHT,
+    /// SEED): `eval(reduced-nr)` equals the first `n` rounds of the
+    /// full description, on fixed and random blocks.
+    #[test]
+    fn wp6_new_ciphers_reduced_fidelity() {
+        use crate::cryptanalysis::sym_ir::primitives::testutil::{rand_vec, rng};
+        use crate::cryptanalysis::sym_ir::{eval, eval_rounds};
+        let cases: [(&str, &str, usize); 10] = [
+            ("feal8", "feal8-4r", 4),
+            ("square", "square-4r", 4),
+            ("skipjack", "skipjack-4r", 4),
+            ("misty1", "misty1-3r", 3),
+            ("kasumi", "kasumi-3r", 3),
+            ("aria128", "aria128-4r", 4),
+            ("kuznyechik", "kuznyechik-3r", 3),
+            ("magma", "magma-8r", 8),
+            ("hight", "hight-8r", 8),
+            ("seed", "seed-4r", 4),
+        ];
+        for (full_name, reduced_name, n) in cases {
+            let (full, key) = primitive_by_name(full_name).expect(full_name);
+            let (reduced, rkey) = primitive_by_name(reduced_name).expect(reduced_name);
+            assert_eq!(key, rkey, "{reduced_name}: same default key");
+            assert_eq!(reduced.num_rounds(), n, "{reduced_name}: round count");
+            let mut blocks: Vec<Vec<u8>> = vec![
+                vec![0u8; full.block_bytes()],
+                vec![0xA5; full.block_bytes()],
+            ];
+            let mut r = rng(0x9C0DE);
+            for _ in 0..8 {
+                blocks.push(rand_vec(&mut r, full.block_bytes()));
+            }
+            for block in &blocks {
+                let got = eval(&reduced, &rkey, block);
+                let want = eval_rounds(&full, &key, block, n);
+                assert_eq!(got, want, "{reduced_name} on {block:02x?}");
+            }
+        }
+    }
+
     #[test]
     fn wp6_out_of_range_names_return_none() {
         for n in [
@@ -817,6 +941,134 @@ mod tests {
                 let status = row["result"]["outcome"]["status"].as_str();
                 assert_ne!(status, Some("error"), "{name}: error row {row}");
             }
+        }
+    }
+
+    /// The registry-coverage guard: every cipher module in
+    /// `suite/src/symmetric/` must have at least one registered arm.
+    ///
+    /// The module→arm mapping is hand-curated (the cross-branch audit's
+    /// table); the test checks both directions: every mapped module file
+    /// exists, and every cipher module file is mapped (a new module fails
+    /// here until it gains a mapping entry — the documented checklist).
+    /// Each expected arm must actually resolve through `primitive_by_name`,
+    /// so the guard catches arm removals and renames, not just
+    /// source-level presence.
+    ///
+    /// Modules whose arms arrive with unmerged lineage PRs are listed in
+    /// `PENDING` (with the PR number) and skipped with a note; when a
+    /// lineage lands, its entry goes stale (the arm resolves) and the test
+    /// prints a cleanup reminder. The five non-cipher modules (modes/MACs/
+    /// utilities) are outside the registry's block-cipher scope and are
+    /// listed explicitly.
+    #[test]
+    fn every_symmetric_cipher_module_has_a_registry_arm() {
+        /// Cipher module → registered arm names (any one resolves).
+        const MODULE_ARMS: &[(&str, &[&str])] = &[
+            ("aegis", &["aegis128l", "aegis256"]),
+            ("aes", &["aes128", "aes192", "aes256"]),
+            ("aria", &["aria128"]),
+            ("ascon", &["ascon-p"]),
+            ("blowfish", &["blowfish"]),
+            ("camellia", &["camellia128"]),
+            ("cast5", &["cast5"]),
+            ("chacha20", &["chacha20", "chacha12", "chacha8"]),
+            ("des", &["des"]),
+            ("des3", &["des3"]),
+            ("feal", &["feal8", "feal-8"]),
+            ("gift", &["gift128", "gift64"]),
+            ("gost_magma", &["magma"]),
+            ("grain", &["grain"]),
+            ("hight", &["hight"]),
+            ("idea", &["idea"]),
+            ("kasumi", &["kasumi"]),
+            ("kuznyechik", &["kuznyechik"]),
+            ("lucifer", &["lucifer"]),
+            ("mars", &["mars"]),
+            ("misty1", &["misty1"]),
+            ("present", &["present128", "present80"]),
+            ("rc4", &["rc4"]),
+            ("rc5", &["rc5"]),
+            ("rc6", &["rc6"]),
+            ("safer", &["safer64"]),
+            ("salsa20", &["salsa20"]),
+            ("seed", &["seed"]),
+            ("serpent", &["serpent128", "serpent128-repo"]),
+            ("simon", &["simon128-128", "simon64-128"]),
+            ("skinny", &["skinny128-128", "skinny64-128"]),
+            ("skipjack", &["skipjack"]),
+            ("sm4", &["sm4"]),
+            ("speck", &["speck128-128", "speck64-128"]),
+            ("square", &["square"]),
+            ("tea", &["tea"]),
+            (
+                "threefish",
+                &["threefish1024", "threefish256", "threefish512"],
+            ),
+            ("trivium", &["trivium"]),
+            ("twofish", &["twofish128"]),
+            ("xtea", &["xtea"]),
+        ];
+        /// Modules whose arms arrive with unmerged lineage PRs — skipped
+        /// with a note; remove the entry when the PR lands (the test prints
+        /// a reminder once the arm resolves). All 18 entries were cleared
+        /// 2026-12-08 16:0x UTC, when the owner tooling processed the queue
+        /// (#2502–#2531 all merged within ~2.5 hours of waking at 23:37 UTC);
+        /// the guard is fully strict again — every mapped module's arms are
+        /// checked on every run.
+        const PENDING: &[(&str, &str)] = &[];
+        /// Non-cipher modules: modes/MACs/utilities, outside the registry's
+        /// block-cipher scope.
+        const NON_CIPHER: &[&str] = &["aes_cbc", "cmac", "pmac", "visualize", "mod"];
+
+        // 1. Every mapped module's arms resolve — except pending lineages.
+        for (module, arms) in MODULE_ARMS {
+            let resolved = arms.iter().any(|a| primitive_by_name(a).is_some());
+            if let Some((_, pr)) = PENDING.iter().find(|(m, _)| m == module) {
+                if resolved {
+                    eprintln!(
+                        "note: {module} is PENDING ({pr}) but its arms resolve — remove the PENDING entry"
+                    );
+                }
+                continue;
+            }
+            assert!(
+                resolved,
+                "module {module}: no arm resolves (expected one of {arms:?})"
+            );
+        }
+
+        // 2. Every PENDING entry is still a mapped module.
+        for (module, _) in PENDING {
+            assert!(
+                MODULE_ARMS.iter().any(|(m, _)| m == module),
+                "PENDING entry {module} is not in the mapping"
+            );
+        }
+
+        // 3. The module files on disk match the mapping in both directions.
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/symmetric");
+        let mut files: Vec<String> = std::fs::read_dir(&dir)
+            .unwrap_or_else(|e| panic!("read {}: {e}", dir.display()))
+            .filter_map(|e| e.ok())
+            .map(|e| e.path())
+            .filter(|p| p.extension().map(|x| x == "rs").unwrap_or(false))
+            .filter_map(|p| p.file_stem().map(|s| s.to_string_lossy().into_owned()))
+            .collect();
+        files.sort();
+        for f in &files {
+            let mapped = MODULE_ARMS.iter().any(|(m, _)| m == f);
+            assert!(
+                mapped || NON_CIPHER.contains(&f.as_str()),
+                "module {f} is neither mapped nor listed as non-cipher — add it to the \
+                 registry-coverage guard (and a registry arm if it's a cipher)"
+            );
+        }
+        for (module, _) in MODULE_ARMS {
+            assert!(
+                files.contains(&module.to_string()),
+                "mapped module {module} has no file in symmetric/"
+            );
         }
     }
 }

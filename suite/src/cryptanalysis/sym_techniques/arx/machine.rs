@@ -87,8 +87,23 @@ impl ArxMachine {
                             return Err(format!("round {i}: mixed word widths"));
                         }
                         for op in o {
-                            if matches!(op, ArxOp::XorKey { .. } | ArxOp::AddKey { .. }) {
+                            if matches!(
+                                op,
+                                ArxOp::XorKey { .. } | ArxOp::AddKey { .. } | ArxOp::RotlKey { .. }
+                            ) {
                                 return Err(format!("round {i}: round-key operand"));
+                            }
+                            if matches!(op, ArxOp::RotlReg { .. }) {
+                                return Err(format!("round {i}: dynamic rotation"));
+                            }
+                            if matches!(op, ArxOp::MulMod65537 { .. }) {
+                                return Err(format!("round {i}: modular multiplication"));
+                            }
+                            if matches!(op, ArxOp::Mul { .. }) {
+                                return Err(format!("round {i}: multiplication"));
+                            }
+                            if matches!(op, ArxOp::LoadDyn { .. } | ArxOp::StoreDyn { .. }) {
+                                return Err(format!("round {i}: dynamic table load/store"));
                             }
                             invertible &= op_invertible(op);
                         }
@@ -139,6 +154,15 @@ impl ArxMachine {
                     ArxOp::XorConst { dst, value } => st[dst] = (st[dst] ^ value) & m,
                     ArxOp::AddConst { dst, value } => st[dst] = st[dst].wrapping_add(value) & m,
                     ArxOp::XorKey { .. } | ArxOp::AddKey { .. } => unreachable!(),
+                    // Rejected at build time (round-key operand / dynamic
+                    // rotation / modular multiplication / multiplication /
+                    // dynamic table load-store) — never reachable here.
+                    ArxOp::RotlKey { .. }
+                    | ArxOp::RotlReg { .. }
+                    | ArxOp::MulMod65537 { .. }
+                    | ArxOp::Mul { .. }
+                    | ArxOp::LoadDyn { .. }
+                    | ArxOp::StoreDyn { .. } => unreachable!(),
                 }
             }
         }

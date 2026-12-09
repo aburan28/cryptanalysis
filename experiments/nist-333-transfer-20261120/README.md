@@ -92,6 +92,27 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   The localized seven-relation Tian graph replays all nineteen selected
   source/divisor pairs. Expanded Gröbner saturation/elimination, generic sign
   selection, and every exceptional chart remain open [pcc:unverified];
+- `artifacts/p224_tian_sign_obstruction.json` — exact finite-fiber replay of
+  all 23 retained P-224 fixtures: the 276 reported ordered roots partition
+  into 46 divisor representatives, all 46 satisfy the localized eleven-equation
+  system and destination Kummer replay, and every local destination Jacobian
+  has rank six. The coordinate `s1` separates all 23 already oriented pairs,
+  but is only a finite separator; no global odd section or generic sign rule is
+  inferred [pcc:unverified];
+- `artifacts/p224_tian_sign_execution_receipt.json` — producer-unverified,
+  hash-bound receipt for the 4,597.82-second diagnostic run whose 46
+  source-theta and destination-Kummer comparisons completed before a
+  post-check finalizer error. The certificate imports only those expensive
+  comparisons and separately recomputes every local equation, chart factor,
+  rank, separator, and mutation check [pcc:unverified];
+- `artifacts/p224_basis_homomorphism.json` — exact finite destination-group
+  replay: all 23 retained classes reconstruct from only `pi(P)`, `pi(Q)`, and
+  `pi(R)`; every explicit negative uniquely matches the alternate Tian lift,
+  and basis-sign and source-coefficient mutations match neither candidate.
+  The 12,530.28-second certificate has SHA-256
+  `45ca874e689680c8ca621f09f0a451be90a09f03644a5e8a63d58670d466ddc9`.
+  This is a finite-lattice certificate, not a generic signed map
+  [pcc:unverified];
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -109,6 +130,11 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
 - `SYMBOLIC_GRAPH_PROTOCOL.md` — frozen next-goal contract for generic Tian
   graph elimination/saturation, invariant divisor formulas or a rigorous
   degree lower bound, and the three-component exceptional-chart atlas.
+- `TIAN_SIGN_OBSTRUCTION_PROTOCOL.md` — frozen exact-replay contract for the
+  retained localized fibers, their reducedness, and the finite orientation
+  mutation control.
+- `P224_BASIS_HOMOMORPHISM_PROTOCOL.md` — frozen three-basis actual-group-law
+  reconstruction and mutation contract for the retained 23-fixture lattice.
 - `src/marking_descent_receipt.py`, `src/destination_weil_bridge.py`,
   `src/signed_divisor_lift.py`, and `src/polarized_dual_verifier.py` —
   fail-closed producer/verifier
@@ -116,10 +142,10 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   root against all eleven equations and destination Kummer re-encoding; the
   dual tool requires a hash-bound actual-group-law correspondence backend.
   The P-224 marking, generic bridge, exact orbit checks, 23-fixture signed
-  acquisition/orientation, and three low-weight interpolation falsification
-  tests have now run; a symbolic global graph, exceptional charts, and the
-  forward/transpose NIST correspondence remain unimplemented. P-256 remains
-  unrun.
+  acquisition/orientation, localized rank-six replay, and three low-weight
+  interpolation falsification tests have now run; a rational odd section,
+  exceptional charts, and the forward/transpose NIST correspondence remain
+  unimplemented. P-256 remains unrun.
 - `src/p224_jacobian_km.py` — local exact large-model arithmetic specialized
   to the accepted plane quartic. It constructs a degree-eight conic base
   divisor through the canonical degree-three origin and executes exact
@@ -177,6 +203,8 @@ python src/p224_interpolation_status.py --out artifacts/p224_interpolation_statu
 SYMPY_GROUND_TYPES=python python src/p224_interpolation_fit.py --out artifacts/p224_weight_three_interpolation.json
 SYMPY_GROUND_TYPES=python python src/p224_weight_four_polynomial_fit.py --out artifacts/p224_weight_four_polynomial_interpolation.json
 SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json
+SYMPY_GROUND_TYPES=python python src/p224_tian_sign_obstruction.py --progress --replay-receipt artifacts/p224_tian_sign_execution_receipt.json --local-cache-dir runs/tian-sign-obstruction/local-cache --out artifacts/p224_tian_sign_obstruction.json
+SYMPY_GROUND_TYPES=python python src/p224_basis_homomorphism.py --jobs 6 --progress --out artifacts/p224_basis_homomorphism.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p224_bitangent_recovery.py --out /tmp/p224-bitangent-preflight.json

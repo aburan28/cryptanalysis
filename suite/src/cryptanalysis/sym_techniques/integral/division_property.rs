@@ -66,7 +66,7 @@ impl std::error::Error for IntegralError {}
 
 // ── S-box division trail table ───────────────────────────────────────────
 
-/// Division trail table of a square S-box of width at most 8: `dt[k][u]` is
+/// Division trail table of a square S-box of width at most 10: `dt[k][u]` is
 /// true iff the division vector `k` on the input can propagate to the
 /// vector `u` on the output.
 ///
@@ -77,7 +77,7 @@ impl std::error::Error for IntegralError {}
 pub fn division_trail_table(sbox: &Sbox) -> Vec<Vec<bool>> {
     let n = sbox.n_in() as usize;
     assert_eq!(n, sbox.n_out() as usize, "square S-box expected");
-    assert!(n <= 8, "division trail table needs width <= 8");
+    assert!(n <= 10, "division trail table needs width <= 10");
     let size = 1usize << n;
     let mut dt = vec![vec![false; size]; size];
     for u in 0..size {
@@ -487,6 +487,12 @@ pub(super) fn build_netlist_with(
                         });
                     }
                 }
+                Layer::SboxLookup { .. } => {
+                    return Err(IntegralError::Unsupported(
+                        "SboxLookup layers are not supported by the division-property analysis"
+                            .into(),
+                    ));
+                }
                 Layer::Arx { word_bits, ops } => {
                     let w = *word_bits;
                     let regs = sb / w;
@@ -501,6 +507,26 @@ pub(super) fn build_netlist_with(
                         let (dst, val): (usize, Vec<Bit>) = match *op {
                             ArxOp::Rotl { dst, src, k } => {
                                 (dst, (0..w).map(|b| rg[src][(b + w - k % w) % w]).collect())
+                            }
+                            ArxOp::RotlKey { .. } | ArxOp::RotlReg { .. } => {
+                                return Err(IntegralError::Unsupported(
+                                    "dynamic rotation is not supported by the division-property analysis".into(),
+                                ));
+                            }
+                            ArxOp::MulMod65537 { .. } => {
+                                return Err(IntegralError::Unsupported(
+                                    "modular multiplication is not supported by the division-property analysis".into(),
+                                ));
+                            }
+                            ArxOp::Mul { .. } => {
+                                return Err(IntegralError::Unsupported(
+                                    "multiplication is not supported by the division-property analysis".into(),
+                                ));
+                            }
+                            ArxOp::LoadDyn { .. } | ArxOp::StoreDyn { .. } => {
+                                return Err(IntegralError::Unsupported(
+                                    "dynamic table addressing is not supported by the division-property analysis".into(),
+                                ));
                             }
                             ArxOp::Shr { dst, src, k } => (
                                 dst,
@@ -639,7 +665,7 @@ pub(super) fn build_netlist_with(
     Ok(net)
 }
 
-/// ANF coefficient table of a square S-box of width at most 8:
+/// ANF coefficient table of a square S-box of width at most 10:
 /// `coef[k][u]` is the coefficient of the monomial `x^k` in the product
 /// function `prod_{i: u_i = 1} y_i(x)`. This is the exact (three-subset
 /// without unknown subset) transition relation `k -> u` of an S-box, as
@@ -647,7 +673,7 @@ pub(super) fn build_netlist_with(
 pub fn anf_coefficient_table(sbox: &Sbox) -> Vec<Vec<bool>> {
     let n = sbox.n_in() as usize;
     assert_eq!(n, sbox.n_out() as usize, "square S-box expected");
-    assert!(n <= 8, "coefficient table needs width <= 8");
+    assert!(n <= 10, "coefficient table needs width <= 10");
     let size = 1usize << n;
     let mut coef = vec![vec![false; size]; size];
     for u in 0..size {

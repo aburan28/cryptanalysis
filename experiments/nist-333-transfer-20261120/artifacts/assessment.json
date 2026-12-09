@@ -29,7 +29,7 @@
       "exceptional_cases": [
         "scalar diagonal subgroups of repeated E^3 are audited, but non-scalar End(E)-linear elliptic subvarieties remain",
         "signed divisor-map twist compatibility remains unverified",
-        "the factorized main-chart graph is available, but disc(U)=0, v2=0, h0=0, and G0=0 remain uncovered"
+        "the factorized main-chart graph is available, but disc(U)=0, v2=0, h_pivot=0, and G_pivot=0 remain uncovered"
       ],
       "normalization": "product principal polarization; standard symplectic E[3] basis"
     },
@@ -74,9 +74,11 @@
           "artifacts/p224_weight_four_rational_destination_orientation.json: 6 more exact relations uniquely orient 23 total fixtures before fitting",
           "artifacts/p224_weight_four_rational_interpolation.json: one rank-90/nullity-1 shared-denominator model replays all training coordinates but rejects all 24 fresh held-out coordinates",
           "artifacts/p224_symbolic_tian_graph.json: eight exact factored polynomial source-Kummer coordinates have source weight at most 54 and the localized seven-relation Tian graph replays all 19 selected divisors",
+          "artifacts/p224_tian_sign_obstruction.json: all 46 representatives in 23 retained fibers replay with destination-Jacobian rank six; s1 is a finite separator only",
+          "artifacts/p224_basis_homomorphism.json: all 23 retained fixtures reconstruct from the three frozen basis images in the actual destination group, their negatives match the alternate lifts, and both mutations are rejected",
           "artifacts/p224_unlabelled_bitangents.json: 28 recovered lines"
         ],
-        "scope": "the source Kummer map now has exact factored polynomial coordinates of weight at most 54 and a localized factorized Tian graph presentation; expanded Groebner saturation/elimination, global sign selection, exceptional points, transpose, and dual composition remain untested"
+        "scope": "the source Kummer map has exact factored polynomial coordinates of weight at most 54, a localized graph presentation, 23 reduced finite two-lift fibers, and a 23-fixture three-basis homomorphism/sign replay in the destination group; an independent generic root census, rational odd section/global sign, exceptional points, transpose, and dual composition remain untested"
       },
       "subgroup_preservation": {
         "state": "supported",
@@ -164,6 +166,8 @@
       "P-224 fresh-rung acquisition/orientation: 72 more roots form 12 divisor candidates and six exact additions select all six new signs, including four fresh heldouts before fitting",
       "P-224 shared-denominator rejection: the joint weight-four matrix has rank 90/nullity one, replays all 90 training coordinates, and fails all 24 fresh-heldout coordinates",
       "P-224 symbolic source graph: 54 exact line numerators produce eight 112-term theta numerators of source weight 18; canceled projective coordinates have weight at most 54 and replay 19 selected source/divisor pairs through all seven factorized Tian relations",
+      "P-224 localized sign obstruction: 23 retained fibers replay as 46 rank-six divisor lifts with identical pairwise Kummer images; s1 separates every already oriented finite pair",
+      "P-224 finite basis-homomorphism replay: all 23 retained fixtures and their negatives match exactly one selected/alternate Tian class after reconstruction from pi(P), pi(Q), and pi(R); both frozen mutations match neither candidate",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
       "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -187,7 +191,7 @@
         "sympy": "1.14.0",
         "timestamp_utc": "2026-11-19T16:46:55Z"
       },
-      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; SYMPY_GROUND_TYPES=python python src/p224_weight_four_rational_fit.py --out artifacts/p224_weight_four_rational_interpolation.json; SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
+      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; SYMPY_GROUND_TYPES=python python src/p224_weight_four_rational_fit.py --out artifacts/p224_weight_four_rational_interpolation.json; SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json; SYMPY_GROUND_TYPES=python python src/p224_tian_sign_obstruction.py --replay-receipt artifacts/p224_tian_sign_execution_receipt.json --local-cache-dir runs/tian-sign-obstruction/local-cache --out artifacts/p224_tian_sign_obstruction.json; SYMPY_GROUND_TYPES=python python src/p224_basis_homomorphism.py --jobs 6 --out artifacts/p224_basis_homomorphism.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
     },
     "exploration_boundary": {
       "families": [
@@ -195,8 +199,8 @@
         "Tian normal-Weil-set reconstruction"
       ],
       "parameters": "ell=3 on NIST P-224/P-256",
-      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, 23 signed effective-divisor lifts, 18 exact orientation relations, three frozen interpolation-rung falsifications, exact factored weight-54 source coordinates and localized Tian graph presentation, generic destination group-law fixtures, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution",
-      "completeness_claim": "P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, 23 finite signed fixtures, three exact low-weight interpolation rejections, and a factored localized symbolic graph presentation only; none for expanded saturation/elimination, a global signed correspondence, exceptional fibers, transpose, or new destination solver"
+      "completed_scope": "torsion fields, exact kernel, finite-field normal-Weil audits, explicit P-224 quartic/descent and 28-line marking, Kummer point map, generic destination bridge, 23 signed effective-divisor fibers with 46 rank-six localized lifts, 18 exact orientation relations, a three-basis destination-group reconstruction of all 23 retained fixtures, three frozen interpolation-rung falsifications, exact factored weight-54 source coordinates and localized Tian graph presentation, generic destination group-law fixtures, kernel-fiber controls, preservation proof, symmetric lift space, and asymptotic cost substitution",
+      "completeness_claim": "P-224 plane-quartic/descent/marking, Kummer and generic destination bridge, 23 reduced finite two-lift fibers, a finite three-basis homomorphism/sign replay, three exact low-weight interpolation rejections, and a factored localized symbolic graph presentation only; none for an independent root census, rational odd section/global sign, exceptional fibers, transpose, or new destination solver"
     },
     "composition": {
       "edge_ids": [
@@ -207,8 +211,8 @@
         "generic-effective-divisor-lift",
         "global-signed-divisor-map-unconstructed"
       ],
-      "junction_compatibility": "P-224 quotient curve/descent/marking, exact factored weight-54 source coordinates, localized Tian graph presentation, generic bridge, and 23 exactly oriented signed divisor classes are explicit; expanded saturation/elimination, exceptional fibers, global sign, and the transpose are missing",
-      "weakest_open_obligation": "compute and certify the localized graph saturation/elimination from the factored weight-54 presentation, select the generic sign, cover exceptional fibers, then implement the actual-group-law transpose"
+      "junction_compatibility": "P-224 quotient curve/descent/marking, exact factored weight-54 source coordinates, localized Tian graph presentation, generic bridge, 23 reduced two-lift finite fibers, and their finite three-basis destination-group reconstruction are explicit; an independent root census, rational odd section/global sign, exceptional fibers, and the transpose are missing",
+      "weakest_open_obligation": "construct and verify a rational odd section compatible with the level-2 graph, or an equivalent signed group-law chart; independently certify the generic two-lift structure and cover exceptional fibers before implementing the transpose"
     },
     "sources": [
       "https://doi.org/10.1007/s00145-023-09474-2",
@@ -220,13 +224,13 @@
       "https://eprint.iacr.org/2014/346"
     ],
     "open_obligations": [
-      "expand or otherwise certify the localized symbolic graph saturation/elimination, select its generic sign, and cover the exceptional charts",
+      "construct a rational odd section or equivalent signed group-law chart, independently certify the generic two-lift graph, and cover the exceptional charts",
       "implement the actual-group-law polarized transpose",
       "check pi^dagger o pi=[3] in the executable representation",
       "supply independent degree-1/2/3 point counts and verify the descended quartic L-polynomial coefficientwise",
       "measure a complete destination workload only if a mechanism different from the already-refuted published substitution is proposed"
     ],
-    "recommended_next_action": "use the exact factored weight-54 source coordinates to compute or certify the localized Tian graph saturation/elimination, cover disc(U)*v2*h0*G0=0 with additional charts, select the generic sign, then implement the transpose and check pi-dagger*pi=[3]",
+    "recommended_next_action": "construct a rational odd section or equivalent signed group-law chart over the exact localized Tian graph, independently certify its generic two-lift structure, cover disc(U)*v2*h_pivot*G_pivot=0, then implement the transpose and check pi-dagger*pi=[3]",
     "official_status_change": "none"
   },
   {
@@ -377,6 +381,8 @@
       "P-224 fresh-rung acquisition/orientation: 72 more roots form 12 divisor candidates and six exact additions select all six new signs, including four fresh heldouts before fitting",
       "P-224 shared-denominator rejection: the joint weight-four matrix has rank 90/nullity one, replays all 90 training coordinates, and fails all 24 fresh-heldout coordinates",
       "P-224 symbolic source graph: 54 exact line numerators produce eight 112-term theta numerators of source weight 18; canceled projective coordinates have weight at most 54 and replay 19 selected source/divisor pairs through all seven factorized Tian relations",
+      "P-224 localized sign obstruction: 23 retained fibers replay as 46 rank-six divisor lifts with identical pairwise Kummer images; s1 separates every already oriented finite pair",
+      "P-224 finite basis-homomorphism replay: all 23 retained fixtures and their negatives match exactly one selected/alternate Tian class after reconstruction from pi(P), pi(Q), and pi(R); both frozen mutations match neither candidate",
       "P-256 exact 28/36 theta pattern and seven Aronhold bitangents",
       "P-256 exact 28-bitangent Frobenius orbit audit (one fixed line, nine 3-cycles)",
       "P-256 exact projective cocycle, matrix Hilbert-90 descent, coordinate round trip, and smoothness checks",
@@ -400,7 +406,7 @@
         "sympy": "1.14.0",
         "timestamp_utc": "2026-11-19T16:46:55Z"
       },
-      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; SYMPY_GROUND_TYPES=python python src/p224_weight_four_rational_fit.py --out artifacts/p224_weight_four_rational_interpolation.json; SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
+      "execution_route": "python src/nist_333.py --out artifacts/evidence.json; python src/complex_theta_diagnostic.py --out artifacts/complex_theta_diagnostic.json; python src/finite_field_theta.py --out artifacts/p224_finite_field_theta.json; SYMPY_GROUND_TYPES=python CHECKPOINT_TRANSPORT=git python src/p224_bitangent_recovery.py --execute --out artifacts/p224_unlabelled_bitangents.json; SYMPY_GROUND_TYPES=python python src/p224_weight_four_rational_fit.py --out artifacts/p224_weight_four_rational_interpolation.json; SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json; SYMPY_GROUND_TYPES=python python src/p224_tian_sign_obstruction.py --replay-receipt artifacts/p224_tian_sign_execution_receipt.json --local-cache-dir runs/tian-sign-obstruction/local-cache --out artifacts/p224_tian_sign_obstruction.json; SYMPY_GROUND_TYPES=python python src/p224_basis_homomorphism.py --jobs 6 --out artifacts/p224_basis_homomorphism.json; python src/p256_full_bitangents.py; python src/p256_jacobian_prerequisites.py; python src/symmetric_lift_space.py; python src/complexity_mechanism_status.py; python src/export_p224_sage_jacobian.py; python -m unittest discover -s tests -p 'test_*.py' -v"
     },
     "exploration_boundary": {
       "families": [

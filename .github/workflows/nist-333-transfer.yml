@@ -7,7 +7,11 @@ permissions: {contents: read}
 jobs:
   exact-replay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # The clean suite reaches the no-cache Tian sign replay only after the
+    # existing additive and symbolic exact controls.  PR #2471's first hosted
+    # run was cancelled at 60 minutes after those controls passed and while
+    # the new exact replay was still computing.
+    timeout-minutes: 120
     env: {SYMPY_GROUND_TYPES: python}
     steps:
       - uses: actions/checkout@v7

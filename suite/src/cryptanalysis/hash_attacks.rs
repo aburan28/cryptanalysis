@@ -387,6 +387,60 @@ impl MerkleDamgardHash for Sha512 {
     }
 }
 
+/// `MerkleDamgardHash` for the existing `fixed_hash_adapter!` RIPEMD-160
+/// struct: the digest IS the compression state (five little-endian u32
+/// words, the module's own finalize encoding), so the length-extension,
+/// Joux and differential-bias attacks become reachable for it. Padding is
+/// delegated to the module's shared `ripemd160_pad`.
+impl MerkleDamgardHash for Ripemd160 {
+    fn compress(&self, state: &mut [u8], block: &[u8]) {
+        let mut s = [0u32; 5];
+        for i in 0..5 {
+            s[i] = u32::from_le_bytes([
+                state[4 * i],
+                state[4 * i + 1],
+                state[4 * i + 2],
+                state[4 * i + 3],
+            ]);
+        }
+        let mut b = [0u8; 64];
+        b.copy_from_slice(block);
+        crate::hash::ripemd160::compress(&mut s, &b);
+        for i in 0..5 {
+            state[4 * i..4 * i + 4].copy_from_slice(&s[i].to_le_bytes());
+        }
+    }
+    fn padding_for_length(&self, message_bytes: usize) -> Vec<u8> {
+        crate::hash::ripemd160::ripemd160_pad(message_bytes)
+    }
+}
+
+/// `MerkleDamgardHash` for the existing `fixed_hash_adapter!` Tiger struct
+/// (original variant, pad byte 0x01): the digest IS the compression state
+/// (three little-endian u64 words, the module's own finalize encoding).
+/// Padding is delegated to the module's shared `tiger_pad`. Tiger2 is a
+/// different padding (zeroed length field) and stays
+/// `run_fixed_without_extension`.
+impl MerkleDamgardHash for Tiger {
+    fn compress(&self, state: &mut [u8], block: &[u8]) {
+        let mut s = [0u64; 3];
+        for i in 0..3 {
+            let mut w = [0u8; 8];
+            w.copy_from_slice(&state[8 * i..8 * i + 8]);
+            s[i] = u64::from_le_bytes(w);
+        }
+        let mut b = [0u8; 64];
+        b.copy_from_slice(block);
+        crate::hash::tiger::compress(&mut s, &b);
+        for i in 0..3 {
+            state[8 * i..8 * i + 8].copy_from_slice(&s[i].to_le_bytes());
+        }
+    }
+    fn padding_for_length(&self, message_bytes: usize) -> Vec<u8> {
+        crate::hash::tiger::tiger_pad(message_bytes)
+    }
+}
+
 /// A SHAKE XOF fixed at one output length for bounded generic analysis.
 pub struct Shake128(pub usize);
 impl HashFunction for Shake128 {
@@ -752,11 +806,19 @@ pub fn auto_hash_attack_with_options(
         "skein512" => md.push_str(&run_fixed_without_extension(&Skein512(configured_len))),
         "skein1024" => md.push_str(&run_fixed_without_extension(&Skein1024(configured_len))),
         "sm3" => md.push_str(&run_fixed_without_extension(&Sm3)),
-        "ripemd160" => md.push_str(&run_fixed_without_extension(&Ripemd160)),
+        "ripemd160" | "ripemd-160" => {
+            md.push_str(&run_length_extension(&Ripemd160));
+            md.push_str(&run_birthday(&Ripemd160, 32, 200_000));
+            md.push_str(&run_differential(&Ripemd160));
+        }
         "streebog-256" => md.push_str(&run_fixed_without_extension(&Streebog256)),
         "streebog-512" => md.push_str(&run_fixed_without_extension(&Streebog512)),
         "whirlpool" => md.push_str(&run_fixed_without_extension(&Whirlpool)),
-        "tiger" => md.push_str(&run_fixed_without_extension(&Tiger)),
+        "tiger" => {
+            md.push_str(&run_length_extension(&Tiger));
+            md.push_str(&run_birthday(&Tiger, 32, 200_000));
+            md.push_str(&run_differential(&Tiger));
+        }
         "tiger2" => md.push_str(&run_fixed_without_extension(&Tiger2)),
         _ => {
             return Err(format!(
@@ -954,6 +1016,69 @@ mod tests {
         let (forged, glue) = length_extension_attack(&h, &target, combined.len(), suffix);
         let actual_input = [&combined[..], &glue[..], &suffix[..]].concat();
         assert_eq!(h.hash(&actual_input), forged);
+    }
+
+    /// Length extension works on RIPEMD-160 through the new
+    /// `MerkleDamgardHash` impl, cross-checked against the module's own
+    /// one-shot chaining (the independent ground truth for the digest).
+    #[test]
+    fn length_extension_ripemd160() {
+        let h = Ripemd160;
+        let secret = b"ripemd-secret";
+        let msg = b"data";
+        let suffix = b"&admin=1";
+        let combined = [&secret[..], &msg[..]].concat();
+        let target = h.hash(&combined);
+        assert_eq!(
+            target,
+            crate::hash::ripemd160::ripemd160(&combined).to_vec(),
+            "adapter hash equals the module one-shot"
+        );
+        let (forged, glue) = length_extension_attack(&h, &target, combined.len(), suffix);
+        let actual_input = [&combined[..], &glue[..], &suffix[..]].concat();
+        assert_eq!(h.hash(&actual_input), forged);
+        assert_eq!(
+            forged,
+            crate::hash::ripemd160::ripemd160(&actual_input).to_vec(),
+            "forged digest equals the module one-shot of the forged message"
+        );
+    }
+
+    /// Length extension works on Tiger (original variant) through the new
+    /// `MerkleDamgardHash` impl, cross-checked against the module one-shot.
+    #[test]
+    fn length_extension_tiger() {
+        let h = Tiger;
+        let secret = b"tiger-secret";
+        let msg = b"data";
+        let suffix = b"&admin=1";
+        let combined = [&secret[..], &msg[..]].concat();
+        let target = h.hash(&combined);
+        assert_eq!(
+            target,
+            crate::hash::tiger::tiger(&combined).to_vec(),
+            "adapter hash equals the module one-shot"
+        );
+        let (forged, glue) = length_extension_attack(&h, &target, combined.len(), suffix);
+        let actual_input = [&combined[..], &glue[..], &suffix[..]].concat();
+        assert_eq!(h.hash(&actual_input), forged);
+        assert_eq!(
+            forged,
+            crate::hash::tiger::tiger(&actual_input).to_vec(),
+            "forged digest equals the module one-shot of the forged message"
+        );
+    }
+
+    /// The Joux multicollision search reaches both new adapters through the
+    /// same compress/state contract (bounded 16-bit truncated search).
+    #[test]
+    fn joux_multicollision_reaches_ripemd160_and_tiger() {
+        let chain =
+            joux_multicollision(&Ripemd160, 16, 2, 200_000, 7).expect("2-chain on 16-bit state");
+        assert_eq!(chain.len(), 2);
+        let chain =
+            joux_multicollision(&Tiger, 16, 2, 200_000, 7).expect("2-chain on 16-bit state");
+        assert_eq!(chain.len(), 2);
     }
 
     #[test]

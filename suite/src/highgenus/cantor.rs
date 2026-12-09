@@ -51,6 +51,11 @@ pub struct HyperellipticCurve {
     pub h: Poly,
     pub genus: u32,
     ops: Cell<u64>,
+    /// Enumerate the degree-1 places by Euler's criterion and a square root
+    /// instead of the generic extension-polynomial root finder (`--fast-places`;
+    /// see [`HyperellipticCurve::fast_degree_one_places`]). Same places, same
+    /// random draws; off by default.
+    fast_places: Cell<bool>,
 }
 
 /// A reduced Mumford divisor `(u, v)`.
@@ -131,6 +136,7 @@ impl HyperellipticCurve {
             h,
             genus: g as u32,
             ops: Cell::new(0),
+            fast_places: Cell::new(false),
         })
     }
 
@@ -190,6 +196,94 @@ impl HyperellipticCurve {
 
     fn bump(&self) {
         self.ops.set(self.ops.get() + 1);
+    }
+
+    /// Switch the degree-1 place enumeration of the factor base (and of the
+    /// plan's count of places) to [`Self::fast_degree_one_places`].
+    pub fn set_fast_places(&self, on: bool) {
+        self.fast_places.set(on);
+    }
+
+    /// Whether the fast degree-1 enumeration is on and applies to this curve
+    /// (`y² = f(x)` over a field `F_q` of odd characteristic whose size `q`
+    /// fits a machine word — a prime field `F_p` or an odd extension field
+    /// `F_{p^k}`, e.g. `F_{p²}`).
+    ///
+    /// The enumeration ([`Self::fast_degree_one_places`]) is already written
+    /// in terms of the field API (`q_u64`, `element`, `neg`, `sqrt`,
+    /// `is_square`, `legendre`, `random`), and the equal-degree-splitting
+    /// replay by Legendre symbols matches the generic path's random stream for
+    /// any odd `q`: in the `a² = c` branch the drawn element carries its own
+    /// sign, so `legendre(2a)` decides the split with no dependence on
+    /// `legendre(−1)` (which is `+1` only for even extension degree). Odd
+    /// characteristic is required (characteristic 2 uses a trace split in the
+    /// generic path, which this does not reproduce).
+    pub fn fast_places_applies(&self) -> bool {
+        let k = &self.field;
+        self.fast_places.get()
+            && self.h.is_zero()
+            && k.is_odd()
+            && k.q_u64().is_some()
+    }
+
+    /// The places of degree 1, in the order and with the random draws of the
+    /// generic path ([`Self::places_above`] over each monic irreducible
+    /// `x − a`, `a` ascending as `Poly::all_monic_irreducibles` sorts them).
+    ///
+    /// Over `F_q` (prime or odd extension, `q = p^k`) the generic path splits
+    /// `t² − c`, `c = f(a)`, by `ExtPoly::split_linear`: `c = 0` gives the
+    /// single root `0` and a non-square gives none, neither drawing anything;
+    /// a nonzero square draws `u ∈ F_q` until `gcd(t² − c, (t + u)^((q−1)/2) −
+    /// 1)` is a proper factor. With roots `±r` that holds iff exactly one of
+    /// `u + r`, `u − r` is a nonzero square: if `u² ≠ c` iff `(u² − c)` is a
+    /// non-square, and if `u² = c` (the roots are `±u`, and `t + u` vanishes
+    /// at one of them) iff `2u` is a square (the drawn `u = ±r` carries its
+    /// sign, so this holds for any odd `q`). So the draws are made with the
+    /// same call on the same stream and tested by Legendre symbols, with one
+    /// square root for the places themselves; no polynomial arithmetic over
+    /// `F_q[x]/(π)`. The draw `u = k.random(rng)` matches `Fq::random` on the
+    /// degree-1 modulus (one base-field element), so the stream is identical.
+    pub fn fast_degree_one_places(
+        &self,
+        rng: &mut impl RngCore,
+    ) -> Vec<(Poly, Vec<Poly>)> {
+        let k = &self.field;
+        let q = k.q_u64().expect("fast_places_applies checked the field");
+        let mut out = Vec::new();
+        for c0 in 0..q {
+            // π = x + c0 = x − a, root a = −c0 of the place's x-coordinate.
+            let c0e = k.element(c0);
+            let pi = Poly::from_fe(vec![c0e, Fe::ONE], k);
+            let a = k.neg(c0e);
+            let c = self.f.eval(a, k);
+            let roots = if c.is_zero() {
+                vec![Poly::zero()]
+            } else if !k.is_square(c) {
+                Vec::new()
+            } else {
+                let r = k.sqrt(c).expect("c is a square");
+                let mut attempts = 0;
+                loop {
+                    attempts += 1;
+                    assert!(attempts < 10_000, "equal-degree splitting did not converge");
+                    let u = k.random(rng);
+                    let d = k.sub(k.sqr(u), c);
+                    let proper = if d.is_zero() {
+                        k.legendre(k.add(u, u)) == 1
+                    } else {
+                        k.legendre(d) == -1
+                    };
+                    if proper {
+                        break;
+                    }
+                }
+                let (r1, r2) = (k.canon(r), k.canon(k.neg(r)));
+                let (lo, hi) = if r1 < r2 { (r1, r2) } else { (r2, r1) };
+                vec![Poly::constant(lo), Poly::constant(hi)]
+            };
+            out.push((pi, roots));
+        }
+        out
     }
 
     /// Divisor of the rational point `(x0, y0)` as `[P] − [∞]`.

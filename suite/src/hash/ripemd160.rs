@@ -98,7 +98,7 @@ fn k_right(j: usize) -> u32 {
 }
 
 /// Process one 64-byte block, updating `state` in place.
-fn compress(state: &mut [u32; 5], block: &[u8; 64]) {
+pub(crate) fn compress(state: &mut [u32; 5], block: &[u8; 64]) {
     let mut w = [0u32; 16];
     for i in 0..16 {
         w[i] = u32::from_le_bytes([
@@ -151,18 +151,27 @@ fn compress(state: &mut [u32; 5], block: &[u8; 64]) {
     state[0] = t;
 }
 
+/// MD-Damgård padding for a RIPEMD-160 message of the given total byte
+/// length: `0x80 || zeroes to 56 mod 64 || 8-byte little-endian bit
+/// length`. Shared by [`ripemd160`] and the `MerkleDamgardHash` adapter so
+/// the two can never drift.
+pub(crate) fn ripemd160_pad(message_bytes: usize) -> Vec<u8> {
+    let bit_len = (message_bytes as u64).wrapping_mul(8);
+    let mut pad = vec![0x80u8];
+    while (message_bytes + pad.len()) % 64 != 56 {
+        pad.push(0);
+    }
+    pad.extend_from_slice(&bit_len.to_le_bytes());
+    pad
+}
+
 /// RIPEMD-160 of an arbitrary-length message.  Returns 20 bytes.
 pub fn ripemd160(message: &[u8]) -> [u8; 20] {
     let mut state = RIPEMD160_IV;
-    let bit_len = (message.len() as u64).wrapping_mul(8);
 
     // Pad: 0x80, then zeroes, then 8 bytes of bit-length (LE).
     let mut padded = message.to_vec();
-    padded.push(0x80);
-    while padded.len() % 64 != 56 {
-        padded.push(0);
-    }
-    padded.extend_from_slice(&bit_len.to_le_bytes());
+    padded.extend_from_slice(&ripemd160_pad(message.len()));
 
     for chunk in padded.chunks_exact(64) {
         let mut block = [0u8; 64];
