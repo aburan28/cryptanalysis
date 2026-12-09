@@ -66,7 +66,11 @@ use crate::cryptanalysis::boomerang::BlockCipher;
 use crate::cryptanalysis::sbox::Sbox;
 use crate::cryptanalysis::sym_bridge::{default_key, KeyedPrimitive};
 use crate::cryptanalysis::sym_ir::primitives::{
-aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia, cast5, chacha, des, des3, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, lucifer, magma, mars, misty1, present128, present80, rc4, rc5, rc6, safer, salsa20, seed, serpent, sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, tea, threefish1024, threefish256, threefish512, toyspn, trivium, twofish, xtea
+    aegis128l, aegis256, aes128, aes_ext, aes_round, aria, ascon, blake2s, blowfish, camellia,
+    cast5, chacha, des, des3, feal8, gift, grain, hight, idea, kasumi, keccak, kuznyechik, lucifer,
+    magma, mars, misty1, present128, present80, rc4, rc5, rc6, safer, salsa20, seed, serpent,
+    sha1_compress, sha256_compress, simon, skinny, skipjack, sm4, speck, square, tea,
+    threefish1024, threefish256, threefish512, toyspn, trivium, twofish, xtea,
 };
 use crate::cryptanalysis::sym_ir::{Kind, Layer, Primitive, SboxId};
 use crate::cryptanalysis::sym_techniques::ir_facts;
@@ -1007,27 +1011,12 @@ mod tests {
         ];
         /// Modules whose arms arrive with unmerged lineage PRs — skipped
         /// with a note; remove the entry when the PR lands (the test prints
-        /// a reminder once the arm resolves).
-        const PENDING: &[(&str, &str)] = &[
-            ("aegis", "#2527/#2528"),
-            ("blowfish", "#2531"),
-            ("cast5", "#2503"),
-            ("des3", "#2508"),
-            ("grain", "#2523"),
-            ("idea", "#2516"),
-            ("lucifer", "#2509"),
-            ("mars", "#2524"),
-            ("rc4", "#2530"),
-            ("rc5", "#2502"),
-            ("rc6", "#2521"),
-            ("safer", "#2506"),
-            ("salsa20", "#2510"),
-            ("tea", "#2505"),
-            ("threefish", "#2511/#2513/#2514"),
-            ("trivium", "#2522"),
-            ("twofish", "#2507"),
-            ("xtea", "#2504"),
-        ];
+        /// a reminder once the arm resolves). All 18 entries were cleared
+        /// 2026-12-08 16:0x UTC, when the owner tooling processed the queue
+        /// (#2502–#2531 all merged within ~2.5 hours of waking at 23:37 UTC);
+        /// the guard is fully strict again — every mapped module's arms are
+        /// checked on every run.
+        const PENDING: &[(&str, &str)] = &[];
         /// Non-cipher modules: modes/MACs/utilities, outside the registry's
         /// block-cipher scope.
         const NON_CIPHER: &[&str] = &["aes_cbc", "cmac", "pmac", "visualize", "mod"];
