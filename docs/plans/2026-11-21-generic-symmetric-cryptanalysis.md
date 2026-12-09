@@ -26,17 +26,23 @@ be read as quoting it.
 | WP | Scope (from the citations) | State |
 |----|----------------------------|-------|
 | WP0 | `sym_ir` structural IR + checked primitive descriptions | Implemented — 22 checked primitive descriptions (`sym_ir/mod.rs`, `sym_ir/primitives/`) |
-| WP1–WP5 | Technique library: common `Technique` trait, `TechniqueResult`, applicability rules, registered techniques | Implemented — 19 `TechniqueId` variants (`sym_techniques/mod.rs:41-77`), 15 registered in `wp_techniques()` (`sym_techniques/panel.rs:1444-1462`); per-technique modules under `sym_techniques/` (trails, integral, arx, hash sub-libraries) |
+| WP1–WP5 | Technique library: common `Technique` trait, `TechniqueResult`, applicability rules, registered techniques | Implemented — 19 `TechniqueId` variants (`sym_techniques/mod.rs`), 16 registered in `wp_techniques()` (`sym_techniques/panel.rs`); per-technique modules under `sym_techniques/` (trails, integral, arx, hash sub-libraries; algebraic/XSL added 2026-12-08) |
 
 ## Known remaining gaps (recorded so this pointer is not read as "complete")
 
 Recorded in `docs/DEFERRED.md` D-9 and in the feature-expansion backlog:
 
-- Technique panel gaps: slide, distance, algebraic/linearisation (XSL),
+- Technique panel gaps: slide, distance,
   cube/interpolation, conditional-differential, rotation-symmetric, bounce,
-  invariant-subspace, generic truncated-differential.
-- Cipher registry coverage: `cipher_registry.rs` registers ~35 of the 47
-  implemented ciphers in `suite/src/symmetric/`.
+  invariant-subspace, generic truncated-differential. (Algebraic/linearisation
+  (XSL) landed 2026-12-08 as `sym_techniques/algebraic.rs` — the structural
+  degree-bound screen, `TechniqueId::AlgebraicXsl`; slide landed separately in
+  #2518.)
+- Cipher registry coverage: **complete** — every cipher module in
+  `suite/src/symmetric/` is a registered `sym_ir` Primitive (PRs #2502–#2531,
+  pending merge; the 5 non-cipher modules — `aes_cbc`, `cmac`, `pmac`,
+  `visualize`, `mod` — are modes/MACs/utilities, outside the registry's
+  block-cipher scope).
 - The AES-specific deferred attacks (MILP/SAT trail search, Demirci-Selçuk
   7R MITM, mixture-differential distinguisher) are `docs/DEFERRED.md`
   D-1..D-3.
