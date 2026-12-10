@@ -39,7 +39,7 @@ use num_integer::Integer;
 use num_traits::{One, Signed, ToPrimitive, Zero};
 use serde::{Deserialize, Serialize};
 
-use crate::cryptanalysis::factoring::arith::is_probable_prime;
+use crate::cryptanalysis::factoring::arith::{is_prime_u64, is_probable_prime};
 use crate::cryptanalysis::lattice::lll_reduce_hp;
 use crate::cryptanalysis::xedni_lift::{
     collinear_point_triples, homogeneous_congruence_sublattice, integer_kernel_basis,
@@ -212,6 +212,7 @@ pub struct XedniRankControlCurve {
     pub declared_rank: usize,
     #[serde(default)]
     pub rational_torsion_order: Option<usize>,
+    /// Optional exact point orders; only prime orders and non-origin points are accepted.
     #[serde(default)]
     pub selected_point_orders: Option<Vec<usize>>,
     pub coefficients: Vec<String>,
@@ -1776,6 +1777,15 @@ pub fn run_xedni_rank_control(
                 ));
             }
             for (index, (&order, point)) in orders.iter().zip(&points).enumerate() {
+                let Ok(order_u64) = u64::try_from(order) else {
+                    return Err(format!("{}: selected order is too large", curve.label));
+                };
+                if !is_prime_u64(order_u64) || point == group.origin() {
+                    return Err(format!(
+                        "{}: selected point {index} needs a prime exact order and must not be the origin",
+                        curve.label
+                    ));
+                }
                 if group.scalar_mul(&BigInt::from(order), point)? != *group.origin() {
                     return Err(format!(
                         "{}: selected point {index} fails its declared order-{order} check",
@@ -2763,9 +2773,14 @@ mod tests {
         let error = run_xedni_rank_control(&invalid_origin).unwrap_err();
         assert!(error.contains("rank-2 LMFDB control"), "{error}");
 
-        let mut invalid_order = config;
+        let mut invalid_order = config.clone();
         invalid_order.curves[0].selected_point_orders = Some(vec![3, 2]);
         let error = run_xedni_rank_control(&invalid_order).unwrap_err();
         assert!(error.contains("declared order-3 check"), "{error}");
+
+        let mut composite_order = config;
+        composite_order.curves[0].selected_point_orders = Some(vec![4, 2]);
+        let error = run_xedni_rank_control(&composite_order).unwrap_err();
+        assert!(error.contains("needs a prime exact order"), "{error}");
     }
 }

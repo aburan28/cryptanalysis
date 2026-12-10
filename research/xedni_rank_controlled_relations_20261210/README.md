@@ -48,8 +48,9 @@ measurements on each global cubic:
    plane-cubic group-law certification on the selected points and chord origin.
 
 The rank-1 multiples provide a positive free-group relation control. The rank-0
-order-two points are checked directly by scalar multiplication, with a
-wrong-order mutation rejected. The rank-2 and rank-3 sets are the
+order-two points are checked directly by scalar multiplication, with prime
+orders and nonidentity required so annihilation proves exact order. Wrong-order
+and composite-order mutations are rejected. The rank-2 and rank-3 sets are the
 LMFDB-displayed generators. A zero relation count describes only
 the candidates produced by this bounded extractor; it is not a new proof of
 independence. An off-curve mutation must be rejected. [pcc:unverified]
