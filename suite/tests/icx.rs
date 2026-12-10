@@ -252,14 +252,17 @@ fn xedni_rank_control_cli_separates_availability_from_exact_relation_yield() {
     let v = run_json(&["xedni-rank-control", "--input", fixture]);
     assert_eq!(v["operation"], "xedni-rank-control");
     let rows = v["result"]["rows"].as_array().expect("rank rows");
-    assert_eq!(rows.len(), 3);
+    assert_eq!(rows.len(), 4);
     let counts: Vec<u64> = rows
         .iter()
         .map(|row| row["integral_points_in_box"].as_u64().unwrap())
         .collect();
-    assert_eq!(counts, [6, 8, 11]);
-    assert!(rows[0]["non_collinear_relations_found"].as_u64().unwrap() > 0);
-    let certificate = rows[0]["certified_relations"]
+    assert_eq!(counts, [3, 6, 8, 11]);
+    assert_eq!(rows[0]["rational_torsion_order"], 4);
+    assert_eq!(rows[0]["selected_point_orders"], serde_json::json!([2, 2]));
+    assert_eq!(rows[0]["certified_relations_found"], 0);
+    assert!(rows[1]["non_collinear_relations_found"].as_u64().unwrap() > 0);
+    let certificate = rows[1]["certified_relations"]
         .as_array()
         .unwrap()
         .iter()
@@ -270,8 +273,8 @@ fn xedni_rank_control_cli_separates_availability_from_exact_relation_yield() {
         certificate["fixed_flex_scalars"],
         serde_json::json!([1, -2, 1])
     );
-    assert_eq!(rows[1]["certified_relations_found"], 0);
     assert_eq!(rows[2]["certified_relations_found"], 0);
+    assert_eq!(rows[3]["certified_relations_found"], 0);
 }
 
 #[test]
