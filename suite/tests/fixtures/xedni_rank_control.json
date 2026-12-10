@@ -5,6 +5,19 @@
   "max_exact_checks": 16,
   "curves": [
     {
+      "label": "rank-0 torsion control",
+      "lmfdb_label": "32.a3",
+      "declared_rank": 0,
+      "rational_torsion_order": 4,
+      "selected_point_orders": [2, 2],
+      "coefficients": ["1", "0", "0", "0", "0", "0", "-1", "-1", "0", "0"],
+      "points": [
+        ["0", "0", "1"],
+        ["1", "0", "1"]
+      ],
+      "origin_pair": [0, 1]
+    },
+    {
       "label": "rank-1 control",
       "lmfdb_label": "92.a1",
       "declared_rank": 1,
