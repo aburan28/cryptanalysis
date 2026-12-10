@@ -209,6 +209,19 @@ representative is exactly zero.  A different representative rule could avoid
 the 2-torsion support, but then it is a different representative and the
 density must be recomputed for it. [pcc:unverified]
 
+## Source attribution
+
+The lab ledger's `1/d!` line is not a generalized-Jacobian claim. The checked
+source is Nagao, ePrint 2013/548, Section 7 (pages 4-5, footnote 3): a disjoint
+coset-shifted factor base whose disjointness removes the `1/d!` yield term at
+the cost of a `d`-times larger final linear algebra. The paper credits the
+idea to Diem (2009) and Matsuo (2005/2006, unpublished); the lab records are
+`KN-LIT-ebd657`, `DEC-20260913-8d19e5` and `CORR-20260916-273589`.
+
+That construction is separate from the canonical generalized-Jacobian section
+measured here. The exact density above applies to the section, not to Nagao's
+coset-shifted base, and the two should not be conflated.
+
 ## Conclusion
 
 For the explicit canonical rule `U_u = sum u_k t^k` with a uniform kernel

@@ -1,6 +1,8 @@
 # Active research tasks
 
 ## Active items
+- [ ] Attribute the ledger 1/d! line to Nagao ePrint 2013/548 (disjoint coset-shifted factor base) and record that it is not the generalized-Jacobian section (OpenCode, started 2026-12-10, branch research/gj-density-attribution-20261210, PR #2566) [pcc:unverified]
+
 - [x] Test whether higher Mordell–Weil rank improves lift availability or reduces certified Xedni relation yield (OpenCode, started 2026-12-10, branch opencode/xedni-rank-controlled-relations-20261210, stacked PR #2561 on #2559; implementation follow-up PR #2565): illustrative LMFDB controls give 6/8/11 box points and 4/0/0 exact relations at ranks 1/2/3; no causal rank, natural-yield, independence, or performance claim. [pcc:unverified]
 - [x] Extend elliptic-curve xedni point lifting to collect, reduce, and verify relations (OpenCode, started 2026-12-09, branch opencode/xedni-lift-relations-20261209, PR #2559): `ca-icx xedni-relations` verifies supplied direct Weierstrass lifts, exports exact source rows across batches, and checks coordinate-only target recovery; deterministic controls pass, with no natural-yield or performance claim. [pcc:unverified]
 
