@@ -61,6 +61,22 @@ smoothness density.  This is exactly the "likely fatal obstruction" recorded in
 kernel coordinate.  The toy census confirms the statistical half of that
 obstruction.
 
+## The kernel coordinate is not an independent constraint
+
+One might hope that a `J`-reducer could use the kernel equations to prune the
+projected subset search.  It cannot, because the kernel coordinate is a
+function of the coefficient vector, not an extra condition on it.  For a
+coefficient vector `e`, the `J`-sum `S(e) = sum_i e_i A_i` has projection
+`sum_i e_i F_i` and some kernel coordinate `kappa(e)`.  If the projection equals
+`R`, then `k = S(e) - X_R` is a kernel element and `X_R + k = S(e)`; the kernel
+equation `kappa(e) = k` is satisfied by construction.  Every projected solution
+therefore already has a matching dither, and no kernel equation prunes the
+coefficient search.
+
+Restricting the dither to a subset `K'` of the kernel only multiplies the
+success probability by `|K'|/|K|`; it never adds a projected solution.  So the
+algebraic-pruning variant collapses for the same reason as the statistical one.
+
 ## Why this fails the lead's own promotion gate
 
 The lab's statement of the mechanism is
