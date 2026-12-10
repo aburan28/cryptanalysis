@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/ic-prime-mitm-setup-perf-20261209",
+  "branch_key": "claude__ic-prime-mitm-setup-perf-20261209",
+  "head": "518f099355bd212a804636576c0b70ab10546c18",
+  "upstream": "origin/claude/ic-prime-mitm-setup-perf-20261209",
+  "unpushed_commits": 1,
+  "worktree": "/home/adamburan/cryptanalysis",
+  "host": "wrx90",
+  "user": "adamburan",
+  "created_utc": "20261210T043444Z",
+  "stamp": "20261210T043444Z-518f099355bd",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__ic-prime-mitm-setup-perf-20261209:snapshots/20261210T043444Z-518f099355bd/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__ic-prime-mitm-setup-perf-20261209/20261210T043444Z-518f099355bd",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__ic-prime-mitm-setup-perf-20261209:snapshots/20261210T043444Z-518f099355bd/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__ic-prime-mitm-setup-perf-20261209"
+  }
+}
