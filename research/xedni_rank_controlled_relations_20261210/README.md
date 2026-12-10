@@ -1,7 +1,8 @@
 # Do higher-rank curves make Xedni lifting easier?
 
-Date: 2026-12-10. Tracking: draft PR isogeny-labs/cryptanalysis#2567.
-PRs #2559 and #2565 merged the supplied-lift interface and initial rank panel.
+Date: 2026-12-10. Tracking: draft PR isogeny-labs/cryptanalysis#2573.
+PRs #2559 and #2565 merged the supplied-lift interface and initial rank panel;
+PR #2567 merged its tracking-only commit before this content.
 
 Status: deterministic mathematical controls, not a natural-frequency panel,
 independence proof, or performance claim. [pcc:unverified]
