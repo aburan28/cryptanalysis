@@ -61,6 +61,31 @@ smoothness density.  This is exactly the "likely fatal obstruction" recorded in
 kernel coordinate.  The toy census confirms the statistical half of that
 obstruction.
 
+## Why this fails the lead's own promotion gate
+
+The lab's statement of the mechanism is
+`crypto-autoresearcher-notes-goals/ideas/rejected/ECDLP-IDEA-037_generalized_jacobian_kernel_dither_descent_hypothesis.md`
+(state `proposed_unapproved`, evidence scale `toy`).  Its promotion gate
+requires
+
+> a projected-success exponent advantage of at least `0.15` over the direct
+> quotient control with a 95 percent interval excluding zero.
+
+The quotient-collapse identity gives that advantage exactly zero for exhaustive
+dithering: the projected success set *is* the control's success set.  For
+sampled dithering the probability is `|S ∩ pi^{-1}(R)| / |K|`, which is
+strictly smaller than the control's indicator whenever the fiber has fewer than
+`|K|` successful elements (the toy case has at most 6 of 125 at `m=4`).
+The density correction `2^{-d}` is a separate constant-factor effect; it is
+not the deciding obstruction.
+
+So the statistical half of the lead is closed: kernel dithering cannot change
+the projected smoothness density or the projected relation set.  A surviving
+claim would have to be that the `J`-reducer finds the *same* projected
+decomposition more cheaply than the `E`-reducer.  That is a computational
+search claim, not a smoothness-density claim, and it must be measured against
+the direct control on identical inputs.
+
 ## Limits
 
 - The theorem is model-independent; the toy check validates the implementation
