@@ -1,0 +1,43 @@
+{
+  "integral_point_bound": 3,
+  "num_aux_primes": 8,
+  "max_coeff_abs": 256,
+  "max_exact_checks": 16,
+  "curves": [
+    {
+      "label": "rank-1 control",
+      "lmfdb_label": "92.a1",
+      "declared_rank": 1,
+      "coefficients": ["1", "0", "0", "0", "0", "0", "-1", "-1", "0", "1"],
+      "points": [
+        ["0", "1", "1"],
+        ["2", "-7", "8"],
+        ["56", "419", "1"]
+      ],
+      "origin_pair": [0, 1]
+    },
+    {
+      "label": "rank-2 LMFDB control",
+      "lmfdb_label": "389.a1",
+      "declared_rank": 2,
+      "coefficients": ["1", "0", "0", "0", "1", "0", "-1", "-2", "-1", "0"],
+      "points": [
+        ["0", "0", "1"],
+        ["1", "0", "1"]
+      ],
+      "origin_pair": [0, 1]
+    },
+    {
+      "label": "rank-3 LMFDB control",
+      "lmfdb_label": "5077.a1",
+      "declared_rank": 3,
+      "coefficients": ["1", "0", "0", "0", "0", "0", "-1", "-7", "-1", "6"],
+      "points": [
+        ["1", "0", "1"],
+        ["2", "0", "1"],
+        ["0", "2", "1"]
+      ],
+      "origin_pair": [0, 1]
+    }
+  ]
+}

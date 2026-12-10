@@ -1,0 +1,281 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "dev-B512-T0.json": {
+   "sha256": "eb3999470e880ad749ba1d0b999f23c0066cbd1c0bddbad2ff40db95d9d4ff2a",
+   "bytes": 92461
+  },
+  "heldout-T2-m3-reference.json": {
+   "sha256": "d7e345274b37a2ba8996c0458b42f4ec4e909b3f49a6690b552e3589801e3f0e",
+   "bytes": 179261
+  },
+  "heldout-T3-selected-aa0.json": {
+   "sha256": "ffd50e20f100d45753c6343ffda10721109468493d3431de22da1e6f084c3657",
+   "bytes": 42631
+  },
+  "dev-B256-T0.json": {
+   "sha256": "2ae2187da9a485e6a3ebbe9037d1c3a834c9bf4ff3527ce1bce05d8c68eea0b2",
+   "bytes": 52695
+  },
+  "selected-phase-profile.txt": {
+   "sha256": "76deffaa23d1a20f1bc6523f987cad78621288486b834e7be039e27e876d2b74",
+   "bytes": 21101
+  },
+  "heldout-T0-selected-aa0.json": {
+   "sha256": "9b792a2d56b2adde044d671ca70ac96fc6d1d3631e659b1109fea8bd4ae43960",
+   "bytes": 50168
+  },
+  "heldout-T4-m4-reference.json": {
+   "sha256": "8463b1d9f83f6b249486b794121bc265286d7cfe10ac387b07b94e6fc12d7d80",
+   "bytes": 215572
+  },
+  "heldout-T1-m4-reference.txt": {
+   "sha256": "38f5c76ae165e1950afdde643afb3d385b1bd6aa912b8d1f85ce7a936320636e",
+   "bytes": 80445
+  },
+  "selected-phase-profile.json": {
+   "sha256": "f9d541e45727dfacb4e8e0cb62f7676e88dbc37d3fdd40a63da5c6640e05102d",
+   "bytes": 52960
+  },
+  "heldout-T2-m4-reference.json": {
+   "sha256": "e9b01805b2d8dd4200a6a4c8010e175d83d8f49c668d96d5e406b1471b629ab5",
+   "bytes": 210492
+  },
+  "rho-T2.txt": {
+   "sha256": "5be6ab2776ce12848f1de58e82ec8e4c4229cadc563411a99626ccbd6ccd5e58",
+   "bytes": 3812
+  },
+  "heldout-T2-selected-aa0.json": {
+   "sha256": "21f037007654d1e478d8d0e481414404cb830a0856b203281f893903bb6b9f7d",
+   "bytes": 40866
+  },
+  "heldout-T1-selected-aa0.txt": {
+   "sha256": "8182e9fe4e071511f0add67b218bc349c0a182c4c356199fc7173e2d5b7ca943",
+   "bytes": 14401
+  },
+  "rho-T1-native.json": {
+   "sha256": "9cf225a2bdf39dde0e82bf136556363ad41641b7be6e7b946ca10897eb34b93c",
+   "bytes": 3821
+  },
+  "heldout-T4-m3-reference.txt": {
+   "sha256": "058c98f6293e137c4a2a894e8716db403904bc9e4e0671128af3843a28dfb6f6",
+   "bytes": 69758
+  },
+  "heldout-T1-m4-reference.json": {
+   "sha256": "10299cf116c33c6558674a8e9d95affe9718fe580b614015a00f0a9a922828cb",
+   "bytes": 215923
+  },
+  "heldout-T0-m4-reference.json": {
+   "sha256": "db32a4bb8658d3971d369934fd41c7aec719e3b9c4f526ed750ebe8c3dc0eed2",
+   "bytes": 214160
+  },
+  "rho-T3-native.json": {
+   "sha256": "606ba2101b550ff786f5246afbbb5957b1faeab7f11fcab1b1ddcc18ee2be474",
+   "bytes": 3802
+  },
+  "heldout-T0-selected-aa1.json": {
+   "sha256": "26a646bb03b91102c45ca8f33caebf1e6c9cd9ef310dce91914fd075321a9797",
+   "bytes": 50166
+  },
+  "rho-T3.txt": {
+   "sha256": "606ba2101b550ff786f5246afbbb5957b1faeab7f11fcab1b1ddcc18ee2be474",
+   "bytes": 3802
+  },
+  "heldout-T4-selected-aa1.json": {
+   "sha256": "ac0639ca551d3f77de3e5d5095a13fcae43a3a93a1b40edb6da3e116f9dcbf2d",
+   "bytes": 51151
+  },
+  "heldout-T1-selected-aa1.json": {
+   "sha256": "0b4593e4cc93e3ff54f2476b12deae7b23c09dac3d1fce4bddaae6881bc52cde",
+   "bytes": 35073
+  },
+  "heldout-T4-selected-aa0.txt": {
+   "sha256": "f70e3ef1d50692c1aaef1e1fb8671ed0307d5480f5a35f586b14c586e56be798",
+   "bytes": 20303
+  },
+  "heldout-T1-m3-reference.txt": {
+   "sha256": "1954c9c5ec9014d5cd68f8fd0c704c251d72cb3125508feaf472f64552972e4f",
+   "bytes": 68082
+  },
+  "rho-T1.txt": {
+   "sha256": "9cf225a2bdf39dde0e82bf136556363ad41641b7be6e7b946ca10897eb34b93c",
+   "bytes": 3821
+  },
+  "rho-T3.json": {
+   "sha256": "606ba2101b550ff786f5246afbbb5957b1faeab7f11fcab1b1ddcc18ee2be474",
+   "bytes": 3802
+  },
+  "rho-T4.txt": {
+   "sha256": "b8df186e0d78917619d1a2ef61b51453a18346fd4c30db8edc82d5b3386a4b94",
+   "bytes": 3805
+  },
+  "heldout-T0-selected-aa0.txt": {
+   "sha256": "a1a90e014610e145cf3ccc9bfae019050a9053672fdfe8d59a8f34b0611ce388",
+   "bytes": 19956
+  },
+  "dev-B512-T1.json": {
+   "sha256": "a36051de9075cfaf609f6b59a6fceb54b9485c5aebe4642354cb7dc707492abd",
+   "bytes": 92245
+  },
+  "heldout-T3-selected-aa0.txt": {
+   "sha256": "20132edf634457e6f868f1ca3bc43cf258d6c2e3efbf31b48c87cc1f5b0f0d1b",
+   "bytes": 17189
+  },
+  "dev-B128-T0.json": {
+   "sha256": "4faf323ab473484728ed2d8abe82164f18ccef5d0c4e7e89b4d307ec8902f1c2",
+   "bytes": 18863
+  },
+  "heldout-T2-selected-aa1.txt": {
+   "sha256": "464ac0d67d17c3afec5f36f2a6e43eb6598043917a811fdae5fe5b438c4e4b40",
+   "bytes": 16537
+  },
+  "dev-B128-T0.txt": {
+   "sha256": "4b910cdeb83624eb74127fa03654aa8a60a05de6329f833d08d17dfc276b0b7c",
+   "bytes": 8003
+  },
+  "dev-B256-T1.txt": {
+   "sha256": "43b5c6b78e65c6d44683f2ae8d4c92e8b9796440848f6109d327652eca87a0bd",
+   "bytes": 15817
+  },
+  "rho-T0.txt": {
+   "sha256": "331e1e7f264d502ef1487fafe2d32b88f3f6b4babfa18ef57b28a6b818b23a38",
+   "bytes": 3803
+  },
+  "heldout-T3-m3-reference.json": {
+   "sha256": "75b785dcd534ab6454cdb755d3806b47ed9387a89715b424568bbd0d8ad9af12",
+   "bytes": 179991
+  },
+  "heldout-T2-selected-aa0.txt": {
+   "sha256": "7a0a838c444989a06a34acc66395d0821453a7c065b243d701ac52f0ae608737",
+   "bytes": 16537
+  },
+  "heldout-T0-m3-reference.json": {
+   "sha256": "11adad46a000c6c33ab4788dd4a870633a0c75b4df5c23ca3905055c470f3df9",
+   "bytes": 178279
+  },
+  "heldout-T3-selected-aa1.txt": {
+   "sha256": "d1b43322f29252579553d9fe55f1a9aab1eb79fe91833fc58a6872e65c199681",
+   "bytes": 17189
+  },
+  "heldout-T1-selected-aa1.txt": {
+   "sha256": "02ecb63c78e76ae3df5a367a0348e3b7a091a3bda4a5f6a3c928a84c5073f24f",
+   "bytes": 14401
+  },
+  "rho-T0.json": {
+   "sha256": "331e1e7f264d502ef1487fafe2d32b88f3f6b4babfa18ef57b28a6b818b23a38",
+   "bytes": 3803
+  },
+  "rho-T2-native.json": {
+   "sha256": "5be6ab2776ce12848f1de58e82ec8e4c4229cadc563411a99626ccbd6ccd5e58",
+   "bytes": 3812
+  },
+  "heldout-T1-selected-aa0.json": {
+   "sha256": "d5941615723aa926dbdb92ad3cab6799cad71f3277d3a6630cfa68c1d8d3b424",
+   "bytes": 35073
+  },
+  "heldout-T0-m3-reference.txt": {
+   "sha256": "4478d966601d9034dc4a58e3be3d13016fd5f834d9bb1dce4d90b2eb5c208707",
+   "bytes": 68373
+  },
+  "heldout-T4-m3-reference.json": {
+   "sha256": "8474b957aa07e3518d01b31a11ca69e1a435e2a804b7034a1a85b004bae3d3e4",
+   "bytes": 181963
+  },
+  "heldout-T0-m4-reference.txt": {
+   "sha256": "182e2990b81d13f5954771489750d0f6bd34a933686120f0beee6d2d2ac10dd8",
+   "bytes": 79718
+  },
+  "rho-T4.json": {
+   "sha256": "b8df186e0d78917619d1a2ef61b51453a18346fd4c30db8edc82d5b3386a4b94",
+   "bytes": 3805
+  },
+  "heldout-T3-selected-aa1.json": {
+   "sha256": "b503296808a9edfb827ea6ff7101de71d560567d5a53834ef564b45cc0118b1a",
+   "bytes": 42631
+  },
+  "heldout-T2-selected-aa1.json": {
+   "sha256": "79118fbbc834258e3978c9c614b841ce7b99e29d1eca5d8383a96b99eea8177d",
+   "bytes": 40866
+  },
+  "heldout-T3-m4-reference.json": {
+   "sha256": "3c424578fd22bd5a3af346bb7113ed19dd02c6a3a26e71d24d565a824bc789b5",
+   "bytes": 218971
+  },
+  "heldout-T3-m3-reference.txt": {
+   "sha256": "9f1e8ab79d3eb3a35815969699830608e1e1adac900cc41ae1ce76fa12740acd",
+   "bytes": 68831
+  },
+  "dev-B512-T1.txt": {
+   "sha256": "5f5e00ab2fa045024382ab4a9bda545b28d7cf3ff925b2a7e6fb0d8b38d44425",
+   "bytes": 36367
+  },
+  "rho-T0-native.json": {
+   "sha256": "331e1e7f264d502ef1487fafe2d32b88f3f6b4babfa18ef57b28a6b818b23a38",
+   "bytes": 3803
+  },
+  "dev-B256-T0.txt": {
+   "sha256": "ba14bd761bb8d4a5b2c020c0cfc82651735f23861d311ab85c3eb9830db89076",
+   "bytes": 20893
+  },
+  "heldout-T2-m4-reference.txt": {
+   "sha256": "76096d897a540480bf8abe7915a4d4f66e85c9940cc25b08e5072d886e94c0ff",
+   "bytes": 78381
+  },
+  "dev-B128-T1.txt": {
+   "sha256": "5dd0e003eb7b0158642bdea632ca0ed0319e941daae047a99149842a89d2b2d9",
+   "bytes": 3486
+  },
+  "heldout-T0-selected-aa1.txt": {
+   "sha256": "b8a5ebb4ab75ea4b699c10459f9e23892be1609c5c01212a42ef981c8f2e1faa",
+   "bytes": 19954
+  },
+  "rho-T4-native.json": {
+   "sha256": "b8df186e0d78917619d1a2ef61b51453a18346fd4c30db8edc82d5b3386a4b94",
+   "bytes": 3805
+  },
+  "heldout-T1-m3-reference.json": {
+   "sha256": "591b1ab435aba37ac26b582f4c6d772ba3f98fe4f8758da41200c73f1fc8bb94",
+   "bytes": 177988
+  },
+  "rho-T1.json": {
+   "sha256": "9cf225a2bdf39dde0e82bf136556363ad41641b7be6e7b946ca10897eb34b93c",
+   "bytes": 3821
+  },
+  "heldout-T4-selected-aa1.txt": {
+   "sha256": "a4a67ff14a02a931af67bc761067dc0ce1e3383f98a195bcd162c3342eb97679",
+   "bytes": 20303
+  },
+  "dev-B128-T1.json": {
+   "sha256": "d4aa8d33ab4ebd0b148c65335ec8e7a108d5c93744dfed827dc59841d455d879",
+   "bytes": 6620
+  },
+  "dev-B256-T1.json": {
+   "sha256": "77966e43a40119cc3da654ec495cbcce9b796e95635a8d65fe2399175e5cb83f",
+   "bytes": 38874
+  },
+  "heldout-T3-m4-reference.txt": {
+   "sha256": "77fefa992a517720f7f5c40c8419633312da7074505d4ab55ec20bd869a482c6",
+   "bytes": 81421
+  },
+  "heldout-T4-m4-reference.txt": {
+   "sha256": "b3dff9870d6fa75c26fd369462791ce075caea4e0707e6745c4e503585e7319d",
+   "bytes": 80094
+  },
+  "heldout-T2-m3-reference.txt": {
+   "sha256": "4662172312ff1cc3ec3c7a48a1b60eadfa551fb2cbfc934be52ceb83124aaba0",
+   "bytes": 68519
+  },
+  "rho-T2.json": {
+   "sha256": "5be6ab2776ce12848f1de58e82ec8e4c4229cadc563411a99626ccbd6ccd5e58",
+   "bytes": 3812
+  },
+  "heldout-T4-selected-aa0.json": {
+   "sha256": "2e70d3cbdc28e0f4ff55581b22cc6f184233fa136aaea1a1b1286f76f77862dc",
+   "bytes": 51151
+  },
+  "dev-B512-T0.txt": {
+   "sha256": "aa9368bf1bc52418862804323bcf589bcdf906f14999022f22d9c32037ceb140",
+   "bytes": 36424
+  }
+ }
+}

@@ -23,6 +23,14 @@
 //!    `coordinate-fb` (`O(p^(1/3))` coordinate-sieved unknown-log factor base
 //!    with modular Gaussian elimination), reporting exact operation counts
 //!    alongside the matched Pollard-rho reference `sqrt(pi * ord(G) / 2)`.
+//! 4. **Supplied-lift relation collection**
+//!    ([`collect_xedni_weierstrass_relations`]): verifies direct Weierstrass
+//!    lifts and their source linear forms, exports exact relation rows across
+//!    batches, and accepts a recovered target only after checking `[x]G = Q`.
+//! 5. **Rank-controlled global-lift controls** ([`run_xedni_rank_control`]):
+//!    separate bounded integral-point availability from exact relation yield on
+//!    supplied curves of known Mordell--Weil rank, without inferring natural
+//!    frequencies or independence from a bounded empty search.
 
 use std::collections::HashMap;
 
@@ -31,6 +39,7 @@ use num_integer::Integer;
 use num_traits::{One, Signed, ToPrimitive, Zero};
 use serde::{Deserialize, Serialize};
 
+use crate::cryptanalysis::factoring::arith::is_probable_prime;
 use crate::cryptanalysis::lattice::lll_reduce_hp;
 use crate::cryptanalysis::xedni_lift::{
     collinear_point_triples, homogeneous_congruence_sublattice, integer_kernel_basis,
@@ -107,6 +116,143 @@ fn default_seed() -> u64 {
 }
 fn default_true() -> bool {
     true
+}
+
+fn default_max_coeff_abs() -> i64 {
+    256
+}
+
+fn default_max_exact_checks() -> usize {
+    16
+}
+
+/// One direct Weierstrass-embedded plane-cubic lift used for relation collection.
+///
+/// `source_linear_forms[i] = [u_i, v_i]` certifies that source point `i` is
+/// `u_i G + v_i Q`.  The target `Q` is supplied only by its source coordinates;
+/// its logarithm is never an input.
+#[derive(Clone, Debug, Deserialize)]
+pub struct XedniRelationLiftInput {
+    pub coefficients: Vec<String>,
+    pub points: Vec<[String; 3]>,
+    pub source_points: Vec<[String; 2]>,
+    pub source_linear_forms: Vec<[String; 2]>,
+    pub origin_pair: [usize; 2],
+}
+
+/// Configuration for [`collect_xedni_weierstrass_relations`].
+#[derive(Clone, Debug, Deserialize)]
+pub struct XedniRelationConfig {
+    pub modulus: String,
+    pub a: String,
+    pub b: String,
+    pub generator: [String; 2],
+    pub subgroup_order: String,
+    pub target: [String; 2],
+    pub lifts: Vec<XedniRelationLiftInput>,
+    #[serde(default = "default_aux_primes")]
+    pub num_aux_primes: usize,
+    #[serde(default = "default_max_coeff_abs")]
+    pub max_coeff_abs: i64,
+    #[serde(default = "default_max_exact_checks")]
+    pub max_exact_checks: usize,
+}
+
+/// A certified lifted relation and its source equation.
+///
+/// `generator_coefficient = g`, `target_coefficient = q`, and
+/// `right_hand_side = -g`, so the source row is `q*x = -g (mod ord(G))`.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
+pub struct XedniSourceRelation {
+    pub lift_index: usize,
+    pub scalars: Vec<i64>,
+    pub fixed_flex_scalars: Vec<i64>,
+    pub origin_pair: [usize; 2],
+    pub generator_coefficient: String,
+    pub target_coefficient: String,
+    pub right_hand_side: String,
+    pub is_collinear_alias: bool,
+    pub duplicate: bool,
+    pub independent: bool,
+}
+
+/// Per-lift relation-search accounting.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
+pub struct XedniRelationLiftReport {
+    pub lift_index: usize,
+    pub aux_primes_used: Vec<u64>,
+    pub certified_relations_found: usize,
+    pub source_relations_found: usize,
+}
+
+/// Relations collected from one or more supplied direct Weierstrass lifts.
+#[derive(Clone, Debug, Serialize)]
+pub struct XedniRelationReport {
+    pub lifts_processed: usize,
+    pub certified_relations_found: usize,
+    pub non_collinear_relations_found: usize,
+    pub source_relations_found: usize,
+    /// Rank of the collected one-unknown target system (zero or one).
+    pub relation_rank: usize,
+    pub relations: Vec<XedniSourceRelation>,
+    pub lift_reports: Vec<XedniRelationLiftReport>,
+    pub recovered_discrete_log: Option<String>,
+    /// True only when a recovered logarithm was checked as `[x]G = Q`.
+    pub verified: bool,
+    /// Target membership in `<G>` is proved by the checked recovery, when one exists.
+    pub target_membership_verified: bool,
+    pub work: XedniWorkAccounting,
+}
+
+/// One global plane-cubic control in a rank-comparison panel.
+#[derive(Clone, Debug, Deserialize)]
+pub struct XedniRankControlCurve {
+    pub label: String,
+    pub lmfdb_label: Option<String>,
+    pub declared_rank: usize,
+    pub coefficients: Vec<String>,
+    pub points: Vec<[String; 3]>,
+    pub origin_pair: [usize; 2],
+}
+
+/// Configuration for [`run_xedni_rank_control`].
+#[derive(Clone, Debug, Deserialize)]
+pub struct XedniRankControlConfig {
+    pub curves: Vec<XedniRankControlCurve>,
+    #[serde(default = "default_rank_control_bound")]
+    pub integral_point_bound: i64,
+    #[serde(default = "default_aux_primes")]
+    pub num_aux_primes: usize,
+    #[serde(default = "default_max_coeff_abs")]
+    pub max_coeff_abs: i64,
+    #[serde(default = "default_max_exact_checks")]
+    pub max_exact_checks: usize,
+}
+
+fn default_rank_control_bound() -> i64 {
+    3
+}
+
+/// Exact output for one rank-controlled global lift.
+#[derive(Clone, Debug, Serialize)]
+pub struct XedniRankControlRow {
+    pub label: String,
+    pub lmfdb_label: Option<String>,
+    pub declared_rank: usize,
+    pub integral_points_in_box: usize,
+    pub selected_points: usize,
+    pub aux_primes_used: Vec<u64>,
+    pub certified_relations_found: usize,
+    pub non_collinear_relations_found: usize,
+    pub certified_relations: Vec<CertifiedPlaneCubicRelation>,
+}
+
+/// Output of the deterministic rank-availability/relation comparison.
+#[derive(Clone, Debug, Serialize)]
+pub struct XedniRankControlReport {
+    pub integral_point_bound: i64,
+    pub rows: Vec<XedniRankControlRow>,
+    pub work: XedniWorkAccounting,
 }
 
 /// Exact operation counters for cold cost comparisons against Pollard rho.
@@ -1029,6 +1175,23 @@ impl PrimeWeierstrass {
         (eg.gcd == BigInt::one()).then(|| eg.x.mod_floor(&self.p))
     }
 
+    fn reduce_projective_point(&self, point: &PlaneCubicPoint) -> Result<EcPoint, String> {
+        let z = point.coordinates[2].mod_floor(&self.p);
+        if z.is_zero() {
+            if !point.coordinates[0].mod_floor(&self.p).is_zero() {
+                return Err("lifted point at infinity is not the Weierstrass identity".into());
+            }
+            return Ok(EcPoint::Infinity);
+        }
+        let inverse = self
+            .inv_mod(&z)
+            .ok_or_else(|| "lifted point has noninvertible projective Z modulo p".to_string())?;
+        Ok(EcPoint::Affine(
+            (&point.coordinates[0] * &inverse).mod_floor(&self.p),
+            (&point.coordinates[1] * inverse).mod_floor(&self.p),
+        ))
+    }
+
     fn add(&self, p1: &EcPoint, p2: &EcPoint, ops: &mut u64) -> Result<EcPoint, String> {
         match (p1, p2) {
             (EcPoint::Infinity, q) => Ok(q.clone()),
@@ -1188,6 +1351,461 @@ fn choose_best_chord_pair(
         }
     }
     best.map(|(_, pair)| pair)
+}
+
+#[derive(Default)]
+struct SourceRelationAccumulator {
+    seen: std::collections::HashSet<(BigInt, BigInt)>,
+    has_target_column: bool,
+}
+
+impl SourceRelationAccumulator {
+    fn insert(&mut self, q: &BigInt, rhs: &BigInt, modulus: &BigInt) -> (bool, bool) {
+        let key = (q.mod_floor(modulus), rhs.mod_floor(modulus));
+        let duplicate = !self.seen.insert(key);
+        let independent = !q.is_zero() && !self.has_target_column;
+        if !q.is_zero() {
+            self.has_target_column = true;
+        }
+        (duplicate, independent)
+    }
+}
+
+fn check_chord_origin_reduction(
+    curve: &PrimeWeierstrass,
+    group: &PlaneCubicGroup,
+    source_points: &[EcPoint],
+    origin_pair: [usize; 2],
+    work: &mut u64,
+) -> Result<(), String> {
+    let expected_origin = match curve.add(
+        &source_points[origin_pair[0]],
+        &source_points[origin_pair[1]],
+        work,
+    )? {
+        EcPoint::Infinity => EcPoint::Infinity,
+        EcPoint::Affine(x, y) => EcPoint::Affine(x, (-y).mod_floor(&curve.p)),
+    };
+    if curve.reduce_projective_point(group.origin())? != expected_origin {
+        return Err("chord origin does not reduce to -(P_a + P_b) on the source curve".into());
+    }
+    Ok(())
+}
+
+/// Collect exact relations from direct Weierstrass-embedded plane-cubic lifts.
+///
+/// Every input point is checked on the global cubic, reduced to its declared
+/// source point, and checked against its declared linear form `u_i G + v_i Q`.
+/// The chord origin is also reduced and checked.  Every output row comes from
+/// [`find_relations_modular_kernel_lll`]'s exact rational group certificate and
+/// induces `q*x = -g (mod ord(G))`.  The subgroup order is required to be
+/// prime (the existing Baillie--PSW test is exact below `2^64` and probable
+/// above it), so every nonzero `q` is invertible; the resulting candidate is
+/// accepted only after an independent `[x]G = Q` check, which also proves
+/// target membership in `<G>`.  Target-free rows are checked directly.
+///
+/// This is a relation decoder for supplied lifts, not a new lift sampler or a
+/// claim about natural relation yield.  JKSST-transformed cubics must first be
+/// mapped back to the source Weierstrass embedding; this interface deliberately
+/// rejects them rather than silently omitting that map.
+pub fn collect_xedni_weierstrass_relations(
+    config: &XedniRelationConfig,
+) -> Result<XedniRelationReport, String> {
+    let p = parse_dec(&config.modulus, "modulus")?;
+    if p <= BigInt::from(3) {
+        return Err("modulus must exceed 3".into());
+    }
+    let a = parse_dec(&config.a, "a")?.mod_floor(&p);
+    let b = parse_dec(&config.b, "b")?.mod_floor(&p);
+    let n = parse_dec(&config.subgroup_order, "subgroup_order")?;
+    if n <= BigInt::from(3) {
+        return Err("subgroup_order must exceed 3".into());
+    }
+    if !is_probable_prime(n.magnitude()) {
+        return Err(
+            "subgroup_order must be prime so that a nonidentity generator has exact order n".into(),
+        );
+    }
+    if config.lifts.is_empty() {
+        return Err("at least one supplied lift is required".into());
+    }
+    if config.num_aux_primes == 0 || config.max_coeff_abs <= 0 || config.max_exact_checks == 0 {
+        return Err("relation-search limits must be positive".into());
+    }
+    let source_discriminant =
+        (BigInt::from(4) * &a * &a * &a + BigInt::from(27) * &b * &b).mod_floor(&p);
+    if source_discriminant.is_zero() {
+        return Err("source Weierstrass curve is singular modulo p".into());
+    }
+
+    let curve = PrimeWeierstrass {
+        p: p.clone(),
+        a: a.clone(),
+        b: b.clone(),
+    };
+    let generator = EcPoint::Affine(
+        parse_dec(&config.generator[0], "generator.x")?.mod_floor(&p),
+        parse_dec(&config.generator[1], "generator.y")?.mod_floor(&p),
+    );
+    let target = EcPoint::Affine(
+        parse_dec(&config.target[0], "target.x")?.mod_floor(&p),
+        parse_dec(&config.target[1], "target.y")?.mod_floor(&p),
+    );
+    if !curve.on_curve(&generator) || !curve.on_curve(&target) {
+        return Err("generator or target is not on the source Weierstrass curve".into());
+    }
+
+    let mut work = XedniWorkAccounting::default();
+    if curve.scalar_mul(&n, &generator, &mut work.source_group_ops)? != EcPoint::Infinity
+        || curve.scalar_mul(&n, &target, &mut work.source_group_ops)? != EcPoint::Infinity
+    {
+        return Err("generator and target must lie in the declared subgroup".into());
+    }
+    let source_cubic = vec![
+        BigInt::one(),
+        BigInt::zero(),
+        BigInt::zero(),
+        BigInt::zero(),
+        BigInt::zero(),
+        BigInt::zero(),
+        BigInt::from(-1),
+        a,
+        BigInt::zero(),
+        b,
+    ];
+
+    let mut accumulator = SourceRelationAccumulator::default();
+    let mut relations = Vec::new();
+    let mut lift_reports = Vec::with_capacity(config.lifts.len());
+    let mut certified_relations_found = 0usize;
+    let mut non_collinear_relations_found = 0usize;
+    let mut recovered_discrete_log = None;
+
+    for (lift_index, lift) in config.lifts.iter().enumerate() {
+        let point_count = lift.points.len();
+        if point_count < 2
+            || lift.source_points.len() != point_count
+            || lift.source_linear_forms.len() != point_count
+        {
+            return Err(format!(
+                "lift {lift_index}: points, source_points, and source_linear_forms must have one common length of at least two"
+            ));
+        }
+        let [origin_a, origin_b] = lift.origin_pair;
+        if origin_a == origin_b || origin_a >= point_count || origin_b >= point_count {
+            return Err(format!(
+                "lift {lift_index}: origin_pair must contain two distinct in-range indices"
+            ));
+        }
+        let coefficients: Vec<BigInt> = lift
+            .coefficients
+            .iter()
+            .map(|value| parse_dec(value, "lift coefficients"))
+            .collect::<Result<_, _>>()?;
+        if coefficients.len() != PLANE_CUBIC_COEFFICIENTS {
+            return Err(format!(
+                "lift {lift_index}: expected {PLANE_CUBIC_COEFFICIENTS} plane-cubic coefficients"
+            ));
+        }
+        if let Some((index, (lifted, source))) = coefficients
+            .iter()
+            .zip(&source_cubic)
+            .enumerate()
+            .find(|(_, (lifted, source))| lifted.mod_floor(&p) != source.mod_floor(&p))
+        {
+            return Err(format!(
+                "lift {lift_index}: cubic coefficient {index} reduces to {}, expected {}",
+                lifted.mod_floor(&p),
+                source.mod_floor(&p)
+            ));
+        }
+        let points: Vec<PlaneCubicPoint> = lift
+            .points
+            .iter()
+            .map(|point| {
+                PlaneCubicPoint::new([
+                    parse_dec(&point[0], "lifted point X")?,
+                    parse_dec(&point[1], "lifted point Y")?,
+                    parse_dec(&point[2], "lifted point Z")?,
+                ])
+            })
+            .collect::<Result<_, _>>()?;
+        let group = PlaneCubicGroup::with_chord_origin(
+            coefficients.clone(),
+            &points[origin_a],
+            &points[origin_b],
+        )?;
+        if let Some((index, _)) = points
+            .iter()
+            .enumerate()
+            .find(|(_, point)| !group.is_on_curve(point))
+        {
+            return Err(format!(
+                "lift {lift_index}: lifted point {index} is not on the global cubic"
+            ));
+        }
+
+        let mut source_points = Vec::with_capacity(point_count);
+        let mut source_forms = Vec::with_capacity(point_count);
+        for index in 0..point_count {
+            let reduced = curve.reduce_projective_point(&points[index])?;
+            let source = EcPoint::Affine(
+                parse_dec(&lift.source_points[index][0], "source point x")?.mod_floor(&p),
+                parse_dec(&lift.source_points[index][1], "source point y")?.mod_floor(&p),
+            );
+            if reduced != source || !curve.on_curve(&source) {
+                return Err(format!(
+                    "lift {lift_index}: lifted point {index} does not reduce to its declared source point"
+                ));
+            }
+            let u = parse_dec(
+                &lift.source_linear_forms[index][0],
+                "source generator coefficient",
+            )?
+            .mod_floor(&n);
+            let v = parse_dec(
+                &lift.source_linear_forms[index][1],
+                "source target coefficient",
+            )?
+            .mod_floor(&n);
+            let reconstructed = curve.add(
+                &curve.scalar_mul(&u, &generator, &mut work.source_group_ops)?,
+                &curve.scalar_mul(&v, &target, &mut work.source_group_ops)?,
+                &mut work.source_group_ops,
+            )?;
+            if reconstructed != source {
+                return Err(format!(
+                    "lift {lift_index}: source linear form {index} does not reconstruct its source point"
+                ));
+            }
+            source_points.push(source);
+            source_forms.push((u, v));
+        }
+        check_chord_origin_reduction(
+            &curve,
+            &group,
+            &source_points,
+            lift.origin_pair,
+            &mut work.source_group_ops,
+        )
+        .map_err(|error| format!("lift {lift_index}: {error}"))?;
+
+        let search = find_relations_modular_kernel_lll(
+            &coefficients,
+            &points,
+            lift.origin_pair,
+            config.num_aux_primes,
+            config.max_coeff_abs,
+            config.max_exact_checks,
+        )?;
+        work.aux_curve_group_ops += search.aux_curve_group_ops;
+        work.relation_lll_calls += 1;
+        work.rational_cert_checks += search.rational_cert_checks;
+        certified_relations_found += search.certified_relations.len();
+        non_collinear_relations_found += search
+            .certified_relations
+            .iter()
+            .filter(|relation| !relation.is_collinear_alias)
+            .count();
+
+        let origin_u = (-(&source_forms[origin_a].0 + &source_forms[origin_b].0)).mod_floor(&n);
+        let origin_v = (-(&source_forms[origin_a].1 + &source_forms[origin_b].1)).mod_floor(&n);
+        let mut source_relations_here = 0usize;
+        for relation in &search.certified_relations {
+            let mut g = BigInt::zero();
+            let mut q = BigInt::zero();
+            for (index, &scalar) in relation.scalars.iter().enumerate() {
+                let scalar = BigInt::from(scalar);
+                g += &scalar * (&source_forms[index].0 - &origin_u);
+                q += &scalar * (&source_forms[index].1 - &origin_v);
+            }
+            g = g.mod_floor(&n);
+            q = q.mod_floor(&n);
+            if g.is_zero() && q.is_zero() {
+                continue;
+            }
+            let rhs = (-&g).mod_floor(&n);
+            if q.is_zero() {
+                if curve.scalar_mul(&g, &generator, &mut work.source_group_ops)?
+                    != EcPoint::Infinity
+                {
+                    return Err(format!(
+                        "lift {lift_index}: target-free source relation failed its group check"
+                    ));
+                }
+            } else {
+                let inverse = q.extended_gcd(&n);
+                if inverse.gcd != BigInt::one() {
+                    return Err(
+                        "internal error: nonzero target coefficient is not invertible modulo the prime subgroup order"
+                            .into(),
+                    );
+                }
+                let candidate = (&rhs * inverse.x).mod_floor(&n);
+                if curve.scalar_mul(&candidate, &generator, &mut work.source_group_ops)? != target {
+                    return Err(format!(
+                        "lift {lift_index}: recovered target logarithm failed [x]G = Q"
+                    ));
+                }
+                recovered_discrete_log.get_or_insert(candidate);
+            }
+            let (duplicate, independent) = accumulator.insert(&q, &rhs, &n);
+            relations.push(XedniSourceRelation {
+                lift_index,
+                scalars: relation.scalars.clone(),
+                fixed_flex_scalars: relation.fixed_flex_scalars.clone(),
+                origin_pair: lift.origin_pair,
+                generator_coefficient: g.to_string(),
+                target_coefficient: q.to_string(),
+                right_hand_side: rhs.to_string(),
+                is_collinear_alias: relation.is_collinear_alias,
+                duplicate,
+                independent,
+            });
+            source_relations_here += 1;
+        }
+        lift_reports.push(XedniRelationLiftReport {
+            lift_index,
+            aux_primes_used: search.aux_primes_used,
+            certified_relations_found: search.certified_relations.len(),
+            source_relations_found: source_relations_here,
+        });
+    }
+
+    work.finalize();
+    let source_relations_found = relations.len();
+    let verified = recovered_discrete_log.is_some();
+    Ok(XedniRelationReport {
+        lifts_processed: config.lifts.len(),
+        certified_relations_found,
+        non_collinear_relations_found,
+        source_relations_found,
+        relation_rank: usize::from(accumulator.has_target_column),
+        relations,
+        lift_reports,
+        recovered_discrete_log: recovered_discrete_log.map(|value| value.to_string()),
+        verified,
+        target_membership_verified: verified,
+        work,
+    })
+}
+
+/// Compare bounded integral-point availability with exact relation yield on
+/// supplied global plane cubics of declared Mordell--Weil rank.
+///
+/// The point count is a descriptive box count, not a height-normalized density.
+/// A zero relation count is limited to the candidates produced by the bounded
+/// modular-kernel/LLL search and is not a new proof of independence.
+pub fn run_xedni_rank_control(
+    config: &XedniRankControlConfig,
+) -> Result<XedniRankControlReport, String> {
+    if config.curves.is_empty() {
+        return Err("at least one rank-control curve is required".into());
+    }
+    if config.integral_point_bound < 0 {
+        return Err("integral_point_bound must be nonnegative".into());
+    }
+    if config.num_aux_primes == 0 || config.max_coeff_abs <= 0 || config.max_exact_checks == 0 {
+        return Err("relation-search limits must be positive".into());
+    }
+
+    let mut work = XedniWorkAccounting::default();
+    let mut rows = Vec::with_capacity(config.curves.len());
+    for curve in &config.curves {
+        let coefficients: Vec<BigInt> = curve
+            .coefficients
+            .iter()
+            .map(|value| parse_dec(value, "rank-control coefficients"))
+            .collect::<Result<_, _>>()?;
+        if coefficients.len() != PLANE_CUBIC_COEFFICIENTS {
+            return Err(format!(
+                "{}: expected {PLANE_CUBIC_COEFFICIENTS} plane-cubic coefficients",
+                curve.label
+            ));
+        }
+        let points: Vec<PlaneCubicPoint> = curve
+            .points
+            .iter()
+            .map(|point| {
+                PlaneCubicPoint::new([
+                    parse_dec(&point[0], "rank-control point X")?,
+                    parse_dec(&point[1], "rank-control point Y")?,
+                    parse_dec(&point[2], "rank-control point Z")?,
+                ])
+            })
+            .collect::<Result<_, _>>()?;
+        let [origin_a, origin_b] = curve.origin_pair;
+        if points.len() < 2
+            || origin_a == origin_b
+            || origin_a >= points.len()
+            || origin_b >= points.len()
+        {
+            return Err(format!(
+                "{}: need at least two points and distinct in-range origin indices",
+                curve.label
+            ));
+        }
+        let group = PlaneCubicGroup::with_chord_origin(
+            coefficients.clone(),
+            &points[origin_a],
+            &points[origin_b],
+        )
+        .map_err(|error| format!("{}: chord-origin construction: {error}", curve.label))?;
+        if let Some((index, _)) = points
+            .iter()
+            .enumerate()
+            .find(|(_, point)| !group.is_on_curve(point))
+        {
+            return Err(format!(
+                "{}: selected point {index} is not on the global cubic",
+                curve.label
+            ));
+        }
+
+        let mut integral_points_in_box = 0usize;
+        for x in -config.integral_point_bound..=config.integral_point_bound {
+            for y in -config.integral_point_bound..=config.integral_point_bound {
+                let point =
+                    PlaneCubicPoint::new([BigInt::from(x), BigInt::from(y), BigInt::one()])?;
+                if group.is_on_curve(&point) {
+                    integral_points_in_box += 1;
+                }
+            }
+        }
+        let search = find_relations_modular_kernel_lll(
+            &coefficients,
+            &points,
+            curve.origin_pair,
+            config.num_aux_primes,
+            config.max_coeff_abs,
+            config.max_exact_checks,
+        )?;
+        work.aux_curve_group_ops += search.aux_curve_group_ops;
+        work.relation_lll_calls += 1;
+        work.rational_cert_checks += search.rational_cert_checks;
+        let non_collinear_relations_found = search
+            .certified_relations
+            .iter()
+            .filter(|relation| !relation.is_collinear_alias)
+            .count();
+        rows.push(XedniRankControlRow {
+            label: curve.label.clone(),
+            lmfdb_label: curve.lmfdb_label.clone(),
+            declared_rank: curve.declared_rank,
+            integral_points_in_box,
+            selected_points: points.len(),
+            aux_primes_used: search.aux_primes_used,
+            certified_relations_found: search.certified_relations.len(),
+            non_collinear_relations_found,
+            certified_relations: search.certified_relations,
+        });
+    }
+    work.finalize();
+    Ok(XedniRankControlReport {
+        integral_point_bound: config.integral_point_bound,
+        rows,
+        work,
+    })
 }
 
 /// Solve modular linear system `rows * vars = rhs (mod modulus)` for prime `modulus`.
@@ -1954,5 +2572,166 @@ mod tests {
         );
         assert_eq!(report.recovered_discrete_log.as_deref(), Some("29"));
         assert!(report.non_collinear_relations_found >= 1);
+    }
+
+    fn relation_config() -> XedniRelationConfig {
+        serde_json::from_str(include_str!(
+            "../../tests/fixtures/xedni_relations_p67.json"
+        ))
+        .unwrap()
+    }
+
+    #[test]
+    fn supplied_weierstrass_lifts_emit_certified_relations_and_recover_coordinate_target() {
+        let report = collect_xedni_weierstrass_relations(&relation_config()).unwrap();
+        assert_eq!(report.lifts_processed, 2);
+        assert_eq!(report.relation_rank, 1);
+        assert!(report.verified);
+        assert!(report.target_membership_verified);
+        assert_eq!(report.recovered_discrete_log.as_deref(), Some("3"));
+        let target_rows: Vec<_> = report
+            .relations
+            .iter()
+            .filter(|row| row.scalars == [1, -2, 1])
+            .collect();
+        assert_eq!(target_rows.len(), 2);
+        assert_eq!(target_rows[0].generator_coefficient, "50");
+        assert_eq!(target_rows[0].target_coefficient, "1");
+        assert_eq!(target_rows[0].right_hand_side, "3");
+        assert!(target_rows[0].independent);
+        assert!(!target_rows[0].duplicate);
+        assert!(!target_rows[1].independent);
+        assert!(target_rows[1].duplicate);
+    }
+
+    #[test]
+    fn relation_collection_rejects_a_false_source_linear_form() {
+        let mut config = relation_config();
+        config.lifts.truncate(1);
+        config.lifts[0].source_linear_forms[0] = ["2".into(), "0".into()];
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("source linear form 0"), "{error}");
+    }
+
+    #[test]
+    fn relation_collection_rejects_a_cubic_with_the_wrong_source_reduction() {
+        let mut config = relation_config();
+        config.lifts.truncate(1);
+        config.lifts[0].coefficients[7] = "0".into();
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("cubic coefficient 7"), "{error}");
+    }
+
+    #[test]
+    fn relation_collection_rejects_zero_modulus_without_panicking() {
+        let mut config = relation_config();
+        config.modulus = "0".into();
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("modulus must exceed 3"), "{error}");
+    }
+
+    #[test]
+    fn relation_collection_rejects_a_proper_multiple_of_the_generator_order() {
+        let mut config = relation_config();
+        config.subgroup_order = "106".into();
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("subgroup_order must be prime"), "{error}");
+    }
+
+    #[test]
+    fn relation_collection_rejects_invalid_origin_and_infinity_inputs() {
+        let mut config = relation_config();
+        config.lifts.truncate(1);
+        config.lifts[0].origin_pair = [0, 0];
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("origin_pair"), "{error}");
+
+        let mut config = relation_config();
+        config.lifts.truncate(1);
+        config.lifts[0].points[0] = ["0".into(), "1".into(), "0".into()];
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("does not reduce"), "{error}");
+    }
+
+    #[test]
+    fn chord_origin_and_malformed_infinity_controls_cover_reduction_errors() {
+        let config = relation_config();
+        let curve = PrimeWeierstrass {
+            p: BigInt::from(67),
+            a: BigInt::from(3),
+            b: BigInt::from(5),
+        };
+        let coefficients: Vec<BigInt> = config.lifts[0]
+            .coefficients
+            .iter()
+            .map(|value| value.parse().unwrap())
+            .collect();
+        let points: Vec<PlaneCubicPoint> = config.lifts[0]
+            .points
+            .iter()
+            .map(|point| {
+                PlaneCubicPoint::new([
+                    point[0].parse().unwrap(),
+                    point[1].parse().unwrap(),
+                    point[2].parse().unwrap(),
+                ])
+                .unwrap()
+            })
+            .collect();
+        let source_points: Vec<EcPoint> = config.lifts[0]
+            .source_points
+            .iter()
+            .map(|point| EcPoint::Affine(point[0].parse().unwrap(), point[1].parse().unwrap()))
+            .collect();
+        let wrong_origin = PlaneCubicGroup::new(coefficients, points[2].clone()).unwrap();
+        let mut ops = 0;
+        let error =
+            check_chord_origin_reduction(&curve, &wrong_origin, &source_points, [0, 1], &mut ops)
+                .unwrap_err();
+        assert!(error.contains("chord origin does not reduce"), "{error}");
+
+        let malformed_infinity = PlaneCubicPoint::new([1.into(), 1.into(), 0.into()]).unwrap();
+        let error = curve
+            .reduce_projective_point(&malformed_infinity)
+            .unwrap_err();
+        assert!(error.contains("not the Weierstrass identity"), "{error}");
+    }
+
+    #[test]
+    fn rank_control_separates_small_point_availability_from_relation_yield() {
+        let config: XedniRankControlConfig =
+            serde_json::from_str(include_str!("../../tests/fixtures/xedni_rank_control.json"))
+                .unwrap();
+        let report = run_xedni_rank_control(&config).unwrap();
+        assert_eq!(report.rows.len(), 3);
+        let counts: Vec<usize> = report
+            .rows
+            .iter()
+            .map(|row| row.integral_points_in_box)
+            .collect();
+        assert_eq!(counts, [6, 8, 11]);
+        assert!(report.rows[0].non_collinear_relations_found > 0);
+        let certificate = report.rows[0]
+            .certified_relations
+            .iter()
+            .find(|relation| relation.scalars == [1, -2, 1])
+            .unwrap();
+        assert!(!certificate.is_collinear_alias);
+        assert_eq!(certificate.fixed_flex_scalars, [1, -2, 1]);
+        assert_eq!(report.rows[1].certified_relations_found, 0);
+        assert_eq!(report.rows[2].certified_relations_found, 0);
+
+        let mut invalid = config.clone();
+        invalid.curves[2].points[2] = ["0".into(), "1".into(), "1".into()];
+        let error = run_xedni_rank_control(&invalid).unwrap_err();
+        assert!(
+            error.contains("selected point 2 is not on the global cubic"),
+            "{error}"
+        );
+
+        let mut invalid_origin = config;
+        invalid_origin.curves[1].points[0] = ["0".into(), "1".into(), "1".into()];
+        let error = run_xedni_rank_control(&invalid_origin).unwrap_err();
+        assert!(error.contains("rank-2 LMFDB control"), "{error}");
     }
 }
