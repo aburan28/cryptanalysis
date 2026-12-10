@@ -2710,13 +2710,28 @@ mod tests {
             .map(|row| row.integral_points_in_box)
             .collect();
         assert_eq!(counts, [6, 8, 11]);
-        assert!(report.rows[0].certified_relations_found > 0);
+        assert!(report.rows[0].non_collinear_relations_found > 0);
+        let certificate = report.rows[0]
+            .certified_relations
+            .iter()
+            .find(|relation| relation.scalars == [1, -2, 1])
+            .unwrap();
+        assert!(!certificate.is_collinear_alias);
+        assert_eq!(certificate.fixed_flex_scalars, [1, -2, 1]);
         assert_eq!(report.rows[1].certified_relations_found, 0);
         assert_eq!(report.rows[2].certified_relations_found, 0);
 
-        let mut invalid = config;
-        invalid.curves[1].points[0] = ["0".into(), "1".into(), "1".into()];
+        let mut invalid = config.clone();
+        invalid.curves[2].points[2] = ["0".into(), "1".into(), "1".into()];
         let error = run_xedni_rank_control(&invalid).unwrap_err();
+        assert!(
+            error.contains("selected point 2 is not on the global cubic"),
+            "{error}"
+        );
+
+        let mut invalid_origin = config;
+        invalid_origin.curves[1].points[0] = ["0".into(), "1".into(), "1".into()];
+        let error = run_xedni_rank_control(&invalid_origin).unwrap_err();
         assert!(error.contains("rank-2 LMFDB control"), "{error}");
     }
 }

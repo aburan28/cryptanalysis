@@ -258,7 +258,18 @@ fn xedni_rank_control_cli_separates_availability_from_exact_relation_yield() {
         .map(|row| row["integral_points_in_box"].as_u64().unwrap())
         .collect();
     assert_eq!(counts, [6, 8, 11]);
-    assert!(rows[0]["certified_relations_found"].as_u64().unwrap() > 0);
+    assert!(rows[0]["non_collinear_relations_found"].as_u64().unwrap() > 0);
+    let certificate = rows[0]["certified_relations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|relation| relation["scalars"] == serde_json::json!([1, -2, 1]))
+        .expect("known non-collinear rank-1 certificate");
+    assert_eq!(certificate["is_collinear_alias"], false);
+    assert_eq!(
+        certificate["fixed_flex_scalars"],
+        serde_json::json!([1, -2, 1])
+    );
     assert_eq!(rows[1]["certified_relations_found"], 0);
     assert_eq!(rows[2]["certified_relations_found"], 0);
 }

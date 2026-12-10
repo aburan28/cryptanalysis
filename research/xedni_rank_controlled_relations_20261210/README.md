@@ -59,18 +59,23 @@ rank-2 and rank-3 generator sets. Thus more small points in these examples do no
 more certified relations. Three selected examples establish no asymptotic rate.
 [pcc:unverified]
 
-This supports the existing interpretation that high rank is not by itself a
-Xedni advantage. A useful high-rank construction would need a separate,
-checkable mechanism that forces selected-point dependence without consuming
-the added degrees of freedom. [pcc:unverified]
+These controls illustrate why high rank is not by itself a Xedni advantage.
+They do not isolate a causal rank effect: the rank-1 row uses dependent
+multiples, while the higher-rank rows use displayed independent generators, and
+the box counts use different integral models rather than source-curve lifts.
+They establish neither improved nor reduced natural Xedni yield. A useful
+high-rank construction would need a separate, checkable mechanism that forces
+selected-point dependence without consuming the added degrees of freedom.
+[pcc:unverified]
 
 ## Implementation and limits
 
 `suite/src/cryptanalysis/xedni_solver.rs` adds `run_xedni_rank_control`, typed
 inputs, per-curve counts, exact relation certificates, and work accounting.
 `suite/src/cli/tools/icx.rs` exposes the control as `xedni-rank-control`.
-Unit and CLI integration controls cover the counts, relation outcomes, and an
-off-curve reject. [pcc:unverified]
+Unit and CLI integration controls cover the counts, the exact non-collinear
+rank-1 certificate `(1,-2,1)`, a non-origin off-curve reject, and a separate
+origin-point rejection. [pcc:unverified]
 
 Not included: a natural lift sampler, a finite-field target map, a saturated
 Mordell--Weil basis computation, a new independence theorem, or a cost claim.
