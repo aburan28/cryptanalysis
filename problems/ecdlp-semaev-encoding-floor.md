@@ -4,7 +4,7 @@
 - **Kind:** lower bound on solving degree; rules out a family of attacks
 - **Affected work:** `docs/INSTRUCTION-COST-ACCOUNTING.md`, point-decomposition experiments
 - **Next action owner:** unassigned
-- **Last updated:** 2026-11-06
+- **Last updated:** 2026-12-10
 
 ## Problem
 
@@ -201,7 +201,41 @@ degree to climb, and the right observable is a rank profile, not the maximum
 degree of a basis of a solvable instance. Treat this as a smoke test of the
 harness, not evidence either way.
 
+## Quadratic-tower XL probe (2026-12-10)
+
+A second alternative encoding replaces one high-degree torus membership
+polynomial by the quadratic Chebyshev tower
+
+```
+y_{j+1} = 2*y_j^2 - 1,     y_s = 1,     N = 2^s.
+```
+
+This makes every membership generator quadratic while adding `s` variables per
+unknown coordinate. The measured Macaulay profiles are in
+`research/aux_torus_xl_macaulay_20261210/REPORT.md`. At `m = 2`, `N = 4`,
+`p = 191`, an unsuccessful target first reached full row rank at degree 8
+(`3003/3003`); a solvable control had the same profile through degree 7 and
+rank `3002/3003` at degree 8. At `N = 8`, the unsuccessful profile still had
+deficit 7 at degree 8 after about `1.45e10` counted dense modular
+multiplications; `N = 16` and `N = 32` showed no certificate through degrees 6
+and 5, respectively. A corrected `m = 3` split,
+`S3(x1,x2,w) = S3(w,x3,xR) = 0`, also had deficit 196 at degree 6.
+[pcc:unverified]
+
+This does not test the boolean-indicator encoding above, and it does not prove
+Claim B. It does close a nearby escape route: lowering the degree of torus
+membership by a quadratic tower did not create an early XL certificate, because
+the added variables moved the cost into Macaulay dimension and elimination
+work. The next discriminating step for this branch is a repository-native
+replay of the rank profiles and, for the broader torus program, a structured
+straight-line/evaluation lower bound rather than more uninstrumented tower XL
+runs.
+
 ## Resolution and history
 
 - 2026-11-06: written from a delphi-goal run on prime-field ECDLP; the support
   computation is `tools/semaev/s3_support.py`.
+- 2026-12-10: added the quadratic-tower XL/Macaulay evidence from
+  `research/aux_torus_xl_macaulay_20261210/REPORT.md`; the alternative tower
+  encoding shows no early certificate at toy sizes, but the general Claim B
+  question remains open.
