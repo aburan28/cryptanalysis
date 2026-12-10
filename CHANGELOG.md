@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.61](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.60...cryptanalysis-v0.1.61) (2026-12-10)
+
+
+### Features
+
+* **papers:** genus-3 cover obstruction for prime-field ECDLP ([6186595](https://github.com/isogeny-labs/cryptanalysis/commit/618659567697ba47dae60cc848cbfd8a0530658e))
+
 ## [0.1.60](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.59...cryptanalysis-v0.1.60) (2026-12-09)
 
 
