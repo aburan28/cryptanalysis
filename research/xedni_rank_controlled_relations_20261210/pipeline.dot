@@ -1,0 +1,20 @@
+digraph RankControlledXedni {
+  graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.4, ranksep=0.45];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+        color="#334155", fillcolor="#f8fafc", margin="0.12,0.08"];
+  edge [color="#475569", arrowsize=0.8];
+
+  curves [label="LMFDB rank controls\n92.a1 / 389.a1 / 5077.a1\nranks 1 / 2 / 3", fillcolor="#e0f2fe"];
+  points [label="Selected global points\nrank-1 multiples\nrank-2/3 displayed generators", fillcolor="#ecfeff"];
+  availability [label="Availability: affine integral points\n|x|,|y| <= 3\ncounts 6 / 8 / 11", fillcolor="#dcfce7"];
+  kernel [label="Modular-kernel intersection + LLL\nsame limits for every curve", fillcolor="#fef3c7"];
+  exact [label="Exact rational plane-cubic\ngroup-law certification", fillcolor="#fef3c7"];
+  outcome [label="Certified relations\nrank 1: present\nranks 2 and 3: zero in bounded search", fillcolor="#fae8ff"];
+  limits [shape=note, label="Box count is not density\nZero rows are not an independence proof\nNo natural-frequency or speed claim", fillcolor="#fff1f2"];
+
+  curves -> points;
+  points -> availability;
+  points -> kernel -> exact -> outcome;
+  availability -> outcome [label="separate endpoints"];
+  limits -> outcome [style=dashed, color="#be123c"];
+}

@@ -244,6 +244,26 @@ fn xedni_relations_cli_exports_certified_source_rows_and_recovers_coordinate_tar
 }
 
 #[test]
+fn xedni_rank_control_cli_separates_availability_from_exact_relation_yield() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/xedni_rank_control.json"
+    );
+    let v = run_json(&["xedni-rank-control", "--input", fixture]);
+    assert_eq!(v["operation"], "xedni-rank-control");
+    let rows = v["result"]["rows"].as_array().expect("rank rows");
+    assert_eq!(rows.len(), 3);
+    let counts: Vec<u64> = rows
+        .iter()
+        .map(|row| row["integral_points_in_box"].as_u64().unwrap())
+        .collect();
+    assert_eq!(counts, [6, 8, 11]);
+    assert!(rows[0]["certified_relations_found"].as_u64().unwrap() > 0);
+    assert_eq!(rows[1]["certified_relations_found"], 0);
+    assert_eq!(rows[2]["certified_relations_found"], 0);
+}
+
+#[test]
 fn aliases_resolve() {
     // NIST/SEC aliases must map to the canonical curve.
     for (alias, canonical) in [("nistp256", "p256"), ("k-163", "sect163k1")] {

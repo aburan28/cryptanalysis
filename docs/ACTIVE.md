@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Test whether higher Mordell–Weil rank improves lift availability or reduces certified Xedni relation yield (OpenCode, started 2026-12-10, branch opencode/xedni-rank-controlled-relations-20261210; stacked on PR #2559).
+- [ ] Test whether higher Mordell–Weil rank improves lift availability or reduces certified Xedni relation yield (OpenCode, started 2026-12-10, branch opencode/xedni-rank-controlled-relations-20261210, stacked PR #2561 on #2559).
 - [x] Extend elliptic-curve xedni point lifting to collect, reduce, and verify relations (OpenCode, started 2026-12-09, branch opencode/xedni-lift-relations-20261209, PR #2559): `ca-icx xedni-relations` verifies supplied direct Weierstrass lifts, exports exact source rows across batches, and checks coordinate-only target recovery; deterministic controls pass, with no natural-yield or performance claim. [pcc:unverified]
 
 - [x] Correct the weighted coefficient product in the Track 16 report (Codex, started 2026-12-09, branch codex/track16-weight-product-erratum, PR #2556).
