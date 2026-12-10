@@ -1,0 +1,285 @@
+{
+  "branch": "research/genus3-cover-obstruction-20261209",
+  "closed_utc": "2026-12-10T07:43:16+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/run_campaign.py",
+        "--binary",
+        "suite/target/release/ca-ic",
+        "--seeds",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/seeds.json",
+        "--out",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209",
+        "--timeout",
+        "300"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-10T07:27:23+00:00",
+      "wall_s": 80.425
+    },
+    {
+      "argv": [
+        "python3",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/run_campaign.py",
+        "--binary",
+        "suite/target/release/ca-ic",
+        "--seeds",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/seeds.json",
+        "--out",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/amendment1",
+        "--timeout",
+        "300",
+        "--only-nbits",
+        "27",
+        "--fb-cap",
+        "30000",
+        "--amendment",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/PREREG-AMENDMENT-1.md"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-10T07:31:07+00:00",
+      "wall_s": 521.152
+    },
+    {
+      "argv": [
+        "python3",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/replay.py",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/runs.jsonl",
+        "--amendment",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/amendment1/runs.jsonl",
+        "--out",
+        "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/replay.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-10T07:40:44+00:00",
+      "wall_s": 32.14
+    }
+  ],
+  "commit": "a8e142465f635a0e0718f6fcf0e81b068f2d170d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-10T07:27:18+00:00",
+  "curve_uid": null,
+  "entries": [
+    "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "shared-container",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261210T0727Z-picard-fold-scaling",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "la_mulmod_speedup_nb18",
+      "note": "NOFOLD/FOLD geometric mean of three fresh-seed cell medians; five counterbalanced repetitions per cell",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.9898443254310076,
+        2.2124468425625317
+      ],
+      "unit": "ratio",
+      "value": 2.1022005685048373
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "wall_speedup_nb18",
+      "note": "NOFOLD/FOLD geometric mean of three fresh-seed cell medians; five counterbalanced repetitions per cell",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.8938952045135827,
+        1.0161037328328546
+      ],
+      "unit": "ratio",
+      "value": 0.9699931676419389
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "la_mulmod_speedup_nb21",
+      "note": "NOFOLD/FOLD geometric mean of three fresh-seed cell medians; five counterbalanced repetitions per cell",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        2.3132310406169476,
+        2.759200719389414
+      ],
+      "unit": "ratio",
+      "value": 2.5114382036625296
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "wall_speedup_nb21",
+      "note": "NOFOLD/FOLD geometric mean of three fresh-seed cell medians; five counterbalanced repetitions per cell",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.0329606072985444,
+        1.0530986870475287
+      ],
+      "unit": "ratio",
+      "value": 1.0435473166965619
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "la_mulmod_speedup_nb24",
+      "note": "NOFOLD/FOLD geometric mean of three fresh-seed cell medians; five counterbalanced repetitions per cell",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        4.114093196183709,
+        4.373489606651944
+      ],
+      "unit": "ratio",
+      "value": 4.252583791261884
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "wall_speedup_nb24",
+      "note": "NOFOLD/FOLD geometric mean of three fresh-seed cell medians; five counterbalanced repetitions per cell",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6718939255940322,
+        0.6980673253929844
+      ],
+      "unit": "ratio",
+      "value": 0.6889628874030737
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "la_mulmod_speedup_nb27",
+      "note": "NOFOLD/FOLD geometric mean of three fresh-seed cell medians; five counterbalanced repetitions per cell",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        2.283233219265412,
+        2.380195044114565
+      ],
+      "unit": "ratio",
+      "value": 2.343592025052725
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "wall_speedup_nb27",
+      "note": "NOFOLD/FOLD geometric mean of three fresh-seed cell medians; five counterbalanced repetitions per cell",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.48943147064881,
+        0.6760548399588466
+      ],
+      "unit": "ratio",
+      "value": 0.5748768217739627
+    }
+  ],
+  "problem": "ic:genus3-fold-picard",
+  "raw": [
+    {
+      "bytes": 648193,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/runs.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/26/266ec4c4d55f886db4b9d597a0cffb11afdb067864dc91e69400ee4134b93fc0",
+      "sha256": "266ec4c4d55f886db4b9d597a0cffb11afdb067864dc91e69400ee4134b93fc0",
+      "uploaded": false
+    },
+    {
+      "bytes": 213153,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/amendment1/runs.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/40/409820c0efa00242686f5c8e2b99c0be8d9f40e2a35197c625671aa49bc7c9b3",
+      "sha256": "409820c0efa00242686f5c8e2b99c0be8d9f40e2a35197c625671aa49bc7c9b3",
+      "uploaded": false
+    },
+    {
+      "bytes": 818476,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/analysis-runs.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/13/13f3b4ba7d820288ec127a7c22e444a01ac542abd999862e7b9a0b65213babeb",
+      "sha256": "13f3b4ba7d820288ec127a7c22e444a01ac542abd999862e7b9a0b65213babeb",
+      "uploaded": false
+    },
+    {
+      "bytes": 798,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/analysis-runs.selection.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/91/912b164f1af0835be26eadb2ecb755f91a0c91760fbed238f0c80fbfae00db32",
+      "sha256": "912b164f1af0835be26eadb2ecb755f91a0c91760fbed238f0c80fbfae00db32",
+      "uploaded": false
+    },
+    {
+      "bytes": 66880,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c9/c93aa780bd868d1e7dfd3fc51ee3031082296db44b0b2e53cbb2602e453ac39b",
+      "sha256": "c93aa780bd868d1e7dfd3fc51ee3031082296db44b0b2e53cbb2602e453ac39b",
+      "uploaded": false
+    },
+    {
+      "bytes": 1284,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/tables.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b1/b1e3987dddc6d4417190f9f83d9740e90979df7ff73716efcab50697c7223280",
+      "sha256": "b1e3987dddc6d4417190f9f83d9740e90979df7ff73716efcab50697c7223280",
+      "uploaded": false
+    },
+    {
+      "bytes": 3276,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/replay.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e4/e4c8711789a956bd1845ac599f59213d65e3368ecd1d11d6329c68cd959ec5bc",
+      "sha256": "e4c8711789a956bd1845ac599f59213d65e3368ecd1d11d6329c68cd959ec5bc",
+      "uploaded": false
+    },
+    {
+      "bytes": 2036,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/VALIDATION.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/88/88f3ab9a5390613c66ddcd2ce74b038df7add614cd53f817ac4210e6a4550f19",
+      "sha256": "88f3ab9a5390613c66ddcd2ce74b038df7add614cd53f817ac4210e6a4550f19",
+      "uploaded": false
+    },
+    {
+      "bytes": 1001,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/environment.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/39/398be0f744323d9c859faf9024acfb2b36b49f25b98b3ff94a2eabc2194505ab",
+      "sha256": "398be0f744323d9c859faf9024acfb2b36b49f25b98b3ff94a2eabc2194505ab",
+      "uploaded": false
+    },
+    {
+      "bytes": 1306,
+      "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/amendment1/environment.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f3/f3f3187564de0ed791ee7345e186b583011365fa9852274efad64905e8648023",
+      "sha256": "f3f3187564de0ed791ee7345e186b583011365fa9852274efad64905e8648023",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/report.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "picard-fold-scaling",
+  "status": "measured",
+  "summary": "Picard genus-3 plane-quartic fold: 120 selected verified runs; LA mulmod slope 1.33314 vs 1.37257 unfolded, but external-wall NOFOLD/FOLD ratios 0.9700, 1.0435, 0.6890, 0.5749 at 18/21/24/27 bits, so no end-to-end speedup. Original 27-bit cap refusals retained and disclosed with amendment. [pcc:unverified]",
+  "validation": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/VALIDATION.json"
+}

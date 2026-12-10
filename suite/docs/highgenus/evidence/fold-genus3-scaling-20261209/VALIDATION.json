@@ -1,0 +1,75 @@
+{
+  "schema": "picard-fold-scaling-validation/v1",
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "original_rows",
+      "pass": true,
+      "detail": 120
+    },
+    {
+      "name": "original_27bit_refusals",
+      "pass": true,
+      "detail": "30 retained admission refusals"
+    },
+    {
+      "name": "amended_rows",
+      "pass": true,
+      "detail": 30
+    },
+    {
+      "name": "selection_exact",
+      "pass": true,
+      "detail": "original 18/21/24 plus amended 27"
+    },
+    {
+      "name": "unique_selected_cells",
+      "pass": true,
+      "detail": 120
+    },
+    {
+      "name": "selected_exit_zero",
+      "pass": true,
+      "detail": "120 processes"
+    },
+    {
+      "name": "selected_logs",
+      "pass": true,
+      "detail": "120 verified and planted matches"
+    },
+    {
+      "name": "paired_public_instances",
+      "pass": true,
+      "detail": "N, instance and curve shape identical in each F/N cell"
+    },
+    {
+      "name": "deterministic_counts",
+      "pass": true,
+      "detail": "five repetitions have identical mathematical counts"
+    },
+    {
+      "name": "fold_matrix_witness",
+      "pass": true,
+      "detail": "folded LA columns < factor base; unfolded LA columns = factor base"
+    },
+    {
+      "name": "summary_gate",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "semantic_replays",
+      "pass": true,
+      "detail": "21-bit original and 27-bit amended F/N pairs"
+    }
+  ],
+  "pins": {
+    "original_sha256": "266ec4c4d55f886db4b9d597a0cffb11afdb067864dc91e69400ee4134b93fc0",
+    "amendment_sha256": "409820c0efa00242686f5c8e2b99c0be8d9f40e2a35197c625671aa49bc7c9b3",
+    "selected_sha256": "13f3b4ba7d820288ec127a7c22e444a01ac542abd999862e7b9a0b65213babeb",
+    "summary_sha256": "c93aa780bd868d1e7dfd3fc51ee3031082296db44b0b2e53cbb2602e453ac39b",
+    "replay_sha256": "e4c8711789a956bd1845ac599f59213d65e3368ecd1d11d6329c68cd959ec5bc"
+  },
+  "standing": "producer structural validation; not independent PCC verification",
+  "pcc": "unverified"
+}

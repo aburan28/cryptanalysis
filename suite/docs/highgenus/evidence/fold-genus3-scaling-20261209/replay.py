@@ -15,6 +15,7 @@ def scrub(value):
         return {
             k: scrub(v) for k, v in value.items()
             if not any(token in k.lower() for token in TIME_KEYS)
+            and k not in {"git_commit", "git_dirty"}
         }
     if isinstance(value, list):
         return [scrub(v) for v in value]
