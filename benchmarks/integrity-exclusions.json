@@ -17,7 +17,7 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     },
     "benchmarks/records/20261121T2238Z-mitm-coset-filter-ratchet.json": {
-      "reason": "The raw outputs, entry directory and report PDF are absent; the record is pinned in benchmarks/evidence-loss.json and is excluded from comparisons.",
+      "reason": "The raw outputs, entry directory and report PDF are absent. The record is pinned in benchmarks/evidence-loss.json and excluded from comparisons; its report.pdf is a loss note.",
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   },

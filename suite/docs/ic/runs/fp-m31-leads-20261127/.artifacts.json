@@ -1,0 +1,17 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "manifest.json": {
+   "sha256": "5614f4e715251748532e5edfcf26454c1919541f7aa6b9d71ed1b3dffaf4947b",
+   "bytes": 1965757
+  },
+  "summary.json": {
+   "sha256": "b0ae0761b583bee138bf0db0fff3974951e73b65e3826d11953ccdaf9ff5cf1b",
+   "bytes": 8249
+  },
+  "native-replay.json": {
+   "sha256": "87dbae2ed930015e7ea72975f38b119acf49c784a2188225dce8f3699820b86c",
+   "bytes": 6057
+  }
+ }
+}

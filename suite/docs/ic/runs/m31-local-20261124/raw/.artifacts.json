@@ -1,0 +1,161 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "n13-seed1-chain-m2.json": {
+   "sha256": "87647085b7a5da8694fc15ee083ee6ce660e324ba66642fa444f0ed0475756f9",
+   "bytes": 9704
+  },
+  "n13-seed1-chain-m2.txt": {
+   "sha256": "87647085b7a5da8694fc15ee083ee6ce660e324ba66642fa444f0ed0475756f9",
+   "bytes": 9704
+  },
+  "n13-seed1-chain-m31-balanced.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n13-seed1-chain-m31-serial.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n13-seed1-mitm-m2.json": {
+   "sha256": "32c874b3d868ca3e15eee9f85992956adcbd240e145e4c72948bb323b90571f4",
+   "bytes": 7237
+  },
+  "n13-seed1-mitm-m2.txt": {
+   "sha256": "32c874b3d868ca3e15eee9f85992956adcbd240e145e4c72948bb323b90571f4",
+   "bytes": 7237
+  },
+  "n13-seed2-chain-m2.json": {
+   "sha256": "a57777d6de35b29280900d761f5242b4c2b06f5d22499d00a20708a6bf4dae76",
+   "bytes": 9909
+  },
+  "n13-seed2-chain-m2.txt": {
+   "sha256": "a57777d6de35b29280900d761f5242b4c2b06f5d22499d00a20708a6bf4dae76",
+   "bytes": 9909
+  },
+  "n13-seed2-chain-m31-balanced.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n13-seed2-chain-m31-serial.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n13-seed2-mitm-m2.json": {
+   "sha256": "f23227fb257bfd1ae79396780974e04c11761f5cb7c3d9047bba6b50badcc375",
+   "bytes": 7266
+  },
+  "n13-seed2-mitm-m2.txt": {
+   "sha256": "f23227fb257bfd1ae79396780974e04c11761f5cb7c3d9047bba6b50badcc375",
+   "bytes": 7266
+  },
+  "n17-seed1-chain-m2.json": {
+   "sha256": "afce50f07bee1f87007e738261b19e074c1caedc4da20f2d5ce5c1a4f856c164",
+   "bytes": 9988
+  },
+  "n17-seed1-chain-m2.txt": {
+   "sha256": "afce50f07bee1f87007e738261b19e074c1caedc4da20f2d5ce5c1a4f856c164",
+   "bytes": 9988
+  },
+  "n17-seed1-chain-m31-balanced.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n17-seed1-chain-m31-serial.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n17-seed1-mitm-m2.json": {
+   "sha256": "f59ab4e8bc0139b35e6e9f5802ae79d4eb0c8ee03cd617d42e689bda196bab28",
+   "bytes": 7266
+  },
+  "n17-seed1-mitm-m2.txt": {
+   "sha256": "f59ab4e8bc0139b35e6e9f5802ae79d4eb0c8ee03cd617d42e689bda196bab28",
+   "bytes": 7266
+  },
+  "n17-seed2-chain-m2.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n17-seed2-chain-m31-balanced.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n17-seed2-chain-m31-serial.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n17-seed2-mitm-m2.json": {
+   "sha256": "ebc6c6c1a9c5ab6036d3cef168eb3b24f7fd12737d4d39e65f86646b34f257a5",
+   "bytes": 7276
+  },
+  "n17-seed2-mitm-m2.txt": {
+   "sha256": "ebc6c6c1a9c5ab6036d3cef168eb3b24f7fd12737d4d39e65f86646b34f257a5",
+   "bytes": 7276
+  },
+  "n7-seed1-chain-m2.json": {
+   "sha256": "08e6a088ebaa92acbf832b7ccf546888852d4a97819a4f0a2e19f4a232fc4946",
+   "bytes": 9732
+  },
+  "n7-seed1-chain-m2.txt": {
+   "sha256": "08e6a088ebaa92acbf832b7ccf546888852d4a97819a4f0a2e19f4a232fc4946",
+   "bytes": 9732
+  },
+  "n7-seed1-chain-m31-balanced.json": {
+   "sha256": "08e123e34e4d09128c525fe055545cdba8ac6c53ee43b73d2c73f8633df6666f",
+   "bytes": 12641
+  },
+  "n7-seed1-chain-m31-balanced.txt": {
+   "sha256": "08e123e34e4d09128c525fe055545cdba8ac6c53ee43b73d2c73f8633df6666f",
+   "bytes": 12641
+  },
+  "n7-seed1-chain-m31-serial.json": {
+   "sha256": "186a572bdaaa40361cc46a58b2b38d10913c1416be6d9e3d22a57a01bf27bcc7",
+   "bytes": 12639
+  },
+  "n7-seed1-chain-m31-serial.txt": {
+   "sha256": "186a572bdaaa40361cc46a58b2b38d10913c1416be6d9e3d22a57a01bf27bcc7",
+   "bytes": 12639
+  },
+  "n7-seed1-mitm-m2.json": {
+   "sha256": "306fa74a997f1a09d19cd9d2c8ed76ba504538e19c269d5cd42c210cbf292aef",
+   "bytes": 7241
+  },
+  "n7-seed1-mitm-m2.txt": {
+   "sha256": "306fa74a997f1a09d19cd9d2c8ed76ba504538e19c269d5cd42c210cbf292aef",
+   "bytes": 7241
+  },
+  "n7-seed2-chain-m2.json": {
+   "sha256": "4d15dc2d76bdd5e6a11d995acd2c893ebda72f7eba6ee7255fcb0c10bae61117",
+   "bytes": 9706
+  },
+  "n7-seed2-chain-m2.txt": {
+   "sha256": "4d15dc2d76bdd5e6a11d995acd2c893ebda72f7eba6ee7255fcb0c10bae61117",
+   "bytes": 9706
+  },
+  "n7-seed2-chain-m31-balanced.json": {
+   "sha256": "c19bfcb6e19b0d2c5815731c7a3d3cd7bee2ddfa8536081ee32a92c4d097d611",
+   "bytes": 12643
+  },
+  "n7-seed2-chain-m31-balanced.txt": {
+   "sha256": "c19bfcb6e19b0d2c5815731c7a3d3cd7bee2ddfa8536081ee32a92c4d097d611",
+   "bytes": 12643
+  },
+  "n7-seed2-chain-m31-serial.json": {
+   "sha256": "9bfebce9e7dff60d1d00795c380c12ab5cad259fd4ee2541018816b94edb1de4",
+   "bytes": 12641
+  },
+  "n7-seed2-chain-m31-serial.txt": {
+   "sha256": "9bfebce9e7dff60d1d00795c380c12ab5cad259fd4ee2541018816b94edb1de4",
+   "bytes": 12641
+  },
+  "n7-seed2-mitm-m2.json": {
+   "sha256": "60825bb145b017403a1a3464db9ff24cbd60468b57eb7693d900c85c39b4dfde",
+   "bytes": 7223
+  },
+  "n7-seed2-mitm-m2.txt": {
+   "sha256": "60825bb145b017403a1a3464db9ff24cbd60468b57eb7693d900c85c39b4dfde",
+   "bytes": 7223
+  }
+ }
+}
