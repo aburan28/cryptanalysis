@@ -1,0 +1,13 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "ratchet_cells.csv": {
+   "sha256": "00ed9ab1c6159e2bef30bdc7e6055e2a6d819937b3b023dc4aacd62b3d9e7435",
+   "bytes": 2798
+  },
+  "ratchet_per_repeat.csv": {
+   "sha256": "a1b56ee4d65ecf4de5da793bdf292835ea7e06e17312ebead477d215fd3f2da0",
+   "bytes": 13889
+  }
+ }
+}

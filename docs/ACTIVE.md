@@ -1,6 +1,8 @@
 # Active research tasks
 
 ## Active items
+- [ ] Restore tools/benchrec.py to the shared-code lock and repair the benchmark records with reconstructed manifests and tracked progress (OpenCode, started 2026-12-10, branch fix/bench-records-manifests-20261210) [pcc:unverified]
+
 - [x] Extend elliptic-curve xedni point lifting to collect, reduce, and verify relations (OpenCode, started 2026-12-09, branch opencode/xedni-lift-relations-20261209, PR #2559): `ca-icx xedni-relations` verifies supplied direct Weierstrass lifts, exports exact source rows across batches, and checks coordinate-only target recovery; deterministic controls pass, with no natural-yield or performance claim. [pcc:unverified]
 
 - [ ] Explicit generalized-Jacobian r-torsion sections and canonical-divisor smoothness on a toy curve: build J_m(F_5) for m=1..4 in the normalized and k^*-extended models, verify J[r] against E[r] (and E[r] x mu_r), lift each r-torsion point, extract the canonical divisor representative and measure its closed-point degrees, and answer the 1/d! density question exactly (the 1-smooth count is C(|G|+d,d)/q^d, not complete splitting), and prove the kernel-dither quotient collapse (projected success equals the pushed-forward control) (OpenCode, started 2026-12-09, branch research/gj-section-smoothness-20261209, PR #2558) [pcc:unverified]
