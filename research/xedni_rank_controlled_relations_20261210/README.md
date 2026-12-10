@@ -1,7 +1,8 @@
 # Do higher-rank curves make Xedni lifting easier?
 
-Date: 2026-12-10. Tracking: stacked draft PR isogeny-labs/cryptanalysis#2561,
-based on PR #2559.
+Date: 2026-12-10. Tracking: draft PR isogeny-labs/cryptanalysis#2565.
+PR #2561 merged its tracking-only commit before this content; parent PR #2559
+has merged.
 
 Status: deterministic mathematical controls, not a natural-frequency panel,
 independence proof, or performance claim. [pcc:unverified]
@@ -81,6 +82,14 @@ The next discriminating step is a fixed-factor-base panel on forced-rank >= 3
 lifts with line/conic alias classification, or a public low-rank/useful-lift
 selector with held-out controls. High-rank selection alone is not promoted.
 [pcc:unverified]
+
+## Validation
+
+At commit `5f705661c1a9092088ef3fdd07edd1e2af02fb55`, the release `ca-icx`
+build passed, all 12 Xedni solver tests passed, and all 20 `icx` integration
+tests passed. The research and artifact gates passed, and report/session-log
+prose lint was clean. Strict Clippy remained red on 31 pre-existing diagnostics
+in unrelated modules; no changed Xedni file was named. [pcc:unverified]
 
 ## Sources checked
 
