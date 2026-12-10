@@ -1,0 +1,21 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-10T07:58:15Z",
+ "id": "PCC-20261210-fed39b",
+ "kind": "speedup",
+ "producer": {
+  "commit": "304220c97622dcfc361e21534e1b81bf1ca4f366",
+  "model": "Kimi K3.1 Pro",
+  "session": "opencode picard-fold-relations"
+ },
+ "proofs": [
+  {
+   "kind": "recompute",
+   "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/fold-relations/VALIDATION.json",
+   "sha256": "a172abda023eab9fcf3442450e9bc8d58667aa21a557b8d2cb78235b0dd464d4"
+  }
+ ],
+ "schema": "pcc.claim/v1",
+ "scope": "3 fresh seeds and 5 counterbalanced repetitions per cell; shared cloud container; factor-two rank margin tuned only on historical seeds 1-3; both arms fb-cap 30000; producer structural validation only",
+ "statement": "On fresh public Picard genus-3 plane-quartic instances, --fold-relations versus the current default fold gives external-wall BASELINE/REDUCED ratios 1.0009, 1.0084, 1.8126 and 3.4835 at requested 18/21/24/27 bits, with every 24-bit seed at 1.793-1.832x and every 27-bit seed at 2.930-3.825x. Fitted external-wall slopes are 0.28917 reduced versus 0.45944 baseline and engine-total slopes 0.33134 versus 0.51773, with non-overlapping leave-one-seed-out ranges. All 120 runs verify, candidate rows fall in all 12 cells, all 60 candidate runs use one LA round, and four semantic replays match. This is a measured toy-regime end-to-end speedup, not an asymptotic proof."
+}

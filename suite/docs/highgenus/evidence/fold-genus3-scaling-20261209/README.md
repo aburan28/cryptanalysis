@@ -85,6 +85,13 @@ current target is initialized from the unfolded factor base. A separate
 fresh-seed study must test any relation-target change; this campaign does not
 modify the solver. `[pcc:unverified]`
 
+That follow-up is now in [`fold-relations/`](fold-relations/). Against the
+current default fold, `--fold-relations` gives external-wall BASELINE/REDUCED
+ratios 1.0009, 1.0084, 1.8126 and 3.4835 at 18/21/24/27 bits, with fitted
+wall slopes 0.28917 reduced versus 0.45944 baseline. All 120 fresh runs verify
+and four semantic replays match. This is a measured toy-regime end-to-end
+speedup, not an asymptotic proof. `[pcc:unverified]`
+
 ## Replay and files
 
 `replay.json` records semantic replays of the 21-bit original and 27-bit

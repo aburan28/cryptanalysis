@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261210T0727Z-picard-fold-scaling",
+  "latest_record": "20261210T0748Z-picard-fold-relations",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 62,
+    "measured": 63,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -4382,14 +4382,19 @@
     {
       "better": "higher",
       "first": 2.1022005685048373,
-      "latest": 2.1022005685048373,
-      "latest_derived": {},
+      "latest": 3.3135494661457128,
+      "latest_derived": {
+        "improvement_vs_first_percent": 57.6229,
+        "improvement_vs_previous_percent": 57.6229
+      },
       "metric": "la_mulmod_speedup_nb18",
       "points": [
         {
           "commit": "a8e142465f63",
           "date": "2026-12-10",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
           "n": 3,
           "record": "20261210T0727Z-picard-fold-scaling",
           "reference": null,
@@ -4400,6 +4405,24 @@
           ],
           "summary": "Picard genus-3 plane-quartic fold: 120 selected verified runs; LA mulmod slope 1.33314 vs 1.37257 unfolded, but external-wall NOFOLD/FOLD ratios 0.9700, 1.0435, 0.6890, 0.5749 at 18/21/24/27 bits, so no end-to-end speedup. Original 27-bit cap refusals retained and disclosed with amendment. [pcc:unverified]",
           "value": 2.1022005685048373
+        },
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {
+            "improvement_vs_first_percent": 57.6229,
+            "improvement_vs_previous_percent": 57.6229
+          },
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            3.0805334030592233,
+            3.4464866477696554
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 3.3135494661457128
         }
       ],
       "problem": "ic:genus3-fold-picard",
@@ -4408,14 +4431,19 @@
     {
       "better": "higher",
       "first": 2.5114382036625296,
-      "latest": 2.5114382036625296,
-      "latest_derived": {},
+      "latest": 3.9861733490926428,
+      "latest_derived": {
+        "improvement_vs_first_percent": 58.7207,
+        "improvement_vs_previous_percent": 58.7207
+      },
       "metric": "la_mulmod_speedup_nb21",
       "points": [
         {
           "commit": "a8e142465f63",
           "date": "2026-12-10",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
           "n": 3,
           "record": "20261210T0727Z-picard-fold-scaling",
           "reference": null,
@@ -4426,6 +4454,24 @@
           ],
           "summary": "Picard genus-3 plane-quartic fold: 120 selected verified runs; LA mulmod slope 1.33314 vs 1.37257 unfolded, but external-wall NOFOLD/FOLD ratios 0.9700, 1.0435, 0.6890, 0.5749 at 18/21/24/27 bits, so no end-to-end speedup. Original 27-bit cap refusals retained and disclosed with amendment. [pcc:unverified]",
           "value": 2.5114382036625296
+        },
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {
+            "improvement_vs_first_percent": 58.7207,
+            "improvement_vs_previous_percent": 58.7207
+          },
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            3.685691984547045,
+            4.248299248964987
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 3.9861733490926428
         }
       ],
       "problem": "ic:genus3-fold-picard",
@@ -4434,14 +4480,19 @@
     {
       "better": "higher",
       "first": 4.252583791261884,
-      "latest": 4.252583791261884,
-      "latest_derived": {},
+      "latest": 4.634372547300561,
+      "latest_derived": {
+        "improvement_vs_first_percent": 8.9778,
+        "improvement_vs_previous_percent": 8.9778
+      },
       "metric": "la_mulmod_speedup_nb24",
       "points": [
         {
           "commit": "a8e142465f63",
           "date": "2026-12-10",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
           "n": 3,
           "record": "20261210T0727Z-picard-fold-scaling",
           "reference": null,
@@ -4452,6 +4503,24 @@
           ],
           "summary": "Picard genus-3 plane-quartic fold: 120 selected verified runs; LA mulmod slope 1.33314 vs 1.37257 unfolded, but external-wall NOFOLD/FOLD ratios 0.9700, 1.0435, 0.6890, 0.5749 at 18/21/24/27 bits, so no end-to-end speedup. Original 27-bit cap refusals retained and disclosed with amendment. [pcc:unverified]",
           "value": 4.252583791261884
+        },
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {
+            "improvement_vs_first_percent": 8.9778,
+            "improvement_vs_previous_percent": 8.9778
+          },
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            4.466628887487223,
+            4.726060283268015
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 4.634372547300561
         }
       ],
       "problem": "ic:genus3-fold-picard",
@@ -4460,14 +4529,19 @@
     {
       "better": "higher",
       "first": 2.343592025052725,
-      "latest": 2.343592025052725,
-      "latest_derived": {},
+      "latest": 3.984868758079553,
+      "latest_derived": {
+        "improvement_vs_first_percent": 70.0325,
+        "improvement_vs_previous_percent": 70.0325
+      },
       "metric": "la_mulmod_speedup_nb27",
       "points": [
         {
           "commit": "a8e142465f63",
           "date": "2026-12-10",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
           "n": 3,
           "record": "20261210T0727Z-picard-fold-scaling",
           "reference": null,
@@ -4478,6 +4552,128 @@
           ],
           "summary": "Picard genus-3 plane-quartic fold: 120 selected verified runs; LA mulmod slope 1.33314 vs 1.37257 unfolded, but external-wall NOFOLD/FOLD ratios 0.9700, 1.0435, 0.6890, 0.5749 at 18/21/24/27 bits, so no end-to-end speedup. Original 27-bit cap refusals retained and disclosed with amendment. [pcc:unverified]",
           "value": 2.343592025052725
+        },
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {
+            "improvement_vs_first_percent": 70.0325,
+            "improvement_vs_previous_percent": 70.0325
+          },
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            3.7627022336031475,
+            4.315720883693888
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 3.984868758079553
+        }
+      ],
+      "problem": "ic:genus3-fold-picard",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.4703233730511327,
+      "latest": 1.4703233730511327,
+      "latest_derived": {},
+      "metric": "relation_row_speedup_nb18",
+      "points": [
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.46875,
+            1.4722222222222223
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 1.4703233730511327
+        }
+      ],
+      "problem": "ic:genus3-fold-picard",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.488496325125069,
+      "latest": 1.488496325125069,
+      "latest_derived": {},
+      "metric": "relation_row_speedup_nb21",
+      "points": [
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.4873949579831933,
+            1.49
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 1.488496325125069
+        }
+      ],
+      "problem": "ic:genus3-fold-picard",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.4977910747557754,
+      "latest": 1.4977910747557754,
+      "latest_derived": {},
+      "metric": "relation_row_speedup_nb24",
+      "points": [
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.4977409638554218,
+            1.497847919655667
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 1.4977910747557754
+        }
+      ],
+      "problem": "ic:genus3-fold-picard",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.499236627703649,
+      "latest": 1.499236627703649,
+      "latest_derived": {},
+      "metric": "relation_row_speedup_nb27",
+      "points": [
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.499222797927461,
+            1.499248120300752
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 1.499236627703649
         }
       ],
       "problem": "ic:genus3-fold-picard",
@@ -4486,14 +4682,19 @@
     {
       "better": "higher",
       "first": 0.9699931676419389,
-      "latest": 0.9699931676419389,
-      "latest_derived": {},
+      "latest": 1.0008885562375953,
+      "latest_derived": {
+        "improvement_vs_first_percent": 3.1851,
+        "improvement_vs_previous_percent": 3.1851
+      },
       "metric": "wall_speedup_nb18",
       "points": [
         {
           "commit": "a8e142465f63",
           "date": "2026-12-10",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
           "n": 3,
           "record": "20261210T0727Z-picard-fold-scaling",
           "reference": null,
@@ -4504,6 +4705,24 @@
           ],
           "summary": "Picard genus-3 plane-quartic fold: 120 selected verified runs; LA mulmod slope 1.33314 vs 1.37257 unfolded, but external-wall NOFOLD/FOLD ratios 0.9700, 1.0435, 0.6890, 0.5749 at 18/21/24/27 bits, so no end-to-end speedup. Original 27-bit cap refusals retained and disclosed with amendment. [pcc:unverified]",
           "value": 0.9699931676419389
+        },
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {
+            "improvement_vs_first_percent": 3.1851,
+            "improvement_vs_previous_percent": 3.1851
+          },
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9294364252641315,
+            1.060093824360669
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 1.0008885562375953
         }
       ],
       "problem": "ic:genus3-fold-picard",
@@ -4512,14 +4731,19 @@
     {
       "better": "higher",
       "first": 1.0435473166965619,
-      "latest": 1.0435473166965619,
-      "latest_derived": {},
+      "latest": 1.0083598798627555,
+      "latest_derived": {
+        "improvement_vs_first_percent": -3.3719,
+        "improvement_vs_previous_percent": -3.3719
+      },
       "metric": "wall_speedup_nb21",
       "points": [
         {
           "commit": "a8e142465f63",
           "date": "2026-12-10",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
           "n": 3,
           "record": "20261210T0727Z-picard-fold-scaling",
           "reference": null,
@@ -4530,6 +4754,24 @@
           ],
           "summary": "Picard genus-3 plane-quartic fold: 120 selected verified runs; LA mulmod slope 1.33314 vs 1.37257 unfolded, but external-wall NOFOLD/FOLD ratios 0.9700, 1.0435, 0.6890, 0.5749 at 18/21/24/27 bits, so no end-to-end speedup. Original 27-bit cap refusals retained and disclosed with amendment. [pcc:unverified]",
           "value": 1.0435473166965619
+        },
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {
+            "improvement_vs_first_percent": -3.3719,
+            "improvement_vs_previous_percent": -3.3719
+          },
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.982432893074373,
+            1.0401392165578147
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 1.0083598798627555
         }
       ],
       "problem": "ic:genus3-fold-picard",
@@ -4538,14 +4780,19 @@
     {
       "better": "higher",
       "first": 0.6889628874030737,
-      "latest": 0.6889628874030737,
-      "latest_derived": {},
+      "latest": 1.8126035804922527,
+      "latest_derived": {
+        "improvement_vs_first_percent": 163.0916,
+        "improvement_vs_previous_percent": 163.0916
+      },
       "metric": "wall_speedup_nb24",
       "points": [
         {
           "commit": "a8e142465f63",
           "date": "2026-12-10",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
           "n": 3,
           "record": "20261210T0727Z-picard-fold-scaling",
           "reference": null,
@@ -4556,6 +4803,24 @@
           ],
           "summary": "Picard genus-3 plane-quartic fold: 120 selected verified runs; LA mulmod slope 1.33314 vs 1.37257 unfolded, but external-wall NOFOLD/FOLD ratios 0.9700, 1.0435, 0.6890, 0.5749 at 18/21/24/27 bits, so no end-to-end speedup. Original 27-bit cap refusals retained and disclosed with amendment. [pcc:unverified]",
           "value": 0.6889628874030737
+        },
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {
+            "improvement_vs_first_percent": 163.0916,
+            "improvement_vs_previous_percent": 163.0916
+          },
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.7934763996262315,
+            1.8317016886996682
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 1.8126035804922527
         }
       ],
       "problem": "ic:genus3-fold-picard",
@@ -4564,14 +4829,19 @@
     {
       "better": "higher",
       "first": 0.5748768217739627,
-      "latest": 0.5748768217739627,
-      "latest_derived": {},
+      "latest": 3.483489938752378,
+      "latest_derived": {
+        "improvement_vs_first_percent": 505.9541,
+        "improvement_vs_previous_percent": 505.9541
+      },
       "metric": "wall_speedup_nb27",
       "points": [
         {
           "commit": "a8e142465f63",
           "date": "2026-12-10",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
           "n": 3,
           "record": "20261210T0727Z-picard-fold-scaling",
           "reference": null,
@@ -4582,6 +4852,24 @@
           ],
           "summary": "Picard genus-3 plane-quartic fold: 120 selected verified runs; LA mulmod slope 1.33314 vs 1.37257 unfolded, but external-wall NOFOLD/FOLD ratios 0.9700, 1.0435, 0.6890, 0.5749 at 18/21/24/27 bits, so no end-to-end speedup. Original 27-bit cap refusals retained and disclosed with amendment. [pcc:unverified]",
           "value": 0.5748768217739627
+        },
+        {
+          "commit": "304220c97622",
+          "date": "2026-12-10",
+          "derived": {
+            "improvement_vs_first_percent": 505.9541,
+            "improvement_vs_previous_percent": 505.9541
+          },
+          "n": 3,
+          "record": "20261210T0748Z-picard-fold-relations",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            2.929850988459932,
+            3.8254663210306306
+          ],
+          "summary": "Folded relation targets on Picard genus-3 plane quartics: 120/120 verified fresh-seed runs; external-wall BASELINE/REDUCED 1.0009, 1.0084, 1.8126, 3.4835 at 18/21/24/27 bits and fitted wall slope 0.28917 vs 0.45944. One candidate LA round in all 60 runs; four semantic replays match. Toy-regime measured speedup, not an asymptotic proof. [pcc:unverified]",
+          "value": 3.483489938752378
         }
       ],
       "problem": "ic:genus3-fold-picard",
