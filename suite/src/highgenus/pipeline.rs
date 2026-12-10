@@ -7066,6 +7066,70 @@ mod tests {
         }
     }
 
+    /// Coordinate/divisor-input evaluator used by the Picard speedup claims.
+    /// `Q` is arbitrary and no planted scalar is retained in the solver input.
+    #[allow(non_snake_case)]
+    fn eval_point(
+        E: &Prepared<SuperellipticCurve>,
+        G: &<SuperellipticCurve as JacobianGroup>::Elem,
+        Q: &<SuperellipticCurve as JacobianGroup>::Elem,
+    ) -> Result<BigUint, String> {
+        let n = E
+            .planted
+            .as_ref()
+            .map(|p| p.n.clone())
+            .ok_or("the control needs a prime subgroup")?;
+        let mut prep = E.clone();
+        prep.planted = Some(Planted {
+            d1: G.clone(),
+            d2: Q.clone(),
+            n,
+            k: None,
+        });
+        let mut recovered = None;
+        for reduced in [false, true] {
+            let params = RunParams {
+                fold_relations: reduced,
+                ..RunParams::default()
+            };
+            let report = super::run(prep.clone(), &params)?;
+            if report["index_calculus"]["verified"] != true {
+                return Err("the coordinate/divisor-input solve did not verify".into());
+            }
+            let k = report["index_calculus"]["recovered"]
+                .as_str()
+                .ok_or("missing recovered logarithm")?
+                .parse::<BigUint>()
+                .map_err(|e| e.to_string())?;
+            if recovered.as_ref().is_some_and(|old| old != &k) {
+                return Err("baseline and folded-relation evaluators disagree".into());
+            }
+            recovered = Some(k);
+        }
+        recovered.ok_or("no evaluator run".into())
+    }
+
+    #[test]
+    fn eval_point_exhausts_every_nonzero_picard_control_scalar() {
+        let mut spec = CurveSpec::new(Model::Picard);
+        spec.source = Some(Source::Supersingular);
+        spec.p = Some(BigUint::from(563u64));
+        spec.n_bits = (4, 12);
+        let AnyPrepared::Super(prep) = prepare(&spec).unwrap() else {
+            panic!("Picard uses the superelliptic engine");
+        };
+        let planted = prep.planted.clone().unwrap();
+        let n = planted.n.to_u64_digits();
+        assert_eq!(n.len(), 1);
+        let n = n[0];
+        assert_eq!(n, 47, "the exhaustive public control subgroup changed");
+        for d in 1..n {
+            let q = prep.curve.scalar_mul(&BigUint::from(d), &planted.d1);
+            let got = eval_point(&prep, &planted.d1, &q).unwrap();
+            assert_eq!(got, BigUint::from(d), "wrong logarithm at scalar {d}");
+        }
+    }
+
     #[test]
     fn random_classes_over_small_fields_are_generic() {
         // Large fields keep the base degree; F_3 at genus 30 needs degree 6

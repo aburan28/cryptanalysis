@@ -13,6 +13,11 @@
    "kind": "recompute",
    "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/VALIDATION.json",
    "sha256": "88f3ab9a5390613c66ddcd2ce74b038df7add614cd53f817ac4210e6a4550f19"
+  },
+  {
+   "kind": "recompute",
+   "path": "suite/src/highgenus/pipeline.rs",
+   "sha256": "b3a4bb8bb1361ccfec174d017a47015391b81f54d2245ed424765cd2171bd38c"
   }
  ],
  "schema": "pcc.claim/v1",
