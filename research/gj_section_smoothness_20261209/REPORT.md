@@ -107,17 +107,22 @@ The unique `r`-torsion lift of each `P in E(F_5)[r]` was found by exhaustive
 search over the kernel coset, then its canonical representative was factored.
 The table gives the number of lifts whose representative attains each
 closed-point degree (`0` means the zero divisor, i.e. `P = O`, `u = 1`).
+The `r = 3` row contributes only the identity lift, so there are three
+degree-0 entries per `m`.
 
-| m | degree 0 | degree 1 | degree 2 | degree >= 3 |
-|---:|---:|---:|---:|---:|
-| 2 | 3 | 10 | 0 | 0 |
-| 3 | 3 | 6 | 4 | 0 |
-| 4 | 3 | 6 | 4 | 0 |
+| m | degree 0 | degree 1 | degree 2 | degree 4 | degree 10 |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 3 | 10 | 0 | 0 | 0 |
+| 3 | 3 | 6 | 4 | 0 | 0 |
+| 4 | 3 | 6 | 4 | 0 | 0 |
+| 5 | 3 | 0 | 6 | 4 | 0 |
+| 6 | 3 | 6 | 0 | 0 | 4 |
 
-The four degree-2 cases are the 2-torsion lifts of `(1,0)` and `(4,0)` at
-`m = 3, 4` (for `m = 4`, `u = [1,0,3,0]` and `u = [1,0,2,0]`). Every
-`r`-torsion section representative on this curve has closed-point degree at
-most 2; none needs degree 3 or more. [pcc:unverified]
+The four degree-2 cases at `m = 3, 4` are the 2-torsion lifts of `(1,0)` and
+`(4,0)`. At `m = 5` the four order-4 lifts reach degree 4, and at `m = 6`
+they reach degree 10 (`u = [1,4,4,0,0,4]` and its conjugates). The low-degree
+behaviour is therefore **not uniform in `m`**: `degree <= 2` holds only for
+`m <= 4`. [pcc:unverified]
 
 ## Full kernel census under the same rule
 
@@ -181,10 +186,12 @@ normalized model satisfies `J_m[r] ~= E[r]`; the standard `k^*`-extended model
 does not, and carries an extra `mu_r(F_5)`. Any statement of the lead that uses
 `J_m[r] ~= E[r]` must specify the normalized quotient or a chosen splitting.
 
-The canonical representatives of the `r`-torsion sections are all of degree at
-most 2 on this toy curve, but the same rule applied to the whole kernel reaches
-degree 6. That is not evidence for a `1/d!` or Dickman density for the source's
-construction.
+The canonical representatives of the `r`-torsion sections have degree at most 2
+only for `m <= 4`; at `m = 5` they reach degree 4 and at `m = 6` degree 10. The
+same rule applied to the whole kernel already reaches degree 6 at `m = 4`.
+That is not evidence for a `1/d!` or Dickman density for the source's
+construction, and it also shows that the finite torsion piece is not uniformly
+low-degree.
 
 The density question is answered for the explicit rule in
 [DENSITY.md](DENSITY.md): the 1-smooth density is exactly
