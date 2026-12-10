@@ -68,30 +68,37 @@ q = sum_i n_i (v_i - v_O) mod ord(G)
 q x = -g mod ord(G),  where Q = x G.
 ```
 
-If `q` is invertible, the recovered candidate is accepted only after checking
-`[x]G = Q`. A target-free row is checked directly in the source group. A
-noninvertible target coefficient remains a valid relation row but is not a
-recovery. [pcc:unverified]
+The subgroup order is required to pass the existing Baillie--PSW test (exact
+below `2^64`, probable above it). Together with a nonidentity generator and
+`[n]G=O`, primality proves `ord(G)=n`, rather than merely proving that `n`
+annihilates `G`. Every nonzero target coefficient is therefore invertible.
+The recovered candidate is accepted only after checking `[x]G = Q`, which also
+proves target membership in `<G>`. A target-free row is checked directly in the
+source group. [pcc:unverified]
 
 ## Deterministic control
 
-The fixture uses the global curve `y^2 = x^3 - x + 1`, its reductions modulo
-67, `G=(0,1)` of order 18, and the coordinate-only target `Q=3G=(56,17)`. The
-three lifted points are `G`, `2G`, and `3G`; the chord origin through the first
-two is `-3G`. The exact lifted relation `(1,-2,1)` gives
+The fixture uses the global curve `y^2 = x^3 + 3x + 5`, its reduction modulo
+67, `G=(1,3)` of prime order 53, and the coordinate-only target
+`Q=3G=(4,58)`. The three lifted points are `G=(1,3)`, `2G=(-1,-1)`, and
+`3G=(4,-9)`; the chord origin through the first two is `-3G`. The exact lifted
+relation `(1,-2,1)` gives
 
 ```text
-(1+3) - 2(2+3) + (x+3) = x - 3 = 0 mod 18.
+(1+3) - 2(2+3) + (x+3) = x - 3 = 0 mod 53.
 ```
 
-The fixture repeats the lift to check that duplicate rows are retained and
-labelled without increasing the one-unknown relation rank. Negative controls
-replace a source linear form and a cubic coefficient; both must be rejected.
-[pcc:unverified]
+The fixture repeats the lift with nonprimitive but equivalent projective
+representatives to check canonicalization and that duplicate rows are retained
+and labelled without increasing the one-unknown relation rank. Negative
+controls cover a false source linear form, wrong cubic coefficient, zero
+modulus, a proper multiple of the generator order, an invalid origin pair, a
+wrong chord origin with distinct valid indices, unexpected infinity, and a
+malformed projective point at infinity. [pcc:unverified]
 
 ## Checks and observed control output
 
-On the branch build, `cargo test --release --lib xedni_solver` passed all seven
+On the branch build, `cargo test --release --lib xedni_solver` passed all eleven
 focused tests, and `cargo test --release --test icx` passed all 19 integration
 tests. `cargo build --release --bin ca-icx` succeeded. The CLI control processed
 both copies of the lift, certified eight exact relations (four per lift),

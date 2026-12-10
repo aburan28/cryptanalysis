@@ -35,6 +35,7 @@ use num_integer::Integer;
 use num_traits::{One, Signed, ToPrimitive, Zero};
 use serde::{Deserialize, Serialize};
 
+use crate::cryptanalysis::factoring::arith::is_probable_prime;
 use crate::cryptanalysis::lattice::lll_reduce_hp;
 use crate::cryptanalysis::xedni_lift::{
     collinear_point_triples, homogeneous_congruence_sublattice, integer_kernel_basis,
@@ -194,6 +195,8 @@ pub struct XedniRelationReport {
     pub recovered_discrete_log: Option<String>,
     /// True only when a recovered logarithm was checked as `[x]G = Q`.
     pub verified: bool,
+    /// Target membership in `<G>` is proved by the checked recovery, when one exists.
+    pub target_membership_verified: bool,
     pub work: XedniWorkAccounting,
 }
 
@@ -1117,6 +1120,23 @@ impl PrimeWeierstrass {
         (eg.gcd == BigInt::one()).then(|| eg.x.mod_floor(&self.p))
     }
 
+    fn reduce_projective_point(&self, point: &PlaneCubicPoint) -> Result<EcPoint, String> {
+        let z = point.coordinates[2].mod_floor(&self.p);
+        if z.is_zero() {
+            if !point.coordinates[0].mod_floor(&self.p).is_zero() {
+                return Err("lifted point at infinity is not the Weierstrass identity".into());
+            }
+            return Ok(EcPoint::Infinity);
+        }
+        let inverse = self
+            .inv_mod(&z)
+            .ok_or_else(|| "lifted point has noninvertible projective Z modulo p".to_string())?;
+        Ok(EcPoint::Affine(
+            (&point.coordinates[0] * &inverse).mod_floor(&self.p),
+            (&point.coordinates[1] * inverse).mod_floor(&self.p),
+        ))
+    }
+
     fn add(&self, p1: &EcPoint, p2: &EcPoint, ops: &mut u64) -> Result<EcPoint, String> {
         match (p1, p2) {
             (EcPoint::Infinity, q) => Ok(q.clone()),
@@ -1296,14 +1316,38 @@ impl SourceRelationAccumulator {
     }
 }
 
+fn check_chord_origin_reduction(
+    curve: &PrimeWeierstrass,
+    group: &PlaneCubicGroup,
+    source_points: &[EcPoint],
+    origin_pair: [usize; 2],
+    work: &mut u64,
+) -> Result<(), String> {
+    let expected_origin = match curve.add(
+        &source_points[origin_pair[0]],
+        &source_points[origin_pair[1]],
+        work,
+    )? {
+        EcPoint::Infinity => EcPoint::Infinity,
+        EcPoint::Affine(x, y) => EcPoint::Affine(x, (-y).mod_floor(&curve.p)),
+    };
+    if curve.reduce_projective_point(group.origin())? != expected_origin {
+        return Err("chord origin does not reduce to -(P_a + P_b) on the source curve".into());
+    }
+    Ok(())
+}
+
 /// Collect exact relations from direct Weierstrass-embedded plane-cubic lifts.
 ///
 /// Every input point is checked on the global cubic, reduced to its declared
 /// source point, and checked against its declared linear form `u_i G + v_i Q`.
 /// The chord origin is also reduced and checked.  Every output row comes from
 /// [`find_relations_modular_kernel_lll`]'s exact rational group certificate and
-/// induces `q*x = -g (mod ord(G))`.  If `q` is invertible, the candidate
-/// logarithm is accepted only after an independent `[x]G = Q` check.
+/// induces `q*x = -g (mod ord(G))`.  The subgroup order is required to be
+/// prime (the existing Baillie--PSW test is exact below `2^64` and probable
+/// above it), so every nonzero `q` is invertible; the resulting candidate is
+/// accepted only after an independent `[x]G = Q` check, which also proves
+/// target membership in `<G>`.  Target-free rows are checked directly.
 ///
 /// This is a relation decoder for supplied lifts, not a new lift sampler or a
 /// claim about natural relation yield.  JKSST-transformed cubics must first be
@@ -1313,11 +1357,19 @@ pub fn collect_xedni_weierstrass_relations(
     config: &XedniRelationConfig,
 ) -> Result<XedniRelationReport, String> {
     let p = parse_dec(&config.modulus, "modulus")?;
+    if p <= BigInt::from(3) {
+        return Err("modulus must exceed 3".into());
+    }
     let a = parse_dec(&config.a, "a")?.mod_floor(&p);
     let b = parse_dec(&config.b, "b")?.mod_floor(&p);
     let n = parse_dec(&config.subgroup_order, "subgroup_order")?;
-    if p <= BigInt::from(3) || n <= BigInt::from(3) {
-        return Err("modulus and subgroup_order must exceed 3".into());
+    if n <= BigInt::from(3) {
+        return Err("subgroup_order must exceed 3".into());
+    }
+    if !is_probable_prime(n.magnitude()) {
+        return Err(
+            "subgroup_order must be prime so that a nonidentity generator has exact order n".into(),
+        );
     }
     if config.lifts.is_empty() {
         return Err("at least one supplied lift is required".into());
@@ -1366,23 +1418,6 @@ pub fn collect_xedni_weierstrass_relations(
         BigInt::zero(),
         b,
     ];
-
-    let reduce_to_source = |point: &PlaneCubicPoint| -> Result<EcPoint, String> {
-        let z = point.coordinates[2].mod_floor(&p);
-        if z.is_zero() {
-            if !point.coordinates[0].mod_floor(&p).is_zero() {
-                return Err("lifted point at infinity is not the Weierstrass identity".into());
-            }
-            return Ok(EcPoint::Infinity);
-        }
-        let inverse = curve
-            .inv_mod(&z)
-            .ok_or_else(|| "lifted point has noninvertible projective Z modulo p".to_string())?;
-        Ok(EcPoint::Affine(
-            (&point.coordinates[0] * &inverse).mod_floor(&p),
-            (&point.coordinates[1] * inverse).mod_floor(&p),
-        ))
-    };
 
     let mut accumulator = SourceRelationAccumulator::default();
     let mut relations = Vec::new();
@@ -1458,7 +1493,7 @@ pub fn collect_xedni_weierstrass_relations(
         let mut source_points = Vec::with_capacity(point_count);
         let mut source_forms = Vec::with_capacity(point_count);
         for index in 0..point_count {
-            let reduced = reduce_to_source(&points[index])?;
+            let reduced = curve.reduce_projective_point(&points[index])?;
             let source = EcPoint::Affine(
                 parse_dec(&lift.source_points[index][0], "source point x")?.mod_floor(&p),
                 parse_dec(&lift.source_points[index][1], "source point y")?.mod_floor(&p),
@@ -1491,19 +1526,14 @@ pub fn collect_xedni_weierstrass_relations(
             source_points.push(source);
             source_forms.push((u, v));
         }
-        let expected_origin = match curve.add(
-            &source_points[origin_a],
-            &source_points[origin_b],
+        check_chord_origin_reduction(
+            &curve,
+            &group,
+            &source_points,
+            lift.origin_pair,
             &mut work.source_group_ops,
-        )? {
-            EcPoint::Infinity => EcPoint::Infinity,
-            EcPoint::Affine(x, y) => EcPoint::Affine(x, (-y).mod_floor(&p)),
-        };
-        if reduce_to_source(group.origin())? != expected_origin {
-            return Err(format!(
-                "lift {lift_index}: chord origin does not reduce to -(P_a + P_b) on the source curve"
-            ));
-        }
+        )
+        .map_err(|error| format!("lift {lift_index}: {error}"))?;
 
         let search = find_relations_modular_kernel_lll(
             &coefficients,
@@ -1550,17 +1580,19 @@ pub fn collect_xedni_weierstrass_relations(
                 }
             } else {
                 let inverse = q.extended_gcd(&n);
-                if inverse.gcd == BigInt::one() {
-                    let candidate = (&rhs * inverse.x).mod_floor(&n);
-                    if curve.scalar_mul(&candidate, &generator, &mut work.source_group_ops)?
-                        != target
-                    {
-                        return Err(format!(
-                            "lift {lift_index}: recovered target logarithm failed [x]G = Q"
-                        ));
-                    }
-                    recovered_discrete_log.get_or_insert(candidate);
+                if inverse.gcd != BigInt::one() {
+                    return Err(
+                        "internal error: nonzero target coefficient is not invertible modulo the prime subgroup order"
+                            .into(),
+                    );
                 }
+                let candidate = (&rhs * inverse.x).mod_floor(&n);
+                if curve.scalar_mul(&candidate, &generator, &mut work.source_group_ops)? != target {
+                    return Err(format!(
+                        "lift {lift_index}: recovered target logarithm failed [x]G = Q"
+                    ));
+                }
+                recovered_discrete_log.get_or_insert(candidate);
             }
             let (duplicate, independent) = accumulator.insert(&q, &rhs, &n);
             relations.push(XedniSourceRelation {
@@ -1598,6 +1630,7 @@ pub fn collect_xedni_weierstrass_relations(
         lift_reports,
         recovered_discrete_log: recovered_discrete_log.map(|value| value.to_string()),
         verified,
+        target_membership_verified: verified,
         work,
     })
 }
@@ -2381,6 +2414,7 @@ mod tests {
         assert_eq!(report.lifts_processed, 2);
         assert_eq!(report.relation_rank, 1);
         assert!(report.verified);
+        assert!(report.target_membership_verified);
         assert_eq!(report.recovered_discrete_log.as_deref(), Some("3"));
         let target_rows: Vec<_> = report
             .relations
@@ -2388,7 +2422,7 @@ mod tests {
             .filter(|row| row.scalars == [1, -2, 1])
             .collect();
         assert_eq!(target_rows.len(), 2);
-        assert_eq!(target_rows[0].generator_coefficient, "15");
+        assert_eq!(target_rows[0].generator_coefficient, "50");
         assert_eq!(target_rows[0].target_coefficient, "1");
         assert_eq!(target_rows[0].right_hand_side, "3");
         assert!(target_rows[0].independent);
@@ -2413,5 +2447,80 @@ mod tests {
         config.lifts[0].coefficients[7] = "0".into();
         let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
         assert!(error.contains("cubic coefficient 7"), "{error}");
+    }
+
+    #[test]
+    fn relation_collection_rejects_zero_modulus_without_panicking() {
+        let mut config = relation_config();
+        config.modulus = "0".into();
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("modulus must exceed 3"), "{error}");
+    }
+
+    #[test]
+    fn relation_collection_rejects_a_proper_multiple_of_the_generator_order() {
+        let mut config = relation_config();
+        config.subgroup_order = "106".into();
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("subgroup_order must be prime"), "{error}");
+    }
+
+    #[test]
+    fn relation_collection_rejects_invalid_origin_and_infinity_inputs() {
+        let mut config = relation_config();
+        config.lifts.truncate(1);
+        config.lifts[0].origin_pair = [0, 0];
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("origin_pair"), "{error}");
+
+        let mut config = relation_config();
+        config.lifts.truncate(1);
+        config.lifts[0].points[0] = ["0".into(), "1".into(), "0".into()];
+        let error = collect_xedni_weierstrass_relations(&config).unwrap_err();
+        assert!(error.contains("does not reduce"), "{error}");
+    }
+
+    #[test]
+    fn chord_origin_and_malformed_infinity_controls_cover_reduction_errors() {
+        let config = relation_config();
+        let curve = PrimeWeierstrass {
+            p: BigInt::from(67),
+            a: BigInt::from(3),
+            b: BigInt::from(5),
+        };
+        let coefficients: Vec<BigInt> = config.lifts[0]
+            .coefficients
+            .iter()
+            .map(|value| value.parse().unwrap())
+            .collect();
+        let points: Vec<PlaneCubicPoint> = config.lifts[0]
+            .points
+            .iter()
+            .map(|point| {
+                PlaneCubicPoint::new([
+                    point[0].parse().unwrap(),
+                    point[1].parse().unwrap(),
+                    point[2].parse().unwrap(),
+                ])
+                .unwrap()
+            })
+            .collect();
+        let source_points: Vec<EcPoint> = config.lifts[0]
+            .source_points
+            .iter()
+            .map(|point| EcPoint::Affine(point[0].parse().unwrap(), point[1].parse().unwrap()))
+            .collect();
+        let wrong_origin = PlaneCubicGroup::new(coefficients, points[2].clone()).unwrap();
+        let mut ops = 0;
+        let error =
+            check_chord_origin_reduction(&curve, &wrong_origin, &source_points, [0, 1], &mut ops)
+                .unwrap_err();
+        assert!(error.contains("chord origin does not reduce"), "{error}");
+
+        let malformed_infinity = PlaneCubicPoint::new([1.into(), 1.into(), 0.into()]).unwrap();
+        let error = curve
+            .reduce_projective_point(&malformed_infinity)
+            .unwrap_err();
+        assert!(error.contains("not the Weierstrass identity"), "{error}");
     }
 }

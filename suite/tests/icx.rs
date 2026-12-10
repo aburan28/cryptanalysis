@@ -236,7 +236,7 @@ fn xedni_relations_cli_exports_certified_source_rows_and_recovers_coordinate_tar
         .iter()
         .find(|row| row["scalars"] == serde_json::json!([1, -2, 1]))
         .expect("target-bearing relation");
-    assert_eq!(target_row["generator_coefficient"], "15");
+    assert_eq!(target_row["generator_coefficient"], "50");
     assert_eq!(target_row["target_coefficient"], "1");
     assert_eq!(target_row["right_hand_side"], "3");
     assert_eq!(target_row["independent"], true);
