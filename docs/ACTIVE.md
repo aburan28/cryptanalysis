@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Wall-time tuning of the prime-field MITM index-calculus pair-table build (`ca-icx run ... --oracle mitm`, pure speed, no math change): profile and optimize the Montgomery batch-inversion setup hot path in `ic_boundary/prime_batch.rs` (dominant `setup_ns`), holding every integer cost count (GAE fingerprint) byte-identical and `all_verified` true; A/B wall measurements + `bench.record/v1` per iteration (Claude Code, started 2026-12-09, branch claude/ic-prime-mitm-setup-perf-20261209, PR pending) [pcc:unverified]
+- [ ] Wall-time tuning of the prime-field MITM index-calculus pair-table build (`ca-icx run ... --oracle mitm`, pure speed, no math change): profile and optimize the Montgomery batch-inversion setup hot path in `ic_boundary/prime_batch.rs` (dominant `setup_ns`), holding every integer cost count (GAE fingerprint) byte-identical and `all_verified` true; A/B wall measurements + `bench.record/v1` per iteration (Claude Code, started 2026-12-09, branch claude/ic-prime-mitm-setup-perf-20261209, PR #2560) [pcc:unverified]
 
 - [x] Correct the weighted coefficient product in the Track 16 report (Codex, started 2026-12-09, branch codex/track16-weight-product-erratum, PR #2556).
 
