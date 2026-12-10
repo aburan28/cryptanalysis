@@ -171,12 +171,51 @@ So a smoothness density can only be stated after fixing the representative
 rule or the sampling law.  No class-invariant `1/d!` statement follows from
 the group-theoretic section alone.
 
+## Curve dependence and the 2-torsion floor
+
+For `E : y^2 = x^3 + a x + b` and `t = x/y`,
+
+```
+div(t) = O + (zeros of x) - (2-torsion),
+```
+
+and the canonical representative is `D = P - O + div(t * U_u)`.  Its support
+therefore contains the 2-torsion closed points.  If `x^3 + a x + b` has an
+irreducible factor of degree `e`, every nonzero representative has a closed
+point of degree `e`, so it is not `B`-smooth for `B < e`, for every `u` and
+every `P`.  Only the zero divisor is exempt.
+
+This is a floor set by the curve, not by the section.  Full rational 2-torsion
+is rare:
+
+| q | (1,1,1) | (1,2) | (3) | total curves |
+|---:|---:|---:|---:|---:|
+| 5 | 2 | 10 | 8 | 20 |
+| 7 | 5 | 21 | 16 | 42 |
+| 11 | 15 | 55 | 40 | 110 |
+| 13 | 22 | 78 | 56 | 156 |
+
+`y^2 = x^3 - x` over `F_5` has `(1,1,1)`, which is why the toy census could
+reach degree 1 and 2.  On `y^2 = x^3 + x + 1` over `F_5` the 2-torsion is a
+single degree-3 closed point, so no nonzero representative is even 2-smooth.
+On `y^2 = x^3 + 6` over `F_7` the 2-torsion is `(1,1,1)` with `b != 0`, so
+full rational 2-torsion is not exclusive to `b = 0`.
+
+Consequently the `1/d!` question has no curve-independent answer: the density
+is zero below the 2-torsion degree, and the toy curve is a special curve where
+that degree is 1.  A different representative rule could avoid the 2-torsion
+support, but then it is a different representative and the density must be
+recomputed for it. [pcc:unverified]
+
 ## Conclusion
 
 For the explicit canonical rule `U_u = sum u_k t^k` with a uniform kernel
-sample, the 1-smooth density is exactly `C(|G|+d,d)/q^d`, asymptotic to
-`(1/2)^d/d!`, not `1/d!`.  The `1/d!` count is the complete-splitting density
-of `P_u`, and it coincides with 1-smoothness on this curve only at `q=5`.
+sample on `y^2 = x^3 - x`, the 1-smooth density is exactly
+`C(|G|+d,d)/q^d`, asymptotic to `(1/2)^d/d!`, not `1/d!`.  The `1/d!` count is
+the complete-splitting density of `P_u`, and it coincides with 1-smoothness on
+this curve only at `q=5`.  The curve is special: it has full rational
+2-torsion, and on a curve with irreducible 2-torsion the canonical
+representative is never 1-smooth, so the density is zero rather than `1/d!`.
 For any other section the density is representative-dependent; the source's
 missing rule is therefore not a gap in the mathematics but a necessary input,
 and the claimed `1/d!` cannot be a class invariant. [pcc:unverified]
