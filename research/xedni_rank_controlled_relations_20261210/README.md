@@ -1,8 +1,7 @@
 # Do higher-rank curves make Xedni lifting easier?
 
-Date: 2026-12-10. Tracking: draft PR isogeny-labs/cryptanalysis#2565.
-PR #2561 merged its tracking-only commit before this content; parent PR #2559
-has merged.
+Date: 2026-12-10. Tracking: draft PR isogeny-labs/cryptanalysis#2567.
+PRs #2559 and #2565 merged the supplied-lift interface and initial rank panel.
 
 Status: deterministic mathematical controls, not a natural-frequency panel,
 independence proof, or performance claim. [pcc:unverified]
@@ -23,6 +22,7 @@ The LMFDB curve pages supplied the displayed generators. [pcc:unverified]
 
 | Control | LMFDB label | Rank / analytic rank | Global equation | Selected points |
 |---|---|---:|---|---|
+| Rank 0 | `32.a3` | 0 / 0 | `y^2 = x^3 - x` | order-two torsion generators `(0,0)`, `(1,0)` |
 | Rank 1 | `92.a1` | 1 / 1 | `y^2 = x^3 - x + 1` | `(0,1)`, `2G=(2,-7,8)` projectively, and `3G=(56,419)` projectively |
 | Rank 2 | `389.a1` | 2 / 2 | `y^2 + y = x^3 + x^2 - 2x` | displayed generators `(0,0)`, `(1,0)` |
 | Rank 3 | `5077.a1` | 3 / 3 | `y^2 + y = x^3 - 7x + 6` | displayed generators `(1,0)`, `(2,0)`, `(0,2)` |
@@ -30,7 +30,9 @@ The LMFDB curve pages supplied the displayed generators. [pcc:unverified]
 The rank-1 point `(0,1)` is a nonidentity point on the LMFDB curve, not the
 generator displayed by LMFDB. The selected rank-1 points are its first three
 multiples. All equations are converted explicitly to the ten-term homogeneous
-plane-cubic coefficient order used by the Rust implementation.
+plane-cubic coefficient order used by the Rust implementation. The rank-0 curve
+has torsion `Z/2 x Z/2`; its selected points have order two and supply a
+torsion-only boundary, not a free Mordell--Weil relation source.
 [pcc:unverified]
 
 ## Method and controls
@@ -45,19 +47,22 @@ measurements on each global cubic:
    LLL candidate generation, auxiliary-prime screens, and exact rational
    plane-cubic group-law certification on the selected points and chord origin.
 
-The rank-1 multiples provide a positive relation control. The rank-2 and rank-3
-sets are the LMFDB-displayed generators. A zero relation count describes only
+The rank-1 multiples provide a positive free-group relation control. The rank-0
+order-two points are checked directly by scalar multiplication, with a
+wrong-order mutation rejected. The rank-2 and rank-3 sets are the
+LMFDB-displayed generators. A zero relation count describes only
 the candidates produced by this bounded extractor; it is not a new proof of
 independence. An off-curve mutation must be rejected. [pcc:unverified]
 
 ## Outcome
 
-The box counts increase across these particular examples: 6, 8, and 11 for
-ranks 1, 2, and 3. Exact relation certification finds four relations on the
-rank-1 selected multiples; the bounded searches return zero relations for the
-rank-2 and rank-3 generator sets. Thus more small points in these examples do not translate into
-more certified relations. Three selected examples establish no asymptotic rate.
-[pcc:unverified]
+The box counts are 3, 6, 8, and 11 for ranks 0, 1, 2, and 3. The rank-0
+order-two points pass direct `[2]P=O` certificates; the bounded relation search
+returns zero rows for that control. Exact relation certification finds four
+relations on the rank-1 selected multiples; the bounded searches return zero
+relations for the rank-2 and rank-3 generator sets. Thus more small points in
+these examples do not translate into more certified free-group relations. Four
+selected examples establish no asymptotic rate. [pcc:unverified]
 
 These controls illustrate why high rank is not by itself a Xedni advantage.
 They do not isolate a causal rank effect: the rank-1 row uses dependent
@@ -68,10 +73,30 @@ high-rank construction would need a separate, checkable mechanism that forces
 selected-point dependence without consuming the added degrees of freedom.
 [pcc:unverified]
 
+Rank 0 is not a free-group shortcut: every rational point is torsion, so its
+relations are finite-order identities. They can be useful as correctness
+controls but do not supply the varying free relations sought by Xedni.
+[pcc:unverified]
+
+## Could an auxiliary curve yield more relations?
+
+Yes, but only with an explicit verified transport of the auxiliary points and
+relations back to the source DLP. A relation on an unrelated auxiliary curve
+has no source meaning. Moreover, isogeny preserves Mordell--Weil rank, so an
+isogenous auxiliary curve cannot supply a higher-rank shortcut. The selection
+metric must be certified useful-relation yield per charged cost, not rank or
+point count alone. [pcc:unverified]
+
+The existing M5 isogeny-neighbor lead therefore remains a map-and-cost question:
+retain the explicit isogeny and dual, transport every selected point, verify the
+source relation, and charge enumeration and transport. No auxiliary curve is
+promoted by this rank panel. [pcc:unverified]
+
 ## Implementation and limits
 
 `suite/src/cryptanalysis/xedni_solver.rs` adds `run_xedni_rank_control`, typed
-inputs, per-curve counts, exact relation certificates, and work accounting.
+inputs, optional rational-torsion metadata, direct selected-point order checks,
+per-curve counts, exact relation certificates, and work accounting.
 `suite/src/cli/tools/icx.rs` exposes the control as `xedni-rank-control`.
 Unit and CLI integration controls cover the counts, the exact non-collinear
 rank-1 certificate `(1,-2,1)`, a non-origin off-curve reject, and a separate
@@ -90,7 +115,7 @@ selector with held-out controls. High-rank selection alone is not promoted.
 
 ## Validation
 
-At commit `5f705661c1a9092088ef3fdd07edd1e2af02fb55`, the release `ca-icx`
+On the final branch build, the release `ca-icx`
 build passed, all 12 Xedni solver tests passed, and all 20 `icx` integration
 tests passed. The research and artifact gates passed, and report/session-log
 prose lint was clean. Strict Clippy remained red on 31 pre-existing diagnostics
@@ -99,6 +124,7 @@ in unrelated modules; no changed Xedni file was named. [pcc:unverified]
 ## Sources checked
 
 - LMFDB local `ec_q` index and curve pages:
+  `https://www.lmfdb.org/EllipticCurve/Q/32/a/3`,
   `https://www.lmfdb.org/EllipticCurve/Q/92/a/1`,
   `https://www.lmfdb.org/EllipticCurve/Q/389/a/1`, and
   `https://www.lmfdb.org/EllipticCurve/Q/5077/a/1` (rank, analytic rank,
