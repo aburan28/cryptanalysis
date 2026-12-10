@@ -3996,6 +3996,11 @@ pub struct RunParams {
     /// (`--no-fold` turns it off). Ignored with a reduced factor base or
     /// large primes.
     pub fold: bool,
+    /// Size line-relation collection at twice the folded representative columns
+    /// plus the extra margin (`--fold-relations`), rather than the unfolded
+    /// factor base. The factor two covers the rank deficit seen in the
+    /// historical one-round controls. Off by default.
+    pub fold_relations: bool,
     /// Pohlig–Hellman solves a prime `q < 2^ph_bsgs_bits` (or `q < 5`) by
     /// baby-step giant-step, a larger one by a sub-run of the asked methods.
     pub ph_bsgs_bits: u32,
@@ -4094,6 +4099,7 @@ impl Default for RunParams {
             reuse_log: None,
             progress_seconds: 0.0,
             fold: true,
+            fold_relations: false,
             ph_bsgs_bits: PH_BSGS_BITS,
             wiedemann: false,
             weight_cap: 0,
@@ -5249,6 +5255,11 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         } else {
             None
         };
+        if params.fold_relations {
+            if let Some(plan) = &fold_plan {
+                target_now = 2 * plan.reps + params.extra;
+            }
+        }
         // Fast parallel walk (hyperelliptic over small binary fields) and
         // its relation checkpoint.
         let fast_params = FastWalkParams {
