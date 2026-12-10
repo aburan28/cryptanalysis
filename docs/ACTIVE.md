@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Extend elliptic-curve xedni point lifting to collect, reduce, and verify relations (OpenCode, started 2026-12-09, branch opencode/xedni-lift-relations-20261209).
+- [ ] Extend elliptic-curve xedni point lifting to collect, reduce, and verify relations (OpenCode, started 2026-12-09, branch opencode/xedni-lift-relations-20261209, PR #2559).
 
 - [x] Correct the weighted coefficient product in the Track 16 report (Codex, started 2026-12-09, branch codex/track16-weight-product-erratum, PR #2556).
 

@@ -2,13 +2,15 @@
 
 - **Status:** `open`
 - **Kind:** proved obstruction (paper, not machine-checked) and empirical
-  bottleneck (measured decoding rate)
+  bottleneck (measured decoding rate) [pcc:unverified]
 - **Affected work:** lead L2 of `research/relation_leads_20261202/`
   (isogeny-labs/cryptanalysis#2227); the "shared factor-base decomposition"
   hypothesis in `research/xedni_scaling_20261118/README.md`; Theorem X remark
-  (b) in crypto `research/prime_leads_chase_20261113/L4-lifting/PROOF.md`
+  (b) in crypto `research/prime_leads_chase_20261113/L4-lifting/PROOF.md`;
+  supplied-lift relation-row interface in
+  `research/xedni_lift_relations_20261209/` (PR #2559)
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-03
+- **Last updated:** 2026-12-09
 
 ## Problem
 
@@ -21,7 +23,7 @@ line relations that are visible mod p.
 integer abscissae in [0, ⌈√p⌉); 2,000 lift draws per p, which are 683, 1,289, 1,831, 1,938, 1,989 and 1,998 distinct curves (9,728 of 12,000; corrected 2026-12-03).
 
 **Original question:** can lifts be harvested for factor-base relations,
-rather than for one-shot solves?
+rather than for one-shot solves? [pcc:unverified]
 
 ## Evidence and uncertainty
 
@@ -39,6 +41,7 @@ rather than for one-shot solves?
     gave 1.5e-3 per lift, which treated repeated draws as independent.
   - Positive controls: 20/20 per prime. Replay: identical.
 - **Derived or proved:** Theorem X′ (`l2_lift_harvest/THEOREM_X_PRIME.md`).
+  [pcc:unverified]
   - **Hypotheses:** H1 and C = (γ_S ρ₀)^{S/2} < q.
   - **Conclusion:** the F_q-span of all relations from (S, ρ₀)-bounded lifts
     lies in the span of the short relations R_F(C, S) that hold in G_q.
@@ -66,7 +69,7 @@ rather than for one-shot solves?
   non-collinear relations (not spanned by lines or conics mod p), at a
   per-lift rate that does not fall with p. Acceptance: slope ≥ −0.5 in
   log p over b = 10..20, at least 5 such relations at b ≥ 16, every
-  relation verified over Q and mod p.
+  relation verified over Q and mod p. [pcc:unverified]
 - [ ] Or a proof that the height ratio of such lifts is bounded below by a
   power of p, which would close the route.
 
@@ -99,3 +102,9 @@ rho would remain to be measured.
   - the upper bound recomputed per distinct curve.
 
   The conclusion is unchanged.
+- **2026-12-09:** PR #2559 adds a Rust/CLI interface that verifies supplied
+  direct Weierstrass lifts and exports their exact source relation rows across
+  batches. Its deterministic rank-one control recovers a coordinate-only
+  target, but it is not a fixed-factor-base rank ≥ 3 harvest and provides no
+  new yield evidence. The next discriminating step above remains open.
+  [pcc:unverified]
