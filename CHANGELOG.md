@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.62](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.61...cryptanalysis-v0.1.62) (2026-12-10)
+
+
+### Features
+
+* size folded Picard relation collection ([179f112](https://github.com/isogeny-labs/cryptanalysis/commit/179f1124e92681bd5e4d2c1278a83aa7257a0aac))
+
 ## [0.1.61](https://github.com/isogeny-labs/cryptanalysis/compare/cryptanalysis-v0.1.60...cryptanalysis-v0.1.61) (2026-12-10)
 
 
