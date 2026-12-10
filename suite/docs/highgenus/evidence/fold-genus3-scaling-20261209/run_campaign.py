@@ -25,7 +25,7 @@ def command_text(argv) -> str:
     return subprocess.run(argv, capture_output=True, text=True, check=True).stdout.strip()
 
 
-def environment(root: Path, binary: Path, seeds_path: Path) -> dict:
+def environment(root: Path, binary: Path, seeds_path: Path, amendment: Path | None = None) -> dict:
     cpu = None
     cpuinfo = Path("/proc/cpuinfo")
     if cpuinfo.exists():
@@ -43,6 +43,7 @@ def environment(root: Path, binary: Path, seeds_path: Path) -> dict:
         "binary_sha256": sha256(binary),
         "seeds_sha256": sha256(seeds_path),
         "prereg_sha256": sha256(Path(__file__).with_name("PREREG.md")),
+        "amendment_sha256": sha256(amendment.resolve()) if amendment else None,
         "cargo_lock_sha256": sha256(root / "suite" / "Cargo.lock"),
         "rustc": command_text(["rustc", "--version"]),
         "cargo": command_text(["cargo", "--version"]),
@@ -56,7 +57,7 @@ def environment(root: Path, binary: Path, seeds_path: Path) -> dict:
     }
 
 
-def invoke(binary: Path, cell: dict, arm: str, timeout: int) -> dict:
+def invoke(binary: Path, cell: dict, arm: str, timeout: int, fb_cap: int | None = None) -> dict:
     argv = [
         str(binary), "hec", "run", "--model", "picard", "--source", "jacobi",
         "--n-bits", f"{cell['requested_nbits']},56",
@@ -65,6 +66,8 @@ def invoke(binary: Path, cell: dict, arm: str, timeout: int) -> dict:
     ]
     if arm == "nofold":
         argv.append("--no-fold")
+    if fb_cap is not None:
+        argv.extend(["--fb-cap", str(fb_cap)])
     started = dt.datetime.now(dt.timezone.utc).isoformat()
     t0 = time.monotonic_ns()
     timed_out = False
@@ -102,15 +105,21 @@ def metrics(row: dict) -> dict:
     try:
         ic = report["index_calculus"]
         la = report["linear_algebra"]
-        fold = report["fold"]
+        factor_base_size = report["factor_base"]["size"]
+        matrix_columns = la["stats"]["columns_in"]
+        # Current reports have no top-level `fold` object. The unfolded arm
+        # sends every factor-base column to LA; folding is witnessed by the
+        # smaller input matrix, not by the requested arm label.
+        fold_applied = matrix_columns < factor_base_size
         return {
             "verified": ic["verified"] is True,
             "status": report.get("status"),
             "n": report["group"]["n"],
             "n_bits": report["group"]["n_bits"],
-            "factor_base_size": report["factor_base"]["size"],
-            "fold_applied": fold["applied"],
-            "representative_columns": fold.get("representative_columns"),
+            "factor_base_size": factor_base_size,
+            "fold_applied": fold_applied,
+            "matrix_columns": matrix_columns,
+            "representative_columns": matrix_columns if fold_applied else None,
             "ic_group_ops": ic["group_ops"],
             "la_mulmods": la["stats"]["mulmods"],
             "la_seconds": la["seconds"],
@@ -127,6 +136,9 @@ def main() -> None:
     ap.add_argument("--seeds", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--timeout", type=int, default=300)
+    ap.add_argument("--only-nbits", type=int)
+    ap.add_argument("--fb-cap", type=int)
+    ap.add_argument("--amendment", type=Path)
     args = ap.parse_args()
     root = Path.cwd()
     binary = args.binary.resolve()
@@ -136,11 +148,15 @@ def main() -> None:
     seeds = json.loads(seeds_path.read_text())
     if seeds["study"] != STUDY or seeds["schema"] != "picard-fold-scaling-seeds/v1":
         raise SystemExit("wrong seed manifest")
-    env = environment(root, binary, seeds_path)
+    if args.only_nbits is not None:
+        seeds["cells"] = [c for c in seeds["cells"] if c["requested_nbits"] == args.only_nbits]
+        if not seeds["cells"]:
+            raise SystemExit("no cells selected")
+    env = environment(root, binary, seeds_path, args.amendment)
     env_path = out / "environment.json"
     if env_path.exists():
         old = json.loads(env_path.read_text())
-        for key in ("source_commit", "binary_sha256", "seeds_sha256", "prereg_sha256", "cargo_lock_sha256"):
+        for key in ("source_commit", "binary_sha256", "seeds_sha256", "prereg_sha256", "amendment_sha256", "cargo_lock_sha256"):
             if old[key] != env[key]:
                 raise SystemExit(f"resume identity mismatch: {key}")
     else:
@@ -161,7 +177,7 @@ def main() -> None:
                     key = (cell["requested_nbits"], cell["replicate"], rep, arm)
                     if key in done:
                         continue
-                    result = invoke(binary, cell, arm, args.timeout)
+                    result = invoke(binary, cell, arm, args.timeout, args.fb_cap)
                     row = {
                         "schema": "picard-fold-scaling-run/v1",
                         "study": STUDY,
@@ -170,6 +186,7 @@ def main() -> None:
                         "replicate_index": cell["replicate_index"],
                         "repetition": rep,
                         "arm": arm,
+                        "fb_cap": args.fb_cap,
                         **result,
                     }
                     row["metrics"] = metrics(row)

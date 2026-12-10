@@ -25,11 +25,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("raw", type=Path)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--amendment", type=Path)
     args = ap.parse_args()
     rows = [json.loads(line) for line in args.raw.read_text().splitlines()]
+    amended = [json.loads(line) for line in args.amendment.read_text().splitlines()] if args.amendment else []
     results = []
-    for arm in ("fold", "nofold"):
-        original = next(r for r in rows if r["requested_nbits"] == 21 and r["replicate"] == "r0" and r["repetition"] == 0 and r["arm"] == arm)
+    cases = [(21, rows)] + ([(27, amended)] if amended else [])
+    for nbits, source in cases:
+      for arm in ("fold", "nofold"):
+        original = next(r for r in source if r["requested_nbits"] == nbits and r["replicate"] == "r0" and r["repetition"] == 0 and r["arm"] == arm)
         proc = subprocess.run(original["argv"], capture_output=True, text=True, timeout=300)
         try:
             report = json.loads(proc.stdout)
@@ -38,6 +42,7 @@ def main():
         expected = scrub(original["report"])
         actual = scrub(report)
         results.append({
+            "requested_nbits": nbits,
             "arm": arm,
             "argv": original["argv"],
             "exit": proc.returncode,

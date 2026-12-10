@@ -6,6 +6,8 @@ import math
 from pathlib import Path
 import statistics as st
 
+from run_campaign import metrics as extract_metrics
+
 METRICS = ("external_wall_seconds", "engine_seconds_total", "ic_group_ops", "la_mulmods")
 
 
@@ -87,6 +89,12 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     rows = [json.loads(line) for line in args.raw.read_text().splitlines()]
+    # The raw reports are immutable. Recompute derived metrics with the fixed
+    # schema adapter so early rows retain their evidence even if their cached
+    # metrics used the historical top-level `fold` field.
+    for row in rows:
+        if isinstance(row.get("report"), dict):
+            row["metrics"] = extract_metrics(row)
     sizes = sorted(set(r["requested_nbits"] for r in rows))
     replicates = sorted(set(r["replicate"] for r in rows))
     cells = {}
