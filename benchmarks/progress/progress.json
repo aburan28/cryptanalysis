@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261209T0000Z-hec-fq2-fastplaces",
+  "latest_record": "20261210T0445Z-prime-mitm-setup-wall",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 58,
+    "measured": 59,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -6689,6 +6689,75 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.0143,
+      "latest": 1.0143,
+      "latest_derived": {},
+      "metric": "h1_tuned_over_baseline_min_ratio",
+      "points": [
+        {
+          "commit": "518f099355bd",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": null,
+          "record": "20261210T0445Z-prime-mitm-setup-wall",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Baseline wall for the prime MITM pair-table setup build (secp256k1 20-bit analogue, size=256, mitm). H1 (remove flush_pairs temp-buffer round-trip) is performance-neutral (interleaved A/B min ratio ~1.01, within ~3% noise) with a byte-identical integer-count fingerprint 34e44f9b61d5778f; rejected. Engine unchanged; null result. Raw S3 upload deferred (no AWS creds).",
+          "value": 1.0143
+        }
+      ],
+      "problem": "prime-ic-pair-table-setup-wall",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.001967712,
+      "latest": 0.001967712,
+      "latest_derived": {},
+      "metric": "setup_wall_median_baseline",
+      "points": [
+        {
+          "commit": "518f099355bd",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": null,
+          "record": "20261210T0445Z-prime-mitm-setup-wall",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Baseline wall for the prime MITM pair-table setup build (secp256k1 20-bit analogue, size=256, mitm). H1 (remove flush_pairs temp-buffer round-trip) is performance-neutral (interleaved A/B min ratio ~1.01, within ~3% noise) with a byte-identical integer-count fingerprint 34e44f9b61d5778f; rejected. Engine unchanged; null result. Raw S3 upload deferred (no AWS creds).",
+          "value": 0.001967712
+        }
+      ],
+      "problem": "prime-ic-pair-table-setup-wall",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.001897171,
+      "latest": 0.001897171,
+      "latest_derived": {},
+      "metric": "setup_wall_min_baseline",
+      "points": [
+        {
+          "commit": "518f099355bd",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": null,
+          "record": "20261210T0445Z-prime-mitm-setup-wall",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Baseline wall for the prime MITM pair-table setup build (secp256k1 20-bit analogue, size=256, mitm). H1 (remove flush_pairs temp-buffer round-trip) is performance-neutral (interleaved A/B min ratio ~1.01, within ~3% noise) with a byte-identical integer-count fingerprint 34e44f9b61d5778f; rejected. Engine unchanged; null result. Raw S3 upload deferred (no AWS creds).",
+          "value": 0.001897171
+        }
+      ],
+      "problem": "prime-ic-pair-table-setup-wall",
+      "unit": "wall_s"
     },
     {
       "better": "neutral",
