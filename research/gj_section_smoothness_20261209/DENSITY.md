@@ -1,0 +1,146 @@
+# The smoothness-density question: exact answer for the canonical section
+
+## Question
+
+The generalized-Jacobian lead claimed that a canonical section of `J_{m[O]}`
+produces smooth divisors with the `1/d!` density. Earlier notes recorded that
+the source's exact section and sampling law were unavailable, so the density
+question was left open. This note answers it for the section that can be
+defined explicitly, and shows why the source version cannot have a
+representative-independent answer.
+
+## Setup
+
+`E/F_q : y^2 = x^3 - x`, `q` prime, `t = x/y`, `d = m-1`.  For a truncated unit
+
+```
+u = 1 + u_1 t + ... + u_d t^d
+```
+
+the canonical representative used in this repository is
+
+```
+D = P + Z - T1 - T2 + div(U_u),      U_u = sum_{k=0}^d u_k t^k = P_u(t),
+```
+
+with `Z=(0,0)`, `T1=(1,0)`, `T2=(-1,0)`.  This is a degree-zero divisor
+supported away from `O` representing `(P,u)`.
+
+## Reduction to a pullback
+
+`U_u = P_u(t)`, so
+
+```
+div(U_u) = t^* div(P_u).
+```
+
+The map `t : E -> P^1` has degree 2: over a root `tau != 0` of `P_u`, the two
+points satisfy `x = tau y` and
+
+```
+tau^3 y^2 - y - tau = 0,
+```
+
+whose discriminant is `1 + 4 tau^4`.  Hence a root of degree `e` contributes a
+closed point of degree `e` when `1 + 4 tau^4` is a square in `F_{q^e}`, and
+degree `2e` otherwise.  For `tau = 0` the fiber is `{O, Z}`, both rational;
+but `P_u(0) = 1`, so `0` is never a root.
+
+## Exact 1-smooth count
+
+The representative is 1-smooth iff every root of `P_u` is rational and every
+nonzero root has a split fiber.  Define
+
+```
+G = { tau in F_q^* : 1 + 4 tau^4 is a square in F_q }.
+```
+
+`P_u` is determined by the multiset of its roots, has constant term 1 and
+degree at most `d`; allowing repeated roots, the number of such multisets of
+size at most `d` from `G` is
+
+```
+sum_{k=0}^d C(|G|+k-1, k) = C(|G|+d, d).
+```
+
+Therefore, over the `q^d` units,
+
+```
+#1-smooth = C(|G|+d, d),
+P(1-smooth) = C(|G|+d, d) / q^d.
+```
+
+This is exact, not a heuristic.
+
+## Verification
+
+`density_answer.py` brute-forces every unit for `q in {5,...,37}` and
+`d in {1,2,3}` and checks the formula against direct divisor factorization.
+All 30 cells match. Selected rows:
+
+| q | d | \|G\| | 1-smooth (exact) | fraction | complete-split fraction |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 3 | 4 | 35 / 125 | 0.2800 | 0.2800 |
+| 7 | 3 | 2 | 10 / 343 | 0.0292 | 0.2449 |
+| 11 | 3 | 4 | 35 / 1331 | 0.0263 | 0.2149 |
+| 17 | 3 | 8 | 165 / 4913 | 0.0336 | 0.1972 |
+| 29 | 3 | 20 | 1771 / 24389 | 0.0726 | 0.1843 |
+| 37 | 3 | 20 | 1771 / 50653 | 0.0350 | 0.1804 |
+
+The complete-splitting column is `C(q+d-1,d)/q^d`, the count of monic
+degree-`d` polynomials with all roots in `F_q`.  It is **not** the 1-smooth
+count except at `q = 5`.
+
+## Why `q = 5` looked like `1/d!`
+
+For `q = 5`, every nonzero `tau` satisfies `tau^4 = 1`, so
+`1 + 4 tau^4 = 0`; every fiber is ramified and therefore rational.  Thus
+`|G| = q-1 = 4` and `C(4+d,d) = C(q+d-1,d)`.  The earlier toy census found
+`35/125` 1-smooth at `m=4`, which is exactly the complete-splitting count.
+That agreement is a small-field coincidence, not the general law.
+
+## Asymptotic density
+
+By the Weil bound for the degree-4 character sum,
+`|G| = (q-1)/2 + O(sqrt(q))`.  Hence, for fixed `d` and `q -> infinity`,
+
+```
+P(1-smooth) = C(|G|+d, d) / q^d = (1/2)^d / d! * (1 + O(q^{-1/2})).
+```
+
+The claimed `1/d!` is off by the factor `2^d`: it counts complete splitting of
+`P_u` but ignores whether the degree-2 map `t` splits over each root.
+
+## The density is not a class invariant
+
+Two representatives of the same class can differ.  On `F_5`, at modulus `m=4`,
+the class `(P,1)` has the 1-smooth representative `U = 1` (empty zero divisor)
+and the representative `U = 1 + t^4` (same class, since `1+t^4 = 1 mod t^4`),
+whose zero divisor has four closed points of degree 2:
+
+```
+zero_divisor_degrees([1,0,0,0])   = []
+zero_divisor_degrees([1,0,0,0,1]) = [2,2,2,2]
+```
+
+So a smoothness density can only be stated after fixing the representative
+rule or the sampling law.  No class-invariant `1/d!` statement follows from
+the group-theoretic section alone.
+
+## Conclusion
+
+For the explicit canonical rule `U_u = sum u_k t^k` with a uniform kernel
+sample, the 1-smooth density is exactly `C(|G|+d,d)/q^d`, asymptotic to
+`(1/2)^d/d!`, not `1/d!`.  The `1/d!` count is the complete-splitting density
+of `P_u`, and it coincides with 1-smoothness on this curve only at `q=5`.
+For any other section the density is representative-dependent; the source's
+missing rule is therefore not a gap in the mathematics but a necessary input,
+and the claimed `1/d!` cannot be a class invariant. [pcc:unverified]
+
+## Reproduce
+
+```
+python3 density_answer.py density_results.json
+```
+
+`density_results.json` is the exact table.  No third-party packages.

@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Explicit generalized-Jacobian r-torsion sections and canonical-divisor smoothness on a toy curve: build J_m(F_5) for m=1..4 in the normalized and k^*-extended models, verify J[r] against E[r] (and E[r] x mu_r), lift each r-torsion point, extract the canonical divisor representative and measure its closed-point degrees (OpenCode, started 2026-12-09, branch research/gj-section-smoothness-20261209, PR #2558) [pcc:unverified]
+- [ ] Explicit generalized-Jacobian r-torsion sections and canonical-divisor smoothness on a toy curve: build J_m(F_5) for m=1..4 in the normalized and k^*-extended models, verify J[r] against E[r] (and E[r] x mu_r), lift each r-torsion point, extract the canonical divisor representative and measure its closed-point degrees, and answer the 1/d! density question exactly (the 1-smooth count is C(|G|+d,d)/q^d, not complete splitting) (OpenCode, started 2026-12-09, branch research/gj-section-smoothness-20261209, PR #2558) [pcc:unverified]
 
 - [x] Correct the weighted coefficient product in the Track 16 report (Codex, started 2026-12-09, branch codex/track16-weight-product-erratum, PR #2556).
 

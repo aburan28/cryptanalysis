@@ -184,6 +184,10 @@ does not, and carries an extra `mu_r(F_5)`. Any statement of the lead that uses
 The canonical representatives of the `r`-torsion sections are all of degree at
 most 2 on this toy curve, but the same rule applied to the whole kernel reaches
 degree 6. That is not evidence for a `1/d!` or Dickman density for the source's
-construction. The next useful step is to obtain the source's exact section and
-sampling definitions; without them the smoothness-density question remains
-open. [pcc:unverified]
+construction.
+
+The density question is answered for the explicit rule in
+[DENSITY.md](DENSITY.md): the 1-smooth density is exactly
+`C(|G|+d,d)/q^d`, asymptotic to `(1/2)^d/d!`, not `1/d!`, and it is not a
+class invariant. The remaining source-side input is the missing sampling rule;
+without it no representative-independent density exists. [pcc:unverified]
