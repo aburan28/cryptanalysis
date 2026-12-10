@@ -8,6 +8,8 @@
 //! - `icx estimate <curve>` — the generic-attack cost and the honest IC
 //!   picture for this size, with heuristics named;
 //! - `icx xedni [curve]` — audit xedni's lift domain and evidence gates;
+//! - `icx xedni-relations` — decode verified relations from supplied lifts;
+//! - `icx xedni-rank-control` — compare lift availability and relation yield;
 //! - `icx <curve>` — shorthand for `inspect`.
 //!
 //! `icx run` (execute the pipeline on an in-envelope curve or a same-family
@@ -66,6 +68,10 @@ enum Action {
     XedniLift(XedniLiftArgs),
     /// Run the end-to-end JKSST + multi-prime-kernel-LLL Xedni ECDLP solver.
     XedniSolve(XedniSolveArgs),
+    /// Collect and verify source relations from supplied direct Weierstrass lifts.
+    XedniRelations(XedniRelationsArgs),
+    /// Compare bounded lift availability and exact relation yield by global rank.
+    XedniRankControl(XedniRankControlArgs),
     /// Run the index-calculus pipeline on the curve (or a same-family analogue).
     Run(RunArgs),
     /// Solve a quadratic Boolean system with the FES kernel (CPU or GPU worker).
@@ -224,6 +230,20 @@ struct XedniLiftArgs {
 #[derive(Args)]
 struct XedniSolveArgs {
     /// JSON file specifying the prime curve, generator, subgroup_order, target, and solver parameters.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct XedniRelationsArgs {
+    /// JSON file specifying the source curve, coordinate-only target, and supplied lifts.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct XedniRankControlArgs {
+    /// JSON file specifying global plane cubics, selected points, and search limits.
     #[arg(long)]
     input: std::path::PathBuf,
 }
@@ -457,6 +477,38 @@ fn xedni_lift_cmd(args: &XedniLiftArgs) -> Result<Value, String> {
     }))
 }
 
+fn xedni_rank_control_cmd(args: &XedniRankControlArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: xedni_solver::XedniRankControlConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = xedni_solver::run_xedni_rank_control(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "xedni-rank-control",
+        "status": "complete",
+        "scope": "descriptive global-lift box counts and bounded exact relation search; no natural-frequency, independence, or ECDLP speedup claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn xedni_relations_cmd(args: &XedniRelationsArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: xedni_solver::XedniRelationConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = xedni_solver::collect_xedni_weierstrass_relations(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "xedni-relations",
+        "status": "complete",
+        "scope": "exact relation decoding from supplied direct Weierstrass lifts; no natural-yield or ECDLP speedup claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
 fn xedni_solve_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
     let bytes =
         std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
@@ -590,6 +642,30 @@ fn display(report: &Value) {
                 r["non_collinear_relations_found"],
                 r["work_over_rho"],
             );
+        }
+        Some("xedni-relations") => {
+            let r = &report["result"];
+            println!(
+                "Xedni relations: lifts={}  certified={}  source_rows={}  rank={}  verified={}  log={}",
+                r["lifts_processed"],
+                r["certified_relations_found"],
+                r["source_relations_found"],
+                r["relation_rank"],
+                r["verified"],
+                r["recovered_discrete_log"].as_str().unwrap_or("none"),
+            );
+        }
+        Some("xedni-rank-control") => {
+            for row in report["result"]["rows"].as_array().into_iter().flatten() {
+                println!(
+                    "{}: rank={}  integral_points={}  selected={}  certified_relations={}",
+                    row["label"].as_str().unwrap_or("?"),
+                    row["declared_rank"],
+                    row["integral_points_in_box"],
+                    row["selected_points"],
+                    row["certified_relations_found"],
+                );
+            }
         }
         Some("run") => {
             let r = &report["result"];
@@ -919,6 +995,8 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::Xedni(a)) => xedni_cmd(a),
         Some(Action::XedniLift(a)) => xedni_lift_cmd(a),
         Some(Action::XedniSolve(a)) => xedni_solve_cmd(a),
+        Some(Action::XedniRelations(a)) => xedni_relations_cmd(a),
+        Some(Action::XedniRankControl(a)) => xedni_rank_control_cmd(a),
         Some(Action::Run(a)) => run_cmd(a, cli.json),
         Some(Action::Fes(a)) => fes_cmd(a),
         Some(Action::Install(a)) => install_cmd(a),

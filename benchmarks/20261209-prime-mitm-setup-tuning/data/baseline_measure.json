@@ -1,0 +1,19 @@
+{
+  "bin": "/tmp/claude-1000/s/745487920143/scratchpad/ca-icx.baseline",
+  "verified": true,
+  "fingerprints": [
+    "34e44f9b61d5778f"
+  ],
+  "setup_ns": {
+    "n": 600,
+    "min": 1942289,
+    "median": 2062120.0,
+    "mean": 2161562.2
+  },
+  "wall_s": {
+    "n": 600,
+    "min": 0.002117804,
+    "median": 0.002404151,
+    "mean": 0.0
+  }
+}
