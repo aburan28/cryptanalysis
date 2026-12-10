@@ -220,6 +220,30 @@ fn xedni_solve_cli_recovers_non_collinear_discrete_log_and_reports_rho_gap() {
 }
 
 #[test]
+fn xedni_relations_cli_exports_certified_source_rows_and_recovers_coordinate_target() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/xedni_relations_p67.json"
+    );
+    let v = run_json(&["xedni-relations", "--input", fixture]);
+    assert_eq!(v["operation"], "xedni-relations");
+    assert_eq!(v["result"]["lifts_processed"], 2);
+    assert_eq!(v["result"]["relation_rank"], 1);
+    assert_eq!(v["result"]["verified"], true);
+    assert_eq!(v["result"]["recovered_discrete_log"], "3");
+    let rows = v["result"]["relations"].as_array().expect("relation rows");
+    let target_row = rows
+        .iter()
+        .find(|row| row["scalars"] == serde_json::json!([1, -2, 1]))
+        .expect("target-bearing relation");
+    assert_eq!(target_row["generator_coefficient"], "50");
+    assert_eq!(target_row["target_coefficient"], "1");
+    assert_eq!(target_row["right_hand_side"], "3");
+    assert_eq!(target_row["independent"], true);
+    assert!(rows.iter().any(|row| row["duplicate"] == true));
+}
+
+#[test]
 fn aliases_resolve() {
     // NIST/SEC aliases must map to the canonical curve.
     for (alias, canonical) in [("nistp256", "p256"), ("k-163", "sect163k1")] {
