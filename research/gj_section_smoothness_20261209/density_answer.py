@@ -28,6 +28,7 @@ from itertools import product
 from math import comb
 
 PRIMES = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37]
+ASYMPTOTIC_PRIMES = [1009, 10007, 100003, 1000003]
 
 
 def is_square(a, q):
@@ -90,6 +91,29 @@ def good_set(q):
     return [tau for tau in range(1, q) if is_square(1 + 4 * pow(tau, 4, q), q)]
 
 
+def good_count_fast(q):
+    c = 0
+    for tau in range(1, q):
+        a = (1 + 4 * pow(tau, 4, q)) % q
+        if a == 0 or pow(a, (q - 1) // 2, q) == 1:
+            c += 1
+    return c
+
+
+def asymptotic_rows(d=3):
+    import math
+    rows = []
+    for q in ASYMPTOTIC_PRIMES:
+        G = good_count_fast(q)
+        rows.append({
+            "q": q, "d": d, "good_roots": G,
+            "good_fraction": G / q,
+            "one_smooth_fraction": comb(G + d, d) / (q ** d),
+            "limit": 1.0 / (2 ** d * math.factorial(d)),
+        })
+    return rows
+
+
 def brute_force(q, d):
     n = 0
     for tail in product(range(q), repeat=d):
@@ -124,13 +148,18 @@ def run():
 if __name__ == "__main__":
     import json
     import sys
-    rows = run()
+    cells = run()
+    asym = asymptotic_rows()
     out = sys.argv[1] if len(sys.argv) > 1 else "density_results.json"
     with open(out, "w") as fh:
-        json.dump(rows, fh, indent=2, sort_keys=True)
+        json.dump({"cells": cells, "asymptotic": asym}, fh, indent=2, sort_keys=True)
         fh.write("\n")
-    for r in rows:
+    for r in cells:
         print("q=%2d d=%d |G|=%2d  1-smooth %5d/%d = %.4f   complete %5d/%d = %.4f  brute=%s"
               % (r["q"], r["d"], r["good_roots"], r["one_smooth_count"], r["q"] ** r["d"],
                  r["one_smooth_fraction"], r["complete_split_count"], r["q"] ** r["d"],
                  r["complete_split_fraction"], r["brute_force_matches"]))
+    print("--- asymptotic d=3 (formula, no brute force)")
+    for r in asym:
+        print("q=%7d |G|/q=%.6f  1-smooth=%.8f  limit=%.8f"
+              % (r["q"], r["good_fraction"], r["one_smooth_fraction"], r["limit"]))

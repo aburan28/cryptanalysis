@@ -111,6 +111,15 @@ P(1-smooth) = C(|G|+d, d) / q^d = (1/2)^d / d! * (1 + O(q^{-1/2})).
 The claimed `1/d!` is off by the factor `2^d`: it counts complete splitting of
 `P_u` but ignores whether the degree-2 map `t` splits over each root.
 
+The convergence is visible directly from the formula (`d = 3`, limit `1/48`):
+
+| q | \|G\|/q | P(1-smooth) | 1/48 |
+|---:|---:|---:|---:|
+| 1,009 | 0.515362 | 0.02307731 | 0.02083333 |
+| 10,007 | 0.499850 | 0.02083958 | 0.02083333 |
+| 100,003 | 0.499985 | 0.02083396 | 0.02083333 |
+| 1,000,003 | 0.499999 | 0.02083340 | 0.02083333 |
+
 ## The density is not a class invariant
 
 Two representatives of the same class can differ.  On `F_5`, at modulus `m=4`,
