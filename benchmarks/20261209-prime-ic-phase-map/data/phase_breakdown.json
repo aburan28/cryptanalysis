@@ -1,0 +1,82 @@
+{
+  "mitm-size256-bits20": {
+    "verified": true,
+    "trials": 756,
+    "relations": 90,
+    "median_ns": {
+      "factor_base_ns": 82434,
+      "setup_ns": 2253610,
+      "walk_ns": 135382,
+      "linalg_ns": 95509,
+      "total_wall_ns": 2573328
+    },
+    "min_ns": {
+      "factor_base_ns": 74763,
+      "setup_ns": 1952806,
+      "walk_ns": 106731,
+      "linalg_ns": 51417,
+      "total_wall_ns": 2206880
+    },
+    "samples": 48
+  },
+  "subtract-size256-bits20": {
+    "verified": true,
+    "trials": 756,
+    "relations": 90,
+    "median_ns": {
+      "factor_base_ns": 92715,
+      "setup_ns": 130,
+      "walk_ns": 19894738,
+      "linalg_ns": 153971,
+      "total_wall_ns": 20143548
+    },
+    "min_ns": {
+      "factor_base_ns": 78007,
+      "setup_ns": 20,
+      "walk_ns": 13782489,
+      "linalg_ns": 51028,
+      "total_wall_ns": 13959343
+    },
+    "samples": 48
+  },
+  "mitm-size128-bits18": {
+    "verified": true,
+    "trials": 856,
+    "relations": 95,
+    "median_ns": {
+      "factor_base_ns": 46150,
+      "setup_ns": 592354,
+      "walk_ns": 105784,
+      "linalg_ns": 43166,
+      "total_wall_ns": 766682
+    },
+    "min_ns": {
+      "factor_base_ns": 36936,
+      "setup_ns": 520966,
+      "walk_ns": 59823,
+      "linalg_ns": 12159,
+      "total_wall_ns": 699485
+    },
+    "samples": 48
+  },
+  "subtract-size128-bits18": {
+    "verified": true,
+    "trials": 856,
+    "relations": 95,
+    "median_ns": {
+      "factor_base_ns": 46550,
+      "setup_ns": 40,
+      "walk_ns": 6806684,
+      "linalg_ns": 48307,
+      "total_wall_ns": 6948600
+    },
+    "min_ns": {
+      "factor_base_ns": 37657,
+      "setup_ns": 20,
+      "walk_ns": 1911233,
+      "linalg_ns": 11288,
+      "total_wall_ns": 1980007
+    },
+    "samples": 48
+  }
+}
