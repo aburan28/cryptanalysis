@@ -2,6 +2,8 @@
 
 ## Active items
 
+- [ ] Declare digest-pinned unrecoverable benchmark evidence and refresh the progress report (OpenCode, started 2026-12-10, branch fix/bench-records-evidence-loss-20261210) [pcc:unverified]
+
 - [x] Correct the weighted coefficient product in the Track 16 report (Codex, started 2026-12-09, branch codex/track16-weight-product-erratum, PR #2556).
 
 - [x] Pure-IC NIST P-256 cube-root ascertainment, Learn-Once F4 minimal active refutation-cone replay, and native Rust Branch-1 PKM / T2-Dickson Buchberger certifier (Antigravity, started 2026-12-09, completed 2026-12-09, branch codex/p256-cuberoot-pure-ic-20261209, tracking PR #2554 + work PR #2555): packaged pure-`std` `suite/src/cryptanalysis/p256_cuberoot_refutation_cone_ic.rs` (`10/10` release unit tests, programmatic ordinary `j != 0, 1728` & 256-bit NIST P-256 guard, Kaarelson `m = 6` Pure-IC + sparse scalar Wiedemann `[x]G = Q` solver, Constructive Nullstellensatz `MinimalConeSLP` with `0` false negatives across `11,080+` queries including `660` 256-bit NIST P-256 replays and `72/72` cold Pure-IC solves at `2.52x`–`6.47x` cold wall speedup while establishing $q_{\text{cone}}(6) > 14.7 \gg 1$ and `0/8,000` degree-$(D-1)$ early refutations, and `FirstCriterionOnly` Buchberger certification unblocking all `10` timed-out `round3-independent` `.ms` cells with $D_{\text{tower}}(5,2) = 6 < D_{\text{null}}(5,2) = 7$, `BAL_RootSlopeQuad` `(4,2): 6 -> 5` and `(4,3): 7 -> 6`, and `12/12`-cell + 256-bit P-256 $T_2$-Dickson vs $\mathbb{G}_m$-Kummer parity) and `research/p256_cuberoot_refutation_cone_20261209/REPORT.md` (companion `P256PureICObligations` `25` primary / `81` kernel-audited Lean 4.36.0 theorems in `crypto` and `workspace`) [pcc:unverified]

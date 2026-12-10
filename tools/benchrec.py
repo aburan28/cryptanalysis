@@ -773,6 +773,41 @@ def integrity_exclusions(root: Path, cfg: dict, recs: list[tuple[str, dict]]) ->
     return data["records"]
 
 
+def evidence_loss(root: Path, cfg: dict, recs: list[tuple[str, dict]]) -> dict:
+    """Digest-pinned declarations that a record's evidence bytes are lost.
+
+    The record file is not edited and is not deleted. A declaration is accepted
+    only when its record digest matches exactly. Raw loss is for a censored or
+    invalid record, registration-only for an empty open record, and
+    measured-unverifiable for a measured record that is also pinned in
+    integrity-exclusions.json.
+    """
+    path = root / Path(cfg["records_dir"]).parent / "evidence-loss.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text())
+    if (not isinstance(data, dict)
+            or data.get("schema") != "bench.evidence-loss/v1"
+            or not isinstance(data.get("records"), dict)):
+        raise ValueError(f"{rel(root, path)}: invalid evidence loss manifest")
+    records = dict(recs)
+    kinds = {"raw-missing", "registration-only", "measured-unverifiable"}
+    for name, decl in data["records"].items():
+        rec = records.get(name)
+        if (rec is None or not isinstance(decl, dict)
+                or not isinstance(decl.get("reason"), str) or not decl["reason"].strip()
+                or decl.get("kind") not in kinds
+                or decl.get("sha256") != sha256_file(root / name)):
+            raise ValueError(f"{name}: evidence loss needs an exact record digest, kind and reason")
+        if decl["kind"] == "registration-only" and rec.get("status") != "open":
+            raise ValueError(f"{name}: registration-only requires an open record")
+        if decl["kind"] == "raw-missing" and rec.get("status") not in ("censored", "invalid"):
+            raise ValueError(f"{name}: raw-missing requires a censored or invalid record")
+        if decl["kind"] == "measured-unverifiable" and rec.get("status") != "measured":
+            raise ValueError(f"{name}: measured-unverifiable requires a measured record")
+    return data["records"]
+
+
 def _is_problem(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
@@ -784,8 +819,12 @@ def _is_commit(value: object) -> bool:
 def record_errors(root: Path, cfg: dict, rec: dict, name: str, *, require_closed: bool,
                   verify_s3: bool = False, manifests: dict | None = None,
                   allow_archived_raw: bool = True, excluded: bool = False,
+                  evidence_lost: dict | None = None,
                   inventory: S3Inventory | None = None) -> list[str]:
     e: list[str] = []
+    if evidence_lost:
+        print(f"benchrec: {name}: evidence loss declared "
+              f"({evidence_lost.get('kind')}): {evidence_lost.get('reason')}")
     if verify_s3 and inventory is None:
         inventory = S3Inventory(cfg)
     for k in ("schema", "id", "slug", "problem", "repo", "created_utc", "status", "commit",
@@ -825,10 +864,11 @@ def record_errors(root: Path, cfg: dict, rec: dict, name: str, *, require_closed
     if rec["id"] != stem:
         e.append(f"{name}: id {rec['id']!r} does not match the file name")
     if require_closed:
-        if rec["status"] == "open":
+        registration = evidence_lost is not None and evidence_lost.get("kind") == "registration-only"
+        if rec["status"] == "open" and not registration:
             e.append(f"{name}: still open; close it with benchrec.py close")
             return e
-        if not rec["commands"]:
+        if not rec["commands"] and not registration:
             e.append(f"{name}: no command recorded (run the launcher with benchrec.py run, "
                      "or BENCHREC=<record> in its environment and record the command)")
         if rec["status"] == "measured":
@@ -843,7 +883,10 @@ def record_errors(root: Path, cfg: dict, rec: dict, name: str, *, require_closed
         if rec["status"] in ("invalid", "censored") and not rec.get("summary"):
             e.append(f"{name}: say why the run is {rec['status']} in --summary")
     if rec["status"] == "measured":
-        if not excluded:
+        if evidence_lost and not excluded:
+            e.append(f"{name}: measured record declares evidence loss but is not in "
+                     "integrity-exclusions.json")
+        elif not excluded:
             e.extend(measurement_errors(rec, name))
     else:
         seen = set()
@@ -869,6 +912,8 @@ def record_errors(root: Path, cfg: dict, rec: dict, name: str, *, require_closed
             e.append(f"{name}: raw {r.get('path')} has no s3:// location")
         if type(r.get("bytes")) is not int or r["bytes"] < 0:
             e.append(f"{name}: raw {r.get('path')} bytes must be a nonnegative integer")
+        if evidence_lost:
+            continue
         local = root / r.get("path", "")
         if local.is_file():
             if sha256_file(local) != r.get("sha256") or local.stat().st_size != r.get("bytes"):
@@ -927,18 +972,18 @@ def record_errors(root: Path, cfg: dict, rec: dict, name: str, *, require_closed
 
     for k in ("pdf",):
         p = rec["reports"].get(k)
-        if p and not stored_ok(p, "report"):
+        if p and not evidence_lost and not stored_ok(p, "report"):
             e.append(f"{name}: report {p} is not in the checkout or a .artifacts.json manifest")
     for p in rec["reports"].get("svg", []) + rec["reports"].get("png", []):
-        if not stored_ok(p, "graph"):
+        if not evidence_lost and not stored_ok(p, "graph"):
             e.append(f"{name}: graph {p} is not in the checkout or a .artifacts.json manifest")
     validation = rec.get("validation")
     if validation is not None and (not isinstance(validation, str) or not validation):
         e.append(f"{name}: validation must be a nonempty path string or null")
-    elif validation and not stored_ok(validation, "validation file"):
+    elif validation and not evidence_lost and not stored_ok(validation, "validation file"):
         e.append(f"{name}: validation file {validation} is not in the checkout or a .artifacts.json manifest")
     for d in rec["entries"]:
-        if not (root / d).is_dir():
+        if not evidence_lost and not (root / d).is_dir():
             e.append(f"{name}: entry directory {d} is not in the checkout")
     return e
 
@@ -1030,6 +1075,7 @@ def cmd_check(a, root: Path, cfg: dict) -> int:
         return 1
     recs = all_records(root, cfg)
     exclusions = integrity_exclusions(root, cfg, recs)
+    loss = evidence_loss(root, cfg, recs)
     manifests = artifact_manifests(root)
     inventory = S3Inventory(cfg) if a.verify_s3 else None
     if inventory is not None:
@@ -1049,6 +1095,7 @@ def cmd_check(a, root: Path, cfg: dict) -> int:
         problems += record_errors(root, cfg, rec, name, require_closed=True,
                                   verify_s3=a.verify_s3, manifests=manifests,
                                   excluded=name in exclusions,
+                                  evidence_lost=loss.get(name),
                                   inventory=inventory)
         entries = rec.get("entries", [])
         if isinstance(entries, list):

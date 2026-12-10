@@ -15,6 +15,10 @@
     "benchmarks/records/20261110T0408Z-clmad-audit.json": {
       "reason": "Historical receipt lacks current comparison-eligibility metadata: command 1 has no successful integer exit code; use invalid/censored or an explicit pinned historical exclusion; command 2 has no successful integer exit code; use invalid/censored or an explicit pinned historical exclusion. Original record and successful/failed/uncertain arms are preserved. This excludes automated comparisons; it does not decide the validity of every underlying measurement.",
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
+    },
+    "benchmarks/records/20261121T2238Z-mitm-coset-filter-ratchet.json": {
+      "reason": "The raw outputs, entry directory and report PDF are absent; the record is pinned in benchmarks/evidence-loss.json and is excluded from comparisons.",
+      "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   },
   "schema": "bench.integrity-exclusions/v1"
