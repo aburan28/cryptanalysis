@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/ic-walk-la-perf-20261209",
+  "branch_key": "claude__ic-walk-la-perf-20261209",
+  "head": "f48f06be66961a469ccf262b98e5391197ce761e",
+  "upstream": "origin/claude/ic-walk-la-perf-20261209",
+  "unpushed_commits": 0,
+  "worktree": "/home/adamburan/cryptanalysis",
+  "host": "wrx90",
+  "user": "adamburan",
+  "created_utc": "20261210T054039Z",
+  "stamp": "20261210T054039Z-f48f06be6696",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__ic-walk-la-perf-20261209:snapshots/20261210T054039Z-f48f06be6696/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__ic-walk-la-perf-20261209/20261210T054039Z-f48f06be6696",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__ic-walk-la-perf-20261209:snapshots/20261210T054039Z-f48f06be6696/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__ic-walk-la-perf-20261209"
+  }
+}
