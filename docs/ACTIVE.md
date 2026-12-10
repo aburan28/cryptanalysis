@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Restore tools/benchrec.py to the shared-code lock and repair the benchmark records with reconstructed manifests and tracked progress (OpenCode, started 2026-12-10, branch fix/bench-records-manifests-20261210) [pcc:unverified]
+- [ ] Restore tools/benchrec.py to the shared-code lock and repair the benchmark records with reconstructed manifests and tracked progress (OpenCode, started 2026-12-10, branch fix/bench-records-manifests-20261210, PR #2564) [pcc:unverified]
 
 - [x] Extend elliptic-curve xedni point lifting to collect, reduce, and verify relations (OpenCode, started 2026-12-09, branch opencode/xedni-lift-relations-20261209, PR #2559): `ca-icx xedni-relations` verifies supplied direct Weierstrass lifts, exports exact source rows across batches, and checks coordinate-only target recovery; deterministic controls pass, with no natural-yield or performance claim. [pcc:unverified]
 
