@@ -2,7 +2,7 @@
 
 ## Active items
 
-- [ ] Declare digest-pinned unrecoverable benchmark evidence and refresh the progress report (OpenCode, started 2026-12-10, branch fix/bench-records-evidence-loss-20261210) [pcc:unverified]
+- [ ] Declare digest-pinned unrecoverable benchmark evidence and refresh the progress report (OpenCode, started 2026-12-10, branch fix/bench-records-evidence-loss-20261210, PR #2562) [pcc:unverified]
 
 - [x] Correct the weighted coefficient product in the Track 16 report (Codex, started 2026-12-09, branch codex/track16-weight-product-erratum, PR #2556).
 
