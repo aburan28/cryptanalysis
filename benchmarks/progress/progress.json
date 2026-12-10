@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261210T0539Z-prime-ic-phase-map",
+  "latest_record": "20261210T0553Z-linalg-clone-elim",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 60,
+    "measured": 61,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -3994,6 +3994,52 @@
         }
       ],
       "problem": "hec-g3-walk-weight-cap-dense-core",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.996,
+      "latest": 0.996,
+      "latest_derived": {},
+      "metric": "la_wall_ratio_mitm256",
+      "points": [
+        {
+          "commit": "92f6346cbdc3",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": null,
+          "record": "20261210T0553Z-linalg-clone-elim",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Eliminate two per-row clones in incremental-Gauss add_row (pivot reduction to direct borrow; back-substitution to mem::take). Strictly fewer allocations; row_ops/nonzeros/rank byte-identical, verified true, linalg tests 6/6. LA-phase wall neutral at toy scales (0.996-1.013, within noise); large-matrix regime beyond 20-bit analogues. Allocation reduction, not a measured speed win. Raw S3 upload deferred (no AWS creds).",
+          "value": 0.996
+        }
+      ],
+      "problem": "ic-linalg-incremental-gauss-add-row",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.013,
+      "latest": 1.013,
+      "latest_derived": {},
+      "metric": "la_wall_ratio_size512",
+      "points": [
+        {
+          "commit": "92f6346cbdc3",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": null,
+          "record": "20261210T0553Z-linalg-clone-elim",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Eliminate two per-row clones in incremental-Gauss add_row (pivot reduction to direct borrow; back-substitution to mem::take). Strictly fewer allocations; row_ops/nonzeros/rank byte-identical, verified true, linalg tests 6/6. LA-phase wall neutral at toy scales (0.996-1.013, within noise); large-matrix regime beyond 20-bit analogues. Allocation reduction, not a measured speed win. Raw S3 upload deferred (no AWS creds).",
+          "value": 1.013
+        }
+      ],
+      "problem": "ic-linalg-incremental-gauss-add-row",
       "unit": "ratio"
     },
     {
