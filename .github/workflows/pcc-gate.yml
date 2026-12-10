@@ -116,6 +116,22 @@ jobs:
         run: |
           if [ -f tools/pcc/test_pcc.py ]; then python3 tools/pcc/test_pcc.py; fi
 
+  # The main ruleset retains the historical required context `gate`.
+  # Keep that context as a strict alias; never report success when the real
+  # PCC job was skipped, failed or cancelled.
+  gate:
+    needs: pcc-gate
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    permissions:
+      contents: read
+    steps:
+      - name: Require the canonical PCC validation to succeed
+        env:
+          PCC_RESULT: ${{ needs.pcc-gate.result }}
+        run: test "$PCC_RESULT" = success
+
   sign:
     if: github.event_name == 'push'
     needs: pcc-gate

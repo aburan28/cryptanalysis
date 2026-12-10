@@ -3996,6 +3996,11 @@ pub struct RunParams {
     /// (`--no-fold` turns it off). Ignored with a reduced factor base or
     /// large primes.
     pub fold: bool,
+    /// Size line-relation collection at twice the folded representative columns
+    /// plus the extra margin (`--fold-relations`), rather than the unfolded
+    /// factor base. The factor two covers the rank deficit seen in the
+    /// historical one-round controls. Off by default.
+    pub fold_relations: bool,
     /// Pohlig–Hellman solves a prime `q < 2^ph_bsgs_bits` (or `q < 5`) by
     /// baby-step giant-step, a larger one by a sub-run of the asked methods.
     pub ph_bsgs_bits: u32,
@@ -4094,6 +4099,7 @@ impl Default for RunParams {
             reuse_log: None,
             progress_seconds: 0.0,
             fold: true,
+            fold_relations: false,
             ph_bsgs_bits: PH_BSGS_BITS,
             wiedemann: false,
             weight_cap: 0,
@@ -5249,6 +5255,11 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         } else {
             None
         };
+        if params.fold_relations {
+            if let Some(plan) = &fold_plan {
+                target_now = 2 * plan.reps + params.extra;
+            }
+        }
         // Fast parallel walk (hyperelliptic over small binary fields) and
         // its relation checkpoint.
         let fast_params = FastWalkParams {
@@ -7052,6 +7063,70 @@ mod tests {
             assert_eq!(v["plan"]["relation_source"], "lines");
             assert_eq!(v["plan"]["line_residual_degree"], 2);
             assert_eq!(v["index_calculus"]["matches_planted"], true);
+        }
+    }
+
+    /// Coordinate/divisor-input evaluator used by the Picard speedup claims.
+    /// `Q` is arbitrary and no planted scalar is retained in the solver input.
+    #[allow(non_snake_case)]
+    fn eval_point(
+        E: &Prepared<SuperellipticCurve>,
+        G: &<SuperellipticCurve as JacobianGroup>::Elem,
+        Q: &<SuperellipticCurve as JacobianGroup>::Elem,
+    ) -> Result<BigUint, String> {
+        let n = E
+            .planted
+            .as_ref()
+            .map(|p| p.n.clone())
+            .ok_or("the control needs a prime subgroup")?;
+        let mut prep = E.clone();
+        prep.planted = Some(Planted {
+            d1: G.clone(),
+            d2: Q.clone(),
+            n,
+            k: None,
+        });
+        let mut recovered = None;
+        for reduced in [false, true] {
+            let params = RunParams {
+                fold_relations: reduced,
+                ..RunParams::default()
+            };
+            let report = super::run(prep.clone(), &params)?;
+            if report["index_calculus"]["verified"] != true {
+                return Err("the coordinate/divisor-input solve did not verify".into());
+            }
+            let k = report["index_calculus"]["recovered"]
+                .as_str()
+                .ok_or("missing recovered logarithm")?
+                .parse::<BigUint>()
+                .map_err(|e| e.to_string())?;
+            if recovered.as_ref().is_some_and(|old| old != &k) {
+                return Err("baseline and folded-relation evaluators disagree".into());
+            }
+            recovered = Some(k);
+        }
+        recovered.ok_or("no evaluator run".into())
+    }
+
+    #[test]
+    fn eval_point_exhausts_every_nonzero_picard_control_scalar() {
+        let mut spec = CurveSpec::new(Model::Picard);
+        spec.source = Some(Source::Supersingular);
+        spec.p = Some(BigUint::from(563u64));
+        spec.n_bits = (4, 12);
+        let AnyPrepared::Super(prep) = prepare(&spec).unwrap() else {
+            panic!("Picard uses the superelliptic engine");
+        };
+        let planted = prep.planted.clone().unwrap();
+        let n = planted.n.to_u64_digits();
+        assert_eq!(n.len(), 1);
+        let n = n[0];
+        assert_eq!(n, 47, "the exhaustive public control subgroup changed");
+        for d in 1..n {
+            let q = prep.curve.scalar_mul(&BigUint::from(d), &planted.d1);
+            let got = eval_point(&prep, &planted.d1, &q).unwrap();
+            assert_eq!(got, BigUint::from(d), "wrong logarithm at scalar {d}");
         }
     }
 
