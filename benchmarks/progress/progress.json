@@ -22,12 +22,12 @@
       "sha256": "c36443b17548a2f9c4f2843635fbaed6abe04788a259585f38605f7447f11349"
     }
   ],
-  "latest_record": "20261210T0445Z-prime-mitm-setup-wall",
+  "latest_record": "20261210T0539Z-prime-ic-phase-map",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 4 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 9,
     "invalid": 41,
-    "measured": 59,
+    "measured": 60,
     "open": 1
   },
   "repo": "cryptanalysis",
@@ -6758,6 +6758,98 @@
       ],
       "problem": "prime-ic-pair-table-setup-wall",
       "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.00225361,
+      "latest": 0.00225361,
+      "latest_derived": {},
+      "metric": "mitm_setup_median_wall",
+      "points": [
+        {
+          "commit": "84ff47d5f349",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": null,
+          "record": "20261210T0539Z-prime-ic-phase-map",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Phase map of the prime-IC pipeline on secp256k1 analogues. mitm is setup-bound (88 percent, near-optimal per iter1); subtract is walk-bound (99 percent) but that walk is the honest O of F baseline whose counted ops are its cost model. No safe pure-speed headroom at these scales; engine unchanged. Diagnostic plus harness landed. Raw S3 upload deferred (no AWS creds).",
+          "value": 0.00225361
+        }
+      ],
+      "problem": "prime-ic-pipeline-phase-map",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 88.0,
+      "latest": 88.0,
+      "latest_derived": {},
+      "metric": "mitm_setup_share",
+      "points": [
+        {
+          "commit": "84ff47d5f349",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": null,
+          "record": "20261210T0539Z-prime-ic-phase-map",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Phase map of the prime-IC pipeline on secp256k1 analogues. mitm is setup-bound (88 percent, near-optimal per iter1); subtract is walk-bound (99 percent) but that walk is the honest O of F baseline whose counted ops are its cost model. No safe pure-speed headroom at these scales; engine unchanged. Diagnostic plus harness landed. Raw S3 upload deferred (no AWS creds).",
+          "value": 88.0
+        }
+      ],
+      "problem": "prime-ic-pipeline-phase-map",
+      "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.019894738,
+      "latest": 0.019894738,
+      "latest_derived": {},
+      "metric": "subtract_walk_median_wall",
+      "points": [
+        {
+          "commit": "84ff47d5f349",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": null,
+          "record": "20261210T0539Z-prime-ic-phase-map",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Phase map of the prime-IC pipeline on secp256k1 analogues. mitm is setup-bound (88 percent, near-optimal per iter1); subtract is walk-bound (99 percent) but that walk is the honest O of F baseline whose counted ops are its cost model. No safe pure-speed headroom at these scales; engine unchanged. Diagnostic plus harness landed. Raw S3 upload deferred (no AWS creds).",
+          "value": 0.019894738
+        }
+      ],
+      "problem": "prime-ic-pipeline-phase-map",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 99.0,
+      "latest": 99.0,
+      "latest_derived": {},
+      "metric": "subtract_walk_share",
+      "points": [
+        {
+          "commit": "84ff47d5f349",
+          "date": "2026-12-10",
+          "derived": {},
+          "n": null,
+          "record": "20261210T0539Z-prime-ic-phase-map",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Phase map of the prime-IC pipeline on secp256k1 analogues. mitm is setup-bound (88 percent, near-optimal per iter1); subtract is walk-bound (99 percent) but that walk is the honest O of F baseline whose counted ops are its cost model. No safe pure-speed headroom at these scales; engine unchanged. Diagnostic plus harness landed. Raw S3 upload deferred (no AWS creds).",
+          "value": 99.0
+        }
+      ],
+      "problem": "prime-ic-pipeline-phase-map",
+      "unit": "percent"
     },
     {
       "better": "neutral",
