@@ -27,6 +27,10 @@
 //!    ([`collect_xedni_weierstrass_relations`]): verifies direct Weierstrass
 //!    lifts and their source linear forms, exports exact relation rows across
 //!    batches, and accepts a recovered target only after checking `[x]G = Q`.
+//! 5. **Rank-controlled global-lift controls** ([`run_xedni_rank_control`]):
+//!    separate bounded integral-point availability from exact relation yield on
+//!    supplied curves of known Mordell--Weil rank, without inferring natural
+//!    frequencies or independence from a bounded empty search.
 
 use std::collections::HashMap;
 
@@ -197,6 +201,57 @@ pub struct XedniRelationReport {
     pub verified: bool,
     /// Target membership in `<G>` is proved by the checked recovery, when one exists.
     pub target_membership_verified: bool,
+    pub work: XedniWorkAccounting,
+}
+
+/// One global plane-cubic control in a rank-comparison panel.
+#[derive(Clone, Debug, Deserialize)]
+pub struct XedniRankControlCurve {
+    pub label: String,
+    pub lmfdb_label: Option<String>,
+    pub declared_rank: usize,
+    pub coefficients: Vec<String>,
+    pub points: Vec<[String; 3]>,
+    pub origin_pair: [usize; 2],
+}
+
+/// Configuration for [`run_xedni_rank_control`].
+#[derive(Clone, Debug, Deserialize)]
+pub struct XedniRankControlConfig {
+    pub curves: Vec<XedniRankControlCurve>,
+    #[serde(default = "default_rank_control_bound")]
+    pub integral_point_bound: i64,
+    #[serde(default = "default_aux_primes")]
+    pub num_aux_primes: usize,
+    #[serde(default = "default_max_coeff_abs")]
+    pub max_coeff_abs: i64,
+    #[serde(default = "default_max_exact_checks")]
+    pub max_exact_checks: usize,
+}
+
+fn default_rank_control_bound() -> i64 {
+    3
+}
+
+/// Exact output for one rank-controlled global lift.
+#[derive(Clone, Debug, Serialize)]
+pub struct XedniRankControlRow {
+    pub label: String,
+    pub lmfdb_label: Option<String>,
+    pub declared_rank: usize,
+    pub integral_points_in_box: usize,
+    pub selected_points: usize,
+    pub aux_primes_used: Vec<u64>,
+    pub certified_relations_found: usize,
+    pub non_collinear_relations_found: usize,
+    pub certified_relations: Vec<CertifiedPlaneCubicRelation>,
+}
+
+/// Output of the deterministic rank-availability/relation comparison.
+#[derive(Clone, Debug, Serialize)]
+pub struct XedniRankControlReport {
+    pub integral_point_bound: i64,
+    pub rows: Vec<XedniRankControlRow>,
     pub work: XedniWorkAccounting,
 }
 
@@ -1635,6 +1690,124 @@ pub fn collect_xedni_weierstrass_relations(
     })
 }
 
+/// Compare bounded integral-point availability with exact relation yield on
+/// supplied global plane cubics of declared Mordell--Weil rank.
+///
+/// The point count is a descriptive box count, not a height-normalized density.
+/// A zero relation count is limited to the candidates produced by the bounded
+/// modular-kernel/LLL search and is not a new proof of independence.
+pub fn run_xedni_rank_control(
+    config: &XedniRankControlConfig,
+) -> Result<XedniRankControlReport, String> {
+    if config.curves.is_empty() {
+        return Err("at least one rank-control curve is required".into());
+    }
+    if config.integral_point_bound < 0 {
+        return Err("integral_point_bound must be nonnegative".into());
+    }
+    if config.num_aux_primes == 0 || config.max_coeff_abs <= 0 || config.max_exact_checks == 0 {
+        return Err("relation-search limits must be positive".into());
+    }
+
+    let mut work = XedniWorkAccounting::default();
+    let mut rows = Vec::with_capacity(config.curves.len());
+    for curve in &config.curves {
+        let coefficients: Vec<BigInt> = curve
+            .coefficients
+            .iter()
+            .map(|value| parse_dec(value, "rank-control coefficients"))
+            .collect::<Result<_, _>>()?;
+        if coefficients.len() != PLANE_CUBIC_COEFFICIENTS {
+            return Err(format!(
+                "{}: expected {PLANE_CUBIC_COEFFICIENTS} plane-cubic coefficients",
+                curve.label
+            ));
+        }
+        let points: Vec<PlaneCubicPoint> = curve
+            .points
+            .iter()
+            .map(|point| {
+                PlaneCubicPoint::new([
+                    parse_dec(&point[0], "rank-control point X")?,
+                    parse_dec(&point[1], "rank-control point Y")?,
+                    parse_dec(&point[2], "rank-control point Z")?,
+                ])
+            })
+            .collect::<Result<_, _>>()?;
+        let [origin_a, origin_b] = curve.origin_pair;
+        if points.len() < 2
+            || origin_a == origin_b
+            || origin_a >= points.len()
+            || origin_b >= points.len()
+        {
+            return Err(format!(
+                "{}: need at least two points and distinct in-range origin indices",
+                curve.label
+            ));
+        }
+        let group = PlaneCubicGroup::with_chord_origin(
+            coefficients.clone(),
+            &points[origin_a],
+            &points[origin_b],
+        )
+        .map_err(|error| format!("{}: chord-origin construction: {error}", curve.label))?;
+        if let Some((index, _)) = points
+            .iter()
+            .enumerate()
+            .find(|(_, point)| !group.is_on_curve(point))
+        {
+            return Err(format!(
+                "{}: selected point {index} is not on the global cubic",
+                curve.label
+            ));
+        }
+
+        let mut integral_points_in_box = 0usize;
+        for x in -config.integral_point_bound..=config.integral_point_bound {
+            for y in -config.integral_point_bound..=config.integral_point_bound {
+                let point =
+                    PlaneCubicPoint::new([BigInt::from(x), BigInt::from(y), BigInt::one()])?;
+                if group.is_on_curve(&point) {
+                    integral_points_in_box += 1;
+                }
+            }
+        }
+        let search = find_relations_modular_kernel_lll(
+            &coefficients,
+            &points,
+            curve.origin_pair,
+            config.num_aux_primes,
+            config.max_coeff_abs,
+            config.max_exact_checks,
+        )?;
+        work.aux_curve_group_ops += search.aux_curve_group_ops;
+        work.relation_lll_calls += 1;
+        work.rational_cert_checks += search.rational_cert_checks;
+        let non_collinear_relations_found = search
+            .certified_relations
+            .iter()
+            .filter(|relation| !relation.is_collinear_alias)
+            .count();
+        rows.push(XedniRankControlRow {
+            label: curve.label.clone(),
+            lmfdb_label: curve.lmfdb_label.clone(),
+            declared_rank: curve.declared_rank,
+            integral_points_in_box,
+            selected_points: points.len(),
+            aux_primes_used: search.aux_primes_used,
+            certified_relations_found: search.certified_relations.len(),
+            non_collinear_relations_found,
+            certified_relations: search.certified_relations,
+        });
+    }
+    work.finalize();
+    Ok(XedniRankControlReport {
+        integral_point_bound: config.integral_point_bound,
+        rows,
+        work,
+    })
+}
+
 /// Solve modular linear system `rows * vars = rhs (mod modulus)` for prime `modulus`.
 /// Returns `Some(vars)` when all variables (or `vars[0]` = discrete log `x`) are uniquely determined.
 fn solve_linear_system_mod_prime(
@@ -2522,5 +2695,43 @@ mod tests {
             .reduce_projective_point(&malformed_infinity)
             .unwrap_err();
         assert!(error.contains("not the Weierstrass identity"), "{error}");
+    }
+
+    #[test]
+    fn rank_control_separates_small_point_availability_from_relation_yield() {
+        let config: XedniRankControlConfig =
+            serde_json::from_str(include_str!("../../tests/fixtures/xedni_rank_control.json"))
+                .unwrap();
+        let report = run_xedni_rank_control(&config).unwrap();
+        assert_eq!(report.rows.len(), 3);
+        let counts: Vec<usize> = report
+            .rows
+            .iter()
+            .map(|row| row.integral_points_in_box)
+            .collect();
+        assert_eq!(counts, [6, 8, 11]);
+        assert!(report.rows[0].non_collinear_relations_found > 0);
+        let certificate = report.rows[0]
+            .certified_relations
+            .iter()
+            .find(|relation| relation.scalars == [1, -2, 1])
+            .unwrap();
+        assert!(!certificate.is_collinear_alias);
+        assert_eq!(certificate.fixed_flex_scalars, [1, -2, 1]);
+        assert_eq!(report.rows[1].certified_relations_found, 0);
+        assert_eq!(report.rows[2].certified_relations_found, 0);
+
+        let mut invalid = config.clone();
+        invalid.curves[2].points[2] = ["0".into(), "1".into(), "1".into()];
+        let error = run_xedni_rank_control(&invalid).unwrap_err();
+        assert!(
+            error.contains("selected point 2 is not on the global cubic"),
+            "{error}"
+        );
+
+        let mut invalid_origin = config;
+        invalid_origin.curves[1].points[0] = ["0".into(), "1".into(), "1".into()];
+        let error = run_xedni_rank_control(&invalid_origin).unwrap_err();
+        assert!(error.contains("rank-2 LMFDB control"), "{error}");
     }
 }

@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Test whether higher Mordell–Weil rank improves lift availability or reduces certified Xedni relation yield (OpenCode, started 2026-12-10, branch opencode/xedni-rank-controlled-relations-20261210, stacked PR #2561 on #2559; implementation follow-up PR #2565): illustrative LMFDB controls give 6/8/11 box points and 4/0/0 exact relations at ranks 1/2/3; no causal rank, natural-yield, independence, or performance claim. [pcc:unverified]
 - [x] Extend elliptic-curve xedni point lifting to collect, reduce, and verify relations (OpenCode, started 2026-12-09, branch opencode/xedni-lift-relations-20261209, PR #2559): `ca-icx xedni-relations` verifies supplied direct Weierstrass lifts, exports exact source rows across batches, and checks coordinate-only target recovery; deterministic controls pass, with no natural-yield or performance claim. [pcc:unverified]
 
 - [ ] Explicit generalized-Jacobian r-torsion sections and canonical-divisor smoothness on a toy curve: build J_m(F_5) for m=1..4 in the normalized and k^*-extended models, verify J[r] against E[r] (and E[r] x mu_r), lift each r-torsion point, extract the canonical divisor representative and measure its closed-point degrees, and answer the 1/d! density question exactly (the 1-smooth count is C(|G|+d,d)/q^d, not complete splitting), and prove the kernel-dither quotient collapse (projected success equals the pushed-forward control) (OpenCode, started 2026-12-09, branch research/gj-section-smoothness-20261209, PR #2558) [pcc:unverified]
