@@ -91,6 +91,41 @@ The complete-splitting column is `C(q+d-1,d)/q^d`, the count of monic
 degree-`d` polynomials with all roots in `F_q`.  It is **not** the 1-smooth
 count except at `q = 5`.
 
+## General smoothness bound `B`
+
+For an irreducible factor `g` of `P_u` of degree `e`, define
+
+```
+fiber_degree(g) = e   if 1 + 4 t^4 is a square (or zero) modulo g,
+                = 2e  otherwise.
+```
+
+The representative is `B`-smooth iff every irreducible factor of `P_u` has
+`fiber_degree(g) <= B`.  `P_u` has constant term 1 and is a scalar multiple of
+a monic polynomial `Q` not divisible by `t`; the scalar is fixed by the
+constant term.  Therefore the exact count is the coefficient sum
+
+```
+N_B(d,q) = sum_{k=0}^{d} [z^k] prod_{g != t, fiber_degree(g) <= B} (1 - z^{deg g})^{-1}.
+```
+
+For `B = 1` this collapses to `C(|G|+d, d)`, because only the degree-1 factors
+with split fibers contribute.  For `d = 3`:
+
+| q | B=1 | B=2 | B=3 |
+|---:|---:|---:|---:|
+| 5 | 0.2800 | 0.5200 | 0.6480 |
+| 7 | 0.0292 | 0.5102 | 0.6735 |
+| 11 | 0.0263 | 0.4711 | 0.6364 |
+| 13 | 0.0159 | 0.4083 | 0.5758 |
+| 17 | 0.0336 | 0.4464 | 0.6157 |
+
+`density_b_smooth.py` checks the product against brute-force factorization of
+every unit for `q in {5,7,11,13,17}`, `d in {1,2,3}`, `B in {1,2,3}`: all 45
+cells match.  The `B`-smooth probabilities are larger than the 1-smooth ones,
+but they are not the unweighted polynomial smoothness law either; the
+fiber-degree condition is part of the density at every bound.
+
 ## Why `q = 5` looked like `1/d!`
 
 For `q = 5`, every nonzero `tau` satisfies `tau^4 = 1`, so
