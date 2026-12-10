@@ -1,0 +1,50 @@
+warning: struct `BitSampleIndex` is never constructed
+  --> /home/adamburan/cryptanalysis/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:14:19
+   |
+14 | pub(crate) struct BitSampleIndex {
+   |                   ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `signature`, and `contains_exact` are never used
+  --> /home/adamburan/cryptanalysis/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:21:19
+   |
+20 | impl BitSampleIndex {
+   | ------------------- associated items in this implementation
+21 |     pub(crate) fn new(
+   |                   ^^^
+...
+79 |     fn signature(&self, point: &Point) -> Option<u32> {
+   |        ^^^^^^^^^
+...
+97 |     pub(crate) fn contains_exact(
+   |                   ^^^^^^^^^^^^^^
+
+warning: `hashed-ecdl-tensor` (lib) generated 2 warnings
+   Compiling cryptanalysis-suite v0.1.0 (/home/adamburan/cryptanalysis/suite)
+    Finished `release` profile [optimized] target(s) in 59.85s
+     Running `target/release/examples/decomp_parallel_bench`
+ECC2K-130 IC Decomposition Benchmark: Sequential vs Parallel
+=============================================================
+
+l = 7, n = 21:
+  Targets tested: 20
+  Sequential: 0.023s (0.001s/target)
+  Parallel:   0.005s (0.000s/target)
+  Speedup:    4.75x
+
+l = 8, n = 24:
+  Targets tested: 20
+  Sequential: 0.105s (0.005s/target)
+  Parallel:   0.007s (0.000s/target)
+  Speedup:    14.21x
+
+l = 9, n = 27:
+  Targets tested: 20
+  Sequential: 0.479s (0.024s/target)
+  Parallel:   0.026s (0.001s/target)
+  Speedup:    18.31x
+
+Note: Speedup is limited by memory bandwidth and serial batch inversion.
+For relation collection, the decomposition is the bottleneck, so this
+speedup directly translates to faster IC runs.

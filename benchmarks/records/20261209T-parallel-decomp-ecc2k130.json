@@ -1,0 +1,43 @@
+{
+  "schema": "bench.record/v1",
+  "id": "20261209T-parallel-decomp-ecc2k130",
+  "commit": "f972e1da3",
+  "host": "local",
+  "command": "cargo run --release --example decomp_parallel_bench",
+  "suite": "cryptanalysis",
+  "workload": "ECC2K-130 Semaev pairs-and-solve decomposition benchmark",
+  "description": "Parallel decomposition speedup measurement for ECC2K-130 IC optimization",
+  "measurements": [
+    {
+      "metric": "speedup_l7",
+      "value": 4.75,
+      "unit": "ratio",
+      "label": "l=7, n=21 speedup"
+    },
+    {
+      "metric": "speedup_l8",
+      "value": 14.21,
+      "unit": "ratio",
+      "label": "l=8, n=24 speedup"
+    },
+    {
+      "metric": "speedup_l9",
+      "value": 18.31,
+      "unit": "ratio",
+      "label": "l=9, n=27 speedup"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "benchmarks/20261209-parallel-decomp/output.txt",
+      "sha256": null,
+      "description": "Raw benchmark output"
+    }
+  ],
+  "correctness": {
+    "verified": true,
+    "method": "parallel_matches_sequential test",
+    "tests_passed": 113
+  },
+  "notes": "Parallel decomposition using rayon achieves 4.75-18.31x speedup depending on factor base size. Speedup increases with l because there's more work to parallelize. Tested 8-lane batch inversion but reverted to 4 lanes (optimal)."
+}
