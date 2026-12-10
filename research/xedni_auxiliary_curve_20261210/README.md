@@ -1,8 +1,8 @@
 # Auxiliary-curve relation transport: an explicit rank-1 two-isogeny control
 
 Date: 2026-12-10. Branch `opencode/xedni-auxiliary-curve-20261210`.
-Conductor T-13993. GitHub draft-PR creation is currently failing with API
-errors; the branch is pushed and publication remains pending.
+Conductor T-13993. Draft PR isogeny-labs/cryptanalysis#2580 was opened using
+the explicit owner-qualified head after initial API errors.
 
 Status: deterministic mathematical control, not a natural-yield or performance
 claim. [pcc:unverified]
