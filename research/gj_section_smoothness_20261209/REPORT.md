@@ -197,4 +197,9 @@ The density question is answered for the explicit rule in
 [DENSITY.md](DENSITY.md): the 1-smooth density is exactly
 `C(|G|+d,d)/q^d`, asymptotic to `(1/2)^d/d!`, not `1/d!`, and it is not a
 class invariant. The remaining source-side input is the missing sampling rule;
-without it no representative-independent density exists. [pcc:unverified]
+without it no representative-independent density exists.
+
+The separate mechanism question is settled in [PREFLIGHT.md](PREFLIGHT.md):
+for any atom base, exhaustive kernel dithering has exactly the same projected
+success set as the pushed-forward control, so the fiber cannot add a projected
+relation. [pcc:unverified]
