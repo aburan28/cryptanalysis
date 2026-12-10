@@ -203,9 +203,11 @@ full rational 2-torsion is not exclusive to `b = 0`.
 
 Consequently the `1/d!` question has no curve-independent answer: the density
 is zero below the 2-torsion degree, and the toy curve is a special curve where
-that degree is 1.  A different representative rule could avoid the 2-torsion
-support, but then it is a different representative and the density must be
-recomputed for it. [pcc:unverified]
+that degree is 1.  The `(1,1,1)` fraction tends to `1/6`, the complete-splitting
+density of a random cubic, so on most curves the 1-smooth density of this
+representative is exactly zero.  A different representative rule could avoid
+the 2-torsion support, but then it is a different representative and the
+density must be recomputed for it. [pcc:unverified]
 
 ## Conclusion
 
