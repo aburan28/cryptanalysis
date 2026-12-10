@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/isogeny-labs/cryptanalysis",
+  "branch": "claude/ic-linalg-clone-elim-work-20261209",
+  "branch_key": "claude__ic-linalg-clone-elim-work-20261209",
+  "head": "ecb40dfc47cd97ab484a607819bb78218501fd16",
+  "upstream": "origin/claude/ic-linalg-clone-elim-work-20261209",
+  "unpushed_commits": 0,
+  "worktree": "/home/adamburan/cryptanalysis",
+  "host": "wrx90",
+  "user": "adamburan",
+  "created_utc": "20261210T055902Z",
+  "stamp": "20261210T055902Z-ecb40dfc47cd",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__ic-linalg-clone-elim-work-20261209:snapshots/20261210T055902Z-ecb40dfc47cd/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/claude__ic-linalg-clone-elim-work-20261209/20261210T055902Z-ecb40dfc47cd",
+  "share": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/claude__ic-linalg-clone-elim-work-20261209:snapshots/20261210T055902Z-ecb40dfc47cd/",
+  "git": {
+    "remote": "https://github.com/isogeny-labs/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/claude__ic-linalg-clone-elim-work-20261209"
+  }
+}
