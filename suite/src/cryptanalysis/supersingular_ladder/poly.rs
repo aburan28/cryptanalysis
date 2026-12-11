@@ -199,10 +199,13 @@ pub fn poly_pow_mod(base: &Poly, e: &BigUint, m: &Poly) -> Poly {
     acc
 }
 
-/// All roots of `f` in `F_{p^2}` that are simple roots of the squarefree
-/// part... actually: returns the list of roots of `gcd(f, X^q - X)` (each
-/// distinct `F_{p^2}`-root once), via distinct-degree + Cantor–Zassenhaus.
-/// Empty when `f` has no `F_{p^2}`-root.  `q = p^2`.
+/// All distinct `F_{p^2}`-roots of `f` (the roots of `gcd(f, X^q - X)`,
+/// each once), via distinct-degree factorisation + Cantor–Zassenhaus
+/// splitting.  Empty when `f` has no `F_{p^2}`-root.  `q = p^2`.
+///
+/// The returned vector is **sorted**, so the result depends only on `f`
+/// and not on the (internally randomised) Cantor–Zassenhaus draws — this
+/// keeps `random_root` and the demo reproducible from a seeded RNG.
 pub fn linear_factors(f: &Poly, p: &BigUint) -> Vec<Fp2> {
     let q = p * p;
     let nu = find_nu(f);
@@ -214,7 +217,9 @@ pub fn linear_factors(f: &Poly, p: &BigUint) -> Vec<Fp2> {
     // X^q mod f
     let h = poly_pow_mod(&x_poly, &q, f);
     let g = poly_gcd(f, &poly_sub(&h, &x_poly));
-    split_linear(&g, p, 40)
+    let mut roots = split_linear(&g, p, 40);
+    roots.sort();
+    roots
 }
 
 fn find_nu(f: &Poly) -> BigUint {
