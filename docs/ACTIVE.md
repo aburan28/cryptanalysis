@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Classify quadratic vectors on all 64 supports under rescaling and variable permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-all-support-permutations, PR #2614, follows #2613).
 - [x] Implement HyperSolver §4 vectorization (the second Delfs–Galbraith phase): the optimized meet-in-the-middle over action boxes (paper Definition 4.1 / Algorithm 3) that finds the horizontal isogeny path between two Frobenius-oriented supersingular `F_p`-curves, reusing the merged ladder module's `F_p`/`F_{p^2}`, modular-polynomial and root-finding machinery; verified on toy instances that the returned chain is a genuine isogeny path (OpenCode, started 2026-12-11, branch feat/supersingular-vectorization-20261211, PR #2599)
 - [x] Classify full-support quadratic vectors up to rescaling and variable permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-permutation-orbits, PR #2613, follows #2612).
 - [x] Prove the diagonal orbit and stabilizer counts for every support in Lean (Codex, started 2026-12-11, branch codex/chebyshev-orbit-census, PR #2612, follows #2611).
