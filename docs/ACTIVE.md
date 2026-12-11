@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Classify local Chebyshev dimensions when the linear part vanishes in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-higher, stacked on PR #2604).
 - [x] Classify local Chebyshev dimensions with one or two nonzero linear coefficients in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-sparse, PR #2604, follows #2603).
 - [x] Characterize equality in the four-coordinate local Chebyshev rank bound (Codex, started 2026-12-11, branch codex/chebyshev-local-sharpness, PR #2603, follows #2602).
 - [x] Formalize a local dimension bound for four Chebyshev fibers with a vanishing coupling in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-multiplicity, PR #2602).
