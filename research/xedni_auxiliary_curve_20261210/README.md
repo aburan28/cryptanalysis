@@ -52,12 +52,19 @@ suite/tests/fixtures/xedni_auxiliary_control.json` checks:
 
 1. the kernel and exact codomain coefficients;
 2. every source and transported point on its declared curve;
-3. all nine pairwise identities `phi(P_i+P_j)=phi(P_i)+phi(P_j)`; and
-4. exact relation certificates on both sides using the same modular-kernel/LLL
-   limits and chord-origin indices.
+3. all nine pairwise identities `phi(P_i+P_j)=phi(P_i)+phi(P_j)` and the
+   chord-origin image;
+4. exact relation certificates on both sides using identical auxiliary-prime
+   lists, modular-kernel/LLL limits, and chord-origin indices; and
+5. forward replay of every source certificate on the auxiliary curve and
+   back-replay of every auxiliary certificate on the source curve, with the
+   same scalar vectors and origins.
 
-Both sides certify four non-collinear relations. The auxiliary curve does not
-increase relation yield in this control. [pcc:unverified]
+The report exposes both certified relation lists and rejects nonpositive search
+limits, so an empty or unchecked search cannot be reported as parity. Both sides
+certify four non-collinear relations, and all eight cross-curve relation replays
+pass. The auxiliary curve does not increase relation yield in this control.
+[pcc:unverified]
 
 | Diagnostic | Source | Auxiliary |
 |---|---:|---:|
@@ -74,10 +81,10 @@ are not a measured speedup. [pcc:unverified]
 ## Interpretation and next step
 
 An auxiliary curve can change the presentation and extraction cost, but an
-isogeny preserves Mordell--Weil rank and transports the group structure. It does
-not create a higher-rank shortcut. A useful auxiliary-curve lead needs a
-verified map, transported source relations, and a full charged comparison.
-[pcc:unverified]
+isogeny induces a finite-kernel homomorphism and preserves Mordell--Weil rank;
+it need not be surjective on rational points. It does not create a higher-rank
+shortcut. A useful auxiliary-curve lead needs a verified map, transported source
+relations, and a full charged comparison. [pcc:unverified]
 
 The next discriminating panel should enumerate a small isogeny class, retain
 every explicit map and dual, and compare certified useful-relation yield per

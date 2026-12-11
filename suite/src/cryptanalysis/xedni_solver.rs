@@ -285,12 +285,19 @@ pub struct XedniAuxiliaryControlReport {
     pub kernel_x: String,
     pub transported_points: Vec<[String; 3]>,
     pub homomorphism_checks: usize,
+    pub origin_transport_verified: bool,
+    pub source_aux_primes_used: Vec<u64>,
+    pub auxiliary_aux_primes_used: Vec<u64>,
     pub source_coefficient_bits: u64,
     pub auxiliary_coefficient_bits: u64,
     pub source_certified_relations_found: usize,
     pub auxiliary_certified_relations_found: usize,
     pub source_non_collinear_relations_found: usize,
     pub auxiliary_non_collinear_relations_found: usize,
+    pub source_certified_relations: Vec<CertifiedPlaneCubicRelation>,
+    pub auxiliary_certified_relations: Vec<CertifiedPlaneCubicRelation>,
+    pub source_to_auxiliary_relation_checks: usize,
+    pub auxiliary_to_source_relation_checks: usize,
     pub source_aux_curve_group_ops: u64,
     pub auxiliary_aux_curve_group_ops: u64,
     pub source_rational_cert_checks: u64,
@@ -1913,6 +1920,9 @@ fn evaluate_velu2_global(
 pub fn run_xedni_auxiliary_control(
     config: &XedniAuxiliaryControlConfig,
 ) -> Result<XedniAuxiliaryControlReport, String> {
+    if config.num_aux_primes == 0 || config.max_coeff_abs <= 0 || config.max_exact_checks == 0 {
+        return Err("relation-search limits must be positive".into());
+    }
     let source_coefficients: Vec<BigInt> = config
         .source_coefficients
         .iter()
@@ -1987,6 +1997,11 @@ pub fn run_xedni_auxiliary_control(
     let source_standard = PlaneCubicGroup::new(source_coefficients.clone(), infinity.clone())?;
     let auxiliary_standard =
         PlaneCubicGroup::new(auxiliary_coefficients.clone(), infinity.clone())?;
+    let source_group = PlaneCubicGroup::with_chord_origin(
+        source_coefficients.clone(),
+        &source_points[origin_a],
+        &source_points[origin_b],
+    )?;
     if let Some((index, _)) = source_points
         .iter()
         .enumerate()
@@ -2007,6 +2022,15 @@ pub fn run_xedni_auxiliary_control(
         return Err(format!(
             "transported point {index} is not on the auxiliary curve"
         ));
+    }
+    let auxiliary_group = PlaneCubicGroup::with_chord_origin(
+        auxiliary_coefficients.clone(),
+        &transported_points[origin_a],
+        &transported_points[origin_b],
+    )?;
+    let transported_origin = evaluate_velu2_global(source_a, &kernel_x, source_group.origin())?;
+    if transported_origin != *auxiliary_group.origin() {
+        return Err("two-isogeny does not transport the chord origin".into());
     }
     let mut homomorphism_checks = 0usize;
     for (i, p) in source_points.iter().enumerate() {
@@ -2040,6 +2064,27 @@ pub fn run_xedni_auxiliary_control(
         config.max_coeff_abs,
         config.max_exact_checks,
     )?;
+    if source_search.aux_primes_used != auxiliary_search.aux_primes_used {
+        return Err("source and auxiliary searches did not use identical auxiliary primes".into());
+    }
+
+    // A count comparison alone does not certify relation transport. Replay each
+    // exact certificate on the opposite curve with the same chord origin. The
+    // explicit origin-image check above makes these replay checks a genuine
+    // forward/backward correspondence, rather than two unrelated searches.
+    for relation in &source_search.certified_relations {
+        let scalars: Vec<BigInt> = relation.scalars.iter().map(|&x| BigInt::from(x)).collect();
+        if auxiliary_group.relation_sum(&scalars, &transported_points)? != *auxiliary_group.origin()
+        {
+            return Err("source relation failed forward transport to the auxiliary curve".into());
+        }
+    }
+    for relation in &auxiliary_search.certified_relations {
+        let scalars: Vec<BigInt> = relation.scalars.iter().map(|&x| BigInt::from(x)).collect();
+        if source_group.relation_sum(&scalars, &source_points)? != *source_group.origin() {
+            return Err("auxiliary relation failed back-transport to the source curve".into());
+        }
+    }
     let coefficient_bits = |coefficients: &[BigInt]| {
         coefficients
             .iter()
@@ -2047,6 +2092,18 @@ pub fn run_xedni_auxiliary_control(
             .max()
             .unwrap_or(0)
     };
+    let source_certified_relations_found = source_search.certified_relations.len();
+    let auxiliary_certified_relations_found = auxiliary_search.certified_relations.len();
+    let source_non_collinear_relations_found = source_search
+        .certified_relations
+        .iter()
+        .filter(|relation| !relation.is_collinear_alias)
+        .count();
+    let auxiliary_non_collinear_relations_found = auxiliary_search
+        .certified_relations
+        .iter()
+        .filter(|relation| !relation.is_collinear_alias)
+        .count();
     Ok(XedniAuxiliaryControlReport {
         kernel_x: kernel_x.to_string(),
         transported_points: transported_points
@@ -2062,20 +2119,19 @@ pub fn run_xedni_auxiliary_control(
             })
             .collect(),
         homomorphism_checks,
+        origin_transport_verified: true,
+        source_aux_primes_used: source_search.aux_primes_used.clone(),
+        auxiliary_aux_primes_used: auxiliary_search.aux_primes_used.clone(),
         source_coefficient_bits: coefficient_bits(&source_coefficients),
         auxiliary_coefficient_bits: coefficient_bits(&auxiliary_coefficients),
-        source_certified_relations_found: source_search.certified_relations.len(),
-        auxiliary_certified_relations_found: auxiliary_search.certified_relations.len(),
-        source_non_collinear_relations_found: source_search
-            .certified_relations
-            .iter()
-            .filter(|relation| !relation.is_collinear_alias)
-            .count(),
-        auxiliary_non_collinear_relations_found: auxiliary_search
-            .certified_relations
-            .iter()
-            .filter(|relation| !relation.is_collinear_alias)
-            .count(),
+        source_certified_relations_found,
+        auxiliary_certified_relations_found,
+        source_non_collinear_relations_found,
+        auxiliary_non_collinear_relations_found,
+        source_to_auxiliary_relation_checks: source_certified_relations_found,
+        auxiliary_to_source_relation_checks: auxiliary_certified_relations_found,
+        source_certified_relations: source_search.certified_relations,
+        auxiliary_certified_relations: auxiliary_search.certified_relations,
         source_aux_curve_group_ops: source_search.aux_curve_group_ops,
         auxiliary_aux_curve_group_ops: auxiliary_search.aux_curve_group_ops,
         source_rational_cert_checks: source_search.rational_cert_checks,
@@ -3031,16 +3087,26 @@ mod tests {
         .unwrap();
         let report = run_xedni_auxiliary_control(&config).unwrap();
         assert_eq!(report.homomorphism_checks, 9);
+        assert!(report.origin_transport_verified);
+        assert_eq!(
+            report.source_aux_primes_used,
+            report.auxiliary_aux_primes_used
+        );
         assert_eq!(report.source_coefficient_bits, 12);
         assert_eq!(report.auxiliary_coefficient_bits, 15);
-        assert!(report.source_non_collinear_relations_found > 0);
+        assert_eq!(report.source_certified_relations_found, 4);
+        assert_eq!(report.auxiliary_certified_relations_found, 4);
+        assert_eq!(report.source_non_collinear_relations_found, 4);
+        assert_eq!(report.auxiliary_non_collinear_relations_found, 4);
+        assert_eq!(report.source_to_auxiliary_relation_checks, 4);
+        assert_eq!(report.auxiliary_to_source_relation_checks, 4);
+        assert_eq!(report.source_rational_cert_checks, 4);
+        assert_eq!(report.auxiliary_rational_cert_checks, 4);
+        assert_eq!(report.source_aux_curve_group_ops, 520);
+        assert_eq!(report.auxiliary_aux_curve_group_ops, 431);
         assert_eq!(
-            report.source_certified_relations_found,
-            report.auxiliary_certified_relations_found
-        );
-        assert_eq!(
-            report.source_non_collinear_relations_found,
-            report.auxiliary_non_collinear_relations_found
+            report.source_certified_relations,
+            report.auxiliary_certified_relations
         );
         assert_eq!(
             report.transported_points[0],
@@ -3054,6 +3120,19 @@ mod tests {
             report.transported_points[2],
             ["11255", "138376", "125"].map(String::from)
         );
+
+        let mut zero_checks = config.clone();
+        zero_checks.max_exact_checks = 0;
+        let error = run_xedni_auxiliary_control(&zero_checks).unwrap_err();
+        assert!(error.contains("limits must be positive"), "{error}");
+        let mut zero_coefficients = config.clone();
+        zero_coefficients.max_coeff_abs = 0;
+        let error = run_xedni_auxiliary_control(&zero_coefficients).unwrap_err();
+        assert!(error.contains("limits must be positive"), "{error}");
+        let mut zero_primes = config.clone();
+        zero_primes.num_aux_primes = 0;
+        let error = run_xedni_auxiliary_control(&zero_primes).unwrap_err();
+        assert!(error.contains("limits must be positive"), "{error}");
 
         let mut invalid = config;
         invalid.auxiliary_coefficients[7] = "5158".into();

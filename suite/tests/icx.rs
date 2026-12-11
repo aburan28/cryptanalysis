@@ -287,12 +287,23 @@ fn xedni_auxiliary_control_cli_verifies_isogeny_transport_and_relation_parity() 
     assert_eq!(v["operation"], "xedni-auxiliary-control");
     let r = &v["result"];
     assert_eq!(r["homomorphism_checks"], 9);
+    assert_eq!(r["origin_transport_verified"], true);
+    assert_eq!(r["source_aux_primes_used"], r["auxiliary_aux_primes_used"]);
     assert_eq!(r["source_coefficient_bits"], 12);
     assert_eq!(r["auxiliary_coefficient_bits"], 15);
-    assert!(r["source_non_collinear_relations_found"].as_u64().unwrap() > 0);
+    assert_eq!(r["source_certified_relations_found"], 4);
+    assert_eq!(r["auxiliary_certified_relations_found"], 4);
+    assert_eq!(r["source_non_collinear_relations_found"], 4);
+    assert_eq!(r["auxiliary_non_collinear_relations_found"], 4);
+    assert_eq!(r["source_to_auxiliary_relation_checks"], 4);
+    assert_eq!(r["auxiliary_to_source_relation_checks"], 4);
+    assert_eq!(r["source_rational_cert_checks"], 4);
+    assert_eq!(r["auxiliary_rational_cert_checks"], 4);
+    assert_eq!(r["source_aux_curve_group_ops"], 520);
+    assert_eq!(r["auxiliary_aux_curve_group_ops"], 431);
     assert_eq!(
-        r["source_certified_relations_found"],
-        r["auxiliary_certified_relations_found"]
+        r["source_certified_relations"],
+        r["auxiliary_certified_relations"]
     );
     assert_eq!(
         r["transported_points"][0],
