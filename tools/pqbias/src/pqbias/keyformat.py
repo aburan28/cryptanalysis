@@ -152,3 +152,41 @@ def parse_public(data: bytes, alg: str | None = None) -> tuple[Params | None, by
         if len(data) == p.pk_len:
             return p, data, "raw"
     return None, data, "raw"
+
+
+# ------------------------------------------------------------------ encoding
+def der(tag: int, body: bytes) -> bytes:
+    n = len(body)
+    if n < 128:
+        return bytes([tag, n]) + body
+    ln = n.to_bytes((n.bit_length() + 7) // 8, "big")
+    return bytes([tag, 0x80 | len(ln)]) + ln + body
+
+
+def oid_der(dotted: str) -> bytes:
+    parts = list(map(int, dotted.split(".")))
+    out = bytes([parts[0] * 40 + parts[1]])
+    for p in parts[2:]:
+        chunk = [p & 0x7F]
+        while p > 0x7F:
+            p >>= 7
+            chunk.append(0x80 | (p & 0x7F))
+        out += bytes(reversed(chunk))
+    return der(0x06, out)
+
+
+def spki(alg: str, pk: bytes) -> bytes:
+    return der(0x30, der(0x30, oid_der(PARAMS[alg].oid)) + der(0x03, b"\0" + pk))
+
+
+def pkcs8(alg: str, fmt: str, seed: bytes | None = None, expanded: bytes | None = None) -> bytes:
+    """PKCS#8 with the private key in one of the LAMPS encodings, or the
+    pre-LAMPS 'bare-seed' / 'bare-expanded' (no inner tag)."""
+    inner = {
+        "seed": lambda: der(0x80, seed),
+        "expanded": lambda: der(0x04, expanded),
+        "both": lambda: der(0x30, der(0x04, seed) + der(0x04, expanded)),
+        "bare-seed": lambda: seed,
+        "bare-expanded": lambda: expanded,
+    }[fmt]()
+    return der(0x30, der(0x02, b"\0") + der(0x30, oid_der(PARAMS[alg].oid)) + der(0x04, inner))

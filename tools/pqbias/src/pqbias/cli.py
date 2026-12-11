@@ -200,6 +200,42 @@ def cmd_classify(a):
             print(f"  {p:6.1%}  {label}")
 
 
+# ----------------------------------------------------------------- probe
+def render_probe(alg, results):
+    from .probe import CASES, group_by_vector, nonconforming
+
+    ids = [i for i in CASES if any(i in v for v in results.values())]
+    short = {"accept": "A", "reject": "R", "unsupported": "-"}
+    L = [f"## {alg}", "", f"{len(results)} libraries, {len(ids)} cases. A = accept, R = reject, - = no such operation.", ""]
+    L += ["| case | required | " + " | ".join(f"g{n + 1}" for n in range(len(group_by_vector(results)))) + " |",
+          "|---|---|" + "---|" * len(group_by_vector(results))]
+    groups = group_by_vector(results)
+    for i in ids:
+        need = {"accept": "A", "reject": "R", None: ""}[CASES[i][1]]
+        L.append(f"| `{i}` {CASES[i][0]} | {need} | " + " | ".join(short[v.get(i, "unsupported")] for _, v in groups) + " |")
+    L += ["", f"**{len(groups)} group(s)** with identical answers:", ""]
+    for n, (srcs, vec) in enumerate(groups):
+        bad = nonconforming(vec)
+        L.append(f"- g{n + 1}: {', '.join(srcs)}" + (f". Departs from the standard on {', '.join(bad)}." if bad else ""))
+    return "\n".join(L) + "\n"
+
+
+def cmd_probe(a):
+    from .generate import probe
+
+    parts, raw = [], {}
+    for alg in a.alg:
+        print(f"{alg}: probing", file=sys.stderr)
+        raw[alg] = probe(alg, log=lambda m: print(m, file=sys.stderr))
+        parts.append(render_probe(alg, raw[alg]))
+    report = "# pqbias probe report\n\n" + "\n".join(parts)
+    if a.report:
+        Path(a.report).write_text(report)
+    if a.json:
+        Path(a.json).write_text(json.dumps(raw, indent=1, sort_keys=True))
+    print(report)
+
+
 # ----------------------------------------------------------------- audit
 def cmd_audit(a):
     records = [r for p in a.data for r in _load(p)]
@@ -241,6 +277,11 @@ def main(argv=None):
     c.add_argument("--alg", choices=sorted(PARAMS))
     c.add_argument("--model", default=str(DEFAULT_MODEL))
     c.set_defaults(fn=cmd_classify)
+    pr = sub.add_parser("probe", help="send malformed and unusual inputs to every library and group the answers")
+    pr.add_argument("--alg", nargs="+", default=sorted(PARAMS), choices=sorted(PARAMS))
+    pr.add_argument("--report")
+    pr.add_argument("--json")
+    pr.set_defaults(fn=cmd_probe)
     u = sub.add_parser("audit", help="flag duplicate keys, shared seeds and non-conforming records")
     u.add_argument("data", nargs="+")
     u.set_defaults(fn=cmd_audit)

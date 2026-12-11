@@ -108,3 +108,31 @@ def test_audit_finds_duplicates():
     recs = _fake("a", 3)
     recs.append(dict(recs[0]))
     assert [f[0] for f in an.audit(recs)] == ["duplicate-public-key"]
+
+
+def test_probe_cases_and_reference_answers():
+    from pqbias.generate import _probe_purepy, _probe_pyca
+    from pqbias.probe import CASES, build_cases, group_by_vector, nonconforming
+
+    for alg in ("ML-KEM-768", "ML-DSA-44"):
+        cases = build_cases(alg)
+        assert {c["id"] for c in cases} <= set(CASES)
+        got = dict(_probe_pyca(alg, cases))
+        assert nonconforming(got) == []  # pyca/cryptography gives every answer the standards require
+        ctrl = "k1" if "KEM" in alg else "d1"
+        assert got[ctrl] == "accept" and dict(_probe_purepy(alg, cases))[ctrl] == "accept"
+    lenient = dict(got, d3="accept")
+    assert nonconforming(lenient) == ["d3"]
+    assert len(group_by_vector({"a": got, "b": dict(got), "c": lenient})) == 2
+
+
+def test_pkcs8_encoder_round_trips():
+    from pqbias.keyformat import pkcs8, spki
+
+    alg = "ML-DSA-44"
+    seed = os.urandom(32)
+    pk, sk = ref.derive_fips(alg, seed)
+    for fmt in ("seed", "expanded", "both", "bare-seed"):
+        k = parse_private(pkcs8(alg, fmt, seed=seed, expanded=sk))
+        assert k.fmt == fmt and k.container == "pkcs8"
+    assert parse_public(spki(alg, pk))[1] == pk
