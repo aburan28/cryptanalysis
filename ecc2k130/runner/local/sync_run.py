@@ -64,11 +64,27 @@ def register_first(api: API, root: Path) -> dict:
     return state
 
 
+def establish_identity(api: API, root: Path, retry_sleep: float = 15.0) -> dict:
+    """Register/adopt the run, tolerating an endpoint that is not up yet.
+
+    The endpoint may still be binding (its NAS initialization is slow) when
+    the sync starts, so the identity phase retries instead of exiting and
+    letting a supervisor restart the whole process.
+    """
+    while True:
+        try:
+            register_first(api, root)
+            return ensure_identity(api, root)
+        except Exception as exc:
+            log(f"endpoint not ready ({type(exc).__name__}: {exc}); "
+                f"retrying in {retry_sleep:g}s")
+            time.sleep(retry_sleep)
+
+
 def main() -> int:
     root = Path(os.environ.get("ECC_STATE_DIR", "."))
     api = API(os.environ["ECC_API_URL"], os.environ.get("ECC_JOIN_TOKEN", ""))
-    register_first(api, root)
-    state = ensure_identity(api, root)
+    state = establish_identity(api, root)
     interval = max(10, int(os.environ.get("ECC_UPLOAD_SECONDS", "60")))
     log(f"run {api.run_id}: mirroring {root} to {api.url} every {interval}s")
     while True:
