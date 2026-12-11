@@ -71,6 +71,15 @@ Module `suite/src/cryptanalysis/supersingular_ladder/`:
   `hypersolver_demo`); rustfmt'd.  (The base tree has pre-existing
   clippy/fmt findings in untouched files under rustc 1.100; the crate
   declares `rust-version = 1.87`.)
+- **CI context**: the `suite` workflow (the one that runs the crate's
+  `cargo clippy --all-targets` / `cargo test --release` / `rustfmt
+  --check`) is currently `disabled_manually`, so the suite's Rust checks
+  do **not** run in CI for this PR; the verification above is local.  The
+  active PR gates that do run here — `pcc-gate` (prose lint + ledger),
+  `research-gate`, `ci` (C library), `parity`, CodeQL — pass.  The module
+  is conventional and has no line over 100 columns, so its formatting is
+  stable across the 1.87–1.100 toolchain range the repo spans (CT200 pins
+  1.99.1).
 
 ## Structural notes and deviations from the paper text
 
