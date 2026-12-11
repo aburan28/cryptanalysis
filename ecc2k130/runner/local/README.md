@@ -66,6 +66,29 @@ export ECC_JOIN_TOKEN=$ECC_PUBLIC_JOIN_TOKEN \
 python3 ecc2k130/runner/local/sync_run.py
 ```
 
+## Persistence (systemd, this host)
+
+The endpoint and the sync run as systemd **user** units (linger is enabled),
+so they survive reboots and restart on failure:
+
+- `~/.config/systemd/user/ecc2k130-dp-endpoint.service` — refuses to start
+  unless `/mnt/nas-data` is mounted (`ExecStartPre=mountpoint -q`), so the
+  registry can never initialize on the empty mount-point directory.
+- `~/.config/systemd/user/ecc2k130-dp-sync.service` — started after the
+  endpoint; `sync_run.py` retries its identity phase on its own, so a slow
+  endpoint bind no longer needs a supervisor restart.
+
+Tokens live in mode-0600 `EnvironmentFile`s
+(`~/runs/ecc2k130-dp-endpoint/{endpoint,sync}.env`), never in the units or
+the tree. The units run the code from the task worktree
+(`~/work/ecc2k130-nas-dp-endpoint`); keep that checkout, or repoint the
+`WorkingDirectory`/`ExecStart` paths after updating it from `main`.
+
+```sh
+systemctl --user status ecc2k130-dp-endpoint.service ecc2k130-dp-sync.service
+journalctl --user -u ecc2k130-dp-endpoint.service -f
+```
+
 ## ecc-challenges integration
 
 The site assigns run IDs at registration and validates every record's seed

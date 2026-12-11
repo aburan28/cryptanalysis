@@ -245,6 +245,40 @@ class TestSyncClient(TempCase):
             server.shutdown()
             server.server_close()
 
+    def test_establish_identity_retries_until_endpoint_is_up(self):
+        import urllib.error
+
+        import sync_run
+        from client import API
+
+        registry = LocalRegistry(self.nas, "test-stream-1")
+        server = Gateway(("127.0.0.1", 0), self.state, RUN_START, RUN_START + 9,
+                         JOIN_TOKEN, registry)
+        base = "http://127.0.0.1:%d" % server.server_address[1]
+        threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05},
+                         daemon=True).start()
+        walker = self.tmp / "walk2"
+        walker.mkdir()
+        api = API(base, JOIN_TOKEN)
+        real_register = sync_run.register_first
+        attempts = {"n": 0}
+
+        def flaky_register(a, r):
+            attempts["n"] += 1
+            if attempts["n"] <= 2:
+                raise urllib.error.URLError("connection refused")
+            return real_register(a, r)
+
+        sync_run.register_first = flaky_register
+        try:
+            state = sync_run.establish_identity(api, walker, retry_sleep=0)
+            self.assertEqual(state["run_id"], RUN_START)
+            self.assertEqual(attempts["n"], 3)
+        finally:
+            sync_run.register_first = real_register
+            server.shutdown()
+            server.server_close()
+
 
 class MockSite(BaseHTTPRequestHandler):
     """Minimal ecc-challenges.com v1 stand-in for the relay tests."""
