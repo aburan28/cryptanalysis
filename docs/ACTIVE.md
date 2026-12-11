@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Formalize a local dimension bound for four Chebyshev fibers with a vanishing coupling in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-multiplicity, PR #2602).
 - [x] pqbias: remaining library sources and malformed-input probing, stacked on PR #2594 (Claude Code, started and completed 2026-12-11, branch claude/pqbias-more-sources-20261211, PR #2600): twelve drivers behind one contract and `pqbias probe`; public keys still one group at chance across 14 to 17 sources; probe separates 9 to 12 groups for ML-KEM and 10 for ML-DSA; no Bouncy Castle driver; reports `tools/pqbias/results/` [pcc:unverified]
 - [x] pqbias: RSABias analogue for ML-KEM (FIPS 203) and ML-DSA (FIPS 204) keys and signatures in `tools/pqbias/`, beside `tools/eccbias/` (Claude Code, started and completed 2026-12-11, branch claude/pqbias-mlkem-mldsa-20261210, PR #2594): public keys carry no library fingerprint (one group, source accuracy at chance); private-key export encoding and default signing mode separate 3 to 5 groups; report `tools/pqbias/results/report.md` [pcc:unverified]
 - [x] Prepare native Rust follow-up protocols for the historical wave-3 ECDLP representation results: RCB UNSAT/DRAT, single-scalar vhard diagnosis, and multiplicative LadderPrime on nonzero-x bases (OpenCode, started 2026-12-11, branch research/ecdlp-sat-wave3-followups-20261210, PR #2593) [pcc:unverified]
