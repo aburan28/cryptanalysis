@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Classify diagonal torus orbits of square-free quadratic coefficients in Lean (Codex, started 2026-12-11, branch codex/chebyshev-diagonal-orbits, stacked on PR #2610).
 - [x] Prove an explicit support-preserving involution exchanging the square and determinant conditions in Lean (Codex, started 2026-12-11, branch codex/chebyshev-support-involution, PR #2610, follows #2609).
 - [x] Count quadratic middle ranks jointly with vanishing of squared multiplication in Lean (Codex, started 2026-12-11, branch codex/chebyshev-square-ranks, PR #2609, follows #2608).
 - [x] Count all nine local dimensions for square-free couplings over finite fields of odd order in Lean (Codex, started 2026-12-11, branch codex/chebyshev-dimension-counts, PR #2608, follows #2607).
