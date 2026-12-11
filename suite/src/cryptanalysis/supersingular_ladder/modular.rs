@@ -23,17 +23,36 @@
 
 use num_bigint::{BigInt, BigUint};
 use num_traits::{Signed, Zero};
+use std::collections::HashMap;
+use std::sync::{Mutex, OnceLock};
 
 use super::field::{Fp, Fp2};
 use super::poly::{self, Poly};
 use crate::cryptanalysis::modular_polynomial;
 
 /// Symmetrised coefficient list of `Phi_l`: `(i, j, c)` meaning `c·X^i·Y^j`.
-fn phi_table(l: u32) -> Vec<(u32, u32, BigInt)> {
+/// Levels 2 and 3 come from the shipped lookup tables; every other prime
+/// `l <= [`modular_polynomial::MAX_PHI_PRIME_LEVEL`] is computed exactly
+/// (and verified over `Z`) by [`modular_polynomial::phi_prime`], and the
+/// table is cached per level.
+pub fn phi_table(l: u32) -> Vec<(u32, u32, BigInt)> {
+    static CACHE: OnceLock<Mutex<HashMap<u32, Vec<(u32, u32, BigInt)>>>> = OnceLock::new();
+    let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut guard = cache.lock().expect("phi-table cache not poisoned");
+    if let Some(t) = guard.get(&l) {
+        return t.clone();
+    }
+    let t = phi_table_uncached(l);
+    guard.insert(l, t.clone());
+    t
+}
+
+fn phi_table_uncached(l: u32) -> Vec<(u32, u32, BigInt)> {
     let mp = match l {
         2 => modular_polynomial::phi_2(),
         3 => modular_polynomial::phi_3(),
-        other => panic!("supported modular polynomial: Phi_{other}"),
+        other => modular_polynomial::phi_prime(other)
+            .unwrap_or_else(|e| panic!("unsupported modular polynomial level {other}: {e}")),
     };
     let mut out = Vec::new();
     for ((i, j), c) in &mp.coeffs {
