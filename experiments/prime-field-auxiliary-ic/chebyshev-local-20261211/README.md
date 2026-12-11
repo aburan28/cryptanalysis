@@ -4,7 +4,7 @@
 
 See the [dimension spectrum](Spectrum.md), [quadratic rank counts](RankCounts.md), [dimension distribution](DimensionCounts.md), [joint counts](JointRanks.md) and [support-preserving involution](SupportSwap.md).
 For diagonal rescaling, see the [orbit classification](DiagonalOrbits.md) and [orbit and stabilizer counts](OrbitCensus.md).
-For variable permutations and rescaling, see the [full-support proof](PermutationOrbits.md) and the [classification on every support](AllOrbits.md).
+For variable permutations and rescaling, see the [full-support proof](PermutationOrbits.md), [classification on every support](AllOrbits.md) and [orbit sizes and fixing tuples](JointSizes.md).
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
