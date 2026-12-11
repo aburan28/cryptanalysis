@@ -28,7 +28,7 @@
 use num_bigint::{BigInt, BigUint};
 use num_traits::{ToPrimitive, Zero};
 
-use super::field::{find_nonresidue, Fp, Fp2};
+use super::field::{Fp, Fp2};
 
 /// A curve `y^2 = x^3 + ax + b` over `F_{p^2}` (short Weierstrass).
 #[derive(Clone, Debug)]
@@ -47,8 +47,12 @@ impl Curve2 {
         let p = self.a.modulus().clone();
         let a3 = self.a.sqr().mul(&self.a);
         let b2 = self.b.sqr();
-        let num = a3.mul_fp(&integer_as_fp(&p, 4)).mul_fp(&integer_as_fp(&p, 1728));
-        let den = a3.mul_fp(&integer_as_fp(&p, 4)).add(&b2.mul_fp(&integer_as_fp(&p, 27)));
+        let num = a3
+            .mul_fp(&integer_as_fp(&p, 4))
+            .mul_fp(&integer_as_fp(&p, 1728));
+        let den = a3
+            .mul_fp(&integer_as_fp(&p, 4))
+            .add(&b2.mul_fp(&integer_as_fp(&p, 27)));
         num.mul(&den.inv().expect("nonzero discriminant"))
     }
 
@@ -57,7 +61,8 @@ impl Curve2 {
         let p = self.a.modulus().clone();
         let a3 = self.a.sqr().mul(&self.a);
         let b2 = self.b.sqr();
-        a3.mul_fp(&integer_as_fp(&p, 4)).add(&b2.mul_fp(&integer_as_fp(&p, 27)))
+        a3.mul_fp(&integer_as_fp(&p, 4))
+            .add(&b2.mul_fp(&integer_as_fp(&p, 27)))
     }
 }
 
@@ -71,7 +76,12 @@ fn integer_as_fp(p: &BigUint, v: i64) -> Fp {
 }
 
 fn integer_fp2(p: &BigUint, nu: &BigUint, v: i64) -> Fp2 {
-    Fp2::from_fp(p.clone(), nu.clone(), integer_as_fp(p, v), Fp::zero(p.clone()))
+    Fp2::from_fp(
+        p.clone(),
+        nu.clone(),
+        integer_as_fp(p, v),
+        Fp::zero(p.clone()),
+    )
 }
 
 /// Build a curve with the given j-invariant.
@@ -90,7 +100,10 @@ pub fn curve_from_j(j: &Fp2) -> Option<Curve2> {
     }
     let j1728 = integer_fp2(&p, &nu, 1728);
     if *j == j1728 {
-        return Some(Curve2::new(Fp2::one(p.clone(), nu.clone()), Fp2::zero(p.clone(), nu.clone())));
+        return Some(Curve2::new(
+            Fp2::one(p.clone(), nu.clone()),
+            Fp2::zero(p.clone(), nu.clone()),
+        ));
     }
     let m = j1728.sub(j);
     let a = integer_fp2(&p, &nu, 27).mul(j).mul(&m);
@@ -122,6 +135,40 @@ pub fn point_count_fq2(curve: &Curve2, p: &BigUint) -> BigInt {
         }
     }
     total
+}
+
+/// Number of `F_p`-points of `y^2 = x^3 + ax + b` by brute force.
+pub fn point_count_fp(a: &Fp, b: &Fp) -> BigInt {
+    let p = a.modulus();
+    let pb = p.to_u64().expect("toy p fits u64");
+    let mut total = BigInt::from(1i64);
+    for x in 0..pb {
+        let xx = Fp::new(p.clone(), x.into());
+        let rhs = xx.sqr().mul(&xx).add(&a.mul(&xx)).add(b);
+        if rhs.is_zero() {
+            total += BigInt::from(1i64);
+        } else if rhs.is_square() {
+            total += BigInt::from(2i64);
+        }
+    }
+    total
+}
+
+/// A curve over `F_p` with the given `F_p`-rational j-invariant (same
+/// construction as [`curve_from_j`], restricted to `F_p`).
+pub fn curve_from_j_fp(j: &Fp) -> Option<(Fp, Fp)> {
+    let p = j.modulus().clone();
+    if j.is_zero() {
+        return Some((Fp::zero(p.clone()), Fp::one(p.clone())));
+    }
+    let j1728 = integer_as_fp(&p, 1728);
+    if *j == j1728 {
+        return Some((Fp::one(p.clone()), Fp::zero(p.clone())));
+    }
+    let m = j1728.sub(j);
+    let a = integer_as_fp(&p, 27).mul(j).mul(&m);
+    let b = integer_as_fp(&p, 54).mul(j).mul(&m.sqr());
+    Some((a, b))
 }
 
 /// Supersingularity test over `F_{p^2}`: `t' = p^2 + 1 - #E` must satisfy
@@ -239,9 +286,20 @@ impl Iso2 {
         let c1 = e.sqr().mul_fp(&integer_as_fp(&p, 3)).add(&curve.a);
         let e2 = e.sqr();
         let e3 = e2.mul(e);
-        let a_prime = curve.a.mul_fp(&integer_as_fp(&p, -4)).sub(&e2.mul_fp(&integer_as_fp(&p, 15)));
-        let b_prime = curve.a.mul(e).mul_fp(&integer_as_fp(&p, -8)).sub(&e3.mul_fp(&integer_as_fp(&p, 22)));
-        Some(Iso2 { codomain: (a_prime, b_prime), c1, e: e.clone() })
+        let a_prime = curve
+            .a
+            .mul_fp(&integer_as_fp(&p, -4))
+            .sub(&e2.mul_fp(&integer_as_fp(&p, 15)));
+        let b_prime = curve
+            .a
+            .mul(e)
+            .mul_fp(&integer_as_fp(&p, -8))
+            .sub(&e3.mul_fp(&integer_as_fp(&p, 22)));
+        Some(Iso2 {
+            codomain: (a_prime, b_prime),
+            c1,
+            e: e.clone(),
+        })
     }
 
     /// Evaluate the isogeny at a point (None at the kernel point and O).
@@ -259,6 +317,7 @@ impl Iso2 {
 
 #[cfg(test)]
 mod tests {
+    use super::super::field::find_nonresidue;
     use super::*;
     use rand::rngs::StdRng;
     use rand::{Rng, SeedableRng};
@@ -281,7 +340,12 @@ mod tests {
         let (p, nu) = setup(1009);
         let mut rng = StdRng::seed_from_u64(3);
         for _ in 0..20 {
-            let j = Fp2::new(p.clone(), nu.clone(), rand_fp(&p, &mut rng), BigUint::zero());
+            let j = Fp2::new(
+                p.clone(),
+                nu.clone(),
+                rand_fp(&p, &mut rng),
+                BigUint::zero(),
+            );
             let curve = curve_from_j(&j).expect("curve exists");
             assert!(!curve.discriminant().is_zero(), "nonsingular");
             assert_eq!(curve.j_invariant(), j, "curve_from_j(j) has j-invariant j");
@@ -306,8 +370,18 @@ mod tests {
         for trial in 0..6 {
             // random curve with a rational 2-torsion point: pick e and a,
             // then b = -(e^3 + a e)
-            let e = Fp2::new(p.clone(), nu.clone(), rand_fp(&p, &mut rng), BigUint::zero());
-            let a = Fp2::new(p.clone(), nu.clone(), rand_fp(&p, &mut rng), BigUint::zero());
+            let e = Fp2::new(
+                p.clone(),
+                nu.clone(),
+                rand_fp(&p, &mut rng),
+                BigUint::zero(),
+            );
+            let a = Fp2::new(
+                p.clone(),
+                nu.clone(),
+                rand_fp(&p, &mut rng),
+                BigUint::zero(),
+            );
             let b = e.sqr().mul(&e).add(&a.mul(&e)).neg();
             let curve = Curve2::new(a, b);
             if curve.discriminant().is_zero() {
@@ -316,11 +390,17 @@ mod tests {
             let iso = Iso2::new(&curve, &e).expect("e is a root");
             let codomain = Curve2::new(iso.codomain.0.clone(), iso.codomain.1.clone());
             // kernel point maps to infinity
-            let kpt = Pt { x: e.clone(), y: Fp2::zero(p.clone(), nu.clone()) };
+            let kpt = Pt {
+                x: e.clone(),
+                y: Fp2::zero(p.clone(), nu.clone()),
+            };
             assert!(iso.eval(&kpt).is_none(), "kernel point -> O");
             // homomorphism on random points
             for _ in 0..4 {
-                let (p1, p2) = match (random_point(&curve, &p, &mut rng), random_point(&curve, &p, &mut rng)) {
+                let (p1, p2) = match (
+                    random_point(&curve, &p, &mut rng),
+                    random_point(&curve, &p, &mut rng),
+                ) {
                     (Some(a), Some(b)) => (a, b),
                     _ => continue,
                 };
@@ -337,8 +417,14 @@ mod tests {
                     let img_sum = iso.eval(&sum);
                     let sum_img = pt_add(
                         &codomain,
-                        &Pt { x: img1.0, y: img1.1 },
-                        &Pt { x: img2.0, y: img2.1 },
+                        &Pt {
+                            x: img1.0,
+                            y: img1.1,
+                        },
+                        &Pt {
+                            x: img2.0,
+                            y: img2.1,
+                        },
                     )
                     .map(|pt| (pt.x, pt.y));
                     match (img_sum, sum_img) {
@@ -356,14 +442,30 @@ mod tests {
         // p = 23 (3 mod 4): y^2 = x^3 + x is supersingular (t = 0 over F_p,
         // hence t' = t^2 - 2p = -2p = 0 mod p over F_{p^2}).
         let (p, nu) = setup(23);
-        let curve = Curve2::new(Fp2::one(p.clone(), nu.clone()), Fp2::zero(p.clone(), nu.clone()));
-        assert!(is_supersingular_fq2(&curve, &p), "y^2=x^3+x is supersingular for p=23");
+        let curve = Curve2::new(
+            Fp2::one(p.clone(), nu.clone()),
+            Fp2::zero(p.clone(), nu.clone()),
+        );
+        assert!(
+            is_supersingular_fq2(&curve, &p),
+            "y^2=x^3+x is supersingular for p=23"
+        );
         // and there exist ordinary curves over F_{23^2}
         let mut rng = StdRng::seed_from_u64(9);
         let mut found_ordinary = false;
         for _ in 0..200 {
-            let a = Fp2::new(p.clone(), nu.clone(), rand_fp(&p, &mut rng), rand_fp(&p, &mut rng));
-            let b = Fp2::new(p.clone(), nu.clone(), rand_fp(&p, &mut rng), rand_fp(&p, &mut rng));
+            let a = Fp2::new(
+                p.clone(),
+                nu.clone(),
+                rand_fp(&p, &mut rng),
+                rand_fp(&p, &mut rng),
+            );
+            let b = Fp2::new(
+                p.clone(),
+                nu.clone(),
+                rand_fp(&p, &mut rng),
+                rand_fp(&p, &mut rng),
+            );
             let c = Curve2::new(a, b);
             if c.discriminant().is_zero() {
                 continue;
@@ -380,8 +482,18 @@ mod tests {
     fn pt_mul_matches_repeated_addition() {
         let (p, nu) = setup(101);
         let curve = Curve2::new(
-            Fp2::from_fp(p.clone(), nu.clone(), Fp::from_u64(p.clone(), 1), Fp::zero(p.clone())),
-            Fp2::from_fp(p.clone(), nu.clone(), Fp::from_u64(p.clone(), 1), Fp::zero(p.clone())),
+            Fp2::from_fp(
+                p.clone(),
+                nu.clone(),
+                Fp::from_u64(p.clone(), 1),
+                Fp::zero(p.clone()),
+            ),
+            Fp2::from_fp(
+                p.clone(),
+                nu.clone(),
+                Fp::from_u64(p.clone(), 1),
+                Fp::zero(p.clone()),
+            ),
         );
         let mut rng = StdRng::seed_from_u64(13);
         let pt = random_point(&curve, &p, &mut rng).expect("point");

@@ -52,7 +52,11 @@ fn phi_table(l: u32) -> Vec<(u32, u32, BigInt)> {
 fn coeff_fp(p: &BigUint, c: &BigInt) -> Fp {
     let av = BigUint::from_bytes_be(&c.magnitude().to_bytes_be());
     let r = Fp::new(p.clone(), av);
-    if c.is_negative() { r.neg() } else { r }
+    if c.is_negative() {
+        r.neg()
+    } else {
+        r
+    }
 }
 
 fn integer_as_fp(p: &BigUint, v: i64) -> Fp {
@@ -65,7 +69,12 @@ fn integer_as_fp(p: &BigUint, v: i64) -> Fp {
 }
 
 fn integer_fp2(p: &BigUint, nu: &BigUint, v: i64) -> Fp2 {
-    Fp2::from_fp(p.clone(), nu.clone(), integer_as_fp(p, v), Fp::zero(p.clone()))
+    Fp2::from_fp(
+        p.clone(),
+        nu.clone(),
+        integer_as_fp(p, v),
+        Fp::zero(p.clone()),
+    )
 }
 
 fn integer_from_str(p: &BigUint, s: &str) -> Fp {
@@ -74,7 +83,12 @@ fn integer_from_str(p: &BigUint, s: &str) -> Fp {
 }
 
 fn integer_from_str_fp2(p: &BigUint, nu: &BigUint, s: &str) -> Fp2 {
-    Fp2::from_fp(p.clone(), nu.clone(), integer_from_str(p, s), Fp::zero(p.clone()))
+    Fp2::from_fp(
+        p.clone(),
+        nu.clone(),
+        integer_from_str(p, s),
+        Fp::zero(p.clone()),
+    )
 }
 
 /// Generic instantiation `Phi_l(X, j)`: substitute `Y = j` into the
@@ -131,7 +145,12 @@ pub fn n2_optimized(j1: &Fp2, j2: &Fp2) -> Poly {
     let p = j1.modulus().clone();
     let nu = j1.nonresidue().clone();
     let t1 = j1.mul_fp(&integer_as_fp(&p, 1488));
-    let a1 = j1.sqr().neg().add(&t1).sub(&integer_fp2(&p, &nu, 162000)).add(j2);
+    let a1 = j1
+        .sqr()
+        .neg()
+        .add(&t1)
+        .sub(&integer_fp2(&p, &nu, 162000))
+        .add(j2);
     let a2 = j1
         .mul(&t1.add(&integer_fp2(&p, &nu, 40773375)))
         .add(&integer_fp2(&p, &nu, 8748000000))
@@ -176,7 +195,13 @@ pub fn n3_optimized(j1: &Fp2, j2: &Fp2) -> Poly {
 /// The symbolic inversion-free (2,3)-gcd.  Given `N2 = x^2 + a x + b` and
 /// `N3 = x^3 + A x^2 + B x + C` sharing the single root `J`, returns
 /// `(mu, lambda)` with `J = mu / lambda` (the paper's §3.2 formulas).
-pub fn inversion_free_gcd_23(a: &Fp2, b: &Fp2, big_a: &Fp2, big_b: &Fp2, big_c: &Fp2) -> (Fp2, Fp2) {
+pub fn inversion_free_gcd_23(
+    a: &Fp2,
+    b: &Fp2,
+    big_a: &Fp2,
+    big_b: &Fp2,
+    big_c: &Fp2,
+) -> (Fp2, Fp2) {
     let tau = big_a.sub(a);
     let mu = b.mul(&tau).sub(big_c);
     let lambda = big_b.sub(b).sub(&a.mul(&tau));
@@ -232,7 +257,12 @@ mod tests {
     /// preserve supersingularity, and every neighbour of a supersingular j
     /// is supersingular, hence `F_{p^2}`-rational, so `Phi_l(X, j)` splits
     /// for these j).
-    fn supersingular_js(p_val: u64, start_j1728: bool, count: usize, seed: u64) -> (BigUint, BigUint, Vec<Fp2>) {
+    fn supersingular_js(
+        p_val: u64,
+        start_j1728: bool,
+        count: usize,
+        seed: u64,
+    ) -> (BigUint, BigUint, Vec<Fp2>) {
         let (p, nu) = setup(p_val);
         let mut rng = StdRng::seed_from_u64(seed);
         let j0 = if start_j1728 {
@@ -254,7 +284,11 @@ mod tests {
                 }
             }
         }
-        assert!(js.len() >= count, "collected {} of {count} supersingular j-invariants", js.len());
+        assert!(
+            js.len() >= count,
+            "collected {} of {count} supersingular j-invariants",
+            js.len()
+        );
         (p, nu, js)
     }
 
@@ -282,7 +316,11 @@ mod tests {
 
     /// Non-degenerate supersingular j-invariants (squarefree `Phi_2` and
     /// `Phi_3`), for the neighbour-structure tests.
-    fn nondeg_supersingular_js(p_val: u64, count: usize, seed: u64) -> (BigUint, BigUint, Vec<Fp2>) {
+    fn nondeg_supersingular_js(
+        p_val: u64,
+        count: usize,
+        seed: u64,
+    ) -> (BigUint, BigUint, Vec<Fp2>) {
         let (p, nu, js) = supersingular_js(p_val, true, count + 6, seed);
         let mut out = Vec::new();
         for j in js {
@@ -383,7 +421,12 @@ mod tests {
             // consistent with an exact gcd
             let g = super::super::poly::poly_gcd(
                 &vec![Fp2::one(p.clone(), nu.clone()), a.clone(), b.clone()],
-                &vec![Fp2::one(p.clone(), nu.clone()), big_a.clone(), big_b.clone(), big_c.clone()],
+                &vec![
+                    Fp2::one(p.clone(), nu.clone()),
+                    big_a.clone(),
+                    big_b.clone(),
+                    big_c.clone(),
+                ],
             );
             assert_eq!(g.len(), 2, "degree-1 gcd");
             assert_eq!(g[1].neg(), j, "exact gcd root matches");

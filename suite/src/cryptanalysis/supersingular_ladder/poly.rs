@@ -31,7 +31,8 @@ pub fn poly_mul(a: &Poly, b: &Poly) -> Poly {
     if a.is_empty() || b.is_empty() {
         return Vec::new();
     }
-    let mut out = vec![Fp2::zero(a[0].modulus().clone(), a[0].nonresidue().clone()); a.len() + b.len() - 1];
+    let mut out =
+        vec![Fp2::zero(a[0].modulus().clone(), a[0].nonresidue().clone()); a.len() + b.len() - 1];
     for (i, ca) in a.iter().enumerate() {
         if ca.is_zero() {
             continue;
@@ -73,15 +74,19 @@ pub fn poly_add_const(f: &Poly, c: &Fp2) -> Poly {
 
 /// Divide `a` by monic `b`: `(quotient, remainder)`.
 pub fn poly_div_rem(a: &Poly, b: &Poly) -> (Poly, Poly) {
-    assert!(!b.is_empty() && !b[0].is_zero(), "divisor must be nonzero and monic-normalized");
+    assert!(
+        !b.is_empty() && !b[0].is_zero(),
+        "divisor must be nonzero and monic-normalized"
+    );
     if a.len() < b.len() {
-        return (vec![Fp2::zero(a[0].modulus().clone(), a[0].nonresidue().clone()); 1], a.clone());
+        return (
+            vec![Fp2::zero(a[0].modulus().clone(), a[0].nonresidue().clone()); 1],
+            a.clone(),
+        );
     }
     let mut rem = a.clone();
-    let mut quot = vec![
-        Fp2::zero(a[0].modulus().clone(), a[0].nonresidue().clone());
-        a.len() - b.len() + 1
-    ];
+    let mut quot =
+        vec![Fp2::zero(a[0].modulus().clone(), a[0].nonresidue().clone()); a.len() - b.len() + 1];
     let blen = b.len();
     for k in 0..=(a.len() - blen) {
         let lead = rem[k].clone();
@@ -167,7 +172,7 @@ pub fn poly_pow_mod(base: &Poly, e: &BigUint, m: &Poly) -> Poly {
     let mut bitbuf: Vec<u8> = Vec::new();
     for limb in e.to_radix_le(256).iter() {
         for k in 0..8 {
-            bitbuf.push(((*limb >> k) & 1) as u8);
+            bitbuf.push(u8::from(((*limb >> k) & 1) == 1));
         }
     }
     while bitbuf.last() == Some(&0) {
@@ -255,8 +260,10 @@ fn split_linear(g: &Poly, p: &BigUint, budget: u32) -> Vec<Fp2> {
             let one = Fp2::one(p.clone(), base[0].nonresidue().clone());
             let g1 = poly_gcd(&cur, &poly_add_const(&y, &one.neg()));
             let g2 = poly_gcd(&cur, &poly_add_const(&y, &one));
-            if g1.len() > 1 && g2.len() > 1
-                && g1.len() < cur.len() && g2.len() < cur.len()
+            if g1.len() > 1
+                && g2.len() > 1
+                && g1.len() < cur.len()
+                && g2.len() < cur.len()
                 && g1.len() + g2.len() == cur.len() + 1
             {
                 split = Some((g1, g2));
@@ -280,9 +287,7 @@ fn split_linear(g: &Poly, p: &BigUint, budget: u32) -> Vec<Fp2> {
 fn random_poly_below(deg: usize, p: &BigUint) -> Poly {
     let nu = find_nu_from_p(p);
     let mut rng = rand::thread_rng();
-    (0..deg)
-        .map(|_| random_fp2(p, &nu, &mut rng))
-        .collect()
+    (0..deg).map(|_| random_fp2(p, &nu, &mut rng)).collect()
 }
 
 /// `X + f` for a descending polynomial `f` (adds 1 to the `X^1`
@@ -313,7 +318,12 @@ pub fn random_fp2(p: &BigUint, nu: &BigUint, rng: &mut impl Rng) -> Fp2 {
     let nbytes = nbits.div_ceil(8) + 1;
     let bytes1: Vec<u8> = (0..nbytes).map(|_| rng.gen()).collect();
     let bytes2: Vec<u8> = (0..nbytes).map(|_| rng.gen()).collect();
-    Fp2::new(p.clone(), nu.clone(), Fp::random(p, &bytes1).to_biguint(), Fp::random(p, &bytes2).to_biguint())
+    Fp2::new(
+        p.clone(),
+        nu.clone(),
+        Fp::random(p, &bytes1).to_biguint(),
+        Fp::random(p, &bytes2).to_biguint(),
+    )
 }
 
 /// `RootInFp` for a monic quadratic over `F_{p^2}`: does it have a root in
@@ -328,7 +338,10 @@ pub fn random_fp2(p: &BigUint, nu: &BigUint, rng: &mut impl Rng) -> Fp2 {
 /// discriminant directly (the resultant criterion would wrongly answer
 /// "yes" for an irreducible `F_p`-quadratic).
 pub fn root_in_fp(f: &Poly) -> bool {
-    assert!(f.len() == 3 && f[0].is_one(), "root_in_fp expects a monic quadratic");
+    assert!(
+        f.len() == 3 && f[0].is_one(),
+        "root_in_fp expects a monic quadratic"
+    );
     let a = f[1].re_part();
     let c = f[2].re_part();
     let d = f[1].im_part();
@@ -356,7 +369,10 @@ pub fn batch_inv(xs: &[Fp2]) -> Vec<Option<Fp2>> {
     }
     // prefix products
     let mut prefix = Vec::with_capacity(n + 1);
-    prefix.push(Fp2::one(xs[0].modulus().clone(), xs[0].nonresidue().clone()));
+    prefix.push(Fp2::one(
+        xs[0].modulus().clone(),
+        xs[0].nonresidue().clone(),
+    ));
     for x in xs {
         prefix.push(prefix.last().unwrap().mul(x));
     }
@@ -415,7 +431,10 @@ mod tests {
         let r1 = fp2u(&p, &nu, 1, 0);
         let r2 = fp2u(&p, &nu, 2, 0);
         let r3 = fp2u(&p, &nu, 3, 0);
-        let f = poly_mul(&poly_mul(&lin(&p, &nu, &r1), &lin(&p, &nu, &r2)), &lin(&p, &nu, &r3));
+        let f = poly_mul(
+            &poly_mul(&lin(&p, &nu, &r1), &lin(&p, &nu, &r2)),
+            &lin(&p, &nu, &r3),
+        );
         let g = poly_mul(&lin(&p, &nu, &r2), &lin(&p, &nu, &r3));
         let gcd = poly_gcd(&f, &g);
         assert_eq!(gcd, g, "gcd(f, g) = g");
@@ -430,7 +449,10 @@ mod tests {
         let r1 = fp2u(&p, &nu, 5, 0);
         let r2 = fp2u(&p, &nu, 50, 0);
         let r3 = fp2u(&p, &nu, 77, 0);
-        let f = poly_mul(&poly_mul(&lin(&p, &nu, &r1), &lin(&p, &nu, &r2)), &lin(&p, &nu, &r3));
+        let f = poly_mul(
+            &poly_mul(&lin(&p, &nu, &r1), &lin(&p, &nu, &r2)),
+            &lin(&p, &nu, &r3),
+        );
         let roots = linear_factors(&f, &p);
         let mut sorted: Vec<u64> = roots
             .iter()
@@ -477,7 +499,12 @@ mod tests {
         let f2 = vec![
             one.clone(),
             zero.clone(),
-            zero.clone().sub(&Fp2::new(p.clone(), nu.clone(), nu.clone(), BigUint::zero())),
+            zero.clone().sub(&Fp2::new(
+                p.clone(),
+                nu.clone(),
+                nu.clone(),
+                BigUint::zero(),
+            )),
         ];
         assert!(!root_in_fp(&f2));
 
@@ -529,4 +556,3 @@ mod tests {
         }
     }
 }
-

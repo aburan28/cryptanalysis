@@ -46,11 +46,17 @@ impl Fp {
     }
 
     pub fn zero(p: BigUint) -> Fp {
-        Fp { v: BigUint::zero(), p }
+        Fp {
+            v: BigUint::zero(),
+            p,
+        }
     }
 
     pub fn one(p: BigUint) -> Fp {
-        Fp { v: BigUint::one() % &p, p }
+        Fp {
+            v: BigUint::one() % &p,
+            p,
+        }
     }
 
     pub fn from_u64(p: BigUint, v: u64) -> Fp {
@@ -76,7 +82,10 @@ impl Fp {
     }
 
     fn fp(&self, v: BigUint) -> Fp {
-        Fp { p: self.p.clone(), v }
+        Fp {
+            p: self.p.clone(),
+            v,
+        }
     }
 
     pub fn add(&self, o: &Fp) -> Fp {
@@ -112,7 +121,7 @@ impl Fp {
         let mut bitbuf: Vec<u8> = Vec::new();
         for limb in e.to_radix_le(256).iter() {
             for k in 0..8 {
-                bitbuf.push(((*limb >> k) & 1) as u8);
+                bitbuf.push(u8::from(((*limb >> k) & 1) == 1));
             }
         }
         while bitbuf.last() == Some(&0) {
@@ -264,17 +273,32 @@ impl Fp2 {
     }
 
     pub fn zero(p: BigUint, nu: BigUint) -> Fp2 {
-        Fp2 { p, nu, re: BigUint::zero(), im: BigUint::zero() }
+        Fp2 {
+            p,
+            nu,
+            re: BigUint::zero(),
+            im: BigUint::zero(),
+        }
     }
 
     pub fn one(p: BigUint, nu: BigUint) -> Fp2 {
-        Fp2 { p, nu, re: BigUint::one(), im: BigUint::zero() }
+        Fp2 {
+            p,
+            nu,
+            re: BigUint::one(),
+            im: BigUint::zero(),
+        }
     }
 
     pub fn from_fp(p: BigUint, nu: BigUint, re: Fp, im: Fp) -> Fp2 {
         debug_assert_eq!(re.modulus(), im.modulus());
         debug_assert_eq!(re.modulus(), &p);
-        Fp2 { p, nu, re: re.v, im: im.v }
+        Fp2 {
+            p,
+            nu,
+            re: re.v,
+            im: im.v,
+        }
     }
 
     pub fn from_u64(p: BigUint, nu: BigUint, re: u64, im: u64) -> Fp2 {
@@ -282,7 +306,12 @@ impl Fp2 {
     }
 
     fn fp2(&self, re: BigUint, im: BigUint) -> Fp2 {
-        Fp2 { p: self.p.clone(), nu: self.nu.clone(), re, im }
+        Fp2 {
+            p: self.p.clone(),
+            nu: self.nu.clone(),
+            re,
+            im,
+        }
     }
 
     pub fn is_zero(&self) -> bool {
@@ -300,7 +329,10 @@ impl Fp2 {
 
     pub fn sub(&self, o: &Fp2) -> Fp2 {
         let p = &self.p;
-        self.fp2((&self.re + p - &o.re % p) % p, (&self.im + p - &o.im % p) % p)
+        self.fp2(
+            (&self.re + p - &o.re % p) % p,
+            (&self.im + p - &o.im % p) % p,
+        )
     }
 
     pub fn neg(&self) -> Fp2 {
@@ -308,8 +340,16 @@ impl Fp2 {
             return self.clone();
         }
         let p = &self.p;
-        let re = if self.re.is_zero() { BigUint::zero() } else { p - &self.re };
-        let im = if self.im.is_zero() { BigUint::zero() } else { p - &self.im };
+        let re = if self.re.is_zero() {
+            BigUint::zero()
+        } else {
+            p - &self.re
+        };
+        let im = if self.im.is_zero() {
+            BigUint::zero()
+        } else {
+            p - &self.im
+        };
         self.fp2(re, im)
     }
 
@@ -319,7 +359,7 @@ impl Fp2 {
         let t1 = &self.re * &o.re;
         let t2 = &self.im * &o.im;
         let t3 = (&self.re + &self.im) * (&o.re + &o.im) - &t1 - &t2;
-        self.fp2((&t1 + &(&self.nu * &t2)) % p, (&t3 % p))
+        self.fp2((&t1 + &(&self.nu * &t2)) % p, &t3 % p)
     }
 
     pub fn sqr(&self) -> Fp2 {
@@ -386,7 +426,7 @@ impl Fp2 {
         let mut bitbuf: Vec<u8> = Vec::new();
         for limb in e.to_radix_le(256).iter() {
             for k in 0..8 {
-                bitbuf.push(((*limb >> k) & 1) as u8);
+                bitbuf.push(u8::from(((*limb >> k) & 1) == 1));
             }
         }
         while bitbuf.last() == Some(&0) {
@@ -484,7 +524,12 @@ mod tests {
     }
 
     fn random_fp2(p: &BigUint, nu: &BigUint, rng: &mut StdRng) -> Fp2 {
-        Fp2::new(p.clone(), nu.clone(), random_fp(p, rng).v, random_fp(p, rng).v)
+        Fp2::new(
+            p.clone(),
+            nu.clone(),
+            random_fp(p, rng).v,
+            random_fp(p, rng).v,
+        )
     }
 
     #[test]
