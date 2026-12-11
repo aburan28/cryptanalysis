@@ -17,10 +17,11 @@ The headline result is negative, and it is the expected one.
 key pair is a deterministic function of a 64- or 32-byte seed, expanded with
 SHAKE. There is no library-specific sampling loop whose choices reach the
 public key, which is what RSA prime generation gave RSABias. Every conforming
-library draws from the same distribution, and the measurements agree: all
-sources land in one group, source accuracy sits at chance for single keys and
-for batches of 50, and a random forest on the raw key bytes does no better.
-Numbers are in [results/report.md](results/report.md).
+library draws from the same distribution, and the measurements agree across
+14 to 17 sources per parameter set: all sources land in one group, source
+accuracy sits at chance for single keys and for batches of 50, and a random
+forest on the raw key bytes does no better. Numbers are in
+[results/report.md](results/report.md).
 
 The test is not blind. A planted one-bit bias in the public seed `rho` is
 separated and classified perfectly at batch size 50 (see
@@ -31,14 +32,30 @@ separated and classified perfectly at batch size 50 (see
 | Signal | Who can see it | Separates |
 |---|---|---|
 | Signature length and which verifier accepts it | anyone | CRYSTALS-Dilithium round 3 from ML-DSA |
-| Private-key encoding: PKCS#8 `seed`, `expandedKey` or `both`, or a raw blob | holder of the key file | OpenSSL (`both`) from seed-only exporters from expanded-only ones |
+| Private-key encoding: PKCS#8 `seed`, `expandedKey` or `both`, or a raw seed or raw expanded key | holder of the key file | 3 to 4 groups for ML-KEM, 7 for ML-DSA |
 | Seed-to-key derivation: FIPS final or round 3 | holder of the seed | pre-standard Kyber/Dilithium keygen from ML-KEM/ML-DSA |
-| Signing mode: deterministic or hedged | holder of the private key | libraries whose default `sign` is deterministic (RustCrypto `ml-dsa`) |
+| Signing mode: deterministic or hedged | holder of the private key | RustCrypto `ml-dsa`, the only source here whose default `sign` is deterministic |
+| Answers to malformed and unusual inputs (`pqbias probe`) | anyone who can call the library | 9 to 12 groups for ML-KEM, 10 for ML-DSA; see [results/probe.md](results/probe.md) |
+
+**What the probe found.** Every library rejects the four malformed-signature
+cases, so ML-DSA verification gives no fingerprint; the split comes from
+which private-key encodings a library imports and which redundant fields it
+cross-checks. Two sources encapsulate to an ML-KEM public key whose
+coefficients are not reduced mod q, which FIPS 203 requires an implementation
+to reject: PQClean through the `pqcrypto-mlkem` crate, and libgcrypt 1.12.4
+through `gcry_kem_encap`. That is a statement about the call path each driver
+uses, not a claim that no checked path exists in those libraries.
+
+**The application can change the answer.** Node's `crypto` runs on OpenSSL
+4.1.0 and exports seed-only PKCS#8, while the OpenSSL command line exports
+the `both` form. The private view attributes a key to the exporting
+application's choice, not to the arithmetic underneath.
 
 **What stays invisible:** a round-3 Kyber public key, or its expanded private
 key, is byte-for-byte a valid ML-KEM key. Without the seed nothing tells them
 apart. Two OpenSSL versions are indistinguishable in every view, as are any
-two libraries that share an export format and signing default.
+two libraries that share an export format, a signing default and the same
+import behaviour.
 
 ## Use
 
@@ -68,6 +85,12 @@ pqbias gen --alg ML-DSA-65 -n 500 --out data/ML-DSA-65.jsonl
 pqbias evaluate data/*.jsonl --report results/report.md --model models/default.json
 ```
 
+Send malformed and unusual inputs to every library and group the answers:
+
+```bash
+pqbias probe --report results/probe.md --json results/probe.json
+```
+
 Check a population of keys for duplicates, shared public seeds and
 non-conforming records (the analogue of a batch-GCD sweep):
 
@@ -77,19 +100,19 @@ pqbias audit data/ML-KEM-768.jsonl
 
 ## Sources
 
-`pqbias gen` uses whatever it finds, each through its default keygen, default
-private-key export and default signing call:
+`pqbias gen` and `pqbias probe` use whatever they find, each through its
+default keygen, default private-key export and default signing call:
 
-- OpenSSL CLI, every distinct version on the machine that supports ML-KEM
-- pyca/cryptography
-- Go standard library (`crypto/mlkem`, `crypto/mldsa`), via `generators/go`
-- RustCrypto `ml-kem` and `ml-dsa`, via `generators/rust`
-- kyber-py and dilithium-py, FIPS mode
-- kyber-py and dilithium-py, round-3 mode, as a known pre-standard source
+- built in: the OpenSSL CLI (every distinct version on the machine that
+  supports ML-KEM), pyca/cryptography, and kyber-py / dilithium-py in FIPS
+  mode and in round-3 mode (a known pre-standard source)
+- one driver per directory under `generators/`, each following the contract
+  in [generators/README.md](generators/README.md): the Go standard library,
+  RustCrypto, AWS-LC, BoringSSL, libcrux, the `fips203`/`fips204` crates,
+  PQClean, liboqs, noble, Node's `crypto`, wolfSSL and libgcrypt
 
-To add a library, write a program that prints one JSON object per line with
-hex fields `source`, `alg`, `pk`, `priv`, and for ML-DSA `msg` and `sig`, and
-append its output to the dataset.
+A driver whose toolchain or library is missing is skipped. To add a library,
+add a directory with a `run.sh` that implements the contract.
 
 ## Method
 
@@ -115,31 +138,50 @@ append its output to the dataset.
   application's choice.
 - A signature that fails the pure, empty-context verifier is reported as
   `fail`. It may be a valid HashML-DSA or non-empty-context signature.
-- No side channels and no active probing of how implementations treat
-  malformed inputs. Both are real fingerprinting surfaces and both are out of
-  scope here.
+- `pqbias probe` needs a library you can call. It says nothing about a key
+  or signature found in the wild.
+- No side channels.
 
-## Evidence for the bundled report
+## Evidence for the bundled reports
 
-`results/report.md` and `models/default.json` come from one run on
-2026-12-11 (UTC) on macOS arm64: 500 keys per source and parameter set, with
-OpenSSL 4.1.0 and 3.6.5, pyca/cryptography 51.0.1, Go 1.27.4, RustCrypto
-`ml-kem` 0.3.7 and `ml-dsa` 0.1.3, kyber-py 1.2.0 and dilithium-py 1.5.1.
-pyca/cryptography and the Go standard library have no ML-KEM-512, so that
-parameter set has five sources and the others seven.
+`results/report.md`, `results/probe.md`, `results/probe.json` and
+`models/default.json` come from one run on 2026-12-11 (UTC) on macOS arm64,
+500 keys per source and parameter set. Sources: OpenSSL 4.1.0 and 3.6.5,
+pyca/cryptography 51.0.1, Go 1.27.4, RustCrypto `ml-kem` 0.3.7 and `ml-dsa`
+0.1.3, aws-lc-rs 1.19.0, BoringSSL through `boring` 5.6.1, libcrux 0.0.13,
+`fips203`/`fips204` 0.5.0, PQClean through `pqcrypto-mlkem` 0.1.1 and
+`pqcrypto-mldsa` 0.1.2, liboqs 0.13.0, noble-post-quantum 0.8.0, Node
+v26.13.0, wolfSSL 5.9.4, libgcrypt 1.12.4, kyber-py 1.2.0 and dilithium-py
+1.5.1.
 
-The datasets hold throwaway private keys, total 190 MB, and are not in Git or
+Gaps:
+
+- Bouncy Castle has no driver. Fetching its jar was refused in the session
+  that built the others.
+- libgcrypt 1.12.4 is ML-KEM only here. Its ML-DSA cannot sign or verify
+  with an empty context, so it cannot produce a pure FIPS 204 signature.
+- BoringSSL, Go and pyca/cryptography do not offer ML-KEM-512.
+- libcrux's ML-DSA API takes the signing randomness from the caller. The
+  driver passes fresh operating-system randomness, so "hedged" there is the
+  driver's choice.
+
+One of the 96 per-source uniformity tests on `rho` came out at p = 0.001
+(BoringSSL, ML-KEM-768), which is about what 96 tests produce by chance. A
+rerun on 4000 fresh BoringSSL keys gave p = 0.395.
+
+The datasets hold throwaway private keys, total 503 MB, and are not in Git or
 the artifact store. Their SHA-256 digests:
 
 | file | sha256 |
 |---|---|
-| `ML-DSA-44.jsonl` | `b75a8e1a89f8c401b921c224855c2eee3ba1518418c7449966383e341f7caf98` |
-| `ML-DSA-65.jsonl` | `5772181f80e6a50ff8ff69bf0b1df1b523dede05880792071cd56868a7240bc9` |
-| `ML-DSA-87.jsonl` | `b51513a9695c7c8bb50b962cef109d65740a44617b31340df1a8746813a9eb23` |
-| `ML-KEM-1024.jsonl` | `c9a4fdcf783fd227c1ba8308a2c7140b6945b27cf6a4d1a470b9ce5018073dfc` |
-| `ML-KEM-512.jsonl` | `0a0d3dea8fa098d353dceb5ab46acb3f9199fab5a321ccd0327bcfa870333426` |
-| `ML-KEM-768.jsonl` | `d6a4e926e57da0d31ccdb5249d29fad6386f41518bd343922959e242dcb0bbb6` |
+| `ML-DSA-44.jsonl` | `abe501cad0345f53609fe4ecc705996fd767a0614da0d1bdc8ac048a6831fd5d` |
+| `ML-DSA-65.jsonl` | `a1f5cd3e44479a24b499e4d717ad0404279437663e24b25f955ede13840a1dbe` |
+| `ML-DSA-87.jsonl` | `7a67fbd80569bc0839e7b373df651fa9ca92994b469c90f06330c9b5f063984d` |
+| `ML-KEM-1024.jsonl` | `c15817a81e61f1a7c204f31fd70341c14221779e8e6b6b808431890c3d8c9eb0` |
+| `ML-KEM-512.jsonl` | `93e12f4f530aa3f1990b1c88afd7752b4a401e707a4670e45923d42d392f3162` |
+| `ML-KEM-768.jsonl` | `1b527d9a80bd92d5ce0720c5694e3f8fb53a32b6cb077b9f51ab67b50541eb20` |
 
 The libraries draw from the operating system's entropy source and take no
 seed, so a rerun gives fresh keys and the same conclusions, not the same
-bytes. The train/test split and the random forest use fixed seed 1.
+bytes. The train/test split and the random forest use fixed seed 1. The probe
+is deterministic: every case is built from one fixed reference key.
