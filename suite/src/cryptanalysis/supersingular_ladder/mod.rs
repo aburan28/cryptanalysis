@@ -19,6 +19,7 @@
 //! vectorization meet-in-the-middle, the §5 CUDA implementation, and the §6
 //! quaternion post-processing.
 
+pub mod estimator;
 pub mod field;
 pub mod ladder;
 pub mod modular;
