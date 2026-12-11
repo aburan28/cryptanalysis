@@ -392,7 +392,7 @@ pub fn batch_inv(xs: &[Fp2]) -> Vec<Option<Fp2>> {
 mod tests {
     use super::*;
     use rand::rngs::StdRng;
-    use rand::{Rng, SeedableRng};
+    use rand::SeedableRng;
 
     fn setup(p_val: u64) -> (BigUint, BigUint) {
         let p = BigUint::from(p_val);

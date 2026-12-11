@@ -46,7 +46,7 @@
 
 use std::collections::BTreeMap;
 
-use num_bigint::BigUint;
+use num_bigint::{BigInt, BigUint};
 use rand::Rng;
 
 use super::field::Fp2;
@@ -652,10 +652,98 @@ pub fn hypersolver(
     Outcome::Failed
 }
 
+/// Independent verification of a [`Solution`]:
+///
+/// 1. every path step is a genuine isogeny of the recorded degree (the
+///    classical modular polynomial `Phi_l` evaluated at the pair vanishes);
+/// 2. the witness matches its kind:
+///    - `FP` / `NighbourFP*`: the witness is `F_p`-rational and the curve
+///      with that j-invariant over `F_p` has `p + 1` points (supersingular,
+///      trace 0) — checked by brute-force point count;
+///    - `Oriented2/3`: `Phi_l(j, j^p) = 0`;
+///    - `Oriented6`: `j^p` is 6-isogenous to `j`, checked via the
+///      2-then-3 / 3-then-2 factorisation of a degree-6 isogeny.
+///
+/// This is the verification the tests and the demo run; it is independent
+/// of the ladder machinery (it re-derives everything from the modular
+/// polynomials and point counts).
+pub fn verify_solution(sol: &Solution) -> Result<(), String> {
+    if sol.path.len() != sol.degrees.len() + 1 {
+        return Err("path/degrees length mismatch".into());
+    }
+    if sol.path.is_empty() {
+        return Err("empty path".into());
+    }
+    for i in 0..sol.degrees.len() {
+        let l = match sol.degrees[i] {
+            2 => 2,
+            3 => 3,
+            other => return Err(format!("unsupported degree {other}")),
+        };
+        let f = instantiate_phi(l, &sol.path[i]);
+        if !poly::eval(&f, &sol.path[i + 1]).is_zero() {
+            return Err(format!("step {i}: Phi_{l}(j_i, j_(i+1)) != 0"));
+        }
+    }
+    let p = sol.witness.modulus().clone();
+    match sol.kind {
+        WitnessKind::FP | WitnessKind::NighbourFP2 | WitnessKind::NighbourFP3 => {
+            if !sol.witness.in_fp() {
+                return Err("witness must be F_p-rational".into());
+            }
+            let j_fp = sol.witness.to_fp().unwrap();
+            let (a, b) = super::velu::curve_from_j_fp(&j_fp).ok_or("curve does not exist")?;
+            let n = super::velu::point_count_fp(&a, &b);
+            let expected = BigInt::from(p.clone()) + BigInt::from(1i64);
+            if n != expected {
+                return Err(format!(
+                    "witness curve has {n} points, expected p+1 = {expected}"
+                ));
+            }
+        }
+        WitnessKind::Oriented2 | WitnessKind::Oriented3 => {
+            let l = if sol.kind == WitnessKind::Oriented2 {
+                2
+            } else {
+                3
+            };
+            let jp = sol.witness.conj();
+            // Phi_l is symmetric: instantiate at j^p, evaluate at j.
+            let f = instantiate_phi(l, &jp);
+            if !poly::eval(&f, &sol.witness).is_zero() {
+                return Err(format!("oriented witness: Phi_{l}(j, j^p) != 0"));
+            }
+        }
+        WitnessKind::Oriented6 => {
+            let jp = sol.witness.conj();
+            let two_n = poly::linear_factors(&instantiate_phi(2, &sol.witness), &p);
+            let three_n = poly::linear_factors(&instantiate_phi(3, &sol.witness), &p);
+            let mut ok = false;
+            for z in &two_n {
+                if poly::eval(&instantiate_phi(3, z), &jp).is_zero() {
+                    ok = true;
+                    break;
+                }
+            }
+            if !ok {
+                for z in &three_n {
+                    if poly::eval(&instantiate_phi(2, z), &jp).is_zero() {
+                        ok = true;
+                        break;
+                    }
+                }
+            }
+            if !ok {
+                return Err("oriented-6 witness: j^p is not 6-isogenous to j".into());
+            }
+        }
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use num_bigint::BigInt;
     use rand::rngs::StdRng;
     use rand::{Rng, SeedableRng};
 
@@ -700,86 +788,11 @@ mod tests {
         j
     }
 
-    /// Independent verification of a solution:
-    /// 1. every path step is a genuine isogeny of the recorded degree
-    ///    (classical modular polynomial evaluated at the pair);
-    /// 2. the witness matches its kind:
-    ///    - `FP` / `NighbourFP*`: the witness is `F_p`-rational and the
-    ///      curve with that j-invariant over `F_p` has `p + 1` points
-    ///      (supersingular, trace 0);
-    ///    - `Oriented*`: `Phi_l(j, j^p) = 0` for the claimed `l`.
+    /// Delegate to the public verifier; panic on failure (test ergonomics).
     fn verify_solution(sol: &Solution) {
-        assert_eq!(sol.path.len(), sol.degrees.len() + 1);
-        assert!(!sol.path.is_empty());
-        for i in 0..sol.degrees.len() {
-            let deg = sol.degrees[i];
-            let l = match deg {
-                2 => 2,
-                3 => 3,
-                other => panic!("unsupported degree {other}"),
-            };
-            let f = instantiate_phi(l, &sol.path[i]);
-            let val = poly::eval(&f, &sol.path[i + 1]);
-            assert!(val.is_zero(), "step {i}: Phi_{l}(j_i, j_{{i+1}}) != 0");
-        }
-        let p = sol.witness.modulus().clone();
-        match sol.kind {
-            WitnessKind::FP | WitnessKind::NighbourFP2 | WitnessKind::NighbourFP3 => {
-                assert!(sol.witness.in_fp(), "witness must be F_p-rational");
-                let j_fp = sol.witness.to_fp().unwrap();
-                let (a, b) = super::super::velu::curve_from_j_fp(&j_fp).expect("curve exists");
-                let n = super::super::velu::point_count_fp(&a, &b);
-                let expected = BigInt::from(p.clone()) + BigInt::from(1i64);
-                assert_eq!(
-                    n, expected,
-                    "witness curve over F_p must have p+1 points (supersingular)"
-                );
-            }
-            WitnessKind::Oriented2 | WitnessKind::Oriented3 | WitnessKind::Oriented6 => {
-                let jp = sol.witness.conj();
-                if sol.kind == WitnessKind::Oriented2 || sol.kind == WitnessKind::Oriented3 {
-                    let l = if sol.kind == WitnessKind::Oriented2 {
-                        2
-                    } else {
-                        3
-                    };
-                    // oriented: Phi_l(j, j^p) = 0; the tables are
-                    // symmetric, so instantiate at j^p and evaluate at j.
-                    let f = instantiate_phi(l, &jp);
-                    let val = poly::eval(&f, &sol.witness);
-                    assert!(val.is_zero(), "oriented witness: Phi_{l}(j, j^p) = 0");
-                } else {
-                    // Oriented6: a degree-6 isogeny factors as 2-then-3 or
-                    // 3-then-2, so j^p is 6-isogenous to j iff it lies in the
-                    // set of 3-neighbours of 2-neighbours of j, or
-                    // 2-neighbours of 3-neighbours of j.
-                    let two_n = poly::linear_factors(&instantiate_phi(2, &sol.witness), &p);
-                    let three_n = poly::linear_factors(&instantiate_phi(3, &sol.witness), &p);
-                    let mut ok = false;
-                    for z in &two_n {
-                        let f3 = instantiate_phi(3, z);
-                        if poly::eval(&f3, &jp).is_zero() {
-                            ok = true;
-                            break;
-                        }
-                    }
-                    if !ok {
-                        for z in &three_n {
-                            let f2 = instantiate_phi(2, z);
-                            if poly::eval(&f2, &jp).is_zero() {
-                                ok = true;
-                                break;
-                            }
-                        }
-                    }
-                    assert!(ok, "oriented-6 witness: j^p must be 6-isogenous to j");
-                }
-            }
-        }
+        super::verify_solution(sol).expect("solution verification failed");
     }
 
-    /// Run the solver on `n_seeds` seeded non-trivial inputs; verify every
-    /// Found solution; return the outcome tally.
     fn run_many(
         p_val: u64,
         start: u64,
