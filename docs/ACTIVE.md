@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Classify local Chebyshev dimensions with one or two nonzero linear coefficients in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-sparse, stacked on PR #2603).
+- [x] Classify local Chebyshev dimensions with one or two nonzero linear coefficients in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-sparse, PR #2604, follows #2603).
 - [x] Characterize equality in the four-coordinate local Chebyshev rank bound (Codex, started 2026-12-11, branch codex/chebyshev-local-sharpness, PR #2603, follows #2602).
 - [x] Formalize a local dimension bound for four Chebyshev fibers with a vanishing coupling in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-multiplicity, PR #2602).
 - [x] pqbias: remaining library sources and malformed-input probing, stacked on PR #2594 (Claude Code, started and completed 2026-12-11, branch claude/pqbias-more-sources-20261211, PR #2600): twelve drivers behind one contract and `pqbias probe`; public keys still one group at chance across 14 to 17 sources; probe separates 9 to 12 groups for ML-KEM and 10 for ML-DSA; no Bouncy Castle driver; reports `tools/pqbias/results/` [pcc:unverified]
