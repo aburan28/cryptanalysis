@@ -37,8 +37,10 @@ MARGIN = 14 * mm
 CONTENT_W = PAGE_W - 2 * MARGIN
 
 pdfmetrics.registerFont(TTFont("DejaVu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
-pdfmetrics.registerFont(TTFont("DejaVu-Bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
-pdfmetrics.registerFont(TTFont("DejaVuMono", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"))
+# Keep the rendered report under the 64 KiB small-report artifact threshold.
+# Heading size/color and code backgrounds preserve structure without embedding
+# two additional font subsets; the report body and map are unchanged.
+pdfmetrics.registerFontFamily("DejaVu", normal="DejaVu", bold="DejaVu", italic="DejaVu", boldItalic="DejaVu")
 
 styles = getSampleStyleSheet()
 BASE = ParagraphStyle(
@@ -50,12 +52,12 @@ BASE = ParagraphStyle(
     spaceAfter=5,
     textColor=colors.HexColor("#172033"),
 )
-H1 = ParagraphStyle("H1", parent=BASE, fontName="DejaVu-Bold", fontSize=18, leading=22, spaceBefore=5, spaceAfter=10, keepWithNext=True)
-H2 = ParagraphStyle("H2", parent=BASE, fontName="DejaVu-Bold", fontSize=13, leading=16, spaceBefore=10, spaceAfter=6, keepWithNext=True, textColor=colors.HexColor("#123d68"))
-H3 = ParagraphStyle("H3", parent=BASE, fontName="DejaVu-Bold", fontSize=10.5, leading=14, spaceBefore=8, spaceAfter=5, keepWithNext=True, textColor=colors.HexColor("#155e75"))
+H1 = ParagraphStyle("H1", parent=BASE, fontName="DejaVu", fontSize=18, leading=22, spaceBefore=5, spaceAfter=10, keepWithNext=True)
+H2 = ParagraphStyle("H2", parent=BASE, fontName="DejaVu", fontSize=13, leading=16, spaceBefore=10, spaceAfter=6, keepWithNext=True, textColor=colors.HexColor("#123d68"))
+H3 = ParagraphStyle("H3", parent=BASE, fontName="DejaVu", fontSize=10.5, leading=14, spaceBefore=8, spaceAfter=5, keepWithNext=True, textColor=colors.HexColor("#155e75"))
 SMALL = ParagraphStyle("Small", parent=BASE, fontSize=7.2, leading=9.2, spaceAfter=2)
 CAPTION = ParagraphStyle("Caption", parent=SMALL, alignment=TA_CENTER, textColor=colors.HexColor("#475569"), spaceBefore=5, spaceAfter=5)
-CODE = ParagraphStyle("Code", parent=BASE, fontName="DejaVuMono", fontSize=7.2, leading=9, backColor=colors.HexColor("#f1f5f9"), leftIndent=5, rightIndent=5, borderPadding=5)
+CODE = ParagraphStyle("Code", parent=BASE, fontName="DejaVu", fontSize=7.2, leading=9, backColor=colors.HexColor("#f1f5f9"), leftIndent=5, rightIndent=5, borderPadding=5)
 QUOTE = ParagraphStyle("Quote", parent=BASE, leftIndent=12, borderColor=colors.HexColor("#94a3b8"), borderWidth=1, borderPadding=6, backColor=colors.HexColor("#f8fafc"))
 
 
@@ -104,7 +106,7 @@ def inline(text: str) -> str:
     for source, target in replacements.items():
         text = text.replace(source, target)
     escaped = html.escape(text, quote=False)
-    escaped = re.sub(r"`([^`]+)`", r'<font name="DejaVuMono" color="#7c2d12">\1</font>', escaped)
+    escaped = re.sub(r"`([^`]+)`", r'<font name="DejaVu" color="#7c2d12">\1</font>', escaped)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", escaped)
     escaped = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", escaped)
     escaped = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<link href="\2" color="#1d4ed8">\1</link>', escaped)
@@ -124,7 +126,7 @@ def table_flow(rows: list[list[str]]) -> Table:
         style = ParagraphStyle(
             f"Cell{ridx}",
             parent=SMALL,
-            fontName="DejaVu-Bold" if ridx == 0 else "DejaVu",
+            fontName="DejaVu",
             textColor=colors.white if ridx == 0 else colors.HexColor("#172033"),
         )
         data.append([Paragraph(inline(cell), style) for cell in row])
