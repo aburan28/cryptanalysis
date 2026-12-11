@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Determine the exact spectrum of four-coordinate Chebyshev local dimensions and prove the quadratic rank criterion in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-spectrum, stacked on PR #2605).
 - [x] Classify local Chebyshev dimensions when the linear part vanishes in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-higher, PR #2605, follows #2604).
 - [x] Classify local Chebyshev dimensions with one or two nonzero linear coefficients in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-sparse, PR #2604, follows #2603).
 - [x] Characterize equality in the four-coordinate local Chebyshev rank bound (Codex, started 2026-12-11, branch codex/chebyshev-local-sharpness, PR #2603, follows #2602).
