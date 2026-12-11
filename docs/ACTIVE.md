@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Prove the kernel, extremal orbit sizes and all equality cases in Lean (Codex, started 2026-12-11, branch codex/chebyshev-extremal-symmetries, stacked on PR #2615).
 - [x] Determine combined orbit sizes and stabilizer counts for every quadratic vector in Lean (Codex, started 2026-12-11, branch codex/chebyshev-joint-orbit-sizes, PR #2615, follows #2614).
 - [x] Classify quadratic vectors on all 64 supports under rescaling and variable permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-all-support-permutations, PR #2614, follows #2613).
 - [x] Classify full-support quadratic vectors up to rescaling and variable permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-permutation-orbits, PR #2613, follows #2612).
