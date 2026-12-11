@@ -2,7 +2,7 @@
 
 [Lean proof](LocalDimension.lean) · [Tracking PR](https://github.com/isogeny-labs/cryptanalysis/pull/2602)
 
-See also the [exact dimension spectrum](Spectrum.md) and the [finite-field rank counts](RankCounts.md).
+See the [dimension spectrum](Spectrum.md), [quadratic rank counts](RankCounts.md) and [full distribution of local dimensions](DimensionCounts.md).
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
