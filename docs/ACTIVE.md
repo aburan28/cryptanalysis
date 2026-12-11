@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Prove the weighted Burnside formula separately for each vertex permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-permutation-burnside, stacked on PR #2619).
 - [x] Prove weighted Burnside and the orbit enumerator identity in Lean (Codex, started 2026-12-11, branch codex/chebyshev-weighted-burnside, PR #2619, follows #2618).
 - [x] Prove the fixed-vector support enumerator for weighted permutations in Lean (Codex, started 2026-12-11, branch codex/chebyshev-cycle-enumerator, PR #2618, follows #2617).
 - [x] Prove fixed-vector counts for weighted permutations and specialize to six coefficients in Lean (Codex, started 2026-12-11, branch codex/chebyshev-weighted-cycles, PR #2617, follows #2616).
