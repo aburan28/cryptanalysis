@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] pqbias: remaining library sources (AWS-LC, liboqs, PQClean, libcrux, Bouncy Castle, noble, libgcrypt, wolfSSL, BoringSSL where buildable) and malformed-input probing, stacked on PR #2594 (Claude Code, started 2026-12-11, branch claude/pqbias-more-sources-20261211)
 - [x] pqbias: RSABias analogue for ML-KEM (FIPS 203) and ML-DSA (FIPS 204) keys and signatures in `tools/pqbias/`, beside `tools/eccbias/` (Claude Code, started and completed 2026-12-11, branch claude/pqbias-mlkem-mldsa-20261210, PR #2594): public keys carry no library fingerprint (one group, source accuracy at chance); private-key export encoding and default signing mode separate 3 to 5 groups; report `tools/pqbias/results/report.md` [pcc:unverified]
 - [x] Prepare native Rust follow-up protocols for the historical wave-3 ECDLP representation results: RCB UNSAT/DRAT, single-scalar vhard diagnosis, and multiplicative LadderPrime on nonzero-x bases (OpenCode, started 2026-12-11, branch research/ecdlp-sat-wave3-followups-20261210, PR #2593) [pcc:unverified]
 - [x] Make HyperSolver root-finding deterministic: `linear_factors` returned F_{p^2}-roots in Cantor–Zassenhaus (thread_rng) order, so `random_root` and the demo were not reproducible from a seeded RNG; sort the roots so the result depends only on the polynomial (follow-up to the merged ladder implementation, PR #2587) (OpenCode, started 2026-12-11, branch fix/hypersolver-deterministic-rootfind-20261211, PR #2597)
