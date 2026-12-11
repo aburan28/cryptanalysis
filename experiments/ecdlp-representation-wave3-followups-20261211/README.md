@@ -22,5 +22,6 @@ The frozen fixtures come from the historical p=97/p=101 toys and the D-bench man
 
 - Protocol, fixture, and seed schedules are written before outcomes.
 - JSON syntax and repository prose/research gates are the applicable local checks for this planning package; no canonical `experiment.protocol/v1` runner is claimed.
+- `PLAN.pdf` exceeds the repository's 64 KiB PDF threshold and is preserved through `.artifacts.json` under `s3://clyde-frog/store`; remote verification reports 1 hydrated entry and 0 problems.
 - Native module implementation, unit tests, checkpoint admission, artifact upload, and actual solver runs remain pending.
 - No benchmark record, PCC claim, leaderboard/scoreboard update, or performance classification is added.
