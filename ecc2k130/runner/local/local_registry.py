@@ -79,6 +79,8 @@ class LocalRegistry:
         config = self.root / "config.json"
         expected = {"version": 1, "state": "ready", "stream_id": self.stream_id,
                     "campaign": CAMPAIGN}
+        (self.root / "reservations").mkdir(parents=True, exist_ok=True)
+        (self.root / "archive" / "runs").mkdir(parents=True, exist_ok=True)
         if config.exists():
             try:
                 got = json.loads(config.read_text())
@@ -155,6 +157,7 @@ class LocalRegistry:
         """
         digest = hashlib.sha256(data).hexdigest()
         path = self._batch_path(run_id, offset, digest)
+        path.parent.mkdir(parents=True, exist_ok=True)
         try:
             fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o400)
             try:

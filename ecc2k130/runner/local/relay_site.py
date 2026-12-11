@@ -163,7 +163,13 @@ def relay(site: Site, nas_root: Path, run_id: int, local_state: Path | None,
         if state.get("run_id") != run_id:
             raise SystemExit("relay state belongs to a different run")
     else:
-        remote = enroll_status(site, run_id)
+        try:
+            remote = enroll_status(site, run_id)
+        except Rejected as exc:
+            raise SystemExit(
+                f"site run {run_id} is not enrolled for this key ({exc}); enroll the "
+                "existing run ID on ecc-challenges.com first (the operator step "
+                "legacy_relay.py requires), or use --register-new for a fresh run") from None
         if int(remote["cursor"]) != 0:
             raise SystemExit(
                 f"site run {run_id} has data (cursor {remote['cursor']}) but no local "

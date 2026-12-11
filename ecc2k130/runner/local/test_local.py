@@ -38,9 +38,10 @@ RUN_START = 40130
 
 def dp_record(run_id: int, index: int) -> bytes:
     """A structurally valid DP32 record: seed in the run's namespace, and an
-    orbit key with an even Hamming weight at most 32."""
+    orbit key with an even Hamming weight at most 32 (the canonical key has
+    even weight — an odd-weight x is rejected by the gateway)."""
     seed = (run_id << 48) | (index << 16) | 0
-    x = (1 << 2) | (index << 8)  # two bits set: even weight, <= 32
+    x = 0b11 << (2 * index)  # two bits set: even weight, well under 2^131
     return struct.pack("<Q", seed) + x.to_bytes(24, "little")
 
 
@@ -80,10 +81,16 @@ class TestLocalRegistry(TempCase):
         self.assertIn(digest, key)
         # Same bytes again: idempotent success.
         self.assertEqual(reg.archive_batch(RUN_START, 0, data), key)
-        # Same identity, different bytes: refused.
-        other = dp_record(RUN_START, 1) * 4
+        # A tampered file under the same identity: refused, not overwritten.
+        path = self.nas / "archive" / "runs" / f"{RUN_START:05d}" / "batches" / \
+            f"0000000000000000-{digest}.bin"
+        os.chmod(path, 0o600)  # the archive is read-only; simulate an editor
+        path.write_bytes(b"tampered")
         with self.assertRaises(RegistryError):
-            reg.archive_batch(RUN_START, 0, other)
+            reg.archive_batch(RUN_START, 0, data)
+        self.assertEqual(path.read_bytes(), b"tampered")
+        path.write_bytes(data)
+        os.chmod(path, 0o400)
         self.assertEqual(reg.fetch_batch(RUN_START, 0, digest, len(data)), data)
         with self.assertRaises(RegistryError):
             reg.fetch_batch(RUN_START, 0, digest, len(data) - 1)
@@ -266,12 +273,19 @@ class MockSite(BaseHTTPRequestHandler):
         if self.path == "/v1/heartbeat":
             return self._send(204, None)
         parts = self.path.split("?")[0].split("/")
-        if len(parts) >= 5 and parts[3] == "runs" and parts[5] == "dps":
-            run_id = int(parts[4])
+        if len(parts) >= 5 and parts[2] == "runs" and parts[4] == "dps":
+            run_id = int(parts[3])
             offset = int(self.path.split("offset=")[1])
             type(self).dps_attempts += 1
             if type(self).fail_first_dps and type(self).dps_attempts == 1:
-                return self._send(503, {"error": "verification backlog is full; pause and retry"})
+                self.send_response(503)
+                self.send_header("Retry-After", "0")
+                self.send_header("Content-Type", "application/json")
+                body = json.dumps({"error": "verification backlog is full"}).encode()
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             self.uploaded.append((run_id, offset, data))
             run = self.runs[run_id]
             run["cursor"] = offset + len(data)
@@ -308,7 +322,9 @@ class TestRelay(TempCase):
         d0 = hashlib.sha256(self.batch0).hexdigest()
         d1 = hashlib.sha256(self.batch1).hexdigest()
         (batches / f"0000000000000000-{d0}.bin").write_bytes(self.batch0)
-        (batches / f"0000000000000020-{d1}.bin").write_bytes(self.batch1)
+        # batch1 follows batch0: 8 records x 32 bytes = 256, decimal zero-
+        # padded to 16 digits, the gateway's batch-key convention.
+        (batches / f"{len(self.batch0):016d}-{d1}.bin").write_bytes(self.batch1)
 
     def tearDown(self):
         self.site.shutdown()
@@ -335,8 +351,12 @@ class TestRelay(TempCase):
         MockSite.runs = {self.run: {"cursor": 0}}
         MockSite.fail_first_dps = True
         relay(self._site_obj(), self.nas, self.run, None, once=True)
-        self.assertEqual(MockSite.dps_attempts, 2)  # one 503, one accepted
-        self.assertEqual(MockSite.uploaded[0], (self.run, 0, self.batch0))
+        # One 503 on batch0, then batch0 and batch1 both accepted: the retry
+        # replayed the exact journaled bytes, it did not skip or rewrite them.
+        self.assertEqual(MockSite.dps_attempts, 3)
+        self.assertEqual(
+            [(run, off, data) for run, off, data in MockSite.uploaded],
+            [(self.run, 0, self.batch0), (self.run, len(self.batch0), self.batch1)])
 
     def test_refuses_to_relay_when_site_run_missing(self):
         from relay_site import relay
