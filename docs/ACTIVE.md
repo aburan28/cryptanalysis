@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Classify full-support quadratic vectors up to rescaling and variable permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-permutation-orbits, stacked on PR #2612).
+- [x] Classify full-support quadratic vectors up to rescaling and variable permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-permutation-orbits, PR #2613, follows #2612).
 - [x] Prove the diagonal orbit and stabilizer counts for every support in Lean (Codex, started 2026-12-11, branch codex/chebyshev-orbit-census, PR #2612, follows #2611).
 - [x] Classify diagonal torus orbits of square-free quadratic coefficients in Lean (Codex, started 2026-12-11, branch codex/chebyshev-diagonal-orbits, PR #2611, follows #2610).
 - [x] Prove an explicit support-preserving involution exchanging the square and determinant conditions in Lean (Codex, started 2026-12-11, branch codex/chebyshev-support-involution, PR #2610, follows #2609).
