@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Prove fixed-vector counts for weighted permutations and specialize to six coefficients in Lean (Codex, started 2026-12-11, branch codex/chebyshev-weighted-cycles, PR #2617, follows #2616).
 - [x] Prove the kernel, extremal orbit sizes and all equality cases in Lean (Codex, started 2026-12-11, branch codex/chebyshev-extremal-symmetries, PR #2616, follows #2615).
 - [x] Determine combined orbit sizes and stabilizer counts for every quadratic vector in Lean (Codex, started 2026-12-11, branch codex/chebyshev-joint-orbit-sizes, PR #2615, follows #2614).
 - [x] Classify quadratic vectors on all 64 supports under rescaling and variable permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-all-support-permutations, PR #2614, follows #2613).
