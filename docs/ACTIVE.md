@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Count all nine local dimensions for square-free couplings over finite fields of odd order in Lean (Codex, started 2026-12-11, branch codex/chebyshev-dimension-counts, stacked on PR #2607).
 - [x] Count all quadratic middle-map ranks over finite fields of odd order in Lean (Codex, started 2026-12-11, branch codex/chebyshev-rank-counts, PR #2607, follows #2606).
 - [x] Determine the exact spectrum of four-coordinate Chebyshev local dimensions and prove the quadratic rank criterion in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-spectrum, PR #2606, follows #2605).
 - [x] Classify local Chebyshev dimensions when the linear part vanishes in Lean (Codex, started 2026-12-11, branch codex/chebyshev-local-higher, PR #2605, follows #2604).
