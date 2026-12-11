@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Prove the kernel, extremal orbit sizes and all equality cases in Lean (Codex, started 2026-12-11, branch codex/chebyshev-extremal-symmetries, PR #2616, follows #2615).
 - [x] Determine combined orbit sizes and stabilizer counts for every quadratic vector in Lean (Codex, started 2026-12-11, branch codex/chebyshev-joint-orbit-sizes, PR #2615, follows #2614).
 - [x] Classify quadratic vectors on all 64 supports under rescaling and variable permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-all-support-permutations, PR #2614, follows #2613).
 - [x] Implement HyperSolver §4 vectorization (the second Delfs–Galbraith phase): the optimized meet-in-the-middle over action boxes (paper Definition 4.1 / Algorithm 3) that finds the horizontal isogeny path between two Frobenius-oriented supersingular `F_p`-curves, reusing the merged ladder module's `F_p`/`F_{p^2}`, modular-polynomial and root-finding machinery; verified on toy instances that the returned chain is a genuine isogeny path (OpenCode, started 2026-12-11, branch feat/supersingular-vectorization-20261211, PR #2599)
