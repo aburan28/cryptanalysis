@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "research/hyp-quartic-ic-rho-20261206",
+  "branch_key": "research__hyp-quartic-ic-rho-20261206",
+  "head": "864909c99cb57a109a9d78c2f6edbae248e1d428",
+  "upstream": "origin/research/hyp-quartic-ic-rho-20261206",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/cryptanalysis",
+  "host": "Mac.attlocal.net",
+  "user": "adamburan",
+  "created_utc": "20261211T193826Z",
+  "stamp": "20261211T193826Z-864909c99cb5",
+  "session": "7d8388a1-48df-4ea8-bd6b-c191818357da",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__hyp-quartic-ic-rho-20261206:snapshots/20261211T193826Z-864909c99cb5/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/research__hyp-quartic-ic-rho-20261206/20261211T193826Z-864909c99cb5",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__hyp-quartic-ic-rho-20261206:snapshots/20261211T193826Z-864909c99cb5/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/research__hyp-quartic-ic-rho-20261206"
+  }
+}
