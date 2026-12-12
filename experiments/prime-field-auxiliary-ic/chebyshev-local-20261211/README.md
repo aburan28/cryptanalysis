@@ -26,6 +26,7 @@ The [orbits preserving one perfect matching](MatchingOrbits.md) are the reflecti
 The [direct matching test](MatchingCriterion.md) uses support and product equalities to distinguish singletons from pairs.
 The [Klein and matching orbit sizes](MatchingSizes.md) give exact vector counts and the number of permutation-and-scale tuples fixing each vector.
 The [largest Klein and matching orbits](MatchingExtrema.md) classify and count all vectors whose stabilizer equals the common kernel.
+The [joint distributions](MatchingDistributions.md) count vectors and quotient classes by weight, orbit size and fixing-tuple count.
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
