@@ -9,6 +9,7 @@ The [sharp symmetry bounds](Extrema.md) describe the kernel and all largest orbi
 For vectors fixed by a given tuple, see the [weighted permutation formula](WeightedCycles.md) and [support polynomial](SupportPolynomial.md).
 The [weighted Burnside identity](WeightedBurnside.md) sums these polynomials over all tuples.
 The [fixed-permutation identity](PermutationBurnside.md) counts invariant diagonal classes for each vertex permutation separately.
+The [full-support coefficient](FixedFull.md) depends on the permutation of the three perfect matchings.
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
