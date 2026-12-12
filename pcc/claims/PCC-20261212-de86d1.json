@@ -1,0 +1,15 @@
+{
+ "claim_type": "interpretive",
+ "created_at": "2026-12-12T22:35:55Z",
+ "id": "PCC-20261212-de86d1",
+ "kind": "statement",
+ "producer": {
+  "commit": "64b5c9ace8e324d44ceb86913f15cd91ccca4bb3",
+  "model": "",
+  "session": "session_01AXUKfXsxiimUVxNiRiaCAi"
+ },
+ "proofs": [],
+ "schema": "pcc.claim/v1",
+ "scope": "scope-field correction only",
+ "statement": "Erratum for PCC-20261212-161f75: its scope field misquotes the ca-ic binary sha256 (a transcription typo); the binary that produced the records is sha256 fcd78db0d748185e0cb0409544a2ac4697e81fcafa9d027fd58df97d8643338d, as benchmarks/20261212-isogeny-pullback-lead-phase1/validation/raw/manifest.json and the validator report record. The statement, proofs and numbers of PCC-20261212-161f75 are unaffected."
+}

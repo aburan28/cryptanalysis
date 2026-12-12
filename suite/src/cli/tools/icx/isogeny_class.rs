@@ -34,6 +34,14 @@ pub struct IsogenyClassArgs {
     /// How many split primes (smallest first) to walk; both eigenlines each.
     #[arg(long, default_value_t = 3)]
     neighbours: usize,
+    /// Also walk the ramified primes (ℓ | D, ℓ² ∤ D: one horizontal
+    /// neighbour each, double eigenvalue t/2), the smallest `--neighbours` of them.
+    #[arg(long, default_value_t = false)]
+    include_ramified: bool,
+    /// Largest ramified ℓ to walk (the kernel polynomial costs about ℓ⁴ log p field
+    /// operations here, so ℓ in the hundreds takes minutes).
+    #[arg(long, default_value_t = 100)]
+    ramified_max_ell: u64,
     /// Steps along each eigenline (1 = the direct neighbours).
     #[arg(long, default_value_t = 1)]
     steps: u64,
@@ -168,7 +176,12 @@ pub fn run(args: &IsogenyClassArgs) -> Result<Value, String> {
         "decomposable_m2": dec0_m2.iter().filter(|&&b| b).count(),
         "decomposable_m3": if m3_ok { json!(dec0_m3.iter().filter(|&&b| b).count()) } else { json!(null) },
     }));
-    for pc in census.horizontal_primes().take(args.neighbours) {
+    let ramified: Vec<&ici::PrimeCensus> = if args.include_ramified {
+        census.ramified_primes().filter(|c| c.ell <= args.ramified_max_ell).take(args.neighbours).collect()
+    } else {
+        Vec::new()
+    };
+    for pc in census.horizontal_primes().take(args.neighbours).chain(ramified) {
         for (eigen_index, &lam) in pc.eigenvalues.iter().enumerate() {
             let mut cur = e0;
             let mut g = g0;
@@ -243,6 +256,7 @@ pub fn run(args: &IsogenyClassArgs) -> Result<Value, String> {
             }));
             neighbours.push(json!({
                 "ell": pc.ell, "eigenvalue": lam, "eigen_index": eigen_index, "steps": args.steps,
+                "kronecker": pc.kronecker, "ramified": pc.kronecker == 0,
                 "codomain": curve_json(&cur),
                 "same_discriminant": c2.disc == census.disc,
                 "verification": {"checks": checks, "logarithm_preserved": log_ok,

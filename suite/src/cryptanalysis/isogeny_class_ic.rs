@@ -803,6 +803,15 @@ impl ClassData {
             .iter()
             .filter(|c| c.kronecker == 1 && !c.ell_squared_divides_disc && !c.divides_order)
     }
+
+    /// Ramified primes `ℓ | D` with `ℓ² ∤ D` (so `ℓ ∤ f`): exactly one
+    /// horizontal `ℓ`-isogeny, along the double Frobenius eigenline
+    /// `λ = t/2 mod ℓ` (`1 + (D/ℓ) = 1`).
+    pub fn ramified_primes(&self) -> impl Iterator<Item = &PrimeCensus> {
+        self.primes
+            .iter()
+            .filter(|c| c.kronecker == 0 && !c.ell_squared_divides_disc && !c.divides_order)
+    }
 }
 
 /// Trace, discriminant and the odd-prime census up to `ell_bound`, given
