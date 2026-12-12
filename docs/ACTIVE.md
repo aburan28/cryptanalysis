@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Evaluate the five fixed-class support polynomials by vertex cycle type in Lean (Codex, started 2026-12-12, branch codex/chebyshev-five-polynomials, stacked on PR #2628).
 - [x] Count invariant diagonal classes on every support mask in Lean (Codex, started 2026-12-12, branch codex/chebyshev-fixed-masks, PR #2628, follows #2627).
 - [x] Classify full-support diagonal classes fixed by a vertex permutation in Lean (Codex, started 2026-12-12, branch codex/chebyshev-fixed-full-support, PR #2627, follows #2620).
 - [x] Prove the weighted Burnside formula separately for each vertex permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-permutation-burnside, PR #2620, follows #2619).
