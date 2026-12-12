@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Count invariant diagonal classes on every support mask in Lean (Codex, started 2026-12-12, branch codex/chebyshev-fixed-masks, stacked on PR #2627).
+- [x] Count invariant diagonal classes on every support mask in Lean (Codex, started 2026-12-12, branch codex/chebyshev-fixed-masks, PR #2628, follows #2627).
 - [x] Classify full-support diagonal classes fixed by a vertex permutation in Lean (Codex, started 2026-12-12, branch codex/chebyshev-fixed-full-support, PR #2627, follows #2620).
 - [x] Prove the weighted Burnside formula separately for each vertex permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-permutation-burnside, PR #2620, follows #2619).
 - [x] Prove weighted Burnside and the orbit enumerator identity in Lean (Codex, started 2026-12-11, branch codex/chebyshev-weighted-burnside, PR #2619, follows #2618).
