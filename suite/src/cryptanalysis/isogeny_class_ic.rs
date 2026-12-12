@@ -83,7 +83,7 @@ pub struct Fp {
 
 impl Fp {
     pub fn new(p: u64) -> Result<Self, String> {
-        if p < 3 || p % 2 == 0 || !is_prime_u64(p) {
+        if p < 3 || p.is_multiple_of(2) || !is_prime_u64(p) {
             return Err(format!("Fp: {p} is not an odd prime"));
         }
         Ok(Self { p })
@@ -134,7 +134,7 @@ impl Fp {
         r
     }
     pub fn inv(&self, a: u64) -> Result<u64, String> {
-        if a % self.p == 0 {
+        if a.is_multiple_of(self.p) {
             return Err("Fp: inverse of 0".into());
         }
         Ok(self.pow(a, (self.p - 2) as u128))
@@ -190,7 +190,7 @@ impl Fp {
         }
         let mut q = p - 1;
         let mut s = 0u32;
-        while q % 2 == 0 {
+        while q.is_multiple_of(2) {
             q /= 2;
             s += 1;
         }
@@ -201,7 +201,7 @@ impl Fp {
         let mut m = s;
         let mut c = self.pow(z, q as u128);
         let mut t = self.pow(n, q as u128);
-        let mut r = self.pow(n, ((q + 1) / 2) as u128);
+        let mut r = self.pow(n, q.div_ceil(2) as u128);
         while t != 1 {
             let mut i = 0u32;
             let mut tt = t;
@@ -241,13 +241,13 @@ pub fn is_prime_u64(n: u64) -> bool {
         return false;
     }
     for q in [2u64, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] {
-        if n % q == 0 {
+        if n.is_multiple_of(q) {
             return n == q;
         }
     }
     let mut d = n - 1;
     let mut s = 0;
-    while d % 2 == 0 {
+    while d.is_multiple_of(2) {
         d /= 2;
         s += 1;
     }
@@ -275,7 +275,7 @@ pub fn jacobi(a: i128, n: u128) -> i32 {
     let mut n = n;
     let mut result = 1i32;
     while a != 0 {
-        while a % 2 == 0 {
+        while a.is_multiple_of(2) {
             a /= 2;
             let r = n % 8;
             if r == 3 || r == 5 {
@@ -544,7 +544,10 @@ impl Curve {
             }
             return self.double(a);
         }
-        let lambda = f.mul(f.sub(b.y, a.y), f.inv(f.sub(b.x, a.x)).expect("prime field"));
+        let lambda = f.mul(
+            f.sub(b.y, a.y),
+            f.inv(f.sub(b.x, a.x)).expect("prime field"),
+        );
         let x3 = f.sub(f.sub(f.mul(lambda, lambda), a.x), b.x);
         let y3 = f.sub(f.mul(lambda, f.sub(a.x, x3)), a.y);
         Pt::new(x3, y3)
@@ -708,7 +711,7 @@ pub fn division_polynomials(e: &Curve, max: usize) -> Vec<Poly> {
     d.push(Vec::new()); // f_0 = 0
     d.push(PolyRing::constant(1)); // f_1
     d.push(PolyRing::constant(1)); // f_2  (ψ_2 = 2y)
-    // f_3 = 3x⁴ + 6a x² + 12 b x − a²
+                                   // f_3 = 3x⁴ + 6a x² + 12 b x − a²
     let a2 = f.mul(a, a);
     d.push(PolyRing::trim(vec![
         f.neg(a2),
@@ -816,7 +819,9 @@ pub fn class_census(e: &Curve, order: Option<u128>, ell_bound: u64) -> Result<Cl
     // Hasse check.
     let w = 2 * isqrt_u128(p) + 2;
     if order + w < p + 1 || order > p + 1 + w {
-        return Err(format!("order {order} outside the Hasse interval of p = {p}"));
+        return Err(format!(
+            "order {order} outside the Hasse interval of p = {p}"
+        ));
     }
     let trace = (p as i128) + 1 - (order as i128);
     let disc = trace * trace - 4 * (p as i128);
@@ -837,20 +842,16 @@ pub fn class_census(e: &Curve, order: Option<u128>, ell_bound: u64) -> Result<Cl
                 let p_mod = (p % ell as u128) as u64;
                 for lam in 0..ell {
                     // λ² − tλ + p ≡ 0
-                    let v = (lam as u128 * lam as u128 + p_mod as u128
-                        + (ell as u128) * (ell as u128)
-                        - (t_mod as u128 * lam as u128) % (ell as u128))
-                        % ell as u128;
+                    let v =
+                        (lam as u128 * lam as u128 + p_mod as u128 + (ell as u128) * (ell as u128)
+                            - (t_mod as u128 * lam as u128) % (ell as u128))
+                            % ell as u128;
                     if v == 0 {
                         eig.push(lam);
                     }
                 }
             }
-            let horizontal = if ell_sq {
-                0
-            } else {
-                (1 + kron) as u32
-            };
+            let horizontal = if ell_sq { 0 } else { (1 + kron) as u32 };
             primes.push(PrimeCensus {
                 ell,
                 kronecker: kron,
@@ -887,14 +888,14 @@ fn square_part(disc: i128, bound: u64) -> (Option<u64>, Option<i128>) {
     let mut core: u128 = 1;
     // factor 2 separately
     let mut e2 = 0u32;
-    while n % 2 == 0 {
+    while n.is_multiple_of(2) {
         n /= 2;
         e2 += 1;
     }
     let mut q = 3u128;
     while q <= bound as u128 && q * q <= n {
         let mut e = 0u32;
-        while n % q == 0 {
+        while n.is_multiple_of(q) {
             n /= q;
             e += 1;
         }
@@ -951,10 +952,7 @@ fn square_part(disc: i128, bound: u64) -> (Option<u64>, Option<i128>) {
         return (None, None);
     }
     let f_total = f * (1u128 << f2);
-    (
-        u64::try_from(f_total).ok(),
-        Some(d_k),
-    )
+    (u64::try_from(f_total).ok(), Some(d_k))
 }
 
 // ─────────────────────────── kernel polynomials ───────────────────────────
@@ -964,7 +962,7 @@ fn square_part(disc: i128, bound: u64) -> (Option<u64>, Option<i128>) {
 /// of Frobenius on `E[ℓ]`.  `divs` are the division polynomials
 /// `f_0 … f_{2ℓ}` of `E`.
 pub fn kernel_polynomial(e: &Curve, ell: u64, lambda: u64, divs: &[Poly]) -> Result<Poly, String> {
-    if ell < 3 || ell % 2 == 0 || !is_prime_u64(ell) {
+    if ell < 3 || ell.is_multiple_of(2) || !is_prime_u64(ell) {
         return Err(format!("ℓ = {ell} must be an odd prime"));
     }
     if ell as usize * 2 >= divs.len() {
@@ -1009,12 +1007,18 @@ pub fn kernel_polynomial(e: &Curve, ell: u64, lambda: u64, divs: &[Poly]) -> Res
     let g = r.gcd(&fl, &num)?;
     let gdeg = PolyRing::degree(&g).unwrap_or(0);
     if gdeg == 0 {
-        return Err(format!("λ = {lambda} is not a Frobenius eigenvalue on E[{ell}] (gcd trivial)"));
+        return Err(format!(
+            "λ = {lambda} is not a Frobenius eigenvalue on E[{ell}] (gcd trivial)"
+        ));
     }
     // y-refinement: y^p = y·F^{(p−1)/2}; y([λ]P) = y f_{2λ} / f_λ⁴ (λ odd),
     // y f_{2λ} / (16F² f_λ⁴) (λ even).
     let f_half = r.powmod(&big_f, (p - 1) / 2, &g)?;
-    let fl4 = r.mulmod(&r.mulmod(&divs[lam], &divs[lam], &g)?, &r.mulmod(&divs[lam], &divs[lam], &g)?, &g)?;
+    let fl4 = r.mulmod(
+        &r.mulmod(&divs[lam], &divs[lam], &g)?,
+        &r.mulmod(&divs[lam], &divs[lam], &g)?,
+        &g,
+    )?;
     let f2lam = r.rem(&divs[2 * lam], &g)?;
     let cond = if lam % 2 == 1 {
         r.sub(&r.mulmod(&f_half, &fl4, &g)?, &f2lam)
@@ -1026,7 +1030,11 @@ pub fn kernel_polynomial(e: &Curve, ell: u64, lambda: u64, divs: &[Poly]) -> Res
             &f2lam,
         )
     };
-    let kernel = if cond.is_empty() { g } else { r.gcd(&g, &cond)? };
+    let kernel = if cond.is_empty() {
+        g
+    } else {
+        r.gcd(&g, &cond)?
+    };
     if PolyRing::degree(&kernel) != Some(d) {
         return Err(format!(
             "kernel polynomial for λ = {lambda} has degree {:?}, expected {d} (x-gcd degree {gdeg})",
@@ -1056,13 +1064,21 @@ pub struct Isogeny {
 
 impl Isogeny {
     /// Vélu/Kohel from a monic kernel polynomial of degree `(ℓ−1)/2`.
-    pub fn from_kernel(domain: Curve, ell: u64, kernel: Poly, eigenvalue: Option<u64>) -> Result<Self, String> {
+    pub fn from_kernel(
+        domain: Curve,
+        ell: u64,
+        kernel: Poly,
+        eigenvalue: Option<u64>,
+    ) -> Result<Self, String> {
         let r = PolyRing { f: domain.f };
         let f = domain.f;
         let d = (ell as usize - 1) / 2;
         let kernel = r.monic(&kernel)?;
         if PolyRing::degree(&kernel) != Some(d) {
-            return Err(format!("kernel polynomial degree {:?} ≠ (ℓ−1)/2 = {d}", PolyRing::degree(&kernel)));
+            return Err(format!(
+                "kernel polynomial degree {:?} ≠ (ℓ−1)/2 = {d}",
+                PolyRing::degree(&kernel)
+            ));
         }
         let coef = |i: usize| -> u64 { kernel.get(i).copied().unwrap_or(0) };
         // ψ = x^d − s1 x^{d−1} + s2 x^{d−2} − s3 x^{d−3} + …
@@ -1070,12 +1086,18 @@ impl Isogeny {
         let s2 = if d >= 2 { coef(d - 2) } else { 0 };
         let s3 = if d >= 3 { f.neg(coef(d - 3)) } else { 0 };
         let p2 = f.sub(f.mul(s1, s1), f.mul(2, s2));
-        let p3 = f.add(f.sub(f.mul(f.mul(s1, s1), s1), f.mul(3, f.mul(s1, s2))), f.mul(3, s3));
+        let p3 = f.add(
+            f.sub(f.mul(f.mul(s1, s1), s1), f.mul(3, f.mul(s1, s2))),
+            f.mul(3, s3),
+        );
         let dd = f.reduce(d as u128);
         let a = domain.a;
         let b = domain.b;
         let t = f.add(f.mul(6, p2), f.mul(f.mul(2, dd), a));
-        let w = f.add(f.add(f.mul(10, p3), f.mul(6, f.mul(a, s1))), f.mul(4, f.mul(b, dd)));
+        let w = f.add(
+            f.add(f.mul(10, p3), f.mul(6, f.mul(a, s1))),
+            f.mul(4, f.mul(b, dd)),
+        );
         let a2 = f.sub(a, f.mul(5, t));
         let b2 = f.sub(b, f.mul(7, w));
         let codomain = Curve::new(f.p, a2, b2)?;
@@ -1095,7 +1117,10 @@ impl Isogeny {
         );
         let num = r.sub(&r.sub(&term1, &term2), &term3);
         // d(N/ψ²)/dx = (N'ψ − 2Nψ')/ψ³
-        let dnum = r.sub(&r.mul(&r.derivative(&num), psi), &r.scale(&r.mul(&num, &psi1), 2));
+        let dnum = r.sub(
+            &r.mul(&r.derivative(&num), psi),
+            &r.scale(&r.mul(&num, &psi1), 2),
+        );
         Ok(Self {
             domain,
             codomain,
@@ -1157,7 +1182,9 @@ impl Isogeny {
                 return Err(format!("φ(P+Q) ≠ φ(P)+φ(Q) at sample {i}"));
             }
             if !self.codomain.mul(q1, order).inf {
-                return Err(format!("[#E]φ(P) ≠ O at sample {i}: codomain order differs"));
+                return Err(format!(
+                    "[#E]φ(P) ≠ O at sample {i}: codomain order differs"
+                ));
             }
             checks += 3;
         }
@@ -1170,14 +1197,18 @@ impl Isogeny {
     /// eigenline on `E'`) and the isomorphism `ι` from its codomain back
     /// to `E`.  Requires `eigenvalue` to be set.
     pub fn pullback(&self, order: u128) -> Result<Pullback, String> {
-        let lam = self.eigenvalue.ok_or("pullback needs the kernel eigenvalue")?;
+        let lam = self
+            .eigenvalue
+            .ok_or("pullback needs the kernel eigenvalue")?;
         let f = self.domain.f;
         let ell = self.ell;
-        if order % ell as u128 == 0 {
+        if order.is_multiple_of(ell as u128) {
             return Err("ℓ divides the group order: φ is not injective on E(F_p)".into());
         }
         // μ = p·λ⁻¹ mod ℓ
-        let lam_inv = (1..ell).find(|&x| (x * lam) % ell == 1).ok_or("λ not invertible mod ℓ")?;
+        let lam_inv = (1..ell)
+            .find(|&x| (x * lam) % ell == 1)
+            .ok_or("λ not invertible mod ℓ")?;
         let mu = ((f.p % ell) * lam_inv) % ell;
         let dual = Isogeny::horizontal(self.codomain, ell, mu)?;
         // isomorphism dual.codomain → self.domain: a'' = u⁴ a, b'' = u⁶ b
@@ -1189,9 +1220,14 @@ impl Isogeny {
         // u² = (b''·a)/(b·a'')
         let u_sq = f.mul(f.mul(b2, a), f.inv(f.mul(b, a2))?);
         if f.mul(f.mul(u_sq, u_sq), a) != a2 || f.mul(f.mul(f.mul(u_sq, u_sq), u_sq), b) != b2 {
-            return Err("dual codomain is not isomorphic to the domain by a scaling (u² inconsistent)".into());
+            return Err(
+                "dual codomain is not isomorphic to the domain by a scaling (u² inconsistent)"
+                    .into(),
+            );
         }
-        let u = f.sqrt(u_sq).ok_or("dual codomain is the quadratic twist of the domain: inconsistent")?;
+        let u = f
+            .sqrt(u_sq)
+            .ok_or("dual codomain is the quadratic twist of the domain: inconsistent")?;
         let u2_inv = f.inv(u_sq)?;
         let u3_inv = f.mul(u2_inv, f.inv(u)?);
         // ℓ⁻¹ mod n
@@ -1329,8 +1365,12 @@ pub fn model_census(e: &Curve, bound: u64) -> ModelCensus {
     // rational 2-torsion: does x³ + ax + b have a root?  gcd(F, x^p − x) non-trivial.
     let r = PolyRing { f };
     let big_f: Poly = PolyRing::trim(vec![e.b, e.a, 0, 1]);
-    let xp = r.powmod(&PolyRing::x(), f.p as u128, &big_f).unwrap_or_default();
-    let g = r.gcd(&big_f, &r.sub(&xp, &PolyRing::x())).unwrap_or_default();
+    let xp = r
+        .powmod(&PolyRing::x(), f.p as u128, &big_f)
+        .unwrap_or_default();
+    let g = r
+        .gcd(&big_f, &r.sub(&xp, &PolyRing::x()))
+        .unwrap_or_default();
     let has_2tors = PolyRing::degree(&g).unwrap_or(0) >= 1;
     let bits = |v: u64| -> u32 {
         let bal = f.balanced(v).unsigned_abs();
@@ -1364,6 +1404,14 @@ pub fn p256_shaped_toy(bits: u32) -> Result<(Curve, u128), String> {
     while !(p % 4 == 3 && is_prime_u64(p)) {
         p -= 2;
     }
+    p256_shaped_over(p)
+}
+
+/// The P-256-shaped curve over a given prime `p`: `a = −3` and the
+/// smallest `b ≥ 1` with prime order and a Frobenius discriminant that is
+/// not `−3·□` or `−4·□`.  Point counting is `O(p^{1/4})` per candidate, so
+/// this is fine up to `p < 2^64` (about `ln p` candidates are tried).
+pub fn p256_shaped_over(p: u64) -> Result<(Curve, u128), String> {
     let f = Fp::new(p)?;
     let a = f.neg(3);
     for b in 1u64..p {
@@ -1378,7 +1426,7 @@ pub fn p256_shaped_toy(bits: u32) -> Result<(Curve, u128), String> {
             let r = isqrt_u128(m);
             r * r == m
         };
-        if sq(d_pos) || (d_pos % 3 == 0 && sq(d_pos / 3)) {
+        if sq(d_pos) || (d_pos.is_multiple_of(3) && sq(d_pos / 3)) {
             continue;
         }
         return Ok((e, n));
@@ -1439,8 +1487,109 @@ pub fn horizontal_neighbours(
     Ok(out)
 }
 
+// ─────────────────────────── helpers for the measurement ───────────────────────────
+
+/// The `F_p`-isomorphic model `E_u: y² = x³ + u⁴a x + u⁶b` with the map
+/// `(x, y) ↦ (u²x, u³y)`: the "same curve, new coordinates" control.
+pub fn rescale(e: &Curve, u: u64) -> Result<(Curve, impl Fn(Pt) -> Pt), String> {
+    let f = e.f;
+    let u = u % f.p;
+    if u == 0 {
+        return Err("rescaling needs u ≠ 0".into());
+    }
+    let u2 = f.mul(u, u);
+    let u3 = f.mul(u2, u);
+    let u4 = f.mul(u2, u2);
+    let u6 = f.mul(u3, u3);
+    let eu = Curve::new(f.p, f.mul(u4, e.a), f.mul(u6, e.b))?;
+    Ok((eu, move |pt: Pt| {
+        if pt.inf {
+            Pt::O
+        } else {
+            Pt::new(f.mul(u2, pt.x), f.mul(u3, pt.y))
+        }
+    }))
+}
+
+/// The `size` smallest abscissae carrying a point, both signs: the
+/// `prime-abscissa` base of `ic_boundary`, on any `p < 2^64`.
+pub fn abscissa_base(e: &Curve, size: usize) -> Vec<Pt> {
+    let mut out = Vec::with_capacity(2 * size);
+    let mut x = 1u64;
+    let mut n = 0usize;
+    while n < size && x < e.f.p {
+        if let Some(y) = e.f.sqrt(e.rhs(x)) {
+            let y = y.min(e.f.neg(y));
+            out.push(Pt::new(x, y));
+            if y != 0 {
+                out.push(Pt::new(x, e.f.neg(y)));
+            }
+            n += 1;
+        }
+        x += 1;
+    }
+    out
+}
+
+/// How many targets decompose as a sum of `m ∈ {2, 3}` signed base points
+/// (with repetition allowed, as the `mitm`/`rep-join` oracles count), by
+/// exhaustive lookup.  Returns per-target flags so two curves can be
+/// compared target by target.
+pub fn decomposable(e: &Curve, base: &[Pt], targets: &[Pt], m: u32) -> Vec<bool> {
+    use std::collections::HashSet;
+    let key = |p: Pt| (p.x, p.y, p.inf);
+    let set: HashSet<(u64, u64, bool)> = base.iter().map(|&p| key(p)).collect();
+    match m {
+        2 => targets
+            .iter()
+            .map(|&r| base.iter().any(|&p| set.contains(&key(e.add(r, e.neg(p))))))
+            .collect(),
+        3 => {
+            let mut pairs: HashSet<(u64, u64, bool)> =
+                HashSet::with_capacity(base.len() * base.len() / 2);
+            for (i, &p) in base.iter().enumerate() {
+                for &q in &base[i..] {
+                    pairs.insert(key(e.add(p, q)));
+                }
+            }
+            targets
+                .iter()
+                .map(|&r| {
+                    base.iter()
+                        .any(|&p| pairs.contains(&key(e.add(r, e.neg(p)))))
+                })
+                .collect()
+        }
+        _ => vec![false; targets.len()],
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn pullback_of_a_far_base_preserves_decomposability_exactly() {
+        // transport-invariance lemma, checked target by target on the 12-bit toy
+        let (e0, n) = super::p256_shaped_toy(12).unwrap();
+        let census = super::class_census(&e0, Some(n), 60).unwrap();
+        let pc = census.horizontal_primes().next().expect("a split prime");
+        let iso = super::Isogeny::horizontal(e0, pc.ell, pc.eigenvalues[0]).unwrap();
+        let pb = iso.pullback(n).unwrap();
+        let g = e0.first_point(1).unwrap();
+        let targets: Vec<super::Pt> = (1..40u128).map(|k| e0.mul(g, 7 * k + 3)).collect();
+        let far_base = super::abscissa_base(&iso.codomain, 12);
+        let pulled: Vec<super::Pt> = far_base.iter().map(|&p| pb.apply(p).unwrap()).collect();
+        let far_targets: Vec<super::Pt> = targets.iter().map(|&r| iso.apply(r).unwrap()).collect();
+        for m in [2, 3] {
+            let a = super::decomposable(&iso.codomain, &far_base, &far_targets, m);
+            let b = super::decomposable(&e0, &pulled, &targets, m);
+            assert_eq!(a, b, "m = {m}");
+        }
+        // the isomorphic control keeps the logarithm and the curve
+        let (eu, map) = super::rescale(&e0, 5).unwrap();
+        assert_eq!(eu.j_invariant(), e0.j_invariant());
+        assert_eq!(map(e0.mul(g, 1234)), eu.mul(map(g), 1234));
+    }
+
     use super::*;
 
     fn small_curve() -> (Curve, u128) {
@@ -1488,7 +1637,10 @@ mod tests {
                 if r.eval(&divs[n], x) == 0 {
                     if let Some(y) = e.f.sqrt(e.rhs(x)) {
                         let pt = Pt::new(x, y);
-                        assert!(e.mul(pt, n as u128).inf, "f_{n} root {x} is not {n}-torsion");
+                        assert!(
+                            e.mul(pt, n as u128).inf,
+                            "f_{n} root {x} is not {n}-torsion"
+                        );
                     }
                 }
             }

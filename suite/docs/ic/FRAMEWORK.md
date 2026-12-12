@@ -850,11 +850,28 @@ worse than none:
 
 | stage | trait | plug-ins |
 |:--|:--|:--|
-| factor base | `FactorBaseBuilder` | `prime-abscissa`, `hashed-affine`, `binary-subspace`, `koblitz-orbit` |
+| factor base | `FactorBaseBuilder` | `prime-abscissa`, `hashed-affine`, `isogeny-pullback`, `binary-subspace`, `koblitz-orbit` |
 | targets | `Targets` | `random`, `walk` |
 | point decomposition | `DecompositionOracle` | `subtract`, `mitm`, `hashed-tensor`, `mitm-frobenius`, `descent-algebraic`, `descent-edge-chain` |
 | polynomial solver | `SystemSolver` | `f4-f2`, `buchberger-f2`, `matrix-f4`, `matrix-f5`, `inherited-f4`, `crossbred-f2`, `xl-f2`, `sat-cdcl`, `fes-f2`, `fes-f2-wide`, `exhaustive` |
 | relation matrix | `RelationSolver` | `incremental-gauss`, `structured-gauss` |
+
+### Isogeny-pullback (prime regime, prime-order curves)
+
+`isogeny-pullback` walks `steps` horizontal `ell`-isogenies from the
+instance curve along one Frobenius eigenline (`eigen` = 0 or 1), builds the
+`prime-abscissa` base of `size` abscissae on the far curve `E'`, and pulls
+every point back to `E` through the verified dual (`[ell^-1] ∘ ι ∘ φ̂`), so
+the oracles and the matrix see a base on the original instance.  By the
+transport-invariance lemma (`cryptanalysis::isogeny_class_ic`) its yield
+equals the yield of `prime-abscissa:size` on `E'` exactly, so the plug-in is
+the lead-sweep arm for "does any curve of the class decompose better?";
+`ic bench --prime-curve P,A,B,N[,GX,GY]` runs the ordinary base on `E'`
+itself, and `ca-icx isogeny-class` enumerates the class, checks the lemma
+target by target and writes those commands.  The walk is priced inside `S`
+(`fp_muls`, `inversions`, `isogeny_walk_ns` and `pullback_points` on the
+base's cost); `ell` defaults to the smallest split prime, and a cofactor
+other than one is refused.
 
 ### Hashed-affine / hashed-tensor
 

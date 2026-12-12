@@ -23,22 +23,23 @@ use crate::cryptanalysis::ic_boundary::{
     find_prime_order_curve, generic_floor_ops, koblitz_instance, random_binary_instance,
     rho_reference, rho_reference_negation, roster_prime_instance, signed_frobenius_rho,
     BinaryGroup, BinaryInstance, Calibration, CountedGroup, GroupOps, PinOutcome, PrimeCurve,
-    PrimeInstance, RhoResult,
+    PrimeInstance, PrimePoint, RhoResult,
 };
 use crate::cryptanalysis::ic_fp2::{
     calibrate_fp_units, find_fp2_curve, Fp2Curve, Fp2Instance, Fp2SubfieldBase, Fp2WeilOracle,
 };
 use crate::cryptanalysis::ic_framework::affine::AffineS3Oracle;
 use crate::cryptanalysis::ic_framework::batch_mitm::BinaryBatchMitmOracle;
-use crate::cryptanalysis::ic_framework::rep_join::RepJoinOracle;
+use crate::cryptanalysis::ic_framework::chain_sat::ChainSatOracle;
 use crate::cryptanalysis::ic_framework::hashed::{HashedAffineBase, HashedTensorOracle};
 use crate::cryptanalysis::ic_framework::linalg::MATRIX_NAMES;
+use crate::cryptanalysis::ic_framework::plugins::IsogenyPullbackBase;
 use crate::cryptanalysis::ic_framework::plugins::{
     BinarySubspaceBase, DescentAlgebraicOracle, FrobeniusMitmOracle, KoblitzOrbitBase, MitmOracle,
     PrimeAbscissaBase, SubtractOracle,
 };
 use crate::cryptanalysis::ic_framework::prime_batch_mitm::PrimeBatchMitmOracle;
-use crate::cryptanalysis::ic_framework::chain_sat::ChainSatOracle;
+use crate::cryptanalysis::ic_framework::rep_join::RepJoinOracle;
 use crate::cryptanalysis::ic_framework::solvers::{
     solver_by_name, solver_registry, validate_solver_params,
 };
@@ -66,6 +67,13 @@ pub struct BenchArgs {
     /// bits (`p ≈ 2^{bits/2}`, random curve not defined over `F_p`).
     #[arg(long)]
     pub fp2_bits: Option<u32>,
+    /// An explicit prime-field instance `P,A,B,N[,GX,GY]`: the curve
+    /// `y² = x³ + Ax + B` over `F_P` with prime group order `N` (checked
+    /// on the generator) and generator `(GX, GY)` (default: the point
+    /// with the smallest abscissa).  For curves of one isogeny class, or
+    /// any named toy curve, where `--bits` would draw a random one.
+    #[arg(long, conflicts_with_all = ["bits", "char2_degree", "koblitz_degree", "fp2_bits"])]
+    pub prime_curve: Option<String>,
     /// Largest cofactor a random binary curve may have.  The boundary
     /// ladders use 8, so `S = ops / sqrt(r)` is taken over a subgroup
     /// close to the whole group, as on every ledger row; a larger bound
@@ -159,6 +167,13 @@ fn listing() -> Value {
                         {"name": "tau", "means": "shared threshold; default the Lemma 13 integer ceiling"},
                         {"name": "s", "means": "shared hash prime in [2p,4p]; default the first prime there"},
                         {"name": "steps", "means": "enumeration and per-target contraction budget in charged primitive steps"}]},
+                    {"name": "isogeny-pullback", "regimes": ["prime"],
+                     "parameters": [
+                        {"name": "size", "means": "abscissae in the base on the isogenous curve; match the prime-abscissa arm"},
+                        {"name": "ell", "means": "odd prime isogeny degree; default the smallest split prime of the Frobenius discriminant"},
+                        {"name": "eigen", "means": "0 or 1: which of the two Frobenius eigenlines (horizontal neighbours) to walk"},
+                        {"name": "steps", "means": "number of l-steps along the same eigenline (default 1)"}],
+                     "needs": "a prime-order curve (cofactor 1); the base is prime-abscissa on the horizontal l-isogenous curve pulled back along the dual isogeny, so its relation yield is that curve's"},
                     {"name": "binary-subspace", "regimes": ["char2", "koblitz"],
                      "parameters": [{"name": "dimension", "means": "F_2-dimension of the abscissa subspace"}]},
                     {"name": "fp2-subfield", "regimes": ["fp2"],
@@ -314,6 +329,59 @@ fn sample_prime_points(inst: &PrimeInstance) -> Vec<crate::cryptanalysis::ic_bou
     let g = inst.generator_point();
     let mut ops = GroupOps::default();
     (1..=8u64).map(|k| inst.curve.mul(&mut ops, g, k)).collect()
+}
+
+/// `P,A,B,N[,GX,GY]` → a prime-order instance, with `N` checked prime,
+/// `[N]G = O`, `G` on the curve and `P < 2^63`.
+fn parse_prime_curve(spec: &str) -> Result<PrimeInstance, String> {
+    let parts: Vec<u64> = spec
+        .split(',')
+        .map(|t| {
+            t.trim()
+                .parse::<u64>()
+                .map_err(|e| format!("--prime-curve `{spec}`: {e}"))
+        })
+        .collect::<Result<_, _>>()?;
+    if parts.len() != 4 && parts.len() != 6 {
+        return Err("--prime-curve takes P,A,B,N or P,A,B,N,GX,GY".into());
+    }
+    let (p, a, b, n) = (parts[0], parts[1], parts[2], parts[3]);
+    if !crate::cryptanalysis::isogeny_class_ic::is_prime_u64(p) {
+        return Err(format!("--prime-curve: P = {p} is not prime"));
+    }
+    if !crate::cryptanalysis::isogeny_class_ic::is_prime_u64(n) {
+        return Err(format!(
+            "--prime-curve: N = {n} is not prime (cofactor 1 required)"
+        ));
+    }
+    let curve = PrimeCurve::new(p, a, b)?;
+    let g = if parts.len() == 6 {
+        PrimePoint::affine(parts[4], parts[5])
+    } else {
+        let e = crate::cryptanalysis::isogeny_class_ic::Curve::new(p, a, b)?;
+        let pt = e.first_point(1).ok_or("--prime-curve: no affine point")?;
+        PrimePoint::affine(pt.x, pt.y)
+    };
+    if !curve.is_on_curve(g) {
+        return Err("--prime-curve: generator is not on the curve".into());
+    }
+    let mut ops = GroupOps::default();
+    if !curve.mul(&mut ops, g, n).infinity {
+        return Err("--prime-curve: [N]G ≠ O, so N is not the group order".into());
+    }
+    // Hasse: N in [p+1−2√p, p+1+2√p]
+    let w = 2 * p.isqrt() + 2;
+    if n + w < p + 1 || n > p + 1 + w {
+        return Err("--prime-curve: N outside the Hasse interval".into());
+    }
+    Ok(PrimeInstance {
+        name: format!("prime-curve-p{p}-a{a}-b{b}"),
+        curve,
+        group_order: n,
+        r: n,
+        cofactor: 1,
+        generator: (g.x, g.y),
+    })
 }
 
 /// The logarithm a configuration's `rep`-th repeat plants.
@@ -561,12 +629,14 @@ fn run_prime(
     let or_name = spec.oracle.as_str();
     let abscissa = PrimeAbscissaBase { instance: inst };
     let hashed = HashedAffineBase { instance: inst };
+    let pullback = IsogenyPullbackBase { instance: inst };
     let base: &dyn FactorBaseBuilder<PrimeCurve> = match fb_name {
         "prime-abscissa" => &abscissa,
         "hashed-affine" => &hashed,
+        "isogeny-pullback" => &pullback,
         other => {
             return Err(format!(
-                "factor base `{other}` is not available on a prime-field curve; try prime-abscissa or hashed-affine"
+                "factor base `{other}` is not available on a prime-field curve; try prime-abscissa, hashed-affine or isogeny-pullback"
             ))
         }
     };
@@ -1268,8 +1338,12 @@ pub fn run(args: BenchArgs, json_only: bool) -> Result<Value, String> {
             )
         }
         None => {
+            let explicit_bits = match &args.prime_curve {
+                Some(spec) => Some(parse_prime_curve(spec)?.r.ilog2() + 1),
+                None => None,
+            };
             let (regime, degree) = match (
-                args.bits,
+                args.bits.or(explicit_bits),
                 args.char2_degree,
                 args.koblitz_degree,
                 args.fp2_bits,
@@ -1279,7 +1353,7 @@ pub fn run(args: BenchArgs, json_only: bool) -> Result<Value, String> {
                 (None, None, Some(n), None) => ("koblitz".to_string(), n),
                 (None, None, None, Some(k)) => ("fp2".to_string(), k),
                 _ => return Err(
-                    "choose exactly one of --bits, --char2-degree, --koblitz-degree, --fp2-bits, or --sweep"
+                    "choose exactly one of --bits, --prime-curve, --char2-degree, --koblitz-degree, --fp2-bits, or --sweep"
                         .into(),
                 ),
             };
@@ -1354,10 +1428,13 @@ pub fn run(args: BenchArgs, json_only: bool) -> Result<Value, String> {
 
     let (regime, degree) = instance_spec;
     let instance = match regime.as_str() {
-        "prime" => Instance::Prime(match roster_prime_instance(degree) {
-            Some(inst) => inst,
-            None => find_prime_order_curve(degree, args.seed)
-                .map_err(|e| format!("no prime instance at {degree} bits: {e}"))?,
+        "prime" => Instance::Prime(match &args.prime_curve {
+            Some(spec) => parse_prime_curve(spec)?,
+            None => match roster_prime_instance(degree) {
+                Some(inst) => inst,
+                None => find_prime_order_curve(degree, args.seed)
+                    .map_err(|e| format!("no prime instance at {degree} bits: {e}"))?,
+            },
         }),
         "char2" => Instance::Binary(Box::new(
             random_binary_instance(degree, args.seed, args.max_cofactor).ok_or_else(|| {
@@ -1372,14 +1449,14 @@ pub fn run(args: BenchArgs, json_only: bool) -> Result<Value, String> {
                 .or_else(|| koblitz_instance(0, degree))
                 .ok_or_else(|| format!("no Koblitz instance at degree {degree}"))?,
         )),
-        "fp2" => Instance::Fp2(find_fp2_curve(degree, args.seed, args.max_cofactor).ok_or_else(
-            || {
+        "fp2" => Instance::Fp2(
+            find_fp2_curve(degree, args.seed, args.max_cofactor).ok_or_else(|| {
                 format!(
                     "no F_{{p^2}} instance at {degree} bits (12..=60) with cofactor at most {}",
                     args.max_cofactor
                 )
-            },
-        )?),
+            })?,
+        ),
         other => {
             return Err(format!(
                 "unknown regime `{other}`; try prime, char2, koblitz or fp2"
@@ -1389,7 +1466,13 @@ pub fn run(args: BenchArgs, json_only: bool) -> Result<Value, String> {
 
     let (calib, pins) = match &instance {
         Instance::Prime(i) => {
-            calibration_for(&i.curve, &sample_prime_points(i), "prime", &i.name, i.r)
+            let (mut calib, pins) =
+                calibration_for(&i.curve, &sample_prime_points(i), "prime", &i.name, i.r);
+            // The F_p multiplication unit, for the bases and oracles that
+            // count `fp_muls` (isogeny-pullback); every other prime row has
+            // a zero counter and is unchanged.
+            calibrate_fp_units(i.curve.p, &mut calib);
+            (calib, pins)
         }
         Instance::Binary(i) => calibration_for_binary(i, &regime),
         Instance::Fp2(i) => {
@@ -1570,14 +1653,8 @@ mod tests {
             ..Default::default()
         };
         spec.factor_base_params.set("dimension", "5");
-        let rows = run_binary(
-            &inst,
-            &spec,
-            &args(&[]),
-            &Calibration::default(),
-            Some(1.0),
-        )
-        .unwrap();
+        let rows =
+            run_binary(&inst, &spec, &args(&[]), &Calibration::default(), Some(1.0)).unwrap();
         assert_eq!(rows.len(), 1);
         assert!(rows[0].verified);
         assert!(rows[0].cost_qualification.is_some());
