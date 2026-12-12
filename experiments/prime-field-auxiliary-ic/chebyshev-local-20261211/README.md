@@ -16,6 +16,7 @@ For the alternating group, see the [even-permutation orbit polynomial](EvenOrbit
 The [orbit splitting criterion](OrbitSplitting.md) counts which joint orbits become two even orbits.
 The [direct splitting test](DirectSplit.md) uses the support graph and three opposite-edge products.
 The [split-vector distribution](SplitVectors.md) counts individual vectors on each support.
+The [even orbit sizes](EvenSizes.md) determine how many even and odd tuples fix each vector.
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
