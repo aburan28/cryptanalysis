@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Characterize Klein orbit splitting directly and count individual vectors in Lean (Codex, started 2026-12-12, branch codex/chebyshev-klein-criterion, PR #2638, follows #2637).
 - [x] Prove the Klein four-group orbit polynomial and three-way splitting laws in Lean (Codex, started 2026-12-12, branch codex/chebyshev-klein-orbits, PR #2637, follows #2636).
 - [x] Classify and count the largest even orbits and identify their stabilizers in Lean (Codex, started 2026-12-12, branch codex/chebyshev-even-extrema, PR #2636, follows #2634).
 - [x] Prove even orbit sizes and the stabilizer counts by parity in Lean (Codex, started 2026-12-12, branch codex/chebyshev-even-sizes, PR #2634, follows #2633).

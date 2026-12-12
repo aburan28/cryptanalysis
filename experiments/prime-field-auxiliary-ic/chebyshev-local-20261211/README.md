@@ -19,6 +19,7 @@ The [split-vector distribution](SplitVectors.md) counts individual vectors on ea
 The [even orbit sizes](EvenSizes.md) determine how many even and odd tuples fix each vector.
 The [sharp bounds for even orbits](EvenExtrema.md) classify the vectors whose even stabilizer equals the common kernel.
 The [Klein four-group orbit polynomial](KleinOrbits.md) counts how even orbits split when each perfect matching is preserved.
+The [direct Klein criterion](KleinCriterion.md) tests a vector using its support and opposite products and gives counts by weight.
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
