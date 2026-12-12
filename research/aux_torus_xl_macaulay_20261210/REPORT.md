@@ -172,6 +172,106 @@ inconsistency certificate in this encoding. This closes the ordinary
 Laurent-tower XL encoding as an accelerator; it does not rule out a weighted,
 non-clearing, or otherwise structured solver.
 
+## Weighted and non-clearing tower follow-up (2026-12-12)
+
+The remaining weighted question is whether the degree shift is an artifact of
+the ordinary total-degree order rather than a structural wall. The natural
+tower grading assigns
+
+```text
+wt(y_j) = 2^(s-j),     wt(final coordinate) = 1,
+```
+so every squaring equation is weighted homogeneous and the affine equation
+`y_0 = 1` has weight `N`. This makes the final Chebyshev coordinate cheap and
+the earlier tower variables expensive.
+
+### Non-clearing weighted Laurent model
+
+Allowing Laurent monomials in the final root-of-unity variables keeps the
+Semaev relation at weighted degree 4 without multiplying by `z1^2*z2^2`. The
+same toy curve and controls gave no early separation:
+
+| `N` | target | degree | rank | columns | deficit |
+|---:|---|---:|---:|---:|---:|
+| 4 | unsuccessful `xR=1` | 4 | 34 | 72 | 38 |
+| 4 | unsuccessful `xR=1` | 8 | 610 | 638 | 28 |
+| 4 | unsuccessful `xR=1` | 12 | 2996 | 3024 | 28 |
+| 4 | unsuccessful `xR=1` | 16 | 10227 | 10255 | 28 |
+| 8 | unsuccessful `xR=1` | 4 | 32 | 72 | 40 |
+| 8 | unsuccessful `xR=1` | 8 | 538 | 640 | 102 |
+| 8 | unsuccessful `xR=1` | 12 | 3080 | 3168 | 88 |
+| 8 | unsuccessful `xR=1` | 16 | 11474 | 11534 | 60 |
+| 16 | unsuccessful `xR=1` | 4 | 32 | 72 | 40 |
+| 16 | unsuccessful `xR=1` | 8 | 536 | 640 | 104 |
+| 16 | unsuccessful `xR=1` | 12 | 1050 | 1096 | 46 |
+| 16 | unsuccessful `xR=1` | 16 | 3732 | 3792 | 60 |
+
+A solvable `N = 4` control (`xR = 5`) had the same profile through degree 7 and
+one fewer rank from degree 8 onward. A solvable `N = 8` control (`xR = 171`)
+was identical through degree 13 and had deficit `64` rather than `60` at
+degrees 14--16. Thus the target relation entering at weighted degree 4 does not
+translate into an early certificate. This specific non-clearing Laurent
+weighting is also worse than ordinary cleared Laurent XL at `N = 4`, where the
+unsuccessful system already reached full rank at total degree 12.
+
+### Weighted Chebyshev model
+
+Using the same weights on the Chebyshev-`u` tower keeps the main `S3` relation
+at weighted degree 4 while preserving the smaller `h^2` membership quotient.
+The unsuccessful and solvable profiles are:
+
+| `N` | target | degree | rank | columns | deficit |
+|---:|---|---:|---:|---:|---:|
+| 4 | unsuccessful `xR=1` | 4 | 20 | 32 | 12 |
+| 4 | unsuccessful `xR=1` | 8 | 235 | 238 | 3 |
+| 4 | unsuccessful `xR=1` | 9 | 353 | 354 | 1 |
+| 4 | unsuccessful `xR=1` | 10 | 520 | 520 | 0 |
+| 4 | solvable `xR=5` | 10 | 519 | 520 | 1 |
+| 8 | unsuccessful `xR=1` | 4 | 18 | 32 | 14 |
+| 8 | unsuccessful `xR=1` | 8 | 212 | 240 | 28 |
+| 8 | unsuccessful `xR=1` | 12 | 1078 | 1096 | 18 |
+| 8 | unsuccessful `xR=1` | 16 | 3787 | 3790 | 3 |
+| 8 | unsuccessful `xR=1` | 17 | 4993 | 4994 | 1 |
+| 8 | unsuccessful `xR=1` | 18 | 6552 | 6552 | 0 |
+| 8 | solvable `xR=171` | 17 | 4992 | 4994 | 2 |
+| 8 | solvable `xR=171` | 18 | 6550 | 6552 | 2 |
+| 16 | unsuccessful `xR=1` | 4 | 18 | 32 | 14 |
+| 16 | unsuccessful `xR=1` | 8 | 210 | 240 | 30 |
+| 16 | unsuccessful `xR=1` | 12 | 1050 | 1096 | 46 |
+| 16 | unsuccessful `xR=1` | 16 | 3732 | 3792 | 60 |
+
+The `N = 16` solvable control (`xR = 95`) was identical through degree 16. The
+weighted model therefore does produce certificates, at degree 10 for `N = 4`
+and degree 18 for `N = 8`, but the two-point pattern is a linear
+`D ~ 2N + 2` certificate degree rather than a polylogarithmic degree.
+
+The width is the decisive obstruction. For `m = 2`, the number of weighted
+monomial columns is
+
+```text
+M_N(D) = sum_{d <= D} [q^d] prod_{j=0}^s (1 - q^(2^j))^(-2).
+```
+
+At the observed certificate degrees this is already `520` columns for `N = 4`
+and `6552` columns for `N = 8`, versus membership-grid dimensions `3^2` and
+`5^2`. For `D = Theta(N)`, binary-partition asymptotics give
+`log M_N(D) = Theta((log N)^2)`. That is super-polynomial in `N` and hence in
+the factor-base size `B ~ N/2`; in particular it is not bounded by any fixed
+`B^gamma*polylog(r)`. It therefore cannot meet the cube-root solver threshold
+`gamma <= m - 5` for fixed `m`.
+
+This follow-up closes two specific weighted escape routes:
+
+- the natural non-clearing Laurent weighting does not give early target
+  separation or an early certificate;
+- the natural weighted Chebyshev tower lowers the toy certificate degree but
+  pays a quasipolynomial weighted-Macaulay width, so it is still not a
+  cube-root mechanism.
+
+It does not close arbitrary weight vectors, involutive or structured F4
+variants, or a straight-line solver that avoids materializing weighted
+Macaulay rows.
+
 ## Corrected `m = 3` split
 
 For `N = 4`, `p = 191`, `n = 10`, and 11 input equations, the corrected
@@ -200,7 +300,10 @@ The quadratic tower changes the location of the cost rather than removing it:
    regime;
 5. Laurent clearing adds a further degree shift, so the target-dependent
    relation enters only after a target-independent membership-tower matrix has
-   already reached product-grid size.
+   already reached product-grid size;
+6. the natural weighted order can lower the certificate degree, but the
+   weighted monomial envelope grows quasipolynomially in `N`, moving the cost
+   from degree into width rather than removing it.
 
 This is direct evidence against the specific hope that tower degree reduction
 alone gives XL/F4 a polylogarithmic-in-`N` solving degree. It is consistent
@@ -220,6 +323,9 @@ Closed as cube-root mechanisms by this probe:
 
 - quadratic Chebyshev-tower XL/F4 as a low-degree certificate generator;
 - ordinary Laurent-tower XL/F4 with the cleared `z1^2*z2^2` Semaev equation;
+- the natural non-clearing weighted Laurent tower;
+- the natural weighted Chebyshev tower, because its lower certificate degree is
+  offset by quasipolynomial weighted-Macaulay width;
 - the corrected low-degree `S3/S3` torus splitting as an early-XL accelerator.
 
 Not established:
@@ -240,12 +346,17 @@ Not established:
    Hilbert profile. Prove the corresponding lower bound for all monomial
    clearings of the sparse Laurent Semaev system, or exhibit a non-clearing
    solver that avoids it.
-3. Formulate a structured straight-line/evaluation lower bound for the special
+3. Prove the weighted-tower analogue: for the natural Chebyshev weights, show
+   that the inconsistency certificate requires weighted degree
+   `2N - O(1)` and that the degree-`Theta(N)` weighted monomial envelope has
+   `exp(Theta((log N)^2))` states. A counterexample would have to avoid both
+   the linear degree and the quasipolynomial width.
+4. Formulate a structured straight-line/evaluation lower bound for the special
    Semaev torus norm. The model must distinguish:
    - black-box grid-value access, where `h^(m-1)` queries are forced; from
    - straight-line programs that may exploit the known Semaev/Chebyshev
      coefficients.
-4. If such a lower bound fails, the counterexample should expose a concrete
+5. If such a lower bound fails, the counterexample should expose a concrete
    algebraic identity or evaluation schedule beating product-dimension work.
 
 ## Repository sources checked

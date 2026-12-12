@@ -227,16 +227,29 @@ backward squaring tower `y_0=1, y_{j-1}=y_j^2`, and the cleared relation
 to 8, so no target-dependent row exists below degree 8. The measured deficits
 saturated at `16 = 4^2` for `N = 4` and `64 = 8^2` for `N = 8`, while the
 `N = 16` profile reached deficit 247 by degree 6 on the way to the `256`-state
-membership plateau; no early certificate appeared. [pcc:unverified]
+membership plateau; no early certificate appeared. A later weighted follow-up
+assigned `wt(y_j)=2^(s-j)`, making the final coordinate weight 1 and each
+squaring equation weighted homogeneous. In the non-clearing Laurent model, the
+Semaev relation entered at weighted degree 4 but produced no early separation:
+the unsuccessful `N = 4` profile still had deficit 28 at weighted degree 16,
+and the `N = 8` profile had deficit 60. In the weighted Chebyshev model, the
+unsuccessful systems certified at weighted degree 10 for `N = 4` and 18 for
+`N = 8`, while the `N = 16` profile still had deficit 60 at degree 16. The
+certificate degree therefore appears linear in `N`, and the weighted monomial
+envelope has generating function `prod_{j=0}^s (1-q^(2^j))^(-2)`, giving
+`exp(Theta((log N)^2))` states at degree `Theta(N)`. This moves the wall from
+degree into width rather than beating Claim B. [pcc:unverified]
 
 This does not test the boolean-indicator encoding above, and it does not prove
-Claim B. It closes two nearby escape routes: neither Chebyshev-tower degree
-reduction nor ordinary Laurent-tower clearing produced an early XL certificate.
-The Laurent result also gives a sharper next proof obligation: for every
-monomial clearing of the sparse Laurent Semaev system, quantify the degree
-shift and show that the membership tower reaches its product-dimension Hilbert
-profile before enough target-dependent rows can enter, unless a non-clearing or
-weighted solver avoids the model.
+Claim B. It closes three nearby escape routes: neither Chebyshev-tower degree
+reduction, ordinary Laurent-tower clearing, nor the natural weighted
+non-clearing Laurent tower produced an early XL certificate. The weighted
+Chebyshev tower does lower the toy certificate degree, but its
+quasipolynomial Macaulay width keeps it outside the cube-root cost model. The
+weighted result also gives a sharper next proof obligation: prove that the
+natural Chebyshev weighting forces certificate degree `2N-O(1)` and
+`exp(Theta((log N)^2))` width, or find a structured solver that avoids
+materializing the weighted Macaulay envelope.
 
 ## Resolution and history
 
@@ -250,3 +263,7 @@ weighted solver avoids the model.
   denominators doubles the main relation degree and leaves a product-grid
   membership plateau, closing the ordinary Laurent-tower XL variant as an
   accelerator without resolving Claim B or non-clearing solvers.
+- 2026-12-12: added the weighted/non-clearing follow-up. The natural Laurent
+  weighting gives no early separation; the natural Chebyshev weighting gives a
+  linear toy certificate degree but quasipolynomial Macaulay width, so neither
+  supplies a cube-root mechanism.
