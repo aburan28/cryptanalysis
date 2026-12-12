@@ -29,6 +29,7 @@ The [largest Klein and matching orbits](MatchingExtrema.md) classify and count a
 The [joint distributions](MatchingDistributions.md) count vectors and quotient classes by weight, orbit size and fixing-tuple count.
 The [tables of occupied triples](MatchingSpectrum.md) list all possible sizes and fixing counts at each weight.
 The [cross-weight classification](SizeCoincidences.md) groups the weights giving the same numerical orbit size or fixing count.
+The [normalized parameters](EffectiveTuples.md) distinguish actual maps and count the distinct maps fixing each vector.
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
