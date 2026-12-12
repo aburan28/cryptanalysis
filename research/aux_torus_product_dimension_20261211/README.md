@@ -1,6 +1,6 @@
 # Auxiliary-torus product-dimension audit
 
-**Status:** draft research PR; no PCC-verified claim  
+**Status:** artifacts complete; draft PR #2625, unmerged; no PCC-verified claim  
 **Branch:** `kimi/aux-torus-product-dimension-20261211`  
 **Primary benchmark:** NIST P-256, full prime-order group, uniform unknown scalar
 
@@ -18,9 +18,11 @@ The work separates three claims:
 
 - `REPORT.md`: scoped research note and closest prior work.
 - `COST_BARRIER.svg`: explanatory proof/cost diagram.
-- `REPORT.pdf`: report including the diagram.
+- `REPORT.pdf`: concise three-page report including the vector diagram.
+- `render_report.py`: deterministic, ASCII-safe PDF builder.
 - `suite/examples/aux_torus_product_dimension.rs`: dependency-free Rust reproduction and six unit controls.
 - `rust-results.txt`: deterministic output from the release build.
+- `VALIDATION.md`: exact commands, final results, corrected failures, and PDF visual-inspection record.
 - `SHA256SUMS`: evidence hashes.
 
 ## Validation
