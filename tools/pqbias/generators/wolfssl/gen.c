@@ -52,12 +52,12 @@ typedef struct {
 } param_t;
 
 static const param_t PARAMS[] = {
-    { "ML-KEM-512",  1, WC_ML_KEM_512,  800, 1632,    0 },
-    { "ML-KEM-768",  1, WC_ML_KEM_768, 1184, 2400,    0 },
-    { "ML-KEM-1024", 1, WC_ML_KEM_1024,1568, 3168,    0 },
-    { "ML-DSA-44",   0, WC_ML_DSA_44,  1312, 2560, 2420 },
-    { "ML-DSA-65",   0, WC_ML_DSA_65,  1952, 4032, 3309 },
-    { "ML-DSA-87",   0, WC_ML_DSA_87,  2592, 4896, 4627 },
+    {"ML-KEM-512", 1, WC_ML_KEM_512, 800, 1632, 0},
+    {"ML-KEM-768", 1, WC_ML_KEM_768, 1184, 2400, 0},
+    {"ML-KEM-1024", 1, WC_ML_KEM_1024, 1568, 3168, 0},
+    {"ML-DSA-44", 0, WC_ML_DSA_44, 1312, 2560, 2420},
+    {"ML-DSA-65", 0, WC_ML_DSA_65, 1952, 4032, 3309},
+    {"ML-DSA-87", 0, WC_ML_DSA_87, 2592, 4896, 4627},
 };
 #define NPARAMS (sizeof(PARAMS) / sizeof(PARAMS[0]))
 
