@@ -12,6 +12,7 @@ The [fixed-permutation identity](PermutationBurnside.md) counts invariant diagon
 The [full-support coefficient](FixedFull.md) depends on the permutation of the three perfect matchings.
 The [formula for each support](FixedMasks.md) gives the entire polynomial by counting complete pairs of opposite edges.
 The [five explicit polynomials](FivePolynomials.md) give all coefficients by vertex cycle type.
+For the alternating group, see the [even-permutation orbit polynomial](EvenOrbits.md).
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
