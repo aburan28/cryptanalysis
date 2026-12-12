@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Count individual vectors belonging to split orbits by support size in Lean (Codex, started 2026-12-12, branch codex/chebyshev-split-vectors, stacked on PR #2632).
 - [x] Characterize orbit splitting by the support graph and opposite products in Lean (Codex, started 2026-12-12, branch codex/chebyshev-split-criterion, PR #2632, follows #2631).
 - [x] Prove the orbit splitting criterion and counts for the alternating group in Lean (Codex, started 2026-12-12, branch codex/chebyshev-orbit-splitting, PR #2631, follows #2630).
 - [x] Count orbits under even vertex permutations and diagonal rescaling in Lean (Codex, started 2026-12-12, branch codex/chebyshev-even-orbits, PR #2630, follows #2629).
