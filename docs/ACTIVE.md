@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Prove the orbit splitting criterion and counts for the alternating group in Lean (Codex, started 2026-12-12, branch codex/chebyshev-orbit-splitting, stacked on PR #2630).
+- [x] Prove the orbit splitting criterion and counts for the alternating group in Lean (Codex, started 2026-12-12, branch codex/chebyshev-orbit-splitting, PR #2631, follows #2630).
 - [x] Count orbits under even vertex permutations and diagonal rescaling in Lean (Codex, started 2026-12-12, branch codex/chebyshev-even-orbits, PR #2630, follows #2629).
 - [x] Evaluate the five fixed-class support polynomials by vertex cycle type in Lean (Codex, started 2026-12-12, branch codex/chebyshev-five-polynomials, PR #2629, follows #2628).
 - [x] Count invariant diagonal classes on every support mask in Lean (Codex, started 2026-12-12, branch codex/chebyshev-fixed-masks, PR #2628, follows #2627).
