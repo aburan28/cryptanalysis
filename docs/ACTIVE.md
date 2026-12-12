@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Prove the weighted Burnside formula separately for each vertex permutation in Lean (Codex, started 2026-12-11, branch codex/chebyshev-permutation-burnside, PR #2620, follows #2619).
 - [x] Prove weighted Burnside and the orbit enumerator identity in Lean (Codex, started 2026-12-11, branch codex/chebyshev-weighted-burnside, PR #2619, follows #2618).
 - [ ] Register the M31/E2/M61 lab curves and the new S59 fixture in the IC curve registry with complete ecdb-schema evidence packages (OpenCode, started 2026-12-11, branch research/ecdb-lab-curve-registry-20261211, PR #2626): four entries added to experiments/ic-candidate-catalog/curves.yaml with mirror-lock.json update and a paired crypto mirror PR; EC1 identities minted with the recipe verified in-run against the s56 UID; evidence directory experiments/ecdb-lab-curve-packages-20261211/; checked by experiments/ic-candidate-catalog/validate_semantics.py and the committed Rust cross-check log [pcc:unverified]
 - [x] Launch 2× RTX 5090 RunPod contributor workers for ECC2K-130 DP into the local NAS endpoint (OpenCode, started 2026-12-11, branch ops/runpod-5090-contrib-20261211, PR #2624): runs 40132/40133 on SECURE EUR-IS-2, ~14 B it/s each, KAT 48/48, DP + checkpoints landing in the gateway SQLite and NAS archive; receipt in ecc2k130/runner/research/production/2026-12-11-runpod-5090-contrib-launch.json
