@@ -27,5 +27,18 @@ reproduces to 0.11% on replay because `ic bench` prices counters by a
 per-run nanosecond calibration, every counter bitwise. Raw data S3 upload
 blocked: no `aws` CLI in the container (sha256 pins in the record).
 
+Coordinate-input evaluator (AGENTS.md §2): `validation/eval_point.py`
+defines `eval_point(E, G, Q)` over `ic bench --prime-curve ... --target-point
+QX,QY` (the runner plants nothing, accepts `k` only if `[k]G = Q`, and runs
+the matched rho on that same `Q`), checks `[k]G = Q` again with its own
+arithmetic, and `--exhaust` runs every nonzero scalar of the 10-bit
+P-256-shaped control curve (p = 1019, n = 977, ℓ = 13, size 24, m = 2,
+16 rho runs per query) through both arms: 976/976 scalars solved by each arm (0 failures); geometric-mean S 54.7 (baseline) vs 80.0 (lead), 15.9 vs 23.3 over the same-target matched rho, S ratio baseline/lead 0.683, hit rate 0.73 vs 0.69, 314 s wall, binary sha256 6a80f3b8…
+(`validation/eval_point_exhaustive.json`). Research-gate status of the claim:
+see `docs/ACTIVE.md`, "Blocked / questions" (the claim was minted before the
+evaluator existed).
+
 Files: `SUMMARY.md`, `verdict.json` (runner output), `lead-sweep-phase1.svg|png`
-(paired repeats), `validation/` (validator report, script, byte-identical raw copies).
+(paired repeats, PNG a 64-colour palette under the store threshold),
+`validation/` (validator report, script, byte-identical raw copies,
+`eval_point.py`, `eval_point_exhaustive.json`).

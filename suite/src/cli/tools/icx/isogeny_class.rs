@@ -312,7 +312,8 @@ pub fn run(args: &IsogenyClassArgs) -> Result<Value, String> {
                   "ell_bound": args.ell_bound,
                   "split": census.horizontal_primes().map(|c| json!({"ell": c.ell, "eigenvalues": c.eigenvalues})).collect::<Vec<_>>(),
                   "inert": census.primes.iter().filter(|c| c.kronecker == -1).map(|c| c.ell).collect::<Vec<_>>(),
-                  "ramified_or_vertical": census.primes.iter().filter(|c| c.kronecker == 0).map(|c| json!({"ell": c.ell, "ell_squared_divides_disc": c.ell_squared_divides_disc})).collect::<Vec<_>>()},
+                  "ramified_or_vertical": census.primes.iter().filter(|c| c.kronecker == 0).map(|c| json!({"ell": c.ell, "ell_squared_divides_disc": c.ell_squared_divides_disc,
+                        "volcano": c.volcano.as_ref().map(|v| serde_json::to_value(v).unwrap_or(Value::Null))})).collect::<Vec<_>>()},
         "neighbours": neighbours,
         "controls": controls,
         "exact_yield": {"note": "decomposable targets by exhaustive lookup; identity_mismatches must be 0 (transport-invariance lemma)",
@@ -357,6 +358,21 @@ pub fn display(report: &Value) {
                 .join(" "))
             .unwrap_or_default()
     );
+    for r in c["ramified_or_vertical"].as_array().into_iter().flatten() {
+        if let Some(v) = r.get("volcano").filter(|v| !v.is_null()) {
+            println!(
+                "ell = {} divides D to the power {}: {}-volcano height {}, crater edges {}, rational subgroups {}, level {} (horizontal from E0: {})",
+                s(&r["ell"]),
+                s(&v["v_ell_disc"]),
+                s(&r["ell"]),
+                s(&v["height"]),
+                1 + v["kronecker_core"].as_i64().unwrap_or(0),
+                s(&v["rational_subgroups"]),
+                s(&v["level"]),
+                s(&v["horizontal_here"])
+            );
+        }
+    }
     println!(
         "model(E0): a=-3 reachable {}   smallest |a| {}   2-torsion {}",
         s(&i["model"]["a_minus_3_model"]),

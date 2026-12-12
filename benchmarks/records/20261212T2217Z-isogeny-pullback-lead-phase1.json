@@ -331,56 +331,56 @@
   "raw": [
     {
       "bytes": 31251,
-      "path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/results/lead-sweep/20261212T221245Z-phase1/cells/bench-prime-16/baseline.json",
+      "path": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/raw/bench-prime-16-baseline.json",
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/95/95b3b177e603f1d962bf7cfa0a12da3ae512817ff1c14d8c40e0924a0a1ce81c",
       "sha256": "95b3b177e603f1d962bf7cfa0a12da3ae512817ff1c14d8c40e0924a0a1ce81c",
       "uploaded": false
     },
     {
       "bytes": 28498,
-      "path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/results/lead-sweep/20261212T221245Z-phase1/cells/bench-prime-16/lead-m2.json",
+      "path": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/raw/bench-prime-16-lead-m2.json",
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/47/47c64a66b9d6007cbc2a6bc458882be4c88ed6d29d62519d1afe670854d3cfb0",
       "sha256": "47c64a66b9d6007cbc2a6bc458882be4c88ed6d29d62519d1afe670854d3cfb0",
       "uploaded": false
     },
     {
       "bytes": 28474,
-      "path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/results/lead-sweep/20261212T221245Z-phase1/cells/bench-prime-16/lead-m3.json",
+      "path": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/raw/bench-prime-16-lead-m3.json",
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/06/06afd22904a6604fdddb701be4183736a2206221e215d7f4cf66249c149c249c",
       "sha256": "06afd22904a6604fdddb701be4183736a2206221e215d7f4cf66249c149c249c",
       "uploaded": false
     },
     {
       "bytes": 31385,
-      "path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/results/lead-sweep/20261212T221245Z-phase1/cells/bench-prime-18/baseline.json",
+      "path": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/raw/bench-prime-18-baseline.json",
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/48/48e7749200799dc8df78be6342bb440a8ebe4c1f3f6dfd93be07cb723e5ca873",
       "sha256": "48e7749200799dc8df78be6342bb440a8ebe4c1f3f6dfd93be07cb723e5ca873",
       "uploaded": false
     },
     {
       "bytes": 28653,
-      "path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/results/lead-sweep/20261212T221245Z-phase1/cells/bench-prime-18/lead-m2.json",
+      "path": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/raw/bench-prime-18-lead-m2.json",
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/95/95219a9c92b5a4fd2669712679718ef7b5106421987602c59d8645722cd0dd59",
       "sha256": "95219a9c92b5a4fd2669712679718ef7b5106421987602c59d8645722cd0dd59",
       "uploaded": false
     },
     {
       "bytes": 28565,
-      "path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/results/lead-sweep/20261212T221245Z-phase1/cells/bench-prime-18/lead-m3.json",
+      "path": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/raw/bench-prime-18-lead-m3.json",
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7d/7d82aff521871224eed148d9b59f14421f7e1fef138556b1a5052636ad833aba",
       "sha256": "7d82aff521871224eed148d9b59f14421f7e1fef138556b1a5052636ad833aba",
       "uploaded": false
     },
     {
       "bytes": 7027,
-      "path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/results/lead-sweep/20261212T221245Z-phase1/verdict.json",
+      "path": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/raw/verdict.json",
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0e/0e2407f37876f90fb6b4196e6b7fa20c0b0612b96f9e6b132fa4186543197c5d",
       "sha256": "0e2407f37876f90fb6b4196e6b7fa20c0b0612b96f9e6b132fa4186543197c5d",
       "uploaded": false
     },
     {
       "bytes": 10307,
-      "path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/results/lead-sweep/20261212T221245Z-phase1/manifest.json",
+      "path": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/raw/manifest.json",
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bc/bc5d5de288bc9c6c18c0fac4cabd678ac265f13b02064387adc5c92209643041",
       "sha256": "bc5d5de288bc9c6c18c0fac4cabd678ac265f13b02064387adc5c92209643041",
       "uploaded": false
@@ -401,5 +401,6 @@
   "slug": "isogeny-pullback-lead-phase1",
   "status": "measured",
   "summary": "isogeny-pullback vs prime-abscissa, phase 1: S ratio baseline/lead 0.72-0.78 (m=2), 0.59-0.64 (m=3); hit-rate ratio 0.90, 0.94 at m=2; registry gate FAIL; raw upload blocked (no aws CLI) [pcc:unverified]",
-  "validation": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/validator_report.json"
+  "validation": "benchmarks/20261212-isogeny-pullback-lead-phase1/validation/validator_report.json",
+  "notes": []
 }

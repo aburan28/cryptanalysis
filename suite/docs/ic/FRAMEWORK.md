@@ -873,6 +873,16 @@ target by target and writes those commands.  The walk is priced inside `S`
 base's cost); `ell` defaults to the smallest split prime, and a cofactor
 other than one is refused.
 
+`ic bench --prime-curve ... --target-point QX,QY` is the coordinate-input
+evaluator of AGENTS.md §2 for the prime regime: the runner plants nothing,
+no stage sees a scalar, the recovered `k` is accepted only if `[k]G = Q`
+(`Expected::Coordinates` in `run_pipeline_with`), and the matched rho
+reference runs its `--rho-runs` walks on that same `Q`, so `vs rho` is
+same-target.  A point off the curve or outside the prime-order group is
+refused; one repeat.  `benchmarks/20261212-isogeny-pullback-lead-phase1/
+validation/eval_point.py` wraps it as `eval_point(E, G, Q)` and runs every
+nonzero scalar of a 10-bit control curve through both arms.
+
 ### Hashed-affine / hashed-tensor
 
 `hashed-affine` is the union of `slots` independent affine-hashed bases

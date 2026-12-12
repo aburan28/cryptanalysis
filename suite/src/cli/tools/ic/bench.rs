@@ -46,7 +46,9 @@ use crate::cryptanalysis::ic_framework::solvers::{
 use crate::cryptanalysis::ic_framework::stages::{
     DecompositionOracle, FactorBaseBuilder, InstanceCtx, Params, Targets,
 };
-use crate::cryptanalysis::ic_framework::{format_markdown, run_pipeline, PipelineSpec, RunReport};
+use crate::cryptanalysis::ic_framework::{
+    format_markdown, run_pipeline, run_pipeline_with, Expected, PipelineSpec, RunReport,
+};
 
 #[derive(Args, Clone)]
 pub struct BenchArgs {
@@ -74,6 +76,13 @@ pub struct BenchArgs {
     /// any named toy curve, where `--bits` would draw a random one.
     #[arg(long, conflicts_with_all = ["bits", "char2_degree", "koblitz_degree", "fp2_bits"])]
     pub prime_curve: Option<String>,
+    /// The target `QX,QY` whose logarithm to recover, given by its
+    /// coordinates alone (the coordinate-input evaluator
+    /// `eval_point(E, G, Q)` of AGENTS.md §2): nothing is planted, the
+    /// pipeline never sees a scalar, and the answer `k` is verified by
+    /// `[k]G = Q`.  Needs `--prime-curve`; one repeat.
+    #[arg(long, requires = "prime_curve")]
+    pub target_point: Option<String>,
     /// Largest cofactor a random binary curve may have.  The boundary
     /// ladders use 8, so `S = ops / sqrt(r)` is taken over a subgroup
     /// close to the whole group, as on every ledger row; a larger bound
@@ -384,6 +393,30 @@ fn parse_prime_curve(spec: &str) -> Result<PrimeInstance, String> {
     })
 }
 
+/// `QX,QY` on the instance curve, in the prime-order group.
+fn parse_target_point(inst: &PrimeInstance, spec: &str) -> Result<PrimePoint, String> {
+    let parts: Vec<u64> = spec
+        .split(',')
+        .map(|t| {
+            t.trim()
+                .parse::<u64>()
+                .map_err(|e| format!("--target-point `{spec}`: {e}"))
+        })
+        .collect::<Result<_, _>>()?;
+    if parts.len() != 2 {
+        return Err("--target-point takes QX,QY".into());
+    }
+    let q = PrimePoint::affine(parts[0], parts[1]);
+    if !inst.curve.is_on_curve(q) {
+        return Err("--target-point: Q is not on the curve".into());
+    }
+    let mut ops = GroupOps::default();
+    if !inst.curve.mul(&mut ops, q, inst.r).infinity {
+        return Err("--target-point: [r]Q ≠ O, so Q is outside the prime-order group".into());
+    }
+    Ok(q)
+}
+
 /// The logarithm a configuration's `rep`-th repeat plants.
 fn planted_log(seed: u64, rep: usize, r: u64) -> u64 {
     1 + (seed.wrapping_add(rep as u64 * 0x9E37)) % (r - 1)
@@ -422,9 +455,12 @@ struct RhoReference {
 }
 
 /// `runs` rho runs of one walk on the configurations' planted
-/// logarithms.  `walk(target, planted, seed, max_steps)` runs one; the
-/// seeds and targets are the same for every walk, so two references on
-/// one instance are paired.
+/// logarithms, or, with `explicit` (the `--target-point` evaluator), on
+/// that one target every time, so the reference is same-target.
+/// `walk(target, planted, seed, max_steps)` runs one; the seeds and
+/// targets are the same for every walk, so two references on one
+/// instance are paired.  A run on an explicit target is verified by
+/// `[k]G = Q` and records the recovered `k` as its `planted` field.
 ///
 /// The runs are independent (each has its own seed and target), so with
 /// `threads > 1` they run concurrently and are collected in run order:
@@ -438,6 +474,7 @@ fn rho_reference_for<G: CountedGroup + Sync>(
     repeats: usize,
     runs: usize,
     threads: usize,
+    explicit: Option<G::Elt>,
     walk: impl Fn(G::Elt, u64, u64, u64) -> RhoResult + Sync,
 ) -> Option<RhoReference>
 where
@@ -449,17 +486,22 @@ where
     }
     let max_steps = (generic_floor_ops(r as f64, 1.0) * 64.0) as u64 + 4096;
     let one = |k: usize| {
-        let planted = planted_log(seed, k % repeats.max(1), r);
         let mut ops = GroupOps::default();
-        let target = g.mul(&mut ops, generator, planted);
+        let (planted, target) = match explicit {
+            Some(q) => (None, q),
+            None => {
+                let pl = planted_log(seed, k % repeats.max(1), r);
+                (Some(pl), g.mul(&mut ops, generator, pl))
+            }
+        };
         let run_seed = seed ^ (0x5248_4F00 + k as u64);
         (
             planted,
             run_seed,
-            walk(target, planted, run_seed, max_steps),
+            walk(target, planted.unwrap_or(0), run_seed, max_steps),
         )
     };
-    let results: Vec<(u64, u64, RhoResult)> = if threads > 1 {
+    let results: Vec<(Option<u64>, u64, RhoResult)> = if threads > 1 {
         rayon::ThreadPoolBuilder::new()
             .num_threads(threads)
             .build()
@@ -473,14 +515,23 @@ where
     for (planted, run_seed, res) in results {
         method = res.method.clone();
         automorphisms = res.automorphisms;
+        let verified = res.verified
+            && match (planted, explicit) {
+                (Some(pl), _) => res.recovered == Some(pl),
+                (None, Some(q)) => res.recovered.is_some_and(|k| {
+                    let mut scratch = GroupOps::default();
+                    g.mul(&mut scratch, generator, k) == q
+                }),
+                (None, None) => false,
+            };
         per_run.push(RhoRun {
-            planted,
+            planted: planted.or(res.recovered).unwrap_or(0),
             seed: run_seed,
             s: res.s,
             s_walk: res.s_walk,
             steps: res.steps,
             steps_over_expected: res.steps_over_expected,
-            verified: res.verified && res.recovered == Some(planted),
+            verified,
         });
     }
     let s: Vec<f64> = per_run.iter().map(|r| r.s).collect();
@@ -524,6 +575,7 @@ fn matched_rho(
     repeats: usize,
     runs: usize,
     threads: usize,
+    explicit_prime_target: Option<PrimePoint>,
 ) -> RhoReferences {
     match instance {
         Instance::Prime(i) => {
@@ -537,6 +589,7 @@ fn matched_rho(
                     repeats,
                     runs,
                     threads,
+                    explicit_prime_target,
                     |t, _, s, cap| rho_reference_negation(g, gen, t, r, s, cap),
                 ),
                 plain: rho_reference_for(
@@ -547,6 +600,7 @@ fn matched_rho(
                     repeats,
                     runs,
                     threads,
+                    explicit_prime_target,
                     |t, _, s, cap| rho_reference(g, gen, t, r, s, cap),
                 ),
                 candidates: Vec::new(),
@@ -556,10 +610,10 @@ fn matched_rho(
         Instance::Fp2(i) => {
             let (g, gen, r) = (&i.curve, i.generator, i.r);
             RhoReferences {
-                matched: rho_reference_for(g, gen, r, seed, repeats, runs, threads, |t, _, s, cap| {
+                matched: rho_reference_for(g, gen, r, seed, repeats, runs, threads, None, |t, _, s, cap| {
                     rho_reference_negation(g, gen, t, r, s, cap)
                 }),
-                plain: rho_reference_for(g, gen, r, seed, repeats, runs, threads, |t, _, s, cap| {
+                plain: rho_reference_for(g, gen, r, seed, repeats, runs, threads, None, |t, _, s, cap| {
                     rho_reference(g, gen, t, r, s, cap)
                 }),
                 candidates: Vec::new(),
@@ -570,11 +624,11 @@ fn matched_rho(
             let bg = BinaryGroup(&i.fast);
             let (gen, r) = (i.generator, i.r);
             let negation =
-                rho_reference_for(&bg, gen, r, seed, repeats, runs, threads, |t, _, s, cap| {
+                rho_reference_for(&bg, gen, r, seed, repeats, runs, threads, None, |t, _, s, cap| {
                     rho_reference_negation(&bg, gen, t, r, s, cap)
                 });
             let plain =
-                rho_reference_for(&bg, gen, r, seed, repeats, runs, threads, |t, _, s, cap| {
+                rho_reference_for(&bg, gen, r, seed, repeats, runs, threads, None, |t, _, s, cap| {
                     rho_reference(&bg, gen, t, r, s, cap)
                 });
             if i.koblitz.is_none() {
@@ -593,6 +647,7 @@ fn matched_rho(
                 repeats,
                 runs,
                 threads,
+                None,
                 |t, planted, s, _| {
                     signed_frobenius_rho(i, t, planted, s)
                         .expect("a Koblitz instance carries its curve")
@@ -640,12 +695,25 @@ fn run_prime(
             ))
         }
     };
+    let explicit_target = args
+        .target_point
+        .as_deref()
+        .map(|s| parse_target_point(inst, s))
+        .transpose()?;
+    if explicit_target.is_some() && args.repeats > 1 {
+        return Err("--target-point names one target; use --repeats 1".into());
+    }
     let mut out = Vec::new();
     for rep in 0..args.repeats.max(1) {
         let mut ops = GroupOps::default();
         let g = inst.generator_point();
-        let planted = planted_log(spec.seed, rep, inst.r);
-        let q = inst.curve.mul(&mut ops, g, planted);
+        let (expected, q) = match explicit_target {
+            Some(q) => (Expected::Coordinates, q),
+            None => {
+                let planted = planted_log(spec.seed, rep, inst.r);
+                (Expected::Planted(planted), inst.curve.mul(&mut ops, g, planted))
+            }
+        };
         let ctx = InstanceCtx {
             group: &inst.curve,
             generator: g,
@@ -676,8 +744,8 @@ fn run_prime(
                 ))
             }
         };
-        out.push(run_pipeline(
-            &ctx, &spec, base, oracle, planted, calib, rho_s,
+        out.push(run_pipeline_with(
+            &ctx, &spec, base, oracle, expected, calib, rho_s,
         )?);
     }
     Ok(out)
@@ -1501,12 +1569,17 @@ pub fn run(args: BenchArgs, json_only: bool) -> Result<Value, String> {
     let started = std::time::Instant::now();
     // The method boundary on this instance, before any configuration:
     // every row's `vs rho` is its S over the matched reference's mean.
+    let explicit_prime_target = match (&instance, args.target_point.as_deref()) {
+        (Instance::Prime(i), Some(spec)) => Some(parse_target_point(i, spec)?),
+        _ => None,
+    };
     let references = matched_rho(
         &instance,
         args.seed,
         args.repeats,
         args.rho_runs,
         resolve_threads(args.threads),
+        explicit_prime_target,
     );
     let rho = &references.matched;
     let rho_s = rho.as_ref().filter(|r| r.all_verified).map(|r| r.mean_s);
@@ -1639,6 +1712,34 @@ mod tests {
     fn check(regime: &str, flags: &[&str]) -> Checked {
         let a = args(flags);
         check_config(&one(&a), &a, regime, &listing())
+    }
+
+    /// `--target-point` is the coordinate-input evaluator: the runner
+    /// plants nothing, the answer is checked by `[k]G = Q`, and a point
+    /// off the curve or outside the group is refused.
+    #[test]
+    fn coordinate_target_is_solved_without_a_planted_scalar() {
+        let inst = parse_prime_curve("1019,1016,15,977,2,400").unwrap();
+        let g = inst.generator_point();
+        let mut ops = GroupOps::default();
+        let k = 613;
+        let q = inst.curve.mul(&mut ops, g, k);
+        let mut spec = PipelineSpec {
+            factor_base: "prime-abscissa".into(),
+            oracle: "mitm".into(),
+            targets: Targets::Walk,
+            max_trials: 200_000,
+            seed: 7,
+            ..Default::default()
+        };
+        spec.factor_base_params.set("size", "24");
+        let a = args(&["--prime-curve", "1019,1016,15,977,2,400", "--target-point", &format!("{},{}", q.x, q.y)]);
+        let rows = run_prime(&inst, &spec, &a, &Calibration::default(), None).unwrap();
+        assert_eq!(rows.len(), 1);
+        assert!(rows[0].verified, "[k]G = Q did not hold for the recovered k");
+        assert_eq!(rows[0].recovered, Some(k));
+        assert!(parse_target_point(&inst, "1,1").is_err(), "a point off the curve is refused");
+        assert!(parse_target_point(&inst, "1019,2").is_err());
     }
 
     #[test]

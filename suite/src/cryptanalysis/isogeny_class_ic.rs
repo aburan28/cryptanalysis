@@ -795,6 +795,29 @@ pub struct PrimeCensus {
     /// Frobenius eigenvalues mod `ℓ` (roots of `λ² − tλ + p`), when split
     /// or ramified.
     pub eigenvalues: Vec<u64>,
+    /// Where `E` sits on its `ℓ`-volcano, for `ℓ² | D` (height ≥ 1).
+    /// `None` when `ℓ² ∤ D` (no vertical edges at `ℓ`).
+    pub volcano: Option<VolcanoLevel>,
+}
+
+/// The level of `E` on an `ℓ`-volcano of height ≥ 1 (`ℓ² | D_π`).  The
+/// Frobenius discriminant alone fixes the height `⌊v_ℓ(D_π)/2⌋` and the
+/// crater shape `1 + (D_K/ℓ)`, not the level: the level is read off the
+/// number of `F_p`-rational `ℓ`-subgroups (`1` on the floor, whose one
+/// edge ascends; `ℓ + 1` on the crater or an interior level).  Counted
+/// here for `ℓ = 3` only, where a rational 3-subgroup is a rational root
+/// of `ψ_3`; other `ℓ` stay `unclassified`.
+#[derive(Clone, Debug, Serialize)]
+pub struct VolcanoLevel {
+    pub v_ell_disc: u32,
+    pub height: u32,
+    /// `(D_π / ℓ^{2·height}  over  ℓ)`: the crater has `1 + this` horizontal edges.
+    pub kronecker_core: i32,
+    pub rational_subgroups: Option<u64>,
+    /// `floor`, `crater`, `crater-or-interior`, `unclassified` or `unexpected`.
+    pub level: &'static str,
+    /// Horizontal `ℓ`-isogenies from `E` itself, when the level is known.
+    pub horizontal_here: Option<u32>,
 }
 
 impl ClassData {
@@ -861,6 +884,11 @@ pub fn class_census(e: &Curve, order: Option<u128>, ell_bound: u64) -> Result<Cl
                 }
             }
             let horizontal = if ell_sq { 0 } else { (1 + kron) as u32 };
+            let volcano = if ell_sq {
+                Some(volcano_level(e, disc, ell)?)
+            } else {
+                None
+            };
             primes.push(PrimeCensus {
                 ell,
                 kronecker: kron,
@@ -868,6 +896,7 @@ pub fn class_census(e: &Curve, order: Option<u128>, ell_bound: u64) -> Result<Cl
                 divides_order,
                 horizontal_degree: horizontal,
                 eigenvalues: eig,
+                volcano,
             });
         }
         ell += 2;
@@ -885,6 +914,57 @@ pub fn class_census(e: &Curve, order: Option<u128>, ell_bound: u64) -> Result<Cl
         fundamental_disc,
         conductor_search_bound: bound,
         primes,
+    })
+}
+
+/// The number of `F_p`-rational subgroups of order 3 of `E`: a 3-subgroup
+/// `{O, P, −P}` is rational iff `x(P) ∈ F_p`, so this is the number of
+/// roots of `ψ_3` in `F_p`, `deg gcd(ψ_3, x^p − x)`.
+pub fn rational_3_subgroups(e: &Curve) -> Result<u64, String> {
+    let r = PolyRing { f: e.f };
+    let divs = division_polynomials(e, 3);
+    let psi3 = r.monic(&divs[3])?;
+    let x = PolyRing::x();
+    let xp = r.powmod(&x, e.f.p as u128, &psi3)?;
+    let g = r.gcd(&r.sub(&xp, &x), &psi3)?;
+    Ok(PolyRing::degree(&g).unwrap_or(0) as u64)
+}
+
+/// [`VolcanoLevel`] of `E` at an odd prime `ℓ` with `ℓ² | disc`.
+fn volcano_level(e: &Curve, disc: i128, ell: u64) -> Result<VolcanoLevel, String> {
+    let l = ell as i128;
+    let mut v = 0u32;
+    let mut core = disc;
+    while core.rem_euclid(l) == 0 {
+        core /= l;
+        v += 1;
+    }
+    let height = v / 2;
+    // D_K-side part: strip exactly 2·height powers (one ℓ may remain when v is odd).
+    let mut dk_side = disc;
+    for _ in 0..2 * height {
+        dk_side /= l;
+    }
+    let kronecker_core = jacobi(dk_side, ell as u128);
+    let rational_subgroups = if ell == 3 {
+        Some(rational_3_subgroups(e)?)
+    } else {
+        None
+    };
+    let (level, horizontal_here) = match rational_subgroups {
+        None => ("unclassified", None),
+        Some(1) => ("floor", Some(0)),
+        Some(c) if c == ell + 1 && height == 1 => ("crater", Some((1 + kronecker_core) as u32)),
+        Some(c) if c == ell + 1 => ("crater-or-interior", None),
+        Some(_) => ("unexpected", None),
+    };
+    Ok(VolcanoLevel {
+        v_ell_disc: v,
+        height,
+        kronecker_core,
+        rational_subgroups,
+        level,
+        horizontal_here,
     })
 }
 
@@ -1632,6 +1712,64 @@ mod tests {
     #[test]
     fn point_count_matches_brute_force() {
         let (_, _) = small_curve();
+    }
+
+    /// S59 (p = 2^58 − 27, prime order): `v_3(D_π) = 2` and `D_π/9 ≡ 1 (mod 3)`,
+    /// so 3 splits in `K` and the 3-volcano has height one with a two-edge
+    /// crater; the census must find exactly one rational 3-subgroup, i.e.
+    /// S59 on the floor: its one 3-isogeny ascends and no horizontal
+    /// 3-isogeny leaves S59 itself.
+    #[test]
+    fn s59_sits_on_the_floor_of_its_height_one_3_volcano() {
+        let p = 288_230_376_151_711_813u64;
+        let e = Curve::new(p, p - 3, 45).unwrap();
+        let census = class_census(&e, Some(288_230_376_812_331_673u128), 3).unwrap();
+        let three = &census.primes[0];
+        assert_eq!(three.ell, 3);
+        assert!(three.ell_squared_divides_disc);
+        let v = three.volcano.as_ref().expect("3² | D gives a volcano level");
+        assert_eq!((v.v_ell_disc, v.height, v.kronecker_core), (2, 1, 1));
+        assert_eq!(v.rational_subgroups, Some(1));
+        assert_eq!((v.level, v.horizontal_here), ("floor", Some(0)));
+    }
+
+    /// Over small fields both levels occur: every curve with `9 | D_π` has
+    /// one rational 3-subgroup (floor) or four (crater/interior), and the
+    /// gcd count matches evaluating `ψ_3` at every `x ∈ F_p`.
+    #[test]
+    fn three_volcano_levels_match_brute_force_over_small_fields() {
+        let (mut floors, mut craters) = (0, 0);
+        for p in [67u64, 79, 103, 127, 151, 163, 199, 211, 223, 271] {
+            for a in 1..p {
+                for b in 1..p {
+                    let Ok(e) = Curve::new(p, a, b) else { continue };
+                    let Some(n) = e.point_count() else { continue };
+                    let t = p as i128 + 1 - n as i128;
+                    let d = t * t - 4 * p as i128;
+                    if d.rem_euclid(9) != 0 || n % 3 == 0 {
+                        continue;
+                    }
+                    let census = class_census(&e, Some(n), 3).unwrap();
+                    let v = census.primes[0].volcano.as_ref().unwrap();
+                    // brute force: a 3-subgroup {O, P, −P} is Galois-stable iff
+                    // x(P) ∈ F_p (P itself may live on the twist), i.e. iff
+                    // ψ_3(x) = 0 has that root in F_p: evaluate ψ_3 at every x.
+                    let r = PolyRing { f: e.f };
+                    let psi3 = division_polynomials(&e, 3)[3].clone();
+                    let brute = (0..p).filter(|&x| r.eval(&psi3, x) == 0).count() as u64;
+                    assert_eq!(v.rational_subgroups, Some(brute), "p={p} a={a} b={b}");
+                    match v.level {
+                        "floor" => floors += 1,
+                        "crater" | "crater-or-interior" => craters += 1,
+                        other => panic!("unexpected level {other} at p={p} a={a} b={b}"),
+                    }
+                    if floors > 0 && craters > 0 && floors + craters > 12 {
+                        return;
+                    }
+                }
+            }
+        }
+        assert!(floors > 0 && craters > 0, "floors {floors} craters {craters}");
     }
 
     #[test]
