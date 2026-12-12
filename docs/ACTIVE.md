@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Give a direct splitting criterion for matching classes and count individual vectors in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-criterion, stacked on PR #2642).
 - [x] Count orbits preserving one perfect matching and prove the reflection quotient in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-orbits, PR #2642, follows #2641).
 - [x] Count joint classes by Klein multiplicity and derive rotation and reflection fixed sets in Lean (Codex, started 2026-12-12, branch codex/chebyshev-klein-fixed, PR #2641, follows #2640).
 - [x] Classify the refinement from joint orbits to Klein classes and count vectors by multiplicity in Lean (Codex, started 2026-12-12, branch codex/chebyshev-klein-refinement, PR #2640, follows #2638).
