@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Classify maximal Klein and matching orbits and their common kernel in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-extrema, PR #2645, follows #2644).
 - [x] Prove Klein and matching orbit sizes and fixing tuple counts in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-sizes, PR #2644, follows #2643).
 - [x] Give a direct splitting criterion for matching classes and count individual vectors in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-criterion, PR #2643, follows #2642).
 - [x] Count orbits preserving one perfect matching and prove the reflection quotient in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-orbits, PR #2642, follows #2641).

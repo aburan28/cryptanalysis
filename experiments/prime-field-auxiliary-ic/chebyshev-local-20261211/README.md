@@ -25,6 +25,7 @@ The [fixed Klein classes](KleinFixed.md) give joint orbit counts and the rotatio
 The [orbits preserving one perfect matching](MatchingOrbits.md) are the reflection quotient of the Klein classes.
 The [direct matching test](MatchingCriterion.md) uses support and product equalities to distinguish singletons from pairs.
 The [Klein and matching orbit sizes](MatchingSizes.md) give exact vector counts and the number of permutation-and-scale tuples fixing each vector.
+The [largest Klein and matching orbits](MatchingExtrema.md) classify and count all vectors whose stabilizer equals the common kernel.
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
