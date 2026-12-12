@@ -101,6 +101,77 @@ about `1.45e10` counted modular multiplications.
 The degree-by-degree deficits for `N = 16` were `37, 93, 162, 210, 210`; for
 `N = 32` they were `56, 176, 385, 627`.
 
+## Laurent-tower comparison (2026-12-12)
+
+The Laurent coordinates are
+
+```text
+u_i = (z_i + z_i^-1)/2.
+```
+
+For `N = 2^s`, each root-of-unity variable is represented by a backward
+squaring tower
+
+```text
+y_0 = 1,     y_{j-1} = y_j^2  (j = 1..s),     z = y_s.
+```
+
+For `m = 2`, the cleared Semaev equation is
+
+```text
+F = 16*z1^2*z2^2*S3((z1+z1^-1)/2, (z2+z2^-1)/2, xR).
+```
+
+It has bidegree `(4,4)`, total degree 8, and 25 terms for a generic target.
+The tower has the same variable count as the Chebyshev-`u` tower,
+`n = 2(s+1)`, but the membership quotient has dimension `N^2`, not
+`h^2` with `h ~ N/2`.
+
+An unsuccessful target (`xR = 1` on `y^2 = x^3 + 3*x + 7` over `F_191`, with
+`11` a nonsquare) gave the following profiles:
+
+| `N` | degree | rank | columns | deficit |
+|---:|---:|---:|---:|---:|
+| 4 | 2 | 17 | 28 | 11 |
+| 4 | 3 | 69 | 84 | 15 |
+| 4 | 4 | 194 | 210 | 16 |
+| 4 | 5 | 446 | 462 | 16 |
+| 4 | 6 | 908 | 924 | 16 |
+| 4 | 7 | 1700 | 1716 | 16 |
+| 4 | 8 | 2988 | 3003 | 15 |
+| 8 | 2 | 23 | 45 | 22 |
+| 8 | 3 | 123 | 165 | 42 |
+| 8 | 4 | 438 | 495 | 57 |
+| 8 | 5 | 1224 | 1287 | 63 |
+| 8 | 6 | 2939 | 3003 | 64 |
+| 8 | 7 | 6371 | 6435 | 64 |
+| 16 | 2 | 29 | 66 | 37 |
+| 16 | 3 | 193 | 286 | 93 |
+| 16 | 4 | 838 | 1001 | 163 |
+| 16 | 5 | 2784 | 3003 | 219 |
+| 16 | 6 | 7761 | 8008 | 247 |
+
+The terminal dense-elimination counts were about `3.36e7`, `1.29e8`, and
+`1.39e8` modular multiplications for `N = 4` degree 8, `N = 8` degree 7, and
+`N = 16` degree 6, respectively.
+
+This profile has a simple structural explanation. Because `F` has total degree
+8, no target-dependent row exists below Macaulay degree 8. Up to that point the
+matrix sees only the two independent squaring towers, whose quotient dimension
+is `N^2`. The deficits indeed saturate at `16 = 4^2` for `N = 4` and at
+`64 = 8^2` for `N = 8`; at degree 8 only the single unmultiplied relation row
+can enter, explaining the observed drop from deficit 16 to 15 at `N = 4`. The
+`N = 16` profile is still approaching the corresponding `256`-state plateau at
+degree 6.
+
+Thus Laurent clearing makes the XL position worse in two independent ways:
+it doubles the main relation's total degree from 4 to 8, and it replaces the
+`h^2` Chebyshev-coordinate membership grid by an `N^2` Laurent grid. No early
+certificate appears, and the degree-8 entry point rules out an early
+inconsistency certificate in this encoding. This closes the ordinary
+Laurent-tower XL encoding as an accelerator; it does not rule out a weighted,
+non-clearing, or otherwise structured solver.
+
 ## Corrected `m = 3` split
 
 For `N = 4`, `p = 191`, `n = 10`, and 11 input equations, the corrected
@@ -126,7 +197,10 @@ The quadratic tower changes the location of the cost rather than removing it:
 3. the Macaulay matrix dimension is combinatorial in the enlarged variable
    count;
 4. unsuccessful targets do not receive a low-degree certificate in the tested
-   regime.
+   regime;
+5. Laurent clearing adds a further degree shift, so the target-dependent
+   relation enters only after a target-independent membership-tower matrix has
+   already reached product-grid size.
 
 This is direct evidence against the specific hope that tower degree reduction
 alone gives XL/F4 a polylogarithmic-in-`N` solving degree. It is consistent
@@ -145,6 +219,7 @@ growth visible already at toy sizes.
 Closed as cube-root mechanisms by this probe:
 
 - quadratic Chebyshev-tower XL/F4 as a low-degree certificate generator;
+- ordinary Laurent-tower XL/F4 with the cleared `z1^2*z2^2` Semaev equation;
 - the corrected low-degree `S3/S3` torus splitting as an early-XL accelerator.
 
 Not established:
@@ -159,12 +234,18 @@ Not established:
 1. Reimplement the rank-profile generator as a checked Rust or otherwise
    repository-native artifact and replay these rows independently before any
    PCC claim is minted.
-2. Formulate a structured straight-line/evaluation lower bound for the special
+2. Formulate a degree-shifted grid lower bound: clearing denominators in a
+   Laurent relation increases total degree, so target-dependent rows enter only
+   after the membership quotient has already produced its product-dimension
+   Hilbert profile. Prove the corresponding lower bound for all monomial
+   clearings of the sparse Laurent Semaev system, or exhibit a non-clearing
+   solver that avoids it.
+3. Formulate a structured straight-line/evaluation lower bound for the special
    Semaev torus norm. The model must distinguish:
    - black-box grid-value access, where `h^(m-1)` queries are forced; from
    - straight-line programs that may exploit the known Semaev/Chebyshev
      coefficients.
-3. If such a lower bound fails, the counterexample should expose a concrete
+4. If such a lower bound fails, the counterexample should expose a concrete
    algebraic identity or evaluation schedule beating product-dimension work.
 
 ## Repository sources checked
