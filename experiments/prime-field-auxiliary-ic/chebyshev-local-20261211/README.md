@@ -17,6 +17,7 @@ The [orbit splitting criterion](OrbitSplitting.md) counts which joint orbits bec
 The [direct splitting test](DirectSplit.md) uses the support graph and three opposite-edge products.
 The [split-vector distribution](SplitVectors.md) counts individual vectors on each support.
 The [even orbit sizes](EvenSizes.md) determine how many even and odd tuples fix each vector.
+The [sharp bounds for even orbits](EvenExtrema.md) classify the vectors whose even stabilizer equals the common kernel.
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
