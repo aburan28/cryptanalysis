@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Classify the refinement from joint orbits to Klein classes and count vectors by multiplicity in Lean (Codex, started 2026-12-12, branch codex/chebyshev-klein-refinement, PR #2640, follows #2638).
 - [x] Characterize Klein orbit splitting directly and count individual vectors in Lean (Codex, started 2026-12-12, branch codex/chebyshev-klein-criterion, PR #2638, follows #2637).
 - [x] Prove the Klein four-group orbit polynomial and three-way splitting laws in Lean (Codex, started 2026-12-12, branch codex/chebyshev-klein-orbits, PR #2637, follows #2636).
 - [x] Classify and count the largest even orbits and identify their stabilizers in Lean (Codex, started 2026-12-12, branch codex/chebyshev-even-extrema, PR #2636, follows #2634).
