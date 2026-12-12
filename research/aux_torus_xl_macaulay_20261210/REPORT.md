@@ -217,8 +217,10 @@ unsuccessful system already reached full rank at total degree 12.
 ### Weighted Chebyshev model
 
 Using the same weights on the Chebyshev-`u` tower keeps the main `S3` relation
-at weighted degree 4 while preserving the smaller `h^2` membership quotient.
-The unsuccessful and solvable profiles are:
+at weighted degree 4 while avoiding the Laurent root doubling. The nonreduced
+tower algebra still has `N` states per coordinate; its radical grid has
+`h = N/2 + 1` points per coordinate. The unsuccessful and solvable profiles
+are:
 
 | `N` | target | degree | rank | columns | deficit |
 |---:|---|---:|---:|---:|---:|
@@ -253,8 +255,9 @@ M_N(D) = sum_{d <= D} [q^d] prod_{j=0}^s (1 - q^(2^j))^(-2).
 ```
 
 At the observed certificate degrees this is already `520` columns for `N = 4`
-and `6552` columns for `N = 8`, versus membership-grid dimensions `3^2` and
-`5^2`. For `D = Theta(N)`, binary-partition asymptotics give
+and `6552` columns for `N = 8`, versus radical grid dimensions `3^2` and `5^2`
+and nonreduced tower-algebra dimensions `4^2` and `8^2`. For
+`D = Theta(N)`, binary-partition asymptotics give
 `log M_N(D) = Theta((log N)^2)`. That is super-polynomial in `N` and hence in
 the factor-base size `B ~ N/2`; in particular it is not bounded by any fixed
 `B^gamma*polylog(r)`. It therefore cannot meet the cube-root solver threshold
@@ -271,6 +274,63 @@ This follow-up closes two specific weighted escape routes:
 It does not close arbitrary weight vectors, involutive or structured F4
 variants, or a straight-line solver that avoids materializing weighted
 Macaulay rows.
+
+### Inverse-support sharpening
+
+The linear certificate degree has a concrete quotient-algebra explanation.
+Eliminating the tower variables by
+
+```text
+y_j = T_(2^(s-j))(u)
+```
+preserves the natural weight and leaves the two final-coordinate relations
+
+```text
+H_N(u1) = T_N(u1) - 1,
+H_N(u2) = T_N(u2) - 1.
+```
+
+Let
+
+```text
+A = F_p[u1,u2]/(H_N(u1), H_N(u2)),     dim A = N^2,
+```
+with canonical monomials `u1^i*u2^j`, `0 <= i,j < N`. For an unsuccessful
+target, `S3` is a unit in `A`. A degree-`D` Nullstellensatz certificate
+
+```text
+1 = q*S3 + q1*H_N(u1) + q2*H_N(u2)
+```
+reduces to `qbar = S3^-1` in `A`, with ordinary degree at most `D - 4`.
+Therefore, if the canonical inverse has support on the top monomial
+`u1^(N-1)*u2^(N-1)`, every such certificate has
+
+```text
+D >= (2N - 2) + 4 = 2N + 2.
+```
+
+The measured canonical inverse supports for unsuccessful target `xR = 1` are:
+
+| field | `N` | inverse support | quotient dimension | maximum total degree |
+|---|---:|---:|---:|---:|
+| `F_191` | 4 | 16 | 16 | 6 |
+| `F_191` | 8 | 64 | 64 | 14 |
+| `F_191` | 16 | 254 | 256 | 30 |
+| `F_1009` | 4 | 16 | 16 | 6 |
+| `F_1009` | 8 | 64 | 64 | 14 |
+| `F_1009` | 16 | 256 | 256 | 30 |
+
+At `F_191`, `N = 16`, the two missing monomials both have total degree 17; the
+top monomial at degree 30 is present. At `F_1009`, the inverse has full
+`256`-monomial support. This matches the observed certificate degrees
+`10 = 2*4 + 2` and `18 = 2*8 + 2`.
+
+The remaining proof obligation is now explicit: prove that the top socle
+coefficient of `S3^-1` is nonzero in the nonreduced Chebyshev algebra `A`, or
+equivalently rule out cancellation in the corresponding residue sum over the
+double roots of `T_N - 1`. Once that coefficient is known nonzero, the
+certificate-degree lower bound and the quasipolynomial weighted-width bound
+combine into a rigorous refutation of the natural weighted-tower XL model.
 
 ## Corrected `m = 3` split
 
@@ -303,7 +363,10 @@ The quadratic tower changes the location of the cost rather than removing it:
    already reached product-grid size;
 6. the natural weighted order can lower the certificate degree, but the
    weighted monomial envelope grows quasipolynomially in `N`, moving the cost
-   from degree into width rather than removing it.
+   from degree into width rather than removing it;
+7. in the final-coordinate quotient, the inverse of `S3` has maximal
+   `2N - 2` support in every tested unsuccessful case, explaining why the
+   weighted certificate degree is linear rather than polylogarithmic.
 
 This is direct evidence against the specific hope that tower degree reduction
 alone gives XL/F4 a polylogarithmic-in-`N` solving degree. It is consistent
@@ -347,10 +410,10 @@ Not established:
    clearings of the sparse Laurent Semaev system, or exhibit a non-clearing
    solver that avoids it.
 3. Prove the weighted-tower analogue: for the natural Chebyshev weights, show
-   that the inconsistency certificate requires weighted degree
-   `2N - O(1)` and that the degree-`Theta(N)` weighted monomial envelope has
-   `exp(Theta((log N)^2))` states. A counterexample would have to avoid both
-   the linear degree and the quasipolynomial width.
+   that the inverse of `S3` has nonzero top socle coefficient in the
+   nonreduced algebra `F_p[u1,u2]/(T_N(u1)-1, T_N(u2)-1)`. That implies the
+   `2N + 2` certificate-degree lower bound; combine it with the
+   `exp(Theta((log N)^2))` weighted-width bound.
 4. Formulate a structured straight-line/evaluation lower bound for the special
    Semaev torus norm. The model must distinguish:
    - black-box grid-value access, where `h^(m-1)` queries are forced; from

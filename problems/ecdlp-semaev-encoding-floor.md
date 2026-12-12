@@ -238,7 +238,14 @@ unsuccessful systems certified at weighted degree 10 for `N = 4` and 18 for
 certificate degree therefore appears linear in `N`, and the weighted monomial
 envelope has generating function `prod_{j=0}^s (1-q^(2^j))^(-2)`, giving
 `exp(Theta((log N)^2))` states at degree `Theta(N)`. This moves the wall from
-degree into width rather than beating Claim B. [pcc:unverified]
+degree into width rather than beating Claim B. A quotient-inverse computation
+sharpened the degree mechanism: in `A=F_p[u1,u2]/(T_N(u1)-1,T_N(u2)-1)`, the
+canonical inverse of `S3` for unsuccessful `xR=1` had full support and maximum
+total degree `2N-2` at `N=4,8,16` over `F_1009`; over `F_191`, support was
+`16/16`, `64/64`, and `254/256`, still with top degree `2N-2`. Thus any
+Nullstellensatz certificate `1=q*S3+q1*H1+q2*H2` needs degree at least
+`(2N-2)+4 = 2N+2`, conditional on proving the top inverse coefficient is
+nonzero in general. [pcc:unverified]
 
 This does not test the boolean-indicator encoding above, and it does not prove
 Claim B. It closes three nearby escape routes: neither Chebyshev-tower degree
@@ -247,9 +254,11 @@ non-clearing Laurent tower produced an early XL certificate. The weighted
 Chebyshev tower does lower the toy certificate degree, but its
 quasipolynomial Macaulay width keeps it outside the cube-root cost model. The
 weighted result also gives a sharper next proof obligation: prove that the
-natural Chebyshev weighting forces certificate degree `2N-O(1)` and
-`exp(Theta((log N)^2))` width, or find a structured solver that avoids
-materializing the weighted Macaulay envelope.
+natural Chebyshev weighting forces the canonical inverse of `S3` to retain the
+top monomial `u1^(N-1)*u2^(N-1)`, or find a cancellation/residue argument that
+invalidates the `2N+2` certificate-degree lower bound. Separately, prove or
+refute the `exp(Theta((log N)^2))` weighted-width lower bound for a structured
+solver that avoids materializing the full Macaulay envelope.
 
 ## Resolution and history
 
@@ -267,3 +276,6 @@ materializing the weighted Macaulay envelope.
   weighting gives no early separation; the natural Chebyshev weighting gives a
   linear toy certificate degree but quasipolynomial Macaulay width, so neither
   supplies a cube-root mechanism.
+- 2026-12-12: added the quotient-inverse sharpening. Tested inverse support
+  reaches the `2N-2` top degree, reducing the remaining weighted-tower proof
+  to a top-socle-coefficient nonvanishing question.
