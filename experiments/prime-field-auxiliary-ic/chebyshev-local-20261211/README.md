@@ -22,6 +22,7 @@ The [Klein four-group orbit polynomial](KleinOrbits.md) counts how even orbits s
 The [direct Klein criterion](KleinCriterion.md) tests a vector using its support and opposite products and gives counts by weight.
 The [joint-to-Klein refinement](KleinRefinement.md) combines both splitting tests and counts vectors by the number of Klein classes.
 The [fixed Klein classes](KleinFixed.md) give joint orbit counts and the rotation and reflection histograms.
+The [orbits preserving one perfect matching](MatchingOrbits.md) are the reflection quotient of the Klein classes.
 
 Let $K$ be any field with $2\ne0$. Write $P_0(T)=T$ and $P_{s+1}=2P_s^2-1$.
 Fix $s\ge0$ and four elements $x_i$ with $P_s(x_i)=1$ and $x_i^2\ne1$.
