@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Classify the occupied weight, size and fixing-count triples for Klein and matching actions in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-spectrum, stacked on PR #2646).
 - [x] Prove the joint distributions of weight, orbit size and fixing count for Klein and matching actions in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-distributions, PR #2646, follows #2645).
 - [x] Classify maximal Klein and matching orbits and their common kernel in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-extrema, PR #2645, follows #2644).
 - [x] Prove Klein and matching orbit sizes and fixing tuple counts in Lean (Codex, started 2026-12-12, branch codex/chebyshev-matching-sizes, PR #2644, follows #2643).
