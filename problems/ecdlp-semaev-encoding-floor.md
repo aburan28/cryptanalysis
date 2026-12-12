@@ -4,7 +4,7 @@
 - **Kind:** lower bound on solving degree; rules out a family of attacks
 - **Affected work:** `docs/INSTRUCTION-COST-ACCOUNTING.md`, point-decomposition experiments
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-10
+- **Last updated:** 2026-12-12
 
 ## Problem
 
@@ -220,16 +220,23 @@ deficit 7 at degree 8 after about `1.45e10` counted dense modular
 multiplications; `N = 16` and `N = 32` showed no certificate through degrees 6
 and 5, respectively. A corrected `m = 3` split,
 `S3(x1,x2,w) = S3(w,x3,xR) = 0`, also had deficit 196 at degree 6.
-[pcc:unverified]
+
+A Laurent-tower follow-up on 2026-12-12 used `u_i = (z_i+z_i^-1)/2`, the
+backward squaring tower `y_0=1, y_{j-1}=y_j^2`, and the cleared relation
+`16*z1^2*z2^2*S3(...)`. Clearing raises the main relation from total degree 4
+to 8, so no target-dependent row exists below degree 8. The measured deficits
+saturated at `16 = 4^2` for `N = 4` and `64 = 8^2` for `N = 8`, while the
+`N = 16` profile reached deficit 247 by degree 6 on the way to the `256`-state
+membership plateau; no early certificate appeared. [pcc:unverified]
 
 This does not test the boolean-indicator encoding above, and it does not prove
-Claim B. It does close a nearby escape route: lowering the degree of torus
-membership by a quadratic tower did not create an early XL certificate, because
-the added variables moved the cost into Macaulay dimension and elimination
-work. The next discriminating step for this branch is a repository-native
-replay of the rank profiles and, for the broader torus program, a structured
-straight-line/evaluation lower bound rather than more uninstrumented tower XL
-runs.
+Claim B. It closes two nearby escape routes: neither Chebyshev-tower degree
+reduction nor ordinary Laurent-tower clearing produced an early XL certificate.
+The Laurent result also gives a sharper next proof obligation: for every
+monomial clearing of the sparse Laurent Semaev system, quantify the degree
+shift and show that the membership tower reaches its product-dimension Hilbert
+profile before enough target-dependent rows can enter, unless a non-clearing or
+weighted solver avoids the model.
 
 ## Resolution and history
 
@@ -239,3 +246,7 @@ runs.
   `research/aux_torus_xl_macaulay_20261210/REPORT.md`; the alternative tower
   encoding shows no early certificate at toy sizes, but the general Claim B
   question remains open.
+- 2026-12-12: added the Laurent-tower comparison. Clearing the Semaev
+  denominators doubles the main relation degree and leaves a product-grid
+  membership plateau, closing the ordinary Laurent-tower XL variant as an
+  accelerator without resolving Claim B or non-clearing solvers.
