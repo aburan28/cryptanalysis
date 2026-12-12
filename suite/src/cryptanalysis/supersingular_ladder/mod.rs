@@ -15,13 +15,17 @@
 //! Delfs–Galbraith for arbitrary characteristic.
 //!
 //! See `research/hypersolver-ladder-20261210/PREREG.md` for the scope and
-//! the verification plan.  Out of scope here (recorded there): the §4
-//! vectorization meet-in-the-middle, the §5 CUDA implementation, and the §6
-//! quaternion post-processing.
+//! the verification plan of the ladder (search) phase.  The §4 vectorization
+//! meet-in-the-middle (the second Delfs–Galbraith phase) lives in
+//! [`vectorization`]; see `research/hypersolver-vectorization-20261211/`.
+//! Still out of scope (recorded there): the paper's oriented ideal actions
+//! (we work at the `j`-invariant level), the §5 CUDA implementation, and
+//! the §6 quaternion post-processing.
 
 pub mod estimator;
 pub mod field;
 pub mod ladder;
 pub mod modular;
 pub mod poly;
+pub mod vectorization;
 pub mod velu;
