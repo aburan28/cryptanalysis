@@ -250,6 +250,7 @@ pub mod pq_sparse_la;
 pub mod pq_wiedemann;
 pub mod pq_xl;
 pub mod preprocessing_rho;
+pub mod prime_m3_pencil_ratchet;
 pub mod prime_orbit_index_calculus;
 pub mod prime_qq_prym_relations;
 pub mod prime_split_graph;
