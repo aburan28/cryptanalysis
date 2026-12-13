@@ -79,7 +79,8 @@ use num_traits::Zero;
 
 use super::stages::{DecompositionOracle, InstanceCtx, Params};
 use crate::cryptanalysis::ic_boundary::{
-    CountedGroup, FactorBase, GroupOps, OracleCounters, PrimeCurve, PrimeInstance, PrimePoint,
+    fast_map, CountedGroup, FactorBase, FastMap, GroupOps, OracleCounters, PrimeCurve,
+    PrimeInstance, PrimePoint,
 };
 
 /// The largest `m` the oracle accepts: the lead-sweep ladder's top.
@@ -423,8 +424,13 @@ pub struct LiftBoundedOracle<'i> {
     mode: Mode,
     sieve: Sieve,
     shift: i64,
+    // ── precomputed by `build_table` ──
+    canonical: Vec<usize>,
+    multiples: Vec<Vec<PrimePoint>>,
+    table: FastMap<Vec<(usize, u32)>>,
     // ── counters, reported by `relation_counters` ──
     targets: u64,
+    /// `sieve=p`: probes `(P_a, c_1)`; `sieve=aux`: pairs of abscissae.
     pairs: u64,
     modp_checks: u64,
     modp_relations: u64,
@@ -448,6 +454,9 @@ impl<'i> LiftBoundedOracle<'i> {
             mode: Mode::Lift,
             sieve: Sieve::P,
             shift: 0,
+            canonical: Vec::new(),
+            multiples: Vec::new(),
+            table: fast_map(0),
             targets: 0,
             pairs: 0,
             modp_checks: 0,
@@ -638,43 +647,19 @@ impl<'i> LiftBoundedOracle<'i> {
         false
     }
 
-    /// The four sign patterns a sum `T = M_1 + M_2` and a difference
-    /// `U = M_1 − M_2` resolve against `±R`.
-    fn signs_of(
-        t: PrimePoint,
-        u: PrimePoint,
-        r: PrimePoint,
-        neg_r: PrimePoint,
-    ) -> [Option<(i32, i32)>; 4] {
-        [
-            (t == r).then_some((1, 1)),
-            (t == neg_r).then_some((-1, -1)),
-            (u == r).then_some((1, -1)),
-            (u == neg_r).then_some((-1, 1)),
-        ]
-    }
-
-    /// Enumeration with the reduction at `p` as the first sieve (both
-    /// `mode=modp` and `mode=lift,sieve=p`).
-    fn decompose_mod_p(
-        &mut self,
-        ctx: &InstanceCtx<PrimeCurve>,
-        fb: &FactorBase<PrimePoint>,
-        ops: &mut GroupOps,
-        counters: &mut OracleCounters,
-        r: PrimePoint,
-    ) -> Option<Vec<usize>> {
-        let g = ctx.group;
+    /// The canonical point of every abscissa, its multiples `[1..=m−1]`
+    /// (charged to `ops`) and the abscissa table `x(c·P_j) → (j, c)`
+    /// that turns the bounded relation search into lookups.
+    fn build_table(&mut self, g: &PrimeCurve, fb: &FactorBase<PrimePoint>, ops: &mut GroupOps) {
         let m = self.m;
-        let neg_r = g.neg(r);
-        // canonical point per abscissa and its multiples [1..=m−1]
-        let canonical: Vec<usize> = fb
+        self.canonical = fb
             .abscissa_list
             .iter()
             .filter_map(|x| fb.x_index.get(x).and_then(|v| v.first().copied()))
             .collect();
-        let mut multiples: Vec<Vec<PrimePoint>> = Vec::with_capacity(canonical.len());
-        for &i in &canonical {
+        self.multiples = Vec::with_capacity(self.canonical.len());
+        self.table = fast_map(self.canonical.len() * (m as usize - 1));
+        for (j, &i) in self.canonical.iter().enumerate() {
             let p = fb.points[i];
             let mut row = vec![p];
             for c in 2..m {
@@ -685,36 +670,85 @@ impl<'i> LiftBoundedOracle<'i> {
                 };
                 row.push(next);
             }
-            multiples.push(row);
+            for (k, q) in row.iter().enumerate() {
+                if !q.infinity {
+                    self.table.entry(q.x).or_default().push((j, k as u32 + 1));
+                }
+            }
+            self.multiples.push(row);
         }
-        for a in 0..canonical.len() {
-            if fb.points[canonical[a]].x == r.x {
+    }
+
+    /// Enumeration with the reduction at `p` as the first sieve (both
+    /// `mode=modp` and `mode=lift,sieve=p`), in the meet-in-the-middle
+    /// shape of the baseline: for every base point `P_a` and every
+    /// `c_1 ≤ c_2 = m − c_1`, the two points `R ∓ c_1 P_a` are looked up
+    /// in the abscissa table of the multiples `c_2 P_j`.  Two counted
+    /// additions and two lookups per probe; a relation `c_1 P_a + c_2 P_j`
+    /// is probed once (from `P_a`'s side when `c_1 < c_2`, from the
+    /// smaller index when `c_1 = c_2`).
+    fn decompose_mod_p(
+        &mut self,
+        ctx: &InstanceCtx<PrimeCurve>,
+        fb: &FactorBase<PrimePoint>,
+        ops: &mut GroupOps,
+        counters: &mut OracleCounters,
+        r: PrimePoint,
+    ) -> Option<Vec<usize>> {
+        let g = ctx.group;
+        let m = self.m;
+        if self.canonical.is_empty() {
+            self.build_table(g, fb, ops);
+        }
+        let n = self.canonical.len();
+        for a in 0..n {
+            if fb.points[self.canonical[a]].x == r.x {
                 continue;
             }
-            for b in (a + 1)..canonical.len() {
-                if fb.points[canonical[b]].x == r.x {
-                    continue;
-                }
+            for c1 in 1..=m / 2 {
+                let c2 = m - c1;
+                let m1 = self.multiples[a][(c1 - 1) as usize];
+                // R − c1 P_a = c2 P_j gives (+c1, ±c2); R + c1 P_a = c2 P_j gives (−c1, ±c2)
+                let minus = g.add(ops, r, g.neg(m1));
+                let plus = g.add(ops, r, m1);
                 self.pairs += 1;
-                for c1 in 1..m {
-                    let c2 = m - c1;
-                    let m1 = multiples[a][(c1 - 1) as usize];
-                    let m2 = multiples[b][(c2 - 1) as usize];
-                    let t = g.add(ops, m1, m2);
-                    let u = g.add(ops, m1, g.neg(m2));
-                    self.modp_checks += 1;
-                    counters.lookups += 4;
-                    for (s1, s2) in Self::signs_of(t, u, r, neg_r).into_iter().flatten() {
-                        self.modp_relations += 1;
-                        let (sc1, sc2) = (s1 * c1 as i32, s2 * c2 as i32);
-                        let (i1, i2) = (canonical[a], canonical[b]);
-                        match self.mode {
-                            Mode::ModP => return Some(Self::indices(fb, i1, sc1, i2, sc2)),
-                            Mode::Lift => {
-                                let (p1, p2) = (fb.points[i1], fb.points[i2]);
-                                if self.lift_candidate(r, p1, p2, sc1, sc2, ops) {
-                                    return self.reduced(ctx, fb, ops, r, i1, sc1, i2, sc2);
-                                }
+                self.modp_checks += 1;
+                counters.lookups += 2;
+                let mut found: Vec<(usize, i32, i32)> = Vec::new();
+                for (q, s1) in [(minus, 1i32), (plus, -1i32)] {
+                    if q.infinity {
+                        continue;
+                    }
+                    let Some(hits) = self.table.get(&q.x) else {
+                        continue;
+                    };
+                    for &(j, c) in hits {
+                        if c != c2 || j == a || (c1 == c2 && j < a) {
+                            continue;
+                        }
+                        if fb.points[self.canonical[j]].x == r.x {
+                            continue;
+                        }
+                        let m2 = self.multiples[j][(c2 - 1) as usize];
+                        let s2 = if q.y == m2.y {
+                            1
+                        } else if q.y == (self.p() - m2.y) % self.p() {
+                            -1
+                        } else {
+                            continue;
+                        };
+                        found.push((j, s1 * c1 as i32, s2 * c2 as i32));
+                    }
+                }
+                for (j, sc1, sc2) in found {
+                    self.modp_relations += 1;
+                    let (i1, i2) = (self.canonical[a], self.canonical[j]);
+                    match self.mode {
+                        Mode::ModP => return Some(Self::indices(fb, i1, sc1, i2, sc2)),
+                        Mode::Lift => {
+                            let (p1, p2) = (fb.points[i1], fb.points[i2]);
+                            if self.lift_candidate(r, p1, p2, sc1, sc2, ops) {
+                                return self.reduced(ctx, fb, ops, r, i1, sc1, i2, sc2);
                             }
                         }
                     }
@@ -882,12 +916,16 @@ impl DecompositionOracle<PrimeCurve> for LiftBoundedOracle<'_> {
 
     fn prepare(
         &mut self,
-        _ctx: &InstanceCtx<PrimeCurve>,
-        _fb: &FactorBase<PrimePoint>,
+        ctx: &InstanceCtx<PrimeCurve>,
+        fb: &FactorBase<PrimePoint>,
         params: &Params,
-        _ops: &mut GroupOps,
+        ops: &mut GroupOps,
     ) -> Result<(), String> {
-        self.configure(params)
+        self.configure(params)?;
+        if self.sieve == Sieve::P || self.mode == Mode::ModP {
+            self.build_table(ctx.group, fb, ops);
+        }
+        Ok(())
     }
 
     fn relation_counters(&self) -> BTreeMap<String, u64> {
