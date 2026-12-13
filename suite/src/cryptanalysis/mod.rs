@@ -208,6 +208,7 @@ pub mod lattice;
 #[cfg(feature = "fplll")]
 pub mod lattice_fplll;
 pub mod legacy_curve_attacks;
+pub mod m31_p256_resultant_multiradix_ic;
 pub mod matrix_f5_f2;
 pub mod mazur_tate_sigma;
 pub mod md5_chosen_prefix;
@@ -228,6 +229,7 @@ pub mod orbit_homology;
 pub mod p256_attacks;
 pub mod p256_cuberoot_refutation_cone_ic;
 pub mod prime_field_relation_lane2;
+pub mod prime_fp_trail_truth;
 pub mod p256_isogeny_cover;
 pub mod p256_structural;
 pub mod pc_degree_avg;
@@ -248,7 +250,9 @@ pub mod pq_sparse_la;
 pub mod pq_wiedemann;
 pub mod pq_xl;
 pub mod preprocessing_rho;
+pub mod prime_m3_pencil_ratchet;
 pub mod prime_orbit_index_calculus;
+pub mod prime_qq_prym_relations;
 pub mod prime_split_graph;
 pub mod prime_split_graph_replay;
 /// Native auxiliary-map IC over Mersenne prime fields, with checked recovery.

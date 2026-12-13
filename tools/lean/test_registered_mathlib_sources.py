@@ -34,7 +34,41 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 11)
+        self.assertEqual(len(rows), 20)
+        round_proof = rows['suite/research/s4_one_round_20261213/Round.lean']
+        self.assertEqual(round_proof['native_names'], ['Round.image', 'Round.below'])
+        span = rows['suite/research/s4_row_span_20261213/Filtered.lean']
+        self.assertEqual(span['native_names'], [
+            'Filtered.above', 'Filtered.leading', 'Filtered.bounded',
+        ])
+        buckets = rows['suite/research/s4_buckets_20261213/Buckets.lean']
+        self.assertEqual(buckets['native_names'], [
+            'Buckets.exchange', 'Buckets.diagonal', 'Buckets.factor',
+            'Buckets.correction', 'Buckets.recover',
+        ])
+        labels = rows['suite/research/s4_labels_20261213/Labels.lean']
+        self.assertEqual(labels['native_names'], ['GridLabels.pick', 'GridLabels.selectRows'])
+        lower = rows['suite/research/s4_lower_20261213/Lower.lean']
+        self.assertEqual(lower['native_names'], [
+            'GridLower.specialize', 'GridLower.expand', 'GridLower.discriminant',
+            'GridLower.completeSquare', 'GridLower.size',
+        ])
+        tower = rows['suite/research/s4_tower_20261213/Tower.lean']
+        self.assertEqual(tower['native_names'], [
+            'Tower.digits', 'Tower.tail', 'Tower.capped', 'Tower.cover',
+        ])
+        radix = rows['suite/research/s4_radix_20261213/Radix.lean']
+        self.assertEqual(radix['native_names'], ['Radix.compress', 'Radix.cover'])
+        ratchet = rows['research/prime_field_m3_pencil_ratchet_20261213/lean/PrimeM3PencilRatchet.lean']
+        self.assertEqual(ratchet['role'], 'mathlib-proof')
+        self.assertEqual(len(ratchet['native_names']), 14)
+        self.assertEqual(ratchet['native_names'][0], 'PrimeM3PencilRatchet.mixed_sign_e2_nonzero')
+        self.assertEqual(ratchet['native_names'][-1], 'PrimeM3PencilRatchet.nodal_quotient_evaluates_norm')
+        prym = rows['research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean']
+        self.assertEqual(prym['role'], 'mathlib-proof')
+        self.assertEqual(len(prym['native_names']), 21)
+        self.assertEqual(prym['native_names'][0], 'PrimeQqPrymRelations.quadratic_quotient_roots')
+        self.assertEqual(prym['native_names'][-1], 'PrimeQqPrymRelations.prym_gluing_parasitic_constraint_iff')
         gap = rows['suite/research/s4_grid_gap_20261212/GridGap.lean']
         self.assertEqual(gap['role'], 'mathlib-proof')
         self.assertEqual(gap['native_names'], [

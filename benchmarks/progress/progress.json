@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261213T0348Z-lift-window-phase1",
+  "latest_record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
-    "invalid": 47,
-    "measured": 81,
+    "invalid": 49,
+    "measured": 83,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6300,6 +6300,29 @@
     },
     {
       "better": "lower",
+      "first": 84889.0,
+      "latest": 84889.0,
+      "latest_derived": {},
+      "metric": "fb17_boolean_pencil_qq_pseudogcd_charged_field_ops",
+      "points": [
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 84889.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
       "first": 1989350.0,
       "latest": 1989350.0,
       "latest_derived": {},
@@ -6408,6 +6431,29 @@
           "spread": null,
           "summary": "Degree-preserving four-branch sharing passes exact root/witness/rank/replay and all 26 cap controls; candidate charged totals are below dense at F83, F101 and F127; L0 exact-count diagnostic only [pcc:unverified].",
           "value": 8.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 198672.0,
+      "latest": 198672.0,
+      "latest_derived": {},
+      "metric": "fp101-d4_qq_pseudogcd_charged_field_ops",
+      "points": [
+        {
+          "commit": "d8723423d9a7",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "qq-horner-gcd and qq-horner-pseudogcd achieve 5.4x-14.1x solve+witness speedup over degree-preserving F4 with 0 mismatches across 972 historical + 2748 fresh targets; cq-horner-m3 achieves 2.27x-2.76x over 2-var F4; Prym/gluing pushforwards yield 0 new F_r rank and 144x-653x parasitic supply suppression [pcc:unverified].",
+          "value": 198672.0
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
@@ -6644,6 +6690,29 @@
       "unit": "count"
     },
     {
+      "better": "lower",
+      "first": 557379.0,
+      "latest": 557379.0,
+      "latest_derived": {},
+      "metric": "fp127-d5_qq_pseudogcd_charged_field_ops",
+      "points": [
+        {
+          "commit": "d8723423d9a7",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "qq-horner-gcd and qq-horner-pseudogcd achieve 5.4x-14.1x solve+witness speedup over degree-preserving F4 with 0 mismatches across 972 historical + 2748 fresh targets; cq-horner-m3 achieves 2.27x-2.76x over 2-var F4; Prym/gluing pushforwards yield 0 new F_r rank and 144x-653x parasitic supply suppression [pcc:unverified].",
+          "value": 557379.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
       "better": "neutral",
       "first": 0.0,
       "latest": 0.0,
@@ -6874,6 +6943,29 @@
       "unit": "count"
     },
     {
+      "better": "lower",
+      "first": 85439.0,
+      "latest": 85439.0,
+      "latest_derived": {},
+      "metric": "fp83-d3_qq_pseudogcd_charged_field_ops",
+      "points": [
+        {
+          "commit": "d8723423d9a7",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "qq-horner-gcd and qq-horner-pseudogcd achieve 5.4x-14.1x solve+witness speedup over degree-preserving F4 with 0 mismatches across 972 historical + 2748 fresh targets; cq-horner-m3 achieves 2.27x-2.76x over 2-var F4; Prym/gluing pushforwards yield 0 new F_r rank and 144x-653x parasitic supply suppression [pcc:unverified].",
+          "value": 85439.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
       "better": "neutral",
       "first": 0.0,
       "latest": 0.0,
@@ -6989,6 +7081,150 @@
       "unit": "count"
     },
     {
+      "better": "lower",
+      "first": 27.301849461148063,
+      "latest": 3.460979610889796,
+      "latest_derived": {
+        "improvement_vs_first_percent": 87.3233,
+        "improvement_vs_previous_percent": 87.3233,
+        "value_over_reference": 0.805579
+      },
+      "metric": "fresh-p131-d3_coord_dlp_group_s",
+      "points": [
+        {
+          "commit": "d8723423d9a7",
+          "date": "2026-12-13",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "value_over_reference": 6.354793
+          },
+          "n": 138,
+          "record": "20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3",
+          "reference": 4.2962613177268105,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.08481889296799709,
+            34.26683275907083
+          ],
+          "summary": "qq-horner-gcd and qq-horner-pseudogcd achieve 5.4x-14.1x solve+witness speedup over degree-preserving F4 with 0 mismatches across 972 historical + 2748 fresh targets; cq-horner-m3 achieves 2.27x-2.76x over 2-var F4; Prym/gluing pushforwards yield 0 new F_r rank and 144x-653x parasitic supply suppression [pcc:unverified].",
+          "value": 27.301849461148063
+        },
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {
+            "improvement_vs_first_percent": 87.3233,
+            "improvement_vs_previous_percent": 87.3233,
+            "value_over_reference": 0.805579
+          },
+          "n": 138,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": 4.2962613177268105,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.08481889296799709,
+            5.682865828855806
+          ],
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 3.460979610889796
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 81555828.0,
+      "latest": 81555828.0,
+      "latest_derived": {},
+      "metric": "fresh-p137-d4_cq_horner_m3_all8_charged_field_ops",
+      "points": [
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 81555828.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 544015.0,
+      "latest": 544015.0,
+      "latest_derived": {},
+      "metric": "fresh-p137-d4_cq_horner_m3_charged_field_ops",
+      "points": [
+        {
+          "commit": "d8723423d9a7",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "qq-horner-gcd and qq-horner-pseudogcd achieve 5.4x-14.1x solve+witness speedup over degree-preserving F4 with 0 mismatches across 972 historical + 2748 fresh targets; cq-horner-m3 achieves 2.27x-2.76x over 2-var F4; Prym/gluing pushforwards yield 0 new F_r rank and 144x-653x parasitic supply suppression [pcc:unverified].",
+          "value": 544015.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 109821805.0,
+      "latest": 109821805.0,
+      "latest_derived": {},
+      "metric": "fresh-p157-d5_cq_horner_m3_all8_charged_field_ops",
+      "points": [
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 109821805.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 845440.0,
+      "latest": 845440.0,
+      "latest_derived": {},
+      "metric": "fresh-p173-d6_qq_pseudogcd_charged_field_ops",
+      "points": [
+        {
+          "commit": "d8723423d9a7",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "qq-horner-gcd and qq-horner-pseudogcd achieve 5.4x-14.1x solve+witness speedup over degree-preserving F4 with 0 mismatches across 972 historical + 2748 fresh targets; cq-horner-m3 achieves 2.27x-2.76x over 2-var F4; Prym/gluing pushforwards yield 0 new F_r rank and 144x-653x parasitic supply suppression [pcc:unverified].",
+          "value": 845440.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
       "better": "neutral",
       "first": 26.0,
       "latest": 26.0,
@@ -7018,6 +7254,216 @@
           "spread": null,
           "summary": "Degree-preserving four-branch sharing passes exact root/witness/rank/replay and all 26 cap controls; candidate charged totals are below dense at F83, F101 and F127; L0 exact-count diagnostic only [pcc:unverified].",
           "value": 26.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 74638.0,
+      "latest": 74638.0,
+      "latest_derived": {},
+      "metric": "pencil-p257-d2k2_boolean_pencil_qq_pseudogcd_charged_field_ops",
+      "points": [
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 74638.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 15.639198789342366,
+      "latest": 2.1298288694256913,
+      "latest_derived": {
+        "improvement_vs_first_percent": 86.3815,
+        "improvement_vs_previous_percent": 86.3815,
+        "value_over_reference": 0.773544
+      },
+      "metric": "probe-p1009-d5_coord_dlp_group_s",
+      "points": [
+        {
+          "commit": "d8723423d9a7",
+          "date": "2026-12-13",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "value_over_reference": 5.680086
+          },
+          "n": 16,
+          "record": "20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3",
+          "reference": 2.753338250344923,
+          "reference_kind": "matched_rho",
+          "spread": [
+            14.3466539457225,
+            17.101971590927484
+          ],
+          "summary": "qq-horner-gcd and qq-horner-pseudogcd achieve 5.4x-14.1x solve+witness speedup over degree-preserving F4 with 0 mismatches across 972 historical + 2748 fresh targets; cq-horner-m3 achieves 2.27x-2.76x over 2-var F4; Prym/gluing pushforwards yield 0 new F_r rank and 144x-653x parasitic supply suppression [pcc:unverified].",
+          "value": 15.639198789342366
+        },
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {
+            "improvement_vs_first_percent": 86.3815,
+            "improvement_vs_previous_percent": 86.3815,
+            "value_over_reference": 0.773544
+          },
+          "n": 16,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": 2.753338250344923,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.8052081123756787,
+            2.438614467595215
+          ],
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 2.1298288694256913
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 283441.125,
+      "latest": 105235.625,
+      "latest_derived": {
+        "improvement_vs_first_percent": 62.8721,
+        "improvement_vs_previous_percent": 62.8721,
+        "value_over_reference": 43.122727
+      },
+      "metric": "probe-p1009-d5_coord_dlp_pseudogcd_field_ops",
+      "points": [
+        {
+          "commit": "d8723423d9a7",
+          "date": "2026-12-13",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "value_over_reference": 116.146545
+          },
+          "n": 16,
+          "record": "20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3",
+          "reference": 2440.375,
+          "reference_kind": "matched_rho",
+          "spread": [
+            224022.0,
+            375091.0
+          ],
+          "summary": "qq-horner-gcd and qq-horner-pseudogcd achieve 5.4x-14.1x solve+witness speedup over degree-preserving F4 with 0 mismatches across 972 historical + 2748 fresh targets; cq-horner-m3 achieves 2.27x-2.76x over 2-var F4; Prym/gluing pushforwards yield 0 new F_r rank and 144x-653x parasitic supply suppression [pcc:unverified].",
+          "value": 283441.125
+        },
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {
+            "improvement_vs_first_percent": 62.8721,
+            "improvement_vs_previous_percent": 62.8721,
+            "value_over_reference": 43.122727
+          },
+          "n": 16,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": 2440.375,
+          "reference_kind": "matched_rho",
+          "spread": [
+            65000.0,
+            164674.0
+          ],
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 105235.625
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.5815324861803468,
+      "latest": 1.5815324861803468,
+      "latest_derived": {
+        "value_over_reference": 0.8258
+      },
+      "metric": "probe-p4099-d5_coord_dlp_group_s",
+      "points": [
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {
+            "value_over_reference": 0.8258
+          },
+          "n": 16,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": 1.9151521926747246,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.1827450819159295,
+            2.069803893352877
+          ],
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 1.5815324861803468
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 310739.4375,
+      "latest": 310739.4375,
+      "latest_derived": {
+        "value_over_reference": 103.822064
+      },
+      "metric": "probe-p4099-d5_coord_dlp_pseudogcd_field_ops",
+      "points": [
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {
+            "value_over_reference": 103.822064
+          },
+          "n": 16,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": 2993.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            89331.0,
+            439886.0
+          ],
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 310739.4375
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 16862.0,
+      "latest": 16862.0,
+      "latest_derived": {},
+      "metric": "probe-p4099-d5_sublinear_split_graph_setup_ops",
+      "points": [
+        {
+          "commit": "374391e50cbd",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": null,
+          "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
+          "value": 16862.0
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
