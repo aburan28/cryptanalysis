@@ -383,6 +383,24 @@
         "Buckets.correction",
         "Buckets.recover"
       ]
+    },
+    "suite/research/s4_row_span_20261213/Filtered.lean": {
+      "sha256": "8acbbc6722b9a3f17163994e9cfcd88e49033c14b537a95f7887267374a7ea76",
+      "project_inputs": {
+        "suite/research/s4_row_span_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_row_span_20261213/lakefile.toml": "a0f882fff40c9373bee682eecf76ad137368de3da630c98232c3dc0fb693418b"
+      },
+      "requested": [
+        "Filtered.above",
+        "Filtered.leading",
+        "Filtered.bounded"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Filtered.above",
+        "Filtered.leading",
+        "Filtered.bounded"
+      ]
     }
   }
 }
