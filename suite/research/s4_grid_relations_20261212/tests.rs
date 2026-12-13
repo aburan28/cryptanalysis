@@ -11,6 +11,8 @@ fn compare(d: &[u64], q: P, p: u64) {
     let mut cost = Stages::default();
     let got = structured::solve(&pts, &q, p, w, &cols, &mut cost);
     assert_eq!(got, expected);
+    let (_, chosen) = selected(d, &q, p, &pts, &cols, &mut cost);
+    assert_eq!(chosen, expected);
     if pts.len() == 2 * w * w - 4 * w + 4 {
         for factored in [false, true] {
             assert_eq!(

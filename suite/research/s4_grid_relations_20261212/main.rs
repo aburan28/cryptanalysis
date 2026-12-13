@@ -116,6 +116,35 @@ fn hybrid(pts: &[Point], w: usize, cols: &[Exp], p: u64, cost: &mut Stages) -> V
     out
 }
 
+// The caller has already filtered the grid and enumerated the columns.
+// Neither the input family nor prior measurements are used here.
+fn selected(
+    domain: &[u64],
+    q: &P,
+    p: u64,
+    pts: &[Point],
+    cols: &[Exp],
+    cost: &mut Stages,
+) -> (&'static str, Vec<Poly>) {
+    let (w, s) = (domain.len(), pts.len());
+    if s == 2 * w * w - 4 * w + 4 {
+        (
+            "selected_factored",
+            direct::solve(domain, q, p, cols, cost, true),
+        )
+    } else if (s as u128).pow(2) <= w as u128 * (4 * w as u128 - 2).pow(2) {
+        let (out, matrix, solve) = stream::solve(pts, cols, p);
+        cost.0.push(("lazy_matrix", matrix));
+        cost.0.push(("eliminate_and_emit", solve));
+        ("selected_stream", out)
+    } else {
+        (
+            "selected_structured",
+            structured::solve(pts, q, p, w, cols, cost),
+        )
+    }
+}
+
 fn main() {
     println!("family\tw\tarm\ts\tdefect\theads\tadds_plus_muls");
     eprintln!("family\tw\tarm\tstage\tadds\tmuls\tinversions\tadds_plus_muls");
@@ -158,28 +187,12 @@ fn main() {
                 cost.record("enumeration");
                 let cols = evaluation::columns(w, &ext);
                 cost.record("columns");
-                // This branch uses observed rank and width only.
-                let arm = if arm != "selected" {
-                    arm
-                } else if s == max {
-                    "selected_factored"
-                } else if (s as u128).pow(2) <= w as u128 * (4 * w as u128 - 2).pow(2) {
-                    "selected_stream"
-                } else {
-                    "selected_structured"
-                };
-                let out = match arm {
-                    "hybrid" => hybrid(&pts, w, &cols, p, &mut cost),
-                    "direct" | "selected_factored" => {
-                        direct::solve(&d, &q, p, &cols, &mut cost, arm == "selected_factored")
-                    }
-                    "selected_stream" => {
-                        let (out, matrix, solve) = stream::solve(&pts, &cols, p);
-                        cost.0.push(("lazy_matrix", matrix));
-                        cost.0.push(("eliminate_and_emit", solve));
-                        out
-                    }
-                    _ => structured::solve(&pts, &q, p, w, &cols, &mut cost),
+                let (arm, out) = match arm {
+                    "hybrid" => (arm, hybrid(&pts, w, &cols, p, &mut cost)),
+                    "direct" => (arm, direct::solve(&d, &q, p, &cols, &mut cost, false)),
+                    "structured" => (arm, structured::solve(&pts, &q, p, w, &cols, &mut cost)),
+                    "selected" => selected(&d, &q, p, &pts, &cols, &mut cost),
+                    _ => unreachable!(),
                 };
                 assert_eq!(gb::read(), [0; 3]);
                 if arm == "hybrid" {
