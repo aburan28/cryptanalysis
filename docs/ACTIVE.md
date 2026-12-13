@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Test subquadratic rank-profile elimination on the shared quartic grid in Rust (Codex, started 2026-12-12, branch research/s4-grid-rank-profile-20261212, PR #2728)
+- [x] Test subquadratic rank-profile elimination on the shared quartic grid in Rust (Codex, started 2026-12-12, branch research/s4-grid-rank-profile-20261212, PR #2728)
 - [x] Bind the `lift-bounded` phase-1 measurement claim to a coordinate-input evaluator: `research/lift_bounded_oracle_20261212/validation/eval_point.py` (`eval_point(E, G, Q)` over `ca-ic bench --target-point`, exhaustive over the 10-bit control curve for the lift, mod-p control and baseline arms) and a superseding pcc claim, so `tools/prepush_research_gate.py` passes on main after PR #2723 (Claude Code, started 2026-12-13, branch claude/lift-bounded-eval-point-179712413517437)
 - [x] Check S4 shared-grid regularity and degree-bounded closure in Rust (Codex, started 2026-12-12, branch research/s4-shared-grid-regularity-20261212, PR #2725)
 - [x] Add `lift-bounded`, a point-lifting decomposition oracle for `ic bench` (prime regime): prescribed rational lifts of the target and factor-base points to a Weierstrass curve over Q, bounded target-link relation search with a multi-prime reduction sieve and exact rational certification, so lifting can be measured under the trunk lead-sweep protocol against the fixed baseline; unit tests, clippy gate, `ic bench --list` entry (Claude Code, started 2026-12-12, branch claude/focused-faraday-kdx3qw, PR #2723)
