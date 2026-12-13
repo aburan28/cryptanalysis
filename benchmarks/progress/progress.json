@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261213T0226Z-s4-grid-boundary",
+  "latest_record": "20261213T0251Z-s4-grid-blocks",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 47,
-    "measured": 79,
+    "measured": 80,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7626,6 +7626,29 @@
         }
       ],
       "problem": "kernel:s4-grid-closure-fp23-w14",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 51198190.0,
+      "latest": 51198190.0,
+      "latest_derived": {},
+      "metric": "blocks_add_mul",
+      "points": [
+        {
+          "commit": "f0868c394db5",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 1,
+          "record": "20261213T0251Z-s4-grid-blocks",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "The Rust degree blocks reproduce 38 complete bases. The fixed selection rule lowers counts on all 14 maximal inputs and increases counts on seven positive-defect inputs. The general block arm regresses on interior width 20 by a factor of 2.54. [pcc:unverified]",
+          "value": 51198190.0
+        }
+      ],
+      "problem": "kernel:s4-grid-interior-fp101-w20",
       "unit": "count"
     },
     {
