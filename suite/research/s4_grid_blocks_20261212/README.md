@@ -118,4 +118,6 @@ The bounds assume field inversion as one operation. The measured prime-field cod
 
 ## Next question
 
+First determine whether there can be arbitrarily large grids of positive defect $o(w^2)$. Try removing the factors $H(d)$ with $d$ in the domain and count repeated-root multisets separately, especially in characteristic two.
+
 Can we correct the boundary calculation in $O(w^4+\delta w^3+\delta^2 w^2)$ operations when $\delta$ dimensions are missing? Try constructing tentative multiplication matrices on the maximal staircase. Start with their commutator images and the residuals of seven polynomials from [the boundary proof](../s4_grid_boundary_20261212/README.md). Use the traces of $T^iP(T)$ and $T^iL$ for $i=0,1,2$ together with $C$. Test whether closure under multiplication gives exactly $\delta$ independent rows. The companion relation suggests these seven generators suffice even in small characteristic. Retain a fallback with the general bound and use new prefixes to evaluate any revised selector.
