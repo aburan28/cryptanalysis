@@ -66,6 +66,7 @@ pub mod affine;
 pub mod batch_mitm;
 pub mod binary_subtract;
 pub mod chain_sat;
+pub mod elliptic_code_decoding;
 pub mod elliptic_log;
 pub mod hashed;
 pub mod lift_bounded;
