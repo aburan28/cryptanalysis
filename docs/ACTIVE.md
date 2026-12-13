@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Determine optimal S₄ regularity under linear row operations (Codex, started 2026-12-13, branch research/s4-row-span-20261213)
 - [x] Compare full bucket coefficient ideals with the cubic multiset baseline (Codex, started 2026-12-13, branch research/s4-bucket-check-20261213, PR #2772)
 - [x] Construct input-only bucket labels and equations for the shared S₄ grid (Codex, started 2026-12-13, branch research/s4-buckets-20261213, PR #2771)
 - [x] Close the even-variable S₄ regularity gap by interpolation (Codex, started 2026-12-13, branch research/s4-labels-20261213, PR #2769)
