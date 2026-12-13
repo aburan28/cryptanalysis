@@ -129,3 +129,14 @@ identity #C + 2(p+1) = #E_rotation + 2 #E_reflection.
 This determines an isogeny class only. It does not identify a selected
 kernel or establish any signed correspondence. It does not apply to
 the other equation in #2758.
+
+## Replay status
+
+At 82778e13b the release example matched expected.txt byte for byte,
+SHA-256 e4410be35d0a8360b95096cf97a23b6dafde948e8d53071765f4090f21e5a082.
+Four targeted suite tests and the release ca-icx build passed. Strict
+standalone module Clippy passed. Suite-wide lint stopped with 37
+diagnostics outside the new files. The hosted custody, research and
+PCC checks passed. Cppcheck flagged the unrelated wolfSSL field and
+CodeQL reported a missing Java class on this revision. This is a
+producer certificate pending independent review.
