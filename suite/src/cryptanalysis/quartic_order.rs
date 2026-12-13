@@ -328,6 +328,33 @@ fn params(large: bool) -> (N, N) {
 }
 fn check(large: bool) {
     let (p, n) = params(large);
+    if !large {
+        let prediction = read(
+            "p224_frobenius_certificate",
+            "14079b86d9ca33af19ea7ff6d58e87406dcb53c234d0494be659c1ab964c45ec",
+        );
+        assert_eq!(num(prediction["elliptic_curve"]["p"].as_str().unwrap()), p);
+        assert_eq!(
+            num(prediction["elliptic_curve"]["group_order"]
+                .as_str()
+                .unwrap()),
+            n
+        );
+        let expected = &prediction["expected_jacobian"];
+        assert_eq!(
+            num(expected["predicted_jacobian_order_Fp"].as_str().unwrap()),
+            n.pow(3)
+        );
+        let coefficients = expected["l_polynomial_coefficients_low_to_high"]
+            .as_array()
+            .unwrap();
+        assert_eq!(coefficients.len(), 7);
+        let value = coefficients
+            .iter()
+            .map(|v| v.as_str().unwrap().parse::<num_bigint::BigInt>().unwrap())
+            .sum::<num_bigint::BigInt>();
+        assert_eq!(value, num_bigint::BigInt::from(n.pow(3)));
+    }
     let m = (&p + one()) * 2u8 - &n;
     let opposite = m.pow(3);
     assert!(n.bit(0) && opposite.modinv(&n).is_some());
@@ -393,7 +420,7 @@ fn check(large: bool) {
         }
     }
 }
-/// Check both fixed fixtures. A false result is inconclusive for the cube.
+/// Check both fixed fixtures. A false result at n alone is inconclusive.
 ///
 /// # Panics
 /// On invalid inputs or violated geometric rank conditions.
