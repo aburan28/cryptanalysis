@@ -540,17 +540,27 @@ impl<'i> LiftBoundedOracle<'i> {
     }
 
     /// Every `(u, v)` shift triple of the window, as six small integers.
+    ///
+    /// The zero tuple comes first, so a candidate that lifts naively is
+    /// certified at the naive lift whatever the window: the order does not
+    /// change which relations are found (the shift chooses the lift curve,
+    /// not the relation), only which lift reports them, and with the naive
+    /// one first `lift_exact_certified_naive` counts exactly the certified
+    /// relations `shift = 0` would also have found.
     fn shifts(&self) -> Vec<[i64; 6]> {
         let j = self.shift;
         let range = || -j..=j;
-        let mut out = Vec::new();
+        let mut out = vec![NO_SHIFT];
         for a in range() {
             for b in range() {
                 for c in range() {
                     for d in range() {
                         for e in range() {
                             for f in range() {
-                                out.push([a, b, c, d, e, f]);
+                                let t = [a, b, c, d, e, f];
+                                if t != NO_SHIFT {
+                                    out.push(t);
+                                }
                             }
                         }
                     }
@@ -1229,6 +1239,23 @@ mod tests {
                 modp > 0,
                 "the control finds bounded relations on a 10-bit curve"
             );
+        }
+    }
+
+    /// The window enumerates the naive lift first and every tuple once.
+    #[test]
+    fn the_window_tries_the_naive_lift_first_and_each_cell_once() {
+        let inst = planted();
+        for (j, n) in [(0u32, 1usize), (1, 729), (2, 15625)] {
+            let mut o = LiftBoundedOracle::new(2, &inst);
+            o.configure(&params(&[("shift", &j.to_string())])).unwrap();
+            let s = o.shifts();
+            assert_eq!(s.len(), n, "shift {j}");
+            assert_eq!(s[0], NO_SHIFT, "shift {j}: the naive lift comes first");
+            let mut sorted = s.clone();
+            sorted.sort_unstable();
+            sorted.dedup();
+            assert_eq!(sorted.len(), n, "shift {j}: every cell once");
         }
     }
 
