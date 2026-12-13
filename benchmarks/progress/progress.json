@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261213T0211Z-s4-grid-selected",
+  "latest_record": "20261213T0226Z-s4-grid-boundary",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 47,
-    "measured": 78,
+    "measured": 79,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7631,10 +7631,10 @@
     {
       "better": "lower",
       "first": 11780142.0,
-      "latest": 4358999.0,
+      "latest": 2643742.0,
       "latest_derived": {
-        "improvement_vs_first_percent": 62.9971,
-        "improvement_vs_previous_percent": 62.9971
+        "improvement_vs_first_percent": 77.5576,
+        "improvement_vs_previous_percent": 39.3498
       },
       "metric": "direct_add_mul",
       "points": [
@@ -7666,6 +7666,21 @@
           "spread": null,
           "summary": "Exploratory selection after seeing original results. Six lower counts, twelve ties, no regressions on the reused panel. All ten original fixtures still select streaming. [pcc:unverified]",
           "value": 4358999.0
+        },
+        {
+          "commit": "32ef6e54f1d7",
+          "date": "2026-12-13",
+          "derived": {
+            "improvement_vs_first_percent": 77.5576,
+            "improvement_vs_previous_percent": 39.3498
+          },
+          "n": 1,
+          "record": "20261213T0226Z-s4-grid-boundary",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "14 lower counts on maximal grids. The other 24 panels used the unchanged method and tied. All 38 coefficient lists match. [pcc:unverified]",
+          "value": 2643742.0
         }
       ],
       "problem": "kernel:s4-grid-maximal-fp101-w20",
