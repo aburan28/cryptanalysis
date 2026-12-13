@@ -40,7 +40,34 @@
 //! - `mode=int`: only integer multiples of a base point, `α = c·λ^k`,
 //!   the plain bounded search `R = c₁Q₁ + c₂Q₂` over the abscissae of the
 //!   column (one abscissa per column on `prime-abscissa`, three on
-//!   `cm-orbit`).  On `prime-abscissa` this is the baseline arm.
+//!   `cm-orbit`).  On `prime-abscissa` this is the plain bounded search.
+//!   It is **not** the lab's pinned baseline arm, which is `mitm`
+//!   (`docs/lead-testing/registry.json`), and it is much dearer than that
+//!   baseline; comparing against it overstates any gain.  See below.
+//!
+//! ## Measured against the pinned baseline
+//!
+//! Every arm below ran on one binary, on the same instance
+//! (`--prime-curve 556537,0,109791,557899`, a 20-bit `j = 0` toy), the same
+//! seed and four repeats, with the matched rho priced in the same run.
+//! Counted `S = ops / sqrt(r)`; every row recovered its logarithm.
+//!
+//! | arm | columns | S (mean) | S / matched rho |
+//! |:--|--:|--:|--:|
+//! | `cm-orbit` + `cm-orbit:m=6,mode=eis` | 40 | 31.6 | 21.1 |
+//! | `prime-abscissa` + `mitm` (pinned baseline) | 40 | 11.6 | 7.7 |
+//! | `prime-abscissa` + `mitm` | 240 | 161.4 | 108.0 |
+//! | `prime-abscissa` + `cm-orbit:m=6,mode=int` | 40 | 334.7 | 224.0 |
+//!
+//! So the Eisenstein arm is about 2.7x **dearer** than the pinned baseline
+//! on this instance, and sits at 21x matched rho where the baseline sits at
+//! 7.7x.  Against the plain bounded search it looks about 10x cheaper, which
+//! is why that comparison must not be made: the plain bounded search is not
+//! the baseline.  At matched probe operations against a plain base with the
+//! same cost, the yield ratio is 1.65 to 1.77, and roughly half of that is
+//! a table twice the size.  That is the constant-factor shape the prior
+//! expectation below predicts, and it does not survive being charged.
+//! `[pcc:unverified]`
 //!
 //! ## What is charged
 //!
