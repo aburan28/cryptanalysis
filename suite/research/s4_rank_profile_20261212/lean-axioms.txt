@@ -1,0 +1,3 @@
+'GridProfile.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridProfile.prefixDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridProfile.recover' depends on axioms: [propext, Classical.choice, Quot.sound]

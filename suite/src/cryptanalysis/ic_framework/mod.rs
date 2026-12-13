@@ -67,6 +67,7 @@ pub mod batch_mitm;
 pub mod binary_subtract;
 pub mod chain_sat;
 pub mod hashed;
+pub mod lift_bounded;
 pub mod linalg;
 pub mod mu4_subtract;
 pub mod mu4_subtract_fast;
@@ -273,6 +274,20 @@ pub struct RunReport {
     pub parallel: Option<ParallelReport>,
 }
 
+/// What the runner checks the recovered logarithm against.  No stage
+/// receives either form: a stage that could read the answer could fake a
+/// relation.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Expected {
+    /// The runner planted `k`; the answer must equal it.
+    Planted(u64),
+    /// The target came in by its coordinates alone (the coordinate-input
+    /// evaluator `eval_point(E, G, Q)` of AGENTS.md §2): the runner holds
+    /// no scalar, and the answer `k` must satisfy `[k]G = Q`, checked
+    /// here with a scratch multiplication that is not charged to the run.
+    Coordinates,
+}
+
 /// Run one configuration end to end.
 ///
 /// `planted` is the logarithm the runner checks the answer against.  No
@@ -283,6 +298,31 @@ pub fn run_pipeline<G: CountedGroup + Sync>(
     base_builder: &dyn FactorBaseBuilder<G>,
     oracle: &mut dyn DecompositionOracle<G>,
     planted: u64,
+    calib: &Calibration,
+    rho_s: Option<f64>,
+) -> Result<RunReport, String>
+where
+    G::Elt: Send + Sync,
+{
+    run_pipeline_with(
+        ctx,
+        spec,
+        base_builder,
+        oracle,
+        Expected::Planted(planted),
+        calib,
+        rho_s,
+    )
+}
+
+/// [`run_pipeline`] with the check spelled out: against a planted scalar,
+/// or against the target's coordinates when no scalar exists.
+pub fn run_pipeline_with<G: CountedGroup + Sync>(
+    ctx: &InstanceCtx<G>,
+    spec: &PipelineSpec,
+    base_builder: &dyn FactorBaseBuilder<G>,
+    oracle: &mut dyn DecompositionOracle<G>,
+    expected: Expected,
     calib: &Calibration,
     rho_s: Option<f64>,
 ) -> Result<RunReport, String>
@@ -530,7 +570,14 @@ where
         },
         verify: ver,
         recovered: outcome.recovered,
-        verified: outcome.verified && outcome.recovered == Some(planted),
+        verified: outcome.verified
+            && match expected {
+                Expected::Planted(k) => outcome.recovered == Some(k),
+                Expected::Coordinates => outcome.recovered.is_some_and(|k| {
+                    let mut scratch = GroupOps::default();
+                    ctx.group.mul(&mut scratch, ctx.generator, k) == ctx.target
+                }),
+            },
         total_gae,
         cost_qualification: (matches!(oracle.name(), "subtract-mu4" | "subtract-mu4-fast")).then(|| "partial_counted_cost: μ4 conversion, validation and backend arithmetic are unpriced; total-cost and speedup unknown".to_string()),
         s,
