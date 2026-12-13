@@ -5,7 +5,7 @@ use super::{
     triples::{det, dot, extend, values},
     unit, z, Curve, Row, Space, N,
 };
-fn coord(line: &str) -> (N, N) {
+pub(super) fn coord(line: &str) -> (N, N) {
     let (x, y) = line.split_once(" x=").unwrap().1.split_once(" y=").unwrap();
     (x.parse().unwrap(), y.parse().unwrap())
 }
@@ -223,6 +223,9 @@ fn verify(v: &Space, p: &N) {
 /// # Panics
 /// On degenerate residual algebras or inconsistent coordinates.
 pub fn replay() {
+    let _ = lines();
+}
+pub(super) fn lines() -> Space {
     let (c, _) = geometry(false);
     let p = &c.p;
     let u = families(p);
@@ -254,6 +257,7 @@ pub fn replay() {
     for (a, r) in [1, 3, 9].into_iter().zip(v) {
         println!("generator={a} scales={r:?}");
     }
+    basis
 }
 fn characters(v: &Space, p: &N) -> Space {
     let m = (p - one()) / 3u8;
