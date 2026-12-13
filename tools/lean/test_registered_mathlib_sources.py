@@ -34,7 +34,9 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 16)
+        self.assertEqual(len(rows), 17)
+        labels = rows['suite/research/s4_labels_20261213/Labels.lean']
+        self.assertEqual(labels['native_names'], ['GridLabels.pick', 'GridLabels.selectRows'])
         lower = rows['suite/research/s4_lower_20261213/Lower.lean']
         self.assertEqual(lower['native_names'], [
             'GridLower.specialize', 'GridLower.expand', 'GridLower.discriminant',
