@@ -74,6 +74,7 @@ pub mod lift_bounded;
 pub mod linalg;
 pub mod mu4_subtract;
 pub mod mu4_subtract_fast;
+pub mod mw_sections;
 pub mod plugins;
 pub mod prime_batch_mitm;
 pub mod rep_join;
