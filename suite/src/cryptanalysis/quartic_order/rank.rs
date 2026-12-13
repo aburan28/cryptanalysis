@@ -153,7 +153,7 @@ pub fn replay224() {
         format!("{:x}", Sha256::digest(tape)),
         "99c9891a5b9a605794eef2a88fea7ff5da7dc5389d3a8c78bef2d6dd338af1f8"
     );
-    let streams = tape.as_chunks::<1856>().0;
+    let streams: [&[u8]; 9] = std::array::from_fn(|i| &tape[1856 * i..1856 * (i + 1)]);
     for (i, s) in streams.iter().enumerate() {
         assert!(!streams[..i].contains(s));
     }
@@ -181,8 +181,8 @@ pub fn replay224() {
     );
     let k = &m * 3u8;
     let mut accepted = true;
-    for triple in streams.as_chunks::<3>().0 {
-        let points: [Point; 3] = std::array::from_fn(|i| sample(&c, &base, &triple[i]));
+    for group in 0..3 {
+        let points: [Point; 3] = std::array::from_fn(|i| sample(&c, &base, streams[3 * group + i]));
         assert!(independent(&points[0], &points[1], &points[2], &c.p));
         let [a, b, d] = points.map(|(x, y)| c.witness(x, y, base.clone()));
         let sum = c.flip_sum(&c.flip_sum(&a, &b), &c.flip_sum(&d, &c.zero()));
