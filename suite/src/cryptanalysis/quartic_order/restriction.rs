@@ -1,7 +1,7 @@
 //! Restriction of translated cubed theta sections to pairs of points.
 use super::{basis, geometry, kernel, reduce, z, Curve, Row, Space, N};
 use sha2::{Digest, Sha256};
-fn families(p: &N) -> Vec<Space> {
+pub(super) fn families(p: &N) -> Vec<Space> {
     let data = include_str!("../../../../research/p224_contact_20261213/expected.txt");
     assert_eq!(
         format!("{:x}", Sha256::digest(data)),
