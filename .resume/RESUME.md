@@ -1,36 +1,31 @@
-# Resume: cryptanalysis @ research/prime-m3-all8-pencil-ratchet-20261213
+# Resume: cryptanalysis @ research/elliptic-code-list-decoding-20261213
 
 ## Goal
-Advance prime-field ECDLP index-calculus relation solving and end-to-end coordinate-only DLP cost (`ic:prime-split-graph-secant-lane1`) beyond PR #2736 across four coupled tracks: (1) complete 8-sign arity-3 cubic-quotient elimination (`cq-horner-m3-all8`), (2) first complete solving-work evaluation of the Boolean-offset ordinate pencil (`FB1h29cc024e755c` and prospective prime-field cells) comparing 5/7/9-variable selector F4 arms against selector-free `pencil-qq-horner-pseudogcd`, (3) sublinear-`p` Gray-code barycentric Frobenius split-graph setup (`O(d^2 log p)` per trial, zero full-field curve scan), and (4) end-to-end coordinate-only `eval_point(E, G, Q)` cold `S` and `charged_field_ops` ratchet against PR #2736 and matched Teske negation Pollard rho, backed by kernel-checked Lean 4 theorems. Draft PR #2755. Public toy/historical curves only. Every empirical figure `[pcc:unverified]`.
+Pursue lead **LEAD-ICP-elliptic-code-list-decoding** (atlas: `crypto-autoresearcher:knowledge/leads/ecdlp/ic-prime/LEAD-ICP-elliptic-code-list-decoding.yaml`): decide, with a costed paired test, whether Zhang–Liu elliptic-code list decoding (ePrint 2018/795, ProvSec 2019) finds the minimum-weight codewords of the factor-base evaluation code — i.e. the k-subsets of the factor base decomposing the target — more cheaply than plain enumeration of k-subsets, at p ≈ 2^16, B ≈ 2^8, k = 2..6. Draft PR #2757 tracks the work. Public toy curves only; every measured figure `[pcc:unverified]`.
 
 ## Lead / hypothesis
-1. **Complete 8-sign `cq-horner-m3-all8` (`LEAD-ICP-split-graph-secant-presentation`, `source:abae5c25dda31ef721a7d9e56490c7c3`):** Same-sign `cq-horner-m3` in PR #2736 captured 2 of 8 sign combinations. For the 6 mixed-sign branches (2 unordered sign orbits `(eps, eps, -eps)`), `D_eps(T) = E_2 T^2 + E_1 T + E_0` has two distinct non-2-torsion roots in common with `Q_{u,w}(T)`, forcing `E_2 != 0`, remainder `M_1 = M_0 = 0`, Vieta third root `x_3 = (E_1 - c_2 E_2)/E_2` satisfying `M_2 = E_2^2 D_{-eps}(x_3) = 0`, `Q_{u,w}(T) | (h(T)^2 - f(T))`, and universal non-vanishing pure-monomial leading coefficient `lc_{w^{2d-2}}(M_1) = h_d^2 u^2 != 0` across all `d >= 3` `[pcc:unverified]`.
-2. **Boolean-offset ordinate pencil (`pencil_search_20261101`, `four_tracks_20261101`, `source:292a4a43a6b9a268efa5131d2ce21443`):** Prior work proved canonical homogeneous degrees `7` (7-var linear), `6` (7-var XOR), and `5` (9-var one-hot) vs `9` (2-var dense) on `FB1h29cc024e755c` (`p=17, 8` columns) and left 1-bit-per-slot quartic projection and affine solving work unmeasured. We hypothesize selector-variable F4 loses to 2-var dense F4 due to Macaulay column blowup, whereas `pencil-qq-horner-pseudogcd` shares one degree-`d0` Horner division `h0(T) mod Q_m(T)` per target and solves all offset pairs via constant-shifted `upoly_pseudogcd` without selector variables or complete-splitting setup `[pcc:unverified]`.
-3. **Sublinear-`p` setup & online `S` ratchet:** Replacing `O(d*p)` per-trial root scanning with Gray-code barycentric sign flips + nodal quotient `R_sigma(X) = (h_sigma(X)^2 - f(X))/N(X)` + Frobenius `X^p == X mod R_sigma(X)`, and replacing 32-scalar-mul walk initialization + arity-2-only online probing with a 12-addition balanced-ternary walk table + tiered `m=2 / m=3-all8` decomposition lowers cold `S` by `>= 2x` below PR #2736 `[pcc:unverified]`.
+The lead card's desk check (report `ecdlp-leads-desk-20261104`, conclusions quoted on the card) predicts **no**: the Guruswami–Sudan agreement bound `t > sqrt(n·deg G)` exceeds `k` whenever `B > k`, so list decoding around a fixed received word cannot reach minimum-weight codewords (agreement with the zero word is exactly `k`); any received-word strategy must supply the missing agreement itself — about `k` guessed zero positions — which predicts enumeration-level cost. The authors' own 2019 talk says the method "is not efficient currently, and it is even not of square-root time". The card asks for a costed test to confirm or refute. **Prediction (frozen before runs):** arm L (exact list decoding) finds exactly the same relations as arm E (enumeration) at work per relation not below enumeration; the agreement profile shows every minimum-weight codeword at agreement exactly `k`, below both GS radius forms; verdict "enumeration in disguise", lead closes at cost-model scope with LEAD-ICP-generic-table-decomposition.
 
 ## Spec
-- Frozen protocol, predictions, and seed manifest:
-  - `research/prime_field_m3_pencil_ratchet_20261213/PROTOCOL.json`
-  - `research/prime_field_m3_pencil_ratchet_20261213/PREDICTIONS.md`
-  - `research/prime_field_m3_pencil_ratchet_20261213/SEEDS.json`
-- Native Rust implementation: `suite/src/cryptanalysis/prime_m3_pencil_ratchet.rs`, wired into `suite/src/cryptanalysis/mod.rs` and `ca-icx m3-pencil-ratchet` (`suite/src/cli/tools/icx.rs`), plus coordinate-only `research/prime_field_m3_pencil_ratchet_20261213/validation/eval_point.py`.
-- Formal Lean 4 proof: `research/prime_field_m3_pencil_ratchet_20261213/lean/PrimeM3PencilRatchet.lean` (`leanprover/lean4:v4.35.0-rc4`, `audited 14 theorems; 0 failing, 0 trusted`), registered in `tools/lean/registered-mathlib-sources-20261117.json` and `.github/workflows/chained-transfer-induced-proof.yml`.
+- Preregistration (cells, seeds, arms, accounting, deviations): module docs of `suite/src/cryptanalysis/ic_framework/elliptic_code_decoding.rs` (frozen 2026-12-13, before any measurement run).
+- Instrument: `suite/src/cryptanalysis/ic_framework/elliptic_code_decoding.rs` (+ `_tests.rs`), registered in `ic_framework/mod.rs`; measurement driver `suite/examples/elliptic_code_decoding_measure.rs`.
+- Literature grounding: `KN-LIT-643` (vault), desk-report conclusions via the lead card, abstract + search-indexed PDF excerpts (full text behind Cloudflare — access limit recorded, fidelity check against the full text remains owed).
+- Sources checked: research-kb `source:a72c3e22133bbec0e82a5f9c3cc5b59e` (lead card), `source:41f99c2724cff9892d4a711de0f38753` (KN-LIT-643); catalog `/srv/research-kb/data/catalog.sqlite`.
 
 ## State
-- Opened worktree `/home/adamburan/work/wt-prime-m3-pencil-ratchet-20261213` off `origin/main` (`3a363305e`), committed `docs/ACTIVE.md`, pushed branch, and opened draft PR #2755.
-- Frozen `PROTOCOL.json`, `SEEDS.json`, and `PREDICTIONS.md` (`374391e50`) prior to code or benchmark execution.
-- Kernel-checked and registered `PrimeM3PencilRatchet.lean` (`14/14` theorems, `0` custom axioms).
-- Implemented `prime_m3_pencil_ratchet.rs` (`4/4` `--release` unit tests passing, `0` clippy/rustdoc findings on our files) and `eval_point.py` (`138/138` exhaustive on `fresh-p131-d3`).
-- Executed and closed benchmark record `benchmarks/records/20261213T1933Z-prime-m3-all8-pencil-ratchet-r1.json` (`measured`) and rendered `REPORT.md`, `REPORT.svg`, and `REPORT.pdf` (`47,924` bytes `< 64 KiB`, `lint-prose: 0 finding(s)`).
+- Construction verified by 7/7 module tests (dimension `k`, planted correspondence both directions, arm L == arm E set equality on toy cells, agreement bound `≤ k` below GS radius, mechanism check can fail, named refusals, reproducibility) `[pcc:unverified]`.
+- Clippy gate run; the module is clean; pre-existing clippy errors on `origin/main` in untouched files (`characteristic_search.rs`, `ic/mod.rs`, `bsgs_fast.rs`, `ecc2k130_campaign.rs`, clippy 1.100) are reported on the PR, not fixed here.
+- Measurement runs: not started at the time of this checkpoint.
 
 ## Next steps
-1. Merge `origin/main`, run all pre-push verification gates, push checkpoint + branch, update PR #2755 body, mark ready, and track CI to merge.
+1. Run the fast pre-registered cells: `cd suite && cargo run --release --example elliptic_code_decoding_measure` (writes `research/elliptic_code_decoding_20261213/measurements.json`).
+2. Run the heavy cell S1.5 under `exp compute --` in the background; record censoring/extrapolation for S1.6 arm E (B = 256, k = 6) and the S3.6 B = 96 probe.
+3. Write `research/elliptic_code_decoding_20261213/REPORT.md` (question, workload, controls, revisions+hashes, hardware, commands, raw measurements, correctness checks, costs, interpretation, limits); commit measurements JSON (< 64 KiB) with it.
+4. Update the PR body with the measured table and verdict; mark ready; enable auto-merge; track to merge.
+5. Follow-up owed (needs the vault key, unavailable on this host): update the atlas lead row disposition in `crypto-autoresearcher`.
 
 ## Runs in flight
-None (benchmark record `20261213T1933Z-prime-m3-all8-pencil-ratchet-r1` completed and closed).
+None yet. (S1.5 arm E will run under `exp compute` once started; command recorded in Next steps.)
 
 ## Stop and success conditions
-- 100% bijection against exhaustive ground-truth signed triples (Track 1) and ordered pairs (Track 2) with 0 undetermined solves and 0 witness discrepancies `[pcc:unverified]`.
-- Sublinear-`p` split-graph setup eliminates full-field curve scans and lowers cold setup ops on `d=5..6` cells `[pcc:unverified]`.
-- Coordinate-only `eval_point(E, G, Q)` recovers `138/138` (`p=131`), `16/16` (`p=1009`), and `16/16` (`p=4099`) scalars with strictly lower cold `S` than PR #2736 (`27.30` and `15.64`) `[pcc:unverified]`.
-- All Lean 4 proofs pass with 0 `sorry` and 0 custom axioms, and all pre-push and CI checks pass on PR #2755.
+Success: every pre-registered fast cell measured with set equality `true` where both arms ran; heavy cells measured or openly censored with extrapolation; REPORT.md committed; PR #2757 merged. Stop: if a cell's arm L is infeasible within the wall budget, record the censoring and the exact command + extrapolation rather than shrinking the requirement silently; if the set equality fails anywhere, stop and diagnose before reporting anything else.
