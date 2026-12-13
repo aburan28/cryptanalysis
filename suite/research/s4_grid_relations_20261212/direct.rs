@@ -98,17 +98,31 @@ impl Ring {
     fn adj_norm(&self, a: &Triple) -> (Triple, P) {
         let b = self.step(a, 0);
         let c = self.step(&b, 0);
+        let cols = [a, &b, &c];
         let adj = std::array::from_fn(|i| {
             let (j, k) = ((i + 1) % 3, (i + 2) % 3);
-            sub(&self.times(&b[j], &c[k]), &self.times(&b[k], &c[j]), self.p)
+            // adj[i,0] is the cofactor at row 0, column i.
+            sub(
+                &self.times(&cols[j][1], &cols[k][2]),
+                &self.times(&cols[k][1], &cols[j][2]),
+                self.p,
+            )
         });
-        let det = [a, &b, &c]
-            .iter()
-            .zip(&adj)
-            .fold(P::new(), |acc, (col, f)| {
-                sum(&acc, &self.times(&col[0], f), self.p)
-            });
+        let det = cols.iter().zip(&adj).fold(P::new(), |acc, (col, f)| {
+            sum(&acc, &self.times(&col[0], f), self.p)
+        });
         (adj, det)
+    }
+}
+
+#[test]
+fn companion_adjugate() {
+    // T times (T²-uT+v) equals r, even in small characteristic.
+    for p in [2, 3, 5, 7] {
+        let ring = Ring::new(&P::from([([0, 0, 4], 1)]), p);
+        let (adj, norm) = ring.adj_norm(&[P::new(), con(1), P::new()]);
+        assert_eq!(adj, [var(1), scale(&var(0), p - 1, p), con(1)]);
+        assert_eq!(norm, var(2));
     }
 }
 

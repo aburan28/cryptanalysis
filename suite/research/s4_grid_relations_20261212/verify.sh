@@ -11,11 +11,11 @@ if command -v exp >/dev/null; then
     build=(exp build --)
     run=(exp compute --)
 fi
-flags=(--edition 2021 -Dwarnings -O -C overflow-checks=yes)
+flags=(--edition 2021 -Dwarnings -C overflow-checks=yes)
 "${build[@]}" rustc "${flags[@]}" --test main.rs -o "$tmp/tests"
 "${build[@]}" "$tmp/tests" --test-threads=1
 if [[ ${1:-} == --test ]]; then exit 0; fi
-"${build[@]}" rustc "${flags[@]}" main.rs -o "$tmp/panel"
+"${build[@]}" rustc "${flags[@]}" -O main.rs -o "$tmp/panel"
 "${run[@]}" "$tmp/panel" >"$tmp/results.tsv" 2>"$tmp/stages.tsv" || {
     tail -20 "$tmp/stages.tsv" >&2
     exit 1
