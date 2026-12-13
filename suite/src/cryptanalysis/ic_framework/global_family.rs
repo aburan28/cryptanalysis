@@ -21,7 +21,7 @@
 //!
 //! ## What is built
 //!
-//! * [`certify`] takes three integral points `P_1, P_2, R` and certifies
+//! * [`prove_exact`] takes three integral points `P_1, P_2, R` and certifies
 //!   `P_1 + P_2 = R` exactly in `Ê(Q)` with the rational group law of
 //!   [`RatCurve`], on the lift curve through the three points
 //!   ([`RatCurve::through`]).  Three collinear points on
@@ -39,7 +39,7 @@
 //!
 //! * Certification: one exact rational group addition (plus the unpriced
 //!   rational construction of the lift curve), reported as
-//!   `cert_exact_adds` and `cert_ns`.  Rational arithmetic on big
+//!   `exact_adds` and `exact_ns`.  Rational arithmetic on big
 //!   integers costs more than a word operation; it is reported, not
 //!   converted.
 //! * Direct finding at a prime `q`: the bounded finite-field search for
@@ -55,7 +55,7 @@
 //!   nothing per prime; one that re-checks pays about what direct finding
 //!   costs.
 //!
-//! `amortisation = good primes served / certifications` is the headline
+//! `amortisation = good primes served / exact_proofs` is the headline
 //! counter.  Bad-reduction primes are a finite set (divisors of the
 //! discriminant), so the factor grows with the prime range.
 
@@ -70,15 +70,15 @@ use super::lift_bounded::{minv, mmul, LiftZ, ModCurve, ModPt, RatCurve};
 
 /// An exactly certified relation `P_1 + P_2 = R` in `Ê(Q)`.
 #[derive(Clone, Debug)]
-pub struct Certified {
+pub struct ExactRelation {
     pub curve: RatCurve,
     pub p1: LiftZ,
     pub p2: LiftZ,
     pub r: LiftZ,
     /// Exact rational group additions spent on the certification.
-    pub cert_exact_adds: u64,
+    pub exact_adds: u64,
     /// Wall time of curve construction plus certification.
-    pub cert_ns: u128,
+    pub exact_ns: u128,
 }
 
 /// The lift curve through `P_1, P_2, R`, or `None` if it does not exist
@@ -89,18 +89,18 @@ pub fn lift_curve(p1: LiftZ, p2: LiftZ, r: LiftZ) -> Option<RatCurve> {
 
 /// Certify `P_1 + P_2 = R` over `Q` on the lift curve, or `None` if the
 /// three points are not collinear (the relation does not hold).
-pub fn certify(p1: LiftZ, p2: LiftZ, r: LiftZ) -> Option<Certified> {
+pub fn prove_exact(p1: LiftZ, p2: LiftZ, r: LiftZ) -> Option<ExactRelation> {
     let t = Instant::now();
     let curve = lift_curve(p1, p2, r)?;
     let s = curve.add(&RatCurve::point(p1), &RatCurve::point(p2));
     let ns = t.elapsed().as_nanos();
-    (s == RatCurve::point(r)).then_some(Certified {
+    (s == RatCurve::point(r)).then_some(ExactRelation {
         curve,
         p1,
         p2,
         r,
-        cert_exact_adds: 1,
-        cert_ns: ns,
+        exact_adds: 1,
+        exact_ns: ns,
     })
 }
 
@@ -209,9 +209,9 @@ pub struct FamilyReport {
     /// Good primes at which it fails.
     pub failures: Vec<u64>,
     /// Certifications spent (0 or 1 for a scan of one relation).
-    pub certifications: u64,
-    pub cert_exact_adds: u64,
-    pub cert_ns: u128,
+    pub exact_proofs: u64,
+    pub exact_adds: u64,
+    pub exact_ns: u128,
     pub verify_adds: u64,
     pub direct_adds: u64,
     pub direct_lookups: u64,
@@ -223,10 +223,10 @@ pub struct FamilyReport {
 impl FamilyReport {
     /// Good primes served per certification (0 if nothing certified).
     pub fn amortisation(&self) -> f64 {
-        if self.certifications == 0 {
+        if self.exact_proofs == 0 {
             0.0
         } else {
-            self.served as f64 / self.certifications as f64
+            self.served as f64 / self.exact_proofs as f64
         }
     }
 
@@ -237,9 +237,9 @@ impl FamilyReport {
         m.insert("gf_good_primes".into(), self.good_primes);
         m.insert("gf_good_primes_served".into(), self.served);
         m.insert("gf_failures".into(), self.failures.len() as u64);
-        m.insert("gf_certifications".into(), self.certifications);
-        m.insert("gf_cert_exact_adds".into(), self.cert_exact_adds);
-        m.insert("gf_cert_ns".into(), self.cert_ns as u64);
+        m.insert("gf_exact_proofs".into(), self.exact_proofs);
+        m.insert("gf_exact_adds".into(), self.exact_adds);
+        m.insert("gf_exact_ns".into(), self.exact_ns as u64);
         m.insert("gf_verify_adds".into(), self.verify_adds);
         m.insert("gf_direct_adds".into(), self.direct_adds);
         m.insert("gf_direct_lookups".into(), self.direct_lookups);
@@ -249,7 +249,7 @@ impl FamilyReport {
 }
 
 /// Scan `primes` for the relation `p1 + p2 = r` on the lift curve through
-/// the three points.  `certifications` is 1 iff the relation is certified
+/// the three points.  `exact_proofs` is 1 iff the relation is certified
 /// over `Q`; otherwise the scan measures accidental reductions.
 pub fn scan(p1: LiftZ, p2: LiftZ, r: LiftZ, primes: &[u64]) -> Option<FamilyReport> {
     let curve = lift_curve(p1, p2, r)?;
@@ -260,10 +260,10 @@ pub fn scan(p1: LiftZ, p2: LiftZ, r: LiftZ, primes: &[u64]) -> Option<FamilyRepo
 /// have no unique lift curve, but may still lie on a known one).
 pub fn scan_on(curve: &RatCurve, p1: LiftZ, p2: LiftZ, r: LiftZ, primes: &[u64]) -> FamilyReport {
     let mut rep = FamilyReport::default();
-    if let Some(c) = certify_on(curve, p1, p2, r) {
-        rep.certifications = 1;
-        rep.cert_exact_adds = c.0;
-        rep.cert_ns = c.1;
+    if let Some(c) = prove_exact_on(curve, p1, p2, r) {
+        rep.exact_proofs = 1;
+        rep.exact_adds = c.0;
+        rep.exact_ns = c.1;
     }
     for &q in primes {
         rep.primes_scanned += 1;
@@ -292,7 +292,7 @@ pub fn scan_on(curve: &RatCurve, p1: LiftZ, p2: LiftZ, r: LiftZ, primes: &[u64])
     rep
 }
 
-fn certify_on(curve: &RatCurve, p1: LiftZ, p2: LiftZ, r: LiftZ) -> Option<(u64, u128)> {
+fn prove_exact_on(curve: &RatCurve, p1: LiftZ, p2: LiftZ, r: LiftZ) -> Option<(u64, u128)> {
     let t = Instant::now();
     let ok = [p1, p2, r]
         .iter()
@@ -376,10 +376,10 @@ mod tests {
             (pt(3, 4), pt(20, 89), pt(2, 1)),
             (pt(3, 4), pt(4, 7), pt(2, -1)),
         ] {
-            let c = certify(p1, p2, r).expect("collinear over Q");
-            assert_eq!(c.cert_exact_adds, 1);
+            let c = prove_exact(p1, p2, r).expect("collinear over Q");
+            assert_eq!(c.exact_adds, 1);
             let rep = scan(p1, p2, r, &primes).unwrap();
-            assert_eq!(rep.certifications, 1);
+            assert_eq!(rep.exact_proofs, 1);
             assert!(rep.good_primes >= 1200, "good = {}", rep.good_primes);
             assert!(rep.failures.is_empty(), "failed at {:?}", rep.failures);
             assert_eq!(rep.served, rep.good_primes);
@@ -390,16 +390,16 @@ mod tests {
             assert_eq!(rep.verify_adds, rep.good_primes);
             println!(
                 "global_family: range <= {RANGE}: {} primes, {} bad {:?}, {} good primes served \
-                 by {} certification(s) ({:.0} per certification); cert = {} exact add, {} ns; \
+                 by {} exact proof(s) ({:.0} per proof); proof = {} exact add, {} ns; \
                  direct = {} adds + {} lookups over the range; verify = {} adds",
                 rep.primes_scanned,
                 rep.bad_primes.len(),
                 rep.bad_primes,
                 rep.served,
-                rep.certifications,
+                rep.exact_proofs,
                 rep.amortisation(),
-                rep.cert_exact_adds,
-                rep.cert_ns,
+                rep.exact_adds,
+                rep.exact_ns,
                 rep.direct_adds,
                 rep.direct_lookups,
                 rep.verify_adds
@@ -517,7 +517,7 @@ mod tests {
                     }
                     triples += 1;
                     let rep = scan_on(&e, p1, p2, r, &primes);
-                    assert_eq!(rep.certifications, 0, "must not certify over Q");
+                    assert_eq!(rep.exact_proofs, 0, "must not prove_exact over Q");
                     good_checks += rep.good_primes;
                     accidents += rep.served;
                     for q in primes.iter() {
@@ -564,10 +564,10 @@ mod tests {
     #[test]
     fn a_corrupted_relation_is_not_certified_and_fails_in_the_scan() {
         // (3,4) + (20,89) = (2,1), not (2,-1) and not (10,31)
-        assert!(certify(pt(3, 4), pt(20, 89), pt(2, -1)).is_none());
+        assert!(prove_exact(pt(3, 4), pt(20, 89), pt(2, -1)).is_none());
         let e = fixture_curve();
         let rep = scan_on(&e, pt(3, 4), pt(20, 89), pt(10, 31), &primes_up_to(RANGE));
-        assert_eq!(rep.certifications, 0);
+        assert_eq!(rep.exact_proofs, 0);
         assert!(rep.failures.len() as u64 > rep.good_primes * 99 / 100);
     }
 }
