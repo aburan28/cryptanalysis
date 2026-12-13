@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261213T0041Z-lift-bounded-oracle-phase1",
+  "latest_record": "20261213T0108Z-s4-closure-replay",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 47,
-    "measured": 73,
+    "measured": 74,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7603,6 +7603,29 @@
         }
       ],
       "problem": "kernel:prime_field_pqnd_next",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 61822688.0,
+      "latest": 61822688.0,
+      "latest_derived": {},
+      "metric": "closure_add_mul",
+      "points": [
+        {
+          "commit": "972f44e0797c",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 1,
+          "record": "20261213T0108Z-s4-closure-replay",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Deterministic Rust replay of the shared cubic grid. Width 14 closure matched the reduced multiset F4 basis. Counts cover field additions and multiplications, excluding verification and root extraction. [pcc:unverified]",
+          "value": 61822688.0
+        }
+      ],
+      "problem": "kernel:s4-grid-closure-fp23-w14",
       "unit": "count"
     },
     {
