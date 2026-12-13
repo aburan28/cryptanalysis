@@ -64,3 +64,58 @@ The scan costs $O(w^3)$ and coordinate conversion costs $O(w^4)$. Every degree h
 The fixed panels consist of 18 earlier inputs plus 20 cases declared prospectively for the boundary study. Those latter inputs were already observed on the earlier methods. They test transfer across widths and quartics here, with no claim of a new unseen holdout set. All prefixes within families are correlated. The accounting includes target construction, scan, coordinate and generator setup, elimination, recovery and the final relations. Executed subtractions and additions have the same cost. The Fermat inversion multiplications are counted and inversion markers are listed separately. Indexing, copying, diagnostics and serialization are outside the arithmetic count. There are no wall-clock comparisons.
 
 [Small controls](tests.rs) intentionally form the otherwise avoided dense product for validation only. They compare both the generated and transformed evaluation matrices with direct point evaluation, the complete ordered profile with a separate full-matrix factorization, and the final coefficient vectors with scalar elimination. These tests include all degree-four monomial heads with and without lower terms, the first four choices of a shear coordinate failing, an empty set, a triple root and a maximal grid. The prototype handles the pinned prime fields with checked fixed-width arithmetic. The theorem permits any field with at least $w$ distinct nodes.
+
+## Measured field counts
+
+Run `./verify.sh` to check all input hashes, run the Rust controls, rebuild the three calculations, and compare [totals](results.tsv) and [stage counts](stages.tsv) byte for byte. The [one-page comparison](report.pdf) and [vector version](report.svg) include all rows. The shared-host wrapper places compilation and tests in `exp build` and the comparison in `exp compute`. The recorded run used commit `f0868c394db5adc5c0169cd8b890d66364ca246d`.
+
+All 38 ordered lists of polynomials agreed, including every coefficient. Every returned polynomial also evaluated to zero on every surviving point. The driver checked all 18 prior stage records from PR #2730 and all 38 prior records from PR #2733. It checked the ten older serialized bases and performed independent scalar elimination at width eight. The general calculation executed at least one seven-product split on 18 of the 38 inputs. [pcc:unverified]
+
+| Panel | Method | Lower | Equal | Higher | Total additions and multiplications |
+|---|---|---:|---:|---:|---:|
+| Original 18 | Previous | | | | 40,875,072 |
+| Original 18 | Blocks | 0 | 2 | 16 | 319,048,891 |
+| Original 18 | Selected | 4 | 12 | 2 | 78,190,010 |
+| Boundary study 20 | Previous | | | | 312,824,947 |
+| Boundary study 20 | Blocks | 0 | 0 | 20 | 1,654,888,948 |
+| Boundary study 20 | Selected | 10 | 5 | 5 | 496,340,256 |
+
+Each comparison uses Previous on that same row. The sums weight each input once, so large cases dominate. The two ties for Blocks are precisely the empty sets. Every improvement in Selected comes from the maximal-rank boundary algorithm. Every time the selection rule chose Blocks the total increased. These data favor the previous positive-defect path throughout the measured range. They provide no evidence for a finite crossover. [pcc:unverified]
+
+### All seven selector regressions
+
+| Panel | Family | Width | Defect | Previous | Selected | Seven-product nodes |
+|---|---|---:|---:|---:|---:|---:|
+| Original | interior | 16 | 190 | 6,670,384 | 15,729,317 | 14 |
+| Original | interior | 20 | 313 | 20,159,322 | 51,198,190 | 65 |
+| Boundary study | near | 8 | 14 | 597,778 | 859,863 | 0 |
+| Boundary study | near | 12 | 41 | 4,979,375 | 7,298,256 | 11 |
+| Boundary study | near | 16 | 79 | 22,434,156 | 34,377,807 | 51 |
+| Boundary study | near | 20 | 128 | 71,426,744 | 116,537,676 | 133 |
+| Boundary study | near | 24 | 186 | 181,557,160 | 316,021,604 | 350 |
+
+The smallest near case regresses even with zero seven-product splits. Raising the recursion threshold alone cannot address that row. At the largest regressing width in each panel, both the profile and the recovery steps already exceed the corresponding previous cost. Coordinate conversion accounts for less than 2% of each new total. [pcc:unverified]
+
+| Stage | Interior 20 previous | Interior 20 blocks | Near 24 previous | Near 24 blocks |
+|---|---:|---:|---:|---:|
+| Quartic and enumeration | 45,111 | 45,111 | 247,829 | 247,829 |
+| Coordinates | 0 | 695,592 | 0 | 2,578,104 |
+| Generators | 49,770 | 43,975 | 278,436 | 110,096 |
+| Profile | 16,899,200 | 31,056,695 | 133,811,218 | 197,398,612 |
+| Recovery | 3,165,241 | 19,356,817 | 47,219,677 | 115,686,963 |
+| Columns and emission | 0 | 0 | 0 | 0 |
+| Total | 20,159,322 | 51,198,190 | 181,557,160 | 316,021,604 |
+
+Zero means that the corresponding step used no counted field arithmetic. Emission still visits the coefficients and writes a polynomial for each head. The stage file distinguishes adds, multiplies and inversions.
+
+## Proof coverage and limits
+
+[GridBlocks.lean](GridBlocks.lean) contains three finite-matrix statements in namespace `GridBlocks`. The hypotheses in `schur` use $x$ and $v$ for the shifted rows of the bottom and top blocks. The conclusion is the displacement update in [the elimination](blocks.rs). In `reuse`, $i$ selects the slots, $j$ inserts them and $p$ inverts the selected minor. The product of the two revised generators equals the sum before compression. In `backward`, $x$ is the current $X_d^0$ and $z$ is the solution on the pivot rows. The update makes the residual zero. [pcc:unverified]
+
+For a local check run `lake env lean /absolute/path/to/GridBlocks.lean` from a prepared checkout of crypto-lean `d3eb3b2a661637f7ee708cb247935cafb0fb10e6` with Lean 4.35.0 and Mathlib `cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`. [Axiom output](lean-axioms.txt) lists `propext`, `Classical.choice` and `Quot.sound`. The [repository corpus](../../../tools/lean/registered-mathlib-sources-20261117.json) separately pins Lean 4.35.0-rc4 and Mathlib `021c46bdd042f67b538b9f9871d556a93713a9a9`. The local environment lacks `lean4checker --fresh`. The field bound, existence of the invertible pivot minors, degree filtration, original column profile, and correspondence with the code have written arguments only.
+
+The bounds assume field inversion as one operation. The measured prime-field code instead charges the actual exponentiation products, adding at most $O(w^2 \log p)$ operations at prime $p$. Both full rectangular arrays $U$ and $C$ can occupy $O(w^4)$ words. The code is a finite experiment for $w\ge5$ and the supplied primes. It assumes a degree-four target and distinct domain entries. A constant-size direct calculation suffices at smaller widths. No assumption of square-free cubic roots, generic rank or invertible point coordinates enters the bound. [pcc:unverified]
+
+## Next question
+
+Can we correct the boundary calculation in $O(w^4+\delta w^3+\delta^2 w^2)$ operations when $\delta$ dimensions are missing? Try constructing tentative multiplication matrices on the maximal staircase. Start with their commutator images and the residuals of seven polynomials from [the boundary proof](../s4_grid_boundary_20261212/README.md). Use the traces of $T^iP(T)$ and $T^iL$ for $i=0,1,2$ together with $C$. Test whether closure under multiplication gives exactly $\delta$ independent rows. The companion relation suggests these seven generators suffice even in small characteristic. Retain a fallback with the general bound and use new prefixes to evaluate any revised selector.
