@@ -191,6 +191,92 @@ pub fn report() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    // Second implementation. Represent each element by its coefficients
+    // modulo a different irreducible polynomial and multiply by Horner's rule.
+    fn character_count(p: i64, d: usize, a: i64) -> i128 {
+        let q = p.pow(d as u32);
+        let decode = |v: i64| (0..d).map(|i| v / p.pow(i as u32) % p).collect::<Vec<_>>();
+        let modulus = if d == 1 {
+            vec![0]
+        } else {
+            (0..q)
+                .rev()
+                .map(decode)
+                .find(|c| {
+                    (0..p).all(|x| {
+                        (x.pow(d as u32)
+                            + c.iter()
+                                .enumerate()
+                                .map(|(i, b)| b * x.pow(i as u32))
+                                .sum::<i64>())
+                            % p
+                            != 0
+                    })
+                })
+                .unwrap()
+        };
+        let roots = |x: &[i64]| -> i128 {
+            if x.iter().all(|&b| b == 0) {
+                return 1;
+            }
+            let g = if (q - 1) % 4 == 0 { 4 } else { 2 };
+            let mut pow = decode(1);
+            for _ in 0..(q - 1) / g {
+                let mut acc = vec![0; d];
+                for &b in x.iter().rev() {
+                    let carry = acc[d - 1];
+                    acc.rotate_right(1);
+                    acc[0] = 0;
+                    for j in 0..d {
+                        acc[j] = (acc[j] + b * pow[j] - carry * modulus[j]).rem_euclid(p);
+                    }
+                }
+                pow = acc;
+            }
+            if pow == decode(1) {
+                g.into()
+            } else {
+                0
+            }
+        };
+        // Sum the fiber sizes over u = X^4 instead of listing (X,Y).
+        let mut n = roots(&decode(p - 1));
+        for i in 0..q {
+            let u = decode(i);
+            let mut v: Vec<_> = u.iter().map(|b| (-b).rem_euclid(p)).collect();
+            v[0] = (v[0] - a).rem_euclid(p);
+            n += roots(&u) * roots(&v);
+        }
+        n
+    }
+
+    #[test]
+    fn independent_fibers() {
+        for p in [3, 5, 7] {
+            for d in 1..=3 {
+                let f = Field::new(p, d);
+                for a in 1..p {
+                    assert_eq!(
+                        f.count(a),
+                        character_count(p as i64, d, a as i64),
+                        "p={p} d={d} a={a}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn equal_first_count_distinct_second_count() {
+        let good = [1, 2, 3].map(|d| Field::new(5, d).count(1));
+        let bad = [1, 2, 3].map(|d| Field::new(5, d).count(2));
+        assert_eq!(good, [0, 44, 192]);
+        assert_eq!(bad, [0, 20, 96]);
+        assert_eq!(decide(5, good[0], good[1], 2), Decision::Match);
+        assert_eq!(decide(5, bad[0], bad[1], 2), Decision::Mismatch);
+        assert_eq!(reconstruct(5, good), cube(5, 2));
+        assert_ne!(reconstruct(5, bad), cube(5, 2));
+    }
     #[test]
     fn invalid_pairs() {
         for (n1, n2, t) in [
