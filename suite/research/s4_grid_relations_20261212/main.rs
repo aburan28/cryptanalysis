@@ -139,7 +139,7 @@ fn main() {
             );
             let max = 2 * w * w - 4 * w + 4;
             let mut reference = None;
-            for arm in ["hybrid", "structured", "direct"] {
+            for arm in ["hybrid", "structured", "direct", "selected"] {
                 if arm == "direct" && family != "maximal" {
                     continue;
                 }
@@ -158,9 +158,27 @@ fn main() {
                 cost.record("enumeration");
                 let cols = evaluation::columns(w, &ext);
                 cost.record("columns");
+                // This branch uses observed rank and width only.
+                let arm = if arm != "selected" {
+                    arm
+                } else if s == max {
+                    "selected_factored"
+                } else if (s as u128).pow(2) <= w as u128 * (4 * w as u128 - 2).pow(2) {
+                    "selected_stream"
+                } else {
+                    "selected_structured"
+                };
                 let out = match arm {
                     "hybrid" => hybrid(&pts, w, &cols, p, &mut cost),
-                    "direct" => direct::solve(&d, &q, p, &cols, &mut cost),
+                    "direct" | "selected_factored" => {
+                        direct::solve(&d, &q, p, &cols, &mut cost, arm == "selected_factored")
+                    }
+                    "selected_stream" => {
+                        let (out, matrix, solve) = stream::solve(&pts, &cols, p);
+                        cost.0.push(("lazy_matrix", matrix));
+                        cost.0.push(("eliminate_and_emit", solve));
+                        out
+                    }
                     _ => structured::solve(&pts, &q, p, w, &cols, &mut cost),
                 };
                 assert_eq!(gb::read(), [0; 3]);

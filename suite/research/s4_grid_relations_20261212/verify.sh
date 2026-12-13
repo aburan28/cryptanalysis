@@ -20,13 +20,17 @@ if [[ ${1:-} == --test ]]; then exit 0; fi
     tail -20 "$tmp/stages.tsv" >&2
     exit 1
 }
+for f in results stages; do
+    awk -F '\t' '$3 !~ /^selected_/' "$tmp/$f.tsv" | cmp - "$f.tsv"
+    awk -F '\t' 'NR==1 || $3 ~ /^selected_/' "$tmp/$f.tsv" >"$tmp/selected-$f.tsv"
+done
 case "${1:-}" in
-    --record)
-        test ! -e results.tsv && test ! -e stages.tsv || { echo "Already recorded" >&2; exit 2; }
-        cp "$tmp/results.tsv" "$tmp/stages.tsv" . ;;
+    --record-selected)
+        test ! -e selected-results.tsv && test ! -e selected-stages.tsv || { echo "Already recorded" >&2; exit 2; }
+        cp "$tmp"/selected-*.tsv . ;;
     "")
-        cmp "$tmp/results.tsv" results.tsv
-        cmp "$tmp/stages.tsv" stages.tsv ;;
-    *) echo 'Usage: ./verify.sh [--test | --record]' >&2; exit 2 ;;
+        cmp "$tmp/selected-results.tsv" selected-results.tsv
+        cmp "$tmp/selected-stages.tsv" selected-stages.tsv ;;
+    *) echo 'Usage: ./verify.sh [--test | --record-selected]' >&2; exit 2 ;;
 esac
 echo 'Every coefficient, evaluation and reference stage matched.'

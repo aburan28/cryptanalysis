@@ -126,7 +126,36 @@ fn companion_adjugate() {
     }
 }
 
-pub fn solve(domain: &[u64], q: &P, p: u64, cols: &[Exp], cost: &mut Stages) -> Vec<Poly> {
+// On the branch labelled by root x the corresponding adjugate value
+// is the product of (y-d)(z-d) over the domain. Each factor is sparse.
+fn factored_pair(ring: &Ring, domain: &[u64]) -> (Triple, P) {
+    let p = ring.p;
+    let mut b = [con(1), P::new(), P::new()];
+    let mut norm = con(1);
+    for &d in domain {
+        let yz = ring.step(&b, 2);
+        let sum_yz = ring.step(&b, 1);
+        let dd = mulmod(d, d, p);
+        b = std::array::from_fn(|i| {
+            sum(
+                &sub(&yz[i], &scale(&sum_yz[i], d, p), p),
+                &scale(&b[i], dd, p),
+                p,
+            )
+        });
+        norm = ring.times(&norm, &scale(&h(d, p), p - 1, p));
+    }
+    (b, norm)
+}
+
+pub fn solve(
+    domain: &[u64],
+    q: &P,
+    p: u64,
+    cols: &[Exp],
+    cost: &mut Stages,
+    factored: bool,
+) -> Vec<Poly> {
     let w = domain.len();
     let ring = Ring::new(q, p);
     let mut a = [con(1), P::new(), P::new()];
@@ -134,7 +163,11 @@ pub fn solve(domain: &[u64], q: &P, p: u64, cols: &[Exp], cost: &mut Stages) -> 
         let next = ring.step(&a, 0);
         a = std::array::from_fn(|i| sub(&next[i], &scale(&a[i], d, p), p));
     }
-    let (mut adj, norm) = ring.adj_norm(&a);
+    let (mut adj, norm) = if factored {
+        factored_pair(&ring, domain)
+    } else {
+        ring.adj_norm(&a)
+    };
     cost.record("root_product");
     let mut pairs = Vec::new();
     for k in 0..=w {

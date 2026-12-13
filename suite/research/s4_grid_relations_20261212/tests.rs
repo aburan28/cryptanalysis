@@ -12,7 +12,12 @@ fn compare(d: &[u64], q: P, p: u64) {
     let got = structured::solve(&pts, &q, p, w, &cols, &mut cost);
     assert_eq!(got, expected);
     if pts.len() == 2 * w * w - 4 * w + 4 {
-        assert_eq!(direct::solve(d, &q, p, &cols, &mut cost), expected);
+        for factored in [false, true] {
+            assert_eq!(
+                direct::solve(d, &q, p, &cols, &mut cost, factored),
+                expected
+            );
+        }
     }
 }
 #[test]
