@@ -2,6 +2,7 @@
 
 ## Active items
 - [x] Lead mw-sections: Function-field section factor bases: dependencies in the Mordell-Weil group of E/Q(t) specialize to relations at every good t, so a factor base of N sections carries only r unknowns; measure how many relations come free and how many remain (Claude Code, started 2026-12-13, branch claude/lead-mw-sections-1797146815)
+- [x] Lead cm-orbit: CM-orbit factor base and Eisenstein-coefficient relations for j = 0 prime curves: phi(x,y) = (beta x, y) gives a factor base of 3n points carrying only n unknown logs, and relations with coefficients in Z[lambda]; measure the decomposition yield against the plain bounded search (prior art: frobenius-orbit and gls-invariant are killed as constant-only, so the prediction is a constant, not an exponent) (Claude Code, started 2026-12-13, branch claude/lead-cm-orbit-1797146815)
 - [x] Determine minimum multiplier degree for regularity drops and saturation (Codex, started 2026-12-13, branch research/s4-threshold-20261213, PR #2779)
 - [x] Check one round of affine variable multiples on both S₄ inputs (Codex, started 2026-12-13, branch research/s4-one-round-20261213, PR #2778)
 - [x] Determine optimal S₄ regularity under linear row operations (Codex, started 2026-12-13, branch research/s4-row-span-20261213, PR #2775)
