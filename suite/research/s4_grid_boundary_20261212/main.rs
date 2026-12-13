@@ -207,6 +207,9 @@ fn main() {
                     if panel == "old" {
                         check_pinned(f, w, method, &cost);
                         if !matches!(f, "maximal" | "interior") {
+                            // The ten original snapshots also used streaming
+                            // under the earlier budget in PR #2728.
+                            assert!(stream::allowed(s, cols.len()));
                             let path =
                                 format!("../s4_rank_profile_20261212/baseline/basis/{f}-{w}.basis");
                             assert_eq!(
