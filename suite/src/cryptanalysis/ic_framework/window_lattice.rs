@@ -84,7 +84,7 @@
 //! whenever the three abscissae are distinct modulo `p` (then
 //! `|x_a − x_b| < p` is nonzero, so `X_a − X_b = (x_a − x_b) + p(u_a −
 //! u_b)` cannot vanish), and when some `D_i` *is* zero the lift curve is
-//! degenerate and no `v` can certify the cell — so the whole `v`-fibre
+//! degenerate and no `v` can prove_exact the cell — so the whole `v`-fibre
 //! is skipped, once, rather than enumerated.
 //!
 //! - [`Strategy::SolveOne`] enumerates `u_0, u_1, u_2, v_0, v_1` and
@@ -119,7 +119,7 @@
 //! in [`Strategy::SolveOne`], one extended-Euclid solve in
 //! [`Strategy::Diophantine`] — the counterpart of one of the
 //! `(2J+1)^6` prescribed lifts the oracle tries, and reported as
-//! `wl_cells` so that cells per certified lift is comparable with the
+//! `wl_cells` so that cells per exact_lifts lift is comparable with the
 //! oracle's measured 723.  No group operation is performed at all on the
 //! search path: the search is integer arithmetic on `i128`, and the only
 //! work on a *solution* is the discriminant of the lift curve over `Q`
@@ -427,9 +427,9 @@ fn step_interval(base: i128, step: i128, lo: i128, hi: i128) -> (i128, i128) {
 
 // ── the solver ─────────────────────────────────────────────────────
 
-/// One certified lift: the shift tuple and the three lifted points.
+/// One exact_lifts lift: the shift tuple and the three lifted points.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Certified {
+pub struct ExactLift {
     pub shift: [i64; 6],
     pub lifts: [LiftZ; 3],
 }
@@ -442,7 +442,7 @@ pub struct WindowLattice<'i> {
     instance: &'i PrimeInstance,
     shift: i64,
     strategy: Strategy,
-    /// Stop at the first certified lift, as the oracle's window does,
+    /// Stop at the first exact_lifts lift, as the oracle's window does,
     /// instead of returning the whole solution set.
     first_only: bool,
     // ── counters, reported by `counters` ──
@@ -453,8 +453,8 @@ pub struct WindowLattice<'i> {
     cells: u64,
     solutions: u64,
     singular: u64,
-    certified: u64,
-    certified_naive: u64,
+    exact_lifts: u64,
+    exact_lifts_naive: u64,
     solve_ns: u64,
 }
 
@@ -472,8 +472,8 @@ impl<'i> WindowLattice<'i> {
             cells: 0,
             solutions: 0,
             singular: 0,
-            certified: 0,
-            certified_naive: 0,
+            exact_lifts: 0,
+            exact_lifts_naive: 0,
             solve_ns: 0,
         }
     }
@@ -545,18 +545,18 @@ impl<'i> WindowLattice<'i> {
     /// cubic.  `RatCurve::through` is exactly the oracle's test: it
     /// returns `None` when the curve through the three lifted points is
     /// singular, and the oracle's `holds_exactly` then answers `false`.
-    fn certify(&mut self, cand: &Candidate, s: [i64; 6]) -> Option<Certified> {
+    fn prove_exact(&mut self, cand: &Candidate, s: [i64; 6]) -> Option<ExactLift> {
         self.solutions += 1;
         let lifts = self.lifts_of(cand, &s);
         if RatCurve::through(&lifts).is_none() {
             self.singular += 1;
             return None;
         }
-        self.certified += 1;
+        self.exact_lifts += 1;
         if s == NO_SHIFT {
-            self.certified_naive += 1;
+            self.exact_lifts_naive += 1;
         }
-        Some(Certified { shift: s, lifts })
+        Some(ExactLift { shift: s, lifts })
     }
 
     /// Every lift in the window that certifies this candidate exactly,
@@ -566,7 +566,7 @@ impl<'i> WindowLattice<'i> {
     /// own order, which is not the oracle's), unless `stop=first`.
     /// `Err` is [`Collinearity::of`]'s: a candidate the determinant
     /// criterion does not apply to, reported rather than answered.
-    pub fn solve(&mut self, cand: &Candidate) -> Result<Vec<Certified>, String> {
+    pub fn solve(&mut self, cand: &Candidate) -> Result<Vec<ExactLift>, String> {
         let started = Instant::now();
         self.candidates += 1;
         let col = Collinearity::of(cand, self.p())?;
@@ -617,7 +617,7 @@ impl<'i> WindowLattice<'i> {
     }
 
     /// Enumerate `u_0, u_1, u_2, v_0, v_1`; solve for `v_2`.
-    fn solve_one(&mut self, cand: &Candidate, col: &Collinearity) -> Vec<Certified> {
+    fn solve_one(&mut self, cand: &Candidate, col: &Collinearity) -> Vec<ExactLift> {
         let j = self.shift;
         let mut out = Vec::new();
         for u in Self::triples(j) {
@@ -636,7 +636,7 @@ impl<'i> WindowLattice<'i> {
                         continue;
                     }
                     let s = [u[0], v0, u[1], v1, u[2], v2 as i64];
-                    if let Some(c) = self.certify(cand, s) {
+                    if let Some(c) = self.prove_exact(cand, s) {
                         out.push(c);
                         if self.first_only {
                             return out;
@@ -650,7 +650,7 @@ impl<'i> WindowLattice<'i> {
 
     /// Enumerate `u_0, u_1, u_2, v_0`; solve `B_1 v_1 + B_2 v_2 = C` in
     /// closed form over the window.
-    fn solve_diophantine(&mut self, cand: &Candidate, col: &Collinearity) -> Vec<Certified> {
+    fn solve_diophantine(&mut self, cand: &Candidate, col: &Collinearity) -> Vec<ExactLift> {
         let j = self.shift;
         let (lo, hi) = (-(j as i128), j as i128);
         let mut out = Vec::new();
@@ -689,8 +689,8 @@ impl<'i> WindowLattice<'i> {
                     let v1 = base1 + k * step1;
                     let v2 = base2 + k * step2;
                     let s = [u[0], v0, u[1], v1 as i64, u[2], v2 as i64];
-                    if let Some(cert) = self.certify(cand, s) {
-                        out.push(cert);
+                    if let Some(lift) = self.prove_exact(cand, s) {
+                        out.push(lift);
                         if self.first_only {
                             return out;
                         }
@@ -702,7 +702,7 @@ impl<'i> WindowLattice<'i> {
     }
 
     /// The abscissa shifts `(u_0, u_1, u_2)` of the window, naive lift
-    /// first so that `wl_certified_naive` counts what `shift = 0` alone
+    /// first so that `wl_exact_lifts_naive` counts what `shift = 0` alone
     /// would have found.
     fn triples(j: i64) -> Vec<[i64; 3]> {
         let mut out = vec![[0; 3]];
@@ -719,7 +719,7 @@ impl<'i> WindowLattice<'i> {
     }
 
     /// Counters in the style of [`lift_bounded`]'s
-    /// `relation_counters`.  `wl_cells / wl_certified` is the quantity
+    /// `relation_counters`.  `wl_cells / wl_exact_lifts` is the quantity
     /// to put beside the oracle's measured 723 lift cells per candidate.
     ///
     /// [`lift_bounded`]: super::lift_bounded
@@ -732,8 +732,8 @@ impl<'i> WindowLattice<'i> {
         out.insert("wl_cells".into(), self.cells);
         out.insert("wl_solutions".into(), self.solutions);
         out.insert("wl_singular".into(), self.singular);
-        out.insert("wl_certified".into(), self.certified);
-        out.insert("wl_certified_naive".into(), self.certified_naive);
+        out.insert("wl_exact_lifts".into(), self.exact_lifts);
+        out.insert("wl_exact_lifts_naive".into(), self.exact_lifts_naive);
         out.insert("wl_solve_ns".into(), self.solve_ns);
         out.insert(
             "wl_brute_cells_equivalent".into(),
@@ -746,14 +746,14 @@ impl<'i> WindowLattice<'i> {
         self.cells
     }
 
-    pub fn certified(&self) -> u64 {
-        self.certified
+    pub fn exact_lifts(&self) -> u64 {
+        self.exact_lifts
     }
 
-    /// Cells tried per certified lift, `None` when nothing was
-    /// certified.
-    pub fn cells_per_certified(&self) -> Option<f64> {
-        (self.certified > 0).then(|| self.cells as f64 / self.certified as f64)
+    /// Cells tried per exact_lifts lift, `None` when nothing was
+    /// exact_lifts.
+    pub fn cells_per_exact_lift(&self) -> Option<f64> {
+        (self.exact_lifts > 0).then(|| self.cells as f64 / self.exact_lifts as f64)
     }
 }
 
@@ -798,7 +798,7 @@ mod tests {
 
     /// The brute-force window of [`lift_bounded`], run over a candidate
     /// in full: every shift tuple its `shifts` enumerates, lifted by its
-    /// `lifts`, certified by its `confirm_at`.  This is the reference
+    /// `lifts`, exact_lifts by its `confirm_at`.  This is the reference
     /// set, computed by the oracle's own code and not by a copy of it.
     ///
     /// [`lift_bounded`]: super::super::lift_bounded
@@ -888,7 +888,7 @@ mod tests {
     /// shift of the `J = 1` window, `det = 0` iff the oracle's own
     /// `holds_exactly` accepts the cell — with the singular lift curves
     /// excluded, which is the one place the two can differ and the
-    /// reason [`WindowLattice::certify`] checks the discriminant.
+    /// reason [`WindowLattice::prove_exact`] checks the discriminant.
     #[test]
     fn a_vanishing_determinant_is_exactness_up_to_singular_lift_curves() {
         let inst = planted();
@@ -1009,8 +1009,8 @@ mod tests {
         // and the counters record it as a window find, not a naive one
         let mut o = lattice(&inst, &[("shift", "1")]);
         o.solve(&shifted).unwrap();
-        assert_eq!(o.certified_naive, 0);
-        assert!(o.certified >= 1);
+        assert_eq!(o.exact_lifts_naive, 0);
+        assert!(o.exact_lifts >= 1);
         assert_eq!(o.singular, 0);
     }
 
@@ -1043,7 +1043,7 @@ mod tests {
     // ── the critical test ──────────────────────────────────────────
 
     /// **The point of the module.** On the same candidates and the same
-    /// window, the solved set of certified lifts is *the same set* as
+    /// window, the solved set of exact_lifts lifts is *the same set* as
     /// the set the brute-force window of [`lift_bounded`] enumerates —
     /// element by element, both strategies, not merely the same count.
     ///
@@ -1158,11 +1158,11 @@ mod tests {
 
     // ── the measurement ────────────────────────────────────────────
 
-    /// Cells tried per certified lift, against the brute-force window's
+    /// Cells tried per exact_lifts lift, against the brute-force window's
     /// 729 prescribed lifts per candidate at `J = 1` (the measured run
     /// spent 723) — and the gap widens at `J = 2`.
     #[test]
-    fn cells_per_certified_lift_is_materially_below_the_brute_force_window() {
+    fn cells_per_exact_lift_is_materially_below_the_brute_force_window() {
         let inst = planted();
         let fb = prime_factor_base(&inst, 24);
         let cands = candidates(&inst, &fb);
@@ -1176,18 +1176,18 @@ mod tests {
                 for cand in &cands {
                     o.solve(cand).unwrap();
                 }
-                let certified = o.certified();
-                assert!(certified > 0, "J = {j}, {st}: nothing certified");
-                let per = o.cells_per_certified().unwrap();
-                let brute_per = (o.candidates * brute_cells_at(j)) as f64 / certified as f64;
+                let exact_lifts = o.exact_lifts();
+                assert!(exact_lifts > 0, "J = {j}, {st}: nothing exact_lifts");
+                let per = o.cells_per_exact_lift().unwrap();
+                let brute_per = (o.candidates * brute_cells_at(j)) as f64 / exact_lifts as f64;
                 assert_eq!(
                     o.cells(),
                     o.candidates * strategy.cells_at(j),
                     "J = {j}, {st}: no degenerate fibres on this fixture, so the cell count is exact"
                 );
                 eprintln!(
-                    "window-lattice J = {j} {st}: {} cells, {certified} certified, \
-                     {per:.2} cells per certified lift, window {brute_per:.2}",
+                    "window-lattice J = {j} {st}: {} cells, {exact_lifts} exact_lifts, \
+                     {per:.2} cells per exact_lifts lift, window {brute_per:.2}",
                     o.cells()
                 );
                 ratio.push((j, st, per, brute_per / per));
@@ -1206,7 +1206,7 @@ mod tests {
             if j == 1 {
                 assert!(
                     per < 729.0 / 2.0,
-                    "J = 1, {st}: {per} cells per certified lift is not materially below 729"
+                    "J = 1, {st}: {per} cells per exact_lifts lift is not materially below 729"
                 );
             }
         }
@@ -1222,9 +1222,9 @@ mod tests {
     }
 
     /// `stop=first` reproduces the oracle's early exit and costs less
-    /// still, without changing what is certified first being certified.
+    /// still, without changing what is exact_lifts first being exact_lifts.
     #[test]
-    fn stopping_at_the_first_certified_lift_costs_less() {
+    fn stopping_at_the_first_exact_lift_costs_less() {
         let inst = planted();
         let fb = prime_factor_base(&inst, 24);
         let cands = candidates(&inst, &fb);
@@ -1239,7 +1239,7 @@ mod tests {
             }
         }
         assert!(first.cells() < all.cells());
-        assert!(first.certified() > 0);
+        assert!(first.exact_lifts() > 0);
     }
 
     // ── the small pieces ───────────────────────────────────────────
