@@ -155,7 +155,21 @@ Comparing the profile alone with baseline elimination would miss the cost of sol
 
 All arms compare the full ordered exponent and coefficient lists against the same ten snapshots. The recursive arms also multiply every recovered combination back into the original evaluation matrix. The small matrix tests exhaust binary matrices of shapes $3\times4$ and $4\times3$, compare every prefix with independent scalar elimination, check the two factors and reconstruct all columns. An early error in the test reference undid pivot normalization when no row swap was needed. The stationary pivot regression over $\mathbb F_5$ covers that case. Tests include odd rectangular products, empty shapes and repeated roots. [pcc:unverified]
 
-For a separate stress test let $Q=H(0)H(1)H(2)H(3)$ on $D=\{0,\ldots,7\}$ over $\mathbb F_{11}$. Exactly the multisets meeting the first four elements survive. Thus $s=120-20=100$, and $100^3>7^7$ forces recursion. The test compares that branch and streaming with scalar elimination. This is a correctness case outside the measured panel. The argument above is a written proof and has no machine-checked formalization. [pcc:unverified]
+For a separate stress test let $Q=H(0)H(1)H(2)H(3)$ on $D=\{0,\ldots,7\}$ over $\mathbb F_{11}$. Exactly the multisets meeting the first four elements survive. Thus $s=120-20=100$, and $100^3>7^7$ forces recursion. The test compares that branch and streaming with scalar elimination. This is a correctness case outside the measured panel. Three structural steps have partial formalization. [pcc:unverified]
+
+### Partial Lean proof map
+
+[OrderedProfile.lean](OrderedProfile.lean) treats the chosen columns after the row permutation as a linear map from coefficients to pairs of row blocks. Its top part $T$ is a linear equivalence and the bottom part $B$ is an arbitrary linear map. For the left recursion, $T=L_0U_L$ and $B=L_1U_L$, giving $BT^{-1}=L_1L_0^{-1}$. The hypotheses allow trivial spaces, any field and an arbitrary set of earlier columns.
+
+| Declaration in GridProfile | Locally checked statement |
+|---|---|
+| `kernel` | Subtracting the bottom prediction from the top solve gives zero exactly on the chosen column span. |
+| `prefixDecision` | Membership in that span plus the earlier right span is equivalent to membership in the span of the earlier residuals. |
+| `recover` | For a target in the chosen span, matching every row is equivalent to having the unique coefficients obtained from the top rows. |
+
+The partial check does not yet derive $T$ from the recursive implementation, identify the selected monomials with a Gröbner staircase, prove the grid interpolation theorem or formalize the operation recurrences. Those steps have written arguments above. No formal verification of the Rust code is claimed. [pcc:unverified]
+
+For local replay use a prepared checkout of crypto-lean at `d3eb3b2a661637f7ee708cb247935cafb0fb10e6` with Lean 4.35.0 and Mathlib `cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`. Run `lake env lean /absolute/path/to/OrderedProfile.lean` there. The [local output](lean-axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` for all three declarations. The separate [repository corpus](../../../tools/lean/registered-mathlib-sources-20261117.json) uses the adjacent Lean 4.35.0-rc4 toolchain pin and Mathlib `021c46bdd042f67b538b9f9871d556a93713a9a9` in `lakefile.toml`. The local environment did not provide `lean4checker --fresh`.
 
 ## Next question
 
