@@ -140,3 +140,58 @@ mod tests {
         validate(&small(), &v);
     }
 }
+
+#[cfg(test)]
+mod direct {
+    use super::super::{geometry, one};
+    use super::*;
+    // Compare a*b with d*e modulo F by division in X in Fp[Y,Z][X].
+    fn identity(c: &Curve, a: &Row, b: &Row, d: &Row, e: &Row) -> bool {
+        let p = &c.p;
+        let mut poly = vec![vec![z(); 7]; 7];
+        let mons = basis(3);
+        for (i, &(x, y)) in mons.iter().enumerate() {
+            for (j, &(s, t)) in mons.iter().enumerate() {
+                poly[x + s][y + t] += &a[i] * &b[j] + (p - &d[i]) * &e[j];
+            }
+        }
+        for x in (4..=6).rev() {
+            for y in 0..=6 - x {
+                let scale = p - (&poly[x][y] % p);
+                for (i, j, k) in &c.terms {
+                    poly[x - 4 + i][y + j] += &scale * k;
+                }
+            }
+        }
+        poly.iter().flatten().all(|n| n % p == z())
+    }
+    fn valid(c: &Curve, u: &Space) -> bool {
+        (0..2).all(|i| (i + 1..3).all(|j| identity(c, &u[i], &u[j + 1], &u[i + 1], &u[j])))
+    }
+    #[test]
+    fn retained_cubics() {
+        let (c, _) = geometry(false);
+        let data = include_str!("../../../../research/p224_contact_20261213/expected.txt");
+        let mut seen = std::collections::BTreeSet::new();
+        for line in data.lines().filter(|s| s.starts_with("index=")) {
+            let (id, values) = line.split_once(" sections=").unwrap();
+            assert_eq!(id, format!("index={}", seen.len() + 1));
+            let mut u: Space = values
+                .trim_matches(&['[', ']'][..])
+                .split("], [")
+                .map(|v| v.split(", ").map(|s| s.parse::<N>().unwrap()).collect())
+                .collect();
+            assert_eq!(u.len(), 4);
+            assert!(u
+                .iter()
+                .all(|v| v.len() == 10 && v.iter().all(|x| x < &c.p)));
+            let (r, piv) = reduce(u.clone(), &c.p);
+            assert_eq!(piv.len(), 4);
+            assert!(seen.insert(r));
+            assert!(valid(&c, &u));
+            u[0][0] = (&u[0][0] + one()) % &c.p;
+            assert!(!valid(&c, &u));
+        }
+        assert_eq!(seen.len(), 26);
+    }
+}
