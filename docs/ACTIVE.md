@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Accept a grown DP batch after a lost acknowledgement at the local NAS endpoint (OpenCode, started 2026-12-13, branch fix/ecc2k130-dp-retry-after-lost-ack-20261213): a gateway-acknowledged upload whose response timed out left the client retrying a longer body at the same offset, a permanent HTTP 409 that stopped run 40130 uploads for ~4 hours while the walker kept going; the gateway now stores only the suffix when the acknowledged batch is an exact prefix, and `test_local.py` covers the retry.
+- [x] Accept a grown DP batch after a lost acknowledgement at the local NAS endpoint (OpenCode, completed 2026-12-13, branch fix/ecc2k130-dp-retry-after-lost-ack-20261213, PR #2785): a gateway-acknowledged upload whose response timed out left the client retrying a longer body at the same offset, a permanent HTTP 409 that stopped run 40130 uploads for ~4 hours while the walker kept going; the gateway now stores only the suffix when the acknowledged batch is an exact prefix, and `test_local.py` covers the retry.
 - [x] Prove the split group structure and conjugation laws for normalized six-vector transformations (Codex, started 2026-12-12, branch codex/chebyshev-effective-group, PR #2650, follows #2649).
 - [x] Normalize six-vector transformations and count distinct fixing maps in Lean (Codex, started 2026-12-12, branch codex/chebyshev-effective-tuples, PR #2649, follows #2648).
 - [x] Classify equal orbit sizes across weights for Klein and matching actions in Lean (Codex, started 2026-12-12, branch codex/chebyshev-size-coincidences, PR #2648, follows #2647).
