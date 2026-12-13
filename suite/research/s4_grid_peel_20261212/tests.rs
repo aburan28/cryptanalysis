@@ -107,6 +107,20 @@ fn residual_columns_match_dense_elimination() {
     }
 }
 #[test]
+fn growing_zero_sum_family() {
+    // Only (8^i,8^i,-2*8^i) sums to zero on the residual nodes.
+    let p = 65_537;
+    let mut d = vec![0, 1, 2];
+    let q = d.iter().fold(var(0), |g, &a| mul(&g, &h(a, p), p));
+    for i in 1..=4 {
+        let x = 8u64.pow(i);
+        assert!(6 * x < p);
+        d.extend([x, p - 2 * x]);
+        assert_eq!(check(&d, q.clone(), p), (3, i as usize));
+    }
+}
+
+#[test]
 fn extrema_and_cutoff() {
     let p = 101;
     let d = [0, 1, 2, 3, 4, 5];
