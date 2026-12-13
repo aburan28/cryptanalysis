@@ -82,6 +82,46 @@
         "selected_height_ratio_lower_bound"
       ]
     },
+    "research/prime_field_m3_pencil_ratchet_20261213/lean/PrimeM3PencilRatchet.lean": {
+      "sha256": "14cf2a0b8e3edbc062cc1f3fd54ff851b590f9d402273dc2ab27d4e2b82775fb",
+      "project_inputs": {
+        "research/prime_field_m3_pencil_ratchet_20261213/lean/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "research/prime_field_m3_pencil_ratchet_20261213/lean/lakefile.toml": "6d5d519bca5218cc1e0d96f191bdddb9a6d723336e33786b2de8a0011244e80b"
+      },
+      "requested": [
+        "mixed_sign_e2_nonzero",
+        "cubic_mixed_sign_division_identity",
+        "cubic_mixed_sign_remainder_zero_iff",
+        "cubic_mixed_sign_vieta_third_root",
+        "cubic_mixed_sign_m2_third_root_iff",
+        "mixed_sign_m1_leading_coeff_identity",
+        "mixed_sign_sign_square_split_norm",
+        "pencil_horner_shift_invariance",
+        "pencil_same_sign_sum_diff_iff",
+        "pencil_same_sign_univariate_necessity",
+        "pencil_opposite_sign_shift_iff",
+        "pencil_one_bit_quartic_projection_iff",
+        "gray_flip_single_node_update",
+        "nodal_quotient_evaluates_norm"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "PrimeM3PencilRatchet.mixed_sign_e2_nonzero",
+        "PrimeM3PencilRatchet.cubic_mixed_sign_division_identity",
+        "PrimeM3PencilRatchet.cubic_mixed_sign_remainder_zero_iff",
+        "PrimeM3PencilRatchet.cubic_mixed_sign_vieta_third_root",
+        "PrimeM3PencilRatchet.cubic_mixed_sign_m2_third_root_iff",
+        "PrimeM3PencilRatchet.mixed_sign_m1_leading_coeff_identity",
+        "PrimeM3PencilRatchet.mixed_sign_sign_square_split_norm",
+        "PrimeM3PencilRatchet.pencil_horner_shift_invariance",
+        "PrimeM3PencilRatchet.pencil_same_sign_sum_diff_iff",
+        "PrimeM3PencilRatchet.pencil_same_sign_univariate_necessity",
+        "PrimeM3PencilRatchet.pencil_opposite_sign_shift_iff",
+        "PrimeM3PencilRatchet.pencil_one_bit_quartic_projection_iff",
+        "PrimeM3PencilRatchet.gray_flip_single_node_update",
+        "PrimeM3PencilRatchet.nodal_quotient_evaluates_norm"
+      ]
+    },
     "research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean": {
       "sha256": "d8183dd04804147ded3c450bf92180b93252be9ae5cd7b3850564c216ad5e08e",
       "project_inputs": {

@@ -13,20 +13,21 @@ Advance prime-field ECDLP index-calculus relation solving and end-to-end coordin
   - `research/prime_field_m3_pencil_ratchet_20261213/PROTOCOL.json`
   - `research/prime_field_m3_pencil_ratchet_20261213/PREDICTIONS.md`
   - `research/prime_field_m3_pencil_ratchet_20261213/SEEDS.json`
-- Native Rust implementation (planned): `suite/src/cryptanalysis/prime_m3_pencil_ratchet.rs`, wired into `suite/src/cryptanalysis/mod.rs` and `ca-icx m3-pencil-ratchet` (`suite/src/cli/tools/icx.rs`), plus coordinate-only `research/prime_field_m3_pencil_ratchet_20261213/validation/eval_point.py`.
-- Formal Lean 4 proof (planned): `research/prime_field_m3_pencil_ratchet_20261213/lean/PrimeM3PencilRatchet.lean` under `leanprover/lean4:v4.35.0-rc4`.
+- Native Rust implementation: `suite/src/cryptanalysis/prime_m3_pencil_ratchet.rs`, wired into `suite/src/cryptanalysis/mod.rs` and `ca-icx m3-pencil-ratchet` (`suite/src/cli/tools/icx.rs`), plus coordinate-only `research/prime_field_m3_pencil_ratchet_20261213/validation/eval_point.py`.
+- Formal Lean 4 proof: `research/prime_field_m3_pencil_ratchet_20261213/lean/PrimeM3PencilRatchet.lean` (`leanprover/lean4:v4.35.0-rc4`, `audited 14 theorems; 0 failing, 0 trusted`), registered in `tools/lean/registered-mathlib-sources-20261117.json` and `.github/workflows/chained-transfer-induced-proof.yml`.
 
 ## State
-- Opened clean worktree `/home/adamburan/work/wt-prime-m3-pencil-ratchet-20261213` off `origin/main` (`3a363305e`), committed `docs/ACTIVE.md`, pushed branch, and opened draft PR #2755.
-- Frozen `PROTOCOL.json`, `SEEDS.json`, and `PREDICTIONS.md` prior to code or benchmark execution.
+- Opened worktree `/home/adamburan/work/wt-prime-m3-pencil-ratchet-20261213` off `origin/main` (`3a363305e`), committed `docs/ACTIVE.md`, pushed branch, and opened draft PR #2755.
+- Frozen `PROTOCOL.json`, `SEEDS.json`, and `PREDICTIONS.md` (`374391e50`) prior to code or benchmark execution.
+- Kernel-checked and registered `PrimeM3PencilRatchet.lean` (`14/14` theorems, `0` custom axioms).
+- Implemented `prime_m3_pencil_ratchet.rs` (`4/4` `--release` unit tests passing, `0` clippy/rustdoc findings on our files) and `eval_point.py` (`138/138` exhaustive on `fresh-p131-d3`).
+- Executed and closed benchmark record `benchmarks/records/20261213T1933Z-prime-m3-all8-pencil-ratchet-r1.json` (`measured`) and rendered `REPORT.md`, `REPORT.svg`, and `REPORT.pdf` (`47,924` bytes `< 64 KiB`, `lint-prose: 0 finding(s)`).
 
 ## Next steps
-1. Push remote checkpoint (`./scripts/checkpoint.sh push && ./scripts/checkpoint.sh gate`).
-2. Formalize and kernel-audit `PrimeM3PencilRatchet.lean` (`leanprover/lean4:v4.35.0-rc4`, `AuditHeckeAxioms.lean`) and register in `tools/lean/registered-mathlib-sources-20261117.json`.
-3. Implement `suite/src/cryptanalysis/prime_m3_pencil_ratchet.rs` + `ca-icx m3-pencil-ratchet` + `validation/eval_point.py`, run `--release` unit tests, execute benchmark suite under `tools/benchrec.py`, render `REPORT.{md,svg,pdf}`, pass all pre-push gates, and track PR #2755 to merge.
+1. Merge `origin/main`, run all pre-push verification gates, push checkpoint + branch, update PR #2755 body, mark ready, and track CI to merge.
 
 ## Runs in flight
-None yet (pre-experiment protocol and checkpoint freeze).
+None (benchmark record `20261213T1933Z-prime-m3-all8-pencil-ratchet-r1` completed and closed).
 
 ## Stop and success conditions
 - 100% bijection against exhaustive ground-truth signed triples (Track 1) and ordered pairs (Track 2) with 0 undetermined solves and 0 witness discrepancies `[pcc:unverified]`.
