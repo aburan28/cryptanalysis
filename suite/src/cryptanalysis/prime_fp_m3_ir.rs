@@ -34,7 +34,7 @@ use serde_json::{json, Value};
 
 use crate::cryptanalysis::prime_fp_trail_truth::{
     exhaustive_models_for, first_valid_curve, fixture_with_triple, is_prime, nonsingular,
-    representatives, two_window_models_for, Curve, Fp, Fixture, Point,
+    representatives, two_window_models_for, Curve, Fp, Fp2, Fixture, Point,
 };
 
 pub type Result<T> = std::result::Result<T, String>;
@@ -553,6 +553,210 @@ pub fn generate_class(
 }
 
 // ---------------------------------------------------------------------------
+// Theory-lemma replay (proof-log machinery): re-check every emitted lemma
+// against the fixture semantics, independent of the C++ solver.
+// ---------------------------------------------------------------------------
+
+/// Variable layout mirroring the solver's numbering exactly: per window,
+/// selectors, then Sinz auxiliaries, then sign variables; target sign last.
+struct LemmaLayout {
+    sel: [Vec<i64>; 3],
+    sgn: [Vec<i64>; 3],
+    tsgn: i64,
+}
+
+fn lemma_layout(ir: &TypedIr) -> LemmaLayout {
+    let mut sel: [Vec<i64>; 3] = [Vec::new(), Vec::new(), Vec::new()];
+    let mut sgn: [Vec<i64>; 3] = [Vec::new(), Vec::new(), Vec::new()];
+    let mut next: i64 = 1;
+    for w in 0..3 {
+        let n = ir.windows[w].len() as i64;
+        sel[w] = (next..next + n).collect();
+        next += n;
+        next += n - 1; // Sinz auxiliaries
+        sgn[w] = (next..next + n).collect();
+        next += n;
+    }
+    LemmaLayout { sel, sgn, tsgn: next }
+}
+
+/// Re-evaluate the protocol predicate for a recorded combination. Returns
+/// true when the predicate HOLDS (a blocking lemma must therefore be for a
+/// combination where it does NOT hold).
+fn predicate_holds(
+    ir: &TypedIr,
+    curve: &Curve,
+    selected: &[usize; 3],
+    signs: &[i64; 3],
+    tsgn_v: i64,
+) -> bool {
+    let fp = Fp::new(ir.p);
+    let zero = Fp2 { a: 0, b: 0 };
+    let mut pts: [Point; 3] = [
+        Point { infinity: true, x: zero, y: zero },
+        Point { infinity: true, x: zero, y: zero },
+        Point { infinity: true, x: zero, y: zero },
+    ];
+    for w in 0..3 {
+        let x = ir.windows[w][selected[w]];
+        let c = curve.rhs(Fp2 { a: x, b: 0 }).a;
+        let roots = match fp.sqrt_pair(c) {
+            Some(r) => r,
+            None => return false, // no rational lift
+        };
+        let y = if signs[w] == 0 { roots.0 } else { roots.1 };
+        pts[w] = Point { infinity: false, x: Fp2 { a: x, b: 0 }, y: Fp2 { a: y, b: 0 } };
+        if !curve.on_curve(&pts[w]) {
+            return false;
+        }
+    }
+    let mut sum = Point { infinity: true, x: zero, y: zero };
+    for w in 0..3 {
+        match curve.add(sum, pts[w]) {
+            Some(s) => sum = s,
+            None => return false,
+        }
+        if sum.infinity {
+            return false;
+        }
+    }
+    let mut target = Point {
+        infinity: false,
+        x: Fp2 { a: ir.target.0, b: 0 },
+        y: Fp2 { a: ir.target.1, b: 0 },
+    };
+    if tsgn_v != 0 {
+        let ty = if ir.target.1 == 0 { 0 } else { ir.p - ir.target.1 };
+        target = Point {
+            infinity: false,
+            x: Fp2 { a: ir.target.0, b: 0 },
+            y: Fp2 { a: ty, b: 0 },
+        };
+    }
+    if sum != target {
+        return false;
+    }
+    // chained S3 through the intermediate point
+    let t = match curve.add(pts[0], pts[1]) {
+        Some(t) => t,
+        None => return false,
+    };
+    if t.infinity {
+        return false;
+    }
+    if curve.s3(pts[0].x.a, pts[1].x.a, t.x.a) != 0 {
+        return false;
+    }
+    if curve.s3(t.x.a, pts[2].x.a, ir.target.0) != 0 {
+        return false;
+    }
+    true
+}
+
+/// The exact blocking clause the solver emits for a failing combination.
+fn expected_blocking(layout: &LemmaLayout, selected: &[usize; 3], signs: &[i64; 3],
+                     tsgn_v: i64) -> Vec<i64> {
+    let mut clause = Vec::new();
+    for w in 0..3 {
+        clause.push(-layout.sel[w][selected[w]]);
+        clause.push(if signs[w] == 1 { -layout.sgn[w][selected[w]] } else { layout.sgn[w][selected[w]] });
+    }
+    clause.push(if tsgn_v == 1 { -layout.tsgn } else { layout.tsgn });
+    clause
+}
+
+/// Replay every lemma in the structured log against the fixture semantics.
+/// Each entry must satisfy: (a) its justification holds (non-lift lemma: the
+/// candidate has no rational lift; blocking lemma: the recorded combination
+/// fails the predicate), and (b) its clause is exactly the clause the
+/// justification implies. Any corruption of inputs or clause is rejected.
+pub fn proof_replay(ir_text: &str, lemma_log: &str) -> Result<Value> {
+    let ir = TypedIr::parse(ir_text)?;
+    ir.validate()?;
+    let curve = Curve::new(ir.p, ir.a, ir.b);
+    let layout = lemma_layout(&ir);
+
+    let mut checked: u64 = 0;
+    let mut rejected: Vec<u64> = Vec::new();
+    for (line_no, line) in lemma_log.lines().enumerate() {
+        if line.trim().is_empty() {
+            continue;
+        }
+        let rec: Value = match serde_json::from_str(line) {
+            Ok(v) => v,
+            Err(_) => {
+                rejected.push(line_no as u64);
+                continue;
+            }
+        };
+        let kind = rec["kind"].as_str().unwrap_or("");
+        let clause: Vec<i64> = match rec["clause"].as_array() {
+            Some(arr) => arr.iter().filter_map(|v| v.as_i64()).collect(),
+            None => {
+                rejected.push(line_no as u64);
+                continue;
+            }
+        };
+        let ok = match kind {
+            "nonlift" => {
+                let (w, j) = match (rec["window"].as_u64(), rec["candidate"].as_u64()) {
+                    (Some(w), Some(j)) => (w as usize, j as usize),
+                    _ => {
+                        rejected.push(line_no as u64);
+                        continue;
+                    }
+                };
+                if w >= 3 || j >= ir.windows[w].len() {
+                    false
+                } else {
+                    let x = ir.windows[w][j];
+                    let c = curve.rhs(Fp2 { a: x, b: 0 }).a;
+                    let justified = c == 0 || !Fp::new(ir.p).is_square(c);
+                    justified && clause == vec![-layout.sel[w][j]]
+                }
+            }
+            "combo" | "model-check" => {
+                let selected: Option<[usize; 3]> = rec["selected"].as_array().and_then(|a| {
+                    let v: Option<Vec<usize>> = a.iter()
+                        .map(|x| x.as_u64().map(|x| x as usize))
+                        .collect();
+                    v.map(|v| [v[0], v[1], v[2]])
+                });
+                let signs: Option<[i64; 3]> = rec["signs"].as_array().and_then(|a| {
+                    let v: Option<Vec<i64>> = a.iter().map(|x| x.as_i64()).collect();
+                    v.map(|v| [v[0], v[1], v[2]])
+                });
+                let tsgn_v = rec["tsgn"].as_i64();
+                match (selected, signs, tsgn_v) {
+                    (Some(sel), Some(sg), Some(t)) => {
+                        let holds = predicate_holds(&ir, &curve, &sel, &sg, t);
+                        !holds && clause == expected_blocking(&layout, &sel, &sg, t)
+                    }
+                    _ => false,
+                }
+            }
+            _ => false,
+        };
+        if ok {
+            checked += 1;
+        } else {
+            rejected.push(line_no as u64);
+        }
+    }
+    if !rejected.is_empty() {
+        return Err(format!("lemma replay rejected lines {rejected:?}"));
+    }
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "fp-m3-lemma-replay",
+        "status": "checks_passed",
+        "kind": "fp_m3_lemma_replay_receipt/v1",
+        "lemmas_checked": checked,
+        "lemmas_rejected": 0,
+    }))
+}
+
+// ---------------------------------------------------------------------------
 // CLI
 // ---------------------------------------------------------------------------
 
@@ -569,6 +773,10 @@ pub enum FpM3IrAction {
     /// Generate a disclosed development census for one class and write IR +
     /// ground-truth receipts + seed manifest.
     Census(CensusArgs),
+    /// Replay a structured theory-lemma log against a fixture (proof-log
+    /// machinery): every lemma's justification and clause is re-checked
+    /// independently of the C++ solver.
+    ProofReplay(ProofReplayArgs),
 }
 
 #[derive(Args, Clone, Debug)]
@@ -589,6 +797,14 @@ pub struct CensusArgs {
     pub seed: Option<u64>,
     #[arg(long)]
     pub out: PathBuf,
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct ProofReplayArgs {
+    #[arg(long)]
+    pub fixture: PathBuf,
+    #[arg(long)]
+    pub lemma_log: PathBuf,
 }
 
 pub fn run_cli(args: &FpM3IrArgs) -> Result<Value> {
@@ -686,6 +902,13 @@ pub fn run_cli(args: &FpM3IrArgs) -> Result<Value> {
                 "out": a.out.display().to_string(),
                 "instances": instance_receipts,
             }))
+        }
+        FpM3IrAction::ProofReplay(a) => {
+            let ir_text = std::fs::read_to_string(&a.fixture)
+                .map_err(|e| format!("fixture unreadable: {e}"))?;
+            let log = std::fs::read_to_string(&a.lemma_log)
+                .map_err(|e| format!("lemma log unreadable: {e}"))?;
+            proof_replay(&ir_text, &log)
         }
     }
 }
@@ -828,5 +1051,38 @@ mod tests {
         let (_, m2) = generate_class(InstanceClass::Natural, 61, 2, None).expect("census");
         assert_eq!(m1, m2, "same dev seed -> same manifest");
         assert_eq!(m1["base_seed_source"], "dev-fnv1a");
+    }
+
+    /// Lemma replay on the landed p=7 fixture layout: hand-built valid
+    /// lemmas are accepted; any clause/input corruption is rejected.
+    /// Layout: window0 n=3: sel 1,2,3 / aux 4,5 / sgn 6,7,8; window1 n=2:
+    /// sel 9,10 / aux 11 / sgn 12,13; window2 n=2: sel 14,15 / aux 16 /
+    /// sgn 17,18; tsgn 19.
+    #[test]
+    fn proof_replay_accepts_and_rejects() {
+        let fixture = make_fixture(7).expect("p=7 fixture");
+        let ir_text = canonical_ir(&fixture);
+        // x=0 has no rational lift on y^2=x^3+3 (rhs=3, non-square mod 7)
+        let nonlift =
+            r#"{"kind":"nonlift","window":0,"candidate":0,"clause":[-1]}"#;
+        // combination (x0=0,x1=2,x2=3; signs 0,0,0; tsgn 0) fails: x0 has no
+        // lift; the blocking clause excludes exactly that combination
+        let combo = r#"{"kind":"combo","selected":[0,0,0],"signs":[0,0,0],"tsgn":0,"clause":[-1,6,-9,12,-14,17,19]}"#;
+        let log = format!("{nonlift}\n{combo}\n");
+        let receipt = proof_replay(&ir_text, &log).expect("valid lemmas accepted");
+        assert_eq!(receipt["lemmas_checked"], 2);
+        // corrupt one combo clause literal -> rejected
+        let corrupted = log.replace(",6,-9", ",-6,-9");
+        assert!(proof_replay(&ir_text, &corrupted).is_err(), "clause corruption must be rejected");
+        // corrupt the nonlift clause polarity -> rejected
+        let corrupted2 = log.replace("\"clause\":[-1]", "\"clause\":[1]");
+        assert!(proof_replay(&ir_text, &corrupted2).is_err(), "polarity corruption must be rejected");
+        // corrupt the recorded inputs (sign flip) -> rejected (justification
+        // no longer implies the recorded clause)
+        let corrupted3 = log.replace("\"signs\":[0,0,0]", "\"signs\":[1,0,0]");
+        assert!(proof_replay(&ir_text, &corrupted3).is_err(), "input corruption must be rejected");
+        // unknown lemma kind -> rejected
+        let bad_kind = log.replace("\"kind\":\"combo\"", "\"kind\":\"nonsense\"");
+        assert!(proof_replay(&ir_text, &bad_kind).is_err(), "unknown kind must be rejected");
     }
 }
