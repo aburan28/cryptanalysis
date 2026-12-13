@@ -303,6 +303,26 @@
         "Radix.compress",
         "Radix.cover"
       ]
+    },
+    "suite/research/s4_tower_20261213/Tower.lean": {
+      "sha256": "9f2a5d1bb845dcf277e010832c012db09c0c10dbd2d8bf8fa68171d7add5d79f",
+      "project_inputs": {
+        "suite/research/s4_tower_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_tower_20261213/lakefile.toml": "7d3e4aca3f362c69251587c728bc73d098a7375b8cfa710395d847511ecb5fad"
+      },
+      "requested": [
+        "Tower.digits",
+        "Tower.tail",
+        "Tower.capped",
+        "Tower.cover"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Tower.digits",
+        "Tower.tail",
+        "Tower.capped",
+        "Tower.cover"
+      ]
     }
   }
 }
