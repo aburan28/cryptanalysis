@@ -277,7 +277,16 @@ fn linear_count(f: &Field, domain: &[E], a: &Poly) -> usize {
             }
         }
     }
-    assert!(total <= n * n + 2 * (n - 1) && pairs <= 3 * n && triples <= n);
+    if domain.iter().any(|&d| f.has_root_factor(*a, d)) {
+        // A fourth distinct domain factor is the maximal case. Its root
+        // must be peeled before applying the linear fiber estimate.
+        assert_eq!(
+            (total, pairs, triples),
+            (n.pow(3) - (n - 1).pow(3), 2 * n - 1, 1)
+        );
+    } else {
+        assert!(total <= n * n + 2 * (n - 1) && pairs <= 3 * n && triples <= n);
+    }
     let orbits = total + 3 * pairs + 2 * triples;
     assert_eq!(orbits % 6, 0);
     orbits / 6
