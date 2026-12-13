@@ -372,7 +372,7 @@
 
 - [x] CT313 retain bounded failed-native capture bytes and separate SHA-bound refusal receipts (ChatGPT, started 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): four nonzero/timeout/overflow/spawn mocks, independent source-only failure receipt checker and four SHA tamper refusals; [source CI #45045972591](https://github.com/isogeny-labs/cryptanalysis/actions/runs/45045972591) passed at d1a31e2b. No native model execution, complete solver, authenticated S3 or PCC.
 
-- [ ] Check quartic order constraints from principal divisors (Codex, started 2026-12-13, branch codex/quartic-order-witness-20261213) PR #2758
+- [x] Check quartic order constraints from principal divisors (Codex, started 2026-12-13, branch codex/quartic-order-witness-20261213) PR #2758. P-224 predicted order contradicted, P-256 opposite sign excluded [pcc:unverified].
 
 ## Blocked / questions
 

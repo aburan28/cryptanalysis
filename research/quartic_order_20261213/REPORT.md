@@ -70,3 +70,14 @@ the second does not. Mutating either the equation or a point breaks
 incidence. These tests exercise the same logic without large-field
 predictions. The reversed runs are internal robustness checks, not an
 independent second implementation.
+
+## Validation record
+
+The frozen arithmetic run and the subsequent prediction-bound replay
+both reproduced expected.txt. The release suite example also matched
+all 14 lines. All four targeted suite tests passed, as did the release
+ca-icx build and standalone strict Clippy. Suite-wide strict Clippy
+stopped on 34 diagnostics outside this module. Hosted research, PCC
+and custody-and-rust checks passed on eb132aa22. Hosted Cppcheck
+flagged the unrelated wolfSSL generator field tracked by #2719 and
+#2724. These are producer results pending independent review.
