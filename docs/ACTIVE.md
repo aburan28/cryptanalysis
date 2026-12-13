@@ -372,6 +372,8 @@
 
 - [x] CT313 retain bounded failed-native capture bytes and separate SHA-bound refusal receipts (ChatGPT, started 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): four nonzero/timeout/overflow/spawn mocks, independent source-only failure receipt checker and four SHA tamper refusals; [source CI #45045972591](https://github.com/isogeny-labs/cryptanalysis/actions/runs/45045972591) passed at d1a31e2b. No native model execution, complete solver, authenticated S3 or PCC.
 
+- [ ] Validate the two-count genus-three cube criterion by direct enumeration (Codex, started 2026-12-13, branch codex/quartic-two-count-20261213)
+
 ## Blocked / questions
 
 - **Resolved 2026-12-12** (PR #2721 research gate): the owner approved withdrawing the two branch-local, unmerged claims; replacement claim PCC-20261212-bfea54 pins the evaluator and the exhaustive control record; `research-gate` passes locally.
