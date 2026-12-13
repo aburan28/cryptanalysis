@@ -116,6 +116,35 @@ impl Algebra<'_> {
             .collect()
     }
 }
+fn check_fiber(c: &Curve, v: &Space, x: &N, y: &N, q: &Row, r: &Row) {
+    let p = &c.p;
+    let alg = Algebra { p, q: q.clone() };
+    let mut val = vec![z(); 3];
+    for (i, j, k) in &c.terms {
+        let mut mon = unit(3, 0);
+        for _ in 0..*i {
+            mon = alg.mul(&mon, &unit(3, 1));
+        }
+        for _ in 0..*j {
+            mon = alg.mul(&mon, r);
+        }
+        for (a, b) in val.iter_mut().zip(mon) {
+            *a = (&*a + k * b) % p;
+        }
+    }
+    assert_eq!(val, vec![z(); 3]);
+    let at = values(x, y, p);
+    let f = dot(&v[0], &at, p);
+    let g = dot(&v[1], &at, p);
+    let h: Row = v[0]
+        .iter()
+        .zip(&v[1])
+        .map(|(a, b)| (&f * b + (p - &g) * a) % p)
+        .collect();
+    let table = alg.table(r, 3);
+    assert_eq!(alg.lin(&h, &table), vec![z(); 3]);
+    assert_ne!(alg.norm(&alg.lin(&v[0], &table)), z());
+}
 fn evaluate(c: &Curve, u: &[Space], h: &Space, y0: &N, q: Row, y: Row) -> Row {
     let p = &c.p;
     let alg = Algebra { p, q };
@@ -206,6 +235,7 @@ pub fn replay() {
         let mut table = vec![vec![]];
         for (i, v) in u.iter().enumerate() {
             let (q, r) = fiber(&c, v, &a, &b);
+            check_fiber(&c, v, &a, &b, &q, &r);
             let row = evaluate(&c, &u, &h, &y, q, r);
             let zeros: Vec<_> = (0..27).filter(|&j| row[j] == z()).collect();
             assert_eq!(zeros, vec![i + 1], "zero pattern");
@@ -219,7 +249,75 @@ pub fn replay() {
         .map(|a| scalars(&rows, a, p))
         .collect();
     verify(&v, p);
+    let basis = characters(&v, p);
+    println!("fixed={:?}", basis[0]);
     for (a, r) in [1, 3, 9].into_iter().zip(v) {
         println!("generator={a} scales={r:?}");
+    }
+}
+fn characters(v: &Space, p: &N) -> Space {
+    let m = (p - one()) / 3u8;
+    assert_eq!(&m * 3u8, p - one());
+    let inv = N::from(3u8).modinv(&m).unwrap();
+    let w = (2u8..=128)
+        .map(|x| N::from(x).modpow(&m, p))
+        .find(|x| x != &one())
+        .unwrap();
+    assert_eq!(w.pow(3) % p, one());
+    let mut roots = vec![];
+    for (a, r) in [1, 3, 9].into_iter().zip(v) {
+        let d = &r[0] * &r[a] * &r[2 * a] % p;
+        let b = d.modpow(&inv, p);
+        assert_eq!(b.pow(3) % p, d);
+        roots.push(b);
+    }
+    println!("roots={roots:?} omega={w}");
+    let mut out = vec![];
+    for t in 0..27usize {
+        let mut equations = vec![];
+        for (i, a) in [1, 3, 9].into_iter().enumerate() {
+            let eig = &roots[i] * w.pow((t / a % 3) as u32) % p;
+            for j in 0..27 {
+                let mut row = vec![z(); 27];
+                row[j] = p - &eig;
+                row[plus(j, a)] = v[i][plus(j, a)].clone();
+                equations.push(row);
+            }
+        }
+        let mut sol = kernel(equations, p);
+        assert_eq!(sol.len(), 1);
+        let mut r = sol.pop().unwrap();
+        let b = r[0].modinv(p).unwrap();
+        for x in &mut r {
+            assert_ne!(*x, z());
+            *x = &*x * &b % p;
+        }
+        out.push(r);
+    }
+    assert_eq!(reduce(out.clone(), p).1.len(), 27);
+    out
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    #[should_panic(expected = "commute")]
+    fn altered_scalar() {
+        let mut v = vec![vec![one(); 27]; 3];
+        let p = N::from(7u8);
+        verify(&v, &p);
+        v[0][1] = 2u8.into();
+        verify(&v, &p);
+    }
+    #[test]
+    fn cubic_reduction() {
+        let p = 7u8.into();
+        let a = Algebra {
+            p: &p,
+            q: vec![6u8.into(), z(), z(), one()],
+        };
+        let t = a.table(&unit(3, 2), 3);
+        assert_eq!(t[9], unit(3, 0));
+        assert_eq!(a.norm(&unit(3, 1)), one());
     }
 }
