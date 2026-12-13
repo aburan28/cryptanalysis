@@ -70,3 +70,15 @@ The controls include coefficient zero, impossible inputs, a wrong trace
 and an N₃ shift by three that preserves integrality but changes c₃.
 Neither enumeration uses proposed coefficients as input. This small
 panel supplies no counts for the descended NIST quartics in #2742.
+
+## Replay record
+
+The protocol was committed at e0bc08357, the panel at dc87b16a4 and
+the additional controls at ef4f0ced5. The suite release example reproduced
+counts.tsv byte for byte (SHA-256
+4e4890c88be4277eb09ccbcb17bda6da037690a69876571d9cc01699727bd839).
+All six targeted tests passed in the suite and standalone. The release
+ca-icx build passed. Strict standalone Clippy passed for the module.
+Suite-wide strict Clippy stopped with 34 diagnostics outside this module.
+The hosted Cppcheck job on ef4f0ced5 flagged the existing unused ct_len
+field in tools/pqbias/generators/wolfssl/gen.c, tracked in #2719 and #2724.
