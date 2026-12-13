@@ -25,10 +25,18 @@
 //!
 //! - [`Fx`], fixed-point real arithmetic: a real number is a [`BigInt`]
 //!   scaled by `2^bits`, with addition, multiplication, division, square
-//!   root and comparison.  `f64` is not an option here: the smallest
-//!   nonzero linear form we must distinguish from zero is governed by a
-//!   transcendence bound, and even the empirical separations in the
-//!   fixtures below sit near `2⁻⁵⁰` once the coefficients grow.
+//!   root and comparison.  Why not `f64`, measured rather than assumed:
+//!   the fixtures here separate `2¹` (a near miss) from `0` (a true
+//!   relation), which `f64` would in fact decide.  What `f64` cannot do
+//!   is (i) go below about `2⁻⁵²`, so an acceptance can never be made
+//!   more convincing and the precision ladder this lead's honesty rests
+//!   on could not be run at all, and (ii) survive the heights lifting
+//!   produces: `z(x)` is the difference of two quantities of order one
+//!   and is itself of order `x^{−1/2}`, which for the several-hundred-bit
+//!   coordinates in `the_elliptic_logarithm_is_additive_on_many_rational_points`
+//!   is below `2⁻¹⁰⁰`; in `f64` that difference is rounding noise and
+//!   additivity misses its `2⁻⁸⁰` tolerance outright, where the
+//!   fixed-point path's worst residual is `2⁻¹⁵⁵`.
 //! - [`agm`], the arithmetic-geometric mean, and [`incomplete_agm`], the
 //!   Gauss transformation `∫₀^T dt/√((t²+a²)(t²+b²))`, from which both
 //!   the real period and the elliptic logarithm follow.
