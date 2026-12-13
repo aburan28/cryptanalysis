@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Measure whether the lift window pays: run the `lift-bounded` oracle at `shift=1` (729 prescribed lifts per candidate instead of 1) under the trunk lead-sweep protocol, paired against the recorded `shift=0` phase-1 census on the same fields and seeds, with a new `lift_exact_certified_naive` counter splitting the window's new exact lifts from the naive ones; preregistered prediction and kill in the lead spec (Claude Code, started 2026-12-13, branch claude/lift-window-179712948523800)
 - [x] Construct direct quartic grid relations and measure defect-sensitive costs in Rust (Codex, started 2026-12-12, branch research/s4-grid-relations-20261212, PR #2730)
 - [x] Test subquadratic rank-profile elimination on the shared quartic grid in Rust (Codex, started 2026-12-12, branch research/s4-grid-rank-profile-20261212, PR #2728)
 - [x] Bind the `lift-bounded` phase-1 measurement claim to a coordinate-input evaluator: `research/lift_bounded_oracle_20261212/validation/eval_point.py` (`eval_point(E, G, Q)` over `ca-ic bench --target-point`, exhaustive over the 10-bit control curve for the lift, mod-p control and baseline arms) and a superseding pcc claim, so `tools/prepush_research_gate.py` passes on main after PR #2723 (Claude Code, started 2026-12-13, branch claude/lift-bounded-eval-point-179712413517437)
