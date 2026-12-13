@@ -33,7 +33,14 @@ class RegisteredMathlibControls(unittest.TestCase):
         (self.root / self.manifest).write_text(json.dumps(self.record))
 
     def test_original_sources_projects_and_queries_are_bound(self):
-        self.assertEqual(len(gate.registered_mathlib_sources()), 5)
+        rows = gate.registered_mathlib_sources()
+        self.assertEqual(len(rows), 6)
+        grid = rows['suite/research/s4_shared_grid_20261212/SharedGrid.lean']
+        self.assertEqual(grid['role'], 'mathlib-proof')
+        self.assertEqual(grid['native_names'], [
+            'SharedGrid.vanishes', 'SharedGrid.diagonal',
+            'SharedGrid.independent', 'SharedGrid.ordered',
+        ])
 
     def test_namespace_resolution_keeps_original_query_and_exact_native_name(self):
         rows = gate.registered_mathlib_sources()

@@ -81,6 +81,26 @@
       "native_names": [
         "selected_height_ratio_lower_bound"
       ]
+    },
+    "suite/research/s4_shared_grid_20261212/SharedGrid.lean": {
+      "sha256": "e3bd834d6ad0250a00205b29c05e41ff130eaaa812d67b561fdf0c3bebbc413f",
+      "project_inputs": {
+        "suite/research/s4_shared_grid_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_shared_grid_20261212/lakefile.toml": "997f1e59ac07c7d1df183086207a9cfa0687dd6c1d203ee8ba9c162cae7e58c7"
+      },
+      "requested": [
+        "vanishes",
+        "diagonal",
+        "independent",
+        "ordered"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SharedGrid.vanishes",
+        "SharedGrid.diagonal",
+        "SharedGrid.independent",
+        "SharedGrid.ordered"
+      ]
     }
   }
 }
