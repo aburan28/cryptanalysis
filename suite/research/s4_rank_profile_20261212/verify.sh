@@ -15,9 +15,19 @@ case "${1:-}" in
     --record)
         test ! -e results.tsv && test ! -e stages.tsv || { echo 'Results already exist.' >&2; exit 2; }
         cp "$tmp/results.tsv" "$tmp/stages.tsv" . ;;
-    "")
+    ""|--record-hybrid)
         cmp "$tmp/results.tsv" results.tsv
         cmp "$tmp/stages.tsv" stages.tsv ;;
-    *) echo 'Usage: ./verify.sh [--record]' >&2; exit 2 ;;
+    *) echo 'Usage: ./verify.sh [--record | --record-hybrid]' >&2; exit 2 ;;
 esac
+if [[ ${1:-} != --record ]]; then
+    "$tmp/panel" --hybrid > "$tmp/hybrid.tsv" 2> "$tmp/hybrid-stages.tsv" || { tail -15 "$tmp/hybrid-stages.tsv" >&2; exit 1; }
+    if [[ ${1:-} == --record-hybrid ]]; then
+        test ! -e hybrid.tsv && test ! -e hybrid-stages.tsv || { echo 'Hybrid results already exist.' >&2; exit 2; }
+        cp "$tmp/hybrid.tsv" "$tmp/hybrid-stages.tsv" .
+    else
+        cmp "$tmp/hybrid.tsv" hybrid.tsv
+        cmp "$tmp/hybrid-stages.tsv" hybrid-stages.tsv
+    fi
+fi
 echo "All basis snapshots, baseline counts and coefficient identities matched."

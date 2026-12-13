@@ -129,3 +129,41 @@ fn stationary_nonunit_pivot() {
     assert_eq!(rank(&a, 2, 5), 1);
     check(a, 5);
 }
+
+#[test]
+fn dense_quartic_requires_recursive_path() {
+    // H(0) H(1) H(2) H(3), with H(d)=d^3-u*d^2+v*d-r.
+    // Exactly the multisets meeting the first four nodes survive.
+    let p = 11;
+    let mut q = con(1);
+    for d in 0..4 {
+        let part = sub(
+            &sum(
+                &sub(&con(d * d * d % p), &scale(&var(0), d * d % p, p), p),
+                &scale(&var(1), d, p),
+                p,
+            ),
+            &var(2),
+            p,
+        );
+        q = mul(&q, &part, p);
+    }
+    let q = external(&q);
+    let pts = evaluation::filter(&[0, 1, 2, 3, 4, 5, 6, 7], &q, p);
+    assert_eq!(pts.len(), 100);
+    let cols = evaluation::columns(8, &q);
+    assert!(!stream::allowed(pts.len(), cols.len()));
+    assert!(stream::allowed(24, cols.len()));
+    let mat = evaluation::matrix(&pts, 8, &cols, p);
+    let a = Mat::from_fn(pts.len(), cols.len(), |i, j| mat[j][i]);
+    let mut f = Field::new(p, 32);
+    let prof = Profile::factor(&a, &mut f);
+    let heads = minimal_heads(&cols, &prof.pivots);
+    let rhs = a.select(&(0..pts.len()).collect::<Vec<_>>(), &heads);
+    let coeff = prof.coefficients(&rhs, &mut f);
+    let actual = emit(&f, &cols, &prof.pivots, &heads, &coeff);
+    let expected = evaluation::eliminate(&cols, mat, p).0;
+    assert_eq!(actual, expected);
+    gb::read();
+    assert_eq!(stream::solve(&pts, &cols, p).0, expected);
+}
