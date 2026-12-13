@@ -55,7 +55,12 @@ target walk, not the lift work, dominates at that size.
 
 - Bench record: `benchmarks/records/<stamp>-lift-window-phase1.json`
   (raw by SHA-256; no AWS credentials in this session, so `uploaded: false`).
-- pcc claim: named in the PR body; proofs are the two verdicts, the paired
-  comparison and the evaluator with its exhaustive record.
+- pcc claim: `PCC-20261213-16b9c3`, superseding `PCC-20261213-81b9b3`. The first
+  claim cited the run verdicts under the `recompute` proof kind, which reads a
+  validator report, so its proofs came back `fail` rather than uncovered. The
+  superseding claim cites `validation/validator_report.json`, written by
+  `validation/validate.py`: it recomputes thirteen headline numbers, the zero
+  counts included, from the 33 raw `ic bench` reports and shares no code with the
+  trunk note's layout scripts. All thirteen match.
 - Trunk note and results-index record: `workspace:docs/notes/lift-window-20261213/`,
   `RES-lift-window-20261213`.
