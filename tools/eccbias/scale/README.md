@@ -27,8 +27,7 @@ only distributions are wanted.
 
 `images/<name>/Dockerfile` (to be added per row of `matrix.json`; none is built yet — this session
 has no Docker daemon). Each image: pins the implementation version in its base or source build,
-installs `tools/eccbias` from the frozen commit (`pip install /src/tools/eccbias[safe-harness]`,
-or `[research-harness]` for python-ecdsa and signed synthetic cells), and has
+installs `tools/eccbias` from the frozen commit (`pip install /src/tools/eccbias[harness]`), and has
 `eccbias` on `PATH`. Rows whose generator says "to write" need a harness driver first
 (`eccbias/harness/`): a small program in the implementation's language that prints one JSON record
 per key, like the Go driver (`harness/golang.py`), is the pattern.
