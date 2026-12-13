@@ -349,6 +349,7 @@ pub fn solve(pts: &[Point], q: &P, w: usize, p: u64, cols: &[Exp], cost: &mut St
     let hs = heads(cols, &pivots);
     let t = recover(&ch.c, &u, &layers, &hs, &mut f);
     cost.record("recover");
+    cost.1 = f.splits;
     let out = hs
         .iter()
         .enumerate()

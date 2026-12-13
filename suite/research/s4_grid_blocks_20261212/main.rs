@@ -61,7 +61,7 @@ fn heads(cols: &[Exp], pivots: &[usize]) -> Vec<usize> {
         .collect()
 }
 #[derive(Default)]
-struct Stages(Vec<(&'static str, [u64; 3])>);
+struct Stages(Vec<(&'static str, [u64; 3])>, u64);
 impl Stages {
     fn record(&mut self, s: &'static str) {
         self.0.push((s, gb::read()));
@@ -158,7 +158,9 @@ fn check_pinned(family: &str, w: usize, method: &str, cost: &Stages) {
 }
 
 fn main() {
-    println!("panel\tfamily\tw\tarm\tmethod\ts\tdefect\theads\tadds_plus_muls");
+    println!(
+        "panel\tfamily\tw\tarm\tmethod\ts\tdefect\theads\tadds_plus_muls\tseven_product_nodes"
+    );
     eprintln!("panel\tfamily\tw\tarm\tstage\tadds\tmuls\tinversions\tadds_plus_muls");
     for (panel, table) in [
         (
@@ -247,10 +249,11 @@ fn main() {
                 assert_eq!(expected.as_ref(), Some(&out));
                 check_basis(&out, &pts, w, p, &cols);
                 println!(
-                    "{panel}\t{f}\t{w}\t{arm}\t{method}\t{s}\t{}\t{}\t{}",
+                    "{panel}\t{f}\t{w}\t{arm}\t{method}\t{s}\t{}\t{}\t{}\t{}",
                     max - s,
                     out.len(),
-                    cost.total()
+                    cost.total(),
+                    cost.1
                 );
                 for (label, [a, b, i]) in cost.0 {
                     eprintln!(
