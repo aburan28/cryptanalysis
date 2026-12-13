@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Determine minimum multiplier degree for regularity drops and saturation (Codex, started 2026-12-13, branch research/s4-threshold-20261213, PR #2779)
+- [x] Determine minimum multiplier degree for regularity drops and saturation (Codex, started 2026-12-13, branch research/s4-threshold-20261213, PR #2779)
 - [x] Check one round of affine variable multiples on both S₄ inputs (Codex, started 2026-12-13, branch research/s4-one-round-20261213, PR #2778)
 - [x] Determine optimal S₄ regularity under linear row operations (Codex, started 2026-12-13, branch research/s4-row-span-20261213, PR #2775)
 - [x] Compare full bucket coefficient ideals with the cubic multiset baseline (Codex, started 2026-12-13, branch research/s4-bucket-check-20261213, PR #2772)
