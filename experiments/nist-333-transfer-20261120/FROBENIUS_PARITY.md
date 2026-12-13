@@ -79,6 +79,36 @@ This excludes fixed nonzero rational two-torsion. It cannot distinguish
 a polynomial from its quadratic twist or supply any integer point
 counts. No claim about a specific isogeny or its composition follows.
 
+## Two independent counts suffice to test this cube
+
+[pcc:unverified] Write N₁ and N₂ for the quartic point counts over
+the prime field and its quadratic extension. Neither count is supplied
+here. Unlike reconstruction of a general genus-three polynomial, testing
+this particular cube does not require a count over the cubic extension.
+
+Pair the six Weil roots as αᵢ and p/αᵢ. Their sums xᵢ are real since
+the paired roots are complex conjugates. For the proposed elliptic
+trace t the point-count identities give
+
+    s = p + 1 − N₁ = Σ xᵢ
+    u = p² + 1 − N₂ + 6p = Σ xᵢ²
+    u − 2ts + 3t² = Σ (xᵢ − t)².
+
+Thus the cube holds exactly when this last integer is zero. Equivalently,
+the two predicted counts are p + 1 − 3t and p² + 1 + 6p − 3t².
+Either independently established mismatch refutes the cube. A negative
+sum of squares or 3u < s² signals inconsistent input. For a positive
+sum of squares with 3u = s² the three xᵢ still coincide, at s/3,
+yielding a different cube. For 3u > s² these tests alone do not
+in general determine the third symmetric function. Retain the
+three-count requirement for general reconstruction.
+
+For example, changing t to −t preserves N₂ and the parity vector but
+changes N₁ by 6t. Conversely the formal real roots t − 1, t, t + 1
+preserve N₁ and decrease N₂ by two. These are algebraic checks on
+the signs in the identities, not measured counts. Evaluating the
+identities on counts expanded from a predicted polynomial is circular.
+
 ## What would suffice for the integer coefficients
 
 [pcc:unverified] The following is a conditional criterion for both
