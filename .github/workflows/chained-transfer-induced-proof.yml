@@ -46,6 +46,24 @@ jobs:
             tools/pcc
             tools/ci/quartic_certificates.json
             src/curve.c
+            suite/research/s4_shared_grid_20261212/SharedGrid.lean
+            suite/research/s4_shared_grid_20261212/lakefile.toml
+            suite/research/s4_shared_grid_20261212/lean-toolchain
+            suite/research/s4_rank_profile_20261212/OrderedProfile.lean
+            suite/research/s4_rank_profile_20261212/lakefile.toml
+            suite/research/s4_rank_profile_20261212/lean-toolchain
+            suite/research/s4_grid_relations_20261212/GridDisplacement.lean
+            suite/research/s4_grid_relations_20261212/lakefile.toml
+            suite/research/s4_grid_relations_20261212/lean-toolchain
+            suite/research/s4_grid_boundary_20261212/GridBoundary.lean
+            suite/research/s4_grid_boundary_20261212/lakefile.toml
+            suite/research/s4_grid_boundary_20261212/lean-toolchain
+            suite/research/s4_grid_blocks_20261212/GridBlocks.lean
+            suite/research/s4_grid_blocks_20261212/lakefile.toml
+            suite/research/s4_grid_blocks_20261212/lean-toolchain
+            suite/research/s4_grid_gap_20261212/GridGap.lean
+            suite/research/s4_grid_gap_20261212/lakefile.toml
+            suite/research/s4_grid_gap_20261212/lean-toolchain
             docs/known-label-next-leads-20261028/Algebra.lean
             docs/known-label-pair-index-20261029/PairIndex.lean
             reports/ci-xedni-proof-elaboration-repair-20261030

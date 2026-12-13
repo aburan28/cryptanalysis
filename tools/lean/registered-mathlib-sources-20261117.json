@@ -82,6 +82,44 @@
         "selected_height_ratio_lower_bound"
       ]
     },
+    "suite/research/s4_grid_gap_20261212/GridGap.lean": {
+      "sha256": "a9df9925c55085f7da46fa8beb24b711f0015ca85aaaa6575eddcf42972d8b26",
+      "project_inputs": {
+        "suite/research/s4_grid_gap_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_grid_gap_20261212/lakefile.toml": "af847bb272544bd42629695f6568935451b18652a85fb7d904c5108b8011b526"
+      },
+      "requested": [
+        "fibers",
+        "orbits",
+        "singular",
+        "gap"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridGap.fibers",
+        "GridGap.orbits",
+        "GridGap.singular",
+        "GridGap.gap"
+      ]
+    },
+    "suite/research/s4_grid_blocks_20261212/GridBlocks.lean": {
+      "sha256": "c5cd1c4a453b0f4f479d84a16b6b7f1ece89eb79e55ee9ec91ed793b4ab0b85b",
+      "project_inputs": {
+        "suite/research/s4_grid_blocks_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_grid_blocks_20261212/lakefile.toml": "ead0a61d796e1426be8394d14a52e4a54e31d2c81ab633ca4483d8d3a89d6351"
+      },
+      "requested": [
+        "schur",
+        "reuse",
+        "backward"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridBlocks.schur",
+        "GridBlocks.reuse",
+        "GridBlocks.backward"
+      ]
+    },
     "suite/research/s4_grid_boundary_20261212/GridBoundary.lean": {
       "sha256": "3dc61445adf1f9ee0c8c4f310ab1e9eac1f69296d6c98c0e2c36e339afea806a",
       "project_inputs": {

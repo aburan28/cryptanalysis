@@ -32,7 +32,7 @@
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 80,
+    "measured": 82,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -5574,6 +5574,224 @@
       "unit": "ratio"
     },
     {
+      "better": "higher",
+      "first": 0.21754,
+      "latest": 0.21754,
+      "latest_derived": {},
+      "metric": "control_curve_realization_rate_shift1",
+      "points": [
+        {
+          "commit": "8ef61b8a8443",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 976,
+          "record": "20261213T0348Z-lift-window-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+          "value": 0.21754
+        }
+      ],
+      "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 43.9,
+      "latest": 43.9,
+      "latest_derived": {},
+      "metric": "cost_per_certified_lift_ratio_m2_p16",
+      "points": [
+        {
+          "commit": "8ef61b8a8443",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 6,
+          "record": "20261213T0348Z-lift-window-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+          "value": 43.9
+        }
+      ],
+      "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 329.0,
+      "latest": 329.0,
+      "latest_derived": {},
+      "metric": "lift_arm_s_over_baseline_m2_p16",
+      "points": [
+        {
+          "commit": "8ef61b8a8443",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 6,
+          "record": "20261213T0348Z-lift-window-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            200.0,
+            500.0
+          ],
+          "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+          "value": 329.0
+        }
+      ],
+      "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 996.0,
+      "latest": 996.0,
+      "latest_derived": {},
+      "metric": "lift_arm_s_over_baseline_m2_p18",
+      "points": [
+        {
+          "commit": "8ef61b8a8443",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 6,
+          "record": "20261213T0348Z-lift-window-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+          "value": 996.0
+        }
+      ],
+      "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3754.0,
+      "latest": 3754.0,
+      "latest_derived": {
+        "value_over_reference": 3754.0
+      },
+      "metric": "lift_arm_s_over_rho_m2_p16",
+      "points": [
+        {
+          "commit": "8ef61b8a8443",
+          "date": "2026-12-13",
+          "derived": {
+            "value_over_reference": 3754.0
+          },
+          "n": 6,
+          "record": "20261213T0348Z-lift-window-phase1",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+          "value": 3754.0
+        }
+      ],
+      "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 14356.0,
+      "latest": 14356.0,
+      "latest_derived": {
+        "value_over_reference": 14356.0
+      },
+      "metric": "lift_arm_s_over_rho_m2_p18",
+      "points": [
+        {
+          "commit": "8ef61b8a8443",
+          "date": "2026-12-13",
+          "derived": {
+            "value_over_reference": 14356.0
+          },
+          "n": 6,
+          "record": "20261213T0348Z-lift-window-phase1",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+          "value": 14356.0
+        }
+      ],
+      "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 723.4,
+      "latest": 723.4,
+      "latest_derived": {},
+      "metric": "lift_cells_per_candidate_m2_p16",
+      "points": [
+        {
+          "commit": "8ef61b8a8443",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 6,
+          "record": "20261213T0348Z-lift-window-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+          "value": 723.4
+        }
+      ],
+      "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.010553,
+      "latest": 0.010553,
+      "latest_derived": {},
+      "metric": "lift_realization_rate_m2_p16_shift1",
+      "points": [
+        {
+          "commit": "8ef61b8a8443",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 6,
+          "record": "20261213T0348Z-lift-window-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+          "value": 0.010553
+        }
+      ],
+      "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.001262,
+      "latest": 0.001262,
+      "latest_derived": {},
+      "metric": "lift_realization_rate_m2_p18_shift1",
+      "points": [
+        {
+          "commit": "8ef61b8a8443",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 6,
+          "record": "20261213T0348Z-lift-window-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+          "value": 0.001262
+        }
+      ],
+      "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "ratio"
+    },
+    {
       "better": "lower",
       "first": 3.240330797,
       "latest": 3.240330797,
@@ -7831,6 +8049,29 @@
         }
       ],
       "problem": "kernel:s4-grid-closure-fp23-w14",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 51198190.0,
+      "latest": 51198190.0,
+      "latest_derived": {},
+      "metric": "blocks_add_mul",
+      "points": [
+        {
+          "commit": "f0868c394db5",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 1,
+          "record": "20261213T0251Z-s4-grid-blocks",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "The Rust degree blocks reproduce 38 complete bases. The fixed selection rule lowers counts on all 14 maximal inputs and increases counts on seven positive-defect inputs. The general block arm regresses on interior width 20 by a factor of 2.54. [pcc:unverified]",
+          "value": 51198190.0
+        }
+      ],
+      "problem": "kernel:s4-grid-interior-fp101-w20",
       "unit": "count"
     },
     {
