@@ -1,28 +1,40 @@
-# Resume: cryptanalysis @ claude/focused-faraday-kdx3qw
+# Resume
 
 ## Goal
-Make point lifting a possibility for relation finding in index calculus (owner, 2026-12-12): express rational point lifting (xedni mechanism) as an `ic bench` decomposition oracle so it runs under the trunk lead-sweep protocol (`workspace:docs/lead-testing/PROTOCOL.md`) against the fixed `prime-abscissa + mitm` baseline on the pinned fields at m = 2..9, and measure its relation yield and its ceiling. Draft PR #2723 (this repo), trunk PR workspace#739. Toy and public roster instances only. Every number `[pcc:unverified]`.
+Point lifting for index-calculus relation finding, iteration 2: does the lift
+window pay?  (Owner task 2026-12-12; iteration 1 merged as cryptanalysis
+697043a4f / 7adbb23d2 and workspace b339c5c4.)
 
 ## Lead / hypothesis
-Trunk lead specs `workspace:docs/lead-testing/leads/LIFT-01-bounded-point-lifting.json` (lift arm) and `LIFT-01c-bounded-modp-control.json` (finite-field ceiling). A relation over Q on the lift curve reduces to the same bounded relation modulo p, so the lift arm cannot return a relation the control misses; the measured quantity is the lift realization rate (`lift_exact_certified / lift_candidates`) and the cost ratio to the baseline. Prediction (JKSST conditional obstruction): realization rate 0 at every m on both phase-1 instances.
-
-## Spec
-Oracle `lift-bounded` in `suite/src/cryptanalysis/ic_framework/lift_bounded.rs`: pairs of base abscissae, signed coefficients |c1| + |c2| = m, lifts x + p u, y + p v with u, v in [-J, J] (`shift`), lift curve y^2 = x^3 + a2 x^2 + a4 x + a6 through the three lifted points, sieve modulo 2^61-1 and 2^62-57, exact BigRational certificate, reduction re-check. Parameters `m`, `mode=lift|modp`, `sieve=p|aux`, `shift=0..2`. Registered in `ic bench --list` and the prime runner. Unit tests: 6 (planted exact lifts at J = 0 and J = 1, negative-ordinate window, sieve agreement, parameter rejection).
+LIFT-02 (workspace:docs/lead-testing/leads/LIFT-02-lift-window.json,
+preregistered in workspace#747 commit 631f37f5): the `lift-bounded` oracle at
+shift = 1 tries (2J+1)^6 = 729 prescribed lifts per candidate instead of one.
+Mechanism: for m = 2 exactness is one vanishing determinant
+p*(D0 + L(u,v) + p*Q(u,v)), so a window gives 729 draws over a range of order p
+while the work rises 729x.  Predictions P1-P4 and the kill are in the spec.
 
 ## State
-Done: oracle (f8bc72453, e0d6d0e4d), phase-1 sweeps of LIFT-01 / LIFT-01c (FAIL / FAIL: 2 exact lifts of 112,320 bounded relations at 16 bits, 0 of 280,991 at 18 bits, all m = 2; control 8-14x the baseline at m = 2), trunk note with graph and PDF, results-index record, bench record 20261213T0041Z-lift-bounded-oracle-phase1 (closed), pcc claim PCC-20261213-8836e4, session logs, ACTIVE ticked. Remaining: push, PR bodies, mark #2723 and workspace #739 ready, auto-merge, track CI.
+cryptanalysis PR #2735 (branch claude/lift-window-179712948523800): the
+lift_exact_certified_naive counter and naive-first window ordering, 7 module
+tests, 12 bench tests, clippy clean, ca-ic rebuilt.  workspace PR #747 (branch
+claude/lift-window-1797129515292): the preregistered LIFT-02 spec.
+Scratch (not evidence): 16 bits, m = 2, 20k trials: 847 bounded relations,
+6 certified at shift = 1 against 1 at shift = 0, 613,594 cells in 0.4 s.
 
 ## Next steps
-1. Read `/tmp/claude-0/s/859478339273/scratch/build2.log` (clippy, bench tests); fix and commit `lift_bounded.rs` + `bench.rs` + `ic_framework/mod.rs`.
-2. From the trunk: `python3 tools/lead_sweep.py catalog --update`, `try --prime 16 --factor-base prime-abscissa:size=40 --oracle lift-bounded --m 2..4 --baseline`, then `run docs/lead-testing/leads/LIFT-01*.json --phase 1 --jobs 2`.
-3. Record: bench record + raw cell files (S3 upload blocked: no AWS CLI or credentials in this container), pcc claim, trunk note, results index, session logs, tick ACTIVE lines, mark PRs ready, auto-merge, track CI.
+1. Phase-1 run of LIFT-02 into
+   workspace:docs/notes/lift-window-20261213/runs (cell wall 1800 s is ample:
+   16-bit m = 9 is about 12 s per repeat, 18-bit m = 9 about 30 s).
+2. Paired comparison against the recorded shift = 0 census
+   (docs/notes/point-lifting-relation-finding-20261212/runs/LIFT-01-*/20261213T003254Z-phase1):
+   same fields, seeds and budget, so the bounded relation census must match (P4).
+3. Record: note with graph and PDF, results index, bench record, pcc claim,
+   session logs, ACTIVE ticks, both PRs ready with auto-merge.
 
-## Runs in flight
-None. (The release build / clippy run is a build, not an experiment.)
-
-## Stop and success conditions
-Success for this task: lifting is runnable under the protocol, both phase-1 sweeps complete or record their resource limits, and the realization rate and cost ratios are reported per cell with the counting-bound ceiling. An obstruction (realization rate 0) is an outcome. Stop at the registry's wall and memory limits; never read a kill as a negative result.
+## Stop conditions
+Kill: certified(J=1) < 729 * certified(J=0) with a rising cost per certified
+lift.  Promote to phase 2 only on the spec's stated condition.
 
 ## Blockers
-- S3: no AWS CLI, credentials or upload token in this container. The checkpoint went through the Git transport (`refs/heads/checkpoints/cryptanalysis/claude__focused-faraday-kdx3qw`); raw benchmark data cannot be uploaded to S3 from here and is kept in the branch with its SHA-256 in the bench record.
-- research-kb MCP not connected; `scripts/research-kb` finds no executable. Prior art taken from files on disk and the KB receipts in `crypto#7826` section 8.
+research-kb MCP not connected; no AWS credentials (raw data hashed in Git, S3
+upload left to a credentialed session); the checkpoint uses the Git transport.
