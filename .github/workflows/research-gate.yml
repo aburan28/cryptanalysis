@@ -8,6 +8,10 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, edited]
 
+concurrency:
+  group: research-gate-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   pull-requests: read
@@ -23,9 +27,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - name: Fetch the base branch
-        run: git fetch origin ${{ github.base_ref }}
       - name: Research gate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 tools/prepush_research_gate.py --base origin/${{ github.base_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 tools/prepush_research_gate.py --base "origin/$BASE_REF"

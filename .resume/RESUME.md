@@ -1,68 +1,40 @@
-# Resume: cryptanalysis @ claude/ic-prime-mitm-setup-perf-20261209
+# Resume
 
 ## Goal
-Pure-speed (wall-time) tuning of the prime-field MITM index-calculus pipeline
-(`ca-icx run <curve> --oracle mitm`, prime-abscissa factor base). No
-mathematical/algorithmic change. Branch
-`claude/ic-prime-mitm-setup-perf-20261209`. Draft PR #2560.
-Owner success criterion: every verified, measured improvement over the
-index-calculus baseline is a success; relabelling/accounting are not
-improvements; report gap to matched rho as distance remaining, not pass/fail;
-null/negative results reported faithfully.
+Point lifting for index-calculus relation finding, iteration 2: does the lift
+window pay?  (Owner task 2026-12-12; iteration 1 merged as cryptanalysis
+697043a4f / 7adbb23d2 and workspace b339c5c4.)
 
 ## Lead / hypothesis
-The dominant wall cost of a prime MITM run is the pair-table build
-`decomposition/setup/wall_ns` (~2.5 ms at size=256, ~96% of `wall_seconds`;
-the counted GAE cost `decomposition/setup/gae` = 65792 = n(n+1)/2 folded, is a
-DETERMINISTIC cost MODEL, not wall time). The build is
-`PairTable::build_prime_batched` -> `flush_pairs` in
-`suite/src/cryptanalysis/ic_boundary/prime_batch.rs`, which computes x(P±Q) for
-all abscissa pairs via Montgomery batch inversion. HYPOTHESIS: the batched
-build has wall-time slack (batch-inversion scratch allocation, per-pair field
-op scheduling, map insertion) that can be reduced WITHOUT changing any integer
-count.
-
-## Invariant (correctness gate)
-Every integer cost count must stay byte-identical across the A/B:
-`total_gae`, `decomposition.setup.gae` + `group_ops.adds`, `relations`,
-`rows`, `rank`, factor-base counts, and `all_verified == true`. Only wall
-fields (`*_wall_ns`, `*_seconds`, `setup_ns`) may change. This mirrors the
-`scaling.py` integer-count fingerprint parity check. Any change that moves an
-integer count is OUT OF SCOPE (it would be a math/accounting change).
-
-## Spec
-Reproducible instance (CLI evolved: old `bench` subcommand -> `run`):
-`ca-icx run secp256k1 --bits 20 --factor-base prime-abscissa:size=256
---oracle mitm --repeats N --rho-runs 0 --json`. `--bits 20` = 20-bit prime
-analogue (max analogue size). Baseline binary built at
-`suite/target/release/ca-icx`. Metric: median/min of `setup_ns` and
-`wall_seconds` over many repeats (wall is noisy at ms scale; take many
-replicates, report median + min, pin CPU if possible). A/B = baseline binary
-vs tuned binary on identical `--seed`.
+LIFT-02 (workspace:docs/lead-testing/leads/LIFT-02-lift-window.json,
+preregistered in workspace#747 commit 631f37f5): the `lift-bounded` oracle at
+shift = 1 tries (2J+1)^6 = 729 prescribed lifts per candidate instead of one.
+Mechanism: for m = 2 exactness is one vanishing determinant
+p*(D0 + L(u,v) + p*Q(u,v)), so a window gives 729 draws over a range of order p
+while the work rises 729x.  Predictions P1-P4 and the kill are in the spec.
 
 ## State
-Done: identified target + cost model, confirmed CLI, built baseline binary
-(clean), captured a baseline JSON (`/tmp/.../base.json`): setup gae 65792
-deterministic, setup_ns ~2.5ms, total_gae ~68644. Scaffolding: branch + ACTIVE
-line + draft PR #2560 + this checkpoint.
-Blocker: no AWS creds -> S3 upload + S3 checkpoint transport unavailable; using
-git checkpoint transport; bench-record raw data committed locally, flagged for
-later S3 upload.
-Not yet: profile the setup hot path (perf/callgrind on a long `--repeats` run),
-implement one wall-time optimization in `prime_batch.rs`, prove fingerprint
-identical + faster, unit test + clippy, bench.record/v1, progress report, mark
-PR ready.
+cryptanalysis PR #2735 (branch claude/lift-window-179712948523800): the
+lift_exact_certified_naive counter and naive-first window ordering, 7 module
+tests, 12 bench tests, clippy clean, ca-ic rebuilt.  workspace PR #747 (branch
+claude/lift-window-1797129515292): the preregistered LIFT-02 spec.
+Scratch (not evidence): 16 bits, m = 2, 20k trials: 847 bounded relations,
+6 certified at shift = 1 against 1 at shift = 0, 613,594 cells in 0.4 s.
 
 ## Next steps
-1. Build a stable A/B measurement harness: many repeats, capture full JSON,
-   extract the integer-count fingerprint + wall stats; script in scratch.
-2. Profile `build_prime_batched`/`flush_pairs` (perf record or callgrind) on a
-   high-`--repeats` run to locate the wall hot spot.
-3. Implement one targeted wall-time optimization that leaves every integer
-   count identical; rebuild.
-4. Verify: fingerprint byte-identical + all_verified true + wall faster
-   (median & min over >=50 replicates).
-5. benchrec init/run/metric/close (status measured); regenerate progress
-   report; commit.
-6. Iterate for further wins; keep this checkpoint current; then mark PR ready
-   and track to merge.
+1. Phase-1 run of LIFT-02 into
+   workspace:docs/notes/lift-window-20261213/runs (cell wall 1800 s is ample:
+   16-bit m = 9 is about 12 s per repeat, 18-bit m = 9 about 30 s).
+2. Paired comparison against the recorded shift = 0 census
+   (docs/notes/point-lifting-relation-finding-20261212/runs/LIFT-01-*/20261213T003254Z-phase1):
+   same fields, seeds and budget, so the bounded relation census must match (P4).
+3. Record: note with graph and PDF, results index, bench record, pcc claim,
+   session logs, ACTIVE ticks, both PRs ready with auto-merge.
+
+## Stop conditions
+Kill: certified(J=1) < 729 * certified(J=0) with a rising cost per certified
+lift.  Promote to phase 2 only on the spec's stated condition.
+
+## Blockers
+research-kb MCP not connected; no AWS credentials (raw data hashed in Git, S3
+upload left to a credentialed session); the checkpoint uses the Git transport.

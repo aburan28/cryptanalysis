@@ -10,6 +10,7 @@
 //! - `icx xedni [curve]` — audit xedni's lift domain and evidence gates;
 //! - `icx xedni-relations` — decode verified relations from supplied lifts;
 //! - `icx xedni-rank-control` — compare lift availability and relation yield;
+//! - `icx summation-gb` — compute a reduced S4 basis on an explicit grid;
 //! - `icx <curve>` — shorthand for `inspect`.
 //!
 //! `icx run` (execute the pipeline on an in-envelope curve or a same-family
@@ -20,6 +21,9 @@
 //! Every subcommand supports `--json` for a machine-readable report carrying a
 //! provenance block (binary hash, git commit, host, dispatched field backend).
 
+mod isogeny_class;
+mod summation_gb;
+
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
@@ -27,7 +31,9 @@ use clap::{Args, Parser, Subcommand};
 use serde_json::{json, Value};
 
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
-use crate::cryptanalysis::{ic_engine, xedni, xedni_lift, xedni_solver};
+use crate::cryptanalysis::{
+    ic_engine, prime_split_graph, prime_split_graph_replay, xedni, xedni_lift, xedni_solver,
+};
 
 #[derive(Parser)]
 #[command(
@@ -54,6 +60,12 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 enum Action {
+    /// Compute the reduced lex S4 basis and field counts on a shared domain.
+    SummationGb(summation_gb::SummationGbArgs),
+    /// Horizontal ℓ-isogeny class of a prime-field curve: verified
+    /// neighbours, transported instance, model census, exact yield
+    /// identity and the `ic bench --prime-curve` manifest.
+    IsogenyClass(isogeny_class::IsogenyClassArgs),
     /// Solve on an exact Certicom curve with rho, BSGS, or index calculus.
     Solve(crate::cryptanalysis::certicom_dlp_cli::SolveArgs),
     /// List catalog curves, optionally filtered by field family.
@@ -74,6 +86,12 @@ enum Action {
     XedniRankControl(XedniRankControlArgs),
     /// Run the index-calculus pipeline on the curve (or a same-family analogue).
     Run(RunArgs),
+    /// Run the frozen two-summand split-graph shared-elimination discriminator.
+    SplitGraph(SplitGraphArgs),
+    /// Run the preregistered fresh two-summand split-graph ablation.
+    SplitGraphFresh(SplitGraphFreshArgs),
+    /// Independently validate the frozen split-graph receipt and its replay.
+    SplitGraphVerify(SplitGraphVerifyArgs),
     /// Solve a quadratic Boolean system with the FES kernel (CPU or GPU worker).
     Fes(FesArgs),
     /// Install `ca-icx` with `cargo install` from this source checkout.
@@ -115,6 +133,45 @@ struct UpdateArgs {
     /// Print the commands without running them.
     #[arg(long)]
     dry_run: bool,
+}
+
+#[derive(Args)]
+struct SplitGraphArgs {
+    /// Hydrated historical run directory (run-20261031T201044Z).
+    #[arg(long)]
+    run_root: PathBuf,
+    /// Frozen lane-1 protocol JSON.
+    #[arg(long)]
+    protocol: PathBuf,
+    /// Frozen seed/stream manifest JSON.
+    #[arg(long)]
+    seed_manifest: PathBuf,
+    /// Fresh raw JSON output; existing files are never overwritten.
+    #[arg(long)]
+    output: PathBuf,
+}
+
+#[derive(Args)]
+struct SplitGraphFreshArgs {
+    /// Frozen fresh-cell ablation protocol JSON.
+    #[arg(long)]
+    protocol: PathBuf,
+    /// Frozen fresh-cell seed/stream manifest JSON.
+    #[arg(long)]
+    seed_manifest: PathBuf,
+    /// Fresh raw JSON output; existing files are never overwritten.
+    #[arg(long)]
+    output: PathBuf,
+}
+
+#[derive(Args)]
+struct SplitGraphVerifyArgs {
+    /// Frozen independent replay/validation protocol JSON.
+    #[arg(long)]
+    replay_protocol: PathBuf,
+    /// Fresh validation JSON output; existing files are never overwritten.
+    #[arg(long)]
+    output: PathBuf,
 }
 
 #[derive(Args)]
@@ -534,6 +591,8 @@ fn round2(x: f64) -> f64 {
 
 fn display(report: &Value) {
     match report["operation"].as_str() {
+        Some("summation-gb") => summation_gb::display(report),
+        Some("isogeny-class") => isogeny_class::display(report),
         Some("solve") => crate::cryptanalysis::certicom_dlp_cli::display(report),
         Some("list") => {
             println!(
@@ -988,6 +1047,18 @@ fn update_cmd(args: &UpdateArgs) -> Result<Value, String> {
 
 fn execute(cli: &Cli) -> Result<Value, String> {
     match &cli.command {
+        Some(Action::SummationGb(a)) => summation_gb::run(a),
+        Some(Action::IsogenyClass(a)) => {
+            let report = isogeny_class::run(a)?;
+            if let Some(path) = &a.out {
+                std::fs::write(
+                    path,
+                    serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?,
+                )
+                .map_err(|e| format!("{}: {e}", path.display()))?;
+            }
+            Ok(report)
+        }
         Some(Action::Solve(a)) => crate::cryptanalysis::certicom_dlp_cli::run(a),
         Some(Action::List(a)) => list(a),
         Some(Action::Inspect(a)) => inspect(&a.curve),
@@ -998,6 +1069,20 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::XedniRelations(a)) => xedni_relations_cmd(a),
         Some(Action::XedniRankControl(a)) => xedni_rank_control_cmd(a),
         Some(Action::Run(a)) => run_cmd(a, cli.json),
+        Some(Action::SplitGraph(a)) => prime_split_graph::run_from_paths(
+            a.run_root.clone(),
+            a.protocol.clone(),
+            a.seed_manifest.clone(),
+            a.output.clone(),
+        ),
+        Some(Action::SplitGraphFresh(a)) => prime_split_graph::run_fresh_from_paths(
+            a.protocol.clone(),
+            a.seed_manifest.clone(),
+            a.output.clone(),
+        ),
+        Some(Action::SplitGraphVerify(a)) => {
+            prime_split_graph_replay::validate_from_protocol(&a.replay_protocol, &a.output)
+        }
         Some(Action::Fes(a)) => fes_cmd(a),
         Some(Action::Install(a)) => install_cmd(a),
         Some(Action::Update(a)) => update_cmd(a),

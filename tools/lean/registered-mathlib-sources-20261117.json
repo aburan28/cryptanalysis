@@ -81,6 +81,118 @@
       "native_names": [
         "selected_height_ratio_lower_bound"
       ]
+    },
+    "suite/research/s4_grid_gap_20261212/GridGap.lean": {
+      "sha256": "a9df9925c55085f7da46fa8beb24b711f0015ca85aaaa6575eddcf42972d8b26",
+      "project_inputs": {
+        "suite/research/s4_grid_gap_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_grid_gap_20261212/lakefile.toml": "af847bb272544bd42629695f6568935451b18652a85fb7d904c5108b8011b526"
+      },
+      "requested": [
+        "fibers",
+        "orbits",
+        "singular",
+        "gap"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridGap.fibers",
+        "GridGap.orbits",
+        "GridGap.singular",
+        "GridGap.gap"
+      ]
+    },
+    "suite/research/s4_grid_blocks_20261212/GridBlocks.lean": {
+      "sha256": "c5cd1c4a453b0f4f479d84a16b6b7f1ece89eb79e55ee9ec91ed793b4ab0b85b",
+      "project_inputs": {
+        "suite/research/s4_grid_blocks_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_grid_blocks_20261212/lakefile.toml": "ead0a61d796e1426be8394d14a52e4a54e31d2c81ab633ca4483d8d3a89d6351"
+      },
+      "requested": [
+        "schur",
+        "reuse",
+        "backward"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridBlocks.schur",
+        "GridBlocks.reuse",
+        "GridBlocks.backward"
+      ]
+    },
+    "suite/research/s4_grid_boundary_20261212/GridBoundary.lean": {
+      "sha256": "3dc61445adf1f9ee0c8c4f310ab1e9eac1f69296d6c98c0e2c36e339afea806a",
+      "project_inputs": {
+        "suite/research/s4_grid_boundary_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_grid_boundary_20261212/lakefile.toml": "149bc7731e81e4648c263fbc5cab4a88617c8936f124ecaa673ea15d85d74b38"
+      },
+      "requested": [
+        "root_pair",
+        "exact_shift",
+        "commute"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridBoundary.root_pair",
+        "GridBoundary.exact_shift",
+        "GridBoundary.commute"
+      ]
+    },
+    "suite/research/s4_grid_relations_20261212/GridDisplacement.lean": {
+      "sha256": "0d4a26f973d0f9b2e045d8328680b71d7261a3475c91c94d0d01cdf3badb32cd",
+      "project_inputs": {
+        "suite/research/s4_grid_relations_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_grid_relations_20261212/lakefile.toml": "c4aac4f42ecd6b605fd369cfac1d8995a947eaa39366a6e7acab45c6da63cb8a"
+      },
+      "requested": [
+        "schur",
+        "annihilate",
+        "recycle"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridDisplacement.schur",
+        "GridDisplacement.annihilate",
+        "GridDisplacement.recycle"
+      ]
+    },
+    "suite/research/s4_rank_profile_20261212/OrderedProfile.lean": {
+      "sha256": "27e6ae56c3539144e73723aa87df0217fbcdeb089c5eee3e763b78eb6dc37b61",
+      "project_inputs": {
+        "suite/research/s4_rank_profile_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_rank_profile_20261212/lakefile.toml": "4d5f740dd90e799bc1c7358f9524c181e3a768028fd70fce49a3b7d15ed7b036"
+      },
+      "requested": [
+        "kernel",
+        "prefixDecision",
+        "recover"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridProfile.kernel",
+        "GridProfile.prefixDecision",
+        "GridProfile.recover"
+      ]
+    },
+    "suite/research/s4_shared_grid_20261212/SharedGrid.lean": {
+      "sha256": "e3bd834d6ad0250a00205b29c05e41ff130eaaa812d67b561fdf0c3bebbc413f",
+      "project_inputs": {
+        "suite/research/s4_shared_grid_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_shared_grid_20261212/lakefile.toml": "997f1e59ac07c7d1df183086207a9cfa0687dd6c1d203ee8ba9c162cae7e58c7"
+      },
+      "requested": [
+        "vanishes",
+        "diagonal",
+        "independent",
+        "ordered"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SharedGrid.vanishes",
+        "SharedGrid.diagonal",
+        "SharedGrid.independent",
+        "SharedGrid.ordered"
+      ]
     }
   }
 }

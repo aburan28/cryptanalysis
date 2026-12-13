@@ -33,7 +33,39 @@ class RegisteredMathlibControls(unittest.TestCase):
         (self.root / self.manifest).write_text(json.dumps(self.record))
 
     def test_original_sources_projects_and_queries_are_bound(self):
-        self.assertEqual(len(gate.registered_mathlib_sources()), 5)
+        rows = gate.registered_mathlib_sources()
+        self.assertEqual(len(rows), 11)
+        gap = rows['suite/research/s4_grid_gap_20261212/GridGap.lean']
+        self.assertEqual(gap['role'], 'mathlib-proof')
+        self.assertEqual(gap['native_names'], [
+            'GridGap.fibers', 'GridGap.orbits', 'GridGap.singular', 'GridGap.gap',
+        ])
+        blocks = rows['suite/research/s4_grid_blocks_20261212/GridBlocks.lean']
+        self.assertEqual(blocks['role'], 'mathlib-proof')
+        self.assertEqual(blocks['native_names'], [
+            'GridBlocks.schur', 'GridBlocks.reuse', 'GridBlocks.backward',
+        ])
+        boundary = rows['suite/research/s4_grid_boundary_20261212/GridBoundary.lean']
+        self.assertEqual(boundary['role'], 'mathlib-proof')
+        self.assertEqual(boundary['native_names'], [
+            'GridBoundary.root_pair', 'GridBoundary.exact_shift', 'GridBoundary.commute',
+        ])
+        displacement = rows['suite/research/s4_grid_relations_20261212/GridDisplacement.lean']
+        self.assertEqual(displacement['role'], 'mathlib-proof')
+        self.assertEqual(displacement['native_names'], [
+            'GridDisplacement.schur', 'GridDisplacement.annihilate', 'GridDisplacement.recycle',
+        ])
+        profile = rows['suite/research/s4_rank_profile_20261212/OrderedProfile.lean']
+        self.assertEqual(profile['role'], 'mathlib-proof')
+        self.assertEqual(profile['native_names'], [
+            'GridProfile.kernel', 'GridProfile.prefixDecision', 'GridProfile.recover',
+        ])
+        grid = rows['suite/research/s4_shared_grid_20261212/SharedGrid.lean']
+        self.assertEqual(grid['role'], 'mathlib-proof')
+        self.assertEqual(grid['native_names'], [
+            'SharedGrid.vanishes', 'SharedGrid.diagonal',
+            'SharedGrid.independent', 'SharedGrid.ordered',
+        ])
 
     def test_namespace_resolution_keeps_original_query_and_exact_native_name(self):
         rows = gate.registered_mathlib_sources()
