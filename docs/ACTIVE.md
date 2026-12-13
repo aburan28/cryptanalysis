@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Compute the original grevlex profile by degree blocks with arbitrary quartic defect (Codex, started 2026-12-12, branch research/s4-grid-blocks-20261212)
+- [ ] Compute the original grevlex profile by degree blocks with arbitrary quartic defect (Codex, started 2026-12-12, branch research/s4-grid-blocks-20261212, PR #2734)
 - [x] Compute the boundary of the cubic multiset grid directly and test rank-sensitive extensions in Rust (Codex, started 2026-12-12, branch research/s4-grid-boundary-20261212, PR #2733)
 - [x] Construct direct quartic grid relations and measure defect-sensitive costs in Rust (Codex, started 2026-12-12, branch research/s4-grid-relations-20261212, PR #2730)
 - [x] Test subquadratic rank-profile elimination on the shared quartic grid in Rust (Codex, started 2026-12-12, branch research/s4-grid-rank-profile-20261212, PR #2728)
