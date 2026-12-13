@@ -34,7 +34,9 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 13)
+        self.assertEqual(len(rows), 14)
+        radix = rows['suite/research/s4_radix_20261213/Radix.lean']
+        self.assertEqual(radix['native_names'], ['Radix.compress', 'Radix.cover'])
         ratchet = rows['research/prime_field_m3_pencil_ratchet_20261213/lean/PrimeM3PencilRatchet.lean']
         self.assertEqual(ratchet['role'], 'mathlib-proof')
         self.assertEqual(len(ratchet['native_names']), 14)
