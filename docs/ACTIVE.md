@@ -377,6 +377,8 @@
 
 - [x] Determine rational automorphisms of the P-256 quartic from its contact pair (Codex, started 2026-12-13, branch codex/quartic-contact-symmetry-20261213) PR #2761. Six contact symmetries and an elliptic quotient proof of the P-256 polynomial [pcc:unverified].
 
+- [ ] Determine the actual P-224 quartic polynomial via elliptic quotients (Codex, started 2026-12-13, branch codex/p224-actual-polynomial-20261213)
+
 ## Blocked / questions
 
 - **Resolved 2026-12-12** (PR #2721 research gate): the owner approved withdrawing the two branch-local, unmerged claims; replacement claim PCC-20261212-bfea54 pins the evaluator and the exhaustive control record; `research-gate` passes locally.
