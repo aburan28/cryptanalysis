@@ -359,6 +359,22 @@ fn check(large: bool) {
     let opposite = m.pow(3);
     assert!(n.bit(0) && opposite.modinv(&n).is_some());
     println!("{}: opposite order mod n = {}", p.bits(), &opposite % &n);
+    let (mut c, points) = geometry(large);
+    let point = |i: usize| points[i].clone();
+    for i in 0..2 {
+        c.alternate = i == 1;
+        let d = c.witness(z(), point(i), point(1 - i));
+        for (label, order) in [("n", n.clone()), ("m", m.clone()), ("n^3", n.pow(3))] {
+            println!(
+                "P-{} pair {i} {label} principal = {}",
+                c.p.bits(),
+                c.principal(&d, &order)
+            );
+        }
+    }
+}
+fn geometry(large: bool) -> (Curve, [N; 2]) {
+    let (p, _) = params(large);
     let (data, pts) = if large {
         (
             read(
@@ -388,7 +404,7 @@ fn check(large: bool) {
     } else {
         &data["terms"]
     };
-    let mut c = Curve::new(
+    let c = Curve::new(
         p,
         terms
             .as_array()
@@ -408,18 +424,9 @@ fn check(large: bool) {
         assert_eq!(num(v[2].as_str().unwrap()), one());
         num(v[1].as_str().unwrap())
     };
-    for i in 0..2 {
-        c.alternate = i == 1;
-        let d = c.witness(z(), point(i), point(1 - i));
-        for (label, order) in [("n", n.clone()), ("m", m.clone()), ("n^3", n.pow(3))] {
-            println!(
-                "P-{} pair {i} {label} principal = {}",
-                c.p.bits(),
-                c.principal(&d, &order)
-            );
-        }
-    }
+    (c, [point(0), point(1)])
 }
+pub mod rank;
 /// Check both fixed fixtures. A false result at n alone is inconclusive.
 ///
 /// # Panics
