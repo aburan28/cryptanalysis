@@ -245,6 +245,33 @@ static int k_progress(const char *path, int verbose, double elapsed,
     return ok;
 }
 
+/* Advance a kangaroo's recorded exponent, keeping it reduced modulo the group
+ * order.
+ *
+ * `dist` is a plain uint64_t while `Y` is advanced by group operations, so a
+ * tame kangaroo seeded near the top of the 64-bit range runs its exponent past
+ * 2^64 and `dist` wraps while `Y` keeps the true exponent.  The wrap does not
+ * cancel in the `x = T - D mod n` step, because T and D are reduced modulo n
+ * separately there and 2^64 is not a multiple of n: every collision then
+ * yields cand = x - 2^64 (mod n), fails ca_verify_log and is discarded, so a
+ * solvable instance reports "not found".
+ *
+ * Reducing as we go keeps `dist` equal to the true exponent modulo n, which is
+ * all `T - D mod n` needs.  `Y` is unaffected: ord(base) divides n, so
+ * base^(dist mod n) is the same element as base^dist.
+ *
+ * With the order unknown (n == 0) nothing is reduced and the wrap is harmless:
+ * the difference is then taken modulo 2^64, where the two wraps do cancel. */
+static inline uint64_t k_dist_add(uint64_t d, uint64_t step, uint64_t n)
+{
+    if (!n) return d + step;
+    d %= n;
+    step %= n;
+    uint64_t s = d + step;      /* < 2n; may wrap when n > 2^63 */
+    if (s < d || s >= n) s -= n;
+    return s;
+}
+
 static ca_status k_solve_impl(const ca_group *g, const ca_elem *base, const ca_elem *target,
                               uint64_t lo, uint64_t hi, const ca_kangaroo_params *params,
                               const char *checkpoint_path, uint32_t progress_interval,
@@ -420,10 +447,10 @@ static ca_status k_solve_impl(const ca_group *g, const ca_elem *base, const ca_e
             /* spacing >= 1 by construction, so ca_rng_below never sees 0 */
             uint64_t off = (uint64_t)(i / 2) * spacing + ca_rng_below(&rng, spacing);
             if ((i & 1) == 0) {
-                r->dist = mid + off;
+                r->dist = k_dist_add(mid, off, n);
                 ca_group_mul(g, &r->Y, base, r->dist, &ops);
             } else {
-                r->dist = off;
+                r->dist = k_dist_add(0, off, n);
                 ca_elem t;
                 ca_group_mul(g, &t, base, off, &ops);
                 ca_group_op(g, &r->Y, target, &t);
@@ -526,14 +553,14 @@ static ca_status k_solve_impl(const ca_group *g, const ca_elem *base, const ca_e
                     else
                         r->Y.w[0] = ca_mont_mul(&g->mont, r->Y.w[0], J[ji].w[0]);
                 }
-                r->dist += jsz[ji];
+                r->dist = k_dist_add(r->dist, jsz[ji], n);
                 h = ca_zp_hash_residue(r->Y.w[0], g->p);
             } else if (ec) {
-                r->dist += jsz[jidx[i]];
+                r->dist = k_dist_add(r->dist, jsz[jidx[i]], n);
                 h = ca_ec_hash_words(r->Y.w[0], r->Y.w[1], r->Y.w[2]);
             } else {
                 r->Y = Yn[i];
-                r->dist += jsz[jidx[i]];
+                r->dist = k_dist_add(r->dist, jsz[jidx[i]], n);
                 h = ca_group_hash(g, &r->Y);
             }
             r->since_dp++;
@@ -550,10 +577,10 @@ static ca_status k_solve_impl(const ca_group *g, const ca_elem *base, const ca_e
                         /* same herd collided: re-seed this kangaroo */
                         uint64_t off = ca_rng_below(&rng, spacing * herd + 1);
                         if (tame) {
-                            r->dist = mid + off;
+                            r->dist = k_dist_add(mid, off, n);
                             ca_group_mul(g, &r->Y, base, r->dist, &ops);
                         } else {
-                            r->dist = off;
+                            r->dist = k_dist_add(0, off, n);
                             ca_elem t;
                             ca_group_mul(g, &t, base, off, &ops);
                             ca_group_op(g, &r->Y, target, &t);
@@ -591,10 +618,10 @@ static ca_status k_solve_impl(const ca_group *g, const ca_elem *base, const ca_e
             } else if (r->since_dp > abandon) {
                 uint64_t off = ca_rng_below(&rng, spacing * herd + 1);
                 if (tame) {
-                    r->dist = mid + off;
+                    r->dist = k_dist_add(mid, off, n);
                     ca_group_mul(g, &r->Y, base, r->dist, &ops);
                 } else {
-                    r->dist = off;
+                    r->dist = k_dist_add(0, off, n);
                     ca_elem t;
                     ca_group_mul(g, &t, base, off, &ops);
                     ca_group_op(g, &r->Y, target, &t);
