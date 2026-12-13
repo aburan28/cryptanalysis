@@ -32,7 +32,8 @@ use serde_json::{json, Value};
 
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
 use crate::cryptanalysis::{
-    ic_engine, prime_split_graph, prime_split_graph_replay, xedni, xedni_lift, xedni_solver,
+    ic_engine, prime_qq_prym_relations, prime_split_graph, prime_split_graph_replay, xedni,
+    xedni_lift, xedni_solver,
 };
 
 #[derive(Parser)]
@@ -92,6 +93,8 @@ enum Action {
     SplitGraphFresh(SplitGraphFreshArgs),
     /// Independently validate the frozen split-graph receipt and its replay.
     SplitGraphVerify(SplitGraphVerifyArgs),
+    /// Run quadratic-quotient Horner-GCD split-graph, Prym pushforward, and coordinate-only DLP evaluations.
+    QqPrymRelations(prime_qq_prym_relations::QqPrymCliArgs),
     /// Solve a quadratic Boolean system with the FES kernel (CPU or GPU worker).
     Fes(FesArgs),
     /// Install `ca-icx` with `cargo install` from this source checkout.
@@ -1083,6 +1086,7 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::SplitGraphVerify(a)) => {
             prime_split_graph_replay::validate_from_protocol(&a.replay_protocol, &a.output)
         }
+        Some(Action::QqPrymRelations(a)) => prime_qq_prym_relations::run_cli(a),
         Some(Action::Fes(a)) => fes_cmd(a),
         Some(Action::Install(a)) => install_cmd(a),
         Some(Action::Update(a)) => update_cmd(a),
