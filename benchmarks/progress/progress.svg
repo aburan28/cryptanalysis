@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="5068" viewBox="0 0 900 5068" font-family="Helvetica, Arial, sans-serif" font-size="12">
-<rect width="900" height="5068" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="6026" viewBox="0 0 900 6026" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<rect width="900" height="6026" fill="white"/>
 <text x="60" y="30" font-size="18" font-weight="bold">Benchmark progress: cryptanalysis</text>
-<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 77, invalid 47, censored 14.</text>
+<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 78, invalid 47, censored 14.</text>
 <text x="60" y="67" fill="#a03030">5 historical measured records excluded from comparisons; see PROGRESS.md.</text>
 <text x="60" y="84" font-weight="bold">Cumulative gain vs first record, unit S (derived, %)</text>
 <rect x="60" y="94" width="560" height="220" fill="none" stroke="#999"/>
@@ -383,510 +383,645 @@
 <circle cx="620.0" cy="514.7" r="4" fill="#167f73"><title>20261213T0041Z-lift-bounded-oracle-phase1: 12.328 ratio (n=6)</title></circle>
 <rect x="636" y="1817" width="10" height="10" fill="#167f73"/>
 <text x="650" y="1826">ic:lift-bounded-oracle-lead-sweep-</text>
-<text x="60" y="1864" font-weight="bold">Series in unit cpu_s: gain vs first record (derived, %)</text>
+<text x="60" y="1864" font-weight="bold">Series in unit count: gain vs first record (derived, %)</text>
 <rect x="60" y="1874" width="560" height="220" fill="none" stroke="#999"/>
 <line x1="60" y1="2094.0" x2="620" y2="2094.0" stroke="#eee"/>
-<text x="54" y="2098.0" text-anchor="end" fill="#555">-241</text>
+<text x="54" y="2098.0" text-anchor="end" fill="#555">-6.3</text>
 <line x1="60" y1="2039.0" x2="620" y2="2039.0" stroke="#eee"/>
-<text x="54" y="2043.0" text-anchor="end" fill="#555">-162</text>
+<text x="54" y="2043.0" text-anchor="end" fill="#555">12.6</text>
 <line x1="60" y1="1984.0" x2="620" y2="1984.0" stroke="#eee"/>
-<text x="54" y="1988.0" text-anchor="end" fill="#555">-83.9</text>
+<text x="54" y="1988.0" text-anchor="end" fill="#555">31.5</text>
 <line x1="60" y1="1929.0" x2="620" y2="1929.0" stroke="#eee"/>
-<text x="54" y="1933.0" text-anchor="end" fill="#555">-5.56</text>
+<text x="54" y="1933.0" text-anchor="end" fill="#555">50.4</text>
 <line x1="60" y1="1874.0" x2="620" y2="1874.0" stroke="#eee"/>
-<text x="54" y="1878.0" text-anchor="end" fill="#555">72.8</text>
-<text x="60.0" y="2110" text-anchor="middle" fill="#555">2026-11-14</text>
-<text x="246.7" y="2110" text-anchor="middle" fill="#555">2026-11-15</text>
-<text x="433.3" y="2110" text-anchor="middle" fill="#555">2026-11-15</text>
-<text x="620.0" y="2110" text-anchor="middle" fill="#555">2026-11-16</text>
-<line x1="60" y1="1925.1" x2="620" y2="1925.1" stroke="#bbb" stroke-dasharray="4 3"/>
+<text x="54" y="1878.0" text-anchor="end" fill="#555">69.3</text>
+<text x="60.0" y="2110" text-anchor="middle" fill="#555">2026-12-12</text>
+<text x="246.7" y="2110" text-anchor="middle" fill="#555">2026-12-13</text>
+<text x="433.3" y="2110" text-anchor="middle" fill="#555">2026-12-13</text>
+<text x="620.0" y="2110" text-anchor="middle" fill="#555">2026-12-14</text>
+<line x1="60" y1="2075.7" x2="620" y2="2075.7" stroke="#bbb" stroke-dasharray="4 3"/>
 <text transform="translate(16,1984.0) rotate(-90)" text-anchor="middle" fill="#555">% better than first</text>
-<polyline fill="none" stroke="#167f73" stroke-width="2" points="340.0,1925.1 340.0,2075.7 340.0,2040.0"/>
-<circle cx="340.0" cy="1925.1" r="4" fill="#167f73"><title>20261115T0646Z-prime31-retro-rho-seed0: 0.0068 cpu_s (n=1)</title></circle>
-<circle cx="340.0" cy="2075.7" r="4" fill="#167f73"><title>20261115T0646Z-prime31-retro-rho-seed1: 0.0213 cpu_s (n=1)</title></circle>
-<circle cx="340.0" cy="2040.0" r="4" fill="#167f73"><title>20261115T0646Z-prime31-retro-rho-seed2: 0.0179 cpu_s (n=1)</title></circle>
 <rect x="636" y="1879" width="10" height="10" fill="#167f73"/>
-<text x="650" y="1888">ecdlp:prime31aux-retrospective · r</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="340.0,1925.1 340.0,1974.4 340.0,1960.7"/>
-<circle cx="340.0" cy="1925.1" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-v1-chain-seed0: 23.4979 cpu_s (n=1)</title></circle>
-<circle cx="340.0" cy="1974.4" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-v1-chain-seed1: 39.9892 cpu_s (n=1)</title></circle>
-<circle cx="340.0" cy="1960.7" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-v1-chain-seed2: 35.4087 cpu_s (n=1)</title></circle>
+<text x="650" y="1888">ecdlp:toy-fp5-r7-forced-non-source</text>
 <rect x="636" y="1895" width="10" height="10" fill="#637bad"/>
-<text x="650" y="1904">ecdlp:prime31aux-retrospective · v</text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="340.0,1925.1 340.0,1892.3 340.0,1939.4"/>
-<circle cx="340.0" cy="1925.1" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v2-batch-seed0: 9.6793 cpu_s (n=1)</title></circle>
-<circle cx="340.0" cy="1892.3" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v2-batch-seed1: 5.1624 cpu_s (n=1)</title></circle>
-<circle cx="340.0" cy="1939.4" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v2-batch-seed2: 11.6562 cpu_s (n=1)</title></circle>
+<text x="650" y="1904">ecdlp:toy-fp5-r7-forced-non-source</text>
 <rect x="636" y="1911" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="1920">ecdlp:prime31aux-retrospective · v</text>
-<polyline fill="none" stroke="#93a1a4" stroke-width="2" points="340.0,1925.1 340.0,1963.6 340.0,1928.5"/>
-<circle cx="340.0" cy="1925.1" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-chain-seed0: 14.3908 cpu_s (n=1)</title></circle>
-<circle cx="340.0" cy="1963.6" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-chain-seed1: 22.2746 cpu_s (n=1)</title></circle>
-<circle cx="340.0" cy="1928.5" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-chain-seed2: 15.0806 cpu_s (n=1)</title></circle>
+<text x="650" y="1920">ecdlp:track26-two-lp-replay · fres</text>
 <rect x="636" y="1927" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="1936">ecdlp:prime31aux-retrospective · v</text>
-<text x="60" y="2174" font-weight="bold">Series in unit ratio: gain vs first record (derived, %)</text>
-<rect x="60" y="2184" width="560" height="220" fill="none" stroke="#999"/>
-<line x1="60" y1="2404.0" x2="620" y2="2404.0" stroke="#eee"/>
-<text x="54" y="2408.0" text-anchor="end" fill="#555">-110</text>
-<line x1="60" y1="2349.0" x2="620" y2="2349.0" stroke="#eee"/>
-<text x="54" y="2353.0" text-anchor="end" fill="#555">58.1</text>
-<line x1="60" y1="2294.0" x2="620" y2="2294.0" stroke="#eee"/>
-<text x="54" y="2298.0" text-anchor="end" fill="#555">226</text>
-<line x1="60" y1="2239.0" x2="620" y2="2239.0" stroke="#eee"/>
-<text x="54" y="2243.0" text-anchor="end" fill="#555">394</text>
-<line x1="60" y1="2184.0" x2="620" y2="2184.0" stroke="#eee"/>
-<text x="54" y="2188.0" text-anchor="end" fill="#555">562</text>
-<text x="60.0" y="2420" text-anchor="middle" fill="#555">2026-11-04</text>
-<text x="246.7" y="2420" text-anchor="middle" fill="#555">2026-11-16</text>
-<text x="433.3" y="2420" text-anchor="middle" fill="#555">2026-11-28</text>
-<text x="620.0" y="2420" text-anchor="middle" fill="#555">2026-12-10</text>
-<line x1="60" y1="2368.0" x2="620" y2="2368.0" stroke="#bbb" stroke-dasharray="4 3"/>
-<text transform="translate(16,2294.0) rotate(-90)" text-anchor="middle" fill="#555">% better than first</text>
-<polyline fill="none" stroke="#167f73" stroke-width="2" points="60.0,2368.0 122.2,2374.1 122.2,2348.8 122.2,2373.5"/>
-<circle cx="60.0" cy="2368.0" r="4" fill="#167f73"><title>20261104T1757Z-n83-fieldops: 1.261 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2374.1" r="4" fill="#167f73"><title>20261108T0023Z-n83-fieldops2: 1.0256 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2348.8" r="4" fill="#167f73"><title>20261108T0044Z-n83-k4c400: 2.0014 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="2373.5" r="4" fill="#167f73"><title>20261108T0611Z-n83-fo2d4: 1.0504 ratio (n=36)</title></circle>
-<rect x="636" y="2189" width="10" height="10" fill="#167f73"/>
-<text x="650" y="2198">ecdlp:EC1N83Ce1h35c7ced6b497 · e2e</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="60.0,2368.0 122.2,2374.5 122.2,2340.8 122.2,2373.9"/>
-<circle cx="60.0" cy="2368.0" r="4" fill="#637bad"><title>20261104T1757Z-n83-fieldops: 1.3069 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2374.5" r="4" fill="#637bad"><title>20261108T0023Z-n83-fieldops2: 1.05 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2340.8" r="4" fill="#637bad"><title>20261108T0044Z-n83-k4c400: 2.3928 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="2373.9" r="4" fill="#637bad"><title>20261108T0611Z-n83-fo2d4: 1.0745 ratio (n=36)</title></circle>
-<rect x="636" y="2205" width="10" height="10" fill="#637bad"/>
-<text x="650" y="2214">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="60.0,2368.0 122.2,2377.5 122.2,2385.7 122.2,2376.9"/>
-<circle cx="60.0" cy="2368.0" r="4" fill="#aa8b5b"><title>20261104T1757Z-n83-fieldops: 1.4053 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2377.5" r="4" fill="#aa8b5b"><title>20261108T0023Z-n83-fieldops2: 0.9974 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2385.7" r="4" fill="#aa8b5b"><title>20261108T0044Z-n83-k4c400: 0.6487 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="2376.9" r="4" fill="#aa8b5b"><title>20261108T0611Z-n83-fo2d4: 1.0232 ratio (n=36)</title></circle>
-<rect x="636" y="2221" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="2230">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
-<polyline fill="none" stroke="#93a1a4" stroke-width="2" points="60.0,2368.0 122.2,2373.3 122.2,2353.0 122.2,2372.1"/>
-<circle cx="60.0" cy="2368.0" r="4" fill="#93a1a4"><title>20261104T1757Z-n83-fieldops: 1.1996 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2373.3" r="4" fill="#93a1a4"><title>20261108T0023Z-n83-fieldops2: 1.0061 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2353.0" r="4" fill="#93a1a4"><title>20261108T0044Z-n83-k4c400: 1.7485 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="2372.1" r="4" fill="#93a1a4"><title>20261108T0611Z-n83-fo2d4: 1.0505 ratio (n=36)</title></circle>
-<rect x="636" y="2237" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="2246">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
-<polyline fill="none" stroke="#69879e" stroke-width="2" points="60.0,2368.0 122.2,2376.0 122.2,2277.2 122.2,2375.8"/>
-<circle cx="60.0" cy="2368.0" r="4" fill="#69879e"><title>20261104T1757Z-n83-fieldops: 1.3165 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2376.0" r="4" fill="#69879e"><title>20261108T0023Z-n83-fieldops2: 0.9976 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="2277.2" r="4" fill="#69879e"><title>20261108T0044Z-n83-k4c400: 4.9689 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="2375.8" r="4" fill="#69879e"><title>20261108T0611Z-n83-fo2d4: 1.0027 ratio (n=36)</title></circle>
-<rect x="636" y="2253" width="10" height="10" fill="#69879e"/>
-<text x="650" y="2262">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
-<rect x="636" y="2269" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="2278">ecdlp:rho-plain-negmap · group_ops</text>
-<rect x="636" y="2285" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="2294">ecdlp:rho-plain-negmap · group_ops</text>
-<rect x="636" y="2301" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="2310">ecdlp:rho-plain-negmap · group_ops</text>
-<rect x="636" y="2317" width="10" height="10" fill="#167f73"/>
-<text x="650" y="2326">ecdlp:rho-plain-negmap · group_ops</text>
-<rect x="636" y="2333" width="10" height="10" fill="#637bad"/>
-<text x="650" y="2342">ecdlp:rho-plain-negmap · group_ops</text>
-<rect x="636" y="2349" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="2358">ecdlp:rho-plain-negmap · group_ops</text>
-<rect x="636" y="2365" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="2374">ecdlp:rho-plain-negmap · group_ops</text>
-<rect x="636" y="2381" width="10" height="10" fill="#69879e"/>
-<text x="650" y="2390">ecdlp:track26-two-lp-replay · fres</text>
-<rect x="636" y="2397" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="2406">hec-g3-fp2-fastplaces-ab · d2_fb1_</text>
-<rect x="636" y="2413" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="2422">hec-g3-fp2-fastplaces-ab · d2_fb_m</text>
-<rect x="636" y="2429" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="2438">hec-g3-fp2-fastplaces-ab · d2_s8_f</text>
-<rect x="636" y="2445" width="10" height="10" fill="#167f73"/>
-<text x="650" y="2454">hec-g3-fp2-fastplaces-ab · d2_seco</text>
-<rect x="636" y="2461" width="10" height="10" fill="#637bad"/>
-<text x="650" y="2470">hec-g3-fp2-fastplaces-ab · d2_tota</text>
-<rect x="636" y="2477" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="2486">hec-g3-fp2-fastplaces-ab · d2_tota</text>
-<rect x="636" y="2493" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="2502">hec-g3-fp2-fastplaces-ab · d2_tota</text>
-<rect x="636" y="2509" width="10" height="10" fill="#69879e"/>
-<text x="650" y="2518">hec-g3-linear-algebra-dense-vs-wie</text>
-<rect x="636" y="2525" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="2534">hec-g3-linear-algebra-dense-vs-wie</text>
-<rect x="636" y="2541" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="2550">hec-g3-point-decomposition-ab · rh</text>
-<rect x="636" y="2557" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="2566">hec-g3-point-decomposition-ab · wa</text>
-<rect x="636" y="2573" width="10" height="10" fill="#167f73"/>
-<text x="650" y="2582">hec-g3-walk-weight-cap-dense-core </text>
-<rect x="636" y="2589" width="10" height="10" fill="#637bad"/>
-<text x="650" y="2598">hec-g3-walk-weight-cap-dense-core </text>
-<rect x="636" y="2605" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="2614">hec-g3-walk-weight-cap-dense-core </text>
-<rect x="636" y="2621" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="2630">ic-linalg-incremental-gauss-add-ro</text>
-<rect x="636" y="2637" width="10" height="10" fill="#69879e"/>
-<text x="650" y="2646">ic-linalg-incremental-gauss-add-ro</text>
-<rect x="636" y="2653" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="2662">ic:N53 · wall_ratio.koblitz_descen</text>
-<rect x="636" y="2669" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="2678">ic:N53 · wall_ratio.koblitz_rung_k</text>
-<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="620.0,2368.0 620.0,2349.2"/>
-<circle cx="620.0" cy="2368.0" r="4" fill="#8a5ca8"><title>20261210T0727Z-picard-fold-scaling: 2.1022 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="2349.2" r="4" fill="#8a5ca8"><title>20261210T0748Z-picard-fold-relations: 3.3135 ratio (n=3)</title></circle>
-<rect x="636" y="2685" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="2694">ic:genus3-fold-picard · la_mulmod_</text>
-<polyline fill="none" stroke="#167f73" stroke-width="2" points="620.0,2368.0 620.0,2348.8"/>
-<circle cx="620.0" cy="2368.0" r="4" fill="#167f73"><title>20261210T0727Z-picard-fold-scaling: 2.5114 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="2348.8" r="4" fill="#167f73"><title>20261210T0748Z-picard-fold-relations: 3.9862 ratio (n=3)</title></circle>
-<rect x="636" y="2701" width="10" height="10" fill="#167f73"/>
-<text x="650" y="2710">ic:genus3-fold-picard · la_mulmod_</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,2368.0 620.0,2365.1"/>
-<circle cx="620.0" cy="2368.0" r="4" fill="#637bad"><title>20261210T0727Z-picard-fold-scaling: 4.2526 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="2365.1" r="4" fill="#637bad"><title>20261210T0748Z-picard-fold-relations: 4.6344 ratio (n=3)</title></circle>
-<rect x="636" y="2717" width="10" height="10" fill="#637bad"/>
-<text x="650" y="2726">ic:genus3-fold-picard · la_mulmod_</text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="620.0,2368.0 620.0,2345.1"/>
-<circle cx="620.0" cy="2368.0" r="4" fill="#aa8b5b"><title>20261210T0727Z-picard-fold-scaling: 2.3436 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="2345.1" r="4" fill="#aa8b5b"><title>20261210T0748Z-picard-fold-relations: 3.9849 ratio (n=3)</title></circle>
-<rect x="636" y="2733" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="2742">ic:genus3-fold-picard · la_mulmod_</text>
-<rect x="636" y="2749" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="2758">ic:genus3-fold-picard · relation_r</text>
-<rect x="636" y="2765" width="10" height="10" fill="#69879e"/>
-<text x="650" y="2774">ic:genus3-fold-picard · relation_r</text>
-<rect x="636" y="2781" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="2790">ic:genus3-fold-picard · relation_r</text>
-<rect x="636" y="2797" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="2806">ic:genus3-fold-picard · relation_r</text>
-<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="620.0,2368.0 620.0,2367.0"/>
-<circle cx="620.0" cy="2368.0" r="4" fill="#8a5ca8"><title>20261210T0727Z-picard-fold-scaling: 0.97 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="2367.0" r="4" fill="#8a5ca8"><title>20261210T0748Z-picard-fold-relations: 1.0009 ratio (n=3)</title></circle>
-<rect x="636" y="2813" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="2822">ic:genus3-fold-picard · wall_speed</text>
-<polyline fill="none" stroke="#167f73" stroke-width="2" points="620.0,2368.0 620.0,2369.1"/>
-<circle cx="620.0" cy="2368.0" r="4" fill="#167f73"><title>20261210T0727Z-picard-fold-scaling: 1.0435 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="2369.1" r="4" fill="#167f73"><title>20261210T0748Z-picard-fold-relations: 1.0084 ratio (n=3)</title></circle>
-<rect x="636" y="2829" width="10" height="10" fill="#167f73"/>
-<text x="650" y="2838">ic:genus3-fold-picard · wall_speed</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,2368.0 620.0,2314.6"/>
-<circle cx="620.0" cy="2368.0" r="4" fill="#637bad"><title>20261210T0727Z-picard-fold-scaling: 0.689 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="2314.6" r="4" fill="#637bad"><title>20261210T0748Z-picard-fold-relations: 1.8126 ratio (n=3)</title></circle>
-<rect x="636" y="2845" width="10" height="10" fill="#637bad"/>
-<text x="650" y="2854">ic:genus3-fold-picard · wall_speed</text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="620.0,2368.0 620.0,2202.3"/>
-<circle cx="620.0" cy="2368.0" r="4" fill="#aa8b5b"><title>20261210T0727Z-picard-fold-scaling: 0.5749 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="2202.3" r="4" fill="#aa8b5b"><title>20261210T0748Z-picard-fold-relations: 3.4835 ratio (n=3)</title></circle>
-<rect x="636" y="2861" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="2870">ic:genus3-fold-picard · wall_speed</text>
-<rect x="636" y="2877" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="2886">ic:isogeny-pullback-lead-phase1 · </text>
-<rect x="636" y="2893" width="10" height="10" fill="#69879e"/>
-<text x="650" y="2902">ic:isogeny-pullback-lead-phase1 · </text>
-<rect x="636" y="2909" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="2918">ic:isogeny-pullback-lead-phase1 · </text>
-<rect x="636" y="2925" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="2934">ic:isogeny-pullback-lead-phase1 · </text>
-<rect x="636" y="2941" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="2950">ic:isogeny-pullback-lead-phase1 · </text>
-<rect x="636" y="2957" width="10" height="10" fill="#167f73"/>
-<text x="650" y="2966">ic:isogeny-pullback-lead-phase1 · </text>
-<rect x="636" y="2973" width="10" height="10" fill="#637bad"/>
-<text x="650" y="2982">ic:lift-bounded-oracle-lead-sweep-</text>
-<rect x="636" y="2989" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="2998">ic:lift-bounded-oracle-lead-sweep-</text>
-<rect x="636" y="3005" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="3014">ic:lift-bounded-oracle-lead-sweep-</text>
-<rect x="636" y="3021" width="10" height="10" fill="#69879e"/>
-<text x="650" y="3030">ic:lift-bounded-oracle-lead-sweep-</text>
-<rect x="636" y="3037" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="3046">ic:lift-bounded-oracle-lead-sweep-</text>
-<rect x="636" y="3053" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="3062">ic:prime-split-graph-fresh-ablatio</text>
-<rect x="636" y="3069" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="3078">ic:prime-split-graph-fresh-ablatio</text>
-<rect x="636" y="3085" width="10" height="10" fill="#167f73"/>
-<text x="650" y="3094">ic:prime-split-graph-fresh-ablatio</text>
-<rect x="636" y="3101" width="10" height="10" fill="#637bad"/>
-<text x="650" y="3110">ic:prime-split-graph-fresh-ablatio</text>
-<rect x="636" y="3117" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="3126">ic:prime-split-graph-fresh-ablatio</text>
-<rect x="636" y="3133" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="3142">ic:prime-split-graph-fresh-ablatio</text>
-<rect x="636" y="3149" width="10" height="10" fill="#69879e"/>
-<text x="650" y="3158">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3165" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="3174">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3181" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="3190">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3197" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="3206">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3213" width="10" height="10" fill="#167f73"/>
-<text x="650" y="3222">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3229" width="10" height="10" fill="#637bad"/>
-<text x="650" y="3238">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3245" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="3254">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3261" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="3270">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3277" width="10" height="10" fill="#69879e"/>
-<text x="650" y="3286">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3293" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="3302">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3309" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="3318">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3325" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="3334">ic:prime-split-graph-secant-lane1 </text>
-<rect x="636" y="3341" width="10" height="10" fill="#167f73"/>
-<text x="650" y="3350">ic:relation-phase-threads · speedu</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="308.9,2368.0 308.9,2364.2"/>
-<circle cx="308.9" cy="2368.0" r="4" fill="#637bad"><title>20261120T1852Z-ic-threads-scaling: 0.821 ratio (n=5)</title></circle>
-<circle cx="308.9" cy="2364.2" r="4" fill="#637bad"><title>20261120T1913Z-ic-threads-gate: 0.917 ratio (n=5)</title></circle>
-<rect x="636" y="3357" width="10" height="10" fill="#637bad"/>
-<text x="650" y="3366">ic:relation-phase-threads · speedu</text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="308.9,2368.0 308.9,2368.8"/>
-<circle cx="308.9" cy="2368.0" r="4" fill="#aa8b5b"><title>20261120T1852Z-ic-threads-scaling: 0.874 ratio (n=5)</title></circle>
-<circle cx="308.9" cy="2368.8" r="4" fill="#aa8b5b"><title>20261120T1913Z-ic-threads-gate: 0.854 ratio (n=5)</title></circle>
-<rect x="636" y="3373" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="3382">ic:relation-phase-threads · speedu</text>
-<rect x="636" y="3389" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="3398">ic:relation-phase-threads · speedu</text>
-<rect x="636" y="3405" width="10" height="10" fill="#69879e"/>
-<text x="650" y="3414">kernel:gf2_n53 · wall_ratio.gf2_n5</text>
-<rect x="636" y="3421" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="3430">kernel:gf2_n53 · wall_ratio.koblit</text>
-<rect x="636" y="3437" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="3446">kernel:n83_fieldops2_local_diag · </text>
-<rect x="636" y="3453" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="3462">kernel:n83_fieldops2_local_diag · </text>
-<rect x="636" y="3469" width="10" height="10" fill="#167f73"/>
-<text x="650" y="3478">kernel:n83_fieldops2_local_diag · </text>
-<rect x="636" y="3485" width="10" height="10" fill="#637bad"/>
-<text x="650" y="3494">kernel:n83_fieldops2_local_diag · </text>
-<rect x="636" y="3501" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="3510">kernel:prime_field_pqnd_next · gra</text>
-<rect x="636" y="3517" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="3526">kernel:prime_field_pqnd_next · pqn</text>
-<rect x="636" y="3533" width="10" height="10" fill="#69879e"/>
-<text x="650" y="3542">kernel:prime_field_pqnd_next · pqn</text>
-<rect x="636" y="3549" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="3558">kernel:suite_gf2_koblitz · perfind</text>
-<rect x="636" y="3565" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="3574">kernel:suite_gf2_koblitz · wall_ra</text>
-<rect x="636" y="3581" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="3590">kernel:suite_gf2_koblitz · wall_ra</text>
-<rect x="636" y="3597" width="10" height="10" fill="#167f73"/>
-<text x="650" y="3606">kernel:suite_gf2_koblitz · wall_ra</text>
-<rect x="636" y="3613" width="10" height="10" fill="#637bad"/>
-<text x="650" y="3622">kernel:suite_gf2_koblitz · wall_ra</text>
-<rect x="636" y="3629" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="3638">kernel:suite_gf2_koblitz · wall_ra</text>
-<rect x="636" y="3645" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="3654">kernel:suite_gf2_koblitz · wall_ra</text>
-<rect x="636" y="3661" width="10" height="10" fill="#69879e"/>
-<text x="650" y="3670">kernel:suite_gf2_koblitz · wall_ra</text>
-<rect x="636" y="3677" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="3686">pdp:m4-dualrail-l3l4 · conflicts_b</text>
-<rect x="636" y="3693" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="3702">pdp:m4-dualrail-l3l4 · conflicts_b</text>
-<rect x="636" y="3709" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="3718">pdp:m4-dualrail-l3l4 · conflicts_b</text>
-<rect x="636" y="3725" width="10" height="10" fill="#167f73"/>
-<text x="650" y="3734">pdp:m4-dualrail-l3l4 · conflicts_c</text>
-<rect x="636" y="3741" width="10" height="10" fill="#637bad"/>
-<text x="650" y="3750">pdp:m4-dualrail-l3l4 · wall_base_o</text>
-<rect x="636" y="3757" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="3766">pdp:m4-dualrail-l3l4 · wall_cadica</text>
-<rect x="636" y="3773" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="3782">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3789" width="10" height="10" fill="#69879e"/>
-<text x="650" y="3798">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3805" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="3814">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3821" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="3830">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3837" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="3846">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3853" width="10" height="10" fill="#167f73"/>
-<text x="650" y="3862">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3869" width="10" height="10" fill="#637bad"/>
-<text x="650" y="3878">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3885" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="3894">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3901" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="3910">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3917" width="10" height="10" fill="#69879e"/>
-<text x="650" y="3926">pkm-tower-presentation-max-cols · </text>
-<rect x="636" y="3933" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="3942">prime-ic-pair-table-setup-wall · h</text>
-<rect x="636" y="3949" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="3958">xedni:lift-success-toy-primes · po</text>
-<rect x="636" y="3965" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="3974">xedni:lift-success-toy-primes · po</text>
-<text x="60" y="4012" font-weight="bold">Series in unit wall_s: gain vs first record (derived, %)</text>
-<rect x="60" y="4022" width="560" height="220" fill="none" stroke="#999"/>
-<line x1="60" y1="4242.0" x2="620" y2="4242.0" stroke="#eee"/>
-<text x="54" y="4246.0" text-anchor="end" fill="#555">-234</text>
-<line x1="60" y1="4187.0" x2="620" y2="4187.0" stroke="#eee"/>
-<text x="54" y="4191.0" text-anchor="end" fill="#555">-157</text>
-<line x1="60" y1="4132.0" x2="620" y2="4132.0" stroke="#eee"/>
-<text x="54" y="4136.0" text-anchor="end" fill="#555">-80.9</text>
-<line x1="60" y1="4077.0" x2="620" y2="4077.0" stroke="#eee"/>
-<text x="54" y="4081.0" text-anchor="end" fill="#555">-4.36</text>
-<line x1="60" y1="4022.0" x2="620" y2="4022.0" stroke="#eee"/>
-<text x="54" y="4026.0" text-anchor="end" fill="#555">72.1</text>
-<text x="60.0" y="4258" text-anchor="middle" fill="#555">2026-11-04</text>
-<text x="246.7" y="4258" text-anchor="middle" fill="#555">2026-11-08</text>
-<text x="433.3" y="4258" text-anchor="middle" fill="#555">2026-11-11</text>
-<text x="620.0" y="4258" text-anchor="middle" fill="#555">2026-11-15</text>
-<line x1="60" y1="4073.9" x2="620" y2="4073.9" stroke="#bbb" stroke-dasharray="4 3"/>
-<text transform="translate(16,4132.0) rotate(-90)" text-anchor="middle" fill="#555">% better than first</text>
-<polyline fill="none" stroke="#167f73" stroke-width="2" points="60.0,4073.9 263.6,4071.2 263.6,4044.8 263.6,4042.2"/>
-<circle cx="60.0" cy="4073.9" r="4" fill="#167f73"><title>20261104T1757Z-n83-fieldops: 8.976 wall_s (n=36)</title></circle>
-<circle cx="263.6" cy="4071.2" r="4" fill="#167f73"><title>20261108T0023Z-n83-fieldops2: 8.6429 wall_s (n=36)</title></circle>
-<circle cx="263.6" cy="4044.8" r="4" fill="#167f73"><title>20261108T0044Z-n83-k4c400: 5.3477 wall_s (n=60)</title></circle>
-<circle cx="263.6" cy="4042.2" r="4" fill="#167f73"><title>20261108T0611Z-n83-fo2d4: 5.028 wall_s (n=36)</title></circle>
-<rect x="636" y="4027" width="10" height="10" fill="#167f73"/>
-<text x="650" y="4036">ecdlp:EC1N83Ce1h35c7ced6b497 · e2e</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,4073.9 620.0,4223.7 620.0,4187.7"/>
-<circle cx="620.0" cy="4073.9" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-rho-seed0: 0.0071 wall_s (n=1)</title></circle>
-<circle cx="620.0" cy="4223.7" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-rho-seed1: 0.0219 wall_s (n=1)</title></circle>
-<circle cx="620.0" cy="4187.7" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-rho-seed2: 0.0183 wall_s (n=1)</title></circle>
-<rect x="636" y="4043" width="10" height="10" fill="#637bad"/>
-<text x="650" y="4052">ecdlp:prime31aux-retrospective · r</text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="620.0,4073.9 620.0,4124.2 620.0,4110.2"/>
-<circle cx="620.0" cy="4073.9" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v1-chain-seed0: 23.5301 wall_s (n=1)</title></circle>
-<circle cx="620.0" cy="4124.2" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v1-chain-seed1: 40.0013 wall_s (n=1)</title></circle>
-<circle cx="620.0" cy="4110.2" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v1-chain-seed2: 35.4163 wall_s (n=1)</title></circle>
-<rect x="636" y="4059" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="4068">ecdlp:prime31aux-retrospective · v</text>
-<polyline fill="none" stroke="#93a1a4" stroke-width="2" points="620.0,4073.9 620.0,4040.3 620.0,4088.6"/>
-<circle cx="620.0" cy="4073.9" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-batch-seed0: 9.6851 wall_s (n=1)</title></circle>
-<circle cx="620.0" cy="4040.3" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-batch-seed1: 5.1672 wall_s (n=1)</title></circle>
-<circle cx="620.0" cy="4088.6" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-batch-seed2: 11.6676 wall_s (n=1)</title></circle>
-<rect x="636" y="4075" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="4084">ecdlp:prime31aux-retrospective · v</text>
-<polyline fill="none" stroke="#69879e" stroke-width="2" points="620.0,4073.9 620.0,4113.1 620.0,4077.2"/>
-<circle cx="620.0" cy="4073.9" r="4" fill="#69879e"><title>20261115T0646Z-prime31-retro-v2-chain-seed0: 14.419 wall_s (n=1)</title></circle>
-<circle cx="620.0" cy="4113.1" r="4" fill="#69879e"><title>20261115T0646Z-prime31-retro-v2-chain-seed1: 22.2932 wall_s (n=1)</title></circle>
-<circle cx="620.0" cy="4077.2" r="4" fill="#69879e"><title>20261115T0646Z-prime31-retro-v2-chain-seed2: 15.0837 wall_s (n=1)</title></circle>
-<rect x="636" y="4091" width="10" height="10" fill="#69879e"/>
-<text x="650" y="4100">ecdlp:prime31aux-retrospective · v</text>
-<rect x="636" y="4107" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="4116">ecdlp:track26-two-lp-replay · fres</text>
-<rect x="636" y="4123" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="4132">ecdlp:track26-two-lp-replay · fres</text>
-<rect x="636" y="4139" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="4148">ecdlp:track26-two-lp-replay · fres</text>
-<rect x="636" y="4155" width="10" height="10" fill="#167f73"/>
-<text x="650" y="4164">ecdlp:track26-two-lp-replay · fres</text>
-<rect x="636" y="4171" width="10" height="10" fill="#637bad"/>
-<text x="650" y="4180">hec-g3-factor-base-fast-places-ab </text>
-<rect x="636" y="4187" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="4196">hec-g3-factor-base-fast-places-ab </text>
-<rect x="636" y="4203" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="4212">hec-g3-factor-base-fast-places-ab </text>
-<rect x="636" y="4219" width="10" height="10" fill="#69879e"/>
-<text x="650" y="4228">hec-g3-factor-base-fast-places-ab </text>
-<rect x="636" y="4235" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="4244">hec-g3-factor-base-fast-places-ab </text>
-<rect x="636" y="4251" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="4260">hec-g3-factor-base-fast-places-ab </text>
-<rect x="636" y="4267" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="4276">hec-g3-factor-base-fast-places-ab </text>
-<rect x="636" y="4283" width="10" height="10" fill="#167f73"/>
-<text x="650" y="4292">hec-g3-factor-base-fast-places-ab </text>
-<rect x="636" y="4299" width="10" height="10" fill="#637bad"/>
-<text x="650" y="4308">hec-g3-point-decomposition-ab · ar</text>
-<rect x="636" y="4315" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="4324">hec-g3-point-decomposition-ab · ar</text>
-<rect x="636" y="4331" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="4340">hec-g3-point-decomposition-ab · ar</text>
-<rect x="636" y="4347" width="10" height="10" fill="#69879e"/>
-<text x="650" y="4356">hec-g3-point-decomposition-ab · ar</text>
-<rect x="636" y="4363" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="4372">hec-g3-point-decomposition-ab · ar</text>
-<rect x="636" y="4379" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="4388">hec-g3-point-decomposition-ab · ar</text>
-<rect x="636" y="4395" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="4404">hec-g3-point-decomposition-fold-ab</text>
-<rect x="636" y="4411" width="10" height="10" fill="#167f73"/>
-<text x="650" y="4420">hec-g3-point-decomposition-fold-ab</text>
-<rect x="636" y="4427" width="10" height="10" fill="#637bad"/>
-<text x="650" y="4436">hec-g3-point-decomposition-fold-ab</text>
-<rect x="636" y="4443" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="4452">hec-g3-point-decomposition-fold-ab</text>
-<rect x="636" y="4459" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="4468">hec-g3-point-decomposition-fold-ab</text>
-<rect x="636" y="4475" width="10" height="10" fill="#69879e"/>
-<text x="650" y="4484">hec-g3-point-decomposition-fold14-</text>
-<rect x="636" y="4491" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="4500">hec-g3-point-decomposition-fold14-</text>
-<rect x="636" y="4507" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="4516">hec-g3-point-decomposition-fold14-</text>
-<rect x="636" y="4523" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="4532">hec-g3-point-decomposition-fold14-</text>
-<rect x="636" y="4539" width="10" height="10" fill="#167f73"/>
-<text x="650" y="4548">hec-g3-point-decomposition-fold14-</text>
-<rect x="636" y="4555" width="10" height="10" fill="#637bad"/>
-<text x="650" y="4564">hec-g3-point-decomposition-fold14-</text>
-<rect x="636" y="4571" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="4580">hec-g3-point-decomposition-fold14-</text>
-<rect x="636" y="4587" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="4596">hec-g3-relation-restart-comb-ab · </text>
-<rect x="636" y="4603" width="10" height="10" fill="#69879e"/>
-<text x="650" y="4612">hec-g3-relation-restart-comb-ab · </text>
-<rect x="636" y="4619" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="4628">hec-g3-relation-restart-comb-ab · </text>
-<rect x="636" y="4635" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="4644">hec-g3-relation-restart-comb-ab · </text>
-<rect x="636" y="4651" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="4660">hec-g3-relation-restart-comb-ab · </text>
-<rect x="636" y="4667" width="10" height="10" fill="#167f73"/>
-<text x="650" y="4676">hec-g3-relation-restart-comb-ab · </text>
-<rect x="636" y="4683" width="10" height="10" fill="#637bad"/>
-<text x="650" y="4692">hec-g3-relation-restart-comb-ab · </text>
-<rect x="636" y="4699" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="4708">hec-g3-relation-restart-comb-ab · </text>
-<rect x="636" y="4715" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="4724">ic:bench-cell-wall-phase3 · cell_w</text>
-<rect x="636" y="4731" width="10" height="10" fill="#69879e"/>
-<text x="650" y="4740">ic:bench-cell-wall-phase3 · cell_w</text>
-<rect x="636" y="4747" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="4756">ic:bench-cell-wall-phase3 · cell_w</text>
-<rect x="636" y="4763" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="4772">ic:bench-cell-wall-phase3 · cell_w</text>
-<rect x="636" y="4779" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="4788">ic:genus3-fold-picard · wall</text>
-<rect x="636" y="4795" width="10" height="10" fill="#167f73"/>
-<text x="650" y="4804">ic:m31-pair-root-e2e · m31_q0_comp</text>
-<rect x="636" y="4811" width="10" height="10" fill="#637bad"/>
-<text x="650" y="4820">ic:m31-pair-root-index · m31_q0_m3</text>
-<rect x="636" y="4827" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="4836">ic:m31-pair-root-index · m31_q0_m4</text>
-<rect x="636" y="4843" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="4852">ic:m31-pair-root-index · m31_q1_m3</text>
-<rect x="636" y="4859" width="10" height="10" fill="#69879e"/>
-<text x="650" y="4868">ic:m31-pair-root-index · m31_q1_m4</text>
-<rect x="636" y="4875" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="4884">kernel:prime31aux-circuit-retrospe</text>
-<rect x="636" y="4891" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="4900">kernel:prime31aux-circuit-retrospe</text>
-<rect x="636" y="4907" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="4916">kernel:prime31aux-gcd-retrospectiv</text>
-<rect x="636" y="4923" width="10" height="10" fill="#167f73"/>
-<text x="650" y="4932">kernel:prime31aux-gcd-retrospectiv</text>
-<rect x="636" y="4939" width="10" height="10" fill="#637bad"/>
-<text x="650" y="4948">kernel:prime31aux-gcd-retrospectiv</text>
-<rect x="636" y="4955" width="10" height="10" fill="#aa8b5b"/>
-<text x="650" y="4964">kernel:prime31aux-gcd-retrospectiv</text>
-<rect x="636" y="4971" width="10" height="10" fill="#93a1a4"/>
-<text x="650" y="4980">prime-ic-pair-table-setup-wall · s</text>
-<rect x="636" y="4987" width="10" height="10" fill="#69879e"/>
-<text x="650" y="4996">prime-ic-pair-table-setup-wall · s</text>
-<rect x="636" y="5003" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="5012">prime-ic-pipeline-phase-map · mitm</text>
-<rect x="636" y="5019" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="5028">prime-ic-pipeline-phase-map · subt</text>
-<rect x="636" y="5035" width="10" height="10" fill="#8a5ca8"/>
-<text x="650" y="5044">xedni:lift-success-toy-primes · wa</text>
+<text x="650" y="1936">ic:N53 · trials</text>
+<rect x="636" y="1943" width="10" height="10" fill="#69879e"/>
+<text x="650" y="1952">ic:lift-bounded-oracle-lead-sweep-</text>
+<rect x="636" y="1959" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="1968">ic:lift-bounded-oracle-lead-sweep-</text>
+<rect x="636" y="1975" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="1984">ic:lift-bounded-oracle-lead-sweep-</text>
+<rect x="636" y="1991" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="2000">ic:lift-bounded-oracle-lead-sweep-</text>
+<rect x="636" y="2007" width="10" height="10" fill="#167f73"/>
+<text x="650" y="2016">ic:prime-split-graph-fresh-ablatio</text>
+<rect x="636" y="2023" width="10" height="10" fill="#637bad"/>
+<text x="650" y="2032">ic:prime-split-graph-fresh-ablatio</text>
+<rect x="636" y="2039" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="2048">ic:prime-split-graph-fresh-ablatio</text>
+<rect x="636" y="2055" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="2064">ic:prime-split-graph-independent-r</text>
+<rect x="636" y="2071" width="10" height="10" fill="#69879e"/>
+<text x="650" y="2080">ic:prime-split-graph-independent-r</text>
+<rect x="636" y="2087" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="2096">ic:prime-split-graph-independent-r</text>
+<rect x="636" y="2103" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="2112">ic:prime-split-graph-independent-v</text>
+<rect x="636" y="2119" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="2128">ic:prime-split-graph-independent-v</text>
+<rect x="636" y="2135" width="10" height="10" fill="#167f73"/>
+<text x="650" y="2144">ic:prime-split-graph-independent-v</text>
+<rect x="636" y="2151" width="10" height="10" fill="#637bad"/>
+<text x="650" y="2160">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2167" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="2176">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2183" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="2192">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2199" width="10" height="10" fill="#69879e"/>
+<text x="650" y="2208">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2215" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="2224">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2231" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="2240">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2247" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="2256">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2263" width="10" height="10" fill="#167f73"/>
+<text x="650" y="2272">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2279" width="10" height="10" fill="#637bad"/>
+<text x="650" y="2288">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2295" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="2304">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2311" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="2320">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2327" width="10" height="10" fill="#69879e"/>
+<text x="650" y="2336">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2343" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="2352">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2359" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="2368">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2375" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="2384">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2391" width="10" height="10" fill="#167f73"/>
+<text x="650" y="2400">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2407" width="10" height="10" fill="#637bad"/>
+<text x="650" y="2416">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2423" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="2432">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2439" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="2448">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2455" width="10" height="10" fill="#69879e"/>
+<text x="650" y="2464">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2471" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="2480">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2487" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="2496">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="2503" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="2512">kernel:prime_field_pqnd_next · cor</text>
+<rect x="636" y="2519" width="10" height="10" fill="#167f73"/>
+<text x="650" y="2528">kernel:prime_field_pqnd_next · ste</text>
+<rect x="636" y="2535" width="10" height="10" fill="#637bad"/>
+<text x="650" y="2544">kernel:s4-grid-closure-fp23-w14 · </text>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="340.0,2075.7 340.0,1892.3"/>
+<circle cx="340.0" cy="2075.7" r="4" fill="#aa8b5b"><title>20261213T0209Z-s4-grid-structured: 1.178e+07 count (n=1)</title></circle>
+<circle cx="340.0" cy="1892.3" r="4" fill="#aa8b5b"><title>20261213T0211Z-s4-grid-selected: 4.359e+06 count (n=1)</title></circle>
+<rect x="636" y="2551" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="2560">kernel:s4-grid-maximal-fp101-w20 ·</text>
+<rect x="636" y="2567" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="2576">kernel:s4-grid-maximal-fp101-w20 ·</text>
+<rect x="636" y="2583" width="10" height="10" fill="#69879e"/>
+<text x="650" y="2592">kernel:s4-grid-profile-fp23-w20 · </text>
+<rect x="636" y="2599" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="2608">kernel:s4-grid-profile-fp23-w20 · </text>
+<rect x="636" y="2615" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="2624">kernel:s4-grid-profile-fp23-w20 · </text>
+<rect x="636" y="2631" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="2640">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="2647" width="10" height="10" fill="#167f73"/>
+<text x="650" y="2656">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="2663" width="10" height="10" fill="#637bad"/>
+<text x="650" y="2672">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="2679" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="2688">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="2695" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="2704">xedni:affine-cvp-p67-frozen · disc</text>
+<rect x="636" y="2711" width="10" height="10" fill="#69879e"/>
+<text x="650" y="2720">xedni:affine-cvp-p67-frozen · disc</text>
+<rect x="636" y="2727" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="2736">xedni:affine-cvp-p67-frozen · disc</text>
+<rect x="636" y="2743" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="2752">xedni:lift-success-toy-primes · su</text>
+<rect x="636" y="2759" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="2768">xedni:lift-success-toy-primes · su</text>
+<rect x="636" y="2775" width="10" height="10" fill="#167f73"/>
+<text x="650" y="2784">xedni:lift-success-toy-primes · tr</text>
+<text x="60" y="2822" font-weight="bold">Series in unit cpu_s: gain vs first record (derived, %)</text>
+<rect x="60" y="2832" width="560" height="220" fill="none" stroke="#999"/>
+<line x1="60" y1="3052.0" x2="620" y2="3052.0" stroke="#eee"/>
+<text x="54" y="3056.0" text-anchor="end" fill="#555">-241</text>
+<line x1="60" y1="2997.0" x2="620" y2="2997.0" stroke="#eee"/>
+<text x="54" y="3001.0" text-anchor="end" fill="#555">-162</text>
+<line x1="60" y1="2942.0" x2="620" y2="2942.0" stroke="#eee"/>
+<text x="54" y="2946.0" text-anchor="end" fill="#555">-83.9</text>
+<line x1="60" y1="2887.0" x2="620" y2="2887.0" stroke="#eee"/>
+<text x="54" y="2891.0" text-anchor="end" fill="#555">-5.56</text>
+<line x1="60" y1="2832.0" x2="620" y2="2832.0" stroke="#eee"/>
+<text x="54" y="2836.0" text-anchor="end" fill="#555">72.8</text>
+<text x="60.0" y="3068" text-anchor="middle" fill="#555">2026-11-14</text>
+<text x="246.7" y="3068" text-anchor="middle" fill="#555">2026-11-15</text>
+<text x="433.3" y="3068" text-anchor="middle" fill="#555">2026-11-15</text>
+<text x="620.0" y="3068" text-anchor="middle" fill="#555">2026-11-16</text>
+<line x1="60" y1="2883.1" x2="620" y2="2883.1" stroke="#bbb" stroke-dasharray="4 3"/>
+<text transform="translate(16,2942.0) rotate(-90)" text-anchor="middle" fill="#555">% better than first</text>
+<polyline fill="none" stroke="#167f73" stroke-width="2" points="340.0,2883.1 340.0,3033.7 340.0,2998.0"/>
+<circle cx="340.0" cy="2883.1" r="4" fill="#167f73"><title>20261115T0646Z-prime31-retro-rho-seed0: 0.0068 cpu_s (n=1)</title></circle>
+<circle cx="340.0" cy="3033.7" r="4" fill="#167f73"><title>20261115T0646Z-prime31-retro-rho-seed1: 0.0213 cpu_s (n=1)</title></circle>
+<circle cx="340.0" cy="2998.0" r="4" fill="#167f73"><title>20261115T0646Z-prime31-retro-rho-seed2: 0.0179 cpu_s (n=1)</title></circle>
+<rect x="636" y="2837" width="10" height="10" fill="#167f73"/>
+<text x="650" y="2846">ecdlp:prime31aux-retrospective · r</text>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="340.0,2883.1 340.0,2932.4 340.0,2918.7"/>
+<circle cx="340.0" cy="2883.1" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-v1-chain-seed0: 23.4979 cpu_s (n=1)</title></circle>
+<circle cx="340.0" cy="2932.4" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-v1-chain-seed1: 39.9892 cpu_s (n=1)</title></circle>
+<circle cx="340.0" cy="2918.7" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-v1-chain-seed2: 35.4087 cpu_s (n=1)</title></circle>
+<rect x="636" y="2853" width="10" height="10" fill="#637bad"/>
+<text x="650" y="2862">ecdlp:prime31aux-retrospective · v</text>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="340.0,2883.1 340.0,2850.3 340.0,2897.4"/>
+<circle cx="340.0" cy="2883.1" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v2-batch-seed0: 9.6793 cpu_s (n=1)</title></circle>
+<circle cx="340.0" cy="2850.3" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v2-batch-seed1: 5.1624 cpu_s (n=1)</title></circle>
+<circle cx="340.0" cy="2897.4" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v2-batch-seed2: 11.6562 cpu_s (n=1)</title></circle>
+<rect x="636" y="2869" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="2878">ecdlp:prime31aux-retrospective · v</text>
+<polyline fill="none" stroke="#93a1a4" stroke-width="2" points="340.0,2883.1 340.0,2921.6 340.0,2886.5"/>
+<circle cx="340.0" cy="2883.1" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-chain-seed0: 14.3908 cpu_s (n=1)</title></circle>
+<circle cx="340.0" cy="2921.6" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-chain-seed1: 22.2746 cpu_s (n=1)</title></circle>
+<circle cx="340.0" cy="2886.5" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-chain-seed2: 15.0806 cpu_s (n=1)</title></circle>
+<rect x="636" y="2885" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="2894">ecdlp:prime31aux-retrospective · v</text>
+<text x="60" y="3132" font-weight="bold">Series in unit ratio: gain vs first record (derived, %)</text>
+<rect x="60" y="3142" width="560" height="220" fill="none" stroke="#999"/>
+<line x1="60" y1="3362.0" x2="620" y2="3362.0" stroke="#eee"/>
+<text x="54" y="3366.0" text-anchor="end" fill="#555">-110</text>
+<line x1="60" y1="3307.0" x2="620" y2="3307.0" stroke="#eee"/>
+<text x="54" y="3311.0" text-anchor="end" fill="#555">58.1</text>
+<line x1="60" y1="3252.0" x2="620" y2="3252.0" stroke="#eee"/>
+<text x="54" y="3256.0" text-anchor="end" fill="#555">226</text>
+<line x1="60" y1="3197.0" x2="620" y2="3197.0" stroke="#eee"/>
+<text x="54" y="3201.0" text-anchor="end" fill="#555">394</text>
+<line x1="60" y1="3142.0" x2="620" y2="3142.0" stroke="#eee"/>
+<text x="54" y="3146.0" text-anchor="end" fill="#555">562</text>
+<text x="60.0" y="3378" text-anchor="middle" fill="#555">2026-11-04</text>
+<text x="246.7" y="3378" text-anchor="middle" fill="#555">2026-11-16</text>
+<text x="433.3" y="3378" text-anchor="middle" fill="#555">2026-11-28</text>
+<text x="620.0" y="3378" text-anchor="middle" fill="#555">2026-12-10</text>
+<line x1="60" y1="3326.0" x2="620" y2="3326.0" stroke="#bbb" stroke-dasharray="4 3"/>
+<text transform="translate(16,3252.0) rotate(-90)" text-anchor="middle" fill="#555">% better than first</text>
+<polyline fill="none" stroke="#167f73" stroke-width="2" points="60.0,3326.0 122.2,3332.1 122.2,3306.8 122.2,3331.5"/>
+<circle cx="60.0" cy="3326.0" r="4" fill="#167f73"><title>20261104T1757Z-n83-fieldops: 1.261 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3332.1" r="4" fill="#167f73"><title>20261108T0023Z-n83-fieldops2: 1.0256 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3306.8" r="4" fill="#167f73"><title>20261108T0044Z-n83-k4c400: 2.0014 ratio (n=60)</title></circle>
+<circle cx="122.2" cy="3331.5" r="4" fill="#167f73"><title>20261108T0611Z-n83-fo2d4: 1.0504 ratio (n=36)</title></circle>
+<rect x="636" y="3147" width="10" height="10" fill="#167f73"/>
+<text x="650" y="3156">ecdlp:EC1N83Ce1h35c7ced6b497 · e2e</text>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="60.0,3326.0 122.2,3332.5 122.2,3298.8 122.2,3331.9"/>
+<circle cx="60.0" cy="3326.0" r="4" fill="#637bad"><title>20261104T1757Z-n83-fieldops: 1.3069 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3332.5" r="4" fill="#637bad"><title>20261108T0023Z-n83-fieldops2: 1.05 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3298.8" r="4" fill="#637bad"><title>20261108T0044Z-n83-k4c400: 2.3928 ratio (n=60)</title></circle>
+<circle cx="122.2" cy="3331.9" r="4" fill="#637bad"><title>20261108T0611Z-n83-fo2d4: 1.0745 ratio (n=36)</title></circle>
+<rect x="636" y="3163" width="10" height="10" fill="#637bad"/>
+<text x="650" y="3172">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="60.0,3326.0 122.2,3335.5 122.2,3343.7 122.2,3334.9"/>
+<circle cx="60.0" cy="3326.0" r="4" fill="#aa8b5b"><title>20261104T1757Z-n83-fieldops: 1.4053 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3335.5" r="4" fill="#aa8b5b"><title>20261108T0023Z-n83-fieldops2: 0.9974 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3343.7" r="4" fill="#aa8b5b"><title>20261108T0044Z-n83-k4c400: 0.6487 ratio (n=60)</title></circle>
+<circle cx="122.2" cy="3334.9" r="4" fill="#aa8b5b"><title>20261108T0611Z-n83-fo2d4: 1.0232 ratio (n=36)</title></circle>
+<rect x="636" y="3179" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="3188">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
+<polyline fill="none" stroke="#93a1a4" stroke-width="2" points="60.0,3326.0 122.2,3331.3 122.2,3311.0 122.2,3330.1"/>
+<circle cx="60.0" cy="3326.0" r="4" fill="#93a1a4"><title>20261104T1757Z-n83-fieldops: 1.1996 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3331.3" r="4" fill="#93a1a4"><title>20261108T0023Z-n83-fieldops2: 1.0061 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3311.0" r="4" fill="#93a1a4"><title>20261108T0044Z-n83-k4c400: 1.7485 ratio (n=60)</title></circle>
+<circle cx="122.2" cy="3330.1" r="4" fill="#93a1a4"><title>20261108T0611Z-n83-fo2d4: 1.0505 ratio (n=36)</title></circle>
+<rect x="636" y="3195" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="3204">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
+<polyline fill="none" stroke="#69879e" stroke-width="2" points="60.0,3326.0 122.2,3334.0 122.2,3235.2 122.2,3333.8"/>
+<circle cx="60.0" cy="3326.0" r="4" fill="#69879e"><title>20261104T1757Z-n83-fieldops: 1.3165 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3334.0" r="4" fill="#69879e"><title>20261108T0023Z-n83-fieldops2: 0.9976 ratio (n=36)</title></circle>
+<circle cx="122.2" cy="3235.2" r="4" fill="#69879e"><title>20261108T0044Z-n83-k4c400: 4.9689 ratio (n=60)</title></circle>
+<circle cx="122.2" cy="3333.8" r="4" fill="#69879e"><title>20261108T0611Z-n83-fo2d4: 1.0027 ratio (n=36)</title></circle>
+<rect x="636" y="3211" width="10" height="10" fill="#69879e"/>
+<text x="650" y="3220">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
+<rect x="636" y="3227" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="3236">ecdlp:rho-plain-negmap · group_ops</text>
+<rect x="636" y="3243" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="3252">ecdlp:rho-plain-negmap · group_ops</text>
+<rect x="636" y="3259" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="3268">ecdlp:rho-plain-negmap · group_ops</text>
+<rect x="636" y="3275" width="10" height="10" fill="#167f73"/>
+<text x="650" y="3284">ecdlp:rho-plain-negmap · group_ops</text>
+<rect x="636" y="3291" width="10" height="10" fill="#637bad"/>
+<text x="650" y="3300">ecdlp:rho-plain-negmap · group_ops</text>
+<rect x="636" y="3307" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="3316">ecdlp:rho-plain-negmap · group_ops</text>
+<rect x="636" y="3323" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="3332">ecdlp:rho-plain-negmap · group_ops</text>
+<rect x="636" y="3339" width="10" height="10" fill="#69879e"/>
+<text x="650" y="3348">ecdlp:track26-two-lp-replay · fres</text>
+<rect x="636" y="3355" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="3364">hec-g3-fp2-fastplaces-ab · d2_fb1_</text>
+<rect x="636" y="3371" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="3380">hec-g3-fp2-fastplaces-ab · d2_fb_m</text>
+<rect x="636" y="3387" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="3396">hec-g3-fp2-fastplaces-ab · d2_s8_f</text>
+<rect x="636" y="3403" width="10" height="10" fill="#167f73"/>
+<text x="650" y="3412">hec-g3-fp2-fastplaces-ab · d2_seco</text>
+<rect x="636" y="3419" width="10" height="10" fill="#637bad"/>
+<text x="650" y="3428">hec-g3-fp2-fastplaces-ab · d2_tota</text>
+<rect x="636" y="3435" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="3444">hec-g3-fp2-fastplaces-ab · d2_tota</text>
+<rect x="636" y="3451" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="3460">hec-g3-fp2-fastplaces-ab · d2_tota</text>
+<rect x="636" y="3467" width="10" height="10" fill="#69879e"/>
+<text x="650" y="3476">hec-g3-linear-algebra-dense-vs-wie</text>
+<rect x="636" y="3483" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="3492">hec-g3-linear-algebra-dense-vs-wie</text>
+<rect x="636" y="3499" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="3508">hec-g3-point-decomposition-ab · rh</text>
+<rect x="636" y="3515" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="3524">hec-g3-point-decomposition-ab · wa</text>
+<rect x="636" y="3531" width="10" height="10" fill="#167f73"/>
+<text x="650" y="3540">hec-g3-walk-weight-cap-dense-core </text>
+<rect x="636" y="3547" width="10" height="10" fill="#637bad"/>
+<text x="650" y="3556">hec-g3-walk-weight-cap-dense-core </text>
+<rect x="636" y="3563" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="3572">hec-g3-walk-weight-cap-dense-core </text>
+<rect x="636" y="3579" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="3588">ic-linalg-incremental-gauss-add-ro</text>
+<rect x="636" y="3595" width="10" height="10" fill="#69879e"/>
+<text x="650" y="3604">ic-linalg-incremental-gauss-add-ro</text>
+<rect x="636" y="3611" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="3620">ic:N53 · wall_ratio.koblitz_descen</text>
+<rect x="636" y="3627" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="3636">ic:N53 · wall_ratio.koblitz_rung_k</text>
+<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="620.0,3326.0 620.0,3307.2"/>
+<circle cx="620.0" cy="3326.0" r="4" fill="#8a5ca8"><title>20261210T0727Z-picard-fold-scaling: 2.1022 ratio (n=3)</title></circle>
+<circle cx="620.0" cy="3307.2" r="4" fill="#8a5ca8"><title>20261210T0748Z-picard-fold-relations: 3.3135 ratio (n=3)</title></circle>
+<rect x="636" y="3643" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="3652">ic:genus3-fold-picard · la_mulmod_</text>
+<polyline fill="none" stroke="#167f73" stroke-width="2" points="620.0,3326.0 620.0,3306.8"/>
+<circle cx="620.0" cy="3326.0" r="4" fill="#167f73"><title>20261210T0727Z-picard-fold-scaling: 2.5114 ratio (n=3)</title></circle>
+<circle cx="620.0" cy="3306.8" r="4" fill="#167f73"><title>20261210T0748Z-picard-fold-relations: 3.9862 ratio (n=3)</title></circle>
+<rect x="636" y="3659" width="10" height="10" fill="#167f73"/>
+<text x="650" y="3668">ic:genus3-fold-picard · la_mulmod_</text>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,3326.0 620.0,3323.1"/>
+<circle cx="620.0" cy="3326.0" r="4" fill="#637bad"><title>20261210T0727Z-picard-fold-scaling: 4.2526 ratio (n=3)</title></circle>
+<circle cx="620.0" cy="3323.1" r="4" fill="#637bad"><title>20261210T0748Z-picard-fold-relations: 4.6344 ratio (n=3)</title></circle>
+<rect x="636" y="3675" width="10" height="10" fill="#637bad"/>
+<text x="650" y="3684">ic:genus3-fold-picard · la_mulmod_</text>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="620.0,3326.0 620.0,3303.1"/>
+<circle cx="620.0" cy="3326.0" r="4" fill="#aa8b5b"><title>20261210T0727Z-picard-fold-scaling: 2.3436 ratio (n=3)</title></circle>
+<circle cx="620.0" cy="3303.1" r="4" fill="#aa8b5b"><title>20261210T0748Z-picard-fold-relations: 3.9849 ratio (n=3)</title></circle>
+<rect x="636" y="3691" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="3700">ic:genus3-fold-picard · la_mulmod_</text>
+<rect x="636" y="3707" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="3716">ic:genus3-fold-picard · relation_r</text>
+<rect x="636" y="3723" width="10" height="10" fill="#69879e"/>
+<text x="650" y="3732">ic:genus3-fold-picard · relation_r</text>
+<rect x="636" y="3739" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="3748">ic:genus3-fold-picard · relation_r</text>
+<rect x="636" y="3755" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="3764">ic:genus3-fold-picard · relation_r</text>
+<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="620.0,3326.0 620.0,3325.0"/>
+<circle cx="620.0" cy="3326.0" r="4" fill="#8a5ca8"><title>20261210T0727Z-picard-fold-scaling: 0.97 ratio (n=3)</title></circle>
+<circle cx="620.0" cy="3325.0" r="4" fill="#8a5ca8"><title>20261210T0748Z-picard-fold-relations: 1.0009 ratio (n=3)</title></circle>
+<rect x="636" y="3771" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="3780">ic:genus3-fold-picard · wall_speed</text>
+<polyline fill="none" stroke="#167f73" stroke-width="2" points="620.0,3326.0 620.0,3327.1"/>
+<circle cx="620.0" cy="3326.0" r="4" fill="#167f73"><title>20261210T0727Z-picard-fold-scaling: 1.0435 ratio (n=3)</title></circle>
+<circle cx="620.0" cy="3327.1" r="4" fill="#167f73"><title>20261210T0748Z-picard-fold-relations: 1.0084 ratio (n=3)</title></circle>
+<rect x="636" y="3787" width="10" height="10" fill="#167f73"/>
+<text x="650" y="3796">ic:genus3-fold-picard · wall_speed</text>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,3326.0 620.0,3272.6"/>
+<circle cx="620.0" cy="3326.0" r="4" fill="#637bad"><title>20261210T0727Z-picard-fold-scaling: 0.689 ratio (n=3)</title></circle>
+<circle cx="620.0" cy="3272.6" r="4" fill="#637bad"><title>20261210T0748Z-picard-fold-relations: 1.8126 ratio (n=3)</title></circle>
+<rect x="636" y="3803" width="10" height="10" fill="#637bad"/>
+<text x="650" y="3812">ic:genus3-fold-picard · wall_speed</text>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="620.0,3326.0 620.0,3160.3"/>
+<circle cx="620.0" cy="3326.0" r="4" fill="#aa8b5b"><title>20261210T0727Z-picard-fold-scaling: 0.5749 ratio (n=3)</title></circle>
+<circle cx="620.0" cy="3160.3" r="4" fill="#aa8b5b"><title>20261210T0748Z-picard-fold-relations: 3.4835 ratio (n=3)</title></circle>
+<rect x="636" y="3819" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="3828">ic:genus3-fold-picard · wall_speed</text>
+<rect x="636" y="3835" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="3844">ic:isogeny-pullback-lead-phase1 · </text>
+<rect x="636" y="3851" width="10" height="10" fill="#69879e"/>
+<text x="650" y="3860">ic:isogeny-pullback-lead-phase1 · </text>
+<rect x="636" y="3867" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="3876">ic:isogeny-pullback-lead-phase1 · </text>
+<rect x="636" y="3883" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="3892">ic:isogeny-pullback-lead-phase1 · </text>
+<rect x="636" y="3899" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="3908">ic:isogeny-pullback-lead-phase1 · </text>
+<rect x="636" y="3915" width="10" height="10" fill="#167f73"/>
+<text x="650" y="3924">ic:isogeny-pullback-lead-phase1 · </text>
+<rect x="636" y="3931" width="10" height="10" fill="#637bad"/>
+<text x="650" y="3940">ic:lift-bounded-oracle-lead-sweep-</text>
+<rect x="636" y="3947" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="3956">ic:lift-bounded-oracle-lead-sweep-</text>
+<rect x="636" y="3963" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="3972">ic:lift-bounded-oracle-lead-sweep-</text>
+<rect x="636" y="3979" width="10" height="10" fill="#69879e"/>
+<text x="650" y="3988">ic:lift-bounded-oracle-lead-sweep-</text>
+<rect x="636" y="3995" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="4004">ic:lift-bounded-oracle-lead-sweep-</text>
+<rect x="636" y="4011" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="4020">ic:prime-split-graph-fresh-ablatio</text>
+<rect x="636" y="4027" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="4036">ic:prime-split-graph-fresh-ablatio</text>
+<rect x="636" y="4043" width="10" height="10" fill="#167f73"/>
+<text x="650" y="4052">ic:prime-split-graph-fresh-ablatio</text>
+<rect x="636" y="4059" width="10" height="10" fill="#637bad"/>
+<text x="650" y="4068">ic:prime-split-graph-fresh-ablatio</text>
+<rect x="636" y="4075" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="4084">ic:prime-split-graph-fresh-ablatio</text>
+<rect x="636" y="4091" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="4100">ic:prime-split-graph-fresh-ablatio</text>
+<rect x="636" y="4107" width="10" height="10" fill="#69879e"/>
+<text x="650" y="4116">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4123" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="4132">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4139" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="4148">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4155" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="4164">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4171" width="10" height="10" fill="#167f73"/>
+<text x="650" y="4180">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4187" width="10" height="10" fill="#637bad"/>
+<text x="650" y="4196">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4203" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="4212">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4219" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="4228">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4235" width="10" height="10" fill="#69879e"/>
+<text x="650" y="4244">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4251" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="4260">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4267" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="4276">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4283" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="4292">ic:prime-split-graph-secant-lane1 </text>
+<rect x="636" y="4299" width="10" height="10" fill="#167f73"/>
+<text x="650" y="4308">ic:relation-phase-threads · speedu</text>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="308.9,3326.0 308.9,3322.2"/>
+<circle cx="308.9" cy="3326.0" r="4" fill="#637bad"><title>20261120T1852Z-ic-threads-scaling: 0.821 ratio (n=5)</title></circle>
+<circle cx="308.9" cy="3322.2" r="4" fill="#637bad"><title>20261120T1913Z-ic-threads-gate: 0.917 ratio (n=5)</title></circle>
+<rect x="636" y="4315" width="10" height="10" fill="#637bad"/>
+<text x="650" y="4324">ic:relation-phase-threads · speedu</text>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="308.9,3326.0 308.9,3326.8"/>
+<circle cx="308.9" cy="3326.0" r="4" fill="#aa8b5b"><title>20261120T1852Z-ic-threads-scaling: 0.874 ratio (n=5)</title></circle>
+<circle cx="308.9" cy="3326.8" r="4" fill="#aa8b5b"><title>20261120T1913Z-ic-threads-gate: 0.854 ratio (n=5)</title></circle>
+<rect x="636" y="4331" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="4340">ic:relation-phase-threads · speedu</text>
+<rect x="636" y="4347" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="4356">ic:relation-phase-threads · speedu</text>
+<rect x="636" y="4363" width="10" height="10" fill="#69879e"/>
+<text x="650" y="4372">kernel:gf2_n53 · wall_ratio.gf2_n5</text>
+<rect x="636" y="4379" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="4388">kernel:gf2_n53 · wall_ratio.koblit</text>
+<rect x="636" y="4395" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="4404">kernel:n83_fieldops2_local_diag · </text>
+<rect x="636" y="4411" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="4420">kernel:n83_fieldops2_local_diag · </text>
+<rect x="636" y="4427" width="10" height="10" fill="#167f73"/>
+<text x="650" y="4436">kernel:n83_fieldops2_local_diag · </text>
+<rect x="636" y="4443" width="10" height="10" fill="#637bad"/>
+<text x="650" y="4452">kernel:n83_fieldops2_local_diag · </text>
+<rect x="636" y="4459" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="4468">kernel:prime_field_pqnd_next · gra</text>
+<rect x="636" y="4475" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="4484">kernel:prime_field_pqnd_next · pqn</text>
+<rect x="636" y="4491" width="10" height="10" fill="#69879e"/>
+<text x="650" y="4500">kernel:prime_field_pqnd_next · pqn</text>
+<rect x="636" y="4507" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="4516">kernel:suite_gf2_koblitz · perfind</text>
+<rect x="636" y="4523" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="4532">kernel:suite_gf2_koblitz · wall_ra</text>
+<rect x="636" y="4539" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="4548">kernel:suite_gf2_koblitz · wall_ra</text>
+<rect x="636" y="4555" width="10" height="10" fill="#167f73"/>
+<text x="650" y="4564">kernel:suite_gf2_koblitz · wall_ra</text>
+<rect x="636" y="4571" width="10" height="10" fill="#637bad"/>
+<text x="650" y="4580">kernel:suite_gf2_koblitz · wall_ra</text>
+<rect x="636" y="4587" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="4596">kernel:suite_gf2_koblitz · wall_ra</text>
+<rect x="636" y="4603" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="4612">kernel:suite_gf2_koblitz · wall_ra</text>
+<rect x="636" y="4619" width="10" height="10" fill="#69879e"/>
+<text x="650" y="4628">kernel:suite_gf2_koblitz · wall_ra</text>
+<rect x="636" y="4635" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="4644">pdp:m4-dualrail-l3l4 · conflicts_b</text>
+<rect x="636" y="4651" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="4660">pdp:m4-dualrail-l3l4 · conflicts_b</text>
+<rect x="636" y="4667" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="4676">pdp:m4-dualrail-l3l4 · conflicts_b</text>
+<rect x="636" y="4683" width="10" height="10" fill="#167f73"/>
+<text x="650" y="4692">pdp:m4-dualrail-l3l4 · conflicts_c</text>
+<rect x="636" y="4699" width="10" height="10" fill="#637bad"/>
+<text x="650" y="4708">pdp:m4-dualrail-l3l4 · wall_base_o</text>
+<rect x="636" y="4715" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="4724">pdp:m4-dualrail-l3l4 · wall_cadica</text>
+<rect x="636" y="4731" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="4740">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4747" width="10" height="10" fill="#69879e"/>
+<text x="650" y="4756">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4763" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="4772">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4779" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="4788">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4795" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="4804">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4811" width="10" height="10" fill="#167f73"/>
+<text x="650" y="4820">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4827" width="10" height="10" fill="#637bad"/>
+<text x="650" y="4836">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4843" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="4852">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4859" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="4868">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4875" width="10" height="10" fill="#69879e"/>
+<text x="650" y="4884">pkm-tower-presentation-max-cols · </text>
+<rect x="636" y="4891" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="4900">prime-ic-pair-table-setup-wall · h</text>
+<rect x="636" y="4907" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="4916">xedni:lift-success-toy-primes · po</text>
+<rect x="636" y="4923" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="4932">xedni:lift-success-toy-primes · po</text>
+<text x="60" y="4970" font-weight="bold">Series in unit wall_s: gain vs first record (derived, %)</text>
+<rect x="60" y="4980" width="560" height="220" fill="none" stroke="#999"/>
+<line x1="60" y1="5200.0" x2="620" y2="5200.0" stroke="#eee"/>
+<text x="54" y="5204.0" text-anchor="end" fill="#555">-234</text>
+<line x1="60" y1="5145.0" x2="620" y2="5145.0" stroke="#eee"/>
+<text x="54" y="5149.0" text-anchor="end" fill="#555">-157</text>
+<line x1="60" y1="5090.0" x2="620" y2="5090.0" stroke="#eee"/>
+<text x="54" y="5094.0" text-anchor="end" fill="#555">-80.9</text>
+<line x1="60" y1="5035.0" x2="620" y2="5035.0" stroke="#eee"/>
+<text x="54" y="5039.0" text-anchor="end" fill="#555">-4.36</text>
+<line x1="60" y1="4980.0" x2="620" y2="4980.0" stroke="#eee"/>
+<text x="54" y="4984.0" text-anchor="end" fill="#555">72.1</text>
+<text x="60.0" y="5216" text-anchor="middle" fill="#555">2026-11-04</text>
+<text x="246.7" y="5216" text-anchor="middle" fill="#555">2026-11-08</text>
+<text x="433.3" y="5216" text-anchor="middle" fill="#555">2026-11-11</text>
+<text x="620.0" y="5216" text-anchor="middle" fill="#555">2026-11-15</text>
+<line x1="60" y1="5031.9" x2="620" y2="5031.9" stroke="#bbb" stroke-dasharray="4 3"/>
+<text transform="translate(16,5090.0) rotate(-90)" text-anchor="middle" fill="#555">% better than first</text>
+<polyline fill="none" stroke="#167f73" stroke-width="2" points="60.0,5031.9 263.6,5029.2 263.6,5002.8 263.6,5000.2"/>
+<circle cx="60.0" cy="5031.9" r="4" fill="#167f73"><title>20261104T1757Z-n83-fieldops: 8.976 wall_s (n=36)</title></circle>
+<circle cx="263.6" cy="5029.2" r="4" fill="#167f73"><title>20261108T0023Z-n83-fieldops2: 8.6429 wall_s (n=36)</title></circle>
+<circle cx="263.6" cy="5002.8" r="4" fill="#167f73"><title>20261108T0044Z-n83-k4c400: 5.3477 wall_s (n=60)</title></circle>
+<circle cx="263.6" cy="5000.2" r="4" fill="#167f73"><title>20261108T0611Z-n83-fo2d4: 5.028 wall_s (n=36)</title></circle>
+<rect x="636" y="4985" width="10" height="10" fill="#167f73"/>
+<text x="650" y="4994">ecdlp:EC1N83Ce1h35c7ced6b497 · e2e</text>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,5031.9 620.0,5181.7 620.0,5145.7"/>
+<circle cx="620.0" cy="5031.9" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-rho-seed0: 0.0071 wall_s (n=1)</title></circle>
+<circle cx="620.0" cy="5181.7" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-rho-seed1: 0.0219 wall_s (n=1)</title></circle>
+<circle cx="620.0" cy="5145.7" r="4" fill="#637bad"><title>20261115T0646Z-prime31-retro-rho-seed2: 0.0183 wall_s (n=1)</title></circle>
+<rect x="636" y="5001" width="10" height="10" fill="#637bad"/>
+<text x="650" y="5010">ecdlp:prime31aux-retrospective · r</text>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="620.0,5031.9 620.0,5082.2 620.0,5068.2"/>
+<circle cx="620.0" cy="5031.9" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v1-chain-seed0: 23.5301 wall_s (n=1)</title></circle>
+<circle cx="620.0" cy="5082.2" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v1-chain-seed1: 40.0013 wall_s (n=1)</title></circle>
+<circle cx="620.0" cy="5068.2" r="4" fill="#aa8b5b"><title>20261115T0646Z-prime31-retro-v1-chain-seed2: 35.4163 wall_s (n=1)</title></circle>
+<rect x="636" y="5017" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="5026">ecdlp:prime31aux-retrospective · v</text>
+<polyline fill="none" stroke="#93a1a4" stroke-width="2" points="620.0,5031.9 620.0,4998.3 620.0,5046.6"/>
+<circle cx="620.0" cy="5031.9" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-batch-seed0: 9.6851 wall_s (n=1)</title></circle>
+<circle cx="620.0" cy="4998.3" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-batch-seed1: 5.1672 wall_s (n=1)</title></circle>
+<circle cx="620.0" cy="5046.6" r="4" fill="#93a1a4"><title>20261115T0646Z-prime31-retro-v2-batch-seed2: 11.6676 wall_s (n=1)</title></circle>
+<rect x="636" y="5033" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="5042">ecdlp:prime31aux-retrospective · v</text>
+<polyline fill="none" stroke="#69879e" stroke-width="2" points="620.0,5031.9 620.0,5071.1 620.0,5035.2"/>
+<circle cx="620.0" cy="5031.9" r="4" fill="#69879e"><title>20261115T0646Z-prime31-retro-v2-chain-seed0: 14.419 wall_s (n=1)</title></circle>
+<circle cx="620.0" cy="5071.1" r="4" fill="#69879e"><title>20261115T0646Z-prime31-retro-v2-chain-seed1: 22.2932 wall_s (n=1)</title></circle>
+<circle cx="620.0" cy="5035.2" r="4" fill="#69879e"><title>20261115T0646Z-prime31-retro-v2-chain-seed2: 15.0837 wall_s (n=1)</title></circle>
+<rect x="636" y="5049" width="10" height="10" fill="#69879e"/>
+<text x="650" y="5058">ecdlp:prime31aux-retrospective · v</text>
+<rect x="636" y="5065" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="5074">ecdlp:track26-two-lp-replay · fres</text>
+<rect x="636" y="5081" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="5090">ecdlp:track26-two-lp-replay · fres</text>
+<rect x="636" y="5097" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="5106">ecdlp:track26-two-lp-replay · fres</text>
+<rect x="636" y="5113" width="10" height="10" fill="#167f73"/>
+<text x="650" y="5122">ecdlp:track26-two-lp-replay · fres</text>
+<rect x="636" y="5129" width="10" height="10" fill="#637bad"/>
+<text x="650" y="5138">hec-g3-factor-base-fast-places-ab </text>
+<rect x="636" y="5145" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="5154">hec-g3-factor-base-fast-places-ab </text>
+<rect x="636" y="5161" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="5170">hec-g3-factor-base-fast-places-ab </text>
+<rect x="636" y="5177" width="10" height="10" fill="#69879e"/>
+<text x="650" y="5186">hec-g3-factor-base-fast-places-ab </text>
+<rect x="636" y="5193" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="5202">hec-g3-factor-base-fast-places-ab </text>
+<rect x="636" y="5209" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="5218">hec-g3-factor-base-fast-places-ab </text>
+<rect x="636" y="5225" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="5234">hec-g3-factor-base-fast-places-ab </text>
+<rect x="636" y="5241" width="10" height="10" fill="#167f73"/>
+<text x="650" y="5250">hec-g3-factor-base-fast-places-ab </text>
+<rect x="636" y="5257" width="10" height="10" fill="#637bad"/>
+<text x="650" y="5266">hec-g3-point-decomposition-ab · ar</text>
+<rect x="636" y="5273" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="5282">hec-g3-point-decomposition-ab · ar</text>
+<rect x="636" y="5289" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="5298">hec-g3-point-decomposition-ab · ar</text>
+<rect x="636" y="5305" width="10" height="10" fill="#69879e"/>
+<text x="650" y="5314">hec-g3-point-decomposition-ab · ar</text>
+<rect x="636" y="5321" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="5330">hec-g3-point-decomposition-ab · ar</text>
+<rect x="636" y="5337" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="5346">hec-g3-point-decomposition-ab · ar</text>
+<rect x="636" y="5353" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="5362">hec-g3-point-decomposition-fold-ab</text>
+<rect x="636" y="5369" width="10" height="10" fill="#167f73"/>
+<text x="650" y="5378">hec-g3-point-decomposition-fold-ab</text>
+<rect x="636" y="5385" width="10" height="10" fill="#637bad"/>
+<text x="650" y="5394">hec-g3-point-decomposition-fold-ab</text>
+<rect x="636" y="5401" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="5410">hec-g3-point-decomposition-fold-ab</text>
+<rect x="636" y="5417" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="5426">hec-g3-point-decomposition-fold-ab</text>
+<rect x="636" y="5433" width="10" height="10" fill="#69879e"/>
+<text x="650" y="5442">hec-g3-point-decomposition-fold14-</text>
+<rect x="636" y="5449" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="5458">hec-g3-point-decomposition-fold14-</text>
+<rect x="636" y="5465" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="5474">hec-g3-point-decomposition-fold14-</text>
+<rect x="636" y="5481" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="5490">hec-g3-point-decomposition-fold14-</text>
+<rect x="636" y="5497" width="10" height="10" fill="#167f73"/>
+<text x="650" y="5506">hec-g3-point-decomposition-fold14-</text>
+<rect x="636" y="5513" width="10" height="10" fill="#637bad"/>
+<text x="650" y="5522">hec-g3-point-decomposition-fold14-</text>
+<rect x="636" y="5529" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="5538">hec-g3-point-decomposition-fold14-</text>
+<rect x="636" y="5545" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="5554">hec-g3-relation-restart-comb-ab · </text>
+<rect x="636" y="5561" width="10" height="10" fill="#69879e"/>
+<text x="650" y="5570">hec-g3-relation-restart-comb-ab · </text>
+<rect x="636" y="5577" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="5586">hec-g3-relation-restart-comb-ab · </text>
+<rect x="636" y="5593" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="5602">hec-g3-relation-restart-comb-ab · </text>
+<rect x="636" y="5609" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="5618">hec-g3-relation-restart-comb-ab · </text>
+<rect x="636" y="5625" width="10" height="10" fill="#167f73"/>
+<text x="650" y="5634">hec-g3-relation-restart-comb-ab · </text>
+<rect x="636" y="5641" width="10" height="10" fill="#637bad"/>
+<text x="650" y="5650">hec-g3-relation-restart-comb-ab · </text>
+<rect x="636" y="5657" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="5666">hec-g3-relation-restart-comb-ab · </text>
+<rect x="636" y="5673" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="5682">ic:bench-cell-wall-phase3 · cell_w</text>
+<rect x="636" y="5689" width="10" height="10" fill="#69879e"/>
+<text x="650" y="5698">ic:bench-cell-wall-phase3 · cell_w</text>
+<rect x="636" y="5705" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="5714">ic:bench-cell-wall-phase3 · cell_w</text>
+<rect x="636" y="5721" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="5730">ic:bench-cell-wall-phase3 · cell_w</text>
+<rect x="636" y="5737" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="5746">ic:genus3-fold-picard · wall</text>
+<rect x="636" y="5753" width="10" height="10" fill="#167f73"/>
+<text x="650" y="5762">ic:m31-pair-root-e2e · m31_q0_comp</text>
+<rect x="636" y="5769" width="10" height="10" fill="#637bad"/>
+<text x="650" y="5778">ic:m31-pair-root-index · m31_q0_m3</text>
+<rect x="636" y="5785" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="5794">ic:m31-pair-root-index · m31_q0_m4</text>
+<rect x="636" y="5801" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="5810">ic:m31-pair-root-index · m31_q1_m3</text>
+<rect x="636" y="5817" width="10" height="10" fill="#69879e"/>
+<text x="650" y="5826">ic:m31-pair-root-index · m31_q1_m4</text>
+<rect x="636" y="5833" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="5842">kernel:prime31aux-circuit-retrospe</text>
+<rect x="636" y="5849" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="5858">kernel:prime31aux-circuit-retrospe</text>
+<rect x="636" y="5865" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="5874">kernel:prime31aux-gcd-retrospectiv</text>
+<rect x="636" y="5881" width="10" height="10" fill="#167f73"/>
+<text x="650" y="5890">kernel:prime31aux-gcd-retrospectiv</text>
+<rect x="636" y="5897" width="10" height="10" fill="#637bad"/>
+<text x="650" y="5906">kernel:prime31aux-gcd-retrospectiv</text>
+<rect x="636" y="5913" width="10" height="10" fill="#aa8b5b"/>
+<text x="650" y="5922">kernel:prime31aux-gcd-retrospectiv</text>
+<rect x="636" y="5929" width="10" height="10" fill="#93a1a4"/>
+<text x="650" y="5938">prime-ic-pair-table-setup-wall · s</text>
+<rect x="636" y="5945" width="10" height="10" fill="#69879e"/>
+<text x="650" y="5954">prime-ic-pair-table-setup-wall · s</text>
+<rect x="636" y="5961" width="10" height="10" fill="#b05c5c"/>
+<text x="650" y="5970">prime-ic-pipeline-phase-map · mitm</text>
+<rect x="636" y="5977" width="10" height="10" fill="#5c8a3a"/>
+<text x="650" y="5986">prime-ic-pipeline-phase-map · subt</text>
+<rect x="636" y="5993" width="10" height="10" fill="#8a5ca8"/>
+<text x="650" y="6002">xedni:lift-success-toy-primes · wa</text>
 </svg>
