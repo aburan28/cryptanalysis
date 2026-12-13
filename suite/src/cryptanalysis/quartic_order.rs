@@ -82,6 +82,7 @@ fn kernel(rows: Space, p: &N) -> Space {
 }
 type Terms = Vec<(usize, usize, N)>;
 struct Curve {
+    alternate: bool,
     p: N,
     terms: Terms,
     products: Vec<Vec<Vec<(usize, N)>>>,
@@ -96,6 +97,7 @@ impl Curve {
             p,
             terms,
             products: vec![],
+            alternate: false,
         };
         c.smooth();
         let b = basis(6);
@@ -217,7 +219,11 @@ impl Curve {
     fn flip_sum(&self, a: &Space, b: &Space) -> Space {
         let prod = self.span(a, b, 30);
         let d = self.quotient(&id(22), prod, 6);
-        let w = self.span(&vec![d[0].clone()], &id(22), 22);
+        let w = self.span(
+            &vec![d[if self.alternate { 5 } else { 0 }].clone()],
+            &id(22),
+            22,
+        );
         self.quotient(&d, w, 14)
     }
     fn zero(&self) -> Space {
@@ -320,9 +326,10 @@ fn params(large: bool) -> (N, N) {
         )
     }
 }
-fn check(large: bool) -> bool {
+fn check(large: bool) {
     let (p, n) = params(large);
-    let opposite = ((&p + one()) * 2u8 - &n).pow(3);
+    let m = (&p + one()) * 2u8 - &n;
+    let opposite = m.pow(3);
     assert!(n.bit(0) && opposite.modinv(&n).is_some());
     println!("{}: opposite order mod n = {}", p.bits(), &opposite % &n);
     let (data, pts) = if large {
@@ -354,7 +361,7 @@ fn check(large: bool) -> bool {
     } else {
         &data["terms"]
     };
-    let c = Curve::new(
+    let mut c = Curve::new(
         p,
         terms
             .as_array()
@@ -374,8 +381,17 @@ fn check(large: bool) -> bool {
         assert_eq!(num(v[2].as_str().unwrap()), one());
         num(v[1].as_str().unwrap())
     };
-    let d = c.witness(z(), point(0), point(1));
-    c.principal(&d, &n)
+    for i in 0..2 {
+        c.alternate = i == 1;
+        let d = c.witness(z(), point(i), point(1 - i));
+        for (label, order) in [("n", n.clone()), ("m", m.clone()), ("n^3", n.pow(3))] {
+            println!(
+                "P-{} pair {i} {label} principal = {}",
+                c.p.bits(),
+                c.principal(&d, &order)
+            );
+        }
+    }
 }
 /// Check both fixed fixtures. A false result is inconclusive for the cube.
 ///
@@ -383,8 +399,7 @@ fn check(large: bool) -> bool {
 /// On invalid inputs or violated geometric rank conditions.
 pub fn replay() {
     for large in [false, true] {
-        let ok = check(large);
-        println!("principal = {ok}");
+        check(large);
     }
 }
 
@@ -396,6 +411,23 @@ mod tests {
             p.into(),
             vec![(4, 0, one()), (0, 4, one()), (0, 0, a.into())],
         )
+    }
+    #[test]
+    fn opposite_sign() {
+        let c = Curve::new(
+            5u8.into(),
+            vec![
+                (4, 0, one()),
+                (3, 0, 4u8.into()),
+                (2, 0, one()),
+                (1, 0, 4u8.into()),
+                (0, 4, one()),
+                (0, 0, 4u8.into()),
+            ],
+        );
+        let d = c.witness(one(), 2u8.into(), one());
+        assert!(c.principal(&d, &800u32.into()));
+        assert!(!c.principal(&d, &16u32.into()));
     }
     #[test]
     fn counted_rows() {
