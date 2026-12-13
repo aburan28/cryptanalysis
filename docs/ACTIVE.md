@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Compute the boundary of the cubic multiset grid directly and test rank-sensitive extensions in Rust (Codex, started 2026-12-12, branch research/s4-grid-boundary-20261212, PR #2733)
+- [x] Compute the boundary of the cubic multiset grid directly and test rank-sensitive extensions in Rust (Codex, started 2026-12-12, branch research/s4-grid-boundary-20261212, PR #2733)
 - [x] Construct direct quartic grid relations and measure defect-sensitive costs in Rust (Codex, started 2026-12-12, branch research/s4-grid-relations-20261212, PR #2730)
 - [x] Test subquadratic rank-profile elimination on the shared quartic grid in Rust (Codex, started 2026-12-12, branch research/s4-grid-rank-profile-20261212, PR #2728)
 - [x] Bind the `lift-bounded` phase-1 measurement claim to a coordinate-input evaluator: `research/lift_bounded_oracle_20261212/validation/eval_point.py` (`eval_point(E, G, Q)` over `ca-ic bench --target-point`, exhaustive over the 10-bit control curve for the lift, mod-p control and baseline arms) and a superseding pcc claim, so `tools/prepush_research_gate.py` passes on main after PR #2723 (Claude Code, started 2026-12-13, branch claude/lift-bounded-eval-point-179712413517437)
