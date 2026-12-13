@@ -76,12 +76,14 @@ pub mod linalg;
 pub mod mu4_subtract;
 pub mod mu4_subtract_fast;
 pub mod mw_sections;
+pub mod plane_curve_relations;
 pub mod plugins;
 pub mod prime_batch_mitm;
 pub mod rep_join;
 pub mod solvers;
 pub mod stages;
 pub(crate) mod u32_reciprocal;
+pub mod window_lattice;
 
 use std::time::Instant;
 
