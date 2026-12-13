@@ -1,0 +1,80 @@
+# Frobenius on the two descended quartics modulo two
+
+[pcc:unverified] At input revision 007ee6bd2, both curves have one
+fixed bitangent and nine triples. All nine triples on **each** curve
+form conic tetrads with the fixed line. Thus the coefficients of
+det(1 − TF) from degree zero to six reduce as follows.
+
+| Curve | Conic tetrads | Geometry mod 2 | Elliptic cube mod 2 |
+| --- | --- | --- | --- |
+| P-224 | 9/9 | 1 1 0 1 0 1 1 | 1 1 0 1 0 1 1 |
+| P-256 | 9/9 | 1 1 0 1 0 1 1 | 1 1 0 1 0 1 1 |
+
+## Why the conic check matters
+
+Work over the algebraic closure. Write D for the degree-two contact
+divisor of the fixed bitangent and K for the canonical class.
+Each bitangent contact divisor A satisfies 2A ~ K because the plane
+embedding is canonical. The 28 classes A − D are distinct in J[2].
+Indeed two distinct equivalent effective degree-two divisors would
+give a pencil, impossible on a smooth plane quartic. The contact
+divisor determines its line. These classes span J[2] over F₂.
+To see this, recall the Riemann–Mumford parity theorem for theta
+characteristics. The function
+
+    q(x) = h⁰(D + x) − h⁰(D) mod 2
+
+has nondegenerate polar form given by the Weil pairing, and its zeros
+are precisely the 28 displayed classes. A degree-two effective class
+has exactly one section up to scale and its doubled divisor cuts out
+a line when it is a theta characteristic. If all zeros belonged to
+a hyperplane, q would be constant one on its complementary affine
+coset. Second differences there would make the five-dimensional
+hyperplane totally isotropic, exceeding the maximum dimension three.
+
+For each triple A, FA, F²A the verifier finds a conic containing
+D + A + FA + F²A with multiplicity. Distinct bitangents cannot share
+a contact point because the tangent is unique. Bézout gives equality
+with the conic section of degree eight. Its class is 2K ~ 4D.
+Subtracting 4D therefore gives
+
+    (1 + F + F²)(A − D) = 0.
+
+This holds on a spanning set, including zero. Since X² + X + 1 is
+irreducible over F₂, the six-dimensional space is three-dimensional
+over F₄, with F acting by its generating root. Consequently the
+polynomial reduces to (1 + T + T²)³. On the prediction side both
+standard curves have odd group order and odd p, hence odd trace.
+This compares all residues without assuming a quotient or a marking.
+
+## Replay and scope
+
+From the suite directory run
+
+    cargo run --release --example quartic_parity
+    cargo test --release --lib quartic_parity
+
+Use the fixtures under experiments/nist-333-transfer-20261120/artifacts
+at the revision above. The P-224 coordinates come from
+p224_descended_quartic.json and p224_unlabelled_bitangents.json.
+For P-256 use the base_field_quartic in p256_full_bitangents.json and
+multiply each candidate line row by the Hilbert 90 matrix there.
+The cubic bases use the standard P-224 cubic and the P-256 coefficients
+g_low_to_high in evidence.json. The supplied lines are witnesses.
+The verifier ignores labels, correspondence claims and pass flags.
+
+For a monic cubic, the generator returning after three Frobenius
+steps but moving after one implies irreducibility. Its minimal
+polynomial divides X^(p³) − X and can have only factors of degree
+one or three. Full rank of the degree-seven multiples of the three
+partial derivatives rules out any common projective zero. Each
+restricted binary quartic is checked as a nonzero scalar times a
+quadratic square. Two linear constraints per line require a conic's
+restriction to be divisible by that quadratic, including double
+roots. Rank below six gives the required conic. Controls reverse
+row order, test a nonconic quartet and reject duplicate lines and
+a changed quartic coefficient on each curve.
+
+This excludes fixed nonzero rational two-torsion. It cannot distinguish
+a polynomial from its quadratic twist or supply any integer point
+counts. No claim about a specific isogeny or its composition follows.

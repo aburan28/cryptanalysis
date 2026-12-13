@@ -231,6 +231,7 @@ pub mod pc_degree_harness;
 pub mod petit_quisquater;
 pub mod plane_quartic_pic;
 pub mod plane_quartic_transfer;
+pub mod quartic_parity;
 pub mod pkm_criterion;
 pub mod pohlig_hellman;
 pub mod pollard_collab;
