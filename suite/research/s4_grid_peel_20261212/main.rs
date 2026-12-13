@@ -280,9 +280,6 @@ fn main() {
                 let pts = &scan.points;
                 let s = pts.len();
                 assert!(s <= 2 * w * w - 4 * w + 4);
-                // The two extension fixtures have positive defect. The pinned
-                // maximal reference kernels use prime-field trace constants.
-                assert!(p == gb::size(p) || !scan.maximal(w));
                 eligible = scan.can_peel(w);
                 let cols = evaluation::columns(w, &ext);
                 cost.record("columns");
@@ -296,7 +293,13 @@ fn main() {
                 {
                     ("blocks", blocks::solve(pts, &q, w, p, &cols, &mut cost))
                 } else if arm != "previous" && scan.maximal(w) {
-                    ("slices", boundary::solve(&d, &q, p, &cols, &mut cost))
+                    // Embed trace constants 2 and 3 in the prime subfield.
+                    let trace = if p == gb::size(p) {
+                        boundary::solve
+                    } else {
+                        slices::maximal
+                    };
+                    ("slices", trace(&d, &q, p, &cols, &mut cost))
                 } else {
                     selected(&d, &q, p, pts, &cols, &mut cost)
                 };

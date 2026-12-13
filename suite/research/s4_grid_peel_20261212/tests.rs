@@ -1,6 +1,33 @@
 use super::*;
 
 #[test]
+fn maximal_trace_and_nonempty_extension_corrections() {
+    let d = [0, 1, 2, 3, 4, 5, 6];
+    for p in [7, 11, gb::tag(16), gb::tag(27)] {
+        let q = target("maximal", 0, p);
+        let cols = evaluation::columns(d.len(), &external(&q));
+        let pts = evaluation::filter(&d, &external(&q), p);
+        let reference =
+            evaluation::eliminate(&cols, evaluation::matrix(&pts, d.len(), &cols, p), p).0;
+        gb::read();
+        let mut cost = Stages::default();
+        assert_eq!(slices::maximal(&d, &q, p, &cols, &mut cost), reference);
+        assert_eq!(gb::read(), [0; 3]);
+        if gb::size(p) == p {
+            let mut old = Stages::default();
+            assert_eq!(boundary::solve(&d, &q, p, &cols, &mut old), reference);
+            assert_eq!(old.0, cost.0);
+        }
+        let c = addmod(d[3], addmod(d[4], d[5], p), p);
+        let line = sub(&var(0), &con(c), p);
+        let g = d[..3].iter().fold(line, |a, &m| mul(&a, &h(m, p), p));
+        let (marks, left) = check(&d, g, p);
+        assert_eq!(marks, 3);
+        assert!(left > 0);
+    }
+}
+
+#[test]
 fn extension_arithmetic() {
     for q in [16, 27] {
         let p = gb::tag(q);

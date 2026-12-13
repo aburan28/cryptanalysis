@@ -160,6 +160,24 @@ fn factored_pair(ring: &Ring, domain: &[u64]) -> (Triple, P) {
     (b, norm)
 }
 
+pub(super) fn maximal(domain: &[u64], q: &P, p: u64, cols: &[Exp], cost: &mut Stages) -> Vec<Poly> {
+    let (ring, mut tails) = build(domain, q, p, cost);
+    assert_eq!(degree(&ring.lm), 4);
+    let mut out = vec![ordered(ring.lm, scale(&ring.tail, p - 1, p))];
+    for m in cols {
+        if let Some(f) = tails.remove(m) {
+            out.push(f)
+        }
+    }
+    assert!(tails.is_empty());
+    let last = cost.0.last_mut().unwrap();
+    assert_eq!(last.0, "reduce_boundary");
+    last.0 = "reduce_and_emit";
+    for (v, c) in last.1.iter_mut().zip(gb::read()) {
+        *v += c
+    }
+    out
+}
 pub(super) fn build(
     domain: &[u64],
     q: &P,
