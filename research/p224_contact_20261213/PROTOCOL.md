@@ -12,3 +12,10 @@ pencils by multiplying their sections. Abort on any failed
 certificate. Include dependent and mutated controls. No new
 random choices or order predictions. These contacts are inputs
 to a quotient test and do not by themselves prove a product.
+
+## Direct check after acquisition
+
+Check the retained output by independent polynomial multiplication
+and long division by the monic quartic, without divisor operations.
+Require the 26 row spaces to be distinct. Mutate the constant term
+of the first cubic in each family by one and require rejection.
