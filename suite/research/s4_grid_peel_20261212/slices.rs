@@ -48,7 +48,7 @@ impl Ring {
     }
 
     // Monic relation on the full slices with head m, a multiple of lm.
-    pub(super) fn relation(&self, m: Exp) -> Poly {
+    pub(super) fn relation(&self, m: Exp, boundary: &BTreeMap<Exp, Poly>) -> Poly {
         assert!(divides(self.lm, m));
         let shift: Exp = std::array::from_fn(|i| m[i] - self.lm[i]);
         let first = self
@@ -57,7 +57,20 @@ impl Ring {
             .map(|(e, &c)| (std::array::from_fn(|i| e[i] + shift[i]), c))
             .collect();
         let rem = self.reduce(first);
-        ordered(m, scale(&rem, self.p - 1, self.p))
+        // A degree-w multiple can reduce to other degree-w terms outside
+        // the monomial ideal of the slice divisor. Their precomputed tails
+        // have strictly smaller total degree, so one extra pass suffices.
+        let mut tail = P::new();
+        for (e, c) in rem {
+            if let Some(rule) = boundary.get(&e) {
+                for (v, d) in &rule[1..] {
+                    accum(&mut tail, [v[0], v[1], v[2]], mulmod(c, *d, self.p), self.p);
+                }
+            } else {
+                accum(&mut tail, e, neg(c, self.p), self.p);
+            }
+        }
+        ordered(m, tail)
     }
     // Multiplication by T, u-T, or T^2-uT+v, respectively.
     fn step(&self, a: &Triple, op: usize) -> Triple {

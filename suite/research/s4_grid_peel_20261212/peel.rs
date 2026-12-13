@@ -47,7 +47,8 @@ pub fn solve(domain: &[u64], scan: &Scan, p: u64, cols: &[Exp], stages: &mut Sta
         .marked
         .iter()
         .fold(con(1), |f, &d| mul(&f, &h(d, p), p));
-    let (ring, mut boundary) = slices::build(domain, &l, p, stages);
+    let (ring, boundary) = slices::build(domain, &l, p, stages);
+    let mut boundary_heads = 0;
     let index: BTreeMap<_, _> = cols
         .iter()
         .enumerate()
@@ -69,9 +70,10 @@ pub fn solve(domain: &[u64], scan: &Scan, p: u64, cols: &[Exp], stages: &mut Sta
             continue;
         }
         let g = if inside {
-            ring.relation(m)
+            ring.relation(m, &boundary)
         } else {
-            boundary.remove(&m).unwrap()
+            boundary_heads += 1;
+            boundary[&m].clone()
         };
         let column: Column = g.into_iter().map(|(e, c)| (index[&e], c)).collect();
         assert_eq!(column[0], (j, 1));
@@ -153,7 +155,7 @@ pub fn solve(domain: &[u64], scan: &Scan, p: u64, cols: &[Exp], stages: &mut Sta
     }
     assert_eq!(pivots.len(), b);
     assert_eq!(standard.len(), scan.points.len());
-    assert!(boundary.is_empty());
+    assert_eq!(boundary_heads, boundary.len());
     stages.0.extend(
         [
             "reduce_columns",
