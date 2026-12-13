@@ -295,8 +295,8 @@
         "suite/research/s4_radix_20261213/lakefile.toml": "4705acbe6cf3c4edb82c720c606c008b28f2e9cb06ce051199b2179075b7990c"
       },
       "requested": [
-        "compress",
-        "cover"
+        "Radix.compress",
+        "Radix.cover"
       ],
       "role": "mathlib-proof",
       "native_names": [
