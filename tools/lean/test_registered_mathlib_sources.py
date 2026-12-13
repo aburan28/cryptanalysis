@@ -34,7 +34,9 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 19)
+        self.assertEqual(len(rows), 20)
+        round_proof = rows['suite/research/s4_one_round_20261213/Round.lean']
+        self.assertEqual(round_proof['native_names'], ['Round.image', 'Round.below'])
         span = rows['suite/research/s4_row_span_20261213/Filtered.lean']
         self.assertEqual(span['native_names'], [
             'Filtered.above', 'Filtered.leading', 'Filtered.bounded',
