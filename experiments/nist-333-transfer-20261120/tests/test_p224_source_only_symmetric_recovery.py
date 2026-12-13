@@ -26,6 +26,8 @@ def valid_transcript():
         "__GROEBNER_VERSION__",
         "0.10.12",
         "__CONTROL_OK__",
+        "__SYSTEM_BEGIN__",
+        "11",
         "__GB_SECONDS__",
         "12.5",
         "__GB_LENGTH__",
@@ -47,6 +49,68 @@ def valid_transcript():
         lines.append(f"ROOT[{root}]={values}")
     lines.extend(["__ROOT_COUNT__", "2", "__SOLVER_OK__"])
     return "\n".join(lines) + "\n"
+
+
+@pytest.mark.parametrize("old,new", [
+    ("__CONTROL_OK__", "__CONTROL_OK__\n__CONTROL_OK__"),
+    ("__SYSTEM_BEGIN__\n11", "__SYSTEM_BEGIN__\n10"),
+    ("12.5", "nan"),
+    ("12.5", "-1"),
+    ("__GB_LENGTH__\n7", "__GB_LENGTH__\n0"),
+    ("__CHARPOLY_DEGREE__\n2", "__CHARPOLY_DEGREE__\n3"),
+    ("__SEPARATING_SEED__\n1", "__SEPARATING_SEED__\n2"),
+    ("__SOLVER_OK__", "__SOLVER_OK__\n__SYSTEM_BEGIN__"),
+])
+def test_inconsistent_output_rejects(tmp_path, old, new):
+    path = tmp_path / "stdout"
+    path.write_text(valid_transcript().replace(old, new))
+    with pytest.raises(ValueError):
+        recovery.parse_solver_output(path)
+
+
+def test_duplicate_roots_reject(tmp_path):
+    lines = valid_transcript().splitlines()
+    first = next(line for line in lines if line.startswith("ROOT[1]"))
+    second = next(line for line in lines if line.startswith("ROOT[2]"))
+    path = tmp_path / "stdout"
+    path.write_text(valid_transcript().replace(second, first.replace("[1]", "[2]")))
+    with pytest.raises(ValueError, match="distinct roots"):
+        recovery.parse_solver_output(path)
+
+
+def test_basis_record_matches_reported_length_and_indices(tmp_path):
+    path = tmp_path / "basis"
+    path.write_text("G[1]=x\nG[2]=y\n")
+    recovery.check_basis_record(path, 2)
+    for content in ("", "G[1]=x", "G[1]=x\nG[1]=y", "G[1]=x\nG[2]= "):
+        path.write_text(content)
+        with pytest.raises(ValueError, match="basis record"):
+            recovery.check_basis_record(path, 2)
+
+
+def test_execution_records_must_be_complete_and_unambiguous():
+    rows = [
+        {"name": name, "status": "completed", "returncode": 0}
+        for name in recovery.NAMES
+    ]
+    receipt = {
+        "format": "nist-p224-source-only-symmetric-recovery-execution-v1",
+        "standing": "producer-unverified",
+        "metadata_sha256": "synthetic",
+        "all_processes_completed": True,
+        "results": rows,
+    }
+    assert tuple(recovery.execution_records(receipt, "synthetic")) == recovery.NAMES
+    for change in (
+        {"results": [dict(rows[0], status="failed"), *rows]},
+        {"results": rows[:1]},
+        {"results": [rows[0], rows[0]]},
+        {"results": [dict(rows[0], returncode=False), rows[1]]},
+        {"all_processes_completed": "false"},
+        {"metadata_sha256": "other"},
+    ):
+        with pytest.raises(ValueError):
+            recovery.execution_records(receipt | change, "synthetic")
 
 
 def test_matching_grade_cannot_restore_blinding(tmp_path):

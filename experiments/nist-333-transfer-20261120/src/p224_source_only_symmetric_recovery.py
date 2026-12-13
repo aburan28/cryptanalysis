@@ -25,6 +25,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 import platform
 import re
 import subprocess
@@ -685,12 +686,35 @@ def marker_value(lines, marker, cast=str):
 
 def parse_solver_output(path: Path):
     lines = path.read_text().splitlines()
-    if "__CONTROL_OK__" not in lines or "__SOLVER_OK__" not in lines:
+    # One complete stdout stream in the exact order emitted by render_solver.
+    # A second partial run must never supply missing markers for the first.
+    layout = (
+        "__JULIA_VERSION__", None, "__NEMO_VERSION__", None,
+        "__GROEBNER_VERSION__", None, "__CONTROL_OK__", "__SYSTEM_BEGIN__", "11",
+        "__GB_SECONDS__", None, "__GB_LENGTH__", None,
+        "__QUOTIENT_DIMENSION__", None, "__CHARPOLY_DEGREE__", None,
+        "__SEPARATING_SEED__", None, None, None, "__ROOT_COUNT__", None,
+        "__SOLVER_OK__",
+    )
+    if len(lines) != len(layout) or any(
+        expected is not None and actual != expected
+        for actual, expected in zip(lines, layout)
+    ):
         raise ValueError("incomplete symmetric solver transcript")
+    for marker in ("__JULIA_VERSION__", "__NEMO_VERSION__", "__GROEBNER_VERSION__"):
+        if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", marker_value(lines, marker)):
+            raise ValueError("malformed solver version")
+    elapsed = marker_value(lines, "__GB_SECONDS__", float)
+    length = marker_value(lines, "__GB_LENGTH__", int)
+    if not math.isfinite(elapsed) or elapsed < 0 or length <= 0:
+        raise ValueError("invalid solver statistics")
     dimension = marker_value(lines, "__QUOTIENT_DIMENSION__", int)
     root_count = marker_value(lines, "__ROOT_COUNT__", int)
     if dimension != 2 or root_count != 2:
         raise ValueError("symmetric quotient is not two distinct roots")
+    if (marker_value(lines, "__CHARPOLY_DEGREE__", int) != dimension
+            or marker_value(lines, "__SEPARATING_SEED__", int) != 1):
+        raise ValueError("inconsistent solver metadata")
     roots = []
     for line in lines:
         match = re.fullmatch(r"ROOT\[(\d+)\]=(.*)", line)
@@ -705,14 +729,14 @@ def parse_solver_output(path: Path):
         if len(values) != 7 or any(len(value) != 6 for value in values):
             raise ValueError("malformed coefficient-field symmetric root")
         roots.append(values)
-    if len(roots) != 2:
-        raise ValueError("symmetric transcript does not contain two roots")
+    if len(roots) != 2 or roots[0] == roots[1]:
+        raise ValueError("symmetric transcript requires two distinct roots")
     return {
         "julia_version": marker_value(lines, "__JULIA_VERSION__"),
         "nemo_version": marker_value(lines, "__NEMO_VERSION__"),
         "groebner_version": marker_value(lines, "__GROEBNER_VERSION__"),
-        "gb_seconds": marker_value(lines, "__GB_SECONDS__", float),
-        "gb_length": marker_value(lines, "__GB_LENGTH__", int),
+        "gb_seconds": elapsed,
+        "gb_length": length,
         "quotient_dimension": dimension,
         "charpoly_degree": marker_value(lines, "__CHARPOLY_DEGREE__", int),
         "separating_seed": marker_value(lines, "__SEPARATING_SEED__", int),
@@ -884,6 +908,38 @@ def post_selection_grade(artifacts_dir: Path, selected_digest: str):
     }
 
 
+def check_basis_record(path, length):
+    lines = path.read_text().splitlines()
+    if length <= 0 or len(lines) != length or any(
+        not line.startswith(f"G[{index}]=") or not line.partition("=")[2].strip()
+        for index, line in enumerate(lines, 1)
+    ):
+        raise ValueError(f"inconsistent basis record for {path.name}")
+
+
+def execution_records(execution, metadata_digest):
+    rows = execution.get("results")
+    if (
+        execution.get("format") != "nist-p224-source-only-symmetric-recovery-execution-v1"
+        or execution.get("standing") != "producer-unverified"
+        or execution.get("metadata_sha256") != metadata_digest
+        or execution.get("all_processes_completed") is not True
+        or not isinstance(rows, list)
+        or len(rows) != len(NAMES)
+    ):
+        raise ValueError("unqualified source-only execution receipt")
+    for name, row in zip(NAMES, rows):
+        if (
+            not isinstance(row, dict)
+            or row.get("name") != name
+            or row.get("status") != "completed"
+            or type(row.get("returncode")) is not int
+            or row["returncode"] != 0
+        ):
+            raise ValueError(f"invalid execution record for {name}")
+    return dict(zip(NAMES, rows))
+
+
 def verify(
     metadata_path: Path,
     artifacts_dir: Path,
@@ -894,14 +950,7 @@ def verify(
     metadata, rows, state = validate_metadata(metadata_path, artifacts_dir, run_dir)
     execution_path = run_dir / "execution.json"
     execution = json.loads(execution_path.read_text())
-    if (
-        execution.get("format")
-        != "nist-p224-source-only-symmetric-recovery-execution-v1"
-        or execution.get("metadata_sha256") != sha256(metadata_path)
-        or not execution.get("all_processes_completed")
-    ):
-        raise ValueError("unqualified source-only execution receipt")
-    execution_rows = {row["name"]: row for row in execution.get("results", [])}
+    execution_rows = execution_records(execution, sha256(metadata_path))
     transcripts = {}
     solver_receipts = {}
     for row in rows:
@@ -911,15 +960,14 @@ def verify(
         basis_path = run_dir / row["basis"]
         receipt = execution_rows.get(name, {})
         if (
-            receipt.get("status") != "completed"
-            or receipt.get("returncode") != 0
-            or receipt.get("stdout_sha256") != sha256(stdout_path)
+            receipt.get("stdout_sha256") != sha256(stdout_path)
             or receipt.get("stderr_sha256") != sha256(stderr_path)
             or receipt.get("basis_sha256") != sha256(basis_path)
             or stderr_path.read_text()
         ):
             raise ValueError(f"unqualified solver execution for {name}")
         transcripts[name] = parse_solver_output(stdout_path)
+        check_basis_record(basis_path, transcripts[name]["gb_length"])
         solver_receipts[name] = {
             **receipt,
             "script_sha256": row["script_sha256"],
