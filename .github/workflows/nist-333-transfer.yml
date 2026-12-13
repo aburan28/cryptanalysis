@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: '3.12'}
-      - run: python3 -m pip install sympy==1.14.0 python-flint==0.9.0 numpy
+      - run: python3 -m pip install sympy==1.14.0 python-flint==0.9.0 numpy pytest==8.4.2
       - working-directory: experiments/nist-333-transfer-20261120
         run: |
           python3 src/p224_bitangent_recovery.py --out "$RUNNER_TEMP/p224-bitangent-preflight.json"
@@ -28,4 +28,6 @@ jobs:
           cmp artifacts/p256_jacobian_prerequisites.json "$RUNNER_TEMP/prereq.json"
           python3 src/symmetric_lift_space.py --out "$RUNNER_TEMP/lift.json"
           cmp artifacts/symmetric_lift_space.json "$RUNNER_TEMP/lift.json"
-      - run: python3 -m unittest discover -s experiments/nist-333-transfer-20261120/tests -p 'test_*.py' -v
+      # Collect both unittest classes and parametrized pytest functions.
+      - run: python3 -m pytest -v experiments/nist-333-transfer-20261120/tests
+        env: {PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'}
