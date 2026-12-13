@@ -46,6 +46,12 @@
 //! argument (a selected-lift height comparison plus Lang's conjecture)
 //! predicts that fraction is tiny.  This oracle measures it directly:
 //!
+//! A certified lift at the zero shift tuple is counted apart as
+//! `lift_exact_certified_naive`: with a window `shift = J > 0` the oracle
+//! tries `(2J+1)^6` prescribed lifts per candidate, and that split says how
+//! many of the certified relations the window found and how many `shift = 0`
+//! already had.
+//!
 //! - `mode=lift` (default) returns only relations certified over `Q`;
 //! - `mode=modp` returns the bounded finite-field relations themselves,
 //!   the control arm that is the ceiling of what lifting can give;
@@ -82,6 +88,12 @@ use crate::cryptanalysis::ic_boundary::{
     fast_map, CountedGroup, FactorBase, FastMap, GroupOps, OracleCounters, PrimeCurve,
     PrimeInstance, PrimePoint,
 };
+
+/// The zero shift tuple: the *naive* lift, the representative of each
+/// point in `[0, p)`.  A certified lift at this tuple is one `shift = 0`
+/// already finds, so counting those apart separates what a wider window
+/// adds from what it merely repeats.
+const NO_SHIFT: [i64; 6] = [0; 6];
 
 /// The largest `m` the oracle accepts: the lead-sweep ladder's top.
 pub const MAX_SUMMANDS: u32 = 9;
@@ -440,6 +452,7 @@ pub struct LiftBoundedOracle<'i> {
     sieve_survivors: u64,
     exact_checks: u64,
     exact_certified: u64,
+    exact_certified_naive: u64,
     exact_rejected: u64,
     reduction_mismatch: u64,
     exact_ns: u64,
@@ -467,6 +480,7 @@ impl<'i> LiftBoundedOracle<'i> {
             sieve_survivors: 0,
             exact_checks: 0,
             exact_certified: 0,
+            exact_certified_naive: 0,
             exact_rejected: 0,
             reduction_mismatch: 0,
             exact_ns: 0,
@@ -641,6 +655,9 @@ impl<'i> LiftBoundedOracle<'i> {
             self.lift_cells += 1;
             let lifts = self.lifts(r, p1, p2, &s);
             if self.confirm_at(&lifts, c1, c2, None, ops) {
+                if s == NO_SHIFT {
+                    self.exact_certified_naive += 1;
+                }
                 return true;
             }
         }
@@ -831,6 +848,9 @@ impl<'i> LiftBoundedOracle<'i> {
                             self.lift_candidates += 1;
                             let (sc1, sc2) = (s1 * c1 as i32, s2 * c2 as i32);
                             if self.confirm_at(&lifts, sc1, sc2, Some(l), ops) {
+                                if *s == NO_SHIFT {
+                                    self.exact_certified_naive += 1;
+                                }
                                 return self.reduced(ctx, fb, ops, r, i1, sc1, i2, sc2);
                             }
                         }
@@ -940,6 +960,10 @@ impl DecompositionOracle<PrimeCurve> for LiftBoundedOracle<'_> {
         out.insert("lift_sieve_survivors".into(), self.sieve_survivors);
         out.insert("lift_exact_checks".into(), self.exact_checks);
         out.insert("lift_exact_certified".into(), self.exact_certified);
+        out.insert(
+            "lift_exact_certified_naive".into(),
+            self.exact_certified_naive,
+        );
         out.insert("lift_exact_rejected".into(), self.exact_rejected);
         out.insert("lift_reduction_mismatch".into(), self.reduction_mismatch);
         out.insert("lift_exact_ns".into(), self.exact_ns);
@@ -1094,6 +1118,8 @@ mod tests {
         xs.sort_unstable();
         assert!(xs == vec![3, 4] || xs == vec![3, 20], "{xs:?}");
         assert_eq!(o.exact_certified, 1);
+        // the planted relation lifts naively, with no shift
+        assert_eq!(o.exact_certified_naive, 1);
         assert_eq!(o.reduction_mismatch, 0);
         // m = 3: 2·(2,1) + (3,4) = (10,31)
         let mut o3 = LiftBoundedOracle::new(3, &inst);
@@ -1144,6 +1170,9 @@ mod tests {
         xs.sort_unstable();
         assert_eq!(xs, vec![3, 4]);
         assert_eq!(wide.exact_certified, 1);
+        // the window found it, not the naive lift the first oracle tried
+        assert_eq!(wide.exact_certified_naive, 0);
+        assert_eq!(naive.exact_certified_naive, 0);
 
         let mut control = LiftBoundedOracle::new(2, &inst);
         control.configure(&params(&[("mode", "modp")])).unwrap();
