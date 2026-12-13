@@ -32,7 +32,7 @@
   "records": {
     "censored": 14,
     "invalid": 47,
-    "measured": 79,
+    "measured": 81,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7848,11 +7848,34 @@
     },
     {
       "better": "lower",
+      "first": 51198190.0,
+      "latest": 51198190.0,
+      "latest_derived": {},
+      "metric": "blocks_add_mul",
+      "points": [
+        {
+          "commit": "f0868c394db5",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 1,
+          "record": "20261213T0251Z-s4-grid-blocks",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "The Rust degree blocks reproduce 38 complete bases. The fixed selection rule lowers counts on all 14 maximal inputs and increases counts on seven positive-defect inputs. The general block arm regresses on interior width 20 by a factor of 2.54. [pcc:unverified]",
+          "value": 51198190.0
+        }
+      ],
+      "problem": "kernel:s4-grid-interior-fp101-w20",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
       "first": 11780142.0,
-      "latest": 4358999.0,
+      "latest": 2643742.0,
       "latest_derived": {
-        "improvement_vs_first_percent": 62.9971,
-        "improvement_vs_previous_percent": 62.9971
+        "improvement_vs_first_percent": 77.5576,
+        "improvement_vs_previous_percent": 39.3498
       },
       "metric": "direct_add_mul",
       "points": [
@@ -7884,6 +7907,21 @@
           "spread": null,
           "summary": "Exploratory selection after seeing original results. Six lower counts, twelve ties, no regressions on the reused panel. All ten original fixtures still select streaming. [pcc:unverified]",
           "value": 4358999.0
+        },
+        {
+          "commit": "32ef6e54f1d7",
+          "date": "2026-12-13",
+          "derived": {
+            "improvement_vs_first_percent": 77.5576,
+            "improvement_vs_previous_percent": 39.3498
+          },
+          "n": 1,
+          "record": "20261213T0226Z-s4-grid-boundary",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "14 lower counts on maximal grids. The other 24 panels used the unchanged method and tied. All 38 coefficient lists match. [pcc:unverified]",
+          "value": 2643742.0
         }
       ],
       "problem": "kernel:s4-grid-maximal-fp101-w20",
