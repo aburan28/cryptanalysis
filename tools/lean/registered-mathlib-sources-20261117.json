@@ -82,6 +82,24 @@
         "selected_height_ratio_lower_bound"
       ]
     },
+    "suite/research/s4_grid_relations_20261212/GridDisplacement.lean": {
+      "sha256": "0d4a26f973d0f9b2e045d8328680b71d7261a3475c91c94d0d01cdf3badb32cd",
+      "project_inputs": {
+        "suite/research/s4_grid_relations_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_grid_relations_20261212/lakefile.toml": "c4aac4f42ecd6b605fd369cfac1d8995a947eaa39366a6e7acab45c6da63cb8a"
+      },
+      "requested": [
+        "schur",
+        "annihilate",
+        "recycle"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridDisplacement.schur",
+        "GridDisplacement.annihilate",
+        "GridDisplacement.recycle"
+      ]
+    },
     "suite/research/s4_rank_profile_20261212/OrderedProfile.lean": {
       "sha256": "27e6ae56c3539144e73723aa87df0217fbcdeb089c5eee3e763b78eb6dc37b61",
       "project_inputs": {
