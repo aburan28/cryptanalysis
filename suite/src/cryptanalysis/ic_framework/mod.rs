@@ -69,6 +69,7 @@ pub mod chain_sat;
 pub mod cm_orbit;
 pub mod elliptic_code_decoding;
 pub mod elliptic_log;
+pub mod global_family;
 pub mod hashed;
 pub mod lift_bounded;
 pub mod linalg;

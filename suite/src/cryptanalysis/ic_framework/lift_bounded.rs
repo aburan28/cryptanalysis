@@ -122,7 +122,7 @@ pub enum Sieve {
 // ── single-word arithmetic modulo a prime below 2^62 ───────────────
 
 #[inline]
-fn mmul(a: u64, b: u64, l: u64) -> u64 {
+pub(crate) fn mmul(a: u64, b: u64, l: u64) -> u64 {
     ((a as u128 * b as u128) % l as u128) as u64
 }
 
@@ -145,7 +145,7 @@ fn msub(a: u64, b: u64, l: u64) -> u64 {
     }
 }
 
-fn minv(a: u64, l: u64) -> Option<u64> {
+pub(crate) fn minv(a: u64, l: u64) -> Option<u64> {
     if a == 0 {
         return None;
     }
@@ -163,7 +163,7 @@ fn minv(a: u64, l: u64) -> Option<u64> {
 }
 
 #[inline]
-fn reduce(v: i128, l: u64) -> u64 {
+pub(crate) fn reduce(v: i128, l: u64) -> u64 {
     v.rem_euclid(l as i128) as u64
 }
 
@@ -187,15 +187,15 @@ impl LiftZ {
 
 /// `y² = x³ + a_2 x² + a_4 x + a_6` modulo a prime `ℓ < 2^62`.
 #[derive(Clone, Copy, Debug)]
-struct ModCurve {
-    l: u64,
-    a2: u64,
-    a4: u64,
-    a6: u64,
+pub(crate) struct ModCurve {
+    pub(crate) l: u64,
+    pub(crate) a2: u64,
+    pub(crate) a4: u64,
+    pub(crate) a6: u64,
 }
 
 /// A point modulo `ℓ`; `None` is the identity.
-type ModPt = Option<(u64, u64)>;
+pub(crate) type ModPt = Option<(u64, u64)>;
 
 impl ModCurve {
     /// The curve through three lifted points, reduced modulo `ℓ`, or
@@ -234,7 +234,7 @@ impl ModCurve {
 
     /// `Δ = −b_2² b_8 − 8 b_4³ − 27 b_6² + 9 b_2 b_4 b_6` with
     /// `b_2 = 4a_2`, `b_4 = 2a_4`, `b_6 = 4a_6`, `b_8 = 4a_2a_6 − a_4²`.
-    fn discriminant(&self) -> u64 {
+    pub(crate) fn discriminant(&self) -> u64 {
         let l = self.l;
         let b2 = mmul(4, self.a2, l);
         let b4 = mmul(2, self.a4, l);
@@ -251,16 +251,16 @@ impl ModCurve {
         msub(t4, madd(madd(t1, t2, l), t3, l), l)
     }
 
-    fn reduce_pt(&self, q: LiftZ) -> ModPt {
+    pub(crate) fn reduce_pt(&self, q: LiftZ) -> ModPt {
         Some((reduce(q.x, self.l), reduce(q.y, self.l)))
     }
 
-    fn neg(&self, q: ModPt) -> ModPt {
+    pub(crate) fn neg(&self, q: ModPt) -> ModPt {
         q.map(|(x, y)| (x, if y == 0 { 0 } else { self.l - y }))
     }
 
     /// One group operation (the caller charges it).
-    fn add(&self, a: ModPt, b: ModPt) -> ModPt {
+    pub(crate) fn add(&self, a: ModPt, b: ModPt) -> ModPt {
         let l = self.l;
         let (Some((x1, y1)), Some((x2, y2))) = (a, b) else {
             return a.or(b);
