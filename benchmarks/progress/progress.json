@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261213T0108Z-s4-closure-replay",
+  "latest_record": "20261213T0139Z-s4-ordered-profile",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 47,
-    "measured": 74,
+    "measured": 75,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7626,6 +7626,52 @@
         }
       ],
       "problem": "kernel:s4-grid-closure-fp23-w14",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2555274.0,
+      "latest": 2555274.0,
+      "latest_derived": {},
+      "metric": "profile_add_mul",
+      "points": [
+        {
+          "commit": "4446337648f7",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 1,
+          "record": "20261213T0139Z-s4-ordered-profile",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Fixed-grid ordered rank profiles. Each variant used more field operations than sequential elimination on six of ten inputs, tied on two, and used fewer on two. All coefficients agreed. [pcc:unverified]",
+          "value": 2555274.0
+        }
+      ],
+      "problem": "kernel:s4-grid-profile-fp23-w20",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 3534613.0,
+      "latest": 3534613.0,
+      "latest_derived": {},
+      "metric": "pruned_add_mul",
+      "points": [
+        {
+          "commit": "4446337648f7",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 1,
+          "record": "20261213T0139Z-s4-ordered-profile",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Fixed-grid ordered rank profiles. Each variant used more field operations than sequential elimination on six of ten inputs, tied on two, and used fewer on two. All coefficients agreed. [pcc:unverified]",
+          "value": 3534613.0
+        }
+      ],
+      "problem": "kernel:s4-grid-profile-fp23-w20",
       "unit": "count"
     },
     {
