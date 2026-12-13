@@ -71,11 +71,37 @@ Scope: lift window J = 0, two base points, Weierstrass lift model, `sieve=p`;
 J = 1, 2, `sieve=aux`, other lift models and growing-rank constructions are
 not run here. No claim about any deployed curve; no speed claim.
 
+## Coordinate-input evaluator (added 2026-12-13, PR #2726)
+
+`validation/eval_point.py` defines `eval_point(E, G, Q)`: it drives
+`ca-ic bench --prime-curve P,A,B,N,GX,GY --target-point QX,QY` with the
+baseline (`prime-abscissa` + `mitm`), the mod-p control
+(`lift-bounded:mode=modp`) or the lift arm (`lift-bounded:mode=lift,sieve=p,
+shift=0`) at m = 2, checks `[k]G = Q` with its own arithmetic, and returns
+`k = None` with the oracle's counters when an arm exhausts its budget.
+`--exhaust` evaluated every nonzero scalar of the 10-bit control curve
+(p = 1019, n = 977, size 24, 16 same-target rho runs, `max_trials` 20000;
+`validation/eval_point_exhaustive.json`, 350 s wall):
+
+| arm | solved | exhausted | S geomean | S / rho | bounded mod-p relations seen | exact lifts certified |
+|:--|--:|--:|--:|--:|--:|--:|
+| baseline | 976 / 976 | 0 | 54.46 | 15.88 | – | – |
+| modp | 976 / 976 | 0 | 32.03 | 9.34 | 15,164 | 0 (not asked) |
+| lift | 973 / 976 | 3 | 1387.50 | 404.36 | 917,992 | 18,416 |
+
+No failures; every recovered logarithm passed `[k]G = Q`. On this toy curve
+the lift arm does solve from exact lifts alone, at 25× the baseline's S and
+43× the control's, because the realization rate there is 2.0e-2: it falls to
+6.4e-4 at p = 65003 and to 0 of 280,991 at p = 261673 in the phase-1 runs,
+the p-scaling JKSST predict. `[pcc:unverified]`.
+
 ## Records
 
-- Bench record: `benchmarks/records/<stamp>-lift-bounded-oracle-phase1.json`
+- Bench record: `benchmarks/records/20261213T0041Z-lift-bounded-oracle-phase1.json`
   (raw files by SHA-256; S3 upload not possible from this session, no AWS
   credentials: `uploaded: false`, to be uploaded by CI or a credentialed session).
-- pcc claim: see `pcc/claims/` entry named in the PR body (`measurement`,
-  `data`, proofs `recompute:` the two `verdict.json` files).
+- pcc claims: `PCC-20261213-8836e4` (measurement, data, recompute proofs =
+  the two `verdict.json` files; lacks the evaluator binding the research gate
+  requires) superseded by `PCC-20261213-c02207` (the same measurement plus
+  the evaluator script and its exhaustive record as attestation proofs).
 - Trunk results index: `RES-point-lifting-relation-oracle-20261212`.
