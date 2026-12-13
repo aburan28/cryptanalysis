@@ -64,6 +64,9 @@ jobs:
             suite/research/s4_grid_gap_20261212/GridGap.lean
             suite/research/s4_grid_gap_20261212/lakefile.toml
             suite/research/s4_grid_gap_20261212/lean-toolchain
+            research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean
+            research/prime_field_qq_prym_relations_20261212/lean/lakefile.toml
+            research/prime_field_qq_prym_relations_20261212/lean/lean-toolchain
             docs/known-label-next-leads-20261028/Algebra.lean
             docs/known-label-pair-index-20261029/PairIndex.lean
             reports/ci-xedni-proof-elaboration-repair-20261030
