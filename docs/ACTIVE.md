@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Compare full bucket coefficient ideals with the cubic multiset baseline (Codex, started 2026-12-13, branch research/s4-bucket-check-20261213)
 - [x] Close the even-variable S₄ regularity gap by interpolation (Codex, started 2026-12-13, branch research/s4-labels-20261213, PR #2769)
 - [x] Establish sharp worst-case regularity bounds for multiset S₄ presentations (Codex, started 2026-12-13, branch research/s4-lower-20261213, PR #2767)
 - [x] Bound regularity with two terminal equations in a multilevel multiset grid (Codex, started 2026-12-13, branch research/s4-tower-20261213, PR #2766)
