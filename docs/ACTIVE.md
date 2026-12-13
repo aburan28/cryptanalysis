@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Check one round of affine variable multiples on both S₄ inputs (Codex, started 2026-12-13, branch research/s4-one-round-20261213)
 - [x] Determine optimal S₄ regularity under linear row operations (Codex, started 2026-12-13, branch research/s4-row-span-20261213, PR #2775)
 - [x] Compare full bucket coefficient ideals with the cubic multiset baseline (Codex, started 2026-12-13, branch research/s4-bucket-check-20261213, PR #2772)
 - [x] Construct input-only bucket labels and equations for the shared S₄ grid (Codex, started 2026-12-13, branch research/s4-buckets-20261213, PR #2771)
