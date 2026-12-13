@@ -70,3 +70,10 @@ on two #2754 equations. Those curves have no points at infinity because
 −1 is not a fourth power in F5. The controls check the six permutations
 per noncollinear unordered triple. The scalar checks use the same
 section-space code as #2758. No timing claims or selected reruns.
+
+At 93e3a934b the release example reproduced the four output lines
+byte for byte. The five targeted tests, release ca-icx build and
+standalone strict module lint passed. Suite-wide strict Clippy stopped
+with 34 diagnostics outside the changed files. The hosted checks for
+this stacked branch cover research and evidence gates. They do not
+replace the local arithmetic replay.
