@@ -32,8 +32,8 @@ use serde_json::{json, Value};
 
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
 use crate::cryptanalysis::{
-    ic_engine, prime_m3_pencil_ratchet, prime_qq_prym_relations, prime_split_graph,
-    prime_split_graph_replay, xedni, xedni_lift, xedni_solver,
+    ic_engine, prime_fp_trail_truth, prime_m3_pencil_ratchet, prime_qq_prym_relations,
+    prime_split_graph, prime_split_graph_replay, xedni, xedni_lift, xedni_solver,
 };
 
 #[derive(Parser)]
@@ -95,6 +95,8 @@ enum Action {
     SplitGraphVerify(SplitGraphVerifyArgs),
     /// Run quadratic-quotient Horner-GCD split-graph, Prym pushforward, and coordinate-only DLP evaluations.
     QqPrymRelations(prime_qq_prym_relations::QqPrymCliArgs),
+    /// Emit prime-field m3 CDCL(T) development fixtures and exhaustive F_p ground truth.
+    FpTrailTruth(prime_fp_trail_truth::FpTrailTruthArgs),
     /// Run complete 8-sign m=3 cubic-quotient, Boolean-offset pencil, sublinear-p setup, and DLP S ratchet.
     M3PencilRatchet(prime_m3_pencil_ratchet::M3PencilCliArgs),
     /// Solve a quadratic Boolean system with the FES kernel (CPU or GPU worker).
@@ -1089,6 +1091,7 @@ fn execute(cli: &Cli) -> Result<Value, String> {
             prime_split_graph_replay::validate_from_protocol(&a.replay_protocol, &a.output)
         }
         Some(Action::QqPrymRelations(a)) => prime_qq_prym_relations::run_cli(a),
+        Some(Action::FpTrailTruth(a)) => prime_fp_trail_truth::run_cli(a),
         Some(Action::M3PencilRatchet(a)) => prime_m3_pencil_ratchet::run_cli(a),
         Some(Action::Fes(a)) => fes_cmd(a),
         Some(Action::Install(a)) => install_cmd(a),
