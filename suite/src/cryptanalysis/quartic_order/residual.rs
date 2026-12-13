@@ -156,6 +156,27 @@ pub fn replay() {
 mod tests {
     use super::*;
     #[test]
+    fn even_the_full_small_cofactor_allows_another_trace() {
+        let (p, n) = params(false);
+        let abs_t = &p + one() - &n;
+        let m = &p + one() + &abs_t;
+        let q = super::super::num("177594041488131583478651368420021457");
+        let h = &m / &q;
+        assert_eq!(&q * &h, m);
+        assert_eq!(&h % 4653u32, z());
+        assert_eq!(&h % 2u8, one());
+        let delta = 2u8 * &h;
+        assert!(delta < abs_t);
+        let other = &abs_t - &delta;
+        assert_ne!(abs_t, other);
+        assert!(abs_t.pow(2) < 4u8 * &p && other.pow(2) < 4u8 * &p);
+        let alt_m = &p + one() + &other;
+        assert_eq!(&alt_m % &h, z());
+        assert_ne!(&alt_m % &q, z());
+        assert_eq!((&p + one() - &other) % &n, delta);
+        assert_eq!(&abs_t % 2u8, &other % 2u8);
+    }
+    #[test]
     fn residual_constraints_admit_a_shift() {
         let (p, n) = params(false);
         let abs_t = &p + one() - n;
