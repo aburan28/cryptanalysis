@@ -78,3 +78,50 @@ a changed quartic coefficient on each curve.
 This excludes fixed nonzero rational two-torsion. It cannot distinguish
 a polynomial from its quadratic twist or supply any integer point
 counts. No claim about a specific isogeny or its composition follows.
+
+## What would suffice for the integer coefficients
+
+[pcc:unverified] The following is a conditional criterion for both
+fields. Its premise is **open** for both quartics. Let n be the standard
+prime elliptic group order, t = p + 1 − n, and J the quartic Jacobian.
+It would suffice to certify three independent classes of order n in
+J(F_p), using only evidence on the destination. The group order alone
+does not provide this rank information.
+
+Indeed, put M = T_n(J), the rank-six integral Tate module, and write
+F for Frobenius. The three classes would give a three-dimensional
+subspace U in M/nM fixed by F. Since n does not divide p − 1 for
+either field, the Weil pairing makes U isotropic and thus Lagrangian.
+On the quotient by U, F acts as p by the perfect pairing with U.
+The two eigenvalues are distinct modulo n, so (F − 1)(F − p) vanishes
+on M/nM. As F is invertible over the n-adics, this gives
+
+    B = F + p F⁻¹ − t I ∈ n End(M).
+
+Write the characteristic polynomial of F as X³ H(X + p/X), where H
+is the monic integral real Weil cubic. This follows by pairing roots
+α and p/α and using the reciprocal coefficient identities. The
+characteristic polynomial of B is H(X + t)². Consequently, writing
+
+    H(X + t) = X³ + a X² + b X + c,
+
+the first three coefficients after the leading one in the square are
+2a, a² + 2b, 2c + 2ab. The size-k minors of B are divisible by nᵏ,
+so successively n divides a, n² divides b and n³ divides c, as n is odd.
+Each root of the translated cubic has absolute value at most 4√p by
+the Weil and Hasse bounds. Thus
+
+    |a| ≤ 12√p < n,   |b| ≤ 48p < n²,   |c| ≤ 64p^(3/2) < n³.
+
+All strict inequalities follow already from n ≥ (√p − 1)² and
+√p > 16. Hence a = b = c = 0, forcing L(T) = (1 − tT + pT²)³.
+In increasing degree this would give the seven integers
+
+    1, −3t, 3(t² + p), −t³ − 6pt, 3p(t² + p), −3p²t, p³.
+
+This is a sufficiency argument only. Three nonzero classes, or even
+three pairwise nonproportional classes, need not be independent.
+For example, u, v, u + v span at most two dimensions. The bitangent
+test above concerns 2-torsion and supplies none of the rank-three
+premise at n. The source curve order and a predicted Jacobian order
+cannot be substituted for independent destination evidence.
