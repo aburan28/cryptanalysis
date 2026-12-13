@@ -67,6 +67,7 @@ pub mod batch_mitm;
 pub mod binary_subtract;
 pub mod chain_sat;
 pub mod hashed;
+pub mod lift_bounded;
 pub mod linalg;
 pub mod mu4_subtract;
 pub mod mu4_subtract_fast;

@@ -32,6 +32,7 @@ use crate::cryptanalysis::ic_framework::affine::AffineS3Oracle;
 use crate::cryptanalysis::ic_framework::batch_mitm::BinaryBatchMitmOracle;
 use crate::cryptanalysis::ic_framework::rep_join::RepJoinOracle;
 use crate::cryptanalysis::ic_framework::hashed::{HashedAffineBase, HashedTensorOracle};
+use crate::cryptanalysis::ic_framework::lift_bounded::LiftBoundedOracle;
 use crate::cryptanalysis::ic_framework::linalg::MATRIX_NAMES;
 use crate::cryptanalysis::ic_framework::plugins::{
     BinarySubspaceBase, DescentAlgebraicOracle, FrobeniusMitmOracle, KoblitzOrbitBase, MitmOracle,
@@ -226,6 +227,12 @@ fn listing() -> Value {
                         {"name": "s", "means": "shared hash prime; must match hashed-affine"},
                         {"name": "steps", "means": "per-target contraction budget in charged primitive steps"}],
                      "needs": "hashed-affine with identical slots, seed, tau and s; contraction primitive steps are uncalibrated, so do not read S as a priced end-to-end cost"},
+                    {"name": "lift-bounded", "summands": "2..9", "regimes": ["prime"],
+                     "parameters": [{"name": "m", "means": "summands |c1| + |c2|, 2..=9"},
+                                    {"name": "mode", "means": "lift (default): return only relations certified over Q on the lift curve through the lifted target and base pair; modp: return the bounded finite-field relations R = c1 P1 + c2 P2, the control ceiling of what lifting can return"},
+                                    {"name": "sieve", "means": "p (default): the reduction at p is the first sieve; aux: sieve every lift modulo 2^61-1 first and never consult E(F_p) before the final check"},
+                                    {"name": "shift", "means": "J in 0..=2: lifts x + p*u, y + p*v with u, v in [-J, J] per point, (2J+1)^6 lifts per cell; 0 is the naive lift"}],
+                     "needs": "point lifting (xedni): a relation over Q reduces to the same relation at every good prime, so the lift arm cannot return a relation the modp arm misses; group operations on lift-curve reductions are charged as counted additions, the exact rational certificates are unpriced and reported as lift_exact_checks / lift_exact_ns"},
                     {"name": "fp2-weil", "summands": 2, "regimes": ["fp2"],
                      "parameters": [],
                      "needs": "fp2-subfield: Gaudry/Diem n = 2, the Weil restriction of S3(x1, x2, x_R) over F_p in (x1 + x2, x1 x2), roots by gcd(g, X^p - X) and Cantor-Zassenhaus; F_p multiplications, inversions and square roots counted and priced at this host's measured F_p units"},
@@ -594,15 +601,17 @@ fn run_prime(
         let mut hashed = HashedTensorOracle::new();
         let mut prime_batched = PrimeBatchMitmOracle::new(m);
         let mut rep_join = RepJoinOracle::new(m);
+        let mut lift = LiftBoundedOracle::new(m, inst);
         let oracle: &mut dyn DecompositionOracle<_> = match or_name {
             "subtract" => &mut subtract,
             "mitm" => &mut mitm,
             "mitm-prime-batched" => &mut prime_batched,
             "rep-join" => &mut rep_join,
             "hashed-tensor" => &mut hashed,
+            "lift-bounded" => &mut lift,
             other => {
                 return Err(format!(
-                    "oracle `{other}` is not available on a prime-field curve; try subtract, mitm, rep-join or hashed-tensor"
+                    "oracle `{other}` is not available on a prime-field curve; try subtract, mitm, rep-join, hashed-tensor or lift-bounded"
                 ))
             }
         };
