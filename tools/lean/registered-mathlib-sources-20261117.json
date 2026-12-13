@@ -345,6 +345,22 @@
         "GridLower.completeSquare",
         "GridLower.size"
       ]
+    },
+    "suite/research/s4_labels_20261213/Labels.lean": {
+      "sha256": "2f509c532131b524db10f11012a03e1264c76f2da2c2b865c2b79057dce53685",
+      "project_inputs": {
+        "suite/research/s4_labels_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_labels_20261213/lakefile.toml": "13f91acd80f6cbe6dff8054ad9cb6b02dcabbe6459cc327bdc653204678f364e"
+      },
+      "requested": [
+        "GridLabels.pick",
+        "GridLabels.selectRows"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridLabels.pick",
+        "GridLabels.selectRows"
+      ]
     }
   }
 }
