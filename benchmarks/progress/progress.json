@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261213T0139Z-s4-ordered-profile",
+  "latest_record": "20261213T0144Z-s4-profile-hybrid",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 47,
-    "measured": 75,
+    "measured": 76,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7626,6 +7626,29 @@
         }
       ],
       "problem": "kernel:s4-grid-closure-fp23-w14",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1825388.0,
+      "latest": 1825388.0,
+      "latest_derived": {},
+      "metric": "hybrid_add_mul",
+      "points": [
+        {
+          "commit": "e927e74db239",
+          "date": "2026-12-13",
+          "derived": {},
+          "n": 1,
+          "record": "20261213T0144Z-s4-profile-hybrid",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exploratory hybrid on the same ten grids. Eight lower operation counts and two ties, all ten using streaming. The separate quartic test exercises recursion. [pcc:unverified]",
+          "value": 1825388.0
+        }
+      ],
+      "problem": "kernel:s4-grid-profile-fp23-w20",
       "unit": "count"
     },
     {
