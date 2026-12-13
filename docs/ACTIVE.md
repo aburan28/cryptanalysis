@@ -2,6 +2,7 @@
 
 ## Active items
 - [ ] Close the even-variable S₄ regularity gap by interpolation (Codex, started 2026-12-13, branch research/s4-labels-20261213, PR #2769)
+- [x] Establish sharp worst-case regularity bounds for multiset S₄ presentations (Codex, started 2026-12-13, branch research/s4-lower-20261213, PR #2767)
 - [x] Bound regularity with two terminal equations in a multilevel multiset grid (Codex, started 2026-12-13, branch research/s4-tower-20261213, PR #2766)
 - [x] Bound ordinary regularity for a radix presentation of the cubic multiset grid (Codex, started 2026-12-13, branch research/s4-radix-20261213, PR #2765)
 - [x] Pursue LEAD-ICP-elliptic-code-list-decoding: elliptic (AG) code decoding as a relation finder — costed test of Zhang–Liu list decoding (ePrint 2018/795) against plain k-subset enumeration at p ≈ 2^16, factor base ≈ 2^8, k = 2..6, counting verified relations per unit of counted work on the same curves and seeds (OpenCode, started 2026-12-13, branch research/elliptic-code-list-decoding-20261213, PR #2757)
