@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Lead mw-sections: Function-field section factor bases: dependencies in the Mordell-Weil group of E/Q(t) specialize to relations at every good t, so a factor base of N sections carries only r unknowns; measure how many relations come free and how many remain (Claude Code, started 2026-12-13, branch claude/lead-mw-sections-1797146815)
+- [x] Lead mw-sections: Function-field section factor bases: dependencies in the Mordell-Weil group of E/Q(t) specialize to relations at every good t, so a factor base of N sections carries only r unknowns; measure how many relations come free and how many remain (Claude Code, started 2026-12-13, branch claude/lead-mw-sections-1797146815)
 - [x] Measure whether the lift window pays: run the `lift-bounded` oracle at `shift=1` (729 prescribed lifts per candidate instead of 1) under the trunk lead-sweep protocol, paired against the recorded `shift=0` phase-1 census on the same fields and seeds, with a new `lift_exact_certified_naive` counter splitting the window's new exact lifts from the naive ones; preregistered prediction and kill in the lead spec (Claude Code, started 2026-12-13, branch claude/lift-window-179712948523800)
 - [x] Classify the sharp defect gap for cubic multiset grids in all characteristics (Codex, started 2026-12-12, branch research/s4-grid-gap-20261212, PR #2737)
 - [x] Compute the original grevlex profile by degree blocks with arbitrary quartic defect (Codex, started 2026-12-12, branch research/s4-grid-blocks-20261212, PR #2734)
