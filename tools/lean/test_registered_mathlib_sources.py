@@ -34,7 +34,12 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 17)
+        self.assertEqual(len(rows), 18)
+        buckets = rows['suite/research/s4_buckets_20261213/Buckets.lean']
+        self.assertEqual(buckets['native_names'], [
+            'Buckets.exchange', 'Buckets.diagonal', 'Buckets.factor',
+            'Buckets.correction', 'Buckets.recover',
+        ])
         labels = rows['suite/research/s4_labels_20261213/Labels.lean']
         self.assertEqual(labels['native_names'], ['GridLabels.pick', 'GridLabels.selectRows'])
         lower = rows['suite/research/s4_lower_20261213/Lower.lean']

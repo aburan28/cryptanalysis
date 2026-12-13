@@ -361,6 +361,28 @@
         "GridLabels.pick",
         "GridLabels.selectRows"
       ]
+    },
+    "suite/research/s4_buckets_20261213/Buckets.lean": {
+      "sha256": "a51aa41c778d8f2db777d3d1282687a09b360018efec1d1f68062d9db50df231",
+      "project_inputs": {
+        "suite/research/s4_buckets_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_buckets_20261213/lakefile.toml": "e5b312570a9e0f782f9b50a21a686ffb5a547b91956e02d8b3e215e83c5029b9"
+      },
+      "requested": [
+        "Buckets.exchange",
+        "Buckets.diagonal",
+        "Buckets.factor",
+        "Buckets.correction",
+        "Buckets.recover"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Buckets.exchange",
+        "Buckets.diagonal",
+        "Buckets.factor",
+        "Buckets.correction",
+        "Buckets.recover"
+      ]
     }
   }
 }
