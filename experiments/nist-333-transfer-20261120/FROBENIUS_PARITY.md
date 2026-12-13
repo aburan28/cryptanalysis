@@ -54,6 +54,13 @@ From the suite directory run
     cargo run --release --example quartic_parity
     cargo test --release --lib quartic_parity
 
+Local replay on e77e13d38 with Rust 1.100.1 produced both rows above.
+The targeted controls passed (one test, 4,175 filtered out), and the
+release ca-icx build completed. Suite-wide strict Clippy stopped on 33
+diagnostics outside the parity files. The later merge and module
+registration move left the example, verifier and artifact bytes unchanged.
+The F5 custody self-test rejected all 12 mutations after that move.
+
 Use the fixtures under experiments/nist-333-transfer-20261120/artifacts
 at the revision above. The P-224 coordinates come from
 p224_descended_quartic.json and p224_unlabelled_bitangents.json.
