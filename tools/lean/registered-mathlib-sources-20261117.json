@@ -287,6 +287,22 @@
         "SharedGrid.independent",
         "SharedGrid.ordered"
       ]
+    },
+    "suite/research/s4_radix_20261213/Radix.lean": {
+      "sha256": "b41fb88677c1dafc6cff4e7ad9b9c2cc1c6091865b927a94972f981b078a8f79",
+      "project_inputs": {
+        "suite/research/s4_radix_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_radix_20261213/lakefile.toml": "4705acbe6cf3c4edb82c720c606c008b28f2e9cb06ce051199b2179075b7990c"
+      },
+      "requested": [
+        "Radix.compress",
+        "Radix.cover"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Radix.compress",
+        "Radix.cover"
+      ]
     }
   }
 }
