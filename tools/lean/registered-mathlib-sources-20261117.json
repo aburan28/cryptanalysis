@@ -82,6 +82,60 @@
         "selected_height_ratio_lower_bound"
       ]
     },
+    "research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean": {
+      "sha256": "d8183dd04804147ded3c450bf92180b93252be9ae5cd7b3850564c216ad5e08e",
+      "project_inputs": {
+        "research/prime_field_qq_prym_relations_20261212/lean/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "research/prime_field_qq_prym_relations_20261212/lean/lakefile.toml": "8c9438222d2584501bccf96d587a1c91fc989a43fd802401ffc0a81ddea5e6a4"
+      },
+      "requested": [
+        "quadratic_quotient_roots",
+        "qq_horner_remainder_eval",
+        "qq_horner_step_identity",
+        "same_sign_distinct_iff",
+        "same_sign_tangent_iff",
+        "discriminant_delta_iff",
+        "opposite_sign_linear_iff",
+        "opposite_sign_gcd_necessity",
+        "opposite_sign_recover_m_nonzero",
+        "opposite_sign_recover_m_zero_ah_nonzero",
+        "opposite_sign_swap_symmetry",
+        "pseudo_div_common_root_iff",
+        "cubic_parabola_target_quotient_identity",
+        "cubic_quotient_horner_step_identity",
+        "three_distinct_roots_quadratic_zero_iff",
+        "cubic_d3_linear_w_elimination",
+        "bielliptic_g2_deck_norm_identity",
+        "twisted_bielliptic_g2_deck_norm_identity",
+        "bielliptic_g3_line_pushforward_identity",
+        "dual_projection_kernel_invariance",
+        "prym_gluing_parasitic_constraint_iff"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "PrimeQqPrymRelations.quadratic_quotient_roots",
+        "PrimeQqPrymRelations.qq_horner_remainder_eval",
+        "PrimeQqPrymRelations.qq_horner_step_identity",
+        "PrimeQqPrymRelations.same_sign_distinct_iff",
+        "PrimeQqPrymRelations.same_sign_tangent_iff",
+        "PrimeQqPrymRelations.discriminant_delta_iff",
+        "PrimeQqPrymRelations.opposite_sign_linear_iff",
+        "PrimeQqPrymRelations.opposite_sign_gcd_necessity",
+        "PrimeQqPrymRelations.opposite_sign_recover_m_nonzero",
+        "PrimeQqPrymRelations.opposite_sign_recover_m_zero_ah_nonzero",
+        "PrimeQqPrymRelations.opposite_sign_swap_symmetry",
+        "PrimeQqPrymRelations.pseudo_div_common_root_iff",
+        "PrimeQqPrymRelations.cubic_parabola_target_quotient_identity",
+        "PrimeQqPrymRelations.cubic_quotient_horner_step_identity",
+        "PrimeQqPrymRelations.three_distinct_roots_quadratic_zero_iff",
+        "PrimeQqPrymRelations.cubic_d3_linear_w_elimination",
+        "PrimeQqPrymRelations.bielliptic_g2_deck_norm_identity",
+        "PrimeQqPrymRelations.twisted_bielliptic_g2_deck_norm_identity",
+        "PrimeQqPrymRelations.bielliptic_g3_line_pushforward_identity",
+        "PrimeQqPrymRelations.dual_projection_kernel_invariance",
+        "PrimeQqPrymRelations.prym_gluing_parasitic_constraint_iff"
+      ]
+    },
     "suite/research/s4_grid_gap_20261212/GridGap.lean": {
       "sha256": "a9df9925c55085f7da46fa8beb24b711f0015ca85aaaa6575eddcf42972d8b26",
       "project_inputs": {

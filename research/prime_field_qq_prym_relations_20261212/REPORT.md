@@ -38,7 +38,7 @@ Queried `/srv/research-kb/data/catalog.sqlite` via `kbserve.py` and audited prim
 
 ## 3. Mathematical Results & Kernel-Checked Lean 4 Proof Map
 
-All 20 algebraic equivalence, tangent-completeness, pseudo-division, cubic-quotient $m=3$, deck-norm, dual-projection, and parasitic Prym-annihilation theorems are formalized in `research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean` and verified with Lean `4.29.0-rc8` (`0` `sorry`, `0` custom axioms; `lean-receipt.json` SHA-256 `d8183dd04804147ded3c450bf92180b93252be9ae5cd7b3850564c216ad5e08e`) `[pcc:unverified]`.
+All 21 algebraic equivalence, tangent-completeness, pseudo-division, cubic-quotient $m=3$, deck-norm, dual-projection, and parasitic Prym-annihilation theorems are formalized in `research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean` and verified with Lean `4.35.0-rc4` (`0` `sorry`, `0` custom axioms; `PrimeQqPrymRelations.lean` SHA-256 `d8183dd04804147ded3c450bf92180b93252be9ae5cd7b3850564c216ad5e08e`) `[pcc:unverified]`.
 
 ### 3.1 Quadratic-Quotient Horner-GCD ($m = 2$)
 
@@ -61,7 +61,7 @@ Reducing $h(T) \equiv R_2 T^2 + R_1 T + R_0 \pmod{Q_{u,w}(T)}$ once in $(\mathbb
 | --- | --- | --- |
 | `quadratic_quotient_roots`, `qq_horner_remainder_eval`, `qq_horner_step_identity` | Exact Horner step and remainder evaluation at roots of $Q_m(T)$ | `{propext, Classical.choice, Quot.sound}` |
 | `same_sign_distinct_iff`, `same_sign_tangent_iff`, `discriminant_delta_iff` | Necessary & sufficient GCD criteria for distinct and tangent $x=z$ witnesses | `{propext, Classical.choice, Quot.sound}` |
-| `opposite_sign_necessity`, `opposite_sign_sufficiency_m_ne_zero`, `opposite_sign_sufficiency_m_zero_a_ne_zero`, `opposite_sign_sufficiency_m_zero_a_zero` | Complete characterization of joint $(+,-)/(-,+)$ secant witnesses including $m=0$ and $A_h(0)=0$ | `{propext, Classical.choice, Quot.sound}` |
+| `opposite_sign_linear_iff`, `opposite_sign_gcd_necessity`, `opposite_sign_recover_m_nonzero`, `opposite_sign_recover_m_zero_ah_nonzero`, `opposite_sign_swap_symmetry` | Complete characterization of joint $(+,-)/(-,+)$ secant witnesses including $m=0$, $A_h(0) \ne 0$, and swap symmetry | `{propext, Classical.choice, Quot.sound}` |
 | `pseudo_div_common_root_iff` | Common-root invariance under non-zero scalar pseudo-remainder steps | `{propext, Classical.choice, Quot.sound}` |
 | `cubic_parabola_target_quotient_identity`, `cubic_quotient_horner_step_identity`, `three_distinct_roots_quadratic_zero_iff`, `cubic_d3_linear_w_elimination` | $m=3$ monic cubic quotient $Q_{u,w}(X)$, cubic Horner step, 3-root vanishing iff $E_2=E_1=E_0=0$, and $d=3$ linear $w$ elimination | `{propext, Classical.choice, Quot.sound}` |
 | `bielliptic_g2_deck_norm_identity`, `twisted_bielliptic_g2_deck_norm_identity`, `bielliptic_g3_line_pushforward_identity` | Deck-norm collapse of untwisted/twisted $g=2$ covers and $g=3$ quartic lines into principal divisors on $E$ | `{propext, Classical.choice, Quot.sound}` |
