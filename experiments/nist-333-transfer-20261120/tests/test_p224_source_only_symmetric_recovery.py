@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -46,6 +47,24 @@ def valid_transcript():
         lines.append(f"ROOT[{root}]={values}")
     lines.extend(["__ROOT_COUNT__", "2", "__SOLVER_OK__"])
     return "\n".join(lines) + "\n"
+
+
+def test_matching_grade_cannot_restore_blinding(tmp_path):
+    grade = {
+        "format": "nist-p224-interpolation-destination-orientation-v1",
+        "curve": "P-224",
+        "standing": "producer-unverified",
+        "checks": {"synthetic": True},
+        "orientation": {"selected_divisor_sha256": {recovery.TARGET: "synthetic"}},
+    }
+    (tmp_path / "p224_interpolation_destination_orientation.json").write_text(
+        json.dumps(grade)
+    )
+    result = recovery.post_selection_grade(tmp_path, "synthetic")
+    assert result["selected_digest_agrees"]
+    assert result["operator_saw_expected_digest_before_selection"]
+    assert result["blind_holdout"] is False
+    assert "opened_after_selection" not in result
 
 
 def test_frozen_source_only_inputs_are_hash_bound():

@@ -4,7 +4,7 @@
 The producer has three stages:
 
 ``emit``
-    Rebuild the held-out target and translated-neighbor Tian systems from
+    Rebuild the regression target and translated-neighbor Tian systems from
     source coordinates and write fresh symmetric Julia/Nemo programs.
 ``run``
     Execute those programs under an explicitly supplied Julia project.
@@ -877,7 +877,10 @@ def post_selection_grade(artifacts_dir: Path, selected_digest: str):
         "artifact_sha256": sha256(path),
         "expected_selected_divisor_sha256": expected,
         "selected_digest_agrees": selected_digest == expected,
-        "opened_after_selection": True,
+        # The operator saw this fixture's expected digest before the first run.
+        # The call order in verify() cannot establish independent blinding.
+        "operator_saw_expected_digest_before_selection": True,
+        "blind_holdout": False,
     }
 
 
@@ -1034,7 +1037,7 @@ def verify(
         "curve": "P-224",
         "standing": "producer-unverified",
         "scope": (
-            "one held-out source-coordinate symmetric Tian recovery and anchored "
+            "one unblinded source-coordinate symmetric Tian regression and anchored "
             "sign selection; no rational global formula, second generic fixture, "
             "remaining exceptional atlas, transpose, composition, retraction, "
             "P-256 completion, complexity reduction, or speed claim"
@@ -1062,7 +1065,8 @@ def verify(
         "mutation_controls": mutations,
         "checks": checks,
         "measured_wall_seconds": time.perf_counter() - started,
-        "source_only_symmetric_recovery_verified": all(checks.values()),
+        "regression_checks_passed": all(checks.values()),
+        "source_only_symmetric_recovery_verified": False,
         "global_source_map_verified": False,
         "global_exceptional_atlas_verified": False,
         "polarized_dual_composition_verified": False,
