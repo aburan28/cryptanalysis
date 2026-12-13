@@ -34,7 +34,12 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 7)
+        self.assertEqual(len(rows), 8)
+        displacement = rows['suite/research/s4_grid_relations_20261212/GridDisplacement.lean']
+        self.assertEqual(displacement['role'], 'mathlib-proof')
+        self.assertEqual(displacement['native_names'], [
+            'GridDisplacement.schur', 'GridDisplacement.annihilate', 'GridDisplacement.recycle',
+        ])
         profile = rows['suite/research/s4_rank_profile_20261212/OrderedProfile.lean']
         self.assertEqual(profile['role'], 'mathlib-proof')
         self.assertEqual(profile['native_names'], [
