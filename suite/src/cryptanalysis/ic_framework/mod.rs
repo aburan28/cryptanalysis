@@ -82,6 +82,7 @@ pub mod rep_join;
 pub mod solvers;
 pub mod stages;
 pub(crate) mod u32_reciprocal;
+pub mod window_lattice;
 
 use std::time::Instant;
 

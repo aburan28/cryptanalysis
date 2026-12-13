@@ -547,7 +547,7 @@ impl<'i> LiftBoundedOracle<'i> {
     /// not the relation), only which lift reports them, and with the naive
     /// one first `lift_exact_certified_naive` counts exactly the certified
     /// relations `shift = 0` would also have found.
-    fn shifts(&self) -> Vec<[i64; 6]> {
+    pub(crate) fn shifts(&self) -> Vec<[i64; 6]> {
         let j = self.shift;
         let range = || -j..=j;
         let mut out = vec![NO_SHIFT];
@@ -570,7 +570,13 @@ impl<'i> LiftBoundedOracle<'i> {
         out
     }
 
-    fn lifts(&self, r: PrimePoint, p1: PrimePoint, p2: PrimePoint, s: &[i64; 6]) -> [LiftZ; 3] {
+    pub(crate) fn lifts(
+        &self,
+        r: PrimePoint,
+        p1: PrimePoint,
+        p2: PrimePoint,
+        s: &[i64; 6],
+    ) -> [LiftZ; 3] {
         let p = self.p();
         [
             LiftZ::of(r, p, s[0], s[1]),
@@ -599,7 +605,7 @@ impl<'i> LiftBoundedOracle<'i> {
     }
 
     /// Exact certification of `c_1 P̂_1 + c_2 P̂_2 = R̂` in `Ê(Q)`.
-    fn holds_exactly(&mut self, lifts: &[LiftZ; 3], c1: i32, c2: i32) -> bool {
+    pub(crate) fn holds_exactly(&mut self, lifts: &[LiftZ; 3], c1: i32, c2: i32) -> bool {
         let started = Instant::now();
         self.exact_checks += 1;
         let ok = match RatCurve::through(lifts) {
@@ -627,7 +633,7 @@ impl<'i> LiftBoundedOracle<'i> {
     /// Confirm one cell at one lift: the remaining sieve primes, then the
     /// exact certificate.  `skip` is the auxiliary prime already used as
     /// the first sieve, if any.
-    fn confirm_at(
+    pub(crate) fn confirm_at(
         &mut self,
         lifts: &[LiftZ; 3],
         c1: i32,
