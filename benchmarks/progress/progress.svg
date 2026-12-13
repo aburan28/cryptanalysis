@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="6026" viewBox="0 0 900 6026" font-family="Helvetica, Arial, sans-serif" font-size="12">
 <rect width="900" height="6026" fill="white"/>
 <text x="60" y="30" font-size="18" font-weight="bold">Benchmark progress: cryptanalysis</text>
-<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 78, invalid 47, censored 14.</text>
+<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 79, invalid 47, censored 14.</text>
 <text x="60" y="67" fill="#a03030">5 historical measured records excluded from comparisons; see PROGRESS.md.</text>
 <text x="60" y="84" font-weight="bold">Cumulative gain vs first record, unit S (derived, %)</text>
 <rect x="60" y="94" width="560" height="220" fill="none" stroke="#999"/>
@@ -386,15 +386,15 @@
 <text x="60" y="1864" font-weight="bold">Series in unit count: gain vs first record (derived, %)</text>
 <rect x="60" y="1874" width="560" height="220" fill="none" stroke="#999"/>
 <line x1="60" y1="2094.0" x2="620" y2="2094.0" stroke="#eee"/>
-<text x="54" y="2098.0" text-anchor="end" fill="#555">-6.3</text>
+<text x="54" y="2098.0" text-anchor="end" fill="#555">-7.76</text>
 <line x1="60" y1="2039.0" x2="620" y2="2039.0" stroke="#eee"/>
-<text x="54" y="2043.0" text-anchor="end" fill="#555">12.6</text>
+<text x="54" y="2043.0" text-anchor="end" fill="#555">15.5</text>
 <line x1="60" y1="1984.0" x2="620" y2="1984.0" stroke="#eee"/>
-<text x="54" y="1988.0" text-anchor="end" fill="#555">31.5</text>
+<text x="54" y="1988.0" text-anchor="end" fill="#555">38.8</text>
 <line x1="60" y1="1929.0" x2="620" y2="1929.0" stroke="#eee"/>
-<text x="54" y="1933.0" text-anchor="end" fill="#555">50.4</text>
+<text x="54" y="1933.0" text-anchor="end" fill="#555">62</text>
 <line x1="60" y1="1874.0" x2="620" y2="1874.0" stroke="#eee"/>
-<text x="54" y="1878.0" text-anchor="end" fill="#555">69.3</text>
+<text x="54" y="1878.0" text-anchor="end" fill="#555">85.3</text>
 <text x="60.0" y="2110" text-anchor="middle" fill="#555">2026-12-12</text>
 <text x="246.7" y="2110" text-anchor="middle" fill="#555">2026-12-13</text>
 <text x="433.3" y="2110" text-anchor="middle" fill="#555">2026-12-13</text>
@@ -485,9 +485,10 @@
 <text x="650" y="2528">kernel:prime_field_pqnd_next · ste</text>
 <rect x="636" y="2535" width="10" height="10" fill="#637bad"/>
 <text x="650" y="2544">kernel:s4-grid-closure-fp23-w14 · </text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="340.0,2075.7 340.0,1892.3"/>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="340.0,2075.7 340.0,1926.8 340.0,1892.3"/>
 <circle cx="340.0" cy="2075.7" r="4" fill="#aa8b5b"><title>20261213T0209Z-s4-grid-structured: 1.178e+07 count (n=1)</title></circle>
-<circle cx="340.0" cy="1892.3" r="4" fill="#aa8b5b"><title>20261213T0211Z-s4-grid-selected: 4.359e+06 count (n=1)</title></circle>
+<circle cx="340.0" cy="1926.8" r="4" fill="#aa8b5b"><title>20261213T0211Z-s4-grid-selected: 4.359e+06 count (n=1)</title></circle>
+<circle cx="340.0" cy="1892.3" r="4" fill="#aa8b5b"><title>20261213T0226Z-s4-grid-boundary: 2.644e+06 count (n=1)</title></circle>
 <rect x="636" y="2551" width="10" height="10" fill="#aa8b5b"/>
 <text x="650" y="2560">kernel:s4-grid-maximal-fp101-w20 ·</text>
 <rect x="636" y="2567" width="10" height="10" fill="#93a1a4"/>
