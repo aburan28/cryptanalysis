@@ -139,7 +139,9 @@ The program computes the reference zero set by exhaustive enumeration outside th
 
 ### Lean proof map
 
-Use Lean 4.35.0 and Mathlib `cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`, as pinned by crypto-lean `d3eb3b2a661637f7ee708cb247935cafb0fb10e6`. From a prepared checkout at that revision, run `lake env lean /absolute/path/to/SharedGrid.lean`. The declarations are in namespace `SharedGrid`.
+The local check used Lean 4.35.0 and Mathlib `cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`, as pinned by crypto-lean `d3eb3b2a661637f7ee708cb247935cafb0fb10e6`. From a prepared checkout at that revision, run `lake env lean /absolute/path/to/SharedGrid.lean`. The declarations are in namespace `SharedGrid`.
+
+The repository's separate corpus check uses its shared Lean 4.35.0-rc4 environment. The adjacent `lean-toolchain` and `lakefile.toml` pin that environment. The [registry](../../../tools/lean/registered-mathlib-sources-20261117.json) binds the source, project hashes and four printed declarations. The local axiom log is from the stable toolchain.
 
 | Declaration | Scope |
 | --- | --- |
