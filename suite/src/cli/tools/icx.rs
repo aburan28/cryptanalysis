@@ -21,6 +21,7 @@
 //! Every subcommand supports `--json` for a machine-readable report carrying a
 //! provenance block (binary hash, git commit, host, dispatched field backend).
 
+mod isogeny_class;
 mod summation_gb;
 
 use std::path::{Path, PathBuf};
@@ -61,6 +62,10 @@ pub struct Cli {
 enum Action {
     /// Compute the reduced lex S4 basis and field counts on a shared domain.
     SummationGb(summation_gb::SummationGbArgs),
+    /// Horizontal ℓ-isogeny class of a prime-field curve: verified
+    /// neighbours, transported instance, model census, exact yield
+    /// identity and the `ic bench --prime-curve` manifest.
+    IsogenyClass(isogeny_class::IsogenyClassArgs),
     /// Solve on an exact Certicom curve with rho, BSGS, or index calculus.
     Solve(crate::cryptanalysis::certicom_dlp_cli::SolveArgs),
     /// List catalog curves, optionally filtered by field family.
@@ -587,6 +592,7 @@ fn round2(x: f64) -> f64 {
 fn display(report: &Value) {
     match report["operation"].as_str() {
         Some("summation-gb") => summation_gb::display(report),
+        Some("isogeny-class") => isogeny_class::display(report),
         Some("solve") => crate::cryptanalysis::certicom_dlp_cli::display(report),
         Some("list") => {
             println!(
@@ -1042,6 +1048,17 @@ fn update_cmd(args: &UpdateArgs) -> Result<Value, String> {
 fn execute(cli: &Cli) -> Result<Value, String> {
     match &cli.command {
         Some(Action::SummationGb(a)) => summation_gb::run(a),
+        Some(Action::IsogenyClass(a)) => {
+            let report = isogeny_class::run(a)?;
+            if let Some(path) = &a.out {
+                std::fs::write(
+                    path,
+                    serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?,
+                )
+                .map_err(|e| format!("{}: {e}", path.display()))?;
+            }
+            Ok(report)
+        }
         Some(Action::Solve(a)) => crate::cryptanalysis::certicom_dlp_cli::run(a),
         Some(Action::List(a)) => list(a),
         Some(Action::Inspect(a)) => inspect(&a.curve),

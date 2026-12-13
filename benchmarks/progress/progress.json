@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261212T0550Z-fixed-m-coordinate-rho",
+  "latest_record": "20261212T2217Z-isogeny-pullback-lead-phase1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 47,
-    "measured": 71,
+    "measured": 72,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -5167,6 +5167,178 @@
       ],
       "problem": "ic:genus3-fold-picard",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 0.902,
+      "latest": 0.902,
+      "latest_derived": {},
+      "metric": "hit_rate_ratio_lead_over_baseline_p16_m2",
+      "points": [
+        {
+          "commit": "64b5c9ace8e3",
+          "date": "2026-12-12",
+          "derived": {},
+          "n": 6,
+          "record": "20261212T2217Z-isogeny-pullback-lead-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.824,
+            0.987
+          ],
+          "summary": "isogeny-pullback vs prime-abscissa, phase 1: S ratio baseline/lead 0.72-0.78 (m=2), 0.59-0.64 (m=3); hit-rate ratio 0.90, 0.94 at m=2; registry gate FAIL; raw upload blocked (no aws CLI) [pcc:unverified]",
+          "value": 0.902
+        }
+      ],
+      "problem": "ic:isogeny-pullback-lead-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.937,
+      "latest": 0.937,
+      "latest_derived": {},
+      "metric": "hit_rate_ratio_lead_over_baseline_p18_m2",
+      "points": [
+        {
+          "commit": "64b5c9ace8e3",
+          "date": "2026-12-12",
+          "derived": {},
+          "n": 6,
+          "record": "20261212T2217Z-isogeny-pullback-lead-phase1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.85,
+            1.029
+          ],
+          "summary": "isogeny-pullback vs prime-abscissa, phase 1: S ratio baseline/lead 0.72-0.78 (m=2), 0.59-0.64 (m=3); hit-rate ratio 0.90, 0.94 at m=2; registry gate FAIL; raw upload blocked (no aws CLI) [pcc:unverified]",
+          "value": 0.937
+        }
+      ],
+      "problem": "ic:isogeny-pullback-lead-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.7167106901620786,
+      "latest": 0.7167106901620786,
+      "latest_derived": {
+        "value_over_reference": 0.070431
+      },
+      "metric": "s_ratio_baseline_over_lead_p16_m2",
+      "points": [
+        {
+          "commit": "64b5c9ace8e3",
+          "date": "2026-12-12",
+          "derived": {
+            "value_over_reference": 0.070431
+          },
+          "n": 6,
+          "record": "20261212T2217Z-isogeny-pullback-lead-phase1",
+          "reference": 10.176,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.6922480763600359,
+            0.7437125013316143
+          ],
+          "summary": "isogeny-pullback vs prime-abscissa, phase 1: S ratio baseline/lead 0.72-0.78 (m=2), 0.59-0.64 (m=3); hit-rate ratio 0.90, 0.94 at m=2; registry gate FAIL; raw upload blocked (no aws CLI) [pcc:unverified]",
+          "value": 0.7167106901620786
+        }
+      ],
+      "problem": "ic:isogeny-pullback-lead-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.5904166708262374,
+      "latest": 0.5904166708262374,
+      "latest_derived": {
+        "value_over_reference": 0.058021
+      },
+      "metric": "s_ratio_baseline_over_lead_p16_m3",
+      "points": [
+        {
+          "commit": "64b5c9ace8e3",
+          "date": "2026-12-12",
+          "derived": {
+            "value_over_reference": 0.058021
+          },
+          "n": 6,
+          "record": "20261212T2217Z-isogeny-pullback-lead-phase1",
+          "reference": 10.176,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.5578616337983824,
+            0.6247855760119012
+          ],
+          "summary": "isogeny-pullback vs prime-abscissa, phase 1: S ratio baseline/lead 0.72-0.78 (m=2), 0.59-0.64 (m=3); hit-rate ratio 0.90, 0.94 at m=2; registry gate FAIL; raw upload blocked (no aws CLI) [pcc:unverified]",
+          "value": 0.5904166708262374
+        }
+      ],
+      "problem": "ic:isogeny-pullback-lead-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.7838726372315229,
+      "latest": 0.7838726372315229,
+      "latest_derived": {
+        "value_over_reference": 0.061485
+      },
+      "metric": "s_ratio_baseline_over_lead_p18_m2",
+      "points": [
+        {
+          "commit": "64b5c9ace8e3",
+          "date": "2026-12-12",
+          "derived": {
+            "value_over_reference": 0.061485
+          },
+          "n": 6,
+          "record": "20261212T2217Z-isogeny-pullback-lead-phase1",
+          "reference": 12.749,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.7623865453501358,
+            0.8039033062728903
+          ],
+          "summary": "isogeny-pullback vs prime-abscissa, phase 1: S ratio baseline/lead 0.72-0.78 (m=2), 0.59-0.64 (m=3); hit-rate ratio 0.90, 0.94 at m=2; registry gate FAIL; raw upload blocked (no aws CLI) [pcc:unverified]",
+          "value": 0.7838726372315229
+        }
+      ],
+      "problem": "ic:isogeny-pullback-lead-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.6349789102809278,
+      "latest": 0.6349789102809278,
+      "latest_derived": {
+        "value_over_reference": 0.049806
+      },
+      "metric": "s_ratio_baseline_over_lead_p18_m3",
+      "points": [
+        {
+          "commit": "64b5c9ace8e3",
+          "date": "2026-12-12",
+          "derived": {
+            "value_over_reference": 0.049806
+          },
+          "n": 6,
+          "record": "20261212T2217Z-isogeny-pullback-lead-phase1",
+          "reference": 12.749,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.6116609139059794,
+            0.666527737118509
+          ],
+          "summary": "isogeny-pullback vs prime-abscissa, phase 1: S ratio baseline/lead 0.72-0.78 (m=2), 0.59-0.64 (m=3); hit-rate ratio 0.90, 0.94 at m=2; registry gate FAIL; raw upload blocked (no aws CLI) [pcc:unverified]",
+          "value": 0.6349789102809278
+        }
+      ],
+      "problem": "ic:isogeny-pullback-lead-phase1",
+      "unit": "ratio"
     },
     {
       "better": "lower",
