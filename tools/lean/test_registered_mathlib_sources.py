@@ -34,7 +34,12 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 11)
+        self.assertEqual(len(rows), 12)
+        prym = rows['research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean']
+        self.assertEqual(prym['role'], 'mathlib-proof')
+        self.assertEqual(len(prym['native_names']), 21)
+        self.assertEqual(prym['native_names'][0], 'PrimeQqPrymRelations.quadratic_quotient_roots')
+        self.assertEqual(prym['native_names'][-1], 'PrimeQqPrymRelations.prym_gluing_parasitic_constraint_iff')
         gap = rows['suite/research/s4_grid_gap_20261212/GridGap.lean']
         self.assertEqual(gap['role'], 'mathlib-proof')
         self.assertEqual(gap['native_names'], [
