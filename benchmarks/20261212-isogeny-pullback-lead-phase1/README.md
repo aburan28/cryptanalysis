@@ -3,7 +3,7 @@
 Record: [`../records/20261212T2217Z-isogeny-pullback-lead-phase1.json`](../records/20261212T2217Z-isogeny-pullback-lead-phase1.json).
 Study, protocol, seed manifest and the full class census: workspace
 `docs/notes/isogeny-factor-base-yield-20261212/` (PR #733); instrument
-cryptanalysis PR #2721 (`64b5c9ace`). Claim `PCC-20261212-161f75`
+cryptanalysis PR #2721 (`64b5c9ace`). Claim `PCC-20261212-bfea54`
 (recompute proof: [`validation/validator_report.json`](validation/validator_report.json),
 written by an independent validator with its own code
 [`validation/validate.py`](validation/validate.py); every headline
@@ -34,9 +34,10 @@ the matched rho on that same `Q`), checks `[k]G = Q` again with its own
 arithmetic, and `--exhaust` runs every nonzero scalar of the 10-bit
 P-256-shaped control curve (p = 1019, n = 977, ℓ = 13, size 24, m = 2,
 16 rho runs per query) through both arms: 976/976 scalars solved by each arm (0 failures); geometric-mean S 54.7 (baseline) vs 80.0 (lead), 15.9 vs 23.3 over the same-target matched rho, S ratio baseline/lead 0.683, hit rate 0.73 vs 0.69, 314 s wall, binary sha256 6a80f3b8…
-(`validation/eval_point_exhaustive.json`). Research-gate status of the claim:
-see `docs/ACTIVE.md`, "Blocked / questions" (the claim was minted before the
-evaluator existed).
+(`validation/eval_point_exhaustive.json`). The claim `PCC-20261212-bfea54` pins this script and the exhaustive record
+(attestation proofs) beside the validator report; it supersedes the
+withdrawn, never-merged `PCC-20261212-161f75` / `-de86d1` (branch commit
+`31bd6196b`; withdrawn with the owner's approval, 2026-12-12).
 
 Files: `SUMMARY.md`, `verdict.json` (runner output), `lead-sweep-phase1.svg|png`
 (paired repeats, PNG a 64-colour palette under the store threshold),
