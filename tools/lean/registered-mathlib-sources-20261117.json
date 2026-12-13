@@ -303,6 +303,28 @@
         "Radix.compress",
         "Radix.cover"
       ]
+    },
+    "suite/research/s4_lower_20261213/Lower.lean": {
+      "sha256": "633d88ea91391918f99e434f2d0437fef4134a8a31bc5dc5ad2a483f1f9971e9",
+      "project_inputs": {
+        "suite/research/s4_lower_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_lower_20261213/lakefile.toml": "736ab091dcd0b07694a51f4b7f4f2cc0041540103561edc39dc3ef424e381555"
+      },
+      "requested": [
+        "GridLower.specialize",
+        "GridLower.expand",
+        "GridLower.discriminant",
+        "GridLower.completeSquare",
+        "GridLower.size"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridLower.specialize",
+        "GridLower.expand",
+        "GridLower.discriminant",
+        "GridLower.completeSquare",
+        "GridLower.size"
+      ]
     }
   }
 }
