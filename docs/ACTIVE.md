@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Classify the sharp defect gap for cubic multiset grids in all characteristics (Codex, started 2026-12-12, branch research/s4-grid-gap-20261212, PR #2737)
+- [x] Classify the sharp defect gap for cubic multiset grids in all characteristics (Codex, started 2026-12-12, branch research/s4-grid-gap-20261212, PR #2737)
 - [x] Compute the original grevlex profile by degree blocks with arbitrary quartic defect (Codex, started 2026-12-12, branch research/s4-grid-blocks-20261212, PR #2734)
 - [x] Compute the boundary of the cubic multiset grid directly and test rank-sensitive extensions in Rust (Codex, started 2026-12-12, branch research/s4-grid-boundary-20261212, PR #2733)
 - [x] Construct direct quartic grid relations and measure defect-sensitive costs in Rust (Codex, started 2026-12-12, branch research/s4-grid-relations-20261212, PR #2730)
