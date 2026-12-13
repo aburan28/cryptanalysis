@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Extend `challenges/ecc/validate.py` to the extension-field families and correct the 18 records whose `subgroup_order`/`cofactor` are not `ord(G)` and `#E/ord(G)`: the gate scans only the 97 prime-field short-Weierstrass records (`validate.py:118`), leaving 166 of 263 ungated while `verification: scalar-annihilation` is written unconditionally; 18 of the 54 small extension records are wrong, 17 of them passing `[n]G = O` because `ord(G)` divides the recorded value, and the `open`-tier `f3-supersingular-n32` publishes 2^51 where `ord(G) = 21523360` (Claude Code, started 2026-12-13, branch claude/ecc-subgroup-order-gate-20261213)
 - [x] Measure whether the lift window pays: run the `lift-bounded` oracle at `shift=1` (729 prescribed lifts per candidate instead of 1) under the trunk lead-sweep protocol, paired against the recorded `shift=0` phase-1 census on the same fields and seeds, with a new `lift_exact_certified_naive` counter splitting the window's new exact lifts from the naive ones; preregistered prediction and kill in the lead spec (Claude Code, started 2026-12-13, branch claude/lift-window-179712948523800)
 - [x] Classify the sharp defect gap for cubic multiset grids in all characteristics (Codex, started 2026-12-12, branch research/s4-grid-gap-20261212, PR #2737)
 - [x] Compute the original grevlex profile by degree blocks with arbitrary quartic defect (Codex, started 2026-12-12, branch research/s4-grid-blocks-20261212, PR #2734)
