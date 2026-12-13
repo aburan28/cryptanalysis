@@ -1,28 +1,35 @@
-# Resume: cryptanalysis @ claude/focused-faraday-kdx3qw
+# Resume: cryptanalysis @ research/prime-field-qq-secant-prym-20261212
 
 ## Goal
-Make point lifting a possibility for relation finding in index calculus (owner, 2026-12-12): express rational point lifting (xedni mechanism) as an `ic bench` decomposition oracle so it runs under the trunk lead-sweep protocol (`workspace:docs/lead-testing/PROTOCOL.md`) against the fixed `prime-abscissa + mitm` baseline on the pinned fields at m = 2..9, and measure its relation yield and its ceiling. Draft PR #2723 (this repo), trunk PR workspace#739. Toy and public roster instances only. Every number `[pcc:unverified]`.
+Assess existing prime-field ECDLP index-calculus relation-finding leads across the `isogeny-labs` repositories (explicitly evaluating Prym varieties and gluing for relation diversity/cost) and resolve the algebraic point-decomposition relation-solving bottleneck by implementing a non-enumerative quadratic-quotient Horner-GCD (`qq-horner-gcd`) split-graph secant solver in Rust (`suite/src/cryptanalysis/prime_qq_prym_relations.rs`, `ca-icx qq-prym-relations`), paired with Prym pushforward/dual-projection empirical controls, `d=3..6` prospective fresh-cell evaluation, a coordinate-only end-to-end DLP evaluator (`eval_point(E, G, Q)`), and Lean 4 equivalence and deck-norm proofs. Draft PR #2736. Public toy and historical benchmark curves only. Every empirical figure `[pcc:unverified]`.
 
 ## Lead / hypothesis
-Trunk lead specs `workspace:docs/lead-testing/leads/LIFT-01-bounded-point-lifting.json` (lift arm) and `LIFT-01c-bounded-modp-control.json` (finite-field ceiling). A relation over Q on the lift curve reduces to the same bounded relation modulo p, so the lift arm cannot return a relation the control misses; the measured quantity is the lift realization rate (`lift_exact_certified / lift_candidates`) and the cost ratio to the baseline. Prediction (JKSST conditional obstruction): realization rate 0 at every m on both phase-1 instances.
+1. **Split-graph `qq-horner-gcd` solver (`LEAD-ICP-split-graph-secant-presentation`, `source:abae5c25dda31ef721a7d9e56490c7c3`):** Existing December SOTA (`degree-preserving-four-branch-sharing`, `suite/src/cryptanalysis/prime_split_graph.rs`) shares only the `(g1, g2)` F4 basis and still spends ~96.5% of field ops in four per-branch 3-variable F4 + FGLM solves `[pcc:unverified]`. Dividing `h(T)` once by `Q_m(T) = T^2 - u(m)T + v(m)` in `F_p[m][T]` (`deg_m <= 2d-2`) yields shared remainder `A_h(m) T + B_h(m)` across all four sign branches, reducing both same-sign branches and the symmetric opposite-sign pair `(+,-)/(-,+)` to low-degree univariate GCDs in `F_p[m]` without F4, FGLM, or any factor-base point-list scan. Hypothesis: 0 root/witness/rank mismatches across all 972 historical runs + 26 capped `fp127-d5` systems + 6 fresh `d=3..6` cells, >=5x lower `charged_field_ops` than `degree-preserving-four-branch-sharing` on `candidate` for `d>=3`, genuine split-graph polynomial degree advantage (`2d-2` vs `4d-2`) over matched-size nongraph controls (`low-x`, `hash-x`), and no order reversal across `w in {0, 0.1, 1}` `[pcc:unverified]`.
+2. **Prym / gluing relation leads (`LEAD-ICP-prym-witness-relation-diversity`, `source:f9f01a817cfa22a0c5c46b2691b9bcc6`; `DEC-20261027-918bc2`, `source:2c48fd23c333734e38d5b2fdece750de`; `IDEA-20260902-a0ed78`, `source:2a14bb2345bf3f0c0f1631051d10ab65`; `IDEA-20260905-0e0982`, `source:c41f9901ba78d281d79ba794c02eede5`; `LEAD-TRF-same-field-genus-g-embedding`, `source:53301a85dd7730cfd82045552a5579c1`):** Ambient prime-field `E -> J(C)` transfers suffer `#J(C)(F_p) = Theta(p^g)` Tate order inflation; relative bielliptic genus-2 and genus-3 plane-quartic Prym pushforwards reduce by deck norm to quadratic-residue-restricted relations on `E(F_p)` (~50% target QR-lift miss + subset-interpolation witness multiplicity collapse, zero rank increase over direct `E(F_p)` relations); and Frey-Kani `(2,2)` dual projections `(f_{1*}, f_{2*})` produce identical integer relation matrices `M^{(1)} = M^{(2)}` (`delta_rank = 0`) on disjoint factor-base unknowns.
 
 ## Spec
-Oracle `lift-bounded` in `suite/src/cryptanalysis/ic_framework/lift_bounded.rs`: pairs of base abscissae, signed coefficients |c1| + |c2| = m, lifts x + p u, y + p v with u, v in [-J, J] (`shift`), lift curve y^2 = x^3 + a2 x^2 + a4 x + a6 through the three lifted points, sieve modulo 2^61-1 and 2^62-57, exact BigRational certificate, reduction re-check. Parameters `m`, `mode=lift|modp`, `sieve=p|aux`, `shift=0..2`. Registered in `ic bench --list` and the prime runner. Unit tests: 6 (planted exact lifts at J = 0 and J = 1, negative-ordinate window, sieve agreement, parameter rejection).
+- Frozen protocol, predictions, and seed manifest:
+  - `research/prime_field_qq_prym_relations_20261212/PROTOCOL.json`
+  - `research/prime_field_qq_prym_relations_20261212/PREDICTIONS.md`
+  - `research/prime_field_qq_prym_relations_20261212/SEEDS.json`
+- Native Rust implementation: `suite/src/cryptanalysis/prime_qq_prym_relations.rs`, wired into `suite/src/cryptanalysis/mod.rs` and `ca-icx qq-prym-relations` (`suite/src/cli/tools/icx.rs`), plus unit tests and coordinate-only `eval_point(E, G, Q)` wrapper `research/prime_field_qq_prym_relations_20261212/validation/eval_point.py`.
+- Formal Lean 4 proof: `research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean` with pinned `lean-toolchain` and `lean-receipt.json`.
 
 ## State
-Done: oracle (f8bc72453, e0d6d0e4d), phase-1 sweeps of LIFT-01 / LIFT-01c (FAIL / FAIL: 2 exact lifts of 112,320 bounded relations at 16 bits, 0 of 280,991 at 18 bits, all m = 2; control 8-14x the baseline at m = 2), trunk note with graph and PDF, results-index record, bench record 20261213T0041Z-lift-bounded-oracle-phase1 (closed), pcc claim PCC-20261213-8836e4, session logs, ACTIVE ticked. Remaining: push, PR bodies, mark #2723 and workspace #739 ready, auto-merge, track CI.
+- Completed cross-repo survey (`research-kb` SQLite catalog `/srv/research-kb/data/catalog.sqlite`, `cryptanalysis`, `crypto`, `workspace` including PR #736).
+- Opened draft PR #2736 on branch `research/prime-field-qq-secant-prym-20261212` after committing `docs/ACTIVE.md` alone (`91cc2146b`).
+- Frozen `PROTOCOL.json`, `PREDICTIONS.md`, and `SEEDS.json` prior to any experiment execution.
 
 ## Next steps
-1. Read `/tmp/claude-0/s/859478339273/scratch/build2.log` (clippy, bench tests); fix and commit `lift_bounded.rs` + `bench.rs` + `ic_framework/mod.rs`.
-2. From the trunk: `python3 tools/lead_sweep.py catalog --update`, `try --prime 16 --factor-base prime-abscissa:size=40 --oracle lift-bounded --m 2..4 --baseline`, then `run docs/lead-testing/leads/LIFT-01*.json --phase 1 --jobs 2`.
-3. Record: bench record + raw cell files (S3 upload blocked: no AWS CLI or credentials in this container), pcc claim, trunk note, results index, session logs, tick ACTIVE lines, mark PRs ready, auto-merge, track CI.
+1. Push initial pre-experiment checkpoint (`scripts/checkpoint.sh push` and `scripts/checkpoint.sh gate`).
+2. Implement `suite/src/cryptanalysis/prime_qq_prym_relations.rs` and `ca-icx qq-prym-relations`; run unit tests, clippy, and `rustfmt` under `exp build --`.
+3. Write and verify `PrimeQqPrymRelations.lean` with `/home/adamburan/.elan/bin/lean` and `python3 tools/audit_lean_evidence.py`.
+4. Execute frozen benchmark tracks under `tools/benchrec.py` and `exp compute --`, write `REPORT.md`, `REPORT.svg` (<64 KiB), `REPORT.pdf` (<64 KiB), and `validation/eval_point.py`, pass all local PCC/benchrec/research gates, mark PR #2736 ready, and enable auto-merge.
 
 ## Runs in flight
-None. (The release build / clippy run is a build, not an experiment.)
+None yet (pre-experiment checkpoint).
 
 ## Stop and success conditions
-Success for this task: lifting is runnable under the protocol, both phase-1 sweeps complete or record their resource limits, and the realization rate and cost ratios are reported per cell with the counting-bound ceiling. An obstruction (realization rate 0) is an outcome. Stop at the registry's wall and memory limits; never read a kill as a negative result.
-
-## Blockers
-- S3: no AWS CLI, credentials or upload token in this container. The checkpoint went through the Git transport (`refs/heads/checkpoints/cryptanalysis/claude__focused-faraday-kdx3qw`); raw benchmark data cannot be uploaded to S3 from here and is kept in the branch with its SHA-256 in the bench record.
-- research-kb MCP not connected; `scripts/research-kb` finds no executable. Prior art taken from files on disk and the KB receipts in `crypto#7826` section 8.
+- Every historical (`972` runs + `26` capped `fp127-d5` systems) and fresh (`6` cells, `d=3..6`) target run completes with 0 undetermined solves and 0 root/witness/rank mismatches against the F4 baselines.
+- All three tracks (Track A `qq-horner-gcd` ablation, Track B Prym/gluing pushforward & dual-projection controls, Track C coordinate-only `eval_point(E, G, Q)` vs matched negation Pollard rho) are measured with exact `charged_field_ops` and recorded in `bench.record/v1`.
+- Lean 4 proofs verify with zero `sorry` and zero custom axioms, and all repository pre-push and CI gates pass.
