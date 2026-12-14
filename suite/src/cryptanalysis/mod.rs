@@ -253,6 +253,7 @@ pub mod preprocessing_rho;
 pub mod prime_m3_pencil_ratchet;
 pub mod prime_orbit_index_calculus;
 pub mod prime_qq_prym_relations;
+pub mod prime_shifted_m2_qq;
 pub mod prime_split_graph;
 pub mod prime_split_graph_replay;
 /// Native auxiliary-map IC over Mersenne prime fields, with checked recovery.
