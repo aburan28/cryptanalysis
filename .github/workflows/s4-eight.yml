@@ -1,7 +1,7 @@
 name: S4 eight replay
 on:
   pull_request:
-    branches: [main, research/s4-lift-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_eight_20261213/**'
       - '.github/workflows/s4-eight.yml'
@@ -31,7 +31,7 @@ jobs:
             suite/research/s4_bucket_check_20261213
             suite/research/s4_row_span_20261213
             suite/research/s4_one_round_20261213
-      - name: Check eight certificates
+      - name: Check degree-eight extensions
         run: |
           sha256sum -c inputs.sha256
           rustc --version
@@ -45,3 +45,4 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" Eight.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"

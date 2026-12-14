@@ -515,6 +515,24 @@
         "Lift.suffix",
         "Lift.combine"
       ]
+    },
+    "suite/research/s4_eight_20261213/Eight.lean": {
+      "sha256": "48221226614ad4db51fd25894dfc1e89eb3b2f9628918d941e7c29f59cbccae9",
+      "project_inputs": {
+        "suite/research/s4_eight_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_eight_20261213/lakefile.toml": "399f8094c815cc560b66250813cdbcdc3f0f8168bbdc9d701a60819e51bee77f"
+      },
+      "requested": [
+        "Eight.sumBound",
+        "Eight.four",
+        "Eight.scarcity"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Eight.sumBound",
+        "Eight.four",
+        "Eight.scarcity"
+      ]
     }
   }
 }
