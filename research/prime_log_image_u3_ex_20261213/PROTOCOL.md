@@ -75,4 +75,6 @@ Statistics only: no DLP is solved here, so there is no `C_cold` and no matched-r
 4. A/A control and exceedance counts added.
 
 ## Amendments
-(none yet)
+1. 2026-12-14 (before the valid run, after an invalid one): the first full run (commit 98521c3c1) used a wrong root because `root_of` returned the text after the closing quote of the root instead of the root; its outputs are kept in `invalid-run-root-parse-bug/` and are not used for any claim (its seeds are not the frozen ones). The parser now asserts 32 hex digits and a unit test pins the SEEDS.json root. The author saw the invalid run's z-scores in its log; the valid run uses different null and split-graph seeds, so there is no outcome-dependent choice, but the first-run numbers are disclosed here. The valid run is the single frozen run; no rerun is selected on outcome.
+2. 2026-12-14 (before the valid run): Kummer families are scored for every `d in {32,64,128}` dividing `p-1` (largest is primary), and the CM curves are also scored on every other applicable family (xint, planted, split_graph, kummer/dickson where applicable), not only the orbit family.
+3. Note: `U2 = E^+/N^3 - alpha^4` exactly for fixed `|A|`, so the z-scores of U2 and E^+ coincide; they are one statistic, and the binary checks the identity (max error reported).

@@ -405,13 +405,13 @@ fn read(path: &std::path::Path) -> Vec<u8> {
 }
 
 fn root_of(seeds: &str) -> String {
-    let i = seeds.find("\"root\"").expect("root in SEEDS.json");
-    let rest = &seeds[i + 6..];
+    let i = seeds.find("\"root\":").expect("root in SEEDS.json");
+    let rest = &seeds[i + 7..];
     let q1 = rest.find('"').unwrap();
     let rest = &rest[q1 + 1..];
-    let q2 = rest.find('"').unwrap();
-    let rest = &rest[q2 + 1..];
-    rest[..rest.find('"').unwrap()].to_string()
+    let root = rest[..rest.find('"').unwrap()].to_string();
+    assert!(root.len() == 32 && root.bytes().all(|c| c.is_ascii_hexdigit()), "root must be 32 hex digits, got {:?}", root);
+    root
 }
 
 fn main() {
@@ -454,6 +454,12 @@ fn main() {
 mod tests {
     use super::*;
     const ROOT: &str = "test-root";
+
+    #[test]
+    fn root_is_parsed_from_seeds_json() {
+        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../SEEDS.json")).unwrap();
+        assert_eq!(root_of(&s), "b50e440fd4a072efdf16198c3dadab21");
+    }
 
     fn spec(p: u64, a: u64, b: u64, cof: u64, kind: Kind, id: &str) -> Spec {
         Spec { id: id.into(), kind, p, a, b, cof }
