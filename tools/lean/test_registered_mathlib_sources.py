@@ -34,7 +34,11 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 24)
+        self.assertEqual(len(rows), 25)
+        support = rows['suite/research/s4_support_20261213/Support.lean']
+        self.assertEqual(support['native_names'], [
+            'Support.omissionBound', 'Support.tight', 'Support.forced',
+        ])
         prefix = rows['suite/research/s4_prefix_20261213/Prefix.lean']
         self.assertEqual(prefix['native_names'], ['Prefix.first', 'Prefix.compact'])
         extension = rows['suite/research/s4_extension_20261213/Extension.lean']
