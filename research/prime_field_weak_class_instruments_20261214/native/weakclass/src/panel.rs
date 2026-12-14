@@ -45,7 +45,25 @@ pub struct Instance {
     pub scan_index: usize,
 }
 
-/// The 24 frozen primes.
+/// Subgroup floor of the protocol: the measured prime-order subgroup must satisfy
+/// `r >= 2^ceil(b/2)`.
+pub fn subgroup_floor(bits: u32) -> u64 {
+    1u64 << bits.div_ceil(2)
+}
+
+/// Admissibility of a prime, AMENDMENT-20261214 (pre-outcome, a function of `p` alone).
+///
+/// Every curve of class `K1` at a prime shares `N = p - 1` and every curve of class `S`
+/// shares `N = p + 1`, so the subgroup floor admits either all of a class at a prime or
+/// none of it. A prime is admissible only when both classes can exist there, which keeps
+/// the same eight primes carrying all six classes at each bit size. It is also what makes
+/// the supersingular cell a real DLP instance rather than a Pohlig-Hellman walkover.
+pub fn prime_is_admissible(bits: u32, p: u64) -> bool {
+    let floor = subgroup_floor(bits);
+    largest_prime_factor(p - 1) >= floor && largest_prime_factor(p + 1) >= floor
+}
+
+/// The 24 frozen primes (AMENDMENT-20261214: admissible primes only).
 pub fn freeze_primes() -> Vec<(u32, u64)> {
     let s = Stream::new("curve", root());
     let mut out = Vec::new();
@@ -57,12 +75,12 @@ pub fn freeze_primes() -> Vec<(u32, u64)> {
             let mut g = s.at(&format!("prime|b={}|j={}", b, j));
             let cand = next_prime(lo + g.below(lo));
             // nextprime can leave the band at the very top; redraw if so
-            if cand < (1u64 << b) && !taken.contains(&cand) {
+            if cand < (1u64 << b) && !taken.contains(&cand) && prime_is_admissible(b, cand) {
                 taken.push(cand);
                 out.push((b, cand));
             }
             j += 1;
-            assert!(j < 10_000, "prime selection did not converge");
+            assert!(j < 100_000, "prime selection did not converge");
         }
     }
     out
@@ -103,7 +121,7 @@ pub fn freeze_curves_for_prime(bits: u32, p: u64) -> (Vec<Instance>, ScanStats, 
     let fb_stream = Stream::new("factor_base", root());
     let d = f.least_non_residue();
     let q4 = quartic_bound(p);
-    let r_floor: u64 = 1u64 << bits.div_ceil(2);
+    let r_floor: u64 = subgroup_floor(bits);
 
     let mut stats = ScanStats::default();
     let mut out: Vec<Instance> = Vec::new();
@@ -242,6 +260,16 @@ mod tests {
         for (bits, p) in a {
             assert!(p >= 1 << (bits - 1) && p < 1 << bits, "p={} out of band {}", p, bits);
             assert!(crate::field::is_prime(p));
+            // AMENDMENT-20261214: both p-1 and p+1 must clear the subgroup floor, so the
+            // K1 (N = p-1) and S (N = p+1) classes exist at every panel prime.
+            assert!(
+                prime_is_admissible(bits, p),
+                "p={} is not admissible at {} bits",
+                p,
+                bits
+            );
+            assert!(largest_prime_factor(p - 1) >= subgroup_floor(bits));
+            assert!(largest_prime_factor(p + 1) >= subgroup_floor(bits));
         }
     }
 

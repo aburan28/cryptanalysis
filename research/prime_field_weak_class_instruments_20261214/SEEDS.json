@@ -22,43 +22,13 @@
     "instances": [
       {
         "bits": 16,
-        "p": 37643,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 16,
         "p": 61871,
         "a": null,
         "b": null,
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 16,
-        "p": 44617,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 16,
-        "p": 57527,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 16,
@@ -68,17 +38,7 @@
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 16,
-        "p": 48973,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 16,
@@ -88,7 +48,7 @@
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 16,
@@ -98,17 +58,47 @@
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
-        "bits": 17,
-        "p": 89363,
+        "bits": 16,
+        "p": 62773,
         "a": null,
         "b": null,
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 16,
+        "p": 47317,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 16,
+        "p": 61261,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 16,
+        "p": 63443,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 17,
@@ -118,37 +108,7 @@
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 17,
-        "p": 101267,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 17,
-        "p": 121259,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 17,
-        "p": 97961,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 17,
@@ -158,7 +118,7 @@
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 17,
@@ -168,17 +128,57 @@
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 17,
-        "p": 116159,
+        "p": 99053,
         "a": null,
         "b": null,
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 17,
+        "p": 94421,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 17,
+        "p": 102161,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 17,
+        "p": 117797,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 17,
+        "p": 114547,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 18,
@@ -188,57 +188,7 @@
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 18,
-        "p": 206383,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 18,
-        "p": 249797,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 18,
-        "p": 188107,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 18,
-        "p": 181837,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
-      },
-      {
-        "bits": 18,
-        "p": 233477,
-        "a": null,
-        "b": null,
-        "r": null,
-        "generator": null,
-        "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 18,
@@ -248,17 +198,67 @@
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       },
       {
         "bits": 18,
-        "p": 226379,
+        "p": 134777,
         "a": null,
         "b": null,
         "r": null,
         "generator": null,
         "fixture": "public-synthetic",
-        "note": "curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 18,
+        "p": 250643,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 18,
+        "p": 203531,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 18,
+        "p": 185789,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 18,
+        "p": 234833,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
+      },
+      {
+        "bits": 18,
+        "p": 196073,
+        "a": null,
+        "b": null,
+        "r": null,
+        "generator": null,
+        "fixture": "public-synthetic",
+        "note": "admissible prime (AMENDMENT-20261214: lpf(p-1) and lpf(p+1) both at least 2^ceil(b/2)); curve a, b, r and generator are frozen per class in INSTANCES.json by `weakclass freeze-curves`, a deterministic pre-outcome step"
       }
     ],
     "instances_derivation": "The 24 primes are written here by `weakclass freeze-primes` and committed before any curve is searched; the 3600 curves (p, class, j, t, a, b, N, r, cofactor, generator) are written to INSTANCES.json by `weakclass freeze-curves` and committed before any instrument is evaluated. Both steps are deterministic functions of `root` alone and produce no outcome statistic. Each instance is `fixture: public-synthetic`.",
@@ -270,6 +270,9 @@
       "reserved": true,
       "derived_only_after_freeze": true,
       "material": "The Pollard rho challenge scalars d (stream `rho`, label 'rho-d|...') are derived only after SEEDS.json and INSTANCES.json are committed, are never passed to any instrument or to the rho solver, and are released into the run receipt only after the solver has recovered the scalar and [x]G = Q has been verified."
-    }
+    },
+    "amendments": [
+      "AMENDMENT-20261214.md - prime admissibility predicate, applied at draw time, pre-outcome"
+    ]
   }
 }
