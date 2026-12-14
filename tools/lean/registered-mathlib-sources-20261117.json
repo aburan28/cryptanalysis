@@ -721,6 +721,22 @@
         "Nested.independent",
         "Nested.lower"
       ]
+    },
+    "suite/research/s4_cascade_20261213/Cascade.lean": {
+      "sha256": "4a7e18b75a82262c8867660ddf342d0fbad5913d383236bfe6409b58894e9d9a",
+      "project_inputs": {
+        "suite/research/s4_cascade_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_cascade_20261213/lakefile.toml": "4f2decb6ec27c752fea998224739ecd41dfd415805ccff37c1d3316b42d94b27"
+      },
+      "requested": [
+        "Cascade.upper",
+        "Cascade.minimum"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Cascade.upper",
+        "Cascade.minimum"
+      ]
     }
   }
 }
