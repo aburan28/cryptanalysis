@@ -77,13 +77,13 @@ int score(const Col& v){
     for(int p:v)m|=mask[p];
     if(cache[m].d<0)cache[m].setup(m,z);
     int bad=cache[m].cost(v);
-    if(bad)return 1000+bad;
+    if(bad)return 50+bad;
     int h=8-__builtin_popcount(m&7475),a=__builtin_popcount(m&716);
     if(h<2 && a>h)return 100;
     if(nine[m].d<0)nine[m].setup(m,low);
     int pen=nine[m].cost(v);
     if(!pen)return 0;
-    return min(100,50+2*(pen-100));
+    return min(100,68+1*(pen-100));
 }
 
 int main(int argc,char**argv){
@@ -122,11 +122,11 @@ int main(int argc,char**argv){
             if(scope!=8191)continue;
         }
         int ca=score(a),cb=y?score(b):0,delta=ca+cb-costs[x]-costs[y];
-        double temp=0.4+17*pow(1.-(it%250000)/250000.,3);
+        double temp=1.2+45*pow(1.-(it%250000)/250000.,3);
         if(delta>0&&double(rand())/rand.max()>=exp(-delta/temp))continue;
         total+=delta;
         cols[x]=a;cols[y]=b;costs[x]=ca;costs[y]=cb;
-        if(total<best+1000){
+        if(total<best+2200){
             int real=0;
             for(int a:costs)real+=a>100?6000:(a?100:0);
             if(real>=best)continue;
@@ -137,7 +137,7 @@ int main(int argc,char**argv){
                 for(int p:cols[j])out<<' '<<p;
                 out<<'\n';
             }
-            if(best<5200)cout<<it<<' '<<best<<endl;
+            if(best<5600)cout<<it<<' '<<best<<endl;
         }
     }
     cout<<"best "<<best<<endl;

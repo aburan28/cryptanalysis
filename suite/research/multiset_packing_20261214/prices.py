@@ -12,7 +12,7 @@ def lines(s):
     for line in (root/str(s)).read_text().splitlines()[:-1]:
         yield list(map(int,line.split()))
 
-special=set().union(*lines(L))
+special=set(range(len(m)))
 def name(i,b):
     return (i if i in special else -m[i],b)
 s=pywraplp.Solver.CreateSolver('GLOP')
@@ -29,6 +29,7 @@ for b in bits(L):
         obj.SetCoefficient(x,n)
         s.Add(x>=0)
     obj.SetCoefficient(price(('miss',b)),58-sum(counts.values()))
+vals=defaultdict(list)
 for group in (4131,3344):
     g=price(('group',group))
     obj.SetCoefficient(g,57)
@@ -46,7 +47,10 @@ for group in (4131,3344):
                 if key in seen:continue
                 seen.add(key)
                 s.Add(v<=val[u^(r&sub)]+sum(price(j) for j in key))
-        s.Add(g+val[sub]+sum(price(('miss',b)) for b in bits(group^sub))>=0)
+        vals[group].append((4-sub.bit_count(),g+val[sub]+sum(price(('miss',b)) for b in bits(group^sub))))
+for a,x in vals[4131]:
+    for b,y in vals[3344]:
+        s.Add(x+y>=int(a+b>=2))
 for miss in [0]+bits(L):
     sub=L^miss
     seen=set()
@@ -54,8 +58,8 @@ for miss in [0]+bits(L):
         key=tuple(sorted(name(i,b) for i in row for b in bits(m[i]&sub)))
         if key in seen:continue
         seen.add(key)
-        s.Add(sum(price(j) for j in key)+sum(price(('miss',b)) for b in bits(miss))+price(('group',4131))+price(('group',3344))>=(1 if miss else 2))
+        s.Add(sum(price(j) for j in key)+sum(price(('miss',b)) for b in bits(miss))+price(('group',4131))+price(('group',3344))>=1)
 obj.SetMinimization()
-print(s.Solve(),obj.Value(),(18+obj.Value())/2)
+print(s.Solve(),obj.Value(),obj.Value())
 for j,v in var.items():
     if abs(v.solution_value())>1e-6:print(*j,round(v.solution_value(),6))
