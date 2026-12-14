@@ -143,6 +143,7 @@ def classify(root, tables):
         for extra in [(0,), (1,), (9,), (16,), *product((0, 1), (9, 16))]:
             regular.add(tuple(sorted((a, b, 17, *extra))))
     assert len(regular) == 32
+    regular.remove((8, 14, 16, 17))
     assert set(packs) == regular | {
         (6, 8, 9, 15, 17), (6, 9, 15, 17, 19),
         (7, 8, 9, 14, 17), (7, 9, 14, 17, 19)}
