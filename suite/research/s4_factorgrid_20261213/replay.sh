@@ -23,3 +23,6 @@ for item in 8191-5 8191-10 8191-12 4096-8 4097-4 5461-3 8187-2 7679-9;do
     "${compute[@]}" "$tmp/direct" "${item%-*}" "${item#*-}" "$p.table" "$p.cert" >"$p.stats"
 done
 "${compute[@]}" python3 verify.py "$tmp"
+"${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes coverage.rs -o "$tmp/coverage"
+"${compute[@]}" "$tmp/coverage" "$tmp/dims.csv"
+(cd "$tmp";sha256sum dims.csv) | diff -u <(grep '  dims.csv$' ../s4_allsets_20261213/outputs.sha256) -
