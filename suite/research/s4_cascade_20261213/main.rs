@@ -76,16 +76,16 @@ mod cascade {
         out
     }
 
-    // Only the first 35 pivot flags and the quotient dimension are needed.
-    fn select(m: &Matrix) -> (usize, usize, usize, usize, usize) {
+    // Only the first 10 pivot flags and the quotient dimension are needed.
+    fn select(m: &Matrix) -> (usize, usize, usize, usize) {
         let n = m.rows.len() - m.rank;
         let mut rank = 0;
-        let mut h = [0; 5];
-        for (i, p) in m.rows[..count(4)].iter().enumerate() {
+        let mut h = [0; 3];
+        for (i, p) in m.rows[..count(2)].iter().enumerate() {
             if p.is_empty() {
                 rank += 1;
             }
-            for d in [1, 2, 4] {
+            for d in [1, 2] {
                 if i + 1 == count(d) {
                     h[d] = rank;
                 }
@@ -93,8 +93,8 @@ mod cascade {
         }
         let (mut linear, mut cap) = (h[1], h[2]);
         for k in 0..=7 {
-            if cap >= n && (k != 1 || h[4] >= n) {
-                return (k, h[1], h[2], h[4], cap);
+            if cap >= n {
+                return (k, h[1], h[2], cap);
             }
             cap += linear;
             linear += 1;
@@ -215,7 +215,7 @@ mod cascade {
     }
 
     pub(super) fn panel() {
-        println!("mask,t,dim,setup_mul,setup_add,setup_inv,aux,h1,h2,h4,cap,profile,rows,cols,quot,mul,add,inv");
+        println!("mask,t,dim,setup_mul,setup_add,setup_inv,aux,h1,h2,cap,profile,rows,cols,quot,mul,add,inv");
         for line in include_str!("../s4_symbolic_20261213/cases.csv").lines() {
             let (mask, t) = line.split_once(',').unwrap();
             let mask: usize = mask.parse().unwrap();
@@ -223,11 +223,11 @@ mod cascade {
             let g = Grid::new(xs.len(), &input::on(&xs));
             let a = adaptive(&g, &input::quartic(t.parse().unwrap()), Policy::First);
 
-            let (k, h1, h2, h4, cap) = select(&a.span);
+            let (k, h1, h2, cap) = select(&a.span);
             let result = extend(&g, &a.span, k);
             let c = g.grid.cost;
             println!(
-                "{line},{},{},{},{},{k},{h1},{h2},{h4},{cap},{}",
+                "{line},{},{},{},{},{k},{h1},{h2},{cap},{}",
                 g.n - a.span.rank,
                 c.mul + a.steps.mul + a.elimination.mul,
                 c.sub + a.steps.sub + a.elimination.sub,

@@ -166,23 +166,34 @@ fn main() {
     let mut lines = data.lines().skip(1);
     while let Some(line) = lines.next() {
         let f: Vec<_> = line.split(',').collect();
-        assert_eq!(f.len(), 18);
+        assert_eq!(f.len(), 17);
         let old = orig.remove(&(f[0], f[1])).unwrap();
         let p = survivors(num(f[0]), f[1].parse().unwrap());
         let n = p.len();
         assert_eq!(n, num(f[2]));
         assert_eq!(&f[..6], &old[..6]);
         let aux = num(f[6]);
-        let h = |j: usize| old[7].split(':').take(j + 1).map(num).sum::<usize>();
-        assert_eq!([num(f[7]), num(f[8]), num(f[9])], [h(1), h(2), h(4)]);
-        for k in 0..=aux {
-            let bound = h(2) + k * h(1) + (k * k - k) / 2;
-            assert_eq!(bound >= n && (k != 1 || h(4) >= n), k == aux);
-            if k == aux {
-                assert_eq!(bound, num(f[10]));
+        let plain: Vec<_> = old[7].split(':').map(num).collect();
+        let mut cols = vec![];
+        for d in 0..plain.len() {
+            for a in 0..=d {
+                for b in 0..=d - a {
+                    cols.push([a, b, d - a - b, 0, 0, 0, 0, 0, 0, 0]);
+                }
             }
         }
-        check(&mut lines, &f[11..], &p, &screen::graph(aux));
+        verify_rank(&p, &cols, &plain, plain.len() - 1, &vec![]);
+        let h = |j: usize| old[7].split(':').take(j + 1).map(num).sum::<usize>();
+        assert_eq!([num(f[7]), num(f[8])], [h(1), h(2)]);
+        for k in 0..=aux {
+            let bound = h(2) + k * h(1) + (k * k - k) / 2;
+            assert_eq!(bound >= n, k == aux);
+            assert_eq!(bound >= n && (k != 1 || h(4) >= n), k == aux);
+            if k == aux {
+                assert_eq!(bound, num(f[9]));
+            }
+        }
+        check(&mut lines, &f[10..], &p, &screen::graph(aux));
     }
     assert!(orig.is_empty());
     println!("Verified 891 minimal graphs and unpruned profiles");
