@@ -208,6 +208,29 @@ theorem prob_le_one (A : Ω → Prop) [DecidablePred A] : P.prob A ≤ 1 := by
       (fun ω => by by_cases h : A ω <;> simp only [h, ite_true, ite_false] <;> decide)
   rwa [P.E_const] at this
 
+theorem prob_mono (A B : Ω → Prop) [DecidablePred A] [DecidablePred B]
+    (h : ∀ ω, A ω → B ω) : P.prob A ≤ P.prob B :=
+  P.E_le (f := fun ω => if A ω then 1 else 0) (g := fun ω => if B ω then 1 else 0)
+    (fun ω => by
+      by_cases hx : A ω
+      · have hy : B ω := h ω hx
+        simp only [hx, hy, ite_true, Rat.le_refl]
+      · by_cases hy : B ω
+        · simp only [hx, hy, ite_false, ite_true]
+          decide
+        · simp only [hx, hy, ite_false, Rat.le_refl])
+
+/-- Pointwise equivalent decidable events have the same probability. -/
+theorem prob_congr (A B : Ω → Prop) [DecidablePred A] [DecidablePred B]
+    (h : ∀ ω, A ω ↔ B ω) : P.prob A = P.prob B :=
+  P.E_congr (f := fun ω => if A ω then 1 else 0) (g := fun ω => if B ω then 1 else 0)
+    (fun ω => by
+      by_cases hx : A ω
+      · have hy : B ω := (h ω).mp hx
+        simp only [hx, hy, ite_true]
+      · have hy : ¬ B ω := fun e => hx ((h ω).mpr e)
+        simp only [hx, hy, ite_false])
+
 theorem prob_compl (A : Ω → Prop) [DecidablePred A] :
     P.prob A + P.prob (fun ω => ¬A ω) = 1 := by
   have h : P.prob A + P.prob (fun ω => ¬A ω) =
@@ -525,7 +548,6 @@ def uniformProb {α : Type} (l : List α) (hne : l ≠ []) : Prob α where
   E_smul c f := by
     have hl := lenQ_pos (α := α) hne
     rw [lsum_map_smul, Rat.div_def, Rat.div_def, Rat.mul_assoc]
-    exact Rat.le_refl _
 
 -- ---------------------------------------------------------------- the exact, Chebyshev-form sampling bound
 
@@ -596,7 +618,7 @@ theorem power_chebyshev (hκ : 0 < κ) (hδ : ε + κ ≤ m₁ - m₀)
     have h := Q₁.prob_compl (fun ω => avgRV r ω ≤ m₀ + ε)
     try dsimp only at h
     rw [Q₁.prob_congr (fun ω => ¬avgRV r ω ≤ m₀ + ε) (fun ω => m₀ + ε < avgRV r ω)
-      (fun ω => by rw [Rat.not_le]; exact Iff.rfl)] at h
+      (fun ω => by rw [Rat.not_le])] at h
     exact h
   have h2 : Q₁.prob (fun ω => avgRV r ω ≤ m₀ + ε) ≤ 1 / (κ * κ * lenQ r) := Rat.le_trans sub c2
   have h4 : 1 - Q₁.prob (fun ω => avgRV r ω ≤ m₀ + ε) = Q₁.prob (fun ω => m₀ + ε < avgRV r ω) := by
@@ -634,7 +656,7 @@ variable {Ω : Type}
 theorem power_exact_normal (Q₁ : Prob Ω) (S : Ω → ℚ) (Φ : ℚ → ℚ)
     (hΦsymm : ∀ a, Φ (-a) = 1 - Φ a)
     (m₀ δ s₀ s₁ z : ℚ) (hs₁ : 0 < s₁)
-    (hmean₁ : Q₁.E S = m₀ + δ)
+    (_hmean₁ : Q₁.E S = m₀ + δ)
     (hn₁ : ∀ c, Q₁.prob (fun ω => m₀ + δ + c * s₁ < S ω) = 1 - Φ c) :
     Q₁.prob (fun ω => m₀ + z * s₀ < S ω) = Φ ((δ - z * s₀) / s₁) := by
   have e : m₀ + δ + ((z * s₀ - δ) / s₁) * s₁ = m₀ + z * s₀ := by
@@ -644,7 +666,6 @@ theorem power_exact_normal (Q₁ : Prob Ω) (S : Ω → ℚ) (Φ : ℚ → ℚ)
   have keyiff : ∀ ω, m₀ + z * s₀ < S ω ↔ m₀ + δ + ((z * s₀ - δ) / s₁) * s₁ < S ω := by
     intro ω
     rw [e]
-    exact Iff.rfl
   have e2 : (z * s₀ - δ) / s₁ = -((δ - z * s₀) / s₁) := by
     rw [Rat.div_def, Rat.div_def]
     grind
@@ -658,10 +679,10 @@ theorem sampling_bound_normal (Q₁ : Prob Ω) (S : Ω → ℚ) (Φ : ℚ → �
     (hΦmono : ∀ a b, a ≤ b → Φ a ≤ Φ b) (hΦsymm : ∀ a, Φ (-a) = 1 - Φ a)
     (m₀ δ s₀ s₁ s z : ℚ) (hs₁ : 0 < s₁) (hs : 0 < s) (hs₁le : s₁ ≤ s) (hs₀le : s₀ ≤ s)
     (hz : 0 ≤ z) (hδ : z * s ≤ δ)
-    (hmean₁ : Q₁.E S = m₀ + δ)
+    (_hmean₁ : Q₁.E S = m₀ + δ)
     (hn₁ : ∀ c, Q₁.prob (fun ω => m₀ + δ + c * s₁ < S ω) = 1 - Φ c) :
     Φ (δ / s - z) ≤ Q₁.prob (fun ω => m₀ + z * s₀ < S ω) := by
-  rw [power_exact_normal Q₁ S Φ hΦsymm m₀ δ s₀ s₁ z hs₁ hmean₁ hn₁]
+  rw [power_exact_normal Q₁ S Φ hΦsymm m₀ δ s₀ s₁ z hs₁ _hmean₁ hn₁]
   exact hΦmono _ _ (key_inequality hs₁ hs hs₁le hs₀le hz hδ)
 
 /-- The bound for a `T`-sample average of a `[−1,1]`-valued statistic, with `s` any
@@ -718,7 +739,8 @@ theorem pos_div {k c : ℚ} (hk : 0 < k) (hc : 0 < c) : 0 < c / k := by
 theorem div_majorant {k d c : ℚ} (hk : 0 < k) (hc : 0 < c) : d / (c / k) = d * k / c := by
   have hpos := pos_div hk hc
   apply eq_of_mul_eq_mul_right hpos
-  rw [Rat.div_mul_cancel (ne_of_pos hpos), Rat.div_def, Rat.div_def, Rat.div_def]
+  rw [Rat.div_mul_cancel (ne_of_pos hpos)]
+  simp only [Rat.div_def]
   have hic : c⁻¹ * c = 1 := Rat.inv_mul_cancel _ (ne_of_pos hc)
   have hik : k⁻¹ * k = 1 := Rat.inv_mul_cancel _ (ne_of_pos hk)
   grind
