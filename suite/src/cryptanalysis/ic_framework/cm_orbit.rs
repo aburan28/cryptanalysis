@@ -400,6 +400,203 @@ pub fn cm_orbit_factor_base(
     Ok(fb)
 }
 
+// ── the fragility arm: a base that is not closed under phi ─────────
+//
+// Provenance: this arm exists to test one transferable idea from
+// HMarcusWH/Riemann-Encabulator-2, assessed in `isogeny-labs/workspace`
+// PR #795 (`docs/notes/riemann-encabulator-2-20261214/ASSESSMENT.md`).
+// That repository pairs an exact linear reduction (ambient dimension
+// 268,435,456 collapsing to rank four on a signed cycle) with the
+// control that **one sign flip destroys it**.  The question here is
+// whether an index-calculus symmetry fold is equally brittle:
+//
+// * **H0** — the fold's value is exactly proportional.  Withholding the
+//   orbit relation on a fraction of the base costs that fraction and no
+//   more: `columns = orbits + 2 * broken`, and the relations needed to
+//   solve track `columns`.
+// * **H1** — the transfer holds and the fold is brittle: a small broken
+//   fraction costs disproportionately more than its share.
+//
+// H0 is the expected outcome; a measured H0 kills the lead, which is the
+// point of running it.  Nothing here claims a speed-up: `broken = 0` is
+// exactly [`cm_orbit_factor_base`] (the A/A control) and
+// `broken = orbits` is the unfolded baseline arm.
+
+/// The order in which [`cm_orbit_broken_factor_base`] withholds orbit
+/// relations: a Fisher-Yates shuffle of `0..orbits` driven by splitmix64
+/// seeded with `seed`.
+///
+/// The order does not depend on how many orbits an arm breaks, so the
+/// arms are **nested**: the broken set of `broken = b` is a subset of the
+/// broken set of every larger `b`.  That is what lets a sweep over `b`
+/// read as one paired comparison on a shared factor base rather than as
+/// a family of unrelated bases.  A seeded shuffle rather than a prefix of
+/// the scan order, because the scan order is sorted by abscissa and a
+/// prefix of it would confound "broken" with "small abscissa".
+pub fn broken_orbit_order(orbits: usize, seed: u64) -> Vec<usize> {
+    let mut state = seed;
+    let mut next = || {
+        state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
+    };
+    let mut order: Vec<usize> = (0..orbits).collect();
+    for i in (1..orbits).rev() {
+        let j = (next() % (i as u64 + 1)) as usize;
+        order.swap(i, j);
+    }
+    order
+}
+
+/// Withhold the `phi`-orbit relation on `broken` of the base's `orbits`,
+/// chosen in [`broken_orbit_order`].
+///
+/// The points are exactly [`cm_orbit_factor_base`]'s — same abscissae,
+/// same count, same oracle reach.  Only the column map changes: a broken
+/// orbit's three abscissae stop sharing one unknown with the exponents
+/// `±λ^k` and become three independent unknowns with exponents `±1`.
+/// That is precisely the arithmetic a solver faces when the factor base
+/// is **not closed** under `φ`, so the arm isolates the fold itself
+/// while holding the base, the decomposition search and the relation
+/// stream fixed.  Negation folding is kept in every arm: every curve has
+/// it, so folding it is not the variable under test.
+///
+/// `columns` becomes `orbits + 2 * broken`, from `orbits` at `broken = 0`
+/// to `3 * orbits` at `broken = orbits`.
+pub fn cm_orbit_broken_factor_base(
+    inst: &PrimeInstance,
+    orbits: usize,
+    broken: usize,
+    seed: u64,
+) -> Result<FactorBase<PrimePoint>, String> {
+    if broken > orbits {
+        return Err(format!(
+            "cannot break {broken} of {orbits} orbits: at most {orbits}"
+        ));
+    }
+    let mut fb = cm_orbit_factor_base(inst, orbits)?;
+    if broken == 0 {
+        return Ok(fb);
+    }
+
+    // Column -> its point indices, once, so the unfold is linear in the
+    // base rather than quadratic.
+    let mut by_col: Vec<Vec<usize>> = vec![Vec::new(); fb.columns];
+    for (i, &c) in fb.col_of.iter().enumerate() {
+        by_col[c].push(i);
+    }
+
+    let order = broken_orbit_order(orbits, seed);
+    let r = inst.r;
+    for &col in order.iter().take(broken) {
+        // The orbit's points, grouped by abscissa in first-seen order.
+        let mut groups: Vec<Vec<usize>> = Vec::new();
+        let mut seen: Vec<u64> = Vec::new();
+        for &i in &by_col[col] {
+            let x = fb.points[i].x;
+            match seen.iter().position(|&s| s == x) {
+                Some(g) => groups[g].push(i),
+                None => {
+                    seen.push(x);
+                    groups.push(vec![i]);
+                }
+            }
+        }
+        if groups.len() != 3 {
+            return Err(format!(
+                "orbit {col} has {} abscissae, expected three",
+                groups.len()
+            ));
+        }
+        // The first abscissa keeps the orbit's column; the other two get
+        // fresh ones.  Within an abscissa the pair is `(P, -P)`, so one
+        // carries exponent 1 and its negation carries `r - 1` against
+        // the new representative.
+        for (g, group) in groups.iter().enumerate() {
+            if group.len() != 2 {
+                return Err(format!(
+                    "abscissa {g} of orbit {col} carries {} points, expected two",
+                    group.len()
+                ));
+            }
+            let target = if g == 0 {
+                col
+            } else {
+                fb.columns += 1;
+                fb.columns - 1
+            };
+            let (rep, other) = (group[0], group[1]);
+            if fb.neg_index[rep] != other {
+                return Err(format!("abscissa {g} of orbit {col} is not a +-pair"));
+            }
+            fb.col_of[rep] = target;
+            fb.col_of[other] = target;
+            fb.coef_of[rep] = 1 % r;
+            fb.coef_of[other] = r - 1;
+        }
+    }
+
+    fb.description = format!(
+        "{orbits} orbits of phi, three abscissae each; the orbit relation withheld on {broken} of them (seed {seed}): {} unknowns",
+        fb.columns
+    );
+    Ok(fb)
+}
+
+/// [`cm_orbit_broken_factor_base`] as a pipeline stage, so the sweep runs
+/// through the same audited `ic bench` path as every other base.
+pub struct CmOrbitBrokenBase<'i> {
+    pub instance: &'i PrimeInstance,
+}
+
+impl FactorBaseBuilder<PrimeCurve> for CmOrbitBrokenBase<'_> {
+    fn name(&self) -> &str {
+        "cm-orbit-broken"
+    }
+
+    fn describe(&self, params: &Params) -> String {
+        format!(
+            "{} orbits of phi(x, y) = (beta x, y), with the orbit relation withheld on {} of them: the fragility arm of cm-orbit",
+            params.get("size").unwrap_or("?"),
+            params.get("broken").unwrap_or("0"),
+        )
+    }
+
+    fn parameters(&self) -> &[(&str, &str)] {
+        &[
+            (
+                "size",
+                "orbits scanned; the base holds 3x as many abscissae in every arm",
+            ),
+            (
+                "broken",
+                "orbits whose phi relation is withheld, 0 (= cm-orbit, the A/A control) to size (the unfolded baseline)",
+            ),
+            (
+                "broken-seed",
+                "seed of the nested order in which orbits break (default 1)",
+            ),
+        ]
+    }
+
+    fn build(
+        &self,
+        _ctx: &InstanceCtx<PrimeCurve>,
+        params: &Params,
+        _ops: &mut GroupOps,
+    ) -> Result<FactorBase<PrimePoint>, String> {
+        let size = params.u64("size")? as usize;
+        if size == 0 {
+            return Err("factor base size must be positive".into());
+        }
+        let broken = params.u64_or("broken", 0)? as usize;
+        let seed = params.u64_or("broken-seed", 1)?;
+        cm_orbit_broken_factor_base(self.instance, size, broken, seed)
+    }
+}
+
 // ── the oracle ─────────────────────────────────────────────────────
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -868,6 +1065,7 @@ impl DecompositionOracle<PrimeCurve> for CmOrbitOracle<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::BTreeSet;
     use crate::cryptanalysis::ic_boundary::{prime_factor_base, roster_prime_instance};
 
     fn ctx(inst: &PrimeInstance) -> InstanceCtx<'_, PrimeCurve> {
@@ -1029,6 +1227,108 @@ mod tests {
         let mut all: Vec<u64> = fb.abscissa_list.clone();
         all.dedup();
         assert_eq!(all.len(), 3 * n);
+    }
+
+    /// The index of the first point of each column: the representative
+    /// every other point of that column is an exponent of.
+    fn column_reps(fb: &FactorBase<PrimePoint>) -> Vec<usize> {
+        let mut rep = vec![usize::MAX; fb.columns];
+        for (i, &c) in fb.col_of.iter().enumerate() {
+            if rep[c] == usize::MAX {
+                rep[c] = i;
+            }
+        }
+        rep
+    }
+
+    /// `broken = 0` must be the folded base itself, not merely something
+    /// like it: that is the A/A control the sweep rests on.
+    #[test]
+    fn breaking_no_orbit_is_exactly_the_folded_base() {
+        let inst = find_j0_instance(24, 5).unwrap();
+        let folded = cm_orbit_factor_base(&inst, 14).unwrap();
+        let arm = cm_orbit_broken_factor_base(&inst, 14, 0, 1).unwrap();
+        assert_eq!(arm.columns, folded.columns);
+        assert_eq!(arm.col_of, folded.col_of);
+        assert_eq!(arm.coef_of, folded.coef_of);
+        assert_eq!(arm.points, folded.points);
+        assert_eq!(arm.neg_index, folded.neg_index);
+        assert_eq!(arm.abscissa_list, folded.abscissa_list);
+    }
+
+    /// The arm's arithmetic, in both directions: unknown count is exactly
+    /// `orbits + 2 * broken`, the points never change, and the broken
+    /// sets are nested so a sweep is one paired comparison.
+    #[test]
+    fn broken_arms_are_nested_and_count_their_unknowns() {
+        let inst = find_j0_instance(24, 5).unwrap();
+        let n = 12;
+        let order = broken_orbit_order(n, 1);
+        let mut sorted = order.clone();
+        sorted.sort_unstable();
+        assert_eq!(sorted, (0..n).collect::<Vec<_>>(), "a permutation of orbits");
+        let folded = cm_orbit_factor_base(&inst, n).unwrap();
+        for broken in 0..=n {
+            let fb = cm_orbit_broken_factor_base(&inst, n, broken, 1).unwrap();
+            assert_eq!(fb.columns, n + 2 * broken, "broken {broken}: unknowns");
+            assert_eq!(fb.points, folded.points, "broken {broken}: same points");
+            assert_eq!(fb.abscissae, 3 * n, "broken {broken}: same abscissae");
+            // nested: an orbit broken at `broken` stays broken later
+            let broken_cols: Vec<usize> = order.iter().take(broken).copied().collect();
+            for &col in &broken_cols {
+                let pts: Vec<usize> = (0..fb.points.len())
+                    .filter(|&i| folded.col_of[i] == col)
+                    .collect();
+                let cols: BTreeSet<usize> = pts.iter().map(|&i| fb.col_of[i]).collect();
+                assert_eq!(cols.len(), 3, "broken orbit {col} splits into three");
+                for &i in &pts {
+                    assert!(
+                        fb.coef_of[i] == 1 || fb.coef_of[i] == inst.r - 1,
+                        "broken orbit {col} carries only +-1"
+                    );
+                }
+            }
+            // an unbroken orbit keeps the fold
+            for col in (0..n).filter(|c| !broken_cols.contains(c)) {
+                let pts: Vec<usize> = (0..fb.points.len())
+                    .filter(|&i| folded.col_of[i] == col)
+                    .collect();
+                let cols: BTreeSet<usize> = pts.iter().map(|&i| fb.col_of[i]).collect();
+                assert_eq!(cols.len(), 1, "orbit {col} stays one unknown");
+                for &i in &pts {
+                    assert_eq!(fb.coef_of[i], folded.coef_of[i], "orbit {col} keeps +-lambda^k");
+                }
+            }
+        }
+        assert!(
+            cm_orbit_broken_factor_base(&inst, n, n + 1, 1).is_err(),
+            "breaking more orbits than exist is refused"
+        );
+    }
+
+    /// The invariant the whole relation matrix rests on, checked on the
+    /// curve in every arm: a point is its recorded exponent times its
+    /// column's representative.  If this fails the solver is writing
+    /// equations about the wrong unknowns.
+    #[test]
+    fn recorded_exponents_hold_on_the_curve_in_every_arm() {
+        let inst = find_j0_instance(24, 5).unwrap();
+        let n = 10;
+        let mut ops = GroupOps::default();
+        for broken in [0usize, 1, 3, 5, n] {
+            let fb = cm_orbit_broken_factor_base(&inst, n, broken, 1).unwrap();
+            let rep = column_reps(&fb);
+            assert!(rep.iter().all(|&i| i != usize::MAX), "every column is used");
+            for i in 0..fb.points.len() {
+                let base = fb.points[rep[fb.col_of[i]]];
+                let want = inst.curve.mul(&mut ops, base, fb.coef_of[i]);
+                assert_eq!(
+                    fb.points[i], want,
+                    "broken {broken}, point {i}: coef_of is the exponent"
+                );
+                assert!(inst.curve.is_on_curve(fb.points[i]));
+            }
+        }
     }
 
     /// A relation with Eisenstein coefficients planted on two columns is
