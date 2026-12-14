@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Prime-field IC lead `prime_field_shifted_m2_qq_20261213`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-13, branch `research/prime-shifted-m2-qq-20261213`, PR #2795) — outcome: inconclusive; bijection 0 mismatches and 21.6x-280x below PR #2755 PRS ops [pcc:unverified], P3 trial-drift falsifier fired, MITM cheaper (no IC speedup)
 - [x] Test uniform quadratic S₄ generation (Codex, started 2026-12-13, branch research/s4-nine-20261213, PR #2818)
 - [x] Certify S₄ minimal filtered generators (Codex, started 2026-12-13, branch research/s4-macaulay-20261213, PR #2817)
 - [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
