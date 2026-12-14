@@ -9,3 +9,9 @@ Try depth-two eight-coordinate graphs per input with fallback to
 #2819, record screening costs separately and include online
 selection. No random samples, held-out claims or timing inference.
 Recheck ideals by independent evaluation and full homogeneous ranks.
+
+At eight try the #2818 first eight monomials, then replace BC by
+BC+cXu for X=A,B,C and c=1..12 in that order, stopping at the first
+success per input. Here A,B,C denote the three plain squares. Retain
+the #2819 witness if all fail. The constructor uses only a frozen
+identifier lookup. Charge selection separately as integer operations.
