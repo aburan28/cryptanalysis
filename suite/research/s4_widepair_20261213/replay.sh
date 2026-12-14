@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+tmp=$(mktemp -d)
+trap 'find "$tmp" -depth -delete' EXIT
+build=(exp build --)
+compute=(exp compute --)
+if [[ ${GITHUB_ACTIONS:-} == true ]];then
+    build=()
+    compute=()
+fi
+compile(){
+    "${build[@]}" rustc --edition=2021 -C opt-level=2 -C overflow-checks=yes "$@"
+}
+run(){
+    "${compute[@]}" "$@"
+}
+mkdir -p "$tmp"/{build,s4_bucket_check_20261213}
+cp ../s4_bucket_check_20261213/{main.rs,verify.rs} "$tmp/s4_bucket_check_20261213/"
+sed -n '2,39p' ../s4_symbolic_20261213/algebra.rs >"$tmp/build/input.inc"
+cp main.rs block.txt "$tmp/build/"
+compile "$tmp/build/main.rs" -o "$tmp/wide"
+run "$tmp/wide" "$tmp/rows" "$tmp/forms" >"$tmp/results.csv"
+(cd "$tmp";sha256sum rows forms results.csv)
+xz -c "$tmp/results.csv" |base64
