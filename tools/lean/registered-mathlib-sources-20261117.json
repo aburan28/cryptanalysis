@@ -653,6 +653,22 @@
         "DoubleGraph.triangular",
         "DoubleGraph.bound"
       ]
+    },
+    "suite/research/s4_triple_20261213/TripleGraph.lean": {
+      "sha256": "cebabca3373626bab43af62cf623afc631616f42d03b0d0962acf765e1111f02",
+      "project_inputs": {
+        "suite/research/s4_triple_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_triple_20261213/lakefile.toml": "e829a7999b97d9fd2ece86570aebd8eb954e5c0498a41b8476c44806e220d52d"
+      },
+      "requested": [
+        "TripleGraph.regular",
+        "TripleGraph.exceptional"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "TripleGraph.regular",
+        "TripleGraph.exceptional"
+      ]
     }
   }
 }
