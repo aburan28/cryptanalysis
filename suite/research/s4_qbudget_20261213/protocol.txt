@@ -1,0 +1,11 @@
+Fixed 891 inputs of #2819. Classify minimum attainable regularity
+among degree <=2 presentations as two, three or higher/infeasible
+for each budget 0..9. Use #2819 minima and #2816 staircase.
+Construct one degree-compatible presentation at budget nine per case,
+minimizing regularity then auxiliary count. Count minimal equations
+with complete homogeneous ranks. Distinguish any stronger lower
+bounds valid for arbitrary generating sets. Join #2818 and #2819.
+Try depth-two eight-coordinate graphs per input with fallback to
+#2819, record screening costs separately and include online
+selection. No random samples, held-out claims or timing inference.
+Recheck ideals by independent evaluation and full homogeneous ranks.
