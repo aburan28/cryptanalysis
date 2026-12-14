@@ -601,6 +601,24 @@
         "Universal.inverse",
         "Universal.classes"
       ]
+    },
+    "suite/research/s4_symbolic_20261213/Symbolic.lean": {
+      "sha256": "633a9286b62a43a536fdfd04c19fec006755f8332eedf5a2a32eb17344ceabd0",
+      "project_inputs": {
+        "suite/research/s4_symbolic_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_symbolic_20261213/lakefile.toml": "0a0f7fbecca07ff5b4c3ed2788c216e843704959d6e271a8b930728efb1b7d00"
+      },
+      "requested": [
+        "Symbolic.image",
+        "Symbolic.exactKernel",
+        "Symbolic.stable"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Symbolic.image",
+        "Symbolic.exactKernel",
+        "Symbolic.stable"
+      ]
     }
   }
 }

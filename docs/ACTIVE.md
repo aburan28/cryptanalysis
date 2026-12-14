@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Build S₄ graph relations symbolically (Codex, started 2026-12-13, branch research/s4-symbolic-20261213, PR #2807)
+- [x] Build S₄ graph relations symbolically (Codex, started 2026-12-13, branch research/s4-symbolic-20261213, PR #2807)
 - [x] Test a universal S₄ quadratic (Codex, started 2026-12-13, branch research/s4-universal-20261213, PR #2806)
 - [x] Certify the S₄ quadratic menu (Codex, started 2026-12-13, branch research/s4-menu-20261213, PR #2805)
 - [x] Test quadratic graph coordinates for S₄ (Codex, started 2026-12-13, branch research/s4-graph-20261213, PR #2804)

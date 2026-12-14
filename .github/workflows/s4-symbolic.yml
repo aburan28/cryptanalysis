@@ -55,6 +55,10 @@ jobs:
           cd "$RUNNER_TEMP"
           sha256sum -c "$GITHUB_WORKSPACE/suite/research/s4_symbolic_20261213/bases.sha256"
           grep -v '^R ' bases | diff -u <(xz -dc "$GITHUB_WORKSPACE/suite/research/s4_symbolic_20261213/results.csv.xz") -
+      - name: Check paired profiles and chart
+        run: |
+          python3 report.py
+          diff -u <(git show HEAD:suite/research/s4_symbolic_20261213/report.svg) report.svg
   implications:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -70,3 +74,4 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" Symbolic.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"
