@@ -66,6 +66,30 @@ pub enum M4RatchetAction {
     SolveTarget(M4SolveTargetArgs),
     /// Stage-4 pair-shift arity-4 solver suite (relation solver A/B and coordinate-only DLP).
     PairShift(M4PairShiftArgs),
+    /// Stage-5 pruned pair-shift arity-4 solver suite.
+    PairShiftPruned(M4PairShiftPrunedArgs),
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct M4PairShiftPrunedArgs {
+    /// Frozen Stage-5 `PROTOCOL.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_pairshift_pruned_20261214/PROTOCOL.json"
+    )]
+    pub protocol: PathBuf,
+    /// Reused frozen Stage-3 `SEEDS.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_ratchet_20261214/SEEDS.json"
+    )]
+    pub seeds: PathBuf,
+    /// Summary JSON output path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_pairshift_pruned_20261214/results-summary.json"
+    )]
+    pub summary_out: PathBuf,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -143,6 +167,7 @@ pub struct M4SolveTargetArgs {
 pub enum Stage3DlpArm {
     Stage3TieredM2M3M4All16,
     Stage3TieredM2M3M4PairShift,
+    Stage3TieredM2M3M4PairShiftPruned,
     Stage3HybridM2M3ShiftedSameWalk,
 }
 
@@ -151,6 +176,7 @@ impl Stage3DlpArm {
         match self {
             Self::Stage3TieredM2M3M4All16 => "ic-stage3-tiered-m2-m3-m4all16",
             Self::Stage3TieredM2M3M4PairShift => "ic-stage3-tiered-m2-m3-m4pairshift",
+            Self::Stage3TieredM2M3M4PairShiftPruned => "ic-stage3-tiered-m2-m3-m4pairshift-pruned",
             Self::Stage3HybridM2M3ShiftedSameWalk => "ic-stage3-hybrid-m2-m3shifted-samewalk",
         }
     }
@@ -2753,7 +2779,82 @@ pub fn solve_m4_all16_pairshift_qq(
     h_low_to_high: &[u64],
     table: &PairShiftTable,
 ) -> Result<M4Outcome, String> {
+    solve_m4_all16_pairshift_core(curve, target, base_xs, h_low_to_high, table, false)
+}
+
+/// `m4-all16-pairshift-pruned`: the same solver with a coverage-preserving retention rule that
+/// skips `(shifted pair, signs, remaining sign)` combinations whose tuples are always found by
+/// another retained combination (see `pairshift_retention`).
+pub fn solve_m4_all16_pairshift_pruned(
+    curve: &CurveRecord,
+    target: Point,
+    base_xs: &[u64],
+    h_low_to_high: &[u64],
+    table: &PairShiftTable,
+) -> Result<M4Outcome, String> {
+    solve_m4_all16_pairshift_core(curve, target, base_xs, h_low_to_high, table, true)
+}
+
+/// Keep rule for a 3+1 tuple with odd point `o`: the same-sign point `s` carried by the shifted
+/// pair must lie outside the two smallest indices other than `o`. Any three same-sign points
+/// cannot all lie in a 2-set, so every such tuple keeps at least one shifted pair.
+fn pairshift_mixed_keep(s: usize, o: usize, n_cols: usize) -> bool {
+    let mut excluded = (0..n_cols).filter(|&i| i != o).take(2);
+    let (e1, e2) = (excluded.next(), excluded.next());
+    Some(s) != e1 && Some(s) != e2
+}
+
+/// `(want_plus, want_minus)`: which remaining-pair signs `eps` to extract after shifting the
+/// target by `-(sa P_a + sb P_b)` for the base pair `a < b`.
+///
+/// Coverage: an all-`+` (all-`-`) tuple has two of four indices in one class of `index mod 3`,
+/// so shifting that pair finds it; a `(+,+,-,-)` tuple is found by shifting its `+` pair; a
+/// 3+1 tuple is found through `pairshift_mixed_keep`.
+fn pairshift_retention(a: usize, b: usize, sa: i8, sb: i8, n_cols: usize) -> (bool, bool) {
+    match (sa, sb) {
+        (1, 1) => (a % 3 == b % 3, true),
+        (-1, -1) => (false, a % 3 == b % 3),
+        (1, -1) => (
+            pairshift_mixed_keep(a, b, n_cols),
+            pairshift_mixed_keep(b, a, n_cols),
+        ),
+        _ => (
+            pairshift_mixed_keep(b, a, n_cols),
+            pairshift_mixed_keep(a, b, n_cols),
+        ),
+    }
+}
+
+/// `(divisions, extractions)` per target: one division per shift with any retained sign, one
+/// gcd and root extraction per retained remaining sign.
+pub fn pairshift_plan_counts(n_cols: usize, prune: bool) -> (usize, usize) {
+    let (mut divisions, mut extractions) = (0, 0);
+    for a in 0..n_cols {
+        for b in (a + 1)..n_cols {
+            for (sa, sb) in [(1i8, 1i8), (-1, -1), (1, -1), (-1, 1)] {
+                let (wp, wn) = if prune {
+                    pairshift_retention(a, b, sa, sb, n_cols)
+                } else {
+                    (true, true)
+                };
+                divisions += usize::from(wp || wn);
+                extractions += usize::from(wp) + usize::from(wn);
+            }
+        }
+    }
+    (divisions, extractions)
+}
+
+fn solve_m4_all16_pairshift_core(
+    curve: &CurveRecord,
+    target: Point,
+    base_xs: &[u64],
+    h_low_to_high: &[u64],
+    table: &PairShiftTable,
+    prune: bool,
+) -> Result<M4Outcome, String> {
     let p = curve.p;
+    let n_cols = base_xs.len();
     let mut book = BookkeepingStats::default();
     let (cand_res, alg_fops) =
         with_field_op_counting(|| -> Result<Vec<([u64; 4], [i8; 4])>, String> {
@@ -2773,33 +2874,32 @@ pub fn solve_m4_all16_pairshift_qq(
                 let inv_p = invs[2 * n];
                 let inv_m = invs[2 * n + 1];
                 // (sa, sb) -> shifted target R - sa*P_a - sb*P_b
-                let shifts: [((i8, i8), Option<Point>); 4] = [
-                    (
-                        (1, 1),
-                        add_with_inv_dx_counted(curve.a, p, target, neg_tp, inv_p),
-                    ),
-                    (
-                        (-1, -1),
-                        add_with_inv_dx_counted(curve.a, p, target, tp, inv_p),
-                    ),
-                    (
-                        (1, -1),
-                        add_with_inv_dx_counted(curve.a, p, target, neg_tm, inv_m),
-                    ),
-                    (
-                        (-1, 1),
-                        add_with_inv_dx_counted(curve.a, p, target, tm, inv_m),
-                    ),
+                let combos: [((i8, i8), Point, u64); 4] = [
+                    ((1, 1), neg_tp, inv_p),
+                    ((-1, -1), tp, inv_p),
+                    ((1, -1), neg_tm, inv_m),
+                    ((-1, 1), tm, inv_m),
                 ];
-                for ((sa, sb), shifted) in shifts {
-                    let Some(rp) = shifted else { continue };
+                for ((sa, sb), shift_pt, inv) in combos {
+                    let (want_pos, want_neg) = if prune {
+                        pairshift_retention(a, b, sa, sb, n_cols)
+                    } else {
+                        (true, true)
+                    };
+                    if !want_pos && !want_neg {
+                        continue;
+                    }
+                    let Some(rp) = add_with_inv_dx_counted(curve.a, p, target, shift_pt, inv)
+                    else {
+                        continue;
+                    };
                     let (pos_pairs, neg_pairs) = qq_same_sign_branches_counted(
                         curve.a,
                         p,
                         rp,
                         h_low_to_high,
-                        true,
-                        true,
+                        want_pos,
+                        want_neg,
                         &mut book,
                     )?;
                     for [x1, x2] in pos_pairs {
@@ -3135,7 +3235,9 @@ pub fn solve_dlp_stage3_coordinate_only(
         Stage3DlpArm::Stage3HybridM2M3ShiftedSameWalk => {
             build_split_graph_sublinear(curve, d_deg, cell_seed, 512)?
         }
-        Stage3DlpArm::Stage3TieredM2M3M4All16 | Stage3DlpArm::Stage3TieredM2M3M4PairShift => {
+        Stage3DlpArm::Stage3TieredM2M3M4All16
+        | Stage3DlpArm::Stage3TieredM2M3M4PairShift
+        | Stage3DlpArm::Stage3TieredM2M3M4PairShiftPruned => {
             build_split_graph_reseeded_gray(curve, d_deg, cell_seed, 32, 1024)?
         }
     };
@@ -3148,7 +3250,10 @@ pub fn solve_dlp_stage3_coordinate_only(
     } else {
         None
     };
-    let shift_table = if arm == Stage3DlpArm::Stage3TieredM2M3M4PairShift {
+    let shift_table = if matches!(
+        arm,
+        Stage3DlpArm::Stage3TieredM2M3M4PairShift | Stage3DlpArm::Stage3TieredM2M3M4PairShiftPruned
+    ) {
         let tb = precompute_pair_shift_table(curve, &graph.xs, &graph.h);
         field.ops.add_assign(&tb.setup_ops);
         Some(tb)
@@ -3376,11 +3481,17 @@ pub fn solve_dlp_stage3_coordinate_only(
         // Tier 3 (Stage-3 tiered arm): On m <= 3 miss, invoke complete 16-sign arity-4 `m4-all16-pigeonhole-horner`!
         if matches!(
             arm,
-            Stage3DlpArm::Stage3TieredM2M3M4All16 | Stage3DlpArm::Stage3TieredM2M3M4PairShift
+            Stage3DlpArm::Stage3TieredM2M3M4All16
+                | Stage3DlpArm::Stage3TieredM2M3M4PairShift
+                | Stage3DlpArm::Stage3TieredM2M3M4PairShiftPruned
         ) && trial_rows.is_empty()
         {
             let (m4_rels, m4_ops, _) = if let Some(tb) = shift_table.as_ref() {
-                solve_m4_all16_pairshift_qq(curve, r_target, &graph.xs, &graph.h, tb)?
+                if arm == Stage3DlpArm::Stage3TieredM2M3M4PairShiftPruned {
+                    solve_m4_all16_pairshift_pruned(curve, r_target, &graph.xs, &graph.h, tb)?
+                } else {
+                    solve_m4_all16_pairshift_qq(curve, r_target, &graph.xs, &graph.h, tb)?
+                }
             } else {
                 let pc = pair_cache.as_ref().unwrap();
                 solve_m4_all16_pigeonhole_horner(curve, r_target, &graph.xs, &graph.h, pc)?
@@ -4262,6 +4373,7 @@ fn curve_a_of(c: &CurveRecord) -> u64 {
 
 pub fn run_pairshift_track_a(
     seeds_map: &BTreeMap<String, (u64, usize, u64)>,
+    pruned: bool,
 ) -> Result<Value, String> {
     let quads = sign_quads_m4();
     let mut cells = Vec::new();
@@ -4341,6 +4453,7 @@ pub fn run_pairshift_track_a(
         let mut shift_stage_ops = Ops::default();
         let mut base_ops = pair_cache.setup_ops.clone();
         let mut cand_ops = table.setup_ops.clone();
+        let mut plain_ops = table.setup_ops.clone();
         let mut mitm_ops = mitm.build_ops.clone();
         let mut mitm_query_ops = Ops::default();
         let mut cand_book = BookkeepingStats::default();
@@ -4357,8 +4470,21 @@ pub fn run_pairshift_track_a(
             if rb != expected {
                 return Err(format!("{cname}: baseline mismatch at target {t_idx}"));
             }
-            let (rc, oc, bc) =
-                solve_m4_all16_pairshift_qq(&fcurve.record, tgt, &graph.xs, &graph.h, &table)?;
+            let (rc, oc, bc) = if pruned {
+                solve_m4_all16_pairshift_pruned(&fcurve.record, tgt, &graph.xs, &graph.h, &table)?
+            } else {
+                solve_m4_all16_pairshift_qq(&fcurve.record, tgt, &graph.xs, &graph.h, &table)?
+            };
+            if pruned {
+                let (ru, ou, _) =
+                    solve_m4_all16_pairshift_qq(&fcurve.record, tgt, &graph.xs, &graph.h, &table)?;
+                if ru != expected {
+                    return Err(format!(
+                        "{cname}: unpruned pair-shift mismatch at target {t_idx}"
+                    ));
+                }
+                plain_ops.add_assign(&ou);
+            }
             if rc != expected {
                 return Err(format!(
                     "{cname}: pair-shift mismatch at target {t_idx}: got {}, expected {}",
@@ -4447,8 +4573,13 @@ pub fn run_pairshift_track_a(
             "pairshift_setup_ops": table.setup_ops.charged_field_ops(),
             "baseline_setup_ops": pair_cache.setup_ops.charged_field_ops(),
             "pairshift_shift_stage_ops_per_target": shift_stage_ops.charged_field_ops() as f64 / n_t,
-            "pairshift_qq_divisions_per_target": 4 * table.pairs.len(),
-            "pairshift_qq_extractions_per_target": 8 * table.pairs.len(),
+            "pairshift_qq_divisions_per_target": pairshift_plan_counts(n_cols, pruned).0,
+            "pairshift_qq_extractions_per_target": pairshift_plan_counts(n_cols, pruned).1,
+            "unpruned_qq_divisions_per_target": pairshift_plan_counts(n_cols, false).0,
+            "unpruned_qq_extractions_per_target": pairshift_plan_counts(n_cols, false).1,
+            "unpruned_pairshift_ops_per_target": plain_ops.charged_field_ops() as f64 / n_t,
+            "speedup_vs_unpruned_pairshift":
+                plain_ops.charged_field_ops() as f64 / (c.max(1) as f64),
             "baseline_ops_per_target": b as f64 / n_t,
             "pairshift_ops_per_target": c as f64 / n_t,
             "speedup_pairshift_vs_baseline": b as f64 / (c.max(1) as f64),
@@ -4463,6 +4594,7 @@ pub fn run_pairshift_track_a(
 
 pub fn run_pairshift_track_b(
     seeds_map: &BTreeMap<String, (u64, usize, u64)>,
+    pruned: bool,
 ) -> Result<Value, String> {
     let mut panels = Vec::new();
     for (cname, exhaustive) in [
@@ -4490,6 +4622,7 @@ pub fn run_pairshift_track_b(
         };
         let (mut o_cand, mut o_base, mut o_hyb, mut o_rho) =
             (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+        let mut o_plain: Vec<CoordinateDlpOutcome> = Vec::new();
         for (idx, &secret_d) in scalars.iter().enumerate() {
             let target_q = scalar_mul(&mut eval_field, &fcurve.record, gen, secret_d)
                 .ok_or("unexpected identity target")?;
@@ -4504,7 +4637,18 @@ pub fn run_pairshift_track_b(
                     arm,
                 )
             };
-            let c = run(Stage3DlpArm::Stage3TieredM2M3M4PairShift)?;
+            let c = run(if pruned {
+                Stage3DlpArm::Stage3TieredM2M3M4PairShiftPruned
+            } else {
+                Stage3DlpArm::Stage3TieredM2M3M4PairShift
+            })?;
+            if pruned {
+                let u = run(Stage3DlpArm::Stage3TieredM2M3M4PairShift)?;
+                if u.recovered_scalar != secret_d {
+                    return Err(format!("{cname}: unpruned arm mismatch on target {idx}"));
+                }
+                o_plain.push(u);
+            }
             let b = run(Stage3DlpArm::Stage3TieredM2M3M4All16)?;
             let h = run(Stage3DlpArm::Stage3HybridM2M3ShiftedSameWalk)?;
             for (name, o) in [("pairshift", &c), ("baseline", &b), ("hybrid", &h)] {
@@ -4547,7 +4691,17 @@ pub fn run_pairshift_track_b(
                 f(&bs, "mean_charged_field_ops") / f(&cs, "mean_charged_field_ops").max(1.0),
             "field_ops_over_hybrid_m3":
                 f(&cs, "mean_charged_field_ops") / f(&hs, "mean_charged_field_ops").max(1.0),
-            "arms": [cs, bs, hs, rs],
+            "field_ops_reduction_vs_unpruned_pairshift": if pruned {
+                let ps = summarize_dlp_arm(&o_plain, &o_rho);
+                json!(f(&ps, "mean_charged_field_ops") / f(&cs, "mean_charged_field_ops").max(1.0))
+            } else {
+                Value::Null
+            },
+            "arms": if pruned {
+                vec![cs, summarize_dlp_arm(&o_plain, &o_rho), bs, hs, rs]
+            } else {
+                vec![cs, bs, hs, rs]
+            },
         }));
     }
     Ok(json!({ "panels": panels }))
@@ -4581,6 +4735,15 @@ pub fn run_cli(args: &M4RatchetCliArgs) -> Result<Value, String> {
                     a.d,
                     a.seed,
                     Stage3DlpArm::Stage3TieredM2M3M4PairShift,
+                )?,
+                "stage3-tiered-m2-m3-m4pairshift-pruned" => solve_dlp_stage3_coordinate_only(
+                    &curve,
+                    [a.gx, a.gy],
+                    a.order,
+                    [a.qx, a.qy],
+                    a.d,
+                    a.seed,
+                    Stage3DlpArm::Stage3TieredM2M3M4PairShiftPruned,
                 )?,
                 "stage3-hybrid-m2-m3shifted" => solve_dlp_stage3_coordinate_only(
                     &curve,
@@ -4637,8 +4800,8 @@ pub fn run_cli(args: &M4RatchetCliArgs) -> Result<Value, String> {
         M4RatchetAction::PairShift(a) => {
             let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
             let (seeds_map, seeds_bytes) = load_seeds_map(&a.seeds)?;
-            let track_a = run_pairshift_track_a(&seeds_map)?;
-            let track_b = run_pairshift_track_b(&seeds_map)?;
+            let track_a = run_pairshift_track_a(&seeds_map, false)?;
+            let track_b = run_pairshift_track_b(&seeds_map, false)?;
             let summary = json!({
                 "schema": "isogeny-labs/prime-m4-pairshift-results/v1",
                 "study_id": "PRIME-FIELD-M4-PAIRSHIFT-20261214",
@@ -4658,6 +4821,34 @@ pub fn run_cli(args: &M4RatchetCliArgs) -> Result<Value, String> {
             Ok(json!({
                 "schema_version": 1,
                 "operation": "m4-ratchet.pair-shift",
+                "status": "complete",
+                "summary_out": a.summary_out,
+            }))
+        }
+        M4RatchetAction::PairShiftPruned(a) => {
+            let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
+            let (seeds_map, seeds_bytes) = load_seeds_map(&a.seeds)?;
+            let track_a = run_pairshift_track_a(&seeds_map, true)?;
+            let track_b = run_pairshift_track_b(&seeds_map, true)?;
+            let summary = json!({
+                "schema": "isogeny-labs/prime-m4-pairshift-pruned-results/v1",
+                "study_id": "PRIME-FIELD-M4-PAIRSHIFT-PRUNED-20261214",
+                "protocol_sha256": sha256_hex(&proto_bytes),
+                "seeds_sha256": sha256_hex(&seeds_bytes),
+                "track_a_relation_solver": track_a,
+                "track_b_coordinate_only_dlp": track_b,
+            });
+            if let Some(parent) = a.summary_out.parent() {
+                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+            fs::write(
+                &a.summary_out,
+                serde_json::to_string_pretty(&summary).unwrap() + "\n",
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(json!({
+                "schema_version": 1,
+                "operation": "m4-ratchet.pair-shift-pruned",
                 "status": "complete",
                 "summary_out": a.summary_out,
             }))
@@ -4789,10 +4980,20 @@ mod tests {
     fn stage4_pairshift_exact_bijection_and_zero_walk_drift() {
         let _guard = TEST_SERIAL_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let seeds = default_seeds_map();
-        let res = run_pairshift_track_a(&seeds).expect("pair-shift track A");
+        let res = run_pairshift_track_a(&seeds, false).expect("pair-shift track A");
         for cell in res["cells"].as_array().unwrap() {
             assert_eq!(cell["exact_all16_bijection_candidate"], json!(true));
             assert_eq!(cell["f4_runs"], json!(0));
+        }
+        let pruned = run_pairshift_track_a(&seeds, true).expect("pruned pair-shift track A");
+        for cell in pruned["cells"].as_array().unwrap() {
+            assert_eq!(cell["exact_all16_bijection_candidate"], json!(true));
+            assert!(
+                cell["pairshift_qq_extractions_per_target"]
+                    .as_u64()
+                    .unwrap()
+                    < cell["unpruned_qq_extractions_per_target"].as_u64().unwrap()
+            );
         }
         let small: BTreeMap<String, (u64, usize, u64)> = seeds
             .iter()
