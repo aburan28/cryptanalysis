@@ -1,6 +1,8 @@
 name: Large fibers missed by low forms
 on:
   pull_request:
+    # A stacked PR reaches main through an edit to its base branch.
+    types: [opened, synchronize, reopened, edited]
     branches: [main]
     paths:
       - 'suite/research/multiset_low_misses_20261214/**'
@@ -9,6 +11,7 @@ permissions:
   contents: read
 jobs:
   blocks:
+    if: github.event.action != 'edited' || github.event.changes.base.ref.from != ''
     runs-on: ubuntu-latest
     timeout-minutes: 75
     defaults:
@@ -53,6 +56,7 @@ jobs:
             suite/research/s4_homogeneous_20261213
       - run: ./replay.sh
   implications:
+    if: github.event.action != 'edited' || github.event.changes.base.ref.from != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
