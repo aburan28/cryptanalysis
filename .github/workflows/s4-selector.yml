@@ -53,6 +53,8 @@ jobs:
           "$RUNNER_TEMP/audit" "$RUNNER_TEMP/bases"
           (cd "$RUNNER_TEMP"; sha256sum bases) | diff -u bases.sha256 -
           grep -v '^R ' "$RUNNER_TEMP/bases" | diff -u <(xz -dc results.csv.xz) -
+          python3 report.py
+          diff -u <(git show HEAD:suite/research/s4_selector_20261213/report.svg) report.svg
   implications:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -68,3 +70,4 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" Selector.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"
