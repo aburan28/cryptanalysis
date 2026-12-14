@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261214T2057Z-prime-m4-scaling-r1",
+  "latest_record": "20261214T2156Z-prime-base-relations-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 93,
+    "measured": 94,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -8203,6 +8203,52 @@
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 12.0,
+      "latest": 12.0,
+      "latest_derived": {},
+      "metric": "split_graph_base_abel_relation_cells",
+      "points": [
+        {
+          "commit": "2b064ec2f35e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 12,
+          "record": "20261214T2156Z-prime-base-relations-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Split-graph base carries exactly one structured relation (Abel, 12/12 cells) and is otherwise random: pooled relation excess kappa 1.008 over 3,882 identity-summing pairs, 0.998 at the sizes nearest Abel; all three preregistered predictions confirmed [pcc:unverified].",
+          "value": 12.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1.008,
+      "latest": 1.008,
+      "latest_derived": {},
+      "metric": "split_graph_base_relation_excess_kappa",
+      "points": [
+        {
+          "commit": "2b064ec2f35e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 3882,
+          "record": "20261214T2156Z-prime-base-relations-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Split-graph base carries exactly one structured relation (Abel, 12/12 cells) and is otherwise random: pooled relation excess kappa 1.008 over 3,882 identity-summing pairs, 0.998 at the sizes nearest Abel; all three preregistered predictions confirmed [pcc:unverified].",
+          "value": 1.008
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
     },
     {
       "better": "lower",
