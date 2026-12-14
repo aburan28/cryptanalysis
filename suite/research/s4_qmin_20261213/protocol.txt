@@ -12,3 +12,7 @@ The first screen missed twelve cases. Use the observed line and
 plane certificates to raise their lower bounds by one. Search one
 common seed per adjusted count in descending dimension order. Test
 the resulting decision rule independently on all identifiers.
+
+After finding one seed per size, also test up to 96 depth-two
+variants per size 4..8 with three squares and sparse corrections.
+Prefer these where successful to reduce recursive multiplication.
