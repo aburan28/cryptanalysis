@@ -34,7 +34,8 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 69)
+        self.assertEqual(len(rows), 70)
+        self.assertEqual(rows['suite/research/multiset_ambient_20261214/Ambient.lean']['native_names'], ['Ambient.width', 'Ambient.degree', 'Ambient.detects', 'Ambient.impose'])
         self.assertEqual(rows['suite/research/multiset_localized_20261214/Localized.lean']['native_names'], ['Localized.recover', 'Localized.reconstruct', 'Localized.necessary'])
         self.assertEqual(rows['suite/research/multiset_indicators_20261214/Indicators.lean']['native_names'], ['Indicators.product', 'Indicators.disjoint', 'Indicators.lower'])
         self.assertEqual(rows['suite/research/multiset_rewrites_20261214/Rewrites.lean']['native_names'], ['Rewrites.step', 'Rewrites.optimal'])
