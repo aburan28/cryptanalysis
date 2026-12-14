@@ -12,4 +12,6 @@ parent=../multiset_actions_20261214
 "${compute[@]}" "$tmp/export" >"$tmp/actions.jsonl"
 (cd "$tmp";sha256sum actions.jsonl) | diff -u <(head -1 "$parent/outputs.sha256") -
 "${compute[@]}" python3 -B seven.py "$tmp"
-cat "$tmp/extensions.csv"
+diff -u extensions.csv "$tmp/extensions.csv"
+"${compute[@]}" python3 -B mixed.py "$tmp"
+cat "$tmp/plans.json"
