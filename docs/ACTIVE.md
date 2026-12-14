@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Hasse grid width cap over F₁₇: spanning to w=p, deficit growth at widths 18-20 (OpenCode, started 2026-12-13, branch research/s4-fieldcap-20261213)
+- [x] Hasse grid width cap over F₁₇: spanning to w=p, deficit growth at widths 18-20 (OpenCode, started 2026-12-13, branch research/s4-fieldcap-20261213, PR #2820)
 - [x] Certify S₄ minimal filtered generators (Codex, started 2026-12-13, branch research/s4-macaulay-20261213, PR #2817)
 - [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
 - [x] Minimize nested S₄ coordinates by input (Codex, started 2026-12-13, branch research/s4-cascade-20261213, PR #2815)

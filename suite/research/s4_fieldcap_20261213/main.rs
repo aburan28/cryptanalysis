@@ -217,7 +217,7 @@ fn measure(p: i32) {
     assert_eq!(f.rank(w), dim_r(cap) + 1);
     // The growth formula: deficit(p+r) = sum_{j=1..r} (p+j).
     for (r, deficit) in deficits {
-        let predicted: i64 = (1..=r).map(|j| (p + j) as i64).sum();
+        let predicted: i64 = (1..=r as i64).map(|j| p as i64 + j).sum();
         assert_eq!(deficit as i64, predicted, "growth formula at p={p}, r={r}");
     }
 }
