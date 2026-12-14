@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Six-fiber projections at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-six-20261214, PR #2901)
 - [x] Stage-7 prime-field relation solving scaling study (`ic:prime-split-graph-secant-lane1`): the pruned algebraic arity-4 solver costs about `23` field ops per signed tuple at every `d=3..6` (slope `4.84`, generic pair table `2.13`), so it has the cost of enumeration and the gap to a generic table grows from `9.6x` to `63x-67x`; cost per relation is about `23 x r`; all five preregistered predictions confirmed (Antigravity, completed 2026-12-14, branch research/prime-m4-scaling-20261214, PR #2900) [pcc:unverified]
 - [x] Joint support constraints at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-20261214, PR #2897)
 - [x] Stage-6 prime-field relation solving diagnostic (`ic:prime-split-graph-secant-lane1`): stage profile of one `qq-horner-pseudogcd` evaluation in the pair-shift arity-4 solver; the pseudo-gcd is `71%-79%` of it (`262` ops at `d=5`), only `1.37%` of gcds are non-trivial at `p=4099`, every non-trivial gcd is a real relation, and an ideal free filter would save at most `77.5%` there (Antigravity, completed 2026-12-14, branch research/prime-m4-qqprofile-20261214, PR #2898) [pcc:unverified]
