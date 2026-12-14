@@ -17,7 +17,10 @@ def union(c):
     return r
 def generate(k):
     colors=[set() for _ in range(58)]
-    random.shuffle(low)
+    if len(sys.argv)>4:
+        low[:]=[set(map(int,r.split())) for r in Path(sys.argv[4]).read_text().splitlines()]
+    else:
+        random.shuffle(low)
     used=set()
     n=0
     for c in low:
@@ -50,7 +53,7 @@ def generate(k):
         return colors
 
 if __name__=='__main__':
-    seed,k=map(int,sys.argv[2:])
+    seed,k=map(int,sys.argv[2:4])
     random.seed(seed)
     for _ in range(2000):
         colors=generate(k)
