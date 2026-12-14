@@ -72,6 +72,30 @@ pub enum M4RatchetAction {
     QqProfile(M4QqProfileArgs),
     /// Stage-7 scaling study of the arity-4 solvers over `d = 3..6`.
     Scaling(M4ScalingArgs),
+    /// Stage-8 diagnostic: identity-summing signed subsets of the split-graph base points.
+    BaseRelations(M4BaseRelationsArgs),
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct M4BaseRelationsArgs {
+    /// Frozen Stage-8 `PROTOCOL.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_base_relations_20261214/PROTOCOL.json"
+    )]
+    pub protocol: PathBuf,
+    /// Reused frozen Stage-3 `SEEDS.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_ratchet_20261214/SEEDS.json"
+    )]
+    pub seeds: PathBuf,
+    /// Summary JSON output path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_base_relations_20261214/results-summary.json"
+    )]
+    pub summary_out: PathBuf,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -4612,6 +4636,111 @@ pub fn run_qq_stage_profile(
     Ok(json!({ "cells": cells }))
 }
 
+fn count_identity_subsets(
+    field: &mut LocalField,
+    curve: &CurveRecord,
+    pos: &[Point],
+    neg: &[Point],
+    idx: usize,
+    acc: Option<Point>,
+    size: usize,
+    counts: &mut [u64],
+) {
+    if idx == pos.len() {
+        if size > 0 && acc.is_none() {
+            counts[size] += 1;
+        }
+        return;
+    }
+    count_identity_subsets(field, curve, pos, neg, idx + 1, acc, size, counts);
+    let plus = point_add(field, curve, acc, Some(pos[idx]));
+    count_identity_subsets(field, curve, pos, neg, idx + 1, plus, size + 1, counts);
+    let minus = point_add(field, curve, acc, Some(neg[idx]));
+    count_identity_subsets(field, curve, pos, neg, idx + 1, minus, size + 1, counts);
+}
+
+/// Diagnostic: counts every signed subset of the split-graph base points that sums to the identity,
+/// by subset size, against the random expectation `2^k C(2d, k) / r`, and checks the Abel relation
+/// `sum_i (x_i, h(x_i)) = O` from the divisor of `y - h(x)`.
+pub fn run_base_relations(
+    seeds_map: &BTreeMap<String, (u64, usize, u64)>,
+) -> Result<Value, String> {
+    let mut cells = Vec::new();
+    for cname in [
+        "fresh-p131-d3",
+        "fresh-p149-d3",
+        "fresh-p137-d4",
+        "fresh-p157-d5",
+        "probe-p1009-d5",
+        "probe-p4099-d5",
+        "probe-p16381-d5",
+        "fresh-p163-d6",
+        "fresh-p173-d6",
+        "probe-p1009-d6",
+        "probe-p4099-d6",
+        "probe-p16381-d6",
+    ] {
+        let &(p, d, cseed) = seeds_map
+            .get(cname)
+            .ok_or_else(|| format!("missing seed for {cname}"))?;
+        let fcurve = fresh_select_curve(p, cseed)?;
+        let order = fcurve.record.group_order.ok_or("missing order")?;
+        let graph = match build_split_graph_sublinear(&fcurve.record, d, cseed, 512) {
+            Ok(g) => g,
+            Err(e) => {
+                cells.push(json!({ "cell": cname, "error": e }));
+                continue;
+            }
+        };
+        let n = graph.xs.len();
+        let mut field = LocalField::new(p);
+        let pos: Vec<Point> = graph
+            .xs
+            .iter()
+            .map(|&x| [x, upoly_eval(&graph.h, x, p)])
+            .collect();
+        let neg: Vec<Point> = pos.iter().map(|&pt| point_neg(&mut field, pt)).collect();
+        let mut counts = vec![0u64; n + 1];
+        count_identity_subsets(
+            &mut field,
+            &fcurve.record,
+            &pos,
+            &neg,
+            0,
+            None,
+            0,
+            &mut counts,
+        );
+        let mut abel_plus = None;
+        for &pt in &pos {
+            abel_plus = point_add(&mut field, &fcurve.record, abel_plus, Some(pt));
+        }
+        let mut binom = vec![1f64; n + 1];
+        for k in 1..=n {
+            binom[k] = binom[k - 1] * (n - k + 1) as f64 / k as f64;
+        }
+        let per_size: Vec<Value> = (1..=n)
+            .map(|k| {
+                json!({
+                    "k": k,
+                    "observed": counts[k],
+                    "expected": 2f64.powi(k as i32) * binom[k] / order as f64,
+                })
+            })
+            .collect();
+        cells.push(json!({
+            "cell": cname,
+            "p": p,
+            "d": d,
+            "order": order,
+            "base_points": n,
+            "abel_all_plus_sum_is_identity": abel_plus.is_none(),
+            "per_size": per_size,
+        }));
+    }
+    Ok(json!({ "cells": cells }))
+}
+
 pub fn run_pairshift_track_a(
     seeds_map: &BTreeMap<String, (u64, usize, u64)>,
     pruned: bool,
@@ -5183,6 +5312,32 @@ pub fn run_cli(args: &M4RatchetCliArgs) -> Result<Value, String> {
             Ok(json!({
                 "schema_version": 1,
                 "operation": "m4-ratchet.scaling",
+                "status": "complete",
+                "summary_out": a.summary_out,
+            }))
+        }
+        M4RatchetAction::BaseRelations(a) => {
+            let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
+            let (seeds_map, seeds_bytes) = load_seeds_map(&a.seeds)?;
+            let res = run_base_relations(&seeds_map)?;
+            let summary = json!({
+                "schema": "isogeny-labs/prime-base-relations-results/v1",
+                "study_id": "PRIME-FIELD-BASE-RELATIONS-20261214",
+                "protocol_sha256": sha256_hex(&proto_bytes),
+                "seeds_sha256": sha256_hex(&seeds_bytes),
+                "result": res,
+            });
+            if let Some(parent) = a.summary_out.parent() {
+                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+            fs::write(
+                &a.summary_out,
+                serde_json::to_string_pretty(&summary).unwrap() + "\n",
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(json!({
+                "schema_version": 1,
+                "operation": "m4-ratchet.base-relations",
                 "status": "complete",
                 "summary_out": a.summary_out,
             }))
