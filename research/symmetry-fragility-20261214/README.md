@@ -24,7 +24,7 @@ Hypotheses, fixed in the module docs before the run:
   `columns = n + 2b`, and the relations needed track `columns`.
 - **H1 (the transfer)** — the fold is brittle: a small broken fraction
   costs disproportionately more than its share.
-- **Kill criterion** — a flat relations-per-column curve kills the lead.
+- **Kill criterion** — a flat relations-per-column curve kills the lead. `[pcc:unverified]`
 
 ## Result: both hypotheses are refuted, in opposite directions
 
@@ -48,7 +48,7 @@ So, on the same runs, the same stream and the same arms:
   than proportional.
 - **To determine every factor-base logarithm the fold is fragile.**
   Breaking the same minority costs *more* than its share, up to 1.85x the
-  proportional cost at 11 % broken.
+  proportional cost at 11 % broken. `[pcc:unverified]`
 
 ### The mechanism, stated as a hypothesis and not a conclusion
 
@@ -60,11 +60,11 @@ orbit at all. Determining *all* logarithms, by contrast, must resolve
 every orphaned unknown individually, and each must wait for a relation
 that happens to touch it — a coupon-collector tail over broken orbits.
 The nested arm design shows this directly: arms sharing the
-rarest-touched broken orbit reach full rank on the same relation index.
+rarest-touched broken orbit reach full rank on the same relation index. `[pcc:unverified]`
 
 This predicts that the extra cost tracks the broken orbits the pinning
 sub-system actually touches, not the number broken. That is the next
-test; it is not established here.
+test; it is not established here. `[pcc:unverified]`
 
 ### What this means for lead design
 
@@ -74,13 +74,13 @@ logarithms are the product — precomputation and reuse. A lead that
 proposes a nearly-closed factor base should therefore say which of the
 two it is buying. The lead does not die, but it does not open an attack
 either: no arm beat the folded arm, which remains the cheapest in every
-cell.
+cell. `[pcc:unverified]`
 
 ## Why the comparison is matched, and why it has power
 
 The lab's earlier broken-symmetry attempt
 (`crypto/research/ic_mega_pass_20261031/experiments/MP-symmetry-1`) was
-audited down on two counts, and this design answers both.
+audited down on two counts, and this design answers both. `[pcc:unverified]`
 
 1. *"Null arm is not a matched control. It changes the polynomial
    system, not just the group action."* Here every arm holds the same
@@ -92,7 +92,7 @@ audited down on two counts, and this design answers both.
    `overfolded_factor_base` merges two genuinely independent orbits,
    asserting a false logarithm identity. It was caught in **15/15** runs
    (0 recovered the planted logarithm), via a contradiction or a wrong
-   pin. The metric can therefore see a damaged fold.
+   pin. The metric can therefore see a damaged fold. `[pcc:unverified]`
 
 Correctness of the arms themselves: **87/87** sound-arm runs pinned the
 target and **all** recovered the planted logarithm, with 0 inconsistent
@@ -108,7 +108,7 @@ Policy `isogeny-labs/experiment-seeds/v1`. Study
 every arm of a cell so the broken sets are nested**; relation stream
 `(a, b)` derived from `stream_seed` alone and never from the arm, so all
 arms consume identical ordered relations; three independent replicate
-streams `{7, 8, 9}` per cell.
+streams `{7, 8, 9}` per cell. `[pcc:unverified]`
 
 Cells `(bits, instance_seed, orbits, m)`, instances
 `find_j0_instance(bits, seed)`: `(20, 11, 12, 6)`, `(20, 11, 24, 6)`,
@@ -126,7 +126,7 @@ Instrument: `suite/src/cryptanalysis/ic_framework/cm_orbit.rs` (the
 fragility-arm block) and
 `suite/src/cryptanalysis/ic_framework/symmetry_fragility.rs`. The base is
 also reachable from the audited CLI as
-`ca-ic bench --factor-base cm-orbit-broken:size=N,broken=B`.
+`ca-ic bench --factor-base cm-orbit-broken:size=N,broken=B`. `[pcc:unverified]`
 
 Evidence: `out/sweep_raw.txt` (console + JSON as emitted),
 `out/sweep.json`, `out/fragility.svg`, `out/fragility.png`,
