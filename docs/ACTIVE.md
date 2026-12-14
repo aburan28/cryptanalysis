@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Sharp multiset presentations via orbit sums (Codex, started 2026-12-14, branch research/s4-orbitbase-20261214, PR pending)
+- [ ] Sharp multiset presentations via orbit sums (Codex, started 2026-12-14, branch research/s4-orbitbase-20261214, PR #2848)
 - [x] Shared coefficient projections for S₄ quadratic tables (Codex, started 2026-12-14, branch research/s4-projection-20261214, PR #2847)
 - [x] Coprime factor blocks for S₄ quadratic tables (Codex, started 2026-12-13, branch research/s4-factorgrid-20261213, PR #2846)
 - [x] Prime-field m3 CDCL(T) continuation lead 1 (UNSAT proof logs): dev-scale checked Boolean+theory proof-log machinery for cdcl-t-fp UNSAT rows — CaDiCaL DRAT tracing + structured theory-lemma log with emission-time justifications + independent replay checker (lemma validity vs exhaustive fixture semantics, DRAT check) + receipt on exact-UNSAT instances (OpenCode, started 2026-12-13, branch opencode/fp-m3-proof-log-20261213, PR #2764)
