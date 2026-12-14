@@ -1399,6 +1399,24 @@
         "AffineGrid.singleton",
         "AffineGrid.recover"
       ]
+    },
+    "suite/research/multiset_grid_width_20261214/GridWidth.lean": {
+      "sha256": "b2339fbd7fa9182a7dab40f32401a58f408a4de36d1618a47dc93cb43ae1e221",
+      "project_inputs": {
+        "suite/research/multiset_grid_width_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_grid_width_20261214/lakefile.toml": "8a366547f9237346fa28512759b7f00c1850d45af2a04915c00efd9eb2c23e9b"
+      },
+      "requested": [
+        "GridWidth.band",
+        "GridWidth.frontier",
+        "GridWidth.obstruction"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridWidth.band",
+        "GridWidth.frontier",
+        "GridWidth.obstruction"
+      ]
     }
   }
 }
