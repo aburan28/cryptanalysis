@@ -533,6 +533,22 @@
         "Eight.four",
         "Eight.scarcity"
       ]
+    },
+    "suite/research/s4_floor_20261213/Floor.lean": {
+      "sha256": "db8eb4c00e72f5317f193e517638dca184eefaa9b7e71e0a4ccf9e81f373f4ef",
+      "project_inputs": {
+        "suite/research/s4_floor_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_floor_20261213/lakefile.toml": "93f1cba61b4c19603a42cc2d90cfb4461b148857601c294edab3bba71373b30f"
+      },
+      "requested": [
+        "GridFloor.image",
+        "GridFloor.saturation"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridFloor.image",
+        "GridFloor.saturation"
+      ]
     }
   }
 }
