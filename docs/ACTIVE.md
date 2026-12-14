@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Ambient cubic basis before summation constraints (Codex, started 2026-12-14, branch research/multiset-ambient-20261214, PR #2862)
+- [x] Ambient cubic basis before summation constraints (Codex, started 2026-12-14, branch research/multiset-ambient-20261214, PR #2862)
 - [x] Local monomial frames for quadratic graphs (Codex, started 2026-12-14, branch research/multiset-localized-20261214, PR #2861)
 - [x] Field-generic S₄ direction panel over F₂₃ at widths 14-15, with the F₁₃ replay control (OpenCode, started 2026-12-13, branch research/s4-direction23-20261213, PR #2826)
 - [x] Indicator frames for quadratic graphs (Codex, started 2026-12-14, branch research/multiset-indicators-20261214, PR #2860)
