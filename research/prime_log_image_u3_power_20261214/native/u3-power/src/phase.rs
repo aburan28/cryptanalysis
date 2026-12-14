@@ -87,6 +87,31 @@ impl Phase {
         a.iter().map(|&x| (x as u64 * x as u64 % self.n as u64) as usize).collect()
     }
 
+    /// Correlation with a NAMED full quadratic phase `e((c2 x^2 + c1 x)/N)`:
+    /// `|sum_x (1_A - alpha)(x) e((c2 x^2 + c1 x)/N)| / |A|`.
+    /// `gamma_at` is the `c1 = 0` case; a genuine quadratic Bohr set with a linear term is only seen
+    /// by this one, which is why planted family (b) is scored here and not by `gamma_at`.
+    pub fn gamma_quad(&mut self, a_set: &[usize], c2: usize, c1: usize) -> f64 {
+        let n = self.n;
+        let (mut re, mut im) = (0.0, 0.0);
+        for &x in a_set {
+            let t = ((c2 as u64 * (x as u64 * x as u64 % n as u64) + c1 as u64 * x as u64) % n as u64) as usize;
+            re += self.cos[t];
+            im += self.sin[t];
+        }
+        self.phase_ops += a_set.len() as u64;
+        // mean-zero correction: alpha * sum_{x in Z/N} e((c2 x^2 + c1 x)/N)
+        let alpha = a_set.len() as f64 / n as f64;
+        let (mut gr, mut gi) = (0.0, 0.0);
+        for x in 0..n {
+            let t = ((c2 as u64 * (x as u64 * x as u64 % n as u64) + c1 as u64 * x as u64) % n as u64) as usize;
+            gr += self.cos[t];
+            gi += self.sin[t];
+        }
+        let (re, im) = (re - alpha * gr, im - alpha * gi);
+        (re * re + im * im).sqrt() / a_set.len() as f64
+    }
+
     /// `Gamma_a(A)`.
     pub fn gamma_at(&mut self, a_set: &[usize], a: usize) -> f64 {
         let sq = self.squares(a_set);
@@ -131,6 +156,38 @@ pub fn lin_bohr_order(n: usize, take: usize) -> Vec<usize> {
         .map(|k| {
             let r = 17 * k % n;
             (r.min(n - r), k)
+        })
+        .collect();
+    scored.sort_unstable();
+    scored[..take].iter().map(|&(_, k)| k).collect()
+}
+
+/// `k in 1..(N-1)/2` ordered by the CENTRED distance of `(c2 k^2 + c1 k) mod N` to `0`, i.e. a genuine
+/// quadratic-phase Bohr set `{k : ||c2 k^2/N + c1 k/N||_{R/Z} < eps}` with `eps` set by `take`
+/// (LEAD_H_U3POWER planted family (b); distinct from #2796's one-sided residue family (a)).
+pub fn quad_bohr_true_order(n: usize, take: usize, c2: usize, c1: usize) -> Vec<usize> {
+    let half = (n - 1) / 2;
+    let mut scored: Vec<(usize, usize)> = (1..=half)
+        .map(|k| {
+            let v = (c2 * ((k * k) % n) % n + c1 * k % n) % n;
+            (v.min(n - v), k)
+        })
+        .collect();
+    scored.sort_unstable();
+    scored[..take].iter().map(|&(_, k)| k).collect()
+}
+
+/// `k in 1..(N-1)/2` ordered by the centred distance of `(c3 k^3) mod N` - a CUBIC-phase control
+/// (LEAD_H_U3POWER planted family (c)): `U^4` is the norm that is guaranteed to see it, so its `U^3`
+/// response is the question, not an assumption.
+pub fn cubic_bohr_order(n: usize, take: usize, c3: usize) -> Vec<usize> {
+    let half = (n - 1) / 2;
+    let nn = n as u128;
+    let mut scored: Vec<(usize, usize)> = (1..=half)
+        .map(|k| {
+            let kk = k as u128;
+            let v = ((c3 as u128) * (kk * kk % nn) % nn * kk % nn) as usize;
+            (v.min(n - v), k)
         })
         .collect();
     scored.sort_unstable();
@@ -261,5 +318,43 @@ mod tests {
         let q = quad_bohr_order(n, 22);
         let l = lin_bohr_order(n, 22);
         assert_ne!(q, l);
+    }
+}
+
+#[cfg(test)]
+mod extra_family_tests {
+    use super::*;
+
+    #[test]
+    fn three_planted_families_are_distinct_and_sized() {
+        let n = 2027usize;
+        let take = 22usize;
+        let q_2796 = quad_bohr_order(n, take);
+        let q_true = quad_bohr_true_order(n, take, 17, 5);
+        let cubic = cubic_bohr_order(n, take, 17);
+        assert_eq!(q_2796.len(), take);
+        assert_eq!(q_true.len(), take);
+        assert_eq!(cubic.len(), take);
+        assert_ne!(q_2796, q_true, "family (b) must differ from #2796's family (a)");
+        assert_ne!(q_true, cubic, "family (c) must differ from family (b)");
+    }
+
+    /// Each family, taken pure, correlates with ITS OWN phase far above the chance floor.
+    #[test]
+    fn each_family_correlates_with_its_own_phase() {
+        let n = 2027usize;
+        let size = 44usize;
+        let mut ph = Phase::new(n);
+        let floor = ph.gamma_rand(size);
+        let mut r = Rng(1);
+        let q = plant_graded(n, size, &quad_bohr_order(n, size / 2), 16, &mut r);
+        assert!(ph.gamma_at(&q, 17) > 4.0 * floor, "family (a) vs its frequency");
+        // family (b) carries a linear term, so only the FULL quadratic phase sees it
+        let qt = plant_graded(n, size, &quad_bohr_true_order(n, size / 2, 17, 5), 16, &mut r);
+        assert!(ph.gamma_quad(&qt, 17, 5) > 4.0 * floor, "family (b) vs its own full quadratic phase");
+        assert!(ph.gamma_at(&qt, 17) < ph.gamma_quad(&qt, 17, 5), "pure-square Gamma must miss the linear part");
+        // family (c) is cubic: neither quadratic phase is the right test, recorded as such
+        let cu = plant_graded(n, size, &cubic_bohr_order(n, size / 2, 17), 16, &mut r);
+        assert_eq!(cu.len(), size);
     }
 }

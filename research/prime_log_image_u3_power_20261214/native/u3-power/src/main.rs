@@ -11,6 +11,7 @@ mod ec;
 #[allow(dead_code, clippy::manual_is_multiple_of, clippy::unnecessary_map_or)]
 mod families;
 mod phase;
+mod sparse;
 #[allow(dead_code)]
 mod sha256;
 #[allow(dead_code, clippy::needless_range_loop)]
@@ -218,6 +219,18 @@ struct CellOut {
     thresholds: String,
 }
 
+impl CellOut {
+    /// Flush every receipt to disk. Called after EACH cell, so a run stopped part way
+    /// (usage limit, crash) leaves the cells it finished on disk instead of nothing.
+    fn flush(&self, out: &str, log: &str) {
+        fs::write(format!("{}/power-summary.csv", out), &self.summary).unwrap();
+        fs::write(format!("{}/power-replicates.csv", out), &self.reps).unwrap();
+        fs::write(format!("{}/power-nulls.csv", out), &self.nulls).unwrap();
+        fs::write(format!("{}/thresholds.csv", out), &self.thresholds).unwrap();
+        fs::write(format!("{}/power-run.log", out), log).unwrap();
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn sweep_cell(
     root: &str,
@@ -404,14 +417,11 @@ fn cmd_power(dir: &str, out: &str, dials_050: &[&str], primes: &[u64]) {
             let size = *sizes.get(&(*p, beta.to_string())).expect("size from ref");
             let dials: Vec<&str> = if *beta == "0.50" { dials_050.to_vec() } else { vec!["quad"] };
             sweep_cell(&root, *p, c.n as usize, label, beta, size, &dials, &mut o, &mut log);
+            o.flush(out, &log);
         }
     }
     let _ = writeln!(log, "total sweep wall {:.1}s", t0.elapsed().as_secs_f64());
-    fs::write(format!("{}/power-summary.csv", out), &o.summary).unwrap();
-    fs::write(format!("{}/power-replicates.csv", out), &o.reps).unwrap();
-    fs::write(format!("{}/power-nulls.csv", out), &o.nulls).unwrap();
-    fs::write(format!("{}/thresholds.csv", out), &o.thresholds).unwrap();
-    fs::write(format!("{}/power-run.log", out), &log).unwrap();
+    o.flush(out, &log);
     print!("{}", log);
 }
 
@@ -673,6 +683,140 @@ fn cmd_svg(dir: &str) {
     println!("svg: wrote power.svg");
 }
 
+/// The extension panel of LEAD_H_U3POWER: ordinary prime-order curves from ~2^11 to ~2^22, scored with
+/// the SPARSE `U^3` (validated equal to #2796's dense code), three planted families, 40 nulls, 40
+/// replicates, giving `rho_min(N, beta, family)` at the brief's >= 95%-of-40 criterion.
+/// Frozen in PROTOCOL.md amendment 3 before any value of this arm was computed.
+const EXT_CURVES: [(u64, u64, usize); 6] = [
+    (2039, 10, 2053),
+    (8191, 2, 8219),
+    (65537, 73, 65983),
+    (262147, 16, 262027),
+    (1048583, 6, 1047667),
+    (4194319, 22, 4194599),
+];
+/// Largest order each density is scored at; larger cells are censored for cost, with the reason recorded.
+fn ext_max_order(beta: &str) -> usize {
+    match beta {
+        "0.30" => 4194599,
+        "0.40" => 1047667,
+        _ => 65983,
+    }
+}
+const EXT_BETAS: [&str; 3] = ["0.30", "0.40", "0.50"];
+const EXT_FAMILIES: [&str; 3] = ["quadInterval2796", "quadBohrTrue", "cubic"];
+const EXT_NULL: usize = 40;
+const EXT_REP: usize = 40;
+
+fn ext_order(family: &str, n: usize, take: usize) -> Vec<usize> {
+    match family {
+        "quadInterval2796" => quad_bohr_order(n, take),
+        "quadBohrTrue" => quad_bohr_true_order(n, take, 17, 5),
+        _ => cubic_bohr_order(n, take, 17),
+    }
+}
+
+fn cmd_extpower(dir: &str, out: &str) {
+    let seeds = fs::read_to_string(format!("{}/SEEDS.json", dir)).unwrap();
+    let root = root_of(&seeds);
+    let mut summary = String::from("p,N,beta,size,family,theta_num,reps,fire_rate,mean_Gamma_own,null_U3_mean,null_U3_sd,Gamma_rand\n");
+    let mut thr = String::from("p,N,beta,size,family,status,fire_rate_theta0,rho_min_95_bracket,pure_planted_z,null_U3_mean,null_U3_sd,monotone_ok,secs\n");
+    let mut nulls = String::from("p,N,beta,size,draw,U3\n");
+    let mut log = String::new();
+    let t_all = Instant::now();
+    for (p, _b, n) in EXT_CURVES.iter() {
+        for beta in EXT_BETAS.iter() {
+            let size = size_even((*p as f64).powf(beta.parse::<f64>().unwrap()));
+            if *n > ext_max_order(beta) {
+                for fam in EXT_FAMILIES.iter() {
+                    let _ = writeln!(
+                        thr,
+                        "{},{},{},{},{},censored-cost,,not_measured,,,,,0",
+                        p, n, beta, size, fam
+                    );
+                }
+                let _ = writeln!(log, "cell p={} N={} beta={} size={} CENSORED (cost)", p, n, beta, size);
+                continue;
+            }
+            let t0 = Instant::now();
+            let mut sp = sparse::Sparse::new(*n);
+            let mut ph = Phase::new(*n);
+            // --- null ---
+            let mut rng_null = Rng::from_label(&root, &format!("ext_null/N{}/b{}", n, beta));
+            let mut pool: Vec<f64> = Vec::with_capacity(EXT_NULL);
+            for i in 0..EXT_NULL {
+                let a = random_neg_closed(*n, size, &mut rng_null);
+                let v = sp.u3(&a);
+                pool.push(v);
+                let _ = writeln!(nulls, "{},{},{},{},{},{:e}", p, n, beta, size, i, v);
+            }
+            let (nm, nsd) = mean_sd(&pool);
+            // --- families ---
+            for fam in EXT_FAMILIES.iter() {
+                let order = ext_order(fam, *n, size / 2);
+                let mut rates: Vec<f64> = Vec::new();
+                let mut pure_z = f64::NAN;
+                for &t in THETA_GRID.iter() {
+                    let mut rng = Rng::from_label(&root, &format!("ext_plant/N{}/b{}/{}/t{}", n, beta, fam, t));
+                    let (mut fire, mut gsum) = (0usize, 0.0f64);
+                    for _ in 0..EXT_REP {
+                        let a = plant_graded(*n, size, &order, t, &mut rng);
+                        let v = sp.u3(&a);
+                        let z = (v - nm) / nsd;
+                        if z >= 3.0 {
+                            fire += 1;
+                        }
+                        // correlation at the family's OWN phase
+                        gsum += match *fam {
+                            "quadInterval2796" => ph.gamma_at(&a, 17),
+                            "quadBohrTrue" => ph.gamma_quad(&a, 17, 5),
+                            _ => ph.gamma_at(&a, 17),
+                        };
+                        if t == 16 {
+                            pure_z = z;
+                        }
+                    }
+                    let rr = EXT_REP as f64;
+                    let _ = writeln!(
+                        summary,
+                        "{},{},{},{},{},{},{},{:.4},{:.6},{:e},{:e},{:.6}",
+                        p, n, beta, size, fam, t, EXT_REP, fire as f64 / rr, gsum / rr, nm, nsd, ph.gamma_rand(size)
+                    );
+                    rates.push(fire as f64 / rr);
+                }
+                // rho_min at the brief's >= 95% of 40 criterion, as a bracket between grid points
+                let mut bracket = String::from(">16/16 (never reached)");
+                for i in 0..rates.len() {
+                    if rates[i] >= 0.95 {
+                        bracket = if i == 0 {
+                            "<=0/16".into()
+                        } else {
+                            format!("[{}/16,{}/16]", THETA_GRID[i - 1], THETA_GRID[i])
+                        };
+                        break;
+                    }
+                }
+                let mono = rates.windows(2).all(|w| w[1] >= w[0] - 3.0 * 0.079);
+                let _ = writeln!(
+                    thr,
+                    "{},{},{},{},{},measured,{:.4},\"{}\",{:.4},{:e},{:e},{},{:.1}",
+                    p, n, beta, size, fam, rates[0], bracket, pure_z, nm, nsd, mono, t0.elapsed().as_secs_f64()
+                );
+            }
+            let secs = t0.elapsed().as_secs_f64();
+            let _ = writeln!(log, "cell p={} N={} beta={} size={} done {:.1}s (sparse ops {})", p, n, beta, size, secs, sp.ops);
+            println!("  ext cell p={} N={} beta={} size={} {:.1}s", p, n, beta, size, secs);
+            fs::write(format!("{}/ext-summary.csv", out), &summary).unwrap();
+            fs::write(format!("{}/ext-thresholds.csv", out), &thr).unwrap();
+            fs::write(format!("{}/ext-nulls.csv", out), &nulls).unwrap();
+            fs::write(format!("{}/ext-run.log", out), &log).unwrap();
+        }
+    }
+    let _ = writeln!(log, "extension panel total wall {:.1}s", t_all.elapsed().as_secs_f64());
+    fs::write(format!("{}/ext-run.log", out), &log).unwrap();
+    print!("{}", log);
+}
+
 fn cmd_calibrate() {
     for n in [1291usize, 2027, 3407, 4027, 8219] {
         let mut g = Gowers::new(n);
@@ -680,6 +824,65 @@ fn cmd_calibrate() {
         let t = Instant::now();
         let _ = g.u2_u3(&a);
         println!("N={} one U3 eval {:.3}s ({} butterflies)", n, t.elapsed().as_secs_f64(), g.butterflies());
+    }
+}
+
+/// Time one SPARSE `U^3` evaluation per (N, |A|), to size the extension panel before freezing it.
+fn cmd_calibrate_sparse(ns: &[usize], betas: &[f64]) {
+    for &n in ns {
+        let mut sp = sparse::Sparse::new(n);
+        for &b in betas {
+            let size = size_even((n as f64).powf(b));
+            let mut rng = Rng(99);
+            let a = random_neg_closed(n, size, &mut rng);
+            let t = Instant::now();
+            let v = sp.u3(&a);
+            println!(
+                "N={} beta={:.2} |A|={} sparse U3 {:.3}s ops={} value={:e}",
+                n,
+                b,
+                size,
+                t.elapsed().as_secs_f64(),
+                sp.ops,
+                v
+            );
+        }
+    }
+}
+
+/// `floor(x)` rounded down to even, at least 16 - #2796's `xint(beta)` sizing rule.
+fn size_even(x: f64) -> usize {
+    let s = x.floor() as usize;
+    (s - s % 2).max(16)
+}
+
+/// Scan `b` for ordinary prime-order curves `y^2 = x^3 + 3x + b` near each target prime.
+fn cmd_findcurves(targets: &[u64]) {
+    for &t in targets {
+        // first prime >= target
+        let mut p = t | 1;
+        while !ec::is_prime(p) {
+            p += 2;
+        }
+        let mut found = 0;
+        for b in 1..p {
+            let total = ec::count_points(3, b, p);
+            if total == p || !ec::is_prime(total) {
+                continue;
+            }
+            match ec::j_inv(3, b, p) {
+                Some(j) if j != 0 && j != 1728 => {}
+                _ => continue,
+            }
+            println!("p={} b={} N={} ordinary prime-order", p, b, total);
+            found += 1;
+            if found >= 1 {
+                break;
+            }
+        }
+        if found == 0 {
+            println!("p={} NO prime-order curve found", p);
+        }
     }
 }
 
@@ -710,6 +913,19 @@ fn main() {
         }
         "locate" => cmd_locate(&dir),
         "svg" => cmd_svg(&dir),
+        "extpower" => {
+            let out = arg("--out", &dir);
+            cmd_extpower(&dir, &out);
+        }
+        "calibrate-sparse" => {
+            let ns: Vec<usize> = arg("--orders", "8219").split(',').map(|x| x.parse().unwrap()).collect();
+            let bs: Vec<f64> = arg("--betas", "0.3,0.4,0.5").split(',').map(|x| x.parse().unwrap()).collect();
+            cmd_calibrate_sparse(&ns, &bs);
+        }
+        "findcurves" => {
+            let ps: Vec<u64> = arg("--targets", "").split(',').filter(|s| !s.is_empty()).map(|x| x.parse().unwrap()).collect();
+            cmd_findcurves(&ps);
+        }
         _ => {
             eprintln!("usage: u3-power <calibrate|parity|power|locate|svg> [--research-dir DIR]");
             std::process::exit(1);

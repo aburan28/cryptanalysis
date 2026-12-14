@@ -165,3 +165,38 @@ no z-score, no firing rate and no `Gamma`).
    **not** replayed and the report says so; their determinism rests on the same seeded code path as the replayed cells and
    is asserted, not demonstrated. `parity` and `locate` are deterministic and are compared against #2796's committed
    receipts, which is a stronger check than self-replay.
+3. **2026-12-14, pre-outcome - the EXTENSION PANEL (`extpower`), added to close the gap between this protocol and the
+   task brief.** When this protocol was frozen it answered a narrower question than `LEAD_H_U3POWER` asks. The brief
+   additionally requires (i) an exact **sparse** `U^3` validated against the dense method and brute force, (ii) orders
+   from `~2^11` to `~2^22` rather than `N <= 8219`, (iii) densities `beta in {0.3, 0.4, 0.5}`, (iv) a genuine
+   quadratic-phase Bohr family with a linear term and a **cubic**-phase positive control, and (v) `rho_min(N)` at a
+   `>= 95% of 40 replicates` criterion. The original panel above is **kept and run unchanged** (it is the arm that
+   qualifies #2796, because it uses #2796's own dense code on #2796's own group orders). This amendment adds a second,
+   clearly separate arm, frozen here before any value of it was computed:
+
+   * **Statistic:** `native/u3-power/src/sparse.rs`, an exact sparse evaluation of the same
+     `||f||_{U^3}^8 = N^{-1} sum_h ||Delta_h f||_{U^2}^4`, with the algebraic expansion of `Delta_h f` documented in the
+     module header. It is checked equal to the `O(N^4)` brute force at `N = 31` and to #2796's dense FFT code at
+     `N = 2027` (the brief's required check) and at `N = 101, 1291, 3407`, to a relative `1e-9`.
+     Measured cost `O(E2 + |A|^3 + N)` with `E2 = sum_s C_a(s)^2`; the brief's stated target was
+     `O(sum_h |A cap (A-h)|^2 + N)`, and the `|A|^3` cross term is reported, not hidden.
+   * **Curves:** six ordinary (`j not in {0,1728}`) prime-order curves `y^2 = x^3 + 3x + b`, found by `findcurves`:
+     `(p, b, N)` = (2039, 10, 2053), (8191, 2, 8219), (65537, 73, 65983), (262147, 16, 262027),
+     (1048583, 6, 1047667), (4194319, 22, 4194599).
+   * **Densities:** `beta in {0.30, 0.40, 0.50}`, `size = floor(p^beta)` rounded down to even, at least 16.
+   * **Cost censoring, declared now:** `beta = 0.30` is scored at all six orders, `beta = 0.40` up to `N = 1047667`,
+     `beta = 0.50` up to `N = 65983`. Every larger cell is written to `ext-thresholds.csv` with
+     `status = censored-cost` and `rho_min = not_measured`, which **blocks** that cell's conclusion and is never
+     reported as a pass. The measured single-evaluation costs that set these limits are
+     0.024 / 1.572 / 117.1 s at `N = 1048583` for `beta` = 0.30 / 0.40 / 0.50.
+   * **Planted families:** (a) `quadInterval2796` = `{k : 17 k^2 mod N smallest}`, #2796's own control;
+     (b) `quadBohrTrue` = `{k : ||(17 k^2 + 5 k)/N||_{R/Z} smallest}`, a genuine quadratic phase with a linear term;
+     (c) `cubic` = `{k : ||17 k^3 / N||_{R/Z} smallest}`, a cubic-phase control (`U^4` is the norm guaranteed to see
+     it, so its `U^3` response is the measurement, not an assumption).
+   * **Null:** 40 random negation-closed sets per cell (the brief's number), stream `ext_null`.
+   * **Dial and criterion:** the same `theta` grid, 40 replicates per `(family, theta)` (stream `ext_plant`), and
+     `rho_min` = the smallest `theta` whose firing rate reaches **0.95** (that is `>= 38/40`), reported as a bracket
+     between grid points. The `theta = 1` z-score of each family is recorded per cell to test prediction P1 of the
+     brief (that #2796's own control is itself a weak `U^3` set at small `N`).
+   * **Effect size:** each family is scored at **its own** phase - `Gamma_17` for (a) and (c), `Gamma_{17,5}`
+     (`gamma_quad`) for (b), since a pure-square `Gamma` provably cannot see a linear term.
