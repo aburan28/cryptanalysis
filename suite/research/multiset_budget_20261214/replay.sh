@@ -13,3 +13,4 @@ if [[ -n ${1:-} ]];then
     cp "$tmp/sweep.csv" "$tmp/profiles.csv" "$1/"
 fi
 diff -u sweep.csv "$tmp/sweep.csv"
+diff -u profiles.csv "$tmp/profiles.csv"
