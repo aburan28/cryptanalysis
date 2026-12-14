@@ -33,4 +33,20 @@ jobs:
             suite/research/s4_adaptive_20261213
             suite/research/s4_nested_20261213
             suite/research/s4_frontier_20261213
+      - run: python3 -m pip install numpy
       - run: ./replay.sh
+  implications:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: suite/research/s4_reduce_20261213
+      - name: Check the pinned Lean implications
+        working-directory: suite/research/s4_reduce_20261213
+        shell: bash
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" FilteredReduction.lean | tee "$RUNNER_TEMP/axioms"

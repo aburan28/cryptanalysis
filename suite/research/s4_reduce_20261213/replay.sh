@@ -39,5 +39,6 @@ run(){
 compile main.rs "$tmp/reduce"
 run "$tmp/reduce" "$tmp/stream" "$tmp/direct.stream" "$tmp/forms" >"$tmp/counts.csv"
 (cd "$tmp"; sha256sum forms counts.csv)
+run python3 audit.py "$tmp/counts.csv" "$tmp/forms"
 xz -c "$tmp/counts.csv"|base64
 

@@ -227,7 +227,12 @@ impl Input {
         (free, nf, sys.cost)
     }
     // Filtered closure. Every pivot with degree <=10 is shifted at most once per axis.
-    fn compact(&self, g: &[Row], q: &[Row]) -> (Vec<usize>, Vec<Vec<u8>>, Cost, usize, String) {
+    fn compact(
+        &self,
+        g: &[Row],
+        q: &[Row],
+        ordered: bool,
+    ) -> (Vec<usize>, Vec<Vec<u8>>, Cost, usize, String) {
         let mut sys = System::new(364);
         let mut pending = vec![];
         for r in q
@@ -237,16 +242,25 @@ impl Input {
         {
             if let Some(i) = sys.insert(r) {
                 if i < 286 {
-                    pending.push(i)
+                    pending.push((i, 0))
                 }
             }
         }
         assert!(sys.p[286..].iter().all(Option::is_some));
+        // The first 84 low pivots are quartic multiples with multiplier degree <=6.
+        // All their coordinate multiples are already in the initial space.
+        assert_eq!(pending.len(), 120);
+        if ordered {
+            pending.drain(..84);
+        }
         let mut profile = vec![sys.free().len()];
-        while !pending.is_empty() {
+        while !pending.is_empty() && (!ordered || profile.len() <= 3) {
             let mut next = vec![];
-            for i in pending {
-                for axis in 0..3 {
+            for axis in 0..3 {
+                for &(i, start) in &pending {
+                    if axis < start {
+                        continue;
+                    }
                     let mut row: Row = sys.p[i]
                         .as_ref()
                         .unwrap()
@@ -256,7 +270,7 @@ impl Input {
                     row.push((self.shift[i][axis], 1));
                     if let Some(k) = sys.insert(&row) {
                         assert!(k < 286);
-                        next.push(k)
+                        next.push((k, if ordered { axis } else { 0 }))
                     }
                 }
             }
@@ -361,7 +375,7 @@ fn main() {
         let (mask, t) = (num(m), num(u));
         let (g, q) = (&input.grid[&mask], &input.quartic[&t]);
         assert_eq!((g.len(), q.len()), (394, 283));
-        let (free, nf, cost, low, profile) = input.compact(g, q);
+        let (free, nf, cost, low, profile) = input.compact(g, q, true);
         let (basis, full, literal) = input.direct(g, q);
         assert_eq!(basis, free, "{case} {profile}");
         assert!(nf == full, "{case}");
