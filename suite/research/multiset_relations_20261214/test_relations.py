@@ -68,6 +68,34 @@ def evaluate(pts,polys):
     return cols
 
 
+def audit_stages(cols,table,rows,n,ranks):
+    # Projectively equal columns have canonically proportional expansions
+    # in the affine basis. Use the first member to price the whole class.
+    seen = set()
+    prices = {}
+    for j,v in enumerate(cols):
+        a = next((x for x in v if x),0)
+        if not a:
+            continue
+        inv = pow(a,-1,13)
+        key = bytes((x*inv)%13 for x in v)
+        if key not in seen and j>=n:
+            prices[j] = 1+sum(bool(c) for c in table['rows'][j-n][1])
+        seen.add(key)
+    simple = 2*ranks[1]-ranks[0]+sum(prices.values())
+    # Starting from the certified short span, test each singleton head
+    # in order of its affine expansion cost by a separate forward rank.
+    projected = [{i:a for i,a in r.items() if i>=n} for r in rows if len(r)<=4]
+    stage = sum(len(r) for r in rows if len(r)<=4)
+    for price in sorted(set(prices.values())):
+        cols_at_price = [{j:1} for j,c in prices.items() if c==price]
+        before = rank(projected)
+        projected.extend(cols_at_price)
+        stage += (rank(projected)-before)*price
+    assert rank(projected)==len(rows)
+    return simple,stage
+
+
 def check(dest):
     grids = [[x for _,x in zeros(t)] for t in range(13)]
     plans = basis.read(basis.parent/'plans.json')
@@ -107,11 +135,15 @@ def check(dest):
         u,h,rs = audit_short(dest/'verify',cols)
         assert [sum(len(r)<=k for r in rows) for k in range(1,5)]==rs
         new = sum(map(len,rows))
-        assert 5*m-sum(rs)<=new<=old
+        simple,stage = audit_stages(cols,table,rows,n,rs)
+        assert [simple,stage]==[int(cost['simple']),int(cost['stage'])]
+        assert 5*m-sum(rs)<=new<=int(cost["ordered"])<=stage<=simple<=old
         total += m
         assert [int(cost[k]) for k in 'n m classes collisions r1 r2 r3 r4 lower old new'.split()]==[
             n,m,u,h,*rs,5*m-sum(rs),old,new]
     assert not expected
+    plan = [r for r in data if r['plan']=='6']
+    assert 2*sum(int(r['new']) for r in plan)<=sum(int(r['old']) for r in plan)
     print('verified',len(data),'systems and',total,'relations')
 
 

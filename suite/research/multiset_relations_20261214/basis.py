@@ -126,6 +126,19 @@ def select(candidates,ids,n):
     assert len(piv)==width
 
 
+def polish(exe,rows,ids):
+    pos = {j:i for i,j in enumerate(ids)}
+    width = len(ids)
+    data = bytearray(width*len(rows))
+    for i,row in enumerate(rows):
+        for j,c in row.items():
+            data[i*width+pos[j]] = c
+    out = subprocess.check_output([str(exe)],input=width.to_bytes(2,'little')+data)
+    assert len(out)==len(data)
+    return [{ids[j]:c for j,c in enumerate(out[i:i+width]) if c}
+            for i in range(0,len(out),width)]
+
+
 def solve(exe,table):
     n = len(table['tails'])
     m = len(table['rows'])
@@ -142,13 +155,15 @@ def solve(exe,table):
         simple += len(r)
     stage = sum(map(len,tiny))+sum(map(len,select(candidates,ids,n)))
     candidates.extend(alternatives(cols,ids,table))
-    rows = tiny+list(select(candidates,ids,n))
+    chosen = list(select(candidates,ids,n))
+    ordered = sum(map(len,tiny))+sum(map(len,chosen))
+    rows = tiny+polish(exe.with_name('polish'),chosen,ids)
     assert len(rows)==m
     hist = Counter(map(len,rows))
     ranks = [sum(hist[k] for k in range(1,j+1)) for j in range(1,5)]
     lower = 5*m-sum(ranks)
     old = m+sum(bool(c) for v in cols[n:] for c in v)
-    result = [n,m,len(ids),raw_count,*ranks,lower,old,simple,stage,sum(map(len,rows))]
+    result = [n,m,len(ids),raw_count,*ranks,lower,old,simple,stage,ordered,sum(map(len,rows))]
     return rows,result
 
 
@@ -156,7 +171,7 @@ def run(dest):
     data = []
     with (dest/'costs.csv').open('w') as out:
         writer = csv.writer(out,lineterminator='\n')
-        writer.writerow('plan t n m classes collisions r1 r2 r3 r4 lower old simple stage new'.split())
+        writer.writerow('plan t n m classes collisions r1 r2 r3 r4 lower old simple stage ordered new'.split())
         for table in inputs(dest):
             rows,result = solve(dest/'short',table)
             writer.writerow([table['index'],table['t'],*result])
