@@ -16,4 +16,10 @@ for w in {1..13};do
     done
 done
 "${compute[@]}" python3 panel.py "$tmp"
-(cd "$tmp";cat costs.csv;sha256sum costs.csv)
+(cd "$tmp";sha256sum costs.csv) | diff -u outputs.sha256 -
+diff -u costs.csv "$tmp/costs.csv"
+for item in 8191-5 8191-10 8191-12 4096-8 4097-4 5461-3 8187-2 7679-9;do
+    p="$tmp/$item"
+    "${compute[@]}" "$tmp/direct" "${item%-*}" "${item#*-}" "$p.table" "$p.cert" >"$p.stats"
+done
+"${compute[@]}" python3 verify.py "$tmp"
