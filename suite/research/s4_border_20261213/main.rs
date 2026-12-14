@@ -234,7 +234,7 @@ fn main() {
     }
     let compare = a.get(3).is_some_and(|s| s == "compare");
     if compare {
-        println!("mask,t,n,d8,d9,d10,setup_mul,setup_add,setup_inv,cached_mul,cached_add,cached_inv,plain_mul,plain_add,plain_inv,lazy_mul,lazy_add,lazy_inv,full_mul,full_add,full_inv");
+        println!("mask,t,n,d8,d9,d10,setup_mul,setup_add,setup_inv,cached_mul,cached_add,cached_inv,plain_mul,plain_add,plain_inv,lazy_mul,lazy_add,lazy_inv,full_mul,full_add,full_inv,plain_setup_mul,plain_setup_add,plain_setup_inv,lazy_setup_mul,lazy_setup_add,lazy_setup_inv");
     }
     for case in include_str!("cases.csv").lines() {
         let (m, t) = case.split_once(',').unwrap();
@@ -249,18 +249,20 @@ fn main() {
             f.write_all(&out.nf[i]).unwrap();
         }
         if compare {
-            let (plain, _, p) = reduce::<false>(&input, m, t, true, true);
-            let (lazy, _, l) = reduce::<false>(&input, m, t, false, true);
+            let (plain, plain_setup, p) = reduce::<false>(&input, m, t, true, true);
+            let (lazy, lazy_setup, l) = reduce::<false>(&input, m, t, false, true);
             let (full, _, b) = reduce::<false>(&input, m, t, true, false);
             assert!(out == full && out == plain && plain == lazy, "{case}");
             let [x, y, z] = out.visits;
             println!(
-                "{case},{n},{x},{y},{z},{},{},{},{},{}",
+                "{case},{n},{x},{y},{z},{},{},{},{},{},{},{}",
                 setup.csv(),
                 cost.csv(),
                 p.csv(),
                 l.csv(),
-                b.csv()
+                b.csv(),
+                plain_setup.csv(),
+                lazy_setup.csv()
             );
         }
     }

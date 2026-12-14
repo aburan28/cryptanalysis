@@ -25,9 +25,9 @@ def records():
 
 
 def report(rows):
-    for name in ("baseline","parent","lazy","plain","cached","setup"):
+    for name in ("baseline","parent","full","lazy","plain","cached","setup"):
         print(name,*(sum(r[name+"_"+op] for r in rows) for op in ("mul","add","inv")))
-    for name in ("lazy","plain","cached"):
+    for name in ("full","lazy","plain","cached"):
         for op in ("mul","add","inv"):
             delta=[r[name+"_"+op]-r["baseline_"+op] for r in rows]
             worst=rows[delta.index(max(delta))]
@@ -55,7 +55,14 @@ class Result(unittest.TestCase):
         data=records()
         self.assertEqual(Path("outputs.sha256").read_text().split()[0],
                          Path("../s4_reduce_20261213/outputs.sha256").read_text().split()[0])
-        for r in data:
+        original=lzma.decompress(Path("full.csv.xz").read_bytes())
+        assert hashlib.sha256(original).hexdigest()==Path("full.sha256").read_text().splitlines()[1].split()[0]
+        first=list(csv.DictReader(original.decode().splitlines()))
+        for r,old in zip(data,first,strict=True):
+            for key in ("mask","t","n","d8","d9","d10"):
+                self.assertEqual(r[key],int(old[key]))
+            for op in ("mul","add","inv"):
+                self.assertEqual(r["full_"+op],int(old["plain_"+op]))
             self.assertEqual(r["d8"],45)
             self.assertLessEqual(r["d9"],55)
             self.assertLessEqual(r["d10"],66)
@@ -67,6 +74,10 @@ class Result(unittest.TestCase):
         self.assertEqual(sum(r["baseline_mul"] for r in data),2952789920)
         self.assertEqual(sum(r["parent_mul"] for r in data),6191876910)
         self.assertLess(sum(r["cached_mul"] for r in data),2952789920)
+        self.assertEqual(sum(r["plain_mul"] for r in data),2818496280)
+        self.assertEqual(sum(r["cached_mul"] for r in data),192699936)
+        self.assertEqual(sum(r["plain_mul"]>r["baseline_mul"] for r in data),534)
+        self.assertTrue(all(r["cached_mul"]<r["baseline_mul"] for r in data))
 
 
 if __name__=="__main__":
