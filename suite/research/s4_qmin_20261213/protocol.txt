@@ -7,3 +7,8 @@ per input symbolically using pivot ranks and explicit selected forms.
 Independently verify all equations, homogeneous ranks and exclusions.
 Compare costs, coordinate counts and regularity with #2817 and #2818.
 No held-out selection or timing claims.
+
+The first screen missed twelve cases. Use the observed line and
+plane certificates to raise their lower bounds by one. Search one
+common seed per adjusted count in descending dimension order. Test
+the resulting decision rule independently on all identifiers.
