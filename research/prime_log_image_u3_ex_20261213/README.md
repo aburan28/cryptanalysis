@@ -1,6 +1,6 @@
 # Gowers U^3 and multiplicative energy of log_G(V) on ordinary prime-order curves; E^x detects CM j=0 orbit bases (closes IDEA-20261109-6a9a3d)
 
-Status: in progress. The draft PR was opened as the task's first step (owner rule, 2026-11-16).
+Status: complete (negative-for-this-protocol; U^3 power limited). See `REPORT.md`; frozen protocol `PROTOCOL.md`, seeds `SEEDS.json`, Rust crate `native/log-image-u3-ex`, Lean `lean/LogImageEnergy.lean`.
 
 ## Question
 Do the discrete-log images of constructible factor bases (x-interval, Kummer coset, Dickson, split-graph) on ordinary prime-order curves carry quadratic-phase (Gowers U^3) or multiplicative (E^x in F_N^*) structure that the U^2 and additive-energy statistics do not see, measured against size-matched random negation-closed nulls with planted and CM positive controls?
