@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Prime-field IC lead `prime_field_weak_class_instruments_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (pi, started 2026-12-14, completed 2026-12-14, branch `research/prime-weak-class-instruments-20261214`, PR #2883)
 - [x] Full selection counts at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-full-counts-20261214, PR #2907)
 - [x] Name the prime-field split-graph IC cost-per-relation obstruction (`ic:prime-split-graph-secant-lane1`): `problems/prime-field-split-graph-ic-cost-per-relation-linear-in-order.md` records Stages 1-8 evidence (PR #2900, #2904), the derived linear-in-r scaling under a stated oracle model, and the generic-table end-to-end DLP as the next step (Antigravity, completed 2026-12-14, branch research/prime-ic-cost-obstruction-20261214) [pcc:unverified]
 - [x] Omission patterns and fiber quotas at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-omissions-20261214, PR #2905)
