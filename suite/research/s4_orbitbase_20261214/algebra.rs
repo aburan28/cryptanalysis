@@ -44,7 +44,9 @@ impl Field {
         let d = modulus.len();
         assert!((2..=256).contains(&p) && (2..p).all(|i| p % i != 0));
         assert!((1..=8).contains(&d) && modulus.iter().all(|&a| a < p));
-        let q = p.pow(d as u32);
+        let q = p
+            .checked_pow(d as u32)
+            .expect("field order exceeds byte encoding");
         assert!(q <= 256);
         let digits = |x: usize| (0..d).map(|i| x / p.pow(i as u32) % p).collect::<Vec<_>>();
         let encode = |a: &[usize]| a.iter().rev().fold(0, |z, &x| z * p + x % p) as u8;
