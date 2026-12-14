@@ -88,7 +88,7 @@ fn main() {
         let v: Vec<_> = line.split(',').collect();
         let p = survivors(num(v[0]), v[1].parse().unwrap());
         assert_eq!(p.len(), num(v[2]));
-        let h = |j| v[7].split(':').take(j + 1).map(num).sum::<usize>();
+        let h = |j: usize| v[7].split(':').take(j + 1).map(num).sum::<usize>();
         let k = (0usize..=7)
             .find(|&k| {
                 (k != 1 || h(4) >= p.len())
