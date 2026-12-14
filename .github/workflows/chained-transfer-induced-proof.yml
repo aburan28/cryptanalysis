@@ -136,6 +136,9 @@ jobs:
             suite/research/multiset_site_199_20261214/Site199.lean
             suite/research/multiset_site_199_20261214/lakefile.toml
             suite/research/multiset_site_199_20261214/lean-toolchain
+            suite/research/multiset_seven_limit_20261214/SevenLimit.lean
+            suite/research/multiset_seven_limit_20261214/lakefile.toml
+            suite/research/multiset_seven_limit_20261214/lean-toolchain
             suite/research/multiset_omissions_20261214/Omissions.lean
             suite/research/multiset_omissions_20261214/lakefile.toml
             suite/research/multiset_omissions_20261214/lean-toolchain
