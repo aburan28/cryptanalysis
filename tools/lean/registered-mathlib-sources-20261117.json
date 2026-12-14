@@ -1643,6 +1643,30 @@
         "Dictionary.large_overlap",
         "Dictionary.all_degrees"
       ]
+    },
+    "suite/research/multiset_ten_20261214/DegreeTen.lean": {
+      "sha256": "5b309ef9d5ddd0feef36674e0721bc29f4b60b856161a38d0d42a8756fa537cc",
+      "project_inputs": {
+        "suite/research/multiset_ten_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_ten_20261214/lakefile.toml": "0b6aabfcc8284fbfebd6d4f249e97c47624bc453fafd2e9c687458749d18462e"
+      },
+      "requested": [
+        "DegreeTen.mandatory",
+        "DegreeTen.positive_masks",
+        "DegreeTen.full_scope",
+        "DegreeTen.budget",
+        "DegreeTen.impossible",
+        "DegreeTen.high_count"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "DegreeTen.mandatory",
+        "DegreeTen.positive_masks",
+        "DegreeTen.full_scope",
+        "DegreeTen.budget",
+        "DegreeTen.impossible",
+        "DegreeTen.high_count"
+      ]
     }
   }
 }
