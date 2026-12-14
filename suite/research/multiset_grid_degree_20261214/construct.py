@@ -111,7 +111,7 @@ def build(dest):
     nested = next(seq for r,seq in entries if r['tag']=='nested' and r['width']==29)
     with (dest/'frontier.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')
-        out.writerow('width regularity free independent nested_free nested_independent prior'.split())
+        out.writerow('width regularity free independent nested_stop nested_independent prior'.split())
         for w in range(3,455):
             d = next(k for k in range(1,13) if comb(w+k,k)>=N)
             if w==454:

@@ -1,4 +1,4 @@
-width,regularity,free,independent,nested_free,nested_independent,prior
+width,regularity,free,independent,nested_stop,nested_independent,prior
 3,13,1,1,1,1,1
 4,9,5,5,5,5,5
 5,7,6,6,6,6,6
