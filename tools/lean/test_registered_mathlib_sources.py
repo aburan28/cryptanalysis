@@ -34,7 +34,22 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 42)
+        self.assertEqual(len(rows), 56)
+        self.assertEqual(rows['suite/research/s4_orbitbase_20261214/OrbitBase.lean']['native_names'], ['OrbitBase.orbitCoordinates', 'OrbitBase.operator', 'OrbitBase.saturated', 'OrbitBase.sharp'])
+        self.assertEqual(rows['suite/research/s4_projection_20261214/Projection.lean']['native_names'], ['Projection.pairCode', 'Projection.merge', 'Projection.beforeAssembly'])
+        self.assertEqual(rows['suite/research/s4_factorgrid_20261213/FactorGrid.lean']['native_names'], ['FactorGrid.productImage', 'FactorGrid.representative', 'FactorGrid.independent', 'FactorGrid.bound'])
+        self.assertEqual(rows['suite/research/s4_powergrid_20261213/PowerGrid.lean']['native_names'], ['PowerGrid.invariantProduct', 'PowerGrid.normalStep', 'PowerGrid.sameNormal'])
+        self.assertEqual(rows['suite/research/s4_associators_20261213/Associators.lean']['native_names'], ['Associators.recover', 'Associators.cycle', 'Associators.unitCase', 'Associators.single'])
+        self.assertEqual(rows['suite/research/s4_allsets_20261213/AllSets.lean']['native_names'], ['AllSets.restriction', 'AllSets.diagonal', 'AllSets.ranks', 'AllSets.minima'])
+        self.assertEqual(rows['suite/research/s4_homogeneous_20261213/Homogeneous.lean']['native_names'], ['Homogeneous.layer', 'Homogeneous.quotient', 'Homogeneous.enumeration', 'Homogeneous.profile'])
+        self.assertEqual(rows['suite/research/s4_widepair_20261213/WidePair.lean']['native_names'], ['WidePair.liftSpan', 'WidePair.restrictEval', 'WidePair.ordered', 'WidePair.minima', 'WidePair.degreeGap'])
+        self.assertEqual(rows['suite/research/s4_reduce_20261213/FilteredReduction.lean']['native_names'], ['FilteredReduction.coalesce', 'FilteredReduction.extendForm', 'FilteredReduction.quotient'])
+        self.assertEqual(rows['suite/research/s4_pair_20261213/PairLift.lean']['native_names'], ['PairLift.heads', 'PairLift.trim', 'PairLift.rank', 'PairLift.minima'])
+        self.assertEqual(rows['suite/research/s4_blocks_20261213/MonomialBlocks.lean']['native_names'], ['MonomialBlocks.collapse', 'MonomialBlocks.shift', 'MonomialBlocks.rank'])
+        self.assertEqual(rows['suite/research/s4_affine_20261213/AffineSpan.lean']['native_names'], ['AffineSpan.once', 'AffineSpan.low', 'AffineSpan.stable', 'AffineSpan.obstruction'])
+        self.assertEqual(rows['suite/research/s4_qbudget_20261213/Qbudget.lean']['native_names'], ['Qbudget.frontier', 'Qbudget.linear', 'Qbudget.monotone', 'Qbudget.equations'])
+        qmin = rows['suite/research/s4_qmin_20261213/Qmin.lean']
+        self.assertEqual(qmin['native_names'], ['Qmin.capacity', 'Qmin.restriction', 'Qmin.forced'])
         nine = rows['suite/research/s4_nine_20261213/Nine.lean']
         self.assertEqual(nine['native_names'], ['Nine.lower', 'Nine.margin'])
         macaulay = rows['suite/research/s4_macaulay_20261213/Macaulay.lean']
