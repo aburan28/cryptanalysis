@@ -417,6 +417,138 @@
         "Round.image",
         "Round.below"
       ]
+    },
+    "suite/research/s4_collision_20261213/Collision.lean": {
+      "sha256": "98498724fe061bc40eacdd32f42f205aa6ffc19d9145fb331c11daa57e9dd2de",
+      "project_inputs": {
+        "suite/research/s4_collision_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_collision_20261213/lakefile.toml": "3948bac737524c017453cedf73d42e64ee41927d65fa04470461e87d4e67c945"
+      },
+      "requested": [
+        "Collision.separate",
+        "Collision.noLower"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Collision.separate",
+        "Collision.noLower"
+      ]
+    },
+    "suite/research/s4_direction_20261213/Direction.lean": {
+      "sha256": "9c75515c1bd83d95d1df44d824068c789b290fa9fa41e4ac01d5945d16c1710b",
+      "project_inputs": {
+        "suite/research/s4_direction_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_direction_20261213/lakefile.toml": "98e1f9a6376e01100aae6818f8e5fa2ad2e43c8ede2c6a757e215924775cc42d"
+      },
+      "requested": [
+        "Direction.factor",
+        "Direction.converse"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Direction.factor",
+        "Direction.converse"
+      ]
+    },
+    "suite/research/s4_extension_20261213/Extension.lean": {
+      "sha256": "b8e7153d515bd29f42ec9170c05cb4a89427e1fd9d6980ae1c2703919f5160f5",
+      "project_inputs": {
+        "suite/research/s4_extension_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_extension_20261213/lakefile.toml": "3fc959204a50e2c8663ee8a4369037a3b60ac8550a0ff5f452d32d4534f03193"
+      },
+      "requested": [
+        "Extension.capacity",
+        "Extension.packing"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Extension.capacity",
+        "Extension.packing"
+      ]
+    },
+    "suite/research/s4_prefix_20261213/Prefix.lean": {
+      "sha256": "e76c7b3435409e979862327b5e094bb333b0d0b7e4f1230fc885f6375c5db33b",
+      "project_inputs": {
+        "suite/research/s4_prefix_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_prefix_20261213/lakefile.toml": "e2af44312af4be18d5ae3d4d5957eb5c83cc692b12012ea7a232c297292d597f"
+      },
+      "requested": [
+        "Prefix.first",
+        "Prefix.compact"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Prefix.first",
+        "Prefix.compact"
+      ]
+    },
+    "suite/research/s4_support_20261213/Support.lean": {
+      "sha256": "035be2597acf7955608e2a1437bca6a9dcf70fd736b433aa7a55f485b735815a",
+      "project_inputs": {
+        "suite/research/s4_support_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_support_20261213/lakefile.toml": "0aca6f138f1f53e405181bd18477a53a12ee15642753675a96663de3efed5c95"
+      },
+      "requested": [
+        "Support.omissionBound",
+        "Support.tight",
+        "Support.forced"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Support.omissionBound",
+        "Support.tight",
+        "Support.forced"
+      ]
+    },
+    "suite/research/s4_lift_20261213/Lift.lean": {
+      "sha256": "421aede75999d65858e895851038412e74950bc213160e94ca0a914672164d10",
+      "project_inputs": {
+        "suite/research/s4_lift_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_lift_20261213/lakefile.toml": "2cc51443d7bdaf106f0ffcd4c5acf2d8e1b08cd291640b2bc971a9628ef3c880"
+      },
+      "requested": [
+        "Lift.suffix",
+        "Lift.combine"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Lift.suffix",
+        "Lift.combine"
+      ]
+    },
+    "suite/research/s4_eight_20261213/Eight.lean": {
+      "sha256": "48221226614ad4db51fd25894dfc1e89eb3b2f9628918d941e7c29f59cbccae9",
+      "project_inputs": {
+        "suite/research/s4_eight_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_eight_20261213/lakefile.toml": "399f8094c815cc560b66250813cdbcdc3f0f8168bbdc9d701a60819e51bee77f"
+      },
+      "requested": [
+        "Eight.sumBound",
+        "Eight.four",
+        "Eight.scarcity"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Eight.sumBound",
+        "Eight.four",
+        "Eight.scarcity"
+      ]
+    },
+    "suite/research/s4_floor_20261213/Floor.lean": {
+      "sha256": "db8eb4c00e72f5317f193e517638dca184eefaa9b7e71e0a4ccf9e81f373f4ef",
+      "project_inputs": {
+        "suite/research/s4_floor_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_floor_20261213/lakefile.toml": "93f1cba61b4c19603a42cc2d90cfb4461b148857601c294edab3bba71373b30f"
+      },
+      "requested": [
+        "GridFloor.image",
+        "GridFloor.saturation"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridFloor.image",
+        "GridFloor.saturation"
+      ]
     }
   }
 }

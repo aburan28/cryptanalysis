@@ -34,7 +34,27 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 20)
+        self.assertEqual(len(rows), 28)
+        floor = rows['suite/research/s4_floor_20261213/Floor.lean']
+        self.assertEqual(floor['native_names'], ['GridFloor.image', 'GridFloor.saturation'])
+        eight = rows['suite/research/s4_eight_20261213/Eight.lean']
+        self.assertEqual(eight['native_names'], [
+            'Eight.sumBound', 'Eight.four', 'Eight.scarcity',
+        ])
+        lift = rows['suite/research/s4_lift_20261213/Lift.lean']
+        self.assertEqual(lift['native_names'], ['Lift.suffix', 'Lift.combine'])
+        support = rows['suite/research/s4_support_20261213/Support.lean']
+        self.assertEqual(support['native_names'], [
+            'Support.omissionBound', 'Support.tight', 'Support.forced',
+        ])
+        prefix = rows['suite/research/s4_prefix_20261213/Prefix.lean']
+        self.assertEqual(prefix['native_names'], ['Prefix.first', 'Prefix.compact'])
+        extension = rows['suite/research/s4_extension_20261213/Extension.lean']
+        self.assertEqual(extension['native_names'], ['Extension.capacity', 'Extension.packing'])
+        direction = rows['suite/research/s4_direction_20261213/Direction.lean']
+        self.assertEqual(direction['native_names'], ['Direction.factor', 'Direction.converse'])
+        collision = rows['suite/research/s4_collision_20261213/Collision.lean']
+        self.assertEqual(collision['native_names'], ['Collision.separate', 'Collision.noLower'])
         round_proof = rows['suite/research/s4_one_round_20261213/Round.lean']
         self.assertEqual(round_proof['native_names'], ['Round.image', 'Round.below'])
         span = rows['suite/research/s4_row_span_20261213/Filtered.lean']
