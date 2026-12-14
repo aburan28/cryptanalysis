@@ -13,3 +13,5 @@ mkdir "$d"
 "${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra table.cpp -o "$tmp/table"
 "${compute[@]}" "$tmp/table" "$d" < "$tmp/input" | tee "$d/profile.csv"
 (cd "$d";sha256sum *.bin > tables.sha256)
+for file in profile.csv search.csv tables.sha256;do diff -u "$file" "$d/$file";done
+"${compute[@]}" python3 -B test_grid_width.py "$d"
