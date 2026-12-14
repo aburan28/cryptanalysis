@@ -35,7 +35,7 @@
     },
     ".github/workflows/chained-transfer-induced-proof.yml": {
       "historical_sha256": "10d705919f13fae14573070c62d137d404d95058076178c61ee38d1a8944ebc0",
-      "current_sha256": "64eb484fdd9a6f5ea2a92aebfad6f5e98da2d15e32e78aaee6a35b10bc6f0654"
+      "current_sha256": "41c170d538fd8c518739729f9ec8ef2ece5cc8793715364447afb50b3f330406"
     }
   }
 }
