@@ -2,7 +2,6 @@ include!("algebra.rs");
 include!("audit.rs");
 use std::io::Write;
 include!("control.rs");
-}
 fn resultant(x: u8, y: u8, z: u8, t: u8) -> u8 {
     let triple = |a: u8, b: u8| {
         let (a, b) = (a as i64, b as i64);

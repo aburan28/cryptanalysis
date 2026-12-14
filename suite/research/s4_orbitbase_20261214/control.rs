@@ -4,3 +4,4 @@ mod control {
     pub fn input(t: u8) -> super::Poly {
         Cost::default().quartic(t)
     }
+}
