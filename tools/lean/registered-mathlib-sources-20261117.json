@@ -1689,6 +1689,22 @@
         "Scaled.all_degrees",
         "Scaled.forced"
       ]
+    },
+    "suite/research/multiset_packing_20261214/Packing.lean": {
+      "sha256": "04bdf851a9ea344ff2cade01d33ddfd0dce1ed79f79f90e9ccfc81d9602e14de",
+      "project_inputs": {
+        "suite/research/multiset_packing_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_packing_20261214/lakefile.toml": "93acbd4056951d223d8550eadbdb8a2e463a82630130e1c8915cb9bf383f24ed"
+      },
+      "requested": [
+        "Packing.charge",
+        "Packing.forced"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Packing.charge",
+        "Packing.forced"
+      ]
     }
   }
 }
