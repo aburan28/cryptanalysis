@@ -12,5 +12,11 @@ parent=../multiset_actions_20261214
 "${compute[@]}" "$tmp/export" >"$tmp/actions.jsonl"
 (cd "$tmp";sha256sum actions.jsonl) | diff -u <(head -1 "$parent/outputs.sha256") -
 "${compute[@]}" python3 -B solve.py "$tmp"
-(cd "$tmp";sha256sum rules.json)
-cat "$tmp/costs.csv"
+(cd "$tmp";sha256sum rules.json) | diff -u outputs.sha256 -
+diff -u costs.csv "$tmp/costs.csv"
+"${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes audit.rs -o "$tmp/audit"
+"${compute[@]}" python3 -B test_rewrites.py "$tmp"
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/{rules.json,costs.csv} "$1/"
+fi
