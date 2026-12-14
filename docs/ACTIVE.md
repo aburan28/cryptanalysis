@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Symmetric power quotient for S₄ quadratic tables (Codex, started 2026-12-13, branch research/s4-powergrid-20261213, PR pending)
+- [ ] Symmetric power quotient for S₄ quadratic tables (Codex, started 2026-12-13, branch research/s4-powergrid-20261213, PR #2845)
 - [x] Sharp S₄ quadratic row count via cubic associators (Codex, started 2026-12-13, branch research/s4-associators-20261213, PR #2844)
 - [x] Uniform S₄ lifts on every nonempty F13 subset (Codex, started 2026-12-13, branch research/s4-allsets-20261213, PR #2842)
 - [x] Homogeneous S₄ emission and matched sparse costs (Codex, started 2026-12-13, branch research/s4-homogeneous-20261213, PR #2840)
