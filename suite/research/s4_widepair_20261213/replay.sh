@@ -23,4 +23,10 @@ cp main.rs block.txt "$tmp/build/"
 compile "$tmp/build/main.rs" -o "$tmp/wide"
 run "$tmp/wide" "$tmp/rows" "$tmp/forms" >"$tmp/results.csv"
 (cd "$tmp";sha256sum rows forms results.csv)
+export OPENBLAS_NUM_THREADS=1
+run python3 lift.py "$tmp"
+run python3 audit.py "$tmp" >"$tmp/audit.csv"
+(cd "$tmp";sha256sum audit.csv basis.npy section.npy kernel.npy)
+xz -c "$tmp/audit.csv"|base64
+echo RECORDS
 xz -c "$tmp/results.csv" |base64
