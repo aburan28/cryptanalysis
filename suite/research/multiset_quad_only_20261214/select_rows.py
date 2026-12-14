@@ -55,17 +55,11 @@ def search(t,n,w,cols,writer):
     need = comb(w+3,3)-n
     k = (need+w)//(w+1)
     stream = draw(4+t)
-    for trial in range(6):
-        if trial<4:
-            rows = sparse(cols,stream,k)
-        else:
-            rows = [bytes(sum(x*y for x,y in zip(coeffs,column))%13 for column in zip(*kernel))
-                    for _ in range(k) for coeffs in [[next(stream) for _ in kernel]]]
-        rank = block(w,rows)
-        writer.writerow([t,trial,sum(map(size,rows)),rank,need])
-        if rank==need:
-            return [list(r) for r in rows]
-    raise ValueError((t,block(w,kernel),need))
+    rows = sparse(cols,stream,k)
+    rank = block(w,rows)
+    writer.writerow([t,sum(map(size,rows)),rank,need])
+    assert rank==need
+    return [list(r) for r in rows]
 
 
 def main(dest):
@@ -77,7 +71,7 @@ def main(dest):
     systems = {}
     with (dest/'quotients.bin').open('rb') as f, (dest/'search.csv').open('w') as trace:
         writer = csv.writer(trace,lineterminator='\n')
-        writer.writerow('t trial support rank need'.split())
+        writer.writerow('t support rank need'.split())
         for t in range(13):
             n = f.read(1)[0]
             w = next(i for i in range(1,13) if (i+1)*(comb(i+2,2)-n)>=comb(i+3,3)-n)

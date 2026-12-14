@@ -1539,6 +1539,26 @@
         "CubicWidth.price",
         "CubicWidth.all_degrees"
       ]
+    },
+    "suite/research/multiset_quad_only_20261214/QuadOnly.lean": {
+      "sha256": "ab691b65af61d3810b3299ba628517af6031ec515f1817486948f06434abe58e",
+      "project_inputs": {
+        "suite/research/multiset_quad_only_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_quad_only_20261214/lakefile.toml": "30864238e5cc3931617e25a02c6f4e90a45b1ae79db1b3b98805065a5553d535"
+      },
+      "requested": [
+        "QuadOnly.capacity",
+        "QuadOnly.least_width",
+        "QuadOnly.row_cost",
+        "QuadOnly.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "QuadOnly.capacity",
+        "QuadOnly.least_width",
+        "QuadOnly.row_cost",
+        "QuadOnly.all_degrees"
+      ]
     }
   }
 }
