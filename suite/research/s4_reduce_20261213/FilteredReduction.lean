@@ -5,7 +5,7 @@ namespace FilteredReduction
 theorem coalesce {V W : Type} [Add V] [Sub V]
     (project : V → W) (lift : W → V) (rows : V → Prop) (small : W → Prop)
     (sound : ∀ v, rows v → small (project v))
-    (section : ∀ w, small w → rows (lift w))
+    (liftRows : ∀ w, small w → rows (lift w))
     (duplicates : ∀ v, rows (v - lift (project v)))
     (closed : ∀ a b, rows a → rows b → rows (a + b))
     (cancel : ∀ a b : V, a - b + b = a) (v : V) :
@@ -13,7 +13,7 @@ theorem coalesce {V W : Type} [Add V] [Sub V]
   constructor
   · exact sound v
   · intro h
-    have hs := closed _ _ (duplicates v) (section _ h)
+    have hs := closed _ _ (duplicates v) (liftRows _ h)
     rw [cancel] at hs
     exact hs
 

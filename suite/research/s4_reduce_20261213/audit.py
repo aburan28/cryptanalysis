@@ -43,13 +43,35 @@ def totals(rows):
               [(r['mask'],r['t']) for d,r in zip(delta,rows) if d==max(delta)][:3])
     print('low', sum(int(r['low_mul']) for r in rows))
     from collections import Counter
-    print('rounds including stabilization', sorted(Counter(r['profile'].count(':') for r in rows).items()))
+    print('shift rounds', sorted(Counter(r['profile'].count(':') for r in rows).items()))
 
 
-def verify(forms, rows):
+def read_rows(stream, pairs):
+    lookup = {tuple(pair): i for i,pair in enumerate(pairs)}
+    groups = {}
+    with open(stream) as f:
+        assert next(f).split()[1:] == Path('../s4_pair_20261213/block.txt').read_text().split()
+        for line in f:
+            tag, *args = line.split()
+            row = np.zeros(1485, dtype=np.int32)
+            if tag=='C':
+                i,j,k,l = map(int,args)
+                row[lookup[i,j]],row[lookup[k,l]] = 1,-1
+                key = 'C',0
+            else:
+                key = tag,int(args[0])
+                for term in args[3:]:
+                    c,i,j = map(int,term.split(','))
+                    row[lookup[i,j]] += c
+            groups.setdefault(key,[]).append(row)
+    return {key: np.stack(group) for key,group in groups.items()}
+
+
+def verify(forms, rows, stream):
     block = np.array([list(map(int,s)) for s in Path('../s4_pair_20261213/block.txt').read_text().split()])
     pairs = np.frombuffer(forms.read(2970), dtype=np.uint8).reshape(1485, 2)
     assert sorted(map(tuple,pairs)) == list(itertools.combinations_with_replacement(range(54),2))
+    matrices = read_rows(stream, pairs)
     cases = Path('../s4_symbolic_20261213/cases.csv').read_text().splitlines()
     assert len(rows)==len(cases)==891
     with lzma.open('../s4_affine_20261213/direct.csv.xz','rt') as f:
@@ -64,6 +86,10 @@ def verify(forms, rows):
         free = np.frombuffer(forms.read(2*n),dtype='<u2')
         nf = np.frombuffer(forms.read(1485*n),dtype=np.uint8).reshape(1485,n)
         assert nf.max()<13 and np.array_equal(nf[free],np.eye(n))
+        mask,t = map(int,case.split(','))
+        for key,size in [(('C',0),805),(('G',mask),394),(('Q',t),283)]:
+            assert matrices[key].shape==(size,1485)
+            assert not ((matrices[key] @ nf.astype(np.int32)) % 13).any()
         slots = ((pts[:,None,:]**block[None,:,:])%13).prod(axis=2)%13
         values = slots[:,pairs[:,0]]*slots[:,pairs[:,1]]%13
         full(values[:,free])
@@ -75,6 +101,6 @@ if __name__=='__main__':
     with open(sys.argv[1]) as f:
         data = list(csv.DictReader(f))
     with open(sys.argv[2],'rb') as f:
-        verify(f, data)
+        verify(f, data, sys.argv[3])
     totals(data)
 

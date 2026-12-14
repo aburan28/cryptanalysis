@@ -37,8 +37,15 @@ run(){
  (cd "$tmp"; sha256sum direct.stream) |diff -u <(head -1 streams.sha256) -
 )
 compile main.rs "$tmp/reduce"
-run "$tmp/reduce" "$tmp/stream" "$tmp/direct.stream" "$tmp/forms" >"$tmp/counts.csv"
-(cd "$tmp"; sha256sum forms counts.csv)
-run python3 audit.py "$tmp/counts.csv" "$tmp/forms"
-xz -c "$tmp/counts.csv"|base64
-
+run "$tmp/reduce" "$tmp/stream" "$tmp/forms" "$tmp/direct.stream" "$tmp/closure.csv" >"$tmp/counts.csv"
+(cd "$tmp"; sha256sum forms counts.csv) |diff -u outputs.sha256 -
+(cd "$tmp"; sha256sum forms;sha256sum closure.csv |sed 's/closure.csv/counts.csv/') |diff -u closure.sha256 -
+for name in counts closure;do
+    diff -u <(xz -dc "$name.csv.xz") "$tmp/$name.csv"
+done
+run "$tmp/reduce" "$tmp/stream" "$tmp/standalone"
+cmp "$tmp/forms" "$tmp/standalone"
+run python3 audit.py "$tmp/counts.csv" "$tmp/forms" "$tmp/stream"
+if [[ -n ${1:-} ]];then
+    (set -o noclobber;cat "$tmp/forms" >"$1")
+fi

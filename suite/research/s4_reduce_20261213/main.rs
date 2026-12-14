@@ -256,22 +256,33 @@ impl Input {
         let mut profile = vec![sys.free().len()];
         while !pending.is_empty() && (!ordered || profile.len() <= 3) {
             let mut next = vec![];
-            for axis in 0..3 {
-                for &(i, start) in &pending {
-                    if axis < start {
-                        continue;
+            let mut visits = vec![];
+            if ordered {
+                for axis in 0..3 {
+                    for &(i, start) in &pending {
+                        if axis >= start {
+                            visits.push((i, axis));
+                        }
                     }
-                    let mut row: Row = sys.p[i]
-                        .as_ref()
-                        .unwrap()
-                        .iter()
-                        .map(|&(j, b)| (self.shift[j][axis], b))
-                        .collect();
-                    row.push((self.shift[i][axis], 1));
-                    if let Some(k) = sys.insert(&row) {
-                        assert!(k < 286);
-                        next.push((k, if ordered { axis } else { 0 }))
+                }
+            } else {
+                for &(i, _) in &pending {
+                    for axis in 0..3 {
+                        visits.push((i, axis));
                     }
+                }
+            }
+            for (i, axis) in visits {
+                let mut row: Row = sys.p[i]
+                    .as_ref()
+                    .unwrap()
+                    .iter()
+                    .map(|&(j, b)| (self.shift[j][axis], b))
+                    .collect();
+                row.push((self.shift[i][axis], 1));
+                if let Some(k) = sys.insert(&row) {
+                    assert!(k < 286);
+                    next.push((k, if ordered { axis } else { 0 }))
                 }
             }
             pending = next;
@@ -362,39 +373,51 @@ fn affine(lines: &mut std::str::Lines, mask: usize, t: usize) -> (Cost, Cost, us
 fn main() {
     let a: Vec<_> = std::env::args().collect();
     let input = Input::read(&a[1]);
-    let data = std::fs::read_to_string(&a[2]).unwrap();
-    let mut lines = data.lines();
-    lines.next();
-    let mut out = BufWriter::new(std::fs::File::create_new(&a[3]).unwrap());
+    // The two-argument mode has no reference or baseline input.
+    let mut out = BufWriter::new(std::fs::File::create_new(&a[2]).unwrap());
     for &(i, j) in &input.pairs {
         out.write_all(&[i as u8, j as u8]).unwrap()
     }
-    println!("mask,t,n,compact_mul,compact_add,compact_inv,low_mul,profile,literal_mul,literal_add,literal_inv,setup_mul,setup_add,setup_inv,cubic_mul,cubic_add,cubic_inv");
+    let data = a.get(3).map(|path| std::fs::read_to_string(path).unwrap());
+    let mut lines = data.as_deref().unwrap_or("").lines();
+    let mut closure = a
+        .get(4)
+        .map(|path| BufWriter::new(std::fs::File::create_new(path).unwrap()));
+    if data.is_some() {
+        lines.next();
+        let header="mask,t,n,compact_mul,compact_add,compact_inv,low_mul,profile,literal_mul,literal_add,literal_inv,setup_mul,setup_add,setup_inv,cubic_mul,cubic_add,cubic_inv";
+        println!("{header}");
+        writeln!(closure.as_mut().unwrap(), "{header}").unwrap();
+    }
     for case in include_str!("../s4_symbolic_20261213/cases.csv").lines() {
         let (m, u) = case.split_once(',').unwrap();
         let (mask, t) = (num(m), num(u));
         let (g, q) = (&input.grid[&mask], &input.quartic[&t]);
         assert_eq!((g.len(), q.len()), (394, 283));
         let (free, nf, cost, low, profile) = input.compact(g, q, true);
-        let (basis, full, literal) = input.direct(g, q);
-        assert_eq!(basis, free, "{case} {profile}");
-        assert!(nf == full, "{case}");
-        let (setup, cubic, n) = affine(&mut lines, mask, t);
-        assert_eq!(n, free.len());
-        out.write_all(&[n as u8]).unwrap();
+        let n = free.len();
+        out.write_all(&[u8::try_from(n).unwrap()]).unwrap();
         for &j in &free {
             out.write_all(&(j as u16).to_le_bytes()).unwrap()
         }
-        for row in nf {
-            out.write_all(&row).unwrap()
+        for row in &nf {
+            out.write_all(row).unwrap()
         }
-        println!(
-            "{case},{n},{},{low},{profile},{},{},{}",
-            cost.print(),
-            literal.print(),
-            setup.print(),
-            cubic.print()
-        );
+        if let Some(log) = &mut closure {
+            let (basis, full, literal) = input.direct(g, q);
+            assert_eq!(basis, free, "{case} {profile}");
+            assert!(nf == full, "{case}");
+            let (setup, cubic, dimension) = affine(&mut lines, mask, t);
+            assert_eq!(n, dimension);
+            let tail = format!("{},{},{}", literal.print(), setup.print(), cubic.print());
+            println!("{case},{n},{},{low},{profile},{tail}", cost.print());
+            let (old_basis, old_nf, old, initial, rounds) = input.compact(g, q, false);
+            assert!(free == old_basis && nf == old_nf);
+            writeln!(log, "{case},{n},{},{initial},{rounds},{tail}", old.print()).unwrap();
+        }
+    }
+    if let Some(log) = &mut closure {
+        log.flush().unwrap();
     }
     out.flush().unwrap();
     assert!(lines.next().is_none());
