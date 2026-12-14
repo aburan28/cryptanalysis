@@ -1,7 +1,7 @@
 name: S4 extension replay
 on:
   pull_request:
-    branches: [main, research/s4-direction-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_extension_20261213/**'
       - '.github/workflows/s4-extension.yml'
@@ -35,3 +35,9 @@ jobs:
           "$RUNNER_TEMP/check" --exact extensions --nocapture | tee "$RUNNER_TEMP/output"
           grep -E '^width,|^[0-9]+,' "$RUNNER_TEMP/output" >"$RUNNER_TEMP/actual.csv"
           test "$(wc -l <"$RUNNER_TEMP/actual.csv")" = 36
+          cut -d, -f1-21 "$RUNNER_TEMP/actual.csv" | diff -u initial.csv -
+      - name: Check the pinned Lean implications
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" Extension.lean | tee "$RUNNER_TEMP/axioms"

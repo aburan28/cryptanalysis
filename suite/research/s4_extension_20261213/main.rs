@@ -84,6 +84,34 @@ mod study {
             })
             .collect()
     }
+    // Exploratory strengthening. Balance coverage by putting the least
+    // frequent indices first. Each round chooses an independent set.
+    fn cover(rows: &[Vector], start: usize, total: &mut usize) -> Vec<usize> {
+        let n = rows.len();
+        let mut frequency = vec![0usize; n];
+        let mut lower = vec![0; n + 1];
+        let mut order: Vec<_> = (0..n).collect();
+        for k in 1..=n {
+            order.sort_by_key(|&i| (frequency[i], i));
+            let mut b = Matrix::new(rows[0].len() - start);
+            for &i in &order {
+                let prev = b.rank;
+                b.insert(rows[i][start..].to_vec());
+                if b.rank > prev {
+                    frequency[i] += 1;
+                }
+            }
+            *total += b.cost.mul;
+            let mut h = frequency.clone();
+            h.sort_unstable();
+            let mut sum = 0usize;
+            for (i, f) in h.into_iter().enumerate() {
+                sum += f;
+                lower[i + 1] = lower[i + 1].max(sum.div_ceil(k));
+            }
+        }
+        lower
+    }
     fn subset(g: &Grid, rows: &[Vector], ids: &[usize], target: &Matrix, work: &mut usize) -> bool {
         let mut basis = Matrix::new(g.n);
         for &i in ids {
@@ -249,6 +277,16 @@ mod study {
                 n >= hi[n] && n - hi[n] + (2 * (n - both[n])).min(gain - gain.div_ceil(3)) >= gap
             })
             .unwrap();
+        let mut audit = 0;
+        let top = cover(&rows, count(d), &mut audit);
+        let two = cover(&rows, count(d - 1), &mut audit);
+        let strong = (mono..=rows.len())
+            .find(|&n| {
+                let h = top[n].max(hi[n]);
+                let r = two[n].max(both[n]);
+                n - h + (2 * (n - r)).min(gain - gain.div_ceil(3)) >= gap
+            })
+            .unwrap();
         let mut ids: Vec<_> = (0..rows.len()).collect();
         let mut left = mono;
         let mut right = rows.len();
@@ -268,14 +306,14 @@ mod study {
                 ids = a;
             }
         }
-        assert!(ids.len() >= mono);
+        assert!(ids.len() >= strong);
         let chosen: Vec<_> = ids.iter().map(|&i| raw[i].clone()).collect();
         let cost = verify(g, &base, &chosen, d) + ids.iter().map(|&i| steps[i]).sum::<usize>();
         let prefix = verify(g, &base, &raw[..left], d) + steps[..left].iter().sum::<usize>();
-        println!("{w},{t},{gap},{},{high},{},{},{gain},{bound},{},{trial},{mono},{left},{},{},{full},{spent},{replay},{overhead},{prefix},{cost}",raw.len(),mid.len(),low.len(),best.len(),ids.len(),list(&ids));
+        println!("{w},{t},{gap},{},{high},{},{},{gain},{bound},{},{trial},{mono},{left},{},{},{full},{spent},{replay},{overhead},{prefix},{cost},{strong},{audit}",raw.len(),mid.len(),low.len(),best.len(),ids.len(),list(&ids));
     }
     pub(super) fn panel() {
-        println!("width,t,gap,pool,high,mid,low,gain,bound,combo,trial,mono_bound,prefix,chosen,indices,full_mul,combo_search,combo_replay,mono_search,prefix_mul,chosen_mul");
+        println!("width,t,gap,pool,high,mid,low,gain,bound,combo,trial,mono_bound,prefix,chosen,indices,full_mul,combo_search,combo_replay,mono_search,prefix_mul,chosen_mul,cover_bound,cover_mul");
         for w in 11..=13 {
             let g = Grid::new(w, &super::input::generators(w));
             for line in include_str!("../s4_direction_20261213/results.csv")
