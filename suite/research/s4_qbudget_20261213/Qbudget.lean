@@ -25,6 +25,7 @@ theorem monotone (vars r s : Nat) (positive : 1 ≤ r) (h : r ≤ s) :
       omega
     · have : r = i+1 := by omega
       rw [this]
+      exact Nat.le_refl _
 
 theorem equations (vars r s l q : Nat) (positive : 1 ≤ r) (h : r ≤ s)
     (lines : vars ≤ s+l) (span : (s+1)*(s+2) ≤ 6*q) :

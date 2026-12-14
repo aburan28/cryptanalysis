@@ -30,3 +30,17 @@ square in lex order, coefficient one. Stop on first success.
 
 For the last two try a correction earlier in the tower. Change
 A^2 to A^2+XY with X in A,B,C and Y in u,v,r in that order.
+
+After testing complete homogeneous ranks, 725 inputs have scope
+to compress the equations. For each regularity-three lift let
+r=3+k and m=ceil((r+1)(r+2)/6). Keep the first m relations and
+add combinations of the remaining rows. For code z=0..63 use entry
+(i,j) equal to the inverse of 1+512z+16i+j mod 65537 reduced mod
+13, indexing both blocks from zero. Reuse each code across all
+cases, stopping at the first success. Verify cubic span and affine
+rank through degree three augmented with commutators of reductions
+in degree four. Require quotient dimension n. Record all misses,
+retain complete presentation on failure. Matched costs charge
+the chosen row combinations, with fixed code and coefficient
+lookup. Count discovery and certificate work separately from
+symbolic construction as before. No randomization.
