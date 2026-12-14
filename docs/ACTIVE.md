@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Large fibers skipped by low forms at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-low-misses-20261214)
+- [ ] Large fibers skipped by low forms at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-low-misses-20261214, PR #2910)
 - [x] Limits on seven-fiber lows at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-seven-limit-20261214, PR #2909)
 - [x] Compulsory site 199 at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-site-199-20261214, PR #2908)
 - [x] Prime-field IC lead `prime_field_weak_class_instruments_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (pi, started 2026-12-14, completed 2026-12-14, branch `research/prime-weak-class-instruments-20261214`, PR #2883)
