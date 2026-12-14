@@ -11,7 +11,9 @@ if [[ ${GITHUB_ACTIONS:-} == true ]];then build=(); compute=(); fi
 "${compute[@]}" "$tmp/export" >"$tmp/actions.jsonl"
 "${compute[@]}" python3 -B actions.py <"$tmp/actions.jsonl" >"$tmp/tables.jsonl"
 (cd "$tmp";sha256sum actions.jsonl tables.jsonl) | tee "$tmp/digest"
+"${compute[@]}" python3 -B test_actions.py "$tmp"
+cat "$tmp/setup.csv" "$tmp/costs.csv"
 if [[ -n ${1:-} ]];then
     mkdir "$1"
-    cp "$tmp"/*.jsonl "$1/"
+    cp "$tmp"/*.jsonl "$tmp"/*.csv "$1/"
 fi
