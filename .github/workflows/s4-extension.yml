@@ -36,8 +36,10 @@ jobs:
           grep -E '^width,|^[0-9]+,' "$RUNNER_TEMP/output" >"$RUNNER_TEMP/actual.csv"
           test "$(wc -l <"$RUNNER_TEMP/actual.csv")" = 36
           cut -d, -f1-21 "$RUNNER_TEMP/actual.csv" | diff -u initial.csv -
+          diff -u results.csv "$RUNNER_TEMP/actual.csv"
       - name: Check the pinned Lean implications
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" Extension.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"
