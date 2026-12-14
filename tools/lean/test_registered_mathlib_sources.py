@@ -34,7 +34,9 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 38)
+        self.assertEqual(len(rows), 39)
+        cascade = rows['suite/research/s4_cascade_20261213/Cascade.lean']
+        self.assertEqual(cascade['native_names'], ['Cascade.upper', 'Cascade.minimum'])
         nested = rows['suite/research/s4_nested_20261213/Nested.lean']
         self.assertEqual(nested['native_names'], ['Nested.independent', 'Nested.lower'])
         selector = rows['suite/research/s4_selector_20261213/Selector.lean']
