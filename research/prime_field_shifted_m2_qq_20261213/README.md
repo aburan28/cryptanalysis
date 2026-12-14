@@ -1,6 +1,6 @@
 # shifted-m2 quadratic-quotient Horner replaces the (5d-5)x(5d-5) mixed-sign PRS for split-graph m=3 all-8 decomposition (PR #2755 follow-up)
 
-Status: in progress. The draft PR was opened as the task's first step (owner rule, 2026-11-16).
+Status: complete — decision **inconclusive** (P1, P2 hold; P3 trial-drift falsifier fired; P4: MITM cheaper). See `REPORT.md`; every number `[pcc:unverified]`.
 
 ## Question
 By the pigeonhole principle on three signs, every split-graph m=3 relation over all eight sign branches is a same-sign m=2 relation on a target shifted by one factor-base point; does a quadratic-quotient Horner remainder plus a univariate pseudo-GCD on the shifted targets recover exactly the exhaustive relation set at a lower counted field-operation cost than the bivariate subresultant chain of PR #2755?
