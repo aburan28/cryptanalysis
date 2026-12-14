@@ -1979,6 +1979,24 @@
         "Site199.lower",
         "Site199.forced"
       ]
+    },
+    "suite/research/multiset_seven_limit_20261214/SevenLimit.lean": {
+      "sha256": "90ffa89bf22b1c73fc4b9de0d0ed4801118962c7675cd6bff7543423ff234596",
+      "project_inputs": {
+        "suite/research/multiset_seven_limit_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_limit_20261214/lakefile.toml": "2ba052648131452f35201828e359790dc2bea838051d8f9d03a76ebaefd066a9"
+      },
+      "requested": [
+        "misses",
+        "endpoint",
+        "remainder"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SevenLimit.misses",
+        "SevenLimit.endpoint",
+        "SevenLimit.remainder"
+      ]
     }
   }
 }
