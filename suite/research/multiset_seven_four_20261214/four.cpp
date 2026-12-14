@@ -35,10 +35,11 @@ int main(int argc, char **argv)
             }
         cerr << "flag " << t << " " << b << " " << c << " " << pairs.rank << endl;
         assert(b == 0 || b == 1 || b >= 9);
-        int count = b == 0 ? (goal + 7) / 8 : b == 1 ? 27 : 8;
-        for (int pattern = 0; pattern < 1 + (goal == 225); pattern++) {
-            int nq = min(count, b);
-            bool fixed = pattern && !b;
+        int count = b == 0 ? (goal + 7) / 8 : b == 1 ? 27 : 10;
+        for (int pattern = b >= 9 ? -1 : 0; pattern < 1 + (goal == 225 || b >= 9); pattern++) {
+            int nq = b >= 9 ? (pattern == 1 ? 7 : 8) : b;
+            bool fixed = pattern == 1 && !b;
+            int size = pattern == -1 ? 8 : count - int(fixed);
             Stream rand{uint64_t(774 + t)};
             bool done = false;
             for (int trial = 1; trial <= 64; trial++) {
@@ -46,7 +47,7 @@ int main(int argc, char **argv)
                 Matrix rows;
                 int terms = 0;
                 if (fixed) recovered.insert(q);
-                for (int i = 0; i < count - int(fixed); i++) {
+                for (int i = 0; i < size; i++) {
                     Row row{};
                     for (int j = 0; j < (i < nq ? b : c); j++) add(row, rand.draw(), low[j]);
                     reduce13(row);
@@ -54,18 +55,19 @@ int main(int argc, char **argv)
                     for (int x : row) terms += x != 0;
                     for (auto &v : A.products(row, i < nq ? 2 : 1)) recovered.insert(v);
                 }
-                trace << t << "," << count - fixed << "," << trial << "," << nq << ","
-                      << recovered.rank << endl;
+                trace << t << "," << size << "," << trial << "," << nq << "," << recovered.rank
+                      << endl;
                 if (recovered.rank == goal) {
+                    assert(pattern >= 0);
                     for (auto &v : rows) emit(pattern ? other : cuts, v);
                     (pattern ? mixed : cout)
                         << t << "," << goal << "," << b << "," << c << "," << pairs.rank << ","
-                        << count - fixed << "," << nq << "," << trial << "," << terms << endl;
+                        << size << "," << nq << "," << trial << "," << terms << endl;
                     done = true;
                     break;
                 }
             }
-            if (!done) cerr << "no match " << t << " " << nq << " " << goal << endl;
+            cerr << "pattern " << t << " " << size << " " << nq << " " << done << endl;
         }
     }
     assert(raw.get() == EOF);

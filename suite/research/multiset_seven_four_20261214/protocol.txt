@@ -10,3 +10,8 @@ if necessary. For exceptional ranks inspect the whole quadratic
 product span, prove sharper bounds and test further counts as needed.
 Verify the resulting graph ideals independently with determinants,
 full monomial ranks and highest layers. Compare to #2871.
+
+The entire quadratic product rank leaves 12 missing dimensions
+when b>=9. Replay the original 64 eight-row failures, then test
+eight quadratics plus two cubics and seven quadratics plus three
+cubics, each starting at 774+t again under the same trial cap.
