@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Minimum degree auxiliary formulas across multiset parameters (Codex, started 2026-12-14, branch research/multiset-degree-20261214, PR #2853)
 - [x] Coefficient-only multiset lifts by quotient actions (Codex, started 2026-12-14, branch research/multiset-actions-20261214, PR #2852)
 - [x] Optimal multiset lifts for every regularity budget (Codex, started 2026-12-14, branch research/multiset-budget-20261214, PR #2851)
 - [x] Degree-three multiset presentations and auxiliary bounds (Codex, started 2026-12-14, branch research/multiset-cubic-20261214, PR #2850)

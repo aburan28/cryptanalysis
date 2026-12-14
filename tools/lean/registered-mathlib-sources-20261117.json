@@ -1139,6 +1139,24 @@
         "Actions.principal",
         "Actions.tight"
       ]
+    },
+    "suite/research/multiset_degree_20261214/Degree.lean": {
+      "sha256": "fd2a5ae3183c3b42c9fbd1e09a65c3658a00a19a6698622ad8f4d36a3cb52309",
+      "project_inputs": {
+        "suite/research/multiset_degree_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_degree_20261214/lakefile.toml": "2b26df7332bceb12d9b46430c6fd5b2881148748e01ee2c791a3eae375463b9e"
+      },
+      "requested": [
+        "Degree.productBound",
+        "Degree.absorb",
+        "Degree.sumBound"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Degree.productBound",
+        "Degree.absorb",
+        "Degree.sumBound"
+      ]
     }
   }
 }
