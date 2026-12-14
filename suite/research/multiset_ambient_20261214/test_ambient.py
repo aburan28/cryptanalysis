@@ -41,12 +41,35 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
+def evaluation_rank(coeffs):
+    pool = [w for d in range(2,6) for w in words(range(3),d)]
+    pivots = {}
+    for x,y,z in words(range(13),3):
+        p = [(x+y+z)%13,(x*y+y*z+z*x)%13,x*y*z%13]
+        vals = [prod(p[i] for i in w)%13 for w in pool]
+        p.extend(sum(a*b for a,b in zip(row,vals,strict=True))%13 for row in coeffs)
+        # Using a constant as the first factor pads shorter monomials.
+        row = [a*b*c%13 for a,b,c in words([1]+p,3)]
+        for i in range(len(row)):
+            if not row[i]:
+                continue
+            if i not in pivots:
+                inv = pow(row[i],-1,13)
+                pivots[i] = [inv*t%13 for t in row[i:]]
+                break
+            row[i:] = [(a-row[i]*b)%13 for a,b in zip(row[i:],pivots[i])]
+    return len(pivots)
+
+
 class AmbientTests(unittest.TestCase):
     def test_ambient(self):
         self.assertEqual(comb(12+3,3),455)
         self.assertLess(comb(11+3,3),455)
         self.assertEqual(comb(12,3)+comb(11,3),385)
         self.assertTrue(all(any(v[31:]) for v in forms()))
+        coeffs = json.loads(Path('forms.json').read_text())
+        self.assertEqual(coeffs,forms())
+        self.assertEqual(evaluation_rank(coeffs),455)
         targets = [[sylvester(p,t) for p in words(range(13),3)] for t in range(13)]
         ref = read(Path('../multiset_localized_20261214/costs.csv'))
         for t,y,r in zip(range(13),targets,ref,strict=True):
@@ -71,6 +94,8 @@ class AmbientTests(unittest.TestCase):
             assert len(row)==455
             data.extend(row)
         assert all(len(r)==455 for r in setup['rules'])
+        assert sum(bool(v) for row in setup['rules'] for v in row)==572017
+        assert sum(bool(v) for v in (DEST/'map.bin').read_bytes())==6352
         subprocess.run([DEST/'verify'],input=data,check=True)
         print('Verified',455*1365,'reductions,',455*35,'translator values and',455*13,'target values')
 
