@@ -44,7 +44,7 @@ def optimize(coeff,kernel,seed,steps):
     return list(best.rstrip(b'\0'))
 
 
-def main(dest,rows,k,steps):
+def main(dest,rows,k,steps,seeds):
     synthesize.main(dest,rows,k)
     path=dest/'scaled.json'
     data=json.loads(path.read_text())
@@ -64,10 +64,13 @@ def main(dest,rows,k,steps):
                 rel=space.insert(bytes(i)+b'\1'+bytes(n-i-1)+v,n)
                 if rel is not None:ker.append(rel)
             kernels[sites,n]=ker
-        data['forms'][j-1]=optimize(bytes(row).ljust(n,b'\0'),kernels[sites,n],j,steps)
+        data['forms'][j-1]=optimize(bytes(row).ljust(n,b'\0'),kernels[sites,n],j+57*seeds[j-1],steps)
     path.write_text(json.dumps(data,separators=(',',':'))+'\n')
     print('terms',sum(len(v)-v.count(0) for v in data['forms']))
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]),Path(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]))
+    seeds=([int(sys.argv[5])]*57 if sys.argv[5].isdigit() else
+           list(map(int,Path(sys.argv[5]).read_text().split())))
+    assert len(seeds)==57
+    main(Path(sys.argv[1]),Path(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),seeds)
