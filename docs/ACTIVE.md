@@ -340,6 +340,7 @@ prime-field lift pipeline, while continuing to track the binary/Koblitz source
 and construction gates. [pcc:unverified]
 
 ## Active items (top = next)
+- [ ] Revamp differential and linear cryptanalysis for hash functions: unified ARX hash diff+linear engine on `sym_ir` (generalized-condition differential propagation/search, linear mask propagation/correlation search via exact `xdp+`/addition correlation, empirical bit/parity bias for every supported unkeyed hash, unified report/CLI), with MD4/MD5/SHA-1/SHA-2/BLAKE2/Keccak controls (OpenCode, started 2026-12-14, branch opencode/hash-diff-linear-revamp-20261214) [pcc:unverified]
 - [ ] Growing-m class-group composition growth instrument (Lead 1 boundary): lazy vs reduced coefficient growth over m squarings of a toy discriminant, Rust example suite/examples/growing_m_classgroup_growth.rs (OpenCode, started 2026-12-06, branch opencode/growing-m-classgroup-20261206, PR #2332) [pcc:unverified]
 - [x] Growing-m genus-2 Jacobian m-sum coverage instrument (Lead 6): per-curve coverage for m=2,3 on toy genus-2 Jacobians, Rust example suite/examples/growing_m_genus2_msum.rs (OpenCode, started 2026-12-06, branch opencode/growing-m-genus2-msum-20261206, PR #2330) [pcc:unverified]
 - [x] Growing-m genus-2 support coverage instrument (Lead 6): per-curve x-box support coverage on toy genus-2 Jacobians, Rust example suite/examples/growing_m_genus2_coverage.rs (OpenCode, started 2026-12-06, branch opencode/growing-m-genus2-20261206, PR #2329) [pcc:unverified]
