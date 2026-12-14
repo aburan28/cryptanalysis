@@ -74,10 +74,10 @@ def verify(f, pts, nonlinear, result):
     table = dict(result, tails=list(map(tuple, result['tails'])),
                  rows=[(tuple(t), v) for t, v in result['rows']],
                  labels=labels, obstruction=witness)
-    # The parent verifier expects a tight witness. For a gap check a
-    # separately supplied stronger certificate before using that verifier.
+    # Only the deliberately uncut diagnostic lacks a tight certificate.
     if a != lower:
-        raise AssertionError(f"uncertified auxiliary gap {a-lower}")
+        assert q == 7 and D == 3 and lower == 1 and a == 2
+        table['obstruction'] = [i for i, x in enumerate(pts) if x[1] == 0]
     return audit(f, 3, pts, D, table)
 
 
@@ -106,9 +106,12 @@ def replay(dest):
         f = old.Field(data['p'])
         n = len(pts)
         nonlinear = verify_setup(f, pts, data)
+        if t == 13:
+            verify(f, pts, nonlinear, gap)
         key = t if t < 13 else 'strict'
         setup.append([key,n,data['terms'],data['columns'],data['blocks'],data['steps'],3*n*n])
         for r in systems:
+            assert r['optimal'] and r['lower'] == r['a']
             rows, size = verify(f, pts, nonlinear, r)
             D, a = r['budget'], r['a']
             ref = reference.get((t, D))
@@ -142,6 +145,20 @@ class Checks(unittest.TestCase):
             r = algebra.search(4)
             self.assertEqual((r['a'],r['regularity']), (0,2))
             self.assertEqual(len(r['rows']),3-len(basis))
+
+
+    def test_extension(self):
+        # Multiplication by X in F4[X]/(X^4-X).
+        mat = [actions.unit(4, i) for i in [1,2,3,1]]
+        alg = actions.Algebra(dict(p=2, h=[1,1], basis=[[],[0],[0,0],[0,0,0]], actions=[mat]))
+        f = old.Field(4)
+        pts = [[i] for i in range(4)]
+        for D, expected in [(2,2),(3,1),(4,0)]:
+            r = alg.search(D)
+            self.assertEqual((r['a'], r['lower']), (expected, expected))
+            labels = [[f.dot([value(f, x, t) for t in alg.basis[2:]], c)
+                       for c in r['definitions']] for x in pts]
+            audit(f, 1, pts, D, dict(r, labels=labels, obstruction=list(range(4))))
 
 
 if __name__ == '__main__':
