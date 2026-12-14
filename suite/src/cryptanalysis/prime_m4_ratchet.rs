@@ -4256,6 +4256,10 @@ fn load_seeds_map(
     Ok((seeds_map, seeds_bytes))
 }
 
+fn curve_a_of(c: &CurveRecord) -> u64 {
+    c.a
+}
+
 pub fn run_pairshift_track_a(
     seeds_map: &BTreeMap<String, (u64, usize, u64)>,
 ) -> Result<Value, String> {
@@ -4334,6 +4338,7 @@ pub fn run_pairshift_track_a(
                 .collect()
         };
 
+        let mut shift_stage_ops = Ops::default();
         let mut base_ops = pair_cache.setup_ops.clone();
         let mut cand_ops = table.setup_ops.clone();
         let mut mitm_ops = mitm.build_ops.clone();
@@ -4361,6 +4366,50 @@ pub fn run_pairshift_track_a(
                     expected.len()
                 ));
             }
+            // Op profile only: cost of the signed pair shifts (batch inversion + 4 adds per pair),
+            // excluding every qq-horner-pseudogcd evaluation and witness check.
+            let (_, shift_fops) = with_field_op_counting(|| {
+                let r = tgt[0] % p;
+                let mut diffs = Vec::with_capacity(2 * table.pairs.len());
+                for &(_, _, tp, tm) in &table.pairs {
+                    diffs.push(submod_counted(r, tp[0], p));
+                    diffs.push(submod_counted(r, tm[0], p));
+                }
+                let invs = montgomery_batch_invert_counted(&diffs, p);
+                for (n, &(_, _, tp, tm)) in table.pairs.iter().enumerate() {
+                    let neg_tp = [tp[0], negmod_counted(tp[1], p)];
+                    let neg_tm = [tm[0], negmod_counted(tm[1], p)];
+                    let _ = add_with_inv_dx_counted(
+                        curve_a_of(&fcurve.record),
+                        p,
+                        tgt,
+                        neg_tp,
+                        invs[2 * n],
+                    );
+                    let _ = add_with_inv_dx_counted(
+                        curve_a_of(&fcurve.record),
+                        p,
+                        tgt,
+                        tp,
+                        invs[2 * n],
+                    );
+                    let _ = add_with_inv_dx_counted(
+                        curve_a_of(&fcurve.record),
+                        p,
+                        tgt,
+                        neg_tm,
+                        invs[2 * n + 1],
+                    );
+                    let _ = add_with_inv_dx_counted(
+                        curve_a_of(&fcurve.record),
+                        p,
+                        tgt,
+                        tm,
+                        invs[2 * n + 1],
+                    );
+                }
+            });
+            shift_stage_ops.add_assign(&LocalField::from_f4(shift_fops));
             let (rm, om) = mitm.query_m4(&fcurve.record, tgt, &table);
             if rm != expected {
                 return Err(format!(
@@ -4397,6 +4446,9 @@ pub fn run_pairshift_track_a(
             "pairshift_charged_field_ops": c,
             "pairshift_setup_ops": table.setup_ops.charged_field_ops(),
             "baseline_setup_ops": pair_cache.setup_ops.charged_field_ops(),
+            "pairshift_shift_stage_ops_per_target": shift_stage_ops.charged_field_ops() as f64 / n_t,
+            "pairshift_qq_divisions_per_target": 4 * table.pairs.len(),
+            "pairshift_qq_extractions_per_target": 8 * table.pairs.len(),
             "baseline_ops_per_target": b as f64 / n_t,
             "pairshift_ops_per_target": c as f64 / n_t,
             "speedup_pairshift_vs_baseline": b as f64 / (c.max(1) as f64),
