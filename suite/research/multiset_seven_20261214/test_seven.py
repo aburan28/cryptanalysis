@@ -8,6 +8,9 @@ import sys
 import unittest
 
 import seven
+# The two earlier studies both supply build.py. Bind the nested constructor
+# before importing the older single-coordinate helpers.
+sys.path.insert(0,str(seven.parent))
 import apply
 import fixed
 from test_nested import check_table, zeros, F, rank, lift, minimum

@@ -21,6 +21,10 @@ diff -u counts.csv "$tmp/counts.csv"
 "${compute[@]}" python3 -B low.py "$tmp"
 diff -u selected.json "$tmp/selected.json"
 "${compute[@]}" python3 -B tables.py "$tmp/actions.jsonl" "$tmp"
-(cd "$tmp";sha256sum tables.json costs.csv)
-cat "$tmp/costs.csv"
+(cd "$tmp";sha256sum tables.json costs.csv) | diff -u outputs.sha256 -
+diff -u costs.csv "$tmp/costs.csv"
 "${compute[@]}" python3 -B test_seven.py "$tmp"
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/{tables.json,costs.csv,extensions.csv,counts.csv,selected.json} "$1/"
+fi
