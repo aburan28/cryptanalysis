@@ -1,7 +1,7 @@
 name: S4 double replay
 on:
   pull_request:
-    branches: [main, research/s4-adaptive-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_double_20261213/**'
       - '.github/workflows/s4-double.yml'
@@ -69,3 +69,4 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" DoubleGraph.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"
