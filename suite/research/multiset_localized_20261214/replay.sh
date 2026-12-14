@@ -13,7 +13,7 @@ if [[ ${GITHUB_ACTIONS:-} == true ]];then build=(); compute=(); fi
 (cd "$tmp"; sha256sum local.jsonl rules.json) | diff -u outputs.sha256 -
 "${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra check.cpp -o "$tmp/check"
 "${compute[@]}" python3 -B test_localized.py "$tmp"
-cat "$tmp/costs.csv"
+diff -u costs.csv "$tmp/costs.csv"
 if [[ -n ${1:-} ]];then
     mkdir "$1"
     cp "$tmp"/{local.jsonl,rules.json,costs.csv} "$1/"

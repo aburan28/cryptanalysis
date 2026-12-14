@@ -71,6 +71,7 @@ def read(path):
 def reconstruct(t,d,out):
     parts = sites(t)
     pts,columns,sizes = [],[],[]
+    calls = 0
     n = d['n']
     assert len(d['blocks'])==len(out['words'])==56
     widths = [2]*5+[3]
@@ -80,10 +81,17 @@ def reconstruct(t,d,out):
         size = prod(comb(widths[j]+key.count(j)-1,key.count(j)) for j in set(key))
         assert b==[*key,size,len(pts0),words] and expected==words
         sizes.append(len(pts0))
+        if words:
+            # Every candidate extension through the last retained word.
+            calls += sum((len(w)+1,w+[j]) <= (len(words[-1]),words[-1])
+                         for w in words for j in range(w[-1] if w else 0,3))
+            # Each generator occurrence appears in d+2 other pairs and twice in its square.
+            calls += (len(words)+4)*(3+sum(map(len,words)))
         for v in cols:
             columns.append([0]*len(pts)+v+[0]*(n-len(pts)-len(v)))
         pts.extend(pts0)
     assert len(pts)==len(columns)==n and sum(b[3] for b in d['blocks'])==455
+    assert d['calls']==calls
     coords = [list(col) for col in zip(*pts)]
     eye = [[int(i==j) for j in range(n)] for i in range(n)]
     matrix = echelon([list(row)+e for row,e in zip(zip(*columns),eye)])
