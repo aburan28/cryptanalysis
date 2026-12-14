@@ -9,6 +9,12 @@ compute=(exp compute --)
 if [[ ${GITHUB_ACTIONS:-} == true ]];then build=(); compute=(); fi
 "${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes local.rs -o "$tmp/local"
 "${compute[@]}" "$tmp/local" >"$tmp/local.jsonl"
-(cd "$tmp"; sha256sum local.jsonl)
 "${compute[@]}" python3 -B emit.py "$tmp"
-(cd "$tmp"; sha256sum rules.json)
+(cd "$tmp"; sha256sum local.jsonl rules.json) | diff -u outputs.sha256 -
+"${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra check.cpp -o "$tmp/check"
+"${compute[@]}" python3 -B test_localized.py "$tmp"
+cat "$tmp/costs.csv"
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/{local.jsonl,rules.json,costs.csv} "$1/"
+fi
