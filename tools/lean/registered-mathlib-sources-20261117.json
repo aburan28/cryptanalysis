@@ -619,6 +619,24 @@
         "Symbolic.exactKernel",
         "Symbolic.stable"
       ]
+    },
+    "suite/research/s4_adaptive_20261213/Adaptive.lean": {
+      "sha256": "5511713ba6069637775febee71076294eb5338fa6561abb6fa54dc4d436aae9d",
+      "project_inputs": {
+        "suite/research/s4_adaptive_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_adaptive_20261213/lakefile.toml": "6ae7c48c1aa70be0bad61292dc91eb0aee8535ecb47736822b1ae62002c2df5a"
+      },
+      "requested": [
+        "Adaptive.prune",
+        "Adaptive.replaceRow",
+        "Adaptive.stop"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Adaptive.prune",
+        "Adaptive.replaceRow",
+        "Adaptive.stop"
+      ]
     }
   }
 }
