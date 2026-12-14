@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Regularity two summation tables (Codex, started 2026-12-14, branch research/multiset-reg-two-20261214, PR #2875)
 - [x] Quadratic only summation graphs (Codex, started 2026-12-14, branch research/multiset-quad-only-20261214, PR #2874)
 - [x] Minimum width cubic summation graphs (Codex, started 2026-12-14, branch research/multiset-cubic-width-20261214, PR #2873)
 - [x] Seven-coordinate regularity four (Codex, started 2026-12-14, branch research/multiset-seven-four-20261214, PR #2872)
