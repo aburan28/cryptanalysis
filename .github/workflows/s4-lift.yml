@@ -1,7 +1,7 @@
 name: S4 lift replay
 on:
   pull_request:
-    branches: [main, research/s4-support-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_lift_20261213/**'
       - '.github/workflows/s4-lift.yml'
@@ -44,3 +44,4 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" Lift.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"

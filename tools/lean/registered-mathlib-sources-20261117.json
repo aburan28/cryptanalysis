@@ -499,6 +499,22 @@
         "Support.tight",
         "Support.forced"
       ]
+    },
+    "suite/research/s4_lift_20261213/Lift.lean": {
+      "sha256": "8ae4eaba7f539807db346670e70e00924e3eae2e73d34c29c8eeefaf1f1fd0c9",
+      "project_inputs": {
+        "suite/research/s4_lift_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_lift_20261213/lakefile.toml": "2cc51443d7bdaf106f0ffcd4c5acf2d8e1b08cd291640b2bc971a9628ef3c880"
+      },
+      "requested": [
+        "Lift.suffix",
+        "Lift.combine"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Lift.suffix",
+        "Lift.combine"
+      ]
     }
   }
 }
