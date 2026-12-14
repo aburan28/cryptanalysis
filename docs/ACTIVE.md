@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Bipartite disjoint multi-radix, asymmetric `3B + 2L` signed `2`-core cycle-graph, 2-tree-pass `DirectLeaf_ModCapped_NTT` (`20..29`-bit cold `[x]G = Q` Pure-IC), streamed chunked 9-prime NTT resultant (`|V| = 32, 56` real 256-bit NIST P-256 & M31 depth `t = 6` `|V| = 64`), and `BiSym_RR_Bipartite` cone certifier (Antigravity, started 2026-12-14, branch codex/bipartite-2lp-directleaf-streamed-ic-20261214)
 - [x] Generalize S₄ pair regularity and closure to widths 12 and 13 (Codex, started 2026-12-13, branch research/s4-widepair-20261213, PR #2835)
 - [x] Structured S₄ elimination (Codex, started 2026-12-13, branch research/s4-reduce-20261213, PR #2832)
 - [x] Hasse grid width cap over F₁₇: spanning to w=p, deficit growth at widths 18-20 (OpenCode, started 2026-12-13, branch research/s4-fieldcap-20261213, PR #2820)
