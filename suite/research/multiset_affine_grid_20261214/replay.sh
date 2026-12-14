@@ -14,8 +14,11 @@ mkdir "$d"
 "${compute[@]}" "$tmp/search" "$d"
 "${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes append.rs -o "$tmp/append"
 "${compute[@]}" "$tmp/append" "$d"
-(cd "$d";sha256sum frame.txt search.csv rules.bin definitions.bin map.bin constraints.json costs.csv)
+(cd "$d";sha256sum -c -) < outputs.sha256
+"${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra verify.cpp -o "$d/verify"
+"${compute[@]}" python3 -B test_affine_grid.py "$d"
+if [[ -f summary.csv ]];then diff -u summary.csv "$d/summary.csv"; fi
 if [[ -n ${1:-} ]];then
     mkdir "$1"
-    cp "$d"/{frame.txt,search.csv,rules.bin,definitions.bin,map.bin,constraints.json,costs.csv} "$1/"
+    cp "$d"/{frame.txt,search.csv,rules.bin,definitions.bin,map.bin,constraints.json,costs.csv,summary.csv} "$1/"
 fi
