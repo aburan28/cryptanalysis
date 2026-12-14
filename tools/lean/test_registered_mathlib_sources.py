@@ -34,7 +34,19 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 89)
+        self.assertEqual(len(rows), 102)
+        self.assertEqual(rows["suite/research/multiset_full_counts_20261214/FullCounts.lean"]["native_names"], ["FullCounts.interval", "FullCounts.cancel", "FullCounts.nine"])
+        self.assertEqual(rows["suite/research/multiset_omissions_20261214/Omissions.lean"]["native_names"], ["Omissions.deficit", "Omissions.cycle", "Omissions.quota"])
+        self.assertEqual(rows["suite/research/multiset_seven_high_20261214/SevenHigh.lean"]["native_names"], ["SevenHigh.extension", "SevenHigh.prune", "SevenHigh.occupied"])
+        self.assertEqual(rows["suite/research/multiset_six_20261214/Six.lean"]["native_names"], ["Six.projection", "Six.small", "Six.seven"])
+        self.assertEqual(rows["suite/research/multiset_joint_20261214/Joint.lean"]["native_names"], ["Joint.exchange", "Joint.transfer", "Joint.mandatory"])
+        self.assertEqual(rows['suite/research/multiset_forced_20261214/Forced.lean']['native_names'], ['Forced.correction', 'Forced.sound', 'Forced.together'])
+        self.assertEqual(rows['suite/research/multiset_nineteen_20261214/Nineteen.lean']['native_names'], ['Nineteen.remaining', 'Nineteen.residual', 'Nineteen.exclude', 'Nineteen.interval'])
+        self.assertEqual(rows['suite/research/multiset_completion_20261214/Completion.lean']['native_names'], ['Completion.interpolate', 'Completion.unique', 'Completion.products', 'Completion.split', 'Completion.upper'])
+        self.assertEqual(rows['suite/research/multiset_twenty_20261214/Twenty.lean']['native_names'], ['Twenty.split', 'Twenty.sum_bound', 'Twenty.bounds'])
+        self.assertEqual(rows['suite/research/multiset_deficit_20261214/Deficit.lean']['native_names'], ['Deficit.split', 'Deficit.sum_bound', 'Deficit.forced'])
+        self.assertEqual(rows['suite/research/multiset_exchange_20261214/Exchange.lean']['native_names'], ['Exchange.preserves', 'Exchange.degree_needed'])
+        self.assertEqual(rows['suite/research/multiset_balance_20261214/Balance.lean']['native_names'], ['Balance.charge', 'Balance.forced', 'Balance.lower'])
         self.assertEqual(rows['suite/research/multiset_packing_20261214/Packing.lean']['native_names'], ['Packing.charge', 'Packing.forced'])
         self.assertEqual(rows['suite/research/multiset_scaled_20261214/Scaled.lean']['native_names'], ['Scaled.shared_bound', 'Scaled.dictionary_bound', 'Scaled.large_overlap', 'Scaled.all_degrees', 'Scaled.forced'])
         self.assertEqual(rows['suite/research/multiset_ten_20261214/DegreeTen.lean']['native_names'], ['DegreeTen.mandatory', 'DegreeTen.positive_masks', 'DegreeTen.full_scope', 'DegreeTen.budget', 'DegreeTen.impossible', 'DegreeTen.high_count'])
@@ -81,6 +93,11 @@ class RegisteredMathlibControls(unittest.TestCase):
         self.assertEqual(rows['suite/research/s4_blocks_20261213/MonomialBlocks.lean']['native_names'], ['MonomialBlocks.collapse', 'MonomialBlocks.shift', 'MonomialBlocks.rank'])
         self.assertEqual(rows['suite/research/s4_affine_20261213/AffineSpan.lean']['native_names'], ['AffineSpan.once', 'AffineSpan.low', 'AffineSpan.stable', 'AffineSpan.obstruction'])
         self.assertEqual(rows['suite/research/s4_qbudget_20261213/Qbudget.lean']['native_names'], ['Qbudget.frontier', 'Qbudget.linear', 'Qbudget.monotone', 'Qbudget.equations'])
+        m4ratchet = rows['research/prime_field_m4_ratchet_20261214/lean/PrimeM4Ratchet.lean']
+        self.assertEqual(m4ratchet['role'], 'mathlib-proof')
+        self.assertEqual(len(m4ratchet['native_names']), 12)
+        self.assertEqual(m4ratchet['native_names'][0], 'PrimeM4Ratchet.rr_m4_quartic_quotient_identity')
+        self.assertEqual(m4ratchet['native_names'][-1], 'PrimeM4Ratchet.window_reseeded_gray_budget_bound')
         qmin = rows['suite/research/s4_qmin_20261213/Qmin.lean']
         self.assertEqual(qmin['native_names'], ['Qmin.capacity', 'Qmin.restriction', 'Qmin.forced'])
         nine = rows['suite/research/s4_nine_20261213/Nine.lean']
