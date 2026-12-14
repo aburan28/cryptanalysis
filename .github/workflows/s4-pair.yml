@@ -1,7 +1,7 @@
 name: S4 input-only regularity two
 on:
   pull_request:
-    branches: [main, research/s4-blocks-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_pair_20261213/**'
       - '.github/workflows/s4-pair.yml'
@@ -26,3 +26,18 @@ jobs:
             suite/research/s4_blocks_20261213
             suite/research/s4_pair_20261213
       - run: ./replay.sh
+  implications:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: suite/research/s4_pair_20261213
+      - name: Check the pinned Lean implications
+        working-directory: suite/research/s4_pair_20261213
+        shell: bash
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" PairLift.lean | tee "$RUNNER_TEMP/axioms"
