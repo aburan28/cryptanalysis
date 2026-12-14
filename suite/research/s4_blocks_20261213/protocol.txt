@@ -38,3 +38,10 @@ and checking a proof. Restrict the claim to padded pair coverage
 and connected triples. Select quartic shifts by greedy coverage of
 degrees <=10 then prune redundant shifts. Use all grid rows
 and their three coordinate shifts. Verify structure separately.
+
+The initial 46-slot lift passed all 891 independent checks. Keep its
+digest. Test retaining 91 shifted grid rows by multiplying every row
+by u, the 12 rows with j=11 by v and the unmodified product by r.
+Verify the top degree-twelve rank independently. Seek a smallest
+quartic shift cover for this block by exhaustive branching on an
+uncovered exponent, dropping supersets of other requirements.

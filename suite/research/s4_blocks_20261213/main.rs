@@ -82,8 +82,17 @@ fn main() {
     for mask in masks {
         let xs: Vec<_> = (0..13).filter(|i| mask & (1 << i) != 0).collect();
         for (id, f) in input::on(&xs).iter().enumerate() {
+            let unmodified = id == 77;
+            let one_or_none = (0..12).any(|i| id == (i + 1) * (24 - i) / 2 - 1);
             for s in 0..4 {
-                emit("G", mask, id, s, f);
+                if cfg!(initial)
+                    || s == 0
+                    || s == 3
+                    || (s == 2 && one_or_none)
+                    || (s == 1 && unmodified)
+                {
+                    emit("G", mask, id, s, f);
+                }
             }
         }
     }

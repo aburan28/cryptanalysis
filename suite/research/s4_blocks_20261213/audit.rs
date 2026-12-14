@@ -127,8 +127,29 @@ fn main() {
     let mut dims = BTreeMap::new();
     for mask in masks {
         let mut matrix = vec![];
+        let mut next = vec![];
         for id in 0..78 {
-            assert_eq!(shifts[&(true, mask, id)], BTreeSet::from([0, 1, 2, 3]));
+            let selected = &shifts[&(true, mask, id)];
+            assert!(selected.contains(&0));
+            for &s in selected {
+                if s == 0 {
+                    continue;
+                }
+                assert!(s <= 3);
+                let f = &grid[&(mask, id)];
+                next.push(
+                    layer(12)
+                        .iter()
+                        .map(|e| {
+                            if (0..3).any(|i| e[i] < b[s][i]) {
+                                return 0;
+                            }
+                            let x = std::array::from_fn(|i| e[i] - b[s][i]);
+                            f.get(&x).copied().unwrap_or(0)
+                        })
+                        .collect(),
+                );
+            }
             let f = &grid[&(mask, id)];
             matrix.push(
                 layer(11)
@@ -138,6 +159,7 @@ fn main() {
             );
         }
         assert_eq!(rank(matrix), 78);
+        assert_eq!(rank(next), 91);
         let mut points = BTreeSet::new();
         for x in 0..13 {
             for y in x..13 {
