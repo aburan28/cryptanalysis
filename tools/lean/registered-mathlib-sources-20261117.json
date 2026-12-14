@@ -1811,6 +1811,28 @@
         "Twenty.sum_bound",
         "Twenty.bounds"
       ]
+    },
+    "suite/research/multiset_completion_20261214/Completion.lean": {
+      "sha256": "1aa94fea7cef6b26308f7a1526da5a2f7a97afb631491252eeddd908da84d056",
+      "project_inputs": {
+        "suite/research/multiset_completion_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_completion_20261214/lakefile.toml": "96b1a8718aa47c070407e915e82e9ac33178316198a6714266a2424decc0f7a9"
+      },
+      "requested": [
+        "interpolate",
+        "unique",
+        "products",
+        "split",
+        "upper"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Completion.interpolate",
+        "Completion.unique",
+        "Completion.products",
+        "Completion.split",
+        "Completion.upper"
+      ]
     }
   }
 }
