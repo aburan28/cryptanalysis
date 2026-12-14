@@ -22,3 +22,6 @@ sed '/^int main(/,$d' "$prev/impose.cpp" > "$tmp/ambient.hpp"
 "${compute[@]}" "$tmp/prepare" "$d"
 grep -E '  (map|quartics)\.bin$' "$prev/outputs.sha256" | (cd "$d"; sha256sum -c -)
 "${compute[@]}" python3 -B construct.py "$d"
+"${compute[@]}" python3 -B test_cubic_width.py "$d"
+(cd "$d";sha256sum pool.bin quotients.bin equations.json > outputs.sha256)
+for file in outputs.sha256 audit.csv equations.json;do diff -q "$file" "$d/$file";done

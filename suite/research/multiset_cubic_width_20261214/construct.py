@@ -103,7 +103,7 @@ def extend(w,known,rows):
     for r in rows:
         if known.insert(r) is None:
             chosen.append(r)
-    print(w,b,f,len(chosen),sum(len(x)-x.count(0) for x in chosen))
+    assert f==(w+1)*b
 
     return [list(r.rstrip(b'\0')) for r in chosen]
 
@@ -125,13 +125,23 @@ def main(dest):
             for _ in words(range(3),d):
                 space.insert(combine(f.read(N),proj)[:n])
             print(d,len(space.p))
+        assert len(space.p)==n
     out = select(pool,{w:list(group.values()) for w,group in groups.items()})
     print(out['omitted'],out['seed'])
     out.update(common={},target={})
+    previous = []
     for w,group in sorted(groups.items()):
         cols = list(columns(out['forms'][:w-3],pool,3))
         common = list(relations(cols))
-        out['common'][w] = extend(w,Space(),common)
+        # Retain all earlier common rows, indexed in the new word order.
+        mons = upto(w,3)
+        known = Space()
+        for poly in previous:
+            assert known.insert(bytes(poly.get(u,0) for u in mons)) is None
+        extra = extend(w,known,common)
+        out['common'][w] = extra
+        previous.extend(dict(zip(mons,r)) for r in extra)
+        assert len(previous)==len(common)
         for t,(n,proj) in group.items():
             known = Space()
             for row in common:
