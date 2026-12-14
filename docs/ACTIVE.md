@@ -2,6 +2,7 @@
 
 ## Active items
 - [x] Extend the S₄ direction panel to widths 14-15 (OpenCode, started 2026-12-13, branch research/s4-widepanel-20261213, PR #2812) — blocked at the construction: the F₁₃ Hasse grid caps at width 13; measured and recorded in problems/s4-hasse-grid-width-cap.md
+- [x] Certify S₄ minimal filtered generators (Codex, started 2026-12-13, branch research/s4-macaulay-20261213, PR #2817)
 - [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
 - [x] Minimize nested S₄ coordinates by input (Codex, started 2026-12-13, branch research/s4-cascade-20261213, PR #2815)
 - [x] Test seven nested S₄ coordinates (Codex, started 2026-12-13, branch research/s4-nested-20261213, PR #2814)
