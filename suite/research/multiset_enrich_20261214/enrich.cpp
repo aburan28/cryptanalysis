@@ -99,7 +99,7 @@ struct Basis {
 };
 int main(int argc, char **argv)
 {
-    assert(argc == 3);
+    assert(argc == 3 || argc == 4);
     string d = argv[1], mode = argv[2];
     ifstream input(d + "/input.bin", ios::binary);
     Actions a(input);
@@ -116,6 +116,10 @@ int main(int argc, char **argv)
             }
         }
         assert(words.get() == EOF && list[0].empty());
+        assert(argc == 4);
+        int kmax = stoi(argv[3]);
+        assert(kmax > 0 && kmax <= 33);
+        list.resize(kmax);
         ofstream rows(d + "/rows.bin", ios::binary), stats(d + "/cost.csv");
         stats << "t,k,steps,terms\n";
         for (int t = 0; t < 13; t++) {

@@ -1339,6 +1339,26 @@
         "Falls.sharp",
         "Falls.exponent"
       ]
+    },
+    "suite/research/multiset_enrich_20261214/Enrich.lean": {
+      "sha256": "4c8c54cdba5de9196751425f505a5072484a1098b05f8c219cf2398fd998066d",
+      "project_inputs": {
+        "suite/research/multiset_enrich_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_enrich_20261214/lakefile.toml": "912eb691c29b10d1f8702620c8f299083195f9f124b9a08fecaef9acb96945ed"
+      },
+      "requested": [
+        "Enrich.sharp",
+        "Enrich.five",
+        "Enrich.four",
+        "Enrich.redundant"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Enrich.sharp",
+        "Enrich.five",
+        "Enrich.four",
+        "Enrich.redundant"
+      ]
     }
   }
 }
