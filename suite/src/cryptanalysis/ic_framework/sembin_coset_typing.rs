@@ -203,7 +203,7 @@ pub struct InstanceRecord {
 
 /// A resolved base point: its x value and its deterministic-convention y.
 #[derive(Clone, Debug, PartialEq, Eq)]
-struct BasePoint {
+pub struct BasePoint {
     x: F2mElement,
     y: F2mElement,
 }
@@ -329,7 +329,7 @@ pub fn is_irreducible(irr: &IrreduciblePoly) -> bool {
     let mut d = n;
     let mut q = 2u32;
     while q <= d {
-        if d % q == 0 {
+        if d.is_multiple_of(q) {
             let e = d / q;
             let mut y = z.clone();
             for _ in 0..e {
@@ -504,30 +504,13 @@ pub fn build_family(
             pts.push(bp);
         }
     }
-    pts.sort_by(|a, b| a.x.to_biguint().cmp(&b.x.to_biguint()));
+    pts.sort_by_key(|p| p.x.to_biguint());
     if pts.is_empty() {
         return Err(SembError::EmptyBaseFamily);
     }
     Ok(pts)
 }
 
-struct BasePointKey(BasePoint);
-impl Ord for BasePointKey {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.0.x.to_biguint().cmp(&other.0.x.to_biguint())
-    }
-}
-impl PartialOrd for BasePointKey {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl PartialEq for BasePointKey {
-    fn eq(&self, other: &Self) -> bool {
-        self.0 == other.0
-    }
-}
-impl Eq for BasePointKey {}
 
 /// Typed-arm coset representatives: `m` pairwise-distinct nontrivial cosets
 /// of V, drawn from the seed; non-distinct draws are refused by name (the
@@ -1059,7 +1042,7 @@ pub fn measure_instance(
     let mut verified_per_target: Vec<u64> = vec![0; target_keys.len()];
     let mut verified_choices: Vec<Vec<usize>> = Vec::new();
     for ti in 0..target_keys.len() {
-        for (_rel_key, choice) in &canonical[ti] {
+        for choice in canonical[ti].values() {
             let mut points: Vec<BasePoint> = Vec::with_capacity(choice.len());
             if multiset {
                 for &c in choice {

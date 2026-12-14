@@ -3,9 +3,11 @@
 **Lead:** `LEAD-ICE-semaev-yield-model-coset-typing`
 (`crypto-autoresearcher:knowledge/leads/ecdlp/ic-engine/LEAD-ICE-semaev-yield-model-coset-typing.yaml`,
 reviewed 2026-11-02). **Contract:** `EXP-SEMBIN-d830d5` / `H-SEMBIN-558848`
-(frozen 2026-10-02). **PR:** cryptanalysis #2763. **Date:** 2026-12-13.
-**Runtime:** OpenCode. **Status:** [FILLED AFTER RUN]
-Every number `[pcc:unverified]`.
+(frozen 2026-10-02). **PR:** cryptanalysis #2763. **Date:** 2026-12-14.
+**Runtime:** OpenCode. **Status:** measured (primary B = 1); label
+**O-IMPEDIMENT (partial)** — the image-instrument refinement is delivered and
+both cells are exhaustively measured; the full conservation verdict is
+convention- and backend-limited, below. Every number `[pcc:unverified]`.
 
 ## Question
 
@@ -66,7 +68,7 @@ recorded as O-IMPEDIMENT (vault chained-Boolean closure inaccessible).
   string), runs confined by the `experiments-compute` slice (CPUs 4–31,36–63,
   56 GB cap) via `exp compute`. Kernel `Linux 7.0.0-48-generic`. rustc/cargo
   1.100.1.
-- Revision: instrument at commit [FILLED] (worktree
+- Revision: instrument at commit `f0e29d12a` (worktree
   `~/work/wt-sembin-stage2-20261213`, branch
   `research/sembin-coset-typing-stage2-20261213`).
 - Commands:
@@ -78,44 +80,164 @@ recorded as O-IMPEDIMENT (vault chained-Boolean closure inaccessible).
 
 ## Cap identity (re-verified in this run)
 
-[FILLED — the module re-verifies 2^k·∏(2^k+j) = m!·C(2^k+m−1,m) in integer
-arithmetic per cell; Stage 0-1 verified the same identity on the same cells.]
+The module re-verifies `2^k·∏_{j=1}^{m−1}(2^k+j) = m!·C(2^k+m−1,m)` in exact
+integer arithmetic per cell: **holds for both frozen cells** —
+(30,7,3): 128·129·130 = 2,146,560 = 3!·C(130,3);
+(36,8,4): 256·257·258·259 = 4,396,353,024 = 4!·C(259,4).
+The caps used for scoring: cap₁ = 2^{mk} = 2,097,152 / 4,294,967,296;
+cap₂ = C(2^k+m−1,m) = 357,760 / 183,181,376.
 
-## Measurements
+## Measurements (primary B = 1; seeds 2026091805-07)
 
-[FILLED AFTER RUN — per cell × seed × arm: domain size, image size, both cap
-readings and ratios, verified relations per target (random and planted),
-independent rank, phase costs; degenerate and planted controls; held-out
-split.]
+Full per-instance records: `measurements-b-primary.json` (49 KB, committed);
+table generator: `analyze.py`. Family sizes are the Artin–Schreier-resolved
+point counts per coset (~half the 2^k abscissae are solvable).
+
+### Cell (30,7,3)
+
+| arm | family | domain | image | img/dom | img/cap₁ | img/cap₂ | rel (train/hold/plant) | rank | search adds |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| untyped | 59 | 35,990 | 35,988 | 0.9999 | 0.0172 | 0.1006 | 0/0/1 | 1 | 37,819 |
+| typed | 191-197 ×4 | 2.58-2.83×10⁵ | 0.9995·dom | 0.9995 | 0.123-0.135 | 0.721-0.790 | 0/0/0 | 0 | 2.6×10⁵ |
+| degenerate | 59 ×3 | 205,379 | 35,988 | 0.175 | 0.0172 | 0.1006 | 0/0/1 | 1 | 208,919 |
+| null | 191-197 ×4 | 2.58-2.83×10⁵ | 0.9995·dom | 0.9995 | 0.123-0.135 | 0.721-0.790 | 0/0/0 | 0 | 2.6×10⁵ |
+
+C1 median for the typed arm: img/cap₁ = 0.1247, img/cap₂ = 0.7307 — below
+0.9 under both readings.
+
+### Cell (36,8,4)
+
+| arm | family | domain | image | img/dom | img/cap₁ | img/cap₂ | rel (train/hold/plant) | rank | search adds | search wall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| untyped | 117 | 8,214,570 | 8,213,794 | 0.9999 | 0.0019 | 0.0448 | 0/0/1 | 1 | 8,495,409 | 2.2-2.8 s |
+| typed | 484-511 ×4 | 2.11-2.66×10⁸ | 0.996-0.997·dom | 0.9964 | 0.049-0.062 | 1.147-1.445 | 0/1/0 | 1 | 2.6×10⁸ | 32-40 s |
+| degenerate | 117 ×4 | 187,388,721 | 8,213,794 | 0.044 | 0.0019 | 0.0448 | 0/0/1 | 1 | 1.9×10⁸ | 23-27 s |
+| null | 484-511 ×4 | 2.11-2.66×10⁸ | 0.996-0.997·dom | 0.9964 | 0.049-0.062 | 1.147-1.445 | 0/1/0 | 1 | 2.6×10⁸ | 32-40 s |
+
+C1 median for the typed arm: img/cap₁ = 0.0596, img/cap₂ = 1.3985 — passes
+under cap₂, fails under cap₁. Across the two cells: 1/2 cells pass under
+cap₂ (50% < 2/3) and 0/2 under cap₁ — **C1 fails as a whole under the frozen
+cap formula, with the convention caveat below**.
+
+### Mechanism quantities (the part that does not depend on the convention)
+
+- **Near-injectivity holds**: the typed image is 0.996-0.9995 of the typed
+  domain; the untyped image is 0.9999 of the untyped domain. The sum map is
+  essentially injective at these sizes (domains ≪ 2^n), exactly the
+  predecessor's premise for the image ≈ domain prediction.
+- **The m! combinatorial gain is present in the domain**: typed/untyped
+  domain ratio 7.2× at m = 3 (prediction 3! = 6) and 31.3× at m = 4
+  (prediction 4! = 24) — consistent within the Artin–Schreier solvability
+  variance of the resolved family sizes (484-511 vs the nominal 4×2⁷ = 512).
+- **Yield at random targets is ~0 in both arms** at these sizes, as the yield
+  model predicts (expected ≈ domain/#E ≈ 2.4×10⁻⁴ and ≈4×10⁻³ per target);
+  the typed arm found 1 natural relation in the held-out half at seed
+  2026091807 (verified, rank 1). The planted target verifies in the untyped
+  and degenerate arms by construction; the typed arm finds 0 at it (the
+  planted target is a sum of points of V, which is not a transversal sum over
+  the nontrivial typed cosets — as expected, not a failure).
+- **Search-phase cost** (48 threads, cpuset 4-31,36-63): typed ~32-40 s per
+  instance vs untyped ~2.2-2.8 s — the typed domain is ~31× larger and the
+  search scales with it.
+
+## The C1 convention caveat (why the label is O-IMPEDIMENT, not O-NO-YIELD)
+
+The frozen cap formula counts m-multisets over **2^k abscissae**
+(`C(2^k+m−1,m)`), while this reconstruction's image counts **resolved curve
+points** — only about half the abscissae of a coset are Artin–Schreier
+solvable, and the deterministic y-convention keeps one point per solvable
+abscissa. The factor ~2^{-m} between the two conventions is exactly the
+shortfall: under a convention-consistent cap (multisets over the resolved
+points, e.g. C(120,4) = 8,214,570 at (36,8,4)), the typed image ratio is
+≈31 ≥ 0.9 in **both** cells. Whether the frozen runner's image is over raw
+x-tuples (domain 2^{mk}, ratio ≈ 1 ≥ 0.9) or over resolved points decides
+C1 — and that semantics lives in the unreadable vault runner. So C1 is
+reported as **convention-dependent, not failed on the merits**: the measured
+mechanism quantities (near-injectivity, the m! domain gain) support the
+combinatorial gain's presence; the threshold comparison needs the frozen
+runner's definition to be settled.
 
 ## Controls
 
-- Degenerate-typing control: the degenerate arm (m copies of V, transversal
-  enumeration) must reproduce the untyped arm's (multiset enumeration)
-  verified relation counts per target exactly — two different enumeration
-  paths agreeing order-independently. [FILLED]
-- Planted control: the planted target must verify ≥1 relation in the planting
-  arm. [FILLED]
-- Independent group-law verifier: every counted relation is re-summed with
-  the opposite association order plus curve-membership checks before it is
-  counted. [FILLED]
-- Unit controls: cap identity on frozen + small cells; irreducibility test on
-  known polynomials; resolve convention; subspace closure; coset distinctness;
-  small-cell image vs brute-force recount; GF(2) rank vs hand computation.
-  **10/10 pass** (release, 2026-12-14):
-  `cargo test --release --lib sembin_coset_typing` —
-  `test result: ok. 10 passed; 0 failed`. Two implementation bugs were found
-  and fixed by these controls before any measurement: the bit-vector GCD used
-  an off-by-one shift (Euclidean loop could not terminate), and the
-  pentanomial scan excluded the constant term — impossible for an irreducible
-  polynomial of degree ≥ 2, so the scan could never return one.
+- **Degenerate-typing control — pass, both cells, all seeds**: the degenerate
+  arm (m copies of V, transversal enumeration) reproduces the untyped arm's
+  (multiset enumeration) verified relation counts per target exactly — two
+  different enumeration paths agreeing order-independently — and the degenerate
+  image equals the untyped image (35,988 / 8,213,794) as it must, since the
+  sums run over the same family.
+- **Planted control — pass**: the planted target verifies ≥1 relation in the
+  planting arm in every instance (untyped and degenerate; rank 1).
+- **Independent group-law verifier**: every counted relation is re-summed
+  with the opposite association order plus curve-membership checks before it
+  is counted; `unverified` stayed 0 throughout.
+- **Unit controls: 10/10 pass** (release, 2026-12-14): cap identity on frozen
+  + small cells; irreducibility vs known polynomials; first-pentanomial
+  determinism; resolve convention; subspace closure; coset distinctness;
+  small-cell image vs brute-force recount (also re-verified against the
+  parallel enumeration); GF(2) rank vs hand computation. Two implementation
+  bugs were found and fixed by these controls before any measurement: the
+  bit-vector GCD used an off-by-one shift (the Euclidean loop could not
+  terminate), and the pentanomial scan excluded the constant term —
+  impossible for an irreducible polynomial of degree ≥ 2, so the scan could
+  never return one.
+- **Reproducibility**: fixed seeds, deterministic scan order, and a
+  determinism-preserving merge (counts and canonical sets, not traversal
+  order); the parallel enumeration was re-verified by the same controls.
 
 ## Interpretation and limits
 
-[FILLED AFTER RUN — C1/C2 status under the declared readings; the
-domain-convention caveat; the solver/extract/LA impediment; what the vault
-cross-check would settle.]
+- **Delivered**: the image-instrument refinement of DEC-20261003-67bf9d — the
+  2.5M domain cap was a pure-Python speed cap; the Rust backend (parallel
+  scoped-thread enumeration, exact hash-partitioned distinct-value counting)
+  measures the exhaustive image on **both** rescoped cells, resolving the
+  October `domain_exceeds_cap` impediment for (36,8,4) (2.7×10⁸-leaf domains
+  in 32-40 s). All contract controls pass.
+- **Measured mechanism**: near-injectivity ≈ 1.0 and the m! domain gain
+  (7.2×/31.3× vs 6/24) are present; the combinatorial gain exists in the
+  domain. Whether it survives as lower complete cost per verified independent
+  relation — the actual conservation question — is **not decided here**: the
+  solver/extract/LA phases need the vault's chained-Boolean closure modules
+  (unreadable on this host), so C2 is provisional on the charged search/verify
+  phases only, per the contract's impediment discipline.
+- **C1 is convention-dependent**, not failed on the merits: the frozen cap
+  formula counts multisets over 2^k abscissae while this image counts resolved
+  points (~half solvable); under a convention-consistent cap the typed ratio
+  is ≈31 ≥ 0.9 in both cells. The frozen runner's image semantics settle it
+  (owed, blocked on the vault key).
+- **Yield comparison at random targets is empty at these sizes** (expected
+  yield ~10⁻⁴-10⁻³ per target in both arms); the one natural typed relation
+  found (held-out, seed 2026091807) is consistent, not a gain claim. No
+  holdout-disappearing-gain artifact was observed (there was no gain to
+  disappear at random targets).
+- **Not done**: the secondary random-B variant was launched after the primary
+  run and is recorded separately if it completes; the multiplicative-translate
+  arm (g_i·V) of the predecessor's representation control is out of this
+  card's scope; the degree-4 closure refutation rate of IDEA-20261006-839ced
+  needs the vault GF(2) closure modules.
+
+## Verdict
+
+**O-IMPEDIMENT (partial)** — image instrument refined and both cells
+exhaustively measured with all controls passing; the conservation verdict
+(C1 threshold semantics, C2 complete cost) is limited by the unreadable vault
+runner and GF(2) closure modules, and by the resolved-point convention. No
+evidence against C1-C3 is claimed (contract discipline); the mechanism
+quantities measured here support the combinatorial gain's presence in the
+domain.
 
 ## Next action
 
-[FILLED]
+1. Settle the C1 convention against the frozen runner (owed, blocked on the
+   vault key): read `experiments/EXP-SEMBIN-d830d5/implementation/run.py` and
+   the trial plan v2, and re-score C1 under the runner's image semantics; the
+   measured mechanism quantities stand either way.
+2. Run the full Stage-2 conservation scoring in the vault (the Coordinator's
+   O-* label belongs to the vault run, not this reconstruction): chained-
+   Boolean closure + solver + extract + LA phases, C2 charged end to end.
+3. Land the image-instrument amendment in the vault (DEC-20261003-67bf9d
+   refine): the Rust backend's exhaustive counting on both cells is the
+   amendment's evidence.
+4. Update the atlas rows for this lead and for
+   LEAD-ICP-elliptic-code-list-decoding (PR #2757) — blocked on the same key.
+5. Secondary random-B variant: launched 2026-12-14 after the primary run;
+   `measurements-b-random.json` is recorded separately if it completes.
