@@ -1195,6 +1195,42 @@
         "Nested.square",
         "Nested.noCubic"
       ]
+    },
+    "suite/research/multiset_seven_20261214/Seven.lean": {
+      "sha256": "f0927cd85c1b91da062df2dbec1bd0b49cf93fda92610bf36ac6733432362e3e",
+      "project_inputs": {
+        "suite/research/multiset_seven_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_20261214/lakefile.toml": "8fde4eb8767cb10e9bd099be47c9e19550dfd04dd1d6b024a3914e48fc82af20"
+      },
+      "requested": [
+        "Seven.growth",
+        "Seven.inherited",
+        "Seven.square",
+        "Seven.fifth"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Seven.growth",
+        "Seven.inherited",
+        "Seven.square",
+        "Seven.fifth"
+      ]
+    },
+    "suite/research/multiset_frontier_20261214/Frontier.lean": {
+      "sha256": "85fe9caae2de2d31e8853af9ecd05d74d8b0f0cfbe6f0fcc6596b1786499ff5c",
+      "project_inputs": {
+        "suite/research/multiset_frontier_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_frontier_20261214/lakefile.toml": "9f8d369cabde80992414292de8fe17c8e1801f4628cd93aa692af075aae0194c"
+      },
+      "requested": [
+        "Frontier.avoidLine",
+        "Frontier.simultaneous"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Frontier.avoidLine",
+        "Frontier.simultaneous"
+      ]
     }
   }
 }

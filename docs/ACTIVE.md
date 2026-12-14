@@ -2,6 +2,8 @@
 
 ## Active items
 - [x] Field-generic S₄ direction panel over F₂₃ at widths 14-15, with the F₁₃ replay control (OpenCode, started 2026-12-13, branch research/s4-direction23-20261213, PR #2826)
+- [x] Complete shared regularity frontier (Codex, started 2026-12-14, branch research/multiset-frontier-20261214, PR #2857)
+- [x] Seven shared lifts for regularity three (Codex, started 2026-12-14, branch research/multiset-seven-20261214, PR #2856)
 - [x] Nested optimal lifts for simultaneous regularity (Codex, started 2026-12-14, branch research/multiset-nested-20261214, PR #2855)
 - [x] Sparse single lifts for simultaneous regularity (Codex, started 2026-12-14, branch research/multiset-sparse-20261214, PR #2854)
 - [x] Minimum degree auxiliary formulas across multiset parameters (Codex, started 2026-12-14, branch research/multiset-degree-20261214, PR #2853)
