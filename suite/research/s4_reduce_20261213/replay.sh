@@ -46,6 +46,7 @@ done
 run "$tmp/reduce" "$tmp/stream" "$tmp/standalone"
 cmp "$tmp/forms" "$tmp/standalone"
 run python3 audit.py "$tmp/counts.csv" "$tmp/forms" "$tmp/stream"
+python3 test_reduce.py
 if [[ -n ${1:-} ]];then
     (set -o noclobber;cat "$tmp/forms" >"$1")
 fi

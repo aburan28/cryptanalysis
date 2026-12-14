@@ -103,4 +103,3 @@ if __name__=='__main__':
     with open(sys.argv[2],'rb') as f:
         verify(f, data, sys.argv[3])
     totals(data)
-
