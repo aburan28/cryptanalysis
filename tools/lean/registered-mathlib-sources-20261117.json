@@ -1559,6 +1559,28 @@
         "QuadOnly.row_cost",
         "QuadOnly.all_degrees"
       ]
+    },
+    "suite/research/multiset_reg_two_20261214/RegTwo.lean": {
+      "sha256": "9eb8f79a6c51edc7f205ae5ae848479c94538151895ab11d279edce5b22ff9b8",
+      "project_inputs": {
+        "suite/research/multiset_reg_two_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_reg_two_20261214/lakefile.toml": "197952ed4fe3df1f0975596cfc9e76ac6211bad335d04f6bea2a60efaa0877b5"
+      },
+      "requested": [
+        "RegTwo.minimal_width",
+        "RegTwo.minimal_rows",
+        "RegTwo.growth",
+        "RegTwo.prefix_bound",
+        "RegTwo.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "RegTwo.minimal_width",
+        "RegTwo.minimal_rows",
+        "RegTwo.growth",
+        "RegTwo.prefix_bound",
+        "RegTwo.all_degrees"
+      ]
     }
   }
 }
