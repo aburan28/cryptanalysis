@@ -23,3 +23,6 @@ sed '/^int main(/,$d' "$prev/impose.cpp" > "$tmp/ambient.hpp"
 grep -E '  (map|quartics)\.bin$' "$prev/outputs.sha256" | (cd "$d"; sha256sum -c -)
 grep -E '  (pool|quotients)\.bin$' ../multiset_cubic_width_20261214/outputs.sha256 | (cd "$d";sha256sum -c -)
 "${compute[@]}" python3 -B tables.py "$d"
+(cd "$d";sha256sum -c -) < tables.sha256
+"${compute[@]}" python3 -B test_reg_two.py "$d"
+for file in flag.json audit.csv profile.csv;do diff -q "$file" "$d/$file";done
