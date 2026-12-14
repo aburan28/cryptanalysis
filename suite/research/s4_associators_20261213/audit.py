@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import numpy as np
+from charges import charges
 
 H=Path('../s4_homogeneous_20261213')
 P=Path('../s4_allsets_20261213')
@@ -62,6 +63,8 @@ def audit(root):
     with dim.open() as f:
         dims={(int(m),int(t)):int(n) for m,t,n in list(csv.reader(f))[1:]}
     assert len(dims)==106483
+    assert {p for p,n in dims.items() if n==57}=={(8191,0)}
+    assert {p for p,n in dims.items() if n==56}=={(8191,t) for t in (1,5,10,12)}
     with (root/'ranks.csv').open('w') as f:
         print('mask,t,n,rows,rank2,rank3_slice,closure',file=f)
         for m in range(1,8192):
@@ -93,6 +96,7 @@ def audit(root):
             _,x,y,_,_=path('stats').read_text().splitlines()[1].split(',')
             k,s,u,v,r,c=map(int,path('cost').read_text().split(','))
             assert k==n and r==1653-n and c==int(n==56)
+            assert charges(path("bin"))==(k,s,u,v,r,c)
             print(m,t,n,x,y,s,u,v,r,c,sha256(path('table').read_bytes()).hexdigest(),sep=',',file=f)
 
 

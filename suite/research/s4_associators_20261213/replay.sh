@@ -20,4 +20,10 @@ for w in {1..13};do
     done
 done
 "${compute[@]}" python3 audit.py "$tmp"
-(cd "$tmp"; cat costs.csv;sha256sum costs.csv ranks.csv)
+(cd "$tmp"; sha256sum costs.csv ranks.csv) | diff -u outputs.sha256 -
+diff -u costs.csv "$tmp/costs.csv"
+python3 test_associators.py
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/*.table "$tmp"/*.csv "$1/"
+fi
