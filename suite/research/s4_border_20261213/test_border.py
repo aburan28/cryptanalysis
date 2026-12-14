@@ -71,6 +71,16 @@ class Result(unittest.TestCase):
                 self.assertEqual(r["cached_"+op],r["plain_"+op])
             for op in ("mul","add","inv"):
                 self.assertLessEqual(r["setup_"+op],r["cached_"+op])
+        with lzma.open("setup.csv.xz","rt") as f:
+            setup=list(csv.DictReader(f))
+        for r,s in zip(data,setup,strict=True):
+            for key in ("mask","t"):
+                self.assertEqual(r[key],int(s[key]))
+            for name in ("plain","lazy"):
+                for op in ("mul","add","inv"):
+                    self.assertLessEqual(int(s[name+"_setup_"+op]),r[name+"_"+op])
+            for op in ("add","inv"):
+                self.assertEqual(r["setup_"+op],int(s["plain_setup_"+op]))
         self.assertEqual(sum(r["baseline_mul"] for r in data),2952789920)
         self.assertEqual(sum(r["parent_mul"] for r in data),6191876910)
         self.assertLess(sum(r["cached_mul"] for r in data),2952789920)

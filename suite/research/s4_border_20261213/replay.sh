@@ -34,7 +34,7 @@ run "$tmp/reduce" "$tmp/stream" "$tmp/forms" compare >"$tmp/complete.csv"
 cut -d, -f1-21 "$tmp/complete.csv" >"$tmp/counts.csv"
 (cd "$tmp";sha256sum forms counts.csv)|diff -u outputs.sha256 -
 xz -dc counts.csv.xz |diff -u - "$tmp/counts.csv"
-xz -c "$tmp/complete.csv" |base64
+cut -d, -f1,2,22-27 "$tmp/complete.csv" |diff -u <(xz -dc setup.csv.xz) -
 run "$tmp/reduce" "$tmp/stream" "$tmp/standalone"
 cmp "$tmp/forms" "$tmp/standalone"
 python3 test_border.py
