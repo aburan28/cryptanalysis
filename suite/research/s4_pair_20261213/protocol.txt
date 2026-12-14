@@ -12,3 +12,14 @@ and matrix dimensions to #2824 and #2825. Use CaDiCaL 2.1.3
 defaults with a 30s cap per candidate, up to 24 trials per size.
 Reject a deficient block with a necessary rank cut. Report all
 misses. Timeout and search failure prove no negative claim.
+
+The first block passed the interpolation screen at size 54. Seek
+a uniform minimum for the number of degree-two affine rows, at
+fixed 54 slots and with every supplied polynomial quadratic.
+The smallest quotient dimension is three. Test deleting three
+quartic shifts of degree ten by projecting the grid cardinal
+functions at the survivors onto three monomial coefficients.
+Enumerate triples of degree-ten indices in lexicographic order,
+testing cases by increasing dimension and stopping each failed
+triple at its first miss. Require independent rank verification
+and compare against the untrimmed 286-shift presentation.
