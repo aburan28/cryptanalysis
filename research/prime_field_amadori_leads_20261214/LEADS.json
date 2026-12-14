@@ -1,0 +1,90 @@
+{
+  "schema": "prime-field-ecdlp-leads/v1",
+  "date": "2026-12-14",
+  "base_commit": "41fbaa0a3d149bc89cb47d4b6d0ca62ab7ac4acb",
+  "standing": "Desk assessment only; no experiment, measurement, theorem, benchmark or PCC claim; all locally added statements [pcc:unverified].",
+  "atlas_snapshot": {
+    "path": "/Volumes/SSD990-2/crypto-autoresearcher-gluing-leads-20261213",
+    "commit": "7c4f0fd480"
+  },
+  "leads": [
+    {
+      "id": "L2",
+      "title": "Riemann-Roch divisor APS (L(mO) norm polynomial divides F_V)",
+      "family": "amadori-esque algebraic",
+      "priority": 1,
+      "mechanism": "Parameterize m-point zero-sum divisors as N_f(X)=A(X)^2-B(X)^2(X^3+aX+b) for f=A+B*y in L(mO), require N_f | F_V; m=3 line, m=4 parabola/quartic (alpha,s,t), m=5 degree-5 norm.",
+      "delta": "General m>=4 L(mO) norm-divisor membership for APS random labeled base; existing APS has m=3 line/cubic divisor, Split4 and Expanded4 only; distinct from shared-coefficient five-point norm.",
+      "prediction": "m=4 complete root set equals Split4/Expanded4/affine oracle on 3 cells; complete charged cost <=1.05x best existing APS quartic arm everywhere and <0.90x somewhere.",
+      "kill": "Root mismatch/omitted roots; cost >=1.10x best APS quartic arm on 3 sizes; above rho everywhere; hidden charts or uncharged setup.",
+      "cheapest_test": "Rust builder for m=4 parabola divisor/remainder on p~101,211,1009, 3 seeds; exact root-set parity + field/group operation ledger + independent replay.",
+      "claim_limits": "No asymptotic/exponent claim; yield conservation still applies; only membership/solver presentation changes.",
+      "standing": "[pcc:unverified]"
+    },
+    {
+      "id": "L4",
+      "title": "APS m=4 split-S3 pair-root hash join",
+      "family": "amadori-esque solver/baseline",
+      "priority": 2,
+      "mechanism": "S4=Res_Y(S3(x1,x2,Y),S3(x3,x4,Y)); hash quadratic roots Y of S3 for V1xV2 and V3xV4, join keys, verify signed zero sum. Pair tables are Theta((s/4)^2)=Theta(p^1/2/16).",
+      "delta": "Explicit pair-root Y-collision join for APS m=4 with complete charged comparison at 16-24 bits; APS Split4 correctness and MM17 direct evaluation exist, but no repo pair-root join/ledger.",
+      "prediction": "Exact root agreement with Split4/oracle; complete cold cost slope in p >=0.50 and not below matched rho on 16/20/24-bit cells; memory <= declared cap.",
+      "kill": "Root mismatch; cold ratio <1.0 vs strongest matched rho on 3 fresh sizes without replay; missing Fp2/nonresidue roots or signs; cap overrun is implementation defect.",
+      "cheapest_test": "Rust pair-root join over Fp/Fp2 with exact ledger; 3 public toy sizes 16/20/24 bits; compare Split4, enumeration and matched negation rho; include degenerate controls.",
+      "claim_limits": "Baseline/solver cost lead only; expected rho exponent; no sub-rho claim.",
+      "standing": "[pcc:unverified]"
+    },
+    {
+      "id": "L3",
+      "title": "Additive-closure labeled factor base with alias-rank quotient",
+      "family": "amadori-esque relation source",
+      "priority": 3,
+      "mechanism": "Close known-labeled APS seeds under group addition/doubling to F size s~p^(1/m); build exact alias row space from construction identities; quotient raw signed zero-sum relations by alias span and count informative B!=0 rows.",
+      "delta": "Tests additive closure of labeled APS points with exact alias quotient; atlas structured-base leads cover geometric bases and conservation, existing APS coefficient-generation tests only shared-walk trivial relations, not closure/rank quotient.",
+      "prediction": "Raw zero-sums rise with closure depth, but non-alias informative yield per charged work is within 0.95-1.05x size-matched random labeled base at all 3 sizes with no larger slope; alias-only expected.",
+      "kill": "Non-alias excess <=1.05x on 3 consecutive sizes with controls; construction/rejection cost consumes excess; or shared-walk alias design contamination.",
+      "cheapest_test": "p~101,211,1009, m=3, closure s~p^(1/3); exact signed triple enumeration/pair join; construct alias matrix over Zr, quotient and compare 30 random labeled bases/size; affine replay all accepted.",
+      "claim_limits": "Tests only this additive-closure/alias mechanism, not all additive combinatorics; positive needs held-out size and growth law.",
+      "standing": "[pcc:unverified]"
+    },
+    {
+      "id": "L1",
+      "title": "Anchored-target APS (fixed Q/anchor summand)",
+      "family": "amadori-esque algebraic",
+      "priority": 4,
+      "mechanism": "Fix one summand to Q (or [k]P), solve S_m(X1..X_{m-1},x(Q))=0 with X_i in m-1 partitions; signed relation gives A P+(B+1)Q=O, d=-A/(B+1). Requires s^(m-1)~p.",
+      "delta": "Target/anchor fixing removes one variable; not tested in APS studies; nearest atlas rows are APS/PKM algebraic oracle and closed naive Semaev m=2.",
+      "prediction": "m=3 anchored cost Omega(p^1/2) and >=1.0x matched negation rho at 16/20/24 bits; loses complete cost to standard APS m=3; m=4 anchored 3-variable dominated by APS m=4/rho or constant only.",
+      "kill": "m=3 anchored complete cost <1.0x matched rho on 3 sizes (requires independent replay/fresh size); missing degenerate B+1=0 branch; loss to APS/rho kills optimization.",
+      "cheapest_test": "Extend native APS builder with anchored mode m=3; fixed x(Q), partition polys, exact-domain roots; compare F101/F211/F1009 root sets and ledger to APS m=3 + affine oracle + matched rho.",
+      "claim_limits": "m>=4 and multi-anchor variants stay open; no all-m assertion; standard m=2 Semaev limit applies at m=3.",
+      "standing": "[pcc:unverified]"
+    },
+    {
+      "id": "L5",
+      "title": "Deterministic affine-interval factor-base sumset coverage audit",
+      "family": "adjacent 2026 ePrint",
+      "priority": 5,
+      "mechanism": "Isolate ingredient (i) of Liu-Zhang-Ren ePrint 2026/3020: deterministic small affine-interval factor base whose 2m-fold sumset covers E(Fp); test exact coverage/representation/construction vs Saroha 2026/3145 parameter fix, without OpenAI contraction.",
+      "delta": "No atlas lead names this construction; lane8/lane9b/cheon lifting only cite papers; distinct from low-degree algebraic membership and Coppersmith AP/window Semaev leads.",
+      "prediction": "Coverage identity holds in stated finite regime but required interval size at practical 8-24-bit subgroups exceeds contraction-compatible bound; corrected parameter keeps first admissible size beyond deployed; no sub-rho charged coverage/construction below 32 bits.",
+      "kill": "Cannot reproduce construction from source (source gap not negative); interval size/coverage certificate exceeds O(b)/rho budget at all 3 toy sizes; constant interval base fails coverage in tested m regime.",
+      "cheapest_test": "Read \u00a7\u00a73-4 of 2026/3020 and 2026/3145; Rust exact bitset/group coverage checker for r~2^12,2^16,2^20; build deterministic intervals, exact 2m-sumset, multiplicity, construction cost vs random sets.",
+      "claim_limits": "Source audit/falsifier only; does not audit OpenAI contraction theorem; abstract-only facts labelled.",
+      "standing": "[pcc:unverified]"
+    },
+    {
+      "id": "L6",
+      "title": "Explicit-index Boolean tensor network for APS",
+      "family": "adjacent BTN representation",
+      "priority": 6,
+      "mechanism": "Replace hashed factor-base membership in hashed-BTN encoding by m binary index variables selecting explicit known-labeled V_i entries via binary mux/table lookup plus constant-degree Boolean addition circuit; count edges/degree/admission.",
+      "delta": "New explicit-index representation regime under reopen condition of LEAD-EXO-hashed-factor-base-tensor-ecdl (exhausted hashed BTN); not a repeat of hashed panel; no D.1 low-rank/q-ary discount assumed (KR-IC-9278b9).",
+      "prediction": "For fixed m, binary index/mux network has Omega(m s log s) edges (s~p^(1/m)); edge count larger than hashed encoding at matched relation length; no D.1 admission below astronomical b; forced toy contraction cost above direct join/rho.",
+      "kill": "No D.1 admission on tested sizes; edge count > hashed encoding; forced contraction cost > direct join/rho or enumeration; hidden free table lookup. Positive requires compact charged circuit below hashed edges.",
+      "cheapest_test": "Desk exact circuit-size derivation for m=3,4 b=16,24,32; generate incidence/graph edge/degree stats (no contraction); compare hashed encoding pins in lane8 REPORT; only if compact run tiny forced parity control.",
+      "claim_limits": "Graph-size cost-model comparison; does not reopen external D.1 theorem or claim subexponential ECDLP.",
+      "standing": "[pcc:unverified]"
+    }
+  ]
+}
