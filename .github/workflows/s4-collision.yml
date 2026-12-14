@@ -19,6 +19,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          sparse-checkout: |
+            suite/research/s4_collision_20261213
+            suite/research/s4_threshold_20261213
+            suite/research/s4_bucket_check_20261213
+            suite/research/s4_row_span_20261213
+            suite/research/s4_one_round_20261213
       - name: Compare all three rank methods
         run: |
           sha256sum -c inputs.sha256
@@ -27,8 +33,10 @@ jobs:
           "$RUNNER_TEMP/check" --exact collision_profiles --nocapture | tee "$RUNNER_TEMP/output"
           grep -E '^width,|^[0-9]+,' "$RUNNER_TEMP/output" >"$RUNNER_TEMP/actual.csv"
           test "$(wc -l <"$RUNNER_TEMP/actual.csv")" = 76
+          diff -u results.csv "$RUNNER_TEMP/actual.csv"
       - name: Check the pinned Lean implications
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" Collision.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"
