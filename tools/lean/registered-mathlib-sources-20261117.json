@@ -1251,7 +1251,7 @@
       ]
     },
     "suite/research/multiset_rewrites_20261214/Rewrites.lean": {
-      "sha256": "318414c6e4fccf081a02e5456a227d1ecbd27bf471e07cc4c82e96fe5d399b8d",
+      "sha256": "49d6e45f7e6ccbb29e5c6450ffbc695433a56080ab1a70f1a0919352f7950062",
       "project_inputs": {
         "suite/research/multiset_rewrites_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
         "suite/research/multiset_rewrites_20261214/lakefile.toml": "d1cdae9d9f1952dc75f95b2c7c65d530b6b09f54b8cfaae57d42409ce82fb973"

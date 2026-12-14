@@ -25,7 +25,7 @@ theorem initial (ws : List Nat) : cap 0 ws = 0 := by
 theorem capped (x y : List Nat) (equal : x.length = y.length)
     (dom : ∀ k, low k y ≤ low k x) (k : Nat) : cap k x ≤ cap k y := by
   induction k with
-  | zero => rw [initial, initial]
+  | zero => simp only [initial, Nat.le_refl]
   | succ k ih =>
     have a := step x k
     have b := step y k
