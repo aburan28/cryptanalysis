@@ -61,7 +61,11 @@ def build(dest):
     print('cost survey',len(cache),sum((c.work for c in cases),nested.scan.search.Counter()))
     cases = nested.inputs(dest)
     first = result['triples'][0]
-    plans = dict(mono=[{u:1} for u in first],strict=result['strict'])
+    def size(seq):
+        return sum(cache[tuple(seq[:a])][1] for a in range(1,4))
+    best = min(result['triples'],key=size)
+    plans = dict(mono=[{u:1} for u in first],strict=result['strict'],
+                 compact=[{u:1} for u in best])
     tables = construct(cases,plans)
     print('selected',plans,sum((c.work for c in cases),nested.scan.search.Counter()))
     nested.save(dest,'tables.json',tables)
