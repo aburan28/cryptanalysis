@@ -12,4 +12,6 @@ parent=../multiset_actions_20261214
 "${compute[@]}" "$tmp/export" >"$tmp/actions.jsonl"
 (cd "$tmp";sha256sum actions.jsonl) | diff -u <(head -1 "$parent/outputs.sha256") -
 "${compute[@]}" python3 -B scan.py "$tmp"
-(cd "$tmp";sha256sum scan.csv)
+(cd "$tmp";sha256sum scan.csv) | diff -u scan.sha256 -
+"${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes verify.rs -o "$tmp/verify"
+"${compute[@]}" "$tmp/verify" "$tmp/scan.csv"
