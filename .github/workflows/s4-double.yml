@@ -44,3 +44,28 @@ jobs:
           xz -dc ../s4_symbolic_20261213/results.csv.xz >ref.csv
           rustc --edition=2021 -O -C overflow-checks=yes search.rs -o "$RUNNER_TEMP/search"
           "$RUNNER_TEMP/search" | tee "$RUNNER_TEMP/search.log"
+          diff -u search.txt "$RUNNER_TEMP/search.log"
+      - name: Construct in isolation and audit every basis
+        run: |
+          ./prepare.sh "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP/build"; rustc --edition=2021 -O -C overflow-checks=yes main.rs -o construct; ./construct >../bases)
+          rustc --edition=2021 -O -C overflow-checks=yes audit.rs -o "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit" "$RUNNER_TEMP/bases"
+          cd "$RUNNER_TEMP"
+          sha256sum bases
+          grep -v '^R ' bases
+  implications:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: suite/research/s4_double_20261213
+      - name: Check the pinned Lean implications
+        working-directory: suite/research/s4_double_20261213
+        shell: bash
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" DoubleGraph.lean | tee "$RUNNER_TEMP/axioms"
