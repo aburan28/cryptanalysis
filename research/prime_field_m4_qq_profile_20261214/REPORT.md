@@ -1,6 +1,6 @@
 # Stage Profile of One `qq-horner-pseudogcd` Evaluation in the Pair-Shift Arity-4 Solver
 
-**Study ID:** `PRIME-FIELD-M4-QQ-PROFILE-20261214` · **Tracking PR:** `#2898` · **Problem Series:** `ic:prime-split-graph-secant-lane1` · **Benchmark Record:** `20261214T2033Z-prime-m4-qq-profile-r1` `[pcc:unverified]`
+**Study ID:** `PRIME-FIELD-M4-QQ-PROFILE-20261214` · **Tracking PR:** `#2898` · **Problem Series:** `ic:prime-split-graph-secant-lane1` · **Benchmark Record:** `20261214T2036Z-prime-m4-qq-profile-r1` `[pcc:unverified]`
 
 > **Scope:** Diagnostic only. No solver changed and no new arm was added. Public toy curves ($p \le 4099$), the frozen cells of PR `#2822`, first `16` targets per cell, every unpruned signed pair shift of PR `#2890` with both remaining signs extracted. Every figure is `[pcc:unverified]`.
 
