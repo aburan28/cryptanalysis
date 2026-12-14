@@ -1121,6 +1121,24 @@
         "Budget.interpolate",
         "Budget.obstruction"
       ]
+    },
+    "suite/research/multiset_actions_20261214/Actions.lean": {
+      "sha256": "43d89c2cc36d56642c12a55368957bbbb69d164d6dffd3063e3ffd583882a8a4",
+      "project_inputs": {
+        "suite/research/multiset_actions_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_actions_20261214/lakefile.toml": "091dde2858a6aace6d3f1781ce1ee4de3e236440a01512cd2639124a1bd80552"
+      },
+      "requested": [
+        "Actions.propagate",
+        "Actions.principal",
+        "Actions.tight"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Actions.propagate",
+        "Actions.principal",
+        "Actions.tight"
+      ]
     }
   }
 }
