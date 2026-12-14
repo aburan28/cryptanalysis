@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+  "latest_record": "20261214T1843Z-prime-m4-pairshift-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 89,
+    "measured": 90,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7400,6 +7400,29 @@
     },
     {
       "better": "lower",
+      "first": 130250.0,
+      "latest": 130250.0,
+      "latest_derived": {},
+      "metric": "fresh-p157-d5_m4_all16_pairshift_ops_per_target",
+      "points": [
+        {
+          "commit": "5befb6ef62d5",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 32,
+          "record": "20261214T1843Z-prime-m4-pairshift-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Signed pair-shift arity-4 solver keeps the cubic-quotient solver's relations and S exactly, cuts relation ops 1.36x-3.07x at d>=4 (misses the preregistered 1.5x/4.0x) and tiered DLP field ops 2.31x-6.17x at d=5,6 (still 2.0x-2.6x above the m<=3 hybrid); qq divisions are ~98% of remaining ops [pcc:unverified].",
+          "value": 130250.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
       "first": 10255400.0,
       "latest": 10255400.0,
       "latest_derived": {},
@@ -7687,6 +7710,33 @@
     },
     {
       "better": "lower",
+      "first": 5920907.0,
+      "latest": 5920907.0,
+      "latest_derived": {
+        "value_over_reference": 703.493254
+      },
+      "metric": "probe-p16381-d6_coord_dlp_tiered_m4pairshift_field_ops",
+      "points": [
+        {
+          "commit": "5befb6ef62d5",
+          "date": "2026-12-14",
+          "derived": {
+            "value_over_reference": 703.493254
+          },
+          "n": 16,
+          "record": "20261214T1843Z-prime-m4-pairshift-r1",
+          "reference": 8416.4375,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Signed pair-shift arity-4 solver keeps the cubic-quotient solver's relations and S exactly, cuts relation ops 1.36x-3.07x at d>=4 (misses the preregistered 1.5x/4.0x) and tiered DLP field ops 2.31x-6.17x at d=5,6 (still 2.0x-2.6x above the m<=3 hybrid); qq divisions are ~98% of remaining ops [pcc:unverified].",
+          "value": 5920907.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
       "first": 111319.0,
       "latest": 111319.0,
       "latest_derived": {},
@@ -7815,6 +7865,56 @@
           ],
           "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
           "value": 310739.4375
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1510460.0,
+      "latest": 1510460.0,
+      "latest_derived": {
+        "value_over_reference": 504.664217
+      },
+      "metric": "probe-p4099-d5_coord_dlp_tiered_m4pairshift_field_ops",
+      "points": [
+        {
+          "commit": "5befb6ef62d5",
+          "date": "2026-12-14",
+          "derived": {
+            "value_over_reference": 504.664217
+          },
+          "n": 16,
+          "record": "20261214T1843Z-prime-m4-pairshift-r1",
+          "reference": 2993.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Signed pair-shift arity-4 solver keeps the cubic-quotient solver's relations and S exactly, cuts relation ops 1.36x-3.07x at d>=4 (misses the preregistered 1.5x/4.0x) and tiered DLP field ops 2.31x-6.17x at d=5,6 (still 2.0x-2.6x above the m<=3 hybrid); qq divisions are ~98% of remaining ops [pcc:unverified].",
+          "value": 1510460.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 121605.0,
+      "latest": 121605.0,
+      "latest_derived": {},
+      "metric": "probe-p4099-d5_m4_all16_pairshift_ops_per_target",
+      "points": [
+        {
+          "commit": "5befb6ef62d5",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 32,
+          "record": "20261214T1843Z-prime-m4-pairshift-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Signed pair-shift arity-4 solver keeps the cubic-quotient solver's relations and S exactly, cuts relation ops 1.36x-3.07x at d>=4 (misses the preregistered 1.5x/4.0x) and tiered DLP field ops 2.31x-6.17x at d=5,6 (still 2.0x-2.6x above the m<=3 hybrid); qq divisions are ~98% of remaining ops [pcc:unverified].",
+          "value": 121605.0
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
