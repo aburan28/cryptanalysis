@@ -12,3 +12,4 @@ if [[ -n ${1:-} ]];then
     mkdir "$1"
     cp "$tmp/sweep.csv" "$1/"
 fi
+diff -u sweep.csv "$tmp/sweep.csv"
