@@ -17,3 +17,5 @@ diff -u plans.json "$tmp/plans.json"
 "${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes verify.rs -o "$tmp/verify"
 "${compute[@]}" "$tmp/verify" "$tmp/classes.csv"
 (cd "$tmp";sha256sum classes.csv groups.json plans.json tables.json)
+"${compute[@]}" python3 -B test_frontier.py "$tmp/actions.jsonl" "$tmp"
+cat "$tmp/costs.csv"

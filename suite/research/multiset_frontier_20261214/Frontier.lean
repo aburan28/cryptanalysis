@@ -18,7 +18,7 @@ theorem avoidLine (line : V → V → Fin (q+1) → V)
   have witness : ∀ P ∈ bad, ∀ i, P (line v w i) → hit P = i.val := by
     intro P hp i hi
     have ex : ∃ j, P (line v w j) := ⟨i,hi⟩
-    simp only [hit,dif_pos ex]
+    simp only [hit,dite_eq_left ex]
     by_cases e : ex.choose = i
     · exact congrArg Fin.val e
     have both := (ok P hp).1 v w _ _ e ex.choose_spec hi

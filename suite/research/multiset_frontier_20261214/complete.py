@@ -38,6 +38,41 @@ def starts(cases):
                 six = five+(z,)
                 last = {t:grids[t].start(six) for t in seven.LAST}
                 for w in pool:
+                    if w not in six and all(None not in grids[t].add(last[t],six,w)
+                                            for t in seven.LAST):
+                        yield i,six+(w,)
+                        yield i,seq+(y,x,z,w)
+    print('starts work',sum(g.calls for g in grids),sum(g.probes for g in grids))
+
+
+class Completion:
+    def __init__(self,cases):
+        self.cases = cases
+        self.pool = scan.search.monomials(6)
+        assert all(c.h[1]==4 for c in cases)
+        self.cols = [{w:bytes(c.vector(w)[4:]) for w in self.pool} for c in cases]
+        self.probes = 0
+        self.floor = 2*53+sum(max(c.n-c.h[j] for c in cases) for j in range(2,6))
+
+    def initialize(self,seq):
+        pivots = []
+        ranks = []
+        for c in self.cases:
+            piv = [None]*(c.n-4)
+            for p in seq:
+                scan.insert(piv,bytes(c.coeff(p)[4:]))
+            pivots.append(piv)
+            ranks.append(c.n-piv.count(None))
+        return pivots,ranks
+
+    def extend(self,bases):
+        pool = self.pool.copy()
+        tail = []
+        for k in range(8,54):
+            active = [t for t,c in enumerate(self.cases) if c.n>=k+4]
+            cap = max(4,max(next(e for e,n in enumerate(c.h) if n>=min(k+4,c.n))
+                            for c in self.cases))
+            for w in pool:
                 if len(w)>cap:
                     raise ValueError('no common monomial under the sharp cap')
                 update = bases.copy()
