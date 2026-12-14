@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Shared indicator flag (Codex, started 2026-12-14, branch research/multiset-indicator-flag-20261214, PR #2877)
 - [x] Sparse regularity two tables (Codex, started 2026-12-14, branch research/multiset-sparse-two-20261214, PR #2876)
 - [x] Regularity two summation tables (Codex, started 2026-12-14, branch research/multiset-reg-two-20261214, PR #2875)
 - [x] Quadratic only summation graphs (Codex, started 2026-12-14, branch research/multiset-quad-only-20261214, PR #2874)
