@@ -549,6 +549,24 @@
         "GridFloor.image",
         "GridFloor.saturation"
       ]
+    },
+    "suite/research/s4_graph_20261213/Graph.lean": {
+      "sha256": "71062f8bd17a077e2096f2b24ec0c933634d264c4c38784656e2d741953188a6",
+      "project_inputs": {
+        "suite/research/s4_graph_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_graph_20261213/lakefile.toml": "9cb77688639ad68a641a1fb18139a77d7167e80100348b168da61ccb612a39c0"
+      },
+      "requested": [
+        "QuadGraph.weight",
+        "QuadGraph.cutoff",
+        "QuadGraph.fibers"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "QuadGraph.weight",
+        "QuadGraph.cutoff",
+        "QuadGraph.fibers"
+      ]
     }
   }
 }
