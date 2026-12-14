@@ -28,6 +28,29 @@ def evaluations(d):
             stream.write(bytes(sylvester(p,t) for p in grid))
 
 
+def check_squares(d):
+    # Standard columns give coordinates in the quotient. The normal
+    # form of a pivot column is minus the remaining row entries.
+    masks = [i for i,w in enumerate(words(range(13),3))
+             if w[0]==0 and w[1]==w[2] and w[1]>0]
+    assert len(masks)==12
+    with (d/'kernels.bin').open('rb') as stream:
+        with (d/'profiles.csv').open() as profiles:
+            for r in csv.DictReader(profiles):
+                if r['cap']!='6':
+                    continue
+                basis = {}
+                for _ in range(int(r['r3'])):
+                    row = stream.read(455)
+                    j = max(i for i,x in enumerate(row) if x)
+                    assert row[j]==1 and j>=13 and j not in basis
+                    basis[j] = row
+                for j in masks:
+                    if j in basis:
+                        assert any(basis[j][13:j])
+        assert stream.read()==b''
+
+
 def report(path):
     with path.open() as stream:
         data = iter(list(csv.reader(stream)))
@@ -67,6 +90,7 @@ class FallTests(unittest.TestCase):
     def test_falls(self):
         expect = report(Path('profiles.csv'))
         if DEST:
+            check_squares(DEST)
             evaluations(DEST)
             subprocess.run([DEST/'verify',DEST],check=True)
             for name in ('profiles.csv','independent.csv'):

@@ -78,6 +78,17 @@ int main(int argc, char **argv)
             auto v = read_row(mul);
             for (int i = 0; i < n; i++) assert(dot(b[i], v) == q[i] * b[i][j] % 13);
         }
+        int square = 13;
+        for (int j = 0; j < 12; j++) {
+            Matrix test = fiber;
+            for (auto &row : test) {
+                assert(row[square] == row[j + 1] * row[j + 1] % 13);
+                row[13] = row[square];
+            }
+            assert(eliminate(test, 14).size() == 14);
+            square += 12 - j;
+        }
+        assert(square == 91);
         auto piv = eliminate(fiber, n);
         int m = fiber.size();
         assert((int)piv.size() == m && 13 < m && m < 91);
