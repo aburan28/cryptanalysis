@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Minimum width cubic summation graphs (Codex, started 2026-12-14, branch research/multiset-cubic-width-20261214, PR #2873)
 - [x] Seven-coordinate regularity four (Codex, started 2026-12-14, branch research/multiset-seven-four-20261214, PR #2872)
 - [x] Seven-coordinate regularity five (Codex, started 2026-12-14, branch research/multiset-seven-five-20261214, PR #2871)
 - [x] Seven-coordinate summation cuts (Codex, started 2026-12-14, branch research/multiset-seven-cuts-20261214, PR #2870)
