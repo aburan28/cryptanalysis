@@ -124,7 +124,8 @@ def main(dest):
         print(scope,len(pts),keys,[len(mons[len(forms[j])-1]) for j in keys])
     print(Counter(len(mons[len(v)-1]) for v in forms.values()))
     out = dict(forms=[forms[j] for j in range(1,58)],picks=picks,
-               classes=[sorted(set(c.values())) for c in colors])
+               classes=[sorted(set(c.values())) for c in colors],
+               decode=[[colors[0][t]]+[colors[j][t] for j in s] for t,s in enumerate(picks)])
     (dest/'dictionary.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
 
 
