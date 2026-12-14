@@ -1301,6 +1301,26 @@
         "Localized.reconstruct",
         "Localized.necessary"
       ]
+    },
+    "suite/research/multiset_ambient_20261214/Ambient.lean": {
+      "sha256": "3eb6d0ac49178143d6013d8f7e74c5c3f5b4d9847765e1d7bf214a0a00dbf4da",
+      "project_inputs": {
+        "suite/research/multiset_ambient_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_ambient_20261214/lakefile.toml": "8912e8936ce622dddaf0066329bedcfce2fff56632e6d46eeb512eaa39d636c9"
+      },
+      "requested": [
+        "Ambient.width",
+        "Ambient.degree",
+        "Ambient.detects",
+        "Ambient.impose"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Ambient.width",
+        "Ambient.degree",
+        "Ambient.detects",
+        "Ambient.impose"
+      ]
     }
   }
 }

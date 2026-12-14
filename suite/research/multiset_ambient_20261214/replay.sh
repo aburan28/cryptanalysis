@@ -14,7 +14,7 @@ done
 (cd "$tmp"; sha256sum ambient.json map.bin constraints.json) | diff -u outputs.sha256 -
 "${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra verify.cpp -o "$tmp/verify"
 "${compute[@]}" python3 -B test_ambient.py "$tmp"
-cat "$tmp/costs.csv"
+diff -u costs.csv "$tmp/costs.csv"
 if [[ -n ${1:-} ]];then
     mkdir "$1"
     cp "$tmp"/{ambient.json,map.bin,constraints.json,costs.csv} "$1/"
