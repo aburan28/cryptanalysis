@@ -1,4 +1,6 @@
-# plain rows are regenerated with: gzip -dk *.jsonl.gz (kept in Git as .gz, store size policy)
-bijection.jsonl
-staircase.jsonl
-holdout.jsonl
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/bijection.jsonl
+/holdout.jsonl
+/staircase.jsonl
+# <<< artifacts

@@ -66,10 +66,10 @@
   "problem": "ic:prime-qrs-tower-split-toy-p1-rho",
   "raw": [
     {
-      "bytes": 25043,
-      "path": "research/prime_field_qrs_tower_split_20261213/data/bijection.jsonl.gz",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c7/c7d094f9aa75e3e7ec02de703382f2030d0a6078f7c6330f7f2b58d7b05180ae",
-      "sha256": "c7d094f9aa75e3e7ec02de703382f2030d0a6078f7c6330f7f2b58d7b05180ae",
+      "bytes": 204584,
+      "path": "research/prime_field_qrs_tower_split_20261213/data/bijection.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7b/7b6dae4730ba99b281d992bde24cbc75cd2e7e22e61a557d9eb7570be2b01df1",
+      "sha256": "7b6dae4730ba99b281d992bde24cbc75cd2e7e22e61a557d9eb7570be2b01df1",
       "uploaded": false
     },
     {
