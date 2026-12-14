@@ -2,6 +2,7 @@
 
 ## Active items
 - [x] Limits on seven-fiber lows at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-seven-limit-20261214, PR #2909)
+- [ ] Land the completed Cheon/two-torsion prescribed-lift panel (lane 9a successor, `research/prime_field_relation_next_20261211/cheon_lifting`): frozen protocol, byte-replayed REPORT, evidence and the `suite/src/cryptanalysis/cheon_lift.rs` feature land via PR; then the documented next experiment -- a same-sign/squareclass silent selector on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates (OpenCode, started 2026-12-14, branch research/prime-field-relation-cheon-lifting-20261211, PR #2895, conductor T-811; selector panel run, all six frozen predictions hold, byte replay f59ef8d4) [pcc:unverified]
 - [x] Compulsory site 199 at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-site-199-20261214, PR #2908)
 - [x] Prime-field IC lead `prime_field_weak_class_instruments_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (pi, started 2026-12-14, completed 2026-12-14, branch `research/prime-weak-class-instruments-20261214`, PR #2883)
 - [x] Full selection counts at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-full-counts-20261214, PR #2907)
