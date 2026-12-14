@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Joint selection counts at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-counts-20261214)
+- [ ] Joint selection counts at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-counts-20261214, PR #2911)
 - [x] Large fibers skipped by low forms at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-low-misses-20261214, PR #2910)
 - [x] Limits on seven-fiber lows at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-seven-limit-20261214, PR #2909)
 - [x] Compulsory site 199 at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-site-199-20261214, PR #2908)
