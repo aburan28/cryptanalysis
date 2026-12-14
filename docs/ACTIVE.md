@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Sharp S₄ quadratic row count via cubic associators (Codex, started 2026-12-13, branch research/s4-associators-20261213, PR #2844)
+- [x] Sharp S₄ quadratic row count via cubic associators (Codex, started 2026-12-13, branch research/s4-associators-20261213, PR #2844)
 - [x] Uniform S₄ lifts on every nonempty F13 subset (Codex, started 2026-12-13, branch research/s4-allsets-20261213, PR #2842)
 - [x] Homogeneous S₄ emission and matched sparse costs (Codex, started 2026-12-13, branch research/s4-homogeneous-20261213, PR #2840)
 - [x] Generalize S₄ pair regularity and closure to widths 12 and 13 (Codex, started 2026-12-13, branch research/s4-widepair-20261213, PR #2835)
