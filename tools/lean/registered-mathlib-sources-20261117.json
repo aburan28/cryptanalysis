@@ -1517,6 +1517,28 @@
         "SevenFour.no_quadratics",
         "SevenFour.all_degrees"
       ]
+    },
+    "suite/research/multiset_cubic_width_20261214/CubicWidth.lean": {
+      "sha256": "646d69ed7b6631e16439f87d8d6abd9eeb0678059300c30d228f9c1f50ab65da",
+      "project_inputs": {
+        "suite/research/multiset_cubic_width_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_cubic_width_20261214/lakefile.toml": "1fd288b30afd0778bd1c55d3796400779e18dbf790fefad08857780556c88aba"
+      },
+      "requested": [
+        "CubicWidth.least_width",
+        "CubicWidth.seven_limit",
+        "CubicWidth.exceptional",
+        "CubicWidth.price",
+        "CubicWidth.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "CubicWidth.least_width",
+        "CubicWidth.seven_limit",
+        "CubicWidth.exceptional",
+        "CubicWidth.price",
+        "CubicWidth.all_degrees"
+      ]
     }
   }
 }
