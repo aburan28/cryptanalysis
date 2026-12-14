@@ -1853,6 +1853,24 @@
         "Nineteen.exclude",
         "Nineteen.interval"
       ]
+    },
+    "suite/research/multiset_forced_20261214/Forced.lean": {
+      "sha256": "4a1313a73576d412dc85901dd7328d220f5397f2c6986e6493b1a3aefbcbf252",
+      "project_inputs": {
+        "suite/research/multiset_forced_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_forced_20261214/lakefile.toml": "696fb0f4c6bc38513049b225b8b868130ca2426513fa399c2f0f6914598b9412"
+      },
+      "requested": [
+        "correction",
+        "sound",
+        "together"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Forced.correction",
+        "Forced.sound",
+        "Forced.together"
+      ]
     }
   }
 }
