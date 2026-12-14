@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Homogeneous S₄ emission and matched sparse costs (Codex, started 2026-12-13, branch research/s4-homogeneous-20261213)
+- [ ] Homogeneous S₄ emission and matched sparse costs (Codex, started 2026-12-13, branch research/s4-homogeneous-20261213, PR #2840)
 - [x] Generalize S₄ pair regularity and closure to widths 12 and 13 (Codex, started 2026-12-13, branch research/s4-widepair-20261213, PR #2835)
 - [x] Structured S₄ elimination (Codex, started 2026-12-13, branch research/s4-reduce-20261213, PR #2832)
 - [x] Hasse grid width cap over F₁₇: spanning to w=p, deficit growth at widths 18-20 (OpenCode, started 2026-12-13, branch research/s4-fieldcap-20261213, PR #2820)
