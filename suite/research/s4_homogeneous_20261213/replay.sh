@@ -31,6 +31,8 @@ for name in orig new;do
     if [[ $name == orig ]];then block="$p/block.txt";fi
     run "$tmp/emit" "$block" "$tmp/rows" "$tmp/$name.template" "$tmp/$name.bin" >"$tmp/$name.log"
     head -1 "$tmp/$name.log"
-    xz -c "$tmp/$name.log"|base64
     (cd "$tmp";sha256sum "$name".{template,bin,log})
 done
+export OPENBLAS_NUM_THREADS=1
+run python3 verify.py "$tmp" >"$tmp/check.csv"
+(cd "$tmp";sha256sum orig.pairs new.pairs check.csv)
