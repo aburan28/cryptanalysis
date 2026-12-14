@@ -1379,6 +1379,26 @@
         "QuadraticGrid.sharp",
         "QuadraticGrid.normalize"
       ]
+    },
+    "suite/research/multiset_affine_grid_20261214/AffineGrid.lean": {
+      "sha256": "36cd013cfc2011da05ccf606b813a9ea83a29ba093be26d420489a547e04b54e",
+      "project_inputs": {
+        "suite/research/multiset_affine_grid_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_affine_grid_20261214/lakefile.toml": "5a132783b7ee1cee2d191a32fcec386b4309acb6d0dd2bad4e74b12ab43027ae"
+      },
+      "requested": [
+        "AffineGrid.width",
+        "AffineGrid.degree",
+        "AffineGrid.singleton",
+        "AffineGrid.recover"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "AffineGrid.width",
+        "AffineGrid.degree",
+        "AffineGrid.singleton",
+        "AffineGrid.recover"
+      ]
     }
   }
 }
