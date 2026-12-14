@@ -14,4 +14,7 @@ parent=../multiset_actions_20261214
 "${compute[@]}" python3 -B seven.py "$tmp"
 diff -u extensions.csv "$tmp/extensions.csv"
 "${compute[@]}" python3 -B mixed.py "$tmp"
-cat "$tmp/plans.json"
+diff -u plans.json "$tmp/plans.json"
+"${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes recount.rs -o "$tmp/recount"
+"${compute[@]}" "$tmp/recount" "$tmp/extensions.csv" >"$tmp/counts.csv"
+cat "$tmp/counts.csv"
