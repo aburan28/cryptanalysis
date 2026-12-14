@@ -16,3 +16,7 @@ the resulting decision rule independently on all identifiers.
 After finding one seed per size, also test up to 96 depth-two
 variants per size 4..8 with three squares and sparse corrections.
 Prefer these where successful to reduce recursive multiplication.
+
+At eight, test up to 64 variants correcting all five quartics
+with one cubic each. At four simplify seed seven by a triangular
+linear change to avoid a redundant occurrence of the first square.

@@ -7,3 +7,4 @@ sed -n '1,3p; /^fn insert(/,/^fn main()/{ /^fn main()/!p; }' ../s4_nine_20261213
 xz -dc ../s4_selector_20261213/results.csv.xz >"$1/build/ref.csv"
 cp initial.csv probe.rs shared.rs "$1/build/"
 cp short.rs "$1/build/"
+cp eight.rs "$1/build/"
