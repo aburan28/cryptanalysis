@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - 'suite/research/s4_menu_20261213/**'
-      - '.github/workflows/s4-graph.yml'
+      - '.github/workflows/s4-menu.yml'
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,6 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: suite/research/s4_menu_20261213
             suite/research/s4_graph_20261213
     steps:
       - uses: actions/checkout@v7
