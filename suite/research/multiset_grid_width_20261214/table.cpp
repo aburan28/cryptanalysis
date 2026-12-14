@@ -75,6 +75,36 @@ struct Table {
         }
     }
 };
+void choose(vector<Row> &x, const string &path)
+{
+    ofstream trace(path);
+    trace << "quintic,sextic,width,degree,rank\n";
+    for (int i = 3; i < 12; i++)
+        for (int j = 12; j < 29; j++) {
+            auto y = x;
+            rotate(y.begin() + 3, y.begin() + i, y.begin() + i + 1);
+            rotate(y.begin() + 4, y.begin() + j, y.begin() + j + 1);
+            bool ok = true;
+            for (auto [w, degree] :
+                 vector<pair<int, int>>{{5, 6}, {4, 8}, {6, 5}, {8, 4}, {12, 3}, {29, 2}}) {
+                Table t(vector<Row>(y.begin(), y.begin() + w), "/dev/null");
+                Row one;
+                one.fill(1);
+                for (int d = 0; d <= degree; d++) t.visit(one, d);
+                trace << i - 2 << "," << j - 2 << "," << w << "," << degree << "," << t.basis.rank
+                      << endl;
+                if (t.basis.rank < n) {
+                    ok = false;
+                    break;
+                }
+            }
+            if (ok) {
+                x.swap(y);
+                return;
+            }
+        }
+    assert(false);
+}
 int main(int argc, char **argv)
 {
     assert(argc == 2);
@@ -87,9 +117,9 @@ int main(int argc, char **argv)
     assert(cin.get() == EOF);
     cout << "order,width,degree,rank,heads,terms\n";
     for (string tag : {"original", "moved"}) {
-        if (tag == "moved") rotate(x.begin() + 4, x.begin() + 12, x.begin() + 13);
+        if (tag == "moved") choose(x, string(argv[1]) + "/search.csv");
         for (int w : {3, 4, 5, 6, 8, 12, 29, 454}) {
-            if (tag == "original" && (w == 3 || w == 4 || w == 454)) continue;
+            if (tag == "original" && (w == 3 || w == 454)) continue;
             Table t(vector<Row>(x.begin(), x.begin() + w),
                     string(argv[1]) + "/" + tag + to_string(w) + ".bin");
             Row one;
