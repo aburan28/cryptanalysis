@@ -39,8 +39,9 @@ def audit_classes(dest,pts,plans):
     for idx,*words,g in rows:
         assert words[:3]==triples[int(idx)] and len(set(words))==len(words)==7
         freq[int(idx)] += 1
-        key = [{w:1} for w in sorted(words)]
-        assert starts.setdefault(int(g),key)==key
+        assert len(words[0])==len(words[1])==4
+        first = starts.setdefault(int(g),[{w:1} for w in words])
+        assert sorted(next(iter(p)) for p in first)==sorted(words)
     with (parent/'counts.csv').open() as src:
         for r in csv.DictReader(src):
             assert freq[int(r['index'])]==int(r['chains'])
@@ -52,7 +53,7 @@ def audit_classes(dest,pts,plans):
         if g>=154:
             starts[g]=first
         else:
-            assert sorted(next(iter(p)) for p in first)==[next(iter(p)) for p in starts[g]]
+            assert sorted(next(iter(p)) for p in first)==sorted(next(iter(p)) for p in starts[g])
         assert plans[name]==first+[{w:1} for w in groups[g][2]]
         for a in range(1,8):
             for t,grid in enumerate(pts):
