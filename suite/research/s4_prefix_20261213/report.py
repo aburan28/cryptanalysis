@@ -1,13 +1,15 @@
 """Check panel membership and summarize the pinned prefix experiment."""
 import csv
+import gzip
 from collections import Counter
 from pathlib import Path
 
 def read(path):
-    with open(path,encoding="utf8") as f:
+    opener=gzip.open if path.endswith(".gz") else open
+    with opener(path,"rt",encoding="utf8") as f:
         return list(csv.DictReader(f))
 
-rows=[{k:int(v) for k,v in r.items()} for r in read("results.csv")]
+rows=[{k:int(v) for k,v in r.items()} for r in read("results.csv.gz")]
 original=[r for r in rows if r["mask"]==(1<<r["width"])-1]
 fresh=[r for r in rows if r not in original]
 assert len(rows)==1192 and len(original)==35 and len(fresh)==1157
