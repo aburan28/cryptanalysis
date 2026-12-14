@@ -107,7 +107,8 @@ def check(source,dest):
     ref,_ = fixed.apply(inputs,banks)
     assert digest(ref)==(base/'outputs.sha256').read_text().splitlines()[1].split()[0]
     old = {r['t']:quadratic(r,pts[r['t']],banks['linear'][:r['a']]) for r in ref if r['D']==2}
-    previous = tables.construct(source,{k:v[:7] for k,v in plans.items()})
+    # Reproduce the canonical plan order in #2856/tables.py for its byte digest.
+    previous = tables.construct(source,{k:plans[k][:7] for k in ('6','8','deg23','deg22')})
     assert digest(previous)==(c.parent/'outputs.sha256').read_text().split()[0]
     cubic = {}
     for r in previous:
