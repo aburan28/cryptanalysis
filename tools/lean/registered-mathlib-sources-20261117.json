@@ -417,6 +417,22 @@
         "Round.image",
         "Round.below"
       ]
+    },
+    "suite/research/s4_collision_20261213/Collision.lean": {
+      "sha256": "98498724fe061bc40eacdd32f42f205aa6ffc19d9145fb331c11daa57e9dd2de",
+      "project_inputs": {
+        "suite/research/s4_collision_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_collision_20261213/lakefile.toml": "3948bac737524c017453cedf73d42e64ee41927d65fa04470461e87d4e67c945"
+      },
+      "requested": [
+        "Collision.separate",
+        "Collision.noLower"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Collision.separate",
+        "Collision.noLower"
+      ]
     }
   }
 }
