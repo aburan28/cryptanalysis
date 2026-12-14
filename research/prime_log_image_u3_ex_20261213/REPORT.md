@@ -66,3 +66,6 @@ A power study: plant quadratic-phase structure at graded strength in `|B| ~ p^0.
 
 ## Reproduce
 `cd native/log-image-u3-ex && cargo test --release && cargo build --release && taskset -c 18 ./target/release/log-image-u3-ex run --research-dir ../.. --out ../.. && ... replay ...` (about 41 min on one thread).
+
+## Raw bytes
+`nulls.csv` (raw null draws, 274 KB; valid run) and `invalid-run-root-parse-bug/nulls.csv` are over the data-file threshold and live in the lab artifact store (isogeny-labs/artifacts, study `20261214-prime-log-image-u3-ex`); the sha256 pointers are in the `.artifacts.json` files. Hydrate: `ARTIFACTS_REMOTE=file://<clone>/store python3 tools/artifacts/artifacts.py pull research/prime_log_image_u3_ex_20261213`. `replay` needs the hydrated `nulls.csv` to compare against.
