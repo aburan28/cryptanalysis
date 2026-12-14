@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Build input-only S₄ monomial blocks (Codex, started 2026-12-13, branch research/s4-blocks-20261213)
 - [x] Determine affine S₄ closure bounds (Codex, started 2026-12-13, branch research/s4-affine-20261213, PR #2824)
 - [x] Classify S₄ quadratic regularity budgets (Codex, started 2026-12-13, branch research/s4-qbudget-20261213, PR #2821)
 - [x] Minimize quadratic S₄ coordinates (Codex, started 2026-12-13, branch research/s4-qmin-20261213, PR #2819)

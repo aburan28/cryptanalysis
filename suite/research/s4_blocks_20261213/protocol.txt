@@ -1,0 +1,13 @@
+Fixed 891 S4 finite inputs from #2824, original 78 grid equations
+and symmetric quartic of #2807 only. No survivor list, quotient
+basis, quartic image or dimension in construction. Build a universal
+block of exponents B through six including zero and unit vectors.
+Require B+B to cover degrees 0..12, connectivity of triple fibers
+under pair replacements, triangular factorizations, and coverage of
+degrees 11..18 by the degree 11 and 12 grid layers shifted by B.
+Lift quartic multiples using a subcover of degrees 0..10 by B+B.
+Start with the full block and seek sparse divisor-closed and
+triangular blocks by deterministic deletions. Verify ideal equality
+and affine rank via independent structural certificates and matched
+ranks against #2824. Count rows, columns and construction costs.
+No timing, held-out or generalization claims.
