@@ -863,6 +863,26 @@
         "MonomialBlocks.shift",
         "MonomialBlocks.rank"
       ]
+    },
+    "suite/research/s4_pair_20261213/PairLift.lean": {
+      "sha256": "b60fda74e962023bf9d61285bc87d130d6426c17efae85b67b63dddb2138d781",
+      "project_inputs": {
+        "suite/research/s4_pair_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_pair_20261213/lakefile.toml": "5a895eb0081657c2fbdd88bfde5d214cca991e7db2548863a35c24feb91151f4"
+      },
+      "requested": [
+        "PairLift.heads",
+        "PairLift.trim",
+        "PairLift.rank",
+        "PairLift.minima"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "PairLift.heads",
+        "PairLift.trim",
+        "PairLift.rank",
+        "PairLift.minima"
+      ]
     }
   }
 }
