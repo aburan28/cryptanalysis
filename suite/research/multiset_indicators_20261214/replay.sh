@@ -10,4 +10,7 @@ if [[ ${GITHUB_ACTIONS:-} == true ]];then build=(); compute=(); fi
 "${compute[@]}" python3 -B sites.py >"$tmp/sites"
 "${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes frames.rs -o "$tmp/frames"
 "${compute[@]}" "$tmp/frames" <"$tmp/sites" >"$tmp/proof.txt"
-cat "$tmp/proof.txt"
+diff -u proof.txt "$tmp/proof.txt"
+"${build[@]}" g++ -std=c++17 -Wall -Wextra -O2 check.cpp -o "$tmp/check"
+"${compute[@]}" python3 -B test_indicators.py "$tmp"
+cat "$tmp/costs.csv"
