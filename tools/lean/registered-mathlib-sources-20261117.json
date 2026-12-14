@@ -1001,6 +1001,26 @@
         "PowerGrid.normalStep",
         "PowerGrid.sameNormal"
       ]
+    },
+    "suite/research/s4_factorgrid_20261213/FactorGrid.lean": {
+      "sha256": "dde8e11368174d1e1624c156b0fd2465e417491fe6dd5e0182402067356a9322",
+      "project_inputs": {
+        "suite/research/s4_factorgrid_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_factorgrid_20261213/lakefile.toml": "bfac18eef749a59d6a30a1b84e4eb4f64dcd23e251192460ee57401fe1dea763"
+      },
+      "requested": [
+        "FactorGrid.productImage",
+        "FactorGrid.representative",
+        "FactorGrid.independent",
+        "FactorGrid.bound"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FactorGrid.productImage",
+        "FactorGrid.representative",
+        "FactorGrid.independent",
+        "FactorGrid.bound"
+      ]
     }
   }
 }
