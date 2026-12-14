@@ -8,3 +8,4 @@ test "$status" = 20
 exp compute -- drat-trim "$t/lower.cnf" "$t/lower.drat" -L "$t/lower.lrat" >"$t/drat.log"
 grep -o 's VERIFIED' "$t/drat.log"
 ls -lh "$t/lower."*
+exp compute -- python3 lrat.py "$t/lower.cnf" "$t/lower.lrat"
