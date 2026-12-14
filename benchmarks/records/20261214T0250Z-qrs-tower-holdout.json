@@ -44,10 +44,10 @@
   "problem": "ic:prime-qrs-tower-split-toy-holdout",
   "raw": [
     {
-      "bytes": 167718,
-      "path": "research/prime_field_qrs_tower_split_20261213/data/holdout.jsonl",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/48/486c739ad309101af0127ec9620dd2f138ce0106cf9a5e874067c7e484f99a48",
-      "sha256": "486c739ad309101af0127ec9620dd2f138ce0106cf9a5e874067c7e484f99a48",
+      "bytes": 33264,
+      "path": "research/prime_field_qrs_tower_split_20261213/data/holdout.jsonl.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/27/27a7f4f83228bd8947eca0e983ec782468667494243d955df839b5ec98ac3936",
+      "sha256": "27a7f4f83228bd8947eca0e983ec782468667494243d955df839b5ec98ac3936",
       "uploaded": false
     },
     {

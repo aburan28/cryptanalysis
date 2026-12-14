@@ -20,6 +20,7 @@ Sources: `lean/QrsNorm.lean` ad0703cf…0520; crate sources `arith.rs` 936a3e2d,
 `lib.rs` fcd9d820, `main.rs` 28969f98, `msolve.rs` 7f75561f, `poly.rs` a5c68ea9, `rho.rs` 314263d4, `systems.rs` 60e99343 (first 8 hex digits);
 binary `qrs-tower` 62c32061…10a1. Raw data: `data/bijection.jsonl` 7b6dae47, `staircase.jsonl` 85a46741, `holdout.jsonl` 486c739a,
 `bilinear.jsonl` 590fedd0, `rho.jsonl` b6ac18e2, `p256-probe.json` da100eef; `results-summary.json` 1339904a.
+Storage note (2026-12-14, after CI `size`): `bijection`, `staircase` and `holdout` rows are committed as `data/*.jsonl.gz` (store policy, 64 KiB); the SHA-256 values above are those of the plain `.jsonl` (`gzip -dk data/*.jsonl.gz` restores them before `summarize`/`replay`). The three benchmark records' `raw` entries were amended to name the `.gz` files (new SHA-256 over the gz bytes) because the plain files left Git; no measured value changed.
 Every msolve input is hashed in its row; `qrs-tower replay` rebuilt all 1149 recorded systems with 0 hash mismatches.
 
 ## 3. Results

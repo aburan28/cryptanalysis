@@ -56,10 +56,10 @@
   "problem": "ic:prime-qrs-tower-split-toy-staircase",
   "raw": [
     {
-      "bytes": 303517,
-      "path": "research/prime_field_qrs_tower_split_20261213/data/staircase.jsonl",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/85/85a467411a0248e4c86edebdf4df1a32a89e71831376fc81c6b040036b6d8728",
-      "sha256": "85a467411a0248e4c86edebdf4df1a32a89e71831376fc81c6b040036b6d8728",
+      "bytes": 49468,
+      "path": "research/prime_field_qrs_tower_split_20261213/data/staircase.jsonl.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b4/b481a8feb1d8d35e71547eb344b4cfc9cde8af84c603e6ca77d38eb1a4894964",
+      "sha256": "b481a8feb1d8d35e71547eb344b4cfc9cde8af84c603e6ca77d38eb1a4894964",
       "uploaded": false
     },
     {
