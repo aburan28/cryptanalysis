@@ -2,6 +2,18 @@
 
 ## Active items
 - [x] Symmetry-closure fragility control for index-calculus factor bases (PR #2791, completed 2026-12-14: both hypotheses refuted in opposite directions - robust for one logarithm (19/19 below proportional, median 0.756), fragile for all logarithms (18/19 above, median 1.340); note research/symmetry-fragility-20261214/) (Riemann-Encabulator-2 idea 1, assessed in workspace PR #795): measure the effective independent-unknown count of a symmetry-quotiented factor base against its raw orbit count, with a broken-symmetry negative-control arm that perturbs a fraction of the base, and decide whether approximate symmetry buys partial credit or falls off a cliff (Claude Code, started 2026-12-14, branch claude/vibrant-wozniak-2z8nfx)
+- [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
+- [x] Minimize nested S₄ coordinates by input (Codex, started 2026-12-13, branch research/s4-cascade-20261213, PR #2815)
+- [x] Test seven nested S₄ coordinates (Codex, started 2026-12-13, branch research/s4-nested-20261213, PR #2814)
+- [x] Select minimum S₄ coordinate counts from pivots (Codex, started 2026-12-13, branch research/s4-selector-20261213, PR #2813)
+- [x] Determine minimum S₄ coordinate count (Codex, started 2026-12-13, branch research/s4-fourth-20261213, PR #2811)
+- [x] Classify third S₄ coordinates (Codex, started 2026-12-13, branch research/s4-triple-20261213, PR #2810)
+- [x] Test two S₄ graph coordinates (Codex, started 2026-12-13, branch research/s4-double-20261213, PR #2809)
+- [x] Compare adaptive S₄ image construction (Codex, started 2026-12-13, branch research/s4-adaptive-20261213, PR #2808)
+- [x] Build S₄ graph relations symbolically (Codex, started 2026-12-13, branch research/s4-symbolic-20261213, PR #2807)
+- [x] Test a universal S₄ quadratic (Codex, started 2026-12-13, branch research/s4-universal-20261213, PR #2806)
+- [x] Certify the S₄ quadratic menu (Codex, started 2026-12-13, branch research/s4-menu-20261213, PR #2805)
+- [x] Test quadratic graph coordinates for S₄ (Codex, started 2026-12-13, branch research/s4-graph-20261213, PR #2804)
 - [x] Certify the width-11 S₄ interpolation floor (Codex, started 2026-12-13, branch research/s4-floor-20261213, PR #2803)
 - [x] Reach degree eight from the twelve S₄ rows (Codex, started 2026-12-13, branch research/s4-eight-20261213, PR #2802)
 - [x] Lift only twelve S₄ rows after truncated elimination (Codex, started 2026-12-13, branch research/s4-lift-20261213, PR #2801)
