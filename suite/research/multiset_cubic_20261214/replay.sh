@@ -14,3 +14,5 @@ if [[ -n ${1:-} ]];then
     mkdir "$1"
     cp "$tmp"/*.csv "$1/"
 fi
+diff -u costs.sha256 "$tmp/digest"
+diff -u summary.csv "$tmp/summary.csv"
