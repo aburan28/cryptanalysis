@@ -82,7 +82,7 @@ fn main() {
     for row in data.lines().skip(1) {
         let fields: Vec<_> = row.split(',').collect();
         let seq = &fields[1..8];
-        assert!(seen.insert(seq));
+        assert!(seen.insert(seq.to_vec()));
         for w in seq {
             assert!(
                 (2..=4).contains(&w.len())
