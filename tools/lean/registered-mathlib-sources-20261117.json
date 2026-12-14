@@ -1321,6 +1321,24 @@
         "Ambient.detects",
         "Ambient.impose"
       ]
+    },
+    "suite/research/multiset_falls_20261214/Falls.lean": {
+      "sha256": "021eed828c0b29b591763fca6c20269506f8c8d99c9f269cac61f999bc6af9f3",
+      "project_inputs": {
+        "suite/research/multiset_falls_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_falls_20261214/lakefile.toml": "e7d1933568776a18d925a0784323c93dccda065a3ee6ebae15115fd3f3ce6f41"
+      },
+      "requested": [
+        "Falls.iterate",
+        "Falls.sharp",
+        "Falls.exponent"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Falls.iterate",
+        "Falls.sharp",
+        "Falls.exponent"
+      ]
     }
   }
 }
