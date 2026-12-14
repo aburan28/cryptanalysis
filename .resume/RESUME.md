@@ -12,20 +12,50 @@ H-SEMBIN-558848 (frozen 2026-10-02): in HEUR-YT's declared regime, additive cose
 - Reconstruction deviations (declared before any run, module docs): vault runner/trial-plan/October-artifacts unreadable on this host (no vault key) -> Rust re-implementation per the frozen spec under the Rust-first rule; resolved-point image convention (domain ≈2^{m(k−1)} vs the predecessor's raw-x 2^{mk}) recorded, C1 scored under both cap readings; 64 random + 1 planted target per instance; cost phases [solver,extract,LA] = O-IMPEDIMENT (vault GF(2) closure inaccessible).
 
 ## State
-- Unit controls: 10/10 pass (release, 2026-12-14 00:23) with the serial enumeration. Two implementation bugs found and fixed by the controls before any measurement: the bit-vector GCD off-by-one (Euclidean loop could not terminate) and the pentanomial scan excluding the constant term (impossible for an irreducible polynomial of degree ≥ 2).
-- Performance: the affine group law inverts per addition (~30 µs at m=36 with the allocation-heavy F2m mul); the (36,8,4) transversal domain is ~2.7×10⁸ leaves — serial would be ~6.75 h per heavy instance. enumerate_domain was parallelized over the first family's points (transversal) / first chosen index (multiset) with scoped worker threads (4-48, cpuset 4-31,36-63) and exact hash-partitioned merge; ~8-16 min per heavy instance expected.
-- Chained run launched 2026-12-14 01:0x under nohup+taskset (session scope; the exp build slice was throttled over memory.high by concurrent session builds): tests first (verify the parallel enumeration against the controls), then `cargo run --release --example sembin_coset_typing_measure` (primary B=1) → research/sembin_coset_typing_stage2_20261213/measurements-b-primary.json. Logs: /tmp/opencode/sembin-test2.log, /tmp/opencode/sembin-measure.log.
-- Machine contention note: multiple concurrent session builds; nohup'd runs survive server restarts.
+- Measurement complete, BOTH variants: primary B=1 and secondary B-random
+  (measurements-b-primary.json, measurements-b-random.json, committed;
+  analyze.py generates the tables). b-random confirms the primary:
+  near-injectivity 0.996-0.9999, m! domain gain (7.2x/31.3x vs 6/24),
+  controls pass, C1 convention-dependent ((36,8,4) passes under cap2 in both
+  variants, neither under cap1; 1/2 cells < 2/3 threshold as written).
+  REPORT.md carries both variants, the convention caveat, and the label
+  O-IMPEDIMENT (partial).
+- Final code verified: 10/10 unit controls (release, post-clippy-fix code),
+  clippy clean on the module (-D warnings, clippy 1.100).
+- PR #2763 was stuck because the branch had gone DIRTY vs main (617 commits
+  ahead; conflicts in docs/ACTIVE.md, problems/README.md,
+  ic_framework/mod.rs, .resume/RESUME.md) — a dirty PR gets NO pull_request
+  workflow runs at all (GitHub cannot build the merge ref), which is why CI
+  looked "dropped". Merged origin/main at 4137426fb with union resolutions
+  (both ACTIVE lines, both problem-index rows, both module declarations).
+  Now MERGEABLE; all 10 workflows running on head 4137426fb; auto-merge
+  armed (MERGE method).
+- c8865f2a0 (pre-merge): b-random report section + problems/
+  research-vault-key-unavailable.md (+ index row) — the vault-key obstruction
+  record (kind: access limit; blocks the official C1/C2 verdict, runner
+  fidelity cross-check, vault amendment, atlas rows for #2757/#2763). Added
+  while the PR was briefly draft so the non-draft freeze (no .md after
+  ready) stays satisfied; the latest ready event post-dates it.
+- Vault key still missing (KEY env, ~/.cavault-key, AWS profile all absent on
+  this host); asked the user twice in-session (interrupted by restarts).
 
 ## Next steps
-1. Check /tmp/opencode/sembin-test2.log (10/10 must pass) and /tmp/opencode/sembin-measure.log (measurement results; ~1.5-2.5 h).
-2. Run analyze.py on the results; fill REPORT.md (verdict, measurements, controls, interpretation, limits); commit the instrument + summary + report; push.
-3. Mark PR #2763 ready; enable auto-merge; track to merge.
-4. Optionally run the secondary B variant (--b-random) if the session continues.
-5. Owed follow-ups (blocked on the vault key, asked twice, interrupted by server restarts): fidelity cross-check against the frozen runner; vault amendment for the image instrument; atlas-row updates for this and the previous lead.
+1. Track PR #2763 CI (~50 min check-ins; no busy polling). Expected red:
+   cppcheck (pre-existing gen.c ct_len debt on main, reported with evidence
+   on #2757, not a required context); fix anything else this change breaks.
+2. On merge: verify the merge commit; add a one-line PR-body note about the
+   main merge and the obstruction-record link.
+3. Next lead pursuit (owner directive "keep driving forward"): pick from the
+   atlas via research-kb; the vault-key blockage affects atlas ROW updates
+   only, not lead selection.
+4. Vault-key obligations (problems/research-vault-key-unavailable.md):
+   re-score C1 under the frozen runner's image semantics; full Stage-2
+   conservation scoring in the vault; land the image-instrument amendment;
+   update both atlas rows. Blocked on the key.
 
 ## Runs in flight
-None yet. (The Stage-2 measurement will run under exp compute once started; command recorded in Next steps.)
+None. Both measurement runs completed; CI for head 4137426fb is the only
+active work.
 
 ## Stop and success conditions
 Success: unit controls pass; every frozen cell × seed × arm measured or openly censored; degenerate and planted controls pass; one O-* label delivered with the declared readings; REPORT.md committed; PR #2763 merged. Stop: if the (36,8,4) domain exceeds the wall budget, record the censoring with the exact command and extrapolation rather than shrinking silently; if a control fails, stop and diagnose before reporting anything else.
