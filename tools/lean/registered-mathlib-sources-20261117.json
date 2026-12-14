@@ -2051,6 +2051,24 @@
         "ResidualCompletion.forced",
         "ResidualCompletion.capacity"
       ]
+    },
+    "suite/research/multiset_support14_20261214/Support14.lean": {
+      "sha256": "f55a5ec4e0bd5435f06a4d49ce3f9a156b2c8102e0f0903e01a4fb56d8aa35da",
+      "project_inputs": {
+        "suite/research/multiset_support14_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_support14_20261214/lakefile.toml": "836de52e568d10a2e961c52ba471f89fd0b9bf911a5a267d435ca62076fdbe5f"
+      },
+      "requested": [
+        "minimumCount",
+        "support14",
+        "endpoint"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Support14.minimumCount",
+        "Support14.support14",
+        "Support14.endpoint"
+      ]
     }
   }
 }
