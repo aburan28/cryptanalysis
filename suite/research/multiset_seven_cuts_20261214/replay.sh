@@ -22,3 +22,4 @@ grep '  draw7\.' "$parent/tables.sha256" | (cd "$d"; sha256sum -c -)
 (cd "$d";sha256sum common.json equations.json map.bin quartics.bin normal.bin costs.csv flag.bin cuts.bin results.csv search.csv > outputs.sha256)
 "${build[@]}" g++ -std=c++17 -O3 "$parent/verify.cpp" -o "$d/graph"
 "${compute[@]}" python3 -B test_seven_cuts.py "$d"
+for file in outputs.sha256 results.csv audit.csv search.csv costs.csv equations.json;do diff -u "$file" "$d/$file";done
