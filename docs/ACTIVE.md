@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
 - [x] Minimize nested S₄ coordinates by input (Codex, started 2026-12-13, branch research/s4-cascade-20261213, PR #2815)
 - [x] Test seven nested S₄ coordinates (Codex, started 2026-12-13, branch research/s4-nested-20261213, PR #2814)
 - [x] Select minimum S₄ coordinate counts from pivots (Codex, started 2026-12-13, branch research/s4-selector-20261213, PR #2813)
