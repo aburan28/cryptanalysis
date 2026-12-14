@@ -109,7 +109,7 @@ def prove(tree, prices, masks, rows, bounds, used):
     if b == -1:
         assert 0 <= t < len(masks)
     else:
-        assert b in [0, *bits(L)] and t > 0 and not t & ~716
+        assert b in [0, *bits(L)] and t >= 0 and not t & ~716
     assert (b, t) not in bounds
     a = prove(left, prices, masks, rows, {**bounds, (b, t): (1, q)}, used)
     c = prove(right, prices, masks, rows, {**bounds, (b, t): (-1, q+1)}, used)
@@ -123,6 +123,11 @@ def ledger(w, prices):
     assert {i for i, r in enumerate(common) if 67 in r} == {8, 19}
     assert common[8] == {57, 67, 154, 291}
     assert common[19] == {67, 235, 265, 291}
+    assert common[17] == {3, 30, 211, 225, 277}
+    triples = {(8, 15, 17), (14, 17, 19), (15, 17, 19)}
+    exceptions = {(a, b, 9, c) if b == 8 else (a, 9, c, b)
+                  for a, c in [(6, 15), (7, 14)] for b in (8, 19)}
+    assert common[6] | common[15] == common[7] | common[14]
     trees = {tuple(pack): tree for pack, tree in json.loads(Path("trees.json").read_text())}
     used = set()
     yield ["K", "pack", "F_min", "F_max", "exclusion", "margin"]
@@ -154,10 +159,14 @@ def ledger(w, prices):
                 reason = "split"
             if not reason and lo > hi:
                 reason = "full"
+            if not reason:
+                assert 17 in pack or pack in exceptions
+                assert k != 3 or pack in triples
             counts[k, "excluded" if reason else "left"] += 1
             yield [k, record["common"], lo, hi, reason, margin]
     assert not trees
     assert {tag for tag, p in prices.items() if p["adjust"]} <= used
+    assert [counts[k, "left"] for k in (3, 4, 5)] == [3, 31, 24]
     print(counts, flush=True)
 
 
