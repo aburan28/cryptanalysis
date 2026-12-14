@@ -1,51 +1,95 @@
 {
   "schema": "isogeny-labs/experiment-seeds/v1",
-  "study_id": "PRIME-FIELD-SPLIT-GRAPH-FRESH-ABLATION-20261212",
+  "study_id": "PRIME-FIELD-RELATION-LANE1-DEGREE-PRESERVING-FRESH-REPLICATION-20261213",
   "master_seed_hex": "0x6d3f9a52c71e480b",
   "seed_width_bits": 64,
-  "seed_encoding": "unsigned big-endian hexadecimal",
-  "randomized_experiment": true,
+  "seed_encoding": "unsigned big-endian hexadecimal; value frozen in code at ab7f7bc99 (2026-12-11), before any outcome of this study",
+  "randomized_experiment": false,
   "prng": {
-    "algorithm": "SHA-256 counter-free keyed domain separation; no stateful PRNG",
-    "library": "Rust sha2 0.10",
-    "version": "suite Cargo.lock pinned dependency",
-    "initialization": "hash_words(domain, words) hashes domain bytes, one zero byte, then each u64 as eight big-endian bytes"
+    "algorithm": "none",
+    "library": "none",
+    "version": "not_applicable",
+    "initialization": "all proposal streams are pure functions of frozen inputs via domain-separated SHA-256 (hash_words(domain, big-endian u64 words)); there is no statistical PRNG, no entropy source, and no wall-clock, PID, host or language-hash input"
   },
   "instance_generation": {
-    "kind": "fresh_public_toy_cells",
+    "kind": "frozen_in_code_deterministic_construction",
     "new_curve_or_target_sampling": true,
-    "cell_seed_derivation": "cell_seed = first eight big-endian bytes of hash_words(\"prime-split-graph-fresh/v1/cell-seed\", [master_seed,p,d])",
-    "curve_stream": "for attempt=0..255, a,b come from the first two u64 words of hash_words(\"prime-split-graph-fresh/v1/curve\", [cell_seed,p,attempt]), reduced as 1+word mod (p-1)",
-    "graph_stream": "for attempt=0..511, order and signs come from hash_words(\"prime-split-graph-fresh/v1/forced\", [cell_seed,p,a,b,d,attempt,x])",
-    "control_streams": "low-x uses sorted curve abscissae; hash-x orders by hash_words(\"prime-split-graph-fresh/v1/control-x\", [cell_seed,p,a,b,d,x]); ordinate signs use hash_words(\"prime-split-graph-fresh/v1/control-y/<name>\", [cell_seed,p,a,b,d,x])",
-    "target_policy": "all affine points of each selected fresh curve in curve-enumeration order; no target subsampling or rerolling",
-    "historical_exclusion": "p=17,83,101,127 and every historical curve/cell are forbidden; selected curve identity must differ from all four historical curves"
+    "new_curve_or_target_sampling_law": "fresh_select_curve: for attempt in 0..256, hash domain 'prime-split-graph-fresh/v1/curve' over [cell_seed, p, attempt] proposes A,B in 1..p-1; accept the first nonsingular curve (4A^3+27B^2 != 0) whose exactly counted group order is prime, >= 23, != p, and whose j-invariant is neither 0 nor 1728; fresh_graph: for attempt in 0..512, hash domain 'prime-split-graph-fresh/v1/forced' over [cell_seed, p, A, B, d, attempt, x] orders all rational abscissae, forces d+1 signed points (ordinate sign = hash byte 31 bit 0), interpolates, and accepts the first degree-exact graph with exactly 2d rational roots on h^2=f; fresh_control: low-x takes the d lowest abscissae, hash-x orders abscissae by domain 'prime-split-graph-fresh/v1/control-x'",
+    "construction_caps": {"curve_attempts": 256, "graph_attempts": 512},
+    "historical_curve_exclusion": "the selected fresh curve slug must differ from the four pinned historical curve slugs in PROTOCOL.json sources.historical_curve_slugs; the runner refuses a collision",
+    "historical_prime_exclusion": "fresh cells may not reuse p in {17, 83, 101, 127}; enforced by the frozen runner",
+    "targets": "all affine curve points, both signs, of the selected fresh curve; identity target excluded from the finite-target panel exactly as in the historical lane"
   },
   "cells": [
-    {"cell":"fresh-p131-d3","p":131,"d":3,"replicate":"fresh-0","cell_seed_hex":"0x627d95d5a3245177","cell_seed_sha256":"627d95d5a324517774e3309e84c82cd3fcf212ccaffbb055aef906c9f9221ff1"},
-    {"cell":"fresh-p137-d4","p":137,"d":4,"replicate":"fresh-1","cell_seed_hex":"0xc0e947e5eb65e95c","cell_seed_sha256":"c0e947e5eb65e95c1c8b9652b1a3a2829f844aed24f8c29e4c437ff1f461e58b"},
-    {"cell":"fresh-p149-d3","p":149,"d":3,"replicate":"fresh-2","cell_seed_hex":"0x103c624d0c10e969","cell_seed_sha256":"103c624d0c10e969b6038264d322586633707f2d0adcba808e7124e653b9578c"}
+    {
+      "cell": "fp89-d3",
+      "p": 89,
+      "d": 3,
+      "cell_seed_hex": "0xad4a2d2abb746f0e",
+      "cell_seed_derivation": "fresh_word(hash_words('prime-split-graph-fresh/v1/cell-seed', [0x6d3f9a52c71e480b, 89, 3])); recomputable from the frozen KDF in suite/src/cryptanalysis/prime_split_graph.rs"
+    },
+    {
+      "cell": "fp103-d4",
+      "p": 103,
+      "d": 4,
+      "cell_seed_hex": "0x5f1f087d78a8bd60",
+      "cell_seed_derivation": "fresh_word(hash_words('prime-split-graph-fresh/v1/cell-seed', [0x6d3f9a52c71e480b, 103, 4]))"
+    },
+    {
+      "cell": "fp131-d5",
+      "p": 131,
+      "d": 5,
+      "cell_seed_hex": "0x0bdce1a751c9dc60",
+      "cell_seed_derivation": "fresh_word(hash_words('prime-split-graph-fresh/v1/cell-seed', [0x6d3f9a52c71e480b, 131, 5]))"
+    }
   ],
   "logical_streams": [
-    {"stream":"f4-deterministic","derivation":"DRL normal strategy, fixed polynomial input order, maximum pair degree 32; no PRNG","sharing":"identical generated inputs for every paired arm"},
-    {"stream":"univariate-cantor-zassenhaus","derivation":"deterministic shifts 1,2,...,4096","sharing":"paired across every arm"},
-    {"stream":"branch-order","derivation":"fixed=[0,1,2,3] for (++),(+-),(-+),(--); reversed=[3,2,1,0]","sharing":"frozen ablation labels; no scheduling randomness"},
-    {"stream":"execution-order","derivation":"cell manifest order, then candidate,low-x,hash-x, then target index; within each target dense,original,common-fixed-no-cache,common-reversed-no-cache,common-fixed-cache,common-reversed-cache","sharing":"exact deterministic comparison; one worker"},
-    {"stream":"replay","derivation":"repeat the first target of each geometry under the identical generated input and streams","sharing":"repeatability only, not an independent replicate"}
+    {
+      "stream": "curve-proposal",
+      "derivation": "SHA-256 domain 'prime-split-graph-fresh/v1/curve' over [cell_seed, p, attempt]; a = 1 + word(hash[0..8]) mod (p-1), b = 1 + word(hash[8..16]) mod (p-1); attempts in ascending order, first acceptance wins; every rejected attempt's operation delta is retained in selection_ops",
+      "sharing": "identical cell_seed for all six arms within a cell; one curve per cell"
+    },
+    {
+      "stream": "graph-proposal",
+      "derivation": "SHA-256 domain 'prime-split-graph-fresh/v1/forced' over [cell_seed, p, A, B, d, attempt, x]; abscissa order is the sorted (hash, x) sequence; ordinate sign is hash byte 31 bit 0; attempts in ascending order, first degree-exact complete-splitting acceptance wins; every rejected attempt row is retained",
+      "sharing": "identical graph for all six arms within the candidate geometry"
+    },
+    {
+      "stream": "control-selection",
+      "derivation": "low-x: the d lowest rational abscissae, ordinate sign independent low selection; hash-x: abscissae ordered by SHA-256 domain 'prime-split-graph-fresh/v1/control-x' over [cell_seed, p, A, B, d, x]",
+      "sharing": "identical controls across all six arms within a geometry; controls keep dense membership constraints exactly as the historical lane"
+    },
+    {
+      "stream": "execution-order",
+      "derivation": "fixed cell order fp89-d3, fp103-d4, fp131-d5; then geometry order candidate, low-x, hash-x; then target index ascending over curve points; then arm order same-base-dense, original-four-branch-secant, common-fixed-no-cache, common-reversed-no-cache, common-fixed-cache, common-reversed-cache; branch order (),(+-),(-+),(--) for fixed arms and its reverse for reversed arms",
+      "sharing": "exact deterministic comparison; no scheduling randomness"
+    },
+    {
+      "stream": "secant-replay-cache",
+      "derivation": "full root (x,z,m) is the cache key after cross-branch curve, target, oriented interpolant and signed-base equality checks; first use in the arm's branch processing order pays witness and group-replay work, later hits reuse the relation and set that branch label; cache-disabled arms recompute and re-verify every witness",
+      "sharing": "shared across exactly the four branches of one base/target within one arm; no cross-target or cross-geometry reuse; no cross-arm reuse"
+    },
+    {
+      "stream": "replay",
+      "derivation": "the first target of each geometry in each fresh cell is repeated under the identical frozen inputs and deterministic streams; semantic fingerprint and rank/recovery reports must match exactly",
+      "sharing": "repeatability check only, not an independent replicate"
+    }
   ],
   "replicates": {
     "independent": 3,
+    "independent_description": "three fresh cells, one per arity d=3,4,5, each a fresh curve/graph instance constructed by the same frozen law; these are the replication instances corresponding to the three historical ladder cells",
     "repeatability_replays": 1,
-    "reason": "three independently derived fresh cell streams with complete finite target populations; exact counts need no timing inference"
+    "repeatability_description": "one semantic replay per geometry per fresh cell (first target repeated); plus the independent r1 receipt replay recorded separately in REPLAY_PROTOCOL.json",
+    "reason": "complete finite deterministic toy populations and exact operation counts; no statistical performance or timing inference; a repeated seed is a repeatability check, not an independent sample"
   },
   "state_and_replay": {
-    "prng_state": "not_applicable_counter_free_hash_streams",
-    "input_hashes": "the receipt records canonical generated-system SHA-256 for every cell; regeneration from this manifest and protocol must match exactly",
-    "semantic_replay": "root sets, ordered witness sets, rank, recovered logs, ablation diagnostics and all operation counters must match exactly; wall clocks need not match",
+    "prng_state": "not_applicable",
+    "input_hashes": "the only inputs are this manifest, PROTOCOL.json, and the frozen code revision; the runner verifies every digest before executing and refuses output overwrite",
+    "semantic_replay": "root sets, ordered witnesses, relation-set digests, rank, recovered logs, sharing/cache diagnostics and all operation counters must match exactly; wall clocks need not match",
     "tolerances": "none"
   },
   "custody": {
-    "challenge_scalars": "none; all curves are newly generated public toys",
-    "target_scalars": "evaluator-only multiples of each public generator used for rank RHS and recovery checks; withheld from solver inputs"
+    "challenge_scalars": "none; all curves are public toys",
+    "target_scalars": "evaluator-only multiples of the public generator used for rank right-hand sides and recovery checks; withheld from solver inputs; fixture construction and scalar replay are outside charged candidate work"
   }
 }

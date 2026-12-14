@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Replicate and ablate the degree-preserving split-graph sharing result: preregistered same-arity fresh-cell replication (F89/d3, F103/d4, F131/d5) plus a three-way ablation separating common tail normal forms, branch-completion ordering and secant caching, with independent replay of the frozen r1 receipt (OpenCode, started 2026-12-13, branch research/splitgraph-replication-ablation-20261213)
+- [ ] Replicate and ablate the degree-preserving split-graph sharing result: preregistered same-arity fresh-cell replication (F89/d3, F103/d4, F131/d5) plus a three-way ablation separating common tail normal forms, branch-completion ordering and secant caching, with independent replay of the frozen r1 receipt (OpenCode, started 2026-12-13, branch research/splitgraph-replication-ablation-20261213, PR #2823)
 - [x] Test uniform quadratic S₄ generation (Codex, started 2026-12-13, branch research/s4-nine-20261213, PR #2818)
 - [x] Certify S₄ minimal filtered generators (Codex, started 2026-12-13, branch research/s4-macaulay-20261213, PR #2817)
 - [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)

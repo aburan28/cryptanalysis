@@ -1,95 +1,158 @@
 {
   "schema": "lane1.split-graph-fresh-ablation-protocol/v1",
-  "study_id": "PRIME-FIELD-SPLIT-GRAPH-FRESH-ABLATION-20261212",
+  "study_id": "PRIME-FIELD-RELATION-LANE1-DEGREE-PRESERVING-FRESH-REPLICATION-20261213",
   "frozen_before_outcomes": true,
-  "date": "2026-12-12",
-  "objective": "Replicate the two-summand degree-preserving four-branch comparison on three freshly generated public toy cells and separately charge common g1,g2 normal forms, branch-completion ordering, and full-root secant caching.",
+  "date": "2026-12-13",
+  "objective": "Replicate the r1 degree-preserving four-branch sharing result at the same arities on fresh cells and separate its saving into common tail normal forms, branch-completion ordering and secant caching, with exact charged field-operation counts and the same correctness, relation-rank and replay gates as the original study.",
   "scope": {
     "summand_count": 2,
     "higher_arity": "out_of_scope_not_attempted",
-    "inputs": "fresh deterministic public toy curves, graphs, controls and all their affine targets; no historical cell or target reuse",
+    "boolean_offset_successor": "out_of_scope_not_attempted",
+    "inputs": "fresh curve/graph cells constructed by the frozen in-code law from the frozen cell seeds; no historical input is modified",
     "new_pcc_claim": false,
-    "performance_claim": "exact deterministic operation-count comparison only; no wall-time speedup, end-to-end IC1, Pollard-rho, sub-rho, asymptotic, leaderboard, or ECDLP claim"
+    "performance_claim": "exact deterministic operation-count comparison only; no wall-time speedup, asymptotic, leaderboard, Pollard-rho, or ECDLP claim"
   },
   "sources": {
     "seed_manifest": "research/prime_field_relation_next_20261211/split_graph_replay/SEEDS.json",
-    "seed_manifest_sha256": "cc30e32b1dddb71fa6cc6fa0f545911ab3a07d96447a6985b2c7d0d4980be6e4",
+    "seed_manifest_sha256": "61bc36df10776a01790220aaf045e15577eee3a919cba341891ee8ee1953477b",
     "predictions": "research/prime_field_relation_next_20261211/split_graph_replay/PREDICTIONS.md",
-    "predictions_sha256": "c74b40faf16aaf7ade78bc118dd299bf9192b166ef4ea82b4a57e3982d5d038b",
-    "historical_protocol": "research/prime_field_relation_next_20261211/split_graph/PROTOCOL.json",
+    "predictions_sha256": "4fea090a5b65fd597e43cd475b52c0adeb138eb88faefd3056fb5a641fb4049a",
+    "historical_curve_slugs": [
+      "icv1-fp7-t5-de12415d",
+      "icv1-fp7-t5-b172aa85",
+      "icv1-fp7-tm11-1cabae54",
+      "icv1-fp5-tm1-a77cc6af"
+    ],
+    "historical_study": "research/prime_field_relation_next_20261211/split_graph/REPORT.md",
     "historical_protocol_sha256": "b6b93fcaa7d41c4b2900ed8ac380b9531b5fc3da7904dc7aeb87f8c2a25fc88a",
-    "historical_curve_slugs": ["icv1-fp5-tm1-a77cc6af", "icv1-fp7-t5-de12415d", "icv1-fp7-t5-b172aa85", "icv1-fp7-tm11-1cabae54"]
+    "implementation": "suite/src/cryptanalysis/prime_split_graph.rs at ab7f7bc99 (run_fresh_protocol, fresh_build_cell, fresh_select_curve, fresh_graph, fresh_control); this successor study edits no suite code",
+    "lead_atlas": "crypto-autoresearcher:knowledge/leads/ecdlp/ic-prime/LEAD-ICP-split-graph-secant-presentation.yaml (source:abae5c25dda31ef721a7d9e56490c7c3, published, superseded=false)"
   },
   "cells": [
-    {"cell":"fresh-p131-d3","p":131,"d":3,"cell_seed_hex":"0x627d95d5a3245177","role":"fresh_independent_replicate"},
-    {"cell":"fresh-p137-d4","p":137,"d":4,"cell_seed_hex":"0xc0e947e5eb65e95c","role":"fresh_independent_replicate"},
-    {"cell":"fresh-p149-d3","p":149,"d":3,"cell_seed_hex":"0x103c624d0c10e969","role":"fresh_independent_replicate"}
+    {
+      "cell": "fp89-d3",
+      "p": 89,
+      "d": 3,
+      "cell_seed_hex": "0xad4a2d2abb746f0e",
+      "role": "prospective_fresh_replicate",
+      "arity_match": "historical fp83-d3",
+      "acceptance": "correctness gates pass and common-fixed-cache charged_field_ops strictly below same-base-dense on the candidate geometry"
+    },
+    {
+      "cell": "fp103-d4",
+      "p": 103,
+      "d": 4,
+      "cell_seed_hex": "0x5f1f087d78a8bd60",
+      "role": "prospective_fresh_replicate",
+      "arity_match": "historical fp101-d4",
+      "acceptance": "correctness gates pass and common-fixed-cache charged_field_ops strictly below same-base-dense on the candidate geometry"
+    },
+    {
+      "cell": "fp131-d5",
+      "p": 131,
+      "d": 5,
+      "cell_seed_hex": "0x0bdce1a751c9dc60",
+      "role": "prospective_fresh_replicate",
+      "arity_match": "historical fp127-d5",
+      "acceptance": "correctness gates pass and common-fixed-cache charged_field_ops strictly below same-base-dense on the candidate geometry"
+    }
   ],
-  "construction": {
-    "curve_attempt_cap": 256,
-    "graph_attempt_cap": 512,
-    "curve_acceptance": "first nonsingular nonanomalous prime-full-order curve with order at least 23 and j not in {0,1728}",
-    "graph_acceptance": "first nonduplicate degree-d interpolant with exactly 2d rational graph abscissae and an exact factorization identity",
-    "targets": "all affine curve points in deterministic curve-enumeration order; identity excluded; no subsampling",
-    "controls": ["candidate", "low-x", "hash-x"],
-    "expected_roots": "independent exhaustive ordered signed-base group reference during fixture construction; never supplied as a solver search rule",
-    "failure_retention": "curve/graph cap, extraction failure, mismatch and every unattempted cell are retained; no reroll or seed substitution"
-  },
   "arms": [
-    {"id":"same-base-dense","model":"saved-form dense membership plus S3 generated for each fresh target"},
-    {"id":"original-four-branch-secant","model":"four original branches in (++),(+-),(-+),(--), no common normal forms and no cache"},
-    {"id":"common-fixed-no-cache","model":"one common g1,g2 F4 basis plus four original tail completions in fixed order; no secant cache"},
-    {"id":"common-reversed-no-cache","model":"identical to common-fixed-no-cache except branch order (--),(-+),(+-),(++)"},
-    {"id":"common-fixed-cache","model":"identical to common-fixed-no-cache plus full-root secant cache"},
-    {"id":"common-reversed-cache","model":"identical to common-reversed-no-cache plus full-root secant cache"}
+    {
+      "id": "same-base-dense",
+      "model": "unchanged same-base dense membership plus S3 solve; the comparator"
+    },
+    {
+      "id": "original-four-branch-secant",
+      "model": "the four original (),(+-),(-+),(--) systems solved separately in saved order with all misses and duplicate witnesses charged; the r1 baseline for the ablation"
+    },
+    {
+      "id": "common-fixed-no-cache",
+      "model": "one common g1,g2 basis per base/target charged once, then each branch completed from that common basis followed by its remaining original generators, fixed branch order, secant cache disabled (every witness recomputed and re-verified); isolates (a) common tail normal forms plus (b) branch-completion ordering without (c)"
+    },
+    {
+      "id": "common-reversed-no-cache",
+      "model": "identical to common-fixed-no-cache with branch processing order reversed; pairs with fixed to expose order sensitivity"
+    },
+    {
+      "id": "common-fixed-cache",
+      "model": "the r1 candidate mechanism: common basis, fixed branch order, witness relation reconstruction and group replay cached by full root (x,z,m) within the validated four-branch group; this arm replicates r1's degree-preserving-four-branch-sharing"
+    },
+    {
+      "id": "common-reversed-cache",
+      "model": "identical to common-fixed-cache with branch processing order reversed"
+    }
   ],
+  "ablation_attribution": {
+    "common_tail_normal_forms_a": "common-fixed-cache minus common-fixed-no-cache witness-and-solve decomposition, cross-checked against the sharing counters; equivalently the shared-basis saving relative to per-branch recomputation",
+    "branch_completion_ordering_b": "common-fixed-no-cache minus original-four-branch-secant charged totals, per geometry (the two-phase completion effect at unshared cost)",
+    "secant_caching_c": "cache-minus-no-cache witness-op differences and the natural cache-hit counts; predicted zero",
+    "identity_checks": "ordering_identity (fixed vs reversed no-cache totals, relation sets, rank, recovered logs), fixed_cache_identity, reversed_cache_identity, order_cache_identity (fixed-cache vs reversed-cache totals and relation sets)",
+    "consistency": "common-minus-original must equal the sum of the isolated components within the recorded decomposition; a mismatch is reported as an accounting obstruction, never silently absorbed"
+  },
   "algebra": {
-    "solver": "existing suite degree-bounded F4 over F_p, DRL order x,z[,m], no early staircase stop",
-    "maximum_pair_degree": 32,
-    "common_basis": "one complete F4 run on identical g1,g2 per base/target for each common-normal-form variant",
-    "branch_completion": "common basis elements followed by original generators 2..end in saved order; no sign products, added variables or degree-raising transformation",
-    "root_extraction": "recursive triangular specialization, gcd with X^p-X, deterministic Cantor-Zassenhaus and exact FGLM; no solver coordinate scan",
-    "cantor_zassenhaus_shifts": "integers 1 through 4096; exhaustion is undetermined",
-    "root_verification": "every returned root satisfies every original generator and exactly equals the independently enumerated reference set for that branch",
-    "witness_recovery": "secant-line formulas, signed-base membership and independent affine P+Q=R replay before deduplication",
-    "secant_cache": "full root x,z,m within one metadata-validated four-branch group; no cross-target or cross-base reuse"
+    "solver": "existing suite degree-bounded F4 over F_p, DRL order x,z[,m], no early staircase stop, maximum pair degree 32, unchanged from r1",
+    "common_basis": "one complete F4 run on g1,g2 per base/target for each common-* arm; timeout, early staircase, or inconsistency makes the affected arm undetermined",
+    "branch_completion": "common basis elements followed by the branch's remaining original generators in saved order; no h^2-L^2, no product of qx or qz signs, no added variables, no degree-raising transformation",
+    "root_extraction": "the unchanged recursive triangular specialization, gcd with X^p-X, deterministic Cantor-Zassenhaus shifts 1..4096 and exact FGLM projection; never scan field elements or coordinate tuples",
+    "root_reference": "every branch's root set must equal the exact group-reference-derived root set for that target and branch, reconstructed by the frozen runner from full pair enumeration over the same base",
+    "witness_recovery": "unchanged secant-line formulas and signed-base checks with independent affine group-law replay",
+    "deduplication": "ordered witness key (target,P,Q); entries, cache hits, duplicates removed and distinct unordered pairs recorded separately"
+  },
+  "natural_relation_pipeline": {
+    "population": "all affine targets of each fresh curve, both signs; identity excluded exactly as in the historical lane",
+    "rank": "exact full RREF over the prime group-order modulus, one sign-folded column per base abscissa, evaluator-only known target scalars as right-hand sides",
+    "recovery": "when rank equals the column count, read base logarithms from RREF and check every relation; scalar multiplication replay is reported as an uncharged correctness check",
+    "evaluator_custody": "target scalar multiples are constructed only in the evaluator from the public generator, never supplied to F4 or root extraction"
   },
   "cost_accounting": {
     "primary_metric": "charged_field_ops = field_adds + field_muls + field_inversions",
-    "charged_stages": ["fresh curve selection and graph/control construction", "base assembly", "common normal forms where enabled", "all four branch completions and misses", "root extraction and original-generator verification", "witness reconstruction and group replay before deduplication", "relation RREF and logarithm recovery"],
-    "separate_counters": ["common_normal_form_ops", "branch_completion_ops", "witness_ops", "rank_ops", "hash_calls", "group_calls", "group_doublings", "primality_trial_divisions", "cache entries and hits", "duplicates and independent rank"],
-    "uncharged_correctness": "fixture reference generation, evaluator target-scalar derivation and independent scalar replay are reported separately",
-    "timing": "L0 non-isolated CPU diagnostic; launcher clocks decide nothing"
+    "inversion_rule": "one inversion marker plus every multiplication in its exponentiation chain, matching the historical ladder counter convention",
+    "charged_stages": [
+      "curve and graph selection, control construction and base assembly (identical across arms within a geometry)",
+      "the common g1,g2 basis construction for each common-* arm",
+      "all branch-completion F4 runs and triangular/FGLM root extractions, including misses",
+      "verification against the group-reference root sets",
+      "per-root line/sign recovery and group replay before deduplication, with only actual full-root cache hits omitted in cache arms",
+      "relation RREF and logarithm recovery"
+    ],
+    "separate_counters": [
+      "hash_calls, group_calls, group_doublings, primality_trial_divisions",
+      "dedup_entries, duplicates_removed",
+      "F4 call counts and matrix maxima",
+      "secant cache entries and hits per arm"
+    ],
+    "uncharged_correctness": "target-fixture scalar generation and independent scalar-multiplication replay are reported separately and never added to or removed from a claimed total"
   },
   "controls": {
-    "correctness": "all arms complete; exact branch roots and witnesses; identical ordered relation-set digests; full consistent rank; recovered logs and scalar replay agree",
-    "ordering": "fixed and reversed no-cache arms have identical aggregate roots, relation sets, rank, logs and every charged operation counter",
-    "cache": "fixed-cache minus fixed-no-cache charged total equals the witness-operation difference; reversed-cache obeys the same identity; cache hits may be zero",
-    "order_cache_interaction": "fixed-cache and reversed-cache have identical aggregate charged totals and mathematical outputs",
-    "replay": "repeat the first target of every geometry and require exact mathematical outputs, witnesses, counters, cache diagnostics, rank and recovery",
-    "negative": "unit mutations must make original-generator or group-witness validation fail"
+    "positive": "the fresh construction must reproduce exact group references; the first target of every geometry is replayed and must match semantically and in rank/recovery",
+    "negative": "cache-disabled arms recompute and re-verify every witness; relation-set digests must be identical across all six arms per geometry; any mismatch invalidates the affected comparison",
+    "ablation_identities": "ordering_identity, fixed_cache_identity, reversed_cache_identity and order_cache_identity must hold in every geometry",
+    "historical_exclusions": "fresh curve slugs must differ from the four pinned historical curve slugs and fresh primes from 17, 83, 101, 127; enforced by the frozen runner"
   },
   "decision_rules": {
-    "correctness_gate": "any false/missing root, witness, relation-set, rank, recovery, replay or ablation-identity mismatch invalidates the affected comparison",
-    "replication": "report each fresh candidate cell's exact dense/original/common totals and signs; no all-cells-win requirement and no selected-cell pooling",
-    "common_vs_original": "report exact solve and total differences; a positive, negative or null result is retained",
-    "higher_arity": "no outcome advances or closes higher arity"
+    "correctness_gate": "zero false roots, zero missing roots, zero group replay failures, exact relation-set/rank/recovery parity, exact semantic replay and all four ablation identities; otherwise the affected comparison is invalid",
+    "replication": "confirm the r1 result if common-fixed-cache is strictly below same-base-dense on the candidate geometry of all three fresh cells with all gates passing; weaken or contradict otherwise, recording the exact cells and ratios",
+    "ablation": "report (a), (b) and (c) separately per cell and geometry; name the component that carries the saving; zero natural cache hits with identical cache/no-cache totals confirms that (c) carries nothing",
+    "nongraph": "report low-x and hash-x separately; no pooling with candidate geometry",
+    "higher_arity": "no outcome in this two-summand study advances or closes higher arity"
   },
   "execution": {
     "backend": "local CPU exact-count diagnostic only; no paid cloud and no GPU claim",
     "threads": 1,
-    "environment": {"RAYON_NUM_THREADS":"1","OMP_NUM_THREADS":"1"},
-    "outer_timeout_seconds": 3600,
+    "environment": {"RAYON_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
+    "host_class": "L0 non-isolated shared 64-thread research host; CPU affinity and cgroup caps are operational metadata only, not timing evidence",
     "memory_limit_bytes": 4294967296,
-    "benchmark_record": "one new bench.record/v1 for the fresh measured run, with raw output, hardware, exact command, source revision and L0 label",
-    "output": "/tmp/opencode/prime-field-split-graph-replay-20261212/fresh-r1.json",
-    "failure_retention": "partial output is retained after every cell; every rerun receives a new output and bench record"
+    "outer_timeout_seconds": 10800,
+    "benchmark_record": "one new bench.record/v1 with raw output, hardware manifest, exact command, source revision and L0/non-isolated diagnostic label",
+    "output": "/tmp/opencode/splitgraph-rep/fresh-r1.json",
+    "failure_retention": "any undetermined, mismatch, timeout or unattempted case is retained in raw output and the report; each rerun receives a new output and bench record"
   },
-  "planned_command": "python3 tools/benchrec.py run <FRESH_RECORD> -- timeout --signal=TERM --kill-after=5s 3600s bash -c 'ulimit -v 4194304; exec env RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 suite/target/release/ca-icx split-graph-fresh --protocol research/prime_field_relation_next_20261211/split_graph_replay/PROTOCOL.json --seed-manifest research/prime_field_relation_next_20261211/split_graph_replay/SEEDS.json --output /tmp/opencode/prime-field-split-graph-replay-20261212/fresh-r1.json'",
   "reporting": {
+    "notes": "research_notes/prime_field_relation_next_20261211/split_graph_replay.md",
     "report": "research/prime_field_relation_next_20261211/split_graph_replay/REPORT.md",
-    "editable_visual": "research/prime_field_relation_next_20261211/split_graph_replay/split_graph_replay.svg",
-    "combined_pdf": "research/prime_field_relation_next_20261211/split_graph_replay/REPORT.pdf",
-    "canonical_graphs": "no canonical scoreboard or attack graph change; this is a same-arity component replay and ablation"
+    "shard_tooling": "research/prime_field_relation_next_20261211/split_graph_replay/shard_fresh.py",
+    "evidence_validation": "research/prime_field_relation_next_20261211/split_graph_replay/validate_fresh_evidence.py",
+    "canonical_graphs": "no canonical scoreboard or attack graph changes; this component study has no eligible priced-pipeline result"
   }
 }
