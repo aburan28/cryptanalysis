@@ -2,6 +2,18 @@
 #[allow(dead_code)]
 mod input {
     include!("../s4_bucket_check_20261213/main.rs");
+    pub(super) fn line(t: i32) -> i32 {
+        let y = (0..13).find(|&a| m((t - 7) * (a - 7)) == 5).unwrap();
+        let a = m((7 - y).pow(2));
+        assert_eq!(coeff(7, y), [a, m(-2 * a * t), m(a * t * t)]);
+        let [zero, b, c] = coeff(t, t);
+        assert_eq!(zero, 0);
+        assert_ne!(b, 0);
+        for z in 0..13 {
+            assert_eq!(s4(7, y, z, t), m(a * a * (m(b * z + c)).pow(2)));
+        }
+        y
+    }
     pub(super) fn generators(w: usize) -> Vec<Poly> {
         grid(w)
     }
@@ -168,6 +180,18 @@ mod study {
                     let v: Vec<_> = layer(w - 1).into_iter().map(|e| eval(a, e)).collect();
                     if m.rows.iter().all(|r| dot(r, &v) == 0) {
                         dirs.push(a);
+                    }
+                }
+                // Exploratory follow-up after reading the direction table.
+                if let Ok(z) = t.parse::<i32>() {
+                    if z != 7 {
+                        let y = super::input::line(z);
+                        let expected = if y < w as i32 {
+                            vec![[1, mod13(7 + y), mod13(7 * y)]]
+                        } else {
+                            vec![]
+                        };
+                        assert_eq!(dirs, expected);
                     }
                 }
                 if gap == 1 {
