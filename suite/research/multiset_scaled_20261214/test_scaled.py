@@ -50,8 +50,9 @@ def lower(fibers,points,pool,exe):
         p,*rest = options
         return max(maximum(rest),1+maximum([q for q in rest if not p&q]))
 
+    assert maximum(supports)==5
     print('degree nine',lines[-1],'packing',maximum(supports))
-    return report
+    return '\n'.join(line.rstrip() for line in lines)+'\n'
 
 
 def audit(dest,exe):
@@ -115,5 +116,22 @@ def audit(dest,exe):
             out.writerow([j,len(idx),d,h,len(heights[j]),len(row)-row.count(0)])
 
 
+EXE = None
+
+
+class ScaledTests(unittest.TestCase):
+    def test_scaled(self):
+        if not EXE:
+            self.skipTest('use ./replay.sh to compile the degree-nine verifier')
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            (dest/'scaled.json').write_bytes(Path('scaled.json').read_bytes())
+            audit(dest,EXE)
+            for name in ('audit.csv','degrees.csv','survivors.txt'):
+                self.assertEqual((dest/name).read_bytes(),Path(name).read_bytes())
+
+
 if __name__=='__main__':
-    audit(Path(sys.argv[1]),sys.argv[2])
+    if len(sys.argv)==2 and Path(sys.argv[1]).is_file():
+        EXE=sys.argv.pop(1)
+    unittest.main()

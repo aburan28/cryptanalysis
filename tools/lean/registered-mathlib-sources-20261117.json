@@ -1667,6 +1667,28 @@
         "DegreeTen.impossible",
         "DegreeTen.high_count"
       ]
+    },
+    "suite/research/multiset_scaled_20261214/Scaled.lean": {
+      "sha256": "5fc38710f59b2e0cae65eea1ba67069bba501e5d7f8d37e3d9aaad479dfb736b",
+      "project_inputs": {
+        "suite/research/multiset_scaled_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_scaled_20261214/lakefile.toml": "c83a9a80ecf9574f8f65102f9ed01dc7aafbb54b632c1ce0b9c78577e489439d"
+      },
+      "requested": [
+        "Scaled.shared_bound",
+        "Scaled.dictionary_bound",
+        "Scaled.large_overlap",
+        "Scaled.all_degrees",
+        "Scaled.forced"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Scaled.shared_bound",
+        "Scaled.dictionary_bound",
+        "Scaled.large_overlap",
+        "Scaled.all_degrees",
+        "Scaled.forced"
+      ]
     }
   }
 }
