@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Residual incidence bounds (Codex, started 2026-12-14, branch research/multiset-balance-20261214)
+- [ ] Residual incidence bounds (Codex, started 2026-12-14, branch research/multiset-balance-20261214, PR #2882)
 - [x] Degree ten packing (Codex, started 2026-12-14, branch research/multiset-packing-20261214, PR #2881)
 - [x] Scaled indicator dictionary (Codex, started 2026-12-14, branch research/multiset-scaled-20261214, PR #2880)
 - [x] Degree ten dictionary (Codex, started 2026-12-14, branch research/multiset-ten-20261214, PR #2879)
