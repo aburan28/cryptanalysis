@@ -140,6 +140,29 @@ cap formula, with the convention caveat below**.
   instance vs untyped ~2.2-2.8 s — the typed domain is ~31× larger and the
   search scales with it.
 
+### Secondary random-B variant (confirmatory; completed 2026-12-14)
+
+The same cells and seeds with curve coefficient B drawn per-instance from the
+seeded PRNG (`--b-random`; per-instance records: `measurements-b-random.json`).
+Totals across the 64 random + 1 planted targets per instance:
+
+- **(30,7,3)**: untyped domain 167,661, image 167,648 (img/dom 0.9999),
+  3 verified relations (planted arms); typed domain 697,161 (4.2× untyped),
+  image 696,859 (img/dom 0.9996), 0 natural relations; degenerate image
+  167,648 = untyped image (control passes). C1 median img/cap₁ = 0.107,
+  img/cap₂ = 0.626 — fails under both, as in the primary.
+- **(36,8,4)**: untyped domain 32,972,031, image 32,966,611 (img/dom 0.9998),
+  3 verified relations; typed domain 819,206,733 (24.8× untyped), image
+  815,947,436 (img/dom 0.9960), 1 natural relation; degenerate image =
+  untyped image (control passes). C1 median img/cap₁ = 0.063, img/cap₂ =
+  1.46 — passes under cap₂, as in the primary.
+
+The variant confirms the primary on every quantity that matters: near-
+injectivity ≈ 1.0, the m! domain gain, the degenerate/planted controls, and
+the C1 convention dependence ((36,8,4) passes under cap₂ in both variants;
+neither cell passes under cap₁; C1 as a whole still fails the 2/3-cells
+threshold under the frozen formula as written).
+
 ## The C1 convention caveat (why the label is O-IMPEDIMENT, not O-NO-YIELD)
 
 The frozen cap formula counts m-multisets over **2^k abscissae**
@@ -239,5 +262,6 @@ domain.
    amendment's evidence.
 4. Update the atlas rows for this lead and for
    LEAD-ICP-elliptic-code-list-decoding (PR #2757) — blocked on the same key.
-5. Secondary random-B variant: launched 2026-12-14 after the primary run;
-   `measurements-b-random.json` is recorded separately if it completes.
+5. Secondary random-B variant: **completed 2026-12-14** — confirms the
+   primary on every quantity; see the subsection above and
+   `measurements-b-random.json`.
