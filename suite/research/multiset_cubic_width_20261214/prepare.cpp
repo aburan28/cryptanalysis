@@ -25,7 +25,7 @@ int main(int argc,char** argv){
         for(auto &v:proj)emit(maps,v);
     }
     assert(raw.get()==EOF);
-    for(int d=0;d<=9;d++)for(auto w:words(3,d)){
+    for(int d=0;d<=12;d++)for(auto w:words(3,d)){
         if(d>6){
             auto parent=w;
             parent.pop_back();

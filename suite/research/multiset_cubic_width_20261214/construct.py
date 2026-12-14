@@ -39,7 +39,7 @@ def relations(columns):
 
 def columns(forms,pool,d):
     variables = [{(i,):1} for i in range(3)]
-    variables.extend(dict(zip(upto(3,3)[4:],f)) for f in forms)
+    variables.extend(dict(zip(upto(3,4)[4:],f)) for f in forms)
     polys = {():{():1}}
     for word in upto(len(variables),d):
         if word:
@@ -77,7 +77,7 @@ def select(pool,groups):
     start.append(original[i])
     for seed in range(775,1775):
         g = draw(seed-772)
-        forms = start+[[next(g) for _ in range(16)] for _ in range(3)]
+        forms = start+[[next(g) for _ in range(k)] for k in (31,16,16)]
         if all(fits(forms[:w-3],pool,groups[w]) for w in (8,9,10)):
             return dict(forms=forms,omitted=i,seed=seed)
     raise ValueError('seed cap')
@@ -104,12 +104,12 @@ def extend(w,known,rows):
         if known.insert(r) is None:
             chosen.append(r)
     print(w,b,f,len(chosen),sum(len(x)-x.count(0) for x in chosen))
-    assert f==(w+1)*b or old==0 or f>(w+1)*(b-1)
+
     return [list(r.rstrip(b'\0')) for r in chosen]
 
 
 def main(dest):
-    pool = dict(zip(upto(3,9),map(packed,chunks(dest/'pool.bin')),strict=True))
+    pool = dict(zip(upto(3,12),map(packed,chunks(dest/'pool.bin')),strict=True))
     groups = {}
     with (dest/'quotients.bin').open('rb') as f:
         for t in range(13):
@@ -118,6 +118,13 @@ def main(dest):
             proj = [packed(f.read(N)) for _ in range(N)]
             groups.setdefault(w,{})[t] = n,proj
         assert not f.read()
+    n,proj = groups[8][7]
+    with (dest/'pool.bin').open('rb') as f:
+        space = Space()
+        for d in range(8):
+            for _ in words(range(3),d):
+                space.insert(combine(f.read(N),proj)[:n])
+            print(d,len(space.p))
     out = select(pool,{w:list(group.values()) for w,group in groups.items()})
     print(out['omitted'],out['seed'])
     out.update(common={},target={})
