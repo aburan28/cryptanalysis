@@ -50,7 +50,7 @@ def generate(k):
             used.add(p)
     remaining=list(set(range(len(m)))-used)
     random.shuffle(remaining)
-    remaining.sort(key=lambda p:m[p].bit_count(),reverse=True)
+    remaining.sort(key=lambda p:(bool(m[p]&128),m[p].bit_count()),reverse=True)
     for p in remaining:
         options=[j for j in free if not union(colors[j])&m[p]]
         if not options:return

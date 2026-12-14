@@ -58,10 +58,10 @@ for a,x in vals[4131]:
                 s.Add(x+y+small(u)>=int(a+b>=2))
         else:
             for u in range(717):
-                if u&~716 or u.bit_count()>3:continue
+                if u&~716 or (u.bit_count()>3 and u!=588):continue
                 s.Add(x+y+small(u)>=0)
 
-for f in ['low.txt','high4-8','high4-128','high512-128']:
+for f in ['low.txt','high4-128','high512-128']:
     data=set()
     for line in (root/f).read_text().splitlines():
         scope,*row=map(int,line.split())
