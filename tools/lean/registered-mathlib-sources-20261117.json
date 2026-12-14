@@ -1457,6 +1457,26 @@
         "GridGenerators.layer",
         "GridGenerators.support"
       ]
+    },
+    "suite/research/multiset_seven_cuts_20261214/SevenCuts.lean": {
+      "sha256": "3412270935162559812de804c9afa1c5be3557e2103557b6ec7054e8b17bd524",
+      "project_inputs": {
+        "suite/research/multiset_seven_cuts_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_cuts_20261214/lakefile.toml": "de0a7837c070d0412f3952b8827f4ad20bfea9d2188905d31e21766e367fbd0f"
+      },
+      "requested": [
+        "SevenCuts.principal",
+        "SevenCuts.bound",
+        "SevenCuts.sharp",
+        "SevenCuts.cases_bound"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SevenCuts.principal",
+        "SevenCuts.bound",
+        "SevenCuts.sharp",
+        "SevenCuts.cases_bound"
+      ]
     }
   }
 }
