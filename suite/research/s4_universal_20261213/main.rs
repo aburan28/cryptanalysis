@@ -181,7 +181,7 @@ fn universal() {
     let panel = cases();
     let mut failures = vec![0; panel.len()];
     let mut tests = 0usize;
-    let mut winners = 0;
+    let mut sparse = std::collections::BTreeSet::new();
     for (i, q) in candidates().into_iter().enumerate() {
         if let Some(j) = panel.iter().position(|c| {
             tests += 1;
@@ -191,16 +191,28 @@ fn universal() {
             failures[j] += 1;
             let rank = audit(c, q, false);
             assert!(rank < c.s.len());
-            if i < 500 {
+            if q.iter().filter(|&&x|x!=0).count() <= 2 { assert!(sparse.insert(q)); }
+{
                 println!("MISS {i} {q:?} {} {} {rank} {}", c.mask, c.t, c.s.len());
-            }
         } else {
             println!("WIN {i} {q:?} {tests}");
             println!("mask,t,n,opt,cols,quotient,mul,add,inv,profile");
             for c in &panel {
                 audit(c, q, true);
             }
-            winners += 1;
+            assert_eq!(q,[0,1,3,0,0,6]);
+            assert_eq!(i,1271);
+            assert_eq!(sparse.len(),186);
+            for a in 0..6 {
+                let mut x=[0;6]; x[a]=1;
+                assert!(sparse.contains(&x));
+                for b in a+1..6 {
+                    for t in 1..13 {
+                        let mut y=x; y[b]=t;
+                        assert!(sparse.contains(&y));
+                    }
+                }
+            }
             break;
         }
     }
@@ -209,6 +221,7 @@ fn universal() {
             println!("REJECT {} {} {n}", c.mask, c.t);
         }
     }
-    println!("TOTAL {} {tests} {winners}", failures.iter().sum::<usize>());
-    assert!(winners == 1 || failures.iter().sum::<usize>() == 402234);
+    println!("TOTAL {} {tests} 1", failures.iter().sum::<usize>());
+    assert_eq!(failures.iter().sum::<usize>(),1271);
+    assert_eq!(tests,6241);
 }
