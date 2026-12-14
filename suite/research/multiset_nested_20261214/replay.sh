@@ -17,6 +17,12 @@ parent=../multiset_actions_20261214
 "${compute[@]}" python3 -B build.py "$tmp"
 "${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes ../multiset_sparse_20261214/verify.rs -o "$tmp/verify"
 "${compute[@]}" "$tmp/verify" "$tmp/scan.csv"
-(cd "$tmp";sha256sum winners.json trace.json tables.json sizes.csv)
-cat "$tmp/costs.csv"
+(cd "$tmp";sha256sum winners.json trace.json tables.json sizes.csv) | diff -u outputs.sha256 -
+for file in costs.csv sizes.csv winners.json;do diff -u "$file" "$tmp/$file";done
+"${compute[@]}" python3 -B apply.py "$tmp/actions.jsonl" "$tmp"
+cmp "$tmp/fixed.json" "$tmp/tables.json"
 "${compute[@]}" python3 -B test_nested.py "$tmp"
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/{winners.json,trace.json,tables.json,scan.csv,costs.csv,sizes.csv} "$1/"
+fi
