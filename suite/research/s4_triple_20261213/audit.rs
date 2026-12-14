@@ -39,6 +39,7 @@ fn check<'a>(
                 e[j] = it.next().unwrap();
             }
             assert_eq!(it.next(), None);
+            assert!(mode != 0 || e[5] == 0);
             let order = (e.iter().sum::<usize>(), e);
             if let Some(h) = head {
                 assert!(order < h);

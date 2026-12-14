@@ -34,7 +34,11 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 34)
+        self.assertEqual(len(rows), 35)
+        triple = rows['suite/research/s4_triple_20261213/TripleGraph.lean']
+        self.assertEqual(triple['native_names'], [
+            'TripleGraph.regular', 'TripleGraph.exceptional',
+        ])
         double = rows['suite/research/s4_double_20261213/DoubleGraph.lean']
         self.assertEqual(double['native_names'], [
             'DoubleGraph.triangular', 'DoubleGraph.bound',

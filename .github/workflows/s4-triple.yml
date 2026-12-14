@@ -1,7 +1,7 @@
 name: S4 triple replay
 on:
   pull_request:
-    branches: [main, research/s4-double-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_triple_20261213/**'
       - '.github/workflows/s4-triple.yml'
@@ -53,9 +53,10 @@ jobs:
           (cd "$RUNNER_TEMP/build"; rustc --edition=2021 -O -C overflow-checks=yes main.rs -o construct; ./construct >../bases)
           rustc --edition=2021 -O -C overflow-checks=yes audit.rs -o "$RUNNER_TEMP/audit"
           "$RUNNER_TEMP/audit" "$RUNNER_TEMP/bases"
-          cd "$RUNNER_TEMP"
-          sha256sum bases
-          grep -v '^R ' bases
+          (cd "$RUNNER_TEMP"; sha256sum bases) | diff -u bases.sha256 -
+          grep -v '^R ' "$RUNNER_TEMP/bases" | diff -u <(xz -dc results.csv.xz) -
+          python3 report.py
+          diff -u <(git show HEAD:suite/research/s4_triple_20261213/report.svg) report.svg
   implications:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -71,3 +72,4 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" TripleGraph.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"
