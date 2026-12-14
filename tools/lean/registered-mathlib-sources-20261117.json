@@ -943,6 +943,26 @@
         "Homogeneous.enumeration",
         "Homogeneous.profile"
       ]
+    },
+    "suite/research/s4_allsets_20261213/AllSets.lean": {
+      "sha256": "1a681dde1571acc94026260e380328dc4986d74461019bb5b0f3aee782941429",
+      "project_inputs": {
+        "suite/research/s4_allsets_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_allsets_20261213/lakefile.toml": "d6787bd4eb534d0fa089bc99ce4d71805d60bb7b457365fa449d11472877f5aa"
+      },
+      "requested": [
+        "AllSets.restriction",
+        "AllSets.diagonal",
+        "AllSets.ranks",
+        "AllSets.minima"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "AllSets.restriction",
+        "AllSets.diagonal",
+        "AllSets.ranks",
+        "AllSets.minima"
+      ]
     }
   }
 }

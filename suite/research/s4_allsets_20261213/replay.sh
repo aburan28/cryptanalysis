@@ -4,15 +4,10 @@ cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
 tmp=$(mktemp -d)
 trap 'find "$tmp" -depth -delete' EXIT
-build=(exp build --)
 compute=(exp compute --)
 if [[ ${GITHUB_ACTIONS:-} == true ]];then
-    build=()
     compute=()
 fi
-compile(){
-    "${build[@]}" rustc --edition=2021 -C opt-level=2 -C overflow-checks=yes "$@"
-}
 run(){
     "${compute[@]}" "$@"
 }
@@ -26,4 +21,11 @@ for w in {1..13};do
 done
 export OPENBLAS_NUM_THREADS=1
 run python3 check.py "$tmp"
-(cd "$tmp";sha256sum cases.csv widths.csv wide.csv examples.csv;cat widths.csv;for i in wide.csv examples.csv;do echo "$i";xz -c "$i"|base64;done)
+(cd "$tmp";sha256sum template grid.csv quartic.csv dims.csv cases.csv widths.csv wide.csv examples.csv)|diff -u outputs.sha256 -
+diff -u widths.csv "$tmp/widths.csv"
+for name in wide examples;do xz -dc "$name.csv.xz" |diff -u - "$tmp/$name.csv";done
+python3 test_allsets.py
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/*.csv "$tmp"/template "$1/"
+fi
