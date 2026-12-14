@@ -1,0 +1,43 @@
+name: S4 floor replay
+on:
+  pull_request:
+    branches: [main, research/s4-eight-20261213]
+    paths:
+      - 'suite/research/s4_floor_20261213/**'
+      - '.github/workflows/s4-floor.yml'
+permissions:
+  contents: read
+jobs:
+  floor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: suite/research/s4_floor_20261213
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            suite/research/s4_eight_20261213
+            suite/research/s4_lift_20261213
+            suite/research/s4_support_20261213
+            suite/research/s4_prefix_20261213
+            suite/research/s4_extension_20261213
+            suite/research/s4_direction_20261213
+            suite/research/s4_collision_20261213
+            suite/research/s4_floor_20261213
+            suite/research/s4_threshold_20261213
+            suite/research/s4_bucket_check_20261213
+            suite/research/s4_row_span_20261213
+            suite/research/s4_one_round_20261213
+      - name: Check interpolation and filtered profiles
+        run: |
+          sha256sum -c inputs.sha256
+          gzip -dc ../s4_eight_20261213/results.csv.gz >panel.csv
+          rustc --version
+          rustc --edition=2021 -C opt-level=1 -C overflow-checks=yes --test main.rs -o "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check" --exact floors --nocapture | tee "$RUNNER_TEMP/output"
+          grep -E '^mask,|^[0-9]+,' "$RUNNER_TEMP/output" >"$RUNNER_TEMP/actual.csv"
+          test "$(wc -l <"$RUNNER_TEMP/actual.csv")" = 892
