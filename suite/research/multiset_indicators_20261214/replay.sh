@@ -13,4 +13,4 @@ if [[ ${GITHUB_ACTIONS:-} == true ]];then build=(); compute=(); fi
 diff -u proof.txt "$tmp/proof.txt"
 "${build[@]}" g++ -std=c++17 -Wall -Wextra -O2 check.cpp -o "$tmp/check"
 "${compute[@]}" python3 -B test_indicators.py "$tmp"
-cat "$tmp/costs.csv"
+diff -u costs.csv "$tmp/costs.csv"
