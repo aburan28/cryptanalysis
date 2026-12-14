@@ -66,6 +66,9 @@ def ambient(dest,sites):
                 for i in range(d,-1,-1) for j in range(d-i,-1,-1)]
         rows.append([u,v,r]+[sum(a*b for a,b in zip(f,pool))%13 for f in forms])
     cols = [bytes(c) for c in zip(*rows)]
+    shared = json.loads((dest/'common.json').read_text())
+    rules = iter(shared['rules'])
+    bits = iter((dest/'draw7.sel').read_bytes())
     basis = []
     values = []
     with (dest/'draw7.bin').open('rb') as f:
@@ -74,13 +77,17 @@ def ambient(dest,sites):
                 v = evaluate(w,cols)
                 bit = f.read(1)
                 if bit==b'\1':
+                    assert list(w)==shared['basis'][len(basis)]
                     basis.append(v)
                     values.append(packed(v))
                 else:
-                    assert bit==b'\0' and combine(f.read(N),values)==v
+                    tail = f.read(N)
+                    assert bit==b'\0' and combine(tail,values)==v
+                    if next(bits):
+                        assert next(rules)==[list(w),list(tail.rstrip(b'\0'))]
             assert len(basis)==h
         assert not f.read(1)
-    assert rank(basis)==N
+    assert rank(basis)==N and next(rules,None) is None and next(bits,None) is None
     assert (dest/'draw7.sel').read_bytes().count(1)==127
     subprocess.run([dest/'graph',dest],input=b'draw7 7 6\n',stdout=subprocess.PIPE,check=True)
     mono = [packed(evaluate(w,cols)) for d in range(5) for w in words(range(3),d)]
@@ -111,11 +118,13 @@ def audit(dest):
     cuts = chunks(dest/'cuts.bin')
     raw = chunks(dest/'quartics.bin',35)
     normals = chunks(dest/'normal.bin')
-    print('quartic space',rank(basis[:116]+[bytes(unpack('<455H',p.to_bytes(2*N,'little'))) for p in mono]),flush=True)
+    assert rank(basis[:116]+[bytes(unpack('<455H',p.to_bytes(2*N,'little'))) for p in mono])==116
+    equations = json.loads((dest/'equations.json').read_text())
+    assert len(equations)==13
     trace = iter(read(dest/'search.csv'))
     with (dest/'audit.csv').open('w') as out:
         writer = csv.writer(out,lineterminator='\n')
-        writer.writerow('t sites image baseline normal normalized count first_rank with_quartic extra with_cubic q_pair c_pair'.split())
+        writer.writerow('t sites image baseline normal normalized count first_rank with_quartic extra with_cubic q_pair c_pair extra_cubic'.split())
         for t,row in zip(range(13),read(dest/'results.csv'),strict=True):
             meta = {k:int(v) for k,v in row.items()}
             target = bytes(sylvester(p,t) for p in sites)
@@ -126,6 +135,7 @@ def audit(dest):
             a = next(normals)
             assert not any(a[116:]) and combine(a,values)==target
             assert normal==3 and normalized==116
+            assert equations[t]['t']==t and equations[t]['normal']==list(a.rstrip(b'\0'))
             image = N-target.count(0)
             baseline = [mul(target,v) for v in basis[:36]]
             assert rank(baseline)==meta['baseline']==36
@@ -159,13 +169,15 @@ def audit(dest):
                     v = combine(a,values)
                     if trial==meta['trial']:
                         assert next(cuts)==a
+                        assert equations[t]['cuts'][j]==list(a.rstrip(b'\0'))
                         assert any(a[8:36] if j<nq else a[36:116])
                     terms += N-a.count(0)
                     blocks.append([mul(v,u) for u in basis[:280 if j<nq else 116]])
                 got = rank(u for block in blocks for u in block)
                 assert list(map(int,next(trace).values()))==[t,count,trial,nq,got]
                 assert (got==image)==(trial==meta['trial'])
-            assert terms==meta['terms']
+            assert terms==meta['terms'] and len(equations[t]['cuts'])==count
+            assert nq*80+(count-nq)*28<175
             prefix = rank(baseline+[v for b in blocks[:-1] for v in b])
             extra = count-int(prefix==image)
             alt = [mul(target,u) for u in basis[:116]]
@@ -173,10 +185,16 @@ def audit(dest):
             q_pair = rank(baseline+blocks[0])
             c_pair = rank(alt+blocks[0])
             if quad==1:
-                print('square factors',[c for c in range(1,13) if mul(blocks[0][0],blocks[0][0]).translate(SCALE[c])==target],flush=True)
-            print('control',t,q_pair,c_pair,with_cubic,flush=True)
+                # The unique quadratic direction already covers the quartic block.
+                assert t==7 and q_pair==280 and extra==3 and 280+116<image
+                root = blocks[0][0]
+                assert mul(root,root).translate(SCALE[4])==target
+            else:
+                assert bound(extra-1)+36<image
+            extra_cubic = count-int(with_cubic==image)
+            assert bound(extra_cubic-1)+116<image
             writer.writerow([t,N-image,image,36,normal,normalized,count,rank(blocks[0]),prefix,extra,
-                             with_cubic,q_pair,c_pair])
+                             with_cubic,q_pair,c_pair,extra_cubic])
             print('verified',t,'minimum',count,'extra',extra,flush=True)
     assert all(next(it,None) is None for it in (flags,cuts,raw,trace,normals))
 
