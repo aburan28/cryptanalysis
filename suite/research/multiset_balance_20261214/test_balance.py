@@ -3,6 +3,10 @@ from functools import lru_cache
 from collections import Counter
 import sys
 sys.path.insert(0,str(Path('../multiset_packing_20261214').resolve()))
+import csv
+import unittest
+import tempfile
+import test_packing as parent
 from test_packing import bits, L, S, audit, domains
 
 def certify(tmp,m):
@@ -21,7 +25,7 @@ def certify(tmp,m):
     counts={b:sum(bool(r&b) for r in m) for b in missed}
     total=57*fee+sum(prices.values())+sum((58-counts[b])*v for b,v in missed.items())
     print('Upper budget',total,flush=True)
-    assert total<22000000
+    assert total==21839935<22000000
 
     @lru_cache(None)
     def cost(p,scope):
@@ -45,6 +49,7 @@ def certify(tmp,m):
         return least
 
     assert all(not (r&4331 and r&3860) for r in m)
+    summary={}
     for scope in range(8192):
         h=8-(scope&L).bit_count()
         if h==0 and scope&128 and (scope&S).bit_count()>=4:
@@ -52,6 +57,9 @@ def certify(tmp,m):
         a,b=scope&4331,scope&3860
         charge=base(scope)+cheapest(a,a,4130)+cheapest(b,b,2320)
         assert charge>=1000000*int(h>=2),(scope,charge)
+        if charge<10**9:
+            summary[h]=min(summary.get(h,charge),charge)
+    print('Minimum charges by omitted large fibers',summary)
 
     for name,n in [('low.txt',113891),('high4-128',37356),('high512-128',37551)]:
         least=10**10
@@ -66,9 +74,26 @@ def certify(tmp,m):
         assert count==n and least>=1000000*int(name=='low.txt')
     return total
 
+class BalanceTests(unittest.TestCase):
+    def test_balance(self):
+        if parent.BIN is None:
+            self.skipTest('compile the enumeration helpers using ./replay.sh')
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)
+            (path/'scaled.json').write_bytes(Path('scaled.json').read_bytes())
+            audit(path,parent.BIN/'degree9')
+            with (path/'degrees.csv').open() as f:
+                rows=list(csv.DictReader(f))
+            assert Counter(int(r['degree']) for r in rows)=={10:41,9:16}
+            assert sum(int(r['terms']) for r in rows)==11854
+            points,m=domains()
+            parent.tables(path,points,m)
+            certify(path,m)
+            for name in ['audit.csv','degrees.csv']:
+                self.assertEqual((path/name).read_bytes(),Path(name).read_bytes())
+
+
 if __name__=='__main__':
-    path=Path(sys.argv[1])
-    sites,m=domains()
-    certify(path,m)
-    for sub in sys.argv[2:]:
-        audit(Path(sub),'/tmp/T782-check')
+    if len(sys.argv)==2 and Path(sys.argv[1]).is_dir():
+        parent.BIN=Path(sys.argv.pop(1))
+    unittest.main()

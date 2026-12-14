@@ -1705,6 +1705,24 @@
         "Packing.charge",
         "Packing.forced"
       ]
+    },
+    "suite/research/multiset_balance_20261214/Balance.lean": {
+      "sha256": "c0af361232c91d69e856be83b8a8e93194045d0f976d878e2ddd49d5c0dc70e5",
+      "project_inputs": {
+        "suite/research/multiset_balance_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_balance_20261214/lakefile.toml": "a1b7627f7c44c71ecd2e0a73789f94a6c2d393f2450b4bbbc36789482f8ae92b"
+      },
+      "requested": [
+        "Balance.charge",
+        "Balance.forced",
+        "Balance.lower"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Balance.charge",
+        "Balance.forced",
+        "Balance.lower"
+      ]
     }
   }
 }
