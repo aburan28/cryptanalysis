@@ -125,15 +125,17 @@ def classify(trees, tables, masks, common, packs):
             candidates -= excluded
             print(p, n, len(seen), gap, flush=True)
         used.update(leaves)
-    assert used == set(tables) and len(used) == 103
+    assert used == set(tables) and len(used) == 211
     by_count = defaultdict(set)
     for p, n, f in candidates:
         by_count[p, n].add(f)
     remaining = [p for p in packs if any(q == p for q, _ in by_count)]
     assert set(packs) - set(remaining) == {tuple(sorted([i, j, 14, 16, 17]))
-                                          for i in (0, 1) for j in (8, 19)}
-    assert (len(remaining), len(by_count), len(candidates)) == (23, 44, 226)
-    assert len({(p, f) for p, _, f in candidates}) == 137
+                                          for i in (0, 1) for j in (8, 19)} | {
+                                              (i, 8, *pair, 17) for i in (0, 1)
+                                              for pair in ((9, 14), (15, 16))}
+    assert (len(remaining), len(by_count), len(candidates)) == (19, 40, 206)
+    assert len({(p, f) for p, _, f in candidates}) == 117
     ledger = ["pack,n,lo,hi"]
     for (p, n), values in sorted(by_count.items(), key=lambda v: (len(v[0][0]), v[0])):
         lo, hi = min(values), max(values)
@@ -151,7 +153,7 @@ def test_joint(root):
         assert Path("ledger.csv").read_text() == ledger
         assert Path("remaining.txt").read_text() == remaining
         verify(root, masks, tables, occupied)
-    print("23 common packs, 44 count intervals, 226 triples")
+    print("19 common packs, 40 count intervals, 206 triples")
 
 
 if __name__ == "__main__":
