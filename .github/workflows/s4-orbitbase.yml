@@ -1,0 +1,27 @@
+name: Multiset orbit sums
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'suite/research/s4_orbitbase_20261214/**'
+      - '.github/workflows/s4-orbitbase.yml'
+permissions:
+  contents: read
+jobs:
+  blocks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: suite/research/s4_orbitbase_20261214
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            suite/research/s4_orbitbase_20261214
+            suite/research/s4_powergrid_20261213
+            suite/research/s4_allsets_20261213
+            suite/research/s4_homogeneous_20261213
+      - run: ./replay.sh
