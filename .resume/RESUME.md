@@ -1,77 +1,92 @@
-# Resume: cryptanalysis @ claude/vibrant-wozniak-2z8nfx (symmetry-closure fragility)
+# Resume: cryptanalysis @ research/prime-graeffe-membership-20261214
 
 ## Goal
-Decide whether an index-calculus symmetry fold is **brittle** (a small
-broken fraction costs disproportionately) or **exactly proportional**, so
-that lead design knows whether an approximately symmetric factor base is
-worth anything.  Task line: `docs/ACTIVE.md`, PR #2791.
+Answer the cost question of `LEAD-ICP-shared-coefficient-membership`: is membership of
+*all* roots of a monic polynomial `C` of degree `m` in a Kummer or Dickson tower factor
+base `V = {x in F_p : M_t(x) = c_top}` testable by `t` Graeffe steps in `O(t m^2)` field
+operations, with exact agreement against root-finding and the quotient-ring tower test,
+and does the symbolic (unknown-coefficient) system share the quotient-ring tower's
+degree growth? Prime-field index-calculus workstream, wave 3. Worktree
+`/home/adamburan/work/wt-prime-graeffe-membership-20261214`, branch
+`research/prime-graeffe-membership-20261214`, draft PR
+https://github.com/isogeny-labs/cryptanalysis/pull/2884, Conductor task `T-788`.
 
 ## Lead / hypothesis
-From `HMarcusWH/Riemann-Encabulator-2`, assessed in
-`isogeny-labs/workspace` PR #795
-(`docs/notes/riemann-encabulator-2-20261214/ASSESSMENT.md`): that
-repository pairs an exact linear reduction (ambient dimension
-268,435,456 to rank four) with the control that **one sign flip destroys
-it**.  Preregistered in the module docs:
-
-- **H0 (expected)** value is exactly proportional: `columns = n + 2b` and
-  the relations needed track `columns`.
-- **H1 (the transfer)** the fold is brittle: a small broken fraction
-  costs more than its share.
-- **Kill criterion**: a flat relations-per-column curve kills the lead.
+Lead source: the orchestrator brief for wave 3 of the prime-field IC workstream, and the
+README frozen in `research/prime_field_graeffe_membership_20261214/README.md` (commit
+`ec4cdba21`). The adjacent, already-measured lead
+`research/prime_field_qrs_tower_split_20261213/` (PROTOCOL.md section 2, M1) states the
+native membership test this lead is the cost question for: "All roots of `C` lie in `V`
+iff `C | M_t - c_top` iff the tower `R^(0) = x`, `R^(k+1) = (R^(k))^2 (-2) mod C` ends at
+the constant `c_top`." Hypothesis: the Graeffe transform `G(C)(x^2) = (-1)^m C(x) C(-x)`
+(Kummer step), composed with a Taylor shift `x -> x + 2` (Dickson step), decides the same
+membership in `t` steps and fewer field multiplications, and the two symbolic towers share
+a per-level doubling of total degree in the unknown coefficients.
+Confirms the lead: exact agreement on squarefree inputs plus a lower multiplication count.
+Kills the lead: any disagreement with root-finding on a squarefree input (falsifier F1),
+or a per-step cost whose fitted exponent in `m` falls outside `[1.8, 2.2]` (F2).
+Expected genuine gap: the quotient-ring test is *strictly stronger* -- it also enforces
+squarefreeness (`M_t - c_top` is squarefree), which the Graeffe test does not. Preregistered
+as prediction P2 / falsifier F4.
 
 ## Spec
-- Preregistration (arms, cells, seeds, kill criterion, why the arm is
-  matched and why it has power): module docs of
-  `suite/src/cryptanalysis/ic_framework/symmetry_fragility.rs` and the
-  "fragility arm" block of `.../cm_orbit.rs`.
-- Instrument: `cm_orbit_broken_factor_base` / `CmOrbitBrokenBase`
-  (withholds the orbit relation on a nested, seeded subset of orbits,
-  points unchanged) and `run_fragility_stream` (one shared ordered
-  relation stream replayed into every arm's column map).
-- Runner: `suite/examples/symmetry_fragility.rs`, five pinned `j = 0`
-  cells x three replicate streams.
-- Seed manifest: study `symmetry-fragility/v1`; broken-order stream
-  `broken_orbit_order(orbits, 1)` (splitmix64 Fisher-Yates, shared by
-  every arm so broken sets are nested); relation stream `(a, b)` from
-  `stream_seed` in {7, 8, 9} alone, never from the arm; instances
-  `find_j0_instance(bits, seed)` for (20,11), (24,5), (24,7), (28,3).
-- Sources checked: research-kb and ecdb MCP servers were **not
-  reachable** this session; the prior-art review is a capability map of
-  `/home/user/cryptanalysis` + `/home/user/crypto` only (recorded in the
-  note).  Treat novelty statements as unqualified until the KB is run.
+Protocol: `research/prime_field_graeffe_membership_20261214/PROTOCOL.md` (frozen before any
+measurement). Seeds: `research/prime_field_graeffe_membership_20261214/SEEDS.json`,
+schema `experiment-seeds/v1`, PRNG splitmix64 v1, root
+`5be2ffb044aff8e0beedaefa15c5121a2690038b5ca281cdd1425aa0d2600327`, child streams derived as
+`SHA256("<stream-name>" || root)`.
+Instances (public synthetic toy fixtures, reused from the adjacent lead so the two are
+comparable): K1 Kummer `p = 12289`, `y^2 = x^3 + 3x + 9`, `n = 12143`; D1 Dickson
+`p = 8191`, `y^2 = x^3 + 3x + 2`, `n = 8219`; K3 hold-out Kummer `p = 40961`, `a = 3`,
+`b` and `n` derived by the binary after the freeze commit.
+Arms: `graeffe` (candidate), `qring` (strongest existing native baseline, the adjacent
+lead's test), `rootfind` (Cantor-Zassenhaus + per-root tower), and matched same-target
+negation-map Pollard rho in the same binary and process (context anchor only).
+Cost boundary: exact `F_p` mul / inv / add counters inside the membership call, cold per
+call; factor-base construction reported separately and never netted out.
 
 ## State
-- Builder + harness land with 5 module tests, all passing; clippy clean
-  on both touched files.
-- Controls: `broken = 0` is byte-identical to `cm-orbit` (A/A);
-  `broken = n` is the unfolded baseline; the **positive control**
-  (`overfolded_factor_base`, two orbits wrongly merged) was detected in
-  **15/15** runs (0 correct), so the metric can see a damaged fold.
-- Sound arms: **87/87** pinned the target and **all recovered the
-  planted logarithm**, 0 inconsistent.
-- Measured outcome (medians over 3 replicates, ratio of measured to the
-  linear interpolation between the folded and unfolded endpoints):
-  - one logarithm (`relations_to_pin`): **19/19 below 1**, median
-    **0.756** -> sub-proportional, the fold is robust.
-  - all factor-base logarithms (`relations_to_full_rank`): **18/19 above
-    1**, median **1.340**, max 1.849 -> super-proportional.
-  - Both H0 and H1 refuted; the direction depends on which cost is meant.
-- `[pcc:unverified]`: no validator replay yet.
-
-## Deviations / blockers
-- **Resume checkpoint was written after the first two sweep runs, not
-  before** (AGENTS.md "Resume checkpoints in S3 before every run").
-  Recorded rather than hidden; the runs are reproducible from the frozen
-  seeds above.
-- research-kb / ecdb unavailable (above).
-- No `bench.record/v1`: this is a structural relation-count measurement
-  with no timing or speed claim, so no `benchmarks/` row is proposed.
+Protocol and seeds frozen and committed (this checkpoint accompanies that commit).
+Conductor `T-788` claimed, scope `dir:research/prime_field_graeffe_membership_20261214`
+write_exclusive, PR #2884 linked. `git config core.hooksPath .githooks` enabled.
+No measurement has been taken yet: no cell has been run, no counters exist, every number
+owed by this lead is still unmeasured. Nothing is half-built beyond the frozen documents.
+Raw output, once produced, lands in
+`research/prime_field_graeffe_membership_20261214/data/` (per-cell JSONL) and
+`results-summary.json`, with bytes over the policy threshold pushed to the private store
+`isogeny-labs/artifacts` (S3 is not to be relied on, owner direction 2026-12-14).
 
 ## Next steps
-1. Mechanism test: the extra cost should track the broken orbits the
-   pinning sub-system actually touches, not the number broken.
-2. The sparse / small-field regime (binary-field IC, F_2 linear algebra,
-   2-core and peeling), where a genuine threshold is plausible; this
-   prime-field panel cannot see one.
-3. Independent validator replay for a pcc claim id.
+1. Build the standalone zero-dependency crate (no measurement yet):
+   `cd /home/adamburan/work/wt-prime-graeffe-membership-20261214/research/prime_field_graeffe_membership_20261214/native/graeffe-membership && cargo test --release && cargo clippy --all-targets -- -D warnings`
+2. Run the frozen panel (single thread, pinned, 4 GiB cap):
+   `cd /home/adamburan/work/wt-prime-graeffe-membership-20261214/research/prime_field_graeffe_membership_20261214 && taskset -c 22 ./native/graeffe-membership/target/release/graeffe-membership run --protocol PROTOCOL.md --seeds SEEDS.json --out data`
+3. Symbolic degree-growth levels and the secondary msolve cells, same binary,
+   `--stage symbolic` and `--stage msolve` (msolve 0.9.4 at `/usr/bin/msolve`, 60 s timeout).
+4. Emit `results-summary.json`, `report.svg`, `report.pdf` from the binary (`--stage report`).
+5. Lean: `research/prime_field_graeffe_membership_20261214/lean/` (core Lean 4 only,
+   toolchain `leanprover/lean4:v4.35.0`), `lake build`, `#print axioms` receipt, 0 sorry.
+6. REPORT.md, session-log entry, artifacts-store push, then `gh pr ready 2884` and
+   `gh pr merge 2884 --auto --merge`, then track to merge and `conductor task done T-788`.
+
+## Runs in flight
+none
+
+## Stop and success conditions
+Budget: single thread on CPU 22 only (never CPUs 0-3 / 32-35), under 4 GiB RSS, msolve
+timeout 60 s per call, symbolic level timeout 120 s; censored cells are kept and reported,
+never dropped or rerun for a better number.
+Success: every registered cell run or censored, with the preregistered predictions P1-P5
+each resolved by measurement and the decision recorded as positive /
+negative-for-this-protocol / obstructed / inconclusive.
+Failure (lead dies): falsifier F1 -- any `graeffe` vs `rootfind` disagreement on a
+squarefree input. Other falsifiers F2-F4 close individual predictions, not the lead.
+Stop rule: no cell is added to the panel after outcomes are seen; no seed is rerolled.
+
+## Open questions
+Whether the quotient-ring test's extra strength (it rejects repeated abscissae for free)
+is worth more to the index-calculus pipeline than the Graeffe test's lower multiplication
+count, since the adjacent lead relies on exactly that squarefreeness to kill the `m!`
+root-ordering multiplicity. The membership test is one inner step of relation collection:
+no end-to-end or sub-rho claim follows from any ratio measured here, and no `PCC-*` id is
+minted (no coordinate-input evaluator is built).
