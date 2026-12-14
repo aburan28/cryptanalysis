@@ -15,4 +15,4 @@ mkdir "$d"
 (cd "$d";sha256sum *.bin *.sel > tables.sha256)
 "${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra verify.cpp -o "$d/verify"
 "${compute[@]}" python3 -B test_grid_generators.py "$d"
-for file in tables.sha256 profile.csv summary.csv;do diff -u "$file" "$d/$file";done
+for file in tables.sha256 profile.csv summary.csv selection.csv;do diff -u "$file" "$d/$file";done
