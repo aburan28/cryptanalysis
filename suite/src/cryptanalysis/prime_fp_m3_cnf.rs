@@ -370,6 +370,157 @@ impl CnfBuilder {
     }
 }
 
+// ---------------------------------------------------------------------------
+// F_p arithmetic circuits (modular add/neg/sub, schoolbook mul + restoring
+// reduction) — the named components of the pure-CNF cost control.
+// ---------------------------------------------------------------------------
+
+impl CnfBuilder {
+    /// Constant word -> fresh bit variables (TRUE/FALSE per bit).
+    pub fn const_bits(&mut self, value: u64, w: usize) -> Vec<i64> {
+        (0..w).map(|i| {
+            if (value >> i) & 1 == 1 {
+                self.const_true()
+            } else {
+                self.const_false()
+            }
+        }).collect()
+    }
+
+    /// (x + y) mod p for w-bit words x, y < p.
+    pub fn add_mod(&mut self, x: &[i64], y: &[i64], p: &[i64]) -> Vec<i64> {
+        let (s, carry) = self.ripple_add(x, y);
+        // x + y < 2p < 2^(w+1): subtract p exactly when x + y >= p, i.e.
+        // carry out (x+y >= 2^w > p) or s >= p
+        let ge = self.ge_u(&s, p);
+        let sub_needed = self.or2(carry, ge);
+        let (s_minus_p, _borrow) = self.ripple_sub(&s, p);
+        (0..x.len()).map(|i| self.ite(sub_needed, s_minus_p[i], s[i])).collect()
+    }
+
+    /// (p - y) mod p for a w-bit y < p.
+    pub fn neg_mod(&mut self, y: &[i64], p: &[i64]) -> Vec<i64> {
+        let (raw, _borrow) = self.ripple_sub(p, y);
+        // raw in [1, p]; raw == p only when y == 0 -> reduce to 0
+        let ge = self.ge_u(&raw, p);
+        let (raw_minus_p, _borrow2) = self.ripple_sub(&raw, p);
+        (0..p.len()).map(|i| self.ite(ge, raw_minus_p[i], raw[i])).collect()
+    }
+
+    /// (x - y) mod p.
+    pub fn sub_mod(&mut self, x: &[i64], y: &[i64], p: &[i64]) -> Vec<i64> {
+        let ny = self.neg_mod(y, p);
+        self.add_mod(x, &ny, p)
+    }
+
+    /// Column reduction: pairwise full adders; returns the column's sum bit
+    /// and the carry bits (each going to the next column).
+    fn reduce_column(&mut self, vals: &mut Vec<i64>) -> (i64, Vec<i64>) {
+        let mut carries = Vec::new();
+        let mut cur = std::mem::take(vals);
+        while cur.len() > 1 {
+            let mut next = Vec::new();
+            let mut i = 0;
+            while i + 1 < cur.len() {
+                let zero = self.const_false();
+                let (s, c) = self.full_adder(cur[i], cur[i + 1], zero);
+                next.push(s);
+                carries.push(c);
+                i += 2;
+            }
+            if i < cur.len() {
+                next.push(cur[i]);
+            }
+            cur = next;
+        }
+        debug_assert_eq!(cur.len(), 1);
+        (cur[0], carries)
+    }
+
+    /// Schoolbook partial-product multiplier: x * y as 2w bits (LSB-first).
+    pub fn schoolbook_mul(&mut self, x: &[i64], y: &[i64]) -> Vec<i64> {
+        let w = x.len();
+        assert_eq!(w, y.len());
+        let mut cols: Vec<Vec<i64>> = vec![Vec::new(); 2 * w];
+        for i in 0..w {
+            for j in 0..w {
+                let pp = self.and2(x[i], y[j]);
+                self.counts.record(GateKind::SchoolbookPartialProduct);
+                cols[i + j].push(pp);
+            }
+        }
+        let mut carry_in: Vec<i64> = Vec::new();
+        let mut result = Vec::with_capacity(2 * w);
+        for k in 0..2 * w {
+            let mut vals = std::mem::take(&mut carry_in);
+            vals.append(&mut cols[k]);
+            let (bit, outs) = self.reduce_column(&mut vals);
+            result.push(bit);
+            carry_in = outs;
+        }
+        result
+    }
+
+    /// Restoring shift-subtract reduction: z (2w bits) mod p (w bits), w bits.
+    pub fn restoring_reduce(&mut self, z: &[i64], p: &[i64]) -> Vec<i64> {
+        let zw = z.len();
+        let pw = p.len();
+        assert_eq!(zw, 2 * pw);
+        // remainder register: pw+1 bits (r < 2p <= 2^(w+1) before reduction)
+        let mut r: Vec<i64> = vec![self.const_false(); pw + 1];
+        // p zero-extended to pw+1 bits: the pad bit goes on the MSB end
+        let p_w1: Vec<i64> = p.iter().copied()
+            .chain(std::iter::once(self.const_false()))
+            .collect();
+        for i in (0..zw).rev() {
+            // r = (r << 1) | z[i]
+            let mut shifted: Vec<i64> = Vec::with_capacity(pw + 1);
+            shifted.push(z[i]);
+            for j in 0..pw {
+                shifted.push(r[j]);
+            }
+            r = shifted;
+            // if r >= p: r -= p
+            let ge = self.ge_u(&r, &p_w1);
+            let (r_minus_p, _borrow3) = self.ripple_sub(&r, &p_w1);
+            let mut new_r = Vec::with_capacity(pw + 1);
+            for j in 0..pw + 1 {
+                new_r.push(self.ite(ge, r_minus_p[j], r[j]));
+            }
+            r = new_r;
+            self.counts.record(GateKind::RestoringStep);
+        }
+        r[..pw].to_vec()
+    }
+
+    /// (x * y) mod p for w-bit words.
+    pub fn mul_mod(&mut self, x: &[i64], y: &[i64], p: &[i64]) -> Vec<i64> {
+        let product = self.schoolbook_mul(x, y);
+        self.restoring_reduce(&product, p)
+    }
+
+    /// x^2 mod p.
+    pub fn sqr_mod(&mut self, x: &[i64], p: &[i64]) -> Vec<i64> {
+        self.mul_mod(x, x, p)
+    }
+
+    /// Bitwise equality clauses between two equal-width bit vectors.
+    pub fn eq_word(&mut self, a: &[i64], b: &[i64]) {
+        assert_eq!(a.len(), b.len());
+        for i in 0..a.len() {
+            self.add_clause(&[-a[i], b[i]]);
+            self.add_clause(&[a[i], -b[i]]);
+        }
+    }
+
+    /// Force a bit vector to zero (unit clauses).
+    pub fn zero_word(&mut self, a: &[i64]) {
+        for &v in a {
+            self.add_clause(&[-v]);
+        }
+    }
+}
+
 /// Receipt for the builder: the protocol's "actual gate, variable, clause and
 /// byte counts" (bytes = serialized DIMACS size, filled by the exporter).
 pub fn builder_receipt(builder: &CnfBuilder) -> Value {
@@ -566,6 +717,43 @@ mod tests {
         }
     }
 
+    /// F_p arithmetic circuits (add_mod, mul_mod/schoolbook+restoring,
+    /// sub_mod, neg_mod) exhaustively against u64 modular arithmetic at p=7.
+    #[test]
+    fn fp_arithmetic_circuits_match_u64() {
+        let p = 7u64;
+        let w = 3usize;
+        let mut b = CnfBuilder::new();
+        let x: Vec<i64> = (0..w).map(|_| b.new_var()).collect();
+        let y: Vec<i64> = (0..w).map(|_| b.new_var()).collect();
+        let p_var: Vec<i64> = b.const_bits(p, w);
+        let sum = b.add_mod(&x, &y, &p_var);
+        let prod = b.mul_mod(&x, &y, &p_var);
+        let diff = b.sub_mod(&x, &y, &p_var);
+        let neg = b.neg_mod(&y, &p_var);
+        for xi in 0..p {
+            for yi in 0..p {
+                let mut assign: Vec<(i64, bool)> = Vec::new();
+                for i in 0..w {
+                    assign.push((x[i], (xi >> i) & 1 == 1));
+                    assign.push((y[i], (yi >> i) & 1 == 1));
+                }
+                let vals = b.evaluate(&assign)
+                    .unwrap_or_else(|| panic!("circuit inconsistent at x={xi} y={yi}"));
+                for i in 0..w {
+                    assert_eq!(vals[&sum[i]], ((xi + yi) % p >> i) & 1 == 1,
+                               "add_mod x={xi} y={yi} bit={i}");
+                    assert_eq!(vals[&prod[i]], ((xi * yi) % p >> i) & 1 == 1,
+                               "mul_mod x={xi} y={yi} bit={i}");
+                    assert_eq!(vals[&diff[i]], ((xi + p - yi) % p >> i) & 1 == 1,
+                               "sub_mod x={xi} y={yi} bit={i}");
+                    assert_eq!(vals[&neg[i]], ((p - yi) % p >> i) & 1 == 1,
+                               "neg_mod y={yi} bit={i}");
+                }
+            }
+        }
+    }
+
     /// One-hot mux over constants (selecting each candidate in turn, and
     /// rejecting a wrong output bit).
     #[test]
@@ -594,7 +782,7 @@ mod tests {
             assert!(b.check_assignment(&correct), "mux correct assignment j={j}");
             for i in 0..w {
                 let mut flipped = correct.clone();
-                for (k, entry) in flipped.iter_mut().enumerate() {
+                for entry in flipped.iter_mut() {
                     if entry.0 == out[i] {
                         entry.1 = !entry.1;
                     }
@@ -605,3 +793,4 @@ mod tests {
         }
     }
 }
+
