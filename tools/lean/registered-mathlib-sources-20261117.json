@@ -771,6 +771,98 @@
         "Macaulay.deficiency",
         "Macaulay.layers"
       ]
+    },
+    "suite/research/s4_nine_20261213/Nine.lean": {
+      "sha256": "835f159b5f23c72986f0b0dcdde5a9ae982a9672a57bf9eea87ab81a43b66d33",
+      "project_inputs": {
+        "suite/research/s4_nine_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_nine_20261213/lakefile.toml": "9736d1b86f426ccc28398b23deb7a3ecd7b5bdf3b7f4e62e66498f2a4884022a"
+      },
+      "requested": [
+        "Nine.lower",
+        "Nine.margin"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Nine.lower",
+        "Nine.margin"
+      ]
+    },
+    "suite/research/s4_qmin_20261213/Qmin.lean": {
+      "sha256": "e2d82e07e50c177502ec611d5f86924a451f39c74e88beba66b2857724faa497",
+      "project_inputs": {
+        "suite/research/s4_qmin_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_qmin_20261213/lakefile.toml": "63d3b765f9caff6713d01d543e5aa38541b694c010a274a79023c62cca94341b"
+      },
+      "requested": [
+        "Qmin.capacity",
+        "Qmin.restriction",
+        "Qmin.forced"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Qmin.capacity",
+        "Qmin.restriction",
+        "Qmin.forced"
+      ]
+    },
+    "suite/research/s4_qbudget_20261213/Qbudget.lean": {
+      "sha256": "c779ce63d13b1658c06456abdb2d0f53e63717004644f049aceb809456969b1e",
+      "project_inputs": {
+        "suite/research/s4_qbudget_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_qbudget_20261213/lakefile.toml": "ab7759d851c0b857f500e27d20a39dfb9ddeb49249bf534d8421ee4ef655ecbd"
+      },
+      "requested": [
+        "Qbudget.frontier",
+        "Qbudget.linear",
+        "Qbudget.monotone",
+        "Qbudget.equations"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Qbudget.frontier",
+        "Qbudget.linear",
+        "Qbudget.monotone",
+        "Qbudget.equations"
+      ]
+    },
+    "suite/research/s4_affine_20261213/AffineSpan.lean": {
+      "sha256": "81b1edee054d2a761f6d2299ef1a594cf549e33e3ccddfa0e85d56906b6ab0cd",
+      "project_inputs": {
+        "suite/research/s4_affine_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_affine_20261213/lakefile.toml": "706b98235515bd5d4afae73acb92b19107252f5c350b65f9ca02204fa11747a0"
+      },
+      "requested": [
+        "AffineSpan.once",
+        "AffineSpan.low",
+        "AffineSpan.stable",
+        "AffineSpan.obstruction"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "AffineSpan.once",
+        "AffineSpan.low",
+        "AffineSpan.stable",
+        "AffineSpan.obstruction"
+      ]
+    },
+    "suite/research/s4_blocks_20261213/MonomialBlocks.lean": {
+      "sha256": "bf7a8c2fa474a9def97fa75103c94a05c942def0de5ac66186439fd6bc6b8b2c",
+      "project_inputs": {
+        "suite/research/s4_blocks_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_blocks_20261213/lakefile.toml": "082375a5ca4230712fb6bc81d7aa9d594cc0d8c83280702aa7aae7809187f550"
+      },
+      "requested": [
+        "MonomialBlocks.collapse",
+        "MonomialBlocks.shift",
+        "MonomialBlocks.rank"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "MonomialBlocks.collapse",
+        "MonomialBlocks.shift",
+        "MonomialBlocks.rank"
+      ]
     }
   }
 }
