@@ -44,3 +44,8 @@ retain complete presentation on failure. Matched costs charge
 the chosen row combinations, with fixed code and coefficient
 lookup. Count discovery and certificate work separately from
 symbolic construction as before. No randomization.
+
+Four n=43 inputs missed every codimension-one projection on the
+first graph. Retest them with the first seven pure squares of code
+80. Record results for all 891 in the updated panel and retain
+the initial projection log and construction digests for replay.

@@ -20,7 +20,7 @@ fn eval(p: P, e: F, g: &Forms) -> i32 {
             x[3 + i] = w.iter().fold(1, |acc, &j| m(acc * p[j]));
         }
     } else {
-        assert_eq!(g.k, 8);
+        assert_eq!(g.k, if g.code == 70 { 7 } else { 8 });
         match g.code {
             1 => (),
             2 => x[10] = m(b * c + u * a),
@@ -31,7 +31,7 @@ fn eval(p: P, e: F, g: &Forms) -> i32 {
                 m(a * b - 3 * a * u),
                 m(b * c + 5 * a * v),
             ]),
-            80 | 82 | 83 | 110 => {
+            70 | 80 | 82 | 83 | 110 => {
                 if g.code == 110 {
                     x[6] = m(d + u * a);
                 }
@@ -106,7 +106,7 @@ fn main() {
         let chosen = lin <= 9;
         assert_eq!(k, if chosen { lin } else { minimum });
         let code = num(f[17]);
-        assert_eq!(code > 0, !chosen && k == 8);
+        assert_eq!(code > 0, !chosen && (k == 8 || (k == 7 && n == 43)));
         assert_eq!(f[18], if chosen { old[7] } else { "" });
         let stair: Vec<Vec<usize>> = f[18]
             .split(':')

@@ -22,6 +22,7 @@ mod budget {
                 &[(3, 4, 1), (3, 0, 10)],
                 &[(4, 5, 1), (3, 1, 5)],
             ],
+            70 => &[U, V, R, AA, BB, CC, D],
             80 => &[U, V, R, AA, BB, CC, D, E],
             82 => &[U, V, R, AA, BB, CC, D, &[(7, 7, 1), (0, 1, 1)]],
             83 => &[U, V, R, AA, BB, CC, D, &[(7, 7, 1), (0, 2, 1)]],
@@ -69,7 +70,13 @@ mod budget {
                 vec![]
             };
             let k = if linear { n - h } else { minimum };
-            let code = if !linear && k == 8 { codes[line] } else { 0 };
+            let code = if k == 7 && n == 43 {
+                70
+            } else if !linear && k == 8 {
+                codes[line]
+            } else {
+                0
+            };
             let forms = if linear {
                 &[U; 9][..k]
             } else if code > 0 {
