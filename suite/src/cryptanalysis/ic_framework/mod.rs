@@ -68,6 +68,7 @@ pub mod binary_subtract;
 pub mod chain_sat;
 pub mod elliptic_code_decoding;
 pub mod elliptic_log;
+pub mod sembin_coset_typing;
 pub mod hashed;
 pub mod lift_bounded;
 pub mod linalg;

@@ -1,0 +1,5 @@
+# Full relation-level and per-instance records: exceeds the 1 MiB Git policy;
+# S3 push deferred (invalid host credentials, see REPORT.md). Reproducible
+# from the frozen seeds and the exact commands in REPORT.md; the committed
+# summary carries per-cell counts and SHA-256 digests.
+measurements-*.json
