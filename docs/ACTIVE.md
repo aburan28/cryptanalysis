@@ -2,6 +2,10 @@
 
 ## Active items
 - [x] Prime-field m3 CDCL(T) continuation lead 1 (production typed IR + canonical generator): typed canonical-IR parse/type-check/byte-identical emit bound to the protocol predicate; deterministic seeded generator for natural/planted/exact-UNSAT classes; disclosed fixture census driven through the propagator + independent ground truth (OpenCode, started 2026-12-13, branch opencode/fp-m3-typed-ir-20261213, PR #2762)
+- [x] Sharp S₄ quadratic row count via cubic associators (Codex, started 2026-12-13, branch research/s4-associators-20261213, PR #2844)
+- [x] Uniform S₄ lifts on every nonempty F13 subset (Codex, started 2026-12-13, branch research/s4-allsets-20261213, PR #2842)
+- [x] Homogeneous S₄ emission and matched sparse costs (Codex, started 2026-12-13, branch research/s4-homogeneous-20261213, PR #2840)
+- [x] Generalize S₄ pair regularity and closure to widths 12 and 13 (Codex, started 2026-12-13, branch research/s4-widepair-20261213, PR #2835)
 - [x] Structured S₄ elimination (Codex, started 2026-12-13, branch research/s4-reduce-20261213, PR #2832)
 - [x] Hasse grid width cap over F₁₇: spanning to w=p, deficit growth at widths 18-20 (OpenCode, started 2026-12-13, branch research/s4-fieldcap-20261213, PR #2820)
 - [x] Test input-only S₄ regularity two (Codex, started 2026-12-13, branch research/s4-pair-20261213, PR #2831)
