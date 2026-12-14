@@ -98,10 +98,10 @@ implementation leads in order:
 
 1. **Production `F_p` trail theory.** *Dev-scale trail theory landed
    2026-12-13 (PR #2756); typed IR + seeded generator + disclosed census
-   landed 2026-12-13 (PR #2762).* Remaining for this lead: the checked
-   Boolean-plus-theory UNSAT proof-log machinery and the freeze-time
-   production wiring (protocol-hash seed derivation replacing the recorded
-   dev seed, immutable held-out manifest, runtime/memory preflight).
+   landed 2026-12-13 (PR #2762); checked Boolean+theory UNSAT proof-log
+   machinery landed 2026-12-13 (PR #2764).* Remaining for this lead: the
+   freeze-time production wiring (protocol-hash seed derivation replacing the
+   recorded dev seed, immutable held-out manifest, runtime/memory preflight).
 2. **Compact selector equivalence.** After the initial exporter exists, build a
    binary or lazy multi-valued selector that projects to the identical signed
    model set. Compare it with Sinz one-hot on every development cell, then
@@ -122,6 +122,10 @@ the representation ceiling and remains distinct from a solver-exponent result.
   fixtures, mutation controls, sanitizer-clean).
 - 2026-12-13: typed canonical IR + seeded 3-class generator + disclosed
   18-instance census landed (PR #2762; all instances agree with the
-  independent exhaustive ground truth). The problem remains open for the
-  UNSAT proof logs, canonical exporters, stage instrumentation and frozen
-  analysis/power gaps.
+  independent exhaustive ground truth).
+- 2026-12-13: checked Boolean+theory UNSAT proof-log machinery landed
+  (PR #2764; text DRAT + structured lemma log + extended-CNF dump; drat-trim
+  offline verification; independent Rust lemma replay; proof/lemma mutation
+  controls; three UNSAT fixtures, overall PASS). The problem remains open for
+  the freeze-time production wiring, canonical exporters, stage
+  instrumentation and frozen analysis/power gaps.
