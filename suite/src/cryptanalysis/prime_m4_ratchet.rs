@@ -4505,7 +4505,7 @@ pub fn run_qq_stage_profile(
                     let (g_res, gcd_fops) =
                         with_field_op_counting(|| upoly_pseudogcd(c_eps, d_eps, p, &mut book));
                     tot.gcd_ops += LocalField::from_f4(gcd_fops).charged_field_ops();
-                    tot.euclid_steps += (book.univariate_gcd_steps - steps_before) as u64;
+                    tot.euclid_steps += book.univariate_gcd_steps - steps_before;
                     let g = g_res?;
                     if g.len() > 1 {
                         tot.nontrivial_gcds += 1;
