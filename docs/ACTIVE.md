@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Sharp cubic row counts for ambient graphs (Codex, started 2026-12-14, branch research/multiset-enrich-20261214, PR pending)
 - [x] Degree falls and torsion on ambient cubic bases (Codex, started 2026-12-14, branch research/multiset-falls-20261214, PR #2863)
 - [x] Ambient cubic basis before summation constraints (Codex, started 2026-12-14, branch research/multiset-ambient-20261214, PR #2862)
 - [x] Local monomial frames for quadratic graphs (Codex, started 2026-12-14, branch research/multiset-localized-20261214, PR #2861)
