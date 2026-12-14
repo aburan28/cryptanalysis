@@ -252,3 +252,74 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod diagnose_equal_z {
+    use super::*;
+    use crate::phase::{cubic_bohr_order, plant_graded, quad_bohr_true_order};
+    use crate::families::Rng;
+
+    /// Why did `ext-thresholds.csv` report the same theta=1 z for families (b) and (c) at
+    /// N = 65983, |A| = 26? Print both sets and both U^3 values so the answer is on the record.
+    #[test]
+    fn report_b_and_c_at_65983() {
+        let n = 65983usize;
+        let size = 26usize;
+        let mut r = Rng(1);
+        let b = plant_graded(n, size, &quad_bohr_true_order(n, size / 2, 17, 5), 16, &mut r);
+        let c = plant_graded(n, size, &cubic_bohr_order(n, size / 2, 17), 16, &mut r);
+        let mut sp = Sparse::new(n);
+        let ub = sp.u3(&b);
+        let uc = sp.u3(&c);
+        println!("quadBohrTrue set = {:?}", b);
+        println!("cubic        set = {:?}", c);
+        println!("U3(b) = {:e}   U3(c) = {:e}   equal = {}", ub, uc, ub == uc);
+        assert_ne!(b, c, "sets must differ");
+    }
+}
+
+#[cfg(test)]
+mod diagnose_null_spread {
+    use super::*;
+    use crate::families::{random_neg_closed, Rng};
+    use crate::phase::{cubic_bohr_order, plant_graded, quad_bohr_true_order, quad_bohr_order};
+
+    /// Print the null distribution and the three planted values at the suspicious cell.
+    #[test]
+    fn null_vs_planted_at_65983() {
+        let n = 65983usize;
+        let size = 26usize;
+        let mut sp = Sparse::new(n);
+        let mut rng = Rng::from_label("104453410d961e4be71ac74531d69753", "ext_null/N65983/b0.30");
+        let mut v: Vec<f64> = Vec::new();
+        for _ in 0..40 {
+            let a = random_neg_closed(n, size, &mut rng);
+            v.push(sp.u3(&a));
+        }
+        let m = v.iter().sum::<f64>() / 40.0;
+        let sd = (v.iter().map(|x| (x - m) * (x - m)).sum::<f64>() / 39.0).sqrt();
+        v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        println!("null mean {:e} sd {:e} min {:e} max {:e}", m, sd, v[0], v[39]);
+        let mut r = Rng(1);
+        for (name, ord) in [
+            ("a quadInterval", quad_bohr_order(n, size / 2)),
+            ("b quadBohrTrue", quad_bohr_true_order(n, size / 2, 17, 5)),
+            ("c cubic", cubic_bohr_order(n, size / 2, 17)),
+        ] {
+            let a = plant_graded(n, size, &ord, 16, &mut r);
+            let u = sp.u3(&a);
+            println!("{}: U3 = {:e}  z = {:.4}", name, u, (u - m) / sd);
+        }
+        // a deliberately structured set: an arithmetic progression (should be U^3-large)
+        let ap: Vec<usize> = {
+            let mut s: Vec<usize> = (1..=13).map(|i| i * 7 % n).collect();
+            let neg: Vec<usize> = s.iter().map(|&k| n - k).collect();
+            s.extend(neg);
+            s.sort_unstable();
+            s.dedup();
+            s
+        };
+        let u = sp.u3(&ap);
+        println!("AP(7): |A|={} U3 = {:e}  z = {:.4}", ap.len(), u, (u - m) / sd);
+    }
+}

@@ -817,6 +817,59 @@ fn cmd_extpower(dir: &str, out: &str) {
     print!("{}", log);
 }
 
+/// Degeneracy diagnostic, derived from the committed `ext-nulls.csv`: in the low-density cells the
+/// sparse `U^3` is a DISCRETE statistic taking very few attainable values, so a `z >= 3` there means
+/// "one more additive coincidence than the typical null", not quadratic structure. Any cell whose
+/// null takes few distinct values has an uncalibrated z-rule and its `rho_min` is not interpretable.
+fn cmd_diagnose(dir: &str) {
+    let txt = fs::read_to_string(format!("{}/ext-nulls.csv", dir)).expect("ext-nulls.csv");
+    let mut by_cell: BTreeMap<(u64, usize, String, usize), Vec<f64>> = BTreeMap::new();
+    for l in txt.lines().skip(1).filter(|l| !l.trim().is_empty()) {
+        let f: Vec<&str> = l.split(',').collect();
+        by_cell
+            .entry((f[0].parse().unwrap(), f[1].parse().unwrap(), f[2].to_string(), f[3].parse().unwrap()))
+            .or_default()
+            .push(f[5].parse().unwrap());
+    }
+    let mut out = String::from("p,N,beta,size,draws,distinct_null_values,null_mean,null_sd,null_cv,verdict\n");
+    for ((p, n, beta, size), v) in &by_cell {
+        let mut s: Vec<f64> = v.clone();
+        s.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        let mut distinct = 1usize;
+        for i in 1..s.len() {
+            // relative tolerance: two values are the same attainable level if they agree to 1e-9
+            if (s[i] - s[i - 1]).abs() > 1e-9 * s[i].abs().max(1e-300) {
+                distinct += 1;
+            }
+        }
+        let (m, sd) = mean_sd(v);
+        let cv = sd / m.abs().max(1e-300);
+        let verdict = if distinct <= 3 {
+            "DEGENERATE-z-rule-uncalibrated"
+        } else if distinct <= 8 {
+            "coarse"
+        } else {
+            "ok"
+        };
+        let _ = writeln!(
+            out,
+            "{},{},{},{},{},{},{:e},{:e},{:.6},{}",
+            p,
+            n,
+            beta,
+            size,
+            v.len(),
+            distinct,
+            m,
+            sd,
+            cv,
+            verdict
+        );
+    }
+    fs::write(format!("{}/ext-degeneracy.csv", dir), &out).unwrap();
+    print!("{}", out);
+}
+
 fn cmd_calibrate() {
     for n in [1291usize, 2027, 3407, 4027, 8219] {
         let mut g = Gowers::new(n);
@@ -913,6 +966,7 @@ fn main() {
         }
         "locate" => cmd_locate(&dir),
         "svg" => cmd_svg(&dir),
+        "diagnose" => cmd_diagnose(&dir),
         "extpower" => {
             let out = arg("--out", &dir);
             cmd_extpower(&dir, &out);

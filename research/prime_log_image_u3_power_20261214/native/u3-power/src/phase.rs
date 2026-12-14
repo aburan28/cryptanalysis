@@ -358,3 +358,29 @@ mod extra_family_tests {
         assert_eq!(cu.len(), size);
     }
 }
+
+#[cfg(test)]
+mod family_collision_check {
+    use super::*;
+
+    /// The three planted families must stay distinct at the extension-panel cells too.
+    /// Added after `ext-thresholds.csv` showed an identical theta=1 z for families (b) and (c)
+    /// at N = 65983, beta = 0.30: this test says whether that is a genuine set collision.
+    #[test]
+    fn families_distinct_at_extension_cells() {
+        for &(n, take) in &[(2053usize, 8usize), (8219, 8), (65983, 13), (262027, 21), (1047667, 32)] {
+            let a = quad_bohr_order(n, take);
+            let b = quad_bohr_true_order(n, take, 17, 5);
+            let c = cubic_bohr_order(n, take, 17);
+            let mut sa = a.clone();
+            let mut sb = b.clone();
+            let mut sc = c.clone();
+            sa.sort_unstable();
+            sb.sort_unstable();
+            sc.sort_unstable();
+            assert_ne!(sa, sb, "families (a),(b) collide at N={} take={}", n, take);
+            assert_ne!(sb, sc, "families (b),(c) collide at N={} take={}: {:?}", n, take, sb);
+            assert_ne!(sa, sc, "families (a),(c) collide at N={} take={}", n, take);
+        }
+    }
+}
