@@ -152,6 +152,7 @@ int main(int argc, char **argv)
     assert(argc == 2);
     string dir = argv[1];
     Algebra A(dir + "/draw7.bin");
+    ofstream normal(dir + "/normal.bin", ios::binary);
     ifstream raw(dir + "/quartics.bin", ios::binary);
     ofstream cert(dir + "/flag.bin", ios::binary), cuts(dir + "/cuts.bin", ios::binary),
         trace(dir + "/search.csv");
@@ -159,6 +160,9 @@ int main(int argc, char **argv)
     cout << "t,rank,linear,quadratic,cubic,fourth,baseline,deficit,count,quads,trial,terms\n";
     for (int t = 0; t < 13; t++) {
         auto q = A.quartic(raw);
+        assert(any_of(q.begin() + 36, q.begin() + 116, [](int x) { return x != 0; }));
+        assert(all_of(q.begin() + 116, q.end(), [](int x) { return x == 0; }));
+        emit(normal, q);
         auto products = A.products(q, 5);
         Span ideal;
         int base = 0;

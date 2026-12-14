@@ -110,10 +110,12 @@ def audit(dest):
     flags = chunks(dest/'flag.bin')
     cuts = chunks(dest/'cuts.bin')
     raw = chunks(dest/'quartics.bin',35)
+    normals = chunks(dest/'normal.bin')
+    print('quartic space',rank(basis[:116]+[bytes(unpack('<455H',p.to_bytes(2*N,'little'))) for p in mono]),flush=True)
     trace = iter(read(dest/'search.csv'))
     with (dest/'audit.csv').open('w') as out:
         writer = csv.writer(out,lineterminator='\n')
-        writer.writerow('t sites image baseline normal normalized count first_rank with_quartic extra'.split())
+        writer.writerow('t sites image baseline normal normalized count first_rank with_quartic extra with_cubic q_pair c_pair'.split())
         for t,row in zip(range(13),read(dest/'results.csv'),strict=True):
             meta = {k:int(v) for k,v in row.items()}
             target = bytes(sylvester(p,t) for p in sites)
@@ -121,7 +123,9 @@ def audit(dest):
             assert any(q[20:]) and combine(q,mono)==target
             normal = next(d for d in (2,3,4) if rank(basis[:H[d]]+[target])==H[d])
             normalized = rank(mul(target,v) for v in basis[:H[6-normal]])
-            print('normal',t,normal,normalized,flush=True)
+            a = next(normals)
+            assert not any(a[116:]) and combine(a,values)==target
+            assert normal==3 and normalized==116
             image = N-target.count(0)
             baseline = [mul(target,v) for v in basis[:36]]
             assert rank(baseline)==meta['baseline']==36
@@ -164,10 +168,17 @@ def audit(dest):
             assert terms==meta['terms']
             prefix = rank(baseline+[v for b in blocks[:-1] for v in b])
             extra = count-int(prefix==image)
-            print("prefix",t,prefix,bound(extra-1)+36,image,flush=True)
-            writer.writerow([t,N-image,image,36,normal,normalized,count,rank(blocks[0]),prefix,extra])
+            alt = [mul(target,u) for u in basis[:116]]
+            with_cubic = rank(alt+[v for b in blocks[:-1] for v in b])
+            q_pair = rank(baseline+blocks[0])
+            c_pair = rank(alt+blocks[0])
+            if quad==1:
+                print('square factors',[c for c in range(1,13) if mul(blocks[0][0],blocks[0][0]).translate(SCALE[c])==target],flush=True)
+            print('control',t,q_pair,c_pair,with_cubic,flush=True)
+            writer.writerow([t,N-image,image,36,normal,normalized,count,rank(blocks[0]),prefix,extra,
+                             with_cubic,q_pair,c_pair])
             print('verified',t,'minimum',count,'extra',extra,flush=True)
-    assert all(next(it,None) is None for it in (flags,cuts,raw,trace))
+    assert all(next(it,None) is None for it in (flags,cuts,raw,trace,normals))
 
 
 class SevenCutsTests(unittest.TestCase):

@@ -18,6 +18,6 @@ grep '  draw7\.' "$parent/tables.sha256" | (cd "$d"; sha256sum -c -)
 "${compute[@]}" "$tmp/symbolic" "$d"
 "${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra impose.cpp -o "$tmp/impose"
 "${compute[@]}" "$tmp/impose" "$d" | tee "$d/results.csv"
-(cd "$d";sha256sum map.bin quartics.bin costs.csv flag.bin cuts.bin results.csv search.csv > outputs.sha256)
+(cd "$d";sha256sum map.bin quartics.bin normal.bin costs.csv flag.bin cuts.bin results.csv search.csv > outputs.sha256)
 "${build[@]}" g++ -std=c++17 -O3 "$parent/verify.cpp" -o "$d/graph"
 "${compute[@]}" python3 -B test_seven_cuts.py "$d"
