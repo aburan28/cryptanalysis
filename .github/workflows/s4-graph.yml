@@ -1,7 +1,7 @@
 name: S4 graph replay
 on:
   pull_request:
-    branches: [main, research/s4-floor-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_graph_20261213/**'
       - '.github/workflows/s4-graph.yml'
@@ -42,3 +42,9 @@ jobs:
           "$RUNNER_TEMP/check" --exact graphs --nocapture | tee "$RUNNER_TEMP/output"
           grep -E '^mask,|^[0-9]+,' "$RUNNER_TEMP/output" >"$RUNNER_TEMP/actual.csv"
           test "$(wc -l <"$RUNNER_TEMP/actual.csv")" = 8911
+          xz -dc results.csv.xz | diff -u - "$RUNNER_TEMP/actual.csv"
+      - name: Check the pinned Lean implications
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" Graph.lean | tee "$RUNNER_TEMP/axioms"

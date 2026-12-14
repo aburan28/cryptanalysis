@@ -169,6 +169,31 @@ mod study {
                     .sum();
                 assert_eq!(mod13(value), 0);
             }
+            if a[0] == "2047" && a[1] == "1" && f == 7 {
+                let terms = poly
+                    .iter()
+                    .zip(&exps)
+                    .rev()
+                    .filter(|(&x, _)| x != 0)
+                    .map(|(&x, exp)| {
+                        let mut term = vec![];
+                        for (v, &k) in ["u", "v", "r", "z"].iter().zip(exp) {
+                            if k > 0 {
+                                term.push(if k == 1 {
+                                    v.to_string()
+                                } else {
+                                    format!("{v}^{k}")
+                                });
+                            }
+                        }
+                        if x != 1 || term.is_empty() {
+                            term.insert(0, x.to_string());
+                        }
+                        term.join("*")
+                    })
+                    .collect::<Vec<_>>();
+                println!("EXAMPLE {}", terms.join(" + "));
+            }
             leads.push(e);
         }
         assert_eq!(profile.last(), Some(&0));
