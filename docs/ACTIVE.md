@@ -2,6 +2,7 @@
 
 ## Active items
 - [x] Omission patterns and fiber quotas at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-omissions-20261214, PR #2905)
+- [x] Stage-8 prime-field relation-excess diagnostic (`ic:prime-split-graph-secant-lane1`): the split-graph base carries exactly one structured relation (Abel, `12/12` cells) and is otherwise random, with pooled relation excess `kappa = 1.008` over `3,882` pairs; all three preregistered predictions confirmed (Antigravity, completed 2026-12-14, branch research/prime-base-relations-20261214, PR #2904) [pcc:unverified]
 - [x] Seven-large projections at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-seven-high-20261214, PR #2902)
 - [x] Six-fiber projections at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-six-20261214, PR #2901)
 - [x] Stage-7 prime-field relation solving scaling study (`ic:prime-split-graph-secant-lane1`): the pruned algebraic arity-4 solver costs about `23` field ops per signed tuple at every `d=3..6` (slope `4.84`, generic pair table `2.13`), so it has the cost of enumeration and the gap to a generic table grows from `9.6x` to `63x-67x`; cost per relation is about `23 x r`; all five preregistered predictions confirmed (Antigravity, completed 2026-12-14, branch research/prime-m4-scaling-20261214, PR #2900) [pcc:unverified]
