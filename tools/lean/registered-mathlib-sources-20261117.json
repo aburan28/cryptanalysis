@@ -771,6 +771,22 @@
         "Macaulay.deficiency",
         "Macaulay.layers"
       ]
+    },
+    "suite/research/s4_nine_20261213/Nine.lean": {
+      "sha256": "835f159b5f23c72986f0b0dcdde5a9ae982a9672a57bf9eea87ab81a43b66d33",
+      "project_inputs": {
+        "suite/research/s4_nine_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_nine_20261213/lakefile.toml": "9736d1b86f426ccc28398b23deb7a3ecd7b5bdf3b7f4e62e66498f2a4884022a"
+      },
+      "requested": [
+        "Nine.lower",
+        "Nine.margin"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Nine.lower",
+        "Nine.margin"
+      ]
     }
   }
 }

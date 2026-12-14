@@ -2,6 +2,8 @@
 
 ## Active items
 - [x] Extend the S₄ direction panel to widths 14-15 (OpenCode, started 2026-12-13, branch research/s4-widepanel-20261213, PR #2812) — blocked at the construction: the F₁₃ Hasse grid caps at width 13; measured and recorded in problems/s4-hasse-grid-width-cap.md
+- [x] Prime-field IC lead `prime_field_shifted_m2_qq_20261213`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-13, branch `research/prime-shifted-m2-qq-20261213`, PR #2795) — outcome: inconclusive; bijection 0 mismatches and 21.6x-280x below PR #2755 PRS ops [pcc:unverified], P3 trial-drift falsifier fired, MITM cheaper (no IC speedup)
+- [x] Test uniform quadratic S₄ generation (Codex, started 2026-12-13, branch research/s4-nine-20261213, PR #2818)
 - [x] Certify S₄ minimal filtered generators (Codex, started 2026-12-13, branch research/s4-macaulay-20261213, PR #2817)
 - [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
 - [x] Minimize nested S₄ coordinates by input (Codex, started 2026-12-13, branch research/s4-cascade-20261213, PR #2815)
