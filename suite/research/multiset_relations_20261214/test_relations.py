@@ -96,6 +96,28 @@ def audit_stages(cols,table,rows,n,ranks):
     return simple,stage
 
 
+def audit_local(rows):
+    # Only sources meeting more than half their support can save a term.
+    # The rank equalities already exclude shortening any target of weight <=4.
+    long = [r for r in rows if len(r)>4]
+    active = {j for r in long for j in r}
+    inverse = [0]+[pow(a,-1,13) for a in range(1,13)]
+    for s in rows:
+        if 2*len(active.intersection(s))<=len(s):
+            continue
+        keys = set(s)
+        for r in long:
+            if r is s:
+                continue
+            common = keys.intersection(r)
+            if 2*len(common)<=len(s):
+                continue
+            cancellations = [0]*13
+            for j in common:
+                cancellations[r[j]*inverse[s[j]]%13] += 1
+            assert max(cancellations)<=len(s)-len(common)
+
+
 def check(dest):
     grids = [[x for _,x in zeros(t)] for t in range(13)]
     plans = basis.read(basis.parent/'plans.json')
@@ -107,7 +129,8 @@ def check(dest):
     with (dest/'costs.csv').open() as f:
         data = list(csv.DictReader(f))
     total = 0
-    for table,cost,raw in zip(controls,data,basis.read(dest/'rows.json'),strict=True):
+    initial = basis.read(dest/'ordered.json')
+    for table,cost,raw,before in zip(controls,data,basis.read(dest/'rows.json'),initial,strict=True):
         name,t = cost['plan'],int(cost['t'])
         expected.remove((name,t))
         n = len(grids[t])
@@ -138,6 +161,8 @@ def check(dest):
         simple,stage = audit_stages(cols,table,rows,n,rs)
         assert [simple,stage]==[int(cost['simple']),int(cost['stage'])]
         assert 5*m-sum(rs)<=new<=int(cost["ordered"])<=stage<=simple<=old
+        assert len(before)==m and sum(map(len,before))==int(cost['ordered'])
+        audit_local(rows)
         total += m
         assert [int(cost[k]) for k in 'n m classes collisions r1 r2 r3 r4 lower old new'.split()]==[
             n,m,u,h,*rs,5*m-sum(rs),old,new]

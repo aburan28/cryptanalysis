@@ -164,18 +164,20 @@ def solve(exe,table):
     lower = 5*m-sum(ranks)
     old = m+sum(bool(c) for v in cols[n:] for c in v)
     result = [n,m,len(ids),raw_count,*ranks,lower,old,simple,stage,ordered,sum(map(len,rows))]
-    return rows,result
+    return rows,result,tiny+chosen
 
 
 def run(dest):
-    data = []
+    data,intermediate = [],[]
     with (dest/'costs.csv').open('w') as out:
         writer = csv.writer(out,lineterminator='\n')
         writer.writerow('plan t n m classes collisions r1 r2 r3 r4 lower old simple stage ordered new'.split())
         for table in inputs(dest):
-            rows,result = solve(dest/'short',table)
+            rows,result,before = solve(dest/'short',table)
             writer.writerow([table['index'],table['t'],*result])
             data.append([sorted(r.items()) for r in rows])
+            intermediate.append([sorted(r.items()) for r in before])
+    complete.seven.nested.save(dest,'ordered.json',intermediate)
     complete.seven.nested.save(dest,'rows.json',data)
 
 
