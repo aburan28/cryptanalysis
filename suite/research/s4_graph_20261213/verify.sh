@@ -11,3 +11,4 @@ exp build -- rustc --edition=2021 -C opt-level=1 -C overflow-checks=yes --test m
 exp compute -- "$tmp/check" --exact graphs --nocapture | tee "$tmp/output"
 grep -E '^mask,|^[0-9]+,' "$tmp/output" >"$tmp/actual.csv"
 xz -dc results.csv.xz | diff -u - "$tmp/actual.csv"
+sed -n 's/^EXAMPLE //p' "$tmp/output" | diff -u example.txt -

@@ -34,7 +34,11 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 28)
+        self.assertEqual(len(rows), 29)
+        graph = rows['suite/research/s4_graph_20261213/Graph.lean']
+        self.assertEqual(graph['native_names'], [
+            'QuadGraph.weight', 'QuadGraph.cutoff', 'QuadGraph.fibers',
+        ])
         floor = rows['suite/research/s4_floor_20261213/Floor.lean']
         self.assertEqual(floor['native_names'], ['GridFloor.image', 'GridFloor.saturation'])
         eight = rows['suite/research/s4_eight_20261213/Eight.lean']
