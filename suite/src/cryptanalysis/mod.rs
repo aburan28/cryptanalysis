@@ -108,6 +108,7 @@ pub mod binary_isogeny;
 pub mod binary_semaev;
 pub mod binary_semaev_s4;
 pub mod binary_velu;
+pub mod bipartite_2lp_directleaf_streamed_ic;
 pub mod bleichenbacher;
 pub mod boolean;
 pub mod boomerang;
