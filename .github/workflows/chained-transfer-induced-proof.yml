@@ -64,9 +64,6 @@ jobs:
             suite/research/s4_grid_gap_20261212/GridGap.lean
             suite/research/s4_grid_gap_20261212/lakefile.toml
             suite/research/s4_grid_gap_20261212/lean-toolchain
-            suite/research/s4_*_20261213/*.lean
-            suite/research/s4_*_20261213/lakefile.toml
-            suite/research/s4_*_20261213/lean-toolchain
             research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean
             research/prime_field_qq_prym_relations_20261212/lean/lakefile.toml
             research/prime_field_qq_prym_relations_20261212/lean/lean-toolchain
