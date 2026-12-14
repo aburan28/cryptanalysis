@@ -12,12 +12,12 @@
     "-Wextra",
     "-Werror",
     "-I/home/adamburan/opt/cadical-rel-3.0.1/src",
-    "-I/home/adamburan/work/wt-cryptanalysis-fp-trail-propagator-20261213/experiments/prime-field-m3-cdclt-20261031/fp_trail_propagator",
-    "/home/adamburan/work/wt-cryptanalysis-fp-trail-propagator-20261213/experiments/prime-field-m3-cdclt-20261031/fp_trail_propagator/fp_trail_solver.cpp",
+    "-I/home/adamburan/work/wt-cryptanalysis-fp-m3-typed-ir-20261213/experiments/prime-field-m3-cdclt-20261031/fp_trail_propagator",
+    "/home/adamburan/work/wt-cryptanalysis-fp-m3-typed-ir-20261213/experiments/prime-field-m3-cdclt-20261031/fp_trail_propagator/fp_trail_solver.cpp",
     "/home/adamburan/opt/cadical-rel-3.0.1/build/libcadical.a",
     "-pthread",
     "-o",
-    "/home/adamburan/work/wt-cryptanalysis-fp-trail-propagator-20261213/experiments/prime-field-m3-cdclt-20261031/fp_trail_propagator/fp_trail_solver"
+    "/home/adamburan/work/wt-cryptanalysis-fp-m3-typed-ir-20261213/experiments/prime-field-m3-cdclt-20261031/fp_trail_propagator/fp_trail_solver"
   ],
   "compiler_version": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
   "kind": "fp_trail_native_compile_receipt/v1",
