@@ -2033,6 +2033,24 @@
         "JointCounts.upper",
         "JointCounts.budget"
       ]
+    },
+    "suite/research/multiset_residual_completion_20261214/ResidualCompletion.lean": {
+      "sha256": "907dafa46e518bebc146103d905521e8e2249393b558226ccbf0d103692381f1",
+      "project_inputs": {
+        "suite/research/multiset_residual_completion_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_residual_completion_20261214/lakefile.toml": "599d338c4246ba29b39846bce1c834a9d4b08d34629b9b5ad13b960843d6298b"
+      },
+      "requested": [
+        "heavy",
+        "forced",
+        "capacity"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "ResidualCompletion.heavy",
+        "ResidualCompletion.forced",
+        "ResidualCompletion.capacity"
+      ]
     }
   }
 }
