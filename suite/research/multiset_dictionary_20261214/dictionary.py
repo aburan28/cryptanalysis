@@ -46,18 +46,39 @@ def palette(masks):
                 put(j,*pair)
                 j += 1
         assert j==58
-        for t in sorted(group):
-            for key in ([t,7],[t]):
-                for j,c in enumerate(colors):
-                    if not buckets[bits(*key)]:
-                        break
-                    if not set(c).intersection(key):
-                        put(j,*key)
-                assert not buckets[bits(*key)]
+        if pivot==0:
+            for t in sorted(group):
+                for key in ([t,7],[t]):
+                    for j,c in enumerate(colors):
+                        if not buckets[bits(*key)]:
+                            break
+                        if not set(c).intersection(key):
+                            put(j,*key)
+        else:
+            # First fill the pivot hole on each unpaired edge, then
+            # fill remaining holes. Eleven separate colors miss one fiber.
+            for t in sorted(group):
+                for j in reversed(range(58)):
+                    if t not in colors[j] and buckets[bits(t)]:
+                        put(j,t)
 
+    # Align all eleven incomplete second-group columns with 7 contacts.
+    group = {4,8,10,11}
+    partial = [j for j,c in enumerate(colors) if not group<=c.keys()]
+    assert len(partial)==11
+    contact = [j for j,c in enumerate(colors) if 7 in c]
     free = [j for j,c in enumerate(colors) if 7 not in c]
-    assert len(free)==27
-    for k,j in enumerate(free):
+    assert len(free)==27 and free[0]==0
+    target = contact[:11]
+    src = partial+[j for j in range(58) if j not in partial]
+    dst = target+[j for j in range(58) if j not in target]
+    second = [{k:p for k,p in c.items() if k in group} for c in colors]
+    for i,j in zip(src,dst):
+        colors[j] = {k:p for k,p in colors[j].items() if k not in group}
+        colors[j].update(second[i])
+
+    # Zero is present everywhere. Outside it 2,9 and 3,6 are disjoint.
+    for k,j in enumerate(free[:10]+contact[11:28]):
         if k<6:
             put(j,3,6,7)
         elif k<10:
@@ -69,14 +90,14 @@ def palette(masks):
             put(j,3)
             put(j,6)
     put(free[10],7)
-    other = [j for j in range(58) if j not in free]
-    for k,j in enumerate(other[:26]):
+    for k,j in enumerate([0]+target+free[11:25]):
         if k<12:
             put(j,2,9)
         else:
             put(j,2)
             put(j,9)
     assert not any(buckets.values())
+    assert len(colors[0])==13
     return colors
 
 
