@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Prime-field IC lead `prime_field_shifted_m2_qq_20261213`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-13, branch `research/prime-shifted-m2-qq-20261213`, PR #pending)
 - [x] Lead global-family: Globality amortisation: a relation certified over Q reduces at every prime of good reduction, so measure certifications per useful relation across a family of reductions of one global curve against the per-prime cost of finding those relations directly (Claude Code, started 2026-12-13, branch claude/lead-global-family-1797146815)
 - [x] Lead window-lattice: Replace the lift-window enumeration by a solve: for m = 2 the exactness condition is one determinant linear in each shift, so the (2J+1)^6 cells can be searched in (2J+1)^5 or solved directly; measure cells tried per certified lift against the measured 723 (Claude Code, started 2026-12-13, branch claude/lead-window-lattice-1797146815)
 - [x] Lead conic-relations: Plane-curve relations: a relation of weight 3d among points of a cubic is a degree-d plane curve through them (Cayley-Bacharach), so the search runs over curves instead of over shift vectors; implement the conic (weight 6) and cubic (weight 9) cases and measure the yield (Claude Code, started 2026-12-13, branch claude/lead-conic-relations-1797146815)
