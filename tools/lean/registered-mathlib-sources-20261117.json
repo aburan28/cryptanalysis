@@ -1249,6 +1249,22 @@
         "Relations.bound",
         "Relations.bucket"
       ]
+    },
+    "suite/research/multiset_rewrites_20261214/Rewrites.lean": {
+      "sha256": "49d6e45f7e6ccbb29e5c6450ffbc695433a56080ab1a70f1a0919352f7950062",
+      "project_inputs": {
+        "suite/research/multiset_rewrites_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_rewrites_20261214/lakefile.toml": "d1cdae9d9f1952dc75f95b2c7c65d530b6b09f54b8cfaae57d42409ce82fb973"
+      },
+      "requested": [
+        "Rewrites.step",
+        "Rewrites.optimal"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Rewrites.step",
+        "Rewrites.optimal"
+      ]
     }
   }
 }
