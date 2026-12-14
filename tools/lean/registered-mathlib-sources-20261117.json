@@ -883,6 +883,86 @@
         "PairLift.rank",
         "PairLift.minima"
       ]
+    },
+    "suite/research/s4_reduce_20261213/FilteredReduction.lean": {
+      "sha256": "5f68ac8c6c44e0be79bff7b55a6ed4170403cb0fc054e1c5173cb15aaafcde63",
+      "project_inputs": {
+        "suite/research/s4_reduce_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_reduce_20261213/lakefile.toml": "e2e345c43b0e3266708f023a88121824fd2bf21927457a2617649d2b368b1027"
+      },
+      "requested": [
+        "FilteredReduction.coalesce",
+        "FilteredReduction.extendForm",
+        "FilteredReduction.quotient"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FilteredReduction.coalesce",
+        "FilteredReduction.extendForm",
+        "FilteredReduction.quotient"
+      ]
+    },
+    "suite/research/s4_widepair_20261213/WidePair.lean": {
+      "sha256": "fe2952d609cf46b899be06f7b58490271b91bc9a0e6cf18305171114469743b8",
+      "project_inputs": {
+        "suite/research/s4_widepair_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_widepair_20261213/lakefile.toml": "59542b369650802ebd8d598d3d72cbb7a73544f97f66f592209e2ae16d437a0a"
+      },
+      "requested": [
+        "WidePair.liftSpan",
+        "WidePair.restrictEval",
+        "WidePair.ordered",
+        "WidePair.minima",
+        "WidePair.degreeGap"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "WidePair.liftSpan",
+        "WidePair.restrictEval",
+        "WidePair.ordered",
+        "WidePair.minima",
+        "WidePair.degreeGap"
+      ]
+    },
+    "suite/research/s4_homogeneous_20261213/Homogeneous.lean": {
+      "sha256": "a95ba0600478eace9c3d533b173637abb6993322810d9a2173f391add2e30ffd",
+      "project_inputs": {
+        "suite/research/s4_homogeneous_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_homogeneous_20261213/lakefile.toml": "a0d1e2146377693c89f4a6c8d77ab6d93016dfef3d3aad77fb3d836718f79ad8"
+      },
+      "requested": [
+        "Homogeneous.layer",
+        "Homogeneous.quotient",
+        "Homogeneous.enumeration",
+        "Homogeneous.profile"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Homogeneous.layer",
+        "Homogeneous.quotient",
+        "Homogeneous.enumeration",
+        "Homogeneous.profile"
+      ]
+    },
+    "suite/research/s4_allsets_20261213/AllSets.lean": {
+      "sha256": "1a681dde1571acc94026260e380328dc4986d74461019bb5b0f3aee782941429",
+      "project_inputs": {
+        "suite/research/s4_allsets_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_allsets_20261213/lakefile.toml": "d6787bd4eb534d0fa089bc99ce4d71805d60bb7b457365fa449d11472877f5aa"
+      },
+      "requested": [
+        "AllSets.restriction",
+        "AllSets.diagonal",
+        "AllSets.ranks",
+        "AllSets.minima"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "AllSets.restriction",
+        "AllSets.diagonal",
+        "AllSets.ranks",
+        "AllSets.minima"
+      ]
     }
   }
 }

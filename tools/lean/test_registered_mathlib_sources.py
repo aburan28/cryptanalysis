@@ -34,7 +34,11 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 47)
+        self.assertEqual(len(rows), 51)
+        self.assertEqual(rows['suite/research/s4_allsets_20261213/AllSets.lean']['native_names'], ['AllSets.restriction', 'AllSets.diagonal', 'AllSets.ranks', 'AllSets.minima'])
+        self.assertEqual(rows['suite/research/s4_homogeneous_20261213/Homogeneous.lean']['native_names'], ['Homogeneous.layer', 'Homogeneous.quotient', 'Homogeneous.enumeration', 'Homogeneous.profile'])
+        self.assertEqual(rows['suite/research/s4_widepair_20261213/WidePair.lean']['native_names'], ['WidePair.liftSpan', 'WidePair.restrictEval', 'WidePair.ordered', 'WidePair.minima', 'WidePair.degreeGap'])
+        self.assertEqual(rows['suite/research/s4_reduce_20261213/FilteredReduction.lean']['native_names'], ['FilteredReduction.coalesce', 'FilteredReduction.extendForm', 'FilteredReduction.quotient'])
         self.assertEqual(rows['suite/research/s4_pair_20261213/PairLift.lean']['native_names'], ['PairLift.heads', 'PairLift.trim', 'PairLift.rank', 'PairLift.minima'])
         self.assertEqual(rows['suite/research/s4_blocks_20261213/MonomialBlocks.lean']['native_names'], ['MonomialBlocks.collapse', 'MonomialBlocks.shift', 'MonomialBlocks.rank'])
         self.assertEqual(rows['suite/research/s4_affine_20261213/AffineSpan.lean']['native_names'], ['AffineSpan.once', 'AffineSpan.low', 'AffineSpan.stable', 'AffineSpan.obstruction'])
