@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261214T1843Z-prime-m4-pairshift-r1",
+  "latest_record": "20261214T1920Z-prime-m4-pairshift-pruned-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 90,
+    "measured": 91,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7423,6 +7423,29 @@
     },
     {
       "better": "lower",
+      "first": 81390.0,
+      "latest": 81390.0,
+      "latest_derived": {},
+      "metric": "fresh-p157-d5_m4_all16_pairshift_pruned_ops_per_target",
+      "points": [
+        {
+          "commit": "113bde597f14",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 32,
+          "record": "20261214T1920Z-prime-m4-pairshift-pruned-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Coverage-preserving pruning keeps 209 of 360 qq extractions at d=5 with relations and S unchanged: relation ops 1.60x-1.87x below PR #2890 and 1.25x-4.94x below the cubic-quotient solver, tiered DLP field ops 4.12x (p=4099) and 9.02x (p=16381) below it, still 1.5x-1.9x above the m<=3 hybrid; all preregistered predictions confirmed [pcc:unverified].",
+          "value": 81390.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
       "first": 10255400.0,
       "latest": 10255400.0,
       "latest_derived": {},
@@ -7737,6 +7760,33 @@
     },
     {
       "better": "lower",
+      "first": 4049717.0,
+      "latest": 4049717.0,
+      "latest_derived": {
+        "value_over_reference": 481.167596
+      },
+      "metric": "probe-p16381-d6_coord_dlp_tiered_m4pairshift_pruned_field_ops",
+      "points": [
+        {
+          "commit": "113bde597f14",
+          "date": "2026-12-14",
+          "derived": {
+            "value_over_reference": 481.167596
+          },
+          "n": 16,
+          "record": "20261214T1920Z-prime-m4-pairshift-pruned-r1",
+          "reference": 8416.4375,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Coverage-preserving pruning keeps 209 of 360 qq extractions at d=5 with relations and S unchanged: relation ops 1.60x-1.87x below PR #2890 and 1.25x-4.94x below the cubic-quotient solver, tiered DLP field ops 4.12x (p=4099) and 9.02x (p=16381) below it, still 1.5x-1.9x above the m<=3 hybrid; all preregistered predictions confirmed [pcc:unverified].",
+          "value": 4049717.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
       "first": 111319.0,
       "latest": 111319.0,
       "latest_derived": {},
@@ -7899,6 +7949,33 @@
     },
     {
       "better": "lower",
+      "first": 1020837.0,
+      "latest": 1020837.0,
+      "latest_derived": {
+        "value_over_reference": 341.074841
+      },
+      "metric": "probe-p4099-d5_coord_dlp_tiered_m4pairshift_pruned_field_ops",
+      "points": [
+        {
+          "commit": "113bde597f14",
+          "date": "2026-12-14",
+          "derived": {
+            "value_over_reference": 341.074841
+          },
+          "n": 16,
+          "record": "20261214T1920Z-prime-m4-pairshift-pruned-r1",
+          "reference": 2993.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Coverage-preserving pruning keeps 209 of 360 qq extractions at d=5 with relations and S unchanged: relation ops 1.60x-1.87x below PR #2890 and 1.25x-4.94x below the cubic-quotient solver, tiered DLP field ops 4.12x (p=4099) and 9.02x (p=16381) below it, still 1.5x-1.9x above the m<=3 hybrid; all preregistered predictions confirmed [pcc:unverified].",
+          "value": 1020837.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
       "first": 121605.0,
       "latest": 121605.0,
       "latest_derived": {},
@@ -7915,6 +7992,29 @@
           "spread": null,
           "summary": "Signed pair-shift arity-4 solver keeps the cubic-quotient solver's relations and S exactly, cuts relation ops 1.36x-3.07x at d>=4 (misses the preregistered 1.5x/4.0x) and tiered DLP field ops 2.31x-6.17x at d=5,6 (still 2.0x-2.6x above the m<=3 hybrid); qq divisions are ~98% of remaining ops [pcc:unverified].",
           "value": 121605.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 75741.0,
+      "latest": 75741.0,
+      "latest_derived": {},
+      "metric": "probe-p4099-d5_m4_all16_pairshift_pruned_ops_per_target",
+      "points": [
+        {
+          "commit": "113bde597f14",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 32,
+          "record": "20261214T1920Z-prime-m4-pairshift-pruned-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Coverage-preserving pruning keeps 209 of 360 qq extractions at d=5 with relations and S unchanged: relation ops 1.60x-1.87x below PR #2890 and 1.25x-4.94x below the cubic-quotient solver, tiered DLP field ops 4.12x (p=4099) and 9.02x (p=16381) below it, still 1.5x-1.9x above the m<=3 hybrid; all preregistered predictions confirmed [pcc:unverified].",
+          "value": 75741.0
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
