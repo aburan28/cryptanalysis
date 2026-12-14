@@ -18,6 +18,9 @@ done
 "${compute[@]}" python3 check.py "$tmp"
 (cd "$tmp";sha256sum costs.csv) | diff -u outputs.sha256 -
 diff -u costs.csv "$tmp/costs.csv"
+python3 test_powergrid.py
+../s4_allsets_20261213/replay.sh "$tmp/parent"
+python3 cache.py "$tmp/parent"
 if [[ -n ${1:-} ]];then
     mkdir "$1"
     cp "$tmp"/*.table "$tmp"/*.cert "$tmp"/costs.csv "$1/"
