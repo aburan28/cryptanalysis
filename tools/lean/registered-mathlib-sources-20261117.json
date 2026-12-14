@@ -1907,6 +1907,24 @@
         "Six.small",
         "Six.seven"
       ]
+    },
+    "suite/research/multiset_seven_high_20261214/SevenHigh.lean": {
+      "sha256": "7b487c5fbac91ba7b2d1c576382444f499b8d2023f0d96d5b61d788ee2742a60",
+      "project_inputs": {
+        "suite/research/multiset_seven_high_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_high_20261214/lakefile.toml": "1a0a2ac9f9cb838d77b05be24eae5511a437c251810636c31ad06f79df94234c"
+      },
+      "requested": [
+        "extension",
+        "prune",
+        "occupied"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SevenHigh.extension",
+        "SevenHigh.prune",
+        "SevenHigh.occupied"
+      ]
     }
   }
 }
