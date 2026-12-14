@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+  "latest_record": "20261214T0250Z-qrs-tower-bilinear",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 83,
+    "measured": 88,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -5917,6 +5917,144 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 3.6,
+      "latest": 3.6,
+      "latest_derived": {},
+      "metric": "k1_m3_t4_bil_over_pkm_cpu",
+      "points": [
+        {
+          "commit": "9f8fcc07d4a1",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": null,
+          "record": "20261214T0250Z-qrs-tower-bilinear",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "IDEA-20261109-b43920 bilinear arm slower than PKM_BAL on 6/6 cells",
+          "value": 3.6
+        }
+      ],
+      "problem": "ic:prime-qrs-tower-split-toy-bilinear",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.804,
+      "latest": 0.804,
+      "latest_derived": {},
+      "metric": "k1_m3_t5_split2_cpu",
+      "points": [
+        {
+          "commit": "9f8fcc07d4a1",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": null,
+          "record": "20261214T0250Z-qrs-tower-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "hold-out cells (recursive split, K1 (2,9),(2,10), K3); some arms censored at 60 s",
+          "value": 0.804
+        }
+      ],
+      "problem": "ic:prime-qrs-tower-split-toy-holdout",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "neutral",
+      "first": 200.0,
+      "latest": 200.0,
+      "latest_derived": {},
+      "metric": "qrs_p1_agreeing_solver_calls",
+      "points": [
+        {
+          "commit": "9f8fcc07d4a1",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 200,
+          "record": "20261214T0250Z-qrs-tower-p1-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "P1 bijection 200/200; v0 rho rows superseded (unfair baseline) see qrs-tower-rho; P-256 probe refused by msolve",
+          "value": 200.0
+        }
+      ],
+      "problem": "ic:prime-qrs-tower-split-toy-p1-rho",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 673.0,
+      "latest": 673.0,
+      "latest_derived": {},
+      "metric": "matched_rho_k1_mean_group_ops",
+      "points": [
+        {
+          "commit": "5087d53c1d63",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 40,
+          "record": "20261214T0252Z-qrs-tower-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "matched negation-map rho, 40 targets each on K1, D1, K3",
+          "value": 673.0
+        }
+      ],
+      "problem": "ic:prime-qrs-tower-split-toy-rho",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 3.63,
+      "latest": 3.63,
+      "latest_derived": {},
+      "metric": "k1_m2_t7_pkm_over_qrs_expe_cols",
+      "points": [
+        {
+          "commit": "9f8fcc07d4a1",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": null,
+          "record": "20261214T0250Z-qrs-tower-staircase",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "development staircase, 60 s msolve timeout, censored cells kept",
+          "value": 3.63
+        }
+      ],
+      "problem": "ic:prime-qrs-tower-split-toy-staircase",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 24.7,
+      "latest": 24.7,
+      "latest_derived": {},
+      "metric": "k1_m4_t3_pkm_over_split1_cols",
+      "points": [
+        {
+          "commit": "9f8fcc07d4a1",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": null,
+          "record": "20261214T0250Z-qrs-tower-staircase",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "development staircase, 60 s msolve timeout, censored cells kept",
+          "value": 24.7
+        }
+      ],
+      "problem": "ic:prime-qrs-tower-split-toy-staircase",
+      "unit": "ratio"
     },
     {
       "better": "lower",
