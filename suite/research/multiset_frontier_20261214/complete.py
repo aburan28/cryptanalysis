@@ -2,7 +2,7 @@
 from collections import Counter
 import csv
 import hashlib
-from itertools import combinations, permutations
+from itertools import combinations
 import json
 from pathlib import Path
 import sys
@@ -53,6 +53,7 @@ class Completion:
         assert all(c.h[1]==4 for c in cases)
         self.cols = [{w:bytes(c.vector(w)[4:]) for w in self.pool} for c in cases]
         self.probes = 0
+        self.floor = 2*53+sum(max(c.n-c.h[j] for c in cases) for j in range(2,6))
 
     def initialize(self,seq):
         pivots = []
@@ -72,9 +73,8 @@ class Completion:
         tail = []
         for k in range(8,54):
             active = [t for t,c in enumerate(self.cases) if c.n>=k+4]
-            cap = max(next(e for e,n in enumerate(self.cases[t].h) if n>=k+4)
-                      for t in active)
-            cap = max(cap,4 if k<=17 else 5 if k<=20 else 6)
+            cap = max(4,max(next(e for e,n in enumerate(c.h) if n>=min(k+4,c.n))
+                            for c in self.cases))
             for w in pool:
                 if len(w)>cap:
                     break
@@ -110,11 +110,12 @@ def run(dest):
             tail = []
             seed = -1
             if min(ranks)==11:
-                for seed in range(10):
+                initial = sum(max(map(len,p)) for p in seq)
+                for seed in range(20):
                     trial = comp.extend(bases,seed)
-                    if len(trial)>len(tail):
+                    if (len(trial),-sum(map(len,trial)))>(len(tail),-sum(map(len,tail))):
                         tail = trial
-                    if len(tail)==46:
+                    if len(tail)==46 and initial+sum(map(len,tail))==comp.floor:
                         break
             groups[key] = (len(groups),ranks,tail,seed)
         return groups[key]
@@ -126,12 +127,17 @@ def run(dest):
             writer.writerow([i,*seq,j])
             counts[len(tail) if min(ranks)==11 else -1] += 1
     fixed = json.loads((parent/'selected.json').read_text())
+    plans = {}
     for name in ['6','8','deg22','deg23']:
         j,ranks,tail,seed = get(fixed[name])
-        print('fixed',name,j,ranks,len(tail),seed,tail)
+        plans[name] = fixed[name]+[{w:1} for w in tail]
+        print('fixed',name,j,len(tail),seed,sum(max(map(len,p)) for p in plans[name]))
     print('groups',len(groups),Counter((min(r),len(t)) for _,r,t,_ in groups.values()))
     print('counts',counts,'probes',comp.probes,flush=True)
+    print('degree sums',Counter(sum(max(len(w) for w,c in p) for p in key)+sum(map(len,v[2]))
+                                for key,v in groups.items()),'last seeds',Counter(v[3] for v in groups.values()))
     seven.nested.save(dest,'groups.json',list(groups.values()))
+    seven.nested.save(dest,'plans.json',plans)
 
 
 if __name__=='__main__':

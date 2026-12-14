@@ -1215,6 +1215,22 @@
         "Seven.square",
         "Seven.fifth"
       ]
+    },
+    "suite/research/multiset_frontier_20261214/Frontier.lean": {
+      "sha256": "2e33713119dca4f42bf792efac7c232b98357a00bbff7515930ac1a495dc4abf",
+      "project_inputs": {
+        "suite/research/multiset_frontier_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_frontier_20261214/lakefile.toml": "9f8d369cabde80992414292de8fe17c8e1801f4628cd93aa692af075aae0194c"
+      },
+      "requested": [
+        "Frontier.avoidLine",
+        "Frontier.simultaneous"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Frontier.avoidLine",
+        "Frontier.simultaneous"
+      ]
     }
   }
 }
