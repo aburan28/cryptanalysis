@@ -34,7 +34,8 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 85)
+        self.assertEqual(len(rows), 86)
+        self.assertEqual(rows['suite/research/multiset_dictionary_20261214/Dictionary.lean']['native_names'], ['Dictionary.shared_bound', 'Dictionary.dictionary_bound', 'Dictionary.large_overlap', 'Dictionary.all_degrees'])
         self.assertEqual(rows['suite/research/multiset_indicator_flag_20261214/IndicatorFlag.lean']['native_names'], ['IndicatorFlag.shared_bound', 'IndicatorFlag.extra_forms', 'IndicatorFlag.line', 'IndicatorFlag.all_degrees'])
         self.assertEqual(rows['suite/research/multiset_sparse_two_20261214/SparseTwo.lean']['native_names'], ['SparseTwo.cost', 'SparseTwo.global', 'SparseTwo.minimum', 'SparseTwo.savings', 'SparseTwo.all_degrees'])
         self.assertEqual(rows['suite/research/multiset_reg_two_20261214/RegTwo.lean']['native_names'], ['RegTwo.minimal_width', 'RegTwo.minimal_rows', 'RegTwo.growth', 'RegTwo.prefix_bound', 'RegTwo.all_degrees'])
