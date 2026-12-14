@@ -4,7 +4,7 @@ include!("forms.rs");
 fn simple(k: usize, s: usize) -> Graph {
     let mut g = candidate(k, 0);
     // Hold the three squares and the pure quartic part fixed.
-    // Try one mixed term, then two, then independent corrections.
+    // Add one mixed term to each of the five quartics.
     let mut state = s as u64;
     let mut draw = |n: u64| {
         state = state
