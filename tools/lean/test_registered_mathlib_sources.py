@@ -34,7 +34,10 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 42)
+        self.assertEqual(len(rows), 44)
+        self.assertEqual(rows['suite/research/s4_qbudget_20261213/Qbudget.lean']['native_names'], ['Qbudget.frontier', 'Qbudget.linear', 'Qbudget.monotone', 'Qbudget.equations'])
+        qmin = rows['suite/research/s4_qmin_20261213/Qmin.lean']
+        self.assertEqual(qmin['native_names'], ['Qmin.capacity', 'Qmin.restriction', 'Qmin.forced'])
         nine = rows['suite/research/s4_nine_20261213/Nine.lean']
         self.assertEqual(nine['native_names'], ['Nine.lower', 'Nine.margin'])
         macaulay = rows['suite/research/s4_macaulay_20261213/Macaulay.lean']
