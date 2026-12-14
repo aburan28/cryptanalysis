@@ -567,6 +567,22 @@
         "QuadGraph.cutoff",
         "QuadGraph.fibers"
       ]
+    },
+    "suite/research/s4_menu_20261213/Menu.lean": {
+      "sha256": "144d75055d126593425c4bf392a537337d5d27cacbe43cc7bf4166b4febcca11",
+      "project_inputs": {
+        "suite/research/s4_menu_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_menu_20261213/lakefile.toml": "464f087cefe1b5ccc62a184f90365b4ed4c0333c8b2a9344b2af3b34779f06e9"
+      },
+      "requested": [
+        "Menu.independent",
+        "Menu.defect"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Menu.independent",
+        "Menu.defect"
+      ]
     }
   }
 }
