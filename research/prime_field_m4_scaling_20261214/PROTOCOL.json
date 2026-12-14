@@ -3,7 +3,10 @@
   "study_id": "PRIME-FIELD-M4-SCALING-20261214",
   "date": "2026-12-14",
   "branch": "research/prime-m4-scaling-20261214",
-  "baseline_prs": [2893, 2898],
+  "baseline_prs": [
+    2893,
+    2898
+  ],
   "problem": "ic:prime-split-graph-secant-lane1",
   "scope": "public_toy_prime_field_fixtures_only_p_le_16381",
   "seeds_reuse": {
@@ -19,10 +22,18 @@
   },
   "workload": {
     "cells": [
-      "fresh-p131-d3", "fresh-p149-d3",
+      "fresh-p131-d3",
+      "fresh-p149-d3",
       "fresh-p137-d4",
-      "fresh-p157-d5", "probe-p1009-d5", "probe-p4099-d5", "probe-p16381-d5",
-      "fresh-p163-d6", "fresh-p173-d6", "probe-p1009-d6", "probe-p4099-d6", "probe-p16381-d6"
+      "fresh-p157-d5",
+      "probe-p1009-d5",
+      "probe-p4099-d5",
+      "probe-p16381-d5",
+      "fresh-p163-d6",
+      "fresh-p173-d6",
+      "probe-p1009-d6",
+      "probe-p4099-d6",
+      "probe-p16381-d6"
     ],
     "targets": "16 hashed curve points per cell (domain prime-m4-ratchet/v1/t2-all16-target)",
     "graph": "build_split_graph_sublinear(..., 512); a cell whose graph search fails is recorded with its error and excluded from the fits",
@@ -39,6 +50,7 @@
       "unique relations per target against 16 * C(2d,4) / group order",
       "algebraic over generic ops ratio per cell"
     ],
-    "no_solver_change": "Measurement only. No solver is modified."
+    "no_solver_change": "Measurement only. No solver is modified.",
+    "cost_definition": "All ops-per-target values used in fits and ratios exclude one-time table setup and table build: pruned pair-shift ops per target = (charged ops over the targets, setup excluded) / targets; generic reference ops per target = query ops / targets. Setup-inclusive figures are reported alongside but not fitted."
   }
 }

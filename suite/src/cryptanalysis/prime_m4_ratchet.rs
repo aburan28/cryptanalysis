@@ -70,6 +70,30 @@ pub enum M4RatchetAction {
     PairShiftPruned(M4PairShiftPrunedArgs),
     /// Stage-6 diagnostic: stage-by-stage op profile of one qq-horner-pseudogcd evaluation.
     QqProfile(M4QqProfileArgs),
+    /// Stage-7 scaling study of the arity-4 solvers over `d = 3..6`.
+    Scaling(M4ScalingArgs),
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct M4ScalingArgs {
+    /// Frozen Stage-7 `PROTOCOL.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_scaling_20261214/PROTOCOL.json"
+    )]
+    pub protocol: PathBuf,
+    /// Reused frozen Stage-3 `SEEDS.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_ratchet_20261214/SEEDS.json"
+    )]
+    pub seeds: PathBuf,
+    /// Summary JSON output path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_scaling_20261214/results-summary.json"
+    )]
+    pub summary_out: PathBuf,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -4592,14 +4616,26 @@ pub fn run_pairshift_track_a(
     seeds_map: &BTreeMap<String, (u64, usize, u64)>,
     pruned: bool,
 ) -> Result<Value, String> {
+    run_pairshift_track_a_cells(
+        seeds_map,
+        pruned,
+        &[
+            ("fresh-p131-d3", 138usize),
+            ("fresh-p137-d4", 64),
+            ("fresh-p157-d5", 32),
+            ("probe-p4099-d5", 32),
+        ],
+    )
+}
+
+pub fn run_pairshift_track_a_cells(
+    seeds_map: &BTreeMap<String, (u64, usize, u64)>,
+    pruned: bool,
+    cell_list: &[(&str, usize)],
+) -> Result<Value, String> {
     let quads = sign_quads_m4();
     let mut cells = Vec::new();
-    for (cname, target_cap) in [
-        ("fresh-p131-d3", 138usize),
-        ("fresh-p137-d4", 64),
-        ("fresh-p157-d5", 32),
-        ("probe-p4099-d5", 32),
-    ] {
+    for &(cname, target_cap) in cell_list {
         let &(p, d, cseed) = seeds_map
             .get(cname)
             .ok_or_else(|| format!("missing seed for {cname}"))?;
@@ -4782,6 +4818,13 @@ pub fn run_pairshift_track_a(
             "columns": n_cols,
             "targets_evaluated": targets.len(),
             "unique_relations": unique.len(),
+            "order": fcurve.record.group_order,
+            "signed_tuples": 16 * (n_cols * (n_cols - 1) * (n_cols - 2) * (n_cols - 3) / 24),
+            "pairshift_query_ops_per_target":
+                (cand_ops.charged_field_ops() - table.setup_ops.charged_field_ops()) as f64 / n_t,
+            "baseline_query_ops_per_target":
+                (base_ops.charged_field_ops() - pair_cache.setup_ops.charged_field_ops()) as f64 / n_t,
+            "mitm_query_ops_per_target": mitm_query_ops.charged_field_ops() as f64 / n_t,
             "exact_all16_bijection_candidate": true,
             "identical_to_baseline": true,
             "f4_runs": cand_book.f4_runs,
@@ -5092,6 +5135,54 @@ pub fn run_cli(args: &M4RatchetCliArgs) -> Result<Value, String> {
             Ok(json!({
                 "schema_version": 1,
                 "operation": "m4-ratchet.qq-profile",
+                "status": "complete",
+                "summary_out": a.summary_out,
+            }))
+        }
+        M4RatchetAction::Scaling(a) => {
+            let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
+            let (seeds_map, seeds_bytes) = load_seeds_map(&a.seeds)?;
+            let mut cells = Vec::new();
+            let mut errors = Vec::new();
+            for cname in [
+                "fresh-p131-d3",
+                "fresh-p149-d3",
+                "fresh-p137-d4",
+                "fresh-p157-d5",
+                "probe-p1009-d5",
+                "probe-p4099-d5",
+                "probe-p16381-d5",
+                "fresh-p163-d6",
+                "fresh-p173-d6",
+                "probe-p1009-d6",
+                "probe-p4099-d6",
+                "probe-p16381-d6",
+            ] {
+                match run_pairshift_track_a_cells(&seeds_map, true, &[(cname, 16)]) {
+                    Ok(v) => cells.extend(v["cells"].as_array().cloned().unwrap_or_default()),
+                    Err(e) if e.contains("mismatch") => return Err(e),
+                    Err(e) => errors.push(json!({ "cell": cname, "error": e })),
+                }
+            }
+            let summary = json!({
+                "schema": "isogeny-labs/prime-m4-scaling-results/v1",
+                "study_id": "PRIME-FIELD-M4-SCALING-20261214",
+                "protocol_sha256": sha256_hex(&proto_bytes),
+                "seeds_sha256": sha256_hex(&seeds_bytes),
+                "cells": cells,
+                "excluded_cells": errors,
+            });
+            if let Some(parent) = a.summary_out.parent() {
+                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+            fs::write(
+                &a.summary_out,
+                serde_json::to_string_pretty(&summary).unwrap() + "\n",
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(json!({
+                "schema_version": 1,
+                "operation": "m4-ratchet.scaling",
                 "status": "complete",
                 "summary_out": a.summary_out,
             }))
