@@ -2016,6 +2016,24 @@
         "LowMisses.remaining"
       ]
     },
+    "suite/research/multiset_joint_counts_20261214/JointCounts.lean": {
+      "sha256": "bcbd6479d25f35e7086f3ed0882cb498315d409b6d0c562d5c5dec206b42c2c2",
+      "project_inputs": {
+        "suite/research/multiset_joint_counts_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_joint_counts_20261214/lakefile.toml": "6421081628466e467af9bb5ff11b011fb41e49706bfc6426ac13df3eb62090dd"
+      },
+      "requested": [
+        "lower",
+        "upper",
+        "budget"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "JointCounts.lower",
+        "JointCounts.upper",
+        "JointCounts.budget"
+      ]
+    },
     "suite/research/multiset_residual_completion_20261214/ResidualCompletion.lean": {
       "sha256": "907dafa46e518bebc146103d905521e8e2249393b558226ccbf0d103692381f1",
       "project_inputs": {
