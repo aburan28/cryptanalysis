@@ -87,7 +87,8 @@ impl<const CACHE: bool> Table<CACHE> {
                 self.piv[i]
                     .as_mut()
                     .unwrap()
-                    .apply::<CACHE>(v[i], &mut v, &mut self.cost)
+                    .apply::<CACHE>(v[i], &mut v, &mut self.cost);
+                v[i] = 0;
             }
         }
         for i in (0..364).rev() {
