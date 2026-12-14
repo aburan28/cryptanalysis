@@ -123,6 +123,18 @@ class Checks(unittest.TestCase):
         self.assertEqual(table['obstruction'], list(range(7)))
         audit(f, pts, 2, table)
 
+    def test_exchange(self):
+        # Greedy assigns the first six to quadratics, leaving four collinear
+        # points for one affine block and one singleton. A swap is necessary.
+        pts = [[0,1],[1,1],[2,1],[0,2]]+[[i,0] for i in range(6)]
+        f = old.Field(7)
+        self.assertEqual(f.rank(features(f, pts[:6])), 6)
+        self.assertEqual(f.rank([[1, *p] for p in pts[6:]]), 2)
+        t = cubic.construct(field(7), 2, pts)
+        self.assertEqual(t['a'], 1)
+        self.assertTrue(any(y[0] for y in t['labels'][:6]))
+        audit(f, pts, 2, t)
+
     def test_nonprime(self):
         for q in (4, 9):
             pts = list(it.product(range(q), repeat=2))[:16]

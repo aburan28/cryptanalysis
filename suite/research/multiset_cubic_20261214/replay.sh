@@ -18,3 +18,4 @@ if [[ -n ${1:-} ]];then
 fi
 diff -u costs.sha256 "$tmp/digest"
 diff -u summary.csv "$tmp/summary.csv"
+diff -u s4.csv "$tmp/s4.csv"
