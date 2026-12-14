@@ -1,8 +1,21 @@
 """Pack shared indicators using quotient incidence alone."""
 from collections import defaultdict
-from itertools import combinations
-from incidence import incidence, json, Path, sys
-from probe import Space, columns, upto
+import json
+from pathlib import Path
+import sys
+
+from incidence import incidence
+sys.path.insert(0,str(Path('../multiset_cubic_width_20261214').resolve()))
+from construct import Space, upto
+
+
+def columns(points):
+    pool = {():bytes([1])*len(points)}
+    cols = list(zip(*points))
+    for u in upto(3,12):
+        if u:
+            pool[u] = bytes(x*y%13 for x,y in zip(pool[u[:-1]],cols[u[-1]]))
+        yield pool[u]
 
 
 def bits(*indices):
@@ -91,7 +104,7 @@ def interpolate(points,targets):
 
 
 def main(dest):
-    masks,sizes = incidence(dest)
+    masks,sizes = incidence(dest/'parent')
     covers = pack(masks)
     active = defaultdict(list)
     decoding = [[] for _ in sizes]

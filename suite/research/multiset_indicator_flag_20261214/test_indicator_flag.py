@@ -1,7 +1,7 @@
 """Direct checks on the original triples. No quotient or packing imports."""
 from collections import Counter, defaultdict
 import csv
-from itertools import combinations, combinations_with_replacement as words
+from itertools import combinations_with_replacement as words
 import json
 from math import comb
 from pathlib import Path
@@ -13,17 +13,7 @@ sys.path.insert(0,str(Path('../multiset_seven_cuts_20261214').resolve()))
 from test_seven_cuts import N, evaluate, combine, packed, rank, sylvester, mul
 
 
-def lines(union,fibers):
-    result = []
-    for a,b in combinations(sorted(union),2):
-        delta = tuple((y-x)%13 for x,y in zip(a,b))
-        first = next(i for i,x in enumerate(delta) if x)
-        if a[first] or delta[first]!=1:
-            continue
-        line = {tuple((x+i*y)%13 for x,y in zip(a,delta)) for i in range(13)}
-        if line<=union and any(len(line&s)>=2 for s in fibers):
-            result.append(line)
-    return result
+from off_lines import obstruction
 
 
 def audit(dest):
@@ -37,14 +27,9 @@ def audit(dest):
     assert all(len(fibers[t])==55 for t in (4,8,11))
     assert sum(v>=2 for v in counts.values())==58
     assert len(union)==295 and len(fibers[2])==26
-    witnesses = lines(union,fibers)
-    touched = set.union(*witnesses)
-    print('line witnesses',len(witnesses),'coverage',[len(touched&s) for s in fibers])
-    assert len(touched&fibers[2])>=2
-    for k in range(12):
-        assert sum(pow(i,k,13) for i in range(13))%13==0
     mons = [w for d in range(13) for w in words(range(3),d)]
     pool = [evaluate(u,list(zip(*points))) for u in mons]
+    obstruction(fibers,points,pool)
     enc = list(map(packed,pool))
     forms = {(j,b):v for j,b,v in data['forms']}
     assert len(forms)==len(data['forms'])==61 and len(data['decode'])==13
@@ -85,7 +70,7 @@ def audit(dest):
     with (dest/'degrees.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')
         out.writerow('slot branch sites degree lower_rank terms'.split())
-        for idx,keys in blocks.items():
+        for idx,keys in sorted(blocks.items(),key=lambda item:min(item[1])):
             def restrict(v):
                 return bytes(v[i] for i in idx).ljust(N,b'\0')
             low = {}

@@ -9,7 +9,8 @@ compute=(exp compute --)
 if [[ ${GITHUB_ACTIONS:-} == true ]];then build=();compute=();fi
 d=$(realpath -m "${1:-$tmp/export}")
 
-../multiset_sparse_two_20261214/replay.sh "$d"
+mkdir "$d"
+../multiset_sparse_two_20261214/replay.sh "$d/parent"
 "${compute[@]}" python3 -B color.py "$d"
 "${compute[@]}" python3 -B test_indicator_flag.py "$d"
 for file in flag_shared.json audit.csv degrees.csv;do diff -q "$file" "$d/$file";done
