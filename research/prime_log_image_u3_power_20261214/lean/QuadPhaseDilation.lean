@@ -49,6 +49,16 @@ theorem S_congr {α : Type} (L : List α) (g h : α → Nat) (H : ∀ x ∈ L, g
   | cons x L ih =>
     rw [S_cons, S_cons, H x (by simp), ih (fun y hy => H y (by simp [hy]))]
 
+theorem S_const_zero {α : Type} (L : List α) : S L (fun _ => 0) = 0 := by
+  induction L with
+  | nil => rfl
+  | cons x L ih => rw [S_cons]; simpa using ih
+
+theorem S_add {α : Type} (L : List α) (g h : α → Nat) : S L (fun x => g x + h x) = S L g + S L h := by
+  induction L with
+  | nil => rfl
+  | cons x L ih => rw [S_cons, S_cons, S_cons, ih]; omega
+
 /-- Reindexing a sum along a map: this is the only "change of variables" the file needs. -/
 theorem S_map {α β : Type} (L : List α) (g : α → β) (f : β → Nat) : S (L.map g) f = S L (fun x => f (g x)) := by
   simp [S, List.map_map, Function.comp_def]
@@ -63,31 +73,28 @@ theorem hist_cons (N : Nat) (x : Nat) (A : List Nat) (a v : Nat) :
     hist N (x :: A) a v = (if a * x * x % N = v then 1 else 0) + hist N A a v := by
   simp [hist, S_cons]
 
-/-! ### Modular arithmetic lemmas (core `Nat.mul_mod` only) -/
+/-! ### Modular arithmetic lemmas (core `Nat` only) -/
 
-/-- Replacing a factor by its residue does not change a product modulo `N`. -/
-theorem mul_mod_right (a b N : Nat) : a * (b % N) % N = a * b % N := by
-  conv_rhs => rw [Nat.mul_mod]
-  rw [Nat.mul_mod a (b % N), Nat.mod_mod_of_dvd b (Nat.dvd_refl N)]
+/-- Reducing twice is reducing once. -/
+theorem mod_twice (a N : Nat) : a % N % N = a % N := Nat.mod_mod_of_dvd a (Nat.dvd_refl N)
+
+/-- Congruence of products: the only modular tool the file needs. -/
+theorem mul_congr {N a b c d : Nat} (h1 : a % N = b % N) (h2 : c % N = d % N) :
+    a * c % N = b * d % N := by
+  rw [Nat.mul_mod, h1, h2, ← Nat.mul_mod]
 
 /-- The frequency moves by `c²` when the set is dilated by `c`. -/
-theorem quad_dilate (a c x N : Nat) : a * (c * x % N) * (c * x % N) % N = (a * c * c % N) * x * x % N := by
-  have h1 : a * (c * x % N) * (c * x % N) % N = a * (c * x) * (c * x) % N := by
-    rw [Nat.mul_mod (a * (c * x % N)) (c * x % N), Nat.mod_mod_of_dvd (c * x) (Nat.dvd_refl N),
-      ← Nat.mul_mod (a * (c * x % N)) (c * x), mul_mod_right a (c * x) N] at *
-    rw [Nat.mul_mod (a * (c * x)) (c * x)]
-    conv_lhs => rw [Nat.mul_mod (a * (c * x % N)) (c * x)]
-    rw [mul_mod_right a (c * x) N]
-  have h2 : (a * c * c % N) * x * x % N = a * c * c * x * x % N := by
-    rw [Nat.mul_mod (a * c * c % N) x, Nat.mod_mod_of_dvd (a * c * c) (Nat.dvd_refl N), ← Nat.mul_mod (a * c * c) x,
-      Nat.mul_mod (a * c * c * x) x, Nat.mul_mod (a * c * c) x, Nat.mod_mod_of_dvd (a * c * c) (Nat.dvd_refl N),
-      ← Nat.mul_mod (a * c * c) x, ← Nat.mul_mod (a * c * c * x) x]
-  rw [h1, h2]
-  have : a * (c * x) * (c * x) = a * c * c * x * x := by
-    simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-  rw [this]
+theorem quad_dilate (a c x N : Nat) :
+    a * (c * x % N) * (c * x % N) % N = a * c * c % N * x * x % N := by
+  have hl : a * (c * x % N) * (c * x % N) % N = a * (c * x) * (c * x) % N :=
+    mul_congr (mul_congr rfl (mod_twice (c * x) N)) (mod_twice (c * x) N)
+  have hr : a * c * c % N * x * x % N = a * c * c * x * x % N :=
+    mul_congr (mul_congr (mod_twice (a * c * c) N) rfl) rfl
+  have hac : a * (c * x) * (c * x) = a * c * c * x * x := by
+    simp [Nat.mul_comm, Nat.mul_left_comm]
+  rw [hl, hr, hac]
 
-/-- **Dilation.** Dilating the set by a unit `c` is the same as moving the frequency `a` to `a c²`. -/
+/-- **Dilation.** Dilating the set by `c` is the same as moving the frequency `a` to `a c²`. -/
 theorem hist_dilation (N : Nat) (A : List Nat) (a c v : Nat) :
     hist N (A.map (fun x => c * x % N)) a v = hist N A (a * c * c % N) v := by
   rw [hist, S_map, hist]
@@ -95,48 +102,40 @@ theorem hist_dilation (N : Nat) (A : List Nat) (a c v : Nat) :
 
 /-! ### Negation closure -/
 
-/-- `(N - k)² ≡ k² (mod N)` for `k ≤ N`: the key step is `(N-k)² + 2kN = N² + k²`. -/
+/-- `(N - k)² ≡ k² (mod N)` for `k ≤ N`, from `m² + 2kN = N² + k²` with `m = N - k`. -/
 theorem sq_neg_mod (N k : Nat) (hk : k ≤ N) : (N - k) * (N - k) % N = k * k % N := by
-  have hm : (N - k) + k = N := Nat.sub_add_cancel hk
-  have key : (N - k) * (N - k) + 2 * k * N = N * N + k * k := by
-    set m := N - k with hmdef
-    clear_value m
-    subst hm
-    have e1 : (m + k) * (m + k) = m * m + k * m + (m * k + k * k) := by
-      rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]
-    have e2 : 2 * k * (m + k) = k * m + (m * k + (k * k + k * k)) - k * k := by
-      rw [Nat.mul_add]
-      have : k * m = m * k := Nat.mul_comm k m
-      omega
-    have hkm : k * m = m * k := Nat.mul_comm k m
-    rw [e1]
-    have : 2 * k * (m + k) = 2 * (k * m) + 2 * (k * k) := by
-      rw [Nat.mul_add, Nat.mul_assoc, Nat.mul_assoc]
-    rw [this, hkm]
+  obtain ⟨m, hm⟩ : ∃ m, N = m + k := ⟨N - k, by omega⟩
+  subst hm
+  have hsub : m + k - k = m := by omega
+  rw [hsub]
+  have hc : k * m = m * k := Nat.mul_comm k m
+  have key : m * m + 2 * k * (m + k) = (m + k) * (m + k) + k * k := by
+    simp only [Nat.mul_add, Nat.add_mul, Nat.mul_assoc]
     omega
-  have h1 : (N - k) * (N - k) % N = ((N - k) * (N - k) + 2 * k * N) % N := by
-    rw [Nat.add_mul_mod_self_right]
-  have h2 : (N * N + k * k) % N = k * k % N := by
-    rw [Nat.add_comm, Nat.add_mul_mod_self_right]
-  rw [h1, key, h2]
+  calc m * m % (m + k)
+      = (m * m + 2 * k * (m + k)) % (m + k) := by rw [Nat.add_mul_mod_self_right]
+    _ = ((m + k) * (m + k) + k * k) % (m + k) := by rw [key]
+    _ = (k * k + (m + k) * (m + k)) % (m + k) := by rw [Nat.add_comm]
+    _ = k * k % (m + k) := by rw [Nat.add_mul_mod_self_left]
 
 /-- `a (N-k)² ≡ a k² (mod N)` for `k ≤ N`. -/
 theorem quad_neg (N a k : Nat) (hk : k ≤ N) : a * (N - k) * (N - k) % N = a * k * k % N := by
   have e : ∀ t : Nat, a * t * t % N = a * (t * t) % N := by
     intro t; rw [Nat.mul_assoc]
-  rw [e, e, ← mul_mod_right a ((N - k) * (N - k)) N, ← mul_mod_right a (k * k) N, sq_neg_mod N k hk]
+  rw [e, e]
+  exact mul_congr rfl (sq_neg_mod N k hk)
 
 /-- A set built as `pairs.flatMap (fun k => [k, N - k])` — the exact construction of the Rust harness — has every
 histogram bin even, because `k` and `N - k` always land in the same bin. -/
 theorem hist_negPairs_even (N : Nat) (pairs : List Nat) (a v : Nat) (hk : ∀ k ∈ pairs, k ≤ N) :
     hist N (pairs.flatMap (fun k => [k, N - k])) a v = 2 * hist N pairs a v := by
   induction pairs with
-  | nil => simp [hist_nil]
+  | nil => simp [hist, S]
   | cons k ks ih =>
     have hkN : k ≤ N := hk k (by simp)
     have hks : ∀ j ∈ ks, j ≤ N := fun j hj => hk j (by simp [hj])
-    have hflat : (k :: ks).flatMap (fun k => [k, N - k]) = k :: (N - k) :: ks.flatMap (fun k => [k, N - k]) := by
-      simp [List.flatMap_cons]
+    have hflat : (k :: ks).flatMap (fun k => [k, N - k])
+        = k :: (N - k) :: ks.flatMap (fun k => [k, N - k]) := by simp
     rw [hflat, hist_cons, hist_cons, ih hks, hist_cons, quad_neg N a k hkN]
     by_cases h : a * k * k % N = v <;> simp [h] <;> omega
 
@@ -151,28 +150,24 @@ theorem S_pick (g : Nat → Nat) (k : Nat) : ∀ N : Nat,
     rw [List.range_succ, S_append, ih]
     by_cases h : k = n
     · subst h; simp [S]
-      omega
-    · simp [S, h]
-      omega
+    · have hlt : (k < n + 1) = (k < n) := by
+        apply propext; constructor <;> intro <;> omega
+      simp [S, h, hlt]
 
 /-- `∑_{v < N} hist N A a v = |A|`: every element of `A` is counted in exactly one bin. -/
 theorem hist_total (N : Nat) (A : List Nat) (a : Nat) (hN : 0 < N) :
     S (List.range N) (fun v => hist N A a v) = A.length := by
   induction A with
-  | nil => simp [hist_nil, S]
+  | nil =>
+    have h : S (List.range N) (fun v => hist N ([] : List Nat) a v) = 0 := S_const_zero _
+    simpa using h
   | cons x A ih =>
-    have step : S (List.range N) (fun v => hist N (x :: A) a v)
-        = S (List.range N) (fun v => (if a * x * x % N = v then 1 else 0)) + S (List.range N) (fun v => hist N A a v) := by
-      rw [← (by
-        induction (List.range N) with
-        | nil => rfl
-        | cons r rs ihr => rw [S_cons, S_cons, S_cons, ihr]; omega :
-        S (List.range N) (fun v => (if a * x * x % N = v then 1 else 0) + hist N A a v)
-          = S (List.range N) (fun v => (if a * x * x % N = v then 1 else 0)) + S (List.range N) (fun v => hist N A a v))]
-      exact S_congr _ _ _ (fun v _ => by rw [hist_cons])
-    rw [step, ih, S_pick (fun _ => 1) (a * x * x % N) N]
-    have : a * x * x % N < N := Nat.mod_lt _ hN
-    simp [this]
+    have e : (fun v => hist N (x :: A) a v)
+        = (fun v => (if a * x * x % N = v then 1 else 0) + hist N A a v) := by
+      funext v; rw [hist_cons]
+    rw [e, S_add, ih, S_pick (fun _ => 1) (a * x * x % N) N]
+    have hlt : a * x * x % N < N := Nat.mod_lt _ hN
+    simp [hlt]
     omega
 
 end QuadPhaseDilation

@@ -54,7 +54,9 @@ impl Phase {
         (s * self.g1.0, s * self.g1.1)
     }
 
-    /// `g_a` recomputed from the definition in `O(N)` - the independent check for `gauss`.
+    /// `g_a` recomputed from the definition in `O(N)` - the independent check for `gauss`
+    /// (PROTOCOL.md independent check 3). Exercised only by the unit tests, never on the hot path.
+    #[allow(dead_code)]
     pub fn gauss_direct(&self, a: usize) -> (f64, f64) {
         let mut g = (0.0, 0.0);
         for x in 0..self.n {

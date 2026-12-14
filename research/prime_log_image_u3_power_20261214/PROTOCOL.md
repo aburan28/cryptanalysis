@@ -148,4 +148,20 @@ sum `S_a` needs `Complex` and `Finset` reindexing (Mathlib) and is recorded as a
 independent check 4 instead.
 
 ## Amendments
-(none yet)
+All amendments below are dated and were written **before any statistic of this branch was computed** (the only thing run
+beforehand was `u3-power calibrate`, which times one `U^3` evaluation per group order on a fixed planted set and produces
+no z-score, no firing rate and no `Gamma`).
+
+1. **2026-12-14, pre-outcome - panel of the linear-phase specificity control.** The protocol fixes the quadratic dial's
+   panel but left the linear-Bohr control's panel unstated. It is fixed now, before measurement: the linear dial runs at
+   `beta = 0.50` only, with the same `theta` grid and the same `R = 24`, on all five sweep orders. Reason: budget. The
+   `calibrate` run measures one `U^3` evaluation at 0.023 / 0.036 / 0.161 / 0.203 / 2.568 s for `N` = 1291 / 2027 / 3407 /
+   4027 / 8219, so the quadratic sweep alone is about 73 min on one thread and a linear dial at all three densities would
+   add about 50% to that. The control is a specificity check (P4), not part of the threshold, so one density carries it.
+2. **2026-12-14, pre-outcome - scope of the deterministic replay (independent check 6).** A byte-for-byte replay of the
+   whole sweep would double the 73 min run and the `N = 8219` cells alone are 63 min of it. The replay is therefore run
+   with `--primes 1279,2017,3329,4099` into a separate output directory and compared byte for byte, covering **12 of the
+   15 power cells** (every cell except the three at `N = 8219`), at a cost of about 10 min. The three `N = 8219` cells are
+   **not** replayed and the report says so; their determinism rests on the same seeded code path as the replayed cells and
+   is asserted, not demonstrated. `parity` and `locate` are deterministic and are compared against #2796's committed
+   receipts, which is a stronger check than self-replay.

@@ -6,14 +6,14 @@
 //! this file. Protocol: `../../PROTOCOL.md`; seeds: `../../SEEDS.json`.
 // The four copied modules are kept BYTE-IDENTICAL to #2796's crate (see SHA256SUMS), so items this study does not
 // call are suppressed here at the `mod` site rather than by editing the copies.
-#[allow(dead_code)]
+#[allow(dead_code, clippy::manual_is_multiple_of, clippy::manual_div_ceil)]
 mod ec;
-#[allow(dead_code)]
+#[allow(dead_code, clippy::manual_is_multiple_of, clippy::unnecessary_map_or)]
 mod families;
 mod phase;
 #[allow(dead_code)]
 mod sha256;
-#[allow(dead_code)]
+#[allow(dead_code, clippy::needless_range_loop)]
 mod stats;
 
 use ec::Curve;
@@ -51,6 +51,11 @@ const ORDINARY: [(u64, u64, &str); 15] = [
 const SWEEP: [(u64, u64, &str); 5] =
     [(1279, 8, "p1279/c0"), (2017, 2, "p2017/c0"), (3329, 17, "p3329/c0"), (4099, 11, "p4099/c0"), (8191, 2, "p8191/c0")];
 const BETAS: [&str; 3] = ["0.40", "0.50", "0.60"];
+
+/// (fire rates vs the 25-draw null, vs the 200-draw pool, mean Gamma_17) along the theta grid.
+type DialCurves = (Vec<f64>, Vec<f64>, Vec<f64>);
+/// Null `Gamma*` summary of one (N, |A|) cell: the draws, mean, sd, p95, max.
+type GammaNull = (Vec<f64>, f64, f64, f64, f64);
 
 fn root_of(seeds: &str) -> String {
     let i = seeds.find("\"root\"").expect("no root in SEEDS.json");
@@ -252,7 +257,7 @@ fn sweep_cell(
     let gs_max = *gs_sorted.last().unwrap();
     let mut rng_sub = Rng::from_label(root, &format!("null_subsample/N{}/b{}", n, beta));
     // --- graded dials ---
-    let mut thr: BTreeMap<&str, (Vec<f64>, Vec<f64>, Vec<f64>)> = BTreeMap::new();
+    let mut thr: BTreeMap<&str, DialCurves> = BTreeMap::new();
     for dial in dials {
         let order = if *dial == "quad" { quad_bohr_order(n, size / 2) } else { lin_bohr_order(n, size / 2) };
         let (mut rates25, mut rates200, mut g17s) = (vec![], vec![], vec![]);
@@ -381,7 +386,7 @@ fn sweep_cell(
     println!("  cell {} beta={} N={} size={} {:.1}s", label, beta, n, size, secs);
 }
 
-fn cmd_power(dir: &str, dials_050: &[&str]) {
+fn cmd_power(dir: &str, out: &str, dials_050: &[&str], primes: &[u64]) {
     let seeds = fs::read_to_string(format!("{}/SEEDS.json", dir)).unwrap();
     let root = root_of(&seeds);
     let sizes = sizes_from_ref(dir);
@@ -393,7 +398,7 @@ fn cmd_power(dir: &str, dials_050: &[&str]) {
     };
     let mut log = String::new();
     let t0 = Instant::now();
-    for (p, b, label) in SWEEP.iter() {
+    for (p, b, label) in SWEEP.iter().filter(|(p, _, _)| primes.is_empty() || primes.contains(p)) {
         let c = Curve::new(*p, 3, *b, 1).expect("sweep curve");
         for beta in BETAS.iter() {
             let size = *sizes.get(&(*p, beta.to_string())).expect("size from ref");
@@ -402,11 +407,11 @@ fn cmd_power(dir: &str, dials_050: &[&str]) {
         }
     }
     let _ = writeln!(log, "total sweep wall {:.1}s", t0.elapsed().as_secs_f64());
-    fs::write(format!("{}/power-summary.csv", dir), &o.summary).unwrap();
-    fs::write(format!("{}/power-replicates.csv", dir), &o.reps).unwrap();
-    fs::write(format!("{}/power-nulls.csv", dir), &o.nulls).unwrap();
-    fs::write(format!("{}/thresholds.csv", dir), &o.thresholds).unwrap();
-    fs::write(format!("{}/power-run.log", dir), &log).unwrap();
+    fs::write(format!("{}/power-summary.csv", out), &o.summary).unwrap();
+    fs::write(format!("{}/power-replicates.csv", out), &o.reps).unwrap();
+    fs::write(format!("{}/power-nulls.csv", out), &o.nulls).unwrap();
+    fs::write(format!("{}/thresholds.csv", out), &o.thresholds).unwrap();
+    fs::write(format!("{}/power-run.log", out), &log).unwrap();
     print!("{}", log);
 }
 
@@ -417,7 +422,7 @@ fn cmd_locate(dir: &str) {
     let refs = read_ref(&format!("{}/ref-2796-cells.csv", dir));
     let mut out = String::from("curve,kind,family,N,size,Gamma17,GammaStar,argmax_a,Gamma_rand,null_GammaStar_mean,null_GammaStar_sd,null_GammaStar_p95,null_GammaStar_max,GammaStar_z,GammaStar_exceed_of_200\n");
     let mut curves: BTreeMap<String, Curve> = BTreeMap::new();
-    let mut nullcache: BTreeMap<(usize, usize), (Vec<f64>, f64, f64, f64, f64)> = BTreeMap::new();
+    let mut nullcache: BTreeMap<(usize, usize), GammaNull> = BTreeMap::new();
     for r in &refs {
         let a = {
             let c = curves.entry(r.curve.clone()).or_insert_with(|| curve_for(&r.curve));
@@ -509,21 +514,20 @@ fn cmd_svg(dir: &str) {
     let mut s = String::new();
     let _ = write!(
         s,
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="DejaVu Sans,Arial,sans-serif">
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="DejaVu Sans,Arial,sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="16" y="24" font-size="15" font-weight="bold">Power of the #2796 Gowers-U^3 rule (z &gt;= +3 vs a 25-draw null) on graded quadratic-phase plants [pcc:unverified]</text>
-<text x="16" y="42" font-size="11" fill="#555">24 replicates per point; beta = 0.50 (left) and all three densities on the intrinsic correlation axis (right); toy sizes N &lt;= 8219</text>
-"#
+<text x="16" y="42" font-size="11" fill="#555">24 replicates per point; beta = 0.50 (left) and all three densities on the intrinsic correlation axis (right); toy sizes N &lt;= 8219</text>"##
     );
     // --- panel geometry ---
     let panel = |x0: f64, y0: f64, pw: f64, ph: f64, title: &str, xlab: &str, s: &mut String| {
         let _ = write!(
             s,
-            r#"<g><rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="none" stroke="#333" stroke-width="1"/>
+            r##"<g><rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="none" stroke="#333" stroke-width="1"/>
 <text x="{tx}" y="{ty}" font-size="12" font-weight="bold">{title}</text>
 <text x="{lx}" y="{ly}" font-size="11" text-anchor="middle">{xlab}</text>
 <text x="{ax}" y="{ay}" font-size="11" text-anchor="middle" transform="rotate(-90 {ax} {ay})">firing rate</text></g>
-"#,
+"##,
             x0 = x0,
             y0 = y0,
             pw = pw,
@@ -540,10 +544,9 @@ fn cmd_svg(dir: &str) {
         for k in 0..=5 {
             let v = k as f64 / 5.0;
             let y = y0 + ph - v * ph;
-            let _ = write!(
+            let _ = writeln!(
                 s,
-                r#"<line x1="{x0}" y1="{y:.1}" x2="{x1:.1}" y2="{y:.1}" stroke="#eee"/><text x="{tx:.1}" y="{ty:.1}" font-size="10" text-anchor="end" fill="#555">{v:.1}</text>
-"#,
+                r##"<line x1="{x0}" y1="{y:.1}" x2="{x1:.1}" y2="{y:.1}" stroke="#eee"/><text x="{tx:.1}" y="{ty:.1}" font-size="10" text-anchor="end" fill="#555">{v:.1}</text>"##,
                 x0 = x0,
                 y = y,
                 x1 = x0 + pw,
@@ -555,10 +558,9 @@ fn cmd_svg(dir: &str) {
         // the 0.5 and 0.8 reference levels
         for (v, lab) in [(0.5f64, "50%"), (0.8, "80%")] {
             let y = y0 + ph - v * ph;
-            let _ = write!(
+            let _ = writeln!(
                 s,
-                r#"<line x1="{x0}" y1="{y:.1}" x2="{x1:.1}" y2="{y:.1}" stroke="#999" stroke-dasharray="4 3"/><text x="{tx:.1}" y="{ty:.1}" font-size="9" fill="#999">{lab}</text>
-"#,
+                r##"<line x1="{x0}" y1="{y:.1}" x2="{x1:.1}" y2="{y:.1}" stroke="#999" stroke-dasharray="4 3"/><text x="{tx:.1}" y="{ty:.1}" font-size="9" fill="#999">{lab}</text>"##,
                 x0 = x0,
                 y = y,
                 x1 = x0 + pw,
@@ -575,10 +577,9 @@ fn cmd_svg(dir: &str) {
     for k in 0..=4 {
         let t = k as f64 / 4.0;
         let x = ax0 + t * apw;
-        let _ = write!(
+        let _ = writeln!(
             s,
-            r#"<text x="{x:.1}" y="{y:.1}" font-size="10" text-anchor="middle" fill="#555">{t:.2}</text>
-"#,
+            r##"<text x="{x:.1}" y="{y:.1}" font-size="10" text-anchor="middle" fill="#555">{t:.2}</text>"##,
             x = x,
             y = ay0 + aph + 16.0,
             t = t
@@ -589,10 +590,9 @@ fn cmd_svg(dir: &str) {
     for k in 0..=4 {
         let t = k as f64 / 4.0;
         let x = bx0 + t * bpw;
-        let _ = write!(
+        let _ = writeln!(
             s,
-            r#"<text x="{x:.1}" y="{y:.1}" font-size="10" text-anchor="middle" fill="#555">{v:.2}</text>
-"#,
+            r##"<text x="{x:.1}" y="{y:.1}" font-size="10" text-anchor="middle" fill="#555">{v:.2}</text>"##,
             x = x,
             y = by0 + bph + 16.0,
             v = t * gmax
@@ -609,9 +609,9 @@ fn cmd_svg(dir: &str) {
             .collect();
         pts.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
         let d: Vec<String> = pts.iter().map(|p| format!("{:.1},{:.1}", p.0, p.1)).collect();
-        let _ = write!(s, r#"<polyline points="{}" fill="none" stroke="{}" stroke-width="2"/>"#, d.join(" "), c);
+        let _ = write!(s, r##"<polyline points="{}" fill="none" stroke="{}" stroke-width="2"/>"##, d.join(" "), c);
         for p in &pts {
-            let _ = write!(s, r#"<circle cx="{:.1}" cy="{:.1}" r="3" fill="{}"/>"#, p.0, p.1, c);
+            let _ = write!(s, r##"<circle cx="{:.1}" cy="{:.1}" r="3" fill="{}"/>"##, p.0, p.1, c);
         }
         // panel B: every beta, quad dial; marker shape by beta
         for beta in BETAS.iter() {
@@ -629,20 +629,20 @@ fn cmd_svg(dir: &str) {
             };
             let _ = write!(
                 s,
-                r#"<polyline points="{}" fill="none" stroke="{}" stroke-width="1.6" stroke-dasharray="{}" opacity="0.9"/>"#,
+                r##"<polyline points="{}" fill="none" stroke="{}" stroke-width="1.6" stroke-dasharray="{}" opacity="0.9"/>"##,
                 d.join(" "),
                 c,
                 dash
             );
             for p in &q {
-                let _ = write!(s, r#"<circle cx="{:.1}" cy="{:.1}" r="2.2" fill="{}" opacity="0.9"/>"#, p.0, p.1, c);
+                let _ = write!(s, r##"<circle cx="{:.1}" cy="{:.1}" r="2.2" fill="{}" opacity="0.9"/>"##, p.0, p.1, c);
             }
         }
         // legend
         let ly = 100.0 + i as f64 * 16.0;
         let _ = write!(
             s,
-            r#"<line x1="{x:.0}" y1="{ly:.0}" x2="{x2:.0}" y2="{ly:.0}" stroke="{c}" stroke-width="3"/><text x="{tx:.0}" y="{ty:.0}" font-size="10" fill="#333">N = {n}</text>"#,
+            r##"<line x1="{x:.0}" y1="{ly:.0}" x2="{x2:.0}" y2="{ly:.0}" stroke="{c}" stroke-width="3"/><text x="{tx:.0}" y="{ty:.0}" font-size="10" fill="#333">N = {n}</text>"##,
             x = ax0 + apw + 30.0,
             ly = ly,
             x2 = ax0 + apw + 54.0,
@@ -654,7 +654,7 @@ fn cmd_svg(dir: &str) {
     }
     let _ = write!(
         s,
-        r#"<text x="{lx:.0}" y="{ly:.0}" font-size="9" fill="#666">solid beta=0.50</text><text x="{lx:.0}" y="{ly2:.0}" font-size="9" fill="#666">dotted 0.40 / dashed 0.60</text>"#,
+        r##"<text x="{lx:.0}" y="{ly:.0}" font-size="9" fill="#666">solid beta=0.50</text><text x="{lx:.0}" y="{ly2:.0}" font-size="9" fill="#666">dotted 0.40 / dashed 0.60</text>"##,
         lx = ax0 + apw + 30.0,
         ly = 100.0 + ns.len() as f64 * 16.0 + 8.0,
         ly2 = 100.0 + ns.len() as f64 * 16.0 + 20.0
@@ -664,7 +664,7 @@ fn cmd_svg(dir: &str) {
     let linrate = if lin.is_empty() { f64::NAN } else { lin.iter().map(|r| r.rate).sum::<f64>() / lin.len() as f64 };
     let _ = write!(
         s,
-        r#"<text x="16" y="{y:.0}" font-size="10" fill="#444">Specificity control (linear Bohr plant, beta = 0.50, theta = 1): mean U^3 firing rate {lr:.2} - see power-summary.csv for the matched U^2 rates. Every number [pcc:unverified].</text>"#,
+        r##"<text x="16" y="{y:.0}" font-size="10" fill="#444">Specificity control (linear Bohr plant, beta = 0.50, theta = 1): mean U^3 firing rate {lr:.2} - see power-summary.csv for the matched U^2 rates. Every number [pcc:unverified].</text>"##,
         y = h - 14.0,
         lr = linrate
     );
@@ -703,7 +703,10 @@ fn main() {
         "power" => {
             let d = arg("--dials-050", "quad,lin");
             let dials: Vec<&str> = d.split(',').collect();
-            cmd_power(&dir, &dials);
+            let out = arg("--out", &dir);
+            let ps = arg("--primes", "");
+            let primes: Vec<u64> = if ps.is_empty() { vec![] } else { ps.split(',').map(|x| x.parse().unwrap()).collect() };
+            cmd_power(&dir, &out, &dials, &primes);
         }
         "locate" => cmd_locate(&dir),
         "svg" => cmd_svg(&dir),
