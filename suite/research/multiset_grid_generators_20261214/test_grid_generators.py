@@ -44,8 +44,10 @@ def check_table(dest,name,ranks,cols,products):
     basis,packed = [],[]
     kernel = prev = 0
     profile = []
+    masks = []
     with (dest/(name+'.bin')).open('rb') as stream, (dest/(name+'.sel')).open('rb') as selection:
         for d,expected in enumerate(ranks+[N]):
+            mask = []
             heads = terms = keep = cost = 0
             for w in words(range(width),d):
                 v = bytes([1])*N
@@ -71,6 +73,7 @@ def check_table(dest,name,ranks,cols,products):
                     # No carries between sites as 455 * 12 * 12 < 65536.
                     s = sum(a*b for a,b in zip(c,packed) if a)
                     assert v==bytes(x%13 for x in unpack('<455H',s.to_bytes(2*N,'little')))
+                mask.append(str(bit[0]))
                 heads += 1
                 terms += weight
                 keep += bit[0]
@@ -79,13 +82,15 @@ def check_table(dest,name,ranks,cols,products):
             pure,lift = next(products)
             top = lift-kernel
             assert keep==heads-top
+            if heads:
+                masks.append([name,d,heads,'all' if heads==keep else 'none' if not keep else ''.join(mask)])
             profile.append([name,width,d,expected,kernel+heads,heads,top,width*prev-top,
                             pure,width*kernel-pure,lift,(width+1)*kernel-lift,keep,terms,cost])
             kernel += heads
             prev = heads
         assert not stream.read(1) and not selection.read(1)
     assert rank(basis)==len(basis)==N
-    return profile
+    return profile,masks
 
 
 def audit(dest):
@@ -95,6 +100,7 @@ def audit(dest):
     result = subprocess.run([dest/'verify',dest],input=requests,text=True,stdout=subprocess.PIPE,check=True)
     products = (tuple(map(int,s.split())) for s in result.stdout.splitlines())
     old = {path:digest for digest,path in (s.split() for s in (parent/'tables.sha256').read_text().splitlines())}
+    selections = []
     with (dest/'profile.csv').open() as f:
         rows = csv.reader(f)
         next(rows)
@@ -105,13 +111,18 @@ def audit(dest):
                 prior = name.replace('nested','moved').replace('indicator','moved454')+'.bin'
                 if prior in old:
                     assert hashlib.sha256((dest/(name+'.bin')).read_bytes()).hexdigest()==old[prior]
-                block = check_table(dest,name,ranks,cols,products)
+                block,masks = check_table(dest,name,ranks,cols,products)
+                selections.extend(masks)
                 for row in block:
                     assert next(rows)==list(map(str,row))
                 summary.writerow([name,len(cols),len(ranks),max(r[2] for r in block if r[12]),
                                   block[-1][4],*[sum(r[j] for r in block) for j in [12,13,14]]])
                 print('verified',name,flush=True)
         assert next(rows,None) is None and next(products,None) is None
+    with (dest/'selection.csv').open('w') as f:
+        out = csv.writer(f,lineterminator='\n')
+        out.writerow(['case','degree','heads','mask'])
+        out.writerows(selections)
 
 
 class GeneratorTests(unittest.TestCase):

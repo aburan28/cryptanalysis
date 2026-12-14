@@ -1437,6 +1437,26 @@
         "GridDegree.nested",
         "GridDegree.independent"
       ]
+    },
+    "suite/research/multiset_grid_generators_20261214/GridGenerators.lean": {
+      "sha256": "1d6bc99a0cbba1c9b1316a80cf0452402d80437931e5077712e9a0e0c2845ce3",
+      "project_inputs": {
+        "suite/research/multiset_grid_generators_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_grid_generators_20261214/lakefile.toml": "2629684aa9f1bd7f3d1924c1117d9dcbc3a405e0e9c8745e742e6c1c10d7b37a"
+      },
+      "requested": [
+        "GridGenerators.minimum",
+        "GridGenerators.nullities",
+        "GridGenerators.layer",
+        "GridGenerators.support"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridGenerators.minimum",
+        "GridGenerators.nullities",
+        "GridGenerators.layer",
+        "GridGenerators.support"
+      ]
     }
   }
 }
