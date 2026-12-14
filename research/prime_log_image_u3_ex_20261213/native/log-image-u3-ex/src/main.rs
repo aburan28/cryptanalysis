@@ -108,6 +108,8 @@ pub struct Row {
     pub butterflies: u64,
     pub pair_ops: u64,
     pub secs: f64,
+    /// |U2 - (E+/N^3 - alpha^4)|: exact identity linking the FFT U2 to the integer additive energy
+    pub ident_err: f64,
 }
 
 pub struct Eval {
@@ -167,6 +169,11 @@ pub fn eval_family(root: &str, curve: &Spec, n: usize, family: &str, a: &[usize]
         butterflies: g.butterflies() - b0,
         pair_ops,
         secs: t0.elapsed().as_secs_f64(),
+        ident_err: {
+            let nf = n as f64;
+            let alpha = a.len() as f64 / nf;
+            (obs[0] - (e.e_add as f64 / nf.powi(3) - alpha.powi(4))).abs()
+        },
     };
     Eval { row, nulls }
 }
@@ -345,6 +352,8 @@ fn summarize(root: &str, protocol_sha: &str, seeds_sha: &str, curves: &[String],
     let n_z = ord.iter().filter(|r| is_test_family(&r.family)).map(|r| r.z.iter().flatten().count()).sum::<usize>();
     let n_flag = ord.iter().filter(|r| is_test_family(&r.family)).map(|r| r.z.iter().flatten().filter(|z| z.abs() >= 3.0).count()).sum::<usize>();
     let _ = write!(o, "\"P2\":{{\"ordinary_test_z_values\":{},\"flags_abs_z_ge_3\":{},\"max_abs_z\":{:.4},\"flags\":[{}],\"flag_groups\":[{}],\"open_leads_ge_3_curves_same_sign\":[{}]}},", n_z, n_flag, max_abs, flags, grp, leads);
+    let max_ident = rows.iter().map(|r| r.ident_err).fold(0.0f64, f64::max);
+    let _ = write!(o, "\"U2_Eadd_identity_max_abs_err\":{},", f64s(max_ident));
     let _ = write!(o, "\"AA\":{{\"cells\":{},\"cells_with_any_abs_z_ge_3\":{}}},", aa.len(), aa_flag);
     let _ = write!(o, "\"rows\":[");
     for (i, r) in rows.iter().enumerate() {
@@ -519,6 +528,7 @@ mod tests {
         let e1 = eval_family(ROOT, &sp, n, "AA", &a, 25, &mut g);
         let e2 = eval_family(ROOT, &sp, n, "AA", &a, 25, &mut g);
         assert_eq!(e1.row.z, e2.row.z);
+        assert!(e1.row.ident_err < 1e-13, "U2 vs E+ identity {}", e1.row.ident_err);
         for z in e1.row.z.iter().flatten() {
             assert!(z.abs() < 4.0, "{:?}", e1.row.z);
         }
