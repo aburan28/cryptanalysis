@@ -787,9 +787,12 @@ fn compare_targets(box_targets: &Value, sel_targets: &Value) -> bool {
     })
 }
 
-fn vacuous_cell(cell: &Value) -> bool {
-    cell["search"]["candidate_cells"].as_u64() == Some(0)
-        && cell["selector"]["accepted_cells"].as_u64() == Some(0)
+/// A cell is vacuous when the box enumerated no cells at all (no eligible
+/// pair: p=31 and p=109, whose single base point has no eligible arm).
+/// Keyed off the box total, not the selector's: a cell where the selector
+/// emits nothing but the box scanned cells is a real (zero-yield) cell.
+fn vacuous_cell(box_cell: &Value) -> bool {
+    box_cell["search"]["candidate_cells"].as_u64() == Some(0)
 }
 
 /// Execute the frozen selector study and write its canonical pretty JSON.
@@ -816,7 +819,7 @@ pub fn run_selector_study(input_path: &str, output_path: &str) -> Result<(), Box
         let box_targets = evaluate_targets(&input, "equivalence", p)?;
         let sel_targets = evaluate_targets_selector(&input, "equivalence", p)?;
         let target_equivalence = compare_targets(&box_targets, &sel_targets);
-        let vacuous = vacuous_cell(&sel_cell);
+        let vacuous = vacuous_cell(&box_cell);
         let box_ops = box_cell["cost"]["lift_charged_ops"].as_u64().unwrap_or(0);
         let sel_ops = sel_cell["cost"]["lift_charged_ops"].as_u64().unwrap_or(0);
         let cost_dominance = sel_ops < box_ops;
@@ -864,7 +867,7 @@ pub fn run_selector_study(input_path: &str, output_path: &str) -> Result<(), Box
         let sel_targets = evaluate_targets_selector(&input, "held_out", p)?;
         let box_targets = evaluate_targets(&input, "held_out", p)?;
         let target_equivalence = compare_targets(&box_targets, &sel_targets);
-        let vacuous = vacuous_cell(&sel_cell);
+        let vacuous = vacuous_cell(&box_cell);
         let box_ops = box_cell["cost"]["lift_charged_ops"].as_u64().unwrap_or(0);
         let sel_ops = sel_cell["cost"]["lift_charged_ops"].as_u64().unwrap_or(0);
         let cost_dominance = sel_ops < box_ops;
