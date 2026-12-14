@@ -472,6 +472,18 @@ frozen streams.
 | `results-summary.json` | `652cfb12287213a6...` |
 | `rank-per-op.svg` | `e0c5ed5b108ba8e6...` |
 
+**Raw bytes.** `isogeny-labs/artifacts`, study
+`20261214-prime-field-large-prime-residual` (PR #3, merged
+`812c6032f56d3f75cbd06638cb3560da7a418769`), holds the per-cell run log — the
+only artifact not committed here — beside a content-addressed copy of every
+receipt. S3 is not relied on (owner, 2026-12-14). Hydrate one object by its
+manifest sha256 with `cp store/sha256/<aa>/<hex> <destination>`, or verify the
+whole store with `python3 tools/check.py` in that clone. No
+`tools/artifacts/artifacts.py push` pointer is written in this repository
+because no receipt here exceeds the size policy: the largest is
+`results-summary.json` at 16 KiB, against a 1 MiB limit for non-code files and
+64 KiB for data-suffixed ones, and the report reads each of them directly.
+
 Reproduce (deterministic; `cells.csv` comes back byte for byte):
 
 ```sh
