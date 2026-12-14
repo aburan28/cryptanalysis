@@ -356,7 +356,29 @@ pub fn run(seeds_path: &str, out_dir: &str, timeout_s: u64, mem_kb: u64) {
     std::fs::create_dir_all(&workdir).expect("creating the output directory");
 
     let started = now_utc();
-    let mut rows: Vec<String> = Vec::new();
+    // Rows are appended to cells.jsonl as they complete, and a cell already in
+    // that file is skipped, so a long sweep survives an interruption and can be
+    // continued without re-running finished cells. msolve is deterministic at
+    // fixed input and one thread, so a continued sweep is the same experiment.
+    let jsonl_path = out.join("cells.jsonl");
+    let existing = std::fs::read_to_string(&jsonl_path).unwrap_or_default();
+    let mut rows: Vec<String> = existing
+        .lines()
+        .filter(|l| !l.trim().is_empty())
+        .map(|l| l.to_string())
+        .collect();
+    let done: std::collections::HashSet<String> = rows
+        .iter()
+        .filter_map(|r| j::field_of(r, "cell"))
+        .collect();
+    if !done.is_empty() {
+        eprintln!("continuing: {} cells already recorded", done.len());
+    }
+    let mut jsonl = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&jsonl_path)
+        .expect("opening cells.jsonl");
     let mut rho_rows: Vec<String> = Vec::new();
 
     for &p in frozen_primes(2).iter() {
@@ -405,20 +427,37 @@ pub fn run(seeds_path: &str, out_dir: &str, timeout_s: u64, mem_kb: u64) {
                             let reps = if set == BaseKind::Random { REPLICATES } else { 1 };
                             for rep in 0..reps {
                                 let cell = Cell { p, m, n, set, pres, target_kind, rep };
-                                eprintln!("cell {}", cell.id());
-                                match run_cell(
+                                if done.contains(&cell.id()) {
+                                    continue;
+                                }
+                                let t_cell = std::time::Instant::now();
+                                let row = match run_cell(
                                     &cell, &inst, &f, &c, &root, &workdir, timeout_s, mem_kb,
                                 ) {
-                                    Some(row) => rows.push(row),
-                                    None => rows.push(j::obj(&[
+                                    Some(row) => row,
+                                    None => j::obj(&[
                                         j::s("cell", &cell.id()),
                                         j::s("msolve_status", "not_constructed"),
                                         j::s(
                                             "note",
                                             "the cell could not be constructed (no auxiliary curve at this N, or no usable target); kept as a censored row",
                                         ),
-                                    ])),
+                                    ]),
+                                };
+                                eprintln!(
+                                    "cell {} -> D={} width={} status={} ({:.1}s)",
+                                    cell.id(),
+                                    j::field_of(&row, "solving_degree").unwrap_or_else(|| "NA".into()),
+                                    j::field_of(&row, "macaulay_width").unwrap_or_else(|| "NA".into()),
+                                    j::field_of(&row, "msolve_status").unwrap_or_else(|| "NA".into()),
+                                    t_cell.elapsed().as_secs_f64()
+                                );
+                                {
+                                    use std::io::Write as _;
+                                    writeln!(jsonl, "{row}").expect("appending to cells.jsonl");
+                                    jsonl.flush().ok();
                                 }
+                                rows.push(row);
                             }
                         }
                     }
