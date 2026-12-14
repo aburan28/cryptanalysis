@@ -2,6 +2,7 @@
 
 ## Active items
 - [x] Symmetry-closure fragility control for index-calculus factor bases (PR #2791, completed 2026-12-14: both hypotheses refuted in opposite directions - robust for one logarithm (19/19 below proportional, median 0.756), fragile for all logarithms (18/19 above, median 1.340); note research/symmetry-fragility-20261214/) (Riemann-Encabulator-2 idea 1, assessed in workspace PR #795): measure the effective independent-unknown count of a symmetry-quotiented factor base against its raw orbit count, with a broken-symmetry negative-control arm that perturbs a fraction of the base, and decide whether approximate symmetry buys partial credit or falls off a cliff (Claude Code, started 2026-12-14, branch claude/vibrant-wozniak-2z8nfx)
+- [x] Certify S₄ minimal filtered generators (Codex, started 2026-12-13, branch research/s4-macaulay-20261213, PR #2817)
 - [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
 - [x] Minimize nested S₄ coordinates by input (Codex, started 2026-12-13, branch research/s4-cascade-20261213, PR #2815)
 - [x] Test seven nested S₄ coordinates (Codex, started 2026-12-13, branch research/s4-nested-20261213, PR #2814)

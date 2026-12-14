@@ -753,6 +753,24 @@
         "Frontier.depth",
         "Frontier.size"
       ]
+    },
+    "suite/research/s4_macaulay_20261213/Macaulay.lean": {
+      "sha256": "0f8637c47971bd0f052b9963bf4b675db7b8dff606a0c9788df37eb04434bf6a",
+      "project_inputs": {
+        "suite/research/s4_macaulay_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_macaulay_20261213/lakefile.toml": "634fced8080d5b977f927bb297a4568db30b8acf52f86bbc9beec4c78555a4a5"
+      },
+      "requested": [
+        "Macaulay.complement",
+        "Macaulay.deficiency",
+        "Macaulay.layers"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Macaulay.complement",
+        "Macaulay.deficiency",
+        "Macaulay.layers"
+      ]
     }
   }
 }
