@@ -87,7 +87,9 @@ def cut(mask,t,n,chosen):
             piv[j]=[a*inv%13 for a in v]
             if len(piv)==n:
                 return []
-    return [i for i in range(1,len(B)+1) if any(reduce(cols[i-1]))]
+    outside=[i for i in range(1,len(B)+1) if any(reduce(cols[i-1]))]
+    assert outside, "even the full block fails"
+    return outside
 
 def cases():
     with lzma.open(ROOT.parent/'s4_blocks_20261213/results.csv.xz','rt') as f:

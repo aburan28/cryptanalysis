@@ -33,7 +33,7 @@ theorem rank (columns plain grid n r : Nat)
 theorem minima (slots count : Nat) (linear : 54 ≤ slots)
     (small : slots*(slots+1)/2 ≤ count + 3) :
     50 ≤ slots - 4 ∧ 1482 ≤ count := by
-  have h := Nat.mul_le_mul linear (Nat.succ_le_succ linear)
+  have h : 2970 ≤ slots*(slots+1) := Nat.mul_le_mul linear (Nat.succ_le_succ linear)
   omega
 end PairLift
 #print axioms PairLift.heads
