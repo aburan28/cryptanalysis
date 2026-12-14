@@ -13,3 +13,13 @@ No randomization or external selection. Use separate evaluation,
 homogeneous and affine rank checks. Compare matched field costs,
 matrix dimensions, row counts and iteration traces. Keep the
 distinction between input systems and these presentations.
+
+All bounds attained. Additionally seek a nested minimum upgrade
+of the supplied #2821 stream. Test appending each single omitted
+tail row in order for every forced input through first success.
+If needed then append a combination of tail rows weighted by
+row zero of projection code 0..63. For the two unforced misses
+preserve the unchanged stream for iteration and compare the new
+one-shot projection. Count appended rows as copies in the matched
+construction convention. Attribute the larger Macaulay matrix
+to the verification side. Record all selected codes.
