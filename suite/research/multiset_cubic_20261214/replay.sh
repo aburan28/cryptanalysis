@@ -8,6 +8,8 @@ compute=(exp compute --)
 if [[ ${GITHUB_ACTIONS:-} == true ]];then compute=(); fi
 ../multiset_arity_20261214/replay.sh "$tmp/parent"
 "${compute[@]}" python3 -B test_cubic.py "$tmp"
+"${compute[@]}" python3 -B s4.py "$tmp"
+cat "$tmp/s4.csv"
 cat "$tmp/summary.csv"
 (cd "$tmp" && sha256sum costs.csv) | tee "$tmp/digest"
 if [[ -n ${1:-} ]];then
