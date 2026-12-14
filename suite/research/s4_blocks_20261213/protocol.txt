@@ -30,3 +30,11 @@ candidate blocks per size, 25 CPU seconds per call. Timeouts or
 solver-only exclusions will not be used as proofs. Keep the
 smallest independently verified block. The 64-entry divisor
 minimum is checked separately by exhaustive face enumeration.
+
+The SAT screen reached 46 after returning UNSAT up to 45.
+Independently certify the size-45 exclusion by regenerating
+necessary cuts from the logged 45-candidates, emitting a fresh CNF
+and checking a proof. Restrict the claim to padded pair coverage
+and connected triples. Select quartic shifts by greedy coverage of
+degrees <=10 then prune redundant shifts. Use all grid rows
+and their three coordinate shifts. Verify structure separately.
