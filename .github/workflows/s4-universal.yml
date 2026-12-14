@@ -1,7 +1,7 @@
 name: S4 universal replay
 on:
   pull_request:
-    branches: [main, research/s4-menu-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_universal_20261213/**'
       - '.github/workflows/s4-universal.yml'
@@ -44,7 +44,9 @@ jobs:
           rustc --edition=2021 -C opt-level=1 -C overflow-checks=yes --test main.rs -o "$RUNNER_TEMP/check"
           "$RUNNER_TEMP/check" --exact universal --nocapture | tee "$RUNNER_TEMP/output"
           grep -E '^mask,|^[0-9]+,' "$RUNNER_TEMP/output" | diff -u <(xz -dc results.csv.xz) -
+          grep -E "^(MISS|WIN|REJECT|TOTAL) " "$RUNNER_TEMP/output" | diff -u <(xz -dc search.txt.xz) -
           python3 report.py
+          diff -u <(git show HEAD:suite/research/s4_universal_20261213/report.svg) report.svg
       - name: Check the pinned Lean implications
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
