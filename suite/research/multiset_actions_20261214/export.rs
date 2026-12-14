@@ -96,7 +96,12 @@ fn export(f: &Field, poly: Poly) {
                 .collect()
         })
         .collect();
-    println!("{{\"p\":{},\"terms\":{},\"blocks\":{},\"columns\":{},\"steps\":{},\"basis\":{:?},\"actions\":{:?}}}",
+    let extra = if f.q == 7 {
+        r#""budgets":[3],"restrictions":[1],"#
+    } else {
+        ""
+    };
+    println!("{{{extra}\"p\":{},\"terms\":{},\"blocks\":{},\"columns\":{},\"steps\":{},\"basis\":{:?},\"actions\":{:?}}}",
         f.q, family.q.len(), pieces.len(), columns, calls, basis, actions);
 }
 
