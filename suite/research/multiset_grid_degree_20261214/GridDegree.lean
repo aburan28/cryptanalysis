@@ -59,7 +59,9 @@ theorem nested (deg : Nat → Nat) (mono : ∀ u v, u ≤ v → deg u ≤ deg v)
     (w : Nat) (lo : 5 ≤ w) (hi : w ≤ 454) :
     max 6 (minimum w) ≤ deg w := by
   have h : 6 ≤ deg 5 := sharp 5 (by decide) (by decide)
-  exact max_le (Nat.le_trans h (mono 5 w lo)) (sharp w (by omega) hi)
+  have a := mono 5 w lo
+  have b := sharp w (by omega) hi
+  omega
 
 theorem independent (w t d : Nat) (slots : w+1 ≤ capacity t)
     (small : capacity d ≤ w) : d < t := by

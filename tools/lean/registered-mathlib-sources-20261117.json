@@ -1419,7 +1419,7 @@
       ]
     },
     "suite/research/multiset_grid_degree_20261214/GridDegree.lean": {
-      "sha256": "44a9c2d68eb73705d6a1237cbd269b44b6f47f460b21799b6fd9b4eebf47690a",
+      "sha256": "08454af0a5ac927269ff584b6e8247f5dad2473a73e783072d625cda51363c0f",
       "project_inputs": {
         "suite/research/multiset_grid_degree_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
         "suite/research/multiset_grid_degree_20261214/lakefile.toml": "bc3145320371f26c4784534fe0125befa6ba3167ac84ab67f68ab758109a57dc"
