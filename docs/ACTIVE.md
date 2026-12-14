@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Joint membership exchanges (Codex, started 2026-12-14, branch research/multiset-exchange-20261214, PR #2886)
 - [x] Residual incidence bounds (Codex, started 2026-12-14, branch research/multiset-balance-20261214, PR #2882)
 - [x] Pursue LEAD-ICE-semaev-yield-model-coset-typing: in-regime coset-typed Semaev solver-degree conservation test (EXP-SEMBIN-d830d5 Stage 2, rescoped cells (30,7,3) and (36,8,4), frozen seeds 2026091805-07): faithful Rust re-implementation per the frozen spec (vault runner inaccessible on this host), image-instrument refinement per DEC-20261003-67bf9d, arms untyped/additive-coset-typed/degenerate/randomized-null, exact yield + degree-4 closure + complete cost per verified independent relation, one O-* label (OpenCode, started 2026-12-13, branch research/sembin-coset-typing-stage2-20261213, PR #2763)
 - [x] Degree ten packing (Codex, started 2026-12-14, branch research/multiset-packing-20261214, PR #2881)
