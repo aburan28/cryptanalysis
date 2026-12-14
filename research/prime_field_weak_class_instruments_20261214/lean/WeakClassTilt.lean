@@ -58,13 +58,13 @@ def tiltDen (np nm dd dn : Int) : Int := weightPlus np dd dn + weightMinus nm dd
 theorem tiltNum_eq (np nm dd dn : Int) :
     tiltNum np nm dd dn = (np - nm) * dd + (np + nm) * dn := by
   unfold tiltNum weightPlus weightMinus
-  ring
+  grind
 
 /-- The accepted denominator in imbalance/size coordinates: `m * dd + d * dn`. -/
 theorem tiltDen_eq (np nm dd dn : Int) :
     tiltDen np nm dd dn = (np + nm) * dd + (np - nm) * dn := by
   unfold tiltDen weightPlus weightMinus
-  ring
+  grind
 
 /-- **Calibration.** On a balanced population (`np = nm`, i.e. `d = 0`) the accepted mean
 character is exactly `delta = dn / dd`, stated cross-multiplied so no division occurs:
@@ -72,7 +72,7 @@ character is exactly `delta = dn / dd`, stated cross-multiplied so no division o
 theorem tilt_mean_balanced (n dd dn : Int) :
     tiltNum n n dd dn * dd = dn * tiltDen n n dd dn := by
   unfold tiltNum tiltDen weightPlus weightMinus
-  ring
+  grind
 
 /-- **A/A control.** At `delta = 0` the tilt is a pure thinning: the accepted population
 keeps the original bias `d / m`, stated cross-multiplied as
@@ -80,7 +80,7 @@ keeps the original bias `d / m`, stated cross-multiplied as
 theorem tilt_zero_is_unbiased (np nm dd : Int) :
     tiltNum np nm dd 0 * (np + nm) = tiltDen np nm dd 0 * (np - nm) := by
   unfold tiltNum tiltDen weightPlus weightMinus
-  ring
+  grind
 
 /-- **Composition (Moebius / velocity-addition law).** Applying a tilt `(dn, dd)` and then
 a tilt `(en, ed)` is the same as applying the single tilt
@@ -95,7 +95,7 @@ theorem tilt_compose (np nm dd dn ed en : Int) :
         = (np - nm) * (dd * ed + dn * en) + (np + nm) * (dn * ed + dd * en))
     ∧ ((tiltDen np nm dd dn) * ed + (tiltNum np nm dd dn) * en
         = (np + nm) * (dd * ed + dn * en) + (np - nm) * (dn * ed + dd * en)) := by
-  constructor <;> (unfold tiltNum tiltDen weightPlus weightMinus; ring)
+  constructor <;> (unfold tiltNum tiltDen weightPlus weightMinus; grind)
 
 /-- The composed tilt of `tilt_compose` reduces to the Moebius sum of the two tilts:
 with `delta_i = n_i / d_i`, the composite numerator over denominator is
@@ -104,7 +104,7 @@ with `delta_i = n_i / d_i`, the composite numerator over denominator is
 theorem tilt_compose_is_moebius (dd dn ed en : Int) :
     (dn * ed + dd * en) * (dd * ed) = (dd * ed) * (dn * ed + dd * en)
     ∧ (dd * ed + dn * en) * (dd * ed) = (dd * ed) * (dd * ed + dn * en) := by
-  constructor <;> ring
+  constructor <;> grind
 
 end WeakClassTilt
 

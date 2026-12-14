@@ -9,8 +9,12 @@
 //!   freeze-primes     the 24 frozen primes (pre-outcome)
 //!   freeze-curves     the 3600 frozen curves (pre-outcome)
 //!   measure           the instrument panel, the planted power curve and the tests
+//!   analyse           replay check, AUC/bootstrap, subgroup-order diagnostic,
+//!                     single-shift power fit, full-count control (post hoc)
 //!   rho-reference     matched same-target negation-map Pollard rho
 
+mod analysis;
+mod analyse;
 mod curve;
 mod field;
 mod instruments;
@@ -52,9 +56,10 @@ fn main() {
         "freeze-primes" => cmd_freeze_primes(&outdir),
         "freeze-curves" => cmd_freeze_curves(&outdir),
         "measure" => cmd_measure(&outdir),
+        "analyse" => analyse::cmd_analyse(&outdir),
         "rho-reference" => cmd_rho(&outdir),
         _ => {
-            eprintln!("usage: weakclass <selftest|freeze-primes|freeze-curves|measure|rho-reference> [--out DIR]");
+            eprintln!("usage: weakclass <selftest|freeze-primes|freeze-curves|measure|analyse|rho-reference> [--out DIR] [--expect-digest HEX]");
             std::process::exit(2);
         }
     }
@@ -266,6 +271,10 @@ struct CurveReadings {
     witness_cost: Counters,
     plant_cost: Counters,
     plant_candidates: u64,
+    /// the sampled abscissae themselves, for the post-hoc `analyse` subcommand only
+    plain_xs: Vec<u64>,
+    /// planted_xs[delta_index]
+    planted_xs: Vec<Vec<u64>>,
 }
 
 fn shifts_for(f: &Fp) -> Vec<u64> {
@@ -357,6 +366,7 @@ fn measure_curve(f: &Fp, it: &Instance, shifts: &[u64]) -> CurveReadings {
     let witness_cost = f.counters().minus(c1);
 
     let mut planted = Vec::new();
+    let mut planted_xs = Vec::new();
     let mut plant_cost = Counters::default();
     let mut plant_candidates = 0u64;
     if it.class == Class::O2 {
@@ -373,6 +383,7 @@ fn measure_curve(f: &Fp, it: &Instance, shifts: &[u64]) -> CurveReadings {
                 row[ti] = read(f, &txs[..t], shifts);
             }
             planted.push(row);
+            planted_xs.push(txs);
         }
         plant_cost = f.counters().minus(c2);
     }
@@ -384,48 +395,89 @@ fn measure_curve(f: &Fp, it: &Instance, shifts: &[u64]) -> CurveReadings {
         witness_cost,
         plant_cost,
         plant_candidates,
+        // the sampled abscissae themselves, for the post-hoc `analyse` subcommand only
+        plain_xs: xs,
+        planted_xs,
     }
 }
 
 /// One test cell of the natural-class panel.
 struct Cell {
-    bits: u32,
-    class: &'static str,
-    t: usize,
-    instr: &'static str,
-    n_class: usize,
-    n_ref: usize,
-    mean_class: f64,
-    mean_ref: f64,
-    sd_class: f64,
-    sd_ref: f64,
-    stat: f64,
-    p_raw: f64,
-    p_holm: f64,
-    detect_rate: f64,
-    q99_ref: f64,
+    pub bits: u32,
+    pub class: &'static str,
+    pub t: usize,
+    pub instr: &'static str,
+    pub n_class: usize,
+    pub n_ref: usize,
+    pub mean_class: f64,
+    pub mean_ref: f64,
+    pub sd_class: f64,
+    pub sd_ref: f64,
+    pub stat: f64,
+    pub p_raw: f64,
+    pub p_holm: f64,
+    pub detect_rate: f64,
+    pub q99_ref: f64,
 }
 
 /// One test cell of the planted power curve.
 struct PlantCell {
-    bits: u32,
-    delta_num: u64,
-    t: usize,
-    instr: &'static str,
-    n: usize,
-    mean: f64,
-    p_raw: f64,
-    p_holm: f64,
-    detect_rate: f64,
-    q99_ref: f64,
+    pub bits: u32,
+    pub delta_num: u64,
+    pub t: usize,
+    pub instr: &'static str,
+    pub n: usize,
+    pub mean: f64,
+    pub p_raw: f64,
+    pub p_holm: f64,
+    pub detect_rate: f64,
+    pub q99_ref: f64,
+}
+
+/// Everything `measure` produces, held in memory so that `analyse` can replay
+/// the measurement and check it against the committed files without writing.
+struct MeasureOut {
+    pub all: Vec<Instance>,
+    pub readings: Vec<CurveReadings>,
+    pub cells_csv: String,
+    pub power_csv: String,
+    pub jsonl: String,
+    pub summary_json: String,
+    pub svg: String,
+    pub decision: &'static str,
+    pub natural_detections: usize,
+    pub aa_raw: usize,
+    pub aa_holm: usize,
+    pub control_ok: bool,
+    pub wall_seconds: f64,
+}
+
+fn expect_digest_arg() -> Option<String> {
+    std::env::args()
+        .position(|a| a == "--expect-digest")
+        .and_then(|i| std::env::args().nth(i + 1))
 }
 
 #[allow(clippy::type_complexity)]
 fn cmd_measure(outdir: &str) {
+    let o = run_measure(expect_digest_arg().as_deref());
+    write_file(outdir, "cells.csv", &o.cells_csv);
+    write_file(outdir, "power.csv", &o.power_csv);
+    write_file(outdir, "per-curve-readings.jsonl", &o.jsonl);
+    write_file(outdir, "results-summary.json", &o.summary_json);
+    write_file(outdir, "REPORT.svg", &o.svg);
+    println!("decision={}", o.decision);
+    println!("natural_class_detections_holm={}", o.natural_detections);
+    println!("aa_raw_significant={} aa_holm_significant={}", o.aa_raw, o.aa_holm);
+    println!("positive_control_passes={}", o.control_ok);
+    println!("wall_seconds={:.1}", o.wall_seconds);
+}
+
+/// The frozen measurement (`measure`), as a pure function of the frozen panel.
+/// It writes nothing; `cmd_measure` writes its outputs and `analyse` replays them.
+#[allow(clippy::type_complexity)]
+fn run_measure(expect: Option<&str>) -> MeasureOut {
     let started = std::time::Instant::now();
-    let expect = std::env::args()
-        .position(|a| a == "--expect-digest")
-        .and_then(|i| std::env::args().nth(i + 1));
     eprintln!("building the frozen panel ...");
     let (all, scan_rows, setup_cost, base_cost) = build_panel(true);
     let digest = panel_digest(&all);
@@ -435,7 +487,12 @@ fn cmd_measure(outdir: &str) {
     eprintln!("panel {} curves, digest {}", all.len(), &digest[..16]);
 
     // readings[curve_index]
-    let mut readings: Vec<CurveReadings> = Vec::with_capacity(all.len());
+    // Readings are stored at the index of their instance in `all`. The panel is
+    // laid out in the order the primes were drawn, while the measurement loop
+    // visits the primes of a bit size in ascending order; pushing into a flat
+    // vector in visit order silently pairs every reading with another curve's
+    // instance (the defect of the first WIP measurement, see REPORT.md).
+    let mut readings: Vec<Option<CurveReadings>> = (0..all.len()).map(|_| None).collect();
     let mut sample_cost = Counters::default();
     let mut witness_cost = Counters::default();
     let mut plant_cost = Counters::default();
@@ -455,7 +512,7 @@ fn cmd_measure(outdir: &str) {
             let shifts = shifts_for(&f);
             let t0 = std::time::Instant::now();
             let mut n_here = 0usize;
-            for it in all.iter().filter(|i| i.p == p) {
+            for (ii, it) in all.iter().enumerate().filter(|(_, i)| i.p == p) {
                 let cr = measure_curve(&f, it, &shifts);
                 sample_cost = sample_cost.plus(cr.sample_cost);
                 witness_cost = witness_cost.plus(cr.witness_cost);
@@ -506,7 +563,7 @@ fn cmd_measure(outdir: &str) {
                         jsonl.push('\n');
                     }
                 }
-                readings.push(cr);
+                readings[ii] = Some(cr);
                 n_here += 1;
                 idx += 1;
             }
@@ -520,6 +577,12 @@ fn cmd_measure(outdir: &str) {
             );
         }
     }
+
+    let readings: Vec<CurveReadings> = readings
+        .into_iter()
+        .enumerate()
+        .map(|(i, r)| r.unwrap_or_else(|| panic!("curve {} of the frozen panel was not measured", i)))
+        .collect();
 
     // ---------------- cells -------------------------------------------------
     let perm_stream = Stream::new("null_permutations", root());
@@ -635,7 +698,7 @@ fn cmd_measure(outdir: &str) {
             c.sd_class, c.sd_ref, c.stat, c.p_raw, c.p_holm, c.detect_rate, c.q99_ref
         ));
     }
-    write_file(outdir, "cells.csv", &csv);
+    let cells_csv = csv;
 
     let mut pcsv = String::from(
         "bits,delta,T,instrument,n,mean,p_raw,p_holm,detect_rate,q99_ref\n",
@@ -655,8 +718,6 @@ fn cmd_measure(outdir: &str) {
             c.q99_ref
         ));
     }
-    write_file(outdir, "power.csv", &pcsv);
-    write_file(outdir, "per-curve-readings.jsonl", &jsonl);
 
     // class counts and censored cells
     let mut counts_rows = Vec::new();
@@ -715,10 +776,10 @@ fn cmd_measure(outdir: &str) {
         .collect();
 
     // decision summary
-    let natural_detections: Vec<&Cell> = cells
+    let natural_detections: usize = cells
         .iter()
         .filter(|c| c.class != "O2" && c.p_holm < 0.01)
-        .collect();
+        .count();
     let aa_raw_sig = cells
         .iter()
         .filter(|c| c.class == "O2" && c.p_raw < 0.01)
@@ -777,15 +838,18 @@ fn cmd_measure(outdir: &str) {
         }
     }
 
-    let decision = if !natural_detections.is_empty() && aa_holm_sig == 0 && control_ok {
+    let decision = if natural_detections > 0 && aa_holm_sig == 0 && control_ok {
         "positive"
-    } else if natural_detections.is_empty() && aa_holm_sig == 0 && control_ok {
+    } else if natural_detections == 0 && aa_holm_sig == 0 && control_ok {
         "negative-for-this-protocol"
     } else if !control_ok {
         "obstructed"
     } else {
         "inconclusive"
     };
+    // The wall clock is the one field a replay cannot reproduce; it is captured
+    // here, before the summary is assembled, and never enters any table.
+    let wall_seconds = started.elapsed().as_secs_f64();
 
     let total = sample_cost
         .plus(witness_cost)
@@ -830,22 +894,31 @@ fn cmd_measure(outdir: &str) {
             "verdict",
             J::obj(&[
                 ("decision", J::s(decision)),
-                ("natural_class_detections_holm", natural_detections.len().to_string()),
+                ("natural_class_detections_holm", natural_detections.to_string()),
                 ("aa_cells_raw_significant", aa_raw_sig.to_string()),
                 ("aa_cells_holm_significant", aa_holm_sig.to_string()),
                 ("positive_control_passes", control_ok.to_string()),
             ]),
         ),
-        ("wall_seconds", J::f(started.elapsed().as_secs_f64())),
+        ("wall_seconds", J::f(wall_seconds)),
     ]);
-    write_file(outdir, "results-summary.json", &format!("{}\n", body));
-    write_file(outdir, "REPORT.svg", &svg(&cells, &plants));
-
-    println!("decision={}", decision);
-    println!("natural_class_detections_holm={}", natural_detections.len());
-    println!("aa_raw_significant={} aa_holm_significant={}", aa_raw_sig, aa_holm_sig);
-    println!("positive_control_passes={}", control_ok);
-    println!("wall_seconds={:.1}", started.elapsed().as_secs_f64());
+    let summary_json = format!("{}\n", body);
+    let svg = svg(&cells, &plants);
+    MeasureOut {
+        all,
+        readings,
+        cells_csv,
+        power_csv: pcsv,
+        jsonl,
+        summary_json,
+        svg,
+        decision,
+        natural_detections,
+        aa_raw: aa_raw_sig,
+        aa_holm: aa_holm_sig,
+        control_ok,
+        wall_seconds,
+    }
 }
 
 // ------------------------------------------------------------------- svg
