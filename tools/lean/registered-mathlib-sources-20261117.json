@@ -1623,6 +1623,26 @@
         "IndicatorFlag.line",
         "IndicatorFlag.all_degrees"
       ]
+    },
+    "suite/research/multiset_dictionary_20261214/Dictionary.lean": {
+      "sha256": "c36862c6b74de140a30652f607d9dd28e49e1d0bcf99314c1c3ec2af99c082fe",
+      "project_inputs": {
+        "suite/research/multiset_dictionary_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_dictionary_20261214/lakefile.toml": "0a7f4b715a1a204a778fb63cbf3a4505d3b1134a2ee440391ab2f88597570a06"
+      },
+      "requested": [
+        "Dictionary.shared_bound",
+        "Dictionary.dictionary_bound",
+        "Dictionary.large_overlap",
+        "Dictionary.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Dictionary.shared_bound",
+        "Dictionary.dictionary_bound",
+        "Dictionary.large_overlap",
+        "Dictionary.all_degrees"
+      ]
     }
   }
 }
