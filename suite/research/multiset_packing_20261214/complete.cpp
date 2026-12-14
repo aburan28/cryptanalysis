@@ -80,7 +80,7 @@ int score(const Col& v){
 }
 
 int main(int argc,char**argv){
-    assert(argc==5);
+    assert(argc==6);
     mt19937 rand(stoi(argv[1]));
     for(int i=1;i<13;i++)for(int j=1;j<13;j++)if(i*j%13==1)inv[i]=j;
     int first=stoi(argv[4])+1;
@@ -123,7 +123,7 @@ int main(int argc,char**argv){
             best=total;
             ofstream out(argv[3]);
             for(int j=0;j<58;j++){
-                out<<int(j>=first);
+                out<<int(j>stoi(argv[5]));
                 for(int p:cols[j])out<<' '<<p;
                 out<<'\n';
             }

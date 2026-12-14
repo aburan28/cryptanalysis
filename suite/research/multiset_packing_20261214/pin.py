@@ -30,7 +30,14 @@ def generate(k):
             used.update(c)
             if n==k:break
     if n<k:return
-    free=[0]+list(range(k+1,58))
+    full=next((j for j in range(1,k+1) if union(colors[j])==8191),None)
+    if full:
+        colors[0]=colors[full]
+        colors[full]=colors[k]
+        colors[k]=set()
+        free=list(range(k,58))
+    else:
+        free=[0]+list(range(k+1,58))
     for g,heavy in [(4131,4130),(3344,2320)]:
         remaining=[i for i,v in enumerate(m) if i not in used and v&g]
         random.shuffle(remaining)
