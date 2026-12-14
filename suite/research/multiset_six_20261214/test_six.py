@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 import csv
 from functools import lru_cache
+from itertools import product
 import json
 from pathlib import Path
 import subprocess
@@ -101,6 +102,9 @@ def classify(root, tables):
               (root / "parent/7475").read_text().splitlines()[:-1]]
     assert len(common) == 20
 
+    assert common[14] == {86, 93, 115, 196, 268}
+    assert common[15] == {86, 115, 196, 259, 268}
+
     def signature(pack):
         sites = frozenset().union(*(common[i] for i in pack))
         assert len(sites) == sum(len(common[i]) for i in pack)
@@ -132,6 +136,17 @@ def classify(root, tables):
         assert len({8, 19}.intersection(pack)) == len({14, 15}.intersection(pack)) == 1
     assert frozenset.intersection(*(s for _, s in classes)) == {
         3, 30, 67, 86, 115, 196, 211, 225, 268, 277, 291}
+    # Each of the four base triples admits the same four single additions
+    # and the same four cross-pair additions in this necessary test.
+    regular = set()
+    for a, b in product((8, 19), (14, 15)):
+        for extra in [(0,), (1,), (9,), (16,), *product((0, 1), (9, 16))]:
+            regular.add(tuple(sorted((a, b, 17, *extra))))
+    assert len(regular) == 32
+    assert set(packs) == regular | {
+        (3, 15, 16, 17, 19),
+        (6, 8, 9, 15, 17), (6, 9, 15, 17, 19),
+        (7, 8, 9, 14, 17), (7, 9, 14, 17, 19)}
     assert Path("remaining.txt").read_text() == "".join(
         " ".join(map(str, p)) + "\n" for p in packs)
     print("packs", Counter(map(len, packs)), "classes", Counter(k for k, _ in classes),
