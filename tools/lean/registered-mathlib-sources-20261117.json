@@ -669,6 +669,24 @@
         "TripleGraph.regular",
         "TripleGraph.exceptional"
       ]
+    },
+    "suite/research/s4_fourth_20261213/FourthGraph.lean": {
+      "sha256": "666cc246bf4cd817836cb4f29286d5ad4ed10c434a9e270171e7d4b30d25a3b0",
+      "project_inputs": {
+        "suite/research/s4_fourth_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_fourth_20261213/lakefile.toml": "dbceb6fe177e4ec6374431257352ccf8430d0076334843adb772b73d202e5424"
+      },
+      "requested": [
+        "FourthGraph.floorBound",
+        "FourthGraph.obstruction",
+        "FourthGraph.fiber"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FourthGraph.floorBound",
+        "FourthGraph.obstruction",
+        "FourthGraph.fiber"
+      ]
     }
   }
 }

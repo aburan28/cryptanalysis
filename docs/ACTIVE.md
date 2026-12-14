@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Determine minimum S₄ coordinate count (Codex, started 2026-12-13, branch research/s4-fourth-20261213, PR #2811)
 - [x] Classify third S₄ coordinates (Codex, started 2026-12-13, branch research/s4-triple-20261213, PR #2810)
 - [x] Test two S₄ graph coordinates (Codex, started 2026-12-13, branch research/s4-double-20261213, PR #2809)
 - [x] Compare adaptive S₄ image construction (Codex, started 2026-12-13, branch research/s4-adaptive-20261213, PR #2808)
