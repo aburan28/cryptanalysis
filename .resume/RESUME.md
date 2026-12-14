@@ -1,77 +1,87 @@
-# Resume: cryptanalysis @ claude/vibrant-wozniak-2z8nfx (symmetry-closure fragility)
+# Resume: cryptanalysis @ research/prime-weak-class-instruments-20261214
 
 ## Goal
-Decide whether an index-calculus symmetry fold is **brittle** (a small
-broken fraction costs disproportionately) or **exactly proportional**, so
-that lead design knows whether an approximately symmetric factor base is
-worth anything.  Task line: `docs/ACTIVE.md`, PR #2791.
+Answer the frozen question of PR #2883: can any coordinate statistic computed from at most
+`T` sampled points separate anomalous, small-trace or supersingular prime-field curves from
+ordinary ones with useful power at 16-18 bits, and how does the detectable effect scale with
+`T` and `p`? It matters because the lab's structure instruments ("no signal" rows) have
+never been calibrated against curves whose ECDLP is actually easy, so their null results have
+had no measured dynamic range.
 
 ## Lead / hypothesis
-From `HMarcusWH/Riemann-Encabulator-2`, assessed in
-`isogeny-labs/workspace` PR #795
-(`docs/notes/riemann-encabulator-2-20261214/ASSESSMENT.md`): that
-repository pairs an exact linear reduction (ambient dimension
-268,435,456 to rank four) with the control that **one sign flip destroys
-it**.  Preregistered in the module docs:
-
-- **H0 (expected)** value is exactly proportional: `columns = n + 2b` and
-  the relations needed track `columns`.
-- **H1 (the transfer)** the fold is brittle: a small broken fraction
-  costs more than its share.
-- **Kill criterion**: a flat relations-per-column curve kills the lead.
+`crypto-autoresearcher:knowledge/leads/ecdlp/exotic/LEAD-EXO-weak-class-instrument-calibration.yaml`
+(research-kb `source:cd7d59f24a01b474392467035036f2a1`). Its `next_action` closes the
+2026-11-04 round (36 curves per class, `p <= 2^14`, no detection, minimum detectable shift
+about 0.13 in `u` at 50% power) and leaves open exactly one step: "a larger-p calibration with
+a non-saturated QTT size, and natural weak classes ... at more curves per class". This run is
+that step at 16-18 bits with 200 curves per class.
+H1 (opens the lead): some instrument separates class `A`/`K1`/`S` from `O` at Holm p < 0.01.
+H0 (expected): blind, with the deliverable being the measured sensitivity `delta_min(T, p)`.
+Kill criterion for the run itself: the planted positive control fails, which makes any
+blindness verdict meaningless.
 
 ## Spec
-- Preregistration (arms, cells, seeds, kill criterion, why the arm is
-  matched and why it has power): module docs of
-  `suite/src/cryptanalysis/ic_framework/symmetry_fragility.rs` and the
-  "fragility arm" block of `.../cm_orbit.rs`.
-- Instrument: `cm_orbit_broken_factor_base` / `CmOrbitBrokenBase`
-  (withholds the orbit relation on a nested, seeded subset of orbits,
-  points unchanged) and `run_fragility_stream` (one shared ordered
-  relation stream replayed into every arm's column map).
-- Runner: `suite/examples/symmetry_fragility.rs`, five pinned `j = 0`
-  cells x three replicate streams.
-- Seed manifest: study `symmetry-fragility/v1`; broken-order stream
-  `broken_orbit_order(orbits, 1)` (splitmix64 Fisher-Yates, shared by
-  every arm so broken sets are nested); relation stream `(a, b)` from
-  `stream_seed` in {7, 8, 9} alone, never from the arm; instances
-  `find_j0_instance(bits, seed)` for (20,11), (24,5), (24,7), (28,3).
-- Sources checked: research-kb and ecdb MCP servers were **not
-  reachable** this session; the prior-art review is a capability map of
-  `/home/user/cryptanalysis` + `/home/user/crypto` only (recorded in the
-  note).  Treat novelty statements as unqualified until the KB is run.
+- Protocol: `research/prime_field_weak_class_instruments_20261214/PROTOCOL.md` (frozen
+  2026-12-14 before any measurement; amendments only as a dated `AMENDMENT-*.md`).
+- Predictions: `research/prime_field_weak_class_instruments_20261214/PREDICTIONS.md` (P1-P7).
+- Seeds: `research/prime_field_weak_class_instruments_20261214/SEEDS.json`, schema
+  `experiment-seeds/v1`, PRNG splitmix64 v1, root
+  `037fdf140894c0a88710f3d3d30d19542cd74fc8420080cfe4c271613c6b904a` = SHA-256 of the
+  committed pre-image string in that file. Streams: curve, factor_base, targets, plant,
+  instrument, rho, null_permutations.
+- Frozen primes: `PRIMES.json` (24 primes, 8 per bit size at 16, 17, 18 bits), also copied
+  into `SEEDS.json.instances`.
+- Frozen curves: `INSTANCES.json` (3600 target: 6 classes x 200 per bit size), written by
+  `weakclass freeze-curves`; its `panel_digest_sha256` is the guard that `measure` checks.
+- Reference arms: matched same-target negation-map Pollard rho in the same binary
+  (`weakclass rho-reference`), and the 2026-11-04 crypto-autoresearcher reports named above.
+- Implementation: `research/prime_field_weak_class_instruments_20261214/native/weakclass`,
+  Rust, zero dependencies, single threaded.
 
 ## State
-- Builder + harness land with 5 module tests, all passing; clippy clean
-  on both touched files.
-- Controls: `broken = 0` is byte-identical to `cm-orbit` (A/A);
-  `broken = n` is the unfolded baseline; the **positive control**
-  (`overfolded_factor_base`, two orbits wrongly merged) was detected in
-  **15/15** runs (0 correct), so the metric can see a damaged fold.
-- Sound arms: **87/87** pinned the target and **all recovered the
-  planted logarithm**, 0 inconsistent.
-- Measured outcome (medians over 3 replicates, ratio of measured to the
-  linear interpolation between the folded and unfolded endpoints):
-  - one logarithm (`relations_to_pin`): **19/19 below 1**, median
-    **0.756** -> sub-proportional, the fold is robust.
-  - all factor-base logarithms (`relations_to_full_rank`): **18/19 above
-    1**, median **1.340**, max 1.849 -> super-proportional.
-  - Both H0 and H1 refuted; the direction depends on which cost is meant.
-- `[pcc:unverified]`: no validator replay yet.
-
-## Deviations / blockers
-- **Resume checkpoint was written after the first two sweep runs, not
-  before** (AGENTS.md "Resume checkpoints in S3 before every run").
-  Recorded rather than hidden; the runs are reproducible from the frozen
-  seeds above.
-- research-kb / ecdb unavailable (above).
-- No `bench.record/v1`: this is a structural relation-count measurement
-  with no timing or speed claim, so no `benchmarks/` row is proposed.
+- Protocol, predictions and seeds frozen and committed; `PRIMES.json` frozen (sha256 prefix
+  `d8b5f2077313af88`).
+- Rust crate complete: 26 unit tests pass under `--release`, `cargo clippy --release
+  --all-targets -- -D warnings` is clean. `weakclass selftest` passes (it re-derives
+  `#E(F_p) = p + 1 + sum_x chi(x^3 + a x + b)` and checks it against the BSGS order at
+  p = 1009, 65537, 262139).
+- No instrument reading has been taken yet. No outcome statistic exists.
 
 ## Next steps
-1. Mechanism test: the extra cost should track the broken orbits the
-   pinning sub-system actually touches, not the number broken.
-2. The sparse / small-field regime (binary-field IC, F_2 linear algebra,
-   2-core and peeling), where a genuine threshold is plausible; this
-   prime-field panel cannot see one.
-3. Independent validator replay for a pcc claim id.
+All commands run from `/home/adamburan/work/wt-prime-weak-class-instruments-20261214`,
+pinned with `taskset -c 12` (never CPUs 0-3 or 32-35), one thread, < 4 GB RSS.
+1. `taskset -c 12 ./research/prime_field_weak_class_instruments_20261214/native/weakclass/target/release/weakclass freeze-curves --out research/prime_field_weak_class_instruments_20261214`
+   then commit `INSTANCES.json` and record its `panel_digest_sha256`.
+2. `taskset -c 12 .../weakclass measure --out research/prime_field_weak_class_instruments_20261214 --expect-digest <panel_digest_sha256>`
+   -> `cells.csv`, `power.csv`, `per-curve-readings.jsonl`, `results-summary.json`, `REPORT.svg`.
+3. `taskset -c 12 .../weakclass rho-reference --out research/prime_field_weak_class_instruments_20261214`
+   -> `rho-reference.json`.
+4. Lean: `cd research/prime_field_weak_class_instruments_20261214/lean && lake build` plus a
+   `#print axioms` receipt into `lean/lean-receipt.json`.
+5. `REPORT.md` + `REPORT.pdf`; push `per-curve-readings.jsonl` to the `isogeny-labs/artifacts`
+   store (S3 is not to be relied on, owner 2026-12-14) with
+   `ARTIFACTS_REMOTE=file://$HOME/work/artifacts/store python3 tools/artifacts/artifacts.py push ...`.
+6. Session log entry, push, `gh pr ready 2883`, `gh pr merge 2883 --auto --merge`, then track.
+
+## Runs in flight
+none.
+
+## Stop and success conditions
+- Positive: Holm-corrected p < 0.01 for class `A`, `K1` or `S` versus `O`, with that cell's
+  A/A control non-significant and the positive control detected at that `T`.
+- Negative-for-this-protocol: no natural-class detection, A/A clean, positive control
+  detected; publish `delta_min(T, b)`.
+- Obstructed: the positive control is not detected at the largest swept `delta` and `T`.
+- Stop: the grid completes, or 6 h wall clock, or peak RSS above 3.5 GB.
+- Budget: single thread on CPU 12, no cloud, no GPU.
+
+## Open questions
+- Whether 25 supersingular (`t = 0`) and 25 anomalous (`t = 1`) curves exist per prime with
+  `j != 0, 1728` and largest prime factor of `N` at least `2^ceil(b/2)`; a short class is a
+  censored cell and is reported, never topped up from another prime.
+- Whether the MNT embedding-degree-3/4/6 cell of the original lead can be added later; it
+  needs a Pell-family prime, so it is outside this frozen question (`A`, `K1` give `k = 1`,
+  `S` gives `k = 2`, so MOV-weak classes are represented).
+- No `PCC-*` id is minted: there is no coordinate-input scalar evaluator over all nonzero
+  scalars on a 10-bit control curve, so under the Coordinate-Input Gate every number is
+  `[pcc:unverified]`.
