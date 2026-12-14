@@ -1871,6 +1871,24 @@
         "Forced.sound",
         "Forced.together"
       ]
+    },
+    "suite/research/multiset_joint_20261214/Joint.lean": {
+      "sha256": "8abd5e3c6f6de86f546906fb343090c1284a192814cdac35ba3d47ee1e15e1cf",
+      "project_inputs": {
+        "suite/research/multiset_joint_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_joint_20261214/lakefile.toml": "de93665bebad77ca6f2e5379668de4aa8038d666e4dbf32b9ce71e9a2ffe53e6"
+      },
+      "requested": [
+        "exchange",
+        "transfer",
+        "mandatory"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Joint.exchange",
+        "Joint.transfer",
+        "Joint.mandatory"
+      ]
     }
   }
 }
