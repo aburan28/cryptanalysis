@@ -983,6 +983,24 @@
         "Associators.unitCase",
         "Associators.single"
       ]
+    },
+    "suite/research/s4_powergrid_20261213/PowerGrid.lean": {
+      "sha256": "13a557b95c818fd735a62f2a98703a9d0e9556e9c18cf6c76720d915944d1bb5",
+      "project_inputs": {
+        "suite/research/s4_powergrid_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_powergrid_20261213/lakefile.toml": "6f08cee6a5d7093a986fcbaf1db27c527f7b5149aee4d7577500b98e8c110bad"
+      },
+      "requested": [
+        "PowerGrid.invariantProduct",
+        "PowerGrid.normalStep",
+        "PowerGrid.sameNormal"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "PowerGrid.invariantProduct",
+        "PowerGrid.normalStep",
+        "PowerGrid.sameNormal"
+      ]
     }
   }
 }
