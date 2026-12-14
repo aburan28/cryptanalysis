@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Scaled indicator dictionary (Codex, started 2026-12-14, branch research/multiset-scaled-20261214)
+- [ ] Scaled indicator dictionary (Codex, started 2026-12-14, branch research/multiset-scaled-20261214, PR #2880)
 - [x] Degree ten dictionary (Codex, started 2026-12-14, branch research/multiset-ten-20261214, PR #2879)
 - [x] Minimum indicator dictionary (Codex, started 2026-12-14, branch research/multiset-dictionary-20261214, PR #2878)
 - [x] Shared indicator flag (Codex, started 2026-12-14, branch research/multiset-indicator-flag-20261214, PR #2877)
