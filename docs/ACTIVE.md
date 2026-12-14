@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Prime-field IC lead `prime_field_weak_class_instruments_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-14, branch `research/prime-weak-class-instruments-20261214`, PR #2883)
+- [x] Prime-field IC lead `prime_field_weak_class_instruments_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (pi, started 2026-12-14, completed 2026-12-14, branch `research/prime-weak-class-instruments-20261214`, PR #2883)
 - [x] Seven-large projections at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-seven-high-20261214, PR #2902)
 - [x] Six-fiber projections at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-six-20261214, PR #2901)
 - [x] Stage-7 prime-field relation solving scaling study (`ic:prime-split-graph-secant-lane1`): the pruned algebraic arity-4 solver costs about `23` field ops per signed tuple at every `d=3..6` (slope `4.84`, generic pair table `2.13`), so it has the cost of enumeration and the gap to a generic table grows from `9.6x` to `63x-67x`; cost per relation is about `23 x r`; all five preregistered predictions confirmed (Antigravity, completed 2026-12-14, branch research/prime-m4-scaling-20261214, PR #2900) [pcc:unverified]
