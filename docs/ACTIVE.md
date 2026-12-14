@@ -2,6 +2,17 @@
 
 ## Active items
 - [ ] Prime-field IC lead `prime_field_qrs_tower_split_20261213`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-13, branch `research/prime-qrs-tower-split-20261213`, PR #2794)
+- [x] Prime-field IC lead `prime_field_shifted_m2_qq_20261213`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-13, branch `research/prime-shifted-m2-qq-20261213`, PR #2795) — outcome: inconclusive; bijection 0 mismatches and 21.6x-280x below PR #2755 PRS ops [pcc:unverified], P3 trial-drift falsifier fired, MITM cheaper (no IC speedup)
+- [x] Test uniform quadratic S₄ generation (Codex, started 2026-12-13, branch research/s4-nine-20261213, PR #2818)
+- [x] Certify S₄ minimal filtered generators (Codex, started 2026-12-13, branch research/s4-macaulay-20261213, PR #2817)
+- [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
+- [x] Minimize nested S₄ coordinates by input (Codex, started 2026-12-13, branch research/s4-cascade-20261213, PR #2815)
+- [x] Test seven nested S₄ coordinates (Codex, started 2026-12-13, branch research/s4-nested-20261213, PR #2814)
+- [x] Select minimum S₄ coordinate counts from pivots (Codex, started 2026-12-13, branch research/s4-selector-20261213, PR #2813)
+- [x] Determine minimum S₄ coordinate count (Codex, started 2026-12-13, branch research/s4-fourth-20261213, PR #2811)
+- [x] Classify third S₄ coordinates (Codex, started 2026-12-13, branch research/s4-triple-20261213, PR #2810)
+- [x] Test two S₄ graph coordinates (Codex, started 2026-12-13, branch research/s4-double-20261213, PR #2809)
+- [x] Compare adaptive S₄ image construction (Codex, started 2026-12-13, branch research/s4-adaptive-20261213, PR #2808)
 - [x] Build S₄ graph relations symbolically (Codex, started 2026-12-13, branch research/s4-symbolic-20261213, PR #2807)
 - [x] Test a universal S₄ quadratic (Codex, started 2026-12-13, branch research/s4-universal-20261213, PR #2806)
 - [x] Certify the S₄ quadratic menu (Codex, started 2026-12-13, branch research/s4-menu-20261213, PR #2805)
