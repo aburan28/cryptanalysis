@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Name the prime-field split-graph IC cost-per-relation obstruction (`ic:prime-split-graph-secant-lane1`): `problems/prime-field-split-graph-ic-cost-per-relation-linear-in-order.md` records Stages 1-8 evidence (PR #2900, #2904), the derived linear-in-r scaling under a stated oracle model, and the generic-table end-to-end DLP as the next step (Antigravity, completed 2026-12-14, branch research/prime-ic-cost-obstruction-20261214) [pcc:unverified]
 - [x] Omission patterns and fiber quotas at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-omissions-20261214, PR #2905)
 - [x] Stage-8 prime-field relation-excess diagnostic (`ic:prime-split-graph-secant-lane1`): the split-graph base carries exactly one structured relation (Abel, `12/12` cells) and is otherwise random, with pooled relation excess `kappa = 1.008` over `3,882` pairs; all three preregistered predictions confirmed (Antigravity, completed 2026-12-14, branch research/prime-base-relations-20261214, PR #2904) [pcc:unverified]
 - [x] Seven-large projections at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-seven-high-20261214, PR #2902)
