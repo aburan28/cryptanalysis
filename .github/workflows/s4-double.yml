@@ -51,9 +51,10 @@ jobs:
           (cd "$RUNNER_TEMP/build"; rustc --edition=2021 -O -C overflow-checks=yes main.rs -o construct; ./construct >../bases)
           rustc --edition=2021 -O -C overflow-checks=yes audit.rs -o "$RUNNER_TEMP/audit"
           "$RUNNER_TEMP/audit" "$RUNNER_TEMP/bases"
-          cd "$RUNNER_TEMP"
-          sha256sum bases
-          grep -v '^R ' bases
+          (cd "$RUNNER_TEMP"; sha256sum bases) | diff -u bases.sha256 -
+          grep -v '^R ' "$RUNNER_TEMP/bases" | diff -u <(xz -dc results.csv.xz) -
+          python3 report.py
+          diff -u <(git show HEAD:suite/research/s4_double_20261213/report.svg) report.svg
   implications:
     runs-on: ubuntu-latest
     timeout-minutes: 10
