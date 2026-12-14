@@ -23,3 +23,5 @@ sed '/^int main(/,$d' "$prev/impose.cpp" > "$tmp/ambient.hpp"
 grep -E '  (map|quartics)\.bin$' "$prev/outputs.sha256" | (cd "$d"; sha256sum -c -)
 grep -E '  (pool|quotients)\.bin$' ../multiset_cubic_width_20261214/outputs.sha256 | (cd "$d";sha256sum -c -)
 "${compute[@]}" python3 -B select_rows.py "$d"
+"${compute[@]}" python3 -B test_quad_only.py "$d"
+for file in search.csv audit.csv quadratics.json;do diff -q "$file" "$d/$file";done
