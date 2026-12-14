@@ -114,13 +114,19 @@ impl<const CACHE: bool> Table<CACHE> {
         }
         None
     }
-    fn forms(&mut self, input: &Input) -> (Vec<usize>, Vec<Vec<u8>>) {
+    fn forms(&mut self, input: &Input, short: bool) -> (Vec<usize>, Vec<Vec<u8>>) {
         let free: Vec<_> = (0..364).filter(|&i| self.piv[i].is_none()).collect();
         let n = free.len();
         let mut nf: Vec<Vec<u8>> = Vec::new();
         let mut basis: Vec<Pivot> = Vec::new();
         let mut k = 0;
-        for p in &self.piv {
+        // Back substitute only through the last coordinate product of a free monomial.
+        let stop = if short {
+            1 + free.iter().flat_map(|&i| input.shift[i]).max().unwrap()
+        } else {
+            364
+        };
+        for p in &self.piv[..stop] {
             let mut f = vec![0; n];
             if let Some(p) = p {
                 for &(j, a) in &p.tail {
@@ -133,7 +139,7 @@ impl<const CACHE: bool> Table<CACHE> {
             basis.push(Pivot::new(sparse(&f)));
             nf.push(f);
         }
-        for i in 364..680 {
+        for i in stop..680 {
             let (p, a) = input.parent[i - 1];
             let mut f = vec![0; n];
             for (&c, &j) in nf[p].iter().zip(&free) {
@@ -158,6 +164,7 @@ fn reduce<const CACHE: bool>(
     mask: usize,
     t: usize,
     divide: bool,
+    short: bool,
 ) -> (Output, Cost, Cost) {
     let mut table = Table::<CACHE>::new();
     let q = &input.quartic[&t];
@@ -214,7 +221,7 @@ fn reduce<const CACHE: bool>(
         }
         pending = next;
     }
-    let (free, nf) = table.forms(input);
+    let (free, nf) = table.forms(input, short);
     (Output { free, nf, visits }, setup, table.cost)
 }
 fn main() {
@@ -227,12 +234,12 @@ fn main() {
     }
     let compare = a.get(3).is_some_and(|s| s == "compare");
     if compare {
-        println!("mask,t,n,d8,d9,d10,setup_mul,setup_add,setup_inv,cached_mul,cached_add,cached_inv,plain_mul,plain_add,plain_inv,lazy_mul,lazy_add,lazy_inv");
+        println!("mask,t,n,d8,d9,d10,setup_mul,setup_add,setup_inv,cached_mul,cached_add,cached_inv,plain_mul,plain_add,plain_inv,lazy_mul,lazy_add,lazy_inv,full_mul,full_add,full_inv");
     }
     for case in include_str!("cases.csv").lines() {
         let (m, t) = case.split_once(',').unwrap();
         let (m, t) = (num(m), num(t));
-        let (out, setup, cost) = reduce::<true>(&input, m, t, true);
+        let (out, setup, cost) = reduce::<true>(&input, m, t, true, true);
         let n = out.free.len();
         f.write_all(&[u8::try_from(n).unwrap()]).unwrap();
         for &j in &out.free {
@@ -242,18 +249,49 @@ fn main() {
             f.write_all(&out.nf[i]).unwrap();
         }
         if compare {
-            let (plain, _, p) = reduce::<false>(&input, m, t, true);
-            let (lazy, _, l) = reduce::<false>(&input, m, t, false);
-            assert!(out == plain && plain == lazy, "{case}");
+            let (plain, _, p) = reduce::<false>(&input, m, t, true, true);
+            let (lazy, _, l) = reduce::<false>(&input, m, t, false, true);
+            let (full, _, b) = reduce::<false>(&input, m, t, true, false);
+            assert!(out == full && out == plain && plain == lazy, "{case}");
             let [x, y, z] = out.visits;
             println!(
-                "{case},{n},{x},{y},{z},{},{},{},{}",
+                "{case},{n},{x},{y},{z},{},{},{},{},{}",
                 setup.csv(),
                 cost.csv(),
                 p.csv(),
-                l.csv()
+                l.csv(),
+                b.csv()
             );
         }
     }
     f.flush().unwrap();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn division_clears_leading_term() {
+        let mut s = Table::<true>::new();
+        let row = vec![(1, 1), (0, 2)];
+        assert_eq!(s.insert(&row, &[]), Some(1));
+        assert_eq!(s.insert(&row, &[1]), None);
+        assert!(s.piv[0].is_none());
+        assert_eq!((s.cost.mul, s.cost.add), (0, 1));
+    }
+
+    #[test]
+    fn signed_cache_charges_once() {
+        let mut p = Pivot::new((0..12).map(|j| (j, j as u8 + 1)).collect());
+        let mut cost = Cost::default();
+        for c in 1..13 {
+            let mut x = [7; 12];
+            p.apply::<true>(c, &mut x, &mut cost);
+            for (i, b) in x.iter().enumerate() {
+                assert_eq!(*b, (7 + (13 - c) * (i as u8 + 1)) % 13);
+            }
+        }
+        assert_eq!((cost.mul, cost.add), (5 * 12, 12 * 12));
+    }
 }
