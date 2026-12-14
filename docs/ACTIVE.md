@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Optimal multiset lifts for every regularity budget (Codex, started 2026-12-14, branch research/multiset-budget-20261214)
 - [x] Degree-three multiset presentations and auxiliary bounds (Codex, started 2026-12-14, branch research/multiset-cubic-20261214, PR #2850)
 - [x] Arbitrary multiset arity and simultaneous equations (Codex, started 2026-12-14, branch research/multiset-arity-20261214, PR #2849)
 - [x] Sharp multiset presentations via orbit sums (Codex, started 2026-12-14, branch research/s4-orbitbase-20261214, PR #2848)
