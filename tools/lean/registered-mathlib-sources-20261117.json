@@ -883,6 +883,24 @@
         "PairLift.rank",
         "PairLift.minima"
       ]
+    },
+    "suite/research/s4_reduce_20261213/FilteredReduction.lean": {
+      "sha256": "5f68ac8c6c44e0be79bff7b55a6ed4170403cb0fc054e1c5173cb15aaafcde63",
+      "project_inputs": {
+        "suite/research/s4_reduce_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_reduce_20261213/lakefile.toml": "e2e345c43b0e3266708f023a88121824fd2bf21927457a2617649d2b368b1027"
+      },
+      "requested": [
+        "FilteredReduction.coalesce",
+        "FilteredReduction.extendForm",
+        "FilteredReduction.quotient"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FilteredReduction.coalesce",
+        "FilteredReduction.extendForm",
+        "FilteredReduction.quotient"
+      ]
     }
   }
 }
