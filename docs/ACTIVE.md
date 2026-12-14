@@ -2,6 +2,11 @@
 
 ## Active items
 - [ ] Prime-field IC lead `prime_log_image_u3_ex_20261213`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-13, branch `research/prime-log-image-u3-ex-20261213`, PR #2796)
+- [x] Classify S₄ quadratic regularity budgets (Codex, started 2026-12-13, branch research/s4-qbudget-20261213, PR #2821)
+- [x] Minimize quadratic S₄ coordinates (Codex, started 2026-12-13, branch research/s4-qmin-20261213, PR #2819)
+- [x] Prime-field IC lead `prime_field_shifted_m2_qq_20261213`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-13, branch `research/prime-shifted-m2-qq-20261213`, PR #2795) — outcome: inconclusive; bijection 0 mismatches and 21.6x-280x below PR #2755 PRS ops [pcc:unverified], P3 trial-drift falsifier fired, MITM cheaper (no IC speedup)
+- [x] Test uniform quadratic S₄ generation (Codex, started 2026-12-13, branch research/s4-nine-20261213, PR #2818)
+- [x] Certify S₄ minimal filtered generators (Codex, started 2026-12-13, branch research/s4-macaulay-20261213, PR #2817)
 - [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
 - [x] Minimize nested S₄ coordinates by input (Codex, started 2026-12-13, branch research/s4-cascade-20261213, PR #2815)
 - [x] Test seven nested S₄ coordinates (Codex, started 2026-12-13, branch research/s4-nested-20261213, PR #2814)
@@ -410,6 +415,7 @@
 - [ ] CT312 source-admission clock/byte fix (ChatGPT, continued 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): reject every called but zero-ns direct/retained C169/C13/D primitive and preserve exact receipt-bound stdout bytes for SHA256 even with CRLF; only source mocks, no native measurement or speedup. [pcc:unverified]
 
 - [x] CT313 retain bounded failed-native capture bytes and separate SHA-bound refusal receipts (ChatGPT, started 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): four nonzero/timeout/overflow/spawn mocks, independent source-only failure receipt checker and four SHA tamper refusals; [source CI #45045972591](https://github.com/isogeny-labs/cryptanalysis/actions/runs/45045972591) passed at d1a31e2b. No native model execution, complete solver, authenticated S3 or PCC.
+- [x] Symmetry-closure fragility control for index-calculus factor bases (PR #2791, completed 2026-12-14: both hypotheses refuted in opposite directions - robust for one logarithm (19/19 below proportional, median 0.756), fragile for all logarithms (18/19 above, median 1.340); note research/symmetry-fragility-20261214/) (Riemann-Encabulator-2 idea 1, assessed in workspace PR #795): measure the effective independent-unknown count of a symmetry-quotiented factor base against its raw orbit count, with a broken-symmetry negative-control arm that perturbs a fraction of the base, and decide whether approximate symmetry buys partial credit or falls off a cliff (Claude Code, started 2026-12-14, branch claude/vibrant-wozniak-2z8nfx)
 
 ## Blocked / questions
 
