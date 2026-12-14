@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Structured S₄ elimination (Codex, started 2026-12-13, branch research/s4-reduce-20261213, PR #2832)
+- [x] Structured S₄ elimination (Codex, started 2026-12-13, branch research/s4-reduce-20261213, PR #2832)
 - [x] Test input-only S₄ regularity two (Codex, started 2026-12-13, branch research/s4-pair-20261213, PR #2831)
 - [x] Extend the S₄ direction panel to widths 14-15 (OpenCode, started 2026-12-13, branch research/s4-widepanel-20261213, PR #2812) — blocked at the construction: the F₁₃ Hasse grid caps at width 13; measured and recorded in problems/s4-hasse-grid-width-cap.md
 - [ ] Prime-field IC lead `prime_field_qrs_tower_split_20261213`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-13, branch `research/prime-qrs-tower-split-20261213`, PR #2794)
