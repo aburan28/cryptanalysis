@@ -848,6 +848,7 @@ existing review, archival, and claim-promotion rules.
 
 
 | [Curve25519 representation archive qualification](curve25519-representation-evidence-qualification.md) | open [pcc:unverified] | Durable archive delivery and independent scientific standing | Restore store upload/readback; separately admitted protocol and signed scientific checks |
+| [Research vault key unavailable on this host](research-vault-key-unavailable.md) | open; key asked twice in-session [pcc:unverified] | Official C1/C2 conservation verdict for coset-typed Semaev factor bases (PR #2763), atlas dispositions for #2757/#2763, vault image-instrument amendment | Owner provides the vault key on the session host (or plaintext mirrors of the frozen runner, trial plan and GF(2) closure modules); then re-score C1, charge C2, land amendment, update atlas |
 | [The F₁₃ Hasse multiset grid caps at width 13](s4-hasse-grid-width-cap.md) | open; cap measured and width-14 decomposition asserted [pcc:unverified] | Any S₄ direction-panel extension past width 13 over F₁₃ (persistence of the #2793 one-row drop and evaluation directions) | An F₁₇ (or larger) panel with the restriction analysis redone, or a repeated-node grid generalization with spanning at widths 14-15 |
 
 

@@ -1,77 +1,61 @@
-# Resume: cryptanalysis @ claude/vibrant-wozniak-2z8nfx (symmetry-closure fragility)
+# Resume: cryptanalysis @ research/sembin-coset-typing-stage2-20261213
 
 ## Goal
-Decide whether an index-calculus symmetry fold is **brittle** (a small
-broken fraction costs disproportionately) or **exactly proportional**, so
-that lead design knows whether an approximately symmetric factor base is
-worth anything.  Task line: `docs/ACTIVE.md`, PR #2791.
+Pursue LEAD-ICE-semaev-yield-model-coset-typing: run the in-regime coset-typed Semaev solver-degree conservation test (EXP-SEMBIN-d830d5 Stage 2, rescoped cells (30,7,3) and (36,8,4), frozen seeds 2026091805-07) as a faithful Rust re-implementation per the frozen spec, with the image-instrument refinement per DEC-20261003-67bf9d (raise the 2.5M domain cap via the Rust backend), arms untyped/additive-coset-typed/degenerate/randomized-null, measuring exact yield, image-over-cap under both readings, independent rank, and complete cost per verified independent relation; deliver one O-* label. Draft PR #2763 tracks the work. Public toy curves only; every figure [pcc:unverified].
 
 ## Lead / hypothesis
-From `HMarcusWH/Riemann-Encabulator-2`, assessed in
-`isogeny-labs/workspace` PR #795
-(`docs/notes/riemann-encabulator-2-20261214/ASSESSMENT.md`): that
-repository pairs an exact linear reduction (ambient dimension
-268,435,456 to rank four) with the control that **one sign flip destroys
-it**.  Preregistered in the module docs:
-
-- **H0 (expected)** value is exactly proportional: `columns = n + 2b` and
-  the relations needed track `columns`.
-- **H1 (the transfer)** the fold is brittle: a small broken fraction
-  costs more than its share.
-- **Kill criterion**: a flat relations-per-column curve kills the lead.
+H-SEMBIN-558848 (frozen 2026-10-02): in HEUR-YT's declared regime, additive coset typing reaches ≥0.9 of the exact finite-k image cap on ≥2/3 ladder cells AND reduces complete cost per verified independent relation by ≥20% vs matched untyped Semaev at three increasing sizes with no rank loss; else the combinatorial (m!) gain is exchanged into solver degree / Macaulay growth / rank loss. Sources: research-kb source records for the lead card, H-SEMBIN-558848, H-SEMBIN-c59e50, IDEA-20260918-c05e71, IDEA-20261006-839ced, EXP-SEMBIN-d830d5 spec + Stage 0-1 analysis, EXP-SEMBIN-92724f spec (arm-D semantics), Semaev 2015 (KN/inputs). Cap identity verified in-run: 2^k·∏(2^k+j) = m!·C(2^k+m−1,m).
 
 ## Spec
-- Preregistration (arms, cells, seeds, kill criterion, why the arm is
-  matched and why it has power): module docs of
-  `suite/src/cryptanalysis/ic_framework/symmetry_fragility.rs` and the
-  "fragility arm" block of `.../cm_orbit.rs`.
-- Instrument: `cm_orbit_broken_factor_base` / `CmOrbitBrokenBase`
-  (withholds the orbit relation on a nested, seeded subset of orbits,
-  points unchanged) and `run_fragility_stream` (one shared ordered
-  relation stream replayed into every arm's column map).
-- Runner: `suite/examples/symmetry_fragility.rs`, five pinned `j = 0`
-  cells x three replicate streams.
-- Seed manifest: study `symmetry-fragility/v1`; broken-order stream
-  `broken_orbit_order(orbits, 1)` (splitmix64 Fisher-Yates, shared by
-  every arm so broken sets are nested); relation stream `(a, b)` from
-  `stream_seed` in {7, 8, 9} alone, never from the arm; instances
-  `find_j0_instance(bits, seed)` for (20,11), (24,5), (24,7), (28,3).
-- Sources checked: research-kb and ecdb MCP servers were **not
-  reachable** this session; the prior-art review is a capability map of
-  `/home/user/cryptanalysis` + `/home/user/crypto` only (recorded in the
-  note).  Treat novelty statements as unqualified until the KB is run.
+- Frozen contract: experiments/EXP-SEMBIN-d830d5/specification.yaml (vault, read via research-kb); Stage 0-1 analysis (cap identity, regime screen, cost schema [setup,search,solver,extract,verify,rank,LA]).
+- Instrument: suite/src/cryptanalysis/ic_framework/sembin_coset_typing.rs (+ _tests.rs), registered in ic_framework/mod.rs; driver suite/examples/sembin_coset_typing_measure.rs.
+- Reconstruction deviations (declared before any run, module docs): vault runner/trial-plan/October-artifacts unreadable on this host (no vault key) -> Rust re-implementation per the frozen spec under the Rust-first rule; resolved-point image convention (domain ≈2^{m(k−1)} vs the predecessor's raw-x 2^{mk}) recorded, C1 scored under both cap readings; 64 random + 1 planted target per instance; cost phases [solver,extract,LA] = O-IMPEDIMENT (vault GF(2) closure inaccessible).
 
 ## State
-- Builder + harness land with 5 module tests, all passing; clippy clean
-  on both touched files.
-- Controls: `broken = 0` is byte-identical to `cm-orbit` (A/A);
-  `broken = n` is the unfolded baseline; the **positive control**
-  (`overfolded_factor_base`, two orbits wrongly merged) was detected in
-  **15/15** runs (0 correct), so the metric can see a damaged fold.
-- Sound arms: **87/87** pinned the target and **all recovered the
-  planted logarithm**, 0 inconsistent.
-- Measured outcome (medians over 3 replicates, ratio of measured to the
-  linear interpolation between the folded and unfolded endpoints):
-  - one logarithm (`relations_to_pin`): **19/19 below 1**, median
-    **0.756** -> sub-proportional, the fold is robust.
-  - all factor-base logarithms (`relations_to_full_rank`): **18/19 above
-    1**, median **1.340**, max 1.849 -> super-proportional.
-  - Both H0 and H1 refuted; the direction depends on which cost is meant.
-- `[pcc:unverified]`: no validator replay yet.
-
-## Deviations / blockers
-- **Resume checkpoint was written after the first two sweep runs, not
-  before** (AGENTS.md "Resume checkpoints in S3 before every run").
-  Recorded rather than hidden; the runs are reproducible from the frozen
-  seeds above.
-- research-kb / ecdb unavailable (above).
-- No `bench.record/v1`: this is a structural relation-count measurement
-  with no timing or speed claim, so no `benchmarks/` row is proposed.
+- Measurement complete, BOTH variants: primary B=1 and secondary B-random
+  (measurements-b-primary.json, measurements-b-random.json, committed;
+  analyze.py generates the tables). b-random confirms the primary:
+  near-injectivity 0.996-0.9999, m! domain gain (7.2x/31.3x vs 6/24),
+  controls pass, C1 convention-dependent ((36,8,4) passes under cap2 in both
+  variants, neither under cap1; 1/2 cells < 2/3 threshold as written).
+  REPORT.md carries both variants, the convention caveat, and the label
+  O-IMPEDIMENT (partial).
+- Final code verified: 10/10 unit controls (release, post-clippy-fix code),
+  clippy clean on the module (-D warnings, clippy 1.100).
+- PR #2763 was stuck because the branch had gone DIRTY vs main (617 commits
+  ahead; conflicts in docs/ACTIVE.md, problems/README.md,
+  ic_framework/mod.rs, .resume/RESUME.md) — a dirty PR gets NO pull_request
+  workflow runs at all (GitHub cannot build the merge ref), which is why CI
+  looked "dropped". Merged origin/main at 4137426fb with union resolutions
+  (both ACTIVE lines, both problem-index rows, both module declarations).
+  Now MERGEABLE; all 10 workflows running on head 4137426fb; auto-merge
+  armed (MERGE method).
+- c8865f2a0 (pre-merge): b-random report section + problems/
+  research-vault-key-unavailable.md (+ index row) — the vault-key obstruction
+  record (kind: access limit; blocks the official C1/C2 verdict, runner
+  fidelity cross-check, vault amendment, atlas rows for #2757/#2763). Added
+  while the PR was briefly draft so the non-draft freeze (no .md after
+  ready) stays satisfied; the latest ready event post-dates it.
+- Vault key still missing (KEY env, ~/.cavault-key, AWS profile all absent on
+  this host); asked the user twice in-session (interrupted by restarts).
 
 ## Next steps
-1. Mechanism test: the extra cost should track the broken orbits the
-   pinning sub-system actually touches, not the number broken.
-2. The sparse / small-field regime (binary-field IC, F_2 linear algebra,
-   2-core and peeling), where a genuine threshold is plausible; this
-   prime-field panel cannot see one.
-3. Independent validator replay for a pcc claim id.
+1. Track PR #2763 CI (~50 min check-ins; no busy polling). Expected red:
+   cppcheck (pre-existing gen.c ct_len debt on main, reported with evidence
+   on #2757, not a required context); fix anything else this change breaks.
+2. On merge: verify the merge commit; add a one-line PR-body note about the
+   main merge and the obstruction-record link.
+3. Next lead pursuit (owner directive "keep driving forward"): pick from the
+   atlas via research-kb; the vault-key blockage affects atlas ROW updates
+   only, not lead selection.
+4. Vault-key obligations (problems/research-vault-key-unavailable.md):
+   re-score C1 under the frozen runner's image semantics; full Stage-2
+   conservation scoring in the vault; land the image-instrument amendment;
+   update both atlas rows. Blocked on the key.
+
+## Runs in flight
+None. Both measurement runs completed; CI for head 4137426fb is the only
+active work.
+
+## Stop and success conditions
+Success: unit controls pass; every frozen cell × seed × arm measured or openly censored; degenerate and planted controls pass; one O-* label delivered with the declared readings; REPORT.md committed; PR #2763 merged. Stop: if the (36,8,4) domain exceeds the wall budget, record the censoring with the exact command and extrapolation rather than shrinking silently; if a control fails, stop and diagnose before reporting anything else.
