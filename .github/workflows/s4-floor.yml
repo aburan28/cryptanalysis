@@ -41,3 +41,9 @@ jobs:
           "$RUNNER_TEMP/check" --exact floors --nocapture | tee "$RUNNER_TEMP/output"
           grep -E '^mask,|^[0-9]+,' "$RUNNER_TEMP/output" >"$RUNNER_TEMP/actual.csv"
           test "$(wc -l <"$RUNNER_TEMP/actual.csv")" = 892
+          cut -d, -f1-26 "$RUNNER_TEMP/actual.csv" | diff -u <(gzip -dc initial.csv.gz) -
+      - name: Check the pinned Lean implications
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" Floor.lean | tee "$RUNNER_TEMP/axioms"

@@ -246,9 +246,15 @@ mod study {
         assert!(opt > 0);
         assert_eq!(first7 == 0, floor > 7);
         let (isz, ic) = interpolate(g, &pts, &base, &m, &goal);
+        // Post-panel ablation. Can evaluation relations replace the
+        // whole cap-seven basis while retaining Q and the grid?
+        let mut bare = Matrix::new(g.n);
+        bare.insert(g.encode(&q)[..g.n].to_vec());
+        let (bare_size, bare_cost) = interpolate(g, &pts, &bare, &m, &goal);
+        let bare_cost = plus(bare_cost, bare.cost);
         let direct = costs[opt - 8];
         println!(
-            "{},{t},{},{},{},{},{first7},{opt},{},{},{},{isz},{},{},{},{},{},{}",
+            "{},{t},{},{},{},{},{first7},{opt},{},{},{},{isz},{},{},{},{},{},{},{},{}",
             fields[0],
             pts.len(),
             list(&regs),
@@ -262,11 +268,13 @@ mod study {
             seven.2.mul,
             plus(direct, best.2).csv(),
             ic.csv(),
-            m.rank
+            m.rank,
+            bare_size,
+            bare_cost.csv()
         );
     }
     pub(super) fn panel() {
-        println!("mask,t,survivors,cutoffs,cap9,endpoint,first7,optimal_cap,seven_size,seven_reg,opt_size,interp_size,cap9_mul,cap9_sub,cap9_inv,cap10_mul,cap10_sub,cap10_inv,seven_extra_mul,opt_mul,opt_sub,opt_inv,interp_mul,interp_sub,interp_inv,rank");
+        println!("mask,t,survivors,cutoffs,cap9,endpoint,first7,optimal_cap,seven_size,seven_reg,opt_size,interp_size,cap9_mul,cap9_sub,cap9_inv,cap10_mul,cap10_sub,cap10_inv,seven_extra_mul,opt_mul,opt_sub,opt_inv,interp_mul,interp_sub,interp_inv,rank,bare_size,bare_mul,bare_sub,bare_inv");
         let mut total = 0;
         for mask in 0u32..8192 {
             if mask.count_ones() != 11 {
