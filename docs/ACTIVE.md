@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Complete shared regularity frontier (Codex, started 2026-12-14, branch research/multiset-frontier-20261214, draft pending)
 - [x] Seven shared lifts for regularity three (Codex, started 2026-12-14, branch research/multiset-seven-20261214, PR #2856)
 - [x] Nested optimal lifts for simultaneous regularity (Codex, started 2026-12-14, branch research/multiset-nested-20261214, PR #2855)
 - [x] Sparse single lifts for simultaneous regularity (Codex, started 2026-12-14, branch research/multiset-sparse-20261214, PR #2854)
