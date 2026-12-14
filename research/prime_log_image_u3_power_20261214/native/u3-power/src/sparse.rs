@@ -38,7 +38,6 @@
 //!
 //! Arithmetic is `f64`, exactly as in #2796's dense method, and the two are checked for equality
 //! (`tests::dense_equals_sparse_*`) and against the `O(N^4)` brute force at `N = 31`.
-use std::collections::HashSet;
 
 /// Scratch buffers reused across evaluations on one `N`.
 pub struct Sparse {
@@ -67,6 +66,13 @@ impl Sparse {
             in_a: vec![false; n],
             ops: 0,
         }
+    }
+
+    /// Additive energy `E(A) = sum_s C_a(s)^2` (ordered pairs `(x, y) in A^2` with a common difference `s`) of the
+    /// last set scored by `u3`. Exposed for the post-outcome diagnostic of how much of `||f||_{U^3}^8` at toy
+    /// densities is the `2 E(A) - |A|^2` term of `sum_h E(A cap (A-h))` (`posthoc.rs`).
+    pub fn energy(&self) -> u64 {
+        self.ca.iter().map(|&c| (c as u64) * (c as u64)).sum()
     }
 
     /// `||f||_{U^3}^8` for `f = 1_A - |A|/N`, by the sparse decomposition above.
@@ -137,17 +143,20 @@ impl Sparse {
             }
             self.ops += (m as u64) * (m as u64) + (m as u64) * (k as u64);
 
-            // supp(P_h) ⊆ supp(C_S) ∪ supp(W) ∪ (supp(W) - h) ∪ (-supp(W)) ∪ (h - supp(W))
-            let mut t_set: HashSet<usize> = HashSet::with_capacity(self.dirty_cs.len() + 4 * self.dirty.len());
-            for &d in &self.dirty_cs {
-                t_set.insert(d);
-            }
+            // supp(P_h) ⊆ supp(C_S) ∪ supp(W) ∪ (supp(W) - h) ∪ (-supp(W)) ∪ (h - supp(W)). A sorted, deduplicated
+            // vector rather than a hash set: the correction terms are then summed in a fixed order, so the f64
+            // result is bitwise reproducible run to run (the hash-ordered variant used for the first extension-panel
+            // run differed in the last 1-3 digits between runs; see REPORT.md "Replay").
+            let mut t_set: Vec<usize> = Vec::with_capacity(self.dirty_cs.len() + 4 * self.dirty.len());
+            t_set.extend_from_slice(&self.dirty_cs);
             for &q in &self.dirty {
-                t_set.insert(q);
-                t_set.insert((q + n - h % n) % n);
-                t_set.insert((n - q) % n);
-                t_set.insert((h + n - q) % n);
+                t_set.push(q);
+                t_set.push((q + n - h % n) % n);
+                t_set.push((n - q) % n);
+                t_set.push((h + n - q) % n);
             }
+            t_set.sort_unstable();
+            t_set.dedup();
 
             for &si in &t_set {
                 let wsum = (self.w[si] as f64)
@@ -249,6 +258,21 @@ mod tests {
                 let rel = (dense - sparse).abs() / dense.abs().max(1e-30);
                 assert!(rel < 1e-8, "n={} size={} dense {:e} vs sparse {:e}", n, size, dense, sparse);
             }
+        }
+    }
+
+    /// Two independent scratch instances (and a re-run of the same instance) must agree bitwise: the correction
+    /// terms are summed in sorted order, so no hash-set iteration order can leak into the last digits. The first
+    /// extension-panel run used a hash-ordered set and was reproducible only to ~5e-13 relative.
+    #[test]
+    fn sparse_is_bitwise_reproducible_across_instances() {
+        for &(n, size) in &[(3407usize, 56usize), (65983, 256)] {
+            let mut rng = Rng(11 + n as u64);
+            let a = random_neg_closed(n, size, &mut rng);
+            let (mut s1, mut s2) = (Sparse::new(n), Sparse::new(n));
+            let (v1, v2, v3) = (s1.u3(&a), s2.u3(&a), s1.u3(&a));
+            assert!(v1.to_bits() == v2.to_bits() && v1.to_bits() == v3.to_bits(), "n={} not bitwise reproducible", n);
+            assert_eq!(s1.energy(), s2.energy());
         }
     }
 }

@@ -112,6 +112,34 @@ impl Phase {
         (re * re + im * im).sqrt() / a_set.len() as f64
     }
 
+    /// Correlation with a CUBIC phase `e(c3 x^3 / N)` (planted family (c) is scored at its own phase, as (a) and (b) are):
+    /// `|sum_x (1_A - alpha)(x) e(c3 x^3 / N)| / |A|`. The phase is odd, `e(c3 (-x)^3 / N) = conj(e(c3 x^3 / N))`, so a
+    /// negation-closed set built as `{k : ||c3 k^3 / N|| smallest}` is phase aligned as a whole (cosine sum).
+    pub fn gamma_cubic(&mut self, a_set: &[usize], c3: usize) -> f64 {
+        let n = self.n;
+        let nn = n as u128;
+        let val = |x: usize| -> usize {
+            let xx = x as u128;
+            ((c3 as u128) * (xx * xx % nn) % nn * xx % nn) as usize
+        };
+        let (mut re, mut im) = (0.0, 0.0);
+        for &x in a_set {
+            let t = val(x);
+            re += self.cos[t];
+            im += self.sin[t];
+        }
+        self.phase_ops += a_set.len() as u64;
+        let alpha = a_set.len() as f64 / n as f64;
+        let (mut gr, mut gi) = (0.0, 0.0);
+        for x in 0..n {
+            let t = val(x);
+            gr += self.cos[t];
+            gi += self.sin[t];
+        }
+        let (re, im) = (re - alpha * gr, im - alpha * gi);
+        (re * re + im * im).sqrt() / a_set.len() as f64
+    }
+
     /// `Gamma_a(A)`.
     pub fn gamma_at(&mut self, a_set: &[usize], a: usize) -> f64 {
         let sq = self.squares(a_set);
@@ -145,6 +173,17 @@ impl Phase {
 pub fn quad_bohr_order(n: usize, take: usize) -> Vec<usize> {
     let half = (n - 1) / 2;
     let mut scored: Vec<(usize, usize)> = (1..=half).map(|k| (17 * ((k * k) % n) % n, k)).collect();
+    scored.sort_unstable();
+    scored[..take].iter().map(|&(_, k)| k).collect()
+}
+
+/// `k in 1..(N-1)/2` ordered by `c2 k^2 mod N` ascending, for an arbitrary leading coefficient: #2796's
+/// quadratic-interval control `{k : (c2 k^2 mod N) < theta N}` at a different frequency. `c2 = 17` is
+/// `quad_bohr_order` (kept separate so the frozen family is reproduced by the original code path).
+/// Post-outcome diagnostic of the extension panel (`posthoc.rs`), not part of the frozen protocol.
+pub fn quad_residue_order(n: usize, take: usize, c2: usize) -> Vec<usize> {
+    let half = (n - 1) / 2;
+    let mut scored: Vec<(usize, usize)> = (1..=half).map(|k| (c2 * ((k * k) % n) % n, k)).collect();
     scored.sort_unstable();
     scored[..take].iter().map(|&(_, k)| k).collect()
 }

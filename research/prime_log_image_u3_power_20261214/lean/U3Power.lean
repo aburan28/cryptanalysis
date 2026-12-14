@@ -25,15 +25,15 @@ Two facts carry that algorithm, and both are proved here.
 
 ## Recorded gap (not formalised here)
 The brief asks, ideally, for the full Gowers identity
-`||f||_{U^3}^8 = N^{-1} ∑_h ||Δ_h f||_{U^2}^4` on `ZMod N`, i.e. the two Cauchy–Schwarz steps. Those
-are inequalities/identities over `ℝ` (or `ℂ`) and need `Finset`, `Complex` and the Cauchy–Schwarz
-machinery of Mathlib, which this project does not pin. **Neither Cauchy–Schwarz step is proved
-here.** What is proved is the algebraic expansion the sparse algorithm actually relies on, plus the
-counting identity above; the Gowers identity itself is instead checked numerically, by
-`sparse::tests::sparse_matches_brute_force_n31` against the `O(N^4)` definition and by
-`sparse::tests::dense_equals_sparse_n2027` against the independent dense FFT implementation of
-`isogeny-labs/cryptanalysis#2796`. That numerical agreement is evidence, not proof, and the full
-identity stays open.
+`||f||_{U^3}^8 = N^{-1} ∑_h ||Δ_h f||_{U^2}^4` on `ZMod N`. Section 3 below proves that identity in un-normalised
+form over the full index list of `Z/n` (`gowers_identity_unnormalised`: the cube average and the derivative form
+are the same quadruple sum, pointwise and hence summed); the normalisation by `N^{-4}` is the same on both sides.
+What is **not** proved here: (i) the statement over `ZMod N` itself and over `ℝ`/`ℂ` (core Lean 4.35 has neither
+`ZMod`, `Finset` nor `Real`; they are Mathlib), (ii) the two Cauchy–Schwarz steps that make the *cube-average*
+definition a norm (`||f||_{U^2} ≤ ||f||_{U^3}`, non-degeneracy for prime `N`), which need an ordered field and
+`Finset` inequalities. Those are checked numerically instead: `sparse::tests::sparse_matches_brute_force_n31`
+against the `O(N^4)` definition and `sparse::tests::dense_equals_sparse_n2027` against the independent dense FFT
+implementation of `isogeny-labs/cryptanalysis#2796`. That numerical agreement is evidence, not proof.
 -/
 namespace U3Power
 
@@ -168,5 +168,45 @@ sparse algorithm needs no `R(t)` table and no second transform. -/
 theorem m_eq_ca (A : List Nat) (hnd : A.Nodup) (n h : Nat) : mh A n h = ca A n h := by
   rw [mh, ca]
   exact SN_congr A _ _ (fun x _ => (cnt_of_nodup A hnd ((x + h) % n)).symm)
+
+/-! ### 3. The Gowers identity, un-normalised -/
+
+/-- The `U^3` cube average at base `x` with edges `a, b, c`: the product of `f` over the eight vertices of the
+cube, indices reduced modulo `n`. -/
+def cube8 (f : Nat → Int) (n x a b c : Nat) : Int :=
+  f (x % n) * f ((x + a) % n) * f ((x + b) % n) * f ((x + c) % n)
+    * f ((x + a + b) % n) * f ((x + a + c) % n) * f ((x + b + c) % n) * f ((x + a + b + c) % n)
+
+/-- `Δ_h f(y) = f(y) f(y + h)`, indices reduced modulo `n`. -/
+def der (f : Nat → Int) (n h y : Nat) : Int := f (y % n) * f ((y + h) % n)
+
+/-- `Δ_h f(x) · Δ_h f(x+a) · Δ_h f(x+b) · Δ_h f(x+a+b)`: the summand of `||Δ_h f||_{U^2}^4`. -/
+def u2sq (f : Nat → Int) (n x h a b : Nat) : Int :=
+  der f n h x * der f n h (x + a) * der f n h (x + b) * der f n h (x + a + b)
+
+/-- **Pointwise Gowers identity.** The cube average with edges `a, b, h` is the `U^2`-summand of `Δ_h f`. -/
+theorem cube8_eq_u2sq (f : Nat → Int) (n x a b h : Nat) : cube8 f n x a b h = u2sq f n x h a b := by
+  simp only [cube8, der, u2sq]
+  ac_rfl
+
+/-- Quadruple sums agree when the summands agree pointwise. -/
+theorem SZ4_congr (L : List Nat) (g h : Nat → Nat → Nat → Nat → Int)
+    (H : ∀ x a b c, g x a b c = h x a b c) :
+    SZ L (fun x => SZ L (fun a => SZ L (fun b => SZ L (fun c => g x a b c))))
+      = SZ L (fun x => SZ L (fun a => SZ L (fun b => SZ L (fun c => h x a b c)))) := by
+  refine SZ_congr L _ _ (fun x _ => SZ_congr L _ _ (fun a _ => SZ_congr L _ _ (fun b _ =>
+    SZ_congr L _ _ (fun c _ => H x a b c))))
+
+/-- **The Gowers identity, un-normalised, over the full index list of `Z/n`.**
+`Σ_x Σ_a Σ_b Σ_h ∏_{vertices v of the cube (x; a, b, h)} f(v) = Σ_x Σ_a Σ_b Σ_h Δ_h f(x) Δ_h f(x+a) Δ_h f(x+b) Δ_h f(x+a+b)`,
+that is `N^4 · ||f||_{U^3}^8 = Σ_h N^3 · ||Δ_h f||_{U^2}^4` for `f` on `Z/n` (every index reduced mod `n`).
+Dividing by `N^4` gives the normalised form; the proof needs nothing about `n` (it is a finite rearrangement),
+so the hypothesis "prime" of the brief is not used. See "Recorded gap" below for what is NOT proved. -/
+theorem gowers_identity_unnormalised (f : Nat → Int) (n : Nat) :
+    SZ (List.range n) (fun x => SZ (List.range n) (fun a => SZ (List.range n) (fun b =>
+      SZ (List.range n) (fun h => cube8 f n x a b h))))
+      = SZ (List.range n) (fun x => SZ (List.range n) (fun a => SZ (List.range n) (fun b =>
+        SZ (List.range n) (fun h => u2sq f n x h a b)))) :=
+  SZ4_congr _ _ _ (fun x a b h => cube8_eq_u2sq f n x a b h)
 
 end U3Power
