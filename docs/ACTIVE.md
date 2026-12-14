@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Minimal filtered grid generators (Codex, started 2026-12-14, branch research/multiset-grid-generators-20261214)
 - [x] Multiset grid definition degrees (Codex, started 2026-12-14, branch research/multiset-grid-degree-20261214, PR #2868)
 - [x] Full multiset grid width frontier (Codex, started 2026-12-14, branch research/multiset-grid-width-20261214, PR #2867)
 - [x] Shared indicator completion of the ambient grid (Codex, started 2026-12-14, branch research/multiset-affine-grid-20261214, PR #2866)
