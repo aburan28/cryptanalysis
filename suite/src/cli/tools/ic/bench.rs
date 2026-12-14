@@ -31,7 +31,7 @@ use crate::cryptanalysis::ic_fp2::{
 use crate::cryptanalysis::ic_framework::affine::AffineS3Oracle;
 use crate::cryptanalysis::ic_framework::batch_mitm::BinaryBatchMitmOracle;
 use crate::cryptanalysis::ic_framework::chain_sat::ChainSatOracle;
-use crate::cryptanalysis::ic_framework::cm_orbit::{CmOrbitBase, CmOrbitOracle};
+use crate::cryptanalysis::ic_framework::cm_orbit::{CmOrbitBase, CmOrbitBrokenBase, CmOrbitOracle};
 use crate::cryptanalysis::ic_framework::hashed::{HashedAffineBase, HashedTensorOracle};
 use crate::cryptanalysis::ic_framework::lift_bounded::LiftBoundedOracle;
 use crate::cryptanalysis::ic_framework::linalg::MATRIX_NAMES;
@@ -702,14 +702,16 @@ fn run_prime(
     let hashed = HashedAffineBase { instance: inst };
     let pullback = IsogenyPullbackBase { instance: inst };
     let cm_base = CmOrbitBase { instance: inst };
+    let cm_broken = CmOrbitBrokenBase { instance: inst };
     let base: &dyn FactorBaseBuilder<PrimeCurve> = match fb_name {
         "cm-orbit" => &cm_base,
+        "cm-orbit-broken" => &cm_broken,
         "prime-abscissa" => &abscissa,
         "hashed-affine" => &hashed,
         "isogeny-pullback" => &pullback,
         other => {
             return Err(format!(
-                "factor base `{other}` is not available on a prime-field curve; try prime-abscissa, hashed-affine, isogeny-pullback or cm-orbit"
+                "factor base `{other}` is not available on a prime-field curve; try prime-abscissa, hashed-affine, isogeny-pullback, cm-orbit or cm-orbit-broken"
             ))
         }
     };
