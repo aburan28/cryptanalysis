@@ -153,6 +153,19 @@ class Checks(unittest.TestCase):
         self.assertEqual(t['obstruction'], list(range(7)))
         audit(old.Field(7), 2, pts, 3, t)
 
+    def test_bounded_powers(self):
+        for q, d, expected in [(2,7,2), (3,3,1), (4,3,3)]:
+            pts = sorted(it.product(range(q), repeat=d), key=lambda x: (sum(x), x))[:94]
+            t = budget.construct(field(q), d, pts, 4)
+            self.assertEqual(t['a'], expected)
+            f = old.Field(q)
+            audit(f, d, pts, 4, t)
+            if q == 2:
+                h = [rank(f, pts, j) for j in range(4)]
+                self.assertEqual(h, [1,8,29,64])
+                self.assertLess(capacity(q, h, 1), len(pts))
+                self.assertGreaterEqual(sum(h), len(pts))
+
     def test_extensions(self):
         for q in [4, 9]:
             f, k = old.Field(q), field(q)
@@ -167,16 +180,55 @@ class Checks(unittest.TestCase):
                     self.assertEqual(len(list(budget.reduced(a, j, q))), expected)
 
 
+def profile(t, pts):
+    """Check a dual degree-five obstruction and an invertible degree-six minor."""
+    k, f = field(13), old.Field(13)
+    ranks = [rank(f, pts, j) for j in range(7)]
+    n = len(pts)
+    assert ranks[5] < n == ranks[6]
+    low = [u for j in range(6) for u in terms(3, j)]
+    span = budget.Span(k, len(low))
+    for i, x in enumerate(pts):
+        c = span.insert(i, [value(f, x, u) for u in low])
+        if c is not None:
+            weights = [(-c.get(j, 0)) % 13 for j in range(n)]
+            weights[i] = 1
+            break
+    assert any(weights)
+    for u in low:
+        assert sum(w*math.prod(x[i] for i in u) for x, w in zip(pts, weights)) % 13 == 0
+    high = low+list(terms(3, 6))
+    basis = budget.Span(k, n)
+    for i, u in enumerate(high):
+        basis.insert(i, budget.column(k, pts, u))
+    assert len(basis.keys) == n
+    assert f.rank([[value(f, x, high[j]) for j in basis.keys] for x in pts]) == n
+
+    # Normalize each affine line by its first varying coordinate.
+    lines = Counter()
+    for x, y in it.combinations(pts, 2):
+        z = [(b-a) % 13 for a, b in zip(x, y)]
+        i = next(i for i, v in enumerate(z) if v)
+        u = [v*pow(z[i], -1, 13) % 13 for v in z]
+        lines[tuple(u+[(a-x[i]*b) % 13 for a, b in zip(x, u)])] += 1
+    pairs = max(lines.values())
+    longest = (1+math.isqrt(1+8*pairs))//2
+    assert math.comb(longest, 2) == pairs
+    return [t, *ranks, longest, ' '.join(map(str, weights)), ' '.join(map(str, basis.keys))]
+
+
 def sweep(dest):
     k, f = field(13), old.Field(13)
     with (Path(__file__).resolve().parent.parent/'multiset_cubic_20261214'/'s4.csv').open() as src:
         baseline = list(csv.DictReader(src))
     assert [int(r['t']) for r in baseline] == list(range(13))
     results = []
+    profiles = []
     for t, parent in enumerate(baseline):
         pts = [x for _, x in zeros(t)]
         n = len(pts)
         assert n == int(parent['n'])
+        profiles.append(profile(t, pts))
         for D in range(2, n+2):
             table = budget.construct(k, 3, pts, D)
             rows, size = audit(f, 3, pts, D, table)
@@ -189,6 +241,10 @@ def sweep(dest):
             if not a:
                 break
         assert a == 0
+    with (dest/'profiles.csv').open('w') as stream:
+        out = csv.writer(stream, lineterminator='\n')
+        out.writerow('t,h0,h1,h2,h3,h4,h5,h6,longest_line,weights,minor'.split(','))
+        out.writerows(profiles)
     with (dest/'sweep.csv').open('w') as stream:
         out = csv.writer(stream, lineterminator='\n')
         out.writerow('t,n,budget,degree,aux,variables,rows,bytes,labels'.split(','))

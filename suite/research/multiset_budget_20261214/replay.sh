@@ -10,6 +10,6 @@ if [[ ${GITHUB_ACTIONS:-} == true ]];then compute=(); fi
 cat "$tmp/sweep.csv"
 if [[ -n ${1:-} ]];then
     mkdir "$1"
-    cp "$tmp/sweep.csv" "$1/"
+    cp "$tmp/sweep.csv" "$tmp/profiles.csv" "$1/"
 fi
 diff -u sweep.csv "$tmp/sweep.csv"
