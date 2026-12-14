@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Stage-3 prime-field split-graph relation-solving ratchet (`ic:prime-split-graph-secant-lane1`): same-walk/same-graph resolution of PR #2795 via Montgomery batch-inverted minority-sign shifted `qq-horner-pseudogcd` (`0.00%` walk drift, `24.44x-281.76x` PRS speedup, `175.56x-234.09x` hybrid DLP field-op cut), $\mathcal{L}(5\mathcal{O})$ Quartic-Quotient Horner (`qq4-horner-m4-same2`, `204.51x-552.39x` over dense 3-var F4) and complete 16-sign arity-4 decomposition (`m4-all16-pigeonhole-horner`, `1.51x-6.17x` yield over all-8 `m=3`, `0` F4 matrices), `32`-step reseeded Gray-barycentric Frobenius split-graph setup up to $p = 16381$ (`1,205.36x` cold setup speedup at `p=16381, d=6`), coordinate-only `eval_point(E, G, Q)` cold `S` ratchet (`1.1896` at `p=4099`, `0.7032` at 14-bit `p=16381`), and `12` kernel-checked Lean 4 theorems (Antigravity, completed 2026-12-14, branch research/prime-m4-all16-shifted-ratchet-20261214, PR #2822) [pcc:unverified]
 - [x] Conditional cover bounds (Codex, started 2026-12-14, branch research/multiset-deficit-20261214, PR #2888)
 - [x] Joint membership exchanges (Codex, started 2026-12-14, branch research/multiset-exchange-20261214, PR #2886)
 - [x] Residual incidence bounds (Codex, started 2026-12-14, branch research/multiset-balance-20261214, PR #2882)
