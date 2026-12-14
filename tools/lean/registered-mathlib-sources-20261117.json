@@ -1101,6 +1101,26 @@
         "CubicSpan.monotone",
         "CubicSpan.obstruction"
       ]
+    },
+    "suite/research/multiset_budget_20261214/Budget.lean": {
+      "sha256": "9050aa698fdb12b70ea3be5227ca02d0ae9d2ae39206325b1a789726410e33be",
+      "project_inputs": {
+        "suite/research/multiset_budget_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_budget_20261214/lakefile.toml": "faaf09ed918201ba1fa6e8548164894e32bebbf8d59998173b7c4ddc0f20894d"
+      },
+      "requested": [
+        "Budget.reducePower",
+        "Budget.nodeZero",
+        "Budget.interpolate",
+        "Budget.obstruction"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Budget.reducePower",
+        "Budget.nodeZero",
+        "Budget.interpolate",
+        "Budget.obstruction"
+      ]
     }
   }
 }
