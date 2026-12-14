@@ -105,7 +105,7 @@ def certify(tmp,m):
     assert set(missed)==set(bits(8191))
     counts={b:sum(bool(r&b) for r in m) for b in missed}
     total=57*fee+sum(prices.values())+sum((58-counts[b])*v for b,v in missed.items())
-    assert total<23000000
+    assert total==22434813<23000000
 
     @lru_cache(None)
     def cost(p,scope):
@@ -158,6 +158,10 @@ class PackingTests(unittest.TestCase):
             path=Path(tmp)
             (path/'scaled.json').write_bytes(Path('scaled.json').read_bytes())
             audit(path,BIN/'degree9')
+            with (path/'degrees.csv').open() as f:
+                rows=list(csv.DictReader(f))
+            assert Counter(int(r['degree']) for r in rows)=={10:42,9:15}
+            assert sum(int(r['terms']) for r in rows)==12011
             points,m=domains()
             tables(path,points,m)
             certify(path,m)
