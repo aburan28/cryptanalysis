@@ -1,0 +1,11 @@
+V1c msolve re-solve of 8 seed-selected recorded cells (stream msolve_recheck, root a21c0479...6890)
+NOTE: the first attempt at this check was WRONG and its output is superseded. `qrs-tower cell`
+ignores --target and emits BOTH target kinds as two appended rows; the first script read only the
+last row (always the `sat` row) and so reported 4 spurious MISMATCHes against an `unsat` record.
+Corrected comparison below matches each re-solved row to the recorded row with the same
+(inst, m, t, arm, R) and compares status, D and max_cols.
+
+re-solved rows: 15   matched-and-agree: 15   differing: 0   no recorded row: 0
+
+Every target point R regenerated identically from the frozen targets stream, and msolve 0.9.4
+returned the recorded status with the recorded D and max_cols on all 15 rows.

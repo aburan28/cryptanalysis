@@ -1,0 +1,7 @@
+replay bijection: input hashes match 320, mismatch 0
+replay staircase: input hashes match 405, mismatch 0
+replay holdout: input hashes match 402, mismatch 0
+replay bilinear: input hashes match 22, mismatch 0
+P1 pass=true agree 200/200
+P2 dev 27/27 holdout 5/5 falsifier_fired=false
+P4 bil slower 6/6

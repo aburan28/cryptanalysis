@@ -1,0 +1,169 @@
+
+===== PR #2794 =====
+NOTE           2794.rows                              bijection 200 / staircase 272 / holdout 61 / bilinear 22 / rho 120 rows read
+PASS           2794.P1.agree                          bijection rows agreeing with exhaustive ground truth: derived 200/200 vs frozen 200/200
+PASS           2794.P1.status_eq_truth                bijection rows whose solver status equals the recorded truth (recomputed, not the agree flag): derived 200/200 vs frozen 200/200
+PASS           2794.P1.signflip                       sign-flip control (-R same status as R): derived 60/60 vs frozen 60/60
+PASS           2794.P1.branch_shuffle                 Split branch-order permutation null: derived 12/12 vs frozen 12/12
+PASS           2794.P1.repeat_stable                  timing rows reported structurally identical across repeats: derived 417/417 vs frozen 417/417
+PASS           2794.P2.both_finished                  cells where PKM and a QRS arm both finished: derived 26/26 vs frozen 26/26
+PASS           2794.P2.pkm_timeout                    cells where PKM timed out and a QRS arm finished: derived 6/6 vs frozen 6/6
+PASS           2794.P2.counted_total                  counted cells in total: derived 32/32 vs frozen 32/32
+PASS           2794.P2.dev                            counted cells labelled development: derived 27/27 vs frozen 27/27
+PASS           2794.P2.holdout                        counted cells labelled hold-out: derived 5/5 vs frozen 5/5
+PASS           2794.P2.violations                     cells violating (QRS D <= PKM D and QRS cols <= PKM cols): derived 0/0 vs frozen 0/0
+PASS           2794.P3.nnz_growth.expE.m2             geometric-mean NNZ ratio per added level (D1=6.0x over 7 levels, K1=6.0x over 7 levels): derived 6.0349 vs frozen [5.95, 6.05]
+PASS           2794.P3.nnz_growth.expE.m3             per-instance geometric-mean NNZ ratio range (D1=35.6x over 4 levels, K1=36.1x over 4 levels): derived [35.6, 36.1] vs frozen [35.5, 36.5]
+FAIL           2794.P3.nnz_growth.expE.m4             per-instance geometric-mean NNZ ratio range (D1=314.2x over 2 levels, K1=428.5x over 3 levels): derived [314.2, 428.5] vs frozen [330, 430]
+FAIL           2794.P3.nnz_growth.pkm.m2              geometric-mean NNZ ratio per added level (D1=5.1x over 7 levels, K1=5.2x over 7 levels): derived 5.1618 vs frozen [5.05, 5.15]
+FAIL           2794.P3.nnz_growth.pkm.m3              per-instance geometric-mean NNZ ratio range (D1=27.7x over 3 levels, K1=26.9x over 3 levels): derived [26.9, 27.7] vs frozen [27.5, 28.5]
+NOTE           2794.P3.nnz_growth.pkm.m4              [76.7, 76.7]x per level (K1=76.7x over 2 levels) — no frozen expectation in REPORT.md
+NOTE           2794.P3.nnz_growth.quad.m2             [6.0, 6.0]x per level (D1=6.0x over 7 levels, K1=6.0x over 7 levels) — no frozen expectation in REPORT.md
+NOTE           2794.P3.nnz_growth.quad.m3             [53.5, 54.3]x per level (D1=53.5x over 3 levels, K1=54.3x over 3 levels) — no frozen expectation in REPORT.md
+NOTE           2794.P3.nnz_growth.quad.m4             [1153.0, 1153.0]x per level (K1=1153.0x over 2 levels) — no frozen expectation in REPORT.md
+NOTE           2794.P3.nnz_growth.sharedF.m2          [6.0, 6.0]x per level (D1=6.0x over 7 levels, K1=6.0x over 7 levels) — no frozen expectation in REPORT.md
+NOTE           2794.P3.nnz_growth.sharedF.m3          [43.8, 44.4]x per level (D1=43.8x over 3 levels, K1=44.4x over 3 levels) — no frozen expectation in REPORT.md
+NOTE           2794.P3.nnz_growth.sharedF.m4          [997.9, 997.9]x per level (K1=997.9x over 2 levels) — no frozen expectation in REPORT.md
+FAIL           2794.P3.nnz_growth.split1.m2           geometric-mean NNZ ratio per added level (D1=5.3x over 7 levels, K1=5.2x over 9 levels): derived 5.3454 vs frozen [5.15, 5.25]
+FAIL           2794.P3.nnz_growth.split1.m3           per-instance geometric-mean NNZ ratio range (D1=35.5x over 4 levels, K1=35.5x over 4 levels): derived [35.5, 35.5] vs frozen [34.5, 35.5]
+FAIL           2794.P3.nnz_growth.split1.m4           per-instance geometric-mean NNZ ratio range (D1=230.1x over 2 levels, K1=250.1x over 3 levels): derived [230.1, 250.1] vs frozen [233, 250]
+NOTE           2794.P3.nnz_growth.split1.m5           [107.3, 107.3]x per level (D1=107.3x over 2 levels) — no frozen expectation in REPORT.md
+PASS           2794.P4.bil_slower                     cells where the bilinear arm is slower than PKM_BAL: derived 6/6 vs frozen 6/6
+PASS           2794.P4.bil_more_cols                  cells where the bilinear arm uses more columns: derived 5/6 vs frozen 5/6
+PASS           2794.rho.mean_group_ops.D1             mean rho group operations over 40 seeded targets: derived 534.4250 vs frozen 534 +/- 0.5
+PASS           2794.rho.mean_group_ops.K1             mean rho group operations over 40 seeded targets: derived 672.9750 vs frozen 673 +/- 0.5
+PASS           2794.rho.mean_group_ops.K3             mean rho group operations over 40 seeded targets: derived 995.0500 vs frozen 995 +/- 0.5
+PASS           2794.V4.decision                       decision word entailed by PROTOCOL.md section 8 from the re-derived numbers: derived obstructed vs frozen obstructed
+-- PR #2794: 19 pass, 6 fail, 9 note, 0 unfalsifiable
+
+===== PR #2795 =====
+NOTE           2795.external_datum                    PR #2755's per-target ops (51952 / 52446 / 590984 / 3431931) and hybrid trials (11.31 / 43.19) are quoted from PR #2755 and are NOT re-measured here; only #2795's side of each ratio is re-derived
+PASS           2795.cell.fresh-p131-d3.targets        targets in cell: derived 138/138 vs frozen 138/138
+PASS           2795.cell.fresh-p131-d3.relations      ground-truth relations found: derived 160.0000 vs frozen 160 +/- 0.5
+PASS           2795.cell.fresh-p131-d3.agree          targets where shifted-m2 equals exhaustive ground truth: derived 138/138 vs frozen 138/138
+PASS           2795.cell.fresh-p131-d3.ops_per_target mean charged ops per target: derived 2406.2174 vs frozen 2406.2 +/- 0.05
+PASS           2795.cell.fresh-p131-d3.ratio_vs_pr2755 PR #2755 reported ops/target divided by re-derived shifted-m2 ops/target: derived 21.5907 vs frozen 21.59 +/- 0.05
+PASS           2795.cell.fresh-p131-d3.mitm_query_ops mean MITM query ops per target: derived 119.5652 vs frozen 119.6 +/- 0.05
+PASS           2795.cell.fresh-p131-d3.mitm_agree     targets where MITM equals ground truth: derived 138/138 vs frozen 138/138
+PASS           2795.cell.fresh-p131-d3.mitm_cheaper   MITM query is cheaper than shifted-m2 on this cell (1 = yes): derived 1/1 vs frozen 1/1
+PASS           2795.cell.fresh-p149-d3.targets        targets in cell: derived 150/150 vs frozen 150/150
+PASS           2795.cell.fresh-p149-d3.relations      ground-truth relations found: derived 158.0000 vs frozen 158 +/- 0.5
+PASS           2795.cell.fresh-p149-d3.agree          targets where shifted-m2 equals exhaustive ground truth: derived 150/150 vs frozen 150/150
+PASS           2795.cell.fresh-p149-d3.ops_per_target mean charged ops per target: derived 2360.5333 vs frozen 2360.5 +/- 0.05
+PASS           2795.cell.fresh-p149-d3.ratio_vs_pr2755 PR #2755 reported ops/target divided by re-derived shifted-m2 ops/target: derived 22.2179 vs frozen 22.22 +/- 0.05
+PASS           2795.cell.fresh-p137-d4.targets        targets in cell: derived 156/156 vs frozen 156/156
+PASS           2795.cell.fresh-p137-d4.relations      ground-truth relations found: derived 444.0000 vs frozen 444 +/- 0.5
+PASS           2795.cell.fresh-p137-d4.agree          targets where shifted-m2 equals exhaustive ground truth: derived 156/156 vs frozen 156/156
+PASS           2795.cell.fresh-p137-d4.ops_per_target mean charged ops per target: derived 6207.8846 vs frozen 6207.9 +/- 0.05
+PASS           2795.cell.fresh-p137-d4.ratio_vs_pr2755 PR #2755 reported ops/target divided by re-derived shifted-m2 ops/target: derived 95.1989 vs frozen 95.2 +/- 0.05
+PASS           2795.cell.fresh-p137-d4.mitm_query_ops mean MITM query ops per target: derived 159.4872 vs frozen 159.5 +/- 0.05
+PASS           2795.cell.fresh-p137-d4.mitm_agree     targets where MITM equals ground truth: derived 156/156 vs frozen 156/156
+PASS           2795.cell.fresh-p137-d4.mitm_cheaper   MITM query is cheaper than shifted-m2 on this cell (1 = yes): derived 1/1 vs frozen 1/1
+PASS           2795.cell.fresh-p157-d5.targets        targets in cell: derived 32/32 vs frozen 32/32
+PASS           2795.cell.fresh-p157-d5.relations      ground-truth relations found: derived 198.0000 vs frozen 198 +/- 0.5
+PASS           2795.cell.fresh-p157-d5.agree          targets where shifted-m2 equals exhaustive ground truth: derived 32/32 vs frozen 32/32
+PASS           2795.cell.fresh-p157-d5.ops_per_target mean charged ops per target: derived 13329.3125 vs frozen 13329.3 +/- 0.05
+PASS           2795.cell.fresh-p157-d5.ratio_vs_pr2755 PR #2755 reported ops/target divided by re-derived shifted-m2 ops/target: derived 257.4725 vs frozen 257.47 +/- 0.05
+PASS           2795.cell.fresh-p157-d5.mitm_query_ops mean MITM query ops per target: derived 199.3750 vs frozen 199.4 +/- 0.05
+PASS           2795.cell.fresh-p157-d5.mitm_agree     targets where MITM equals ground truth: derived 32/32 vs frozen 32/32
+PASS           2795.cell.fresh-p157-d5.mitm_cheaper   MITM query is cheaper than shifted-m2 on this cell (1 = yes): derived 1/1 vs frozen 1/1
+PASS           2795.cell.probe-p1009-d5.targets       targets in cell: derived 32/32 vs frozen 32/32
+PASS           2795.cell.probe-p1009-d5.relations     ground-truth relations found: derived 31.0000 vs frozen 31 +/- 0.5
+PASS           2795.cell.probe-p1009-d5.agree         targets where shifted-m2 equals exhaustive ground truth: derived 32/32 vs frozen 32/32
+PASS           2795.cell.probe-p1009-d5.ops_per_target mean charged ops per target: derived 12388.7188 vs frozen 12388.7 +/- 0.05
+PASS           2795.cell.probe-p1009-d5.ratio_vs_pr2755 PR #2755 reported ops/target divided by re-derived shifted-m2 ops/target: derived 277.0207 vs frozen 277 +/- 0.05
+PASS           2795.cell.probe-p1009-d5.mitm_query_ops mean MITM query ops per target: derived 199.8438 vs frozen 199.8 +/- 0.05
+PASS           2795.cell.probe-p1009-d5.mitm_agree    targets where MITM equals ground truth: derived 32/32 vs frozen 32/32
+PASS           2795.cell.probe-p1009-d5.mitm_cheaper  MITM query is cheaper than shifted-m2 on this cell (1 = yes): derived 1/1 vs frozen 1/1
+PASS           2795.cell.probe-p4099-d5.targets       targets in cell: derived 32/32 vs frozen 32/32
+PASS           2795.cell.probe-p4099-d5.relations     ground-truth relations found: derived 5.0000 vs frozen 5 +/- 0.5
+PASS           2795.cell.probe-p4099-d5.agree         targets where shifted-m2 equals exhaustive ground truth: derived 32/32 vs frozen 32/32
+PASS           2795.cell.probe-p4099-d5.ops_per_target mean charged ops per target: derived 12249.6875 vs frozen 12249.7 +/- 0.05
+PASS           2795.cell.probe-p4099-d5.ratio_vs_pr2755 PR #2755 reported ops/target divided by re-derived shifted-m2 ops/target: derived 280.1648 vs frozen 280.2 +/- 0.05
+PASS           2795.cell.probe-p4099-d5.mitm_query_ops mean MITM query ops per target: derived 200.0000 vs frozen 200 +/- 0.05
+PASS           2795.cell.probe-p4099-d5.mitm_agree    targets where MITM equals ground truth: derived 32/32 vs frozen 32/32
+PASS           2795.cell.probe-p4099-d5.mitm_cheaper  MITM query is cheaper than shifted-m2 on this cell (1 = yes): derived 1/1 vs frozen 1/1
+PASS           2795.cell.probe-p4099-d6.targets       targets in cell: derived 16/16 vs frozen 16/16
+PASS           2795.cell.probe-p4099-d6.relations     ground-truth relations found: derived 9.0000 vs frozen 9 +/- 0.5
+PASS           2795.cell.probe-p4099-d6.agree         targets where shifted-m2 equals exhaustive ground truth: derived 16/16 vs frozen 16/16
+PASS           2795.cell.probe-p4099-d6.ops_per_target mean charged ops per target: derived 22428.1875 vs frozen 22428.2 +/- 0.05
+PASS           2795.cell.probe-p4099-d6.mitm_query_ops mean MITM query ops per target: derived 240.0000 vs frozen 240 +/- 0.05
+PASS           2795.cell.probe-p4099-d6.mitm_agree    targets where MITM equals ground truth: derived 16/16 vs frozen 16/16
+PASS           2795.cell.probe-p4099-d6.mitm_cheaper  MITM query is cheaper than shifted-m2 on this cell (1 = yes): derived 1/1 vs frozen 1/1
+PASS           2795.cell.replicate-p131-d3-rep1.targets targets in cell: derived 138/138 vs frozen 138/138
+PASS           2795.cell.replicate-p131-d3-rep1.relations ground-truth relations found: derived 158.0000 vs frozen 158 +/- 0.5
+PASS           2795.cell.replicate-p131-d3-rep1.agree targets where shifted-m2 equals exhaustive ground truth: derived 138/138 vs frozen 138/138
+PASS           2795.cell.replicate-p131-d3-rep1.ops_per_target mean charged ops per target: derived 2368.3478 vs frozen 2368.3 +/- 0.05
+PASS           2795.cell.replicate-p131-d3-rep1.ratio_vs_pr2755 PR #2755 reported ops/target divided by re-derived shifted-m2 ops/target: derived 21.9360 vs frozen 21.9 +/- 0.05
+PASS           2795.cell.replicate-p131-d3-rep1.mitm_query_ops mean MITM query ops per target: derived 119.5652 vs frozen 119.6 +/- 0.05
+PASS           2795.cell.replicate-p131-d3-rep1.mitm_agree targets where MITM equals ground truth: derived 138/138 vs frozen 138/138
+PASS           2795.cell.replicate-p131-d3-rep1.mitm_cheaper MITM query is cheaper than shifted-m2 on this cell (1 = yes): derived 1/1 vs frozen 1/1
+PASS           2795.cell.replicate-p131-d3-rep2.targets targets in cell: derived 138/138 vs frozen 138/138
+PASS           2795.cell.replicate-p131-d3-rep2.relations ground-truth relations found: derived 158.0000 vs frozen 158 +/- 0.5
+PASS           2795.cell.replicate-p131-d3-rep2.agree targets where shifted-m2 equals exhaustive ground truth: derived 138/138 vs frozen 138/138
+PASS           2795.cell.replicate-p131-d3-rep2.ops_per_target mean charged ops per target: derived 2374.3043 vs frozen 2374.3 +/- 0.05
+PASS           2795.cell.replicate-p131-d3-rep2.ratio_vs_pr2755 PR #2755 reported ops/target divided by re-derived shifted-m2 ops/target: derived 21.8809 vs frozen 21.9 +/- 0.05
+PASS           2795.cell.replicate-p131-d3-rep2.mitm_query_ops mean MITM query ops per target: derived 119.5652 vs frozen 119.6 +/- 0.05
+PASS           2795.cell.replicate-p131-d3-rep2.mitm_agree targets where MITM equals ground truth: derived 138/138 vs frozen 138/138
+PASS           2795.cell.replicate-p131-d3-rep2.mitm_cheaper MITM query is cheaper than shifted-m2 on this cell (1 = yes): derived 1/1 vs frozen 1/1
+PASS           2795.P1.total_mismatches               mismatches against exhaustive ground truth over all component targets: derived 0/0 vs frozen 0/0
+PASS           2795.P1.total_targets                  component targets scored (incl. replicates): derived 832/832 vs frozen 832/832
+PASS           2795.e2e.e2e-p131-d3.recovery_hybrid   hybrid targets with [k]G = Q verified: derived 16/16 vs frozen 16/16
+PASS           2795.e2e.e2e-p131-d3.recovery_m2       m2-only targets verified: derived 16/16 vs frozen 16/16
+PASS           2795.e2e.e2e-p131-d3.recovery_rho      matched rho targets verified: derived 16/16 vs frozen 16/16
+PASS           2795.e2e.e2e-p131-d3.m2_only.mean_trials mean trials (rho: steps): derived 31.2500 vs frozen 31.25 +/- 0.005
+NOTE           2795.e2e.e2e-p131-d3.m2_only.S         S = mean trials / sqrt(r) = 2.651 (r = 139)
+PASS           2795.e2e.e2e-p131-d3.hybrid.mean_trials mean trials (rho: steps): derived 7.0000 vs frozen 7 +/- 0.005
+NOTE           2795.e2e.e2e-p131-d3.hybrid.S          S = mean trials / sqrt(r) = 0.594 (r = 139)
+PASS           2795.e2e.e2e-p131-d3.rho.mean_trials   mean trials (rho: steps): derived 14.5000 vs frozen 14.5 +/- 0.005
+NOTE           2795.e2e.e2e-p131-d3.rho.S             S = mean trials / sqrt(r) = 1.230 (r = 139)
+PASS           2795.e2e.e2e-p131-d3.hybrid_ops_over_rho mean hybrid field ops / mean rho field ops: derived 4.9594 vs frozen 4.96 +/- 0.05
+PASS           2795.e2e.e2e-p1009-d5.recovery_hybrid  hybrid targets with [k]G = Q verified: derived 16/16 vs frozen 16/16
+PASS           2795.e2e.e2e-p1009-d5.recovery_m2      m2-only targets verified: derived 16/16 vs frozen 16/16
+PASS           2795.e2e.e2e-p1009-d5.recovery_rho     matched rho targets verified: derived 16/16 vs frozen 16/16
+PASS           2795.e2e.e2e-p1009-d5.m2_only.mean_trials mean trials (rho: steps): derived 95.6875 vs frozen 95.69 +/- 0.005
+NOTE           2795.e2e.e2e-p1009-d5.m2_only.S        S = mean trials / sqrt(r) = 3.030 (r = 997)
+PASS           2795.e2e.e2e-p1009-d5.hybrid.mean_trials mean trials (rho: steps): derived 15.6875 vs frozen 15.69 +/- 0.005
+NOTE           2795.e2e.e2e-p1009-d5.hybrid.S         S = mean trials / sqrt(r) = 0.497 (r = 997)
+PASS           2795.e2e.e2e-p1009-d5.rho.mean_trials  mean trials (rho: steps): derived 28.0000 vs frozen 28 +/- 0.005
+NOTE           2795.e2e.e2e-p1009-d5.rho.S            S = mean trials / sqrt(r) = 0.887 (r = 997)
+PASS           2795.e2e.e2e-p1009-d5.hybrid_ops_over_rho mean hybrid field ops / mean rho field ops: derived 37.3696 vs frozen 37.4 +/- 0.05
+PASS           2795.e2e.e2e-p4099-d5.recovery_hybrid  hybrid targets with [k]G = Q verified: derived 16/16 vs frozen 16/16
+PASS           2795.e2e.e2e-p4099-d5.recovery_m2      m2-only targets verified: derived 16/16 vs frozen 16/16
+PASS           2795.e2e.e2e-p4099-d5.recovery_rho     matched rho targets verified: derived 16/16 vs frozen 16/16
+PASS           2795.e2e.e2e-p4099-d5.m2_only.mean_trials mean trials (rho: steps): derived 343.5625 vs frozen 343.56 +/- 0.005
+NOTE           2795.e2e.e2e-p4099-d5.m2_only.S        S = mean trials / sqrt(r) = 5.347 (r = 4129)
+FAIL           2795.e2e.e2e-p4099-d5.hybrid.mean_trials mean trials (rho: steps): derived 55.8750 vs frozen 55.88 +/- 0.005
+NOTE           2795.e2e.e2e-p4099-d5.hybrid.S         S = mean trials / sqrt(r) = 0.870 (r = 4129)
+PASS           2795.e2e.e2e-p4099-d5.rho.mean_trials  mean trials (rho: steps): derived 69.4375 vs frozen 69.44 +/- 0.005
+NOTE           2795.e2e.e2e-p4099-d5.rho.S            S = mean trials / sqrt(r) = 1.081 (r = 4129)
+PASS           2795.e2e.e2e-p4099-d5.hybrid_ops_over_rho mean hybrid field ops / mean rho field ops: derived 101.4660 vs frozen 101.5 +/- 0.05
+PASS           2795.P3.trial_drift.e2e-p1009-d5       percent drift of mean hybrid trials vs PR #2755's reported mean: derived 38.7047 vs frozen 38.7 +/- 0.05
+PASS           2795.P3.drift_falsifier_fired.e2e-p1009-d5 pre-registered +/-25% trial-drift band is exceeded (1 = falsifier fired): derived 1/1 vs frozen 1/1
+PASS           2795.P3.trial_drift.e2e-p4099-d5       percent drift of mean hybrid trials vs PR #2755's reported mean: derived 29.3702 vs frozen 29.4 +/- 0.05
+PASS           2795.P3.drift_falsifier_fired.e2e-p4099-d5 pre-registered +/-25% trial-drift band is exceeded (1 = falsifier fired): derived 1/1 vs frozen 1/1
+PASS           2795.V4.decision                       decision word entailed by the frozen conditions (P1, P2, P3 ops/recovery/drift, P4): derived inconclusive (drift falsifier fired: true) vs frozen inconclusive
+-- PR #2795: 95 pass, 1 fail, 10 note, 0 unfalsifiable
+
+===== PR #2796 =====
+NOTE           2796.rows                              cells.csv 122 rows, nulls.csv 3260 raw null draws
+NOTE           2796.sd_convention                     null sd convention inferred from the data: sample (n-1) (population sd reproduced 60/488 committed z-values, sample sd 488/488)
+PASS           2796.z_rederived                       committed z-values reproduced from the raw null draws (tol 5e-3): derived 488/488 vs frozen 488/488
+PASS           2796.null_moments_rederived            committed null mean/sd columns reproduced from the raw draws: derived 976/976 vs frozen 976/976
+NOTE           2796.z_worst_abs_error                 largest |re-derived z - committed z| = 4.98e-5 at p4099/c2/xint0.60/U3
+UNFALSIFIABLE  2796.U2_Eadd_identity                  exact identity U2^4 = E^+/N^3 - alpha^4 (report: max error 5.6e-19) [cells.csv carries no N column, so the identity cannot be rebuilt from cells.csv alone (122 rows); it is checked by the study's own unit test, not re-derivable here]
+PASS           2796.P2.ordinary_ge3                   ordinary (cell, statistic) pairs with |z| >= 3: derived 4/4 vs frozen 4/4
+NOTE           2796.P2.ge3_detail                     p3329/c0/kummer32/Eadd z=+3.71
+NOTE           2796.P2.ge3_detail                     p3329/c0/kummer32/U2 z=+3.71
+NOTE           2796.P2.ge3_detail                     p3329/c0/kummer32/U3 z=+3.66
+NOTE           2796.P2.ge3_detail                     p8191/c1/xint0.50/Ex z=+3.00
+PASS           2796.AA.flags                          A/A control cells reaching |z| >= 3 on any statistic: derived 0/17 vs frozen 0/17
+FAIL           2796.P1.planted_U3                     PLANTED_quadBohr cells raising U^3 to z >= +3: derived 7/17 vs frozen 7/15
+FAIL           2796.P1.planted_Ex                     PLANTED_quadBohr cells raising E^x to z >= +3: derived 16/17 vs frozen 14/15
+UNFALSIFIABLE  2796.P1.cm_Ex_z.p1999                  CM orbit base E^x z-score [no CM_orbit row for this curve in cells.csv/nulls.csv]
+UNFALSIFIABLE  2796.P1.cm_Ex_z.p1901                  CM orbit base E^x z-score [no CM_orbit row for this curve in cells.csv/nulls.csv]
+PASS           2796.P2.open_leads                     families flagged |z| >= 3 with the same sign on >= 3 curves: derived 0/0 vs frozen 0/0
+PASS           2796.V4.decision                       decision word entailed by the protocol's open-lead rule from the re-derived z-scores: derived negative-for-this-protocol (open_leads = 0/0) vs frozen negative-for-this-protocol
+-- PR #2796: 6 pass, 2 fail, 7 note, 3 unfalsifiable
+
+wrote research/prime_field_validation_20261214/validation-summary.json

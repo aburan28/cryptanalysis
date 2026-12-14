@@ -1,77 +1,123 @@
-# Resume: cryptanalysis @ claude/vibrant-wozniak-2z8nfx (symmetry-closure fragility)
+# Resume: cryptanalysis @ research/prime-validation-20261214 (independent validation of merged prime-field closures #2794/#2795/#2796)
 
 ## Goal
-Decide whether an index-calculus symmetry fold is **brittle** (a small
-broken fraction costs disproportionately) or **exactly proportional**, so
-that lead design knows whether an approximately symmetric factor base is
-worth anything.  Task line: `docs/ACTIVE.md`, PR #2791.
+Decide whether the three merged prime-field index-calculus closures actually
+say what their reports say. Four checks, each with a falsifier: V1 byte-identical
+replay from committed frozen inputs; V2 independent re-derivation of every
+headline number by a verifier the producers did not write; V3 Lean build + axiom
+audit; V4 decision word entailed by the study's own frozen falsifier. V5 is an
+observational evidence-chain census.
+Task line: `docs/ACTIVE.md` (line for `prime_field_validation_20261214`), PR #2885,
+Conductor T-789 (scope `dir:research/prime_field_validation_20261214`).
 
 ## Lead / hypothesis
-From `HMarcusWH/Riemann-Encabulator-2`, assessed in
-`isogeny-labs/workspace` PR #795
-(`docs/notes/riemann-encabulator-2-20261214/ASSESSMENT.md`): that
-repository pairs an exact linear reduction (ambient dimension
-268,435,456 to rank four) with the control that **one sign flip destroys
-it**.  Preregistered in the module docs:
+Not a new attack and not a lead: this is a verifier, per AGENTS.md "Sabotage is
+assumed: proof-carrying claims" — a producing session's own prose does not verify
+its numbers, so a session that wrote none of the three studies re-derives them.
+Studies under validation (pinned by merge commit in `SEEDS.json`):
 
-- **H0 (expected)** value is exactly proportional: `columns = n + 2b` and
-  the relations needed track `columns`.
-- **H1 (the transfer)** the fold is brittle: a small broken fraction
-  costs more than its share.
-- **Kill criterion**: a flat relations-per-column curve kills the lead.
+- #2794 `research/prime_field_qrs_tower_split_20261213` @ `9e5ca5b25edca502f9d26cad5bbdb5ce0de496ea` — reported **obstructed**
+- #2795 `research/prime_field_shifted_m2_qq_20261213` @ `0cd37482d9ec29f7f04000f557be26c5d765c8f7` — reported **inconclusive**
+- #2796 `research/prime_log_image_u3_ex_20261213` @ `4528aed646c421d9c8046290eecbb51e7a8b7ed6` — reported **negative-for-this-protocol**
+
+Expected outcome is NOT "all confirmed": the point of the exercise is to find the
+discrepancies, and a clean pass must be earned, not assumed.
 
 ## Spec
-- Preregistration (arms, cells, seeds, kill criterion, why the arm is
-  matched and why it has power): module docs of
-  `suite/src/cryptanalysis/ic_framework/symmetry_fragility.rs` and the
-  "fragility arm" block of `.../cm_orbit.rs`.
-- Instrument: `cm_orbit_broken_factor_base` / `CmOrbitBrokenBase`
-  (withholds the orbit relation on a nested, seeded subset of orbits,
-  points unchanged) and `run_fragility_stream` (one shared ordered
-  relation stream replayed into every arm's column map).
-- Runner: `suite/examples/symmetry_fragility.rs`, five pinned `j = 0`
-  cells x three replicate streams.
-- Seed manifest: study `symmetry-fragility/v1`; broken-order stream
-  `broken_orbit_order(orbits, 1)` (splitmix64 Fisher-Yates, shared by
-  every arm so broken sets are nested); relation stream `(a, b)` from
-  `stream_seed` in {7, 8, 9} alone, never from the arm; instances
-  `find_j0_instance(bits, seed)` for (20,11), (24,5), (24,7), (28,3).
-- Sources checked: research-kb and ecdb MCP servers were **not
-  reachable** this session; the prior-art review is a capability map of
-  `/home/user/cryptanalysis` + `/home/user/crypto` only (recorded in the
-  note).  Treat novelty statements as unqualified until the KB is run.
+- Frozen protocol: `research/prime_field_validation_20261214/PROTOCOL.md`
+  (committed and pushed in `9c0e8b882` BEFORE any validation measurement;
+  headline expectations quoted from the three REPORT.md files in §3 of that file,
+  so the oracle is frozen, not fitted after the fact).
+- Frozen seeds: `research/prime_field_validation_20261214/SEEDS.json`,
+  schema `experiment-seeds/v1`, root
+  `a21c0479bb23bd7ed98750c88ac256c536cdbc8c7b07d28879cac79a64f26890`
+  = SHA256("prime_field_validation_20261214|cryptanalysis|2794+2795+2796|frozen-2026-12-14");
+  child streams SHA256("<stream>" || root_bytes): `replay_subsample`,
+  `rederive_rowcheck`, `msolve_recheck`, `null_bootstrap`, `targets`.
+  No new curve, prime, factor base or scalar is minted by this study.
+- Verifier to be built: `research/prime_field_validation_20261214/native/closure-validator`,
+  standalone zero-dependency Rust crate (Rust-only rule), links none of the
+  producers' code, reimplements each statistic from the receipt columns.
+- Receipts read (all already hydrated into this worktree, see below):
+  #2794 `data/{bijection,staircase,holdout,bilinear,rho}.jsonl`, `results-summary.json`;
+  #2795 `cells/*.jsonl`, `e2e.jsonl`, `results-summary.json`;
+  #2796 `cells.csv`, `nulls.csv`, `results-summary.json`, `timings.csv`, `SHA256SUMS`.
 
 ## State
-- Builder + harness land with 5 module tests, all passing; clippy clean
-  on both touched files.
-- Controls: `broken = 0` is byte-identical to `cm-orbit` (A/A);
-  `broken = n` is the unfolded baseline; the **positive control**
-  (`overfolded_factor_base`, two orbits wrongly merged) was detected in
-  **15/15** runs (0 correct), so the metric can see a damaged fold.
-- Sound arms: **87/87** pinned the target and **all recovered the
-  planted logarithm**, 0 inconsistent.
-- Measured outcome (medians over 3 replicates, ratio of measured to the
-  linear interpolation between the folded and unfolded endpoints):
-  - one logarithm (`relations_to_pin`): **19/19 below 1**, median
-    **0.756** -> sub-proportional, the fold is robust.
-  - all factor-base logarithms (`relations_to_full_rank`): **18/19 above
-    1**, median **1.340**, max 1.849 -> super-proportional.
-  - Both H0 and H1 refuted; the direction depends on which cost is meant.
-- `[pcc:unverified]`: no validator replay yet.
+- Conductor: T-789 claimed (lease `49e6f362-a0b6-4c84-9481-2d502d0152e1`, epoch 1);
+  `isogeny-labs/cryptanalysis#2885` linked to it. `conductor check` returns exit 3
+  only because T-789 (this same task) holds the scope; `path:docs/ACTIVE.md` is
+  `allow_with_warning` (other sessions' one-line appends, in "verifying").
+- Hooks enabled: `git config core.hooksPath .githooks`.
+- Sparse checkout extended with `/AGENTS.md`, the three study dirs and
+  `/research/prime_field_validation_20261214`.
+- Raw bytes hydrated from the artifact store clone `~/work/artifacts`
+  (owner direction 2026-12-14: S3 is not relied on):
+  `ARTIFACTS_REMOTE=file://$HOME/work/artifacts/store python3 tools/artifacts/artifacts.py pull <study dir>`
+  — #2794 3 files, #2796 2 files; `artifacts.py verify` clean on both
+  (3/3 and 2/2 hydrated, 0 problems); store `tools/check.py` = 150 manifest
+  entries, 0 problems.
+- Tooling confirmed present on this host: `/usr/bin/msolve` 0.9.4, cargo 1.100.1,
+  elan/lake (per-package `lean-toolchain` pins v4.35.0), python 3.14.4.
+  **`typst` is absent** → report visual is a hand-written/Rust-generated SVG, no PDF.
+- PROTOCOL.md + SEEDS.json + README.md committed (`9c0e8b882`) and pushed.
+- **No validation measurement has been taken yet at the time of this checkpoint.**
 
 ## Deviations / blockers
-- **Resume checkpoint was written after the first two sweep runs, not
-  before** (AGENTS.md "Resume checkpoints in S3 before every run").
-  Recorded rather than hidden; the runs are reproducible from the frozen
-  seeds above.
-- research-kb / ecdb unavailable (above).
-- No `bench.record/v1`: this is a structural relation-count measurement
-  with no timing or speed claim, so no `benchmarks/` row is proposed.
+- `git push` is refused by `.claude/hooks/benchrec-hook.sh`: 2774 pre-existing
+  problems across 151 `benchmarks/records/*.json`, because this sparse worktree
+  does not contain `experiments/` or most of `research/`, so the records' raw
+  files "are not in the checkout". None of them belong to this branch (this
+  branch adds no `benchmarks/` entry and runs no benchmark launcher). Pushed with
+  `BENCHREC_SKIP=<reason>` as the hook itself documents for a push carrying no
+  benchmark work. To be disclosed in the PR body and REPORT.md, not hidden.
+- `.resume/RESUME.md` is a **tracked** file (committed by an earlier session in
+  `88ae22b04`, despite `.gitignore` listing `.resume/`). This file was overwritten
+  locally to describe this effort because the checkpoint gate reads that path;
+  the previous content is saved at `/tmp/RESUME.prev-session.bak` and the tracked
+  file will be restored with `git checkout -- .resume/RESUME.md` before the final
+  push, so another session's committed checkpoint is not modified on this branch.
+- research-kb MCP reachable; `ecdb-local` MCP is ECONNREFUSED this session
+  (not needed: this study mints no curve and queries no curve facts).
+- No `PCC-*` id will be minted: no coordinate-input evaluator is built, so every
+  number carries the literal tag `[pcc:unverified]`.
+
+## Runs in flight
+None at the time of writing. Each run below is single-threaded, pinned off the
+reserved CPUs 0-3/32-35, under 4 GB RSS, launched from the worktree root
+`/home/adamburan/work/wt-prime-validation-20261214`:
+
+1. V1a #2795 re-run — `taskset -c 11 <crate>/target/release/shifted-m2-qq all <scratch>` (~0.1 s).
+2. V1b #2796 replay — `taskset -c 18 <crate>/target/release/log-image-u3-ex replay ...` (~41 min per its README).
+3. V1c #2794 replay + msolve re-solve — `taskset -c 12 <crate>/target/release/qrs-tower replay ...`.
+4. V2 — `taskset -c 13 closure-validator all` over the committed receipts.
+5. V3 — `lake build` in each of the three `lean/` packages + `#print axioms`.
+Logs and outputs land in `research/prime_field_validation_20261214/` (`validation-*.log`,
+`validation-summary.json`, per-check JSON). Collect by reading those files.
 
 ## Next steps
-1. Mechanism test: the extra cost should track the broken orbits the
-   pinning sub-system actually touches, not the number broken.
-2. The sparse / small-field regime (binary-field IC, F_2 linear algebra,
-   2-core and peeling), where a genuine threshold is plausible; this
-   prime-field panel cannot see one.
-3. Independent validator replay for a pcc claim id.
+1. Build `native/closure-validator` (V2 + V4 decision tables), `cargo test --release`,
+   `cargo clippy --all-targets -- -D warnings`.
+2. Run V1a, V1c, V3, then V1b (the long one) and V2.
+3. Write `REPORT.md` with per-study verdict in this study's own vocabulary
+   (confirmed / confirmed-with-exceptions / discrepant / unfalsifiable-as-recorded),
+   an SVG visual, and every discrepancy named with file, row and delta.
+4. Raw receipts over the policy threshold → `isogeny-labs/artifacts` study
+   `20261214-prime-field-validation` via `artifacts.py push`, pointers committed.
+5. Lean package for this study if a mathematical identity is claimed; if the only
+   identities are the three studies' own (already formalized by them), record that
+   this validator claims no new identity and re-audit theirs instead — do not mint
+   a redundant Lean file to pad the deliverable.
+6. Tick the `docs/ACTIVE.md` line, append the session-log entry, `gh pr ready 2885`,
+   `gh pr merge 2885 --auto --merge`, then track the PR to merge and
+   `conductor task done T-789`.
+
+## Stop / success conditions
+- Success: V1-V4 run on all three studies and each study carries a verdict with
+  evidence; discrepancies, if any, named exactly (file, row, delta).
+- Stop: all checks run, or 3 h of validation compute exhausted (remaining checks
+  recorded `not-run`, never silently dropped). A failed check closes that check,
+  not the study.
+- A validation pass is never evidence the underlying research claim is true, only
+  that recorded numbers follow from recorded inputs; the three studies' claim
+  limits (toy sizes, no sub-rho, no NIST-size reading) carry forward unweakened.
