@@ -77,6 +77,39 @@ exceptional targets can be screened or handled by the generic baseline; for
 all remaining unsuccessful targets the canonical inverse retains the
 `2N-2` top degree, forcing certificate degree at least `2N+2`.
 
+## Fixed-curve nondegeneracy
+
+Let `Phi_N(a,b,x)` be the reduced numerator of the top coefficient, written as
+
+```text
+Phi_N(a,b,x) = sum_{i=0}^{d_x} c_i(a,b) x^i.
+```
+
+The descending-`a` proof shows `Phi_N` is not the zero polynomial, so at least
+one coefficient `c_j(a,b)` is nonzero. Define the curve-exceptional set
+
+```text
+C_N = V(c_0,...,c_{d_x}) ⊂ V(c_j).
+```
+
+It is a proper Zariski-closed subset of the `(a,b)` plane. For every fixed
+curve `(a,b) notin C_N`, `Phi_N(a,b,x)` is a nonzero univariate polynomial of
+degree at most `d_x = O(N^2)`, hence has at most `O(N^2)` exceptional target
+coordinates. A deployed curve can be certified outside `C_N` by one successful
+nonzero evaluation of the top coefficient at a random unit `x`.
+
+For `N = 4`, the reduced residue numerator and denominator both have
+`x`-degree 15, with leading-coefficient ratio
+
+```text
+lc_x(num)/lc_x(den) = 1/(8*b^2).
+```
+
+Thus for `N = 4` the sufficient fixed-curve nondegeneracy condition from the
+leading coefficient is simply `b != 0`; in particular the `a = 0` family is
+covered by this coefficient whenever `b != 0`. Smaller coefficients remain
+available if `b = 0`.
+
 ## Single-target randomization
 
 A fixed ECDLP target `R` need not be solved at its original `x`-coordinate.
@@ -107,7 +140,8 @@ Lambda_N(L^(N-1)) = (-2)^(N-1).
 
 The `N = 4` residue numerator previously computed is consistent with this
 generic statement: top-coefficient zeros occur only on a codimension-one
-exceptional locus, not universally.
+exceptional locus, not universally. The reduced `N = 4` leading-`x` ratio was
+computed as `1/(8*b^2)`.
 
 ## Boundary
 
@@ -115,4 +149,5 @@ This does not prove a cube-root algorithm and does not prove a full
 impossibility theorem for all auxiliary-torus solvers. It sharpens the
 natural weighted-tower XL obstruction to a generic `2N+2` certificate-degree
 lower bound outside an asymptotically negligible exceptional hypersurface,
-with standard target randomization supplying the single-target escape.
+with fixed-curve certification and standard target randomization supplying the
+single-target escape.
