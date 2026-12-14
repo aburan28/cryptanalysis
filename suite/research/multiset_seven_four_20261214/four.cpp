@@ -67,7 +67,7 @@ int main(int argc, char **argv)
                     break;
                 }
             }
-            cerr << "pattern " << t << " " << size << " " << nq << " " << done << endl;
+            assert(done == (pattern >= 0));
         }
     }
     assert(raw.get() == EOF);

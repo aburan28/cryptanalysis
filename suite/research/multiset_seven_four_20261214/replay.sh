@@ -22,3 +22,10 @@ sed '/^int main(/,$d' "$prev/impose.cpp" > "$tmp/ambient.hpp"
 "${compute[@]}" "$tmp/impose" "$d" | tee "$d/results.csv"
 grep -E '  (map|quartics|flag|normal)\.bin$' "$prev/outputs.sha256" | (cd "$d"; sha256sum -c -)
 
+"${compute[@]}" python3 -B "$prev/package_rows.py" "$d"
+grep '  common.json' "$prev/outputs.sha256" | (cd "$d";sha256sum -c -)
+"${compute[@]}" python3 -B ../multiset_seven_five_20261214/alternatives.py "$d"
+"${compute[@]}" python3 -B trim.py "$d"
+"${build[@]}" g++ -std=c++17 -O3 "$parent/verify.cpp" -o "$d/graph"
+"${compute[@]}" python3 -B test_seven_four.py "$d"
+(cd "$d";sha256sum cuts.bin mixed.bin equations.json alternatives.json common4.json > outputs.sha256)
