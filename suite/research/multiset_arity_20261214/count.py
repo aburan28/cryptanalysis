@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 src = Path('../s4_orbitbase_20261214/algebra.rs').read_text()
-for token, index in [('self.add[x', 0), ('self.mul[x', 1), ('*z = self.a(*z, row', 1),
+for token, index in [('self.add[x', 0), ('self.mul[x as usize][y', 1), ('*z = self.a(*z, row', 1),
                      ('self.neg[x', 2), ('let b = self.inv[', 3), ('let scale = self.f.inv[', 3)]:
     assert src.count(token) == 1
     src = src.replace(token, f'charge({index}); {token}')
