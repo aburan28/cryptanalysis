@@ -34,7 +34,8 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 57)
+        self.assertEqual(len(rows), 58)
+        self.assertEqual(rows['suite/research/multiset_cubic_20261214/Cubic.lean']['native_names'], ['CubicSpan.interpolate', 'CubicSpan.triangular', 'CubicSpan.monotone', 'CubicSpan.obstruction'])
         self.assertEqual(rows['suite/research/multiset_arity_20261214/Arity.lean']['native_names'], ['MultisetArity.simultaneous', 'MultisetArity.binaryUnit', 'MultisetArity.unarySingleton', 'MultisetArity.slots', 'MultisetArity.obstruction'])
         self.assertEqual(rows['suite/research/s4_orbitbase_20261214/OrbitBase.lean']['native_names'], ['OrbitBase.orbitCoordinates', 'OrbitBase.operator', 'OrbitBase.saturated', 'OrbitBase.sharp'])
         self.assertEqual(rows['suite/research/s4_projection_20261214/Projection.lean']['native_names'], ['Projection.pairCode', 'Projection.merge', 'Projection.beforeAssembly'])
