@@ -72,12 +72,29 @@ def audit(dest,checker):
                           record['ties'],*pure,*mixed,previous[t]['terms'],previous[t]['old_terms']])
 
 
+DEST = CHECKER = None
+
+
 class SparseTests(unittest.TestCase):
     def test_sparse_two(self):
+        with Path('sparse.csv').open() as f:
+            records = list(csv.DictReader(f))
+        self.assertEqual(len(records),13)
+        for r in records:
+            n = int(r['n'])
+            self.assertEqual(int(r['pure']),comb(n,2)+n-1)
+            self.assertEqual(int(r['subsets']),comb(n,4))
+        for key in ('pure','mixed'):
+            self.assertLess(20*sum(int(r[key]) for r in records),sum(int(r['dense']) for r in records))
+
+    def test_sparse_two_full(self):
+        if DEST is None:
+            self.skipTest('use replay.sh to generate the tables and compile the independent verifier')
         audit(DEST,CHECKER)
         self.assertEqual((DEST/'sparse.csv').read_bytes(),Path('sparse.csv').read_bytes())
 
 
 if __name__=='__main__':
-    DEST,CHECKER = Path(sys.argv[1]),sys.argv[2]
-    unittest.main(argv=sys.argv[:1])
+    if len(sys.argv)==3 and Path(sys.argv[1]).is_dir():
+        DEST,CHECKER = Path(sys.argv.pop(1)),sys.argv.pop(1)
+    unittest.main()

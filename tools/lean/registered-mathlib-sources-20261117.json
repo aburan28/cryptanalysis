@@ -1581,6 +1581,28 @@
         "RegTwo.prefix_bound",
         "RegTwo.all_degrees"
       ]
+    },
+    "suite/research/multiset_sparse_two_20261214/SparseTwo.lean": {
+      "sha256": "7475eef384274291347f083c6ae67dd4b38e30b3260781eb8434e0f803e75bf3",
+      "project_inputs": {
+        "suite/research/multiset_sparse_two_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_sparse_two_20261214/lakefile.toml": "60a968c98d4a6bfb47fea77bce0581e85a9132de2e621120d7707833374d7163"
+      },
+      "requested": [
+        "SparseTwo.cost",
+        "SparseTwo.global",
+        "SparseTwo.minimum",
+        "SparseTwo.savings",
+        "SparseTwo.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SparseTwo.cost",
+        "SparseTwo.global",
+        "SparseTwo.minimum",
+        "SparseTwo.savings",
+        "SparseTwo.all_degrees"
+      ]
     }
   }
 }
