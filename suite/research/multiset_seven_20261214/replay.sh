@@ -19,3 +19,8 @@ diff -u plans.json "$tmp/plans.json"
 "${compute[@]}" "$tmp/recount" "$tmp/extensions.csv" >"$tmp/counts.csv"
 diff -u counts.csv "$tmp/counts.csv"
 "${compute[@]}" python3 -B low.py "$tmp"
+diff -u selected.json "$tmp/selected.json"
+"${compute[@]}" python3 -B tables.py "$tmp/actions.jsonl" "$tmp"
+(cd "$tmp";sha256sum tables.json costs.csv)
+cat "$tmp/costs.csv"
+"${compute[@]}" python3 -B test_seven.py "$tmp"
