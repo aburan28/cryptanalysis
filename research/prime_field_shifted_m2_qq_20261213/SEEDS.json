@@ -8,6 +8,8 @@
       "factor_base": "per cell: seed_fb = u64(SHA256('factor_base' || root || ':' || p || ':' || d)[0..8]); split-graph built by build_split_graph(curve, d, seed_fb) (SplitMix64-driven node sampling, min(64,2^d) sign-orientation sweep, nodal Frobenius screen)",
       "targets": "component cells: Q_i = [i]G for i = 1..=n_targets (deterministic walk); end-to-end cells: k_i = 1 + u64(SHA256('targets' || root || ':' || p || ':' || i)[0..8]) mod (r-1), Q_i = [k_i]G; k_i is evaluator-custody and never enters a solver",
       "null_permutations": "permutation pi of {0..2d-1}: SplitMix64 stream seeded by u64(SHA256('null_permutations' || root)[0..8]) with Fisher-Yates over the first 2d draws; applied as factor-base relabeling on the first target of every component cell",
+      "walk": "pre-outcome amendment 2026-12-14T02:40Z: seed_walk = u64(SHA256('walk' || root || ':' || p || ':' || d || ':' || i)[0..8]) seeds, per end-to-end target i, the SplitMix64 stream of the IC walk step choice and the Teske-16 rho table; the m2-only, hybrid and rho arms share it",
+      "factor_base_replicates": "pre-outcome amendment: two extra independent fresh split graphs at p=131 d=3 with seed u64(SHA256('factor_base' || root || ':131:3:rep1' or ':131:3:rep2')[0..8])",
       "replay": "re-run of the first target of every component cell on identical public inputs; repeatability check only, never counted as an independent replicate"
     },
     "instances": [
