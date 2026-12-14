@@ -10,3 +10,5 @@ if [[ ${GITHUB_ACTIONS:-} == true ]];then build=();compute=();fi
 d=${1:-"$tmp/export"}
 mkdir "$d"
 "${compute[@]}" python3 -B construct.py "$d"
+"${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra verify.cpp -o "$d/verify"
+"${compute[@]}" python3 -B test_grid_degree.py "$d"

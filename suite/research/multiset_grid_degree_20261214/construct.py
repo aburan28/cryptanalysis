@@ -3,6 +3,7 @@ import csv
 from itertools import combinations_with_replacement as words
 import json
 from pathlib import Path
+from math import comb
 import sys
 
 N = 455
@@ -97,6 +98,32 @@ def build(dest):
         for r in export:
             d = max([1]+[len(pool[len(f)-1]) for f in r['forms']])
             out.writerow([r['tag'],r['width'],r['seed'],len(r['ranks'])-1,d,r['ranks'][1],r['ranks'][-1]])
+
+    # The moved list can be extended by monomials or by redundant zeros.
+    def degrees(r):
+        first = max([1]+[len(pool[len(f)-1]) for f in r['forms']])
+        result = [first]
+        for i in r['extension']:
+            result.append(max(result[-1],len(pool[i])))
+        return result
+
+    entries = [(r,degrees(r)) for r in export if r['extension']]
+    nested = next(seq for r,seq in entries if r['tag']=='nested' and r['width']==29)
+    with (dest/'frontier.csv').open('w') as f:
+        out = csv.writer(f,lineterminator='\n')
+        out.writerow('width regularity free independent nested_free nested_independent prior'.split())
+        for w in range(3,455):
+            d = next(k for k in range(1,13) if comb(w+k,k)>=N)
+            if w==454:
+                free = independent = 12
+            else:
+                viable = [(r['width'],seq) for r,seq in entries
+                          if r['width']<=w and len(r['ranks'])==d+1]
+                free = min(seq[0] for _,seq in viable)
+                independent = min(seq[w-width] for width,seq in viable)
+            nf = 12 if w==454 else 6 if w>=5 else free
+            ni = nested[w-29] if w>=29 else nf
+            out.writerow([w,d+1,free,independent,nf,ni,12 if w>=30 else nf])
 
 
 if __name__=='__main__':
