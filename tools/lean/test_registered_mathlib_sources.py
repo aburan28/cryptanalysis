@@ -34,7 +34,12 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 43)
+        self.assertEqual(len(rows), 44)
+        m4ratchet = rows['research/prime_field_m4_ratchet_20261214/lean/PrimeM4Ratchet.lean']
+        self.assertEqual(m4ratchet['role'], 'mathlib-proof')
+        self.assertEqual(len(m4ratchet['native_names']), 12)
+        self.assertEqual(m4ratchet['native_names'][0], 'PrimeM4Ratchet.rr_m4_quartic_quotient_identity')
+        self.assertEqual(m4ratchet['native_names'][-1], 'PrimeM4Ratchet.window_reseeded_gray_budget_bound')
         qmin = rows['suite/research/s4_qmin_20261213/Qmin.lean']
         self.assertEqual(qmin['native_names'], ['Qmin.capacity', 'Qmin.restriction', 'Qmin.forced'])
         nine = rows['suite/research/s4_nine_20261213/Nine.lean']

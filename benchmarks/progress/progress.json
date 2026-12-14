@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
+  "latest_record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 83,
+    "measured": 84,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7083,11 +7083,11 @@
     {
       "better": "lower",
       "first": 27.301849461148063,
-      "latest": 3.460979610889796,
+      "latest": 3.457906462593853,
       "latest_derived": {
-        "improvement_vs_first_percent": 87.3233,
-        "improvement_vs_previous_percent": 87.3233,
-        "value_over_reference": 0.805579
+        "improvement_vs_first_percent": 87.3345,
+        "improvement_vs_previous_percent": 0.0888,
+        "value_over_reference": 0.804864
       },
       "metric": "fresh-p131-d3_coord_dlp_group_s",
       "points": [
@@ -7127,6 +7127,25 @@
           ],
           "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
           "value": 3.460979610889796
+        },
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {
+            "improvement_vs_first_percent": 87.3345,
+            "improvement_vs_previous_percent": 0.0888,
+            "value_over_reference": 0.804864
+          },
+          "n": 138,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": 4.2962613177268105,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.08481889296799709,
+            5.682865828855806
+          ],
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 3.457906462593853
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
@@ -7135,14 +7154,19 @@
     {
       "better": "lower",
       "first": 81555828.0,
-      "latest": 81555828.0,
-      "latest_derived": {},
+      "latest": 859343.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": 98.9463,
+        "improvement_vs_previous_percent": 98.9463
+      },
       "metric": "fresh-p137-d4_cq_horner_m3_all8_charged_field_ops",
       "points": [
         {
           "commit": "374391e50cbd",
           "date": "2026-12-13",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
           "n": null,
           "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
           "reference": null,
@@ -7150,6 +7174,21 @@
           "spread": null,
           "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
           "value": 81555828.0
+        },
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {
+            "improvement_vs_first_percent": 98.9463,
+            "improvement_vs_previous_percent": 98.9463
+          },
+          "n": null,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 859343.0
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
@@ -7181,14 +7220,19 @@
     {
       "better": "lower",
       "first": 109821805.0,
-      "latest": 109821805.0,
-      "latest_derived": {},
+      "latest": 431990.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": 99.6066,
+        "improvement_vs_previous_percent": 99.6066
+      },
       "metric": "fresh-p157-d5_cq_horner_m3_all8_charged_field_ops",
       "points": [
         {
           "commit": "374391e50cbd",
           "date": "2026-12-13",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
           "n": null,
           "record": "20261213T1933Z-prime-m3-all8-pencil-ratchet-r1",
           "reference": null,
@@ -7196,6 +7240,44 @@
           "spread": null,
           "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
           "value": 109821805.0
+        },
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {
+            "improvement_vs_first_percent": 99.6066,
+            "improvement_vs_previous_percent": 99.6066
+          },
+          "n": null,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 431990.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 10255400.0,
+      "latest": 10255400.0,
+      "latest_derived": {},
+      "metric": "fresh-p157-d5_qq4_horner_m4_same2_charged_field_ops",
+      "points": [
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": null,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 10255400.0
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
@@ -7288,7 +7370,7 @@
       "latest": 2.1298288694256913,
       "latest_derived": {
         "improvement_vs_first_percent": 86.3815,
-        "improvement_vs_previous_percent": 86.3815,
+        "improvement_vs_previous_percent": 0.0,
         "value_over_reference": 0.773544
       },
       "metric": "probe-p1009-d5_coord_dlp_group_s",
@@ -7329,10 +7411,59 @@
           ],
           "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
           "value": 2.1298288694256913
+        },
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {
+            "improvement_vs_first_percent": 86.3815,
+            "improvement_vs_previous_percent": 0.0,
+            "value_over_reference": 0.773544
+          },
+          "n": 16,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": 2.753338250344923,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.8052081123756787,
+            2.438614467595215
+          ],
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 2.1298288694256913
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 176543.125,
+      "latest": 176543.125,
+      "latest_derived": {
+        "value_over_reference": 72.342622
+      },
+      "metric": "probe-p1009-d5_coord_dlp_hybrid_m3_field_ops",
+      "points": [
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {
+            "value_over_reference": 72.342622
+          },
+          "n": 16,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": 2440.375,
+          "reference_kind": "matched_rho",
+          "spread": [
+            123910.0,
+            247691.0
+          ],
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 176543.125
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
     },
     {
       "better": "lower",
@@ -7388,10 +7519,65 @@
     },
     {
       "better": "lower",
-      "first": 1.5815324861803468,
-      "latest": 1.5815324861803468,
+      "first": 0.7032310449919813,
+      "latest": 0.7032310449919813,
       "latest_derived": {
-        "value_over_reference": 0.8258
+        "value_over_reference": 0.387296
+      },
+      "metric": "probe-p16381-d6_coord_dlp_group_s",
+      "points": [
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {
+            "value_over_reference": 0.387296
+          },
+          "n": 16,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": 1.8157474248201262,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.4671984797178561,
+            0.8487439048207719
+          ],
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 0.7032310449919813
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 111319.0,
+      "latest": 111319.0,
+      "latest_derived": {},
+      "metric": "probe-p16381-d6_sublinear_split_graph_setup_ops",
+      "points": [
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": null,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 111319.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.5815324861803468,
+      "latest": 1.1895536473545907,
+      "latest_derived": {
+        "improvement_vs_first_percent": 24.7847,
+        "improvement_vs_previous_percent": 24.7847,
+        "value_over_reference": 0.621127
       },
       "metric": "probe-p4099-d5_coord_dlp_group_s",
       "points": [
@@ -7399,6 +7585,7 @@
           "commit": "374391e50cbd",
           "date": "2026-12-13",
           "derived": {
+            "improvement_vs_first_percent": 0.0,
             "value_over_reference": 0.8258
           },
           "n": 16,
@@ -7411,10 +7598,59 @@
           ],
           "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
           "value": 1.5815324861803468
+        },
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {
+            "improvement_vs_first_percent": 24.7847,
+            "improvement_vs_previous_percent": 24.7847,
+            "value_over_reference": 0.621127
+          },
+          "n": 16,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": 1.9151521926747246,
+          "reference_kind": "matched_rho",
+          "spread": [
+            1.042683164320622,
+            1.3539318700879721
+          ],
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 1.1895536473545907
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 625234.375,
+      "latest": 625234.375,
+      "latest_derived": {
+        "value_over_reference": 208.898889
+      },
+      "metric": "probe-p4099-d5_coord_dlp_hybrid_m3_field_ops",
+      "points": [
+        {
+          "commit": "61048f58b869",
+          "date": "2026-12-14",
+          "derived": {
+            "value_over_reference": 208.898889
+          },
+          "n": 16,
+          "record": "20261214T1640Z-prime-m4-all16-shifted-ratchet-r1",
+          "reference": 2993.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            318473.0,
+            1038400.0
+          ],
+          "summary": "cq-shifted-batch-m3-all8 resolves PR #2795 with 0.00% walk drift, 24.4x-281.8x PRS speedup, and 175.6x-234.1x hybrid DLP field-op reduction; L(5O) qq4-horner-m4-same2 beats 3-var F4 by 204.5x-552.4x and all-16 m=4 expands yield up to 6.17x (0 F4); W=32 reseeded setup reaches 1,205.4x cold speedup at p=16381 and tiered m<=4 lowers cold DLP S to 1.1896 (p=4099) and 0.7032 (p=16381) [pcc:unverified].",
+          "value": 625234.375
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
     },
     {
       "better": "lower",

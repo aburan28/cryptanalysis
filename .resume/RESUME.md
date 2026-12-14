@@ -13,20 +13,21 @@ Advance prime-field ECDLP index-calculus relation solving and end-to-end coordin
   - `research/prime_field_m4_ratchet_20261214/PROTOCOL.json`
   - `research/prime_field_m4_ratchet_20261214/PREDICTIONS.md`
   - `research/prime_field_m4_ratchet_20261214/SEEDS.json`
-- Planned native Rust module: `suite/src/cryptanalysis/prime_m4_ratchet.rs`, wired into `suite/src/cryptanalysis/mod.rs` and `ca-icx m4-ratchet` (`suite/src/cli/tools/icx.rs`), plus coordinate-only `research/prime_field_m4_ratchet_20261214/validation/eval_point.py`.
-- Planned Lean 4 proof: `research/prime_field_m4_ratchet_20261214/lean/PrimeM4Ratchet.lean` under `leanprover/lean4:v4.35.0-rc4`.
+- Native Rust module: `suite/src/cryptanalysis/prime_m4_ratchet.rs`, wired into `suite/src/cryptanalysis/mod.rs` and `ca-icx m4-ratchet` (`suite/src/cli/tools/icx.rs`), plus coordinate-only `research/prime_field_m4_ratchet_20261214/validation/eval_point.py`.
+- Formal Lean 4 proof: `research/prime_field_m4_ratchet_20261214/lean/PrimeM4Ratchet.lean` (`12/12` kernel-checked theorems under `leanprover/lean4:v4.35.0-rc4`, registered in `tools/lean/registered-mathlib-sources-20261117.json`).
 
 ## State
 - Opened clean worktree `/home/adamburan/work/wt-prime-m4-ratchet-20261214` off `origin/main` (`8912237f9`), committed `docs/ACTIVE.md`, pushed branch, and opened draft PR #2822.
-- Frozen `PROTOCOL.json`, `SEEDS.json`, and `PREDICTIONS.md` prior to code or benchmark execution.
+- Frozen `PROTOCOL.json`, `SEEDS.json`, and `PREDICTIONS.md` (`61048f58b`) and pushed remote checkpoint (`snapshots/20261214T051015Z-61048f58b869/`).
+- Kernel-verified and registered `PrimeM4Ratchet.lean` (`12/12` theorems, `111/111` corpus unit tests passing).
+- Implemented `prime_m4_ratchet.rs`, `ca-icx m4-ratchet`, `eval_point.py`, and `render_report.py`; passed `4/4` `--release` unit tests and `eval_point.py --self-test` (`6/6`) / `--exhaust` (`138/138`, `mean_s = 3.4579`, `29,833.48` field ops `[pcc:unverified]`).
+- Executed canonical single-threaded benchmark suite under `tools/benchrec.py`, closed `benchmarks/records/20261214T1640Z-prime-m4-all16-shifted-ratchet-r1.json`, rendered `REPORT.md`, `REPORT.svg`, and `REPORT.pdf` (`50,909` bytes `< 64 KiB`, `lint-prose: 0 finding(s)`), and updated `docs/ACTIVE.md` (`- [x]`).
 
 ## Next steps
-1. Lint `PREDICTIONS.md`, commit frozen protocol/seeds/predictions, and push remote checkpoint (`./scripts/checkpoint.sh push && ./scripts/checkpoint.sh gate`).
-2. Formalize, kernel-audit, and register `PrimeM4Ratchet.lean` (`leanprover/lean4:v4.35.0-rc4`).
-3. Implement `prime_m4_ratchet.rs` + `ca-icx m4-ratchet` + `validation/eval_point.py`, pass `--release` unit tests, execute benchmark suite under `tools/benchrec.py`, render `REPORT.{md,svg,pdf}` (`< 64 KiB`), pass all pre-push gates, and track PR #2822 to merge.
+1. Merge latest `origin/main` if moved, pass all 8 pre-push gates, push checkpoint and branch, update PR #2822 body via REST API, mark PR #2822 ready for review, enable auto-merge, and verify CI completion.
 
 ## Runs in flight
-None yet (pre-experiment protocol and checkpoint freeze).
+None (benchmark completed and `bench.record/v1` closed).
 
 ## Stop and success conditions
 - 100% bijection against exhaustive ground-truth signed triples (`m=3` all-8) and 4-tuples (`m=4` same-2 and all-16) with 0 witness discrepancies `[pcc:unverified]`.
