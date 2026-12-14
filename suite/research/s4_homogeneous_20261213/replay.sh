@@ -38,6 +38,7 @@ run python3 verify.py "$tmp" >"$tmp/check.csv"
 (cd "$tmp";sha256sum orig.pairs new.pairs check.csv)
 (cd "$tmp";sha256sum {orig,new}.{template,bin,log} orig.pairs new.pairs check.csv)|diff -u outputs.sha256 -
 python3 test_emission.py
+run python3 check_setup.py
 ./emit.sh 8191 7 "$tmp/single"
 cmp "$tmp/single/template" "$tmp/new.template"
 dd if="$tmp/new.bin" bs=2715879 skip=176 count=1 status=none |cmp - "$tmp/single/matrix.bin"
