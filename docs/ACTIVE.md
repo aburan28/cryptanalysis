@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Twenty low entries (Codex, started 2026-12-14, branch research/multiset-twenty-20261214)
+- [ ] Twenty low entries (Codex, started 2026-12-14, branch research/multiset-twenty-20261214, PR #2889)
 - [x] Conditional cover bounds (Codex, started 2026-12-14, branch research/multiset-deficit-20261214, PR #2888)
 - [x] Joint membership exchanges (Codex, started 2026-12-14, branch research/multiset-exchange-20261214, PR #2886)
 - [x] Residual incidence bounds (Codex, started 2026-12-14, branch research/multiset-balance-20261214, PR #2882)
