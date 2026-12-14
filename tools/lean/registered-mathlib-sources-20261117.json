@@ -1039,6 +1039,26 @@
         "Projection.merge",
         "Projection.beforeAssembly"
       ]
+    },
+    "suite/research/s4_orbitbase_20261214/OrbitBase.lean": {
+      "sha256": "bb80d7e46a1471065362acc122afa55be01ecda39cafc8d9e79b0833ce62d69b",
+      "project_inputs": {
+        "suite/research/s4_orbitbase_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_orbitbase_20261214/lakefile.toml": "330f97dee6c1e0a9820f51db3cbdcfdc9e4b77e8ef4de5c96f6a19e012db2d70"
+      },
+      "requested": [
+        "OrbitBase.orbitCoordinates",
+        "OrbitBase.operator",
+        "OrbitBase.saturated",
+        "OrbitBase.sharp"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "OrbitBase.orbitCoordinates",
+        "OrbitBase.operator",
+        "OrbitBase.saturated",
+        "OrbitBase.sharp"
+      ]
     }
   }
 }
