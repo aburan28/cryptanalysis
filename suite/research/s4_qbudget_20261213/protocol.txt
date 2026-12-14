@@ -49,3 +49,11 @@ Four n=43 inputs missed every codimension-one projection on the
 first graph. Retest them with the first seven pure squares of code
 80. Record results for all 891 in the updated panel and retain
 the initial projection log and construction digests for replay.
+
+The tower interpolated the first two but stopped at (7159,0)
+with rank 42. For the four inputs screen seven successive squares
+adding one mixed square times linear correction to each of the
+last four, indexed as in mixed.rs. Check interpolation and a
+single codimension-one projection in the evaluation basis with
+weights (i+1) mod 13 on the last relation. Seek a common code
+0..35 before repeating the full coefficient-stream test.

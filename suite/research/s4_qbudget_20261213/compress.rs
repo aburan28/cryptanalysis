@@ -140,6 +140,7 @@ fn main() {
     let data = std::fs::read_to_string(&args[1]).unwrap();
     let mut lines = data.lines().skip(1);
     let mut fails = 0;
+    let verify = args.get(2).is_some_and(|s| s == "verify");
     println!("mask,t,code,missing,excess,commutators");
     for _ in 0..891 {
         let header = lines.next().unwrap();
@@ -149,7 +150,7 @@ fn main() {
         let count = number(f[10]);
         let raw: Vec<_> = lines.by_ref().take(count).collect();
         let m = ((r + 1) * (r + 2)).div_ceil(6);
-        if f[9].split(':').count() == 3 || m == count {
+        if f[9].split(':').count() == 3 || (!verify && m == count) {
             continue;
         }
         let s = Space::new(r);
@@ -165,6 +166,13 @@ fn main() {
                 row
             })
             .collect();
+        if verify {
+            assert_eq!(count, m);
+            let (a, b, t) = check(&s, &rows, n);
+            assert_eq!((a, b), (0, 0));
+            println!("{},{},-1,{a},{b},{t}", f[0], f[1]);
+            continue;
+        }
         let mut found = false;
         for z in 0..64 {
             let mut out = rows[..m].to_vec();

@@ -53,6 +53,7 @@ fn eval(p: P, e: F, g: &Forms) -> i32 {
 include!("rank.inc");
 include!("flats.inc");
 fn main() {
+    let compressed = std::env::args().nth(2).as_deref() == Some("compact");
     let data = std::fs::read_to_string(std::env::args().nth(1).unwrap()).unwrap();
     let mut lines = data.lines().skip(1);
     println!(
@@ -65,7 +66,7 @@ fn main() {
         let n = p.len();
         assert_eq!(n, num(old[2]));
         let f: Vec<_> = lines.next().unwrap().split(',').collect();
-        assert_eq!(f.len(), 20);
+        assert_eq!(f.len(), if compressed { 22 } else { 20 });
         assert_eq!(&f[..6], &old[..6]);
         let a = affine(&p);
         assert_eq!(a, num(f[6]));
@@ -151,7 +152,11 @@ fn main() {
         let mut values = vec![];
         for d in 1..=3 {
             let (width, lower, rank) = ranks(&rows, vars, d);
-            assert_eq!(width - rank, gains.get(d).copied().unwrap_or(0));
+            if !compressed || d != 2 || chosen {
+                assert_eq!(width - rank, gains.get(d).copied().unwrap_or(0));
+            } else {
+                assert!(width - rank >= gains[2]);
+            }
             assert_eq!(rank - lower, rows[d].len());
             values.push(rank);
         }
@@ -168,7 +173,11 @@ fn main() {
             ((r + 1) * (r + 2)).div_ceil(6)
         };
         assert!(lower <= q);
-        assert_eq!(n + q, (r + 1) * (r + 2) / 2);
+        if compressed {
+            assert_eq!(q, lower);
+        } else {
+            assert_eq!(n + q, (r + 1) * (r + 2) / 2);
+        }
         let syz = r * q - r * (r + 1) * (r + 2) / 6;
         println!(
             "{},{},{l},{r},{q},{t},{c},{syz},{},{dim},{},{loss},{forced},{}",
@@ -186,5 +195,5 @@ fn main() {
     }
     assert!(lines.next().is_none());
     assert_eq!(count, 891);
-    eprintln!("Verified 891 optimal budget-nine lifts, graph ideals and homogeneous spans");
+    eprintln!("Verified 891 budget-nine lifts, evaluations and homogeneous spans");
 }
