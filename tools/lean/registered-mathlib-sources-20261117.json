@@ -1739,6 +1739,24 @@
         "Exchange.preserves",
         "Exchange.degree_needed"
       ]
+    },
+    "suite/research/multiset_deficit_20261214/Deficit.lean": {
+      "sha256": "13e5ab04b0c8c77209f9ac35b65bac9ccb5cba4bfd1ee4052d38975c3f4dd387",
+      "project_inputs": {
+        "suite/research/multiset_deficit_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_deficit_20261214/lakefile.toml": "5922bce7667802a07cdf2d0b5a990ed2596349fd4550b8949fc3a1014007c050"
+      },
+      "requested": [
+        "split",
+        "sum_bound",
+        "forced"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Deficit.split",
+        "Deficit.sum_bound",
+        "Deficit.forced"
+      ]
     }
   }
 }
