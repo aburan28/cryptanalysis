@@ -75,7 +75,7 @@ def run(dest):
             raw = max((len(w) for p in polys for w in p),default=0)
             effective = degree_of_labels(f, pts, labels, raw)
             lower = next((e for e in range(1,7) if independent(h,D-1,a,e)[0] >= n), None) if a else 0
-            assert r['lower'] == lower <= effective <= raw
+            assert r['lower'] == lower == effective == raw
             cap, s = independent(h,D-1,a,lower-1) if a else (0,0)
             if a:
                 assert cap < n
@@ -99,6 +99,13 @@ def run(dest):
               'improved',sum(r['e']<r['prev_e'] for r in group),
               'totals', [sum(r[k] for r in group) for k in
                          'terms prev_terms rows prev_rows rhs prev_rhs dense prev_dense'.split()])
+    keys = 'raw_actions terms prefix_tests build products probes attempts'.split()
+    with (dest/'work.csv').open('w') as stream:
+        out = csv.writer(stream,lineterminator='\n')
+        out.writerow(['path','t',*keys])
+        for mode, items in [('discovery',read(dest,'work')['work']), ('fixed',read(dest,'fixed_work'))]:
+            for t, w in enumerate(items):
+                out.writerow([mode,t,*(w.get(col,0) for col in keys)])
     print('shared terms',sum(len(p) for bank in banks.values() for p in bank))
 
 

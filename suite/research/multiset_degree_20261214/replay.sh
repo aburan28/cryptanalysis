@@ -19,8 +19,9 @@ diff -u formulas.json "$tmp/formulas.json"
 "${compute[@]}" python3 -B fixed.py "$tmp/actions.jsonl" "$tmp"
 cmp "$tmp/tables.json" "$tmp/fixed.json"
 "${compute[@]}" python3 -B test_degree.py "$tmp"
-cat "$tmp/costs.csv"
+diff -u costs.csv "$tmp/costs.csv"
+cat "$tmp/work.csv"
 if [[ -n ${1:-} ]];then
     mkdir "$1"
-    cp "$tmp"/*.json "$tmp/costs.csv" "$1/"
+    cp "$tmp"/*.json "$tmp"/*.csv "$1/"
 fi
