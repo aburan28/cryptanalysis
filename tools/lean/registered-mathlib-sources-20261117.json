@@ -481,6 +481,24 @@
         "Prefix.first",
         "Prefix.compact"
       ]
+    },
+    "suite/research/s4_support_20261213/Support.lean": {
+      "sha256": "035be2597acf7955608e2a1437bca6a9dcf70fd736b433aa7a55f485b735815a",
+      "project_inputs": {
+        "suite/research/s4_support_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_support_20261213/lakefile.toml": "0aca6f138f1f53e405181bd18477a53a12ee15642753675a96663de3efed5c95"
+      },
+      "requested": [
+        "Support.omissionBound",
+        "Support.tight",
+        "Support.forced"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Support.omissionBound",
+        "Support.tight",
+        "Support.forced"
+      ]
     }
   }
 }
