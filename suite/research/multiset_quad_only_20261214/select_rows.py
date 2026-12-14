@@ -80,7 +80,7 @@ def main(dest):
         writer.writerow('t trial support rank need'.split())
         for t in range(13):
             n = f.read(1)[0]
-            w = next(i for i in range(13) if (i+1)*(comb(i+2,2)-n)>=comb(i+3,3)-n)
+            w = next(i for i in range(1,13) if (i+1)*(comb(i+2,2)-n)>=comb(i+3,3)-n)
             proj = [packed(f.read(N)) for _ in range(N)]
             cols = [combine(v,proj)[:n] for v in spaces[w]]
             systems[t] = search(t,n,w,cols,writer)
