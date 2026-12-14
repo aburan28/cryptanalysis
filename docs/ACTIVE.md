@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Uniform S₄ lifts on every nonempty F13 subset (Codex, started 2026-12-13, branch research/s4-allsets-20261213)
 - [x] Homogeneous S₄ emission and matched sparse costs (Codex, started 2026-12-13, branch research/s4-homogeneous-20261213, PR #2840)
 - [x] Generalize S₄ pair regularity and closure to widths 12 and 13 (Codex, started 2026-12-13, branch research/s4-widepair-20261213, PR #2835)
 - [x] Structured S₄ elimination (Codex, started 2026-12-13, branch research/s4-reduce-20261213, PR #2832)
