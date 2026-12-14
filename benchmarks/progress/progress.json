@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261214T1920Z-prime-m4-pairshift-pruned-r1",
+  "latest_record": "20261214T2036Z-prime-m4-qq-profile-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 91,
+    "measured": 92,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7469,6 +7469,29 @@
     },
     {
       "better": "lower",
+      "first": 262.5,
+      "latest": 262.5,
+      "latest_derived": {},
+      "metric": "fresh-p157-d5_qq_pseudo_gcd_ops_per_extraction",
+      "points": [
+        {
+          "commit": "7c927b3f0045",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 5722,
+          "record": "20261214T2036Z-prime-m4-qq-profile-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic profile: the pseudo-gcd is 71%-79% of one qq evaluation (262 ops at d=5, 4.0x its d=3 cost), the Horner division 15%-17%; only 1.37% of gcds are non-trivial at p=4099 and every non-trivial gcd is a real relation; an ideal free filter would save at most 77.5% there [pcc:unverified].",
+          "value": 262.5
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
       "first": 845440.0,
       "latest": 845440.0,
       "latest_derived": {},
@@ -8019,6 +8042,52 @@
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0137,
+      "latest": 0.0137,
+      "latest_derived": {},
+      "metric": "probe-p4099-d5_qq_nontrivial_gcd_fraction",
+      "points": [
+        {
+          "commit": "7c927b3f0045",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 5758,
+          "record": "20261214T2036Z-prime-m4-qq-profile-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic profile: the pseudo-gcd is 71%-79% of one qq evaluation (262 ops at d=5, 4.0x its d=3 cost), the Horner division 15%-17%; only 1.37% of gcds are non-trivial at p=4099 and every non-trivial gcd is a real relation; an ideal free filter would save at most 77.5% there [pcc:unverified].",
+          "value": 0.0137
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.786,
+      "latest": 0.786,
+      "latest_derived": {},
+      "metric": "probe-p4099-d5_qq_pseudo_gcd_share",
+      "points": [
+        {
+          "commit": "7c927b3f0045",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 5758,
+          "record": "20261214T2036Z-prime-m4-qq-profile-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic profile: the pseudo-gcd is 71%-79% of one qq evaluation (262 ops at d=5, 4.0x its d=3 cost), the Horner division 15%-17%; only 1.37% of gcds are non-trivial at p=4099 and every non-trivial gcd is a real relation; an ideal free filter would save at most 77.5% there [pcc:unverified].",
+          "value": 0.786
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
     },
     {
       "better": "lower",
