@@ -34,7 +34,11 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 54)
+        self.assertEqual(len(rows), 58)
+        self.assertEqual(rows['suite/research/multiset_cubic_20261214/Cubic.lean']['native_names'], ['CubicSpan.interpolate', 'CubicSpan.triangular', 'CubicSpan.monotone', 'CubicSpan.obstruction'])
+        self.assertEqual(rows['suite/research/multiset_arity_20261214/Arity.lean']['native_names'], ['MultisetArity.simultaneous', 'MultisetArity.binaryUnit', 'MultisetArity.unarySingleton', 'MultisetArity.slots', 'MultisetArity.obstruction'])
+        self.assertEqual(rows['suite/research/s4_orbitbase_20261214/OrbitBase.lean']['native_names'], ['OrbitBase.orbitCoordinates', 'OrbitBase.operator', 'OrbitBase.saturated', 'OrbitBase.sharp'])
+        self.assertEqual(rows['suite/research/s4_projection_20261214/Projection.lean']['native_names'], ['Projection.pairCode', 'Projection.merge', 'Projection.beforeAssembly'])
         self.assertEqual(rows['suite/research/s4_factorgrid_20261213/FactorGrid.lean']['native_names'], ['FactorGrid.productImage', 'FactorGrid.representative', 'FactorGrid.independent', 'FactorGrid.bound'])
         self.assertEqual(rows['suite/research/s4_powergrid_20261213/PowerGrid.lean']['native_names'], ['PowerGrid.invariantProduct', 'PowerGrid.normalStep', 'PowerGrid.sameNormal'])
         self.assertEqual(rows['suite/research/s4_associators_20261213/Associators.lean']['native_names'], ['Associators.recover', 'Associators.cycle', 'Associators.unitCase', 'Associators.single'])
