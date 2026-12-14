@@ -737,6 +737,22 @@
         "Cascade.upper",
         "Cascade.minimum"
       ]
+    },
+    "suite/research/s4_frontier_20261213/Frontier.lean": {
+      "sha256": "4fb6beb36cce926bb798af49eebb040d6bbdaf8095c79d4880faa0dc4aaf6ac0",
+      "project_inputs": {
+        "suite/research/s4_frontier_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_frontier_20261213/lakefile.toml": "8b9dbd21129bed548ed2982e8b3e49908d786732203d84ed91ab574c028ab352"
+      },
+      "requested": [
+        "Frontier.depth",
+        "Frontier.size"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Frontier.depth",
+        "Frontier.size"
+      ]
     }
   }
 }
