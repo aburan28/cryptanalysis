@@ -5,6 +5,7 @@ from itertools import combinations_with_replacement, permutations
 from pathlib import Path
 import sys
 import numpy as np
+from recount import recount
 
 P=Path('../s4_associators_20261213')
 sys.path.insert(0,str(P))
@@ -45,13 +46,13 @@ def verify(prefix,w,t,n):
         x,y,z=triples[zero].T
         for b,v in zip(actions,(x+y+z,x*y+x*z+y*z,x*y*z)):
             assert np.array_equal(mul(basis,b.T),v[:,None]*basis%13)
-    return zero
+    return zero,a,nf,actions
 
 
 def check(root):
     data=(P/'costs.csv').read_bytes()
     assert sha256(data).hexdigest()=='03ac5d9efbfb7840ae3ae3f137702c9d3ec070e5e002cdabee6451e2969cb510'
-    _,a=expansion(H/'block.txt')
+    block,a=expansion(H/'block.txt')
     with (root/'costs.csv').open('w') as f:
         print('mask,t,n,'+','.join(s+'_'+v for s in stages for v in ('mul','add','inv'))+',cert_sha256',file=f)
         for r in csv.DictReader(data.decode().splitlines()):
@@ -62,7 +63,7 @@ def check(root):
             out=p.with_suffix('.table')
             assert sha256(out.read_bytes()).hexdigest()==r['table_sha256'],(m,t,n)
             change,b=table(out,n)
-            zero=verify(p,w,t,n)
+            zero,image,nf,actions=verify(p,w,t,n)
             _,e=grid(m)
             old=mul(e[zero],a[:57].T)
             free=[next(k for k,v in enumerate(change) if np.array_equal(v,row)) for row in np.eye(57)[:n]]
@@ -74,6 +75,9 @@ def check(root):
             assert costs.pop()==['dimension',str(n)]
             assert [x[0] for x in costs]==stages
             assert sum(int(x[3]) for x in costs)==len(e)
+            expected=recount(w,t,n,image,nf,actions,block)
+            for s,cost in zip(costs,expected,strict=True):
+                assert tuple(map(int,s[1:]))==cost,(m,t,s,cost)
             print(m,t,n,*(v for x in costs for v in x[1:]),sha256(p.with_suffix('.cert').read_bytes()).hexdigest(),sep=',',file=f)
 
 

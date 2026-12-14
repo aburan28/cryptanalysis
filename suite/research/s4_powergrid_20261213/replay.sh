@@ -16,4 +16,9 @@ for w in {1..13};do
     done
 done
 "${compute[@]}" python3 check.py "$tmp"
-(cd "$tmp";cat costs.csv;sha256sum costs.csv)
+(cd "$tmp";sha256sum costs.csv) | diff -u outputs.sha256 -
+diff -u costs.csv "$tmp/costs.csv"
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/*.table "$tmp"/*.cert "$tmp"/costs.csv "$1/"
+fi
