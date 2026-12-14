@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Arbitrary multiset arity and simultaneous equations (Codex, started 2026-12-14, branch research/multiset-arity-20261214, PR #2849)
+- [x] Arbitrary multiset arity and simultaneous equations (Codex, started 2026-12-14, branch research/multiset-arity-20261214, PR #2849)
 - [x] Sharp multiset presentations via orbit sums (Codex, started 2026-12-14, branch research/s4-orbitbase-20261214, PR #2848)
 - [x] Shared coefficient projections for S₄ quadratic tables (Codex, started 2026-12-14, branch research/s4-projection-20261214, PR #2847)
 - [x] Coprime factor blocks for S₄ quadratic tables (Codex, started 2026-12-13, branch research/s4-factorgrid-20261213, PR #2846)
