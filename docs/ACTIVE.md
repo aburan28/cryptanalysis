@@ -2,6 +2,12 @@
 
 ## Active items
 - [x] Field-generic S₄ direction panel over F₂₃ at widths 14-15, with the F₁₃ replay control (OpenCode, started 2026-12-13, branch research/s4-direction23-20261213, PR #2826)
+- [x] Coprime factor blocks for S₄ quadratic tables (Codex, started 2026-12-13, branch research/s4-factorgrid-20261213, PR #2846)
+- [x] Prime-field m3 CDCL(T) continuation lead 1 (UNSAT proof logs): dev-scale checked Boolean+theory proof-log machinery for cdcl-t-fp UNSAT rows — CaDiCaL DRAT tracing + structured theory-lemma log with emission-time justifications + independent replay checker (lemma validity vs exhaustive fixture semantics, DRAT check) + receipt on exact-UNSAT instances (OpenCode, started 2026-12-13, branch opencode/fp-m3-proof-log-20261213, PR #2764)
+- [x] Prime-field m3 CDCL(T) continuation lead 1 (production typed IR + canonical generator): typed canonical-IR parse/type-check/byte-identical emit bound to the protocol predicate; deterministic seeded generator for natural/planted/exact-UNSAT classes; disclosed fixture census driven through the propagator + independent ground truth (OpenCode, started 2026-12-13, branch opencode/fp-m3-typed-ir-20261213)
+- [x] Symmetric power quotient for S₄ quadratic tables (Codex, started 2026-12-13, branch research/s4-powergrid-20261213, PR #2845)
+- [x] Prime-field m3 CDCL(T) continuation lead 1 (production typed IR + canonical generator): typed canonical-IR parse/type-check/byte-identical emit bound to the protocol predicate; deterministic seeded generator for natural/planted/exact-UNSAT classes; disclosed fixture census driven through the propagator + independent ground truth (OpenCode, started 2026-12-13, branch opencode/fp-m3-typed-ir-20261213, PR #2762)
+- [x] Sharp S₄ quadratic row count via cubic associators (Codex, started 2026-12-13, branch research/s4-associators-20261213, PR #2844)
 - [x] Uniform S₄ lifts on every nonempty F13 subset (Codex, started 2026-12-13, branch research/s4-allsets-20261213, PR #2842)
 - [x] Homogeneous S₄ emission and matched sparse costs (Codex, started 2026-12-13, branch research/s4-homogeneous-20261213, PR #2840)
 - [x] Generalize S₄ pair regularity and closure to widths 12 and 13 (Codex, started 2026-12-13, branch research/s4-widepair-20261213, PR #2835)

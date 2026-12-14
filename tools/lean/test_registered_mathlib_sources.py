@@ -34,7 +34,10 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 51)
+        self.assertEqual(len(rows), 54)
+        self.assertEqual(rows['suite/research/s4_factorgrid_20261213/FactorGrid.lean']['native_names'], ['FactorGrid.productImage', 'FactorGrid.representative', 'FactorGrid.independent', 'FactorGrid.bound'])
+        self.assertEqual(rows['suite/research/s4_powergrid_20261213/PowerGrid.lean']['native_names'], ['PowerGrid.invariantProduct', 'PowerGrid.normalStep', 'PowerGrid.sameNormal'])
+        self.assertEqual(rows['suite/research/s4_associators_20261213/Associators.lean']['native_names'], ['Associators.recover', 'Associators.cycle', 'Associators.unitCase', 'Associators.single'])
         self.assertEqual(rows['suite/research/s4_allsets_20261213/AllSets.lean']['native_names'], ['AllSets.restriction', 'AllSets.diagonal', 'AllSets.ranks', 'AllSets.minima'])
         self.assertEqual(rows['suite/research/s4_homogeneous_20261213/Homogeneous.lean']['native_names'], ['Homogeneous.layer', 'Homogeneous.quotient', 'Homogeneous.enumeration', 'Homogeneous.profile'])
         self.assertEqual(rows['suite/research/s4_widepair_20261213/WidePair.lean']['native_names'], ['WidePair.liftSpan', 'WidePair.restrictEval', 'WidePair.ordered', 'WidePair.minima', 'WidePair.degreeGap'])
