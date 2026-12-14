@@ -6,7 +6,7 @@ protocol's tables are in `cells.csv`, `power.csv`, `results-summary.json` and `R
 brief's reading (AUC with bootstrap intervals, the `1/sqrt(T)` fit, the full-count control) is in
 `auc*.csv`, `single-shift-power.csv`, `fullcount-control.csv`, `analysis-summary.json` and `AUC.svg`;
 sources are quoted in `SOURCES.md`; the Lean proofs are `lean/WeakClassTilt.lean` (protocol §9) and
-`lean/WeakClassPower.lean` (the sampling bound), receipt `lean/lean-receipt.json`.
+`lean/WeakClassPower.lean` (the sampling bound), receipts `lean/WeakClassTilt-lean-receipt.json` and `lean/WeakClassPower-lean-receipt.json`.
 
 ## Question
 Can any coordinate statistic computed from at most T sampled points separate anomalous, small-trace or supersingular curves from ordinary ones with useful power at 16–18 bits, and how does the detectable effect scale with T and p?

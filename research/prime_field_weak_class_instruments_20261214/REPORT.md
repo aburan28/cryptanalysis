@@ -182,7 +182,8 @@ and −0.450 (18 bits) against the predicted −0.5, the 10% shortfall being the
 between 3.2 and 6.4, which is why the frozen P4 looked falsified [pcc:unverified].
 
 **The sampling bound.** `lean/WeakClassPower.lean` (core Lean 4.35.0, zero dependencies, `0 sorry`,
-standard axioms only, receipt `lean/lean-receipt.json`) isolates three layers [pcc:unverified]:
+standard axioms only, receipts `lean/WeakClassPower-lean-receipt.json` and
+`lean/WeakClassTilt-lean-receipt.json`) isolates three layers [pcc:unverified]:
 
 | claim | Lean declaration | status |
 | --- | --- | --- |
