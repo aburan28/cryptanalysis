@@ -1,6 +1,6 @@
 # Independent validation of the merged prime-field closures #2794, #2795, #2796
 
-Status: in progress. The draft PR (#2885) was opened as the task's first step (owner rule, 2026-11-16).
+Status: **complete** (validation run finished 2026-12-14; verdicts in [`REPORT.md`](REPORT.md): #2794 confirmed-with-exceptions, #2795 confirmed, #2796 confirmed-with-exceptions — every number an unverified assertion `[pcc:unverified]`). The draft PR (#2885) was opened as the task's first step (owner rule, 2026-11-16).
 Frozen protocol: [`PROTOCOL.md`](PROTOCOL.md); frozen seeds: [`SEEDS.json`](SEEDS.json). Both were
 committed and pushed before any validation measurement.
 
@@ -18,6 +18,14 @@ frozen protocol falsifier?
 
 Four checks, each with its own falsifier: V1 replay, V2 independent re-derivation, V3 Lean audit,
 V4 decision-vs-falsifier. A fifth section (V5) is an observational evidence-chain census.
+
+## Layout
+
+- `native/closure-validator/` — the independent verifier (zero-dependency Rust; subcommands `rederive`, `census`, `msolve-recheck`).
+- `logs/` — build, replay, re-solve, re-derivation, tag-census and V5 logs, each naming commit, binary hash and time.
+- `lean-audit/` — the `#print axioms` drivers and receipts for the three Lean packages.
+- `validation-summary.json` — machine form of every check and verdict.
+- `benchmarks/agent-autonomy/episodes/` (repository level) — the three episode records.
 
 ## Standing
 This directory produces **verdicts about already-merged evidence**, not a new attack: no relation, no

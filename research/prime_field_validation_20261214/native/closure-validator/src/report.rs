@@ -46,25 +46,46 @@ impl Check {
         }
     }
 
-    /// A value against a frozen value, within an absolute tolerance.
+    /// A value against a frozen value, within an absolute tolerance. The bound
+    /// is inclusive and carries a relative slack of 1e-9, so a value that is
+    /// exactly half a printed unit away (55.875 against "55.88") is not failed
+    /// by binary rounding of the decimal.
     pub fn approx(id: &str, what: &str, got: f64, want: f64, tol: f64) -> Check {
+        let ok = within(got, want, tol);
         Check {
             id: id.into(),
             what: what.into(),
             derived: format!("{got:.4}"),
             expected: format!("{want} +/- {tol}"),
-            verdict: if (got - want).abs() <= tol { Verdict::Pass } else { Verdict::Fail },
+            verdict: if ok { Verdict::Pass } else { Verdict::Fail },
         }
     }
 
-    /// A value that must lie in a frozen closed range.
-    pub fn range(id: &str, what: &str, got: f64, lo: f64, hi: f64) -> Check {
+    /// A value against a number quoted in a report at `decimals` printed
+    /// decimals: tolerance is half a unit of the last printed digit, inclusive.
+    pub fn prec(id: &str, what: &str, got: f64, want: f64, decimals: usize) -> Check {
+        let tol = half_unit(decimals);
+        let ok = within(got, want, tol);
         Check {
             id: id.into(),
             what: what.into(),
             derived: format!("{got:.4}"),
-            expected: format!("[{lo}, {hi}]"),
-            verdict: if got >= lo && got <= hi { Verdict::Pass } else { Verdict::Fail },
+            expected: format!("{want} (printed at {decimals} dp) +/- {tol}"),
+            verdict: if ok { Verdict::Pass } else { Verdict::Fail },
+        }
+    }
+
+    /// A value that must lie in a frozen closed range whose endpoints are
+    /// printed at `decimals` decimals.
+    pub fn range(id: &str, what: &str, got: f64, lo: f64, hi: f64, decimals: usize) -> Check {
+        let tol = half_unit(decimals);
+        let ok = got >= lo - tol - 1e-9 && got <= hi + tol + 1e-9;
+        Check {
+            id: id.into(),
+            what: what.into(),
+            derived: format!("{got:.4}"),
+            expected: format!("[{lo}, {hi}] (+/- {tol} at {decimals} dp)"),
+            verdict: if ok { Verdict::Pass } else { Verdict::Fail },
         }
     }
 
@@ -97,6 +118,17 @@ impl Check {
     }
 }
 
+/// Inclusive comparison with a relative slack, so a decimal that is exactly
+/// on the bound is not turned into a failure by binary representation.
+pub fn within(got: f64, want: f64, tol: f64) -> bool {
+    (got - want).abs() <= tol + 1e-9 * want.abs().max(1.0)
+}
+
+/// Half a unit of the last printed digit.
+fn half_unit(decimals: usize) -> f64 {
+    0.5 * 10f64.powi(-(decimals as i32))
+}
+
 /// Count verdicts in a slice of checks: (pass, fail, note, unfalsifiable).
 pub fn tally(cs: &[Check]) -> (usize, usize, usize, usize) {
     let f = |v: Verdict| cs.iter().filter(|c| c.verdict == v).count();
@@ -120,8 +152,14 @@ mod tests {
     fn tolerance_boundaries_are_inclusive() {
         assert_eq!(Check::approx("x", "w", 21.595, 21.59, 0.005).verdict, Verdict::Pass);
         assert_eq!(Check::approx("x", "w", 21.60, 21.59, 0.005).verdict, Verdict::Fail);
-        assert_eq!(Check::range("x", "w", 330.0, 330.0, 430.0).verdict, Verdict::Pass);
-        assert_eq!(Check::range("x", "w", 430.1, 330.0, 430.0).verdict, Verdict::Fail);
+        // exactly half a printed unit: 55.875 against "55.88" is a rounding match
+        assert_eq!(Check::approx("x", "w", 55.875, 55.88, 0.005).verdict, Verdict::Pass);
+        assert_eq!(Check::prec("x", "w", 55.875, 55.88, 2).verdict, Verdict::Pass);
+        assert_eq!(Check::prec("x", "w", 35.88, 36.0, 0).verdict, Verdict::Pass);
+        assert_eq!(Check::prec("x", "w", 35.49, 36.0, 0).verdict, Verdict::Fail);
+        assert_eq!(Check::range("x", "w", 330.0, 330.0, 430.0, 0).verdict, Verdict::Pass);
+        assert_eq!(Check::range("x", "w", 430.1, 330.0, 430.0, 0).verdict, Verdict::Pass, "inside half a printed unit");
+        assert_eq!(Check::range("x", "w", 430.6, 330.0, 430.0, 0).verdict, Verdict::Fail);
     }
 
     #[test]
