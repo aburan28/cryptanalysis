@@ -1359,6 +1359,26 @@
         "Enrich.four",
         "Enrich.redundant"
       ]
+    },
+    "suite/research/multiset_quadratic_grid_20261214/QuadraticGrid.lean": {
+      "sha256": "4b0ac11c92e7477edd10340580b7cab5db4e4b6ac08aa942f4a9fe8ab72bc31b",
+      "project_inputs": {
+        "suite/research/multiset_quadratic_grid_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_quadratic_grid_20261214/lakefile.toml": "25d7984090fb12d9b188281a84086023e702f2821e9c6f76174e1d4392324049"
+      },
+      "requested": [
+        "QuadraticGrid.width",
+        "QuadraticGrid.degree",
+        "QuadraticGrid.sharp",
+        "QuadraticGrid.normalize"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "QuadraticGrid.width",
+        "QuadraticGrid.degree",
+        "QuadraticGrid.sharp",
+        "QuadraticGrid.normalize"
+      ]
     }
   }
 }

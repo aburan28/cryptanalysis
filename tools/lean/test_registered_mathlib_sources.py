@@ -34,7 +34,8 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 72)
+        self.assertEqual(len(rows), 73)
+        self.assertEqual(rows['suite/research/multiset_quadratic_grid_20261214/QuadraticGrid.lean']['native_names'], ['QuadraticGrid.width', 'QuadraticGrid.degree', 'QuadraticGrid.sharp', 'QuadraticGrid.normalize'])
         self.assertEqual(rows['suite/research/multiset_enrich_20261214/Enrich.lean']['native_names'], ['Enrich.sharp', 'Enrich.five', 'Enrich.four', 'Enrich.redundant'])
         self.assertEqual(rows['suite/research/multiset_falls_20261214/Falls.lean']['native_names'], ['Falls.iterate', 'Falls.sharp', 'Falls.exponent'])
         self.assertEqual(rows['suite/research/multiset_ambient_20261214/Ambient.lean']['native_names'], ['Ambient.width', 'Ambient.degree', 'Ambient.detects', 'Ambient.impose'])

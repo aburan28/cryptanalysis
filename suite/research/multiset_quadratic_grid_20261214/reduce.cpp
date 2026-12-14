@@ -93,17 +93,20 @@ struct Span {
 };
 int main(int argc, char **argv)
 {
-    assert(argc == 4);
+    assert(argc == 4 || argc == 5);
     string d = argv[1], mode = argv[2];
     int shift = stoi(argv[3]);
     assert(0 <= shift && shift < 17);
     ifstream f(d + "/input.bin", ios::binary);
     Actions a(f);
     if (mode == "emit") {
+        assert(argc == 5);
+        int length = stoi(argv[4]);
+        assert(length > 0 && length <= 15);
         ofstream out(d + "/rows.bin", ios::binary);
         for (int t = 0; t < 13; t++) {
             auto q = read_row(f);
-            for (int k = 0; k < 15; k++) {
+            for (int k = 0; k < length; k++) {
                 int j = 12 + (shift + k - 1 + 17) % 17;
                 auto r = k ? a.step(a.step(q, j), j) : q;
                 assert(any_of(r.begin() + 30, r.end(), [](int x) { return x != 0; }));
