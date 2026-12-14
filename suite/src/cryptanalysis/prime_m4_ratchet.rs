@@ -68,6 +68,30 @@ pub enum M4RatchetAction {
     PairShift(M4PairShiftArgs),
     /// Stage-5 pruned pair-shift arity-4 solver suite.
     PairShiftPruned(M4PairShiftPrunedArgs),
+    /// Stage-6 diagnostic: stage-by-stage op profile of one qq-horner-pseudogcd evaluation.
+    QqProfile(M4QqProfileArgs),
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct M4QqProfileArgs {
+    /// Frozen Stage-6 `PROTOCOL.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_qq_profile_20261214/PROTOCOL.json"
+    )]
+    pub protocol: PathBuf,
+    /// Reused frozen Stage-3 `SEEDS.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_ratchet_20261214/SEEDS.json"
+    )]
+    pub seeds: PathBuf,
+    /// Summary JSON output path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_qq_profile_20261214/results-summary.json"
+    )]
+    pub summary_out: PathBuf,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -4371,6 +4395,199 @@ fn curve_a_of(c: &CurveRecord) -> u64 {
     c.a
 }
 
+#[derive(Default, Clone, Debug)]
+struct QqStageTotals {
+    division_ops: u64,
+    gcd_input_ops: u64,
+    gcd_ops: u64,
+    root_ops: u64,
+    divisions: u64,
+    extractions: u64,
+    nontrivial_gcds: u64,
+    nontrivial_with_base_pair: u64,
+    len_c_sum: u64,
+    len_d_sum: u64,
+    euclid_steps: u64,
+}
+
+/// Diagnostic: splits one `qq-horner-pseudogcd` extraction into its stages on the real unpruned
+/// pair-shift workload of PR #2890. It mirrors `qq_same_sign_branches_counted` stage by stage and
+/// changes no solver.
+pub fn run_qq_stage_profile(
+    seeds_map: &BTreeMap<String, (u64, usize, u64)>,
+) -> Result<Value, String> {
+    let mut cells = Vec::new();
+    for (cname, n_targets) in [
+        ("fresh-p131-d3", 16usize),
+        ("fresh-p137-d4", 16),
+        ("fresh-p157-d5", 16),
+        ("probe-p4099-d5", 16),
+    ] {
+        let &(p, d, cseed) = seeds_map
+            .get(cname)
+            .ok_or_else(|| format!("missing seed for {cname}"))?;
+        let fcurve = fresh_select_curve(p, cseed)?;
+        let graph = build_split_graph_sublinear(&fcurve.record, d, cseed, 512)?;
+        let table = precompute_pair_shift_table(&fcurve.record, &graph.xs, &graph.h);
+        let targets: Vec<Point> = (0..n_targets)
+            .map(|idx| {
+                let h = hash_words(
+                    "prime-m4-ratchet/v1/t2-all16-target",
+                    &[cseed, p, idx as u64],
+                );
+                fcurve.points[(word_be(&h[0..8]) as usize) % fcurve.points.len()]
+            })
+            .collect();
+        let curve_a = fcurve.record.a;
+        let mut tot = QqStageTotals::default();
+        let mut shift_ops = Ops::default();
+        let mut solver_ops = Ops::default();
+        for &tgt in &targets {
+            let (_, sops, _) =
+                solve_m4_all16_pairshift_qq(&fcurve.record, tgt, &graph.xs, &graph.h, &table)?;
+            solver_ops.add_assign(&sops);
+            // Shift stage (batch inversion + four shifted targets per pair), also collecting R'.
+            let mut shifted_pts: Vec<Point> = Vec::new();
+            let (_, shift_fops) = with_field_op_counting(|| {
+                let r = tgt[0] % p;
+                let mut diffs = Vec::with_capacity(2 * table.pairs.len());
+                for &(_, _, tp, tm) in &table.pairs {
+                    diffs.push(submod_counted(r, tp[0], p));
+                    diffs.push(submod_counted(r, tm[0], p));
+                }
+                let invs = montgomery_batch_invert_counted(&diffs, p);
+                for (n, &(_, _, tp, tm)) in table.pairs.iter().enumerate() {
+                    let neg_tp = [tp[0], negmod_counted(tp[1], p)];
+                    let neg_tm = [tm[0], negmod_counted(tm[1], p)];
+                    for (pt, inv) in [
+                        (neg_tp, invs[2 * n]),
+                        (tp, invs[2 * n]),
+                        (neg_tm, invs[2 * n + 1]),
+                        (tm, invs[2 * n + 1]),
+                    ] {
+                        if let Some(rp) = add_with_inv_dx_counted(curve_a, p, tgt, pt, inv) {
+                            shifted_pts.push(rp);
+                        }
+                    }
+                }
+            });
+            shift_ops.add_assign(&LocalField::from_f4(shift_fops));
+
+            for rp_pt in shifted_pts {
+                let mut book = BookkeepingStats::default();
+                let (rp, sp) = (rp_pt[0] % p, rp_pt[1] % p);
+                let ((v_poly, a_h, b_h), div_fops) = with_field_op_counting(|| {
+                    let r2 = mulmod(rp, rp, p);
+                    let v0 = addmod(r2, curve_a % p, p);
+                    let two_s = addmod(sp, sp, p);
+                    let v_poly = trim(vec![v0, two_s, rp]);
+                    let (a_h, b_h) = quadratic_quotient_horner(&graph.h, rp, &v_poly, p, &mut book);
+                    (v_poly, a_h, b_h)
+                });
+                tot.division_ops += LocalField::from_f4(div_fops).charged_field_ops();
+                tot.divisions += 1;
+                let mr_plus_s = trim(vec![sp, rp]);
+                let m_poly = vec![0u64, 1];
+                for eps_pos in [true, false] {
+                    tot.extractions += 1;
+                    let ((c_eps, d_eps), in_fops) = with_field_op_counting(|| {
+                        let (ea, eb) = if eps_pos {
+                            (a_h.clone(), b_h.clone())
+                        } else {
+                            (upoly_neg(&a_h, p), upoly_neg(&b_h, p))
+                        };
+                        (upoly_sub(&ea, &m_poly, p), upoly_add(&eb, &mr_plus_s, p))
+                    });
+                    tot.gcd_input_ops += LocalField::from_f4(in_fops).charged_field_ops();
+                    tot.len_c_sum += c_eps.len() as u64;
+                    tot.len_d_sum += d_eps.len() as u64;
+                    let steps_before = book.univariate_gcd_steps;
+                    let (g_res, gcd_fops) =
+                        with_field_op_counting(|| upoly_pseudogcd(c_eps, d_eps, p, &mut book));
+                    tot.gcd_ops += LocalField::from_f4(gcd_fops).charged_field_ops();
+                    tot.euclid_steps += book.univariate_gcd_steps - steps_before;
+                    let g = g_res?;
+                    if g.len() > 1 {
+                        tot.nontrivial_gcds += 1;
+                        let (pairs, root_fops) = with_field_op_counting(|| {
+                            let mut out = Vec::new();
+                            if let Ok(slopes) = rational_roots_fast(&g, p, &mut book) {
+                                let inv2 = invmod(2, p);
+                                for m0 in slopes {
+                                    let m2 = mulmod(m0, m0, p);
+                                    let u0 = submod_counted(m2, rp, p);
+                                    let v_val = upoly_eval(&v_poly, m0, p);
+                                    let disc = submod_counted(
+                                        mulmod(u0, u0, p),
+                                        mulmod(4 % p, v_val, p),
+                                        p,
+                                    );
+                                    if disc == 0 {
+                                        continue;
+                                    }
+                                    if let Some(sq) = tonelli_shanks_counted(disc, p) {
+                                        let x1 = mulmod(submod_counted(u0, sq, p), inv2, p);
+                                        let x2 = mulmod(addmod(u0, sq, p), inv2, p);
+                                        out.push([x1, x2]);
+                                    }
+                                }
+                            }
+                            out
+                        });
+                        tot.root_ops += LocalField::from_f4(root_fops).charged_field_ops();
+                        if pairs.iter().any(|[x1, x2]| {
+                            x1 != x2
+                                && graph.xs.binary_search(x1).is_ok()
+                                && graph.xs.binary_search(x2).is_ok()
+                        }) {
+                            tot.nontrivial_with_base_pair += 1;
+                        }
+                    }
+                }
+            }
+        }
+        let n_t = targets.len().max(1) as f64;
+        let n_ext = tot.extractions.max(1) as f64;
+        let qq_total = tot.division_ops + tot.gcd_input_ops + tot.gcd_ops + tot.root_ops;
+        let shift_total = shift_ops.charged_field_ops();
+        let solver_total = solver_ops.charged_field_ops();
+        let share = |x: u64| x as f64 / (qq_total.max(1) as f64);
+        cells.push(json!({
+            "cell": cname,
+            "p": p,
+            "d": d,
+            "targets": targets.len(),
+            "divisions": tot.divisions,
+            "extractions": tot.extractions,
+            "qq_total_ops": qq_total,
+            "division_ops": tot.division_ops,
+            "gcd_input_ops": tot.gcd_input_ops,
+            "pseudo_gcd_ops": tot.gcd_ops,
+            "root_extraction_ops": tot.root_ops,
+            "share_division": share(tot.division_ops),
+            "share_gcd_input": share(tot.gcd_input_ops),
+            "share_pseudo_gcd": share(tot.gcd_ops),
+            "share_root_extraction": share(tot.root_ops),
+            "pseudo_gcd_ops_per_extraction": tot.gcd_ops as f64 / n_ext,
+            "division_ops_per_division": tot.division_ops as f64 / (tot.divisions.max(1) as f64),
+            "mean_len_gcd_input_c": tot.len_c_sum as f64 / n_ext,
+            "mean_len_gcd_input_d": tot.len_d_sum as f64 / n_ext,
+            "mean_euclid_steps_per_extraction": tot.euclid_steps as f64 / n_ext,
+            "nontrivial_gcd_fraction": tot.nontrivial_gcds as f64 / n_ext,
+            "nontrivial_with_base_pair_fraction_of_nontrivial":
+                tot.nontrivial_with_base_pair as f64 / (tot.nontrivial_gcds.max(1) as f64),
+            "shift_stage_ops_per_target": shift_total as f64 / n_t,
+            "solver_ops_per_target_excl_setup": solver_total as f64 / n_t,
+            "qq_stage_ops_per_target": qq_total as f64 / n_t,
+            "accounting_gap_fraction":
+                (solver_total as f64 - shift_total as f64 - qq_total as f64) / (solver_total.max(1) as f64),
+            "ideal_filter_saving_upper_bound":
+                share(tot.gcd_ops) * (1.0 - tot.nontrivial_gcds as f64 / n_ext),
+        }));
+    }
+    Ok(json!({ "cells": cells }))
+}
+
 pub fn run_pairshift_track_a(
     seeds_map: &BTreeMap<String, (u64, usize, u64)>,
     pruned: bool,
@@ -4849,6 +5066,32 @@ pub fn run_cli(args: &M4RatchetCliArgs) -> Result<Value, String> {
             Ok(json!({
                 "schema_version": 1,
                 "operation": "m4-ratchet.pair-shift-pruned",
+                "status": "complete",
+                "summary_out": a.summary_out,
+            }))
+        }
+        M4RatchetAction::QqProfile(a) => {
+            let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
+            let (seeds_map, seeds_bytes) = load_seeds_map(&a.seeds)?;
+            let profile = run_qq_stage_profile(&seeds_map)?;
+            let summary = json!({
+                "schema": "isogeny-labs/prime-m4-qq-profile-results/v1",
+                "study_id": "PRIME-FIELD-M4-QQ-PROFILE-20261214",
+                "protocol_sha256": sha256_hex(&proto_bytes),
+                "seeds_sha256": sha256_hex(&seeds_bytes),
+                "profile": profile,
+            });
+            if let Some(parent) = a.summary_out.parent() {
+                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+            fs::write(
+                &a.summary_out,
+                serde_json::to_string_pretty(&summary).unwrap() + "\n",
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(json!({
+                "schema_version": 1,
+                "operation": "m4-ratchet.qq-profile",
                 "status": "complete",
                 "summary_out": a.summary_out,
             }))
