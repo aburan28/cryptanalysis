@@ -31,8 +31,14 @@ use gluing_pure_ic::prime_gluing_ic::{
     certify_gluing_maps_and_kernel, run_1lp_cycle_accounting_pure_ic, run_three_arm_prime_pure_ic,
     GluingMapAuditReceipt, PureIcArmResult,
 };
+use gluing_pure_ic::universal_self_gluing_and_kuhn3_ic::{
+    certify_nist_phase2_self_gluing_and_torsion, run_universal_degree3_kuhn_same_target_pure_ic,
+    run_universal_three_arm_prime_pure_ic, NistPhase2GluingAndTorsionCert, UniversalGluingSetup,
+};
 
 const PRIME_LADDER: [u64; 7] = [1019, 2003, 3011, 4003, 6011, 8011, 10007];
+const PRIME_MOD4_1_LADDER: [u64; 7] = [1009, 2017, 3001, 4001, 6037, 8009, 10009];
+const SAME_TARGET_4ARM_LADDER: [u64; 5] = [839, 1009, 1019, 1307, 2003];
 const LP1_LADDER: [u64; 5] = [2003, 3011, 4003, 6011, 8011];
 const EXT_Q2_LADDER: [u64; 7] = [31, 47, 71, 103, 151, 199, 251];
 const EXT_Q3_LADDER: [u64; 6] = [17, 19, 23, 29, 37, 43];
@@ -56,6 +62,46 @@ struct Prime1LpRow {
     independent_replay_verified: bool,
     self_glue_1lp: PureIcArmResult,
     native_s3_1lp: PureIcArmResult,
+}
+
+#[derive(Clone, Debug)]
+struct PrimeMod4OneRow {
+    curve_b: u64,
+    leg_alpha_minus_x0: i8,
+    delta_qnr: u64,
+    secret_withheld: u64,
+    independent_replay_verified: bool,
+    twist: PureIcArmResult,
+    self_glue: PureIcArmResult,
+    native_s3: PureIcArmResult,
+}
+
+#[derive(Clone, Debug)]
+struct ZeroInvRatchetRow {
+    p: u64,
+    n: u64,
+    legacy_trials: u64,
+    legacy_fpm: u64,
+    zero_inv_trials: u64,
+    zero_inv_fpm: u64,
+    per_trial_fpm_speedup: f64,
+    total_fpm_speedup: f64,
+    scalars_match: bool,
+}
+
+#[derive(Clone, Debug)]
+struct SameTargetFourArmRow {
+    p: u64,
+    p_mod_4: u64,
+    n: u64,
+    j: u64,
+    fb_size: usize,
+    secret_withheld: u64,
+    all_four_verified: bool,
+    twist_22: PureIcArmResult,
+    self_22: PureIcArmResult,
+    kuhn_33: PureIcArmResult,
+    native_s3: PureIcArmResult,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -193,6 +239,12 @@ struct ReplicateResults {
     ols_ext3_s3_fpm: OlsFit,
     ols_ext3_ciani_fpm: OlsFit,
     cold_crossover_rows: Vec<ColdCrossoverRow>,
+    mod4_1_rows: Vec<PrimeMod4OneRow>,
+    ols_mod4_1_twist_trials: OlsFit,
+    ols_mod4_1_self_trials: OlsFit,
+    ols_mod4_1_s3_trials: OlsFit,
+    zero_inv_ratchet_rows: Vec<ZeroInvRatchetRow>,
+    same_target_4arm_rows: Vec<SameTargetFourArmRow>,
 }
 
 impl ReplicateResults {
@@ -405,8 +457,80 @@ impl ReplicateResults {
             })
             .collect();
 
+        let mod4_1_json: Vec<String> = self
+            .mod4_1_rows
+            .iter()
+            .map(|row| {
+                let gain_trials = row.twist.trials as f64 / (row.self_glue.trials.max(1) as f64);
+                let gain_fpm = row.twist.ops.fpm() as f64 / (row.self_glue.ops.fpm().max(1) as f64);
+                format!(
+                    "{{\"p\":{},\"n\":{},\"j\":{},\"b\":{},\"leg_alpha_minus_x0\":{},\"delta_qnr\":{},\"secret_withheld\":{},\"independent_replay_verified\":{},\"self_vs_twist_trial_speedup\":{:.4},\"self_vs_twist_fpm_speedup\":{:.4},\"univ_twist\":{},\"univ_self_zero_sqrt\":{},\"native_s3\":{}}}",
+                    row.self_glue.p,
+                    row.self_glue.n,
+                    row.self_glue.j,
+                    row.curve_b,
+                    row.leg_alpha_minus_x0,
+                    row.delta_qnr,
+                    row.secret_withheld,
+                    row.independent_replay_verified,
+                    gain_trials,
+                    gain_fpm,
+                    arm_to_json(&row.twist),
+                    arm_to_json(&row.self_glue),
+                    arm_to_json(&row.native_s3)
+                )
+            })
+            .collect();
+
+        let ratchet_json: Vec<String> = self
+            .zero_inv_ratchet_rows
+            .iter()
+            .map(|r| {
+                format!(
+                    "{{\"p\":{},\"n\":{},\"legacy_trials\":{},\"legacy_fpm\":{},\"zero_inv_trials\":{},\"zero_inv_fpm\":{},\"per_trial_fpm_speedup\":{:.4},\"total_fpm_speedup\":{:.4},\"scalars_match\":{}}}",
+                    r.p,
+                    r.n,
+                    r.legacy_trials,
+                    r.legacy_fpm,
+                    r.zero_inv_trials,
+                    r.zero_inv_fpm,
+                    r.per_trial_fpm_speedup,
+                    r.total_fpm_speedup,
+                    r.scalars_match
+                )
+            })
+            .collect();
+
+        let four_arm_json: Vec<String> = self
+            .same_target_4arm_rows
+            .iter()
+            .map(|r| {
+                format!(
+                    "{{\"p\":{},\"p_mod_4\":{},\"n\":{},\"j\":{},\"fb_size\":{},\"secret_withheld\":{},\"all_four_verified\":{},\"self22_vs_twist22_trial_speedup\":{:.4},\"self22_vs_kuhn33_trial_speedup\":{:.4},\"self22_vs_kuhn33_fpm_speedup\":{:.4},\"twist_22_trials\":{},\"twist_22_fpm\":{},\"self_22_trials\":{},\"self_22_fpm\":{},\"kuhn_33_trials\":{},\"kuhn_33_fpm\":{},\"native_s3_trials\":{},\"native_s3_fpm\":{}}}",
+                    r.p,
+                    r.p_mod_4,
+                    r.n,
+                    r.j,
+                    r.fb_size,
+                    r.secret_withheld,
+                    r.all_four_verified,
+                    r.twist_22.trials as f64 / (r.self_22.trials.max(1) as f64),
+                    r.kuhn_33.trials as f64 / (r.self_22.trials.max(1) as f64),
+                    r.kuhn_33.ops.fpm() as f64 / (r.self_22.ops.fpm().max(1) as f64),
+                    r.twist_22.trials,
+                    r.twist_22.ops.fpm(),
+                    r.self_22.trials,
+                    r.self_22.ops.fpm(),
+                    r.kuhn_33.trials,
+                    r.kuhn_33.ops.fpm(),
+                    r.native_s3.trials,
+                    r.native_s3.ops.fpm()
+                )
+            })
+            .collect();
+
         format!(
-            "{{\n    \"replicate\": \"{}\",\n    \"seed_salt\": {},\n    \"gluing_map_and_kernel_audits\": [\n      {}\n    ],\n    \"icm23_degree3_gluing\": [\n      {}\n    ],\n    \"icm24_25_velu_isogeny_routes\": [\n      {}\n    ],\n    \"icm27_prym_negative_controls\": [\n      {}\n    ],\n    \"prime_field_3arm_0lp_ladder\": [\n      {}\n    ],\n    \"prime_field_0lp_log_log_slopes_vs_n\": {{\n      \"twist_gluing_trials\": {},\n      \"self_gluing_trials\": {},\n      \"native_s3_trials\": {},\n      \"twist_gluing_fpm\": {},\n      \"self_gluing_fpm\": {},\n      \"native_s3_fpm\": {}\n    }},\n    \"prime_field_1lp_cycle_ladder\": [\n      {}\n    ],\n    \"extension_fq2_to_fq_conjugate_descent_ladder\": [\n      {}\n    ],\n    \"extension_fq2_log_log_slopes_vs_n\": {{\n      \"native_s3_fq2_trials\": {},\n      \"conjugate_glued_fq_trials\": {},\n      \"native_s3_fq2_fpm\": {},\n      \"conjugate_glued_fq_fpm\": {}\n    }},\n    \"extension_fq3_to_fq_ciani_genus3_ladder\": [\n      {}\n    ],\n    \"extension_fq3_log_log_slopes_vs_n\": {{\n      \"native_s3_fq3_trials\": {},\n      \"ciani_genus3_fq_trials\": {},\n      \"native_s3_fq3_fpm\": {},\n      \"ciani_genus3_fq_fpm\": {}\n    }}\n  }}",
+            "{{\n    \"replicate\": \"{}\",\n    \"seed_salt\": {},\n    \"gluing_map_and_kernel_audits\": [\n      {}\n    ],\n    \"icm23_degree3_gluing\": [\n      {}\n    ],\n    \"icm24_25_velu_isogeny_routes\": [\n      {}\n    ],\n    \"icm27_prym_negative_controls\": [\n      {}\n    ],\n    \"prime_field_3arm_0lp_ladder\": [\n      {}\n    ],\n    \"prime_field_0lp_log_log_slopes_vs_n\": {{\n      \"twist_gluing_trials\": {},\n      \"self_gluing_trials\": {},\n      \"native_s3_trials\": {},\n      \"twist_gluing_fpm\": {},\n      \"self_gluing_fpm\": {},\n      \"native_s3_fpm\": {}\n    }},\n    \"prime_field_1lp_cycle_ladder\": [\n      {}\n    ],\n    \"extension_fq2_to_fq_conjugate_descent_ladder\": [\n      {}\n    ],\n    \"extension_fq2_log_log_slopes_vs_n\": {{\n      \"native_s3_fq2_trials\": {},\n      \"conjugate_glued_fq_trials\": {},\n      \"native_s3_fq2_fpm\": {},\n      \"conjugate_glued_fq_fpm\": {}\n    }},\n    \"extension_fq3_to_fq_ciani_genus3_ladder\": [\n      {}\n    ],\n    \"extension_fq3_log_log_slopes_vs_n\": {{\n      \"native_s3_fq3_trials\": {},\n      \"ciani_genus3_fq_trials\": {},\n      \"native_s3_fq3_fpm\": {},\n      \"ciani_genus3_fq_fpm\": {}\n    }},\n    \"phase2_prime_mod4_1_universal_3arm_ladder\": [\n      {}\n    ],\n    \"phase2_prime_mod4_1_log_log_slopes_vs_n\": {{\n      \"univ_twist_trials\": {},\n      \"univ_self_trials\": {},\n      \"native_s3_trials\": {}\n    }},\n    \"phase2_zero_inv_projective_filter_ratchet_mod4_3\": [\n      {}\n    ],\n    \"phase2_same_target_4arm_kuhn3_vs_gluing\": [\n      {}\n    ]\n  }}",
             self.replicate_name,
             self.seed_salt,
             audits_json.join(",\n      "),
@@ -430,7 +554,13 @@ impl ReplicateResults {
             ols_to_json(&self.ols_ext3_s3_trials),
             ols_to_json(&self.ols_ext3_ciani_trials),
             ols_to_json(&self.ols_ext3_s3_fpm),
-            ols_to_json(&self.ols_ext3_ciani_fpm)
+            ols_to_json(&self.ols_ext3_ciani_fpm),
+            mod4_1_json.join(",\n      "),
+            ols_to_json(&self.ols_mod4_1_twist_trials),
+            ols_to_json(&self.ols_mod4_1_self_trials),
+            ols_to_json(&self.ols_mod4_1_s3_trials),
+            ratchet_json.join(",\n      "),
+            four_arm_json.join(",\n      ")
         )
     }
 }
@@ -727,6 +857,137 @@ fn execute_replicate(rep_name: &str, seed_salt: u64, p256_cert: &P256SelfGluingC
         ols_ext3_s3_fpm.slope
     );
 
+    println!("\n[{rep_name} 7/8] Phase-2 Universal Zero-Sqrt 0-Inv 3-Arm Pure-IC Ladder on p == 1 (mod 4) (p = 1009..10009) & 0-Inv Ratchet:");
+    let mut mod4_1_rows = Vec::with_capacity(PRIME_MOD4_1_LADDER.len());
+    for &p in &PRIME_MOD4_1_LADDER {
+        let curve = OrdinaryCurve::find_first_ordinary_a_neg3(p);
+        let setup_u = UniversalGluingSetup::build(&curve);
+        let secret = ((314 * p + 159 + 197 * seed_salt) % (curve.n - 2)) + 1;
+        let mut m_ind = OpMetrics::default();
+        let target_q = curve.ec_mul(secret, Some(curve.gen), &mut m_ind).unwrap();
+        let (twist, self_glue, native_s3) = run_universal_three_arm_prime_pure_ic(&curve, target_q);
+        let ok = twist.recovered_scalar == secret
+            && self_glue.recovered_scalar == secret
+            && native_s3.recovered_scalar == secret;
+        assert!(ok, "p == 1 mod 4 universal replay failed at p={p}");
+        println!(
+            "  p={:<5} (1 mod 4, leg(d)={:+2}) n={:<5} |B|={:<2} | UnivTwist={:<7} UnivSelf={:<6} ({:.2}x trials, {:.2}x FPM) | S_3={:<5} | x_rec={} [OK]",
+            p,
+            setup_u.leg_d,
+            curve.n,
+            self_glue.fb_core_size,
+            twist.trials,
+            self_glue.trials,
+            twist.trials as f64 / (self_glue.trials.max(1) as f64),
+            twist.ops.fpm() as f64 / (self_glue.ops.fpm().max(1) as f64),
+            native_s3.trials,
+            self_glue.recovered_scalar
+        );
+        mod4_1_rows.push(PrimeMod4OneRow {
+            curve_b: curve.b,
+            leg_alpha_minus_x0: setup_u.leg_d,
+            delta_qnr: setup_u.delta_qnr,
+            secret_withheld: secret,
+            independent_replay_verified: ok,
+            twist,
+            self_glue,
+            native_s3,
+        });
+    }
+    let ns_m4_1: Vec<f64> = mod4_1_rows.iter().map(|r| r.self_glue.n as f64).collect();
+    let ols_mod4_1_twist_trials = ols_log_log(
+        &ns_m4_1,
+        &mod4_1_rows.iter().map(|r| r.twist.trials as f64).collect::<Vec<_>>(),
+    );
+    let ols_mod4_1_self_trials = ols_log_log(
+        &ns_m4_1,
+        &mod4_1_rows.iter().map(|r| r.self_glue.trials as f64).collect::<Vec<_>>(),
+    );
+    let ols_mod4_1_s3_trials = ols_log_log(
+        &ns_m4_1,
+        &mod4_1_rows.iter().map(|r| r.native_s3.trials as f64).collect::<Vec<_>>(),
+    );
+
+    let mut zero_inv_ratchet_rows = Vec::with_capacity(three_arm_rows.len());
+    for (idx, curve) in curves.iter().enumerate() {
+        let row_leg = &three_arm_rows[idx];
+        let mut m_ind = OpMetrics::default();
+        let target_q = curve
+            .ec_mul(row_leg.secret_withheld, Some(curve.gen), &mut m_ind)
+            .unwrap();
+        let (_, new_sg, _) = run_universal_three_arm_prime_pure_ic(curve, target_q);
+        let leg_pt = row_leg.self_glue.ops.fpm() as f64 / (row_leg.self_glue.trials.max(1) as f64);
+        let new_pt = new_sg.ops.fpm() as f64 / (new_sg.trials.max(1) as f64);
+        let per_trial_fpm_speedup = leg_pt / new_pt;
+        let total_fpm_speedup = row_leg.self_glue.ops.fpm() as f64 / (new_sg.ops.fpm().max(1) as f64);
+        let scalars_match = new_sg.recovered_scalar == row_leg.secret_withheld;
+        assert!(scalars_match);
+        println!(
+            "  [0-Inv Ratchet p={:<5}] per-trial FPM: {:.1} -> {:.1} ({:.2}x speedup) | total FPM: {} -> {} ({:.2}x)",
+            curve.fp.p,
+            leg_pt,
+            new_pt,
+            per_trial_fpm_speedup,
+            row_leg.self_glue.ops.fpm(),
+            new_sg.ops.fpm(),
+            total_fpm_speedup
+        );
+        zero_inv_ratchet_rows.push(ZeroInvRatchetRow {
+            p: curve.fp.p,
+            n: curve.n,
+            legacy_trials: row_leg.self_glue.trials,
+            legacy_fpm: row_leg.self_glue.ops.fpm(),
+            zero_inv_trials: new_sg.trials,
+            zero_inv_fpm: new_sg.ops.fpm(),
+            per_trial_fpm_speedup,
+            total_fpm_speedup,
+            scalars_match,
+        });
+    }
+
+    println!("\n[{rep_name} 8/8] Phase-2 Same-Target 4-Arm Head-to-Head ((2,2) Twist vs (2,2) Self vs Universal (3,3) Kuhn C_b^(3) vs S_3):");
+    let mut same_target_4arm_rows = Vec::with_capacity(SAME_TARGET_4ARM_LADDER.len());
+    for &p in &SAME_TARGET_4ARM_LADDER {
+        let curve = OrdinaryCurve::find_first_ordinary_a_neg3(p);
+        let secret = ((173 * p + 91 + 131 * seed_salt) % (curve.n - 2)) + 1;
+        let mut m_ind = OpMetrics::default();
+        let target_q = curve.ec_mul(secret, Some(curve.gen), &mut m_ind).unwrap();
+        let (twist_22, self_22, native_s3) = run_universal_three_arm_prime_pure_ic(&curve, target_q);
+        let kuhn_33 =
+            run_universal_degree3_kuhn_same_target_pure_ic(&curve, target_q, self_22.fb_core_size);
+        let all_ok = twist_22.recovered_scalar == secret
+            && self_22.recovered_scalar == secret
+            && kuhn_33.recovered_scalar == secret
+            && native_s3.recovered_scalar == secret;
+        assert!(all_ok, "Same-target 4-arm mismatch at p={p}");
+        println!(
+            "  p={:<4} (mod4={}) n={:<4} |B|={:<2} | Twist22={:<6} Self22={:<5} Kuhn33={:<6} S_3={:<4} | Self22 vs Kuhn33: {:.2}x trials, {:.2}x FPM [OK]",
+            p,
+            p & 3,
+            curve.n,
+            self_22.fb_core_size,
+            twist_22.trials,
+            self_22.trials,
+            kuhn_33.trials,
+            native_s3.trials,
+            kuhn_33.trials as f64 / (self_22.trials.max(1) as f64),
+            kuhn_33.ops.fpm() as f64 / (self_22.ops.fpm().max(1) as f64)
+        );
+        same_target_4arm_rows.push(SameTargetFourArmRow {
+            p,
+            p_mod_4: p & 3,
+            n: curve.n,
+            j: curve.j,
+            fb_size: self_22.fb_core_size,
+            secret_withheld: secret,
+            all_four_verified: all_ok,
+            twist_22,
+            self_22,
+            kuhn_33,
+            native_s3,
+        });
+    }
+
     ReplicateResults {
         replicate_name: rep_name.to_string(),
         seed_salt,
@@ -754,6 +1015,12 @@ fn execute_replicate(rep_name: &str, seed_salt: u64, p256_cert: &P256SelfGluingC
         ols_ext3_s3_fpm,
         ols_ext3_ciani_fpm,
         cold_crossover_rows,
+        mod4_1_rows,
+        ols_mod4_1_twist_trials,
+        ols_mod4_1_self_trials,
+        ols_mod4_1_s3_trials,
+        zero_inv_ratchet_rows,
+        same_target_4arm_rows,
     }
 }
 
@@ -1344,6 +1611,7 @@ fn populate_icm_runs(runs_root: &Path, res: &ReplicateResults) {
 
 fn build_multi_replicate_summary_json(
     p256_cert: &P256SelfGluingCert,
+    phase2_cert: &NistPhase2GluingAndTorsionCert,
     reps: &[ReplicateResults],
 ) -> String {
     // Pooled OLS fits across all replicates
@@ -1351,6 +1619,10 @@ fn build_multi_replicate_summary_json(
     let mut p_tw_tr = Vec::new();
     let mut p_sg_tr = Vec::new();
     let mut p_s3_tr = Vec::new();
+    let mut m41_ns = Vec::new();
+    let mut m41_tw_tr = Vec::new();
+    let mut m41_sg_tr = Vec::new();
+    let mut m41_s3_tr = Vec::new();
     let mut e2_ns = Vec::new();
     let mut e2_s3_tr = Vec::new();
     let mut e2_gl_tr = Vec::new();
@@ -1368,6 +1640,12 @@ fn build_multi_replicate_summary_json(
             p_tw_tr.push(row.twist.trials as f64);
             p_sg_tr.push(row.self_glue.trials as f64);
             p_s3_tr.push(row.native_s3.trials as f64);
+        }
+        for row in &r.mod4_1_rows {
+            m41_ns.push(row.self_glue.n as f64);
+            m41_tw_tr.push(row.twist.trials as f64);
+            m41_sg_tr.push(row.self_glue.trials as f64);
+            m41_s3_tr.push(row.native_s3.trials as f64);
         }
         for row in &r.ext_q2_rows {
             e2_ns.push(row.n as f64);
@@ -1388,7 +1666,7 @@ fn build_multi_replicate_summary_json(
     let reps_json: Vec<String> = reps.iter().map(|r| r.to_json()).collect();
 
     format!(
-        "{{\n  \"schema\": \"gluing-conservation-pure-ic/v2\",\n  \"strict_pure_ic_compliance\": {{\n    \"excluded_j0_j1728_enforced\": true,\n    \"tate_fp_isogeny_guard_enforced\": true,\n    \"sub_sqrt_n_factor_base_enforced\": true,\n    \"zero_bsgs_rho_kangaroo_pohlig\": true,\n    \"independent_evaluator_custody_replicates\": {}\n  }},\n  \"nist_p256_self_gluing_certificate\": {{\n    \"j_invariant\": \"{}\",\n    \"x0\": \"{}\",\n    \"alpha\": \"{}\",\n    \"beta\": \"{}\",\n    \"det_m\": \"{}\",\n    \"gamma\": \"{}\",\n    \"dual_divisor_identity_verified\": {}\n  }},\n  \"pooled_multi_replicate_log_log_slopes_vs_n\": {{\n    \"prime_twist_gluing_trials\": {},\n    \"prime_self_gluing_trials\": {},\n    \"prime_native_s3_trials\": {},\n    \"m2_native_s3_fq2_trials\": {},\n    \"m2_conjugate_glued_fq_trials\": {},\n    \"m2_native_s3_fq2_fpm\": {},\n    \"m2_conjugate_glued_fq_fpm\": {},\n    \"m3_native_s3_fq3_trials\": {},\n    \"m3_ciani_genus3_fq_trials\": {},\n    \"m3_native_s3_fq3_fpm\": {},\n    \"m3_ciani_genus3_fq_fpm\": {}\n  }},\n  \"replicates\": [\n  {}\n  ]\n}}\n",
+        "{{\n  \"schema\": \"gluing-conservation-pure-ic/v3\",\n  \"strict_pure_ic_compliance\": {{\n    \"excluded_j0_j1728_enforced\": true,\n    \"tate_fp_isogeny_guard_enforced\": true,\n    \"sub_sqrt_n_factor_base_enforced\": true,\n    \"zero_bsgs_rho_kangaroo_pohlig\": true,\n    \"independent_evaluator_custody_replicates\": {}\n  }},\n  \"nist_p256_self_gluing_certificate\": {{\n    \"j_invariant\": \"{}\",\n    \"x0\": \"{}\",\n    \"alpha\": \"{}\",\n    \"beta\": \"{}\",\n    \"det_m\": \"{}\",\n    \"gamma\": \"{}\",\n    \"dual_divisor_identity_verified\": {}\n  }},\n  \"nist_phase2_p224_p256_torsion_and_universal_cover_certificate\": {{\n    \"p224_j_invariant\": \"{}\",\n    \"p224_x0\": \"{}\",\n    \"p224_alpha\": \"{}\",\n    \"p224_alpha_minus_x0_legendre\": {},\n    \"p224_zero_sqrt_mumford_verified\": {},\n    \"p224_psi3_fp_gcd_degree\": {},\n    \"p224_rational_3isogenies\": {},\n    \"p224_level3_self_gluings\": {},\n    \"p256_psi3_fp_gcd_degree\": {},\n    \"p256_unique_3isogeny_root\": \"{}\",\n    \"p256_level3_self_gluings\": {},\n    \"p256_smallest_odd_self_gluing_ell\": {},\n    \"p256_universal_deg3_kuhn_homomorphism_verified\": {}\n  }},\n  \"pooled_multi_replicate_log_log_slopes_vs_n\": {{\n    \"prime_twist_gluing_trials\": {},\n    \"prime_self_gluing_trials\": {},\n    \"prime_native_s3_trials\": {},\n    \"prime_mod4_1_univ_twist_trials\": {},\n    \"prime_mod4_1_univ_self_trials\": {},\n    \"prime_mod4_1_native_s3_trials\": {},\n    \"m2_native_s3_fq2_trials\": {},\n    \"m2_conjugate_glued_fq_trials\": {},\n    \"m2_native_s3_fq2_fpm\": {},\n    \"m2_conjugate_glued_fq_fpm\": {},\n    \"m3_native_s3_fq3_trials\": {},\n    \"m3_ciani_genus3_fq_trials\": {},\n    \"m3_native_s3_fq3_fpm\": {},\n    \"m3_ciani_genus3_fq_fpm\": {}\n  }},\n  \"replicates\": [\n  {}\n  ]\n}}\n",
         reps.len(),
         p256_cert.j_invariant.to_hex(),
         p256_cert.x0.to_hex(),
@@ -1397,9 +1675,25 @@ fn build_multi_replicate_summary_json(
         p256_cert.det_m.to_hex(),
         p256_cert.gamma.to_hex(),
         p256_cert.dual_divisor_identity_verified,
+        phase2_cert.p224_j_hex,
+        phase2_cert.p224_x0_hex,
+        phase2_cert.p224_alpha_hex,
+        phase2_cert.p224_alpha_minus_x0_legendre,
+        phase2_cert.p224_zero_sqrt_mumford_verified,
+        phase2_cert.p224_psi3_fp_gcd_degree,
+        phase2_cert.p224_rational_3isogenies,
+        phase2_cert.p224_level3_self_gluings,
+        phase2_cert.p256_psi3_fp_gcd_degree,
+        phase2_cert.p256_unique_3isogeny_root_hex,
+        phase2_cert.p256_level3_self_gluings,
+        phase2_cert.p256_smallest_odd_self_gluing_ell,
+        phase2_cert.p256_universal_deg3_kuhn_homomorphism_verified,
         ols_to_json(&ols_log_log(&p_ns, &p_tw_tr)),
         ols_to_json(&ols_log_log(&p_ns, &p_sg_tr)),
         ols_to_json(&ols_log_log(&p_ns, &p_s3_tr)),
+        ols_to_json(&ols_log_log(&m41_ns, &m41_tw_tr)),
+        ols_to_json(&ols_log_log(&m41_ns, &m41_sg_tr)),
+        ols_to_json(&ols_log_log(&m41_ns, &m41_s3_tr)),
         ols_to_json(&ols_log_log(&e2_ns, &e2_s3_tr)),
         ols_to_json(&ols_log_log(&e2_ns, &e2_gl_tr)),
         ols_to_json(&ols_log_log(&e2_ns, &e2_s3_fpm)),
@@ -1464,6 +1758,15 @@ fn main() {
         p256_cert.gamma.to_hex(),
         p256_cert.dual_divisor_identity_verified
     );
+    println!("=== Certifying Phase-2 Live 224-Bit NIST P-224 & 256-Bit P-256 3-Torsion & Universal Degree-3 Cover ===");
+    let phase2_cert = certify_nist_phase2_self_gluing_and_torsion();
+    println!(
+        "  P-224 zero-sqrt Mumford ok={} | psi3 deg={} (24 level-3 self-gluings, 4 Velu 3-isogenies) | P-256 psi3 deg={} (0 level-3 self-gluings, ell_min=5) | P-256 deg-3 Kuhn pullback ok={}",
+        phase2_cert.p224_zero_sqrt_mumford_verified,
+        phase2_cert.p224_psi3_fp_gcd_degree,
+        phase2_cert.p256_psi3_fp_gcd_degree,
+        phase2_cert.p256_universal_deg3_kuhn_homomorphism_verified
+    );
 
     let mut all_reps = Vec::with_capacity(rep_list.len());
     for (idx, rep_name) in rep_list.iter().enumerate() {
@@ -1477,7 +1780,7 @@ fn main() {
         all_reps.push(r_res);
     }
 
-    let summary_json = build_multi_replicate_summary_json(&p256_cert, &all_reps);
+    let summary_json = build_multi_replicate_summary_json(&p256_cert, &phase2_cert, &all_reps);
     if let Some(out_path) = json_out {
         if let Some(parent) = out_path.parent() {
             fs::create_dir_all(parent).unwrap();
