@@ -1,0 +1,103 @@
+"""Search nested graph coordinates in filtered quotient bases."""
+import csv
+from itertools import combinations_with_replacement as words, product
+import json
+from pathlib import Path
+import sys
+
+prior = Path(__file__).resolve().parent.parent/'multiset_sparse_20261214'
+sys.path.insert(0,str(prior))
+import scan
+
+SMALL = (2,3,6,9)
+PAIR = (1,5,10,12,4,8,11,7)
+TRIPLE = (3,6,2,9,0)
+FIX = '0001'
+
+
+def target(a,t):
+    if a==1:
+        return 4 if t in SMALL else 5
+    if a==2:
+        return 5 if t==0 else 4
+    assert a==3
+    return 3 if t in SMALL else 4
+
+
+def inputs(dest):
+    with (dest/'actions.jsonl').open() as stream:
+        return [scan.search.Case(t,json.loads(next(stream))) for t in range(13)]
+
+
+def roots(dest):
+    with (dest/'scan.csv').open() as stream:
+        data = list(csv.reader(stream))[1:]
+    return [w for w,v,c,*ds in data if not v and
+            all(int(d)==target(1,t) for t,d in enumerate(ds))]
+
+
+class Search:
+    def __init__(self,cases):
+        self.cases = cases
+        self.trace = []
+        self.probes = 0
+
+    def rank(self,t,polys,L):
+        case = self.cases[t]
+        h = case.h
+        piv = [None]*(case.n-h[L])
+        total = h[L]
+        for j in range(1,L+1):
+            for indices in words(range(len(polys)),j):
+                expansion = list(product(*(polys[i].items() for i in indices)))
+                for b in case.alg.basis[:h[L-j]]:
+                    self.probes += 1
+                    tail = ''.join(map(str,b))
+                    v = 0
+                    for terms in expansion:
+                        c = 1
+                        for _,a in terms:
+                            c = c*a%13
+                        key = scan.reduced(tail+''.join(w for w,_ in terms))
+                        row = bytes(case.vector(key)[h[L]:])
+                        v += scan.packed(row.translate(scan.SCALE[c]))
+                    if scan.insert(piv,scan.unpack(v,len(piv))):
+                        total += 1
+                        if total==case.n:
+                            return total
+        return total
+
+    def test(self,polys,ts):
+        for t in ts:
+            L = target(len(polys),t)-1
+            r = self.rank(t,polys,L)
+            self.trace.append([polys,t,L,r])
+            if r < self.cases[t].n:
+                return False
+        return True
+
+    def mono(self,seq,ts):
+        return self.test([{w:1} for w in seq],ts)
+
+
+def run(dest):
+    first = roots(dest)
+    assert len(first)==72 and FIX in first
+    search = Search(inputs(dest))
+    print('roots',first,flush=True)
+    for cap in range(4,7):
+        pool = scan.search.monomials(cap)
+        pairs = [(x,y) for x in first if len(x)<=cap for y in pool
+                 if len(y)>=4 and x!=y and search.mono((x,y),PAIR)]
+        print('pairs',cap,len(pairs),pairs[:10],flush=True)
+        triples = [(x,y,z) for x,y in pairs for z in pool
+                   if z not in (x,y) and search.mono((x,y,z),TRIPLE)]
+        print('triples',cap,len(triples),triples[:5],flush=True)
+        if any(x==FIX for x,y,z in triples):
+            break
+    print('ranks',len(search.trace),'probes',search.probes,flush=True)
+    (dest/'trace.json').write_text(json.dumps(search.trace,separators=(',',':'))+'\n')
+
+
+if __name__=='__main__':
+    run(Path(sys.argv[1]))
