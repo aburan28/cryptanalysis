@@ -22,7 +22,7 @@ def price(i):
         var[i]=s.NumVar(-100,100,str(i))
     return var[i]
 obj=s.Objective()
-for b in bits(L):
+for b in bits(8191):
     counts=Counter(name(i,b) for i in range(len(m)) if m[i]&b)
     for j,n in counts.items():
         x=price(j)
@@ -48,18 +48,32 @@ for group in (4131,3344):
                 seen.add(key)
                 s.Add(v<=val[u^(r&sub)]+sum(price(j) for j in key))
         vals[group].append((4-sub.bit_count(),g+val[sub]+sum(price(('miss',b)) for b in bits(group^sub))))
+def small(s):
+    return sum(price(('miss',b)) for b in bits(716^s) if b&716)
 for a,x in vals[4131]:
     for b,y in vals[3344]:
-        s.Add(x+y>=int(a+b>=2))
-for miss in [0]+bits(L):
-    sub=L^miss
-    seen=set()
-    for row in lines(sub):
-        key=tuple(sorted(name(i,b) for i in row for b in bits(m[i]&sub)))
-        if key in seen:continue
-        seen.add(key)
-        s.Add(sum(price(j) for j in key)+sum(price(('miss',b)) for b in bits(miss))+price(('group',4131))+price(('group',3344))>=1)
+        if a+b>=1:
+            for u in range(717):
+                if u&~716:continue
+                s.Add(x+y+small(u)>=int(a+b>=2))
+        else:
+            for u in range(717):
+                if u&~716 or u.bit_count()>3:continue
+                s.Add(x+y+small(u)>=0)
+
+for f in ['low.txt','high4-8','high4-128','high512-128']:
+    data=set()
+    for line in (root/f).read_text().splitlines():
+        scope,*row=map(int,line.split())
+        parts=tuple(sorted(name(i,b) for i in row for b in bits(m[i]&scope)))
+        if (scope,parts) in data:continue
+        data.add((scope,parts))
+        ct=s.RowConstraint(int(f=='low.txt'),s.infinity(),'')
+        for j in parts:ct.SetCoefficient(price(j),1)
+        for b in bits(8191^scope):ct.SetCoefficient(price(('miss',b)),1)
+        for g in [4131,3344]:ct.SetCoefficient(price(('group',g)),1)
+    print(f,len(data),flush=True)
 obj.SetMinimization()
-print(s.Solve(),obj.Value(),obj.Value())
+print(s.Solve(),obj.Value())
 for j,v in var.items():
     if abs(v.solution_value())>1e-6:print(*j,round(v.solution_value(),6))
