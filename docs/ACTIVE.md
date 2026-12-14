@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Certify first S₄ prefixes and test new grids (Codex, started 2026-12-13, branch research/s4-prefix-20261213, PR #2798)
+- [x] Certify first S₄ prefixes and test new grids (Codex, started 2026-12-13, branch research/s4-prefix-20261213, PR #2798)
 - [x] Bound the rows needed to reach S₄ regularity w−2 (Codex, started 2026-12-13, branch research/s4-extension-20261213, PR #2797)
 - [x] Classify projective obstructions and test one extra polynomial row (Codex, started 2026-12-13, branch research/s4-direction-20261213, PR #2793)
 - [x] Characterize the first S₄ multiplier collision near width twelve (Codex, started 2026-12-13, branch research/s4-collision-20261213, PR #2781)
