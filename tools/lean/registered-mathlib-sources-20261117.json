@@ -1889,6 +1889,24 @@
         "Joint.transfer",
         "Joint.mandatory"
       ]
+    },
+    "suite/research/multiset_six_20261214/Six.lean": {
+      "sha256": "19bc1aa2385f530c722ae19bfa234be134249f603f6caa8ae3ffcdb971a54fb1",
+      "project_inputs": {
+        "suite/research/multiset_six_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_six_20261214/lakefile.toml": "f163240c3a3624315f94d059f4e44ba121d419977382af26711be58af1a5d74f"
+      },
+      "requested": [
+        "projection",
+        "small",
+        "seven"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Six.projection",
+        "Six.small",
+        "Six.seven"
+      ]
     }
   }
 }
