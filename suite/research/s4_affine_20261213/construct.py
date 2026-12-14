@@ -45,8 +45,9 @@ def build(source, policy):
 
 if __name__ == '__main__':
     import csv
-    with open(Path(__file__).resolve().parent.parent/'s4_qbudget_20261213'/'projection.csv') as table:
-        codes = {(a,b):int(c) for a,b,c in csv.reader(table)}
+    if sys.argv[2] != "direct":
+        with open(Path(__file__).resolve().parent.parent/'s4_qbudget_20261213'/'projection.csv') as table:
+            codes = {(a,b):int(c) for a,b,c in csv.reader(table)}
     with open(sys.argv[1]) as source:
         build(source,sys.argv[2])
         assert not source.read()

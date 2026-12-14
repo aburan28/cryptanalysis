@@ -825,6 +825,26 @@
         "Qbudget.monotone",
         "Qbudget.equations"
       ]
+    },
+    "suite/research/s4_affine_20261213/AffineSpan.lean": {
+      "sha256": "81b1edee054d2a761f6d2299ef1a594cf549e33e3ccddfa0e85d56906b6ab0cd",
+      "project_inputs": {
+        "suite/research/s4_affine_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_affine_20261213/lakefile.toml": "706b98235515bd5d4afae73acb92b19107252f5c350b65f9ca02204fa11747a0"
+      },
+      "requested": [
+        "AffineSpan.once",
+        "AffineSpan.low",
+        "AffineSpan.stable",
+        "AffineSpan.obstruction"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "AffineSpan.once",
+        "AffineSpan.low",
+        "AffineSpan.stable",
+        "AffineSpan.obstruction"
+      ]
     }
   }
 }
