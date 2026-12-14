@@ -24,3 +24,6 @@ grep -E '  (map|quartics|flag|normal)\.bin$' "$prev/outputs.sha256" | (cd "$d"; 
 "${compute[@]}" python3 -B "$prev/package_rows.py" "$d"
 grep '  common.json' "$prev/outputs.sha256" | (cd "$d";sha256sum -c -)
 "${compute[@]}" python3 -B alternatives.py "$d"
+"${build[@]}" g++ -std=c++17 -O3 "$parent/verify.cpp" -o "$d/graph"
+"${compute[@]}" python3 -B test_seven_five.py "$d"
+(cd "$d";sha256sum cuts.bin mixed.bin equations.json alternatives.json > outputs.sha256)
