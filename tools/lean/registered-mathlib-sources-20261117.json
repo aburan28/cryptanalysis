@@ -1997,6 +1997,24 @@
         "SevenLimit.endpoint",
         "SevenLimit.remainder"
       ]
+    },
+    "suite/research/multiset_low_misses_20261214/LowMisses.lean": {
+      "sha256": "de5d4879bf14dc5e2760d03e83728244f9218f3d63fa875b6f45f6510ccfffbb",
+      "project_inputs": {
+        "suite/research/multiset_low_misses_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_low_misses_20261214/lakefile.toml": "38b739d2b52dc7b2b031369f4f628d7ee229b740cf0553dbb0c046e658cc86dc"
+      },
+      "requested": [
+        "split",
+        "budget",
+        "remaining"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "LowMisses.split",
+        "LowMisses.budget",
+        "LowMisses.remaining"
+      ]
     }
   }
 }
