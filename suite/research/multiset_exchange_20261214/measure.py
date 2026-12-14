@@ -1,8 +1,8 @@
 from pathlib import Path
 import sys,csv
 sys.path.insert(0,str(Path('../multiset_balance_20261214').resolve()))
-from test_balance import audit
 from synthesize import main
+from test_balance import audit
 from collections import Counter
 for src in sys.argv[3:]:
     src=Path(src)
