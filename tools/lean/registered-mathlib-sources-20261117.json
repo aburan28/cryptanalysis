@@ -901,6 +901,28 @@
         "FilteredReduction.extendForm",
         "FilteredReduction.quotient"
       ]
+    },
+    "suite/research/s4_widepair_20261213/WidePair.lean": {
+      "sha256": "fe2952d609cf46b899be06f7b58490271b91bc9a0e6cf18305171114469743b8",
+      "project_inputs": {
+        "suite/research/s4_widepair_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_widepair_20261213/lakefile.toml": "59542b369650802ebd8d598d3d72cbb7a73544f97f66f592209e2ae16d437a0a"
+      },
+      "requested": [
+        "WidePair.liftSpan",
+        "WidePair.restrictEval",
+        "WidePair.ordered",
+        "WidePair.minima",
+        "WidePair.degreeGap"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "WidePair.liftSpan",
+        "WidePair.restrictEval",
+        "WidePair.ordered",
+        "WidePair.minima",
+        "WidePair.degreeGap"
+      ]
     }
   }
 }
