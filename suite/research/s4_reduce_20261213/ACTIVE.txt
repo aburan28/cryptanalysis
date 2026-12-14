@@ -1,1 +1,1 @@
-- [ ] Structured S₄ elimination (Codex, started 2026-12-13, branch research/s4-reduce-20261213). Tracking locally while T-510 holds docs/ACTIVE.md.
+- [ ] Structured S₄ elimination (Codex, started 2026-12-13, branch research/s4-reduce-20261213, PR #2832). Tracking locally while T-510 holds docs/ACTIVE.md.
