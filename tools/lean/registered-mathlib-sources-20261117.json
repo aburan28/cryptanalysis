@@ -1157,6 +1157,24 @@
         "Degree.absorb",
         "Degree.sumBound"
       ]
+    },
+    "suite/research/multiset_sparse_20261214/Sparse.lean": {
+      "sha256": "a629d652407bef9556d36202084a57428b82de69359d17cf0c35f8748459dbba",
+      "project_inputs": {
+        "suite/research/multiset_sparse_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_sparse_20261214/lakefile.toml": "9acb72fb5e89c3abed7e19035a02ece0246d8f5ff1a8899f43e180e92d9abb76"
+      },
+      "requested": [
+        "Sparse.transport",
+        "Sparse.change",
+        "Sparse.quadratic"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Sparse.transport",
+        "Sparse.change",
+        "Sparse.quadratic"
+      ]
     }
   }
 }
