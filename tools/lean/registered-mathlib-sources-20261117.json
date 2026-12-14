@@ -1925,6 +1925,24 @@
         "SevenHigh.prune",
         "SevenHigh.occupied"
       ]
+    },
+    "suite/research/multiset_omissions_20261214/Omissions.lean": {
+      "sha256": "a7d850c9eabf2d0fa617e2f9c0da73bf1e33c0e672db984e0d72b0527bf7bb9d",
+      "project_inputs": {
+        "suite/research/multiset_omissions_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_omissions_20261214/lakefile.toml": "0e73169d73647f29bc550c9f6cf6c9ec911159e56271af87b6460506eb5abf25"
+      },
+      "requested": [
+        "deficit",
+        "cycle",
+        "quota"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Omissions.deficit",
+        "Omissions.cycle",
+        "Omissions.quota"
+      ]
     }
   }
 }
