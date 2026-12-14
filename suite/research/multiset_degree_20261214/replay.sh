@@ -14,4 +14,13 @@ if [[ ${GITHUB_ACTIONS:-} == true ]];then build=(); compute=(); fi
 (cd "$tmp";sha256sum actions.jsonl tables.jsonl) | diff -u "$parent/outputs.sha256" -
 "${compute[@]}" python3 -B search.py "$tmp/actions.jsonl" "$tmp"
 (cd "$tmp";sha256sum formulas.json tables.json work.json) | tee "$tmp/digest"
-cat "$tmp/formulas.json" "$tmp/work.json"
+diff -u outputs.sha256 "$tmp/digest"
+diff -u formulas.json "$tmp/formulas.json"
+"${compute[@]}" python3 -B fixed.py "$tmp/actions.jsonl" "$tmp"
+cmp "$tmp/tables.json" "$tmp/fixed.json"
+"${compute[@]}" python3 -B test_degree.py "$tmp"
+cat "$tmp/costs.csv"
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/*.json "$tmp/costs.csv" "$1/"
+fi
