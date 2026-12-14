@@ -3,14 +3,14 @@ constexpr int D=45;
 #include "../multiset_packing_20261214/restricted.hpp"
 #include <sstream>
 Col available[13],path;
-long long count[8192],trials[8192];
+long long hits[8192],trials[8192];
 void walk(int s,int todo,int met){
     if(!todo){
         if(met!=3)return;
         trials[s]++;
         if(cache[s].cost(path))return;
-        count[s]++;
-        if(count[s]<=1000000){
+        hits[s]++;
+        if(hits[s]<=1000000){
             cout<<s;
             for(int p:path)cout<<' '<<p;
             cout<<'\n';
@@ -51,6 +51,6 @@ int main(int argc,char **argv){
         int s=stoi(argv[j]);
         cache[s].setup(s);
         walk(s,s,0);
-        cerr<<s<<" "<<trials[s]<<" "<<count[s]<<endl;
+        cerr<<s<<" "<<trials[s]<<" "<<hits[s]<<endl;
     }
 }
