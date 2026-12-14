@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Determine affine S₄ closure bounds (Codex, started 2026-12-13, branch research/s4-affine-20261213)
+- [x] Determine affine S₄ closure bounds (Codex, started 2026-12-13, branch research/s4-affine-20261213, PR #2824)
 - [x] Classify S₄ quadratic regularity budgets (Codex, started 2026-12-13, branch research/s4-qbudget-20261213, PR #2821)
 - [x] Minimize quadratic S₄ coordinates (Codex, started 2026-12-13, branch research/s4-qmin-20261213, PR #2819)
 - [x] Prime-field IC lead `prime_field_shifted_m2_qq_20261213`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-13, branch `research/prime-shifted-m2-qq-20261213`, PR #2795) — outcome: inconclusive; bijection 0 mismatches and 21.6x-280x below PR #2755 PRS ops [pcc:unverified], P3 trial-drift falsifier fired, MITM cheaper (no IC speedup)
