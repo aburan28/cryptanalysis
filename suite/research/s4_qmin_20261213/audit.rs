@@ -24,14 +24,21 @@ fn eval(p: P, e: F, k: &Forms) -> i32 {
             x[3] = m(u * (u + v));
             x[4] = m(b - 2 * u * x[3]);
         }
-        3 | 8 => {
+        3 => {
             let d = m(u * (u - 4 * r));
             let f = m(b - d * r);
-            let h = m(c + 6 * d * f);
-            let j = m(d * d + 2 * u * v);
-            let l = m(f * f - 5 * d * u);
-            let w = m(h * h - 5 * d * v);
-            x[3..11].copy_from_slice(&[d, f, h, j, l, w, m(j * (j - 3 * r)), m(l * (l + 2 * w))]);
+            x[3..6].copy_from_slice(&[d, f, m(c + 6 * d * f)]);
+        }
+        8 => {
+            let d = m(a * (a - 5 * c));
+            let f = m(b * b + 4 * d * u);
+            x[6..11].copy_from_slice(&[
+                d,
+                f,
+                m(c * c - 2 * v * a),
+                m(d * d - r * a),
+                m(f * f - 6 * c * d),
+            ]);
         }
         4 => {
             x[3] = m(a - 6 * v * r);
