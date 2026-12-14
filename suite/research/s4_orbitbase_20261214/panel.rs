@@ -1,12 +1,7 @@
 include!("algebra.rs");
 include!("audit.rs");
 use std::io::Write;
-#[allow(dead_code)]
-mod control {
-    include!("../s4_powergrid_20261213/main.rs");
-    pub fn input(t: u8) -> super::Poly {
-        Cost::default().quartic(t)
-    }
+include!("control.rs");
 }
 fn resultant(x: u8, y: u8, z: u8, t: u8) -> u8 {
     let triple = |a: u8, b: u8| {

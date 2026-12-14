@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 include!("algebra.rs");
 
 // Compression by summing all output coefficients of the orbit would

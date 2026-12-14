@@ -1,5 +1,6 @@
 // Usage: orbit PRIME MODULUS_LOW_DIGITS NODES SYMMETRIC_TERMS
 include!("algebra.rs");
+include!("control.rs");
 fn main() {
     let args: Vec<_> = std::env::args().collect();
     assert_eq!(
@@ -18,7 +19,12 @@ fn main() {
         .map(|x| u8::try_from(x).unwrap())
         .collect();
     let mut q = Poly::new();
-    if args[4] != "0" {
+    if let Some(value) = args[4].strip_prefix("s4=") {
+        assert_eq!(f.q, 13, "S4 control requires the prime field F13");
+        let t = value.parse::<u8>().unwrap();
+        assert!(t < 13);
+        q = control::input(t);
+    } else if args[4] != "0" {
         for tok in args[4].split(';') {
             let a = list(tok);
             assert_eq!(a.len(), 4);
