@@ -34,7 +34,7 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 92)
+        self.assertEqual(len(rows), 93)
         self.assertEqual(rows['suite/research/multiset_deficit_20261214/Deficit.lean']['native_names'], ['Deficit.split', 'Deficit.sum_bound', 'Deficit.forced'])
         self.assertEqual(rows['suite/research/multiset_exchange_20261214/Exchange.lean']['native_names'], ['Exchange.preserves', 'Exchange.degree_needed'])
         self.assertEqual(rows['suite/research/multiset_balance_20261214/Balance.lean']['native_names'], ['Balance.charge', 'Balance.forced', 'Balance.lower'])
@@ -84,6 +84,11 @@ class RegisteredMathlibControls(unittest.TestCase):
         self.assertEqual(rows['suite/research/s4_blocks_20261213/MonomialBlocks.lean']['native_names'], ['MonomialBlocks.collapse', 'MonomialBlocks.shift', 'MonomialBlocks.rank'])
         self.assertEqual(rows['suite/research/s4_affine_20261213/AffineSpan.lean']['native_names'], ['AffineSpan.once', 'AffineSpan.low', 'AffineSpan.stable', 'AffineSpan.obstruction'])
         self.assertEqual(rows['suite/research/s4_qbudget_20261213/Qbudget.lean']['native_names'], ['Qbudget.frontier', 'Qbudget.linear', 'Qbudget.monotone', 'Qbudget.equations'])
+        m4ratchet = rows['research/prime_field_m4_ratchet_20261214/lean/PrimeM4Ratchet.lean']
+        self.assertEqual(m4ratchet['role'], 'mathlib-proof')
+        self.assertEqual(len(m4ratchet['native_names']), 12)
+        self.assertEqual(m4ratchet['native_names'][0], 'PrimeM4Ratchet.rr_m4_quartic_quotient_identity')
+        self.assertEqual(m4ratchet['native_names'][-1], 'PrimeM4Ratchet.window_reseeded_gray_budget_bound')
         qmin = rows['suite/research/s4_qmin_20261213/Qmin.lean']
         self.assertEqual(qmin['native_names'], ['Qmin.capacity', 'Qmin.restriction', 'Qmin.forced'])
         nine = rows['suite/research/s4_nine_20261213/Nine.lean']
