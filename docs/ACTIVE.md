@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Test quadratic graph coordinates for S₄ (Codex, started 2026-12-13, branch research/s4-graph-20261213)
+- [ ] Test quadratic graph coordinates for S₄ (Codex, started 2026-12-13, branch research/s4-graph-20261213, PR #2804)
 - [x] Certify the width-11 S₄ interpolation floor (Codex, started 2026-12-13, branch research/s4-floor-20261213, PR #2803)
 - [x] Reach degree eight from the twelve S₄ rows (Codex, started 2026-12-13, branch research/s4-eight-20261213, PR #2802)
 - [x] Lift only twelve S₄ rows after truncated elimination (Codex, started 2026-12-13, branch research/s4-lift-20261213, PR #2801)
