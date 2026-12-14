@@ -607,6 +607,112 @@ pub fn validate_instance(fixture: &Fixture) -> Result<()> {
     Ok(())
 }
 
+/// Like `make_fixture`, but plants a caller-chosen triple of representative
+/// indices (i<j<k) instead of the first triple — for the seeded generator's
+/// planted class. The (a, b) curve search is identical, so the landed p=7
+/// parity fixture is unchanged.
+pub fn fixture_with_triple(p: u64, triple: (usize, usize, usize)) -> Result<Fixture> {
+    if !is_prime(p) || p <= 3 {
+        return Err("unsupported field prime".to_string());
+    }
+    let fp = Fp::new(p);
+    for a in 0..p {
+        for b in 1..p {
+            if !nonsingular(fp, a, b) {
+                continue;
+            }
+            let curve = Curve::new(p, a, b);
+            let order = curve.rational_group_order();
+            if !is_prime(order) || order < 11 || order % 2 == 0 {
+                continue;
+            }
+            let mut representatives: Vec<Point> = Vec::new();
+            for x in 0..p {
+                let ys = curve.rational_points_at_x(x);
+                if let Some(&y) = ys.first() {
+                    representatives.push(Point::rational(x, y));
+                }
+            }
+            let (i, j, k) = triple;
+            if representatives.len() <= k.max(j).max(i) {
+                continue;
+            }
+            let planted = [representatives[i], representatives[j], representatives[k]];
+            let mut target = Point {
+                infinity: true,
+                x: Fp2 { a: 0, b: 0 },
+                y: Fp2 { a: 0, b: 0 },
+            };
+            for point in &planted {
+                target = curve.add(target, *point).ok_or("planted sum failed")?;
+            }
+            if target.infinity {
+                continue;
+            }
+            let mut windows: [Vec<u64>; 3] = [Vec::new(), Vec::new(), Vec::new()];
+            let mut assigned = std::collections::HashSet::new();
+            for w in 0..3 {
+                windows[w].push(planted[w].x.a);
+                assigned.insert(planted[w].x.a);
+            }
+            let mut next = 0usize;
+            for x in 0..p {
+                if !assigned.contains(&x) {
+                    windows[next % 3].push(x);
+                    next += 1;
+                }
+            }
+            for window in &mut windows {
+                window.sort_unstable();
+            }
+            let fixture = Fixture {
+                curve,
+                group_order: order,
+                windows,
+                planted,
+                target,
+            };
+            validate_instance(&fixture)?;
+            return Ok(fixture);
+        }
+    }
+    Err(format!("could not construct fixture with triple {triple:?} for p={p}"))
+}
+
+/// One rational representative per abscissa with a rational lift (smaller y
+/// first, matching the fixture search), plus the whole-group order.
+pub fn representatives(p: u64, a: u64, b: u64) -> (Vec<Point>, u64) {
+    let curve = Curve::new(p, a, b);
+    let mut reps = Vec::new();
+    for x in 0..p {
+        let ys = curve.rational_points_at_x(x);
+        if let Some(&y) = ys.first() {
+            reps.push(Point::rational(x, y));
+        }
+    }
+    (reps, curve.rational_group_order())
+}
+
+/// The deterministic curve search used by the fixture builders: first
+/// nonsingular (a, b) in lexicographic order with odd prime whole-group
+/// order >= 11.
+pub fn first_valid_curve(p: u64) -> Option<(u64, u64, u64)> {
+    let fp = Fp::new(p);
+    for a in 0..p {
+        for b in 1..p {
+            if !nonsingular(fp, a, b) {
+                continue;
+            }
+            let curve = Curve::new(p, a, b);
+            let order = curve.rational_group_order();
+            if is_prime(order) && order >= 11 && order % 2 == 1 {
+                return Some((a, b, order));
+            }
+        }
+    }
+    None
+}
+
 // ---------------------------------------------------------------------------
 // Exhaustive semantics (mirrors the oracle's exhaustive_models)
 // ---------------------------------------------------------------------------
@@ -621,26 +727,35 @@ pub struct GroundTruth {
 }
 
 pub fn exhaustive_models(fixture: &Fixture) -> Result<GroundTruth> {
-    let curve = &fixture.curve;
+    exhaustive_models_for(&fixture.curve, &fixture.windows, &fixture.target)
+}
+
+/// Core exhaustive enumeration over (curve, windows, target); the planted
+/// witness is not an input — natural and exact-UNSAT instances use this.
+pub fn exhaustive_models_for(
+    curve: &Curve,
+    windows: &[Vec<u64>; 3],
+    target: &Point,
+) -> Result<GroundTruth> {
     let ext = &curve.ext;
     let mut models: Vec<(u64, u64)> = Vec::new();
     let mut model_keys: Vec<String> = Vec::new();
     let mut candidates: u64 = 0;
-    for &x0 in &fixture.windows[0] {
+    for &x0 in &windows[0] {
         for &y0 in &curve.roots_fp2(x0) {
             let p0 = Point {
                 infinity: false,
                 x: Fp2 { a: x0, b: 0 },
                 y: y0,
             };
-            for &x1 in &fixture.windows[1] {
+            for &x1 in &windows[1] {
                 for &y1 in &curve.roots_fp2(x1) {
                     let p1 = Point {
                         infinity: false,
                         x: Fp2 { a: x1, b: 0 },
                         y: y1,
                     };
-                    for &x2 in &fixture.windows[2] {
+                    for &x2 in &windows[2] {
                         for &y2 in &curve.roots_fp2(x2) {
                             candidates += 1;
                             let p2 = Point {
@@ -651,7 +766,7 @@ pub fn exhaustive_models(fixture: &Fixture) -> Result<GroundTruth> {
                             let sum = curve
                                 .add(curve.add(p0, p1).ok_or("sum failed")?, p2)
                                 .ok_or("sum failed")?;
-                            if sum != fixture.target {
+                            if sum != *target {
                                 continue;
                             }
                             if !ext.is_rational(y0) || !ext.is_rational(y1) || !ext.is_rational(y2)
@@ -666,7 +781,7 @@ pub fn exhaustive_models(fixture: &Fixture) -> Result<GroundTruth> {
                             if curve.s3(x0, x1, intermediate.x.a) != 0 {
                                 return Err("first chained S3 relation failed".to_string());
                             }
-                            if curve.s3(intermediate.x.a, x2, fixture.target.x.a) != 0 {
+                            if curve.s3(intermediate.x.a, x2, target.x.a) != 0 {
                                 return Err("second chained S3 relation failed".to_string());
                             }
                             models.push((x0, y0.a));
@@ -682,7 +797,7 @@ pub fn exhaustive_models(fixture: &Fixture) -> Result<GroundTruth> {
             }
         }
     }
-    let two_window_keys = two_window_models(fixture)?;
+    let two_window_keys = two_window_models_for(curve, windows, target)?;
     let mut sorted_keys = model_keys.clone();
     sorted_keys.sort();
     let mut two_sorted = two_window_keys.clone();
@@ -700,16 +815,23 @@ pub fn exhaustive_models(fixture: &Fixture) -> Result<GroundTruth> {
 /// The exact two-window oracle (mirrors the oracle's two_window_models):
 /// enumerate windows 0/1 with rational lifts, derive the needed third point.
 pub fn two_window_models(fixture: &Fixture) -> Result<Vec<String>> {
-    let curve = &fixture.curve;
+    two_window_models_for(&fixture.curve, &fixture.windows, &fixture.target)
+}
+
+pub fn two_window_models_for(
+    curve: &Curve,
+    windows: &[Vec<u64>; 3],
+    target: &Point,
+) -> Result<Vec<String>> {
     let ext = &curve.ext;
     let mut keys = Vec::new();
-    for &x0 in &fixture.windows[0] {
+    for &x0 in &windows[0] {
         for &y0 in &curve.rational_points_at_x(x0) {
             let p0 = Point::rational(x0, y0);
-            for &x1 in &fixture.windows[1] {
+            for &x1 in &windows[1] {
                 for &y1 in &curve.rational_points_at_x(x1) {
                     let p1 = Point::rational(x1, y1);
-                    let t_minus_p0 = curve.sub(fixture.target, p0).ok_or("sub failed")?;
+                    let t_minus_p0 = curve.sub(*target, p0).ok_or("sub failed")?;
                     let needed = curve.sub(t_minus_p0, p1).ok_or("sub failed")?;
                     if needed.infinity
                         || !ext.is_rational(needed.x)
@@ -717,7 +839,7 @@ pub fn two_window_models(fixture: &Fixture) -> Result<Vec<String>> {
                     {
                         continue;
                     }
-                    if !fixture.windows[2].contains(&needed.x.a) {
+                    if !windows[2].contains(&needed.x.a) {
                         continue;
                     }
                     // exact signed replay of the emitted model
@@ -736,7 +858,7 @@ pub fn two_window_models(fixture: &Fixture) -> Result<Vec<String>> {
                         }
                         sum = curve.add(sum, point).ok_or("replay failed")?;
                     }
-                    if sum != fixture.target {
+                    if sum != *target {
                         return Err("two-window oracle emitted invalid model".to_string());
                     }
                     keys.push(model_key(

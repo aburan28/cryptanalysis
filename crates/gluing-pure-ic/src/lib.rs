@@ -15,3 +15,4 @@ pub mod field_and_curve;
 pub mod higher_covers_and_controls;
 pub mod nist_p256_self_gluing;
 pub mod prime_gluing_ic;
+pub mod universal_self_gluing_and_kuhn3_ic;

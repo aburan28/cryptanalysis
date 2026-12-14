@@ -845,6 +845,918 @@
         "AffineSpan.stable",
         "AffineSpan.obstruction"
       ]
+    },
+    "suite/research/s4_blocks_20261213/MonomialBlocks.lean": {
+      "sha256": "bf7a8c2fa474a9def97fa75103c94a05c942def0de5ac66186439fd6bc6b8b2c",
+      "project_inputs": {
+        "suite/research/s4_blocks_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_blocks_20261213/lakefile.toml": "082375a5ca4230712fb6bc81d7aa9d594cc0d8c83280702aa7aae7809187f550"
+      },
+      "requested": [
+        "MonomialBlocks.collapse",
+        "MonomialBlocks.shift",
+        "MonomialBlocks.rank"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "MonomialBlocks.collapse",
+        "MonomialBlocks.shift",
+        "MonomialBlocks.rank"
+      ]
+    },
+    "suite/research/s4_pair_20261213/PairLift.lean": {
+      "sha256": "b60fda74e962023bf9d61285bc87d130d6426c17efae85b67b63dddb2138d781",
+      "project_inputs": {
+        "suite/research/s4_pair_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_pair_20261213/lakefile.toml": "5a895eb0081657c2fbdd88bfde5d214cca991e7db2548863a35c24feb91151f4"
+      },
+      "requested": [
+        "PairLift.heads",
+        "PairLift.trim",
+        "PairLift.rank",
+        "PairLift.minima"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "PairLift.heads",
+        "PairLift.trim",
+        "PairLift.rank",
+        "PairLift.minima"
+      ]
+    },
+    "suite/research/s4_reduce_20261213/FilteredReduction.lean": {
+      "sha256": "5f68ac8c6c44e0be79bff7b55a6ed4170403cb0fc054e1c5173cb15aaafcde63",
+      "project_inputs": {
+        "suite/research/s4_reduce_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_reduce_20261213/lakefile.toml": "e2e345c43b0e3266708f023a88121824fd2bf21927457a2617649d2b368b1027"
+      },
+      "requested": [
+        "FilteredReduction.coalesce",
+        "FilteredReduction.extendForm",
+        "FilteredReduction.quotient"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FilteredReduction.coalesce",
+        "FilteredReduction.extendForm",
+        "FilteredReduction.quotient"
+      ]
+    },
+    "suite/research/s4_widepair_20261213/WidePair.lean": {
+      "sha256": "fe2952d609cf46b899be06f7b58490271b91bc9a0e6cf18305171114469743b8",
+      "project_inputs": {
+        "suite/research/s4_widepair_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_widepair_20261213/lakefile.toml": "59542b369650802ebd8d598d3d72cbb7a73544f97f66f592209e2ae16d437a0a"
+      },
+      "requested": [
+        "WidePair.liftSpan",
+        "WidePair.restrictEval",
+        "WidePair.ordered",
+        "WidePair.minima",
+        "WidePair.degreeGap"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "WidePair.liftSpan",
+        "WidePair.restrictEval",
+        "WidePair.ordered",
+        "WidePair.minima",
+        "WidePair.degreeGap"
+      ]
+    },
+    "suite/research/s4_homogeneous_20261213/Homogeneous.lean": {
+      "sha256": "a95ba0600478eace9c3d533b173637abb6993322810d9a2173f391add2e30ffd",
+      "project_inputs": {
+        "suite/research/s4_homogeneous_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_homogeneous_20261213/lakefile.toml": "a0d1e2146377693c89f4a6c8d77ab6d93016dfef3d3aad77fb3d836718f79ad8"
+      },
+      "requested": [
+        "Homogeneous.layer",
+        "Homogeneous.quotient",
+        "Homogeneous.enumeration",
+        "Homogeneous.profile"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Homogeneous.layer",
+        "Homogeneous.quotient",
+        "Homogeneous.enumeration",
+        "Homogeneous.profile"
+      ]
+    },
+    "suite/research/s4_allsets_20261213/AllSets.lean": {
+      "sha256": "1a681dde1571acc94026260e380328dc4986d74461019bb5b0f3aee782941429",
+      "project_inputs": {
+        "suite/research/s4_allsets_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_allsets_20261213/lakefile.toml": "d6787bd4eb534d0fa089bc99ce4d71805d60bb7b457365fa449d11472877f5aa"
+      },
+      "requested": [
+        "AllSets.restriction",
+        "AllSets.diagonal",
+        "AllSets.ranks",
+        "AllSets.minima"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "AllSets.restriction",
+        "AllSets.diagonal",
+        "AllSets.ranks",
+        "AllSets.minima"
+      ]
+    },
+    "suite/research/s4_associators_20261213/Associators.lean": {
+      "sha256": "036effe2d4ad5cb27682e7e9f56515610e9d8f5c6488cd5060427791424dfa29",
+      "project_inputs": {
+        "suite/research/s4_associators_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_associators_20261213/lakefile.toml": "fcd3ab16cca8ec1e18fe139dbac09109770be84ae916a56018aff1d879bf32f1"
+      },
+      "requested": [
+        "Associators.recover",
+        "Associators.cycle",
+        "Associators.unitCase",
+        "Associators.single"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Associators.recover",
+        "Associators.cycle",
+        "Associators.unitCase",
+        "Associators.single"
+      ]
+    },
+    "suite/research/s4_powergrid_20261213/PowerGrid.lean": {
+      "sha256": "13a557b95c818fd735a62f2a98703a9d0e9556e9c18cf6c76720d915944d1bb5",
+      "project_inputs": {
+        "suite/research/s4_powergrid_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_powergrid_20261213/lakefile.toml": "6f08cee6a5d7093a986fcbaf1db27c527f7b5149aee4d7577500b98e8c110bad"
+      },
+      "requested": [
+        "PowerGrid.invariantProduct",
+        "PowerGrid.normalStep",
+        "PowerGrid.sameNormal"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "PowerGrid.invariantProduct",
+        "PowerGrid.normalStep",
+        "PowerGrid.sameNormal"
+      ]
+    },
+    "suite/research/s4_factorgrid_20261213/FactorGrid.lean": {
+      "sha256": "dde8e11368174d1e1624c156b0fd2465e417491fe6dd5e0182402067356a9322",
+      "project_inputs": {
+        "suite/research/s4_factorgrid_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_factorgrid_20261213/lakefile.toml": "bfac18eef749a59d6a30a1b84e4eb4f64dcd23e251192460ee57401fe1dea763"
+      },
+      "requested": [
+        "FactorGrid.productImage",
+        "FactorGrid.representative",
+        "FactorGrid.independent",
+        "FactorGrid.bound"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FactorGrid.productImage",
+        "FactorGrid.representative",
+        "FactorGrid.independent",
+        "FactorGrid.bound"
+      ]
+    },
+    "suite/research/s4_projection_20261214/Projection.lean": {
+      "sha256": "f397ee2dd8c7d86f6955484a295f53a169cf487f77b380b242d18b10d6b208df",
+      "project_inputs": {
+        "suite/research/s4_projection_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_projection_20261214/lakefile.toml": "7067688d2a686df3245d9b96cdc06f539dd8a45dea6fe3a2c31922f1fb167f6f"
+      },
+      "requested": [
+        "Projection.pairCode",
+        "Projection.merge",
+        "Projection.beforeAssembly"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Projection.pairCode",
+        "Projection.merge",
+        "Projection.beforeAssembly"
+      ]
+    },
+    "suite/research/s4_orbitbase_20261214/OrbitBase.lean": {
+      "sha256": "bb80d7e46a1471065362acc122afa55be01ecda39cafc8d9e79b0833ce62d69b",
+      "project_inputs": {
+        "suite/research/s4_orbitbase_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_orbitbase_20261214/lakefile.toml": "330f97dee6c1e0a9820f51db3cbdcfdc9e4b77e8ef4de5c96f6a19e012db2d70"
+      },
+      "requested": [
+        "OrbitBase.orbitCoordinates",
+        "OrbitBase.operator",
+        "OrbitBase.saturated",
+        "OrbitBase.sharp"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "OrbitBase.orbitCoordinates",
+        "OrbitBase.operator",
+        "OrbitBase.saturated",
+        "OrbitBase.sharp"
+      ]
+    },
+    "suite/research/multiset_arity_20261214/Arity.lean": {
+      "sha256": "126b4f001332e6004c27dcfe057983655403329884669afaedbf9f2f550a7c29",
+      "project_inputs": {
+        "suite/research/multiset_arity_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_arity_20261214/lakefile.toml": "b390c0ffde8436961008fc2dab6a93d8c741c4d4a508dc7a8b4daa502c58c942"
+      },
+      "requested": [
+        "MultisetArity.simultaneous",
+        "MultisetArity.binaryUnit",
+        "MultisetArity.unarySingleton",
+        "MultisetArity.slots",
+        "MultisetArity.obstruction"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "MultisetArity.simultaneous",
+        "MultisetArity.binaryUnit",
+        "MultisetArity.unarySingleton",
+        "MultisetArity.slots",
+        "MultisetArity.obstruction"
+      ]
+    },
+    "suite/research/multiset_cubic_20261214/Cubic.lean": {
+      "sha256": "98c411f36f8fd9a47a57263f75450340fae2c51ca87433c65e99f765908531a3",
+      "project_inputs": {
+        "suite/research/multiset_cubic_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_cubic_20261214/lakefile.toml": "888d6f6109993816850a73240ff68cf95e127edacdaf4b7d64f967e647aad22f"
+      },
+      "requested": [
+        "CubicSpan.interpolate",
+        "CubicSpan.triangular",
+        "CubicSpan.monotone",
+        "CubicSpan.obstruction"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "CubicSpan.interpolate",
+        "CubicSpan.triangular",
+        "CubicSpan.monotone",
+        "CubicSpan.obstruction"
+      ]
+    },
+    "suite/research/multiset_budget_20261214/Budget.lean": {
+      "sha256": "9050aa698fdb12b70ea3be5227ca02d0ae9d2ae39206325b1a789726410e33be",
+      "project_inputs": {
+        "suite/research/multiset_budget_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_budget_20261214/lakefile.toml": "faaf09ed918201ba1fa6e8548164894e32bebbf8d59998173b7c4ddc0f20894d"
+      },
+      "requested": [
+        "Budget.reducePower",
+        "Budget.nodeZero",
+        "Budget.interpolate",
+        "Budget.obstruction"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Budget.reducePower",
+        "Budget.nodeZero",
+        "Budget.interpolate",
+        "Budget.obstruction"
+      ]
+    },
+    "suite/research/multiset_actions_20261214/Actions.lean": {
+      "sha256": "43d89c2cc36d56642c12a55368957bbbb69d164d6dffd3063e3ffd583882a8a4",
+      "project_inputs": {
+        "suite/research/multiset_actions_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_actions_20261214/lakefile.toml": "091dde2858a6aace6d3f1781ce1ee4de3e236440a01512cd2639124a1bd80552"
+      },
+      "requested": [
+        "Actions.propagate",
+        "Actions.principal",
+        "Actions.tight"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Actions.propagate",
+        "Actions.principal",
+        "Actions.tight"
+      ]
+    },
+    "suite/research/multiset_degree_20261214/Degree.lean": {
+      "sha256": "fd2a5ae3183c3b42c9fbd1e09a65c3658a00a19a6698622ad8f4d36a3cb52309",
+      "project_inputs": {
+        "suite/research/multiset_degree_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_degree_20261214/lakefile.toml": "2b26df7332bceb12d9b46430c6fd5b2881148748e01ee2c791a3eae375463b9e"
+      },
+      "requested": [
+        "Degree.productBound",
+        "Degree.absorb",
+        "Degree.sumBound"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Degree.productBound",
+        "Degree.absorb",
+        "Degree.sumBound"
+      ]
+    },
+    "suite/research/multiset_sparse_20261214/Sparse.lean": {
+      "sha256": "a629d652407bef9556d36202084a57428b82de69359d17cf0c35f8748459dbba",
+      "project_inputs": {
+        "suite/research/multiset_sparse_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_sparse_20261214/lakefile.toml": "9acb72fb5e89c3abed7e19035a02ece0246d8f5ff1a8899f43e180e92d9abb76"
+      },
+      "requested": [
+        "Sparse.transport",
+        "Sparse.change",
+        "Sparse.quadratic"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Sparse.transport",
+        "Sparse.change",
+        "Sparse.quadratic"
+      ]
+    },
+    "suite/research/multiset_nested_20261214/Nested.lean": {
+      "sha256": "a71658837957e7402ea6ccfe996bd23b60b54e465482ae3a3cf519277d94c8d3",
+      "project_inputs": {
+        "suite/research/multiset_nested_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_nested_20261214/lakefile.toml": "65a7da5cc6dd26c724e41a98df128cd63cc796587164d1306d5360c2eed55aa2"
+      },
+      "requested": [
+        "Nested.enumerate",
+        "Nested.uniqueList",
+        "Nested.square",
+        "Nested.noCubic"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Nested.enumerate",
+        "Nested.uniqueList",
+        "Nested.square",
+        "Nested.noCubic"
+      ]
+    },
+    "suite/research/multiset_seven_20261214/Seven.lean": {
+      "sha256": "f0927cd85c1b91da062df2dbec1bd0b49cf93fda92610bf36ac6733432362e3e",
+      "project_inputs": {
+        "suite/research/multiset_seven_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_20261214/lakefile.toml": "8fde4eb8767cb10e9bd099be47c9e19550dfd04dd1d6b024a3914e48fc82af20"
+      },
+      "requested": [
+        "Seven.growth",
+        "Seven.inherited",
+        "Seven.square",
+        "Seven.fifth"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Seven.growth",
+        "Seven.inherited",
+        "Seven.square",
+        "Seven.fifth"
+      ]
+    },
+    "suite/research/multiset_frontier_20261214/Frontier.lean": {
+      "sha256": "85fe9caae2de2d31e8853af9ecd05d74d8b0f0cfbe6f0fcc6596b1786499ff5c",
+      "project_inputs": {
+        "suite/research/multiset_frontier_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_frontier_20261214/lakefile.toml": "9f8d369cabde80992414292de8fe17c8e1801f4628cd93aa692af075aae0194c"
+      },
+      "requested": [
+        "Frontier.avoidLine",
+        "Frontier.simultaneous"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Frontier.avoidLine",
+        "Frontier.simultaneous"
+      ]
+    },
+    "suite/research/multiset_relations_20261214/Relations.lean": {
+      "sha256": "54a9df64a114f4b99918e581f585d0809b8e8806ac5cd227ec180d76ea272dbe",
+      "project_inputs": {
+        "suite/research/multiset_relations_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_relations_20261214/lakefile.toml": "23bb01632c8e13a553888291bc05576d591baa721c0b359c86c6037d95cd44af"
+      },
+      "requested": [
+        "Relations.count",
+        "Relations.bound",
+        "Relations.bucket"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Relations.count",
+        "Relations.bound",
+        "Relations.bucket"
+      ]
+    },
+    "suite/research/multiset_rewrites_20261214/Rewrites.lean": {
+      "sha256": "49d6e45f7e6ccbb29e5c6450ffbc695433a56080ab1a70f1a0919352f7950062",
+      "project_inputs": {
+        "suite/research/multiset_rewrites_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_rewrites_20261214/lakefile.toml": "d1cdae9d9f1952dc75f95b2c7c65d530b6b09f54b8cfaae57d42409ce82fb973"
+      },
+      "requested": [
+        "Rewrites.step",
+        "Rewrites.optimal"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Rewrites.step",
+        "Rewrites.optimal"
+      ]
+    },
+    "suite/research/multiset_indicators_20261214/Indicators.lean": {
+      "sha256": "b946bb52756de908249274db92aa365fa2b60bdd4936c91640670c9e25ae7c46",
+      "project_inputs": {
+        "suite/research/multiset_indicators_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_indicators_20261214/lakefile.toml": "a25c50b9db33105d2662f4d697c55ac3aaab3dbca746a4122ef06f084321937a"
+      },
+      "requested": [
+        "Indicators.product",
+        "Indicators.disjoint",
+        "Indicators.lower"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Indicators.product",
+        "Indicators.disjoint",
+        "Indicators.lower"
+      ]
+    },
+    "suite/research/multiset_localized_20261214/Localized.lean": {
+      "sha256": "b844cb60af83bfb9d2bfc7415abd08a9c2b0effd959b5bbcd3706241c2ffa92f",
+      "project_inputs": {
+        "suite/research/multiset_localized_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_localized_20261214/lakefile.toml": "250ebcb2d04e73d4027e9c3fd8462d3a4e7ac2d7bd1fe49fda1da6271ae406c2"
+      },
+      "requested": [
+        "Localized.recover",
+        "Localized.reconstruct",
+        "Localized.necessary"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Localized.recover",
+        "Localized.reconstruct",
+        "Localized.necessary"
+      ]
+    },
+    "suite/research/multiset_ambient_20261214/Ambient.lean": {
+      "sha256": "3eb6d0ac49178143d6013d8f7e74c5c3f5b4d9847765e1d7bf214a0a00dbf4da",
+      "project_inputs": {
+        "suite/research/multiset_ambient_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_ambient_20261214/lakefile.toml": "8912e8936ce622dddaf0066329bedcfce2fff56632e6d46eeb512eaa39d636c9"
+      },
+      "requested": [
+        "Ambient.width",
+        "Ambient.degree",
+        "Ambient.detects",
+        "Ambient.impose"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Ambient.width",
+        "Ambient.degree",
+        "Ambient.detects",
+        "Ambient.impose"
+      ]
+    },
+    "suite/research/multiset_falls_20261214/Falls.lean": {
+      "sha256": "021eed828c0b29b591763fca6c20269506f8c8d99c9f269cac61f999bc6af9f3",
+      "project_inputs": {
+        "suite/research/multiset_falls_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_falls_20261214/lakefile.toml": "e7d1933568776a18d925a0784323c93dccda065a3ee6ebae15115fd3f3ce6f41"
+      },
+      "requested": [
+        "Falls.iterate",
+        "Falls.sharp",
+        "Falls.exponent"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Falls.iterate",
+        "Falls.sharp",
+        "Falls.exponent"
+      ]
+    },
+    "suite/research/multiset_enrich_20261214/Enrich.lean": {
+      "sha256": "4c8c54cdba5de9196751425f505a5072484a1098b05f8c219cf2398fd998066d",
+      "project_inputs": {
+        "suite/research/multiset_enrich_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_enrich_20261214/lakefile.toml": "912eb691c29b10d1f8702620c8f299083195f9f124b9a08fecaef9acb96945ed"
+      },
+      "requested": [
+        "Enrich.sharp",
+        "Enrich.five",
+        "Enrich.four",
+        "Enrich.redundant"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Enrich.sharp",
+        "Enrich.five",
+        "Enrich.four",
+        "Enrich.redundant"
+      ]
+    },
+    "suite/research/multiset_quadratic_grid_20261214/QuadraticGrid.lean": {
+      "sha256": "4b0ac11c92e7477edd10340580b7cab5db4e4b6ac08aa942f4a9fe8ab72bc31b",
+      "project_inputs": {
+        "suite/research/multiset_quadratic_grid_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_quadratic_grid_20261214/lakefile.toml": "25d7984090fb12d9b188281a84086023e702f2821e9c6f76174e1d4392324049"
+      },
+      "requested": [
+        "QuadraticGrid.width",
+        "QuadraticGrid.degree",
+        "QuadraticGrid.sharp",
+        "QuadraticGrid.normalize"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "QuadraticGrid.width",
+        "QuadraticGrid.degree",
+        "QuadraticGrid.sharp",
+        "QuadraticGrid.normalize"
+      ]
+    },
+    "suite/research/multiset_affine_grid_20261214/AffineGrid.lean": {
+      "sha256": "36cd013cfc2011da05ccf606b813a9ea83a29ba093be26d420489a547e04b54e",
+      "project_inputs": {
+        "suite/research/multiset_affine_grid_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_affine_grid_20261214/lakefile.toml": "5a132783b7ee1cee2d191a32fcec386b4309acb6d0dd2bad4e74b12ab43027ae"
+      },
+      "requested": [
+        "AffineGrid.width",
+        "AffineGrid.degree",
+        "AffineGrid.singleton",
+        "AffineGrid.recover"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "AffineGrid.width",
+        "AffineGrid.degree",
+        "AffineGrid.singleton",
+        "AffineGrid.recover"
+      ]
+    },
+    "suite/research/multiset_grid_width_20261214/GridWidth.lean": {
+      "sha256": "b2339fbd7fa9182a7dab40f32401a58f408a4de36d1618a47dc93cb43ae1e221",
+      "project_inputs": {
+        "suite/research/multiset_grid_width_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_grid_width_20261214/lakefile.toml": "8a366547f9237346fa28512759b7f00c1850d45af2a04915c00efd9eb2c23e9b"
+      },
+      "requested": [
+        "GridWidth.band",
+        "GridWidth.frontier",
+        "GridWidth.obstruction"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridWidth.band",
+        "GridWidth.frontier",
+        "GridWidth.obstruction"
+      ]
+    },
+    "suite/research/multiset_grid_degree_20261214/GridDegree.lean": {
+      "sha256": "08454af0a5ac927269ff584b6e8247f5dad2473a73e783072d625cda51363c0f",
+      "project_inputs": {
+        "suite/research/multiset_grid_degree_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_grid_degree_20261214/lakefile.toml": "bc3145320371f26c4784534fe0125befa6ba3167ac84ab67f68ab758109a57dc"
+      },
+      "requested": [
+        "GridDegree.capacity_mono",
+        "GridDegree.lower",
+        "GridDegree.nested",
+        "GridDegree.independent"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridDegree.capacity_mono",
+        "GridDegree.lower",
+        "GridDegree.nested",
+        "GridDegree.independent"
+      ]
+    },
+    "suite/research/multiset_grid_generators_20261214/GridGenerators.lean": {
+      "sha256": "1d6bc99a0cbba1c9b1316a80cf0452402d80437931e5077712e9a0e0c2845ce3",
+      "project_inputs": {
+        "suite/research/multiset_grid_generators_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_grid_generators_20261214/lakefile.toml": "2629684aa9f1bd7f3d1924c1117d9dcbc3a405e0e9c8745e742e6c1c10d7b37a"
+      },
+      "requested": [
+        "GridGenerators.minimum",
+        "GridGenerators.nullities",
+        "GridGenerators.layer",
+        "GridGenerators.support"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "GridGenerators.minimum",
+        "GridGenerators.nullities",
+        "GridGenerators.layer",
+        "GridGenerators.support"
+      ]
+    },
+    "suite/research/multiset_seven_cuts_20261214/SevenCuts.lean": {
+      "sha256": "3412270935162559812de804c9afa1c5be3557e2103557b6ec7054e8b17bd524",
+      "project_inputs": {
+        "suite/research/multiset_seven_cuts_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_cuts_20261214/lakefile.toml": "de0a7837c070d0412f3952b8827f4ad20bfea9d2188905d31e21766e367fbd0f"
+      },
+      "requested": [
+        "SevenCuts.principal",
+        "SevenCuts.bound",
+        "SevenCuts.sharp",
+        "SevenCuts.cases_bound"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SevenCuts.principal",
+        "SevenCuts.bound",
+        "SevenCuts.sharp",
+        "SevenCuts.cases_bound"
+      ]
+    },
+    "suite/research/multiset_seven_five_20261214/SevenFive.lean": {
+      "sha256": "ec011f648e4e811dbdb55b13df02e40a0b132143d376862ece2293418d039bcb",
+      "project_inputs": {
+        "suite/research/multiset_seven_five_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_five_20261214/lakefile.toml": "c7948bed404622239260381d647a4bcc30cda965762c5bbd4ffc18d7641c0cc8"
+      },
+      "requested": [
+        "SevenFive.pair_injection",
+        "SevenFive.minimum",
+        "SevenFive.four_quadratics",
+        "SevenFive.exact_degree"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SevenFive.pair_injection",
+        "SevenFive.minimum",
+        "SevenFive.four_quadratics",
+        "SevenFive.exact_degree"
+      ]
+    },
+    "suite/research/multiset_seven_four_20261214/SevenFour.lean": {
+      "sha256": "e5275fc84d67b25eae00e4bb7bc0a60d7ed32e790b51a5d5cc6e9d3248468657",
+      "project_inputs": {
+        "suite/research/multiset_seven_four_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_four_20261214/lakefile.toml": "33129e71ade908a7d67fd8a20c80318006df951d628637188b787ff84b6202ad"
+      },
+      "requested": [
+        "SevenFour.small_fibers",
+        "SevenFour.unique_quadratic",
+        "SevenFour.no_quadratics",
+        "SevenFour.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SevenFour.small_fibers",
+        "SevenFour.unique_quadratic",
+        "SevenFour.no_quadratics",
+        "SevenFour.all_degrees"
+      ]
+    },
+    "suite/research/multiset_cubic_width_20261214/CubicWidth.lean": {
+      "sha256": "646d69ed7b6631e16439f87d8d6abd9eeb0678059300c30d228f9c1f50ab65da",
+      "project_inputs": {
+        "suite/research/multiset_cubic_width_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_cubic_width_20261214/lakefile.toml": "1fd288b30afd0778bd1c55d3796400779e18dbf790fefad08857780556c88aba"
+      },
+      "requested": [
+        "CubicWidth.least_width",
+        "CubicWidth.seven_limit",
+        "CubicWidth.exceptional",
+        "CubicWidth.price",
+        "CubicWidth.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "CubicWidth.least_width",
+        "CubicWidth.seven_limit",
+        "CubicWidth.exceptional",
+        "CubicWidth.price",
+        "CubicWidth.all_degrees"
+      ]
+    },
+    "suite/research/multiset_quad_only_20261214/QuadOnly.lean": {
+      "sha256": "ab691b65af61d3810b3299ba628517af6031ec515f1817486948f06434abe58e",
+      "project_inputs": {
+        "suite/research/multiset_quad_only_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_quad_only_20261214/lakefile.toml": "30864238e5cc3931617e25a02c6f4e90a45b1ae79db1b3b98805065a5553d535"
+      },
+      "requested": [
+        "QuadOnly.capacity",
+        "QuadOnly.least_width",
+        "QuadOnly.row_cost",
+        "QuadOnly.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "QuadOnly.capacity",
+        "QuadOnly.least_width",
+        "QuadOnly.row_cost",
+        "QuadOnly.all_degrees"
+      ]
+    },
+    "suite/research/multiset_reg_two_20261214/RegTwo.lean": {
+      "sha256": "9eb8f79a6c51edc7f205ae5ae848479c94538151895ab11d279edce5b22ff9b8",
+      "project_inputs": {
+        "suite/research/multiset_reg_two_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_reg_two_20261214/lakefile.toml": "197952ed4fe3df1f0975596cfc9e76ac6211bad335d04f6bea2a60efaa0877b5"
+      },
+      "requested": [
+        "RegTwo.minimal_width",
+        "RegTwo.minimal_rows",
+        "RegTwo.growth",
+        "RegTwo.prefix_bound",
+        "RegTwo.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "RegTwo.minimal_width",
+        "RegTwo.minimal_rows",
+        "RegTwo.growth",
+        "RegTwo.prefix_bound",
+        "RegTwo.all_degrees"
+      ]
+    },
+    "suite/research/multiset_sparse_two_20261214/SparseTwo.lean": {
+      "sha256": "7475eef384274291347f083c6ae67dd4b38e30b3260781eb8434e0f803e75bf3",
+      "project_inputs": {
+        "suite/research/multiset_sparse_two_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_sparse_two_20261214/lakefile.toml": "60a968c98d4a6bfb47fea77bce0581e85a9132de2e621120d7707833374d7163"
+      },
+      "requested": [
+        "SparseTwo.cost",
+        "SparseTwo.global",
+        "SparseTwo.minimum",
+        "SparseTwo.savings",
+        "SparseTwo.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SparseTwo.cost",
+        "SparseTwo.global",
+        "SparseTwo.minimum",
+        "SparseTwo.savings",
+        "SparseTwo.all_degrees"
+      ]
+    },
+    "suite/research/multiset_indicator_flag_20261214/IndicatorFlag.lean": {
+      "sha256": "2d63adf9c4a7fee9d2aad2827e3dcf6030d7d548f1c54f8f7f8e5761c69ea5ca",
+      "project_inputs": {
+        "suite/research/multiset_indicator_flag_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_indicator_flag_20261214/lakefile.toml": "3151ab0ab2764116c6222331442d28012b18a4415bc9302c2ea8ed6d8dfc361d"
+      },
+      "requested": [
+        "IndicatorFlag.shared_bound",
+        "IndicatorFlag.extra_forms",
+        "IndicatorFlag.line",
+        "IndicatorFlag.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "IndicatorFlag.shared_bound",
+        "IndicatorFlag.extra_forms",
+        "IndicatorFlag.line",
+        "IndicatorFlag.all_degrees"
+      ]
+    },
+    "suite/research/multiset_dictionary_20261214/Dictionary.lean": {
+      "sha256": "c36862c6b74de140a30652f607d9dd28e49e1d0bcf99314c1c3ec2af99c082fe",
+      "project_inputs": {
+        "suite/research/multiset_dictionary_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_dictionary_20261214/lakefile.toml": "0a7f4b715a1a204a778fb63cbf3a4505d3b1134a2ee440391ab2f88597570a06"
+      },
+      "requested": [
+        "Dictionary.shared_bound",
+        "Dictionary.dictionary_bound",
+        "Dictionary.large_overlap",
+        "Dictionary.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Dictionary.shared_bound",
+        "Dictionary.dictionary_bound",
+        "Dictionary.large_overlap",
+        "Dictionary.all_degrees"
+      ]
+    },
+    "suite/research/multiset_ten_20261214/DegreeTen.lean": {
+      "sha256": "5b309ef9d5ddd0feef36674e0721bc29f4b60b856161a38d0d42a8756fa537cc",
+      "project_inputs": {
+        "suite/research/multiset_ten_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_ten_20261214/lakefile.toml": "0b6aabfcc8284fbfebd6d4f249e97c47624bc453fafd2e9c687458749d18462e"
+      },
+      "requested": [
+        "DegreeTen.mandatory",
+        "DegreeTen.positive_masks",
+        "DegreeTen.full_scope",
+        "DegreeTen.budget",
+        "DegreeTen.impossible",
+        "DegreeTen.high_count"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "DegreeTen.mandatory",
+        "DegreeTen.positive_masks",
+        "DegreeTen.full_scope",
+        "DegreeTen.budget",
+        "DegreeTen.impossible",
+        "DegreeTen.high_count"
+      ]
+    },
+    "suite/research/multiset_scaled_20261214/Scaled.lean": {
+      "sha256": "5fc38710f59b2e0cae65eea1ba67069bba501e5d7f8d37e3d9aaad479dfb736b",
+      "project_inputs": {
+        "suite/research/multiset_scaled_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_scaled_20261214/lakefile.toml": "c83a9a80ecf9574f8f65102f9ed01dc7aafbb54b632c1ce0b9c78577e489439d"
+      },
+      "requested": [
+        "Scaled.shared_bound",
+        "Scaled.dictionary_bound",
+        "Scaled.large_overlap",
+        "Scaled.all_degrees",
+        "Scaled.forced"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Scaled.shared_bound",
+        "Scaled.dictionary_bound",
+        "Scaled.large_overlap",
+        "Scaled.all_degrees",
+        "Scaled.forced"
+      ]
+    },
+    "suite/research/multiset_packing_20261214/Packing.lean": {
+      "sha256": "04bdf851a9ea344ff2cade01d33ddfd0dce1ed79f79f90e9ccfc81d9602e14de",
+      "project_inputs": {
+        "suite/research/multiset_packing_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_packing_20261214/lakefile.toml": "93acbd4056951d223d8550eadbdb8a2e463a82630130e1c8915cb9bf383f24ed"
+      },
+      "requested": [
+        "Packing.charge",
+        "Packing.forced"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Packing.charge",
+        "Packing.forced"
+      ]
+    },
+    "suite/research/multiset_balance_20261214/Balance.lean": {
+      "sha256": "c0af361232c91d69e856be83b8a8e93194045d0f976d878e2ddd49d5c0dc70e5",
+      "project_inputs": {
+        "suite/research/multiset_balance_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_balance_20261214/lakefile.toml": "a1b7627f7c44c71ecd2e0a73789f94a6c2d393f2450b4bbbc36789482f8ae92b"
+      },
+      "requested": [
+        "Balance.charge",
+        "Balance.forced",
+        "Balance.lower"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Balance.charge",
+        "Balance.forced",
+        "Balance.lower"
+      ]
+    },
+    "suite/research/multiset_exchange_20261214/Exchange.lean": {
+      "sha256": "135015c18325e3413eae261bcd9c00146985e7fa90dea2eb3df117ac184430fb",
+      "project_inputs": {
+        "suite/research/multiset_exchange_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_exchange_20261214/lakefile.toml": "8c94a7aa70110c53acf269078459f1380968659979c860ed942c6efe719d9095"
+      },
+      "requested": [
+        "Exchange.preserves",
+        "Exchange.degree_needed"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Exchange.preserves",
+        "Exchange.degree_needed"
+      ]
+    },
+    "suite/research/multiset_deficit_20261214/Deficit.lean": {
+      "sha256": "13e5ab04b0c8c77209f9ac35b65bac9ccb5cba4bfd1ee4052d38975c3f4dd387",
+      "project_inputs": {
+        "suite/research/multiset_deficit_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_deficit_20261214/lakefile.toml": "5922bce7667802a07cdf2d0b5a990ed2596349fd4550b8949fc3a1014007c050"
+      },
+      "requested": [
+        "split",
+        "sum_bound",
+        "forced"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Deficit.split",
+        "Deficit.sum_bound",
+        "Deficit.forced"
+      ]
     }
   }
 }

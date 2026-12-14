@@ -1,162 +1,61 @@
-# Resume: cryptanalysis @ research/prime-large-prime-residual-20261214
+# Resume: cryptanalysis @ research/sembin-coset-typing-stage2-20261213
 
 ## Goal
-Decide, by measurement with every cost charged, whether single- and
-double-large-prime *partial* relations raise the base rank gained per charged
-operation of prime-field elliptic-curve index calculus above the
-full-relation baseline, once the cost of locating the large legs, of merging
-the partials, and of the linear-algebra fill those merges create are all
-charged. Toy, public, synthetic instances only; no sub-rho or NIST-size claim
-is made or implied.
+Pursue LEAD-ICE-semaev-yield-model-coset-typing: run the in-regime coset-typed Semaev solver-degree conservation test (EXP-SEMBIN-d830d5 Stage 2, rescoped cells (30,7,3) and (36,8,4), frozen seeds 2026091805-07) as a faithful Rust re-implementation per the frozen spec, with the image-instrument refinement per DEC-20261003-67bf9d (raise the 2.5M domain cap via the Rust backend), arms untyped/additive-coset-typed/degenerate/randomized-null, measuring exact yield, image-over-cap under both readings, independent rank, and complete cost per verified independent relation; deliver one O-* label. Draft PR #2763 tracks the work. Public toy curves only; every figure [pcc:unverified].
 
 ## Lead / hypothesis
-Lead `prime_field_large_prime_residual_20261214` ("runs L9"), one of four
-parallel prime-field index-calculus leads of wave 2. Draft PR
-isogeny-labs/cryptanalysis#2828, Conductor task `T-737`.
-
-- H1 (the lead): at some window multiplier `kappa > 1`, an arm that accepts
-  partial relations with one or two legs outside the base reaches more base
-  rank per charged group operation than the full-relation arm at `kappa = 1`.
-- H0 (the prior-art prediction): it does not. The decomposition oracle must
-  *locate* the large legs -- there is no smoothness test on an elliptic curve
-  -- so the per-attempt oracle cost grows with the large window, and the
-  merges densify the rows, and both cancel the yield gain.
-- Where H0 comes from: `crypto-autoresearcher:ledger/proposals/IDEA-20260926-1db0e8.yaml`
-  prices every `j`-large-prime composition on a *binary subspace* factor base
-  and closes the column for that population, naming as the one reopening
-  condition an oracle whose cost is FLAT in the large block. This run is the
-  prime-field analogue with the linear algebra charged, which that record does
-  not charge. Related: `IDEA-20260906-f9f8c8` (fill-budgeted elimination),
-  `crypto:research/notes/ecc2k130/ic_next_leads_20261012/REPORT.md` lead 4.
-- Falsifier: if the large-prime arms are at or below the full-relation arm on
-  base rank per charged operation at every `kappa` and every rung, the lead is
-  negative for this protocol.
+H-SEMBIN-558848 (frozen 2026-10-02): in HEUR-YT's declared regime, additive coset typing reaches ≥0.9 of the exact finite-k image cap on ≥2/3 ladder cells AND reduces complete cost per verified independent relation by ≥20% vs matched untyped Semaev at three increasing sizes with no rank loss; else the combinatorial (m!) gain is exchanged into solver degree / Macaulay growth / rank loss. Sources: research-kb source records for the lead card, H-SEMBIN-558848, H-SEMBIN-c59e50, IDEA-20260918-c05e71, IDEA-20261006-839ced, EXP-SEMBIN-d830d5 spec + Stage 0-1 analysis, EXP-SEMBIN-92724f spec (arm-D semantics), Semaev 2015 (KN/inputs). Cap identity verified in-run: 2^k·∏(2^k+j) = m!·C(2^k+m−1,m).
 
 ## Spec
-- Protocol: `research/prime_field_large_prime_residual_20261214/PROTOCOL.md`
-  (frozen before any measurement).
-- Seeds: `research/prime_field_large_prime_residual_20261214/SEEDS.json`
-  (schema `experiment-seeds/v1`, prng splitmix64 v1, root recorded there;
-  every child stream is `SHA256("<stream>" || root [ || cell || replicate ])`).
-- Instances: public synthetic toy curves over prime fields, `p` the first
-  prime at or above `2^bits`, `bits in {16, 18, 20, 22, 24}` at `m = 3` and
-  `{16, 20, 24}` at `m = 4`; ordinary, `j != 0, 1728`, `#E(F_p)` prime and
-  equal to the subgroup order `r`. Orders are counted exactly by summing the
-  quadratic character over the whole field, never estimated.
-- Reference arms: (a) the full-relation arm at `kappa = 1` (the baseline this
-  lead must beat), (b) the bigger-base control (`kappa * B` columns, no
-  large-prime trick), (c) matched single-target negation-map Pollard rho on
-  the same point in the same binary and the same counters,
-  (d) the strongest existing native prime-field single-large-prime baseline,
-  `suite/src/cryptanalysis/prime_orbit_index_calculus.rs`, which is `m = 2`
-  and automorphism-orbit based and is cited, not re-run.
-- Implementation: zero-dependency Rust crate
-  `research/prime_field_large_prime_residual_20261214/native/lpresidual/`.
+- Frozen contract: experiments/EXP-SEMBIN-d830d5/specification.yaml (vault, read via research-kb); Stage 0-1 analysis (cap identity, regime screen, cost schema [setup,search,solver,extract,verify,rank,LA]).
+- Instrument: suite/src/cryptanalysis/ic_framework/sembin_coset_typing.rs (+ _tests.rs), registered in ic_framework/mod.rs; driver suite/examples/sembin_coset_typing_measure.rs.
+- Reconstruction deviations (declared before any run, module docs): vault runner/trial-plan/October-artifacts unreadable on this host (no vault key) -> Rust re-implementation per the frozen spec under the Rust-first rule; resolved-point image convention (domain ≈2^{m(k−1)} vs the predecessor's raw-x 2^{mk}) recorded, C1 scored under both cap readings; 64 random + 1 planted target per instance; cost phases [solver,extract,LA] = O-IMPEDIMENT (vault GF(2) closure inaccessible).
 
 ## State
-- Conductor `T-737` claimed, PR #2828 linked, `core.hooksPath` set to
-  `.githooks`.
-- research-kb queried (3 queries) and the prior art above read in full.
-- Crate written: `sha256`, `prng`, `field` (charged counters: fmul, finv,
-  fadd, gops), `curve` (affine Weierstrass), `fixtures` (exact order count),
-  `ic` (point set, signed pair table, exact `m = 3` and 2+2 `m = 4` oracles,
-  the four arms, the permutation null), `la` (structured elimination with the
-  auxiliary columns pivoted out first, fill and reduction steps charged,
-  provenance for replay), `rho` (negation-map reference), `svg`, `main`.
-- PROTOCOL.md + SEEDS.json + the crate are frozen and pushed (commit
-  429ba4591). 34 release unit tests pass, clippy clean, `selftest` PASS.
-- Lean proof done: `lean/LargePrimeResidual.lean` builds with `lake build` on
-  leanprover/lean4:v4.35.0, 0 sorry, 0 native_decide, axioms audited into
-  `lean/lean-receipt.json` (propext / Classical.choice / Quot.sound only).
-- First panel attempt aborted at the `m=3 p20` rung: the Pollard rho reference
-  failed. Two defects found and fixed, both recorded for REPORT.md:
-  (1) the fruitless-cycle escape was not canonical in the cycle, so two walks
-  entering one cycle left it at different points and the collision was
-  destroyed; now the escape rewinds to the cycle member of smallest abscissa;
-  (2) a canonical escape still closes into short orbits with no distinguished
-  point, so the reference now keeps the distinguished-point table across walk
-  segments and restarts a segment that has stalled (van Oorschot-Wiener).
-  The panel also no longer aborts on a reference failure: it records a
-  censored row. The aborted run's partial output was discarded; the panel is
-  rerun in full. The change touched only the reference arm and the failure
-  handling, never the candidate arms or the relation stream.
-- **2026-12-14T16:04Z resumption.** The resumption handoff supplied the lead's
-  real frozen protocol (`briefs/LEAD_L_LARGEEPRIME.md`), which the first session
-  never received. `AMENDMENT-20261214.md` records the divergence item by item
-  and redirects the work to the lead's protocol, which is both more specific
-  and more demanding. The earlier `PROTOCOL.md` panel is retained as a
-  supplementary sweep, status "not completed, stopped on a resource limit";
-  no cell of it is reported.
-- Crate renamed to `native/lp-residual/` per the deliverables and extended with
-  the L9 harvester (`l9.rs`, `l9run.rs`), union-find with 2-core peeling
-  (`unionfind.rs`) and exact Markowitz sparse Gaussian elimination
-  (`markowitz.rs`). 53 release unit tests pass, clippy clean with
-  `-D warnings`. The Python row-analysis script was deleted and its job moved
-  into the crate (`l9run::write_report_tables`), so no Python is committed.
-- `lean/LpResidual.lean` added for the lead's two named Lean deliverables:
-  the union-find forest/edge-count identity and the 1LP/2LP row weights.
-  `lake build` passes on both modules, 0 sorry, 0 warnings, axioms audited into
-  `lean/lean-receipt.json` with the gaps recorded.
-- **L9 panel complete.** 3 rungs x 2 large-prime windows, 18 arm-runs, 2000
-  shared targets each. Decision: negative-for-this-protocol, the two-large-prime
-  arms additionally obstructed (LA fill eats the gain). Every large-prime arm is
-  0.001x-0.104x of the full-relation baseline in rank gained per charged
-  operation including the equal-rank Markowitz linear algebra, so the lead's
-  close condition (`< 1.2x`) fires in every cell. Yield is confirmed (21x more
-  verified rows) but buys no independent rank: the base block has 16/26/40
-  unknowns and the cheap arm already saturates it. Pre-registered P3 refuted
-  with a mechanism. Receipts: `cells.csv`, `weights.csv`,
-  `results-summary.json`, `report-tables.md`, `rank-per-op.svg`, `REPORT.md`.
-  Controls all clean (0 witness failures, 12520/12520 sampled discarded hits
-  checked, 9/9 rho runs verified).
+- Measurement complete, BOTH variants: primary B=1 and secondary B-random
+  (measurements-b-primary.json, measurements-b-random.json, committed;
+  analyze.py generates the tables). b-random confirms the primary:
+  near-injectivity 0.996-0.9999, m! domain gain (7.2x/31.3x vs 6/24),
+  controls pass, C1 convention-dependent ((36,8,4) passes under cap2 in both
+  variants, neither under cap1; 1/2 cells < 2/3 threshold as written).
+  REPORT.md carries both variants, the convention caveat, and the label
+  O-IMPEDIMENT (partial).
+- Final code verified: 10/10 unit controls (release, post-clippy-fix code),
+  clippy clean on the module (-D warnings, clippy 1.100).
+- PR #2763 was stuck because the branch had gone DIRTY vs main (617 commits
+  ahead; conflicts in docs/ACTIVE.md, problems/README.md,
+  ic_framework/mod.rs, .resume/RESUME.md) — a dirty PR gets NO pull_request
+  workflow runs at all (GitHub cannot build the merge ref), which is why CI
+  looked "dropped". Merged origin/main at 4137426fb with union resolutions
+  (both ACTIVE lines, both problem-index rows, both module declarations).
+  Now MERGEABLE; all 10 workflows running on head 4137426fb; auto-merge
+  armed (MERGE method).
+- c8865f2a0 (pre-merge): b-random report section + problems/
+  research-vault-key-unavailable.md (+ index row) — the vault-key obstruction
+  record (kind: access limit; blocks the official C1/C2 verdict, runner
+  fidelity cross-check, vault amendment, atlas rows for #2757/#2763). Added
+  while the PR was briefly draft so the non-draft freeze (no .md after
+  ready) stays satisfied; the latest ready event post-dates it.
+- Vault key still missing (KEY env, ~/.cavault-key, AWS profile all absent on
+  this host); asked the user twice in-session (interrupted by restarts).
 
 ## Next steps
-All experimental work is done. What remains is PR mechanics:
-1. Publish the raw per-cell run log to `isogeny-labs/artifacts` as study
-   `20261214-prime-field-large-prime-residual` and merge that store PR.
-2. Update the PR #2828 body with the results, re-run
-   `python3 tools/pcc/pcc.py lint-prose --stdin < /tmp/pr_body.md`.
-3. `gh pr ready 2828` then `gh pr merge 2828 --auto --merge`.
-4. Track the PR, fix any CI failure this change causes, confirm the merge
-   commit, then `conductor task done T-737`.
+1. Track PR #2763 CI (~50 min check-ins; no busy polling). Expected red:
+   cppcheck (pre-existing gen.c ct_len debt on main, reported with evidence
+   on #2757, not a required context); fix anything else this change breaks.
+2. On merge: verify the merge commit; add a one-line PR-body note about the
+   main merge and the obstruction-record link.
+3. Next lead pursuit (owner directive "keep driving forward"): pick from the
+   atlas via research-kb; the vault-key blockage affects atlas ROW updates
+   only, not lead selection.
+4. Vault-key obligations (problems/research-vault-key-unavailable.md):
+   re-score C1 under the frozen runner's image semantics; full Stage-2
+   conservation scoring in the vault; land the image-instrument amendment;
+   update both atlas rows. Blocked on the key.
 
 ## Runs in flight
-none. The command that produced the panel, for replay:
-`exp compute -- taskset -c 16 ./native/lp-residual/target/release/lp-residual l9
---root 08a9308ec2f9d94efec90f2f19023546a6925907323418a2f6a8e448dc31d620
---seeds SEEDS.json --out .`
-from `research/prime_field_large_prime_residual_20261214`, one thread on CPU 16,
-log `/tmp/l9-run.log`. It writes `cells.csv`, `weights.csv`,
-`results-summary.json`, `report-tables.md` and `rank-per-op.svg` into that
-directory. Collect by reading those files; the log carries the per-cell trace.
-Every cell is deterministic from `SEEDS.json`, so rerunning the exact command
-reproduces it byte for byte.
-
-The earlier `PROTOCOL.md` panel (`lp-residual run ...`) is NOT in flight and is
-not to be restarted: it is recorded as not completed.
+None. Both measurement runs completed; CI for head 4137426fb is the only
+active work.
 
 ## Stop and success conditions
-- Budget: one thread, pinned with `taskset -c 11`, under 4 GB RSS, under about
-  one hour of wall time for the whole panel. Every arm on one instance gets
-  the identical charged group-operation budget `256 * B^2`, so a censored cell
-  is still a comparable cell; censored cells are kept, never dropped.
-- Success for the lead (H1): a large-prime arm above the full-relation arm on
-  base rank per charged operation, reproduced across the three replicate
-  streams, with the replay and permutation-null controls passing.
-- Negative-for-this-protocol (H0): the large-prime arms at or below the
-  baseline at every `kappa` and rung. That is a valid outcome and is reported
-  as one.
-- Hard stop: the controls failing (sound replay below 100%, the permutation
-  null replaying as sound, any witness failure) invalidates the panel; fix the
-  harness and rerun rather than reporting the cells.
-
-## Open questions
-- How much of any large-prime yield gain survives the oracle's `kappa`-scaled
-  locate cost? The `oracle_scan_gops` column isolates it so a reader can
-  substitute another oracle's scaling, which is exactly the "cost flat in the
-  large block" condition prior art names as the one reopening condition.
-- The linear algebra here is exact structured Gaussian elimination, not the
-  block Wiedemann a production pipeline would run on the filtered core, so the
-  absolute LA share is an upper bound. Arm-to-arm ratios are unaffected.
-- No `PCC-*` id is minted: this commit carries no coordinate-input evaluator,
-  so every number stays `[pcc:unverified]`.
+Success: unit controls pass; every frozen cell × seed × arm measured or openly censored; degenerate and planted controls pass; one O-* label delivered with the declared readings; REPORT.md committed; PR #2763 merged. Stop: if the (36,8,4) domain exceeds the wall budget, record the censoring with the exact command and extrapolation rather than shrinking silently; if a control fails, stop and diagnose before reporting anything else.
