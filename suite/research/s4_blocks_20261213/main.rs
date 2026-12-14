@@ -63,6 +63,9 @@ fn main() {
         }
     }
     shifts.sort();
+    if !cfg!(initial) && !cfg!(greedy) {
+        shifts = vec![0, 1, 2, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+    }
     assert_eq!(shifts[0], 0);
     let mut emit = |tag: &str, key: usize, id: usize, s: usize, f: &Poly| {
         write!(out, "{tag} {key} {id} {s}").unwrap();
