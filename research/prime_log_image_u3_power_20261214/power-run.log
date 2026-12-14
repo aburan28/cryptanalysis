@@ -12,3 +12,5 @@ cell p4099/c0 beta=0.50 N=4027 size=64 p=4099 done in 181.2s (67843915776 butter
 cell p4099/c0 beta=0.60 N=4027 size=146 p=4099 done in 160.1s (44656754688 butterflies, 244583872 phase ops)
 cell p8191/c0 beta=0.40 N=8219 size=36 p=8191 done in 2441.6s (420395089920 butterflies, 123087744 phase ops)
 cell p8191/c0 beta=0.50 N=8219 size=90 p=8191 done in 2793.3s (638677155840 butterflies, 467496720 phase ops)
+cell p8191/c0 beta=0.60 N=8219 size=222 p=8191 done in 1144.1s (420395089920 butterflies, 759041088 phase ops)
+total sweep wall 7175.0s
