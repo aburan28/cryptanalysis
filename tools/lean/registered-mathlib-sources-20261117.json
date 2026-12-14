@@ -1175,6 +1175,26 @@
         "Sparse.change",
         "Sparse.quadratic"
       ]
+    },
+    "suite/research/multiset_nested_20261214/Nested.lean": {
+      "sha256": "a71658837957e7402ea6ccfe996bd23b60b54e465482ae3a3cf519277d94c8d3",
+      "project_inputs": {
+        "suite/research/multiset_nested_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_nested_20261214/lakefile.toml": "65a7da5cc6dd26c724e41a98df128cd63cc796587164d1306d5360c2eed55aa2"
+      },
+      "requested": [
+        "Nested.enumerate",
+        "Nested.uniqueList",
+        "Nested.square",
+        "Nested.noCubic"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Nested.enumerate",
+        "Nested.uniqueList",
+        "Nested.square",
+        "Nested.noCubic"
+      ]
     }
   }
 }
