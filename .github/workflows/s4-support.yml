@@ -38,3 +38,9 @@ jobs:
           "$RUNNER_TEMP/check" --exact supports --nocapture | tee "$RUNNER_TEMP/output"
           grep -E '^mask,|^[0-9]+,' "$RUNNER_TEMP/output" >"$RUNNER_TEMP/actual.csv"
           test "$(wc -l <"$RUNNER_TEMP/actual.csv")" = 892
+          cut -d, -f1-16 "$RUNNER_TEMP/actual.csv" | diff -u initial.csv -
+      - name: Check the pinned Lean implications
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" Support.lean | tee "$RUNNER_TEMP/axioms"

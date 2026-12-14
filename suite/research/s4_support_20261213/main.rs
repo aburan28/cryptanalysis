@@ -286,6 +286,18 @@ mod study {
                 .count(),
             l
         );
+        // Post-panel checks for a uniform construction after arbitrary independent omissions.
+        let mut low_products = copy(&target);
+        let mut middle = copy(&target);
+        for (i, r) in full.rows.iter().enumerate().filter(|(_, r)| !r.is_empty()) {
+            match deg(g.exps[i]) {
+                8 => add(g, &mut low_products, r),
+                9 => add(g, &mut middle, r),
+                _ => {}
+            }
+        }
+        let gain = low_products.rank - target.rank;
+        let mid = middle.rank - target.rank;
         let mut out = vec![
             mask.to_string(),
             t.to_string(),
@@ -326,11 +338,13 @@ mod study {
                 size.to_string(),
             ]);
         }
+        out.push(gain.to_string());
+        out.push(mid.to_string());
         println!("{}", out.join(","));
     }
     pub(super) fn panel() {
         println!(
-            "mask,t,low,zero,b12,o12,mask12,size12,b13,o13,mask13,size13,b14,o14,mask14,size14"
+            "mask,t,low,zero,b12,o12,mask12,size12,b13,o13,mask13,size13,b14,o14,mask14,size14,gain,mid"
         );
         let mut total = 0;
         for mask in 0u32..8192 {
