@@ -1833,6 +1833,26 @@
         "Completion.split",
         "Completion.upper"
       ]
+    },
+    "suite/research/multiset_nineteen_20261214/Nineteen.lean": {
+      "sha256": "0ef22f385578e46a82ec6326ec0ba3e383c7f93c637420afc6bd28e87071ce3e",
+      "project_inputs": {
+        "suite/research/multiset_nineteen_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_nineteen_20261214/lakefile.toml": "ec48abfa1b138730491d18ebbe96ce7dbcb724be2ed9ae6f3072ee24fc2ae613"
+      },
+      "requested": [
+        "remaining",
+        "residual",
+        "exclude",
+        "interval"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Nineteen.remaining",
+        "Nineteen.residual",
+        "Nineteen.exclude",
+        "Nineteen.interval"
+      ]
     }
   }
 }
