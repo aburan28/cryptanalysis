@@ -34,7 +34,11 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 26)
+        self.assertEqual(len(rows), 27)
+        eight = rows['suite/research/s4_eight_20261213/Eight.lean']
+        self.assertEqual(eight['native_names'], [
+            'Eight.sumBound', 'Eight.four', 'Eight.scarcity',
+        ])
         lift = rows['suite/research/s4_lift_20261213/Lift.lean']
         self.assertEqual(lift['native_names'], ['Lift.suffix', 'Lift.combine'])
         support = rows['suite/research/s4_support_20261213/Support.lean']
