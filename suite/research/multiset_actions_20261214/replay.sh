@@ -17,3 +17,6 @@ if [[ -n ${1:-} ]];then
     mkdir "$1"
     cp "$tmp"/*.jsonl "$tmp"/*.csv "$1/"
 fi
+diff -u outputs.sha256 "$tmp/digest"
+diff -u setup.csv "$tmp/setup.csv"
+diff -u costs.csv "$tmp/costs.csv"
