@@ -34,7 +34,8 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 76)
+        self.assertEqual(len(rows), 77)
+        self.assertEqual(rows['suite/research/multiset_grid_generators_20261214/GridGenerators.lean']['native_names'], ['GridGenerators.minimum', 'GridGenerators.nullities', 'GridGenerators.layer', 'GridGenerators.support'])
         self.assertEqual(rows['suite/research/multiset_grid_degree_20261214/GridDegree.lean']['native_names'], ['GridDegree.capacity_mono', 'GridDegree.lower', 'GridDegree.nested', 'GridDegree.independent'])
         self.assertEqual(rows['suite/research/multiset_grid_width_20261214/GridWidth.lean']['native_names'], ['GridWidth.band', 'GridWidth.frontier', 'GridWidth.obstruction'])
         self.assertEqual(rows['suite/research/multiset_affine_grid_20261214/AffineGrid.lean']['native_names'], ['AffineGrid.width', 'AffineGrid.degree', 'AffineGrid.singleton', 'AffineGrid.recover'])
