@@ -1021,6 +1021,24 @@
         "FactorGrid.independent",
         "FactorGrid.bound"
       ]
+    },
+    "suite/research/s4_projection_20261214/Projection.lean": {
+      "sha256": "f397ee2dd8c7d86f6955484a295f53a169cf487f77b380b242d18b10d6b208df",
+      "project_inputs": {
+        "suite/research/s4_projection_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_projection_20261214/lakefile.toml": "7067688d2a686df3245d9b96cdc06f539dd8a45dea6fe3a2c31922f1fb167f6f"
+      },
+      "requested": [
+        "Projection.pairCode",
+        "Projection.merge",
+        "Projection.beforeAssembly"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Projection.pairCode",
+        "Projection.merge",
+        "Projection.beforeAssembly"
+      ]
     }
   }
 }

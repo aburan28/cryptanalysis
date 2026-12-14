@@ -5,9 +5,12 @@ from pathlib import Path
 import sys
 import numpy as np
 from receipts import P,stats
+from comparison import compare
 
 sys.path.insert(0,str(P))
-from verify import partition, expansion, H, sweep, read, nnz
+import runpy
+verifier=runpy.run_path(str(P/"verify.py"))
+partition,expansion,H,sweep,read,nnz=(verifier[k] for k in "partition expansion H sweep read nnz".split())
 
 
 def reconstruct(path,mask):
@@ -79,7 +82,7 @@ def check(path,block):
     assert costs==parent
     if n<=1:
         assert not any(usage+list(project)+list(emit))
-        return
+        return (0,0,0,0)
     power=reconstruct(path.with_suffix('.cert'),mask)
     slots=np.array([sum(x*power[e] for e,x in p.items())%13 for p in block])
     chosen,inv,_=sweep(slots,n,True)
@@ -112,11 +115,18 @@ def check(path,block):
             result=(result+a*v)%13
         assert np.array_equal(result,out[r,:n])
     assert emit==(mul,add,0),(path,emit,mul,add)
+    return compare(rows,power,inv,inputs,emit,n)
 
 
 if __name__=='__main__':
     block,_=expansion(H/'block.txt')
     paths=sorted(Path(sys.argv[1]).glob('*.table'))
     assert len(paths)==47
-    for path in paths:check(path,block)
+    with (Path(sys.argv[1])/"comparison.csv").open("w") as f:
+        print("mask,t,copy_mul,copy_add,distinct_mul,distinct_add",file=f)
+        for path in paths:
+            m,t=map(int,path.stem.split("-"))
+            values=check(path,block)
+            if m==2**m.bit_count()-1 and t in (0,1,7):
+                print(m,t,*values,sep=",",file=f)
     print('Verified all 47 byte streams, local certificates, costs and logical payloads.')

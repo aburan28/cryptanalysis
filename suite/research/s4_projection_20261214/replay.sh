@@ -24,3 +24,4 @@ for item in 8191-5 8191-10 8191-12 4096-8 4097-4 5461-3 8187-2 7679-9;do
     "${compute[@]}" "$tmp/direct" "${item%-*}" "${item#*-}" "$p.table" "$p.cert" >"$p.stats"
 done
 "${compute[@]}" python3 verify_projection.py "$tmp"
+(cd "$tmp";cat comparison.csv;sha256sum comparison.csv)
