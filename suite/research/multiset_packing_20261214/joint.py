@@ -1,4 +1,4 @@
-"""Maximum properly colored packing of low supports missing at most one large fiber."""
+"""Select disjoint low and high supports as a starting point for completion."""
 from pin import *
 from ortools.sat.python import cp_model
 k,j,seed=map(int,sys.argv[2:5])
@@ -7,7 +7,7 @@ random.shuffle(low)
 z=len(low)
 def high():
     seen=set()
-    for f in ['high4-128','high512-128','high4-8']:
+    for f in ['high4-128','high512-128']:
         for line in (root/f).read_text().splitlines():
             s,*v=map(int,line.split())
             if sum(m[p] for p in v)!=s:continue
