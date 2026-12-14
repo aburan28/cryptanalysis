@@ -449,6 +449,22 @@
         "Direction.factor",
         "Direction.converse"
       ]
+    },
+    "suite/research/s4_extension_20261213/Extension.lean": {
+      "sha256": "b8e7153d515bd29f42ec9170c05cb4a89427e1fd9d6980ae1c2703919f5160f5",
+      "project_inputs": {
+        "suite/research/s4_extension_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_extension_20261213/lakefile.toml": "3fc959204a50e2c8663ee8a4369037a3b60ac8550a0ff5f452d32d4534f03193"
+      },
+      "requested": [
+        "Extension.capacity",
+        "Extension.packing"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Extension.capacity",
+        "Extension.packing"
+      ]
     }
   }
 }

@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Bound the rows needed to reach S₄ regularity w−2 (Codex, started 2026-12-13, branch research/s4-extension-20261213, PR #2797)
 - [x] Classify projective obstructions and test one extra polynomial row (Codex, started 2026-12-13, branch research/s4-direction-20261213, PR #2793)
 - [x] Characterize the first S₄ multiplier collision near width twelve (Codex, started 2026-12-13, branch research/s4-collision-20261213, PR #2781)
 - [x] Formalize Clifford–Riemann–Roch / Frey–Kani curve-gluing conservation, universal order-3 Frobenius `(2,2)`-self-gluing across all five NIST prime curves, and Galois-twisted Ciani genus-3 plane-quartic Weil descent in Lean 4.36.0 (`GluingConservationPureIC`, `4` modules, `28` primary / `41` kernel-audited declarations, `0 sorryAx`, `0 native_decide`, wired into `CORE_LEAN_PROJECTS`), paired with zero-dependency Pure-Rust crate `crates/gluing-pure-ic` (`6/6` release unit tests, 256-bit NIST P-256 live cross-check, 7-prime `p <= 10007` 3-arm 0-LP & 5-prime 1-LP ladders, `ICM-23` degree-3 Chebyshev–Kuhn cover, `ICM-24`/`ICM-25` Vélu 3/5-isogeny neighbor route, `ICM-27` Prym negative control, `m = 2` `F_{q^2} -> F_q` `q <= 251` and `m = 3` `F_{q^3} -> F_q` Ciani `q <= 43` Weil-descent Pure-IC ladders, `42/42` `protocolctl.py validate-run` records across `r0..r2`) (Antigravity, started 2026-12-10, completed 2026-12-13, branch agy/gluing-conservation-lean4-pure-ic-20261210, PR #2786) [pcc:unverified]
