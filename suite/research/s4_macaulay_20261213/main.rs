@@ -24,8 +24,9 @@ struct Echelon {
 }
 impl Echelon {
     // High pivots. A missing pivot gives a unit vector in the complement.
+    // At fixed degree the least sorted index word has the largest exponent tuple.
     fn insert(&mut self, mut v: BTreeMap<Mon, i32>) {
-        while let Some((key, &t)) = v.last_key_value() {
+        while let Some((key, &t)) = v.first_key_value() {
             if let Some(p) = self.rows.get(key) {
                 for (m, a) in p {
                     let z = (v.get(m).copied().unwrap_or(0) - t * a).rem_euclid(13);
