@@ -150,29 +150,34 @@ void add_cnf_clause(CaDiCaL::Solver &solver, const std::vector<int> &clause) {
 }
 
 // Sinz sequential exactly-one for one window's selectors (same construction
-// as the landed oracle's sinz_exactly_one and the Rust truth module).
-void add_sinz(CaDiCaL::Solver &solver, const Layout &layout, size_t w,
-              long &static_clauses) {
+// as the landed oracle's sinz_exactly_one and the Rust truth module), as
+// clause vectors (also used for the extended-CNF dump).
+std::vector<std::vector<int>> sinz_clauses(const Layout &layout, size_t w) {
     const auto &sel = layout.sel[w];
     const auto &aux = layout.aux[w];
     size_t n = sel.size();
+    std::vector<std::vector<int>> clauses;
     std::vector<int> at_least_one;
     for (int v : sel) at_least_one.push_back(v);
-    add_cnf_clause(solver, at_least_one);
-    ++static_clauses;
-    if (n == 1) return;
+    clauses.push_back(at_least_one);
+    if (n == 1) return clauses;
     for (size_t i = 0; i + 1 < n; ++i) {  // {-sel_i, aux_i}
-        add_cnf_clause(solver, {-static_cast<int>(sel[i]), static_cast<int>(aux[i])});
-        ++static_clauses;
+        clauses.push_back({-sel[i], aux[i]});
     }
     for (size_t i = 1; i + 1 < n; ++i) {  // {-aux_{i-1}, aux_i}, {-sel_{i+1}, -aux_i}
-        add_cnf_clause(solver, {-static_cast<int>(aux[i - 1]), static_cast<int>(aux[i])});
-        ++static_clauses;
-        add_cnf_clause(solver, {-static_cast<int>(sel[i + 1]), -static_cast<int>(aux[i])});
+        clauses.push_back({-aux[i - 1], aux[i]});
+        clauses.push_back({-sel[i + 1], -aux[i]});
+    }
+    clauses.push_back({-sel[n - 1], -aux[n - 2]});
+    return clauses;
+}
+
+void add_sinz(CaDiCaL::Solver &solver, const Layout &layout, size_t w,
+              long &static_clauses) {
+    for (const auto &clause : sinz_clauses(layout, w)) {
+        add_cnf_clause(solver, clause);
         ++static_clauses;
     }
-    add_cnf_clause(solver, {-static_cast<int>(sel[n - 1]), -static_cast<int>(aux[n - 2])});
-    ++static_clauses;
 }
 
 // ---------------------------------------------------------------------------
@@ -272,6 +277,17 @@ struct TrailTheory : CaDiCaL::ExternalPropagator {
     // Every emitted explanation clause is logged for the harness replay.
     std::vector<std::vector<int>> emitted_log;
 
+    // Structured theory-lemma log for the proof-log machinery: each entry
+    // carries the lemma kind and the emission parameters, so an independent
+    // checker can replay every justification against the fixture semantics.
+    struct LemmaRecord {
+        std::string kind;                   // "nonlift" | "combo" | "model-check"
+        int window = -1, candidate = -1;    // nonlift
+        PredicateInputs inputs;             // combo / model-check
+        std::vector<int> clause;
+    };
+    std::vector<LemmaRecord> lemma_log;
+
     std::set<std::pair<int, int>> emitted_nonlift;
     std::set<std::tuple<int, int, int, int, int, int, int>> emitted_combos;
 
@@ -290,8 +306,10 @@ struct TrailTheory : CaDiCaL::ExternalPropagator {
         return -1;
     }
 
-    void emit(const std::vector<int> &clause) {
+    void emit(const std::vector<int> &clause, LemmaRecord rec) {
+        rec.clause = clause;
         emitted_log.push_back(clause);
+        lemma_log.push_back(std::move(rec));
         pending.push_back(clause);
         ++clauses_emitted;
         explanation_literals += clause.size();
@@ -331,7 +349,11 @@ struct TrailTheory : CaDiCaL::ExternalPropagator {
             u64 c = predicate.field.curve_rhs(x);
             if (c == 0 || !predicate.field.is_square(c)) {
                 if (emitted_nonlift.insert({int(w), j}).second) {
-                    emit({-layout.sel[w][j]});
+                    LemmaRecord rec;
+                    rec.kind = "nonlift";
+                    rec.window = int(w);
+                    rec.candidate = j;
+                    emit({-layout.sel[w][j]}, std::move(rec));
                     ++nonlift_conflicts;
                 }
             }
@@ -343,7 +365,10 @@ struct TrailTheory : CaDiCaL::ExternalPropagator {
                                    in.signs[1], in.selected[2], in.signs[2], in.tsgn);
         if (!emitted_combos.insert(key).second) return;
         if (!predicate.evaluate(in)) {
-            emit(blocking_literals(in));
+            LemmaRecord rec;
+            rec.kind = "combo";
+            rec.inputs = in;
+            emit(blocking_literals(in), std::move(rec));
             ++combo_conflicts;
         }
     }
@@ -400,7 +425,12 @@ struct TrailTheory : CaDiCaL::ExternalPropagator {
         in.tsgn = values[layout.tsgn] > 0 ? 1 : 0;
         if (!in.complete() || !predicate.evaluate(in)) {
             ++rejected_models;
-            if (in.complete()) emit(blocking_literals_from_values(in, values));
+            if (in.complete()) {
+                LemmaRecord rec;
+                rec.kind = "model-check";
+                rec.inputs = in;
+                emit(blocking_literals_from_values(in, values), std::move(rec));
+            }
             return false;
         }
         return true;
@@ -452,6 +482,9 @@ struct Options {
     std::string models_out;
     std::string clauses_out;
     std::string map_out;
+    std::string proof_log;     // optional: CaDiCaL DRAT proof trace
+    std::string lemma_log;     // optional: structured theory-lemma JSONL
+    std::string extended_cnf;  // optional: skeleton + admitted lemmas (DIMACS)
     long model_cap = 100000;
     long conflict_cap = 20000000;
     long wall_cap = 300;
@@ -469,6 +502,9 @@ Options parse_args(int argc, char **argv) {
         else if (arg == "--models-out") o.models_out = next();
         else if (arg == "--clauses-out") o.clauses_out = next();
         else if (arg == "--map-out") o.map_out = next();
+        else if (arg == "--proof-log") o.proof_log = next();
+        else if (arg == "--lemma-log") o.lemma_log = next();
+        else if (arg == "--extended-cnf") o.extended_cnf = next();
         else if (arg == "--model-cap") o.model_cap = std::stol(next());
         else if (arg == "--conflict-cap") o.conflict_cap = std::stol(next());
         else if (arg == "--wall-cap") o.wall_cap = std::stol(next());
@@ -526,6 +562,51 @@ void write_lines(const std::string &path, const std::vector<std::string> &lines)
     for (const auto &l : lines) out << l << "\n";
 }
 
+// Structured theory-lemma log (JSONL): kind + emission parameters + clause.
+void write_lemma_log(const std::string &path,
+                     const std::vector<TrailTheory::LemmaRecord> &log) {
+    std::ofstream out(path);
+    fp::require(bool(out), "lemma log not writable: " + path);
+    for (const auto &rec : log) {
+        out << "{\"kind\":\"" << rec.kind << "\"";
+        if (rec.kind == "nonlift") {
+            out << ",\"window\":" << rec.window
+                << ",\"candidate\":" << rec.candidate;
+        } else {
+            out << ",\"selected\":[" << rec.inputs.selected[0] << ","
+                << rec.inputs.selected[1] << "," << rec.inputs.selected[2] << "]"
+                << ",\"signs\":[" << rec.inputs.signs[0] << ","
+                << rec.inputs.signs[1] << "," << rec.inputs.signs[2] << "]"
+                << ",\"tsgn\":" << rec.inputs.tsgn;
+        }
+        out << ",\"clause\":[";
+        for (size_t i = 0; i < rec.clause.size(); ++i) {
+            if (i) out << ",";
+            out << rec.clause[i];
+        }
+        out << "]}" << "\n";
+    }
+}
+
+// The exact extended formula the solver worked on: Sinz skeleton + every
+// admitted theory lemma (DIMACS, for cadical --checkproof).
+void write_extended_cnf(const std::string &path, const Layout &layout,
+                        const std::vector<TrailTheory::LemmaRecord> &lemmas) {
+    std::vector<std::vector<int>> all;
+    for (size_t w = 0; w < 3; ++w) {
+        auto cs = sinz_clauses(layout, w);
+        all.insert(all.end(), cs.begin(), cs.end());
+    }
+    for (const auto &rec : lemmas) all.push_back(rec.clause);
+    std::ofstream out(path);
+    fp::require(bool(out), "extended cnf not writable: " + path);
+    out << "p cnf " << layout.nvars << " " << all.size() << "\n";
+    for (const auto &clause : all) {
+        for (int lit : clause) out << lit << ' ';
+        out << "0\n";
+    }
+}
+
 }  // namespace
 
 int main(int argc, char **argv) {
@@ -547,6 +628,15 @@ int main(int argc, char **argv) {
 
         CaDiCaL::Solver solver;
         solver.set("quiet", 1);
+        // proof tracing must be enabled in CONFIGURING state (before any
+        // add/solve), per the CaDiCaL 3.0.1 trace_proof contract; text DRAT
+        // (F1c-precedent format, human-checkable) rather than the binary
+        // default
+        if (!options.proof_log.empty()) {
+            solver.set("binary", 0);
+            fp::require(solver.trace_proof(options.proof_log.c_str()),
+                        "trace_proof failed to open the proof file");
+        }
         long static_clauses = 0;
         add_sinz(solver, layout, 0, static_clauses);
         add_sinz(solver, layout, 1, static_clauses);
@@ -605,9 +695,16 @@ int main(int argc, char **argv) {
             add_cnf_clause(solver, block);
         }
         auto end = std::chrono::steady_clock::now();
+        if (!options.proof_log.empty()) {
+            solver.close_proof_trace(true);
+        }
 
         write_lines(options.clauses_out, clause_lines_from(theory.emitted_log));
         write_lines(options.models_out, model_lines);
+        if (!options.lemma_log.empty())
+            write_lemma_log(options.lemma_log, theory.lemma_log);
+        if (!options.extended_cnf.empty())
+            write_extended_cnf(options.extended_cnf, layout, theory.lemma_log);
 
         // variable map for the harness
         {
@@ -660,6 +757,10 @@ int main(int argc, char **argv) {
                   << ",\"model_checks\":" << theory.model_checks
                   << ",\"rejected_models\":" << theory.rejected_models
                   << ",\"decision_requests\":" << theory.decision_requests
+                  << ",\"proof_log\":" << (options.proof_log.empty() ? "null" : "\"" + options.proof_log + "\"")
+                  << ",\"lemma_log\":" << (options.lemma_log.empty() ? "null" : "\"" + options.lemma_log + "\"")
+                  << ",\"lemma_count\":" << theory.lemma_log.size()
+                  << ",\"extended_cnf\":" << (options.extended_cnf.empty() ? "null" : "\"" + options.extended_cnf + "\"")
                   << ",\"field_counts\":{\"add\":" << predicate.field.counts.add
                   << ",\"sub\":" << predicate.field.counts.sub
                   << ",\"mul\":" << predicate.field.counts.mul
