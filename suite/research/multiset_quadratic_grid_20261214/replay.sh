@@ -18,9 +18,11 @@ done
 "${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra reduce.cpp -o "$tmp/reduce"
 "${compute[@]}" "$tmp/reduce" "$d" emit 0
 "${compute[@]}" "$tmp/reduce" "$d" rank 0
-(cd "$d";sha256sum ambient.json map.bin constraints.json costs.csv rows.bin ranks.csv)
-awk -F, '$2>=14' "$d/ranks.csv"
+(cd "$d";sha256sum ambient.json map.bin constraints.json costs.csv rows.bin ranks.csv) | diff -u outputs.sha256 -
+"${build[@]}" g++ -std=c++17 -Wall -Wextra -O3 verify.cpp -o "$d/verify"
+"${compute[@]}" python3 -B test_quadratic_grid.py "$d"
+cat "$d/summary.csv"
 if [[ -n ${1:-} ]];then
     mkdir "$1"
-    cp "$d"/{ambient.json,map.bin,constraints.json,costs.csv,rows.bin,ranks.csv} "$1/"
+    cp "$d"/{ambient.json,map.bin,constraints.json,costs.csv,rows.bin,ranks.csv,summary.csv} "$1/"
 fi
