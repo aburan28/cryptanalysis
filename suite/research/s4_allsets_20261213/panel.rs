@@ -30,6 +30,11 @@ impl Layout {
         for x in start..13 {
             let m = mask | (1 << x);
             let rows = self.extend(prev, w, x as i32);
+            let mut direct = self.base(m);
+            for r in &mut direct {
+                r.sort_unstable();
+            }
+            assert!(rows == direct, "mask {m}");
             let lo = count(w - 1);
             let width = count(w) - lo;
             assert_eq!(rows.len(), width);
