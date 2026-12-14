@@ -42,6 +42,21 @@ to generate held-out cells.
   overlapping-window and out-of-range-word mutation controls all rejected;
   two independent runs deterministic; ASan/UBSan build clean. No held-out
   data, no exponent claims.
+- **Observed implementation evidence (2026-12-13, continuation lead 1):** the
+  typed canonical IR + seeded generator + disclosed census landed at
+  `suite/src/cryptanalysis/prime_fp_m3_ir.rs` (`ca-icx fp-m3-ir`) and
+  `experiments/prime-field-m3-cdclt-20261031/fp_trail_propagator/run_census.py`
+  (PR #2762). Typed IR: parse/type-check/byte-identical emit of the
+  `prime-field-m3-ir/v1` format bound to the protocol predicate (9/9 unit
+  tests incl. oracle-parity round-trip and malformed rejection). Generator:
+  SplitMix64, recorded dev seed manifest (protocol-hash derivation at
+  freeze), three semantic classes. Disclosed census: 3 primes x 3 classes x
+  2 instances = 18 instances, ALL agreeing with the independent exhaustive
+  ground truth (model sets under both target-sign expansions, explanation
+  soundness of up to 15,623 clauses per instance, completed UNSAT
+  enumeration, planted-witness membership); artifacts + seed manifests
+  committed under `fp_trail_propagator/census/`, summary in
+  `census_receipt.json`. No held-out data, no exponent claims.
 - **Observed source capability:** the Q1421 CaDiCaL 3.0.1 source remains an
   `F_{2^n}` API precedent only. Current inspected cvc5 finite-field source head
   `02f77af402b4be82f27e5cc00b86b265a90dea3d` returns no proof checker, so
@@ -82,14 +97,11 @@ The initial one-hot bundle has no admitted `s=15..27` continuation. Pursue two
 implementation leads in order:
 
 1. **Production `F_p` trail theory.** *Dev-scale trail theory landed
-   2026-12-13* (Q1421 lifecycle-shell port; landed fixture plus additional
-   small odd-prime-order fixtures p=11/p=61 driven through actual trail
-   assignments; every partial/full theory response compared with exhaustive
-   independent semantics; explanation/model/fixture mutation controls
-   rejected — evidence above). Remaining for this lead: the production typed
-   IR/generator with protocol-hash seeds and canonical bytes, and the checked
-   Boolean-plus-theory UNSAT proof-log machinery, driven through the same
-   fixture census once the generator exists.
+   2026-12-13 (PR #2756); typed IR + seeded generator + disclosed census
+   landed 2026-12-13 (PR #2762).* Remaining for this lead: the checked
+   Boolean-plus-theory UNSAT proof-log machinery and the freeze-time
+   production wiring (protocol-hash seed derivation replacing the recorded
+   dev seed, immutable held-out manifest, runtime/memory preflight).
 2. **Compact selector equivalence.** After the initial exporter exists, build a
    binary or lazy multi-valued selector that projects to the identical signed
    model set. Compare it with Sinz one-hot on every development cell, then
@@ -107,6 +119,9 @@ the representation ceiling and remains distinct from a solver-exponent result.
   production solver, certificate, exporter, accounting and analysis gaps remain.
 - 2026-12-13: dev-scale source-bound `F_p` trail propagator plus independent
   exhaustive verification landed (PR #2756; CaDiCaL 3.0.1 pin, three disclosed
-  fixtures, mutation controls, sanitizer-clean). The problem remains open for
-  the production typed IR/generator, canonical exporters, UNSAT proof logs,
-  stage instrumentation and frozen analysis/power gaps.
+  fixtures, mutation controls, sanitizer-clean).
+- 2026-12-13: typed canonical IR + seeded 3-class generator + disclosed
+  18-instance census landed (PR #2762; all instances agree with the
+  independent exhaustive ground truth). The problem remains open for the
+  UNSAT proof logs, canonical exporters, stage instrumentation and frozen
+  analysis/power gaps.

@@ -57,6 +57,18 @@ overlapping-window fixture, out-of-range-word fixture — plus the four
 instance-level mutations inside the ground-truth receipt); determinism of
 two independent runs; and that the theory was actually exercised.
 
+## Seeded development census (continuation lead 1)
+
+`run_census.py` drives the typed-IR generator (`ca-icx fp-m3-ir census`,
+module `suite/src/cryptanalysis/prime_fp_m3_ir.rs`) over the disclosed
+census: three development primes x three semantic classes (planted /
+natural / exact-UNSAT), two instances per cell, seed manifest recorded in
+each census directory. Per instance it checks model-set agreement under both
+target-sign expansions, explanation soundness, completed UNSAT enumeration,
+and planted-witness membership. The protocol is a draft: no frozen protocol
+hash, no held-out data; the dev seed derivation is recorded in the manifest
+and replaced by the protocol-hash derivation at freeze.
+
 ## Development fixtures (disclosed, not held-out)
 
 | prime | curve | order | windows | FP2 candidates | projected models |
