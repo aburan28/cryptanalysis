@@ -66,7 +66,7 @@ int main(int argc, char **argv)
                     break;
                 }
             }
-            if (!done) cerr << "no match " << t << " " << nq << endl;
+            assert(done);
         }
     }
     assert(raw.get() == EOF);

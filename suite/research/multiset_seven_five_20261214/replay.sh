@@ -27,3 +27,4 @@ grep '  common.json' "$prev/outputs.sha256" | (cd "$d";sha256sum -c -)
 "${build[@]}" g++ -std=c++17 -O3 "$parent/verify.cpp" -o "$d/graph"
 "${compute[@]}" python3 -B test_seven_five.py "$d"
 (cd "$d";sha256sum cuts.bin mixed.bin equations.json alternatives.json > outputs.sha256)
+for file in outputs.sha256 results.csv audit.csv search.csv mixed.csv equations.json alternatives.json;do diff -u "$file" "$d/$file";done

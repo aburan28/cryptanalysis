@@ -1477,6 +1477,26 @@
         "SevenCuts.sharp",
         "SevenCuts.cases_bound"
       ]
+    },
+    "suite/research/multiset_seven_five_20261214/SevenFive.lean": {
+      "sha256": "ec011f648e4e811dbdb55b13df02e40a0b132143d376862ece2293418d039bcb",
+      "project_inputs": {
+        "suite/research/multiset_seven_five_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_five_20261214/lakefile.toml": "c7948bed404622239260381d647a4bcc30cda965762c5bbd4ffc18d7641c0cc8"
+      },
+      "requested": [
+        "SevenFive.pair_injection",
+        "SevenFive.minimum",
+        "SevenFive.four_quadratics",
+        "SevenFive.exact_degree"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SevenFive.pair_injection",
+        "SevenFive.minimum",
+        "SevenFive.four_quadratics",
+        "SevenFive.exact_degree"
+      ]
     }
   }
 }
