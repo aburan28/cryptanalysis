@@ -2,6 +2,9 @@
 
 ## Active items
 - [x] Field-generic S₄ direction panel over F₂₃ at widths 14-15, with the F₁₃ replay control (OpenCode, started 2026-12-13, branch research/s4-direction23-20261213, PR #2826)
+- [x] Indicator frames for quadratic graphs (Codex, started 2026-12-14, branch research/multiset-indicators-20261214, PR #2860)
+- [x] Exact substitution costs on quadratic graphs (Codex, started 2026-12-14, branch research/multiset-rewrites-20261214, PR #2859)
+- [x] Sparse quadratic relations on fixed grids (Codex, started 2026-12-14, branch research/multiset-relations-20261214, PR #2858)
 - [x] Complete shared regularity frontier (Codex, started 2026-12-14, branch research/multiset-frontier-20261214, PR #2857)
 - [x] Seven shared lifts for regularity three (Codex, started 2026-12-14, branch research/multiset-seven-20261214, PR #2856)
 - [x] Nested optimal lifts for simultaneous regularity (Codex, started 2026-12-14, branch research/multiset-nested-20261214, PR #2855)
