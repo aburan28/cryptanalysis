@@ -1,4 +1,4 @@
-#![allow(unused_imports)]
+#![allow(unused_imports, dead_code)]
 include!("project.inc");
 fn main() {
     println!("code,mask,interpolation,cubic");
