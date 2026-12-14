@@ -16,7 +16,6 @@ for w in {1..13};do
     done
 done
 python3 receipts.py "$tmp"
-(cd "$tmp";sha256sum costs.csv) | diff -u outputs.sha256 -
 diff -u costs.csv "$tmp/costs.csv"
 ../s4_factorgrid_20261213/replay.sh "$tmp/old"
 for item in 8191-5 8191-10 8191-12 4096-8 4097-4 5461-3 8187-2 7679-9;do
@@ -24,4 +23,10 @@ for item in 8191-5 8191-10 8191-12 4096-8 4097-4 5461-3 8187-2 7679-9;do
     "${compute[@]}" "$tmp/direct" "${item%-*}" "${item#*-}" "$p.table" "$p.cert" >"$p.stats"
 done
 "${compute[@]}" python3 verify_projection.py "$tmp"
-(cd "$tmp";cat comparison.csv;sha256sum comparison.csv)
+(cd "$tmp";sha256sum costs.csv comparison.csv) | diff -u outputs.sha256 -
+diff -u comparison.csv "$tmp/comparison.csv"
+python3 test_projection.py
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/*.table "$tmp"/*.cert "$tmp"/*.stats "$tmp"/*.csv "$1/"
+fi
