@@ -923,6 +923,26 @@
         "WidePair.minima",
         "WidePair.degreeGap"
       ]
+    },
+    "suite/research/s4_homogeneous_20261213/Homogeneous.lean": {
+      "sha256": "a95ba0600478eace9c3d533b173637abb6993322810d9a2173f391add2e30ffd",
+      "project_inputs": {
+        "suite/research/s4_homogeneous_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_homogeneous_20261213/lakefile.toml": "a0d1e2146377693c89f4a6c8d77ab6d93016dfef3d3aad77fb3d836718f79ad8"
+      },
+      "requested": [
+        "Homogeneous.layer",
+        "Homogeneous.quotient",
+        "Homogeneous.enumeration",
+        "Homogeneous.profile"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Homogeneous.layer",
+        "Homogeneous.quotient",
+        "Homogeneous.enumeration",
+        "Homogeneous.profile"
+      ]
     }
   }
 }
