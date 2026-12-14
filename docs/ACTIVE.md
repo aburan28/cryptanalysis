@@ -2,6 +2,24 @@
 
 ## Active items
 - [x] Extend the S₄ direction panel to widths 14-15 (OpenCode, started 2026-12-13, branch research/s4-widepanel-20261213, PR #2812) — blocked at the construction: the F₁₃ Hasse grid caps at width 13; measured and recorded in problems/s4-hasse-grid-width-cap.md
+- [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
+- [x] Minimize nested S₄ coordinates by input (Codex, started 2026-12-13, branch research/s4-cascade-20261213, PR #2815)
+- [x] Test seven nested S₄ coordinates (Codex, started 2026-12-13, branch research/s4-nested-20261213, PR #2814)
+- [x] Select minimum S₄ coordinate counts from pivots (Codex, started 2026-12-13, branch research/s4-selector-20261213, PR #2813)
+- [x] Determine minimum S₄ coordinate count (Codex, started 2026-12-13, branch research/s4-fourth-20261213, PR #2811)
+- [x] Classify third S₄ coordinates (Codex, started 2026-12-13, branch research/s4-triple-20261213, PR #2810)
+- [x] Test two S₄ graph coordinates (Codex, started 2026-12-13, branch research/s4-double-20261213, PR #2809)
+- [x] Compare adaptive S₄ image construction (Codex, started 2026-12-13, branch research/s4-adaptive-20261213, PR #2808)
+- [x] Build S₄ graph relations symbolically (Codex, started 2026-12-13, branch research/s4-symbolic-20261213, PR #2807)
+- [x] Test a universal S₄ quadratic (Codex, started 2026-12-13, branch research/s4-universal-20261213, PR #2806)
+- [x] Certify the S₄ quadratic menu (Codex, started 2026-12-13, branch research/s4-menu-20261213, PR #2805)
+- [x] Test quadratic graph coordinates for S₄ (Codex, started 2026-12-13, branch research/s4-graph-20261213, PR #2804)
+- [x] Certify the width-11 S₄ interpolation floor (Codex, started 2026-12-13, branch research/s4-floor-20261213, PR #2803)
+- [x] Reach degree eight from the twelve S₄ rows (Codex, started 2026-12-13, branch research/s4-eight-20261213, PR #2802)
+- [x] Lift only twelve S₄ rows after truncated elimination (Codex, started 2026-12-13, branch research/s4-lift-20261213, PR #2801)
+- [x] Certify width-11 S₄ support independently of ordering (Codex, started 2026-12-13, branch research/s4-support-20261213, PR #2800)
+- [x] Certify first S₄ prefixes and test new grids (Codex, started 2026-12-13, branch research/s4-prefix-20261213, PR #2798)
+- [x] Bound the rows needed to reach S₄ regularity w−2 (Codex, started 2026-12-13, branch research/s4-extension-20261213, PR #2797)
 - [x] Classify projective obstructions and test one extra polynomial row (Codex, started 2026-12-13, branch research/s4-direction-20261213, PR #2793)
 - [x] Characterize the first S₄ multiplier collision near width twelve (Codex, started 2026-12-13, branch research/s4-collision-20261213, PR #2781)
 - [x] Formalize Clifford–Riemann–Roch / Frey–Kani curve-gluing conservation, universal order-3 Frobenius `(2,2)`-self-gluing across all five NIST prime curves, and Galois-twisted Ciani genus-3 plane-quartic Weil descent in Lean 4.36.0 (`GluingConservationPureIC`, `4` modules, `28` primary / `41` kernel-audited declarations, `0 sorryAx`, `0 native_decide`, wired into `CORE_LEAN_PROJECTS`), paired with zero-dependency Pure-Rust crate `crates/gluing-pure-ic` (`6/6` release unit tests, 256-bit NIST P-256 live cross-check, 7-prime `p <= 10007` 3-arm 0-LP & 5-prime 1-LP ladders, `ICM-23` degree-3 Chebyshev–Kuhn cover, `ICM-24`/`ICM-25` Vélu 3/5-isogeny neighbor route, `ICM-27` Prym negative control, `m = 2` `F_{q^2} -> F_q` `q <= 251` and `m = 3` `F_{q^3} -> F_q` Ciani `q <= 43` Weil-descent Pure-IC ladders, `42/42` `protocolctl.py validate-run` records across `r0..r2`) (Antigravity, started 2026-12-10, completed 2026-12-13, branch agy/gluing-conservation-lean4-pure-ic-20261210, PR #2786) [pcc:unverified]
