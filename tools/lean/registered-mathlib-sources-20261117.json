@@ -1793,6 +1793,24 @@
         "PrimeM4Ratchet.m4_shifted_reduction_group_identity",
         "PrimeM4Ratchet.window_reseeded_gray_budget_bound"
       ]
+    },
+    "suite/research/multiset_twenty_20261214/Twenty.lean": {
+      "sha256": "a2e38c04ceed3aa9a9c5805cc522a439ccca5a79726a384edacf986224b88c6e",
+      "project_inputs": {
+        "suite/research/multiset_twenty_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_twenty_20261214/lakefile.toml": "c35dba19dc9ceb359625c0731a88e0815ab8eec922fdf9e61514a0e3c4b63690"
+      },
+      "requested": [
+        "split",
+        "sum_bound",
+        "bounds"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Twenty.split",
+        "Twenty.sum_bound",
+        "Twenty.bounds"
+      ]
     }
   }
 }
