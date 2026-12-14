@@ -27,3 +27,6 @@ Eleven more succeeded with mixed code zero. For the twenty of
 dimension 52 use successive squares on slots 0..7, first unmodified
 then adding one unordered pair product from slots 0..5 to the last
 square in lex order, coefficient one. Stop on first success.
+
+For the last two try a correction earlier in the tower. Change
+A^2 to A^2+XY with X in A,B,C and Y in u,v,r in that order.
