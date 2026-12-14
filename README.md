@@ -2,6 +2,8 @@
 
 [OpenResearch setup and agent integration](docs/openresearch.md).
 
+Run `make aps-report` for the [Amadori timing study](tools/aps-report/README.md) or `make aps-test` to check its calculations.
+
 The native [prime-field auxiliary IC crate](crates/prime-field-auxiliary-ic/README.md)
 is available through the safe Rust bindings and `ca-ic auxiliary`, including a
 random-base and same-base direct controls, fixed-prefix relation collection, and an optional repository rho reference.
