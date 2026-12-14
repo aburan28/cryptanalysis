@@ -34,7 +34,11 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 36)
+        self.assertEqual(len(rows), 37)
+        selector = rows['suite/research/s4_selector_20261213/Selector.lean']
+        self.assertEqual(selector['native_names'], [
+            'Selector.upper', 'Selector.minimum', 'Selector.gap',
+        ])
         fourth = rows['suite/research/s4_fourth_20261213/FourthGraph.lean']
         self.assertEqual(fourth['native_names'], [
             'FourthGraph.floorBound', 'FourthGraph.obstruction', 'FourthGraph.fiber',

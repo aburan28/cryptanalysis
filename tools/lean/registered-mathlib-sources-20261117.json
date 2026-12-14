@@ -687,6 +687,24 @@
         "FourthGraph.obstruction",
         "FourthGraph.fiber"
       ]
+    },
+    "suite/research/s4_selector_20261213/Selector.lean": {
+      "sha256": "9cf8ba80bd3d17dff531ac9c8abd97c0ae44c5aabd82c7b61f211b18e0d6e2b2",
+      "project_inputs": {
+        "suite/research/s4_selector_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_selector_20261213/lakefile.toml": "e4d464ab1aa10ee9ff7869a7627ef9229e24d573f118573b5ef4d81353359edb"
+      },
+      "requested": [
+        "Selector.upper",
+        "Selector.minimum",
+        "Selector.gap"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Selector.upper",
+        "Selector.minimum",
+        "Selector.gap"
+      ]
     }
   }
 }
