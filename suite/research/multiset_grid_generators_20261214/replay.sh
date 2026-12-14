@@ -13,3 +13,5 @@ mkdir "$d"
 "${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra reduce.cpp -o "$tmp/reduce"
 "${compute[@]}" "$tmp/reduce" "$d" <"$tmp/columns" | tee "$d/profile.csv"
 (cd "$d";sha256sum *.bin *.sel > tables.sha256)
+"${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra verify.cpp -o "$d/verify"
+"${compute[@]}" python3 -B test_grid_generators.py "$d"
