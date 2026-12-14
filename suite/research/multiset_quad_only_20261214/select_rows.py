@@ -64,7 +64,10 @@ def search(t,n,w,cols,writer):
 
 def main(dest):
     pool = dict(zip(upto(3,12),map(packed,chunks(dest/'pool.bin')),strict=True))
-    forms = json.loads((parent/'equations.json').read_text())['forms']
+    forms, = [x['forms'] for x in json.loads(
+        Path('../multiset_grid_degree_20261214/witnesses.json').read_text()) if x['width']==7]
+    g = draw(3)
+    forms.extend([[next(g) for _ in range(k)] for k in (31,16,16)])
     g = draw(4)
     forms.extend([[next(g) for _ in range(31)] for _ in range(2)])
     spaces = {w:list(columns(forms[:w-3],pool,2)) for w in (8,10,12)}
