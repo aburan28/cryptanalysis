@@ -20,7 +20,7 @@ diff -u formulas.json "$tmp/formulas.json"
 cmp "$tmp/tables.json" "$tmp/fixed.json"
 "${compute[@]}" python3 -B test_degree.py "$tmp"
 diff -u costs.csv "$tmp/costs.csv"
-cat "$tmp/work.csv"
+diff -u work.csv "$tmp/work.csv"
 if [[ -n ${1:-} ]];then
     mkdir "$1"
     cp "$tmp"/*.json "$tmp"/*.csv "$1/"
