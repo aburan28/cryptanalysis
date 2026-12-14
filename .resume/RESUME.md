@@ -1,77 +1,35 @@
-# Resume: cryptanalysis @ claude/vibrant-wozniak-2z8nfx (symmetry-closure fragility)
+# Resume: cryptanalysis @ research/prime-m4-all16-shifted-ratchet-20261214
 
 ## Goal
-Decide whether an index-calculus symmetry fold is **brittle** (a small
-broken fraction costs disproportionately) or **exactly proportional**, so
-that lead design knows whether an approximately symmetric factor base is
-worth anything.  Task line: `docs/ACTIVE.md`, PR #2791.
+Advance prime-field ECDLP index-calculus relation solving and end-to-end coordinate-only DLP cost (`ic:prime-split-graph-secant-lane1`) in Stage-3 beyond PR #2755 and resolve PR #2795's inconclusive follow-up across four coupled tracks: (1) same-graph/same-walk A/B resolution of PR #2795 via Montgomery batch-inverted minority-sign shifted `qq-horner-pseudogcd` (`cq-shifted-batch-m3-all8`), (2) first algebraic arity-`m=4` (`S_5`) split-graph relation solver combining $\mathcal{L}(5\mathcal{O})$ Quartic-Quotient Horner (`qq4-horner-m4-same2`) and complete 16-sign decomposition (`m4-all16-pigeonhole-horner`), (3) `32`-step window-reseeded Gray-barycentric Frobenius split-graph setup scaling up to 14-bit `p = 16381` with zero full-field curve scans, and (4) coordinate-only `eval_point(E, G, Q)` cold `S` and `charged_field_ops` ratchet under `bench.record/v1`, backed by kernel-checked Lean 4 theorems. Draft PR #2822. Public toy curves only (`p <= 16381`). Every empirical figure `[pcc:unverified]`.
 
 ## Lead / hypothesis
-From `HMarcusWH/Riemann-Encabulator-2`, assessed in
-`isogeny-labs/workspace` PR #795
-(`docs/notes/riemann-encabulator-2-20261214/ASSESSMENT.md`): that
-repository pairs an exact linear reduction (ambient dimension
-268,435,456 to rank four) with the control that **one sign flip destroys
-it**.  Preregistered in the module docs:
-
-- **H0 (expected)** value is exactly proportional: `columns = n + 2b` and
-  the relations needed track `columns`.
-- **H1 (the transfer)** the fold is brittle: a small broken fraction
-  costs more than its share.
-- **Kill criterion**: a flat relations-per-column curve kills the lead.
+1. **Same-walk resolution of PR #2795 + Montgomery batch-inverted shifted `qq-horner-pseudogcd` (`LEAD-ICP-split-graph-secant-presentation`, `source:abae5c25dda31ef721a7d9e56490c7c3`):** PR #2795 tripped its P3 trial-drift falsifier because its walk and split-graphs differed from PR #2755. Running Montgomery-batch-inverted minority-sign shifted `qq-horner-pseudogcd` on PR #2755's exact split-graphs and walk stream yields `0.00%` trial drift while cutting hybrid end-to-end `charged_field_ops` by `> 140x-240x` `[pcc:unverified]`.
+2. **Arity `m = 4` (`S_5`, all 16 signs; `LEAD-ICP-generic-table-decomposition`, `source:f79857b34aaea8b63405d16c7cb8b427`):** In $\mathcal{L}(5\mathcal{O})$, `(x + u) y = (x - r)(v x + w) - s(r + u)` yields a monic degree-4 curve-intersection quotient $Q^{(4)}_{u,v,w}(T)$ with quadratic coefficients (`c_3 = 2u + r - v^2`, giving analytic `u`-elimination at `d=3`), while partitioning $\{\pm 1\}^4$ into `(4,0)/(0,4)/(3,1)/(1,3)` (10 branches -> 1-point batch shift + `cq-horner-m3-same2`) and `(2,2)` (6 branches -> precomputed same-sign pair batch shift + 1-branch `qq-horner-pseudogcd`) solves all 16 sign branches with zero F4 matrices `[pcc:unverified]`.
+3. **Window-reseeded (`W = 32`) Gray-barycentric Frobenius setup & Stage-3 `S` ratchet:** Reseeding the `d+1` non-2-torsion nodes every `32` Gray flips eliminates fixed-node stalls (`fresh-p173-d6`) and scales zero-scan setup to `p = 16381`, while tiered `m=2 -> m=3-all8 -> m=4-all16` probing lowers cold `S` on `probe-p4099-d5` and `probe-p16381-d6` `[pcc:unverified]`.
 
 ## Spec
-- Preregistration (arms, cells, seeds, kill criterion, why the arm is
-  matched and why it has power): module docs of
-  `suite/src/cryptanalysis/ic_framework/symmetry_fragility.rs` and the
-  "fragility arm" block of `.../cm_orbit.rs`.
-- Instrument: `cm_orbit_broken_factor_base` / `CmOrbitBrokenBase`
-  (withholds the orbit relation on a nested, seeded subset of orbits,
-  points unchanged) and `run_fragility_stream` (one shared ordered
-  relation stream replayed into every arm's column map).
-- Runner: `suite/examples/symmetry_fragility.rs`, five pinned `j = 0`
-  cells x three replicate streams.
-- Seed manifest: study `symmetry-fragility/v1`; broken-order stream
-  `broken_orbit_order(orbits, 1)` (splitmix64 Fisher-Yates, shared by
-  every arm so broken sets are nested); relation stream `(a, b)` from
-  `stream_seed` in {7, 8, 9} alone, never from the arm; instances
-  `find_j0_instance(bits, seed)` for (20,11), (24,5), (24,7), (28,3).
-- Sources checked: research-kb and ecdb MCP servers were **not
-  reachable** this session; the prior-art review is a capability map of
-  `/home/user/cryptanalysis` + `/home/user/crypto` only (recorded in the
-  note).  Treat novelty statements as unqualified until the KB is run.
+- Frozen protocol, predictions, and seed manifest:
+  - `research/prime_field_m4_ratchet_20261214/PROTOCOL.json`
+  - `research/prime_field_m4_ratchet_20261214/PREDICTIONS.md`
+  - `research/prime_field_m4_ratchet_20261214/SEEDS.json`
+- Planned native Rust module: `suite/src/cryptanalysis/prime_m4_ratchet.rs`, wired into `suite/src/cryptanalysis/mod.rs` and `ca-icx m4-ratchet` (`suite/src/cli/tools/icx.rs`), plus coordinate-only `research/prime_field_m4_ratchet_20261214/validation/eval_point.py`.
+- Planned Lean 4 proof: `research/prime_field_m4_ratchet_20261214/lean/PrimeM4Ratchet.lean` under `leanprover/lean4:v4.35.0-rc4`.
 
 ## State
-- Builder + harness land with 5 module tests, all passing; clippy clean
-  on both touched files.
-- Controls: `broken = 0` is byte-identical to `cm-orbit` (A/A);
-  `broken = n` is the unfolded baseline; the **positive control**
-  (`overfolded_factor_base`, two orbits wrongly merged) was detected in
-  **15/15** runs (0 correct), so the metric can see a damaged fold.
-- Sound arms: **87/87** pinned the target and **all recovered the
-  planted logarithm**, 0 inconsistent.
-- Measured outcome (medians over 3 replicates, ratio of measured to the
-  linear interpolation between the folded and unfolded endpoints):
-  - one logarithm (`relations_to_pin`): **19/19 below 1**, median
-    **0.756** -> sub-proportional, the fold is robust.
-  - all factor-base logarithms (`relations_to_full_rank`): **18/19 above
-    1**, median **1.340**, max 1.849 -> super-proportional.
-  - Both H0 and H1 refuted; the direction depends on which cost is meant.
-- `[pcc:unverified]`: no validator replay yet.
-
-## Deviations / blockers
-- **Resume checkpoint was written after the first two sweep runs, not
-  before** (AGENTS.md "Resume checkpoints in S3 before every run").
-  Recorded rather than hidden; the runs are reproducible from the frozen
-  seeds above.
-- research-kb / ecdb unavailable (above).
-- No `bench.record/v1`: this is a structural relation-count measurement
-  with no timing or speed claim, so no `benchmarks/` row is proposed.
+- Opened clean worktree `/home/adamburan/work/wt-prime-m4-ratchet-20261214` off `origin/main` (`8912237f9`), committed `docs/ACTIVE.md`, pushed branch, and opened draft PR #2822.
+- Frozen `PROTOCOL.json`, `SEEDS.json`, and `PREDICTIONS.md` prior to code or benchmark execution.
 
 ## Next steps
-1. Mechanism test: the extra cost should track the broken orbits the
-   pinning sub-system actually touches, not the number broken.
-2. The sparse / small-field regime (binary-field IC, F_2 linear algebra,
-   2-core and peeling), where a genuine threshold is plausible; this
-   prime-field panel cannot see one.
-3. Independent validator replay for a pcc claim id.
+1. Lint `PREDICTIONS.md`, commit frozen protocol/seeds/predictions, and push remote checkpoint (`./scripts/checkpoint.sh push && ./scripts/checkpoint.sh gate`).
+2. Formalize, kernel-audit, and register `PrimeM4Ratchet.lean` (`leanprover/lean4:v4.35.0-rc4`).
+3. Implement `prime_m4_ratchet.rs` + `ca-icx m4-ratchet` + `validation/eval_point.py`, pass `--release` unit tests, execute benchmark suite under `tools/benchrec.py`, render `REPORT.{md,svg,pdf}` (`< 64 KiB`), pass all pre-push gates, and track PR #2822 to merge.
+
+## Runs in flight
+None yet (pre-experiment protocol and checkpoint freeze).
+
+## Stop and success conditions
+- 100% bijection against exhaustive ground-truth signed triples (`m=3` all-8) and 4-tuples (`m=4` same-2 and all-16) with 0 witness discrepancies `[pcc:unverified]`.
+- `0.00%` walk-trial drift vs PR #2755 on `ic-stage3-hybrid-m2-m3shifted-samewalk` with `>= 140x` field-op reduction `[pcc:unverified]`.
+- Coordinate-only `eval_point(E, G, Q)` recovers `138/138` (`p=131`) and `16/16` (`p=1009, 4099, 16381`) scalars with lower cold `S` on `probe-p4099-d5` than PR #2755 (`1.5815`) `[pcc:unverified]`.
+- All Lean 4 proofs pass with 0 `sorry` and 0 custom axioms, and all pre-push and CI checks pass on PR #2822.
