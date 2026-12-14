@@ -1059,6 +1059,28 @@
         "OrbitBase.saturated",
         "OrbitBase.sharp"
       ]
+    },
+    "suite/research/multiset_arity_20261214/Arity.lean": {
+      "sha256": "126b4f001332e6004c27dcfe057983655403329884669afaedbf9f2f550a7c29",
+      "project_inputs": {
+        "suite/research/multiset_arity_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_arity_20261214/lakefile.toml": "b390c0ffde8436961008fc2dab6a93d8c741c4d4a508dc7a8b4daa502c58c942"
+      },
+      "requested": [
+        "MultisetArity.simultaneous",
+        "MultisetArity.binaryUnit",
+        "MultisetArity.unarySingleton",
+        "MultisetArity.slots",
+        "MultisetArity.obstruction"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "MultisetArity.simultaneous",
+        "MultisetArity.binaryUnit",
+        "MultisetArity.unarySingleton",
+        "MultisetArity.slots",
+        "MultisetArity.obstruction"
+      ]
     }
   }
 }

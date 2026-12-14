@@ -160,7 +160,49 @@ def panel():
     yield 9, 4, 15, 'mixed'
 
 
+def supplementary(root):
+    # Beyond the cost panel. All nine fibers of a repeated-exponent orbit
+    # with a non-prime coefficient, intersected with e4 = 0.
+    from itertools import combinations, permutations
+
+    def build(text):
+        return json.loads(subprocess.check_output([root/'plain'], input=(text+'\n').encode()))
+
+    f = Field(9)
+    nodes = [0, 1, 3, 4]
+    fibers = [[] for _ in range(9)]
+    for xs in multisets(nodes, 4):
+        if 0 not in xs:
+            continue
+        value = 0
+        for exps in set(permutations((0, 1, 2, 2))):
+            term = 4
+            for x, count in zip(xs, exps):
+                for _ in range(count):
+                    term = f.m[term][x]
+            value = f.a[value][term]
+        # Coefficients of the product of four linear factors.
+        e = [reduce(lambda a, b: f.a[a][b],
+                    (reduce(lambda a, b: f.m[a][b], t, 1) for t in combinations(xs, j)), 0)
+             for j in range(5)]
+        fibers[value].append(e)
+    assert sum(bool(g) for g in fibers) > 1
+    for c, pts in enumerate(fibers):
+        poly = '2,0,2,1,4' + (f';0,0,0,0,{f.neg[c]}' if c else '')
+        verify(f, 4, pts, *build(f'3 1,0 4 4,0,3,1 {poly} 1,1,1,1,1'))
+    for case in ['unit', 'free', 'both']:
+        f = Field(2)
+        nodes = [1] if case == 'free' else [0,1]
+        pts = list(f.solutions(nodes, 8, case))
+        verify(f, 8, pts, *build(request(f, 2, 8, nodes, case)))
+    for bad in ['2 0 0 0', '2 0 1 1,1', '2 0 1 0 0,2',
+                '2 0 2 0 0,1,1;1,0,1', '2 0,0 2 0']:
+        proc = subprocess.run([root/'plain'], input=(bad+'\n').encode(), capture_output=True)
+        assert proc.returncode and not proc.stdout
+
+
 def run(root):
+    supplementary(root)
     fields = {q: Field(q) for q in [2, 3, 4, 9]}
     rows = []
     inputs = []
