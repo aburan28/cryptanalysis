@@ -465,6 +465,22 @@
         "Extension.capacity",
         "Extension.packing"
       ]
+    },
+    "suite/research/s4_prefix_20261213/Prefix.lean": {
+      "sha256": "e76c7b3435409e979862327b5e094bb333b0d0b7e4f1230fc885f6375c5db33b",
+      "project_inputs": {
+        "suite/research/s4_prefix_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_prefix_20261213/lakefile.toml": "e2af44312af4be18d5ae3d4d5957eb5c83cc692b12012ea7a232c297292d597f"
+      },
+      "requested": [
+        "Prefix.first",
+        "Prefix.compact"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Prefix.first",
+        "Prefix.compact"
+      ]
     }
   }
 }
