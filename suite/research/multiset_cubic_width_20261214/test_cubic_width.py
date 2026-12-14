@@ -106,7 +106,7 @@ def audit(dest):
 
 
 class TestCubicWidth(unittest.TestCase):
-    def test_export(self):
+    def test_cubic_width(self):
         from tempfile import TemporaryDirectory
         with TemporaryDirectory() as tmp:
             dest = Path(tmp)
