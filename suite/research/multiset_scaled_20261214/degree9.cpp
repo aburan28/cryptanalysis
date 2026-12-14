@@ -70,7 +70,15 @@ int main(){
     enumerate(4131,4130,path,left);
     enumerate(3344,2320,path,right);
     long long count[3]={};
-    for(auto &a:left)for(auto &b:right)count[test(a,b)]++;
+    for(auto &a:left)for(auto &b:right){
+        int kind=test(a,b);
+        count[kind]++;
+        if(kind==2){
+            for(int p:a)cout<<p<<' ';
+            for(int p:b)cout<<p<<' ';
+            cout<<'\n';
+        }
+    }
     cout<<left.size()<<" "<<right.size();
     for(auto x:count)cout<<" "<<x;
     cout<<'\n';
