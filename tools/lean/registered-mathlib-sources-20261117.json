@@ -1497,6 +1497,26 @@
         "SevenFive.four_quadratics",
         "SevenFive.exact_degree"
       ]
+    },
+    "suite/research/multiset_seven_four_20261214/SevenFour.lean": {
+      "sha256": "e5275fc84d67b25eae00e4bb7bc0a60d7ed32e790b51a5d5cc6e9d3248468657",
+      "project_inputs": {
+        "suite/research/multiset_seven_four_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_seven_four_20261214/lakefile.toml": "33129e71ade908a7d67fd8a20c80318006df951d628637188b787ff84b6202ad"
+      },
+      "requested": [
+        "SevenFour.small_fibers",
+        "SevenFour.unique_quadratic",
+        "SevenFour.no_quadratics",
+        "SevenFour.all_degrees"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "SevenFour.small_fibers",
+        "SevenFour.unique_quadratic",
+        "SevenFour.no_quadratics",
+        "SevenFour.all_degrees"
+      ]
     }
   }
 }

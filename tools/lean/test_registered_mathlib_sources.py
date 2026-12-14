@@ -34,7 +34,8 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 79)
+        self.assertEqual(len(rows), 80)
+        self.assertEqual(rows['suite/research/multiset_seven_four_20261214/SevenFour.lean']['native_names'], ['SevenFour.small_fibers', 'SevenFour.unique_quadratic', 'SevenFour.no_quadratics', 'SevenFour.all_degrees'])
         self.assertEqual(rows['suite/research/multiset_seven_five_20261214/SevenFive.lean']['native_names'], ['SevenFive.pair_injection', 'SevenFive.minimum', 'SevenFive.four_quadratics', 'SevenFive.exact_degree'])
         self.assertEqual(rows['suite/research/multiset_seven_cuts_20261214/SevenCuts.lean']['native_names'], ['SevenCuts.principal', 'SevenCuts.bound', 'SevenCuts.sharp', 'SevenCuts.cases_bound'])
         self.assertEqual(rows['suite/research/multiset_grid_generators_20261214/GridGenerators.lean']['native_names'], ['GridGenerators.minimum', 'GridGenerators.nullities', 'GridGenerators.layer', 'GridGenerators.support'])
