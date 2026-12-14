@@ -1231,6 +1231,24 @@
         "Frontier.avoidLine",
         "Frontier.simultaneous"
       ]
+    },
+    "suite/research/multiset_relations_20261214/Relations.lean": {
+      "sha256": "54a9df64a114f4b99918e581f585d0809b8e8806ac5cd227ec180d76ea272dbe",
+      "project_inputs": {
+        "suite/research/multiset_relations_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_relations_20261214/lakefile.toml": "23bb01632c8e13a553888291bc05576d591baa721c0b359c86c6037d95cd44af"
+      },
+      "requested": [
+        "Relations.count",
+        "Relations.bound",
+        "Relations.bucket"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Relations.count",
+        "Relations.bound",
+        "Relations.bucket"
+      ]
     }
   }
 }

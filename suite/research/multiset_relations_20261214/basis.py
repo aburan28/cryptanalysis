@@ -25,7 +25,7 @@ def inputs(dest):
     base = Path(fixed.__file__).parent
     banks = read(base/'formulas.json')
     refs,_ = fixed.apply(data,banks)
-    assert digest(refs)==(base/'outputs.sha256').read_text().split()[0]
+    assert digest(refs)==(base/'outputs.sha256').read_text().splitlines()[1].split()[0]
     for r in refs:
         if r['D']==2:
             tables.append(dict(r,index='linear',p=banks['linear'][:r['a']]))
