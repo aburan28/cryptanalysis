@@ -870,6 +870,325 @@ fn cmd_diagnose(dir: &str) {
     print!("{}", out);
 }
 
+fn csv_rows(path: &str) -> Vec<Vec<String>> {
+    match fs::read_to_string(path) {
+        Err(_) => Vec::new(),
+        Ok(t) => t
+            .lines()
+            .skip(1)
+            .filter(|l| !l.trim().is_empty())
+            .map(|l| {
+                // split on commas outside double quotes (the rho_min bracket contains a comma)
+                let mut out: Vec<String> = Vec::new();
+                let (mut cur, mut q) = (String::new(), false);
+                for ch in l.chars() {
+                    match ch {
+                        '"' => q = !q,
+                        ',' if !q => out.push(std::mem::take(&mut cur)),
+                        _ => cur.push(ch),
+                    }
+                }
+                out.push(cur);
+                out
+            })
+            .collect(),
+    }
+}
+
+fn jstr(s: &str) -> String {
+    format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\""))
+}
+
+/// Machine-derived verdicts: the power tables, the brief's predictions P1-P3, and the degeneracy
+/// flags, all computed from the committed receipts (never typed by hand).
+fn cmd_summary(dir: &str) {
+    let parity = csv_rows(&format!("{}/parity.csv", dir));
+    let (mut pm, mut ps, mut pb) = (0, 0, 0);
+    for r in &parity {
+        match r.last().map(|s| s.as_str()) {
+            Some("match") => pm += 1,
+            Some("seed-dependent-not-compared") => ps += 1,
+            Some("MISMATCH") => pb += 1,
+            _ => {}
+        }
+    }
+    let thr = csv_rows(&format!("{}/thresholds.csv", dir));
+    let ext = csv_rows(&format!("{}/ext-thresholds.csv", dir));
+    let deg = csv_rows(&format!("{}/ext-degeneracy.csv", dir));
+    let loc = csv_rows(&format!("{}/locate.csv", dir));
+    let refc = csv_rows(&format!("{}/ref-2796-cells.csv", dir));
+
+    // --- P1: is #2796's own planted control a weak U^3 set at small N? ---
+    let mut p1 = String::from("[");
+    let mut p1_weak_cells = 0;
+    let mut p1_total = 0;
+    for r in &ext {
+        if r.len() < 9 || r[5] != "measured" || r[4] != "quadInterval2796" {
+            continue;
+        }
+        let z: f64 = r[8].parse().unwrap_or(f64::NAN);
+        p1_total += 1;
+        if z < 3.0 {
+            p1_weak_cells += 1;
+        }
+        if p1.len() > 1 {
+            p1.push(',');
+        }
+        let _ = write!(p1, "{{\"N\":{},\"beta\":{},\"pure_planted_z\":{:.4},\"below_3sd\":{}}}", r[1], jstr(&r[2]), z, z < 3.0);
+    }
+    p1.push(']');
+
+    // --- P2: does rho_min fall as N grows, per (family, beta)? ---
+    let mut p2 = String::from("[");
+    for fam in EXT_FAMILIES.iter() {
+        for beta in EXT_BETAS.iter() {
+            let mut pts = String::from("[");
+            for r in &ext {
+                if r.len() < 8 || r[4] != *fam || r[2] != *beta {
+                    continue;
+                }
+                if pts.len() > 1 {
+                    pts.push(',');
+                }
+                let _ = write!(pts, "{{\"N\":{},\"status\":{},\"rho_min_bracket\":{}}}", r[1], jstr(&r[5]), jstr(&r[7]));
+            }
+            pts.push(']');
+            if p2.len() > 1 {
+                p2.push(',');
+            }
+            let _ = write!(p2, "{{\"family\":{},\"beta\":{},\"by_order\":{}}}", jstr(fam), jstr(beta), pts);
+        }
+    }
+    p2.push(']');
+
+    // --- P3: do #2796's ordinary bases stay |z| < 3? (its own committed U3/U2 z-scores) ---
+    let (mut worst_u3, mut worst_u3_cell) = (0.0f64, String::new());
+    let (mut n_ge3, mut n_ord) = (0, 0);
+    for r in &refc {
+        if r.len() < 30 || r[1] != "ordinary" {
+            continue;
+        }
+        let fam = &r[2];
+        if fam.starts_with("PLANTED") || fam.starts_with("AA_") {
+            continue;
+        }
+        n_ord += 1;
+        let z: f64 = r[19].parse().unwrap_or(0.0); // U3_z
+        if z.abs() > worst_u3.abs() {
+            worst_u3 = z;
+            worst_u3_cell = format!("{} {}", r[0], fam);
+        }
+        if z.abs() >= 3.0 {
+            n_ge3 += 1;
+        }
+    }
+    // Gamma* placement of the same bases, from locate.csv
+    let (mut worst_gs, mut worst_gs_cell) = (0.0f64, String::new());
+    let mut gs_ge3 = 0;
+    for r in &loc {
+        if r.len() < 15 || r[1] != "ordinary" {
+            continue;
+        }
+        if r[2].starts_with("PLANTED") {
+            continue;
+        }
+        let z: f64 = r[13].parse().unwrap_or(0.0);
+        if z.abs() > worst_gs.abs() {
+            worst_gs = z;
+            worst_gs_cell = format!("{} {}", r[0], r[2]);
+        }
+        if z.abs() >= 3.0 {
+            gs_ge3 += 1;
+        }
+    }
+
+    let mut degj = String::from("[");
+    let mut n_degen = 0;
+    for r in &deg {
+        if r.len() < 10 {
+            continue;
+        }
+        if r[9].starts_with("DEGENERATE") {
+            n_degen += 1;
+        }
+        if degj.len() > 1 {
+            degj.push(',');
+        }
+        let _ = write!(
+            degj,
+            "{{\"N\":{},\"beta\":{},\"size\":{},\"distinct_null_values\":{},\"null_cv\":{},\"verdict\":{}}}",
+            r[1], jstr(&r[2]), r[3], r[5], r[8], jstr(&r[9])
+        );
+    }
+    degj.push(']');
+
+    let mut thrj = String::from("[");
+    for r in &thr {
+        if r.len() < 13 {
+            continue;
+        }
+        if thrj.len() > 1 {
+            thrj.push(',');
+        }
+        let _ = write!(
+            thrj,
+            "{{\"curve\":{},\"N\":{},\"beta\":{},\"size\":{},\"dial\":{},\"fire_rate_theta0\":{},\"theta50_z25\":{},\"Gamma17_50\":{},\"theta80_z25\":{},\"Gamma17_80\":{},\"monotone_ok\":{}}}",
+            jstr(&r[0]), r[1], jstr(&r[2]), r[3], jstr(&r[4]), r[5], jstr(&r[6]), jstr(&r[7]), jstr(&r[8]), jstr(&r[9]), r[12]
+        );
+    }
+    thrj.push(']');
+
+    let seeds = fs::read_to_string(format!("{}/SEEDS.json", dir)).unwrap_or_default();
+    let root = if seeds.is_empty() { String::new() } else { root_of(&seeds) };
+    let json = format!(
+        "{{\n  \"schema\": \"u3-power.results/v1\",\n  \"study\": \"prime_log_image_u3_power_20261214\",\n  \"qualifies\": \"isogeny-labs/cryptanalysis#2796\",\n  \"seeds_root\": {},\n  \"every_number_here\": \"[pcc:unverified]\",\n  \"pcc_ids_minted\": 0,\n  \"parity_gate\": {{\"match\": {}, \"seed_dependent_not_compared\": {}, \"mismatch\": {}, \"passes\": {}}},\n  \"main_arm_thresholds\": {},\n  \"P1_2796_control_is_weak_at_small_N\": {{\"cells\": {}, \"cells_with_pure_planted_z_below_3sd\": {}, \"cells_total\": {}}},\n  \"P2_rho_min_vs_order\": {},\n  \"P3_ordinary_bases_stay_below_3\": {{\"source\": \"ref-2796-cells.csv U3_z and locate.csv GammaStar_z\", \"ordinary_cells\": {}, \"U3_z_abs_ge_3\": {}, \"worst_U3_z\": {:.4}, \"worst_U3_z_cell\": {}, \"GammaStar_z_abs_ge_3\": {}, \"worst_GammaStar_z\": {:.4}, \"worst_GammaStar_z_cell\": {}}},\n  \"degeneracy\": {{\"cells_flagged_DEGENERATE\": {}, \"per_cell\": {}}}\n}}\n",
+        jstr(&root), pm, ps, pb, pb == 0, thrj, p1, p1_weak_cells, p1_total, p2, n_ord, n_ge3, worst_u3, jstr(&worst_u3_cell), gs_ge3, worst_gs, jstr(&worst_gs_cell), n_degen, degj
+    );
+    fs::write(format!("{}/results-summary.json", dir), &json).unwrap();
+    println!("results-summary.json written: parity {}/{} match, P1 {}/{} cells below 3sd, {} degenerate cells", pm, pm + pb, p1_weak_cells, p1_total, n_degen);
+}
+
+/// The brief's extension figure: pure-planted `z` versus group order per family (left) and the
+/// measured `rho_min(N)` bracket per family (right), with degenerate cells marked.
+fn cmd_extsvg(dir: &str) {
+    let ext = csv_rows(&format!("{}/ext-thresholds.csv", dir));
+    let deg = csv_rows(&format!("{}/ext-degeneracy.csv", dir));
+    let mut degenerate: BTreeMap<(usize, String), bool> = BTreeMap::new();
+    for r in &deg {
+        if r.len() >= 10 {
+            degenerate.insert((r[1].parse().unwrap(), r[2].clone()), r[9].starts_with("DEGENERATE"));
+        }
+    }
+    let mut orders: Vec<usize> = ext.iter().filter(|r| r.len() > 1).map(|r| r[1].parse().unwrap()).collect();
+    orders.sort_unstable();
+    orders.dedup();
+    let lg = |n: usize| (n as f64).log2();
+    let (lo, hi) = (lg(*orders.first().unwrap_or(&2053)) - 0.4, lg(*orders.last().unwrap_or(&4194599)) + 0.4);
+    let colour = ["#1b6ca8", "#e76f51", "#2a9d8f"];
+    let dash = ["0", "5 3", "2 3"];
+    let (w, h) = (1080.0f64, 470.0f64);
+    let mut s = String::new();
+    let _ = write!(
+        s,
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="bold">Extension panel: U^3 separation and detection floor versus group order (sparse exact U^3) [pcc:unverified]</text>
+<text x="16" y="42" font-size="11" fill="#555">Ordinary prime-order curves, N = 2053 to 4194599; 40 nulls and 40 replicates per cell; hollow markers = null has &lt;= 3 attainable values, so the z-rule is uncalibrated there</text>
+"##
+    );
+    let panel = |x0: f64, y0: f64, pw: f64, ph: f64, title: &str, ylab: &str, s: &mut String| {
+        let _ = write!(
+            s,
+            r##"<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="none" stroke="#333"/>
+<text x="{x0}" y="{ty}" font-size="12" font-weight="bold">{title}</text>
+<text x="{lx}" y="{ly}" font-size="11" text-anchor="middle">log2(N)</text>
+<text x="{ax}" y="{ay}" font-size="11" text-anchor="middle" transform="rotate(-90 {ax} {ay})">{ylab}</text>
+"##,
+            x0 = x0, y0 = y0, pw = pw, ph = ph, ty = y0 - 8.0, title = title,
+            lx = x0 + pw / 2.0, ly = y0 + ph + 34.0, ax = x0 - 36.0, ay = y0 + ph / 2.0, ylab = ylab
+        );
+        for k in 0..=5 {
+            let x = x0 + (k as f64 / 5.0) * pw;
+            let v = lo + (hi - lo) * (k as f64 / 5.0);
+            let _ = write!(
+                s,
+                r##"<line x1="{x:.1}" y1="{y0}" x2="{x:.1}" y2="{y1:.1}" stroke="#eee"/><text x="{x:.1}" y="{ty:.1}" font-size="10" text-anchor="middle" fill="#555">{v:.1}</text>"##,
+                x = x, y0 = y0, y1 = y0 + ph, ty = y0 + ph + 16.0, v = v
+            );
+        }
+    };
+    let (ax0, ay0, apw, aph) = (62.0f64, 82.0f64, 400.0f64, 300.0f64);
+    let (bx0, by0, bpw, bph) = (620.0f64, 82.0f64, 400.0f64, 300.0f64);
+    panel(ax0, ay0, apw, aph, "A  pure planted (theta=1) z vs order", "z of the planted set", &mut s);
+    panel(bx0, by0, bpw, bph, "B  detection floor rho_min (>=95% of 40)", "rho_min (theta units)", &mut s);
+    // panel A y-scale: symlog-ish linear 0..24 with the z=3 rule marked
+    let zmax = 24.0f64;
+    let ya = |z: f64| ay0 + aph - (z.clamp(-2.0, zmax) + 2.0) / (zmax + 2.0) * aph;
+    for (zv, lab, col) in [(3.0f64, "z = +3 rule", "#c1121f"), (0.0, "0", "#999")] {
+        let _ = write!(
+            s,
+            r##"<line x1="{x0}" y1="{y:.1}" x2="{x1:.1}" y2="{y:.1}" stroke="{c}" stroke-dasharray="4 3"/><text x="{tx:.1}" y="{ty:.1}" font-size="9" fill="{c}">{lab}</text>"##,
+            x0 = ax0, y = ya(zv), x1 = ax0 + apw, c = col, tx = ax0 + apw + 3.0, ty = ya(zv) + 3.0, lab = lab
+        );
+    }
+    let yb = |t: f64| by0 + bph - (t / 16.0) * bph;
+    for k in 0..=4 {
+        let t = k as f64 * 4.0;
+        let _ = write!(
+            s,
+            r##"<line x1="{x0}" y1="{y:.1}" x2="{x1:.1}" y2="{y:.1}" stroke="#eee"/><text x="{tx:.1}" y="{ty:.1}" font-size="10" text-anchor="end" fill="#555">{v:.2}</text>"##,
+            x0 = bx0, y = yb(t), x1 = bx0 + bpw, tx = bx0 - 5.0, ty = yb(t) + 3.0, v = t / 16.0
+        );
+    }
+    for (fi, fam) in EXT_FAMILIES.iter().enumerate() {
+        let c = colour[fi % 3];
+        let d = dash[fi % 3];
+        for (bi, beta) in EXT_BETAS.iter().enumerate() {
+            let mut za: Vec<(f64, f64, bool)> = Vec::new();
+            let mut rb: Vec<(f64, f64, f64)> = Vec::new();
+            for r in &ext {
+                if r.len() < 9 || r[4] != *fam || r[2] != *beta || r[5] != "measured" {
+                    continue;
+                }
+                let n: usize = r[1].parse().unwrap();
+                let x = ax0 + (lg(n) - lo) / (hi - lo) * apw;
+                let z: f64 = r[8].parse().unwrap_or(f64::NAN);
+                let dgn = *degenerate.get(&(n, beta.to_string())).unwrap_or(&false);
+                za.push((x, ya(z), dgn));
+                // rho_min bracket -> midpoint and extent
+                let br = &r[7];
+                if let Some(inner) = br.strip_prefix('[').and_then(|t| t.strip_suffix(']')) {
+                    let parts: Vec<&str> = inner.split(',').collect();
+                    if parts.len() == 2 {
+                        let p0: f64 = parts[0].trim().trim_end_matches("/16").parse().unwrap_or(0.0);
+                        let p1: f64 = parts[1].trim().trim_end_matches("/16").parse().unwrap_or(0.0);
+                        let xb = bx0 + (lg(n) - lo) / (hi - lo) * bpw;
+                        rb.push((xb, p0, p1));
+                    }
+                }
+            }
+            let op = if bi == 1 { 1.0 } else { 0.45 };
+            let pts: Vec<String> = za.iter().map(|p| format!("{:.1},{:.1}", p.0, p.1)).collect();
+            if pts.len() > 1 {
+                let _ = write!(s, r##"<polyline points="{}" fill="none" stroke="{}" stroke-width="1.8" stroke-dasharray="{}" opacity="{}"/>"##, pts.join(" "), c, d, op);
+            }
+            for p in &za {
+                if p.2 {
+                    let _ = write!(s, r##"<circle cx="{:.1}" cy="{:.1}" r="3.4" fill="#fff" stroke="{}" stroke-width="1.6" opacity="{}"/>"##, p.0, p.1, c, op);
+                } else {
+                    let _ = write!(s, r##"<circle cx="{:.1}" cy="{:.1}" r="3.2" fill="{}" opacity="{}"/>"##, p.0, p.1, c, op);
+                }
+            }
+            for (xb, p0, p1) in &rb {
+                let _ = write!(
+                    s,
+                    r##"<line x1="{x:.1}" y1="{y0:.1}" x2="{x:.1}" y2="{y1:.1}" stroke="{c}" stroke-width="4" opacity="{o}"/>"##,
+                    x = xb, y0 = yb(*p0), y1 = yb(*p1), c = c, o = op
+                );
+            }
+        }
+        let ly = 100.0 + fi as f64 * 16.0;
+        let _ = write!(
+            s,
+            r##"<line x1="{x:.0}" y1="{ly:.0}" x2="{x2:.0}" y2="{ly:.0}" stroke="{c}" stroke-width="3" stroke-dasharray="{d}"/><text x="{tx:.0}" y="{ty:.0}" font-size="10" fill="#333">{f}</text>"##,
+            x = ax0 + apw + 34.0, ly = ly, x2 = ax0 + apw + 58.0, c = c, d = d, tx = ax0 + apw + 62.0, ty = ly + 3.5, f = fam
+        );
+    }
+    let _ = write!(
+        s,
+        r##"<text x="{lx:.0}" y="{ly:.0}" font-size="9" fill="#666">bold = beta 0.40</text><text x="{lx:.0}" y="{ly2:.0}" font-size="9" fill="#666">faint = 0.30 / 0.50</text>"##,
+        lx = ax0 + apw + 34.0, ly = 100.0 + 3.0 * 16.0 + 10.0, ly2 = 100.0 + 3.0 * 16.0 + 22.0
+    );
+    let _ = write!(
+        s,
+        r##"<text x="16" y="{y:.0}" font-size="10" fill="#444">Panel B bars span the bracketing theta grid points of the >=95%-of-40 crossing; a family with no bar never reached 95% at any theta on that order. Cost-censored cells are absent by design (PROTOCOL.md amendment 3).</text>"##,
+        y = h - 14.0
+    );
+    s.push_str("</svg>\n");
+    fs::write(format!("{}/ext-power.svg", dir), s).unwrap();
+    println!("extsvg: wrote ext-power.svg");
+}
+
 fn cmd_calibrate() {
     for n in [1291usize, 2027, 3407, 4027, 8219] {
         let mut g = Gowers::new(n);
@@ -967,6 +1286,8 @@ fn main() {
         "locate" => cmd_locate(&dir),
         "svg" => cmd_svg(&dir),
         "diagnose" => cmd_diagnose(&dir),
+        "summary" => cmd_summary(&dir),
+        "extsvg" => cmd_extsvg(&dir),
         "extpower" => {
             let out = arg("--out", &dir);
             cmd_extpower(&dir, &out);

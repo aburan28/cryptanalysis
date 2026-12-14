@@ -1,77 +1,80 @@
-# Resume: cryptanalysis @ claude/vibrant-wozniak-2z8nfx (symmetry-closure fragility)
+# Resume: cryptanalysis @ research/prime-u3-power-20261214
+
+Worktree: /home/adamburan/work/wt-prime-u3-power-20261214
+PR: https://github.com/isogeny-labs/cryptanalysis/pull/2829 (draft, opened by the orchestrator as the task's first step)
+Conductor: T-739 (claimed, scope dir:research/prime_log_image_u3_power_20261214, linked to PR #2829)
 
 ## Goal
-Decide whether an index-calculus symmetry fold is **brittle** (a small
-broken fraction costs disproportionately) or **exactly proportional**, so
-that lead design knows whether an approximately symmetric factor base is
-worth anything.  Task line: `docs/ACTIVE.md`, PR #2791.
+Measure the minimum quadratic-phase correlation that the Gowers-`U^3` instrument of
+isogeny-labs/cryptanalysis#2796 can detect, as a function of group order `N` and factor-base density exponent `beta`,
+and use that threshold to say whether #2796's negative closure for ordinary x-interval / Kummer / Dickson / split-graph
+factor-base log images is informative or merely under-powered. Toy sizes only (`N <= 8219`); statistics, not an attack.
 
 ## Lead / hypothesis
-From `HMarcusWH/Riemann-Encabulator-2`, assessed in
-`isogeny-labs/workspace` PR #795
-(`docs/notes/riemann-encabulator-2-20261214/ASSESSMENT.md`): that
-repository pairs an exact linear reduction (ambient dimension
-268,435,456 to rank four) with the control that **one sign flip destroys
-it**.  Preregistered in the module docs:
-
-- **H0 (expected)** value is exactly proportional: `columns = n + 2b` and
-  the relations needed track `columns`.
-- **H1 (the transfer)** the fold is brittle: a small broken fraction
-  costs more than its share.
-- **Kill criterion**: a flat relations-per-column curve kills the lead.
+This is the named "Next discriminating test" of #2796's own REPORT.md: "plant quadratic-phase structure at graded strength
+in |B| ~ p^0.5 and find the smallest planted strength at which U^3 fires at N <= 8200". #2796's `U^3` positive control
+partly failed (planted control fired in only 7 of 15 ordinary cells, none at p=1279), so its closure's reach is unknown;
+this study measures that reach. Hypotheses P1-P5 are frozen in
+`research/prime_log_image_u3_power_20261214/PROTOCOL.md` (sha256 15e359868f73669d4a0d6d96b02102b596022b8c9201d0caf0f68b344b1ca011).
 
 ## Spec
-- Preregistration (arms, cells, seeds, kill criterion, why the arm is
-  matched and why it has power): module docs of
-  `suite/src/cryptanalysis/ic_framework/symmetry_fragility.rs` and the
-  "fragility arm" block of `.../cm_orbit.rs`.
-- Instrument: `cm_orbit_broken_factor_base` / `CmOrbitBrokenBase`
-  (withholds the orbit relation on a nested, seeded subset of orbits,
-  points unchanged) and `run_fragility_stream` (one shared ordered
-  relation stream replayed into every arm's column map).
-- Runner: `suite/examples/symmetry_fragility.rs`, five pinned `j = 0`
-  cells x three replicate streams.
-- Seed manifest: study `symmetry-fragility/v1`; broken-order stream
-  `broken_orbit_order(orbits, 1)` (splitmix64 Fisher-Yates, shared by
-  every arm so broken sets are nested); relation stream `(a, b)` from
-  `stream_seed` in {7, 8, 9} alone, never from the arm; instances
-  `find_j0_instance(bits, seed)` for (20,11), (24,5), (24,7), (28,3).
-- Sources checked: research-kb and ecdb MCP servers were **not
-  reachable** this session; the prior-art review is a capability map of
-  `/home/user/cryptanalysis` + `/home/user/crypto` only (recorded in the
-  note).  Treat novelty statements as unqualified until the KB is run.
+* Protocol: `research/prime_log_image_u3_power_20261214/PROTOCOL.md` (frozen 2026-12-14 before any measurement).
+* Seeds: `research/prime_log_image_u3_power_20261214/SEEDS.json`, root `104453410d961e4be71ac74531d69753`,
+  splitmix64 v1, child streams `null_pool` / `null_subsample` / `plant_fill` / `factor_base`
+  (sha256 2c0b6852d3a8aa252642c57f7f019e5437e9f545a60cd719c7f0edfb0eb104b0).
+* Instrument: `native/u3-power/src/{stats,ec,families,sha256}.rs` are copied VERBATIM from #2796's crate
+  (stats.rs sha256 8259e760618c3716e26aa85d642a54c3b7104ef69a5e734142a68c6a822389dd) so the measured power is #2796's own
+  instrument. New code is only `phase.rs` (quadratic-phase correlation Gamma, graded planting) and `main.rs`.
+* Frozen panel: the 15 group orders of #2796's ordinary curves; power sweep on one curve per prime (N = 1291, 2027, 3407,
+  4027, 8219) x beta in {0.40, 0.50, 0.60}; theta grid {0,2,...,16}/16; n_pool = 200 nulls, R = 24 replicates per theta.
 
 ## State
-- Builder + harness land with 5 module tests, all passing; clippy clean
-  on both touched files.
-- Controls: `broken = 0` is byte-identical to `cm-orbit` (A/A);
-  `broken = n` is the unfolded baseline; the **positive control**
-  (`overfolded_factor_base`, two orbits wrongly merged) was detected in
-  **15/15** runs (0 correct), so the metric can see a damaged fold.
-- Sound arms: **87/87** pinned the target and **all recovered the
-  planted logarithm**, 0 inconsistent.
-- Measured outcome (medians over 3 replicates, ratio of measured to the
-  linear interpolation between the folded and unfolded endpoints):
-  - one logarithm (`relations_to_pin`): **19/19 below 1**, median
-    **0.756** -> sub-proportional, the fold is robust.
-  - all factor-base logarithms (`relations_to_full_rank`): **18/19 above
-    1**, median **1.340**, max 1.849 -> super-proportional.
-  - Both H0 and H1 refuted; the direction depends on which cost is meant.
-- `[pcc:unverified]`: no validator replay yet.
-
-## Deviations / blockers
-- **Resume checkpoint was written after the first two sweep runs, not
-  before** (AGENTS.md "Resume checkpoints in S3 before every run").
-  Recorded rather than hidden; the runs are reproducible from the frozen
-  seeds above.
-- research-kb / ecdb unavailable (above).
-- No `bench.record/v1`: this is a structural relation-count measurement
-  with no timing or speed claim, so no `benchmarks/` row is proposed.
+Protocol and seeds frozen and committed. Instrument modules copied and hashed. Crate `native/u3-power` being written
+(`phase.rs`, `main.rs` with subcommands `parity`, `power`, `locate`, `replay`, `svg`). No measurement has been run yet, so
+there are no numbers; every number produced later is `[pcc:unverified]` and no `PCC-*` id is minted (no coordinate-input
+evaluator is built here, so this study is entitled to zero).
 
 ## Next steps
-1. Mechanism test: the extra cost should track the broken orbits the
-   pinning sub-system actually touches, not the number broken.
-2. The sparse / small-field regime (binary-field IC, F_2 linear algebra,
-   2-core and peeling), where a genuine threshold is plausible; this
-   prime-field panel cannot see one.
-3. Independent validator replay for a pcc claim id.
+1. DONE - clippy 0, tests 14/14.
+2. DONE - parity gate: 88 match, 0 mismatch.
+3. RUNNING - the power sweep (see "Runs in flight").
+4. Real-basis placement: `exp compute -- taskset -c 21 ./target/release/u3-power locate --research-dir ../..`
+5. Replay (amendment 2): `exp compute -- taskset -c 21 ./target/release/u3-power power --research-dir ../.. --out /tmp/u3p_replay --primes 1279,2017,3329,4099`, then `diff` the four CSVs against the committed ones for those 12 cells.
+6. Figure: `./target/release/u3-power svg --research-dir ../..`
+7. Lean: `cd ../../lean && lake build`, then an `#print axioms` receipt (0 sorry). Blocked earlier by host memory
+   pressure in `experiments-build.slice`; run it under `exp compute` as the Rust build now is.
+8. REPORT.md; artifact-store push of `power-replicates.csv` / `power-nulls.csv` (both over the 64 KiB CSV threshold) to
+   `isogeny-labs/artifacts` per the owner's 2026-12-14 direction; PR body + `lint-prose`; `gh pr ready 2829`;
+   `gh pr merge 2829 --auto --merge`; then track the PR.
+
+## Runs in flight
+The power sweep, launched from this worktree as a single-threaded job:
+
+    cd research/prime_log_image_u3_power_20261214/native/u3-power
+    exp compute -- taskset -c 21 ./target/release/u3-power power --research-dir ../.. --out ../..
+
+Host: this machine, `experiments-compute.slice`, CPU 21, 1 thread, a few MB RSS. Log:
+`/tmp/u3p_power.log` (copied into the research dir as `run.log` when it finishes). Receipts written at the end:
+`power-summary.csv`, `power-replicates.csv`, `power-nulls.csv`, `thresholds.csv`, `power-run.log` in
+`research/prime_log_image_u3_power_20261214/`. Expected about 73 min on an idle thread (from the calibration above);
+longer under host contention. To collect: read those five files; nothing else is needed.
+
+If this session dies mid-run, the run is restartable from scratch with the command above - it is fully determined by
+`SEEDS.json`, so a restart reproduces the same receipts.
+
+## Stop and success conditions
+* Success: a measured power surface with the parity gate green, P1 (measured false-positive rate at theta=0) and P3
+  (monotonicity within binomial error) satisfied, a stated `Gamma_17` threshold bracket per cell, and the P5 placement of
+  every real ordinary family of #2796 relative to that threshold.
+* Stop: 3 h single-thread wall clock. A cell not reached is recorded `not_measured` and BLOCKS its threshold row; it is
+  never reported as a pass or as zero.
+* Invalidating: parity-gate failure on any deterministic row, or P3 failure in a majority of cells. The run is then kept and
+  reported as invalid rather than discarded.
+
+## Open questions
+* Whether the measured false-positive rate of `z >= +3` against a 25-draw null is materially above the nominal rate (it
+  would make #2796's single unreplicated flags even weaker, and is an instrument finding in its own right).
+* Whether `Gamma*` of the real bases sits above or below the 50%/80% detection floor; this is what decides whether #2796's
+  closure is informative or under-powered, and is not known before the run.
+* The Lean gap: the step from the Nat-level histogram dilation identity to the complex sum `S_a` needs Mathlib `Finset`/
+  `Complex` reindexing; it is checked numerically by a unit test instead and recorded as an explicit gap.
