@@ -1,6 +1,8 @@
 namespace Lift
 
-variable {K : Type} [Sub K] [Mul K]
+variable {K : Type}
+section
+variable [Sub K] [Mul K]
 
 def pivot (row : Nat → Nat → K) (i : Nat) (v : Nat → K) : Nat → K :=
   fun j => v j - v i * row i j
@@ -21,6 +23,8 @@ theorem suffix (cut : Nat) (a b : Nat → Nat → K) (indices : List Nat)
     apply ih (fun k hk => kept k (by simp [hk])) (fun k hk => rows k (by simp [hk]))
     intro j hj
     simp only [pivot, same j hj, same i (kept i (by simp)), rows i (by simp) j hj]
+
+end
 
 -- An affine row is a finite linear combination of shifted parents.
 -- A fixed reduction that commutes with scaled addition can be applied once.
