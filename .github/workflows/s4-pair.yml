@@ -1,7 +1,7 @@
 name: S4 input-only regularity two
 on:
   pull_request:
-    branches: [main]
+    branches: [main, research/s4-blocks-20261213]
     paths:
       - 'suite/research/s4_pair_20261213/**'
       - '.github/workflows/s4-pair.yml'

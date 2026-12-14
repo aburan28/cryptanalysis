@@ -58,6 +58,52 @@ fn rank(mut rows: Vec<Vec<i32>>) -> usize {
     }
     r
 }
+// Solve V^T W = [e220,e221,e222] using the entire grid.
+// Check the resulting coefficient functionals against every monomial.
+fn functionals(grid: &[[[i32; 12]; 3]], exps: &[E]) -> Vec<Vec<i32>> {
+    let n = grid.len();
+    assert_eq!(n, 286);
+    let mut a: Vec<Vec<i32>> = exps
+        .iter()
+        .enumerate()
+        .map(|(j, &[u, v, r])| {
+            grid.iter()
+                .map(|x| x[0][u] * x[1][v] * x[2][r] % 13)
+                .chain((220..223).map(|k| i32::from(k == j)))
+                .collect()
+        })
+        .collect();
+    let original = a.clone();
+    for j in 0..n {
+        let k = (j..n).find(|&i| a[i][j] != 0).unwrap();
+        a.swap(j, k);
+        let (above, tail) = a.split_at_mut(j);
+        let (pivot, below) = tail.split_first_mut().unwrap();
+        let inv = (1..13).find(|i| pivot[j] * i % 13 == 1).unwrap();
+        for x in &mut pivot[j..] {
+            *x = *x * inv % 13;
+        }
+        for row in above.iter_mut().chain(below.iter_mut()) {
+            let c = row[j];
+            if c == 0 {
+                continue;
+            }
+            for (x, y) in row[j..].iter_mut().zip(&pivot[j..]) {
+                *x = (*x + (13 - c) * y) % 13;
+            }
+        }
+    }
+    let dual: Vec<_> = a.iter().map(|r| r[n..].to_vec()).collect();
+    for eq in original {
+        for i in 0..3 {
+            assert_eq!(
+                eq.iter().zip(&dual).map(|(x, w)| x * w[i]).sum::<i32>() % 13,
+                eq[n + i]
+            );
+        }
+    }
+    dual
+}
 fn main() {
     let mut lines = BufReader::new(std::fs::File::open(std::env::args().nth(1).unwrap()).unwrap())
         .lines()
@@ -126,9 +172,13 @@ fn main() {
         .collect();
     let masks: BTreeSet<_> = cases.iter().map(|c| c.0).collect();
     assert_eq!(grid.len(), masks.len() * 78);
+    let mut restrictions = BTreeMap::<_, Vec<Vec<i32>>>::new();
     let mut outputs = BTreeMap::<_, Vec<Vec<i32>>>::new();
     for &t in quartic.keys() {
-        assert_eq!(shifts[&(false, t, 0)], (0..286).collect());
+        assert_eq!(
+            shifts[&(false, t, 0)],
+            (0..286).filter(|s| !(220..223).contains(s)).collect()
+        );
     }
     for mask in masks {
         // Check every ordinary layer separately, without assuming the
@@ -162,6 +212,8 @@ fn main() {
             assert_eq!(rank(matrix), cols.len());
         }
         let mut points = BTreeSet::new();
+        let mut values = vec![];
+        let mut zeros = vec![];
         for x in 0..13 {
             for y in x..13 {
                 for z in y..13 {
@@ -178,6 +230,7 @@ fn main() {
                         let val = eval(q, &p);
                         assert_eq!(val, resultant(x, y, z, t as i32));
                         if val == 0 {
+                            zeros.push((t, values.len()));
                             outputs.entry((mask, t)).or_default().push(
                                 b.iter()
                                     .map(|&[i, j, k]| p[0][i] * p[1][j] * p[2][k] % 13)
@@ -185,20 +238,30 @@ fn main() {
                             );
                         }
                     }
+                    values.push(p);
                 }
             }
         }
         assert_eq!(points.len(), 286);
+        let dual = functionals(&values, &multipliers);
+        for (t, i) in zeros {
+            restrictions
+                .entry((mask, t))
+                .or_default()
+                .push(dual[i].clone());
+        }
     }
-    println!("mask,t,dim,linear_rank,grid_terms,quartic_terms");
+    println!("mask,t,dim,linear_rank,trim_rank,grid_terms,quartic_terms");
     assert_eq!(cases.len(), 891);
     for (mask, t) in cases {
         let data = outputs.remove(&(mask, t)).unwrap();
         let n = data.len();
         let h = rank(data);
         assert_eq!(h, n);
+        let d = rank(restrictions.remove(&(mask, t)).unwrap());
+        assert_eq!(d, 3);
         println!(
-            "{mask},{t},{n},{h},{},{}",
+            "{mask},{t},{n},{h},{d},{},{}",
             counts[&(true, mask)],
             counts[&(false, t)]
         );

@@ -67,6 +67,9 @@ fn main() {
     for t in ts {
         let q = input::quartic(t as i32);
         for s in 0..shifts.len() {
+            if !cfg!(full) && (220..223).contains(&s) {
+                continue;
+            }
             emit("Q", t, 0, s, &q);
         }
     }
