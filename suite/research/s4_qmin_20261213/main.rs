@@ -88,7 +88,10 @@ mod qmin {
         while caps[r] < n {
             r += 1;
         }
-        let base = r - (a - 1);
+        let mut base = r - (a - 1);
+        if base == 0 && a + m.rows[4..10].iter().filter(|p| p.is_empty()).count() < n {
+            base = 1;
+        }
         // Panel-specific restriction certificates, checked independently.
         let bump = usize::from((n == 8 && base == 1) || base == 2);
         (a, base, base + bump)

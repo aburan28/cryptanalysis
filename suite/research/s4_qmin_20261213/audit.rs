@@ -103,7 +103,19 @@ fn main() {
         assert_eq!(&f[..6], &old[..6]);
         let a = affine(&p);
         assert_eq!(a, num(f[6]));
-        let base = (0..=9).find(|&j| 3 * n <= (a + j) * (a + j + 1)).unwrap();
+        let mut basis = vec![vec![]; n];
+        let mut h2 = 0;
+        for d in 0..=2 {
+            for e in layer(3, d) {
+                h2 += usize::from(insert(
+                    p.iter().map(|&x| eval(x, e, &0)).collect(),
+                    &mut basis,
+                ));
+            }
+        }
+        let base = (0..=9)
+            .find(|&j| 3 * n <= (a + j) * (a + j + 1) && h2 + j * a + (j * j - j) / 2 >= n)
+            .unwrap();
         assert_eq!(base, num(f[7]));
         let k = num(f[8]);
         assert!((base..=base + 1).contains(&k) && k <= 9);

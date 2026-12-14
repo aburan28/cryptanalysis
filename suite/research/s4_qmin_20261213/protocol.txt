@@ -20,3 +20,8 @@ Prefer these where successful to reduce recursive multiplication.
 At eight, test up to 64 variants correcting all five quartics
 with one cubic each. At four simplify seed seven by a triangular
 linear change to avoid a redundant occurrence of the first square.
+
+The first constructor omitted the zero-budget interpolation check,
+caught at (8119,3). Restore it on the zero-count branch and replay.
+The eight-slot seed was expensive. Test a sparse deeper family
+starting with three squares before committing to its cost.
