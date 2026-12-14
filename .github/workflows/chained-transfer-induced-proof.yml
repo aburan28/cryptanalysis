@@ -142,6 +142,9 @@ jobs:
             suite/research/multiset_low_misses_20261214/LowMisses.lean
             suite/research/multiset_low_misses_20261214/lakefile.toml
             suite/research/multiset_low_misses_20261214/lean-toolchain
+            suite/research/multiset_joint_counts_20261214/JointCounts.lean
+            suite/research/multiset_joint_counts_20261214/lakefile.toml
+            suite/research/multiset_joint_counts_20261214/lean-toolchain
             suite/research/multiset_omissions_20261214/Omissions.lean
             suite/research/multiset_omissions_20261214/lakefile.toml
             suite/research/multiset_omissions_20261214/lean-toolchain
