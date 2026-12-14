@@ -30,6 +30,7 @@ fi
 (cd "$d";sha256sum ambient.json map.bin constraints.json costs.csv rows.bin ranks.csv) | diff -u outputs.sha256 -
 "${build[@]}" g++ -std=c++17 -Wall -Wextra -O3 verify.cpp -o "$d/verify"
 "${compute[@]}" python3 -B test_quadratic_grid.py "$d"
+diff -u costs.csv "$d/costs.csv"
 diff -u summary.csv "$d/summary.csv"
 if [[ -n ${1:-} ]];then
     mkdir "$1"
