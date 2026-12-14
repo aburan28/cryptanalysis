@@ -26,4 +26,5 @@ jobs:
             suite/research/multiset_cubic_20261214
             suite/research/s4_orbitbase_20261214
             suite/research/s4_powergrid_20261213
+            suite/research/s4_homogeneous_20261213
       - run: ./replay.sh
