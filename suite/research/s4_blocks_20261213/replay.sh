@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
+sha256sum -c inputs.sha256
 tmp=$(mktemp -d)
 trap 'find "$tmp" -depth -delete' EXIT
 build=(exp build --)
@@ -32,6 +33,10 @@ run python3 test_blocks.py "$tmp/stream"
 compile "$tmp/build/audit.rs" -o "$tmp/audit"
 run "$tmp/audit" "$tmp/stream" >"$tmp/results.csv"
 (cd "$tmp";sha256sum stream results.csv)
+(cd "$tmp";sha256sum stream) |diff -u stream.sha256 -
+diff -u <(xz -dc results.csv.xz) "$tmp/results.csv"
+python3 -m unittest test_blocks
+python3 test_blocks.py
 if [[ -n ${1:-} ]];then
     (set -o noclobber; cat "$tmp/stream" >"$1")
 fi

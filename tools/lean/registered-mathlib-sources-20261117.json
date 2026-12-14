@@ -845,6 +845,24 @@
         "AffineSpan.stable",
         "AffineSpan.obstruction"
       ]
+    },
+    "suite/research/s4_blocks_20261213/MonomialBlocks.lean": {
+      "sha256": "bf7a8c2fa474a9def97fa75103c94a05c942def0de5ac66186439fd6bc6b8b2c",
+      "project_inputs": {
+        "suite/research/s4_blocks_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_blocks_20261213/lakefile.toml": "082375a5ca4230712fb6bc81d7aa9d594cc0d8c83280702aa7aae7809187f550"
+      },
+      "requested": [
+        "MonomialBlocks.collapse",
+        "MonomialBlocks.shift",
+        "MonomialBlocks.rank"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "MonomialBlocks.collapse",
+        "MonomialBlocks.shift",
+        "MonomialBlocks.rank"
+      ]
     }
   }
 }

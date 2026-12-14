@@ -1,6 +1,5 @@
 """Rebuild a necessary-condition CNF independently of the solver run."""
 import explore as e
-import sys
 
 for line in open('sat.txt'):
     n, trial, count, data=line.split()
