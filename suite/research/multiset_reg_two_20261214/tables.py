@@ -59,10 +59,21 @@ def select(fibers):
     forms, = [x['forms'] for x in json.loads(
         Path('../multiset_grid_degree_20261214/witnesses.json').read_text()) if x['width']==7]
     stream = draw(5)
-    flag = []
+    # At each cutoff the number of low slots can rise by at most one,
+    # and every still active restriction must fit that many low slots.
+    count = [0]*7
+    slots = []
     for j in range(1,1+max(f.n for f in fibers)):
         active = [f for f in fibers if f.n>=j]
-        d = next(k for k in range(7) if all(f.ranks[k]>=j for f in active))
+        bound = [min(count[k]+1,min(f.ranks[k] for f in active)) for k in range(7)]
+        steps = [b-a for a,b in zip(count,bound)]
+        assert steps==sorted(steps) and steps[-1]==1
+        slots.append((steps.index(1),j))
+        count = bound
+    # Fill lower degrees first, even when they occur later in the export.
+    flag = [None]*len(slots)
+    for d,j in sorted(slots):
+        active = [f for f in fibers if f.n>=j]
         if d==3 and forms:
             options = [bytes(4)+bytes(forms.pop(0))]
         else:
@@ -72,7 +83,7 @@ def select(fibers):
             if all(trials):
                 for f,trial in zip(active,trials):
                     f.flag = trial
-                flag.append(v.rstrip(b'\0'))
+                flag[j-1] = v.rstrip(b'\0')
                 print(j,d,len(v)-v.count(0))
                 break
         else:
