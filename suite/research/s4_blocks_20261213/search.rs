@@ -1,7 +1,4 @@
 // Encode u,v,r exponents in five-bit digits. Fourth coordinate is padding.
-fn deg(x: usize) -> usize {
-    (x & 31) + ((x >> 5) & 31) + (x >> 10)
-}
 fn layer(d: usize) -> Vec<usize> {
     (0..=d)
         .flat_map(|a| (0..=d - a).map(move |b| a + 32 * b + 1024 * (d - a - b)))

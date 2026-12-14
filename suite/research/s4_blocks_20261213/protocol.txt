@@ -21,3 +21,12 @@ connectivity. Compute bounds by summing face interiors with the
 unique edges. Test the full block, all minimum divisor closures
 of feasible top faces, then 32 greedy deletion orders generated
 by sorting index i on (i*a mod 89) for a=1..32. No random sampling.
+
+Greedy reached 47 entries. As a local exploratory step try a
+sequential counter with degree-twelve coverage and lazy connectivity
+cuts. Use CaDiCaL 2.1.3 with default parameters, starting at size
+42, descending on acceptance, increasing on exclusion, up to 40
+candidate blocks per size, 25 CPU seconds per call. Timeouts or
+solver-only exclusions will not be used as proofs. Keep the
+smallest independently verified block. The 64-entry divisor
+minimum is checked separately by exhaustive face enumeration.
