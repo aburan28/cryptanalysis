@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Prime-field IC lead `prime_field_validation_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-14, branch `research/prime-validation-20261214`, PR #pending)
+- [ ] Prime-field IC lead `prime_field_validation_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-14, branch `research/prime-validation-20261214`, PR #2885)
 - [x] Degree ten packing (Codex, started 2026-12-14, branch research/multiset-packing-20261214, PR #2881)
 - [x] Scaled indicator dictionary (Codex, started 2026-12-14, branch research/multiset-scaled-20261214, PR #2880)
 - [x] Degree ten dictionary (Codex, started 2026-12-14, branch research/multiset-ten-20261214, PR #2879)
