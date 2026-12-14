@@ -21,3 +21,6 @@ sed '/^int main(/,$d' "$prev/impose.cpp" > "$tmp/ambient.hpp"
 "${build[@]}" g++ -std=c++17 -O3 -Wall -Wextra -I"$tmp" five.cpp -o "$tmp/impose"
 "${compute[@]}" "$tmp/impose" "$d" | tee "$d/results.csv"
 grep -E '  (map|quartics|flag|normal)\.bin$' "$prev/outputs.sha256" | (cd "$d"; sha256sum -c -)
+"${compute[@]}" python3 -B "$prev/package_rows.py" "$d"
+grep '  common.json' "$prev/outputs.sha256" | (cd "$d";sha256sum -c -)
+"${compute[@]}" python3 -B alternatives.py "$d"

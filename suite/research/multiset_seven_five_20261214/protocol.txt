@@ -11,3 +11,8 @@ pattern. Record failures and investigate any lower-bound gaps.
 Compare the previous cuts at cap five and six. Certify the new
 highest-part regularity separately, including a direct rank audit
 and independent Sylvester evaluation. Report setup and support.
+
+After the primary lists passed on trial one, test the remaining
+count-compatible pattern on b=0 fibers, eleven cubics followed by
+the literal elementary quartic. Reset to 773+t and retain the 64-trial
+cap. Report any failures separately. This is an exploratory extension.

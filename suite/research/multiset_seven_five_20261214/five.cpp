@@ -36,15 +36,18 @@ int main(int argc, char **argv)
         cerr << "flag " << t << " " << b << " " << c << " " << affine.rank << endl;
         assert(b == 0 || b == 1 || b >= 9);
         int count = b == 0 ? 12 : b == 1 ? 10 : 5;
-        for (int pattern = 0; pattern < 1 + (b >= 9); pattern++) {
-            int nq = min(count, b) - pattern;
+        for (int pattern = 0; pattern < 1 + (b != 1); pattern++) {
+            int nq = max(0, min(count, b) - pattern);
+            bool fixed = pattern && !b;
             Stream rand{uint64_t(773 + t)};
             bool done = false;
             for (int trial = 1; trial <= 64; trial++) {
                 Span recovered;
                 Matrix rows;
                 int terms = 0;
-                for (int i = 0; i < count; i++) {
+                if (fixed)
+                    for (int k = 0; k < 8; k++) recovered.insert(products[k]);
+                for (int i = 0; i < count - int(fixed); i++) {
                     Row row{};
                     for (int j = 0; j < (i < nq ? b : c); j++) add(row, rand.draw(), low[j]);
                     reduce13(row);
@@ -52,13 +55,13 @@ int main(int argc, char **argv)
                     for (int x : row) terms += x != 0;
                     for (auto &v : A.products(row, i < nq ? 3 : 2)) recovered.insert(v);
                 }
-                trace << t << "," << count << "," << trial << "," << nq << "," << recovered.rank
-                      << endl;
+                trace << t << "," << count - fixed << "," << trial << "," << nq << ","
+                      << recovered.rank << endl;
                 if (recovered.rank == ideal.rank) {
                     for (auto &v : rows) emit(pattern ? other : cuts, v);
-                    (pattern ? mixed : cout)
-                        << t << "," << ideal.rank << "," << b << "," << c << "," << affine.rank
-                        << "," << count << "," << nq << "," << trial << "," << terms << endl;
+                    (pattern ? mixed : cout) << t << "," << ideal.rank << "," << b << "," << c
+                                             << "," << affine.rank << "," << count - fixed << ","
+                                             << nq << "," << trial << "," << terms << endl;
                     done = true;
                     break;
                 }
