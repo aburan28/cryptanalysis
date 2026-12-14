@@ -130,6 +130,9 @@ jobs:
             suite/research/multiset_indicators_20261214/Indicators.lean
             suite/research/multiset_indicators_20261214/lakefile.toml
             suite/research/multiset_indicators_20261214/lean-toolchain
+            suite/research/multiset_full_counts_20261214/FullCounts.lean
+            suite/research/multiset_full_counts_20261214/lakefile.toml
+            suite/research/multiset_full_counts_20261214/lean-toolchain
             suite/research/multiset_omissions_20261214/Omissions.lean
             suite/research/multiset_omissions_20261214/lakefile.toml
             suite/research/multiset_omissions_20261214/lean-toolchain

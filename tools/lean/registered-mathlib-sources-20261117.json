@@ -1943,6 +1943,24 @@
         "Omissions.cycle",
         "Omissions.quota"
       ]
+    },
+    "suite/research/multiset_full_counts_20261214/FullCounts.lean": {
+      "sha256": "2303ac307115c0a78798e448346d34b90534a56b0f02899a0eccbd8474eda20f",
+      "project_inputs": {
+        "suite/research/multiset_full_counts_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_full_counts_20261214/lakefile.toml": "e43c8c6a2770b789d6116044e0b10f1e48cce9e97323f5e27754bd735b1d6365"
+      },
+      "requested": [
+        "interval",
+        "cancel",
+        "nine"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FullCounts.interval",
+        "FullCounts.cancel",
+        "FullCounts.nine"
+      ]
     }
   }
 }
