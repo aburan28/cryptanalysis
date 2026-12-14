@@ -1757,6 +1757,42 @@
         "Deficit.sum_bound",
         "Deficit.forced"
       ]
+    },
+    "research/prime_field_m4_ratchet_20261214/lean/PrimeM4Ratchet.lean": {
+      "sha256": "f8b7027228470a3bfdcfa735ab15c724d18d1a425b222a604188209dd890e5ad",
+      "project_inputs": {
+        "research/prime_field_m4_ratchet_20261214/lean/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "research/prime_field_m4_ratchet_20261214/lean/lakefile.toml": "e43fede9ecf9468d72a0f37b6345cdc06de82622e2ec75e4602c4427b2f52ddf"
+      },
+      "requested": [
+        "rr_m4_quartic_quotient_identity",
+        "rr_m4_root_on_curve",
+        "rr_m4_same_sign_split_norm",
+        "rr_m4_d3_one_step_horner_identity",
+        "rr_m4_d3_analytic_u_elimination",
+        "montgomery_batch_inv_two",
+        "montgomery_batch_inv_three",
+        "shifted_m2_shared_secant_denom",
+        "pigeonhole_m3_minority_or_same",
+        "pigeonhole_m4_sixteen_partition",
+        "m4_shifted_reduction_group_identity",
+        "window_reseeded_gray_budget_bound"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "PrimeM4Ratchet.rr_m4_quartic_quotient_identity",
+        "PrimeM4Ratchet.rr_m4_root_on_curve",
+        "PrimeM4Ratchet.rr_m4_same_sign_split_norm",
+        "PrimeM4Ratchet.rr_m4_d3_one_step_horner_identity",
+        "PrimeM4Ratchet.rr_m4_d3_analytic_u_elimination",
+        "PrimeM4Ratchet.montgomery_batch_inv_two",
+        "PrimeM4Ratchet.montgomery_batch_inv_three",
+        "PrimeM4Ratchet.shifted_m2_shared_secant_denom",
+        "PrimeM4Ratchet.pigeonhole_m3_minority_or_same",
+        "PrimeM4Ratchet.pigeonhole_m4_sixteen_partition",
+        "PrimeM4Ratchet.m4_shifted_reduction_group_identity",
+        "PrimeM4Ratchet.window_reseeded_gray_budget_bound"
+      ]
     }
   }
 }
