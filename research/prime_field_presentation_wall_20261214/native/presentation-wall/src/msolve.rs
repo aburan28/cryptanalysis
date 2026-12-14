@@ -33,10 +33,17 @@ pub struct MsolveReport {
     pub elapsed_s: f64,
     pub cpu_s: f64,
     /// Degree of the eliminating polynomial of msolve's rational
-    /// parametrisation: the number of solutions in the algebraic closure for a
-    /// radical ideal in shape position. `None` when the output is not a
-    /// parametrisation (no solution, or positive dimension).
+    /// parametrisation, read from the `-o` file: the number of solutions in the
+    /// algebraic closure for a radical ideal in shape position. `None` when the
+    /// output file is empty or is not a parametrisation.
     pub parametrisation_degree: Option<u64>,
+    /// `degree of ideal` from msolve's own COMPUTATIONAL DATA block: the number
+    /// of solutions in the algebraic closure with multiplicity. This is present
+    /// for every solved cell, including the ones whose `-o` file msolve leaves
+    /// empty, so it is the primary cross-check against the exact oracle.
+    pub degree_of_ideal: Option<u64>,
+    /// `deg. sqfr. elim. pol.`: the number of *distinct* closure solutions.
+    pub squarefree_elim_degree: Option<u64>,
     pub output_kind: String,
     pub raw_log: String,
 }
@@ -193,6 +200,12 @@ pub fn run_cell(
         elapsed_s: parse_time(&log, "overall(elapsed)").unwrap_or(f64::NAN),
         cpu_s: parse_time(&log, "overall(cpu)").unwrap_or(f64::NAN),
         parametrisation_degree: pdeg,
+        degree_of_ideal: if censored { None } else { parse_labelled(&log, "degree of ideal") },
+        squarefree_elim_degree: if censored {
+            None
+        } else {
+            parse_labelled(&log, "deg. sqfr. elim. pol.")
+        },
         output_kind: okind,
         raw_log: log,
     })
@@ -229,6 +242,24 @@ size of basis                     4
         assert_eq!(deg, 6);
         assert_eq!(cols, 41);
         assert_eq!((r, c), (12, 41));
+    }
+
+    const DEGREE_BLOCK: &str = r#"
+---------- COMPUTATIONAL DATA -----------
+degree of ideal                   6
+#dense rows                       3
+deg. elim. pol.                   6
+deg. sqfr. elim. pol.             2
+-----------------------------------------
+"#;
+
+    #[test]
+    fn degree_of_ideal_and_squarefree_degree_are_parsed() {
+        // These are the fields msolve reports even when it leaves the `-o`
+        // file empty, which is what happens on the chained m = 3 cells.
+        assert_eq!(parse_labelled(DEGREE_BLOCK, "degree of ideal"), Some(6));
+        assert_eq!(parse_labelled(DEGREE_BLOCK, "deg. sqfr. elim. pol."), Some(2));
+        assert_eq!(parse_labelled(DEGREE_BLOCK, "deg. elim. pol."), Some(6));
     }
 
     #[test]

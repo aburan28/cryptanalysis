@@ -267,14 +267,22 @@ fn run_cell(
         true
     };
 
-    // Cross-check msolve's parametrisation degree against the oracle.
-    let agreement = match (rep.parametrisation_degree, orc.closure) {
-        _ if rep.status != "ok" => "censored",
-        (Some(d), c) if c != u64::MAX && d == c => "agree",
-        (Some(_), c) if c == u64::MAX => "oracle_positive_dimension",
-        (Some(_), _) => "disagree",
-        (None, 0) if rep.output_kind == "no_solution" => "agree",
-        (None, _) => "unparsed_or_no_solution",
+    // Cross-check msolve against the exact oracle. msolve's `degree of ideal`
+    // is the number of closure solutions with multiplicity and is reported for
+    // every solved cell, so it is the primary comparison; the parametrisation
+    // degree from the `-o` file is used only when msolve left that field out.
+    let msolve_count = rep.degree_of_ideal.or(rep.parametrisation_degree);
+    let agreement = if rep.status != "ok" {
+        "censored"
+    } else if orc.closure == u64::MAX {
+        "oracle_positive_dimension"
+    } else {
+        match msolve_count {
+            Some(d) if d == orc.closure => "agree",
+            Some(_) => "disagree",
+            None if orc.closure == 0 => "agree",
+            None => "no_msolve_count",
+        }
     };
 
     let log_path = workdir.join(format!("{}.log", cell.id()));
@@ -319,6 +327,8 @@ fn run_cell(
         j::f("msolve_elapsed_s", rep.elapsed_s),
         j::f("msolve_cpu_s", rep.cpu_s),
         j::opt_u64("msolve_parametrisation_degree", rep.parametrisation_degree),
+        j::opt_u64("msolve_degree_of_ideal", rep.degree_of_ideal),
+        j::opt_u64("msolve_squarefree_elim_degree", rep.squarefree_elim_degree),
         j::s("msolve_output_kind", &rep.output_kind),
         // oracle and controls
         j::n("oracle_rational_solutions", orc.rational),
