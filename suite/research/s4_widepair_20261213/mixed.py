@@ -19,8 +19,8 @@ def rank(a):
 
 def trial(k,seed):
     rng=random.Random(seed)
-    low=[x for x in B if sum(x)<=2 or sum(x) in (3,4) and max(x)>=3]
-    assert len(low)==22
+    low=[x for x in B if sum(x)<=2 or x==(1,1,1) or sum(x) in (3,4) and max(x)>=3]
+    assert len(low)==23
     pool=sorted(set(add(x,y) for x,y in pairs(low,2)))
     polys=[{x:1} for x in low]
     for _ in range(57-len(low)):
@@ -46,7 +46,7 @@ def encode(polys):
 
 if __name__=='__main__':
     import sys
-    for k in (12,20,32):
+    for k in (8,10,12,16,24):
         for seed in range(5):
             p=trial(k,seed)
             result=screen(p)
