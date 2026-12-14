@@ -1,0 +1,9 @@
+Fixed 891 inputs of #2818. At each k start with #2815 interpolation,
+plain linear rank plus k and the #2818 cubic product count. Seek
+forced kernel dimensions and geometric restrictions for misses.
+Try sparse triangular graphs by k and record exceptions, without
+claiming failed searches prove impossibility. Build one presentation
+per input symbolically using pivot ranks and explicit selected forms.
+Independently verify all equations, homogeneous ranks and exclusions.
+Compare costs, coordinate counts and regularity with #2817 and #2818.
+No held-out selection or timing claims.
