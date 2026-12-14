@@ -15,6 +15,15 @@ use crate::curve::{Curve, Point};
 use crate::field::Counters;
 use crate::la::{Eliminator, Insert, Row};
 use crate::prng::SplitMix64;
+use std::time::Instant;
+
+/// Wall-clock trace of one arm run, printed when `LP_TRACE` is set. Diagnostic
+/// only: no reported number comes from a wall clock.
+fn trace(label: &str, t: &Instant) {
+    if std::env::var_os("LP_TRACE").is_some() {
+        eprintln!("      [trace] {label}: {:.3} s", t.elapsed().as_secs_f64());
+    }
+}
 
 /// Which relations an arm accepts, and over which window it searches.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -578,6 +587,7 @@ pub fn run_arm(
     // Optional permutation null (see `ArmConfig::null_relabel`).
     let mut null_rng = cfg.null_relabel.map(SplitMix64::new);
 
+    let phase_clock = Instant::now();
     let mut elim = Eliminator::new(curve.r, aux_cols);
     let mut rng = SplitMix64::new(cfg.stream_seed);
     let mut sources: Vec<(Decomposition, u64)> = Vec::new();
@@ -672,6 +682,8 @@ pub fn run_arm(
             }
         }
     }
+    trace("collection", &phase_clock);
+    let phase_clock = Instant::now();
     res.stop_reason = stop_reason.to_string();
     res.censored = res.base_rank < res.base_target_rank;
     res.solved_base = !res.censored;
@@ -684,12 +696,16 @@ pub fn run_arm(
     res.cost_collect = collect_cost;
     res.oracle_scan_gops = oracle_gops;
 
+    trace("stats", &phase_clock);
+    let phase_clock = Instant::now();
     // Solve the base block.
     let t3 = Counters::read();
     let sol = elim.solve_base();
     la_cost = la_cost.plus(&Counters::read().since(&t3));
     res.cost_la = la_cost;
 
+    trace("solve_base", &phase_clock);
+    let phase_clock = Instant::now();
     // Bookkeeping replay: rebuild a sample of final base pivot rows from the
     // recorded sparse combination of source relation ids and check the
     // combination against the group. This checks the provenance arithmetic. It
@@ -736,6 +752,8 @@ pub fn run_arm(
         }
     }
 
+    trace("replay", &phase_clock);
+    let phase_clock = Instant::now();
     // The check with power: every solved base logarithm against the curve.
     // A merge that eliminated the wrong column drops a nonzero large-prime
     // term from the row, so the solution it feeds is wrong even though each
@@ -751,6 +769,8 @@ pub fn run_arm(
         }
     }
 
+    trace("fb_log_check", &phase_clock);
+    let phase_clock = Instant::now();
     // Target descent, identical in every arm: rerandomise `Q + [c] G` until it
     // decomposes entirely into base points whose logarithms the arm solved.
     if res.solved_base && sol.len() == base_cols {
@@ -811,6 +831,21 @@ pub fn run_arm(
         }
     }
 
+    trace("descent", &phase_clock);
+    if std::env::var_os("LP_TRACE").is_some() {
+        eprintln!(
+            "      [trace] reduction_steps {} peak_fill {} offered {} descent_tries {} sol_complete {} replay_prov_total {}",
+            elim.reduction_steps,
+            elim.peak_fill,
+            elim.offered,
+            res.descent_tries,
+            sol.len() == base_cols,
+            elim.base_pivots
+                .iter()
+                .map(|&pc| elim.provenance(pc).map_or(0, <[(u32, u64)]>::len))
+                .sum::<usize>()
+        );
+    }
     res.cost_total = res
         .cost_factor_base
         .plus(&res.cost_setup)

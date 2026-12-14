@@ -9,9 +9,25 @@
 //! exactly as for the candidate arms.
 //!
 //! The negation map folds `P` and `-P` into one walk class, so the walk is on
-//! about `r/2` classes. Fruitless cycles, the known failure mode of the
-//! negation map, are escaped by a deterministic doubling after a bounded number
-//! of repeats of the same class, and every escape is counted.
+//! about `r/2` classes. Fruitless cycles are the known failure mode of the
+//! negation map, and the escape has to be **canonical in the cycle**: two walks
+//! that enter the same cycle at different points must leave it at the same
+//! point, or the collision the whole method depends on is destroyed. So the
+//! escape here rewinds to the cycle member with the smallest abscissa and
+//! doubles from there. An escape that simply doubles wherever the repeat was
+//! noticed is not canonical, and a walk built on it never finds a useful
+//! collision above toy sizes.
+//!
+//! A canonical escape is still not enough on its own: the escaped walk is again
+//! a deterministic map and can close into a short orbit of its own that happens
+//! to contain no distinguished point, after which the walk runs forever without
+//! storing anything. So the reference also uses the standard van Oorschot-Wiener
+//! structure: the distinguished-point table persists across walk *segments*, and
+//! a segment that has stored no new distinguished point for a bounded number of
+//! steps is abandoned and a fresh segment is started from a new random
+//! `[u] G + [v] Q`. A collision between any two segments recovers the scalar, so
+//! restarting costs work but never correctness. Both failures above were
+//! observed in this study and are recorded in REPORT.md.
 
 use crate::curve::{Curve, Point};
 use crate::field::Counters;
@@ -31,6 +47,8 @@ pub struct RhoResult {
     pub stored: usize,
     /// Fruitless-cycle escapes applied.
     pub escapes: u64,
+    /// Walk segments abandoned because they stalled in a short orbit.
+    pub restarts: u64,
     /// Charged work for the whole online interval.
     pub cost: Counters,
     /// Was the run cut off by the step cap?
@@ -76,12 +94,27 @@ pub fn solve(curve: &Curve, q: Point, seed: u64, step_cap: u64) -> RhoResult {
     // characteristic trap is a cycle of length two or four in the folded walk,
     // so consecutive-repeat detection alone has no power; a short ring buffer
     // catches the alternating cases too.
-    const HISTORY: usize = 12;
-    let mut history = [u64::MAX; HISTORY];
-    let mut hpos = 0usize;
+    const HISTORY: usize = 16;
+    // (class abscissa, ordinate, cu, cv) of the recent steps, newest last.
+    let mut history: Vec<(u64, u64, u64, u64)> = Vec::with_capacity(HISTORY);
+    // Segment stall detector: steps since the last new distinguished point.
+    let mut since_dp = 0u64;
 
+    // A segment that has gone this long without storing a distinguished point
+    // is stuck in a short orbit; abandon it and start a new one.
+    let stall_limit = 64 * (mask + 1);
     while res.steps < step_cap {
         res.steps += 1;
+        since_dp += 1;
+        if since_dp > stall_limit {
+            res.restarts += 1;
+            since_dp = 0;
+            history.clear();
+            cu = rng.in_range_nonzero(r);
+            cv = rng.in_range_nonzero(r);
+            cur = curve.add(curve.mul(cu, g), curve.mul(cv, q));
+            continue;
+        }
         let Some((x, y)) = cur else {
             // Hit the identity: [cu] G + [cv] Q = O gives the logarithm directly.
             if cv % r != 0 {
@@ -101,20 +134,31 @@ pub fn solve(curve: &Curve, q: Point, seed: u64, step_cap: u64) -> RhoResult {
         }
         let class = x;
 
-        // Fruitless-cycle escape: a revisited class inside the recent window
-        // means the folded walk is trapped. One doubling leaves the cycle
-        // deterministically; every escape is counted.
-        if history.contains(&class) {
+        // Fruitless-cycle escape. A revisited class inside the recent window
+        // means the folded walk is trapped in a cycle. Rewind to the cycle's
+        // canonical member -- the one with the smallest abscissa -- and double
+        // from there, so every walk entering this cycle leaves it at the same
+        // point and collisions survive.
+        if let Some(k) = history.iter().position(|e| e.0 == class) {
             res.escapes += 1;
-            cur = curve.add(cur, cur);
-            cu = cu * 2 % r;
-            cv = cv * 2 % r;
-            history = [u64::MAX; HISTORY];
-            hpos = 0;
+            let mut best = (class, folded_y, cu, cv);
+            for e in history[k..].iter() {
+                if e.0 < best.0 {
+                    best = *e;
+                }
+            }
+            let (bx, by, bu, bv) = best;
+            let bp = Some((bx, by));
+            cur = curve.add(bp, bp);
+            cu = bu * 2 % r;
+            cv = bv * 2 % r;
+            history.clear();
             continue;
         }
-        history[hpos] = class;
-        hpos = (hpos + 1) % HISTORY;
+        if history.len() == HISTORY {
+            history.remove(0);
+        }
+        history.push((class, folded_y, cu, cv));
 
         if x & mask == 0 {
             if let Some(&(ou, ov)) = table.get(&x) {
@@ -134,6 +178,7 @@ pub fn solve(curve: &Curve, q: Point, seed: u64, step_cap: u64) -> RhoResult {
                 continue;
             }
             table.insert(x, (cu, cv));
+            since_dp = 0;
         }
 
         let idx = (x as usize ^ (folded_y as usize) << 1) % PARTITIONS;
@@ -173,14 +218,30 @@ mod tests {
 
     #[test]
     fn rho_recovers_the_target_on_toy_instances() {
-        for bits in [10u32, 12, 14] {
+        for bits in [10u32, 12, 14, 16, 18, 20, 22, 24] {
             let inst = derive_instance(bits, &[11u8; 32]);
-            let res = solve(&inst.curve, Some(inst.q), 2024, 4_000_000);
+            let res = solve(&inst.curve, Some(inst.q), 2024, 80_000_000);
             assert!(res.verified, "rho failed at {bits} bits: {res:?}");
             assert_eq!(res.recovered, Some(inst.d), "wrong scalar at {bits} bits");
             assert!(res.steps > 0);
             assert!(res.cost.gops > 0);
         }
+    }
+
+    /// Above toy sizes the escape has to be canonical in the cycle; this
+    /// covers several seeds at one rung so a seed-specific escape failure
+    /// cannot pass unnoticed.
+    #[test]
+    fn rho_recovers_the_target_under_many_seeds() {
+        let inst = derive_instance(22, &[11u8; 32]);
+        let mut failures = Vec::new();
+        for seed in 0..16u64 {
+            let res = solve(&inst.curve, Some(inst.q), seed, 80_000_000);
+            if !res.verified || res.recovered != Some(inst.d) {
+                failures.push((seed, res.steps, res.escapes, res.stored));
+            }
+        }
+        assert!(failures.is_empty(), "rho failed for seeds {failures:?}");
     }
 
     #[test]

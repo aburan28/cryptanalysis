@@ -1,0 +1,6 @@
+name = "largePrimeResidual"
+version = "0.1.0"
+defaultTargets = ["LargePrimeResidual"]
+
+[[lean_lib]]
+name = "LargePrimeResidual"

@@ -1,77 +1,132 @@
-# Resume: cryptanalysis @ claude/vibrant-wozniak-2z8nfx (symmetry-closure fragility)
+# Resume: cryptanalysis @ research/prime-large-prime-residual-20261214
 
 ## Goal
-Decide whether an index-calculus symmetry fold is **brittle** (a small
-broken fraction costs disproportionately) or **exactly proportional**, so
-that lead design knows whether an approximately symmetric factor base is
-worth anything.  Task line: `docs/ACTIVE.md`, PR #2791.
+Decide, by measurement with every cost charged, whether single- and
+double-large-prime *partial* relations raise the base rank gained per charged
+operation of prime-field elliptic-curve index calculus above the
+full-relation baseline, once the cost of locating the large legs, of merging
+the partials, and of the linear-algebra fill those merges create are all
+charged. Toy, public, synthetic instances only; no sub-rho or NIST-size claim
+is made or implied.
 
 ## Lead / hypothesis
-From `HMarcusWH/Riemann-Encabulator-2`, assessed in
-`isogeny-labs/workspace` PR #795
-(`docs/notes/riemann-encabulator-2-20261214/ASSESSMENT.md`): that
-repository pairs an exact linear reduction (ambient dimension
-268,435,456 to rank four) with the control that **one sign flip destroys
-it**.  Preregistered in the module docs:
+Lead `prime_field_large_prime_residual_20261214` ("runs L9"), one of four
+parallel prime-field index-calculus leads of wave 2. Draft PR
+isogeny-labs/cryptanalysis#2828, Conductor task `T-737`.
 
-- **H0 (expected)** value is exactly proportional: `columns = n + 2b` and
-  the relations needed track `columns`.
-- **H1 (the transfer)** the fold is brittle: a small broken fraction
-  costs more than its share.
-- **Kill criterion**: a flat relations-per-column curve kills the lead.
+- H1 (the lead): at some window multiplier `kappa > 1`, an arm that accepts
+  partial relations with one or two legs outside the base reaches more base
+  rank per charged group operation than the full-relation arm at `kappa = 1`.
+- H0 (the prior-art prediction): it does not. The decomposition oracle must
+  *locate* the large legs -- there is no smoothness test on an elliptic curve
+  -- so the per-attempt oracle cost grows with the large window, and the
+  merges densify the rows, and both cancel the yield gain.
+- Where H0 comes from: `crypto-autoresearcher:ledger/proposals/IDEA-20260926-1db0e8.yaml`
+  prices every `j`-large-prime composition on a *binary subspace* factor base
+  and closes the column for that population, naming as the one reopening
+  condition an oracle whose cost is FLAT in the large block. This run is the
+  prime-field analogue with the linear algebra charged, which that record does
+  not charge. Related: `IDEA-20260906-f9f8c8` (fill-budgeted elimination),
+  `crypto:research/notes/ecc2k130/ic_next_leads_20261012/REPORT.md` lead 4.
+- Falsifier: if the large-prime arms are at or below the full-relation arm on
+  base rank per charged operation at every `kappa` and every rung, the lead is
+  negative for this protocol.
 
 ## Spec
-- Preregistration (arms, cells, seeds, kill criterion, why the arm is
-  matched and why it has power): module docs of
-  `suite/src/cryptanalysis/ic_framework/symmetry_fragility.rs` and the
-  "fragility arm" block of `.../cm_orbit.rs`.
-- Instrument: `cm_orbit_broken_factor_base` / `CmOrbitBrokenBase`
-  (withholds the orbit relation on a nested, seeded subset of orbits,
-  points unchanged) and `run_fragility_stream` (one shared ordered
-  relation stream replayed into every arm's column map).
-- Runner: `suite/examples/symmetry_fragility.rs`, five pinned `j = 0`
-  cells x three replicate streams.
-- Seed manifest: study `symmetry-fragility/v1`; broken-order stream
-  `broken_orbit_order(orbits, 1)` (splitmix64 Fisher-Yates, shared by
-  every arm so broken sets are nested); relation stream `(a, b)` from
-  `stream_seed` in {7, 8, 9} alone, never from the arm; instances
-  `find_j0_instance(bits, seed)` for (20,11), (24,5), (24,7), (28,3).
-- Sources checked: research-kb and ecdb MCP servers were **not
-  reachable** this session; the prior-art review is a capability map of
-  `/home/user/cryptanalysis` + `/home/user/crypto` only (recorded in the
-  note).  Treat novelty statements as unqualified until the KB is run.
+- Protocol: `research/prime_field_large_prime_residual_20261214/PROTOCOL.md`
+  (frozen before any measurement).
+- Seeds: `research/prime_field_large_prime_residual_20261214/SEEDS.json`
+  (schema `experiment-seeds/v1`, prng splitmix64 v1, root recorded there;
+  every child stream is `SHA256("<stream>" || root [ || cell || replicate ])`).
+- Instances: public synthetic toy curves over prime fields, `p` the first
+  prime at or above `2^bits`, `bits in {16, 18, 20, 22, 24}` at `m = 3` and
+  `{16, 20, 24}` at `m = 4`; ordinary, `j != 0, 1728`, `#E(F_p)` prime and
+  equal to the subgroup order `r`. Orders are counted exactly by summing the
+  quadratic character over the whole field, never estimated.
+- Reference arms: (a) the full-relation arm at `kappa = 1` (the baseline this
+  lead must beat), (b) the bigger-base control (`kappa * B` columns, no
+  large-prime trick), (c) matched single-target negation-map Pollard rho on
+  the same point in the same binary and the same counters,
+  (d) the strongest existing native prime-field single-large-prime baseline,
+  `suite/src/cryptanalysis/prime_orbit_index_calculus.rs`, which is `m = 2`
+  and automorphism-orbit based and is cited, not re-run.
+- Implementation: zero-dependency Rust crate
+  `research/prime_field_large_prime_residual_20261214/native/lpresidual/`.
 
 ## State
-- Builder + harness land with 5 module tests, all passing; clippy clean
-  on both touched files.
-- Controls: `broken = 0` is byte-identical to `cm-orbit` (A/A);
-  `broken = n` is the unfolded baseline; the **positive control**
-  (`overfolded_factor_base`, two orbits wrongly merged) was detected in
-  **15/15** runs (0 correct), so the metric can see a damaged fold.
-- Sound arms: **87/87** pinned the target and **all recovered the
-  planted logarithm**, 0 inconsistent.
-- Measured outcome (medians over 3 replicates, ratio of measured to the
-  linear interpolation between the folded and unfolded endpoints):
-  - one logarithm (`relations_to_pin`): **19/19 below 1**, median
-    **0.756** -> sub-proportional, the fold is robust.
-  - all factor-base logarithms (`relations_to_full_rank`): **18/19 above
-    1**, median **1.340**, max 1.849 -> super-proportional.
-  - Both H0 and H1 refuted; the direction depends on which cost is meant.
-- `[pcc:unverified]`: no validator replay yet.
-
-## Deviations / blockers
-- **Resume checkpoint was written after the first two sweep runs, not
-  before** (AGENTS.md "Resume checkpoints in S3 before every run").
-  Recorded rather than hidden; the runs are reproducible from the frozen
-  seeds above.
-- research-kb / ecdb unavailable (above).
-- No `bench.record/v1`: this is a structural relation-count measurement
-  with no timing or speed claim, so no `benchmarks/` row is proposed.
+- Conductor `T-737` claimed, PR #2828 linked, `core.hooksPath` set to
+  `.githooks`.
+- research-kb queried (3 queries) and the prior art above read in full.
+- Crate written: `sha256`, `prng`, `field` (charged counters: fmul, finv,
+  fadd, gops), `curve` (affine Weierstrass), `fixtures` (exact order count),
+  `ic` (point set, signed pair table, exact `m = 3` and 2+2 `m = 4` oracles,
+  the four arms, the permutation null), `la` (structured elimination with the
+  auxiliary columns pivoted out first, fill and reduction steps charged,
+  provenance for replay), `rho` (negation-map reference), `svg`, `main`.
+- PROTOCOL.md + SEEDS.json + the crate are frozen and pushed (commit
+  429ba4591). 34 release unit tests pass, clippy clean, `selftest` PASS.
+- Lean proof done: `lean/LargePrimeResidual.lean` builds with `lake build` on
+  leanprover/lean4:v4.35.0, 0 sorry, 0 native_decide, axioms audited into
+  `lean/lean-receipt.json` (propext / Classical.choice / Quot.sound only).
+- First panel attempt aborted at the `m=3 p20` rung: the Pollard rho reference
+  failed. Two defects found and fixed, both recorded for REPORT.md:
+  (1) the fruitless-cycle escape was not canonical in the cycle, so two walks
+  entering one cycle left it at different points and the collision was
+  destroyed; now the escape rewinds to the cycle member of smallest abscissa;
+  (2) a canonical escape still closes into short orbits with no distinguished
+  point, so the reference now keeps the distinguished-point table across walk
+  segments and restarts a segment that has stalled (van Oorschot-Wiener).
+  The panel also no longer aborts on a reference failure: it records a
+  censored row. The aborted run's partial output was discarded; the panel is
+  rerun in full. The change touched only the reference arm and the failure
+  handling, never the candidate arms or the relation stream.
+- Panel rerunning now; no measured cell is committed yet.
 
 ## Next steps
-1. Mechanism test: the extra cost should track the broken orbits the
-   pinning sub-system actually touches, not the number broken.
-2. The sparse / small-field regime (binary-field IC, F_2 linear algebra,
-   2-core and peeling), where a genuine threshold is plausible; this
-   prime-field panel cannot see one.
-3. Independent validator replay for a pcc claim id.
+Run from `/home/adamburan/work/wt-prime-large-prime-residual-20261214`:
+1. `cd research/prime_field_large_prime_residual_20261214/native/lpresidual && cargo test --release`
+2. `cargo clippy --release --all-targets -- -D warnings`
+3. `taskset -c 11 ./target/release/lpresidual selftest`
+4. `taskset -c 11 ./target/release/lpresidual fixtures --root <root from SEEDS.json>`
+   then freeze its output into `SEEDS.json` (`instances`, `instances_digest`).
+5. Commit `PROTOCOL.md` + `SEEDS.json` + the crate (freeze), push.
+6. `taskset -c 11 ./target/release/lpresidual run --root <root> --seeds ../../SEEDS.json --out ../..`
+7. `REPORT.md` with the SVG, the Lean proof under `lean/`, the session-log
+   entry, then mark PR #2828 ready and enable auto-merge.
+
+## Runs in flight
+`exp compute -- taskset -c 11 ./native/lpresidual/target/release/lpresidual run
+--root 08a9308ec2f9d94efec90f2f19023546a6925907323418a2f6a8e448dc31d620
+--seeds SEEDS.json --out .`
+from `research/prime_field_large_prime_residual_20261214`, one thread on CPU 11,
+log `/tmp/lpresidual-run.log`. It writes `cells.csv`, `results-summary.json`,
+`rank-per-op-m3.svg` and `rank-per-op-m4.svg` into that directory. Collect by
+reading those files; the log carries the per-cell trace. Expected well under an
+hour. Rerun the exact command to reproduce: every cell is deterministic from
+`SEEDS.json`.
+
+## Stop and success conditions
+- Budget: one thread, pinned with `taskset -c 11`, under 4 GB RSS, under about
+  one hour of wall time for the whole panel. Every arm on one instance gets
+  the identical charged group-operation budget `256 * B^2`, so a censored cell
+  is still a comparable cell; censored cells are kept, never dropped.
+- Success for the lead (H1): a large-prime arm above the full-relation arm on
+  base rank per charged operation, reproduced across the three replicate
+  streams, with the replay and permutation-null controls passing.
+- Negative-for-this-protocol (H0): the large-prime arms at or below the
+  baseline at every `kappa` and rung. That is a valid outcome and is reported
+  as one.
+- Hard stop: the controls failing (sound replay below 100%, the permutation
+  null replaying as sound, any witness failure) invalidates the panel; fix the
+  harness and rerun rather than reporting the cells.
+
+## Open questions
+- How much of any large-prime yield gain survives the oracle's `kappa`-scaled
+  locate cost? The `oracle_scan_gops` column isolates it so a reader can
+  substitute another oracle's scaling, which is exactly the "cost flat in the
+  large block" condition prior art names as the one reopening condition.
+- The linear algebra here is exact structured Gaussian elimination, not the
+  block Wiedemann a production pipeline would run on the filtered core, so the
+  absolute LA share is an upper bound. Arm-to-arm ratios are unaffected.
+- No `PCC-*` id is minted: this commit carries no coordinate-input evaluator,
+  so every number stays `[pcc:unverified]`.

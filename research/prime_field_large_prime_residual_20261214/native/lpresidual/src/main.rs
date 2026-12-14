@@ -68,6 +68,37 @@ fn main() {
             let root = arg_root(&args);
             cmd_fixtures(&root);
         }
+        "cell" => {
+            let root = arg_root(&args);
+            let m: u32 = flag(&args, "--m").and_then(|v| v.parse().ok()).unwrap_or(3);
+            let bits: u32 = flag(&args, "--bits").and_then(|v| v.parse().ok()).unwrap_or(20);
+            let kappa: u64 = flag(&args, "--kappa").and_then(|v| v.parse().ok()).unwrap_or(4);
+            let rep: u32 = flag(&args, "--rep").and_then(|v| v.parse().ok()).unwrap_or(0);
+            let arm = match flag(&args, "--arm").as_deref() {
+                Some("full") => Arm::Full,
+                Some("bigbase") => Arm::BigBase,
+                Some("slp") => Arm::SingleLargePrime,
+                _ => Arm::DoubleLargePrime,
+            };
+            let inst = derive_instance(bits, &root);
+            let b = base_bound(inst.curve.p, m);
+            let cell = format!("m{m}-{}-{}-k{kappa}", inst.label, arm.name());
+            let cfg = ArmConfig {
+                arm,
+                kappa,
+                m,
+                base_bound: b,
+                attempt_cap: attempt_cap(b),
+                gops_budget: gops_budget(b),
+                stream_seed: SplitMix64::cell_seed("stream", &root, &cell, rep),
+                null_relabel: None,
+                replay_rows: 16,
+            };
+            let t = std::time::Instant::now();
+            let res = ic::run_arm(&inst.curve, Some(inst.q), &cfg, None);
+            eprintln!("cell {cell} rep {rep}: {:.3} s", t.elapsed().as_secs_f64());
+            eprintln!("{res:#?}");
+        }
         "run" => {
             let root = arg_root(&args);
             let seeds = flag(&args, "--seeds").map(PathBuf::from);
@@ -295,8 +326,18 @@ fn cmd_run(root: &[u8], seeds: Option<&std::path::Path>, out: &std::path::Path) 
             for rep in 0..REPLICATES {
                 let seed = SplitMix64::cell_seed("targets", root, &format!("rho-{}", inst.label), rep);
                 let rr = rho::solve(c, Some(inst.q), seed, 400_000_000);
-                assert!(rr.verified, "rho reference failed on {}", inst.label);
-                assert_eq!(rr.recovered, Some(inst.d), "rho recovered the wrong scalar");
+                // A failed reference run is kept as a censored row, never
+                // dropped and never allowed to abort the panel. A wrong scalar
+                // would be a correctness fault and does abort.
+                if let Some(d) = rr.recovered {
+                    assert_eq!(d, inst.d, "rho recovered the wrong scalar on {}", inst.label);
+                }
+                if !rr.verified {
+                    eprintln!(
+                        "   RHO CENSORED on {}: steps {} escapes {} restarts {} stored {}",
+                        inst.label, rr.steps, rr.escapes, rr.restarts, rr.stored
+                    );
+                }
                 rho_rows.push((rep, inst.label.clone(), rep, rr));
             }
         }
@@ -597,7 +638,7 @@ fn write_summary(
     for (k, (_, label, rep, r)) in rho_rows.iter().enumerate() {
         let _ = writeln!(
             s,
-            "    {{\"instance\": {}, \"replicate\": {rep}, \"steps\": {}, \"gops\": {}, \"fmul\": {}, \"finv\": {}, \"stored\": {}, \"escapes\": {}, \"verified\": {}}}{}",
+            "    {{\"instance\": {}, \"replicate\": {rep}, \"steps\": {}, \"gops\": {}, \"fmul\": {}, \"finv\": {}, \"stored\": {}, \"escapes\": {}, \"restarts\": {}, \"verified\": {}, \"censored\": {}}}{}",
             j(label),
             r.steps,
             r.cost.gops,
@@ -605,7 +646,9 @@ fn write_summary(
             r.cost.finv,
             r.stored,
             r.escapes,
+            r.restarts,
             r.verified,
+            r.censored,
             if k + 1 == rho_rows.len() { "" } else { "," }
         );
     }

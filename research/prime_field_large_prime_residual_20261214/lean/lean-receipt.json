@@ -1,0 +1,24 @@
+{
+  "command": "lake build  (and: lean LargePrimeResidual.lean)",
+  "custom_axioms": [],
+  "cwd": "research/prime_field_large_prime_residual_20261214/lean",
+  "dependencies": "none (Lean 4 core only; no Mathlib, no lake require)",
+  "exit_code": 0,
+  "lean4checker_available": false,
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "native_decide_count": 0,
+  "note": "Identities about integer linear algebra modulo r. Not an ECDLP claim, not a measurement, not a speed claim. No PCC-* id is minted for them; prose citing them carries [pcc:unverified].",
+  "project": "largePrimeResidual",
+  "schema": 1,
+  "sorry_count": 0,
+  "source_sha256": "c2897f379d716364174931d96cdf26a0cad7658505b7e9617fafa06d68d522b4",
+  "standard_foundations_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "status": "lean_kernel_check_pass",
+  "stderr": "",
+  "stdout": "'LargePrimeResidual.dot_smul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.dot_vadd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.dot_wrows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.dot_eq_zero_of_isZeroVec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.aux_contribution_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.dvd_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.single_large_prime_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.weighted_combination_holds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.large_prime_cycle_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.elimination_independent_of_aux_logs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LargePrimeResidual.entry_smul' depends on axioms: [propext]\n'LargePrimeResidual.entry_vadd' depends on axioms: [propext]\n'LargePrimeResidual.merged_row_support_subset' depends on axioms: [propext]\n"
+}
