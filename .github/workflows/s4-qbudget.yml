@@ -51,6 +51,9 @@ jobs:
       - name: Replay screens, construct and verify
         run: |
           ./verify.sh
+          python3 -m unittest test_budget
+          python3 plot.py
+          git diff --exit-code -- report.svg
   implications:
     runs-on: ubuntu-latest
     timeout-minutes: 10
