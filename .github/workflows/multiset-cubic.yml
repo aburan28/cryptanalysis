@@ -1,0 +1,26 @@
+name: Multiset cubic span
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'suite/research/multiset_cubic_20261214/**'
+      - '.github/workflows/multiset-cubic.yml'
+permissions:
+  contents: read
+jobs:
+  blocks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: suite/research/multiset_cubic_20261214
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            suite/research/multiset_cubic_20261214
+            suite/research/multiset_arity_20261214
+            suite/research/s4_orbitbase_20261214
+      - run: ./replay.sh

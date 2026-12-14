@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+(cd ../../.. && sha256sum -c suite/research/multiset_cubic_20261214/parent.sha256)
+tmp=$(mktemp -d)
+trap 'find "$tmp" -depth -delete' EXIT
+compute=(exp compute --)
+if [[ ${GITHUB_ACTIONS:-} == true ]];then compute=(); fi
+../multiset_arity_20261214/replay.sh "$tmp/parent"
+"${compute[@]}" python3 -B test_cubic.py "$tmp"
+cat "$tmp/summary.csv"
+(cd "$tmp" && sha256sum costs.csv) | tee "$tmp/digest"
+if [[ -n ${1:-} ]];then
+    mkdir "$1"
+    cp "$tmp"/*.csv "$1/"
+fi
