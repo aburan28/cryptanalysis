@@ -18,3 +18,5 @@ if [[ -n ${1:-} ]];then
     mkdir "$1"
     cp "$tmp"/*.csv "$1/"
 fi
+diff -u cases.sha256 "$tmp/actual"
+diff -u summary.csv "$tmp/summary.csv"
