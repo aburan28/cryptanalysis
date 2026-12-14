@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Minimize quadratic S₄ coordinates (Codex, started 2026-12-13, branch research/s4-qmin-20261213, PR #2819)
 - [x] Test uniform quadratic S₄ generation (Codex, started 2026-12-13, branch research/s4-nine-20261213, PR #2818)
 - [x] Certify S₄ minimal filtered generators (Codex, started 2026-12-13, branch research/s4-macaulay-20261213, PR #2817)
 - [x] Certify S₄ cutoff frontiers (Codex, started 2026-12-13, branch research/s4-frontier-20261213, PR #2816)
