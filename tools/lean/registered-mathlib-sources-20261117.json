@@ -1723,6 +1723,22 @@
         "Balance.forced",
         "Balance.lower"
       ]
+    },
+    "suite/research/multiset_exchange_20261214/Exchange.lean": {
+      "sha256": "135015c18325e3413eae261bcd9c00146985e7fa90dea2eb3df117ac184430fb",
+      "project_inputs": {
+        "suite/research/multiset_exchange_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_exchange_20261214/lakefile.toml": "8c94a7aa70110c53acf269078459f1380968659979c860ed942c6efe719d9095"
+      },
+      "requested": [
+        "Exchange.preserves",
+        "Exchange.degree_needed"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Exchange.preserves",
+        "Exchange.degree_needed"
+      ]
     }
   }
 }
