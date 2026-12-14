@@ -1,7 +1,7 @@
 name: S4 symbolic replay
 on:
   pull_request:
-    branches: [main, research/s4-universal-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_symbolic_20261213/**'
       - '.github/workflows/s4-symbolic.yml'
@@ -53,5 +53,20 @@ jobs:
           rustc --edition=2021 -O -C overflow-checks=yes audit.rs -o "$RUNNER_TEMP/audit"
           "$RUNNER_TEMP/audit" "$RUNNER_TEMP/bases"
           cd "$RUNNER_TEMP"
-          sha256sum bases
-          grep -v '^R ' bases
+          sha256sum -c "$GITHUB_WORKSPACE/suite/research/s4_symbolic_20261213/bases.sha256"
+          grep -v '^R ' bases | diff -u <(xz -dc "$GITHUB_WORKSPACE/suite/research/s4_symbolic_20261213/results.csv.xz") -
+  implications:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: suite/research/s4_symbolic_20261213
+      - name: Check the pinned Lean implications
+        working-directory: suite/research/s4_symbolic_20261213
+        shell: bash
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" Symbolic.lean | tee "$RUNNER_TEMP/axioms"

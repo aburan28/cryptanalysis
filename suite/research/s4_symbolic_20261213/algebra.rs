@@ -39,9 +39,6 @@ type E = [usize; 4];
 type Poly = BTreeMap<E, i32>;
 type Vector = Vec<i32>;
 
-fn deg(e: E) -> usize {
-    e.iter().sum()
-}
 fn layer(d: usize) -> Vec<E> {
     // Reverse tie order relative to the direct comparison.
     (0..=d)

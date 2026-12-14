@@ -1,5 +1,4 @@
 type P = [i32; 3];
-type E = [usize; 4];
 
 fn m(x: i32) -> i32 {
     x.rem_euclid(13)
