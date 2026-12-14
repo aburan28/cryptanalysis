@@ -68,6 +68,78 @@ pub enum M4RatchetAction {
     PairShift(M4PairShiftArgs),
     /// Stage-5 pruned pair-shift arity-4 solver suite.
     PairShiftPruned(M4PairShiftPrunedArgs),
+    /// Stage-6 diagnostic: stage-by-stage op profile of one qq-horner-pseudogcd evaluation.
+    QqProfile(M4QqProfileArgs),
+    /// Stage-7 scaling study of the arity-4 solvers over `d = 3..6`.
+    Scaling(M4ScalingArgs),
+    /// Stage-8 diagnostic: identity-summing signed subsets of the split-graph base points.
+    BaseRelations(M4BaseRelationsArgs),
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct M4BaseRelationsArgs {
+    /// Frozen Stage-8 `PROTOCOL.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_base_relations_20261214/PROTOCOL.json"
+    )]
+    pub protocol: PathBuf,
+    /// Reused frozen Stage-3 `SEEDS.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_ratchet_20261214/SEEDS.json"
+    )]
+    pub seeds: PathBuf,
+    /// Summary JSON output path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_base_relations_20261214/results-summary.json"
+    )]
+    pub summary_out: PathBuf,
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct M4ScalingArgs {
+    /// Frozen Stage-7 `PROTOCOL.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_scaling_20261214/PROTOCOL.json"
+    )]
+    pub protocol: PathBuf,
+    /// Reused frozen Stage-3 `SEEDS.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_ratchet_20261214/SEEDS.json"
+    )]
+    pub seeds: PathBuf,
+    /// Summary JSON output path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_scaling_20261214/results-summary.json"
+    )]
+    pub summary_out: PathBuf,
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct M4QqProfileArgs {
+    /// Frozen Stage-6 `PROTOCOL.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_qq_profile_20261214/PROTOCOL.json"
+    )]
+    pub protocol: PathBuf,
+    /// Reused frozen Stage-3 `SEEDS.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_ratchet_20261214/SEEDS.json"
+    )]
+    pub seeds: PathBuf,
+    /// Summary JSON output path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_m4_qq_profile_20261214/results-summary.json"
+    )]
+    pub summary_out: PathBuf,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -4371,18 +4443,328 @@ fn curve_a_of(c: &CurveRecord) -> u64 {
     c.a
 }
 
+#[derive(Default, Clone, Debug)]
+struct QqStageTotals {
+    division_ops: u64,
+    gcd_input_ops: u64,
+    gcd_ops: u64,
+    root_ops: u64,
+    divisions: u64,
+    extractions: u64,
+    nontrivial_gcds: u64,
+    nontrivial_with_base_pair: u64,
+    len_c_sum: u64,
+    len_d_sum: u64,
+    euclid_steps: u64,
+}
+
+/// Diagnostic: splits one `qq-horner-pseudogcd` extraction into its stages on the real unpruned
+/// pair-shift workload of PR #2890. It mirrors `qq_same_sign_branches_counted` stage by stage and
+/// changes no solver.
+pub fn run_qq_stage_profile(
+    seeds_map: &BTreeMap<String, (u64, usize, u64)>,
+) -> Result<Value, String> {
+    let mut cells = Vec::new();
+    for (cname, n_targets) in [
+        ("fresh-p131-d3", 16usize),
+        ("fresh-p137-d4", 16),
+        ("fresh-p157-d5", 16),
+        ("probe-p4099-d5", 16),
+    ] {
+        let &(p, d, cseed) = seeds_map
+            .get(cname)
+            .ok_or_else(|| format!("missing seed for {cname}"))?;
+        let fcurve = fresh_select_curve(p, cseed)?;
+        let graph = build_split_graph_sublinear(&fcurve.record, d, cseed, 512)?;
+        let table = precompute_pair_shift_table(&fcurve.record, &graph.xs, &graph.h);
+        let targets: Vec<Point> = (0..n_targets)
+            .map(|idx| {
+                let h = hash_words(
+                    "prime-m4-ratchet/v1/t2-all16-target",
+                    &[cseed, p, idx as u64],
+                );
+                fcurve.points[(word_be(&h[0..8]) as usize) % fcurve.points.len()]
+            })
+            .collect();
+        let curve_a = fcurve.record.a;
+        let mut tot = QqStageTotals::default();
+        let mut shift_ops = Ops::default();
+        let mut solver_ops = Ops::default();
+        for &tgt in &targets {
+            let (_, sops, _) =
+                solve_m4_all16_pairshift_qq(&fcurve.record, tgt, &graph.xs, &graph.h, &table)?;
+            solver_ops.add_assign(&sops);
+            // Shift stage (batch inversion + four shifted targets per pair), also collecting R'.
+            let mut shifted_pts: Vec<Point> = Vec::new();
+            let (_, shift_fops) = with_field_op_counting(|| {
+                let r = tgt[0] % p;
+                let mut diffs = Vec::with_capacity(2 * table.pairs.len());
+                for &(_, _, tp, tm) in &table.pairs {
+                    diffs.push(submod_counted(r, tp[0], p));
+                    diffs.push(submod_counted(r, tm[0], p));
+                }
+                let invs = montgomery_batch_invert_counted(&diffs, p);
+                for (n, &(_, _, tp, tm)) in table.pairs.iter().enumerate() {
+                    let neg_tp = [tp[0], negmod_counted(tp[1], p)];
+                    let neg_tm = [tm[0], negmod_counted(tm[1], p)];
+                    for (pt, inv) in [
+                        (neg_tp, invs[2 * n]),
+                        (tp, invs[2 * n]),
+                        (neg_tm, invs[2 * n + 1]),
+                        (tm, invs[2 * n + 1]),
+                    ] {
+                        if let Some(rp) = add_with_inv_dx_counted(curve_a, p, tgt, pt, inv) {
+                            shifted_pts.push(rp);
+                        }
+                    }
+                }
+            });
+            shift_ops.add_assign(&LocalField::from_f4(shift_fops));
+
+            for rp_pt in shifted_pts {
+                let mut book = BookkeepingStats::default();
+                let (rp, sp) = (rp_pt[0] % p, rp_pt[1] % p);
+                let ((v_poly, a_h, b_h), div_fops) = with_field_op_counting(|| {
+                    let r2 = mulmod(rp, rp, p);
+                    let v0 = addmod(r2, curve_a % p, p);
+                    let two_s = addmod(sp, sp, p);
+                    let v_poly = trim(vec![v0, two_s, rp]);
+                    let (a_h, b_h) = quadratic_quotient_horner(&graph.h, rp, &v_poly, p, &mut book);
+                    (v_poly, a_h, b_h)
+                });
+                tot.division_ops += LocalField::from_f4(div_fops).charged_field_ops();
+                tot.divisions += 1;
+                let mr_plus_s = trim(vec![sp, rp]);
+                let m_poly = vec![0u64, 1];
+                for eps_pos in [true, false] {
+                    tot.extractions += 1;
+                    let ((c_eps, d_eps), in_fops) = with_field_op_counting(|| {
+                        let (ea, eb) = if eps_pos {
+                            (a_h.clone(), b_h.clone())
+                        } else {
+                            (upoly_neg(&a_h, p), upoly_neg(&b_h, p))
+                        };
+                        (upoly_sub(&ea, &m_poly, p), upoly_add(&eb, &mr_plus_s, p))
+                    });
+                    tot.gcd_input_ops += LocalField::from_f4(in_fops).charged_field_ops();
+                    tot.len_c_sum += c_eps.len() as u64;
+                    tot.len_d_sum += d_eps.len() as u64;
+                    let steps_before = book.univariate_gcd_steps;
+                    let (g_res, gcd_fops) =
+                        with_field_op_counting(|| upoly_pseudogcd(c_eps, d_eps, p, &mut book));
+                    tot.gcd_ops += LocalField::from_f4(gcd_fops).charged_field_ops();
+                    tot.euclid_steps += book.univariate_gcd_steps - steps_before;
+                    let g = g_res?;
+                    if g.len() > 1 {
+                        tot.nontrivial_gcds += 1;
+                        let (pairs, root_fops) = with_field_op_counting(|| {
+                            let mut out = Vec::new();
+                            if let Ok(slopes) = rational_roots_fast(&g, p, &mut book) {
+                                let inv2 = invmod(2, p);
+                                for m0 in slopes {
+                                    let m2 = mulmod(m0, m0, p);
+                                    let u0 = submod_counted(m2, rp, p);
+                                    let v_val = upoly_eval(&v_poly, m0, p);
+                                    let disc = submod_counted(
+                                        mulmod(u0, u0, p),
+                                        mulmod(4 % p, v_val, p),
+                                        p,
+                                    );
+                                    if disc == 0 {
+                                        continue;
+                                    }
+                                    if let Some(sq) = tonelli_shanks_counted(disc, p) {
+                                        let x1 = mulmod(submod_counted(u0, sq, p), inv2, p);
+                                        let x2 = mulmod(addmod(u0, sq, p), inv2, p);
+                                        out.push([x1, x2]);
+                                    }
+                                }
+                            }
+                            out
+                        });
+                        tot.root_ops += LocalField::from_f4(root_fops).charged_field_ops();
+                        if pairs.iter().any(|[x1, x2]| {
+                            x1 != x2
+                                && graph.xs.binary_search(x1).is_ok()
+                                && graph.xs.binary_search(x2).is_ok()
+                        }) {
+                            tot.nontrivial_with_base_pair += 1;
+                        }
+                    }
+                }
+            }
+        }
+        let n_t = targets.len().max(1) as f64;
+        let n_ext = tot.extractions.max(1) as f64;
+        let qq_total = tot.division_ops + tot.gcd_input_ops + tot.gcd_ops + tot.root_ops;
+        let shift_total = shift_ops.charged_field_ops();
+        let solver_total = solver_ops.charged_field_ops();
+        let share = |x: u64| x as f64 / (qq_total.max(1) as f64);
+        cells.push(json!({
+            "cell": cname,
+            "p": p,
+            "d": d,
+            "targets": targets.len(),
+            "divisions": tot.divisions,
+            "extractions": tot.extractions,
+            "qq_total_ops": qq_total,
+            "division_ops": tot.division_ops,
+            "gcd_input_ops": tot.gcd_input_ops,
+            "pseudo_gcd_ops": tot.gcd_ops,
+            "root_extraction_ops": tot.root_ops,
+            "share_division": share(tot.division_ops),
+            "share_gcd_input": share(tot.gcd_input_ops),
+            "share_pseudo_gcd": share(tot.gcd_ops),
+            "share_root_extraction": share(tot.root_ops),
+            "pseudo_gcd_ops_per_extraction": tot.gcd_ops as f64 / n_ext,
+            "division_ops_per_division": tot.division_ops as f64 / (tot.divisions.max(1) as f64),
+            "mean_len_gcd_input_c": tot.len_c_sum as f64 / n_ext,
+            "mean_len_gcd_input_d": tot.len_d_sum as f64 / n_ext,
+            "mean_euclid_steps_per_extraction": tot.euclid_steps as f64 / n_ext,
+            "nontrivial_gcd_fraction": tot.nontrivial_gcds as f64 / n_ext,
+            "nontrivial_with_base_pair_fraction_of_nontrivial":
+                tot.nontrivial_with_base_pair as f64 / (tot.nontrivial_gcds.max(1) as f64),
+            "shift_stage_ops_per_target": shift_total as f64 / n_t,
+            "solver_ops_per_target_excl_setup": solver_total as f64 / n_t,
+            "qq_stage_ops_per_target": qq_total as f64 / n_t,
+            "accounting_gap_fraction":
+                (solver_total as f64 - shift_total as f64 - qq_total as f64) / (solver_total.max(1) as f64),
+            "ideal_filter_saving_upper_bound":
+                share(tot.gcd_ops) * (1.0 - tot.nontrivial_gcds as f64 / n_ext),
+        }));
+    }
+    Ok(json!({ "cells": cells }))
+}
+
+fn count_identity_subsets(
+    field: &mut LocalField,
+    curve: &CurveRecord,
+    pos: &[Point],
+    neg: &[Point],
+    idx: usize,
+    acc: Option<Point>,
+    size: usize,
+    counts: &mut [u64],
+) {
+    if idx == pos.len() {
+        if size > 0 && acc.is_none() {
+            counts[size] += 1;
+        }
+        return;
+    }
+    count_identity_subsets(field, curve, pos, neg, idx + 1, acc, size, counts);
+    let plus = point_add(field, curve, acc, Some(pos[idx]));
+    count_identity_subsets(field, curve, pos, neg, idx + 1, plus, size + 1, counts);
+    let minus = point_add(field, curve, acc, Some(neg[idx]));
+    count_identity_subsets(field, curve, pos, neg, idx + 1, minus, size + 1, counts);
+}
+
+/// Diagnostic: counts every signed subset of the split-graph base points that sums to the identity,
+/// by subset size, against the random expectation `2^k C(2d, k) / r`, and checks the Abel relation
+/// `sum_i (x_i, h(x_i)) = O` from the divisor of `y - h(x)`.
+pub fn run_base_relations(
+    seeds_map: &BTreeMap<String, (u64, usize, u64)>,
+) -> Result<Value, String> {
+    let mut cells = Vec::new();
+    for cname in [
+        "fresh-p131-d3",
+        "fresh-p149-d3",
+        "fresh-p137-d4",
+        "fresh-p157-d5",
+        "probe-p1009-d5",
+        "probe-p4099-d5",
+        "probe-p16381-d5",
+        "fresh-p163-d6",
+        "fresh-p173-d6",
+        "probe-p1009-d6",
+        "probe-p4099-d6",
+        "probe-p16381-d6",
+    ] {
+        let &(p, d, cseed) = seeds_map
+            .get(cname)
+            .ok_or_else(|| format!("missing seed for {cname}"))?;
+        let fcurve = fresh_select_curve(p, cseed)?;
+        let order = fcurve.record.group_order.ok_or("missing order")?;
+        let graph = match build_split_graph_sublinear(&fcurve.record, d, cseed, 512) {
+            Ok(g) => g,
+            Err(e) => {
+                cells.push(json!({ "cell": cname, "error": e }));
+                continue;
+            }
+        };
+        let n = graph.xs.len();
+        let mut field = LocalField::new(p);
+        let pos: Vec<Point> = graph
+            .xs
+            .iter()
+            .map(|&x| [x, upoly_eval(&graph.h, x, p)])
+            .collect();
+        let neg: Vec<Point> = pos.iter().map(|&pt| point_neg(&mut field, pt)).collect();
+        let mut counts = vec![0u64; n + 1];
+        count_identity_subsets(
+            &mut field,
+            &fcurve.record,
+            &pos,
+            &neg,
+            0,
+            None,
+            0,
+            &mut counts,
+        );
+        let mut abel_plus = None;
+        for &pt in &pos {
+            abel_plus = point_add(&mut field, &fcurve.record, abel_plus, Some(pt));
+        }
+        let mut binom = vec![1f64; n + 1];
+        for k in 1..=n {
+            binom[k] = binom[k - 1] * (n - k + 1) as f64 / k as f64;
+        }
+        let per_size: Vec<Value> = (1..=n)
+            .map(|k| {
+                json!({
+                    "k": k,
+                    "observed": counts[k],
+                    "expected": 2f64.powi(k as i32) * binom[k] / order as f64,
+                })
+            })
+            .collect();
+        cells.push(json!({
+            "cell": cname,
+            "p": p,
+            "d": d,
+            "order": order,
+            "base_points": n,
+            "abel_all_plus_sum_is_identity": abel_plus.is_none(),
+            "per_size": per_size,
+        }));
+    }
+    Ok(json!({ "cells": cells }))
+}
+
 pub fn run_pairshift_track_a(
     seeds_map: &BTreeMap<String, (u64, usize, u64)>,
     pruned: bool,
 ) -> Result<Value, String> {
+    run_pairshift_track_a_cells(
+        seeds_map,
+        pruned,
+        &[
+            ("fresh-p131-d3", 138usize),
+            ("fresh-p137-d4", 64),
+            ("fresh-p157-d5", 32),
+            ("probe-p4099-d5", 32),
+        ],
+    )
+}
+
+pub fn run_pairshift_track_a_cells(
+    seeds_map: &BTreeMap<String, (u64, usize, u64)>,
+    pruned: bool,
+    cell_list: &[(&str, usize)],
+) -> Result<Value, String> {
     let quads = sign_quads_m4();
     let mut cells = Vec::new();
-    for (cname, target_cap) in [
-        ("fresh-p131-d3", 138usize),
-        ("fresh-p137-d4", 64),
-        ("fresh-p157-d5", 32),
-        ("probe-p4099-d5", 32),
-    ] {
+    for &(cname, target_cap) in cell_list {
         let &(p, d, cseed) = seeds_map
             .get(cname)
             .ok_or_else(|| format!("missing seed for {cname}"))?;
@@ -4565,6 +4947,13 @@ pub fn run_pairshift_track_a(
             "columns": n_cols,
             "targets_evaluated": targets.len(),
             "unique_relations": unique.len(),
+            "order": fcurve.record.group_order,
+            "signed_tuples": 16 * (n_cols * (n_cols - 1) * (n_cols - 2) * (n_cols - 3) / 24),
+            "pairshift_query_ops_per_target":
+                (cand_ops.charged_field_ops() - table.setup_ops.charged_field_ops()) as f64 / n_t,
+            "baseline_query_ops_per_target":
+                (base_ops.charged_field_ops() - pair_cache.setup_ops.charged_field_ops()) as f64 / n_t,
+            "mitm_query_ops_per_target": mitm_query_ops.charged_field_ops() as f64 / n_t,
             "exact_all16_bijection_candidate": true,
             "identical_to_baseline": true,
             "f4_runs": cand_book.f4_runs,
@@ -4849,6 +5238,106 @@ pub fn run_cli(args: &M4RatchetCliArgs) -> Result<Value, String> {
             Ok(json!({
                 "schema_version": 1,
                 "operation": "m4-ratchet.pair-shift-pruned",
+                "status": "complete",
+                "summary_out": a.summary_out,
+            }))
+        }
+        M4RatchetAction::QqProfile(a) => {
+            let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
+            let (seeds_map, seeds_bytes) = load_seeds_map(&a.seeds)?;
+            let profile = run_qq_stage_profile(&seeds_map)?;
+            let summary = json!({
+                "schema": "isogeny-labs/prime-m4-qq-profile-results/v1",
+                "study_id": "PRIME-FIELD-M4-QQ-PROFILE-20261214",
+                "protocol_sha256": sha256_hex(&proto_bytes),
+                "seeds_sha256": sha256_hex(&seeds_bytes),
+                "profile": profile,
+            });
+            if let Some(parent) = a.summary_out.parent() {
+                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+            fs::write(
+                &a.summary_out,
+                serde_json::to_string_pretty(&summary).unwrap() + "\n",
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(json!({
+                "schema_version": 1,
+                "operation": "m4-ratchet.qq-profile",
+                "status": "complete",
+                "summary_out": a.summary_out,
+            }))
+        }
+        M4RatchetAction::Scaling(a) => {
+            let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
+            let (seeds_map, seeds_bytes) = load_seeds_map(&a.seeds)?;
+            let mut cells = Vec::new();
+            let mut errors = Vec::new();
+            for cname in [
+                "fresh-p131-d3",
+                "fresh-p149-d3",
+                "fresh-p137-d4",
+                "fresh-p157-d5",
+                "probe-p1009-d5",
+                "probe-p4099-d5",
+                "probe-p16381-d5",
+                "fresh-p163-d6",
+                "fresh-p173-d6",
+                "probe-p1009-d6",
+                "probe-p4099-d6",
+                "probe-p16381-d6",
+            ] {
+                match run_pairshift_track_a_cells(&seeds_map, true, &[(cname, 16)]) {
+                    Ok(v) => cells.extend(v["cells"].as_array().cloned().unwrap_or_default()),
+                    Err(e) if e.contains("mismatch") => return Err(e),
+                    Err(e) => errors.push(json!({ "cell": cname, "error": e })),
+                }
+            }
+            let summary = json!({
+                "schema": "isogeny-labs/prime-m4-scaling-results/v1",
+                "study_id": "PRIME-FIELD-M4-SCALING-20261214",
+                "protocol_sha256": sha256_hex(&proto_bytes),
+                "seeds_sha256": sha256_hex(&seeds_bytes),
+                "cells": cells,
+                "excluded_cells": errors,
+            });
+            if let Some(parent) = a.summary_out.parent() {
+                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+            fs::write(
+                &a.summary_out,
+                serde_json::to_string_pretty(&summary).unwrap() + "\n",
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(json!({
+                "schema_version": 1,
+                "operation": "m4-ratchet.scaling",
+                "status": "complete",
+                "summary_out": a.summary_out,
+            }))
+        }
+        M4RatchetAction::BaseRelations(a) => {
+            let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
+            let (seeds_map, seeds_bytes) = load_seeds_map(&a.seeds)?;
+            let res = run_base_relations(&seeds_map)?;
+            let summary = json!({
+                "schema": "isogeny-labs/prime-base-relations-results/v1",
+                "study_id": "PRIME-FIELD-BASE-RELATIONS-20261214",
+                "protocol_sha256": sha256_hex(&proto_bytes),
+                "seeds_sha256": sha256_hex(&seeds_bytes),
+                "result": res,
+            });
+            if let Some(parent) = a.summary_out.parent() {
+                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+            fs::write(
+                &a.summary_out,
+                serde_json::to_string_pretty(&summary).unwrap() + "\n",
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(json!({
+                "schema_version": 1,
+                "operation": "m4-ratchet.base-relations",
                 "status": "complete",
                 "summary_out": a.summary_out,
             }))

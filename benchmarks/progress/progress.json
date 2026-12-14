@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261214T1920Z-prime-m4-pairshift-pruned-r1",
+  "latest_record": "20261214T2156Z-prime-base-relations-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 91,
+    "measured": 94,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7469,6 +7469,29 @@
     },
     {
       "better": "lower",
+      "first": 262.5,
+      "latest": 262.5,
+      "latest_derived": {},
+      "metric": "fresh-p157-d5_qq_pseudo_gcd_ops_per_extraction",
+      "points": [
+        {
+          "commit": "7c927b3f0045",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 5722,
+          "record": "20261214T2036Z-prime-m4-qq-profile-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic profile: the pseudo-gcd is 71%-79% of one qq evaluation (262 ops at d=5, 4.0x its d=3 cost), the Horner division 15%-17%; only 1.37% of gcds are non-trivial at p=4099 and every non-trivial gcd is a real relation; an ideal free filter would save at most 77.5% there [pcc:unverified].",
+          "value": 262.5
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
       "first": 845440.0,
       "latest": 845440.0,
       "latest_derived": {},
@@ -7524,6 +7547,52 @@
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2.13,
+      "latest": 2.13,
+      "latest_derived": {},
+      "metric": "m4_generic_table_ops_per_target_loglog_slope_in_d",
+      "points": [
+        {
+          "commit": "8b78c1c2ff0e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 12,
+          "record": "20261214T2057Z-prime-m4-scaling-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Pruned arity-4 solver costs ~23 field ops per signed tuple at every d=3..6 (slope 4.84 vs tuple count slope 5.04, generic pair table slope 2.13), so it has the cost of enumeration; pruned over generic grows from 9.6x to 63x-67x; all five preregistered predictions confirmed, relations per target match 16C(2d,4)/r within 0.78-1.38x [pcc:unverified].",
+          "value": 2.13
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 4.84,
+      "latest": 4.84,
+      "latest_derived": {},
+      "metric": "m4_pruned_pairshift_ops_per_target_loglog_slope_in_d",
+      "points": [
+        {
+          "commit": "8b78c1c2ff0e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 12,
+          "record": "20261214T2057Z-prime-m4-scaling-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Pruned arity-4 solver costs ~23 field ops per signed tuple at every d=3..6 (slope 4.84 vs tuple count slope 5.04, generic pair table slope 2.13), so it has the cost of enumeration; pruned over generic grows from 9.6x to 63x-67x; all five preregistered predictions confirmed, relations per target match 16C(2d,4)/r within 0.78-1.38x [pcc:unverified].",
+          "value": 4.84
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
     },
     {
       "better": "lower",
@@ -7787,6 +7856,52 @@
     },
     {
       "better": "lower",
+      "first": 22.3,
+      "latest": 22.3,
+      "latest_derived": {},
+      "metric": "probe-p16381-d6_m4_pruned_ops_per_signed_tuple",
+      "points": [
+        {
+          "commit": "8b78c1c2ff0e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 16,
+          "record": "20261214T2057Z-prime-m4-scaling-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Pruned arity-4 solver costs ~23 field ops per signed tuple at every d=3..6 (slope 4.84 vs tuple count slope 5.04, generic pair table slope 2.13), so it has the cost of enumeration; pruned over generic grows from 9.6x to 63x-67x; all five preregistered predictions confirmed, relations per target match 16C(2d,4)/r within 0.78-1.38x [pcc:unverified].",
+          "value": 22.3
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 63.1,
+      "latest": 63.1,
+      "latest_derived": {},
+      "metric": "probe-p16381-d6_m4_pruned_over_generic_ops_ratio",
+      "points": [
+        {
+          "commit": "8b78c1c2ff0e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 16,
+          "record": "20261214T2057Z-prime-m4-scaling-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Pruned arity-4 solver costs ~23 field ops per signed tuple at every d=3..6 (slope 4.84 vs tuple count slope 5.04, generic pair table slope 2.13), so it has the cost of enumeration; pruned over generic grows from 9.6x to 63x-67x; all five preregistered predictions confirmed, relations per target match 16C(2d,4)/r within 0.78-1.38x [pcc:unverified].",
+          "value": 63.1
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
       "first": 111319.0,
       "latest": 111319.0,
       "latest_derived": {},
@@ -8021,6 +8136,52 @@
       "unit": "count"
     },
     {
+      "better": "neutral",
+      "first": 0.0137,
+      "latest": 0.0137,
+      "latest_derived": {},
+      "metric": "probe-p4099-d5_qq_nontrivial_gcd_fraction",
+      "points": [
+        {
+          "commit": "7c927b3f0045",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 5758,
+          "record": "20261214T2036Z-prime-m4-qq-profile-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic profile: the pseudo-gcd is 71%-79% of one qq evaluation (262 ops at d=5, 4.0x its d=3 cost), the Horner division 15%-17%; only 1.37% of gcds are non-trivial at p=4099 and every non-trivial gcd is a real relation; an ideal free filter would save at most 77.5% there [pcc:unverified].",
+          "value": 0.0137
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.786,
+      "latest": 0.786,
+      "latest_derived": {},
+      "metric": "probe-p4099-d5_qq_pseudo_gcd_share",
+      "points": [
+        {
+          "commit": "7c927b3f0045",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 5758,
+          "record": "20261214T2036Z-prime-m4-qq-profile-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic profile: the pseudo-gcd is 71%-79% of one qq evaluation (262 ops at d=5, 4.0x its d=3 cost), the Horner division 15%-17%; only 1.37% of gcds are non-trivial at p=4099 and every non-trivial gcd is a real relation; an ideal free filter would save at most 77.5% there [pcc:unverified].",
+          "value": 0.786
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
       "better": "lower",
       "first": 16862.0,
       "latest": 16862.0,
@@ -8042,6 +8203,52 @@
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 12.0,
+      "latest": 12.0,
+      "latest_derived": {},
+      "metric": "split_graph_base_abel_relation_cells",
+      "points": [
+        {
+          "commit": "2b064ec2f35e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 12,
+          "record": "20261214T2156Z-prime-base-relations-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Split-graph base carries exactly one structured relation (Abel, 12/12 cells) and is otherwise random: pooled relation excess kappa 1.008 over 3,882 identity-summing pairs, 0.998 at the sizes nearest Abel; all three preregistered predictions confirmed [pcc:unverified].",
+          "value": 12.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1.008,
+      "latest": 1.008,
+      "latest_derived": {},
+      "metric": "split_graph_base_relation_excess_kappa",
+      "points": [
+        {
+          "commit": "2b064ec2f35e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 3882,
+          "record": "20261214T2156Z-prime-base-relations-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Split-graph base carries exactly one structured relation (Abel, 12/12 cells) and is otherwise random: pooled relation excess kappa 1.008 over 3,882 identity-summing pairs, 0.998 at the sizes nearest Abel; all three preregistered predictions confirmed [pcc:unverified].",
+          "value": 1.008
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
     },
     {
       "better": "lower",
