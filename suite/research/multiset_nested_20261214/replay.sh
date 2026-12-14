@@ -14,3 +14,8 @@ parent=../multiset_actions_20261214
 "${compute[@]}" python3 -B ../multiset_sparse_20261214/scan.py "$tmp"
 (cd "$tmp";sha256sum scan.csv) | diff -u ../multiset_sparse_20261214/scan.sha256 -
 "${compute[@]}" python3 -B nested.py "$tmp"
+"${compute[@]}" python3 -B build.py "$tmp"
+"${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes ../multiset_sparse_20261214/verify.rs -o "$tmp/verify"
+"${compute[@]}" "$tmp/verify" "$tmp/scan.csv"
+(cd "$tmp";sha256sum winners.json trace.json tables.json sizes.csv)
+cat "$tmp/costs.csv" "$tmp/sizes.csv" "$tmp/winners.json"

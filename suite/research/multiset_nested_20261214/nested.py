@@ -1,6 +1,6 @@
 """Search nested graph coordinates in filtered quotient bases."""
 import csv
-from itertools import combinations_with_replacement as words, product
+from itertools import combinations, combinations_with_replacement as words, product
 import json
 from pathlib import Path
 import sys
@@ -43,6 +43,7 @@ class Search:
         self.probes = 0
 
     def rank(self,t,polys,L):
+        assert L<=4 and all(1<=len(p)<=2 for p in polys)  # at most 16 summands per byte
         case = self.cases[t]
         h = case.h
         piv = [None]*(case.n-h[L])
@@ -80,23 +81,47 @@ class Search:
         return self.test([{w:1} for w in seq],ts)
 
 
+def binomials(search):
+    # Require two distinct top terms per definition, with disjoint supports.
+    def options(e):
+        layer = [w for w in scan.search.monomials(e) if len(w)==e]
+        for x,y in combinations(layer,2):
+            for c in range(1,13):
+                yield {x:1,y:c}
+    for x in options(4):
+        if not search.test([x],range(13)):
+            continue
+        for y in options(4):
+            if x.keys() & y.keys() or not search.test([x,y],PAIR):
+                continue
+            for z in options(2):
+                if search.test([x,y,z],TRIPLE):
+                    return [x,y,z]
+    raise ArithmeticError('no disjoint binomials')
+
+
+def save(dest,name,data):
+    (dest/name).write_text(json.dumps(data,separators=(',',':'))+'\n')
+
+
 def run(dest):
     first = roots(dest)
     assert len(first)==72 and FIX in first
     search = Search(inputs(dest))
-    print('roots',first,flush=True)
-    for cap in range(4,7):
-        pool = scan.search.monomials(cap)
-        pairs = [(x,y) for x in first if len(x)<=cap for y in pool
-                 if len(y)>=4 and x!=y and search.mono((x,y),PAIR)]
-        print('pairs',cap,len(pairs),pairs[:10],flush=True)
-        triples = [(x,y,z) for x,y in pairs for z in pool
-                   if z not in (x,y) and search.mono((x,y,z),TRIPLE)]
-        print('triples',cap,len(triples),triples[:5],flush=True)
-        if any(x==FIX for x,y,z in triples):
-            break
-    print('ranks',len(search.trace),'probes',search.probes,flush=True)
-    (dest/'trace.json').write_text(json.dumps(search.trace,separators=(',',':'))+'\n')
+    pool = scan.search.monomials(4)
+    pairs = [(x,y) for x in first if len(x)==4 for y in pool
+             if len(y)==4 and x!=y and search.mono((x,y),PAIR)]
+    triples = [(x,y,z) for x,y in pairs for z in pool
+               if z not in (x,y) and search.mono((x,y,z),TRIPLE)]
+    assert any(x==FIX and len(z)==2 for x,y,z in triples)
+    print('pairs',pairs,'triples',len(triples),flush=True)
+    print('mono',len(search.trace),search.probes,flush=True)
+    strict = binomials(search)
+    print('strict',strict,flush=True)
+    print('total ranks',len(search.trace),'probes',search.probes,
+          'raw_actions',sum(c.work['raw_actions'] for c in search.cases),flush=True)
+    save(dest,'trace.json',search.trace)
+    save(dest,'winners.json',dict(pairs=pairs,triples=triples,strict=strict))
 
 
 if __name__=='__main__':
