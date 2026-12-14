@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Lift only twelve S₄ rows after truncated elimination (Codex, started 2026-12-13, branch research/s4-lift-20261213, PR #2801)
 - [x] Certify width-11 S₄ support independently of ordering (Codex, started 2026-12-13, branch research/s4-support-20261213, PR #2800)
 - [x] Certify first S₄ prefixes and test new grids (Codex, started 2026-12-13, branch research/s4-prefix-20261213, PR #2798)
 - [x] Bound the rows needed to reach S₄ regularity w−2 (Codex, started 2026-12-13, branch research/s4-extension-20261213, PR #2797)
