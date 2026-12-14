@@ -30,19 +30,26 @@ def files(root):
     return inputs
 
 
-def read_prices(tmp):
+def read_prices(tmp, masks):
     prices = {}
-    for i, line in enumerate(Path("prices.jsonl").read_text().splitlines()):
-        p = json.loads(line)
-        assert p["tag"] not in prices and p["k"] in (3, 4, 5)
-        assert p["bonus"] in (0, scale, -scale)
-        assert not (p["adjust"] and p["bonus"])
+    lines = iter(Path("charges.txt").read_text().splitlines())
+    for i, line in enumerate(lines):
+        tag, *fields = line.split()
+        k, bonus, unit, fee, *events = map(int, fields)
+        assert tag not in prices and k in (3, 4, 5)
+        assert bonus in (0, scale, -scale) and not (events and bonus)
+        assert len(events) % 3 == 0 and 0 < unit <= 10**9
+        adjust = [events[j:j+3] for j in range(0, len(events), 3)]
+        rows = [("unit", 0, unit), ("fee", 0, fee)]
+        for bit in bits(8191):
+            miss, *coeff = map(int, next(lines).split())
+            rows.append(("miss", bit, miss))
+            sites = [j for j, mask in enumerate(masks) if mask & bit]
+            assert len(sites) == len(coeff)
+            rows.extend((str(j), bit, c) for j, c in zip(sites, coeff) if c)
         path = tmp / f"table{i}"
-        for a, b, v in p["rows"]:
-            assert a in ("fee", "unit", "miss") or (a.isdecimal() and a == str(int(a)))
-            assert type(b) is int and type(v) is int and abs(v) <= 10**9
-        path.write_text("".join(f"{a} {b} {v}\n" for a, b, v in p["rows"]))
-        prices[p["tag"]] = p | {"path": path}
+        path.write_text("".join(f"{a} {b} {v}\n" for a, b, v in rows))
+        prices[tag] = dict(tag=tag, k=k, bonus=bonus, adjust=adjust, path=path, rows=rows)
     return prices
 
 
@@ -157,8 +164,9 @@ def ledger(w, prices):
 def test_forced(root):
     w = root / "parent"
     with tempfile.TemporaryDirectory() as tmp:
-        prices = read_prices(Path(tmp))
-        verify(root, list(map(int, (w / "masks").read_text().split())), prices)
+        masks = list(map(int, (w / "masks").read_text().split()))
+        prices = read_prices(Path(tmp), masks)
+        verify(root, masks, prices)
         with Path("ledger.csv").open() as f:
             assert list(csv.reader(f)) == [list(map(str, r)) for r in ledger(w, prices)]
 
