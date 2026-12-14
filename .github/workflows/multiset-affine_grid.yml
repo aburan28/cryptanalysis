@@ -1,0 +1,28 @@
+name: Shared affine grid
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'suite/research/multiset_affine_grid_20261214/**'
+      - '.github/workflows/multiset-affine_grid.yml'
+permissions:
+  contents: read
+jobs:
+  blocks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: suite/research/multiset_affine_grid_20261214
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            suite/research/multiset_affine_grid_20261214
+            suite/research/multiset_quadratic_grid_20261214
+            suite/research/multiset_ambient_20261214
+            suite/research/s4_powergrid_20261213
+            suite/research/s4_homogeneous_20261213
+      - run: ./replay.sh
