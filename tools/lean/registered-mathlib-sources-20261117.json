@@ -1265,6 +1265,24 @@
         "Rewrites.step",
         "Rewrites.optimal"
       ]
+    },
+    "suite/research/multiset_indicators_20261214/Indicators.lean": {
+      "sha256": "b946bb52756de908249274db92aa365fa2b60bdd4936c91640670c9e25ae7c46",
+      "project_inputs": {
+        "suite/research/multiset_indicators_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_indicators_20261214/lakefile.toml": "a25c50b9db33105d2662f4d697c55ac3aaab3dbca746a4122ef06f084321937a"
+      },
+      "requested": [
+        "Indicators.product",
+        "Indicators.disjoint",
+        "Indicators.lower"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Indicators.product",
+        "Indicators.disjoint",
+        "Indicators.lower"
+      ]
     }
   }
 }
