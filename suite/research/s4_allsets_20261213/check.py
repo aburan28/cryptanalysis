@@ -10,7 +10,7 @@ import numpy as np
 H=Path('../s4_homogeneous_20261213')
 sys.path.insert(0,str(H))
 from verify import expansion, read, grid, mul, rank, resultant, MON
-from test_emission import load
+import lzma
 
 
 def records(path):
@@ -57,7 +57,9 @@ def check(path):
             need=(1<<x)|(1<<y)|(1<<z)
             observed+=((masks&need)==need)
         assert np.array_equal(observed,[dims[m,t] for m in range(1,8192)])
-    _,trimmed=load('new')
+    data=lzma.decompress((H/'new.log.xz').read_bytes())
+    assert sha256(data).hexdigest()==next(r.split()[0] for r in (H/'outputs.sha256').read_text().splitlines() if r.endswith('  new.log'))
+    trimmed=[{k:int(v) for k,v in r.items()} for r in csv.DictReader(data.decode().splitlines()[1:])]
     old={(r['mask'],r['t']):r for r in trimmed}
     assert len(old)==182
     bins=defaultdict(list)
