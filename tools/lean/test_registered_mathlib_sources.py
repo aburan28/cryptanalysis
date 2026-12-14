@@ -34,7 +34,9 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 21)
+        self.assertEqual(len(rows), 22)
+        direction = rows['suite/research/s4_direction_20261213/Direction.lean']
+        self.assertEqual(direction['native_names'], ['Direction.factor', 'Direction.converse'])
         collision = rows['suite/research/s4_collision_20261213/Collision.lean']
         self.assertEqual(collision['native_names'], ['Collision.separate', 'Collision.noLower'])
         round_proof = rows['suite/research/s4_one_round_20261213/Round.lean']
