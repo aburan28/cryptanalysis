@@ -1,7 +1,19 @@
 {
   "branch": "research/prime-qrs-tower-split-20261213",
   "closed_utc": null,
-  "commands": [],
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "taskset -c 13 /home/adamburan/work/wt-prime-qrs-tower-split-20261213/research/prime_field_qrs_tower_split_20261213/native/qrs-tower/target/release/qrs-tower rho --out /home/adamburan/work/wt-prime-qrs-tower-split-20261213/research/prime_field_qrs_tower_split_20261213/data > /home/adamburan/work/wt-prime-qrs-tower-split-20261213/research/prime_field_qrs_tower_split_20261213/data/rho.log 2>&1"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-14T02:52:49+00:00",
+      "wall_s": 0.023
+    }
+  ],
   "commit": "5087d53c1d6384488c66f666f6c57745a427a767",
   "commit_dirty": true,
   "created_utc": "2026-12-14T02:52:46+00:00",

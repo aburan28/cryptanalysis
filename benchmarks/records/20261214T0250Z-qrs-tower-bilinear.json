@@ -1,7 +1,19 @@
 {
   "branch": "research/prime-qrs-tower-split-20261213",
   "closed_utc": null,
-  "commands": [],
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "taskset -c 12 /home/adamburan/work/wt-prime-qrs-tower-split-20261213/research/prime_field_qrs_tower_split_20261213/native/qrs-tower/target/release/qrs-tower bilinear --out /home/adamburan/work/wt-prime-qrs-tower-split-20261213/research/prime_field_qrs_tower_split_20261213/data --budget 7200 > /home/adamburan/work/wt-prime-qrs-tower-split-20261213/research/prime_field_qrs_tower_split_20261213/data/bilinear.log 2>&1"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-14T02:52:47+00:00",
+      "wall_s": 31.229
+    }
+  ],
   "commit": "9f8fcc07d4a1663056bbf1ee9f56b7056dc01043",
   "commit_dirty": true,
   "created_utc": "2026-12-14T02:50:26+00:00",
