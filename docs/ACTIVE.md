@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Test two S₄ graph coordinates (Codex, started 2026-12-13, branch research/s4-double-20261213, PR #2809)
 - [x] Compare adaptive S₄ image construction (Codex, started 2026-12-13, branch research/s4-adaptive-20261213, PR #2808)
 - [x] Build S₄ graph relations symbolically (Codex, started 2026-12-13, branch research/s4-symbolic-20261213, PR #2807)
 - [x] Test a universal S₄ quadratic (Codex, started 2026-12-13, branch research/s4-universal-20261213, PR #2806)
