@@ -83,7 +83,12 @@ void visit(int s,int next){
     if(t.d<0)t.setup(s);
     if(t.cost(support))return;
     hits[s]++;
-    for(int i=next;i<13;i++)if(!(s>>i&1)){
+    if(__builtin_popcount(s&716)>=4){
+        cout<<s;
+        for(int p:support)cout<<' '<<p;
+        cout<<'\n';
+    }
+    for(int i=next;i<13;i++)if(!(s>>i&1) && (extra==128 || i!=7)){
         int k=0;
         for(int p:support)k+=mask[p]>>i&1;
         if(k==1)visit(s|(1<<i),i+1);
@@ -189,12 +194,17 @@ int main(int argc,char**argv){
     }
     Test &t=cache[base];
     t.setup(base);
+    mt19937 rng(783);
+    for(int i=0;i<t.d;i++)for(int j=0;j<t.d;j++)if(i!=j){
+        int mul=rng()%13;
+        for(auto &w:t.weights)w[i]=(w[i]+mul*w[j])%13;
+    }
     assert(nl<=32 && nr<=32 && t.d<=D-10);
     for(int i=0;i<t.d;i++){
         for(int j=0;j<nl;j++)tail[i][j]=t.weights[lefts[j]][i];
         for(int j=0;j<nr;j++)tail[i][j+32]=t.weights[rights[j]][i];
     }
     walk(L,0);
-    cout<<base<<" checks "<<t.d<<" trials "<<trials<<endl;
-    for(int i=0;i<8192;i++)if(hits[i])cout<<(i&716)<<" "<<hits[i]<<endl;
+    cerr<<base<<" checks "<<t.d<<" trials "<<trials<<endl;
+    for(int i=0;i<8192;i++)if(hits[i])cerr<<(i&716)<<" "<<hits[i]<<endl;
 }

@@ -80,6 +80,9 @@ void extend(int s,Col &v,int start){
     if(cache[s].d<0)cache[s].setup(s);
     if(cache[s].cost(v))return;
     counts[s]++;
+    cout<<s;
+    for(int p:v)cout<<' '<<p;
+    cout<<'\n';
     for(int i=start;i<13;i++)if(!(L>>i&1)){
         int k=0;
         for(int p:v)k+=mask[p]>>i&1;
@@ -112,6 +115,6 @@ int main(int argc,char**argv){
             extend(scope,v,0);
         }
         for(int i=0;i<8192;i++)if((i&L)==scope&&counts[i])
-            cout<<t<<" "<<(i^scope)<<" "<<counts[i]<<endl;
+            cerr<<t<<" "<<(i^scope)<<" "<<counts[i]<<endl;
     }
 }
