@@ -15,3 +15,5 @@ parent=../multiset_actions_20261214
 "${compute[@]}" python3 -B basis.py "$tmp"
 (cd "$tmp";sha256sum rows.json)
 cat "$tmp/costs.csv"
+"${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes verify.rs -o "$tmp/verify"
+"${compute[@]}" python3 -B test_relations.py "$tmp"

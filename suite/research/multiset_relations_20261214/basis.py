@@ -32,24 +32,6 @@ def inputs(dest):
     return tables
 
 
-def insert(piv,source):
-    row = source.copy()
-    while row:
-        j = max(row)
-        if j not in piv:
-            inv = INV[row[j]]
-            piv[j] = {k:c*inv%13 for k,c in row.items()}
-            return True
-        factor = row[j]
-        for k,c in piv[j].items():
-            y = (row.get(k,0)-factor*c)%13
-            if y:
-                row[k]=y
-            else:
-                row.pop(k,None)
-    return False
-
-
 def compress(cols):
     tiny = []
     seen = {}
@@ -80,33 +62,93 @@ def collisions(exe,cols,ids):
         yield {j:x for j,x in r.items() if x}
 
 
+# One byte per coordinate, kept reduced between elimination steps.
+# Adding a scaled vector gives at most 12+12*12=156 per byte.
+RED = bytes(j%13 for j in range(256))
+MUL = [bytes(c*j%13 for j in range(256)) for c in range(13)]
+
+
+def reduce_vector(piv,raw,limit):
+    v = int.from_bytes(raw,'little')
+    while v:
+        j = ((v & -v).bit_length()-1)//8
+        if j>=limit:
+            break
+        a = (v>>(8*j))&255
+        if j not in piv:
+            piv[j] = int.from_bytes(raw.translate(MUL[INV[a]]),'little')
+            return None
+        v += (13-a)*piv[j]
+        raw = v.to_bytes(len(raw),'little').translate(RED)
+        v = int.from_bytes(raw,'little')
+    return raw
+
+
+def alternatives(cols,ids,table):
+    # A dependent column gives one relation in the basis so far. Sort
+    # by exponent patterns so words with common factors enter together.
+    from itertools import permutations
+    names = ['', '0','1','2']+[next(iter(p)) for p in table['p']]
+    names += [names[i+1]+names[j+1] for (i,j),_ in table['rows']]
+    powers = {i:tuple(names[i].count(d) for d in '012') for i in ids}
+    n = len(cols[0])
+    for order in permutations(range(3)):
+        for sign in (1,-1):
+            def key(i):
+                return tuple(sign*powers[i][j] for j in order)
+            piv = {}
+            keep = []
+            for i in sorted(ids,key=key):
+                # Track the expansion in the selected columns and one new slot.
+                row = bytearray(cols[i])+bytearray(n+1)
+                row[n+len(keep)] = 1
+                reduced = reduce_vector(piv,row,n)
+                if reduced is None:
+                    keep.append(i)
+                else:
+                    yield {j:c for j,c in zip(keep+[i],reduced[n:]) if c}
+            assert len(keep)==n
+
+
+def select(candidates,ids,n):
+    positions = {v:k for k,v in enumerate(ids[n:])}
+    width = len(positions)
+    piv = {}
+    for r in sorted(candidates,key=len):
+        trial = bytearray(width)
+        for j,c in r.items():
+            if j>=n:
+                trial[positions[j]] = c
+        if reduce_vector(piv,trial,width) is None:
+            yield r
+            if len(piv)==width:
+                break
+    assert len(piv)==width
+
+
 def solve(exe,table):
     n = len(table['tails'])
     m = len(table['rows'])
     cols = [[int(i==j) for j in range(n)] for i in range(n)]
     cols.extend(v for _,v in table['rows'])
     tiny,ids = compress(cols)
-    candidates = tiny+list(collisions(exe,cols,ids))
-    raw_count = len(candidates)-len(tiny)
+    candidates = list(collisions(exe,cols,ids))
+    raw_count = len(candidates)
     simple = sum(map(len,tiny))
     for j in ids[n:]:
         r = {i:13-c for i,c in enumerate(cols[j]) if c}
         r[j]=1
         candidates.append(r)
         simple += len(r)
-    rows = []
-    piv = {}
-    for r in sorted(candidates,key=len):
-        if insert(piv,r):
-            rows.append(r)
-        if len(rows)==m:
-            break
-    assert len(rows)==m and min(piv)==n
+    stage = sum(map(len,tiny))+sum(map(len,select(candidates,ids,n)))
+    candidates.extend(alternatives(cols,ids,table))
+    rows = tiny+list(select(candidates,ids,n))
+    assert len(rows)==m
     hist = Counter(map(len,rows))
     ranks = [sum(hist[k] for k in range(1,j+1)) for j in range(1,5)]
     lower = 5*m-sum(ranks)
     old = m+sum(bool(c) for v in cols[n:] for c in v)
-    result = [n,m,len(ids),raw_count,*ranks,lower,old,simple,sum(map(len,rows))]
+    result = [n,m,len(ids),raw_count,*ranks,lower,old,simple,stage,sum(map(len,rows))]
     return rows,result
 
 
@@ -114,7 +156,7 @@ def run(dest):
     data = []
     with (dest/'costs.csv').open('w') as out:
         writer = csv.writer(out,lineterminator='\n')
-        writer.writerow('plan t n m classes collisions r1 r2 r3 r4 lower old simple new'.split())
+        writer.writerow('plan t n m classes collisions r1 r2 r3 r4 lower old simple stage new'.split())
         for table in inputs(dest):
             rows,result = solve(dest/'short',table)
             writer.writerow([table['index'],table['t'],*result])
