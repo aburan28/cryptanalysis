@@ -34,7 +34,9 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 41)
+        self.assertEqual(len(rows), 42)
+        nine = rows['suite/research/s4_nine_20261213/Nine.lean']
+        self.assertEqual(nine['native_names'], ['Nine.lower', 'Nine.margin'])
         macaulay = rows['suite/research/s4_macaulay_20261213/Macaulay.lean']
         self.assertEqual(macaulay['native_names'], [
             'Macaulay.complement', 'Macaulay.deficiency', 'Macaulay.layers',

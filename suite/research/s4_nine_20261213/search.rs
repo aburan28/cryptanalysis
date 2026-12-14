@@ -121,7 +121,28 @@ fn main() {
             }
         }
         println!("winner,{seed},{g:?}");
-        return;
+        assert_eq!(seed, 0);
+        // Post-screen simplification, keeping only a subset of correction terms.
+        let mut masks: Vec<_> = (0u32..64).collect();
+        masks.sort_by_key(|x| x.count_ones());
+        'subset: for mask in masks {
+            let mut simple = g.clone();
+            for i in 0..6 {
+                if mask & (1 << i) == 0 {
+                    simple[3 + i].truncate(1);
+                }
+            }
+            for (idx, (id, p)) in cases.iter().enumerate() {
+                let (a, b) = defect(p, &simple);
+                if a + b != 0 {
+                    println!("miss,{mask},{idx},{id},{a},{b}");
+                    continue 'subset;
+                }
+            }
+            println!("keep,{mask},{simple:?}");
+            return;
+        }
+        unreachable!()
     }
     panic!("no winner");
 }
