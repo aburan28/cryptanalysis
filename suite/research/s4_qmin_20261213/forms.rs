@@ -1,4 +1,4 @@
-// Ternary terms are (left slot, right slot, nonzero coefficient).
+// Terms are (left slot, right slot, nonzero coefficient).
 fn candidate(k: usize, seed: usize) -> Vec<Vec<(usize, usize, i32)>> {
     let mut s = seed as u64;
     let mut draw = |n: usize| {
