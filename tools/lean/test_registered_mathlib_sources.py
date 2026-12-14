@@ -34,7 +34,31 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 34)
+        self.assertEqual(len(rows), 42)
+        nine = rows['suite/research/s4_nine_20261213/Nine.lean']
+        self.assertEqual(nine['native_names'], ['Nine.lower', 'Nine.margin'])
+        macaulay = rows['suite/research/s4_macaulay_20261213/Macaulay.lean']
+        self.assertEqual(macaulay['native_names'], [
+            'Macaulay.complement', 'Macaulay.deficiency', 'Macaulay.layers',
+        ])
+        frontier = rows['suite/research/s4_frontier_20261213/Frontier.lean']
+        self.assertEqual(frontier['native_names'], ['Frontier.depth', 'Frontier.size'])
+        cascade = rows['suite/research/s4_cascade_20261213/Cascade.lean']
+        self.assertEqual(cascade['native_names'], ['Cascade.upper', 'Cascade.minimum'])
+        nested = rows['suite/research/s4_nested_20261213/Nested.lean']
+        self.assertEqual(nested['native_names'], ['Nested.independent', 'Nested.lower'])
+        selector = rows['suite/research/s4_selector_20261213/Selector.lean']
+        self.assertEqual(selector['native_names'], [
+            'Selector.upper', 'Selector.minimum', 'Selector.gap',
+        ])
+        fourth = rows['suite/research/s4_fourth_20261213/FourthGraph.lean']
+        self.assertEqual(fourth['native_names'], [
+            'FourthGraph.floorBound', 'FourthGraph.obstruction', 'FourthGraph.fiber',
+        ])
+        triple = rows['suite/research/s4_triple_20261213/TripleGraph.lean']
+        self.assertEqual(triple['native_names'], [
+            'TripleGraph.regular', 'TripleGraph.exceptional',
+        ])
         double = rows['suite/research/s4_double_20261213/DoubleGraph.lean']
         self.assertEqual(double['native_names'], [
             'DoubleGraph.triangular', 'DoubleGraph.bound',
