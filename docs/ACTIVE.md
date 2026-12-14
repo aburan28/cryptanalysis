@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Nineteen low singleton entries (Codex, started 2026-12-14, branch research/multiset-nineteen-20261214)
+- [x] Nineteen low singleton entries (Codex, started 2026-12-14, branch research/multiset-nineteen-20261214, PR #2894)
 - [x] Constrained singleton completion (Codex, started 2026-12-14, branch research/multiset-completion-20261214, PR #2891)
 - [x] Stage-4 prime-field relation solving (`ic:prime-split-graph-secant-lane1`): signed pair-shift + same-sign `qq-horner-pseudogcd` replaces the cubic-quotient branches of the arity-4 all-16-sign solver; relations and `S` unchanged, relation ops `1.36x-3.07x` lower at `d>=4` (misses the preregistered `1.5x`/`4.0x`), tiered DLP field ops `2.31x-6.17x` lower at `d=5,6`, `qq` divisions are ~98% of remaining ops (Antigravity, completed 2026-12-14, branch research/prime-m4-prescreen-20261214, PR #2890) [pcc:unverified]
 - [x] Twenty low entries (Codex, started 2026-12-14, branch research/multiset-twenty-20261214, PR #2889)
