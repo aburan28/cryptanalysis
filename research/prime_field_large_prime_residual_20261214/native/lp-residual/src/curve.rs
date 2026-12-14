@@ -8,7 +8,9 @@
 //! rule requires. A projective pipeline would move work from `finv` to
 //! `fmul`; it would not change any arm-to-arm ratio reported here.
 
-use crate::field::{addmod, charge_group_op, invmod, mulmod, negmod, pow_uncharged, submod};
+use crate::field::{
+    addmod, charge_group_op, invmod, mulmod, negmod, pow_uncharged, powmod, submod,
+};
 
 /// A point: `None` is the point at infinity.
 pub type Point = Option<(u64, u64)>;
@@ -135,6 +137,83 @@ impl Curve {
         let y2 = self.p - y;
         Some(if y <= y2 { (y, y2) } else { (y2, y) })
     }
+
+    /// `x^3 + a x + b`, charged. Used by factor-base construction, whose cost
+    /// the lead's protocol charges like any other.
+    pub fn rhs_charged(&self, x: u64) -> u64 {
+        let p = self.p;
+        let x2 = mulmod(x, x, p);
+        let x3 = mulmod(x2, x, p);
+        let ax = mulmod(self.a, x, p);
+        addmod(addmod(x3, ax, p), self.b, p)
+    }
+
+    /// The point with abscissa `x` and the smaller ordinate, if any, with every
+    /// multiplication charged. This is the charged twin of
+    /// `lift_x_uncharged`; fixture construction keeps the uncharged one because
+    /// it sits outside every measured interval.
+    pub fn lift_x_charged(&self, x: u64) -> Option<(u64, u64)> {
+        let v = self.rhs_charged(x);
+        if v == 0 {
+            return Some((0, 0));
+        }
+        let y = if self.p % 4 == 3 {
+            let y = powmod(v, (self.p + 1) / 4, self.p);
+            if mulmod(y, y, self.p) == v {
+                y
+            } else {
+                return None;
+            }
+        } else {
+            sqrt_charged(v, self.p)?
+        };
+        let y2 = self.p - y;
+        Some(if y <= y2 { (y, y2) } else { (y2, y) })
+    }
+}
+
+/// Tonelli-Shanks square root mod an odd prime, every multiplication charged.
+pub fn sqrt_charged(n: u64, p: u64) -> Option<u64> {
+    if n == 0 {
+        return Some(0);
+    }
+    if powmod(n, (p - 1) / 2, p) != 1 {
+        return None;
+    }
+    if p % 4 == 3 {
+        return Some(powmod(n, (p + 1) / 4, p));
+    }
+    let mut q = p - 1;
+    let mut s = 0u32;
+    while q.is_multiple_of(2) {
+        q /= 2;
+        s += 1;
+    }
+    let mut z = 2u64;
+    while powmod(z, (p - 1) / 2, p) != p - 1 {
+        z += 1;
+    }
+    let mut m = s;
+    let mut c = powmod(z, q, p);
+    let mut t = powmod(n, q, p);
+    let mut rr = powmod(n, q.div_ceil(2), p);
+    while t != 1 {
+        let mut i = 0u32;
+        let mut t2 = t;
+        while t2 != 1 {
+            t2 = mulmod(t2, t2, p);
+            i += 1;
+            if i == m {
+                return None;
+            }
+        }
+        let bb = powmod(c, 1u64 << (m - i - 1), p);
+        m = i;
+        c = mulmod(bb, bb, p);
+        t = mulmod(t, c, p);
+        rr = mulmod(rr, bb, p);
+    }
+    Some(rr)
 }
 
 /// Tonelli-Shanks square root mod an odd prime, uncharged.

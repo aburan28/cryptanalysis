@@ -14,6 +14,7 @@ thread_local! {
     static F_INV: Cell<u64> = const { Cell::new(0) };
     static F_ADD: Cell<u64> = const { Cell::new(0) };
     static G_OPS: Cell<u64> = const { Cell::new(0) };
+    static LOOKUPS: Cell<u64> = const { Cell::new(0) };
 }
 
 /// A snapshot of the charged counters.
@@ -27,6 +28,9 @@ pub struct Counters {
     pub fadd: u64,
     /// Elliptic-curve group operations (one addition or one doubling).
     pub gops: u64,
+    /// Table lookups (one probe of an abscissa-indexed index). Counted
+    /// separately from arithmetic, as the lead's frozen protocol requires.
+    pub lookups: u64,
 }
 
 impl Counters {
@@ -37,6 +41,7 @@ impl Counters {
             finv: F_INV.with(|c| c.get()),
             fadd: F_ADD.with(|c| c.get()),
             gops: G_OPS.with(|c| c.get()),
+            lookups: LOOKUPS.with(|c| c.get()),
         }
     }
 
@@ -47,6 +52,7 @@ impl Counters {
             finv: self.finv - earlier.finv,
             fadd: self.fadd - earlier.fadd,
             gops: self.gops - earlier.gops,
+            lookups: self.lookups - earlier.lookups,
         }
     }
 
@@ -57,6 +63,7 @@ impl Counters {
             finv: self.finv + other.finv,
             fadd: self.fadd + other.fadd,
             gops: self.gops + other.gops,
+            lookups: self.lookups + other.lookups,
         }
     }
 
@@ -67,12 +74,24 @@ impl Counters {
     pub fn field_ops(&self, inv_cost: u64) -> u64 {
         self.fmul + self.finv * inv_cost + self.fadd
     }
+
+    /// The lead's charged unit: adds + muls + invs, each counted once, with
+    /// lookups reported separately and never folded in.
+    pub fn charged_ops(&self) -> u64 {
+        self.fmul + self.finv + self.fadd
+    }
 }
 
 /// Charge one group operation.
 #[inline]
 pub fn charge_group_op() {
     G_OPS.with(|c| c.set(c.get() + 1));
+}
+
+/// Charge one table lookup.
+#[inline]
+pub fn charge_lookup() {
+    LOOKUPS.with(|c| c.set(c.get() + 1));
 }
 
 /// `a * b mod p`, charged.
@@ -114,6 +133,21 @@ pub fn negmod(a: u64, p: u64) -> u64 {
         F_ADD.with(|c| c.set(c.get() + 1));
         p - a
     }
+}
+
+/// `a^e mod p` by square and multiply, every multiplication charged.
+pub fn powmod(a: u64, e: u64, p: u64) -> u64 {
+    let mut base = a % p;
+    let mut acc = 1u64;
+    let mut e = e;
+    while e > 0 {
+        if e & 1 == 1 {
+            acc = mulmod(acc, base, p);
+        }
+        base = mulmod(base, base, p);
+        e >>= 1;
+    }
+    acc
 }
 
 /// `a^{-1} mod p` by the binary extended Euclidean algorithm. Charged as one
@@ -244,7 +278,11 @@ mod tests {
         let _ = invmod(7, p);
         let _ = addmod(7, 9, p);
         charge_group_op();
+        charge_lookup();
+        charge_lookup();
         let d = Counters::read().since(&before);
+        assert_eq!(d.lookups, 2);
+        assert_eq!(d.charged_ops(), 2 + 1 + 1);
         assert_eq!(d.fmul, 2);
         assert_eq!(d.finv, 1);
         assert_eq!(d.fadd, 1);

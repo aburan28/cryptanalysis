@@ -17,11 +17,15 @@ mod curve;
 mod field;
 mod fixtures;
 mod ic;
+mod l9;
+mod l9run;
 mod la;
+mod markowitz;
 mod prng;
 mod rho;
 mod sha256;
 mod svg;
+mod unionfind;
 
 use fixtures::{derive_instance, Instance};
 use ic::{Arm, ArmConfig, ArmResult, PairTable, PointSet};
@@ -99,6 +103,23 @@ fn main() {
             eprintln!("cell {cell} rep {rep}: {:.3} s", t.elapsed().as_secs_f64());
             eprintln!("{res:#?}");
         }
+        "l9" => {
+            let root = arg_root(&args);
+            let seeds = flag(&args, "--seeds").map(PathBuf::from);
+            let out = PathBuf::from(flag(&args, "--out").unwrap_or_else(|| ".".into()));
+            let seeds_sha = seeds
+                .as_deref()
+                .map_or_else(|| "absent".to_string(), l9run::file_sha256);
+            l9run::run(&root, &seeds_sha, &out);
+        }
+        "l9-fixtures" => {
+            let root = arg_root(&args);
+            println!("# frozen L9 instance ladder, root = {}", hex(&root));
+            for &bits in l9run::LADDER.iter() {
+                let inst = fixtures::derive_l9_instance(bits, &root);
+                println!("{}", l9run::curve_line(&inst));
+            }
+        }
         "run" => {
             let root = arg_root(&args);
             let seeds = flag(&args, "--seeds").map(PathBuf::from);
@@ -107,7 +128,7 @@ fn main() {
         }
         _ => {
             eprintln!(
-                "usage: lpresidual selftest\n       lpresidual fixtures --root <64 hex>\n       lpresidual run --root <64 hex> [--seeds SEEDS.json] --out <dir>"
+                "usage: lp-residual selftest\n       lp-residual l9-fixtures --root <64 hex>\n       lp-residual l9 --root <64 hex> [--seeds SEEDS.json] --out <dir>\n       lp-residual fixtures --root <64 hex>\n       lp-residual run --root <64 hex> [--seeds SEEDS.json] --out <dir>"
             );
             std::process::exit(2);
         }

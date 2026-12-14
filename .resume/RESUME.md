@@ -80,30 +80,60 @@ isogeny-labs/cryptanalysis#2828, Conductor task `T-737`.
   censored row. The aborted run's partial output was discarded; the panel is
   rerun in full. The change touched only the reference arm and the failure
   handling, never the candidate arms or the relation stream.
-- Panel rerunning now; no measured cell is committed yet.
+- **2026-12-14T16:04Z resumption.** The resumption handoff supplied the lead's
+  real frozen protocol (`briefs/LEAD_L_LARGEEPRIME.md`), which the first session
+  never received. `AMENDMENT-20261214.md` records the divergence item by item
+  and redirects the work to the lead's protocol, which is both more specific
+  and more demanding. The earlier `PROTOCOL.md` panel is retained as a
+  supplementary sweep, status "not completed, stopped on a resource limit";
+  no cell of it is reported.
+- Crate renamed to `native/lp-residual/` per the deliverables and extended with
+  the L9 harvester (`l9.rs`, `l9run.rs`), union-find with 2-core peeling
+  (`unionfind.rs`) and exact Markowitz sparse Gaussian elimination
+  (`markowitz.rs`). 53 release unit tests pass, clippy clean with
+  `-D warnings`. The Python row-analysis script was deleted and its job moved
+  into the crate (`l9run::write_report_tables`), so no Python is committed.
+- `lean/LpResidual.lean` added for the lead's two named Lean deliverables:
+  the union-find forest/edge-count identity and the 1LP/2LP row weights.
+  `lake build` passes on both modules, 0 sorry, 0 warnings, axioms audited into
+  `lean/lean-receipt.json` with the gaps recorded.
+- **L9 panel complete.** 3 rungs x 2 large-prime windows, 18 arm-runs, 2000
+  shared targets each. Decision: negative-for-this-protocol, the two-large-prime
+  arms additionally obstructed (LA fill eats the gain). Every large-prime arm is
+  0.001x-0.104x of the full-relation baseline in rank gained per charged
+  operation including the equal-rank Markowitz linear algebra, so the lead's
+  close condition (`< 1.2x`) fires in every cell. Yield is confirmed (21x more
+  verified rows) but buys no independent rank: the base block has 16/26/40
+  unknowns and the cheap arm already saturates it. Pre-registered P3 refuted
+  with a mechanism. Receipts: `cells.csv`, `weights.csv`,
+  `results-summary.json`, `report-tables.md`, `rank-per-op.svg`, `REPORT.md`.
+  Controls all clean (0 witness failures, 12520/12520 sampled discarded hits
+  checked, 9/9 rho runs verified).
 
 ## Next steps
-Run from `/home/adamburan/work/wt-prime-large-prime-residual-20261214`:
-1. `cd research/prime_field_large_prime_residual_20261214/native/lpresidual && cargo test --release`
-2. `cargo clippy --release --all-targets -- -D warnings`
-3. `taskset -c 11 ./target/release/lpresidual selftest`
-4. `taskset -c 11 ./target/release/lpresidual fixtures --root <root from SEEDS.json>`
-   then freeze its output into `SEEDS.json` (`instances`, `instances_digest`).
-5. Commit `PROTOCOL.md` + `SEEDS.json` + the crate (freeze), push.
-6. `taskset -c 11 ./target/release/lpresidual run --root <root> --seeds ../../SEEDS.json --out ../..`
-7. `REPORT.md` with the SVG, the Lean proof under `lean/`, the session-log
-   entry, then mark PR #2828 ready and enable auto-merge.
+All experimental work is done. What remains is PR mechanics:
+1. Publish the raw per-cell run log to `isogeny-labs/artifacts` as study
+   `20261214-prime-field-large-prime-residual` and merge that store PR.
+2. Update the PR #2828 body with the results, re-run
+   `python3 tools/pcc/pcc.py lint-prose --stdin < /tmp/pr_body.md`.
+3. `gh pr ready 2828` then `gh pr merge 2828 --auto --merge`.
+4. Track the PR, fix any CI failure this change causes, confirm the merge
+   commit, then `conductor task done T-737`.
 
 ## Runs in flight
-`exp compute -- taskset -c 11 ./native/lpresidual/target/release/lpresidual run
+none. The command that produced the panel, for replay:
+`exp compute -- taskset -c 16 ./native/lp-residual/target/release/lp-residual l9
 --root 08a9308ec2f9d94efec90f2f19023546a6925907323418a2f6a8e448dc31d620
 --seeds SEEDS.json --out .`
-from `research/prime_field_large_prime_residual_20261214`, one thread on CPU 11,
-log `/tmp/lpresidual-run.log`. It writes `cells.csv`, `results-summary.json`,
-`rank-per-op-m3.svg` and `rank-per-op-m4.svg` into that directory. Collect by
-reading those files; the log carries the per-cell trace. Expected well under an
-hour. Rerun the exact command to reproduce: every cell is deterministic from
-`SEEDS.json`.
+from `research/prime_field_large_prime_residual_20261214`, one thread on CPU 16,
+log `/tmp/l9-run.log`. It writes `cells.csv`, `weights.csv`,
+`results-summary.json`, `report-tables.md` and `rank-per-op.svg` into that
+directory. Collect by reading those files; the log carries the per-cell trace.
+Every cell is deterministic from `SEEDS.json`, so rerunning the exact command
+reproduces it byte for byte.
+
+The earlier `PROTOCOL.md` panel (`lp-residual run ...`) is NOT in flight and is
+not to be restarted: it is recorded as not completed.
 
 ## Stop and success conditions
 - Budget: one thread, pinned with `taskset -c 11`, under 4 GB RSS, under about

@@ -70,15 +70,14 @@ pub struct PointSet {
 }
 
 impl PointSet {
-    /// Enumerate `{P : x(P) < window}`, uncharged (factor-base construction is
-    /// reported as its own phase and its group operations are charged by the
-    /// pair-table build that follows).
+    /// Enumerate `{P : x(P) < window}`. Every square root is charged: the
+    /// lead's protocol charges factor-base construction like any other stage.
     pub fn build(curve: &Curve, window: u64, base_bound: u64) -> Self {
         let mut points = Vec::new();
         let mut base_count = 0usize;
         for x in 0..window.min(curve.p) {
-            if let Some((y, _)) = curve.lift_x_uncharged(x) {
-                if y == 0 && curve.rhs_uncharged(x) == 0 {
+            if let Some((y, _)) = curve.lift_x_charged(x) {
+                if y == 0 && curve.rhs_charged(x) == 0 {
                     continue; // 2-torsion: r is odd prime, so this cannot occur
                 }
                 if x < base_bound {
@@ -88,6 +87,25 @@ impl PointSet {
             }
         }
         Self { points, base_count }
+    }
+
+    /// Enumerate `{P : lo <= x(P) < hi}` as a standalone set with no base
+    /// block. Used for the large-prime set of the frozen L9 protocol, whose
+    /// window is an interval disjoint from the base interval.
+    pub fn build_window(curve: &Curve, lo: u64, hi: u64) -> Self {
+        let mut points = Vec::new();
+        for x in lo..hi.min(curve.p) {
+            if let Some((y, _)) = curve.lift_x_charged(x) {
+                if y == 0 && curve.rhs_charged(x) == 0 {
+                    continue;
+                }
+                points.push((x, y));
+            }
+        }
+        Self {
+            points,
+            base_count: 0,
+        }
     }
 
     /// Is the point at `idx` a base (small) point?
