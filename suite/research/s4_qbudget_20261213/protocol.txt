@@ -22,3 +22,8 @@ leading quartics plus a mixed product of a square and a linear
 variable. Index i from zero, code z from zero. Correction indices
 are (z+i*i+2*i) mod 3 and (z/3+i+z*i) mod 3, respectively, with
 integer division. Coefficient 1+(z*(i+1)+i*i) mod 12.
+
+Eleven more succeeded with mixed code zero. For the twenty of
+dimension 52 use successive squares on slots 0..7, first unmodified
+then adding one unordered pair product from slots 0..5 to the last
+square in lex order, coefficient one. Stop on first success.

@@ -6,3 +6,4 @@ sed -n '1,3p; /^fn insert(/,/^fn main()/{ /^fn main()/!p; }' ../s4_nine_20261213
 cp screen.rs "$1/screen/"
 xz -dc ../s4_qmin_20261213/results.csv.xz >"$1/screen/prior.csv"
 cp mixed.rs screen.csv "$1/screen/"
+cp squares.rs mixed.csv "$1/screen/"
