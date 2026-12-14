@@ -34,7 +34,11 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 30)
+        self.assertEqual(len(rows), 31)
+        universal = rows['suite/research/s4_universal_20261213/Universal.lean']
+        self.assertEqual(universal['native_names'], [
+            'Universal.threshold', 'Universal.inverse', 'Universal.classes',
+        ])
         menu = rows['suite/research/s4_menu_20261213/Menu.lean']
         self.assertEqual(menu['native_names'], ['Menu.independent', 'Menu.defect'])
         graph = rows['suite/research/s4_graph_20261213/Graph.lean']

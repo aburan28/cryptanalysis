@@ -583,6 +583,24 @@
         "Menu.independent",
         "Menu.defect"
       ]
+    },
+    "suite/research/s4_universal_20261213/Universal.lean": {
+      "sha256": "375ad8dfd2bd2c6a0076a6fc92bde0838ab38e0f81863011dd3ba9832249d732",
+      "project_inputs": {
+        "suite/research/s4_universal_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_universal_20261213/lakefile.toml": "80e9149c3702670cd83f4f322ebc62c42e11e2e1d7505899202f2eed1274bbaa"
+      },
+      "requested": [
+        "Universal.threshold",
+        "Universal.inverse",
+        "Universal.classes"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Universal.threshold",
+        "Universal.inverse",
+        "Universal.classes"
+      ]
     }
   }
 }
