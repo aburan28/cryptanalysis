@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Shared indicator completion of the ambient grid (Codex, started 2026-12-14, branch research/multiset-affine-grid-20261214, PR #2866)
+- [x] Shared indicator completion of the ambient grid (Codex, started 2026-12-14, branch research/multiset-affine-grid-20261214, PR #2866)
 - [x] Nested ambient quadratic grid basis (Codex, started 2026-12-14, branch research/multiset-quadratic-grid-20261214, PR #2865)
 - [x] Sharp cubic row counts for ambient graphs (Codex, started 2026-12-14, branch research/multiset-enrich-20261214, PR #2864)
 - [x] Degree falls and torsion on ambient cubic bases (Codex, started 2026-12-14, branch research/multiset-falls-20261214, PR #2863)
