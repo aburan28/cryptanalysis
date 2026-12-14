@@ -1,7 +1,7 @@
 name: S4 adaptive replay
 on:
   pull_request:
-    branches: [main, research/s4-symbolic-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_adaptive_20261213/**'
       - '.github/workflows/s4-adaptive.yml'
@@ -58,7 +58,13 @@ jobs:
           cd "$RUNNER_TEMP"
           sha256sum -c "$GITHUB_WORKSPACE/suite/research/s4_symbolic_20261213/bases.sha256"
           grep -v '^R ' bases | diff -u <(xz -dc "$GITHUB_WORKSPACE/suite/research/s4_symbolic_20261213/results.csv.xz") -
-          cat actual.csv
+      - name: Verify all cost rows and chart
+        run: |
+          for policy in raw last first low; do
+            grep -E "^mask,|,$policy," "$RUNNER_TEMP/actual.csv" | diff -u <(xz -dc "$policy.csv.xz") -
+          done
+          python3 report.py
+          diff -u <(git show HEAD:suite/research/s4_adaptive_20261213/report.svg) report.svg
   implications:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -74,3 +80,4 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" Adaptive.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"
