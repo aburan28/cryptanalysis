@@ -14,7 +14,7 @@ jobs:
     defaults:
       run:
         shell: bash
-            suite/research/s4_graph_20261213
+        working-directory: suite/research/s4_menu_20261213
     steps:
       - uses: actions/checkout@v7
         with:
