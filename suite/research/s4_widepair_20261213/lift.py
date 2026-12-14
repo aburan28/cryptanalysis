@@ -95,15 +95,30 @@ def read_rows(path):
     return groups
 
 
+def select(groups,mask,t):
+    from math import comb
+    w=mask.bit_count()
+    skip={v[0]:v[2:] for v in (list(map(int,line.split())) for line in
+          Path('omit.txt').read_text().splitlines())}[w]
+    assert len(set(skip))==10 and all(comb(w+1,3)<=i<comb(w+2,3) for i in skip)
+    keys=[i for i in range(comb(w+2,3)) if i not in skip]
+    return np.stack([*groups['G',mask].values(),*[groups['Q',t][0,i] for i in keys]])
+
+
+def lift(plain,basis,section,kernel):
+    assert plain.shape==(959,969)
+    out=np.zeros((1643,1653),dtype=np.uint8)
+    out[:684]=kernel
+    out[684:,basis]=((plain.astype(float) @ section.astype(float))%13).astype(np.uint8)
+    # A fixed consistency row gives every lifted row a nonbasis quadratic term.
+    out[684:]=(out[684:]+kernel[0])%13
+    return out
+
+
 def materialize(directory,mask,t,path):
-    # Only fixed template arrays and emitted coefficient rows are needed.
     groups = read_rows(directory/'rows')
-    plain = np.stack([*groups['G',mask].values(), *groups['Q',t].values()])
-    basis = np.load(directory/'basis.npy')
-    section = np.load(directory/'section.npy')
-    out = np.zeros((684+len(plain),1653),dtype=np.uint8)
-    out[:684] = np.load(directory/'kernel.npy')
-    out[684:,basis] = (plain @ section)%13
+    plain = select(groups,mask,t)
+    out=lift(plain,*(np.load(directory/(name+'.npy')) for name in ('basis','section','kernel')))
     with path.open('xb') as f:
         np.save(f,out)
 

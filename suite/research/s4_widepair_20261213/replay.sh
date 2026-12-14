@@ -28,5 +28,8 @@ run python3 lift.py "$tmp"
 run python3 audit.py "$tmp" >"$tmp/audit.csv"
 (cd "$tmp";sha256sum audit.csv basis.npy section.npy kernel.npy)
 xz -c "$tmp/audit.csv"|base64
+run python3 trim.py |diff -u omit.txt -
+run python3 lift.py "$tmp" 8191 0 "$tmp/example.npy"
+(cd "$tmp";sha256sum example.npy)
 echo RECORDS
 xz -c "$tmp/results.csv" |base64

@@ -7,7 +7,7 @@ import sys
 
 import numpy as np
 
-from lift import MON, PAIRS, slots, read_rows
+from lift import MON, PAIRS, slots, read_rows, select, lift
 from mixed import rank
 
 def mul(a,b):
@@ -113,12 +113,21 @@ def check(directory):
                 assert not mul(gm,nf).any() and not mul(qm,nf).any()
                 # The full grid evaluation map kills exactly the independent G rows.
                 # Q products have rank grid_size - n by invertibility on P_(w-1).
+                selected=select(groups,mask,t)
+                # Direct rank of retained quartic products in the grid algebra.
+                retained=selected[len(gm):]
+                assert rank(mul(retained,v.T))==len(xyz)-n
+                explicit=lift(selected,basis,section,kernel)
+                assert (explicit[:,57:]!=0).any(axis=1).all()
+                assert not mul(explicit,pairs).any()
+                # Check every coefficient in the selected ordinary basis.
+                assert np.array_equal(mul(explicit[684:],a),selected)
                 affine=684+len(gm)+len(xyz)-n
                 linear=rank(pairs[:57])
                 heads=affine-(57-linear)
                 assert linear==n and heads==1596 and affine==1653-n
-                print(mask,t,n,len(gm),len(qm),affine,heads,len(pairs),
-                      np.count_nonzero(gm)+np.count_nonzero(qm),sep=',')
+                print(mask,t,n,len(gm),len(retained),affine,heads,len(pairs),
+                      np.count_nonzero(selected),sep=',')
         assert not forms.read() and not stats
 
 if __name__=='__main__':
