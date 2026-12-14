@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Nested optimal lifts for simultaneous regularity (Codex, started 2026-12-14, branch research/multiset-nested-20261214, PR #2855)
+- [x] Nested optimal lifts for simultaneous regularity (Codex, started 2026-12-14, branch research/multiset-nested-20261214, PR #2855)
 - [x] Sparse single lifts for simultaneous regularity (Codex, started 2026-12-14, branch research/multiset-sparse-20261214, PR #2854)
 - [x] Minimum degree auxiliary formulas across multiset parameters (Codex, started 2026-12-14, branch research/multiset-degree-20261214, PR #2853)
 - [x] Coefficient-only multiset lifts by quotient actions (Codex, started 2026-12-14, branch research/multiset-actions-20261214, PR #2852)
