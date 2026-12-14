@@ -7,6 +7,8 @@ trap 'find "$tmp" -depth -delete' EXIT
 build=(exp build --)
 compute=(exp compute --)
 if [[ ${GITHUB_ACTIONS:-} == true ]];then build=(); compute=(); fi
+"${build[@]}" rustc --edition 2021 --test -O -C overflow-checks=yes quartic.rs -o "$tmp/quartic"
+"${compute[@]}" "$tmp/quartic"
 "${build[@]}" rustc --edition 2021 -O -C overflow-checks=yes main.rs -o "$tmp/direct"
 for w in {1..13};do
     for t in 0 1 7;do
@@ -20,7 +22,7 @@ done
 diff -u costs.csv "$tmp/costs.csv"
 python3 test_powergrid.py
 ../s4_allsets_20261213/replay.sh "$tmp/parent"
-python3 cache.py "$tmp/parent"
+python3 cache.py "$tmp/parent" | diff -u cache.txt -
 if [[ -n ${1:-} ]];then
     mkdir "$1"
     cp "$tmp"/*.table "$tmp"/*.cert "$tmp"/costs.csv "$1/"
