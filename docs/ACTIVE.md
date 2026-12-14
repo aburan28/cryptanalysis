@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Stage-7 prime-field relation solving scaling study (`ic:prime-split-graph-secant-lane1`): measure how the pruned algebraic arity-4 solver's cost per target scales with factor-base size `d=3..6` against signed-tuple enumeration and a generic pair table, to test whether it has any asymptotic advantage (Antigravity, started 2026-12-14, branch research/prime-m4-scaling-20261214, PR TBD) [pcc:unverified]
 - [x] Joint support constraints at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-20261214, PR #2897)
 - [x] Stage-6 prime-field relation solving diagnostic (`ic:prime-split-graph-secant-lane1`): stage profile of one `qq-horner-pseudogcd` evaluation in the pair-shift arity-4 solver; the pseudo-gcd is `71%-79%` of it (`262` ops at `d=5`), only `1.37%` of gcds are non-trivial at `p=4099`, every non-trivial gcd is a real relation, and an ideal free filter would save at most `77.5%` there (Antigravity, completed 2026-12-14, branch research/prime-m4-qqprofile-20261214, PR #2898) [pcc:unverified]
 - [x] Forced common support at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-forced-20261214, PR #2896)
