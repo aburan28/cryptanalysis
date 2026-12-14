@@ -1121,6 +1121,80 @@
         "Budget.interpolate",
         "Budget.obstruction"
       ]
+    },
+    "suite/research/multiset_actions_20261214/Actions.lean": {
+      "sha256": "43d89c2cc36d56642c12a55368957bbbb69d164d6dffd3063e3ffd583882a8a4",
+      "project_inputs": {
+        "suite/research/multiset_actions_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_actions_20261214/lakefile.toml": "091dde2858a6aace6d3f1781ce1ee4de3e236440a01512cd2639124a1bd80552"
+      },
+      "requested": [
+        "Actions.propagate",
+        "Actions.principal",
+        "Actions.tight"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Actions.propagate",
+        "Actions.principal",
+        "Actions.tight"
+      ]
+    },
+    "suite/research/multiset_degree_20261214/Degree.lean": {
+      "sha256": "fd2a5ae3183c3b42c9fbd1e09a65c3658a00a19a6698622ad8f4d36a3cb52309",
+      "project_inputs": {
+        "suite/research/multiset_degree_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_degree_20261214/lakefile.toml": "2b26df7332bceb12d9b46430c6fd5b2881148748e01ee2c791a3eae375463b9e"
+      },
+      "requested": [
+        "Degree.productBound",
+        "Degree.absorb",
+        "Degree.sumBound"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Degree.productBound",
+        "Degree.absorb",
+        "Degree.sumBound"
+      ]
+    },
+    "suite/research/multiset_sparse_20261214/Sparse.lean": {
+      "sha256": "a629d652407bef9556d36202084a57428b82de69359d17cf0c35f8748459dbba",
+      "project_inputs": {
+        "suite/research/multiset_sparse_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_sparse_20261214/lakefile.toml": "9acb72fb5e89c3abed7e19035a02ece0246d8f5ff1a8899f43e180e92d9abb76"
+      },
+      "requested": [
+        "Sparse.transport",
+        "Sparse.change",
+        "Sparse.quadratic"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Sparse.transport",
+        "Sparse.change",
+        "Sparse.quadratic"
+      ]
+    },
+    "suite/research/multiset_nested_20261214/Nested.lean": {
+      "sha256": "a71658837957e7402ea6ccfe996bd23b60b54e465482ae3a3cf519277d94c8d3",
+      "project_inputs": {
+        "suite/research/multiset_nested_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_nested_20261214/lakefile.toml": "65a7da5cc6dd26c724e41a98df128cd63cc796587164d1306d5360c2eed55aa2"
+      },
+      "requested": [
+        "Nested.enumerate",
+        "Nested.uniqueList",
+        "Nested.square",
+        "Nested.noCubic"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Nested.enumerate",
+        "Nested.uniqueList",
+        "Nested.square",
+        "Nested.noCubic"
+      ]
     }
   }
 }
