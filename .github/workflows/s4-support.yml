@@ -1,7 +1,7 @@
 name: S4 support replay
 on:
   pull_request:
-    branches: [main, research/s4-prefix-20261213]
+    branches: [main]
     paths:
       - 'suite/research/s4_support_20261213/**'
       - '.github/workflows/s4-support.yml'
@@ -39,6 +39,7 @@ jobs:
           grep -E '^mask,|^[0-9]+,' "$RUNNER_TEMP/output" >"$RUNNER_TEMP/actual.csv"
           test "$(wc -l <"$RUNNER_TEMP/actual.csv")" = 892
           cut -d, -f1-16 "$RUNNER_TEMP/actual.csv" | diff -u initial.csv -
+          diff -u results.csv "$RUNNER_TEMP/actual.csv"
       - name: Check the pinned Lean implications
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none

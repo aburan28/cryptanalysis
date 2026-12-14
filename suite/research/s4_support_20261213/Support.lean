@@ -19,8 +19,8 @@ theorem tight (budget low mid rank : Nat)
 -- Every coordinate occurring in the kernel must remain when the
 -- restriction has rank zero, expressed here by its vanishing.
 theorem forced {I V K : Type} [Zero K] (coord : I → V → K)
-    (omit : I → Prop) (vanish : ∀ i, omit i → ∀ v, coord i v = 0)
-    (i : I) (used : ∃ v, coord i v ≠ 0) : ¬ omit i := by
+    (excluded : I → Prop) (vanish : ∀ i, excluded i → ∀ v, coord i v = 0)
+    (i : I) (used : ∃ v, coord i v ≠ 0) : ¬ excluded i := by
   obtain ⟨v, hv⟩ := used
   exact fun h => hv (vanish i h v)
 
