@@ -637,6 +637,22 @@
         "Adaptive.replaceRow",
         "Adaptive.stop"
       ]
+    },
+    "suite/research/s4_double_20261213/DoubleGraph.lean": {
+      "sha256": "cb3d6c362b661b05aa9c9e992dc5d49e1626da9fde72870a2319c1eeaff1630e",
+      "project_inputs": {
+        "suite/research/s4_double_20261213/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_double_20261213/lakefile.toml": "34c58b56f593f10ab1c46d5ba79aa7211fecba5fb898740127b396d2d89a568a"
+      },
+      "requested": [
+        "DoubleGraph.triangular",
+        "DoubleGraph.bound"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "DoubleGraph.triangular",
+        "DoubleGraph.bound"
+      ]
     }
   }
 }
