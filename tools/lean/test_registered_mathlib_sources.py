@@ -34,7 +34,49 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 20)
+        self.assertEqual(len(rows), 34)
+        double = rows['suite/research/s4_double_20261213/DoubleGraph.lean']
+        self.assertEqual(double['native_names'], [
+            'DoubleGraph.triangular', 'DoubleGraph.bound',
+        ])
+        adaptive = rows['suite/research/s4_adaptive_20261213/Adaptive.lean']
+        self.assertEqual(adaptive['native_names'], [
+            'Adaptive.prune', 'Adaptive.replaceRow', 'Adaptive.stop',
+        ])
+        symbolic = rows['suite/research/s4_symbolic_20261213/Symbolic.lean']
+        self.assertEqual(symbolic['native_names'], [
+            'Symbolic.image', 'Symbolic.exactKernel', 'Symbolic.stable',
+        ])
+        universal = rows['suite/research/s4_universal_20261213/Universal.lean']
+        self.assertEqual(universal['native_names'], [
+            'Universal.threshold', 'Universal.inverse', 'Universal.classes',
+        ])
+        menu = rows['suite/research/s4_menu_20261213/Menu.lean']
+        self.assertEqual(menu['native_names'], ['Menu.independent', 'Menu.defect'])
+        graph = rows['suite/research/s4_graph_20261213/Graph.lean']
+        self.assertEqual(graph['native_names'], [
+            'QuadGraph.weight', 'QuadGraph.cutoff', 'QuadGraph.fibers',
+        ])
+        floor = rows['suite/research/s4_floor_20261213/Floor.lean']
+        self.assertEqual(floor['native_names'], ['GridFloor.image', 'GridFloor.saturation'])
+        eight = rows['suite/research/s4_eight_20261213/Eight.lean']
+        self.assertEqual(eight['native_names'], [
+            'Eight.sumBound', 'Eight.four', 'Eight.scarcity',
+        ])
+        lift = rows['suite/research/s4_lift_20261213/Lift.lean']
+        self.assertEqual(lift['native_names'], ['Lift.suffix', 'Lift.combine'])
+        support = rows['suite/research/s4_support_20261213/Support.lean']
+        self.assertEqual(support['native_names'], [
+            'Support.omissionBound', 'Support.tight', 'Support.forced',
+        ])
+        prefix = rows['suite/research/s4_prefix_20261213/Prefix.lean']
+        self.assertEqual(prefix['native_names'], ['Prefix.first', 'Prefix.compact'])
+        extension = rows['suite/research/s4_extension_20261213/Extension.lean']
+        self.assertEqual(extension['native_names'], ['Extension.capacity', 'Extension.packing'])
+        direction = rows['suite/research/s4_direction_20261213/Direction.lean']
+        self.assertEqual(direction['native_names'], ['Direction.factor', 'Direction.converse'])
+        collision = rows['suite/research/s4_collision_20261213/Collision.lean']
+        self.assertEqual(collision['native_names'], ['Collision.separate', 'Collision.noLower'])
         round_proof = rows['suite/research/s4_one_round_20261213/Round.lean']
         self.assertEqual(round_proof['native_names'], ['Round.image', 'Round.below'])
         span = rows['suite/research/s4_row_span_20261213/Filtered.lean']
