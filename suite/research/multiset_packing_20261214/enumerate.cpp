@@ -9,12 +9,12 @@ int n,d;
 constexpr int limit=295;
 using Column=array<int,64>;
 using Cover=vector<int>;
-int mask[limit], inv[13];
+int full[limit],mask[limit], inv[13];
 Column weights[limit];
 
 void enumerate(int todo,int heavy,Cover &path,vector<Cover> &covers){
     if(!todo){
-        for(int i:path)if(__builtin_popcount(mask[i]&heavy)>=2){
+        for(int i:path)if(__builtin_popcount(full[i]&heavy)>=2){
             covers.push_back(path);
             return;
         }
@@ -65,7 +65,8 @@ int main(){
     cin>>n>>d>>scope;
     assert(n<=limit && d<=64);
     for(int i=0;i<n;i++){
-        cin>>mask[i];
+        cin>>full[i];
+        mask[i]=full[i]&scope;
         for(int j=0;j<d;j++)cin>>weights[i][j];
         assert(cin);
     }
@@ -77,7 +78,7 @@ int main(){
     for(auto &a:left)for(auto &b:right){
         int kind=test(a,b);
         count[kind]++;
-        if(kind==2 && count[2]<=10000){
+        if(kind==2){
             for(int p:a)cout<<p<<' ';
             for(int p:b)cout<<' '<<p;
             cout<<'\n';

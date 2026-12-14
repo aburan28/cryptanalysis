@@ -13,7 +13,7 @@ def run(masks,exe,out):
         d=len(next(iter(z.values())))
         items=[len(points),d,scope]
         for p in points:
-            items.extend([masks[p]&scope,*z.get(p,bytes(d))])
+            items.extend([masks[p],*z.get(p,bytes(d))])
         report=subprocess.check_output([exe],input=' '.join(map(str,items)),text=True)
         (out/str(scope)).write_text(report)
         print(t,scope,len(z),d,report.splitlines()[-1],flush=True)
