@@ -1,0 +1,12 @@
+# SHA-256 of this study's sources. The first four are copied VERBATIM from
+# research/prime_log_image_u3_ex_20261213/native/log-image-u3-ex/src/ (isogeny-labs/cryptanalysis#2796).
+native/u3-power/f93dcba8b1e0ecdb00725264745a5947b42a6beaaf332575b50f596cb78da118  src/ec.rs
+native/u3-power/fb1a7c25bc8d425efe52392d93aa96a2f2aa78db88c42535f479229ad5f872e3  src/families.rs
+native/u3-power/9551367efc0d1145503d69ef021451d48b46828dc06f194e3ec99c6cda6e5ce3  src/main.rs
+native/u3-power/d93d73130b51b017e33d42c1cae67a6662d5e6080c6f43f63cf4f8f0b59e6e8d  src/phase.rs
+native/u3-power/d8801c031e5c3ff628e82c5840938a04ae636b7b25cf90baadbc8e29533319a2  src/sha256.rs
+native/u3-power/8259e760618c3716e26aa85d642a54c3b7104ef69a5e734142a68c6a822389dd  src/stats.rs
+15e359868f73669d4a0d6d96b02102b596022b8c9201d0caf0f68b344b1ca011  PROTOCOL.md
+2c0b6852d3a8aa252642c57f7f019e5437e9f545a60cd719c7f0edfb0eb104b0  SEEDS.json
+60170716af64960e1cf6b6c248489818306b93d95860a08f9406194143d60ed8  ref-2796-cells.csv
+b7bf37ec48ec21420e5473372840681e48cb69593c0434cac9880ca8db603506  lean/QuadPhaseDilation.lean

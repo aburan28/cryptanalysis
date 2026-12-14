@@ -1,0 +1,6 @@
+name = "quadPhaseDilation"
+version = "0.1.0"
+defaultTargets = ["QuadPhaseDilation"]
+
+[[lean_lib]]
+name = "QuadPhaseDilation"
