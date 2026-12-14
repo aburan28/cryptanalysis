@@ -8,7 +8,9 @@ import numpy as np
 
 P=Path('../s4_associators_20261213')
 sys.path.insert(0,str(P))
-from audit import table, rank, resultant, mul, expansion, grid, H, i, j
+import runpy
+parent=runpy.run_path(str(P/"audit.py"))
+table,rank,resultant,mul,expansion,grid,H,i,j=(parent[k] for k in "table rank resultant mul expansion grid H i j".split())
 
 stages=['node','quartic','image','reduce','actions','powers','basis','emit']
 
