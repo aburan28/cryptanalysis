@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Indicator frames for quadratic graphs (Codex, started 2026-12-14, branch research/multiset-indicators-20261214, PR pending)
+- [ ] Indicator frames for quadratic graphs (Codex, started 2026-12-14, branch research/multiset-indicators-20261214, PR #2860)
 - [x] Exact substitution costs on quadratic graphs (Codex, started 2026-12-14, branch research/multiset-rewrites-20261214, PR #2859)
 - [x] Sparse quadratic relations on fixed grids (Codex, started 2026-12-14, branch research/multiset-relations-20261214, PR #2858)
 - [x] Complete shared regularity frontier (Codex, started 2026-12-14, branch research/multiset-frontier-20261214, PR #2857)
