@@ -99,6 +99,7 @@
 pub mod aes;
 pub mod ai_schoof;
 pub mod algebra_cache;
+pub mod atjcs_tensor_jet_ic;
 pub mod aut_folded_rho;
 pub mod auto_attack;
 pub use crypto_analysis_core::avalanche;
