@@ -313,3 +313,89 @@ fn cm19_alternating_chain() {
         "kernel_sizes":kernels,"outside_adjoint":beyond})
     );
 }
+
+// Binary word order is chronological from most to least significant bit.
+#[test]
+fn cm19_kernel_history() {
+    use std::collections::BTreeSet;
+    let data: Value = serde_json::from_str(include_str!(
+        "../../../research/cm19_complement_20261215/qualification/cli.stdout"
+    ))
+    .unwrap();
+    let rows = data["classes"].as_array().unwrap();
+    let mut transition = [[0usize; 121]; 2];
+    for (id, row) in rows.iter().enumerate() {
+        for (index, (i, j)) in [(4, 7), (6, 5)].into_iter().enumerate() {
+            transition[index][id] = rows
+                .iter()
+                .position(|v| v[0] == row[i] && v[1] == row[j])
+                .unwrap();
+        }
+    }
+    for depth in 1..=12u32 {
+        let modulus = 3i64.pow(depth);
+        let mut slopes = Vec::new();
+        let mut images = BTreeSet::new();
+        let mut comparisons = 0u64;
+        let mut scalar_cells = 0;
+        for word in 0..1usize << depth {
+            let mut action: [usize; 121] = std::array::from_fn(|i| i);
+            let (mut a, mut b, mut c, mut d) = (1i64, 0, 0, 1);
+            for j in (0..depth).rev() {
+                let bit = (word >> j) & 1;
+                (a, b, c, d) = if bit == 0 {
+                    (a - c, b - d, 3 * c, 3 * d)
+                } else {
+                    (3 * a, 3 * b, 5 * a + c, 5 * b + d)
+                };
+                action = action.map(|id| transition[bit][id]);
+            }
+            assert_eq!(a * d - b * c, modulus);
+            assert_eq!(action.iter().filter(|&&i| i == 0).count(), 1);
+            assert_eq!(action[0], 0);
+            images.insert(action);
+            let (left, right) = if a % 3 != 0 { (a, b) } else { (c, d) };
+            let (g, inv, _) = bezout(left, modulus);
+            assert_eq!(g, 1);
+            let s = (-right * inv).rem_euclid(modulus);
+            assert_eq!(((a * s + b) % modulus, (c * s + d) % modulus), (0, 0));
+            let mut slope = 1i64;
+            let mut precision = 3;
+            for j in 1..depth {
+                precision *= 3;
+                slope = if (word >> j) & 1 == 0 {
+                    1 + 3 * slope
+                } else {
+                    let (g, inv, _) = bezout(3 - 5 * slope, precision);
+                    assert_eq!(g, 1);
+                    (slope * inv).rem_euclid(precision)
+                };
+            }
+            assert_eq!(s, slope, "depth {depth} word {word}");
+            if depth <= 5 {
+                for z in 0..modulus {
+                    for q in 0..modulus {
+                        let killed =
+                            (a * z + b * q) % modulus == 0 && (c * z + d * q) % modulus == 0;
+                        assert_eq!(killed, (z - s * q) % modulus == 0);
+                        scalar_cells += 1;
+                    }
+                }
+            }
+            for (other, &prev) in slopes.iter().enumerate() {
+                let shared = depth - 1 - (word ^ other).ilog2();
+                let (common, _, _) = bezout(s - prev, modulus);
+                assert_eq!(common, 3i64.pow(depth.min(shared + 2)));
+                comparisons += 1;
+            }
+            slopes.push(s);
+        }
+        let kernels = slopes.into_iter().collect::<BTreeSet<_>>().len();
+        assert_eq!(kernels, 1usize << depth.saturating_sub(2));
+        println!(
+            "{}",
+            json!({"depth":depth,"words":1usize<<depth,"kernels":kernels,
+          "map_count":images.len(),"pair_checks":comparisons,"scalar_cells":scalar_cells})
+        );
+    }
+}
