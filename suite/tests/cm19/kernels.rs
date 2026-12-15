@@ -1707,3 +1707,98 @@ fn cm19_full_lifts() {
         );
     }
 }
+
+fn peel_cubic(
+    key: (bool, [i64; 4]),
+    left: u32,
+    steps: &[Transition],
+    suffix: &LiftSet,
+    seen: &mut std::collections::BTreeSet<(u32, bool, [i64; 4])>,
+) -> Option<Vec<usize>> {
+    let (form, target) = key;
+    if !seen.insert((left, form, target)) {
+        return None;
+    }
+    if left == 0 {
+        return suffix.get(&key).cloned();
+    }
+    for (i, &t) in steps.iter().enumerate() {
+        if t.src != form {
+            continue;
+        }
+        let div = adjoint(t).map(|v| mul(v, [81, 0]));
+        let next = residue_matrix(compose_order(target.map(|a| [a, 0]), div));
+        if let Some(mut path) = peel_cubic((t.dst, next), left - 1, steps, suffix, seen) {
+            path.insert(0, i);
+            return Some(path);
+        }
+    }
+    None
+}
+
+#[test]
+fn cm19_lift_period() {
+    let earlier = canonical_matrices();
+    for &(_, k, m) in &earlier {
+        assert_ne!(residue_matrix(m), [2, 0, 2, 22 * k % 121]);
+    }
+    assert_eq!(earlier.len(), 260);
+    let mut steps = transitions_at(3);
+    let n = steps.len();
+    for &t in &steps {
+        assert_eq!(
+            compose_order(t.entries, adjoint(t)),
+            ONE.map(|v| mul([3, 0], v))
+        );
+        assert!(steps
+            .iter()
+            .any(|v| v.src == t.dst && v.dst == t.src && v.entries == adjoint(t)));
+    }
+    assert_eq!(3_i64.pow(5) % 121, 1);
+    steps.extend(transitions_at(11));
+    let mut suffix = LiftSet::new();
+    for (i, t) in steps.iter().enumerate().skip(n) {
+        if t.dst {
+            suffix.insert((t.src, residue_matrix(t.entries)), vec![i]);
+        }
+    }
+    for _ in 0..4 {
+        let mut prev = LiftSet::new();
+        for ((form, m), p) in suffix {
+            for (i, t) in steps[..n].iter().enumerate() {
+                if t.dst != form {
+                    continue;
+                }
+                let product = residue_matrix(compose_order(m.map(|a| [a, 0]), t.entries));
+                prev.entry((t.src, product)).or_insert_with(|| {
+                    let mut path = vec![i];
+                    path.extend_from_slice(&p);
+                    path
+                });
+            }
+        }
+        suffix = prev;
+    }
+    for depth in 11..=20u32 {
+        let h = 3_i64.pow(depth) % 11;
+        for k in 1..11 {
+            if ![h, 11 - h].contains(&(4 * k % 11)) {
+                continue;
+            }
+            let target = [2, 0, 2, 22 * k % 121];
+            let mut seen = std::collections::BTreeSet::new();
+            let word =
+                peel_cubic((true, target), depth - 4, &steps[..n], &suffix, &mut seen).unwrap();
+            assert_eq!(word.len(), depth as usize + 1);
+            let m = word
+                .iter()
+                .fold(ONE, |v, &i| compose_order(steps[i].entries, v));
+            assert_eq!(residue_matrix(m), target);
+            replay_polar(&steps, &word, n, k);
+            println!(
+                "{}",
+                serde_json::json!({"depth":depth,"k":k,"visited":seen.len(),"suffix":suffix.len()})
+            );
+        }
+    }
+}
