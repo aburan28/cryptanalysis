@@ -469,6 +469,20 @@ fn short_admit(
             f.times(k, p)
         });
     };
+    let z = apply_quotient(f, p, pi, a, b, fresh);
+    if z.is_some_and(|(x, y)| x[1..] != [0; 10] || y[1..] != [0; 10]) {
+        assert_eq!(arm, Arm::Quotient);
+        return None;
+    }
+    Some(if fresh {
+        assert_eq!(inv, 2);
+        f.add(z, z)
+    } else {
+        f.times(inv, z)
+    })
+}
+
+fn apply_quotient(f: Field, p: Point, pi: Point, a: i64, b: i64, fresh: bool) -> Point {
     let signed = |q: Point, v: i64| {
         if v < 0 {
             q.map(|(x, y)| (x, scale(-1, y)))
@@ -493,16 +507,7 @@ fn short_admit(
             z = f.add(z, table[index as usize]);
         }
     }
-    if z.is_some_and(|(x, y)| x[1..] != [0; 10] || y[1..] != [0; 10]) {
-        assert_eq!(arm, Arm::Quotient);
-        return None;
-    }
-    Some(if fresh {
-        assert_eq!(inv, 2);
-        f.add(z, z)
-    } else {
-        f.times(inv, z)
-    })
+    z
 }
 
 #[test]
@@ -2347,6 +2352,7 @@ fn cm19_readout_lifts() {
 
 #[derive(Clone, Copy)]
 enum Readout {
+    Joint,
     Integer,
     Trace,
     Frobenius,
@@ -2364,9 +2370,24 @@ fn paired_readout(
     } else {
         f.add(z, leading(f, b, q))
     };
+    if matches!(arm, Readout::Joint) {
+        let apply = |p| apply_quotient(f, p, f.pi(p), coeff[0], coeff[1], true);
+        let x = apply(w);
+        if x.is_some_and(|(x, y)| x[1..] != [0; 10] || y[1..] != [0; 10]) {
+            return None;
+        }
+        let neg = |q: Point| q.map(|(x, y)| (x, scale(-1, y)));
+        let u = apply(q);
+        let diff = f.add(f.pi(u), neg(u));
+        let y = f.add(diff, diff);
+        let first = f.add(f.add(x, x), leading(f, 11, y));
+        let change = neg(f.add(leading(f, 11, x), leading(f, 60, y)));
+        return Some([first, f.add(first, change)]);
+    }
     let project = |p| short_admit(f, p, 0, Arm::Quotient, Some(coeff), true);
     let first = project(w)?;
     let second = match arm {
+        Readout::Joint => unreachable!(),
         Readout::Trace => {
             let shift = |p, n| (0..n).fold(p, |r, _| f.pi(r));
             let two = f.add(q, f.pi(q));
@@ -2388,15 +2409,15 @@ fn paired_readout(
 
 #[test]
 fn cm19_paired_readout() {
-    readout_panel(false);
+    readout_panel(false, false);
 }
 
 #[test]
 fn cm19_frobenius_readout() {
-    readout_panel(true);
+    readout_panel(true, false);
 }
 
-fn readout_panel(geometric: bool) {
+fn readout_panel(geometric: bool, joint: bool) {
     use std::collections::BTreeSet;
     take_cost();
     let f = Field { a: 1, b: 1 };
@@ -2482,8 +2503,14 @@ fn readout_panel(geometric: bool) {
             costs
         };
         let frobenius = geometric.then(|| measure(Readout::Frobenius));
+        let mixed = joint.then(|| measure(Readout::Joint));
         let independent = measure(Readout::Integer);
         let shared = measure(Readout::Trace);
+        if let Some(cost) = mixed {
+            assert_eq!(measure(Readout::Joint), cost);
+            assert_eq!(cost[0], shared[0]);
+            println!("{}", json!({"row":index,"joint":cost[1]}));
+        }
         if let Some(cost) = frobenius {
             assert_eq!(measure(Readout::Frobenius), cost);
             assert_eq!(cost[0], independent[0]);
@@ -2644,4 +2671,63 @@ fn cm19_degree_tower() {
             json!({"v":v,"e":e,"lambda":lambda,"factor":factor,"degrees":&degrees[1..],"direct_disk":v<=4})
         );
     }
+}
+
+#[test]
+fn cm19_joint_descent() {
+    let small = norm_disk(11, 1, 1);
+    let mut comparisons = [0usize; 3];
+    for v in 1..=6 {
+        let h = 11i128.pow(v);
+        let m = 11 * h;
+        let lambda = i128::from(root(1, m as i64));
+        for u in [1, 2, 5, 10, 13] {
+            let e = h * u;
+            let mut n = 11i128.pow(2 * v + 3);
+            let mut z = ring_power(e as i64, n);
+            z[0] -= 1;
+            for _ in 0..=v {
+                z = divide_delta(z, n);
+                n /= 11;
+            }
+            let unit = (z[0] + z[1] * lambda) % m;
+            let s = unit % 11;
+            let r = (1..11).find(|&r| r * s % 11 == 1).unwrap();
+            assert_eq!(r * u % 11, 2i128.pow(v) % 11);
+            assert_eq!(sum_powers(lambda, e, m), (1, e % m));
+            for k in 1..11 {
+                let residue = k * r % 11;
+                let best = small[residue as usize];
+                let (a, b) = (-6..=6i128)
+                    .flat_map(|a| (-1..=1i128).map(move |b| (a, b)))
+                    .find(|&(a, b)| {
+                        (a + b).rem_euclid(11) == residue && a * a - 3 * a * b + 7 * b * b == best
+                    })
+                    .unwrap();
+                let mut det = (a + b * lambda).rem_euclid(m);
+                for _ in 0..v {
+                    det = det * (lambda - 1) % m;
+                }
+                let [aa, bb, cc, dd] = [r, (r * s - 1) * det, 1 - r * s, s * (2 - r * s) * det];
+                assert_eq!(aa * dd - bb * cc, det);
+                let cols = [aa * h, bb, (aa + cc) * h, bb + dd].map(|x| (x * unit).rem_euclid(m));
+                assert_eq!(cols, [h, 0, h, k * e % m]);
+                let inv = (1..11).find(|&j| j * 2i128.pow(v) % 11 == 1).unwrap();
+                let staged = small[(r * r % 11) as usize] * small[(k * u * inv % 11) as usize];
+                comparisons[if best < staged {
+                    0
+                } else if best == staged {
+                    1
+                } else {
+                    2
+                }] += 1;
+                if e == 11 && k == 1 {
+                    assert_eq!((r, s, a, b, best, staged), (2, 6, 2, 0, 4, 77));
+                }
+            }
+        }
+    }
+    println!("{}", json!({"lower_equal_higher":comparisons}));
+    assert_eq!(comparisons[2], 0);
+    readout_panel(false, true);
 }
