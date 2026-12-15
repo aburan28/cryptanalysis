@@ -174,3 +174,5 @@ CE–CG use oppositeDual for the determinant-one identity on the conjugate colum
 CH–CJ use mixedSplitRows, signedAddition and sharedFive for the split inverse, signed row algebra and explicit five-sum witness. Audit 48 passed 202 declarations. The finite minimality search, coordinate model and counters remain separate. [pcc:unverified]
 
 CK–CM use signedCache for operand orientation, independentCoordinates for the adjugate identity and missingCost for the pruning inequality. Audit 49 passed 205 declarations. Measured point costs, completeness of the graph search and the model restriction remain separate. [pcc:unverified]
+
+CN–CP use rotateProjection and sameAdmission for the lift orbit, carryCap for the coefficient bound at a positive extremum after possible sign reversal and doubledWeight for one depth step. Audit 50 passed 209 declarations. Order reduction, carry enumeration and addition graph coverage remain separate. [pcc:unverified]

@@ -413,3 +413,7 @@ Use 2U−11T with ascending coefficients (1,5,5,3,1,−1,−3,−5,−7,−9,−
 ## CP. Can five group additions suffice?
 
 Allow free copies, negations and arbitrary powers of π on H. By CO any five-addition solution must have dependency depth five. Enumerate normalized chains of five steps, each adding the latest result to a shifted signed previous value, including itself. Track the induced scalar on K via U and on R via coefficient sum modulo eleven. Require zero on K and ±1 on R. Check all surviving normalized words on H modulo π¹¹−1 and record counts and representatives. Include the known weight-seventeen expression as a positive residue control. Same limits as AC. [pcc:unverified]
+
+## CQ. Test the six-addition boundary
+
+Enumerate four arbitrary normalized additions. By minimality the final addition uses the fifth value. If the fifth addition does not use the fourth, the final one must use it and reassociation can place it in the fifth. Thus normalize the last two steps to consume their immediate predecessors. Index Frobenius orbits on K to find a cancelling final operand, checking the rational coefficient separately, both signs and the self case. Validate positive witnesses by exact order divisibility. Verify counts of all tested prefix levels and the orbit table. Report absence or a six-step construction. Same limits as AC. [pcc:unverified]

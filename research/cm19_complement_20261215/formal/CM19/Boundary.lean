@@ -677,4 +677,22 @@ theorem missingCost (spent lower left extra budget:Nat)
 #print axioms signedCache
 #print axioms independentCoordinates
 #print axioms missingCost
+
+theorem rotateProjection (p r t:R) (a:(p-1)*r=2*t) (b:p*t=t) (j:R) :
+    p*(r+j*t)=r+(j+2)*t := by grind
+
+theorem sameAdmission (p r t:R) (b:p*t=t) (j:R) :
+    (p-1)*(r+j*t)=(p-1)*r := by grind
+
+theorem carryCap (m a b z c l:Int) (ha: -m ≤ a) (hb: -m ≤ b)
+    (hz: -11 ≤ z) (hc:c=z+7*m+3*a+b) (bound:c≤l) :
+    3*m≤l+11 := by omega
+
+theorem doubledWeight (x y b:Nat) (p:x≤b) (q:y≤b) :
+    x+y≤2*b := by omega
+
+#print axioms rotateProjection
+#print axioms sameAdmission
+#print axioms carryCap
+#print axioms doubledWeight
 end CM19
