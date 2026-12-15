@@ -4764,3 +4764,47 @@ fn cm19_split_rotations() {
         serde_json::json!({"min":min,"ties":ties,"costs":costs})
     );
 }
+
+fn trace_scalar(d: Digits11) -> usize {
+    let v = frobenius_value(d);
+    let t = frobenius_value([1; 11]);
+    let factor = mul(v, conj(t)).map(|x| x / norm(t));
+    assert_eq!(mul(factor, t), v);
+    let scalar = (factor[0] + factor[1]).rem_euclid(11);
+    let mut y = 0i64;
+    for c in d.into_iter().rev() {
+        y = (23 * y + c).rem_euclid(121);
+    }
+    assert_eq!(y, 11 * scalar);
+    assert_ne!(scalar, 0);
+    scalar as usize
+}
+
+#[test]
+fn cm19_trace_five_classes() {
+    let mut counts = [0u64; 11];
+    let mut best = [usize::MAX; 6];
+    let mut witness = [None; 6];
+    for w in comparison_words() {
+        let k = trace_scalar(trace_digits(w));
+        counts[k] += 1;
+        let h = k.min(11 - k);
+        if best[h] == 10 {
+            continue;
+        }
+        for code in 0..11usize.pow(5) {
+            let mut r = [0; 6];
+            r[1..].copy_from_slice(&rotations_five(code));
+            let cost = trace_shift_cost(w, r);
+            assert!(cost >= 10);
+            if cost < best[h] {
+                best[h] = cost;
+                witness[h] = Some((k, cost, w, r));
+                if cost == 10 {
+                    break;
+                }
+            }
+        }
+    }
+    println!("{}", serde_json::json!({"counts":counts,"witness":witness}));
+}
