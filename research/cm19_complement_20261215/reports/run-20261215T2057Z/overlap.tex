@@ -1,0 +1,31 @@
+\input{overlap-common}
+\begin{document}
+\heading{KERNEL INTERSECTIONS / BS--BU}{Which inputs distinguish the shortest maps?}
+Choose one sign for each of the 130 mixed kernels in \evidence{br/tests.stdout}{BR}. Over the three-power torsion module, all 130 actions are distinct at level three. The kernels separate only at level eight.
+\subhead{A path formula for the common kernel}
+Remove the common isogeny $U$ and write the two remaining maps as $3^i A$ and $3^j B$, where $A,B$ are primitive at three. Let $n,m$ be the original cubic depths and $l$ the common length of the canonical primitive paths. The intersection order is
+\[
+ 121\cdot 9^{\min(n,m,i+j+l)}.
+\]
+The factor 121 comes from the same eleven-primary kernel. A common cubic prefix contributes a factor of nine per step. The \evidence{bs/tests.stdout}{primitive test} checked 3,810 equal-depth pairs. The \evidence{bt/tests.stdout}{general test} compared all 8,385 pairs by integer minors.
+\subhead{Direct module checks}
+At level $s$ the \evidence{bu/tests.stdout}{generator test} compared inclusion in both directions on $E[3^s]^2$. The last column counts pairs distinguished for the first time by their kernels.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$s$ & Extension degree & Actions & Kernels & New pairs\\
+\midrule
+1 & 4 & 35 & 5 & 6,668\\
+2 & 12 & 119 & 17 & 1,110\\
+3 & 36 & 130 & 40 & 395\\
+4 & 108 & 130 & 74 & 138\\
+5 & 324 & 130 & 110 & 54\\
+6 & 972 & 130 & 126 & 16\\
+7 & 2,916 & 130 & 128 & 2\\
+8 & 8,748 & 130 & 130 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The field degree is the first containing the indicated torsion. It follows from $\pi^4-1=15(\pi-1)$. The last two inputs are recorded as pairs of coefficients modulo 6,561 in the basis $1,\pi$. The computation uses a module model. Other torsion can distinguish actions earlier. The geometric interpretation assumes the mixed pairing identities.
+\finishreport
+\end{document}

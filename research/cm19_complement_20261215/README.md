@@ -1,6 +1,6 @@
 # A complementary cubic and its geometric kernel
 
-[Primitive kernels](reports/run-20261215T2051Z/reflection.pdf) · [Polarized chains](reports/run-20261215T2044Z/chains.pdf) · [Polarized descent](reports/run-20261215T2033Z/polarization.pdf) · [Minimum kernels](reports/run-20261215T2020Z/kernels.pdf) · [Rational outputs](reports/run-20261215T2011Z/readouts.pdf) · [Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
+[Kernel intersections](reports/run-20261215T2057Z/overlap.pdf) · [Primitive kernels](reports/run-20261215T2051Z/reflection.pdf) · [Polarized chains](reports/run-20261215T2044Z/chains.pdf) · [Polarized descent](reports/run-20261215T2033Z/polarization.pdf) · [Minimum kernels](reports/run-20261215T2020Z/kernels.pdf) · [Rational outputs](reports/run-20261215T2011Z/readouts.pdf) · [Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
 
 [First collisions](reports/run-20261215T0700Z/detection.pdf) · [Geometric histories](reports/run-20261215T0700Z/paths.pdf) · [Rational image](reports/run-20261215T0700Z/rational.pdf) · [Quartic trace](reports/run-20261215T0700Z/trace-map.pdf)
 
@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 63 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-br/tests.stdout) |
-| Core Lean | 132 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 66 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-bu/tests.stdout) |
+| Core Lean | 135 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -781,3 +781,5 @@ Over the quotient of O by 3ˢ, remove the common scalar power from a matrix and 
 The [BU replay](bu/tests.stdout) multiplied the axes and perpendicular vector by three until each was killed. It tested inclusion on these generators in both directions, reproducing the 8,385 thresholds without using the paths to decide membership. At levels one through eight the numbers of distinct embedded kernels were 5,17,40,74,110,126,128,130. Full actions on the same modules had counts 35,119,130 and then 130 throughout. The two final witnesses and both outputs are included in the raw run. The model uses E[3ˢ] free of rank one over O/(3ˢ), because three is inert and a nonzero vector modulo three and its Frobenius image give a basis which lifts. [pcc:unverified]
 
 These action counts distinguish the chosen signs on three-power torsion only. They give an upper bound on the field degree required for the full action. Other components may distinguish maps sooner. Kernel separation is different because all non-three components of the kernels agree. [pcc:unverified]
+
+Build the BS–BU report from reports with two passes of pdflatex on run-20261215T2057Z/overlap.tex. Its table uses BT and BU. The [integrated target](combined-bu/tests.stdout) and [isolated lint](lint-bu/command) share a source revision.
