@@ -1008,3 +1008,140 @@ fn cm19_erased_difference() {
         );
     }
 }
+
+const COMPLEMENT: i64 = 16_341_293;
+
+fn complement_basis(f: Field) -> [Point; 2] {
+    assert!(f.irreducible());
+    let mut rem = COMPLEMENT;
+    let mut primes = Vec::new();
+    let mut d = 2;
+    while d * d <= rem {
+        if rem % d == 0 {
+            primes.push(d);
+            while rem % d == 0 {
+                rem /= d;
+            }
+        }
+        d += 1;
+    }
+    if rem > 1 {
+        primes.push(rem);
+    }
+    for i in std::iter::once(9).chain((0..128).filter(|&n| n != 9)) {
+        let x = digits(i);
+        let rhs = f.rhs(x);
+        let y = f.pow(rhs, (SIZE + 1) / 4);
+        if f.mul(y, y) != rhs {
+            continue;
+        }
+        let t = f.times(121, f.checked(x, y));
+        assert_eq!(f.times(COMPLEMENT, t), None);
+        if primes.iter().any(|p| f.times(COMPLEMENT / p, t).is_none()) {
+            continue;
+        }
+        let w = f.add(f.pi(t), f.add(t, t));
+        assert!(primes.iter().all(|p| f.times(COMPLEMENT / p, w).is_some()));
+        println!(
+            "{}",
+            json!({"index":i,"primes":primes,"generator":t,"w_generator":w})
+        );
+        return [w, t];
+    }
+    panic!("no verified generator")
+}
+
+fn gcd(mut x: i64, mut y: i64) -> i64 {
+    while y != 0 {
+        (x, y) = (y, x % y);
+    }
+    x.abs()
+}
+
+fn kernel_size([a, b, c, d]: Matrix, n: i64) -> i64 {
+    let det = a * d - b * c;
+    let first = [a, b, c, d].into_iter().fold(0, gcd);
+    let smith = if first == 0 {
+        n * n
+    } else {
+        gcd(n, first) * gcd(n, det / first)
+    };
+    let columns = [[a, c], [b, d], [n, 0], [0, n]];
+    let mut index = 0;
+    for (i, &[x, y]) in columns.iter().enumerate() {
+        for &[u, v] in &columns[..i] {
+            index = gcd(index, x * v - y * u);
+        }
+    }
+    assert_eq!(index, smith);
+    smith
+}
+
+fn successors([a, b, c, d]: Matrix) -> [Matrix; 2] {
+    [
+        [a - c, b - d, 3 * c, 3 * d],
+        [3 * a, 3 * b, 5 * a + c, 5 * b + d],
+    ]
+}
+
+#[test]
+fn cm19_complementary_action() {
+    use std::collections::BTreeMap;
+    let f = Field { a: 1, b: 1 };
+    let [w, t] = complement_basis(f);
+    let mut actual = vec![[[w, None], [None, t]]];
+    let mut front = vec![ID];
+    let mut first = None;
+    for depth in 1..=13 {
+        front = front.into_iter().flat_map(successors).collect();
+        if depth <= 9 {
+            actual = actual
+                .into_iter()
+                .flat_map(|pair| {
+                    ["0", "1"].map(|word| pair.map(|col| raw_history(f, col, word, false)))
+                })
+                .collect();
+            assert_eq!(actual.len(), front.len());
+            let mut coordinates = BTreeMap::new();
+            let mut residues = BTreeMap::new();
+            for (i, (&cols, &mat)) in actual.iter().zip(&front).enumerate() {
+                let [a, b, c, d] = mat.map(|z| z.rem_euclid(COMPLEMENT));
+                assert_eq!(
+                    cols,
+                    [
+                        [f.times(a, w), f.times(c, t)],
+                        [f.times(b, w), f.times(d, t)]
+                    ]
+                );
+                assert_eq!(
+                    coordinates.insert(cols, i),
+                    residues.insert([a, b, c, d], i)
+                );
+            }
+        }
+        let mut classes = BTreeMap::new();
+        for (i, m) in front.iter().enumerate() {
+            classes
+                .entry(m.map(|x| x.rem_euclid(11)))
+                .or_insert_with(Vec::new)
+                .push(i);
+        }
+        let mut hist = BTreeMap::new();
+        for words in classes.values() {
+            for (k, &j) in words.iter().enumerate() {
+                for &i in &words[..k] {
+                    let diff = std::array::from_fn(|u| front[i][u] - front[j][u]);
+                    let size = kernel_size(diff, COMPLEMENT);
+                    *hist.entry(size).or_insert(0u64) += 1;
+                    if size > 1 && first.is_none() {
+                        first = Some((depth, i, j, size, diff));
+                    }
+                }
+            }
+        }
+        println!(
+            "{}",
+            json!({"depth":depth,"words":front.len(),"classes":classes.len(),"agreements":hist,"first":first})
+        );
+    }
+}
