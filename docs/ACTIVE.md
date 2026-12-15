@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Five-fiber integrality obstruction for scaled singletons (Codex, started 2026-12-14, branch research/multiset-half-count-20261214)
+- [ ] Five-fiber integrality obstruction for scaled singletons (Codex, started 2026-12-14, branch research/multiset-half-count-20261214, PR #2915)
 - [x] Prime-field IC lead `prime_field_validation_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-14, branch `research/prime-validation-20261214`, PR #2885) — validation of #2794/#2795/#2796 done: confirmed-with-exceptions / confirmed / confirmed-with-exceptions `[pcc:unverified]`, decision words entailed
 - [x] Joint selection counts at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-counts-20261214, PR #2911)
 - [x] Support 14 and the minimum seven-fiber count (Codex, started 2026-12-14, branch research/multiset-support14-20261214, PR #2914)
@@ -538,7 +538,6 @@ prime-field lift pipeline, while continuing to track the binary/Koblitz source
 and construction gates. [pcc:unverified]
 
 ## Active items (top = next)
-- [ ] Five-fiber integrality obstruction for scaled singletons (Codex, started 2026-12-14, branch research/multiset-half-count-20261214)
 - [x] Revamp differential and linear cryptanalysis for hash functions: unified ARX hash diff+linear engine on `sym_ir` (generalized-condition differential propagation/search, linear mask propagation/correlation search via exact `xdp+`/addition correlation, empirical bit/parity bias for every supported unkeyed hash, unified report/CLI), with MD4/MD5/SHA-1/SHA-2/BLAKE2/Keccak controls (OpenCode, started 2026-12-14, branch opencode/hash-diff-linear-revamp-20261214, PR #2892; MD4 IR primitive; GC differential propagation/scans; fixed-IV linear mask trail search with exact addition/constant correlation; empirical bit differential/linear-parity scans for all 30 unkeyed hashes; `hash-diff-linear` command; MD5 Wang pair and 4-step MD5 linear-relation controls pass) [pcc:unverified]
 - [ ] Growing-m class-group composition growth instrument (Lead 1 boundary): lazy vs reduced coefficient growth over m squarings of a toy discriminant, Rust example suite/examples/growing_m_classgroup_growth.rs (OpenCode, started 2026-12-06, branch opencode/growing-m-classgroup-20261206, PR #2332) [pcc:unverified]
 - [x] Growing-m genus-2 Jacobian m-sum coverage instrument (Lead 6): per-curve coverage for m=2,3 on toy genus-2 Jacobians, Rust example suite/examples/growing_m_genus2_msum.rs (OpenCode, started 2026-12-06, branch opencode/growing-m-genus2-msum-20261206, PR #2330) [pcc:unverified]
