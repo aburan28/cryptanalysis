@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] One remaining large miss at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-one-miss-20261214, PR #2923)
 - [x] Construct 38 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-thirty-eight-20261214, PR #2921)
 - [x] Full-selection intervals at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-full-interval-20261214, PR #2920)
 - [x] Minimum count with four common rows (Codex, started 2026-12-14, branch research/multiset-four-min-20261214, PR #2919)
