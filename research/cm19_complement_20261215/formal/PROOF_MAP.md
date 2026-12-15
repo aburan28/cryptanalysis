@@ -61,4 +61,4 @@ CM19.mixedInverse derives the left inverse from the original pairing data, addit
 
 ## M kernel fields
 
-[CM19/Lift.lean](CM19/Lift.lean) proves the fourth-power factorization and norm, the exact cubing formula, its iteration, invertibility of the normalized factor in characteristic three and the residual exponent expansion. The argument that a lifted endomorphism is invertible on E[3ⁿ] by its reduction, the rank-two description, and counting the kernel are external.
+[CM19/Lift.lean](CM19/Lift.lean) proves the fourth-power factorization and norm, the exact cubing formula, its iteration, invertibility of the normalized factor in characteristic three and the residual exponent expansion. The argument that a lifted endomorphism is invertible on E[3ⁿ] by its reduction, the rank-two description, and counting the kernel are external. [pcc:unverified]

@@ -38,7 +38,7 @@ Only after constructing this certificate, specialize at the eight nonzero record
 
 Let l,r,h,k denote the p1,p2,H3,K pushes. Test the prediction that D(P,Q)=dP+cQ has inverse (l,k) over F7 with no scalar division. For each of 121 pairs form reduced divisors by Cantor composition of the older gamma and p2 pullbacks, match the recorded divisor by u,v, then check all four stored pushes. Predict (P,bP+2Q,3P+wQ,Q) with b=−2 and w=3 on rational points. Compare the independent degree-two recomposition with twice the divisor. Require all recorded classes to be consumed once. Check the group law on every ordered pair of the resulting classes. A projection swap must fail outside the diagonal. Test the triangular transition for the earlier cubic pair on each recorded input. Preserve any mismatch.
 
-Prove the left inverse from the established pairings before using equal dimension for the geometric conclusion. Separate the unpolarized product from its polarization. This change of coordinates is an obstruction to claiming a cost improvement from a change of presentation alone.
+Prove the left inverse from the established pairings before using equal dimension for the geometric conclusion. Separate the unpolarized product from its polarization. This change of coordinates is an obstruction to claiming a cost improvement from a change of presentation alone. [pcc:unverified]
 
 ## L. Iterate the actual two-cubic map in mixed coordinates
 
@@ -49,3 +49,9 @@ On geometric points derive the full kernel for every depth without division by t
 ## M. When do the iterated kernels become rational?
 
 For level n and extension degree e the candidate rational kernel consists of the fixed points of πᵉ on E[3ⁿ], by the graph formula. Work independently with the companion matrix of π²+3π+7. Predict only the identity when four does not divide e and exactly 9^min(n,1+v₃(e/4)) points otherwise. For levels one through four and e from one through 108 enumerate every vector modulo 3ⁿ and count fixed vectors by repeated application of the matrix. Compare all 432 cells, including the first degree at which each entire level is fixed. Check the archived level-one coordinates by explicit Frobenius permutation. Reject replacing π by 1 on the prime field. No search for a scalar, timing comparison or new parameter admission.
+
+## N. Primitive integer lines through every depth
+
+For coprime integers a,c encode Q as (aQ,cQ). Predict an integral left inverse after every depth n over any extension field. For output (X,Y), the invariant 2X+wY is (2a+cw)Q. Compose with 2a+cb to get NQ for N=4a²+2ac+5c². Also reconstruct 3ⁿQ via a Bézout pair for a,c and triangular elimination. Require gcd(N,3ⁿ)=1. Prove the inverse before testing. Compare with the endomorphism slope (wQ,Q) which dies on nonzero three-torsion after one step.
+
+Test all coprime ordered pairs in [−3,3]² at depths 1 through 4 on every vector modulo 81 in the companion model, and on the actual rational transition table at depths 1 through 5. Require integral recovery, including negative coefficients and axes. Check the contrasting slope on all nine geometric level-one points using the recorded permutation. No operation or solver comparison.
