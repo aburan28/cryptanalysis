@@ -153,3 +153,9 @@ Use v=0 through 6 and u=1,2,5,10,13. Compute in Z[π] modulo 11^(2v+3) so divisi
 ## AG. Minimum degree among endomorphisms inducing the stable projection
 
 Compare endomorphism degrees, independently of evaluation costs. In Z[π] minimize the norm of a+bπ at each nonzero residue a+b modulo eleven. Predict minimum four at residue two and hence minimum degree 4·16,341,293 for normalized projection in degree eleven. Test all ten classes twice, once with the quadratic form and once by multiplication matrices in a wider box. Check the degree-eleven quotient and all strictly cheaper postfactors on rational coordinates. No conclusion about computational optimality. Same limits as AC. [pcc:unverified]
+
+## AH. Mixing two copies
+
+For the product of two stable domains, require the normalized map to fix every rational pair and land in the rational product throughout the domain. Predict that the minimum isogeny degree is B²·m(r²) and compare with B²·m(r)² from two independent optimal factors. At e=11 predict multiplier seven instead of sixteen. This is a geometric degree test, with no timing or solver conclusion. [pcc:unverified]
+
+Construct matrices in Z[π] reducing to rI modulo δ and with a minimum-norm determinant in residue r². For all ten residues check exact determinants, the action after the unnormalized quotient on all 121 rational pairs and failure of an off-diagonal perturbation. At e=11 additionally test both quotient images on all pairs of the 22 admitted coordinates from AC, requiring the original rational projections in both slots. Record the extra operations of the mixing step separately. Use the AC limits.

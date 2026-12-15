@@ -114,3 +114,7 @@ Trace.lean proves the five-addition identity, the exact quotient and norm, the n
 ## AF
 
 Trace.lean proves sumExpansion, quotientFactor, quotientResidue and quotientLift. These are the one-step geometric sum, exact division, reduction and recurrence. The base case, iteration, residue ring identification and group consequences are written arguments. Attempts 22 and 23 preserve syntax and term conversion failures. Attempt 24 passed. [pcc:unverified]
+
+## AG
+
+Trace.lean proves the completed square identity and the lower bound four over all integer pairs with residue two. The isogeny factorization, maximal order and degree interpretation are written steps. Other residues use a bounded enumeration justified by the square identity. [pcc:unverified]

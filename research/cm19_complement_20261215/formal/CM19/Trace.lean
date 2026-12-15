@@ -154,4 +154,35 @@ theorem quotientLift (x y t a q:R) (h:x^2+3*x+7=0)
 #print axioms quotientFactor
 #print axioms quotientResidue
 #print axioms quotientLift
+
+def cmDegree (a b:Int) := a*a-3*a*b+7*b*b
+
+theorem degreeSquare (a b:Int) :
+    4*cmDegree a b=(2*a-3*b)*(2*a-3*b)+19*(b*b) := by
+  unfold cmDegree
+  grind
+
+theorem degreeNormalizeTwo (a b:Int) (h:(a+b)%11=2) : 4 ≤ cmDegree a b := by
+  by_cases hb : b=0
+  · subst b
+    simp only [cmDegree,Int.mul_zero,Int.sub_zero,Int.add_zero] at *
+    have ha : a≤ -2 ∨ 2≤a := by omega
+    rcases ha with ha | ha
+    · have hs := Int.mul_self_le_mul_self (a:=2) (b:= -a) (by decide) (by omega)
+      simpa [Int.neg_mul,Int.mul_neg] using hs
+    · exact Int.mul_self_le_mul_self (a:=2) (by decide) ha
+  · have bound : 1 ≤ b*b := by
+      by_cases pos : 1 ≤ b
+      · exact Int.mul_self_le_mul_self (a:=1) (by decide) pos
+      · have hs := Int.mul_self_le_mul_self (a:=1) (b:= -b) (by decide) (by omega)
+        simpa [Int.neg_mul,Int.mul_neg] using hs
+    have sq : 0 ≤ (2*a-3*b)*(2*a-3*b) := by
+      by_cases pos : 0 ≤ 2*a-3*b
+      · exact Int.mul_nonneg pos pos
+      · exact Int.mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+    have eq := degreeSquare a b
+    omega
+
+#print axioms degreeSquare
+#print axioms degreeNormalizeTwo
 end CM19

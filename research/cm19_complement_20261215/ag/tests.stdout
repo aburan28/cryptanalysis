@@ -1,0 +1,16 @@
+
+running 1 test
+test eleven::cm19_normalization_degree ... {"a":1,"b":0,"integer":1,"minimum":1,"residue":1}
+{"a":2,"b":0,"integer":4,"minimum":4,"residue":2}
+{"a":2,"b":1,"integer":9,"minimum":5,"residue":3}
+{"a":3,"b":1,"integer":16,"minimum":7,"residue":4}
+{"a":4,"b":1,"integer":25,"minimum":11,"residue":5}
+{"a":-4,"b":-1,"integer":25,"minimum":11,"residue":6}
+{"a":-3,"b":-1,"integer":16,"minimum":7,"residue":7}
+{"a":-2,"b":-1,"integer":9,"minimum":5,"residue":8}
+{"a":-2,"b":0,"integer":4,"minimum":4,"residue":9}
+{"a":-1,"b":0,"integer":1,"minimum":1,"residue":10}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 0.00s
+

@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 25 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-af/tests.stdout) |
-| Core Lean | 91 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 26 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-ag/tests.stdout) |
+| Core Lean | 93 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -379,3 +379,11 @@ For the induction put y=πᵉ=1+δt. The sum 1+y+⋯+y¹⁰ starts with 11+55δt
 On E(F7ᵉ) the image of Uₑ is killed by δ^(v+1). The kernel of δ^(v+1) is the cyclic λ-component H of AA. Indeed δ has degree eleven and is separable, so this kernel has 11^(v+1) points. It contains H since λ−1 has valuation one. The residue calculation shows Uₑ is an automorphism on H. It kills the remaining components because it commutes with Frobenius, preserves each component and takes values in H. Hence UₑP is rational exactly on the largest stable domain of AB. Multiplication by the inverse of u·6ᵛ modulo eleven then gives the retraction on that domain. Relative trace and scalar projection in AA provide a separate existence proof. [pcc:unverified]
 
 The [35 AF checks](af/tests.stdout) divided integer pairs modulo 11^(2v+3), discarding one digit after each exact division. They covered both lifted eigenlines and the relevant orders on each line. At e=121, dividing the trace just once gives zero on rational inputs. The second division restores a nonzero residue. Only degree eleven has the direct coordinates of AC–AE. No evaluation cost for the larger fields follows from this recurrence. [pcc:unverified]
+
+## Minimum degree of a normalized endomorphism
+
+Consider curve endomorphisms over F7 sending the largest stable domain into R and fixing R. Write B for the size of E(F7ᵉ) divided by 11^(v+1). The isogeny Uₑ is separable of degree B since its product with δ^(v+1) is the separable πᵉ−1. Its entire geometric kernel K lies in E(F7ᵉ), and the stable domain is R⊕K. Any competing endomorphism must kill K. Indeed its prime-to-eleven part has no image in R, and on the μ-part δ is invertible whereas δ kills R. Hence the competitor factors through Uₑ by the quotient property of a separable isogeny. The factor descends to F7 by uniqueness. [pcc:unverified]
+
+The curve is ordinary since its trace −3 is prime to seven. The order Z[π] has fundamental discriminant −19, so it is already the maximal endomorphism order. Thus the required factor is a+bπ with a+b congruent modulo eleven to r=(u·6ᵛ)⁻¹. Conversely every such factor works. Its degree is N=a²−3ab+7b². A centered integer representative of r gives N≤25. Since 4N=(2a−3b)²+19b², any minimizer has |b|≤2 and |a|≤8. [pcc:unverified]
+
+The [AG enumeration](ag/tests.stdout) and a wider multiplication-matrix check agree. The minimum m(r) for r=±1,±2,±3,±4,±5 respectively is 1,4,5,7,11. Therefore the exact minimum degree is B·m(r). At e=11 the minimum is 65,365,172 and 2U attains it. The two nonzero lower-degree factors ±1 both failed to fix all ten nonidentity rational inputs after U. Degree alone does not measure evaluation cost. [pcc:unverified]
