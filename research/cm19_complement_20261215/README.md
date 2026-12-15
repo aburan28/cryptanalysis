@@ -524,3 +524,15 @@ The [first build](au/compile.stderr) failed on a mutable reference pattern. The 
 Common setup cost 15,576 multiplications and generating the panel cost 298. The full vectors also count field additions, small scalings and point additions. Every run replay gave identical outputs and counts. Direct lifting won all ten comparisons. Collapsing the word gives access to that same implementation. Integer preprocessing, unknown-point admission, conversion to normalized coordinates and history discovery are outside these counts. No solver advantage follows. [pcc:unverified]
 
 Build the AP–AU report from reports with two passes of pdflatex on run-20261215T1958Z/isolated.tex. The diagram and interval table use the AT reconstruction. The report links the [full release run](combined-au/tests.stdout) and its exact command. The [isolated Clippy check](lint-au/command) covers the certificate target alone.
+
+## A larger domain for one rational output
+
+Let H be the group in degree eleven, with H = ⟨S⟩ ⊕ K, S of order 121, R=⟨11S⟩ and D=R ⊕ K. For a nonzero row (a,b) modulo eleven, the largest subgroup containing R² on which a homomorphism to R can agree with that row on R² is [pcc:unverified]
+
+    M(a,b) = {(Z,Q) in H² | aZ + bQ in D}.
+
+Indeed, write the primary coordinates as xS,yS. A subgroup containing the pair contains its primary component, by a CRT scalar. Multiplying that component by eleven gives a rational pair where the prescribed value is (ax+by)·11S. Every map to R must kill that multiple. Hence ax+by vanishes modulo eleven. Conversely, on M apply the stable retraction to aZ+bQ. This works for any fixed integer lift of the row. Different lifts can give different maps. [pcc:unverified]
+
+Modulo D² the domains are exactly the twelve lines in the quotient plane. Each has index eleven in H², and distinct domains intersect in D². The rational encoding P ↦ (uP,vP) survives precisely when au+bv is nonzero modulo eleven. Thus one readout loses exactly one rational direction. Two independent readouts with the prescribed rational actions force the domain back into D². [pcc:unverified]
+
+The [AV certificate](av/tests.stdout) found representatives through depth five. For each it checked 1,331 admitted primary pairs among 14,641, 110 obstructed quotient classes and all 121 translated quotient representatives on the curve. The point replay applies single letters only, so the triangular coefficient is exactly one even off D. The empty chain represents the first coordinate. For example, letter A admits two points outside D when their quotient classes agree, but kills rational diagonal encodings. [pcc:unverified]
