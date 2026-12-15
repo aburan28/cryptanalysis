@@ -860,3 +860,9 @@ The [shell test](ce/tests.stdout) at 2324a1b9a compared all mixed and split colu
 | Push degree | 2 | 3 | 7 | 4 | 7 | 3 | 6 | 3 | 6 | 4 | 2 | 3 |
 
 The primitive restriction leaves every minimum unchanged. Indeed any common nonunit in this principal order costs a norm of at least four and the remaining nonzero column has degree at least two. All degree-four and degree-seven minima have two choices up to sign. The rest are unique. The pool contains 382 primitive columns up to sign, and every minimum admits a basis partner of degree at most eight by the recorded unit determinants. [pcc:unverified]
+
+## CF. Joint directions and a reciprocal cover
+
+Write R(v)=v†G for the row and J(a,b)=(−b,a) for rotation. Put w=J R(v), identifying the row with a pair. Then R(w)=Jv since G is Hermitian of determinant one, by expanding the two entries. Consequently R(w)w=R(v)v, R(v)w=0, and the operation squares to negation. Unimodularity and conjugation preserve the unit ideal. Thus for a primitive column both reductions are nonzero, and the degree counts at (i,j) and (j perpendicular,i perpendicular) agree exactly, where perpendicular means rotation of a line. [pcc:unverified]
+
+The [joint run](cf/tests.stdout) at 874e79658 checks 1,824 primitive representatives up to sign through degree 66. Every one of the 144 pairs occurs by degree 33. The minimum 33 is necessary for pull slope 1 and push slope 10. The row kills the column on the rational plane precisely when the degree is divisible by eleven by R(v)v=deg(v). For the twelve such pairs, three directions first occur at 11, eight at 22 and one at 33. Multiplicities count covers up to sign and translation, not distinct reduced matrices. [pcc:unverified]
