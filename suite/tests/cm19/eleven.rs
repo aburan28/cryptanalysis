@@ -383,9 +383,11 @@ fn measure_panel(arm: Arm, fresh: bool) -> (u64, Cost, Cost, Cost, Cost) {
                 panel[j] += build[j];
             }
             let answer = match arm {
-                Arm::CachedSeven | Arm::EqualSeven | Arm::EqualQuotient | Arm::SharedSeven => {
-                    cached_seven(f, input, arm)
-                }
+                Arm::CachedSeven
+                | Arm::EqualSeven
+                | Arm::EqualQuotient
+                | Arm::SharedSeven
+                | Arm::SharedTen => cached_seven(f, input, arm),
                 Arm::Seven | Arm::TraceSeven => seven_admit(f, input, arm == Arm::TraceSeven),
                 Arm::Project if fresh => {
                     let z = leading(f, k, input);
@@ -437,6 +439,7 @@ enum Arm {
     EqualSeven,
     EqualQuotient,
     SharedSeven,
+    SharedTen,
     Quotient,
 }
 
@@ -3463,9 +3466,15 @@ fn cached_seven(f: Field, p: Point, arm: Arm) -> Option<Point> {
     let x1 = f.add(p, shift(pi, 2));
     let z = f.pi(x1);
     let zz = f.pi(z);
-    if arm == Arm::SharedSeven {
+    if matches!(arm, Arm::SharedSeven | Arm::SharedTen) {
         let six = f.add(f.add(x1, z), zz);
-        if f.add(six, shift(six, 6)) != p {
+        let pass = if arm == Arm::SharedTen {
+            let tail = f.add(six, negate_point(p));
+            six == negate_point(shift(tail, 5))
+        } else {
+            f.add(six, shift(six, 6)) == p
+        };
+        if !pass {
             return None;
         }
     }
@@ -3494,5 +3503,24 @@ fn cm19_shared_admission() {
         let costs = measure_panel(arm, true);
         assert_eq!(costs, measure_panel(arm, true));
         assert_eq!((costs.1, costs.2), (baseline.1, baseline.2));
+    }
+}
+
+#[test]
+fn cm19_shared_ten() {
+    for fresh in [true, false] {
+        let baseline = measure_panel(Arm::Quotient, fresh);
+        for arm in [
+            Arm::Quotient,
+            Arm::CachedSeven,
+            Arm::EqualQuotient,
+            Arm::EqualSeven,
+            Arm::SharedSeven,
+            Arm::SharedTen,
+        ] {
+            let cost = measure_panel(arm, fresh);
+            assert_eq!((cost.1, cost.2), (baseline.1, baseline.2));
+            assert_eq!(cost, measure_panel(arm, fresh));
+        }
     }
 }
