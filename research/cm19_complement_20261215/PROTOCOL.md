@@ -533,3 +533,7 @@ For the five nonzero trace multipliers modulo sign, classify which occur among t
 ## DT. What survives two unrestricted transfers?
 
 On the primary square classify all products FₗAFₖ with A invertible modulo 121 and k,l nonzero modulo eleven. Predict the image is cyclic of order 121 if the first row sum of A is a unit, and the full rational square otherwise. Check every invertible residue matrix modulo eleven, using the dependence on the lift of the first row sum to cover higher digits. For the identity and the map (x,y)↦(y−x,x) enumerate all primary inputs and all hundred multiplier pairs. Confirm kernels, sizes and the rational output formula, including what is lost under plain composition. Seek a mixed polarized realization separately. Same limits as AC. [pcc:unverified]
+
+## DU. Mixed polarization between two transfers
+
+Using the complete shell enumeration from BG, test mixed-to-mixed similitudes with multipliers h from one through ten. Verify the Gram identity and determinant norm and count bridges for which a+b vanishes modulo eleven, separately requiring zero modulo 121. Record the first witnesses, distinguishing separability by determinant in characteristic seven. Independently search paths of cubic transitions starting and ending mixed, carrying only the image of (1,1) modulo 121 and the current form between steps. Find shortest positive depths through six for both conditions and recompose each selected integral path. Retain misses beyond the cap as open. Same limits as AC. [pcc:unverified]
