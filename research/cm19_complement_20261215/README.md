@@ -1,6 +1,6 @@
 # A complementary cubic and its geometric kernel
 
-[Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
+[Rational outputs](reports/run-20261215T2011Z/readouts.pdf) · [Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
 
 [First collisions](reports/run-20261215T0700Z/detection.pdf) · [Geometric histories](reports/run-20261215T0700Z/paths.pdf) · [Rational image](reports/run-20261215T0700Z/rational.pdf) · [Quartic trace](reports/run-20261215T0700Z/trace-map.pdf)
 
@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 40 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-au/tests.stdout) |
-| Core Lean | 113 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 45 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-az/tests.stdout) |
+| Core Lean | 121 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -576,3 +576,5 @@ The [finite norm check](az/tests.stdout) found the following unique minimizers. 
 | 5 | 9+2π | 55 |
 
 For k=1 the rectangular bounds alone permit (17,5). Its norm is 209. At b=5 the disk requires |2a−3b|≤3. The [formal proof](formal/CM19/Boundary.lean) derives this edge condition from the norm and proves uniqueness throughout the disk. The gap between degrees 121 and eleven concerns geometric preprocessing in a fixed basis. It does not lower the arithmetic cost of the shared trace. [pcc:unverified]
+
+Build the AV–AZ report from reports with two passes of pdflatex on run-20261215T2011Z/readouts.tex. The degree table follows the signed pairs in AZ. The [integrated target](combined-az/tests.stdout) and [isolated lint](lint-az/command) use the same source revision.
