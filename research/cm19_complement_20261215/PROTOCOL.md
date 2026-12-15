@@ -183,3 +183,7 @@ Use the order-23 generator V=[710491]T. Construct each one-step action as a perm
 ## AM. Independent actions on the two small components
 
 Modulo eleven each letter has order five. Modulo 23 predict order eleven. Compute the exact-depth images of the eleventh powers on the rational group and fifth powers on the order-23 group. Require every such block to be identity on the other component. Predict saturation at a single depth of all 1,320 and 12,144 matrices of the given determinant respectively. Stop at depth 40 per component and retain a failure to reach saturation. Check the bound obtained by concatenating the two kinds of blocks. Distinguish a sufficient bound from an exact minimum for the joint problem. Verify block action directly on all 121 and 529 group inputs. Same isolated limits as AC. [pcc:unverified]
+
+## AN. First full joint determinant slice
+
+Test the exact set of joint matrices reachable at every length from zero through the first full slice, capped at 40. Reserve two dense arrays indexed by a determinant-three-power matrix over each prime field. Check every step by growing words on the left and on the right, requiring identical sets. Enumerate the local slices independently of the words, require each transition to be a bijection and verify the original basis matrices against the coordinate permutations. Stop if 16,030,080 is reached and record the first missing pair of the preceding length. Predict saturation strictly earlier than the sufficient bound 327. Same isolated limits as AC. [pcc:unverified]

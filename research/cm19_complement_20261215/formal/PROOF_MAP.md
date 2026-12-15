@@ -130,3 +130,7 @@ Boundary.lean proves commutation with a common factor for arbitrary lists, refle
 ## AJ
 
 Collision.lean proves degreeElevenAgreement in a commutative ring under explicit annihilation and norm hypotheses. It uses the square of the difference factor and a Bézout identity to remove nine. The order calculation and identification of the rational points with the eleven-torsion inside the degree-eleven group use Z. [pcc:unverified]
+
+## AK through AM
+
+Boundary.lean verifies the exact integer difference for chronological words 87 and 258 and its criterion on inputs killed by 23. The Smith and lattice formulas, order verification, count of matrices at fixed determinant and block argument remain external. [pcc:unverified]
