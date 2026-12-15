@@ -154,6 +154,9 @@ jobs:
             suite/research/multiset_half_count_20261214/HalfCount.lean
             suite/research/multiset_half_count_20261214/lakefile.toml
             suite/research/multiset_half_count_20261214/lean-toolchain
+            suite/research/multiset_joint_endpoints_20261214/JointEndpoints.lean
+            suite/research/multiset_joint_endpoints_20261214/lakefile.toml
+            suite/research/multiset_joint_endpoints_20261214/lean-toolchain
             suite/research/multiset_omissions_20261214/Omissions.lean
             suite/research/multiset_omissions_20261214/lakefile.toml
             suite/research/multiset_omissions_20261214/lean-toolchain

@@ -2087,6 +2087,24 @@
         "HalfCount.budget",
         "HalfCount.half"
       ]
+    },
+    "suite/research/multiset_joint_endpoints_20261214/JointEndpoints.lean": {
+      "sha256": "105faabaf6eb9157d7b817e3afcae0babaad5bc63f2684af14738f66bc8220cd",
+      "project_inputs": {
+        "suite/research/multiset_joint_endpoints_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_joint_endpoints_20261214/lakefile.toml": "808be8434ac9e39698f3d6c2c2828904891a173e6578aa0a843d9d16a27e7dc2"
+      },
+      "requested": [
+        "split",
+        "endpoint",
+        "twoFamilies"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "JointEndpoints.split",
+        "JointEndpoints.endpoint",
+        "JointEndpoints.twoFamilies"
+      ]
     }
   }
 }
