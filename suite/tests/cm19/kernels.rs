@@ -4286,8 +4286,35 @@ fn digit_sum(d: &[Digits11], (l, r): (Wire, Wire)) -> Digits11 {
     let term = |(i, k, s): Wire, j: usize| s * d[i][(11 + j - k) % 11];
     std::array::from_fn(|j| term(l, j) + term(r, j))
 }
-#[test]
-fn cm19_tree_schedule() {
+
+fn materialize_tail(program: TraceWord, sources: &[Vec<Wire>; 4]) -> Vec<Oriented> {
+    let mut paths = vec![[((0, 0, 0), (0, 0, 0)); 5]];
+    let wires = |j: usize, k: usize, s: i64| -> Vec<Wire> {
+        if j < 4 {
+            sources[j]
+                .iter()
+                .map(|&(i, t, u)| (i, t + k, s * u))
+                .collect()
+        } else {
+            vec![(j + 1, k, s)]
+        }
+    };
+    for (i, (l, r, k, s)) in program.into_iter().enumerate() {
+        let mut next = Vec::new();
+        for a in wires(l, 0, 1) {
+            for b in wires(r, k, s) {
+                for mut path in paths.iter().copied() {
+                    path[i] = (a, b);
+                    next.push(path);
+                }
+            }
+        }
+        paths = next;
+    }
+    paths
+}
+
+fn schedule_tree(key: [ReducedMap; 4], program: TraceWord) -> (usize, usize) {
     let powers = shift_scalars();
     let mut words = 0;
     let mut min = usize::MAX;
@@ -4305,7 +4332,7 @@ fn cm19_tree_schedule() {
                         (s * p * v[0]).rem_euclid(K_ORDER),
                         (s * v[1]).rem_euclid(11),
                     ];
-                    if let Some(index) = TREE_KEY.iter().position(|&key| z == key) {
+                    if let Some(index) = key.iter().position(|&v| z == v) {
                         sources[index].push((i, k, s));
                     }
                 }
@@ -4347,36 +4374,24 @@ fn cm19_tree_schedule() {
             }
         }
         assert_eq!(cached.iter().sum::<usize>(), min);
-        for &v2 in &sources[2] {
-            for &v1 in &sources[1] {
-                for &v3 in &sources[3] {
-                    for &last in &sources[1] {
-                        for code in 0..11usize.pow(5) {
-                            tested += 1;
-                            let q = rotations_five(code);
-                            let source = |v: Wire, k, i: usize| rotate_wire(v, q[i] + k, r[v.0]);
-                            let node =
-                                |j: usize, k, s, i: usize| rotate_wire((5 + j, k, s), q[i], q[j]);
-                            let tail = [
-                                (source(v2, 0, 0), source(v1, 8, 0)),
-                                (node(0, 0, 1, 1), source(v3, 7, 1)),
-                                (node(1, 0, 1, 2), node(1, 2, 1, 2)),
-                                (node(1, 0, 1, 3), source(last, 2, 3)),
-                                (node(2, 0, 1, 4), node(3, 9, -1, 4)),
-                            ];
-                            let mut used = cached;
-                            for (a, b) in tail {
-                                for (i, k, _) in [a, b] {
-                                    used[i] = used[i].max(k);
-                                }
-                            }
-                            let extra = used.iter().sum::<usize>() - min;
-                            if extra < best {
-                                best = extra;
-                                record = Some((guard, tail, cached, used));
-                            }
-                        }
+        for raw in materialize_tail(program, sources) {
+            for code in 0..11usize.pow(5) {
+                tested += 1;
+                let q = rotations_five(code);
+                let mut used = cached;
+                let mut tail = raw;
+                for (i, (l, rhs)) in tail.iter_mut().enumerate() {
+                    for wire in [l, rhs] {
+                        let j = wire.0;
+                        let base = if j < 5 { r[j] } else { q[j - 5] };
+                        *wire = rotate_wire(*wire, q[i], base);
+                        used[j] = used[j].max(wire.1);
                     }
+                }
+                let extra = used.iter().sum::<usize>() - min;
+                if extra < best {
+                    best = extra;
+                    record = Some((guard, tail, cached, used));
                 }
             }
         }
@@ -4401,6 +4416,53 @@ fn cm19_tree_schedule() {
         "{}",
         serde_json::json!({"words":words,"choices":choices.len(),"tested":tested,"min":min,"extra":best,"guard":guard,"tail":tail,"cached":cached,"used":used,"check":check,"digits":d[9],"lift":lift})
     );
+    (min, best)
+}
+
+#[test]
+fn cm19_tree_schedule() {
+    assert_eq!(
+        schedule_tree(
+            TREE_KEY,
+            [
+                (2, 1, 8, 1),
+                (4, 3, 7, 1),
+                (5, 5, 2, 1),
+                (5, 1, 2, 1),
+                (6, 7, 9, -1)
+            ]
+        ),
+        (13, 7)
+    );
+}
+
+#[test]
+fn cm19_ten_schedules() {
+    for (key, program) in [
+        (
+            [[1, 1], [138165, 3], [424188, 5], [1221577, 9]],
+            [
+                (2, 1, 4, -1),
+                (4, 1, 4, -1),
+                (5, 4, 1, -1),
+                (5, 1, 4, -1),
+                (6, 7, 9, -1),
+            ],
+        ),
+        (
+            [[1, 1], [544896, 6], [627927, 7], [637797, 2]],
+            [
+                (1, 0, 4, -1),
+                (4, 1, 1, -1),
+                (5, 4, 4, -1),
+                (5, 4, 4, 1),
+                (6, 7, 4, -1),
+            ],
+        ),
+    ] {
+        println!("{}", serde_json::json!({"key":key,"program":program}));
+        assert_eq!(schedule_tree(key, program).0, 10);
+    }
 }
 
 #[test]
