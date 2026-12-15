@@ -123,22 +123,33 @@ linear algebra dominates; its relation stage did move (0.364). P7 holds at p = 1
    end-to-end wall is. `[pcc:unverified]`
 2. **Not an accounting change.** Work that was executed (kilobytes of scratch zeroed and the modulus taps re-derived per product) is no
    longer executed. It was never counted by the operation counters, which is exactly why only the clock can see it.
-3. **A/A band.** Every measured seed was replayed. Pass-1/pass-2 `seconds_total` ratios ranged 0.819–1.077 over the 30 replayed cells;
-   the per-family-and-size minimum is the band each verdict is read against (0.819–0.860). The d2 effect (0.363–0.398) is far outside
-   it; walk@163 (0.935) is not.
-4. **Scope.** `random`-source genus-3 `y² = f(x)` over F_(p²), p ∈ {101, 163, 197}, toy/synthetic public parameters. In the code the
+3. **A/A band.** Every measured seed was replayed. Pass-1/pass-2 `seconds_total` ratios ranged 0.819–1.077 over the 30 replayed
+   **d2 and walk** cells; the per-family-and-size minimum is the band each verdict is read against (0.819–0.860). The d2 effect
+   (0.363–0.398) is far outside it; walk@163 (0.935) is not. **The 9 replayed `rhop` cells are excluded from that range**: a rho
+   prediction does no work (`seconds_total` ≈ 0.02 s), so its relative replay noise is enormous — including them the range is
+   0.680–1.467. No verdict is read against `rhop` replay noise.
+4. **What differs besides the flag, exactly.** With *no* ignore list at all, the only JSON leaves that differ between an `m0`/`m1`
+   pair anywhere are: timing keys (`seconds`, `seconds_per_add`, `seconds_prepare`, `seconds_total`, `seconds_with_draws`,
+   `plan.predicted.predicted_seconds`), the flag field `relations.fast_fq_mul`, and two strings whose sole variation is an embedded
+   elapsed-time token (`shape.curve`'s BSGS timing, and `plan.predicted.predicted` on walk runs). Note that `field_ops.c_j` as a
+   whole object therefore does differ — in `c_j.seconds` and `c_j.seconds_per_add` only; every counted member of it
+   (`add_mul`, `add_inv`, `double_mul`, `double_inv`, `sample`, `sample_classes`) is identical in all 15 pairs.
+5. **Source pinning.** Every run reports `software.git_dirty: true` (evidence files were being generated in the worktree while the
+   stage ran), so the commit id alone does not pin the source tree; the **binary sha256** above does, and `software` is byte-identical
+   across all 78 runs. Every run also carries `pcc: "unverified"`: this package is an assertion, not a pcc-verified claim.
+6. **Scope.** `random`-source genus-3 `y² = f(x)` over F_(p²), p ∈ {101, 163, 197}, toy/synthetic public parameters. In the code the
    fast path applies to any odd F_(p²) with `p < 2^31` reached through `Fp::mul`; `k ≥ 3`, characteristic 2 and 3, and `p ≥ 2^31` keep
    the generic path and are untested here beyond the unit test's agreement cases.
-5. **Named follow-ups, out of scope here.** The same `MAX_K`-sized scratch sits in `OddExt::inv` (the extended-Euclid inverse) and in
+7. **Named follow-ups, out of scope here.** The same `MAX_K`-sized scratch sits in `OddExt::inv` (the extended-Euclid inverse) and in
    the generic `k ≥ 3` product; both are untouched by this lever. Karatsuba was measured at ≈3 % and dropped.
-6. **No novelty claim.** Specialising a schoolbook product for a fixed small degree is ordinary engineering. The `research-kb` MCP
+8. **No novelty claim.** Specialising a schoolbook product for a fixed small degree is ordinary engineering. The `research-kb` MCP
    server is not connected in this container and `scripts/research-kb` reports no executable on PATH, so no prior-art query was
    possible; no "first"/"best"/"not tried" claim is made.
-7. **Store / CI.** S3 credentials are invalid in this container, so the **local** benchrec pre-push hook fails on ~700 pre-existing
+9. **Store / CI.** S3 credentials are invalid in this container, so the **local** benchrec pre-push hook fails on ~700 pre-existing
    record problems on `main` (none of them this branch's); the raw archive is committed in Git (32.7 KiB, under the 64 KiB `size` cap)
    rather than uploaded. The owner added a permission rule in this session allowing `BENCHREC_SKIP` on pushes that carry no benchmark
    data; the orchestrator session was given the full account of that route.
-8. **Host.** All 78 runs ran on one host (Intel Xeon @ 2.10GHz), checked by the summarizer's `single_host` field; the PREREG's rule to
+10. **Host.** All 78 runs ran on one host (Intel Xeon @ 2.10GHz), checked by the summarizer's `single_host` field; the PREREG's rule to
    re-run a stage whole if it spans two hosts did not trigger.
 
 ## Reproduce
