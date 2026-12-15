@@ -267,6 +267,8 @@ pub mod prime_split_graph_replay;
 pub use prime_field_auxiliary_ic as prime_auxiliary_index_calculus;
 pub mod quantum_estimator;
 pub mod quantum_coordinate;
+pub mod quartic_order;
+pub mod quartic_two_count;
 pub mod quasi_subfield;
 pub mod research_bench;
 pub mod residual_walk;
