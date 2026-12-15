@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Add a safe eccbias harness install without python-ecdsa while preserving existing research plans (Codex, started 2026-12-13, branch codex/eccbias-python-ecdsa-opt-in-20261213, PR #2739)
 - [ ] Cross-run collision scan for the local ECC2K-130 DP endpoint corpus: compare every archived run (local walker + RunPod contributor pods) against one incremental index, scheduled every 30 min (OpenCode, started 2026-12-11, branch ops/ecc2k130-collision-scan-20261211, PR #2639)
 - [x] Fix the wolfSSL generator's unused ciphertext-length field reported by cppcheck (Codex, started 2026-12-12, branch codex/cryptanalysis-wolfssl-cppcheck-20261212, PR #2724)
 - [x] Cheon tail screen: mod-prime early reject for the rational dependency tail (`research/prime_field_relation_next_20261211/cheon_tail_screen_20261214`): lossless mod-good-prime screen over the exact relation box; P1/P2/P4/P5 hold, P3 misses at p=103 (retained); rational tail -44% to -56% on the dense cells, identical relation output vs the frozen selector panel (OpenCode, started 2026-12-14, branch research/cheon-tail-screen-20261214, PR #2928, conductor T-855; merged 2026-12-15, merge commit 1ce6170c1) [pcc:unverified]
