@@ -19,6 +19,7 @@ import json
 
 ROOT = Path(__file__).resolve().parent
 SELECTOR = ROOT.parent / "cheon_silent_selector_20261214" / "results.json"
+LIFTING = ROOT.parent / "cheon_lifting" / "results.json"
 
 
 def digest(path: Path) -> str:
@@ -40,8 +41,15 @@ assert raw["summary"]["P4_targets_correct"] is True, "a target candidate was wro
 
 replay_identical = raw_bytes == replay_bytes
 
-# Frozen selector+screen reference rows, by prime.
+# Frozen reference rows, by prime.  The selector panel's dev-phase rows are
+# flag-only; the p=43 relation rows live in the frozen lifting panel (the
+# selector driver asserts its p=43 rows equal the box rows there).  The
+# p=101 rows are in the selector panel's held-out cells.
+selector = json.loads(SELECTOR.read_bytes())
+lifting = json.loads(LIFTING.read_bytes())
 frozen_rows = {}
+for row in lifting["cells"]:
+    frozen_rows[row["p"]] = row["relations"]
 for row in selector["cells"]:
     cell = row.get("cell", row)
     frozen_rows[cell["p"]] = cell["relations"]
@@ -96,13 +104,14 @@ validation = {
     "checks": [
         "byte replay comparison",
         "schema and summary invariants (all_valid, P1 arms, P4 targets)",
-        "P1 frozen continuity: bound-8 rows equal the frozen selector+screen panel on p=43 and p=101",
+        "P1 frozen continuity: bound-8 rows equal the frozen references on p=43 (lifting panel) and p=101 (selector panel)",
         "independent recomputation of P2/P3/P5 verdicts matches the driver summary",
     ],
     "raw_sha256": digest(raw_path),
     "replay_sha256": digest(replay_path),
     "replay_byte_identical": replay_identical,
     "frozen_selector_reference_sha256": digest(SELECTOR),
+    "frozen_lifting_reference_sha256": digest(LIFTING),
     "P1_frozen_continuity_holds": bool(continuity_ok),
     "verdicts_recomputed_match": bool(verdicts_match),
     "P2_monotonicity": bool(p2_monotone),
