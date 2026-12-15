@@ -469,3 +469,11 @@ Recover all comparisons giving the DB key. Enumerate forward rotations as in CW,
 ## DD. Replay the scheduled nine-addition projection
 
 Implement the winning DC wires on the fixed coordinate fixture with cached successive Frobenius images, comparing without an extra point addition. Repeat both original and AE panels twice against CX shared ten, the direct cached word and the quotient. Include setup, fixture and point checks as before. Report both acceptance classes and the full totals even if the saved addition costs more after charging shifts. Same limits as AC. [pcc:unverified]
+
+## DE. Can a five-addition tree follow a ten-shift comparison?
+
+Enumerate the CW comparison rotations, retaining every CY key admitting a four-addition ten-shift test. For each qualifying key rerun DB until its first witness or exhaustion of that key. Record at most one hit per key with explicit last-step replay. Check the exact count of latest pairs for each miss. Reuse the DB loop with the original first-hit control intact. A miss only excludes trees in the final three steps. A hit needs independent scheduling before any cost claim. Same limits as AC. [pcc:unverified]
+
+## DF. Preserve both primary components without rejecting inputs
+
+Use the eleven lifts of ρ on H. Determine exactly which are idempotent and which lift projects H onto the full order-121 subgroup along K. Test the predicted lift ρ+6T=π³ρ modulo π¹¹−1 by quadratic division, all primary residues and the generator of K. Check the complementary map and reconstruction. On explicit coordinate panels include the previously rejected inputs. Compare extracting both components by the seven-sum word followed by three shifts and subtraction, the corresponding scalar CRT projector using a leading bit, and direct multiplication by the existing cofactor followed by normalization. Charge identical setup and fixtures, output verification, all additions and shifts. Report the scope of preservation of scalar relations separately from the rational retraction and solver costs. Same limits as AC. [pcc:unverified]

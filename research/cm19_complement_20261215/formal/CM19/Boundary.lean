@@ -762,4 +762,27 @@ theorem signedCancellation (a b u v s t:R) (hk:a+s*b=0)
 #print axioms sharedEleven
 #print axioms reuseComparison
 #print axioms signedCancellation
+
+theorem treeSplit (x y z w:R) :
+    ((x+y)+z)+w=(x+z)+(y+w) := by grind
+
+theorem treeExpansion (x u b:R) (h:x^11=1) :
+    (b+x^2*b)-x^9*(b+x^2*u)=(1+x^2-x^9)*b-u := by grind
+
+theorem treeComplement :
+    let x : Int := 12424425
+    let a := 249318+x^8*38899
+    let b := a+x^7*1221577
+    a%16341293=14234707 ∧ b%16341293=9006213 ∧
+      ((b+x^2*b)-x^9*(b+x^2*38899))%16341293=0 := by decide
+
+theorem treeRational :
+    let a : Int := 3+5
+    let b := a+9
+    ((b+b)-(b+5))%11=1 := by decide
+
+#print axioms treeSplit
+#print axioms treeExpansion
+#print axioms treeComplement
+#print axioms treeRational
 end CM19
