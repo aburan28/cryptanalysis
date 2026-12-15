@@ -267,7 +267,7 @@ static inline uint64_t k_dist_add(uint64_t d, uint64_t step, uint64_t n)
     if (!n) return d + step;
     d %= n;
     step %= n;
-    uint64_t s = d + step;      /* < 2n; may wrap when n > 2^63 */
+    uint64_t s = d + step; /* < 2n; may wrap when n > 2^63 */
     if (s < d || s >= n) s -= n;
     return s;
 }
