@@ -543,6 +543,6 @@ fn cm19_fresh_translations() {
     assert_eq!(trace.3, combined.3);
     println!(
         "{}",
-        json!({"direct_lowest_accepted":[scalar,trace,combined].iter().all(|row|row.4[0]>direct.4[0])})
+        json!({"direct_lowest_accepted":([scalar,trace,combined].iter().all(|row|row.4[0]>direct.4[0]))})
     );
 }
