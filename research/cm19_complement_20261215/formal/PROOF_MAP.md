@@ -62,3 +62,7 @@ CM19.mixedInverse derives the left inverse from the original pairing data, addit
 ## M kernel fields
 
 [CM19/Lift.lean](CM19/Lift.lean) proves the fourth-power factorization and norm, the exact cubing formula, its iteration, invertibility of the normalized factor in characteristic three and the residual exponent expansion. The argument that a lifted endomorphism is invertible on E[3ⁿ] by its reduction, the rank-two description, and counting the kernel are external. [pcc:unverified]
+
+## N primitive lines
+
+[Lines.lean](CM19/Lines.lean) checks anisotropy for every pair in Fin 3 by kernel reduction, the norm identity and the integral decoder identity in a commutative ring. The existence of the two integer Bézout pairs and the specialization to the endomorphism ring are justified separately in the text.

@@ -11,7 +11,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | 40 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | 43 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -149,3 +149,5 @@ Here b is the dual of w, so b+w=1 and bw=5. Modulo three, N is (a+c)²+c². The 
     r(2a+cb)(2X+wY) + sU = Q.
 
 This integral homomorphism is a left inverse on the encoded curve, even when three divides the point order. It recovers the input point without dividing by three or knowing its order. Consequently the full two-coordinate chain preserves and reflects scalar relations on each primitive integer line. The argument also covers the axes, including c=0. It does not apply to arbitrary endomorphism slopes. For (wQ,Q) with Q in E[3], the first step returns (O,O). [pcc:unverified]
+
+[Combined target](lines-n/tests.stdout) at 9cacea6b verified all 32 coprime integer pairs in the box. It recovered 1,760 rational outputs and 839,808 companion-module outputs, including signs and axes. The eight nonidentity geometric graph inputs all died as predicted. Cargo recorded exit zero, but the outer command transport returned 1 after printing the success summary. The cause is unknown. A [bounded replay](lines-n-check/tests.stdout) of the same hashed binary passed all seven tests and matched every stdout line except the timing summary. The [isolated Clippy check](lint-n/command) passed with warnings denied. The inherited suite lint failure remains open. [pcc:unverified]
