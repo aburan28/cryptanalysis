@@ -4957,3 +4957,91 @@ fn cm19_two_transfers() {
         serde_json::json!({"classes":classes,"checked":checked,"distinct":products.len(),"inputs":inputs})
     );
 }
+
+fn bridge_check(m: Block, h: i64) -> bool {
+    let [a, b, c, d] = m;
+    assert_eq!(inner(true, [a, c], [a, c]), [3 * h, 0]);
+    assert_eq!(inner(true, [a, c], [b, d]), [2 * h, h]);
+    assert_eq!(inner(true, [b, d], [b, d]), [2 * h, 0]);
+    let det = add(mul(a, d), mul([-1, 0], mul(b, c)));
+    assert_eq!(norm(det), h * h);
+    let [x, y, z, w] = residue_matrix(m);
+    assert_ne!((x * w - y * z) % 11, 0);
+    det[0] % 7 != 0
+}
+
+#[test]
+fn cm19_mixed_bridges() {
+    use std::collections::BTreeMap;
+    for h in 1..=10 {
+        let mut counts = [[0u64; 2]; 3];
+        let mut first = [[None; 2]; 2];
+        for step in transitions_at(h).into_iter().filter(|t| t.src && t.dst) {
+            let m = step.entries;
+            let sep = usize::from(bridge_check(m, h));
+            counts[0][sep] += 1;
+            let [a, b, _, _] = residue_matrix(m);
+            for (i, n) in [11, 121].into_iter().enumerate() {
+                if (a + b) % n == 0 {
+                    counts[i + 1][sep] += 1;
+                    first[i][sep].get_or_insert(m);
+                }
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"h":h,"counts":counts,"first":first})
+        );
+    }
+    let cubics = transitions_at(3);
+    let mut layer = BTreeMap::from([((true, 1i64, 1i64), Vec::<usize>::new())]);
+    let mut found = [false; 2];
+    for depth in 1..=6 {
+        let mut next = BTreeMap::new();
+        for ((form, x, y), path) in layer {
+            for (j, t) in cubics.iter().enumerate().filter(|(_, t)| t.src == form) {
+                let [a, b, c, d] = residue_matrix(t.entries);
+                let key = (t.dst, (a * x + b * y) % 121, (c * x + d * y) % 121);
+                next.entry(key).or_insert_with(|| {
+                    let mut trace = path.clone();
+                    trace.push(j);
+                    trace
+                });
+            }
+        }
+        layer = next;
+        println!(
+            "{}",
+            serde_json::json!({"depth":depth,"states":layer.len()})
+        );
+        for (i, n) in [11, 121].into_iter().enumerate() {
+            if found[i] {
+                continue;
+            }
+            if let Some((&(_, x, y), path)) =
+                layer.iter().find(|((form, x, _), _)| *form && x % n == 0)
+            {
+                let mut m = ONE;
+                let mut src = true;
+                for &j in path {
+                    let t = cubics[j];
+                    assert_eq!(src, t.src);
+                    src = t.dst;
+                    m = compose_order(t.entries, m);
+                }
+                assert!(src && bridge_check(m, 3i64.pow(depth)));
+                let [a, b, c, d] = residue_matrix(m);
+                assert_eq!(((a + b) % 121, (c + d) % 121), (x, y));
+                found[i] = true;
+                println!(
+                    "{}",
+                    serde_json::json!({"modulus":n,"path":path,"matrix":m,"residues":[a,b,c,d],"image":[x,y]})
+                );
+            }
+        }
+        if found == [true, true] {
+            break;
+        }
+    }
+    println!("{}", serde_json::json!({"found":found}));
+}
