@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Stage-9 generic pair-table index calculus end to end (`ic:prime-split-graph-secant-lane1`): run the generic arity-4 table decomposition as a fully charged DLP on six fresh prime-order curves from 2^10 to 2^20 against matched rho and fit the exponent of total cost in r, to test the r^(2/3)-r^(3/4) model of the cost-per-relation obstruction note (Antigravity, started 2026-12-14, branch research/prime-table-ic-e2e-20261214, PR TBD) [pcc:unverified]
 - [x] Construct 38 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-thirty-eight-20261214, PR #2921)
 - [x] Full-selection intervals at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-full-interval-20261214, PR #2920)
 - [x] Minimum count with four common rows (Codex, started 2026-12-14, branch research/multiset-four-min-20261214, PR #2919)
