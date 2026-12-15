@@ -359,10 +359,30 @@ ratio tracking `N`, not the lever and not `q`:
   (If that study is later pushed, the citation may be upgraded in a follow-up,
   not by reopening this note's merged PR.)
 
-**Therefore:** any distance-to-rho cell below `1` is an instance artifact; cells
-at different `nb` (different `N`) are not comparable; and **no beats-rho claim
+**A second, path-dependent caveat: the negation-map class-walk factor.** The
+`hec rho --rho-predict-only` model applies the negation-map class walk (the
+`√2` from identifying `P` with `−P`) on some paths and not others, and the rho
+JSON reports which through its `class_size` field — **not** through
+`automorphism`, which reads `none` either way. Read here from the lever-7 raw
+archive on `main` (`hec-fq2-20261208/fq2-runs.tar.gz`, merged in #2544): every
+`rhop` JSON has `class_size = 2.0` and `expected_group_ops / √(πN/2) = 0.70711`
+(= `1/√2` to five places), so the hyperelliptic `F_{p²}` path **does** apply
+the class walk; lever 7's `79.70 … 0.873` ratios already include the `√2` and
+need no adjustment. Lever 5's plane-quartic / Picard line path is reported to
+use `class_size = 1.0` (plain `√(πN/2)`, no class walk); on that path a
+corrected denominator (a `√2` the model did not apply) would move most of its
+sub-1 cells to or above `1` (lever 5's own estimate, uncheckable here as its
+study is unpushed). So the `√2` is **path-dependent, not a general defect**, and
+anyone comparing to matched rho should read `class_size` out of the rho JSON
+rather than assume. `[pcc:unverified]`
+
+**Therefore:** any distance-to-rho cell below `1` is an instance artifact (of a
+small `N`, and on some paths of a `class_size = 1` denominator); cells at
+different `nb` (different `N`) are not comparable; and **no beats-rho claim
 follows from any of them.** This note's own below-1 cells in §6 (the order-14
-arm vs `rhopa`) are reported under exactly this caveat. `[pcc:unverified]`
+arm vs `rhopa`) are reported under exactly this caveat; their `rhopa` model is
+the automorphism-matched one, distinct from the `√2`-only `rhop` discussed
+here. `[pcc:unverified]`
 
 ---
 
