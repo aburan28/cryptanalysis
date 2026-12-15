@@ -354,7 +354,16 @@ pub(crate) fn search_pair_selector(
                         let py = (t as i64) * w;
                         let qx = tau * (u as i64) * (u as i64);
                         let qy = (u as i64) * z;
-                        let screen_passed = screen_cell(&curve.a, &curve.b, px, py, qx, qy, rt)?;
+                        let screen_passed = screen_cell(
+                            &curve.a,
+                            &curve.b,
+                            px,
+                            py,
+                            qx,
+                            qy,
+                            config.relation_bound,
+                            rt,
+                        )?;
                         if !screen_passed {
                             continue;
                         }
