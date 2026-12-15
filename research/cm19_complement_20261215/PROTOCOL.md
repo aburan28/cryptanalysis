@@ -521,3 +521,11 @@ Reuse DN's matrix and replace affine denominator powering by norm inversion. Com
 ## DQ. Replay the twelve-shift program on both tasks
 
 Use DO's reassociated final sums for the direct rational check and for the primary split. Compare to the prior cached direct word and rotated split on all DI classes and both panels, also in the matched DN and DP arithmetic models. Verify agreement including rejected inputs, the identity and reconstruction. Record any exceptional orders, and recompute the direct crossover on nonrational inputs against the seventeen-shift admission method. Same limits as AC. [pcc:unverified]
+
+## DR. Return to the unrestricted polarized chains with matched arithmetic
+
+Replay the ten fixed CA paths and their exact output law on the four CA inputs. Compare literal paths, their composed matrices, the prior quotient and trace control, direct DQ evaluation of ρW plus k·Tr(Q), and a difference of two orientations of ρQ giving k·Tr(Q) via πρ−ρ=2T. Use the least absolute rotation solving 2r=k modulo eleven, handling negative r by taking the opposite difference for the positive absolute rotation. Verify the same outputs including nonrational first components. Charge the DN matrix, DP inversions, setup and fixture for each method. Retain powering controls. Report matched costs and explain the kernel and restrictions for scalar relation reflection. No assertion of solver savings. Same limits as AC. [pcc:unverified]
+
+## DS. Classify short trace multiples for direct evaluation of the chain outputs
+
+For the five nonzero trace multipliers modulo sign, classify which occur among the 1,530 CW five-addition comparisons by evaluating on S. Independently recover each multiplier by quadratic division by trace. In each realized class give a minimum-shift witness using CW rotations. For missing classes exhaust the CQ normalized six-addition shape, tracking both K and the full primary residue. Filter final sums by K cancellation up to signed shifts, checking the primary residue is a nonzero multiple of eleven. Verify each first witness by quadratic division. Count normalized six-sum successes only as a search statistic. No claim that this covers arbitrary seven-sum graphs. Same isolated limits as AC, separate five- and six-step runs if needed. [pcc:unverified]

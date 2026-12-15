@@ -188,3 +188,5 @@ DA–DD use treeSplit for regrouping leaves and treeExpansion for the projection
 DF uses thirdRotation, unitIdempotent and orthogonalComponents for identities in the endomorphism ring or the primary residue ring as appropriate. jointScalarLaw expresses the two-component criterion in cyclic coordinates. Audit 55 passed 227 declarations. Identification of the cyclic components, scheduling and cost comparisons remain separate. [pcc:unverified]
 
 DI–DL use mixtureDifference for the cost identity at orders eleven and 253, pairPrimary and pairOther for the closed scalar congruences, and pairWeights for the power-of-two comparisons. Audit 56 passed 231 declarations. The affine branch argument, centered search and point checks are external. [pcc:unverified]
+
+DM–DP use complementaryRecovery for subtraction, matrixSetupSaving for the source count inequality, normBlocks for regrouping conjugates and normInverse for the inversion formula. Audit 57 passed 235 declarations. Finite search coverage, field construction, implementation and benchmarks are checked separately. [pcc:unverified]

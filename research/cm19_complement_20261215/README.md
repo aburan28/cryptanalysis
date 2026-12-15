@@ -1152,3 +1152,15 @@ Only word 16 in zero-based sorted order attains twelve shifts, with forty assign
 For a nonzero denominator x let vⱼ be the product of its first j Frobenius conjugates. Then v₂=xπx, v₄=v₂π²v₂, v₅=xπv₄ and v₁₀=v₅π⁵v₅. For t=πv₁₀ the norm n=xt is fixed by π and nonzero. The inverse of x is n⁵t since n⁶=1 in the base field. This uses ten linear applications, five extension products, three base products and one scaling. Against fifty extension products for the prior binary powering, this saves 45·141−10·121−3−11=5121 base products and 5135 accumulations per inversion with the matrix already available. [pcc:unverified]
 
 [DP](dp/tests.stdout) at 9b06aa976 verified 242 field examples and all coordinate oracles, retaining the slope and curve checks. Both sides charge the matrix including the scalar control, and apply the same inversion method to fixture construction. On AE the seventeen-shift graph fell to 10,864,648 products and 10,919,239 accumulations and the rotated split to 17,066,446 and 17,121,088. The primary-pair control used 25,730,785 and 25,807,612. Both arithmetic counts decreased in every row, with no change to the method ordering within either task and panel. The scalar powering baseline can save 1269 of each by skipping unused setup. [pcc:unverified]
+
+## DQ. Use the reassociated word for both outputs
+
+[DQ](dq/tests.stdout) at 4608cbc5d evaluated DO's Z for direct admission and π³Z for splitting. Modes 0, 1 and 2 are binary powering, DN and DP respectively. For every nonidentity order the reassociated version reduces the recorded multiplication cost for both tasks in all three modes. At order eleven the direct powering count drops from 467 to 314. At order 23 it drops from 525 to 509. Other nonidentity orders save seventeen. On AE the DP split costs 16,710,739 base products and 16,769,341 accumulations, including setup and reconstruction. The direct method consumes 13,322,059 and 13,366,981. [pcc:unverified]
+
+Among nonrational admissions let h be the fraction of order 23. For a positive saving s per rejection and penalty p per admission for testing first versus direct, direct wins above an admission fraction s/(s+p). The table gives s and p separately for each metric. The seventeen-shift schedule still wins for sufficiently rejection-heavy panels. Do not add these columns without specifying arithmetic prices. [pcc:unverified]
+
+| Mode | Extension products (s,p) | Base products (s,p) | Accumulations (s,p) |
+|---|---|---|---|
+| 0 | 160, 254−h | 22780, 36045−141h | 22802, 36166−141h |
+| 1 | 172, 158−h | 24230, 24445−141h | 24252, 24566−141h |
+| 2 | 37, 68−h | 8867, 14203−141h | 8847, 14296−141h |
