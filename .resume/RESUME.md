@@ -82,3 +82,14 @@ permission rule for `BENCHREC_SKIP=* git push`.
 ## Open questions
 research-kb unreachable (no novelty claim). S3 invalid (raw archive committed in-tree). The matched rho models are
 unchanged by the lever, so any improvement is a constant factor on the per-trial smoothness test, not an exponent.
+
+## Update 2026-12-15 17:20Z
+PR #2937 head 163d0a576, 19 commits, mergeable TRUE, state blocked (checks only), level with main 17c6716c7.
+PUSH BLOCK IS GONE: tools/benchrec.py gate -> exit 0, "OK, 159 record(s), progress report current". Last three
+pushes carried NO BENCHREC_SKIP. Merged origin/main twice more (04e29047c, 163d0a576); second time the ledger
+conflicted and was re-chained with tools/pcc/ledger_rebase.py --onto origin/main (my 2 entries now seq 3836/3837,
+3838 total, original timestamps kept); --check and ledger verify --base origin/main both exit 0.
+Disclosures corrected in dc57eab4c: gate count now quoted with its tree, the unsupported "invalid S3 pointer"
+cause WITHDRAWN (grep of gate output for credential words returns zero), and disclosure 3 rewritten since its
+claim that no skip was used on any push became false after owner approval.
+Next: drive CI green on 163d0a576, then merge (squash) per the repo rule; report to parent at merge.
