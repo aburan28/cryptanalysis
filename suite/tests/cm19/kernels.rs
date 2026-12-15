@@ -3858,16 +3858,16 @@ fn trace_catalog() -> std::collections::BTreeMap<Vec<ReducedMap>, TraceWord> {
     let mut catalog = std::collections::BTreeMap::new();
     let mut self_count = 0;
     let mut exceptional = 0;
-    for w in search.records {
+    for w in comparison_words() {
         self_count += usize::from(w[4].0 == w[4].1);
         let mut values = [[1, 1]; 6];
         for (i, (a, b, k, s)) in w.into_iter().enumerate() {
-            values[i + 1] = apply_stable(values[a], values[b], k, s, &search.powers);
+            values[i + 1] = apply_stable(values[a], values[b], k, s, &powers);
         }
         assert_eq!(values[5], [0, 0]);
         let mut key: Vec<_> = values[..5]
             .iter()
-            .map(|&v| canonical_stable(v, &search.powers))
+            .map(|&v| canonical_stable(v, &powers))
             .collect();
         exceptional += usize::from(!key[..4].contains(&key[4]));
         key.sort_unstable();
