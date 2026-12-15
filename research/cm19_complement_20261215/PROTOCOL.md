@@ -341,3 +341,7 @@ For the BV sign representatives restore U and evaluate on H² and D × H using �
 ## BX. Full action evaluation on coordinates
 
 Take all 130 representatives and four coefficient pairs (1,0), (0,1), (1,4), (11,1), with nonzero complementary offsets t,2t as in BO. Verify every output against the primary coordinate table. Compare residual matrix evaluation after U on each input, direct residue scalars after both U evaluations, and the BW formula using ρW, TW=(π−1)UW and the short sum TQ. Charge setup and generation separately. Use independent fresh calls, replay costs and report totals per pair in the existing field counters. This evaluates unrestricted maps with no membership test or rejection by design. No extrapolation to the earlier admission comparison. Same limits as AC. [pcc:unverified]
+
+## BY. Full lifts of the prescribed actions
+
+Require exact equality with (ρW,ρW+kTQ) on H² for each nonzero k modulo eleven. This fixes the entire residual matrix modulo 121, including the previously free first-column digits. Test all mixed-to-mixed depths zero through fifteen using a split cubic word and one final multiplier-eleven step by BM. Deduplicate partial products by endpoint form and full residue. Invert the early product modulo 121 to match the later product. Recompose every positive match from integral steps, verify both forms and residues, and compare the first depths with BL. If a depth is missing retain the lower bound. Same limits as AC. [pcc:unverified]

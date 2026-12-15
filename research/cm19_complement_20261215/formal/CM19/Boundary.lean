@@ -542,4 +542,25 @@ theorem prefixMinor (a b c d x y z w:R) :
 #print axioms perpendicularBasis
 #print axioms perpendicularAction
 #print axioms prefixMinor
+
+theorem normQuotient (x z t w:R) (h:x*t=z*t*w)
+    (cancel:∀ a b:R, a*t=b*t → a=b) : x=z*w := by
+  apply cancel
+  grind
+
+theorem stableRows (x y a c k:R) (h:11*x=0) :
+    ((1+11*a)*x,(1+11*c)*x+11*k*y)=(x,x+11*k*y) := by
+  simp only [Prod.mk.injEq]
+  grind
+
+theorem sharedAdjustment (x y a c k:R) (h:121*x=0) :
+    ((1+11*a)*x,(1+11*c)*x+11*k*y)=
+    (2*(28*x)+(a-5)*(22*(28*x)),
+     2*(28*x)+(c-5)*(22*(28*x))+k*(11*y)) := by
+  simp only [Prod.mk.injEq]
+  grind
+
+#print axioms normQuotient
+#print axioms stableRows
+#print axioms sharedAdjustment
 end CM19

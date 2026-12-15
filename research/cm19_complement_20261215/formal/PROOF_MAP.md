@@ -162,3 +162,5 @@ BL–BM use columnAmbiguity and killedAmbiguity over a commutative ring, and ker
 BP–BR use factorThroughLine to propagate vanishing along a line, mixedReflection for the Hermitian form and signReflection for the rational output change. Enumeration of maps, the isometry group and use of the isogeny quotient remain computational or written. Audit 42 passed 181 declarations. [pcc:unverified]
 
 BS–BU use perpendicularBasis and perpendicularAction for the direct generator argument and prefixMinor for the common right factor in mixed minors. Audit 43 passed 184 declarations. The torsion module identification, local valuation arguments and finite tests are separate. [pcc:unverified]
+
+BV–BX use normQuotient under a cancellation hypothesis, stableRows on an input killed by eleven, and sharedAdjustment modulo 121. Audit 44 passed 187 declarations. The geometric quotient criterion, exhaustive action counts and coordinate replay remain separate. The first source check was interrupted by the executor. The retry completed. [pcc:unverified]
