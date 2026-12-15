@@ -1258,3 +1258,91 @@ fn cm19_kernel_prefixes() {
         assert_eq!(histogram[depth as usize], 0);
     }
 }
+
+fn three_valuation(mut x: Order) -> u32 {
+    if x == [0, 0] {
+        return u32::MAX;
+    }
+    let mut v = 0;
+    while mod_three(x) == [0, 0] {
+        x = x.map(|y| y / 3);
+        v += 1;
+    }
+    v
+}
+fn smith_three(rows: &[Vector]) -> [u32; 2] {
+    let a = rows
+        .iter()
+        .flatten()
+        .copied()
+        .map(three_valuation)
+        .min()
+        .unwrap();
+    let mut d = u32::MAX;
+    for (i, &[x, y]) in rows.iter().enumerate() {
+        for &[z, w] in &rows[..i] {
+            d = d.min(three_valuation(add(mul(x, w), mul([-1, 0], mul(y, z)))));
+        }
+    }
+    assert!(d < u32::MAX && 2 * a <= d);
+    [a, d - a]
+}
+
+#[test]
+fn cm19_content_intersections() {
+    let cubics = transitions_at(3);
+    let mut selected = Vec::new();
+    for (depth, k, m) in canonical_matrices() {
+        if k > 5 {
+            continue;
+        }
+        let i = three_content(m) as u32;
+        let reduced = m.map(|x| x.map(|y| y / 3i64.pow(i)));
+        let path = canonical_path(reduced, depth - 2 * i, &cubics);
+        let [a, b, c, d] = m;
+        let rows = [[a, b], [c, d]];
+        assert_eq!(smith_three(&rows), [i, depth - i]);
+        selected.push((m, path, rows, depth, i));
+    }
+    assert_eq!(selected.len(), 130);
+    let mut histogram = [0; 11];
+    let mut max_common = 0;
+    for (index, (a, u, r, n, i)) in selected.iter().enumerate() {
+        for (b, v, s, m, j) in &selected[..index] {
+            let l = u.iter().zip(v).take_while(|(x, y)| x == y).count() as u32;
+            let predicted = (*n).min(*m).min(i + j + l);
+            assert_eq!(
+                common_index(*a, *b),
+                Z::from(121) * Z::from(9).pow(predicted)
+            );
+            let together = smith_three(&[r[0], r[1], s[0], s[1]]);
+            assert_eq!(together[0] + together[1], predicted);
+            let level = (1..=10)
+                .find(|&t| {
+                    let length = |[x, y]: [u32; 2]| x.min(t) + y.min(t);
+                    let both = length(together);
+                    length([*i, n - i]) != both || length([*j, m - j]) != both
+                })
+                .unwrap();
+            assert_eq!(level, if i == j { i + l + 1 } else { (*i).min(*j) + 1 });
+            histogram[level as usize] += 1;
+            max_common = max_common.max(l);
+        }
+    }
+    assert_eq!(histogram.iter().sum::<usize>(), 8385);
+    let mut degrees = Vec::new();
+    for level in 1..=10 {
+        let modulus = 3i64.pow(level);
+        let mut v = [1, 0];
+        let expected = 4 * 3i64.pow(level - 1);
+        for n in 1..=expected {
+            v = mul([0, 1], v).map(|x| x.rem_euclid(modulus));
+            assert_eq!(v == [1, 0], n == expected);
+        }
+        degrees.push(expected);
+    }
+    println!(
+        "{}",
+        serde_json::json!({"level_counts":histogram,"extension":degrees,"longest_prefix":max_common})
+    );
+}
