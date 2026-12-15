@@ -281,3 +281,7 @@ Test all four fixed form pairs for the ten nonzero differences at e=11. The dete
 ## BI. Determinant reconstruction
 
 Independently recover the 38 BH first occurrences and extend the two missing cases to h≤5,500. Use 2G instead of 3G for the first mixed column and enumerate all determinants of norm h² via the integer square test. For first column (a,c) and its Hermitian dual row (f,g) let L=fa+gc and t be the required cross term. Reconstruct b=(ta−g det)/L and d=(tc+f det)/L by exact division. Verify both columns, determinant and residues. Compare each first occurrence against BH and retain explicit witnesses. Keep the two unresolved cases if the cap binds. Same limits as AC. [pcc:unverified]
+
+## BJ. Separable polarized minima and the mixed trace pair
+
+Repeat BI through residual multiplier 5,500 with nonzero determinant differential. Compare every first occurrence and retain unresolved entries. Independently replay the completed-square method through the largest newly required h, capped at 2,200. For k=1 mixed-to-mixed evaluate the displayed BI matrix and the first separable witness on the AX panel. Charge both against the shared trace control including all rejections, recording verification separately. Verify the displayed matrix by direct Gram, differential and primary checks. Require both to realize the same prescribed rational pair on admission. Same AC limits. [pcc:unverified]

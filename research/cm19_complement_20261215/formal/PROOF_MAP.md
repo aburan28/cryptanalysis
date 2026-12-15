@@ -154,3 +154,5 @@ Attempt 36 passed the proof audit, then the separate source gate rejected the bi
 AZ uses exactDet for the column congruence, determinantDisk for the norm identity and exactBasisDisk for the implication from norm at most 121 and the trace congruence to (11,0). The intermediate exactBasisBox needs the edge condition derived in exactBasisDisk. The endomorphism ring, degree formula and other nine residues are outside these formal statements. [pcc:unverified]
 
 BB uses jointDeterminant, jointOutputs and traceDeterminant in Boundary.lean for the mixed matrix, its reduction on torsion and the simpler k=1 determinant. The factorization through U and the point calculations are separate. [pcc:unverified]
+
+BG–BI use mixedSquares for both completions and secondColumn for integral Cramer identities in Boundary.lean. Audit 40 passed 175 declarations. Enumeration, the polarization interpretation and integrality checks remain separate. [pcc:unverified]

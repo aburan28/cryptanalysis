@@ -648,3 +648,16 @@ For target G the identities 3G(x,y)=N(3x+w y)+N(y) and 2G(x,y)=N(2y+conjugate(w)
 For every residual similitude of multiplier h the determinant has norm h² since both forms are unimodular. Its residue is zero modulo δ, so eleven divides h. The [completed-square search](bh/tests.stdout) checked multiples of eleven through the last first occurrence per pair or 1,210. It reconstructed mixed columns from z=3x+w y by retaining exactly the integral x, and compared both initial shells to BG. The first column must reduce to (2,2) modulo δ. On the primary generator the second must evaluate to (0,22k) modulo 121. These conditions suffice since U kills the complement. [pcc:unverified]
 
 The search found 38 of 40 targets. For mixed source to product target, k=5 and k=6 had no witness through 1,210. For mixed source and target, k=1 first occurs at 77. The full multiplier is Bh and the geometric degree is (Bh)². The bases are fixed throughout. These are geometric statements with the same pairing assumptions as BG. [pcc:unverified]
+
+## First polarized multipliers in the fixed bases
+
+A second enumeration uses the other square completion for the first mixed column. For each possible determinant Δ of norm h² write v=(a,c) and (f,g)=v†Hout. The second column (b,d) must solve fb+gd=t and ad−bc=Δ, where t is the prescribed cross term. With L=fa+gc positive this forces Lb=ta−gΔ and Ld=tc+fΔ. The [BI run](bi/tests.stdout) required integral quotients and checked the full Gram matrix, residues and determinant. Scanning 4h²−19y² for squares covers every possible Δ=x+yπ, with both signs and the parity condition. [pcc:unverified]
+
+| Source to target | ±1 | ±2 | ±3 | ±4 | ±5 |
+|---|---:|---:|---:|---:|---:|
+| Product to product | 682 | 880 | 858 | 781 | 825 |
+| Product to mixed | 770 | 88 | 110 | 550 | 550 |
+| Mixed to product | 1012 | 693 | 858 | 1155 | 1551 |
+| Mixed to mixed | 77 | 517 | 935 | 176 | 220 |
+
+These are the first residual multipliers for k modulo eleven. Both signs were tested. BI recovered all 38 previous entries and resolved both missing entries at 1,551. One mixed-to-mixed witness for k=1 has rows (−5−4π,0) and (1+π,−7−4π). Its determinant has zero differential in characteristic seven. The table allows inseparable maps. [pcc:unverified]
