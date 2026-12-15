@@ -233,3 +233,68 @@ fn cm19_minimum_exponent() {
         );
     }
 }
+
+#[test]
+fn cm19_intermediate_domains() {
+    use std::collections::BTreeSet;
+    let l = root(1, 121);
+    let r = root(7, 121);
+    assert_eq!(power(PI, 110, 121), ID);
+    assert_ne!(power(PI, 11, 121), ID);
+    // In the quotient by <(11,0)> the kernel of second projection
+    // has prime order. Each subgroup is cyclic or includes this kernel.
+    let mut domains = BTreeSet::new();
+    for i in 0..11 {
+        for j in 0..121 {
+            let line: BTreeSet<_> = (0..121).map(|t| (t * i % 11, t * j % 121)).collect();
+            domains.insert(line);
+            let step = if j == 0 {
+                121
+            } else if j % 11 == 0 {
+                11
+            } else {
+                1
+            };
+            let full = (0..11)
+                .flat_map(|x| (0..121).step_by(step).map(move |y| (x, y)))
+                .collect();
+            domains.insert(full);
+        }
+    }
+    assert_eq!(domains.len(), 26);
+    let mut totals = [[0; 2]; 2];
+    let mut max = [0; 2];
+    for sub in domains {
+        let stable = sub
+            .iter()
+            .all(|&(x, y)| sub.contains(&(l * x % 11, r * y % 121)));
+        let div = sub.iter().find(|&&(x, y)| x == 1 && y % 11 == 0);
+        if let Some(&(x, y)) = div {
+            assert_eq!((11 * x % 121, 11 * y % 121), (11, 0));
+        }
+        let slope = (0..11).find(|&k| sub.iter().all(|&(x, y)| (x - k * y) % 11 == 0));
+        assert_eq!(slope.is_some(), div.is_none());
+        let size = 11 * sub.len();
+        if let Some(k) = slope {
+            let retract = |x: i64, y: i64| (x - k * y).rem_euclid(121);
+            for &(x, y) in &sub {
+                for t in 0..11 {
+                    let p = x + 11 * t;
+                    let z = retract(p, y);
+                    assert_eq!(z % 11, 0);
+                    assert_eq!(retract(z, 0), z);
+                    assert_eq!(retract(11 * t, 0), 11 * t);
+                }
+            }
+            assert!(size <= 1331);
+            max[usize::from(stable)] += usize::from(size == 1331);
+        }
+        totals[usize::from(stable)][usize::from(slope.is_some())] += 1;
+        println!(
+            "{}",
+            json!({"domain_size":size,"stable":stable,"slope":slope,"division":div})
+        );
+    }
+    assert_eq!(totals, [[10, 10], [3, 3]]);
+    assert_eq!(max, [10, 1]);
+}
