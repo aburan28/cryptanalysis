@@ -164,3 +164,100 @@ fn cm19_quartic_trace() {
         json!({"plus":a.points.len(),"minus":b.points.len(),"recovered":recovered,"kernel":kernel,"fibres":fibres,"losses":losses})
     );
 }
+
+impl Group {
+    fn w(&self, p: usize) -> usize {
+        self.add[self.pi[p]][self.mul(2, p)]
+    }
+    fn minus(&self, p: usize, q: usize) -> usize {
+        let neg = self.points[q].map(|(x, y)| (x, F.neg(y)));
+        self.add[p][self.points.iter().position(|&r| r == neg).unwrap()]
+    }
+    fn dual(&self, p: usize) -> usize {
+        self.minus(p, self.w(p))
+    }
+    fn run(&self, word: &str, mut p: usize, mut q: usize) -> (usize, usize) {
+        for bit in word.bytes() {
+            (p, q) = match bit {
+                b'0' => (self.minus(p, self.w(q)), self.mul(3, q)),
+                b'1' => (self.mul(3, p), self.add[self.dual(p)][q]),
+                _ => unreachable!(),
+            };
+        }
+        (p, q)
+    }
+    fn coords(&self, i: usize) -> Option<[[u8; 2]; 2]> {
+        self.points[i].map(|(x, y)| [x.0, y.0])
+    }
+    fn agreement(&self, plus: bool) -> usize {
+        let mut count = 0;
+        let mut shown = false;
+        for i in 0..self.points.len() {
+            for j in 0..self.points.len() {
+                let a = self.run("01010", i, j);
+                let b = self.run("10101", i, j);
+                let x = self.add[self.mul(2, i)][self.w(j)];
+                let y = self.minus(self.dual(i), self.mul(2, j));
+                assert_eq!(self.minus(a.0, b.0), self.mul(11, x));
+                assert_eq!(self.minus(a.1, b.1), self.mul(11, y));
+                assert_eq!(self.add[self.mul(2, x)][self.w(y)], self.mul(9, i));
+                assert_eq!(self.minus(self.dual(x), self.mul(2, y)), self.mul(9, j));
+                if a == b {
+                    count += 1;
+                } else if plus && !shown {
+                    assert!(self.pi[i] != i || self.pi[j] != j);
+                    let pair = |(p, q)| [self.coords(p), self.coords(q)];
+                    println!(
+                        "{}",
+                        json!({"input":pair((i,j)),"01010":pair(a),"10101":pair(b)})
+                    );
+                    shown = true;
+                }
+            }
+        }
+        if plus {
+            assert!(shown);
+        }
+        count
+    }
+}
+
+#[test]
+fn cm19_agreement_locus() {
+    let plus = Group::new(F.base(1)).agreement(true);
+    let minus = Group::new(Z2).agreement(false);
+    assert_eq!((plus, plus * minus), (121, 1089));
+    // On E[11], use the companion of the characteristic polynomial.
+    // The distinct eigenvalues give a cyclic basis here too.
+    let mut fixed = [0u32; 60];
+    let mut images = std::collections::BTreeSet::new();
+    for x in 0..11i32 {
+        for y in 0..11i32 {
+            let (mut a, mut b) = (x, y);
+            for count in &mut fixed {
+                (a, b) = ((-7 * b).rem_euclid(11), (a - 3 * b).rem_euclid(11));
+                *count += u32::from((a, b) == (x, y));
+            }
+            for u in 0..11i32 {
+                for v in 0..11i32 {
+                    let image = [
+                        2 * x + 2 * u - 7 * v,
+                        2 * y + u - v,
+                        7 * y - x - 2 * u,
+                        2 * y - x - 2 * v,
+                    ]
+                    .map(|k| k.rem_euclid(11));
+                    assert!(images.insert(image));
+                }
+            }
+        }
+    }
+    for (e, &n) in fixed.iter().enumerate() {
+        assert_eq!(n, if (e + 1) % 10 == 0 { 121 } else { 11 });
+    }
+    assert_eq!(images.len(), 14641);
+    println!(
+        "{}",
+        json!({"fixed_11":fixed.as_slice(),"plus":plus,"minus":minus,"quartic":plus*minus,"image_11":images.len()})
+    );
+}
