@@ -2137,3 +2137,75 @@ fn cm19_cover_minima() {
         serde_json::json!({"classes":minima.len(),"pool":pool.len()})
     );
 }
+
+fn cover_dual(v: Vector) -> Vector {
+    [
+        inner(true, v, [[1, 0], [0, 0]]),
+        inner(true, v, [[0, 0], [1, 0]]),
+    ]
+}
+
+fn rotate([x, y]: Vector) -> Vector {
+    [mul([-1, 0], y), x]
+}
+
+#[test]
+fn cm19_joint_covers() {
+    let mut minima = [[0; 12]; 12];
+    let mut counts = [[0; 12]; 12];
+    let mut incidence = [0; 7];
+    let mut total = 0;
+    for h in 1..=66 {
+        let layer: std::collections::BTreeSet<_> =
+            shell(true, h).into_iter().map(orientation).collect();
+        for &v in &layer {
+            if ideal_index(&v) != Z::from(1) {
+                continue;
+            }
+            let row = cover_dual(v);
+            let w = rotate(row);
+            assert_eq!(cover_dual(w), rotate(v));
+            assert_eq!(rotate(cover_dual(w)), v.map(|[a, b]| [-a, -b]));
+            assert_eq!(inner(true, w, w), [h, 0]);
+            assert_eq!(inner(true, v, w), [0, 0]);
+            assert!(layer.contains(&orientation(w)));
+            assert_eq!(ideal_index(&w), Z::from(1));
+            let i = cover_line(v).unwrap() as usize;
+            let j = cover_line(row).unwrap() as usize;
+            let incident = cover_line(w) == Some(i as i64);
+            assert_eq!(incident, h % 11 == 0);
+            if incident {
+                incidence[h as usize / 11] += 1;
+            }
+            if minima[i][j] == 0 {
+                minima[i][j] = h;
+            }
+            if minima[i][j] == h {
+                counts[i][j] += 1;
+            }
+            total += 1;
+        }
+    }
+    let perp = |i: usize| {
+        cover_line(rotate(if i == 11 {
+            [[0, 0], [1, 0]]
+        } else {
+            [[1, 0], [i as i64, 0]]
+        }))
+        .unwrap() as usize
+    };
+    for i in 0..12 {
+        for j in 0..12 {
+            assert_eq!(minima[i][j], minima[perp(j)][perp(i)]);
+            assert_eq!(counts[i][j], counts[perp(j)][perp(i)]);
+        }
+        println!(
+            "{}",
+            serde_json::json!({"pull":i,"degrees":minima[i],"multiplicities":counts[i]})
+        );
+    }
+    println!(
+        "{}",
+        serde_json::json!({"total":total,"incident_by_multiple":incidence,"unreached":minima.iter().flatten().filter(|&&h|h==0).count()})
+    );
+}
