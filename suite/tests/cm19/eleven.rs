@@ -3694,3 +3694,93 @@ fn cm19_ten_trees() {
         }
     }
 }
+
+fn class_cost(f: Field, p: Point, arm: Arm) -> (Option<Point>, Cost) {
+    take_cost();
+    let out = match arm {
+        Arm::TenFirst | Arm::TenSecond => ten_tree(f, p, arm),
+        Arm::SharedTen | Arm::CachedSeven => cached_seven(f, p, arm),
+        _ => unreachable!(),
+    };
+    (out, take_cost())
+}
+
+#[test]
+fn cm19_order_mixture() {
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let x = digits(9);
+    let generator = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
+    let n = 121 * COMPLEMENT;
+    assert_eq!(COMPLEMENT, 23 * LARGE);
+    assert_eq!(f.times(n, generator), None);
+    for p in [11, 23, LARGE] {
+        assert!((2..).take_while(|i| i * i <= p).all(|i| p % i != 0));
+        assert!(f.times(n / p, generator).is_some());
+    }
+    let arms = [
+        Arm::SharedTen,
+        Arm::TenFirst,
+        Arm::TenSecond,
+        Arm::CachedSeven,
+    ];
+    let mut totals = [[[[0u64; 4]; 4]; 2]; 3];
+    let mut sizes = [[0u64; 2]; 3];
+    for (a, phi) in [(1, 1u64), (11, 10), (121, 110)] {
+        for b in [1, 23, LARGE, COMPLEMENT] {
+            let d = a * b;
+            let p = f.times(n / d, generator);
+            let twice = f.add(p, p);
+            let expected = (a != 121).then(|| f.times(COMPLEMENT, p));
+            let other = expected.map(|x| f.add(x, x));
+            let costs = arms.map(|arm| {
+                let (out, c) = class_cost(f, p, arm);
+                assert_eq!(out, expected);
+                assert_eq!(class_cost(f, twice, arm), (other, c));
+                c
+            });
+            let mut mult = phi;
+            for prime in [23, LARGE] {
+                if b % prime == 0 {
+                    mult *= (prime - 1) as u64;
+                }
+            }
+            let weights = [
+                if b == 1 || b == COMPLEMENT { phi } else { 0 },
+                if b == COMPLEMENT { 3 * phi } else { 0 },
+                mult,
+            ];
+            let row = usize::from(expected.is_some());
+            for (j, w) in weights.into_iter().enumerate() {
+                sizes[j][row] += w;
+                for (total, cost) in totals[j][row].iter_mut().zip(costs) {
+                    for (v, k) in total.iter_mut().zip(cost) {
+                        *v += w * k;
+                    }
+                }
+            }
+            println!(
+                "{}",
+                json!({"order":d,"primary":a,"complement":b,"weights":weights,"costs":costs})
+            );
+        }
+    }
+    assert_eq!(
+        sizes,
+        [
+            [220, 22],
+            [330, 33],
+            [110 * COMPLEMENT as u64, 11 * COMPLEMENT as u64]
+        ]
+    );
+    for (i, arm) in arms.into_iter().enumerate() {
+        for (j, fresh) in [false, true].into_iter().enumerate() {
+            let (_, _, _, no, yes) = measure_panel(arm, fresh);
+            assert_eq!((no, yes), (totals[j][0][i], totals[j][1][i]));
+        }
+    }
+    println!(
+        "{}",
+        json!({"arms":format!("{arms:?}"),"sizes":sizes,"totals":totals})
+    );
+}
