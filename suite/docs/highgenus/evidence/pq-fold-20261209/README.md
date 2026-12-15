@@ -138,7 +138,9 @@ committed raw data (`../hec-fq2-20261208/fq2-runs.tar.gz` on `main`): all 12 of 
 `expected_group_ops / sqrt(pi*N/2) = 0.70711` — exactly `1/sqrt(2)` — so **that path does apply the class walk and its distance-to-rho figures already
 carry the negation-map factor**. No `sqrt(2)` correction should be propagated to it. Note also that the deciding field is **`class_size`**, not
 `automorphism`: both paths report `automorphism: "none"`, yet this study's superelliptic line path reports `class_size: 1.0` while the hyperelliptic
-path reports `2.0`. `[pcc:unverified]`
+path reports `2.0`. **Practical consequence for anyone comparing against matched rho on this engine: read `rho.prediction.class_size` out of the run
+JSON rather than assuming, and check `expected_group_ops / sqrt(pi*N/2)` (1.0 = no class walk, 0.70711 = negation map). Do not infer it from
+`automorphism`, which reads `"none"` either way.** `[pcc:unverified]`
 
 **The per-seed spread inside a single cell exceeds the spread between cells.** The table's medians hide it. Per-seed realized nb and per-seed
 `fold total/rho`: p=1009 nb [16,17,27] ratio 0.236–8.21; p=2011 nb [25,27,33] ratio 0.039–0.640; p=4021 nb [19,26,29] ratio 0.253–6.49; p=6007
