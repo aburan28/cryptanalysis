@@ -5217,6 +5217,116 @@ pub fn select_prime_order_curve_bsgs(p: u64, cell_seed: u64) -> Result<CurveReco
     Err(format!("no prime-order curve found for p = {p}"))
 }
 
+#[derive(Clone, Debug)]
+pub struct PlainRhoOutcome {
+    pub recovered_scalar: u64,
+    pub steps: u64,
+    pub ops: u64,
+    pub restarts: usize,
+}
+
+/// Plain Pollard rho for `d` with `Q = d G` on a prime-order group: Teske-style 20-partition
+/// additive walk on `R = aG + bQ` (partition by abscissa) and Brent cycle detection. It has no
+/// negation map, so no fruitless two-cycles, and it needs about `1.25 sqrt(r)` walk steps times
+/// Brent's constant. Receives only `(E, G, order, Q, seed)`.
+pub fn solve_rho_plain_brent(
+    curve: &CurveRecord,
+    generator: Point,
+    order: u64,
+    target_q: Point,
+    cell_seed: u64,
+) -> Result<PlainRhoOutcome, String> {
+    const K: usize = 20;
+    let p = curve.p;
+    let mut field = LocalField::new(p);
+    let mut table: Vec<(Point, u64, u64)> = Vec::with_capacity(K);
+    for j in 0..K as u64 {
+        let ha = hash_words("prime-table-ic/v1/rho", &[cell_seed, p, 0, j, 0]);
+        let hb = hash_words("prime-table-ic/v1/rho", &[cell_seed, p, 0, j, 1]);
+        let al = 1 + word_be(&ha[0..8]) % (order - 1);
+        let be = 1 + word_be(&hb[0..8]) % (order - 1);
+        let ga = scalar_mul(&mut field, curve, generator, al);
+        let qb = scalar_mul(&mut field, curve, target_q, be);
+        if let Some(m) = point_add(&mut field, curve, ga, qb) {
+            table.push((m, al, be));
+        }
+    }
+    if table.len() < K / 2 {
+        return Err("rho step table degenerate".into());
+    }
+    let nt = table.len() as u64;
+    let step = |field: &mut LocalField, st: (Point, u64, u64)| -> Option<(Point, u64, u64)> {
+        let (m, al, be) = table[(st.0[0] % nt) as usize];
+        let next = point_add(field, curve, Some(st.0), Some(m))?;
+        Some((next, (st.1 + al) % order, (st.2 + be) % order))
+    };
+    let cap = 64 * ((order as f64).sqrt() as u64 + 16);
+    let mut steps = 0u64;
+    for restart in 0..64usize {
+        let ha = hash_words(
+            "prime-table-ic/v1/rho",
+            &[cell_seed, p, 1 + restart as u64, 0, 0],
+        );
+        let hb = hash_words(
+            "prime-table-ic/v1/rho",
+            &[cell_seed, p, 1 + restart as u64, 0, 1],
+        );
+        let a0 = 1 + word_be(&ha[0..8]) % (order - 1);
+        let b0 = 1 + word_be(&hb[0..8]) % (order - 1);
+        let ga = scalar_mul(&mut field, curve, generator, a0);
+        let qb = scalar_mul(&mut field, curve, target_q, b0);
+        let Some(r0) = point_add(&mut field, curve, ga, qb) else {
+            continue;
+        };
+        let mut tort = (r0, a0, b0);
+        steps += 1;
+        let Some(mut hare) = step(&mut field, tort) else {
+            continue;
+        };
+        let (mut power, mut lam) = (1u64, 1u64);
+        let mut dead = false;
+        while tort.0 != hare.0 {
+            if power == lam {
+                tort = hare;
+                power *= 2;
+                lam = 0;
+            }
+            steps += 1;
+            match step(&mut field, hare) {
+                Some(h) => hare = h,
+                None => {
+                    dead = true;
+                    break;
+                }
+            }
+            lam += 1;
+            if steps > cap * (restart as u64 + 1) {
+                dead = true;
+                break;
+            }
+        }
+        if dead {
+            continue;
+        }
+        let db = (hare.2 + order - tort.2) % order;
+        if db == 0 {
+            continue;
+        }
+        let da = (tort.1 + order - hare.1) % order;
+        let inv = powmod_u128(db, order - 2, order);
+        let cand = mulmod_u128(da, inv, order);
+        if scalar_mul(&mut field, curve, generator, cand) == Some(target_q) {
+            return Ok(PlainRhoOutcome {
+                recovered_scalar: cand,
+                steps,
+                ops: field.ops.charged_field_ops(),
+                restarts: restart,
+            });
+        }
+    }
+    Err("plain rho exhausted 64 restarts".into())
+}
+
 pub fn run_table_ic_suite(seeds_path: &PathBuf) -> Result<Value, String> {
     run_table_ic_suite_with(seeds_path, false, &[1.0, 2.0, 4.0, 8.0])
 }
@@ -5254,13 +5364,31 @@ fn run_table_ic_cell(row: &Value, bsgs: bool, f_grid: &[f64]) -> Result<Value, S
 
     let mut rho_ops = Vec::new();
     let mut rho_steps = Vec::new();
+    let mut neg_rho_error: Option<String> = None;
     for (idx, &q) in targets.iter().enumerate() {
-        let r = solve_rho_negation_coordinate_only(&record, gen, order, q, seed)?;
-        if r.recovered_scalar != scalars[idx] {
-            return Err(format!("{cname}: rho mismatch on instance {idx}"));
+        match solve_rho_negation_coordinate_only(&record, gen, order, q, seed) {
+            Ok(r) => {
+                if r.recovered_scalar != scalars[idx] {
+                    return Err(format!("{cname}: rho mismatch on instance {idx}"));
+                }
+                rho_ops.push(r.charged_field_ops as f64);
+                rho_steps.push(r.group_steps_gae as f64);
+            }
+            Err(e) => {
+                neg_rho_error = Some(e);
+                break;
+            }
         }
-        rho_ops.push(r.charged_field_ops as f64);
-        rho_steps.push(r.group_steps_gae as f64);
+    }
+    let mut plain_ops = Vec::new();
+    let mut plain_steps = Vec::new();
+    for (idx, &q) in targets.iter().enumerate() {
+        let r = solve_rho_plain_brent(&record, gen, order, q, seed)?;
+        if r.recovered_scalar != scalars[idx] {
+            return Err(format!("{cname}: plain rho mismatch on instance {idx}"));
+        }
+        plain_ops.push(r.ops as f64);
+        plain_steps.push(r.steps as f64);
     }
     let mean = |v: &[f64]| v.iter().sum::<f64>() / (v.len().max(1) as f64);
 
@@ -5325,8 +5453,12 @@ fn run_table_ic_cell(row: &Value, bsgs: bool, f_grid: &[f64]) -> Result<Value, S
         "p": p,
         "order": order,
         "curve": record,
-        "matched_rho_mean_ops": mean(&rho_ops),
-        "matched_rho_mean_group_steps": mean(&rho_steps),
+        "matched_rho_mean_ops": if neg_rho_error.is_none() { json!(mean(&rho_ops)) } else { Value::Null },
+        "matched_rho_mean_group_steps": if neg_rho_error.is_none() { json!(mean(&rho_steps)) } else { Value::Null },
+        "matched_negation_rho_error": neg_rho_error,
+        "plain_rho_mean_ops": mean(&plain_ops),
+        "plain_rho_mean_steps": mean(&plain_steps),
+        "plain_rho_steps_over_sqrt_r": mean(&plain_steps) / (order as f64).sqrt(),
         "grid": grid,
     }))
 }
@@ -6184,6 +6316,27 @@ mod tests {
             );
         }
         assert!(is_prime_u64(17179869209) && !is_prime_u64(17179869211));
+    }
+
+    #[test]
+    fn plain_rho_recovers_scalars_with_sqrt_r_steps() {
+        let _guard = TEST_SERIAL_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        for (p, seed) in [(1031u64, 3u64), (65537, 5), (16777259, 9)] {
+            let rec = select_prime_order_curve_bsgs(p, seed).expect("curve");
+            let order = rec.group_order.unwrap();
+            let gen = rec.generator.unwrap();
+            let mut f = LocalField::new(p);
+            let mut total = 0f64;
+            for i in 0..4u64 {
+                let d = 1 + (i * 7919 + 13) % (order - 1);
+                let q = scalar_mul(&mut f, &rec, gen, d).unwrap();
+                let out = solve_rho_plain_brent(&rec, gen, order, q, seed).expect("rho");
+                assert_eq!(out.recovered_scalar, d);
+                total += out.steps as f64;
+            }
+            let ratio = total / 4.0 / (order as f64).sqrt();
+            assert!(ratio < 6.0, "p = {p}: steps/sqrt(r) = {ratio}");
+        }
     }
 
     #[test]
