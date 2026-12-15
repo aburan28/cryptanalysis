@@ -1426,3 +1426,104 @@ fn cm19_separating_inputs() {
     }
     assert_eq!(seen.len(), 8385);
 }
+
+fn quadratic_action_table() -> Vec<super::elliptic_a::EK> {
+    use super::elliptic_a::valid;
+    use super::field49_a::{BASE, K};
+    BASE.validate();
+    let mut points = vec![None];
+    for x in 0..49 {
+        for y in 0..49 {
+            let p = Some((K([x % 7, x / 7]), K([y % 7, y / 7])));
+            if valid(BASE, p) {
+                points.push(p);
+            }
+        }
+    }
+    assert_eq!(points.len(), 55);
+    points
+}
+
+fn axis_fingerprint(m: Block, points: &[super::elliptic_a::EK]) -> Vec<u8> {
+    use super::elliptic_a::{add, EK};
+    use super::field49_a::BASE;
+    let mut data = Vec::new();
+    for &p in points {
+        let pi: EK = p.map(|(x, y)| (BASE.conjugate(x), BASE.conjugate(y)));
+        let multiples = |x| {
+            let mut v = vec![None];
+            for i in 1..55 {
+                v.push(add(BASE, v[i - 1], x));
+            }
+            assert_eq!(add(BASE, v[54], x), None);
+            v
+        };
+        let a = multiples(p);
+        let b = multiples(pi);
+        for [x, y] in m {
+            let out = add(
+                BASE,
+                a[x.rem_euclid(55) as usize],
+                b[y.rem_euclid(55) as usize],
+            );
+            data.push(points.iter().position(|&z| z == out).unwrap() as u8);
+        }
+    }
+    data
+}
+
+#[test]
+fn cm19_action_fields() {
+    use std::collections::BTreeSet;
+    let all = canonical_matrices();
+    let points = quadratic_action_table();
+    for factor in [[1, 0], [4535, 388]] {
+        let matrices: Vec<_> = all
+            .iter()
+            .filter(|(_, k, _)| *k <= 5)
+            .map(|(_, _, m)| m.map(|x| mul(x, factor)))
+            .collect();
+        let mut seen = BTreeSet::new();
+        let mut first = None;
+        let mut p = [1, 0];
+        for n in 1..=12 {
+            p = mul([0, 1], p);
+            let z = add(p, [-1, 0]);
+            let m = norm(z);
+            let classes: Vec<_> = matrices
+                .iter()
+                .map(|v| v.map(|x| mul(x, conj(z)).map(|a| a.rem_euclid(m))))
+                .collect();
+            let size = classes.iter().collect::<BTreeSet<_>>().len();
+            let fingerprints = if n == 2 {
+                Some(
+                    matrices
+                        .iter()
+                        .map(|&x| axis_fingerprint(x, &points))
+                        .collect::<Vec<_>>(),
+                )
+            } else {
+                None
+            };
+            let mut new = 0;
+            for i in 0..classes.len() {
+                for j in 0..i {
+                    let equal = classes[i] == classes[j];
+                    if let Some(fp) = &fingerprints {
+                        assert_eq!(fp[i] == fp[j], equal);
+                    }
+                    if !equal && seen.insert((i, j)) {
+                        new += 1;
+                    }
+                }
+            }
+            if size == 130 && first.is_none() {
+                first = Some(n);
+            }
+            println!(
+                "{}",
+                serde_json::json!({"factor":factor,"field":n,"actions":size,"new_pairs":new,"first":first})
+            );
+        }
+    }
+}
