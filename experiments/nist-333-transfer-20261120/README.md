@@ -105,6 +105,14 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
   post-check finalizer error. The certificate imports only those expensive
   comparisons and separately recomputes every local equation, chart factor,
   rank, separator, and mutation check [pcc:unverified];
+- `artifacts/p224_basis_homomorphism.json` — exact finite destination-group
+  replay: all 23 retained classes reconstruct from only `pi(P)`, `pi(Q)`, and
+  `pi(R)`; every explicit negative uniquely matches the alternate Tian lift,
+  and basis-sign and source-coefficient mutations match neither candidate.
+  The 12,530.28-second certificate has SHA-256
+  `45ca874e689680c8ca621f09f0a451be90a09f03644a5e8a63d58670d466ddc9`.
+  This is a finite-lattice certificate, not a generic signed map
+  [pcc:unverified];
 - `artifacts/complexity_mechanism_status.json` — full-stage exponent admission
   rule and bounded primary-source screen; the accepted same-field route is
   rejected at exponent one in `p`;
@@ -125,6 +133,8 @@ Start with [report.md](report.md). The principal machine-readable outputs are:
 - `TIAN_SIGN_OBSTRUCTION_PROTOCOL.md` — frozen exact-replay contract for the
   retained localized fibers, their reducedness, and the finite orientation
   mutation control.
+- `P224_BASIS_HOMOMORPHISM_PROTOCOL.md` — frozen three-basis actual-group-law
+  reconstruction and mutation contract for the retained 23-fixture lattice.
 - `src/marking_descent_receipt.py`, `src/destination_weil_bridge.py`,
   `src/signed_divisor_lift.py`, and `src/polarized_dual_verifier.py` —
   fail-closed producer/verifier
@@ -194,6 +204,7 @@ SYMPY_GROUND_TYPES=python python src/p224_interpolation_fit.py --out artifacts/p
 SYMPY_GROUND_TYPES=python python src/p224_weight_four_polynomial_fit.py --out artifacts/p224_weight_four_polynomial_interpolation.json
 SYMPY_GROUND_TYPES=python python src/p224_symbolic_tian_graph.py --out artifacts/p224_symbolic_tian_graph.json
 SYMPY_GROUND_TYPES=python python src/p224_tian_sign_obstruction.py --progress --replay-receipt artifacts/p224_tian_sign_execution_receipt.json --local-cache-dir runs/tian-sign-obstruction/local-cache --out artifacts/p224_tian_sign_obstruction.json
+SYMPY_GROUND_TYPES=python python src/p224_basis_homomorphism.py --jobs 6 --progress --out artifacts/p224_basis_homomorphism.json
 python src/p224_point_map_status.py --out artifacts/p224_point_map_status.json
 python src/p224_frobenius_certificate.py --out artifacts/p224_frobenius_certificate.json
 python src/p224_bitangent_recovery.py --out /tmp/p224-bitangent-preflight.json

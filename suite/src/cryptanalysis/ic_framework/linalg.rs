@@ -171,8 +171,10 @@ impl RelationSolver for StructuredGauss {
                 .iter()
                 .find_map(|&(c, f)| self.row_of_pivot[c].map(|i| (i, f)));
             let Some((i, f)) = hit else { break };
-            let pivot_row = self.rows[i].clone();
-            row = sparse_sub_scaled(&row, f, &pivot_row, m, &mut self.row_ops);
+            // No clone: the subtraction only reads `self.rows[i]` and writes
+            // the disjoint field `self.row_ops`, so borrow the pivot row
+            // directly (the result is a fresh row assigned back to `row`).
+            row = sparse_sub_scaled(&row, f, &self.rows[i], m, &mut self.row_ops);
             rhs = submod(rhs, mulmod(f, self.rhs[i], m), m);
             self.row_ops += 1;
         }
@@ -204,7 +206,10 @@ impl RelationSolver for StructuredGauss {
                 Ok(k) => self.rows[i][k].1,
                 Err(_) => continue,
             };
-            let before = self.rows[i].clone();
+            // Move the old row out (O(1), no clone); the slot is overwritten
+            // with `after` at the end of this iteration, and nothing reads
+            // `self.rows[i]` in between.
+            let before = std::mem::take(&mut self.rows[i]);
             let after = sparse_sub_scaled(&before, f, &row, m, &mut self.row_ops);
             self.rhs[i] = submod(self.rhs[i], mulmod(f, rhs, m), m);
             self.row_ops += 1;

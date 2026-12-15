@@ -8,6 +8,9 @@
 //! - `icx estimate <curve>` — the generic-attack cost and the honest IC
 //!   picture for this size, with heuristics named;
 //! - `icx xedni [curve]` — audit xedni's lift domain and evidence gates;
+//! - `icx xedni-relations` — decode verified relations from supplied lifts;
+//! - `icx xedni-rank-control` — compare lift availability and relation yield;
+//! - `icx summation-gb` — compute a reduced S4 basis on an explicit grid;
 //! - `icx <curve>` — shorthand for `inspect`.
 //!
 //! `icx run` (execute the pipeline on an in-envelope curve or a same-family
@@ -18,6 +21,9 @@
 //! Every subcommand supports `--json` for a machine-readable report carrying a
 //! provenance block (binary hash, git commit, host, dispatched field backend).
 
+mod isogeny_class;
+mod summation_gb;
+
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
@@ -25,7 +31,11 @@ use clap::{Args, Parser, Subcommand};
 use serde_json::{json, Value};
 
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
-use crate::cryptanalysis::{ic_engine, xedni, xedni_lift, xedni_solver};
+use crate::cryptanalysis::{
+    ic_engine, prime_fp_m3_ir, prime_fp_trail_truth, prime_m3_pencil_ratchet, prime_m4_ratchet,
+    prime_qq_prym_relations, prime_split_graph, prime_split_graph_replay, xedni, xedni_lift,
+    xedni_solver,
+};
 
 #[derive(Parser)]
 #[command(
@@ -52,6 +62,12 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 enum Action {
+    /// Compute the reduced lex S4 basis and field counts on a shared domain.
+    SummationGb(summation_gb::SummationGbArgs),
+    /// Horizontal ℓ-isogeny class of a prime-field curve: verified
+    /// neighbours, transported instance, model census, exact yield
+    /// identity and the `ic bench --prime-curve` manifest.
+    IsogenyClass(isogeny_class::IsogenyClassArgs),
     /// Solve on an exact Certicom curve with rho, BSGS, or index calculus.
     Solve(crate::cryptanalysis::certicom_dlp_cli::SolveArgs),
     /// List catalog curves, optionally filtered by field family.
@@ -66,8 +82,28 @@ enum Action {
     XedniLift(XedniLiftArgs),
     /// Run the end-to-end JKSST + multi-prime-kernel-LLL Xedni ECDLP solver.
     XedniSolve(XedniSolveArgs),
+    /// Collect and verify source relations from supplied direct Weierstrass lifts.
+    XedniRelations(XedniRelationsArgs),
+    /// Compare bounded lift availability and exact relation yield by global rank.
+    XedniRankControl(XedniRankControlArgs),
     /// Run the index-calculus pipeline on the curve (or a same-family analogue).
     Run(RunArgs),
+    /// Run the frozen two-summand split-graph shared-elimination discriminator.
+    SplitGraph(SplitGraphArgs),
+    /// Run the preregistered fresh two-summand split-graph ablation.
+    SplitGraphFresh(SplitGraphFreshArgs),
+    /// Independently validate the frozen split-graph receipt and its replay.
+    SplitGraphVerify(SplitGraphVerifyArgs),
+    /// Run quadratic-quotient Horner-GCD split-graph, Prym pushforward, and coordinate-only DLP evaluations.
+    QqPrymRelations(prime_qq_prym_relations::QqPrymCliArgs),
+    /// Emit prime-field m3 CDCL(T) development fixtures and exhaustive F_p ground truth.
+    FpTrailTruth(prime_fp_trail_truth::FpTrailTruthArgs),
+    /// Typed canonical IR checks and seeded development-census generation for the prime-field m3 screen.
+    FpM3Ir(prime_fp_m3_ir::FpM3IrArgs),
+    /// Run complete 8-sign m=3 cubic-quotient, Boolean-offset pencil, sublinear-p setup, and DLP S ratchet.
+    M3PencilRatchet(prime_m3_pencil_ratchet::M3PencilCliArgs),
+    /// Run Stage-3 m=4 all-16-sign quartic-quotient, batch-shifted m=3, reseeded setup, and DLP ratchet.
+    M4Ratchet(prime_m4_ratchet::M4RatchetCliArgs),
     /// Solve a quadratic Boolean system with the FES kernel (CPU or GPU worker).
     Fes(FesArgs),
     /// Install `ca-icx` with `cargo install` from this source checkout.
@@ -109,6 +145,45 @@ struct UpdateArgs {
     /// Print the commands without running them.
     #[arg(long)]
     dry_run: bool,
+}
+
+#[derive(Args)]
+struct SplitGraphArgs {
+    /// Hydrated historical run directory (run-20261031T201044Z).
+    #[arg(long)]
+    run_root: PathBuf,
+    /// Frozen lane-1 protocol JSON.
+    #[arg(long)]
+    protocol: PathBuf,
+    /// Frozen seed/stream manifest JSON.
+    #[arg(long)]
+    seed_manifest: PathBuf,
+    /// Fresh raw JSON output; existing files are never overwritten.
+    #[arg(long)]
+    output: PathBuf,
+}
+
+#[derive(Args)]
+struct SplitGraphFreshArgs {
+    /// Frozen fresh-cell ablation protocol JSON.
+    #[arg(long)]
+    protocol: PathBuf,
+    /// Frozen fresh-cell seed/stream manifest JSON.
+    #[arg(long)]
+    seed_manifest: PathBuf,
+    /// Fresh raw JSON output; existing files are never overwritten.
+    #[arg(long)]
+    output: PathBuf,
+}
+
+#[derive(Args)]
+struct SplitGraphVerifyArgs {
+    /// Frozen independent replay/validation protocol JSON.
+    #[arg(long)]
+    replay_protocol: PathBuf,
+    /// Fresh validation JSON output; existing files are never overwritten.
+    #[arg(long)]
+    output: PathBuf,
 }
 
 #[derive(Args)]
@@ -224,6 +299,20 @@ struct XedniLiftArgs {
 #[derive(Args)]
 struct XedniSolveArgs {
     /// JSON file specifying the prime curve, generator, subgroup_order, target, and solver parameters.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct XedniRelationsArgs {
+    /// JSON file specifying the source curve, coordinate-only target, and supplied lifts.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct XedniRankControlArgs {
+    /// JSON file specifying global plane cubics, selected points, and search limits.
     #[arg(long)]
     input: std::path::PathBuf,
 }
@@ -457,6 +546,38 @@ fn xedni_lift_cmd(args: &XedniLiftArgs) -> Result<Value, String> {
     }))
 }
 
+fn xedni_rank_control_cmd(args: &XedniRankControlArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: xedni_solver::XedniRankControlConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = xedni_solver::run_xedni_rank_control(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "xedni-rank-control",
+        "status": "complete",
+        "scope": "descriptive global-lift box counts and bounded exact relation search; no natural-frequency, independence, or ECDLP speedup claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn xedni_relations_cmd(args: &XedniRelationsArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: xedni_solver::XedniRelationConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = xedni_solver::collect_xedni_weierstrass_relations(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "xedni-relations",
+        "status": "complete",
+        "scope": "exact relation decoding from supplied direct Weierstrass lifts; no natural-yield or ECDLP speedup claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
 fn xedni_solve_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
     let bytes =
         std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
@@ -482,6 +603,8 @@ fn round2(x: f64) -> f64 {
 
 fn display(report: &Value) {
     match report["operation"].as_str() {
+        Some("summation-gb") => summation_gb::display(report),
+        Some("isogeny-class") => isogeny_class::display(report),
         Some("solve") => crate::cryptanalysis::certicom_dlp_cli::display(report),
         Some("list") => {
             println!(
@@ -590,6 +713,30 @@ fn display(report: &Value) {
                 r["non_collinear_relations_found"],
                 r["work_over_rho"],
             );
+        }
+        Some("xedni-relations") => {
+            let r = &report["result"];
+            println!(
+                "Xedni relations: lifts={}  certified={}  source_rows={}  rank={}  verified={}  log={}",
+                r["lifts_processed"],
+                r["certified_relations_found"],
+                r["source_relations_found"],
+                r["relation_rank"],
+                r["verified"],
+                r["recovered_discrete_log"].as_str().unwrap_or("none"),
+            );
+        }
+        Some("xedni-rank-control") => {
+            for row in report["result"]["rows"].as_array().into_iter().flatten() {
+                println!(
+                    "{}: rank={}  integral_points={}  selected={}  certified_relations={}",
+                    row["label"].as_str().unwrap_or("?"),
+                    row["declared_rank"],
+                    row["integral_points_in_box"],
+                    row["selected_points"],
+                    row["certified_relations_found"],
+                );
+            }
         }
         Some("run") => {
             let r = &report["result"];
@@ -912,6 +1059,18 @@ fn update_cmd(args: &UpdateArgs) -> Result<Value, String> {
 
 fn execute(cli: &Cli) -> Result<Value, String> {
     match &cli.command {
+        Some(Action::SummationGb(a)) => summation_gb::run(a),
+        Some(Action::IsogenyClass(a)) => {
+            let report = isogeny_class::run(a)?;
+            if let Some(path) = &a.out {
+                std::fs::write(
+                    path,
+                    serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?,
+                )
+                .map_err(|e| format!("{}: {e}", path.display()))?;
+            }
+            Ok(report)
+        }
         Some(Action::Solve(a)) => crate::cryptanalysis::certicom_dlp_cli::run(a),
         Some(Action::List(a)) => list(a),
         Some(Action::Inspect(a)) => inspect(&a.curve),
@@ -919,7 +1078,28 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::Xedni(a)) => xedni_cmd(a),
         Some(Action::XedniLift(a)) => xedni_lift_cmd(a),
         Some(Action::XedniSolve(a)) => xedni_solve_cmd(a),
+        Some(Action::XedniRelations(a)) => xedni_relations_cmd(a),
+        Some(Action::XedniRankControl(a)) => xedni_rank_control_cmd(a),
         Some(Action::Run(a)) => run_cmd(a, cli.json),
+        Some(Action::SplitGraph(a)) => prime_split_graph::run_from_paths(
+            a.run_root.clone(),
+            a.protocol.clone(),
+            a.seed_manifest.clone(),
+            a.output.clone(),
+        ),
+        Some(Action::SplitGraphFresh(a)) => prime_split_graph::run_fresh_from_paths(
+            a.protocol.clone(),
+            a.seed_manifest.clone(),
+            a.output.clone(),
+        ),
+        Some(Action::SplitGraphVerify(a)) => {
+            prime_split_graph_replay::validate_from_protocol(&a.replay_protocol, &a.output)
+        }
+        Some(Action::QqPrymRelations(a)) => prime_qq_prym_relations::run_cli(a),
+        Some(Action::FpTrailTruth(a)) => prime_fp_trail_truth::run_cli(a),
+        Some(Action::FpM3Ir(a)) => prime_fp_m3_ir::run_cli(a),
+        Some(Action::M3PencilRatchet(a)) => prime_m3_pencil_ratchet::run_cli(a),
+        Some(Action::M4Ratchet(a)) => prime_m4_ratchet::run_cli(a),
         Some(Action::Fes(a)) => fes_cmd(a),
         Some(Action::Install(a)) => install_cmd(a),
         Some(Action::Update(a)) => update_cmd(a),

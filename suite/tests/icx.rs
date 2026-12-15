@@ -220,6 +220,64 @@ fn xedni_solve_cli_recovers_non_collinear_discrete_log_and_reports_rho_gap() {
 }
 
 #[test]
+fn xedni_relations_cli_exports_certified_source_rows_and_recovers_coordinate_target() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/xedni_relations_p67.json"
+    );
+    let v = run_json(&["xedni-relations", "--input", fixture]);
+    assert_eq!(v["operation"], "xedni-relations");
+    assert_eq!(v["result"]["lifts_processed"], 2);
+    assert_eq!(v["result"]["relation_rank"], 1);
+    assert_eq!(v["result"]["verified"], true);
+    assert_eq!(v["result"]["recovered_discrete_log"], "3");
+    let rows = v["result"]["relations"].as_array().expect("relation rows");
+    let target_row = rows
+        .iter()
+        .find(|row| row["scalars"] == serde_json::json!([1, -2, 1]))
+        .expect("target-bearing relation");
+    assert_eq!(target_row["generator_coefficient"], "50");
+    assert_eq!(target_row["target_coefficient"], "1");
+    assert_eq!(target_row["right_hand_side"], "3");
+    assert_eq!(target_row["independent"], true);
+    assert!(rows.iter().any(|row| row["duplicate"] == true));
+}
+
+#[test]
+fn xedni_rank_control_cli_separates_availability_from_exact_relation_yield() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/xedni_rank_control.json"
+    );
+    let v = run_json(&["xedni-rank-control", "--input", fixture]);
+    assert_eq!(v["operation"], "xedni-rank-control");
+    let rows = v["result"]["rows"].as_array().expect("rank rows");
+    assert_eq!(rows.len(), 4);
+    let counts: Vec<u64> = rows
+        .iter()
+        .map(|row| row["integral_points_in_box"].as_u64().unwrap())
+        .collect();
+    assert_eq!(counts, [3, 6, 8, 11]);
+    assert_eq!(rows[0]["rational_torsion_order"], 4);
+    assert_eq!(rows[0]["selected_point_orders"], serde_json::json!([2, 2]));
+    assert_eq!(rows[0]["certified_relations_found"], 0);
+    assert!(rows[1]["non_collinear_relations_found"].as_u64().unwrap() > 0);
+    let certificate = rows[1]["certified_relations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|relation| relation["scalars"] == serde_json::json!([1, -2, 1]))
+        .expect("known non-collinear rank-1 certificate");
+    assert_eq!(certificate["is_collinear_alias"], false);
+    assert_eq!(
+        certificate["fixed_flex_scalars"],
+        serde_json::json!([1, -2, 1])
+    );
+    assert_eq!(rows[2]["certified_relations_found"], 0);
+    assert_eq!(rows[3]["certified_relations_found"], 0);
+}
+
+#[test]
 fn aliases_resolve() {
     // NIST/SEC aliases must map to the canonical curve.
     for (alias, canonical) in [("nistp256", "p256"), ("k-163", "sect163k1")] {
@@ -353,4 +411,57 @@ fn run_with_gray_code_fes_solver() {
         "0",
     ]);
     assert_eq!(v["verified"], true, "FES-solved analogue did not verify");
+}
+
+#[test]
+fn split_graph_cli_exposes_frozen_input_contract() {
+    let help = icx().args(["split-graph", "--help"]).output().unwrap();
+    assert!(help.status.success());
+    let text = String::from_utf8_lossy(&help.stdout);
+    for flag in ["--run-root", "--protocol", "--seed-manifest", "--output"] {
+        assert!(text.contains(flag), "split-graph help lacks {flag}");
+    }
+    let missing = icx().arg("split-graph").output().unwrap();
+    assert!(!missing.status.success());
+}
+
+#[test]
+fn split_graph_fresh_and_verify_cli_expose_frozen_contracts() {
+    let fresh = icx()
+        .args(["split-graph-fresh", "--help"])
+        .output()
+        .unwrap();
+    assert!(fresh.status.success());
+    let fresh_text = String::from_utf8_lossy(&fresh.stdout);
+    for flag in ["--protocol", "--seed-manifest", "--output"] {
+        assert!(
+            fresh_text.contains(flag),
+            "split-graph-fresh help lacks {flag}"
+        );
+    }
+    assert!(!icx()
+        .arg("split-graph-fresh")
+        .output()
+        .unwrap()
+        .status
+        .success());
+
+    let verify = icx()
+        .args(["split-graph-verify", "--help"])
+        .output()
+        .unwrap();
+    assert!(verify.status.success());
+    let verify_text = String::from_utf8_lossy(&verify.stdout);
+    for flag in ["--replay-protocol", "--output"] {
+        assert!(
+            verify_text.contains(flag),
+            "split-graph-verify help lacks {flag}"
+        );
+    }
+    assert!(!icx()
+        .arg("split-graph-verify")
+        .output()
+        .unwrap()
+        .status
+        .success());
 }

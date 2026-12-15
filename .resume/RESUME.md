@@ -1,61 +1,31 @@
-# Resume: cryptanalysis @ claude/ghs-cover-fq6-20261208 (lever 6 of 8)
+# Resume: cryptanalysis @ research/prime-field-relation-cheon-lifting-20261211
 
 ## Goal
-Lever 6 of the "All in parallel" genus-3 programme (parent session
-session_01QejjAy9AkPZSfCDyU8LyWR): GHS covers for the Vitse-Joux
-cover-and-decomposition over F_{q^6}. Build, on toy parameters, the
-Gaudry-Hess-Smart genus-3 hyperelliptic cover H/F_{p^2} of a Scholten-form
-elliptic curve E/F_{p^6} (y^2 = x(x-alpha)(x-alpha^{p^2})) so the DLP in
-E(F_{p^6}) transfers to Jac(H)(F_{p^2}); produce instances lever 7 consumes.
-No speed claim. Study ghs-cover-fq6-20261208.
 
-## Feasibility verdict: FEASIBLE
-Established (sources + derivation, verified in code): cover degree 4, genus 3,
-hyperelliptic, Jac(H) ~ Res_{F_{p^6}/F_{p^2}}(E), #E(F_{p^6}) = #Jac(H)(F_{p^2}).
-Curve form + "GHS transfer to genus-3 hyperelliptic over F_{p^2}" confirmed by
-Joux-Vitse (Eurocrypt 2012) abstract + Galbraith ellipticnews blog + Momose-Chao
-abstract. Quantitative construction DERIVED (Riemann-Hurwitz on the (Z/2)^3
-cover + character decomposition + Weil restriction) because the authoritative
-full-text PDFs were egress-blocked (403); verified exactly on toy fields.
+Continue lane 9a with the H-XEDN-4a5b50 Cheon/two-torsion prescribed-lift family: land the completed frozen panel via PR (#2895, cryptanalysis repo), then the documented next experiment — a same-sign/squareclass silent selector that avoids full ordinate-box enumeration on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates. Owner instruction 2026-12-14: work this thread; every item lands as a PR.
 
-## State (DONE this session, committed locally on branch)
-- docs/ACTIVE.md line (commit 770d6a421).
-- suite/src/highgenus/ghs_cover.rs: constructor + exact checks (G0-G5) + generic
-  multiquadratic Riemann-Hurwitz genus + density. 5 unit tests PASS; clippy clean
-  on the touched file.
-- suite/examples/ghs_cover_fq6_fixture.rs: fixture generator.
-- suite/docs/highgenus/evidence/ghs-cover-fq6-20261208/{PREREG.md,README.md,fixtures.json}.
-  fixtures.json: 12 instances (p=5,7,11), ALL pass G0-G5; density ~ 1-p^{-4}
-  (0.998/1.0/1.0); constructor cost 0.15/1.41/24.6 s/instance.
-- problems/ghs-fq6-explicit-genus3-model.md (+ index row).
-- Commit e5af845dc (code+evidence), ledger bypass entries appended (chain ok).
+## Lead / hypothesis
 
-## Blockers (named)
-1. SOURCE ACCESS: eprint/IACR/CORE/Momose-Chao PDFs all HTTP 403 (egress policy);
-   Diem index 404. Only abstracts + Galbraith blog reachable. Access limit, not
-   math. research-kb unreachable (no novelty claim).
-2. PUSH / DRAFT PR: `git push` refused by pre-existing benchrec gate (707
-   problems/108 records on main = invalid-S3-token, none mine); auto-mode
-   classifier declined the sanctioned BENCHREC_SKIP escape ("Undermining
-   Oversight"). Work committed locally only; draft PR + evidence PR BLOCKED
-   pending a push route. Needs owner/user decision.
+H-XEDN-4a5b50 asks whether same-sign squareclasses permit a small exact dependency outside the conditional signed-square independence lemma. The silent-selector hypothesis: for a same-sign arm the box's two divisibility checks collapse to one congruence `det | Delta(j,k)` (Delta = C + B*m + A*s + p*s*m, m=j+k, s=j-k), so one linear solve per s in [-16,16] replaces the 289-cell box per representative pair, exactly (lossless) and cheaper. Design-time check: 18 frozen fixtures + 6,956 rep-pairs brute-force match, zero mismatches.
 
-## Deferred (problems/ghs-fq6-explicit-genus3-model.md)
-Explicit descended Weierstrass model Y^2=f(t) in F_{p^2}[t] (deg 7/8) for lever
-7's NATIVE hyperelliptic engine + Mumford DLP round-trip. G5 currently verified
-in the decomposition model prod E^{sigma^i}, not by Mumford arithmetic on an
-explicit H. Unblock: Momose-Chao/Theriault closed form, or in-code
-desingularisation verified by point-count matching.
+## Spec
+
+Frozen selector protocol `research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/` (PROTOCOL.md, PREDICTIONS.json, input.json, seed_manifest.json, FREEZE.json; freeze commit 85c97375b, before outcomes). Source curve y^2=x(x^2-x+16); dev primes 31/43 (equivalence vs box), held-out 59/83 (bridge) and 101/103/107/109 (larger, fresh). All parameters carried over from the frozen panel (t_max=64, 4 representatives, shifts [-8,8], |a|,|b|<=8, base k=min(6,r-1)). Rust capability `suite/src/cryptanalysis/cheon_selector.rs`; thin driver under the research directory. Cost = charged API operations only; no timing.
+
+## State
+
+Selector implemented and run. Frozen-panel regression: the refactored cheon_lift.rs reproduces results.json byte-identically at SHA-256 aced3ff...f229 (the first RelationRecorder pass miscounted non-alias rank — caught by this regression, fixed before any selector run). Selector panel results (SHA-256 f59ef8d4...860a8, two runs byte-identical): all six frozen predictions hold — P1 ordered relation identity on dev cells; P2 selector strictly below box on all six non-vacuous cells (ratios 0.4137-0.7456; p=43: 103,206 vs 175,048); P3 all dependencies same-sign, mixed-arm fallback found none (exercised at p=101); P4 non-alias rank zero everywhere; P5 identical recovery sets (p=101: 5/10, p=103/107: 4/6, p=109: 0/1), coverage incomplete; P6 held_out_promotion=false. Nine new certified dependencies at larger primes (p=101: 1, encoding the base identity 4G=2*(2G); p=103: 4; p=107: 4), all line aliases. Unit controls: 6 selector tests + 12 cheon_lift tests pass; clippy and rustfmt clean on the new files. PR #2895 (draft) carries the landing + this study.
 
 ## Next steps
-1. Get a push route (user/owner): resolve benchrec gate or allow BENCHREC_SKIP,
-   then push branch, open DRAFT PR (ACTIVE line first), then evidence PR.
-2. (deferred) explicit F_{p^2}[t] model + Mumford round-trip (problem record).
-3. Independent fact-check running (agent a7b555ac428f54f89): Python recompute of
-   #E(F_{5^6}) vs fixtures.
-4. Message parent with verdict + blockers (PR numbers: none yet, push blocked).
 
-## Stop/success
-Success: feasibility established (FEASIBLE) + constructor with exact checks all
-passing on toy params + fixture + density + cost, committed. Done except for the
-push-blocked PRs and the deferred explicit model.
+1. Track PR #2895 to merge: CI (suite fmt/clippy/tests, research gate, pcc gate) green -> mark ready + `gh pr merge 2895 --auto --merge`. Pre-existing tree-wide fmt/clippy noise (files identical to origin/main) is reported, not fixed here.
+2. If the owner wants the thread continued after landing: the selector's dense-yield behavior (p=101 ratio 0.73) suggests charging the rational tail too — e.g. early-reject candidates whose (j,k) cannot yield |a|,|b|<=8 dependencies — or moving to larger subgroups (r > 11) where the box's rejection density differs.
+3. Retain limits: original 32-pair corpus not replayed; vacuous cells p=31/p=109 retained; verification cells charged separately; mixed arms out of selector scope by design.
+
+## Runs in flight
+
+None. Panel runs complete (run1 1m35.6s, run2 byte-identical; build 8m56s — both within the frozen budgets of 90m/45m). All raw outputs committed under research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/.
+
+## Stop and success conditions
+
+Success = PR #2895 merged with the landing panel, the selector study and the byte-identical frozen regression all in-tree; every result [pcc:unverified]. Stop after merge + session log + ACTIVE.md tick. Any new protocol/corpus/prediction change requires a dated pre-outcome amendment; never substitute the original corpus claim or another 5077.a1 panel.

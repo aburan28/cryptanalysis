@@ -209,7 +209,7 @@ fn sub_word(w: [u8; 4]) -> [u8; 4] {
 // ── State helpers ─────────────────────────────────────────────────────────────
 
 /// AES state: 4×4 bytes, stored column-major.
-type State = [[u8; 4]; 4];
+pub(crate) type State = [[u8; 4]; 4];
 
 fn bytes_to_state(block: &[u8]) -> State {
     let mut s = [[0u8; 4]; 4];
@@ -237,6 +237,17 @@ fn add_round_key(s: &mut State, round_key: &[[u8; 4]]) {
             s[c][r] ^= round_key[c][r];
         }
     }
+}
+
+/// One full AES round — SubBytes + ShiftRows + MixColumns +
+/// AddRoundKey, the transformation `encrypt_block` iterates (the
+/// final round omits MixColumns).  Exposed for the `sym_ir` round
+/// primitive's KAT.
+pub(crate) fn aes_round(s: &mut State, round_key: &[[u8; 4]]) {
+    sub_bytes(s);
+    shift_rows(s);
+    mix_columns(s);
+    add_round_key(s, round_key);
 }
 
 // ── Forward transformations ───────────────────────────────────────────────────
@@ -313,10 +324,7 @@ pub fn encrypt_block(block: &[u8; 16], key: &AesKey) -> [u8; 16] {
     add_round_key(&mut s, &w[..4]);
 
     for round in 1..nr {
-        sub_bytes(&mut s);
-        shift_rows(&mut s);
-        mix_columns(&mut s);
-        add_round_key(&mut s, &w[round * 4..(round + 1) * 4]);
+        aes_round(&mut s, &w[round * 4..(round + 1) * 4]);
     }
 
     // Final round (no MixColumns)
