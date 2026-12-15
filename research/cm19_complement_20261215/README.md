@@ -54,3 +54,20 @@ Apply σ² to both fibre congruences. Their left-hand matrices are fixed and bot
 All map coefficients are in F7. Seventh powers permute the systems, preserve inconsistency and transport C to t³ times its coefficientwise conjugate. Every pair except (O,O) has period four because squared Frobenius negates both entries. The implementation checks disjointness, closure, full rank and every output digit. A changed constant, an omitted t in the norm and plain conjugation of C all failed on both nonzero representative witnesses. [pcc:unverified]
 
 The reduction concerns the auxiliary geometric kernel. It does not move the original scalar problem to a smaller field. The number of systems excludes matrix construction, expansion, normalization, transport and verification. Comparing 21 larger systems with 81 quartic systems by count alone would be misleading.
+
+## Matched source operation counts
+
+The [predeclared comparison](PROTOCOL.md) uses the [same test source](../../suite/tests/cm19_certificates.rs) for both arms at 0614c60e. The input is the nine-point list, including O. Both arms constructed fresh arrays of 18 fibres. The solver works over F7 with two digits per quadratic coefficient. The baseline solves every pair. The second arm includes the permutation, transport and cycle closure. The [raw output](counts-i/tests.stdout) records the repeat and the [manifest](counts-i/inputs.sha256) pins both field dependencies, the test, input and JSON library. [pcc:unverified]
+
+| Work | Systems | F7 adds | F7 multiplies | Inversions included |
+|---|---:|---:|---:|---:|
+| Setup in each arm | 0 | 23,852 | 43,306 | 18 |
+| Exhaustive total | 81 | 69,806 | 143,818 | 666 |
+| Orbit total | 21 | 36,510 | 71,222 | 186 |
+| Exhaustive repeat | 81 | 69,806 | 143,818 | 666 |
+
+Here is a separate check on the difference. Count pairs of additions and multiplications. The field primitives expand subtraction as (1,1), inversion as (0,5) and quadratic multiplication as (3,8). Eight pivots charge eight inverses and eight scalings of nine entries. Elimination below them touches 60 rows of nine entries at (1,2) per entry. Each system thus costs (540,1192) before back substitution. A consistent system adds 28 substitution steps and a norm check with 46 quadratic products, 32 quadratic additions and eight quadratic subtractions, for (246,440) extra. All nine positives including the origin pass the entire norm check. The exhaustive arm pays for 60 more systems and six more solutions. [pcc:unverified]
+
+One conjugation costs (1,3). Transport of one coefficient costs (13,35), including the three products to construct the multiplier. The eight affine input points each take one conjugation and one transport. Cycle closure transports 36 coefficients including the origin. Thus the orbit overhead is (580,1564). Subtraction gives (33296,72596) fewer operations in this model, agreeing with the two total rows. [pcc:unverified]
+
+Counts are deterministic source calls including trivial operands. The [test command](counts-i/run.sh) used one worker and [Rust 1.99.1](counts-i/rustc.txt) on a [shared CPU](counts-i/cpu.json). The host was also compiling Rust. No elapsed-time comparison or confidence interval applies. Both tables matched each other and every archived slot. The repeated baseline matched in both output and counts. Outside the boundary are field self-tests, point generation, general curve checks beyond the input equations, storage, lookups, allocation, control flow, mutation checks and the final reference comparison. This measures one certificate procedure only. It cannot establish a solver cost or compare against rho.
