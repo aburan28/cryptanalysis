@@ -2199,6 +2199,42 @@
         "ThirtyEight.misses",
         "ThirtyEight.cost"
       ]
+    },
+    "suite/research/multiset_one_miss_20261214/OneMiss.lean": {
+      "sha256": "48d8aca9c5b8466eb01a61841b70d6b7f6315526f5253a74a88cc35e302a39f7",
+      "project_inputs": {
+        "suite/research/multiset_one_miss_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_one_miss_20261214/lakefile.toml": "180d1ff6a3c6730b99f346ec84e0bb7be0878eb45b09d7db890706c1a76648b0"
+      },
+      "requested": [
+        "splitMiss",
+        "lowCount",
+        "interval"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "OneMiss.splitMiss",
+        "OneMiss.lowCount",
+        "OneMiss.interval"
+      ]
+    },
+    "suite/research/multiset_endpoint_sites_20261214/EndpointSites.lean": {
+      "sha256": "6f74e4138fca4daf9de935cce5876d29add26037941410b78bc302f18d6c79a0",
+      "project_inputs": {
+        "suite/research/multiset_endpoint_sites_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_endpoint_sites_20261214/lakefile.toml": "9e800d571c2d6a6cf7cc6a205ae7159e18fd0f2f0959de91305e87f87ce19530"
+      },
+      "requested": [
+        "exchange",
+        "forced",
+        "interior"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "EndpointSites.exchange",
+        "EndpointSites.forced",
+        "EndpointSites.interior"
+      ]
     }
   }
 }
