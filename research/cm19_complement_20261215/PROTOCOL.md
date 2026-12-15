@@ -345,3 +345,7 @@ Take all 130 representatives and four coefficient pairs (1,0), (0,1), (1,4), (11
 ## BY. Full lifts of the prescribed actions
 
 Require exact equality with (ρW,ρW+kTQ) on H² for each nonzero k modulo eleven. This fixes the entire residual matrix modulo 121, including the previously free first-column digits. Test all mixed-to-mixed depths zero through fifteen using a split cubic word and one final multiplier-eleven step by BM. Deduplicate partial products by endpoint form and full residue. Invert the early product modulo 121 to match the later product. Recompose every positive match from integral steps, verify both forms and residues, and compare the first depths with BL. If a depth is missing retain the lower bound. Same limits as AC. [pcc:unverified]
+
+## BZ. Independent lower bound and higher depths
+
+Rule out equality at the earlier BL minima by checking the complete BR set against both first-column digits. Independently try to construct witnesses for N at depths 11 through 20. Use cubic inverses via polarized adjoints and grow possible residual targets from the input side by right division. Compare to products built from the last step, with a split differing from BY where feasible. Recheck each integral witness and determine whether scalar padding by 3⁵, of cubic depth ten, proves the full depth criterion. Use the period of three modulo 121. Same limits as AC. [pcc:unverified]
