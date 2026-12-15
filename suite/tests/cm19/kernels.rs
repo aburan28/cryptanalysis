@@ -4150,8 +4150,7 @@ fn tree_endpoint(
     panic!("unreplayable pair match")
 }
 
-#[test]
-fn cm19_tail_tree() {
+fn scan_trees(catalog: std::collections::BTreeMap<Vec<ReducedMap>, TraceWord>, all: bool) {
     let powers = shift_scalars();
     let orbit = signed_orbits(powers[1]);
     let mut masks = vec![0u16; K_ORDER as usize];
@@ -4162,9 +4161,13 @@ fn cm19_tail_tree() {
     let mut old = [0; 396];
     let mut prefixes = 0u64;
     let mut tested = 0u64;
-    for (key, word) in trace_catalog() {
+    let mut hits = 0;
+    let n = catalog.len();
+    for (key, word) in catalog {
+        let start = tested;
+        let mut found = false;
         values[..4].copy_from_slice(&key);
-        for a in 0..176 {
+        'first: for a in 0..176 {
             values[4] = pair_value(&values, ops[a], &powers);
             for b in 0..275 {
                 let v = pair_value(&values, ops[b], &powers);
@@ -4189,7 +4192,15 @@ fn cm19_tail_tree() {
                             "{}",
                             serde_json::json!({"key":key,"word":word,"prefix":[ops[a],ops[b]],"values":values,"hit":hit,"prefixes":prefixes,"tested":tested})
                         );
-                        return;
+                        if !all {
+                            return;
+                        }
+                        hits += 1;
+                        for index in (0..=t).rev() {
+                            masks[ids[index]] = old[index];
+                        }
+                        found = true;
+                        break 'first;
                     }
                 }
                 for t in (275..396).rev() {
@@ -4200,14 +4211,62 @@ fn cm19_tail_tree() {
                 masks[ids[t]] = old[t];
             }
         }
+        if !found {
+            assert_eq!(tested - start, (176 * 175 / 2 + 176 * 99) * 121);
+        }
     }
-    assert_eq!(prefixes, 140 * (176 * 175 / 2 + 176 * 99));
-    assert_eq!(tested, prefixes * 121);
     assert!(masks.iter().all(|&x| x == 0));
     println!(
         "{}",
-        serde_json::json!({"prefixes":prefixes,"tested":tested,"hit":false})
+        serde_json::json!({"keys":n,"prefixes":prefixes,"tested":tested,"hits":hits})
     );
+    assert!(all, "DB control missed");
+}
+
+#[test]
+fn cm19_tail_tree() {
+    scan_trees(trace_catalog(), false);
+}
+
+fn ten_keys() -> std::collections::BTreeMap<Vec<ReducedMap>, TraceWord> {
+    let powers = shift_scalars();
+    let mut catalog = std::collections::BTreeMap::new();
+    let mut words = 0;
+    let mut schedules = 0;
+    for w in comparison_words() {
+        let mut count = 0;
+        for code in 0..11usize.pow(5) {
+            let mut r = [0; 6];
+            r[1..].copy_from_slice(&rotations_five(code));
+            let cost = trace_shift_cost(w, r);
+            assert!(cost >= 10);
+            count += usize::from(cost == 10);
+        }
+        if count == 0 {
+            continue;
+        }
+        schedules += count;
+        words += 1;
+        let mut v = [[1; 2]; 5];
+        for (i, &op) in w[..4].iter().enumerate() {
+            v[i + 1] = pair_value(&v, op, &powers);
+        }
+        let mut key: Vec<_> = v.map(|x| canonical_stable(x, &powers)).to_vec();
+        key.sort_unstable();
+        key.dedup();
+        assert_eq!(key.len(), 4);
+        catalog.entry(key).or_insert(w);
+    }
+    assert!(!catalog.is_empty());
+    println!(
+        "{}",
+        serde_json::json!({"words":words,"schedules":schedules,"ten_keys":catalog.len()})
+    );
+    catalog
+}
+#[test]
+fn cm19_tree_ten() {
+    scan_trees(ten_keys(), true);
 }
 
 const TREE_KEY: [ReducedMap; 4] = [[1, 1], [38899, 5], [249318, 3], [1221577, 9]];
