@@ -3107,3 +3107,97 @@ fn cm19_sparse_projection() {
         println!("{}", serde_json::json!({"lift":j,"best":best}));
     }
 }
+
+const RHO_SEED: Digits11 = [1, 5, 5, 3, 1, -1, -3, -5, -7, -9, -11];
+
+fn carry_search(
+    i: usize,
+    remaining: i64,
+    bound: i64,
+    c: &mut Digits11,
+    d: &mut Digits11,
+    hits: &mut Vec<Digits11>,
+) {
+    if i == 11 {
+        hits.push(*d);
+        return;
+    }
+    let base = RHO_SEED[i] + 3 * c[(i + 10) % 11] + c[(i + 9) % 11];
+    let lo = if i >= 9 {
+        c[i]
+    } else {
+        (-bound).max(-(remaining + base).div_euclid(7))
+    };
+    let hi = if i >= 9 {
+        c[i]
+    } else {
+        bound.min((remaining - base).div_euclid(7))
+    };
+    for t in lo..=hi {
+        c[i] = t;
+        d[i] = base + 7 * t;
+        let left = remaining - d[i].abs();
+        if left >= 0 {
+            carry_search(i + 1, left, bound, c, d, hits);
+        }
+    }
+}
+
+fn minimum_lift_digits() -> Vec<Digits11> {
+    use std::collections::BTreeSet;
+    let trace = frobenius_value([1; 11]);
+    let rho = [9070, 776];
+    assert_eq!(frobenius_value(RHO_SEED), add(rho, mul([-11, 0], trace)));
+    let z = mul([-1, 1], trace);
+    let mut hits = Vec::new();
+    for budget in 12..=30i64 {
+        let bound = (budget + 11) / 3;
+        let mut c = [0; 11];
+        for x in -bound..=bound {
+            for y in -bound..=bound {
+                c[9] = x;
+                c[10] = y;
+                carry_search(0, budget, bound, &mut c, &mut [0; 11], &mut hits);
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"budget":budget,"bound":bound,"hits":hits.len()})
+        );
+        if !hits.is_empty() {
+            assert!(budget > 12);
+            let mut distinct = BTreeSet::new();
+            for &v in &hits {
+                assert_eq!(signed_weight(v), budget);
+                for i in 0..11 {
+                    let mut rotated = v;
+                    rotated.rotate_right(i);
+                    assert!(distinct.insert(rotated));
+                    let diff = add(
+                        frobenius_value(rotated),
+                        add([-9070, -776], mul([-(((2 * i) % 11) as i64), 0], trace)),
+                    );
+                    let q = mul(diff, conj(z)).map(|x| x / norm(z));
+                    assert_eq!(mul(q, z), diff);
+                }
+            }
+            break;
+        }
+    }
+    hits
+}
+
+#[test]
+fn cm19_cyclic_carries() {
+    let hits = minimum_lift_digits();
+    let mut summary = std::collections::BTreeMap::new();
+    for v in &hits {
+        let support = v.iter().filter(|&&x| x != 0).count();
+        let height = v.iter().map(|x| x.abs()).max().unwrap();
+        *summary.entry((support, height)).or_insert(0) += 1;
+    }
+    println!(
+        "{}",
+        serde_json::json!({"summary":summary.into_iter().collect::<Vec<_>>(),"first":hits.first(),"last":hits.last()})
+    );
+}
