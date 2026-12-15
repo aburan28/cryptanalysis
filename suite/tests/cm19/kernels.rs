@@ -5082,3 +5082,68 @@ fn cm19_polar_trace_pair() {
     );
     super::eleven::polar_trace_pair(&blocks);
 }
+
+fn minimum_depth(v: i64) -> u32 {
+    [0, 14, 11, 15, 13, 12, 12, 13, 15, 11, 14][v as usize]
+}
+fn invertible_digit(v: i64) -> i64 {
+    (1..11).find(|u| u * v % 11 == 1).unwrap()
+}
+fn verify_mixed(m: Block, h: i64) {
+    let adj = [conj(m[0]), conj(m[2]), conj(m[1]), conj(m[3])];
+    let g = [[3, 0], [2, 1], [-1, -1], [2, 0]];
+    assert_eq!(
+        compose_order(compose_order(adj, g), m),
+        g.map(|x| x.map(|v| v * h))
+    );
+}
+#[test]
+fn cm19_bridge_minimum() {
+    let norms = norm_buckets(9 * 729);
+    let mut counts = [0u64; 2];
+    let mut first = [None; 2];
+    let mut best = [None; 2];
+    let mut tested = 0u64;
+    for h in 1..=729 {
+        let mut bins: [Vec<Vector>; 121] = std::array::from_fn(|_| Vec::new());
+        for [b, d] in completed_shell(&norms, true, 2 * h) {
+            let u = (b[0] + 23 * b[1]).rem_euclid(121);
+            if u % 11 != 0 {
+                bins[u as usize].push([b, d]);
+            }
+        }
+        for [a, c] in completed_shell(&norms, true, 3 * h) {
+            let key = (-a[0] - 23 * a[1]).rem_euclid(121);
+            for &[b, d] in &bins[key as usize] {
+                tested += 1;
+                let t = (c[0] + c[1] + d[0] + d[1]).rem_euclid(11);
+                if t == 0 || inner(true, [a, c], [b, d]) != [2 * h, h] {
+                    continue;
+                }
+                let m = [a, b, c, d];
+                let sep = bridge_check(m, h);
+                verify_mixed(m, h);
+                let k = invertible_digit(key);
+                let l = invertible_digit(t);
+                assert_eq!(linked_transfers(k, l, residue_matrix(m)), [0, 11, 11, 11]);
+                let score = h * 3i64.pow(minimum_depth(k) + minimum_depth(l) - 22);
+                for i in 0..=usize::from(sep) {
+                    counts[i] += 1;
+                    let candidate = (score, h, k, l, m);
+                    first[i].get_or_insert(candidate);
+                    if best[i].is_none_or(|v| candidate < v) {
+                        best[i] = Some(candidate);
+                    }
+                }
+            }
+        }
+    }
+    for entry in best.into_iter().flatten() {
+        assert!(entry.0 <= 729);
+    }
+    assert!(best.iter().all(Option::is_some));
+    println!(
+        "{}",
+        serde_json::json!({"tested":tested,"counts":counts,"first":first,"best":best})
+    );
+}
