@@ -54,21 +54,24 @@ within the A/A noise band (median 7.0%, p90 11.2%, max 17.1%); no clean wall spe
 Fallback rate 0.0004. P3-P7 hold; P2 miss (IC-inv 0.662 vs [0.20,0.45], diluted by fixed
 non-addition inversions). Independent fact-check subagent launched 2026-12-09.
 
-REMAINING (held, not blocked technically): branch push + DRAFT PR, then mark PR ready. Held per
-parent standing instruction "do not push; parent will message when allowed". The active pre-push
-hook is tools/prepush_research_gate.py (parity + PCC-claim rules only, NOT benchrec; no PCC claims
-added here, so it would pass); core.hooksPath unset and no .git/hooks/pre-push installed. So a plain
-push is not technically gated by benchrec here -- the hold is the parent's coordination choice.
+PUSHED & PR OPEN (2026-12-15): owner approved the push in-session via AskUserQuestion (honest framing:
+pre-push benchrec hook fails on 706 pre-existing problems in 109 unrelated records, none mine; my
+record closed/complete; BENCHREC_SKIP skips rather than satisfies the gate). Sequence done exactly as
+the orchestrator specified: pushed ACTIVE-line commit b42e46ee1 -> opened DRAFT PR #2935 -> pushed the
+remaining commits -> ticked docs/ACTIVE.md -> marked PR #2935 READY. Each BENCHREC_SKIP reason stated
+the real situation; no --no-verify, no hook/settings edits. Subscribed to #2935 activity; tracking to
+merge. Branch head at ready: 2297a36d5. PR body carries ## Run report (configured claude-fable-5-2 /
+served claude-opus-4-8; thinking unresolved; run-hash fallback sha256(model|thinking|session|branch)[:16]
+= opus d0ca8534bebfb8aa / fable c7738b70619d6693; session + head commit).
 
 ## Next steps
-1. WAIT for parent go-ahead on push. On go: git push -u origin claude/hec-explicit-add-20261208;
-   open DRAFT PR (headings of .github/pull_request_template.md + ## Run report: Model configured
-   claude-fable-5-2 / served claude-opus-4-8, run hash per effort, session, head commit 6463490f);
-   tick the docs/ACTIVE.md line; mark PR ready; subscribe_pr_activity and track to merge.
-2. If fact-check reports a discrepancy, fix README/metrics and re-commit before the push.
+1. Track PR #2935 to merge: fix any CI failure my change causes, merge once green. Per orchestrator,
+   store/artifacts/pcc-gate/research-gate pass despite the invalid S3 token; `records` may cancel
+   (non-required). The local pre-push hook is the only hard wall and is already handled.
+2. On merge, report to parent session_01QejjAy9AkPZSfCDyU8LyWR.
 
 ## Runs in flight
-Independent fact-check subagent (recomputes tables A-E from raw JSONs). Measured grid DONE.
+None. Measured grid + A/A replay DONE; independent fact-check DONE (2 presentation corrections applied).
 
 ## Stop and success conditions
 Success achieved and recorded: E0 substantive identity holds; H1 counted-op improvement holds and is
