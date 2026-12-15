@@ -4506,3 +4506,71 @@ fn cm19_primary_idempotent() {
     );
     super::eleven::primary_panels();
 }
+
+fn centered_mod(x: i64, n: i64) -> i64 {
+    (x + n / 2).rem_euclid(n) - n / 2
+}
+
+fn two_term_minimum(y: i64, t: i64, n: i64) -> (i64, i64, i64) {
+    let mut best = (y.abs(), y, 0);
+    let mut k = 1;
+    while k < best.0 {
+        for b in [k, -k] {
+            let a = centered_mod(y - b * t, n);
+            best = best.min((a.abs() + k, a, b));
+        }
+        k += 1;
+    }
+    best
+}
+
+#[test]
+fn cm19_two_conjugate_split() {
+    let n = 121 * K_ORDER;
+    let small = shift_scalars();
+    let lambda = (0..121)
+        .map(|k| small[1] + k * K_ORDER)
+        .find(|x| x % 121 == 23)
+        .unwrap();
+    assert_eq!((lambda * lambda + 3 * lambda + 7) % n, 0);
+    let mut z = 1;
+    let powers: [i64; 11] = std::array::from_fn(|_| {
+        let t = z;
+        z = z * lambda % n;
+        t
+    });
+    assert_eq!(z, 1);
+    let mut bounds = Vec::new();
+    for target in [K_ORDER, 1 - K_ORDER] {
+        let mut row = Vec::new();
+        for i in 0..11 {
+            let y = centered_mod(target * powers[(11 - i) % 11], n);
+            for j in i + 1..11 {
+                let (w, a, b) = two_term_minimum(y, powers[j - i], n);
+                assert_eq!((a * powers[i] + b * powers[j] - target).rem_euclid(n), 0);
+                assert_eq!(
+                    (a * small[i] + b * small[j] - target).rem_euclid(K_ORDER),
+                    0
+                );
+                let primary = |k: usize| (0..k).fold(1i64, |x, _| 23 * x % 121);
+                assert_eq!(
+                    (a * primary(i) + b * primary(j) - target).rem_euclid(121),
+                    0
+                );
+                row.push((w, i, j, a, b));
+            }
+        }
+        assert_eq!(row.len(), 55);
+        row.sort_unstable();
+        let bound = (row[0].0 - 1).ilog2() + 1;
+        bounds.push(bound);
+        println!(
+            "{}",
+            serde_json::json!({"lambda":lambda,"target":target,"bound":bound,"pairs":row})
+        );
+    }
+    println!(
+        "{}",
+        serde_json::json!({"joint":bounds.iter().min().unwrap()+1})
+    );
+}
