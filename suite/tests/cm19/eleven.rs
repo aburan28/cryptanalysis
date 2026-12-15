@@ -637,3 +637,72 @@ fn cm19_extension_quotient() {
         }
     }
 }
+
+#[test]
+fn cm19_normalization_degree() {
+    use super::elliptic_a::{add_base, mul_base, points};
+    let ps = points();
+    let [x, y, inv] = quotient(16_341_293);
+    assert_eq!(inv, 2);
+    let mut cheaper = 0;
+    for residue in 1..11 {
+        let mut by_norm = Vec::new();
+        let mut by_matrix = Vec::new();
+        for b in -2i64..=2 {
+            for a in -8i64..=8 {
+                let norm = a * a - 3 * a * b + 7 * b * b;
+                assert_eq!(4 * norm, (2 * a - 3 * b).pow(2) + 19 * b * b);
+                if norm <= 25 && (a + b).rem_euclid(11) == residue {
+                    by_norm.push((norm, a, b));
+                }
+            }
+        }
+        for a in -25i64..=25 {
+            for b in -25i64..=25 {
+                let [m, n, r, s] = [a, -7 * b, b, a - 3 * b];
+                let degree = m * s - n * r;
+                if (m + r).rem_euclid(11) != residue {
+                    continue;
+                }
+                if degree <= 25 {
+                    by_matrix.push((degree, a, b));
+                }
+                if degree < 4 {
+                    cheaper += 1;
+                    for &p in &ps {
+                        let q = mul_base(p, ((x + y) % 11) as usize);
+                        let z = add_base(
+                            mul_base(q, a.rem_euclid(11) as usize),
+                            mul_base(q, b.rem_euclid(11) as usize),
+                        );
+                        assert_eq!(z == p, p.is_none());
+                    }
+                }
+            }
+        }
+        by_norm.sort();
+        by_matrix.sort();
+        assert_eq!(by_norm, by_matrix);
+        let (minimum, a, b) = by_norm[0];
+        let normalizer = (1..11).find(|t| t * residue % 11 == 1).unwrap();
+        for &p in &ps {
+            let q = mul_base(p, normalizer as usize);
+            assert_eq!(
+                add_base(
+                    mul_base(q, a.rem_euclid(11) as usize),
+                    mul_base(q, b.rem_euclid(11) as usize)
+                ),
+                p
+            );
+        }
+        if residue == inv {
+            assert_eq!(minimum, 4);
+            assert_eq!(minimum * (x * x - 3 * x * y + 7 * y * y), 65_365_172);
+        }
+        println!(
+            "{}",
+            json!({"residue":residue,"minimum":minimum,"a":a,"b":b,"integer":residue.min(11-residue).pow(2)})
+        );
+    }
+    assert_eq!(cheaper, 2);
+}
