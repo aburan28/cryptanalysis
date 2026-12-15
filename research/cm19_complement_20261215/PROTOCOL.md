@@ -385,3 +385,7 @@ Take the six degree-eleven actions and the first diameter-six word in breadth-fi
 ## CI. Short shared addition programs
 
 Work in the eleven-element coefficient field with two input points. Allow unlimited storage, free negation and one new sum or difference per step, including doubling. Breadth-first enumerate sets of nonzero coefficient vectors up to sign through depth six or full coverage. Deduplicate sets, retain reproducible predecessor programs and test all 1,320 determinant-one targets for simultaneous availability of both rows. Check witnesses by replay. Record minimum lengths or lower bounds, explicitly including the seven CH split matrices. Cap at two million states. The abstract model excludes the cost of signs and exceptional additions. Same limits as AC. [pcc:unverified]
+
+## CJ. Actual costs with shared sums
+
+Use the first CI programs without selecting for exceptional cases. Check all 1,320 matrices on all 121 elliptic pairs against independent centered rows. For the seven CH targets reproduce direct full class costs, compare with a shared-program arm and check output divisor equality. Charge signs explicitly via base subtraction, repeat the seven full costs and count strict multiplication wins, ties and losses across all matrices on elliptic pairs. Separate class generation from arithmetic and exclude integer program search as fixed setup. Same limits as AC. [pcc:unverified]
