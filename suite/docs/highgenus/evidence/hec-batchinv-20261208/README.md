@@ -17,10 +17,13 @@ flag `--batch-inv`, branch `claude/hec-batch-inv-20261208`. [pcc:unverified]
   The `docs/ACTIVE.md` line was written and committed locally, but the required
   `git push` + draft PR could not be done: every `git push` triggers
   `.claude/hooks/benchrec-hook.sh`, which refuses the push while
-  `python3 tools/benchrec.py gate` fails, and the gate fails on ~700–1187
-  pre-existing record problems on `main` (the invalid-S3-token condition; none
-  of them introduced by this branch, none fixable here without touching other
-  sessions' records). The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
+  `python3 tools/benchrec.py gate` fails, and the gate fails on pre-existing
+  record problems on `main` (the invalid-S3-token condition; none of them
+  introduced by this branch, none fixable here without touching other sessions'
+  records). Measured here: **707 problems across 108 records on tree
+  `6d0e9f3a3`** (2026-12-08). That count is tree-dependent and rises as branches
+  land — another session measured 2,077 across 158 records on `8f2b375f9` — so
+  it is only meaningful with the commit it was measured on. The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
   was denied by the auto-mode classifier as "Undermining Oversight." The
   checkpoint S3 route is also unavailable here (no `aws` CLI, no upload token).
   Per the parent session's direction, the skip was NOT retried and no alternate
