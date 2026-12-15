@@ -1621,3 +1621,89 @@ fn cm19_action_cost() {
     assert_eq!(cases.len(), 130);
     super::eleven::measure_complete_actions(&cases);
 }
+
+type LiftSet = std::collections::BTreeMap<(bool, [i64; 4]), Vec<usize>>;
+
+fn prod121([a, b, c, d]: [i64; 4], [x, y, z, w]: [i64; 4]) -> [i64; 4] {
+    [a * x + b * z, a * y + b * w, c * x + d * z, c * y + d * w].map(|n| n.rem_euclid(121))
+}
+
+fn extend_lifts(layer: &LiftSet, steps: &[Transition], early: bool) -> LiftSet {
+    let mut out = LiftSet::new();
+    for (&(form, m), path) in layer {
+        for (i, t) in steps.iter().enumerate() {
+            let v = residue_matrix(t.entries);
+            let key = if early && t.src == form {
+                (t.dst, prod121(v, m))
+            } else if !early && t.dst == form {
+                (t.src, prod121(m, v))
+            } else {
+                continue;
+            };
+            out.entry(key).or_insert_with(|| {
+                let mut word = path.clone();
+                if early {
+                    word.push(i);
+                } else {
+                    word.insert(0, i);
+                }
+                word
+            });
+        }
+    }
+    out
+}
+
+#[test]
+fn cm19_full_lifts() {
+    let mut steps = transitions_at(3);
+    let n = steps.len();
+    steps.extend(transitions_at(11));
+    let mut early = LiftSet::from([((true, [1, 0, 0, 1]), vec![])]);
+    let mut late = LiftSet::new();
+    for (i, t) in steps.iter().enumerate().skip(n) {
+        if t.dst {
+            late.entry((t.src, residue_matrix(t.entries)))
+                .or_insert(vec![i]);
+        }
+    }
+    let mut first = [None; 10];
+    for depth in 0..=15u32 {
+        if depth % 2 == 1 {
+            early = extend_lifts(&early, &steps[..n], true);
+        } else if depth > 0 {
+            late = extend_lifts(&late, &steps[..n], false);
+        }
+        let mut hits = Vec::new();
+        let h = 3_i64.pow(depth) % 11;
+        for k in 1..=10i64 {
+            if ![h, 11 - h].contains(&(4 * k % 11)) {
+                continue;
+            }
+            let want = [2, 0, 2, 22 * k % 121];
+            for (&(form, m @ [a, b, c, d]), path) in &early {
+                let det = a * d - b * c;
+                let u = (1..121).find(|j| (j * det).rem_euclid(121) == 1).unwrap();
+                let inv = [d, -b, -c, a].map(|v| (v * u).rem_euclid(121));
+                assert_eq!(prod121(inv, m), [1, 0, 0, 1]);
+                if let Some(rest) = late.get(&(form, prod121(want, inv))) {
+                    let mut word = path.clone();
+                    word.extend_from_slice(rest);
+                    assert_eq!(word.len(), depth as usize + 1);
+                    replay_polar(&steps, &word, n, k);
+                    let product = word
+                        .iter()
+                        .fold(ONE, |v, &i| compose_order(steps[i].entries, v));
+                    assert_eq!(residue_matrix(product), want);
+                    first[k as usize - 1].get_or_insert(depth);
+                    hits.push(k);
+                    break;
+                }
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"depth":depth,"early":early.len(),"late":late.len(),"hits":hits,"first":first})
+        );
+    }
+}
