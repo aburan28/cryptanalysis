@@ -244,3 +244,5 @@ For sharpness put C=A₀−A₁. Direct multiplication gives A₀ C A₁=3C and 
     A₀ᵐ C A₁^(m−2) = 3ᵐ ((2,−1),(−5,2)).
 
 This vanishes at precision m and survives at m+1. At m=1 use 00 versus 10, with difference A₀ C divisible by three but not nine. Appending the same steps gives collisions at every longer length. Thus for n≥2 the least sufficient exponent is ceil((n+2)/2). This shows exactly how much geometric information a prescribed torsion test can certify in this family. It gives no scalar solver. [pcc:unverified]
+
+The [boundary enumeration](precision-u/tests.stdout) tested every word through the first collision for m=1,…,9. At m=9 the first sixteen levels were injective. The 131,072 length-17 words gave 130,560 distinct actions. Both basis columns matched a separate modular recurrence. For m=1 all 81 pairs of archived quartic torsion inputs gave equal results under 00 and 10. These are exact geometric torsion controls. They do not imply any reduction in scalar recovery cost. [pcc:unverified]
