@@ -958,3 +958,17 @@ Build the Sparse projection report from reports with two passes of pdflatex on r
 A putative six-addition solution uses every step by CP. Its final sum uses the fifth value. If the fifth value does not use the fourth, the fourth must occur directly in the final sum, since otherwise it is unused. The output is then a signed shifted sum of the fourth value and two earlier ones. Distribute the outer shift and sign, combine the fourth with one of those earlier ones first, then add the other. This preserves the output and puts both final steps in predecessor-consuming form. Any zero step after this change would contradict CP. [pcc:unverified]
 
 With m stored values there are 11m normalized self choices and 22 per unordered distinct pair, giving 11m² in all. [CQ](cq/tests.stdout) at 24054a87d enumerated 8,433,216 four-step prefixes and 834,888,384 extensions using the latest value. The orbit table checked every nonzero complementary scalar under rotation and sign. Two operands can cancel there only when their signed orbit labels agree up to sign, with zero placed in its own orbit. All matches were checked for the rational condition and actual cancellation, including self sums. None succeed. The lower bound is seven in this model. [pcc:unverified]
+
+## CR. Seven additions suffice
+
+The [deterministic sample](cr/tests.stdout) at 0ab47f6407 compares 363,000,000 six-step prefixes with signed shift orbits and records 18 successful words, including repeats of the same expression. The selected word for lift zero starts with X₀=P and computes [pcc:unverified]
+
+    X₁ = X₀ + π³X₀
+    X₂ = X₁ − π²X₁
+    X₃ = X₂ + X₁
+    X₄ = X₃ − πX₀
+    X₅ = X₄ − π²X₃
+    X₆ = X₅ − πX₄
+    X₇ = X₆ − π²X₅.
+
+Return −X₇. The expansion (−2,3,4,−4,−2,5,0,−4,0,1,0) agrees with 2U on H by exact division. This proves the seven-addition upper bound without relying on sampling coverage. CQ gives the matching lower bound. All other lifts can be obtained by a final shift. The word uses eleven applications of π and six signs if evaluated literally. Neither count is proved minimal. The expanded weight is 25, so minimum addition count does not require minimum signed weight. [pcc:unverified]

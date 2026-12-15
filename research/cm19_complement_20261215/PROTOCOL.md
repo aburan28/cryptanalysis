@@ -421,3 +421,7 @@ Enumerate four arbitrary normalized additions. By minimality the final addition 
 ## CR. Construct a matching upper bound
 
 Use the normalized full-depth five-step space of CP in a fixed arithmetic progression starting at index 0 with increment 104729 modulo 152193195. For at most three million sampled prefixes try every normalized predecessor-consuming sixth addition. Use signed orbit labels to recover a possible final addition as in CQ. Stop after 32 valid words or the stated cap. Verify each successful word by expanding its cyclic coefficients and checking exact full-group divisibility and rationality. Report the shortest total shift count among sampled words, breaking ties by negative signs and then word order. This is a construction only. A miss gives no stronger lower bound. Same limits as AC. [pcc:unverified]
+
+## CS. Literal seven-addition replay
+
+Use CR's selected word exactly. Check its unreduced order element, the output of every step on actual points by an independent oracle, membership and the final primary coefficient. On the AE fresh panel compare direct word and trace-first word against the earlier direct quotient and trace-first quotient with identical setup, rejection, coordinate check and fixture. Keep Frobenius by seventh powers and charge signs. Do not reuse shifts between the trace and word for this first comparison. Report accepted and rejected field counters separately, repeat for determinism, and account for oracle costs separately. Same limits as AC. [pcc:unverified]
