@@ -1,0 +1,74 @@
+{
+  "branch": "research/s4-grid-blocks-20261212",
+  "closed_utc": "2026-12-13T03:03:18+00:00",
+  "commands": [
+    {
+      "argv": [
+        "suite/research/s4_grid_blocks_20261212/verify.sh",
+        "--record"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-13T02:51:43+00:00",
+      "wall_s": 681.606
+    }
+  ],
+  "commit": "f0868c394db5adc5c0169cd8b890d66364ca246d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-13T02:51:42+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261213T0251Z-s4-grid-blocks",
+  "metrics": [
+    {
+      "baseline": 20159322.0,
+      "better": "lower",
+      "n": 1,
+      "name": "blocks_add_mul",
+      "note": "Degree blocks at intermediate rank over F101 width 20 with construction, scan and output.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 51198190.0
+    }
+  ],
+  "problem": "kernel:s4-grid-interior-fp101-w20",
+  "raw": [
+    {
+      "bytes": 6187,
+      "path": "suite/research/s4_grid_blocks_20261212/results.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/22/229a41784978014a3b7ab97402ada20851d7201c9be7abf61b267cae6f4522bd",
+      "sha256": "229a41784978014a3b7ab97402ada20851d7201c9be7abf61b267cae6f4522bd",
+      "uploaded": false
+    },
+    {
+      "bytes": 38239,
+      "path": "suite/research/s4_grid_blocks_20261212/stages.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ac/ac282894c406ab832c0554a40b28f2130590eea0689e6d779389009e7578ea56",
+      "sha256": "ac282894c406ab832c0554a40b28f2130590eea0689e6d779389009e7578ea56",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/research/s4_grid_blocks_20261212/report.pdf",
+    "png": [],
+    "svg": [
+      "suite/research/s4_grid_blocks_20261212/report.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "s4-grid-blocks",
+  "status": "measured",
+  "summary": "The Rust degree blocks reproduce 38 complete bases. The fixed selection rule lowers counts on all 14 maximal inputs and increases counts on seven positive-defect inputs. The general block arm regresses on interior width 20 by a factor of 2.54. [pcc:unverified]",
+  "validation": null
+}

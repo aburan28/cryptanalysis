@@ -2551,3 +2551,34 @@ fn binary_fast_walk_resumes_from_a_relation_file() {
         v["index_calculus"]["recovered"]
     );
 }
+
+#[test]
+fn folded_relation_target_shrinks_rows_and_solves_the_same_picard_instance() {
+    let common = [
+        "run", "--model", "picard", "--source", "jacobi", "--n-bits", "21,56",
+        "--seed", "1",
+    ];
+    let (code, baseline) = hec(&common);
+    assert_eq!(code, Some(0), "{baseline:#}");
+    solved(&baseline);
+    let mut folded = common.to_vec();
+    folded.push("--fold-relations");
+    let (code, reduced) = hec(&folded);
+    assert_eq!(code, Some(0), "{reduced:#}");
+    solved(&reduced);
+    assert_eq!(reduced["group"]["n"], baseline["group"]["n"]);
+    assert_eq!(reduced["instance"], baseline["instance"]);
+    let reduced_cols = reduced["linear_algebra"]["stats"]["columns_in"].as_u64().unwrap();
+    let baseline_cols = baseline["linear_algebra"]["stats"]["columns_in"].as_u64().unwrap();
+    assert!(reduced_cols > 0 && reduced_cols <= baseline_cols);
+    assert!(
+        reduced["relations"]["total"].as_u64().unwrap()
+            < baseline["relations"]["total"].as_u64().unwrap(),
+        "baseline={} reduced={}",
+        baseline["relations"]["total"],
+        reduced["relations"]["total"]
+    );
+    assert_eq!(
+        reduced["index_calculus"]["recovered"], baseline["index_calculus"]["recovered"]
+    );
+}

@@ -7,6 +7,7 @@ directory per paper.
 |---|---|---|
 | [`ecdlp-constant/`](ecdlp-constant/) | The Constant in Front of √n: Measured Pollard Rho, ECC2K-130 Arithmetic, and Index Calculus over Prime Fields | research draft, anonymized, not submitted |
 | [`frobenius-orbits/`](frobenius-orbits/) | Efficient Signed-Frobenius Orbit Canonicalization and Phase-Aware Representations for Elliptic-Curve Index Calculus | research draft, anonymized, not submitted |
+| [`genus3-cover-obstruction/`](genus3-cover-obstruction/) | Genus-3 Covers Do Not Beat Pollard Rho for Prime-Field ECDLP | research draft, anonymized, not submitted |
 
 Conventions shared by every paper here and by the sibling repositories
 (`aburan28/cryptanalysis`, `aburan28/crypto`, `aburan28/crypto-autoresearcher`,

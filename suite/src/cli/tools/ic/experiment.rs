@@ -1216,6 +1216,7 @@ pub fn run(args: RunArgs, quiet: bool) -> Result<Value, String> {
             "independent_relations":r.independent_relations,"dependent_relations":r.dependent_relations,
             "inconsistent_relations":r.inconsistent_relations,"verification_failures":r.verification_failures,
             "trials":r.trials,"batches":r.relation_batches,"pair_table_entries":r.pair_table_entries,
+            "mu4_fast_attempts":r.mu4_fast_attempts,"mu4_fallback_attempts":r.mu4_fallback_attempts,
             "algebra_cache_current_thread":crate::cryptanalysis::algebra_cache::stats(),
             "f4_reductions":r.reductions,
             "f4_word_ops":crate::cryptanalysis::koblitz_groebner::f4_profile().word_ops,"sat_calls":r.sat_calls,"sat_unknowns":r.sat_unknowns,"sat_invalid_models":r.sat_invalid_models,

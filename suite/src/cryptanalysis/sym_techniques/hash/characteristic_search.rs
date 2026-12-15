@@ -259,7 +259,8 @@ pub enum WordKind {
 }
 
 const AUX_PER_STEP: usize = 4;
-const AUX_KINDS: [WordKind; AUX_PER_STEP] = [WordKind::S0, WordKind::S1, WordKind::Mj, WordKind::Ch];
+const AUX_KINDS: [WordKind; AUX_PER_STEP] =
+    [WordKind::S0, WordKind::S1, WordKind::Mj, WordKind::Ch];
 
 #[derive(Clone, Copy, Debug)]
 enum Shift {
@@ -293,12 +294,26 @@ impl BoolFn {
 #[derive(Clone, Debug)]
 enum Con {
     /// `out[i] = src[i+s0] ^ src[i+s1] ^ src[i+s2]` (rotations or shifts).
-    Xor3 { src: usize, sh: [Shift; 3], out: usize },
+    Xor3 {
+        src: usize,
+        sh: [Shift; 3],
+        out: usize,
+    },
     /// `out[i] = f(x[i], y[i], z[i])`.
-    Bool3 { f: BoolFn, x: usize, y: usize, z: usize, out: usize },
+    Bool3 {
+        f: BoolFn,
+        x: usize,
+        y: usize,
+        z: usize,
+        out: usize,
+    },
     /// `out = sum(ops) + konst` modulo `2^w`; an operand `(id, true)` is
     /// the complement `~id`.
-    Add { ops: Vec<(usize, bool)>, konst: u64, out: usize },
+    Add {
+        ops: Vec<(usize, bool)>,
+        konst: u64,
+        out: usize,
+    },
 }
 
 impl Con {
@@ -376,12 +391,38 @@ impl Model {
             let s1 = Self::aux(n, t, 1);
             let mj = Self::aux(n, t, 2);
             let chw = Self::aux(n, t, 3);
-            cons.push(Con::Xor3 { src: a(1), sh: rot3(p.big0), out: s0 });
-            cons.push(Con::Xor3 { src: e(1), sh: rot3(p.big1), out: s1 });
-            cons.push(Con::Bool3 { f: BoolFn::Maj, x: a(1), y: a(2), z: a(3), out: mj });
-            cons.push(Con::Bool3 { f: BoolFn::Ch, x: e(1), y: e(2), z: e(3), out: chw });
+            cons.push(Con::Xor3 {
+                src: a(1),
+                sh: rot3(p.big0),
+                out: s0,
+            });
+            cons.push(Con::Xor3 {
+                src: e(1),
+                sh: rot3(p.big1),
+                out: s1,
+            });
+            cons.push(Con::Bool3 {
+                f: BoolFn::Maj,
+                x: a(1),
+                y: a(2),
+                z: a(3),
+                out: mj,
+            });
+            cons.push(Con::Bool3 {
+                f: BoolFn::Ch,
+                x: e(1),
+                y: e(2),
+                z: e(3),
+                out: chw,
+            });
             cons.push(Con::Add {
-                ops: vec![(a(4), false), (e(4), false), (s1, false), (chw, false), (Self::wt(n, t), false)],
+                ops: vec![
+                    (a(4), false),
+                    (e(4), false),
+                    (s1, false),
+                    (chw, false),
+                    (Self::wt(n, t), false),
+                ],
                 konst: p.k[t],
                 out: e(0),
             });
@@ -395,10 +436,23 @@ impl Model {
         for t in 16..n {
             let ss0 = Self::sched(n, t, 0);
             let ss1 = Self::sched(n, t, 1);
-            cons.push(Con::Xor3 { src: Self::wt(n, t - 15), sh: small(p.small0), out: ss0 });
-            cons.push(Con::Xor3 { src: Self::wt(n, t - 2), sh: small(p.small1), out: ss1 });
+            cons.push(Con::Xor3 {
+                src: Self::wt(n, t - 15),
+                sh: small(p.small0),
+                out: ss0,
+            });
+            cons.push(Con::Xor3 {
+                src: Self::wt(n, t - 2),
+                sh: small(p.small1),
+                out: ss1,
+            });
             cons.push(Con::Add {
-                ops: vec![(ss1, false), (Self::wt(n, t - 7), false), (ss0, false), (Self::wt(n, t - 16), false)],
+                ops: vec![
+                    (ss1, false),
+                    (Self::wt(n, t - 7), false),
+                    (ss0, false),
+                    (Self::wt(n, t - 16), false),
+                ],
                 konst: 0,
                 out: Self::wt(n, t),
             });
@@ -411,7 +465,15 @@ impl Model {
                 }
             }
         }
-        Model { n, w, nwords, cons, adj, kinds, first_sched }
+        Model {
+            n,
+            w,
+            nwords,
+            cons,
+            adj,
+            kinds,
+            first_sched,
+        }
     }
 
     fn name(&self, id: usize) -> String {
@@ -477,11 +539,17 @@ impl Grid {
     }
 
     fn and(self, o: Grid) -> Grid {
-        Grid { lo: self.lo & o.lo, hi: self.hi & o.hi }
+        Grid {
+            lo: self.lo & o.lo,
+            hi: self.hi & o.hi,
+        }
     }
 
     fn or(self, o: Grid) -> Grid {
-        Grid { lo: self.lo | o.lo, hi: self.hi | o.hi }
+        Grid {
+            lo: self.lo | o.lo,
+            hi: self.hi | o.hi,
+        }
     }
 
     fn intersects(&self, o: &Grid) -> bool {
@@ -492,9 +560,15 @@ impl Grid {
         if s == 0 {
             self
         } else if s >= 128 {
-            Grid { lo: 0, hi: self.lo << (s - 128) }
+            Grid {
+                lo: 0,
+                hi: self.lo << (s - 128),
+            }
         } else {
-            Grid { lo: self.lo << s, hi: (self.hi << s) | (self.lo >> (128 - s)) }
+            Grid {
+                lo: self.lo << s,
+                hi: (self.hi << s) | (self.lo >> (128 - s)),
+            }
         }
     }
 
@@ -521,7 +595,11 @@ impl Grid {
 
     /// Minkowski sum.
     fn mink(self, o: Grid) -> Grid {
-        let (big, small) = if self.count() >= o.count() { (self, o) } else { (o, self) };
+        let (big, small) = if self.count() >= o.count() {
+            (self, o)
+        } else {
+            (o, self)
+        };
         let mut acc = Grid::default();
         small.for_bits(|i| acc = acc.or(big.shl(i)));
         acc
@@ -565,13 +643,17 @@ impl Grid {
     /// Totals whose parity pair `(s & 1, s' & 1)` lies in `g`.
     fn par_mask(g: Gc) -> Grid {
         let t = Self::par_table();
-        (0..4).filter(|&p| g.0 >> p & 1 == 1).fold(Grid::default(), |m, p| m.or(t[p]))
+        (0..4)
+            .filter(|&p| g.0 >> p & 1 == 1)
+            .fold(Grid::default(), |m, p| m.or(t[p]))
     }
 
     /// Parity pairs present.
     fn parities(&self) -> Gc {
         let t = Self::par_table();
-        Gc((0..4).filter(|&p| self.intersects(&t[p])).fold(0u8, |m, p| m | 1 << p))
+        Gc((0..4)
+            .filter(|&p| self.intersects(&t[p]))
+            .fold(0u8, |m, p| m | 1 << p))
     }
 }
 
@@ -647,7 +729,11 @@ pub struct PropConfig {
 
 impl Default for PropConfig {
     fn default() -> Self {
-        PropConfig { two_bit: true, schedule_only: false, xor_linear: false }
+        PropConfig {
+            two_bit: true,
+            schedule_only: false,
+            xor_linear: false,
+        }
     }
 }
 
@@ -714,7 +800,10 @@ impl Characteristic {
 
     /// Id of an auxiliary word of step `t` by kind (`S0, S1, Mj, Ch`).
     pub fn id_aux(&self, kind: WordKind, t: usize) -> usize {
-        let j = AUX_KINDS.iter().position(|k| *k == kind).expect("auxiliary kind");
+        let j = AUX_KINDS
+            .iter()
+            .position(|k| *k == kind)
+            .expect("auxiliary kind");
         Model::aux(self.model.n, t, j)
     }
 
@@ -736,7 +825,9 @@ impl Characteristic {
     /// The conditions of word `id`.
     pub fn word(&self, id: usize) -> GcWord {
         let w = self.model.w;
-        GcWord { bits: self.bits[id * w..(id + 1) * w].to_vec() }
+        GcWord {
+            bits: self.bits[id * w..(id + 1) * w].to_vec(),
+        }
     }
 
     /// Replace the conditions of word `id`.
@@ -835,7 +926,9 @@ impl Characteristic {
                 differ_lines.push(toks[1..].to_vec());
                 continue;
             }
-            let t: isize = toks[0].parse().map_err(|_| format!("bad step index in `{line}`"))?;
+            let t: isize = toks[0]
+                .parse()
+                .map_err(|_| format!("bad step index in `{line}`"))?;
             rows.push((t, toks[1..].to_vec()));
         }
         let n = rows.iter().map(|r| r.0).max().ok_or("no rows")? + 1;
@@ -878,7 +971,11 @@ impl Characteristic {
     // ── propagation internals ──
 
     fn contra(&self, id: usize, b: usize, reason: &str) -> Contradiction {
-        Contradiction { word: self.word_name(id), bit: b, reason: reason.into() }
+        Contradiction {
+            word: self.word_name(id),
+            bit: b,
+            reason: reason.into(),
+        }
     }
 
     /// Intersect node `node` with `g`; returns whether it changed.
@@ -905,17 +1002,30 @@ impl Characteristic {
                     Shift::Rot(r) => Some(src * w + (i + r) % w),
                     Shift::Shr(r) => (i + r < w).then(|| src * w + i + r),
                 };
-                Some(([pos(sh[0]), pos(sh[1]), pos(sh[2]), Some(out * w + i)], BoolFn::Xor))
+                Some((
+                    [pos(sh[0]), pos(sh[1]), pos(sh[2]), Some(out * w + i)],
+                    BoolFn::Xor,
+                ))
             }
             Con::Bool3 { f, x, y, z, out } => Some((
-                [Some(x * w + i), Some(y * w + i), Some(z * w + i), Some(out * w + i)],
+                [
+                    Some(x * w + i),
+                    Some(y * w + i),
+                    Some(z * w + i),
+                    Some(out * w + i),
+                ],
                 *f,
             )),
             Con::Add { .. } => None,
         }
     }
 
-    fn revise(&mut self, ci: usize, dirty: &mut Vec<usize>, st: &mut Stats) -> Result<(), Contradiction> {
+    fn revise(
+        &mut self,
+        ci: usize,
+        dirty: &mut Vec<usize>,
+        st: &mut Stats,
+    ) -> Result<(), Contradiction> {
         let model = self.model.clone();
         let c = &model.cons[ci];
         let w = model.w;
@@ -925,7 +1035,8 @@ impl Characteristic {
             _ => {
                 for i in 0..w {
                     let (pos, f) = self.slice_positions(c, i).expect("bitwise");
-                    let g: [Gc; 4] = std::array::from_fn(|k| pos[k].map_or(Gc::ZERO, |n| self.bits[n]));
+                    let g: [Gc; 4] =
+                        std::array::from_fn(|k| pos[k].map_or(Gc::ZERO, |n| self.bits[n]));
                     let mut new = [0u8; 4];
                     enum_slice(&g, f, |t| {
                         for k in 0..4 {
@@ -933,7 +1044,11 @@ impl Characteristic {
                         }
                     });
                     if new[3] == 0 {
-                        return Err(self.contra(pos[3].unwrap() / w, i, "bitwise constraint unsatisfiable"));
+                        return Err(self.contra(
+                            pos[3].unwrap() / w,
+                            i,
+                            "bitwise constraint unsatisfiable",
+                        ));
                     }
                     for k in 0..4 {
                         if let Some(nd) = pos[k] {
@@ -1055,9 +1170,16 @@ impl Characteristic {
     /// See [`PropConfig::xor_linear`]. Variables `0..w` are the input
     /// difference bits, `w..2w` the output difference bits; one equation per
     /// output bit (a `shr` input beyond the word has difference 0).
-    fn revise_xor_linear(&mut self, ci: usize, dirty: &mut Vec<usize>, st: &mut Stats) -> Result<(), Contradiction> {
+    fn revise_xor_linear(
+        &mut self,
+        ci: usize,
+        dirty: &mut Vec<usize>,
+        st: &mut Stats,
+    ) -> Result<(), Contradiction> {
         let model = self.model.clone();
-        let Con::Xor3 { src, sh, out } = &model.cons[ci] else { return Ok(()) };
+        let Con::Xor3 { src, sh, out } = &model.cons[ci] else {
+            return Ok(());
+        };
         let (src, out) = (*src, *out);
         let w = model.w;
         let node = |v: usize| if v < w { src * w + v } else { out * w + v - w };
@@ -1108,7 +1230,9 @@ impl Characteristic {
         let mut r = 0;
         for col in 0..2 * w {
             let bit = 1u128 << col;
-            let Some(p) = (r..rows.len()).find(|&k| rows[k].0 & bit != 0) else { continue };
+            let Some(p) = (r..rows.len()).find(|&k| rows[k].0 & bit != 0) else {
+                continue;
+            };
             rows.swap(r, p);
             let (pm, pr) = rows[r];
             for k in 0..rows.len() {
@@ -1126,7 +1250,9 @@ impl Characteristic {
             if m != 0 && m & (m - 1) == 0 {
                 let v = m.trailing_zeros() as usize;
                 let nd = node(v);
-                if self.narrow(nd, if rhs { Gc::DIFF } else { Gc::EQ }, st)? && !dirty.contains(&(nd / w)) {
+                if self.narrow(nd, if rhs { Gc::DIFF } else { Gc::EQ }, st)?
+                    && !dirty.contains(&(nd / w))
+                {
                     dirty.push(nd / w);
                 }
             }
@@ -1134,7 +1260,11 @@ impl Characteristic {
         Ok(())
     }
 
-    fn check_groups(&mut self, dirty: &mut Vec<usize>, st: &mut Stats) -> Result<(), Contradiction> {
+    fn check_groups(
+        &mut self,
+        dirty: &mut Vec<usize>,
+        st: &mut Stats,
+    ) -> Result<(), Contradiction> {
         let w = self.model.w;
         let groups = self.differ.clone();
         for g in &groups {
@@ -1155,7 +1285,11 @@ impl Characteristic {
             match open.len() {
                 0 => {
                     return Err(Contradiction {
-                        word: g.iter().map(|&i| self.word_name(i)).collect::<Vec<_>>().join(","),
+                        word: g
+                            .iter()
+                            .map(|&i| self.word_name(i))
+                            .collect::<Vec<_>>()
+                            .join(","),
                         bit: 0,
                         reason: "difference group has no difference".into(),
                     })
@@ -1171,7 +1305,13 @@ impl Characteristic {
         Ok(())
     }
 
-    fn add_edge(&mut self, a: usize, b: usize, par: bool, st: &mut Stats) -> Result<(), Contradiction> {
+    fn add_edge(
+        &mut self,
+        a: usize,
+        b: usize,
+        par: bool,
+        st: &mut Stats,
+    ) -> Result<(), Contradiction> {
         let key = (a.min(b) as u32, a.max(b) as u32);
         if let Some(&old) = self.edge_set.get(&key) {
             if old != par {
@@ -1234,7 +1374,11 @@ impl Characteristic {
 
     /// Union-find over the two-bit edges; fix member-1 values in the class
     /// of the constant node.
-    fn apply_parity(&mut self, dirty: &mut Vec<usize>, st: &mut Stats) -> Result<(), Contradiction> {
+    fn apply_parity(
+        &mut self,
+        dirty: &mut Vec<usize>,
+        st: &mut Stats,
+    ) -> Result<(), Contradiction> {
         if self.edges.is_empty() {
             return Ok(());
         }
@@ -1272,20 +1416,25 @@ impl Characteristic {
             }
             (r, p)
         }
-        let union = |a: usize, b: usize, p: bool, parent: &mut Vec<usize>, parv: &mut Vec<bool>| -> bool {
-            let (ra, pa) = find(parent, parv, a);
-            let (rb, pb) = find(parent, parv, b);
-            if ra == rb {
-                return pa ^ pb == p;
-            }
-            parent[ra] = rb;
-            parv[ra] = pa ^ pb ^ p;
-            true
-        };
+        let union =
+            |a: usize, b: usize, p: bool, parent: &mut Vec<usize>, parv: &mut Vec<bool>| -> bool {
+                let (ra, pa) = find(parent, parv, a);
+                let (rb, pb) = find(parent, parv, b);
+                if ra == rb {
+                    return pa ^ pb == p;
+                }
+                parent[ra] = rb;
+                parv[ra] = pa ^ pb ^ p;
+                true
+            };
         let edges = self.edges.clone();
         for &(a, b, p) in &edges {
             if !union(idx[&a], idx[&b], p, &mut parent, &mut par) {
-                return Err(self.contra(a as usize / w, a as usize % w, "odd cycle of two-bit conditions"));
+                return Err(self.contra(
+                    a as usize / w,
+                    a as usize % w,
+                    "odd cycle of two-bit conditions",
+                ));
             }
         }
         for li in 1..m {
@@ -1319,13 +1468,21 @@ impl Characteristic {
         Ok(())
     }
 
-    fn fixpoint(&mut self, start_words: Option<&[usize]>, cfg: &PropConfig) -> Result<Stats, Contradiction> {
+    fn fixpoint(
+        &mut self,
+        start_words: Option<&[usize]>,
+        cfg: &PropConfig,
+    ) -> Result<Stats, Contradiction> {
         let model = self.model.clone();
         let nc = model.cons.len();
         let mut st = Stats::default();
         // Constraints below `lo` are never queued (schedule-only mode): they
         // start and stay marked as queued.
-        let lo = if cfg.schedule_only { model.first_sched } else { 0 };
+        let lo = if cfg.schedule_only {
+            model.first_sched
+        } else {
+            0
+        };
         let mut inq: Vec<bool> = (0..nc).map(|c| c < lo).collect();
         let mut q: VecDeque<usize> = VecDeque::new();
         match start_words {
@@ -1521,7 +1678,13 @@ fn trace_values(p: &Sha2Params, n: usize, h: [&[u64; 8]; 2], m: [&[u64; 16]; 2])
 
 /// The fully determined characteristic of a concrete pair with a shared
 /// chaining value.
-pub fn from_pair(p: &Sha2Params, n: usize, chaining: &[u64; 8], m1: &[u64; 16], m2: &[u64; 16]) -> Characteristic {
+pub fn from_pair(
+    p: &Sha2Params,
+    n: usize,
+    chaining: &[u64; 8],
+    m1: &[u64; 16],
+    m2: &[u64; 16],
+) -> Characteristic {
     from_pair2(p, n, chaining, chaining, m1, m2)
 }
 
@@ -1575,7 +1738,13 @@ pub fn satisfies(ch: &Characteristic, chaining: &[u64; 8], m1: &[u64; 16], m2: &
 }
 
 /// [`satisfies`] with two chaining values.
-pub fn satisfies2(ch: &Characteristic, h1: &[u64; 8], h2: &[u64; 8], m1: &[u64; 16], m2: &[u64; 16]) -> bool {
+pub fn satisfies2(
+    ch: &Characteristic,
+    h1: &[u64; 8],
+    h2: &[u64; 8],
+    m1: &[u64; 16],
+    m2: &[u64; 16],
+) -> bool {
     let vals = trace_values(&ch.params, ch.steps(), [h1, h2], [m1, m2]);
     vals.iter()
         .enumerate()
@@ -1584,7 +1753,10 @@ pub fn satisfies2(ch: &Characteristic, h1: &[u64; 8], h2: &[u64; 8], m1: &[u64; 
 
 /// Big-endian bytes of words of width `w`.
 pub fn words_to_bytes(words: &[u64], w: usize) -> Vec<u8> {
-    words.iter().flat_map(|x| x.to_be_bytes()[8 - w / 8..].to_vec()).collect()
+    words
+        .iter()
+        .flat_map(|x| x.to_be_bytes()[8 - w / 8..].to_vec())
+        .collect()
 }
 
 /// Inverse of [`words_to_bytes`].
@@ -1597,7 +1769,13 @@ pub fn bytes_to_words(bytes: &[u8], w: usize) -> Vec<u64> {
 
 /// Whether the two executions have equal state after `n` steps (direct
 /// evaluation with [`Sha2Params::step`]) and differ in a read message word.
-pub fn direct_collides(p: &Sha2Params, n: usize, chaining: &[u64; 8], m1: &[u64; 16], m2: &[u64; 16]) -> bool {
+pub fn direct_collides(
+    p: &Sha2Params,
+    n: usize,
+    chaining: &[u64; 8],
+    m1: &[u64; 16],
+    m2: &[u64; 16],
+) -> bool {
     let run = |m: &[u64; 16]| {
         let ws = p.expand(m, n.max(16));
         let mut s = *chaining;
@@ -1629,7 +1807,11 @@ pub fn sfs_start(p: &Sha2Params, n: usize, words: &[usize], chaining: &Chaining)
     let mut ch = Characteristic::new(p, n);
     let w = p.w;
     for t in 0..n {
-        let g = if words.contains(&t) { GcWord::any(w) } else { GcWord::equal(w) };
+        let g = if words.contains(&t) {
+            GcWord::any(w)
+        } else {
+            GcWord::equal(w)
+        };
         ch.set_word(ch.id_w(t), &g);
     }
     for t in -4..n as isize {
@@ -1656,7 +1838,11 @@ pub fn sfs_start(p: &Sha2Params, n: usize, words: &[usize], chaining: &Chaining)
         };
         ch.set_word(ch.id_e(t), &ge);
     }
-    ch.differ = vec![words.iter().filter(|&&t| t < n).map(|&t| ch.id_w(t)).collect()];
+    ch.differ = vec![words
+        .iter()
+        .filter(|&&t| t < n)
+        .map(|&t| ch.id_w(t))
+        .collect()];
     ch
 }
 
@@ -1837,7 +2023,13 @@ struct Order {
     first: Vec<bool>,
 }
 
-fn choose(ch: &Characteristic, ord: &Order, critical: &[usize], eager: bool, order: DecisionOrder) -> Option<(usize, u8)> {
+fn choose(
+    ch: &Characteristic,
+    ord: &Order,
+    critical: &[usize],
+    eager: bool,
+    order: DecisionOrder,
+) -> Option<(usize, u8)> {
     let m = &ch.model;
     let w = m.w;
     // Phase-1 preference: `better(a, b)` when `a` goes before `b`.
@@ -1854,7 +2046,12 @@ fn choose(ch: &Characteristic, ord: &Order, critical: &[usize], eager: bool, ord
         DecisionOrder::Default => ord.prio[a] < ord.prio[b],
         DecisionOrder::StepOrder => step_key(a) < step_key(b),
     };
-    let crit_of = |cls: Class| critical.iter().copied().find(|&nd| classify(ch.bits[nd]) == cls && m.is_primary(nd / w));
+    let crit_of = |cls: Class| {
+        critical
+            .iter()
+            .copied()
+            .find(|&nd| classify(ch.bits[nd]) == cls && m.is_primary(nd / w))
+    };
     // Phase 1.
     let mut best_state: Option<usize> = None;
     let mut best_w: Option<usize> = None;
@@ -1878,7 +2075,11 @@ fn choose(ch: &Characteristic, ord: &Order, critical: &[usize], eager: bool, ord
             }
             match cls {
                 Class::Open => {
-                    let slot = if kind == WordKind::W { &mut best_w } else { &mut best_state };
+                    let slot = if kind == WordKind::W {
+                        &mut best_w
+                    } else {
+                        &mut best_state
+                    };
                     if slot.map_or(true, |o| better(nd, o)) {
                         *slot = Some(nd);
                     }
@@ -1894,7 +2095,11 @@ fn choose(ch: &Characteristic, ord: &Order, critical: &[usize], eager: bool, ord
                         WordKind::E => 1,
                         _ => 2,
                     };
-                    let key = (-(ch.edge_count[nd] as i32), ((t + 4) as usize) * 3 + order, b);
+                    let key = (
+                        -(ch.edge_count[nd] as i32),
+                        ((t + 4) as usize) * 3 + order,
+                        b,
+                    );
                     if best3.map_or(true, |(_, k)| key < k) {
                         best3 = Some((nd, key));
                     }
@@ -1936,7 +2141,13 @@ fn options(g: Gc, phase: u8, first: bool) -> (Gc, Gc) {
 }
 
 impl Characteristic {
-    fn decide(&mut self, node: usize, g: Gc, cfg: &PropConfig, ss: &mut SearchStats) -> Result<(), Contradiction> {
+    fn decide(
+        &mut self,
+        node: usize,
+        g: Gc,
+        cfg: &PropConfig,
+        ss: &mut SearchStats,
+    ) -> Result<(), Contradiction> {
         let w = self.model.w;
         let mut st = Stats::default();
         self.narrow(node, g, &mut st)?;
@@ -1950,7 +2161,11 @@ impl Characteristic {
     }
 
     /// Failed-literal probing of the signs of every `x` bit of `A`, `E`, `W`.
-    fn probe_cross(&mut self, cfg: &PropConfig, ss: &mut SearchStats) -> Result<bool, Contradiction> {
+    fn probe_cross(
+        &mut self,
+        cfg: &PropConfig,
+        ss: &mut SearchStats,
+    ) -> Result<bool, Contradiction> {
         let w = self.model.w;
         let mut changed = false;
         loop {
@@ -1966,7 +2181,9 @@ impl Characteristic {
                     self.restore(&snap, el);
                 }
                 let keep = match ok {
-                    [false, false] => return Err(self.contra(nd / w, nd % w, "both signs refuted by probing")),
+                    [false, false] => {
+                        return Err(self.contra(nd / w, nd % w, "both signs refuted by probing"))
+                    }
                     [true, false] => Gc::UP,
                     [false, true] => Gc::DOWN,
                     _ => continue,
@@ -2009,7 +2226,12 @@ impl Characteristic {
             let c = mk(n);
             let v_n = verify(p, &c);
             let v_n1 = (n < p.k.len()).then(|| verify(p, &mk(n + 1)));
-            (Some(c), Some(v_n), v_n1, direct_collides(p, n, &h[0], &m[0], &m[1]))
+            (
+                Some(c),
+                Some(v_n),
+                v_n1,
+                direct_collides(p, n, &h[0], &m[0], &m[1]),
+            )
         } else {
             (None, None, None, false)
         };
@@ -2062,7 +2284,14 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
                   contra: Option<Contradiction>,
                   exhausted: bool| {
         stats.seconds = t0.elapsed().as_secs_f64();
-        SearchResult { outcome, stats, final_char: fc, pair, contradiction: contra, exhausted }
+        SearchResult {
+            outcome,
+            stats,
+            final_char: fc,
+            pair,
+            contradiction: contra,
+            exhausted,
+        }
     };
     loop {
         let ord = Order {
@@ -2076,10 +2305,13 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
         let mut restart_phase = 0u8;
         let cross_level = if opts.eager_signs { 3 } else { 2 };
         loop {
-            if stats.decisions >= opts.max_decisions || t0.elapsed().as_secs_f64() >= opts.wall_seconds {
+            if stats.decisions >= opts.max_decisions
+                || t0.elapsed().as_secs_f64() >= opts.wall_seconds
+            {
                 return finish(Outcome::Budget, stats, cur, None, last_contra, false);
             }
-            let Some((node, phase)) = choose(&cur, &ord, &critical, opts.eager_signs, opts.order) else {
+            let Some((node, phase)) = choose(&cur, &ord, &critical, opts.eager_signs, opts.order)
+            else {
                 let pair = cur.extract_pair(start);
                 if pair.is_none() {
                     // Cannot happen when every bit is a single pair; report
@@ -2135,7 +2367,14 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
                 None => {
                     stats.phase_decisions[(phase - 1) as usize] += 1;
                     let (snap, el) = cur.snapshot();
-                    trail.push(Frame { bits: snap, edges_len: el, node, alt: v2, alt_tried: false, phase });
+                    trail.push(Frame {
+                        bits: snap,
+                        edges_len: el,
+                        node,
+                        alt: v2,
+                        alt_tried: false,
+                        phase,
+                    });
                     stats.max_depth = stats.max_depth.max(trail.len());
                     stats.decisions += 1;
                     cur.decide(node, v1, &opts.prop, &mut stats)
@@ -2155,7 +2394,14 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
                 }
                 loop {
                     let Some(fr) = trail.last_mut() else {
-                        return finish(Outcome::Contradiction, stats, root, None, last_contra, true);
+                        return finish(
+                            Outcome::Contradiction,
+                            stats,
+                            root,
+                            None,
+                            last_contra,
+                            true,
+                        );
                     };
                     cur.restore(&fr.bits, fr.edges_len);
                     if !fr.alt_tried {
@@ -2180,7 +2426,10 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
             if cross {
                 stats.phase_cross_restarts += 1;
                 if opts.trace {
-                    eprintln!("  phase-cross restart; last contradiction: {:?}", last_contra);
+                    eprintln!(
+                        "  phase-cross restart; last contradiction: {:?}",
+                        last_contra
+                    );
                 }
             }
             if cross || contra_here as f64 >= limit {
@@ -2206,10 +2455,18 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
 pub fn message_start(p: &Sha2Params, n: usize, words: &[usize]) -> Characteristic {
     let mut ch = Characteristic::new(p, n);
     for t in 0..n {
-        let g = if words.contains(&t) { GcWord::any(p.w) } else { GcWord::equal(p.w) };
+        let g = if words.contains(&t) {
+            GcWord::any(p.w)
+        } else {
+            GcWord::equal(p.w)
+        };
         ch.set_word(ch.id_w(t), &g);
     }
-    ch.differ = vec![words.iter().filter(|&&t| t < n).map(|&t| ch.id_w(t)).collect()];
+    ch.differ = vec![words
+        .iter()
+        .filter(|&&t| t < n)
+        .map(|&t| ch.id_w(t))
+        .collect()];
     ch
 }
 
@@ -2334,13 +2591,26 @@ pub fn signed_diff(g: &GcWord) -> GcWord {
 /// opposite sign). `Contradiction` with no solution is a proof that no
 /// signed pattern passes the schedule constraints (complete branching);
 /// it is not a proof about the state.
-pub fn message_search(p: &Sha2Params, n: usize, words: &[usize], opts: &MessageOptions) -> MessageResult {
+pub fn message_search(
+    p: &Sha2Params,
+    n: usize,
+    words: &[usize],
+    opts: &MessageOptions,
+) -> MessageResult {
     let t0 = Instant::now();
-    let cfg = PropConfig { two_bit: opts.two_bit, schedule_only: true, xor_linear: opts.xor_linear };
+    let cfg = PropConfig {
+        two_bit: opts.two_bit,
+        schedule_only: true,
+        xor_linear: opts.xor_linear,
+    };
     let mut stats = SearchStats::default();
     let mut cur = message_start(p, n, words);
     if opts.every_word {
-        cur.differ = words.iter().filter(|&&t| t < n).map(|&t| vec![cur.id_w(t)]).collect();
+        cur.differ = words
+            .iter()
+            .filter(|&&t| t < n)
+            .map(|&t| vec![cur.id_w(t)])
+            .collect();
     }
     let w = p.w;
     let mut sols: Vec<MessageSolution> = Vec::new();
@@ -2350,8 +2620,18 @@ pub fn message_search(p: &Sha2Params, n: usize, words: &[usize], opts: &MessageO
                   contra: Option<Contradiction>,
                   exhausted: bool| {
         stats.seconds = t0.elapsed().as_secs_f64();
-        let outcome = if sols.is_empty() { outcome } else { MessageOutcome::Solution };
-        MessageResult { outcome, solutions: sols, stats, contradiction: contra, exhausted }
+        let outcome = if sols.is_empty() {
+            outcome
+        } else {
+            MessageOutcome::Solution
+        };
+        MessageResult {
+            outcome,
+            solutions: sols,
+            stats,
+            contradiction: contra,
+            exhausted,
+        }
     };
     stats.propagations += 1;
     match cur.fixpoint(None, &cfg) {
@@ -2367,16 +2647,24 @@ pub fn message_search(p: &Sha2Params, n: usize, words: &[usize], opts: &MessageO
     let mut trail: Vec<Frame> = Vec::new();
     let mut last_contra: Option<Contradiction> = None;
     loop {
-        if stats.decisions >= opts.max_decisions || t0.elapsed().as_secs_f64() >= opts.wall_seconds {
+        if stats.decisions >= opts.max_decisions || t0.elapsed().as_secs_f64() >= opts.wall_seconds
+        {
             return finish(MessageOutcome::Budget, stats, sols, last_contra, false);
         }
         let mut res = match next(&cur) {
             None => {
                 let wv: Vec<GcWord> = (0..n).map(|t| cur.word(cur.id_w(t))).collect();
-                let weights: Vec<usize> =
-                    wv.iter().map(|g| g.bits.iter().filter(|b| b.subset_of(Gc::DIFF)).count()).collect();
+                let weights: Vec<usize> = wv
+                    .iter()
+                    .map(|g| g.bits.iter().filter(|b| b.subset_of(Gc::DIFF)).count())
+                    .collect();
                 let total_weight = weights.iter().sum();
-                sols.push(MessageSolution { w: wv, weights, total_weight, characteristic: cur.clone() });
+                sols.push(MessageSolution {
+                    w: wv,
+                    weights,
+                    total_weight,
+                    characteristic: cur.clone(),
+                });
                 if sols.len() >= opts.solutions.max(1) {
                     return finish(MessageOutcome::Solution, stats, sols, last_contra, false);
                 }
@@ -2400,7 +2688,14 @@ pub fn message_search(p: &Sha2Params, n: usize, words: &[usize], opts: &MessageO
                 stats.phase_reached = stats.phase_reached.max(phase);
                 stats.phase_decisions[(phase - 1) as usize] += 1;
                 let (snap, el) = cur.snapshot();
-                trail.push(Frame { bits: snap, edges_len: el, node: nd, alt: v2, alt_tried: false, phase });
+                trail.push(Frame {
+                    bits: snap,
+                    edges_len: el,
+                    node: nd,
+                    alt: v2,
+                    alt_tried: false,
+                    phase,
+                });
                 stats.max_depth = stats.max_depth.max(trail.len());
                 stats.decisions += 1;
                 cur.decide(nd, v1, &cfg, &mut stats).map_err(Some)
@@ -2457,11 +2752,19 @@ pub fn staged_start(
     for t in 0..n as isize {
         let tail = t >= n as isize - 4;
         if let Some(win) = a_window {
-            let g = if win.contains(&t) && !tail { GcWord::any(p.w) } else { GcWord::equal(p.w) };
+            let g = if win.contains(&t) && !tail {
+                GcWord::any(p.w)
+            } else {
+                GcWord::equal(p.w)
+            };
             ch.set_word(ch.id_a(t), &g);
         }
         if let Some(win) = e_window {
-            let g = if win.contains(&t) && !tail { GcWord::any(p.w) } else { GcWord::equal(p.w) };
+            let g = if win.contains(&t) && !tail {
+                GcWord::any(p.w)
+            } else {
+                GcWord::equal(p.w)
+            };
             ch.set_word(ch.id_e(t), &g);
         }
     }
@@ -2487,7 +2790,9 @@ pub fn staged_start_propagated(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::cryptanalysis::sym_techniques::hash::local_collision::{embed, LocalCollision, LocalCollisionSpec};
+    use crate::cryptanalysis::sym_techniques::hash::local_collision::{
+        embed, LocalCollision, LocalCollisionSpec,
+    };
     use crate::cryptanalysis::sym_techniques::hash::semi_free_start::sfs_by_local_collision;
 
     fn toy(w: usize) -> Sha2Params {
@@ -2544,22 +2849,31 @@ mod tests {
         let mut rng = StdRng::seed_from_u64(7);
         let base = Characteristic::new(&p, 17);
         let model = base.model.clone();
-        let sums: Vec<usize> = (0..model.cons.len()).filter(|&c| matches!(model.cons[c], Con::Add { .. })).collect();
+        let sums: Vec<usize> = (0..model.cons.len())
+            .filter(|&c| matches!(model.cons[c], Con::Add { .. }))
+            .collect();
         // E and A of step 0, and the schedule sum of W_16.
         let picks = [sums[0], sums[1], *sums.last().unwrap()];
         let mut checked = 0;
         for ci in picks {
-            let Con::Add { ops, konst, out } = model.cons[ci].clone() else { panic!("not a sum") };
+            let Con::Add { ops, konst, out } = model.cons[ci].clone() else {
+                panic!("not a sum")
+            };
             for _ in 0..400 {
                 let mut ch = base.clone();
                 for &wd in ops.iter().map(|o| &o.0).chain([&out]) {
                     for b in 0..4 {
                         // Sparse operands keep brute force small.
-                        let g = if rng.gen_bool(0.5) { Gc(1 << rng.gen_range(0..4)) } else { rand_gc(&mut rng) };
+                        let g = if rng.gen_bool(0.5) {
+                            Gc(1 << rng.gen_range(0..4))
+                        } else {
+                            rand_gc(&mut rng)
+                        };
                         ch.set_bit(wd, b, g);
                     }
                 }
-                let lists: Vec<Vec<(u64, u64)>> = ops.iter().map(|&(o, _)| pairs_of(&ch.word(o))).collect();
+                let lists: Vec<Vec<(u64, u64)>> =
+                    ops.iter().map(|&(o, _)| pairs_of(&ch.word(o))).collect();
                 let outw = ch.word(out);
                 let mut proj: Vec<Vec<Gc>> = vec![vec![Gc::NONE; 4]; ops.len() + 1];
                 let mut idx = vec![0usize; ops.len()];
@@ -2577,11 +2891,15 @@ mod tests {
                         any = true;
                         for (j, l) in lists.iter().enumerate() {
                             for b in 0..4 {
-                                proj[j][b] = proj[j][b].union(Gc::pair(l[idx[j]].0 >> b & 1 == 1, l[idx[j]].1 >> b & 1 == 1));
+                                proj[j][b] = proj[j][b].union(Gc::pair(
+                                    l[idx[j]].0 >> b & 1 == 1,
+                                    l[idx[j]].1 >> b & 1 == 1,
+                                ));
                             }
                         }
                         for b in 0..4 {
-                            proj[ops.len()][b] = proj[ops.len()][b].union(Gc::pair(s1 >> b & 1 == 1, s2 >> b & 1 == 1));
+                            proj[ops.len()][b] = proj[ops.len()][b]
+                                .union(Gc::pair(s1 >> b & 1 == 1, s2 >> b & 1 == 1));
                         }
                     }
                     for j in 0..idx.len() {
@@ -2643,8 +2961,10 @@ mod tests {
                             if before[1].contains_pair(o1, o2) {
                                 any = true;
                                 for b in 0..4 {
-                                    proj[0][b] = proj[0][b].union(Gc::pair(x1 >> b & 1 == 1, x2 >> b & 1 == 1));
-                                    proj[1][b] = proj[1][b].union(Gc::pair(o1 >> b & 1 == 1, o2 >> b & 1 == 1));
+                                    proj[0][b] = proj[0][b]
+                                        .union(Gc::pair(x1 >> b & 1 == 1, x2 >> b & 1 == 1));
+                                    proj[1][b] = proj[1][b]
+                                        .union(Gc::pair(o1 >> b & 1 == 1, o2 >> b & 1 == 1));
                                 }
                             }
                         }
@@ -2671,7 +2991,9 @@ mod tests {
                     assert!(r.is_ok(), "constraint {ci}: refuted a satisfiable instance");
                     for (k, &wd) in words.iter().enumerate() {
                         let got = ch.word(wd);
-                        let exact = GcWord { bits: proj[k].clone() };
+                        let exact = GcWord {
+                            bits: proj[k].clone(),
+                        };
                         assert!(exact.subset_of(&got), "constraint {ci}: dropped a solution");
                         if matches!(model.cons[ci], Con::Bool3 { .. }) {
                             assert_eq!(got, exact, "constraint {ci}: not exact");
@@ -2699,12 +3021,19 @@ mod tests {
             let mut ch = from_pair(&p, 20, &h, &m1, &m2);
             assert!(satisfies(&ch, &h, &m1, &m2));
             let st = propagate(&mut ch).expect("from_pair must be consistent");
-            assert_eq!(st.bits_changed, 0, "seed {seed}: from_pair changed by propagation");
+            assert_eq!(
+                st.bits_changed, 0,
+                "seed {seed}: from_pair changed by propagation"
+            );
             let mut loose = differences_only(&ch);
             assert!(satisfies(&loose, &h, &m1, &m2));
-            let st = propagate(&mut loose).unwrap_or_else(|e| panic!("seed {seed}: differences_only contradicted: {e}"));
+            let st = propagate(&mut loose)
+                .unwrap_or_else(|e| panic!("seed {seed}: differences_only contradicted: {e}"));
             assert!(st.bits_changed > 0);
-            assert!(satisfies(&loose, &h, &m1, &m2), "seed {seed}: propagation removed the pair");
+            assert!(
+                satisfies(&loose, &h, &m1, &m2),
+                "seed {seed}: propagation removed the pair"
+            );
             eprintln!(
                 "C0 seed {seed}: differences_only propagation narrowed {} bits, {} two-bit edges, census {:?}",
                 st.bits_changed,
@@ -2736,7 +3065,13 @@ mod tests {
         assert_eq!(back.render(), txt);
         assert_eq!(back.differ, start.differ);
         let c = sfs_by_local_collision(&p, 20, 1).unwrap();
-        let ch = from_pair(&p, 20, &be8(&c.chaining, 32), &be16(&c.m1, 32), &be16(&c.m2, 32));
+        let ch = from_pair(
+            &p,
+            20,
+            &be8(&c.chaining, 32),
+            &be16(&c.m1, 32),
+            &be16(&c.m2, 32),
+        );
         let back = Characteristic::parse(&p, &ch.render()).unwrap();
         for id in 0..ch.num_words() {
             if ch.model.is_primary(id) {
@@ -2747,7 +3082,13 @@ mod tests {
         }
     }
 
-    fn one_step(p: &Sha2Params, chaining: &[GcWord; 8], w0: GcWord, a0: GcWord, e0: GcWord) -> Characteristic {
+    fn one_step(
+        p: &Sha2Params,
+        chaining: &[GcWord; 8],
+        w0: GcWord,
+        a0: GcWord,
+        e0: GcWord,
+    ) -> Characteristic {
         let mut ch = Characteristic::new(p, 1);
         for j in 0..4 {
             ch.set_word(ch.id_a(-1 - j as isize), &chaining[j]);
@@ -2770,19 +3111,38 @@ mod tests {
     fn c1_negatives_refuted_by_propagation() {
         let p = Sha2Params::sha256();
         let iv = [
-            0x6a09e667u64, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+            0x6a09e667u64,
+            0xbb67ae85,
+            0x3c6ef372,
+            0xa54ff53a,
+            0x510e527f,
+            0x9b05688c,
+            0x1f83d9ab,
+            0x5be0cd19,
         ];
         let fixed: [GcWord; 8] = std::array::from_fn(|j| GcWord::constant(iv[j], 32));
         let free: [GcWord; 8] = std::array::from_fn(|_| GcWord::equal(32));
         let eq = GcWord::equal(32);
         // (a) single x at bit 0 of W_0, chaining fixed, A_0 and E_0 equal.
-        let mut ch = one_step(&p, &fixed, with_bit(eq.clone(), 0, Gc::DIFF), eq.clone(), eq.clone());
+        let mut ch = one_step(
+            &p,
+            &fixed,
+            with_bit(eq.clone(), 0, Gc::DIFF),
+            eq.clone(),
+            eq.clone(),
+        );
         let e = propagate(&mut ch).expect_err("C1a must be refuted");
         eprintln!("C1a: {e}");
         // (b) x at bit 5 of W_0 with bits 0..4 equal but of unknown value,
         // chaining equal with unknown value, E_0 equal: refuting it needs
         // the carry pairs into bit 5 to be known equal.
-        let mut ch = one_step(&p, &free, with_bit(eq.clone(), 5, Gc::DIFF), GcWord::any(32), eq.clone());
+        let mut ch = one_step(
+            &p,
+            &free,
+            with_bit(eq.clone(), 5, Gc::DIFF),
+            GcWord::any(32),
+            eq.clone(),
+        );
         let e = propagate(&mut ch).expect_err("C1b must be refuted");
         eprintln!("C1b: {e}");
         // (c) Inside the sum E_0 = A_{-4} + E_{-4} + S1 + CH + K + W_0:
@@ -2793,9 +3153,21 @@ mod tests {
         for (sign, expect_contra) in [(Gc::UP, true), (Gc::DOWN, false)] {
             let mut chain = free.clone();
             chain[3] = with_bit(eq.clone(), 3, Gc::UP);
-            let mut ch = one_step(&p, &chain, with_bit(eq.clone(), 3, sign), GcWord::any(32), eq.clone());
+            let mut ch = one_step(
+                &p,
+                &chain,
+                with_bit(eq.clone(), 3, sign),
+                GcWord::any(32),
+                eq.clone(),
+            );
             let r = propagate(&mut ch);
-            assert_eq!(r.is_err(), expect_contra, "C1c sign {:?}: {:?}", sign.symbol(), r.err());
+            assert_eq!(
+                r.is_err(),
+                expect_contra,
+                "C1c sign {:?}: {:?}",
+                sign.symbol(),
+                r.err()
+            );
             if let Err(e) = r {
                 assert_eq!((e.word.as_str(), e.bit), ("E0", 4), "C1c refuted at {e}");
                 eprintln!("C1c: {e}");
@@ -2840,7 +3212,13 @@ mod tests {
             for (o, v) in outs.iter().zip(out_vals) {
                 ch.set_bit(s1, *o, if v { Gc::ONE } else { Gc::ZERO });
             }
-            let without = propagate_with(&mut ch.clone(), &PropConfig { two_bit: false, ..PropConfig::default() });
+            let without = propagate_with(
+                &mut ch.clone(),
+                &PropConfig {
+                    two_bit: false,
+                    ..PropConfig::default()
+                },
+            );
             assert!(without.is_ok(), "bitslices alone must not see it");
             let with = propagate(&mut ch);
             if odd {
@@ -2854,11 +3232,23 @@ mod tests {
     }
 
     fn assert_pair_ok(res: &SearchResult, n: usize) -> FoundPair {
-        assert_eq!(res.outcome, Outcome::Pair, "{:?} {:?}", res.stats, res.contradiction);
+        assert_eq!(
+            res.outcome,
+            Outcome::Pair,
+            "{:?} {:?}",
+            res.stats,
+            res.contradiction
+        );
         assert_eq!(res.stats.phase_reached, 3);
         let fp = res.pair.clone().expect("pair");
-        assert!(fp.satisfies_start, "BUG: extracted pair violates the start characteristic");
-        assert!(fp.satisfies_final, "BUG: extracted pair violates the final characteristic");
+        assert!(
+            fp.satisfies_start,
+            "BUG: extracted pair violates the start characteristic"
+        );
+        assert!(
+            fp.satisfies_final,
+            "BUG: extracted pair violates the final characteristic"
+        );
         assert_eq!(fp.chaining1, fp.chaining2);
         assert!(fp.direct_collision, "BUG: no direct collision at {n}");
         assert_eq!(fp.verified_ir_at_n, Some(true));
@@ -2877,7 +3267,11 @@ mod tests {
         let start = sfs_start(&p, 9, &words, &Chaining::Free);
         let mut found = Vec::new();
         for seed in 1..=3u64 {
-            let opts = SearchOptions { seed, wall_seconds: 120.0, ..SearchOptions::default() };
+            let opts = SearchOptions {
+                seed,
+                wall_seconds: 120.0,
+                ..SearchOptions::default()
+            };
             let res = search(&start, &opts);
             eprintln!(
                 "C2 seed {seed}: outcome {:?} in {:.2} s: {:?}\n{}",
@@ -2892,17 +3286,17 @@ mod tests {
         // State equal after step 8 by direct evaluation, difference only
         // in the allowed words (all seeds).
         for fp in &found {
-        let mut s1 = fp.chaining1;
-        let mut s2 = fp.chaining1;
-        for t in 0..9 {
-            s1 = p.step(&s1, fp.m1[t], p.k[t]);
-            s2 = p.step(&s2, fp.m2[t], p.k[t]);
-            if !words.contains(&t) {
-                assert_eq!(fp.m1[t], fp.m2[t]);
+            let mut s1 = fp.chaining1;
+            let mut s2 = fp.chaining1;
+            for t in 0..9 {
+                s1 = p.step(&s1, fp.m1[t], p.k[t]);
+                s2 = p.step(&s2, fp.m2[t], p.k[t]);
+                if !words.contains(&t) {
+                    assert_eq!(fp.m1[t], fp.m2[t]);
+                }
             }
-        }
-        assert_eq!(s1, s2);
-        assert!(fp.m1 != fp.m2);
+            assert_eq!(s1, s2);
+            assert!(fp.m1 != fp.m2);
         }
         // Embed at step 5 of a 20-step instance. The search used K_0..K_8;
         // only K_t + W_t enters a step, so both members' words are re-based
@@ -2911,11 +3305,17 @@ mod tests {
         let rebase = |x: u64, t: usize| x.wrapping_add(p.k[t]).wrapping_sub(p.k[t + 5]) & p.mask();
         let lc = LocalCollision {
             params: p.clone(),
-            spec: LocalCollisionSpec { start: 5, bit: 0, positive: true },
+            spec: LocalCollisionSpec {
+                start: 5,
+                bit: 0,
+                positive: true,
+            },
             state: fp.chaining1,
             w: std::array::from_fn(|t| rebase(fp.m1[t], t)),
             w2: std::array::from_fn(|t| rebase(fp.m2[t], t)),
-            delta_w: std::array::from_fn(|t| rebase(fp.m2[t], t).wrapping_sub(rebase(fp.m1[t], t)) & p.mask()),
+            delta_w: std::array::from_fn(|t| {
+                rebase(fp.m2[t], t).wrapping_sub(rebase(fp.m1[t], t)) & p.mask()
+            }),
             trials: 0,
         };
         let e = embed(&lc, 99);
@@ -2926,9 +3326,20 @@ mod tests {
             m2: e.m2.clone(),
             method: "characteristic search, embedded",
         };
-        assert!(verify(&p, &mk(20)), "embedded pair must collide at 20 steps");
-        assert!(!verify(&p, &mk(21)), "embedded pair must not collide at 21 steps");
-        eprintln!("C2 embedded 20-step: {} {} {}", hex::encode(&e.chaining), hex::encode(&e.m1), hex::encode(&e.m2));
+        assert!(
+            verify(&p, &mk(20)),
+            "embedded pair must collide at 20 steps"
+        );
+        assert!(
+            !verify(&p, &mk(21)),
+            "embedded pair must not collide at 21 steps"
+        );
+        eprintln!(
+            "C2 embedded 20-step: {} {} {}",
+            hex::encode(&e.chaining),
+            hex::encode(&e.m1),
+            hex::encode(&e.m2)
+        );
     }
 
     /// C3: differences allowed only in W_3 and W_11 over 20 steps never
@@ -2937,15 +3348,29 @@ mod tests {
     fn c3_wrong_start_gives_no_pair() {
         let p = Sha2Params::sha256();
         let start = sfs_start(&p, 20, &[3, 11], &Chaining::Free);
-        let opts = SearchOptions { seed: 1, max_decisions: 20_000, wall_seconds: 60.0, ..SearchOptions::default() };
+        let opts = SearchOptions {
+            seed: 1,
+            max_decisions: 20_000,
+            wall_seconds: 60.0,
+            ..SearchOptions::default()
+        };
         let res = search(&start, &opts);
-        eprintln!("C3: outcome {:?} {:?} {:?}", res.outcome, res.stats, res.contradiction);
+        eprintln!(
+            "C3: outcome {:?} {:?} {:?}",
+            res.outcome, res.stats, res.contradiction
+        );
         assert_ne!(res.outcome, Outcome::Pair);
         assert!(res.pair.is_none());
     }
 
     /// Signed message differences (`W_0..W_{n-1}`) of a concrete pair.
-    fn pair_msg_diffs(p: &Sha2Params, n: usize, h: &[u64; 8], m1: &[u64; 16], m2: &[u64; 16]) -> Vec<GcWord> {
+    fn pair_msg_diffs(
+        p: &Sha2Params,
+        n: usize,
+        h: &[u64; 8],
+        m1: &[u64; 16],
+        m2: &[u64; 16],
+    ) -> Vec<GcWord> {
         let ch = from_pair(p, n, h, m1, m2);
         (0..n).map(|t| signed_diff(&ch.word(ch.id_w(t)))).collect()
     }
@@ -2958,19 +3383,34 @@ mod tests {
     #[test]
     fn s0_schedule_only_propagation_sound_on_concrete_pairs() {
         let p = Sha2Params::sha256();
-        let cfg = PropConfig { schedule_only: true, xor_linear: true, ..PropConfig::default() };
+        let cfg = PropConfig {
+            schedule_only: true,
+            xor_linear: true,
+            ..PropConfig::default()
+        };
         let check = |n: usize, h: [u64; 8], m1: [u64; 16], m2: [u64; 16]| {
             let mut full = from_pair(&p, n, &h, &m1, &m2);
-            assert_eq!(propagate_with(&mut full, &cfg).expect("full pair").bits_changed, 0);
+            assert_eq!(
+                propagate_with(&mut full, &cfg)
+                    .expect("full pair")
+                    .bits_changed,
+                0
+            );
             let diffs = pair_msg_diffs(&p, n, &h, &m1, &m2);
-            let words: Vec<usize> = (0..n).filter(|&t| diffs[t].bits.iter().any(|b| *b != Gc::EQ)).collect();
+            let words: Vec<usize> = (0..n)
+                .filter(|&t| diffs[t].bits.iter().any(|b| *b != Gc::EQ))
+                .collect();
             let mut ch = message_start(&p, n, &words);
             for t in 0..n {
                 ch.set_word(ch.id_w(t), &diffs[t]);
             }
             assert!(satisfies(&ch, &h, &m1, &m2));
-            propagate_with(&mut ch, &cfg).unwrap_or_else(|e| panic!("n={n}: schedule-only contradicted: {e}"));
-            assert!(satisfies(&ch, &h, &m1, &m2), "n={n}: schedule-only propagation removed the pair");
+            propagate_with(&mut ch, &cfg)
+                .unwrap_or_else(|e| panic!("n={n}: schedule-only contradicted: {e}"));
+            assert!(
+                satisfies(&ch, &h, &m1, &m2),
+                "n={n}: schedule-only propagation removed the pair"
+            );
             // The same with only the words' positions known (`?` inside).
             let mut ch = message_start(&p, n, &words);
             propagate_with(&mut ch, &cfg).expect("message_start of a real pair");
@@ -2994,7 +3434,10 @@ mod tests {
         }
         // The XOR-linear rule on the full model (all constraints) keeps
         // route-1 pairs in their difference-only characteristic.
-        let full = PropConfig { xor_linear: true, ..PropConfig::default() };
+        let full = PropConfig {
+            xor_linear: true,
+            ..PropConfig::default()
+        };
         for seed in 1..=2u64 {
             let c = sfs_by_local_collision(&p, 20, seed).unwrap();
             let (h, m1, m2) = (be8(&c.chaining, 32), be16(&c.m1, 32), be16(&c.m2, 32));
@@ -3016,7 +3459,9 @@ mod tests {
         let picks = [0usize, model.first_sched];
         let mut rng = StdRng::seed_from_u64(13);
         for ci in picks {
-            let Con::Xor3 { src, sh, out } = model.cons[ci].clone() else { panic!("not xor") };
+            let Con::Xor3 { src, sh, out } = model.cons[ci].clone() else {
+                panic!("not xor")
+            };
             let lin = |d: u64| {
                 sh.iter().fold(0u64, |acc, s| {
                     acc ^ match *s {
@@ -3036,11 +3481,20 @@ mod tests {
                     ch.set_bit(src, b, cls(&mut rng));
                     ch.set_bit(out, b, cls(&mut rng));
                 }
-                let ok_bit = |g: Gc, d: bool| if d { !g.intersect(Gc::DIFF).is_empty() } else { !g.intersect(Gc::EQ).is_empty() };
+                let ok_bit = |g: Gc, d: bool| {
+                    if d {
+                        !g.intersect(Gc::DIFF).is_empty()
+                    } else {
+                        !g.intersect(Gc::EQ).is_empty()
+                    }
+                };
                 let mut seen = [[false; 2]; 16];
                 for d in 0..256u64 {
                     let o = lin(d);
-                    let fits = (0..8).all(|b| ok_bit(ch.bit(src, b), d >> b & 1 == 1) && ok_bit(ch.bit(out, b), o >> b & 1 == 1));
+                    let fits = (0..8).all(|b| {
+                        ok_bit(ch.bit(src, b), d >> b & 1 == 1)
+                            && ok_bit(ch.bit(out, b), o >> b & 1 == 1)
+                    });
                     if fits {
                         for b in 0..8 {
                             seen[b][(d >> b & 1) as usize] = true;
@@ -3077,7 +3531,10 @@ mod tests {
     fn s1_message_stage_positive_and_negative() {
         let p = Sha2Params::sha256();
         let words = [5usize, 6, 7, 8, 13];
-        let opts = MessageOptions { solutions: 3, ..MessageOptions::default() };
+        let opts = MessageOptions {
+            solutions: 3,
+            ..MessageOptions::default()
+        };
         let r = message_search(&p, 20, &words, &opts);
         assert_eq!(r.outcome, MessageOutcome::Solution);
         assert_eq!(r.solutions.len(), 3);
@@ -3087,11 +3544,17 @@ mod tests {
                 if !words.contains(&t) {
                     assert_eq!(s.weights[t], 0);
                 }
-                assert!(s.w[t].bits.iter().all(|b| b.subset_of(Gc::EQ) || *b == Gc::UP || *b == Gc::DOWN));
+                assert!(s.w[t]
+                    .bits
+                    .iter()
+                    .all(|b| b.subset_of(Gc::EQ) || *b == Gc::UP || *b == Gc::DOWN));
             }
             for j in 0..i {
                 let differs = (0..20).any(|t| s.diff_string(t) != r.solutions[j].diff_string(t));
-                assert!(differs, "solutions {j} and {i} have the same signed pattern");
+                assert!(
+                    differs,
+                    "solutions {j} and {i} have the same signed pattern"
+                );
             }
             eprintln!(
                 "S1 solution {i}: weight {} {:?}",
@@ -3099,7 +3562,10 @@ mod tests {
                 words.iter().map(|&t| s.diff_string(t)).collect::<Vec<_>>()
             );
         }
-        let cfg = PropConfig { schedule_only: true, ..PropConfig::default() };
+        let cfg = PropConfig {
+            schedule_only: true,
+            ..PropConfig::default()
+        };
         for seed in 1..=2u64 {
             let c = sfs_by_local_collision(&p, 20, seed).expect("route-1 pair");
             let (h, m1, m2) = (be8(&c.chaining, 32), be16(&c.m1, 32), be16(&c.m2, 32));
@@ -3108,7 +3574,8 @@ mod tests {
             for t in 0..20 {
                 ch.set_word(ch.id_w(t), &diffs[t]);
             }
-            propagate_with(&mut ch, &cfg).expect("route-1 message differences are schedule-consistent");
+            propagate_with(&mut ch, &cfg)
+                .expect("route-1 message differences are schedule-consistent");
         }
         let r = message_search(&p, 20, &[3, 11], &MessageOptions::default());
         eprintln!("S1 {{3,11}}: {:?} {:?}", r.outcome, r.contradiction);
@@ -3122,12 +3589,23 @@ mod tests {
     fn plain_search_msg_diffs(seed: u64) -> Vec<GcWord> {
         let p = Sha2Params::sha256();
         let start = sfs_start(&p, 20, &[5, 6, 7, 8, 13], &Chaining::Free);
-        let res = search(&start, &SearchOptions { seed, wall_seconds: 120.0, ..SearchOptions::default() });
+        let res = search(
+            &start,
+            &SearchOptions {
+                seed,
+                wall_seconds: 120.0,
+                ..SearchOptions::default()
+            },
+        );
         let fp = assert_pair_ok(&res, 20);
         pair_msg_diffs(&p, 20, &fp.chaining1, &fp.m1, &fp.m2)
     }
 
-    fn staged_from(diffs: &[GcWord], a: Option<&StepWindow>, e: Option<&StepWindow>) -> Characteristic {
+    fn staged_from(
+        diffs: &[GcWord],
+        a: Option<&StepWindow>,
+        e: Option<&StepWindow>,
+    ) -> Characteristic {
         let p = Sha2Params::sha256();
         staged_start_propagated(&p, 20, &[5, 6, 7, 8, 13], diffs, a, e, &Chaining::Free)
             .expect("template of a known pair must be consistent")
@@ -3157,12 +3635,18 @@ mod tests {
                 ..SearchOptions::default()
             };
             let res = search(&start, &opts);
-            eprintln!("S2 seed {seed}: {:?} in {:.2} s: {:?}", res.outcome, res.stats.seconds, res.stats);
+            eprintln!(
+                "S2 seed {seed}: {:?} in {:.2} s: {:?}",
+                res.outcome, res.stats.seconds, res.stats
+            );
             let fp = assert_pair_ok(&res, 20);
             assert_eq!(fp.verified_ir_at_n_plus_1, Some(false));
             assert!(satisfies(&start, &fp.chaining1, &fp.m1, &fp.m2));
             let got = pair_msg_diffs(&start.params, 20, &fp.chaining1, &fp.m1, &fp.m2);
-            assert_eq!(got, diffs, "the pair must have exactly the fixed signed message differences");
+            assert_eq!(
+                got, diffs,
+                "the pair must have exactly the fixed signed message differences"
+            );
         }
     }
 
@@ -3188,7 +3672,10 @@ mod tests {
             ..SearchOptions::default()
         };
         let res = search(&start, &opts);
-        eprintln!("S3: {:?} in {:.2} s: {:?}", res.outcome, res.stats.seconds, res.stats);
+        eprintln!(
+            "S3: {:?} in {:.2} s: {:?}",
+            res.outcome, res.stats.seconds, res.stats
+        );
         let fp = assert_pair_ok(&res, 20);
         assert_eq!(fp.verified_ir_at_n_plus_1, Some(false));
     }
@@ -3204,7 +3691,13 @@ mod tests {
         ch.differ = sfs_start(&p, 20, &[5, 6, 7, 8, 13], &Chaining::Free).differ;
         let mut out = Vec::new();
         for order in [DecisionOrder::Default, DecisionOrder::StepOrder] {
-            let res = search(&ch, &SearchOptions { order, ..SearchOptions::default() });
+            let res = search(
+                &ch,
+                &SearchOptions {
+                    order,
+                    ..SearchOptions::default()
+                },
+            );
             assert_eq!(res.outcome, Outcome::Pair);
             assert_eq!(res.stats.decisions, 0);
             let fp = res.pair.unwrap();

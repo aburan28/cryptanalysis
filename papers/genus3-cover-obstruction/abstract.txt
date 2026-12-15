@@ -1,0 +1,8 @@
+Genus-3 Covers Do Not Beat Pollard Rho for Prime-Field ECDLP
+
+Anonymous
+
+Genus-3 hyperelliptic covers have been proposed as a path to sub-rho index calculus for prime-field elliptic-curve discrete logarithm problems (ECDLP). We show that this path is obstructed by a structural mismatch: the cover's factor base size grows with the base field q, independent of the target subgroup order N_E, while rho's cost scales as N_E^{1/2}. For a prime-field ECDLP where N_E ≈ q, the cover's cost is at least q^{4/3}, exceeding rho's q^{1/2} by a factor of q^{5/6}. The measured genus-3 speedup of 0.12 · N_J^{1/2} is valid only when the Jacobian order N_J >> q^{8/3}; it does not transfer to the prime-field ECDLP case.
+
+Keywords: elliptic curve discrete logarithm, index calculus, hyperelliptic cover, genus-3, Pollard rho
+Category: math.NT
