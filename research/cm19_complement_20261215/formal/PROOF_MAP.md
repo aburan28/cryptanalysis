@@ -82,3 +82,7 @@ Alternate.lean checks the iterated matrix coefficients using formal ring element
 ## R kernel histories
 
 History.lean verifies the two graph preimage rules, the next second coordinate, first common digit, separating digit and exact difference identities. The induction with valuations, identification of geometric kernels and surjectivity cancellation use the written argument.
+
+## T collision
+
+Collision.lean expands both words in the original coordinates, proves the scaled difference and square of its factor, checks the graph criterion under annihilation by nine and factors the characteristic polynomial modulo eleven. The companion identification and coprime torsion decomposition are written arguments.

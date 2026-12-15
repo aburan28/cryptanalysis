@@ -11,7 +11,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | 59 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | 63 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -228,3 +228,5 @@ For the two histories in S, multiply the original step matrices using bw=5. Thei
 The off-diagonal terms cancel upon squaring N. Thus Δ kills all pairs of eleven-torsion points and its kernel lies in E[99]², since NΔ=[99]I. Decompose this torsion by coprimality of 9 and 11. On E[9]², eleven is a unit and the first row of N forces P=−(w/2)Q, where 2 is invertible modulo nine. This suffices for the second row by bw=5. Hence the full agreement locus is the direct sum of E[11]² and this graph over E[9]. It is étale in characteristic seven. [pcc:unverified]
 
 On E[11] the characteristic polynomial has the distinct roots 1 and 7 modulo eleven. The order of 7 modulo eleven is ten. The rational size of E[11] is thus 121 in degrees divisible by ten and eleven otherwise. Square this quantity and multiply by the level-two fixed count from M to obtain the number of agreeing pairs. Agreement on the full group first fails in extension degree two, where E(F49) has 55 points and only 121 pairs agree. Over the quartic extension the predicted agreement count is 1,089. Full geometric agreement torsion becomes rational first at degree lcm(10,12)=60. [pcc:unverified]
+
+A [quadratic disagreement](collision-t/tests.stdout) is already visible at (O,(0,i)) with i²=−1. The history 01010 gives ((6,2i),(6,5i)), whereas 10101 gives ((6,5i),(0,6i)). The two eigenspaces had 121 and nine agreeing pairs. Their product gives 1,089 over the quartic field. The test also found all 14,641 distinct images of N on the eleven-torsion pair module and verified each of the 60 fixed counts. [Lean factors](formal/CM19/Collision.lean). [pcc:unverified]
