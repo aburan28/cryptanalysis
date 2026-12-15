@@ -4574,3 +4574,131 @@ fn cm19_two_conjugate_split() {
         serde_json::json!({"joint":bounds.iter().min().unwrap()+1})
     );
 }
+
+struct ComplementSearch {
+    powers: [i64; 11],
+    allowed: Vec<[u32; 121]>,
+    filter: Vec<bool>,
+    stack: [ReducedMap; 6],
+    word: [PairOp; 6],
+    counts: [u64; 6],
+    hits: u64,
+}
+impl ComplementSearch {
+    fn verify(&mut self, x: i64) {
+        for (r, &u) in self.powers.iter().enumerate() {
+            let sign = if u == x {
+                1
+            } else if K_ORDER - u == x {
+                -1
+            } else {
+                continue;
+            };
+            let mut values = [[0; 11]; 7];
+            values[0][0] = 1;
+            for (i, (l, j, k, s)) in self.word.into_iter().enumerate() {
+                values[i + 1] = digit_sum(&values, ((l, 0, 1), (j, k, s)));
+            }
+            let mut primary = values[6].map(|v| -sign * v);
+            primary.rotate_left(r);
+            primary[0] += 1;
+            assert_eq!(which_lift(primary), 6);
+            if self.hits == 0 {
+                println!(
+                    "{}",
+                    serde_json::json!({"word":self.word,"sign":sign,"rotate_left":r,"primary":primary})
+                );
+            }
+            self.hits += 1;
+            return;
+        }
+    }
+    fn finish(&mut self) {
+        let [a, b] = self.stack[5];
+        for j in 0..6 {
+            let [x, y] = self.stack[j];
+            let mut mask = self.allowed[b as usize][y as usize];
+            if j == 5 {
+                mask &= (1 << 12) - 1;
+            }
+            while mask != 0 {
+                let v = mask.trailing_zeros() as usize;
+                mask &= mask - 1;
+                let k = v / 2;
+                let s = if v.is_multiple_of(2) { 1 } else { -1 };
+                let z = (a + s * x * self.powers[k]).rem_euclid(K_ORDER);
+                if self.filter[z as usize & 65535] {
+                    self.word[5] = (5, j, k, s);
+                    self.verify(z);
+                }
+            }
+        }
+    }
+    fn visit(&mut self, i: usize) {
+        self.counts[i] += 1;
+        if i == 5 {
+            self.finish();
+            return;
+        }
+        for l in (if i == 4 { 4 } else { 0 })..=i {
+            let [a, b] = self.stack[l];
+            for j in 0..=l {
+                let [x, y] = self.stack[j];
+                for k in 0..if l == j { 6 } else { 11 } {
+                    let p = x * self.powers[k] % K_ORDER;
+                    let q = y * (1 + 22 * k as i64) % 121;
+                    for s in [1, -1] {
+                        if l == j && k == 0 && s < 0 {
+                            continue;
+                        }
+                        self.stack[i + 1] =
+                            [(a + s * p).rem_euclid(K_ORDER), (b + s * q).rem_euclid(121)];
+                        self.word[i] = (l, j, k, s);
+                        self.visit(i + 1);
+                    }
+                }
+            }
+        }
+    }
+}
+#[test]
+fn cm19_complement_six() {
+    let powers = shift_scalars();
+    let mut filter = vec![false; 65536];
+    for &x in &powers {
+        for y in [x, K_ORDER - x] {
+            filter[y as usize & 65535] = true;
+        }
+    }
+    let mut allowed = vec![[0u32; 121]; 121];
+    for (b, row) in allowed.iter_mut().enumerate() {
+        for (y, bits) in row.iter_mut().enumerate() {
+            let mut q = y;
+            for k in 0..11 {
+                assert_eq!(q, y * (1 + 22 * k) % 121);
+                if (b + q).is_multiple_of(121) {
+                    *bits |= 1 << (2 * k);
+                }
+                if b == q {
+                    *bits |= 1 << (2 * k + 1);
+                }
+                q = q * 23 % 121;
+            }
+        }
+    }
+    let mut search = ComplementSearch {
+        powers,
+        allowed,
+        filter,
+        stack: [[1, 1]; 6],
+        word: [(0, 0, 0, 0); 6],
+        counts: [0; 6],
+        hits: 0,
+    };
+    search.visit(0);
+    assert_eq!(search.counts, [1, 11, 484, 47916, 8433216, 834888384]);
+    println!(
+        "{}",
+        serde_json::json!({"counts":search.counts,"hits":search.hits})
+    );
+}
