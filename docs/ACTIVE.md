@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Prove and independently audit tight multi-pair certificate bounds for ordered triples (Codex, started 2026-12-15, branch codex/multipair-cover-20261215, PR #2931) [pcc:unverified]
+- [x] Prove tight bounds for grouped exclusions and explicit pair lists. [Report](../research/multipair_cover_20261215/report.md) (Codex, started 2026-12-15, branch codex/multipair-cover-20261215, PR #2931) [pcc:unverified]
 - [x] Cheon tail screen: mod-prime early reject for the rational dependency tail (`research/prime_field_relation_next_20261211/cheon_tail_screen_20261214`): lossless mod-good-prime screen over the exact relation box; P1/P2/P4/P5 hold, P3 misses at p=103 (retained); rational tail -44% to -56% on the dense cells, identical relation output vs the frozen selector panel (OpenCode, started 2026-12-14, branch research/cheon-tail-screen-20261214, PR #2928, conductor T-855; merged 2026-12-15, merge commit 1ce6170c1) [pcc:unverified]
 - [x] Stage-9 generic pair-table index calculus end to end (`ic:prime-split-graph-secant-lane1`): fully charged generic arity-4 table DLP on six fresh prime-order curves, `r = 10^3` to `10^6`, recovers every scalar at `7.3x`-`11.1x` matched rho; fitted exponent `0.573` against rho `0.525` (predicted `0.65`-`0.90`, missed), gap grew `1.5x`, dense elimination `4%`-`9%` (predicted `>= 25%`, missed); window too small to confirm `r^(2/3)`-`r^(3/4)` (Antigravity, completed 2026-12-15, branch research/prime-table-ic-e2e-20261214, PR #2922) [pcc:unverified]
 - [x] Common sites at both endpoints at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-endpoint-sites-20261214, PR #2924)

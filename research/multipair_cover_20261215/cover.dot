@@ -1,0 +1,14 @@
+digraph cover {
+  graph [bgcolor="white", ranksep=0.23, nodesep=0.3, pad=0.1];
+  node [shape=box, style="rounded,filled", fontsize=12, fontname="DejaVu Sans",
+        color="#334155", fillcolor="#f1f5f9", margin="0.13,0.09"];
+  edge [color="#64748b", arrowsize=0.65];
+  t [label="B = 27  •  h = 4\n2,925 increasing triples",fillcolor="#dbeafe"];
+  p [label="Pack 16 progressions\nAt most one per legal guard"];
+  c [label="Split at middle block 3\n6 left tiles + 10 right tiles"];
+  g [label="Exact minimum\n16 grouped exclusions",fillcolor="#dcfce7"];
+  e [label="List the pairs explicitly\n78 left + 91 right = 169 entries",fillcolor="#fef3c7"];
+  t -> {p c};
+  {p c} -> g;
+  g -> e;
+}
