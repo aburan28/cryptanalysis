@@ -823,4 +823,23 @@ theorem mixtureDifference (r k:Nat) :
 #print axioms pairOther
 #print axioms pairWeights
 #print axioms mixtureDifference
+
+theorem complementaryRecovery (e x:R) :
+    x-(1-e)*x=e*x := by grind
+
+theorem matrixSetupSaving (n:Nat) (h:2 ≤ n) :
+    9*141+121*n < 6*141*n := by omega
+
+theorem normBlocks (a b c d e f g h i j k:R) :
+    let u := b*((c*d)*(e*f))
+    let v := g*((h*i)*(j*k))
+    a*(u*v)=a*b*c*d*e*f*g*h*i*j*k := by grind
+
+theorem normInverse (x t v:R) (hn:x*t=v) (hu:v^6=1) :
+    x*(v^5*t)=1 := by grind
+
+#print axioms complementaryRecovery
+#print axioms matrixSetupSaving
+#print axioms normBlocks
+#print axioms normInverse
 end CM19

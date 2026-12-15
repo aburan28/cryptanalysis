@@ -517,3 +517,7 @@ Recover exactly the 18 CR witnesses by deterministic replay. For each enumerate 
 ## DP. Frobenius-based inversion under matched checks
 
 Reuse DN's matrix and replace affine denominator powering by norm inversion. Compute the product of ten successive conjugates starting at exponent zero via blocks of size 2,4,5,10. Shift once and multiply by the original denominator. Check that the norm is a nonzero base element. Invert there by three base products and scale the shifted product. Keep all existing slope, curve and output checks. Compare with dense Frobenius plus binary inversion, charging the matrix once per arm, all base products and accumulations including the three base inversion products separately. Replay all DN arms on both panels. Validate separate field examples against direct powering. Report any change of ranking. Same limits as AC. [pcc:unverified]
+
+## DQ. Replay the twelve-shift program on both tasks
+
+Use DO's reassociated final sums for the direct rational check and for the primary split. Compare to the prior cached direct word and rotated split on all DI classes and both panels, also in the matched DN and DP arithmetic models. Verify agreement including rejected inputs, the identity and reconstruction. Record any exceptional orders, and recompute the direct crossover on nonrational inputs against the seventeen-shift admission method. Same limits as AC. [pcc:unverified]
