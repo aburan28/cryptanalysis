@@ -513,3 +513,7 @@ In the fixed polynomial basis, build the eleven columns of seventh powering by s
 ## DO. Shift costs for the full split among CR's seven-sum words
 
 Recover exactly the 18 CR witnesses by deterministic replay. For each enumerate all 11⁷ rotation assignments under CT caching with no shifts already supplied. Charge any final shifts needed to give lift six and record the first minimum for each word. Check each chosen expansion and lift independently. Choose a global minimum within this sample, reporting ties and avoiding any general shift-optimality claim. Same limits as AC. [pcc:unverified]
+
+## DP. Frobenius-based inversion under matched checks
+
+Reuse DN's matrix and replace affine denominator powering by norm inversion. Compute the product of ten successive conjugates starting at exponent zero via blocks of size 2,4,5,10. Shift once and multiply by the original denominator. Check that the norm is a nonzero base element. Invert there by three base products and scale the shifted product. Keep all existing slope, curve and output checks. Compare with dense Frobenius plus binary inversion, charging the matrix once per arm, all base products and accumulations including the three base inversion products separately. Replay all DN arms on both panels. Validate separate field examples against direct powering. Report any change of ranking. Same limits as AC. [pcc:unverified]
