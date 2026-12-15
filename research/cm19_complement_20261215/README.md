@@ -987,3 +987,11 @@ The seven-addition identity holds already in O. Subtract 9070+776X from the disp
 | Trace then seven additions | 33,021 | 153,450 | 220,389 |
 
 The direct word is cheapest on accepted points. With this rejection-heavy fixture, the trace-first word saves 21,336 multiplications over trace then quotient. Neither timing nor a scalar recovery advantage is implied. The Frobenius calls still use seventh powers and coordinate verification. [pcc:unverified]
+
+## CT. The fixed seven-step graph needs ten forward shifts
+
+Store each result Xᵢ rotated by rᵢ modulo eleven, with r₀=0. For the step Xᵢ₊₁=Xᵢ±πᵏXⱼ the additional offsets from the stored orientations are rᵢ₊₁−rᵢ and rᵢ₊₁+k−rⱼ, reduced to 0 through 10. For each source the largest offset required among all uses equals the number of forward shifts with caching. It is achievable by keeping the intervening iterates and necessary since the only shift primitive advances one place. An available πP saves one if P needs any shift. Distinct nodes cannot share an orbit up to sign on D, since equality would shorten the seven-addition solution. A nontrivial shortened orbit before the output would have zero component on K and either solve a different scalar projection or vanish. Here the proper prefixes have nonzero K component by their coefficients and norms below B. The enumeration counts formal rotations, with no output shortcuts from knowing that an admitted output is rational. [pcc:unverified]
+
+The [rotation test](ct/tests.stdout) at e165fc4c0 covered 11⁷ assignments and checked representative expansions for each final rotation. The minima for rotations zero through ten are 10, 11, 12, 13, 14, 15, 16, 17, 16, 17 and 17. Zero alone minimizes over freely chosen lifts. Its unique assignment uses no rotations and saves the second computation of πP. With πP already available, every minimum decreases by one. For the exact map, explicitly shifting the result of a nonzero final rotation back to zero cannot improve this minimum, as the uncorrected schedules already require more shifts. [pcc:unverified]
+
+The [first 90-test pass](combined-cs/tests.stdout) was followed by an isolated [parity lint failure](lint-cs/stderr). The correction uses the unsigned integer divisibility method and retains the original CR sample. [pcc:unverified]

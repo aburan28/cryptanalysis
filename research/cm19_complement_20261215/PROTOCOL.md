@@ -429,3 +429,7 @@ Use CR's selected word exactly. Check its unreduced order element, the output of
 ## CT. Minimize the Frobenius work for the fixed word
 
 Retain CR’s seven-step dependency graph. Allow independent cyclic rotations of intermediate points, sign changes and caching of all positive Frobenius iterates. One paid shift maps an available point to its next iterate. All shifts must use forward powers modulo eleven. Determine the minimum number of shifts for an unrestricted final lift, for exact 2U on H, and for the same two objectives when P and πP are already available. Require a certificate of minimality by exact dynamic programming or bounded enumeration and validate every schedule by coefficient expansion. Record the difference between freely rotating the final lift on D and restoring it on H. No arithmetic cost inference until matched replay. Same limits as AC. [pcc:unverified]
+
+## CU. Share the trace test with the projection
+
+Compare on the unchanged AE panel. Use direct cached seven, trace via T₁₁=P+πT₁₀ tested by equality with −P, and a trace test sharing X₁=P+π³P with the projection. Compute T₆=X₁+πX₁+π²X₁ and test T₆+π⁶T₆=P since T₁₂=T₁₁+P. On acceptance retain both πP and X₁ and any intermediate Frobenius shifts already computed. For matched controls use equality-based admission before the quotient and the previous trace-first word. Charge input, setup, accepted and rejected cases and repeat all arms. Record the break-even accepted fraction for the measured class averages, keeping workloads explicit. Same limits as AC. [pcc:unverified]
