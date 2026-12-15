@@ -365,3 +365,7 @@ Repeat the CB calculation for the complementary cubic using only its displayed n
 ## CD. Exhaust the smallest elliptic covers
 
 Enumerate pullback vectors of mixed lengths one through three, both by shell and by the two quadratic push coordinates whose norm sum is twice the length. Retain precisely the split pairs yielding integral coordinates in the proven mixed basis. Identify the four known covers up to sign, any additional vectors, and every pair attaining a basis. For each degree group compare pullback and push directions on rational eleven-torsion and count orthogonal pairs. Distinguish maps up to translation and sign from multiple representations. Same limits as AC. [pcc:unverified]
+
+## CE. Minimum cover degrees for every rational direction
+
+For the twelve lines of the rational plane in the mixed coordinates, determine the first degree of a pullback and of a push separately. Require primitive columns, checked by ideal index. Record the first occurrence without that constraint too. Check all shells in increasing order through degree 30 or full coverage on both sides. Report minimum degrees, multiplicities up to sign and representatives. Compare with the split enumeration and test whether each minimum can be paired with a second primitive column of degree at most 30 giving a basis. No optimality claim beyond the search where coverage fails. Same limits as AC. [pcc:unverified]

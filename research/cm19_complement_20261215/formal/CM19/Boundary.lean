@@ -584,4 +584,31 @@ theorem exactFirst (a x:R) (unit:∃ y:R,x*y=1)
 #print axioms divideRight
 #print axioms padFive
 #print axioms exactFirst
+
+theorem orderDiskIdentity (a b:R) :
+    4*(a*a-3*a*b+7*b*b)=(2*a-3*b)^2+19*b*b := by grind
+
+def smallOrder : List (Int × Int) :=
+  [(-2,-1),(-1,-1),(-2,0),(-1,0),(0,0),(1,0),(2,0),(1,1),(2,1)]
+
+def orderDegree (x:Int × Int) : Int :=
+  x.1*x.1-3*x.1*x.2+7*x.2*x.2
+
+def differentialPairs (u v:Int) :=
+  (smallOrder.flatMap fun x => smallOrder.map fun y => (x,y)).filter fun (x,y) =>
+    x.1 % 7 == u && y.1 % 7 == v && orderDegree x + orderDegree y == 6
+
+theorem originalRow : differentialPairs 1 2 = [((1,0),(2,1))] := by decide
+
+theorem complementaryRow :
+    (differentialPairs 1 1).filter (fun (x,_) => (x.1+x.2)%11 == 2) =
+      [((1,1),(1,0))] := by decide
+
+theorem quadraticCoordinates (x y b:R) :
+    (b*x+2*y)-b*x=2*y := by grind
+
+#print axioms orderDiskIdentity
+#print axioms originalRow
+#print axioms complementaryRow
+#print axioms quadraticCoordinates
 end CM19

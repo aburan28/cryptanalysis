@@ -166,3 +166,5 @@ BS–BU use perpendicularBasis and perpendicularAction for the direct generator 
 BV–BX use normQuotient under a cancellation hypothesis, stableRows on an input killed by eleven, and sharedAdjustment modulo 121. Audit 44 passed 187 declarations. The geometric quotient criterion, exhaustive action counts and coordinate replay remain separate. The first source check was interrupted by the executor. The retry completed. [pcc:unverified]
 
 BY–CA use divideRight for inverse-column cancellation, padFive for scalar padding on the primary group and exactFirst for uniqueness with a unit input coefficient. Audit 45 passed 190 declarations. Enumeration, adjoint existence and coordinate costs remain separate. [pcc:unverified]
+
+CB–CD use orderDiskIdentity for the norm bound, originalRow and complementaryRow for the finite filters on the displayed list and quadraticCoordinates for the split parametrization. Audit 46 passed 194 declarations. The finite filters use kernel reduction. Completeness of the disk, the geometric facts and the coordinate calculations are separate. [pcc:unverified]
