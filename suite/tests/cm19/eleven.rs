@@ -336,12 +336,16 @@ fn admission(f: Field, p: Point, k: i64, trace_first: bool) -> Option<Point> {
     rational.then_some(z)
 }
 
-fn coordinate_panel(trace_first: bool) -> (u64, Cost, Cost, Cost, Cost) {
+fn coordinate_panel(arm: Arm) -> (u64, Cost, Cost, Cost, Cost) {
     take_cost();
     let f = Field { a: 1, b: 1 };
     assert!(f.irreducible());
     let a = 16_341_293;
     let k = a * (1..11).find(|v| v * a % 11 == 1).unwrap();
+    let coeff = match arm {
+        Arm::ShortQuotient | Arm::Quotient => Some(quotient(a)),
+        _ => None,
+    };
     let setup = take_cost();
     let x = digits(9);
     let p = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
@@ -366,7 +370,10 @@ fn coordinate_panel(trace_first: bool) -> (u64, Cost, Cost, Cost, Cost) {
             for j in 0..4 {
                 panel[j] += build[j];
             }
-            let answer = admission(f, input, k, trace_first);
+            let answer = match arm {
+                Arm::Project | Arm::Trace => admission(f, input, k, arm == Arm::Trace),
+                _ => short_admit(f, input, k, arm, coeff),
+            };
             let delta = take_cost();
             assert_eq!(answer, (i % 11 == 0).then_some(expected));
             let row = usize::from(answer.is_some());
@@ -380,19 +387,95 @@ fn coordinate_panel(trace_first: bool) -> (u64, Cost, Cost, Cost, Cost) {
     let total: Cost = std::array::from_fn(|i| setup[i] + panel[i] + totals[0][i] + totals[1][i]);
     println!(
         "{}",
-        json!({"trace_first":trace_first,"k":k,"setup":setup,"fixture":panel,"rejected":totals[0],"accepted":totals[1],"counts":counts,"total":total})
+        json!({"arm":format!("{arm:?}"),"coeff":coeff,"k":k,"setup":setup,"fixture":panel,"rejected":totals[0],"accepted":totals[1],"counts":counts,"total":total})
     );
     (total[0], setup, panel, totals[0], totals[1])
 }
 
 #[test]
 fn cm19_admission() {
-    let project = coordinate_panel(false);
-    let trace = coordinate_panel(true);
-    assert_eq!(project, coordinate_panel(false));
+    let project = coordinate_panel(Arm::Project);
+    let trace = coordinate_panel(Arm::Trace);
+    assert_eq!(project, coordinate_panel(Arm::Project));
     assert_eq!((project.1, project.2), (trace.1, trace.2));
     println!(
         "{}",
         json!({"trace_saves_multiplications":trace.0<project.0})
     );
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Arm {
+    Project,
+    Trace,
+    Short,
+    ShortQuotient,
+    Quotient,
+}
+
+fn quotient(norm: i64) -> [i64; 3] {
+    let (mut x, mut y) = (0i64, 0i64);
+    for _ in 0..11 {
+        (x, y) = (1 - 7 * y, x - 3 * y);
+    }
+    let b = -(x + y) / 11;
+    let a = y + 4 * b;
+    assert_eq!((-a - 7 * b, a - 4 * b), (x, y));
+    assert_eq!(a * a - 3 * a * b + 7 * b * b, norm);
+    let inv = (1..11).find(|i| ((a + b) * i).rem_euclid(11) == 1).unwrap();
+    [a, b, inv]
+}
+
+fn short_admit(f: Field, p: Point, k: i64, arm: Arm, coeff: Option<[i64; 3]>) -> Option<Point> {
+    let pi = f.pi(p);
+    if arm != Arm::Quotient {
+        let shift = |q, n| (0..n).fold(q, |t, _| f.pi(t));
+        let two = f.add(p, pi);
+        let four = f.add(two, shift(two, 2));
+        let five = f.add(p, f.pi(four));
+        let ten = f.add(five, shift(five, 5));
+        if f.add(p, f.pi(ten)).is_some() {
+            return None;
+        }
+    }
+    let Some([a, b, inv]) = coeff else {
+        return Some(f.times(k, p));
+    };
+    let signed = |q: Point, v: i64| {
+        if v < 0 {
+            q.map(|(x, y)| (x, scale(-1, y)))
+        } else {
+            q
+        }
+    };
+    let u = signed(p, a);
+    let v = signed(pi, b);
+    let table = [None, u, v, f.add(u, v)];
+    let mut z = None;
+    for i in (0..(a.unsigned_abs() | b.unsigned_abs()).ilog2() + 1).rev() {
+        z = f.add(z, z);
+        let index = ((a.unsigned_abs() >> i) & 1) + 2 * ((b.unsigned_abs() >> i) & 1);
+        if index != 0 {
+            z = f.add(z, table[index as usize]);
+        }
+    }
+    if z.is_some_and(|(x, y)| x[1..] != [0; 10] || y[1..] != [0; 10]) {
+        assert_eq!(arm, Arm::Quotient);
+        return None;
+    }
+    Some(f.times(inv, z))
+}
+
+#[test]
+fn cm19_short_trace() {
+    let trace = coordinate_panel(Arm::Trace);
+    let short = coordinate_panel(Arm::Short);
+    let combined = coordinate_panel(Arm::ShortQuotient);
+    let direct = coordinate_panel(Arm::Quotient);
+    assert_eq!(short, coordinate_panel(Arm::Short));
+    assert_eq!(short.3, combined.3);
+    for row in [short, combined, direct] {
+        assert_eq!((row.1, row.2), (trace.1, trace.2));
+    }
+    println!("{}", json!({"short_saves_rejected":short.3[0]<trace.3[0]}));
 }
