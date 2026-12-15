@@ -97,3 +97,9 @@ At precision 3ᵐ compare matrices on the entire torsion module. Predict first s
 Post hoc model suggested by U. At m≥2 let k=m−2. Predict every collision at length 2m−1 has the form prefix, one differing bit, reversed complemented prefix, two identical terminal bits. The last two bits mean a common two-bit word, allowing 00,01,10,11. There should be 2ᵐ unordered pairs and no larger classes. At m=1 both one-bit suffixes should collide on changing the first bit.
 
 Group two-column actions by their full modular matrix independently of the predicted label. Require equality of the actual and predicted sets of unordered pairs. Use m=1 through 10, with level ten held out from U. Check a one-bit perturbation for every matched interior when m≥3. Test direct divisibility and separation at the next precision. Preserve every mismatch.
+
+## W. Distinguish histories on both rational and torsion inputs
+
+Combine S and V. Predict the first simultaneous collision at length six for m=1 and 2m+3 otherwise. The two possible central blocks are 00000 versus 11111 and 01010 versus 10101. Predict four pairs at m=1 and 2^(m+1) otherwise. Each should separate at the next ternary level. Raising the eleven-adic precision by one should separate exactly the alternating half. [pcc:unverified]
+
+Enumerate all words at the boundary for m=1 through 8. Compare the product modulus against separate evaluations on the two basis vectors. Require every equal pair to agree with the predicted labels and no larger classes. Check the preceding level by testing for a common last bit of a colliding pair with equal prefixes after deletion. Any earlier equality would persist by appending identical steps. Preserve mismatches.
