@@ -4050,6 +4050,13 @@ pub struct RunParams {
     /// machine word (a prime field `F_p` or an odd extension field `F_{p^k}`, e.g. `F_{p²}`);
     /// no-op elsewhere. Off by default. See [`super::cantor::HyperellipticCurve::fast_degree_one_places`].
     pub fast_places: bool,
+    /// Use the specialised small-degree product for odd extension base fields
+    /// `F_{p^k}` (`--fast-fq-mul`; currently `k = 2`, odd `p < 2^31`). The same
+    /// field element as the generic path, so relations, the logarithm and every
+    /// counted operation are identical and only time changes. A no-op over
+    /// prime fields, in characteristic 2 and 3, and for `k != 2`. Off by
+    /// default. See [`super::fpext::set_fast_small_k`].
+    pub fast_fq_mul: bool,
     /// Test whether a reduced divisor's Mumford `u(x)` is `1`-smooth with the
     /// discriminant-accelerated [`super::poly::Poly::is_1_smooth_fast`] instead
     /// of the generic squarefree + distinct-degree Frobenius (`--fast-smooth`).
@@ -4127,6 +4134,7 @@ impl Default for RunParams {
             decomp_fold14: false,
             restart_comb: 0,
             fast_places: false,
+            fast_fq_mul: false,
             fast_smooth: false,
             explicit_add: false,
             rho_predict_only: false,
@@ -4551,6 +4559,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
 ) -> Result<(Value, Option<RelationStore<C::Elem>>), String> {
     let t_all = Instant::now();
     prep.curve.set_fast_places(params.fast_places);
+    super::fpext::set_fast_small_k(params.fast_fq_mul);
     prep.curve.set_fast_smooth(params.fast_smooth);
     prep.curve.set_explicit_add(params.explicit_add);
     let ops_run0 = prep.curve.group_ops();
@@ -5692,6 +5701,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             "seconds": rel_seconds, "group_ops": rel_ops, "replay_group_ops": replay_ops,
             "restart_comb": params.restart_comb,
             "fast_places": params.fast_places,
+            "fast_fq_mul": params.fast_fq_mul,
             "fast_smooth": params.fast_smooth,
             "explicit_add": params.explicit_add,
             "explicit_fallbacks": prep.curve.explicit_fallbacks(),
@@ -6466,6 +6476,7 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
 /// Curve facts and the bound plan, without solving.
 pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams) -> Value {
     prep.curve.set_fast_places(params.fast_places);
+    super::fpext::set_fast_small_k(params.fast_fq_mul);
     prep.curve.set_fast_smooth(params.fast_smooth);
     prep.curve.set_explicit_add(params.explicit_add);
     let g = prep.genus as usize;
