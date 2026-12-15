@@ -55,3 +55,9 @@ For level n and extension degree e the candidate rational kernel consists of the
 For coprime integers a,c encode Q as (aQ,cQ). Predict an integral left inverse after every depth n over any extension field. For output (X,Y), the invariant 2X+wY is (2a+cw)Q. Compose with 2a+cb to get NQ for N=4a²+2ac+5c². Also reconstruct 3ⁿQ via a Bézout pair for a,c and triangular elimination. Require gcd(N,3ⁿ)=1. Prove the inverse before testing. Compare with the endomorphism slope (wQ,Q) which dies on nonzero three-torsion after one step.
 
 Test all coprime ordered pairs in [−3,3]² at depths 1 through 4 on every vector modulo 81 in the companion model, and on the actual rational transition table at depths 1 through 5. Require integral recovery, including negative coefficients and axes. Check the contrasting slope on all nine geometric level-one points using the recorded permutation. No operation or solver comparison.
+
+## O. Primitive endomorphism slopes
+
+Let A = Z[π]. For an A-primitive pair α,γ predict an integral left inverse iff 2α+wγ is nonzero modulo 3, at every positive depth. Predict the geometric kernel on the line is E[3ʰ], h=min(n,v₃(2α+wγ)), taking infinite valuation at zero. This predicts exactly one exceptional slope on the ten-element projective line over A/3.
+
+At precision 81 exhaust the two disjoint charts (α,1) for all α and (1,γ) for γ divisible by three. At depths 1 through 4 enumerate the 6561 input vectors independently of the valuation and record the histogram of kernel sizes. Verify each kernel vector is in the predicted subgroup and compare cardinalities. Require 7290 lines, including the chart at infinity. Retain the full residue-slope classification and the histograms. Check that the fixed level-one graph slope does not keep losing higher torsion at every step. Derive the exception before running. No solver timing.
