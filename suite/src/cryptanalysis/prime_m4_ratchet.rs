@@ -5221,6 +5221,116 @@ pub fn run_table_ic_suite(seeds_path: &PathBuf) -> Result<Value, String> {
     run_table_ic_suite_with(seeds_path, false, &[1.0, 2.0, 4.0, 8.0])
 }
 
+fn run_table_ic_cell(row: &Value, bsgs: bool, f_grid: &[f64]) -> Result<Value, String> {
+    let cname = row["cell"].as_str().ok_or("missing cell")?.to_string();
+    let p = row["p"].as_u64().ok_or("missing p")?;
+    let seed = u64::from_str_radix(
+        row["cell_seed_hex"]
+            .as_str()
+            .ok_or("missing cell_seed_hex")?
+            .trim_start_matches("0x"),
+        16,
+    )
+    .map_err(|e| e.to_string())?;
+    let record = if bsgs {
+        select_prime_order_curve_bsgs(p, seed)?
+    } else {
+        fresh_select_curve(p, seed)?.record
+    };
+    let order = record.group_order.ok_or("missing order")?;
+    let gen = record.generator.ok_or("missing generator")?;
+    let r4 = (order as f64).powf(0.25);
+    let mut eval_field = LocalField::new(p);
+    let scalars: Vec<u64> = (0..8u64)
+        .map(|i| {
+            let h = hash_words("prime-table-ic/v1/scalar", &[seed, p, i]);
+            1 + word_be(&h[0..8]) % (order - 1)
+        })
+        .collect();
+    let targets: Vec<Point> = scalars
+        .iter()
+        .map(|&d| scalar_mul(&mut eval_field, &record, gen, d).ok_or("identity target"))
+        .collect::<Result<_, _>>()?;
+
+    let mut rho_ops = Vec::new();
+    let mut rho_steps = Vec::new();
+    for (idx, &q) in targets.iter().enumerate() {
+        let r = solve_rho_negation_coordinate_only(&record, gen, order, q, seed)?;
+        if r.recovered_scalar != scalars[idx] {
+            return Err(format!("{cname}: rho mismatch on instance {idx}"));
+        }
+        rho_ops.push(r.charged_field_ops as f64);
+        rho_steps.push(r.group_steps_gae as f64);
+    }
+    let mean = |v: &[f64]| v.iter().sum::<f64>() / (v.len().max(1) as f64);
+
+    let mut grid = Vec::new();
+    for &f in f_grid {
+        let n = (f * r4).ceil() as usize;
+        let mut outs: Vec<Value> = Vec::new();
+        let mut ok = true;
+        let mut totals = Vec::new();
+        let mut comp = [0f64; 7];
+        for (idx, &q) in targets.iter().enumerate() {
+            match solve_dlp_table_ic(&record, gen, order, q, n, seed) {
+                Ok(o) => {
+                    if o.recovered_scalar != scalars[idx] {
+                        return Err(format!("{cname}: table IC wrong scalar at f={f}"));
+                    }
+                    totals.push(o.total_ops as f64);
+                    let parts = [
+                        o.base_ops + o.build_ops,
+                        o.target_ops,
+                        o.query_ops,
+                        o.lookups,
+                        o.elimination_ops,
+                        o.verify_ops,
+                        o.targets_used as u64,
+                    ];
+                    for (c, v) in comp.iter_mut().zip(parts.iter()) {
+                        *c += *v as f64;
+                    }
+                    outs.push(json!({
+                        "instance": idx,
+                        "total_ops": o.total_ops,
+                        "targets_used": o.targets_used,
+                        "relations_inserted": o.relations_inserted,
+                    }));
+                }
+                Err(e) => {
+                    ok = false;
+                    outs.push(json!({ "instance": idx, "error": e }));
+                }
+            }
+        }
+        let k = totals.len().max(1) as f64;
+        grid.push(json!({
+            "f": f,
+            "n": n,
+            "all_recovered": ok,
+            "successes": totals.len(),
+            "mean_total_ops": if ok { json!(mean(&totals)) } else { Value::Null },
+            "mean_setup_ops_base_and_table": comp[0] / k,
+            "mean_target_generation_ops": comp[1] / k,
+            "mean_query_ops": comp[2] / k,
+            "mean_lookups": comp[3] / k,
+            "mean_elimination_ops": comp[4] / k,
+            "mean_verify_ops": comp[5] / k,
+            "mean_targets_used": comp[6] / k,
+            "instances": outs,
+        }));
+    }
+    Ok(json!({
+        "cell": cname,
+        "p": p,
+        "order": order,
+        "curve": record,
+        "matched_rho_mean_ops": mean(&rho_ops),
+        "matched_rho_mean_group_steps": mean(&rho_steps),
+        "grid": grid,
+    }))
+}
+
 pub fn run_table_ic_suite_with(
     seeds_path: &PathBuf,
     bsgs: bool,
@@ -5230,119 +5340,29 @@ pub fn run_table_ic_suite_with(
         serde_json::from_slice(&fs::read(seeds_path).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
     let mut cells_out = Vec::new();
+    let mut excluded = Vec::new();
+    let started = std::time::Instant::now();
     for row in seeds_val["cells"]
         .as_array()
         .ok_or("SEEDS.json missing cells")?
     {
-        let cname = row["cell"].as_str().ok_or("missing cell")?.to_string();
-        let p = row["p"].as_u64().ok_or("missing p")?;
-        let seed = u64::from_str_radix(
-            row["cell_seed_hex"]
-                .as_str()
-                .ok_or("missing cell_seed_hex")?
-                .trim_start_matches("0x"),
-            16,
-        )
-        .map_err(|e| e.to_string())?;
-        let record = if bsgs {
-            select_prime_order_curve_bsgs(p, seed)?
-        } else {
-            fresh_select_curve(p, seed)?.record
-        };
-        let order = record.group_order.ok_or("missing order")?;
-        let gen = record.generator.ok_or("missing generator")?;
-        let r4 = (order as f64).powf(0.25);
-        let mut eval_field = LocalField::new(p);
-        let scalars: Vec<u64> = (0..8u64)
-            .map(|i| {
-                let h = hash_words("prime-table-ic/v1/scalar", &[seed, p, i]);
-                1 + word_be(&h[0..8]) % (order - 1)
-            })
-            .collect();
-        let targets: Vec<Point> = scalars
-            .iter()
-            .map(|&d| scalar_mul(&mut eval_field, &record, gen, d).ok_or("identity target"))
-            .collect::<Result<_, _>>()?;
-
-        let mut rho_ops = Vec::new();
-        let mut rho_steps = Vec::new();
-        for (idx, &q) in targets.iter().enumerate() {
-            let r = solve_rho_negation_coordinate_only(&record, gen, order, q, seed)?;
-            if r.recovered_scalar != scalars[idx] {
-                return Err(format!("{cname}: rho mismatch on instance {idx}"));
+        let name = row["cell"].as_str().unwrap_or("?").to_string();
+        match run_table_ic_cell(row, bsgs, f_grid) {
+            Ok(v) => {
+                eprintln!(
+                    "table-ic cell {name} done at {:.0}s",
+                    started.elapsed().as_secs_f64()
+                );
+                cells_out.push(v);
             }
-            rho_ops.push(r.charged_field_ops as f64);
-            rho_steps.push(r.group_steps_gae as f64);
-        }
-        let mean = |v: &[f64]| v.iter().sum::<f64>() / (v.len().max(1) as f64);
-
-        let mut grid = Vec::new();
-        for &f in f_grid {
-            let n = (f * r4).ceil() as usize;
-            let mut outs: Vec<Value> = Vec::new();
-            let mut ok = true;
-            let mut totals = Vec::new();
-            let mut comp = [0f64; 7];
-            for (idx, &q) in targets.iter().enumerate() {
-                match solve_dlp_table_ic(&record, gen, order, q, n, seed) {
-                    Ok(o) => {
-                        if o.recovered_scalar != scalars[idx] {
-                            return Err(format!("{cname}: table IC wrong scalar at f={f}"));
-                        }
-                        totals.push(o.total_ops as f64);
-                        let parts = [
-                            o.base_ops + o.build_ops,
-                            o.target_ops,
-                            o.query_ops,
-                            o.lookups,
-                            o.elimination_ops,
-                            o.verify_ops,
-                            o.targets_used as u64,
-                        ];
-                        for (c, v) in comp.iter_mut().zip(parts.iter()) {
-                            *c += *v as f64;
-                        }
-                        outs.push(json!({
-                            "instance": idx,
-                            "total_ops": o.total_ops,
-                            "targets_used": o.targets_used,
-                            "relations_inserted": o.relations_inserted,
-                        }));
-                    }
-                    Err(e) => {
-                        ok = false;
-                        outs.push(json!({ "instance": idx, "error": e }));
-                    }
-                }
+            Err(e) if e.contains("wrong scalar") || e.contains("mismatch") => return Err(e),
+            Err(e) => {
+                eprintln!("table-ic cell {name} excluded: {e}");
+                excluded.push(json!({ "cell": name, "error": e }));
             }
-            let k = totals.len().max(1) as f64;
-            grid.push(json!({
-                "f": f,
-                "n": n,
-                "all_recovered": ok,
-                "successes": totals.len(),
-                "mean_total_ops": if ok { json!(mean(&totals)) } else { Value::Null },
-                "mean_setup_ops_base_and_table": comp[0] / k,
-                "mean_target_generation_ops": comp[1] / k,
-                "mean_query_ops": comp[2] / k,
-                "mean_lookups": comp[3] / k,
-                "mean_elimination_ops": comp[4] / k,
-                "mean_verify_ops": comp[5] / k,
-                "mean_targets_used": comp[6] / k,
-                "instances": outs,
-            }));
         }
-        cells_out.push(json!({
-            "cell": cname,
-            "p": p,
-            "order": order,
-            "curve": record,
-            "matched_rho_mean_ops": mean(&rho_ops),
-            "matched_rho_mean_group_steps": mean(&rho_steps),
-            "grid": grid,
-        }));
     }
-    Ok(json!({ "cells": cells_out }))
+    Ok(json!({ "cells": cells_out, "excluded_cells": excluded }))
 }
 
 pub fn run_pairshift_track_a(
