@@ -1723,3 +1723,113 @@ fn cm19_isolated_shears() {
         }
     }
 }
+
+fn compress(path: &Runs) -> Runs {
+    let mut out: Runs = Vec::new();
+    for &(bit, n) in path {
+        let mut r = n % (LARGE - 1);
+        if r == 0 {
+            continue;
+        }
+        if out.last().is_some_and(|&(b, _)| b == bit) {
+            r = (r + out.pop().unwrap().1) % (LARGE - 1);
+        }
+        if r != 0 {
+            out.push((bit, r));
+        }
+    }
+    out
+}
+fn word_length(path: &Runs) -> i64 {
+    path.iter().map(|&(_, k)| k).sum()
+}
+
+fn shear_factors(m: Matrix) -> Runs {
+    let p = LARGE;
+    let pivot = m[2] == 0;
+    let [a, _, c, d] = if pivot { product(shear(1, 1), m, p) } else { m };
+    assert_ne!(c, 0);
+    let inv = power([c, 0, 0, c], p - 2, p)[0];
+    let mut path = vec![(0, (d - 1) * inv % p), (1, c), (0, (a - 1) * inv % p)];
+    if pivot {
+        path.push((1, -1));
+    }
+    let built = path
+        .iter()
+        .fold(ID, |v, &(bit, x)| product(shear(bit, x), v, p));
+    assert_eq!(built, m);
+    path
+}
+
+#[test]
+fn cm19_padded_synthesis() {
+    use std::collections::{BTreeMap, BTreeSet};
+    let p = LARGE;
+    let period = p - 1;
+    let base = isolated_paths().map(|path| compress(&path));
+    for (bit, h) in base.iter().enumerate() {
+        assert_eq!(word_length(h), 4 * period);
+        let mut x = evaluate_runs(h, p)[bit + 1];
+        let mut counts = BTreeMap::new();
+        let mut seen = vec![false; p as usize];
+        for k in 0..period {
+            let path = conjugate_runs(h, bit, k);
+            let reduced = compress(&path);
+            let n = word_length(&reduced);
+            assert!(n <= 5 * period);
+            assert_eq!(n % period, 0);
+            *counts.entry(n).or_insert(0usize) += 1;
+            assert!(!std::mem::replace(&mut seen[x as usize], true));
+            if k % 997 == 0 || k == 1 || k == period - 1 {
+                for q in [11, 23, p] {
+                    let result = evaluate_runs(&reduced, q);
+                    assert_eq!(result, evaluate_runs(&path, q));
+                    assert_eq!(result, if q == p { shear(bit, x) } else { ID });
+                }
+            }
+            x = x * ((2 * p + 1) / 3) % p;
+        }
+        assert!(!seen[0] && seen[1..].iter().all(|&b| b));
+        println!("{}", json!({"bit":bit,"lengths":counts,"compressed":h}));
+    }
+    let grid = [0, 1, 2, -1, 17];
+    let mut targets = BTreeSet::new();
+    for i in grid {
+        for j in grid {
+            for k in grid {
+                targets.insert(product(
+                    shear(0, i),
+                    product(shear(1, j), shear(0, k), p),
+                    p,
+                ));
+            }
+            if i != 0 {
+                let a = i.rem_euclid(p);
+                targets.insert([a, j.rem_euclid(p), 0, power([a, 0, 0, a], p - 2, p)[0]]);
+            }
+        }
+    }
+    let mut lengths = BTreeMap::new();
+    let mut cases = [0; 2];
+    for &target in &targets {
+        let mut runs = Vec::new();
+        cases[usize::from(target[2] == 0)] += 1;
+        for (bit, x) in shear_factors(target) {
+            runs.extend(compress(&scaled_path(&base[bit], bit, x)));
+        }
+        let n = word_length(&runs);
+        *lengths.entry(n).or_insert(0usize) += 1;
+        assert!(n <= 20 * period);
+        let pad = 20 * period - n;
+        assert_eq!(pad % period, 0);
+        runs.push((0, pad));
+        assert_eq!(word_length(&runs), 20 * period);
+        for q in [11, 23, p] {
+            assert_eq!(evaluate_runs(&runs, q), if q == p { target } else { ID });
+        }
+    }
+    println!(
+        "{}",
+        json!({"cases":cases,"targets":targets.len(),"lengths":lengths,"pad_to":20*period,"sufficient":20*period+32})
+    );
+}
