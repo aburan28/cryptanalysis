@@ -110,6 +110,17 @@ leading coefficient is simply `b != 0`; in particular the `a = 0` family is
 covered by this coefficient whenever `b != 0`. Smaller coefficients remain
 available if `b = 0`.
 
+Rational-reconstruction addendum (2026-12-15): over `F_1000003`, the `N = 4`
+constant limit matched `1/(8*b^2)` for `(a,b) = (6377,5661)`, `(123,456)`,
+`(5,7)`, and `(0,100)`. For `N = 8`, equal-degree rational reconstruction found
+generic `x`-degree `55`; the curves `(123,456)`, `(5,7)`, `(1000,2000)`,
+`(0,100)`, and `(12345,6789)` had finite nonzero constant limits, while
+`(2,3)` and `(10,11)` reconstructed with lower degree `51`, i.e. leading
+`x`-coefficient cancellation. No simple `1/(2^alpha*b^beta)` law fit the
+`N = 8` constants. The general fixed-curve argument should therefore use the
+coefficient-existence lemma `C_N` plus one-evaluation certification, not a
+guessed closed form.
+
 ## Single-target randomization
 
 A fixed ECDLP target `R` need not be solved at its original `x`-coordinate.
