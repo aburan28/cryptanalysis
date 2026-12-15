@@ -2564,3 +2564,103 @@ fn cm19_shared_programs() {
         );
     }
 }
+
+fn eval_shared(m: Plane, program: &Program, p: Inputs) -> Inputs {
+    use super::elliptic_a::add_base;
+    let mut slots = [None; 66];
+    slots[11] = p[0];
+    slots[1] = p[1];
+    let sign = |p: super::elliptic_a::EP, n: i64| {
+        if n < 0 {
+            p.map(|(x, y)| (x, super::field_d::sub(0, y)))
+        } else {
+            p
+        }
+    };
+    for &(a, b) in program {
+        let r = add_base(
+            sign(slots[a.unsigned_abs() as usize], a),
+            sign(slots[b.unsigned_abs() as usize], b),
+        );
+        let z = sum_code(a, b);
+        slots[z.unsigned_abs() as usize] = sign(r, z);
+    }
+    let [a, b, c, d] = m;
+    [signed_code(a, b), signed_code(c, d)].map(|i| sign(slots[i.unsigned_abs() as usize], i))
+}
+
+#[test]
+fn cm19_shared_cost() {
+    use super::divisor_a::{cantor, gamma, pull1, pull2, push, Div};
+    use super::elliptic_a::points;
+    use super::field_d::{counts, reset};
+    let programs = shared_programs();
+    assert_eq!(programs.len(), 1320);
+    let pts = points();
+    let mut stats = [[0; 3]; 7];
+    for (&m, path) in &programs {
+        let mut costs = [0; 2];
+        for &x in &pts {
+            for &y in &pts {
+                reset();
+                let result = eval_shared(m, path, [x, y]);
+                costs[0] += counts()[1];
+                reset();
+                assert_eq!(eval_plane(m, [x, y]), result);
+                costs[1] += counts()[1];
+            }
+        }
+        let index = if costs[0] < costs[1] {
+            0
+        } else if costs[0] == costs[1] {
+            1
+        } else {
+            2
+        };
+        stats[path.len()][index] += 1;
+    }
+    println!("{}", serde_json::json!({"win_tie_loss":stats}));
+    reset();
+    let pts = points();
+    let mut inputs = Vec::new();
+    for &x in &pts {
+        for &y in &pts {
+            inputs.push(cantor(&gamma(x), &pull2(y)));
+        }
+    }
+    let setup = counts();
+    let reference = [799657, 799767, 921227, 921227, 921227, 921227, 938827];
+    for (m, expected) in CH_MATRICES.into_iter().zip(reference) {
+        let run = |d: &Div, shared| {
+            let (x, y) = push(d).pair;
+            let [p, q] = if shared {
+                eval_shared(m, &programs[&m], [x, y])
+            } else {
+                eval_plane(m, [x, y])
+            };
+            cantor(&pull1(centered(p, 6)), &pull2(centered(q, 6)))
+        };
+        let mut totals = [[0; 3]; 2];
+        for d in &inputs {
+            let mut outputs = Vec::new();
+            for (arm, total) in totals.iter_mut().enumerate() {
+                reset();
+                let result = run(d, arm == 1);
+                let cost = counts();
+                reset();
+                assert_eq!(result, run(d, arm == 1));
+                assert_eq!(cost, counts());
+                outputs.push(result);
+                for (v, a) in total.iter_mut().zip(cost) {
+                    *v += a;
+                }
+            }
+            assert_eq!(outputs[0], outputs[1]);
+        }
+        assert_eq!(totals[0][1], expected);
+        println!(
+            "{}",
+            serde_json::json!({"matrix":m,"setup":setup,"direct_shared":totals})
+        );
+    }
+}
