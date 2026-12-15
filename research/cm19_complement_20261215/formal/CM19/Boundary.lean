@@ -885,4 +885,34 @@ theorem multiplierValues :
 #print axioms residualMultiplier
 #print axioms recoverSecondColumn
 #print axioms multiplierValues
+
+theorem residualDetProduct (a b c d e f g h:R) :
+    (a*e+b*g)*(c*f+d*h)-(a*f+b*h)*(c*e+d*g) =
+    (a*d-b*c)*(e*h-f*g) := by grind
+
+theorem residualRightDivision (a b c d x y u v k:R)
+    (hu:a*u+b*v=k) (hv:c*u+d*v=0) :
+    (x*a+y*c)*u+(x*b+y*d)*v=x*k := by grind
+
+theorem residualLeftDivision (a b c d x y u v k:R)
+    (hu:u*a+v*c=k) (hv:u*b+v*d=0) :
+    u*(a*x+b*y)+v*(c*x+d*y)=k*x := by grind
+
+theorem cubicResidueCycle :
+    let z : Nat := 3
+    z%11=3 ∧ z^2%11=9 ∧ z^3%11=5 ∧ z^4%11=4 ∧ z^5%11=1 := by decide
+
+#print axioms residualDetProduct
+#print axioms residualRightDivision
+#print axioms residualLeftDivision
+#print axioms cubicResidueCycle
+
+theorem centralizerNorm (a b z:R) (hz:z*z=z-21) :
+    (a+b*z)*(a+b*(1-z))=a*a+a*b+21*b*b := by grind
+
+theorem centralizerBound (a b:R) :
+    4*(a*a+a*b+21*b*b)=(2*a+b)^2+83*b*b := by grind
+
+#print axioms centralizerNorm
+#print axioms centralizerBound
 end CM19

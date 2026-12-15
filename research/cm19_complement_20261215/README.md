@@ -1261,3 +1261,13 @@ For a cut with product M=LR let k be the smaller multiplier. When R is smaller t
 ## EE. Fewer steps can still cost more
 
 [EE](ee/tests.stdout) at ce466dabd replayed both EC chains after extracting traces. On the first panel the split route takes 18,528,433 base products and the mixed route 22,887,663. Their integral compositions coincide and cost 13,589,523 each. The five cubic steps take 18,970,723 literally and 23,175,733 composed. All six cost more than 8,195,893 for direct traces and addition. Every count increases by 71,808 on the translated panel, leaving both orderings unchanged. These are costs for specific representatives only. [pcc:unverified]
+
+## EF. A whole family of commuting residuals
+
+Write M for the 21 witness. Its adjoint is I−M, so M²=M−21I. Over the fraction field a commuting matrix is αI+βM since the first coordinate vector and its image are a basis. If the matrix is integral, βπ and β(10+2π) are integral. Thus 10β and 7β are integral using the conjugate of π, which gives integral β by Bézout and then integral α. [pcc:unverified]
+
+Multiplying by the adjoint gives coefficient conj(α)β−conj(β)α on M. It vanishes precisely when α/β is rational for β nonzero, and the required residue excludes β zero. Write the ratio as a/b in lowest terms with b positive. Then α=γa and β=γb for γ in the order by Bézout. Reduction forces 11 to divide a and the residue of γ times b to equal one. Conversely these conditions suffice, giving multiplier N(γ)Q for Q=a²+ab+21b² and determinant γ²Q. Separability requires the constant coefficient of γ and Q both nonzero modulo seven. [pcc:unverified]
+
+Completing the square gives 4Q=(2a+b)²+83b². Up to 729 this forces b≤5 and |2a+b|≤54, hence a can only be −22,−11,0,11,22. For pure translations M+11tI the multiplier is 121t²+11t+21, vanishing modulo seven precisely for t=0 or 5 modulo seven. [pcc:unverified]
+
+[EF](ef/tests.stdout) at 10a9d9c81 matched all seven commuting residuals among 85. Five are the primitive integer translations with t from −2 to 2. Three are separable at multipliers 131,153,527. The other two commuting residuals are πM and (2−π)M. The residual C on rational pairs has exact order ten, as the ten successive powers show. The full map (TM)² kills H² since T maps to rational points and acts there by eleven. A chain preserving the quotient must account for where the trace occurs. [pcc:unverified]

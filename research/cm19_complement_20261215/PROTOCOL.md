@@ -581,3 +581,11 @@ Replay the two EC representatives and the EB cubic chain on the same two trace p
 ## EF. Scalar translations and the centralizer
 
 Derive the minimal polynomial and adjoint of the 21 witness M. Characterize its integral centralizer in the order and which of those matrices are polarized with the exact residue. Compare the full predicted set through 729 with an independent filter of DX by commutation. Count separable and primitive integer translations separately, including negative shifts. Test the action of powers on the rational square and distinguish repeating a residual from repeating the trace. Same limits as AC. [pcc:unverified]
+
+## EG. Which residuals preserve the full input?
+
+For all 85 exact residues through multiplier 729, omit T and test the residual alone as a map on H². Compute its kernel order independently by componentwise rank and integer lattice minors, recovering the full primary exponent at eleven. Separate inseparability from invertibility on H and test whether h coprime to N is necessary. Compare kernels after restoring T and count maps retaining both inputs in a chain of arbitrary length. Interpret transport of linear relations by the matrix inverse separately from preserving the original coefficients. Same limits as AC. [pcc:unverified]
+
+## EH. Reversible rational actions before the trace
+
+For each positive power of C up to its order ten, find the minimum mixed polarized multiplier through 729 inducing the action on rational pairs and invertible on H². Track separable minima separately. Compare with literal powers of M and the direct integer lift on H². Exclude identity maps when searching nontrivial actions and report the identity control explicitly. Verify the matrix identities and both primary actions. Same limits as AC. [pcc:unverified]

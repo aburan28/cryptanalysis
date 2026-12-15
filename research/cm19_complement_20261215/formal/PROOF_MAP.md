@@ -194,3 +194,5 @@ DM–DP use complementaryRecovery for subtraction, matrixSetupSaving for the sou
 DR–DV use traceThree for the short trace multiple, bridgeFormula in the scalar ring for the composition, bridgeDeterminant and bridgeRecovery for the two rational rows. Audit 58 passed 239 declarations. The polarized paths, residue enumeration and mixed-coordinate costs are separate checks. [pcc:unverified]
 
 DW–DZ use traceFactorization for extracting the trace, residualMultiplier for integrality using diagonal entries, recoverSecondColumn for the Cramer identities and multiplierValues for the closed arithmetic. Audit 59 passed 243 declarations. Shell coverage, geometric interpretation and point costs remain external. [pcc:unverified]
+
+EA–EF use residualDetProduct for composition, residualRightDivision and residualLeftDivision for the adjoint identities, cubicResidueCycle for the numerical period, centralizerNorm for the quadratic algebra and centralizerBound for its completed square. Audit 60 passed 249 declarations. The integral centralizer argument, shell completeness, graph and coordinate replay remain external. [pcc:unverified]
