@@ -168,8 +168,12 @@ end-to-end reported beside. `[pcc:unverified]`
    clean worktree of `main` alone. The condition matters and is the generalisable point: `stored_ok` tests
    `(root / p).is_file()` and `artifact_manifests` globs `.artifacts.json` by `root.rglob`, both against **disk**,
    so a gate count is a property of the commit *and* of how completely that commit is checked out — a sparse or
-   partial checkout inflates it without limit by hiding the very manifests that satisfy it. Anyone quoting a count
-   should confirm `core.sparseCheckout` is not set where they measured it. An earlier version of this disclosure
+   partial checkout inflates it without limit by hiding the very manifests that satisfy it. This is not hypothetical: the
+   contrary figure that prompted this paragraph was measured in a sparse checkout that had materialised **52 of
+   the 1022** tracked manifests, and desparsifying it reproduced the passing gate. Anyone quoting a count should
+   confirm where they measured it, with
+   `git config core.sparseCheckout` and `find . -name .artifacts.json | wc -l` against
+   `git ls-tree -r --name-only HEAD | grep -c '\.artifacts\.json$'`. An earlier version of this disclosure
    reported the passing gate from a live working container before any clean-tree check had been run; the claim
    survived that check, but it should not have been made before it. `[pcc:unverified]`
 3. **Where `*_SKIP` was used.** One use for the scratch feasibility profile of PREREG Disclosure 1. For the
