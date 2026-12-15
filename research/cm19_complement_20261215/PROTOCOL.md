@@ -187,3 +187,7 @@ Modulo eleven each letter has order five. Modulo 23 predict order eleven. Comput
 ## AN. First full joint determinant slice
 
 Test the exact set of joint matrices reachable at every length from zero through the first full slice, capped at 40. Reserve two dense arrays indexed by a determinant-three-power matrix over each prime field. Check every step by growing words on the left and on the right, requiring identical sets. Enumerate the local slices independently of the words, require each transition to be a bijection and verify the original basis matrices against the coordinate permutations. Stop if 16,030,080 is reached and record the first missing pair of the preceding length. Predict saturation strictly earlier than the sufficient bound 327. Same isolated limits as AC. [pcc:unverified]
+
+## AO. Independent last-hole check
+
+Use the normalized integer letters directly modulo 253. Split depth 31 into 15 and 16 and enumerate every half word without frontier deduplication. Test the four possible scalar pairs with determinant prescribed by depth 31. Predict exactly (5I,15I) is absent. Independently require witnesses for both one-letter continuations of that missing pair at 32. Test the recovered words on both actual basis columns on the two small subgroups. Verify the period 55 and check that no smaller nonnegative length through 85 except 31 has the required determinant. Same isolated limits as AC. [pcc:unverified]
