@@ -3440,3 +3440,98 @@ fn cm19_six_shifts() {
         serde_json::json!({"counts":search.counts,"hits":search.hits})
     );
 }
+
+fn shift_step(i: usize, t: usize) -> ShiftStep {
+    if t == 22 * i {
+        return (i, 0, 1);
+    }
+    if t > 22 * i {
+        return (i, 1 + (t - 22 * i - 1) / 2, if t % 2 == 1 { 1 } else { -1 });
+    }
+    (t / 22, (t % 22) / 2, if t % 2 == 0 { 1 } else { -1 })
+}
+
+fn seven_witnesses(limit: usize, cap: usize) -> Vec<(usize, usize, [ShiftStep; 7], i64)> {
+    let powers = shift_scalars();
+    let orbit = signed_orbits(powers[1]);
+    let mut hits = Vec::new();
+    let mut index = 0;
+    let mut steps = [(0, 0, 1); 7];
+    let mut values = [[1, 1]; 7];
+    let mut labels = [1; 7];
+    let mut tested = 0u64;
+    'outer: for _ in 0..limit {
+        let mut code = index;
+        for i in 0..5 {
+            let radix = 11 * (2 * i + 1);
+            let (j, k, s) = shift_step(i, code % radix);
+            code /= radix;
+            steps[i] = (j, k, s);
+            let [a, b] = values[i];
+            let [x, y] = values[j];
+            values[i + 1] = [
+                (a + s * x * powers[k]).rem_euclid(K_ORDER),
+                (b + s * y).rem_euclid(11),
+            ];
+            labels[i + 1] = orbit[values[i + 1][0] as usize];
+        }
+        let [a, b] = values[5];
+        for t in 0..121 {
+            tested += 1;
+            let (j, k, s) = shift_step(5, t);
+            let [x, y] = values[j];
+            let q = (a + s * x * powers[k]).rem_euclid(K_ORDER);
+            let r = (b + s * y).rem_euclid(11);
+            let label = orbit[q as usize];
+            values[6] = [q, r];
+            labels[6] = label;
+            steps[5] = (j, k, s);
+            for h in 0..=6 {
+                if label.abs() != labels[h].abs() {
+                    continue;
+                }
+                let [u, v] = values[h];
+                for f in [1, -1] {
+                    let scalar = (r + f * v).rem_euclid(11);
+                    if !matches!(scalar, 1 | 10) {
+                        continue;
+                    }
+                    for (l, &power) in powers.iter().enumerate().take(if h == 6 { 6 } else { 11 }) {
+                        if (q + f * u * power) % K_ORDER != 0 {
+                            continue;
+                        }
+                        steps[6] = (h, l, f);
+                        let sign = if scalar == 1 { 1 } else { -1 };
+                        let d = expand_shifts(&steps).map(|x| x * sign);
+                        assert!(signed_weight(d) >= 17);
+                        let lift = which_lift(d);
+                        assert_eq!(d.iter().sum::<i64>().rem_euclid(11), 1);
+                        let shifts = steps.iter().map(|t| t.1).sum();
+                        let negatives =
+                            steps.iter().filter(|t| t.2 < 0).count() + usize::from(sign < 0);
+                        println!(
+                            "{}",
+                            serde_json::json!({"index":index,"steps":steps,"sign":sign,"digits":d,"lift":lift,"shifts":shifts,"negatives":negatives})
+                        );
+                        hits.push((shifts, negatives, steps, sign));
+                        if hits.len() == cap {
+                            break 'outer;
+                        }
+                    }
+                }
+            }
+        }
+        index = (index + 104729) % 152193195;
+    }
+    hits.sort();
+    println!(
+        "{}",
+        serde_json::json!({"tested":tested,"hits":hits.len(),"first":hits.first()})
+    );
+    hits
+}
+
+#[test]
+fn cm19_seven_shifts() {
+    seven_witnesses(3_000_000, 32);
+}
