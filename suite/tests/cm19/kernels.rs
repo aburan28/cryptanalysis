@@ -1527,3 +1527,86 @@ fn cm19_action_fields() {
         }
     }
 }
+
+#[test]
+fn cm19_action_domains() {
+    use std::collections::{BTreeMap, BTreeSet};
+    let mut by_k = BTreeMap::<_, BTreeSet<_>>::new();
+    let mut actions = Vec::new();
+    for (_, k, m) in canonical_matrices() {
+        if k > 5 {
+            continue;
+        }
+        let [a, b, c, d] = residue_matrix(m.map(|x| mul(x, [4535, 388])));
+        assert_eq!([a % 11, b, c % 11, d], [1, 0, 1, 11 * k]);
+        let v = [(a - 1) / 11, (c - 1) / 11, k];
+        by_k.entry(k).or_default().insert(v);
+        actions.push(v);
+    }
+    let evaluate = |[a, c, k]: [i64; 3], w, q| [(a * w) % 11, (c * w + k * q) % 11];
+    for stable in [false, true] {
+        let width = if stable { 1 } else { 11 };
+        let mut classes = BTreeSet::new();
+        for &v in &actions {
+            classes.insert([evaluate(v, width - 1, 0), evaluate(v, 0, 1)]);
+        }
+        assert_eq!(classes.len(), if stable { 5 } else { 96 });
+        let mut ranks = [0; 3];
+        for (i, &[a, c, k]) in actions.iter().enumerate() {
+            for &[x, y, j] in &actions[..i] {
+                let rank = if !stable && a != x && k != j {
+                    2
+                } else if k != j || (!stable && (a != x || c != y)) {
+                    1
+                } else {
+                    0
+                };
+                let mut hits = 0;
+                for w in 0..width {
+                    for q in 0..11 {
+                        hits += usize::from(evaluate([a, c, k], w, q) == evaluate([x, y, j], w, q));
+                    }
+                }
+                assert_eq!(hits * 11usize.pow(rank), width as usize * 11);
+                ranks[rank as usize] += 1;
+            }
+        }
+        let mut best = (0, 0, 0);
+        for w in 0..width {
+            for q in 0..11 {
+                let size = actions
+                    .iter()
+                    .map(|&v| evaluate(v, w, q))
+                    .collect::<BTreeSet<_>>()
+                    .len();
+                if size > best.0 {
+                    best = (size, w, q);
+                }
+            }
+        }
+        let counts: Vec<_> = by_k
+            .iter()
+            .map(|(&k, v)| (k, if stable { 1 } else { v.len() }))
+            .collect();
+        let probes = if best.0 == classes.len() {
+            vec![(best.1, best.2)]
+        } else {
+            vec![(1, 0), (0, 1)]
+        };
+        assert_eq!(
+            actions
+                .iter()
+                .map(|&v| probes
+                    .iter()
+                    .map(|&(w, q)| evaluate(v, w, q))
+                    .collect::<Vec<_>>())
+                .collect::<BTreeSet<_>>()
+                .len(),
+            classes.len()
+        );
+        println!(
+            "{}",
+            serde_json::json!({"stable":stable,"actions":classes.len(),"by_k":counts,"pair_ranks":ranks,"best":best,"probes":probes})
+        );
+    }
+}
