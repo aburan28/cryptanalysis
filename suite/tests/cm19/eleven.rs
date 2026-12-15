@@ -2837,9 +2837,9 @@ fn cm19_distinct_minimizers() {
         0,
         |x, y| x ^ y,
         |x| [0, 2, 3, 1][x as usize],
-        |i, j| i == 0 && j == 0,
+        |i, j| i == (j ^ [0, 2, 3, 1][j]),
     );
-    assert_eq!(two, [1, 4, 4, 1]);
+    assert_eq!(two, [4, 4, 4, 1]);
     println!(
         "{}",
         json!({"quadratic":quad,"translated_primary":ext,"two_torsion":two})
