@@ -50,6 +50,12 @@ cells; 0 FAILED.** (Unlike the null study, E0 excludes `columns_in`, which the f
 
 ## The fold, as an ablation (H1)
 
+**Statistical convention (needed to reproduce these digits).** Every ratio in this README and in `tables_as_frozen.md` is a **ratio of medians**
+(median over the three seeds of the numerator, divided by the median of the denominator), as the frozen summarizer computes it — *not* a median of
+per-seed ratios. The two differ slightly: e.g. the p=6007 `total` ratio is 0.626 as a ratio of medians and 0.620 as a median of ratios, and the p=8011
+folded rho distance is 11.5 vs 10.9. Every verdict below (the `/m` column cut, the crossover size, the slope ordering, E0, A/A determinism) is
+unchanged under either convention. `[pcc:unverified]`
+
 <!-- from tables_as_frozen.md; medians over 3 seeds -->
 
 | model:P | m | nb | fold/nofold cols | fold/nofold mulmods | fold/nofold total | counted-unit robust (S8,S32)? | seconds-incl. verdict |
