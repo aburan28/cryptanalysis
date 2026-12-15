@@ -51,9 +51,9 @@
 /// RC4 state: the 256-byte permutation `S` plus the two byte counters
 /// `i, j` that drive the PRGA.
 pub struct Rc4 {
-    s: [u8; 256],
-    i: u8,
-    j: u8,
+    pub(crate) s: [u8; 256],
+    pub(crate) i: u8,
+    pub(crate) j: u8,
 }
 
 impl Rc4 {

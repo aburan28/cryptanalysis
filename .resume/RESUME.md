@@ -1,28 +1,31 @@
-# Resume: cryptanalysis @ claude/upbeat-darwin-pckteq
+# Resume: cryptanalysis @ research/prime-field-relation-cheon-lifting-20261211
 
 ## Goal
-Speed up genus-3 hyperelliptic index calculus (user request: "plane quartics and hyperelliptic index calculus speed ups for genus 3, don't stop until you improve"; the Vitse-Joux deck: point decomposition, double large prime, automorphism folds). Owner criterion: every verified, measured improvement over the current index-calculus baseline counts; report the gap to the matched rho as the distance remaining; relabelling and accounting changes are not improvements. The order-14 fold study (PR #2362) and the restart-comb study (PR #2373) are merged. This effort: study `hec-profile-20261208`, tracking PR #2435 (draft), user go-ahead 2026-12-08 ("Yes to 22").
+
+Continue lane 9a with the H-XEDN-4a5b50 Cheon/two-torsion prescribed-lift family: land the completed frozen panel via PR (#2895, cryptanalysis repo), then the documented next experiment — a same-sign/squareclass silent selector that avoids full ordinate-box enumeration on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates. Owner instruction 2026-12-14: work this thread; every item lands as a PR.
 
 ## Lead / hypothesis
-A callgrind profile (scratch, nb 40, order-14 comb) put 68 % of the instructions in factor-base enumeration, done twice per run (the plan's count of places and the run's own build) by the generic extension-polynomial root finder, both before the timer of the registered wall; the relation path is 29 %. `--fast-places` (default off; `fast_degree_one_places` in `suite/src/highgenus/cantor.rs`, used by `enumerate_places` in `ic.rs`) finds the degree-1 places by Euler's criterion and one square root and replays the generic splitter's random draws by Legendre tests, so places, order, random stream, relations, matrix and logarithm are identical (gate E0, stricter than the comb study's: group operations and `field_ops.relations/replay/c_j` stay in the comparison). Confirms: E0 holds and `total` and end-to-end `seconds_total` are lower in the median and in >= 2 of 3 seeds, robustly (S_8, S_32). Kills: E0 fails anywhere (a defect, reported as such), or end-to-end seconds not lower. The registered wall is expected unchanged (reported, not a rule).
+
+H-XEDN-4a5b50 asks whether same-sign squareclasses permit a small exact dependency outside the conditional signed-square independence lemma. The silent-selector hypothesis: for a same-sign arm the box's two divisibility checks collapse to one congruence `det | Delta(j,k)` (Delta = C + B*m + A*s + p*s*m, m=j+k, s=j-k), so one linear solve per s in [-16,16] replaces the 289-cell box per representative pair, exactly (lossless) and cheaper. Design-time check: 18 frozen fixtures + 6,956 rep-pairs brute-force match, zero mismatches.
 
 ## Spec
-`suite/docs/highgenus/evidence/hec-profile-20261208/PREREG.md` (frozen before any pilot or measured run), runner `profile_ab.sh`, summarizer `profile_summary.py`. Code at commit `940bd475`, PREREG commit `6434c7cb`. Binary `suite/target/release/ca-ic` rebuilt from that tree, sha256 `9878125a277f3815ae7cd2e615e523ac8efca60c2a844263d4c86ebfaac250fd`. Master seed `0x399a6169c8c51166`; measured seeds 2182053666, 2128788016, 3194921706 (replacements 3275975916, 2668253682, 3038638752); pilot seeds 236871456, 2177768467, 182309521. Sizes nb 40, 44, 48, 52 (walk at 40, 44). Arms `<family>_fb0` / `<family>_fb1` with `--restart-comb 8` in all, plus the rho models `rhop`, `rhopa`.
+
+Frozen selector protocol `research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/` (PROTOCOL.md, PREDICTIONS.json, input.json, seed_manifest.json, FREEZE.json; freeze commit 85c97375b, before outcomes). Source curve y^2=x(x^2-x+16); dev primes 31/43 (equivalence vs box), held-out 59/83 (bridge) and 101/103/107/109 (larger, fresh). All parameters carried over from the frozen panel (t_max=64, 4 representatives, shifts [-8,8], |a|,|b|<=8, base k=min(6,r-1)). Rust capability `suite/src/cryptanalysis/cheon_selector.rs`; thin driver under the research directory. Cost = charged API operations only; no timing.
 
 ## State
-Done: profile and scouting (disclosed in the PREREG), code, unit test `fast_places_match_the_generic_enumeration_and_stream` (passes), clippy (26 findings, none in a touched file), scratch identity check on seed 7 nb 40, PREREG, runner, summarizer (dry-run on the scratch pair). Bench record initialised: `benchmarks/records/20261208T0456Z-hec-profile-fastplaces.json` (`export BENCHREC=...`). Not yet: pilot (harness check), measured stage, evidence README, report, archive, fact-check, PR ready.
+
+Selector implemented and run. Frozen-panel regression: the refactored cheon_lift.rs reproduces results.json byte-identically at SHA-256 aced3ff...f229 (the first RelationRecorder pass miscounted non-alias rank — caught by this regression, fixed before any selector run). Selector panel results (SHA-256 f59ef8d4...860a8, two runs byte-identical): all six frozen predictions hold — P1 ordered relation identity on dev cells; P2 selector strictly below box on all six non-vacuous cells (ratios 0.4137-0.7456; p=43: 103,206 vs 175,048); P3 all dependencies same-sign, mixed-arm fallback found none (exercised at p=101); P4 non-alias rank zero everywhere; P5 identical recovery sets (p=101: 5/10, p=103/107: 4/6, p=109: 0/1), coverage incomplete; P6 held_out_promotion=false. Nine new certified dependencies at larger primes (p=101: 1, encoding the base identity 4G=2*(2G); p=103: 4; p=107: 4), all line aliases. Unit controls: 6 selector tests + 12 cheon_lift tests pass; clippy and rustfmt clean on the new files. PR #2895 (draft) carries the landing + this study.
 
 ## Next steps
-1. `scripts/checkpoint.sh push` and `gate` (the record exists).
-2. Pilot (harness check, selects nothing): `cd suite/docs/highgenus/evidence/hec-profile-20261208 && NBS="40 48 52" SEEDS=236871456 REPLAY_SEEDS= python3 ../../../../../tools/benchrec.py run <record> -- bash profile_ab.sh <out>/pilot`, then `python3 -I profile_summary.py measured <out>/pilot --test-seeds 236871456`.
-3. Measured: `bash profile_ab.sh <out>/measured` (serial, nothing else running), then `python3 -I profile_summary.py measured <out>/measured --json summary.json --md tables.md` and again with `--as-frozen`.
-4. Evidence README (verdicts in the PREREG wording, distance to rho in total, S_8, S_32 and end-to-end seconds), archive the raw JSONs (under 64 KiB or ask for the `large-file-ok` label), close the bench record, tick the ACTIVE line, new evidence PR (ready), independent fact-check.
+
+1. Track PR #2895 to merge: CI (suite fmt/clippy/tests, research gate, pcc gate) green -> mark ready + `gh pr merge 2895 --auto --merge`. Pre-existing tree-wide fmt/clippy noise (files identical to origin/main) is reported, not fixed here.
+2. If the owner wants the thread continued after landing: the selector's dense-yield behavior (p=101 ratio 0.73) suggests charging the rational tail too — e.g. early-reject candidates whose (j,k) cannot yield |a|,|b|<=8 dependencies — or moving to larger subgroups (r > 11) where the box's rejection density differs.
+3. Retain limits: original 32-pair corpus not replayed; vacuous cells p=31/p=109 retained; verification cells charged separately; mixed arms out of selector scope by design.
 
 ## Runs in flight
-none
+
+None. Panel runs complete (run1 1m35.6s, run2 byte-identical; build 8m56s — both within the frozen budgets of 90m/45m). All raw outputs committed under research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/.
 
 ## Stop and success conditions
-Stop after the measured stage and the evidence PR. Success: the PREREG's H1 claim holds and is robust at the registered sizes; a failure of E0 or of the end-to-end test is reported as such. The persistent research loop continues afterwards (comb tables once per run, cheaper smoothness test, explicit genus-3 addition formulas, batched inversions, plane-quartic Diem line relations, GHS covers, F_{q^6}, an Õ(q) write-up).
 
-## Open questions
-research-kb is unreachable from this session (no novelty claim). S3 credentials are invalid here (artifacts, store and records checks fail on main too; the raw archive is committed). The matched rho models are unchanged by the lever, so any improvement is specific to index calculus and is a constant factor on the factor-base stage, not an exponent.
+Success = PR #2895 merged with the landing panel, the selector study and the byte-identical frozen regression all in-tree; every result [pcc:unverified]. Stop after merge + session log + ACTIVE.md tick. Any new protocol/corpus/prediction change requires a dated pre-outcome amendment; never substitute the original corpus claim or another 5077.a1 panel.

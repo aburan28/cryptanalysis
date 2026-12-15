@@ -205,13 +205,23 @@ impl HyperellipticCurve {
     }
 
     /// Whether the fast degree-1 enumeration is on and applies to this curve
-    /// (`y² = f(x)` over a prime field `F_p` of odd characteristic that
-    /// fits a machine word).
+    /// (`y² = f(x)` over a field `F_q` of odd characteristic whose size `q`
+    /// fits a machine word — a prime field `F_p` or an odd extension field
+    /// `F_{p^k}`, e.g. `F_{p²}`).
+    ///
+    /// The enumeration ([`Self::fast_degree_one_places`]) is already written
+    /// in terms of the field API (`q_u64`, `element`, `neg`, `sqrt`,
+    /// `is_square`, `legendre`, `random`), and the equal-degree-splitting
+    /// replay by Legendre symbols matches the generic path's random stream for
+    /// any odd `q`: in the `a² = c` branch the drawn element carries its own
+    /// sign, so `legendre(2a)` decides the split with no dependence on
+    /// `legendre(−1)` (which is `+1` only for even extension degree). Odd
+    /// characteristic is required (characteristic 2 uses a trace split in the
+    /// generic path, which this does not reproduce).
     pub fn fast_places_applies(&self) -> bool {
         let k = &self.field;
         self.fast_places.get()
             && self.h.is_zero()
-            && k.is_prime_field()
             && k.is_odd()
             && k.q_u64().is_some()
     }
@@ -220,24 +230,27 @@ impl HyperellipticCurve {
     /// generic path ([`Self::places_above`] over each monic irreducible
     /// `x − a`, `a` ascending as `Poly::all_monic_irreducibles` sorts them).
     ///
-    /// Over `F_p` the generic path splits `t² − c`, `c = f(a)`, by
-    /// `ExtPoly::split_linear`: `c = 0` gives the single root `0` and a
-    /// non-square gives none, neither drawing anything; a nonzero square
-    /// draws `u ∈ F_p` until `gcd(t² − c, (t + u)^((p−1)/2) − 1)` is a proper
-    /// factor. With roots `±r` that holds iff exactly one of `u + r`, `u − r`
-    /// is a nonzero square: if `u² ≠ c` iff `(u² − c)` is a non-square, and
-    /// if `u² = c` (the roots are `±u`, and `t + u` vanishes at one of them)
-    /// iff `2u` is a square. So the draws are made with the same call on the
-    /// same stream and tested by Legendre symbols, with one square root for
-    /// the places themselves; no polynomial arithmetic over `F_p[x]/(π)`.
+    /// Over `F_q` (prime or odd extension, `q = p^k`) the generic path splits
+    /// `t² − c`, `c = f(a)`, by `ExtPoly::split_linear`: `c = 0` gives the
+    /// single root `0` and a non-square gives none, neither drawing anything;
+    /// a nonzero square draws `u ∈ F_q` until `gcd(t² − c, (t + u)^((q−1)/2) −
+    /// 1)` is a proper factor. With roots `±r` that holds iff exactly one of
+    /// `u + r`, `u − r` is a nonzero square: if `u² ≠ c` iff `(u² − c)` is a
+    /// non-square, and if `u² = c` (the roots are `±u`, and `t + u` vanishes
+    /// at one of them) iff `2u` is a square (the drawn `u = ±r` carries its
+    /// sign, so this holds for any odd `q`). So the draws are made with the
+    /// same call on the same stream and tested by Legendre symbols, with one
+    /// square root for the places themselves; no polynomial arithmetic over
+    /// `F_q[x]/(π)`. The draw `u = k.random(rng)` matches `Fq::random` on the
+    /// degree-1 modulus (one base-field element), so the stream is identical.
     pub fn fast_degree_one_places(
         &self,
         rng: &mut impl RngCore,
     ) -> Vec<(Poly, Vec<Poly>)> {
         let k = &self.field;
-        let p = k.q_u64().expect("fast_places_applies checked the field");
+        let q = k.q_u64().expect("fast_places_applies checked the field");
         let mut out = Vec::new();
-        for c0 in 0..p {
+        for c0 in 0..q {
             // π = x + c0 = x − a, root a = −c0 of the place's x-coordinate.
             let c0e = k.element(c0);
             let pi = Poly::from_fe(vec![c0e, Fe::ONE], k);

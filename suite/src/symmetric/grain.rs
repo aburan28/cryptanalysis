@@ -48,8 +48,8 @@
 /// is the "output side" (bit shifted out on the next clock); new bits
 /// land at index 79.
 pub struct Grain {
-    nfsr: [u8; 80],
-    lfsr: [u8; 80],
+    pub(crate) nfsr: [u8; 80],
+    pub(crate) lfsr: [u8; 80],
 }
 
 impl Grain {
@@ -81,7 +81,7 @@ impl Grain {
     /// Advance the cipher by one clock.  Returns the keystream bit
     /// produced this cycle; when `feedback`, that bit is also XORed
     /// into both feedback bits (used during initialisation only).
-    fn step(&mut self, feedback: bool) -> u8 {
+    pub(crate) fn step(&mut self, feedback: bool) -> u8 {
         let n = &self.nfsr;
         let l = &self.lfsr;
         // Output filter h(x0, x1, x2, x3, x4)
