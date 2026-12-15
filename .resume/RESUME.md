@@ -93,3 +93,15 @@ Disclosures corrected in dc57eab4c: gate count now quoted with its tree, the uns
 cause WITHDRAWN (grep of gate output for credential words returns zero), and disclosure 3 rewritten since its
 claim that no skip was used on any push became false after owner approval.
 Next: drive CI green on 163d0a576, then merge (squash) per the repo rule; report to parent at merge.
+
+## COMPLETE 2026-12-15 17:53Z — PR #2937 MERGED
+Merge commit 3ed7a1a01, 24 commits, 28 files, landed by the armed auto-merge (merge_method=merge).
+Verified on origin/main: is_1_smooth_fast in suite/src/highgenus/poly.rs, 15 evidence files under
+suite/docs/highgenus/evidence/hec-fastsmooth-20261208/, record 20261209T0008Z-hec-fastsmooth-fastsmooth.json.
+Result: E0 bit-identical in all 30 measured pairs + 20 replay arms; f14 nb52 total 0.828 / relmul 0.800 /
+wall 0.762 (ratio-of-medians) / e2e 0.808, robust on S8+S32; nb48 total 0.824; f2 improves 0.835-0.935;
+walk arm NULL with P7 failed. Constant factor, not algorithmic (S unchanged by construction, H4 slopes overlap).
+Known loose end, NOT mine and not fixed: ubuntu-24.04-arm / gcc / Release failed on the final head at
+tests/test_coord.c:1993 (CHECK ratio < 8.0), a wall-clock complexity gate. Not a required check. My diff touches
+no C/tests/CMake; the job is green on main; the single permitted re-run was refused 403 "already running".
+Nothing further for this lever. Subscription ended on merge, check-in trigger deleted, watcher stopped.
