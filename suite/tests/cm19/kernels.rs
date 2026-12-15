@@ -1852,3 +1852,67 @@ fn cm19_full_word_cost() {
         super::eleven::measure_full_word(k, &steps, m, &prefixes);
     }
 }
+
+#[test]
+fn cm19_trace_pairings() {
+    use super::divisor_a::H;
+    use super::poly_d::{addp, bezout, derivative, divrem, pow, scale, subp, times};
+    assert_eq!(bezout(&H, &derivative(&H)).0, vec![1]);
+    let cubic = [6, 2, 0, 1];
+    assert_eq!(bezout(&cubic, &derivative(&cubic)).0, vec![1]);
+    let pull = |n: &[u8], d: &[u8], r: &[u8], s: &[u8], degree: usize| {
+        assert_eq!(bezout(n, d).0, vec![1]);
+        assert_eq!(n.len().max(d.len()), degree + 1);
+        let rhs = addp(
+            &pow(n, 3),
+            &addp(&scale(&times(n, &pow(d, 2)), 2), &scale(&pow(d, 3), 6)),
+        );
+        assert_eq!(
+            times(&times(&H, &pow(r, 2)), &pow(d, 3)),
+            times(&rhs, &pow(s, 2))
+        );
+        let num = times(
+            s,
+            &subp(&times(&derivative(n), d), &times(n, &derivative(d))),
+        );
+        let (v, rem) = divrem(&num, &times(&pow(d, 2), r));
+        assert!(rem.is_empty() && !v.is_empty() && v.len() <= 2);
+        v
+    };
+    let one = pull(&[5, 0, 3], &[1], &[1], &[1], 2);
+    let two = pull(&[1], &[0, 0, 1], &[1], &[0, 0, 0, 1], 2);
+    let g = [1, 4, 1, 6];
+    let h = pull(&[3, 1, 5, 1], &g, &[2, 1, 0, 2], &pow(&g, 2), 3);
+    assert_eq!(one, vec![0, 6]);
+    assert_eq!(two, vec![5]);
+    let trace = |sign: u8, base: &[u8]| {
+        let conjugate = vec![sign * h[0] % 7, (7 - sign) * h[1] % 7];
+        let sum = addp(&h, &conjugate);
+        let hits: Vec<_> = (0..7).filter(|&i| scale(base, i) == sum).collect();
+        assert_eq!(hits.len(), 1);
+        i64::from(hits[0])
+    };
+    let residues = [trace(6, &one), trace(1, &two)];
+    let mut disk = Vec::new();
+    for b in -1..=1 {
+        for a in -4..=4 {
+            let z = [a, b];
+            if norm(z) <= 6 {
+                disk.push(z);
+            }
+        }
+    }
+    let mut pairs = Vec::new();
+    for &x in &disk {
+        for &y in &disk {
+            if norm(x) + norm(y) == 6 && [x[0], y[0]].map(|z| z.rem_euclid(7)) == residues {
+                pairs.push((x, y));
+            }
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"one":one,"two":two,"h":h,"traces":residues,"disk":disk,"pairs":pairs})
+    );
+    assert_eq!(pairs, vec![([1, 0], [2, 1])]);
+}
