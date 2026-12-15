@@ -166,6 +166,9 @@ jobs:
             suite/research/multiset_four_min_20261214/FourMin.lean
             suite/research/multiset_four_min_20261214/lakefile.toml
             suite/research/multiset_four_min_20261214/lean-toolchain
+            suite/research/multiset_full_interval_20261214/FullInterval.lean
+            suite/research/multiset_full_interval_20261214/lakefile.toml
+            suite/research/multiset_full_interval_20261214/lean-toolchain
             suite/research/multiset_omissions_20261214/Omissions.lean
             suite/research/multiset_omissions_20261214/lakefile.toml
             suite/research/multiset_omissions_20261214/lean-toolchain

@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Full-selection intervals at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-full-interval-20261214, PR #2920)
 - [x] Minimum count with four common rows (Codex, started 2026-12-14, branch research/multiset-four-min-20261214, PR #2919)
 - [x] Common packs with twelve seven-large lows (Codex, started 2026-12-14, branch research/multiset-twelve-20261214, PR #2918)
 - [x] Site 93 at the minimum seven-large count (Codex, started 2026-12-14, branch research/multiset-site93-20261214, PR #2917)
