@@ -259,6 +259,26 @@ struct IcArgs {
     /// k != 2. Off by default.
     #[arg(long)]
     fast_fq_mul: bool,
+    /// Test whether a reduced divisor's Mumford u(x) is 1-smooth with a
+    /// discriminant-accelerated classifier instead of the generic squarefree +
+    /// distinct-degree Frobenius (x^p mod u): the same accept/reject decision
+    /// for every divisor and the same random draws, so the relations, the
+    /// logarithm and the counted group operations are identical; only the
+    /// field operations and time of the per-trial smoothness test change.
+    /// y^2 = f(x) over a prime field of odd characteristic (p >= 5); a no-op
+    /// elsewhere. Off by default.
+    #[arg(long)]
+    fast_smooth: bool,
+    /// Use the explicit genus-3 addition and doubling formulas for the generic
+    /// weight-3 case of y^2 = f(x), deg f = 7, h = 0, instead of generic Cantor
+    /// composition and reduction: the same divisors and the same counted group
+    /// operations, so the relations, the matrix and the logarithm are identical;
+    /// only the field operations (fewer inversions and multiplications per group
+    /// operation) and the time change. A no-op for any other model, genus or
+    /// characteristic, and for non-generic inputs (which fall back to Cantor).
+    /// Off by default.
+    #[arg(long)]
+    explicit_add: bool,
     /// With `hec rho`: report the rho cost model only (expected group operations,
     /// measured time per operation and c_J); do not run the walk.
     #[arg(long)]
@@ -524,6 +544,8 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         restart_comb: ic.restart_comb as usize,
         fast_places: ic.fast_places,
         fast_fq_mul: ic.fast_fq_mul,
+        fast_smooth: ic.fast_smooth,
+        explicit_add: ic.explicit_add,
         rho_predict_only: ic.rho_predict_only,
         rho_automorphism: ic.rho_automorphism,
     })
