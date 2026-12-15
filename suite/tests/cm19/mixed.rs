@@ -130,3 +130,66 @@ fn cm19_iterated_chain() {
         json!({"periods":periods,"lost_first":losses,"distinct_affected":affected.len(),"scalar_checks":checks})
     );
 }
+
+#[test]
+fn cm19_kernel_fields() {
+    let data = serde_json::from_str(include_str!(
+        "../../../research/cm19_complement_20261215/qualification/cli.stdout"
+    ))
+    .unwrap();
+    let points = super::parse_points(&data);
+    let sigma = super::permutation(&points);
+    let mut first = Vec::new();
+    for level in 1..=4u32 {
+        let modulus = 3i32.pow(level);
+        let mut fixed = vec![0u32; 108];
+        for x in 0..modulus {
+            for y in 0..modulus {
+                let (mut a, mut b) = (x, y);
+                for count in &mut fixed {
+                    // Matrix columns (0,1) and (-7,-3) in a cyclic basis.
+                    (a, b) = (
+                        (-7 * b).rem_euclid(modulus),
+                        (a - 3 * b).rem_euclid(modulus),
+                    );
+                    *count += u32::from((a, b) == (x, y));
+                }
+            }
+        }
+        let mut images: Vec<_> = (0..points.len()).collect();
+        for (index, &observed) in fixed.iter().enumerate() {
+            let e = index + 1;
+            let expected = if e % 4 == 0 {
+                let mut unit = e / 4;
+                let mut height = 1;
+                while unit % 3 == 0 {
+                    unit /= 3;
+                    height += 1;
+                }
+                9u32.pow(level.min(height))
+            } else {
+                1
+            };
+            assert_eq!(observed, expected, "level {level} extension {e}");
+            if level == 1 {
+                for v in &mut images {
+                    *v = sigma[*v];
+                }
+                assert_eq!(
+                    images.iter().enumerate().filter(|&(i, j)| i == *j).count(),
+                    observed as usize
+                );
+                if e == 1 {
+                    assert_ne!(observed as usize, points.len());
+                }
+            }
+        }
+        let full = fixed.iter().position(|&v| v == 9u32.pow(level)).unwrap() + 1;
+        first.push(full);
+        println!(
+            "{}",
+            json!({"level":level,"first_full":full,"degree_1_to_108":fixed})
+        );
+    }
+    assert_eq!(first, [4, 12, 36, 108]);
+}
