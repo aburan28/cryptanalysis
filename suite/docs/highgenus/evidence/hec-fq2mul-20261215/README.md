@@ -147,10 +147,22 @@ linear algebra dominates; its relation stage did move (0.364). P7 holds at p = 1
    possible; no "first"/"best"/"not tried" claim is made.
 9. **Store / CI.** S3 credentials are invalid in this container, so the **local** benchrec pre-push hook fails on ~700 pre-existing
    record problems on `main` (none of them this branch's); the raw archive is committed in Git (32.7 KiB, under the 64 KiB `size` cap)
-   rather than uploaded. The owner added a permission rule in this session allowing `BENCHREC_SKIP` on pushes that carry no benchmark
-   data; the orchestrator session was given the full account of that route.
+   rather than uploaded. **Push gate:** while this branch's first commits were pushed, the local benchrec pre-push hook still failed on
+   that pre-existing debt and those pushes used `BENCHREC_SKIP` under a permission rule the owner added in this session (the
+   orchestrator session was given the full account of that route). That debt has since been repaired on `main`:
+   `python3 tools/benchrec.py gate` now returns rc=0 ("OK, 159 record(s), progress report current"), and **the evidence push carrying
+   this study's closed bench record went through as a plain `git push` with the gate passing and no skip.**
 10. **Host.** All 78 runs ran on one host (Intel Xeon @ 2.10GHz), checked by the summarizer's `single_host` field; the PREREG's rule to
    re-run a stage whole if it spans two hosts did not trigger.
+11. **Independent fact-check.** A separate agent recomputed every table from the raw runs with its own code. It extracted
+   `fq2mul-runs.tar.gz` into an isolated directory and SHA-256'd every file: 78 JSONs, **zero content mismatches** against the measured
+   runs, so the committed archive is byte-identical to what was measured. All 20 published median ratios reproduced to the printed
+   digits (max deviation 0.0005); the A/A range and every per-row "A/A min" matched value-for-value; the per-run invariants, the
+   counted-quantity identity and the H3 spot-checks all passed; 78 JSONs and one CPU model confirmed. Its adversarial inversion --
+   comparing the pairs with **no** ignore list at all -- produced the complete difference set recorded in disclosure 4, with no string
+   difference left unexplained by the elapsed-time normalisation, which is the strongest available evidence that E0's ignore list hides
+   no counted quantity. Its three notes are incorporated above: the `field_ops.c_j` timing members (disclosure 4), the `rhop` exclusion
+   from the A/A range (disclosure 3), and `git_dirty` / pcc standing (disclosure 5). `[pcc:unverified]`
 
 ## Reproduce
 
