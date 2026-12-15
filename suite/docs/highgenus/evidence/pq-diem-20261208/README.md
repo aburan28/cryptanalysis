@@ -218,31 +218,42 @@ In the PREREG's wording (outcome table), on the measured ladder {2003, 8009, 200
    80021 refusals all reproduced to and beyond displayed precision, with **zero discrepancies**. The only figures not reproducible from the raw alone
    are the H3 bootstrap interval widths (they need the summarizer's seeded RNG); the three OLS point slopes were reproduced. `[pcc:unverified]`
 
-9. **Limitation: the engine's own unit tests were not known to be passing while these grids ran.** A repository audit (2026-12-12) found that
-   `cargo test --release` could not build the suite's examples, so `make suite-test` compiled **zero** suite tests for roughly three weeks spanning
-   the period in which this lever's measured grids ran. A later full run by a sibling session reports **at least 26** failing tests, not the 5 the
-   audit listed, and that run did not terminate. Nine are in `highgenus`: seven in `cm_jacobi` (including `pinned_jacobi_sums_are_exact` and
-   `small_primes_match_reference`), `fpext::tests::odd_extension_fields_are_fields`, and
-   `plane_trigonal::tests::genus_four_plane_line_rows_feed_a_verified_dlp`. **So "the engine's unit tests were passing" is NOT among this study's
-   claims.** What can be said instead, checked rather than assumed:
-   - **None of the nine named `highgenus` failures lies on the code path these studies exercised**, established per module:
-     - `cm_jacobi` (7 failures) is reached from exactly one call site, `pipeline.rs` `candidate_orbit_norms`, on the `--source jacobi` path. All
-       **176** run JSONs here that built an instance record `shape.source = "random"` (the remaining 35 are the refused cells, which never built
-       one), so the Jacobi-sum construction was never invoked.
-     - `plane_trigonal` (genus-4 trigonal) is a leaf: crate-wide it appears only in its own `pub mod` declaration in `highgenus/mod.rs` and is
-       referenced from nowhere else.
-     - `fpext` **is** reachable from this path and a direct-reference search would miss it -- the route is transitive. Every `--source random` run
-       calls `Fp::new_ext(&p, spec.ext_degree)` in `pipeline.rs`, and `new_ext` leads to `fpext::odd_modulus` and the `OddExt` arithmetic dispatch.
-       It is excluded by a **run-level** fact instead: `new_ext` short-circuits with `if k == 1 { return Self::new_big(p); }` **before** reaching
-       `odd_modulus`, `ext_degree` defaults to 1, and **all 176 built runs report `ext_degree == 1`** in their own output. So `Kind::Ext` was never
-       set and the `OddExt` dispatch never fired. (`quartic.rs`'s two `new_ext` calls are inside `#[cfg(test)]` and are not production.)
-   - **The comparisons that carry the results are structurally insulated from a shared engine defect**: E0 is an equality on one engine, and every
-     verdict here is a ratio between two arms on the *same* instance, so a defect common to both arms cancels. The A/A replay was bit-identical and
-     the independent fact-check reproduced every published figure from the raw JSONs.
-   - **What is not insulated** is any absolute statement about the curves themselves — "this was measured on a random smooth plane quartic over
-     `F_p`" is a claim about the family, resting on engine code whose tests were not running. No such absolute claim is load-bearing here, and it is
-     flagged so a reader does not supply one.
-   - The ">= 26" failures are **not fully enumerated**, so the absence of an unnamed failure on this path is **not** established. `[pcc:unverified]`
+9. **Limitation: the engine's own unit tests were not known to be passing while these grids ran — and what a later run does and does not settle.**
+   A repository audit (2026-12-12) reported that `cargo test --release` could not build the suite's examples, so `make suite-test` compiled **zero**
+   suite tests for roughly three weeks spanning the period in which this lever's measured grids ran. **"The engine's unit tests were passing" is
+   therefore NOT among this study's claims**, and nothing below promotes it to one.
+
+   What has since been established, each checked here rather than taken on report:
+   - **The build premise no longer holds.** On current `main`, `cargo check --release --example ic_affine_pipeline_probe` and
+     `cargo test --release -p cryptanalysis-suite --no-run` both exit 0, producing 45 test binaries. So the targets build; the defect that actually
+     stops the suite is that **running** it does not terminate, which a sibling session bounded to exactly two non-`highgenus` tests
+     (`sym_techniques::trails::tests::{milp_present_bit_level_reaches_2_rounds_shortfall_vs_published_5, sat_agrees_with_value_engine_on_toyspn}`).
+     Those are different defects with different fixes.
+   - **The failure set is 28 distinct tests** (a sibling's completed run; 4,517 of 4,519 reported, the 2 missing being exactly those hangs), of which
+     11 are in `highgenus`.
+   - **Of those 11, only 1 reproduces in this container at the same commit.** Running the lib binary's `highgenus::` subset here: **169 passed, 1
+     failed, 5 ignored, terminating in 148.56 s**. The sole failure is
+     `plane_trigonal::tests::genus_four_plane_line_rows_feed_a_verified_dlp` (`Option::unwrap()` on `None` at `plane_trigonal.rs:1613`). Confirmed
+     targeted: `quartic` 8 passed / 0 failed, `cm_jacobi` 12 passed / 0 failed / 1 ignored, `fpext` 6 passed / 0 failed. `tests/ic_hec.rs` passes
+     38 / 38.
+   - **The two failures that were on this path both pass here**: `quartic::tests::exceptional_classes_decompose` and
+     `quartic::tests::places_decompose_and_lines_hold` — `quartic.rs` being the plane-quartic model these studies measured on, not a neighbouring
+     module. The one failure that does reproduce, `plane_trigonal`, is a leaf: crate-wide it appears only in its own `pub mod` declaration in
+     `highgenus/mod.rs`.
+   - **`cm_jacobi` and `fpext` are off the executed path independently of their test status.** `cm_jacobi` has one call site, on the
+     `--source jacobi` path, and all **176** run JSONs here that built an instance record `shape.source = "random"` (the other 35 are refused cells
+     that never built one). `fpext` **is** reachable — a direct-reference search misses it, because every `--source random` run calls
+     `Fp::new_ext(&p, spec.ext_degree)`, which routes to `fpext::odd_modulus` and the `OddExt` dispatch — but `new_ext` short-circuits with
+     `if k == 1 { return Self::new_big(p); }` before `odd_modulus`, and **all 176 built runs report `ext_degree == 1`**, so `Kind::Ext` was never set.
+
+   **What this does not establish, stated so it is not over-read:**
+   - These are results for **this commit, in this container, today**. They say nothing about the commits the grids actually ran on.
+   - A second container agreeing or disagreeing **narrows** the cause of the other ten failures toward environment- or invocation-dependence; it does
+     **not** close it, since both containers share an image and toolchain.
+   - The results that carry this study are structurally insulated regardless: E0 is an equality on one engine, and every verdict is a ratio between
+     two arms on the **same** instance, so a defect common to both arms cancels. The A/A replay was bit-identical and the independent fact-check
+     reproduced every published figure from raw. **Absolute** statements about the curves themselves are not insulated by that argument; none is
+     load-bearing here. `[pcc:unverified]`
 
 ## Raw data
 
