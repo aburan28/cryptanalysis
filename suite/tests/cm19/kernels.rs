@@ -2896,3 +2896,138 @@ fn cm19_sign_plan() {
         serde_json::json!({"stats":stats,"changes":changes.into_iter().collect::<Vec<_>>(),"worst":losses.iter().max()})
     );
 }
+
+type SignedPlan = (Program, [i64; 2], u32);
+struct WeightedSearch {
+    weights: [u64; 3],
+    best: Vec<(u64, SignedPlan)>,
+    targets: [u64; 7],
+    visited: [usize; 7],
+    tested: [usize; 7],
+}
+
+impl WeightedSearch {
+    fn run(&mut self, values: &mut Vec<i64>, path: &mut Program, mask: u64, sinks: u64, cost: u64) {
+        let depth = path.len();
+        self.visited[depth] += 1;
+        let min = *self.weights.iter().min().unwrap();
+        let mut extend = false;
+        for (i, &m) in CH_MATRICES.iter().enumerate() {
+            let missing = (self.targets[i] & !mask).count_ones();
+            if missing == 0 {
+                if sinks & !self.targets[i] == 0 && cost < self.best[i].0 {
+                    self.tested[i] += 1;
+                    for flags in 0..1 << depth {
+                        let plan = sign_plan(m, path, flags);
+                        let value = cost + 110 * u64::from(plan.2);
+                        if value < self.best[i].0 {
+                            self.best[i] = (value, plan);
+                        }
+                    }
+                }
+            } else if cost + min * u64::from(missing) < self.best[i].0 {
+                extend = true;
+            }
+        }
+        if !extend {
+            return;
+        }
+        assert!(depth < 6);
+        for i in 0..values.len() {
+            let x = values[i];
+            for j in 0..=i {
+                let y = values[j];
+                let [a, b] = unpack(x);
+                let [c, d] = unpack(y);
+                let index = if i == j {
+                    1
+                } else if (a * d - b * c) % 11 == 0 {
+                    2
+                } else {
+                    0
+                };
+                for v in [y, -y] {
+                    let z = sum_code(x, v).abs();
+                    if z == 0 || mask & bit(z) != 0 {
+                        continue;
+                    }
+                    values.push(z);
+                    path.push((x, v));
+                    self.run(
+                        values,
+                        path,
+                        mask | bit(z),
+                        (sinks & !(bit(x) | bit(y))) | bit(z),
+                        cost + self.weights[index],
+                    );
+                    path.pop();
+                    values.pop();
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn cm19_weighted_programs() {
+    use super::elliptic_a::{add_base, mul_base, points};
+    use super::field_d::{counts, reset};
+    let pts = points();
+    let measure = |s: usize| {
+        let mut total = 0;
+        for &x in &pts {
+            for &y in &pts {
+                let t = if s == 0 { y } else { mul_base(x, s) };
+                reset();
+                let _ = add_base(x, t);
+                total += counts()[1];
+            }
+        }
+        total
+    };
+    let weights = [measure(0), measure(1), measure(2)];
+    for s in 3..=9 {
+        assert_eq!(measure(s), weights[2]);
+    }
+    let programs = shared_programs();
+    let replay = |m, plan: &SignedPlan| {
+        let mut total = 0;
+        for &x in &pts {
+            for &y in &pts {
+                let target = eval_plane(m, [x, y]);
+                reset();
+                assert_eq!(scheduled([x, y], plan), target);
+                total += counts()[1];
+            }
+        }
+        total
+    };
+    let mut best = Vec::new();
+    for m in CH_MATRICES {
+        let path = &programs[&m];
+        let plan = (0..1 << path.len())
+            .map(|s| sign_plan(m, path, s))
+            .min_by_key(|x| x.2)
+            .unwrap();
+        let total = replay(m, &plan);
+        assert!(total < 7 * weights.iter().min().unwrap());
+        best.push((total, plan));
+    }
+    let before: Vec<_> = best.iter().map(|t| t.0).collect();
+    let mut state = WeightedSearch {
+        weights,
+        best,
+        targets: CH_MATRICES.map(rows_mask),
+        visited: [0; 7],
+        tested: [0; 7],
+    };
+    state.run(&mut vec![11, 1], &mut Vec::new(), bit(11) | bit(1), 0, 0);
+    println!(
+        "{}",
+        serde_json::json!({"weights":weights,"before":before,"visited":state.visited,"tested":state.tested})
+    );
+    for (m, (total, plan)) in CH_MATRICES.into_iter().zip(state.best) {
+        assert_eq!(replay(m, &plan), total);
+        println!("{}", serde_json::json!({"m":m,"optimal":total,"plan":plan}));
+    }
+}
