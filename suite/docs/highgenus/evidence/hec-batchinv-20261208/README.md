@@ -28,10 +28,17 @@ flag `--batch-inv`, branch `claude/hec-batch-inv-20261208`. [pcc:unverified]
   2,077 across 158 records on `8f2b375f9` (more records as branches land), but
   also 1,187 across *the same 108 records* on a 2026-12-08 checkout — an
   identical record count with a different problem count, which the tree alone
-  cannot explain and which is most likely down to how much of the gate's
-  S3-dependent checking runs in a given container. Treat any such figure as
-  specific to its commit and container, never as a repository-wide
-  constant. The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
+  cannot explain. The mechanism, checked in `tools/benchrec.py` rather than
+  taken on report: `artifact_manifests()` collects manifests with
+  `root.rglob(".artifacts.json")` — any such file **on disk**, tracked or not —
+  and `stored_ok()` returns true on `(root / p).is_file()`, i.e. presence on
+  disk rather than in Git. So a container still holding its own earlier run
+  outputs reports **fewer** problems than a clean checkout of the identical
+  commit. A figure from a working tree therefore measures that container's
+  leftovers, not the commit. Pin any such count to its commit **and** to a clean
+  checkout, and treat it as reproducible only if taken that way; never read one
+  as a repository-wide constant. The 707 above was re-taken in a clean
+  `git worktree add --detach` of `6d0e9f3a3` for exactly this reason. The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
   was denied by the auto-mode classifier as "Undermining Oversight." The
   checkpoint S3 route is also unavailable here (no `aws` CLI, no upload token).
   Per the parent session's direction, the skip was NOT retried and no alternate
