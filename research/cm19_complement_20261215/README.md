@@ -586,3 +586,17 @@ For e=11ᵛ with v positive the eleven-primary group is cyclic of order 11e by A
 In Z[π], an element a+bπ evaluates to zero modulo eleven at λ precisely when a+b is divisible by eleven, equivalently when δ divides it. Since δ(λ) has valuation one this criterion iterates. Write Δ=δᵛα. Dividing the congruence by e leaves α(1)≡k·2⁻ᵛ modulo eleven. Therefore the exact minimum is e·m(k·2⁻ᵛ) with m from AG. A rational output change permits any nonzero k and gives degree e. For the fixed trace output k=1 the ratio to e repeats after five levels, because 2⁵≡−1 and m is even under sign. [pcc:unverified]
 
 The [BA model](ba/tests.stdout) verified the lifted root, trace sum and all ten degree witnesses at each of ten levels. A separate unfactored disk search agreed for v through four. The higher levels use a cyclic module, with no extension-coordinate or timing claim. [pcc:unverified]
+
+## Optimizing the whole descent
+
+Let e=hu, h=11ᵛ, with u prime to eleven. Write H for the full extension group here, U=Uₑ, K=ker U and B=deg U as in AG. The rational scalar of U is s=u·6ᵛ and r=s⁻¹ modulo eleven. Write T=Tr=δᵛU. We now minimize degree among geometric isogenies on E² realizing (ρW,ρW+kTQ) on D × H, with no separate projection. The minimum is B²h·m(kr). [pcc:unverified]
+
+Subtract the first output from the second. Every entry kills K since both axes include K and the required outputs vanish there. Thus each entry factors through U. In the remaining matrix the first column is (r,0) modulo δ. The second column acts as (0,kδᵛ) on U(H)=ker δ^(v+1), hence is that column modulo δ^(v+1) by separability and factorization. The determinant is therefore δᵛ times an element reducing to kr. This proves the bound, including when K contains a second eleven-primary component. [pcc:unverified]
+
+Take positive representatives r,s and a minimizing element α of residue kr. Put t=δᵛα. The following matrix has determinant t and both required columns. After applying it to (UW,UQ), add the first output to the second. [pcc:unverified]
+
+    ((r, (rs−1)t), (1−rs, s(2−rs)t))
+
+For comparison, BA applies to the λ-component with trace scalar hu, while the other components lie in K and are preserved by every entry. Thus a separate optimal preprocessor followed by the AH normalization has degree B²h·m(k/r)m(r²). The [300 module comparisons](bb/tests.stdout) found 184 strict reductions and 116 ties. The factors never increase since m is submultiplicative. [pcc:unverified]
+
+For k=1 there is a simpler minimizer. Take α of residue r and compute X=αUW followed by (X,X+TQ). Its determinant is αδᵛU², so the shared trace method already attains the geometric minimum. At e=11 this gives factor four against the staged factor 77 after removing B²h. The literal mixed matrix used 38,590 to 41,868 field multiplications per accepted block and the shared trace used 19,496 to 22,774. All rejected vectors matched. The two geometric maps agree on the specified domain, which need not determine a geometric isogeny. [pcc:unverified]

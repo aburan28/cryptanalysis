@@ -441,4 +441,21 @@ theorem exactBasisDisk (a b:Int) (row:(a+23*b)%121=11)
     · omega
 
 #print axioms exactBasisDisk
+
+theorem jointDeterminant (r s t:R) :
+    r*((r*s-1)*t+s*(2-r*s)*t)-(r*s-1)*t*(r+(1-r*s))=t := by grind
+
+theorem jointOutputs (r s x y:R)
+    (fixedX:(r*s-1)*x=0) (fixedY:(r*s-1)*y=0) :
+    let first := r*x+(r*s-1)*y
+    (first,first+((1-r*s)*x+s*(2-r*s)*y)) = (r*x,r*x+s*y) := by
+  simp only [Prod.mk.injEq]
+  grind
+
+theorem traceDeterminant (r u t:R) :
+    (r*u)*(t*u) = (r*t)*(u*u) := by grind
+
+#print axioms jointDeterminant
+#print axioms jointOutputs
+#print axioms traceDeterminant
 end CM19
