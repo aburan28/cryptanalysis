@@ -66,3 +66,7 @@ CM19.mixedInverse derives the left inverse from the original pairing data, addit
 ## N primitive lines
 
 [Lines.lean](CM19/Lines.lean) checks anisotropy for every pair in Fin 3 by kernel reduction, the norm identity and the integral decoder identity in a commutative ring. The existence of the two integer Bézout pairs and the specialization to the endomorphism ring are justified separately in the text.
+
+## O endomorphism slopes
+
+The slopeIdeal lemma checks both ideal inclusions by explicit linear combinations. exceptionalResidue characterizes the vanishing class in characteristic three. slopeDecoder converts the two Bézout identities into a left inverse. Neither local chart enumeration nor the rank-two torsion identification is assumed to be formalized.

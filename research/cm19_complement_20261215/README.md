@@ -11,7 +11,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | 43 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | 46 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -159,3 +159,16 @@ The preceding criterion extends to primitive pairs α,γ in A = Z[π], meaning u
 Indeed X=(α−kwγ)Q and Y=tγQ still give zQ=2X+wY and tQ=u(tX+kwY)+vY. Conversely, if zQ=tQ=0, then Y=0 and 2X=0. Also tX=0. Since t is odd this forces X=0. Thus the kernel is the simultaneous kernel of t and z. The algebra A/3 is the field with nine elements. After removing the common power of three from z, its residue is a unit and so is its action on each 3-power level. This gives the stated kernel as a group scheme because t is prime to seven. If h=0 the conjugate norm of z is prime to t. Bézout applied to that norm and t supplies a left inverse just as above. A nontrivial kernel precludes a left inverse. [pcc:unverified]
 
 The unique exceptional projective residue is (w:1), since 2=−1 modulo three. The fixed slope (w,1) has z=3w and loses exactly E[3] at every positive depth. In contrast (−w,2) is primitive since bw=5 and 5−2·2=1. It has z=0 and loses all E[3ⁿ]. The depth-dependent growth therefore depends on the lift of a residue slope. Over the prime field even the exceptional slopes retain the order-eleven input. Over extension fields intersect the displayed geometric kernel with the fixed subgroup computed in M. [pcc:unverified]
+
+There is also a short ideal proof. Use lower-case x,y for the output endomorphisms X=xQ and Y=yQ. The identities z=2x+wy and t=u(tx+kwy)+vy give one inclusion. The reverse follows directly from x=αt−kz and y=γt. Thus (x,y)=(z,t) as ideals even before applying them to points. [pcc:unverified]
+
+The [precision-81 replay](slopes-o/tests.stdout) used all 6,561 affine lines (α,1) and 729 remaining lines (1,γ) with γ divisible by three. A primitive local pair has a unit in one coordinate, so these disjoint charts exhaust the projective line. The code applies the companion action directly at each step and checks containment and cardinality against the valuation. The counts below are numbers of lines. [pcc:unverified]
+
+| Depth | Kernel size 1 | 9 | 81 | 729 | 6,561 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 6,561 | 729 | 0 | 0 | 0 |
+| 2 | 6,561 | 648 | 81 | 0 | 0 |
+| 3 | 6,561 | 648 | 72 | 9 | 0 |
+| 4 | 6,561 | 648 | 72 | 8 | 1 |
+
+For a separate count at precision 3ᵐ, the second chart never contributes a loss. In the first chart the condition for height at least j, with 1≤j≤min(m,n), fixes α modulo 3ʲ because 2 is invertible. This leaves 9^(m−j) lifts. Taking adjacent differences gives the exact smaller height counts. In particular exactly one tenth of the lines lose some geometric input at every positive depth. This fraction describes uniform projective residues, with no inference about a distribution of real algorithms or their costs. [pcc:unverified]

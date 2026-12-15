@@ -35,4 +35,37 @@ theorem lineRecovery (a c w b k t u v r s : R)
 #print axioms anisotropic
 #print axioms lineProduct
 #print axioms lineRecovery
+
+-- Both inclusions of the ideal identity (x,y) = (z,t). These work
+-- for endomorphism coefficients a,c with an endomorphism Bezout pair.
+theorem slopeIdeal (a c w k t u v : R)
+    (weightLaw : 2*k+1=t) (primitive : u*a+v*c=1) :
+    let x := a-k*c*w
+    let y := t*c
+    let z := 2*a+w*c
+    z = 2*x+w*y ∧ t = u*(t*x+k*w*y)+v*y ∧ x = a*t-k*z ∧ y = c*t := by
+  dsimp
+  have h : t = u*(t*(a-k*c*w)+k*w*(t*c))+v*(t*c) := by
+    calc
+      _ = t*(u*a+v*c) := by rw [primitive]; grind
+      _ = _ := by grind
+  refine ⟨?_,h,?_,?_⟩ <;> rw [← weightLaw] <;> grind
+
+theorem exceptionalResidue {S : Type} [CommRing S] [IsCharP S 3]
+    (a c w : S) : 2*a+w*c = 0 ↔ a = w*c := by
+  grind
+
+theorem slopeDecoder (a c w k t u v r s : R)
+    (weightLaw : 2*k+1=t) (primitive : u*a+v*c=1)
+    (coprime : r*(2*a+w*c)+s*t=1) :
+    let x := a-k*c*w
+    let y := t*c
+    r*(2*x+w*y)+s*(u*(t*x+k*w*y)+v*y) = 1 := by
+  have h := slopeIdeal a c w k t u v weightLaw primitive
+  dsimp at h ⊢
+  rw [← h.1, ← h.2.1, coprime]
+
+#print axioms slopeIdeal
+#print axioms exceptionalResidue
+#print axioms slopeDecoder
 end CM19
