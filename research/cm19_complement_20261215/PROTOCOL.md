@@ -317,3 +317,7 @@ Select the first outgoing cubic transition per source and kernel line. Enumerate
 ## BR. Kernel coincidences in the shortest polarized families
 
 Classify the 260 BQ matrices by embedded kernel. Predict equality for opposite signs via the mixed reflection ((1,0),(−conjugate(w),−1)). Check that it is integral, isometric and gives a bijection on the two lists for each depth. Enumerate mixed isometries and test whether any nonidentity fixes the rational square. Independently test every same-depth pair via integrality of the second matrix times the polarized adjoint of the first divided by the multiplier. Verify predicted Smith factors after removing U using integer lattice index and the determinant. Preserve a failure if the proposed equivalence misses any pair. Same limits as AC. [pcc:unverified]
+
+## BS. Kernel intersections and shared cubic prefixes
+
+For the primitive shortest matrices take one representative of each reflected pair, selecting k=1 through 5. Recover canonical cubic paths. At equal depths predict that the residual kernels intersect in exactly 121·9ˡ points, where l is the length of the common initial cubic path. Test independently by stacking the two matrices over the quadratic order and computing the index of the row span with integer minors. Verify the common eleven-primary kernel and whether distinct pairs always have distinct cubic paths. Report per-depth histograms including empty strata. Restoring U multiplies all intersection sizes by B². Same limits as AC. [pcc:unverified]

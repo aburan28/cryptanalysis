@@ -158,3 +158,5 @@ BB uses jointDeterminant, jointOutputs and traceDeterminant in Boundary.lean for
 BG–BI use mixedSquares for both completions and secondColumn for integral Cramer identities in Boundary.lean. Audit 40 passed 175 declarations. Enumeration, the polarization interpretation and integrality checks remain separate. [pcc:unverified]
 
 BL–BM use columnAmbiguity and killedAmbiguity over a commutative ring, and kernelPullback for cancellation of the scalar on the free coefficient module. This cancellation is on matrices over the order, where three is injective. The local finite coverage, construction of the integral quotient and geometric interpretation remain separate. Audit 41 passed 178 declarations. [pcc:unverified]
+
+BP–BR use factorThroughLine to propagate vanishing along a line, mixedReflection for the Hermitian form and signReflection for the rational output change. Enumeration of maps, the isometry group and use of the isogeny quotient remain computational or written. Audit 42 passed 181 declarations. [pcc:unverified]

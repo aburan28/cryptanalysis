@@ -743,3 +743,11 @@ The [canonical enumeration](bq/tests.stdout) sorted all primitive products at ea
 | 4 | 8 | 8 | 0 | 0 | 8 |
 | 1 | 9 | 16 | 2 | 0 | 18 |
 | 3 | 10 | 86 | 8 | 2 | 96 |
+
+## Opposite output differences share a kernel
+
+In the mixed basis the reflection J with rows (1,0) and (−conjugate(w),−1) preserves G and squares to identity. On rational coordinates its second row reduces to (2,−1), so it interchanges the differences k and −k without changing the kernel. The four integral mixed isometries enumerated at multiplier one include only one acting trivially on the rational square, the identity. [pcc:unverified]
+
+Equal geometric kernels for two equal-degree separable maps give an isomorphism of targets by the quotient property. Its matrix must be a mixed isometry by cancelling the common positive multiplier in the similitude equations. On the specified domain the outputs cover R² since the stable projection and trace vary independently. Within one sign the isometry therefore acts trivially on R². Between signs, composing with J reduces to the first case. Distinct depths have different degrees. [pcc:unverified]
+
+The [BR test](br/tests.stdout) independently checked all 19,158 same-depth pairs by testing integrality of the relative matrix M₂M₁*/h. Here h is the residual multiplier and the star denotes the polarized adjoint. Exactly 130 pairs had integral quotients, all equal to J. There are 130 distinct kernels, respectively 2,6,8,18,96 at depths six through ten. For common scalar exponent j, the Smith factors before restoring U are 3ʲ and 11·3ⁿ⁻ʲ up to units. Indeed the determinant is ±11·3ⁿ, so no prime over eleven can divide every entry, and three is inert. Direct ideal indices agreed. [pcc:unverified]

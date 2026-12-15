@@ -504,4 +504,22 @@ theorem kernelPullback {X Y Z : Type} (C:X → Y) (A:Y → X)
 #print axioms columnAmbiguity
 #print axioms killedAmbiguity
 #print axioms kernelPullback
+
+theorem mixedReflection (x y X Y w b:R) :
+    mixedNorm x (-b*x-y) X (-w*X-Y) w b = mixedNorm x y X Y w b := by
+  unfold mixedNorm
+  grind
+
+theorem signReflection (x y k:R) :
+    (x,2*x-(x+k*y))=(x,x+(-k)*y) := by
+  simp only [Prod.mk.injEq]
+  grind
+
+theorem factorThroughLine (x y a b c d:R)
+    (h:a=x*c) (j:b=y*c) (u:R) (kill:u*x+d*y=0) :
+    u*a+d*b=0 := by grind
+
+#print axioms mixedReflection
+#print axioms signReflection
+#print axioms factorThroughLine
 end CM19
