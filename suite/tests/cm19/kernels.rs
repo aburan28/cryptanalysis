@@ -3031,3 +3031,79 @@ fn cm19_weighted_programs() {
         println!("{}", serde_json::json!({"m":m,"optimal":total,"plan":plan}));
     }
 }
+
+type Digits11 = [i64; 11];
+fn frobenius_value(d: Digits11) -> Order {
+    d.into_iter()
+        .rev()
+        .fold([0, 0], |v, n| add(mul([0, 1], v), [n, 0]))
+}
+fn signed_weight(d: Digits11) -> i64 {
+    d.iter().map(|x| x.abs()).sum()
+}
+
+#[test]
+fn cm19_sparse_projection() {
+    use std::collections::BTreeMap;
+    let delta = [-1, 1];
+    let trace = frobenius_value([1; 11]);
+    let z = mul(delta, trace);
+    let modulus = norm(z);
+    assert_eq!(modulus, 121 * 16_341_293);
+    let rho = [9070, 776];
+    assert_eq!(mul(delta, rho), mul([2, 0], trace));
+    let key = |v| mul(v, conj(z)).map(|x| x.rem_euclid(modulus));
+    let mut half = BTreeMap::from([([0, 0], [0; 11])]);
+    let mut layer = vec![[0; 11]];
+    for _ in 0..6 {
+        let mut next = Vec::new();
+        for v in layer {
+            for i in 0..11 {
+                for t in [-1, 1] {
+                    let mut d = v;
+                    d[i] += t;
+                    if let std::collections::btree_map::Entry::Vacant(e) =
+                        half.entry(key(frobenius_value(d)))
+                    {
+                        e.insert(d);
+                        next.push(d);
+                    }
+                }
+            }
+        }
+        layer = next;
+        println!(
+            "{}",
+            serde_json::json!({"half":half.len(),"layer":layer.len()})
+        );
+    }
+    let mut goals = std::collections::BTreeSet::new();
+    for j in 0..11 {
+        let target = add(rho, mul([j, 0], trace));
+        assert!(goals.insert(key(target)));
+        let mut best = None;
+        for (&x, &d) in &half {
+            let [a, b] = key(target);
+            let r = [
+                (a - x[0]).rem_euclid(modulus),
+                (b - x[1]).rem_euclid(modulus),
+            ];
+            if let Some(other) = half.get(&r) {
+                let v: Digits11 = std::array::from_fn(|i| d[i] + other[i]);
+                let cand = (signed_weight(v), v);
+                if best.is_none_or(|w| cand < w) {
+                    best = Some(cand);
+                }
+            }
+        }
+        if let Some((_, d)) = best {
+            let value = frobenius_value(d);
+            let diff = add(value, mul([-1, 0], target));
+            let quotient = mul(diff, conj(z)).map(|x| x / modulus);
+            assert_eq!(mul(z, quotient), diff);
+            assert_eq!(key(mul(delta, value)), key(mul([2, 0], trace)));
+            assert_eq!(d.iter().sum::<i64>().rem_euclid(11), 1);
+        }
+        println!("{}", serde_json::json!({"lift":j,"best":best}));
+    }
+}
