@@ -1763,7 +1763,7 @@ fn shear_factors(m: Matrix) -> Runs {
 
 #[test]
 fn cm19_padded_synthesis() {
-    use std::collections::{BTreeMap, BTreeSet};
+    use std::collections::BTreeMap;
     let p = LARGE;
     let period = p - 1;
     let base = isolated_paths().map(|path| compress(&path));
@@ -1792,23 +1792,7 @@ fn cm19_padded_synthesis() {
         assert!(!seen[0] && seen[1..].iter().all(|&b| b));
         println!("{}", json!({"bit":bit,"lengths":counts,"compressed":h}));
     }
-    let grid = [0, 1, 2, -1, 17];
-    let mut targets = BTreeSet::new();
-    for i in grid {
-        for j in grid {
-            for k in grid {
-                targets.insert(product(
-                    shear(0, i),
-                    product(shear(1, j), shear(0, k), p),
-                    p,
-                ));
-            }
-            if i != 0 {
-                let a = i.rem_euclid(p);
-                targets.insert([a, j.rem_euclid(p), 0, power([a, 0, 0, a], p - 2, p)[0]]);
-            }
-        }
-    }
+    let targets = synthesis_grid();
     let mut lengths = BTreeMap::new();
     let mut cases = [0; 2];
     for &target in &targets {
@@ -1941,4 +1925,133 @@ fn period_cover() -> (Vec<Runs>, Vec<(usize, i64)>) {
 fn cm19_single_period() {
     let (_, witnesses) = period_cover();
     assert!(witnesses[1..].iter().all(|v| v.0 != usize::MAX));
+}
+
+fn synthesis_grid() -> std::collections::BTreeSet<Matrix> {
+    use std::collections::BTreeSet;
+    let p = LARGE;
+    let grid = [0, 1, 2, -1, 17];
+    let mut targets = BTreeSet::new();
+    for i in grid {
+        for j in grid {
+            for k in grid {
+                targets.insert(product(
+                    shear(0, i),
+                    product(shear(1, j), shear(0, k), p),
+                    p,
+                ));
+            }
+            if i != 0 {
+                let a = i.rem_euclid(p);
+                targets.insert([a, j.rem_euclid(p), 0, power([a, 0, 0, a], p - 2, p)[0]]);
+            }
+        }
+    }
+    targets
+}
+
+#[test]
+fn cm19_three_periods() {
+    let p = LARGE;
+    let l = p - 1;
+    let mut logs = vec![-1; p as usize];
+    let mut a = 1;
+    for k in 0..l {
+        assert_eq!(logs[a as usize], -1);
+        logs[a as usize] = k;
+        a = 3 * a % p;
+    }
+    let mut intervals = Vec::new();
+    for counts in [
+        [55, 1375, 440, 153615, 393580, 161425],
+        [55, 3685, 2200, 424435, 69850, 210265],
+        [55, 4125, 25080, 27720, 3795, 649715],
+        [55, 4950, 12980, 404855, 252010, 35640],
+        [55, 8525, 17710, 59510, 348315, 276375],
+        [55, 8965, 20350, 151910, 104555, 424655],
+    ] {
+        let seed: Runs = counts
+            .into_iter()
+            .enumerate()
+            .map(|(i, n)| (1 - i % 2, n))
+            .collect();
+        let start = logs[evaluate_runs(&seed, p)[1] as usize];
+        assert!(start >= 0);
+        for k in [0, counts[5]] {
+            let x = power([3, 0, 0, 3], start + k, p)[0];
+            for bit in 0..2 {
+                let path = rotated(&seed, k, bit);
+                assert_eq!(
+                    evaluate_runs(&path, p),
+                    shear(bit, if bit == 0 { x } else { -5 * x })
+                );
+                for q in [11, 23] {
+                    assert_eq!(evaluate_runs(&path, q), ID);
+                }
+            }
+        }
+        intervals.push((start, counts[5], seed));
+    }
+    intervals.sort();
+    let arcs: Vec<_> = intervals.iter().map(|(a, t, _)| (*a, *t)).collect();
+    println!("{}", json!({"arcs":arcs}));
+    let locate = |e: i64| {
+        intervals
+            .iter()
+            .find(|(a, t, _)| (e - a).rem_euclid(l) <= *t)
+            .unwrap()
+    };
+    for e in 0..l {
+        locate(e);
+    }
+    let tails = ["0001001110", "1000110111"].map(|s| {
+        s.bytes()
+            .map(|c| (usize::from(c - b'0'), 1))
+            .collect::<Runs>()
+    });
+    for q in [11, 23] {
+        assert_eq!(evaluate_runs(&tails[0], q), evaluate_runs(&tails[1], q));
+    }
+    let [u, v] = tails.each_ref().map(|t| evaluate_runs(t, p));
+    let cross = (u[0] * v[2] - v[0] * u[2]).rem_euclid(p);
+    assert_ne!(cross, 0);
+    let mut chosen = [0; 2];
+    for m in synthesis_grid() {
+        for tail in &tails {
+            let end = product(evaluate_runs(tail, p), m, p);
+            let (i, correction) = tails
+                .iter()
+                .enumerate()
+                .map(|(i, t)| (i, product(evaluate_runs(&reverse_runs(t), p), end, p)))
+                .find(|(_, c)| c[2] != 0)
+                .unwrap();
+            chosen[i] += 1;
+            let mut path = vec![(0, 32)];
+            for (bit, x) in shear_factors(correction) {
+                if x == 0 {
+                    path.push((0, l));
+                    continue;
+                }
+                let e = (logs[x.rem_euclid(p) as usize]
+                    - if bit == 1 { logs[(p - 5) as usize] } else { 0 })
+                .rem_euclid(l);
+                let (start, _, seed) = locate(e);
+                path.extend(rotated(seed, (e - start).rem_euclid(l), bit));
+            }
+            path.extend(&tails[i]);
+            assert_eq!(word_length(&path), 3 * l + 42);
+            for q in [11, 23, p] {
+                let target = if q == p { end } else { evaluate_runs(tail, q) };
+                assert_eq!(
+                    evaluate_runs(&path, q),
+                    product(target, power(successors(ID)[0], 32, q), q)
+                );
+            }
+        }
+    }
+    assert!(chosen[1] > 0);
+    println!(
+        "{}",
+        json!({"cross":cross,"tails":chosen,"sufficient":3*l+42})
+    );
 }
