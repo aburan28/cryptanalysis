@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261214T2057Z-prime-m4-scaling-r1",
+  "latest_record": "20261215T0157Z-prime-table-ic-e2e-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 93,
+    "measured": 95,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -8199,6 +8199,136 @@
           "spread": null,
           "summary": "cq-horner-m3-all8 expands m=3 yield 3.95x-4.19x and beats 2-var F4 by 2.96x-3.52x; pencil-qq-horner-pseudogcd beats 2-var dense F4 by 6.54x-9.84x and 5/7/9-var selector F4 by 75.1x-414.8x; sublinear-p setup cuts cold DLP S by 7.18x-7.89x below PR #2736 [pcc:unverified].",
           "value": 16862.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 12.0,
+      "latest": 12.0,
+      "latest_derived": {},
+      "metric": "split_graph_base_abel_relation_cells",
+      "points": [
+        {
+          "commit": "2b064ec2f35e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 12,
+          "record": "20261214T2156Z-prime-base-relations-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Split-graph base carries exactly one structured relation (Abel, 12/12 cells) and is otherwise random: pooled relation excess kappa 1.008 over 3,882 identity-summing pairs, 0.998 at the sizes nearest Abel; all three preregistered predictions confirmed [pcc:unverified].",
+          "value": 12.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1.008,
+      "latest": 1.008,
+      "latest_derived": {},
+      "metric": "split_graph_base_relation_excess_kappa",
+      "points": [
+        {
+          "commit": "2b064ec2f35e",
+          "date": "2026-12-14",
+          "derived": {},
+          "n": 3882,
+          "record": "20261214T2156Z-prime-base-relations-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Split-graph base carries exactly one structured relation (Abel, 12/12 cells) and is otherwise random: pooled relation excess kappa 1.008 over 3,882 identity-summing pairs, 0.998 at the sizes nearest Abel; all three preregistered predictions confirmed [pcc:unverified].",
+          "value": 1.008
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.573,
+      "latest": 0.573,
+      "latest_derived": {
+        "value_over_reference": 1.091429
+      },
+      "metric": "table_ic_total_ops_loglog_slope_in_r",
+      "points": [
+        {
+          "commit": "b342c758ef60",
+          "date": "2026-12-15",
+          "derived": {
+            "value_over_reference": 1.091429
+          },
+          "n": 6,
+          "record": "20261215T0157Z-prime-table-ic-e2e-r1",
+          "reference": 0.525,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.558,
+            0.588
+          ],
+          "summary": "Generic arity-4 pair-table DLP recovers every scalar and costs 7.3x-11.1x matched rho in charged ops over r=1e3..1e6; fitted exponent 0.573 (rho 0.525), below the predicted 0.65-0.90; gap grew 1.5x, dense elimination only 4%-9% of ops; window too small to confirm r^(2/3)-r^(3/4) [pcc:unverified].",
+          "value": 0.573
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 13848.0,
+      "latest": 13848.0,
+      "latest_derived": {
+        "value_over_reference": 7.338633
+      },
+      "metric": "tic-p1031_table_ic_total_ops",
+      "points": [
+        {
+          "commit": "b342c758ef60",
+          "date": "2026-12-15",
+          "derived": {
+            "value_over_reference": 7.338633
+          },
+          "n": 8,
+          "record": "20261215T0157Z-prime-table-ic-e2e-r1",
+          "reference": 1887.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Generic arity-4 pair-table DLP recovers every scalar and costs 7.3x-11.1x matched rho in charged ops over r=1e3..1e6; fitted exponent 0.573 (rho 0.525), below the predicted 0.65-0.90; gap grew 1.5x, dense elimination only 4%-9% of ops; window too small to confirm r^(2/3)-r^(3/4) [pcc:unverified].",
+          "value": 13848.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 738186.0,
+      "latest": 738186.0,
+      "latest_derived": {
+        "value_over_reference": 11.05996
+      },
+      "metric": "tic-p1047499_table_ic_total_ops",
+      "points": [
+        {
+          "commit": "b342c758ef60",
+          "date": "2026-12-15",
+          "derived": {
+            "value_over_reference": 11.05996
+          },
+          "n": 8,
+          "record": "20261215T0157Z-prime-table-ic-e2e-r1",
+          "reference": 66744.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Generic arity-4 pair-table DLP recovers every scalar and costs 7.3x-11.1x matched rho in charged ops over r=1e3..1e6; fitted exponent 0.573 (rho 0.525), below the predicted 0.65-0.90; gap grew 1.5x, dense elimination only 4%-9% of ops; window too small to confirm r^(2/3)-r^(3/4) [pcc:unverified].",
+          "value": 738186.0
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
