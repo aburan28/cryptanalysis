@@ -321,3 +321,7 @@ Classify the 260 BQ matrices by embedded kernel. Predict equality for opposite s
 ## BS. Kernel intersections and shared cubic prefixes
 
 For the primitive shortest matrices take one representative of each reflected pair, selecting k=1 through 5. Recover canonical cubic paths. At equal depths predict that the residual kernels intersect in exactly 121·9ˡ points, where l is the length of the common initial cubic path. Test independently by stacking the two matrices over the quadratic order and computing the index of the row span with integer minors. Verify the common eleven-primary kernel and whether distinct pairs always have distinct cubic paths. Report per-depth histograms including empty strata. Restoring U multiplies all intersection sizes by B². Same limits as AC. [pcc:unverified]
+
+## BT. Arbitrary content and field separation
+
+Take all 130 sign representatives at possibly different depths n and m. Let i,j be the common powers of three in the two matrices and l the common length of the canonical primitive prefixes after removing those powers. Predict residual intersection order 121·9^min(n,m,i+j+l). Check all 8,385 pairs by stacked minors. Independently compute the first level s where their embedded kernels on E[3ˢ]² differ by reducing the stacked and individual Smith data. Check the least extension degree 4·3^(s−1) from the Frobenius recurrence. Record any pair not distinguished by level ten. Same limits as AC. [pcc:unverified]
