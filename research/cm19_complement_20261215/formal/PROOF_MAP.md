@@ -150,3 +150,5 @@ AT adds tailChoice in Boundary.lean. A unit cross determinant rules out simultan
 AV–AW in Boundary.lean use rowDivision for the necessary congruence, rowExtension for the lifted expression, liftSeparation on the transverse generator and liftOnOffsets for its rational restriction. The cyclic decomposition, count of extensions and word coverage remain written or computational. Audit 36 passed 166 declarations. [pcc:unverified]
 
 Attempt 36 passed the proof audit, then the separate source gate rejected the binder name in rowExtension as a forbidden token. The [failure](../lean-evidence-36/core.log) is preserved. Renamed the hypothesis to membership and reran both checks without changing the statement or tactics.
+
+AZ uses exactDet for the column congruence, determinantDisk for the norm identity and exactBasisDisk for the implication from norm at most 121 and the trace congruence to (11,0). The intermediate exactBasisBox needs the edge condition derived in exactBasisDisk. The endomorphism ring, degree formula and other nine residues are outside these formal statements. [pcc:unverified]

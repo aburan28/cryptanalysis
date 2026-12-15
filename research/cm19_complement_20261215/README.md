@@ -556,3 +556,23 @@ Put δ=π−1. The map (Z,Q) ↦ (W,W+δQ) is a product of unimodular changes of
 Trace annihilates δH. On the admitted pair the difference of the projected outputs is 2UδQ=2Tr(Q). If the first and second outputs are X,Y then 6(X+Y)=X+Tr(Q) on R. Thus the same exponent-eleven quotient is obtained after a rational change of basis. Before projection the integer version with 11Q has geometric degree 121 and a larger geometric kernel, although the rational restriction agrees. [pcc:unverified]
 
 The [AY replay](ay/tests.stdout) recovered δS=22S and its multiples and verified all rational kernels. With normalization charged, the Frobenius arm used 31,545 to 34,823 field multiplications per accepted block, below the integer arm in all twelve directions. The shared trace still cost less than either literal preprocessor. No timing comparison is implied. [pcc:unverified]
+
+## A fixed output basis changes the minimum degree
+
+Consider geometric group isogenies of E² in coordinates (W,Q) followed by the fixed coordinatewise retraction ρ on D². Require that D × H map into D² and that the two outputs there be exactly ρW and ρW+k Tr Q. No further output transformation is allowed. The preceding coordinate swap or shear is unimodular, so using these input coordinates costs no degree. [pcc:unverified]
+
+The curve is ordinary since seven does not divide its trace −3. By the ordinary elliptic curve endomorphism theorem its geometric endomorphism ring is an order containing Z[π] in the quadratic Frobenius field. Discriminant −19 is fundamental, so equality holds. On E² the degree of a matrix is the absolute norm of its determinant. Indeed its action on the rational ℓ-adic Tate module for ℓ different from seven is the two-dimensional matrix over the quadratic algebra tensored with Qℓ. Restricting scalars takes the determinant to its norm. The determinant on the Tate module equals the isogeny degree, including the inseparable factor. [pcc:unverified]
+
+On ⟨S⟩ the scalar of π is 23 modulo 121 by AY. Test first (11S,0) and then (0,S). The first column must be (1,1) modulo eleven. The second must be (0,11k) modulo 121 because admissibility puts its primary outputs in R and the retraction fixes R. Thus the determinant Δ=a+bπ satisfies a+23b=11k modulo 121. Conversely each such Δ occurs via (W,W+ΔQ), since Δ acts by 11k on the primary part and preserves K. The problem reduces exactly to minimizing N=a²−3ab+7b² in that congruence class. [pcc:unverified]
+
+The [finite norm check](az/tests.stdout) found the following unique minimizers. Negate Δ for 11−k. The displayed candidates justify searching only the disk N≤121. The identity 4N=(2a−3b)²+19b² bounds |b| by five and |a| by eighteen. Each candidate was evaluated on 121 translated points. [pcc:unverified]
+
+| k | Δ | Minimum degree |
+|---:|---|---:|
+| 1 | 11 | 121 |
+| 2 | π−1 | 11 |
+| 3 | 10+π | 77 |
+| 4 | 2π−2 | 44 |
+| 5 | 9+2π | 55 |
+
+For k=1 the rectangular bounds alone permit (17,5). Its norm is 209. At b=5 the disk requires |2a−3b|≤3. The [formal proof](formal/CM19/Boundary.lean) derives this edge condition from the norm and proves uniqueness throughout the disk. The gap between degrees 121 and eleven concerns geometric preprocessing in a fixed basis. It does not lower the arithmetic cost of the shared trace. [pcc:unverified]

@@ -241,3 +241,7 @@ Test the proposed preprocessor (Z,Q) ↦ (W,W+(π−1)Q) against the integer ver
 ## AZ. Exact output basis and the determinant norm
 
 In input coordinates (W,Q) require a geometric isogeny of E² whose outputs on D × H lie in D² and project exactly to (ρW,ρW+Tr Q), with no rational output change. Predict that the determinant acts as 11 modulo 121 on S, forcing minimal degree 121. More generally replace the difference by k Tr Q for k from 1 through 10. Derive a norm bound and enumerate all a+bπ with norm at most 121 using 4N=(2a−3b)²+19b². Retain every minimizing determinant for each k, check achievability by triangular matrices and verify each on all 121 primary multiples with a nonzero complement translation. Compare separately to the bound allowing rational postcomposition. Same limits as AC. [pcc:unverified]
+
+## BA. Higher powers in the degree formula
+
+For e=11ᵛ, v positive, use the cyclic primary model of order 11e. Take D to be the rational subgroup plus the prime-to-eleven part. Predict minimum geometric degree e times the smallest norm of α in Z[π] reducing to k·2⁻ᵛ at π=1 modulo eleven for the prescribed outputs (ρW,ρW+k Tr Q). Allowing a rational output change should reduce this minimum to e. Test v=1 through 10 and every nonzero k with Hensel lifting, a geometric sum by doubling and explicit determinant construction. Independently enumerate the unfactored norm disk through 11e for v up to four. Preserve the distinction between the primary model and actual point evaluation. Same local bounds as AC. [pcc:unverified]
