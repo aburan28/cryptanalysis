@@ -277,3 +277,7 @@ At e=11 fix the input pair (W,Q) and the output pair (ρW,ρW+kTQ) in those base
 ## BH. First higher polarized multipliers
 
 Test all four fixed form pairs for the ten nonzero differences at e=11. The determinant is divisible by δ, so the residual multiplier is divisible by eleven. Enumerate multiples eleven through 1,210 inclusive, stopping a form pair early if all ten first occurrences are established. For each column shell use separate norm buckets and complete the square, filtering the first column modulo δ and the second modulo δ² before testing the cross pairing. Verify every witness by determinant norm and residue, retain a first matrix, record all unresolved cases and check BG counts of passing first columns with valid cross pairing at eleven. Same AC time and memory limits. [pcc:unverified]
+
+## BI. Determinant reconstruction
+
+Independently recover the 38 BH first occurrences and extend the two missing cases to h≤5,500. Use 2G instead of 3G for the first mixed column and enumerate all determinants of norm h² via the integer square test. For first column (a,c) and its Hermitian dual row (f,g) let L=fa+gc and t be the required cross term. Reconstruct b=(ta−g det)/L and d=(tc+f det)/L by exact division. Verify both columns, determinant and residues. Compare each first occurrence against BH and retain explicit witnesses. Keep the two unresolved cases if the cap binds. Same limits as AC. [pcc:unverified]
