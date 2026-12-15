@@ -269,3 +269,7 @@ For e=11ᵛu with v positive, determine the least extension degree over F7 makin
 ## BF. Isomorphism type versus embedded kernels
 
 Predict all BD kernels at fixed e and residue are isomorphic over F7 despite their different embeddings, with Smith factors U and αT over Z[π]. Prove the unit ideal criterion and check it for representatives of every residual line at e=11 for every nonzero k. Independently compare counts of fixed points via the integer presentation of the two-dimensional map and via the two Smith factors. Use extension degrees 1 through 12 and 22,33,44,55,110. Include agreement of the first full counts with BE and distinct embedding witnesses from BC. Same AC limits. [pcc:unverified]
+
+## BG. Polarization at the minimum degree
+
+At e=11 fix the input pair (W,Q) and the output pair (ρW,ρW+kTQ) in those bases. Test both product and mixed Jacobian polarizations on each side. Predict the square-degree obstruction leaves only k=3,8. With U removed, enumerate all matrices M with M† Hout M=11 Hin and the BB restrictions modulo δ on the first column and modulo δ² on the second. Require exact determinant and off-diagonal equality. Use 3H(x,y)=N(3x+w y)+N(y) for the mixed form, w=π+2. Keep empty cases and compare with counts before imposing the descent conditions. Findings involving the Jacobian are conditional on the geometric pairings. Same AC limits. [pcc:unverified]
