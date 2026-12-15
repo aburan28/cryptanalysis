@@ -8,6 +8,20 @@
 
 On EC1P3Ccm19hf49aa6b9d975 over F7 the pullback δ along the complementary cubic has left inverse p₂ push. Applying these two maps to an input pair preserves and reflects the scalar relation. Pushing instead along the original cubic kills both images. The direct left inverse also means that this construction alone supplies no reason to expect a cheaper discrete logarithm. [pcc:unverified]
 
+## Guide to the results
+
+The experiments use one small curve and its genus-two Jacobian. A homomorphism carries each scalar relation forward. Recovering the same scalar modulo the full generator order requires injectivity on its cyclic subgroup. The results below keep that question separate from the cost of evaluating a map and the cost of recovering a scalar. [pcc:unverified]
+
+| Question | Where to start | Main limitation |
+|---|---|---|
+| Why does the mixed basis invert? | [Pairings from the covers](#cb-recovering-the-mixed-gram-matrix-without-the-class-table) and [the inverse row](#cc-the-second-row-and-the-curve-translation) | Jacobian duality and the endomorphism order theorem enter the written proof. |
+| Which inputs descend? | [Prime-field projection](#a-prime-field-projection-and-its-exact-cost-in-lost-points) and [stable domains](#smaller-domains-and-the-role-of-frobenius-stability) | Killing a complementary summand loses information outside the retained subgroup. |
+| How long must the chain be? | [Stable inputs](#exact-depths-for-the-projected-actions) and [the whole square](#bz-exact-depth-criterion-on-the-full-square) | The prescribed basis, multiplier and common factor matter. |
+| Does the chain save arithmetic? | [Coordinate replay](#ca-what-does-the-extra-depth-cost) and [signed programs](#cj-charging-the-signs) | The reported direct controls beat literal chains on the specified panels. No complete scalar recovery speedup is established. |
+| How can these claims be checked? | [Reproduction](#reproduction), [formal scope](formal/PROOF_MAP.md) and [controls](PROTOCOL.md) | Each experiment pins its own source and evidence. |
+
+The letter labels follow the research queue. The complementary cubic pullback is denoted by δ in the early geometric sections. Later arithmetic sections use δ for π−1. The two maps have different domains.
+
 The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometric argument. The [fixed controls](PROTOCOL.md) and [suite evaluator](../../suite/src/cryptanalysis/cm19/mod.rs) produced the following evidence.
 
 | Check | Result | Record |
@@ -888,3 +902,9 @@ On the rational plane the split pushes take mixed coordinates to (P,9P+2Q). Thei
 Represent each nonzero coefficient pair modulo eleven up to negation by the smaller base-eleven integer. A signed integer encodes either orientation. Start with 11 and 1. With free negation and unlimited storage, a step can insert the class of a sum or difference of any two stored values, including equal operands. Zero and repeats can be removed since they add no usable class. Future choices depend only on this set. In a first successful state at least one target must be the latest insertion. Otherwise the predecessor would already succeed. Thus merging equal sets and looking only at pairs involving the latest insertion preserves all minima. [pcc:unverified]
 
 [CI](ci/tests.stdout) at f19f629e5 visited 74,764 sets and replayed one program per target pair of classes. Cumulative coverage at depths zero to six was 4, 20, 52, 132, 308, 1,028 and 1,320 matrices. The seven CH targets need 3, 3, 6, 6, 6, 6 and 5 sums. The final five-sum witness computes P+Q, P+2Q, 2P+3Q, 3P+5Q and 4P+7Q. Negating the final two gives the required rows. This minimum is in a straight-line model for all inputs, without precomputed input multiples. [pcc:unverified]
+
+## CJ. Charging the signs
+
+[Coordinate check](cj/tests.stdout) at 19c82fb0e replayed the first CI programs against independent centered rows on all 159,720 matrix and input combinations. Every matrix used fewer field multiplications in aggregate than those rows. This includes identity, because the row evaluator still invokes point addition with a zero term and the curve primitive validates its arguments. This comparison therefore includes avoidable work on the control side. The programs explicitly negate by field subtraction and normalize the output of each sum. [pcc:unverified]
+
+On reduced divisors all seven independent-row totals reproduce CH. For the two letters where the retained factors beat those rows, the shared program totals were 846,117 and 846,337, below the retained totals of 881,647 and 881,867. For the diameter word the shared control reached 822,397. All arms include split extraction and reconstruction. The apparent single-letter advantage vanishes against the shared control. This is a finite evaluation comparison only. [pcc:unverified]

@@ -637,4 +637,26 @@ theorem coverLiftDet (x y t:R) :
 
 #print axioms coverShearDet
 #print axioms coverLiftDet
+
+theorem mixedSplitRows (x y:R) (q:11*x=0) (r:11*y=0) :
+    (x,x+6*(9*x+2*y))=(x,y) := by
+  simp only [Prod.mk.injEq]
+  grind
+
+theorem signedAddition (a b c d x y:R) :
+    (a*x+b*y)-(c*x+d*y)=(a-c)*x+(b-d)*y := by grind
+
+theorem sharedFive (x y:R) (q:11*x=0) (r:11*y=0) :
+    let s:=x+y
+    let t:=s+y
+    let u:=t+s
+    let v:=u+t
+    let w:=v+t
+    (-v,-w)=(8*x+6*y,7*x+4*y) := by
+  simp only [Prod.mk.injEq]
+  grind
+
+#print axioms mixedSplitRows
+#print axioms signedAddition
+#print axioms sharedFive
 end CM19

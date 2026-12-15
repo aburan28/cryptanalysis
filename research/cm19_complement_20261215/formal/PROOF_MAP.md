@@ -170,3 +170,5 @@ BY–CA use divideRight for inverse-column cancellation, padFive for scalar padd
 CB–CD use orderDiskIdentity for the norm bound, originalRow and complementaryRow for the finite filters on the displayed list and quadraticCoordinates for the split parametrization. Audit 46 passed 194 declarations. The finite filters use kernel reduction. Completeness of the disk, the geometric facts and the coordinate calculations are separate. [pcc:unverified]
 
 CE–CG use oppositeDual for the determinant-one identity on the conjugate column, rotatedNorm for preservation of degree, rankOneSquare for composition and coverShearDet and coverLiftDet for the two determinants. Audit 47 passed 199 declarations. Ideal primitivity, shell coverage and graph distances remain separate. [pcc:unverified]
+
+CH–CJ use mixedSplitRows, signedAddition and sharedFive for the split inverse, signed row algebra and explicit five-sum witness. Audit 48 passed 202 declarations. The finite minimality search, coordinate model and counters remain separate. [pcc:unverified]
