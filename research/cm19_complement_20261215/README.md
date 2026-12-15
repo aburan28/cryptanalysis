@@ -723,3 +723,9 @@ The four accepted vectors in each record use this order. Each block has eleven a
 The literal steps require fewer multiplications than the collapsed matrix in eleven blocks. The comparison reverses in row two. Primary reduction uses Frobenius scalar 23 on the 121-primary part and rationality on the first coordinate. Shared trace avoids the second quotient and won every block. The four arms agreed on the 110 rejected queries per direction including their arithmetic costs. Setup cost 12,200 and panel generation 14,160 multiplications. Prefix verification is separately charged. These counts apply to the stated signed ladders and affine implementation. No solver advantage follows. [pcc:unverified]
 
 Build the BK–BO report from reports with two passes of pdflatex on run-20261215T2044Z/chains.tex. Its tables use BL and BN. The [integrated target](combined-bo/tests.stdout) and [isolated lint](lint-bo/command) share a source revision.
+
+## Primitive at three
+
+Call a matrix primitive at three when its reduction modulo three is nonzero. Every cubic step has rank one there. A nonzero product through the most recent cubic step has the same image line as that step. A new cubic step kills it precisely when that image equals its kernel, after which no continuation restores primitivity. The final multiplier-eleven matrix is invertible modulo three. Thus augmenting the BL states with the current image line suffices to keep exactly the primitive possibilities, and BM ensures completeness with the final position fixed. [pcc:unverified]
+
+The [BP replay](bp/tests.stdout) found a common factor of three exactly once in the earlier BM witnesses for ±1 and ±5. The other six were already primitive at three. All ten targets still admit primitive witnesses at their original minimum depths. In particular the earlier k=1 example is replaceable at depth nine by a matrix with rows (6−191π,418+187π) and (1265+376π,−378+191π). [pcc:unverified]

@@ -309,3 +309,7 @@ Replay the first BM mixed k=1 witness, indices 21,5,30,13,33,23,0,17,7,167, on t
 ## BP. Primitive polarized chains at three
 
 The BO2 matrix has all entries divisible by three. Repeat the multiplier-eleven-last search for all ten targets, requiring the composite matrix nonzero modulo three. Track the image line of the cubic prefix over the nine-element field, discarding a transition precisely when it kills that line. Show why this extra state suffices and why the final step does not affect primitivity. Check all first witnesses over the order and compare to BL, through at most twelve cubic steps. Retain any delays or missing cases. Count the common powers of three in all BM witnesses as a separate control. Same limits as AC. [pcc:unverified]
+
+## BQ. Counting geometric maps instead of words
+
+Select the first outgoing cubic transition per source and kernel line. Enumerate primitive prefixes by never killing the previous image line. Pair each with every compatible multiplier-eleven final step into the mixed form. Check the predicted 4·3ⁿ⁻¹ prefixes at every positive depth through ten, with no repeated full matrices. Recover nonprimitive maps at depth n by adding multiples 3ʲ of the primitive maps at depths n−2j. Tabulate distinct geometric matrices per target and content, verify Gram and determinant constraints for each accepted matrix, compare the resulting primitive minima with BP and ensure the earlier BM witnesses occur. Same limits as AC. [pcc:unverified]
