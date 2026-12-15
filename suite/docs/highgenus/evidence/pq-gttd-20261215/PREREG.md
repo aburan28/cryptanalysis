@@ -185,3 +185,51 @@ report. The push block applies as for the predecessor studies: no `BENCHREC_SKIP
 Sweeping `alpha`; large primes of degree > 1; the superelliptic / Picard families (the fold study's path); hyperelliptic `--decomp-fold` and
 `--rho-automorphism`; a negation-map or automorphism-aware matched rho (recorded as a known weakness of the denominator, not fixed here); the
 supersingular source; any claim about the algorithm's exponent beyond the reported OLS slopes over the measured range. `[pcc:unverified]`
+
+## Amendments
+
+Each amendment is dated, states what it changes and why, and is made **before the outcome it affects**. At the time of Amendment 1 no code, no
+pilot and no measured cell of this study exist, so every amendment below is pre-outcome.
+
+- **Amendment 1 -- 2026-12-15: pin the planted subgroup size, so distance-to-rho becomes comparable across the ladder.** Made on the programme
+  owner's approval, relayed by the orchestrator, before any run.
+
+  **Why.** Both predecessor studies found the same defect. Matched rho costs `~sqrt(N)` in the planted prime subgroup order, while the index calculus
+  is essentially independent of `N` and tracks `p` (the factor base is the rational-point set). With instances drawn at random, `N` is whatever the
+  curve's `#Jac` factorisation yields, so a per-cell distance-to-rho ratio taken at a different `nb` is **not comparable to any other cell**, and a
+  cell reading below 1 is an artifact of the instance rather than a property of the method. In the fold study the realized nb ran 16-33 and
+  non-monotonically in `p`, the per-seed ratio spanned more than an order of magnitude **inside one cell** (0.24-8.21 at p=1009), and the sibling
+  `F_{p^2}` lever reported the same shape. Holding the subgroup size fixed removes that confound. `[pcc:unverified]`
+
+  **What can actually be pinned, stated honestly.** `--source random`, which this study's ladder uses, accepts **no target for `N`**: `--n-bits` sets
+  the subgroup bit range only for the Jacobi-sum and supersingular families, and for a random curve its `lo` merely sizes `p`. `N` is a property of
+  the curve that is drawn. Worse, a single exact `N` **cannot exist at every rung**: `#Jac ~ p^3`, so `N` is bounded above by about `p^3`, and an `N`
+  attainable at `p = 40009` need not be attainable at `p = 2003` at all. **Exact `N` pinning across this ladder is therefore infeasible and is not
+  claimed.** What is pinned instead is **`nb`, the bit length of the planted prime subgroup order**, to a frozen band, with the realized `N` and `nb`
+  reported for every cell regardless.
+
+  **The frozen rule.**
+  1. **Target band: `nb` in [30, 33]**, inclusive, at every rung. It is chosen to sit inside the attainable range at the smallest rung (`p = 2003`,
+     `#Jac ~ 2^33`, so `nb <= 33`) while remaining reachable at the largest (`p = 40009`, `#Jac ~ 2^46`, where a band-30-33 subgroup requires a
+     correspondingly larger cofactor and is rarer). The band is fixed here and is **never widened or shifted to rescue a rung**.
+  2. **Deterministic seed search, replacing the flat seed list for the measured grid.** For rung `p` and replicate `i` in {1,2,3}, candidate seeds are
+     `s_k = u32(sha256("pq-gttd-20261215/seed/v1|0x5968a5a9d200330e|pinned|<p>|<i>|<k>")[:4])` for `k = 0, 1, 2, ...`. The instance for that cell is
+     the **first** `s_k` whose realized `nb` falls in the band. The master seed is **unchanged** (`0x5968a5a9d200330e`); only the stream label changes,
+     from the flat `measured|<i>` form to `pinned|<p>|<i>|<k>`, because a search needs an index and the old stream has none. The search order is fixed
+     by the hash and does not depend on any outcome.
+  3. **Search cap: `k < 256` per cell.** If no candidate in the first 256 lands in the band, the cell is reported **"pinned nb not attained at this
+     rung"**, with the number of draws and the realized `nb` of the nearest candidate. That rung then contributes to the within-instance ablation
+     (`base` vs `dlp` vs `dlp1`, which is unaffected by `nb`) but is **excluded from the pinned distance-to-rho table**, and the exclusion is stated in
+     the report. The cap is **not** raised afterwards, and the band is not moved.
+  4. **If the band is unattainable at two or more rungs**, the pinned comparison is reported as **not achieved** for this study, with the draw
+     counts, rather than being rescued by re-tuning. A failed pinning is a reportable outcome, not a reason to edit this rule. `[pcc:unverified]`
+  5. **Reporting.** Realized `N` and `nb` are reported per cell whether or not the pin succeeded, together with the number of seed draws used. The
+     distance-to-rho table is reported **only across cells whose `nb` is in the band**, and it states the band in its caption.
+
+  **Unchanged by this amendment:** `ALPHA` stays frozen at 0.5 and is still never tuned on outcomes; gate **G0** (with the flag unset the code must
+  reproduce the committed figures exactly) stands; gate **E0** stands; prediction **P5** stands, including that a null is a real outcome; the
+  `class_size` rho-denominator check stands; counted units remain primary with wall secondary behind the A/A floor; the ladder stays
+  `{2003, 8009, 20011, 40009}`. All arms of a cell still share one instance, now the pinned one. `[pcc:unverified]`
+
+  **Still not authorised by this amendment:** implementation. No engine code, no pilot and no measured cell may be started until the orchestrator
+  releases them. `[pcc:unverified]`
