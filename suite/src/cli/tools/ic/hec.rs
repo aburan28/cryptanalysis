@@ -250,6 +250,15 @@ struct IcArgs {
     /// extension field F_{p^k}, e.g. F_{p^2}); a no-op elsewhere. Off by default.
     #[arg(long)]
     fast_places: bool,
+    /// Use the specialised small-degree product for odd extension base fields
+    /// F_{p^k} (currently k = 2, odd p < 2^31): the same field element as the
+    /// generic path, computed without the MAX_K-sized scratch and without
+    /// re-deriving the modulus taps on every product, so relations, the
+    /// logarithm and every counted operation are identical and only time
+    /// changes. A no-op over prime fields, in characteristic 2 and 3, and for
+    /// k != 2. Off by default.
+    #[arg(long)]
+    fast_fq_mul: bool,
     /// With `hec rho`: report the rho cost model only (expected group operations,
     /// measured time per operation and c_J); do not run the walk.
     #[arg(long)]
@@ -514,6 +523,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         decomp_fold14: ic.decomp_fold14,
         restart_comb: ic.restart_comb as usize,
         fast_places: ic.fast_places,
+        fast_fq_mul: ic.fast_fq_mul,
         rho_predict_only: ic.rho_predict_only,
         rho_automorphism: ic.rho_automorphism,
     })

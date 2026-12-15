@@ -4050,6 +4050,13 @@ pub struct RunParams {
     /// machine word (a prime field `F_p` or an odd extension field `F_{p^k}`, e.g. `F_{p²}`);
     /// no-op elsewhere. Off by default. See [`super::cantor::HyperellipticCurve::fast_degree_one_places`].
     pub fast_places: bool,
+    /// Use the specialised small-degree product for odd extension base fields
+    /// `F_{p^k}` (`--fast-fq-mul`; currently `k = 2`, odd `p < 2^31`). The same
+    /// field element as the generic path, so relations, the logarithm and every
+    /// counted operation are identical and only time changes. A no-op over
+    /// prime fields, in characteristic 2 and 3, and for `k != 2`. Off by
+    /// default. See [`super::fpext::set_fast_small_k`].
+    pub fast_fq_mul: bool,
     /// `hec rho` only (`--rho-predict-only`): report the rho cost model (the
     /// expected group operations, the measured time per operation, the measured
     /// `c_J`) and do not run the walk. For sizes where a full rho run does not
@@ -4109,6 +4116,7 @@ impl Default for RunParams {
             decomp_fold14: false,
             restart_comb: 0,
             fast_places: false,
+            fast_fq_mul: false,
             rho_predict_only: false,
             rho_automorphism: false,
         }
@@ -4531,6 +4539,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
 ) -> Result<(Value, Option<RelationStore<C::Elem>>), String> {
     let t_all = Instant::now();
     prep.curve.set_fast_places(params.fast_places);
+    super::fpext::set_fast_small_k(params.fast_fq_mul);
     let ops_run0 = prep.curve.group_ops();
     let err = |e: HgError| e.to_string();
     // A composite (or tiny) subgroup order goes through Pohlig–Hellman.
@@ -5670,6 +5679,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             "seconds": rel_seconds, "group_ops": rel_ops, "replay_group_ops": replay_ops,
             "restart_comb": params.restart_comb,
             "fast_places": params.fast_places,
+            "fast_fq_mul": params.fast_fq_mul,
             "reused": reused.map(|(rows, other, from)| json!({
                 "rows": rows + other, "homogeneous": rows, "other_primes": other, "from": from,
                 "note": "rows kept from an earlier run on this curve, with its factor base: homogeneous rows, and earlier sub-runs' rows for other primes (homogeneous modulo this one); their cost is charged there, not in this run's group_ops",
@@ -6441,6 +6451,7 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
 /// Curve facts and the bound plan, without solving.
 pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams) -> Value {
     prep.curve.set_fast_places(params.fast_places);
+    super::fpext::set_fast_small_k(params.fast_fq_mul);
     let g = prep.genus as usize;
     let deg_f = prep.curve.rhs_degree();
     let (ell, r) = best_line_degree(prep.m, deg_f);
