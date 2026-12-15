@@ -195,6 +195,10 @@ struct IcArgs {
     /// (the hyperelliptic involution, or y -> zeta*y on the plane quartics).
     #[arg(long)]
     no_fold: bool,
+    /// With an applicable line-relation fold, collect twice representative-columns + extra
+    /// relations instead of unfolded-factor-base + extra. Off by default.
+    #[arg(long)]
+    fold_relations: bool,
     /// Baby-step giant-step threshold inside Pohlig-Hellman, in bits.
     #[arg(long = "bsgs-below-bits", default_value_t = PH_BSGS_BITS, value_parser = clap::value_parser!(u32).range(3..=40))]
     bsgs_below_bits: u32,
@@ -500,6 +504,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
             })
             .transpose()?,
         fold: !ic.no_fold,
+        fold_relations: ic.fold_relations,
         ph_bsgs_bits: ic.bsgs_below_bits,
         wiedemann: ic.wiedemann,
         weight_cap: ic.weight_cap,

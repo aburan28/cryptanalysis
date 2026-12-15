@@ -32,12 +32,27 @@ What is different, because ECC is different (the full comparison is in
 Python 3.11+. From this directory:
 
 ```bash
-pip install -e '.[analysis]'  # cryptography + numpy, scipy, matplotlib for clustering, tests and figures
-pip install -e '.[harness]'   # also python-ecdsa, pycryptodome, PyNaCl, coincurve for the harness
-pytest -q                   # 38 tests; -m "not slow" skips the external generators
+pip install -e '.[analysis,safe-harness]'  # other generators; no python-ecdsa
+
+# For python-ecdsa generators, signed synthetic controls, and the full test suite, use instead:
+pip install -e '.[analysis,research-harness]'
+pytest -q  # -m "not slow" skips the external generators
 ```
 
 External generators used when present: `openssl`, `go`, `gpg`.
+The harness extras installed in the Python 3.12 validation environment. On
+2026-12-13, a Python 3.14 install stopped while building `coincurve` 21.0.0
+from source because its metadata step could not find a `cffi` license file.
+Use a Python version with a compatible `coincurve` wheel for these extras.
+The research extra installs `python-ecdsa`, which has an unpatched timing
+side channel ([GHSA-wj6h-64fc-37mp](https://github.com/tlsfuzzer/python-ecdsa/security/advisories/GHSA-wj6h-64fc-37mp)).
+Use it only with synthetic or otherwise controlled research keys in an isolated
+environment; do not use it for real private keys. The `safe-harness` extra
+does not install it. The existing `harness` extra remains an alias for the
+full research set so existing experiment plans retain their dependencies.
+The `python-ecdsa` generators and signed synthetic
+Weierstrass controls require the research extra (or an explicit, pinned
+`python-ecdsa` installation). The demonstration dataset script uses both.
 
 ## Features
 
@@ -81,7 +96,10 @@ Generators: `openssl-genpkey`, `openssl-ecparam`, `python-cryptography`, `python
 `mbedtls`, `wolfssl`, `synthetic`. The Go, JVM, Rust and C drivers run a small native program per
 implementation (`eccbias/harness/programs/`) that prints one JSON record per key; it is built once
 into `~/.cache/eccbias` (variants in [eccbias/harness/synthetic.py](eccbias/harness/synthetic.py)). Every key is
-checked independently (d·G = Q with python-ecdsa or `cryptography`) before it is recorded. The whole
+checked for d·G = Q with python-ecdsa or `cryptography` before it is recorded.
+With `safe-harness`, the python-cryptography generator and this check share a
+backend, so that check establishes consistency rather than independent
+implementation agreement. The whole
 demonstration run is [scripts/generate_lab_dataset.sh](scripts/generate_lab_dataset.sh).
 
 Distributions, comparison, clustering:

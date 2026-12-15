@@ -1,68 +1,31 @@
-# Resume: cryptanalysis @ claude/ic-prime-mitm-setup-perf-20261209
+# Resume: cryptanalysis @ research/prime-field-relation-cheon-lifting-20261211
 
 ## Goal
-Pure-speed (wall-time) tuning of the prime-field MITM index-calculus pipeline
-(`ca-icx run <curve> --oracle mitm`, prime-abscissa factor base). No
-mathematical/algorithmic change. Branch
-`claude/ic-prime-mitm-setup-perf-20261209`. Draft PR #2560.
-Owner success criterion: every verified, measured improvement over the
-index-calculus baseline is a success; relabelling/accounting are not
-improvements; report gap to matched rho as distance remaining, not pass/fail;
-null/negative results reported faithfully.
+
+Continue lane 9a with the H-XEDN-4a5b50 Cheon/two-torsion prescribed-lift family: land the completed frozen panel via PR (#2895, cryptanalysis repo), then the documented next experiment — a same-sign/squareclass silent selector that avoids full ordinate-box enumeration on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates. Owner instruction 2026-12-14: work this thread; every item lands as a PR.
 
 ## Lead / hypothesis
-The dominant wall cost of a prime MITM run is the pair-table build
-`decomposition/setup/wall_ns` (~2.5 ms at size=256, ~96% of `wall_seconds`;
-the counted GAE cost `decomposition/setup/gae` = 65792 = n(n+1)/2 folded, is a
-DETERMINISTIC cost MODEL, not wall time). The build is
-`PairTable::build_prime_batched` -> `flush_pairs` in
-`suite/src/cryptanalysis/ic_boundary/prime_batch.rs`, which computes x(P±Q) for
-all abscissa pairs via Montgomery batch inversion. HYPOTHESIS: the batched
-build has wall-time slack (batch-inversion scratch allocation, per-pair field
-op scheduling, map insertion) that can be reduced WITHOUT changing any integer
-count.
 
-## Invariant (correctness gate)
-Every integer cost count must stay byte-identical across the A/B:
-`total_gae`, `decomposition.setup.gae` + `group_ops.adds`, `relations`,
-`rows`, `rank`, factor-base counts, and `all_verified == true`. Only wall
-fields (`*_wall_ns`, `*_seconds`, `setup_ns`) may change. This mirrors the
-`scaling.py` integer-count fingerprint parity check. Any change that moves an
-integer count is OUT OF SCOPE (it would be a math/accounting change).
+H-XEDN-4a5b50 asks whether same-sign squareclasses permit a small exact dependency outside the conditional signed-square independence lemma. The silent-selector hypothesis: for a same-sign arm the box's two divisibility checks collapse to one congruence `det | Delta(j,k)` (Delta = C + B*m + A*s + p*s*m, m=j+k, s=j-k), so one linear solve per s in [-16,16] replaces the 289-cell box per representative pair, exactly (lossless) and cheaper. Design-time check: 18 frozen fixtures + 6,956 rep-pairs brute-force match, zero mismatches.
 
 ## Spec
-Reproducible instance (CLI evolved: old `bench` subcommand -> `run`):
-`ca-icx run secp256k1 --bits 20 --factor-base prime-abscissa:size=256
---oracle mitm --repeats N --rho-runs 0 --json`. `--bits 20` = 20-bit prime
-analogue (max analogue size). Baseline binary built at
-`suite/target/release/ca-icx`. Metric: median/min of `setup_ns` and
-`wall_seconds` over many repeats (wall is noisy at ms scale; take many
-replicates, report median + min, pin CPU if possible). A/B = baseline binary
-vs tuned binary on identical `--seed`.
+
+Frozen selector protocol `research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/` (PROTOCOL.md, PREDICTIONS.json, input.json, seed_manifest.json, FREEZE.json; freeze commit 85c97375b, before outcomes). Source curve y^2=x(x^2-x+16); dev primes 31/43 (equivalence vs box), held-out 59/83 (bridge) and 101/103/107/109 (larger, fresh). All parameters carried over from the frozen panel (t_max=64, 4 representatives, shifts [-8,8], |a|,|b|<=8, base k=min(6,r-1)). Rust capability `suite/src/cryptanalysis/cheon_selector.rs`; thin driver under the research directory. Cost = charged API operations only; no timing.
 
 ## State
-Done: identified target + cost model, confirmed CLI, built baseline binary
-(clean), captured a baseline JSON (`/tmp/.../base.json`): setup gae 65792
-deterministic, setup_ns ~2.5ms, total_gae ~68644. Scaffolding: branch + ACTIVE
-line + draft PR #2560 + this checkpoint.
-Blocker: no AWS creds -> S3 upload + S3 checkpoint transport unavailable; using
-git checkpoint transport; bench-record raw data committed locally, flagged for
-later S3 upload.
-Not yet: profile the setup hot path (perf/callgrind on a long `--repeats` run),
-implement one wall-time optimization in `prime_batch.rs`, prove fingerprint
-identical + faster, unit test + clippy, bench.record/v1, progress report, mark
-PR ready.
+
+Selector implemented and run. Frozen-panel regression: the refactored cheon_lift.rs reproduces results.json byte-identically at SHA-256 aced3ff...f229 (the first RelationRecorder pass miscounted non-alias rank — caught by this regression, fixed before any selector run). Selector panel results (SHA-256 f59ef8d4...860a8, two runs byte-identical): all six frozen predictions hold — P1 ordered relation identity on dev cells; P2 selector strictly below box on all six non-vacuous cells (ratios 0.4137-0.7456; p=43: 103,206 vs 175,048); P3 all dependencies same-sign, mixed-arm fallback found none (exercised at p=101); P4 non-alias rank zero everywhere; P5 identical recovery sets (p=101: 5/10, p=103/107: 4/6, p=109: 0/1), coverage incomplete; P6 held_out_promotion=false. Nine new certified dependencies at larger primes (p=101: 1, encoding the base identity 4G=2*(2G); p=103: 4; p=107: 4), all line aliases. Unit controls: 6 selector tests + 12 cheon_lift tests pass; clippy and rustfmt clean on the new files. PR #2895 (draft) carries the landing + this study.
 
 ## Next steps
-1. Build a stable A/B measurement harness: many repeats, capture full JSON,
-   extract the integer-count fingerprint + wall stats; script in scratch.
-2. Profile `build_prime_batched`/`flush_pairs` (perf record or callgrind) on a
-   high-`--repeats` run to locate the wall hot spot.
-3. Implement one targeted wall-time optimization that leaves every integer
-   count identical; rebuild.
-4. Verify: fingerprint byte-identical + all_verified true + wall faster
-   (median & min over >=50 replicates).
-5. benchrec init/run/metric/close (status measured); regenerate progress
-   report; commit.
-6. Iterate for further wins; keep this checkpoint current; then mark PR ready
-   and track to merge.
+
+1. Track PR #2895 to merge: CI (suite fmt/clippy/tests, research gate, pcc gate) green -> mark ready + `gh pr merge 2895 --auto --merge`. Pre-existing tree-wide fmt/clippy noise (files identical to origin/main) is reported, not fixed here.
+2. If the owner wants the thread continued after landing: the selector's dense-yield behavior (p=101 ratio 0.73) suggests charging the rational tail too — e.g. early-reject candidates whose (j,k) cannot yield |a|,|b|<=8 dependencies — or moving to larger subgroups (r > 11) where the box's rejection density differs.
+3. Retain limits: original 32-pair corpus not replayed; vacuous cells p=31/p=109 retained; verification cells charged separately; mixed arms out of selector scope by design.
+
+## Runs in flight
+
+None. Panel runs complete (run1 1m35.6s, run2 byte-identical; build 8m56s — both within the frozen budgets of 90m/45m). All raw outputs committed under research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/.
+
+## Stop and success conditions
+
+Success = PR #2895 merged with the landing panel, the selector study and the byte-identical frozen regression all in-tree; every result [pcc:unverified]. Stop after merge + session log + ACTIVE.md tick. Any new protocol/corpus/prediction change requires a dated pre-outcome amendment; never substitute the original corpus claim or another 5077.a1 panel.

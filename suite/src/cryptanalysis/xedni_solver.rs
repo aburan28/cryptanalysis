@@ -39,7 +39,7 @@ use num_integer::Integer;
 use num_traits::{One, Signed, ToPrimitive, Zero};
 use serde::{Deserialize, Serialize};
 
-use crate::cryptanalysis::factoring::arith::is_probable_prime;
+use crate::cryptanalysis::factoring::arith::{is_prime_u64, is_probable_prime};
 use crate::cryptanalysis::lattice::lll_reduce_hp;
 use crate::cryptanalysis::xedni_lift::{
     collinear_point_triples, homogeneous_congruence_sublattice, integer_kernel_basis,
@@ -210,6 +210,11 @@ pub struct XedniRankControlCurve {
     pub label: String,
     pub lmfdb_label: Option<String>,
     pub declared_rank: usize,
+    #[serde(default)]
+    pub rational_torsion_order: Option<usize>,
+    /// Optional exact point orders; only prime orders and non-origin points are accepted.
+    #[serde(default)]
+    pub selected_point_orders: Option<Vec<usize>>,
     pub coefficients: Vec<String>,
     pub points: Vec<[String; 3]>,
     pub origin_pair: [usize; 2],
@@ -239,6 +244,8 @@ pub struct XedniRankControlRow {
     pub label: String,
     pub lmfdb_label: Option<String>,
     pub declared_rank: usize,
+    pub rational_torsion_order: Option<usize>,
+    pub selected_point_orders: Option<Vec<usize>>,
     pub integral_points_in_box: usize,
     pub selected_points: usize,
     pub aux_primes_used: Vec<u64>,
@@ -1762,6 +1769,33 @@ pub fn run_xedni_rank_control(
             ));
         }
 
+        if let Some(orders) = &curve.selected_point_orders {
+            if orders.len() != points.len() || orders.iter().any(|&order| order < 2) {
+                return Err(format!(
+                    "{}: selected_point_orders must contain one integer >= 2 per point",
+                    curve.label
+                ));
+            }
+            for (index, (&order, point)) in orders.iter().zip(&points).enumerate() {
+                let Ok(order_u64) = u64::try_from(order) else {
+                    return Err(format!("{}: selected order is too large", curve.label));
+                };
+                if !is_prime_u64(order_u64) || point == group.origin() {
+                    return Err(format!(
+                        "{}: selected point {index} needs a prime exact order and must not be the origin",
+                        curve.label
+                    ));
+                }
+                if group.scalar_mul(&BigInt::from(order), point)? != *group.origin() {
+                    return Err(format!(
+                        "{}: selected point {index} fails its declared order-{order} check",
+                        curve.label
+                    ));
+                }
+                work.rational_cert_checks += 1;
+            }
+        }
+
         let mut integral_points_in_box = 0usize;
         for x in -config.integral_point_bound..=config.integral_point_bound {
             for y in -config.integral_point_bound..=config.integral_point_bound {
@@ -1792,6 +1826,8 @@ pub fn run_xedni_rank_control(
             label: curve.label.clone(),
             lmfdb_label: curve.lmfdb_label.clone(),
             declared_rank: curve.declared_rank,
+            rational_torsion_order: curve.rational_torsion_order,
+            selected_point_orders: curve.selected_point_orders.clone(),
             integral_points_in_box,
             selected_points: points.len(),
             aux_primes_used: search.aux_primes_used,
@@ -2703,35 +2739,48 @@ mod tests {
             serde_json::from_str(include_str!("../../tests/fixtures/xedni_rank_control.json"))
                 .unwrap();
         let report = run_xedni_rank_control(&config).unwrap();
-        assert_eq!(report.rows.len(), 3);
+        assert_eq!(report.rows.len(), 4);
         let counts: Vec<usize> = report
             .rows
             .iter()
             .map(|row| row.integral_points_in_box)
             .collect();
-        assert_eq!(counts, [6, 8, 11]);
-        assert!(report.rows[0].non_collinear_relations_found > 0);
-        let certificate = report.rows[0]
+        assert_eq!(counts, [3, 6, 8, 11]);
+        assert_eq!(report.rows[0].rational_torsion_order, Some(4));
+        assert_eq!(report.rows[0].selected_point_orders, Some(vec![2, 2]));
+        assert_eq!(report.rows[0].certified_relations_found, 0);
+        assert!(report.rows[1].non_collinear_relations_found > 0);
+        let certificate = report.rows[1]
             .certified_relations
             .iter()
             .find(|relation| relation.scalars == [1, -2, 1])
             .unwrap();
         assert!(!certificate.is_collinear_alias);
         assert_eq!(certificate.fixed_flex_scalars, [1, -2, 1]);
-        assert_eq!(report.rows[1].certified_relations_found, 0);
         assert_eq!(report.rows[2].certified_relations_found, 0);
+        assert_eq!(report.rows[3].certified_relations_found, 0);
 
         let mut invalid = config.clone();
-        invalid.curves[2].points[2] = ["0".into(), "1".into(), "1".into()];
+        invalid.curves[3].points[2] = ["0".into(), "1".into(), "1".into()];
         let error = run_xedni_rank_control(&invalid).unwrap_err();
         assert!(
             error.contains("selected point 2 is not on the global cubic"),
             "{error}"
         );
 
-        let mut invalid_origin = config;
-        invalid_origin.curves[1].points[0] = ["0".into(), "1".into(), "1".into()];
+        let mut invalid_origin = config.clone();
+        invalid_origin.curves[2].points[0] = ["0".into(), "1".into(), "1".into()];
         let error = run_xedni_rank_control(&invalid_origin).unwrap_err();
         assert!(error.contains("rank-2 LMFDB control"), "{error}");
+
+        let mut invalid_order = config.clone();
+        invalid_order.curves[0].selected_point_orders = Some(vec![3, 2]);
+        let error = run_xedni_rank_control(&invalid_order).unwrap_err();
+        assert!(error.contains("declared order-3 check"), "{error}");
+
+        let mut composite_order = config;
+        composite_order.curves[0].selected_point_orders = Some(vec![4, 2]);
+        let error = run_xedni_rank_control(&composite_order).unwrap_err();
+        assert!(error.contains("needs a prime exact order"), "{error}");
     }
 }
