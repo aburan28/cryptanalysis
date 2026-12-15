@@ -163,6 +163,33 @@ fn construct() -> (B, B, Poly) {
     assert!(!satisfies(&system, bad));
     let (_, changed) = rows(l, m + ONE, [3, 1, 5, 1], [1, 4, 1, 6], [2, 1, 0, 2]);
     assert!(!satisfies(&changed, t));
+    // Auxiliary certificates for independent polynomial checking. Use the
+    // original moduli before monic normalization.
+    let quotient = |x: B, y: B, n: [u8; 4], d: [u8; 4], r: [u8; 4]| {
+        let den = d.map(base);
+        let raw: Poly = std::array::from_fn(|i| base(n[i]) - x * den[i]);
+        let target = product(den, den);
+        let mut a = product(t, r.map(base));
+        for (v, w) in a.iter_mut().zip(target) {
+            *v = *v - y * w;
+        }
+        let mut q = [ZERO; 4];
+        for i in (0..4).rev() {
+            q[i] = a[i + 3] * raw[3].inverse();
+            for j in 0..4 {
+                a[i + j] = a[i + j] - q[i] * raw[j];
+            }
+        }
+        assert_eq!(a, [ZERO; 7]);
+        q.map(|v| v.0)
+    };
+    let q1 = quotient(l, m, [3, 1, 5, 1], [1, 4, 1, 6], [2, 1, 0, 2]);
+    let q2 = quotient(X, ONE, [5, 0, 0, 6], [1, 3, 1, 1], [1, 6, 1, 2]);
+    let units = [f, u - X, ONE - base(6) * l, base(6) - X, scale, m];
+    println!(
+        "{}",
+        json!({"first":q1,"second":q2,"s":s.0,"inverses":units.map(|v|v.inverse().0)})
+    );
     println!(
         "{}",
         json!({"L":l.0,"M":m.0,"T":t.map(|x|x.0),"scale":scale.0,"modulus":MODULUS})
