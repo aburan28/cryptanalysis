@@ -5695,3 +5695,38 @@ fn cm19_reversible_residuals() {
         serde_json::json!({"kernel_sep_coprime":types.into_iter().collect::<Vec<_>>(),"exceptional":exceptional})
     );
 }
+
+#[test]
+fn cm19_reversible_powers() {
+    let mut direct = ONE;
+    let mut literal = ONE;
+    let mut targets = std::collections::BTreeMap::new();
+    let mut minima = [[None; 2]; 10];
+    for i in 0..10 {
+        direct = compose_order(TRACE_RESIDUE.map(|x| [x, 0]), direct);
+        literal = compose_order(TRACE_MINIMA[0], literal);
+        assert_eq!(trace_digit(direct), trace_digit(literal));
+        assert_eq!(residual_kernel(direct), 1);
+        assert_eq!(residual_kernel(literal), 1);
+        verify_mixed(literal, 21i64.pow(i + 1));
+        assert!(targets.insert(trace_digit(direct), i as usize).is_none());
+    }
+    let mut checked = 0;
+    visit_mixed(729, |h, m, det| {
+        checked += 1;
+        if let Some(&i) = targets.get(&trace_digit(m)) {
+            if residual_kernel(m) != 1 {
+                return;
+            }
+            let sep = bridge_check(m, h);
+            assert_eq!(sep, det[0] % 7 != 0);
+            for slot in minima[i].iter_mut().take(1 + usize::from(sep)) {
+                slot.get_or_insert((h, m));
+            }
+        }
+    });
+    for (i, row) in minima.into_iter().enumerate() {
+        println!("{}", serde_json::json!({"power":i+1,"minima":row}));
+    }
+    println!("{}", serde_json::json!({"checked":checked}));
+}
