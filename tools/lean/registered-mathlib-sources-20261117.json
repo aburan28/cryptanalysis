@@ -2123,6 +2123,26 @@
         "Site93.minimum",
         "Site93.interval"
       ]
+    },
+    "suite/research/multiset_twelve_20261214/Twelve.lean": {
+      "sha256": "1754649fe2052ad2d26fafefb9a2cc2c0fca3afecd0f42843c89014076acedec",
+      "project_inputs": {
+        "suite/research/multiset_twelve_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_twelve_20261214/lakefile.toml": "31387b73e91380c83561a3d09e5de7cb0ded9db8d6790f6dce92e95c8f1d373d"
+      },
+      "requested": [
+        "shift",
+        "cover",
+        "force19",
+        "thirteen"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Twelve.shift",
+        "Twelve.cover",
+        "Twelve.force19",
+        "Twelve.thirteen"
+      ]
     }
   }
 }
