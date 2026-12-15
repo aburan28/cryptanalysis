@@ -145,3 +145,98 @@ fn cm19_smith_kernel() {
         );
     }
 }
+
+type Vector = [Order; 2];
+fn conj([a, b]: Order) -> Order {
+    [a - 3 * b, -b]
+}
+fn norm(x: Order) -> i64 {
+    mul(conj(x), x)[0]
+}
+fn inner(mixed: bool, [x, y]: Vector, [p, q]: Vector) -> Order {
+    let [u, v] = if mixed {
+        [
+            add(mul([3, 0], p), mul([2, 1], q)),
+            add(mul([-1, -1], p), mul([2, 0], q)),
+        ]
+    } else {
+        [p, q]
+    };
+    add(mul(conj(x), u), mul(conj(y), v))
+}
+
+fn shell(mixed: bool, level: i64) -> Vec<Vector> {
+    // The second completion is 2H = N(2y+conj(w)x)+N(x).
+    let disk = |n: i64| {
+        let width = (4 * n / 19).isqrt();
+        let bound = ((4 * n).isqrt() + 3 * width) / 2;
+        (-bound..=bound)
+            .flat_map(|a| (-width..=width).map(move |b| [a, b]))
+            .filter(|&z| norm(z) <= n)
+            .collect::<Vec<_>>()
+    };
+    let mut out = Vec::new();
+    let ys = disk(if mixed { 3 * level } else { level });
+    for x in disk(if mixed { 2 * level } else { level }) {
+        for &y in &ys {
+            let h = inner(mixed, [x, y], [x, y]);
+            if mixed {
+                assert_eq!(
+                    3 * h[0],
+                    norm(add(mul([3, 0], x), mul([2, 1], y))) + norm(y)
+                );
+            }
+            if h == [level, 0] {
+                out.push([x, y]);
+            }
+        }
+    }
+    out
+}
+
+#[test]
+fn cm19_polarized_minima() {
+    let residue = |[a, b]: Order| (a + b).rem_euclid(11);
+    let lifted = |[a, b]: Order| (a + 23 * b).rem_euclid(121);
+    for source in [false, true] {
+        for target in [false, true] {
+            let (l, r, cross) = if source {
+                (33, 22, [22, 11])
+            } else {
+                (11, 11, [0, 0])
+            };
+            let left = shell(target, l);
+            let right = shell(target, r);
+            let mut all = 0;
+            let mut first = 0;
+            let mut accepted = [0; 11];
+            for &[a, c] in &left {
+                for &[b, d] in &right {
+                    if inner(target, [a, c], [b, d]) != cross {
+                        continue;
+                    }
+                    assert_eq!(inner(target, [b, d], [a, c]), conj(cross));
+                    let determinant = add(mul(a, d), mul([-1, 0], mul(b, c)));
+                    assert_eq!(norm(determinant), 121);
+                    all += 1;
+                    if [a, c].map(residue) != [2, 2] {
+                        continue;
+                    }
+                    first += 1;
+                    for k in [3, 8] {
+                        if [b, d].map(lifted) != [0, 22 * k % 121] {
+                            continue;
+                        }
+                        assert_eq!(determinant, if k == 3 { [11, 0] } else { [-11, 0] });
+                        accepted[k as usize] += 1;
+                        println!("{}", serde_json::json!({"k":k,"matrix":[a,b,c,d]}));
+                    }
+                }
+            }
+            println!(
+                "{}",
+                serde_json::json!({"source_mixed":source,"target_mixed":target,"shells":[left.len(),right.len()],"all":all,"first":first,"accepted":accepted})
+            );
+        }
+    }
+}
