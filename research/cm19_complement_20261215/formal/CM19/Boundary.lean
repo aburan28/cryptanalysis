@@ -207,4 +207,33 @@ theorem historyAdmission (w b tr:R) (es:List Bool) (p:R × R)
 #print axioms historyCommutes
 #print axioms historyReflectsZero
 #print axioms historyAdmission
+
+def word87 := [false,false,true,false,true,false,true,true,true]
+def word258 := [true,false,false,false,false,false,false,true,false]
+
+theorem firstLineDifference (p q:R) :
+    pairDiff (forward word87 (p,q)) (forward word258 (p,q)) =
+      (-286*p+946*q,15620*p+5434*q) := by
+  simp [word87,word258,forward,letter,pairDiff]
+  grind
+
+theorem firstLineCriterion (p q:R) (hp:23*p=0) (hq:23*q=0) :
+    forward word87 (p,q) = forward word258 (p,q) ↔ p+2*q=0 := by
+  have zero (v w:R × R) : v=w ↔ pairDiff v w=(0,0) := by
+    cases v; cases w
+    simp only [Prod.mk.injEq,pairDiff]
+    grind
+  rw [zero,firstLineDifference,Prod.mk.injEq]
+  constructor
+  · intro h
+    calc
+      p+2*q = 8*(15620*p+5434*q)-5433*(23*p)-1890*(23*q) := by grind
+      _ = 0 := by rw [h.2,hp,hq]; grind
+  · intro h
+    have eq : p= -2*q := by grind
+    rw [eq]
+    grind
+
+#print axioms firstLineDifference
+#print axioms firstLineCriterion
 end CM19
