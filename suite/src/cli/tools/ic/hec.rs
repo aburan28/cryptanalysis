@@ -250,6 +250,16 @@ struct IcArgs {
     /// extension field F_{p^k}, e.g. F_{p^2}); a no-op elsewhere. Off by default.
     #[arg(long)]
     fast_places: bool,
+    /// Use the explicit genus-3 addition and doubling formulas for the generic
+    /// weight-3 case of y^2 = f(x), deg f = 7, h = 0, instead of generic Cantor
+    /// composition and reduction: the same divisors and the same counted group
+    /// operations, so the relations, the matrix and the logarithm are identical;
+    /// only the field operations (fewer inversions and multiplications per group
+    /// operation) and the time change. A no-op for any other model, genus or
+    /// characteristic, and for non-generic inputs (which fall back to Cantor).
+    /// Off by default.
+    #[arg(long)]
+    explicit_add: bool,
     /// With `hec rho`: report the rho cost model only (expected group operations,
     /// measured time per operation and c_J); do not run the walk.
     #[arg(long)]
@@ -514,6 +524,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         decomp_fold14: ic.decomp_fold14,
         restart_comb: ic.restart_comb as usize,
         fast_places: ic.fast_places,
+        explicit_add: ic.explicit_add,
         rho_predict_only: ic.rho_predict_only,
         rho_automorphism: ic.rho_automorphism,
     })
