@@ -68,3 +68,65 @@ fn cm19_mixed_product() {
         tab.len()
     );
 }
+
+#[test]
+fn cm19_iterated_chain() {
+    use std::collections::BTreeSet;
+    let data: Value = serde_json::from_str(include_str!(
+        "../../../research/cm19_complement_20261215/qualification/cli.stdout"
+    ))
+    .unwrap();
+    assert_eq!(
+        data["columns"],
+        json!(["P", "Q", "u", "v", "p1", "p2", "H3", "K", "roots"])
+    );
+    let mut step = BTreeMap::new();
+    for row in data["classes"].as_array().unwrap() {
+        let get = |i: usize| -> EP { serde_json::from_value(row[i].clone()).unwrap() };
+        assert!(step.insert((get(0), get(1)), (get(4), get(7))).is_none());
+    }
+    assert_eq!(step.len(), 121);
+    assert_eq!(step.values().collect::<BTreeSet<_>>().len(), 121);
+    let mut periods = [0; 5];
+    let mut losses = [0; 5];
+    let mut affected = BTreeSet::new();
+    let mut checks = 0;
+    let scale = |(x, y), n| (times(x, n), times(y, n));
+    for (&start, &image) in &step {
+        for n in 0..11 {
+            assert_eq!(step[&scale(start, n)], scale(image, n));
+            checks += 1;
+        }
+        let (p, q) = start;
+        let invariant = plus(times(p, 2), times(q, 3));
+        let mut state = start;
+        let mut period = None;
+        let mut a = 0;
+        for (index, nloss) in losses.iter_mut().enumerate() {
+            state = step[&state];
+            a = 1 + 3 * a;
+            let expected = (
+                plus(p, times(q, (11 - 3 * a % 11) % 11)),
+                times(q, 3usize.pow(index as u32 + 1)),
+            );
+            assert_eq!(state, expected);
+            assert_eq!(plus(times(state.0, 2), times(state.1, 3)), invariant);
+            if start != (None, None) && state.0.is_none() {
+                assert!(state.1.is_some());
+                affected.insert(start);
+                *nloss += 1;
+            }
+            if state == start && period.is_none() {
+                period = Some(index);
+            }
+        }
+        assert_eq!(state, start);
+        periods[period.unwrap()] += 1;
+    }
+    assert_eq!(periods, [11, 0, 0, 0, 110]);
+    assert_eq!(checks, 1331);
+    println!(
+        "{}",
+        json!({"periods":periods,"lost_first":losses,"distinct_affected":affected.len(),"scalar_checks":checks})
+    );
+}
