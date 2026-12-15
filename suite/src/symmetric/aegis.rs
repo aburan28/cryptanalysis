@@ -127,19 +127,19 @@ fn and128(a: &[u8; 16], b: &[u8; 16]) -> [u8; 16] {
 }
 
 // AEGIS round constants (little-endian byte order as used in the spec).
-const C0: [u8; 16] = [
+pub(crate) const C0: [u8; 16] = [
     0x00, 0x01, 0x01, 0x02, 0x03, 0x05, 0x08, 0x0d, 0x15, 0x22, 0x37, 0x59, 0x90, 0xe9, 0x79, 0x62,
 ];
-const C1: [u8; 16] = [
+pub(crate) const C1: [u8; 16] = [
     0xdb, 0x3d, 0x18, 0x55, 0x6d, 0xc2, 0x2f, 0xf1, 0x20, 0x11, 0x31, 0x42, 0x73, 0xb5, 0x28, 0xdd,
 ];
 
 // ── AEGIS-128L ──────────────────────────────────────────────────────────────
 
-type State128L = [[u8; 16]; 8];
+pub(crate) type State128L = [[u8; 16]; 8];
 
 #[inline]
-fn update_128l(s: &mut State128L, m0: &[u8; 16], m1: &[u8; 16]) {
+pub(crate) fn update_128l(s: &mut State128L, m0: &[u8; 16], m1: &[u8; 16]) {
     let s7_new = aes_round(&s[6], &s[7]);
     let s6_new = aes_round(&s[5], &s[6]);
     let s5_new = aes_round(&s[4], &s[5]);
@@ -158,7 +158,7 @@ fn update_128l(s: &mut State128L, m0: &[u8; 16], m1: &[u8; 16]) {
     s[7] = s7_new;
 }
 
-fn init_128l(key: &[u8; 16], nonce: &[u8; 16]) -> State128L {
+pub(crate) fn init_128l(key: &[u8; 16], nonce: &[u8; 16]) -> State128L {
     let kn = xor128(key, nonce);
     let k_c0 = xor128(key, &C0);
     let k_c1 = xor128(key, &C1);
@@ -313,10 +313,10 @@ pub fn aegis128l_decrypt(
 
 // ── AEGIS-256 ───────────────────────────────────────────────────────────────
 
-type State256 = [[u8; 16]; 6];
+pub(crate) type State256 = [[u8; 16]; 6];
 
 #[inline]
-fn update_256(s: &mut State256, m: &[u8; 16]) {
+pub(crate) fn update_256(s: &mut State256, m: &[u8; 16]) {
     let s5_new = aes_round(&s[4], &s[5]);
     let s4_new = aes_round(&s[3], &s[4]);
     let s3_new = aes_round(&s[2], &s[3]);
@@ -331,7 +331,7 @@ fn update_256(s: &mut State256, m: &[u8; 16]) {
     s[5] = s5_new;
 }
 
-fn init_256(key: &[u8; 32], nonce: &[u8; 32]) -> State256 {
+pub(crate) fn init_256(key: &[u8; 32], nonce: &[u8; 32]) -> State256 {
     let k0: [u8; 16] = key[0..16].try_into().unwrap();
     let k1: [u8; 16] = key[16..32].try_into().unwrap();
     let n0: [u8; 16] = nonce[0..16].try_into().unwrap();

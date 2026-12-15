@@ -1,63 +1,31 @@
-# Resume: cryptanalysis @ claude/hec-batch-inv-20261208
+# Resume: cryptanalysis @ research/prime-field-relation-cheon-lifting-20261211
 
 ## Goal
-Lever 4 of 8 of the parallel genus-3 index-calculus speed-up programme (owner
-"All in parallel", 2026-12-08): batched inversions (Montgomery's trick) in the
-decomposition relation walks and the comb, study `hec-batchinv-20261208`,
-intended flag `--batch-inv`. Owner success criterion: every verified, measured
-improvement over the index-calculus baseline counts; the gap to matched rho is
-distance remaining; accounting/relabelling are not improvements; a faithfully
-reported null/negative is a valid outcome.
+
+Continue lane 9a with the H-XEDN-4a5b50 Cheon/two-torsion prescribed-lift family: land the completed frozen panel via PR (#2895, cryptanalysis repo), then the documented next experiment — a same-sign/squareclass silent selector that avoids full ordinate-box enumeration on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates. Owner instruction 2026-12-14: work this thread; every item lands as a PR.
 
 ## Lead / hypothesis
-Run K decomposition walks in lockstep so the K independent field inversions at
-one lockstep step become one inversion + 3(K-1) products (Montgomery). Per-walk
-logical random streams make each walk's output a pure function of (seed, walk
-index), so lockstep and serial give byte-identical relations/matrix/log
-(identity gate E0); the counted inv/mul split changes by design.
 
-## State (feasibility done; implementation NOT built, by parent direction)
-Scratch feasibility measured (not evidence). Branch has TWO local commits,
-UNPUSHED: (1) docs/ACTIVE.md lever line; (2) the feasibility README
-suite/docs/highgenus/evidence/hec-batchinv-20261208/README.md (pcc lint-prose
-clean, every line [pcc:unverified]). Scratch numbers (nb40/44, order-14 baseline
-arm `--relations decomposition --decomp-fold14 --decomp-fb-alpha 0.75
---large-primes 2 --restart-comb 8 --fast-places`, single thread, seed 236871456):
-relation-path inv 1,491,695 vs FB inv 4,813 (nb40); ~46 inv/trial; ~54% of
-relation inversions are inv(1) (812,342/1,486,882 nb40; 54.0% nb44), free in
-wall but full S_w weight; S_w share nb40 inv = 23.8% of S_8, 55.5% of S_32.
-Verdict: not falsified but bounded — S_8/S_32 gain ~half accounting, wall gain
-marginal at q~2^14 (grows with q); bit-identical batching needs a lane-parallel
-Cantor+decompose rewrite the parent judged unjustified by the bound. Scratch
-instrumentation of Fp::inv was reverted; working tree has no code change.
-Raw scratch JSONs + FEASIBILITY.md:
-/tmp/claude-0/s/944854088179/scratchpad/batchinv/ (ephemeral).
-ca-ic release binary built at suite/target/release/ca-ic.
+H-XEDN-4a5b50 asks whether same-sign squareclasses permit a small exact dependency outside the conditional signed-square independence lemma. The silent-selector hypothesis: for a same-sign arm the box's two divisibility checks collapse to one congruence `det | Delta(j,k)` (Delta = C + B*m + A*s + p*s*m, m=j+k, s=j-k), so one linear solve per s in [-16,16] replaces the 289-cell box per representative pair, exactly (lossless) and cheaper. Design-time check: 18 frozen fixtures + 6,956 rep-pairs brute-force match, zero mismatches.
 
 ## Spec
-No PREREG (parent accepted the lever as a feasibility result; lane-parallel
-inverter not to be built now). The feasibility README is the recorded outcome.
+
+Frozen selector protocol `research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/` (PROTOCOL.md, PREDICTIONS.json, input.json, seed_manifest.json, FREEZE.json; freeze commit 85c97375b, before outcomes). Source curve y^2=x(x^2-x+16); dev primes 31/43 (equivalence vs box), held-out 59/83 (bridge) and 101/103/107/109 (larger, fresh). All parameters carried over from the frozen panel (t_max=64, 4 representatives, shifts [-8,8], |a|,|b|<=8, base k=min(6,r-1)). Rust capability `suite/src/cryptanalysis/cheon_selector.rs`; thin driver under the research directory. Cost = charged API operations only; no timing.
+
+## State
+
+Selector implemented and run. Frozen-panel regression: the refactored cheon_lift.rs reproduces results.json byte-identically at SHA-256 aced3ff...f229 (the first RelationRecorder pass miscounted non-alias rank — caught by this regression, fixed before any selector run). Selector panel results (SHA-256 f59ef8d4...860a8, two runs byte-identical): all six frozen predictions hold — P1 ordered relation identity on dev cells; P2 selector strictly below box on all six non-vacuous cells (ratios 0.4137-0.7456; p=43: 103,206 vs 175,048); P3 all dependencies same-sign, mixed-arm fallback found none (exercised at p=101); P4 non-alias rank zero everywhere; P5 identical recovery sets (p=101: 5/10, p=103/107: 4/6, p=109: 0/1), coverage incomplete; P6 held_out_promotion=false. Nine new certified dependencies at larger primes (p=101: 1, encoding the base identity 4G=2*(2G); p=103: 4; p=107: 4), all line aliases. Unit controls: 6 selector tests + 12 cheon_lift tests pass; clippy and rustfmt clean on the new files. PR #2895 (draft) carries the landing + this study.
 
 ## Next steps
-1. BLOCKED: push + draft PR + evidence PR. `git push` is refused by
-   .claude/hooks/benchrec-hook.sh while `python3 tools/benchrec.py gate` fails
-   (~700-1187 pre-existing record problems on main, invalid S3 token, none
-   ours). Hook-sanctioned BENCHREC_SKIP denied by the auto-mode classifier.
-   Do NOT retry the skip, edit hooks/settings, commit via REST, or use another
-   transport (parent direction). Waiting on owner to allow the skip or fix the
-   gate state. When unblocked: push the branch, open the draft PR with the
-   ACTIVE line, mark ready (README is evidence-free feasibility, so no measured
-   grid owed unless the lever is revived at larger q).
-2. If the lever is revived: measure at larger q; the batch inverter MUST skip
-   operand in {0,1}; report S_w separately from wall with the inv(1) portion
-   labelled accounting.
+
+1. Track PR #2895 to merge: CI (suite fmt/clippy/tests, research gate, pcc gate) green -> mark ready + `gh pr merge 2895 --auto --merge`. Pre-existing tree-wide fmt/clippy noise (files identical to origin/main) is reported, not fixed here.
+2. If the owner wants the thread continued after landing: the selector's dense-yield behavior (p=101 ratio 0.73) suggests charging the rational tail too — e.g. early-reject candidates whose (j,k) cannot yield |a|,|b|<=8 dependencies — or moving to larger subgroups (r > 11) where the box's rejection density differs.
+3. Retain limits: original 32-pair corpus not replayed; vacuous cells p=31/p=109 retained; verification cells charged separately; mixed arms out of selector scope by design.
 
 ## Runs in flight
-none.
+
+None. Panel runs complete (run1 1m35.6s, run2 byte-identical; build 8m56s — both within the frozen budgets of 90m/45m). All raw outputs committed under research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/.
 
 ## Stop and success conditions
-STOP here (parent direction: lever accepted as feasibility result, implementation
-not justified, commits kept local, push blocked on owner). Success for this lever
-= the faithful feasibility bound is recorded (done) and the inv(1) finding passed
-to the programme (done, to parent for levers 2/3). Not an improvement and not a
-falsification; a bounded, honestly reported outcome.
+
+Success = PR #2895 merged with the landing panel, the selector study and the byte-identical frozen regression all in-tree; every result [pcc:unverified]. Stop after merge + session log + ACTIVE.md tick. Any new protocol/corpus/prediction change requires a dated pre-outcome amendment; never substitute the original corpus claim or another 5077.a1 panel.

@@ -5,8 +5,11 @@ Enforces the invariants in AGENTS.md ("Research Gate, PCC Ledger & PR Hygiene"):
 
 1. Non-draft freeze: an open, ready-for-review PR may not append `.md` files
    or net-new unverified PCC claims after it was marked ready for review.
-   "After" is the latest `ready_for_review` timeline event (GitHub REST); only
-   files and claims introduced by commits whose committer date is later count.
+   "After" is the PR head at the latest `ready_for_review` timeline event
+   (GitHub REST): only files and claims introduced by commits reachable from
+   HEAD but not from that head count (ancestry; rebases and clocks do not
+   matter). If that head is unknown or not in the clone, committer dates later
+   than the event are used, with a notice.
    If the timeline cannot be read the freeze check is skipped with a notice.
 2. Evidence binding: every added PCC claim must cite a committed test script
    that defines `eval_point(E, G, Q)`, or, when its scope carries the marker
@@ -61,7 +64,7 @@ def fail(reason: str) -> None:
 
 
 def diff_entries(base: str):
-    r = run(["git", "diff", "--name-status", f"{base}...HEAD"])
+    r = run(["git", "diff", "--no-renames", "--name-status", f"{base}...HEAD"])
     if r.returncode != 0:
         fail(f"cannot diff {base}...HEAD: {(r.stderr or r.stdout).strip()}")
     out = []
@@ -88,16 +91,37 @@ def standing(cid: str) -> str:
 
 
 def load_claim(claim_path: str):
+    """The parsed claim, or None when unreadable or not shaped like a claim
+    (an object whose `proofs` is a list of objects with object `subject`s)."""
     try:
-        return json.loads((ROOT / claim_path).read_text())
+        claim = json.loads((ROOT / claim_path).read_text())
     except Exception:
         return None
+    if not isinstance(claim, dict):
+        return None
+    proofs = claim.get("proofs")
+    if proofs is None:
+        return claim
+    if not isinstance(proofs, list):
+        return None
+    for proof in proofs:
+        if not isinstance(proof, dict):
+            return None
+        if proof.get("subject") is not None and not isinstance(proof.get("subject"), dict):
+            return None
+    return claim
 
 
 def proof_pins(claim: dict):
     """Yield (path, sha256 or None) for every proof of a claim."""
-    for proof in (claim or {}).get("proofs", []) or []:
-        subject = proof.get("subject") or {}
+    if not isinstance(claim, dict):
+        return
+    proofs = claim.get("proofs")
+    for proof in proofs if isinstance(proofs, list) else []:
+        if not isinstance(proof, dict):
+            continue
+        subject = proof.get("subject")
+        subject = subject if isinstance(subject, dict) else {}
         path = subject.get("path") or proof.get("path")
         sha = subject.get("sha256") or proof.get("sha256")
         if isinstance(path, str) and path:
@@ -140,12 +164,37 @@ def is_tracked(path: str) -> bool:
     return run(["git", "ls-files", "--error-unmatch", path]).returncode == 0
 
 
+_RS_TOKEN_RE = re.compile(
+    r"""//[^\n]*"""                                   # line comment
+    r"""|/\*.*?\*/"""                                 # block comment
+    r"""|b?r(?P<h>\#*)".*?"(?P=h)"""                   # raw string r#"..."#
+    r"""|b?"(?:\\.|[^"\\])*\""""                      # string with escapes
+    r"""|b?'(?:\\[^']*|[^'\\])'""",                   # char literal
+    re.S,
+)
+_RS_FN_RE = (
+    r"((?:#\[[^\]]*\]\s*)*)"
+    r"(?:(?:pub(?:\([^)]*\))?|async|const|unsafe)\s+)*"
+    r"(?<![A-Za-z0-9_])fn\s+{name}\s*[(<]"
+)
+
+
+def strip_rust(text: str) -> str:
+    """Blank comments, string and char literals (keeps length and newlines)."""
+    return _RS_TOKEN_RE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+
+
 def defines_test(path: str, name: str) -> bool:
-    """`#[test]`-annotated `fn name` (Rust) or `def test_<name>` (Python)."""
+    """`#[test]`-annotated `fn name` (Rust) or `def name` / `def test_<name>` (Python)."""
     text = (ROOT / path).read_text(errors="replace")
     n = re.escape(name)
     if path.endswith(".rs"):
-        return re.search(r"#\[test\][^{};]*?\bfn\s+" + n + r"\s*[(<]", text) is not None
+        clean = strip_rust(text)
+        for m in re.finditer(_RS_FN_RE.format(name=n), clean):
+            attrs = re.findall(r"#\[([^\]]*)\]", m.group(1))
+            if any(a.strip() == "test" for a in attrs):
+                return True
+        return False
     if path.endswith(".py"):
         names = {n, re.escape("test_" + name)}
         return any(
@@ -153,6 +202,20 @@ def defines_test(path: str, name: str) -> bool:
             for c in names
         )
     return False
+
+
+def escapes_repo(path: str) -> bool:
+    """True for a symlink, a path through a symlinked directory, a `..` path
+    or anything resolving outside the repository."""
+    rel = Path(path)
+    if rel.is_absolute() or ".." in rel.parts:
+        return True
+    p = ROOT / rel
+    if p.is_symlink():
+        return True
+    root = ROOT.resolve()
+    resolved = p.resolve()
+    return resolved != root / rel or root not in resolved.parents
 
 
 def check_non_ecdlp(cid: str, claim: dict):
@@ -173,6 +236,9 @@ def check_non_ecdlp(cid: str, claim: dict):
     reasons = []
     for path, sha in sources:
         f = ROOT / path
+        if escapes_repo(path):
+            reasons.append(f"evidence: {cid} cites {path}, which is a symlink or leaves the repository")
+            continue
         if not f.is_file() or not is_tracked(path):
             reasons.append(f"evidence: {cid} cites {path}, which is not a committed file")
             continue
@@ -188,7 +254,7 @@ def check_non_ecdlp(cid: str, claim: dict):
         if defines_test(path, test):
             return None
         reasons.append(f"evidence: {cid} names test {test} not found in {path}")
-    return reasons[0]
+    return "; ".join(reasons)
 
 
 def check_evidence(claim_path: str):
@@ -291,18 +357,69 @@ def parse_time(t: str) -> datetime:
     return datetime.fromisoformat(t.replace("Z", "+00:00"))
 
 
-def appended_after(base: str, ready: str):
-    """Paths added (status A) by non-merge commits in base..HEAD committed after `ready`."""
+def fetch_ready_head(repo: str, number: int, ready: str):
+    """SHA of the PR head at the `ready_for_review` event, or None.
+
+    GitHub exposes no push time for a plain push, so the best server-side
+    record is used: the `commit_id` of the ready event itself when the
+    timeline carries one, else the newest `head_ref_force_pushed` event before
+    `ready`. Otherwise None, and the caller falls back to committer dates.
+    """
     cutoff = parse_time(ready)
-    r = run(["git", "log", "--no-merges", "--format=%H %cI", f"{base}..HEAD"])
+    ready_sha = None
+    forced = []
+    for page in range(1, 31):
+        events = _api_get(f"repos/{repo}/issues/{number}/timeline?per_page=100&page={page}")
+        for ev in events:
+            when = ev.get("created_at")
+            if not when:
+                continue
+            if ev.get("event") == "ready_for_review" and when == ready and ev.get("commit_id"):
+                ready_sha = ev["commit_id"]
+            elif ev.get("event") == "head_ref_force_pushed" and ev.get("commit_id"):
+                if parse_time(when) <= cutoff:
+                    forced.append((parse_time(when), ev["commit_id"]))
+        if len(events) < 100:
+            break
+    if ready_sha:
+        return ready_sha
+    return max(forced)[1] if forced else None
+
+
+def _commit_exists(sha: str) -> bool:
+    return run(["git", "cat-file", "-e", f"{sha}^{{commit}}"]).returncode == 0
+
+
+def appended_after(base: str, ready: str, ready_head=None):
+    """Paths added (status A) by non-merge commits in base..HEAD after the ready event.
+
+    With `ready_head` (the PR head SHA at the ready event, present locally) the
+    rule is ancestry: commits reachable from HEAD but not from `ready_head`;
+    committer dates (rewritten by rebase and amend, set by the committer's
+    clock) are not consulted. Without it, commits whose committer date is later
+    than `ready` count.
+    """
+    cutoff = parse_time(ready)
+    if ready_head and _commit_exists(ready_head):
+        cmd = ["git", "log", "--no-merges", "--format=%H %cI", "HEAD", f"^{ready_head}", f"^{base}"]
+        by_date = False
+    else:
+        if ready_head:
+            print(f"NOTICE: PR head {ready_head[:12]} at ready time is not in this clone; "
+                  "freeze counted by committer date")
+        elif ready_head is None:
+            print("NOTICE: PR head at ready time unknown; freeze counted by committer date")
+        cmd = ["git", "log", "--no-merges", "--format=%H %cI", f"{base}..HEAD"]
+        by_date = True
+    r = run(cmd)
     if r.returncode != 0:
         fail(f"cannot list commits {base}..HEAD: {(r.stderr or r.stdout).strip()}")
     paths = set()
     for line in r.stdout.splitlines():
         sha, _, when = line.partition(" ")
-        if not sha or parse_time(when) <= cutoff:
+        if not sha or (by_date and parse_time(when) <= cutoff):
             continue
-        d = run(["git", "diff-tree", "--root", "--no-commit-id", "--name-status", "-r", sha])
+        d = run(["git", "diff-tree", "--root", "--no-renames", "--no-commit-id", "--name-status", "-r", sha])
         for row in d.stdout.splitlines():
             parts = row.split("\t")
             if len(parts) >= 2 and parts[0][0] == "A":
@@ -310,8 +427,8 @@ def appended_after(base: str, ready: str):
     return paths
 
 
-def main(argv=None, pr_fn=None, ready_fn=None) -> int:
-    """pr_fn / ready_fn replace the GitHub lookups (tests inject them)."""
+def main(argv=None, pr_fn=None, ready_fn=None, ready_head_fn=None) -> int:
+    """pr_fn / ready_fn / ready_head_fn replace the GitHub lookups (tests inject them)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="origin/main")
     ap.add_argument("--repo-name", default=ROOT.name)
@@ -350,7 +467,12 @@ def main(argv=None, pr_fn=None, ready_fn=None) -> int:
             except Exception as exc:
                 print(f"NOTICE: non-draft freeze check skipped (cannot read PR timeline: {exc})")
             else:
-                late = appended_after(args.base, ready)
+                try:
+                    head = (ready_head_fn or fetch_ready_head)(ctx["repo"], ctx["number"], ready)
+                except Exception as exc:
+                    head = None
+                    print(f"NOTICE: PR head at ready time not readable ({exc})")
+                late = appended_after(args.base, ready, head)
                 md = [p for p in added if p.endswith(".md") and p in late]
                 if md:
                     fail(f"non-draft freeze: .md files added after ready for review ({ready}): " + ", ".join(md[:5]))
