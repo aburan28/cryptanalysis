@@ -865,4 +865,24 @@ theorem bridgeRecovery (u v a b c x y:R) (ha:u*a=1) (hb:v*b=1) :
 #print axioms bridgeFormula
 #print axioms bridgeDeterminant
 #print axioms bridgeRecovery
+
+theorem traceFactorization (t p a b:R) :
+    t*a+(p-1)*t*b=t*(a+(p-1)*b) := by grind
+
+theorem residualMultiplier (m n u v:R) (h₂:2*m=n*u) (h₃:3*m=n*v) :
+    m=n*(v-u) := by grind
+
+theorem recoverSecondColumn (a b c d f g x y z:R)
+    (h:f*a+g*c=x) (hs:f*b+g*d=y) (hd:a*d-b*c=z) :
+    x*b=y*a-g*z ∧ x*d=y*c+f*z := by grind
+
+theorem multiplierValues :
+    let t : Nat := 11*16341293
+    21*t=3774838683 ∧ 67*t=12043532941 ∧
+      36*3^22*t^2=36502979024838667730985070596 := by decide
+
+#print axioms traceFactorization
+#print axioms residualMultiplier
+#print axioms recoverSecondColumn
+#print axioms multiplierValues
 end CM19

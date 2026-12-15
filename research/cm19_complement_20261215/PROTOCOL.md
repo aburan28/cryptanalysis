@@ -557,3 +557,15 @@ Use the other completion of the mixed norm and determine the second column from 
 ## DZ. Compare minimum-degree constructions on the trace pair
 
 Use DV's two complete panels with the same DP counter, output oracle and subtraction. Compare the explicit DW matrix between the CA paths with k=5 and l=2, the two DX matrices applied as full endomorphisms, their residual actions on the pair of traces, and the direct two traces plus sum. Replay each arm with shared field setup rules. Distinguish the cost of evaluating an integral presentation from its restricted action. Same limits as AC. [pcc:unverified]
+
+## EA. Factor the minimum residuals
+
+Enumerate all mixed residuals meeting DX at 21 and 67. Compare the complete minimum shell at 21 to products of multiplier three and seven in each order through either principal form. Count paths and distinct products, including signed entries. Verify each product by its Gram identity and test separability by differential. Only nonunit integral polarized factors count, so primality resolves 67. Same limits as AC. [pcc:unverified]
+
+## EB. Cubic paths to the prescribed residue
+
+Search mixed-to-mixed cubic words for the exact residual C modulo π−1. Keep the current form and the four residues, with all signed transitions. Use breadth first search through depth twenty or exhaustion, check any shortest witness over the order with its full Gram identity and determinant, and distinguish a bounded miss from a closed reachable set. Same limits as AC. [pcc:unverified]
+
+## EC. Least separable chain with two proper factors
+
+For each separable DX residual with composite h through 729, test the smaller factor at either end by exact division using its polarized adjoint. Enumerate that factor by transitions_at for every divisor from two through the square root. Confirm the complementary identity and the exact product. Record the first success for each intermediate form or the finite exclusion. Compressing either side of any internal cut to one map gives the same lower bound for longer paths through that form. Same limits as AC. [pcc:unverified]
