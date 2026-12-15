@@ -13,7 +13,37 @@ def schedule_rank:
   else 3
   end;
 
-[.[].rows[]] as $rows
+def valid_ops:
+  all(.add, .mul, .inv, .total; type=="number" and .>=0 and .==floor)
+  and .total == (.add + .mul + .inv);
+
+def check_panel:
+  [range(2;7) as $s | ("planted","exact-unsat") as $c |
+    range(3) as $r | ("01-2","02-1","12-0","all-pairs") as $a |
+    [$s,$c,$r,$a]] as $expected
+  | if (map([.s,.class,.replicate,.schedule]) | sort) != ($expected | sort)
+    then error("missing, duplicate or unexpected development cell")
+    elif any(.[]; .panel!="development" or .B != (3 * pow(2;.s))
+      or .verified != true or .decisions <= 0
+      or .outcome != (if .class=="planted" then "SAT" else "UNSAT" end)
+      or (all(.online_ops,.verify_ops,.direct_online_ops,.direct_verify_ops,
+              .target_generation_ops; valid_ops) | not)
+      or .charged_fp_ops != (.online_ops.total + .verify_ops.total)
+      or .direct_charged_fp_ops != (.direct_online_ops.total + .direct_verify_ops.total))
+    then error("invalid outcome or operation counts")
+    elif (map(.ir_sha256) | unique | length)!=30
+      or any(group_by([.s,.class,.replicate])[];
+        (map([.ir_sha256,.target_label,.direct_online_ops,.direct_verify_ops,
+              .direct_setup_fp_ops,.target_generation_ops]) | unique | length)!=1)
+    then error("unpaired targets or controls")
+    else . end;
+
+($ARGS.named.metric // "charged") as $metric
+| [.[].rows[]] | check_panel
+| (if $metric=="online" then
+     map(.charged_fp_ops = .online_ops.total | .direct_charged_fp_ops = .direct_online_ops.total)
+   elif $metric=="charged" then .
+   else error("expected online or charged") end) as $rows
 | [$rows
    | group_by([.schedule, .class, .B])[]
    | {
@@ -94,3 +124,4 @@ def schedule_rank:
               end),
     evidence: "[pcc:unverified]"
   }
+| if $metric=="online" then .metric="online field operations before independent verification" else . end

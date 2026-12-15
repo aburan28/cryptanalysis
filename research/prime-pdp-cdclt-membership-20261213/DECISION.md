@@ -1,5 +1,17 @@
 # Membership CDCL(T) decision
 
+**Accounting correction (2026-12-13).** The original record below uses
+online plus verification operations. The [protocol](PROTOCOL.md) specifies
+online operations for ranking and the large-base comparisons. The
+[online audit](results/development-online.json) of the same rows selects
+`12-0` again. Online slopes were 2.263 planted and 2.080 exact-UNSAT.
+The two UNSAT comparisons passed online (0.904x and 0.913x). Both planted
+comparisons failed (7.064x and 1.333x), as did both slope tests.
+Verification reverses both UNSAT wins. The original verdict stands.
+The summary's batch projections include the target-selection oracle but omit
+point generation and planted sums. Full cost accounting remains incomplete.
+See the [report](report.md) for scope. Original record follows unchanged.
+
 Status: `KILL_MEMBERSHIP_CDCLT`
 
 The frozen 48-query tiny panel passed exact projected-model parity across
