@@ -1610,3 +1610,14 @@ fn cm19_action_domains() {
         );
     }
 }
+
+#[test]
+fn cm19_action_cost() {
+    let cases: Vec<_> = canonical_matrices()
+        .into_iter()
+        .filter(|(_, k, _)| *k <= 5)
+        .map(|(_, k, m)| (k, m, residue_matrix(m)))
+        .collect();
+    assert_eq!(cases.len(), 130);
+    super::eleven::measure_complete_actions(&cases);
+}

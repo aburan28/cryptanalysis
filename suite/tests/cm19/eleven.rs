@@ -3182,3 +3182,74 @@ pub(super) fn measure_polar_chain(steps: &[RingMatrix], matrix: RingMatrix, pref
         );
     }
 }
+
+pub(super) fn measure_complete_actions(cases: &[(i64, RingMatrix, [i64; 4])]) {
+    take_cost();
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let (table, t) = primary_table(f);
+    let tt = f.add(t, t);
+    let coeff = quotient(COMPLEMENT);
+    assert_eq!([coeff[0], coeff[1]], [4535, 388]);
+    let apply = |p| apply_quotient(f, p, f.pi(p), coeff[0], coeff[1], true);
+    let neg = |p: Point| p.map(|(x, y)| (x, scale(-1, y)));
+    let small = |p, n: i64| match n.rem_euclid(11) {
+        0 => None,
+        v @ 1..=5 => leading(f, v, p),
+        v => neg(leading(f, 11 - v, p)),
+    };
+    let setup = take_cost();
+    for (i, j) in [(1, 0), (0, 1), (1, 4), (11, 1)] {
+        let w = f.add(table[i], t);
+        let q = f.add(table[j], tt);
+        let generation = take_cost();
+        let mut totals = [[0; 4]; 3];
+        let mut wins = [0; 3];
+        for &(k, m, [a, b, c, d]) in cases {
+            assert_eq!([a % 11, b, c % 11, d], [2, 0, 2, 22 * k % 121]);
+            let at = |s: i64, r: i64| table[((s * i as i64 + r * j as i64) * 28 % 121) as usize];
+            let want = [at(a, b), at(c, d)];
+            let evaluate = |arm| {
+                let x = apply(w);
+                match arm {
+                    0 => ring_action(f, [x, apply(q)], m),
+                    1 => {
+                        let y = apply(q);
+                        [leading(f, a, x), f.add(leading(f, c, x), leading(f, d, y))]
+                    }
+                    _ => {
+                        let rho = f.add(x, x);
+                        let tw = f.add(f.pi(x), neg(x));
+                        let shift = |p, n| (0..n).fold(p, |r, _| f.pi(r));
+                        let two = f.add(q, f.pi(q));
+                        let four = f.add(two, shift(two, 2));
+                        let five = f.add(q, f.pi(four));
+                        let ten = f.add(five, shift(five, 5));
+                        let tq = f.add(q, f.pi(ten));
+                        let adjust = |s| f.add(rho, small(tw, (28 * s - 56) / 11));
+                        [adjust(a), f.add(adjust(c), small(tq, k))]
+                    }
+                }
+            };
+            let mut costs = [0; 3];
+            for (arm, total) in totals.iter_mut().enumerate() {
+                assert_eq!(evaluate(arm), want);
+                let cost = take_cost();
+                assert_eq!(evaluate(arm), want);
+                assert_eq!(cost, take_cost());
+                costs[arm] = cost[0];
+                for (sum, v) in total.iter_mut().zip(cost) {
+                    *sum += v;
+                }
+            }
+            let least = *costs.iter().min().unwrap();
+            for (n, v) in wins.iter_mut().zip(costs) {
+                *n += usize::from(v == least);
+            }
+        }
+        println!(
+            "{}",
+            json!({"shared_setup":setup,"input":[i,j],"generation":generation,"totals":totals,"min_mul_including_ties":wins})
+        );
+    }
+}
