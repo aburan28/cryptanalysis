@@ -919,3 +919,116 @@ fn cm19_polarized_points() {
     assert_eq!(m, [[369, -147], [330, 33], [462, 123], [513, 147]]);
     super::eleven::measure_polar_chain(&steps, m, &prefixes);
 }
+
+// The image of any nonzero rank-one product equals that of its last
+// factor. Label it by the least nonzero vector in the image.
+fn line_label(m: Block) -> Vector {
+    let [a, b, c, d] = m.map(mod_three);
+    let [x, y] = if [a, c] == [[0, 0]; 2] {
+        [b, d]
+    } else {
+        [a, c]
+    };
+    (1..9)
+        .map(|n| {
+            let s = [n % 3, n / 3];
+            [mod_three(mul(s, x)), mod_three(mul(s, y))]
+        })
+        .min()
+        .unwrap()
+}
+
+fn three_content(mut a: Block) -> usize {
+    assert_ne!(a, [[0, 0]; 4]);
+    let mut v = 0;
+    while zero_three(a) {
+        a = a.map(|x| x.map(|y| y / 3));
+        v += 1;
+    }
+    v
+}
+
+#[test]
+fn cm19_primitive_polar() {
+    use std::collections::BTreeMap;
+    let mut steps = transitions_at(3);
+    let n = steps.len();
+    steps.extend(transitions_at(11));
+    let previous: &[(i64, &[usize])] = &[
+        (2, &[21, 9, 36, 33, 16, 11, 181]),
+        (9, &[21, 9, 36, 33, 16, 11, 180]),
+        (5, &[23, 10, 32, 16, 1, 31, 10, 181]),
+        (6, &[23, 10, 32, 16, 1, 31, 10, 180]),
+        (4, &[21, 9, 36, 29, 1, 38, 30, 0, 180]),
+        (7, &[21, 9, 36, 29, 1, 38, 30, 0, 181]),
+        (1, &[21, 5, 30, 13, 33, 23, 0, 17, 7, 167]),
+        (10, &[21, 5, 30, 13, 33, 23, 0, 17, 7, 166]),
+        (3, &[38, 19, 9, 37, 23, 1, 36, 39, 16, 1, 167]),
+        (8, &[38, 19, 9, 37, 23, 1, 36, 39, 16, 1, 166]),
+    ];
+    for &(k, word) in previous {
+        replay_polar(&steps, word, n, k);
+        let matrix = word
+            .iter()
+            .fold(ONE, |m, &i| compose_order(steps[i].entries, m));
+        println!(
+            "{}",
+            serde_json::json!({"previous_k":k,"content":three_content(matrix)})
+        );
+    }
+    let zero = [[0, 0]; 2];
+    let mut layers = BTreeMap::from([(
+        zero,
+        Layer::from([((true, [1, 0, 0, 1]), ([1, 0, 0, 1], vec![]))]),
+    )]);
+    let mut first = [0; 10];
+    for depth in 0..=12 {
+        let mut last = Layer::new();
+        for layer in layers.values() {
+            grow(layer, &mut last, &steps, n..steps.len(), true);
+        }
+        for k in 1..11i64 {
+            let slot = &mut first[k as usize - 1];
+            if let Some((_, word)) = last.get(&(true, [2, 0, 2, 22 * k % 121])) {
+                if *slot == 0 {
+                    assert!(depth >= 6);
+                    *slot = depth;
+                    replay_polar(&steps, word, n, k);
+                    let matrix = word
+                        .iter()
+                        .fold(ONE, |m, &i| compose_order(steps[i].entries, m));
+                    assert_eq!(three_content(matrix), 0);
+                }
+            }
+        }
+        let size: usize = layers.values().map(Layer::len).sum();
+        println!(
+            "{}",
+            serde_json::json!({"depth":depth,"states":size,"first":first})
+        );
+        if !first.contains(&0) || depth == 12 {
+            break;
+        }
+        let mut next = BTreeMap::new();
+        for (label, layer) in &layers {
+            for (i, t) in steps[..n].iter().enumerate() {
+                if depth != 0 && image_three(t.entries, *label) == zero {
+                    continue;
+                }
+                let target = line_label(t.entries);
+                assert_ne!(target, zero);
+                grow(
+                    layer,
+                    next.entry(target).or_default(),
+                    &steps,
+                    i..i + 1,
+                    false,
+                );
+            }
+        }
+        layers = next;
+    }
+    for (v, expected) in first.into_iter().zip([9, 6, 10, 8, 7, 7, 8, 10, 6, 9]) {
+        assert!(v == 0 || v >= expected);
+    }
+}
