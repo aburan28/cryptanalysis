@@ -3069,7 +3069,7 @@ fn ring_action(f: Field, [p, q]: [Point; 2], [a, b, c, d]: RingMatrix) -> [Point
     };
     let fp = pi(p, a, c);
     let fq = pi(q, b, d);
-    let row = |[i, j], [k, l]| {
+    let row = |[i, j]: [i64; 2], [k, l]: [i64; 2]| {
         let mut terms = [(i, p), (j, fp), (k, q), (l, fq)]
             .into_iter()
             .filter(|&(n, _)| n != 0)
