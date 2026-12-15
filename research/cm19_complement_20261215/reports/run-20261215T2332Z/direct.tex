@@ -1,0 +1,27 @@
+\input{direct-common}
+\begin{document}
+\heading{POLARIZED MINIMA / DW--DZ}{The cost of preserving both traces}
+On the mixed surface over $\mathbf F_7$, require the exact output $(TQ,TQ+TW)$ on $H^2$. Here $T$ is the eleven-term trace and $H=E(\mathbf F_{7^{11}})$.
+\subhead{Extract the common factor}
+The order acts on cyclic $H$ through a quotient of size $|H|$. The element $\pi^{11}-1$ kills $H$ and has this norm. Testing both axes therefore gives all solutions as $TM$ with
+\[
+ M\equiv\begin{pmatrix}0&1\\1&1\end{pmatrix}\pmod{\pi-1}.
+\]
+The \evidence{dx/tests.stdout}{minimum residual multiplier} is 21, rising to 67 for separable maps. An \evidence{dy/tests.stdout}{independent determinant search} checked 10,904 matrices through 67. Multiply by $N(T)=179,754,223$ and square to obtain degrees. The \evidence{dw/tests.stdout}{two-block minimum} has multiplier $36\cdot3^{22}N(T)^2$.
+\subhead{Evaluation on two panels}
+The \evidence{dz/tests.stdout}{replay} includes setup and verification for 121 pairs per panel. Once both traces are known, reducing either residual on rational points gives the last row.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Base products & First panel & Translated\\
+\midrule
+Two blocks, literal & 118,596,062 & 120,177,562\\
+Two blocks, composed & 116,431,363 & 120,058,871\\
+Full matrix, 21 & 68,414,341 & 68,486,149\\
+Full matrix, 67 & 77,798,496 & 77,870,304\\
+Trace first, 21 & 10,624,143 & 10,695,951\\
+Trace first, 67 & 19,056,893 & 19,128,701\\
+Direct traces and sum & 8,195,893 & 8,267,701\\
+\bottomrule\end{tabular}
+\end{center}
+\finishreport
+\end{document}
