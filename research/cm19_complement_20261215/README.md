@@ -11,7 +11,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | 30 explicit theorems including the mixed inverse and eight generic certificate checks | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | 35 explicit theorems including the mixed inverse, generic certificate and arbitrary iterates | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -112,3 +112,16 @@ The pulled-back principal polarization has matrix D†D = ((3,w),(b,2)) in these
 Thus the degree-nine step is a triangular change followed by tripling one coordinate and the mixed isomorphism. Its kernel is exactly the graph already checked. In particular the mixed inverse needs no division, even on three-torsion. This also exposes a limitation. For a rational input on any cyclic line, applying the mixed inverse yields two elliptic coordinate problems with the same scalar. Multiple coordinates alone provide no demonstrated reduction in scalar recovery cost. [pcc:unverified]
 
 The [suite control](../../suite/tests/cm19/mixed.rs) used Cantor composition of the older pullbacks, consumed each saved class by its reduced u,v, and compared all four pushes. It also verified the transition above, recomposition through p₁ and p₂, all 121 inverses and all 14,641 ordered additions. Swapping the coordinates failed on every one of the 110 off-diagonal pairs. The historical gamma routine uses a scalar inverse on the odd-order rational subgroup to construct d. The division-free assertion pertains to the inverse R on the actual Jacobian. [First compile failure](mixed-k/compile.stderr) · [Successful receipt](mixed-k2/tests.stdout) · [Formal hypotheses](formal/CM19/Mixed.lean). [pcc:unverified]
+
+## Iterated Jacobian chain
+
+Let S(P,Q) = dP + δQ. The actual Jacobian self-map S R is conjugate by D to T = R S on the elliptic product. Its mixed coordinates satisfy [pcc:unverified]
+
+    T(P,Q) = (P−wQ, 3Q)
+    Tⁿ(P,Q) = (P−aₙ wQ, 3ⁿQ),      a₀=0, aₙ₊₁=aₙ+3ⁿ.
+
+Induction gives 2aₙ+1 = 3ⁿ. Equivalently aₙ₊₁=1+3aₙ as used in the replay. No division by two on points is involved. The quantity 2P+wQ is invariant because the change in its first term cancels the change in its second. The kernel of Tⁿ is the graph (aₙ wQ,Q) on E[3ⁿ]. As a geometric isogeny this has degree 9ⁿ and is separable since the characteristic is seven. On any finite subgroup where multiplication by three is bijective, the full pair survives every depth. [pcc:unverified]
+
+On F7 points, w acts by three and the group has order eleven. The first five powers of three modulo eleven are 3,9,5,4,1. Thus Q ≠ O forces exact period five and Q = O gives a fixed point. At depth n, first-coordinate loss for a nonzero pair occurs precisely at P = 3aₙ Q with Q ≠ O. The five residues 3aₙ are 3,1,6,10,0. They are distinct. This predicts ten such inputs per step and fifty in total. [pcc:unverified]
+
+The [replay](../../suite/tests/cm19/mixed.rs) builds its transition table directly from the saved P,Q,p₁,K columns. It checked the formula and invariant at every depth for all 121 inputs. The [raw receipt](chain-l/tests.stdout) confirms 11 fixed pairs and 110 of exact period five, 50 distinct losses of the first coordinate and all 1,331 checks of scalar compatibility. The full step is a permutation here. Repeating it five times returns the input, a negative result for any proposed benefit based solely on accumulating these transitions. [pcc:unverified]

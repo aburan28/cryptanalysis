@@ -54,3 +54,7 @@ The [second Rust receipt](../generic-j2/tests.stdout) prints the quotient polyno
 ## K mixed product
 
 CM19.mixedInverse derives the left inverse from the original pairing data, additivity and bw = 5. CM19.triangularChange factors the two-cubic map into a shear, a triple and the mixed map. CM19.mixedRecompose derives the opposite inverse conditional on surjectivity. The equal-dimension geometric argument for surjectivity and the pullback polarization remain written mathematics.
+
+## L iterates
+
+[Chain.lean](CM19/Chain.lean) gives the geometric sum identity, the exact power of the triangular map, the kernel equivalence for every depth, the conserved linear combination and the fifth return on groups of exponent dividing eleven. The identification with the conjugated Jacobian map uses the pairing and surjectivity arguments in K. Degree and separability rely on the geometric interpretation.
