@@ -68,8 +68,8 @@ constructs attack instances, it does not change the index-calculus cost).
 - **Session:** `session_01QejjAxMWcTDu66zLN7ALiD` (parent `session_01QejjAy9AkPZSfCDyU8LyWR`).
 - **Head commit:** HEAD of `claude/ghs-cover-fq6-20261208` at merge time.
 - **ACTIVE-line + draft-PR-first:** could not be done — the branch push is
-  refused by the pre-existing benchrec gate (invalid-S3-token record problems on
-  `main`, none introduced here) and the auto-mode classifier declined the
+  refused by the pre-existing benchrec gate (pre-existing record problems on
+  `main` whose raw files are unuploaded, none introduced here) and the auto-mode classifier declined the
   sanctioned `BENCHREC_SKIP`. Commits were kept local and on the origin
   checkpoint ref until a push route was approved.
 

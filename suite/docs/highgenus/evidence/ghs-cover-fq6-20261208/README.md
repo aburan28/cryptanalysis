@@ -125,7 +125,10 @@ round-trip — see Obstruction 2.
    verified by matching point counts.
 3. **Branch push / draft PR (oversight).** The ACTIVE-line commit could not be
    pushed: the pre-existing benchrec gate (707 problems across 108 records on
-   main, the known invalid-S3-token condition — none introduced by this work)
+   main, whose raw files are not in Git, a `.artifacts.json` manifest, or marked
+   uploaded — none introduced by this work; the underlying cause (an expired
+   artifact-store credential, or uploads that simply never ran) was **not**
+   verified here) [pcc:unverified]
    refuses the push, and the auto-mode classifier declined the sanctioned
    `BENCHREC_SKIP` escape. The work is committed locally on branch
    `claude/ghs-cover-fq6-20261208`; the draft PR and the evidence PR are
@@ -171,8 +174,8 @@ by the independent Python recomputation.
   `session_01QejjAy9AkPZSfCDyU8LyWR`, lever 6 of 8).
 - **Head commit:** see branch `claude/ghs-cover-fq6-20261208`.
 - **ACTIVE-line + draft-PR-first step:** **could not be done** — `git push` is
-  refused by the pre-existing benchrec gate (invalid-S3-token record problems
-  on main, none introduced here) and the auto-mode classifier declined the
+  refused by the pre-existing benchrec gate (pre-existing record problems on
+  `main` whose raw files are unuploaded, none introduced here) and the auto-mode classifier declined the
   sanctioned `BENCHREC_SKIP` escape. The ACTIVE line and all work are committed
   locally and preserved in the origin checkpoint ref; the draft PR awaits an
   owner-approved push route. See Obstruction 3.
