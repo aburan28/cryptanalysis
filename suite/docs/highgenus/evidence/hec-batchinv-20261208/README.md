@@ -33,6 +33,13 @@ flag `--batch-inv`, branch `claude/hec-batch-inv-20261208`. [pcc:unverified]
   | `6d0e9f3a33cac703f18f8b7924347acf5d0c9062` (2026-12-08, the tree this work started on) | 108 | 707 problems, fails |
   | `17c6716c7` (current `main`) | 158 | `OK, progress report current`, exit 0 |
 
+  Both rows have since been **reproduced independently in a second container**:
+  the orchestrating session desparsified a worktree of the same commit and got
+  `707 problem(s) across 108 record(s)` with 144,508 of 144,571 tracked files on
+  disk — the same figure, and the same file count, from a different container on
+  a complete checkout. 707 is therefore a two-container, complete-checkout
+  figure rather than one session's observation.
+
   So the gate now passes on `main` unaided: other sessions landed the missing
   manifests and regenerated the progress report in between. The final push on
   this branch therefore carried **no** `BENCHREC_SKIP`, and the pre-push hook
