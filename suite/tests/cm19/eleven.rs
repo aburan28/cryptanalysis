@@ -1245,3 +1245,75 @@ fn cm19_coordinate_collisions() {
     assert_eq!(complete.len(), 2);
     println!("{}", json!({"line_indices":line,"complete":complete}));
 }
+
+fn block_depth(steps: [Vec<usize>; 2], p: i64, len: i64, period: i64) -> i64 {
+    use std::collections::BTreeSet;
+    let blocks = steps.map(|perm| {
+        let [a, c] = [perm[p as usize] as i64 / p, perm[p as usize] as i64 % p];
+        let [b, d] = [perm[1] as i64 / p, perm[1] as i64 % p];
+        let g = [a, b, c, d];
+        assert_eq!((a * d - b * c).rem_euclid(p), 3);
+        assert_ne!(g, ID);
+        assert_eq!(power(g, period, p), ID);
+        let block = power(g, len, p);
+        for (i, &image) in perm.iter().enumerate() {
+            let apply = |[u, v, w, z]: Matrix| {
+                let (x, y) = (i as i64 / p, i as i64 % p);
+                (((u * x + v * y) % p) * p + (w * x + z * y) % p) as usize
+            };
+            assert_eq!(apply(g), image);
+            assert_eq!(apply(block), (0..len).fold(i, |j, _| perm[j]));
+            assert_eq!((0..period).fold(i, |j, _| perm[j]), i);
+        }
+        block
+    });
+    let mut front = BTreeSet::from([ID]);
+    let mut det = 1;
+    let factor = power([3, 0, 0, 1], len, p)[0];
+    let target = (p * (p * p - 1)) as usize;
+    let mut counts = Vec::new();
+    for depth in 1..=40 {
+        det = det * factor % p;
+        let mut next = BTreeSet::new();
+        for m in front {
+            for b in blocks {
+                next.insert(product(b, m, p));
+            }
+        }
+        for &[a, b, c, d] in &next {
+            assert_eq!((a * d - b * c).rem_euclid(p), det);
+        }
+        counts.push(next.len());
+        if next.len() == target {
+            println!(
+                "{}",
+                json!({"prime":p,"blocks":blocks,"length":len,"depth":depth,"counts":counts,"det":det})
+            );
+            return depth;
+        }
+        front = next;
+    }
+    panic!("no saturation for {p}: {counts:?}")
+}
+
+#[test]
+fn cm19_separate_blocks() {
+    let f = Field { a: 1, b: 1 };
+    let [_, t] = complement_basis(f);
+    let first = block_depth(pair_steps(f, Some((digits(1), digits(3))), 11), 11, 11, 5);
+    let second = block_depth(pair_steps(f, f.times(710491, t), 23), 23, 5, 11);
+    let minimum = 11 * first + 5 * second;
+    let bound = minimum + 40;
+    let mut witnesses = Vec::new();
+    for n in bound..bound + 5 {
+        let i = (0..5).find(|x| (n - minimum - 11 * x) % 5 == 0).unwrap();
+        let j = (n - minimum - 11 * i) / 5;
+        assert!(j >= 0);
+        assert_eq!(11 * (first + i) + 5 * (second + j), n);
+        witnesses.push([n, first + i, second + j]);
+    }
+    println!(
+        "{}",
+        json!({"sufficient":bound,"witnesses":witnesses,"joint_slice":1320*12144,"union":1320*12144*55})
+    );
+}
