@@ -117,3 +117,9 @@ For the four W pairs with m=1, predict the residual determinant is −3 and its 
 ## Z. Does any homomorphic retraction exist?
 
 For E(F7) inside E(F7ᵉ), predict a homomorphic retraction exists exactly when eleven does not divide e. Positive controls use scaled trace. Negative control at degree eleven must exhibit a point of exact order 121 with nonzero rational elevenfold multiple. Verify the field modulus by Frobenius, the curve equation at each operation, the order by repeated addition and the trace independently of the scalar formula. Check all 121 points of that cyclic subgroup. No large field search. Try the first 128 polynomial-basis abscissas in increasing base-seven order, applying the prime-to-eleven cofactor after lifting. Fail if none gives a witness. [pcc:unverified]
+
+## AA. Minimum exponent of a faithful target
+
+For e=11ᵛu with u prime to eleven, predict every full-domain homomorphism faithful on E(F7) needs a target containing an element of order 11^(v+1). Predict equality is possible by tracing to degree 11ᵛ then projecting onto the eleven-primary part. For the elliptic product expect two independent copies. [pcc:unverified]
+
+Check the companion matrix for v=0 through 6 and u=1,2,5,10,13. At one extra digit, require the determinant of π^(11ᵛ)−1 to have valuation exactly v+1. Verify on a primitive lifted eigenvector that the stated power fixes it at the predicted precision but fails one higher. Check relative trace and its scaling on that vector even when a second eigenspace becomes rational. Retain the actual degree-eleven witness as the coordinate control. [pcc:unverified]
