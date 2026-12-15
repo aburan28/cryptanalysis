@@ -2055,3 +2055,85 @@ fn cm19_low_covers() {
         serde_json::json!({"bases":bases,"orthogonal":orthogonal})
     );
 }
+
+fn cover_line(v: Vector) -> Option<i64> {
+    let [a, b] = v.map(|[x, y]| (x + y).rem_euclid(11));
+    if a == 0 {
+        return (b != 0).then_some(11);
+    }
+    (0..11).find(|i| a * i % 11 == b)
+}
+
+#[test]
+fn cm19_cover_minima() {
+    use std::collections::{BTreeMap, BTreeSet};
+    let mut disk = Vec::new();
+    for b in -3..=3 {
+        for a in -13..=13 {
+            if norm([a, b]) <= 60 {
+                disk.push([a, b]);
+            }
+        }
+    }
+    let mut pool = Vec::new();
+    let mut minima = BTreeMap::new();
+    for h in 1..=30 {
+        let mut split = BTreeSet::new();
+        for &x in &disk {
+            for &y in &disk {
+                if norm(x) + norm(y) != 2 * h {
+                    continue;
+                }
+                let [a, b] = add(y, mul([1, 1], x));
+                if a % 2 == 0 && b % 2 == 0 {
+                    split.insert([x, [a / 2, b / 2]]);
+                }
+            }
+        }
+        assert_eq!(split, shell(true, h).into_iter().collect());
+        for v in split.into_iter().map(orientation).collect::<BTreeSet<_>>() {
+            let primitive = ideal_index(&v) == Z::from(1);
+            if primitive {
+                pool.push((h, v));
+            }
+            let dual = [
+                inner(true, v, [[1, 0], [0, 0]]),
+                inner(true, v, [[0, 0], [1, 0]]),
+            ];
+            for (push, t) in [(false, v), (true, dual)] {
+                let Some(line) = cover_line(t) else {
+                    assert!(!primitive);
+                    continue;
+                };
+                for require in [false, true] {
+                    if require && !primitive {
+                        continue;
+                    }
+                    let (degree, choices) = minima
+                        .entry((push, line, require))
+                        .or_insert((h, Vec::new()));
+                    if *degree == h {
+                        choices.push(v);
+                    }
+                }
+            }
+        }
+    }
+    for ((push, line, require), (h, choices)) in &minima {
+        let mut partners = Vec::new();
+        for &[a, c] in choices {
+            let found = pool
+                .iter()
+                .find(|(_, [b, d])| norm(add(mul(a, *d), mul([-1, 0], mul(c, *b)))) == 1);
+            partners.push(found);
+        }
+        println!(
+            "{}",
+            serde_json::json!({"push":push,"slope":line,"primitive":require,"degree":h,"choices":choices,"partners":partners})
+        );
+    }
+    println!(
+        "{}",
+        serde_json::json!({"classes":minima.len(),"pool":pool.len()})
+    );
+}
