@@ -350,14 +350,15 @@ ratio tracking `N`, not the lever and not `q`:
   ([table](../../../suite/docs/highgenus/evidence/hec-fq2-20261208/README.md)) —
   a ~90× swing driven only by `N`, with the `N = 44`-bit (near-`q³`) cell the
   only one below 1.
-* **Lever 5** (folded arm; figures reported cross-session by the orchestrating
-  session and **not checkable in this checkout because that study is unpushed** —
-  its commits are not objects on `origin`, so there is nothing here to check
-  against, and these numbers are cited on a strictly weaker footing than lever
-  7's): `total`/rho-model `4.66, 0.346, 0.492, 0.163, 11.5` across
-  `p = 1009 … 8011` — reported as non-monotone in `p`, tracking the planted `N`.
-  (If that study is later pushed, the citation may be upgraded in a follow-up,
-  not by reopening this note's merged PR.)
+* **Lever 5** (plane-quartic / Picard folded arm, study `pq-fold-20261209`;
+  checked here against that study's own tree, which is reachable from `origin`
+  through its checkpoint branch bundle under
+  `refs/heads/checkpoints/cryptanalysis/claude__pq-diem-lines-20261208`
+  — its latest snapshot carries `./branch.bundle`, restored and read here): the
+  study's H2 table gives `total`/rho-model `4.66, 0.346, 0.492, 0.163, 11.5` at
+  the Picard cells `p = 1009, 2011, 4021, 6007, 8011` (its table is ordered by
+  `nb`, not `p`) — non-monotone in `p`, tracking the planted `N`, with three
+  cells below 1.
 
 **A second, path-dependent caveat: the negation-map class-walk factor.** The
 `hec rho --rho-predict-only` model applies the negation-map class walk (the
@@ -368,13 +369,18 @@ archive on `main` (`hec-fq2-20261208/fq2-runs.tar.gz`, merged in #2544): every
 `rhop` JSON has `class_size = 2.0` and `expected_group_ops / √(πN/2) = 0.70711`
 (= `1/√2` to five places), so the hyperelliptic `F_{p²}` path **does** apply
 the class walk; lever 7's `79.70 … 0.873` ratios already include the `√2` and
-need no adjustment. Lever 5's plane-quartic / Picard line path is reported to
-use `class_size = 1.0` (plain `√(πN/2)`, no class walk); on that path a
-corrected denominator (a `√2` the model did not apply) would move most of its
-sub-1 cells to or above `1` (lever 5's own estimate, uncheckable here as its
-study is unpushed). So the `√2` is **path-dependent, not a general defect**, and
-anyone comparing to matched rho should read `class_size` out of the rho JSON
-rather than assume. `[pcc:unverified]`
+need no adjustment. Lever 5's plane-quartic / Picard line path is the opposite,
+and checked here the same way from its restored raw archive
+(`pq-fold-20261209/raw/fold-measured-raw.tar.gz`): its `rhop` cells carry
+`class_size = 1.0` and `expected_group_ops / √(πN/2) = 1.00000` (no class walk,
+plain `√(πN/2)`), as that study's own README also states. So lever 5's own
+ratios are about `√2 ≈ 1.41×` more favourable to the index calculus than its
+PREREG's stated "negation map" design, and a corrected denominator would move
+most of its sub-1 cells to or above `1` (that study's own estimate). The `√2`
+is therefore **path-dependent, not a general defect**: both studies report
+`automorphism = 'none'`, so that field does not distinguish them — only
+`class_size` does, and anyone comparing to matched rho should read it out of the
+rho JSON rather than assume. `[pcc:unverified]`
 
 **Therefore:** any distance-to-rho cell below `1` is an instance artifact (of a
 small `N`, and on some paths of a `class_size = 1` denominator); cells at
