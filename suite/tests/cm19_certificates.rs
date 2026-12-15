@@ -297,3 +297,8 @@ fn cm19_paired_counts() {
         );
     }
 }
+
+#[path = "../src/cryptanalysis/cm19/poly_d.rs"]
+mod poly_d;
+#[path = "cm19/symbolic.rs"]
+mod symbolic;
