@@ -36,9 +36,10 @@ and not of a stale checkout.
 This blocks the affected work in a specific way: the pinned item directs a
 session to repair a build that already works, while the condition that actually
 prevents the suite from reporting is absent from it. And the CI job the
-plane-trigonal record proposes — `cargo test --release --lib` — would, if added
-as specified, meet the two non-terminating tests and still not surface any of
-the nine violated invariants.
+plane-trigonal record proposes — `cargo test --release --lib` — would, as
+specified, not surface any of the nine violated invariants. Whether it would
+also meet the two non-terminating tests is **not established**: the hang was
+observed in debug only (see the limits below).
 
 ## Evidence and uncertainty
 
@@ -128,6 +129,19 @@ the nine violated invariants.
   - The 28 distinct failures counted across the two runs are a **debug-profile**
     count and are not comparable with any release-profile figure, including the
     "5 real failures" in the pinned item, whose profile is not stated.
+  - **It does not establish that the hang occurs under `--release`.** Both runs
+    here were debug (`cargo test --lib --no-run`, no `--release`). No full-lib
+    release run to completion has been done by this session or, as far as is
+    known, by any session in this batch: a sibling's clean 148.56 s termination
+    covered the `highgenus::` subset, which excludes `sym_techniques::trails`
+    entirely. The companion record asserts at its lines 44-46 that the
+    cipher-registry session ran the full lib under `cargo test --release --lib`
+    on every increment as recently as 2026-12-08, which if accurate suggests
+    release was terminating then. Two readings remain open and are not
+    distinguished here: the hang is debug-specific, or it postdates 12-08. A
+    full-lib release run to completion would settle it, and the profile decision
+    above turns on the answer. Note also that the companion record's bisect was
+    filtered to one test path, so it bears on termination not at all.
   - It does not establish when the nine began firing. No bisect was run.
   - Everything was measured at `51aa50890`, 84 commits behind `63ec19cff` at the
     time; this is immaterial for the two sites confirmed byte-identical on `main`
@@ -139,7 +153,8 @@ the nine violated invariants.
       explicit iteration/time cap that fails rather than hangs), or are marked
       `#[ignore]` with a recorded reason. Acceptance: a full `cargo test --lib`
       run prints a `test result:` line and a `failures:` block. This is necessary
-      before any CI job can report at all, in either profile.
+      before a **debug** CI job can report at all; whether a release job is
+      affected is the open question below.
 - [ ] The owner decides the profile question for a suite CI job, knowing the two
       profiles see disjoint defects: a release job sees the `plane_trigonal`
       regression but none of the nine; a debug job sees the nine but is slower and
