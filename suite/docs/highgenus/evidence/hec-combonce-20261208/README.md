@@ -146,16 +146,42 @@ nb-52 end-to-end time actually sits; the comb rebuild is not.
 - No `[pcc:ID]` is minted: this is a negative feasibility finding, cited as
   `[pcc:unverified]` assertions throughout.
 
-## Blockers recorded
+## Blockers recorded, and their resolution (corrected 2026-12-15)
 
-- **Draft PR / push blocked.** The repository's benchmark pre-push hook refuses
-  every push from here because 707 problems across 108 benchmark records already
-  on `main` cite S3 objects under an invalid token (the condition the brief
-  flags as pre-existing, "not yours"). The hook's documented opt-out for a
-  non-benchmark push (`BENCHREC_SKIP=<reason>`) was declined by the auto-mode
-  classifier as "Undermining Oversight", so this record could be committed to
-  the branch but not pushed and the draft PR could not be opened from here. The
-  ACTIVE.md line is kept open with this blocker.
+- **Draft PR / push, blocked 2026-12-08, since resolved.** As first recorded:
+  the benchmark pre-push hook refused every push from this container, reporting
+  707 problems across 108 benchmark records already on `main` whose raw objects
+  were not retrievable; the hook's documented opt-out for a non-benchmark push
+  (`BENCHREC_SKIP=<reason>`) was then declined by the auto-mode classifier, so
+  this record was committed to the branch but could not be pushed and no draft
+  PR could be opened at that time.
+
+  **What then happened, so the original wording above does not mislead:** the
+  session owner was asked once and approved the `BENCHREC_SKIP` push, after
+  which draft PR #2939 was opened and merged (`1e3409ac`), and the ACTIVE.md
+  line was ticked in #2945 (`0954682d`). The claim "the draft PR could not be
+  opened from here" describes only 2026-12-08 and was overtaken by events.
+
+- **The gate condition has since cleared.** Re-measured on 2026-12-15 in this
+  container, on a checkout verified **not** sparse (`core.sparseCheckout` unset,
+  150,425 of 150,488 tracked files on disk, `research/` and `experiments/`
+  present): `python3 tools/benchrec.py gate` exits **0** — "benchrec: OK, 158
+  record(s), progress report current", zero problems. The 2026-12-08 failure was
+  real against that day's `main`; the records were completed in the interim. So
+  pushes from this container no longer need the opt-out, and a later push in
+  this task was made without it. `[pcc:unverified]`
+
+- **Two measurement pitfalls worth recording**, both of this study's own making
+  or observed in the same batch. (a) A **sparse** checkout silently inverts this
+  gate's verdict: `tools/benchrec.py` finds `.artifacts.json` by `rglob` and
+  tests raw files with `is_file()`, i.e. presence **on disk**, not in Git, and
+  `git worktree add` inherits sparsity — so a sparse tree that excludes
+  `research/` and `experiments/` reports failures a complete tree does not, and
+  a tree holding its own run outputs can pass where a clean one fails. Check
+  `core.sparseCheckout` and tracked-vs-on-disk counts before trusting either
+  verdict. (b) This study reused its 2026-12-08 gate diagnosis in the reason
+  strings of pushes made a week later without re-running the gate; the diagnosis
+  was stale by then. Re-measure before restating a blocker.
 
 ## Reproduce
 
