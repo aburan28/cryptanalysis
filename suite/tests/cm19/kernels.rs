@@ -627,3 +627,106 @@ fn cm19_polar_chains() {
         states = next;
     }
 }
+
+type Layer = std::collections::BTreeMap<(bool, [i64; 4]), ([i64; 4], Vec<usize>)>;
+fn grow(
+    layer: &Layer,
+    out: &mut Layer,
+    steps: &[Transition],
+    indices: std::ops::Range<usize>,
+    passed: bool,
+) {
+    for (&(form, _), (matrix, path)) in layer {
+        let lifted = matrix.map(|x| [x, 0]);
+        for i in indices.clone() {
+            let t = steps[i];
+            if t.src != form {
+                continue;
+            }
+            let m @ [a, b, c, d] = residue_matrix(compose_order(t.entries, lifted));
+            let key = if passed {
+                if b % 11 != 0 || d % 11 != 0 {
+                    continue;
+                }
+                [a % 11, b, c % 11, d]
+            } else {
+                let det = (a * d - b * c).rem_euclid(11);
+                assert_ne!(det, 0);
+                [det, b, 0, d]
+            };
+            out.entry((t.dst, key)).or_insert_with(|| {
+                let mut word = path.clone();
+                word.push(i);
+                (m, word)
+            });
+        }
+    }
+}
+
+fn replay_polar(steps: &[Transition], path: &[usize], n: usize, k: i64) {
+    let mut m = [[1, 0], [0, 0], [0, 0], [1, 0]];
+    let mut form = true;
+    let mut count = 0;
+    for &i in path {
+        let t = steps[i];
+        assert_eq!(form, t.src);
+        form = t.dst;
+        m = compose_order(t.entries, m);
+        count += usize::from(i >= n);
+    }
+    assert!(form);
+    assert_eq!(count, 1);
+    let depth = path.len() - 1;
+    let scale = 3i64.pow(depth as u32);
+    assert!([scale % 11, 11 - scale % 11].contains(&(4 * k % 11)));
+    let h = 11 * scale;
+    let [a, b, c, d] = m;
+    assert_eq!(inner(true, [a, c], [a, c]), [3 * h, 0]);
+    assert_eq!(inner(true, [b, d], [b, d]), [2 * h, 0]);
+    assert_eq!(inner(true, [a, c], [b, d]), [2 * h, h]);
+    let [a, b, c, d] = residue_matrix(m);
+    assert_eq!([a % 11, b, c % 11, d], [2, 0, 2, 22 * k % 121]);
+    println!(
+        "{}",
+        serde_json::json!({"k":k,"depth":depth,"steps":path,"matrix":m})
+    );
+}
+
+#[test]
+fn cm19_shortest_polar() {
+    let mut steps = transitions_at(3);
+    let n = steps.len();
+    steps.extend(transitions_at(11));
+    let mut before = Layer::from([((true, [1, 0, 0, 1]), ([1, 0, 0, 1], vec![]))]);
+    let mut after = Layer::new();
+    let mut first = [None; 10];
+    for depth in 0..=16 {
+        grow(&before, &mut after, &steps, n..steps.len(), true);
+        for k in 1..11i64 {
+            let state = after.get(&(true, [2, 0, 2, 22 * k % 121]));
+            if depth <= 6 {
+                assert_eq!(state.is_some(), depth == 6 && [2, 9].contains(&k));
+            }
+            let cell = &mut first[k as usize - 1];
+            if let Some((_, path)) = state {
+                if cell.is_none() {
+                    *cell = Some(depth);
+                    replay_polar(&steps, path, n, k);
+                }
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"depth":depth,"before":before.len(),"after":after.len(),"first":first})
+        );
+        if first.iter().all(Option::is_some) || depth == 16 {
+            break;
+        }
+        let mut a = Layer::new();
+        let mut b = Layer::new();
+        grow(&before, &mut a, &steps, 0..n, false);
+        grow(&after, &mut b, &steps, 0..n, true);
+        before = a;
+        after = b;
+    }
+}
