@@ -148,3 +148,5 @@ AS in Boundary.lean uses returnColumn for the constrained column and exchangeLet
 AT adds tailChoice in Boundary.lean. A unit cross determinant rules out simultaneous vanishing of both transverse coordinates on a nonzero vector. The numerical determinant is checked in Rust. [pcc:unverified]
 
 AV–AW in Boundary.lean use rowDivision for the necessary congruence, rowExtension for the lifted expression, liftSeparation on the transverse generator and liftOnOffsets for its rational restriction. The cyclic decomposition, count of extensions and word coverage remain written or computational. Audit 36 passed 166 declarations. [pcc:unverified]
+
+Attempt 36 passed the proof audit, then the separate source gate rejected the binder name in rowExtension as a forbidden token. The [failure](../lean-evidence-36/core.log) is preserved. Renamed the hypothesis to membership and reran both checks without changing the statement or tactics.

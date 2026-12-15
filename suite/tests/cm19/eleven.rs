@@ -2344,3 +2344,102 @@ fn cm19_readout_lifts() {
         println!("{}", json!({"base":row,"outputs":outputs}));
     }
 }
+
+fn paired_readout(
+    f: Field,
+    [z, q]: [Point; 2],
+    b: i64,
+    coeff: [i64; 3],
+    shared: bool,
+) -> Option<[Point; 2]> {
+    let w = if b == 0 {
+        z
+    } else {
+        f.add(z, leading(f, b, q))
+    };
+    let project = |p| short_admit(f, p, 0, Arm::Quotient, Some(coeff), true);
+    let first = project(w)?;
+    let second = if shared {
+        let shift = |p, n| (0..n).fold(p, |r, _| f.pi(r));
+        let two = f.add(q, f.pi(q));
+        let four = f.add(two, shift(two, 2));
+        let five = f.add(q, f.pi(four));
+        let ten = f.add(five, shift(five, 5));
+        f.add(first, f.add(q, f.pi(ten)))
+    } else {
+        project(f.add(w, leading(f, 11, q))).unwrap()
+    };
+    Some([first, second])
+}
+
+#[test]
+fn cm19_paired_readout() {
+    use std::collections::BTreeSet;
+    take_cost();
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let (table, t) = primary_table(f);
+    let tt = f.add(t, t);
+    let coeff = quotient(COMPLEMENT);
+    let setup = take_cost();
+    let mut panel = Vec::new();
+    for x in 0..11 {
+        for y in 0..11 {
+            let i = x + 11 * y;
+            let j = y + 11 * x;
+            panel.push(([i, j], [f.add(table[i], t), f.add(table[j], tt)]));
+        }
+    }
+    println!("{}", json!({"setup":setup,"generation":take_cost()}));
+    for index in 0..12 {
+        let b = index % 11;
+        let mut kernel = BTreeSet::new();
+        let mut multiples = BTreeSet::new();
+        let mut image = BTreeSet::new();
+        for i in 0..121 {
+            for j in 0..121 {
+                let r = (i + b * j) % 121;
+                if r % 11 != 0 {
+                    continue;
+                }
+                let s = (r + 11 * j) % 121;
+                image.insert((r, s));
+                multiples.insert((11 * i % 121, 11 * j % 121));
+                if (r, s) == (0, 0) {
+                    kernel.insert((i, j));
+                }
+            }
+        }
+        assert_eq!(kernel, multiples);
+        assert_eq!((kernel.len(), image.len()), (11, 121));
+        let measure = |shared| {
+            let mut costs = [[0; 4]; 2];
+            let mut count = [0; 2];
+            for &(mut ij, mut pair) in &panel {
+                if index == 11 {
+                    ij.swap(0, 1);
+                    pair.swap(0, 1);
+                }
+                let [i, j] = ij;
+                let r = (i + b * j) % 121;
+                let want = (r % 11 == 0).then_some([table[r], table[(r + 11 * j) % 121]]);
+                let cell = usize::from(want.is_some());
+                assert_eq!(paired_readout(f, pair, b as i64, coeff, shared), want);
+                count[cell] += 1;
+                for (sum, delta) in costs[cell].iter_mut().zip(take_cost()) {
+                    *sum += delta;
+                }
+            }
+            assert_eq!(count, [110, 11]);
+            costs
+        };
+        let independent = measure(false);
+        let shared = measure(true);
+        assert_eq!(measure(false), independent);
+        assert_eq!(independent[0], shared[0]);
+        println!(
+            "{}",
+            json!({"row":index,"rejected":shared[0],"independent":independent[1],"shared":shared[1],"kernel":kernel.len(),"image":image.len()})
+        );
+    }
+}

@@ -353,7 +353,7 @@ theorem rowDivision (F : Int → Int → Int) (a b x y:Int)
   rw [hom,killed] at prescribed
   omega
 
-theorem rowExtension (x y b s k:Int) (admit:x+b*y=11*s) :
+theorem rowExtension (x y b s k:Int) (membership:x+b*y=11*s) :
     x+(b+11*k)*y=11*(s+k*y) := by grind
 
 theorem liftSeparation (b k j:Int)
