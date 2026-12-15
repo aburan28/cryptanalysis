@@ -294,3 +294,11 @@ format:
 clean:
 	rm -rf $(BUILD) build-asan build-tsan build-vg build-cov build-tidy \
 	       build-analyzer build-cuda build-cuda-kernel bindings/rust/target suite/target
+
+# Reproduce the published timing analysis offline.
+.PHONY: aps-report aps-test
+aps-report:
+	cd tools/aps-report && cargo run --offline --locked --release
+
+aps-test:
+	cd tools/aps-report && cargo test --offline --locked

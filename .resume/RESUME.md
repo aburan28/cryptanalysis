@@ -1,96 +1,31 @@
-# Resume: cryptanalysis @ feat/supersingular-vectorization-20261211
+# Resume: cryptanalysis @ research/prime-field-relation-cheon-lifting-20261211
 
 ## Goal
-Implement the HyperSolver paper's (Panny–Rueger–Sferlazza–Udovenko, Dec 2026)
-§4 "vectorization" phase in Rust: the second Delfs–Galbraith phase that finds
-the horizontal F_p-isogeny path between two oriented supersingular curves via
-the paper's optimized meet-in-the-middle over action boxes (Definition 4.1 /
-Algorithm 3). The (2,3)-ladder search phase is already merged (PR #2587,
-#2597); this completes the attack's path-recovery stage at the j-invariant
-level. Tracking: PR #2599, branch
-`feat/supersingular-vectorization-20261211`, Conductor task T-185.
+
+Continue lane 9a with the H-XEDN-4a5b50 Cheon/two-torsion prescribed-lift family: land the completed frozen panel via PR (#2895, cryptanalysis repo), then the documented next experiment — a same-sign/squareclass silent selector that avoids full ordinate-box enumeration on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates. Owner instruction 2026-12-14: work this thread; every item lands as a PR.
 
 ## Lead / hypothesis
-The action box of reachable j-invariants, built by repeatedly applying the
-F_p-rational ℓ-isogeny neighbourhood (roots of Φ_ℓ(X, j) in F_p — the j-level
-superset of the paper's oriented ideal actions), meets in the middle when two
-boxes are grown from the two endpoints to half the connecting degree.
-Hypothesis (confirmed): on toy instances the meet-in-the-middle finds a
-genuine isogeny path every time, verified step-by-step by
-Φ_ℓ(path_i, path_{i+1}) = 0.
+
+H-XEDN-4a5b50 asks whether same-sign squareclasses permit a small exact dependency outside the conditional signed-square independence lemma. The silent-selector hypothesis: for a same-sign arm the box's two divisibility checks collapse to one congruence `det | Delta(j,k)` (Delta = C + B*m + A*s + p*s*m, m=j+k, s=j-k), so one linear solve per s in [-16,16] replaces the 289-cell box per representative pair, exactly (lossless) and cheaper. Design-time check: 18 frozen fixtures + 6,956 rep-pairs brute-force match, zero mismatches.
 
 ## Spec
-`research/hypersolver-vectorization-20261211/REPORT.md` (exploratory:
-protocol and results published together). Scope: general Φ_ℓ via q-series
-linear solve in `suite/src/cryptanalysis/modular_polynomial.rs`, action boxes
-+ MITM + path verification in
-`suite/src/cryptanalysis/supersingular_ladder/vectorization.rs`, demo in
-` suite/examples/hypersolver_vectorization_demo.rs`. Out of scope (recorded
-in REPORT.md): class-group/ideal bookkeeping (oriented ideal actions proper),
-ladder→vectorization end-to-end wiring, CUDA (§5), quaternion
-post-processing (§6), levels > 17 (need CRT/p-adic lifting), incremental
-alternating box growth.
+
+Frozen selector protocol `research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/` (PROTOCOL.md, PREDICTIONS.json, input.json, seed_manifest.json, FREEZE.json; freeze commit 85c97375b, before outcomes). Source curve y^2=x(x^2-x+16); dev primes 31/43 (equivalence vs box), held-out 59/83 (bridge) and 101/103/107/109 (larger, fresh). All parameters carried over from the frozen panel (t_max=64, 4 representatives, shifts [-8,8], |a|,|b|<=8, base k=min(6,r-1)). Rust capability `suite/src/cryptanalysis/cheon_selector.rs`; thin driver under the research directory. Cost = charged API operations only; no timing.
 
 ## State
-- DONE and committed on this branch (see git log): Φ_ℓ machinery
-  (`phi_prime`, exact Z verification; Φ_2/Φ_3 reproduce the shipped tables,
-  Φ_5/Φ_7 compute and verify), `phi_table` generalised to any prime level
-  (cached), `vectorization.rs` (fp_l_neighbours, action-box BFS with
-  per-prime budgets, `mitm_path`, `verify_path`, seeded `random_fp_walk`
-  fixture), demo example, research note, 17 new tests (7 vectorization +
-  10 modular_polynomial) all passing.
-- Key bug found and fixed en route: `solve_moduli` computed `2 << 521 =
-  2^522` (composite!) instead of `2^521 − 1`; over a composite modulus the
-  Fermat inverses are invalid, so kernel/rank were garbage while the
-  no-inverse sanity check was correct. Now `(1 << 521) − 1` and
-  `(1 << 607) − 1` (Mersenne primes).
-- Demo prime: p = 999983 (≡ 11 mod 12; j = 1728 supersingular, rich
-  F_p-rational (2,3)-graph). The ladder demo's p = 1000003 cannot host an
-  F_p-rational walk from 1728 (no F_p 3-neighbour there) — scan evidence in
-  REPORT.md.
-- Gates: my files clippy-clean under `-D warnings` (the tree's 34 remaining
-  findings are pre-existing in untouched files under rustc 1.100); my files
-  fmt-clean (tree has pre-existing fmt findings in untouched files); demo
-  runs and verifies.
-- Full lib suite: 4091+ passing; the only failures are the KNOWN pre-existing
-  regression `highgenus::plane_trigonal::…genus_four_plane…` (bisected to
-  66aae4523, see `problems/highgenus-plane-trigonal-seed-regression.md`) and
-  a load-flaky `koblitz_symmetrised::gate_tests::gate_bench_…` (passes
-  standalone).
-- Remaining: push the branch (one ACTIVE.md commit was held for T-183's
-  ACTIVE.md claim — it has released), update the PR body (pcc lint-prose),
-  mark PR #2599 ready, `gh pr merge 2599 --auto --merge`, track to merge,
-  `coord_finish_work` for T-185.
+
+Selector implemented and run. Frozen-panel regression: the refactored cheon_lift.rs reproduces results.json byte-identically at SHA-256 aced3ff...f229 (the first RelationRecorder pass miscounted non-alias rank — caught by this regression, fixed before any selector run). Selector panel results (SHA-256 f59ef8d4...860a8, two runs byte-identical): all six frozen predictions hold — P1 ordered relation identity on dev cells; P2 selector strictly below box on all six non-vacuous cells (ratios 0.4137-0.7456; p=43: 103,206 vs 175,048); P3 all dependencies same-sign, mixed-arm fallback found none (exercised at p=101); P4 non-alias rank zero everywhere; P5 identical recovery sets (p=101: 5/10, p=103/107: 4/6, p=109: 0/1), coverage incomplete; P6 held_out_promotion=false. Nine new certified dependencies at larger primes (p=101: 1, encoding the base identity 4G=2*(2G); p=103: 4; p=107: 4), all line aliases. Unit controls: 6 selector tests + 12 cheon_lift tests pass; clippy and rustfmt clean on the new files. PR #2895 (draft) carries the landing + this study.
 
 ## Next steps
-1. `scripts/checkpoint.sh push` (this file included).
-2. Commit the working tree (vectorization.rs, modular_polynomial.rs,
-   supersingular_ladder/{mod,modular}.rs, demo, research note) and push.
-3. PR #2599: body update with evidence (tests, demo output, deviations),
-   mark ready, auto-merge, track to merge.
-4. Conductor: renew checkpoint while working, `coord_finish_work` with the
-   merge commit.
 
-Commands (from `suite/`):
-- `cargo test --release --lib supersingular_ladder::vectorization`
-- `cargo test --release --lib modular_polynomial`
-- `cargo run --release --example hypersolver_vectorization_demo`
-- `cargo clippy --release --lib --examples -- -D warnings` (tree-level
-  findings are pre-existing; check only my files)
-- `cargo fmt --check` (same caveat)
+1. Track PR #2895 to merge: CI (suite fmt/clippy/tests, research gate, pcc gate) green -> mark ready + `gh pr merge 2895 --auto --merge`. Pre-existing tree-wide fmt/clippy noise (files identical to origin/main) is reported, not fixed here.
+2. If the owner wants the thread continued after landing: the selector's dense-yield behavior (p=101 ratio 0.73) suggests charging the rational tail too — e.g. early-reject candidates whose (j,k) cannot yield |a|,|b|<=8 dependencies — or moving to larger subgroups (r > 11) where the box's rejection density differs.
+3. Retain limits: original 32-pair corpus not replayed; vacuous cells p=31/p=109 retained; verification cells charged separately; mixed arms out of selector scope by design.
 
 ## Runs in flight
-None. (All runs were short local cargo runs on this host; results are in the
-PR body and REPORT.md.)
+
+None. Panel runs complete (run1 1m35.6s, run2 byte-identical; build 8m56s — both within the frozen budgets of 90m/45m). All raw outputs committed under research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/.
 
 ## Stop and success conditions
-Success criteria (a)–(c) all met: (a) phi_prime reproduces the shipped
-Φ_2/Φ_3 coefficient-for-coefficient and passes exact q-series verification
-for ℓ = 5, 7; (b) on seeded toy fixtures the MITM returns a path whose every
-step satisfies Φ_ℓ = 0 with the fixture endpoints; (c) my files clippy/fmt
-clean, PR ready and merging. Stop condition not triggered.
 
-## Open questions
-None blocking. Follow-ups recorded in REPORT.md: oriented ideal actions
-(class-group arithmetic), live ladder→MITM endpoint wiring, CUDA layer,
-levels > 17.
+Success = PR #2895 merged with the landing panel, the selector study and the byte-identical frozen regression all in-tree; every result [pcc:unverified]. Stop after merge + session log + ACTIVE.md tick. Any new protocol/corpus/prediction change requires a dated pre-outcome amendment; never substitute the original corpus claim or another 5077.a1 panel.
