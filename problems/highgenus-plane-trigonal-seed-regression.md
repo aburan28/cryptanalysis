@@ -11,7 +11,7 @@
   `940bd475a`); every Rust-suite verification claim that relies on CI.
 - **Next action owner:** the highgenus decomposition research thread (test
   re-aim); the repository owner (whether to add a suite-test CI job)
-- **Last updated:** 2026-12-08
+- **Last updated:** 2026-12-15
 
 ## Problem
 
@@ -164,3 +164,25 @@ test covers.
   temporary and reverted (working tree clean of it); the test file gains only a
   pointer comment to this record in the same PR. No code behavior
   changed. Unresolved.
+
+- 2026-12-15: **two statements in this record need reading alongside
+  [the suite non-termination and profile-blindness record](suite-tests-non-termination-and-profile-blindness.md).**
+  Its text above is preserved unchanged; the corrections are stated here rather
+  than edited in. (1) "at recording time the known pre-existing failures are the
+  one above and the OpenSSL-header one" holds for a **release** build only: a
+  debug build of the lib test target at `51aa50890` has nine further failures at
+  three sites (`cm_jacobi.rs:182`, 7 tests; `quartic.rs:1454`, 2 tests; both
+  byte-identical on `origin/main`), which `cargo test --release` strips because
+  they are `debug_assert!`s, plus an overflow panic at `fpext.rs:513`.
+  (2) The CI proposal in "What would unblock it" — a workflow running
+  `cargo test --release --lib` in `suite/` — would, as specified, **not surface
+  any of those nine**, and would meet two tests that never terminate
+  (`sym_techniques::trails::tests::{milp_present_bit_level_reaches_2_rounds_shortfall_vs_published_5,
+  sat_agrees_with_value_engine_on_toyspn}`), so a run in either profile currently
+  prints no `test result:` line at all. The profile question is therefore a
+  decision with consequences, not a default, and is tracked in the companion
+  record. This note changes no conclusion of this record: the `plane_trigonal`
+  bisect to `66aae4523` stands, and a sibling's release run independently found
+  that test red where the other ten were green, which is consistent with the
+  bisect and makes it the profile-independent failure of the set.
+  `[pcc:unverified]`
