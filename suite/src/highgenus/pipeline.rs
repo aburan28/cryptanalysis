@@ -4059,6 +4059,15 @@ pub struct RunParams {
     /// `y² = f(x)` over a prime field of odd characteristic (`p >= 5`) only; a
     /// no-op elsewhere. Off by default.
     pub fast_smooth: bool,
+    /// Use the explicit genus-3 addition and doubling formulas for the generic
+    /// weight-3 case of `y² = f(x)`, `deg f = 7`, `h = 0` (`--explicit-add`),
+    /// instead of generic Cantor composition and reduction. The same divisors
+    /// and the same counted group operations, so the relations, matrix and
+    /// logarithm are identical; only the field operations (fewer inversions and
+    /// multiplications per group operation) and the time change. No-op for any
+    /// other model, genus or characteristic. Off by default. See
+    /// [`super::explicit_add`].
+    pub explicit_add: bool,
     /// `hec rho` only (`--rho-predict-only`): report the rho cost model (the
     /// expected group operations, the measured time per operation, the measured
     /// `c_J`) and do not run the walk. For sizes where a full rho run does not
@@ -4119,6 +4128,7 @@ impl Default for RunParams {
             restart_comb: 0,
             fast_places: false,
             fast_smooth: false,
+            explicit_add: false,
             rho_predict_only: false,
             rho_automorphism: false,
         }
@@ -4542,6 +4552,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     let t_all = Instant::now();
     prep.curve.set_fast_places(params.fast_places);
     prep.curve.set_fast_smooth(params.fast_smooth);
+    prep.curve.set_explicit_add(params.explicit_add);
     let ops_run0 = prep.curve.group_ops();
     let err = |e: HgError| e.to_string();
     // A composite (or tiny) subgroup order goes through Pohlig–Hellman.
@@ -5682,6 +5693,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             "restart_comb": params.restart_comb,
             "fast_places": params.fast_places,
             "fast_smooth": params.fast_smooth,
+            "explicit_add": params.explicit_add,
+            "explicit_fallbacks": prep.curve.explicit_fallbacks(),
             "reused": reused.map(|(rows, other, from)| json!({
                 "rows": rows + other, "homogeneous": rows, "other_primes": other, "from": from,
                 "note": "rows kept from an earlier run on this curve, with its factor base: homogeneous rows, and earlier sub-runs' rows for other primes (homogeneous modulo this one); their cost is charged there, not in this run's group_ops",
@@ -6454,6 +6467,7 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
 pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams) -> Value {
     prep.curve.set_fast_places(params.fast_places);
     prep.curve.set_fast_smooth(params.fast_smooth);
+    prep.curve.set_explicit_add(params.explicit_add);
     let g = prep.genus as usize;
     let deg_f = prep.curve.rhs_degree();
     let (ell, r) = best_line_degree(prep.m, deg_f);

@@ -32,7 +32,7 @@
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 96,
+    "measured": 97,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -2014,6 +2014,154 @@
       ],
       "problem": "ecdlp:track26-two-lp-replay",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.914,
+      "latest": 0.914,
+      "latest_derived": {},
+      "metric": "endtoend_wall_ratio_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.904,
+            0.921
+          ],
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.914
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0004,
+      "latest": 0.0004,
+      "latest_derived": {},
+      "metric": "fallback_rate_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.0004
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.662,
+      "latest": 0.662,
+      "latest_derived": {},
+      "metric": "ic_inv_ratio_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.662
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.949,
+      "latest": 0.949,
+      "latest_derived": {},
+      "metric": "relation_mul_ratio_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.949
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.955,
+      "latest": 0.955,
+      "latest_derived": {},
+      "metric": "total_fieldmul_ratio_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.954,
+            0.956
+          ],
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.955
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.031,
+      "latest": 0.031,
+      "latest_derived": {
+        "value_over_reference": 0.031
+      },
+      "metric": "total_vs_matched_rho_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {
+            "value_over_reference": 0.031
+          },
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.031
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
     },
     {
       "better": "lower",
