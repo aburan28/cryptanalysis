@@ -1853,8 +1853,7 @@ fn cm19_full_word_cost() {
     }
 }
 
-#[test]
-fn cm19_trace_pairings() {
+fn cubic_candidates(n: &[u8], g: &[u8], r: &[u8]) -> Vec<(Order, Order)> {
     use super::divisor_a::H;
     use super::poly_d::{addp, bezout, derivative, divrem, pow, scale, subp, times};
     assert_eq!(bezout(&H, &derivative(&H)).0, vec![1]);
@@ -1881,8 +1880,7 @@ fn cm19_trace_pairings() {
     };
     let one = pull(&[5, 0, 3], &[1], &[1], &[1], 2);
     let two = pull(&[1], &[0, 0, 1], &[1], &[0, 0, 0, 1], 2);
-    let g = [1, 4, 1, 6];
-    let h = pull(&[3, 1, 5, 1], &g, &[2, 1, 0, 2], &pow(&g, 2), 3);
+    let h = pull(n, g, r, &pow(g, 2), 3);
     assert_eq!(one, vec![0, 6]);
     assert_eq!(two, vec![5]);
     let trace = |sign: u8, base: &[u8]| {
@@ -1914,5 +1912,53 @@ fn cm19_trace_pairings() {
         "{}",
         serde_json::json!({"one":one,"two":two,"h":h,"traces":residues,"disk":disk,"pairs":pairs})
     );
+    pairs
+}
+
+#[test]
+fn cm19_trace_pairings() {
+    let pairs = cubic_candidates(&[3, 1, 5, 1], &[1, 4, 1, 6], &[2, 1, 0, 2]);
     assert_eq!(pairs, vec![([1, 0], [2, 1])]);
+}
+
+#[test]
+fn cm19_second_row() {
+    use super::divisor_a::H;
+    use super::elliptic_a::{add as add_ext, add_base, mul_base};
+    use super::field49_a::{BASE, K};
+    use super::field_d::{inv, mul as mult};
+    use super::poly_d::evaluate;
+    let n = [5, 0, 0, 6];
+    let g = [1, 3, 1, 1];
+    let r = [1, 6, 1, 2];
+    let mut candidates = cubic_candidates(&n, &g, &r);
+    assert_eq!(candidates.len(), 2);
+    let point = Some((1, 3));
+    let fibre = [1, 6].map(|z| {
+        assert_eq!(evaluate(&H, z), mult(3, 3));
+        assert_eq!(evaluate(&[5, 0, 3], z), 1);
+        let a = inv(evaluate(&g, z));
+        Some((
+            mult(evaluate(&n, z), a),
+            mult(mult(3, evaluate(&r, z)), mult(a, a)),
+        ))
+    });
+    BASE.validate();
+    assert_eq!(g[3], 1);
+    let infinity = [1, 6].map(|sign| {
+        let w = K([0, sign]);
+        assert_eq!(BASE.mul(w, w), BASE.base(H[6]));
+        Some((BASE.base(n[3]), BASE.scale(w, r[3])))
+    });
+    assert_eq!(add_ext(BASE, infinity[0], infinity[1]), None);
+    let image = add_base(fibre[0], fibre[1]);
+    candidates.retain(|&([a, b], _)| mul_base(point, (a + b).rem_euclid(11) as usize) == image);
+    let w = [2, 1];
+    let minus_b = mul([-1, 0], conj(w));
+    let other = add([6, 0], mul(minus_b, w));
+    println!(
+        "{}",
+        serde_json::json!({"fibre":fibre,"sum":image,"remaining":candidates})
+    );
+    assert_eq!(candidates, vec![(minus_b, other)]);
 }
