@@ -506,3 +506,19 @@ The independent [interval reconstruction](at/tests.stdout) yields an especially 
 For n ≥ 3L+42, reserve ten final steps for either of the first two AL collision words. On each small field their matrices coincide. Choose a prefix of length n−3L−10 ≥ 32 realizing the desired small matrices after removing that common tail on the left. This is possible by AN since 55 divides L. For desired large matrix G, prefix action P and tail S, the middle correction C=S⁻¹GP⁻¹ has determinant one. Its lower left entry vanishes precisely if the first column of GP⁻¹ lies on the line of the first column of S. The two possible lines are distinct since the cross determinant is 265997 modulo 710491. Thus at least one choice permits three shears. Their small actions are trivial. This proves sufficiency at every length from 2,131,512 for the matching determinant triple. It does not locate the first such length. [pcc:unverified]
 
 At the boundary the fixed prefix grid used the first tail 227 times and the alternative 27 times. All 254 full products agreed on the three fields. This checks concrete examples of the construction. Universality uses the preceding argument and the AN finite enumeration. [pcc:unverified]
+
+## Evaluating the isolated action on normalized points
+
+On D the exponent N is 11·23·710491. Put m=(3ⁿ−1)/2 modulo N. Summing the geometric progression gives Aⁿ(Z,Q)=(Z−mQ,Q+2mQ) and Bⁿ(Z,Q)=(Z+2mZ,Q+5mZ). Thus each nonempty run needs at most one general scalar multiplication. The entire isolated action is already a shear with scalar k=253·(253⁻¹ mod 710491)·x modulo N. Its reductions are zero on both small factors and x on the large one. [pcc:unverified]
+
+The [first build](au/compile.stderr) failed on a mutable reference pattern. The [corrected run](au2/tests.stdout) verified the two arcs and the full order of G=T+(1,3). All 90 normalized evaluations matched the separate binary matrix oracle. The panel reuses nine pairs for each of ten actions. Counts below are extension-field multiplications per nine pairs, including checked affine arithmetic. [pcc:unverified]
+
+| Coefficient | Upper runs | Lower runs | Direct in either direction |
+|---:|---:|---:|---:|
+| 1 | 154035 | 158832 | 22014 |
+| 2 | 157257 | 153522 | 21474 |
+| −1 | 154602 | 157266 | 18801 |
+| 17 | 156177 | 153531 | 20943 |
+| 355245 | 154584 | 155673 | 20943 |
+
+Common setup cost 15,576 multiplications and generating the panel cost 298. The full vectors also count field additions, small scalings and point additions. Every run replay gave identical outputs and counts. Direct lifting won all ten comparisons. Collapsing the word gives access to that same implementation. Integer preprocessing, unknown-point admission, conversion to normalized coordinates and history discovery are outside these counts. No solver advantage follows. [pcc:unverified]
