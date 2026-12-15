@@ -5566,3 +5566,68 @@ fn cm19_proper_paths() {
     });
     super::eleven::proper_path_cost(&paths, products);
 }
+
+#[test]
+fn cm19_trace_centralizer() {
+    use std::collections::BTreeSet;
+    let m = TRACE_MINIMA[0];
+    let adj = adjoint(Transition {
+        src: true,
+        dst: true,
+        entries: m,
+    });
+    assert_eq!(std::array::from_fn(|i| add(adj[i], m[i])), ONE);
+    assert_eq!(compose_order(adj, m), ONE.map(|v| mul([21, 0], v)));
+    let mut predicted = BTreeSet::new();
+    let mut rows = Vec::new();
+    for b in 1i64..=5 {
+        for a in (-22i64..=22).step_by(11) {
+            if (2..=b).any(|v| a % v == 0 && b % v == 0) {
+                continue;
+            }
+            let q = a * a + a * b + 21 * b * b;
+            for &gamma in norm_buckets(729 / q).iter().flatten() {
+                if ((gamma[0] + gamma[1]) * b).rem_euclid(11) != 1 {
+                    continue;
+                }
+                let h = norm(gamma) * q;
+                let x = std::array::from_fn(|i| {
+                    mul(gamma, add(mul([a, 0], ONE[i]), mul([b, 0], m[i])))
+                });
+                verify_mixed(x, h);
+                let sep = bridge_check(x, h);
+                assert_eq!(sep, gamma[0] % 7 != 0 && q % 7 != 0);
+                assert_eq!(trace_digit(x), TRACE_RESIDUE);
+                assert!(predicted.insert((h, x)));
+                rows.push((h, a, b, gamma, sep));
+            }
+        }
+    }
+    let mut seen = BTreeSet::new();
+    let mut total = 0;
+    for h in 1..=729 {
+        for x in trace_winners(h) {
+            total += 1;
+            if compose_order(m, x) == compose_order(x, m) {
+                seen.insert((h, x));
+            }
+        }
+    }
+    assert_eq!(total, 85);
+    assert_eq!(seen, predicted);
+    let id = trace_digit(ONE);
+    let mut state = id;
+    let mut powers = Vec::new();
+    for n in 1..=10 {
+        state = primary_product(TRACE_RESIDUE, state).map(|v| v % 11);
+        assert_eq!(state == id, n == 10);
+        powers.push(state);
+    }
+    let full = TRACE_RESIDUE.map(|v| v * 11);
+    assert_eq!(primary_product(full, full), [0; 4]);
+    rows.sort();
+    println!(
+        "{}",
+        serde_json::json!({"rows":rows,"powers":powers,"total":total})
+    );
+}
