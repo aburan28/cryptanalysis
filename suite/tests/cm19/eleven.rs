@@ -546,3 +546,94 @@ fn cm19_fresh_translations() {
         json!({"direct_lowest_accepted":([scalar,trace,combined].iter().all(|row|row.4[0]>direct.4[0]))})
     );
 }
+
+// Arithmetic in Z[pi] modulo n. Here 11^15 is the largest modulus,
+// so even the unreduced quadratic products are well within i128.
+fn ring_mul([a, b]: [i128; 2], [c, d]: [i128; 2], n: i128) -> [i128; 2] {
+    [a * c - 7 * b * d, a * d + b * c - 3 * b * d].map(|x| x.rem_euclid(n))
+}
+fn ring_power(mut e: i64, n: i128) -> [i128; 2] {
+    let mut r = [1, 0];
+    let mut x = [0, 1];
+    while e > 0 {
+        if e % 2 == 1 {
+            r = ring_mul(r, x, n);
+        }
+        x = ring_mul(x, x, n);
+        e /= 2;
+    }
+    r
+}
+fn divide_delta([x, y]: [i128; 2], n: i128) -> [i128; 2] {
+    assert_eq!((x + y) % 11, 0);
+    let b = -(x + y) / 11;
+    let q = [y + 4 * b, b].map(|z| z.rem_euclid(n / 11));
+    assert_eq!(
+        ring_mul(q, [-1, 1], n / 11),
+        [x, y].map(|z| z.rem_euclid(n / 11))
+    );
+    q
+}
+
+#[test]
+fn cm19_extension_quotient() {
+    for v in 0..=6 {
+        let d = 11i64.pow(v);
+        let m = 11 * d;
+        let l = root(1, m);
+        let r = root(7, m);
+        for u in [1, 2, 5, 10, 13] {
+            let e = d * u;
+            let mut n = 11i128.pow(2 * v + 3);
+            let mut q = ring_power(e, n);
+            q[0] -= 1;
+            let mut single = None;
+            for j in 0..=v {
+                q = divide_delta(q, n);
+                n /= 11;
+                if j == 1 {
+                    single = Some((q[0] + q[1]) % 11);
+                    if v >= 2 {
+                        assert_eq!(single, Some(0));
+                    }
+                }
+            }
+            if e == 11 {
+                assert_eq!(q, [4535 % n, 388 % n]);
+            }
+            let [a, b] = q.map(|z| (z % m as i128) as i64);
+            let unit = (a + b) % 11;
+            assert_ne!(unit, 0);
+            let inv = (1..11).find(|k| k * unit % 11 == 1).unwrap();
+            let col = |x: i64| [x + 3, 0, 1, 0];
+            let matrix = [a, -7 * b, b, a - 3 * b];
+            let fixed = power(PI, e, m);
+            assert_eq!(product(fixed, col(l), m), col(l).map(|z| z % m));
+            let image = product(matrix, col(l), m);
+            assert_ne!(image[2] % 11, 0);
+            for j in 0..=v + 1 {
+                let scale = m / 11i64.pow(j);
+                let output = image.map(|z| z * scale % m);
+                assert_eq!(product(PI, output, m) == output, j <= 1);
+                if j <= 1 {
+                    assert_eq!(output.map(|z| inv * z % m), col(l).map(|z| z * scale % m));
+                }
+            }
+            let mut level = 0;
+            for j in 0..=v + 1 {
+                let scale = m / 11i64.pow(j);
+                let other = col(r).map(|z| z * scale % m);
+                let rational = product(fixed, other, m) == other;
+                assert_eq!(product(matrix, other, m) == [0; 4], rational);
+                if rational {
+                    level = j;
+                }
+            }
+            assert_eq!(level, if u == 10 { v + 1 } else { 0 });
+            println!(
+                "{}",
+                json!({"degree":e,"v":v,"unit":unit,"inverse":inv,"mu_level":level,"single":single.map(|x|x as i64)})
+            );
+        }
+    }
+}
