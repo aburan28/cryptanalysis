@@ -74,3 +74,7 @@ The slopeIdeal lemma checks both ideal inclusions by explicit linear combination
 ## P quartic projection
 
 Trace.lean derives the trace scalar from the characteristic equation. On imposing the quartic fixed-point relation it derives an annihilator and checks both complementary idempotents, their orders as annihilation bounds and the Frobenius-fixed image. The counts and eigenspace identification are external.
+
+## Q alternating chain
+
+Alternate.lean checks the iterated matrix coefficients using formal ring elements for both inputs, the determinant recurrence, the modulo-three coefficient pair and the elimination identity. To read off the matrix columns one may take the two basis vectors. The passage to geometric torsion and the inverse second projection relies on the written argument.

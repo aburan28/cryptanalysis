@@ -11,7 +11,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | 49 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | 53 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -180,3 +180,17 @@ The trace to F7 on E(F2401) simplifies to a scalar. Indeed π²+3π+7=0 gives 1+
 The equation π⁴−1=15(π−1) makes every geometric 15-torsion point rational over F2401. Since gcd(11,15)=1, the two projections split E(F2401) as E(F7) plus E[15]. The characteristic polynomial gives trace −5 for π² and −73 for π⁴, hence 55 and 2,475 points over the quadratic and quartic fields. The 11·225 sums already account for the quartic group. Every fibre of [45] has 225 elements. In particular this is a descent to the prime field for coordinates, with a precise kernel. On an input already in the prime-field subgroup its effect is the identity. It does not recover the scalar. [pcc:unverified]
 
 The [native test](../../suite/tests/cm19/trace.rs) uses a different decomposition for the check. The π²-fixed points and the π²-negated points are E(F49) and the twist (2+i)y²=x³+2x+6 over F49. They intersect trivially since the first has odd order. The 55 and 45 points found on them therefore give all 2,475 quartic points without duplicates. The code forms group tables in the two components, checks associativity and Frobenius compatibility, and replays the projection on every pair of components. For the twist the chord slope has been divided by z, so its square needs the factor z²=2+i in the addition formula. The twist contains all nine archived three-torsion points. On these coordinates exactly the line (w:1) killed the eight nonzero inputs among the ten residue lines. [Raw receipt](trace-p/tests.stdout) · [Ring identities](formal/CM19/Trace.lean). [pcc:unverified]
+
+## Alternating two different Jacobian projections
+
+The second mixed projection R′=(h,r) inverts the pullbacks (p₁*,δ). Indeed h p₁* = 1 by duality from l d = 1, r p₁* = 0 by the two degree-two factors, and hδ=0, rδ=1. Equal dimension gives the other direction as in K. So T′=R′S takes (P,Q) to (3P,bP+Q). Combining actual maps in the order B=T′T gives [pcc:unverified]
+
+    B = ((3,−3w),(b,−2)),      B² = B−9I.
+
+On rational points the eigenvalues modulo eleven are 2 and −1. They are distinct. The first has order ten, the second order two. Thus the origin is fixed, the ten nonzero vectors in the second eigenspace have period two and all other 110 have period ten. The difference B−TT′ has rows (5,−2w),(−2b,−5) and determinant −45, a unit modulo eleven. Therefore reversing the order changes every nonzero rational output. At depth two the second row (b,−11) erases the second output for every input (O,Q), though the first output retains the input scalar. [pcc:unverified]
+
+Write Bⁿ=uB+vI. Start at (0,1) and update to (u+v,−9u). The determinant 9u²+uv+v² equals 9ⁿ, and after any positive number of steps (u,v) is (1,0) modulo three. The bottom row is (ub,v−2u), with second entry a unit modulo three. The adjugate shows every kernel pair lies in E[9ⁿ]². Conversely, given P in E[9ⁿ], there is a unique Q there satisfying the bottom equation. The determinant identity then annihilates the top row after multiplication by v−2u, which is invertible on that torsion. This proves the kernel is a graph over E[9ⁿ]. All of this torsion is étale. [pcc:unverified]
+
+Compare (S†S)ⁿ=[3ⁿ]I. Its kernel E[3ⁿ]² has the same size 81ⁿ but exponent 3ⁿ, whereas the alternating kernel has exponent 9ⁿ. The latter is fully rational first at extension degree 4·3^(2n−1). Equal degrees conceal a genuine difference in the transferred subgroups. [pcc:unverified]
+
+The [direct test](../../suite/tests/cm19/lines.rs) read the two transitions from the archived pushes and checked all rational periods, scalar relations and both orders. It also compared every pair in the companion model of E[81]² with the graph equations for n=1,2. Of 81 and 6,561 kernel pairs, respectively 72 and 6,480 lay outside the corresponding adjoint kernels. [Native output](alternating-q/tests.stdout) · [Lean identities](formal/CM19/Alternate.lean). This changes the intermediate kernels but still yields a finite rational cycle. [pcc:unverified]
