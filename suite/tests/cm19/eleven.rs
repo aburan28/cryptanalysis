@@ -2498,3 +2498,61 @@ fn readout_panel(geometric: bool) {
         );
     }
 }
+
+#[test]
+fn cm19_exact_basis() {
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let (table, t) = primary_table(f);
+    let coeff = quotient(COMPLEMENT);
+    let signed = |n: i64, q: Point| {
+        let v = f.times(n.abs(), q);
+        if n < 0 {
+            v.map(|(x, y)| (x, scale(-1, y)))
+        } else {
+            v
+        }
+    };
+    // The numerator of four times the norm bounds |b| by 5 and
+    // |2a-3b| by 22. Consequently |a| is at most 18.
+    for k in 1..11i64 {
+        let mut candidates = Vec::new();
+        for a in -18..=18i64 {
+            for b in -5..=5i64 {
+                let norm = a * a - 3 * a * b + 7 * b * b;
+                assert_eq!(4 * norm, (2 * a - 3 * b).pow(2) + 19 * b * b);
+                if norm <= 121 && (a + 23 * b).rem_euclid(121) == 11 * k {
+                    candidates.push((norm, [a, b]));
+                }
+            }
+        }
+        candidates.sort();
+        let degree = candidates[0].0;
+        let best: Vec<_> = candidates
+            .iter()
+            .filter_map(|&(n, d)| (n == degree).then_some(d))
+            .collect();
+        println!(
+            "{}",
+            json!({"k":k,"degree":degree,"minimizers":best,"in_disk":candidates.len()})
+        );
+        if k == 1 {
+            assert_eq!(degree, 121);
+        }
+        if k == 2 {
+            assert_eq!(degree, 11);
+        }
+        for [a, b] in best {
+            for j in 0..121 {
+                let w = table[11 * ((j + 3) % 11)];
+                let q = f.add(table[j], t);
+                let diff = f.add(signed(a, q), signed(b, f.pi(q)));
+                let target = f.add(w, table[11 * (k as usize * j % 11)]);
+                let project = |p| short_admit(f, p, 0, Arm::Quotient, Some(coeff), true);
+                let first = f.add(w, t);
+                assert_eq!(project(first), Some(w));
+                assert_eq!(project(f.add(first, diff)), Some(target));
+            }
+        }
+    }
+}
