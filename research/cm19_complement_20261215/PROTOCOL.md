@@ -589,3 +589,11 @@ For all 85 exact residues through multiplier 729, omit T and test the residual a
 ## EH. Reversible rational actions before the trace
 
 For each positive power of C up to its order ten, find the minimum mixed polarized multiplier through 729 inducing the action on rational pairs and invertible on H². Track separable minima separately. Compare with literal powers of M and the direct integer lift on H². Exclude identity maps when searching nontrivial actions and report the identity control explicitly. Verify the matrix identities and both primary actions. Same limits as AC. [pcc:unverified]
+
+## EI. Least reversible lift with noncoprime multiplier
+
+If a prime dividing N also divides h, use invertibility on the chosen component and the polarized adjoint identity to force a common factor over the conjugate prime. Test primes eleven and 23 separately. Exhibit a reversible lift at or below 924 and independently exclude all smaller candidates by direct completed shells. Track separability, the full determinant action and the conjugate component. Same limits as AC. [pcc:unverified]
+
+## EJ. Exact round trips on the full group
+
+For each power in EH enumerate minimum reversible witnesses with and without separability by the independent completed-shell method through 131. Check the signed adjugate and determine its round-trip scalar on H, including whether that scalar is a sign or Frobenius power. Check whether any pair of minimum lifts gives exact identity on H². Bound when congruence to identity on H² forces equality of integral matrices using the annihilator norm and the completed column bounds. Same limits as AC. [pcc:unverified]
