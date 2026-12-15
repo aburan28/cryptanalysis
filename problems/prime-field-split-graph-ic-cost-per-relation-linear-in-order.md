@@ -45,7 +45,7 @@ Meeting the first condition would show the per-tuple cost is no longer enumerati
 
 ## Next discriminating step
 
-- **Action or proof obligation:** run the generic pair-table oracle end to end as a complete DLP (`m = 4`, `n` about `r^(1/3)`) on `probe-p4099-d5` and `probe-p16381-d6`, charged against matched rho, to measure the best generic index-calculus total and see whether the derived `r^(2/3)` shape appears in the data. This is the open step of `LEAD-ICE-generic-oracle-arity-cost-floor`.
+- **Action or proof obligation:** extend the fit window of the generic pair-table DLP of PR `#2922` beyond `r = 2^20`, which needs prime-order curves over larger fields (a point-counting routine; `fresh_select_curve` scans all `p` points), and refine `n` between the grid points. This continues the open step of `LEAD-ICE-generic-oracle-arity-cost-floor`.
 - **Inputs and controls:** the `12` frozen cells and SEEDS of PR `#2822`; the pruned algebraic arm and matched negation rho as references; the pair table reported as a non-IC generic reference, never ranked as an algebraic solver.
 - **Execution limits and stop condition:** toy cells `p <= 16381` only, under a preregistered protocol and `benchrec`; stop when the fitted exponent of total charged cost in `r` has an interval.
 - **Outcomes and next actions:** an exponent near `2/3` confirms the cost model and closes the generic-table route as an index-calculus track; an exponent near `1/2` would reopen the question; an inconclusive fit calls for more cells before any claim.
@@ -56,3 +56,4 @@ A planned step is not a completed experiment. Apply the existing execution, revi
 ## Resolution and history
 
 - 2026-12-14: opened after Stages 1-8 of this series. Evidence above is merged in PR `#2900` and `#2904`; the oracle model and its arithmetic are derived here, not proved. Unresolved `[pcc:unverified]`.
+- 2026-12-15: the generic pair-table DLP was run end to end (PR `#2922`, record `20261215T0157Z-prime-table-ic-e2e-r1`; six fresh prime-order curves, `p` from `1031` to `1048583`, `8` instances each) `[pcc:unverified]`. It always recovered the scalar and cost `7.3x`-`11.1x` matched rho in charged field ops (the ratio grew `1.5x` and was not monotone). The fitted exponent of total ops in `r` was `0.573` (bootstrap interval `[0.558, 0.588]`, `n` selected on the same data) against `0.525` for rho, below the `0.65`-`0.90` the model predicted, and dense elimination was only `4%`-`9%` of ops against a predicted `25%` or more. The window is too small to confirm or refute the asymptotic `r^(2/3)`-`r^(3/4)`; the sub-range slopes rise (`0.53` lower four cells, `0.62` upper four). The algebraic solvers' cost per relation (about `23 * r`) is unaffected. Next: extend the window as above. Unresolved.

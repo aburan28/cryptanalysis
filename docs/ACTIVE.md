@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Stage-9 generic pair-table index calculus end to end (`ic:prime-split-graph-secant-lane1`): fully charged generic arity-4 table DLP on six fresh prime-order curves, `r = 10^3` to `10^6`, recovers every scalar at `7.3x`-`11.1x` matched rho; fitted exponent `0.573` against rho `0.525` (predicted `0.65`-`0.90`, missed), gap grew `1.5x`, dense elimination `4%`-`9%` (predicted `>= 25%`, missed); window too small to confirm `r^(2/3)`-`r^(3/4)` (Antigravity, completed 2026-12-15, branch research/prime-table-ic-e2e-20261214, PR #2922) [pcc:unverified]
 - [x] Common sites at both endpoints at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-endpoint-sites-20261214, PR #2924)
 - [x] One remaining large miss at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-one-miss-20261214, PR #2923)
 - [x] Construct 38 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-thirty-eight-20261214, PR #2921)
