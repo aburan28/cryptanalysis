@@ -2181,6 +2181,24 @@
         "FullInterval.five",
         "FullInterval.extreme"
       ]
+    },
+    "suite/research/multiset_thirty_eight_20261214/ThirtyEight.lean": {
+      "sha256": "3ad8bedf65b8d4d235f9dec35216b7e6f159ec04f66396c98eb434717b1c8e8f",
+      "project_inputs": {
+        "suite/research/multiset_thirty_eight_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_thirty_eight_20261214/lakefile.toml": "650d2ecf7b7ed7ba50ca5f2c3bc5b34aa8e25e7d0b65d299a169f6ac0f9f33c2"
+      },
+      "requested": [
+        "upper",
+        "misses",
+        "cost"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "ThirtyEight.upper",
+        "ThirtyEight.misses",
+        "ThirtyEight.cost"
+      ]
     }
   }
 }
