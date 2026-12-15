@@ -4411,3 +4411,15 @@ pub(super) fn minimum_pair_cost(
         }
     });
 }
+
+pub(super) fn proper_path_cost(paths: &[Vec<RingMatrix>; 3], products: [RingMatrix; 3]) {
+    run_trace_panel(7, |f, [w, q], arm| {
+        let a = trace_multiple(f, w, 1);
+        let b = trace_multiple(f, q, 1);
+        match arm {
+            0..=2 => paths[arm].iter().fold([a, b], |v, &m| ring_action(f, v, m)),
+            3..=5 => ring_action(f, [a, b], products[arm - 3]),
+            _ => [b, f.add(a, b)],
+        }
+    });
+}

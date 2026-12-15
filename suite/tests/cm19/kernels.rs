@@ -5543,3 +5543,26 @@ fn cm19_join_trace() {
     println!("{}", serde_json::json!({"checked":checked,"minima":minima}));
     assert_eq!(minima, [Some(153); 2]);
 }
+
+#[test]
+fn cm19_proper_paths() {
+    let cubic = transitions_at(3);
+    let paths = [
+        vec![
+            [[3, 4], [-6, -1], [10, 2], [5, 4]],
+            [[-2, -1], [-1, 0], [2, 0], [-1, -1]],
+        ],
+        vec![
+            [[-2, 1], [-4, -1], [-5, -2], [2, -1]],
+            [[-1, 6], [-16, -2], [-25, -7], [1, -6]],
+        ],
+        [16, 4, 16, 1, 36].map(|i| cubic[i].entries).to_vec(),
+    ];
+    let products = std::array::from_fn(|i| {
+        let m = paths[i].iter().fold(ONE, |v, &step| compose_order(step, v));
+        assert_eq!(trace_digit(m), TRACE_RESIDUE);
+        assert!(bridge_check(m, [153, 153, 243][i]));
+        m
+    });
+    super::eleven::proper_path_cost(&paths, products);
+}
