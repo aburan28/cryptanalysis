@@ -532,6 +532,7 @@
 - [x] Bound false acceptance for the P-256 quartic rank test (Codex, started 2026-12-13, branch codex/quartic-rank-screen-20261213) PR #2759. Frozen P-256 trial passed, deterministic rank remains open [pcc:unverified].
 
 ## Blocked / questions
+- PR #2933 remains draft. Stable strict Clippy stopped on 41 identical library diagnostics on clean base 73869955 and feature fd746d92. See research/cm19_complement_20261215/compare-lint.sh. No lint waiver.
 
 - **Resolved 2026-12-12** (PR #2721 research gate): the owner approved withdrawing the two branch-local, unmerged claims; replacement claim PCC-20261212-bfea54 pins the evaluator and the exhaustive control record; `research-gate` passes locally.
 - pqbias (PR #2600, 2026-12-11): the Bouncy Castle driver is not built; fetching its jar from Maven Central was refused in the session. Owner: approve that download if the driver is wanted.
